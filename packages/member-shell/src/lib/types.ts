@@ -223,7 +223,7 @@ export interface CatalogCourseView {
    */
   salesOfferRef?: string | null
   description?: string | null
-  /** Aulas publicadas; só no catálogo dos cursos para pais. */
+  /** Aulas publicadas: no catálogo dos cursos para pais e no do adulto (Mesa da família, lote 6). */
   lessonsCount?: number
   /** Criação do curso (ISO) — ordena o seletor por data; opcional p/ members antigo. */
   createdAt?: string
@@ -1985,6 +1985,11 @@ export interface HubChannelView {
   requiresApproval: boolean
   /** Há atividade depois da última visita (badge de novidade). */
   hasUnread: boolean
+  /**
+   * Quantos tópicos tiveram atividade depois da última visita a este canal (sem visita, os dos
+   * últimos 7 dias), até 99 (Mesa da família, lote 5). Ausente com o hub de antes.
+   */
+  unreadCount?: number
 }
 
 export type HubContentStatus = 'pending' | 'visible' | 'hidden' | 'deleted' | 'rejected'
@@ -2187,6 +2192,11 @@ export interface HubCommentView {
   replyToId: string | null
   createdAt: string
   editedAt: string | null
+  /**
+   * Mesa da família, lote 5: a resposta foi apagada pelo autor (só vem com `apagadas=1`, quando
+   * ainda tem resposta). Corpo vazio; a tela mostra "Resposta apagada".
+   */
+  deleted?: true
 }
 
 /** Página por cursor opaco (tópicos/comentários). */
@@ -2196,6 +2206,13 @@ export interface HubPage<T> {
   nextCursor: string | null
   hasMore: boolean
 }
+
+/**
+ * A página de tópicos de um canal. `challengeTotal` (Mesa da família, lote 5) só vem quando a
+ * consulta traz `challenge` (Tema do mês): o total de jogos do tema no canal, não só a página.
+ * Ausente com o hub de antes.
+ */
+export type HubThreadPage = HubPage<HubThreadView> & { challengeTotal?: number }
 
 /**
  * Ordens ALTERNATIVAS da listagem de tópicos (filtros do Mural, 09/2026): `recent` =

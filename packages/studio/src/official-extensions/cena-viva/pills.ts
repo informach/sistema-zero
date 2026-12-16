@@ -10,11 +10,13 @@
  */
 import * as Blockly from 'blockly/core'
 import { FieldActorPicker } from '../../blockly/fields/FieldActorPicker'
-import { speak, speechAvailable } from '../../core/deviceSpeech'
+import { primeSpeech, speak, speechAvailable } from '../../core/deviceSpeech'
 import type { ProjectAsset } from '../../core/projectAssets'
-import { CENA_ZAPPY_POSES, cenaReadyArt, isCenaZappyModel, svgDataUrl } from './art'
-import { CENA_DRAWERS, cenaEntryOfBlock } from './catalog'
+import { CENA_READY_ART, CENA_ZAPPY_POSES, cenaReadyArt, isCenaZappyModel, svgDataUrl } from './art'
+import { cenaModelPicture } from './assetPicture'
+import { CENA_BLOCKS, CENA_DRAWERS, cenaEntryOfBlock } from './catalog'
 import { CENA_BELLS, CENA_DOTS, CENA_ICONS, CENA_STAR_COUNTS, MOLDA_PIECE_ICON } from './icons'
+import { CENA_STARTER_ACTOR } from './stageGrid'
 
 interface PillsWorkspace {
   __szCenaPills?: boolean
@@ -288,8 +290,29 @@ export const CENA_MENU_CROSS_CLASS = 'sz-cv-menu--cruz'
 const MENU_HOLD_MS = 600
 const MENU_SLOP_PX = 10
 
+let platformWords: ReadonlySet<string> | null = null
+
+/**
+ * A palavra é da PLATAFORMA (rótulo de uma escolha do catálogo, nome de bloco, arte pronta, o
+ * Zappy do começo, a pose)? Só assim o item do menu vai à voz do Zappy: o nome de um desenho do
+ * projeto foi a criança que escreveu, e nunca sai do aparelho (`core/deviceSpeech.ts`).
+ */
+export function isCenaPlatformWord(text: string): boolean {
+  if (!platformWords) {
+    const words = new Set<string>([CENA_STARTER_ACTOR, 'pose um', 'pose dois'])
+    for (const entry of CENA_BLOCKS) {
+      words.add(entry.word)
+      for (const part of entry.parts)
+        for (const option of part.options ?? []) words.add(option.label)
+    }
+    for (const art of CENA_READY_ART) words.add(art.label)
+    platformWords = words
+  }
+  return platformWords.has(text)
+}
+
 function sayAloud(text: string): void {
-  if (speechAvailable()) speak(text)
+  if (speechAvailable()) speak(text, { fixa: isCenaPlatformWord(text) })
 }
 
 /**
@@ -317,6 +340,7 @@ export function holdMenuToHear(
     const name = item?.querySelector('img')?.alt || item?.textContent?.trim()
     if (!name) return
     start = { x: event.clientX, y: event.clientY }
+    primeSpeech()
     timer = window.setTimeout(() => {
       timer = 0
       heard = true
@@ -480,7 +504,12 @@ export function cenaActorPoseArt(
       48,
       `<g transform="translate(4 4)">${actorPicture(svgDataUrl(CENA_ZAPPY_POSES[pose === 2 ? 1 : 0]))}</g>`,
     )
-  if (asset.kind === 'model3d') return MOLDA_PIECE_ICON
+  if (asset.kind === 'model3d') {
+    const picture = cenaModelPicture(asset)
+    return picture === MOLDA_PIECE_ICON
+      ? MOLDA_PIECE_ICON
+      : svg(48, `<g transform="translate(4 4)">${actorPicture(picture)}</g>`)
+  }
   if (asset.kind !== 'image' || !asset.dataUrl) return null
   const { width, height } = asset
   const frameW = asset.sprite?.frameW

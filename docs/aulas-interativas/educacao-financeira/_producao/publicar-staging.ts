@@ -67,11 +67,28 @@ if (action === 'language') {
     )
   }
 } else if (action === 'libraries') {
-  const libraries = catalog.libraries.map((library: any) => ({
-    id: read(resolve(cache, 'imports', basename(library.files[0]) + '.json')).libraryId,
-    activities: library.activities,
-    requestId: crypto.randomUUID(),
-  }))
+  const libraries = catalog.libraries.map((library: any) => {
+    const receipt = read(resolve(cache, 'imports', basename(library.files[0]) + '.json'))
+    const ids: string[] = []
+    if (library.slug === 'educacao-financeira-faisca-basico') {
+      const manifest = read(resolve(root, library.files[0]))
+      const keys = new Set(manifest.activities.map((a: { key: string }) => a.key))
+      for (const item of receipt.items) {
+        if (!keys.delete(item.key)) throw Error('Chave inesperada no recibo da Faísca')
+        ids.push(item.activityId)
+      }
+      if (keys.size || ids.length !== 9 || new Set(ids).size !== 9) {
+        throw Error('Recibo incompleto ou duplicado na Faísca')
+      }
+    }
+    return {
+      id: receipt.libraryId,
+      slug: library.slug,
+      activities: library.activities,
+      ids,
+      requestId: crypto.randomUUID(),
+    }
+  })
   save(
     resolve(cache, 'publication/libraries.json'),
     await call({ action: 'publish-libraries', libraries }),

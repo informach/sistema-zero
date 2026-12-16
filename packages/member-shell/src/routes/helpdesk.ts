@@ -1,5 +1,6 @@
 import 'server-only'
 import {
+  CUSTOMER_TICKET_QUEUES,
   TICKET_CATEGORIES,
   TICKET_PURPOSES,
   TICKET_STATUSES,
@@ -16,9 +17,12 @@ export type HelpdeskRoutes = ReturnType<typeof createHelpdeskRoutes>
 const UUID = z.string().uuid()
 const TicketStatus = z.enum(TICKET_STATUSES)
 const TicketCategory = z.enum(TICKET_CATEGORIES)
+// Lote 6 (16/12/2026): fila do cliente, opcional. O Kids não manda; o Helpdesk converte.
+const TicketQueue = z.enum(CUSTOMER_TICKET_QUEUES)
 const TicketListQuery = z
   .object({
     status: TicketStatus.optional(),
+    queue: TicketQueue.optional(),
     limit: z.coerce.number().int().min(1).max(50).optional(),
     cursor: z.string().min(1).max(256).optional(),
   })
@@ -31,6 +35,7 @@ const TicketCreateBody = z
     category: TicketCategory.optional(),
     // P1-14: canal próprio (cobrança, privacidade, denúncia); o Helpdesk classifica no servidor.
     purpose: z.enum(TICKET_PURPOSES).optional(),
+    queue: TicketQueue.optional(),
   })
   .strict()
 const TicketMessageBody = z
@@ -97,6 +102,7 @@ export function createHelpdeskRoutes(deps: {
       const url = new URL(req.url)
       const parsed = TicketListQuery.safeParse({
         status: url.searchParams.get('status') ?? undefined,
+        queue: url.searchParams.get('queue') ?? undefined,
         limit: url.searchParams.get('limit') ?? undefined,
         cursor: url.searchParams.get('cursor') ?? undefined,
       })

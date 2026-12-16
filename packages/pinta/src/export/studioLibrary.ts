@@ -523,6 +523,16 @@ export interface PintaGallerySummary {
   regionalWorld?: true
   /** Requested only by hosts choosing a portable image; omitted for historical JS callers. */
   imageSelection?: PintaImageSelectionSummary
+  /**
+   * Os números que o cartão mostra ("Personagem · 4 quadros", "Cenário · 1180 × 600"), lidos do
+   * registro sem desenhar nada (16/12/2026, janelas do Estúdio por faixa). Só os que se aplicam.
+   */
+  frames?: number
+  width?: number
+  height?: number
+  tiles?: number
+  cols?: number
+  rows?: number
 }
 
 export type ExportForStudioResult =
@@ -704,9 +714,39 @@ export async function listGalleryForStudio(
       ...(includeImageSelection && regionalWorldSource(asset, byId, dependencies)
         ? { regionalWorld: true as const }
         : {}),
+      ...galleryCardFacts(asset),
     })
   }
   return summaries
+}
+
+/** Os números do cartão, do próprio registro (nada é desenhado nem exportado). */
+function galleryCardFacts(
+  asset: PintaWorkshopAsset,
+): Pick<PintaGallerySummary, 'frames' | 'width' | 'height' | 'tiles' | 'cols' | 'rows'> {
+  if (isWorkshopRegion(asset) || !isLegacyWorkshopAsset(asset)) return {}
+  switch (asset.kind) {
+    case 'map-set':
+      return galleryCardFacts(asset.map)
+    case 'pixel-sprite':
+    case 'vector-sprite':
+      return {
+        frames: asset.animations.reduce((total, { frames }) => total + frames.length, 0),
+        width: asset.frameWidth,
+        height: asset.frameHeight,
+      }
+    case 'pixel-background': {
+      const first = asset.cels[0]
+      return first ? { width: first.width, height: first.height } : {}
+    }
+    case 'vector-background':
+      return { width: asset.width, height: asset.height }
+    case 'tileset':
+    case 'vector-tileset':
+      return { tiles: asset.tiles.length, width: asset.tileSize, height: asset.tileSize }
+    case 'tilemap':
+      return { cols: asset.cols, rows: asset.rows }
+  }
 }
 
 /**

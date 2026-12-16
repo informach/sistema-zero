@@ -602,7 +602,7 @@ function SuasCriacoes({
     <section aria-labelledby="explorador-criacoes" className="flex flex-col gap-4">
       <div className="flex flex-wrap items-center gap-4">
         <h2 id="explorador-criacoes" className="sz-display text-3xl">
-          {construtor ? 'Meus projetos' : 'Suas criações'}
+          {construtor ? 'Meus projetos' : 'Minhas criações'}
         </h2>
         <Link
           href="/criar"

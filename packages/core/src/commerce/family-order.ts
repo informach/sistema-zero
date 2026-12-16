@@ -856,6 +856,110 @@ export const FamilyAccountSubscribeOrderRequestSchema = z.strictObject({
 export type FamilyAccountSubscribeOrderRequest = z.infer<
   typeof FamilyAccountSubscribeOrderRequestSchema
 >
+
+/**
+ * Incluir uma criança extra depois de assinar (Mesa da família, lote 6). Só quem paga a assinatura
+ * (`manage_billing`) e com login recente. A família e a licença da base vêm do Auth e do Members
+ * (`checkout_scope` + cobertura), nunca do corpo: o corpo só diz quantas crianças entram. A
+ * cotação é a do Catalog para a base vigente (`coTerm`: o valor pelos dias que faltam e o mesmo fim
+ * da base). Na mensal, a extra passa a acompanhar a mensalidade depois do pagamento; na anual,
+ * termina com a base.
+ */
+export const FamilyAccountExtraQuoteRequestSchema = z.strictObject({
+  extras: z.number().int().min(1).max(FAMILY_EXTRA_PROFILES_MAX),
+})
+export type FamilyAccountExtraQuoteRequest = z.infer<typeof FamilyAccountExtraQuoteRequestSchema>
+
+/**
+ * Recusas da criança extra, com o motivo por extenso na `message` (409, `error.code` é um destes).
+ * `BILLING_ONLY`: a conta não paga a assinatura da família; `LIMIT`: passaria de 3 extras;
+ * `QUOTE_EXPIRED`: a cotação venceu antes do pedido; `BASE_OVERDUE`: a mensalidade tem pagamento
+ * pendente ou recusado; `NEXT_CHARGE_TOO_CLOSE`: a próxima mensalidade sai em menos de 2 dias
+ * (a Efí não muda o valor tão perto da cobrança); `BASE_NOT_CURRENT`: não há assinatura vigente que
+ * receba a extra por aqui.
+ */
+export const FAMILY_EXTRA_REFUSAL_CODES = [
+  'FAMILY_EXTRA_BILLING_ONLY',
+  'FAMILY_EXTRA_LIMIT',
+  'FAMILY_EXTRA_QUOTE_EXPIRED',
+  'FAMILY_EXTRA_BASE_OVERDUE',
+  'FAMILY_EXTRA_NEXT_CHARGE_TOO_CLOSE',
+  'FAMILY_EXTRA_BASE_NOT_CURRENT',
+] as const
+export type FamilyExtraRefusalCode = (typeof FAMILY_EXTRA_REFUSAL_CODES)[number]
+
+/**
+ * A cotação da criança extra vista pela conta. `plano`: a forma de pagamento da base vigente (a
+ * extra acompanha). `base`: até quando a base vai e quantas extras ela já tem. Cada componente é
+ * uma criança, com o valor pelos dias que faltam (`netCents`) sobre o preço cheio (`grossCents`):
+ * `remainingDays` de `referenceDays`. `monthlyCents`: na mensal, quanto cada extra soma à
+ * mensalidade a partir da próxima cobrança (`null` na anual). `joinsMonthly`: a extra entra na
+ * mensalidade depois do pagamento (`false` na anual e no mês pago pelo crédito do curso, em que ela
+ * termina com o período).
+ */
+export const FamilyAccountExtraQuoteViewSchema = z.strictObject({
+  plano: z.enum(['mensal', 'anual']),
+  quoteId: id,
+  checkoutContextId: id,
+  expiresAt: InstantSchema,
+  base: z.strictObject({
+    endsAt: InstantSchema,
+    extrasActive: z.number().int().min(0).max(FAMILY_EXTRA_PROFILES_MAX),
+    extrasAvailable: z.number().int().min(0).max(FAMILY_EXTRA_PROFILES_MAX),
+  }),
+  components: z
+    .array(
+      z.strictObject({
+        componentId: id,
+        description: z.string().min(1).max(500),
+        grossCents: CentsSchema,
+        discountCents: CentsSchema,
+        netCents: positiveCents,
+        endsAt: InstantSchema,
+        remainingDays: z.number().int().min(1).max(366),
+        referenceDays: z.number().int().min(1).max(366),
+        terms: CommercialTermsSchema,
+        guaranteeDays: z.number().int().min(0).max(365),
+        paymentMethods: subscribeMethods,
+      }),
+    )
+    .min(1)
+    .max(FAMILY_EXTRA_PROFILES_MAX),
+  totalCents: positiveCents,
+  /** Os meios que servem a todas as crianças da cotação. */
+  paymentMethods: subscribeMethods,
+  monthlyCents: positiveCents.nullable(),
+  joinsMonthly: z.boolean(),
+})
+export type FamilyAccountExtraQuoteView = z.infer<typeof FamilyAccountExtraQuoteViewSchema>
+
+/**
+ * O pedido da criança extra: a cotação da `extra-quote`, o aceite de cada criança (versão e hash
+ * dos termos mostrados), o pagador e o meio. Cobrança única (Pix ou cartão, conforme os meios da
+ * cotação). O acompanhamento é o `subscribe-status`; a resposta é o mesmo
+ * `FamilyAccountSubscribeOrderViewSchema`.
+ */
+export const FamilyAccountExtraOrderRequestSchema = z.strictObject({
+  idempotencyKey: id,
+  quoteId: id,
+  checkoutContextId: id,
+  acceptances: z
+    .array(
+      z.strictObject({
+        componentId: id,
+        termsVersion: z.string().min(1).max(100),
+        termsSha256: Sha256Schema,
+      }),
+    )
+    .min(1)
+    .max(FAMILY_EXTRA_PROFILES_MAX),
+  payer: FamilyOrderPayerSchema.omit({ email: true }),
+  payment: z.discriminatedUnion('kind', [
+    z.strictObject({ kind: z.literal('pix') }),
+    FamilyOrderCardSchema.extend({ kind: z.literal('card') }),
+  ]),
+})
+export type FamilyAccountExtraOrderRequest = z.infer<typeof FamilyAccountExtraOrderRequestSchema>
 /**
  * Ingresso da oficina oficial pela CONTA do Família (proposta Família, Etapa 4; proposta técnica
  * 08, seção 10). A cotação reserva a vaga da criança escolhida (a operação dá a idempotência da

@@ -3,6 +3,7 @@ import json,sys,uuid,os,base64,time
 from pathlib import Path
 from datetime import datetime,timezone
 from playwright.sync_api import sync_playwright
+from contagem_publicacao import conferir_ativas, conferir_contagem
 
 ROOT=Path(__file__).resolve().parents[4]
 CACHE=ROOT/'.cache/olitef'
@@ -112,12 +113,13 @@ def run(context,action):
     elif action=='catalogue-audit':
         libraries=[];tracks=[]
         for l in catalog['libraries']:
-            identity=read(CACHE/'imports'/(Path(l['files'][0]).name+'.json'))['libraryId']
+            receipt=read(CACHE/'imports'/(Path(l['files'][0]).name+'.json'))
+            identity=receipt['libraryId']
             current=call('/api/activity-library/libraries/'+identity)
-            assert current['state'] in ['draft','published'] and current['activityCount']==l['activities']
-            assert 0 <= current['publishedActivityCount'] <= current['activityCount']
-            if current['state']=='published':assert current['publishedActivityCount']==current['activityCount']
-            libraries.append({k:current[k] for k in ['id','title','state','activityCount','publishedActivityCount','version']})
+            conferir_contagem(l,current)
+            if current['state']=='published' and l['slug'] in ('educacao-financeira-faisca-basico','educacao-financeira-faisca-intermediario','educacao-financeira-faisca-avancado'):
+                conferir_ativas(call,current,receipt,read(ROOT/l['files'][0]))
+            libraries.append({k:current[k] for k in ['id','slug','title','state','activityCount','publishedActivityCount','version']})
         for path in sorted((CACHE/'tracks').glob('*.json')):
             expected=read(path)[0];current=call('/api/members/faixas/trilhas/'+expected['id'])
             assert current['status'] in ['draft','published'] and [(i['kind'],i['id']) for i in current['items']]==[(i['kind'],i['id']) for i in expected['items']]

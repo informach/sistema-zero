@@ -1,3 +1,4 @@
+import { creatorBandLayout } from '@sistemazero/core/creator-tools'
 import { useCreatorPresentation } from '@sistemazero/ui/creator-presentation'
 import { type CSSProperties, useId, useMemo, useRef, useState, useSyncExternalStore } from 'react'
 import { useStore } from 'zustand'
@@ -63,6 +64,7 @@ import { ScenePaletteLibrary } from './ScenePaletteLibrary'
 import { SceneRigPanel } from './SceneRigPanel'
 import { SceneSaveProtection } from './SceneSaveProtection'
 import { SceneSelectionModes } from './SceneSelectionModes'
+import { SceneShapeIcon } from './SceneShapeIcon'
 import { SceneSolidCutBar } from './SceneSolidCutBar'
 import { SceneStorageNotice } from './SceneStorageNotice'
 import { SceneTile } from './SceneTile'
@@ -110,7 +112,8 @@ export function SceneWorkshop({
   canResyncToStudio?: (id: string) => Promise<boolean>
 }) {
   // Faísca (proposta visual de 11/12/2026): só o Modelar; pintar faces e animar ficam para depois.
-  const faisca = useCreatorPresentation()?.band === 'faisca'
+  const band = useCreatorPresentation()?.band
+  const faisca = band === 'faisca'
   const workshop = useSceneWorkshop(editor)
   const sheetView = useScenePaintSheetView()
   const sheetOpen = workshop.area === 'sheet' || workshop.area === 'uv'
@@ -131,6 +134,7 @@ export function SceneWorkshop({
     onFailure: (message) => setWorkshopMessage(message ?? COPY.editor.studioSyncFailed),
   })
   const { mode, changeMode } = workshop
+  const simpleLayout = mode === 'model' ? creatorBandLayout(band) : null
   const { can } = useMoldaToolAccess()
   const editingComponents =
     mode === 'model' &&
@@ -452,8 +456,20 @@ export function SceneWorkshop({
       {COPY.editor.model.isolation.toggle}
     </Button>
   )
+  const paletteLibrary = (
+    <RequiresTool family="model.finish">
+      <div className="mx-1 mb-3 rounded-xl border border-mld-border bg-mld-surface p-3">
+        <ScenePaletteLibrary
+          palette={document}
+          busy={workshop.paint.drawing || workshop.paint.busy}
+          apply={(next) => workshop.run((source) => setScenePalette(source, next))}
+        />
+      </div>
+    </RequiresTool>
+  )
   return (
     <section
+      data-mld-montar={simpleLayout ?? undefined}
       data-molda-theme={theme}
       aria-label={copy.title}
       onClickCapture={(event) => {
@@ -675,7 +691,16 @@ export function SceneWorkshop({
         help={<SceneFirstSteps key={document.id} compact inline context={mode} />}
         editor={editor}
         name={document.name}
-        tabs={faisca ? undefined : <SceneModeTabs mode={mode} onChange={changeMode} />}
+        tabs={
+          faisca ? (
+            <span className="mld-montar-title mld-display">
+              <SceneShapeIcon kind="box" />
+              Molda
+            </span>
+          ) : (
+            <SceneModeTabs mode={mode} onChange={changeMode} />
+          )
+        }
         onExit={onExit}
         beforeExit={() => studioSync.prepareExit(editor.getState().savedAsset)}
         backup={backup}
@@ -845,9 +870,10 @@ export function SceneWorkshop({
               <div className="mld-stage-viewport" data-mode={mode}>
                 {/* As ferramentas de OLHAR flutuam no alto do palco em dois cartões brancos. */}
                 <div className="mld-stage-toolbar">
-                  {mode === 'model' && !workshop.rigDraft && can('model.components') && (
-                    <SceneSelectionModes workshop={workshop} />
-                  )}
+                  {mode === 'model' &&
+                    !simpleLayout &&
+                    !workshop.rigDraft &&
+                    can('model.components') && <SceneSelectionModes workshop={workshop} />}
                   {mode === 'animation' && (
                     <label
                       className="mld-float mld-previous-pose mld-auto-key"
@@ -1170,6 +1196,7 @@ export function SceneWorkshop({
               />
             ) : (
               <SceneInspectorSections
+                activeTool={workshop.tool}
                 mode={mode}
                 overview={
                   mode === 'animation' ? (
@@ -1268,20 +1295,13 @@ export function SceneWorkshop({
                   </div>
                 ) : (
                   <>
-                    <RequiresTool family="model.finish">
-                      <div className="mx-1 mb-3 rounded-xl border border-mld-border bg-mld-surface p-3">
-                        <ScenePaletteLibrary
-                          palette={document}
-                          busy={workshop.paint.drawing || workshop.paint.busy}
-                          apply={(next) => workshop.run((source) => setScenePalette(source, next))}
-                        />
-                      </div>
-                    </RequiresTool>
+                    {!simpleLayout && paletteLibrary}
                     <SceneNodeProperties
                       workshop={workshop}
                       booleanTools={booleanTools}
                       viewport={exportViewport}
                     />
+                    {simpleLayout && paletteLibrary}
                   </>
                 )}
               </SceneInspectorSections>

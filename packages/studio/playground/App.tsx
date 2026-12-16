@@ -100,6 +100,43 @@ const pintaDrawingsDemo: StudioPintaDrawingSummary[] = [
     thumbDataUrl: PINTA_DEMO_SVG,
     projectName: 'jogo-demo',
   },
+  // Personagens e um cenário a mais para a gaveta da Cena Viva parecer a do canvas.
+  ...(
+    [
+      [
+        'pg-gato',
+        'gato-laranja',
+        'sprite',
+        '<circle cx="32" cy="36" r="20" fill="#f59e0b"/><path d="M14 22l6-14 8 10zM50 22l-6-14-8 10z" fill="#f59e0b"/><circle cx="25" cy="34" r="3" fill="#1b2547"/><circle cx="39" cy="34" r="3" fill="#1b2547"/>',
+      ],
+      [
+        'pg-robo',
+        'robo-do-leo',
+        'sprite',
+        '<rect x="14" y="18" width="36" height="34" rx="8" fill="#94a3b8"/><rect x="29" y="6" width="6" height="12" fill="#64748b"/><circle cx="25" cy="33" r="5" fill="#22d3ee"/><circle cx="39" cy="33" r="5" fill="#22d3ee"/>',
+      ],
+      [
+        'pg-estrela',
+        'estrela-azul',
+        'sprite',
+        '<path d="M32 6l7 16 17 2-13 11 4 17-15-9-15 9 4-17-13-11 17-2z" fill="#3b82f6"/>',
+      ],
+      [
+        'pg-neve',
+        'noite-de-neve',
+        'background',
+        '<rect width="64" height="64" fill="#1e3a8a"/><rect y="44" width="64" height="20" fill="#e0f2fe"/><circle cx="12" cy="12" r="2" fill="#fff"/><circle cx="40" cy="20" r="2" fill="#fff"/><circle cx="52" cy="8" r="2" fill="#fff"/>',
+      ],
+    ] as const
+  ).map(([id, name, role, body], i) => ({
+    id,
+    name,
+    role,
+    updatedAt: Date.now() - (i + 3) * 60_000,
+    thumbDataUrl: `data:image/svg+xml;utf8,${encodeURIComponent(
+      `<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">${body}</svg>`,
+    )}`,
+  })),
   {
     id: 'pg-mapa',
     name: 'mapa-sem-miniatura',
@@ -115,6 +152,8 @@ const pintaDrawingsDemo: StudioPintaDrawingSummary[] = [
  * dentro do preview, sob a CSP. O import grava na biblioteca pessoal, como o host.
  */
 const moldaLibraryDemo: StudioMoldaLibraryAdapter = {
+  // O + da gaveta da Cena Viva: o host abriria o Molda numa aba nova.
+  openEditor: () => console.info('[playground] abrir o Molda'),
   async list() {
     await new Promise((r) => setTimeout(r, 200))
     return [
@@ -185,6 +224,8 @@ const moldaLibraryDemo: StudioMoldaLibraryAdapter = {
 }
 
 const pintaLibraryDemo: StudioPintaLibraryAdapter = {
+  // O + da gaveta da Cena Viva: o host abriria o Pinta numa aba nova.
+  openEditor: () => console.info('[playground] abrir o Pinta'),
   async list() {
     await new Promise((r) => setTimeout(r, 300))
     return pintaDrawingsDemo
@@ -397,6 +438,15 @@ function EditorScreen({
                   state.project.installedExtensions.some(
                     (extension) => extension.id === 'cena-viva',
                   ),
+                // As janelas "Trazer do Pinta/Molda" por faixa, como o host liga.
+                construtor:
+                  PLAYGROUND_PEDAGOGICAL_BAND === 'construtor' ||
+                  PLAYGROUND_PEDAGOGICAL_BAND === 'inventor',
+                inventor: PLAYGROUND_PEDAGOGICAL_BAND === 'inventor',
+                arquiteto:
+                  PLAYGROUND_PEDAGOGICAL_BAND === 'arquiteto' ||
+                  PLAYGROUND_PEDAGOGICAL_BAND === 'visionario' ||
+                  PLAYGROUND_PEDAGOGICAL_BAND === 'realizador',
               }
             : isPro
               ? { professional: true }

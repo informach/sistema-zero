@@ -106,7 +106,7 @@ describe('ListCatalogService (catálogo "Todos os cursos")', () => {
     expect(bySlug.get('tipo-errado')?.salesPageUrl).toBeNull()
   })
 
-  test('expõe os campos do card (título/subtítulo/capa) sem progresso', async () => {
+  test('cartão adulto sem aulas publicadas informa zero e omite o progresso', async () => {
     const { courses, entitlements, service } = build()
     const publishedCourse = makeCourse({
       slug: 'curso',
@@ -122,6 +122,7 @@ describe('ListCatalogService (catálogo "Todos os cursos")', () => {
     expect(view).toEqual({
       courseId: publishedCourse.id,
       courseSlug: 'curso',
+      lessonsCount: 0,
       title: 'Curso',
       subtitle: 'Sub',
       coverImageUrl: 'https://cdn.example.com/capa.webp',

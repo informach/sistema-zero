@@ -7,7 +7,7 @@ import { exportProjectSource } from './sourceExport'
 // Lote 7 da missão (seção 14, "builds reproduzíveis", 21/11/2026).
 const graph: Record<string, ApprovedLockPackage> = {
   'node_modules/vite': {
-    version: '8.1.6',
+    version: '8.1.7',
     dependencies: { rolldown: '1.0.0' },
     optionalDependencies: { fsevents: '~2.3.3' },
     peerDependencies: { less: '*' },
@@ -29,7 +29,7 @@ describe('a trava tirada do grafo aprovado', () => {
         manifest({
           name: 'meu-jogo',
           dependencies: { three: '0.184.0' },
-          devDependencies: { vite: '8.1.6' },
+          devDependencies: { vite: '8.1.7' },
         }),
         graph,
       ) ?? 'null',
@@ -38,7 +38,7 @@ describe('a trava tirada do grafo aprovado', () => {
     expect(lock.packages['']).toEqual({
       name: 'meu-jogo',
       dependencies: { three: '0.184.0' },
-      devDependencies: { vite: '8.1.6' },
+      devDependencies: { vite: '8.1.7' },
     })
     expect(Object.keys(lock.packages).sort()).toEqual(
       [
@@ -83,14 +83,14 @@ describe('a trava tirada do grafo aprovado', () => {
       { workspaces: ['packages/*'] },
     ])
       expect(
-        approvedLockFor(manifest({ devDependencies: { vite: '8.1.6' }, ...field }), graph),
+        approvedLockFor(manifest({ devDependencies: { vite: '8.1.7' }, ...field }), graph),
       ).toBeNull()
   })
 
   it('uma indireta obrigatória que falta no grafo derruba a trava inteira', () => {
     const missing = { ...graph }
     delete missing['node_modules/rolldown']
-    expect(approvedLockFor(manifest({ devDependencies: { vite: '8.1.6' } }), missing)).toBeNull()
+    expect(approvedLockFor(manifest({ devDependencies: { vite: '8.1.7' } }), missing)).toBeNull()
   })
 
   // Revisão final do lote 7: as marcas são calculadas para ESTE projeto, não copiadas do runtime.
@@ -119,7 +119,7 @@ describe('a trava tirada do grafo aprovado', () => {
     })
 
     it('o par opcional fica fora; o binário só alcançado pelo desenvolvimento e por opcional leva as duas', () => {
-      const lock = lockOf({ devDependencies: { vite: '8.1.6' } })
+      const lock = lockOf({ devDependencies: { vite: '8.1.7' } })
       expect(lock.packages['node_modules/less']).toBeUndefined()
       expect(lock.packages['node_modules/@rolldown/binding-linux-x64-gnu']).toEqual({
         version: '1.0.0',

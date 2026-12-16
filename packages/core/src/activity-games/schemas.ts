@@ -9,6 +9,7 @@ import {
   faiscaNetFoldsCube,
   faiscaTopView,
 } from './avancado-geometria'
+import { cenaDecisao } from './cenas-decisoes'
 import {
   card,
   cardSolution,
@@ -21,6 +22,7 @@ import {
   type FaiscaCardOption,
   paperMark,
 } from './comum'
+import { decisaoValida, jogadaDecisao } from './decisoes'
 import {
   EXPLORADOR_CONFIGS,
   EXPLORADOR_LOGICA,
@@ -32,7 +34,30 @@ import {
   type ExploradorMechanic,
   isExploradorMechanic,
 } from './explorador'
+import {
+  createFaiscaFinPlay,
+  FAISCA_FIN_PLAYS,
+  FAISCA_FIN_SOLUTIONS,
+  type FaiscaFinConfig,
+  faiscaCofrinhoConfig,
+  faiscaFinAnswered,
+  faiscaFinConfigIssue,
+  faiscaFinPlayIssue,
+  faiscaFinSolutionIssue,
+  faiscaMercadoConfig,
+  faiscaMochilaConfig,
+  faiscaPotesConfig,
+} from './financas-schemas'
 import { type FaiscaCell, faiscaFittingTurns, faiscaPlacedCells } from './geometry'
+import {
+  etapaDoPlano,
+  jogadaDoPlano,
+  movimentoInvalido,
+  movimentoVazio,
+  pecaDoPlano,
+  prontoNoPlano,
+  regraDoPlano,
+} from './planejamento'
 
 export type ExploradorShape = (typeof EXPLORADOR_SHAPES)[number]
 export type ExploradorArrow = (typeof EXPLORADOR_ARROWS)[number]
@@ -90,6 +115,13 @@ export const FAISCA_GAME_MECHANICS = [
   'moldes',
   // Explorador (7–8 anos): uma mecânica por jogo, na pasta `explorador/`.
   ...EXPLORADOR_MECHANICS,
+  // Educação financeira · Básico: quatro brinquedos de dinheiro (`financas-schemas.ts`).
+  'mercado',
+  'mochila',
+  'cofrinho',
+  'potes',
+  'decisoes',
+  'planejamento',
 ] as const
 export type FaiscaGameMechanic = (typeof FAISCA_GAME_MECHANICS)[number]
 
@@ -1159,7 +1191,35 @@ function configIssues(config: z.infer<typeof faiscaGameConfigUnion>): [string[],
     } else if (!options.includes(config.cubes.length))
       return [['options'], 'As cartas precisam incluir a quantidade de cubinhos.']
   }
+  if (config.mechanic === 'planejamento') {
+    if (config.card && (config.steps.length !== 1 || config.steps[0]?.mode !== 'comparar'))
+      return [['card'], 'O cartão abre uma comparação.']
+    for (const step of config.steps) {
+      if (
+        ['cesta', 'plano', 'dividir'].includes(step.mode) &&
+        (!step.coins || step.options.some((x) => !x.pieces[0]?.value))
+      )
+        return [['steps'], 'Indique a carteira e os preços.']
+      if (
+        step.mode === 'dividir' &&
+        (step.options.length > 3 ||
+          step.options.reduce((a, b) => a + (b.pieces[0]?.value ?? 0), 0) > (step.coins ?? 0))
+      )
+        return [['steps'], 'A divisão precisa caber na carteira.']
+      if (step.mode === 'comparar' && step.options.length < 2)
+        return [['steps'], 'Compare pelo menos duas opções.']
+    }
+    return null
+  }
+  if (config.mechanic === 'decisoes') return null
+  if (isFaiscaFinConfig(config)) return faiscaFinConfigIssue(config)
   return avancadoIssues(config)
+}
+
+const FIN = new Set<string>(['mercado', 'mochila', 'cofrinho', 'potes'])
+/** Os jogos de dinheiro (Educação financeira · Faísca), que moram em `financas-schemas.ts`. */
+export function isFaiscaFinConfig(config: { mechanic: string }): config is FaiscaFinConfig {
+  return FIN.has(config.mechanic)
 }
 
 /** As validações dos brinquedos novos do Avançado. */
@@ -1285,6 +1345,25 @@ const faiscaGameConfigUnion = z.discriminatedUnion('mechanic', [
   fotos,
   moldes,
   ...EXPLORADOR_CONFIGS,
+  z
+    .strictObject({
+      mechanic: z.literal('planejamento'),
+      steps: z.array(etapaDoPlano).min(1).max(4).readonly(),
+      card: card.optional(),
+    })
+    .readonly(),
+  z
+    .strictObject({
+      mechanic: z.literal('decisoes'),
+      game: int(1, 17),
+      round: int(1, 3),
+      card: z.never().optional(),
+    })
+    .readonly(),
+  faiscaMercadoConfig,
+  faiscaMochilaConfig,
+  faiscaCofrinhoConfig,
+  faiscaPotesConfig,
 ])
 export const FaiscaGameConfigSchema = faiscaGameConfigUnion
   .superRefine((config, ctx) => {
@@ -1511,6 +1590,24 @@ export const FaiscaGameSolutionSchema = z
       })
       .readonly(),
     ...EXPLORADOR_SOLUTIONS,
+    z
+      .strictObject({
+        mechanic: z.literal('planejamento'),
+        rules: z.array(regraDoPlano).max(4).readonly(),
+        explanation,
+        card: cardSolution.optional(),
+      })
+      .readonly(),
+    z
+      .strictObject({
+        mechanic: z.literal('decisoes'),
+        accepted: z.array(int(0, 4)).min(1).max(5).refine(unique).readonly(),
+        hint: explanation,
+        explanation,
+        card: z.never().optional(),
+      })
+      .readonly(),
+    ...FAISCA_FIN_SOLUTIONS,
   ])
   .readonly()
 export type FaiscaGameSolution = z.infer<typeof FaiscaGameSolutionSchema>
@@ -1790,6 +1887,9 @@ export const FaiscaGamePlaySchema = z.discriminatedUnion('mechanic', [
     })
     .readonly(),
   ...EXPLORADOR_PLAYS,
+  jogadaDecisao,
+  jogadaDoPlano,
+  ...FAISCA_FIN_PLAYS,
 ])
 export type FaiscaGamePlay = z.infer<typeof FaiscaGamePlaySchema>
 export type FaiscaGamePlayOf<M extends FaiscaGameMechanic> = Extract<
@@ -2249,6 +2349,10 @@ function faiscaCardOptionsIssue(config: z.infer<typeof faiscaGameConfigUnion>): 
   // O Explorador confere as próprias alternativas (na `configIssue` da mecânica).
   if (isExploradorGame(config)) return null
   for (const option of config.card?.options ?? []) {
+    if (option.kind === 'compra' && config.mechanic !== 'planejamento')
+      return 'Compra só no planejamento.'
+    if (config.mechanic === 'planejamento' && option.kind !== 'numero' && option.kind !== 'compra')
+      return 'Use números ou compras no cartão.'
     if (option.kind === 'numero') {
       if (option.value > 20) return 'Na Faísca, as cartas vão até 20.'
       continue
@@ -2439,6 +2543,34 @@ export function faiscaGameSolutionIssue(
   }
   if (isExploradorGame(config))
     return exploradorLogica(config).solutionIssue?.(config, solution) ?? null
+  if (config.mechanic === 'decisoes' && solution.mechanic === 'decisoes') {
+    const { options } = cenaDecisao(config)
+    return solution.accepted.some((i) => !options[i]) || solution.accepted.length === options.length
+      ? 'Confira as alternativas da decisão.'
+      : null
+  }
+  if (config.mechanic === 'planejamento' && solution.mechanic === 'planejamento') {
+    if (solution.rules.length !== (config.card ? 0 : config.steps.length))
+      return 'Confira as etapas da missão.'
+    for (const [i, rule] of solution.rules.entries()) {
+      const step = config.steps[i]
+      if (!step) return 'Etapa desconhecida.'
+      for (const a of rule.accepted) {
+        const move =
+          step.mode === 'dividir'
+            ? { ...movimentoVazio(), amounts: a }
+            : {
+                ...movimentoVazio(),
+                picks: a,
+                trials: step.mode === 'comparar' ? step.options.map((_, i) => i) : [],
+              }
+        if (movimentoInvalido(step, move) || !prontoNoPlano(step, move))
+          return 'Resposta incompatível com a missão.'
+      }
+    }
+    return null
+  }
+  if (isFaiscaFinConfig(config)) return faiscaFinSolutionIssue(config, solution as never)
   if (config.mechanic === 'ninhos' && solution.mechanic === 'ninhos') {
     const room = config.nests * (config.perNest ?? 1)
     const expected =
@@ -2772,6 +2904,15 @@ export function createFaiscaGameState(config: FaiscaGameConfig): ActivityFaiscaG
         return { mechanic: 'fotos', orders: [] }
       case 'moldes':
         return { mechanic: 'moldes', marked: [], folded: [] }
+      case 'mercado':
+      case 'mochila':
+      case 'cofrinho':
+      case 'potes':
+        return createFaiscaFinPlay(config)
+      case 'decisoes':
+        return { mechanic: 'decisoes', moves: [], answer: null, prediction: null }
+      case 'planejamento':
+        return { mechanic: 'planejamento', step: 0, moves: config.steps.map(movimentoVazio) }
     }
   })()
   const extra = {
@@ -3027,9 +3168,27 @@ export function parseFaiscaGameState(
     )
       fail('Foto desconhecida.')
   }
+  if (
+    config.mechanic === 'decisoes' &&
+    play.mechanic === 'decisoes' &&
+    !decisaoValida(cenaDecisao(config), play, config.round)
+  )
+    fail('A jogada não cabe nesta rodada.')
+  if (config.mechanic === 'planejamento' && play.mechanic === 'planejamento') {
+    if (
+      play.moves.length !== config.steps.length ||
+      !config.steps[play.step] ||
+      play.moves.some((m, i) => !config.steps[i] || movimentoInvalido(config.steps[i], m))
+    )
+      fail('A jogada não cabe no plano.')
+  }
   avancadoPlayIssue(config, play, fail)
   if (isExploradorGame(config)) {
     const issue = exploradorLogica(config).playIssue?.(config, play)
+    if (issue) fail(issue)
+  }
+  if (isFaiscaFinConfig(config)) {
+    const issue = faiscaFinPlayIssue(config, play as never)
     if (issue) fail(issue)
   }
   return state
@@ -3192,5 +3351,24 @@ export function isFaiscaGameAnswered(config: FaiscaGameConfig, raw: unknown): bo
       return play.orders.length > 0 || (state.done ?? 0) > 0
     case 'moldes':
       return play.marked.length > 0 || (state.done ?? 0) > 0
+    case 'mercado':
+    case 'mochila':
+    case 'cofrinho':
+    case 'potes':
+      return faiscaFinAnswered(play)
+    case 'decisoes':
+      return (
+        config.mechanic === 'decisoes' &&
+        play.answer !== null &&
+        decisaoValida(cenaDecisao(config), play, config.round)
+      )
+    case 'planejamento':
+      return (
+        config.mechanic === 'planejamento' &&
+        config.steps.every((step, i) => {
+          const move = play.moves[i]
+          return move && prontoNoPlano(step, move)
+        })
+      )
   }
 }

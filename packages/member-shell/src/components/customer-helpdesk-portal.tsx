@@ -18,7 +18,9 @@ import {
   type CustomerTicketDetail,
   type CustomerTicketMessageView,
   type CustomerTicketPage,
+  type CustomerTicketQueue,
   type CustomerTicketView,
+  customerTicketQueueTarget,
   TICKET_PURPOSE_LABELS,
   TICKET_PURPOSES,
   type TicketPurpose,
@@ -95,6 +97,7 @@ export function CustomerHelpdeskPortal({
   parentAreaHref,
   headingLevel = 'h1',
   initialPurpose = 'support',
+  initialQueue,
 }: {
   initialPage?: CustomerTicketPage
   initialLoadFailed?: boolean
@@ -104,8 +107,15 @@ export function CustomerHelpdeskPortal({
   headingLevel?: 'h1' | 'h2'
   /** P1-14: canal já escolhido por um atalho (ex.: "Denúncia ou segurança" na Ajuda dos pais). */
   initialPurpose?: TicketPurpose
+  /**
+   * Lote 6 (Família, 16/12/2026): fila escolhida num cartão "Falar com a equipe". Abre o
+   * formulário com Canal e Categoria já marcados (`customerTicketQueueTarget`); vence o
+   * `initialPurpose`. Ausente (o Kids), nada muda.
+   */
+  initialQueue?: CustomerTicketQueue
 }) {
   const Heading = headingLevel
+  const queueTarget = initialQueue ? customerTicketQueueTarget(initialQueue) : null
   const [page, setPage] = useState(initialPage)
   const [mode, setMode] = useState<'list' | 'new' | 'detail'>('list')
   const [detail, setDetail] = useState<CustomerTicketDetail | null>(null)
@@ -119,12 +129,14 @@ export function CustomerHelpdeskPortal({
   const [gateExpired, setGateExpired] = useState(false)
   const [notice, setNotice] = useState<string | null>(null)
   const [subject, setSubject] = useState('')
-  const [category, setCategory] = useState<CustomerTicketCategory | ''>('')
-  const [purpose, setPurpose] = useState<TicketPurpose>(initialPurpose)
-  // Atalho de canal abre direto o formulário do chamado novo.
+  const [category, setCategory] = useState<CustomerTicketCategory | ''>(
+    queueTarget?.purpose === 'support' ? (queueTarget.category ?? '') : '',
+  )
+  const [purpose, setPurpose] = useState<TicketPurpose>(queueTarget?.purpose ?? initialPurpose)
+  // Atalho de canal (ou de fila) abre direto o formulário do chamado novo.
   // biome-ignore lint/correctness/useExhaustiveDependencies: só na montagem.
   useEffect(() => {
-    if (initialPurpose !== 'support') setMode('new')
+    if (queueTarget || initialPurpose !== 'support') setMode('new')
   }, [])
   const [firstMessage, setFirstMessage] = useState('')
   const [reply, setReply] = useState('')

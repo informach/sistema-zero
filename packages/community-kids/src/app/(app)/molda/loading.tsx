@@ -8,5 +8,5 @@ import { EmbeddedAppLoading } from '@/components/kids/embedded-app-loading'
  * troca aparece como um piscar. Não duplique as classes aqui.
  */
 export default function MoldaLoading() {
-  return <EmbeddedAppLoading label="Carregando o Molda…" />
+  return <EmbeddedAppLoading label="Carregando o Molda…" ferramenta="molda" />
 }

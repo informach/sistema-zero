@@ -18,6 +18,10 @@ export const FAMILIA_ROUTES = {
   // Comunidade; a Jornada adulta saiu (as trilhas Realizador estão em Aprender).
   criar: '/criar',
   mural: '/comunidade/mural',
+  // Mesa da família, lote 5 (16/12/2026): o Tema do mês é uma aba da Comunidade (o antigo
+  // `/desafios` responde 308) e o ranking fica onde está, num link discreto das abas.
+  temaDoMes: '/comunidade/tema-do-mes',
+  ranking: '/ranking',
   minhaFamilia: '/minha-familia',
   // Oficinas, duplas e sugestões de biblioteca numa tela só (Mesa da família, lote 3, 16/12/2026).
   fazerJunto: '/minha-familia/fazer-junto',
@@ -69,6 +73,13 @@ export const recadoHref = (threadId: string) => `${FAMILIA_ROUTES.recados}/${seg
 /** A Comunidade já aberta num canal (`?canal=<slug>`). */
 export const comunidadeCanalHref = (channelSlug: string) =>
   `${FAMILIA_ROUTES.comunidade}?${new URLSearchParams({ canal: channelSlug })}`
+
+/**
+ * Uma conversa da Comunidade na página própria (Mesa da família, lote 5, 16/12/2026), pelo id do
+ * tópico do Hub. A lista de conversas abre cada uma por aqui.
+ */
+export const conversaHref = (threadId: string) =>
+  `${FAMILIA_ROUTES.comunidade}/conversas/${segment(threadId)}`
 
 /** As bibliotecas de atividades com a criança escolhida (`?crianca=`), para sugerir uma atividade. */
 export const bibliotecasDaCriancaHref = (profileId: string) =>
@@ -126,6 +137,8 @@ export const FAMILIA_REDIRECTS: readonly { source: string; destination: string }
   // `/oficinas/aulas/<id>` (a sala) fica onde está.
   { source: '/oficinas', destination: FAMILIA_ROUTES.oficinas },
   { source: '/progresso', destination: FAMILIA_ROUTES.percurso },
+  // Mesa da família, lote 5 (16/12/2026): o Tema do mês mora nas abas da Comunidade.
+  { source: '/desafios', destination: FAMILIA_ROUTES.temaDoMes },
 ]
 
 /** O 308 de cada endereço antigo, na forma do `redirects()` do Next. */

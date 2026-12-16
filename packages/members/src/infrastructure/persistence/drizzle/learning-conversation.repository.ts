@@ -23,6 +23,7 @@ import { ContentNotFoundError } from '../../../domain/course/course.errors'
 import { LearningConflictError } from '../../../domain/learning/learning.errors'
 import type { LearningConversationRepository } from '../../../domain/ports/learning-conversation-repository.port'
 import { stableJson } from '../../../domain/shared/stable-json'
+import { readLessonLabels } from './conversation-lesson-context'
 import { assertCanonicalConversationSource } from './conversation-source-control'
 import type { Database } from './db'
 import { institutionalSubjectOriginOn } from './institutional-subject-origin'
@@ -71,6 +72,16 @@ function toView(row: Conversation, unread: boolean, courseTitle?: string | null)
     unread,
     createdAt: row.createdAt,
   }
+}
+
+/** Mesa da família, lote 6: "aula 2" e o título, só quando a conversa tem aula. */
+function lessonFields(
+  lessonId: string | null,
+  lessonsOf: Awaited<ReturnType<typeof readLessonLabels>>,
+) {
+  if (!lessonId) return {}
+  const lesson = lessonsOf.get(lessonId)
+  return { lessonLabel: lesson?.label ?? null, lessonTitle: lesson?.title ?? null }
 }
 
 function owner(identity: LearningStorageIdentity, scope: LearningConversationScope) {
@@ -397,11 +408,16 @@ export class DrizzleLearningConversationRepository implements LearningConversati
         .limit(query.limit + 1)
       for (const row of rows) assertProvenance(row.conversation, identity, scope)
       const page = rows.slice(0, query.limit),
-        last = page[page.length - 1]
+        last = page[page.length - 1],
+        lessonsOf = await readLessonLabels(
+          tx,
+          page.map((row) => row.conversation.lessonId),
+        )
       return {
         conversations: page.map(({ conversation, exactTime: _exactTime, unread, ...summary }) => ({
           ...toView(conversation, unread),
           ...summary,
+          ...lessonFields(conversation.lessonId, lessonsOf),
         })),
         nextCursor:
           rows.length > query.limit && last
@@ -451,11 +467,14 @@ export class DrizzleLearningConversationRepository implements LearningConversati
         )
         .limit(1)
       return {
-        conversation: toView(
-          row,
-          Boolean(unread),
-          await readLearningConversationCourseTitle(tx, row.courseId),
-        ),
+        conversation: {
+          ...toView(
+            row,
+            Boolean(unread),
+            await readLearningConversationCourseTitle(tx, row.courseId),
+          ),
+          ...lessonFields(row.lessonId, await readLessonLabels(tx, [row.lessonId])),
+        },
         ...(await readLearningConversationMessagePage(tx, id, before)),
       }
     })

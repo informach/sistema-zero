@@ -2,6 +2,7 @@ import { describe, expect, test } from 'bun:test'
 import { existsSync, readdirSync, readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import {
+  conversaHref,
   FAMILIA_REDIRECTS,
   FAMILIA_ROUTES,
   familiaRedirects,
@@ -63,6 +64,7 @@ describe('os endereços do Família (proposta de 03/12/2026)', () => {
       '/minha-familia/oficinas': '/minha-familia/fazer-junto',
       '/oficinas': '/aprender/oficinas',
       '/progresso': '/aprender/percurso',
+      '/desafios': '/comunidade/tema-do-mes',
     })
   })
 
@@ -73,5 +75,14 @@ describe('os endereços do Família (proposta de 03/12/2026)', () => {
 
   test('os links com parâmetro escapam o segmento', () => {
     expect(trilhaHref('a b')).toBe('/aprender/trilhas/a%20b')
+    expect(conversaHref('a/b')).toBe('/comunidade/conversas/a%2Fb')
+  })
+
+  test('Mesa da família, lote 5: o Tema do mês e a conversa moram na Comunidade', () => {
+    expect(FAMILIA_ROUTES.temaDoMes).toBe('/comunidade/tema-do-mes')
+    expect(FAMILIA_ROUTES.ranking).toBe('/ranking')
+    expect(pageFile('/comunidade/conversas/:id')).not.toBeNull()
+    expect(pageFile('/comunidade/tema-do-mes')).not.toBeNull()
+    expect(pageFile('/desafios')).toBeNull()
   })
 })

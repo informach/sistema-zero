@@ -185,6 +185,8 @@ export function CreatorGalleryBandIntro({
   zappy = true,
   extra = null,
   end = null,
+  text,
+  say = null,
 }: {
   tool: CreatorGalleryTool
   visual: CreatorBandVisual
@@ -207,8 +209,19 @@ export function CreatorGalleryBandIntro({
    * 14/12/2026). Aberto, ele desce para a linha de baixo e ocupa a largura toda.
    */
   end?: ReactNode
+  /**
+   * A fala no lugar da frase da faixa (o Pensa da Faísca muda a pergunta com a galeria vazia,
+   * 16/12/2026). Sem ela, a frase de `CREATOR_GALLERY_BAND_COPY`.
+   */
+  text?: string
+  /**
+   * O "Ouvir" da fala do Zappy, dentro do balão (só na Faísca). Quem chama dá o botão pronto (a
+   * voz é do host); sem ele, o balão é o `<p>` de sempre.
+   */
+  say?: ReactNode
 }) {
   const copy = CREATOR_GALLERY_BAND_COPY[tool][visual]
+  const said = text ?? copy.text
   const [zappyMissing, setZappyMissing] = useState(false)
   const start = (
     <button
@@ -236,7 +249,14 @@ export function CreatorGalleryBandIntro({
               onError={() => setZappyMissing(true)}
             />
           )}
-          <p className="sz-tool-band-intro__bubble">{copy.text}</p>
+          {say ? (
+            <div className="sz-tool-band-intro__bubble sz-tool-band-intro__bubble--say">
+              <p>{said}</p>
+              {say}
+            </div>
+          ) : (
+            <p className="sz-tool-band-intro__bubble">{said}</p>
+          )}
         </div>
       ) : (
         <div className="sz-tool-band-intro__body">
@@ -245,7 +265,7 @@ export function CreatorGalleryBandIntro({
               Na sua faixa: {CREATOR_GALLERY_CONSTRUTOR_LEVEL[tool]}
             </span>
           ) : null}
-          <p className="sz-tool-band-intro__text">{copy.text}</p>
+          <p className="sz-tool-band-intro__text">{said}</p>
         </div>
       )}
       {start}

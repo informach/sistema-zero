@@ -178,12 +178,24 @@ export async function run(p) {
     const results = []
     for (const ref of p.libraries) {
       const library = await call('/activity-libraries/' + ref.id)
+      const basic = library.slug === 'educacao-financeira-faisca-basico'
+      const withHistory = basic && library.activityCount === 25
       if (
         !library.slug.startsWith('educacao-financeira-') ||
-        library.activityCount !== ref.activities ||
+        library.slug !== ref.slug ||
+        (!withHistory && library.activityCount !== ref.activities) ||
         library.publishedActivityCount !== ref.activities
       )
         throw Error('Biblioteca incompleta ou divergente')
+      if (basic) {
+        if (ref.activities !== 9 || ref.ids.length !== 9 || new Set(ref.ids).size !== 9)
+          throw Error('Os nove jogos da Faísca precisam de recibos distintos')
+        for (const id of ref.ids) {
+          const item = await call('/activity-libraries/' + ref.id + '/activities/' + id)
+          if (item.libraryId !== ref.id || item.activityId !== id || !item.currentRevisionId)
+            throw Error('Jogo da Faísca sem revisão vigente na biblioteca')
+        }
+      }
       results.push(
         library.state === 'published'
           ? library

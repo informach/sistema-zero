@@ -62,5 +62,10 @@ export function familyAccountGatewayRoutes(input: { funnelInternalToken: string 
     // A desistência da turma exclusiva em até 7 dias: o Members libera e o Payments devolve na
     // mesma chamada (a fila retoma o que ficar pendente).
     route('workshop-group-withdraw', 5, { timeoutMs: 45_000, audit: {} }),
+    // Criança extra depois de assinar (Mesa da família, lote 6): só quem paga a assinatura, com
+    // login recente (o funil confere). A cotação lê Auth, Members, o banco do funil e o Catalog;
+    // o pedido reserva a cotação e cobra uma vez. O estado é o `subscribe-status`.
+    route('extra-quote', 30, { timeoutMs: 20_000, audit: {} }),
+    route('extra-order', 10, { maxBodyBytes: 8192, timeoutMs: 45_000, audit: {} }),
   ]
 }

@@ -2,7 +2,7 @@
 
 import { ZappyOuvirButton } from '@sistemazero/member-shell/components/zappy-ouvir-button'
 import { ArrowLeft, Users } from 'lucide-react'
-import { type CSSProperties, useId, useRef } from 'react'
+import { type CSSProperties, type ReactNode, useId, useRef } from 'react'
 import { KidsMascot } from '../mascot'
 import { corDa } from './faisca-parts'
 
@@ -13,20 +13,52 @@ const FALA = 'Chame um adulto. Ele vai ver com você.'
  * ensaiar parar e chamar um adulto diante do que é inesperado; a janela não decide nada pela
  * criança: só convida a chamar e volta para o que ela fazia.
  */
-export function ChameUmAdulto({ grande = true }: { grande?: boolean }) {
+export function ChameUmAdulto({
+  grande = true,
+  branco = false,
+  bloco,
+}: {
+  grande?: boolean
+  /** O botão branco, ao lado do "Tentar de novo" dos estados de espera e de falha (16/12/2026). */
+  branco?: boolean
+  /**
+   * O bloco de uma ferramenta fora do acesso da conta no Criar da Faísca: o próprio bloco (cinza,
+   * com o cadeado no desenho) abre a janela, e "Chamar um adulto" fica no lugar da frase.
+   */
+  bloco?: { titulo: string; desenho: ReactNode }
+}) {
   const janela = useRef<HTMLDialogElement>(null)
   const titulo = useId()
   return (
     <>
-      <button
-        type="button"
-        onClick={() => janela.current?.showModal()}
-        className={`fx-botao ${grande ? 'fx-botao--g' : ''}`}
-        style={{ '--fx-cor': '#0f1a33', '--fx-degrau': '#000' } as CSSProperties}
-      >
-        <Users className="size-8" aria-hidden />
-        Chamar um adulto
-      </button>
+      {bloco ? (
+        <button
+          type="button"
+          onClick={() => janela.current?.showModal()}
+          className="fx-bloco h-full min-h-48 cursor-pointer text-left md:min-h-56 lg:min-h-72"
+          style={{ '--fx-cor': '#5b6785', '--fx-degrau': '#434d66' } as CSSProperties}
+        >
+          <span className="grid flex-1 place-items-center self-stretch px-4 pt-5 [zoom:0.72] lg:px-5 lg:pt-6 lg:[zoom:1]">
+            {bloco.desenho}
+          </span>
+          <span className="self-stretch px-5 pt-3 pb-5 lg:px-6 lg:pt-4 lg:pb-6">
+            <span className="sz-display block text-2xl lg:text-3xl">{bloco.titulo}</span>
+            <span className="mt-1 block font-extrabold text-lg">Chamar um adulto</span>
+          </span>
+        </button>
+      ) : (
+        <button
+          type="button"
+          onClick={() => janela.current?.showModal()}
+          className={`fx-botao ${grande ? 'fx-botao--g' : ''} ${branco ? 'fx-botao--branco' : ''}`}
+          style={
+            branco ? undefined : ({ '--fx-cor': '#0f1a33', '--fx-degrau': '#000' } as CSSProperties)
+          }
+        >
+          <Users className="size-8" aria-hidden />
+          Chamar um adulto
+        </button>
+      )}
       <dialog
         ref={janela}
         aria-labelledby={titulo}

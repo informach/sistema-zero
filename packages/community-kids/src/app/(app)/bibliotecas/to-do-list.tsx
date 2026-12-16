@@ -15,6 +15,17 @@ import { Button } from '@sistemazero/ui/button'
 import { ListTodo } from 'lucide-react'
 import Link from 'next/link'
 import { useCallback, useEffect, useState } from 'react'
+import {
+  FAISCA_ATIVIDADES_ABRINDO,
+  FAISCA_ATIVIDADES_NAO_VIERAM,
+  FAISCA_PARA_FAZER_VAZIO,
+  FAISCA_PARA_FAZER_VAZIO_DETALHE,
+  FaiscaCarregandoPedaco,
+  FaiscaPedacoNaoVeio,
+  FaiscaVazio,
+  FaiscaVerMais,
+} from '@/components/kids/faisca/faisca-estados'
+import { useFaixaDosEstados } from '@/components/kids/faixa/estados-da-faixa-kids'
 
 /** Para onde a sugestão leva: a tentativa aberta, ou a ficha da revisão vigente para começar. */
 export function suggestionHref(suggestion: LearnerActivitySuggestion): string {
@@ -53,6 +64,7 @@ export function ToDoList({ subjectKey }: { subjectKey: string }) {
 }
 const suggestionKey = (item: LearnerActivitySuggestion) => item.suggestionId
 function SubjectToDoList({ subjectKey }: { subjectKey: string }) {
+  const faisca = useFaixaDosEstados() === 'faisca'
   const [sessionChanged, setSessionChanged] = useState(false)
   const load = useCallback(async (cursor: ActivitySuggestionCursor | null, signal: AbortSignal) => {
     const response = await fetch(`/api/bibliotecas/para-fazer?${cataloguePageQuery(cursor)}`, {
@@ -87,7 +99,17 @@ function SubjectToDoList({ subjectKey }: { subjectKey: string }) {
       </h2>
       {sessionChanged ? (
         <p role="status">Abra esta página novamente para conferir as sugestões da sessão atual.</p>
-      ) : !catalog.page && !catalog.error ? (
+      ) : faisca && !catalog.page && !catalog.error ? (
+        <FaiscaCarregandoPedaco frase={FAISCA_ATIVIDADES_ABRINDO} />
+      ) : faisca && !catalog.page ? (
+        <FaiscaPedacoNaoVeio
+          titulo={FAISCA_ATIVIDADES_NAO_VIERAM}
+          tentarDeNovo={() => void catalog.reload()}
+          ouvir
+        />
+      ) : faisca && catalog.page?.items.length === 0 && !catalog.page.hasMore ? (
+        <FaiscaVazio frase={FAISCA_PARA_FAZER_VAZIO} detalhe={FAISCA_PARA_FAZER_VAZIO_DETALHE} />
+      ) : faisca && catalog.page?.items.length === 0 ? null : !catalog.page && !catalog.error ? (
         <p role="status" aria-busy="true" className="text-sm">
           Conferindo o que sugeriram para você...
         </p>
@@ -119,14 +141,26 @@ function SubjectToDoList({ subjectKey }: { subjectKey: string }) {
         </ul>
       )}
       {!sessionChanged && catalog.page && catalog.error ? (
-        <p role="status">Não deu para ver mais sugestões agora. Tente de novo.</p>
+        faisca ? (
+          <FaiscaPedacoNaoVeio
+            titulo={FAISCA_ATIVIDADES_NAO_VIERAM}
+            tentarDeNovo={() => void catalog.more()}
+            ouvir
+          />
+        ) : (
+          <p role="status">Não deu para ver mais sugestões agora. Tente de novo.</p>
+        )
       ) : null}
       {!sessionChanged && catalog.page?.hasMore ? (
-        <Button disabled={catalog.loading} onClick={() => void catalog.more()}>
-          Ver mais sugestões
-        </Button>
+        faisca ? (
+          <FaiscaVerMais carregando={catalog.loading} onClick={() => void catalog.more()} />
+        ) : (
+          <Button disabled={catalog.loading} onClick={() => void catalog.more()}>
+            Ver mais sugestões
+          </Button>
+        )
       ) : null}
-      {!sessionChanged && !catalog.page && catalog.error ? (
+      {!faisca && !sessionChanged && !catalog.page && catalog.error ? (
         <Button onClick={() => void catalog.reload()}>Tentar de novo</Button>
       ) : null}
     </section>

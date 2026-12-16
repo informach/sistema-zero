@@ -153,4 +153,28 @@ export const FAISCA_GAME_MECHANIC_GUIDE: Readonly<
   },
   // Explorador: cada mecânica traz o seu texto (pasta `explorador/`).
   ...EXPLORADOR_MECHANIC_GUIDE,
+  mercado: {
+    skill: 'Pagar com moedinhas',
+    home: 'Brinquem de feirinha com tampinhas: cada coisa custa algumas moedinhas. Pergunte: dá para levar? Sobra quanto?',
+  },
+  mochila: {
+    skill: 'Preciso ou quero',
+    home: 'Antes de sair, arrumem a bolsa juntos. Pergunte: isto a gente precisa agora ou só quer?',
+  },
+  cofrinho: {
+    skill: 'Guardar para depois',
+    home: 'Guardar um pouco de cada vez ajuda a comprar algo maior. Contem juntos quantos dias faltam no cofrinho.',
+  },
+  decisoes: {
+    skill: 'Prever e conferir uma escolha',
+    home: 'Usem fichas para mostrar o que mudou depois da escolha.',
+  },
+  planejamento: {
+    skill: 'Escolher e rever um plano',
+    home: 'Usem tampinhas para testar uma escolha e depois mudem o preço ou o dia.',
+  },
+  potes: {
+    skill: 'Cada moedinha num lugar',
+    home: 'Três potes em casa (lanche, brincar e guardar) mostram para onde vai cada moedinha. Dividam juntos.',
+  },
 }

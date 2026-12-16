@@ -1,10 +1,14 @@
 import {
+  CUSTOMER_TICKET_QUEUE_CATEGORIES,
   type CustomerTicketDetail,
+  type CustomerTicketQueue,
+  customerTicketQueueTarget,
   isProtectedTicketPurpose,
   type TicketPurpose,
 } from '@sistemazero/helpdesk-contracts'
 import {
   CustomerTicketCursorInvalidError,
+  CustomerTicketQueueMismatchError,
   SourceUnavailableError,
   TicketNotFoundError,
 } from '../../domain/helpdesk-errors'
@@ -42,6 +46,11 @@ export interface CreateCustomerTicketInput {
    * classifica: privacidade e denúncia viram caso protegido; cobrança vira pagamento.
    */
   purpose?: TicketPurpose
+  /**
+   * Lote 6 (16/12/2026): a fila do cartão "Falar com a equipe". Vira `purpose` + `category`
+   * (`customerTicketQueueTarget`); `purpose`/`category` que apontem para outro lugar → 400.
+   */
+  queue?: CustomerTicketQueue
 }
 
 /** Relato protegido da criança (P1-14): só o texto e o tipo, nunca dados do acusado. */
@@ -61,6 +70,8 @@ const LEARNER_REPORT_ABOUT: Record<NonNullable<CreateLearnerReportInput['about']
 
 export interface CustomerTicketListInput {
   status?: TicketStatus
+  /** Lote 6: só os chamados daquela fila (mesma régua de `queueOfTicket`). */
+  queue?: CustomerTicketQueue
   limit: number
   cursor?: string
 }
@@ -173,11 +184,12 @@ export class CustomerTicketService {
     const ticketId = this.idGen()
     const subject = input.subject.trim()
     const body = input.body.trim()
-    const purpose = input.purpose ?? 'support'
+    const routed = resolveQueue(input)
+    const purpose = routed.purpose ?? 'support'
     const protectedCase = isProtectedTicketPurpose(purpose)
     // Cobrança é tratada como pagamento: escolher o canal não abre suporte pedagógico direto.
     const category =
-      input.category ?? (purpose === 'financial' ? ('pagamento_reembolso' as const) : undefined)
+      routed.category ?? (purpose === 'financial' ? ('pagamento_reembolso' as const) : undefined)
     const ai = this.config.aiEnabled && !protectedCase
     const ticket = {
       id: ticketId,
@@ -237,9 +249,11 @@ export class CustomerTicketService {
         'create',
         subject,
         body,
-        input.category ?? null,
+        routed.category ?? null,
         input.portal ?? null,
         ...(purpose === 'support' ? [] : [purpose]),
+        // `queue` só entra quando veio: replays de antes do lote 6 continuam iguais.
+        ...(input.queue ? ['queue', input.queue] : []),
       ]),
       aiEnabled: ai,
     })
@@ -357,4 +371,26 @@ export class CustomerTicketService {
       createdAt: input.at,
     }
   }
+}
+
+/**
+ * Lote 6: converte a fila em `purpose` + `category`. Sem `queue`, devolve o pedido como veio.
+ * Com `queue`, `purpose`/`category` explícitos precisam cair no mesmo par; senão é 400.
+ */
+function resolveQueue(input: CreateCustomerTicketInput): {
+  purpose?: TicketPurpose
+  category?: TicketCategory
+} {
+  const queue = input.queue
+  if (!queue) return { purpose: input.purpose, category: input.category }
+  // Sem categoria, `purpose` escolhe dentro da fila (acesso + `financial` = pagamento).
+  const candidates =
+    input.category !== undefined
+      ? [input.category]
+      : [undefined, ...CUSTOMER_TICKET_QUEUE_CATEGORIES[queue]]
+  const target = candidates
+    .map((category) => customerTicketQueueTarget(queue, category))
+    .find((item) => item && (input.purpose === undefined || item.purpose === input.purpose))
+  if (!target) throw new CustomerTicketQueueMismatchError()
+  return { purpose: target.purpose, category: target.category ?? undefined }
 }

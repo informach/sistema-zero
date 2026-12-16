@@ -7,8 +7,10 @@ import {
 import { DocumentSessionBoundary } from '@sistemazero/member-shell/components/document-session-boundary'
 import { sessionFetch } from '@sistemazero/member-shell/lib/session-fetch'
 import { Button } from '@sistemazero/ui/button'
-import { useCallback, useLayoutEffect, useRef, useState } from 'react'
+import { type ReactNode, useCallback, useLayoutEffect, useRef, useState } from 'react'
+import type { RemixDaFamilia } from '@/components/familia/community/mural-familia'
 import type { FamilyShowcaseState } from '@/lib/family-showcase'
+import type { FrameChild } from '@/lib/frame-child'
 import { FamilyShowcase } from './family-showcase'
 
 const HREF = '/comunidade/mural?aba=familia'
@@ -32,6 +34,11 @@ type Props = {
   viewerId: string
   sessionId: string
   kidsBase: string | null
+  /** Mesa da família, lote 5: as crianças da moldura (a cor da faixa), `?pessoa=`, o remix e o aviso. */
+  criancas?: readonly FrameChild[]
+  pessoa?: string | null
+  remix?: RemixDaFamilia | null
+  rodape?: ReactNode
 }
 export function FamilyShowcaseFeed(props: Props) {
   // A fresh SSR response starts a new lifetime even when its serialized data is unchanged.
@@ -62,6 +69,10 @@ function CurrentFeed({
   viewerId,
   sessionId,
   kidsBase,
+  criancas,
+  pessoa,
+  remix,
+  rodape,
   isCurrent,
 }: Props & { isCurrent(): boolean }) {
   const [state, setState] = useState(initialState)
@@ -162,7 +173,15 @@ function CurrentFeed({
   return (
     <div className="flex flex-col gap-5">
       {state.kind === 'ready' || !error ? (
-        <FamilyShowcase state={state} kidsBase={kidsBase} />
+        <FamilyShowcase
+          state={state}
+          kidsBase={kidsBase}
+          criancas={criancas}
+          pessoa={pessoa}
+          remix={remix}
+          rodape={rodape}
+          tentar={false}
+        />
       ) : null}
       {error ? (
         <div role="alert">
@@ -173,7 +192,12 @@ function CurrentFeed({
         </div>
       ) : null}
       {state.kind === 'ready' && state.view.hasMore && !error ? (
-        <Button disabled={loading} onClick={() => void load(cursor)}>
+        <Button
+          variant="outline"
+          className="min-h-11 self-center"
+          disabled={loading}
+          onClick={() => void load(cursor)}
+        >
           {loading ? 'Carregando...' : 'Carregar mais jogos'}
         </Button>
       ) : null}

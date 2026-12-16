@@ -5,6 +5,11 @@ import { useLayoutEffect, useMemo } from 'react'
 import { sessionFetch } from '../../lib/session-fetch'
 import { savePintaStudioBundle } from './save-pinta-studio-bundle'
 
+/** Abre a ferramenta de criação do próprio app numa aba nova, sem dar acesso a esta janela. */
+function openCreationTool(path: '/pinta' | '/molda'): void {
+  window.open(path, '_blank', 'noopener')
+}
+
 /** Same ownership, validation and namespace rules for classic and Pro hosts. */
 export function useStudioCreationLibraries(
   localNamespace: string | null,
@@ -54,6 +59,8 @@ export function useStudioCreationLibraries(
         ? AbortSignal.any([pintaOwner.controller.signal, signal])
         : pintaOwner.controller.signal
     return {
+      // A gaveta da Cena Viva: "Desenhar um novo" abre o Pinta numa aba nova (a gaveta relê ao voltar).
+      openEditor: () => openCreationTool('/pinta'),
       async list(options) {
         const signal = operationSignal(options?.signal)
         const includeImageSelection = options?.includeImageSelection === true
@@ -76,6 +83,13 @@ export function useStudioCreationLibraries(
           ...(d.projectName ? { projectName: d.projectName } : {}),
           ...(d.imageSelection ? { imageSelection: d.imageSelection } : {}),
           ...(d.regionalWorld ? { regionalWorld: true as const } : {}),
+          // Os números do cartão das janelas por faixa (opcionais: só os que se aplicam).
+          ...(d.frames !== undefined ? { frames: d.frames } : {}),
+          ...(d.width !== undefined ? { width: d.width } : {}),
+          ...(d.height !== undefined ? { height: d.height } : {}),
+          ...(d.tiles !== undefined ? { tiles: d.tiles } : {}),
+          ...(d.cols !== undefined ? { cols: d.cols } : {}),
+          ...(d.rows !== undefined ? { rows: d.rows } : {}),
         }))
       },
       async importDrawings(input, options) {
@@ -281,6 +295,8 @@ export function useStudioCreationLibraries(
         }
       : undefined
     return {
+      // A gaveta da Cena Viva: "Modelar um novo" abre o Molda numa aba nova (a gaveta relê ao voltar).
+      openEditor: () => openCreationTool('/molda'),
       ...(cenarios ? { cenarios } : {}),
       async list(options) {
         const signal = signalFor(options?.signal)
@@ -295,6 +311,7 @@ export function useStudioCreationLibraries(
           kind: item.kind,
           updatedAt: item.updatedAt,
           thumbDataUrl: item.thumbDataUrl,
+          ...(Number.isFinite(item.bytes) ? { bytes: item.bytes } : {}),
         }))
       },
       async import(creationId, options) {

@@ -2294,27 +2294,27 @@
       "profile": "faisca",
       "tier": "basico",
       "slug": "educacao-financeira-faisca-basico",
-      "activities": 16,
+      "activities": 9,
       "files": [
-        "docs/aulas-interativas/faisca/educacao-financeira/nativo/educacao-financeira-faisca-basico-parte-01.biblioteca.json"
+        "docs/aulas-interativas/faisca/educacao-financeira/nativo/educacao-financeira-faisca-basico-jogos-03.biblioteca.json"
       ]
     },
     {
       "profile": "faisca",
       "tier": "intermediario",
       "slug": "educacao-financeira-faisca-intermediario",
-      "activities": 16,
+      "activities": 17,
       "files": [
-        "docs/aulas-interativas/faisca/educacao-financeira/nativo/educacao-financeira-faisca-intermediario-parte-01.biblioteca.json"
+        "docs/aulas-interativas/faisca/educacao-financeira/nativo/educacao-financeira-faisca-intermediario-jogos-03.biblioteca.json"
       ]
     },
     {
       "profile": "faisca",
       "tier": "avancado",
       "slug": "educacao-financeira-faisca-avancado",
-      "activities": 16,
+      "activities": 17,
       "files": [
-        "docs/aulas-interativas/faisca/educacao-financeira/nativo/educacao-financeira-faisca-avancado-parte-01.biblioteca.json"
+        "docs/aulas-interativas/faisca/educacao-financeira/nativo/educacao-financeira-faisca-avancado-jogos-03.biblioteca.json"
       ]
     },
     {

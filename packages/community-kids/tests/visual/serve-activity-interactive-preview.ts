@@ -6,12 +6,15 @@ import {
   RecordActivityInteractionCommandSchema,
 } from '@sistemazero/core/activity-attempts'
 import { FAISCA_TRAILS } from '@sistemazero/core/activity-games'
+import { createFaiscaFinancasAvancadoManifest } from '@sistemazero/core/activity-games/catalog-decisoes'
+import { createFaiscaFinancasIntermediarioManifest } from '@sistemazero/core/activity-games/catalog-planejamento'
 import {
   createExploradorBasicoManifest,
   createFaiscaAvancadoManifest,
   createFaiscaBasicoManifest,
   createFaiscaIntermediarioManifest,
 } from '@sistemazero/core/activity-games/manifests'
+import { createFaiscaFinancasBasicoManifest } from '@sistemazero/core/activity-games/manifests-financas'
 import type { ActivityInteractionDefinition } from '@sistemazero/core/activity-interactions'
 import { evaluateActivityInteraction } from '@sistemazero/core/activity-interactions/evaluate'
 import {
@@ -77,11 +80,20 @@ const faiscaManifests = {
   intermediario: createFaiscaIntermediarioManifest(),
   avancado: createFaiscaAvancadoManifest(),
   explorador: exploradorManifest(),
+  'financas-basico': createFaiscaFinancasBasicoManifest(),
+  'financas-avancado': createFaiscaFinancasAvancadoManifest(),
+  'financas-intermediario': createFaiscaFinancasIntermediarioManifest(),
 }
 const nivelDa = (url: URL): keyof typeof faiscaManifests => {
   if (url.searchParams.get('perfil') === 'explorador') return 'explorador'
   const nivel = url.searchParams.get('nivel')
-  return nivel === 'intermediario' || nivel === 'avancado' ? nivel : 'basico'
+  return nivel === 'intermediario' ||
+    nivel === 'avancado' ||
+    nivel === 'financas-basico' ||
+    nivel === 'financas-avancado' ||
+    nivel === 'financas-intermediario'
+    ? nivel
+    : 'basico'
 }
 /** A trilha pública de cada chave da prévia (o Explorador é o Básico do perfil Explorador). */
 const trilhaDa = (nivel: keyof typeof faiscaManifests) =>
@@ -114,11 +126,18 @@ const interactionsOf = (publication: ReturnType<typeof faiscaPublication>) =>
     ),
   )
 /**
- * As paradas de um nível, como o acervo da biblioteca as entrega. Enquanto um jogo do Explorador não
- * chega ao catálogo, a parada leva o título da trilha pública (o mapa só precisa do título).
+ * As paradas de um nível, como o acervo da biblioteca as entrega. No Explorador, enquanto um jogo
+ * não chega ao catálogo, a parada leva o título da trilha pública (o mapa só precisa do título).
  */
 function trilhaDoNivel(nivel: keyof typeof faiscaManifests) {
-  return Array.from({ length: paradasDo(nivel) }, (_, index) => {
+  const manifest = faiscaManifests[nivel]
+  const total =
+    nivel === 'explorador'
+      ? paradasDo(nivel)
+      : manifest?.kind === 'library'
+        ? manifest.activities.length
+        : 0
+  return Array.from({ length: total }, (_, index) => {
     const item = faiscaPublication(index + 1, nivel)
     return {
       activityId: `9b000000-0000-4000-8000-${String(index + 1).padStart(12, '0')}`,
@@ -155,8 +174,8 @@ const server = Bun.serve({
     // As ilustrações do Kids (o Dedé do mapa da expedição).
     if (/^\/ilustra\/[a-z-]+\.webp$/.test(path))
       return new Response(Bun.file(resolve(app, `public${path}`)))
-    // As poses paradas do Zappy (a do balão e as que os jogos usam, como a da roda dos dias).
-    if (/^\/edisvg\/[a-z]+\.[0-9a-f]+\.webp$/.test(path))
+    // As poses do Zappy e o baú aberto (chestOpen) preservam a caixa do nome do arquivo.
+    if (/^\/edisvg\/[a-zA-Z]+\.[0-9a-f]+\.webp$/.test(path))
       return new Response(Bun.file(resolve(workspace, `packages/edisvg/assets${path.slice(7)}`)))
     // A tela de fim busca a trilha e as tentativas, como no Kids: o acervo do nível aberto por último.
     if (path.startsWith('/api/bibliotecas/acervo/'))

@@ -1,5 +1,27 @@
 # CLAUDE.md — @sistemazero/helpdesk
 
+## Filas do cliente (16/12/2026, Mesa da família, lote 6)
+
+- **Contrato** (`helpdesk-contracts`): `CUSTOMER_TICKET_QUEUES` (`acesso_conta_compra`,
+  `denuncia_comunidade`, `incidente_tecnico`), `CUSTOMER_TICKET_QUEUE_LABEL`/`_HINT` (textos da
+  prancha `Ajuda.dc.html`) e `CUSTOMER_TICKET_QUEUE_CATEGORIES`. A fila NÃO é coluna: é um nome
+  para um par `{purpose, category}`. Sem migration.
+- **Mapa** (`customerTicketQueueTarget(queue, category?)`): acesso = `support` + `curso_acesso`
+  (padrão); acesso + `pagamento_reembolso` (a única categoria de pagamento) = `financial`;
+  denúncia = `safety` sem categoria; incidente = `support` + `problema_tecnico` (padrão) ou
+  `studio`. Categoria fora da fila = `null`. O inverso é `queueOfTicket` (`financial` = acesso,
+  `safety` = denúncia, `support` pela categoria; `privacy` e o resto = `null`), e
+  `customerTicketQueueConditions` é a mesma régua em colunas para o SQL. Um teste do contrato
+  confere que as três concordam em todo par.
+- **Portal:** `CustomerTicketView.queue` (derivado em `toCustomerTicketView`); `POST
+  /helpdesk/portal/tickets` aceita `queue?` (o serviço converte em `resolveQueue`; com
+  `purpose`/`category` que caem em outro par, 400 `CUSTOMER_TICKET_QUEUE_MISMATCH`; sem categoria,
+  o `purpose` escolhe dentro da fila: acesso + `financial` = pagamento); `GET` aceita `?queue=`
+  (WHERE e total no Drizzle, `queueWhere`; o fake espelha com `queueOfTicket`). A `queue` só entra
+  no `commandHash` quando veio (replays de antes iguais). Testes:
+  `tests/integration/customer-ticket-queues.test.ts`, o caso novo de
+  `drizzle-customer-tickets.test.ts` e `helpdesk-contracts/tests/customer-queue.test.ts`.
+
 ## Modelo factual antes da resposta automática (revisão120,05/12/2026)
 
 Além da avaliação/política atual, `DrizzleAutomationRepository.complete` exige uma

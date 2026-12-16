@@ -78,6 +78,8 @@ await runFamiliaComponentBrowser(
     const [sent] = posts
     assert.equal(sent.nickname, 'Lua Criadora')
     assert.equal(sent.welcomeAudience, 'me_and_child_now')
+    // Lote 6: as marcações vão na ordem em que foram marcadas.
+    assert.deepEqual(sent.welcomePurposes, ['acompanhar'])
     assert.equal(sent.firstName, 'Mariana')
     assert.equal(sent.expectedVersion, 0)
   },

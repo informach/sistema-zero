@@ -73,8 +73,8 @@ async function waitForThumb(page: Page, id: string): Promise<void> {
     .toBe(true)
 }
 
-async function createModel(page: Page, name: string): Promise<void> {
-  await page.getByRole('button', { name: 'Criar novo' }).click()
+async function createModel(page: Page, name: string, start = 'Criar novo'): Promise<void> {
+  await page.getByRole('button', { name: start }).click()
   await page.getByText('Mais opções para começar', { exact: true }).click()
   await page.getByRole('button', { name: 'Configurar modelo' }).click()
   await page.getByRole('button', { name: 'Continuar' }).click()
@@ -135,6 +135,45 @@ test('criar pelo fluxo de sempre abre a oficina nova já promovida, e voltar tra
   await expect(page.getByRole('button', { name: 'Mover', exact: true })).toBeVisible()
   expect(pageErrors).toEqual([])
 })
+
+for (const [band, start, width] of [
+  ['faisca', 'Montar', 320],
+  ['explorador', 'Novo modelo', 390],
+] as const) {
+  test(`${band}: o zoom não cobre as alças da terceira peça no celular`, async ({ page }) => {
+    await page.setViewportSize({ width, height: width === 320 ? 568 : 844 })
+    await page.goto(`/?faixa=${band}`)
+    await createModel(page, 'teste-alcas', start)
+    await page.getByRole('button', { name: 'Bola', exact: true }).click()
+    await page.getByRole('button', { name: 'Mais formas', exact: true }).click()
+    await page.getByRole('button', { name: 'Aro', exact: true }).click()
+    await page.getByRole('button', { name: 'Mover', exact: true }).click()
+    const zoom = page.getByRole('button', { name: 'Aproximar', exact: true })
+    await expect(zoom).toBeVisible()
+    const canvas = page.locator('canvas[data-mld-montar]')
+    await expect
+      .poll(async () => {
+        const bar = await zoom.boundingBox()
+        const stage = await canvas.boundingBox()
+        return !!bar && !!stage && bar.y + bar.height <= stage.y
+      })
+      .toBe(true)
+    const tips = canvas.locator('..').locator('.mld-axis-hit-tip:visible')
+    await expect(tips).toHaveCount(3)
+    for (const tip of await tips.all()) {
+      await tip.scrollIntoViewIfNeeded()
+      await expect
+        .poll(() =>
+          tip.evaluate((el) => {
+            const rect = el.getBoundingClientRect()
+            const hit = document.elementFromPoint(rect.x + rect.width / 2, rect.y + rect.height / 2)
+            return hit !== null && hit.closest('g') === el.closest('g')
+          }),
+        )
+        .toBe(true)
+    }
+  })
+}
 
 test('modelar e desfazer valem um passo cada, com o palco 3D vivo', async ({ page }) => {
   const pageErrors: string[] = []

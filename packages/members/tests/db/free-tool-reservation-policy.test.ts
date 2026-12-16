@@ -335,6 +335,12 @@ describe.skipIf(!accessRightsDatabaseUrl)('licença V1 no aceite transacional da
       window,
     )
     expect(page.allocations.map((row) => row.id)).toEqual([winner.operationId])
+    // Mesa da família, lote 6: "Desde" = o começo gravado da vaga.
+    const [stored] = await db()
+      .select({ startsAt: profileAllocations.startsAt })
+      .from(profileAllocations)
+      .where(eq(profileAllocations.id, winner.operationId))
+    expect(page.allocations[0]?.startsAt).toBe(stored?.startsAt.toISOString())
     expect(
       await failure(repository.allocate({ ...winner, profileId: randomUUID() }, window)),
     ).not.toBeNull()

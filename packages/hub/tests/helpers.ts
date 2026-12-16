@@ -217,7 +217,7 @@ export function buildApp(
     readiness: opts.readiness ?? (async () => ({ ready: true, checks: { db: 'ok' } })),
     spaces: {
       actors,
-      read: new ReadCommunityService(repo, access, readStateRepo, threadRepo),
+      read: new ReadCommunityService(repo, access, readStateRepo, threadRepo, clock),
       internalToken,
     },
     threads: {

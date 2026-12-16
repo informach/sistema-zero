@@ -1,5 +1,104 @@
 # CLAUDE.md — @sistemazero/familia
 
+## Mesa da família, lote 5: Comunidade, Conversa e Mural (16/12/2026)
+
+Pranchas `Comunidade`, `Conversa` e `Mural`. ⚠️ O que as seções antigas dizem do fórum adulto como
+`SpaceViewClient` com `embedded` (seção "Comunidade = o fórum dos adultos"), da conversa ao lado da
+lista, do `CommunityAgreements` embaixo dos canais e do recado do cadeado do Mural da família
+(`familyShowcaseLockNote`) é HISTÓRICO.
+
+- **Endereços** (`lib/familia-routes.ts`): `/comunidade` (lista), `/comunidade/conversas/<id>`
+  (`conversaHref`, a conversa tem página própria), `/comunidade/mural` (`?aba=familia`,
+  `?pessoa=adult:<id>|child:<id>`, `?ordem=plays`, `?desafio=1`), `FAMILIA_ROUTES.temaDoMes`
+  (`/comunidade/tema-do-mes`; `/desafios` responde 308) e `.ranking`. O menu acende Comunidade em
+  `/comunidade/*`, `/desafios`, `/ranking` e `/criador`.
+- **Topo comum:** `components/familia/comunidade-tabs.tsx`: `CabecalhoComunidade({atual, kicker,
+  title, lead, actions, icon})` monta o `PageBand tone="comunidade"` com `ComunidadeTabs` DENTRO da
+  caixa (Conversas, Mural, Tema do mês e, à direita, "Ranking, se quiser participar").
+  `BOTAO_DA_PARTE` é o botão verde da parte; mora aqui (arquivo sem `'use client'`) porque
+  constante exportada de módulo cliente vira referência no servidor.
+- **Onde mora:** `server/comunidade.ts` (`readConversas`, `readConversa`, `readMuralDaFamilia`:
+  chamam os route handlers do member-shell EM PROCESSO, `shell.routes.hub*.GET` com os cabeçalhos
+  de `homeRequest`, então a redação e o apelido são os do BFF; tudo em paralelo, cada parte um
+  `Read<T>`) → regras puras e tipos em `lib/comunidade.ts` (filtros, novidades, `quandoFoi`,
+  reações curadas, respostas) e `lib/family-showcase.ts` (legenda, pessoas do filtro, `capaDoJogo`)
+  → telas em `components/familia/community/`: `conversas.tsx`, `conversa.tsx`, `combinados.tsx`,
+  `mais-acoes.tsx`, `mural-familia.tsx`, `mural-telas.tsx` e `read-only-note.tsx`.
+- **Lista:** canais com o número de novas (`unreadCount`, "99+"; Hub antigo = o ponto), filtros
+  Recentes, Sem resposta (`semResposta=1`) e Minhas (`mine=1`) como LINKS (leitura no servidor);
+  "Carregar mais conversas", "Nova conversa" (`?nova=1`, POST `{title, body, attachmentIds: []}`)
+  e o `POST /seen` ficam no navegador. Três colunas a partir de 1360 px (`min-[85rem]`), duas do
+  `lg`. Combinados com o TEXTO OFICIAL (`COMMUNITY_AGREEMENT`; trocar pelas frases da prancha
+  mudaria o hash e todo mundo teria de aceitar de novo) e o aceite de sempre (marcar e confirmar).
+- **Conversa:** sem `PageBand` (migalha "Comunidade › canal"), a faixa "Para participar, aceite os
+  combinados" (`FaixaDosCombinados`), reações curadas (`tambem-passo`, `ajudou`, `obrigado`; nas
+  respostas só "Ajudou"), respostas planas com "Em resposta a X" (o Hub não aninha), "Mais antigas"
+  (`after`) e "Mais recentes" (`order=desc&before`), sempre com `apagadas=1`: a apagada só aparece
+  ("Resposta apagada") quando outra visível responde a ela. Apagar pede confirmação (`MesaDialogo`);
+  denunciar segue pelo `window.prompt` de antes. Canal fora da lista ou `isShowcase` = 404.
+- **Mural:** `CabecalhoDoMural`, "De adultos" (`MuralDosAdultos`: Novidades, Mais jogados, "Tema:
+  …" e a grade do `SpaceViewClient`) e "Da minha família" (`MuralDaCasa`: filtro por pessoa no
+  navegador, cartões com "Jogar no Kids"/"Jogar"/"Fazer a minha versão" pelo hook
+  `useFazerMinhaVersao` de `showcase-card.tsx`, `AvisoDoMural` com os pedidos esperando e
+  `JogosDosAdultos`, 4 do Mural adulto). Página parcial vazia com continuação não diz "Ainda não
+  há jogos" (`temMais`). O `SpaceViewClient` perdeu o `embedded`: serve ao Mural e aos outros
+  espaços (`/comunidade/[slug]`).
+- **Armadilhas:** `sr-only` dentro de faixa com `overflow-x:auto` (canais e abas no celular) só
+  fica preso com um ancestral `relative` DENTRO da faixa (sem ele, 731 px de rolagem lateral a
+  390 px). O nome acessível de link com texto + `sr-only` sai com espaço ("Jogar no Kids : …"):
+  na prova, case por regex. `sz-btn-sm` e `sz-iconbtn size-[2.4rem]` ficam abaixo de 44 px.
+- ⚠️ **Pendente no Hub:** busca e "seguir" no canal; "Editar" o próprio jogo do Mural ficou fora.
+- **Provas:** `tests/comunidade.test.ts` (regras), `tests/mural-visitor.test.tsx`,
+  `tests/family-showcase*.test.ts(x)`, `tests/community-browser.mjs` (um espaço genérico e o Mural
+  fechado), `tests/family-showcase-browser.mjs` e `tests/mesa-comunidade-browser.mjs` (fixture
+  `tests/fixtures/mesa-comunidade-browser.tsx`: lista, vazia, visitante, fechada e com falha,
+  conversa nova, conversa e as interações, Mural de adultos, da família, fechado e com falha, a
+  1440 e 390 px, letra mínima, alvos de 44 px, sem rolagem lateral; fotos ao lado das pranchas em
+  `.cache/familia-mesa/comunidade/`).
+
+## Mesa da família, lote 5: Criar e Tema do mês (16/12/2026)
+
+Pranchas `Criar` e `TemaDoMes`; divergências em `docs/implantacao/familia-mesa/README.md`. ⚠️ O
+que as seções antigas dizem da página `/criar` (as quatro capas, `LOCK_REASON`, "Tudo segue para o
+Estúdio") e de `/desafios` é HISTÓRICO.
+
+- **Onde mora:** `server/criar.ts` (`readCriar` e `readTemaDoMes`: tudo em paralelo, cada parte um
+  `Read<T>`) → regras puras e tipos em `lib/criar.ts` e `lib/tema-do-mes.ts` → telas
+  `components/familia/criar/` (`criar-view.tsx`, `ferramentas.tsx`, `recentes.tsx`,
+  `meus-experimentos.tsx`, `mural-da-familia.tsx`) e
+  `components/familia/comunidade/tema-do-mes/tema-do-mes-view.tsx`. As páginas só montam.
+- **Criar:** a contagem de cada ferramenta vem de `listCreationsReadonly` (Pinta, Molda, Estúdio:
+  a primeira página de 24, sem as lápides; `nextCursor` vira "mais de N") e de
+  `listPensaProjectsReadonly` (só os planos ativos; abre em `/pensa?plano=<id>`). "N publicados"
+  vem de `myShowcaseStatsReadonly` e some sem a leitura. O acesso é o `toolLockReason` de sempre
+  (o cadeado com `MOTIVO_DO_CADEADO`); "Nova criação" é a primeira ferramenta aberta. Recentes:
+  Nome, Ferramenta, Mudou em e "Abrir" (sem Situação nem menu de ações, decisão da dona), filtros
+  no navegador sobre o que o servidor juntou (`juntarRecentes`, até 6 por ferramenta). "Meus
+  experimentos" chama a rota de cada criança (`guardianLibraries.demoList` e `catalogue`) AQUI
+  MESMO com `lerRota`, a sessão do documento de `homeRequest` e o `x-sz-viewer` da conta: some sem
+  criança, falha quando nenhuma criança respondeu. O Mural da família (4 cartões) só na sessão
+  regular do adulto (`familyShowcaseReadonly`), com o selo da criança na cor da faixa (`ChildTone`).
+- **Tema do mês** (`/comunidade/tema-do-mes`, `FAMILIA_ROUTES.temaDoMes`; `/desafios` responde
+  308): o topo é o `CabecalhoComunidade atual="tema"`. `getChallengeReadonly` (sem ele, a página
+  inteira diz "Não deu para ler agora"), `checkChallengeAccessReadonly` (fechado só com a leitura
+  dizendo que falta `adult-clube-dos-criadores`; sem a leitura, não fecha) e a prateleira pelo
+  canal `parede` do Mural adulto com `challenge` (3 jogos, autor pela régua do `hub-redact`, total
+  pelo `challengeTotal`). "Ver todos" = `/comunidade/mural?desafio=1` (`MURAL_DO_TEMA_HREF`). O
+  ranking é o `SairDoRanking variante="linha"` (compartilhado com Seu percurso).
+- **Armadilhas:** o passo 2 tem que ser verdadeiro: a opção do tema só aparece no Compartilhar
+  durante o mês, e atualizar um jogo publicado não muda o mês dele (nada de "vale para os que você
+  já tem"; `tests/criar-regras.test.ts` reprova). `rounded-lg` aqui é o `--radius` do tema
+  (1,25rem): o quadrado do número dos passos usa `rounded-[10px]`. As cores das ferramentas são
+  literais em `FERRAMENTAS` (`lib/criar.ts`, vindas da prancha, como antes na página), aplicadas
+  por `style`. No Playwright, `getByRole('heading', { name })` casa por trecho: "Prateleira do tema"
+  também acha o passo 3 sem `exact: true`.
+- **Provas:** `tests/criar-regras.test.ts` (regras), `tests/criar-pagina.test.tsx` (componentes),
+  `tests/criar-server.test.ts` (as leituras em processo próprio,
+  `fixtures/criar-server.fixture.ts`) e `tests/mesa-criar-browser.mjs` (fixture
+  `tests/fixtures/mesa-criar-browser.tsx`: Criar e Tema do mês com as variações vazia, com falha e
+  fechada a 1440 e 390 px, letra mínima, alvos de 44 px e sem rolagem lateral; fotos ao lado das
+  pranchas em `.cache/familia-mesa/criar/`).
+
 ## Mesa da família, lote 4: Bibliotecas, Oficinas, Certificados e Seu percurso (16/12/2026)
 
 Pranchas `Bibliotecas`, `Oficinas`, `Certificados` e `Percurso`; divergências em
@@ -786,6 +885,15 @@ mensalidade, oferece "Retirar da mensalidade" com diálogo de confirmação.
   `/minha-familia/confirmar?next=/conta/compras` (`safeConfirmNext` agora aceita `/minha-familia`
   e `/conta`).
 - Testes: `tests/family-extras.test.ts` e `tests/family-extras-section.test.tsx`.
+- **Incluir uma criança extra depois de assinar (16/12/2026, Mesa da família, lote 6, sem tela):**
+  `POST /api/familia/conta/extras/cotacao` (`{extras: 1..3}`) e `.../extras/pedido` (corpo da
+  `FamilyAccountExtraOrderRequestSchema`) → `/funnel/internal/family-account/extra-quote|
+  extra-order` (`createFamilyExtraOrderRoutes`, composta como `familyExtraOrder`); o andamento é o
+  `/api/familia/conta/assinatura/estado`. Mesmas guardas da assinatura (sessão regular própria,
+  `x-sz-viewer` e `x-sz-session` do documento, corpo estrito, resposta conferida pelo Core). As
+  recusas `FAMILY_EXTRA_*` passam com o código e a frase do funil; `PARENT_REAUTH_REQUIRED` vira
+  "Por segurança, confirme que é você para incluir uma criança extra."; o 503 do pedido consulta
+  uma vez pela chave e pela cotação. Teste: `tests/family-extra-order.test.ts`.
 
 ## Crédito do curso para o outro adulto, em Conta › Compras (proposta Família, 04/12/2026)
 

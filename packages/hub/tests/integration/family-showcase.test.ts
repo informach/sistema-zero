@@ -131,10 +131,27 @@ describe('GET /hub/showcase/family', () => {
       authorId: viewer,
       displayName: 'Mãe da Lia',
       isViewer: true,
+      // Mesa da família, lote 5: as jogadas do jogo.
+      playsCount: 0,
     })
     expect(items[1]).toMatchObject({ authorKind: 'child', displayName: 'Lia', isViewer: false })
     expect(items[2]).toMatchObject({ displayName: 'Pai', coverImageUrl: null, isViewer: false })
     expect(source.calls).toEqual([{ userId: viewer, sessionId: session }])
+  })
+
+  test('Mesa da família, lote 5: cada jogo traz as jogadas do post', async () => {
+    const ctx = await preparar(roster())
+    const meu = await ctx.publicar(viewer, 'adult')
+    meu.playsCount = 42
+    const daCrianca = await ctx.publicar(child, 'kids')
+    daCrianca.playsCount = 3
+    const resposta = await ctx.ler()
+    expect(resposta.status).toBe(200)
+    const { items } = (await resposta.json()) as { items: Record<string, unknown>[] }
+    expect(items.map((item) => [item.threadId, item.playsCount])).toEqual([
+      [daCrianca.id, 3],
+      [meu.id, 42],
+    ])
   })
 
   test('sem apelido, moderado ou criança sem identidade: "Criador(a)", nunca o snapshot', async () => {

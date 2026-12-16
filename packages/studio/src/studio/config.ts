@@ -98,6 +98,14 @@ export interface StudioFeatures {
    * Ponte explicada e o Zappy que pede casos conhecidos. Default: false.
    */
   inventor?: boolean
+  /**
+   * Arquiteto, Visionário e Realizador (13 anos ou mais; canvas "Trazer do Pinta e do Molda:
+   * janelas por faixa", 16/12/2026): a janela única "Trazer materiais" (Pinta, Molda e Equipe,
+   * filtros, marcar vários) no lugar das três janelas de trazer. Desligada quando a Faísca, o
+   * Explorador ou o Construtor estão ligados. Adulto, aula sem faixa e Admin: desligada.
+   * Default: false.
+   */
+  arquiteto?: boolean
 }
 
 /** Timeout default de processos não-interativos do terminal/dev-server (ms). */
@@ -209,6 +217,8 @@ export interface ResolvedStudioConfig {
   construtor: boolean
   /** O editor da faixa Inventor (ver `StudioFeatures.inventor`). */
   inventor: boolean
+  /** A janela "Trazer materiais" do Arquiteto em diante (ver `StudioFeatures.arquiteto`). */
+  arquiteto: boolean
   aiConfig: { provider?: AIProvider; model?: string; allowUserKey: boolean }
   allowedModes: readonly IDEMode[]
   previewSecurity: PreviewSecurityPolicy
@@ -263,6 +273,12 @@ export function resolveStudioConfig(
       (features?.inventor ?? false) &&
       !(features?.faisca ?? false) &&
       !(features?.explorador ?? false),
+    arquiteto:
+      (features?.arquiteto ?? false) &&
+      !(features?.faisca ?? false) &&
+      !(features?.explorador ?? false) &&
+      !(features?.construtor ?? false) &&
+      !(features?.inventor ?? false),
     aiConfig: {
       provider: aiObject.provider,
       model: aiObject.model,
@@ -290,6 +306,7 @@ export const STANDALONE_CONFIG: ResolvedStudioConfig = {
   explorador: false,
   construtor: false,
   inventor: false,
+  arquiteto: false,
   aiConfig: { allowUserKey: true },
   allowedModes: IDE_MODES,
   previewSecurity: DEFAULT_PREVIEW_SECURITY,

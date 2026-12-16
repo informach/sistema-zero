@@ -1,4 +1,4 @@
-import { afterAll, beforeAll, describe, expect, test } from 'bun:test'
+import { afterAll, beforeAll, describe, expect, spyOn, test } from 'bun:test'
 import { randomUUID } from 'node:crypto'
 import {
   ActivityMeasurementReportSchema,
@@ -139,6 +139,23 @@ describe.skipIf(!accessRightsDatabaseUrl)('medição agregada do Jogo de Treino'
       items: [{ kind: 'time', afterCompletion: false, stepId: projectStep, seconds: 5 }],
     })
     expect(other.status).toBe(404)
+  })
+
+  test('a medição usa a variante autorizada sem montar o histórico do player', async () => {
+    const kid = h.child()
+    const path = `/members/activity-attempts/${await attemptFor(kid)}`
+    const view = spyOn(h.player.attempts, 'view')
+    try {
+      const recorded = await h.call(h.studentHeaders(kid), 'POST', `${path}/measurements`, {
+        items: [{ kind: 'time', afterCompletion: false, stepId: projectStep, seconds: 5 }],
+      })
+      expect(recorded.status).toBe(200)
+      expect(view).not.toHaveBeenCalled()
+      expect((await h.call(h.studentHeaders(kid), 'GET', path)).status).toBe(200)
+      expect(view).toHaveBeenCalledTimes(1)
+    } finally {
+      view.mockRestore()
+    }
   })
 
   test('só a equipe lê o relatório', async () => {

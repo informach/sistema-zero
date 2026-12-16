@@ -3111,6 +3111,14 @@
     margin: 0;
     color: var(--sz-tool-muted, var(--color-sz-fg-soft));
   }
+  /* A leitura do quadro falhou: a frase grande, no lugar da faixa que sumia. */
+  .sz-idea-failed {
+    margin: 0;
+    font-family: var(--font-display, inherit);
+    font-size: 1.5rem;
+    font-weight: 800;
+    line-height: 1.15;
+  }
 }
 
 /* A arrumação do palco da Cena Viva no Estúdio (L2 da proposta do canvas da Faísca, 15/12/2026,
@@ -3445,6 +3453,955 @@
       min-height: 3rem;
       padding: 0 1rem;
       font-size: 1.125rem;
+    }
+  }
+
+  /* A gaveta "Trazer do Pinta / do Molda" da Cena Viva (canvas de 16/12/2026). Sobe do palco, por
+     cima dele inteiro; um véu escurece o palco e um toque nele fecha. */
+  .sz-cena-gaveta {
+    position: absolute;
+    inset: 0;
+    z-index: 40;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    container-type: inline-size;
+  }
+  .sz-cena-gaveta__fundo {
+    position: absolute;
+    inset: 0;
+    border: 0;
+    background: rgb(10 16 36 / 0.55);
+    cursor: default;
+  }
+  .sz-cena-gaveta__painel {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    max-height: 88%;
+    min-height: 0;
+    padding: 0.625rem 1.25rem 1.25rem;
+    border-radius: 30px 30px 0 0;
+    outline: none;
+    animation: sz-cena-gaveta-sobe 220ms ease-out;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .sz-cena-gaveta__painel {
+      animation: none;
+    }
+  }
+  @keyframes sz-cena-gaveta-sobe {
+    from {
+      transform: translateY(100%);
+    }
+    to {
+      transform: translateY(0);
+    }
+  }
+  .sz-cena-gaveta__alca {
+    align-self: center;
+    width: 4rem;
+    height: 0.375rem;
+    border-radius: 999px;
+  }
+  .sz-cena-gaveta__topo {
+    display: flex;
+    align-items: center;
+    gap: 0.875rem;
+  }
+  .sz-cena-gaveta__titulo {
+    flex: 1;
+    min-width: 0;
+    margin: 0;
+    font-family: "Baloo 2", var(--font-family-sans);
+    font-weight: 800;
+    line-height: 1.05;
+  }
+  .sz-cena-gaveta__ouvir,
+  .sz-cena-gaveta__fechar {
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: 3.5rem;
+    height: 3.5rem;
+    border: 0;
+    border-radius: 999px;
+    cursor: pointer;
+  }
+  .sz-cena-gaveta__corpo {
+    min-height: 0;
+    overflow-y: auto;
+    padding: 0.25rem 0.25rem 0.5rem;
+  }
+  .sz-cena-gaveta__grade {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 1rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  @container (max-width: 34rem) {
+    .sz-cena-gaveta__grade {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+  @container (max-width: 24rem) {
+    .sz-cena-gaveta__grade {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+  .sz-cena-gaveta__item {
+    display: flex;
+    min-width: 0;
+  }
+  .sz-cena-gaveta__cartao,
+  .sz-cena-gaveta__novo {
+    position: relative;
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+    min-width: 0;
+    border: 0;
+    cursor: pointer;
+    font: inherit;
+    -webkit-touch-callout: none;
+    user-select: none;
+  }
+  .sz-cena-gaveta__cartao:disabled {
+    cursor: default;
+    opacity: 0.55;
+  }
+  .sz-cena-gaveta__cartao.is-trazendo {
+    animation: sz-cena-gaveta-pulsa 0.9s ease-in-out infinite alternate;
+  }
+  @keyframes sz-cena-gaveta-pulsa {
+    to {
+      transform: scale(0.96);
+    }
+  }
+  .sz-cena-gaveta__figura {
+    position: relative;
+    display: grid;
+    place-items: center;
+    width: 100%;
+    aspect-ratio: 1;
+    font-size: 2.5rem;
+  }
+  /* A miniatura cresce até o cartão: o desenho pequeno do Pinta não fica um pontinho. */
+  .sz-cena-gaveta__figura img {
+    width: 82%;
+    height: 82%;
+    object-fit: contain;
+  }
+  .sz-cena-gaveta__selo {
+    position: absolute;
+    top: -0.375rem;
+    right: -0.375rem;
+    display: grid;
+    place-items: center;
+    width: 2rem;
+    height: 2rem;
+    border-radius: 999px;
+    background: #2fb36b;
+    color: #fff;
+    box-shadow: 0 3px 0 rgb(0 0 0 / 0.25);
+  }
+  .sz-cena-gaveta__nome {
+    max-width: 100%;
+    overflow: hidden;
+    font-family: "Baloo 2", var(--font-family-sans);
+    font-size: 1.25rem;
+    font-weight: 700;
+    line-height: 1.1;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .sz-cena-gaveta__vazio,
+  .sz-cena-gaveta__aviso {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.875rem;
+    padding: 1.5rem 0;
+    font-size: 1.125rem;
+    font-weight: 700;
+    text-align: center;
+  }
+  .sz-cena-gaveta__vazio p,
+  .sz-cena-gaveta__aviso p {
+    margin: 0;
+  }
+  .sz-cena-gaveta__novo--grande {
+    flex: none;
+    width: 9rem;
+    height: 9rem;
+    justify-content: center;
+  }
+  .sz-cena-gaveta__tentar {
+    min-height: 3rem;
+    padding: 0 1.25rem;
+    border: 0;
+    border-radius: 999px;
+    background: #1b5cf3;
+    color: #fff;
+    font: inherit;
+    font-weight: 800;
+    cursor: pointer;
+  }
+  .sz-cena-gaveta__erro {
+    margin: 0;
+    padding: 0.625rem 0.875rem;
+    border-radius: 14px;
+    background: #fde8e8;
+    color: #9b1c1c;
+    font-weight: 700;
+  }
+  .sz-cena-gaveta__status {
+    display: flex;
+    align-items: center;
+    gap: 0.625rem;
+    margin: 0;
+    font-weight: 700;
+  }
+  .sz-cena-gaveta__ponto {
+    flex: none;
+    width: 0.75rem;
+    height: 0.75rem;
+    border-radius: 999px;
+    background: #2fb36b;
+  }
+
+  /* Faísca: escura, figura grande, sem texto para ler. */
+  .sz-cena-gaveta--faisca .sz-cena-gaveta__painel {
+    background: #24305a;
+    color: #fff;
+    box-shadow: 0 -10px 30px rgb(0 0 0 / 0.35);
+  }
+  .sz-cena-gaveta--faisca .sz-cena-gaveta__alca {
+    background: #4a5a8c;
+  }
+  .sz-cena-gaveta--faisca .sz-cena-gaveta__titulo {
+    font-size: 2.5rem;
+  }
+  .sz-cena-gaveta--faisca .sz-cena-gaveta__ouvir {
+    background: #ffc21a;
+    color: #24305a;
+    box-shadow: 0 5px 0 #b8860b;
+  }
+  .sz-cena-gaveta--faisca .sz-cena-gaveta__fechar {
+    background: #3a4a7c;
+    color: #fff;
+  }
+  .sz-cena-gaveta--faisca .sz-cena-gaveta__cartao {
+    padding: 0.75rem;
+    border-radius: 24px;
+    background: #31406f;
+    box-shadow: 0 6px 0 #141c38;
+  }
+  .sz-cena-gaveta--faisca .sz-cena-gaveta__cartao.is-no-jogo {
+    box-shadow:
+      0 0 0 5px #ffc21a,
+      0 6px 0 #141c38;
+  }
+  .sz-cena-gaveta--faisca .sz-cena-gaveta__novo {
+    justify-content: center;
+    min-height: 100%;
+    aspect-ratio: 1;
+    border: 4px dashed #ffc21a;
+    border-radius: 24px;
+    background: rgb(255 194 26 / 0.08);
+    color: #ffc21a;
+  }
+  .sz-cena-gaveta--faisca.sz-cena-gaveta--molda .sz-cena-gaveta__novo {
+    border-color: #2ec4a6;
+    background: rgb(46 196 166 / 0.1);
+    color: #2ec4a6;
+  }
+  .sz-cena-gaveta--faisca .sz-cena-gaveta__aviso,
+  .sz-cena-gaveta--faisca .sz-cena-gaveta__vazio {
+    color: #c8d1ea;
+  }
+  .sz-cena-gaveta--faisca .sz-cena-gaveta__vazio p {
+    font-family: "Baloo 2", var(--font-family-sans);
+    font-size: 1.75rem;
+    color: #fff;
+  }
+
+  /* Explorador: clara, com o nome escrito, o botão "Trazer" e os filtros. */
+  .sz-cena-gaveta--explorador .sz-cena-gaveta__painel {
+    background: #eef3fb;
+    color: #1b2547;
+    box-shadow: 0 -10px 30px rgb(0 0 0 / 0.25);
+  }
+  .sz-cena-gaveta--explorador .sz-cena-gaveta__alca {
+    background: #c9d4ea;
+  }
+  .sz-cena-gaveta--explorador .sz-cena-gaveta__titulo {
+    font-size: 2rem;
+  }
+  .sz-cena-gaveta--explorador .sz-cena-gaveta__ouvir {
+    background: #1b5cf3;
+    color: #fff;
+    box-shadow: 0 4px 0 #0f3aa3;
+  }
+  .sz-cena-gaveta--explorador .sz-cena-gaveta__fechar {
+    background: #dfe6f3;
+    color: #1b2547;
+  }
+  .sz-cena-gaveta__filtros {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin: 0;
+    padding: 0;
+    border: 0;
+  }
+  .sz-cena-gaveta__chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.375rem;
+    min-height: 2.75rem;
+    padding: 0 1.125rem;
+    border: 2px solid #c9d4ea;
+    border-radius: 999px;
+    background: #fff;
+    color: #1b2547;
+    font: inherit;
+    font-size: 1.0625rem;
+    font-weight: 800;
+    cursor: pointer;
+  }
+  .sz-cena-gaveta__chip[aria-pressed="true"] {
+    border-color: #1b2547;
+    background: #1b2547;
+    color: #fff;
+  }
+  .sz-cena-gaveta__busca {
+    min-height: 2.75rem;
+    padding: 0 1rem;
+    border: 2px solid #c9d4ea;
+    border-radius: 999px;
+    background: #fff;
+    color: #1b2547;
+    font: inherit;
+    font-size: 1.0625rem;
+    outline: none;
+  }
+  .sz-cena-gaveta__busca:focus {
+    border-color: #1b5cf3;
+  }
+  /* O nome escrito precisa de largura: cartões de pelo menos 9,5rem, o nome em até duas linhas. */
+  .sz-cena-gaveta--explorador .sz-cena-gaveta__grade {
+    grid-template-columns: repeat(auto-fill, minmax(9.5rem, 1fr));
+  }
+  .sz-cena-gaveta--explorador .sz-cena-gaveta__nome {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
+    white-space: normal;
+    text-align: center;
+    overflow-wrap: anywhere;
+  }
+  .sz-cena-gaveta--explorador .sz-cena-gaveta__cartao {
+    padding: 0.75rem 0.75rem 0.875rem;
+    border-radius: 20px;
+    background: #fff;
+    color: #1b2547;
+    box-shadow: 0 5px 0 #c9d4ea;
+  }
+  .sz-cena-gaveta--explorador .sz-cena-gaveta__figura {
+    border-radius: 14px;
+    background: #f3f6fc;
+  }
+  .sz-cena-gaveta__acao {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 2.5rem;
+    width: 100%;
+    padding: 0.25rem 0.625rem;
+    border-radius: 999px;
+    background: #1b5cf3;
+    color: #fff;
+    font-weight: 800;
+    line-height: 1.1;
+    text-align: center;
+  }
+  .sz-cena-gaveta--molda .sz-cena-gaveta__acao {
+    background: #127a66;
+  }
+  .sz-cena-gaveta .sz-cena-gaveta__acao--no-jogo {
+    background: #e2f6ea;
+    color: #1d6b42;
+  }
+  .sz-cena-gaveta--explorador .sz-cena-gaveta__novo {
+    justify-content: center;
+    min-height: 100%;
+    padding: 0.75rem;
+    border: 3px dashed #1b5cf3;
+    border-radius: 20px;
+    background: rgb(27 92 243 / 0.05);
+    color: #1b5cf3;
+  }
+  .sz-cena-gaveta--explorador.sz-cena-gaveta--molda .sz-cena-gaveta__novo {
+    border-color: #127a66;
+    background: rgb(18 122 102 / 0.06);
+    color: #127a66;
+  }
+  .sz-cena-gaveta--explorador .sz-cena-gaveta__novo .sz-cena-gaveta__nome {
+    white-space: normal;
+    text-align: center;
+  }
+  .sz-cena-gaveta--explorador .sz-cena-gaveta__vazio p {
+    font-family: "Baloo 2", var(--font-family-sans);
+    font-size: 1.5rem;
+  }
+  .sz-cena-gaveta__cartao:focus-visible,
+  .sz-cena-gaveta__novo:focus-visible,
+  .sz-cena-gaveta__chip:focus-visible,
+  .sz-cena-gaveta__ouvir:focus-visible,
+  .sz-cena-gaveta__fechar:focus-visible {
+    outline: 3px solid #ffc21a;
+    outline-offset: 3px;
+  }
+
+  /* Trazer do Pinta / do Molda por faixa (16/12/2026, canvas "janelas por faixa"): a página do
+     Construtor e do Inventor e a janela "Trazer materiais" do Arquiteto em diante. Só tokens. */
+  .sz-trazer {
+    container-type: inline-size;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    color: var(--color-sz-fg);
+  }
+  .sz-trazer__grupo {
+    margin: 0;
+    min-width: 0;
+    border: 0;
+    padding: 0;
+  }
+  .sz-trazer__topo {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+  }
+  .sz-trazer__voltar {
+    border-radius: 999px;
+    border: 1px solid var(--color-sz-border);
+    background: var(--color-sz-panel-soft);
+    padding: 0.35rem 0.85rem;
+    font-weight: 600;
+    color: var(--color-sz-fg);
+  }
+  .sz-trazer__voltar:hover {
+    border-color: var(--color-sz-accent);
+  }
+  .sz-trazer__titulo {
+    margin: 0;
+    font-size: 1.125rem;
+    font-weight: 800;
+  }
+  .sz-trazer__contagem {
+    margin-left: auto;
+    font-size: 0.8125rem;
+    color: var(--color-sz-fg-soft);
+  }
+  .sz-trazer__barra {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+  }
+  .sz-trazer__busca {
+    height: 2.5rem;
+    min-width: 12rem;
+    flex: 1;
+    border-radius: 0.75rem;
+    border: 1px solid var(--color-sz-border);
+    background: var(--color-sz-bg);
+    padding: 0 0.85rem;
+    color: var(--color-sz-fg);
+    outline: none;
+  }
+  .sz-trazer__busca:focus,
+  .sz-trazer__ordem:focus {
+    border-color: var(--color-sz-accent);
+  }
+  .sz-trazer__rotulo {
+    font-size: 0.8125rem;
+    color: var(--color-sz-fg-soft);
+  }
+  .sz-trazer__ordem {
+    height: 2.5rem;
+    border-radius: 0.75rem;
+    border: 1px solid var(--color-sz-border);
+    background: var(--color-sz-bg);
+    padding: 0 0.6rem;
+    color: var(--color-sz-fg);
+  }
+  .sz-trazer__vistas {
+    display: inline-flex;
+    border-radius: 0.75rem;
+    border: 1px solid var(--color-sz-border);
+    overflow: hidden;
+  }
+  .sz-trazer__vista {
+    padding: 0.5rem 0.85rem;
+    font-size: 0.8125rem;
+    font-weight: 600;
+    color: var(--color-sz-fg-soft);
+    background: var(--color-sz-bg);
+  }
+  .sz-trazer__vista[aria-pressed="true"] {
+    background: var(--color-sz-accent);
+    color: var(--color-sz-bg);
+  }
+  .sz-trazer__fichas {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+  }
+  .sz-trazer__ficha,
+  .sz-trazer-m__filtro {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    border-radius: 999px;
+    border: 1px solid var(--color-sz-border);
+    background: var(--color-sz-panel-soft);
+    padding: 0.35rem 0.8rem;
+    font-size: 0.8125rem;
+    font-weight: 600;
+    color: var(--color-sz-fg);
+  }
+  /* Escolhida = o azul chapado do "Grade": o `accent-soft` do tema kids é um azul escuro, e o
+     texto escuro sumia nele. */
+  .sz-trazer__ficha[aria-pressed="true"],
+  .sz-trazer-m__filtro[aria-pressed="true"] {
+    border-color: var(--color-sz-accent);
+    background: var(--color-sz-accent);
+    color: var(--color-sz-bg);
+  }
+  .sz-trazer__numero {
+    font-variant-numeric: tabular-nums;
+    color: var(--color-sz-fg-soft);
+  }
+  [aria-pressed="true"] > .sz-trazer__numero {
+    color: inherit;
+  }
+  .sz-trazer__corpo {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 22.5rem;
+    gap: 1rem;
+    align-items: start;
+  }
+  .sz-trazer__grade {
+    --sz-trazer-cols: 5;
+    display: grid;
+    grid-template-columns: repeat(var(--sz-trazer-cols), minmax(0, 1fr));
+    gap: 0.6rem;
+  }
+  [data-sz-trazer-inventor] .sz-trazer__grade {
+    --sz-trazer-cols: 6;
+  }
+  .sz-trazer__cartao {
+    position: relative;
+    display: flex;
+    width: 100%;
+    flex-direction: column;
+    gap: 0.25rem;
+    border-radius: 1rem;
+    border: 2px solid var(--color-sz-border-soft);
+    background: var(--color-sz-panel-soft);
+    padding: 0.5rem;
+    text-align: left;
+    color: var(--color-sz-fg);
+  }
+  .sz-trazer__cartao:hover {
+    border-color: var(--color-sz-border);
+  }
+  .sz-trazer__cartao[aria-pressed="true"],
+  .sz-trazer__cartao[aria-checked="true"] {
+    border-color: var(--color-sz-accent);
+    box-shadow: 0 0 0 2px var(--color-sz-accent-soft);
+  }
+  .sz-trazer__cartao:focus-visible {
+    outline: 3px solid var(--color-sz-focus);
+    outline-offset: 2px;
+  }
+  .sz-trazer__figura {
+    display: block;
+    width: 100%;
+    aspect-ratio: 1;
+    border-radius: 0.7rem;
+    background: var(--color-sz-bg);
+    object-fit: contain;
+  }
+  .sz-trazer__figura--emoji {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2rem;
+  }
+  .sz-trazer__figura--grande {
+    aspect-ratio: 4 / 3;
+    font-size: 3.5rem;
+  }
+  .sz-trazer__nome {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-size: 0.8125rem;
+    font-weight: 700;
+  }
+  .sz-trazer__tipo,
+  .sz-trazer__tamanho,
+  .sz-trazer__data {
+    font-size: 0.75rem;
+    color: var(--color-sz-fg-soft);
+  }
+  .sz-trazer__selo {
+    align-self: flex-start;
+    max-width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-size: 0.6875rem;
+    font-weight: 700;
+  }
+  .sz-trazer__selo--novo {
+    border-radius: 999px;
+    background: var(--color-sz-joy);
+    color: var(--color-sz-on-joy);
+    padding: 0.1rem 0.5rem;
+  }
+  .sz-trazer__selo--mudou,
+  .sz-trazer__selo--no {
+    color: var(--color-sz-success);
+  }
+  /* A lista: uma linha por desenho, com o tamanho e a data. */
+  .sz-trazer__lista {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+  }
+  .sz-trazer__lista .sz-trazer__cartao {
+    display: grid;
+    grid-template-columns: 3rem minmax(0, 1.4fr) minmax(0, 1fr) 6rem 6rem auto;
+    align-items: center;
+    gap: 0.75rem;
+    border-radius: 0.75rem;
+    padding: 0.35rem 0.6rem;
+  }
+  .sz-trazer__lista .sz-trazer__figura {
+    width: 3rem;
+  }
+  .sz-trazer__lista .sz-trazer__selo {
+    align-self: center;
+    justify-self: end;
+  }
+  .sz-trazer__previa {
+    position: sticky;
+    top: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+    border-radius: 1.25rem;
+    border: 1px solid var(--color-sz-border);
+    background: var(--color-sz-panel-soft);
+    padding: 1rem;
+  }
+  .sz-trazer__previa-rotulo {
+    margin: 0;
+    font-size: 0.75rem;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--color-sz-fg-soft);
+  }
+  .sz-trazer__previa-corpo {
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+  }
+  .sz-trazer__previa-nome {
+    margin: 0;
+    font-size: 1.125rem;
+    font-weight: 800;
+    overflow-wrap: anywhere;
+  }
+  .sz-trazer__fatos {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: 0.3rem 0.75rem;
+    margin: 0;
+    font-size: 0.8125rem;
+  }
+  .sz-trazer__fatos dt {
+    color: var(--color-sz-fg-soft);
+  }
+  .sz-trazer__fatos dd {
+    margin: 0;
+    font-weight: 600;
+  }
+  .sz-trazer__fatos dd[data-sz-trazer-estado="mudou"] {
+    color: var(--color-sz-success);
+  }
+  .sz-trazer__dica {
+    margin: 0;
+    border-radius: 0.75rem;
+    background: var(--color-sz-bg-soft);
+    padding: 0.6rem 0.75rem;
+    font-size: 0.8125rem;
+    color: var(--color-sz-fg-soft);
+  }
+  .sz-trazer__erro {
+    margin: 0;
+    font-size: 0.8125rem;
+    color: var(--color-sz-error);
+  }
+  .sz-trazer__acao {
+    width: 100%;
+    justify-content: center;
+  }
+  .sz-trazer__revisao {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    border-radius: 0.75rem;
+    border: 1px solid var(--color-sz-warn);
+    padding: 0.75rem;
+    font-size: 0.8125rem;
+  }
+  /* A janela num notebook pequeno: menos colunas, para o nome e o selo caberem no cartão. */
+  @container (max-width: 70rem) {
+    .sz-trazer__grade {
+      --sz-trazer-cols: 4;
+    }
+    [data-sz-trazer-inventor] .sz-trazer__grade {
+      --sz-trazer-cols: 5;
+    }
+  }
+  @container (max-width: 52rem) {
+    .sz-trazer__corpo {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .sz-trazer__previa {
+      position: static;
+      order: -1;
+    }
+    .sz-trazer__grade {
+      --sz-trazer-cols: 3;
+    }
+    [data-sz-trazer-inventor] .sz-trazer__grade {
+      --sz-trazer-cols: 4;
+    }
+    .sz-trazer__lista .sz-trazer__cartao {
+      grid-template-columns: 3rem minmax(0, 1fr) auto;
+    }
+    .sz-trazer__lista .sz-trazer__tipo,
+    .sz-trazer__lista .sz-trazer__tamanho,
+    .sz-trazer__lista .sz-trazer__data {
+      display: none;
+    }
+  }
+
+  /* "Trazer materiais" (Arquiteto em diante). */
+  .sz-trazer-m {
+    container-type: inline-size;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    color: var(--color-sz-fg);
+  }
+  .sz-trazer-m__topo {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+  }
+  .sz-trazer-m__fontes {
+    display: inline-flex;
+    gap: 0.35rem;
+    border-radius: 999px;
+    background: var(--color-sz-bg-soft);
+    padding: 0.25rem;
+  }
+  .sz-trazer-m__fonte {
+    border-radius: 999px;
+    padding: 0.4rem 1rem;
+    font-weight: 700;
+    color: var(--color-sz-fg-soft);
+  }
+  .sz-trazer-m__fonte[aria-selected="true"] {
+    background: var(--color-sz-joy);
+    color: var(--color-sz-on-joy);
+  }
+  .sz-trazer-m__tamanho {
+    margin: 0;
+    font-size: 0.8125rem;
+    color: var(--color-sz-fg-soft);
+  }
+  .sz-trazer-m__corpo {
+    display: grid;
+    grid-template-columns: 13.75rem minmax(0, 1fr);
+    gap: 1rem;
+    align-items: start;
+  }
+  .sz-trazer-m__filtros {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+  }
+  .sz-trazer-m__filtros [role="group"] {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+  }
+  .sz-trazer-m__filtro {
+    width: 100%;
+    justify-content: space-between;
+    border-radius: 0.6rem;
+  }
+  .sz-trazer-m__filtro-titulo {
+    margin: 0.5rem 0 0;
+    font-size: 0.6875rem;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--color-sz-fg-soft);
+  }
+  .sz-trazer-m__atalhos {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: 0.3rem 0.5rem;
+    margin: 1rem 0 0;
+    font-size: 0.75rem;
+    color: var(--color-sz-fg-soft);
+  }
+  .sz-trazer-m__atalhos dd {
+    margin: 0;
+  }
+  .sz-trazer-m__atalhos kbd {
+    border-radius: 0.35rem;
+    border: 1px solid var(--color-sz-border);
+    background: var(--color-sz-bg);
+    padding: 0 0.35rem;
+    font-family: inherit;
+    font-size: 0.6875rem;
+  }
+  .sz-trazer-m__principal {
+    display: flex;
+    min-width: 0;
+    flex-direction: column;
+    gap: 0.6rem;
+  }
+  .sz-trazer-m__grade {
+    --sz-trazer-cols: 7;
+  }
+  .sz-trazer-m__cartao .sz-trazer__nome {
+    font-family: var(--font-family-mono, ui-monospace, monospace);
+    font-weight: 600;
+  }
+  .sz-trazer-m__caixa {
+    position: absolute;
+    top: 0.4rem;
+    left: 0.4rem;
+    z-index: 1;
+    display: flex;
+    width: 1.35rem;
+    height: 1.35rem;
+    align-items: center;
+    justify-content: center;
+    border-radius: 0.4rem;
+    border: 2px solid var(--color-sz-border);
+    background: var(--color-sz-bg);
+    font-size: 0.8125rem;
+    font-weight: 800;
+    color: var(--color-sz-bg);
+  }
+  .sz-trazer-m__cartao[aria-pressed="true"] .sz-trazer-m__caixa {
+    border-color: var(--color-sz-accent);
+    background: var(--color-sz-accent);
+  }
+  .sz-trazer-m__lista .sz-trazer-m__caixa {
+    position: static;
+  }
+  .sz-trazer-m__lista .sz-trazer__cartao {
+    grid-template-columns: 1.35rem 3rem minmax(0, 1.4fr) minmax(0, 1fr) auto;
+  }
+  .sz-trazer-m__nota {
+    margin: 0;
+    font-size: 0.75rem;
+    color: var(--color-sz-fg-soft);
+  }
+  .sz-trazer-m__detalhe {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    border-radius: 0.9rem;
+    border: 1px solid var(--color-sz-border);
+    background: var(--color-sz-panel-soft);
+    padding: 0.5rem 0.75rem;
+  }
+  .sz-trazer-m__detalhe .sz-trazer__figura {
+    width: 3rem;
+  }
+  .sz-trazer-m__barra {
+    display: flex;
+    width: 100%;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+  }
+  .sz-trazer-m__marcados {
+    margin-right: auto;
+  }
+  .sz-trazer-m__marcados p {
+    margin: 0;
+  }
+  .sz-trazer-m__pausa {
+    display: flex;
+    width: 100%;
+    flex-direction: column;
+    gap: 0.4rem;
+  }
+  @container (max-width: 60rem) {
+    .sz-trazer-m__grade {
+      --sz-trazer-cols: 4;
+    }
+    .sz-trazer-m__por-linha {
+      display: none;
+    }
+  }
+  @container (max-width: 40rem) {
+    .sz-trazer-m__corpo {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .sz-trazer-m__filtros {
+      flex-direction: row;
+      flex-wrap: wrap;
+    }
+    .sz-trazer-m__filtros [role="group"] {
+      flex-direction: row;
+      flex-wrap: wrap;
+    }
+    .sz-trazer-m__filtro {
+      width: auto;
+    }
+    .sz-trazer-m__filtro-titulo,
+    .sz-trazer-m__atalhos {
+      display: none;
+    }
+    .sz-trazer-m__grade {
+      --sz-trazer-cols: 3;
     }
   }
 }

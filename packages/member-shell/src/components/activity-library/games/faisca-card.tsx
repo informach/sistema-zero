@@ -14,6 +14,7 @@ import { cn } from '../../../lib/cn'
 import { ZappyOuvirButton } from '../../zappy-ouvir-button'
 import { BEAD_HEX } from './counting-games'
 import { Dots, FAISCA_DAY_STYLE, FAISCA_PERSON_STYLE } from './faisca-game-kit'
+import { FiguraPlano, PecasPlano } from './plano-pecas'
 
 /**
  * Cartão de desafio (rodada 3 do Intermediário): a figura parada vem de quem chama; aqui ficam as
@@ -92,6 +93,13 @@ function OptionDrawing({
   letter,
 }: Readonly<{ config: FaiscaGameConfig; option: FaiscaCardOption; letter: string }>) {
   switch (option.kind) {
+    case 'compra':
+      return (
+        <>
+          <PecasPlano pieces={option.pieces} />
+          <span>{option.label}</span>
+        </>
+      )
     case 'numero':
       // O Explorador lê algarismos: só o número, grande.
       if (isExploradorGame(config))
@@ -99,6 +107,18 @@ function OptionDrawing({
           <span className="text-4xl font-black leading-none text-violet-800" aria-hidden="true">
             {option.value}
           </span>
+        )
+      if (config.mechanic === 'planejamento')
+        return (
+          <>
+            <b className="fp-num">{option.value}</b>
+            <span className="flex h-6 items-center justify-center">
+              {FAISCA_CARD_LETTERS.slice(0, option.value).map((k) => (
+                <FiguraPlano key={k} icon="moeda" size={22} />
+              ))}
+              {option.value === 6 && <FiguraPlano icon="moeda" size={22} />}
+            </span>
+          </>
         )
       return (
         <span className="flex flex-col items-center gap-2 text-violet-800" aria-hidden="true">

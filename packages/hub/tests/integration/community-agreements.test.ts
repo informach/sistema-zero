@@ -75,7 +75,7 @@ test('tópico/comentário/reação exigem aceite; leitura, remoção e denúncia
     ctx.app.handle(
       jsonRequest('POST', `/hub/threads/${topic.id}/reactions`, {
         headers: other,
-        body: { emoji: '👍' },
+        body: { emoji: 'ajudou' },
       }),
     )
   expect((await reply()).status).toBe(409)
@@ -87,9 +87,13 @@ test('tópico/comentário/reação exigem aceite; leitura, remoção e denúncia
   expect(
     (
       await ctx.app.handle(
-        jsonRequest('DELETE', `/hub/threads/${topic.id}/reactions/${encodeURIComponent('👍')}`, {
-          headers: other,
-        }),
+        jsonRequest(
+          'DELETE',
+          `/hub/threads/${topic.id}/reactions/${encodeURIComponent('ajudou')}`,
+          {
+            headers: other,
+          },
+        ),
       )
     ).status,
   ).toBe(200)

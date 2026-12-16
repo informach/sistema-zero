@@ -27,6 +27,13 @@ export class CustomerTicketCursorInvalidError extends DomainError {
     super(message)
   }
 }
+/** Fila do cliente (lote 6) junto de `purpose`/`category` que apontam para outro lugar. */
+export class CustomerTicketQueueMismatchError extends DomainError {
+  readonly code = 'CUSTOMER_TICKET_QUEUE_MISMATCH'
+  constructor(message = 'O assunto escolhido não combina com o canal ou a categoria do chamado') {
+    super(message)
+  }
+}
 export class TicketCursorInvalidError extends DomainError {
   readonly code = 'TICKET_CURSOR_INVALID'
   constructor(message = 'Cursor da fila inválido; atualize a lista e tente novamente') {

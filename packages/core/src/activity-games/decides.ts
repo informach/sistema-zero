@@ -19,6 +19,7 @@ import {
  * jogos de montar e arrumar têm o botão Conferir. Público e sem a solução: diz só QUANDO conferir.
  */
 export function faiscaGameHasCheckButton(config: FaiscaGameConfig): boolean {
+  if (config.mechanic === 'planejamento' || config.mechanic === 'decisoes') return true
   if (config.card) return false
   if (isExploradorGame(config)) return exploradorLogica(config).hasCheckButton(config)
   // Criar e achar todos têm os seus botões (Guardar e Achei todos).
@@ -37,6 +38,7 @@ export function faiscaGameHasCheckButton(config: FaiscaGameConfig): boolean {
     case 'casas':
     case 'combinacoes':
     case 'malha':
+    case 'potes':
       return true
     case 'cubos3d':
       return Boolean(config.view)
@@ -57,6 +59,7 @@ export function faiscaGameDecides(
   before: ActivityFaiscaGameState,
   after: ActivityFaiscaGameState,
 ): boolean {
+  if (config.mechanic === 'planejamento' || config.mechanic === 'decisoes') return false
   if (config.card) return picked(before.choice, after.choice)
   const was = before.play
   const now = after.play
@@ -175,6 +178,23 @@ export function faiscaGameDecides(
         now.draws.length === config.draws &&
         was.draws.length === config.draws - 1
       return answered || lastDraw
+    }
+    case 'mercado':
+      return was.mechanic === 'mercado' && picked(was.answer, now.answer)
+    case 'mochila':
+      // A mochila encheu (ou trocou uma coisa com ela cheia).
+      return (
+        was.mechanic === 'mochila' &&
+        config.mechanic === 'mochila' &&
+        now.bag.length === config.slots &&
+        now.bag.some((item) => !was.bag.includes(item))
+      )
+    case 'cofrinho': {
+      if (was.mechanic !== 'cofrinho' || config.mechanic !== 'cofrinho') return false
+      if (config.ask) return picked(was.answer, now.answer)
+      const comprou = now.days.includes(config.target) && !was.days.includes(config.target)
+      const acabou = now.days.length === config.income.length && was.days.length < now.days.length
+      return comprou || acabou
     }
     case 'desenho':
       return (

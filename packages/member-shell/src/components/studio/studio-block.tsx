@@ -19,12 +19,17 @@ import {
   createStudioPublicationAdapter,
   createStudioShareStatus,
 } from '../../lib/studio-publication-adapter'
+import { VozDoZappyNoEstudio } from '../creator/studio-zappy-voice'
 import { useCreatorPresentationState } from '../creator/use-creator-presentation-state'
 import { SchoolWallSend } from './school-wall-send'
 import { useLessonRuntime } from './use-lesson-runtime'
 
 import '@sistemazero/studio/styles.css'
-import { creatorBandDeProjeto, creatorBandIsInventor } from '@sistemazero/core/creator-tools'
+import {
+  creatorBandArquitetoMais,
+  creatorBandDeProjeto,
+  creatorBandIsInventor,
+} from '@sistemazero/core/creator-tools'
 import type {
   EditableStudioProject as Project,
   StudioHandle,
@@ -94,10 +99,12 @@ import type {
   StudioStateView,
   StudioSubmissionResultView,
 } from '../../lib/types'
+import { EsperaDaFaixa, NaoAbriuDaFaixa } from '../estados/estados-da-faixa'
 import { useLessonCopy } from '../lesson-copy-context'
 import {
   LessonDraftStatus,
   useLessonDraftEditor,
+  useLessonDraftRetry,
   useLessonDraftState,
 } from '../lesson-draft-status'
 import { useLessonPlayer } from '../lesson-player-context'
@@ -208,17 +215,23 @@ export function StudioBlockView(props: Props) {
   // ⭐ Aula de curso AO VIVO na sala (14/10/2026): o bloco é o PROJETO AO VIVO da criança (um
   // projeto só, com a ajuda da professora), sem rascunho local nem "Enviar para a equipe". A
   // curadoria é a do bloco. Fora da sala o contexto não traz `liveWorkspace` e nada muda.
-  if (player?.liveWorkspace)
-    return (
-      <LiveBlockWorkspace
-        workspace={player.liveWorkspace}
-        blockId={props.blockId}
-        title={estudio.titulo}
-        fillHeight={props.fillHeight}
-        curation={curation}
-      />
-    )
-  return <BoundLessonStudioBlockView {...props} />
+  // A voz do Zappy nas falas fixas do Estúdio (só com o provedor do Kids ligado).
+  return (
+    <>
+      <VozDoZappyNoEstudio />
+      {player?.liveWorkspace ? (
+        <LiveBlockWorkspace
+          workspace={player.liveWorkspace}
+          blockId={props.blockId}
+          title={estudio.titulo}
+          fillHeight={props.fillHeight}
+          curation={curation}
+        />
+      ) : (
+        <BoundLessonStudioBlockView {...props} />
+      )}
+    </>
+  )
 }
 
 /** Resolve the server's original authoring configuration before touching any local/cloud work. */
@@ -383,10 +396,16 @@ function BoundLessonStudioBlockView(props: Props) {
       </div>
     )
   return (
-    <div role="status" className="flex items-center justify-center gap-2 p-6">
-      <Spinner />
-      Abrindo seu projeto…
-    </div>
+    <EsperaDaFaixa
+      ferramenta="estudio"
+      zappy
+      padrao={
+        <div role="status" className="flex items-center justify-center gap-2 p-6">
+          <Spinner />
+          Abrindo seu projeto…
+        </div>
+      }
+    />
   )
 }
 
@@ -1338,6 +1357,11 @@ function LessonStudioBlockView({
   // A Cena Viva da faixa (C7b-a): numa aula da Cena Viva, a Faísca abre o editor no jeito dela (só
   // Blocos) e o Explorador vê as palavras ao lado das figuras. Fixado na montagem do editor.
   const cena = cenaVivaEditorSetup(player?.cenaViva, seed)
+  const retryDraft = useLessonDraftRetry(
+    channel ? player?.lessonDrafts : undefined,
+    lessonId,
+    blockId,
+  )
   const savingDrafts = useLessonDraftEditor(
     channel ? player?.lessonDrafts : undefined,
     lessonId,
@@ -1387,6 +1411,8 @@ function LessonStudioBlockView({
           <h3 className="sz-display text-base">{estudio.titulo}</h3>
           <LessonDraftStatus
             state={draftState}
+            tool="studio"
+            onRetry={retryDraft}
             onReload={async () => {
               // A página nova traz o Estúdio novo, que lê a versão da conta; o projeto da tela vai
               // ao disco antes (o autosave é debounced).
@@ -1547,6 +1573,7 @@ function LessonStudioBlockView({
               explorador: cena.explorador,
               construtor: creatorBandDeProjeto(player?.creatorBand),
               inventor: creatorBandIsInventor(player?.creatorBand),
+              arquiteto: creatorBandArquitetoMais(player?.creatorBand),
             }}
             proRuntime={proRuntime}
             runtimeEnvironment={lessonRuntime.environment}
@@ -1561,6 +1588,33 @@ function LessonStudioBlockView({
             onCloudSync={lessonId ? openSync : undefined}
             persistence={persistence}
             blockUnloadWhenDirty={false}
+          />
+        ) : seedLoadFailed && !seedLoadFailure?.storageRecovery && !seedLoadFailure?.recovery ? (
+          // Sem cópia a recuperar: na Faísca, a peça "não abriu" (estados da Faísca, 16/12/2026).
+          <NaoAbriuDaFaixa
+            ferramenta="estudio"
+            titulo="Seu jogo não abriu"
+            detalhe="Ele continua guardado."
+            tentarDeNovo={() => {
+              if (admission && !admission.bound && onAdmissionRetry) onAdmissionRetry()
+              else setSeedLoadAttempt((attempt) => attempt + 1)
+            }}
+            padrao={
+              <div className="flex h-full flex-col items-center justify-center gap-3 p-6 text-center">
+                <p role="alert" className="text-sm text-muted-foreground">
+                  {seedLoadFailure?.message ?? estudio.erroAoAbrir}
+                </p>
+                <Button
+                  variant="outline"
+                  onClick={() => {
+                    if (admission && !admission.bound && onAdmissionRetry) onAdmissionRetry()
+                    else setSeedLoadAttempt((attempt) => attempt + 1)
+                  }}
+                >
+                  Tentar novamente
+                </Button>
+              </div>
+            }
           />
         ) : seedLoadFailed ? (
           <div className="flex h-full flex-col items-center justify-center gap-3 p-6 text-center">
@@ -1606,9 +1660,15 @@ function LessonStudioBlockView({
             ) : null}
           </div>
         ) : (
-          <div className="flex h-full items-center justify-center gap-2 text-sm text-muted-foreground">
-            <Spinner /> Carregando o Estúdio...
-          </div>
+          <EsperaDaFaixa
+            ferramenta="estudio"
+            zappy
+            padrao={
+              <div className="flex h-full items-center justify-center gap-2 text-sm text-muted-foreground">
+                <Spinner /> Carregando o Estúdio...
+              </div>
+            }
+          />
         )}
       </div>
 

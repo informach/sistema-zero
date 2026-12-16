@@ -1,6 +1,8 @@
 'use client'
 
 import { useRouter } from 'next/navigation'
+import { FaiscaNaoAbriu, FERRAMENTA_DO_ESTADO } from './faisca/faisca-estados'
+import { useFaixaDosEstados } from './faixa/estados-da-faixa-kids'
 import { KidsRecado } from './kids-recado'
 import { KidsMascot } from './mascot'
 
@@ -14,9 +16,22 @@ import { KidsMascot } from './mascot'
  * estão guardados (vivem no servidor), sem atalho para o Estúdio (aqui não dá para confirmar que
  * a conta tem o Estúdio). Mesmo molde
  * `KidsRecado` do `KidsAccessUnavailable`, sem a pílula do motivo (tropeço não é conquista).
+ *
+ * Na Faísca, a peça "não abriu" com o nome do Pensa e o que continua guardado (parte 2 dos
+ * estados, 16/12/2026), a mesma da falha do Pensa dentro da aula.
  */
 export function KidsPensaUnavailable() {
   const router = useRouter()
+  const visual = useFaixaDosEstados()
+  if (visual === 'faisca')
+    return (
+      <FaiscaNaoAbriu
+        titulo={FERRAMENTA_DO_ESTADO.pensa.naoAbriu}
+        detalhe={FERRAMENTA_DO_ESTADO.pensa.guardado}
+        tentarDeNovo={() => router.refresh()}
+        className="min-h-[50dvh]"
+      />
+    )
   return (
     <KidsRecado
       art={<KidsMascot expression="thinking" className="kid-float size-24" />}

@@ -5,6 +5,7 @@ import {
   handleFamilyAccountAction,
 } from '../../src/server/family-order/account-http'
 import {
+  FamilyExtraRefusedError,
   FamilyOrderConflictError,
   OrderDependencyUnavailableError,
 } from '../../src/server/family-order/ports'
@@ -494,5 +495,100 @@ describe('porta da conta: biblioteca avulsa', () => {
     const { 'x-auth-regular-session-id': _regular, ...withoutRegular } = regular()
     for (const action of ['library-offers', 'library-quote'])
       expect((await call(action, withoutRegular, {}, {}, {}, {}, library)).status).toBe(403)
+  })
+})
+
+describe('porta da conta: criança extra depois de assinar (Mesa da família, lote 6)', () => {
+  type Extra = NonNullable<Parameters<typeof familyAccountActions>[0]['extra']>
+  function callExtra(
+    action: 'extra-quote' | 'extra-order',
+    headers: Record<string, string>,
+    extra: Partial<Extra>,
+    body: unknown,
+  ) {
+    return handleFamilyAccountAction(
+      new Request(`http://funnel.test/api/internal/family-account/${action}`, {
+        method: 'POST',
+        headers: {
+          'content-type': 'application/json',
+          'x-auth-user-email': 'adulto@example.com',
+          ...headers,
+        },
+        body: JSON.stringify(body),
+      }),
+      action,
+      {
+        internalToken: TOKEN,
+        authority: syntheticFamilyAccountSessions(() => NOW),
+        actions: familyAccountActions({
+          riders: {} as Riders,
+          courseCredit: {} as CourseCredit,
+          subscribe: {} as Subscribe,
+          library: {} as Library,
+          extra: extra as Extra,
+        }),
+        clock: () => NOW,
+      },
+    )
+  }
+
+  test('cotar e pedir pedem login recente: sem ele, 403 PARENT_REAUTH_REQUIRED antes do serviço', async () => {
+    let reached = false
+    const extra: Partial<Extra> = {
+      async quoteForAccount() {
+        reached = true
+        throw new Error('Não deveria cotar.')
+      },
+      async orderForAccount() {
+        reached = true
+        throw new Error('Não deveria pedir.')
+      },
+    }
+    for (const action of ['extra-quote', 'extra-order'] as const) {
+      for (const authTime of [null, nowSeconds - 16 * 60]) {
+        const response = await callExtra(action, regular(authTime), extra, { extras: 1 })
+        expect(response.status).toBe(403)
+        const payload = (await response.json()) as {
+          error: { code: string; message: string; maxAgeSeconds: number }
+        }
+        expect(payload.error).toEqual({
+          code: 'PARENT_REAUTH_REQUIRED',
+          message: 'Confirme sua identidade para incluir uma criança extra.',
+          maxAgeSeconds: 900,
+        })
+      }
+    }
+    expect(reached).toBe(false)
+  })
+
+  test('com login recente, a conta e o e-mail vêm da borda; a recusa sai com o motivo', async () => {
+    const seen: unknown[] = []
+    const extra: Partial<Extra> = {
+      async quoteForAccount(id, body) {
+        seen.push(['quote', id, body])
+        throw new FamilyExtraRefusedError(
+          'FAMILY_EXTRA_LIMIT',
+          'A família pode ter até 3 crianças extras, e esta inclusão passaria desse limite.',
+        )
+      },
+      async orderForAccount(id, body, email) {
+        seen.push(['order', id, body, email])
+        return {} as Awaited<ReturnType<Extra['orderForAccount']>>
+      },
+    }
+    const quote = await callExtra('extra-quote', regular(), extra, { extras: 1 })
+    expect(quote.status).toBe(409)
+    expect(await errorCode(quote)).toBe('FAMILY_EXTRA_LIMIT')
+    const order = await callExtra('extra-order', regular(), extra, { quoteId: 'x' })
+    expect(order.status).toBe(200)
+    expect(seen).toEqual([
+      ['quote', accountId, { extras: 1 }],
+      ['order', accountId, { quoteId: 'x' }, 'adulto@example.com'],
+    ])
+  })
+
+  test('sem a dependência, as ações não existem (404)', async () => {
+    const response = await call('extra-quote', regular())
+    expect(response.status).toBe(404)
   })
 })

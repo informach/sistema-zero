@@ -1,0 +1,272 @@
+import type { AgeBand } from '@sistemazero/core/age-bands'
+import { diaPorExtenso, diasEntre, FUSO_PADRAO, quandoFoi } from '@/lib/aprender-datas'
+import type { Read } from '@/lib/home-data'
+import type { ToolLockReason } from '@/lib/tool-lock'
+
+/**
+ * Criar (Mesa da família, lote 5, prancha Criar): os tipos e as regras puras da bancada. A leitura
+ * mora em `server/criar.ts`; a tela em `components/familia/criar/criar-view.tsx`. Sem nada de
+ * servidor: o componente do navegador importa daqui.
+ */
+
+/** As quatro ferramentas, na ordem da prancha: do plano (Pensa) ao jogo pronto (Estúdio). */
+export type FerramentaDeCriar = 'pensa' | 'pinta' | 'molda' | 'estudio'
+
+export interface Ferramenta {
+  key: FerramentaDeCriar
+  nome: string
+  href: string
+  descricao: string
+  /** O ladrilho do ícone (fixo: não segue a cor escolhida no perfil). */
+  cor: string
+  /** A etiqueta da contagem: o fundo claro e a tinta escura da mesma cor (4,5:1). */
+  tagFundo: string
+  tagTinta: string
+  /** "plano"/"planos": a contagem da etiqueta. */
+  unidade: readonly [singular: string, plural: string]
+  /** "Nenhum plano ainda": a etiqueta sem nada criado. */
+  nenhum: string
+}
+
+export const FERRAMENTAS: readonly Ferramenta[] = [
+  {
+    key: 'pensa',
+    nome: 'Pensa',
+    href: '/pensa',
+    descricao:
+      'Registre e organize suas ideias. Comece com uma ideia. Organize e retome quando precisar.',
+    cor: '#d97a00',
+    tagFundo: '#FDEBD3',
+    tagTinta: '#8A4B00',
+    unidade: ['plano', 'planos'],
+    nenhum: 'Nenhum plano ainda',
+  },
+  {
+    key: 'pinta',
+    nome: 'Pinta',
+    href: '/pinta',
+    descricao: 'Desenhe personagens e cenários. Consulte as ferramentas conforme precisar.',
+    cor: '#6b3fd1',
+    tagFundo: '#ECE5FB',
+    tagTinta: '#5A32B5',
+    unidade: ['desenho', 'desenhos'],
+    nenhum: 'Nenhum desenho ainda',
+  },
+  {
+    key: 'molda',
+    nome: 'Molda',
+    href: '/molda',
+    descricao: 'Modele em 3D. Comece pelas formas e vistas. Consulte medidas quando precisar.',
+    cor: '#0e7c86',
+    tagFundo: '#DDF0F1',
+    tagTinta: '#0A5F67',
+    unidade: ['modelo', 'modelos'],
+    nenhum: 'Nenhum modelo ainda',
+  },
+  {
+    key: 'estudio',
+    nome: 'Estúdio',
+    href: '/estudio',
+    descricao: 'Junte tudo e teste o jogo. Comece por uma regra e observe seu efeito.',
+    cor: '#1b5cf3',
+    tagFundo: '#E3EBFE',
+    tagTinta: '#1545BD',
+    unidade: ['jogo', 'jogos'],
+    nenhum: 'Nenhum jogo ainda',
+  },
+]
+
+export const FERRAMENTA: Record<FerramentaDeCriar, Ferramenta> = Object.fromEntries(
+  FERRAMENTAS.map((ferramenta) => [ferramenta.key, ferramenta]),
+) as Record<FerramentaDeCriar, Ferramenta>
+
+/** Por que a ferramenta ainda não abre (a régua de `lib/tool-lock`, a mesma da página de cada uma). */
+export const MOTIVO_DO_CADEADO: Record<ToolLockReason, string> = {
+  plan: 'Criar à vontade faz parte do pacote da família.',
+  band: 'Não está liberado para a faixa Realizador agora.',
+  'no-blocks': 'Usa os blocos que você conquista nas trilhas.',
+}
+
+/** Uma criação da pessoa (um plano, um desenho, um modelo, um jogo). */
+export interface ItemCriado {
+  ferramenta: FerramentaDeCriar
+  id: string
+  nome: string
+  /** Quando mudou pela última vez (ISO). */
+  mudouEm: string
+  /** Onde abre: o jogo pelo `estudioProjetoHref`, o plano pelo `?plano=`, o resto na ferramenta. */
+  href: string
+}
+
+/** O que a pessoa já criou numa ferramenta (a primeira página lida). */
+export interface ResumoDaFerramenta {
+  /** Quantas criações há na página lida (sem as lápides). */
+  total: number
+  /** Há mais do que a página lida: a contagem vira "mais de N". */
+  mais: boolean
+  /** As criações lidas, a mais nova primeiro. */
+  itens: readonly ItemCriado[]
+  /** Só no Estúdio: quantos jogos estão publicados no Mural (`null` sem a leitura). */
+  publicados?: number | null
+}
+
+/** Como a ferramenta está para a pessoa: aberta, fechada (com o motivo) ou sem a leitura. */
+export type AcessoDaFerramenta =
+  | { kind: 'aberta' }
+  | { kind: 'fechada'; motivo: ToolLockReason }
+  | { kind: 'consultando' }
+
+/** Um experimento do adulto numa biblioteca (lido pela rota de cada criança). */
+export interface Experimento {
+  demoId: string
+  titulo: string
+  /** O nome da biblioteca quando a leitura dele deu certo. */
+  biblioteca: string | null
+  criadoEm: string
+  href: string
+}
+
+/** Um jogo no Mural da família (a prévia de Criar). */
+export interface JogoDaFamilia {
+  id: string
+  titulo: string
+  capa: string | null
+  autor: 'adulto' | 'crianca'
+  nome: string
+  /** A faixa da criança (a cor do selo); `null` no adulto ou sem a leitura. */
+  faixa: AgeBand | null
+  /** O adulto abre no Família; a criança no Kids (em outra aba); `null` = sem link. */
+  href: string | null
+}
+
+export interface CriarDados {
+  acesso: Record<FerramentaDeCriar, AcessoDaFerramenta>
+  /** O que já foi criado em cada ferramenta; a leitura que falha nunca vira zero. */
+  resumos: Record<FerramentaDeCriar, Read<ResumoDaFerramenta>>
+  /** A trilha Criação de Jogos em Aprender; `null` sem ela (o botão sai, o convite vai a Aprender). */
+  trilha: { href: string } | null
+  /** "Meus experimentos": `null` sem criança na família (o bloco some). */
+  experimentos: Read<Experimento[]> | null
+  /** O Mural da família: `null` quando a sessão não lê (suporte, perfil). */
+  mural: Read<JogoDaFamilia[]> | null
+  /** "Não foi possível atualizar o acesso às ferramentas." */
+  acessoFalhou: boolean
+  /** O Mural do curso avulso (Estúdio fechado pelo plano, curso com Mural comprado). */
+  muralDoCurso: boolean
+}
+
+const contagem = (n: number, [singular, plural]: Ferramenta['unidade']) =>
+  `${n} ${n === 1 ? singular : plural}`
+
+/**
+ * A etiqueta do cartão: "3 planos", "mais de 24 desenhos", "2 jogos, 1 publicado" e, sem nada,
+ * "Nenhum plano ainda". Os publicados só com a leitura deles.
+ */
+export function etiquetaDaFerramenta(key: FerramentaDeCriar, resumo: ResumoDaFerramenta): string {
+  const ferramenta = FERRAMENTA[key]
+  if (resumo.total === 0 && !resumo.mais) return ferramenta.nenhum
+  const quantos = resumo.mais
+    ? `mais de ${resumo.total} ${ferramenta.unidade[1]}`
+    : contagem(resumo.total, ferramenta.unidade)
+  if (key !== 'estudio' || resumo.publicados == null) return quantos
+  const publicados =
+    resumo.publicados === 0
+      ? 'nenhum publicado'
+      : `${resumo.publicados} ${resumo.publicados === 1 ? 'publicado' : 'publicados'}`
+  return `${quantos}, ${publicados}`
+}
+
+/** "Último: “Jogo da hora de dormir”, ontem" (o mais novo da página lida). */
+export function ultimoDaFerramenta(resumo: ResumoDaFerramenta, now = new Date()): string | null {
+  const ultimo = resumo.itens[0]
+  return ultimo ? `Último: “${ultimo.nome}”, ${quandoFoi(ultimo.mudouEm, now)}` : null
+}
+
+const capitalizar = (texto: string) => texto.charAt(0).toLocaleUpperCase('pt-BR') + texto.slice(1)
+
+/**
+ * A coluna "Mudou em": "Hoje, 14:20", "Ontem, 21:05", "Sexta-feira, 10:12" na última semana e,
+ * antes, o dia por extenso ("2 de dezembro"). Sempre no dia civil de São Paulo.
+ */
+export function mudouEm(iso: string, now = new Date(), timeZone = FUSO_PADRAO): string {
+  const value = new Date(iso)
+  if (Number.isNaN(value.getTime())) return ''
+  const dias = diasEntre(value, now, timeZone)
+  if (dias >= 7) return diaPorExtenso(iso, now, timeZone)
+  const hora = new Intl.DateTimeFormat('pt-BR', {
+    timeZone,
+    hour: '2-digit',
+    minute: '2-digit',
+  }).format(value)
+  return `${capitalizar(quandoFoi(iso, now, timeZone))}, ${hora}`
+}
+
+/** Quantas linhas "Recentes" mostra (em Todas e em cada ferramenta). */
+export const RECENTES_POR_VEZ = 6
+
+/**
+ * As criações das ferramentas que deu para ler, juntas e da mais nova para a mais antiga, com no
+ * máximo `RECENTES_POR_VEZ` de cada ferramenta (o filtro de uma ferramenta ainda enche a tabela).
+ */
+export function juntarRecentes(
+  resumos: Record<FerramentaDeCriar, Read<ResumoDaFerramenta>>,
+): ItemCriado[] {
+  return FERRAMENTAS.flatMap((ferramenta) => {
+    const resumo = resumos[ferramenta.key]
+    return resumo.state === 'ok' ? resumo.value.itens.slice(0, RECENTES_POR_VEZ) : []
+  }).sort((a, b) => b.mudouEm.localeCompare(a.mudouEm))
+}
+
+/** As ferramentas cuja leitura falhou ("Não deu para ler o Pinta agora."). */
+export function ferramentasQueFalharam(
+  resumos: Record<FerramentaDeCriar, Read<ResumoDaFerramenta>>,
+): Ferramenta[] {
+  return FERRAMENTAS.filter((ferramenta) => resumos[ferramenta.key].state !== 'ok')
+}
+
+/** As linhas de um filtro ("todas" ou uma ferramenta). */
+export function recentesDoFiltro(
+  itens: readonly ItemCriado[],
+  filtro: FerramentaDeCriar | 'todas',
+): ItemCriado[] {
+  return (filtro === 'todas' ? itens : itens.filter((item) => item.ferramenta === filtro)).slice(
+    0,
+    RECENTES_POR_VEZ,
+  )
+}
+
+/**
+ * A primeira ferramenta que abre, na ordem da prancha ("Nova criação"); `null` com todas fechadas
+ * ou sem a leitura do acesso.
+ */
+export function novaCriacao(
+  acesso: Record<FerramentaDeCriar, AcessoDaFerramenta>,
+): Ferramenta | null {
+  return FERRAMENTAS.find((ferramenta) => acesso[ferramenta.key].kind === 'aberta') ?? null
+}
+
+/** Quantos experimentos "Meus experimentos" mostra. */
+export const EXPERIMENTOS_NA_PREVIA = 3
+
+/** Os experimentos de todas as crianças, sem repetir, os mais novos primeiro. */
+export function experimentosMaisNovos(
+  listas: readonly (readonly Experimento[])[],
+  quantos = EXPERIMENTOS_NA_PREVIA,
+): Experimento[] {
+  const unicos = new Map(listas.flat().map((item) => [item.demoId, item] as const))
+  return [...unicos.values()].sort((a, b) => b.criadoEm.localeCompare(a.criadoEm)).slice(0, quantos)
+}
+
+/** "Biblioteca de lógica · terça-feira" (sem o nome da biblioteca, só quando foi). */
+export function linhaDoExperimento(item: Experimento, now = new Date()): string {
+  const quando = quandoFoi(item.criadoEm, now)
+  return item.biblioteca ? `${item.biblioteca} · ${quando}` : capitalizar(quando)
+}
+
+/** Quantos jogos a prévia do Mural da família mostra. */
+export const JOGOS_NA_PREVIA = 4
+
+/** O selo do jogo: "Adulto · Mariana" ou "Criança · Sofia". */
+export function seloDoJogo(jogo: Pick<JogoDaFamilia, 'autor' | 'nome'>): string {
+  return `${jogo.autor === 'adulto' ? 'Adulto' : 'Criança'} · ${jogo.nome}`
+}

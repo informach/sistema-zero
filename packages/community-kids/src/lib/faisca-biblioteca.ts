@@ -101,7 +101,16 @@ function jogoParaRever(trail: FaiscaTrail, stop: FaiscaTrailStop): FaiscaRever |
     const intermediario = daTrilha('intermediario', stop.intermediario)
     if (intermediario) return { nivel: 'Intermediário', stop: intermediario }
   }
-  if (level === 'basico') return null
+  if (level === 'financas-avancado') {
+    const anterior = daTrilha('financas-intermediario', stop.intermediario)
+    return anterior ? { nivel: 'Intermediário', stop: anterior } : null
+  }
+  if (level === 'financas-intermediario') {
+    const anterior = daTrilha('financas-basico', stop.basico)
+    return anterior ? { nivel: 'Básico', stop: anterior } : null
+  }
+  // O Básico da Matemática e a Educação financeira não têm um jogo mais fácil para rever.
+  if (level === 'basico' || level === 'financas-basico') return null
   const basico = daTrilha('basico', stop.basico)
   return basico ? { nivel: 'Básico', stop: basico } : null
 }

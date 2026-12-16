@@ -462,3 +462,30 @@ describe('Mesa da família, lote 3 (16/12/2026)', () => {
     )
   })
 })
+
+describe('Mesa da família, lote 6 (16/12/2026)', () => {
+  test('visitas da equipe: até 5, sem e-mail nem id da equipe, fim depois do começo', async () => {
+    const { PARENT_SUPPORT_VIEWS_MAX, ParentSupportViewsSchema } = await import('../src/consents')
+    const profileId = randomUUID()
+    const view = {
+      at: '2026-12-16T12:00:00.000Z',
+      until: '2026-12-16T12:30:00.000Z',
+      staffName: 'Ana',
+    }
+    expect(PARENT_SUPPORT_VIEWS_MAX).toBe(5)
+    expect(
+      ParentSupportViewsSchema.parse({ profileId, views: [view, { ...view, staffName: null }] })
+        .views,
+    ).toHaveLength(2)
+    expect(ParentSupportViewsSchema.safeParse({ profileId, views: [] }).success).toBe(true)
+    for (const views of [
+      Array.from({ length: 6 }, () => view),
+      [{ ...view, staffEmail: 'ana@example.com' }],
+      [{ ...view, staffId: randomUUID() }],
+      [{ ...view, until: '2026-12-16T11:59:00.000Z' }],
+      [{ ...view, staffName: '' }],
+      [{ ...view, at: 'ontem' }],
+    ])
+      expect(ParentSupportViewsSchema.safeParse({ profileId, views }).success).toBe(false)
+  })
+})

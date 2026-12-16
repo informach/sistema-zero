@@ -263,6 +263,27 @@ test('proposta Família: a conta cuida das extras da mensalidade pelo funil (sem
     rateLimit: { max: 5, windowMs: 60_000, by: 'principal' },
     timeoutMs: 45_000,
   })
+  // Criança extra depois de assinar (Mesa da família, lote 6): mexe no que a família paga.
+  expect(
+    registry.resolve('POST', '/funnel/internal/family-account/extra-quote', 'v1')?.route,
+  ).toMatchObject({
+    id: 'funnel-family-account-extra-quote',
+    authorize: { statuses: ['active'] },
+    audit: {},
+    maxBodyBytes: 2048,
+    rateLimit: { max: 30, windowMs: 60_000, by: 'principal' },
+    timeoutMs: 20_000,
+  })
+  expect(
+    registry.resolve('POST', '/funnel/internal/family-account/extra-order', 'v1')?.route,
+  ).toMatchObject({
+    id: 'funnel-family-account-extra-order',
+    authorize: { statuses: ['active'] },
+    audit: {},
+    maxBodyBytes: 8192,
+    rateLimit: { max: 10, windowMs: 60_000, by: 'principal' },
+    timeoutMs: 45_000,
+  })
   expect(registry.resolve('POST', '/funnel/internal/family-account/outra', 'v1')).toBeUndefined()
   expect(
     registry.resolve('GET', '/funnel/internal/family-account/recurring-riders', 'v1'),

@@ -652,3 +652,30 @@ export const ParentConsentOverviewSchema = z
   })
   .readonly()
 export type ParentConsentOverview = z.infer<typeof ParentConsentOverviewSchema>
+
+/**
+ * As últimas entradas da equipe na área da criança (Mesa da família, lote 6, 16/12/2026): a Ajuda
+ * do Família mostra a última visita ao lado da autorização `support_access`. Cada entrada leva
+ * quando a equipe entrou, até quando a sessão valia (no máximo 30 minutos) e o primeiro nome de
+ * quem entrou, quando o Auth o tem. Nunca o e-mail nem o id da equipe. Mais recente primeiro.
+ */
+export const PARENT_SUPPORT_VIEWS_MAX = 5
+export const ParentSupportViewSchema = z
+  .strictObject({
+    at: InstantSchema,
+    until: InstantSchema,
+    staffName: z.string().min(1).max(100).nullable(),
+  })
+  .refine((value) => Date.parse(value.until) >= Date.parse(value.at), {
+    message: 'A entrada termina antes de começar.',
+    path: ['until'],
+  })
+  .readonly()
+export type ParentSupportView = z.infer<typeof ParentSupportViewSchema>
+export const ParentSupportViewsSchema = z
+  .strictObject({
+    profileId: IdentityUuidSchema,
+    views: z.array(ParentSupportViewSchema).max(PARENT_SUPPORT_VIEWS_MAX).readonly(),
+  })
+  .readonly()
+export type ParentSupportViews = z.infer<typeof ParentSupportViewsSchema>

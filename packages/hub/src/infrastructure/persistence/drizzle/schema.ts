@@ -404,6 +404,10 @@ export const comments = hub.table(
     // Quem tirou do ar (lote 17): `equipe`, `instituicao` ou `troca` (a troca de mural do post,
     // que não é moderação); nulo = equipe (linhas antigas).
     moderationSource: text('moderation_source').$type<CommentModerationSource>(),
+    // Mesa da família, lote 5 (16/12/2026): o AUTOR apagou a própria resposta. A linha fica
+    // (`status = 'deleted'`, o texto preservado para denúncias e moderação); a leitura mostra só
+    // "Resposta apagada". Nulo = não foi o autor (a moderação apaga sem esta marca).
+    authorDeletedAt: timestamp('author_deleted_at', { withTimezone: true }),
   },
   (t) => [
     // Listagem cronológica por thread (cursor por created_at,id).

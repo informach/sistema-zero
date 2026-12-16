@@ -5,6 +5,7 @@ import type {
   FamilyExitResult,
   FamilyMembershipView,
   FamilyWelcomeAudience,
+  FamilyWelcomePurpose,
   ReviewFamilyExit,
 } from '@sistemazero/core/family-membership'
 import type { FamilyInvitationRefusal } from '../family/family-membership'
@@ -20,6 +21,8 @@ export type AdultPublicIdentityUpdate = Readonly<{
   userId: string
   nickname?: string
   welcomeAudience?: FamilyWelcomeAudience
+  /** Lote 6: as marcações na ordem; com elas, o `welcomeAudience` gravado é o derivado delas. */
+  welcomePurposes?: readonly FamilyWelcomePurpose[]
   expectedVersion: number
   requestId: string
 }>

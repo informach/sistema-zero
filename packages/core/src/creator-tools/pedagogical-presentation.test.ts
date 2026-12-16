@@ -3,6 +3,7 @@ import { AGE_BANDS } from '../age-bands'
 import { creatorGalleryLook } from './band-visual'
 import {
   CreatorPedagogicalPresentationSchema,
+  creatorBandArquitetoMais,
   creatorBandDeProjeto,
   creatorBandIsConstrutor,
   creatorBandIsInventor,
@@ -86,6 +87,15 @@ test('o Inventor tem a pergunta própria e recebe o jeito de projeto do Construt
   expect(creatorBandDeProjeto('explorador')).toBe(false)
   expect(creatorBandDeProjeto('arquiteto')).toBe(false)
   expect(creatorBandDeProjeto(undefined)).toBe(false)
+})
+
+test('Arquiteto, Visionário e Realizador ganham a janela "Trazer materiais"', () => {
+  expect(creatorBandArquitetoMais('arquiteto')).toBe(true)
+  expect(creatorBandArquitetoMais('visionario')).toBe(true)
+  expect(creatorBandArquitetoMais('realizador')).toBe(true)
+  expect(creatorBandArquitetoMais('inventor')).toBe(false)
+  expect(creatorBandArquitetoMais(null)).toBe(false)
+  expect(creatorBandArquitetoMais(undefined)).toBe(false)
 })
 
 test('a tela inicial das ferramentas tem apresentação própria até o Construtor', () => {

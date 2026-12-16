@@ -1,6 +1,8 @@
 'use client'
 
 import { useEffect } from 'react'
+import { FaiscaNaoAbriu } from '@/components/kids/faisca/faisca-estados'
+import { useFaixaDosEstados } from '@/components/kids/faixa/estados-da-faixa-kids'
 import { KidsRecado } from '@/components/kids/kids-recado'
 import { KidsMascot } from '@/components/kids/mascot'
 import { reportClientError } from '@/lib/report-error'
@@ -25,6 +27,18 @@ export default function AppError({
     console.error(error)
     reportClientError(error)
   }, [error])
+  const visual = useFaixaDosEstados()
+
+  // Na Faísca, a peça "não abriu" (estados da Faísca, 16/12/2026): a frase curta, o Ouvir,
+  // "Tentar de novo" grande e "Chamar um adulto".
+  if (visual === 'faisca')
+    return (
+      <FaiscaNaoAbriu
+        titulo="Esta tela não abriu"
+        tentarDeNovo={() => reset()}
+        className="min-h-[60dvh]"
+      />
+    )
 
   // No molde das telas de recado, sem a pílula do motivo: foi a gente que tropeçou,
   // como no `KidsAccessUnavailable`.

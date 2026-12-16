@@ -115,7 +115,11 @@ export function ClassicStage({
     revealStage?.()
   }
   return (
-    <div ref={card} className="sz-pro-stage flex h-full min-h-0 flex-col bg-sz-bg">
+    <div
+      ref={card}
+      // A gaveta da Cena Viva (Trazer do Pinta e do Molda) sobe por cima do palco inteiro.
+      className={cn('sz-pro-stage flex h-full min-h-0 flex-col bg-sz-bg', cena && 'relative')}
+    >
       <header className={cn('sz-pro-stage__head', cena && 'sz-pro-stage__head--cena')}>
         <h2 className="sz-pro-stage__title">{t(`pro.stage.title.${subject}`)}</h2>
         {pill ? (

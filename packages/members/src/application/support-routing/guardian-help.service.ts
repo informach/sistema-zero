@@ -3,6 +3,7 @@ import type { ParentProfileActor } from '@sistemazero/core/family-identity'
 import {
   type GuardianConversation,
   type GuardianConversationSummary,
+  GuardianConversationWithdrawCommandSchema,
   HelpRequestVersionCommandSchema,
 } from '@sistemazero/core/support-routing'
 import { LearningConversationCursorSchema } from '../../domain/conversations/learning-conversation'
@@ -30,7 +31,7 @@ export class GuardianHelpService {
     private readonly deps: {
       authority: GuardianAuthorizationAuthority | undefined
       reader: GuardianConversationReader
-      repository: SupportRoutingRepository
+      repository: Pick<SupportRoutingRepository, 'cancel' | 'withdrawConversation'>
       clock: () => Date
     },
   ) {}
@@ -114,6 +115,30 @@ export class GuardianHelpService {
     )
     return toRequestView(canceled)
   }
+
+  /**
+   * Cancelar o pedido já entregue à equipe (Mesa da família, lote 6): só com `communicate`, na
+   * conversa da criança esperando a equipe e antes de qualquer resposta dela. Compara o estado
+   * que o responsável viu (`expected`); mudou, 409 `HELP_VERSION_CONFLICT`.
+   */
+  async withdraw(
+    actor: ParentProfileActor,
+    profileId: string,
+    conversationId: string,
+    command: unknown,
+  ): Promise<GuardianConversationSummary> {
+    const parsed = GuardianConversationWithdrawCommandSchema.safeParse(command)
+    if (!parsed.success) throw new ValidationError('Informe o estado da conversa que você viu.')
+    const authority = await this.authorize(actor, profileId)
+    const result = await this.deps.repository.withdrawConversation(
+      conversationId,
+      parsed.data.expected,
+      { kind: 'guardian', id: actor.userId },
+      this.deps.clock(),
+      authority,
+    )
+    return toSummary(result.conversation, result.route)
+  }
 }
 
 /** Quem atende: `null` = conversa anterior ao roteamento (sem destino inventado). */
@@ -136,5 +161,21 @@ function toSummary(
     workflowStatus: thread.workflowStatus,
     lastMessageAt: thread.lastMessageAt.toISOString(),
     createdAt: thread.createdAt.toISOString(),
+    ...(thread.lastMessageSequence === undefined
+      ? {}
+      : { lastMessageSequence: thread.lastMessageSequence }),
+    ...(thread.lastMessagePreview === undefined
+      ? {}
+      : { lastMessagePreview: thread.lastMessagePreview }),
+    ...(thread.lastMessageRole === undefined ? {} : { lastMessageRole: thread.lastMessageRole }),
+    ...(thread.courseTitle === undefined ? {} : { courseTitle: thread.courseTitle }),
+    ...(thread.lessonId === undefined ? {} : { lessonId: thread.lessonId }),
+    ...(thread.lessonLabel === undefined ? {} : { lessonLabel: thread.lessonLabel }),
+    ...(thread.teamReplied === undefined
+      ? {}
+      : {
+          withdrawable:
+            Boolean(route) && thread.workflowStatus === 'waiting_teacher' && !thread.teamReplied,
+        }),
   }
 }

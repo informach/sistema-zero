@@ -9,6 +9,7 @@ import {
 import { act, cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react'
 import { StrictMode } from 'react'
 import { createStudioRuntimeRegistry } from '../../../runtime/registry'
+import { STANDALONE_CONFIG, StudioConfigProvider } from '../../../studio/config'
 import { StudioRuntimeEnvironmentProvider } from '../../../studio/runtime-environment'
 import { fakeUseStore } from '../../../testing/fakeIdbStore'
 
@@ -517,6 +518,33 @@ describe('PintaImportDialog', () => {
         'Não consegui abrir a sua galeria do Pinta agora.',
       )
     })
+    fail = false
+    fireEvent.click(screen.getByRole('button', { name: 'Tentar de novo' }))
+    await waitFor(() => {
+      expect(screen.getByText('dragao-pintado')).toBeTruthy()
+    })
+  })
+  it('Faísca: a lista que não veio vira o cartão grande, com "Tentar de novo" e "Voltar ao jogo"', async () => {
+    let fail = true
+    const adapter = fakeAdapter({
+      list: async () => {
+        if (fail) throw new Error('offline')
+        return DRAWINGS
+      },
+    })
+    render(
+      <StudioConfigProvider value={{ ...STANDALONE_CONFIG, faisca: true }}>
+        <StudioPintaLibraryProvider value={adapter}>
+          <AssetsPanel open onClose={() => {}} />
+        </StudioPintaLibraryProvider>
+      </StudioConfigProvider>,
+    )
+    fireEvent.click(await screen.findByRole('button', { name: /Trazer do Pinta/ }))
+    await waitFor(() => {
+      expect(screen.getByRole('alert').textContent).toContain('Seus desenhos não vieram agora')
+    })
+    expect(screen.getByRole('alert').textContent).toContain('Seu jogo continua aqui.')
+    expect(screen.queryByRole('button', { name: 'Voltar ao jogo' }) !== null).toBe(true)
     fail = false
     fireEvent.click(screen.getByRole('button', { name: 'Tentar de novo' }))
     await waitFor(() => {

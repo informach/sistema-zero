@@ -35,3 +35,28 @@ test('FAM90: página limitada, cursor UTC6 estrito e sentinela coerente', () => 
     FamilyShowcaseViewSchema.safeParse({ items: [], hasMore: false, nextCursor: cursor }).success,
   ).toBe(false)
 })
+
+test('Mesa da família, lote 5: playsCount é opcional, inteiro e não negativo', () => {
+  const item = {
+    threadId: crypto.randomUUID(),
+    playId: crypto.randomUUID(),
+    title: 'Fuga do Robô',
+    coverImageUrl: null,
+    createdAt: '2026-12-05T01:02:03.123Z',
+    authorKind: 'child' as const,
+    authorId: crypto.randomUUID(),
+    displayName: 'Ana',
+    isViewer: false,
+  }
+  const page = (extra: object) =>
+    FamilyShowcaseViewSchema.safeParse({
+      items: [{ ...item, ...extra }],
+      hasMore: false,
+      nextCursor: null,
+    }).success
+  // Sem o campo: o Hub de antes continua valendo.
+  expect(page({})).toBe(true)
+  expect(page({ playsCount: 0 })).toBe(true)
+  expect(page({ playsCount: 12 })).toBe(true)
+  for (const playsCount of [-1, 1.5, '12', null]) expect(page({ playsCount })).toBe(false)
+})

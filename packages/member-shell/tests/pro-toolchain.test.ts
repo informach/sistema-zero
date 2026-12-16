@@ -54,7 +54,7 @@ function canonicalFetch() {
         expect(String(url)).toBe('https://runtime.test/v1/dependencies')
         expect(new Headers(init?.headers).get('Authorization')).toBe('Bearer private-runtime-token')
         const body = JSON.parse(String(init?.body))
-        expect(JSON.parse(body.packageJson).devDependencies.vite).toBe('8.1.6')
+        expect(JSON.parse(body.packageJson).devDependencies.vite).toBe('8.1.7')
         expect(body.files).toBeUndefined()
         return Response.json({ packageLock: prepareRuntimeDependencyLock(body.packageJson) })
       },
@@ -76,7 +76,7 @@ test('closed operation discriminator and server-side derivation retain canonical
     runtimeUrl: 'https://runtime.test',
     runtimeToken: 'private-runtime-token',
   })
-  expect(JSON.parse(result.packageLock).packages['node_modules/vite'].version).toBe('8.1.6')
+  expect(JSON.parse(result.packageLock).packages['node_modules/vite'].version).toBe('8.1.7')
   expect(JSON.stringify(original)).toBe(before)
   expect(stub).toHaveBeenCalledTimes(1)
   const invalid = project()

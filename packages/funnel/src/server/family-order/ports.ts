@@ -3,6 +3,7 @@ import type {
   ComponentFulfillmentCommand,
   ComponentFulfillmentReceipt,
   EarlyExitAcceptanceRecord,
+  FamilyExtraRefusalCode,
   FamilyLibraryOfferList,
   FamilyLibraryOfferLookupRequest,
   FamilyLibraryOfferLookupView,
@@ -56,6 +57,40 @@ export class FamilyOrderConflictError extends Error {
 }
 export class FamilyOrderValidationError extends Error {
   readonly code = 'FAMILY_ORDER_INVALID'
+}
+/**
+ * O Catalog disse que a cotação venceu ao reservá-la (`FAMILY_QUOTE_EXPIRED`). Continua sendo um
+ * conflito (409 `FAMILY_ORDER_CONFLICT` na assinatura); a criança extra o traduz para o motivo
+ * dela.
+ */
+export class FamilyQuoteExpiredError extends FamilyOrderConflictError {
+  constructor() {
+    super('A cotação venceu. Peça uma nova cotação antes de pagar.')
+  }
+}
+/**
+ * Recusa da criança extra depois de assinar (Mesa da família, lote 6), com o motivo por extenso: a
+ * resposta é 409 com `error.code` = `reason` (um de `FAMILY_EXTRA_REFUSAL_CODES` do Core).
+ */
+export const FAMILY_EXTRA_REFUSAL_MESSAGES: Readonly<Record<FamilyExtraRefusalCode, string>> = {
+  FAMILY_EXTRA_BILLING_ONLY: 'Só quem paga a assinatura da família pode incluir uma criança extra.',
+  FAMILY_EXTRA_LIMIT:
+    'A família pode ter até 3 crianças extras, e esta inclusão passaria desse limite.',
+  FAMILY_EXTRA_QUOTE_EXPIRED: 'A cotação venceu. Peça uma nova cotação antes de pagar.',
+  FAMILY_EXTRA_BASE_OVERDUE:
+    'A mensalidade da família tem um pagamento pendente. Depois que ele for confirmado, você pode incluir a criança extra.',
+  FAMILY_EXTRA_NEXT_CHARGE_TOO_CLOSE:
+    'A próxima mensalidade sai em menos de 2 dias. Inclua a criança extra depois dela.',
+  FAMILY_EXTRA_BASE_NOT_CURRENT:
+    'A família não tem uma assinatura vigente para receber a criança extra.',
+}
+export class FamilyExtraRefusedError extends FamilyOrderConflictError {
+  constructor(
+    readonly reason: FamilyExtraRefusalCode,
+    message: string,
+  ) {
+    super(message)
+  }
 }
 export class FamilyOrderNotFoundError extends Error {
   readonly code = 'FAMILY_ORDER_NOT_FOUND'

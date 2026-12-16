@@ -13,7 +13,11 @@ import { ConstrutorAcervo } from '@/components/kids/construtor/construtor-acervo
 import { CreatorWorks } from '@/components/kids/creator-works'
 import { ConstrutorTopo } from '@/components/kids/explorador/explorador-parts'
 import { FaiscaApoios } from '@/components/kids/faisca/faisca-apoios'
-import { FaiscaFerramentas } from '@/components/kids/faisca/faisca-criar'
+import {
+  FaiscaCriar,
+  type FaiscaEscolha,
+  FaiscaFerramentas,
+} from '@/components/kids/faisca/faisca-criar'
 import { corDa, FAISCA_COR, FaiscaCabecalho } from '@/components/kids/faisca/faisca-parts'
 import { FAISCA_FERRAMENTA } from '@/components/kids/home/faisca-home'
 import { KidsBand } from '@/components/kids/kids-band'
@@ -211,23 +215,51 @@ export default async function CriarPage() {
       </KidsBand>
     )
   }
+  if (visual === 'faisca') {
+    // O Criar da Faísca (proposta de 16/12/2026, guiada pelo guia de perfis pedagógicos): a fala
+    // do Zappy, o Continuar, as quatro escolhas com as palavras das galerias e Minhas criações
+    // misturadas, como no Início. A ferramenta de outra faixa não aparece; a que a conta não tem
+    // chama um adulto.
+    const abre = new Set(ordered.filter(opens).map((tool) => tool.id))
+    const grade = await readCreationsGrid({
+      read: shell.gateway.gatewayFetchReadonly,
+      cloudIndex: listOwnCreationIndex,
+      editable: (tool) => abre.has(tool),
+    }).catch(() => null)
+    const escolhas: FaiscaEscolha[] = ordered
+      .filter((tool) => tool.state !== 'band-locked')
+      .map((tool) => ({
+        id: tool.id,
+        frase: `no ${TOOL_SIGNATURE[tool.id].nome}`,
+        estado: opens(tool)
+          ? { tipo: 'abre', href: TOOL_SIGNATURE[tool.id].href }
+          : tool.state === 'available' && tool.studioCurriculum === 'empty'
+            ? { tipo: 'abre', href: '/trilhas' }
+            : tool.state === 'not-included'
+              ? { tipo: 'adulto' }
+              : { tipo: 'fechada' },
+      }))
+    return (
+      <KidsBand tone="creme">
+        <FaiscaCriar
+          fala={kidsPageCopy(band).create}
+          escolhas={escolhas}
+          criacoes={grade?.items ?? null}
+          completo={grade?.complete ?? false}
+          apoios={<FaiscaApoios />}
+        />
+      </KidsBand>
+    )
+  }
   if (jeitoPequeno(visual)) {
-    // O Criar da Faísca (blocos de cor por ferramenta) e o do Explorador (cartões com a frase do que
-    // cada ferramenta faz, os atalhos por ferramenta e Nova criação): propostas visuais de 11/12/2026.
-    const frases: Record<CreativeToolId, string> =
-      visual === 'explorador'
-        ? {
-            pinta: 'Desenhe, copie e mude partes.',
-            molda: 'Monte peças em 3D e gire.',
-            'estudio-completo': 'Monte blocos e faça o jogo andar.',
-            pensa: 'Junte imagens e palavras do seu plano.',
-          }
-        : {
-            pinta: 'Desenhar e pintar',
-            molda: 'Montar com formas',
-            'estudio-completo': 'Fazer o gato andar',
-            pensa: 'Guardar uma ideia',
-          }
+    // O Criar do Explorador (proposta visual de 11/12/2026): cartões com a frase do que cada
+    // ferramenta faz, os atalhos por ferramenta e Nova criação.
+    const frases: Record<CreativeToolId, string> = {
+      pinta: 'Desenhe, copie e mude partes.',
+      molda: 'Monte peças em 3D e gire.',
+      'estudio-completo': 'Monte blocos e faça o jogo andar.',
+      pensa: 'Junte imagens e palavras do seu plano.',
+    }
     const visiveis = ordered.filter(
       (tool) => tool.state === 'available' || tool.state === 'unavailable',
     )
@@ -241,30 +273,23 @@ export default async function CriarPage() {
             ...visiveis.map((tool) => `${TOOL_SIGNATURE[tool.id].nome}: ${frases[tool.id]}.`),
           ]}
           extra={
-            visual === 'explorador' ? (
-              primeira ? (
-                <Link
-                  href={TOOL_SIGNATURE[primeira.id].href}
-                  prefetch={false}
-                  className="fx-botao fx-botao--ex"
-                  style={corDa('inicio')}
-                >
-                  <Plus className="size-6" aria-hidden />
-                  Nova criação
-                </Link>
-              ) : null
-            ) : (
-              <FaiscaApoios />
-            )
+            primeira ? (
+              <Link
+                href={TOOL_SIGNATURE[primeira.id].href}
+                prefetch={false}
+                className="fx-botao fx-botao--ex"
+                style={corDa('inicio')}
+              >
+                <Plus className="size-6" aria-hidden />
+                Nova criação
+              </Link>
+            ) : null
           }
         />
-        {visual === 'explorador' ? (
-          <p className="-mt-4 font-bold text-(--sz-ink-muted) text-xl">
-            Escolha uma ferramenta, mude uma parte e teste.
-          </p>
-        ) : null}
+        <p className="-mt-4 font-bold text-(--sz-ink-muted) text-xl">
+          Escolha uma ferramenta, mude uma parte e teste.
+        </p>
         <FaiscaFerramentas
-          cartas={visual === 'explorador'}
           ferramentas={visiveis.map((tool) => ({
             id: tool.id,
             nome: TOOL_SIGNATURE[tool.id].nome,
@@ -276,7 +301,7 @@ export default async function CriarPage() {
                 : null,
           }))}
         />
-        {ordered.length && visual === 'explorador' ? (
+        {ordered.length ? (
           <nav aria-label="Ir para as criações de" className="flex flex-wrap gap-2">
             {ordered.filter(opens).map((tool) => (
               <a

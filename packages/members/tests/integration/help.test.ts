@@ -114,6 +114,8 @@ describe('Como fazer: leitura da criança', () => {
       title: documento.title,
       keywords: documento.keywords,
       toolRef: 'estudio-completo',
+      // Lote 6: documento sem `kind` sai como passo a passo.
+      kind: 'passo_a_passo',
       position: 0,
     })
     expect(lista.tutorials[0].searchText).toContain('olhinho')
@@ -624,4 +626,62 @@ test('biblioteca adulta tem coleções, slugs, publicação e importação próp
       })
     ).status,
   ).toBe(403)
+})
+
+// Mesa da família, lote 6 (16/12/2026): o tipo do tutorial atravessa admin → publicado → lista.
+test('o tipo do tutorial (pergunta) vai do rascunho à lista adulta; tipo desconhecido é 400', async () => {
+  const { app } = buildApp({ requireAdmin: true })
+  const collection = await send(
+    app,
+    '/members/admin/adult/help/collections',
+    'POST',
+    { slug: 'conta', title: 'Conta e acesso', description: '', icon: 'user', tone: 'marca' },
+    adminHeaders,
+  )
+  expect(collection.status).toBe(201)
+  const colecao = await readJson(collection)
+  const pergunta: HelpTutorialDocument = {
+    title: 'Posso dar mais tempo só hoje?',
+    summary: 'Sim: o limite do dia pode ganhar mais minutos só para hoje.',
+    keywords: ['tempo', 'limite'],
+    kind: 'pergunta',
+    steps: [{ id: 'resposta', title: 'A resposta', body: 'Abra **Limites** e use "Só hoje".' }],
+  }
+  const created = await send(
+    app,
+    '/members/admin/adult/help/tutorials',
+    'POST',
+    { slug: 'mais-tempo-hoje', collectionId: colecao.id, draft: pergunta },
+    adminHeaders,
+  )
+  expect(created.status).toBe(201)
+  const tutorial = await readJson(created)
+  expect(tutorial.draft.kind).toBe('pergunta')
+  expect(tutorial.kind).toBe('pergunta')
+
+  const publicado = await send(
+    app,
+    `/members/admin/adult/help/tutorials/${tutorial.id}/publish`,
+    'POST',
+    { expectedRevision: tutorial.revision },
+    adminHeaders,
+  )
+  expect(publicado.status).toBe(200)
+  const lista = await readJson(await get(app, '/members/adult/help/tutorials', studentHeaders))
+  expect(lista.tutorials).toHaveLength(1)
+  expect(lista.tutorials[0]).toMatchObject({ slug: 'mais-tempo-hoje', kind: 'pergunta' })
+  const detalhe = await readJson(
+    await get(app, '/members/adult/help/tutorials/mais-tempo-hoje', studentHeaders),
+  )
+  expect(detalhe.kind).toBe('pergunta')
+
+  const atual = await readJson(publicado)
+  const recusado = await send(
+    app,
+    `/members/admin/adult/help/tutorials/${tutorial.id}`,
+    'PATCH',
+    { expectedRevision: atual.revision, draft: { ...pergunta, kind: 'video' } },
+    adminHeaders,
+  )
+  expect(recusado.status).toBe(400)
 })

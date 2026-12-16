@@ -4,7 +4,12 @@ import {
   isHelpCollectionTone,
   isHelpSlug,
 } from './collection'
-import { type HelpTutorialDocument, isHelpToolRef, isHelpVideoProvider } from './document'
+import {
+  type HelpTutorialDocument,
+  isHelpToolRef,
+  isHelpTutorialKind,
+  isHelpVideoProvider,
+} from './document'
 
 /**
  * Regras editoriais do "Como fazer". Duas réguas, como no diálogo "Revisar para publicar"
@@ -94,6 +99,9 @@ export function validateHelpTutorial(
   }
   if (doc.toolRef !== undefined && !isHelpToolRef(doc.toolRef)) {
     issues.push({ field: 'toolRef', message: 'Ferramenta desconhecida.' })
+  }
+  if (doc.kind !== undefined && !isHelpTutorialKind(doc.kind)) {
+    issues.push({ field: 'kind', message: 'Escolha passo a passo ou pergunta.' })
   }
 
   const steps = Array.isArray(doc.steps) ? doc.steps : []

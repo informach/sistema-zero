@@ -7,6 +7,7 @@ import {
 import { FAISCA_BASICO_ACTIVITIES } from '@sistemazero/core/activity-games/catalog'
 import { FAISCA_AVANCADO_ACTIVITIES } from '@sistemazero/core/activity-games/catalog-avancado'
 import { EXPLORADOR_BASICO_ACTIVITIES } from '@sistemazero/core/activity-games/catalog-explorador'
+import { FAISCA_FINANCAS_BASICO_ACTIVITIES } from '@sistemazero/core/activity-games/catalog-financas'
 import { FAISCA_INTERMEDIARIO_ACTIVITIES } from '@sistemazero/core/activity-games/catalog-intermediario'
 import { ACTIVITY_INTERACTION_VERSION } from '@sistemazero/core/activity-interactions'
 import { cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react'
@@ -521,4 +522,125 @@ test('o jogo do Explorador abre no acampamento, com a fala da parada e o cartão
   ).toHaveLength(3)
   expect(container.querySelector('[data-cartao-pequeno]')).toBeTruthy()
   expect(JSON.stringify(gameSheet(loja as never))).not.toContain('"solution"')
+})
+
+test('a biblioteca da Educação financeira vira o mapa amarelo: 4 ilhas, 9 paradas e o Desafio da Faísca', async () => {
+  const FINANCAS = '9d000000-0000-4000-8000-000000000004'
+  const items = [...FAISCA_FINANCAS_BASICO_ACTIVITIES]
+    .reverse()
+    .map((activity) => item(activity.number, activity.title))
+  const daCasa = casa([{ ...attempt(1, 'completed'), libraryId: FINANCAS }])
+  daCasa.libraries.items.push({
+    libraryId: FINANCAS,
+    title: 'Educação financeira • Faísca • Básico',
+    description: '',
+    libraryLicenseId: PLAYER_IDS.license,
+  })
+  network((url) =>
+    url === '/api/bibliotecas'
+      ? Response.json(daCasa)
+      : Response.json({ items, hasMore: false, nextCursor: null }),
+  )
+  render(<LibraryActivities subjectKey="child" libraryId={FINANCAS} />)
+  await screen.findByRole('list', { name: 'Paradas da trilha' })
+  await waitFor(() => expect(screen.getByRole('status', { name: '3 estrelas' })).toBeTruthy())
+  const mapa = screen.getByRole('region', { name: 'Mapa da biblioteca · Básico' })
+  expect(mapa.getAttribute('style')).toMatch(/#fff0b8|rgb\(255, 240, 184\)/i)
+  expect(paradas()).toHaveLength(9)
+  expect(screen.getByRole('link', { name: /^Parada 1: Troca-troca, feita/ })).toBeTruthy()
+  expect(
+    screen.getByRole('link', {
+      name: 'Parada 2: Mercadinho do piquenique, a próxima, 0 de 3 estrelas',
+    }),
+  ).toBeTruthy()
+  const cor = (n: number) =>
+    screen.getByRole('link', { name: new RegExp(`^Parada ${n}:`) }).getAttribute('style')
+  expect(cor(1)).toContain('#1b5cf3')
+  expect(cor(7)).toContain('#b45309')
+  expect(cor(9)).toContain('#0f1a33')
+  // A barra diz a matéria e não mostra os níveis da Matemática.
+  expect(screen.getByRole('heading', { level: 1, name: 'Educação financeira' })).toBeTruthy()
+  expect(screen.queryByRole('navigation', { name: 'Nível' })).toBeNull()
+  expect(
+    screen.getByText('Toque numa parada para brincar com as moedinhas. Eu estou na 2!'),
+  ).toBeTruthy()
+})
+
+test('Financeira intermediária agrupa os 16 jogos em pares e preserva cada revisão no link', async () => {
+  const { PLANOS_FINANCEIROS } = await import(
+    '@sistemazero/core/activity-games/catalog-planejamento'
+  )
+  const libraryId = '9d000000-0000-4000-8000-000000000005'
+  const items = PLANOS_FINANCEIROS.map((activity) =>
+    item(activity.number, activity.title),
+  ).reverse()
+  const home = casa([])
+  home.libraries.items.push({
+    libraryId,
+    title: 'Educação financeira • Faísca • Intermediário',
+    description: '',
+    libraryLicenseId: PLAYER_IDS.license,
+  })
+  network((url) =>
+    url === '/api/bibliotecas'
+      ? Response.json(home)
+      : Response.json({ items, hasMore: false, nextCursor: null }),
+  )
+  render(<LibraryActivities subjectKey="child" libraryId={libraryId} />)
+  const lista = await screen.findByRole('list', { name: 'Paradas da trilha' })
+  const stops = within(lista).getAllByRole('button')
+  expect(stops).toHaveLength(9)
+  for (const [i, stop] of stops.entries()) {
+    fireEvent.click(stop)
+    const dialog = screen.getByRole('region', { name: 'Escolha um jogo' })
+    if (i === 8) expect(dialog.textContent).toContain('Complete uma rodada')
+    else {
+      const links = within(dialog).getAllByRole('link').slice(0, 2)
+      expect(links).toHaveLength(2)
+      for (const [k, link] of links.entries())
+        expect(link.getAttribute('href')).toContain(
+          `/${id(2 * i + 1 + k)}?revisao=${PLAYER_IDS.revision}&biblioteca=${libraryId}`,
+        )
+    }
+    fireEvent.click(within(dialog).getByRole('button', { name: 'Ver o caminho' }))
+  }
+})
+
+test('Financeira avançada agrupa os 16 jogos em pares e preserva cada revisão no link', async () => {
+  const { DECISOES_FINANCEIRAS } = await import('@sistemazero/core/activity-games/catalog-decisoes')
+  const libraryId = '9d000000-0000-4000-8000-000000000006'
+  const items = DECISOES_FINANCEIRAS.map((activity) =>
+    item(activity.number, activity.title),
+  ).reverse()
+  const home = casa([])
+  home.libraries.items.push({
+    libraryId,
+    title: 'Educação financeira • Faísca • Avançado',
+    description: '',
+    libraryLicenseId: PLAYER_IDS.license,
+  })
+  network((url) =>
+    url === '/api/bibliotecas'
+      ? Response.json(home)
+      : Response.json({ items, hasMore: false, nextCursor: null }),
+  )
+  render(<LibraryActivities subjectKey="child" libraryId={libraryId} />)
+  const lista = await screen.findByRole('list', { name: 'Paradas da trilha' })
+  expect(screen.getByText(/Nível avançado/)).toBeTruthy()
+  const stops = within(lista).getAllByRole('button')
+  expect(stops).toHaveLength(9)
+  for (const [i, stop] of stops.entries()) {
+    fireEvent.click(stop)
+    const dialog = screen.getByRole('region', { name: 'Escolha um jogo' })
+    if (i === 8) expect(dialog.textContent).toContain('Complete uma rodada')
+    else {
+      const links = within(dialog).getAllByRole('link').slice(0, 2)
+      expect(links).toHaveLength(2)
+      for (const [k, link] of links.entries())
+        expect(link.getAttribute('href')).toContain(
+          `/${id(2 * i + 1 + k)}?revisao=${PLAYER_IDS.revision}&biblioteca=${libraryId}`,
+        )
+    }
+    fireEvent.click(within(dialog).getByRole('button', { name: 'Ver o caminho' }))
+  }
 })

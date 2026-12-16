@@ -1,5 +1,102 @@
 # @sistemazero/studio
 
+## As janelas "Trazer do Pinta / do Molda" do Construtor ao Realizador (16/12/2026)
+
+Canvas "Trazer do Pinta e do Molda: janelas por faixa" (https://claude.ai/artifact/LC9tYiiNKHAUJqiUxtA1Kq),
+a parte das outras faixas. Decisões dela: a janela única "só 13+"; o "mudou no Pinta" só quando o
+desenho do jogo ainda é diferente.
+- **A lógica de trazer saiu das janelas** (`components/assets/importers/`): `usePintaImporter`,
+  `useMoldaImporter` e `useTeamImporter` (lista, cancelamento por projeto, `add`, `busyId`, erro).
+  As janelas antigas usam os mesmos hooks e seguem com os testes de antes. O `add` do Pinta aceita
+  `{refresh}` ("Atualizar no jogo": troca a imagem, mantém o nome) e `{background}`; só fecha com
+  `closeAfterAdd`. As regras puras moram em `trazer/trazerModel.ts` (busca sem acento, ordem,
+  contagens, "mudou" = `drawing.updatedAt > asset.libRevision`, "Novo no Pinta" = fora do jogo e
+  das últimas 24 h, tamanho e data curtos).
+- **Construtor e Inventor** (`config.construtor`, o Inventor liga os dois): `trazer/TrazerPagina.tsx`
+  (sob demanda) TROCA o conteúdo da "Materiais do jogo" (sem modal por cima): Voltar e o caminho,
+  busca, Ordem, Grade/Lista, fichas com o número, prévia grande com a dica do tipo e um botão
+  ("Adicionar ao projeto", "Atualizar no jogo" ou "Usar como cenário"). Trazido, volta à aba certa
+  com "<nome> entrou no jogo." (`role=status`); o `pinta-cenario` fecha como antes. Inventor: lista
+  de saída, 6 por linha e "Nome no código". Esc e o fundo voltam aos materiais.
+- **Arquiteto, Visionário e Realizador** (`features.arquiteto`, desligado se faisca, explorador ou
+  construtor estiver ligado): `trazer/TrazerMateriais.tsx`, uma janela com as fontes que o host dá
+  (Pinta, Molda, Equipe), "Tamanho do projeto", filtros TIPO e USADO EM ("Este jogo" e "Fora deste
+  jogo": só o jogo aberto), grade de 7 (o "7 por linha" some quando a janela tira colunas), marcar
+  vários (Espaço, `/`, Ctrl+A nos visíveis, Enter) e trazer um por vez: erro num não para os
+  outros ("3 de 4 trazidos. Não deu certo: …"), o do projeto vira Atualizar, a revisão do Molda
+  pergunta na barra. Copiar o nome de código. Abre da "Materiais do jogo" e do trilho do Pro
+  (`ProAssetPaths`, só JavaScript).
+- Python, adultos, aulas sem faixa e Admin: as janelas de sempre.
+- ⚠️ O `Modal` tem `max-w-[640px]` na base e o `cn` só junta classes: janela mais larga precisa do
+  `!` (`max-w-[96vw]!`). Sem ele as duas janelas ficavam com 640 px (a prévia ia para cima).
+- ⚠️ O `accent-soft` do tema kids é um azul escuro: ficha escolhida é o azul chapado com texto claro.
+- Resumos com dados do cartão, opcionais: `StudioPintaDrawingSummary` ganhou `frames`, `width`,
+  `height`, `tiles`, `cols`, `rows` (o Pinta os preenche); `StudioMoldaCreationSummary`, `bytes`.
+- Testes: `trazer/trazerModel.test.ts`, `__tests__/TrazerJanelas.cases.tsx` (runner
+  `TrazerJanelas.test.tsx`), o caso do Arquiteto em `ProAssetPaths.test.tsx`, `config.test.ts`.
+  Playground: `?faixa=construtor|inventor|arquiteto`, "Mais opções" → Imagens → Trazer do Pinta.
+
+## A gaveta "Trazer do Pinta / do Molda" da Cena Viva (Faísca e Explorador, 16/12/2026)
+
+Canvas "Trazer do Pinta e do Molda: janelas por faixa" (https://claude.ai/artifact/LC9tYiiNKHAUJqiUxtA1Kq);
+decisão dela: "Implementar as duas". `cena-viva/CenaTrazer.tsx` (sob demanda, do `CenaArrumacao`).
+- **Quando**: com `features.faisca` ou `explorador` E a galeria do host (Pinta no palco 2D, Molda
+  na mesa 3D). O "Trazer do Pinta"/"Trazer do Molda" da bandeja e o + dos Cenários abrem a gaveta
+  no lugar da janela dos materiais. As outras faixas e o host sem galeria seguem pela janela de
+  sempre (`libraryImportPending`), com os testes de antes.
+- **Onde**: portal no `.sz-pro-stage` (o `ClassicStage` ganha `relative` só com a Cena Viva): sobe
+  de baixo por cima do palco, com um véu que fecha no toque; Esc e o X também fecham.
+- **O que entra**: Personagens = papel `sprite` do Pinta; Cenários = só `background` (mapas e peças
+  são do Jogo 2D); na mesa só `kind: 'model'` do Molda. O desenho que já está no projeto (o
+  `personalIdOf`) não é trazido de novo: em cena ganha o visto e tocar só escolhe; num cenário só
+  ganha a marca `background`. Trazer usa as mesmas funções da janela (`addPintaCreationToProject`
+  com `background` nos cenários, `importRegionalPintaMaterial`, `addMoldaCreationToProject`); a
+  revisão do Molda (`needs-review`) é aceita sem perguntar, como o modelo da aula. Depois, o painel
+  pede `colocar` (ou `inicio` no cenário) pelas filas de sempre; cena cheia deixa o desenho nos
+  materiais e diz isso.
+- **Faísca**: escura, sem texto (o nome é só o `aria-label`), 4 colunas; a pergunta falada ao abrir
+  ("Quem vai entrar?", "Qual cenário?", "Quem vai entrar na mesa?"); um toque traz e a gaveta desce.
+  Galeria vazia: o + grande e "Vamos desenhar no Pinta?". **Explorador**: clara, nome com o hífen
+  virando espaço (`nomeFalado`), botão "Trazer"/"Usar como cenário"/"No jogo", filtros Personagens
+  e Cenários (o de saída é o do +), busca só com mais de 12 no filtro; fica aberta com a linha
+  "<nome> entrou no jogo. A gaveta fica aberta para trazer mais.".
+- **Voz**: o título é fala fixa (Zappy); segurar um cartão 600 ms diz o nome na voz do aparelho e
+  não traz (o clique seguinte é engolido); "<nome> entrou na cena" também vai ao aparelho (nome da
+  criança).
+- **"Desenhar um novo"**: `openEditor?()` OPCIONAL nos dois adaptadores (o member-shell abre
+  `/pinta` ou `/molda` numa aba nova); sem ele o + some. Depois de abrir, a gaveta relê a galeria
+  quando a janela volta ao foco.
+- Testes: `cena-viva/CenaTrazer.test.tsx` (as duas faixas, cenário, mesa 3D com a revisão, segurar,
+  já no jogo, busca, galeria vazia, erro). Conferido no playground (`?faixa=faisca` e
+  `?faixa=explorador`, palco e mesa), que ganhou desenhos de demonstração e o `openEditor`.
+
+## As falas na voz do Zappy (16/12/2026)
+
+Pedido dela: "As vozes tem que ser no Zappy do elevenlabs." Desenho e privacidade:
+`docs/voz-do-zappy.md`, "As falas da Cena Viva no Estúdio".
+- **O encaixe** (`core/deviceSpeech.ts`, subpath `./zappy-voice`): o host registra um
+  `StudioZappyVoice` (`ready(texto)`: as URLs já conhecidas, `null` = sem voz, `undefined` = falta
+  perguntar; `resolve(texto, signal)`) com `setStudioZappyVoice`, que devolve quem o tira. O
+  registro mora em `globalThis[Symbol.for('sz.studio.zappy-voice')]` (o host e o editor carregado
+  sob demanda veem o mesmo) e é uma PILHA de cópias: vale a última, e tirar uma não tira a de outro
+  bloco do Estúdio na mesma página. Sem registro, tudo é a voz do aparelho, como antes.
+- **`speak(texto, {fixa})`**: só a fala FIXA vai ao Zappy. URLs conhecidas tocam na hora; senão
+  pergunta (prazo de 4 s) e toca os MP3 em sequência num `Audio` só. `null`, falha, `play()`
+  recusado ou prazo vencido: a fala INTEIRA na voz do aparelho. Uma fala nova cancela a anterior
+  (resposta atrasada não toca). `stopSpeech()` para as duas vozes; `speechAvailable()` vale também
+  só com o encaixe.
+- ⚠️ **iPhone**: `primeSpeech()` toca um silêncio no mesmo `Audio`, DENTRO do gesto (o `onDown` do
+  segurar para ouvir, do menu e do fantasma), só com o encaixe e até o primeiro som.
+- ⚠️ **Quem diz se a fala é fixa é quem fala**, e nome que a criança escreveu (desenho ou som do
+  projeto) nunca é fixo: `cenaBlockSpeechIsFixed` (`cena-viva/faisca.ts`), `isCenaPlatformWord`
+  (`pills.ts`, o menu) e `isCenaPlatformName` (`assetPicture.ts`, as miniaturas do
+  `CenaArrumacao`). O `blockText` do `holdToHear` pode devolver `{text, fixa}`. Fala nova com nome
+  do projeto: sem `fixa`.
+- Testes: `core/__tests__/deviceSpeech.test.ts`, as réguas em `cena-viva/__tests__/faisca.test.ts`
+  e `pills.test.ts`; o host em `community-kids/tests/studio-zappy-voice.test.tsx`. Conferido no
+  playground com um encaixe de teste: "Qual cenário?" e segurar a gaveta tocam o MP3; a miniatura
+  de um cenário do Pinta fala na voz do aparelho.
+
 ## O Zappy é o personagem do começo da Cena Viva (16/12/2026)
 
 Decisões dela: "Zappy nos dois palcos" (o gato continua entre os personagens prontos) e "um Zappy
@@ -18,9 +115,19 @@ só" (o mesmo modelo do Arquipélago).
 - ⚠️ Todo import do Zappy passa pelo `art.ts` (reexporta `zappyArt.ts`): importar o `zappyArt`
   direto criava um pedaço a mais e o `initialBundleBudget` (Blocos e Ponte, 20 arquivos) reprovava.
 - **A figura do material** (`assetPicture.ts`, `cenaAssetPicture`): o Zappy mostra a pose 1, a
-  folha mostra só o 1º quadro, outra peça do Molda o ícone. Usada no painel de arrumação, no
-  seletor de ator do bloco, no `cenaActorPoseArt` (Trocar pose e centro do Andar) e no "Começar"
-  fantasma.
+  folha mostra só o 1º quadro, outra peça do Molda a MINIATURA do modelo. Usada no painel de
+  arrumação, no seletor de ator do bloco, no `cenaActorPoseArt` (Trocar pose e centro do Andar) e
+  no "Começar" fantasma.
+- **Miniatura das peças do Molda** (16/12/2026, pedido dela: "fica um cubo"): `cenaModelPicture`
+  (`assetPicture.ts`) devolve a imagem pronta de `miniaturasDosModelos` (`three/modelThumbnails.ts`)
+  e, sem ela, pede o desenho e mostra o `MOLDA_PIECE_ICON` enquanto isso (e para sempre sem WebGL 2).
+  Quando a miniatura fica pronta, `miniaturasDosModelos.aoFicarPronta(ouvinte)` avisa: o
+  `CenaArrumacao` redesenha e o `FieldActorPicker` redesenha os campos vivos (um `Set` de módulo,
+  assinado só com campo vivo). O three.js continua por `import()`. Teste:
+  `cena-viva/__tests__/modelPicture.test.ts`.
+- ⚠️ O `initialBundleBudget` da lista (380.000 bytes) conta o `core/deviceSpeech.ts` (a fala do
+  "Novo projeto"): o encaixe da voz do Zappy o levou a 380.013 e o CI reprovou. Ele foi enxugado
+  (o `stopSpeech` é a própria função, sem embrulho). Fala nova ali pesa na lista.
 - **Mesa 3D** (`runtimeView3D.ts`): toda peça do Molda gira para a câmera (`AZIMUTH`, num grupo
   próprio por fora do `fit`); sem isso o Zappy olhava para o lado e as asas ficavam de perfil.
   Peça com os clipes `parado` e `voar` anima pelo `models.animator`: `voar` enquanto anda,
@@ -60,7 +167,8 @@ Pedido dela (o anexo com o + tracejado no fim dos Cenários). Só no palco 2D, s
   caminho) e quando a criança escolhe pelo + dos Cenários. A Cena Viva trata como cenário o que
   `isCenaSceneAsset` diz (`assetPicture.ts`: `scene` do Pinta Cenários OU `background`): o menu de
   cenário dos blocos o oferece, o de quem faz e a bandeja do + dos personagens não.
-- **O caminho:** o + (`data-sz-cena-trazer-cenario`, `CenaArrumacao.tsx`) diz "Qual cenário?",
+- **O caminho** (desde a gaveta, só fora da Faísca e do Explorador, ou sem a galeria do host): o +
+  (`data-sz-cena-trazer-cenario`, `CenaArrumacao.tsx`) diz "Qual cenário?",
   guarda os cenários de antes e pede `libraryImportPending: 'pinta-cenario'`. O `AssetsPanel`
   abre o `PintaImportDialog` com `purpose="cenario"`: título "Trazer um cenário do Pinta", só os
   papéis fundo e mapa, botão "Usar como cenário"; o desenho já no projeto só ganha a marca (sem
@@ -276,8 +384,21 @@ palavra) e as palavras TAMBÉM na Faísca (antes a Faísca era só figura e voz)
   `projectId`, o `StudioCore` mostra a faixa `studio/IdeaStrip.tsx` (carregada sob demanda, fora do
   pacote de abertura): o palco e os três passos com o ícone da ação e "Feito", recolhível, com
   "Voltar ao meu plano" (`onBack`). CSS `.sz-idea-*` em `styles/studio.css`.
+- Leitura que falhou (16/12/2026, Estados da Faísca parte 2): `story: null` com `retry` mostra a
+  faixa no estado `data-idea-state="failed"`, com "Sua ideia não veio agora" (`IDEIA_NAO_VEIO`,
+  `.sz-idea-failed`) e "Tentar de novo". Quadro que não é dela continua sem faixa (o host não passa
+  `pensaIdea`).
 - Testes: `cena-viva/__tests__/pensaStory.test.ts`, `projects/pensaCenaProject.test.ts` e
   `studio/IdeaStrip.test.tsx`.
+
+## A importação do Pinta e do Molda na Faísca (16/12/2026)
+
+`components/assets/FaiscaImportFailure.tsx`: com `useStudioConfig().faisca`, o `PintaImportDialog`
+e o `MoldaImportDialog` trocam a frase pequena de erro por um cartão laranja com frase grande ("Seus
+desenhos não vieram agora", "O desenho não entrou no jogo", "Seu jogo continua aqui."), "Tentar de
+novo" (a lista que não veio relê pelo `reloadKey`) e "Voltar ao jogo"; o texto técnico fica num
+`<details>` "Para um adulto". Fora da Faísca, nada muda. Teste: o caso Faísca de
+`PintaImportDialog.cases.tsx`.
 
 ## A arte pronta e os ícones da Cena Viva moram no core (Pensa Faísca, 15/12/2026)
 

@@ -711,6 +711,7 @@ export async function createApplication(env: Env): Promise<Application> {
   )
   const supportChildViewService = new SupportChildViewService({
     authority: supportChildView,
+    log: supportChildView,
     users,
     profiles: profilesRepo,
     impersonationSessions,

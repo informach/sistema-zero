@@ -74,7 +74,7 @@ def generate():
     if browser and browser.get('activities'):
         lines += ['','Teste funcional autenticado: '+str(len(browser['activities']['activities']))+' atividades com respostas, feedback, reinício e troca de variante. As explicações abertas exigem análise humana. Oito investigações adicionais conferem controles, desfazer, reinício e novo caso; os detalhes e os limites estão no JSON. Nenhum teste grava progresso de aluno.']
     if result.get('publicationBrowserReadback'):
-        lines += ['','Conferência posterior à publicação: os nove catálogos aparecem publicados no Admin em desktop e celular; as 34 bibliotecas exibem todas as 961 atividades publicadas; sete trilhas mostram “No ar” e duas adultas continuam em rascunho. Sem erro de JavaScript ou rolagem horizontal nos cursos.']
+        lines += ['','Conferência posterior à publicação: os nove catálogos aparecem publicados no Admin em desktop e celular; as 34 bibliotecas exibem todas as '+str(result['publicationBrowserReadback']['publishedActivities'])+' atividades publicadas; sete trilhas mostram “No ar” e duas adultas continuam em rascunho. Sem erro de JavaScript ou rolagem horizontal nos cursos.']
     if result.get('zappyVoiceTest'):
         lines += ['','[Ouvir a fala de teste do Zappy em MP3]('+result['zappyVoiceTest']['url']+'). Geração pelo adaptador oficial do ElevenLabs e arquivo relido em staging. Uma fala de teste não representa todos os áudios de produção.']
     lines += ['','## Abrir as trilhas e testar as bibliotecas','','Links exclusivos da equipe autenticada; testar não publica nem registra aprovação.','','| Perfil | Trilha | Básico | Intermediário | Avançado | Revisão final |','| --- | --- | --- | --- | --- | --- |']

@@ -1751,6 +1751,9 @@ const config: GatewayConfigInput = {
       transforms: authInternalTransforms,
       rateLimit: { max: 60, windowMs: 60_000, by: 'principal' },
     },
+    // Mesa da família, lote 6 (16/12/2026): a entrada também vai à auditoria da borda (ator real
+    // pelo `act.sub`, criança no `targetId`). O registro que a família lê é o do Auth
+    // (`support_child_views`, gravado antes da sessão sair); este é a trilha da equipe.
     {
       id: 'auth-support-child-view',
       methods: ['POST'],
@@ -1760,6 +1763,7 @@ const config: GatewayConfigInput = {
       authorize: { statuses: ['active'] },
       transforms: authInternalTransforms,
       rateLimit: { max: 20, windowMs: 60_000, by: 'principal' },
+      audit: {},
     },
     // Os irmãos da criança na sessão de PERFIL (Arquipélago, fase3-12): só id e nome dos outros
     // perfis ativos da mesma conta, para o BFF pôr o nome nos recordes e nas visitas do jogo. O
@@ -6062,6 +6066,18 @@ const config: GatewayConfigInput = {
       authorize: { statuses: ['active'] },
       transforms: hubInternalTransforms,
       maxBodyBytes: SMALL_JSON_BODY_BYTES,
+      rateLimit: { max: 60, windowMs: 60_000, by: 'principal' },
+    },
+    // Mesa da família, lote 5 (16/12/2026): o AUTOR apaga a própria resposta (apagamento lógico;
+    // o Hub confere que é o autor e devolve a marca "Resposta apagada"). Sem corpo.
+    {
+      id: 'hub-comment-delete',
+      methods: ['DELETE'],
+      pathPattern: '/hub/comments/:id',
+      service: 'hub',
+      auth: { required: true, mode: 'any', strategies: ['jwt'] },
+      authorize: { statuses: ['active'] },
+      transforms: hubInternalTransforms,
       rateLimit: { max: 60, windowMs: 60_000, by: 'principal' },
     },
     ...communityAgreementsGatewayRoutes(hubInternalTransforms),

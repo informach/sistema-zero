@@ -13,7 +13,10 @@ import {
 } from '@sistemazero/core/activity-games'
 import { FAISCA_BASICO_ACTIVITIES } from '@sistemazero/core/activity-games/catalog'
 import { FAISCA_AVANCADO_ACTIVITIES } from '@sistemazero/core/activity-games/catalog-avancado'
+import { DECISOES_FINANCEIRAS } from '@sistemazero/core/activity-games/catalog-decisoes'
 import { EXPLORADOR_BASICO_ACTIVITIES } from '@sistemazero/core/activity-games/catalog-explorador'
+import { FAISCA_FINANCAS_BASICO_ACTIVITIES } from '@sistemazero/core/activity-games/catalog-financas'
+import { PLANOS_FINANCEIROS } from '@sistemazero/core/activity-games/catalog-planejamento'
 import { evaluateFaiscaGame } from '@sistemazero/core/activity-games/evaluate'
 import {
   ACTIVITY_INTERACTION_VERSION,
@@ -84,6 +87,12 @@ const MECHANIC_LABELS: Readonly<Record<FaiscaGameMechanic, string>> = {
   fotos: 'Fotos em fila (todas as ordens)',
   moldes: 'Moldes do cubo (dobrar e marcar)',
   ...EXPLORADOR_MECHANIC_LABELS,
+  mercado: 'Mercadinho (pagar com moedinhas)',
+  mochila: 'Mochila (preciso ou quero)',
+  cofrinho: 'Cofrinho (guardar para depois)',
+  decisoes: 'Moedinhas e planos',
+  planejamento: 'Moedinhas e escolhas',
+  potes: 'Potes (cada moedinha num lugar)',
 }
 const QUESTION_LABELS = {
   nos_ninhos: 'Quantos passarinhos ficam nos ninhos?',
@@ -98,6 +107,19 @@ const NEW_MECHANICS = ['espelho', 'roda', 'casas', 'combinacoes'] as const
 const ROUNDS = FAISCA_BASICO_ACTIVITIES.flatMap((activity) =>
   activity.rounds.map((round, index) => ({
     key: `${activity.number}-${index + 1}`,
+    activity,
+    index,
+    round,
+  })),
+)
+/** As rodadas da Educação financeira (chave `ef-jogo-rodada`): moedinhas, preços e escolhas. */
+const MONEY_ROUNDS = [
+  ...FAISCA_FINANCAS_BASICO_ACTIVITIES,
+  ...PLANOS_FINANCEIROS,
+  ...DECISOES_FINANCEIRAS,
+].flatMap((activity) =>
+  activity.rounds.map((round, index) => ({
+    key: `ef-${round.config.mechanic === 'decisoes' ? 'avancado-' : 'key' in activity ? 'intermediario-' : ''}${activity.number}-${index + 1}`,
     activity,
     index,
     round,
@@ -139,7 +161,21 @@ const ADVANCED_MECHANICS: readonly FaiscaGameMechanic[] = [
   'tocaaqui',
   'fotos',
   'moldes',
+  'mercado',
+  'mochila',
+  'cofrinho',
+  'potes',
 ]
+/** As brincadeiras da Educação financeira: rodadas prontas com solução própria. */
+const MONEY_MECHANICS: readonly FaiscaGameMechanic[] = [
+  'mercado',
+  'mochila',
+  'cofrinho',
+  'potes',
+  'decisoes',
+  'planejamento',
+]
+
 function usesAdvancedMode(config: FaiscaGameConfig): boolean {
   if (ADVANCED_MECHANICS.includes(config.mechanic)) return true
   switch (config.mechanic) {
@@ -181,7 +217,9 @@ function fromRound(key: string): GameDefinition | null {
       solution: model.solution,
     }) as GameDefinition
   }
-  const found = [...ROUNDS, ...ADVANCED_ROUNDS, ...EXPLORER_ROUNDS].find((item) => item.key === key)
+  const found = [...ROUNDS, ...ADVANCED_ROUNDS, ...EXPLORER_ROUNDS, ...MONEY_ROUNDS].find(
+    (item) => item.key === key,
+  )
   if (!found) return null
   return structuredClone({
     version: ACTIVITY_INTERACTION_VERSION,
@@ -261,6 +299,22 @@ export function ActivityFaiscaGameEditor({ id, value, disabled, onChange }: Prop
               ))}
             </optgroup>
           ))}
+          {[
+            ...FAISCA_FINANCAS_BASICO_ACTIVITIES,
+            ...PLANOS_FINANCEIROS,
+            ...DECISOES_FINANCEIRAS,
+          ].map((activity) => (
+            <optgroup
+              key={`${activity.rounds[0].config.mechanic}-${activity.slug}`}
+              label={`Educação financeira · ${activity.rounds[0].config.mechanic === 'decisoes' ? 'Avançado' : 'key' in activity ? 'Intermediário' : 'Básico'} ${activity.number}. ${activity.title}`}
+            >
+              {MONEY_ROUNDS.filter((item) => item.activity === activity).map((item) => (
+                <option key={item.key} value={item.key}>
+                  Rodada {item.index + 1}
+                </option>
+              ))}
+            </optgroup>
+          ))}
           <optgroup label="Brincadeiras novas do Intermediário (modelo)">
             {NEW_MECHANICS.map((mechanic) => (
               <option key={mechanic} value={`novo-${mechanic}`}>
@@ -280,6 +334,20 @@ export function ActivityFaiscaGameEditor({ id, value, disabled, onChange }: Prop
           o avaliador confere a partir deles. Aqui dá para ajustar o enunciado, as dicas e o cartão
           de desafio. Para mudar o brinquedo, peça à equipe de conteúdo para mudar o catálogo do
           Explorador (`core/src/activity-games/catalog-explorador-m1.ts` a `-m5.ts`).
+        </p>
+      ) : MONEY_MECHANICS.includes(config.mechanic) ? (
+        <p className="rounded-xl border border-border p-3 text-sm text-muted-foreground">
+          Brincadeira da Educação financeira: as moedinhas, os preços e os potes vêm da rodada
+          pronta, porque o avaliador confere a partir deles. Para mudar, peça à equipe de conteúdo
+          para mudar o catálogo em{' '}
+          <code>
+            {config.mechanic === 'decisoes'
+              ? 'core/src/activity-games/catalog-decisoes.ts'
+              : config.mechanic === 'planejamento'
+                ? 'core/src/activity-games/catalog-planejamento.ts'
+                : 'core/src/activity-games/catalog-financas.ts'}
+          </code>
+          .
         </p>
       ) : usesAdvancedMode(config) ? (
         <p className="rounded-xl border border-border p-3 text-sm text-muted-foreground">
@@ -420,14 +488,16 @@ export function ActivityFaiscaGameEditor({ id, value, disabled, onChange }: Prop
           ) : null}
         </>
       )}
-      <CardEditor
-        id={id}
-        config={config}
-        solution={solution}
-        onChange={(nextConfig, nextSolution) =>
-          onChange({ ...value, config: nextConfig, solution: nextSolution })
-        }
-      />
+      {MONEY_MECHANICS.includes(config.mechanic) ? null : (
+        <CardEditor
+          id={id}
+          config={config}
+          solution={solution}
+          onChange={(nextConfig, nextSolution) =>
+            onChange({ ...value, config: nextConfig, solution: nextSolution })
+          }
+        />
+      )}
       <FaiscaGameTryOut key={JSON.stringify(config)} id={id} value={value} />
     </fieldset>
   )

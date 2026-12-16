@@ -119,6 +119,7 @@ const COMMAND_LABELS: Record<Command, string> = {
 }
 const CARD_KIND_LABELS: Record<FaiscaCardOption['kind'], string> = {
   numero: 'Carta de bolinhas',
+  compra: 'Escolha ilustrada',
   casa: 'Casa da malha',
   folha: 'Papel aberto',
   peca: 'Peça',
@@ -1755,6 +1756,7 @@ export function CombinacoesFields({
 /** Os tipos de alternativa que valem para a brincadeira (a mesma regra do núcleo). */
 export function cardKindsFor(config: FaiscaGameConfig): FaiscaCardOption['kind'][] {
   const kinds: FaiscaCardOption['kind'][] = ['numero']
+  if (config.mechanic === 'planejamento') kinds.push('compra')
   // O Explorador confere as próprias alternativas (formas, setas, dias e peças, além de números).
   if (isExploradorGame(config)) return [...kinds, 'forma', 'seta', 'dia', 'peca']
   if (config.mechanic === 'caminho') kinds.push('casa')
@@ -1774,6 +1776,12 @@ function newOption(
   config: FaiscaGameConfig,
 ): FaiscaCardOption {
   switch (kind) {
+    case 'compra': {
+      // O catálogo financeiro fornece a ilustração de cada alternativa.
+      const option = config.card?.options[index]
+      if (option?.kind !== 'compra') throw new Error('Escolha uma rodada financeira pronta.')
+      return option
+    }
     case 'numero':
       return { kind, value: index + 1 }
     case 'casa':

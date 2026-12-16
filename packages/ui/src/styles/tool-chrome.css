@@ -1810,6 +1810,18 @@
     font-size: 1.375rem;
     line-height: 1.2;
   }
+  /* O balão com o "Ouvir" do Zappy dentro (o Pensa da Faísca, 16/12/2026): a fala e o botão lado
+     a lado, o botão encostado na ponta direita. */
+  .sz-tool-band-intro__bubble--say {
+    display: flex;
+    align-items: center;
+    gap: 0.625rem;
+    padding-block: 0.5rem;
+    padding-inline-end: 0.5rem;
+  }
+  .sz-tool-band-intro__bubble--say > p {
+    margin: 0;
+  }
   .sz-tool-band-intro__body {
     display: flex;
     flex: 1 1 18rem;

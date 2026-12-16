@@ -23,6 +23,17 @@ import {
 import type { PensaPintaDrawing, PensaPintaDrawings } from '../../core/types'
 import { FigureArt, ItemArt, strokePath } from './FaiscaArt'
 import {
+  DESENHO_NAO_VEIO,
+  DESENHOS_NAO_VIERAM,
+  ESTUDIO_NAO_ABRIU,
+  FICAR_NO_PENSA,
+  FxNaoVeio,
+  FxPassagemIndo,
+  HISTORIA_CONTINUA,
+  IDEIA_CONTINUA_NO_PENSA,
+  PASSAGEM_INDO_ESTUDIO,
+} from './FaiscaPassagem'
+import {
   ActionGlyph,
   actionInk,
   FxBackPill,
@@ -193,6 +204,7 @@ export function FiguresSheet({
   source,
   drawings,
   listen,
+  zappy,
   returnFocusTo,
   onSource,
   onBack,
@@ -205,6 +217,8 @@ export function FiguresSheet({
   source: 'prontas' | 'pinta'
   drawings?: PensaPintaDrawings | undefined
   listen: Listen
+  /** O Zappy pensando, na falha dos desenhos. */
+  zappy?: string | undefined
   returnFocusTo?: RefObject<HTMLElement | null>
   onSource(source: 'prontas' | 'pinta'): void
   onBack(): void
@@ -257,7 +271,7 @@ export function FiguresSheet({
         </fieldset>
       ) : null}
       {pinta ? (
-        <PintaPicker drawings={pinta} onPick={onPinta} />
+        <PintaPicker drawings={pinta} onPick={onPinta} zappy={zappy} listen={listen} />
       ) : (
         <div className="pz-fx-figs">
           {figures.map((figure) => (
@@ -289,15 +303,23 @@ type PintaList =
 function PintaPicker({
   drawings,
   onPick,
+  zappy,
+  listen,
 }: {
   drawings: PensaPintaDrawings
   onPick(id: string): Promise<void>
+  zappy?: string | undefined
+  listen: Listen
 }) {
   const [list, setList] = useState<PintaList>({ state: 'loading' })
   const [busy, setBusy] = useState<string | null>(null)
-  const [failed, setFailed] = useState(false)
+  // O id do desenho que não entrou: o "Tentar de novo" põe o mesmo.
+  const [failed, setFailed] = useState<string | null>(null)
+  const [tentativa, setTentativa] = useState(0)
   useEffect(() => {
+    void tentativa
     const controller = new AbortController()
+    setList({ state: 'loading' })
     drawings.list(controller.signal).then(
       (items) => {
         if (!controller.signal.aborted) setList({ state: 'ready', items })
@@ -307,16 +329,16 @@ function PintaPicker({
       },
     )
     return () => controller.abort()
-  }, [drawings])
+  }, [drawings, tentativa])
 
   async function pick(id: string) {
     if (busy) return
     setBusy(id)
-    setFailed(false)
+    setFailed(null)
     try {
       await onPick(id)
     } catch {
-      setFailed(true)
+      setFailed(id)
     } finally {
       setBusy(null)
     }
@@ -354,15 +376,30 @@ function PintaPicker({
         {list.state === 'loading'
           ? note('Abrindo seus desenhos…')
           : list.state === 'failed'
-            ? note('Não consegui abrir seus desenhos agora.', true)
+            ? null
             : list.items.length === 0
               ? note('Você ainda não tem desenhos no Pinta.')
               : note('Os desenhos que você guarda no Pinta aparecem aqui.')}
       </div>
+      {list.state === 'failed' ? (
+        <FxNaoVeio
+          titulo={DESENHOS_NAO_VIERAM}
+          detalhe={HISTORIA_CONTINUA}
+          zappy={zappy}
+          listen={listen}
+          onRetry={() => setTentativa((n) => n + 1)}
+        />
+      ) : null}
       {failed ? (
-        <p className="pz-fx-alert" role="alert">
-          Não consegui pôr este desenho agora. Tente de novo.
-        </p>
+        <FxNaoVeio
+          titulo={DESENHO_NAO_VEIO}
+          detalhe={HISTORIA_CONTINUA}
+          zappy={zappy}
+          listen={listen}
+          onRetry={() => {
+            if (failed) void pick(failed)
+          }}
+        />
       ) : null}
     </section>
   )
@@ -600,9 +637,11 @@ export function BridgeSheet({
   listen,
   opening,
   failed,
+  zappyThinking,
   returnFocusTo,
   onClose,
   onOpen,
+  onStay,
 }: {
   open: boolean
   view: FaiscaBoardView
@@ -610,9 +649,12 @@ export function BridgeSheet({
   listen: Listen
   opening: boolean
   failed: boolean
+  zappyThinking?: string | undefined
   returnFocusTo?: RefObject<HTMLElement | null>
   onClose(): void
   onOpen(): void
+  /** "Ficar no Pensa" depois da falha: fecha a ponte e limpa a falha. */
+  onStay?(): void
 }) {
   const titleId = useId()
   const who = view.items.quem
@@ -702,29 +744,42 @@ export function BridgeSheet({
           })}
         </div>
       </div>
+      {opening ? <FxPassagemIndo frase={PASSAGEM_INDO_ESTUDIO} de="ideia" para="estudio" /> : null}
       {failed ? (
-        <p className="pz-fx-alert" role="alert">
-          Não consegui abrir o Estúdio agora. Confira se a ideia foi guardada e tente de novo.
-        </p>
-      ) : null}
-      <div className="pz-fx-dialog__foot">
-        <button
-          type="button"
-          className="pz-fx-btn pz-fx-btn--white pz-fx-btn--64"
-          onClick={onClose}
-        >
-          Agora não
-        </button>
-        <button
-          type="button"
-          className="pz-fx-btn pz-fx-btn--studio pz-fx-btn--68"
-          disabled={opening}
-          onClick={onOpen}
-        >
-          <FxIcon name="estudio" size={30} stroke={2.3} />
-          {opening ? 'Abrindo o Estúdio…' : 'Abrir no Estúdio'}
-        </button>
-      </div>
+        <FxNaoVeio
+          titulo={ESTUDIO_NAO_ABRIU}
+          detalhe={IDEIA_CONTINUA_NO_PENSA}
+          zappy={zappyThinking}
+          listen={listen}
+          onRetry={onOpen}
+          ficar={{
+            rotulo: FICAR_NO_PENSA,
+            onClick: () => {
+              onStay?.()
+              onClose()
+            },
+          }}
+        />
+      ) : (
+        <div className="pz-fx-dialog__foot">
+          <button
+            type="button"
+            className="pz-fx-btn pz-fx-btn--white pz-fx-btn--64"
+            onClick={onClose}
+          >
+            Agora não
+          </button>
+          <button
+            type="button"
+            className="pz-fx-btn pz-fx-btn--studio pz-fx-btn--68"
+            disabled={opening}
+            onClick={onOpen}
+          >
+            <FxIcon name="estudio" size={30} stroke={2.3} />
+            {opening ? 'Abrindo o Estúdio…' : 'Abrir no Estúdio'}
+          </button>
+        </div>
+      )}
     </FxDialog>
   )
 }

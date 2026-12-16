@@ -12,7 +12,7 @@ import type {
   ReactionTarget,
 } from '../../domain/ports/reaction-repository.port'
 import type { ThreadRepository } from '../../domain/ports/thread-repository.port'
-import { isAllowedEmoji } from '../../domain/reactions/emoji'
+import { isAdultForumSpace, isAllowedEmoji } from '../../domain/reactions/emoji'
 import type { Space } from '../../domain/space/space'
 import type { AccessResolutionService, Actor } from '../access/access-resolution.service'
 import { ownsGeneralContent, requireHubGeneralActor } from '../access/general-actor'
@@ -51,7 +51,11 @@ export class ReactionService {
       )
       if (mb?.kind === 'ban') throw new UserBannedError()
     }
-    if (!isAllowedEmoji(emoji, space.audience)) throw new EmojiNotAllowedError()
+    // Fórum adulto (lote 5): só as reações curadas do core; o Mural adulto e o Kids não mudam.
+    if (!isAllowedEmoji(emoji, space.audience, space.slug))
+      throw new EmojiNotAllowedError(
+        isAdultForumSpace(space.slug) ? 'Esta reação não existe na Comunidade.' : undefined,
+      )
     await this.reactions.add(
       target,
       targetId,

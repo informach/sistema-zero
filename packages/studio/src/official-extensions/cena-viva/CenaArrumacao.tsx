@@ -1,4 +1,4 @@
-import { type JSX, useEffect, useMemo, useState } from 'react'
+import { type JSX, lazy, Suspense, useCallback, useEffect, useMemo, useState } from 'react'
 import { cn } from '#ui'
 import { speak, speechAvailable } from '../../core/deviceSpeech'
 import { javaScriptProject } from '../../core/editableProject'
@@ -6,12 +6,19 @@ import type { ProjectAsset } from '../../core/projectAssets'
 import { useProjectStore } from '../../state/projectStore'
 import { useUIStore, useUIStoreApi } from '../../state/uiStore'
 import { useStudioConfig } from '../../studio/config'
+import { useStudioMoldaLibrary } from '../../studio/molda-library'
 import { useStudioExecution } from '../../studio/observation'
+import { useStudioPintaLibrary } from '../../studio/pinta-library'
+import { miniaturasDosModelos } from '../../three/modelThumbnails'
 import { cenaActorUsage, cenaStageOf } from './arrumacao'
 import { CENA_READY_ART, cenaReadyArt, cenaReadyArtOfKind, svgDataUrl } from './art'
-import { cenaAssetPicture, isCenaSceneAsset } from './assetPicture'
+import { cenaAssetPicture, isCenaPlatformName, isCenaSceneAsset } from './assetPicture'
+import type { CenaTrazerFiltro } from './CenaTrazer'
 import { isCenaName } from './catalog'
 import { CENA_MAX_CAST } from './stage'
+
+// A gaveta do Pinta e do Molda (Faísca e Explorador) só baixa quando a criança a abre.
+const CenaTrazer = lazy(() => import('./CenaTrazer').then((m) => ({ default: m.CenaTrazer })))
 
 /**
  * A arrumação do palco da Cena Viva no ESTÚDIO (L2 da proposta do canvas da Faísca, 15/12/2026),
@@ -77,8 +84,13 @@ function sceneFigures(assets: readonly ProjectAsset[]): Figure[] {
   ]
 }
 
-const say = (text: string) => {
-  if (speechAvailable()) speak(text)
+/**
+ * Diz o texto. Sem `who`, a fala é toda do código e vai à voz do Zappy (quando o host a liga);
+ * com `who`, só se o nome for da plataforma: o nome de um desenho do projeto foi a criança que
+ * escreveu e fica na voz do aparelho, com a frase inteira.
+ */
+const say = (text: string, who?: string) => {
+  if (speechAvailable()) speak(text, { fixa: who === undefined || isCenaPlatformName(who) })
 }
 
 const cap = (text: string) => text.charAt(0).toLocaleUpperCase('pt-BR') + text.slice(1)
@@ -92,6 +104,9 @@ export function CenaArrumacao(): JSX.Element | null {
   const ui = useUIStoreApi()
   const config = useStudioConfig()
   const execution = useStudioExecution()
+  // A miniatura de uma peça do Molda fica pronta depois (desenhada pelo three.js): redesenha.
+  const [, setThumbTick] = useState(0)
+  useEffect(() => miniaturasDosModelos.aoFicarPronta(() => setThumbTick((tick) => tick + 1)), [])
   const [trayOpen, setTrayOpen] = useState(false)
   const [asking, setAsking] = useState<string | null>(null)
   // O + dos Cenários: os cenários de antes de abrir o Pinta. O que aparecer de novo vira o cenário
@@ -103,6 +118,17 @@ export function CenaArrumacao(): JSX.Element | null {
   } | null>(null)
   const showAssets = useUIStore((s) => s.showAssets)
   const words = !config.faisca
+  const pinta = useStudioPintaLibrary()
+  const molda = useStudioMoldaLibrary()
+  // A gaveta (16/12/2026): Faísca e Explorador com a galeria do host. As outras faixas, e o host
+  // sem a galeria, seguem pela janela dos materiais.
+  const [gaveta, setGaveta] = useState<CenaTrazerFiltro | null>(null)
+  const [palcoHost, setPalcoHost] = useState<Element | null>(null)
+  const ancorar = useCallback(
+    (el: HTMLElement | null) => setPalcoHost(el?.closest('.sz-pro-stage') ?? null),
+    [],
+  )
+  const fecharGaveta = useCallback(() => setGaveta(null), [])
   const projectId = project?.id ?? null
   const blocksState = project?.blocksState
   const assets = project?.assets ?? []
@@ -124,7 +150,7 @@ export function CenaArrumacao(): JSX.Element | null {
     const fresh = sceneValues.split('\n').find((value) => !waitingScene.before.includes(value))
     if (fresh) {
       setWaitingScene(null)
-      say(fresh)
+      say(fresh, fresh)
       const request = { acao: 'inicio', cena: fresh }
       ui.setState((state) => ({
         cenaStageRequests: [...state.cenaStageRequests, { projectId, request }],
@@ -141,6 +167,8 @@ export function CenaArrumacao(): JSX.Element | null {
     (figure) => !stage.casas.some((member) => member.quem === figure.value),
   )
   const full = stage.casas.length >= CENA_MAX_CAST
+  const jeito = config.faisca ? 'faisca' : config.explorador ? 'explorador' : null
+  const comGaveta = jeito !== null && (table ? molda !== null : pinta !== null)
   const chosenFigure = chosen ? figureOf(chosen, assets) : null
 
   const pushStage = (request: unknown) =>
@@ -151,19 +179,19 @@ export function CenaArrumacao(): JSX.Element | null {
     ui.setState((state) => ({ cenaArrumacao: [...state.cenaArrumacao, { projectId, request }] }))
 
   const choose = (figure: Figure) => {
-    say(figure.label)
+    say(figure.label, figure.value)
     setAsking(null)
     if (!readOnly && figure.value !== chosen) pushStage({ acao: 'escolhido', quem: figure.value })
   }
   const place = (figure: Figure) => {
-    say(`${figure.label} entrou na cena`)
+    say(`${figure.label} entrou na cena`, figure.value)
     setTrayOpen(false)
     setAsking(null)
     pushArrumacao({ acao: 'colocar', quem: figure.value })
   }
   const remove = (figure: Figure) => {
     setAsking(null)
-    say(`${figure.label} saiu da cena. Para voltar, toque em Desfazer.`)
+    say(`${figure.label} saiu da cena. Para voltar, toque em Desfazer.`, figure.value)
     pushArrumacao({ acao: 'tirar', quem: figure.value })
   }
   const askRemove = (figure: Figure) => {
@@ -177,10 +205,15 @@ export function CenaArrumacao(): JSX.Element | null {
       usage.citado
         ? `${figure.label} aparece em outro programa. Veja os blocos antes de tirar.`
         : `${figure.label} tem ${programs(usage.programas)}. Tirar tudo?`,
+      figure.value,
     )
   }
   const bringArt = () => {
     setTrayOpen(false)
+    if (comGaveta) {
+      setGaveta('personagens')
+      return
+    }
     ui.setState(
       table
         ? { showAssets: true, assetsTab: 'models3d', libraryImportPending: 'molda' }
@@ -188,6 +221,10 @@ export function CenaArrumacao(): JSX.Element | null {
     )
   }
   const bringScene = () => {
+    if (comGaveta) {
+      setGaveta('cenarios')
+      return
+    }
     say('Qual cenário?')
     setWaitingScene({ projectId, before: sceneValues.split('\n'), opened: false })
     ui.setState({ showAssets: true, assetsTab: 'images', libraryImportPending: 'pinta-cenario' })
@@ -202,6 +239,7 @@ export function CenaArrumacao(): JSX.Element | null {
       )}
       aria-label="Arrumar o palco"
       data-sz-cena-arrumacao=""
+      ref={ancorar}
     >
       <div className="sz-cena-arrumacao__rows">
         <div className="sz-cena-row">
@@ -247,7 +285,9 @@ export function CenaArrumacao(): JSX.Element | null {
             <button
               type="button"
               className="sz-cena-thumb sz-cena-thumb--bring"
-              aria-label={table ? 'Trazer do Molda' : 'Desenhar no Pinta'}
+              aria-label={
+                table ? 'Trazer do Molda' : comGaveta ? 'Trazer do Pinta' : 'Desenhar no Pinta'
+              }
               onClick={bringArt}
             >
               <span aria-hidden="true" className="text-3xl">
@@ -272,7 +312,7 @@ export function CenaArrumacao(): JSX.Element | null {
                   wide
                   disabled={readOnly}
                   onPress={() => {
-                    say(figure.label)
+                    say(figure.label, figure.value)
                     if (figure.value !== stage.inicio)
                       pushStage({ acao: 'inicio', cena: figure.value })
                   }}
@@ -306,7 +346,7 @@ export function CenaArrumacao(): JSX.Element | null {
                   type="button"
                   className={cn('sz-cena-btn', !words && 'sz-cena-btn--redondo')}
                   aria-label={`Ouvir: ${chosenFigure.label}`}
-                  onClick={() => speak(chosenFigure.label)}
+                  onClick={() => say(chosenFigure.label, chosenFigure.value)}
                 >
                   <SpeakerIcon />
                   {words ? <span>Ouvir</span> : null}
@@ -361,6 +401,22 @@ export function CenaArrumacao(): JSX.Element | null {
             ) : null}
           </div>
         </div>
+      ) : null}
+      {gaveta && jeito && comGaveta && !readOnly ? (
+        <Suspense fallback={null}>
+          <CenaTrazer
+            jeito={jeito}
+            palco={table ? '3d' : '2d'}
+            inicial={gaveta}
+            elenco={stage.casas.map((member) => member.quem)}
+            inicio={stage.inicio}
+            cheia={full}
+            host={palcoHost}
+            onPlace={(quem) => pushArrumacao({ acao: 'colocar', quem })}
+            onScene={(cena) => pushStage({ acao: 'inicio', cena })}
+            onClose={fecharGaveta}
+          />
+        </Suspense>
       ) : null}
     </section>
   )

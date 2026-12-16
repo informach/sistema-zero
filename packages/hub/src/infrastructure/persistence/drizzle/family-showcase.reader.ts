@@ -69,6 +69,8 @@ export async function readFamilyShowcase(
             title: threads.title,
             playId: threads.playId,
             coverImageUrl: threads.coverImageUrl,
+            // Mesa da família, lote 5: as jogadas do link público ("12 jogadas" no Mural da família).
+            playsCount: threads.playsCount,
             createdAt: threads.createdAt,
             cursorCreatedAt:
               sql<string>`to_char(${threads.createdAt} at time zone 'UTC','YYYY-MM-DD"T"HH24:MI:SS.US"Z"')`.as(
@@ -120,6 +122,7 @@ export async function readFamilyShowcase(
                   playId: row.playId,
                   coverImageUrl: row.coverImageUrl,
                   createdAt: row.createdAt,
+                  playsCount: row.playsCount,
                 },
               ]
             : [],

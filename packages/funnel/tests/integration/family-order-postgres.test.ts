@@ -37,6 +37,7 @@ import {
   type CreateFamilyOrderInput,
   createFamilyOrderService,
 } from '../../src/server/checkout-components'
+import { createExtraBaseBillingStore } from '../../src/server/family-order/account-extra-store'
 import { createCourseCreditAuthorizationStore } from '../../src/server/family-order/course-credit-authorization-store'
 import { createEarlyExits } from '../../src/server/family-order/early-exit'
 import { createEarlyExitStore } from '../../src/server/family-order/early-exit-store'
@@ -44,10 +45,12 @@ import { gatewayCredits } from '../../src/server/family-order/gateway-adapters'
 import { handleFamilyOrderAction } from '../../src/server/family-order/http'
 import {
   type CreditsPort,
+  FamilyExtraRefusedError,
   FamilyOrderConflictError,
   FamilyOrderInventoryUnavailableError,
   FamilyOrderNotFoundError,
   FamilyOrderValidationError,
+  FamilyQuoteExpiredError,
   OrderDependencyUnavailableError,
   type RecurringAmountResult,
 } from '../../src/server/family-order/ports'
@@ -1011,6 +1014,207 @@ describe.skipIf(!url)('P1-05: pedido familiar no PostgreSQL real', () => {
     } finally {
       const stored = await ctx.store.findByIdempotency(ctx.accountId, input.idempotencyKey)
       if (stored) await removeOrders([stored.id])
+    }
+  })
+
+  test('lote 6: criança extra depois de assinar pela conta; mensal entra na fila, anual termina com a base', async () => {
+    for (const plano of ['mensal', 'anual'] as const) {
+      const monthly = plano === 'mensal'
+      const ctx = setup([monthly ? MONTHLY_PLAN : ANNUAL_PLAN])
+      const base = await ctx.create()
+      now = new Date('2026-12-01T12:06:00.000Z')
+      expect(
+        await ctx.webhook(
+          monthly ? ctx.firstCycle() : paymentEvents.oneTimePaid(ctx.payments.oneTime(), PAID_AT),
+        ),
+      ).toBe(200)
+      const [baseOperation] = await operationsOf(base.orderId)
+      if (baseOperation?.receipt?.status !== 'completed') throw new Error('Base não entregue.')
+      const source = baseOperation.receipt.source
+      const term = {
+        licenseId: source.id,
+        licenseVersion: source.version,
+        periodStart: QUOTED_AT,
+        periodEnd: monthly ? JANUARY.period.startsAt : '2027-12-01T12:00:00.000Z',
+      }
+      let extraProfiles = 0
+      const family = ctx.stages.family
+      family.coverage = async ({ libraries }) => ({
+        asOf: QUOTED_AT,
+        activeFamilyPlan: {
+          includesGame: true,
+          includesFreeTools: true,
+          includesDigitalCatalog: true,
+          base: cotermQuote(term, { item: monthly ? MONTHLY_EXTRA : ANNUAL_EXTRA, extraProfiles })
+            .base,
+        },
+        admittedProfiles: 2,
+        gameCoveredProfiles: 2,
+        freeToolsCoveredProfiles: 2,
+        libraries: libraries.map((library) => ({ library, coveredProfiles: 2 })),
+      })
+      const quote = ctx.requote(
+        [MONTHLY_EXTRA],
+        () => cotermQuote(term, { item: monthly ? MONTHLY_EXTRA : ANNUAL_EXTRA }).quote,
+      )
+      // A mensalidade da base como a régua da criança extra a lê (SQL real).
+      const reader = createExtraBaseBillingStore(db)
+      const readAuthority = await syntheticFamilyAccountAuthority('extra-quote', ctx.accountId, {
+        extras: 1,
+      })
+      expect(await reader.billing(ctx.stages.familyId, source.id, readAuthority)).toEqual(
+        monthly
+          ? {
+              kind: 'monthly',
+              chargeState: 'paid',
+              paidThrough: FIRST_PERIOD.endsAt,
+              awaitingPeriod: false,
+            }
+          : { kind: 'none' },
+      )
+      const { email: _email, ...payer } = PAYER
+      const card = { kind: 'card' as const, ...CARD }
+      const pay = monthly ? card : { kind: 'pix' as const }
+      const request = (payment: typeof card | { kind: 'pix' } = pay) => ({
+        idempotencyKey: randomUUID(),
+        quoteId: quote.snapshot.id,
+        checkoutContextId: quote.checkoutContextId,
+        acceptances: acceptancesFor(quote).map(({ acceptedAt: _at, ...item }) => item),
+        payer,
+        payment,
+      })
+      const extraInput = (body: ReturnType<typeof request>): CreateFamilyOrderInput => ({
+        accountId: ctx.accountId,
+        idempotencyKey: body.idempotencyKey,
+        quoteId: body.quoteId,
+        checkoutContextId: body.checkoutContextId,
+        acceptances: acceptancesFor(quote),
+        workshopRefs: [],
+        courseCredit: null,
+        payer: PAYER,
+        oneTimeMethod: body.payment,
+        recurringCard: null,
+      })
+      const createExtra = async (body: ReturnType<typeof request>) =>
+        ctx.service.createExtraForAccount(
+          extraInput(body),
+          await syntheticFamilyAccountAuthority('extra-order', ctx.accountId, body),
+          body,
+        )
+      const created: string[] = []
+      try {
+        if (monthly) {
+          // A extra coterminal não entra pela porta da assinatura (sem login recente nem as
+          // guardas da mensalidade).
+          const body = {
+            idempotencyKey: randomUUID(),
+            quoteId: quote.snapshot.id,
+            checkoutContextId: quote.checkoutContextId,
+            acceptances: acceptancesFor(quote).map(({ acceptedAt: _at, ...item }) => item),
+            courseCredit: null,
+            payer,
+            payment: card,
+          }
+          expect(
+            await failureMessage(
+              ctx.service.createForAccount(
+                {
+                  ...extraInput({ ...request(), idempotencyKey: body.idempotencyKey }),
+                  oneTimeMethod: card,
+                  recurringCard: CARD,
+                },
+                await syntheticFamilyAccountAuthority('subscribe-order', ctx.accountId, body),
+                body,
+              ),
+            ),
+          ).toBe('Esta cotação é de criança extra. Inclua a criança extra pela Conta.')
+          // A mensal é só no cartão, como a cotação mostrou.
+          expect(await failure(createExtra(request({ kind: 'pix' })))).toBeInstanceOf(
+            FamilyOrderValidationError,
+          )
+        }
+        // Cotação de outra coisa (a base inteira) pela porta da criança extra: recusada.
+        const other = familyQuote([monthly ? MONTHLY_PLAN : ANNUAL_PLAN])
+        const otherBody = {
+          ...request(),
+          quoteId: other.snapshot.id,
+          checkoutContextId: other.checkoutContextId,
+          acceptances: acceptancesFor(other).map(({ acceptedAt: _at, ...item }) => item),
+        }
+        ctx.requote([MONTHLY_EXTRA], () => other)
+        expect(
+          await failureMessage(
+            ctx.service.createExtraForAccount(
+              { ...extraInput(otherBody), acceptances: acceptancesFor(other) },
+              await syntheticFamilyAccountAuthority('extra-order', ctx.accountId, otherBody),
+              otherBody,
+            ),
+          ),
+        ).toBe('Esta cotação não é de criança extra da sua família.')
+        // A quarta extra, conferida de novo depois de reservar a cotação.
+        extraProfiles = 3
+        const limit = await failure(createExtra(request()))
+        expect(limit).toBeInstanceOf(FamilyExtraRefusedError)
+        expect((limit as FamilyExtraRefusedError).reason).toBe('FAMILY_EXTRA_LIMIT')
+        extraProfiles = 0
+        // Cotação vencida.
+        const before = now
+        now = new Date('2026-12-01T13:00:00.000Z')
+        expect(await failure(createExtra(request()))).toBeInstanceOf(FamilyQuoteExpiredError)
+        now = before
+        // O pedido: cobrança única coterminal, sem assinatura nova.
+        const body = request()
+        const order = await createExtra(body)
+        created.push(order.orderId)
+        const [stored] = await db
+          .select()
+          .from(familyOrders)
+          .where(eq(familyOrders.id, order.orderId))
+        const component = stored?.snapshot.components[0]
+        expect(component?.delivery).toMatchObject({
+          parent: {
+            kind: 'existing_family_license',
+            licenseId: source.id,
+            expectedLicenseVersion: source.version,
+          },
+        })
+        expect(component?.duration).toEqual({
+          kind: 'co_termed',
+          parentComponentId: source.id,
+          parentContractVersion: source.version,
+          endsAt: term.periodEnd,
+        })
+        const charges = await db
+          .select()
+          .from(orderCharges)
+          .where(eq(orderCharges.orderId, order.orderId))
+        expect(charges.map((charge) => charge.kind)).toEqual(['one_time'])
+        const payment = ctx.payments.created.find((item) => item.orderId === order.orderId)
+        if (!payment) throw new Error('Cobrança da extra ausente.')
+        now = new Date(now.getTime() + 60_000)
+        expect(
+          await ctx.webhook(paymentEvents.oneTimePaid(payment.paymentId, now.toISOString())),
+        ).toBe(200)
+        expect((await ctx.status(order.orderId)).state).toBe('fulfilled')
+        const riders = await db
+          .select()
+          .from(recurringRiders)
+          .where(eq(recurringRiders.orderId, order.orderId))
+        if (monthly) {
+          expect(riders).toHaveLength(1)
+          expect(riders[0]).toMatchObject({
+            state: 'joining',
+            baseOrderId: base.orderId,
+            monthlyCents: MONTHLY_EXTRA.cents,
+          })
+        } else expect(riders).toEqual([])
+        // Já paga e entregue, a extra conta no teto: a mesma chave devolve o mesmo pedido.
+        extraProfiles = 3
+        expect((await createExtra(body)).orderId).toBe(order.orderId)
+      } finally {
+        await db.delete(recurringRiders).where(inArray(recurringRiders.orderId, created))
+        await removeOrders([...created, base.orderId])
+      }
     }
   })
 
