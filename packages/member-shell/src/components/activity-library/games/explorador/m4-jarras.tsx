@@ -130,7 +130,8 @@ function Jarras({ config, play, disabled, marks, onPlay, onSay }: ExploradorGame
     if (n + 1 === cap) onSay(`Encheu com ${n + 1} copos!`)
   }
   return (
-    <PalcoM4>
+    <PalcoM4 className="@container/jarras">
+      {/* Estreito (celular), a pergunta e o copo ficam lado a lado, embaixo das jarras. */}
       <div className="flex flex-wrap items-end justify-center gap-x-12 gap-y-5">
         <div className="flex flex-col">
           <div className="flex items-end gap-x-14 px-6">
@@ -217,8 +218,10 @@ function Jarras({ config, play, disabled, marks, onPlay, onSay }: ExploradorGame
             ))}
           </div>
         </div>
-        <div className="flex w-[220px] flex-col items-center gap-8 pb-24">
-          <span style={{ ...BALOO_M4, fontSize: 32 }}>Qual jarra guarda mais suco?</span>
+        <div className="flex w-[220px] flex-col items-center gap-8 pb-24 @max-[933px]/jarras:w-auto @max-[933px]/jarras:flex-row @max-[933px]/jarras:pb-0">
+          <span className="w-[220px]" style={{ ...BALOO_M4, fontSize: 32 }}>
+            Qual jarra guarda mais suco?
+          </span>
           <div
             className="flex h-[170px] w-[180px] flex-col items-center justify-center gap-1.5 rounded-3xl bg-white"
             style={{ boxShadow: `0 0 0 3px ${M4.borda}` }}

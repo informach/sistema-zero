@@ -140,7 +140,7 @@ function Pista({
   )
 }
 
-function Cubo({ size = 56 }: Readonly<{ size?: number }>) {
+function Cubo({ size = 56 }: Readonly<{ size?: number | '100%' }>) {
   return (
     <svg width={size} height={size} viewBox="0 0 56 56" aria-hidden="true">
       <rect
@@ -231,12 +231,16 @@ function Saquinhos({
   })
 
   return (
-    <PalcoM4>
+    <PalcoM4 className="@container/saq">
+      {/* Estreito (celular): saquinhos menores, cubos maiores, pistas embaixo. */}
       <div className="flex flex-wrap items-start justify-center gap-x-8 gap-y-5">
         <div className="flex w-[720px] max-w-full flex-col items-center gap-3">
           <div className="flex flex-wrap justify-center gap-x-10 gap-y-3">
             {sacos.map((saco) => (
-              <div key={saco.k} className="relative" style={{ width: 320, height: 290 }}>
+              <div
+                key={saco.k}
+                className="relative h-[290px] w-[320px] @max-[1121px]/saq:h-[236px] @max-[1121px]/saq:w-[260px]"
+              >
                 <button
                   type="button"
                   data-fg-drop={`saco-${saco.k}`}
@@ -246,60 +250,62 @@ function Saquinhos({
                   onClick={() => escolher(saco.k)}
                   className={cn('absolute inset-0', saco.ruim && 'fg-wrong')}
                 >
-                  <svg
-                    width="320"
-                    height="290"
-                    viewBox="0 0 320 290"
-                    aria-hidden="true"
-                    className="absolute inset-0"
-                  >
-                    <path
-                      d="M118 56 L202 56 L216 26 L104 26 Z"
-                      fill={saco.trava ? M4.linha : '#fff3e6'}
-                      stroke={M4.tinta}
-                      strokeWidth="4"
-                      strokeLinejoin="round"
-                    />
-                    <path
-                      d="M110 58 C 40 92 20 190 40 262 Q 160 286 280 262 C 300 190 280 92 210 58 Z"
-                      fill={saco.trava ? M4.linha : '#fff3e6'}
-                      stroke={saco.ruim ? M4.vermelho : saco.escolhido ? M4.amarelo : M4.tinta}
-                      strokeWidth={saco.ruim || saco.escolhido ? 9 : 4}
-                      strokeLinejoin="round"
-                    />
-                    <path
-                      d="M108 58 Q160 74 212 58"
-                      stroke={M4.tinta}
-                      strokeWidth="5"
-                      fill="none"
-                      strokeLinecap="round"
-                    />
-                    {Array.from({ length: Math.min(saco.n, 15) }, (_, i) => (
-                      <rect
-                        // biome-ignore lint/suspicious/noArrayIndexKey: cubos iguais
-                        key={i}
-                        x={64 + (i % 6) * 32}
-                        y={104 + Math.floor(i / 6) * 34}
-                        width="30"
-                        height="30"
-                        rx="5"
-                        fill="#ff8a3d"
+                  <span className="absolute top-0 left-0 h-[290px] w-[320px] origin-top-left @max-[1121px]/saq:scale-[.8125]">
+                    <svg
+                      width="320"
+                      height="290"
+                      viewBox="0 0 320 290"
+                      aria-hidden="true"
+                      className="absolute inset-0"
+                    >
+                      <path
+                        d="M118 56 L202 56 L216 26 L104 26 Z"
+                        fill={saco.trava ? M4.linha : '#fff3e6'}
                         stroke={M4.tinta}
-                        strokeWidth="2.5"
+                        strokeWidth="4"
+                        strokeLinejoin="round"
                       />
-                    ))}
-                  </svg>
-                  <span
-                    className="absolute top-0 left-2.5 grid size-[66px] place-items-center rounded-full bg-white"
-                    style={{ boxShadow: `0 0 0 3px ${M4.tinta}` }}
-                  >
-                    <Simbolo s={saco.sim} size={46} />
-                  </span>
-                  <span
-                    className="absolute inset-x-0 top-[214px] text-center"
-                    style={{ ...BALOO_M4, fontSize: 50 }}
-                  >
-                    {saco.n}
+                      <path
+                        d="M110 58 C 40 92 20 190 40 262 Q 160 286 280 262 C 300 190 280 92 210 58 Z"
+                        fill={saco.trava ? M4.linha : '#fff3e6'}
+                        stroke={saco.ruim ? M4.vermelho : saco.escolhido ? M4.amarelo : M4.tinta}
+                        strokeWidth={saco.ruim || saco.escolhido ? 9 : 4}
+                        strokeLinejoin="round"
+                      />
+                      <path
+                        d="M108 58 Q160 74 212 58"
+                        stroke={M4.tinta}
+                        strokeWidth="5"
+                        fill="none"
+                        strokeLinecap="round"
+                      />
+                      {Array.from({ length: Math.min(saco.n, 15) }, (_, i) => (
+                        <rect
+                          // biome-ignore lint/suspicious/noArrayIndexKey: cubos iguais
+                          key={i}
+                          x={64 + (i % 6) * 32}
+                          y={104 + Math.floor(i / 6) * 34}
+                          width="30"
+                          height="30"
+                          rx="5"
+                          fill="#ff8a3d"
+                          stroke={M4.tinta}
+                          strokeWidth="2.5"
+                        />
+                      ))}
+                    </svg>
+                    <span
+                      className="absolute top-0 left-2.5 grid size-[66px] place-items-center rounded-full bg-white"
+                      style={{ boxShadow: `0 0 0 3px ${M4.tinta}` }}
+                    >
+                      <Simbolo s={saco.sim} size={46} />
+                    </span>
+                    <span
+                      className="absolute inset-x-0 top-[214px] text-center"
+                      style={{ ...BALOO_M4, fontSize: 50 }}
+                    >
+                      {saco.n}
+                    </span>
                   </span>
                 </button>
                 {!saco.trava && saco.n > 0 ? (
@@ -308,7 +314,7 @@ function Saquinhos({
                     aria-label={`Tirar um cubo do saquinho ${saco.k + 1}`}
                     disabled={disabled}
                     onClick={() => tirar(saco.k)}
-                    className="absolute top-0 right-0 grid size-[62px] place-items-center rounded-[20px] bg-white active:translate-y-1"
+                    className="absolute top-0 right-0 grid size-[62px] place-items-center rounded-[20px] bg-white active:translate-y-1 @max-[1121px]/saq:size-[88px]"
                     style={{
                       ...BALOO_M4,
                       fontSize: 40,
@@ -335,7 +341,7 @@ function Saquinhos({
             <span style={{ ...NUNITO_M4, fontSize: 20, color: M4.madeiraTexto }}>
               Mesa &nbsp; {naMesa} cubos
             </span>
-            <div className="mt-2 flex flex-wrap gap-x-[22px] gap-y-3">
+            <div className="mt-2 flex flex-wrap gap-x-[22px] gap-y-3 @max-[1121px]/saq:gap-x-3">
               {Array.from({ length: naMesa }, (_, i) => {
                 const id = `cubo-${i}`
                 const ligar = drag.bind(id, disabled)
@@ -351,10 +357,10 @@ function Saquinhos({
                     onPointerMove={ligar.onPointerMove}
                     onPointerUp={ligar.onPointerUp}
                     onPointerCancel={ligar.onPointerCancel}
-                    className="grid size-[62px] cursor-grab touch-none place-items-center"
+                    className="grid size-[62px] cursor-grab touch-none place-items-center @max-[1121px]/saq:size-[92px]"
                     style={ligar.style}
                   >
-                    <Cubo />
+                    <Cubo size="100%" />
                   </button>
                 )
               })}
@@ -390,12 +396,10 @@ function Saquinhos({
 function Cofre({ aberto }: Readonly<{ aberto: boolean }>) {
   return (
     <svg
-      width="320"
-      height="330"
       viewBox="0 0 320 330"
       role="img"
       aria-label={aberto ? 'O cofre abriu' : 'O cofre fechado'}
-      className="shrink-0"
+      className="h-[330px] w-[320px] shrink-0 @max-[1099px]/cofre:h-[134px] @max-[1099px]/cofre:w-[130px]"
     >
       <rect
         x="10"
@@ -488,11 +492,17 @@ function Cofrinho({
   }
   const tres = config.clues.length > 2
   return (
-    <PalcoM4>
+    <PalcoM4 className="@container/cofre">
+      {/* Estreito (celular), o cofre fica pequeno ao lado de pistas mais curtas. */}
       <div className="flex flex-col items-center gap-6">
-        <div className="flex flex-wrap items-center justify-center gap-x-8 gap-y-4">
+        <div className="flex flex-wrap items-center justify-center gap-x-8 gap-y-4 @max-[1099px]/cofre:gap-x-6">
           <Cofre aberto={aberto} />
-          <div className={cn('flex w-[748px] max-w-full flex-col', tres ? 'gap-4' : 'gap-10')}>
+          <div
+            className={cn(
+              'flex w-[748px] max-w-full flex-col @max-[1099px]/cofre:w-[500px]',
+              tres ? 'gap-4 @max-[1099px]/cofre:gap-3' : 'gap-10 @max-[1099px]/cofre:gap-6',
+            )}
+          >
             {config.clues.map((clue, index) => {
               const marcada = marks.has(`pista-${index}`)
               return (
@@ -513,11 +523,11 @@ function Cofrinho({
             })}
           </div>
         </div>
-        <div className="flex flex-wrap justify-center gap-5">
+        <div className="flex flex-wrap justify-center gap-5 @max-[1099px]/cofre:flex-col @max-[1099px]/cofre:items-center @max-[1099px]/cofre:gap-3">
           {config.symbols.map((s, index) => (
             <div
               key={s}
-              className="flex h-[140px] w-[352px] max-w-full items-center gap-3 rounded-[26px] bg-white px-4"
+              className="flex h-[140px] w-[352px] max-w-full items-center gap-3 rounded-[26px] bg-white px-4 @max-[1099px]/cofre:h-[112px] @max-[1099px]/cofre:w-[500px] @max-[1099px]/cofre:justify-between"
               style={{ boxShadow: `0 0 0 3px ${M4.borda}, 0 6px 0 3px ${M4.borda}` }}
             >
               <Simbolo s={s} size={70} stroke={1.4} />
@@ -526,7 +536,7 @@ function Cofrinho({
                 aria-label={`Diminuir ${SIMBOLO[s].nome}`}
                 disabled={disabled}
                 onClick={() => mudar(index, -1)}
-                className="grid size-[72px] place-items-center rounded-[22px] active:translate-y-1 disabled:opacity-60"
+                className="grid size-[72px] place-items-center rounded-[22px] active:translate-y-1 disabled:opacity-60 @max-[1099px]/cofre:size-[96px]"
                 style={{
                   ...BALOO_M4,
                   fontSize: 46,
@@ -550,7 +560,7 @@ function Cofrinho({
                 aria-label={`Aumentar ${SIMBOLO[s].nome}`}
                 disabled={disabled}
                 onClick={() => mudar(index, 1)}
-                className="grid size-[72px] place-items-center rounded-[22px] text-white active:translate-y-1 disabled:opacity-60"
+                className="grid size-[72px] place-items-center rounded-[22px] text-white active:translate-y-1 disabled:opacity-60 @max-[1099px]/cofre:size-[96px]"
                 style={{
                   ...BALOO_M4,
                   fontSize: 46,

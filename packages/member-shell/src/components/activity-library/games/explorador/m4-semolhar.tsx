@@ -34,7 +34,7 @@ function Peca({
   thing,
   cor,
   size,
-}: Readonly<{ thing: 'bola' | 'meia'; cor: SemolharCor; size: number }>) {
+}: Readonly<{ thing: 'bola' | 'meia'; cor: SemolharCor; size: number | '100%' }>) {
   const [fill, stroke] = COR[cor]
   return (
     <svg width={size} height={size} viewBox="0 0 100 100" aria-hidden="true">
@@ -309,7 +309,7 @@ export function SemOlharGame({
           <div
             key={vistas}
             className={cn(
-              'h-[300px] w-[340px] shrink-0 @max-[1079px]/semolhar:h-[194px] @max-[1079px]/semolhar:w-[220px]',
+              'h-[300px] w-[340px] shrink-0 @max-[1079px]/semolhar:h-[160px] @max-[1079px]/semolhar:w-[180px]',
               vistas > 0 && andando !== null && 'fg-wrong',
             )}
           >
@@ -390,7 +390,7 @@ export function SemOlharGame({
             role="group"
             aria-label="O que saiu"
             className={cn(
-              'relative min-h-[224px] rounded-[28px] px-5 pt-14 pb-4',
+              'relative min-h-[224px] rounded-[28px] px-5 pt-14 pb-4 @max-[1079px]/semolhar:min-h-[168px] @max-[1079px]/semolhar:pt-11 @max-[1079px]/semolhar:pb-3',
               marks.has('nao') && 'fg-wrong',
             )}
             style={{
@@ -399,7 +399,7 @@ export function SemOlharGame({
             }}
           >
             <span
-              className="absolute top-3 left-6"
+              className="absolute top-3 left-6 @max-[1079px]/semolhar:top-2"
               style={{ ...BALOO_M4, fontSize: 26, color: M4.funda }}
             >
               Saíram:
@@ -416,10 +416,8 @@ export function SemOlharGame({
                     key={index}
                     aria-label={`${index + 1}: ${cor}`}
                     role="img"
-                    className="fg-pop relative shrink-0"
+                    className="fg-pop relative h-[140px] w-[86px] shrink-0 @max-[1079px]/semolhar:h-[110px] @max-[1079px]/semolhar:w-[70px]"
                     style={{
-                      width: 86,
-                      height: 140,
                       borderRadius: 22,
                       opacity: depois ? 0.35 : 1,
                       background: ok ? M4.verdeClaro : ruim && terminou ? M4.vermelhoClaro : '#fff',
@@ -430,11 +428,11 @@ export function SemOlharGame({
                           : `0 0 0 2px ${M4.linha}`,
                     }}
                   >
-                    <span className="absolute top-1.5 left-[5px]">
-                      <Peca thing={config.thing} cor={cor} size={76} />
+                    <span className="absolute inset-x-[5px] top-1.5 aspect-square">
+                      <Peca thing={config.thing} cor={cor} size="100%" />
                     </span>
                     <span
-                      className="absolute bottom-2 left-[23px] grid size-10 place-items-center rounded-full text-white"
+                      className="absolute bottom-2 left-1/2 grid size-10 -translate-x-1/2 place-items-center rounded-full text-white @max-[1079px]/semolhar:bottom-1.5 @max-[1079px]/semolhar:size-8"
                       style={{ ...BALOO_M4, background: M4.tinta, fontSize: 22 }}
                     >
                       {index + 1}

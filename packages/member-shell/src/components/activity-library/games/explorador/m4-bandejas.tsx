@@ -17,7 +17,7 @@ import type { ExploradorGameProps } from './tipos'
 
 type Config = Extract<FaiscaGameConfig, { mechanic: 'bandejas' }>
 
-function Bolinho({ size }: Readonly<{ size: number }>) {
+function Bolinho({ size }: Readonly<{ size: number | '100%' }>) {
   return (
     <svg width={size} height={size} viewBox="0 0 40 40" aria-hidden="true">
       <circle cx="20" cy="20" r="17" fill="#e0a25a" stroke="#7a4a1f" strokeWidth="3" />
@@ -73,7 +73,8 @@ function Bandejas({
   let acumulado = 0
 
   return (
-    <PalcoM4>
+    <PalcoM4 className="@container/band">
+      {/* Estreito (celular): bolinhos maiores e as quatro bandejas numa fila, mais estreitas. */}
       <div className="flex flex-col items-center gap-5">
         <div
           role="group"
@@ -121,10 +122,12 @@ function Bandejas({
                       onPointerMove={ligar.onPointerMove}
                       onPointerUp={ligar.onPointerUp}
                       onPointerCancel={ligar.onPointerCancel}
-                      className="grid size-[62px] cursor-grab touch-none place-items-center"
+                      className="grid size-[62px] cursor-grab touch-none place-items-center @max-[1083px]/band:size-[76px]"
                       style={ligar.style}
                     >
-                      <Bolinho size={56} />
+                      <span className="size-14 @max-[1083px]/band:size-[70px]">
+                        <Bolinho size="100%" />
+                      </span>
                     </button>
                   )
                 })}
@@ -132,14 +135,14 @@ function Bandejas({
             </>
           )}
         </div>
-        <div className="flex flex-wrap justify-center gap-7">
+        <div className="flex flex-wrap justify-center gap-7 @max-[1083px]/band:gap-3">
           {play.fill.map((n, k) => {
             const ruim = marks.has(`bandeja-${k}`)
             acumulado += n
             return (
               // biome-ignore lint/suspicious/noArrayIndexKey: a bandeja é a posição
               <div key={k} className="flex flex-col items-center gap-2">
-                <div className="relative" style={{ width: 250, height: 222 }}>
+                <div className="relative h-[222px] w-[250px] @max-[1083px]/band:h-[168px] @max-[1083px]/band:w-[120px]">
                   <button
                     type="button"
                     data-fg-drop={`bandeja-${k}`}
@@ -157,25 +160,25 @@ function Bandejas({
                     }}
                   >
                     <span
-                      className="absolute top-1.5 left-3.5"
+                      className="absolute top-1.5 left-3.5 text-[40px] @max-[1083px]/band:top-1 @max-[1083px]/band:left-3 @max-[1083px]/band:text-[30px]"
                       style={{
                         ...BALOO_M4,
-                        fontSize: 40,
                         color: n === quantos ? M4.verdeEscuro : M4.funda,
                       }}
                     >
                       {n}
                     </span>
-                    {Array.from({ length: n }, (_, i) => (
-                      <span
-                        // biome-ignore lint/suspicious/noArrayIndexKey: bolinhos iguais
-                        key={i}
-                        className="absolute"
-                        style={{ left: 22 + (i % 3) * 70, top: 70 + Math.floor(i / 3) * 50 }}
-                      >
-                        <Bolinho size={50} />
-                      </span>
-                    ))}
+                    <span className="absolute top-[70px] left-[22px] grid grid-cols-[repeat(3,50px)] gap-x-5 @max-[1083px]/band:top-[46px] @max-[1083px]/band:left-[18px] @max-[1083px]/band:grid-cols-[repeat(2,40px)] @max-[1083px]/band:gap-x-1.5 @max-[1083px]/band:gap-y-0.5">
+                      {Array.from({ length: n }, (_, i) => (
+                        <span
+                          // biome-ignore lint/suspicious/noArrayIndexKey: bolinhos iguais
+                          key={i}
+                          className="size-[50px] @max-[1083px]/band:size-10"
+                        >
+                          <Bolinho size="100%" />
+                        </span>
+                      ))}
+                    </span>
                   </button>
                   {n > 0 && !conta ? (
                     <button
@@ -183,7 +186,7 @@ function Bandejas({
                       aria-label={`Tirar um bolinho da bandeja ${k + 1}`}
                       disabled={disabled}
                       onClick={() => tirar(k)}
-                      className="absolute top-2 right-2 grid size-[58px] place-items-center rounded-[18px] bg-white active:translate-y-1"
+                      className="absolute top-2 right-2 grid size-[58px] @max-[1083px]/band:hidden place-items-center rounded-[18px] bg-white active:translate-y-1"
                       style={{
                         ...BALOO_M4,
                         fontSize: 38,
@@ -195,17 +198,37 @@ function Bandejas({
                     </button>
                   ) : null}
                 </div>
-                <span
-                  aria-hidden={!conta}
-                  style={{
-                    ...BALOO_M4,
-                    fontSize: 50,
-                    color: M4.ilha,
-                    height: 54,
-                    visibility: conta ? 'visible' : 'hidden',
-                  }}
-                >
-                  {acumulado}
+                <span className="relative grid h-[54px] place-items-center @max-[1083px]/band:h-[76px]">
+                  <span
+                    aria-hidden={!conta}
+                    style={{
+                      ...BALOO_M4,
+                      fontSize: 50,
+                      color: M4.ilha,
+                      visibility: conta ? 'visible' : 'hidden',
+                    }}
+                  >
+                    {acumulado}
+                  </span>
+                  <span className="absolute inset-0 grid place-items-center">
+                    {n > 0 && !conta ? (
+                      <button
+                        type="button"
+                        aria-label={`Tirar um bolinho da bandeja ${k + 1}`}
+                        disabled={disabled}
+                        onClick={() => tirar(k)}
+                        className="hidden size-[72px] place-items-center rounded-[20px] bg-white active:translate-y-1 @max-[1083px]/band:grid"
+                        style={{
+                          ...BALOO_M4,
+                          fontSize: 38,
+                          color: M4.funda,
+                          boxShadow: `0 0 0 3px ${M4.borda}, 0 5px 0 3px ${M4.borda}`,
+                        }}
+                      >
+                        −
+                      </button>
+                    ) : null}
+                  </span>
                 </span>
               </div>
             )
@@ -283,15 +306,19 @@ function Caixas({
   }
 
   return (
-    <PalcoM4>
+    <PalcoM4 className="@container/caixa">
+      {/* Estreito (celular): o monte mais baixo e o “Encher” ao lado dele. */}
       <div className="flex flex-wrap items-start justify-center gap-x-8 gap-y-5">
-        <div className="flex w-[300px] flex-col gap-4">
+        <div className="flex w-[300px] flex-col gap-4 @max-[1051px]/caixa:w-auto @max-[1051px]/caixa:flex-row @max-[1051px]/caixa:items-stretch">
           <button
             type="button"
             aria-label={`Monte com ${sobra} bolinhos. Toque para guardar um.`}
             disabled={disabled}
             onClick={() => guardar(1)}
-            className={cn('relative h-[392px] w-[300px] rounded-[26px]', pilhaRuim && 'fg-wrong')}
+            className={cn(
+              'relative h-[392px] w-[300px] shrink-0 rounded-[26px] @max-[1051px]/caixa:h-[262px] @max-[1051px]/caixa:w-[330px]',
+              pilhaRuim && 'fg-wrong',
+            )}
             style={{
               background: M4.madeira,
               boxShadow: pilhaRuim
@@ -305,23 +332,19 @@ function Caixas({
             >
               Bolinhos: {sobra}
             </span>
-            {Array.from({ length: sobra }, (_, i) => (
-              <span
+            <span className="absolute top-[52px] left-[30px] grid grid-cols-[repeat(5,42px)] gap-x-2 gap-y-3 @max-[1051px]/caixa:left-[18px] @max-[1051px]/caixa:grid-cols-[repeat(6,42px)] @max-[1051px]/caixa:gap-y-1.5">
+              {Array.from({ length: sobra }, (_, i) => (
                 // biome-ignore lint/suspicious/noArrayIndexKey: bolinhos iguais
-                key={i}
-                className="absolute"
-                style={{ left: 30 + (i % 5) * 50, top: 52 + Math.floor(i / 5) * 54 }}
-              >
-                <Bolinho size={42} />
-              </span>
-            ))}
+                <Bolinho key={i} size={42} />
+              ))}
+            </span>
           </button>
           <button
             type="button"
             aria-label="Encher a próxima caixa"
             disabled={disabled}
             onClick={() => guardar(cap)}
-            className="h-20 w-[300px] rounded-3xl bg-white active:translate-y-1"
+            className="h-20 w-[300px] rounded-3xl bg-white active:translate-y-1 @max-[1051px]/caixa:h-auto @max-[1051px]/caixa:w-[200px] @max-[1051px]/caixa:px-3"
             style={{
               ...BALOO_M4,
               fontSize: 24,
