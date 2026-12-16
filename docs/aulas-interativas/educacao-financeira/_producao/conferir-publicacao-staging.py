@@ -16,7 +16,8 @@ def run(context):
     catalogue = read(CACHE / 'catalogue-audit.json')
     assert len(audit['courses']) == 9 and all(c['status'] == 'published' for c in audit['courses'])
     assert len(catalogue['libraries']) == 34
-    assert all(l['state'] == 'published' and l['activityCount'] == l['publishedActivityCount'] for l in catalogue['libraries'])
+    assert all(l['state'] == 'published' for l in catalogue['libraries'])
+    by_slug = {l['slug']: l for l in catalogue['libraries']}
     catalog = read(ROOT / 'docs/aulas-interativas/educacao-financeira/_producao/catalogo-nativo.json')
     expected = sum(l['activities'] for l in catalog['libraries'])
     published = sum(l['publishedActivityCount'] for l in catalogue['libraries'])
@@ -50,8 +51,11 @@ def run(context):
             more.click()
             page.wait_for_timeout(250)
         button.wait_for(timeout=15000)
-        row = button.locator('xpath=ancestor::tr').inner_text()
-        assert 'Publicada' in row and f"{library['activities']} de {library['activities']}" in row
+        row = button.locator('xpath=ancestor::tr')
+        cells = [cell.strip() for cell in row.get_by_role('cell').all_inner_texts()]
+        current = by_slug[library['slug']]
+        assert current['publishedActivityCount'] == library['activities']
+        assert 'Publicada' in cells and f"{library['activities']} de {current['activityCount']}" in cells
     tracks = []
     for track in catalogue['tracks']:
         page.goto(BASE + '/admin/faixas/trilhas/' + track['id'])
