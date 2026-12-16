@@ -25,3 +25,5 @@ Cursos importados conservam vídeos planejados. Apostilas não se tornam aulas e
 ## Limites de evidência
 
 As contagens de passos não equivalem a questões independentes. Conferência de cálculo e renderização não comprova aprendizagem, nem promete acerto integral em prova futura. O registro remoto e o teste de interface são evidências distintas da validade dos arquivos. Os Anos Iniciais mantêm explicitada a diferença entre a estrutura oficial confirmada e o detalhamento adaptado.
+
+Antes de conferir a publicação, atualize os recibos dos manifestos vigentes e rode novamente `catalogue-audit`. A leitura usa o slug e compara as atividades ativas dos jogos do Básico e Intermediário com os identificadores dos recibos e os títulos dos manifestos. No Básico que preserva as 16 entradas antigas, o Admin deve mostrar 9 de 25. Em uma biblioteca criada sem o histórico, 9 de 9. Para testar a contagem localmente, rode `python3 -m unittest test_contagem_publicacao` nesta pasta.
