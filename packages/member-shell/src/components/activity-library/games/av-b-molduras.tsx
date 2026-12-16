@@ -143,10 +143,13 @@ export function MoldurasAv({
 
   return (
     <div className="@container flex w-full flex-col gap-4">
-      <div className="flex flex-col gap-4 @min-[54rem]:flex-row">
+      {/* Larga: figura e bandeja lado a lado (como no protótipo). Média (a partir de 40rem, que é
+          como o palco monta um celular baixo): também lado a lado, a bandeja quebra em linhas.
+          Estreita: uma em cima da outra, sem altura mínima, para caber sem rolar. */}
+      <div className="flex flex-col gap-4 @min-[40rem]:flex-row">
         {/* A figura na malha de pontinhos. */}
         <div
-          className="flex min-h-[330px] flex-1 items-center justify-center rounded-[26px] p-6"
+          className="flex flex-1 items-center justify-center rounded-[26px] p-4 @min-[54rem]:min-h-[330px] @min-[54rem]:p-6"
           style={MALHA}
         >
           <div
@@ -205,8 +208,9 @@ export function MoldurasAv({
         {/* A bandeja das molduras. */}
         <div
           className={cn(
-            'flex min-h-[330px] items-center justify-center gap-8 rounded-[26px] p-6 @min-[54rem]:w-[522px] @min-[54rem]:shrink-0',
-            coluna ? 'flex-col items-start' : 'flex-wrap',
+            'flex flex-wrap items-center justify-center gap-x-8 gap-y-4 rounded-[26px] p-4 @min-[40rem]:flex-1',
+            '@min-[54rem]:min-h-[330px] @min-[54rem]:w-[522px] @min-[54rem]:flex-none @min-[54rem]:gap-8 @min-[54rem]:p-6',
+            coluna && '@min-[54rem]:flex-col @min-[54rem]:flex-nowrap @min-[54rem]:items-start',
           )}
           style={{ background: VERDE.painel, boxShadow: `inset 0 0 0 3px ${VERDE.borda}` }}
         >

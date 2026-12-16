@@ -6,7 +6,7 @@ import {
   faiscaFigureTileable,
   faiscaWayCheck,
 } from '@sistemazero/core/activity-games'
-import { useState } from 'react'
+import { type CSSProperties, useState } from 'react'
 import { cn } from '../../../lib/cn'
 import { BotaoCanvas, Lupa, MALHA, palavra, TINTA, useTreme, VERDE } from './av-b-pecas'
 import { type FaiscaAvGameProps, PlacaDoZappy, placaAberta } from './faisca-av-kit'
@@ -84,6 +84,7 @@ export function DominosAv({
   const [repetido, tremer] = useTreme<number>()
   const C = toy ? 96 : config.claim ? 112 : 104
   const { w, h } = caixa(cells)
+  const altoMax = Math.max(h, ...figuras.map((item) => caixa(item.cells).h))
   const dono = (cell: Cell) => pieces.findIndex(([a, b]) => k(a) === k(cell) || k(b) === k(cell))
   const livresDe = (list: readonly Piece[]) => {
     const coberto = new Set(list.flatMap(([a, b]) => [k(a), k(b)]))
@@ -319,7 +320,9 @@ export function DominosAv({
     <fieldset
       aria-label="Figuras"
       disabled={disabled}
-      className="grid grid-cols-2 justify-items-center gap-4 rounded-[28px] p-4 @min-[54rem]:w-[416px] @min-[54rem]:shrink-0"
+      // Estreita: as figuras em fila que quebra (duas linhas quando o palco monta largo); larga: a
+      // grade de duas colunas do protótipo.
+      className="flex flex-wrap justify-center gap-4 rounded-[28px] p-4 @min-[54rem]:grid @min-[54rem]:w-[416px] @min-[54rem]:shrink-0 @min-[54rem]:grid-cols-2 @min-[54rem]:justify-items-center"
       style={{ background: VERDE.painel, boxShadow: `inset 0 0 0 3px ${VERDE.borda}` }}
     >
       {figuras.map((item, n) => {
@@ -336,7 +339,7 @@ export function DominosAv({
             onClick={() => escolher(item.index)}
             className={cn(
               'relative h-[136px] w-[172px] rounded-3xl transition active:translate-y-1',
-              n === figuras.length - 1 && figuras.length % 2 === 1 && 'col-span-2',
+              n === figuras.length - 1 && figuras.length % 2 === 1 && '@min-[54rem]:col-span-2',
             )}
             style={{
               background: on ? '#fff3c4' : '#fff',
@@ -398,8 +401,9 @@ export function DominosAv({
       ) : null}
       <div className="flex flex-col gap-4 @min-[54rem]:flex-row">
         <div
-          className="flex min-h-[380px] flex-1 items-center justify-center rounded-[26px] p-6"
-          style={MALHA}
+          // Estreita: só a altura da maior figura (no brinquedo a figura troca e a tela não pula).
+          className="flex min-h-[var(--fg-alto)] flex-1 items-center justify-center rounded-[26px] p-4 @min-[54rem]:min-h-[380px] @min-[54rem]:p-6"
+          style={{ ...MALHA, '--fg-alto': `${altoMax * C + 32}px` } as CSSProperties}
         >
           {figura}
         </div>

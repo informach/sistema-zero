@@ -7,7 +7,7 @@ import {
   faiscaTracePath,
   faiscaWayCheck,
 } from '@sistemazero/core/activity-games'
-import { type ReactNode, useEffect, useRef, useState } from 'react'
+import { type CSSProperties, type ReactNode, useEffect, useRef, useState } from 'react'
 import { cn } from '../../../lib/cn'
 import {
   Achado,
@@ -54,6 +54,13 @@ const PAD: readonly { dir: Command; label: string; x: number; y: number }[] = [
   { dir: 'right', label: 'Para a direita', x: 192, y: 96 },
   { dir: 'down', label: 'Para baixo', x: 96, y: 192 },
 ]
+/** A ordem das setas na linha (estreita): esquerda, cima, baixo, direita. */
+const NA_LINHA: Record<Command, string> = {
+  left: 'order-1',
+  up: 'order-2',
+  down: 'order-3',
+  right: 'order-4',
+}
 const FALAS_GUARDEI = [
   'Chegou! Guardei. Tem outro jeito?',
   'Guardei! E outro caminho?',
@@ -260,7 +267,8 @@ export function CaminhoAv({
     <div
       role="group"
       aria-label="Malha do Zappy"
-      className="relative shrink-0"
+      // Achar todos, estreita: a malha só mostra (não se toca nela), então encolhe para o resto caber.
+      className={cn('relative shrink-0', !fix && '[zoom:0.75] @min-[54rem]:[zoom:1]')}
       style={{ width: config.columns * C - 8, height: config.rows * C - 8 }}
     >
       {Array.from({ length: config.rows * config.columns }, (_, index) => {
@@ -484,8 +492,10 @@ export function CaminhoAv({
     )
   else if (!still)
     controles = (
-      <div className="flex flex-wrap items-center gap-6">
-        <div className="relative size-[280px] shrink-0">
+      // Estreita: as quatro setas numa linha embaixo, e Apagar e Voar ao lado do programa (o
+      // `contents` solta os botões na fila de cima). Larga: a cruz do protótipo.
+      <div className="contents @min-[54rem]:flex @min-[54rem]:flex-wrap @min-[54rem]:items-center @min-[54rem]:gap-6">
+        <div className="order-last flex w-full justify-center @min-[54rem]:relative @min-[54rem]:order-none @min-[54rem]:block @min-[54rem]:size-[280px] @min-[54rem]:shrink-0">
           {PAD.map((item) => (
             <button
               key={item.dir}
@@ -493,8 +503,12 @@ export function CaminhoAv({
               aria-label={item.label}
               disabled={travado}
               onClick={() => por(item.dir)}
-              className="group absolute grid size-[96px] place-items-center disabled:opacity-60"
-              style={{ left: item.x - 5, top: item.y - 5 }}
+              className={cn(
+                'group grid size-[96px] shrink-0 place-items-center disabled:opacity-60',
+                '@min-[54rem]:absolute @min-[54rem]:top-[var(--py)] @min-[54rem]:left-[var(--px)] @min-[54rem]:order-none',
+                NA_LINHA[item.dir],
+              )}
+              style={{ '--px': `${item.x - 5}px`, '--py': `${item.y - 5}px` } as CSSProperties}
             >
               {/* O alvo encosta no vizinho (96); o desenho continua com 86. */}
               <span
@@ -506,7 +520,7 @@ export function CaminhoAv({
             </button>
           ))}
         </div>
-        <div className="flex flex-col items-start gap-6">
+        <div className="contents @min-[54rem]:flex @min-[54rem]:flex-col @min-[54rem]:items-start @min-[54rem]:gap-6">
           <BotaoCanvas
             label="Apagar a última seta"
             tom="branco"
@@ -642,8 +656,10 @@ export function CaminhoAv({
         {grade}
         <div
           className={cn(
-            'flex flex-col items-center gap-6 @min-[54rem]:items-start',
-            fix && 'w-full @min-[54rem]:w-auto',
+            'flex @min-[54rem]:flex-col @min-[54rem]:items-start @min-[54rem]:gap-6',
+            fix
+              ? 'w-full flex-col items-center gap-6 @min-[54rem]:w-auto'
+              : 'flex-row flex-wrap items-center justify-center gap-4',
           )}
         >
           {programa}
