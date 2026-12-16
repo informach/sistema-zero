@@ -33,12 +33,12 @@ export function FaiscaCardOptions({
   const card = config.card
   if (!card) return null
   return (
-    <fieldset className="flex flex-col gap-3" disabled={disabled}>
+    <fieldset className="@container/cartao flex flex-col gap-3" disabled={disabled}>
       <legend className="sr-only">Escolha uma alternativa, de A até E</legend>
       <div className="flex justify-end">
         <ZappyOuvirButton textos={[faiscaCardReading(card)]} rotulo="Ouvir as alternativas" />
       </div>
-      <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
+      <div className="grid grid-cols-3 gap-2 @min-[34rem]/cartao:grid-cols-5 sm:gap-3">
         {card.options.map((option, index) => {
           const letter = FAISCA_CARD_LETTERS[index] ?? ''
           const chosen = choice === index
@@ -52,14 +52,14 @@ export function FaiscaCardOptions({
               data-fg-option={index}
               onClick={() => onChoose(index)}
               className={cn(
-                'fg-card relative flex min-h-36 flex-col items-center justify-center gap-2 rounded-3xl border-4 bg-white p-3 pt-10 shadow-[0_5px_0_#c7d2fe] transition',
+                'fg-card relative flex min-h-28 min-w-0 flex-col items-center justify-center gap-2 rounded-3xl border-4 bg-white p-1.5 pt-9 shadow-[0_5px_0_#c7d2fe] transition sm:min-h-36 sm:p-3 sm:pt-10',
                 chosen ? 'border-violet-500 bg-violet-50' : 'border-violet-100',
                 chosen && marks.has(`opcao-${index}`) && 'fg-wrong border-rose-400',
               )}
             >
               <span
                 className={cn(
-                  'absolute top-2 left-2 flex size-9 items-center justify-center rounded-full text-lg font-black',
+                  'absolute top-1.5 left-1.5 flex size-8 items-center sm:top-2 sm:left-2 sm:size-9 justify-center rounded-full text-lg font-black',
                   chosen ? 'bg-violet-500 text-white' : 'bg-violet-100 text-violet-700',
                 )}
                 aria-hidden="true"
@@ -92,7 +92,7 @@ function OptionDrawing({
       const day = FAISCA_DAY_STYLE[option.day]
       return (
         <span
-          className="flex h-16 w-24 items-center justify-center rounded-2xl text-xl font-black text-white shadow-[0_4px_0_rgb(15_23_42/0.2)]"
+          className="flex h-16 w-full max-w-24 items-center justify-center rounded-2xl text-xl font-black text-white shadow-[0_4px_0_rgb(15_23_42/0.2)]"
           style={{ background: day?.color }}
           aria-hidden="true"
         >
@@ -113,15 +113,17 @@ function OptionDrawing({
             const person = FAISCA_PERSON_STYLE[item]
             return (
               <span key={item} className="flex items-center gap-1">
-                {index > 0 ? <span className="text-3xl font-black text-violet-500">=</span> : null}
+                {index > 0 ? (
+                  <span className="text-xl font-black text-violet-500 sm:text-3xl">=</span>
+                ) : null}
                 <span className="flex flex-col items-center">
                   <span
-                    className="flex size-12 items-center justify-center rounded-full text-xl font-black text-white"
+                    className="flex size-9 items-center justify-center rounded-full text-lg font-black text-white sm:size-12 sm:text-xl"
                     style={{ background: person.color }}
                   >
                     {person.initial}
                   </span>
-                  <span className="text-sm font-bold text-slate-600">{person.name}</span>
+                  <span className="text-xs font-bold text-slate-600 sm:text-sm">{person.name}</span>
                 </span>
               </span>
             )

@@ -1135,113 +1135,115 @@ function TrailsMedir({
     return () => clearTimeout(timer)
   }, [active, lit, trails, onSay])
   return (
-    <div className="grid w-full grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
-      {trails.map((trail, index) => {
-        const letter = letterOf(trail.id, index)
-        const shown = toy ? (lit[trail.id] ?? 0) : 0
-        const total = trail.points.length - 1
-        const drawing = (
-          <>
-            <span
-              className="absolute top-2 left-2 flex size-9 items-center justify-center rounded-full bg-violet-100 text-lg font-black text-violet-700"
-              aria-hidden="true"
-            >
-              {letter}
-            </span>
-            {toy && shown > 0 ? (
+    <div className="@container/caminhos w-full">
+      <div className="grid w-full grid-cols-3 gap-2 @min-[34rem]/caminhos:grid-cols-5 sm:gap-3">
+        {trails.map((trail, index) => {
+          const letter = letterOf(trail.id, index)
+          const shown = toy ? (lit[trail.id] ?? 0) : 0
+          const total = trail.points.length - 1
+          const drawing = (
+            <>
               <span
-                className="absolute top-2 right-2 flex size-9 items-center justify-center rounded-full bg-amber-300 text-lg font-black text-amber-950"
+                className="absolute top-2 left-2 flex size-9 items-center justify-center rounded-full bg-violet-100 text-lg font-black text-violet-700"
                 aria-hidden="true"
               >
-                {shown}
+                {letter}
               </span>
-            ) : null}
-            <svg
-              viewBox={`${-DOT / 2} ${-DOT / 2} ${width * DOT} ${height * DOT}`}
-              className="mt-8 h-auto w-full"
-              aria-hidden="true"
-            >
-              {Array.from({ length: width * height }, (_, dot) => (
-                <circle
-                  // biome-ignore lint/suspicious/noArrayIndexKey: pontos fixos da malha
-                  key={dot}
-                  cx={(dot % width) * DOT}
-                  cy={Math.floor(dot / width) * DOT}
-                  r={2.5}
-                  fill="#cbd5e1"
+              {toy && shown > 0 ? (
+                <span
+                  className="absolute top-2 right-2 flex size-9 items-center justify-center rounded-full bg-amber-300 text-lg font-black text-amber-950"
+                  aria-hidden="true"
+                >
+                  {shown}
+                </span>
+              ) : null}
+              <svg
+                viewBox={`${-DOT / 2} ${-DOT / 2} ${width * DOT} ${height * DOT}`}
+                className="mt-8 h-auto w-full"
+                aria-hidden="true"
+              >
+                {Array.from({ length: width * height }, (_, dot) => (
+                  <circle
+                    // biome-ignore lint/suspicious/noArrayIndexKey: pontos fixos da malha
+                    key={dot}
+                    cx={(dot % width) * DOT}
+                    cy={Math.floor(dot / width) * DOT}
+                    r={2.5}
+                    fill="#cbd5e1"
+                  />
+                ))}
+                <polyline
+                  points={trail.points.map((p) => `${p.x * DOT},${p.y * DOT}`).join(' ')}
+                  fill="none"
+                  stroke={TRAIL_HEX[trail.color]}
+                  strokeWidth={toy ? 4 : 6}
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  opacity={toy && shown > 0 ? 0.35 : 1}
                 />
-              ))}
-              <polyline
-                points={trail.points.map((p) => `${p.x * DOT},${p.y * DOT}`).join(' ')}
-                fill="none"
-                stroke={TRAIL_HEX[trail.color]}
-                strokeWidth={toy ? 4 : 6}
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                opacity={toy && shown > 0 ? 0.35 : 1}
-              />
-              {trail.points.slice(1, shown + 1).map((p, segment) => {
-                const from = trail.points[segment] ?? p
-                return (
-                  // biome-ignore lint/suspicious/noArrayIndexKey: o pedacinho é a sua posição no caminho
-                  <g key={segment} data-fg-lit={segment}>
-                    <line
-                      x1={from.x * DOT}
-                      y1={from.y * DOT}
-                      x2={p.x * DOT}
-                      y2={p.y * DOT}
-                      stroke={TRAIL_HEX[trail.color]}
-                      strokeWidth={8}
-                      strokeLinecap="round"
-                    />
-                    <text
-                      x={((from.x + p.x) / 2) * DOT}
-                      y={((from.y + p.y) / 2) * DOT - 6}
-                      textAnchor="middle"
-                      fontSize="11"
-                      fontWeight="900"
-                      fill="#0f172a"
-                    >
-                      {segment + 1}
-                    </text>
-                  </g>
-                )
-              })}
-              <circle
-                cx={(trail.points[0]?.x ?? 0) * DOT}
-                cy={(trail.points[0]?.y ?? 0) * DOT}
-                r={5}
-                fill="#0f172a"
-              />
-            </svg>
-          </>
-        )
-        const look = cn(
-          'relative flex min-h-28 flex-col items-center rounded-3xl border-4 border-violet-100 bg-white p-2',
-          toy && shown === total && 'border-amber-300',
-        )
-        if (!toy)
-          return (
-            <div key={trail.id} role="img" aria-label={`Caminho ${letter}`} className={look}>
-              {drawing}
-            </div>
+                {trail.points.slice(1, shown + 1).map((p, segment) => {
+                  const from = trail.points[segment] ?? p
+                  return (
+                    // biome-ignore lint/suspicious/noArrayIndexKey: o pedacinho é a sua posição no caminho
+                    <g key={segment} data-fg-lit={segment}>
+                      <line
+                        x1={from.x * DOT}
+                        y1={from.y * DOT}
+                        x2={p.x * DOT}
+                        y2={p.y * DOT}
+                        stroke={TRAIL_HEX[trail.color]}
+                        strokeWidth={8}
+                        strokeLinecap="round"
+                      />
+                      <text
+                        x={((from.x + p.x) / 2) * DOT}
+                        y={((from.y + p.y) / 2) * DOT - 6}
+                        textAnchor="middle"
+                        fontSize="11"
+                        fontWeight="900"
+                        fill="#0f172a"
+                      >
+                        {segment + 1}
+                      </text>
+                    </g>
+                  )
+                })}
+                <circle
+                  cx={(trail.points[0]?.x ?? 0) * DOT}
+                  cy={(trail.points[0]?.y ?? 0) * DOT}
+                  r={5}
+                  fill="#0f172a"
+                />
+              </svg>
+            </>
           )
-        return (
-          <button
-            key={trail.id}
-            type="button"
-            disabled={disabled || active !== null}
-            aria-label={`Caminho ${letter}: tocar conta os pedacinhos`}
-            onClick={() => {
-              setLit({ ...lit, [trail.id]: 0 })
-              setActive(trail.id)
-            }}
-            className={cn(look, 'disabled:opacity-100')}
-          >
-            {drawing}
-          </button>
-        )
-      })}
+          const look = cn(
+            'relative flex min-h-28 flex-col items-center rounded-3xl border-4 border-violet-100 bg-white p-2',
+            toy && shown === total && 'border-amber-300',
+          )
+          if (!toy)
+            return (
+              <div key={trail.id} role="img" aria-label={`Caminho ${letter}`} className={look}>
+                {drawing}
+              </div>
+            )
+          return (
+            <button
+              key={trail.id}
+              type="button"
+              disabled={disabled || active !== null}
+              aria-label={`Caminho ${letter}: tocar conta os pedacinhos`}
+              onClick={() => {
+                setLit({ ...lit, [trail.id]: 0 })
+                setActive(trail.id)
+              }}
+              className={cn(look, 'disabled:opacity-100')}
+            >
+              {drawing}
+            </button>
+          )
+        })}
+      </div>
     </div>
   )
 }
