@@ -411,6 +411,8 @@ export function ExpedicaoMapaBarra({
         </h1>
       </div>
       {niveis}
+      {/* No celular, como no mapa da Faísca: voltar, título e Ouvir numa linha; as estrelas embaixo. */}
+      <span aria-hidden="true" className="hidden basis-full max-md:order-last max-md:block" />
       <span
         role="status"
         aria-label={contagem}
