@@ -813,7 +813,19 @@ function ElevadorFilme({
       className="@container/elev flex flex-wrap items-start justify-center gap-x-3 gap-y-4 pt-3"
       fundo={<FundoDoPredio />}
     >
-      <Predio largura={noTerreo ? 870 : duas ? 800 : 690} viagem={viagem} painel={painel} />
+      {/* No celular o prédio fica menor, e as cartas e o botão ganham o lugar (a tela não rola). */}
+      <Predio
+        largura={noTerreo ? 870 : duas ? 800 : 690}
+        viagem={viagem}
+        painel={painel}
+        className={
+          noTerreo
+            ? undefined
+            : duas
+              ? '@max-[1129px]/elev:max-w-[400px]'
+              : '@max-[1019px]/elev:max-w-[400px]'
+        }
+      />
       {noTerreo ? (
         <div className="hidden w-full justify-center pb-3 @max-[869px]/elev:flex">{acao}</div>
       ) : (
@@ -841,7 +853,12 @@ function ElevadorFilme({
               }
             />
           ) : null}
-          {acao}
+          {/* No celular baixo o botão fica um pouco maior (o toque passa de 44 px). */}
+          <span
+            className={duas ? '@max-[1129px]/elev:[zoom:1.15]' : '@max-[1019px]/elev:[zoom:1.15]'}
+          >
+            {acao}
+          </span>
         </div>
       )}
     </Cena>
