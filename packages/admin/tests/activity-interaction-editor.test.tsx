@@ -301,7 +301,7 @@ test('jogo da Faísca: tipo próprio, as 39 rodadas prontas e o Jogar aqui com o
       throw new Error('rodada de cubos esperada')
     const answer = cubos.solution.answer
     const wrong = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9].find(
-      (n) => cubos.config.mechanic === 'cubos3d' && !cubos.config.options.includes(n),
+      (n) => cubos.config.mechanic === 'cubos3d' && !(cubos.config.options ?? []).includes(n),
     )
     await editor.change('interaction-cubos-answer', String(wrong))
     expect(editor.container.querySelector('[role="alert"]')).not.toBeNull()
@@ -453,6 +453,56 @@ test('jogo da Faísca: seção opcional desligada some da configuração', async
     expect(withStops.config.waypoints).toHaveLength(1)
     await click(editor.container, 'interaction-caminho-waypoints')
     expect(editor.value()).toEqual(caminho)
+  } finally {
+    await editor.close()
+  }
+})
+
+test('jogo da Faísca: as 39 rodadas do Avançado carregam, valem e o cartão confere em Jogar aqui', async () => {
+  const { FAISCA_AVANCADO_ACTIVITIES } = await import(
+    '@sistemazero/core/activity-games/catalog-avancado'
+  )
+  const editor = await mount(template('explicar-caminho'))
+  try {
+    await editor.change('interaction-kind', 'faisca_game')
+    for (const activity of FAISCA_AVANCADO_ACTIVITIES)
+      for (const [index, round] of activity.rounds.entries()) {
+        await editor.change('interaction-faisca-round', `av-${activity.number}-${index + 1}`)
+        const value = editor.value()
+        expect(value).toMatchObject({
+          kind: 'faisca_game',
+          prompt: round.prompt,
+          config: round.config,
+          solution: round.solution,
+        })
+        expect(faiscaValid(value)).toBe(true)
+        // O desenho e as regras do Avançado vêm da rodada pronta: o aviso aparece.
+        expect(editor.container.textContent).toContain('Brincadeira do Avançado')
+      }
+    // Cartão do jogo 1 (carros de três): a errada explica, a certa passa.
+    const first = FAISCA_AVANCADO_ACTIVITIES[0]?.rounds[2]
+    if (!first?.solution.card) throw new Error('cartão do jogo 1 ausente')
+    await editor.change('interaction-faisca-round', 'av-1-3')
+    const details = [...editor.container.querySelectorAll('details')].find((item) =>
+      item.textContent?.includes('Jogar aqui e conferir'),
+    )
+    if (!details) throw new Error('Jogar aqui ausente')
+    await act(async () => {
+      details.open = true
+      details.dispatchEvent(new Event('toggle'))
+    })
+    const conferir = () =>
+      [...details.querySelectorAll('button')].find((b) => b.textContent === 'Conferir')
+    const wrong = first.solution.card.answer === 0 ? 1 : 0
+    await editor.change('interaction-try-choice', String(wrong))
+    await act(async () => conferir()?.click())
+    expect(details.querySelector('[role="status"]')?.textContent).toContain('Ainda não.')
+    expect(details.querySelector('[role="status"]')?.textContent).toContain(
+      first.solution.card.reasons[wrong] ?? '',
+    )
+    await editor.change('interaction-try-choice', String(first.solution.card.answer))
+    await act(async () => conferir()?.click())
+    expect(details.querySelector('[role="status"]')?.textContent).toContain('Acertou.')
   } finally {
     await editor.close()
   }
