@@ -8,7 +8,17 @@ import {
 import { type ReactNode, useState } from 'react'
 import { cn } from '../../../../lib/cn'
 import { useFaiscaDrag } from '../faisca-game-kit'
-import { BALOO, BotaoDaCena, COR, em, Frase, NUNITO, Quadro, SOMBRA_ERRADO } from './m1-pecas'
+import {
+  BALOO,
+  BotaoDaCena,
+  COR,
+  em,
+  Frase,
+  NUNITO,
+  Quadro,
+  SOMBRA_ERRADO,
+  useRetrato,
+} from './m1-pecas'
 import type { ExploradorGameProps } from './tipos'
 
 /**
@@ -43,9 +53,15 @@ function FiguraPath({ shape }: Readonly<{ shape: TremShape }>) {
 
 const vx = (i: number) => 128 + i * 84
 
-function Locomotiva() {
+function Locomotiva({ retrato }: Readonly<{ retrato: boolean }>) {
   return (
-    <svg aria-hidden="true" width="112" height="120" viewBox="0 0 112 120" style={em(14, 136)}>
+    <svg
+      aria-hidden="true"
+      width={retrato ? 70 : 112}
+      height={retrato ? 75 : 120}
+      viewBox="0 0 112 120"
+      style={retrato ? em(22, 52) : em(14, 136)}
+    >
       <rect
         x="6"
         y="40"
@@ -151,36 +167,75 @@ function Trem({
   const drag = useFaiscaDrag((item, target) => {
     if (target.startsWith('vagao-')) por(Number(target.slice(6)), item as TremShape)
   })
+  const [medida, retrato] = useRetrato()
+  // Em pé (celular), o trem quebra em duas linhas e a plataforma fica embaixo.
+  const porLinha = retrato ? Math.ceil(wagons.length / 2) : wagons.length
+  const linhaY = (r: number) => (retrato ? 140 + r * 156 : 128)
+  const pos = (i: number) =>
+    retrato
+      ? { x: 22 + (i % porLinha) * 80, y: linhaY(Math.floor(i / porLinha)) }
+      : { x: vx(i), y: 128 }
+  const linhas = retrato ? Math.ceil(wagons.length / porLinha) : 1
+  const W = retrato ? 520 : 1152
+  const H = retrato ? 606 : 548
   const n = tray.length
-  const casaT = (k: number) => 576 - (n * 124 + (n - 1) * 40) / 2 + k * 164
+  const lado = retrato ? 108 : 124
+  const vao = retrato ? 24 : 40
+  const casaT = (k: number) => W / 2 - (n * lado + (n - 1) * vao) / 2 + k * (lado + vao)
+  /** As faixas dos blocos, cortadas onde a linha do trem quebra. */
+  const faixas: { key: string; g: number; x: number; y: number; w: number; rotulo: boolean }[] = []
+  if (blocos)
+    for (let g = 0; g * block.length < wagons.length; g++) {
+      const primeiro = g * block.length
+      const ultimo = Math.min(wagons.length, primeiro + block.length) - 1
+      let i = primeiro
+      while (i <= ultimo) {
+        const fim = Math.min(ultimo, (Math.floor(i / porLinha) + 1) * porLinha - 1)
+        const p = pos(i)
+        faixas.push({
+          key: `${g}-${i}`,
+          g,
+          x: p.x - 4,
+          y: retrato ? p.y - 6 : 84,
+          w: (fim - i + 1) * (retrato ? 80 : 84) - 2,
+          rotulo: !retrato && i === primeiro,
+        })
+        i = fim + 1
+      }
+    }
 
   return (
-    <Quadro largura={1152} altura={548}>
-      <Frase style={em(28, 22)}>{`Complete o trem até o vagão ${wagons.length}.`}</Frase>
-      <BotaoDaCena
-        label={blocos ? 'Tirar marcas' : 'Marcar blocos'}
-        disabled={disabled}
-        onClick={() => {
-          setBlocos(!blocos)
-          if (!blocos) onSay(`Cada bloco tem ${block.length} vagões: ${nomes}.`)
-        }}
-        style={{ ...em(872, 14, 252, 64), position: 'absolute' }}
-      >
-        {blocos ? 'Tirar marcas' : 'Marcar blocos'}
-      </BotaoDaCena>
-      {blocos
-        ? Array.from({ length: Math.ceil(wagons.length / block.length) }, (_, g) => (
-            <div
-              // biome-ignore lint/suspicious/noArrayIndexKey: a faixa é a posição do bloco
-              key={g}
-              aria-hidden="true"
-              style={{
-                ...em(vx(g * block.length) - 4, 84, block.length * 84 - 2, 196),
-                borderRadius: 18,
-                background: g % 2 ? '#d9f2e4' : COR.amareloClaro,
-                boxShadow: `inset 0 0 0 3px ${g % 2 ? '#9cd1b5' : '#f1d27a'}`,
-              }}
-            >
+    <div ref={medida}>
+      <Quadro largura={W} altura={H}>
+        <Frase tamanho={retrato ? 26 : 30} style={em(retrato ? 22 : 28, retrato ? 12 : 22)}>
+          {`Complete o trem até o vagão ${wagons.length}.`}
+        </Frase>
+        <BotaoDaCena
+          label={blocos ? 'Tirar marcas' : 'Marcar blocos'}
+          disabled={disabled}
+          onClick={() => {
+            setBlocos(!blocos)
+            if (!blocos) onSay(`Cada bloco tem ${block.length} vagões: ${nomes}.`)
+          }}
+          style={{
+            ...(retrato ? em(W - 22 - 250, 54, 250, 72) : em(872, 14, 252, 64)),
+            position: 'absolute',
+          }}
+        >
+          {blocos ? 'Tirar marcas' : 'Marcar blocos'}
+        </BotaoDaCena>
+        {faixas.map((f) => (
+          <div
+            key={f.key}
+            aria-hidden="true"
+            style={{
+              ...em(f.x, f.y, f.w, retrato ? 152 : 196),
+              borderRadius: 18,
+              background: f.g % 2 ? '#d9f2e4' : COR.amareloClaro,
+              boxShadow: `inset 0 0 0 3px ${f.g % 2 ? '#9cd1b5' : '#f1d27a'}`,
+            }}
+          >
+            {f.rotulo ? (
               <span
                 style={{
                   ...NUNITO,
@@ -191,144 +246,169 @@ function Trem({
                   color: COR.noite,
                 }}
               >
-                {`bloco ${g + 1}`}
+                {`bloco ${f.g + 1}`}
+              </span>
+            ) : null}
+          </div>
+        ))}
+        <svg
+          aria-hidden="true"
+          width={W}
+          height={H}
+          style={{ position: 'absolute', inset: 0, pointerEvents: 'none' }}
+        >
+          {Array.from({ length: linhas }, (_, r) => {
+            const y = retrato ? linhaY(r) + 113 : 252
+            const a = r * porLinha
+            const b = Math.min(wagons.length, a + porLinha) - 1
+            return (
+              // biome-ignore lint/suspicious/noArrayIndexKey: a linha é a posição
+              <g key={r}>
+                <path
+                  d={retrato ? `M12 ${y} L${W - 12} ${y}` : `M16 ${y} L1146 ${y}`}
+                  stroke="#8a5a2b"
+                  strokeWidth="6"
+                />
+                {retrato ? null : (
+                  <path
+                    d={`M16 262 L${W - 6} 262`}
+                    stroke={COR.madeiraBorda}
+                    strokeWidth="4"
+                    strokeDasharray="10 14"
+                  />
+                )}
+                <path
+                  d={`M${retrato ? pos(a).x + 30 : 122} ${linhaY(r) + 70} L${pos(b).x + 60} ${linhaY(r) + 70}`}
+                  stroke={COR.tinta}
+                  strokeWidth="5"
+                />
+              </g>
+            )
+          })}
+        </svg>
+        <Locomotiva retrato={retrato} />
+        {wagons.map((shape, i) => {
+          const fixo = i < given.length
+          const errado = marks.has(`vagao-${i}`) || erradoLocal === i
+          const vazioMarcado = errado && !shape
+          const p = pos(i)
+          return (
+            <div
+              // biome-ignore lint/suspicious/noArrayIndexKey: o vagão é a posição
+              key={i}
+              style={em(p.x, p.y, 78, retrato ? 146 : 160)}
+            >
+              <button
+                type="button"
+                data-fg-drop={`vagao-${i}`}
+                aria-label={`Vagão ${i + 1}: ${
+                  shape ? `${TREM_SHAPE_NAMES[shape]}${fixo ? '' : '. Toque para tirar.'}` : 'vazio'
+                }`}
+                disabled={disabled}
+                onClick={() => tirar(i)}
+                className={cn(errado && 'fg-wrong')}
+                style={{ width: 78, height: 116, display: 'block' }}
+              >
+                <svg width="78" height="116" viewBox="0 0 78 116" aria-hidden="true">
+                  <rect
+                    x="3"
+                    y="6"
+                    width="72"
+                    height="82"
+                    rx="10"
+                    fill={errado && !vazioMarcado ? COR.vermelho : fixo ? COR.azul : '#7ea0ee'}
+                    stroke={errado ? COR.vermelhoEscuro : COR.tinta}
+                    strokeWidth="4"
+                  />
+                  <rect
+                    x="10"
+                    y="13"
+                    width="58"
+                    height="58"
+                    rx="8"
+                    fill="#fff"
+                    stroke={shape ? COR.tinta : vazioMarcado ? COR.vermelho : COR.azul}
+                    strokeWidth="3"
+                    strokeDasharray={shape ? undefined : '7 6'}
+                  />
+                  {shape ? (
+                    <g transform="translate(14 17) scale(0.83)">
+                      <FiguraPath shape={shape} />
+                    </g>
+                  ) : null}
+                  <circle cx="20" cy="98" r="11" fill={COR.tinta} />
+                  <circle cx="58" cy="98" r="11" fill={COR.tinta} />
+                </svg>
+              </button>
+              <span
+                aria-hidden="true"
+                style={{
+                  ...BALOO,
+                  display: 'block',
+                  marginTop: retrato ? 6 : 26,
+                  textAlign: 'center',
+                  fontSize: 24,
+                  color: errado ? COR.vermelho : COR.noite,
+                }}
+              >
+                {i + 1}
               </span>
             </div>
-          ))
-        : null}
-      <svg
-        aria-hidden="true"
-        width="1152"
-        height="548"
-        style={{ position: 'absolute', inset: 0, pointerEvents: 'none' }}
-      >
-        <path d="M16 252 L1146 252" stroke="#8a5a2b" strokeWidth="6" />
-        <path
-          d="M16 262 L1146 262"
-          stroke={COR.madeiraBorda}
-          strokeWidth="4"
-          strokeDasharray="10 14"
+          )
+        })}
+        <div
+          aria-hidden="true"
+          style={{
+            ...(retrato ? em(14, 456, W - 28, 140) : em(36, 322, 1080, 214)),
+            borderRadius: 26,
+            background: COR.madeira,
+            boxShadow: `inset 0 0 0 4px ${COR.madeiraBorda}`,
+          }}
         />
-        <path
-          d={`M122 198 L${vx(wagons.length - 1) + 60} 198`}
-          stroke={COR.tinta}
-          strokeWidth="5"
-        />
-      </svg>
-      <Locomotiva />
-      {wagons.map((shape, i) => {
-        const fixo = i < given.length
-        const errado = marks.has(`vagao-${i}`) || erradoLocal === i
-        const vazioMarcado = errado && !shape
-        return (
-          <div
-            // biome-ignore lint/suspicious/noArrayIndexKey: o vagão é a posição
-            key={i}
-            style={em(vx(i), 128, 78, 160)}
-          >
+        {retrato ? null : (
+          <span style={{ ...em(60, 334), ...NUNITO, fontSize: 22, color: COR.madeiraTexto }}>
+            Plataforma
+          </span>
+        )}
+        {tray.map((shape, k) => {
+          const b = drag.bind(shape, disabled)
+          const arrastando = drag.dragging === shape
+          return (
             <button
+              key={shape}
               type="button"
-              data-fg-drop={`vagao-${i}`}
-              aria-label={`Vagão ${i + 1}: ${
-                shape ? `${TREM_SHAPE_NAMES[shape]}${fixo ? '' : '. Toque para tirar.'}` : 'vazio'
-              }`}
+              aria-label={`${TREM_SHAPE_NAMES[shape]}: toque para pôr no próximo vagão`}
               disabled={disabled}
-              onClick={() => tirar(i)}
-              className={cn(errado && 'fg-wrong')}
-              style={{ width: 78, height: 116, display: 'block' }}
-            >
-              <svg width="78" height="116" viewBox="0 0 78 116" aria-hidden="true">
-                <rect
-                  x="3"
-                  y="6"
-                  width="72"
-                  height="82"
-                  rx="10"
-                  fill={errado && !vazioMarcado ? COR.vermelho : fixo ? COR.azul : '#7ea0ee'}
-                  stroke={errado ? COR.vermelhoEscuro : COR.tinta}
-                  strokeWidth="4"
-                />
-                <rect
-                  x="10"
-                  y="13"
-                  width="58"
-                  height="58"
-                  rx="8"
-                  fill="#fff"
-                  stroke={shape ? COR.tinta : vazioMarcado ? COR.vermelho : COR.azul}
-                  strokeWidth="3"
-                  strokeDasharray={shape ? undefined : '7 6'}
-                />
-                {shape ? (
-                  <g transform="translate(14 17) scale(0.83)">
-                    <FiguraPath shape={shape} />
-                  </g>
-                ) : null}
-                <circle cx="20" cy="98" r="11" fill={COR.tinta} />
-                <circle cx="58" cy="98" r="11" fill={COR.tinta} />
-              </svg>
-            </button>
-            <span
-              aria-hidden="true"
+              onPointerDown={b.onPointerDown}
+              onPointerMove={b.onPointerMove}
+              onPointerUp={b.onPointerUp}
+              onPointerCancel={b.onPointerCancel}
+              onClick={drag.tap(() => por(livre, shape))}
+              className="grid place-items-center"
               style={{
-                ...BALOO,
-                display: 'block',
-                marginTop: 26,
-                textAlign: 'center',
-                fontSize: 24,
-                color: errado ? COR.vermelho : COR.noite,
+                ...em(casaT(k), retrato ? 472 : 374, lado, lado),
+                borderRadius: 30,
+                background: '#fff',
+                boxShadow: `0 0 0 3px ${COR.azulLinha}, 0 8px 0 3px #8aa6e6`,
+                touchAction: 'none',
+                cursor: 'grab',
+                zIndex: arrastando ? 30 : 4,
+                transform: arrastando ? b.style?.transform : undefined,
               }}
             >
-              {i + 1}
-            </span>
-          </div>
-        )
-      })}
-      <div
-        aria-hidden="true"
-        style={{
-          ...em(36, 322, 1080, 214),
-          borderRadius: 26,
-          background: COR.madeira,
-          boxShadow: `inset 0 0 0 4px ${COR.madeiraBorda}`,
-        }}
-      />
-      <span style={{ ...em(60, 334), ...NUNITO, fontSize: 22, color: COR.madeiraTexto }}>
-        Plataforma
-      </span>
-      {tray.map((shape, k) => {
-        const b = drag.bind(shape, disabled)
-        const arrastando = drag.dragging === shape
-        return (
-          <button
-            key={shape}
-            type="button"
-            aria-label={`${TREM_SHAPE_NAMES[shape]}: toque para pôr no próximo vagão`}
-            disabled={disabled}
-            onPointerDown={b.onPointerDown}
-            onPointerMove={b.onPointerMove}
-            onPointerUp={b.onPointerUp}
-            onPointerCancel={b.onPointerCancel}
-            onClick={drag.tap(() => por(livre, shape))}
-            className="grid place-items-center"
-            style={{
-              ...em(casaT(k), 374, 124, 124),
-              borderRadius: 30,
-              background: '#fff',
-              boxShadow: `0 0 0 3px ${COR.azulLinha}, 0 8px 0 3px #8aa6e6`,
-              touchAction: 'none',
-              cursor: 'grab',
-              zIndex: arrastando ? 30 : 4,
-              transform: arrastando ? b.style?.transform : undefined,
-            }}
-          >
-            <svg width="88" height="88" viewBox="0 0 60 60" aria-hidden="true">
-              <FiguraPath shape={shape} />
-            </svg>
-          </button>
-        )
-      })}
-    </Quadro>
+              <svg
+                width={retrato ? 78 : 88}
+                height={retrato ? 78 : 88}
+                viewBox="0 0 60 60"
+                aria-hidden="true"
+              >
+                <FiguraPath shape={shape} />
+              </svg>
+            </button>
+          )
+        })}
+      </Quadro>
+    </div>
   )
 }
 
@@ -362,16 +442,13 @@ function Sapo() {
   )
 }
 
-const Y = 268
-
 function Reta({ config, play, disabled, marks, onPlay, onSay }: ExploradorGameProps<'trem'>) {
   const line = config.line ?? { step: 5, end: 30, hidden: [] }
   const options = config.options ?? []
   const holes = play.holes ?? []
-  const unidade = 1020 / line.end
-  const X = (n: number) => 66 + n * unidade
   const errado = (i: number) => marks.has(`buraco-${i}`)
   const usada = (value: number) => holes.includes(value)
+  const [medida, retrato] = useRetrato()
 
   function colocar(value: number, i: number) {
     if (disabled || i < 0 || i >= holes.length) return
@@ -407,174 +484,242 @@ function Reta({ config, play, disabled, marks, onPlay, onSay }: ExploradorGamePr
   const arcoAceso = line.hidden.find((_, i) => errado(i))
   const passos = arcoAceso === undefined ? [] : Array.from({ length: line.step }, (_, j) => j + 1)
 
+  // Deitada (computador), uma reta só. Em pé (celular), a reta quebra no meio em dois trechos:
+  // o segundo recomeça no número do meio.
+  const meio = retrato ? (marcos[Math.floor((marcos.length - 1) / 2)] ?? line.end) : line.end
+  const trechos = retrato
+    ? [
+        { de: 0, ate: meio, y: 200 },
+        { de: meio, ate: line.end, y: 380 },
+      ]
+    : [{ de: 0, ate: line.end, y: 268 }]
+  const unidade = retrato ? 400 / Math.max(meio, line.end - meio) : 1020 / line.end
+  const x0 = retrato ? 48 : 66
+  /** O trecho de um número (o do meio fica no primeiro) e o de um pulo que termina nele. */
+  const trechoDe = (n: number) => (n <= meio ? 0 : 1)
+  const trechoDoPulo = (n: number) => (n - line.step < meio ? 0 : 1)
+  const X = (n: number, t: number) => x0 + (n - (trechos[t]?.de ?? 0)) * unidade
+  const Yt = (t: number) => trechos[t]?.y ?? 268
+  const W = retrato ? 500 : 1152
+  const H = retrato ? 590 : 520
+  const alturaArco = retrato ? 90 : 120
+  const bola = retrato ? 24 : 34
+  const carta = retrato ? { w: 108, h: 92, vao: 14, y: 480, fonte: 50 } : null
+  const casaCarta = (k: number) =>
+    carta
+      ? W / 2 -
+        (options.length * carta.w + (options.length - 1) * carta.vao) / 2 +
+        k * (carta.w + carta.vao)
+      : 146 + k * 150
+
+  /** Os números e buracos de cada trecho (o do meio, se for buraco, só no primeiro). */
+  const casas = trechos.flatMap((trecho, t) =>
+    marcos
+      .filter((n) => n >= trecho.de && n <= trecho.ate)
+      .filter((n) => !(t === 1 && n === meio && line.hidden.includes(n)))
+      .map((n) => ({ n, t })),
+  )
+  const tSapo = trechoDe(ate)
+
   return (
-    <Quadro largura={1152} altura={520}>
-      <Frase
-        style={em(28, 22)}
-      >{`O sapo pula de ${line.step} em ${line.step}. Complete os buracos.`}</Frase>
-      <svg
-        aria-hidden="true"
-        width="1152"
-        height="520"
-        style={{ position: 'absolute', inset: 0, pointerEvents: 'none' }}
-      >
-        <path
-          d={`M${X(0) - 20} ${Y} L${X(line.end) + 30} ${Y}`}
-          stroke={COR.tinta}
-          strokeWidth="5"
-          strokeLinecap="round"
-        />
-        <path
-          d={Array.from({ length: line.end + 1 }, (_, n) =>
-            n % line.step ? `M${X(n)} ${Y - 9} L${X(n)} ${Y + 9}` : '',
-          ).join(' ')}
-          stroke={COR.tinta}
-          strokeWidth="3"
-          strokeLinecap="round"
-        />
-        <path
-          d={marcos.map((n) => `M${X(n)} ${Y - 16} L${X(n)} ${Y + 16}`).join(' ')}
-          stroke={COR.tinta}
-          strokeWidth="5"
-          strokeLinecap="round"
-        />
-        {marcos.slice(1).map((n) => {
-          const a = X(n - line.step)
-          const b = X(n)
-          const aceso = arcoAceso === n
-          const feito = n <= ate
+    <div ref={medida}>
+      <Quadro largura={W} altura={H}>
+        <Frase
+          tamanho={retrato ? 26 : 30}
+          style={retrato ? em(22, 12, 456) : em(28, 22)}
+        >{`O sapo pula de ${line.step} em ${line.step}. Complete os buracos.`}</Frase>
+        <svg
+          aria-hidden="true"
+          width={W}
+          height={H}
+          style={{ position: 'absolute', inset: 0, pointerEvents: 'none' }}
+        >
+          {trechos.map((trecho, t) => {
+            const Y = trecho.y
+            const numeros = Array.from(
+              { length: trecho.ate - trecho.de + 1 },
+              (_, k) => trecho.de + k,
+            )
+            return (
+              <g key={trecho.de}>
+                <path
+                  d={`M${X(trecho.de, t) - 20} ${Y} L${X(trecho.ate, t) + 30} ${Y}`}
+                  stroke={COR.tinta}
+                  strokeWidth="5"
+                  strokeLinecap="round"
+                />
+                <path
+                  d={numeros
+                    .map((n) => (n % line.step ? `M${X(n, t)} ${Y - 9} L${X(n, t)} ${Y + 9}` : ''))
+                    .join(' ')}
+                  stroke={COR.tinta}
+                  strokeWidth="3"
+                  strokeLinecap="round"
+                />
+                <path
+                  d={marcos
+                    .filter((n) => n >= trecho.de && n <= trecho.ate)
+                    .map((n) => `M${X(n, t)} ${Y - 16} L${X(n, t)} ${Y + 16}`)
+                    .join(' ')}
+                  stroke={COR.tinta}
+                  strokeWidth="5"
+                  strokeLinecap="round"
+                />
+              </g>
+            )
+          })}
+          {marcos.slice(1).map((n) => {
+            const t = trechoDoPulo(n)
+            const Y = Yt(t)
+            const a = X(n - line.step, t)
+            const b = X(n, t)
+            const aceso = arcoAceso === n
+            const feito = n <= ate
+            return (
+              <path
+                key={n}
+                d={`M${a} ${Y - 6} Q${(a + b) / 2} ${Y - alturaArco} ${b} ${Y - 6}`}
+                stroke={aceso ? COR.amarelo : feito ? COR.verde : '#9cd1b5'}
+                strokeWidth={aceso ? 8 : 5}
+                strokeDasharray={aceso || feito ? undefined : '10 9'}
+                fill="none"
+                strokeLinecap="round"
+              />
+            )
+          })}
+        </svg>
+        {arcoAceso !== undefined
+          ? passos.map((j) => {
+              const t = trechoDoPulo(arcoAceso)
+              return (
+                <span
+                  key={j}
+                  aria-hidden="true"
+                  className="fg-pop"
+                  style={{
+                    ...em(X(arcoAceso - line.step + j, t) - bola / 2, Yt(t) - 50, bola, bola),
+                    ...BALOO,
+                    borderRadius: '50%',
+                    background: COR.amarelo,
+                    boxShadow: `0 0 0 3px ${COR.amareloEscuro}`,
+                    fontSize: retrato ? 18 : 22,
+                    lineHeight: `${bola}px`,
+                    textAlign: 'center',
+                  }}
+                >
+                  {j}
+                </span>
+              )
+            })
+          : null}
+        {casas.map(({ n, t }) => {
+          const i = line.hidden.indexOf(n)
+          const Y = Yt(t)
+          if (i < 0)
+            return (
+              <span
+                key={`${t}-${n}`}
+                aria-hidden="true"
+                style={{
+                  ...em(X(n, t) - 32, Y + 20, 64, 64),
+                  ...BALOO,
+                  borderRadius: 16,
+                  background: '#fff',
+                  border: `3px solid ${COR.azulClaro}`,
+                  boxSizing: 'border-box',
+                  fontSize: 38,
+                  lineHeight: '58px',
+                  textAlign: 'center',
+                  color: COR.noite,
+                }}
+              >
+                {n}
+              </span>
+            )
+          const value = holes[i] ?? null
+          const ruim = errado(i)
           return (
-            <path
-              key={n}
-              d={`M${a} ${Y - 6} Q${(a + b) / 2} ${Y - 120} ${b} ${Y - 6}`}
-              stroke={aceso ? COR.amarelo : feito ? COR.verde : '#9cd1b5'}
-              strokeWidth={aceso ? 8 : 5}
-              strokeDasharray={aceso || feito ? undefined : '10 9'}
-              fill="none"
-              strokeLinecap="round"
-            />
-          )
-        })}
-      </svg>
-      {arcoAceso !== undefined
-        ? passos.map((j) => (
-            <span
-              key={j}
-              aria-hidden="true"
-              className="fg-pop"
+            <button
+              key={`${t}-${n}`}
+              type="button"
+              data-fg-drop={`buraco-${i}`}
+              aria-label={
+                value === null
+                  ? `Buraco ${i + 1}: vazio`
+                  : `Buraco ${i + 1}: ${value}. Toque para tirar.`
+              }
+              disabled={disabled}
+              onClick={() => tirar(i)}
+              className={cn(ruim && 'fg-wrong')}
               style={{
-                ...em(X(arcoAceso - line.step + j) - 17, 218, 34, 34),
-                ...BALOO,
-                borderRadius: '50%',
-                background: COR.amarelo,
-                boxShadow: `0 0 0 3px ${COR.amareloEscuro}`,
-                fontSize: 22,
-                lineHeight: '34px',
-                textAlign: 'center',
-              }}
-            >
-              {j}
-            </span>
-          ))
-        : null}
-      {marcos.map((n) => {
-        const i = line.hidden.indexOf(n)
-        if (i < 0)
-          return (
-            <span
-              key={n}
-              aria-hidden="true"
-              style={{
-                ...em(X(n) - 32, 288, 64, 64),
+                ...em(X(n, t) - 42, Y + 20, 84, 64),
                 ...BALOO,
                 borderRadius: 16,
-                background: '#fff',
-                border: `3px solid ${COR.azulClaro}`,
                 boxSizing: 'border-box',
+                background: ruim ? COR.vermelhoClaro : value === null ? COR.fundo3 : '#fff',
+                border: ruim
+                  ? `4px solid ${COR.vermelho}`
+                  : value === null
+                    ? `4px dashed ${COR.azul}`
+                    : `4px solid ${COR.azul}`,
                 fontSize: 38,
-                lineHeight: '58px',
-                textAlign: 'center',
-                color: COR.noite,
+                color: ruim ? COR.vermelhoEscuro : COR.noite,
               }}
             >
-              {n}
-            </span>
+              {value ?? ''}
+            </button>
           )
-        const value = holes[i] ?? null
-        const ruim = errado(i)
-        return (
-          <button
-            key={n}
-            type="button"
-            data-fg-drop={`buraco-${i}`}
-            aria-label={
-              value === null
-                ? `Buraco ${i + 1}: vazio`
-                : `Buraco ${i + 1}: ${value}. Toque para tirar.`
-            }
-            disabled={disabled}
-            onClick={() => tirar(i)}
-            className={cn(ruim && 'fg-wrong')}
-            style={{
-              ...em(X(n) - 42, 288, 84, 64),
-              ...BALOO,
-              borderRadius: 16,
-              boxSizing: 'border-box',
-              background: ruim ? COR.vermelhoClaro : value === null ? COR.fundo3 : '#fff',
-              border: ruim
-                ? `4px solid ${COR.vermelho}`
-                : value === null
-                  ? `4px dashed ${COR.azul}`
-                  : `4px solid ${COR.azul}`,
-              fontSize: 38,
-              color: ruim ? COR.vermelhoEscuro : COR.noite,
-            }}
-          >
-            {value ?? ''}
-          </button>
-        )
-      })}
-      <span style={{ ...em(X(ate) - 35, 206, 70, 60), zIndex: 8, transition: 'left .4s ease' }}>
-        <Sapo />
-      </span>
-      <span style={{ ...em(28, 438), ...NUNITO, fontSize: 22, color: COR.noite }}>Cartas:</span>
-      {options.map((value, k) => {
-        if (usada(value)) return null
-        const id = `carta-${value}`
-        const b = drag.bind(id, disabled)
-        const arrastando = drag.dragging === id
-        return (
-          <button
-            key={value}
-            type="button"
-            aria-label={`Carta ${value}: toque para pôr no buraco`}
-            disabled={disabled}
-            onPointerDown={b.onPointerDown}
-            onPointerMove={b.onPointerMove}
-            onPointerUp={b.onPointerUp}
-            onPointerCancel={b.onPointerCancel}
-            onClick={drag.tap(() => colocar(value, alvo))}
-            style={{
-              ...em(146 + k * 150, 400, 120, 100),
-              ...BALOO,
-              borderRadius: 26,
-              background: '#fff',
-              boxShadow: marks.has(id)
-                ? SOMBRA_ERRADO
-                : `0 0 0 3px ${COR.azulLinha}, 0 8px 0 3px #8aa6e6`,
-              fontSize: 54,
-              color: COR.noite,
-              touchAction: 'none',
-              cursor: 'grab',
-              zIndex: arrastando ? 30 : 4,
-              transform: arrastando ? b.style?.transform : undefined,
-            }}
-          >
-            {value}
-          </button>
-        )
-      })}
-    </Quadro>
+        })}
+        <span
+          style={{
+            ...em(X(ate, tSapo) - 35, Yt(tSapo) - 62, 70, 60),
+            zIndex: 8,
+            transition: 'left .4s ease, top .4s ease',
+          }}
+        >
+          <Sapo />
+        </span>
+        {retrato ? null : (
+          <span style={{ ...em(28, 438), ...NUNITO, fontSize: 22, color: COR.noite }}>Cartas:</span>
+        )}
+        {options.map((value, k) => {
+          if (usada(value)) return null
+          const id = `carta-${value}`
+          const b = drag.bind(id, disabled)
+          const arrastando = drag.dragging === id
+          return (
+            <button
+              key={value}
+              type="button"
+              aria-label={`Carta ${value}: toque para pôr no buraco`}
+              disabled={disabled}
+              onPointerDown={b.onPointerDown}
+              onPointerMove={b.onPointerMove}
+              onPointerUp={b.onPointerUp}
+              onPointerCancel={b.onPointerCancel}
+              onClick={drag.tap(() => colocar(value, alvo))}
+              style={{
+                ...em(casaCarta(k), carta?.y ?? 400, carta?.w ?? 120, carta?.h ?? 100),
+                ...BALOO,
+                borderRadius: 26,
+                background: '#fff',
+                boxShadow: marks.has(id)
+                  ? SOMBRA_ERRADO
+                  : `0 0 0 3px ${COR.azulLinha}, 0 8px 0 3px #8aa6e6`,
+                fontSize: carta?.fonte ?? 54,
+                color: COR.noite,
+                touchAction: 'none',
+                cursor: 'grab',
+                zIndex: arrastando ? 30 : 4,
+                transform: arrastando ? b.style?.transform : undefined,
+              }}
+            >
+              {value}
+            </button>
+          )
+        })}
+      </Quadro>
+    </div>
   )
 }
 

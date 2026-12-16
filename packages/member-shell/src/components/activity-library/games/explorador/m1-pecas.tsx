@@ -137,6 +137,42 @@ export function Quadro({
   )
 }
 
+/** Abaixo desta largura de palco (px reais), o jogo usa o desenho em pé (retrato). */
+export const LARGURA_RETRATO = 640
+
+/**
+ * A tela é estreita (celular em pé)? Mede a largura do palco (a caixa em volta da área que o
+ * palco escala, que não muda com a montagem) ou, fora do palco, a do próprio contêiner. Sem
+ * medida (DOM de teste), fica o desenho largo.
+ */
+export function useRetrato() {
+  const ref = useRef<HTMLDivElement>(null)
+  const [retrato, setRetrato] = useState(false)
+  useLayoutEffect(() => {
+    const el = ref.current
+    if (!el) return
+    const caixa = () =>
+      (el.closest('[data-fg-escala]')?.parentElement as HTMLElement | null) ?? el.parentElement
+    const medir = () => {
+      const largura = caixa()?.clientWidth ?? 0
+      if (largura > 0) setRetrato(largura < LARGURA_RETRATO)
+    }
+    medir()
+    window.addEventListener('resize', medir)
+    if (typeof ResizeObserver === 'undefined')
+      return () => window.removeEventListener('resize', medir)
+    const observador = new ResizeObserver(medir)
+    observador.observe(el)
+    const box = caixa()
+    if (box) observador.observe(box)
+    return () => {
+      window.removeEventListener('resize', medir)
+      observador.disconnect()
+    }
+  }, [])
+  return [ref, retrato] as const
+}
+
 /** Os quadros de uma cena lado a lado (no celular, um embaixo do outro). */
 export function Cena({ children }: Readonly<{ children: ReactNode }>) {
   return <div className="flex flex-wrap items-start justify-center gap-3">{children}</div>

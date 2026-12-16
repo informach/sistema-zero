@@ -30,6 +30,7 @@ import {
   SOMBRA_BOTAO,
   SOMBRA_CERTO,
   SOMBRA_ERRADO,
+  useRetrato,
 } from './m1-pecas'
 import type { ExploradorGameProps } from './tipos'
 
@@ -129,113 +130,148 @@ function Varal({ config, play, disabled, marks, onPlay, onSay }: ExploradorGameP
     if (target === 'caixa' && !inBox.includes(item)) guardar(item)
     if (target === 'varal' && inBox.includes(item)) pegar(item)
   })
+  const [medida, retrato] = useRetrato()
+  // Em pé (celular): o varal em duas cordas de 4 formas e a caixa embaixo, com duas fileiras.
+  const W = retrato ? 500 : 1152
+  const porCorda = retrato ? 4 : shapes.length
+  const cordas = Math.ceil(shapes.length / porCorda)
+  const naCorda = (k: number) =>
+    retrato
+      ? { x: 14 + (k % porCorda) * 120, y: 40 + Math.floor(k / porCorda) * 160 }
+      : { x: 28 + k * 158, y: 46 }
+  const naCaixa = (k: number) =>
+    retrato
+      ? { x: 30 + (k % 5) * 90, y: 410 + Math.floor(k / 5) * 94 }
+      : { x: 162 + k * 120, y: 358 }
+  const tamanho = (dentro: boolean) => 150 * (retrato ? (dentro ? 0.576 : 0.72) : dentro ? 0.8 : 1)
 
   return (
-    <Quadro largura={1152} altura={552}>
-      <div data-fg-drop="varal" aria-hidden="true" style={em(0, 0, 1152, 290)} />
-      <svg
-        aria-hidden="true"
-        width="1152"
-        height="120"
-        style={{ position: 'absolute', left: 0, top: 0, pointerEvents: 'none' }}
-      >
-        <path d="M12 36 Q576 58 1140 36" stroke="#8a5a2b" strokeWidth="4" fill="none" />
-        {shapes.map((shape, k) => (
-          <rect
-            key={shape.id}
-            x={96 + k * 158}
-            y="28"
-            width="14"
-            height="30"
-            rx="4"
-            fill={COR.madeiraBorda}
-            stroke={COR.madeiraTexto}
-            strokeWidth="2"
-          />
-        ))}
-      </svg>
-      <Frase style={{ ...em(28, 238, 1096), textAlign: 'center' }}>
-        Leve todos os quadrados para a caixa.
-      </Frase>
-      <button
-        type="button"
-        data-fg-drop="caixa"
-        aria-label="Caixa dos quadrados. Toque para guardar a forma escolhida."
-        disabled={disabled}
-        onClick={() => guardar(sel)}
-        style={{
-          ...em(146, 312, 860, 226),
-          borderRadius: 26,
-          background: sel && !inBox.includes(sel) ? '#f6e2bd' : COR.madeira,
-          boxShadow: `inset 0 0 0 4px ${COR.madeiraBorda}, 0 6px 0 ${COR.madeiraBorda}`,
-        }}
-      >
-        <span
+    <div ref={medida}>
+      <Quadro largura={W} altura={retrato ? 612 : 552}>
+        <div data-fg-drop="varal" aria-hidden="true" style={em(0, 0, W, retrato ? 330 : 290)} />
+        <svg
+          aria-hidden="true"
+          width={W}
+          height={retrato ? 330 : 120}
+          style={{ position: 'absolute', left: 0, top: 0, pointerEvents: 'none' }}
+        >
+          {Array.from({ length: cordas }, (_, r) => {
+            const y = retrato ? naCorda(r * porCorda).y - 10 : 36
+            return (
+              <path
+                // biome-ignore lint/suspicious/noArrayIndexKey: a corda é a posição
+                key={r}
+                d={`M12 ${y} Q${W / 2} ${y + (retrato ? 14 : 22)} ${W - 12} ${y}`}
+                stroke="#8a5a2b"
+                strokeWidth="4"
+                fill="none"
+              />
+            )
+          })}
+          {shapes.map((shape, k) => {
+            const p = naCorda(k)
+            const lado = tamanho(false)
+            return (
+              <rect
+                key={shape.id}
+                x={p.x + lado / 2 - 7}
+                y={p.y - 18}
+                width="14"
+                height={retrato ? 24 : 30}
+                rx="4"
+                fill={COR.madeiraBorda}
+                stroke={COR.madeiraTexto}
+                strokeWidth="2"
+              />
+            )
+          })}
+        </svg>
+        <Frase
+          tamanho={retrato ? 26 : 30}
+          style={{ ...(retrato ? em(14, 330, 472) : em(28, 238, 1096)), textAlign: 'center' }}
+        >
+          Leve todos os quadrados para a caixa.
+        </Frase>
+        <button
+          type="button"
+          data-fg-drop="caixa"
+          aria-label="Caixa dos quadrados. Toque para guardar a forma escolhida."
+          disabled={disabled}
+          onClick={() => guardar(sel)}
           style={{
-            ...em(22, 10),
-            ...NUNITO,
-            fontSize: 22,
-            color: COR.madeiraTexto,
+            ...(retrato ? em(14, 374, 472, 226) : em(146, 312, 860, 226)),
+            borderRadius: 26,
+            background: sel && !inBox.includes(sel) ? '#f6e2bd' : COR.madeira,
+            boxShadow: `inset 0 0 0 4px ${COR.madeiraBorda}, 0 6px 0 ${COR.madeiraBorda}`,
           }}
         >
-          Caixa dos quadrados
-        </span>
-      </button>
-      {shapes.map((shape, k) => {
-        const dentro = inBox.indexOf(shape.id)
-        const errada = marks.has(shape.id)
-        const ver = sel === shape.id || errada
-        const D = desenho(shape.points, ver)
-        const topo = Math.min(...shape.points.map((p) => p[1]))
-        const pos = dentro >= 0 ? { x: 162 + dentro * 120, y: 358 } : { x: 28 + k * 158, y: 46 }
-        const b = drag.bind(shape.id, disabled)
-        const arrastando = drag.dragging === shape.id
-        const cor = COR_DA_FORMA[shape.color]
-        return (
-          <button
-            key={shape.id}
-            type="button"
-            aria-label={`${cor.nome}${dentro >= 0 ? ', na caixa. Toque para tirar.' : '. Toque para ver os lados.'}`}
-            aria-pressed={sel === shape.id}
-            disabled={disabled}
-            onPointerDown={b.onPointerDown}
-            onPointerMove={b.onPointerMove}
-            onPointerUp={b.onPointerUp}
-            onPointerCancel={b.onPointerCancel}
-            onClick={drag.tap(() => pegar(shape.id))}
-            className={cn(errada && 'fg-wrong')}
+          <span
             style={{
-              ...em(pos.x, pos.y, 150, 150),
-              borderRadius: 20,
-              background: sel === shape.id ? 'rgba(255,192,46,.35)' : 'transparent',
-              touchAction: 'none',
-              cursor: 'grab',
-              zIndex: arrastando ? 30 : 5,
-              transformOrigin: '0 0',
-              transform: arrastando ? b.style?.transform : dentro >= 0 ? 'scale(.8)' : undefined,
-              transition: arrastando
-                ? 'none'
-                : 'left .25s ease, top .25s ease, transform .25s ease',
+              ...em(22, 10),
+              ...NUNITO,
+              fontSize: 22,
+              color: COR.madeiraTexto,
             }}
           >
-            <svg width="150" height="150" viewBox="0 0 150 150" aria-hidden="true">
-              {dentro < 0 ? (
-                <path d={`M75 0 L75 ${f1(topo)}`} stroke="#8a5a2b" strokeWidth="3" />
-              ) : null}
-              <path
-                d={D.d}
-                fill={cor.hex}
-                stroke={errada ? COR.vermelho : COR.tinta}
-                strokeWidth="4"
-                strokeLinejoin="round"
-              />
-              <path d={D.cantos} stroke="#fff" strokeWidth="3.5" fill="none" />
-              <path d={D.riscos} stroke={COR.tinta} strokeWidth="4.5" strokeLinecap="round" />
-            </svg>
-          </button>
-        )
-      })}
-    </Quadro>
+            Caixa dos quadrados
+          </span>
+        </button>
+        {shapes.map((shape, k) => {
+          const dentro = inBox.indexOf(shape.id)
+          const errada = marks.has(shape.id)
+          const ver = sel === shape.id || errada
+          const D = desenho(shape.points, ver)
+          const topo = Math.min(...shape.points.map((p) => p[1]))
+          const pos = dentro >= 0 ? naCaixa(dentro) : naCorda(k)
+          const lado = tamanho(dentro >= 0)
+          const b = drag.bind(shape.id, disabled)
+          const arrastando = drag.dragging === shape.id
+          const cor = COR_DA_FORMA[shape.color]
+          return (
+            <button
+              key={shape.id}
+              type="button"
+              aria-label={`${cor.nome}${dentro >= 0 ? ', na caixa. Toque para tirar.' : '. Toque para ver os lados.'}`}
+              aria-pressed={sel === shape.id}
+              disabled={disabled}
+              onPointerDown={b.onPointerDown}
+              onPointerMove={b.onPointerMove}
+              onPointerUp={b.onPointerUp}
+              onPointerCancel={b.onPointerCancel}
+              onClick={drag.tap(() => pegar(shape.id))}
+              className={cn(errada && 'fg-wrong')}
+              style={{
+                ...em(pos.x, pos.y, lado, lado),
+                borderRadius: 20,
+                background: sel === shape.id ? 'rgba(255,192,46,.35)' : 'transparent',
+                touchAction: 'none',
+                cursor: 'grab',
+                zIndex: arrastando ? 30 : 5,
+                transform: arrastando ? b.style?.transform : undefined,
+                transition: arrastando
+                  ? 'none'
+                  : 'left .25s ease, top .25s ease, width .25s ease, height .25s ease',
+              }}
+            >
+              <svg width={lado} height={lado} viewBox="0 0 150 150" aria-hidden="true">
+                {dentro < 0 ? (
+                  <path d={`M75 0 L75 ${f1(topo)}`} stroke="#8a5a2b" strokeWidth="3" />
+                ) : null}
+                <path
+                  d={D.d}
+                  fill={cor.hex}
+                  stroke={errada ? COR.vermelho : COR.tinta}
+                  strokeWidth="4"
+                  strokeLinejoin="round"
+                />
+                <path d={D.cantos} stroke="#fff" strokeWidth="3.5" fill="none" />
+                <path d={D.riscos} stroke={COR.tinta} strokeWidth="4.5" strokeLinecap="round" />
+              </svg>
+            </button>
+          )
+        })}
+      </Quadro>
+    </div>
   )
 }
 
@@ -331,143 +367,159 @@ function Carimbos({ config, play, disabled, marks, onPlay, onSay }: ExploradorGa
     if (target.startsWith('marca-')) carimbar(Number(item.slice(7)), target.slice(6))
   })
 
+  const [medida, retrato] = useRetrato()
+  // Em pé (celular): os sólidos numa fila em cima e o papel com as marcas embaixo.
+  const marcaX = (j: number) => (retrato ? 30 + j * 172 : 356 + j * 260)
+  const marcaY = retrato ? 420 : 318
+  const casaSolido = (i: number) =>
+    retrato ? { x: 14 + i * 182, y: 12 } : { x: 46, y: 20 + i * 170 }
+
   return (
-    <Quadro largura={1152} altura={552}>
-      <div
-        aria-hidden="true"
-        style={{
-          ...em(276, 24, 856, 508),
-          borderRadius: 22,
-          background: '#fff',
-          boxShadow: `0 0 0 3px ${COR.azulClaro}, 0 6px 0 3px ${COR.azulClaro}`,
-        }}
-      />
-      <span style={{ ...em(300, 36), ...NUNITO, fontSize: 22, color: COR.noite }}>
-        Papel com as marcas de tinta
-      </span>
-      {stamps.map((stamp, j) => {
-        const dono = stamped.indexOf(stamp.id)
-        const donoSolid = solids[dono]
-        const certo = donoSolid ? formasFits(donoSolid, stamp) : false
-        const ruim = marks.has(`marca-${stamp.id}`)
-        const fantasma = ruim && donoSolid ? formasPrint(donoSolid) : null
-        const raio = stamp.shape === 'circulo' ? '50%' : 8
-        return (
-          <button
-            key={stamp.id}
-            type="button"
-            data-fg-drop={`marca-${stamp.id}`}
-            aria-label={`Marca: ${formasStampName(stamps, stamp)}`}
-            disabled={disabled}
-            onClick={() => {
-              if (sel !== null) carimbar(sel, stamp.id)
-              else onSay('Primeiro toque num sólido.')
-            }}
-            className={cn(ruim && 'fg-wrong')}
-            style={{
-              ...em(356 + j * 260, 318, 170, 170),
-              borderRadius: 24,
-              background: ruim ? COR.vermelhoClaro : certo ? COR.verdeClaro : '#fff',
-              boxShadow: ruim
-                ? `0 0 0 4px ${COR.vermelho}`
-                : certo
-                  ? `0 0 0 4px ${COR.verde}`
-                  : sel !== null
-                    ? `0 0 0 4px ${COR.amarelo}`
-                    : `0 0 0 3px ${COR.borda}`,
-            }}
-          >
-            <span
-              aria-hidden="true"
-              style={{
-                position: 'absolute',
-                left: 85 - stamp.size / 2,
-                top: 85 - stamp.size / 2,
-                width: stamp.size,
-                height: stamp.size,
-                borderRadius: raio,
-                background: TINTA,
-                opacity: 0.85,
+    <div ref={medida}>
+      <Quadro largura={retrato ? 560 : 1152} altura={retrato ? 616 : 552}>
+        <div
+          aria-hidden="true"
+          style={{
+            ...(retrato ? em(14, 186, 532, 420) : em(276, 24, 856, 508)),
+            borderRadius: 22,
+            background: '#fff',
+            boxShadow: `0 0 0 3px ${COR.azulClaro}, 0 6px 0 3px ${COR.azulClaro}`,
+          }}
+        />
+        <span
+          style={{
+            ...(retrato ? em(30, 198) : em(300, 36)),
+            ...NUNITO,
+            fontSize: 22,
+            color: COR.noite,
+          }}
+        >
+          Papel com as marcas de tinta
+        </span>
+        {stamps.map((stamp, j) => {
+          const dono = stamped.indexOf(stamp.id)
+          const donoSolid = solids[dono]
+          const certo = donoSolid ? formasFits(donoSolid, stamp) : false
+          const ruim = marks.has(`marca-${stamp.id}`)
+          const fantasma = ruim && donoSolid ? formasPrint(donoSolid) : null
+          const raio = stamp.shape === 'circulo' ? '50%' : 8
+          return (
+            <button
+              key={stamp.id}
+              type="button"
+              data-fg-drop={`marca-${stamp.id}`}
+              aria-label={`Marca: ${formasStampName(stamps, stamp)}`}
+              disabled={disabled}
+              onClick={() => {
+                if (sel !== null) carimbar(sel, stamp.id)
+                else onSay('Primeiro toque num sólido.')
               }}
-            />
-            {fantasma ? (
+              className={cn(ruim && 'fg-wrong')}
+              style={{
+                ...em(marcaX(j), marcaY, 170, 170),
+                borderRadius: 24,
+                background: ruim ? COR.vermelhoClaro : certo ? COR.verdeClaro : '#fff',
+                boxShadow: ruim
+                  ? `0 0 0 4px ${COR.vermelho}`
+                  : certo
+                    ? `0 0 0 4px ${COR.verde}`
+                    : sel !== null
+                      ? `0 0 0 4px ${COR.amarelo}`
+                      : `0 0 0 3px ${COR.borda}`,
+              }}
+            >
               <span
                 aria-hidden="true"
                 style={{
                   position: 'absolute',
-                  left: 85 - (fantasma.size + 12) / 2,
-                  top: 85 - (fantasma.size + 12) / 2,
-                  width: fantasma.size + 12,
-                  height: fantasma.size + 12,
-                  boxSizing: 'border-box',
-                  borderRadius: fantasma.shape === 'circulo' ? '50%' : 8,
-                  border: `6px dashed ${COR.vermelho}`,
+                  left: 85 - stamp.size / 2,
+                  top: 85 - stamp.size / 2,
+                  width: stamp.size,
+                  height: stamp.size,
+                  borderRadius: raio,
+                  background: TINTA,
+                  opacity: 0.85,
                 }}
               />
-            ) : null}
-          </button>
-        )
-      })}
-      {solids.map((solid, i) => {
-        const em_ = stamped[i]
-        const j = em_ ? stamps.findIndex((stamp) => stamp.id === em_) : -1
-        const pos = j >= 0 ? { x: 356 + j * 260, y: 150 } : { x: 46, y: 20 + i * 170 }
-        const id = `solido-${i}`
-        const b = drag.bind(id, disabled)
-        const arrastando = drag.dragging === id
-        const ruim = marks.has(`solido-${solid.kind}`)
-        const nome = FORMAS_SOLID_NAMES[solid.kind]
-        return (
-          <button
-            key={solid.kind}
-            type="button"
-            aria-label={j >= 0 ? `${nome}, na marca. Toque para tirar.` : nome}
-            aria-pressed={sel === i}
-            disabled={disabled}
-            onPointerDown={b.onPointerDown}
-            onPointerMove={b.onPointerMove}
-            onPointerUp={b.onPointerUp}
-            onPointerCancel={b.onPointerCancel}
-            onClick={drag.tap(() => tocarSolido(i))}
-            className={cn(ruim && 'fg-wrong')}
-            style={{
-              ...em(pos.x, pos.y, 170, 158),
-              borderRadius: 22,
-              background: sel === i ? COR.amareloClaro : j >= 0 ? 'transparent' : '#fff',
-              boxShadow:
-                sel === i
-                  ? `0 0 0 4px ${COR.amarelo}`
-                  : j >= 0
-                    ? 'none'
-                    : `0 0 0 3px ${COR.azulClaro}, 0 6px 0 3px ${COR.azulClaro}`,
-              touchAction: 'none',
-              cursor: 'grab',
-              zIndex: arrastando ? 30 : 6,
-              transform: arrastando ? b.style?.transform : undefined,
-              transition: arrastando ? 'none' : 'left .25s ease, top .25s ease',
-            }}
-          >
-            <DesenhoSolido kind={solid.kind} />
-            <span
-              aria-hidden="true"
+              {fantasma ? (
+                <span
+                  aria-hidden="true"
+                  style={{
+                    position: 'absolute',
+                    left: 85 - (fantasma.size + 12) / 2,
+                    top: 85 - (fantasma.size + 12) / 2,
+                    width: fantasma.size + 12,
+                    height: fantasma.size + 12,
+                    boxSizing: 'border-box',
+                    borderRadius: fantasma.shape === 'circulo' ? '50%' : 8,
+                    border: `6px dashed ${COR.vermelho}`,
+                  }}
+                />
+              ) : null}
+            </button>
+          )
+        })}
+        {solids.map((solid, i) => {
+          const em_ = stamped[i]
+          const j = em_ ? stamps.findIndex((stamp) => stamp.id === em_) : -1
+          const pos = j >= 0 ? { x: marcaX(j), y: marcaY - 168 } : casaSolido(i)
+          const id = `solido-${i}`
+          const b = drag.bind(id, disabled)
+          const arrastando = drag.dragging === id
+          const ruim = marks.has(`solido-${solid.kind}`)
+          const nome = FORMAS_SOLID_NAMES[solid.kind]
+          return (
+            <button
+              key={solid.kind}
+              type="button"
+              aria-label={j >= 0 ? `${nome}, na marca. Toque para tirar.` : nome}
+              aria-pressed={sel === i}
+              disabled={disabled}
+              onPointerDown={b.onPointerDown}
+              onPointerMove={b.onPointerMove}
+              onPointerUp={b.onPointerUp}
+              onPointerCancel={b.onPointerCancel}
+              onClick={drag.tap(() => tocarSolido(i))}
+              className={cn(ruim && 'fg-wrong')}
               style={{
-                ...BALOO,
-                position: 'absolute',
-                left: 0,
-                right: 0,
-                bottom: 4,
-                textAlign: 'center',
-                fontSize: 24,
-                lineHeight: '28px',
-                color: COR.noite,
+                ...em(pos.x, pos.y, 170, 158),
+                borderRadius: 22,
+                background: sel === i ? COR.amareloClaro : j >= 0 ? 'transparent' : '#fff',
+                boxShadow:
+                  sel === i
+                    ? `0 0 0 4px ${COR.amarelo}`
+                    : j >= 0
+                      ? 'none'
+                      : `0 0 0 3px ${COR.azulClaro}, 0 6px 0 3px ${COR.azulClaro}`,
+                touchAction: 'none',
+                cursor: 'grab',
+                zIndex: arrastando ? 30 : 6,
+                transform: arrastando ? b.style?.transform : undefined,
+                transition: arrastando ? 'none' : 'left .25s ease, top .25s ease',
               }}
             >
-              {nome}
-            </span>
-          </button>
-        )
-      })}
-    </Quadro>
+              <DesenhoSolido kind={solid.kind} />
+              <span
+                aria-hidden="true"
+                style={{
+                  ...BALOO,
+                  position: 'absolute',
+                  left: 0,
+                  right: 0,
+                  bottom: 4,
+                  textAlign: 'center',
+                  fontSize: 24,
+                  lineHeight: '28px',
+                  color: COR.noite,
+                }}
+              >
+                {nome}
+              </span>
+            </button>
+          )
+        })}
+      </Quadro>
+    </div>
   )
 }
 
@@ -510,145 +562,179 @@ function Giro({ config, play, disabled, onPlay, onSay }: ExploradorGameProps<'fo
   )
   const [ruim, setRuim] = useState<number | null>(null)
   const igual = (cells: readonly FormasCell[]) => formasKey(cells) === formasKey(agora)
+  const [medida, retrato] = useRetrato()
+  // Em pé (celular): o modelo e o Girar numa faixa em cima e as peças em 3 colunas embaixo.
+  const L = retrato
+    ? {
+        W: 500,
+        H: 600,
+        painel: em(14, 86, 472, 176),
+        rotulo: em(22, 92, 170),
+        modelo: { x: 30, y: 112, lado: 150, casa: 40 },
+        girar: em(212, 112, 256, 76),
+        giros: em(212, 204, 256),
+        frase: em(22, 14, 456),
+        frasePx: 26,
+        peca: (k: number) => ({ x: 14 + (k % 3) * 162, y: k < 3 ? 280 : 442, lado: 148 }),
+        casaPeca: 28,
+      }
+    : {
+        W: 1152,
+        H: 552,
+        painel: em(28, 24, 360, 508),
+        rotulo: em(28, 38, 360),
+        modelo: { x: 88, y: 84, lado: 240, casa: 58 },
+        girar: em(88, 358, 240, 80),
+        giros: em(28, 458, 360),
+        frase: em(426, 28),
+        frasePx: 28,
+        peca: (k: number) => ({ x: 428 + (k % 3) * 236, y: k < 3 ? 84 : 320, lado: 210 }),
+        casaPeca: 40,
+      }
+  const m = L.modelo
 
   return (
-    <Quadro largura={1152} altura={552}>
-      <div
-        aria-hidden="true"
-        style={{
-          ...em(28, 24, 360, 508),
-          borderRadius: 26,
-          background: '#fff',
-          boxShadow: `0 0 0 3px ${COR.azulClaro}, 0 6px 0 3px ${COR.azulClaro}`,
-        }}
-      />
-      <span
-        style={{
-          ...em(28, 38, 360),
-          ...NUNITO,
-          fontSize: 24,
-          color: COR.noite,
-          textAlign: 'center',
-        }}
-      >
-        Modelo
-      </span>
-      <div role="img" aria-label="A peça modelo" style={em(88, 84, 240, 240)}>
-        {celulas(agora, 58, 240, 240).map((q) => (
-          <span
-            key={q.key}
-            style={{
-              ...em(q.l, q.t - 6, 56, 56),
-              borderRadius: 10,
-              background: COR.azul,
-              boxShadow: `inset 0 0 0 3px ${COR.tinta}, inset 0 -8px 0 ${COR.azulEscuro}`,
-              transition: 'left .25s ease, top .25s ease',
-            }}
-          />
-        ))}
-      </div>
-      <BotaoDaCena
-        label="Girar"
-        azul
-        disabled={disabled}
-        onClick={() => {
-          setRuim(null)
-          onPlay({ ...play, turns: (turns + 1) % 4 })
-        }}
-        style={{ ...em(88, 358, 240, 80), position: 'absolute', fontSize: 30 }}
-      >
-        <svg width="34" height="34" viewBox="0 0 24 24" aria-hidden="true">
-          <path
-            d="M20 12a8 8 0 1 1-2.6-5.9"
-            stroke="#fff"
-            strokeWidth="2.8"
-            fill="none"
-            strokeLinecap="round"
-          />
-          <path
-            d="M20 3.5v5h-5"
-            stroke="#fff"
-            strokeWidth="2.8"
-            fill="none"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-          />
-        </svg>
-        Girar
-      </BotaoDaCena>
-      <span
-        aria-live="polite"
-        style={{
-          ...em(28, 458, 360),
-          ...NUNITO,
-          fontSize: 22,
-          color: COR.cinzaTexto,
-          textAlign: 'center',
-        }}
-      >
-        {turns ? `Girou ${turns} ${turns === 1 ? 'vez' : 'vezes'}` : ''}
-      </span>
-      <Frase tamanho={28} style={em(426, 28)}>
-        Qual é a mesma peça, só que girada?
-      </Frase>
-      {pecas.map((peca, i) => {
-        const certa = igual(peca.cells)
-        const errada = ruim === i
-        return (
-          <button
-            // biome-ignore lint/suspicious/noArrayIndexKey: a posição é a letra da peça
-            key={i}
-            type="button"
-            aria-label={`Peça ${LETRAS[i]}`}
-            disabled={disabled}
-            onClick={() => {
-              if (certa) {
-                setRuim(null)
-                onSay('O modelo girado ficou igual! Volte ao cartão e escolha.')
-                return
-              }
-              setRuim(i)
-              onSay(porque(model, turns, peca.cells))
-            }}
-            className={cn('active:translate-y-1', errada && 'fg-wrong')}
-            style={{
-              ...em(428 + (i % 3) * 236, i < 3 ? 84 : 320, 210, 210),
-              borderRadius: 26,
-              background: certa ? COR.verdeClaro : errada ? COR.vermelhoClaro : '#fff',
-              boxShadow: certa ? SOMBRA_CERTO : errada ? SOMBRA_ERRADO : SOMBRA_BOTAO,
-            }}
-          >
+    <div ref={medida}>
+      <Quadro largura={L.W} altura={L.H}>
+        <div
+          aria-hidden="true"
+          style={{
+            ...L.painel,
+            borderRadius: 26,
+            background: '#fff',
+            boxShadow: `0 0 0 3px ${COR.azulClaro}, 0 6px 0 3px ${COR.azulClaro}`,
+          }}
+        />
+        <span
+          style={{
+            ...L.rotulo,
+            ...NUNITO,
+            fontSize: retrato ? 20 : 24,
+            color: COR.noite,
+            textAlign: 'center',
+          }}
+        >
+          Modelo
+        </span>
+        <div role="img" aria-label="A peça modelo" style={em(m.x, m.y, m.lado, m.lado)}>
+          {celulas(agora, m.casa, m.lado, m.lado).map((q) => (
             <span
-              aria-hidden="true"
+              key={q.key}
               style={{
-                ...em(12, 12, 40, 40),
-                ...BALOO,
-                borderRadius: '50%',
-                background: COR.tinta,
-                color: '#fff',
-                fontSize: 24,
-                display: 'grid',
-                placeItems: 'center',
+                ...em(q.l, q.t - 6, m.casa - 2, m.casa - 2),
+                borderRadius: 10,
+                background: COR.azul,
+                boxShadow: `inset 0 0 0 3px ${COR.tinta}, inset 0 -8px 0 ${COR.azulEscuro}`,
+                transition: 'left .25s ease, top .25s ease',
+              }}
+            />
+          ))}
+        </div>
+        <BotaoDaCena
+          label="Girar"
+          azul
+          disabled={disabled}
+          onClick={() => {
+            setRuim(null)
+            onPlay({ ...play, turns: (turns + 1) % 4 })
+          }}
+          style={{ ...L.girar, position: 'absolute', fontSize: 30 }}
+        >
+          <svg width="34" height="34" viewBox="0 0 24 24" aria-hidden="true">
+            <path
+              d="M20 12a8 8 0 1 1-2.6-5.9"
+              stroke="#fff"
+              strokeWidth="2.8"
+              fill="none"
+              strokeLinecap="round"
+            />
+            <path
+              d="M20 3.5v5h-5"
+              stroke="#fff"
+              strokeWidth="2.8"
+              fill="none"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            />
+          </svg>
+          Girar
+        </BotaoDaCena>
+        <span
+          aria-live="polite"
+          style={{
+            ...L.giros,
+            ...NUNITO,
+            fontSize: 22,
+            color: COR.cinzaTexto,
+            textAlign: 'center',
+          }}
+        >
+          {turns ? `Girou ${turns} ${turns === 1 ? 'vez' : 'vezes'}` : ''}
+        </span>
+        <Frase tamanho={L.frasePx} style={L.frase}>
+          Qual é a mesma peça, só que girada?
+        </Frase>
+        {pecas.map((peca, i) => {
+          const certa = igual(peca.cells)
+          const errada = ruim === i
+          const p = L.peca(i)
+          const casa = L.casaPeca
+          return (
+            <button
+              // biome-ignore lint/suspicious/noArrayIndexKey: a posição é a letra da peça
+              key={i}
+              type="button"
+              aria-label={`Peça ${LETRAS[i]}`}
+              disabled={disabled}
+              onClick={() => {
+                if (certa) {
+                  setRuim(null)
+                  onSay('O modelo girado ficou igual! Volte ao cartão e escolha.')
+                  return
+                }
+                setRuim(i)
+                onSay(porque(model, turns, peca.cells))
+              }}
+              className={cn('active:translate-y-1', errada && 'fg-wrong')}
+              style={{
+                ...em(p.x, p.y, p.lado, p.lado),
+                borderRadius: 26,
+                background: certa ? COR.verdeClaro : errada ? COR.vermelhoClaro : '#fff',
+                boxShadow: certa ? SOMBRA_CERTO : errada ? SOMBRA_ERRADO : SOMBRA_BOTAO,
               }}
             >
-              {LETRAS[i]}
-            </span>
-            {celulas(peca.cells, 40, 210, 210).map((q) => (
               <span
-                key={q.key}
                 aria-hidden="true"
                 style={{
-                  ...em(q.l, q.t, 38, 38),
-                  borderRadius: 7,
-                  background: COR.amarelo,
-                  boxShadow: `inset 0 0 0 3px ${COR.tinta}`,
+                  ...(retrato ? em(8, 8, 32, 32) : em(12, 12, 40, 40)),
+                  ...BALOO,
+                  borderRadius: '50%',
+                  background: COR.tinta,
+                  color: '#fff',
+                  fontSize: retrato ? 20 : 24,
+                  display: 'grid',
+                  placeItems: 'center',
                 }}
-              />
-            ))}
-          </button>
-        )
-      })}
-    </Quadro>
+              >
+                {LETRAS[i]}
+              </span>
+              {celulas(peca.cells, casa, p.lado, p.lado).map((q) => (
+                <span
+                  key={q.key}
+                  aria-hidden="true"
+                  style={{
+                    ...em(q.l, q.t, casa - 2, casa - 2),
+                    borderRadius: retrato ? 5 : 7,
+                    background: COR.amarelo,
+                    boxShadow: `inset 0 0 0 3px ${COR.tinta}`,
+                  }}
+                />
+              ))}
+            </button>
+          )
+        })}
+      </Quadro>
+    </div>
   )
 }
 
