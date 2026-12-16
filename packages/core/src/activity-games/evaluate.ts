@@ -1,4 +1,5 @@
 import { evaluateFaiscaAvancado } from './avancado-evaluate'
+import { evaluateFaiscaFinancas } from './financas-evaluate'
 import {
   type FaiscaCell,
   faiscaFittingTurns,
@@ -87,6 +88,10 @@ export function evaluateFaiscaGame(
       [`opcao-${choice}`],
     )
   }
+
+  // Educação financeira: os jogos de dinheiro.
+  const financas = evaluateFaiscaFinancas(config, solution, state)
+  if (financas) return financas
 
   // Avançado: criar, achar todos, a placa do Zappy e os brinquedos novos.
   const avancado = evaluateFaiscaAvancado(config, solution, state)

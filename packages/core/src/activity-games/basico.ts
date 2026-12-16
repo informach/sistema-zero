@@ -150,4 +150,20 @@ export const FAISCA_GAME_MECHANIC_GUIDE: Readonly<
     skill: 'Moldes do cubo',
     home: 'Nem todo papel de seis quadrados dobra numa caixa. Recortem moldes e dobrem para ver qual fecha.',
   },
+  mercado: {
+    skill: 'Pagar com moedinhas',
+    home: 'Brinquem de feirinha com tampinhas: cada coisa custa algumas moedinhas. Pergunte: dá para levar? Sobra quanto?',
+  },
+  mochila: {
+    skill: 'Preciso ou quero',
+    home: 'Antes de sair, arrumem a bolsa juntos. Pergunte: isto a gente precisa agora ou só quer?',
+  },
+  cofrinho: {
+    skill: 'Guardar para depois',
+    home: 'Guardar um pouco de cada vez ajuda a comprar algo maior. Contem juntos quantos dias faltam no cofrinho.',
+  },
+  potes: {
+    skill: 'Cada moedinha num lugar',
+    home: 'Três potes em casa (lanche, brincar e guardar) mostram para onde vai cada moedinha. Dividam juntos.',
+  },
 }

@@ -85,7 +85,8 @@ function jogoParaRever(level: FaiscaTrail['level'], stop: FaiscaTrailStop): Fais
     const intermediario = daTrilha('intermediario', stop.intermediario)
     if (intermediario) return { nivel: 'Intermediário', stop: intermediario }
   }
-  if (level === 'basico') return null
+  // O Básico da Matemática e a Educação financeira não têm um jogo mais fácil para rever.
+  if (level === 'basico' || level === 'financas-basico') return null
   const basico = daTrilha('basico', stop.basico)
   return basico ? { nivel: 'Básico', stop: basico } : null
 }

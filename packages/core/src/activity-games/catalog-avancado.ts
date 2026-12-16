@@ -31,7 +31,10 @@ const whys = (...items: [number, string][]) => items.map(([value, text]) => ({ v
 const stop = (number: number) => {
   const item = FAISCA_AVANCADO_STOPS.find((entry) => entry.number === number)
   if (!item?.skill || !item.home) throw new Error(`Parada ausente: ${number}`)
-  return { number, title: item.title, skill: item.skill, island: item.island, home: item.home }
+  const island = item.island
+  if (island !== 1 && island !== 2 && island !== 3)
+    throw new Error(`Ilha fora do Avançado: ${number}`)
+  return { number, title: item.title, skill: item.skill, island, home: item.home }
 }
 
 /** A figura que cresce: o canto, `n - 1` casas para cima e `n - 1` para o lado. */

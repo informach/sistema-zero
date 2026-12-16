@@ -1,18 +1,19 @@
 import type { FaiscaTrail } from '@sistemazero/core/activity-games'
+import type { IlhaVisual } from './faisca-cores'
 
 /**
  * O desenho do mapa das bibliotecas da Faísca (canvas "Biblioteca", Básico e Intermediário, de
- * 15/12/2026): onde fica cada parada, as ilhas atrás delas e o ícone de cada jogo. Dois desenhos:
- * o largo (computador e tablet deitado, as três ilhas lado a lado, como no canvas) e o alto
- * (celular, as ilhas uma embaixo da outra, com a mesma trilha em zigue-zague). Medidas em unidades
- * do desenho; a tela ajusta tudo à largura que tiver.
+ * 15/12/2026, e a Educação financeira, de 16/12/2026): onde fica cada parada, as ilhas atrás delas e
+ * o ícone de cada jogo. Dois desenhos por trilha: o largo (computador e tablet deitado, as ilhas lado
+ * a lado, como no canvas) e o alto (celular, as ilhas uma embaixo da outra, com a mesma trilha em
+ * zigue-zague). Medidas em unidades do desenho; a tela ajusta tudo à largura que tiver.
  */
 export type Ponto = Readonly<{ x: number; y: number }>
-export type Ilha = Readonly<{ x: number; y: number; rx: number; ry: number; numero: 1 | 2 | 3 | 4 }>
+export type Ilha = Readonly<{ x: number; y: number; rx: number; ry: number; numero: IlhaVisual }>
 export type DesenhoDoMapa = Readonly<{
   largura: number
   altura: number
-  /** O centro das 13 paradas, na ordem da trilha. */
+  /** O centro das paradas, na ordem da trilha. */
   paradas: readonly (Ponto & { zappy: Ponto })[]
   /** As ilhas: elipses no largo, cartões arredondados no alto (rx e ry são as metades). */
   ilhas: readonly Ilha[]
@@ -22,7 +23,7 @@ export type DesenhoDoMapa = Readonly<{
   icone: number
   tamanhoZappy: number
   /** No alto, o nome de cada ilha fica no alto do cartão dela. */
-  rotulos: readonly (Ponto & { numero: 1 | 2 | 3 | 4 })[]
+  rotulos: readonly (Ponto & { numero: IlhaVisual })[]
   enfeites: boolean
 }>
 
@@ -50,7 +51,7 @@ const LARGO: DesenhoDoMapa = {
     { x: 200, y: 380, rx: 190, ry: 250, numero: 1 },
     { x: 570, y: 390, rx: 210, ry: 250, numero: 2 },
     { x: 930, y: 320, rx: 170, ry: 250, numero: 3 },
-    { x: 1110, y: 550, rx: 78, ry: 70, numero: 4 },
+    { x: 1110, y: 550, rx: 78, ry: 70, numero: 'desafio' },
   ],
   forma: 'elipse',
   parada: 88,
@@ -70,7 +71,7 @@ function alto(): DesenhoDoMapa {
   const vao = 28
   const paradas: (Ponto & { zappy: Ponto })[] = []
   const ilhas: Ilha[] = []
-  const rotulos: (Ponto & { numero: 1 | 2 | 3 | 4 })[] = []
+  const rotulos: (Ponto & { numero: IlhaVisual })[] = []
   let topo = 8
   for (const numero of [1, 2, 3] as const) {
     ilhas.push({ x: largura / 2, y: topo + ilhaAltura / 2, rx: 168, ry: ilhaAltura / 2, numero })
@@ -84,8 +85,14 @@ function alto(): DesenhoDoMapa {
     topo += ilhaAltura + vao
   }
   const desafio = 176
-  ilhas.push({ x: largura / 2, y: topo + desafio / 2, rx: 168, ry: desafio / 2, numero: 4 })
-  rotulos.push({ x: 24, y: topo + 22, numero: 4 })
+  ilhas.push({
+    x: largura / 2,
+    y: topo + desafio / 2,
+    rx: 168,
+    ry: desafio / 2,
+    numero: 'desafio',
+  })
+  rotulos.push({ x: 24, y: topo + 22, numero: 'desafio' })
   paradas.push({ x: 180, y: topo + 96, zappy: { x: 90, y: topo + 100 } })
   return {
     largura,
@@ -103,18 +110,108 @@ function alto(): DesenhoDoMapa {
 }
 const ALTO = alto()
 
-/** A partir de que largura o mapa usa o desenho largo (as três ilhas lado a lado). */
-export const LARGURA_DO_MAPA_LARGO = 720
-
-export function desenhoDoMapa(largura: number): DesenhoDoMapa {
-  return largura >= LARGURA_DO_MAPA_LARGO ? LARGO : ALTO
+/**
+ * O largo da Educação financeira: as quatro ilhas (Pagar, Escolher, Guardar, Planejar) lado a lado,
+ * duas paradas em cada, e o Desafio da Faísca na ilhota do canto, como o baú da trilha.
+ */
+const FINANCAS_LARGO: DesenhoDoMapa = {
+  largura: 1200,
+  altura: 660,
+  paradas: [
+    { x: 130, y: 540, zappy: { x: 245, y: 540 } },
+    { x: 190, y: 340, zappy: { x: 75, y: 340 } },
+    { x: 370, y: 250, zappy: { x: 485, y: 250 } },
+    { x: 440, y: 470, zappy: { x: 325, y: 470 } },
+    { x: 630, y: 520, zappy: { x: 745, y: 520 } },
+    { x: 700, y: 300, zappy: { x: 585, y: 300 } },
+    { x: 880, y: 200, zappy: { x: 995, y: 200 } },
+    { x: 960, y: 420, zappy: { x: 1075, y: 420 } },
+    { x: 1110, y: 540, zappy: { x: 1110, y: 410 } },
+  ],
+  ilhas: [
+    { x: 150, y: 420, rx: 115, ry: 200, numero: 1 },
+    { x: 410, y: 380, rx: 115, ry: 200, numero: 2 },
+    { x: 670, y: 400, rx: 115, ry: 200, numero: 3 },
+    { x: 920, y: 320, rx: 115, ry: 200, numero: 4 },
+    { x: 1110, y: 550, rx: 78, ry: 70, numero: 'desafio' },
+  ],
+  forma: 'elipse',
+  parada: 88,
+  paradaAtual: 112,
+  icone: 42,
+  tamanhoZappy: 92,
+  rotulos: [],
+  enfeites: true,
 }
 
-/** O fundo do mapa: o céu no Básico, o verde-claro no Intermediário e o lilás no Avançado (os canvas). */
+/** O alto da Educação financeira: cada ilha num cartão com duas paradas; o desafio no fim. */
+function financasAlto(): DesenhoDoMapa {
+  const largura = 360
+  const xs = [100, 258]
+  const passo = 100
+  const ilhaAltura = 300
+  const vao = 28
+  const paradas: (Ponto & { zappy: Ponto })[] = []
+  const ilhas: Ilha[] = []
+  const rotulos: (Ponto & { numero: IlhaVisual })[] = []
+  let topo = 8
+  for (const numero of [1, 2, 3, 4] as const) {
+    ilhas.push({ x: largura / 2, y: topo + ilhaAltura / 2, rx: 168, ry: ilhaAltura / 2, numero })
+    rotulos.push({ x: 24, y: topo + 22, numero })
+    for (const [k, x] of xs.entries()) {
+      const y = topo + 96 + k * passo
+      const zappy = { x: x < largura / 2 ? x + 90 : x - 84, y: y + 8 }
+      paradas.push({ x, y, zappy })
+    }
+    topo += ilhaAltura + vao
+  }
+  const desafio = 176
+  ilhas.push({
+    x: largura / 2,
+    y: topo + desafio / 2,
+    rx: 168,
+    ry: desafio / 2,
+    numero: 'desafio',
+  })
+  rotulos.push({ x: 24, y: topo + 22, numero: 'desafio' })
+  paradas.push({ x: 180, y: topo + 96, zappy: { x: 90, y: topo + 100 } })
+  return {
+    largura,
+    altura: topo + desafio + 8,
+    paradas,
+    ilhas,
+    forma: 'cartao',
+    parada: 76,
+    paradaAtual: 92,
+    icone: 36,
+    tamanhoZappy: 64,
+    rotulos,
+    enfeites: false,
+  }
+}
+const FINANCAS_ALTO = financasAlto()
+
+/** A partir de que largura o mapa usa o desenho largo (as ilhas lado a lado). */
+export const LARGURA_DO_MAPA_LARGO = 720
+
+export function desenhoDoMapa(
+  largura: number,
+  nivel: FaiscaTrail['level'] = 'basico',
+): DesenhoDoMapa {
+  const largo = largura >= LARGURA_DO_MAPA_LARGO
+  if (nivel === 'financas-basico') return largo ? FINANCAS_LARGO : FINANCAS_ALTO
+  return largo ? LARGO : ALTO
+}
+
+/**
+ * O fundo do mapa: o céu no Básico, o verde-claro no Intermediário, o lilás no Avançado (os canvas)
+ * e o amarelo das moedinhas na Educação financeira.
+ */
 export const FUNDO_DO_MAPA: Readonly<Record<FaiscaTrail['level'], string>> = {
   basico: '#bfe3f7',
   intermediario: '#cdeedb',
   avancado: '#e3dcfa',
+  'financas-basico': '#fff0b8',
 }
 
 /** O nome de cada nível, para quem lê a tela. */
@@ -122,14 +219,34 @@ export const NOME_DO_NIVEL: Readonly<Record<FaiscaTrail['level'], string>> = {
   basico: 'Básico',
   intermediario: 'Intermediário',
   avancado: 'Avançado',
+  'financas-basico': 'Básico',
 }
 
-/** O nome curto de cada ilha, da legenda dos canvas. */
-export const ILHA_CURTA: Readonly<Record<1 | 2 | 3 | 4, string>> = {
-  1: 'Ilha 1 · Contar',
-  2: 'Ilha 2 · Formas',
-  3: 'Ilha 3 · Pistas',
-  4: 'Desafio 3D',
+/** A matéria de cada trilha: o título da barra do mapa. */
+export type FaiscaMateria = 'matematica' | 'financas'
+export function materiaDoNivel(nivel: FaiscaTrail['level']): FaiscaMateria {
+  return nivel === 'financas-basico' ? 'financas' : 'matematica'
+}
+
+/** O nome curto de cada ilha, da legenda dos canvas, na ordem da trilha. */
+const ILHAS_DA_MATEMATICA: readonly (readonly [IlhaVisual, string])[] = [
+  [1, 'Ilha 1 · Contar'],
+  [2, 'Ilha 2 · Formas'],
+  [3, 'Ilha 3 · Pistas'],
+  ['desafio', 'Desafio 3D'],
+]
+const ILHAS_DA_FINANCAS: readonly (readonly [IlhaVisual, string])[] = [
+  [1, 'Ilha 1 · Pagar'],
+  [2, 'Ilha 2 · Escolher'],
+  [3, 'Ilha 3 · Guardar'],
+  [4, 'Ilha 4 · Planejar'],
+  ['desafio', 'Desafio da Faísca'],
+]
+export function ilhasDaLegenda(nivel: FaiscaTrail['level']) {
+  return nivel === 'financas-basico' ? ILHAS_DA_FINANCAS : ILHAS_DA_MATEMATICA
+}
+export function ilhaCurta(nivel: FaiscaTrail['level'], ilha: IlhaVisual): string {
+  return ilhasDaLegenda(nivel).find(([numero]) => numero === ilha)?.[1] ?? ''
 }
 
 /**
@@ -181,5 +298,16 @@ export const ICONE_DA_PARADA: Readonly<Record<FaiscaTrail['level'], readonly str
     'M8 3h6v9l4 4a3 3 0 0 1-4 4l-6-6z',
     'M5 21V4M5 4h13v5H5M5 9h13v5H5',
     'M12 3l8 4v10l-8 4-8-4V7zM12 11l8-4M12 11v10M12 11L4 7',
+  ],
+  'financas-basico': [
+    'M4 8h13M14 5l3 3-3 3M20 16H7M10 13l-3 3 3 3',
+    'M3 10h18l-2 9H5zM8 10l3-6M16 10l-3-6M9 14v2M15 14v2',
+    'M7 8h10a2 2 0 0 1 2 2v10H5V10a2 2 0 0 1 2-2zM9 8V6a3 3 0 0 1 6 0v2M8 14h8',
+    'M3 8h7l-1-3H4zM14 8h7l-1-3h-5zM4 8v11h5V8M15 8v11h5V8',
+    'M5 12a7 6 0 1 0 14 0a7 6 0 1 0-14 0M12 6V3M8 18v3M16 18v3M19 11h2',
+    'M7 3h10M7 21h10M8 3c0 5 8 5 8 9s-8 4-8 9M16 3c0 5-8 5-8 9s8 4 8 9',
+    'M3 9h5v10H3zM9.5 9h5v10h-5zM16 9h5v10h-5zM4 9V7h3v2M10.5 9V7h3v2M17 9V7h3v2',
+    'M6 3h12v18H6zM9 8h6M9 12h6M9 16h4',
+    'M4 10h16v10H4zM4 10a8 6 0 0 1 16 0M4 14h16M12 12v4',
   ],
 }

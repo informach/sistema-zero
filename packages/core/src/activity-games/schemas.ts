@@ -9,6 +9,20 @@ import {
   faiscaNetFoldsCube,
   faiscaTopView,
 } from './avancado-geometria'
+import {
+  createFaiscaFinPlay,
+  FAISCA_FIN_PLAYS,
+  FAISCA_FIN_SOLUTIONS,
+  type FaiscaFinConfig,
+  faiscaCofrinhoConfig,
+  faiscaFinAnswered,
+  faiscaFinConfigIssue,
+  faiscaFinPlayIssue,
+  faiscaFinSolutionIssue,
+  faiscaMercadoConfig,
+  faiscaMochilaConfig,
+  faiscaPotesConfig,
+} from './financas-schemas'
 import { type FaiscaCell, faiscaFittingTurns, faiscaPlacedCells } from './geometry'
 
 /**
@@ -48,6 +62,11 @@ export const FAISCA_GAME_MECHANICS = [
   'tocaaqui',
   'fotos',
   'moldes',
+  // Educação financeira · Básico: quatro brinquedos de dinheiro (`financas-schemas.ts`).
+  'mercado',
+  'mochila',
+  'cofrinho',
+  'potes',
 ] as const
 export type FaiscaGameMechanic = (typeof FAISCA_GAME_MECHANICS)[number]
 
@@ -1185,7 +1204,14 @@ function configIssues(config: z.infer<typeof faiscaGameConfigUnion>): [string[],
     } else if (!options.includes(config.cubes.length))
       return [['options'], 'As cartas precisam incluir a quantidade de cubinhos.']
   }
+  if (isFaiscaFinConfig(config)) return faiscaFinConfigIssue(config)
   return avancadoIssues(config)
+}
+
+const FIN = new Set<string>(['mercado', 'mochila', 'cofrinho', 'potes'])
+/** Os jogos de dinheiro (Educação financeira · Faísca), que moram em `financas-schemas.ts`. */
+export function isFaiscaFinConfig(config: { mechanic: string }): config is FaiscaFinConfig {
+  return FIN.has(config.mechanic)
 }
 
 /** As validações dos brinquedos novos do Avançado. */
@@ -1310,6 +1336,10 @@ const faiscaGameConfigUnion = z.discriminatedUnion('mechanic', [
   tocaaqui,
   fotos,
   moldes,
+  faiscaMercadoConfig,
+  faiscaMochilaConfig,
+  faiscaCofrinhoConfig,
+  faiscaPotesConfig,
 ])
 export const FaiscaGameConfigSchema = faiscaGameConfigUnion
   .superRefine((config, ctx) => {
@@ -1525,6 +1555,7 @@ export const FaiscaGameSolutionSchema = z
         card: cardSolution.optional(),
       })
       .readonly(),
+    ...FAISCA_FIN_SOLUTIONS,
   ])
   .readonly()
 export type FaiscaGameSolution = z.infer<typeof FaiscaGameSolutionSchema>
@@ -1803,6 +1834,7 @@ export const FaiscaGamePlaySchema = z.discriminatedUnion('mechanic', [
       folded: z.array(int(0, 3)).max(4).refine(unique).readonly(),
     })
     .readonly(),
+  ...FAISCA_FIN_PLAYS,
 ])
 export type FaiscaGamePlay = z.infer<typeof FaiscaGamePlaySchema>
 export type FaiscaGamePlayOf<M extends FaiscaGameMechanic> = Extract<
@@ -2441,6 +2473,7 @@ export function faiscaGameSolutionIssue(
     if (solution.card.reasons.some((reason, index) => index !== solution.card?.answer && !reason))
       return 'Explique por que cada alternativa errada não serve.'
   }
+  if (isFaiscaFinConfig(config)) return faiscaFinSolutionIssue(config, solution as never)
   if (config.mechanic === 'ninhos' && solution.mechanic === 'ninhos') {
     const room = config.nests * (config.perNest ?? 1)
     const expected =
@@ -2772,6 +2805,11 @@ export function createFaiscaGameState(config: FaiscaGameConfig): ActivityFaiscaG
         return { mechanic: 'fotos', orders: [] }
       case 'moldes':
         return { mechanic: 'moldes', marked: [], folded: [] }
+      case 'mercado':
+      case 'mochila':
+      case 'cofrinho':
+      case 'potes':
+        return createFaiscaFinPlay(config)
     }
   })()
   const extra = {
@@ -3028,6 +3066,10 @@ export function parseFaiscaGameState(
       fail('Foto desconhecida.')
   }
   avancadoPlayIssue(config, play, fail)
+  if (isFaiscaFinConfig(config)) {
+    const issue = faiscaFinPlayIssue(config, play as never)
+    if (issue) fail(issue)
+  }
   return state
 }
 
@@ -3187,5 +3229,10 @@ export function isFaiscaGameAnswered(config: FaiscaGameConfig, raw: unknown): bo
       return play.orders.length > 0 || (state.done ?? 0) > 0
     case 'moldes':
       return play.marked.length > 0 || (state.done ?? 0) > 0
+    case 'mercado':
+    case 'mochila':
+    case 'cofrinho':
+    case 'potes':
+      return faiscaFinAnswered(play)
   }
 }
