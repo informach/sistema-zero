@@ -1,5 +1,27 @@
 # CLAUDE.md — @sistemazero/community-kids
 
+## O Criar da Faísca (16/12/2026, guiado pelo guia de perfis pedagógicos)
+
+- `/criar` da Faísca tem ramo próprio (`visual === 'faisca'` em `app/(app)/criar/page.tsx`); o
+  ramo `jeitoPequeno` ficou só para o Explorador, igual ao que era. Peças em
+  `components/kids/faisca/faisca-criar.tsx` (`FaiscaCriar`, `FaiscaEscolhas`, `FaiscaContinuar`,
+  `FaiscaMinhasCriacoes`) e `mais-criacoes.tsx` (o "Ver mais criações", com o foco na primeira nova).
+- A ordem: título com Ouvir e Apoios, a fala do Zappy (`kidsPageCopy('faisca').create`, que cita as
+  quatro escolhas), Continuar (a criação mais recente, de qualquer ferramenta, ideias do Pensa
+  inclusas), as escolhas em 2×2 em toda largura (o mesmo desenho do bloco Criar do Início) e Minhas
+  criações (`readCreationsGrid`, o `CriacaoLadrilho` do Início, as ferramentas misturadas).
+- ⚠️ O título de cada escolha é o botão de começar da galeria que ela abre (`FAISCA_ESCOLHA`:
+  Desenhar, Montar, Criar um jogo, Nova ideia). É cópia do `CREATOR_GALLERY_BAND_COPY` do ui
+  (arquivo `'use client'`, que não entra em Server Component); `tests/faisca-criar.test.tsx` confere
+  as duas, a fala do core e a ordem igual à do Início.
+- Estados de cada escolha: `abre`, `adulto` (fora do acesso da conta: o `ChameUmAdulto` com
+  `bloco`, cinza e com cadeado) e `fechada` (consulta falhou: cinza, "Agora não abre"). Ferramenta da
+  próxima faixa não aparece.
+- ⚠️ O Ouvir do topo (`falaDoCriar`) nunca lê o nome das criações: ele vai ao serviço de voz.
+- Minhas criações vazia segue o molde das galerias ("Ainda não tem criação aqui. Escolha uma das
+  quatro e faça a primeira!"); falha mostra o recado e "Tentar de novo". Renomear e apagar ficam nas
+  galerias. Fotos: `tests/faisca-visual-browser.mjs criar` (com `state=start|erro|adulto`).
+- "Minhas criações" também é o título no Início da Faísca, do Explorador e do Arquiteto.
 ## Recado do adulto no pedido aprovado do Mural (Mesa da família, lote 3, 16/12/2026)
 
 `SeusPedidos` (`components/kids/explorador/mural-mostrar.tsx`) mostra o recado do adulto também no
@@ -27,7 +49,7 @@ recusa segue igual (o recado ou `RECADO_PADRAO_DA_RECUSA`). Teste: `tests/explor
 
 - Canvas "Início da Faísca: estudo e proposta" (artifact 1Jamwjf1BodnZNW3cEGErw). Ordem:
   cabeçalho (Ouvir de 56 px) → herói → as três portas → **Novidade** (um curso novo por vez, só
-  fora da primeira visita) → Suas criações → a faixa menta da família. A Faísca NÃO mostra mais
+  fora da primeira visita) → Minhas criações → a faixa menta da família. A Faísca NÃO mostra mais
   `UltimosLancamentos` nem a banda separada do aviso: `app/(app)/page.tsx` passa `novidade` e
   `avisoFamilia` ao `FaiscaHome` e usa `KidsBand larga` (85rem).
 - **Herói** (`Retomar`): no computador, o Zappy com o balão e o Ouvir redondo dentro da coluna de
@@ -36,7 +58,7 @@ recusa segue igual (o recado ou `RECADO_PADRAO_DA_RECUSA`). Teste: `tests/explor
   botão da largura toda no celular. Curso com as 3 estrelas: o botão diz "Rever".
 - **Portas** (`faisca-porta.tsx`): segurar 550 ms diz o nome pela voz do aparelho (e o toque que
   vem depois não navega); o alto-falante ao lado do título só no `xl`.
-- **Suas criações**: miniatura 4:3 com a pílula colorida da ferramenta e o nome numa linha com o
+- **Minhas criações** (era "Suas criações"; o mesmo nome do Criar desde 16/12/2026): miniatura 4:3 com a pílula colorida da ferramenta e o nome numa linha com o
   Ouvir redondo (`textoLivre`: o nome é da criança). Sem criações, um cartão "Faça sua primeira
   criação" leva ao Criar.
 - **Novidade**: o cartão inteiro é o link (`after:inset-0`), o Ouvir fica por cima (`z-10`) e o

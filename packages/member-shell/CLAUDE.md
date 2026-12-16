@@ -130,6 +130,12 @@ Desenho completo: `docs/voz-do-zappy.md`, "A voz do Zappy na plataforma".
   o áudio no clique (`prepararAudio` do `useSceneVoice`) antes de esperar a rota (iOS), mostra
   "Carregando…" e cai na voz do navegador com a fala INTEIRA quando falta algum trecho. O balão
   (`dialogue-block.tsx`) não usa isto.
+- **No Estúdio (16/12/2026):** `components/creator/studio-zappy-voice.tsx` (`VozDoZappyNoEstudio`,
+  montado no `studio-full-client` e no `studio-block`) registra no Estúdio o encaixe
+  `setStudioZappyVoice` sobre `trechosDaFala`, `vozesJaResolvidas` e `resolverVozesDaPlataforma`,
+  só com o provedor ligado. As falas fixas da Cena Viva vão à rota; as que citam um nome do
+  projeto ficam na voz do aparelho (CLAUDE.md do studio). Teste:
+  `community-kids/tests/studio-zappy-voice.test.tsx`.
 - Testes: `tests/voz-zappy-plataforma-route.test.ts` (rota) e
   `community-kids/tests/zappy-ouvir-plataforma.test.tsx` (botão).
 

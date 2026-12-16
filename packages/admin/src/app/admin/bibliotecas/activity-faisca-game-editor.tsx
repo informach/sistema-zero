@@ -10,6 +10,7 @@ import {
   type FaiscaGameSolution,
 } from '@sistemazero/core/activity-games'
 import { FAISCA_BASICO_ACTIVITIES } from '@sistemazero/core/activity-games/catalog'
+import { FAISCA_AVANCADO_ACTIVITIES } from '@sistemazero/core/activity-games/catalog-avancado'
 import { evaluateFaiscaGame } from '@sistemazero/core/activity-games/evaluate'
 import {
   ACTIVITY_INTERACTION_VERSION,
@@ -69,6 +70,16 @@ const MECHANIC_LABELS: Readonly<Record<FaiscaGameMechanic, string>> = {
   roda: 'Roda dos dias (andar no calendário)',
   casas: 'Casas e fila (lógica com pistas)',
   combinacoes: 'Combinações (todas as fotos, sem repetir)',
+  filas: 'Duas filas (ligar pares)',
+  malha: 'Figura que cresce (pintar a malha)',
+  molduras: 'Molduras (achar todos os quadrados)',
+  dominos: 'Dominós (cobrir ou mostrar que não dá)',
+  regua: 'Régua quebrada (contar os pulinhos)',
+  contorno: 'Contorno (a volta da formiga)',
+  noites: 'Faixa dos dias (noites e dias vizinhos)',
+  tocaaqui: 'Toca-aqui (cada um com cada outro)',
+  fotos: 'Fotos em fila (todas as ordens)',
+  moldes: 'Moldes do cubo (dobrar e marcar)',
 }
 const QUESTION_LABELS = {
   nos_ninhos: 'Quantos passarinhos ficam nos ninhos?',
@@ -88,6 +99,60 @@ const ROUNDS = FAISCA_BASICO_ACTIVITIES.flatMap((activity) =>
     round,
   })),
 )
+/** As rodadas do Avançado: a mesma autoria parte delas (chave `av-jogo-rodada`). */
+const ADVANCED_ROUNDS = FAISCA_AVANCADO_ACTIVITIES.flatMap((activity) =>
+  activity.rounds.map((round, index) => ({
+    key: `av-${activity.number}-${index + 1}`,
+    activity,
+    index,
+    round,
+  })),
+)
+
+/**
+ * As brincadeiras do Avançado com desenho próprio (malhas, figuras, moldes) e os modos novos das
+ * brincadeiras antigas (criar, achar todos, o mínimo, a placa do Zappy). Os campos delas vêm da
+ * rodada pronta; aqui só o cartão muda, para não desmontar o que o avaliador confere.
+ */
+const ADVANCED_MECHANICS: readonly FaiscaGameMechanic[] = [
+  'filas',
+  'malha',
+  'molduras',
+  'dominos',
+  'regua',
+  'contorno',
+  'noites',
+  'tocaaqui',
+  'fotos',
+  'moldes',
+]
+function usesAdvancedMode(config: FaiscaGameConfig): boolean {
+  if (ADVANCED_MECHANICS.includes(config.mechanic)) return true
+  switch (config.mechanic) {
+    case 'ninhos':
+      return config.theme === 'carrinhos' || config.question === 'minimo'
+    case 'barquinho':
+      return config.theme === 'elevador' || config.goal !== undefined || !config.options
+    case 'balanca':
+      return config.fruits !== undefined
+    case 'colar':
+      return config.create !== undefined
+    case 'caminho':
+      return config.given !== undefined || config.goal !== undefined
+    case 'pistas':
+      return config.choose !== undefined
+    case 'sorteio':
+      return config.build !== undefined || config.worst !== undefined
+    case 'casas':
+      return config.mode === 'cadeiras' || config.goal !== undefined || config.claim !== undefined
+    case 'combinacoes':
+      return config.theme === 'bandeiras'
+    case 'cubos3d':
+      return config.view !== undefined || !config.options
+    default:
+      return false
+  }
+}
 
 function fromRound(key: string): GameDefinition | null {
   const fresh = NEW_MECHANICS.find((mechanic) => key === `novo-${mechanic}`)
@@ -102,7 +167,7 @@ function fromRound(key: string): GameDefinition | null {
       solution: model.solution,
     }) as GameDefinition
   }
-  const found = ROUNDS.find((item) => item.key === key)
+  const found = [...ROUNDS, ...ADVANCED_ROUNDS].find((item) => item.key === key)
   if (!found) return null
   return structuredClone({
     version: ACTIVITY_INTERACTION_VERSION,
@@ -158,6 +223,18 @@ export function ActivityFaiscaGameEditor({ id, value, disabled, onChange }: Prop
               ))}
             </optgroup>
           ))}
+          {FAISCA_AVANCADO_ACTIVITIES.map((activity) => (
+            <optgroup
+              key={`av-${activity.number}`}
+              label={`Avançado ${activity.number}. ${activity.title}`}
+            >
+              {ADVANCED_ROUNDS.filter((item) => item.activity === activity).map((item) => (
+                <option key={item.key} value={item.key}>
+                  Rodada {item.index + 1}
+                </option>
+              ))}
+            </optgroup>
+          ))}
           <optgroup label="Brincadeiras novas do Intermediário (modelo)">
             {NEW_MECHANICS.map((mechanic) => (
               <option key={mechanic} value={`novo-${mechanic}`}>
@@ -171,134 +248,145 @@ export function ActivityFaiscaGameEditor({ id, value, disabled, onChange }: Prop
         <strong>{MECHANIC_LABELS[config.mechanic]}</strong> · treina: {guide.skill}.
       </p>
 
-      {config.mechanic === 'ninhos' && solution.mechanic === 'ninhos' ? (
-        <NinhosFields
-          id={id}
-          config={config}
-          solution={solution}
-          onConfig={setConfig}
-          onSolution={setSolution}
-        />
-      ) : null}
-      {config.mechanic === 'barquinho' && solution.mechanic === 'barquinho' ? (
-        <BarquinhoFields
-          id={id}
-          config={config}
-          solution={solution}
-          onConfig={setConfig}
-          onSolution={setSolution}
-        />
-      ) : null}
-      {config.mechanic === 'balanca' ? (
-        <div className="grid gap-3 sm:grid-cols-3">
-          <IntField
-            id={`${id}-balanca-left`}
-            label="Maçãs no prato da esquerda"
-            value={config.left}
-            min={0}
-            max={12}
-            onChange={(left) => setConfig({ ...config, left })}
-          />
-          <IntField
-            id={`${id}-balanca-right`}
-            label="Maçãs no prato da direita"
-            value={config.right}
-            min={0}
-            max={12}
-            onChange={(right) => setConfig({ ...config, right })}
-          />
-          {config.melons ? null : (
-            <IntField
-              id={`${id}-balanca-max`}
-              label="Máximo de passadas (0 = livre)"
-              value={config.maxMoves ?? 0}
-              min={0}
-              max={12}
-              onChange={(maxMoves) => {
-                const rest = without(config, 'maxMoves')
-                setConfig(maxMoves ? { ...rest, maxMoves } : rest)
-              }}
-            />
-          )}
-        </div>
-      ) : null}
-      {config.mechanic === 'balanca' ? (
-        <BalancaExtras id={id} config={config} onConfig={setConfig} />
-      ) : null}
-      {config.mechanic === 'colar' ? (
-        <ColarExtras id={id} config={config} onConfig={setConfig} />
-      ) : null}
-      {config.mechanic === 'caminho' && solution.mechanic === 'caminho' ? (
-        <CaminhoExtras
-          id={id}
-          config={config}
-          solution={solution}
-          onConfig={setConfig}
-          onSolution={setSolution}
-        />
-      ) : null}
-      {config.mechanic === 'montagem' ? (
-        <MontagemExtras id={id} config={config} onConfig={setConfig} />
-      ) : null}
-      {config.mechanic === 'medir' && solution.mechanic === 'medir' ? (
-        <MedirExtras
-          id={id}
-          config={config}
-          solution={solution}
-          onConfig={setConfig}
-          onSolution={setSolution}
-        />
-      ) : null}
-      {config.mechanic === 'sorteio' && solution.mechanic === 'sorteio' ? (
-        <SorteioExtras
-          id={id}
-          config={config}
-          solution={solution}
-          onConfig={setConfig}
-          onSolution={setSolution}
-        />
-      ) : null}
-      {config.mechanic === 'espelho' ? (
-        <EspelhoFields id={id} config={config} onConfig={setConfig} />
-      ) : null}
-      {config.mechanic === 'roda' && solution.mechanic === 'roda' ? (
-        <RodaFields
-          id={id}
-          config={config}
-          solution={solution}
-          onConfig={setConfig}
-          onSolution={setSolution}
-        />
-      ) : null}
-      {config.mechanic === 'casas' && solution.mechanic === 'casas' ? (
-        <CasasFields
-          id={id}
-          config={config}
-          solution={solution}
-          onConfig={setConfig}
-          onSolution={setSolution}
-        />
-      ) : null}
-      {config.mechanic === 'combinacoes' ? (
-        <CombinacoesFields id={id} config={config} onConfig={setConfig} />
-      ) : null}
-      {config.mechanic === 'cubos3d' && solution.mechanic === 'cubos3d' ? (
-        <CubosFields
-          id={id}
-          config={config}
-          solution={solution}
-          onConfig={setConfig}
-          onSolution={setSolution}
-        />
-      ) : null}
-      {['encaixe', 'montagem', 'sequencia', 'pistas', 'desenho', 'colar', 'caminho'].includes(
-        config.mechanic,
-      ) ? (
+      {usesAdvancedMode(config) ? (
         <p className="rounded-xl border border-border p-3 text-sm text-muted-foreground">
-          O desenho desta brincadeira (peças, malha, figuras) vem da rodada pronta. Para criar um
-          desenho novo, peça à equipe de conteúdo para incluí-lo no catálogo dos jogos.
+          Brincadeira do Avançado: o desenho e as regras (criar, achar todos, o mínimo, a placa do
+          Zappy) vêm da rodada pronta, porque o avaliador confere a partir deles. Aqui dá para
+          ajustar o cartão de desafio. Para mudar o desenho, peça à equipe de conteúdo para mudar o
+          catálogo do Avançado (`core/src/activity-games/catalog-avancado.ts`).
         </p>
-      ) : null}
+      ) : (
+        <>
+          {config.mechanic === 'ninhos' && solution.mechanic === 'ninhos' ? (
+            <NinhosFields
+              id={id}
+              config={config}
+              solution={solution}
+              onConfig={setConfig}
+              onSolution={setSolution}
+            />
+          ) : null}
+          {config.mechanic === 'barquinho' && solution.mechanic === 'barquinho' ? (
+            <BarquinhoFields
+              id={id}
+              config={config}
+              solution={solution}
+              onConfig={setConfig}
+              onSolution={setSolution}
+            />
+          ) : null}
+          {config.mechanic === 'balanca' ? (
+            <div className="grid gap-3 sm:grid-cols-3">
+              <IntField
+                id={`${id}-balanca-left`}
+                label="Maçãs no prato da esquerda"
+                value={config.left}
+                min={0}
+                max={12}
+                onChange={(left) => setConfig({ ...config, left })}
+              />
+              <IntField
+                id={`${id}-balanca-right`}
+                label="Maçãs no prato da direita"
+                value={config.right}
+                min={0}
+                max={12}
+                onChange={(right) => setConfig({ ...config, right })}
+              />
+              {config.melons ? null : (
+                <IntField
+                  id={`${id}-balanca-max`}
+                  label="Máximo de passadas (0 = livre)"
+                  value={config.maxMoves ?? 0}
+                  min={0}
+                  max={12}
+                  onChange={(maxMoves) => {
+                    const rest = without(config, 'maxMoves')
+                    setConfig(maxMoves ? { ...rest, maxMoves } : rest)
+                  }}
+                />
+              )}
+            </div>
+          ) : null}
+          {config.mechanic === 'balanca' ? (
+            <BalancaExtras id={id} config={config} onConfig={setConfig} />
+          ) : null}
+          {config.mechanic === 'colar' ? (
+            <ColarExtras id={id} config={config} onConfig={setConfig} />
+          ) : null}
+          {config.mechanic === 'caminho' && solution.mechanic === 'caminho' ? (
+            <CaminhoExtras
+              id={id}
+              config={config}
+              solution={solution}
+              onConfig={setConfig}
+              onSolution={setSolution}
+            />
+          ) : null}
+          {config.mechanic === 'montagem' ? (
+            <MontagemExtras id={id} config={config} onConfig={setConfig} />
+          ) : null}
+          {config.mechanic === 'medir' && solution.mechanic === 'medir' ? (
+            <MedirExtras
+              id={id}
+              config={config}
+              solution={solution}
+              onConfig={setConfig}
+              onSolution={setSolution}
+            />
+          ) : null}
+          {config.mechanic === 'sorteio' && solution.mechanic === 'sorteio' ? (
+            <SorteioExtras
+              id={id}
+              config={config}
+              solution={solution}
+              onConfig={setConfig}
+              onSolution={setSolution}
+            />
+          ) : null}
+          {config.mechanic === 'espelho' ? (
+            <EspelhoFields id={id} config={config} onConfig={setConfig} />
+          ) : null}
+          {config.mechanic === 'roda' && solution.mechanic === 'roda' ? (
+            <RodaFields
+              id={id}
+              config={config}
+              solution={solution}
+              onConfig={setConfig}
+              onSolution={setSolution}
+            />
+          ) : null}
+          {config.mechanic === 'casas' && solution.mechanic === 'casas' ? (
+            <CasasFields
+              id={id}
+              config={config}
+              solution={solution}
+              onConfig={setConfig}
+              onSolution={setSolution}
+            />
+          ) : null}
+          {config.mechanic === 'combinacoes' ? (
+            <CombinacoesFields id={id} config={config} onConfig={setConfig} />
+          ) : null}
+          {config.mechanic === 'cubos3d' && solution.mechanic === 'cubos3d' ? (
+            <CubosFields
+              id={id}
+              config={config}
+              solution={solution}
+              onConfig={setConfig}
+              onSolution={setSolution}
+            />
+          ) : null}
+          {['encaixe', 'montagem', 'sequencia', 'pistas', 'desenho', 'colar', 'caminho'].includes(
+            config.mechanic,
+          ) ? (
+            <p className="rounded-xl border border-border p-3 text-sm text-muted-foreground">
+              O desenho desta brincadeira (peças, malha, figuras) vem da rodada pronta. Para criar
+              um desenho novo, peça à equipe de conteúdo para incluí-lo no catálogo dos jogos.
+            </p>
+          ) : null}
+        </>
+      )}
       <CardEditor
         id={id}
         config={config}
@@ -539,13 +627,15 @@ function BarquinhoFields({
         </>
       ) : null}
       <BarquinhoExtras id={id} config={config} onConfig={onConfig} />
-      <OptionsFields
-        id={`${id}-barquinho`}
-        options={config.options}
-        answer={solution.answer}
-        onOptions={(options) => onConfig({ ...config, options })}
-        onAnswer={(answer) => onSolution({ ...solution, answer })}
-      />
+      {config.options ? (
+        <OptionsFields
+          id={`${id}-barquinho`}
+          options={config.options}
+          answer={solution.answer}
+          onOptions={(options) => onConfig({ ...config, options })}
+          onAnswer={(answer) => onSolution({ ...solution, answer })}
+        />
+      ) : null}
     </div>
   )
 }
@@ -626,13 +716,15 @@ function CubosFields({
         <Plus /> Cubinho
       </Button>
       <CubosExtras id={id} config={config} onConfig={onConfig} />
-      <OptionsFields
-        id={`${id}-cubos`}
-        options={config.options}
-        answer={solution.answer}
-        onOptions={(options) => onConfig({ ...config, options })}
-        onAnswer={(answer) => onSolution({ ...solution, answer })}
-      />
+      {config.options ? (
+        <OptionsFields
+          id={`${id}-cubos`}
+          options={config.options}
+          answer={solution.answer}
+          onOptions={(options) => onConfig({ ...config, options })}
+          onAnswer={(answer) => onSolution({ ...solution, answer })}
+        />
+      ) : null}
     </div>
   )
 }

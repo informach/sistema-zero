@@ -7,6 +7,9 @@ import {
   type FaiscaGamePlayOf,
 } from '@sistemazero/core/activity-games'
 import type { ReactNode } from 'react'
+import { avCardFigureA } from './av-jogos-a'
+import { avCardFigureB } from './av-jogos-b'
+import { avCardFigureC } from './av-jogos-c'
 import { COMBO_STYLE, ComboFigure } from './combinations-game'
 import { ChickIcon, WormIcon } from './counting-games'
 import { Cubos3dGame } from './cubes-game'
@@ -20,6 +23,9 @@ import { FAISCA_DAY_STYLE } from './faisca-game-kit'
  */
 export function faiscaCardFigure(config: FaiscaGameConfig): ReactNode | null {
   if (!config.card) return null
+  // Avançado: cada grupo desenha a figura dos seus cartões (null = o brinquedo parado).
+  const avancado = avCardFigureA(config) ?? avCardFigureB(config) ?? avCardFigureC(config)
+  if (avancado) return avancado
   switch (config.mechanic) {
     case 'ninhos':
       return config.theme === 'filhotes' && config.perNest ? (

@@ -22,6 +22,8 @@ export const COMBO_STYLE: Record<ComboItem, { name: string; color: string }> = {
   menta: { name: 'Sorvete de menta', color: '#6ee7b7' },
   granulado: { name: 'Granulado', color: '#f97316' },
   calda: { name: 'Calda', color: '#7c2d12' },
+  vermelha: { name: 'Vermelho', color: '#ef4444' },
+  azul: { name: 'Azul', color: '#3b82f6' },
 }
 
 const SPRINKLES = ['#ef4444', '#3b82f6', '#22c55e', '#eab308', '#a855f7', '#ec4899'] as const
@@ -212,7 +214,9 @@ export function CombinacoesGame({
   const rowItem = row === null ? null : (config.rows[row] ?? null)
   const columnItem = column === null ? null : (config.columns[column] ?? null)
   const has = (r: number, c: number) => play.photos.some(([pr, pc]) => pr === r && pc === c)
-  const roupas = config.theme === 'roupas'
+  // As bandeiras (Avançado) têm brinquedo próprio (`av-jogos-c.tsx`); aqui só roupas e sorvete.
+  const theme = config.theme === 'sorvete' ? 'sorvete' : 'roupas'
+  const roupas = theme === 'roupas'
 
   const photo = () => {
     if (row === null || column === null) {
@@ -250,7 +254,7 @@ export function CombinacoesGame({
               aria-label={COMBO_STYLE[item].name}
               className="flex min-h-16 min-w-16 items-center justify-center rounded-2xl bg-white p-1 shadow"
             >
-              <PieceArt theme={config.theme} item={item} side={side} />
+              <PieceArt theme={theme} item={item} side={side} />
             </span>
           ) : (
             <button
@@ -269,7 +273,7 @@ export function CombinacoesGame({
                 chosen === index && 'border-sky-400 bg-sky-50',
               )}
             >
-              <PieceArt theme={config.theme} item={item} side={side} />
+              <PieceArt theme={theme} item={item} side={side} />
             </button>
           ),
         )}
@@ -306,7 +310,7 @@ export function CombinacoesGame({
             <th key={item} scope="col" className="p-0">
               <span className="sr-only">{COMBO_STYLE[item].name}</span>
               <span className="flex justify-center opacity-80" aria-hidden="true">
-                <PieceArt theme={config.theme} item={item} side="column" />
+                <PieceArt theme={theme} item={item} side="column" />
               </span>
             </th>
           ))}
@@ -318,7 +322,7 @@ export function CombinacoesGame({
             <th scope="row" className="p-0">
               <span className="sr-only">{COMBO_STYLE[rItem].name}</span>
               <span className="flex justify-center opacity-80" aria-hidden="true">
-                <PieceArt theme={config.theme} item={rItem} side="row" />
+                <PieceArt theme={theme} item={rItem} side="row" />
               </span>
             </th>
             {shownColumns.map(({ item: cItem, c }) => {
@@ -337,7 +341,7 @@ export function CombinacoesGame({
                 >
                   {taken ? (
                     <ComboFigure
-                      theme={config.theme}
+                      theme={theme}
                       row={rItem}
                       column={cItem}
                       className="mx-auto h-[4.5rem] w-14"
@@ -390,7 +394,7 @@ export function CombinacoesGame({
                   : 'Casquinha vazia'
             }
           >
-            <ComboFigure theme={config.theme} row={rowItem} column={columnItem} />
+            <ComboFigure theme={theme} row={rowItem} column={columnItem} />
           </div>
           <GameButton label="Tirar foto" tone="violet" disabled={disabled} onClick={photo}>
             <Camera className="size-7" aria-hidden="true" /> Foto

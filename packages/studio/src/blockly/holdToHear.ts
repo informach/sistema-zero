@@ -1,21 +1,30 @@
 import * as Blockly from 'blockly/core'
-import { speak, speechAvailable } from '../core/deviceSpeech'
+import { primeSpeech, speak, stopSpeech } from '../core/deviceSpeech'
 
 /**
  * "Segurar para ouvir" (faixa Faísca): segurar um bloco, na bancada ou na gaveta aberta, ou uma
- * gaveta da paleta, faz o Estúdio dizer o que ele faz com a voz do aparelho (`speechSynthesis`),
- * como o Jogo de Treino lê as perguntas. Mexer o dedo antes do tempo é arrastar, não ouvir.
+ * gaveta da paleta, faz o Estúdio dizer o que ele faz (na voz do Zappy quando o host a liga e a
+ * fala é toda do código; senão, na voz do aparelho: `core/deviceSpeech.ts`). Mexer o dedo antes do tempo é arrastar, não ouvir.
  *
  * O toque longo do Blockly abre o menu de contexto aos 750 ms; aos 600 ms este gancho cancela
  * esse menu (tem texto e não serve a quem ainda não lê), em qualquer lugar da bancada. Quando a
  * fala sai, o gesto do Blockly também é cancelado: soltar o dedo depois de ouvir não põe o bloco
  * da gaveta no programa, não abre o menu do campo nem fecha a gaveta.
  */
+/** Uma fala, e se ela é toda do código (pode ir à voz do Zappy). Texto puro = voz do aparelho. */
+export type HoldSpeech = string | { text: string; fixa: boolean }
+
 export interface HoldToHearOptions {
   /** O que dizer de um bloco (null: não fala). */
-  blockText(block: Blockly.Block): string | null
+  blockText(block: Blockly.Block): HoldSpeech | null
   /** O que dizer de uma gaveta, pelo nome dela (null: não fala). */
-  categoryText(name: string): string | null
+  categoryText(name: string): HoldSpeech | null
+}
+
+/** O texto de uma fala, para quem só precisa dele. */
+export function holdSpeechText(speech: HoldSpeech | null): string | null {
+  if (speech === null) return null
+  return typeof speech === 'string' ? speech : speech.text
 }
 
 const HOLD_MS = 600
@@ -27,7 +36,7 @@ export function holdTarget(
   workspace: Blockly.WorkspaceSvg,
   target: Element | null,
   options: HoldToHearOptions,
-): string | null {
+): HoldSpeech | null {
   const blockElement = target?.closest('[data-id]')
   const id = blockElement?.getAttribute('data-id')
   if (id) {
@@ -57,14 +66,17 @@ export function attachHoldToHear(
     if (event.button > 0) return
     const target = event.target instanceof Element ? event.target : null
     start = { x: event.clientX, y: event.clientY, id: event.pointerId }
+    // Dentro do gesto: o iPhone só deixa tocar o MP3 do Zappy num áudio destravado no toque.
+    primeSpeech()
     timer = window.setTimeout(() => {
       timer = 0
       Blockly.Touch.longStop()
-      const text = holdTarget(workspace, target, options)
+      const speech = holdTarget(workspace, target, options)
+      const text = holdSpeechText(speech)
       if (!text) return
       workspace.cancelCurrentGesture()
       workspace.getFlyout()?.getWorkspace().cancelCurrentGesture()
-      speak(text)
+      speak(text, { fixa: typeof speech !== 'string' && speech?.fixa === true })
     }, HOLD_MS)
   }
   const onMove = (event: PointerEvent) => {
@@ -81,6 +93,6 @@ export function attachHoldToHear(
     window.removeEventListener('pointermove', onMove, true)
     window.removeEventListener('pointerup', clear, true)
     window.removeEventListener('pointercancel', clear, true)
-    if (speechAvailable()) window.speechSynthesis.cancel()
+    stopSpeech()
   }
 }

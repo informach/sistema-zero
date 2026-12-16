@@ -68,6 +68,8 @@ const HOUSE_ITEM_LABELS: Record<HouseItem, string> = {
   ana: 'Ana',
   bia: 'Bia',
   caio: 'Caio',
+  lia: 'Lia',
+  teo: 'Téo',
 }
 const HOUSE_RULE_LABELS = {
   em: 'mora na casa',
@@ -89,6 +91,8 @@ const COMBO_LABELS: Record<ComboItem, string> = {
   menta: 'Menta',
   granulado: 'Granulado',
   calda: 'Calda',
+  vermelha: 'Vermelha',
+  azul: 'Azul',
 }
 const COMBO_GROUPS = {
   roupas: [
@@ -98,6 +102,10 @@ const COMBO_GROUPS = {
   sorvete: [
     ['morango', 'chocolate', 'menta'],
     ['granulado', 'calda'],
+  ],
+  bandeiras: [
+    ['vermelha', 'azul', 'amarela'],
+    ['vermelha', 'azul', 'amarela'],
   ],
 } as const satisfies Record<string, readonly [readonly ComboItem[], readonly ComboItem[]]>
 const COMMAND_LABELS: Record<Command, string> = {
@@ -114,6 +122,8 @@ const CARD_KIND_LABELS: Record<FaiscaCardOption['kind'], string> = {
   dia: 'Dia da semana',
   pessoas: 'Crianças',
   trilha: 'Caminho da formiga',
+  figura: 'Figura de casas (dominós)',
+  vista: 'Vista de cima (malha 3 × 3)',
 }
 
 // ── Modelos das brincadeiras novas (a primeira rodada de cada jogo do Intermediário) ──────
@@ -364,6 +374,9 @@ const dayOptions = FAISCA_WEEK_DAYS.map((day, index) => [String(index), day] as 
 const chanceOptions = [
   ['estrela', 'Estrela'],
   ['lua', 'Lua'],
+  ['coracao', 'Coração'],
+  ['azul', 'Azul (meia ou bola)'],
+  ['vermelho', 'Vermelho (meia ou bola)'],
 ] as const
 
 function XY({
@@ -1693,6 +1706,7 @@ export function CombinacoesFields({
         options={[
           ['roupas', 'Roupas do Zappy (chapéus × camisetas)'],
           ['sorvete', 'Sorvetes (sabores × coberturas)'],
+          ['bandeiras', 'Bandeiras de duas listras (cima × baixo, cores diferentes)'],
         ]}
         onChange={(theme) =>
           onConfig({
@@ -1739,9 +1753,11 @@ export function cardKindsFor(config: FaiscaGameConfig): FaiscaCardOption['kind']
   if (config.mechanic === 'caminho') kinds.push('casa')
   if (config.mechanic === 'espelho' && config.mode === 'dobra') kinds.push('folha')
   if (config.mechanic === 'montagem') kinds.push('peca')
-  if (config.mechanic === 'roda') kinds.push('dia')
-  if (config.mechanic === 'casas' && config.mode === 'fila') kinds.push('pessoas')
+  if (config.mechanic === 'roda' || config.mechanic === 'noites') kinds.push('dia')
+  if (config.mechanic === 'casas' && config.mode !== 'casas') kinds.push('pessoas')
   if (config.mechanic === 'medir' && config.trails) kinds.push('trilha')
+  if (config.mechanic === 'dominos') kinds.push('figura')
+  if (config.mechanic === 'cubos3d' && config.view) kinds.push('vista')
   return kinds
 }
 
@@ -1778,6 +1794,14 @@ function newOption(
           (config.mechanic === 'medir' ? config.trails?.[0]?.id : undefined) ??
           'a',
       }
+    case 'figura':
+      return {
+        kind,
+        cells: Array.from({ length: index + 2 }, (_, at) => [at, 0] as const),
+        label: `fila de ${index + 2}`,
+      }
+    case 'vista':
+      return { kind, cells: Array.from({ length: index + 1 }, (_, at) => [at % 3, 2] as const) }
   }
 }
 
@@ -1812,7 +1836,7 @@ function CardOptionFields({
             label="Número"
             value={option.value}
             min={0}
-            max={12}
+            max={20}
             onChange={(value) => onChange({ ...option, value })}
           />
         ) : null}
@@ -1845,6 +1869,16 @@ function CardOptionFields({
             onChange={(trail) => onChange({ ...option, id: trail })}
           />
         ) : null}
+        {option.kind === 'figura' ? (
+          <Field label="Como o Zappy lê a figura" htmlFor={`${id}-figure-label`}>
+            <Input
+              id={`${id}-figure-label`}
+              value={option.label}
+              maxLength={40}
+              onChange={(event) => onChange({ ...option, label: event.target.value })}
+            />
+          </Field>
+        ) : null}
         {option.kind === 'peca' ? (
           <Pick
             id={`${id}-color`}
@@ -1874,7 +1908,9 @@ function CardOptionFields({
             />
           ))}
           <span className="text-sm text-muted-foreground">
-            Nenhuma: “não dá para saber”. Duas: “são iguais”.
+            {config.mode === 'cadeiras'
+              ? 'Nenhuma: “não dá para saber”. Duas: “uma ou outra”.'
+              : 'Nenhuma: “não dá para saber”. Duas: “são iguais”.'}
           </span>
         </div>
       ) : null}
@@ -1885,6 +1921,26 @@ function CardOptionFields({
           cells={option.cells}
           min={1}
           max={16}
+          onChange={(cells) => onChange({ ...option, cells })}
+        />
+      ) : null}
+      {option.kind === 'figura' ? (
+        <CellsList
+          id={`${id}-figure`}
+          noun="casa"
+          cells={option.cells}
+          min={1}
+          max={16}
+          onChange={(cells) => onChange({ ...option, cells })}
+        />
+      ) : null}
+      {option.kind === 'vista' ? (
+        <CellsList
+          id={`${id}-view`}
+          noun="casa pintada (x, fundo; 0 é lá atrás)"
+          cells={option.cells}
+          min={1}
+          max={9}
           onChange={(cells) => onChange({ ...option, cells })}
         />
       ) : null}

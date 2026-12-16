@@ -174,7 +174,7 @@ export function Cubos3dGame({
       )}
       {mode === 'play' ? (
         <AnswerCards
-          options={config.options}
+          options={config.options ?? []}
           value={play.answer}
           disabled={disabled}
           marks={marks}

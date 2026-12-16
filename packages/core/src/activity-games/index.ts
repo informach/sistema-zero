@@ -1,3 +1,6 @@
+export * from './avancado'
+export * from './avancado-geometria'
+export * from './avancado-modos'
 export * from './basico'
 export * from './card-speech'
 export * from './decides'

@@ -24,6 +24,8 @@ export type FaiscaTrailStop = Readonly<{
   home?: string
   /** O jogo do Básico da mesma aula. */
   basico?: number
+  /** O jogo do Intermediário da mesma aula (só nas paradas do Avançado). */
+  intermediario?: number
 }>
 
 export const FAISCA_INTERMEDIARIO_STOPS: readonly FaiscaTrailStop[] = [

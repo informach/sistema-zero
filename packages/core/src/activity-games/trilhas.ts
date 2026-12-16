@@ -1,3 +1,4 @@
+import { FAISCA_AVANCADO_ISLANDS, FAISCA_AVANCADO_STOPS } from './avancado'
 import { FAISCA_BASICO_ISLANDS, FAISCA_BASICO_STOPS } from './basico'
 import {
   FAISCA_INTERMEDIARIO_ISLANDS,
@@ -10,7 +11,7 @@ import {
  * TODAS as atividades listadas são paradas dela (pelo título publicado).
  */
 export type FaiscaTrail = Readonly<{
-  level: 'basico' | 'intermediario'
+  level: 'basico' | 'intermediario' | 'avancado'
   islands: readonly Readonly<{ number: number; title: string }>[]
   stops: readonly FaiscaTrailStop[]
 }>
@@ -22,4 +23,5 @@ export const FAISCA_TRAILS: readonly FaiscaTrail[] = [
     islands: FAISCA_INTERMEDIARIO_ISLANDS,
     stops: FAISCA_INTERMEDIARIO_STOPS,
   },
+  { level: 'avancado', islands: FAISCA_AVANCADO_ISLANDS, stops: FAISCA_AVANCADO_STOPS },
 ]

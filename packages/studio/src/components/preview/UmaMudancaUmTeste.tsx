@@ -68,7 +68,11 @@ function Lembrete(): JSX.Element {
         {frase}
       </p>
       {speechAvailable() ? (
-        <button type="button" className="sz-pro-btn sz-pro-btn--sm" onClick={() => speak(frase)}>
+        <button
+          type="button"
+          className="sz-pro-btn sz-pro-btn--sm"
+          onClick={() => speak(frase, { fixa: true })}
+        >
           Ouvir
         </button>
       ) : null}

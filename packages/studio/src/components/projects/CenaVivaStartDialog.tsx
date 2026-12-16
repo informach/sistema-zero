@@ -67,7 +67,7 @@ export function CenaVivaStartDialog({
       const kind: Failure = isStudioCreationRefusal(error) ? 'refused' : 'unavailable'
       setFailure(kind)
       // Dita também (quem ainda não lê); se o aparelho recusar a voz fora do toque, o "Ouvir" fala.
-      speak(CENA_VIVA_START_FAILURE[kind])
+      speak(CENA_VIVA_START_FAILURE[kind], { fixa: true })
     } finally {
       busy.current = false
       setCreating(null)
@@ -143,7 +143,7 @@ function ListenButton({
       type="button"
       aria-label={label}
       title="Ouvir"
-      onClick={() => speak(speech)}
+      onClick={() => speak(speech, { fixa: true })}
       className={cn(
         'grid size-11 shrink-0 place-items-center rounded-full border-2 border-sz-border bg-sz-bg text-xl hover:border-sz-accent focus-visible:outline-2 focus-visible:outline-sz-focus',
         !inline && 'absolute top-2 right-2',

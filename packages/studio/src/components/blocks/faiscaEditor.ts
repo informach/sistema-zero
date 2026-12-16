@@ -3,7 +3,7 @@ import { extensionWorkspaceData } from '../../blockly/extensionWorkspaceData'
 import { attachHoldToHear } from '../../blockly/holdToHear'
 import { attachSnapFeedback } from '../../blockly/snapFeedback'
 import { attachTapToAdd, placeNewRoot } from '../../blockly/tapToAdd'
-import { speak as deviceSpeak, speechAvailable } from '../../core/deviceSpeech'
+import { speak as deviceSpeak, primeSpeech, speechAvailable } from '../../core/deviceSpeech'
 import type { ProjectAsset } from '../../core/projectAssets'
 import { CENA_STAGE_DATA_KEY } from '../../official-extensions/cena-viva/areas'
 import { cenaReadyArt, svgDataUrl } from '../../official-extensions/cena-viva/art'
@@ -11,6 +11,7 @@ import { CENA_DRAWERS, isCenaName } from '../../official-extensions/cena-viva/ca
 import {
   cenaBlockFieldNames,
   cenaBlockSpeech,
+  cenaBlockSpeechIsFixed,
   cenaDrawerSpeech,
   ensureCenaDrawerStyle,
   isCenaCommandType,
@@ -72,9 +73,14 @@ export function attachFaiscaEditor(
         cenaBlockFieldNames(block.type).map((name) => [name, String(block.getFieldValue(name))]),
       )
       const tooltip = typeof block.tooltip === 'string' ? block.tooltip : null
-      return cenaBlockSpeech(block.type, values) ?? tooltip
+      const text = cenaBlockSpeech(block.type, values) ?? tooltip
+      // O "Quem faz" com um desenho do projeto fica na voz do aparelho (o nome é da criança).
+      return text ? { text, fixa: cenaBlockSpeechIsFixed(block.type, values) } : null
     },
-    categoryText: cenaDrawerSpeech,
+    categoryText: (name) => {
+      const text = cenaDrawerSpeech(name)
+      return text ? { text, fixa: true } : null
+    },
   })
   const detachTap = attachTapToAdd(workspace, {
     isRoot: isCenaHatType,
@@ -165,7 +171,8 @@ export function attachCenaStarterGhost(
   const say =
     options.speak ??
     ((text: string) => {
-      if (speechAvailable()) deviceSpeak(text)
+      // "Comece pela bandeira" é fala do código: vai à voz do Zappy quando o host a liga.
+      if (speechAvailable()) deviceSpeak(text, { fixa: true })
     })
   const place = options.place ?? placeCenaStarterHat
   const host = workspace.getInjectionDiv()
@@ -202,6 +209,7 @@ export function attachCenaStarterGhost(
     heard = false
     if (event.button > 0) return
     holdStart = { x: event.clientX, y: event.clientY }
+    primeSpeech()
     holdTimer = window.setTimeout(() => {
       holdTimer = 0
       heard = true

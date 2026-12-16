@@ -3,7 +3,7 @@ import { readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { renderToStaticMarkup } from 'react-dom/server'
 import { MiniaturaDoTrabalho } from '../src/components/kids/archive-items'
-import { FaiscaFerramentas } from '../src/components/kids/faisca/faisca-criar'
+import { FaiscaEscolhas, FaiscaFerramentas } from '../src/components/kids/faisca/faisca-criar'
 import { ToolArt } from '../src/components/kids/tool-art'
 
 /**
@@ -34,16 +34,17 @@ describe('a imagem de cada ferramenta', () => {
 
   test('os blocos e os cartões do Criar da Faísca e do Explorador usam a imagem', () => {
     const ferramentas = FERRAMENTAS.map((id) => ({ id, nome: id, frase: 'f', href: `/${id}` }))
-    for (const cartas of [false, true]) {
-      const html = renderToStaticMarkup(
-        <FaiscaFerramentas ferramentas={ferramentas} cartas={cartas} />,
-      )
+    const escolhas = FERRAMENTAS.map((id) => ({
+      id,
+      frase: 'f',
+      estado: { tipo: 'abre' as const, href: `/${id}` },
+    }))
+    for (const [faixa, html] of [
+      ['faisca', renderToStaticMarkup(<FaiscaEscolhas escolhas={escolhas} />)],
+      ['explorador', renderToStaticMarkup(<FaiscaFerramentas ferramentas={ferramentas} />)],
+    ] as const) {
       for (const tool of FERRAMENTAS)
-        expect([cartas, tool, html.includes(`data-tool-art="${tool}"`)]).toEqual([
-          cartas,
-          tool,
-          true,
-        ])
+        expect([faixa, tool, html.includes(`data-tool-art="${tool}"`)]).toEqual([faixa, tool, true])
       expect(html).not.toContain('lucide-pencil')
       // Só a imagem da ferramenta (12/12): sem as bolinhas de tinta, o gato e a estrela ao lado,
       // num ladrilho branco sem relevo.

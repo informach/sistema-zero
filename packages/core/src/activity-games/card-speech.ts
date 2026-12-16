@@ -37,12 +37,22 @@ const PEOPLE: Record<string, string> = {
   ana: 'Ana',
   bia: 'Bia',
   caio: 'Caio',
+  lia: 'Lia',
+  teo: 'Téo',
   gato: 'o gato',
   cachorro: 'o cachorro',
   coelho: 'o coelho',
 }
 
-export function faiscaCardOptionLabel(option: FaiscaCardOption, index: number): string {
+/**
+ * `pessoas` com duas pessoas: nas filas das alturas, “são iguais”; nas cadeiras, “ou”
+ * (`twoAsEither`). Sem ninguém: “não dá para saber”.
+ */
+export function faiscaCardOptionLabel(
+  option: FaiscaCardOption,
+  index: number,
+  twoAsEither = false,
+): string {
   const letter = FAISCA_CARD_LETTERS[index] ?? ''
   switch (option.kind) {
     case 'numero':
@@ -58,18 +68,26 @@ export function faiscaCardOptionLabel(option: FaiscaCardOption, index: number): 
     case 'pessoas': {
       const [a, b] = option.ids.map((item) => PEOPLE[item] ?? item)
       if (!a) return 'não dá para saber'
+      if (b && twoAsEither) return `${a} ou ${b}`
       return b ? `${a} e ${b} são iguais` : a
     }
     case 'trilha':
       return `caminho ${letter}`
+    case 'figura':
+      return option.label
+    case 'vista': {
+      const count = option.cells.length
+      return `${count === 1 ? 'uma casa' : `${NUMBERS[count] ?? count} casas`}`
+    }
   }
 }
 
 /** “A, cinco. B, sete. …”: a leitura das cinco alternativas, depois da pergunta. */
-export function faiscaCardReading(card: FaiscaCard): string {
+export function faiscaCardReading(card: FaiscaCard, twoAsEither = false): string {
   return card.options
     .map(
-      (option, index) => `${FAISCA_CARD_LETTERS[index]}, ${faiscaCardOptionLabel(option, index)}.`,
+      (option, index) =>
+        `${FAISCA_CARD_LETTERS[index]}, ${faiscaCardOptionLabel(option, index, twoAsEither)}.`,
     )
     .join(' ')
 }

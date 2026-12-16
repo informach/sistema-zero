@@ -1,4 +1,5 @@
 import { AgeBandSchema } from '@sistemazero/core/age-bands'
+import { kidsPageCopy } from '@sistemazero/core/kids-platform'
 import { AppRouterContext } from 'next/dist/shared/lib/app-router-context.shared-runtime'
 import { PathnameContext } from 'next/dist/shared/lib/hooks-client-context.shared-runtime'
 import { createRoot } from 'react-dom/client'
@@ -17,12 +18,13 @@ import { ArquitetoTrilha } from '../../src/components/kids/arquiteto/arquiteto-t
 import { TrackExplorer } from '../../src/components/kids/band-tracks/track-explorer'
 import { ExploradorHome } from '../../src/components/kids/explorador/explorador-home'
 import { ChameUmAdulto } from '../../src/components/kids/faisca/chame-um-adulto'
+import { FaiscaApoios } from '../../src/components/kids/faisca/faisca-apoios'
 import {
   FaiscaAulaConcluida,
   FaiscaAulaTopo,
   FaiscaRespostaFaixa,
 } from '../../src/components/kids/faisca/faisca-aula'
-import { FaiscaFerramentas } from '../../src/components/kids/faisca/faisca-criar'
+import { FaiscaCriar, type FaiscaEscolha } from '../../src/components/kids/faisca/faisca-criar'
 import { FaiscaCursoHeroi } from '../../src/components/kids/faisca/faisca-curso-heroi'
 import { FaiscaEspacoTopo } from '../../src/components/kids/faisca/faisca-espaco'
 import { FaiscaTrilha } from '../../src/components/kids/faisca/faisca-trilha'
@@ -59,6 +61,36 @@ import { learningTrack, learningTrackItem, learningTracks } from './learning-tra
 // This fixture does not prove Auth, BFF, database authorization or deployed application readiness.
 // Native anchor navigation retains the fixture persona, which production resolves from its session.
 const params = new URLSearchParams(location.search)
+// O Criar da Faísca: as quatro escolhas (`?state=adulto` põe o Molda fora do acesso da conta) e
+// Minhas criações com as ferramentas misturadas, a ideia do Pensa incluída.
+const criarEscolhas: FaiscaEscolha[] = (
+  [
+    ['pinta', 'Pinta', '/pinta'],
+    ['molda', 'Molda', '/molda'],
+    ['estudio-completo', 'Estúdio', '/estudio'],
+    ['pensa', 'Pensa', '/pensa'],
+  ] as const
+).map(([id, nome, href]) => ({
+  id,
+  frase: `no ${nome}`,
+  estado:
+    id === 'molda' && params.get('state') === 'adulto'
+      ? { tipo: 'adulto' }
+      : { tipo: 'abre', href },
+}))
+const criarCriacoes = [
+  homeCreation,
+  { ...homeCreation, title: 'A festa do gato', href: '/pensa?quadro=1', tool: 'pensa' as const },
+  {
+    ...homeCreation,
+    title: 'O gato e a estrela',
+    href: '/estudio?p=1',
+    tool: 'estudio-completo' as const,
+  },
+  { ...homeCreation, title: 'Torre', href: '/molda?m=1', tool: 'molda' as const },
+  { ...homeCreation, title: 'A casa da vovó', href: '/pinta?d=2' },
+  { ...homeCreation, title: 'Meu foguete', href: '/molda?m=2', tool: 'molda' as const },
+]
 const band = AgeBandSchema.parse(params.get('band') ?? sessionStorage.getItem('visual-band'))
 sessionStorage.setItem('visual-band', band)
 const state = params.get('state') ?? 'start'
@@ -139,33 +171,18 @@ function Fixture() {
                         etiquetas={{ '/criacao-3': '3 dúvidas abertas' }}
                       />
                     ) : location.pathname === '/criar' ? (
-                      <FaiscaFerramentas
-                        ferramentas={[
-                          {
-                            id: 'pinta',
-                            nome: 'Pinta',
-                            frase: 'Desenhar e pintar',
-                            href: '/pinta',
-                          },
-                          {
-                            id: 'molda',
-                            nome: 'Molda',
-                            frase: 'Montar com formas',
-                            href: '/molda',
-                          },
-                          {
-                            id: 'estudio-completo',
-                            nome: 'Estúdio',
-                            frase: 'Fazer o gato andar',
-                            href: '/estudio',
-                          },
-                          {
-                            id: 'pensa',
-                            nome: 'Pensa',
-                            frase: 'Guardar uma ideia',
-                            href: '/pensa',
-                          },
-                        ]}
+                      <FaiscaCriar
+                        fala={kidsPageCopy('faisca').create}
+                        escolhas={criarEscolhas}
+                        criacoes={
+                          params.get('state') === 'erro'
+                            ? null
+                            : params.get('state') === 'start'
+                              ? []
+                              : criarCriacoes
+                        }
+                        completo={params.get('state') !== 'erro'}
+                        apoios={<FaiscaApoios />}
                       />
                     ) : location.pathname === '/espaco' ? (
                       <FaiscaEspacoTopo

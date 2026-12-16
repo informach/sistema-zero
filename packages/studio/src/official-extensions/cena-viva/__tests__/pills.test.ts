@@ -15,6 +15,7 @@ import {
   cenaPillOptions,
   cenaPillsOn,
   holdMenuToHear,
+  isCenaPlatformWord,
   tintCenaIcon,
 } from '../pills'
 
@@ -306,4 +307,14 @@ describe('segurar um item do menu diz o nome (F9)', () => {
     stop()
     content.remove()
   })
+})
+
+test('voz do Zappy no menu: só as palavras da plataforma são fixas', () => {
+  expect(isCenaPlatformWord('zappy')).toBe(true)
+  expect(isCenaPlatformWord('gato')).toBe(true)
+  expect(isCenaPlatformWord('pose dois')).toBe(true)
+  expect(isCenaPlatformWord('para a direita')).toBe(true)
+  // O nome de um desenho ou som do projeto vai para a voz do aparelho.
+  expect(isCenaPlatformWord('meu-gatinho')).toBe(false)
+  expect(isCenaPlatformWord('')).toBe(false)
 })

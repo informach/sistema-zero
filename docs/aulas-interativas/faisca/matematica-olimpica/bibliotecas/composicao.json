@@ -142,78 +142,68 @@
     "faixa": "faisca",
     "dificuldade": "advanced",
     "existentes": 0,
-    "novas": 16,
+    "novas": 13,
     "atividades": [
       {
         "namespace": "sistemazero.matematica.olimpica",
-        "key": "mo.faisca.f-contar.advanced.1"
+        "key": "mo.faisca.jogo.advanced.01"
       },
       {
         "namespace": "sistemazero.matematica.olimpica",
-        "key": "mo.faisca.f-contar.advanced.2"
+        "key": "mo.faisca.jogo.advanced.02"
       },
       {
         "namespace": "sistemazero.matematica.olimpica",
-        "key": "mo.faisca.f-contar.advanced.3"
+        "key": "mo.faisca.jogo.advanced.03"
       },
       {
         "namespace": "sistemazero.matematica.olimpica",
-        "key": "mo.faisca.f-contar.advanced.4"
+        "key": "mo.faisca.jogo.advanced.04"
       },
       {
         "namespace": "sistemazero.matematica.olimpica",
-        "key": "mo.faisca.f-operar.advanced.1"
+        "key": "mo.faisca.jogo.advanced.05"
       },
       {
         "namespace": "sistemazero.matematica.olimpica",
-        "key": "mo.faisca.f-operar.advanced.2"
+        "key": "mo.faisca.jogo.advanced.06"
       },
       {
         "namespace": "sistemazero.matematica.olimpica",
-        "key": "mo.faisca.f-operar.advanced.3"
+        "key": "mo.faisca.jogo.advanced.07"
       },
       {
         "namespace": "sistemazero.matematica.olimpica",
-        "key": "mo.faisca.f-operar.advanced.4"
+        "key": "mo.faisca.jogo.advanced.08"
       },
       {
         "namespace": "sistemazero.matematica.olimpica",
-        "key": "mo.faisca.f-padrao.advanced.1"
+        "key": "mo.faisca.jogo.advanced.09"
       },
       {
         "namespace": "sistemazero.matematica.olimpica",
-        "key": "mo.faisca.f-forma.advanced.1"
+        "key": "mo.faisca.jogo.advanced.10"
       },
       {
         "namespace": "sistemazero.matematica.olimpica",
-        "key": "mo.faisca.f-caminho.advanced.1"
+        "key": "mo.faisca.jogo.advanced.11"
       },
       {
         "namespace": "sistemazero.matematica.olimpica",
-        "key": "mo.faisca.f-medida.advanced.1"
+        "key": "mo.faisca.jogo.advanced.12"
       },
       {
         "namespace": "sistemazero.matematica.olimpica",
-        "key": "mo.faisca.f-pistas.advanced.1"
-      },
-      {
-        "namespace": "sistemazero.matematica.olimpica",
-        "key": "mo.faisca.f-chance.advanced.1"
-      },
-      {
-        "namespace": "sistemazero.matematica.olimpica",
-        "key": "mo.faisca.f-tempo.advanced.1"
-      },
-      {
-        "namespace": "sistemazero.matematica.olimpica",
-        "key": "mo.faisca.f-montagem.advanced.1"
-      },
-      {
-        "namespace": "sistemazero.matematica.olimpica",
-        "key": "mo.faisca.oficina-pecas.advanced"
+        "key": "mo.faisca.jogo.advanced.13"
       }
     ],
-    "arquivos": ["matematica-faisca-avancado-01.json"],
-    "experienciasNovas": 1
+    "arquivos": ["matematica-faisca-avancado-02.json"],
+    "experienciasNovas": 0,
+    "versaoDoConteudo": 2,
+    "substitui": {
+      "arquivo": "matematica-faisca-avancado-01.json",
+      "atividades": 17,
+      "observacao": "As 17 atividades da versão 1 saem da composição, mas não são apagadas: tentativas e direitos continuam."
+    }
   }
 ]

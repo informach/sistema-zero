@@ -28,10 +28,11 @@ import {
   FUNDO_DO_MAPA,
   ICONE_DA_PARADA,
   ILHA_CURTA,
+  NOME_DO_NIVEL,
 } from './faisca-mapa-dados'
 
 /**
- * O mapa das bibliotecas da Faísca (canvas "Biblioteca", Básico e Intermediário, 15/12/2026):
+ * O mapa das bibliotecas da Faísca (canvas "Biblioteca", Básico, Intermediário e Avançado, 15/12/2026):
  * a barra (voltar, Matemática, o nível, o total de estrelas e o Ouvir), uma trilha só, contínua,
  * pelas três ilhas e o Desafio 3D, cada parada com o ícone do jogo, o número e 0 a 3 estrelas, e o
  * Zappy voando na parada de agora. Toda parada abre (a trilha não tranca).
@@ -100,6 +101,8 @@ export function falaDoMapa(paradas: readonly FaiscaParada[], situacoes: readonly
   const parada = agora === null ? null : paradas[agora]
   if (!parada) return 'Você fez a trilha inteira! Pode jogar de novo quando quiser.'
   const onde = `Eu estou ${nomeDaParada(parada)}!`
+  if (parada.level === 'avancado')
+    return `Nível Avançado! Aqui você inventa, acha todos e descobre quando eu erro. ${onde}`
   return parada.level === 'intermediario'
     ? `Nível Intermediário! Agora cada jogo junta duas ideias. ${onde}`
     : `Toque numa parada para brincar. ${onde}`
@@ -572,7 +575,7 @@ export function FaiscaMapaBarra({
               prefetch={false}
               aria-current={nivel.atual ? 'page' : undefined}
               className={cn(
-                'flex min-h-12 flex-auto items-center justify-center gap-1.5 rounded-[1.05rem] px-2 font-black text-[0.9375rem] sm:min-h-14 sm:px-4 sm:text-[1.0625rem] md:flex-none',
+                'flex min-h-12 min-w-12 flex-auto items-center justify-center gap-1.5 rounded-[1.05rem] px-2 font-black text-[0.9375rem] sm:min-h-14 sm:px-4 sm:text-[1.0625rem] md:flex-none',
                 nivel.atual ? 'bg-[#0f1a33] text-white shadow-[0_4px_0_#000]' : 'text-[#0f1a33]',
               )}
             >
@@ -581,7 +584,10 @@ export function FaiscaMapaBarra({
                   <span key={ponto} className="size-2 rounded-full bg-current" />
                 ))}
               </span>
-              {nivel.nome}
+              {/* Com os três níveis, no celular só o de agora mostra o nome (os outros, os pontinhos). */}
+              <span className={nivel.atual || niveis.length < 3 ? undefined : 'max-sm:sr-only'}>
+                {nivel.nome}
+              </span>
             </Link>
           ))}
         </nav>
@@ -725,7 +731,7 @@ export function FaiscaBibliotecaMapaTela({
   const nivel = faiscaTrilhaDasParadas(paradas).level
   return (
     <section
-      aria-label={`Mapa da biblioteca · ${nivel === 'intermediario' ? 'Intermediário' : 'Básico'}`}
+      aria-label={`Mapa da biblioteca · ${NOME_DO_NIVEL[nivel]}`}
       className="flex w-full flex-1 flex-col"
       style={{ background: FUNDO_DO_MAPA[nivel] }}
     >

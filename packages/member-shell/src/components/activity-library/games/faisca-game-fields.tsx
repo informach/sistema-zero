@@ -5,10 +5,12 @@ import type {
   FaiscaGameConfig,
   FaiscaGamePlay,
 } from '@sistemazero/core/activity-games'
+import { faiscaAvGame } from './av-jogos'
 import { CombinacoesGame } from './combinations-game'
 import { BalancaGame, BarquinhoGame, ColarGame, NinhosGame } from './counting-games'
 import { Cubos3dGame } from './cubes-game'
 import { DesenhoGame } from './drawing-game'
+import type { FaiscaRound } from './faisca-av-kit'
 import type { FaiscaGameMode } from './faisca-game-kit'
 import { CasasGame } from './houses-game'
 import { EspelhoGame } from './mirror-game'
@@ -40,6 +42,15 @@ export function FaiscaGameFields({
   onSay: (text: string) => void
 }>) {
   const play = state.play
+  /** Avançado: placa do Zappy, jeitos achados e “Achei todos” (fora da jogada). */
+  const round: FaiscaRound = {
+    verdict: state.verdict ?? null,
+    found: state.found ?? [],
+    done: state.done ?? 0,
+    onVerdict: (verdict) => onChange({ ...state, verdict }),
+    onFound: (found, reset) => onChange({ ...state, found: [...found], play: reset }),
+    onDone: (next) => onChange({ ...state, play: next ?? state.play, done: (state.done ?? 0) + 1 }),
+  }
   const common = {
     id,
     disabled: disabled || mode === 'still',
@@ -48,7 +59,10 @@ export function FaiscaGameFields({
     onSay,
     onPlay: (next: FaiscaGamePlay) => onChange({ ...state, play: next }),
     onDecide: (next: FaiscaGamePlay) => (onDecide ?? onChange)({ ...state, play: next }),
+    round,
   }
+  const avancado = faiscaAvGame(config, play, common)
+  if (avancado !== undefined) return avancado
   if (config.mechanic === 'ninhos' && play.mechanic === 'ninhos')
     return <NinhosGame {...common} config={config} play={play} />
   if (config.mechanic === 'barquinho' && play.mechanic === 'barquinho')
