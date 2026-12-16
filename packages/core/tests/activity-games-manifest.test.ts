@@ -95,8 +95,14 @@ test('o manifesto 02 da Faísca intermediário está em dia e cada jogo vira um 
   }
 })
 
-test('o manifesto do Avançado: 13 jogos publicáveis, nível avançado, sem solução na projeção', () => {
+const avancadoFile = resolve(
+  import.meta.dirname,
+  '../../../docs/aulas-interativas/faisca/matematica-olimpica/bibliotecas/importacao/matematica-faisca-avancado-02.json',
+)
+
+test('o manifesto do Avançado: em dia, 13 jogos publicáveis, nível avançado, sem solução na projeção', async () => {
   const manifest = createFaiscaAvancadoManifest()
+  expect(parseActivityManifestJson(await readFile(avancadoFile, 'utf8'))).toEqual(manifest)
   if (manifest.kind !== 'library') throw new Error('Esperava uma biblioteca.')
   expect(manifest.key).toBe(FAISCA_AVANCADO_LIBRARY_KEY)
   expect(manifest.contentVersion).toBe(FAISCA_AVANCADO_CONTENT_VERSION)

@@ -59,7 +59,7 @@ def generate():
             # A mesma identidade entra na biblioteca correspondente; o arquivo avulso é uma alternativa.
             keylib='matematica-'+band+'-'+['basico','intermediario','avancado'][lv]
             # A oficina antiga continua avulsa. A composição da Faísca v2 vem do catálogo de jogos.
-            if keylib not in ('matematica-faisca-basico', 'matematica-faisca-intermediario'):
+            if keylib not in ('matematica-faisca-basico', 'matematica-faisca-intermediario', 'matematica-faisca-avancado'):
                 out=folder(band)/'bibliotecas/importacao';files=sorted(out.glob(keylib+'-*.json'));last=files[-1];data=json.loads(last.read_text(encoding='utf-8'))
                 found=any(any(e['sourceNamespace']==NS and e['key']==key for e in json.loads(f.read_text(encoding='utf-8'))['activities']) for f in files)
                 if not found:
