@@ -42,6 +42,8 @@ export const cenaView3DSource = `
 
   // O lado de onde a câmera olha a mesa (45 graus): as peças do Molda viram para ela.
   var AZIMUTH = Math.PI / 4;
+  // Quanto a peça do Molda gira para o lado em que olha.
+  var TURN = 0.6;
   function cellCenter(col, row) { return { x: col - COLS / 2 + 0.5, z: row - ROWS / 2 + 0.5 }; }
 
   // As cores das cenas prontas: as duas cores do chão em casas e a da borda (a prancha P2 é o campo).
@@ -341,6 +343,7 @@ export const cenaView3DSource = `
         facing.rotation.y = AZIMUTH;
         facing.add(clone);
         it.root.add(facing);
+        it.facing = facing;
         // Uma peça com os movimentos parado e voar (o Zappy) bate as asas na mesa: parado no
         // lugar, voar enquanto anda. Sem esses nomes, a peça fica como veio.
         var anim = models.animator(clone, hit, { owner: 'o personagem "' + a.quem + '"' });
@@ -381,6 +384,10 @@ export const cenaView3DSource = `
       it.sprite.material.needsUpdate = true;
     }
     var tall = 1.1;
+    // O shader de Sprite usa o comprimento da escala e perde o sinal.
+    // Espelha a textura do personagem e do quadro atual, sem recriar a imagem.
+    hit.texture.repeat.x = a.flip ? -1 : 1;
+    hit.texture.offset.x = a.flip ? 1 : 0;
     it.sprite.scale.set(tall * Math.min(1.3, hit.aspect), tall * Math.min(1.3, hit.aspect) / hit.aspect, 1);
     it.sprite.visible = true;
   }
@@ -459,6 +466,13 @@ export const cenaView3DSource = `
       it.root.visible = a.visible || P.parado || dragging;
       updateSprite(a, it);
       updateFace(a, it);
+      // A peça do Molda olha um pouco para a direita da tela (16/12/2026, "olhos para o lado"):
+      // virada, o espelho de frente para a câmera e o giro para a esquerda. Sem o giro, o Zappy
+      // (simétrico, de frente) ficava igual depois do Virar.
+      if (it.facing) {
+        it.facing.scale.x = a.flip ? -1 : 1;
+        it.facing.rotation.y = AZIMUTH + (a.flip ? -TURN : TURN);
+      }
       if (it.anim) {
         var moving = a.dur > 0 && t - a.t0 < a.dur && hasClip(it, 'voar');
         it.anim.play(moving ? 'voar' : 'parado');

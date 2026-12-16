@@ -152,8 +152,11 @@ export const cenaView2DSource = `
       var sw = rect ? rect.sw : img.naturalWidth, sh = rect ? rect.sh : img.naturalHeight;
       // A5: a figura ocupa a casa (até 70% da largura e 72% da altura, com a grade no cenário inteiro).
       var scale = Math.min(CELL_W * 0.7 / sw, CELL_H * 0.72 / sh) * a.size * lift, dw = sw * scale, dh = sh * scale;
+      // Virado: a figura espelhada em volta do próprio meio (a carinha fica como está).
+      if (a.flip) { ctx.save(); ctx.translate(2 * p.x, 0); ctx.scale(-1, 1); }
       if (rect) ctx.drawImage(img, rect.sx, rect.sy, rect.sw, rect.sh, p.x - dw / 2, p.y - dh / 2, dw, dh);
       else ctx.drawImage(img, p.x - dw / 2, p.y - dh / 2, dw, dh);
+      if (a.flip) ctx.restore();
     } else {
       ctx.fillStyle = 'rgba(255,255,255,0.7)';
       ctx.beginPath();

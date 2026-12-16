@@ -93,6 +93,10 @@ export const CENA_ICONS = {
   poses: stroke(
     '<rect x="15" y="5" width="28" height="22" rx="4"/><rect x="5" y="15" width="30" height="27" rx="4" fill="#7b4fd6"/><circle cx="14" cy="24" r="3"/><path d="M8 38l8-7 6 5 5-4 8 7"/>',
   ),
+  // Virar: duas setas trocando de lado (o personagem passa a olhar para o outro lado).
+  virar: stroke(
+    '<path d="M8 16h28"/><path d="M30 10l6 6-6 6"/><path d="M40 32H12"/><path d="M18 26l-6 6 6 6"/>',
+  ),
   desenho2: stroke(
     '<rect x="6" y="8" width="36" height="32" rx="3"/><circle cx="24" cy="22" r="6"/><path d="M16 30l4 6M32 30l-4 6M24 28v8"/>',
   ),

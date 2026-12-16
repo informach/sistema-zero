@@ -148,6 +148,21 @@ try {
     }
     await page.close()
   }
+  // O texto do Ouvir não pode espremer a pergunta a ponto de o ônibus sumir abaixo da dobra.
+  const pequeno = await browser.newPage({
+    viewport: { width: 320, height: 568 },
+    reducedMotion: 'reduce',
+  })
+  await pequeno.goto(`${base}/?jogo=2&nivel=intermediario`, { waitUntil: 'networkidle' })
+  const viagemPequena = pequeno.getByRole('button', { name: 'Ver a viagem' })
+  await viagemPequena.waitFor()
+  const alvo = await viagemPequena.boundingBox()
+  if (!alvo || alvo.height < 44 || alvo.y + alvo.height > 568)
+    throw new Error('Ver a viagem precisa ficar visível com pelo menos 44px em 320 × 568')
+  if (await pequeno.evaluate(() => document.documentElement.scrollHeight > innerHeight + 1))
+    throw new Error('A rodada do ônibus rola em 320 × 568')
+  await pequeno.close()
+
   // Os 13 cartões do Intermediário no celular: testar no brinquedo, voltar, errar (ouve o porquê
   // daquela alternativa, vindo do avaliador) e acertar até poder concluir.
   let cartoes = 0

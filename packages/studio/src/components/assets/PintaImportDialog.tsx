@@ -47,7 +47,19 @@ export interface PintaImportDialogProps {
   onImported?: () => void
   /** Snapshot captured when reviewing this existing portable image. */
   initialTarget?: ProjectAsset
+  /**
+   * `cenario` (16/12/2026, o + da fileira de Cenários da Cena Viva): só os fundos e os mapas do
+   * Pinta, o desenho entra marcado como fundo (`ProjectAsset.background`) e a janela fecha depois
+   * de trazer. Um desenho que já está no projeto só ganha a marca.
+   */
+  purpose?: 'cenario'
 }
+
+/** Os papéis do Pinta que viram cenário (o fundo e o mapa desenhado inteiro). */
+const CENARIO_ROLES: ReadonlySet<StudioPintaDrawingSummary['role']> = new Set([
+  'background',
+  'tilemap',
+])
 
 /** Filtro puro da busca (nome + nome do jogo, sem acento/caixa). */
 export function filterPintaDrawings(
@@ -85,7 +97,9 @@ export function PintaImportDialog({
   onClose,
   onImported,
   initialTarget,
+  purpose,
 }: PintaImportDialogProps): JSX.Element {
+  const cenario = purpose === 'cenario'
   const t = useT()
   const adapter = useStudioPintaLibrary()
   const environment = useStudioRuntimeEnvironment()
@@ -215,6 +229,21 @@ export function PintaImportDialog({
       setError(t('pintaImport.image.sceneRuntimeUnavailable'))
       return
     }
+    // O cenário que já está no projeto (trazido antes como personagem): só ganha a marca de fundo.
+    const already = cenario && !recipe ? projectAssetFromCreation(initial, drawing.id) : null
+    if (already) {
+      const err = initial.updateAssetImage(already.id, {
+        dataUrl: already.dataUrl,
+        background: true,
+      })
+      if (err) {
+        setError(err)
+        return
+      }
+      onImported?.()
+      close()
+      return
+    }
     const expectedTarget = recipe
       ? structuredClone(initialTarget ?? projectPintaImageFromRecipe(initial, recipe) ?? null)
       : undefined
@@ -317,13 +346,15 @@ export function PintaImportDialog({
       // O MESMO "adicionar ao projeto" do Molda e da equipe (atualiza se já estiver lá).
       const err = result.asset.regional
         ? await state.importRegionalPintaMaterial(result.asset, signal)
-        : addPintaCreationToProject(state, result.asset, expectedTarget)
+        : addPintaCreationToProject(state, result.asset, expectedTarget, {
+            background: cenario || drawing.role === 'background',
+          })
       if (err) {
         setError(err)
         return
       }
       if (current()) onImported?.()
-      if (initialTarget && current()) close()
+      if ((initialTarget || cenario) && current()) close()
     } catch (cause) {
       if (current())
         setError(recipe && cause instanceof Error ? cause.message : t('pintaImport.importError'))
@@ -335,7 +366,12 @@ export function PintaImportDialog({
     }
   }
 
-  const visible = load.phase === 'ready' ? filterPintaDrawings(load.drawings, query) : []
+  const visible =
+    load.phase === 'ready'
+      ? filterPintaDrawings(load.drawings, query).filter(
+          (drawing) => !cenario || CENARIO_ROLES.has(drawing.role),
+        )
+      : []
   const selectedDrawing =
     load.phase === 'ready' ? load.drawings.find((item) => item.id === selectedDrawingId) : undefined
   const backToGallery = () => {
@@ -353,7 +389,7 @@ export function PintaImportDialog({
     <Modal
       open
       onClose={close}
-      title={t('pintaImport.title')}
+      title={t(cenario ? 'pintaImport.titleCenario' : 'pintaImport.title')}
       className="w-[680px] max-w-[92vw]"
       footer={
         <Button variant="ghost" size="sm" onClick={close}>
@@ -362,7 +398,9 @@ export function PintaImportDialog({
       }
     >
       <div className="flex flex-col gap-3">
-        <p className="text-sm text-sz-fg-soft">{t('pintaImport.subtitle')}</p>
+        <p className="text-sm text-sz-fg-soft">
+          {t(cenario ? 'pintaImport.subtitleCenario' : 'pintaImport.subtitle')}
+        </p>
 
         <input
           type="search"
@@ -487,7 +525,18 @@ export function PintaImportDialog({
                   <div className="flex min-h-8 items-center justify-end gap-2">
                     {/* An existing drawing is never added twice. Regional maps can
                         explicitly refresh their captured PNG, including on a new device. */}
-                    {python && !drawing.regionalWorld ? (
+                    {cenario ? (
+                      <Button
+                        variant="primary"
+                        size="sm"
+                        disabled={busyId !== null}
+                        onClick={() => void handleAdd(drawing)}
+                      >
+                        {busyId === drawing.id
+                          ? t('pintaImport.adding')
+                          : t('pintaImport.useAsScene')}
+                      </Button>
+                    ) : python && !drawing.regionalWorld ? (
                       <Button
                         variant="primary"
                         size="sm"

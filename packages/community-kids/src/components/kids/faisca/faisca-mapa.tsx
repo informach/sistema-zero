@@ -52,13 +52,14 @@ export function situacoesDaTrilha(
       feitas.add(attempt.activityId)
     else if (ABERTA.has(attempt.state)) abertas.add(attempt.activityId)
   }
-  let agora = false
+  // Uma criança pode começar por qualquer parada. O Zappy aponta para a jogada em curso,
+  // mesmo se houver uma parada anterior que ainda não foi iniciada.
+  let agora = paradas.some(
+    ({ item }) => !item.done && !feitas.has(item.activityId) && abertas.has(item.activityId),
+  )
   return paradas.map((parada) => {
     if (parada.item.done || feitas.has(parada.item.activityId)) return 'feita'
-    if (abertas.has(parada.item.activityId)) {
-      agora = true
-      return 'jogando'
-    }
+    if (abertas.has(parada.item.activityId)) return 'jogando'
     if (agora) return 'depois'
     agora = true
     return 'agora'
@@ -189,7 +190,7 @@ export function FaiscaMapa({
           </ol>
           <ZappyNoMapa
             desenho={desenho}
-            ponto={desenho.paradas[agora ?? paradas.length - 1] ?? null}
+            ponto={desenho.paradas[agora ?? paradas.length - 1]?.zappy ?? null}
             festa={agora === null}
           />
         </div>
@@ -432,26 +433,8 @@ function ZappyNoMapa({
   festa: boolean
 }) {
   if (!ponto) return null
-  const { tamanho, dx, dy } = desenho.zappy
-  // Ao lado, em cima ou embaixo da parada, onde há mais espaço: longe das outras e dentro do mapa.
-  const lugar = (deX: number, deY: number) => {
-    const x = ponto.x + deX
-    const y = ponto.y + deY
-    const fora =
-      x < tamanho / 2 ||
-      x > desenho.largura - tamanho / 2 ||
-      y < tamanho / 2 ||
-      y > desenho.altura - tamanho / 2
-    const perto = Math.min(
-      ...desenho.paradas
-        .filter((outro) => outro !== ponto)
-        .map((outro) => Math.hypot(outro.x - x, outro.y - y)),
-    )
-    return { x, y, nota: fora ? -1 : perto }
-  }
-  const { x, y } = [lugar(dx, dy), lugar(-dx, dy), lugar(0, -dx), lugar(0, dx)].reduce(
-    (melhor, cada) => (cada.nota > melhor.nota ? cada : melhor),
-  )
+  const { x, y } = ponto
+  const tamanho = desenho.tamanhoZappy
   return (
     <div
       aria-hidden="true"
@@ -644,7 +627,11 @@ export function useMapaDaBiblioteca(paradas: readonly FaiscaParada[] | null) {
     attempts: [],
     rodadas: new Map(),
   })
-  const ids = paradas?.map((parada) => parada.item.activityId).join(',') ?? ''
+  const ids =
+    paradas
+      ?.filter(({ item }) => !item.done)
+      .map((parada) => parada.item.activityId)
+      .join(',') ?? ''
   useEffect(() => {
     if (!ids) return
     const daTrilha = new Set(ids.split(','))
@@ -653,12 +640,20 @@ export function useMapaDaBiblioteca(paradas: readonly FaiscaParada[] | null) {
       const resposta = await fetch('/api/bibliotecas', { cache: 'no-store', signal: pedido.signal })
       if (!resposta.ok) return
       const casa = CasaSchema.parse(await resposta.json())
+      for (const attempt of casa.attempts) {
+        if (
+          !attempt.sharedSessionId &&
+          (attempt.state === 'completed' || attempt.state === 'closed_pending_validation')
+        )
+          daTrilha.delete(attempt.activityId)
+      }
       const abertas = casa.attempts.filter(
         (attempt) =>
           daTrilha.has(attempt.activityId) && !attempt.sharedSessionId && ABERTA.has(attempt.state),
       )
       const rodadas = new Map<string, number>()
-      await Promise.all(
+      // Uma resposta incompleta não apaga as demais paradas, as conclusões ou os níveis.
+      await Promise.allSettled(
         abertas.map(async (attempt) => {
           const visto = await fetch(`/api/bibliotecas/tentativas/${attempt.attemptId}`, {
             cache: 'no-store',
@@ -761,10 +756,12 @@ export function FaiscaBibliotecaMapaTela({
 export function FaiscaTrilhaBiblioteca({
   paradas,
   attempts,
+  rodadas,
   href,
 }: {
   paradas: readonly FaiscaParada[]
   attempts: readonly ActivityAttemptCard[]
+  rodadas?: ReadonlyMap<string, number>
   href: (item: Item) => string
 }) {
   const situacoes = situacoesDaTrilha(paradas, attempts)
@@ -772,7 +769,7 @@ export function FaiscaTrilhaBiblioteca({
     <FaiscaMapa
       paradas={paradas}
       situacoes={situacoes}
-      estrelas={estrelasDasParadas(paradas, situacoes)}
+      estrelas={estrelasDasParadas(paradas, situacoes, rodadas)}
       href={href}
       fala={falaDoMapa(paradas, situacoes)}
     />

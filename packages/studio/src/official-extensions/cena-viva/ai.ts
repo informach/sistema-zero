@@ -30,7 +30,7 @@ SZCenaViva.cena({
   sinal (sol|lua|coracao em com).
 - Comandos: andar(direita|esquerda|cima|baixo, 1 a 5), pular, irAte(quem), voltar,
   cara(feliz|triste|bravo|surpreso), mostrar(aparecer|sumir), tamanho(crescer|diminuir),
-  desenho(1|2), luz(acender|apagar), falar(gravação), som(palma|sino|bicho), nota(do|mi|sol),
+  desenho(1|2), virar(), luz(acender|apagar), falar(gravação), som(palma|sino|bicho), nota(do|mi|sol),
   repetir(2 a 4 ou "sempre", function () {…}), esperar(1 a 3), estrela, mudarCena(qual), fim.
 - Decisão: se(condicao, function () {…}); repetição: repetirAte(condicao, function () {…}).
   As únicas condições são "luz-acesa", "luz-apagada", "estrelas-0", "estrelas-1",

@@ -22,6 +22,7 @@ const CENA = [
   'sz_cv_mostrar',
   'sz_cv_tamanho',
   'sz_cv_desenho',
+  'sz_cv_virar',
   'sz_cv_luz',
   'sz_cv_som',
   'sz_cv_nota',

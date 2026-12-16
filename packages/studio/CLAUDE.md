@@ -27,6 +27,54 @@ só" (o mesmo modelo do Arquipélago).
   `parado` no lugar (o mixer é solto no `viewDispose`). Camada 3D maior; o 2D não mudou.
 - Playground: `?blocos=todos` dá o catálogo inteiro (sem ele, só o pacote essencial da faixa).
 
+## O bloco Virar da Cena Viva (16/12/2026)
+
+Pedido dela ("um bloco de flip pro personagem"). `sz_cv_virar` na gaveta Jeito (depois do Trocar
+pose), figura das duas setas trocando de lado (`CENA_ICONS.virar` no core), sem escolha: cada
+Virar espelha o personagem e o seguinte desfaz. Direto, sem animação. Motor: `a.flip` e o método
+de palco `flip`; o Começo e o Rodar desviram; `estado().personagens[].virado`. Vista 2D: o
+desenho espelhado em volta do próprio meio. Mesa 3D: a figura em pé com a escala x negativa e a
+peça do Molda pelo grupo `facing` (`scale.x = -1`, de frente para a câmera). Sem figura no balão de
+quem age (como o Trocar pose). Entrou no pacote essencial da Faísca e do Explorador sem subir a
+versão: o congelamento do members une as listas da mesma versão (`onConflictDoUpdate`), então
+bloco novo chega a quem já tinha o pacote; TIRAR um bloco exige versão nova. Catraca do 2D: 72.589
+(teto 73.150). Teste: "virar espelha o personagem" em `runtime.test.ts`.
+- **Olhos para o lado** (decisão dela, mesmo dia): de frente e simétricos, o Zappy e as artes
+  prontas ficavam iguais depois do Virar. Agora todos olham para a DIREITA: no core
+  (`cena-art/index.ts`) o olhar, o focinho e a boca puxados para a direita, olhos na estrela e na
+  lâmpada, o peixe virado e o foguete inclinado; no Zappy 2D (`zappyArt.ts`) as pupilas e os
+  brilhos dos dois olhos. Mesa 3D: a peça do Molda gira `TURN` (0,6 rad) para a direita da tela e,
+  virada, para a esquerda (`facing.rotation.y = AZIMUTH ± TURN`, com o espelho): o modelo do Zappy
+  é simétrico, e só o espelho não mudava nada.
+- **Endereço curto da arte no motor** (`cenaRuntimeArtUrl`, `runtime.ts`): aspas simples e só
+  `%#<>` e o espaço em código, no lugar do `svgDataUrl`. A arte maior passava do teto (73.378); com
+  o endereço curto a catraca ficou em **69.984** (teto 73.150 mantido). O teste confere que o
+  endereço volta à mesma imagem. O `svgDataUrl` do core não mudou (o Pensa e as telas usam).
+
+## Trazer um cenário: o + da fileira Cenários (16/12/2026)
+
+Pedido dela (o anexo com o + tracejado no fim dos Cenários). Só no palco 2D, só para quem edita.
+- **`ProjectAsset.background?: true`** marca um desenho FUNDO (só em imagem; o saneador de lista
+  fechada a preserva, o `addAsset`/`updateAssetImage` a aceitam, `addPintaCreationToProject(…,
+  {background})`). Nasce quando o Pinta traz um desenho com o papel `background` (por qualquer
+  caminho) e quando a criança escolhe pelo + dos Cenários. A Cena Viva trata como cenário o que
+  `isCenaSceneAsset` diz (`assetPicture.ts`: `scene` do Pinta Cenários OU `background`): o menu de
+  cenário dos blocos o oferece, o de quem faz e a bandeja do + dos personagens não.
+- **O caminho:** o + (`data-sz-cena-trazer-cenario`, `CenaArrumacao.tsx`) diz "Qual cenário?",
+  guarda os cenários de antes e pede `libraryImportPending: 'pinta-cenario'`. O `AssetsPanel`
+  abre o `PintaImportDialog` com `purpose="cenario"`: título "Trazer um cenário do Pinta", só os
+  papéis fundo e mapa, botão "Usar como cenário"; o desenho já no projeto só ganha a marca (sem
+  trazer de novo). Trazido, a janela do Pinta e a dos materiais fecham juntas, e o painel põe o
+  cenário NOVO como o do começo (`{acao: 'inicio'}` na fila de sempre). Fechar sem trazer desiste
+  (um desenho de depois não troca o começo).
+- Os Cenários quebram linha com 5 por linha (os 4 prontos e o +): um cenário a mais não alarga a
+  coluna nem empurra o + dos personagens para baixo.
+- ⚠️ Como o `capture`: um Estúdio de antes desta versão descarta a marca ao sanear (o cenário volta
+  a aparecer como personagem lá). Só a marca some; a imagem fica.
+- Testes: `CenaArrumacao.test.tsx` (o +, a escolha, a desistência), `PintaImportDialog.cases.tsx`
+  (o filtro, a marca, o já no projeto), `__tests__/sceneAssets.test.ts` (os menus dos blocos),
+  `projectAssets.test.ts` e `editableProjectValidation.test.ts` (ida e volta do disco).
+
 ## Blocos, palco e Estúdio da Faísca no desenho do canvas "Cena Viva: blocos e palco redesenhados" (15/12/2026)
 
 Decisão dela: blocos, palco e o Estúdio inteiro iguais ao canvas, com tudo branco no bloco (figura e

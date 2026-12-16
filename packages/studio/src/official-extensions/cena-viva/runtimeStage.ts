@@ -221,7 +221,7 @@ export const cenaStageShellSource = `
     P.actors = {};
     P.order = [];
     (info.actors || []).forEach(function (a) {
-      P.actors[a.quem] = { quem: a.quem, col: a.col, row: a.row, startCol: a.col, startRow: a.row, fromCol: a.col, fromRow: a.row, t0: 0, dur: 0, jump0: 0, jumpDur: 0, visible: true, size: 1, face: '', frame: 1 };
+      P.actors[a.quem] = { quem: a.quem, col: a.col, row: a.row, startCol: a.col, startRow: a.row, fromCol: a.col, fromRow: a.row, t0: 0, dur: 0, jump0: 0, jumpDur: 0, visible: true, size: 1, face: '', frame: 1, flip: false };
       P.order.push(a.quem);
     });
     P.escolhido = isName(info.escolhido) && P.actors[info.escolhido] ? info.escolhido : (P.order[0] || '');
@@ -328,7 +328,7 @@ export const cenaStageShellSource = `
       var a = P.actors[name];
       a.col = a.fromCol = a.startCol;
       a.row = a.fromRow = a.startRow;
-      a.dur = 0; a.jumpDur = 0; a.visible = true; a.size = 1; a.face = ''; a.frame = 1; a.trail = [];
+      a.dur = 0; a.jumpDur = 0; a.visible = true; a.size = 1; a.face = ''; a.frame = 1; a.flip = false; a.trail = [];
     });
     P.agindo = null;
     P.light = P.info ? P.info.light !== false : true;
@@ -527,6 +527,7 @@ export const cenaStageShellSource = `
     visible: function (name, on) { var a = P && P.actors[name]; if (a) a.visible = !!on; return 0; },
     size: function (name, size) { var a = P && P.actors[name]; if (a) a.size = size; return 0; },
     frame: function (name, frame) { var a = P && P.actors[name]; if (a) a.frame = frame; return 0; },
+    flip: function (name, on) { var a = P && P.actors[name]; if (a) a.flip = !!on; return 0; },
     light: function (on) { if (P) P.light = !!on; return 0; },
     scene: function (name) { if (P) P.scene = name; return 0; },
     stars: setStars,
