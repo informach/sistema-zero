@@ -316,9 +316,14 @@ export function CommunityTopBar({
               href="/"
               prefetch={false}
               aria-label="Início"
-              className="flex shrink-0 items-center"
+              className="flex min-w-0 items-center"
             >
-              <SystemLogo system="familia" surface="escuro" priority className="h-[18px] w-auto" />
+              <SystemLogo
+                system="familia"
+                surface="escuro"
+                priority
+                className="h-[18px] w-auto max-w-full object-contain"
+              />
             </Link>
             <div className="flex shrink-0 items-center gap-2">
               <Link
@@ -395,7 +400,9 @@ export function CommunityTabs({
     <nav
       ref={navigation}
       aria-label="Principal"
-      style={{ gridTemplateColumns: `repeat(${tabs.length}, minmax(0, 1fr))` }}
+      style={{
+        gridTemplateColumns: `repeat(${tabs.length - 1}, minmax(0, 1fr)) minmax(max-content, 1fr)`,
+      }}
       className={cn(
         'fixed inset-x-0 bottom-0 z-40 grid border-border border-t bg-card px-1 pt-1.5 pb-[calc(0.55rem+env(safe-area-inset-bottom))]',
         lesson ? 'md:hidden' : 'lg:hidden',

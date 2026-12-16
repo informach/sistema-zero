@@ -420,10 +420,11 @@ export function ActivityPlayer({
     if (fresh && faisca && OPEN.includes(view.attempt.state)) setWin(fresh)
   }, [view.steps, view.attempt.state, faisca])
   // Quem parou e guardou volta jogando: a pausa da tela de jogo se desfaz sozinha ao abrir.
-  const resumed = useRef(false)
+  // Só a pausa que veio na abertura. A que acabamos de gravar ao sair precisa permanecer.
+  const resumeOnOpen = useRef(initial.attempt.state === 'paused')
   useEffect(() => {
-    if (!faisca || resumed.current || attempt.state !== 'paused') return
-    resumed.current = true
+    if (!faisca || !resumeOnOpen.current || attempt.state !== 'paused') return
+    resumeOnOpen.current = false
     void run(() => api.resume(attempt.id, attempt.version))
   }, [faisca, attempt.state, attempt.id, attempt.version, api, run])
   const roundsDone = rounds.filter((entry) => entry.done).length
@@ -434,10 +435,11 @@ export function ActivityPlayer({
       ? workspace.interaction.prompt
       : view.content.startingInstructions
   async function leave(chrome: FaiscaGameChrome) {
-    if (open && attempt.state !== 'paused' && !interactionDirty)
-      await run(() => api.pause(attempt.id, attempt.version))
+    if (busy) return
+    const shouldPause = open && attempt.state !== 'paused' && !interactionDirty
+    const result = shouldPause ? await run(() => api.pause(attempt.id, attempt.version)) : view
     setPanel(null)
-    chrome.onExit()
+    if (result) chrome.onExit()
   }
   if (faisca && attempt.state === 'completed')
     return (
@@ -445,7 +447,13 @@ export function ActivityPlayer({
         <h1 id="atividade-titulo" className="sr-only">
           {view.activityTitle}
         </h1>
-        {faisca.finish(view)}
+        {faisca.finish(view, {
+          busy,
+          playAgain: async () => {
+            const next = await run(() => api.restart(attempt.id, attempt.version))
+            if (next) onRestarted?.(next.attempt.id)
+          },
+        })}
       </section>
     )
 
@@ -532,6 +540,14 @@ export function ActivityPlayer({
         >
           {message.text}
         </p>
+      ) : null}
+      {faisca && attempt.state === 'paused' && !busy && !versionConflict ? (
+        <Button
+          className="min-h-14 rounded-full"
+          onClick={() => run(() => api.resume(attempt.id, attempt.version))}
+        >
+          Retomar o jogo
+        </Button>
       ) : null}
       {interactive && versionConflict ? (
         <div className="flex flex-wrap items-center gap-3 rounded-2xl border border-border bg-card p-4">
@@ -693,6 +709,7 @@ export function ActivityPlayer({
               onBusy={setBusy}
               onDirty={setInteractionDirty}
               comoConferiu={comoConferiu}
+              preencherJogo={Boolean(faisca)}
             />
           ) : null}
           {gameMode && currentRound?.done && nextRound && !win ? (
@@ -1000,6 +1017,7 @@ export function ActivityPlayer({
         <FaiscaRoundWin
           round={winIndex + 1}
           last={allDone}
+          message={view.interactions?.find((item) => item.stepId === win)?.feedback}
           busy={busy}
           onClose={() => setWin(null)}
           onNext={() => {

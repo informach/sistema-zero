@@ -451,3 +451,18 @@
   transition: none;
   translate: none;
 }
+
+/* ============================================================
+   A TELA DE JOGO DA FAÍSCA (canvas "A tela é o jogo", 15/12/2026): enquanto a abertura, as
+   rodadas ou o fim de um jogo estão abertos (`FaiscaTelaDeJogo` marca o <html>), o menu do Kids
+   sai: a barra da esquerda, a de cima e a de abas do celular. O aviso de tempo de uso, as festas
+   e a faixa do suporte ficam fora da linha do menu e continuam aparecendo. Fora de camada, para
+   vencer as utilitárias do `<main>` (o `pb-24` da barra de abas).
+   ============================================================ */
+html[data-faisca-tela-cheia] .kids-shell-row > :not(:has(> main)),
+html[data-faisca-tela-cheia] .kids-shell-row > :has(> main) > :not(main) {
+  display: none;
+}
+html[data-faisca-tela-cheia] #main-content {
+  padding-bottom: 0;
+}

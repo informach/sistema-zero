@@ -156,6 +156,26 @@ await runFamiliaComponentBrowser(
     )
     await page.screenshot({ path: join(artifacts, 'inicio-com-filhos-390.png'), fullPage: true })
 
+    // O símbolo da marca cede espaço antes de empurrar o avatar para fora da tela.
+    for (const width of [320, 360, 375]) {
+      await page.setViewportSize({ width, height: 844 })
+      assert.equal(
+        await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth),
+        true,
+        `sem rolagem lateral a ${width}px`,
+      )
+      const avatar = page.getByRole('link', { name: 'Você: conta, ajuda e mais' })
+      assert.ok(await avatar.evaluate((el) => el.getBoundingClientRect().right <= innerWidth))
+      const tabs = page.getByRole('navigation', { name: 'Principal' }).getByRole('link')
+      assert.equal(await tabs.count(), 5)
+      assert.ok(
+        await tabs
+          .locator('span')
+          .evaluateAll((labels) => labels.every((label) => label.scrollWidth <= label.clientWidth)),
+        `abas sem cortes a ${width}px`,
+      )
+    }
+
     // Sem perfil de criança: o Família é todo da pessoa.
     await page.setViewportSize({ width: 1440, height: 1000 })
     await page.goto(`${origin}/?crianca=nao`)

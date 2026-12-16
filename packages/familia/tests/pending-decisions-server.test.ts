@@ -15,6 +15,6 @@ test('a soma das decisões que esperam pelo responsável', async () => {
     child.exited,
   ])
   if (code !== 0) throw new Error(`${output}\n${errors}`)
-  expect(output + errors).toContain('2 pass')
+  expect(output + errors).toContain('3 pass')
   expect(code).toBe(0)
 }, 30_000)

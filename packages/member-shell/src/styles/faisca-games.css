@@ -45,6 +45,33 @@
     animation: fg-voa 0.7s ease-out 0.5s both;
   }
 
+  /* A prévia da abertura: a mãozinha que passeia pelas peças e toca nelas. */
+  .fg-mao {
+    z-index: 2;
+    transition: translate 0.9s cubic-bezier(0.45, 0, 0.25, 1);
+  }
+  .fg-toque {
+    animation: fg-toque 0.5s ease-in-out 0.95s both;
+    transform-origin: 30% 10%;
+  }
+
+  /* O confete que cai na tela de fim. */
+  .fg-confete {
+    animation: fg-cai 3.2s linear infinite;
+  }
+  .fg-confete-2 {
+    animation-duration: 2.7s;
+    animation-delay: 0.6s;
+  }
+  .fg-confete-3 {
+    animation-duration: 3.6s;
+    animation-delay: 0.2s;
+  }
+  .fg-confete-4 {
+    animation-duration: 2.9s;
+    animation-delay: 1.1s;
+  }
+
   /* Celebração: cinco estrelas que sobem a partir do centro. */
   .fg-star {
     animation: fg-star 1.1s ease-out forwards;
@@ -175,6 +202,29 @@
   }
 }
 
+@keyframes fg-toque {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  45% {
+    transform: scale(0.82) translateY(4px);
+  }
+}
+@keyframes fg-cai {
+  0% {
+    transform: translateY(-20px) rotate(0);
+    opacity: 0;
+  }
+  10% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(100vh) rotate(320deg);
+    opacity: 0.2;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .fg-voa,
   .fg-voa-2,
@@ -184,8 +234,15 @@
   .fg-hop,
   .fg-float,
   .fg-agora,
+  .fg-toque,
   .fg-star {
     animation: none;
+  }
+  .fg-confete {
+    display: none;
+  }
+  .fg-mao {
+    transition: none;
   }
   .fg-star {
     opacity: 0;

@@ -25,8 +25,10 @@ import {
   Worm,
 } from 'lucide-react'
 import {
+  createContext,
   type ReactNode,
   type PointerEvent as ReactPointerEvent,
+  useContext,
   useEffect,
   useRef,
   useState,
@@ -232,7 +234,7 @@ export function GameButton({
   onClick: () => void
   disabled?: boolean
   pressed?: boolean
-  tone?: 'sky' | 'amber' | 'green' | 'rose' | 'violet'
+  tone?: 'sky' | 'amber' | 'green' | 'rose' | 'violet' | 'ilha'
   className?: string
 }>) {
   const tones = {
@@ -241,6 +243,8 @@ export function GameButton({
     green: 'bg-emerald-500 shadow-[0_5px_0_#047857]',
     rose: 'bg-rose-500 shadow-[0_5px_0_#be123c]',
     violet: 'bg-violet-500 shadow-[0_5px_0_#5b21b6]',
+    // A cor da ilha da tela de jogo (o host põe as variáveis); sem elas, o verde de sempre.
+    ilha: 'bg-[var(--fg-ilha,#10b981)] shadow-[0_8px_0_var(--fg-ilha-escura,#047857)]',
   }
   return (
     <button
@@ -266,7 +270,14 @@ export function GameButton({
  * Arraste com ponteiro que termina num alvo `[data-fg-drop]`. É sempre um atalho: os jogos
  * oferecem tocar-e-tocar (e teclado) para a mesma ação.
  */
+/**
+ * Quanto o palco aumentou o desenho (a área do jogo cresce até o fim da tela). O arraste divide
+ * o movimento do dedo por ela, para a peça acompanhar o dedo.
+ */
+export const FaiscaEscala = createContext(1)
+
 export function useFaiscaDrag(onDrop: (item: string, target: string) => void) {
+  const escala = useContext(FaiscaEscala)
   const [dragging, setDragging] = useState<{ item: string; dx: number; dy: number } | null>(null)
   const start = useRef<{ x: number; y: number; moved: boolean } | null>(null)
   const suppress = useRef(false)
@@ -291,7 +302,7 @@ export function useFaiscaDrag(onDrop: (item: string, target: string) => void) {
         const dy = event.clientY - origin.y
         if (!origin.moved && Math.hypot(dx, dy) < 8) return
         origin.moved = true
-        setDragging({ item, dx, dy })
+        setDragging({ item, dx: dx / escala, dy: dy / escala })
       },
       onPointerUp(event: ReactPointerEvent<HTMLElement | SVGElement>) {
         const origin = start.current

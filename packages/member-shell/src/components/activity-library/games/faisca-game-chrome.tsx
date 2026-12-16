@@ -24,8 +24,14 @@ export type FaiscaGameChrome = Readonly<{
   onExit: () => void
   /** O conteúdo da gaveta "Para o adulto", com o andamento das rodadas. */
   adult: (progress: Readonly<{ done: number; total: number }>) => ReactNode
-  /** A tela de fim, com a tentativa concluída. */
-  finish: (view: ActivityPlayerView) => ReactNode
+  /**
+   * A tela de fim, com a tentativa concluída. `playAgain` recomeça do zero e volta direto à
+   * rodada 1 (uma tentativa nova, sem passar pela abertura).
+   */
+  finish: (
+    view: ActivityPlayerView,
+    actions: Readonly<{ playAgain: () => void; busy: boolean }>,
+  ) => ReactNode
 }>
 
 export const FAISCA_ILHA_PADRAO = {
@@ -41,7 +47,15 @@ const ILHA_LINHA = 'var(--fg-ilha-linha, #9fd8b8)'
 
 type Round = Readonly<{ id: string; done: boolean; current: boolean }>
 
-/** A barra de jogo: voltar, a parada, as estrelas das rodadas, o adulto e o Ouvir. */
+/** O Ouvir amarelo da barra (só o ícone no celular, como no canvas). */
+export const FAISCA_OUVIR_BARRA =
+  'min-h-14 shrink-0 gap-2 !rounded-[1.1rem] !border-0 !bg-[#ffc02e] px-5 font-black !text-[#0f1a33] text-xl shadow-[0_6px_0_#b98100] hover:!bg-[#ffcb52] max-sm:w-14 max-sm:px-0 sm:min-h-[4.25rem] sm:!rounded-[1.4rem] [&>svg]:size-6 max-sm:[&>span]:sr-only'
+
+/**
+ * A barra de jogo, numa linha só (canvas "A tela é o jogo"). Na abertura: voltar, a parada,
+ * "Para o adulto" e o Ouvir; no celular o adulto desce para baixo do "Vamos!" (quem hospeda põe).
+ * Na rodada: sair, a parada (só no computador), as estrelas, o adulto (só no computador) e o Ouvir.
+ */
 export function FaiscaGameBar({
   title,
   stop,
@@ -64,59 +78,53 @@ export function FaiscaGameBar({
   onSelect?: (id: string) => void
   disabled?: boolean
 }>) {
+  const inGame = Boolean(rounds)
   return (
-    <div className="flex flex-wrap items-center gap-2 sm:gap-3" data-faisca-bar>
+    <div className="flex items-center gap-2 sm:gap-3.5" data-faisca-bar>
       <button
         type="button"
         onClick={onExit}
         aria-label={exitLabel}
-        className="grid size-14 shrink-0 place-items-center rounded-[1.1rem] bg-white text-[#0f1a33] sm:order-1 sm:size-16"
+        className="grid size-14 shrink-0 place-items-center rounded-[1.1rem] bg-white text-[#0f1a33] sm:size-[4.25rem] sm:rounded-[1.4rem]"
         style={{ boxShadow: `0 5px 0 ${ILHA_LINHA}` }}
       >
-        <ArrowLeft className="size-7" strokeWidth={3} aria-hidden />
+        <ArrowLeft className="size-7 sm:size-8" strokeWidth={3} aria-hidden />
       </button>
       <div
-        className="flex min-h-14 min-w-0 flex-1 items-center gap-2 rounded-[1.1rem] py-1.5 pr-4 pl-1.5 text-white sm:order-2 sm:min-h-16 sm:flex-none"
+        className={cn(
+          'min-h-14 min-w-0 items-center gap-2 rounded-[1.1rem] py-1.5 pr-3 pl-1.5 text-white sm:min-h-[4.25rem] sm:flex-none sm:gap-3 sm:rounded-[1.5rem] sm:pr-5 sm:pl-2',
+          inGame ? 'hidden sm:flex' : 'flex flex-1',
+        )}
         style={{ background: ILHA, boxShadow: `0 5px 0 ${ILHA_ESCURA}` }}
       >
         {stop.number !== null ? (
           <span
-            className="sz-display grid size-11 shrink-0 place-items-center rounded-xl bg-white text-2xl sm:size-12"
+            className="sz-display grid size-11 shrink-0 place-items-center rounded-[0.9rem] bg-white text-2xl sm:size-[3.25rem] sm:rounded-[1.05rem] sm:text-[1.8rem]"
             style={{ color: ILHA }}
           >
             {stop.number}
           </span>
         ) : null}
         <span className="flex min-w-0 flex-col">
-          {stop.eyebrow ? (
-            <span className="hidden truncate font-black text-xs uppercase tracking-[0.06em] opacity-90 sm:block">
+          {stop.eyebrow && !inGame ? (
+            <span className="hidden truncate font-black text-[0.8rem] uppercase tracking-[0.06em] opacity-90 sm:block">
               {stop.eyebrow}
             </span>
           ) : null}
-          <span className="sz-display break-words text-lg leading-tight sm:text-2xl">{title}</span>
+          <span className="sz-display break-words text-lg leading-[1.05] sm:text-[1.65rem]">
+            {title}
+          </span>
         </span>
       </div>
-      <button
-        type="button"
-        onClick={onAdult}
-        aria-label="Para o adulto"
-        className="flex min-h-12 shrink-0 items-center gap-2 rounded-2xl bg-white px-3 font-extrabold text-[#33405c] text-sm sm:order-4 sm:px-4"
-        style={{ boxShadow: `0 0 0 2px ${ILHA_LINHA}` }}
-      >
-        <Users className="size-5" aria-hidden />
-        <span className="hidden md:inline">Para o adulto</span>
-      </button>
-      {/* No celular, as estrelas e o Ouvir descem para a segunda linha. */}
-      <span aria-hidden className="basis-full sm:hidden" />
       {rounds ? (
-        <nav aria-label="Rodadas" className="flex flex-1 justify-center sm:order-3">
+        <nav aria-label="Rodadas" className="flex min-w-0 flex-1 justify-center">
           <ol className="m-0 flex list-none items-center p-0">
             {rounds.map((round, index) => (
               <li key={round.id} className="flex items-center">
                 {index ? (
                   <span
                     aria-hidden
-                    className="h-1.5 w-5 rounded-full sm:w-8"
+                    className="h-1.5 w-3 rounded-full min-[400px]:w-4 sm:h-2 sm:w-8"
                     style={{ background: round.done || round.current ? ILHA : ILHA_LINHA }}
                   />
                 ) : null}
@@ -126,13 +134,13 @@ export function FaiscaGameBar({
                   aria-label={`Rodada ${index + 1}${round.done ? ', feita' : round.current ? ', agora' : ''}`}
                   disabled={disabled}
                   onClick={() => onSelect?.(round.id)}
-                  className="grid size-12 place-items-center rounded-full bg-white disabled:cursor-default sm:size-14 aria-[current=step]:ring-4 aria-[current=step]:ring-[#ffc02e]"
-                  style={{ boxShadow: `0 4px 0 ${ILHA_LINHA}` }}
+                  className="grid size-12 place-items-center rounded-full bg-white disabled:cursor-default sm:size-[3.75rem] aria-[current=step]:ring-4 aria-[current=step]:ring-[#ffc02e] sm:aria-[current=step]:ring-[5px]"
+                  style={{ boxShadow: `0 5px 0 ${round.current ? '#b98100' : ILHA_LINHA}` }}
                 >
                   <Star
                     aria-hidden
                     className={cn(
-                      'size-8 sm:size-9',
+                      'size-8 sm:size-10',
                       round.done ? 'fill-[#ffc02e] text-[#b98100]' : 'text-slate-300',
                     )}
                     strokeWidth={1.6}
@@ -143,21 +151,32 @@ export function FaiscaGameBar({
           </ol>
         </nav>
       ) : (
-        <span className="flex-1 sm:order-3" />
+        <span className="hidden flex-1 sm:block" />
       )}
-      <ZappyOuvirButton
-        textos={listen}
-        className="fx-ouvir min-h-12 shrink-0 px-4 sm:order-5 sm:min-h-16"
-      />
+      <button
+        type="button"
+        onClick={onAdult}
+        aria-label="Para o adulto"
+        className={cn(
+          'hidden shrink-0 items-center justify-center gap-2 rounded-[1.1rem] bg-white font-extrabold text-[#33405c] sm:flex',
+          inGame ? 'size-14' : 'min-h-14 px-4 text-base',
+        )}
+        style={{ boxShadow: `0 0 0 2px ${ILHA_LINHA}` }}
+      >
+        <Users className="size-6" aria-hidden />
+        {inGame ? null : <span>Para o adulto</span>}
+      </button>
+      <ZappyOuvirButton textos={listen} className={FAISCA_OUVIR_BARRA} />
     </div>
   )
 }
 
-/** A festa da rodada: a estrela que voa, o Zappy e o próximo passo. */
+/** A festa da rodada: a estrela que voa, o Zappy com a fala da rodada e o próximo passo. */
 export function FaiscaRoundWin({
   round,
   last,
   busy,
+  message,
   onNext,
   onFinish,
   onClose,
@@ -165,15 +184,19 @@ export function FaiscaRoundWin({
   round: number
   last: boolean
   busy: boolean
+  /** O que o Zappy disse no acerto ("Isso! Três e mais dois: cinco sapos."). */
+  message?: string | null
   onNext: () => void
   onFinish: () => void
   onClose: () => void
 }>) {
   const ref = useModalA11y<HTMLDivElement>({ open: true, onClose })
+  const fala =
+    message?.trim() || (last ? 'Você ganhou a última estrela!' : 'Você ganhou uma estrela!')
   return (
     <div
       className="fixed inset-0 z-50 flex items-center justify-center p-5"
-      style={{ background: `color-mix(in srgb, ${ILHA} 95%, transparent)` }}
+      style={{ background: `color-mix(in srgb, ${ILHA} 92%, transparent)` }}
       role="presentation"
     >
       <div
@@ -182,40 +205,44 @@ export function FaiscaRoundWin({
         role="dialog"
         aria-modal="true"
         aria-label={`Rodada ${round} feita`}
-        className="flex w-full max-w-xl flex-col items-center gap-5 text-center text-white outline-none"
+        className="flex w-full max-w-3xl flex-col items-center gap-5 text-center text-white outline-none sm:gap-6"
       >
         <Star
           aria-hidden
           className="fg-voa size-36 fill-[#ffc02e] text-[#b98100] sm:size-44"
           strokeWidth={1}
         />
-        <div className="flex flex-wrap items-center justify-center gap-3">
-          <ZappyStill expression="celebrating" className="fg-hop size-24 sm:size-28" />
-          <p className="sz-display text-3xl leading-tight sm:text-5xl" aria-live="polite">
-            {last ? 'Você ganhou a última estrela!' : 'Você ganhou uma estrela!'}
+        <div className="flex flex-col items-center gap-3 sm:flex-row sm:gap-5 sm:text-left">
+          <ZappyStill
+            expression="celebrating"
+            className="fg-hop size-24 shrink-0 sm:size-[7.5rem]"
+          />
+          <p className="sz-display text-3xl leading-[1.1] sm:text-[2.6rem]" aria-live="polite">
+            {fala}
           </p>
         </div>
+        <ZappyOuvirButton textos={[fala]} rotulo="Ouvir o Zappy" className={FAISCA_OUVIR_BARRA} />
         {last ? (
           <button
             type="button"
-            className="fx-botao fx-botao--g w-full sm:w-auto"
-            style={{ background: '#ffc02e', color: '#0f1a33', boxShadow: '0 7px 0 #b98100' }}
+            className="fx-botao fx-botao--g w-full sm:w-auto sm:px-10"
+            style={{ background: '#ffc02e', color: '#0f1a33', boxShadow: '0 9px 0 #b98100' }}
             disabled={busy}
             aria-busy={busy}
             onClick={onFinish}
           >
-            <Star className="size-8 fill-current" aria-hidden />
+            <Star className="size-9 fill-current" aria-hidden />
             <span>{busy ? 'Guardando...' : 'Ver as estrelas'}</span>
           </button>
         ) : (
           <button
             type="button"
-            className="fx-botao fx-botao--g w-full sm:w-auto"
-            style={{ background: '#ffc02e', color: '#0f1a33', boxShadow: '0 7px 0 #b98100' }}
+            className="fx-botao fx-botao--g w-full sm:w-auto sm:px-10"
+            style={{ background: '#ffc02e', color: '#0f1a33', boxShadow: '0 9px 0 #b98100' }}
             disabled={busy}
             onClick={onNext}
           >
-            <Play className="size-8 fill-current" aria-hidden />
+            <Play className="size-9 fill-current" aria-hidden />
             <span>Próxima rodada</span>
           </button>
         )}
