@@ -25,6 +25,7 @@ import {
   Worm,
 } from 'lucide-react'
 import {
+  type CSSProperties,
   createContext,
   type ReactNode,
   type PointerEvent as ReactPointerEvent,
@@ -247,6 +248,7 @@ export function GameButton({
   pressed,
   tone = 'sky',
   className,
+  style,
 }: Readonly<{
   children: ReactNode
   label: string
@@ -255,6 +257,7 @@ export function GameButton({
   pressed?: boolean
   tone?: 'sky' | 'amber' | 'green' | 'rose' | 'violet' | 'ilha'
   className?: string
+  style?: CSSProperties
 }>) {
   const tones = {
     sky: 'bg-sky-500 shadow-[0_5px_0_#0369a1]',
@@ -273,6 +276,7 @@ export function GameButton({
       title={label}
       disabled={disabled}
       onClick={onClick}
+      style={style}
       className={cn(
         'inline-flex min-h-14 min-w-14 items-center justify-center gap-2 rounded-full px-4 font-bold text-white transition active:translate-y-1 active:shadow-none disabled:opacity-50',
         tones[tone],

@@ -6,6 +6,7 @@ import {
   type FaiscaGameConfig,
   faiscaGameDecides,
   faiscaGameHasCheckButton,
+  isExploradorGame,
 } from '@sistemazero/core/activity-games'
 import { ArrowLeft, Check, Lightbulb, RotateCcw, Star, ToyBrick } from 'lucide-react'
 import { type RefObject, useEffect, useLayoutEffect, useRef, useState } from 'react'
@@ -224,6 +225,14 @@ export function FaiscaGameStage({
   const painel = useRef<HTMLDivElement>(null)
   const dentro = useRef<HTMLDivElement>(null)
   const area = usePreencher(preencher, passed, palco, painel, dentro)
+  /**
+   * No Explorador o palco encolhe bastante no celular em pé: os botões do cartão crescem na mesma
+   * medida para não ficarem com menos de 44 px na tela. A Faísca não muda.
+   */
+  const alvoDoCartao =
+    isExploradorGame(config) && area && area.escala < 44 / 56
+      ? { minHeight: Math.ceil(44 / area.escala) }
+      : undefined
   const marks = new Set(!delayed && result?.result === 'not_yet' ? (result.marks ?? []) : [])
   const locked = disabled || readOnly || passed
   /** Cada mudança do jogo: a que decide já confere (no brinquedo do cartão, nada confere). */
@@ -316,6 +325,7 @@ export function FaiscaGameStage({
                       <GameButton
                         label="Voltar ao cartão"
                         tone="violet"
+                        style={alvoDoCartao}
                         onClick={() => setView('cartao')}
                       >
                         <ArrowLeft className="size-6" aria-hidden="true" /> Voltar ao cartão
@@ -324,6 +334,7 @@ export function FaiscaGameStage({
                       <GameButton
                         label="Testar no brinquedo"
                         tone="violet"
+                        style={alvoDoCartao}
                         disabled={locked}
                         onClick={() => {
                           setSaid(null)
