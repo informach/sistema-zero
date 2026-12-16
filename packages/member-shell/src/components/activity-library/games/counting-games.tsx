@@ -727,6 +727,7 @@ function ViagemGame({
   const people = countAt(step)
   const seats = Math.max(4, ...Array.from({ length: last + 1 }, (_, k) => countAt(k)))
   const who = bus ? 'pessoas' : 'sapos'
+  const question = bus ? 'Quantas pessoas no fim?' : 'Quantos sapos no fim?'
   const figure = (index: number) =>
     bus ? <Passenger index={index} /> : <Frog className="h-8 w-10" />
   const sayStop = (k: number) => {
@@ -741,7 +742,7 @@ function ViagemGame({
    */
   const travel = () => {
     if (mode === 'play' && play.answer === null) {
-      onSay(`Primeiro escolha uma carta: quant${bus ? 'as' : 'os'} ${who} no fim?`)
+      onSay(`Primeiro escolha uma carta. ${question}`)
       return
     }
     const chosen = play
@@ -891,7 +892,7 @@ function ViagemGame({
           value={play.answer}
           disabled={disabled || (back ? step !== first : touring)}
           marks={marks}
-          label={back ? 'Quantas havia antes?' : `Quantos ${who} no fim?`}
+          label={back ? (bus ? 'Quantas havia antes?' : 'Quantos havia antes?') : question}
           onPick={(answer) => {
             onPlay({ ...play, answer })
             if (!back) onSay('Agora aperte Ver a viagem!')
