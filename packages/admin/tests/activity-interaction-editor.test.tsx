@@ -507,3 +507,57 @@ test('jogo da Faísca: as 39 rodadas do Avançado carregam, valem e o cartão co
     await editor.close()
   }
 })
+
+test('jogo do Explorador: as rodadas prontas do catálogo carregam, valem e o cartão aceita formas e setas', async () => {
+  const { EXPLORADOR_BASICO_ACTIVITIES } = await import(
+    '@sistemazero/core/activity-games/catalog-explorador'
+  )
+  const { FAISCA_BASICO_ACTIVITIES } = await import('@sistemazero/core/activity-games/catalog')
+  const { cardKindsFor } = await import(
+    '../src/app/admin/bibliotecas/activity-faisca-game-intermediario'
+  )
+  const editor = await mount(template('explicar-caminho'))
+  try {
+    await editor.change('interaction-kind', 'faisca_game')
+    // Um tipo só para os dois perfis.
+    expect(
+      editor.container.querySelector('#interaction-kind option[value="faisca_game"]')?.textContent,
+    ).toBe('Jogo (Faísca e Explorador)')
+    const grupos = [
+      ...editor.container.querySelectorAll<HTMLOptGroupElement>(
+        '#interaction-faisca-round optgroup',
+      ),
+    ].filter((grupo) => grupo.label.startsWith('Explorador '))
+    expect(grupos.map((grupo) => grupo.label)).toEqual(
+      EXPLORADOR_BASICO_ACTIVITIES.map(
+        (activity) => `Explorador ${activity.number}. ${activity.title}`,
+      ),
+    )
+    let rodadas = 0
+    for (const activity of EXPLORADOR_BASICO_ACTIVITIES)
+      for (const [index, round] of activity.rounds.entries()) {
+        await editor.change('interaction-faisca-round', `ex-${activity.number}-${index + 1}`)
+        const value = editor.value()
+        expect(value).toMatchObject({
+          kind: 'faisca_game',
+          prompt: round.prompt,
+          config: round.config,
+          solution: round.solution,
+        })
+        expect(faiscaValid(value)).toBe(true)
+        // O brinquedo vem da rodada pronta: o aviso do Explorador aparece.
+        expect(editor.container.textContent).toContain('Brincadeira do Explorador')
+        if (value.kind !== 'faisca_game') throw new Error('jogo esperado')
+        expect(cardKindsFor(value.config)).toEqual(['numero', 'forma', 'seta', 'dia', 'peca'])
+        rodadas++
+      }
+    expect(rodadas).toBe(EXPLORADOR_BASICO_ACTIVITIES.length * 3)
+    // Na Faísca, formas e setas continuam fora do cartão.
+    const ninhos = FAISCA_BASICO_ACTIVITIES[0]?.rounds[0]?.config
+    if (!ninhos) throw new Error('rodada da Faísca ausente')
+    expect(cardKindsFor(ninhos)).not.toContain('forma')
+    expect(cardKindsFor(ninhos)).not.toContain('seta')
+  } finally {
+    await editor.close()
+  }
+})

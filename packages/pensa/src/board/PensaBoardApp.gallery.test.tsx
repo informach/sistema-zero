@@ -62,10 +62,12 @@ describe('Pensa: a tela inicial por faixa', () => {
     expect(screen.getByRole('heading', { name: 'Minhas ideias' })).toBeTruthy()
     expect(screen.getByText('Vamos contar uma ideia?')).toBeTruthy()
     expect(screen.getAllByRole('button', { name: 'Nova ideia' })).toHaveLength(1)
-    // Abrir a cópia de um arquivo é coisa de adulto: mora no "⋯" do alto.
-    expect(screen.queryByRole('menuitem', { name: 'Abrir cópia de um quadro' })).toBeNull()
+    // O desenho do "Meus Jogos" (16/12/2026): abrir a cópia de um arquivo é o "Importar" da linha
+    // do Zappy (o mesmo do Estúdio), e o selo do cabeçalho diz onde as ideias ficam.
+    expect(screen.getByRole('button', { name: 'Importar' })).toBeTruthy()
+    expect(screen.getByText('Guardado na sua conta')).toBeTruthy()
     fireEvent.click(screen.getByRole('button', { name: 'Mais coisas, para um adulto' }))
-    expect(screen.getByRole('menuitem', { name: 'Abrir cópia de um quadro' })).toBeTruthy()
+    expect(screen.queryByRole('menuitem', { name: 'Abrir cópia de um quadro' })).toBeNull()
     const titulos = Array.from(document.querySelectorAll('.pz-fx-card__title')).map(
       (title) => title.textContent,
     )

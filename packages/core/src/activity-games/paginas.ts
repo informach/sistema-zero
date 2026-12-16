@@ -1,3 +1,6 @@
+import { EXPLORADOR_BASICO_PAGINAS } from './explorador-paginas'
+import { PAGINAS_AVANCADAS } from './financas-avancado'
+import { PAGINAS_FINANCEIRAS } from './financas-intermediario'
 /**
  * As páginas de cada jogo da Faísca (proposta "A tela é o jogo", canvas de 15/12/2026): a fala do
  * Zappy na abertura, o resumo de cada rodada e o texto da gaveta "Para o adulto", próprios de cada
@@ -645,7 +648,13 @@ const FINANCAS_BASICO: Readonly<Record<number, FaiscaPagina>> = {
   },
 }
 
-export type FaiscaPaginaNivel = 'basico' | 'intermediario' | 'avancado' | 'financas-basico'
+export type FaiscaPaginaNivel =
+  | 'basico'
+  | 'intermediario'
+  | 'avancado'
+  | 'financas-basico'
+  | 'financas-intermediario'
+  | 'financas-avancado'
 
 export const FAISCA_PAGINAS: Readonly<
   Record<FaiscaPaginaNivel, Readonly<Record<number, FaiscaPagina>>>
@@ -654,9 +663,20 @@ export const FAISCA_PAGINAS: Readonly<
   intermediario: INTERMEDIARIO,
   avancado: AVANCADO,
   'financas-basico': FINANCAS_BASICO,
+  'financas-avancado': PAGINAS_AVANCADAS,
+  'financas-intermediario': PAGINAS_FINANCEIRAS,
 }
 
-/** A página de uma parada da trilha, ou `null` fora da trilha. */
-export function faiscaPagina(level: FaiscaPaginaNivel, stop: number): FaiscaPagina | null {
+/**
+ * A página de uma parada da trilha, ou `null` fora da trilha. O Explorador (por enquanto só o
+ * Básico) tem as suas páginas em `explorador-paginas.ts`.
+ */
+export function faiscaPagina(
+  level: FaiscaPaginaNivel,
+  stop: number,
+  perfil: 'faisca' | 'explorador' = 'faisca',
+): FaiscaPagina | null {
+  if (perfil === 'explorador')
+    return level === 'basico' ? (EXPLORADOR_BASICO_PAGINAS[stop] ?? null) : null
   return FAISCA_PAGINAS[level][stop] ?? null
 }

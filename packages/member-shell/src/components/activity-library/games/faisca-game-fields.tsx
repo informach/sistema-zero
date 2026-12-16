@@ -1,20 +1,24 @@
 'use client'
 
-import type {
-  ActivityFaiscaGameState,
-  FaiscaGameConfig,
-  FaiscaGamePlay,
+import {
+  type ActivityFaiscaGameState,
+  type FaiscaGameConfig,
+  type FaiscaGamePlay,
+  isExploradorGame,
 } from '@sistemazero/core/activity-games'
 import { faiscaAvGame } from './av-jogos'
 import { CombinacoesGame } from './combinations-game'
 import { BalancaGame, BarquinhoGame, ColarGame, NinhosGame } from './counting-games'
 import { Cubos3dGame } from './cubes-game'
+import { DecisaoFields } from './decisao-stage'
 import { DesenhoGame } from './drawing-game'
+import { exploradorGame } from './explorador'
 import type { FaiscaRound } from './faisca-av-kit'
-import type { FaiscaGameMode } from './faisca-game-kit'
+import { FaiscaAlgarismos, type FaiscaGameMode } from './faisca-game-kit'
 import { CasasGame } from './houses-game'
 import { EspelhoGame } from './mirror-game'
 import { CofrinhoGame, MercadoGame, MochilaGame, PotesGame } from './money-games'
+import { PlanoGame } from './plano-game'
 import { CaminhoGame, EncaixeGame, MedirGame, MontagemGame } from './shape-games'
 import { PistasGame, SequenciaGame, SorteioGame } from './story-games'
 import { RodaGame } from './week-wheel-game'
@@ -62,6 +66,17 @@ export function FaiscaGameFields({
     onDecide: (next: FaiscaGamePlay) => (onDecide ?? onChange)({ ...state, play: next }),
     round,
   }
+  const explorador = exploradorGame(config, play, common)
+  if (explorador !== undefined)
+    return (
+      <FaiscaAlgarismos.Provider value={isExploradorGame(config)}>
+        {explorador}
+      </FaiscaAlgarismos.Provider>
+    )
+  if (config.mechanic === 'decisoes' && play.mechanic === 'decisoes')
+    return <DecisaoFields {...common} config={config} play={play} />
+  if (config.mechanic === 'planejamento' && play.mechanic === 'planejamento')
+    return <PlanoGame {...common} config={config} play={play} />
   const avancado = faiscaAvGame(config, play, common)
   if (avancado !== undefined) return avancado
   if (config.mechanic === 'ninhos' && play.mechanic === 'ninhos')

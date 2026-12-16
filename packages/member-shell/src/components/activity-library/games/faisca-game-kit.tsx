@@ -25,6 +25,7 @@ import {
   Worm,
 } from 'lucide-react'
 import {
+  type CSSProperties,
   createContext,
   type ReactNode,
   type PointerEvent as ReactPointerEvent,
@@ -164,8 +165,15 @@ export const FAISCA_PERSON_STYLE = {
   teo: { name: 'Téo', color: '#10b981', initial: 'T' },
 } as const
 
-/** Bolinhas como num dado: o número sem precisar ler o algarismo. */
+/**
+ * O Explorador lê algarismos: dentro dele (o palco põe `true`), as bolinhas somem e fica só o
+ * número. Na Faísca continua `false` e nada muda.
+ */
+export const FaiscaAlgarismos = createContext(false)
+
+/** Bolinhas como num dado: o número sem precisar ler o algarismo (só na Faísca). */
 export function Dots({ count, className }: Readonly<{ count: number; className?: string }>) {
+  if (useContext(FaiscaAlgarismos)) return null
   return (
     <span
       className={cn(
@@ -199,6 +207,7 @@ export function AnswerCards({
   label: string
   onPick: (value: number) => void
 }>) {
+  const algarismos = useContext(FaiscaAlgarismos)
   return (
     <fieldset className="flex flex-col items-center gap-2" disabled={disabled}>
       <legend className="sr-only">{label}</legend>
@@ -218,8 +227,10 @@ export function AnswerCards({
                 chosen && marks.has(`carta-${option}`) && 'fg-wrong border-rose-400',
               )}
             >
-              {option > 0 ? <Dots count={option} /> : <span className="h-3" />}
-              <span className="text-2xl font-black leading-none">{option}</span>
+              {algarismos ? null : option > 0 ? <Dots count={option} /> : <span className="h-3" />}
+              <span className={cn('font-black leading-none', algarismos ? 'text-4xl' : 'text-2xl')}>
+                {option}
+              </span>
             </button>
           )
         })}
@@ -237,6 +248,7 @@ export function GameButton({
   pressed,
   tone = 'sky',
   className,
+  style,
 }: Readonly<{
   children: ReactNode
   label: string
@@ -245,6 +257,7 @@ export function GameButton({
   pressed?: boolean
   tone?: 'sky' | 'amber' | 'green' | 'rose' | 'violet' | 'ilha'
   className?: string
+  style?: CSSProperties
 }>) {
   const tones = {
     sky: 'bg-sky-500 shadow-[0_5px_0_#0369a1]',
@@ -263,6 +276,7 @@ export function GameButton({
       title={label}
       disabled={disabled}
       onClick={onClick}
+      style={style}
       className={cn(
         'inline-flex min-h-14 min-w-14 items-center justify-center gap-2 rounded-full px-4 font-bold text-white transition active:translate-y-1 active:shadow-none disabled:opacity-50',
         tones[tone],

@@ -1,4 +1,5 @@
 import { evaluateFaiscaAvancado } from './avancado-evaluate'
+import { cenaDecisao } from './cenas-decisoes'
 import { evaluateFaiscaFinancas } from './financas-evaluate'
 import {
   type FaiscaCell,
@@ -8,8 +9,10 @@ import {
   faiscaPointInStroke,
   faiscaSameShape,
 } from './geometry'
+import { prontoNoPlano, respostaDoPlano } from './planejamento'
 import {
   type ActivityFaiscaGameState,
+  exploradorLogica,
   FAISCA_CARD_LETTERS,
   FAISCA_DRAW_REACH,
   FAISCA_TRAIN_PICTURES,
@@ -27,6 +30,7 @@ import {
   faiscaMonsterMatches,
   faiscaShortestPath,
   faiscaTracePath,
+  isExploradorGame,
   parseFaiscaGameState,
 } from './schemas'
 import {
@@ -89,6 +93,51 @@ export function evaluateFaiscaGame(
     )
   }
 
+  // Explorador: cada mecânica confere a sua jogada.
+  if (isExploradorGame(config))
+    return exploradorLogica(config).evaluate(config, solution, play, state)
+  if (
+    config.mechanic === 'decisoes' &&
+    solution.mechanic === 'decisoes' &&
+    play.mechanic === 'decisoes'
+  ) {
+    const scene = cenaDecisao(config)
+    if (play.answer === null) return notYet(scene.ask, 'Decisão incompleta')
+    const answer = scene.options[play.answer]
+    const summary =
+      play.prediction === null
+        ? String(answer)
+        : `Previu ${scene.options[play.prediction]} · Escolheu ${answer}`
+    return solution.accepted.includes(play.answer)
+      ? ok(done, summary)
+      : notYet(solution.hint, summary, [`opcao-${play.answer}`])
+  }
+  if (
+    config.mechanic === 'planejamento' &&
+    solution.mechanic === 'planejamento' &&
+    play.mechanic === 'planejamento'
+  ) {
+    const summary: string[] = []
+    for (const [i, step] of config.steps.entries()) {
+      const move = play.moves[i],
+        rule = solution.rules[i]
+      if (!move || !rule || !prontoNoPlano(step, move))
+        return notYet(step.ask, 'Plano incompleto', [`etapa-${i}`])
+      const answer = respostaDoPlano(step, move)
+      const label =
+        step.mode === 'dividir'
+          ? answer.join(' + ')
+          : answer.map((j) => step.options[j]?.label).join(' + ')
+      summary.push(label)
+      if (
+        !rule.accepted.some(
+          (row) => row.length === answer.length && row.every((v, j) => v === answer[j]),
+        )
+      )
+        return notYet(rule.hint, summary.join(' · '), [`etapa-${i}`])
+    }
+    return ok(done, summary.join(' · '))
+  }
   // Educação financeira: os jogos de dinheiro.
   const financas = evaluateFaiscaFinancas(config, solution, state)
   if (financas) return financas

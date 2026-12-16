@@ -28,27 +28,22 @@ for (const band of AGE_BANDS) {
     )
     try {
       await waitFor(() => expect(probe.ports.length).toBeGreaterThan(0))
+      if (band === 'faisca' || band === 'explorador')
+        fireEvent.click(screen.getByRole('tab', { name: 'Peças' }))
       fireEvent.click(screen.getByRole('button', { name: 'Escolher corpo' }))
       const select = screen.getByRole('button', { name: COPY.scene.selectTool })
       expect(select.textContent).toContain(COPY.scene.selectTool)
-      if (band === 'faisca') {
-        expect(select.style.minHeight).toBe('56px')
-        expect(screen.queryByRole('button', { name: COPY.scene.rotate }) === null).toBe(true)
-        fireEvent.click(screen.getByRole('button', { name: 'Mais ferramentas' }))
-      }
+      if (band === 'faisca') expect(select.style.minHeight).toBe('56px')
       fireEvent.click(screen.getByRole('button', { name: COPY.scene.rotate }))
-      if (band === 'faisca') {
-        fireEvent.click(screen.getByRole('button', { name: 'Recolher ferramentas' }))
-        expect(
-          screen.getByRole('button', { name: COPY.scene.rotate }).getAttribute('aria-pressed'),
-        ).toBe('true')
-      }
+      expect(
+        screen.getByRole('button', { name: COPY.scene.rotate }).getAttribute('aria-pressed'),
+      ).toBe('true')
       expect(editor.getState().content).toBe(source)
       expect(editor.getState().canUndo).toBe(false)
       if (band === 'faisca' || band === 'explorador') {
-        expect(screen.queryByRole('button', { name: COPY.scene.torus }) === null).toBe(true)
+        expect(screen.queryByRole('button', { name: 'Aro' }) === null).toBe(true)
         fireEvent.click(screen.getByRole('button', { name: 'Mais formas' }))
-        fireEvent.click(screen.getByRole('button', { name: COPY.scene.torus }))
+        fireEvent.click(screen.getByRole('button', { name: 'Aro' }))
         expect(editor.getState().canUndo).toBe(true)
         act(() => editor.getState().undo())
         expect(editor.getState().content.nodes).toEqual(source.nodes)
@@ -100,11 +95,21 @@ test('Explorador: a peça escolhida tem Tamanho, Mover e Girar por toque, sem n�
   )
   try {
     await waitFor(() => expect(probe.ports.length).toBeGreaterThan(0))
+    fireEvent.click(screen.getByRole('tab', { name: 'Peças' }))
     fireEvent.click(screen.getByRole('button', { name: 'Escolher corpo' }))
-    for (const nome of ['Tamanho', 'Mover', 'Girar'])
-      expect(screen.queryByRole('heading', { name: nome }) !== null).toBe(true)
-    expect(screen.queryByRole('spinbutton') === null).toBe(true)
-    expect(screen.queryByRole('group', { name: 'Olhar de outro lado' }) !== null).toBe(true)
+    const tools = ['Tamanho', 'Mover', 'Girar']
+    for (const nome of tools) {
+      fireEvent.click(screen.getByRole('button', { name: nome }))
+      expect(screen.getByRole('tab', { name: 'Ajustar' }).getAttribute('aria-selected')).toBe(
+        'true',
+      )
+      for (const tool of tools)
+        expect(screen.queryByRole('heading', { name: tool }) !== null).toBe(tool === nome)
+      expect(screen.queryByRole('spinbutton')).toBeNull()
+    }
+    fireEvent.click(screen.getByText(/^Vista: /))
+    for (const view of ['front', 'right', 'top', 'free'] as const)
+      expect(screen.getByRole('button', { name: COPY.editor.model.views[view] })).toBeTruthy()
     // "Onde está" na frase da prancha, com a casa do chão (letra e número) e sem coordenadas,
     // nomes de eixo nem botões.
     const onde = screen.getByRole('region', { name: 'Onde está' })

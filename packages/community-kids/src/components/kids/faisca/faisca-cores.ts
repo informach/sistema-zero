@@ -22,6 +22,18 @@ export const COR_DA_ILHA: Readonly<Record<IlhaVisual, CorDeIlha>> = {
   desafio: { cor: '#0f1a33', degrau: '#000000', clara: '#d6deea', linha: '#9fb3c8' },
 }
 
+/**
+ * As cores dos 5 acampamentos do Explorador (canvas do Explorador Básico): A azul, B verde, C roxo,
+ * D laranja e E vinho. Mesmo formato das ilhas da Faísca.
+ */
+export const COR_DO_ACAMPAMENTO: Readonly<Record<1 | 2 | 3 | 4 | 5, CorDeIlha>> = {
+  1: { cor: '#1b5cf3', degrau: '#1343b8', clara: '#dde7fb', linha: '#a9c0f0' },
+  2: { cor: '#0b7a54', degrau: '#075c3f', clara: '#d9efe4', linha: '#9cd1b5' },
+  3: { cor: '#6d3bf5', degrau: '#4b22c9', clara: '#e6e0f8', linha: '#c0b2ee' },
+  4: { cor: '#c2410c', degrau: '#8f2f08', clara: '#fbe6d8', linha: '#eab08d' },
+  5: { cor: '#a3195b', degrau: '#741040', clara: '#f7deea', linha: '#e0a0bf' },
+}
+
 /** A ilha de uma parada no mapa: o desafio na parada dos cubos e na parada marcada como desafio. */
 export function faiscaIlhaVisual(
   stop: Pick<FaiscaTrailStop, 'island' | 'mechanic' | 'desafio'>,
@@ -30,10 +42,12 @@ export function faiscaIlhaVisual(
   return stop.island
 }
 
-/** A cor de uma parada: a da ilha, ou a do desafio. */
+/** A cor de uma parada: a da ilha, ou a do desafio. No Explorador, a do acampamento. */
 export function faiscaCorDaParada(
   stop: Pick<FaiscaTrailStop, 'island' | 'mechanic' | 'desafio'>,
+  perfil: 'faisca' | 'explorador' = 'faisca',
 ): CorDeIlha {
+  if (perfil === 'explorador') return COR_DO_ACAMPAMENTO[stop.island]
   return COR_DA_ILHA[faiscaIlhaVisual(stop)]
 }
 

@@ -1,8 +1,13 @@
 'use client'
 
 import type { ActivityPlayerView } from '@sistemazero/core/activity-attempts'
+import {
+  cenaDecisao,
+  type FaiscaGameConfigOf,
+  type FaiscaGamePlayOf,
+} from '@sistemazero/core/activity-games'
 import { useModalA11y } from '@sistemazero/ui/use-modal-a11y'
-import { ArrowLeft, Play, Star, Users, X } from 'lucide-react'
+import { ArrowLeft, ArrowRight, Play, Star, Users, X } from 'lucide-react'
 import type { CSSProperties, ReactNode } from 'react'
 import { cn } from '../../../lib/cn'
 import { ZappyStill } from '../../lesson-ui/mascot'
@@ -18,7 +23,12 @@ import { ZappyOuvirButton } from '../../zappy-ouvir-button'
  */
 export type FaiscaGameChrome = Readonly<{
   /** A pílula da barra: o número da parada (quando o jogo está numa trilha) e o rótulo pequeno. */
-  stop: Readonly<{ number: number | null; eyebrow: string | null }>
+  stop: Readonly<{
+    number: number | null
+    eyebrow: string | null
+    planejamento?: boolean
+    avancado?: boolean
+  }>
   /** O nome do voltar ("Voltar ao mapa da trilha"). */
   exitLabel: string
   onExit: () => void
@@ -79,6 +89,7 @@ export function FaiscaGameBar({
   disabled?: boolean
 }>) {
   const inGame = Boolean(rounds)
+  const plano = stop.planejamento
   return (
     <div className="flex items-center gap-2 sm:gap-3.5" data-faisca-bar>
       <button
@@ -94,29 +105,46 @@ export function FaiscaGameBar({
         className={cn(
           'min-h-14 min-w-0 items-center gap-2 rounded-[1.1rem] py-1.5 pr-3 pl-1.5 text-white sm:min-h-[4.25rem] sm:[@media(max-height:800px)]:min-h-14 sm:min-w-44 sm:flex-initial sm:gap-3 sm:rounded-[1.5rem] sm:pr-5 sm:pl-2',
           inGame ? 'hidden sm:flex' : 'flex flex-1',
+          plano && !inGame && 'max-[340px]:gap-1 max-[340px]:pr-1.5',
         )}
         style={{ background: ILHA, boxShadow: `0 5px 0 ${ILHA_ESCURA}` }}
       >
         {stop.number !== null ? (
           <span
-            className="sz-display grid size-11 shrink-0 place-items-center rounded-[0.9rem] bg-white text-2xl sm:size-[3.25rem] sm:rounded-[1.05rem] sm:text-[1.8rem]"
+            className={cn(
+              'sz-display grid size-11 shrink-0 place-items-center rounded-[0.9rem] bg-white text-2xl sm:size-[3.25rem] sm:rounded-[1.05rem] sm:text-[1.8rem]',
+              plano && !inGame && 'max-[340px]:size-8 max-[340px]:rounded-xl max-[340px]:text-xl',
+            )}
             style={{ color: ILHA }}
           >
             {stop.number}
           </span>
         ) : null}
         <span className="flex min-w-0 flex-col">
-          {stop.eyebrow && !inGame ? (
+          {stop.eyebrow && !inGame && !plano ? (
             <span className="hidden truncate font-black text-[0.8rem] uppercase tracking-[0.06em] opacity-90 sm:block">
               {stop.eyebrow}
             </span>
           ) : null}
           <span className="sz-display break-words text-lg leading-[1.05] sm:text-[1.65rem] sm:max-lg:text-[1.3rem] sm:max-lg:[overflow-wrap:normal]">
-            {title}
+            {stop.avancado ? title.replace(/ · Moedinhas e planos$/, '') : title}
           </span>
+          {plano && (
+            <span className="hidden text-sm font-extrabold sm:block">
+              Faísca · Nível {stop.avancado ? 'avançado' : 'intermediário'}
+            </span>
+          )}
         </span>
       </div>
-      {rounds ? (
+      {plano && !rounds ? (
+        <div className="fp-rounds" aria-hidden>
+          <b>1</b>
+          <span />
+          <b>2</b>
+          <span />
+          <b>3</b>
+        </div>
+      ) : rounds ? (
         <nav aria-label="Rodadas" className="flex min-w-max flex-1 justify-center">
           <ol className="m-0 flex list-none items-center p-0">
             {rounds.map((round, index) => (
@@ -135,16 +163,24 @@ export function FaiscaGameBar({
                   disabled={disabled}
                   onClick={() => onSelect?.(round.id)}
                   className="grid size-12 place-items-center rounded-full bg-white disabled:cursor-default sm:size-[3.75rem] sm:max-lg:size-12 sm:[@media(max-height:800px)]:size-12 aria-[current=step]:ring-4 aria-[current=step]:ring-[#ffc02e] sm:aria-[current=step]:ring-[5px]"
-                  style={{ boxShadow: `0 5px 0 ${round.current ? '#b98100' : ILHA_LINHA}` }}
+                  style={
+                    plano && round.current
+                      ? undefined
+                      : { boxShadow: `0 5px 0 ${round.current ? '#b98100' : ILHA_LINHA}` }
+                  }
                 >
-                  <Star
-                    aria-hidden
-                    className={cn(
-                      'size-8 sm:size-10',
-                      round.done ? 'fill-[#ffc02e] text-[#b98100]' : 'text-slate-300',
-                    )}
-                    strokeWidth={1.6}
-                  />
+                  {plano && !round.done ? (
+                    index + 1
+                  ) : (
+                    <Star
+                      aria-hidden
+                      className={cn(
+                        'size-8 sm:size-10',
+                        round.done ? 'fill-[#ffc02e] text-[#b98100]' : 'text-slate-300',
+                      )}
+                      strokeWidth={1.6}
+                    />
+                  )}
                 </button>
               </li>
             ))}
@@ -161,10 +197,10 @@ export function FaiscaGameBar({
           'hidden shrink-0 items-center justify-center gap-2 rounded-[1.1rem] bg-white font-extrabold text-[#33405c] sm:flex',
           inGame ? 'size-14' : 'min-h-14 px-4 text-base',
         )}
-        style={{ boxShadow: `0 0 0 2px ${ILHA_LINHA}` }}
+        style={plano ? undefined : { boxShadow: `0 0 0 2px ${ILHA_LINHA}` }}
       >
         <Users className="size-6" aria-hidden />
-        {inGame ? null : <span>Para o adulto</span>}
+        {inGame && !plano ? null : <span>Para o adulto</span>}
       </button>
       <ZappyOuvirButton textos={listen} className={FAISCA_OUVIR_BARRA} />
     </div>
@@ -173,6 +209,7 @@ export function FaiscaGameBar({
 
 /** A festa da rodada: a estrela que voa, o Zappy com a fala da rodada e o próximo passo. */
 export function FaiscaRoundWin({
+  decision,
   round,
   last,
   busy,
@@ -181,6 +218,7 @@ export function FaiscaRoundWin({
   onFinish,
   onClose,
 }: Readonly<{
+  decision?: { config: FaiscaGameConfigOf<'decisoes'>; play: FaiscaGamePlayOf<'decisoes'> }
   round: number
   last: boolean
   busy: boolean
@@ -193,6 +231,62 @@ export function FaiscaRoundWin({
   const ref = useModalA11y<HTMLDivElement>({ open: true, onClose })
   const fala =
     message?.trim() || (last ? 'Você ganhou a última estrela!' : 'Você ganhou uma estrela!')
+  if (decision && decision.play.answer !== null) {
+    const { question, options } = cenaDecisao(decision.config)
+    const { prediction } = decision.play
+    return (
+      <div className="dec-win" role="presentation">
+        <div
+          ref={ref}
+          tabIndex={-1}
+          role="dialog"
+          aria-modal="true"
+          aria-label={`Rodada ${decision.config.round} feita`}
+        >
+          <div className="dec-victory">
+            <ZappyStill expression="celebrating" className="size-24" />
+            <div>
+              <Star aria-hidden className="fg-voa mx-auto size-14 fill-[#ffc02e] text-[#b98100]" />
+              Rodada {decision.config.round} completa!
+            </div>
+          </div>
+          <div className="fp-bubble">
+            <p>{fala}</p>
+            <ZappyOuvirButton textos={[fala]} compacto rotulo="Ouvir o Zappy" />
+          </div>
+          <div className="dec-receipt">
+            <small>{question}</small>
+            <strong>{options[decision.play.answer]}</strong>
+            {prediction !== null && (
+              <div>
+                <small>Sua ideia</small>
+                <b>{options[prediction]}</b>
+                <ArrowRight aria-label="Depois de testar" />
+                <b>{options[decision.play.answer]}</b>
+              </div>
+            )}
+          </div>
+          <div className="dec-reflect">
+            <ZappyOuvirButton
+              textos={['Como você descobriu? Pode mostrar com o dedo.']}
+              compacto
+              rotulo="Ouvir convite"
+            />
+            Como você descobriu? Pode mostrar com o dedo.
+          </div>
+          <div className="dec-buttons">
+            <button type="button" disabled={busy} onClick={onClose}>
+              Ver minha jogada
+            </button>
+            <button type="button" disabled={busy} onClick={last ? onFinish : onNext}>
+              {last ? (busy ? 'Guardando...' : 'Ver as estrelas') : 'Próxima rodada'}
+              <ArrowRight />
+            </button>
+          </div>
+        </div>
+      </div>
+    )
+  }
   return (
     <div
       className="fixed inset-0 z-50 flex items-center justify-center p-5"

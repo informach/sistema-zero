@@ -6,16 +6,19 @@ import {
   type FaiscaGameConfig,
   faiscaGameDecides,
   faiscaGameHasCheckButton,
+  isExploradorGame,
 } from '@sistemazero/core/activity-games'
 import { ArrowLeft, Check, Lightbulb, RotateCcw, Star, ToyBrick } from 'lucide-react'
 import { type RefObject, useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { cn } from '../../../lib/cn'
 import { ZappyStill } from '../../lesson-ui/mascot'
 import { ZappyOuvirButton } from '../../zappy-ouvir-button'
+import { DecisaoStage } from './decisao-stage'
 import { FaiscaCardOptions } from './faisca-card'
 import { faiscaCardFigure } from './faisca-card-figure'
 import { FaiscaGameFields } from './faisca-game-fields'
 import { FaiscaEscala, GameButton } from './faisca-game-kit'
+import { PlanoStage } from './plano-stage'
 
 /** Dica e Recomeçar: os quadrados grandes do canvas (72 × 80 no celular, 84 no computador). */
 const CONTROLE =
@@ -168,25 +171,7 @@ function usePreencher(
  * arrumar mantêm o Conferir. Sem caixas de texto nem listas escritas: a dica sai no balão e conta
  * como apoio. Com a devolutiva só no fim (`delayed`), todo jogo tem o Conferir: lá ele só guarda.
  */
-export function FaiscaGameStage({
-  stepId,
-  prompt,
-  hints,
-  config,
-  state,
-  result,
-  disabled,
-  readOnly,
-  canCheck,
-  delayed,
-  hintCount,
-  onHint,
-  onChange,
-  onReset,
-  onCheck,
-  onDecide,
-  preencher = false,
-}: Readonly<{
+export type GameStageProps = Readonly<{
   stepId: string
   prompt: string
   hints: readonly string[]
@@ -207,7 +192,33 @@ export function FaiscaGameStage({
   onDecide: (state: ActivityFaiscaGameState) => void
   /** A tela de jogo do Kids: a área do jogo vai até o fim da tela e o desenho cresce junto. */
   preencher?: boolean
-}>) {
+}>
+export function FaiscaGameStage(props: GameStageProps) {
+  if (props.config.mechanic === 'decisoes')
+    return <DecisaoStage key={props.stepId} {...props} config={props.config} />
+  if (props.config.mechanic === 'planejamento')
+    return <PlanoStage key={props.stepId} {...props} config={props.config} />
+  return <GameStage {...props} />
+}
+function GameStage({
+  stepId,
+  prompt,
+  hints,
+  config,
+  state,
+  result,
+  disabled,
+  readOnly,
+  canCheck,
+  delayed,
+  hintCount,
+  onHint,
+  onChange,
+  onReset,
+  onCheck,
+  onDecide,
+  preencher = false,
+}: GameStageProps) {
   const [said, setSaid] = useState<string | null>(null)
   const card = config.card
   /** No cartão de desafio: a criança está no cartão ou testando no brinquedo. */
@@ -224,6 +235,16 @@ export function FaiscaGameStage({
   const painel = useRef<HTMLDivElement>(null)
   const dentro = useRef<HTMLDivElement>(null)
   const area = usePreencher(preencher, passed, palco, painel, dentro)
+  /**
+   * No Explorador o palco encolhe bastante no celular em pé: os botões do cartão crescem na mesma
+   * medida para não ficarem com menos de 44 px na tela. A Faísca não muda.
+   */
+  const alvoDoCartao =
+    // A altura respeita o mínimo do tema. Substituir minHeight fazia o botão encolher
+    // de 60 para 57 px ao tentar ampliá-lo e disparava outra medição a cada quadro.
+    isExploradorGame(config) && area && area.escala < 44 / 56
+      ? { height: Math.ceil(44 / area.escala) }
+      : undefined
   const marks = new Set(!delayed && result?.result === 'not_yet' ? (result.marks ?? []) : [])
   const locked = disabled || readOnly || passed
   /** Cada mudança do jogo: a que decide já confere (no brinquedo do cartão, nada confere). */
@@ -316,6 +337,7 @@ export function FaiscaGameStage({
                       <GameButton
                         label="Voltar ao cartão"
                         tone="violet"
+                        style={alvoDoCartao}
                         onClick={() => setView('cartao')}
                       >
                         <ArrowLeft className="size-6" aria-hidden="true" /> Voltar ao cartão
@@ -324,6 +346,7 @@ export function FaiscaGameStage({
                       <GameButton
                         label="Testar no brinquedo"
                         tone="violet"
+                        style={alvoDoCartao}
                         disabled={locked}
                         onClick={() => {
                           setSaid(null)

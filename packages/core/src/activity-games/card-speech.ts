@@ -55,6 +55,8 @@ export function faiscaCardOptionLabel(
 ): string {
   const letter = FAISCA_CARD_LETTERS[index] ?? ''
   switch (option.kind) {
+    case 'compra':
+      return option.label
     case 'numero':
       return NUMBERS[option.value] ?? String(option.value)
     case 'casa':
@@ -79,8 +81,28 @@ export function faiscaCardOptionLabel(
       const count = option.cells.length
       return `${count === 1 ? 'uma casa' : `${NUMBERS[count] ?? count} casas`}`
     }
+    case 'forma':
+      return SHAPE_NAMES[option.shape]
+    case 'seta':
+      return ARROW_NAMES[option.arrow]
   }
 }
+
+const SHAPE_NAMES: Record<FaiscaCardOptionOf<'forma'>['shape'], string> = {
+  estrela: 'estrela',
+  bola: 'bola',
+  quadrado: 'quadrado',
+  triangulo: 'triângulo',
+  coracao: 'coração',
+}
+const ARROW_NAMES: Record<FaiscaCardOptionOf<'seta'>['arrow'], string> = {
+  cima: 'para cima',
+  direita: 'para a direita',
+  baixo: 'para baixo',
+  esquerda: 'para a esquerda',
+  diagonal: 'torta, na diagonal',
+}
+type FaiscaCardOptionOf<K extends FaiscaCardOption['kind']> = Extract<FaiscaCardOption, { kind: K }>
 
 /** “A, cinco. B, sete. …”: a leitura das cinco alternativas, depois da pergunta. */
 export function faiscaCardReading(card: FaiscaCard, twoAsEither = false): string {

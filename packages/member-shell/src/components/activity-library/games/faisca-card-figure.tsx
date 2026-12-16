@@ -13,6 +13,7 @@ import { avCardFigureC } from './av-jogos-c'
 import { COMBO_STYLE, ComboFigure } from './combinations-game'
 import { ChickIcon, WormIcon } from './counting-games'
 import { Cubos3dGame } from './cubes-game'
+import { exploradorCardFigure } from './explorador'
 import { FAISCA_DAY_STYLE } from './faisca-game-kit'
 
 /**
@@ -23,6 +24,8 @@ import { FAISCA_DAY_STYLE } from './faisca-game-kit'
  */
 export function faiscaCardFigure(config: FaiscaGameConfig): ReactNode | null {
   if (!config.card) return null
+  const explorador = exploradorCardFigure(config)
+  if (explorador !== undefined) return explorador
   // Avançado: cada grupo desenha a figura dos seus cartões (null = o brinquedo parado).
   const avancado = avCardFigureA(config) ?? avCardFigureB(config) ?? avCardFigureC(config)
   if (avancado) return avancado

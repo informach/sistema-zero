@@ -3,6 +3,7 @@ import { resolve } from 'node:path'
 import { chromium } from '@playwright/test'
 import { FAISCA_BASICO_ACTIVITIES } from '@sistemazero/core/activity-games/catalog'
 import { FAISCA_AVANCADO_ACTIVITIES } from '@sistemazero/core/activity-games/catalog-avancado'
+import { EXPLORADOR_BASICO_ACTIVITIES } from '@sistemazero/core/activity-games/catalog-explorador'
 import { FAISCA_INTERMEDIARIO_ACTIVITIES } from '@sistemazero/core/activity-games/catalog-intermediario'
 
 // Execute o serve-activity-interactive-preview.ts antes. Somente um servidor local de ensaio.
@@ -160,6 +161,96 @@ try {
         animations: 'disabled',
       })
       faisca++
+    }
+    await page.close()
+  }
+  // Explorador Básico: o mapa da expedição, a abertura e as 3 rodadas de cada jogo do catálogo, em
+  // oito tamanhos. A tela de jogo nunca rola nem sai de lado; o mapa pode rolar no celular.
+  let explorador = 0
+  for (const viewport of [
+    { width: 1440, height: 900 },
+    { width: 1366, height: 768 },
+    { width: 1280, height: 720 },
+    { width: 1024, height: 768 },
+    { width: 820, height: 1180 },
+    { width: 390, height: 844 },
+    { width: 375, height: 667 },
+    { width: 360, height: 640 },
+  ]) {
+    const page = await browser.newPage({ viewport, deviceScaleFactor: 1, reducedMotion: 'reduce' })
+    page.on('pageerror', (error) => errors.push(error.message))
+    const ex = '&perfil=explorador'
+    const screens = [
+      ['explorador-trilha', `/?tela=trilha${ex}`],
+      ['explorador-trilha-feitas', `/?tela=trilha${ex}&feitas=8`],
+      ...EXPLORADOR_BASICO_ACTIVITIES.flatMap((jogo) => [
+        [`explorador-abertura-${jogo.number}`, `/?tela=abertura&jogo=${jogo.number}${ex}`],
+        ...jogo.rounds.map((_, index) => [
+          `explorador-jogo-${jogo.number}-r${index + 1}`,
+          `/?jogo=${jogo.number}${ex}&rodada=${index + 1}`,
+        ]),
+      ]),
+    ] as const
+    for (const [name, path] of screens) {
+      await page.goto(`${base}${path}`, { waitUntil: 'networkidle' })
+      const jogo = name.startsWith('explorador-jogo')
+      if (jogo) await page.locator('.fg-stage').waitFor()
+      await page.evaluate(() => document.fonts.ready)
+      await page.waitForTimeout(400)
+      if (await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth))
+        throw new Error(`Conteúdo sai da tela: ${name}, ${viewport.width}×${viewport.height}`)
+      if (jogo) {
+        const clipped = await page.evaluate(() =>
+          [...document.querySelectorAll<HTMLElement>('.fg-stage *:not(.sr-only)')].some(
+            (element) => {
+              // No retrato há também rótulos sr-only ativados por consulta de contêiner.
+              if (
+                element.clientWidth === 1 &&
+                element.clientHeight === 1 &&
+                [...element.classList].some((name) => name.endsWith(':sr-only'))
+              )
+                return false
+              const overflow = getComputedStyle(element).overflowX
+              return overflow !== 'visible' && element.scrollWidth > element.clientWidth + 1
+            },
+          ),
+        )
+        if (clipped)
+          throw new Error(`Conteúdo cortado dentro do jogo: ${name}, ${viewport.width}px`)
+        if (
+          await page.evaluate(() => document.documentElement.scrollHeight > window.innerHeight + 1)
+        )
+          throw new Error(`A tela de jogo rola: ${name}, ${viewport.width}×${viewport.height}`)
+      }
+      await page.screenshot({
+        path: resolve(output, `${name}-${viewport.width}x${viewport.height}.png`),
+        fullPage: true,
+        animations: 'disabled',
+      })
+      if (viewport.width === 360 && name === 'explorador-jogo-2-r2') {
+        // O desenho antes de encolher não deve contar como conteúdo abaixo do palco.
+        const alvo = await page.getByRole('button', { name: 'Buraco 1: vazio' }).boundingBox()
+        if (!alvo || Math.min(alvo.width, alvo.height) < 38)
+          throw new Error('O vagão ficou pequeno demais para o toque')
+      }
+      if (viewport.width === 360 && name.endsWith('-r3')) {
+        const testar = page.getByRole('button', { name: 'Testar no brinquedo' })
+        // Um instantâneo não revela a oscilação entre a escala do jogo e o mínimo do tema.
+        const estavel = await testar.evaluate(async (button) => {
+          const initial = button.getBoundingClientRect()
+          for (let i = 0; i < 8; i++) {
+            await new Promise(requestAnimationFrame)
+            const rect = button.getBoundingClientRect()
+            if (rect.height < 44 || rect.height !== initial.height || rect.y !== initial.y)
+              return false
+          }
+          return true
+        })
+        if (!estavel) throw new Error(`Botão do cartão pequeno ou instável: ${name}`)
+        await testar.click()
+        await page.getByRole('button', { name: 'Voltar ao cartão' }).click()
+      }
+      explorador++
     }
     await page.close()
   }
@@ -331,9 +422,54 @@ try {
     }
     await page.close()
   }
+  // Com 13 jogos completos e um em andamento ainda falta a oitava parada.
+  // Com 14 completos, a estrela do 15º jogo já abre o baú (17º jogo).
+  const planos = await browser.newPage({
+    viewport: { width: 320, height: 568 },
+    reducedMotion: 'reduce',
+  })
+  planos.on('pageerror', (error) => errors.push(error.message))
+  for (const feitas of [13, 14]) {
+    await planos.goto(`${base}/?tela=trilha&nivel=financas-intermediario&feitas=${feitas}`)
+    const bau = planos.getByRole('button', { name: /^Parada 9, Baú da Faísca/ })
+    await bau.click()
+    const imagem = bau.locator('img')
+    await imagem.evaluate((node: HTMLImageElement) => node.decode())
+    const aberto = feitas === 14
+    if ((await imagem.getAttribute('src'))?.includes('/chestOpen.') !== aberto)
+      throw new Error('A imagem do baú não acompanha as estrelas do mapa.')
+    const painel = planos.getByRole('region', { name: 'Escolha um jogo' })
+    await painel.waitFor()
+    if (aberto !== (await painel.getByRole('link').count()) > 0)
+      throw new Error('O baú deve liberar o jogo com uma estrela por parada.')
+  }
+  // Em 320 px, a numeração não pode deixar a última letra sozinha em outra linha.
+  for (const [jogo, titulo] of [
+    [1, 'Mercadinho'],
+    [12, 'O combinado'],
+    [16, 'Dois combinados'],
+  ] as const) {
+    await planos.goto(`${base}/?tela=abertura&nivel=financas-avancado&jogo=${jogo}`)
+    const nome = planos.locator('[data-faisca-bar]').getByText(titulo, { exact: true })
+    await nome.waitFor()
+    const cortou = await nome.evaluate(async (element) => {
+      await document.fonts.ready
+      const text = element.firstChild
+      if (!(text instanceof Text)) throw new Error('Título ausente')
+      for (const word of text.data.matchAll(/\S+/gu)) {
+        const range = document.createRange()
+        range.setStart(text, word.index)
+        range.setEnd(text, word.index + word[0].length)
+        if (range.getClientRects().length > 1) return true
+      }
+      return document.documentElement.scrollWidth > innerWidth
+    })
+    if (cortou) throw new Error(`O título não cabe no celular: ${titulo}`)
+  }
+  await planos.close()
   if (errors.length) throw new Error(errors.join('\n'))
   console.log(
-    `12 capturas; desktop e celular; paletas azul e rosa; sem transbordamento ou erros de página; caminho conferido e concluído nos dois tamanhos. Faísca: ${faisca} capturas (Básico: 13 jogos, abertura e trilha; Intermediário e Avançado: 13 jogos e 13 cartões cada, abertura e trilha; em 1440, 820 e 390), sem transbordamento e com alvos de 44px em escala natural. Cartões do Intermediário e do Avançado jogados no celular: ${cartoes} (testar, errar com o porquê, acertar). Tela de jogo: ${telas} capturas (abertura, adulto, rodada, festa com a fala da rodada, Sair, última estrela, fim e Jogar de novo direto na rodada; Básico e Intermediário; 1440 e 390).`,
+    `12 capturas; desktop e celular; paletas azul e rosa; sem transbordamento ou erros de página; caminho conferido e concluído nos dois tamanhos. Faísca: ${faisca} capturas (Básico: 13 jogos, abertura e trilha; Intermediário e Avançado: 13 jogos e 13 cartões cada, abertura e trilha; em 1440, 820 e 390), sem transbordamento e com alvos de 44px em escala natural. Cartões do Intermediário e do Avançado jogados no celular: ${cartoes} (testar, errar com o porquê, acertar). Tela de jogo: ${telas} capturas (abertura, adulto, rodada, festa com a fala da rodada, Sair, última estrela, fim e Jogar de novo direto na rodada; Básico e Intermediário; 1440 e 390). Explorador: ${explorador} capturas (mapa da expedição, abertura e as 3 rodadas de ${EXPLORADOR_BASICO_ACTIVITIES.length} jogos, em 8 tamanhos), sem transbordamento e sem rolar no jogo.`,
   )
 } finally {
   await browser.close()

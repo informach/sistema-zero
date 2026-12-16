@@ -1,6 +1,8 @@
 import { expect, test } from 'bun:test'
-import { FAISCA_TRAILS } from '@sistemazero/core/activity-games'
+import { EXPLORADOR_BASICO_STOPS, FAISCA_TRAILS } from '@sistemazero/core/activity-games'
 import {
+  type Acampamento,
+  desenhoDaExpedicao,
   desenhoDoMapa,
   FUNDO_DO_MAPA,
   ICONE_DA_PARADA,
@@ -41,6 +43,40 @@ for (const { nivel, paradas } of TRILHAS) {
       }
     })
   }
+}
+
+// O mapa da expedição (Explorador · Básico): as paradas vêm da trilha do catálogo.
+const acampamentos = EXPLORADOR_BASICO_STOPS.map((stop) => stop.island as Acampamento)
+for (const largura of [360, 820, 1440]) {
+  test(`expedição de ${largura}px: todas as paradas, rótulos e o Dedé cabem no mapa`, () => {
+    const mapa = desenhoDaExpedicao(largura, acampamentos)
+    expect(mapa.paradas).toHaveLength(EXPLORADOR_BASICO_STOPS.length)
+    const meio = mapa.parada / 2
+    for (const parada of mapa.paradas) {
+      expect(parada.x - meio).toBeGreaterThanOrEqual(0)
+      expect(parada.x + meio).toBeLessThanOrEqual(mapa.largura)
+      expect(parada.y - meio).toBeGreaterThanOrEqual(0)
+      expect(parada.y + meio + mapa.letra * 2).toBeLessThanOrEqual(mapa.altura)
+      expect(parada.dede.y - mapa.dede / 2).toBeGreaterThanOrEqual(0)
+    }
+    // Um rótulo por acampamento, dentro da largura do mapa.
+    expect(mapa.rotulos.map((each) => each.acampamento)).toEqual([...new Set(acampamentos)])
+    for (const rotulo of mapa.rotulos) {
+      expect(rotulo.x).toBeGreaterThanOrEqual(0)
+      expect(rotulo.x + rotulo.largura).toBeLessThanOrEqual(mapa.largura)
+    }
+    // As zonas de um acampamento não se cruzam com as de outro.
+    for (const a of mapa.zonas)
+      for (const b of mapa.zonas) {
+        if (a === b || a.acampamento === b.acampamento) continue
+        const cruza =
+          a.x < b.x + b.largura &&
+          b.x < a.x + a.largura &&
+          a.y < b.y + b.altura &&
+          b.y < a.y + a.altura
+        expect(cruza).toBe(false)
+      }
+  })
 }
 
 test('cada parada da Educação financeira fica dentro da ilha dela, nos dois desenhos', () => {

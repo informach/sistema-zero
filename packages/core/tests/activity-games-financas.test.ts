@@ -157,8 +157,20 @@ describe('mercado', () => {
 
   test('lista: o que não está nela não passa', () => {
     const item = at(8, 1)
-    passes(item, { cart: ['pao', 'suco', 'maca'] })
-    expect(notYet(item, { cart: ['pao', 'sorvete', 'maca'] }).length).toBeGreaterThan(0)
+    passes(item, { cart: ['pao', 'suco', 'maca'], answer: 1 })
+    expect(notYet(item, { cart: ['pao', 'sorvete', 'maca'], answer: null }).length).toBeGreaterThan(
+      0,
+    )
+    notYet(item, { cart: ['pao', 'suco', 'maca'], answer: 0 })
+    passes(at(8, 0), { cart: ['banana', 'suco'] })
+    notYet(at(8, 0), { cart: ['banana', 'pirulito'] })
+  })
+
+  test('troca-troca: a terceira rodada tem lista maior e pirulito de fora', () => {
+    const item = at(1, 2)
+    passes(item, { cart: ['pao', 'suco', 'maca', 'maca'], answer: 2 })
+    notYet(item, { cart: ['pao', 'suco', 'maca', 'pirulito'], answer: null })
+    notYet(item, { cart: ['pao', 'suco', 'maca', 'maca'], answer: 3 })
   })
 
   test('duas barracas: só a mais barata deixa sobrar mais', () => {
@@ -199,8 +211,17 @@ describe('cofrinho', () => {
   })
 
   test('prever os dias com as cartas', () => {
-    passes(at(5, 2), { answer: 3 })
-    notYet(at(5, 2), { answer: 2 })
+    passes(at(5, 2), { answer: 4 })
+    notYet(at(5, 2), { answer: 3 })
+    passes(at(9, 2), { answer: 3 })
+    notYet(at(9, 2), { answer: 2 })
+  })
+
+  test('três dias até a festa: qualquer gasto no caminho atrapalha', () => {
+    const item = at(6, 2)
+    passes(item, { days: [null, null, 'bolo'] })
+    notYet(item, { days: ['pirulito', null, null] })
+    notYet(item, { days: [null, 'sorvete', null] })
   })
 })
 

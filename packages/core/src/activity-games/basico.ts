@@ -1,3 +1,4 @@
+import { EXPLORADOR_MECHANIC_GUIDE } from './explorador'
 import type { FaiscaGameMechanic } from './schemas'
 
 /**
@@ -19,7 +20,7 @@ export type FaiscaBasicoStop = Readonly<{
   number: number
   title: string
   mechanic: FaiscaGameMechanic
-  island: 1 | 2 | 3
+  island: 1 | 2 | 3 | 4 | 5
 }>
 
 export const FAISCA_BASICO_STOPS: readonly FaiscaBasicoStop[] = [
@@ -150,6 +151,8 @@ export const FAISCA_GAME_MECHANIC_GUIDE: Readonly<
     skill: 'Moldes do cubo',
     home: 'Nem todo papel de seis quadrados dobra numa caixa. Recortem moldes e dobrem para ver qual fecha.',
   },
+  // Explorador: cada mecânica traz o seu texto (pasta `explorador/`).
+  ...EXPLORADOR_MECHANIC_GUIDE,
   mercado: {
     skill: 'Pagar com moedinhas',
     home: 'Brinquem de feirinha com tampinhas: cada coisa custa algumas moedinhas. Pergunte: dá para levar? Sobra quanto?',
@@ -161,6 +164,14 @@ export const FAISCA_GAME_MECHANIC_GUIDE: Readonly<
   cofrinho: {
     skill: 'Guardar para depois',
     home: 'Guardar um pouco de cada vez ajuda a comprar algo maior. Contem juntos quantos dias faltam no cofrinho.',
+  },
+  decisoes: {
+    skill: 'Prever e conferir uma escolha',
+    home: 'Usem fichas para mostrar o que mudou depois da escolha.',
+  },
+  planejamento: {
+    skill: 'Escolher e rever um plano',
+    home: 'Usem tampinhas para testar uma escolha e depois mudem o preço ou o dia.',
   },
   potes: {
     skill: 'Cada moedinha num lugar',

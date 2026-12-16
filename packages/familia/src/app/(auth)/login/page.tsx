@@ -1,3 +1,4 @@
+import { CircleCheck, Mail, Sparkles } from 'lucide-react'
 import { redirect } from 'next/navigation'
 import { AuthAlert } from '@/components/community/auth/auth-fields'
 import { AuthAside, AuthSplitShell } from '@/components/community/auth-split-shell'
@@ -6,6 +7,7 @@ import { getSession } from '@/server/session'
 import { LoginForm } from './login-form'
 
 export const dynamic = 'force-dynamic'
+export const metadata = { title: 'Entrar' }
 
 export default async function LoginPage({
   searchParams,
@@ -22,23 +24,13 @@ export default async function LoginPage({
     <AuthSplitShell
       aside={
         <AuthAside
-          label="O que você encontra na comunidade"
-          kicker="Continue de onde parou"
-          title="Bom ver você de novo."
-          lead="Seus jogos estão do jeito que você deixou. As aulas, os recados da equipe e o Mural esperam por você aqui dentro."
+          label="O que você encontra no Sistema Zero Família"
+          title="Continue de onde parou."
+          lead="Acompanhe as crianças, retome seus cursos e participe da comunidade."
           items={[
-            {
-              title: 'Aulas com o Estúdio ao lado.',
-              text: 'Você assiste e monta o seu jogo na mesma tela.',
-            },
-            {
-              title: 'Recados com a equipe.',
-              text: 'Mande a dúvida da própria aula e a resposta chega nos Recados.',
-            },
-            {
-              title: 'Tudo salvo na sua conta.',
-              text: 'Você continua de onde parou, em qualquer computador.',
-            },
+            { icon: Sparkles, text: 'Aulas com o Estúdio ao lado' },
+            { icon: Mail, text: 'Recados com a equipe' },
+            { icon: CircleCheck, text: 'Tudo salvo na sua conta' },
           ]}
         />
       }

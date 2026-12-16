@@ -48,13 +48,11 @@ def prepare():
             for file in sorted((folder / kind / 'importacao').glob('*.json')):
                 manifest = read(file)
                 slug = manifest['library']['slug']
-                # Os arquivos 01 da Faísca continuam no repositório como histórico, não como parte da v2.
-                if slug in (
-                    'matematica-faisca-basico',
-                    'matematica-faisca-intermediario',
-                    'matematica-faisca-avancado',
-                ):
-                    current = next(i for i in read(folder / kind / 'composicao.json') if i['id'] == slug)
+                # Numa biblioteca v2 (`versaoDoConteudo >= 2`), os arquivos da versão anterior
+                # continuam no repositório como histórico, não como parte da composição vigente.
+                composition = folder / kind / 'composicao.json'
+                current = next((i for i in read(composition) if i['id'] == slug), None) if composition.exists() else None
+                if current and current.get('versaoDoConteudo', 1) >= 2:
                     if file.name not in current['arquivos']:
                         continue
                     if manifest['contentVersion'] != current['versaoDoConteudo']:

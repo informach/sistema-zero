@@ -2,7 +2,7 @@
 import json,hashlib,shutil,re
 from pathlib import Path
 from collections import Counter
-from gerar_conteudo import ROOT,BASE,COMMON,BANDS,NS,folder,dump,write,speech
+from gerar_conteudo import ROOT,BASE,COMMON,BANDS,NS,folder,dump,write,speech,bibliotecas_v2
 from ilustracoes import Drawing,question_figure,save_png
 from didatica import PROFILES,MOVES
 from pecas_faisca import adaptar
@@ -41,8 +41,11 @@ def main():
             spoken=speech(text);key=hashlib.sha256(spoken.encode()).hexdigest()[:18]
             row=bandvoices.setdefault(key,dict(id=key,personagem='Zappy',texto=spoken,roteiro='[engaging, conversational voice] '+spoken,estado='texto-pronto-audio-pendente',ocorrencias=[]))
             row['ocorrencias'].append(dict(atividade=activity,etapa=step,funcao=role))
+        v2=bibliotecas_v2(band)
         for p in sorted((out/'bibliotecas/importacao').glob('*.json')):
             d=json.loads(p.read_text(encoding='utf8'))
+            # Biblioteca v2 (jogos do catálogo): nem o manifesto novo nem o histórico são reescritos.
+            if d['library']['slug'] in v2:continue
             for a in d['activities']:
                 if a['sourceNamespace']!=NS:continue
                 c=a['content'];key=a['key']

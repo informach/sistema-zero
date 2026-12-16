@@ -23,16 +23,23 @@ import { type FaiscaParada, faiscaTrilhaDasParadas, type Item } from '@/lib/fais
 import { KidsMascot } from '../mascot'
 import { COR_DA_ILHA, type CorDeIlha, faiscaIlhaVisual, type IlhaVisual } from './faisca-cores'
 import {
+  CURSO_DO_EXPLORADOR,
   type DesenhoDoMapa,
   desenhoDoMapa,
   type FaiscaMateria,
   FUNDO_DO_MAPA,
-  ICONE_DA_PARADA,
+  fundoDoMapa,
+  iconeDaParada,
   ilhaCurta,
   ilhasDaLegenda,
   materiaDoNivel,
   NOME_DO_NIVEL,
+  nomeDoMapa,
+  type QualMapa,
+  tituloDaBiblioteca,
 } from './faisca-mapa-dados'
+import { ExpedicaoMapa, ExpedicaoMapaBarra } from './faisca-mapa-expedicao'
+import { MapaDosPlanos } from './mapa-dos-planos'
 
 /**
  * O mapa das bibliotecas da Faísca (canvas "Biblioteca", Básico, Intermediário e Avançado, 15/12/2026):
@@ -40,6 +47,9 @@ import {
  * pelas três ilhas e o Desafio 3D, cada parada com o ícone do jogo, o número e 0 a 3 estrelas, e o
  * Zappy voando na parada de agora. Toda parada abre (a trilha não tranca). A Educação financeira
  * (16/12/2026) usa o mesmo mapa com quatro ilhas e o Desafio da Faísca.
+ *
+ * O Explorador tem o mapa da expedição (`faisca-mapa-expedicao.tsx`): o mesmo andamento (situações,
+ * estrelas, a parada de agora), com o desenho, a barra e as falas próprios.
  */
 
 export type Situacao = 'feita' | 'jogando' | 'agora' | 'depois'
@@ -90,7 +100,7 @@ export function estrelasDasParadas(
 }
 
 /** A parada de agora (onde o Zappy fica): a que está sendo jogada ou a primeira que falta. */
-function paradaDeAgora(situacoes: readonly Situacao[]): number | null {
+export function paradaDeAgora(situacoes: readonly Situacao[]): number | null {
   const index = situacoes.findIndex((each) => each === 'jogando' || each === 'agora')
   return index < 0 ? null : index
 }
@@ -105,8 +115,21 @@ function nomeDaParada(parada: FaiscaParada) {
 export function falaDoMapa(paradas: readonly FaiscaParada[], situacoes: readonly Situacao[]) {
   const agora = paradaDeAgora(situacoes)
   const parada = agora === null ? null : paradas[agora]
-  if (!parada) return 'Você fez a trilha inteira! Pode jogar de novo quando quiser.'
+  const explorador = paradas[0]?.perfil === 'explorador'
+  if (!parada)
+    return explorador
+      ? 'Você fez a expedição inteira! Pode jogar de novo quando quiser.'
+      : 'Você fez a trilha inteira! Pode jogar de novo quando quiser.'
+  if (explorador) {
+    // Na expedição quem anda pela trilha é o Dedé; o Zappy fala de baixo do mapa.
+    const nenhuma = situacoes.every((situacao) => situacao === 'agora' || situacao === 'depois')
+    return nenhuma && parada.number === paradas[0]?.number
+      ? `Bem-vindo à expedição! Cada parada é um jogo de três rodadas. Comece pela ${parada.number}.`
+      : `Toque numa parada para jogar. O Dedé está na ${parada.number}!`
+  }
   const onde = `Eu estou ${nomeDaParada(parada)}!`
+  if (parada.level === 'financas-intermediario' || parada.level === 'financas-avancado')
+    return 'Escolha uma parada. Há dois jogos em cada uma!'
   if (parada.level === 'financas-basico')
     return `Toque numa parada para brincar com as moedinhas. ${onde}`
   if (parada.level === 'avancado')
@@ -156,11 +179,33 @@ export function FaiscaMapa({
   href: (item: Item) => string
   fala: string
 }) {
+  if (paradas[0]?.level === 'financas-intermediario' || paradas[0]?.level === 'financas-avancado')
+    return <MapaDosPlanos {...{ paradas, situacoes, estrelas, href, fala }} />
+  return <MapaDasIlhas {...{ paradas, situacoes, estrelas, href, fala }} />
+}
+function MapaDasIlhas({
+  paradas,
+  situacoes,
+  estrelas,
+  href,
+  fala,
+}: Parameters<typeof FaiscaMapa>[0]) {
   const { caixa, largura } = useLargura()
   const nivel = paradas[0]?.level ?? 'basico'
   const desenho = desenhoDoMapa(largura, nivel)
   const agora = paradaDeAgora(situacoes)
   const largo = desenho.forma === 'elipse'
+  if (paradas[0]?.perfil === 'explorador')
+    return (
+      <ExpedicaoMapa
+        paradas={paradas}
+        situacoes={situacoes}
+        estrelas={estrelas}
+        agora={agora}
+        href={href}
+        fala={fala}
+      />
+    )
   return (
     <div className="flex flex-col gap-4">
       {largo ? null : <BalaoDoMapa fala={fala} />}
@@ -401,7 +446,7 @@ function ParadaDoMapa({
       >
         <svg aria-hidden="true" viewBox="0 0 24 24" style={{ width: m(icone), height: m(icone) }}>
           <path
-            d={ICONE_DA_PARADA[parada.level][parada.number - 1] ?? ''}
+            d={iconeDaParada(parada, parada.number) ?? ''}
             stroke="#ffffff"
             strokeWidth={2.4}
             fill="none"
@@ -519,28 +564,34 @@ export type FaiscaNivel = Readonly<{
   atual: boolean
 }>
 
-/** Os níveis da Matemática · Faísca pela lista de bibliotecas da criança (só os que ela tem). */
+/**
+ * Os níveis da Matemática de um perfil (Faísca ou Explorador) pela lista de bibliotecas da criança
+ * (só os que ela tem), reconhecidos pelo título publicado (“Matemática · Explorador · Básico”).
+ */
 const NIVEIS = [
-  { nome: 'Básico', pontos: 1, titulo: 'Matemática · Faísca · Básico' },
-  { nome: 'Intermediário', pontos: 2, titulo: 'Matemática · Faísca · Intermediário' },
-  { nome: 'Avançado', pontos: 3, titulo: 'Matemática · Faísca · Avançado' },
+  { level: 'basico', pontos: 1 },
+  { level: 'intermediario', pontos: 2 },
+  { level: 'avancado', pontos: 3 },
 ] as const
 export function faiscaNiveis(
   bibliotecas: readonly { libraryId: string; title: string }[],
   atual: string,
+  perfil: QualMapa['perfil'] = 'faisca',
 ): FaiscaNivel[] {
+  const titulos = NIVEIS.map(({ level }) => tituloDaBiblioteca({ perfil, level }))
   // Fora de uma biblioteca da Matemática (a Educação financeira), não há troca de nível.
-  const daMatematica = NIVEIS.some((nivel) =>
-    bibliotecas.some((each) => each.libraryId === atual && each.title.trim() === nivel.titulo),
+  const daMatematica = bibliotecas.some(
+    (each) => each.libraryId === atual && titulos.includes(each.title.trim()),
   )
   if (!daMatematica) return []
-  return NIVEIS.flatMap((nivel) => {
-    const biblioteca = bibliotecas.find((each) => each.title.trim() === nivel.titulo)
+  return NIVEIS.flatMap(({ level, pontos }) => {
+    const titulo = tituloDaBiblioteca({ perfil, level })
+    const biblioteca = bibliotecas.find((each) => each.title.trim() === titulo)
     return biblioteca
       ? [
           {
-            nome: nivel.nome,
-            pontos: nivel.pontos,
+            nome: NOME_DO_NIVEL[level],
+            pontos,
             href: `/bibliotecas/${biblioteca.libraryId}`,
             atual: biblioteca.libraryId === atual,
           },
@@ -605,35 +656,7 @@ export function FaiscaMapaBarra({
         </span>
         <span className="truncate">{financas ? 'Educação financeira' : 'Matemática'}</span>
       </h1>
-      {niveis.length > 1 ? (
-        <nav
-          aria-label="Nível"
-          className="order-last flex min-w-[14rem] flex-1 gap-1 rounded-[1.4rem] bg-white/55 p-1.5 sm:gap-1.5 md:order-none md:flex-none"
-        >
-          {niveis.map((nivel) => (
-            <Link
-              key={nivel.href}
-              href={nivel.href}
-              prefetch={false}
-              aria-current={nivel.atual ? 'page' : undefined}
-              className={cn(
-                'flex min-h-12 min-w-12 flex-auto items-center justify-center gap-1.5 rounded-[1.05rem] px-2 font-black text-[0.9375rem] sm:min-h-14 sm:px-4 sm:text-[1.0625rem] md:flex-none',
-                nivel.atual ? 'bg-[#0f1a33] text-white shadow-[0_4px_0_#000]' : 'text-[#0f1a33]',
-              )}
-            >
-              <span aria-hidden="true" className="flex gap-0.5">
-                {PONTOS.slice(0, nivel.pontos).map((ponto) => (
-                  <span key={ponto} className="size-2 rounded-full bg-current" />
-                ))}
-              </span>
-              {/* Com os três níveis, no celular só o de agora mostra o nome (os outros, os pontinhos). */}
-              <span className={nivel.atual || niveis.length < 3 ? undefined : 'max-sm:sr-only'}>
-                {nivel.nome}
-              </span>
-            </Link>
-          ))}
-        </nav>
-      ) : null}
+      <NiveisDoMapa niveis={niveis} />
       <span className="hidden flex-1 md:block" />
       <span
         role="status"
@@ -651,6 +674,39 @@ export function FaiscaMapaBarra({
       />
     </div>
   )
+}
+
+/** O seletor de nível (só quando a criança tem mais de um nível do mesmo perfil). */
+function NiveisDoMapa({ niveis }: { niveis: readonly FaiscaNivel[] }) {
+  return niveis.length > 1 ? (
+    <nav
+      aria-label="Nível"
+      className="order-last flex min-w-[14rem] flex-1 gap-1 rounded-[1.4rem] bg-white/55 p-1.5 sm:gap-1.5 md:order-none md:flex-none"
+    >
+      {niveis.map((nivel) => (
+        <Link
+          key={nivel.href}
+          href={nivel.href}
+          prefetch={false}
+          aria-current={nivel.atual ? 'page' : undefined}
+          className={cn(
+            'flex min-h-12 min-w-12 flex-auto items-center justify-center gap-1.5 rounded-[1.05rem] px-2 font-black text-[0.9375rem] sm:min-h-14 sm:px-4 sm:text-[1.0625rem] md:flex-none',
+            nivel.atual ? 'bg-[#0f1a33] text-white shadow-[0_4px_0_#000]' : 'text-[#0f1a33]',
+          )}
+        >
+          <span aria-hidden="true" className="flex gap-0.5">
+            {PONTOS.slice(0, nivel.pontos).map((ponto) => (
+              <span key={ponto} className="size-2 rounded-full bg-current" />
+            ))}
+          </span>
+          {/* Com os três níveis, no celular só o de agora mostra o nome (os outros, os pontinhos). */}
+          <span className={nivel.atual || niveis.length < 3 ? undefined : 'max-sm:sr-only'}>
+            {nivel.nome}
+          </span>
+        </Link>
+      ))}
+    </nav>
+  ) : null
 }
 
 const CasaSchema = z.object({
@@ -770,21 +826,52 @@ export function FaiscaBibliotecaMapaTela({
   const situacoes = situacoesDaTrilha(paradas, dados.attempts)
   const estrelas = estrelasDasParadas(paradas, situacoes, dados.rodadas)
   const fala = falaDoMapa(paradas, situacoes)
-  const nivel = faiscaTrilhaDasParadas(paradas).level
+  const trilha = faiscaTrilhaDasParadas(paradas)
+  const nivel = trilha.level
+  if (nivel === 'financas-intermediario' || nivel === 'financas-avancado')
+    return (
+      <section
+        aria-label={
+          nivel === 'financas-avancado'
+            ? 'Mapa da biblioteca · Avançado'
+            : 'Mapa da biblioteca · Intermediário'
+        }
+        className="w-full flex-1 bg-[#e9eef5]"
+      >
+        <MapaDosPlanos header {...{ paradas, situacoes, estrelas, href, fala }} />
+        {depois}
+      </section>
+    )
+  const qual: QualMapa = { perfil: trilha.perfil, level: nivel }
+  const voltar = { href: '/bibliotecas', label: 'Voltar às bibliotecas' }
+  const niveis = faiscaNiveis(dados.bibliotecas, libraryId, qual.perfil)
+  const ganhas = estrelas.reduce((soma, each) => soma + each, 0)
   return (
     <section
-      aria-label={`Mapa da biblioteca · ${NOME_DO_NIVEL[nivel]}`}
+      aria-label={nomeDoMapa(qual)}
       className="flex w-full flex-1 flex-col"
-      style={{ background: FUNDO_DO_MAPA[nivel] }}
+      style={{ background: fundoDoMapa(qual) }}
     >
       <div className="mx-auto flex w-full max-w-[80rem] flex-col gap-5 px-4 py-5 sm:px-6 sm:py-6">
-        <FaiscaMapaBarra
-          voltar={{ href: '/bibliotecas', label: 'Voltar às bibliotecas' }}
-          niveis={faiscaNiveis(dados.bibliotecas, libraryId)}
-          estrelas={estrelas.reduce((soma, each) => soma + each, 0)}
-          fala={fala}
-          materia={materiaDoNivel(nivel)}
-        />
+        {qual.perfil === 'explorador' ? (
+          <ExpedicaoMapaBarra
+            voltar={voltar}
+            rotulo={`Matemática · ${NOME_DO_NIVEL[qual.level]}`}
+            titulo={CURSO_DO_EXPLORADOR[qual.level] ?? tituloDaBiblioteca(qual)}
+            niveis={<NiveisDoMapa niveis={niveis} />}
+            estrelas={ganhas}
+            total={paradas.length * 3}
+            fala={fala}
+          />
+        ) : (
+          <FaiscaMapaBarra
+            voltar={voltar}
+            niveis={niveis}
+            estrelas={ganhas}
+            fala={fala}
+            materia={materiaDoNivel(nivel)}
+          />
+        )}
         <FaiscaMapa
           paradas={paradas}
           situacoes={situacoes}

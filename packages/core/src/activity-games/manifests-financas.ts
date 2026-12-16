@@ -78,23 +78,37 @@ const TEAM: Record<number, readonly [string, string, string]> = {
   ],
 }
 
-function financasActivityEntry(activity: FaiscaFinCatalogActivity) {
-  const team = TEAM[activity.number]
+export function financasActivityEntry(
+  activity: FaiscaFinCatalogActivity & { key?: string; objective?: string; lesson?: string },
+) {
+  const advanced = activity.rounds[0].config.mechanic === 'decisoes'
+  const revised = Boolean(activity.key)
+  const team = revised
+    ? [
+        activity.objective ?? activity.skill,
+        'Preparação para a OLITEF. Observe como a criança revê uma escolha quando uma condição muda.',
+        activity.home,
+      ]
+    : TEAM[activity.number]
   if (!team) throw new Error(`Atividade sem orientação: ${activity.number}`)
-  const skill = SKILL_OF_ISLAND[activity.island]
-  const key = `ef.faisca.jogo.basic.${String(activity.number).padStart(2, '0')}`
+  const skill = activity.objective ?? SKILL_OF_ISLAND[activity.island]
+  const key = activity.key ?? `ef.faisca.jogo.basic.${String(activity.number).padStart(2, '0')}`
   const criteria = activity.rounds.map((_, index) => `rodada-${index + 1}`)
   return {
     sourceNamespace: FAISCA_FINANCAS_NAMESPACE,
     key,
-    contentVersion: 1,
+    contentVersion: revised ? 3 : 1,
     content: PortableActivityContentSchema.parse({
       title: activity.title,
-      description: `${activity.skill}: três rodadas com moedinhas para brincar, pensar e conferir.`,
+      description:
+        activity.objective ??
+        `${activity.skill}: três rodadas com moedinhas para brincar, pensar e conferir.`,
       objectives: [
         {
           key: 'jogar',
-          observableResult: `Resolver as três rodadas de “${activity.title}”, pagando, escolhendo e conferindo com as moedinhas.`,
+          observableResult:
+            activity.objective ??
+            `Resolver as três rodadas de “${activity.title}”, pagando, escolhendo e conferindo com as moedinhas.`,
           criterionKeys: criteria,
         },
       ],
@@ -109,14 +123,19 @@ function financasActivityEntry(activity: FaiscaFinCatalogActivity) {
       skillsPracticed: ['planejar', 'testar'],
       curricularReferences: [],
       startingInstructions:
-        faiscaPagina('financas-basico', activity.number)?.fala ?? 'Ouça o Zappy e brinque.',
+        faiscaPagina(
+          advanced ? 'financas-avancado' : revised ? 'financas-intermediario' : 'financas-basico',
+          activity.number,
+        )?.fala ?? 'Ouça o Zappy e brinque.',
       playtestProcedure: [],
       homeGuide: null,
       professionalGuide: null,
       homeGuidance: [
         activity.home,
         'Deixe a criança tocar e tentar de novo: o jogo mostra onde olhar. Se ela pedir, toque em Dica juntos; não conte a resposta.',
-        'As moedinhas do jogo valem 1. Em casa, tampinhas ou botões servem de moedinha para brincar de feira.',
+        advanced
+          ? 'Usem tampinhas para representar as fichas da história.'
+          : 'As moedinhas do jogo valem 1. Em casa, tampinhas ou botões servem de moedinha para brincar de feira.',
       ],
       professionalGuidance: [...team],
       record: {
@@ -130,18 +149,31 @@ function financasActivityEntry(activity: FaiscaFinCatalogActivity) {
           {
             ageBand: 'faisca',
             topic: 'Educação financeira',
-            difficulty: { from: 'basic', to: 'basic' },
+            difficulty: advanced
+              ? { from: 'advanced', to: 'advanced' }
+              : revised
+                ? { from: 'intermediate', to: 'intermediate' }
+                : { from: 'basic', to: 'basic' },
             status: 'reviewed',
-            rationale:
-              'Três rodadas crescentes de uma mesma situação de dinheiro, com moedinhas de valor 1 e quantidades até 8.',
+            rationale: advanced
+              ? 'A criança antecipa, testa e revê uma decisão combinando quantidades, prazos ou resultados possíveis.'
+              : revised
+                ? 'A criança articula duas condições, compara uma mudança e resolve um cartão com apoio opcional.'
+                : 'Três rodadas crescentes de uma mesma situação de dinheiro, com moedinhas de valor 1 e quantidades até 8.',
             objective: `Resolver e conferir as rodadas de “${activity.title}”.`,
             prerequisites: [
-              activity.number === 1
-                ? 'Nenhum: a primeira rodada apresenta a moedinha.'
-                : 'Contar até 8 e a troca de uma moedinha por uma coisa (Troca-troca).',
+              advanced
+                ? 'Distribuir fichas e comparar duas opções com apoio visual.'
+                : revised
+                  ? 'Contar até seis e comparar quantidades com apoio visual.'
+                  : activity.number === 1
+                    ? 'Nenhum: a primeira rodada apresenta a moedinha.'
+                    : 'Contar até 8 e a troca de uma moedinha por uma coisa (Troca-troca).',
             ],
             supports: [
-              'Voz do Zappy, preços em bolinhas, figuras grandes e alternativa por toque para todo arraste.',
+              advanced
+                ? 'Voz do Zappy, demonstração por etapas, fichas, linha do tempo, previsão opcional e alternativa por toque.'
+                : 'Voz do Zappy, preços em bolinhas, figuras grandes e alternativa por toque para todo arraste.',
             ],
             rubricVersion: 1,
           },
@@ -150,8 +182,11 @@ function financasActivityEntry(activity: FaiscaFinCatalogActivity) {
       learning: {
         sourceNamespace: FAISCA_FINANCAS_NAMESPACE,
         sourceKey: key,
+        ...(activity.lesson
+          ? { sourceKind: activity.slug.startsWith('experiencia-') ? 'lab' : 'mission' }
+          : {}),
         skillKeys: [skill],
-        prerequisiteKeys: [],
+        prerequisiteKeys: activity.lesson ? [activity.lesson] : [],
         trackKeys: [FAISCA_FINANCAS_TRACK_KEY],
         stage: activity.desafio ? 'challenge' : 'practice',
         gradeRange: { from: 0, to: 1 },
@@ -194,7 +229,7 @@ function financasActivityEntry(activity: FaiscaFinCatalogActivity) {
               skillKey: skill,
               problemFamilyKey: `ef:jogo:${activity.slug}`,
               purpose: 'independent-practice',
-              domain: 'common',
+              domain: revised ? 'olitef' : 'common',
               sourceItemId: `${key}:${index + 1}`,
             },
           })),

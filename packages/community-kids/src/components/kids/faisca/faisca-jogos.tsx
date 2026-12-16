@@ -11,10 +11,15 @@ import {
   type FaiscaGameMechanic,
   type FaiscaPagina,
   faiscaPagina,
+  JOGOS_AVANCADOS,
 } from '@sistemazero/core/activity-games'
 import { createActivityInteractionState } from '@sistemazero/core/activity-interactions'
 import type { LearnerActivityContent } from '@sistemazero/core/activity-library'
 import { cataloguePageQuery } from '@sistemazero/member-shell/components/activity-library/catalogue-page'
+import {
+  AmostraDecisao,
+  DemoDecisao,
+} from '@sistemazero/member-shell/components/activity-library/games/decisao-stage'
 import {
   FAISCA_OUVIR_BARRA,
   FaiscaAdultDrawer,
@@ -22,24 +27,40 @@ import {
   type FaiscaGameChrome,
 } from '@sistemazero/member-shell/components/activity-library/games/faisca-game-chrome'
 import { FaiscaGameFields } from '@sistemazero/member-shell/components/activity-library/games/faisca-game-fields'
+import { PlanoDemo } from '@sistemazero/member-shell/components/activity-library/games/plano-game'
+import { FiguraPlano } from '@sistemazero/member-shell/components/activity-library/games/plano-pecas'
+import { ZappyStill } from '@sistemazero/member-shell/components/lesson-ui/mascot'
 import { ZappyOuvirButton } from '@sistemazero/member-shell/components/zappy-ouvir-button'
 import {
   ArrowLeft,
+  ArrowRight,
+  ArrowUp10,
   Backpack,
   Bird,
+  Blocks,
+  Bot,
   Box,
+  Boxes,
+  CalendarClock,
   CalendarDays,
   Camera,
+  ChartBar,
+  ChartColumn,
   Clock3,
   Coins,
   Columns2,
+  EyeOff,
   FlipHorizontal2,
   Footprints,
   Frame,
   Gem,
+  GlassWater,
   Grid3x3,
   Hand,
   House,
+  Images,
+  KeyRound,
+  LayoutGrid,
   type LucideIcon,
   Map as MapIcon,
   Moon,
@@ -50,8 +71,10 @@ import {
   Pointer,
   Puzzle,
   RotateCcw,
+  RotateCwSquare,
   Route,
   Ruler,
+  RulerDimensionLine,
   Sailboat,
   Scale,
   Search,
@@ -59,8 +82,12 @@ import {
   Shirt,
   ShoppingBag,
   ShoppingBasket,
+  Signpost,
   Star,
+  Sticker,
+  TrainFront,
   Users,
+  Weight,
 } from 'lucide-react'
 import Link from 'next/link'
 import {
@@ -85,7 +112,7 @@ import { FaiscaTrilhaBiblioteca, situacoesDaTrilha, useMapaDaBiblioteca } from '
 
 /**
  * Os jogos da Matemática · Faísca (Básico, Intermediário e Avançado) e da Educação financeira
- * (Básico, 16/12/2026) no Kids (proposta aprovada no Canvas, 15/12/2026): a
+ * (Básico, Intermediário e Avançado) no Kids (proposta aprovada no Canvas, 15/12/2026): a
  * abertura de cada atividade (o desenho da brincadeira, as 3 rodadas, o "Vamos!" e a gaveta para o
  * adulto) e a trilha da biblioteca (3 ilhas, 13 paradas). Só dados públicos: a configuração das
  * rodadas que a ficha já entrega e a trilha de `@sistemazero/core/activity-games`.
@@ -118,10 +145,31 @@ export const MECANICA_ICONE: Readonly<Record<FaiscaGameMechanic, LucideIcon>> = 
   tocaaqui: Hand,
   fotos: Camera,
   moldes: PackageOpen,
+  // Explorador Básico: um ícone por jogo (o brinquedo da rodada 1).
+  figurinhas: Sticker,
+  trem: TrainFront,
+  formas: RotateCwSquare,
+  historia: ChartBar,
+  fitas: RulerDimensionLine,
+  robo: Bot,
+  album: Images,
+  grafico: ChartColumn,
+  pesos: Weight,
+  ruas: Signpost,
+  cobrir: LayoutGrid,
+  torres: Blocks,
+  semolhar: EyeOff,
+  codigo: KeyRound,
+  bandejas: Boxes,
+  jarras: GlassWater,
+  calendario: CalendarClock,
+  algarismos: ArrowUp10,
   mercado: ShoppingBasket,
   mochila: Backpack,
   cofrinho: PiggyBank,
   potes: Coins,
+  decisoes: Coins,
+  planejamento: Coins,
 }
 
 /** A mecânica, quando TODAS as etapas da variante são rodadas de jogo da Faísca; senão `null`. */
@@ -154,7 +202,7 @@ type AberturaAcao =
 export type FaiscaJogoNaTrilha = Readonly<{
   parada: ReturnType<typeof faiscaParadaDoJogo>
   cores: CSSProperties
-  stop: Readonly<{ number: number | null; eyebrow: string | null }>
+  stop: FaiscaGameChrome['stop']
 }>
 
 export function faiscaJogoNaTrilha(
@@ -162,17 +210,33 @@ export function faiscaJogoNaTrilha(
   mechanic: FaiscaGameMechanic,
 ): FaiscaJogoNaTrilha {
   const parada = faiscaParadaDoJogo(title, mechanic)
-  const corDaIlha = parada ? faiscaCorDaParada(parada.stop) : COR_DA_ILHA[1]
+  const corDaIlha = parada ? faiscaCorDaParada(parada.stop, parada.trail.perfil) : COR_DA_ILHA[1]
+  // No Explorador as ilhas são os acampamentos da expedição.
+  const lugar = parada?.trail.perfil === 'explorador' ? 'Acampamento' : 'Ilha'
   const ilha = parada?.trail.islands.find((each) => each.number === parada.stop.island)
   return {
     parada,
-    cores: variaveisDaIlha(corDaIlha),
+    cores: {
+      ...(mechanic === 'planejamento' || mechanic === 'decisoes' ? { '--fp-plano': 1 } : {}),
+      ...variaveisDaIlha(
+        mechanic === 'planejamento' || mechanic === 'decisoes'
+          ? { cor: '#0b7a54', degrau: '#005639', clara: '#e9eef5', linha: '#9fd8b8' }
+          : corDaIlha,
+      ),
+    } as CSSProperties,
     stop: {
-      number: parada?.stop.number ?? null,
+      ...(mechanic === 'planejamento' || mechanic === 'decisoes'
+        ? { planejamento: true, avancado: mechanic === 'decisoes' }
+        : {}),
+      number:
+        parada?.trail.level === 'financas-intermediario' ||
+        parada?.trail.level === 'financas-avancado'
+          ? Math.ceil(parada.stop.number / 2)
+          : (parada?.stop.number ?? null),
       eyebrow: ilha
         ? parada?.stop.desafio
           ? ilha.title
-          : `Ilha ${ilha.number} · ${ilha.title}`
+          : `${lugar} ${ilha.number} · ${ilha.title}`
         : 'Jogo de pensar',
     },
   }
@@ -216,7 +280,7 @@ export function faiscaTelaDoJogo(
 /** A página da parada (a fala, as rodadas e o texto do adulto), quando o jogo está numa trilha. */
 function paginaDoJogo(title: string, mechanic: FaiscaGameMechanic): FaiscaPagina | null {
   const parada = faiscaParadaDoJogo(title, mechanic)
-  return parada ? faiscaPagina(parada.trail.level, parada.stop.number) : null
+  return parada ? faiscaPagina(parada.trail.level, parada.stop.number, parada.trail.perfil) : null
 }
 
 /** A fala da abertura: a do jogo na trilha; fora dela, a que a ficha publicada traz. */
@@ -500,8 +564,32 @@ function useAte(max: number): boolean {
   return vale
 }
 
-/** O cartão A–E desenhado pequeno, para a lista de rodadas. */
-function CartaoPequeno() {
+/**
+ * O cartão A–E desenhado pequeno, para a lista de rodadas. No Explorador, como no canvas: a figura
+ * do cartão (o ícone do jogo, na cor do acampamento) e as letras das cinco alternativas.
+ */
+function CartaoPequeno({ explorador }: { explorador: FaiscaGameMechanic | null }) {
+  if (explorador) {
+    const Icone = MECANICA_ICONE[explorador]
+    return (
+      <span
+        aria-hidden
+        className="flex flex-col items-center gap-1 md:flex-row md:gap-2.5"
+        data-cartao-pequeno
+      >
+        <span className="grid size-8 shrink-0 place-items-center rounded-lg border-[2.5px] border-[#0f1a33] bg-[#fffdf6] md:size-12 md:rounded-[0.7rem] md:border-[3px]">
+          <Icone
+            className="size-5 md:size-7"
+            style={{ color: 'var(--fg-ilha)' }}
+            strokeWidth={2.4}
+          />
+        </span>
+        <span className="sz-display whitespace-nowrap text-[#0f1a33] text-sm tracking-[0.08em] md:text-xl">
+          A B C D E
+        </span>
+      </span>
+    )
+  }
   return (
     <span aria-hidden className="flex flex-wrap justify-center gap-1">
       {['A', 'B', 'C', 'D', 'E'].map((letra) => (
@@ -546,6 +634,7 @@ export function FaiscaJogoAbertura({
   const pagina = paginaDoJogo(content.title, mechanic)
   const fala = faiscaFalaDaAbertura(content, mechanic)
   const rodadas = content.steps.length
+  const explorador = naTrilha.parada?.trail.perfil === 'explorador' ? mechanic : null
   const botaoAdulto = (
     <button
       type="button"
@@ -557,6 +646,14 @@ export function FaiscaJogoAbertura({
       Para o adulto
     </button>
   )
+  const first = content.steps[0]?.workspace
+  const config =
+    first?.kind === 'interactive' && first.interaction.kind === 'faisca_game'
+      ? first.interaction.config
+      : null
+  const plano = config?.mechanic === 'planejamento' ? config : null
+  const scene = plano?.steps[0]
+  const decision = config?.mechanic === 'decisoes' ? config : null
   return (
     <article aria-labelledby="jogo-titulo" className="flex flex-col gap-4 sm:gap-6">
       <h1 id="jogo-titulo" className="sr-only">
@@ -578,119 +675,188 @@ export function FaiscaJogoAbertura({
         </p>
       ) : null}
 
-      <div className="grid items-start gap-4 sm:gap-6 md:grid-cols-[minmax(0,1fr)_17rem] lg:grid-cols-[minmax(0,1fr)_22.75rem] lg:gap-7">
-        <div className="flex min-w-0 flex-col gap-4 sm:gap-6">
-          <PreviaDoJogo content={content} />
-          <div className="flex items-center gap-2.5 sm:gap-5">
-            <KidsMascot
-              expression="speaking"
-              className="fg-float size-[4.75rem] shrink-0 sm:size-36"
-            />
-            <div
-              className="relative flex min-w-0 flex-1 items-center gap-3 rounded-[1.4rem] bg-white px-4 py-3 sm:rounded-[1.6rem] sm:py-4 sm:pr-4 sm:pl-6"
-              style={{
-                boxShadow: '0 0 0 2px var(--fg-ilha-linha), 0 5px 0 2px var(--fg-ilha-linha)',
-              }}
-            >
-              <p className="sz-display m-0 min-w-0 flex-1 text-xl leading-[1.12] sm:text-3xl">
-                {fala}
-              </p>
-              <ZappyOuvirButton
-                textos={[fala]}
-                rotulo="Ouvir de novo"
-                className={cn(FAISCA_OUVIR_BARRA, 'max-sm:hidden')}
-              />
-            </div>
-          </div>
-        </div>
-
-        <div className="flex flex-col gap-3 sm:gap-3.5">
-          <h2
-            className="sz-display text-xl sm:text-[1.65rem]"
-            style={{ color: 'var(--fg-ilha-escura)' }}
-          >
-            Hoje são {rodadas} rodadas
-          </h2>
-          <ol
-            aria-label={`${rodadas} rodadas`}
-            className="m-0 grid list-none grid-cols-3 gap-2.5 p-0 md:grid-cols-1 md:gap-3.5"
-          >
-            {content.steps.map((step, index) => {
-              const rotulo = pagina?.rodadas[index] ?? (rodadaCartao(step) ? 'Cartão A–E' : null)
-              return (
-                <li
-                  key={step.id}
-                  aria-label={`Rodada ${index + 1}${rotulo ? `: ${rotulo}` : ''}`}
-                  className="flex min-w-0 flex-col items-center gap-1.5 rounded-[1.1rem] bg-white p-2 md:flex-row md:gap-3 md:rounded-[1.5rem] md:p-3"
-                  style={{
-                    boxShadow: '0 0 0 2px var(--fg-ilha-linha), 0 4px 0 2px var(--fg-ilha-linha)',
-                  }}
-                >
-                  <span
-                    aria-hidden
-                    className="sz-display grid size-9 shrink-0 place-items-center rounded-full text-lg text-white md:size-11 md:text-2xl"
-                    style={{ background: 'var(--fg-ilha)' }}
-                  >
-                    {index + 1}
-                  </span>
-                  <span
-                    aria-hidden
-                    className="flex w-full min-w-0 flex-1 flex-col items-center gap-1 md:items-start"
-                  >
-                    <span className="flex h-14 w-full items-center justify-center md:h-16">
-                      {rodadaCartao(step) ? (
-                        <CartaoPequeno />
-                      ) : (
-                        <Encaixe largura={560} alturaMax={64} className="pointer-events-none">
-                          <RodadaDesenhada step={step} mode="still" />
-                        </Encaixe>
-                      )}
-                    </span>
-                    {rotulo ? (
-                      <span className="line-clamp-2 text-center font-extrabold text-[#33405c] text-xs leading-tight md:text-left md:text-sm">
-                        {rotulo}
-                      </span>
-                    ) : null}
-                  </span>
-                </li>
+      {(plano && scene) || decision ? (
+        <div className="fp-intro">
+          <div className="fp-story">
+            <div className="fp-awning" />
+            <small>Rodada 1 de 3 · Experimentar</small>
+            <ZappyStill expression="speaking" className="size-20 lg:size-24" />
+            <h2>
+              {decision
+                ? JOGOS_AVANCADOS[decision.game - 1]?.scene
+                : scene?.mode === 'cesta'
+                  ? 'A cesta do piquenique'
+                  : (pagina?.rodadas[0] ?? content.title)}
+            </h2>
+            <p className="fp-bubble">{fala}</p>
+            {decision ? (
+              <AmostraDecisao config={decision} />
+            ) : (
+              scene && (
+                <div className="fp-sample" aria-hidden>
+                  {scene.mode === 'cesta' ? (
+                    <>
+                      <FiguraPlano icon="maca" size={66} />
+                      <FiguraPlano icon="bolo" size={66} />
+                      <FiguraPlano icon="cesta" size={66} />
+                    </>
+                  ) : (
+                    (scene.scene.length ? scene.scene : scene.options.flatMap((o) => o.pieces))
+                      .slice(0, 3)
+                      .map((p, i) => (
+                        <FiguraPlano key={p.icon + String(i)} icon={p.icon} size={66} />
+                      ))
+                  )}
+                </div>
               )
-            })}
-          </ol>
-          {message ? (
-            <p role="alert" className="rounded-2xl bg-white p-3 font-bold">
-              {message}
-            </p>
-          ) : null}
-          {acao.kind === 'continue' ? (
-            <button
-              type="button"
-              className={cn(BOTAO_VAMOS, 'mt-1 !text-3xl lg:!text-4xl')}
-              style={{ background: 'var(--fg-ilha)', boxShadow: '0 9px 0 var(--fg-ilha-escura)' }}
-              onClick={acao.onContinue}
-            >
-              <IconeVamos />
-              <span>Continuar o jogo</span>
-            </button>
-          ) : acao.kind === 'start' ? (
-            <button
-              type="button"
-              className={cn(BOTAO_VAMOS, 'mt-1')}
-              style={{ background: 'var(--fg-ilha)', boxShadow: '0 9px 0 var(--fg-ilha-escura)' }}
-              disabled={acao.busy}
-              aria-busy={acao.busy}
-              onClick={acao.onStart}
-            >
-              <IconeVamos />
-              <span>{acao.busy ? 'Abrindo...' : 'Vamos!'}</span>
-            </button>
-          ) : (
-            <p role="status" className="font-bold">
-              Este jogo não está liberado para você agora.
-            </p>
-          )}
+            )}
+          </div>
+          {decision ? <DemoDecisao config={decision} /> : plano && <PlanoDemo config={plano} />}
+          <div className="fp-intro-foot">
+            <ol aria-label="Rodadas">
+              {['Experimentar', 'O que mudou?', 'Desafio'].map((t, n) => (
+                <li key={t}>
+                  <Star size={25} color="#56bb8f" />
+                  {n + 1} · {t}
+                </li>
+              ))}
+            </ol>
+            {acao.kind === 'locked' ? (
+              <p role="status">Este jogo não está liberado para você agora.</p>
+            ) : (
+              <button
+                type="button"
+                className="fp-go"
+                disabled={acao.kind === 'start' && acao.busy}
+                onClick={acao.kind === 'continue' ? acao.onContinue : acao.onStart}
+              >
+                {acao.kind === 'continue'
+                  ? 'Continuar o jogo'
+                  : acao.busy
+                    ? 'Abrindo...'
+                    : 'Vamos!'}
+                <ArrowRight size={40} strokeWidth={3} />
+              </button>
+            )}
+          </div>
+          {message && <p role="alert">{message}</p>}
           {botaoAdulto}
         </div>
-      </div>
+      ) : (
+        <div className="grid items-start gap-4 sm:gap-6 md:grid-cols-[minmax(0,1fr)_17rem] lg:grid-cols-[minmax(0,1fr)_22.75rem] lg:gap-7">
+          <div className="flex min-w-0 flex-col gap-4 sm:gap-6">
+            <PreviaDoJogo content={content} />
+            <div className="flex items-center gap-2.5 sm:gap-5">
+              <KidsMascot
+                expression="speaking"
+                className="fg-float size-[4.75rem] shrink-0 sm:size-36"
+              />
+              <div
+                className="relative flex min-w-0 flex-1 items-center gap-3 rounded-[1.4rem] bg-white px-4 py-3 sm:rounded-[1.6rem] sm:py-4 sm:pr-4 sm:pl-6"
+                style={{
+                  boxShadow: '0 0 0 2px var(--fg-ilha-linha), 0 5px 0 2px var(--fg-ilha-linha)',
+                }}
+              >
+                <p className="sz-display m-0 min-w-0 flex-1 text-xl leading-[1.12] sm:text-3xl">
+                  {fala}
+                </p>
+                <ZappyOuvirButton
+                  textos={[fala]}
+                  rotulo="Ouvir de novo"
+                  className={cn(FAISCA_OUVIR_BARRA, 'max-sm:hidden')}
+                />
+              </div>
+            </div>
+          </div>
+
+          <div className="flex flex-col gap-3 sm:gap-3.5">
+            <h2
+              className="sz-display text-xl sm:text-[1.65rem]"
+              style={{ color: 'var(--fg-ilha-escura)' }}
+            >
+              Hoje são {rodadas} rodadas
+            </h2>
+            <ol
+              aria-label={`${rodadas} rodadas`}
+              className="m-0 grid list-none grid-cols-3 gap-2.5 p-0 md:grid-cols-1 md:gap-3.5"
+            >
+              {content.steps.map((step, index) => {
+                const rotulo = pagina?.rodadas[index] ?? (rodadaCartao(step) ? 'Cartão A–E' : null)
+                return (
+                  <li
+                    key={step.id}
+                    aria-label={`Rodada ${index + 1}${rotulo ? `: ${rotulo}` : ''}`}
+                    className="flex min-w-0 flex-col items-center gap-1.5 rounded-[1.1rem] bg-white p-2 md:flex-row md:gap-3 md:rounded-[1.5rem] md:p-3"
+                    style={{
+                      boxShadow: '0 0 0 2px var(--fg-ilha-linha), 0 4px 0 2px var(--fg-ilha-linha)',
+                    }}
+                  >
+                    <span
+                      aria-hidden
+                      className="sz-display grid size-9 shrink-0 place-items-center rounded-full text-lg text-white md:size-11 md:text-2xl"
+                      style={{ background: 'var(--fg-ilha)' }}
+                    >
+                      {index + 1}
+                    </span>
+                    <span
+                      aria-hidden
+                      className="flex w-full min-w-0 flex-1 flex-col items-center gap-1 md:items-start"
+                    >
+                      <span className="flex h-14 w-full items-center justify-center md:h-16">
+                        {rodadaCartao(step) ? (
+                          <CartaoPequeno explorador={explorador} />
+                        ) : (
+                          <Encaixe largura={560} alturaMax={64} className="pointer-events-none">
+                            <RodadaDesenhada step={step} mode="still" />
+                          </Encaixe>
+                        )}
+                      </span>
+                      {rotulo ? (
+                        <span className="line-clamp-2 text-center font-extrabold text-[#33405c] text-xs leading-tight md:text-left md:text-sm">
+                          {rotulo}
+                        </span>
+                      ) : null}
+                    </span>
+                  </li>
+                )
+              })}
+            </ol>
+            {message ? (
+              <p role="alert" className="rounded-2xl bg-white p-3 font-bold">
+                {message}
+              </p>
+            ) : null}
+            {acao.kind === 'continue' ? (
+              <button
+                type="button"
+                className={cn(BOTAO_VAMOS, 'mt-1 !text-3xl lg:!text-4xl')}
+                style={{ background: 'var(--fg-ilha)', boxShadow: '0 9px 0 var(--fg-ilha-escura)' }}
+                onClick={acao.onContinue}
+              >
+                <IconeVamos />
+                <span>Continuar o jogo</span>
+              </button>
+            ) : acao.kind === 'start' ? (
+              <button
+                type="button"
+                className={cn(BOTAO_VAMOS, 'mt-1')}
+                style={{ background: 'var(--fg-ilha)', boxShadow: '0 9px 0 var(--fg-ilha-escura)' }}
+                disabled={acao.busy}
+                aria-busy={acao.busy}
+                onClick={acao.onStart}
+              >
+                <IconeVamos />
+                <span>{acao.busy ? 'Abrindo...' : 'Vamos!'}</span>
+              </button>
+            ) : (
+              <p role="status" className="font-bold">
+                Este jogo não está liberado para você agora.
+              </p>
+            )}
+            {botaoAdulto}
+          </div>
+        </div>
+      )}
 
       {adulto ? (
         <FaiscaAdultDrawer onClose={() => setAdulto(false)}>
@@ -745,8 +911,10 @@ export function FaiscaJogoFim({
   onPlayAgain: () => void
 }) {
   const proxima = useProximaParada(libraryId, title, mechanic)
+  const shortTitle = (name: string) =>
+    mechanic === 'decisoes' ? name.replace(/ · Moedinhas e planos$/, '') : name
   const fala = proxima.parada
-    ? `Você fez o jogo todo! Três estrelas. A próxima parada é ${proxima.parada.title}.`
+    ? `Você fez o jogo todo! Três estrelas. A próxima parada é ${shortTitle(proxima.parada.title)}.`
     : 'Você fez o jogo todo! Três estrelas.'
   const branco = { color: 'var(--fg-ilha)', boxShadow: '0 6px 0 var(--fg-ilha-escura)' }
   return (
@@ -825,10 +993,13 @@ export function FaiscaJogoFim({
             </span>
             <span className="flex min-w-0 flex-col">
               <span className="font-black text-xs uppercase tracking-[0.06em] sm:text-base">
-                Próxima parada · {proxima.parada.number}
+                {mechanic === 'planejamento' || mechanic === 'decisoes'
+                  ? 'Próximo jogo'
+                  : 'Próxima parada'}{' '}
+                · {proxima.parada.number}
               </span>
               <span className="sz-display break-words text-[1.75rem] leading-[1.02] sm:text-[2.5rem]">
-                {proxima.parada.title}
+                {shortTitle(proxima.parada.title)}
               </span>
             </span>
           </Link>
@@ -871,7 +1042,7 @@ export function FaiscaJogoFim({
             role="status"
           >
             <span aria-hidden className="flex gap-1">
-              {Array.from({ length: Math.min(proxima.total, 13) }, (_, index) => (
+              {Array.from({ length: Math.min(proxima.total, 18) }, (_, index) => (
                 <span
                   // biome-ignore lint/suspicious/noArrayIndexKey: bolinhas fixas, uma por parada
                   key={index}
@@ -882,7 +1053,8 @@ export function FaiscaJogoFim({
                 />
               ))}
             </span>
-            {proxima.feitas} de {proxima.total} paradas
+            {proxima.feitas} de {proxima.total}{' '}
+            {mechanic === 'planejamento' || mechanic === 'decisoes' ? 'jogos' : 'paradas'}
           </span>
         ) : null}
       </div>
@@ -913,7 +1085,10 @@ export function FaiscaTelaDeJogo({
   useTelaCheia()
   return (
     <div
-      className="relative flex min-h-dvh w-full flex-1 overflow-x-clip"
+      className={cn(
+        'relative flex min-h-dvh w-full flex-1 overflow-x-clip',
+        '--fp-plano' in cores && 'fp-shell',
+      )}
       style={{ ...cores, background: 'var(--fg-ilha-clara)' }}
       data-faisca-tela
     >
@@ -983,13 +1158,21 @@ function useProximaParada(libraryId: string, title: string, mechanic: FaiscaGame
   const feitas = dados.paradas.filter(
     (parada, index) => situacoes[index] === 'feita' || parada.title === title,
   ).length
-  const seguinte = dados.paradas.find((parada) => parada.number === atual.stop.number + 1) ?? null
+  const next = dados.paradas.find((parada) => parada.number === atual.stop.number + 1) ?? null
+  // O mapa confere também as estrelas de tentativas parciais antes de abrir o baú.
+  const seguinte =
+    (mechanic === 'planejamento' || mechanic === 'decisoes') && next?.desafio && feitas < 16
+      ? null
+      : next
   return {
     parada: seguinte,
     href: seguinte ? activityHrefDe(libraryId, seguinte.item, undefined) : null,
     feitas,
     total: dados.paradas.length,
-    fimDaTrilha: dados.paradas.length > 0 && seguinte === null,
+    fimDaTrilha:
+      dados.paradas.length > 0 &&
+      next === null &&
+      ((mechanic !== 'planejamento' && mechanic !== 'decisoes') || feitas === dados.paradas.length),
   }
 }
 

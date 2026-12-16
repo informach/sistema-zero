@@ -1,0 +1,3906 @@
+{
+  "schemaVersion": 1,
+  "kind": "library",
+  "sourceNamespace": "informach.educacao-financeira",
+  "key": "educacao-financeira-faisca-avancado",
+  "contentVersion": 3,
+  "library": {
+    "slug": "educacao-financeira-faisca-avancado",
+    "title": "Educação financeira • Faísca • Avançado",
+    "description": "Moedinhas e planos. Compare compras, prazos e combinados em oito paradas e um baú, com três rodadas por jogo.",
+    "curriculumFramework": null
+  },
+  "activities": [
+    {
+      "sourceNamespace": "informach.educacao-financeira",
+      "key": "olitef-faisca-avancado-autoral-dinheiro",
+      "contentVersion": 3,
+      "content": {
+        "title": "Mercadinho · Moedinhas e planos",
+        "description": "Reconhecer uma troca e indicar que os recursos disponíveis mudam quando são usados.",
+        "objectives": [
+          {
+            "key": "jogar",
+            "observableResult": "Reconhecer uma troca e indicar que os recursos disponíveis mudam quando são usados.",
+            "criterionKeys": ["rodada-1", "rodada-2", "rodada-3"]
+          }
+        ],
+        "criteria": [
+          {
+            "key": "rodada-1",
+            "statement": "Resolver a rodada 1.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-2",
+            "statement": "Resolver a rodada 2.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-3",
+            "statement": "Resolver a rodada 3.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          }
+        ],
+        "skillsPracticed": ["planejar", "testar"],
+        "curricularReferences": [],
+        "startingInstructions": "Temos cinco fichas para o lanche.",
+        "playtestProcedure": [],
+        "homeGuide": null,
+        "professionalGuide": null,
+        "homeGuidance": [
+          "Mostre com fichas o que faltou ou sobrou.",
+          "Deixe a criança tocar e tentar de novo: o jogo mostra onde olhar. Se ela pedir, toque em Dica juntos; não conte a resposta.",
+          "Usem tampinhas para representar as fichas da história."
+        ],
+        "professionalGuidance": [
+          "Reconhecer uma troca e indicar que os recursos disponíveis mudam quando são usados.",
+          "Preparação para a OLITEF. Observe como a criança revê uma escolha quando uma condição muda.",
+          "Mostre com fichas o que faltou ou sobrou."
+        ],
+        "variants": [
+          {
+            "key": "jogar",
+            "title": "Brincar com moedinhas",
+            "modality": "interactive",
+            "interactionPolicy": {
+              "mode": "mastery"
+            },
+            "audience": "home",
+            "devices": ["desktop", "tablet", "phone"],
+            "format": "solve",
+            "authorialContribution": "Testar ideias no jogo, conferir e tentar de novo.",
+            "requiredChanges": [],
+            "baseline": null,
+            "solution": null,
+            "estimatedMinutes": 8,
+            "prerequisites": [],
+            "supports": ["Voz do Zappy em todas as falas.", "Toque no lugar do arraste."],
+            "alternatives": ["Jogar com um adulto lendo e apontando junto."],
+            "steps": [
+              {
+                "key": "rodada-1",
+                "title": "Rodada 1",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Junte a maçã e o suco. Veja se as fichas dão.",
+                    "hints": ["Compare o preço dos dois com as cinco fichas da carteira."],
+                    "kind": "faisca_game",
+                    "config": {
+                      "mechanic": "decisoes",
+                      "game": 1,
+                      "round": 1
+                    },
+                    "solution": {
+                      "mechanic": "decisoes",
+                      "accepted": [1],
+                      "hint": "Compare o preço dos dois com as cinco fichas da carteira.",
+                      "explanation": "Os dois custam sete. Faltam duas fichas!"
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "Reconhecer uma troca e indicar que os recursos disponíveis mudam quando são usados.",
+                  "problemFamilyKey": "ef:jogo:autoral-dinheiro",
+                  "purpose": "independent-practice",
+                  "domain": "olitef",
+                  "sourceItemId": "olitef-faisca-avancado-autoral-dinheiro:1"
+                },
+                "criterionKeys": ["rodada-1"],
+                "assets": []
+              },
+              {
+                "key": "rodada-2",
+                "title": "Rodada 2",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Coloque o pão na cesta.",
+                    "hints": ["Conte só as fichas que ficaram na carteira."],
+                    "kind": "faisca_game",
+                    "config": {
+                      "mechanic": "decisoes",
+                      "game": 1,
+                      "round": 2
+                    },
+                    "solution": {
+                      "mechanic": "decisoes",
+                      "accepted": [1],
+                      "hint": "Conte só as fichas que ficaram na carteira.",
+                      "explanation": "Você usou duas das seis. Sobraram quatro."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "Reconhecer uma troca e indicar que os recursos disponíveis mudam quando são usados.",
+                  "problemFamilyKey": "ef:jogo:autoral-dinheiro",
+                  "purpose": "independent-practice",
+                  "domain": "olitef",
+                  "sourceItemId": "olitef-faisca-avancado-autoral-dinheiro:2"
+                },
+                "criterionKeys": ["rodada-2"],
+                "assets": []
+              },
+              {
+                "key": "rodada-3",
+                "title": "Rodada 3",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Monte um lanche com duas coisas e deixe duas fichas.",
+                    "hints": ["Troque o bolo por algo mais barato. Confira a sobra."],
+                    "kind": "faisca_game",
+                    "config": {
+                      "mechanic": "decisoes",
+                      "game": 1,
+                      "round": 3
+                    },
+                    "solution": {
+                      "mechanic": "decisoes",
+                      "accepted": [3],
+                      "hint": "Troque o bolo por algo mais barato. Confira a sobra.",
+                      "explanation": "A maçã e o suco custam cinco. Duas ficam para a volta."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "Reconhecer uma troca e indicar que os recursos disponíveis mudam quando são usados.",
+                  "problemFamilyKey": "ef:jogo:autoral-dinheiro",
+                  "purpose": "independent-practice",
+                  "domain": "olitef",
+                  "sourceItemId": "olitef-faisca-avancado-autoral-dinheiro:3"
+                },
+                "criterionKeys": ["rodada-3"],
+                "assets": []
+              }
+            ]
+          }
+        ],
+        "record": {
+          "levels": {
+            "from": 0,
+            "to": 1
+          },
+          "suggestedAges": {
+            "from": 5,
+            "to": 6
+          },
+          "primaryArea": "ma-tempo-dinheiro",
+          "secondaryAreas": [],
+          "ageBand": "faisca",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "faisca",
+              "topic": "Educação financeira",
+              "difficulty": {
+                "from": "advanced",
+                "to": "advanced"
+              },
+              "status": "reviewed",
+              "rationale": "A criança antecipa, testa e revê uma decisão combinando quantidades, prazos ou resultados possíveis.",
+              "objective": "Resolver e conferir as rodadas de “Mercadinho · Moedinhas e planos”.",
+              "prerequisites": ["Distribuir fichas e comparar duas opções com apoio visual."],
+              "supports": [
+                "Voz do Zappy, demonstração por etapas, fichas, linha do tempo, previsão opcional e alternativa por toque."
+              ],
+              "rubricVersion": 1
+            }
+          ],
+          "learningArea": "matematica"
+        },
+        "learning": {
+          "sourceNamespace": "informach.educacao-financeira",
+          "sourceKey": "olitef-faisca-avancado-autoral-dinheiro",
+          "sourceKind": "mission",
+          "skillKeys": [
+            "Reconhecer uma troca e indicar que os recursos disponíveis mudam quando são usados."
+          ],
+          "prerequisiteKeys": ["olitef-faisca-fundamentos-a01-p01"],
+          "trackKeys": ["educacao-financeira-faisca"],
+          "stage": "practice",
+          "gradeRange": {
+            "from": 0,
+            "to": 1
+          }
+        }
+      }
+    },
+    {
+      "sourceNamespace": "informach.educacao-financeira",
+      "key": "olitef-faisca-avancado-autoral-orcamento",
+      "contentVersion": 3,
+      "content": {
+        "title": "De volta pra casa · Moedinhas e planos",
+        "description": "Indicar o que saiu e o que ficou numa pequena coleção.",
+        "objectives": [
+          {
+            "key": "jogar",
+            "observableResult": "Indicar o que saiu e o que ficou numa pequena coleção.",
+            "criterionKeys": ["rodada-1", "rodada-2", "rodada-3"]
+          }
+        ],
+        "criteria": [
+          {
+            "key": "rodada-1",
+            "statement": "Resolver a rodada 1.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-2",
+            "statement": "Resolver a rodada 2.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-3",
+            "statement": "Resolver a rodada 3.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          }
+        ],
+        "skillsPracticed": ["planejar", "testar"],
+        "curricularReferences": [],
+        "startingInstructions": "A volta para casa custa duas fichas.",
+        "playtestProcedure": [],
+        "homeGuide": null,
+        "professionalGuide": null,
+        "homeGuidance": [
+          "Peça para mostrar quanto ficou livre para o lanche.",
+          "Deixe a criança tocar e tentar de novo: o jogo mostra onde olhar. Se ela pedir, toque em Dica juntos; não conte a resposta.",
+          "Usem tampinhas para representar as fichas da história."
+        ],
+        "professionalGuidance": [
+          "Indicar o que saiu e o que ficou numa pequena coleção.",
+          "Preparação para a OLITEF. Observe como a criança revê uma escolha quando uma condição muda.",
+          "Peça para mostrar quanto ficou livre para o lanche."
+        ],
+        "variants": [
+          {
+            "key": "jogar",
+            "title": "Brincar com moedinhas",
+            "modality": "interactive",
+            "interactionPolicy": {
+              "mode": "mastery"
+            },
+            "audience": "home",
+            "devices": ["desktop", "tablet", "phone"],
+            "format": "solve",
+            "authorialContribution": "Testar ideias no jogo, conferir e tentar de novo.",
+            "requiredChanges": [],
+            "baseline": null,
+            "solution": null,
+            "estimatedMinutes": 8,
+            "prerequisites": [],
+            "supports": ["Voz do Zappy em todas as falas.", "Toque no lugar do arraste."],
+            "alternatives": ["Jogar com um adulto lendo e apontando junto."],
+            "steps": [
+              {
+                "key": "rodada-1",
+                "title": "Rodada 1",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Separe duas fichas para a viagem.",
+                    "hints": ["Conte só as fichas que ficaram fora da viagem."],
+                    "kind": "faisca_game",
+                    "config": {
+                      "mechanic": "decisoes",
+                      "game": 2,
+                      "round": 1
+                    },
+                    "solution": {
+                      "mechanic": "decisoes",
+                      "accepted": [1],
+                      "hint": "Conte só as fichas que ficaram fora da viagem.",
+                      "explanation": "Duas para a volta e três livres!"
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "Indicar o que saiu e o que ficou numa pequena coleção.",
+                  "problemFamilyKey": "ef:jogo:autoral-orcamento",
+                  "purpose": "independent-practice",
+                  "domain": "olitef",
+                  "sourceItemId": "olitef-faisca-avancado-autoral-orcamento:1"
+                },
+                "criterionKeys": ["rodada-1"],
+                "assets": []
+              },
+              {
+                "key": "rodada-2",
+                "title": "Rodada 2",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Separe duas para a volta. Depois, uma para a maçã.",
+                    "hints": ["Olhe a carteira depois de separar os dois grupos."],
+                    "kind": "faisca_game",
+                    "config": {
+                      "mechanic": "decisoes",
+                      "game": 2,
+                      "round": 2
+                    },
+                    "solution": {
+                      "mechanic": "decisoes",
+                      "accepted": [2],
+                      "hint": "Olhe a carteira depois de separar os dois grupos.",
+                      "explanation": "Duas mais uma saíram da carteira. Ficaram três."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "Indicar o que saiu e o que ficou numa pequena coleção.",
+                  "problemFamilyKey": "ef:jogo:autoral-orcamento",
+                  "purpose": "independent-practice",
+                  "domain": "olitef",
+                  "sourceItemId": "olitef-faisca-avancado-autoral-orcamento:2"
+                },
+                "criterionKeys": ["rodada-2"],
+                "assets": []
+              },
+              {
+                "key": "rodada-3",
+                "title": "Rodada 3",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Separe três para a volta e duas para o pão.",
+                    "hints": ["Confira o preço da volta antes de comprar o pão."],
+                    "kind": "faisca_game",
+                    "config": {
+                      "mechanic": "decisoes",
+                      "game": 2,
+                      "round": 3
+                    },
+                    "solution": {
+                      "mechanic": "decisoes",
+                      "accepted": [1],
+                      "hint": "Confira o preço da volta antes de comprar o pão.",
+                      "explanation": "Você planejou a volta e o pão. Ainda tem duas!"
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "Indicar o que saiu e o que ficou numa pequena coleção.",
+                  "problemFamilyKey": "ef:jogo:autoral-orcamento",
+                  "purpose": "independent-practice",
+                  "domain": "olitef",
+                  "sourceItemId": "olitef-faisca-avancado-autoral-orcamento:3"
+                },
+                "criterionKeys": ["rodada-3"],
+                "assets": []
+              }
+            ]
+          }
+        ],
+        "record": {
+          "levels": {
+            "from": 0,
+            "to": 1
+          },
+          "suggestedAges": {
+            "from": 5,
+            "to": 6
+          },
+          "primaryArea": "ma-tempo-dinheiro",
+          "secondaryAreas": [],
+          "ageBand": "faisca",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "faisca",
+              "topic": "Educação financeira",
+              "difficulty": {
+                "from": "advanced",
+                "to": "advanced"
+              },
+              "status": "reviewed",
+              "rationale": "A criança antecipa, testa e revê uma decisão combinando quantidades, prazos ou resultados possíveis.",
+              "objective": "Resolver e conferir as rodadas de “De volta pra casa · Moedinhas e planos”.",
+              "prerequisites": ["Distribuir fichas e comparar duas opções com apoio visual."],
+              "supports": [
+                "Voz do Zappy, demonstração por etapas, fichas, linha do tempo, previsão opcional e alternativa por toque."
+              ],
+              "rubricVersion": 1
+            }
+          ],
+          "learningArea": "matematica"
+        },
+        "learning": {
+          "sourceNamespace": "informach.educacao-financeira",
+          "sourceKey": "olitef-faisca-avancado-autoral-orcamento",
+          "sourceKind": "mission",
+          "skillKeys": ["Indicar o que saiu e o que ficou numa pequena coleção."],
+          "prerequisiteKeys": ["olitef-faisca-fundamentos-a02-p02"],
+          "trackKeys": ["educacao-financeira-faisca"],
+          "stage": "practice",
+          "gradeRange": {
+            "from": 0,
+            "to": 1
+          }
+        }
+      }
+    },
+    {
+      "sourceNamespace": "informach.educacao-financeira",
+      "key": "olitef-faisca-avancado-autoral-pagamentos",
+      "contentVersion": 3,
+      "content": {
+        "title": "Cartão e saldo · Moedinhas e planos",
+        "description": "Acompanhar, numa imagem, que o pagamento movimenta um saldo e não cria dinheiro.",
+        "objectives": [
+          {
+            "key": "jogar",
+            "observableResult": "Acompanhar, numa imagem, que o pagamento movimenta um saldo e não cria dinheiro.",
+            "criterionKeys": ["rodada-1", "rodada-2", "rodada-3"]
+          }
+        ],
+        "criteria": [
+          {
+            "key": "rodada-1",
+            "statement": "Resolver a rodada 1.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-2",
+            "statement": "Resolver a rodada 2.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-3",
+            "statement": "Resolver a rodada 3.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          }
+        ],
+        "skillsPracticed": ["planejar", "testar"],
+        "curricularReferences": [],
+        "startingInstructions": "Lia tem um cartão de débito. A conta está vazia.",
+        "playtestProcedure": [],
+        "homeGuide": null,
+        "professionalGuide": null,
+        "homeGuidance": [
+          "Acompanhem as fichas da conta até a loja.",
+          "Deixe a criança tocar e tentar de novo: o jogo mostra onde olhar. Se ela pedir, toque em Dica juntos; não conte a resposta.",
+          "Usem tampinhas para representar as fichas da história."
+        ],
+        "professionalGuidance": [
+          "Acompanhar, numa imagem, que o pagamento movimenta um saldo e não cria dinheiro.",
+          "Preparação para a OLITEF. Observe como a criança revê uma escolha quando uma condição muda.",
+          "Acompanhem as fichas da conta até a loja."
+        ],
+        "variants": [
+          {
+            "key": "jogar",
+            "title": "Brincar com moedinhas",
+            "modality": "interactive",
+            "interactionPolicy": {
+              "mode": "mastery"
+            },
+            "audience": "home",
+            "devices": ["desktop", "tablet", "phone"],
+            "format": "solve",
+            "authorialContribution": "Testar ideias no jogo, conferir e tentar de novo.",
+            "requiredChanges": [],
+            "baseline": null,
+            "solution": null,
+            "estimatedMinutes": 8,
+            "prerequisites": [],
+            "supports": ["Voz do Zappy em todas as falas.", "Toque no lugar do arraste."],
+            "alternatives": ["Jogar com um adulto lendo e apontando junto."],
+            "steps": [
+              {
+                "key": "rodada-1",
+                "title": "Rodada 1",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Passe o cartão para tentar comprar o suco.",
+                    "hints": ["Procure alguma ficha que tenha entrado na conta."],
+                    "kind": "faisca_game",
+                    "config": {
+                      "mechanic": "decisoes",
+                      "game": 3,
+                      "round": 1
+                    },
+                    "solution": {
+                      "mechanic": "decisoes",
+                      "accepted": [1],
+                      "hint": "Procure alguma ficha que tenha entrado na conta.",
+                      "explanation": "A conta está vazia. O cartão sozinho não paga o suco."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "Acompanhar, numa imagem, que o pagamento movimenta um saldo e não cria dinheiro.",
+                  "problemFamilyKey": "ef:jogo:autoral-pagamentos",
+                  "purpose": "independent-practice",
+                  "domain": "olitef",
+                  "sourceItemId": "olitef-faisca-avancado-autoral-pagamentos:1"
+                },
+                "criterionKeys": ["rodada-1"],
+                "assets": []
+              },
+              {
+                "key": "rodada-2",
+                "title": "Rodada 2",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Pague o suco com o cartão.",
+                    "hints": ["Duas fichas vão para a loja. Conte as que ficam."],
+                    "kind": "faisca_game",
+                    "config": {
+                      "mechanic": "decisoes",
+                      "game": 3,
+                      "round": 2
+                    },
+                    "solution": {
+                      "mechanic": "decisoes",
+                      "accepted": [1],
+                      "hint": "Duas fichas vão para a loja. Conte as que ficam.",
+                      "explanation": "O cartão usou duas da conta. Agora há três."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "Acompanhar, numa imagem, que o pagamento movimenta um saldo e não cria dinheiro.",
+                  "problemFamilyKey": "ef:jogo:autoral-pagamentos",
+                  "purpose": "independent-practice",
+                  "domain": "olitef",
+                  "sourceItemId": "olitef-faisca-avancado-autoral-pagamentos:2"
+                },
+                "criterionKeys": ["rodada-2"],
+                "assets": []
+              },
+              {
+                "key": "rodada-3",
+                "title": "Rodada 3",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Pague o suco e tente comprar o bolo.",
+                    "hints": ["Compare as fichas que ficaram na conta com o preço do bolo."],
+                    "kind": "faisca_game",
+                    "config": {
+                      "mechanic": "decisoes",
+                      "game": 3,
+                      "round": 3
+                    },
+                    "solution": {
+                      "mechanic": "decisoes",
+                      "accepted": [1],
+                      "hint": "Compare as fichas que ficaram na conta com o preço do bolo.",
+                      "explanation": "Restaram quatro. Falta uma para o bolo e a conta continua com quatro."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "Acompanhar, numa imagem, que o pagamento movimenta um saldo e não cria dinheiro.",
+                  "problemFamilyKey": "ef:jogo:autoral-pagamentos",
+                  "purpose": "independent-practice",
+                  "domain": "olitef",
+                  "sourceItemId": "olitef-faisca-avancado-autoral-pagamentos:3"
+                },
+                "criterionKeys": ["rodada-3"],
+                "assets": []
+              }
+            ]
+          }
+        ],
+        "record": {
+          "levels": {
+            "from": 0,
+            "to": 1
+          },
+          "suggestedAges": {
+            "from": 5,
+            "to": 6
+          },
+          "primaryArea": "ma-tempo-dinheiro",
+          "secondaryAreas": [],
+          "ageBand": "faisca",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "faisca",
+              "topic": "Educação financeira",
+              "difficulty": {
+                "from": "advanced",
+                "to": "advanced"
+              },
+              "status": "reviewed",
+              "rationale": "A criança antecipa, testa e revê uma decisão combinando quantidades, prazos ou resultados possíveis.",
+              "objective": "Resolver e conferir as rodadas de “Cartão e saldo · Moedinhas e planos”.",
+              "prerequisites": ["Distribuir fichas e comparar duas opções com apoio visual."],
+              "supports": [
+                "Voz do Zappy, demonstração por etapas, fichas, linha do tempo, previsão opcional e alternativa por toque."
+              ],
+              "rubricVersion": 1
+            }
+          ],
+          "learningArea": "matematica"
+        },
+        "learning": {
+          "sourceNamespace": "informach.educacao-financeira",
+          "sourceKey": "olitef-faisca-avancado-autoral-pagamentos",
+          "sourceKind": "mission",
+          "skillKeys": [
+            "Acompanhar, numa imagem, que o pagamento movimenta um saldo e não cria dinheiro."
+          ],
+          "prerequisiteKeys": ["olitef-faisca-fundamentos-a01-p02"],
+          "trackKeys": ["educacao-financeira-faisca"],
+          "stage": "practice",
+          "gradeRange": {
+            "from": 0,
+            "to": 1
+          }
+        }
+      }
+    },
+    {
+      "sourceNamespace": "informach.educacao-financeira",
+      "key": "olitef-faisca-avancado-autoral-necessidades",
+      "contentVersion": 3,
+      "content": {
+        "title": "Na mochila · Moedinhas e planos",
+        "description": "Escolher entre duas opções por uma necessidade visível na história.",
+        "objectives": [
+          {
+            "key": "jogar",
+            "observableResult": "Escolher entre duas opções por uma necessidade visível na história.",
+            "criterionKeys": ["rodada-1", "rodada-2", "rodada-3"]
+          }
+        ],
+        "criteria": [
+          {
+            "key": "rodada-1",
+            "statement": "Resolver a rodada 1.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-2",
+            "statement": "Resolver a rodada 2.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-3",
+            "statement": "Resolver a rodada 3.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          }
+        ],
+        "skillsPracticed": ["planejar", "testar"],
+        "curricularReferences": [],
+        "startingInstructions": "Lia já tem uma capa. Ela quer uma bola.",
+        "playtestProcedure": [],
+        "homeGuide": null,
+        "professionalGuide": null,
+        "homeGuidance": [
+          "O que falta na mochila de Lia?",
+          "Deixe a criança tocar e tentar de novo: o jogo mostra onde olhar. Se ela pedir, toque em Dica juntos; não conte a resposta.",
+          "Usem tampinhas para representar as fichas da história."
+        ],
+        "professionalGuidance": [
+          "Escolher entre duas opções por uma necessidade visível na história.",
+          "Preparação para a OLITEF. Observe como a criança revê uma escolha quando uma condição muda.",
+          "O que falta na mochila de Lia?"
+        ],
+        "variants": [
+          {
+            "key": "jogar",
+            "title": "Brincar com moedinhas",
+            "modality": "interactive",
+            "interactionPolicy": {
+              "mode": "mastery"
+            },
+            "audience": "home",
+            "devices": ["desktop", "tablet", "phone"],
+            "format": "solve",
+            "authorialContribution": "Testar ideias no jogo, conferir e tentar de novo.",
+            "requiredChanges": [],
+            "baseline": null,
+            "solution": null,
+            "estimatedMinutes": 8,
+            "prerequisites": [],
+            "supports": ["Voz do Zappy em todas as falas.", "Toque no lugar do arraste."],
+            "alternatives": ["Jogar com um adulto lendo e apontando junto."],
+            "steps": [
+              {
+                "key": "rodada-1",
+                "title": "Rodada 1",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Descubra se Lia já guardou o preço da bola.",
+                    "hints": ["Veja se Lia está protegida e se guardou o suficiente."],
+                    "kind": "faisca_game",
+                    "config": {
+                      "mechanic": "decisoes",
+                      "game": 4,
+                      "round": 1
+                    },
+                    "solution": {
+                      "mechanic": "decisoes",
+                      "accepted": [0],
+                      "hint": "Veja se Lia está protegida e se guardou o suficiente.",
+                      "explanation": "Com a capa e as fichas guardadas, a bola já é uma opção."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "Escolher entre duas opções por uma necessidade visível na história.",
+                  "problemFamilyKey": "ef:jogo:autoral-necessidades",
+                  "purpose": "independent-practice",
+                  "domain": "olitef",
+                  "sourceItemId": "olitef-faisca-avancado-autoral-necessidades:1"
+                },
+                "criterionKeys": ["rodada-1"],
+                "assets": []
+              },
+              {
+                "key": "rodada-2",
+                "title": "Rodada 2",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Abra as pistas do material que Lia ganhou.",
+                    "hints": [
+                      "Ela já tem caderno e lápis. Qual brincadeira pode ficar para depois?"
+                    ],
+                    "kind": "faisca_game",
+                    "config": {
+                      "mechanic": "decisoes",
+                      "game": 4,
+                      "round": 2
+                    },
+                    "solution": {
+                      "mechanic": "decisoes",
+                      "accepted": [0, 1],
+                      "hint": "Ela já tem caderno e lápis. Qual brincadeira pode ficar para depois?",
+                      "explanation": "A pipa e a bola podem esperar. As duas escolhas valem."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "Escolher entre duas opções por uma necessidade visível na história.",
+                  "problemFamilyKey": "ef:jogo:autoral-necessidades",
+                  "purpose": "independent-practice",
+                  "domain": "olitef",
+                  "sourceItemId": "olitef-faisca-avancado-autoral-necessidades:2"
+                },
+                "criterionKeys": ["rodada-2"],
+                "assets": []
+              },
+              {
+                "key": "rodada-3",
+                "title": "Rodada 3",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Abra as pistas da saída da escola.",
+                    "hints": ["O caderno já está na mochila. O que cobre a cabeça?"],
+                    "kind": "faisca_game",
+                    "config": {
+                      "mechanic": "decisoes",
+                      "game": 4,
+                      "round": 3
+                    },
+                    "solution": {
+                      "mechanic": "decisoes",
+                      "accepted": [2],
+                      "hint": "O caderno já está na mochila. O que cobre a cabeça?",
+                      "explanation": "O guarda-chuva protege da chuva. O brinquedo pode esperar."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "Escolher entre duas opções por uma necessidade visível na história.",
+                  "problemFamilyKey": "ef:jogo:autoral-necessidades",
+                  "purpose": "independent-practice",
+                  "domain": "olitef",
+                  "sourceItemId": "olitef-faisca-avancado-autoral-necessidades:3"
+                },
+                "criterionKeys": ["rodada-3"],
+                "assets": []
+              }
+            ]
+          }
+        ],
+        "record": {
+          "levels": {
+            "from": 0,
+            "to": 1
+          },
+          "suggestedAges": {
+            "from": 5,
+            "to": 6
+          },
+          "primaryArea": "ma-tempo-dinheiro",
+          "secondaryAreas": [],
+          "ageBand": "faisca",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "faisca",
+              "topic": "Educação financeira",
+              "difficulty": {
+                "from": "advanced",
+                "to": "advanced"
+              },
+              "status": "reviewed",
+              "rationale": "A criança antecipa, testa e revê uma decisão combinando quantidades, prazos ou resultados possíveis.",
+              "objective": "Resolver e conferir as rodadas de “Na mochila · Moedinhas e planos”.",
+              "prerequisites": ["Distribuir fichas e comparar duas opções com apoio visual."],
+              "supports": [
+                "Voz do Zappy, demonstração por etapas, fichas, linha do tempo, previsão opcional e alternativa por toque."
+              ],
+              "rubricVersion": 1
+            }
+          ],
+          "learningArea": "matematica"
+        },
+        "learning": {
+          "sourceNamespace": "informach.educacao-financeira",
+          "sourceKey": "olitef-faisca-avancado-autoral-necessidades",
+          "sourceKind": "mission",
+          "skillKeys": ["Escolher entre duas opções por uma necessidade visível na história."],
+          "prerequisiteKeys": ["olitef-faisca-fundamentos-a02-p01"],
+          "trackKeys": ["educacao-financeira-faisca"],
+          "stage": "practice",
+          "gradeRange": {
+            "from": 0,
+            "to": 1
+          }
+        }
+      }
+    },
+    {
+      "sourceNamespace": "informach.educacao-financeira",
+      "key": "olitef-faisca-avancado-autoral-precos",
+      "contentVersion": 3,
+      "content": {
+        "title": "Duas barracas · Moedinhas e planos",
+        "description": "Comparar dois preços representados por fichas para a mesma quantidade.",
+        "objectives": [
+          {
+            "key": "jogar",
+            "observableResult": "Comparar dois preços representados por fichas para a mesma quantidade.",
+            "criterionKeys": ["rodada-1", "rodada-2", "rodada-3"]
+          }
+        ],
+        "criteria": [
+          {
+            "key": "rodada-1",
+            "statement": "Resolver a rodada 1.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-2",
+            "statement": "Resolver a rodada 2.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-3",
+            "statement": "Resolver a rodada 3.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          }
+        ],
+        "skillsPracticed": ["planejar", "testar"],
+        "curricularReferences": [],
+        "startingInstructions": "O mesmo suco tem duas etiquetas.",
+        "playtestProcedure": [],
+        "homeGuide": null,
+        "professionalGuide": null,
+        "homeGuidance": [
+          "Juntem a entrega ao preço de cada suco.",
+          "Deixe a criança tocar e tentar de novo: o jogo mostra onde olhar. Se ela pedir, toque em Dica juntos; não conte a resposta.",
+          "Usem tampinhas para representar as fichas da história."
+        ],
+        "professionalGuidance": [
+          "Comparar dois preços representados por fichas para a mesma quantidade.",
+          "Preparação para a OLITEF. Observe como a criança revê uma escolha quando uma condição muda.",
+          "Juntem a entrega ao preço de cada suco."
+        ],
+        "variants": [
+          {
+            "key": "jogar",
+            "title": "Brincar com moedinhas",
+            "modality": "interactive",
+            "interactionPolicy": {
+              "mode": "mastery"
+            },
+            "audience": "home",
+            "devices": ["desktop", "tablet", "phone"],
+            "format": "solve",
+            "authorialContribution": "Testar ideias no jogo, conferir e tentar de novo.",
+            "requiredChanges": [],
+            "baseline": null,
+            "solution": null,
+            "estimatedMinutes": 8,
+            "prerequisites": [],
+            "supports": ["Voz do Zappy em todas as falas.", "Toque no lugar do arraste."],
+            "alternatives": ["Jogar com um adulto lendo e apontando junto."],
+            "steps": [
+              {
+                "key": "rodada-1",
+                "title": "Rodada 1",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Inclua a entrega nas duas barracas.",
+                    "hints": ["Some a entrega ao preço em cada barraca."],
+                    "kind": "faisca_game",
+                    "config": {
+                      "mechanic": "decisoes",
+                      "game": 5,
+                      "round": 1
+                    },
+                    "solution": {
+                      "mechanic": "decisoes",
+                      "accepted": [1],
+                      "hint": "Some a entrega ao preço em cada barraca.",
+                      "explanation": "Com a entrega, são cinco em A e quatro em B."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "Comparar dois preços representados por fichas para a mesma quantidade.",
+                  "problemFamilyKey": "ef:jogo:autoral-precos",
+                  "purpose": "independent-practice",
+                  "domain": "olitef",
+                  "sourceItemId": "olitef-faisca-avancado-autoral-precos:1"
+                },
+                "criterionKeys": ["rodada-1"],
+                "assets": []
+              },
+              {
+                "key": "rodada-2",
+                "title": "Rodada 2",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Veja as duas contas completas.",
+                    "hints": ["Em A, junte duas ao preço. Em B, a entrega já está incluída."],
+                    "kind": "faisca_game",
+                    "config": {
+                      "mechanic": "decisoes",
+                      "game": 5,
+                      "round": 2
+                    },
+                    "solution": {
+                      "mechanic": "decisoes",
+                      "accepted": [1],
+                      "hint": "Em A, junte duas ao preço. Em B, a entrega já está incluída.",
+                      "explanation": "A cobra seis no total. B cobra cinco."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "Comparar dois preços representados por fichas para a mesma quantidade.",
+                  "problemFamilyKey": "ef:jogo:autoral-precos",
+                  "purpose": "independent-practice",
+                  "domain": "olitef",
+                  "sourceItemId": "olitef-faisca-avancado-autoral-precos:2"
+                },
+                "criterionKeys": ["rodada-2"],
+                "assets": []
+              },
+              {
+                "key": "rodada-3",
+                "title": "Rodada 3",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Compare os totais com a entrega.",
+                    "hints": ["Olhe se alguma conta passa de cinco."],
+                    "kind": "faisca_game",
+                    "config": {
+                      "mechanic": "decisoes",
+                      "game": 5,
+                      "round": 3
+                    },
+                    "solution": {
+                      "mechanic": "decisoes",
+                      "accepted": [3],
+                      "hint": "Olhe se alguma conta passa de cinco.",
+                      "explanation": "As duas custam cinco. Você pode escolher qualquer uma."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "Comparar dois preços representados por fichas para a mesma quantidade.",
+                  "problemFamilyKey": "ef:jogo:autoral-precos",
+                  "purpose": "independent-practice",
+                  "domain": "olitef",
+                  "sourceItemId": "olitef-faisca-avancado-autoral-precos:3"
+                },
+                "criterionKeys": ["rodada-3"],
+                "assets": []
+              }
+            ]
+          }
+        ],
+        "record": {
+          "levels": {
+            "from": 0,
+            "to": 1
+          },
+          "suggestedAges": {
+            "from": 5,
+            "to": 6
+          },
+          "primaryArea": "ma-tempo-dinheiro",
+          "secondaryAreas": [],
+          "ageBand": "faisca",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "faisca",
+              "topic": "Educação financeira",
+              "difficulty": {
+                "from": "advanced",
+                "to": "advanced"
+              },
+              "status": "reviewed",
+              "rationale": "A criança antecipa, testa e revê uma decisão combinando quantidades, prazos ou resultados possíveis.",
+              "objective": "Resolver e conferir as rodadas de “Duas barracas · Moedinhas e planos”.",
+              "prerequisites": ["Distribuir fichas e comparar duas opções com apoio visual."],
+              "supports": [
+                "Voz do Zappy, demonstração por etapas, fichas, linha do tempo, previsão opcional e alternativa por toque."
+              ],
+              "rubricVersion": 1
+            }
+          ],
+          "learningArea": "matematica"
+        },
+        "learning": {
+          "sourceNamespace": "informach.educacao-financeira",
+          "sourceKey": "olitef-faisca-avancado-autoral-precos",
+          "sourceKind": "mission",
+          "skillKeys": ["Comparar dois preços representados por fichas para a mesma quantidade."],
+          "prerequisiteKeys": ["olitef-faisca-fundamentos-a03-p01"],
+          "trackKeys": ["educacao-financeira-faisca"],
+          "stage": "practice",
+          "gradeRange": {
+            "from": 0,
+            "to": 1
+          }
+        }
+      }
+    },
+    {
+      "sourceNamespace": "informach.educacao-financeira",
+      "key": "olitef-faisca-avancado-experiencia-ofertas",
+      "contentVersion": 3,
+      "content": {
+        "title": "Os pacotes · Moedinhas e planos",
+        "description": "Preço de etiqueta, preço unitário e gasto para a necessidade podem divergir.",
+        "objectives": [
+          {
+            "key": "jogar",
+            "observableResult": "Preço de etiqueta, preço unitário e gasto para a necessidade podem divergir.",
+            "criterionKeys": ["rodada-1", "rodada-2", "rodada-3"]
+          }
+        ],
+        "criteria": [
+          {
+            "key": "rodada-1",
+            "statement": "Resolver a rodada 1.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-2",
+            "statement": "Resolver a rodada 2.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-3",
+            "statement": "Resolver a rodada 3.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          }
+        ],
+        "skillsPracticed": ["planejar", "testar"],
+        "curricularReferences": [],
+        "startingInstructions": "Hoje só precisamos de uma maçã.",
+        "playtestProcedure": [],
+        "homeGuide": null,
+        "professionalGuide": null,
+        "homeGuidance": [
+          "Contem os pacotes inteiros e incluam uma entrega.",
+          "Deixe a criança tocar e tentar de novo: o jogo mostra onde olhar. Se ela pedir, toque em Dica juntos; não conte a resposta.",
+          "Usem tampinhas para representar as fichas da história."
+        ],
+        "professionalGuidance": [
+          "Preço de etiqueta, preço unitário e gasto para a necessidade podem divergir.",
+          "Preparação para a OLITEF. Observe como a criança revê uma escolha quando uma condição muda.",
+          "Contem os pacotes inteiros e incluam uma entrega."
+        ],
+        "variants": [
+          {
+            "key": "jogar",
+            "title": "Brincar com moedinhas",
+            "modality": "interactive",
+            "interactionPolicy": {
+              "mode": "mastery"
+            },
+            "audience": "home",
+            "devices": ["desktop", "tablet", "phone"],
+            "format": "solve",
+            "authorialContribution": "Testar ideias no jogo, conferir e tentar de novo.",
+            "requiredChanges": [],
+            "baseline": null,
+            "solution": null,
+            "estimatedMinutes": 8,
+            "prerequisites": [],
+            "supports": ["Voz do Zappy em todas as falas.", "Toque no lugar do arraste."],
+            "alternatives": ["Jogar com um adulto lendo e apontando junto."],
+            "steps": [
+              {
+                "key": "rodada-1",
+                "title": "Rodada 1",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Monte um pedido em cada barraca.",
+                    "hints": ["Em A, o pacote vem com duas. Em B, dá para levar uma."],
+                    "kind": "faisca_game",
+                    "config": {
+                      "mechanic": "decisoes",
+                      "game": 6,
+                      "round": 1
+                    },
+                    "solution": {
+                      "mechanic": "decisoes",
+                      "accepted": [1],
+                      "hint": "Em A, o pacote vem com duas. Em B, dá para levar uma.",
+                      "explanation": "Uma maçã em B custa quatro. O pacote de A com entrega custa oito."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "Preço de etiqueta, preço unitário e gasto para a necessidade podem divergir.",
+                  "problemFamilyKey": "ef:jogo:experiencia-ofertas",
+                  "purpose": "independent-practice",
+                  "domain": "olitef",
+                  "sourceItemId": "olitef-faisca-avancado-experiencia-ofertas:1"
+                },
+                "criterionKeys": ["rodada-1"],
+                "assets": []
+              },
+              {
+                "key": "rodada-2",
+                "title": "Rodada 2",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Peça três maçãs em cada lugar. Pode sobrar uma.",
+                    "hints": ["Compare as fileiras de fichas. A entrega entra uma vez só."],
+                    "kind": "faisca_game",
+                    "config": {
+                      "mechanic": "decisoes",
+                      "game": 6,
+                      "round": 2
+                    },
+                    "solution": {
+                      "mechanic": "decisoes",
+                      "accepted": [1],
+                      "hint": "Compare as fileiras de fichas. A entrega entra uma vez só.",
+                      "explanation": "Três em B custam doze. Quatro em A custam catorze, e sobra uma."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "Preço de etiqueta, preço unitário e gasto para a necessidade podem divergir.",
+                  "problemFamilyKey": "ef:jogo:experiencia-ofertas",
+                  "purpose": "independent-practice",
+                  "domain": "olitef",
+                  "sourceItemId": "olitef-faisca-avancado-experiencia-ofertas:2"
+                },
+                "criterionKeys": ["rodada-2"],
+                "assets": []
+              },
+              {
+                "key": "rodada-3",
+                "title": "Rodada 3",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Compare os dois pedidos para quatro crianças.",
+                    "hints": ["Em A, dois pacotes já dão quatro maçãs. Junte a entrega uma vez."],
+                    "kind": "faisca_game",
+                    "config": {
+                      "mechanic": "decisoes",
+                      "game": 6,
+                      "round": 3
+                    },
+                    "solution": {
+                      "mechanic": "decisoes",
+                      "accepted": [3],
+                      "hint": "Em A, dois pacotes já dão quatro maçãs. Junte a entrega uma vez.",
+                      "explanation": "Desta vez A ganha. Catorze fichas em vez de dezesseis."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "Preço de etiqueta, preço unitário e gasto para a necessidade podem divergir.",
+                  "problemFamilyKey": "ef:jogo:experiencia-ofertas",
+                  "purpose": "independent-practice",
+                  "domain": "olitef",
+                  "sourceItemId": "olitef-faisca-avancado-experiencia-ofertas:3"
+                },
+                "criterionKeys": ["rodada-3"],
+                "assets": []
+              }
+            ]
+          }
+        ],
+        "record": {
+          "levels": {
+            "from": 0,
+            "to": 1
+          },
+          "suggestedAges": {
+            "from": 5,
+            "to": 6
+          },
+          "primaryArea": "ma-tempo-dinheiro",
+          "secondaryAreas": [],
+          "ageBand": "faisca",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "faisca",
+              "topic": "Educação financeira",
+              "difficulty": {
+                "from": "advanced",
+                "to": "advanced"
+              },
+              "status": "reviewed",
+              "rationale": "A criança antecipa, testa e revê uma decisão combinando quantidades, prazos ou resultados possíveis.",
+              "objective": "Resolver e conferir as rodadas de “Os pacotes · Moedinhas e planos”.",
+              "prerequisites": ["Distribuir fichas e comparar duas opções com apoio visual."],
+              "supports": [
+                "Voz do Zappy, demonstração por etapas, fichas, linha do tempo, previsão opcional e alternativa por toque."
+              ],
+              "rubricVersion": 1
+            }
+          ],
+          "learningArea": "matematica"
+        },
+        "learning": {
+          "sourceNamespace": "informach.educacao-financeira",
+          "sourceKey": "olitef-faisca-avancado-experiencia-ofertas",
+          "sourceKind": "lab",
+          "skillKeys": [
+            "Preço de etiqueta, preço unitário e gasto para a necessidade podem divergir."
+          ],
+          "prerequisiteKeys": ["olitef-faisca-fundamentos-a03-p01"],
+          "trackKeys": ["educacao-financeira-faisca"],
+          "stage": "practice",
+          "gradeRange": {
+            "from": 0,
+            "to": 1
+          }
+        }
+      }
+    },
+    {
+      "sourceNamespace": "informach.educacao-financeira",
+      "key": "olitef-faisca-avancado-autoral-metas",
+      "contentVersion": 3,
+      "content": {
+        "title": "Cofrinho da bola · Moedinhas e planos",
+        "description": "Relacionar o que já foi guardado ao que falta numa meta visual.",
+        "objectives": [
+          {
+            "key": "jogar",
+            "observableResult": "Relacionar o que já foi guardado ao que falta numa meta visual.",
+            "criterionKeys": ["rodada-1", "rodada-2", "rodada-3"]
+          }
+        ],
+        "criteria": [
+          {
+            "key": "rodada-1",
+            "statement": "Resolver a rodada 1.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-2",
+            "statement": "Resolver a rodada 2.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-3",
+            "statement": "Resolver a rodada 3.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          }
+        ],
+        "skillsPracticed": ["planejar", "testar"],
+        "curricularReferences": [],
+        "startingInstructions": "Já temos quatro fichas para a bola.",
+        "playtestProcedure": [],
+        "homeGuide": null,
+        "professionalGuide": null,
+        "homeGuidance": [
+          "Montem grupos de duas fichas até a meta.",
+          "Deixe a criança tocar e tentar de novo: o jogo mostra onde olhar. Se ela pedir, toque em Dica juntos; não conte a resposta.",
+          "Usem tampinhas para representar as fichas da história."
+        ],
+        "professionalGuidance": [
+          "Relacionar o que já foi guardado ao que falta numa meta visual.",
+          "Preparação para a OLITEF. Observe como a criança revê uma escolha quando uma condição muda.",
+          "Montem grupos de duas fichas até a meta."
+        ],
+        "variants": [
+          {
+            "key": "jogar",
+            "title": "Brincar com moedinhas",
+            "modality": "interactive",
+            "interactionPolicy": {
+              "mode": "mastery"
+            },
+            "audience": "home",
+            "devices": ["desktop", "tablet", "phone"],
+            "format": "solve",
+            "authorialContribution": "Testar ideias no jogo, conferir e tentar de novo.",
+            "requiredChanges": [],
+            "baseline": null,
+            "solution": null,
+            "estimatedMinutes": 8,
+            "prerequisites": [],
+            "supports": ["Voz do Zappy em todas as falas.", "Toque no lugar do arraste."],
+            "alternatives": ["Jogar com um adulto lendo e apontando junto."],
+            "steps": [
+              {
+                "key": "rodada-1",
+                "title": "Rodada 1",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Guarde um cartão de duas fichas.",
+                    "hints": ["Procure algum espaço vazio na fileira da bola."],
+                    "kind": "faisca_game",
+                    "config": {
+                      "mechanic": "decisoes",
+                      "game": 7,
+                      "round": 1
+                    },
+                    "solution": {
+                      "mechanic": "decisoes",
+                      "accepted": [0],
+                      "hint": "Procure algum espaço vazio na fileira da bola.",
+                      "explanation": "Quatro mais duas! A bola já cabe no plano."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "Relacionar o que já foi guardado ao que falta numa meta visual.",
+                  "problemFamilyKey": "ef:jogo:autoral-metas",
+                  "purpose": "independent-practice",
+                  "domain": "olitef",
+                  "sourceItemId": "olitef-faisca-avancado-autoral-metas:1"
+                },
+                "criterionKeys": ["rodada-1"],
+                "assets": []
+              },
+              {
+                "key": "rodada-2",
+                "title": "Rodada 2",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Complete a fileira com cartões de duas fichas.",
+                    "hints": ["Cada cartão cobre dois espaços. Conte os cartões novos."],
+                    "kind": "faisca_game",
+                    "config": {
+                      "mechanic": "decisoes",
+                      "game": 7,
+                      "round": 2
+                    },
+                    "solution": {
+                      "mechanic": "decisoes",
+                      "accepted": [1],
+                      "hint": "Cada cartão cobre dois espaços. Conte os cartões novos.",
+                      "explanation": "Dois cartões trouxeram quatro fichas. Agora há oito."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "Relacionar o que já foi guardado ao que falta numa meta visual.",
+                  "problemFamilyKey": "ef:jogo:autoral-metas",
+                  "purpose": "independent-practice",
+                  "domain": "olitef",
+                  "sourceItemId": "olitef-faisca-avancado-autoral-metas:2"
+                },
+                "criterionKeys": ["rodada-2"],
+                "assets": []
+              },
+              {
+                "key": "rodada-3",
+                "title": "Rodada 3",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Complete o pote, duas fichas por vez.",
+                    "hints": ["Deixe as duas primeiras no pote. Conte só os cartões que chegaram."],
+                    "kind": "faisca_game",
+                    "config": {
+                      "mechanic": "decisoes",
+                      "game": 7,
+                      "round": 3
+                    },
+                    "solution": {
+                      "mechanic": "decisoes",
+                      "accepted": [2],
+                      "hint": "Deixe as duas primeiras no pote. Conte só os cartões que chegaram.",
+                      "explanation": "Três cartões de duas fichas completaram a meta."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "Relacionar o que já foi guardado ao que falta numa meta visual.",
+                  "problemFamilyKey": "ef:jogo:autoral-metas",
+                  "purpose": "independent-practice",
+                  "domain": "olitef",
+                  "sourceItemId": "olitef-faisca-avancado-autoral-metas:3"
+                },
+                "criterionKeys": ["rodada-3"],
+                "assets": []
+              }
+            ]
+          }
+        ],
+        "record": {
+          "levels": {
+            "from": 0,
+            "to": 1
+          },
+          "suggestedAges": {
+            "from": 5,
+            "to": 6
+          },
+          "primaryArea": "ma-tempo-dinheiro",
+          "secondaryAreas": [],
+          "ageBand": "faisca",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "faisca",
+              "topic": "Educação financeira",
+              "difficulty": {
+                "from": "advanced",
+                "to": "advanced"
+              },
+              "status": "reviewed",
+              "rationale": "A criança antecipa, testa e revê uma decisão combinando quantidades, prazos ou resultados possíveis.",
+              "objective": "Resolver e conferir as rodadas de “Cofrinho da bola · Moedinhas e planos”.",
+              "prerequisites": ["Distribuir fichas e comparar duas opções com apoio visual."],
+              "supports": [
+                "Voz do Zappy, demonstração por etapas, fichas, linha do tempo, previsão opcional e alternativa por toque."
+              ],
+              "rubricVersion": 1
+            }
+          ],
+          "learningArea": "matematica"
+        },
+        "learning": {
+          "sourceNamespace": "informach.educacao-financeira",
+          "sourceKey": "olitef-faisca-avancado-autoral-metas",
+          "sourceKind": "mission",
+          "skillKeys": ["Relacionar o que já foi guardado ao que falta numa meta visual."],
+          "prerequisiteKeys": ["olitef-faisca-fundamentos-a03-p02"],
+          "trackKeys": ["educacao-financeira-faisca"],
+          "stage": "practice",
+          "gradeRange": {
+            "from": 0,
+            "to": 1
+          }
+        }
+      }
+    },
+    {
+      "sourceNamespace": "informach.educacao-financeira",
+      "key": "olitef-faisca-avancado-autoral-poupar",
+      "contentVersion": 3,
+      "content": {
+        "title": "Guardar para depois · Moedinhas e planos",
+        "description": "Reconhecer que uma nova ficha pode vir de um novo aporte, e não da caixa.",
+        "objectives": [
+          {
+            "key": "jogar",
+            "observableResult": "Reconhecer que uma nova ficha pode vir de um novo aporte, e não da caixa.",
+            "criterionKeys": ["rodada-1", "rodada-2", "rodada-3"]
+          }
+        ],
+        "criteria": [
+          {
+            "key": "rodada-1",
+            "statement": "Resolver a rodada 1.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-2",
+            "statement": "Resolver a rodada 2.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-3",
+            "statement": "Resolver a rodada 3.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          }
+        ],
+        "skillsPracticed": ["planejar", "testar"],
+        "curricularReferences": [],
+        "startingInstructions": "Amanhã tem passeio. Vamos guardar um pouco?",
+        "playtestProcedure": [],
+        "homeGuide": null,
+        "professionalGuide": null,
+        "homeGuidance": [
+          "Peça para mostrar de onde vieram as novas fichas.",
+          "Deixe a criança tocar e tentar de novo: o jogo mostra onde olhar. Se ela pedir, toque em Dica juntos; não conte a resposta.",
+          "Usem tampinhas para representar as fichas da história."
+        ],
+        "professionalGuidance": [
+          "Reconhecer que uma nova ficha pode vir de um novo aporte, e não da caixa.",
+          "Preparação para a OLITEF. Observe como a criança revê uma escolha quando uma condição muda.",
+          "Peça para mostrar de onde vieram as novas fichas."
+        ],
+        "variants": [
+          {
+            "key": "jogar",
+            "title": "Brincar com moedinhas",
+            "modality": "interactive",
+            "interactionPolicy": {
+              "mode": "mastery"
+            },
+            "audience": "home",
+            "devices": ["desktop", "tablet", "phone"],
+            "format": "solve",
+            "authorialContribution": "Testar ideias no jogo, conferir e tentar de novo.",
+            "requiredChanges": [],
+            "baseline": null,
+            "solution": null,
+            "estimatedMinutes": 8,
+            "prerequisites": [],
+            "supports": ["Voz do Zappy em todas as falas.", "Toque no lugar do arraste."],
+            "alternatives": ["Jogar com um adulto lendo e apontando junto."],
+            "steps": [
+              {
+                "key": "rodada-1",
+                "title": "Rodada 1",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Guarde duas fichas no cofrinho.",
+                    "hints": ["Confira as fichas que estão fora do porquinho."],
+                    "kind": "faisca_game",
+                    "config": {
+                      "mechanic": "decisoes",
+                      "game": 8,
+                      "round": 1
+                    },
+                    "solution": {
+                      "mechanic": "decisoes",
+                      "accepted": [0],
+                      "hint": "Confira as fichas que estão fora do porquinho.",
+                      "explanation": "Você guardou duas para depois e deixou duas para hoje."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "Reconhecer que uma nova ficha pode vir de um novo aporte, e não da caixa.",
+                  "problemFamilyKey": "ef:jogo:autoral-poupar",
+                  "purpose": "independent-practice",
+                  "domain": "olitef",
+                  "sourceItemId": "olitef-faisca-avancado-autoral-poupar:1"
+                },
+                "criterionKeys": ["rodada-1"],
+                "assets": []
+              },
+              {
+                "key": "rodada-2",
+                "title": "Rodada 2",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Passe a vez. Depois, abra a caixa.",
+                    "hints": ["O tempo passou. Alguma ficha entrou ou saiu?"],
+                    "kind": "faisca_game",
+                    "config": {
+                      "mechanic": "decisoes",
+                      "game": 8,
+                      "round": 2
+                    },
+                    "solution": {
+                      "mechanic": "decisoes",
+                      "accepted": [1],
+                      "hint": "O tempo passou. Alguma ficha entrou ou saiu?",
+                      "explanation": "As quatro continuam lá. Nesta caixa não há rendimento."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "Reconhecer que uma nova ficha pode vir de um novo aporte, e não da caixa.",
+                  "problemFamilyKey": "ef:jogo:autoral-poupar",
+                  "purpose": "independent-practice",
+                  "domain": "olitef",
+                  "sourceItemId": "olitef-faisca-avancado-autoral-poupar:2"
+                },
+                "criterionKeys": ["rodada-2"],
+                "assets": []
+              },
+              {
+                "key": "rodada-3",
+                "title": "Rodada 3",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Guarde as duas e abra a caixa depois.",
+                    "hints": ["Conte as quatro de antes e as duas que Lia colocou."],
+                    "kind": "faisca_game",
+                    "config": {
+                      "mechanic": "decisoes",
+                      "game": 8,
+                      "round": 3
+                    },
+                    "solution": {
+                      "mechanic": "decisoes",
+                      "accepted": [4],
+                      "hint": "Conte as quatro de antes e as duas que Lia colocou.",
+                      "explanation": "Agora são seis. A diferença veio das duas que Lia guardou."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "Reconhecer que uma nova ficha pode vir de um novo aporte, e não da caixa.",
+                  "problemFamilyKey": "ef:jogo:autoral-poupar",
+                  "purpose": "independent-practice",
+                  "domain": "olitef",
+                  "sourceItemId": "olitef-faisca-avancado-autoral-poupar:3"
+                },
+                "criterionKeys": ["rodada-3"],
+                "assets": []
+              }
+            ]
+          }
+        ],
+        "record": {
+          "levels": {
+            "from": 0,
+            "to": 1
+          },
+          "suggestedAges": {
+            "from": 5,
+            "to": 6
+          },
+          "primaryArea": "ma-tempo-dinheiro",
+          "secondaryAreas": [],
+          "ageBand": "faisca",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "faisca",
+              "topic": "Educação financeira",
+              "difficulty": {
+                "from": "advanced",
+                "to": "advanced"
+              },
+              "status": "reviewed",
+              "rationale": "A criança antecipa, testa e revê uma decisão combinando quantidades, prazos ou resultados possíveis.",
+              "objective": "Resolver e conferir as rodadas de “Guardar para depois · Moedinhas e planos”.",
+              "prerequisites": ["Distribuir fichas e comparar duas opções com apoio visual."],
+              "supports": [
+                "Voz do Zappy, demonstração por etapas, fichas, linha do tempo, previsão opcional e alternativa por toque."
+              ],
+              "rubricVersion": 1
+            }
+          ],
+          "learningArea": "matematica"
+        },
+        "learning": {
+          "sourceNamespace": "informach.educacao-financeira",
+          "sourceKey": "olitef-faisca-avancado-autoral-poupar",
+          "sourceKind": "mission",
+          "skillKeys": [
+            "Reconhecer que uma nova ficha pode vir de um novo aporte, e não da caixa."
+          ],
+          "prerequisiteKeys": ["olitef-faisca-fundamentos-a04-p01"],
+          "trackKeys": ["educacao-financeira-faisca"],
+          "stage": "practice",
+          "gradeRange": {
+            "from": 0,
+            "to": 1
+          }
+        }
+      }
+    },
+    {
+      "sourceNamespace": "informach.educacao-financeira",
+      "key": "olitef-faisca-avancado-experiencia-orcamento",
+      "contentVersion": 3,
+      "content": {
+        "title": "Dois destinos · Moedinhas e planos",
+        "description": "Uma peça usada sai do disponível; a mesma peça não pode financiar dois destinos.",
+        "objectives": [
+          {
+            "key": "jogar",
+            "observableResult": "Uma peça usada sai do disponível; a mesma peça não pode financiar dois destinos.",
+            "criterionKeys": ["rodada-1", "rodada-2", "rodada-3"]
+          }
+        ],
+        "criteria": [
+          {
+            "key": "rodada-1",
+            "statement": "Resolver a rodada 1.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-2",
+            "statement": "Resolver a rodada 2.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-3",
+            "statement": "Resolver a rodada 3.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          }
+        ],
+        "skillsPracticed": ["planejar", "testar"],
+        "curricularReferences": [],
+        "startingInstructions": "Há sete fichas. A bola custa duas.",
+        "playtestProcedure": [],
+        "homeGuide": null,
+        "professionalGuide": null,
+        "homeGuidance": [
+          "Qual parte ainda pode ser usada hoje?",
+          "Deixe a criança tocar e tentar de novo: o jogo mostra onde olhar. Se ela pedir, toque em Dica juntos; não conte a resposta.",
+          "Usem tampinhas para representar as fichas da história."
+        ],
+        "professionalGuidance": [
+          "Uma peça usada sai do disponível; a mesma peça não pode financiar dois destinos.",
+          "Preparação para a OLITEF. Observe como a criança revê uma escolha quando uma condição muda.",
+          "Qual parte ainda pode ser usada hoje?"
+        ],
+        "variants": [
+          {
+            "key": "jogar",
+            "title": "Brincar com moedinhas",
+            "modality": "interactive",
+            "interactionPolicy": {
+              "mode": "mastery"
+            },
+            "audience": "home",
+            "devices": ["desktop", "tablet", "phone"],
+            "format": "solve",
+            "authorialContribution": "Testar ideias no jogo, conferir e tentar de novo.",
+            "requiredChanges": [],
+            "baseline": null,
+            "solution": null,
+            "estimatedMinutes": 8,
+            "prerequisites": [],
+            "supports": ["Voz do Zappy em todas as falas.", "Toque no lugar do arraste."],
+            "alternatives": ["Jogar com um adulto lendo e apontando junto."],
+            "steps": [
+              {
+                "key": "rodada-1",
+                "title": "Rodada 1",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Use quatro no suco e guarde duas no porquinho.",
+                    "hints": ["Conte as livres sem mexer no que foi guardado."],
+                    "kind": "faisca_game",
+                    "config": {
+                      "mechanic": "decisoes",
+                      "game": 9,
+                      "round": 1
+                    },
+                    "solution": {
+                      "mechanic": "decisoes",
+                      "accepted": [1],
+                      "hint": "Conte as livres sem mexer no que foi guardado.",
+                      "explanation": "Só ficou uma livre. Falta uma para a bola."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "Uma peça usada sai do disponível; a mesma peça não pode financiar dois destinos.",
+                  "problemFamilyKey": "ef:jogo:experiencia-orcamento",
+                  "purpose": "independent-practice",
+                  "domain": "olitef",
+                  "sourceItemId": "olitef-faisca-avancado-experiencia-orcamento:1"
+                },
+                "criterionKeys": ["rodada-1"],
+                "assets": []
+              },
+              {
+                "key": "rodada-2",
+                "title": "Rodada 2",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Use quatro no suco e guarde duas para depois.",
+                    "hints": ["Veja o que mudou na carteira com uma ficha a mais."],
+                    "kind": "faisca_game",
+                    "config": {
+                      "mechanic": "decisoes",
+                      "game": 9,
+                      "round": 2
+                    },
+                    "solution": {
+                      "mechanic": "decisoes",
+                      "accepted": [0],
+                      "hint": "Veja o que mudou na carteira com uma ficha a mais.",
+                      "explanation": "Agora sobraram duas livres. Dá para pagar a bola!"
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "Uma peça usada sai do disponível; a mesma peça não pode financiar dois destinos.",
+                  "problemFamilyKey": "ef:jogo:experiencia-orcamento",
+                  "purpose": "independent-practice",
+                  "domain": "olitef",
+                  "sourceItemId": "olitef-faisca-avancado-experiencia-orcamento:2"
+                },
+                "criterionKeys": ["rodada-2"],
+                "assets": []
+              },
+              {
+                "key": "rodada-3",
+                "title": "Rodada 3",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Use três no pão e guarde duas para amanhã.",
+                    "hints": ["As duas do cofrinho são para depois. Olhe só as livres."],
+                    "kind": "faisca_game",
+                    "config": {
+                      "mechanic": "decisoes",
+                      "game": 9,
+                      "round": 3
+                    },
+                    "solution": {
+                      "mechanic": "decisoes",
+                      "accepted": [2],
+                      "hint": "As duas do cofrinho são para depois. Olhe só as livres.",
+                      "explanation": "Você pode gastar até três sem abrir o porquinho."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "Uma peça usada sai do disponível; a mesma peça não pode financiar dois destinos.",
+                  "problemFamilyKey": "ef:jogo:experiencia-orcamento",
+                  "purpose": "independent-practice",
+                  "domain": "olitef",
+                  "sourceItemId": "olitef-faisca-avancado-experiencia-orcamento:3"
+                },
+                "criterionKeys": ["rodada-3"],
+                "assets": []
+              }
+            ]
+          }
+        ],
+        "record": {
+          "levels": {
+            "from": 0,
+            "to": 1
+          },
+          "suggestedAges": {
+            "from": 5,
+            "to": 6
+          },
+          "primaryArea": "ma-tempo-dinheiro",
+          "secondaryAreas": [],
+          "ageBand": "faisca",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "faisca",
+              "topic": "Educação financeira",
+              "difficulty": {
+                "from": "advanced",
+                "to": "advanced"
+              },
+              "status": "reviewed",
+              "rationale": "A criança antecipa, testa e revê uma decisão combinando quantidades, prazos ou resultados possíveis.",
+              "objective": "Resolver e conferir as rodadas de “Dois destinos · Moedinhas e planos”.",
+              "prerequisites": ["Distribuir fichas e comparar duas opções com apoio visual."],
+              "supports": [
+                "Voz do Zappy, demonstração por etapas, fichas, linha do tempo, previsão opcional e alternativa por toque."
+              ],
+              "rubricVersion": 1
+            }
+          ],
+          "learningArea": "matematica"
+        },
+        "learning": {
+          "sourceNamespace": "informach.educacao-financeira",
+          "sourceKey": "olitef-faisca-avancado-experiencia-orcamento",
+          "sourceKind": "lab",
+          "skillKeys": [
+            "Uma peça usada sai do disponível; a mesma peça não pode financiar dois destinos."
+          ],
+          "prerequisiteKeys": ["olitef-faisca-fundamentos-a02-p02"],
+          "trackKeys": ["educacao-financeira-faisca"],
+          "stage": "practice",
+          "gradeRange": {
+            "from": 0,
+            "to": 1
+          }
+        }
+      }
+    },
+    {
+      "sourceNamespace": "informach.educacao-financeira",
+      "key": "olitef-faisca-avancado-experiencia-liquidez",
+      "contentVersion": 3,
+      "content": {
+        "title": "Chega a tempo? · Moedinhas e planos",
+        "description": "Uma taxa maior não resolve uma data de acesso incompatível.",
+        "objectives": [
+          {
+            "key": "jogar",
+            "observableResult": "Uma taxa maior não resolve uma data de acesso incompatível.",
+            "criterionKeys": ["rodada-1", "rodada-2", "rodada-3"]
+          }
+        ],
+        "criteria": [
+          {
+            "key": "rodada-1",
+            "statement": "Resolver a rodada 1.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-2",
+            "statement": "Resolver a rodada 2.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-3",
+            "statement": "Resolver a rodada 3.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          }
+        ],
+        "skillsPracticed": ["planejar", "testar"],
+        "curricularReferences": [],
+        "startingInstructions": "A caixa B devolve mais. A festa é na rodada dois.",
+        "playtestProcedure": [],
+        "homeGuide": null,
+        "professionalGuide": null,
+        "homeGuidance": [
+          "Mostre na linha qual caixa abre a tempo.",
+          "Deixe a criança tocar e tentar de novo: o jogo mostra onde olhar. Se ela pedir, toque em Dica juntos; não conte a resposta.",
+          "Usem tampinhas para representar as fichas da história."
+        ],
+        "professionalGuidance": [
+          "Uma taxa maior não resolve uma data de acesso incompatível.",
+          "Preparação para a OLITEF. Observe como a criança revê uma escolha quando uma condição muda.",
+          "Mostre na linha qual caixa abre a tempo."
+        ],
+        "variants": [
+          {
+            "key": "jogar",
+            "title": "Brincar com moedinhas",
+            "modality": "interactive",
+            "interactionPolicy": {
+              "mode": "mastery"
+            },
+            "audience": "home",
+            "devices": ["desktop", "tablet", "phone"],
+            "format": "solve",
+            "authorialContribution": "Testar ideias no jogo, conferir e tentar de novo.",
+            "requiredChanges": [],
+            "baseline": null,
+            "solution": null,
+            "estimatedMinutes": 8,
+            "prerequisites": [],
+            "supports": ["Voz do Zappy em todas as falas.", "Toque no lugar do arraste."],
+            "alternatives": ["Jogar com um adulto lendo e apontando junto."],
+            "steps": [
+              {
+                "key": "rodada-1",
+                "title": "Rodada 1",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Teste as duas caixas até a festa.",
+                    "hints": ["Compare a bandeira da festa com a hora de abrir B."],
+                    "kind": "faisca_game",
+                    "config": {
+                      "mechanic": "decisoes",
+                      "game": 10,
+                      "round": 1
+                    },
+                    "solution": {
+                      "mechanic": "decisoes",
+                      "accepted": [0],
+                      "hint": "Compare a bandeira da festa com a hora de abrir B.",
+                      "explanation": "B dá mais fichas, mas só abre depois da festa."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "Uma taxa maior não resolve uma data de acesso incompatível.",
+                  "problemFamilyKey": "ef:jogo:experiencia-liquidez",
+                  "purpose": "independent-practice",
+                  "domain": "olitef",
+                  "sourceItemId": "olitef-faisca-avancado-experiencia-liquidez:1"
+                },
+                "criterionKeys": ["rodada-1"],
+                "assets": []
+              },
+              {
+                "key": "rodada-2",
+                "title": "Rodada 2",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Teste outra vez. Quais abrem até a festa?",
+                    "hints": ["A festa mudou. Veja se a caixa B ainda está fechada na festa."],
+                    "kind": "faisca_game",
+                    "config": {
+                      "mechanic": "decisoes",
+                      "game": 10,
+                      "round": 2
+                    },
+                    "solution": {
+                      "mechanic": "decisoes",
+                      "accepted": [2],
+                      "hint": "A festa mudou. Veja se a caixa B ainda está fechada na festa.",
+                      "explanation": "Na quinta rodada as duas já abriram. O prazo agora serve para ambas."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "Uma taxa maior não resolve uma data de acesso incompatível.",
+                  "problemFamilyKey": "ef:jogo:experiencia-liquidez",
+                  "purpose": "independent-practice",
+                  "domain": "olitef",
+                  "sourceItemId": "olitef-faisca-avancado-experiencia-liquidez:2"
+                },
+                "criterionKeys": ["rodada-2"],
+                "assets": []
+              },
+              {
+                "key": "rodada-3",
+                "title": "Rodada 3",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Veja os prazos e as fichas das caixas.",
+                    "hints": ["Pode abrir no dia da festa. Compare as duas quantidades."],
+                    "kind": "faisca_game",
+                    "config": {
+                      "mechanic": "decisoes",
+                      "game": 10,
+                      "round": 3
+                    },
+                    "solution": {
+                      "mechanic": "decisoes",
+                      "accepted": [1],
+                      "hint": "Pode abrir no dia da festa. Compare as duas quantidades.",
+                      "explanation": "B abre na hora da festa e libera sete. A libera cinco."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "Uma taxa maior não resolve uma data de acesso incompatível.",
+                  "problemFamilyKey": "ef:jogo:experiencia-liquidez",
+                  "purpose": "independent-practice",
+                  "domain": "olitef",
+                  "sourceItemId": "olitef-faisca-avancado-experiencia-liquidez:3"
+                },
+                "criterionKeys": ["rodada-3"],
+                "assets": []
+              }
+            ]
+          }
+        ],
+        "record": {
+          "levels": {
+            "from": 0,
+            "to": 1
+          },
+          "suggestedAges": {
+            "from": 5,
+            "to": 6
+          },
+          "primaryArea": "ma-tempo-dinheiro",
+          "secondaryAreas": [],
+          "ageBand": "faisca",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "faisca",
+              "topic": "Educação financeira",
+              "difficulty": {
+                "from": "advanced",
+                "to": "advanced"
+              },
+              "status": "reviewed",
+              "rationale": "A criança antecipa, testa e revê uma decisão combinando quantidades, prazos ou resultados possíveis.",
+              "objective": "Resolver e conferir as rodadas de “Chega a tempo? · Moedinhas e planos”.",
+              "prerequisites": ["Distribuir fichas e comparar duas opções com apoio visual."],
+              "supports": [
+                "Voz do Zappy, demonstração por etapas, fichas, linha do tempo, previsão opcional e alternativa por toque."
+              ],
+              "rubricVersion": 1
+            }
+          ],
+          "learningArea": "matematica"
+        },
+        "learning": {
+          "sourceNamespace": "informach.educacao-financeira",
+          "sourceKey": "olitef-faisca-avancado-experiencia-liquidez",
+          "sourceKind": "lab",
+          "skillKeys": ["Uma taxa maior não resolve uma data de acesso incompatível."],
+          "prerequisiteKeys": ["olitef-faisca-fundamentos-a04-p02"],
+          "trackKeys": ["educacao-financeira-faisca"],
+          "stage": "practice",
+          "gradeRange": {
+            "from": 0,
+            "to": 1
+          }
+        }
+      }
+    },
+    {
+      "sourceNamespace": "informach.educacao-financeira",
+      "key": "olitef-faisca-avancado-autoral-risco",
+      "contentVersion": 3,
+      "content": {
+        "title": "As duas caixas · Moedinhas e planos",
+        "description": "Relacionar o momento da necessidade à possibilidade de acesso.",
+        "objectives": [
+          {
+            "key": "jogar",
+            "observableResult": "Relacionar o momento da necessidade à possibilidade de acesso.",
+            "criterionKeys": ["rodada-1", "rodada-2", "rodada-3"]
+          }
+        ],
+        "criteria": [
+          {
+            "key": "rodada-1",
+            "statement": "Resolver a rodada 1.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-2",
+            "statement": "Resolver a rodada 2.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-3",
+            "statement": "Resolver a rodada 3.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          }
+        ],
+        "skillsPracticed": ["planejar", "testar"],
+        "curricularReferences": [],
+        "startingInstructions": "Uma caixa abre hoje. Outra, daqui a três rodadas.",
+        "playtestProcedure": [],
+        "homeGuide": null,
+        "professionalGuide": null,
+        "homeGuidance": [
+          "Vejam se as fichas estarão disponíveis no dia certo.",
+          "Deixe a criança tocar e tentar de novo: o jogo mostra onde olhar. Se ela pedir, toque em Dica juntos; não conte a resposta.",
+          "Usem tampinhas para representar as fichas da história."
+        ],
+        "professionalGuidance": [
+          "Relacionar o momento da necessidade à possibilidade de acesso.",
+          "Preparação para a OLITEF. Observe como a criança revê uma escolha quando uma condição muda.",
+          "Vejam se as fichas estarão disponíveis no dia certo."
+        ],
+        "variants": [
+          {
+            "key": "jogar",
+            "title": "Brincar com moedinhas",
+            "modality": "interactive",
+            "interactionPolicy": {
+              "mode": "mastery"
+            },
+            "audience": "home",
+            "devices": ["desktop", "tablet", "phone"],
+            "format": "solve",
+            "authorialContribution": "Testar ideias no jogo, conferir e tentar de novo.",
+            "requiredChanges": [],
+            "baseline": null,
+            "solution": null,
+            "estimatedMinutes": 8,
+            "prerequisites": [],
+            "supports": ["Voz do Zappy em todas as falas.", "Toque no lugar do arraste."],
+            "alternatives": ["Jogar com um adulto lendo e apontando junto."],
+            "steps": [
+              {
+                "key": "rodada-1",
+                "title": "Rodada 1",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Teste as duas caixas para a quarta rodada.",
+                    "hints": ["Se as duas abrem a tempo, o que mais você gostaria de saber?"],
+                    "kind": "faisca_game",
+                    "config": {
+                      "mechanic": "decisoes",
+                      "game": 11,
+                      "round": 1
+                    },
+                    "solution": {
+                      "mechanic": "decisoes",
+                      "accepted": [1],
+                      "hint": "Se as duas abrem a tempo, o que mais você gostaria de saber?",
+                      "explanation": "As duas abrem a tempo. Falta saber quanto cada uma devolve."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "Relacionar o momento da necessidade à possibilidade de acesso.",
+                  "problemFamilyKey": "ef:jogo:autoral-risco",
+                  "purpose": "independent-practice",
+                  "domain": "olitef",
+                  "sourceItemId": "olitef-faisca-avancado-autoral-risco:1"
+                },
+                "criterionKeys": ["rodada-1"],
+                "assets": []
+              },
+              {
+                "key": "rodada-2",
+                "title": "Rodada 2",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Confira quais abrem até a segunda rodada.",
+                    "hints": ["A caixa de hoje já está aberta. Quando a outra abre?"],
+                    "kind": "faisca_game",
+                    "config": {
+                      "mechanic": "decisoes",
+                      "game": 11,
+                      "round": 2
+                    },
+                    "solution": {
+                      "mechanic": "decisoes",
+                      "accepted": [0],
+                      "hint": "A caixa de hoje já está aberta. Quando a outra abre?",
+                      "explanation": "A já está aberta. B só abre na terceira rodada."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "Relacionar o momento da necessidade à possibilidade de acesso.",
+                  "problemFamilyKey": "ef:jogo:autoral-risco",
+                  "purpose": "independent-practice",
+                  "domain": "olitef",
+                  "sourceItemId": "olitef-faisca-avancado-autoral-risco:2"
+                },
+                "criterionKeys": ["rodada-2"],
+                "assets": []
+              },
+              {
+                "key": "rodada-3",
+                "title": "Rodada 3",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Teste as caixas para a segunda rodada.",
+                    "hints": ["As fichas da caixa fechada ainda não podem sair."],
+                    "kind": "faisca_game",
+                    "config": {
+                      "mechanic": "decisoes",
+                      "game": 11,
+                      "round": 3
+                    },
+                    "solution": {
+                      "mechanic": "decisoes",
+                      "accepted": [2],
+                      "hint": "As fichas da caixa fechada ainda não podem sair.",
+                      "explanation": "Só as quatro de A estão livres. As seis de B precisam esperar."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "Relacionar o momento da necessidade à possibilidade de acesso.",
+                  "problemFamilyKey": "ef:jogo:autoral-risco",
+                  "purpose": "independent-practice",
+                  "domain": "olitef",
+                  "sourceItemId": "olitef-faisca-avancado-autoral-risco:3"
+                },
+                "criterionKeys": ["rodada-3"],
+                "assets": []
+              }
+            ]
+          }
+        ],
+        "record": {
+          "levels": {
+            "from": 0,
+            "to": 1
+          },
+          "suggestedAges": {
+            "from": 5,
+            "to": 6
+          },
+          "primaryArea": "ma-tempo-dinheiro",
+          "secondaryAreas": [],
+          "ageBand": "faisca",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "faisca",
+              "topic": "Educação financeira",
+              "difficulty": {
+                "from": "advanced",
+                "to": "advanced"
+              },
+              "status": "reviewed",
+              "rationale": "A criança antecipa, testa e revê uma decisão combinando quantidades, prazos ou resultados possíveis.",
+              "objective": "Resolver e conferir as rodadas de “As duas caixas · Moedinhas e planos”.",
+              "prerequisites": ["Distribuir fichas e comparar duas opções com apoio visual."],
+              "supports": [
+                "Voz do Zappy, demonstração por etapas, fichas, linha do tempo, previsão opcional e alternativa por toque."
+              ],
+              "rubricVersion": 1
+            }
+          ],
+          "learningArea": "matematica"
+        },
+        "learning": {
+          "sourceNamespace": "informach.educacao-financeira",
+          "sourceKey": "olitef-faisca-avancado-autoral-risco",
+          "sourceKind": "mission",
+          "skillKeys": ["Relacionar o momento da necessidade à possibilidade de acesso."],
+          "prerequisiteKeys": ["olitef-faisca-fundamentos-a04-p02"],
+          "trackKeys": ["educacao-financeira-faisca"],
+          "stage": "practice",
+          "gradeRange": {
+            "from": 0,
+            "to": 1
+          }
+        }
+      }
+    },
+    {
+      "sourceNamespace": "informach.educacao-financeira",
+      "key": "olitef-faisca-avancado-autoral-renda-fixa",
+      "contentVersion": 3,
+      "content": {
+        "title": "O combinado · Moedinhas e planos",
+        "description": "Reconhecer que um empréstimo tem um combinado a conhecer.",
+        "objectives": [
+          {
+            "key": "jogar",
+            "observableResult": "Reconhecer que um empréstimo tem um combinado a conhecer.",
+            "criterionKeys": ["rodada-1", "rodada-2", "rodada-3"]
+          }
+        ],
+        "criteria": [
+          {
+            "key": "rodada-1",
+            "statement": "Resolver a rodada 1.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-2",
+            "statement": "Resolver a rodada 2.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-3",
+            "statement": "Resolver a rodada 3.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          }
+        ],
+        "skillsPracticed": ["planejar", "testar"],
+        "curricularReferences": [],
+        "startingInstructions": "Dois empréstimos começam com quatro fichas cada.",
+        "playtestProcedure": [],
+        "homeGuide": null,
+        "professionalGuide": null,
+        "homeGuidance": [
+          "Compare a data prometida com o dia da festa.",
+          "Deixe a criança tocar e tentar de novo: o jogo mostra onde olhar. Se ela pedir, toque em Dica juntos; não conte a resposta.",
+          "Usem tampinhas para representar as fichas da história."
+        ],
+        "professionalGuidance": [
+          "Reconhecer que um empréstimo tem um combinado a conhecer.",
+          "Preparação para a OLITEF. Observe como a criança revê uma escolha quando uma condição muda.",
+          "Compare a data prometida com o dia da festa."
+        ],
+        "variants": [
+          {
+            "key": "jogar",
+            "title": "Brincar com moedinhas",
+            "modality": "interactive",
+            "interactionPolicy": {
+              "mode": "mastery"
+            },
+            "audience": "home",
+            "devices": ["desktop", "tablet", "phone"],
+            "format": "solve",
+            "authorialContribution": "Testar ideias no jogo, conferir e tentar de novo.",
+            "requiredChanges": [],
+            "baseline": null,
+            "solution": null,
+            "estimatedMinutes": 8,
+            "prerequisites": [],
+            "supports": ["Voz do Zappy em todas as falas.", "Toque no lugar do arraste."],
+            "alternatives": ["Jogar com um adulto lendo e apontando junto."],
+            "steps": [
+              {
+                "key": "rodada-1",
+                "title": "Rodada 1",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Abra os cartões dos dois combinados.",
+                    "hints": ["Os dois começam com quatro. Compare os calendários."],
+                    "kind": "faisca_game",
+                    "config": {
+                      "mechanic": "decisoes",
+                      "game": 12,
+                      "round": 1
+                    },
+                    "solution": {
+                      "mechanic": "decisoes",
+                      "accepted": [0],
+                      "hint": "Os dois começam com quatro. Compare os calendários.",
+                      "explanation": "As datas de devolução são diferentes. É preciso conferir o prazo."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "Reconhecer que um empréstimo tem um combinado a conhecer.",
+                  "problemFamilyKey": "ef:jogo:autoral-renda-fixa",
+                  "purpose": "independent-practice",
+                  "domain": "olitef",
+                  "sourceItemId": "olitef-faisca-avancado-autoral-renda-fixa:1"
+                },
+                "criterionKeys": ["rodada-1"],
+                "assets": []
+              },
+              {
+                "key": "rodada-2",
+                "title": "Rodada 2",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Compare as duas datas de devolução.",
+                    "hints": ["Veja qual data fica antes da bandeira."],
+                    "kind": "faisca_game",
+                    "config": {
+                      "mechanic": "decisoes",
+                      "game": 12,
+                      "round": 2
+                    },
+                    "solution": {
+                      "mechanic": "decisoes",
+                      "accepted": [0],
+                      "hint": "Veja qual data fica antes da bandeira.",
+                      "explanation": "A prevê devolver na segunda rodada. B só na quarta."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "Reconhecer que um empréstimo tem um combinado a conhecer.",
+                  "problemFamilyKey": "ef:jogo:autoral-renda-fixa",
+                  "purpose": "independent-practice",
+                  "domain": "olitef",
+                  "sourceItemId": "olitef-faisca-avancado-autoral-renda-fixa:2"
+                },
+                "criterionKeys": ["rodada-2"],
+                "assets": []
+              },
+              {
+                "key": "rodada-3",
+                "title": "Rodada 3",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Confira quanto volta e quando.",
+                    "hints": ["A data da própria festa também vale. Veja os totais."],
+                    "kind": "faisca_game",
+                    "config": {
+                      "mechanic": "decisoes",
+                      "game": 12,
+                      "round": 3
+                    },
+                    "solution": {
+                      "mechanic": "decisoes",
+                      "accepted": [1],
+                      "hint": "A data da própria festa também vale. Veja os totais.",
+                      "explanation": "Os dois prazos servem. B combina devolver seis em vez de cinco."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "Reconhecer que um empréstimo tem um combinado a conhecer.",
+                  "problemFamilyKey": "ef:jogo:autoral-renda-fixa",
+                  "purpose": "independent-practice",
+                  "domain": "olitef",
+                  "sourceItemId": "olitef-faisca-avancado-autoral-renda-fixa:3"
+                },
+                "criterionKeys": ["rodada-3"],
+                "assets": []
+              }
+            ]
+          }
+        ],
+        "record": {
+          "levels": {
+            "from": 0,
+            "to": 1
+          },
+          "suggestedAges": {
+            "from": 5,
+            "to": 6
+          },
+          "primaryArea": "ma-tempo-dinheiro",
+          "secondaryAreas": [],
+          "ageBand": "faisca",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "faisca",
+              "topic": "Educação financeira",
+              "difficulty": {
+                "from": "advanced",
+                "to": "advanced"
+              },
+              "status": "reviewed",
+              "rationale": "A criança antecipa, testa e revê uma decisão combinando quantidades, prazos ou resultados possíveis.",
+              "objective": "Resolver e conferir as rodadas de “O combinado · Moedinhas e planos”.",
+              "prerequisites": ["Distribuir fichas e comparar duas opções com apoio visual."],
+              "supports": [
+                "Voz do Zappy, demonstração por etapas, fichas, linha do tempo, previsão opcional e alternativa por toque."
+              ],
+              "rubricVersion": 1
+            }
+          ],
+          "learningArea": "matematica"
+        },
+        "learning": {
+          "sourceNamespace": "informach.educacao-financeira",
+          "sourceKey": "olitef-faisca-avancado-autoral-renda-fixa",
+          "sourceKind": "mission",
+          "skillKeys": ["Reconhecer que um empréstimo tem um combinado a conhecer."],
+          "prerequisiteKeys": ["olitef-faisca-fundamentos-a05-p01"],
+          "trackKeys": ["educacao-financeira-faisca"],
+          "stage": "practice",
+          "gradeRange": {
+            "from": 0,
+            "to": 1
+          }
+        }
+      }
+    },
+    {
+      "sourceNamespace": "informach.educacao-financeira",
+      "key": "olitef-faisca-avancado-autoral-titulos-publicos",
+      "contentVersion": 3,
+      "content": {
+        "title": "Para onde vai? · Moedinhas e planos",
+        "description": "Identificar quem recebeu um empréstimo no desenho de um título público.",
+        "objectives": [
+          {
+            "key": "jogar",
+            "observableResult": "Identificar quem recebeu um empréstimo no desenho de um título público.",
+            "criterionKeys": ["rodada-1", "rodada-2", "rodada-3"]
+          }
+        ],
+        "criteria": [
+          {
+            "key": "rodada-1",
+            "statement": "Resolver a rodada 1.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-2",
+            "statement": "Resolver a rodada 2.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-3",
+            "statement": "Resolver a rodada 3.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          }
+        ],
+        "skillsPracticed": ["planejar", "testar"],
+        "curricularReferences": [],
+        "startingInstructions": "Lia emprestou fichas ao governo num título público.",
+        "playtestProcedure": [],
+        "homeGuide": null,
+        "professionalGuide": null,
+        "homeGuidance": [
+          "Quem recebeu as fichas de Lia?",
+          "Deixe a criança tocar e tentar de novo: o jogo mostra onde olhar. Se ela pedir, toque em Dica juntos; não conte a resposta.",
+          "Usem tampinhas para representar as fichas da história."
+        ],
+        "professionalGuidance": [
+          "Identificar quem recebeu um empréstimo no desenho de um título público.",
+          "Preparação para a OLITEF. Observe como a criança revê uma escolha quando uma condição muda.",
+          "Quem recebeu as fichas de Lia?"
+        ],
+        "variants": [
+          {
+            "key": "jogar",
+            "title": "Brincar com moedinhas",
+            "modality": "interactive",
+            "interactionPolicy": {
+              "mode": "mastery"
+            },
+            "audience": "home",
+            "devices": ["desktop", "tablet", "phone"],
+            "format": "solve",
+            "authorialContribution": "Testar ideias no jogo, conferir e tentar de novo.",
+            "requiredChanges": [],
+            "baseline": null,
+            "solution": null,
+            "estimatedMinutes": 8,
+            "prerequisites": [],
+            "supports": ["Voz do Zappy em todas as falas.", "Toque no lugar do arraste."],
+            "alternatives": ["Jogar com um adulto lendo e apontando junto."],
+            "steps": [
+              {
+                "key": "rodada-1",
+                "title": "Rodada 1",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Siga a seta do título e veja quem recebeu.",
+                    "hints": ["Veja onde a ficha foi parar. Quem combinou devolver?"],
+                    "kind": "faisca_game",
+                    "config": {
+                      "mechanic": "decisoes",
+                      "game": 13,
+                      "round": 1
+                    },
+                    "solution": {
+                      "mechanic": "decisoes",
+                      "accepted": [1],
+                      "hint": "Veja onde a ficha foi parar. Quem combinou devolver?",
+                      "explanation": "O governo recebeu o empréstimo e combinou devolver."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "Identificar quem recebeu um empréstimo no desenho de um título público.",
+                  "problemFamilyKey": "ef:jogo:autoral-titulos-publicos",
+                  "purpose": "independent-practice",
+                  "domain": "olitef",
+                  "sourceItemId": "olitef-faisca-avancado-autoral-titulos-publicos:1"
+                },
+                "criterionKeys": ["rodada-1"],
+                "assets": []
+              },
+              {
+                "key": "rodada-2",
+                "title": "Rodada 2",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Leve a ficha a quem pediu desta vez.",
+                    "hints": ["Siga o novo pedido. Quem ficou com a ficha de Lia?"],
+                    "kind": "faisca_game",
+                    "config": {
+                      "mechanic": "decisoes",
+                      "game": 13,
+                      "round": 2
+                    },
+                    "solution": {
+                      "mechanic": "decisoes",
+                      "accepted": [1],
+                      "hint": "Siga o novo pedido. Quem ficou com a ficha de Lia?",
+                      "explanation": "O banco recebeu. Mudou quem precisa devolver."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "Identificar quem recebeu um empréstimo no desenho de um título público.",
+                  "problemFamilyKey": "ef:jogo:autoral-titulos-publicos",
+                  "purpose": "independent-practice",
+                  "domain": "olitef",
+                  "sourceItemId": "olitef-faisca-avancado-autoral-titulos-publicos:2"
+                },
+                "criterionKeys": ["rodada-2"],
+                "assets": []
+              },
+              {
+                "key": "rodada-3",
+                "title": "Rodada 3",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Mostre quem recebe no novo combinado.",
+                    "hints": ["Num título público, siga a seta até o prédio do governo."],
+                    "kind": "faisca_game",
+                    "config": {
+                      "mechanic": "decisoes",
+                      "game": 13,
+                      "round": 3
+                    },
+                    "solution": {
+                      "mechanic": "decisoes",
+                      "accepted": [3],
+                      "hint": "Num título público, siga a seta até o prédio do governo.",
+                      "explanation": "Quem recebe pelo título público é o governo. Ele combina a devolução."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "Identificar quem recebeu um empréstimo no desenho de um título público.",
+                  "problemFamilyKey": "ef:jogo:autoral-titulos-publicos",
+                  "purpose": "independent-practice",
+                  "domain": "olitef",
+                  "sourceItemId": "olitef-faisca-avancado-autoral-titulos-publicos:3"
+                },
+                "criterionKeys": ["rodada-3"],
+                "assets": []
+              }
+            ]
+          }
+        ],
+        "record": {
+          "levels": {
+            "from": 0,
+            "to": 1
+          },
+          "suggestedAges": {
+            "from": 5,
+            "to": 6
+          },
+          "primaryArea": "ma-tempo-dinheiro",
+          "secondaryAreas": [],
+          "ageBand": "faisca",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "faisca",
+              "topic": "Educação financeira",
+              "difficulty": {
+                "from": "advanced",
+                "to": "advanced"
+              },
+              "status": "reviewed",
+              "rationale": "A criança antecipa, testa e revê uma decisão combinando quantidades, prazos ou resultados possíveis.",
+              "objective": "Resolver e conferir as rodadas de “Para onde vai? · Moedinhas e planos”.",
+              "prerequisites": ["Distribuir fichas e comparar duas opções com apoio visual."],
+              "supports": [
+                "Voz do Zappy, demonstração por etapas, fichas, linha do tempo, previsão opcional e alternativa por toque."
+              ],
+              "rubricVersion": 1
+            }
+          ],
+          "learningArea": "matematica"
+        },
+        "learning": {
+          "sourceNamespace": "informach.educacao-financeira",
+          "sourceKey": "olitef-faisca-avancado-autoral-titulos-publicos",
+          "sourceKind": "mission",
+          "skillKeys": ["Identificar quem recebeu um empréstimo no desenho de um título público."],
+          "prerequisiteKeys": ["olitef-faisca-fundamentos-a05-p02"],
+          "trackKeys": ["educacao-financeira-faisca"],
+          "stage": "practice",
+          "gradeRange": {
+            "from": 0,
+            "to": 1
+          }
+        }
+      }
+    },
+    {
+      "sourceNamespace": "informach.educacao-financeira",
+      "key": "olitef-faisca-avancado-autoral-acoes",
+      "contentVersion": 3,
+      "content": {
+        "title": "Sobe ou desce? · Moedinhas e planos",
+        "description": "Perceber que o valor de uma participação pode aumentar ou diminuir.",
+        "objectives": [
+          {
+            "key": "jogar",
+            "observableResult": "Perceber que o valor de uma participação pode aumentar ou diminuir.",
+            "criterionKeys": ["rodada-1", "rodada-2", "rodada-3"]
+          }
+        ],
+        "criteria": [
+          {
+            "key": "rodada-1",
+            "statement": "Resolver a rodada 1.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-2",
+            "statement": "Resolver a rodada 2.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-3",
+            "statement": "Resolver a rodada 3.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          }
+        ],
+        "skillsPracticed": ["planejar", "testar"],
+        "curricularReferences": [],
+        "startingInstructions": "Uma ação é um pedacinho de uma empresa.",
+        "playtestProcedure": [],
+        "homeGuide": null,
+        "professionalGuide": null,
+        "homeGuidance": [
+          "Usem duas fileiras para mostrar dois resultados possíveis.",
+          "Deixe a criança tocar e tentar de novo: o jogo mostra onde olhar. Se ela pedir, toque em Dica juntos; não conte a resposta.",
+          "Usem tampinhas para representar as fichas da história."
+        ],
+        "professionalGuidance": [
+          "Perceber que o valor de uma participação pode aumentar ou diminuir.",
+          "Preparação para a OLITEF. Observe como a criança revê uma escolha quando uma condição muda.",
+          "Usem duas fileiras para mostrar dois resultados possíveis."
+        ],
+        "variants": [
+          {
+            "key": "jogar",
+            "title": "Brincar com moedinhas",
+            "modality": "interactive",
+            "interactionPolicy": {
+              "mode": "mastery"
+            },
+            "audience": "home",
+            "devices": ["desktop", "tablet", "phone"],
+            "format": "solve",
+            "authorialContribution": "Testar ideias no jogo, conferir e tentar de novo.",
+            "requiredChanges": [],
+            "baseline": null,
+            "solution": null,
+            "estimatedMinutes": 8,
+            "prerequisites": [],
+            "supports": ["Voz do Zappy em todas as falas.", "Toque no lugar do arraste."],
+            "alternatives": ["Jogar com um adulto lendo e apontando junto."],
+            "steps": [
+              {
+                "key": "rodada-1",
+                "title": "Rodada 1",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Teste dois caminhos para a ação de cinco.",
+                    "hints": ["Olhe o caminho que termina abaixo de cinco."],
+                    "kind": "faisca_game",
+                    "config": {
+                      "mechanic": "decisoes",
+                      "game": 14,
+                      "round": 1
+                    },
+                    "solution": {
+                      "mechanic": "decisoes",
+                      "accepted": [1],
+                      "hint": "Olhe o caminho que termina abaixo de cinco.",
+                      "explanation": "Ela pode valer quatro ou seis. Subir não é certeza."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "Perceber que o valor de uma participação pode aumentar ou diminuir.",
+                  "problemFamilyKey": "ef:jogo:autoral-acoes",
+                  "purpose": "independent-practice",
+                  "domain": "olitef",
+                  "sourceItemId": "olitef-faisca-avancado-autoral-acoes:1"
+                },
+                "criterionKeys": ["rodada-1"],
+                "assets": []
+              },
+              {
+                "key": "rodada-2",
+                "title": "Rodada 2",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Veja o preço de hoje e teste o que pode vir depois.",
+                    "hints": ["O que já aconteceu é diferente do que ainda pode acontecer."],
+                    "kind": "faisca_game",
+                    "config": {
+                      "mechanic": "decisoes",
+                      "game": 14,
+                      "round": 2
+                    },
+                    "solution": {
+                      "mechanic": "decisoes",
+                      "accepted": [1],
+                      "hint": "O que já aconteceu é diferente do que ainda pode acontecer.",
+                      "explanation": "Subiu uma ficha hoje. Depois o preço pode cair."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "Perceber que o valor de uma participação pode aumentar ou diminuir.",
+                  "problemFamilyKey": "ef:jogo:autoral-acoes",
+                  "purpose": "independent-practice",
+                  "domain": "olitef",
+                  "sourceItemId": "olitef-faisca-avancado-autoral-acoes:2"
+                },
+                "criterionKeys": ["rodada-2"],
+                "assets": []
+              },
+              {
+                "key": "rodada-3",
+                "title": "Rodada 3",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Compare as duas chegadas.",
+                    "hints": ["Procure a fileira que ficou mais curta."],
+                    "kind": "faisca_game",
+                    "config": {
+                      "mechanic": "decisoes",
+                      "game": 14,
+                      "round": 3
+                    },
+                    "solution": {
+                      "mechanic": "decisoes",
+                      "accepted": [0],
+                      "hint": "Procure a fileira que ficou mais curta.",
+                      "explanation": "De seis para três, perdeu três de valor. Sete era outra possibilidade."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "Perceber que o valor de uma participação pode aumentar ou diminuir.",
+                  "problemFamilyKey": "ef:jogo:autoral-acoes",
+                  "purpose": "independent-practice",
+                  "domain": "olitef",
+                  "sourceItemId": "olitef-faisca-avancado-autoral-acoes:3"
+                },
+                "criterionKeys": ["rodada-3"],
+                "assets": []
+              }
+            ]
+          }
+        ],
+        "record": {
+          "levels": {
+            "from": 0,
+            "to": 1
+          },
+          "suggestedAges": {
+            "from": 5,
+            "to": 6
+          },
+          "primaryArea": "ma-tempo-dinheiro",
+          "secondaryAreas": [],
+          "ageBand": "faisca",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "faisca",
+              "topic": "Educação financeira",
+              "difficulty": {
+                "from": "advanced",
+                "to": "advanced"
+              },
+              "status": "reviewed",
+              "rationale": "A criança antecipa, testa e revê uma decisão combinando quantidades, prazos ou resultados possíveis.",
+              "objective": "Resolver e conferir as rodadas de “Sobe ou desce? · Moedinhas e planos”.",
+              "prerequisites": ["Distribuir fichas e comparar duas opções com apoio visual."],
+              "supports": [
+                "Voz do Zappy, demonstração por etapas, fichas, linha do tempo, previsão opcional e alternativa por toque."
+              ],
+              "rubricVersion": 1
+            }
+          ],
+          "learningArea": "matematica"
+        },
+        "learning": {
+          "sourceNamespace": "informach.educacao-financeira",
+          "sourceKey": "olitef-faisca-avancado-autoral-acoes",
+          "sourceKind": "mission",
+          "skillKeys": ["Perceber que o valor de uma participação pode aumentar ou diminuir."],
+          "prerequisiteKeys": ["olitef-faisca-fundamentos-a06-p01"],
+          "trackKeys": ["educacao-financeira-faisca"],
+          "stage": "practice",
+          "gradeRange": {
+            "from": 0,
+            "to": 1
+          }
+        }
+      }
+    },
+    {
+      "sourceNamespace": "informach.educacao-financeira",
+      "key": "olitef-faisca-avancado-autoral-bolsa",
+      "contentVersion": 3,
+      "content": {
+        "title": "Na bolsa · Moedinhas e planos",
+        "description": "Distinguir o que é negociado do ambiente organizado de negociação.",
+        "objectives": [
+          {
+            "key": "jogar",
+            "observableResult": "Distinguir o que é negociado do ambiente organizado de negociação.",
+            "criterionKeys": ["rodada-1", "rodada-2", "rodada-3"]
+          }
+        ],
+        "criteria": [
+          {
+            "key": "rodada-1",
+            "statement": "Resolver a rodada 1.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-2",
+            "statement": "Resolver a rodada 2.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-3",
+            "statement": "Resolver a rodada 3.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          }
+        ],
+        "skillsPracticed": ["planejar", "testar"],
+        "curricularReferences": [],
+        "startingInstructions": "Na bolsa, Lia compra uma ação de Léo.",
+        "playtestProcedure": [],
+        "homeGuide": null,
+        "professionalGuide": null,
+        "homeGuidance": [
+          "Mostre quem ficou com a ação e quem recebeu as fichas.",
+          "Deixe a criança tocar e tentar de novo: o jogo mostra onde olhar. Se ela pedir, toque em Dica juntos; não conte a resposta.",
+          "Usem tampinhas para representar as fichas da história."
+        ],
+        "professionalGuidance": [
+          "Distinguir o que é negociado do ambiente organizado de negociação.",
+          "Preparação para a OLITEF. Observe como a criança revê uma escolha quando uma condição muda.",
+          "Mostre quem ficou com a ação e quem recebeu as fichas."
+        ],
+        "variants": [
+          {
+            "key": "jogar",
+            "title": "Brincar com moedinhas",
+            "modality": "interactive",
+            "interactionPolicy": {
+              "mode": "mastery"
+            },
+            "audience": "home",
+            "devices": ["desktop", "tablet", "phone"],
+            "format": "solve",
+            "authorialContribution": "Testar ideias no jogo, conferir e tentar de novo.",
+            "requiredChanges": [],
+            "baseline": null,
+            "solution": null,
+            "estimatedMinutes": 8,
+            "prerequisites": [],
+            "supports": ["Voz do Zappy em todas as falas.", "Toque no lugar do arraste."],
+            "alternatives": ["Jogar com um adulto lendo e apontando junto."],
+            "steps": [
+              {
+                "key": "rodada-1",
+                "title": "Rodada 1",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Faça a troca e veja o novo preço.",
+                    "hints": ["Veja o que aconteceu depois da troca por cinco."],
+                    "kind": "faisca_game",
+                    "config": {
+                      "mechanic": "decisoes",
+                      "game": 15,
+                      "round": 1
+                    },
+                    "solution": {
+                      "mechanic": "decisoes",
+                      "accepted": [1],
+                      "hint": "Veja o que aconteceu depois da troca por cinco.",
+                      "explanation": "A bolsa organiza a troca. O preço ainda pode cair."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "Distinguir o que é negociado do ambiente organizado de negociação.",
+                  "problemFamilyKey": "ef:jogo:autoral-bolsa",
+                  "purpose": "independent-practice",
+                  "domain": "olitef",
+                  "sourceItemId": "olitef-faisca-avancado-autoral-bolsa:1"
+                },
+                "criterionKeys": ["rodada-1"],
+                "assets": []
+              },
+              {
+                "key": "rodada-2",
+                "title": "Rodada 2",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Troque a ação e confira a nova etiqueta.",
+                    "hints": ["A bolsa é o lugar da troca. Veja quem ganhou a nova etiqueta."],
+                    "kind": "faisca_game",
+                    "config": {
+                      "mechanic": "decisoes",
+                      "game": 15,
+                      "round": 2
+                    },
+                    "solution": {
+                      "mechanic": "decisoes",
+                      "accepted": [1],
+                      "hint": "A bolsa é o lugar da troca. Veja quem ganhou a nova etiqueta.",
+                      "explanation": "A ação passou de seis para quatro. A bolsa continua sendo o lugar da troca."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "Distinguir o que é negociado do ambiente organizado de negociação.",
+                  "problemFamilyKey": "ef:jogo:autoral-bolsa",
+                  "purpose": "independent-practice",
+                  "domain": "olitef",
+                  "sourceItemId": "olitef-faisca-avancado-autoral-bolsa:2"
+                },
+                "criterionKeys": ["rodada-2"],
+                "assets": []
+              },
+              {
+                "key": "rodada-3",
+                "title": "Rodada 3",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Faça a troca e abra a nova etiqueta.",
+                    "hints": ["Compare o que Lia pagou com o que receberia agora."],
+                    "kind": "faisca_game",
+                    "config": {
+                      "mechanic": "decisoes",
+                      "game": 15,
+                      "round": 3
+                    },
+                    "solution": {
+                      "mechanic": "decisoes",
+                      "accepted": [2],
+                      "hint": "Compare o que Lia pagou com o que receberia agora.",
+                      "explanation": "Pagou cinco. Receberia três. A diferença é de duas fichas."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "Distinguir o que é negociado do ambiente organizado de negociação.",
+                  "problemFamilyKey": "ef:jogo:autoral-bolsa",
+                  "purpose": "independent-practice",
+                  "domain": "olitef",
+                  "sourceItemId": "olitef-faisca-avancado-autoral-bolsa:3"
+                },
+                "criterionKeys": ["rodada-3"],
+                "assets": []
+              }
+            ]
+          }
+        ],
+        "record": {
+          "levels": {
+            "from": 0,
+            "to": 1
+          },
+          "suggestedAges": {
+            "from": 5,
+            "to": 6
+          },
+          "primaryArea": "ma-tempo-dinheiro",
+          "secondaryAreas": [],
+          "ageBand": "faisca",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "faisca",
+              "topic": "Educação financeira",
+              "difficulty": {
+                "from": "advanced",
+                "to": "advanced"
+              },
+              "status": "reviewed",
+              "rationale": "A criança antecipa, testa e revê uma decisão combinando quantidades, prazos ou resultados possíveis.",
+              "objective": "Resolver e conferir as rodadas de “Na bolsa · Moedinhas e planos”.",
+              "prerequisites": ["Distribuir fichas e comparar duas opções com apoio visual."],
+              "supports": [
+                "Voz do Zappy, demonstração por etapas, fichas, linha do tempo, previsão opcional e alternativa por toque."
+              ],
+              "rubricVersion": 1
+            }
+          ],
+          "learningArea": "matematica"
+        },
+        "learning": {
+          "sourceNamespace": "informach.educacao-financeira",
+          "sourceKey": "olitef-faisca-avancado-autoral-bolsa",
+          "sourceKind": "mission",
+          "skillKeys": ["Distinguir o que é negociado do ambiente organizado de negociação."],
+          "prerequisiteKeys": ["olitef-faisca-fundamentos-a06-p02"],
+          "trackKeys": ["educacao-financeira-faisca"],
+          "stage": "practice",
+          "gradeRange": {
+            "from": 0,
+            "to": 1
+          }
+        }
+      }
+    },
+    {
+      "sourceNamespace": "informach.educacao-financeira",
+      "key": "olitef-faisca-avancado-experiencia-contratos",
+      "contentVersion": 3,
+      "content": {
+        "title": "Dois combinados · Moedinhas e planos",
+        "description": "Uma dívida e uma participação criam relações diferentes; resultado não é promessa.",
+        "objectives": [
+          {
+            "key": "jogar",
+            "observableResult": "Uma dívida e uma participação criam relações diferentes; resultado não é promessa.",
+            "criterionKeys": ["rodada-1", "rodada-2", "rodada-3"]
+          }
+        ],
+        "criteria": [
+          {
+            "key": "rodada-1",
+            "statement": "Resolver a rodada 1.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-2",
+            "statement": "Resolver a rodada 2.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-3",
+            "statement": "Resolver a rodada 3.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          }
+        ],
+        "skillsPracticed": ["planejar", "testar"],
+        "curricularReferences": [],
+        "startingInstructions": "Emprestar tem um combinado. Participar é virar sócio.",
+        "playtestProcedure": [],
+        "homeGuide": null,
+        "professionalGuide": null,
+        "homeGuidance": [
+          "Compare um valor combinado com dois resultados possíveis.",
+          "Deixe a criança tocar e tentar de novo: o jogo mostra onde olhar. Se ela pedir, toque em Dica juntos; não conte a resposta.",
+          "Usem tampinhas para representar as fichas da história."
+        ],
+        "professionalGuidance": [
+          "Uma dívida e uma participação criam relações diferentes; resultado não é promessa.",
+          "Preparação para a OLITEF. Observe como a criança revê uma escolha quando uma condição muda.",
+          "Compare um valor combinado com dois resultados possíveis."
+        ],
+        "variants": [
+          {
+            "key": "jogar",
+            "title": "Brincar com moedinhas",
+            "modality": "interactive",
+            "interactionPolicy": {
+              "mode": "mastery"
+            },
+            "audience": "home",
+            "devices": ["desktop", "tablet", "phone"],
+            "format": "solve",
+            "authorialContribution": "Testar ideias no jogo, conferir e tentar de novo.",
+            "requiredChanges": [],
+            "baseline": null,
+            "solution": null,
+            "estimatedMinutes": 8,
+            "prerequisites": [],
+            "supports": ["Voz do Zappy em todas as falas.", "Toque no lugar do arraste."],
+            "alternatives": ["Jogar com um adulto lendo e apontando junto."],
+            "steps": [
+              {
+                "key": "rodada-1",
+                "title": "Rodada 1",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Teste os dois caminhos da participação.",
+                    "hints": ["Veja se o outro caminho de cinco também subiu."],
+                    "kind": "faisca_game",
+                    "config": {
+                      "mechanic": "decisoes",
+                      "game": 16,
+                      "round": 1
+                    },
+                    "solution": {
+                      "mechanic": "decisoes",
+                      "accepted": [1],
+                      "hint": "Veja se o outro caminho de cinco também subiu.",
+                      "explanation": "Só subiu naquele caminho. O preço da participação pode cair."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "Uma dívida e uma participação criam relações diferentes; resultado não é promessa.",
+                  "problemFamilyKey": "ef:jogo:experiencia-contratos",
+                  "purpose": "independent-practice",
+                  "domain": "olitef",
+                  "sourceItemId": "olitef-faisca-avancado-experiencia-contratos:1"
+                },
+                "criterionKeys": ["rodada-1"],
+                "assets": []
+              },
+              {
+                "key": "rodada-2",
+                "title": "Rodada 2",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Compare o caminho de três e o de sete.",
+                    "hints": ["O caminho que cai mostra que o valor pode mudar."],
+                    "kind": "faisca_game",
+                    "config": {
+                      "mechanic": "decisoes",
+                      "game": 16,
+                      "round": 2
+                    },
+                    "solution": {
+                      "mechanic": "decisoes",
+                      "accepted": [1],
+                      "hint": "O caminho que cai mostra que o valor pode mudar.",
+                      "explanation": "Sete foi um resultado possível. Não é uma promessa de devolução."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "Uma dívida e uma participação criam relações diferentes; resultado não é promessa.",
+                  "problemFamilyKey": "ef:jogo:experiencia-contratos",
+                  "purpose": "independent-practice",
+                  "domain": "olitef",
+                  "sourceItemId": "olitef-faisca-avancado-experiencia-contratos:2"
+                },
+                "criterionKeys": ["rodada-2"],
+                "assets": []
+              },
+              {
+                "key": "rodada-3",
+                "title": "Rodada 3",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Veja o valor combinado e os dois caminhos da ação.",
+                    "hints": ["Procure o papel do empréstimo. A ação tem dois caminhos."],
+                    "kind": "faisca_game",
+                    "config": {
+                      "mechanic": "decisoes",
+                      "game": 16,
+                      "round": 3
+                    },
+                    "solution": {
+                      "mechanic": "decisoes",
+                      "accepted": [3],
+                      "hint": "Procure o papel do empréstimo. A ação tem dois caminhos.",
+                      "explanation": "O empréstimo prevê cinco. Na ação, dois e seis são possibilidades."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "Uma dívida e uma participação criam relações diferentes; resultado não é promessa.",
+                  "problemFamilyKey": "ef:jogo:experiencia-contratos",
+                  "purpose": "independent-practice",
+                  "domain": "olitef",
+                  "sourceItemId": "olitef-faisca-avancado-experiencia-contratos:3"
+                },
+                "criterionKeys": ["rodada-3"],
+                "assets": []
+              }
+            ]
+          }
+        ],
+        "record": {
+          "levels": {
+            "from": 0,
+            "to": 1
+          },
+          "suggestedAges": {
+            "from": 5,
+            "to": 6
+          },
+          "primaryArea": "ma-tempo-dinheiro",
+          "secondaryAreas": [],
+          "ageBand": "faisca",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "faisca",
+              "topic": "Educação financeira",
+              "difficulty": {
+                "from": "advanced",
+                "to": "advanced"
+              },
+              "status": "reviewed",
+              "rationale": "A criança antecipa, testa e revê uma decisão combinando quantidades, prazos ou resultados possíveis.",
+              "objective": "Resolver e conferir as rodadas de “Dois combinados · Moedinhas e planos”.",
+              "prerequisites": ["Distribuir fichas e comparar duas opções com apoio visual."],
+              "supports": [
+                "Voz do Zappy, demonstração por etapas, fichas, linha do tempo, previsão opcional e alternativa por toque."
+              ],
+              "rubricVersion": 1
+            }
+          ],
+          "learningArea": "matematica"
+        },
+        "learning": {
+          "sourceNamespace": "informach.educacao-financeira",
+          "sourceKey": "olitef-faisca-avancado-experiencia-contratos",
+          "sourceKind": "lab",
+          "skillKeys": [
+            "Uma dívida e uma participação criam relações diferentes; resultado não é promessa."
+          ],
+          "prerequisiteKeys": ["olitef-faisca-fundamentos-a06-p01"],
+          "trackKeys": ["educacao-financeira-faisca"],
+          "stage": "practice",
+          "gradeRange": {
+            "from": 0,
+            "to": 1
+          }
+        }
+      }
+    },
+    {
+      "sourceNamespace": "informach.educacao-financeira",
+      "key": "olitef-faisca-avancado-desafio-parque",
+      "contentVersion": 3,
+      "content": {
+        "title": "Desafio da Faísca · Moedinhas e planos",
+        "description": "Planejar uma compra, reservar a volta e verificar o prazo de acesso às fichas.",
+        "objectives": [
+          {
+            "key": "jogar",
+            "observableResult": "Planejar uma compra, reservar a volta e verificar o prazo de acesso às fichas.",
+            "criterionKeys": ["rodada-1", "rodada-2", "rodada-3"]
+          }
+        ],
+        "criteria": [
+          {
+            "key": "rodada-1",
+            "statement": "Resolver a rodada 1.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-2",
+            "statement": "Resolver a rodada 2.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-3",
+            "statement": "Resolver a rodada 3.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          }
+        ],
+        "skillsPracticed": ["planejar", "testar"],
+        "curricularReferences": [],
+        "startingInstructions": "O baú esconde um convite para o parque!",
+        "playtestProcedure": [],
+        "homeGuide": null,
+        "professionalGuide": null,
+        "homeGuidance": [
+          "Separem a volta antes de contar as fichas livres.",
+          "Deixe a criança tocar e tentar de novo: o jogo mostra onde olhar. Se ela pedir, toque em Dica juntos; não conte a resposta.",
+          "Usem tampinhas para representar as fichas da história."
+        ],
+        "professionalGuidance": [
+          "Planejar uma compra, reservar a volta e verificar o prazo de acesso às fichas.",
+          "Preparação para a OLITEF. Observe como a criança revê uma escolha quando uma condição muda.",
+          "Separem a volta antes de contar as fichas livres."
+        ],
+        "variants": [
+          {
+            "key": "jogar",
+            "title": "Brincar com moedinhas",
+            "modality": "interactive",
+            "interactionPolicy": {
+              "mode": "mastery"
+            },
+            "audience": "home",
+            "devices": ["desktop", "tablet", "phone"],
+            "format": "solve",
+            "authorialContribution": "Testar ideias no jogo, conferir e tentar de novo.",
+            "requiredChanges": [],
+            "baseline": null,
+            "solution": null,
+            "estimatedMinutes": 8,
+            "prerequisites": [],
+            "supports": ["Voz do Zappy em todas as falas.", "Toque no lugar do arraste."],
+            "alternatives": ["Jogar com um adulto lendo e apontando junto."],
+            "steps": [
+              {
+                "key": "rodada-1",
+                "title": "Rodada 1",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Leve duas coisas e deixe uma ficha para a volta.",
+                    "hints": ["Experimente tirar o suco e levar o pão."],
+                    "kind": "faisca_game",
+                    "config": {
+                      "mechanic": "decisoes",
+                      "game": 17,
+                      "round": 1
+                    },
+                    "solution": {
+                      "mechanic": "decisoes",
+                      "accepted": [1],
+                      "hint": "Experimente tirar o suco e levar o pão.",
+                      "explanation": "Maçã e pão custam cinco. Uma ficha garante a volta!"
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "Planejar uma compra, reservar a volta e verificar o prazo de acesso às fichas.",
+                  "problemFamilyKey": "ef:jogo:desafio-parque",
+                  "purpose": "independent-practice",
+                  "domain": "olitef",
+                  "sourceItemId": "olitef-faisca-avancado-desafio-parque:1"
+                },
+                "criterionKeys": ["rodada-1"],
+                "assets": []
+              },
+              {
+                "key": "rodada-2",
+                "title": "Rodada 2",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Separe três para a viagem e três para amanhã.",
+                    "hints": ["Deixe os dois grupos protegidos e olhe a carteira."],
+                    "kind": "faisca_game",
+                    "config": {
+                      "mechanic": "decisoes",
+                      "game": 17,
+                      "round": 2
+                    },
+                    "solution": {
+                      "mechanic": "decisoes",
+                      "accepted": [0],
+                      "hint": "Deixe os dois grupos protegidos e olhe a carteira.",
+                      "explanation": "Duas livres para o lanche. O passeio e a reserva estão garantidos!"
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "Planejar uma compra, reservar a volta e verificar o prazo de acesso às fichas.",
+                  "problemFamilyKey": "ef:jogo:desafio-parque",
+                  "purpose": "independent-practice",
+                  "domain": "olitef",
+                  "sourceItemId": "olitef-faisca-avancado-desafio-parque:2"
+                },
+                "criterionKeys": ["rodada-2"],
+                "assets": []
+              },
+              {
+                "key": "rodada-3",
+                "title": "Rodada 3",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Teste as caixas. Depois, separe duas para a volta.",
+                    "hints": ["Só a caixa que abre a tempo pode pagar a volta. Separe duas."],
+                    "kind": "faisca_game",
+                    "config": {
+                      "mechanic": "decisoes",
+                      "game": 17,
+                      "round": 3
+                    },
+                    "solution": {
+                      "mechanic": "decisoes",
+                      "accepted": [2],
+                      "hint": "Só a caixa que abre a tempo pode pagar a volta. Separe duas.",
+                      "explanation": "Você contou o prazo e guardou a volta. Quatro para a festa!"
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "Planejar uma compra, reservar a volta e verificar o prazo de acesso às fichas.",
+                  "problemFamilyKey": "ef:jogo:desafio-parque",
+                  "purpose": "independent-practice",
+                  "domain": "olitef",
+                  "sourceItemId": "olitef-faisca-avancado-desafio-parque:3"
+                },
+                "criterionKeys": ["rodada-3"],
+                "assets": []
+              }
+            ]
+          }
+        ],
+        "record": {
+          "levels": {
+            "from": 0,
+            "to": 1
+          },
+          "suggestedAges": {
+            "from": 5,
+            "to": 6
+          },
+          "primaryArea": "ma-tempo-dinheiro",
+          "secondaryAreas": [],
+          "ageBand": "faisca",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "faisca",
+              "topic": "Educação financeira",
+              "difficulty": {
+                "from": "advanced",
+                "to": "advanced"
+              },
+              "status": "reviewed",
+              "rationale": "A criança antecipa, testa e revê uma decisão combinando quantidades, prazos ou resultados possíveis.",
+              "objective": "Resolver e conferir as rodadas de “Desafio da Faísca · Moedinhas e planos”.",
+              "prerequisites": ["Distribuir fichas e comparar duas opções com apoio visual."],
+              "supports": [
+                "Voz do Zappy, demonstração por etapas, fichas, linha do tempo, previsão opcional e alternativa por toque."
+              ],
+              "rubricVersion": 1
+            }
+          ],
+          "learningArea": "matematica"
+        },
+        "learning": {
+          "sourceNamespace": "informach.educacao-financeira",
+          "sourceKey": "olitef-faisca-avancado-desafio-parque",
+          "skillKeys": [
+            "Planejar uma compra, reservar a volta e verificar o prazo de acesso às fichas."
+          ],
+          "prerequisiteKeys": [],
+          "trackKeys": ["educacao-financeira-faisca"],
+          "stage": "challenge",
+          "gradeRange": {
+            "from": 0,
+            "to": 1
+          }
+        }
+      }
+    }
+  ]
+}
