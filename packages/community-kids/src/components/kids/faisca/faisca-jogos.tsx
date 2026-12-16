@@ -69,7 +69,7 @@ import {
 } from '@/lib/faisca-biblioteca'
 import { KidsMascot } from '../mascot'
 import { COR_DA_ILHA, faiscaCorDaParada, variaveisDaIlha } from './faisca-cores'
-import { FaiscaTrilhaBiblioteca, situacoesDaTrilha } from './faisca-mapa'
+import { FaiscaTrilhaBiblioteca, situacoesDaTrilha, useMapaDaBiblioteca } from './faisca-mapa'
 
 /**
  * Os jogos da Matemática · Faísca · Básico no Kids (proposta aprovada no Canvas, 15/12/2026): a
@@ -967,7 +967,7 @@ export { type FaiscaParada, faiscaTrilhaDaBiblioteca } from '@/lib/faisca-biblio
 
 export { FaiscaTrilhaBiblioteca, type Situacao, situacoesDaTrilha } from './faisca-mapa'
 
-/** Os links da etapa voltam à trilha de origem. O Members já enviou o progresso com a etapa. */
+/** Os links da etapa voltam à trilha de origem. A etapa traz as conclusões e as tentativas trazem as estrelas parciais. */
 export function FaiscaEtapaBiblioteca({
   paradas,
   trackId,
@@ -977,10 +977,12 @@ export function FaiscaEtapaBiblioteca({
   trackId: string
   libraryId: string
 }) {
+  const dados = useMapaDaBiblioteca(paradas.every((p) => p.item.done) ? null : paradas)
   return (
     <FaiscaTrilhaBiblioteca
       paradas={paradas}
-      attempts={[]}
+      attempts={dados.attempts}
+      rodadas={dados.rodadas}
       href={(item) =>
         libraryActivityHref(trackId, libraryId, {
           id: item.activityId,

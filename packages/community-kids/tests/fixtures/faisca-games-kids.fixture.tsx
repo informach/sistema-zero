@@ -282,6 +282,17 @@ test('Aprender abre a mesma trilha de 13 jogos com progresso, revisão e volta �
     done: a.number === 1,
   }))
   const trackId = id(61)
+  const consultas: string[] = []
+  network((url) => {
+    consultas.push(url)
+    if (url === '/api/bibliotecas')
+      return Response.json(
+        casa([attempt(1, 'paused'), attempt(3, 'paused'), attempt(4, 'created')]),
+      )
+    if (url === `/api/bibliotecas/tentativas/${id(103)}`)
+      return Response.json({ interactions: [{ stepId: 'r1', result: 'passed' }] })
+    return new Response('sem dados', { status: 200 })
+  })
   render(
     <LibraryStep
       trackId={trackId}
@@ -304,11 +315,15 @@ test('Aprender abre a mesma trilha de 13 jogos com progresso, revisão e volta �
   )
   expect(paradas()).toHaveLength(13)
   expect(paradas()[0]).toBe('Parada 1: Cada passarinho no seu ninho, feita, 3 de 3 estrelas')
-  const next = screen.getByRole('link', {
-    name: 'Parada 2: O barquinho dos sapos, a próxima, 0 de 3 estrelas',
+  const atual = await screen.findByRole('link', {
+    name: 'Parada 3: A balança das maçãs, começada, 1 de 3 estrelas',
   })
-  expect(next.getAttribute('href')).toBe(
-    `/bibliotecas/atividade/${id(2)}?revisao=${PLAYER_IDS.revision}&biblioteca=${PLAYER_IDS.library}&de=trilha-${trackId}`,
+  expect(atual.getAttribute('aria-current')).toBe('step')
+  expect(paradas()[1]).toContain('para jogar')
+  expect(paradas()[3]).toContain('começada, 0 de 3 estrelas')
+  expect(consultas).not.toContain(`/api/bibliotecas/tentativas/${id(101)}`)
+  expect(atual.getAttribute('href')).toBe(
+    `/bibliotecas/atividade/${id(3)}?revisao=${PLAYER_IDS.revision}&biblioteca=${PLAYER_IDS.library}&de=trilha-${trackId}`,
   )
 })
 

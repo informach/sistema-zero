@@ -52,13 +52,14 @@ export function situacoesDaTrilha(
       feitas.add(attempt.activityId)
     else if (ABERTA.has(attempt.state)) abertas.add(attempt.activityId)
   }
-  let agora = false
+  // Uma criança pode começar por qualquer parada. O Zappy aponta para a jogada em curso,
+  // mesmo se houver uma parada anterior que ainda não foi iniciada.
+  let agora = paradas.some(
+    ({ item }) => !item.done && !feitas.has(item.activityId) && abertas.has(item.activityId),
+  )
   return paradas.map((parada) => {
     if (parada.item.done || feitas.has(parada.item.activityId)) return 'feita'
-    if (abertas.has(parada.item.activityId)) {
-      agora = true
-      return 'jogando'
-    }
+    if (abertas.has(parada.item.activityId)) return 'jogando'
     if (agora) return 'depois'
     agora = true
     return 'agora'
@@ -644,7 +645,11 @@ export function useMapaDaBiblioteca(paradas: readonly FaiscaParada[] | null) {
     attempts: [],
     rodadas: new Map(),
   })
-  const ids = paradas?.map((parada) => parada.item.activityId).join(',') ?? ''
+  const ids =
+    paradas
+      ?.filter(({ item }) => !item.done)
+      .map((parada) => parada.item.activityId)
+      .join(',') ?? ''
   useEffect(() => {
     if (!ids) return
     const daTrilha = new Set(ids.split(','))
@@ -653,12 +658,20 @@ export function useMapaDaBiblioteca(paradas: readonly FaiscaParada[] | null) {
       const resposta = await fetch('/api/bibliotecas', { cache: 'no-store', signal: pedido.signal })
       if (!resposta.ok) return
       const casa = CasaSchema.parse(await resposta.json())
+      for (const attempt of casa.attempts) {
+        if (
+          !attempt.sharedSessionId &&
+          (attempt.state === 'completed' || attempt.state === 'closed_pending_validation')
+        )
+          daTrilha.delete(attempt.activityId)
+      }
       const abertas = casa.attempts.filter(
         (attempt) =>
           daTrilha.has(attempt.activityId) && !attempt.sharedSessionId && ABERTA.has(attempt.state),
       )
       const rodadas = new Map<string, number>()
-      await Promise.all(
+      // Uma resposta incompleta não apaga as demais paradas, as conclusões ou os níveis.
+      await Promise.allSettled(
         abertas.map(async (attempt) => {
           const visto = await fetch(`/api/bibliotecas/tentativas/${attempt.attemptId}`, {
             cache: 'no-store',
@@ -761,10 +774,12 @@ export function FaiscaBibliotecaMapaTela({
 export function FaiscaTrilhaBiblioteca({
   paradas,
   attempts,
+  rodadas,
   href,
 }: {
   paradas: readonly FaiscaParada[]
   attempts: readonly ActivityAttemptCard[]
+  rodadas?: ReadonlyMap<string, number>
   href: (item: Item) => string
 }) {
   const situacoes = situacoesDaTrilha(paradas, attempts)
@@ -772,7 +787,7 @@ export function FaiscaTrilhaBiblioteca({
     <FaiscaMapa
       paradas={paradas}
       situacoes={situacoes}
-      estrelas={estrelasDasParadas(paradas, situacoes)}
+      estrelas={estrelasDasParadas(paradas, situacoes, rodadas)}
       href={href}
       fala={falaDoMapa(paradas, situacoes)}
     />
