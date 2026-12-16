@@ -1,35 +1,40 @@
-import { PageBody } from '@/components/community/page'
+import { PageBand, PageBody } from '@/components/community/page'
 import { firstName } from '@/lib/child-school'
-import { type SchoolFamilyChild, SchoolFamilySection } from './school-family-home'
+import type { SchoolHomeChild } from '@/lib/home-data'
+import { dataDoDia, queBomTeVer } from '@/lib/home-summary'
+import { SchoolFamilySection } from './school-family-home'
 
 /**
- * O Início da família que só tem o acesso da escola, sem assinatura (lote F, F7 do canvas): a
- * saudação, a semana de cada filho na escola, o que ele tem pela escola e o cartão comum do Sistema
- * Zero Família. Sem "Seus cursos" vazio nem "assim que sua compra for confirmada": essa família não
- * comprou nada, a escola já pagou.
+ * O Início da família que só tem o acesso da escola, sem assinatura (lote F, F7; Mesa da família,
+ * prancha InicioEscola): a data, "Que bom te ver, <nome>", a semana de cada criança na escola, o
+ * que a escola vê e o pacote da família. Sem "Seus cursos" vazio nem "assim que sua compra for
+ * confirmada": essa família não comprou nada, a escola já pagou.
  */
 export function SchoolOnlyHome({
-  greeting,
+  apelido,
   items,
+  now,
 }: {
-  greeting: string
-  items: readonly SchoolFamilyChild[]
+  apelido: string | null | undefined
+  items: readonly SchoolHomeChild[]
+  now: Date
 }) {
   const only = items.length === 1 ? items[0] : null
+  const title = queBomTeVer(apelido)
+  const lead = only
+    ? `Olha como foi a semana de ${firstName(only.name)} na escola.`
+    : 'Olha como foi a semana das crianças na escola.'
   return (
     <>
-      <section className="sz-band">
-        <div className="sz-page flex flex-col gap-2.5 pt-10 pb-12 md:pt-12 md:pb-14">
-          <h1 className="sz-h1">{greeting}</h1>
-          <p className="sz-lead">
-            {only
-              ? `Que bom te ver. Olha como foi a semana de ${firstName(only.name)} na escola.`
-              : 'Que bom te ver. Olha como foi a semana dos seus filhos na escola.'}
-          </p>
-        </div>
-      </section>
-      <PageBody>
-        <SchoolFamilySection items={items} />
+      <PageBand
+        kicker={dataDoDia(now)}
+        title={title}
+        lead={lead}
+        ouvir={[title, lead]}
+        actions={<span className="sz-tag sz-tag-ok">Acesso pela escola</span>}
+      />
+      <PageBody className="gap-6 max-md:gap-4 max-md:pt-5">
+        <SchoolFamilySection items={items} now={now} />
       </PageBody>
     </>
   )

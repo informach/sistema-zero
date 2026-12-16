@@ -26,6 +26,7 @@ export const CohortScopeSchema = z.discriminatedUnion('kind', [
   z
     .strictObject({
       kind: z.literal('ranking'),
+      monthKey: z.string().regex(/^m:\d{4}-(0[1-9]|1[012])$/),
       audience: z.enum(['kids', 'adult']),
       xpSnapshot: z.discriminatedUnion('kind', [
         z.strictObject({ kind: z.literal('capture') }).readonly(),

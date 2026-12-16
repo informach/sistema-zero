@@ -690,3 +690,129 @@ sqlTest(
   },
   120000,
 )
+
+sqlTest(
+  'ranking mensal só inclui XP conferido do mês e preserva o histórico de outra criança',
+  async () => {
+    const f = await fixture(),
+      me = await f.child('realizador', 35),
+      peer = await f.child('realizador', 70)
+    const pendingChild = await f.child('realizador', 0)
+    const pending = pendingChild.id
+    const ranking = () => f.service.monthly(me.actor, { audience: 'kids', limit: 20 })
+    const page = await ranking()
+    expect(page.total).toBe(2)
+    expect(page.me?.position).toBe(2)
+    expect(page.items.map((row) => row.xp)).toEqual([70, 35])
+    f.bands.set(pending, 'realizador')
+    await f.db.insert(xpEvents).values({
+      id: randomUUID(),
+      userId: pending,
+      audience: 'kids',
+      sourceType: 'lesson_complete',
+      sourceId: randomUUID(),
+      amount: 400,
+      createdAt: now,
+    })
+    // Um evento solto, sem perfil de pontuação, não entra nem pelo ID da sessão.
+    expect(
+      (await f.service.monthly(pendingChild.actor, { audience: 'kids', limit: 20 })).me,
+    ).toBeNull()
+    const orphanId = randomUUID()
+    await f.db.insert(gamificationProfiles).values({
+      id: randomUUID(),
+      userId: orphanId,
+      accountId: randomUUID(),
+      audience: 'kids',
+      xp: 400,
+      createdAt: now,
+      updatedAt: now,
+    })
+    await f.db.insert(xpEvents).values({
+      id: randomUUID(),
+      userId: orphanId,
+      audience: 'kids',
+      sourceType: 'lesson_complete',
+      sourceId: randomUUID(),
+      amount: 400,
+      createdAt: now,
+    })
+    f.bands.set(orphanId, 'realizador')
+    expect((await ranking()).total).toBe(2)
+    const previous = await f.child('realizador', 900)
+    await f.db
+      .update(xpEvents)
+      .set({ createdAt: new Date('2026-12-01T02:59:59Z') })
+      .where(eq(xpEvents.userId, previous.id))
+    expect((await ranking()).total).toBe(2)
+    await f.db
+      .update(xpEvents)
+      .set({ createdAt: new Date('2026-12-01T03:00:00Z') })
+      .where(eq(xpEvents.userId, previous.id))
+    expect((await ranking()).total).toBe(3)
+    const [orphan] = await f.db
+      .select()
+      .from(gamificationProfiles)
+      .where(eq(gamificationProfiles.userId, orphanId))
+    expect(orphan?.xp).toBe(400)
+    f.bands.set(orphanId, null)
+    const peerPage = await f.service.monthly(peer.actor, { audience: 'kids', limit: 20 })
+    expect(peerPage.me?.position).toBe(2)
+  },
+  60000,
+)
+
+sqlTest(
+  'compra alocada da família atual vale no ranking mesmo com pagador antigo e sem matrícula',
+  async () => {
+    const f = await fixture(),
+      me = await f.child('realizador', 35),
+      peer = await f.child('realizador', 70)
+    await f.db.execute(
+      sql`delete from members.entitlements where user_id in (${me.creator}::uuid,${peer.creator}::uuid)`,
+    )
+    const ranking = () => f.service.monthly(me.actor, { audience: 'kids', limit: 20 })
+    const grant = async (familyId: string, profileId: string) => {
+      const rights = new DrizzleAccessRightsRepository(f.db),
+        source = { kind: 'purchase' as const, id: randomUUID(), version: 1 },
+        beneficiary = { kind: 'family' as const, familyId },
+        allocationId = randomUUID()
+      await rights.applySource(
+        {
+          operationId: randomUUID(),
+          expectedVersion: 0,
+          source,
+          beneficiary,
+          profileCapacity: 1,
+          state: 'confirmed',
+          grants: [
+            {
+              id: randomUUID(),
+              source,
+              beneficiary,
+              resource: { kind: 'digital_catalog', audience: 'family' },
+              actions: ['read'],
+              startsAt: now.toISOString(),
+              endsAt: null,
+              status: 'active',
+              policyVersion: 'test-v1',
+            },
+          ],
+        },
+        now,
+      )
+      await rights.allocate({ operationId: randomUUID(), allocationId, source, profileId }, now)
+      return () =>
+        rights.release({ operationId: randomUUID(), allocationId, expectedVersion: 1 }, now)
+    }
+    await grant(randomUUID(), me.id)
+    expect(await errorCode(ranking())).toBe('RANKING_NOT_IN_PLAN')
+    const release = await grant(me.source.financialOrigin.familyId!, me.id)
+    expect((await ranking()).total).toBe(1)
+    await grant(peer.source.financialOrigin.familyId!, peer.id)
+    expect((await ranking()).me?.position).toBe(2)
+    await release()
+    expect(await errorCode(ranking())).toBe('RANKING_NOT_IN_PLAN')
+  },
+  60000,
+)

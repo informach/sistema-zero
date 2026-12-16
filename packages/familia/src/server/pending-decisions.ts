@@ -42,26 +42,35 @@ export async function aparelhosPendentes(
   }))
 }
 
-type Handler = (request: Request, context: { params: Promise<{ id: string }> }) => Promise<Response>
+/** Uma rota BFF da criança (`/api/familia/children/:id/...`), chamada aqui mesmo. */
+export type RotaDaCrianca = (
+  request: Request,
+  context: { params: Promise<{ id: string }> },
+) => Response | Promise<Response>
 
 /**
  * Chama a rota da criança aqui mesmo, com a mesma sessão do documento: a guarda e a recusa são as
- * da rota (o Auth e o members decidem). O que falha não entra.
+ * da rota (o Auth e o members decidem). O que falha (recusa, rede, corpo que não é JSON) vira
+ * `null`: quem chama decide se some ou se diz que não carregou. Usado também pelo Início
+ * (`server/home.ts`).
  */
-async function lerRota(
+export async function lerRota(
   request: Request,
-  handler: Handler,
-  child: PendingChild,
+  handler: RotaDaCrianca,
+  child: Pick<PendingChild, 'id'>,
   caminho: string,
 ): Promise<unknown> {
   const url = new URL(
     `/api/familia/children/${encodeURIComponent(child.id)}/${caminho}`,
     request.url,
   )
-  const response = await handler(
-    new Request(url, { headers: request.headers, signal: request.signal }),
-    { params: Promise.resolve({ id: child.id }) },
-  ).catch(() => null)
+  const response = await Promise.resolve()
+    .then(() =>
+      handler(new Request(url, { headers: request.headers, signal: request.signal }), {
+        params: Promise.resolve({ id: child.id }),
+      }),
+    )
+    .catch(() => null)
   if (!response?.ok) return null
   return response.json().catch(() => null)
 }

@@ -1,5 +1,38 @@
 # CLAUDE.md — @sistemazero/familia
 
+## Mesa da família, lote 2: o Início (16/12/2026)
+
+Pranchas `Inicio*` em `docs/propostas/familia-mesa-2026-12-15/telas/`; registro e divergências em
+`docs/implantacao/familia-mesa/README.md`.
+
+- **Onde mora:** `server/home.ts` (`readHome`, tudo lido em paralelo) → `lib/home-data.ts` (os
+  tipos, `Read<T>`) → `app/(app)/page.tsx` (só escolhe a tela) → `components/familia/home/inicio.tsx`
+  (`Inicio`, sem nada de servidor; a página e a prova montam o mesmo componente). As regras puras
+  (`cursoEmAndamento`, `paraVoce`, `minhaLista`, `proximosDias`, `atividadesDaEscola`, `salvoEm`)
+  ficam em `lib/inicio.ts`; as frases do topo em `lib/home-summary.ts`.
+- **Como cada variação é escolhida:** prévia da equipe e falha da lista de cursos primeiro; criança
+  só pela escola (tem perfil e nenhum curso) → `SchoolOnlyHome` (`school/school-only-home.tsx` e
+  `school-family-home.tsx`); com criança e decisão esperando → "Precisa de você" + curso em coluna;
+  com criança e nada esperando → curso largo + "Nos próximos dias" com a linha verde (o bloco
+  "Precisa de você" não existe); uma criança só → jogo publicado ao lado da semana; sem curso em
+  andamento → "Escolha o seu próximo curso" e "No Mural" no rodapé (o Mural só é lido nesse caso);
+  sem perfil de criança → `SemCrianca` (o "Primeiro:" das boas-vindas, o jogo do Estúdio por
+  `listCreationsReadonly`, "Por onde seguir", Minha lista, "No Mural" por `server/showcase.ts` e o
+  cartão da vaga do plano). Abaixo de 768 px a mesma árvore reordena (`max-md:order-*`/`contents`):
+  crianças num carrossel com "1 de 2" (`CriancasCarrossel` em `inicio-ilhas.tsx`) e "Para você" numa
+  faixa que rola.
+- **Falha de leitura nunca vira zero:** cada parte recebe `Read<T>`; `falhou` mostra "Não deu para
+  ler agora" (ou some, quando a parte é só um convite); dado ausente tira a parte, nunca inventa
+  (quem apresenta o curso, curso concluído e certificado, capa do jogo, "seu próximo passo").
+- **Armadilhas:** link `inline-flex` com um `<span>` dentro come o espaço do começo do span (os dois
+  viram itens flex): embrulhe o texto num `<span>`. `sr-only` (absoluto) dentro de um item de faixa
+  com `overflow-x:auto` escapa e abre rolagem lateral se nenhum ancestral dentro da faixa for
+  `relative`. Itens de grade com faixa que rola precisam de `min-w-0`.
+- **Prova de navegador:** `tests/mesa-inicio-browser.mjs` (fixture
+  `tests/fixtures/mesa-inicio-browser.tsx`, CSS e fontes reais) passa as nove variações a 1440 e
+  390 px e fotografa cada uma ao lado da prancha em `.cache/familia-mesa/inicio/`. A de só escola do
+  CI segue em `tests/familia-so-escola-browser.mjs`.
+
 ## Mesa da família: a moldura nova (15/12/2026, lote 1)
 
 Proposta aprovada no canvas "Família 18+ · proposta tela a tela", com a cópia durável em

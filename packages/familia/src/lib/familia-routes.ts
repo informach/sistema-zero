@@ -24,15 +24,53 @@ export const FAMILIA_ROUTES = {
   conviteDeOficina: '/convite/oficina',
   ajuda: '/ajuda',
   recados: '/recados',
+  // Seu percurso (o progresso do adulto) e os responsáveis de cada criança (Mesa da família, lote 2).
+  percurso: '/progresso',
+  responsaveis: '/minha-familia/responsaveis',
   // A aba Mais do celular (redesenho do Realizador, 12/12/2026).
   mais: '/mais',
+  // O Estúdio do adulto e o pacote da família (Início sem criança e só pela escola, lote 2).
+  estudio: '/estudio',
+  pacote: '/pacote',
 } as const
+
+/**
+ * As boas-vindas (fora da moldura do app): a pergunta "o que você quer fazer por aqui?", que
+ * organiza o Início ("Mudar o que aparece primeiro").
+ */
+export const BOAS_VINDAS_HREF = '/boas-vindas'
+
+/** "Minha lista" em Aprender. */
+export const MINHA_LISTA_HREF = `${FAMILIA_ROUTES.aprender}?${new URLSearchParams({ aba: 'minha-lista' })}`
 
 const segment = (value: string) => encodeURIComponent(value)
 
 /** Uma trilha por dentro (trilhas por faixa, U2: a Realizador ou uma livre), pelo id dela. */
 export const trilhaHref = (trackId: string) =>
   `${FAMILIA_ROUTES.aprender}/trilhas/${segment(trackId)}`
+
+/** O curso e, com `lessonId`, a aula (endereço de conteúdo, inalterado). */
+export const cursoHref = (slug: string, lessonId?: string | null) =>
+  `/cursos/${segment(slug)}${lessonId ? `/aulas/${segment(lessonId)}` : ''}`
+
+/** Uma criação do Estúdio aberta de novo (`?projeto=<itemId>`). */
+export const estudioProjetoHref = (itemId: string) =>
+  `${FAMILIA_ROUTES.estudio}?${new URLSearchParams({ projeto: itemId })}`
+
+/** Uma conversa de Recados. */
+export const recadoHref = (threadId: string) => `${FAMILIA_ROUTES.recados}/${segment(threadId)}`
+
+/** A Comunidade já aberta num canal (`?canal=<slug>`). */
+export const comunidadeCanalHref = (channelSlug: string) =>
+  `${FAMILIA_ROUTES.comunidade}?${new URLSearchParams({ canal: channelSlug })}`
+
+/** As bibliotecas de atividades com a criança escolhida (`?crianca=`), para sugerir uma atividade. */
+export const bibliotecasDaCriancaHref = (profileId: string) =>
+  `${FAMILIA_ROUTES.bibliotecas}?${new URLSearchParams({ crianca: profileId })}`
+
+/** Quem acompanha a criança, já nela (`?perfil=`). */
+export const responsaveisHref = (profileId: string) =>
+  `${FAMILIA_ROUTES.responsaveis}?${new URLSearchParams({ perfil: profileId })}`
 
 /** A compra de uma biblioteca avulsa, na condição escolhida na vitrine. */
 export const bibliotecaAvulsaHref = (item: { libraryId: string; slug: string }, plano: string) =>

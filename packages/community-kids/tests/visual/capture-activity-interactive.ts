@@ -207,6 +207,7 @@ try {
 
       await page.goto(`${base}/?jogo=2${nivel}`, { waitUntil: 'networkidle' })
       await page.getByRole('navigation', { name: 'Rodadas' }).waitFor()
+      if (nome === 'i02') await page.getByText('Quantas pessoas no fim?', { exact: true }).waitFor()
       await shot(`${nome}-rodada-1`)
       for (const [index, round] of jogo.rounds.entries()) {
         const card = 'card' in round.solution ? round.solution.card : undefined

@@ -41,10 +41,13 @@ export async function runFamiliaComponentBrowser(options, verify) {
     ).css,
     fonts = await loadKidsBrowserFonts(),
     temp = mkdtempSync(join(tmpdir(), 'sz-familia-component-')),
-    artifacts = resolve(root, '.cache/fase1-familias', options.artifacts),
+    // `cache`: a pasta das fotos em `.cache/` (a da frente; por padrão, a da fase 1 das famílias).
+    cache = resolve(root, '.cache', options.cache ?? 'fase1-familias'),
+    artifacts = resolve(cache, options.artifacts),
     errors = [],
     requests = []
-  assert.equal(dirname(artifacts), resolve(root, '.cache/fase1-familias'))
+  assert.equal(dirname(cache), resolve(root, '.cache'))
+  assert.equal(dirname(artifacts), cache)
   mkdirSync(artifacts, { recursive: true })
   writeFileSync(join(artifacts, 'fontes.json'), JSON.stringify(fonts.proofs, null, 2))
   let server, browser, page

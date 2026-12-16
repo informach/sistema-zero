@@ -1,5 +1,12 @@
 # CLAUDE.md — @sistemazero/core
 
+## `ParentDashboard.courses` (Mesa da família, lote 2, 15/12/2026)
+
+`family-identity/parent-dashboard.ts`: `courses` é opcional (o members de antes não manda) e tem até
+20 itens estritos (`courseId`, `title`, `currentLesson`, `totalLessons`, `completedLessons`): os
+cursos começados e não concluídos da criança, os mais recentes primeiro. O Início do Família mostra
+o primeiro na semana da criança ("Cadê Todo Mundo? · Aula 2 de 3"); sem o campo, só não mostra.
+
 ## A faixa de cada criança para a moldura do Família (Mesa da família, 15/12/2026)
 
 `family-identity/parent-dashboard.ts`: `ParentChildBandsSchema` (`{bands: [{profileId, band}]}`,

@@ -21,6 +21,7 @@ import {
   SubmitButton,
 } from '@/components/community/auth/auth-fields'
 import { cn } from '@/lib/cn'
+import { WELCOME_PURPOSE_LABELS } from '@/lib/welcome-purposes'
 
 /** As respostas na ordem do guia: primeiro o que é da própria pessoa, por último a criança. */
 const PURPOSES: readonly {
@@ -32,19 +33,19 @@ const PURPOSES: readonly {
   {
     value: 'aprender',
     icon: BookOpen,
-    label: 'Aprender para mim',
+    label: WELCOME_PURPOSE_LABELS.aprender,
     text: 'Cursos para adultos, no meu ritmo.',
   },
   {
     value: 'criar',
     icon: Puzzle,
-    label: 'Criar jogos eu mesmo',
+    label: WELCOME_PURPOSE_LABELS.criar,
     text: 'Usar as ferramentas, mesmo sem saber programar.',
   },
   {
     value: 'acompanhar',
     icon: Users,
-    label: 'Acompanhar uma criança',
+    label: WELCOME_PURPOSE_LABELS.acompanhar,
     text: 'Cadastrar o perfil dela, ver o que aprende e cria, e cuidar dos aparelhos e limites.',
   },
 ]

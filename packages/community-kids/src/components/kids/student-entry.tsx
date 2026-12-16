@@ -18,6 +18,19 @@ import {
 } from '@/lib/study-access-client'
 import { AUTH_CARD } from './auth-card'
 
+/** O fim é exclusivo. À meia-noite, mostre o último dia de uso, como no Família. */
+function accessEndLabel(expiresAt: string): string {
+  const end = Date.parse(expiresAt)
+  const day = (instant: number) =>
+    new Date(instant).toLocaleDateString('pt-BR', {
+      day: '2-digit',
+      month: '2-digit',
+      timeZone: 'America/Sao_Paulo',
+    })
+  const lastDay = day(end - 1)
+  return lastDay === day(end) ? lastDay : `${lastDay}, à meia-noite`
+}
+
 /** Os links do pé com alvo de toque de 44px, sem perder a cara de link. */
 const FOOT_LINK = 'inline-flex min-h-11 items-center underline underline-offset-4'
 
@@ -370,13 +383,8 @@ export function StudentEntry({
                   profile.expiresAt &&
                   new Date(profile.expiresAt).getTime() - Date.now() < 3 * 86400000 ? (
                     <span className="text-xs text-muted-foreground">
-                      O acesso termina em{' '}
-                      {new Date(profile.expiresAt).toLocaleDateString('pt-BR', {
-                        day: '2-digit',
-                        month: '2-digit',
-                        timeZone: 'America/Sao_Paulo',
-                      })}
-                      . Peça ao responsável para renovar.
+                      O acesso termina em {accessEndLabel(profile.expiresAt)}. Peça ao responsável
+                      para renovar.
                     </span>
                   ) : !profile.available && profile.expiresAt ? (
                     <span className="text-xs text-muted-foreground">

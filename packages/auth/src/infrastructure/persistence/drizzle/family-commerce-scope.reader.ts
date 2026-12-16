@@ -13,7 +13,7 @@ import { familyStudyStatePredicate } from './study-custody-state'
 
 type Request = Extract<
   FamilyCommerceAuthorityRequest,
-  { op: 'checkout_scope' | 'selection_scope' | 'course_credit_scope' }
+  { op: 'adult_community_scope' | 'checkout_scope' | 'selection_scope' | 'course_credit_scope' }
 >
 
 /** Leitura atômica de identidade/permissão; o prazo começa antes de obter a conexão. */
@@ -34,6 +34,7 @@ export async function readFamilyCommerceScope(
   const result = await db.transaction(
     async (tx) => {
       await tx.execute(sql`set local statement_timeout = '2000ms'`)
+      const community = request.op === 'adult_community_scope'
       const permission = request.op === 'selection_scope' ? 'manage_family' : 'manage_billing'
       const memberships = await tx
         .select({
@@ -55,13 +56,23 @@ export async function readFamilyCommerceScope(
               : eq(familyAccounts.state, 'active'),
             lte(familyMembers.startsAt, now),
             or(isNull(familyMembers.endsAt), gt(familyMembers.endsAt, now)),
-            sql`${permission} = any(${familyMembers.permissions})`,
-            request.familyId ? eq(familyAccounts.id, request.familyId) : undefined,
+            community ? undefined : sql`${permission} = any(${familyMembers.permissions})`,
+            !community && request.familyId ? eq(familyAccounts.id, request.familyId) : undefined,
           ),
         )
         .orderBy(asc(familyAccounts.id))
         .limit(101)
       if (memberships.length > 100) throw new FamilyCommerceAuthorityUnavailableError()
+      if (community) {
+        for (const row of memberships) if (row.endsAt) until = Math.min(until, row.endsAt.getTime())
+        return FamilyCommerceAuthorityResultSchema.parse({
+          op: request.op,
+          accountId: request.accountId,
+          familyIds: memberships.map((row) => row.id),
+          checkedAt: now.toISOString(),
+          validUntil: new Date(until).toISOString(),
+        })
+      }
       const principals = memberships.filter((row) => row.principal === request.accountId)
       const family = request.familyId
         ? memberships[0]

@@ -1,5 +1,19 @@
 # CLAUDE.md — @sistemazero/members
 
+## O que o Início do Família lê do members (Mesa da família, lote 2, 15/12/2026)
+
+- **Cursos em andamento da criança:** o resumo dos pais (`children-stats`, leitor
+  `infrastructure/persistence/drizzle/guardian-dashboard.reader.ts`) manda `courses`: os cursos
+  começados e não concluídos, os mais recentes primeiro, até 20, com `currentLesson` (concluídas + 1,
+  no máximo o total). Contrato em `ParentDashboardSchema` do core.
+- **Dias da semana do adulto:** `GetGamificationService` devolve `streak.weekDays` (segunda a
+  domingo, dia civil de São Paulo, `true` onde houve XP) para os dois públicos, em melhor esforço; o
+  Início do Família tira dele "Seu ritmo: você estudou em N dias".
+- **Próximo resumo da semana:** `GET` das preferências do resumo (`report-prefs.service.ts`) traz
+  `nextSendAt`, calculado por `nextParentReportAt` (`domain/parent-report/next-report.ts`, a mesma
+  régua do envio, `PARENT_REPORT_DOW`/`HOUR`, padrão sexta 17h); `null` quando o resumo está
+  desligado ou o envio não está configurado. Teste: `tests/unit/next-parent-report.test.ts`.
+
 ## A faixa de cada criança para a moldura do Família (Mesa da família, 15/12/2026)
 
 `GET /members/parents/children-bands?profileIds=a,b` (`GetGuardianChildBandsService`, em

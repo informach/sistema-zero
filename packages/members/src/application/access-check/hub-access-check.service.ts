@@ -1,4 +1,5 @@
 import { type AgeBand, ProfileAgeBandsResponseSchema } from '@sistemazero/core/age-bands'
+import { isCurrentFamilyCommerceProof } from '@sistemazero/core/family-commerce'
 import {
   HubAccessCheckRequestSchema,
   HubAccessCheckScopeSchema,
@@ -6,8 +7,10 @@ import {
 } from '@sistemazero/core/hub-access'
 import { isTeamRole } from '@sistemazero/core/identity'
 import { saoPauloDayKey, saoPauloNextMidnight } from '@sistemazero/core/time'
+import { ADULT_MURAL_FULL_REF } from '../../domain/entitlement/mural-visitor'
 import { LearningIdentityUnavailableError } from '../../domain/learning/learning-identity.errors'
 import type { CurrentLearningActorAuthority } from '../../domain/ports/current-learning-actor-authority.port'
+import type { AdultCommunityAuthority } from '../../domain/ports/family-commerce-authority.port'
 import type { ProfileAgeBandSource } from '../../domain/ports/learner-band-sources.port'
 import type { HubAccessReadPort } from './hub-access-read.port'
 import { readProfileHubAccess } from './profile-hub-access'
@@ -19,6 +22,7 @@ export class HubAccessCheckService {
       actors: CurrentLearningActorAuthority
       reader: HubAccessReadPort
       ages?: ProfileAgeBandSource
+      families?: AdultCommunityAuthority
     },
   ) {}
 
@@ -148,6 +152,43 @@ export class HubAccessCheckService {
       )
     }
     assertCurrent()
+    // O pacote paga o Mural dos adultos da casa. Não cria matrícula pessoal,
+    // visita permanente, acesso ao Clube ou direito nos espaços de criança.
+    if (
+      context.kind === 'adult_account' &&
+      request.communityRefs.includes(ADULT_MURAL_FULL_REF) &&
+      !access.communities.includes(ADULT_MURAL_FULL_REF) &&
+      this.deps.families
+    ) {
+      const startedAt = new Date(assertCurrent())
+      const scope = await this.deps.families
+        .adultCommunityScope(context.identity.accountId)
+        .catch(() => null)
+      const now = new Date(assertCurrent())
+      // Preserva as matrículas já conferidas mesmo se o Auth estiver indisponível.
+      if (
+        scope &&
+        scope.accountId === context.identity.accountId &&
+        scope.familyIds.length &&
+        isCurrentFamilyCommerceProof(scope, startedAt, now)
+      ) {
+        const until = Math.min(deadline, Date.parse(scope.validUntil))
+        const current = () => {
+          const at = assertCurrent()
+          if (at >= until) throw new LearningIdentityUnavailableError()
+          return at
+        }
+        const grantEnd = await this.deps.reader.read(
+          { validUntil: new Date(until).toISOString(), assertCurrent: current },
+          async (session) => session.adultMuralUntil?.(scope.familyIds) ?? null,
+        )
+        if (grantEnd !== null) {
+          deadline = Math.min(until, grantEnd)
+          assertCurrent()
+          access = { ...access, communities: [...access.communities, ADULT_MURAL_FULL_REF].sort() }
+        }
+      }
+    }
     const answer = HubAccessCheckScopeSchema.parse({
       state: 'resolved',
       request,

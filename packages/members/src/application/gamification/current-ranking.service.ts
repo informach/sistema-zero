@@ -148,10 +148,13 @@ export class CurrentRankingService {
       (!cursor || cursor.audience !== audience || cursor.viewerUserId !== this.scopeKey(viewer))
     )
       throw new ValidationError('Este placar mudou. Abra o ranking novamente.')
+    const monthKey =
+      cursor?.monthKey ?? monthlyPeriodKey(localDateSaoPaulo(new Date(viewer.assertCurrent())))
     const { evidence, ages } = await this.prepare(
         viewer,
         {
           kind: 'ranking',
+          monthKey,
           audience,
           xpSnapshot: cursor ? { kind: 'replay', value: cursor.snapshot } : { kind: 'capture' },
         },
@@ -159,8 +162,6 @@ export class CurrentRankingService {
       ),
       band = ages.viewerBand
     if (cursor && cursor.band !== band) throw new RankingCohortChangedError()
-    const monthKey =
-      cursor?.monthKey ?? monthlyPeriodKey(localDateSaoPaulo(new Date(evidence.assertCurrent())))
     const result = await this.deps.store.monthly(evidence, ages, {
       monthKey,
       limit: input.limit,
@@ -233,12 +234,13 @@ export class CurrentRankingService {
     IdentityUuidSchema.parse(targetId)
     const { viewer, audience } = await this.viewer(actor, 'kids')
     try {
+      const monthKey = monthlyPeriodKey(localDateSaoPaulo(new Date(viewer.assertCurrent())))
       const { evidence, ages } = await this.prepare(viewer, {
         kind: 'ranking',
+        monthKey,
         audience,
         xpSnapshot: { kind: 'capture' },
       })
-      const monthKey = monthlyPeriodKey(localDateSaoPaulo(new Date(evidence.assertCurrent())))
       const result = await this.deps.store.monthly(evidence, ages, {
         monthKey,
         limit: 0,

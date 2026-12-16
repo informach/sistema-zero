@@ -205,13 +205,14 @@ export function faiscaTelaDoJogo(
           andamento={`${done} de ${total} rodadas feitas. Se sair no meio, o jogo fica guardado e volta na mesma rodada.`}
         />
       ),
-      finish: (finished, { busy, playAgain }) => (
+      finish: (finished, { busy, playAgain, error }) => (
         <FaiscaJogoFim
           title={finished.activityTitle}
           mechanic={mechanic}
           libraryId={finished.attempt.libraryId}
           back={back}
           busy={busy}
+          error={error}
           onPlayAgain={playAgain}
         />
       ),
@@ -738,6 +739,7 @@ export function FaiscaJogoFim({
   libraryId,
   back,
   busy,
+  error,
   onPlayAgain,
 }: {
   title: string
@@ -745,6 +747,7 @@ export function FaiscaJogoFim({
   libraryId: string
   back: { href: string; label: string }
   busy: boolean
+  error?: string | null
   onPlayAgain: () => void
 }) {
   const proxima = useProximaParada(libraryId, title, mechanic)
@@ -837,6 +840,11 @@ export function FaiscaJogoFim({
           </Link>
         ) : proxima.fimDaTrilha ? (
           <p className="sz-display text-3xl">Você terminou a trilha inteira!</p>
+        ) : null}
+        {error ? (
+          <p role="alert" className="max-w-xl rounded-2xl bg-white p-3 font-bold text-[#0f1a33]">
+            {error}
+          </p>
         ) : null}
         <div className="grid w-full max-w-xl grid-cols-2 gap-3 pb-2 sm:flex sm:w-auto sm:max-w-none sm:gap-4">
           <Link

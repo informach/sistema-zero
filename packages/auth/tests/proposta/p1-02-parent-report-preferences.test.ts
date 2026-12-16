@@ -66,10 +66,11 @@ describe.skipIf(!configured)('P1-02 preferências de relatório — conta parent
     const headers = { ...parent.headers, [SESSION_EXPIRATION_HEADER]: rf.expiresAt.toISOString() }
     const initial = await s.membersRequest(path, { headers })
     expect(initial.status).toBe(200)
-    expect(await initial.json()).toEqual({ disabled: false })
+    // A pilha local não configura o envio. Ao desligar o resumo também não há próxima data.
+    expect(await initial.json()).toEqual({ disabled: false, nextSendAt: null })
     const saved = await send(headers, true)
     expect(saved.status).toBe(200)
-    expect(await saved.json()).toEqual({ disabled: true })
+    expect(await saved.json()).toEqual({ disabled: true, nextSendAt: null })
     expect(
       await s.membersSql`select disabled from members.parent_report_prefs where account_id=${profileId}::uuid`,
     ).toMatchObject([{ disabled: true }])
