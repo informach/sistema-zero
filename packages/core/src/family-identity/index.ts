@@ -314,6 +314,8 @@ export const FamilyCommerceAuthorityRequestSchema = z
       familyId: IdentityUuidSchema,
     }),
     z.strictObject({ op: z.literal('admitted_profiles'), familyId: IdentityUuidSchema }),
+    // Adultos da casa têm direito próprio ao Mural, inclusive quem não administra a cobrança.
+    z.strictObject({ op: z.literal('adult_community_scope'), accountId: IdentityUuidSchema }),
     z.strictObject({
       op: z.literal('checkout_scope'),
       accountId: IdentityUuidSchema,
@@ -335,6 +337,14 @@ export const FamilyCommerceAuthorityRequestSchema = z
   .readonly()
 export type FamilyCommerceAuthorityRequest = z.infer<typeof FamilyCommerceAuthorityRequestSchema>
 export const FamilyCommerceAuthorityResultSchema = z.discriminatedUnion('op', [
+  z
+    .strictObject({
+      op: z.literal('adult_community_scope'),
+      accountId: IdentityUuidSchema,
+      familyIds: commerceIds,
+      ...commerceWindow,
+    })
+    .refine(validCommerceWindow, 'Janela da autoridade familiar inválida.'),
   z.strictObject({
     op: z.literal('buyer_family'),
     family: z
