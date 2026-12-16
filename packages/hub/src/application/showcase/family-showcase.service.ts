@@ -108,6 +108,11 @@ export class FamilyShowcaseService {
           ? displayName(adultDisplayName(adultIdentities?.get(row.authorId), null))
           : displayName(childIdentities.get(row.authorId)),
       isViewer: row.authorKind === 'adult' && row.authorId.toLowerCase() === context.viewerId,
+      // Mesa da família, lote 5: opcional no contrato. ⚠️ O BFF lê estrito: o Família com o core
+      // novo sobe ANTES deste Hub.
+      ...(row.playsCount !== undefined
+        ? { playsCount: Math.max(0, Math.trunc(row.playsCount)) }
+        : {}),
     }))
     const result = FamilyShowcaseViewSchema.parse({
       items,

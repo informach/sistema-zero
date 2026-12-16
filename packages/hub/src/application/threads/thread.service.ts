@@ -26,6 +26,7 @@ import type { MembersGateway } from '../../domain/ports/members-gateway.port'
 import type { ModerationRepository } from '../../domain/ports/moderation-repository.port'
 import type { ReactionRepository } from '../../domain/ports/reaction-repository.port'
 import type { ThreadRepository, ThreadSort } from '../../domain/ports/thread-repository.port'
+import { readableReactions } from '../../domain/reactions/emoji'
 import { ValidationError } from '../../domain/shared/errors'
 import { type Channel, effectiveRequiresApproval, type Space } from '../../domain/space/space'
 import type { Comment, Thread } from '../../domain/thread/thread'
@@ -87,6 +88,23 @@ export interface ThreadListFilters {
   authors?: readonly string[]
   /** O cartão do Mural do Construtor: cada post traz o primeiro comentário visível (em lote). */
   primeiroComentario?: boolean
+  /** "Sem resposta" (Comunidade do Família, lote 5): só os tópicos sem comentário. */
+  semResposta?: boolean
+}
+
+/**
+ * A página de tópicos. `challengeTotal` (lote 5) só vem quando a consulta traz o Tema do mês
+ * (`challenge`): o total de jogos do tema no canal com os mesmos filtros, não só a página.
+ */
+export type ThreadListPage = Page<ThreadView> & { challengeTotal?: number }
+
+/** Mesa da família, lote 5: as opções novas da lista de respostas (todas opcionais). */
+export interface CommentListOptions {
+  /** `desc` = "Mais recentes" (pagina por `before`); ausente = crescente por `after`. */
+  order?: 'asc' | 'desc'
+  before?: CursorPos | null
+  /** Inclui a marca "Resposta apagada" das respostas que o autor apagou e que têm resposta. */
+  includeAuthorDeleted?: boolean
 }
 
 export interface CreateCommentCommand {
@@ -188,7 +206,7 @@ export class ThreadService {
     challengeKey: string | null = null,
     sort: ThreadSort = 'activity',
     filters: ThreadListFilters = {},
-  ): Promise<Page<ThreadView>> {
+  ): Promise<ThreadListPage> {
     const context = requireHubGeneralActor(actor),
       result = await this.listThreadsOperation(
         actor,
@@ -235,9 +253,17 @@ export class ThreadService {
     threadId: string,
     after: CursorPos | null,
     limit: number,
+    options: CommentListOptions = {},
   ): Promise<Page<CommentView>> {
     const context = requireHubGeneralActor(actor),
-      result = await this.listCommentsOperation(actor, threadId, after, limit)
+      result = await this.listCommentsOperation(actor, threadId, after, limit, options)
+    context.assertCurrent()
+    return result
+  }
+  /** O AUTOR apaga a própria resposta (Mesa da família, lote 5). Devolve a marca apagada. */
+  async deleteComment(actor: Actor, id: string): Promise<CommentView> {
+    const context = requireHubGeneralActor(actor),
+      result = await this.deleteCommentOperation(actor, id)
     context.assertCurrent()
     return result
   }
@@ -323,7 +349,7 @@ export class ThreadService {
     sort: ThreadSort = 'activity',
     /** Os filtros do mural da instituição (lote 17): o ano e "Os meus". */
     filters: ThreadListFilters = {},
-  ): Promise<Page<ThreadView>> {
+  ): Promise<ThreadListPage> {
     const context = requireHubGeneralActor(actor)
     // Cursor de outra ordem pularia ou repetiria itens: a chave de posição dele não é
     // a desta listagem. Recusa em vez de devolver uma página errada em silêncio.
@@ -337,7 +363,7 @@ export class ThreadService {
       throw new ValidationError('Este mural não tem a ordem "Mais jogados".')
     if (filters.grade && space.institution?.kind !== 'escola')
       throw new ValidationError('O filtro por ano só existe no mural da escola.')
-    const { items, hasMore } = await this.threads.listThreads(channelId, {
+    const { items, hasMore, total } = await this.threads.listThreads(channelId, {
       viewerId: actor.userId,
       ...(band ? { publishedKidsBand: band } : {}),
       context,
@@ -351,6 +377,9 @@ export class ThreadService {
       ...(filters.authors ? { authorIds: filters.authors } : {}),
       // Clínica: só os jogos de quem participa agora.
       participantsOfSpace: this.access.participantsFilter(actor, space),
+      ...(filters.semResposta ? { unansweredOnly: true } : {}),
+      // Tema do mês (lote 5): o total da prateleira vem junto da página.
+      ...(challengeKey ? { countTotal: true } : {}),
     })
     const ids = items.map((t) => t.id)
     const [reactions, attachments, primeiros] = await Promise.all([
@@ -360,14 +389,15 @@ export class ThreadService {
         ? this.primeirosComentarios(actor, space, items)
         : Promise.resolve(null),
     ])
-    const page = toThreadPage(
+    const page: ThreadListPage = toThreadPage(
       await this.identities.project(items, space.audience, context),
       hasMore,
-      reactions,
+      readableReactions(space.slug, reactions),
       attachments,
       sort,
       band ?? undefined,
     )
+    if (challengeKey && total !== undefined) page.challengeTotal = total
     if (!primeiros) return page
     return {
       ...page,
@@ -479,7 +509,7 @@ export class ThreadService {
     ])
     return toThreadView(
       await this.identities.one(thread, space.audience, context),
-      reactions.get(thread.id) ?? [],
+      readableReactions(space.slug, reactions).get(thread.id) ?? [],
       (attachments.get(thread.id) ?? []).map(toAttachmentView),
     )
   }
@@ -578,17 +608,24 @@ export class ThreadService {
     threadId: string,
     after: CursorPos | null,
     limit: number,
+    options: CommentListOptions = {},
   ): Promise<Page<CommentView>> {
     const context = requireHubGeneralActor(actor)
+    const desc = options.order === 'desc'
+    // Cada ordem tem o seu cursor: `after` só na crescente, `before` só na "Mais recentes".
+    if ((desc && after) || (!desc && options.before))
+      throw new ValidationError('Página inválida. Abra as respostas novamente.')
     const { space } = await this.requireThreadView(actor, threadId)
     const { items, hasMore } = await this.threads.listComments(threadId, {
       viewerId: actor.userId,
       context,
       includeAllPending: actor.privileged,
-      after,
+      after: desc ? null : after,
       limit,
       // Clínica: só os comentários de quem participa agora (regra adotada 61).
       participantsOfSpace: this.access.participantsFilter(actor, space),
+      ...(desc ? { order: 'desc' as const, before: options.before ?? null } : {}),
+      ...(options.includeAuthorDeleted ? { includeAuthorDeleted: true } : {}),
     })
     const ids = items.map((c) => c.id)
     const [reactions, attachments] = await Promise.all([
@@ -598,7 +635,7 @@ export class ThreadService {
     return toCommentPage(
       await this.identities.project(items, space.audience, context),
       hasMore,
-      reactions,
+      readableReactions(space.slug, reactions),
       attachments,
     )
   }
@@ -644,6 +681,45 @@ export class ThreadService {
       [],
       (attachments.get(commentId) ?? []).map(toAttachmentView),
     )
+  }
+
+  /**
+   * Mesa da família, lote 5: o AUTOR apaga a própria resposta (a equipe apaga pela moderação).
+   * Quem não é o autor recebe 403 (como na edição); resposta que o ator não enxerga, 404.
+   * Apagar de novo devolve a mesma marca (idempotente). A linha fica para denúncias e moderação.
+   */
+  private async deleteCommentOperation(actor: Actor, commentId: string): Promise<CommentView> {
+    const context = requireHubGeneralActor(actor)
+    const comment = await this.threads.findCommentById(commentId, context)
+    if (!comment) throw new CommentNotFoundError()
+    // O post existe e o ator o enxerga (acesso, público e visibilidade).
+    const { space, channel } = await this.requireThreadView(actor, comment.threadId)
+    if (!ownsGeneralContent(actor, comment)) throw new AccessDeniedError('Só o autor pode apagar')
+    const tombstone = async (deletedAt: Date, version: number) =>
+      toCommentView(
+        await this.identities.one(
+          { ...comment, status: 'deleted', authorDeletedAt: deletedAt, version },
+          space.audience,
+          context,
+        ),
+      )
+    if (comment.authorDeletedAt) return tombstone(comment.authorDeletedAt, comment.version)
+    if (comment.hiddenByMove || (comment.status !== 'visible' && comment.status !== 'pending'))
+      throw new CommentNotFoundError()
+    const now = this.clock()
+    const outcome = await this.threads.deleteOwnComment({
+      commentId,
+      expectedChannelId: channel.id,
+      now,
+      context,
+    })
+    if (outcome === 'conflict') throw new ConcurrencyConflictError()
+    if (outcome === 'not_found') throw new CommentNotFoundError()
+    if (outcome === 'already_deleted') {
+      const stored = await this.threads.findCommentById(commentId, context)
+      return tombstone(stored?.authorDeletedAt ?? now, stored?.version ?? comment.version + 1)
+    }
+    return tombstone(now, comment.version + 1)
   }
 
   // ── Guards ──────────────────────────────────────────────────────────────────

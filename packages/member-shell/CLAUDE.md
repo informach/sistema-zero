@@ -10,6 +10,28 @@ Molda, Pensa e Estúdio da aula passam por elas. O arquivo da espera continua se
 Estúdio da aula só usa a peça quando não há cópia a recuperar. Sem o provedor (Família, Escola,
 testes), nada muda.
 
+## Apagar a própria resposta, "Mais recentes" e o Pensa só leitura (16/12/2026, Mesa da família, lote 5)
+
+- `hub.deleteComment(id)` (DELETE `/hub/comments/:id`) e `shell.routes.hubComment.DELETE` (sessão
+  gravável, id UUID senão 400, resposta redigida como as outras): 200 com o comentário apagado.
+  `HubCommentView.deleted?: true` (a marca "Resposta apagada", `body` vazio). No Família:
+  `/api/hub/comments/[id]` (PATCH e DELETE).
+- `hub.listComments(threadId, {after, limit, order?, before?, apagadas?})` e o
+  `hubThreadComments.GET` repassam `order=desc`, `before` e `apagadas=1` (valor torto é ignorado,
+  sem ir ao Hub com ele). Opcionais: o Kids segue igual.
+- `server/pensa-readonly.ts` (espalhado em `members`): `listPensaProjectsReadonly()` (GET
+  `/members[/adult]/pensa/projects?status=active`) e `listPensaBoardsReadonly()` (GET
+  `.../pensa/boards`), pelo `gatewayFetchReadonly`, conferidos pelos schemas do core; status
+  diferente de 200 ou corpo fora do contrato = `null`. Para Server Components.
+- Teste: `tests/familia-lote5-respostas.test.ts`.
+
+## Conversas da Comunidade: Sem resposta, não lidos e total do tema (16/12/2026, Mesa da família, lote 5)
+
+- `hubChannelThreads` repassa `semResposta=1` (outro valor não liga o filtro) e `hub.listThreads`
+  aceita `semResposta?: boolean`, devolvendo `HubThreadPage` (`HubPage` + `challengeTotal?`).
+  `HubChannelView.unreadCount?` (opcional: hub antigo não manda). Compartilhado com o Kids, que não
+  passa o parâmetro. Teste: fim de `tests/hub-thread-sort.test.ts`.
+
 ## Transcrição da aula, "Ouvir" e dúvida do curso (16/12/2026, Mesa da família, lote 4)
 
 - Cliente: `members.getLessonTranscripts(slug, lessonId, {parents?})` e

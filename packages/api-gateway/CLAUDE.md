@@ -1,5 +1,12 @@
 # @sistemazero/api-gateway — Guia do Agente
 
+## Apagar a própria resposta (Mesa da família, lote 5, 16/12/2026)
+
+`hub-comment-delete` (DELETE `/hub/comments/:id`, ao lado do `hub-comment-edit`): JWT de conta
+ativa, sem papel, `hubInternalTransforms`, 60/min por principal. Quem decide que é o autor é o Hub.
+O Kids alcança pela regra de `/hub/*` (o Hub só deixa o autor). Teste:
+`tests/unit/hub-comment-delete-routes.test.ts`.
+
 ## Transcrição da aula e dúvida do curso (Mesa da família, lote 4, 16/12/2026)
 
 `members-lesson-transcripts` (GET `/members/courses/:slug/lessons/:lessonId/transcripts`, 60/min)
