@@ -2294,9 +2294,9 @@
       "profile": "faisca",
       "tier": "basico",
       "slug": "educacao-financeira-faisca-basico",
-      "activities": 16,
+      "activities": 9,
       "files": [
-        "docs/aulas-interativas/faisca/educacao-financeira/nativo/educacao-financeira-faisca-basico-parte-01.biblioteca.json"
+        "docs/aulas-interativas/faisca/educacao-financeira/nativo/educacao-financeira-faisca-basico-jogos-03.biblioteca.json"
       ]
     },
     {

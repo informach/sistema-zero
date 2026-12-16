@@ -20,7 +20,7 @@ Se o SSH estiver indisponível, `cadastro-autenticado.py libraries|previews|trac
 
 Para uma correção de autoria já importada, `refresh-libraries` exige a lista explícita de caminhos em `.cache/olitef/changed-manifests.txt`, limitada aos arquivos do catálogo. Cada arquivo passa por nova prévia e comparação; conflitos continuam bloqueados. `refresh-previews` renova as prévias dos rascunhos atualizados e conserva os demais recibos. `catalogue-audit` relê quantidades, estados das bibliotecas e vínculos das trilhas.
 
-Cursos importados conservam vídeos planejados. Apostilas não se tornam aulas em texto. A publicação das bibliotecas exige a revisão de outra pessoa real, conforme o contrato do produto. Uma trilha em rascunho pode planejar bibliotecas; a publicação revalida a disponibilidade, a faixa e o suporte do aplicativo. Contas adultas ainda não executam as bibliotecas infantis: o planejamento dos percursos de responsáveis e educadores não altera essa restrição.
+Cursos importados conservam vídeos planejados. Apostilas não se tornam aulas em texto. Em produção, a publicação exige revisão independente. No ambiente identificado de staging, o serviço permite a aprovação do próprio autor para homologação, com a identidade real registrada. Uma trilha em rascunho pode planejar bibliotecas; a publicação revalida a disponibilidade, a faixa e o suporte do aplicativo. Contas adultas ainda não executam as bibliotecas infantis: o planejamento dos percursos de responsáveis e educadores não altera essa restrição.
 
 ## Limites de evidência
 

@@ -29,6 +29,8 @@ A biblioteca básica de atividades passou a ser um mapa amarelo com 9 jogos em 5
 - Gerar de novo, a partir da raiz do repositório: `bun docs/aulas-interativas/faisca/educacao-financeira/bibliotecas/gerar-faisca-basico-jogos.ts`. Com `--check`, só confere se os arquivos estão em dia (falha quando alguém mudou o catálogo e esqueceu de gerar).
 - No Admin, o editor de jogos da Faísca oferece as 27 rodadas como "rodada pronta" (grupo "Educação financeira"). As moedinhas, os preços e os potes não são editáveis lá: mudar é mudar o catálogo e gerar de novo.
 
+O [catálogo de produção](../../educacao-financeira/_producao/catalogo-nativo.json) e seu gerador selecionam somente o manifesto 03 do Básico. O verificador confere as 9 atividades do Básico e as 17 do Intermediário, cada uma com 3 rodadas. O arquivo da versão 2 permanece como histórico.
+
 ### Publicar no lugar da biblioteca antiga
 
 O manifesto novo usa a MESMA biblioteca do antigo ([nativo/educacao-financeira-faisca-basico-parte-01.biblioteca.json](nativo/educacao-financeira-faisca-basico-parte-01.biblioteca.json), versão 2, 16 atividades): origem `informach.educacao-financeira`, chave `educacao-financeira-faisca-basico`. O arquivo antigo fica como histórico.
