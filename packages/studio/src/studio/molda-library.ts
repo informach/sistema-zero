@@ -80,6 +80,11 @@ export interface StudioMoldaLibraryAdapter {
     creationId: string,
     options?: { acceptedReview?: string; signal?: AbortSignal },
   ): Promise<StudioMoldaImportResult>
+  /**
+   * Abre o Molda para a criança modelar um novo (16/12/2026, a gaveta da mesa 3D da Cena Viva).
+   * Opcional, como o do Pinta.
+   */
+  openEditor?(): void
   /** Saved world scenes use the same project assets/store, never personal-assets copies. */
   cenarios?: {
     disponivel(options: { signal: AbortSignal }): Promise<boolean>
