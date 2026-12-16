@@ -63,6 +63,12 @@ palavra) e as palavras TAMBÉM na Faísca (antes a Faísca era só figura e voz)
   com `raycast` vazio para não roubar o toque) e o miolo dourado translúcido dentro da moldura do
   escolhido. O motor 3D não tem catraca própria (a de `runtime.test.ts` mede o 2D, que não mudou:
   72.252); a camada 3D foi de 109.728 para 111.186. Prova: `stage3d.test.ts`.
+- **O Molda na mesa 3D** (16/12/2026, achado conferindo no navegador): o "Trazer do Molda" do
+  painel de arrumação abria a janela com o modelo DESLIGADO ("Instale o Jogo 3D…"), porque a régua
+  `projectHas3DConsumer` (`components/assets/has3DConsumer.ts`) não conhecia a Cena Viva. Agora a
+  Cena Viva instalada com `blocksState.szCenaViva.palco === '3d'` conta como quem consome modelos
+  (no palco 2D, não: a peça vira cubo). Conferido no playground: a nave do Molda entra na bandeja e
+  fica de pé na mesa. Teste: `has3DConsumer.test.ts`.
 - ⚠️ O playground do Vite NÃO recarrega mudança só no `studio.css`: toque um `.tsx` para o CSS novo
   chegar (sem isso a conferência fotografa o CSS antigo).
 - Testes: `pills.test.ts`, `stateWords.test.ts`, `faisca.test.ts`, `stage2d.test.ts`, o teste
