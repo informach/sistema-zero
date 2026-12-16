@@ -22,6 +22,10 @@ Para uma correção de autoria já importada, `refresh-libraries` exige a lista 
 
 Cursos importados conservam vídeos planejados. Apostilas não se tornam aulas em texto. Em produção, a publicação exige revisão independente. No ambiente identificado de staging, o serviço permite a aprovação do próprio autor para homologação, com a identidade real registrada. Uma trilha em rascunho pode planejar bibliotecas; a publicação revalida a disponibilidade, a faixa e o suporte do aplicativo. Contas adultas ainda não executam as bibliotecas infantis: o planejamento dos percursos de responsáveis e educadores não altera essa restrição.
 
+### Conferir a substituição do Básico da Faísca
+
+Após publicar os nove jogos e retirar as revisões anteriores, refaça a leitura com `cadastro-autenticado.py catalogue-audit` antes de rodar `conferir-publicacao-staging.py`. O Admin pode mostrar 9 de 25 quando preserva os 16 cadastros anteriores, ou 9 de 9 em uma biblioteca nova. As duas conferências de publicação verificam se os nove IDs do recibo do manifesto 03 estão vigentes. Uma atividade antiga ainda publicada impede a aprovação dessa conferência.
+
 ## Limites de evidência
 
 As contagens de passos não equivalem a questões independentes. Conferência de cálculo e renderização não comprova aprendizagem, nem promete acerto integral em prova futura. O registro remoto e o teste de interface são evidências distintas da validade dos arquivos. Os Anos Iniciais mantêm explicitada a diferença entre a estrutura oficial confirmada e o detalhamento adaptado.
