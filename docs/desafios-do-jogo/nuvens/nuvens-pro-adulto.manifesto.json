@@ -32,7 +32,7 @@
           "tree": {
             "package.json": {
               "kind": "file",
-              "content": "{\n  \"name\": \"sz-app\",\n  \"private\": true,\n  \"type\": \"module\",\n  \"scripts\": {\n    \"dev\": \"vite --host 0.0.0.0 --strictPort false\",\n    \"build\": \"vite build\"\n  },\n  \"dependencies\": {},\n  \"devDependencies\": {\n    \"vite\": \"8.1.6\",\n    \"typescript\": \"5.9.3\"\n  }\n}\n"
+              "content": "{\n  \"name\": \"sz-app\",\n  \"private\": true,\n  \"type\": \"module\",\n  \"scripts\": {\n    \"dev\": \"vite --host 0.0.0.0 --strictPort false\",\n    \"build\": \"vite build\"\n  },\n  \"dependencies\": {},\n  \"devDependencies\": {\n    \"vite\": \"8.1.7\",\n    \"typescript\": \"5.9.3\"\n  }\n}\n"
             },
             "vite.config.ts": {
               "kind": "file",
@@ -88,7 +88,7 @@
           "tree": {
             "package.json": {
               "kind": "file",
-              "content": "{\n  \"name\": \"sz-app\",\n  \"private\": true,\n  \"type\": \"module\",\n  \"scripts\": {\n    \"dev\": \"vite --host 0.0.0.0 --strictPort false\",\n    \"build\": \"vite build\"\n  },\n  \"dependencies\": {},\n  \"devDependencies\": {\n    \"vite\": \"8.1.6\",\n    \"typescript\": \"5.9.3\"\n  }\n}\n"
+              "content": "{\n  \"name\": \"sz-app\",\n  \"private\": true,\n  \"type\": \"module\",\n  \"scripts\": {\n    \"dev\": \"vite --host 0.0.0.0 --strictPort false\",\n    \"build\": \"vite build\"\n  },\n  \"dependencies\": {},\n  \"devDependencies\": {\n    \"vite\": \"8.1.7\",\n    \"typescript\": \"5.9.3\"\n  }\n}\n"
             },
             "vite.config.ts": {
               "kind": "file",
