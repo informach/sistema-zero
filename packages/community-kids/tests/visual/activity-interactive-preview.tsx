@@ -20,10 +20,11 @@ const unused = () => null
 
 const BASICO = '9d000000-0000-4000-8000-000000000001'
 const INTERMEDIARIO = '9d000000-0000-4000-8000-000000000002'
+const AVANCADO = '9d000000-0000-4000-8000-000000000003'
 
 /**
  * A abertura de um jogo (`?tela=abertura&jogo=N`) e a página do mapa da biblioteca
- * (`?tela=trilha[&nivel=intermediario][&feitas=N]`): N paradas feitas e a seguinte com 1 rodada.
+ * (`?tela=trilha[&nivel=intermediario|avancado][&feitas=N]`): N paradas feitas e a seguinte com 1 rodada.
  */
 function FaiscaTela({ tela }: { tela: string }) {
   const [data, setData] = useState<{
@@ -41,7 +42,9 @@ function FaiscaTela({ tela }: { tela: string }) {
     if (!paradas) return <p role="alert">Trilha não reconhecida.</p>
     const params = new URLSearchParams(location.search)
     const quantas = Number(params.get('feitas') ?? 2)
-    const libraryId = params.get('nivel') === 'intermediario' ? INTERMEDIARIO : BASICO
+    const nivel = params.get('nivel')
+    const libraryId =
+      nivel === 'avancado' ? AVANCADO : nivel === 'intermediario' ? INTERMEDIARIO : BASICO
     const feitas = paradas.slice(0, quantas + 1).map((parada, index) => ({
       attemptId: `9c000000-0000-4000-8000-${String(index + 1).padStart(12, '0')}`,
       activityId: parada.item.activityId,
@@ -61,6 +64,7 @@ function FaiscaTela({ tela }: { tela: string }) {
           bibliotecas: [
             { libraryId: BASICO, title: 'Matemática · Faísca · Básico' },
             { libraryId: INTERMEDIARIO, title: 'Matemática · Faísca · Intermediário' },
+            { libraryId: AVANCADO, title: 'Matemática · Faísca · Avançado' },
           ],
           attempts: feitas,
           rodadas: new Map(agora ? [[agora.item.activityId, 1]] : []),

@@ -1,5 +1,6 @@
 import { afterEach, expect, mock, test } from 'bun:test'
 import { FAISCA_BASICO_ACTIVITIES } from '@sistemazero/core/activity-games/catalog'
+import { FAISCA_AVANCADO_ACTIVITIES } from '@sistemazero/core/activity-games/catalog-avancado'
 import { FAISCA_INTERMEDIARIO_ACTIVITIES } from '@sistemazero/core/activity-games/catalog-intermediario'
 import { ACTIVITY_INTERACTION_VERSION } from '@sistemazero/core/activity-interactions'
 import { cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react'
@@ -172,6 +173,7 @@ const attempt = (n: number, state: string) => ({
 })
 
 const INTERMEDIARIO = '9d000000-0000-4000-8000-000000000002'
+const AVANCADO = '9d000000-0000-4000-8000-000000000003'
 /** A casa da criança (`/api/bibliotecas`): as bibliotecas (para o nível) e as tentativas. */
 const casa = (attempts: unknown[]) => ({
   libraries: {
@@ -185,6 +187,12 @@ const casa = (attempts: unknown[]) => ({
       {
         libraryId: INTERMEDIARIO,
         title: 'Matemática · Faísca · Intermediário',
+        description: '',
+        libraryLicenseId: PLAYER_IDS.license,
+      },
+      {
+        libraryId: AVANCADO,
+        title: 'Matemática · Faísca · Avançado',
         description: '',
         libraryLicenseId: PLAYER_IDS.license,
       },
@@ -377,5 +385,62 @@ test('a biblioteca do Intermediário vira o mapa nas cores das ilhas (azul, verd
   ).toBe('Intermediário')
   expect(
     screen.getByText('Nível Intermediário! Agora cada jogo junta duas ideias. Eu estou na 2!'),
+  ).toBeTruthy()
+})
+
+test('o Avançado abre com o que a parada treina, o cartão A–E e o jogo do Intermediário para rever', async () => {
+  const dominos = FAISCA_AVANCADO_ACTIVITIES[6] as never
+  network((url) =>
+    url.includes('/tentativas?')
+      ? Response.json([])
+      : Response.json(gameSheet(dominos, 'Dá para cobrir tudo com dominós?')),
+  )
+  render(<ActivitySheet {...props} />)
+  await screen.findByRole('button', { name: 'Vamos!' })
+  expect(
+    screen.getByText('Cada dominó cobre duas casas. Será que sempre dá para cobrir tudo?'),
+  ).toBeTruthy()
+  expect(screen.getByText('Cartão A–E')).toBeTruthy()
+  fireEvent.click(screen.getAllByRole('button', { name: 'Para o adulto' })[0] as HTMLElement)
+  const adulto = screen.getByRole('dialog', { name: 'Para o adulto' })
+  expect(adulto.textContent).toContain('cartão de desafio')
+  expect(adulto.textContent).toContain('vale rever o jogo do Intermediário')
+  expect(adulto.textContent).toContain('“A peça que sobra”')
+  expect(JSON.stringify(gameSheet(dominos))).not.toContain('"solution"')
+})
+
+test('a biblioteca do Avançado vira o mapa lilás, com as 13 paradas e a fala do nível', async () => {
+  const items = [...FAISCA_AVANCADO_ACTIVITIES]
+    .reverse()
+    .map((activity) => item(activity.number, activity.title))
+  network((url) =>
+    url === '/api/bibliotecas'
+      ? Response.json(casa([{ ...attempt(1, 'completed'), libraryId: AVANCADO }]))
+      : Response.json({ items, hasMore: false, nextCursor: null }),
+  )
+  render(<LibraryActivities subjectKey="child" libraryId={AVANCADO} />)
+  await screen.findByRole('list', { name: 'Paradas da trilha' })
+  await waitFor(() => expect(screen.getByRole('status', { name: '3 estrelas' })).toBeTruthy())
+  const mapa = screen.getByRole('region', { name: 'Mapa da biblioteca · Avançado' })
+  expect(mapa.getAttribute('style')).toMatch(/#e3dcfa|rgb\(227, 220, 250\)/i)
+  expect(paradas()).toHaveLength(13)
+  expect(
+    screen.getByRole('link', {
+      name: 'Parada 2: O elevador da Debinha, a próxima, 0 de 3 estrelas',
+    }),
+  ).toBeTruthy()
+  const cor = (n: number) =>
+    screen.getByRole('link', { name: new RegExp(`^Parada ${n}:`) }).getAttribute('style')
+  expect(cor(1)).toContain('#1b5cf3')
+  expect(cor(13)).toContain('#0f1a33')
+  expect(
+    within(screen.getByRole('navigation', { name: 'Nível' })).getByRole('link', {
+      current: 'page',
+    }).textContent,
+  ).toBe('Avançado')
+  expect(
+    screen.getByText(
+      'Nível Avançado! Aqui você inventa, acha todos e descobre quando eu erro. Eu estou na 2!',
+    ),
   ).toBeTruthy()
 })

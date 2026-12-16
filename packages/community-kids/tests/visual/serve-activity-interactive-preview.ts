@@ -6,6 +6,7 @@ import {
   RecordActivityInteractionCommandSchema,
 } from '@sistemazero/core/activity-attempts'
 import {
+  createFaiscaAvancadoManifest,
   createFaiscaBasicoManifest,
   createFaiscaIntermediarioManifest,
 } from '@sistemazero/core/activity-games/manifests'
@@ -58,13 +59,17 @@ const sessions = new Map<
   { view: ActivityPlayerView; definitions: Map<string, ActivityInteractionDefinition> }
 >()
 // Os 13 jogos da Faísca (`?jogo=1` a `?jogo=13`), do mesmo manifesto 02 que vai ao Admin: o Básico,
-// ou o Intermediário com `&nivel=intermediario`. `&rodada=3` abre direto na rodada 3 (o cartão).
+// o Intermediário com `&nivel=intermediario` ou o Avançado com `&nivel=avancado`. `&rodada=3` abre
+// direto na rodada 3 (o cartão).
 const faiscaManifests = {
   basico: createFaiscaBasicoManifest(),
   intermediario: createFaiscaIntermediarioManifest(),
+  avancado: createFaiscaAvancadoManifest(),
 }
-const nivelDa = (url: URL) =>
-  url.searchParams.get('nivel') === 'intermediario' ? 'intermediario' : 'basico'
+const nivelDa = (url: URL): keyof typeof faiscaManifests => {
+  const nivel = url.searchParams.get('nivel')
+  return nivel === 'intermediario' || nivel === 'avancado' ? nivel : 'basico'
+}
 function faiscaPublication(number: number, nivel: keyof typeof faiscaManifests = 'basico') {
   const faiscaManifest = faiscaManifests[nivel]
   if (faiscaManifest.kind !== 'library') return null

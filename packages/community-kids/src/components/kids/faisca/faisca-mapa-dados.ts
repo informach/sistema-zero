@@ -110,10 +110,18 @@ export function desenhoDoMapa(largura: number): DesenhoDoMapa {
   return largura >= LARGURA_DO_MAPA_LARGO ? LARGO : ALTO
 }
 
-/** O fundo do mapa: o céu no Básico e o verde-claro no Intermediário (os dois canvas). */
+/** O fundo do mapa: o céu no Básico, o verde-claro no Intermediário e o lilás no Avançado (os canvas). */
 export const FUNDO_DO_MAPA: Readonly<Record<FaiscaTrail['level'], string>> = {
   basico: '#bfe3f7',
   intermediario: '#cdeedb',
+  avancado: '#e3dcfa',
+}
+
+/** O nome de cada nível, para quem lê a tela. */
+export const NOME_DO_NIVEL: Readonly<Record<FaiscaTrail['level'], string>> = {
+  basico: 'Básico',
+  intermediario: 'Intermediário',
+  avancado: 'Avançado',
 }
 
 /** O nome curto de cada ilha, da legenda dos canvas. */
@@ -126,7 +134,7 @@ export const ILHA_CURTA: Readonly<Record<1 | 2 | 3 | 4, string>> = {
 
 /**
  * O ícone de cada parada, o traço dos canvas (viewBox 24, traço branco), pela ordem da trilha.
- * Básico e Intermediário têm desenhos próprios onde o jogo muda (o ônibus, o trem, o espelho…).
+ * Cada nível tem desenhos próprios onde o jogo muda (o ônibus, o trem, o espelho, o elevador…).
  */
 export const ICONE_DA_PARADA: Readonly<Record<FaiscaTrail['level'], readonly string[]>> = {
   basico: [
@@ -157,6 +165,21 @@ export const ICONE_DA_PARADA: Readonly<Record<FaiscaTrail['level'], readonly str
     'M3 11l5-5 5 5v8H3zM13 11l4-4 4 4v8h-8',
     'M3 9h7l1 10H2zM5 9c0-3 3-3 3 0M14 9h7l1 10h-9zM16 9c0-3 3-3 3 0',
     'M8 4l-5 3 2 4 3-1v10h8V10l3 1 2-4-5-3a4 4 0 0 1-8 0z',
+    'M12 3l8 4v10l-8 4-8-4V7zM12 11l8-4M12 11v10M12 11L4 7',
+  ],
+  avancado: [
+    'M3 15h18M5 15l2-6h10l2 6M7 18a1.5 1.5 0 1 0 0-.1M17 18a1.5 1.5 0 1 0 0-.1',
+    'M6 3h12v18H6zM12 3v18M9 8l1.5-2 1.5 2M12 16l1.5 2 1.5-2',
+    'M12 4v16M5 8h14M5 8l-3 6h6zM19 8l-3 6h6zM8 20h8',
+    'M4 20h4v-4H4zM4 16h4v-4H4zM8 20h4v-4H8zM4 12h4V8H4zM12 20h4v-4h-4z',
+    'M4 4h16v16H4zM12 4v16M4 12h16',
+    'M4 18h6v-6h6V6M13 9l3-3 3 3M6 6l4 4M10 6l-4 4',
+    'M4 6h8v12H4zM12 6h8v12h-8zM8 9v0M16 15v0',
+    'M3 9h18v6H3zM7 9v3M11 9v3M15 9v3M19 9v3',
+    'M15 4a8 8 0 1 0 5 13 7 7 0 0 1-5-13z',
+    'M11 4a7 7 0 1 0 .1 0M16 16l5 5M11 8v4M11 15v.1',
+    'M8 3h6v9l4 4a3 3 0 0 1-4 4l-6-6z',
+    'M5 21V4M5 4h13v5H5M5 9h13v5H5',
     'M12 3l8 4v10l-8 4-8-4V7zM12 11l8-4M12 11v10M12 11L4 7',
   ],
 }

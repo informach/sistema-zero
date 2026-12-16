@@ -2,6 +2,7 @@ import { mkdir } from 'node:fs/promises'
 import { resolve } from 'node:path'
 import { chromium } from '@playwright/test'
 import { FAISCA_BASICO_ACTIVITIES } from '@sistemazero/core/activity-games/catalog'
+import { FAISCA_AVANCADO_ACTIVITIES } from '@sistemazero/core/activity-games/catalog-avancado'
 import { FAISCA_INTERMEDIARIO_ACTIVITIES } from '@sistemazero/core/activity-games/catalog-intermediario'
 
 // Execute o serve-activity-interactive-preview.ts antes. Somente um servidor local de ensaio.
@@ -69,7 +70,7 @@ try {
       .waitFor()
     await page.close()
   }
-  // Jogos da Faísca (Básico e Intermediário): rodadas iniciais, cartões, abertura e trilha, em três tamanhos.
+  // Jogos da Faísca (Básico, Intermediário e Avançado): rodadas iniciais, cartões, abertura e trilha, em três tamanhos.
   let faisca = 0
   for (const viewport of [
     { width: 1440, height: 1000 },
@@ -79,6 +80,7 @@ try {
     const page = await browser.newPage({ viewport, deviceScaleFactor: 1, reducedMotion: 'reduce' })
     page.on('pageerror', (error) => errors.push(error.message))
     const int = '&nivel=intermediario'
+    const av = '&nivel=avancado'
     const screens = [
       ['faisca-abertura', '/?tela=abertura&jogo=5'],
       ['faisca-trilha', '/?tela=trilha'],
@@ -97,13 +99,26 @@ try {
         `faisca-int-cartao-${index + 1}`,
         `/?jogo=${index + 1}${int}&rodada=3`,
       ]),
+      // Avançado: a abertura, a trilha lilás, a rodada 1 e o cartão de cada jogo.
+      ['faisca-av-abertura', `/?tela=abertura&jogo=7${av}`],
+      ['faisca-av-trilha', `/?tela=trilha${av}&feitas=6`],
+      ...Array.from({ length: 13 }, (_, index) => [
+        `faisca-av-jogo-${index + 1}`,
+        `/?jogo=${index + 1}${av}`,
+      ]),
+      ...Array.from({ length: 13 }, (_, index) => [
+        `faisca-av-cartao-${index + 1}`,
+        `/?jogo=${index + 1}${av}&rodada=3`,
+      ]),
     ] as const
     for (const [name, path] of screens) {
       await page.goto(`${base}${path}`, { waitUntil: 'networkidle' })
       if (
         name.startsWith('faisca-jogo') ||
         name.startsWith('faisca-int-jogo') ||
-        name.startsWith('faisca-int-cartao')
+        name.startsWith('faisca-int-cartao') ||
+        name.startsWith('faisca-av-jogo') ||
+        name.startsWith('faisca-av-cartao')
       )
         await page.locator('.fg-stage').waitFor()
       await page.evaluate(() => document.fonts.ready)
@@ -148,7 +163,7 @@ try {
     }
     await page.close()
   }
-  // Os 13 cartões do Intermediário no celular: testar no brinquedo, voltar, errar (ouve o porquê
+  // Os 13 cartões do Intermediário e os 13 do Avançado no celular: testar no brinquedo, voltar, errar (ouve o porquê
   // daquela alternativa, vindo do avaliador) e acertar até poder concluir.
   let cartoes = 0
   const phone = await browser.newPage({
@@ -157,10 +172,13 @@ try {
     reducedMotion: 'reduce',
   })
   phone.on('pageerror', (error) => errors.push(error.message))
-  for (const activity of FAISCA_INTERMEDIARIO_ACTIVITIES) {
+  for (const [nivel, prefixo, activity] of [
+    ...FAISCA_INTERMEDIARIO_ACTIVITIES.map((each) => ['intermediario', 'int', each] as const),
+    ...FAISCA_AVANCADO_ACTIVITIES.map((each) => ['avancado', 'av', each] as const),
+  ]) {
     const card = activity.rounds[2]?.solution.card
     if (!card) throw new Error(`Jogo ${activity.number} sem cartão`)
-    await phone.goto(`${base}/?jogo=${activity.number}&nivel=intermediario&rodada=3`, {
+    await phone.goto(`${base}/?jogo=${activity.number}&nivel=${nivel}&rodada=3`, {
       waitUntil: 'networkidle',
     })
     await phone.getByRole('button', { name: 'Testar no brinquedo' }).click()
@@ -178,9 +196,9 @@ try {
     await phone.getByRole('button', { name: 'Ver as estrelas' }).waitFor()
     await phone.keyboard.press('Escape')
     if (await phone.evaluate(() => document.documentElement.scrollWidth > window.innerWidth))
-      throw new Error(`Conteúdo sai da tela: cartão ${activity.number}, 390px`)
+      throw new Error(`Conteúdo sai da tela: cartão ${prefixo} ${activity.number}, 390px`)
     await phone.screenshot({
-      path: resolve(output, `faisca-int-cartao-${activity.number}-conferido-390.png`),
+      path: resolve(output, `faisca-${prefixo}-cartao-${activity.number}-conferido-390.png`),
       fullPage: true,
       animations: 'disabled',
     })
