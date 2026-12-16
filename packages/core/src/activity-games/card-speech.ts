@@ -55,6 +55,8 @@ export function faiscaCardOptionLabel(
 ): string {
   const letter = FAISCA_CARD_LETTERS[index] ?? ''
   switch (option.kind) {
+    case 'compra':
+      return option.label
     case 'numero':
       return NUMBERS[option.value] ?? String(option.value)
     case 'casa':

@@ -1,6 +1,7 @@
 import { FAISCA_AVANCADO_ISLANDS, FAISCA_AVANCADO_STOPS } from './avancado'
 import { FAISCA_BASICO_ISLANDS, FAISCA_BASICO_STOPS } from './basico'
 import { FAISCA_FINANCAS_BASICO_ISLANDS, FAISCA_FINANCAS_BASICO_STOPS } from './financas'
+import { PARADAS_FINANCEIRAS } from './financas-intermediario'
 import {
   FAISCA_INTERMEDIARIO_ISLANDS,
   FAISCA_INTERMEDIARIO_STOPS,
@@ -11,8 +12,13 @@ import {
  * As trilhas públicas da Faísca, uma por biblioteca de jogos. O Kids reconhece a trilha quando
  * TODAS as atividades listadas são paradas dela (pelo título publicado).
  */
-/** As bibliotecas com trilha: os três níveis da Matemática e o Básico da Educação financeira. */
-export type FaiscaTrailLevel = 'basico' | 'intermediario' | 'avancado' | 'financas-basico'
+/** As bibliotecas com trilha: os três níveis da Matemática e os dois primeiros da Educação financeira. */
+export type FaiscaTrailLevel =
+  | 'basico'
+  | 'intermediario'
+  | 'avancado'
+  | 'financas-basico'
+  | 'financas-intermediario'
 
 export type FaiscaTrail = Readonly<{
   level: FaiscaTrailLevel
@@ -32,5 +38,10 @@ export const FAISCA_TRAILS: readonly FaiscaTrail[] = [
     level: 'financas-basico',
     islands: FAISCA_FINANCAS_BASICO_ISLANDS,
     stops: FAISCA_FINANCAS_BASICO_STOPS,
+  },
+  {
+    level: 'financas-intermediario',
+    islands: FAISCA_FINANCAS_BASICO_ISLANDS,
+    stops: PARADAS_FINANCEIRAS,
   },
 ]

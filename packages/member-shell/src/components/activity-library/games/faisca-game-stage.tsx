@@ -16,6 +16,7 @@ import { FaiscaCardOptions } from './faisca-card'
 import { faiscaCardFigure } from './faisca-card-figure'
 import { FaiscaGameFields } from './faisca-game-fields'
 import { FaiscaEscala, GameButton } from './faisca-game-kit'
+import { PlanoStage } from './plano-stage'
 
 /** Dica e Recomeçar: os quadrados grandes do canvas (72 × 80 no celular, 84 no computador). */
 const CONTROLE =
@@ -168,25 +169,7 @@ function usePreencher(
  * arrumar mantêm o Conferir. Sem caixas de texto nem listas escritas: a dica sai no balão e conta
  * como apoio. Com a devolutiva só no fim (`delayed`), todo jogo tem o Conferir: lá ele só guarda.
  */
-export function FaiscaGameStage({
-  stepId,
-  prompt,
-  hints,
-  config,
-  state,
-  result,
-  disabled,
-  readOnly,
-  canCheck,
-  delayed,
-  hintCount,
-  onHint,
-  onChange,
-  onReset,
-  onCheck,
-  onDecide,
-  preencher = false,
-}: Readonly<{
+export type GameStageProps = Readonly<{
   stepId: string
   prompt: string
   hints: readonly string[]
@@ -207,7 +190,31 @@ export function FaiscaGameStage({
   onDecide: (state: ActivityFaiscaGameState) => void
   /** A tela de jogo do Kids: a área do jogo vai até o fim da tela e o desenho cresce junto. */
   preencher?: boolean
-}>) {
+}>
+export function FaiscaGameStage(props: GameStageProps) {
+  if (props.config.mechanic === 'planejamento')
+    return <PlanoStage key={props.stepId} {...props} config={props.config} />
+  return <GameStage {...props} />
+}
+function GameStage({
+  stepId,
+  prompt,
+  hints,
+  config,
+  state,
+  result,
+  disabled,
+  readOnly,
+  canCheck,
+  delayed,
+  hintCount,
+  onHint,
+  onChange,
+  onReset,
+  onCheck,
+  onDecide,
+  preencher = false,
+}: GameStageProps) {
   const [said, setSaid] = useState<string | null>(null)
   const card = config.card
   /** No cartão de desafio: a criança está no cartão ou testando no brinquedo. */

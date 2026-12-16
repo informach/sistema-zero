@@ -17,6 +17,7 @@ import {
  * jogos de montar e arrumar têm o botão Conferir. Público e sem a solução: diz só QUANDO conferir.
  */
 export function faiscaGameHasCheckButton(config: FaiscaGameConfig): boolean {
+  if (config.mechanic === 'planejamento') return true
   if (config.card) return false
   // Criar e achar todos têm os seus botões (Guardar e Achei todos).
   if (faiscaGameGoal(config)) return false
@@ -55,6 +56,7 @@ export function faiscaGameDecides(
   before: ActivityFaiscaGameState,
   after: ActivityFaiscaGameState,
 ): boolean {
+  if (config.mechanic === 'planejamento') return false
   if (config.card) return picked(before.choice, after.choice)
   const was = before.play
   const now = after.play

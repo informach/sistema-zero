@@ -199,7 +199,8 @@ export function desenhoDoMapa(
   nivel: FaiscaTrail['level'] = 'basico',
 ): DesenhoDoMapa {
   const largo = largura >= LARGURA_DO_MAPA_LARGO
-  if (nivel === 'financas-basico') return largo ? FINANCAS_LARGO : FINANCAS_ALTO
+  if (nivel === 'financas-basico' || nivel === 'financas-intermediario')
+    return largo ? FINANCAS_LARGO : FINANCAS_ALTO
   return largo ? LARGO : ALTO
 }
 
@@ -211,6 +212,7 @@ export const FUNDO_DO_MAPA: Readonly<Record<FaiscaTrail['level'], string>> = {
   basico: '#bfe3f7',
   intermediario: '#cdeedb',
   avancado: '#e3dcfa',
+  'financas-intermediario': '#e9eef5',
   'financas-basico': '#fff0b8',
 }
 
@@ -219,13 +221,16 @@ export const NOME_DO_NIVEL: Readonly<Record<FaiscaTrail['level'], string>> = {
   basico: 'Básico',
   intermediario: 'Intermediário',
   avancado: 'Avançado',
+  'financas-intermediario': 'Intermediário',
   'financas-basico': 'Básico',
 }
 
 /** A matéria de cada trilha: o título da barra do mapa. */
 export type FaiscaMateria = 'matematica' | 'financas'
 export function materiaDoNivel(nivel: FaiscaTrail['level']): FaiscaMateria {
-  return nivel === 'financas-basico' ? 'financas' : 'matematica'
+  return nivel === 'financas-basico' || nivel === 'financas-intermediario'
+    ? 'financas'
+    : 'matematica'
 }
 
 /** O nome curto de cada ilha, da legenda dos canvas, na ordem da trilha. */
@@ -243,7 +248,9 @@ const ILHAS_DA_FINANCAS: readonly (readonly [IlhaVisual, string])[] = [
   ['desafio', 'Desafio da Faísca'],
 ]
 export function ilhasDaLegenda(nivel: FaiscaTrail['level']) {
-  return nivel === 'financas-basico' ? ILHAS_DA_FINANCAS : ILHAS_DA_MATEMATICA
+  return nivel === 'financas-basico' || nivel === 'financas-intermediario'
+    ? ILHAS_DA_FINANCAS
+    : ILHAS_DA_MATEMATICA
 }
 export function ilhaCurta(nivel: FaiscaTrail['level'], ilha: IlhaVisual): string {
   return ilhasDaLegenda(nivel).find(([numero]) => numero === ilha)?.[1] ?? ''
@@ -298,6 +305,17 @@ export const ICONE_DA_PARADA: Readonly<Record<FaiscaTrail['level'], readonly str
     'M8 3h6v9l4 4a3 3 0 0 1-4 4l-6-6z',
     'M5 21V4M5 4h13v5H5M5 9h13v5H5',
     'M12 3l8 4v10l-8 4-8-4V7zM12 11l8-4M12 11v10M12 11L4 7',
+  ],
+  'financas-intermediario': [
+    'M3 10h18l-2 9H5zM8 10l3-6M16 10l-3-6M9 14v2M15 14v2',
+    'M3 5h18v14H3zM3 10h18M7 15h3',
+    'M3 8h7l-1-3H4zM14 8h7l-1-3h-5zM4 8v11h5V8M15 8v11h5V8',
+    'M5 12a7 6 0 1 0 14 0a7 6 0 1 0-14 0M12 6V3M8 18v3M16 18v3M19 11h2',
+    'M3 9h7v10H3zM14 9h7v10h-7M4 6h5M15 6h5',
+    'M4 5h16v15H4zM4 10h16M8 3v4M16 3v4M9 15l2 2 4-4',
+    'M3 9l9-6 9 6zM6 11v7M12 11v7M18 11v7M3 21h18',
+    'M3 19V4M3 19h18M6 14l4-6 4 4 7-8',
+    'M4 10h16v10H4zM4 10a8 6 0 0 1 16 0M4 14h16M12 12v4',
   ],
   'financas-basico': [
     'M4 8h13M14 5l3 3-3 3M20 16H7M10 13l-3 3 3 3',
