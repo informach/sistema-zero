@@ -442,6 +442,13 @@
       "when": 1797355835557,
       "tag": "0062_study_profile_pin_continuous",
       "breakpoints": true
+    },
+    {
+      "idx": 63,
+      "version": "7",
+      "when": 1797413018969,
+      "tag": "0063_guardian_invitation_groups",
+      "breakpoints": true
     }
   ]
 }

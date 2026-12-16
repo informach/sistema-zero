@@ -57,6 +57,7 @@ import { ArquipelagoProFrame } from '../arquipelago-pro-frame'
 import { EMBEDDED_STUDIO_FRAME, EmbeddedAppLoadingBody } from './embedded-app-loading'
 import { PensaMissionBlocked } from './pensa-mission-blocked'
 import { StudioFullEditor } from './studio-full-editor'
+import * as studioGallery from './studio-gallery'
 import { useCreatorPresentationState } from './use-creator-presentation-state'
 import { HostChromeAnnouncer, useHostChrome } from './use-host-chrome'
 import {
@@ -73,7 +74,7 @@ import { useKidsStudioTutor } from './use-studio-tutor'
 // O package do Estúdio é pesado (Monaco/Blockly/IndexedDB) e NÃO roda no SSR — por
 // isso carregamos a galeria DENTRO de um effect (igual ao public-player) e o
 // server renderiza só o placeholder. `mod` guarda os exports carregados.
-type StudioModule = typeof import('./studio-gallery')
+type StudioModule = typeof studioGallery
 type View =
   | { name: 'list' }
   | { name: 'editor' | 'pro'; projectId: string }
@@ -375,7 +376,10 @@ export function StudioFullClient({
       // despejá-los (Safari ~7 dias sem visita; pressão de disco). Best-effort, 1×/sessão.
       requestPersistentStorage()
       try {
-        const m = await import('./studio-gallery')
+        // A galeria chega junto com esta rota autorizada, sem esperar pela hidratação
+        // para iniciar outra rodada de downloads. O editor continua sob demanda.
+        // Deixe a limpeza de uma montagem cancelada ocorrer antes de ligar o espelho.
+        const m = await Promise.resolve(studioGallery)
         if (isCurrent && !isCurrent()) return
         // Isola o armazenamento LOCAL por PERFIL (kids): irmãos no mesmo navegador NÃO compartilham
         // a lista de projetos. ANTES de renderizar a ProjectList. Vazio (sem sessão) = store padrão.

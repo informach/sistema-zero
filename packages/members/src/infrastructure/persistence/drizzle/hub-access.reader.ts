@@ -63,7 +63,7 @@ export function createHubAccessReader(db: Database, clock: () => Date): HubAcces
                 return facts
               },
             }
-            const adultMuralUntil = async (familyIds: readonly string[]) => {
+            const adultCommunityUntil = async (familyIds: readonly string[]) => {
               if (!familyIds.length) return null
               await budget()
               const at = new Date(window.assertCurrent()).toISOString()
@@ -93,7 +93,7 @@ export function createHubAccessReader(db: Database, clock: () => Date): HubAcces
               window.assertCurrent()
               return row?.until ? Number(row.until) : null
             }
-            const result = await work({ access, controls, positive, adultMuralUntil })
+            const result = await work({ access, controls, positive, adultCommunityUntil })
             window.assertCurrent()
             return result
           },

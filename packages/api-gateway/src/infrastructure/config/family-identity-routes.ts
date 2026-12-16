@@ -95,6 +95,13 @@ export function familyIdentityGatewayRoutes(transforms: Route['transforms']): Ro
     route('auth-profile-consent-review', 'GET', '/auth/profiles/:profileId/consents/review', 120),
     // Realizador (12/12/2026): o que mudou de versão depois que a pessoa permitiu.
     route('auth-profile-consent-changes', 'GET', '/auth/profiles/:profileId/consents/changes', 120),
+    // Mesa da família, lote 3 (16/12/2026): todas as autorizações da criança numa leitura só.
+    route(
+      'auth-profile-consent-overview',
+      'GET',
+      '/auth/profiles/:profileId/consents/overview',
+      120,
+    ),
     route('auth-profile-consent-record', 'POST', '/auth/profiles/:profileId/consents', 20),
     route('auth-parent-profile-details-read', 'GET', '/auth/parents/profiles/:id/details', 120),
     route('auth-parent-profile-details-edit', 'PATCH', '/auth/parents/profiles/:id/details', 20),

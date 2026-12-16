@@ -93,18 +93,49 @@ describe.skipIf(!accessRightsDatabaseUrl)('os pedidos do Mural no Postgres', () 
     ])
   })
 
-  test('os CHECKs recusam o recado fora da recusa e a capa que não é miniatura', async () => {
+  test('o recado da aprovação (0334) fica gravado e publicar não o apaga', async () => {
+    const { pedido } = await abrir('farol', 30)
+    const aprovado = await repo().decidir({
+      profileId: perfil,
+      id: pedido.id,
+      estado: 'aprovado',
+      recado: 'Adorei o farol!',
+      agora: at(31),
+    })
+    expect(aprovado).toMatchObject({ estado: 'aprovado', recado: 'Adorei o farol!' })
+    const publicado = await repo().publicar({
+      profileId: perfil,
+      id: pedido.id,
+      playId: randomUUID(),
+      agora: at(32),
+    })
+    expect(publicado).toMatchObject({ estado: 'publicado', recado: 'Adorei o farol!' })
+  })
+
+  test('os CHECKs recusam o recado no pendente e a capa que não é miniatura', async () => {
+    // A data vai como texto com cast: o postgres.js recusa o `Date` cru num `sql` (e a recusa fazia
+    // as inserções abaixo falharem por outro motivo, não pelo CHECK).
+    const quando = at(20).toISOString()
     const insert = (values: { status: string; refusal: string | null; cover: string | null }) =>
       database.connection.db.execute(
-        sql`insert into members.mural_requests (id, profile_id, project_id, title, cover, status, refusal_note, decided_at, created_at)
-            values (${randomUUID()}::uuid, ${perfil}::uuid, ${`x-${randomUUID()}`}, 'Jogo', ${values.cover}, ${values.status}, ${values.refusal}, ${at(20)}, ${at(20)})`,
+        values.status === 'pendente'
+          ? sql`insert into members.mural_requests (id, profile_id, project_id, title, cover, status, refusal_note, created_at)
+              values (${randomUUID()}::uuid, ${perfil}::uuid, ${`x-${randomUUID()}`}, 'Jogo', ${values.cover}, ${values.status}, ${values.refusal}, ${quando}::timestamptz)`
+          : sql`insert into members.mural_requests (id, profile_id, project_id, title, cover, status, refusal_note, decided_at, created_at)
+              values (${randomUUID()}::uuid, ${perfil}::uuid, ${`x-${randomUUID()}`}, 'Jogo', ${values.cover}, ${values.status}, ${values.refusal}, ${quando}::timestamptz, ${quando}::timestamptz)`,
       )
     // `execute` devolve a consulta (thenable), e o `rejects` pede uma Promise de verdade.
+    // 23514: a recusa é do CHECK, não de outro erro da consulta.
     for (const values of [
-      { status: 'aprovado', refusal: 'não', cover: null },
+      { status: 'pendente', refusal: 'não', cover: null },
+      { status: 'aprovado', refusal: '', cover: null },
       { status: 'recusado', refusal: null, cover: 'https://fora.test/capa.png' },
       { status: 'inventado', refusal: null, cover: null },
     ])
-      await expect(Promise.resolve().then(() => insert(values))).rejects.toThrow()
+      await expect(Promise.resolve().then(() => insert(values))).rejects.toMatchObject({
+        cause: { code: '23514' },
+      })
+    // O recado na aprovação passa (desde a 0334).
+    await insert({ status: 'aprovado', refusal: 'Adorei!', cover: null })
   })
 })

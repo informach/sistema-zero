@@ -1,5 +1,24 @@
 # CLAUDE.md — @sistemazero/member-shell
 
+## Convite de várias crianças e quem sugeriu (16/12/2026, Mesa da família, lote 3)
+
+`routes/guardian-management.ts`: a emissão repassa `profileIds` (o schema do core valida) e devolve
+`invitations`; a prévia devolve `profiles`; o aceite agora confere a resposta pelo
+`GuardianInvitationAcceptedSchema` do core (com `profiles` opcional; antes era um schema local
+estrito que recusaria o campo); a gestão repassa `guardians[].acceptedAt`. `routes/activity-player.ts`
+repassa `suggestedByName` das sugestões (pelo schema do core). Testes: casos "lote 3" de
+`tests/guardian-management-route.test.ts` e `tests/guardian-library-routes.test.ts`.
+
+## Todas as autorizações da criança (16/12/2026, Mesa da família, lote 3)
+
+`routes/parent-consents.ts`: `createParentConsentOverviewRoute` (GET, sem query) lê
+`/auth/profiles/:id/consents/overview` com a sessão do documento (`x-sz-session`) e as frases das
+autorizações (`upstreamError`: 404 "Estas autorizações não estão disponíveis para sua conta", 503
+"Não conseguimos confirmar as autorizações agora"); a resposta passa pelo
+`ParentConsentOverviewSchema` e tem de ser da criança pedida. No Família:
+`familyConsentOverview` (`src/server/guardian-management.ts`) e
+`/api/familia/children/[id]/consents/overview`. Teste: `tests/parent-consents-route.test.ts`.
+
 ## Ouvir redondo: `ZappyOuvirButton compacto` (15/12/2026)
 
 - `compacto` mostra só o alto-falante num círculo de 48 px (`size-12`); a palavra "Ouvir" (ou
@@ -2282,7 +2301,9 @@ O jogo mora em pacotes próprios (`docs/arquipelago.md`); aqui só fica a porta 
   NOME pelo id e tira quem não está na lista; Auth fora ou resposta fora do contrato → 502.
   `arquipelagoCasaDoIrmao` (GET `:id` uuid) é repasse. As duas sem cache; `/irmaos` e
   `/irmaos/<uuid>/casa` no host (`caminhoDoJogo`). `arquipelagoPermissoesDaFamilia`
-  (GET/PUT, corpo pequeno) é repasse. `arquipelagoCliente` (GET
+  (GET/PUT, corpo pequeno) é repasse. Desde 16/12/2026 (permissões por criança) repassa
+  `?porCrianca=1` e o `perfilId` do corpo, e tira do corpo o `porCrianca` devolvido (lê até 8 KB;
+  o resto precisa caber em 1 KB, o teto do gateway). `arquipelagoCliente` (GET
   `/api/arquipelago/cliente/:arquivo`) repassa o cliente compilado na mesma origem, só nomes do
   build (`.js`, `.js.map`, `.glb`, `.json`), com o IP de quem pediu e só os cabeçalhos de cache.
   Desafios (27/10/2026): `arquipelagoDesafios` (GET, `?ilha=` conferida), `arquipelagoDesafio`

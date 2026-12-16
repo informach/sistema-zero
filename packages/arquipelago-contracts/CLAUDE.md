@@ -5,6 +5,15 @@ Estado canônico em [docs/arquipelago-estado-atual.md](../../docs/arquipelago-es
 Schemas históricos continuam imutáveis. Menções a V11, V18 e outras versões nas seções datadas
 explicam sua introdução, não a versão atual da resposta.
 
+## Permissões por criança (16/12/2026, Mesa da família, lote 3)
+
+`familia.ts`: `PermissoesDaFamiliaSchema` NÃO mudou (estrito, três campos: as telas de antes leem
+e devolvem com ele, e `keyof PermissoesDaFamilia` são só os interruptores). Novos:
+`PermissoesDaCriancaSchema` (os três e `perfilId`), `PermissoesDaFamiliaPorCriancaSchema` (a
+resposta de `?porCrianca=1`: a família e `porCrianca` opcional, até 20, sem repetir),
+`PedidoDePermissoesSchema` (o PUT: `perfilId` opcional; `porCrianca` aceito e ignorado) e
+`permissoesDaCrianca` (a da criança, ou a da família sem uma). Testes em `tests/familia.test.ts`.
+
 ## O degrau da família (29/11/2026, Famílias e Escolas, lote 12)
 
 `DegrauDosMembrosSchema` (`membros.ts`): `{degrau, planoCompleto}` de

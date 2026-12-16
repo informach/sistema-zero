@@ -26,7 +26,7 @@ type ConsentHttpActor =
 export function parentConsentsRoutes(deps: {
   service: Pick<
     ConsentService,
-    'review' | 'record' | 'reviewAsSupport' | 'recordAsSupport' | 'changes'
+    'review' | 'record' | 'reviewAsSupport' | 'recordAsSupport' | 'changes' | 'overview'
   >
   internalToken: string | undefined
 }) {
@@ -74,6 +74,21 @@ export function parentConsentsRoutes(deps: {
           if (author.kind !== 'parent')
             throw new ForbiddenError('Use a sessão do responsável na área dos pais.')
           return deps.service.changes(
+            { userId: author.userId, sessionId: author.sessionId },
+            params.id,
+          )
+        },
+        { params: t.Object({ id }) },
+      )
+      // Mesa da família, lote 3 (16/12/2026): a aba Autorizações lê tudo de uma vez.
+      .get(
+        '/auth/profiles/:id/consents/overview',
+        async ({ params, headers, set }) => {
+          set.headers['cache-control'] = 'private, no-store'
+          const author = actor(headers)
+          if (author.kind !== 'parent')
+            throw new ForbiddenError('Use a sessão do responsável na área dos pais.')
+          return deps.service.overview(
             { userId: author.userId, sessionId: author.sessionId },
             params.id,
           )

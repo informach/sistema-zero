@@ -1,4 +1,4 @@
-import type { PermissoesDaFamilia } from '@sistemazero/arquipelago-contracts'
+import type { PermissoesDaCrianca, PermissoesDaFamilia } from '@sistemazero/arquipelago-contracts'
 
 /** O tempo livre de uma criança numa janela de dias: a soma e em quantos dias ela jogou. */
 export interface TempoNaJanela {
@@ -50,10 +50,25 @@ export interface RepositorioDaFamilia {
   ): Promise<Map<string, AparenciaAplicada[]>>
   /** O salvamento cru de cada perfil (quem não tem fica de fora do mapa). */
   salvamentos(perfis: readonly string[]): Promise<Map<string, unknown>>
+  /** A regra da família; `null` = nada gravado (vale `PERMISSOES_PADRAO`). */
   lerPermissoes(contaId: string): Promise<PermissoesDaFamilia | null>
   gravarPermissoes(
     contaId: string,
     permissoes: PermissoesDaFamilia,
     agora: Date,
   ): Promise<PermissoesDaFamilia>
+  /**
+   * As escolhas próprias das crianças desta conta (16/12/2026, Mesa da família, lote 3). Com
+   * `perfis`, só as deles; sem, as da conta, das mais recentes, até `PERFIS_DA_FAMILIA_MAXIMO`.
+   * Criança sem linha segue a família.
+   */
+  lerPermissoesDasCriancas(
+    contaId: string,
+    perfis?: readonly string[],
+  ): Promise<PermissoesDaCrianca[]>
+  gravarPermissoesDaCrianca(
+    contaId: string,
+    permissoes: PermissoesDaCrianca,
+    agora: Date,
+  ): Promise<PermissoesDaCrianca>
 }

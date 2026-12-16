@@ -1,4 +1,4 @@
-import type { PermissoesDaFamilia } from '@sistemazero/arquipelago-contracts'
+import type { PermissoesDaCrianca, PermissoesDaFamilia } from '@sistemazero/arquipelago-contracts'
 import type {
   AparenciaAplicada,
   RepositorioDaFamilia,
@@ -9,6 +9,8 @@ import type { RepositorioEmMemoria } from './memoria'
 /** A família em memória, lendo o mesmo repositório do jogo em memória (salvamento, tempo, conta). */
 export class FamiliaEmMemoria implements RepositorioDaFamilia {
   readonly permissoes = new Map<string, PermissoesDaFamilia>()
+  /** As escolhas próprias das crianças, por `conta|perfil` (16/12/2026). */
+  readonly permissoesDasCriancas = new Map<string, PermissoesDaCrianca>()
   /** O fim de cada sessão com tempo contado, por perfil (os testes põem à mão). */
   readonly sessoes = new Map<string, Date[]>()
 
@@ -70,6 +72,19 @@ export class FamiliaEmMemoria implements RepositorioDaFamilia {
 
   async gravarPermissoes(contaId: string, p: PermissoesDaFamilia) {
     this.permissoes.set(contaId, { ...p })
+    return { ...p }
+  }
+
+  async lerPermissoesDasCriancas(contaId: string, perfis?: readonly string[]) {
+    return [...this.permissoesDasCriancas]
+      .filter(
+        ([chave, c]) => chave.startsWith(`${contaId}|`) && (!perfis || perfis.includes(c.perfilId)),
+      )
+      .map(([, c]) => ({ ...c }))
+  }
+
+  async gravarPermissoesDaCrianca(contaId: string, p: PermissoesDaCrianca) {
+    this.permissoesDasCriancas.set(`${contaId}|${p.perfilId}`, { ...p })
     return { ...p }
   }
 }

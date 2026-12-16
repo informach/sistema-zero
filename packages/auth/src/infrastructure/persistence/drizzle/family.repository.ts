@@ -189,6 +189,8 @@ export class DrizzleFamilyRepository implements FamilyRepository {
           state: profileGuardians.state,
           permissions: profileGuardians.permissions,
           authorizationVersion: profileGuardians.authorizationVersion,
+          acceptedAt: profileGuardians.acceptedAt,
+          startsAt: profileGuardians.startsAt,
         })
         .from(profileGuardians)
         .leftJoin(users, eq(users.id, profileGuardians.userId))
@@ -260,8 +262,10 @@ export class DrizzleFamilyRepository implements FamilyRepository {
         currentIds = new Set(currentGuardians.map((guardian) => guardian.userId))
       const selectedGuardians = guardians
           .slice(0, request.limit)
-          .map(({ firstName, lastName, ...guardian }) => ({
+          .map(({ firstName, lastName, acceptedAt, startsAt, ...guardian }) => ({
             ...guardian,
+            // Quando a guarda começou: o aceite ou, sem aceite (o principal preservado), o início.
+            acceptedAt: (acceptedAt ?? startsAt).toISOString(),
             current: currentIds.has(guardian.userId),
             label: [firstName, lastName].filter(Boolean).join(' ').trim() || 'Responsável removido',
           })),

@@ -43,3 +43,20 @@ test('sem bloco de Canvas 3D não conta, nem com "sz_t3d_" escrito num campo de 
     false,
   )
 })
+
+// 16/12/2026: na mesa 3D da Cena Viva, as peças do Molda são personagens. Antes a janela
+// "Trazer do Molda" desligava o modelo ("Instale o Jogo 3D…") justo nesse projeto.
+const cena = (palco: '2d' | '3d' | undefined, installed = true) =>
+  ({
+    installedExtensions: installed ? [{ id: 'cena-viva', version: '0.2.0', installedAt: 1 }] : [],
+    files: { 'script.js': '' },
+    blocksState: palco ? { szCenaViva: { palco } } : {},
+  }) as never
+
+test('a Cena Viva na mesa 3D consome modelos; no palco 2D, não', () => {
+  expect(projectHas3DConsumer(cena('3d'))).toBe(true)
+  expect(projectHas3DConsumer(cena('2d'))).toBe(false)
+  expect(projectHas3DConsumer(cena(undefined))).toBe(false)
+  // A chave sozinha, sem a extensão instalada, não abre a porta.
+  expect(projectHas3DConsumer(cena('3d', false))).toBe(false)
+})

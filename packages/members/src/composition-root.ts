@@ -1975,6 +1975,7 @@ export async function createApplication(env: Env): Promise<Application> {
     journeyAuthority: new LearningJourneyCourseAuthority(courseExecution.authorization),
     guardianAuthority,
     learnerSubject,
+    adultNames: authGateway,
   })
   // P1-02: fontes da família para a criação de perfil, só com a gestão familiar atestada (D2).
   const familyAccessAuthority =
@@ -2113,6 +2114,7 @@ export async function createApplication(env: Env): Promise<Application> {
         authority: guardianAuthority,
         pedidos: pedidosMural,
         clock,
+        ...(authGateway ? { identidades: authGateway } : {}),
       }),
       internalToken: env.INTERNAL_API_TOKEN,
     },

@@ -48,17 +48,13 @@ const PedidoBody = t.Object(
   },
   { additionalProperties: false },
 )
+// O recado curto vale nas duas decisões (no aprovar desde 16/12/2026); o core confere o resto.
+const Recado = t.Optional(
+  t.Union([t.String({ minLength: 1, maxLength: PEDIDO_MURAL_RECADO_MAX }), t.Null()]),
+)
 const DecisaoBody = t.Union([
-  t.Object({ decisao: t.Literal('aprovar') }, { additionalProperties: false }),
-  t.Object(
-    {
-      decisao: t.Literal('recusar'),
-      recado: t.Optional(
-        t.Union([t.String({ minLength: 1, maxLength: PEDIDO_MURAL_RECADO_MAX }), t.Null()]),
-      ),
-    },
-    { additionalProperties: false },
-  ),
+  t.Object({ decisao: t.Literal('aprovar'), recado: Recado }, { additionalProperties: false }),
+  t.Object({ decisao: t.Literal('recusar'), recado: Recado }, { additionalProperties: false }),
 ])
 const semFiltros = (request: Request) => {
   if (new URL(request.url).searchParams.size > 0)

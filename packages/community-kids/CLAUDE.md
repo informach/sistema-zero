@@ -1,5 +1,11 @@
 # CLAUDE.md — @sistemazero/community-kids
 
+## Recado do adulto no pedido aprovado do Mural (Mesa da família, lote 3, 16/12/2026)
+
+`SeusPedidos` (`components/kids/explorador/mural-mostrar.tsx`) mostra o recado do adulto também no
+pedido aprovado e no publicado: "Recado de um adulto da sua família: “…”" (só quando há recado). A
+recusa segue igual (o recado ou `RECADO_PADRAO_DA_RECUSA`). Teste: `tests/explorador-mural.test.tsx`.
+
 ## Aprender da Faísca redesenhado (canvas de 15/12/2026)
 
 - Canvas "Aprender da Faísca: problemas e proposta" (artifact RkLbK4q6AJWVDoWNxfpcpB). Na Faísca,
