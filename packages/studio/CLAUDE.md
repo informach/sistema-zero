@@ -51,6 +51,30 @@ bloco novo chega a quem já tinha o pacote; TIRAR um bloco exige versão nova. C
   o endereço curto a catraca ficou em **69.984** (teto 73.150 mantido). O teste confere que o
   endereço volta à mesma imagem. O `svgDataUrl` do core não mudou (o Pensa e as telas usam).
 
+## Trazer um cenário: o + da fileira Cenários (16/12/2026)
+
+Pedido dela (o anexo com o + tracejado no fim dos Cenários). Só no palco 2D, só para quem edita.
+- **`ProjectAsset.background?: true`** marca um desenho FUNDO (só em imagem; o saneador de lista
+  fechada a preserva, o `addAsset`/`updateAssetImage` a aceitam, `addPintaCreationToProject(…,
+  {background})`). Nasce quando o Pinta traz um desenho com o papel `background` (por qualquer
+  caminho) e quando a criança escolhe pelo + dos Cenários. A Cena Viva trata como cenário o que
+  `isCenaSceneAsset` diz (`assetPicture.ts`: `scene` do Pinta Cenários OU `background`): o menu de
+  cenário dos blocos o oferece, o de quem faz e a bandeja do + dos personagens não.
+- **O caminho:** o + (`data-sz-cena-trazer-cenario`, `CenaArrumacao.tsx`) diz "Qual cenário?",
+  guarda os cenários de antes e pede `libraryImportPending: 'pinta-cenario'`. O `AssetsPanel`
+  abre o `PintaImportDialog` com `purpose="cenario"`: título "Trazer um cenário do Pinta", só os
+  papéis fundo e mapa, botão "Usar como cenário"; o desenho já no projeto só ganha a marca (sem
+  trazer de novo). Trazido, a janela do Pinta e a dos materiais fecham juntas, e o painel põe o
+  cenário NOVO como o do começo (`{acao: 'inicio'}` na fila de sempre). Fechar sem trazer desiste
+  (um desenho de depois não troca o começo).
+- Os Cenários quebram linha com 5 por linha (os 4 prontos e o +): um cenário a mais não alarga a
+  coluna nem empurra o + dos personagens para baixo.
+- ⚠️ Como o `capture`: um Estúdio de antes desta versão descarta a marca ao sanear (o cenário volta
+  a aparecer como personagem lá). Só a marca some; a imagem fica.
+- Testes: `CenaArrumacao.test.tsx` (o +, a escolha, a desistência), `PintaImportDialog.cases.tsx`
+  (o filtro, a marca, o já no projeto), `__tests__/sceneAssets.test.ts` (os menus dos blocos),
+  `projectAssets.test.ts` e `editableProjectValidation.test.ts` (ida e volta do disco).
+
 ## Blocos, palco e Estúdio da Faísca no desenho do canvas "Cena Viva: blocos e palco redesenhados" (15/12/2026)
 
 Decisão dela: blocos, palco e o Estúdio inteiro iguais ao canvas, com tudo branco no bloco (figura e

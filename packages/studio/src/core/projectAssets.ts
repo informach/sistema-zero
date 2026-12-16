@@ -172,6 +172,12 @@ export interface ProjectAsset {
    * servidores recusam tornar público um projeto com ela (`core/studio/recorded-voice`).
    */
   capture?: 'microphone'
+  /**
+   * O desenho é um FUNDO (16/12/2026, "trazer um cenário" da Cena Viva): um fundo do Pinta
+   * (papel `background`) ou o que a criança trouxe pelo + da fileira de Cenários. Só em imagem.
+   * A Cena Viva o lista entre os cenários, não entre os personagens.
+   */
+  background?: true
   /** Quando veio da biblioteca embutida (starter pack) ou da pessoal (`personal:<id>`). */
   libId?: string
   /**
@@ -657,6 +663,7 @@ export function sanitizeProjectAssets(
       source,
       // A marca da fala gravada (só em som): é o único sinal da voz da criança que o servidor lê.
       ...(kind === 'audio' && a.capture === 'microphone' ? { capture: 'microphone' as const } : {}),
+      ...(kind === 'image' && a.background === true ? { background: true as const } : {}),
       ...(pintaImage ? { pintaImage } : {}),
       ...(regional ? { regional } : {}),
     }

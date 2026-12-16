@@ -1,15 +1,15 @@
-import { type JSX, useMemo, useState } from 'react'
+import { type JSX, useEffect, useMemo, useState } from 'react'
 import { cn } from '#ui'
 import { speak, speechAvailable } from '../../core/deviceSpeech'
 import { javaScriptProject } from '../../core/editableProject'
 import type { ProjectAsset } from '../../core/projectAssets'
 import { useProjectStore } from '../../state/projectStore'
-import { useUIStoreApi } from '../../state/uiStore'
+import { useUIStore, useUIStoreApi } from '../../state/uiStore'
 import { useStudioConfig } from '../../studio/config'
 import { useStudioExecution } from '../../studio/observation'
 import { cenaActorUsage, cenaStageOf } from './arrumacao'
 import { CENA_READY_ART, cenaReadyArt, cenaReadyArtOfKind, svgDataUrl } from './art'
-import { cenaAssetPicture } from './assetPicture'
+import { cenaAssetPicture, isCenaSceneAsset } from './assetPicture'
 import { isCenaName } from './catalog'
 import { CENA_MAX_CAST } from './stage'
 
@@ -51,7 +51,9 @@ function candidates(assets: readonly ProjectAsset[], table: boolean): Figure[] {
       src: svgDataUrl(art.svg),
     })),
     ...assets
-      .filter((asset) => asset.kind === 'image' && !asset.scene && isCenaName(asset.name))
+      .filter(
+        (asset) => asset.kind === 'image' && !isCenaSceneAsset(asset) && isCenaName(asset.name),
+      )
       .map((asset) => ({ value: asset.name, label: asset.name, src: cenaAssetPicture(asset) })),
     ...(table
       ? assets
@@ -70,7 +72,7 @@ function sceneFigures(assets: readonly ProjectAsset[]): Figure[] {
       src: svgDataUrl(art.svg),
     })),
     ...assets
-      .filter((asset) => asset.kind === 'image' && asset.scene && isCenaName(asset.name))
+      .filter((asset) => isCenaSceneAsset(asset) && isCenaName(asset.name))
       .map((asset) => ({ value: asset.name, label: asset.name, src: asset.dataUrl })),
   ]
 }
@@ -92,6 +94,14 @@ export function CenaArrumacao(): JSX.Element | null {
   const execution = useStudioExecution()
   const [trayOpen, setTrayOpen] = useState(false)
   const [asking, setAsking] = useState<string | null>(null)
+  // O + dos Cenários: os cenários de antes de abrir o Pinta. O que aparecer de novo vira o cenário
+  // do começo; fechar a janela sem trazer nada desiste (`opened`: a janela já abriu uma vez).
+  const [waitingScene, setWaitingScene] = useState<{
+    projectId: string
+    before: readonly string[]
+    opened: boolean
+  } | null>(null)
+  const showAssets = useUIStore((s) => s.showAssets)
   const words = !config.faisca
   const projectId = project?.id ?? null
   const blocksState = project?.blocksState
@@ -102,6 +112,27 @@ export function CenaArrumacao(): JSX.Element | null {
     () => (chosen ? cenaActorUsage(blocksState, chosen) : null),
     [blocksState, chosen],
   )
+  const sceneValues = sceneFigures(assets)
+    .map((figure) => figure.value)
+    .join('\n')
+  useEffect(() => {
+    if (!waitingScene) return
+    if (waitingScene.projectId !== projectId) {
+      setWaitingScene(null)
+      return
+    }
+    const fresh = sceneValues.split('\n').find((value) => !waitingScene.before.includes(value))
+    if (fresh) {
+      setWaitingScene(null)
+      say(fresh)
+      const request = { acao: 'inicio', cena: fresh }
+      ui.setState((state) => ({
+        cenaStageRequests: [...state.cenaStageRequests, { projectId, request }],
+      }))
+    } else if (showAssets && !waitingScene.opened)
+      setWaitingScene({ ...waitingScene, opened: true })
+    else if (!showAssets && waitingScene.opened) setWaitingScene(null)
+  }, [waitingScene, projectId, sceneValues, showAssets, ui])
   if (!projectId || !stage) return null
   const readOnly = execution.editingAccess === 'observer'
   const table = stage.palco === '3d'
@@ -156,6 +187,11 @@ export function CenaArrumacao(): JSX.Element | null {
         : { showAssets: true, assetsTab: 'images', libraryImportPending: 'pinta' },
     )
   }
+  const bringScene = () => {
+    say('Qual cenário?')
+    setWaitingScene({ projectId, before: sceneValues.split('\n'), opened: false })
+    ui.setState({ showAssets: true, assetsTab: 'images', libraryImportPending: 'pinta-cenario' })
+  }
 
   return (
     <section
@@ -193,15 +229,7 @@ export function CenaArrumacao(): JSX.Element | null {
                   setTrayOpen((open) => !open)
                 }}
               >
-                <svg viewBox="0 0 24 24" width="34" height="34" aria-hidden="true">
-                  <path
-                    d="M12 5v14M5 12h14"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="2.5"
-                    strokeLinecap="round"
-                  />
-                </svg>
+                <PlusIcon />
               </button>
             ) : null}
           </div>
@@ -250,6 +278,17 @@ export function CenaArrumacao(): JSX.Element | null {
                   }}
                 />
               ))}
+              {!readOnly ? (
+                <button
+                  type="button"
+                  className="sz-cena-thumb sz-cena-thumb--add sz-cena-thumb--wide"
+                  aria-label="Trazer um cenário"
+                  data-sz-cena-trazer-cenario=""
+                  onClick={bringScene}
+                >
+                  <PlusIcon />
+                </button>
+              ) : null}
             </div>
           </div>
         ) : null}
@@ -369,6 +408,20 @@ function Thumb({
       {figure.src ? <img src={figure.src} alt="" draggable={false} /> : null}
       {words ? <span className="sz-cena-thumb__word">{figure.label}</span> : null}
     </button>
+  )
+}
+
+function PlusIcon(): JSX.Element {
+  return (
+    <svg viewBox="0 0 24 24" width="34" height="34" aria-hidden="true">
+      <path
+        d="M12 5v14M5 12h14"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="2.5"
+        strokeLinecap="round"
+      />
+    </svg>
   )
 }
 

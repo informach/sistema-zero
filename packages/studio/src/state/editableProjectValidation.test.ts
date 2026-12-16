@@ -85,3 +85,24 @@ test('a fala gravada pela criança volta do disco com a marca do microfone (abri
     project.assets,
   )
 })
+
+test('o cenário trazido pelo + da Cena Viva volta do disco com a marca de fundo', async () => {
+  const project = {
+    ...createEmptyProject('fundo', 'Cena'),
+    assets: [
+      {
+        id: 'c1',
+        name: 'castelo',
+        kind: 'image' as const,
+        source: 'upload' as const,
+        background: true as const,
+        dataUrl: 'data:image/png;base64,AAAA',
+      },
+    ],
+  }
+  const read = await prepareEditableStudioProject(JSON.parse(JSON.stringify(project)))
+  expect(read?.assets).toEqual(project.assets)
+  expect((await prepareEditableStudioProject(JSON.parse(JSON.stringify(read))))?.assets).toEqual(
+    project.assets,
+  )
+})
