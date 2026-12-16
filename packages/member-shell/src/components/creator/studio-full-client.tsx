@@ -54,10 +54,12 @@ import { createStudioCloudTransport } from '../../lib/studio-cloud-transport'
 import { authorizeJavaScriptCreation } from '../../lib/studio-javascript-creation'
 import { studioPresentationForTier } from '../../lib/studio-presentation'
 import { ArquipelagoProFrame } from '../arquipelago-pro-frame'
+import { NaoAbriuDaFaixa } from '../estados/estados-da-faixa'
 import { EMBEDDED_STUDIO_FRAME, EmbeddedAppLoadingBody } from './embedded-app-loading'
 import { PensaMissionBlocked } from './pensa-mission-blocked'
 import { StudioFullEditor } from './studio-full-editor'
 import * as studioGallery from './studio-gallery'
+import { VozDoZappyNoEstudio } from './studio-zappy-voice'
 import { useCreatorPresentationState } from './use-creator-presentation-state'
 import { HostChromeAnnouncer, useHostChrome } from './use-host-chrome'
 import {
@@ -684,35 +686,43 @@ export function StudioFullClient({
     },
     [precisaPrepararAbertura, preparePensaOpen],
   )
-  // "Fazer no Estúdio" (Pensa Faísca): a faixa "Minha ideia" relê o quadro. Falha na leitura só
-  // deixa o projeto sem a faixa; o jogo abre igual.
+  // "Fazer no Estúdio" (Pensa Faísca): a faixa "Minha ideia" relê o quadro. Quadro que não é uma
+  // ideia da Faísca: sem faixa. Falha de rede ou do servidor: a faixa diz "Sua ideia não veio
+  // agora" com "Tentar de novo" (canvas "Estados da Faísca, parte 2"); o jogo abre igual.
   const ideaProjectId =
     !taskId && pensaIdeaMatchesProject(ideaBoardId, initialProjectId) ? initialProjectId : null
   const [loadedIdea, setLoadedIdea] = useState<{
-    story: PensaFaiscaStory
+    story: PensaFaiscaStory | 'failed'
     boardId: string
     viewerId: string | null
   } | null>(null)
+  const [ideaAttempt, setIdeaAttempt] = useState(0)
   const ideaStory =
     loadedIdea && loadedIdea.boardId === ideaBoardId && loadedIdea.viewerId === viewerId
       ? loadedIdea.story
       : null
   useEffect(() => {
     if (!ideaProjectId || !ideaBoardId) return
+    void ideaAttempt
     const controller = new AbortController()
-    void loadPensaIdeaStory(ideaBoardId, viewerId, controller.signal)
-      .then((story) => {
+    void loadPensaIdeaStory(ideaBoardId, viewerId, controller.signal).then(
+      (story) => {
         if (!controller.signal.aborted)
           setLoadedIdea(story ? { story, boardId: ideaBoardId, viewerId } : null)
-      })
-      .catch(() => {})
+      },
+      () => {
+        if (!controller.signal.aborted)
+          setLoadedIdea({ story: 'failed', boardId: ideaBoardId, viewerId })
+      },
+    )
     return () => controller.abort()
-  }, [ideaProjectId, ideaBoardId, viewerId])
+  }, [ideaProjectId, ideaBoardId, viewerId, ideaAttempt])
   const pensaIdea = useMemo(
     () =>
       ideaStory && ideaProjectId && ideaBoardId
         ? {
-            story: ideaStory,
+            story: ideaStory === 'failed' ? null : ideaStory,
+            ...(ideaStory === 'failed' ? { retry: () => setIdeaAttempt((n) => n + 1) } : {}),
             projectId: ideaProjectId,
             sync: async () => {
               if (cloud?.supported) await cloud.confirm(ideaProjectId, { timeoutMs: 12000 })
@@ -766,6 +776,7 @@ export function StudioFullClient({
   // dimensionam por `h-full` contando com isso.
   return (
     <div className={EMBEDDED_STUDIO_FRAME}>
+      <VozDoZappyNoEstudio />
       {taskHandoffStatus === 'error' ||
       // Missão de outra pessoa: depois de reler o guia, a tela certa é a da missão bloqueada
       // (com "Voltar ao plano"), e não o erro da abertura.
@@ -840,18 +851,24 @@ export function StudioFullClient({
           </div>
         </div>
       ) : loadError ? (
-        <div className="grid h-full place-items-center p-6 text-center">
-          <div className="flex max-w-sm flex-col items-center gap-3">
-            <p className="font-semibold">Não consegui carregar o Estúdio.</p>
-            <button
-              type="button"
-              onClick={() => void loadStudio()}
-              className="inline-flex min-h-11 items-center gap-2 rounded-full bg-primary px-4 font-bold text-primary-foreground"
-            >
-              <RefreshCw className="size-4" /> Tentar de novo
-            </button>
-          </div>
-        </div>
+        <NaoAbriuDaFaixa
+          ferramenta="estudio"
+          tentarDeNovo={() => void loadStudio()}
+          padrao={
+            <div className="grid h-full place-items-center p-6 text-center">
+              <div className="flex max-w-sm flex-col items-center gap-3">
+                <p className="font-semibold">Não consegui carregar o Estúdio.</p>
+                <button
+                  type="button"
+                  onClick={() => void loadStudio()}
+                  className="inline-flex min-h-11 items-center gap-2 rounded-full bg-primary px-4 font-bold text-primary-foreground"
+                >
+                  <RefreshCw className="size-4" /> Tentar de novo
+                </button>
+              </div>
+            </div>
+          }
+        />
       ) : openingProject === 'error' ? (
         <div className="grid h-full place-items-center p-6 text-center">
           <div className="flex max-w-md flex-col gap-3">
@@ -885,7 +902,7 @@ export function StudioFullClient({
           </div>
         </div>
       ) : openingProject === 'loading' ? (
-        <EmbeddedAppLoadingBody label="Abrindo seu jogo…" />
+        <EmbeddedAppLoadingBody label="Abrindo seu jogo…" ferramenta="estudio" />
       ) : // Espera do guia da tarefa (deep link do Pensa) e espera do pacote viram
       // UMA só: os dois correm em paralelo, e mostrar dois textos diferentes em
       // sequência fazia `/estudio?missao=` ter uma tela a mais.
@@ -893,7 +910,7 @@ export function StudioFullClient({
       // nova NÃO troca o editor pela tela de carregamento: canvas, desfazer e posição ficam
       // (ver `useStudioTaskHandoff`).
       (taskHandoffStatus === 'loading' && !taskHandoff) || mod === null ? (
-        <EmbeddedAppLoadingBody label="Carregando o Estúdio…" />
+        <EmbeddedAppLoadingBody label="Carregando o Estúdio…" ferramenta="estudio" />
       ) : (
         // A moldura é BLOCO e a lista/o editor se dimensionam por `h-full`; o Provider
         // não é elemento DOM, então nada entra no fluxo. A região viva do selo fica no

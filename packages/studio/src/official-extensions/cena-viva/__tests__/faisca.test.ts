@@ -8,6 +8,7 @@ import { cenaVivaBlocks } from '../blocks'
 import { CENA_DRAWERS } from '../catalog'
 import {
   cenaBlockSpeech,
+  cenaBlockSpeechIsFixed,
   cenaDrawerCss,
   cenaDrawerSpeech,
   cenaRegularCategory,
@@ -66,6 +67,18 @@ describe('editor no jeito da faixa Faísca', () => {
     expect(cenaBlockSpeech('sz_js_console_log_text', {})).toBeNull()
     expect(cenaDrawerSpeech('Mover')).toBe('Mover: andar, pular e ir até.')
     expect(cenaDrawerSpeech('Programação')).toBeNull()
+  })
+
+  test('voz do Zappy: a fala do bloco só é fixa sem nome que a criança escreveu', () => {
+    // Ações e escolhas: rótulos do catálogo.
+    expect(cenaBlockSpeechIsFixed('sz_cv_andar', { SETA: 'direita', CASAS: '2' })).toBe(true)
+    // Chapéu com arte pronta, com o Zappy do começo ou sem ninguém: fixa.
+    expect(cenaBlockSpeechIsFixed('sz_frame_cv_tocar', { QUEM: 'pronta:lampada' })).toBe(true)
+    expect(cenaBlockSpeechIsFixed('sz_frame_cv_tocar', { QUEM: 'zappy' })).toBe(true)
+    expect(cenaBlockSpeechIsFixed('sz_frame_cv_tocar', {})).toBe(true)
+    // ⚠️ Chapéu com um desenho do projeto: o nome foi a criança que deu, fica no aparelho.
+    expect(cenaBlockSpeechIsFixed('sz_frame_cv_tocar', { QUEM: 'meu-gatinho' })).toBe(false)
+    expect(cenaBlockSpeechIsFixed('sz_frame_cv_tocar', { QUEM: 'pronta:inventada' })).toBe(false)
   })
 
   test('tocar para encaixar reconhece chapéus e comandos', () => {

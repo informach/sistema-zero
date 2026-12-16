@@ -229,6 +229,10 @@ describe('o menu do Família na Mesa da família (15/12/2026)', () => {
     expect(active('/comunidade/mural')).toEqual(['Comunidade'])
     expect(active('/criador/abc')).toEqual(['Comunidade'])
     expect(active('/ranking')).toEqual(['Comunidade'])
+    // Mesa da família, lote 5: o Tema do mês, a conversa e o endereço antigo do Tema.
+    expect(active('/comunidade/tema-do-mes')).toEqual(['Comunidade'])
+    expect(active('/comunidade/conversas/abc')).toEqual(['Comunidade'])
+    expect(active('/desafios')).toEqual(['Comunidade'])
     expect(active('/minha-familia')).toEqual(['Minha família'])
     expect(active('/conta/compras')).toEqual([])
   })

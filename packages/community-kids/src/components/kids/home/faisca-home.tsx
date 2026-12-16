@@ -20,6 +20,7 @@ import type { HomeAction, HomeCreation, homeModel } from '@/lib/home-model'
 import type { MyCourseView } from '@/lib/types'
 import { brilho, casas, cenaComposta } from '../faisca/cena-art'
 import { FaiscaApoios } from '../faisca/faisca-apoios'
+import { FaiscaPedacoNaoVeio } from '../faisca/faisca-estados'
 import {
   corDa,
   FAISCA_COR,
@@ -32,7 +33,9 @@ import {
 import { KidsMascot } from '../mascot'
 import { ToolArt } from '../tool-art'
 import { FaiscaPorta } from './faisca-porta'
-import { HomeRetry } from './home-retry'
+
+/** Um pedaço do Início não veio (estados da Faísca, 16/12/2026). */
+export const UMA_PARTE_NAO_VEIO = 'Uma parte não veio agora.'
 
 /**
  * O Início da Faísca (proposta visual de 11/12/2026, redesenhado em 15/12/2026 pelo canvas
@@ -73,16 +76,16 @@ export function FaiscaHome({
     <div className="flex flex-col gap-8 md:gap-10">
       <FaiscaCabecalho
         titulo={greeting}
-        fala={[greeting, fala, 'Aprender. Criar. Meu espaço.']}
+        fala={[
+          greeting,
+          fala,
+          'Aprender. Criar. Meu espaço.',
+          ...(model.hasReadFailure ? [UMA_PARTE_NAO_VEIO] : []),
+        ]}
         extra={<FaiscaApoios />}
       />
       {liveSlot}
-      {model.hasReadFailure ? (
-        <div role="status" className="kids-carta flex flex-col gap-3 p-5">
-          <p className="font-bold text-lg">Algumas coisas não carregaram agora.</p>
-          <HomeRetry />
-        </div>
-      ) : null}
+      {model.hasReadFailure ? <FaiscaPedacoNaoVeio titulo={UMA_PARTE_NAO_VEIO} /> : null}
       {primeiraVez ? (
         <BoasVindas primary={primary} fala={fala} pintaAvailable={pintaAvailable} />
       ) : (
@@ -104,7 +107,7 @@ export function FaiscaHome({
         />
       </nav>
       {!primeiraVez && novidade ? <FaiscaNovidade course={novidade} /> : null}
-      {primeiraVez ? <Combinados /> : <SuasCriacoes creations={creations} />}
+      {primeiraVez ? <Combinados /> : <MinhasCriacoes creations={creations} />}
       {avisoFamilia}
     </div>
   )
@@ -288,16 +291,83 @@ export const FAISCA_FERRAMENTA: Record<
   pensa: { Icone: Lightbulb, parte: 'pensa', nome: 'Pensa' },
 }
 
-function SuasCriacoes({ creations }: { creations: readonly HomeCreation[] }) {
+/**
+ * O cartão de uma criação, no Início e no Criar da Faísca. Marco C (C3b): a miniatura do trabalho é
+ * o principal do cartão; sem ela, a imagem da ferramenta no bloco de cor. Com a miniatura, o selo
+ * da ferramenta no canto diz onde ela foi feita. O nome tem o próprio Ouvir, com a voz do aparelho
+ * (o nome foi a criança quem escreveu: `textoLivre`). Quem chama põe o cartão num item de lista
+ * com `flex-col`.
+ */
+export function CriacaoLadrilho({ creation }: { creation: HomeCreation }) {
+  const ferramenta = creation.tool ? FAISCA_FERRAMENTA[creation.tool] : null
+  const parte = ferramenta?.parte ?? 'criar'
+  const Icone = ferramenta?.Icone ?? Check
+  return (
+    <>
+      <Link
+        href={creation.href}
+        prefetch={false}
+        aria-label={creation.title}
+        className="fx-bloco relative grid aspect-[4/3] min-h-0 place-items-center"
+        style={creation.coverImageUrl ? { ...corDa(parte), background: '#fff' } : corDa(parte)}
+      >
+        {creation.coverImageUrl ? (
+          <>
+            <img
+              src={creation.coverImageUrl}
+              alt=""
+              className="size-full object-cover"
+              data-miniatura="imagem"
+            />
+            {ferramenta ? (
+              <span
+                aria-hidden
+                className="absolute top-2.5 left-2.5 rounded-full px-3 py-1 font-extrabold text-sm text-white"
+                style={{ background: FAISCA_COR[parte].cor }}
+              >
+                {ferramenta.nome}
+              </span>
+            ) : null}
+          </>
+        ) : (
+          <span className="fx-peca size-24 rounded-[1.6rem]">
+            {creation.tool ? (
+              <ToolArt tool={creation.tool} className="size-14" />
+            ) : (
+              <Icone className="size-14" style={{ color: FAISCA_COR[parte].cor }} aria-hidden />
+            )}
+          </span>
+        )}
+      </Link>
+      <div className="flex items-center gap-2">
+        <span
+          data-nome
+          className="min-w-0 flex-1 truncate px-1 font-extrabold text-xl leading-snug"
+        >
+          {creation.title}
+        </span>
+        <ZappyOuvirButton
+          textos={[creation.title]}
+          rotulo={`Ouvir ${creation.title}`}
+          textoLivre
+          compacto
+          className="fx-ouvir"
+        />
+      </div>
+    </>
+  )
+}
+
+function MinhasCriacoes({ creations }: { creations: readonly HomeCreation[] }) {
   return (
     <section aria-labelledby="faisca-criacoes" className="flex flex-col gap-4">
       <div className="flex flex-wrap items-center gap-3">
         <h2 id="faisca-criacoes" className="sz-display text-3xl md:text-4xl">
-          Suas criações
+          Minhas criações
         </h2>
         <ZappyOuvirButton
-          textos={['Suas criações']}
-          rotulo="Ouvir: Suas criações"
+          textos={['Minhas criações']}
+          rotulo="Ouvir: Minhas criações"
           compacto
           className="fx-ouvir"
         />
@@ -316,74 +386,14 @@ function SuasCriacoes({ creations }: { creations: readonly HomeCreation[] }) {
         // a lado. Cada nome tem o próprio Ouvir, com a voz do aparelho (o nome foi a criança quem
         // escreveu: `textoLivre`).
         <ul className="relative m-0 flex list-none snap-x snap-mandatory gap-5 overflow-x-auto p-0 pt-1 pb-4 lg:grid lg:grid-cols-4 lg:overflow-visible">
-          {creations.slice(0, 4).map((creation) => {
-            const ferramenta = creation.tool ? FAISCA_FERRAMENTA[creation.tool] : null
-            const parte = ferramenta?.parte ?? 'criar'
-            const Icone = ferramenta?.Icone ?? Check
-            return (
-              <li
-                key={`${creation.href}|${creation.title}`}
-                className="flex w-60 shrink-0 snap-start flex-col gap-3 lg:w-auto"
-              >
-                {/* Marco C (C3b): a miniatura do trabalho é o principal do cartão; sem ela, o
-                    ícone da ferramenta no bloco de cor. Com a miniatura, o selo da ferramenta no
-                    canto diz onde ela foi feita. */}
-                <Link
-                  href={creation.href}
-                  prefetch={false}
-                  aria-label={creation.title}
-                  className="fx-bloco relative grid aspect-[4/3] min-h-0 place-items-center"
-                  style={
-                    creation.coverImageUrl ? { ...corDa(parte), background: '#fff' } : corDa(parte)
-                  }
-                >
-                  {creation.coverImageUrl ? (
-                    <>
-                      <img
-                        src={creation.coverImageUrl}
-                        alt=""
-                        className="size-full object-cover"
-                        data-miniatura="imagem"
-                      />
-                      {ferramenta ? (
-                        <span
-                          aria-hidden
-                          className="absolute top-2.5 left-2.5 rounded-full px-3 py-1 font-extrabold text-sm text-white"
-                          style={{ background: FAISCA_COR[parte].cor }}
-                        >
-                          {ferramenta.nome}
-                        </span>
-                      ) : null}
-                    </>
-                  ) : (
-                    <span className="fx-peca size-24 rounded-[1.6rem]">
-                      {creation.tool ? (
-                        <ToolArt tool={creation.tool} className="size-14" />
-                      ) : (
-                        <Icone
-                          className="size-14"
-                          style={{ color: FAISCA_COR[parte].cor }}
-                          aria-hidden
-                        />
-                      )}
-                    </span>
-                  )}
-                </Link>
-                <div className="flex items-center gap-2">
-                  <span className="min-w-0 flex-1 truncate px-1 font-extrabold text-xl leading-snug">
-                    {creation.title}
-                  </span>
-                  <ZappyOuvirButton
-                    textos={[creation.title]}
-                    rotulo={`Ouvir ${creation.title}`}
-                    textoLivre
-                    compacto
-                    className="fx-ouvir"
-                  />
-                </div>
-              </li>
-            )
-          })}
+          {creations.slice(0, 4).map((creation) => (
+            <li
+              key={`${creation.href}|${creation.title}`}
+              className="flex w-60 shrink-0 snap-start flex-col gap-3 lg:w-auto"
+            >
+              <CriacaoLadrilho creation={creation} />
+            </li>
+          ))}
         </ul>
       ) : (
         // Sem criações, a prateleira vira um cartão só, que leva ao Criar (estado do canvas).

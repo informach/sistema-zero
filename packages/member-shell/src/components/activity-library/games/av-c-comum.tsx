@@ -473,7 +473,7 @@ export function BotaoGrande({
       aria-pressed={pressionado}
       disabled={disabled}
       onClick={onClick}
-      className={cn('avc-btn3d disabled:opacity-50', className)}
+      className={cn('avc-btn3d avc-acao disabled:opacity-50', className)}
       style={{
         height: px(altura),
         ...(largura ? { width: px(largura) } : { padding: `0 ${px(26)}` }),

@@ -13,6 +13,7 @@ import {
 import { readLocalRevision } from '../../state/projectStorageRevision'
 import { captureProjectStorageScope } from '../../state/projectStorageRuntime'
 import { useProjectStore, useProjectStoreApi } from '../../state/projectStore'
+import { useStudioConfig } from '../../studio/config'
 import { useT } from '../../studio/i18n'
 import { type StudioPintaDrawingSummary, useStudioPintaLibrary } from '../../studio/pinta-library'
 import { useStudioRuntimeEnvironment } from '../../studio/runtime-environment'
@@ -21,6 +22,11 @@ import {
   projectAssetFromCreation,
   projectPintaImageFromRecipe,
 } from './addCreationToProject'
+import {
+  FAISCA_DESENHO_NAO_ENTROU,
+  FAISCA_DESENHOS_NAO_VIERAM,
+  FaiscaImportFailure,
+} from './FaiscaImportFailure'
 
 const PintaImageSelection = lazy(() => import('./PintaImageSelection'))
 
@@ -101,6 +107,8 @@ export function PintaImportDialog({
 }: PintaImportDialogProps): JSX.Element {
   const cenario = purpose === 'cenario'
   const t = useT()
+  // Faísca: a falha vira o cartão grande com "Tentar de novo" e "Voltar ao jogo" (canvas parte 2).
+  const faisca = useStudioConfig().faisca === true
   const adapter = useStudioPintaLibrary()
   const environment = useStudioRuntimeEnvironment()
   const assets = useProjectStore(useShallow((s) => s.project?.assets ?? EMPTY_ASSETS))
@@ -413,7 +421,9 @@ export function PintaImportDialog({
           className="h-9 min-w-0 rounded-md border border-sz-border bg-sz-bg px-3 text-sm font-normal text-sz-fg outline-none focus:border-sz-accent"
         />
 
-        {error ? (
+        {error && faisca ? (
+          <FaiscaImportFailure titulo={FAISCA_DESENHO_NAO_ENTROU} tecnico={error} onBack={close} />
+        ) : error ? (
           <p
             role="alert"
             className="rounded-md border border-red-500/40 bg-red-500/10 px-3 py-2 text-xs text-red-400"
@@ -458,7 +468,13 @@ export function PintaImportDialog({
           </p>
         ) : null}
 
-        {load.phase === 'error' ? (
+        {load.phase === 'error' && faisca ? (
+          <FaiscaImportFailure
+            titulo={FAISCA_DESENHOS_NAO_VIERAM}
+            onRetry={() => setReloadKey((k) => k + 1)}
+            onBack={close}
+          />
+        ) : load.phase === 'error' ? (
           <div role="alert" className="flex flex-wrap items-center gap-2">
             <p className="text-sm text-sz-fg-soft">{t('pintaImport.loadError')}</p>
             <Button variant="subtle" size="sm" onClick={() => setReloadKey((k) => k + 1)}>

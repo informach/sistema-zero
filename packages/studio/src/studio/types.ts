@@ -25,7 +25,13 @@ export type StudioTaskSession = import('@sistemazero/ui/pensa-mission-session').
  * blocos, no lugar da missão. Só aparece com o projeto `projectId` aberto.
  */
 export interface StudioPensaIdea {
-  story: import('@sistemazero/core/pensa/faisca').PensaFaiscaStory
+  /**
+   * `null`: a leitura do quadro falhou (rede, servidor). A faixa não some calada: mostra "Sua ideia
+   * não veio agora" com "Tentar de novo" (`retry`). Canvas "Estados da Faísca, parte 2".
+   */
+  story: import('@sistemazero/core/pensa/faisca').PensaFaiscaStory | null
+  /** Relê o quadro depois da falha. */
+  retry?: () => void
   /** O projeto da ideia (`ideia-<32 hex>`). */
   projectId: string
   /** Aguarda a fila do projeto antes de deixar o editor. */

@@ -34,8 +34,9 @@ export interface NavItem {
  * Minha família some (`navParaPessoa`).
  * - Aprender acende também no detalhe do curso e nas aulas (`/cursos/<curso>`) e nas oficinas.
  * - Criar é a página das ferramentas e acende dentro de cada ferramenta e no progresso.
- * - Comunidade reúne as conversas, o Mural, o Tema do mês e o ranking, e acende no perfil público
- *   de quem cria.
+ * - Comunidade reúne as conversas, o Mural, o Tema do mês e o ranking (`/comunidade/*`), e acende
+ *   também no endereço antigo do Tema do mês (`/desafios`, 308 desde o lote 5 da Mesa da família),
+ *   no ranking e no perfil público de quem cria.
  */
 export const NAV_ITEMS: readonly NavItem[] = [
   { href: FAMILIA_ROUTES.inicio, label: 'Início', icon: Home },

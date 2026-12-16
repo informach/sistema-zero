@@ -30,6 +30,30 @@ export class LearnerAccessService {
     },
   ) {}
 
+  /**
+   * Uma instância por listagem. Só as consultas simultâneas ao Auth para a mesma
+   * sessão compartilham a chamada em curso. A próxima leva consulta de novo.
+   * Escopo do recurso, licença, controles e auditoria continuam por biblioteca.
+   */
+  forLibraryPage(): LearnerAccessService {
+    const pending = new Map<string, ReturnType<typeof this.deps.learner.resolve>>()
+    return new LearnerAccessService({
+      ...this.deps,
+      learner: {
+        resolve: (actor) => {
+          const key = JSON.stringify(actor)
+          const current = pending.get(key)
+          if (current) return current
+          const lookup = this.deps.learner.resolve(actor).finally(() => {
+            pending.delete(key)
+          })
+          pending.set(key, lookup)
+          return lookup
+        },
+      },
+    })
+  }
+
   async decide(input: LearnerAccessDecisionRequest): Promise<AccessDecision> {
     const request = LearnerAccessDecisionRequestSchema.parse(input)
     const selection = {

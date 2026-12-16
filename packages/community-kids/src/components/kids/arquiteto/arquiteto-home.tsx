@@ -418,7 +418,7 @@ function SuasCriacoes({ creations }: { creations: readonly HomeCreation[] }) {
   return (
     <section aria-labelledby="aq-criacoes" className="flex flex-col gap-3.5">
       <TituloCartao id="aq-criacoes" ver={<Ver href="/criar">Ver todas</Ver>}>
-        Suas criações
+        Minhas criações
       </TituloCartao>
       <ul className="m-0 grid list-none grid-cols-2 gap-4 p-0 md:grid-cols-4">
         {creations.slice(0, 4).map((creation) => {

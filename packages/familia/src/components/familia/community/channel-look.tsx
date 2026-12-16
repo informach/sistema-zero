@@ -1,5 +1,14 @@
 import { COMMUNITY_AGREEMENT } from '@sistemazero/core/community-agreements'
-import { House, Megaphone, Puzzle, ShieldCheck, Smartphone } from 'lucide-react'
+import {
+  Hash,
+  House,
+  Lock,
+  Megaphone,
+  Puzzle,
+  ShieldCheck,
+  Smartphone,
+  Sparkles,
+} from 'lucide-react'
 import type { ComponentType, SVGProps } from 'react'
 import { cn } from '@/lib/cn'
 
@@ -18,6 +27,29 @@ const LOOKS: Record<string, { icon: Icon; tile: string }> = {
   'dia-a-dia-em-casa': { icon: House, tile: 'bg-(--pen-sucesso) text-white' },
   'telas-e-aparelhos': { icon: Smartphone, tile: 'bg-(--pen-acao) text-white' },
   'criando-jogos': { icon: Puzzle, tile: 'bg-(--sz-community-purple) text-white' },
+}
+
+/**
+ * O ícone simples do canal na lista da Comunidade (Mesa da família, lote 5, prancha Comunidade):
+ * sem o quadrado colorido, na cor do texto da linha. Canal sem cara: o cadeado (só a equipe
+ * publica) ou o `#`.
+ */
+const ICONES: Record<string, Icon> = {
+  'recados-da-equipe': Megaphone,
+  'dia-a-dia-em-casa': House,
+  'telas-e-aparelhos': Smartphone,
+  'criando-jogos': Sparkles,
+}
+
+export function ChannelIcon({
+  channel,
+  className,
+}: {
+  channel: { slug: string; postingPolicy: 'members' | 'staff_only' }
+  className?: string
+}) {
+  const Glyph = ICONES[channel.slug] ?? (channel.postingPolicy === 'staff_only' ? Lock : Hash)
+  return <Glyph aria-hidden="true" className={cn('size-5 flex-none', className)} />
 }
 
 export function hasChannelLook(slug: string): boolean {

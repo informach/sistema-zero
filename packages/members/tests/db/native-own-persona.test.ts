@@ -311,9 +311,10 @@ describe.skipIf(!accessRightsDatabaseUrl)('G1/G2: persona própria no PostgreSQL
         'create trigger persona_expire before insert on members.avatar_configs for each row execute function members.persona_expire()',
       ),
     )
+    const blockerPid = await held.promise
     const write = failure(repo.photo(context, 'https://fixture.invalid/nao.png'))
     try {
-      expect(await blockedBy(await held.promise)).toBeGreaterThan(0)
+      expect(await blockedBy(blockerPid)).toBeGreaterThan(0)
       time += 2100
       release.resolve()
       await blocker
@@ -383,11 +384,12 @@ describe.skipIf(!accessRightsDatabaseUrl)('G1/G2: persona própria no PostgreSQL
         'create trigger persona_write_barrier before insert on members.avatar_configs for each row execute function members.persona_write_barrier()',
       ),
     )
+    const blockerPid = await held.promise
     const writing = repository().photo(s.adult(), 'https://fixture.invalid/aceito.png'),
       observed = failure(writing)
     let removing: Promise<unknown> | undefined
     try {
-      const writerPid = await blockedBy(await held.promise)
+      const writerPid = await blockedBy(blockerPid)
       removing = database.connection.sql.begin(async (tx) => {
         await tx`select pg_advisory_xact_lock(hashtextextended(${`members-account:${s.creator}`},0))`
         await tx`insert into members.account_deletion_fences(account_id,created_at) values(${s.creator}::uuid,${clock().toISOString()}::timestamptz)`
@@ -426,9 +428,10 @@ describe.skipIf(!accessRightsDatabaseUrl)('G1/G2: persona própria no PostgreSQL
       held.resolve(row.pid)
       await release.promise
     })
+    const blockerPid = await held.promise
     const writing = failure(repository(readClock).photo(context, 'https://fixture.invalid/nao.png'))
     try {
-      expect(await blockedBy(await held.promise)).toBeGreaterThan(0)
+      expect(await blockedBy(blockerPid)).toBeGreaterThan(0)
       time += 2001
       release.resolve()
       await blocker

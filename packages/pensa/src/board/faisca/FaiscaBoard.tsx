@@ -23,6 +23,14 @@ import {
 } from 'react'
 import type { PensaHostAdapter } from '../../core/types'
 import { ItemArt, MiniArt } from './FaiscaArt'
+import {
+  ESTUDIO_NAO_ABRIU,
+  FICAR_NO_PENSA,
+  FxNaoVeio,
+  FxPassagemIndo,
+  IDEIA_CONTINUA_NO_PENSA,
+  PASSAGEM_INDO_ESTUDIO,
+} from './FaiscaPassagem'
 import { ActionsSheet, BridgeSheet, ChooseSheet, DrawSheet, FiguresSheet } from './FaiscaSheets'
 import {
   ActionGlyph,
@@ -151,6 +159,7 @@ export function FaiscaBoard({
   const mascot = adapter.mascotImages
   const zappyTalk = mascot?.speaking ?? mascot?.happy
   const zappyParty = mascot?.celebrating ?? mascot?.happy
+  const zappyThinking = mascot?.thinking ?? mascot?.happy
 
   useEffect(() => {
     if (!toast) return
@@ -397,10 +406,18 @@ export function FaiscaBoard({
           </button>
         ) : null}
       </div>
+      {studio === 'opening' && !bridge ? (
+        <FxPassagemIndo frase={PASSAGEM_INDO_ESTUDIO} de="ideia" para="estudio" />
+      ) : null}
       {studio === 'failed' && !bridge ? (
-        <p className="pz-fx-alert" role="alert">
-          Não consegui abrir o Estúdio agora. Confira se a ideia foi guardada e tente de novo.
-        </p>
+        <FxNaoVeio
+          titulo={ESTUDIO_NAO_ABRIU}
+          detalhe={IDEIA_CONTINUA_NO_PENSA}
+          zappy={zappyThinking}
+          listen={listen}
+          onRetry={() => void openStudio()}
+          ficar={{ rotulo: FICAR_NO_PENSA, onClick: () => setStudio('idle') }}
+        />
       ) : null}
 
       <section className="pz-fx-board" aria-label="Minha história">
@@ -463,6 +480,8 @@ export function FaiscaBoard({
           listen={listen}
           opening={studio === 'opening'}
           failed={studio === 'failed'}
+          zappyThinking={zappyThinking}
+          onStay={() => setStudio('idle')}
           returnFocusTo={studioButton}
           onClose={() => setBridge(false)}
           onOpen={() => void openStudio()}
@@ -512,6 +531,7 @@ export function FaiscaBoard({
             source={sheet.kind === 'figures' ? sheet.source : 'prontas'}
             drawings={sheetSlot.kind === 'step' ? undefined : pintaDrawings}
             listen={listen}
+            zappy={zappyThinking}
             returnFocusTo={opener}
             onSource={(source) => setSheet({ kind: 'figures', slot: sheetSlot.id, source })}
             onBack={() => setSheet({ kind: 'choose', slot: sheetSlot.id })}

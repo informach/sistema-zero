@@ -13,5 +13,5 @@ import { KidsAccessUnavailable } from './kids-access-unavailable'
  * usado pelo Clube e pelo Mural — cinco telas, um lugar só para consertar.
  */
 export function KidsPintaUnavailable() {
-  return <KidsAccessUnavailable title="Pinta" />
+  return <KidsAccessUnavailable title="Pinta" ferramenta="pinta" />
 }

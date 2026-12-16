@@ -2,6 +2,7 @@ import { AppRouterContext } from 'next/dist/shared/lib/app-router-context.shared
 import { createRoot } from 'react-dom/client'
 import { ComunidadeTabs } from '../../src/components/familia/comunidade-tabs'
 import {
+  AvisoDoMural,
   FamilyShowcase,
   MuralAudienceSwitch,
 } from '../../src/components/familia/criar/family-showcase'
@@ -46,7 +47,10 @@ const items = [
   },
 ]
 
-/** 1.8: a aba "Da minha família" do Mural, nos estados que a página entrega. */
+/**
+ * A aba "Da minha família" do Mural nos estados que a página entrega (desenho da Mesa da família,
+ * lote 5: cartões com "Jogar no Kids"/"Jogar", filtro por pessoa e o aviso das autorizações).
+ */
 function Fixture() {
   const params = new URLSearchParams(window.location.search)
   const mode = params.get('estado') ?? 'pronto'
@@ -63,7 +67,7 @@ function Fixture() {
     <AppRouterContext.Provider value={router as never}>
       <header className="sz-band">
         <div className="sz-page flex flex-col gap-4 pt-8 pb-6">
-          <h1 className="sz-h1 m-0">Criar jogos</h1>
+          <h1 className="sz-h1 m-0">Comunidade</h1>
           <ComunidadeTabs current="mural" />
           <MuralAudienceSwitch current="familia" />
         </div>
@@ -73,6 +77,7 @@ function Fixture() {
           state={state}
           kidsBase={params.get('kids') === 'nao' ? null : 'https://kids.example.com/'}
           now={NOW}
+          rodape={<AvisoDoMural pedidos={{ state: 'ok', value: [] }} />}
         />
       </main>
     </AppRouterContext.Provider>

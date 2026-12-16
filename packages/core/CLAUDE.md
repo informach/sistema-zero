@@ -1,5 +1,20 @@
 # CLAUDE.md — @sistemazero/core
 
+## Jogadas no Mural da família (16/12/2026, Mesa da família, lote 5)
+
+`FamilyShowcaseItemSchema.playsCount` (inteiro ≥ 0, opcional): o Hub preenche em
+`GET /hub/showcase/family`. Opcional para o member-shell, que confere a resposta estrita, aceitar
+o Hub de antes; por isso o Família (com o core novo) sobe antes do Hub. Teste:
+`tests/family-showcase-page.test.ts`.
+
+## Reações curadas do fórum adulto (16/12/2026, Mesa da família, lote 5)
+
+`creations/community-access.ts` (`@sistemazero/core/creations`): `ADULT_FORUM_REACTIONS`
+(`ajudou`, `obrigado`, `tambem-passo`; até 16 caracteres, o teto do Hub), `ADULT_FORUM_REACTION_LABELS`
+("Ajudou", "Obrigado", "Também passo por isso") e `isAdultForumReaction`. O Hub só aceita essas
+chaves no `clube-dos-criadores-adulto`. Chave nova entra no fim; nunca renomear (as reações
+guardadas usam a chave). Teste: `tests/adult-forum-reactions.test.ts`.
+
 ## Quem apresenta o curso (16/12/2026, Mesa da família, lote 4)
 
 - Subpath `@sistemazero/core/course/presenter` (sem zod no caminho das funções; os schemas usam

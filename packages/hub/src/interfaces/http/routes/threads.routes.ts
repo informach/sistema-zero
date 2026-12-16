@@ -54,6 +54,7 @@ export function threadsRoutes(deps: ThreadsRoutesDeps) {
                 ? { authors: query.authors ? query.authors.split(',') : [] }
                 : {}),
               primeiroComentario: query.primeiroComentario === '1',
+              semResposta: query.semResposta === '1',
             },
           ),
         { params: IdParams, query: ThreadListQuery },
@@ -102,6 +103,12 @@ export function threadsRoutes(deps: ThreadsRoutesDeps) {
             params.id,
             decodeCursor(query.after),
             clampLimit(query.limit),
+            // Mesa da família, lote 5: "Mais recentes" (cursor `before`) e a marca das apagadas.
+            {
+              ...(query.order ? { order: query.order } : {}),
+              ...(query.before !== undefined ? { before: decodeCursor(query.before) } : {}),
+              ...(query.apagadas === '1' ? { includeAuthorDeleted: true } : {}),
+            },
           ),
         { params: IdParams, query: CommentListQuery },
       )
@@ -127,6 +134,14 @@ export function threadsRoutes(deps: ThreadsRoutesDeps) {
             body.version,
           ),
         { params: IdParams, body: EditBody },
+      )
+      // Mesa da família, lote 5: o AUTOR apaga a própria resposta (apagamento lógico). Devolve a
+      // marca (`deleted: true`, sem texto) para a tela trocar no lugar.
+      .delete(
+        '/hub/comments/:id',
+        async ({ headers, params }) =>
+          deps.threads.deleteComment(await deps.actors.resolve(resolveActor(headers)), params.id),
+        { params: IdParams },
       )
   )
 }

@@ -10,6 +10,7 @@ import {
   ActivityStudioPlayStage,
   ActivityStudioWorkspace,
 } from '@sistemazero/member-shell/components/activity-library/activity-studio-workspace'
+import { EsperaDaFaixa } from '@sistemazero/member-shell/components/estados/estados-da-faixa'
 import { useRouter } from 'next/navigation'
 import { useCallback, useEffect, useMemo, useState } from 'react'
 import { KidsBackButton } from '@/components/kids/back-button'
@@ -71,11 +72,20 @@ export function AttemptPlayer({
           />
         ) : null}
         {failure ? (
-          <KidsAccessUnavailable title={failure} onRetry={load} />
+          <KidsAccessUnavailable
+            title={failure}
+            onRetry={load}
+            faiscaTitulo="A atividade não abriu"
+          />
         ) : (
-          <p role="status" aria-busy="true">
-            Abrindo a atividade...
-          </p>
+          <EsperaDaFaixa
+            ferramenta="jogo"
+            padrao={
+              <p role="status" aria-busy="true">
+                Abrindo a atividade...
+              </p>
+            }
+          />
         )}
       </KidsBand>
     )

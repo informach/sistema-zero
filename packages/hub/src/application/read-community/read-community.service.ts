@@ -26,6 +26,11 @@ import {
   toSpacePublicView,
 } from '../mappers/views'
 
+/** Não lidos por canal (lote 5): o número mostrado para em 99. */
+export const CHANNEL_UNREAD_CAP = 99
+/** Sem `lastSeenAt` naquele canal, contam os tópicos dos últimos 7 dias. */
+export const CHANNEL_UNREAD_FALLBACK_MS = 7 * 24 * 60 * 60 * 1000
+
 const MURAL_VISITOR_REF = 'mural-dos-criadores-visitante'
 const MURAL_FULL_REF = 'mural-dos-criadores'
 
@@ -41,6 +46,7 @@ export class ReadCommunityService {
     private readonly access: AccessResolutionService,
     private readonly readState: ReadStateRepository,
     private readonly threads: ThreadRepository,
+    private readonly clock: () => Date = () => new Date(),
   ) {}
 
   async listSpaces(actor: Actor, audience: Audience): Promise<{ items: SpacePublicView[] }> {
@@ -131,20 +137,38 @@ export class ReadCommunityService {
     const visible = await this.access.filterVisibleChannels(actor, space, channels)
     const ids = visible.map((c) => c.id)
     // Badge de novidade: atividade do canal (maior lastActivityAt visível) vs última visita.
+    const band = (await this.access.socialBand(actor, space)) ?? undefined
     const [seen, activity] = await Promise.all([
       this.readState.lastSeen(actor.userId, ids, requireHubGeneralActor(actor)),
-      this.threads.latestActivityByChannel(
-        ids,
-        requireHubGeneralActor(actor),
-        (await this.access.socialBand(actor, space)) ?? undefined,
-      ),
+      this.threads.latestActivityByChannel(ids, requireHubGeneralActor(actor), band),
     ])
+    // Não lidos (lote 5): tópicos com atividade depois da última visita àquele canal; sem visita,
+    // os dos últimos 7 dias. Uma consulta agrupada para a lista toda, só nos canais com novidade.
+    const fallback = new Date(this.clock().getTime() - CHANNEL_UNREAD_FALLBACK_MS)
+    const since = new Map<string, Date>()
+    for (const id of ids) {
+      const act = activity.get(id)
+      const after = seen.get(id) ?? fallback
+      if (act !== undefined && act > after) since.set(id, after)
+    }
+    const unread =
+      since.size > 0
+        ? await this.threads.unreadCountByChannel(
+            since,
+            CHANNEL_UNREAD_CAP,
+            requireHubGeneralActor(actor),
+            band,
+          )
+        : new Map<string, number>()
     return {
       items: visible.map((c) => {
         const act = activity.get(c.id)
         const last = seen.get(c.id)
         const hasUnread = act !== undefined && (last === undefined || act > last)
-        return toChannelPublicView(space, c, hasUnread)
+        return {
+          ...toChannelPublicView(space, c, hasUnread),
+          unreadCount: unread.get(c.id) ?? 0,
+        }
       }),
     }
   }

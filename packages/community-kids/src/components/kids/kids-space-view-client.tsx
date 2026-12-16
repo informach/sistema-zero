@@ -20,6 +20,7 @@ import type {
 import { KidsLockedSpace } from './kids-locked-space'
 import { KidsSpaceContent, type KidsSpaceContentProps } from './kids-space-content'
 import { ComunidadeDaFaixa } from './kids-space-detail'
+import { KidsSpaceReadError } from './kids-space-read-error'
 import type { MuralSort } from './mural-sort'
 import { AuthorBadge, type AuthorItem, displayAuthor, toggleReaction } from './space-author'
 import { pickInitialChannel } from './space-channel'
@@ -512,7 +513,7 @@ export function KidsSpaceViewClient({
     return unavailableTitle ? (
       <KidsAccessUnavailable title={unavailableTitle} onRetry={retryLoad} />
     ) : (
-      <p className="px-4 py-8 text-muted-foreground">Tente de novo.</p>
+      <KidsSpaceReadError visual={faixa} onRetry={retryLoad} />
     )
   }
   // Sem acesso (403 sem teaser) OU teaser do hub (`locked`): a MESMA tela gentil "ainda

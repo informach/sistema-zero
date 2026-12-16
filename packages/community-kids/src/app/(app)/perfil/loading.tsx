@@ -1,4 +1,5 @@
 import { Skeleton } from '@sistemazero/ui/skeleton'
+import { EsqueletoDaFaixa } from '@/components/kids/faisca/faisca-esqueleto'
 import { KidsBand } from '@/components/kids/kids-band'
 
 // Chaves estáveis dos blocos-fantasma (evita usar o índice do array como key).
@@ -10,7 +11,7 @@ const CONQUISTAS = ['c1', 'c2', 'c3', 'c4', 'c5']
  * (telas-modelo de 11/09/2026): o cabeçalho e o herói azul no creme, a jornada no menta
  * e as conquistas no lilás, com as faixas já na cor certa para a tela não "pular".
  */
-export default function ProfileLoading() {
+function ProfileLoadingPadrao() {
   return (
     <div aria-busy="true" className="contents">
       <span role="status" className="sr-only">
@@ -46,4 +47,9 @@ export default function ProfileLoading() {
       </KidsBand>
     </div>
   )
+}
+
+/** Na Faísca, o esqueleto com o desenho da página (canvas "Estados da Faísca, parte 2"). */
+export default function ProfileLoading() {
+  return <EsqueletoDaFaixa pagina="meu-espaco" padrao={<ProfileLoadingPadrao />} />
 }

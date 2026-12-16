@@ -1,5 +1,52 @@
 # CLAUDE.md — @sistemazero/member-shell
 
+## "Desenhar um novo" na gaveta da Cena Viva (16/12/2026)
+
+`use-studio-creation-libraries.ts`: os adaptadores do Pinta e do Molda ganharam `openEditor`, que
+abre `/pinta` ou `/molda` do próprio app numa aba nova (`window.open(…, '_blank', 'noopener')`).
+É o + da gaveta "Trazer do Pinta / do Molda" da Cena Viva (CLAUDE.md do studio); a gaveta relê a
+galeria quando a aba do Estúdio volta ao foco. Os dois apps têm as rotas.
+
+## Os estados no jeito da faixa (16/12/2026)
+
+`components/estados/estados-da-faixa.tsx`: `EsperaDaFaixa` e `NaoAbriuDaFaixa` desenham o `padrao`
+de sempre, a não ser que quem hospeda dê peças pelo `EstadosDaFaixaProvider` (só o Kids, para a
+Faísca; CLAUDE.md de lá). `EmbeddedAppLoadingBody`/`EmbeddedAppLoading` ganharam `ferramenta` (a
+rota e o client passam a mesma), e as falhas dos editores e a espera e a falha dos blocos Pinta,
+Molda, Pensa e Estúdio da aula passam por elas. O arquivo da espera continua sem `'use client'`. O
+Estúdio da aula só usa a peça quando não há cópia a recuperar. Sem o provedor (Família, Escola,
+testes), nada muda.
+
+Parte 2 (16/12/2026): `SeloDeSalvarDaFaixa` (peça opcional `Selo` do provedor) embrulha a pílula do
+`lesson-draft-status.tsx` nos blocos do Pinta, Molda, Estúdio e Pensa. `estadoDoSelo` traduz o
+estado do rascunho (`guardando`, `guardado`, `aqui`, `nao-guardou`, `atualizar`), os blocos passam
+`tool` e `onRetry`, e `useLessonDraftRetry` guarda de novo. `loadPensaIdeaStory` (`lib/pensa-idea.ts`)
+agora LANÇA `PENSA_IDEA_UNAVAILABLE` no 5xx e no 429 (o resto que não é 200 segue `null`): o
+`StudioFullClient` guarda `'failed'` e passa `pensaIdea` com `story: null` e `retry` ("Sua ideia não
+veio agora" no Estúdio).
+
+## Apagar a própria resposta, "Mais recentes" e o Pensa só leitura (16/12/2026, Mesa da família, lote 5)
+
+- `hub.deleteComment(id)` (DELETE `/hub/comments/:id`) e `shell.routes.hubComment.DELETE` (sessão
+  gravável, id UUID senão 400, resposta redigida como as outras): 200 com o comentário apagado.
+  `HubCommentView.deleted?: true` (a marca "Resposta apagada", `body` vazio). No Família:
+  `/api/hub/comments/[id]` (PATCH e DELETE).
+- `hub.listComments(threadId, {after, limit, order?, before?, apagadas?})` e o
+  `hubThreadComments.GET` repassam `order=desc`, `before` e `apagadas=1` (valor torto é ignorado,
+  sem ir ao Hub com ele). Opcionais: o Kids segue igual.
+- `server/pensa-readonly.ts` (espalhado em `members`): `listPensaProjectsReadonly()` (GET
+  `/members[/adult]/pensa/projects?status=active`) e `listPensaBoardsReadonly()` (GET
+  `.../pensa/boards`), pelo `gatewayFetchReadonly`, conferidos pelos schemas do core; status
+  diferente de 200 ou corpo fora do contrato = `null`. Para Server Components.
+- Teste: `tests/familia-lote5-respostas.test.ts`.
+
+## Conversas da Comunidade: Sem resposta, não lidos e total do tema (16/12/2026, Mesa da família, lote 5)
+
+- `hubChannelThreads` repassa `semResposta=1` (outro valor não liga o filtro) e `hub.listThreads`
+  aceita `semResposta?: boolean`, devolvendo `HubThreadPage` (`HubPage` + `challengeTotal?`).
+  `HubChannelView.unreadCount?` (opcional: hub antigo não manda). Compartilhado com o Kids, que não
+  passa o parâmetro. Teste: fim de `tests/hub-thread-sort.test.ts`.
+
 ## Transcrição da aula, "Ouvir" e dúvida do curso (16/12/2026, Mesa da família, lote 4)
 
 - Cliente: `members.getLessonTranscripts(slug, lessonId, {parents?})` e
@@ -53,7 +100,8 @@ autorizações (`upstreamError`: 404 "Estas autorizações não estão disponív
 - `lib/pensa-idea.ts`: `pensaIdeaStudioPath(boardId)` (`/estudio?projeto=ideia-<hex>&ideia=<quadro>`),
   `pensaIdeaBoardPath`, `pensaIdeaMatchesProject` (o `?ideia=` só vale para o projeto daquele quadro)
   e `loadPensaIdeaStory` (relê `/api/pensa/boards/<id>` pelo `sessionFetch`, confere com o
-  `PensaBoardViewSchema` e devolve `readPensaFaiscaStory`; qualquer falha = `null`). O quadro é a
+  `PensaBoardViewSchema` e devolve `readPensaFaiscaStory`; falha = `null`, menos 5xx e 429, que
+  lançam desde 16/12/2026). O quadro é a
   verdade: nada da história viaja no endereço.
 - `PensaClient` ganhou `studioIdeas` (padrão `false`): só no Kids e fora do suporte só leitura, liga
   `adapter.onOpenStudio`, que carrega `@sistemazero/studio/pensa-cena` sob demanda, cria o projeto
@@ -108,6 +156,12 @@ Desenho completo: `docs/voz-do-zappy.md`, "A voz do Zappy na plataforma".
   o áudio no clique (`prepararAudio` do `useSceneVoice`) antes de esperar a rota (iOS), mostra
   "Carregando…" e cai na voz do navegador com a fala INTEIRA quando falta algum trecho. O balão
   (`dialogue-block.tsx`) não usa isto.
+- **No Estúdio (16/12/2026):** `components/creator/studio-zappy-voice.tsx` (`VozDoZappyNoEstudio`,
+  montado no `studio-full-client` e no `studio-block`) registra no Estúdio o encaixe
+  `setStudioZappyVoice` sobre `trechosDaFala`, `vozesJaResolvidas` e `resolverVozesDaPlataforma`,
+  só com o provedor ligado. As falas fixas da Cena Viva vão à rota; as que citam um nome do
+  projeto ficam na voz do aparelho (CLAUDE.md do studio). Teste:
+  `community-kids/tests/studio-zappy-voice.test.tsx`.
 - Testes: `tests/voz-zappy-plataforma-route.test.ts` (rota) e
   `community-kids/tests/zappy-ouvir-plataforma.test.tsx` (botão).
 

@@ -140,6 +140,11 @@ export interface Comment {
    * já tinham moderação preservam motivo e recurso, sem poder voltar ao ar no outro contexto.
    */
   hiddenByMove: boolean
+  /**
+   * O AUTOR apagou a resposta (Mesa da família, lote 5): `status = 'deleted'` e a leitura mostra
+   * só "Resposta apagada" (sem texto, anexos ou reações). Ausente/`null` = não foi o autor.
+   */
+  authorDeletedAt?: Date | null
   createdAt: Date
   editedAt: Date | null
 }

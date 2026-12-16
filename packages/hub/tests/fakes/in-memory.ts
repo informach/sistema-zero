@@ -96,6 +96,8 @@ import type {
   CreateCommentInput,
   CreateShowcaseThreadInput,
   CreateThreadInput,
+  DeleteOwnCommentInput,
+  DeleteOwnCommentOutcome,
   FirstVisibleCommentsOpts,
   ListCommentsOpts,
   ListThreadsOpts,
@@ -973,6 +975,7 @@ export class InMemoryThreadRepository implements ThreadRepository {
             playId: t.playId,
             coverImageUrl: t.coverImageUrl,
             createdAt: t.createdAt,
+            playsCount: t.playsCount,
           },
         ]
       })
@@ -1088,7 +1091,15 @@ export class InMemoryThreadRepository implements ThreadRepository {
   async listThreads(
     channelId: string,
     opts: ListThreadsOpts,
-  ): Promise<{ items: Thread[]; hasMore: boolean }> {
+  ): Promise<{ items: Thread[]; hasMore: boolean; total?: number }> {
+    const { total, ...page } = await this.listThreadsPage(channelId, opts)
+    return opts.countTotal ? { ...page, total } : page
+  }
+
+  private async listThreadsPage(
+    channelId: string,
+    opts: ListThreadsOpts,
+  ): Promise<{ items: Thread[]; hasMore: boolean; total: number }> {
     const visible = (t: Thread) =>
       t.status === 'visible' ||
       (t.status === 'pending' && (opts.includeAllPending || t.authorId === opts.viewerId))
@@ -1106,8 +1117,10 @@ export class InMemoryThreadRepository implements ThreadRepository {
         (!opts.grade || t.authorGrade === opts.grade) &&
         (!opts.authorId || t.authorId === opts.authorId) &&
         (!opts.authorIds || opts.authorIds.includes(t.authorId)) &&
-        (!participants || participants.has(t.authorId)),
+        (!participants || participants.has(t.authorId)) &&
+        (!opts.unansweredOnly || t.commentCount === 0),
     )
+    const total = all.length
     const sort = opts.sort ?? 'activity'
     if (sort !== 'activity') {
       // Espelho do repositório Drizzle: chave total (jogadas?, criação, id), sem fixados no topo.
@@ -1136,7 +1149,7 @@ export class InMemoryThreadRepository implements ThreadRepository {
           )
         })
       }
-      return { items: rows.slice(0, opts.limit), hasMore: rows.length > opts.limit }
+      return { items: rows.slice(0, opts.limit), hasMore: rows.length > opts.limit, total }
     }
     const pinned = all.filter((t) => t.isPinned).sort(byActivityDesc)
     let rest = all.filter((t) => !t.isPinned).sort(byActivityDesc)
@@ -1147,7 +1160,28 @@ export class InMemoryThreadRepository implements ThreadRepository {
     const slice = rest.slice(0, opts.limit + 1)
     const hasMore = slice.length > opts.limit
     const page = slice.slice(0, opts.limit)
-    return { items: opts.cursor === null ? [...pinned, ...page] : page, hasMore }
+    return { items: opts.cursor === null ? [...pinned, ...page] : page, hasMore, total }
+  }
+
+  async unreadCountByChannel(
+    since: ReadonlyMap<string, Date>,
+    cap: number,
+    _context?: HubActorIdentityContext,
+    audienceBand?: AgeBand,
+  ): Promise<Map<string, number>> {
+    const map = new Map<string, number>()
+    for (const t of this.threads) {
+      const after = since.get(t.channelId)
+      if (
+        !after ||
+        t.status !== 'visible' ||
+        t.lastActivityAt <= after ||
+        (audienceBand !== undefined && t.publishedKidsBand !== audienceBand)
+      )
+        continue
+      map.set(t.channelId, Math.min((map.get(t.channelId) ?? 0) + 1, cap))
+    }
+    return map
   }
 
   async latestActivityByChannel(
@@ -1314,9 +1348,16 @@ export class InMemoryThreadRepository implements ThreadRepository {
     threadId: string,
     opts: ListCommentsOpts,
   ): Promise<{ items: Comment[]; hasMore: boolean }> {
+    // Lote 5: a resposta que o autor apagou e que ainda tem resposta visível vira marca.
+    const tombstone = (c: Comment) =>
+      opts.includeAuthorDeleted === true &&
+      c.status === 'deleted' &&
+      Boolean(c.authorDeletedAt) &&
+      this.comments.some((r) => r.replyToId === c.id && r.status === 'visible' && !r.hiddenByMove)
     const visible = (c: Comment) =>
       c.status === 'visible' ||
-      (c.status === 'pending' && (opts.includeAllPending || c.authorId === opts.viewerId))
+      (c.status === 'pending' && (opts.includeAllPending || c.authorId === opts.viewerId)) ||
+      tombstone(c)
     const participants = opts.participantsOfSpace
       ? (this.wallParticipants?.(opts.participantsOfSpace) ?? new Set<string>())
       : null
@@ -1329,7 +1370,11 @@ export class InMemoryThreadRepository implements ThreadRepository {
           (!participants || participants.has(c.authorId)),
       )
       .sort((a, b) => a.createdAt.getTime() - b.createdAt.getTime() || (a.id < b.id ? -1 : 1))
-    if (opts.after) {
+    if (opts.order === 'desc') {
+      rows.reverse()
+      const b = opts.before
+      if (b) rows = rows.filter((c) => ltPos(c.createdAt, c.id, b.t, b.id))
+    } else if (opts.after) {
       const a = opts.after
       rows = rows.filter((c) => ltPos(a.t, a.id, c.createdAt, c.id))
     }
@@ -1355,6 +1400,25 @@ export class InMemoryThreadRepository implements ThreadRepository {
     if (idx === -1 || this.comments[idx]?.hiddenByMove) return false
     this.comments[idx] = { ...comment, version: comment.version + 1 }
     return true
+  }
+
+  /** Lote 5: o autor apaga a própria resposta (a mesma régua do Drizzle). */
+  async deleteOwnComment(input: DeleteOwnCommentInput): Promise<DeleteOwnCommentOutcome> {
+    const c = this.comments.find((x) => x.id === input.commentId)
+    if (!c) return 'not_found'
+    const thread = this.threads.find((t) => t.id === c.threadId)
+    if (!thread) return 'not_found'
+    if (thread.channelId !== input.expectedChannelId) return 'conflict'
+    const subject = input.context ? hubSubjectSnapshot(input.context) : null
+    if (!subject || !c.authorSubject || !sameHubSubject(subject, c.authorSubject))
+      return 'not_found'
+    if (c.authorDeletedAt) return 'already_deleted'
+    if (c.hiddenByMove || (c.status !== 'visible' && c.status !== 'pending')) return 'not_found'
+    if (c.status === 'visible') thread.commentCount = Math.max(0, thread.commentCount - 1)
+    c.status = 'deleted'
+    c.authorDeletedAt = input.now
+    c.version += 1
+    return 'deleted'
   }
 }
 

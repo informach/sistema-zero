@@ -190,7 +190,7 @@ describe('ActivityMeasurementService', () => {
     }
     const input = { subject: {}, actor: { userId: randomUUID() } } as never
     const svc = new ActivityMeasurementService({
-      attempts: { readAuthorized: async () => ({ learner, view: current }) },
+      attempts: { readForMeasurement: async () => ({ learner, view: current }) },
       repository,
       clock: () => NOW,
     })

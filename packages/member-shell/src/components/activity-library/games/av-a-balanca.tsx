@@ -547,7 +547,7 @@ export function BalancaFrutasView({
                 aria-label={`${NOME[peca]} ${item.noPrato ? 'no prato' : 'na cesta'}`}
                 {...bind}
                 onClick={drag.tap(() => mudar(item.tipo, item.noPrato ? -1 : 1))}
-                className="grid touch-none place-items-center disabled:cursor-default"
+                className="grid touch-none place-items-center disabled:cursor-default @max-[829px]/balanca:hidden"
                 style={{
                   width: w,
                   height: alto,
@@ -559,6 +559,14 @@ export function BalancaFrutasView({
               >
                 <Desenho peca={peca} w={w} h={h} />
               </button>
+              {/* Abaixo de 830px os controles são os de + e −. A peça reduzida só ilustra o prato. */}
+              <span
+                aria-hidden="true"
+                className="hidden place-items-center @max-[829px]/balanca:grid"
+                style={{ width: w, height: alto }}
+              >
+                <Desenho peca={peca} w={w} h={h} />
+              </span>
             </div>
           )
         })}

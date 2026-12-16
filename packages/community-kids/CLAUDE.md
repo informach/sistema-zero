@@ -1,5 +1,83 @@
 # CLAUDE.md — @sistemazero/community-kids
 
+## Os estados da Faísca, parte 2 (16/12/2026)
+
+Canvas "Estados da Faísca, parte 2: o que ficou para depois" (artifact 1sR1FXtdXRfF9J5FXZQVXv).
+Só a Faísca muda; as outras faixas seguem com o de sempre.
+- **Selo de salvar da aula** (`faisca/faisca-selo.tsx`, `FaiscaSelo`): entra pelo `Selo` do
+  `EstadosDaFaixaKids` (o `SeloDeSalvarDaFaixa` do member-shell). "Guardado" e "Guardado aqui" em
+  pílula grande; "Guardando" só depois de 1 s; "Não guardou agora" (com o que fica na tela, por
+  ferramenta, e "Tentar de novo") e "Esta tela precisa atualizar" (com "Nada se perde.") num cartão
+  com o Zappy e o Ouvir. Só os dois problemas são anunciados.
+- **Esqueletos** (`faisca/faisca-esqueleto.tsx`): `EsqueletoDaFaixa({pagina?, padrao})` nos
+  `loading.tsx` do `(app)`, do perfil, do mural, do curso e da aula (o antigo virou `XPadrao`). A
+  página sai do endereço (`paginaDoEndereco`) quando o `loading` serve a várias rotas. Título de
+  verdade, formas grandes da página e, aos 8 s, "Está demorando um pouco." com "Tentar de novo" e
+  "Chamar um adulto". Sem faixa (servidor, primeira pintura), o de sempre.
+- **Baú da trilha** (`TrackChest faisca`): a falha deixa o recado parado ao lado do baú ("O baú não
+  abriu / O prêmio continua lá dentro.", Ouvir e "Tentar de novo"), no lugar do toast.
+- **Telas indisponíveis:** `KidsAccessUnavailable` ganhou `ferramenta`/`faiscaTitulo` ("O Pensa não
+  abriu"); o Pensa, o Estúdio, o Pinta, o Molda e a ajuda (`help-unavailable`, Como fazer) passam.
+- **Bibliotecas e Para fazer:** os carregamentos e as falhas pequenas viram `FaiscaCarregandoPedaco`,
+  `FaiscaPedacoNaoVeio` e `FaiscaVerMais` (`faisca-estados.tsx`, frases `FAISCA_ATIVIDADES_*`).
+- **Recados** (`faisca/faisca-recados.tsx`): na Faísca, o retorno do pedido de ajuda é o cartão
+  `FaiscaRetornoDoPedido` (enviado com "Abrir o recado", guardado, cancelado, o relato, "Não foi
+  agora" com "Tentar de novo" que repete a MESMA operação), os pedidos guardados ganham o
+  `SeloDoPedido` e botões grandes, e a lista que não vem vira `FaiscaPedacoNaoVeio`.
+- **Passagem entre editores:** Pensa → Estúdio e "Meus desenhos" (CLAUDE.md do pensa), a faixa
+  "Minha ideia" que não vem e a importação do Pinta e do Molda no Estúdio (CLAUDE.md do studio).
+- ⚠️ O Ouvir dessas peças lê só frases fixas; nunca o texto do pedido nem nome de criação.
+- Testes: `tests/faisca-estados-parte-2.test.tsx` (selo e esqueletos), os casos da Faísca de
+  `support-routing.test.tsx` e de `track-chest.test.tsx`.
+
+## Os estados da Faísca: espera, falha e vazio (16/12/2026)
+
+- Canvas "Estados da Faísca: carregando, falha e vazio" (artifact 1t5kPR3mT9q13eN72TsHiz). Peças em
+  `components/kids/faisca/faisca-estados.tsx`: `FaiscaEspera` (a figura da ferramenta flutuando ou o
+  Zappy falando, "Abrindo o Pinta" com o Ouvir e três pontinhos; aparece depois de 0,4 s pelo CSS
+  `.fx-espera`; aos 8 s, "Está demorando um pouco." com "Tentar de novo" e "Chamar um adulto"),
+  `FaiscaNaoAbriu`, `FaiscaPedacoNaoVeio` (cartão com botão de verdade; sem `tentarDeNovo`, relê a
+  página) e `FaiscaVazio`. Frases por ferramenta em `FERRAMENTA_DO_ESTADO`. CSS no fim de `faisca.css`
+  (parado com menos movimento). `ChameUmAdulto` ganhou `branco`.
+- **Como o member-shell chega nelas:** `EstadosDaFaixaKids` (`components/kids/faixa/estados-da-faixa-kids.tsx`)
+  embrulha o `{children}` do `(app)/layout.tsx` e entrega ao contexto do member-shell
+  (`EsperaDaFaixa`/`NaoAbriuDaFaixa`) peças que perguntam a faixa a `useFaixaDosEstados()`: na aula,
+  a do `FaixaDaAula` (o `lesson-player-client` passa a `visual` das ferramentas); fora dela, a da raiz
+  (`data-sz-faixa-plataforma`, pelo `useSyncExternalStore`). ⚠️ No servidor e na primeira pintura não
+  há faixa: a espera de sempre aparece até o menu marcar a raiz (sem erro de hidratação). Só a
+  Faísca muda; as outras faixas veem o `padrao`.
+- Onde entra: a espera dos cinco editores (rota e client, `ferramenta` no `EmbeddedAppLoading*`), a
+  falha deles, a espera e a falha dos blocos de criar da aula (com o Zappy), "Abrindo a atividade"
+  (`ferramenta="jogo"`), `(app)/error.tsx` e `KidsAccessUnavailable` ("Esta tela não abriu"), o
+  Início e o Criar ("Uma parte não veio agora.", "Suas criações não vieram agora."), os Recados e o
+  Mural (botão "Tentar de novo" em todas as faixas) e a trilha vazia (`FaiscaVazio` com "Chamar um
+  adulto"). O 404 e o `global-error` não sabem a faixa: frase curta, Zappy e um botão grande para todos.
+- ⚠️ O Ouvir dos estados só lê frases fixas (vão ao serviço de voz); nunca nome de criação.
+- O que ficou para depois entrou na parte 2 (seção abaixo).
+- Testes: `tests/faisca-estados.test.tsx` e `tests/embedded-app-loading.test.tsx`.
+
+## O Criar da Faísca (16/12/2026, guiado pelo guia de perfis pedagógicos)
+
+- `/criar` da Faísca tem ramo próprio (`visual === 'faisca'` em `app/(app)/criar/page.tsx`); o
+  ramo `jeitoPequeno` ficou só para o Explorador, igual ao que era. Peças em
+  `components/kids/faisca/faisca-criar.tsx` (`FaiscaCriar`, `FaiscaEscolhas`, `FaiscaContinuar`,
+  `FaiscaMinhasCriacoes`) e `mais-criacoes.tsx` (o "Ver mais criações", com o foco na primeira nova).
+- A ordem: título com Ouvir e Apoios, a fala do Zappy (`kidsPageCopy('faisca').create`, que cita as
+  quatro escolhas), Continuar (a criação mais recente, de qualquer ferramenta, ideias do Pensa
+  inclusas), as escolhas em 2×2 em toda largura (o mesmo desenho do bloco Criar do Início) e Minhas
+  criações (`readCreationsGrid`, o `CriacaoLadrilho` do Início, as ferramentas misturadas).
+- ⚠️ O título de cada escolha é o botão de começar da galeria que ela abre (`FAISCA_ESCOLHA`:
+  Desenhar, Montar, Criar um jogo, Nova ideia). É cópia do `CREATOR_GALLERY_BAND_COPY` do ui
+  (arquivo `'use client'`, que não entra em Server Component); `tests/faisca-criar.test.tsx` confere
+  as duas, a fala do core e a ordem igual à do Início.
+- Estados de cada escolha: `abre`, `adulto` (fora do acesso da conta: o `ChameUmAdulto` com
+  `bloco`, cinza e com cadeado) e `fechada` (consulta falhou: cinza, "Agora não abre"). Ferramenta da
+  próxima faixa não aparece.
+- ⚠️ O Ouvir do topo (`falaDoCriar`) nunca lê o nome das criações: ele vai ao serviço de voz.
+- Minhas criações vazia segue o molde das galerias ("Ainda não tem criação aqui. Escolha uma das
+  quatro e faça a primeira!"); falha mostra o recado e "Tentar de novo". Renomear e apagar ficam nas
+  galerias. Fotos: `tests/faisca-visual-browser.mjs criar` (com `state=start|erro|adulto`).
+- "Minhas criações" também é o título no Início da Faísca, do Explorador e do Arquiteto.
 ## Recado do adulto no pedido aprovado do Mural (Mesa da família, lote 3, 16/12/2026)
 
 `SeusPedidos` (`components/kids/explorador/mural-mostrar.tsx`) mostra o recado do adulto também no
@@ -27,7 +105,7 @@ recusa segue igual (o recado ou `RECADO_PADRAO_DA_RECUSA`). Teste: `tests/explor
 
 - Canvas "Início da Faísca: estudo e proposta" (artifact 1Jamwjf1BodnZNW3cEGErw). Ordem:
   cabeçalho (Ouvir de 56 px) → herói → as três portas → **Novidade** (um curso novo por vez, só
-  fora da primeira visita) → Suas criações → a faixa menta da família. A Faísca NÃO mostra mais
+  fora da primeira visita) → Minhas criações → a faixa menta da família. A Faísca NÃO mostra mais
   `UltimosLancamentos` nem a banda separada do aviso: `app/(app)/page.tsx` passa `novidade` e
   `avisoFamilia` ao `FaiscaHome` e usa `KidsBand larga` (85rem).
 - **Herói** (`Retomar`): no computador, o Zappy com o balão e o Ouvir redondo dentro da coluna de
@@ -36,7 +114,7 @@ recusa segue igual (o recado ou `RECADO_PADRAO_DA_RECUSA`). Teste: `tests/explor
   botão da largura toda no celular. Curso com as 3 estrelas: o botão diz "Rever".
 - **Portas** (`faisca-porta.tsx`): segurar 550 ms diz o nome pela voz do aparelho (e o toque que
   vem depois não navega); o alto-falante ao lado do título só no `xl`.
-- **Suas criações**: miniatura 4:3 com a pílula colorida da ferramenta e o nome numa linha com o
+- **Minhas criações** (era "Suas criações"; o mesmo nome do Criar desde 16/12/2026): miniatura 4:3 com a pílula colorida da ferramenta e o nome numa linha com o
   Ouvir redondo (`textoLivre`: o nome é da criança). Sem criações, um cartão "Faça sua primeira
   criação" leva ao Criar.
 - **Novidade**: o cartão inteiro é o link (`after:inset-0`), o Ouvir fica por cima (`z-10`) e o

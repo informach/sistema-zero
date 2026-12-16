@@ -466,3 +466,72 @@ html[data-faisca-tela-cheia] .kids-shell-row > :has(> main) > :not(main) {
 html[data-faisca-tela-cheia] #main-content {
   padding-bottom: 0;
 }
+
+/* ============================================================
+   OS ESTADOS DA FAÍSCA (canvas "Estados da Faísca: carregando, falha e vazio", 16/12/2026):
+   a espera aparece só depois de 0,4 s (a espera curta não pisca), a figura da ferramenta
+   flutua e os três pontinhos pulam na cor dela. Com menos movimento, tudo parado.
+   ============================================================ */
+@layer components {
+  .fx-espera {
+    animation: fx-espera-aparece 0.2s ease-out 0.4s both;
+  }
+  .fx-espera-figura {
+    animation: fx-espera-flutua 2.4s ease-in-out infinite;
+  }
+  .fx-pontos {
+    display: inline-flex;
+    gap: 0.625rem;
+  }
+  .fx-pontos > span {
+    width: 1rem;
+    height: 1rem;
+    border-radius: 9999px;
+    background: var(--fx-cor, var(--sz-action));
+    animation: fx-espera-pula 1.2s ease-in-out infinite;
+  }
+  .fx-pontos > span:nth-child(2) {
+    animation-delay: 0.15s;
+  }
+  .fx-pontos > span:nth-child(3) {
+    animation-delay: 0.3s;
+  }
+}
+
+@keyframes fx-espera-aparece {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@keyframes fx-espera-flutua {
+  0%,
+  100% {
+    translate: 0 0;
+  }
+  50% {
+    translate: 0 -0.5rem;
+  }
+}
+@keyframes fx-espera-pula {
+  0%,
+  60%,
+  100% {
+    translate: 0 0;
+  }
+  30% {
+    translate: 0 -0.625rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fx-espera-figura,
+  .fx-pontos > span {
+    animation: none;
+  }
+}
+[data-sz-reduced-motion="true"] :is(.fx-espera-figura, .fx-pontos > span) {
+  animation: none !important;
+}

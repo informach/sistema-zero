@@ -9,6 +9,7 @@ import { redirect } from 'next/navigation'
 import { cache, Suspense } from 'react'
 import { AppSidebar } from '@/components/kids/app-sidebar'
 import { CelebrationWatcher } from '@/components/kids/celebration-watcher'
+import { EstadosDaFaixaKids } from '@/components/kids/faixa/estados-da-faixa-kids'
 import { FaixaNaRaiz } from '@/components/kids/faixa/faixa-na-raiz'
 import { FocusModeProvider, SidebarFallback } from '@/components/kids/focus-mode'
 import { FocusModeToggle } from '@/components/kids/focus-mode-toggle'
@@ -320,7 +321,8 @@ export default async function AppLayout({ children }: { children: React.ReactNod
                       <KidsLessonCopy>
                         <PintaAccountSession audience="kids" session={session}>
                           <VozDoZappyNaPlataforma ativa={vozDoZappy}>
-                            {children}
+                            {/* Os estados de espera e de falha no jeito da faixa (16/12/2026). */}
+                            <EstadosDaFaixaKids>{children}</EstadosDaFaixaKids>
                           </VozDoZappyNaPlataforma>
                         </PintaAccountSession>
                       </KidsLessonCopy>

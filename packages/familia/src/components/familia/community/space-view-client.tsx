@@ -14,7 +14,7 @@ import { Input } from '@sistemazero/ui/input'
 import { Skeleton } from '@sistemazero/ui/skeleton'
 import { ArrowLeft, Flag, Lock, MessageCircle, MessagesSquare, Plus, Send } from 'lucide-react'
 import Link from 'next/link'
-import { type ReactNode, useCallback, useEffect, useRef, useState } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
 import { toast } from 'sonner'
 import { BackLink, PageBand, PageBody } from '@/components/community/page'
 import { PersonFace } from '@/components/community/person-face'
@@ -32,35 +32,12 @@ import type {
 } from '@/lib/types'
 import { ChannelTile, CommunityAgreements, channelSubtitle, hasChannelLook } from './channel-look'
 import { CommunityAgreementPanel } from './community-agreement-panel'
+import { ReadOnlyNote } from './read-only-note'
 import { useCommunityAgreement } from './use-community-agreement'
 
 const QUICK_EMOJIS = ['👍', '❤️', '🎉', '😂', '🤔']
 
-/**
- * Leitura sem interação (20/10/2026): quem recebeu o presente adulto fica, depois dos 7 dias, com a
- * chave de visitante do Mural (`adult-mural-dos-criadores-visitante`). O hub devolve
- * `canInteract: false` e recusa comentário, reação e publicação com 403; a tela esconde esses
- * controles (como o Kids) e diz o que segue aberto, com a oferta de continuidade.
- */
-export const MURAL_VISITOR_NOTE =
-  'Você pode ver e jogar o Mural. Para publicar, comentar e reagir, o pacote da família abre tudo de novo.'
-
-export function ReadOnlyNote({ origem }: { origem: 'mural' | 'community' }) {
-  return (
-    <p role="note" className="sz-soft flex flex-wrap items-center gap-x-3 gap-y-1 p-4">
-      <span className="min-w-0 flex-1 basis-[16rem] text-muted-foreground">
-        {MURAL_VISITOR_NOTE}
-      </span>
-      <Link
-        href={packageLockHref({ kind: origem })}
-        prefetch={false}
-        className="sz-link inline-flex min-h-[2.4rem] items-center"
-      >
-        Ver o pacote da família
-      </Link>
-    </p>
-  )
-}
+export { MURAL_VISITOR_NOTE, ReadOnlyNote } from './read-only-note'
 
 function timeAgo(iso: string): string {
   const diff = Date.now() - new Date(iso).getTime()
@@ -101,7 +78,6 @@ export function SpaceViewClient({
   remixCapability = null,
   showcaseFilter,
   initialChannel = null,
-  embedded = null,
 }: {
   slug: string
   viewerId: string
@@ -110,11 +86,6 @@ export function SpaceViewClient({
   showcaseFilter?: { sort: 'recent' | 'plays'; challengeKey: string | null }
   /** Slug do canal que abre primeiro (`?canal=`, das linhas de canal da Comunidade). */
   initialChannel?: string | null
-  /**
-   * O fórum como a própria página (a Comunidade do Família, `/comunidade`): o título e a frase são
-   * da página, sem o "voltar".
-   */
-  embedded?: { title: string; lead: string; tabs?: ReactNode } | null
 }) {
   const agreements = useCommunityAgreement(slug === CREATOR_CLUB_SLUGS.adult, `${slug}:${viewerId}`)
   const attachmentsAllowed = slug !== CREATOR_CLUB_SLUGS.adult
@@ -467,19 +438,6 @@ export function SpaceViewClient({
   if (!space) {
     if (showcase)
       return <p className="sz-card p-6 text-muted-foreground">Comunidade não encontrada.</p>
-    if (embedded)
-      return (
-        <>
-          <PageBand title={embedded.title} lead={embedded.lead}>
-            {embedded.tabs}
-          </PageBand>
-          <PageBody className="pt-7">
-            <p role="status" className="sz-card p-6 text-muted-foreground">
-              Não foi possível abrir a Comunidade agora. Tente de novo em instantes.
-            </p>
-          </PageBody>
-        </>
-      )
     return (
       <PageBody className="gap-6">
         <BackLink href="/comunidade" label="Comunidade" />
@@ -588,18 +546,9 @@ export function SpaceViewClient({
 
   // ── O fórum: canais, tópicos e conversa lado a lado no computador; um de cada vez no celular ──
   const paneOpen = Boolean(thread) || showNew
-  const band = embedded ? (
-    <PageBand
-      tone="comunidade"
-      icon={MessageCircle}
-      kicker="Comunidade"
-      title={embedded.title}
-      lead={embedded.lead}
-      actions={<ModerationNotices />}
-    >
-      {embedded.tabs}
-    </PageBand>
-  ) : (
+  // Os outros espaços (`/comunidade/[slug]`). O fórum dos adultos é a própria Comunidade, lida no
+  // servidor (`ComunidadeConversas`, Mesa da família, lote 5).
+  const band = (
     <PageBand
       compact
       back={{ href: '/comunidade', label: 'Comunidade' }}
