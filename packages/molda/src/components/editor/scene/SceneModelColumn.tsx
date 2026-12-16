@@ -3,6 +3,7 @@
  * A oficina controla a ferramenta; os controles do palco chegam por portais.
  */
 
+import { creatorBandLayout } from '@sistemazero/core/creator-tools'
 import { useCreatorPresentation } from '@sistemazero/ui/creator-presentation'
 import { useId } from 'react'
 import { COPY } from '../../../core/copy'
@@ -11,6 +12,7 @@ import { convertSceneNodesToMesh } from '../../../scene/commands'
 import { RequiresTool } from '../../toolAccess'
 import { ChevronDown, Crosshair, Shapes, Slice } from '../../ui/icons'
 import { SceneCreateMenu } from './SceneCreateMenu'
+import { SceneSelectionModes } from './SceneSelectionModes'
 import { SceneTile, SCENE_TILE_GRID as TILES } from './SceneTile'
 import { SceneUpcomingTools } from './SceneUpcomingTools'
 import type { useSceneWorkshop } from './useSceneWorkshop'
@@ -30,6 +32,8 @@ export function SceneModelColumn({
   const headingId = useId()
   const { selected, run, components } = workshop
   const presentation = useCreatorPresentation()
+  const simple = creatorBandLayout(presentation?.band) !== null
+  const forms = <SceneCreateMenu run={run} document={workshop.document} selected={selected} />
   const precisionTools = (
     <>
       {selected.length === 1 && !components.selection && (
@@ -59,6 +63,7 @@ export function SceneModelColumn({
   return (
     // O trilho rola sem deslocar o palco; a edição de componentes termina no painel direito.
     <div className="mld-workshop-rail mld-bar">
+      {simple && <div className="shrink-0 border-b border-mld-border pb-3">{forms}</div>}
       <section aria-labelledby={headingId} className="shrink-0 space-y-2">
         <h3 id={headingId} className="mld-kicker">
           {SCENE_SHELL_COPY.tools}
@@ -69,18 +74,21 @@ export function SceneModelColumn({
             precisionTools}
         </div>
       </section>
-      <div className="shrink-0 border-t border-mld-border pt-3">
-        <SceneCreateMenu run={run} document={workshop.document} selected={selected} />
-      </div>
+      {!simple && <div className="shrink-0 border-t border-mld-border pt-3">{forms}</div>}
       {/*
        * O que se usa menos, recolhido: a caixa, o laço e a malha.
        * As ferramentas básicas permanecem na mesma ordem ao abrir os detalhes.
        */}
       <details className="mld-rail-more shrink-0">
         <summary>
-          Seleção e organização
+          {simple ? 'Mais opções' : 'Seleção e organização'}
           <ChevronDown aria-hidden="true" />
         </summary>
+        {simple && !workshop.rigDraft && (
+          <RequiresTool family="model.components">
+            <SceneSelectionModes workshop={workshop} />
+          </RequiresTool>
+        )}
         <div className={TILES}>
           <div ref={areaToolsSlot} className="contents" />
           {presentation && workshop.tool !== 'pivot' && workshop.tool !== 'knife' && precisionTools}

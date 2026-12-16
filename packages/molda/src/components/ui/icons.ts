@@ -5,9 +5,14 @@
 export type { LucideIcon } from 'lucide-react'
 export {
   ArrowBigUpDash,
+  ArrowDown,
+  ArrowDownLeft,
   ArrowDownToLine,
   ArrowLeft,
+  ArrowRight,
+  ArrowUp,
   ArrowUpFromLine,
+  ArrowUpRight,
   Box,
   Camera,
   Check,

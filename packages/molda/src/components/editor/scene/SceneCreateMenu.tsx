@@ -1,3 +1,4 @@
+import { creatorBandLayout } from '@sistemazero/core/creator-tools'
 import { useCreatorPresentation } from '@sistemazero/ui/creator-presentation'
 import { useId, useState } from 'react'
 import { COPY } from '../../../core/copy'
@@ -7,6 +8,7 @@ import { useMoldaToolAccess } from '../../toolAccess'
 import { Button } from '../../ui/Button'
 import {
   Box,
+  ChevronDown,
   Circle,
   Cone,
   Crosshair,
@@ -16,6 +18,7 @@ import {
   Torus,
   TriangleRight,
 } from '../../ui/icons'
+import { SceneShapeIcon } from './SceneShapeIcon'
 import { SCENE_TILE_GRID, SceneTile } from './SceneTile'
 import type { useSceneWorkshop } from './useSceneWorkshop'
 
@@ -53,6 +56,7 @@ export function SceneCreateMenu({
   const { can } = useMoldaToolAccess()
   const presentation = useCreatorPresentation()
   const [expanded, setExpanded] = useState(false)
+  const simple = creatorBandLayout(presentation?.band) !== null
   const early =
     presentation?.band === null ||
     presentation?.band === 'faisca' ||
@@ -78,7 +82,7 @@ export function SceneCreateMenu({
   return (
     <section aria-labelledby={headingId} className="flex flex-col gap-2">
       <h3 id={headingId} className="mld-kicker">
-        {COPY.scene.add}
+        {simple ? 'Formas' : COPY.scene.add}
       </h3>
       {document.nodes.some((node) => node.kind === 'group') && (
         <details className="order-last text-xs text-mld-muted">
@@ -110,12 +114,17 @@ export function SceneCreateMenu({
       <div className={SCENE_TILE_GRID}>
         {shapes &&
           SHAPES.filter(
-            ([kind]) => !early || expanded || ['box', 'sphere', 'cylinder'].includes(kind),
+            ([kind]) =>
+              !early ||
+              expanded ||
+              ['box', 'sphere', 'cylinder'].includes(kind) ||
+              (simple && kind === 'wedge'),
           ).map(([kind, icon]) => (
             <SceneTile
               key={kind}
               icon={icon}
-              label={shapeName(kind)}
+              artwork={simple ? <SceneShapeIcon kind={kind} /> : undefined}
+              label={simple && kind === 'torus' ? 'Aro' : shapeName(kind)}
               ink={`var(--mld-shape-${kind === 'plane' ? 'special' : kind})`}
               tint
               onClick={() =>
@@ -134,7 +143,7 @@ export function SceneCreateMenu({
               }
             />
           ))}
-        {locator && (
+        {locator && (!simple || !shapes || expanded) && (
           <SceneTile
             icon={Crosshair}
             label="Apoio"
@@ -154,6 +163,7 @@ export function SceneCreateMenu({
           aria-expanded={expanded}
           onClick={() => setExpanded((value) => !value)}
         >
+          {simple && <ChevronDown aria-hidden="true" className="size-5" />}
           {expanded ? 'Recolher formas' : 'Mais formas'}
         </Button>
       )}
