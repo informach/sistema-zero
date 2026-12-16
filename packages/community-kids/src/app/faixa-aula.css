@@ -44,12 +44,6 @@
     height: 44px;
   }
 
-  /* Reserva altura antes de o desenho ser reduzido pelo palco. */
-  .fg-stage .fg-cartao .sz-zappy-ouvir,
-  .fg-stage .fg-cartao > div:first-child button {
-    min-height: 60px;
-  }
-
   .fg-stage .avc-acao {
     min-height: 52px;
   }
@@ -66,6 +60,14 @@
   .fg-stage .fg-controles svg {
     width: 28px;
     height: 28px;
+  }
+}
+
+@media (max-width: 639px) {
+  /* Reserva altura antes de o desenho ser reduzido pelo palco. */
+  .fg-stage .fg-cartao .sz-zappy-ouvir,
+  .fg-stage .fg-cartao > div:first-child button {
+    min-height: 60px;
   }
 }
 
