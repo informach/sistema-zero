@@ -2,7 +2,6 @@
 
 import type { FaiscaGameConfigOf } from '@sistemazero/core/activity-games'
 import { cn } from '../../../../lib/cn'
-import { Encolhe } from '../av-a-pecas'
 import {
   Bolo,
   CartaM5,
@@ -48,10 +47,13 @@ export function CalendarioGame(props: ExploradorGameProps<'calendario'>) {
 
 // ── O calendário ─────────────────────────────────────────────────────────────────────────
 
-const CEL = 80
-const PASSO = 84
-const LINHA = 88
-const CAB = 48
+/*
+ * Duas montagens, escolhidas pela largura do próprio jogo (container query `m5`, que vale também
+ * na medida do palco): larga (computador), o calendário de 7 × 80 px ao lado dos controles, como
+ * no canvas; estreita (celular em pé), o calendário ocupa a largura com casas mais baixas e os
+ * controles ficam embaixo, compactos (a pergunta escrita sai: o balão do Zappy já a traz). Um
+ * desenho mais baixo deixa o palco usar uma escala maior, e os alvos crescem.
+ */
 
 function Calendario({
   config,
@@ -66,15 +68,7 @@ function Calendario({
   if (!mes) return null
   const toy = mode === 'toy'
   const still = mode === 'still'
-  const linhas = Math.ceil((mes.firstWeekday + mes.days) / 7)
-  const largura = 7 * PASSO - 4
-  const altura = CAB + linhas * LINHA - 8
   const pulos = play.day - mes.today
-  const xy = (day: number) => {
-    const index = mes.firstWeekday + day - 1
-    return { x: (index % 7) * PASSO, y: CAB + Math.floor(index / 7) * LINHA }
-  }
-  const sapo = xy(play.day)
 
   const pular = () => {
     if (disabled) return
@@ -109,189 +103,182 @@ function Calendario({
   }
 
   const calendario = (
-    <Encolhe largura={largura} altura={altura}>
-      <div className="relative" style={{ width: largura, height: altura }}>
-        {M5_DIAS.map((dia, index) => (
-          <span
-            key={dia.curto}
-            aria-hidden="true"
-            className="absolute grid place-items-center rounded-xl text-white"
+    <div className="grid w-[588px] max-w-full shrink-0 grid-cols-7 gap-x-1 gap-y-2 @max-[56rem]/m5:w-full @max-[56rem]/m5:gap-y-1.5">
+      {M5_DIAS.map((dia) => (
+        <span
+          key={dia.curto}
+          aria-hidden="true"
+          className="grid h-10 place-items-center rounded-xl text-[20px] text-white @max-[56rem]/m5:h-8 @max-[56rem]/m5:text-[18px]"
+          style={{ background: M5_COR.ilha, fontFamily: M5_NUNITO, fontWeight: 900 }}
+        >
+          {dia.curto}
+        </span>
+      ))}
+      {Array.from({ length: mes.days }, (_, i) => {
+        const day = i + 1
+        const hoje = day === mes.today
+        const festa = mes.party === day
+        const sapo = day === play.day
+        const visitado = day > mes.today && day <= play.day
+        const proximo = day === play.day + 1 && !disabled
+        const errado = marks.has(`dia-${day}`)
+        const nome = M5_DIAS[diaDaSemana(mes.firstWeekday, day)]?.nome ?? ''
+        return (
+          <button
+            key={day}
+            type="button"
+            aria-label={`Dia ${day}, ${nome}${hoje ? ', hoje' : ''}${festa ? ', dia da festa' : ''}${sapo ? ', o sapo está aqui' : ''}`}
+            disabled={disabled}
+            onClick={() => tocarDia(day)}
+            className={cn(
+              'relative h-20 min-w-0 rounded-xl border-0 p-0 @max-[56rem]/m5:h-14',
+              errado && 'fg-wrong',
+            )}
             style={{
-              left: index * PASSO,
-              top: 0,
-              width: CEL,
-              height: 40,
-              background: M5_COR.ilha,
-              fontFamily: M5_NUNITO,
-              fontWeight: 900,
-              fontSize: 20,
+              gridColumnStart: day === 1 ? mes.firstWeekday + 1 : undefined,
+              background: errado ? M5_COR.vermelhoClaro : visitado ? '#d9f2df' : '#fff',
+              boxShadow: errado
+                ? `0 0 0 5px ${M5_COR.vermelho}`
+                : hoje
+                  ? `0 0 0 4px ${M5_COR.laranja}`
+                  : proximo
+                    ? `0 0 0 3px ${M5_COR.ilha}`
+                    : `0 0 0 2px ${M5_COR.linha}`,
+              cursor: disabled ? 'default' : 'pointer',
             }}
           >
-            {dia.curto}
-          </span>
-        ))}
-        {Array.from({ length: mes.days }, (_, i) => {
-          const day = i + 1
-          const p = xy(day)
-          const hoje = day === mes.today
-          const festa = mes.party === day
-          const visitado = day > mes.today && day <= play.day
-          const proximo = day === play.day + 1 && !disabled
-          const errado = marks.has(`dia-${day}`)
-          const nome = M5_DIAS[diaDaSemana(mes.firstWeekday, day)]?.nome ?? ''
-          return (
-            <button
-              key={day}
-              type="button"
-              aria-label={`Dia ${day}, ${nome}${hoje ? ', hoje' : ''}${festa ? ', dia da festa' : ''}${day === play.day ? ', o sapo está aqui' : ''}`}
-              disabled={disabled}
-              onClick={() => tocarDia(day)}
-              className={cn('absolute rounded-xl border-0 p-0', errado && 'fg-wrong')}
-              style={{
-                left: p.x,
-                top: p.y,
-                width: CEL,
-                height: CEL,
-                background: errado ? M5_COR.vermelhoClaro : visitado ? '#d9f2df' : '#fff',
-                boxShadow: errado
-                  ? `0 0 0 5px ${M5_COR.vermelho}`
-                  : hoje
-                    ? `0 0 0 4px ${M5_COR.laranja}`
-                    : proximo
-                      ? `0 0 0 3px ${M5_COR.ilha}`
-                      : `0 0 0 2px ${M5_COR.linha}`,
-                cursor: disabled ? 'default' : 'pointer',
-              }}
+            <span
+              className="absolute top-[3px] left-[7px] text-[24px] @max-[56rem]/m5:top-0.5 @max-[56rem]/m5:left-1.5 @max-[56rem]/m5:text-[20px]"
+              style={{ ...M5_TEXTO, color: M5_COR.tinta }}
             >
+              {day}
+            </span>
+            {visitado && !sapo ? (
               <span
-                className="absolute"
-                style={{ ...M5_TEXTO, left: 7, top: 3, fontSize: 24, color: M5_COR.tinta }}
+                aria-hidden="true"
+                className="absolute right-1 bottom-1 grid size-[26px] place-items-center rounded-full text-[17px] text-white @max-[56rem]/m5:right-0.5 @max-[56rem]/m5:bottom-0.5 @max-[56rem]/m5:size-[22px] @max-[56rem]/m5:text-[15px]"
+                style={{ ...M5_TEXTO, background: M5_COR.laranja }}
               >
-                {day}
+                {day - mes.today}
               </span>
-              {visitado && day !== play.day ? (
-                <span
-                  aria-hidden="true"
-                  className="absolute grid place-items-center rounded-full text-white"
-                  style={{
-                    ...M5_TEXTO,
-                    right: 4,
-                    bottom: 4,
-                    width: 26,
-                    height: 26,
-                    fontSize: 17,
-                    background: M5_COR.laranja,
-                  }}
-                >
-                  {day - mes.today}
-                </span>
-              ) : null}
-              {festa ? (
-                <span className="absolute" style={{ right: 4, top: 4 }}>
-                  <Bolo />
-                </span>
-              ) : null}
-            </button>
-          )
-        })}
-        <span
-          aria-hidden="true"
-          className="pointer-events-none absolute z-20"
-          style={{
-            left: sapo.x + 26,
-            top: sapo.y + 22,
-            transition: 'left .3s ease, top .3s ease',
-          }}
-        >
-          <Sapo size={52} />
-        </span>
-      </div>
-    </Encolhe>
+            ) : null}
+            {festa ? (
+              <span className="absolute top-1 right-1 size-[30px] @max-[56rem]/m5:top-0.5 @max-[56rem]/m5:right-0.5 @max-[56rem]/m5:size-[22px]">
+                <Bolo size="100%" />
+              </span>
+            ) : null}
+            {sapo ? (
+              <span
+                key={play.day}
+                aria-hidden="true"
+                className="fg-pop pointer-events-none absolute right-0.5 bottom-1.5 z-20 size-[52px] @max-[56rem]/m5:bottom-0.5 @max-[56rem]/m5:size-[38px]"
+              >
+                <Sapo size="100%" />
+              </span>
+            ) : null}
+          </button>
+        )
+      })}
+    </div>
   )
 
   const comCartas = !still
+  const pequeno = '@max-[56rem]/m5:h-[84px] @max-[56rem]/m5:w-auto @max-[56rem]/m5:flex-1'
   return (
-    <div className="flex flex-wrap items-start justify-center gap-x-10 gap-y-5">
-      {calendario}
-      <div className="flex w-[470px] max-w-full flex-col gap-6">
-        <div className="flex flex-wrap items-center gap-5">
-          <div
-            className="flex flex-col items-center justify-center rounded-3xl bg-white"
-            style={{ width: 200, height: 112, boxShadow: `0 0 0 3px ${M5_COR.linha}` }}
-            role="status"
-            aria-label={`${pulos} ${pulos === 1 ? 'pulo' : 'pulos'}`}
-          >
-            <span
-              style={{ fontFamily: M5_NUNITO, fontWeight: 900, fontSize: 20, color: M5_COR.funda }}
+    <div className="@container/m5 w-full">
+      <div className="flex flex-wrap items-start justify-center gap-x-10 gap-y-5 @max-[56rem]/m5:flex-col @max-[56rem]/m5:flex-nowrap @max-[56rem]/m5:items-stretch @max-[56rem]/m5:gap-y-3">
+        {calendario}
+        <div className="flex w-[470px] max-w-full flex-col gap-6 @max-[56rem]/m5:w-full @max-[56rem]/m5:gap-3">
+          <div className="flex flex-wrap items-center gap-5 @max-[56rem]/m5:flex-nowrap @max-[56rem]/m5:gap-3">
+            <div
+              className="flex h-[112px] w-[200px] shrink-0 flex-col items-center justify-center rounded-3xl bg-white @max-[56rem]/m5:h-[80px] @max-[56rem]/m5:w-[130px]"
+              style={{ boxShadow: `0 0 0 3px ${M5_COR.linha}` }}
+              role="status"
+              aria-label={`${pulos} ${pulos === 1 ? 'pulo' : 'pulos'}`}
             >
-              Pulos
-            </span>
-            <span style={{ ...M5_TEXTO, fontSize: 60, lineHeight: 1, color: M5_COR.ilha }}>
-              {pulos}
-            </span>
+              <span
+                style={{
+                  fontFamily: M5_NUNITO,
+                  fontWeight: 900,
+                  fontSize: 20,
+                  lineHeight: 1.1,
+                  color: M5_COR.funda,
+                }}
+              >
+                Pulos
+              </span>
+              <span
+                className="text-[60px] @max-[56rem]/m5:text-[46px]"
+                style={{ ...M5_TEXTO, lineHeight: 1, color: M5_COR.ilha }}
+              >
+                {pulos}
+              </span>
+            </div>
+            {still ? null : (
+              <button
+                type="button"
+                aria-label="Pular um dia"
+                disabled={disabled}
+                onClick={pular}
+                className="flex h-[88px] w-[236px] items-center justify-center gap-2 rounded-[26px] border-0 text-[26px] text-white transition active:translate-y-1 disabled:opacity-60 @max-[56rem]/m5:h-[80px] @max-[56rem]/m5:w-auto @max-[56rem]/m5:flex-1 @max-[56rem]/m5:text-[28px]"
+                style={{ ...M5_TEXTO, background: M5_COR.ilha, boxShadow: M5_SOMBRA_CHEIO }}
+              >
+                <Sapo size={44} />
+                Pular um dia
+              </button>
+            )}
           </div>
-          {still ? null : (
-            <button
-              type="button"
-              aria-label="Pular um dia"
+          <p
+            className="@max-[56rem]/m5:hidden"
+            style={{ ...M5_TEXTO, fontSize: 30, color: M5_COR.tinta, margin: 0 }}
+          >
+            {config.question}
+          </p>
+          {comCartas && config.options ? (
+            <fieldset
+              className="flex flex-wrap gap-[18px] @max-[56rem]/m5:flex-nowrap @max-[56rem]/m5:gap-3"
               disabled={disabled}
-              onClick={pular}
-              className="flex items-center justify-center gap-2 rounded-[26px] border-0 text-white transition active:translate-y-1 disabled:opacity-60"
-              style={{
-                ...M5_TEXTO,
-                width: 236,
-                height: 88,
-                fontSize: 26,
-                background: M5_COR.ilha,
-                boxShadow: M5_SOMBRA_CHEIO,
-              }}
             >
-              <Sapo size={44} />
-              Pular um dia
-            </button>
-          )}
+              <legend className="sr-only">Escolha uma carta</legend>
+              {config.options.map((value) => (
+                <CartaM5
+                  key={value}
+                  label={String(value)}
+                  chosen={play.pick === value}
+                  wrong={play.pick === value && marks.has(`carta-${value}`)}
+                  disabled={disabled}
+                  onPick={() => onPlay({ ...play, pick: value })}
+                  className={`h-[110px] w-[124px] ${pequeno}`}
+                  fontSize={56}
+                >
+                  {value}
+                </CartaM5>
+              ))}
+            </fieldset>
+          ) : null}
+          {comCartas && config.weekdays ? (
+            <fieldset
+              className="flex flex-wrap gap-[18px] @max-[56rem]/m5:flex-nowrap @max-[56rem]/m5:gap-3"
+              disabled={disabled}
+            >
+              <legend className="sr-only">Escolha o dia da semana</legend>
+              {config.weekdays.map((weekday) => (
+                <CartaM5
+                  key={weekday}
+                  label={M5_DIAS[weekday]?.nome ?? ''}
+                  chosen={play.pick === weekday}
+                  wrong={play.pick === weekday && marks.has(`carta-${weekday}`)}
+                  disabled={disabled}
+                  onPick={() => escolherDia(weekday)}
+                  className={`h-[110px] w-[140px] ${pequeno}`}
+                  fontSize={36}
+                >
+                  {M5_DIAS[weekday]?.nome}
+                </CartaM5>
+              ))}
+            </fieldset>
+          ) : null}
         </div>
-        <p style={{ ...M5_TEXTO, fontSize: 30, color: M5_COR.tinta, margin: 0 }}>
-          {config.question}
-        </p>
-        {comCartas && config.options ? (
-          <fieldset className="flex flex-wrap gap-[18px]" disabled={disabled}>
-            <legend className="sr-only">Escolha uma carta</legend>
-            {config.options.map((value) => (
-              <CartaM5
-                key={value}
-                label={String(value)}
-                chosen={play.pick === value}
-                wrong={play.pick === value && marks.has(`carta-${value}`)}
-                disabled={disabled}
-                onPick={() => onPlay({ ...play, pick: value })}
-                width={124}
-                height={110}
-                fontSize={56}
-              >
-                {value}
-              </CartaM5>
-            ))}
-          </fieldset>
-        ) : null}
-        {comCartas && config.weekdays ? (
-          <fieldset className="flex flex-wrap gap-[18px]" disabled={disabled}>
-            <legend className="sr-only">Escolha o dia da semana</legend>
-            {config.weekdays.map((weekday) => (
-              <CartaM5
-                key={weekday}
-                label={M5_DIAS[weekday]?.nome ?? ''}
-                chosen={play.pick === weekday}
-                wrong={play.pick === weekday && marks.has(`carta-${weekday}`)}
-                disabled={disabled}
-                onPick={() => escolherDia(weekday)}
-                fontSize={36}
-              >
-                {M5_DIAS[weekday]?.nome}
-              </CartaM5>
-            ))}
-          </fieldset>
-        ) : null}
       </div>
     </div>
   )

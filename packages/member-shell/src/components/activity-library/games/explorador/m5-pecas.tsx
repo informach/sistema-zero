@@ -43,7 +43,7 @@ export const M5_SOMBRA_CHEIO = `0 7px 0 ${M5_COR.escura}`
 export const M5_ANEL_ERRO = `0 0 0 5px ${M5_COR.vermelho}, 0 8px 0 5px #9e2a22`
 
 /** O sapinho do calendário (o mesmo do protótipo). */
-export function Sapo({ size }: Readonly<{ size: number }>) {
+export function Sapo({ size }: Readonly<{ size: number | string }>) {
   return (
     <svg width={size} height={size} viewBox="0 0 48 48" aria-hidden="true">
       <ellipse cx="24" cy="30" rx="19" ry="14" fill="#4cbb5e" stroke="#0f1a33" strokeWidth="2.6" />
@@ -65,7 +65,7 @@ export function Sapo({ size }: Readonly<{ size: number }>) {
 }
 
 /** O bolo da festa. */
-export function Bolo({ size = 30 }: Readonly<{ size?: number }>) {
+export function Bolo({ size = 30 }: Readonly<{ size?: number | string }>) {
   return (
     <svg width={size} height={size} viewBox="0 0 48 48" aria-hidden="true">
       <path d="M24 4c3 4 3 7 0 8c-3-1-3-4 0-8z" fill="#ff8a3d" />
@@ -105,9 +105,10 @@ export function CartaM5({
   disabled,
   onPick,
   children,
-  width = 140,
-  height = 110,
+  width,
+  height,
   fontSize = 42,
+  className,
 }: Readonly<{
   label: string
   chosen: boolean
@@ -115,9 +116,11 @@ export function CartaM5({
   disabled: boolean
   onPick: () => void
   children: ReactNode
+  /** A medida fixa; sem ela, a de `className` (que pode mudar no celular). */
   width?: number
   height?: number
   fontSize?: number
+  className?: string
 }>) {
   return (
     <button
@@ -129,6 +132,7 @@ export function CartaM5({
       className={cn(
         'fg-card flex shrink-0 items-center justify-center rounded-[26px] border-0 transition active:translate-y-1',
         wrong && 'fg-wrong',
+        className,
       )}
       style={{
         ...M5_TEXTO,
