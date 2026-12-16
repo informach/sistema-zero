@@ -21,14 +21,16 @@ const unused = () => null
 const BASICO = '9d000000-0000-4000-8000-000000000001'
 const INTERMEDIARIO = '9d000000-0000-4000-8000-000000000002'
 const AVANCADO = '9d000000-0000-4000-8000-000000000003'
+const EXPLORADOR = '9d000000-0000-4000-8000-000000000004'
 
 /**
  * A abertura de um jogo (`?tela=abertura&jogo=N`) e a página do mapa da biblioteca
  * (`?tela=trilha[&nivel=intermediario|avancado][&feitas=N]`): N paradas feitas e a seguinte com 1 rodada.
+ * O Explorador Básico: `&perfil=explorador` (sem `feitas`, a expedição começa do zero, como no canvas).
  */
 function FaiscaTela({ tela }: { tela: string }) {
   const [data, setData] = useState<{
-    content: Parameters<typeof faiscaGameMechanic>[0]
+    content: Parameters<typeof faiscaGameMechanic>[0] | null
     items: Parameters<typeof faiscaTrilhaDaBiblioteca>[0]
   } | null>(null)
   useEffect(() => {
@@ -41,11 +43,18 @@ function FaiscaTela({ tela }: { tela: string }) {
     const paradas = faiscaTrilhaDaBiblioteca(data.items)
     if (!paradas) return <p role="alert">Trilha não reconhecida.</p>
     const params = new URLSearchParams(location.search)
-    const quantas = Number(params.get('feitas') ?? 2)
+    const explorador = params.get('perfil') === 'explorador'
+    const quantas = Number(params.get('feitas') ?? (explorador ? 0 : 2))
     const nivel = params.get('nivel')
-    const libraryId =
-      nivel === 'avancado' ? AVANCADO : nivel === 'intermediario' ? INTERMEDIARIO : BASICO
-    const feitas = paradas.slice(0, quantas + 1).map((parada, index) => ({
+    const libraryId = explorador
+      ? EXPLORADOR
+      : nivel === 'avancado'
+        ? AVANCADO
+        : nivel === 'intermediario'
+          ? INTERMEDIARIO
+          : BASICO
+    // Sem nenhuma feita, nada começado (a fala de boas-vindas); senão a seguinte com 1 rodada.
+    const feitas = paradas.slice(0, quantas ? quantas + 1 : 0).map((parada, index) => ({
       attemptId: `9c000000-0000-4000-8000-${String(index + 1).padStart(12, '0')}`,
       activityId: parada.item.activityId,
       libraryId,
@@ -65,13 +74,15 @@ function FaiscaTela({ tela }: { tela: string }) {
             { libraryId: BASICO, title: 'Matemática · Faísca · Básico' },
             { libraryId: INTERMEDIARIO, title: 'Matemática · Faísca · Intermediário' },
             { libraryId: AVANCADO, title: 'Matemática · Faísca · Avançado' },
+            { libraryId: EXPLORADOR, title: 'Matemática · Explorador · Básico' },
           ],
           attempts: feitas,
-          rodadas: new Map(agora ? [[agora.item.activityId, 1]] : []),
+          rodadas: new Map(agora && quantas ? [[agora.item.activityId, 1]] : []),
         }}
       />
     )
   }
+  if (!data.content) return <p role="alert">Jogo inexistente.</p>
   const mechanic = faiscaGameMechanic(data.content)
   if (!mechanic) return <p role="alert">Não é um jogo.</p>
   return (

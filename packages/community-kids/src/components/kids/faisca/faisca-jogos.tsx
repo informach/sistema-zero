@@ -7,8 +7,6 @@ import {
   type ActivityPlayerView,
 } from '@sistemazero/core/activity-attempts'
 import {
-  EXPLORADOR_MECHANICS,
-  type ExploradorMechanic,
   FAISCA_GAME_MECHANIC_GUIDE,
   type FaiscaGameMechanic,
   type FaiscaPagina,
@@ -27,20 +25,31 @@ import { FaiscaGameFields } from '@sistemazero/member-shell/components/activity-
 import { ZappyOuvirButton } from '@sistemazero/member-shell/components/zappy-ouvir-button'
 import {
   ArrowLeft,
+  ArrowUp10,
   Bird,
+  Blocks,
+  Bot,
   Box,
+  Boxes,
+  CalendarClock,
   CalendarDays,
   Camera,
+  ChartBar,
+  ChartColumn,
   Clock3,
   Columns2,
-  Compass,
+  EyeOff,
   FlipHorizontal2,
   Footprints,
   Frame,
   Gem,
+  GlassWater,
   Grid3x3,
   Hand,
   House,
+  Images,
+  KeyRound,
+  LayoutGrid,
   type LucideIcon,
   Map as MapIcon,
   Moon,
@@ -50,16 +59,22 @@ import {
   Pointer,
   Puzzle,
   RotateCcw,
+  RotateCwSquare,
   Route,
   Ruler,
+  RulerDimensionLine,
   Sailboat,
   Scale,
   Search,
   Shapes,
   Shirt,
   ShoppingBag,
+  Signpost,
   Star,
+  Sticker,
+  TrainFront,
   Users,
+  Weight,
 } from 'lucide-react'
 import Link from 'next/link'
 import {
@@ -116,11 +131,25 @@ export const MECANICA_ICONE: Readonly<Record<FaiscaGameMechanic, LucideIcon>> = 
   tocaaqui: Hand,
   fotos: Camera,
   moldes: PackageOpen,
-  // Explorador Básico: um ícone por acampamento ainda não; a bússola do explorador vale para todos.
-  ...(Object.fromEntries(EXPLORADOR_MECHANICS.map((mechanic) => [mechanic, Compass])) as Record<
-    ExploradorMechanic,
-    LucideIcon
-  >),
+  // Explorador Básico: um ícone por jogo (o brinquedo da rodada 1).
+  figurinhas: Sticker,
+  trem: TrainFront,
+  formas: RotateCwSquare,
+  historia: ChartBar,
+  fitas: RulerDimensionLine,
+  robo: Bot,
+  album: Images,
+  grafico: ChartColumn,
+  pesos: Weight,
+  ruas: Signpost,
+  cobrir: LayoutGrid,
+  torres: Blocks,
+  semolhar: EyeOff,
+  codigo: KeyRound,
+  bandejas: Boxes,
+  jarras: GlassWater,
+  calendario: CalendarClock,
+  algarismos: ArrowUp10,
 }
 
 /** A mecânica, quando TODAS as etapas da variante são rodadas de jogo da Faísca; senão `null`. */
@@ -165,12 +194,14 @@ export function faiscaJogoNaTrilha(
     ? faiscaCorDaParada(parada.stop.island, parada.stop.mechanic, parada.trail.perfil)
     : COR_DA_ILHA[1]
   const ilha = parada?.trail.islands.find((each) => each.number === parada.stop.island)
+  // No Explorador as ilhas são os acampamentos da expedição.
+  const lugar = parada?.trail.perfil === 'explorador' ? 'Acampamento' : 'Ilha'
   return {
     parada,
     cores: variaveisDaIlha(corDaIlha),
     stop: {
       number: parada?.stop.number ?? null,
-      eyebrow: ilha ? `Ilha ${ilha.number} · ${ilha.title}` : 'Jogo de pensar',
+      eyebrow: ilha ? `${lugar} ${ilha.number} · ${ilha.title}` : 'Jogo de pensar',
     },
   }
 }
@@ -213,7 +244,7 @@ export function faiscaTelaDoJogo(
 /** A página da parada (a fala, as rodadas e o texto do adulto), quando o jogo está numa trilha. */
 function paginaDoJogo(title: string, mechanic: FaiscaGameMechanic): FaiscaPagina | null {
   const parada = faiscaParadaDoJogo(title, mechanic)
-  return parada ? faiscaPagina(parada.trail.level, parada.stop.number) : null
+  return parada ? faiscaPagina(parada.trail.level, parada.stop.number, parada.trail.perfil) : null
 }
 
 /** A fala da abertura: a do jogo na trilha; fora dela, a que a ficha publicada traz. */
@@ -497,8 +528,32 @@ function useAte(max: number): boolean {
   return vale
 }
 
-/** O cartão A–E desenhado pequeno, para a lista de rodadas. */
-function CartaoPequeno() {
+/**
+ * O cartão A–E desenhado pequeno, para a lista de rodadas. No Explorador, como no canvas: a figura
+ * do cartão (o ícone do jogo, na cor do acampamento) e as letras das cinco alternativas.
+ */
+function CartaoPequeno({ explorador }: { explorador: FaiscaGameMechanic | null }) {
+  if (explorador) {
+    const Icone = MECANICA_ICONE[explorador]
+    return (
+      <span
+        aria-hidden
+        className="flex flex-col items-center gap-1 md:flex-row md:gap-2.5"
+        data-cartao-pequeno
+      >
+        <span className="grid size-8 shrink-0 place-items-center rounded-lg border-[2.5px] border-[#0f1a33] bg-[#fffdf6] md:size-12 md:rounded-[0.7rem] md:border-[3px]">
+          <Icone
+            className="size-5 md:size-7"
+            style={{ color: 'var(--fg-ilha)' }}
+            strokeWidth={2.4}
+          />
+        </span>
+        <span className="sz-display whitespace-nowrap text-[#0f1a33] text-sm tracking-[0.08em] md:text-xl">
+          A B C D E
+        </span>
+      </span>
+    )
+  }
   return (
     <span aria-hidden className="flex flex-wrap justify-center gap-1">
       {['A', 'B', 'C', 'D', 'E'].map((letra) => (
@@ -543,6 +598,7 @@ export function FaiscaJogoAbertura({
   const pagina = paginaDoJogo(content.title, mechanic)
   const fala = faiscaFalaDaAbertura(content, mechanic)
   const rodadas = content.steps.length
+  const explorador = naTrilha.parada?.trail.perfil === 'explorador' ? mechanic : null
   const botaoAdulto = (
     <button
       type="button"
@@ -636,7 +692,7 @@ export function FaiscaJogoAbertura({
                   >
                     <span className="flex h-14 w-full items-center justify-center md:h-16">
                       {rodadaCartao(step) ? (
-                        <CartaoPequeno />
+                        <CartaoPequeno explorador={explorador} />
                       ) : (
                         <Encaixe largura={560} alturaMax={64} className="pointer-events-none">
                           <RodadaDesenhada step={step} mode="still" />
@@ -868,7 +924,7 @@ export function FaiscaJogoFim({
             role="status"
           >
             <span aria-hidden className="flex gap-1">
-              {Array.from({ length: Math.min(proxima.total, 13) }, (_, index) => (
+              {Array.from({ length: proxima.total }, (_, index) => (
                 <span
                   // biome-ignore lint/suspicious/noArrayIndexKey: bolinhas fixas, uma por parada
                   key={index}
