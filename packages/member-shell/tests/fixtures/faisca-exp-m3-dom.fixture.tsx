@@ -55,11 +55,15 @@ async function mount(item: FaiscaCatalogRound, mode: FaiscaGameMode = 'play') {
     )
   await act(async () => render())
   const buttons = () => [...container.querySelectorAll<HTMLButtonElement>('button')]
-  /** Toca `times` vezes; com `exact`, só o rótulo inteiro (o quadradinho ainda sem número). */
-  const tap = async (label: string, times = 1, exact = false) => {
+  /**
+   * Toca `times` vezes; com `exact`, só o rótulo inteiro (o quadradinho ainda sem número); com
+   * `emPe`, no desenho em pé do celular (`data-m3-retrato`).
+   */
+  const tap = async (label: string, times = 1, exact = false, emPe = false) => {
     for (let k = 0; k < times; k++) {
       const found = buttons().find((element) => {
         const own = element.getAttribute('aria-label') ?? ''
+        if (emPe && !element.closest('[data-m3-retrato]')) return false
         return exact ? own === label : matches(own, label)
       })
       if (!found) throw new Error(`Botão ausente: ${label}`)
@@ -81,6 +85,16 @@ async function mount(item: FaiscaCatalogRound, mode: FaiscaGameMode = 'play') {
   const noDots = () =>
     expect(container.querySelectorAll('.rounded-full.bg-current')).toHaveLength(0)
   return { container, buttons, tap, said, state: () => state, evaluate, mark, close, noDots }
+}
+
+/**
+ * Quantos `seletor` há em cada desenho: o largo (o do canvas) e o em pé (`data-m3-retrato`, só
+ * no celular). O DOM de teste não aplica o CSS, então os dois estão montados.
+ */
+function porDesenho(container: HTMLElement, seletor: string) {
+  const todos = [...container.querySelectorAll(seletor)]
+  const emPe = todos.filter((element) => element.closest('[data-m3-retrato]')).length
+  return { largo: todos.length - emPe, emPe }
 }
 
 const enabled = (buttons: HTMLButtonElement[]) =>
@@ -141,8 +155,9 @@ test('E09 R1: tira 3 de cada lado, os sacos abrem e 8 cubos viram 4 e 4', async 
   })
   await game.tap('Repartir de novo')
   expect(game.state().play).toMatchObject({ fill: [0, 0] })
-  await game.tap('Saco 1', 4)
-  await game.tap('Saco 2', 4)
+  // No desenho em pé (celular) os sacos repartem do mesmo jeito.
+  await game.tap('Saco 1', 4, false, true)
+  await game.tap('Saco 2', 4, false, true)
   expect(game.evaluate()).toMatchObject({ result: 'passed', feedback: explanation(item) })
   await game.close()
 })
@@ -161,7 +176,7 @@ test('E09 R2: seis laranjas equilibram dois melões; três é um melão só', as
     marks: ['escondido-1'],
   })
   await game.mark(['escondido-1'])
-  expect(game.container.querySelectorAll('.fg-m3-pisca')).toHaveLength(1)
+  expect(porDesenho(game.container, '.fg-m3-pisca')).toEqual({ largo: 1, emPe: 1 })
   await game.tap('Laranja na cesta', 4)
   expect(game.evaluate()).toMatchObject({ result: 'not_yet' })
   await game.tap('Laranja no prato')
@@ -334,7 +349,7 @@ test('E11 R2: contar os quadradinhos; a alta parece maior, a larga tem 7', async
   game.noDots()
   await game.tap('Quadradinho da figura larga', 7, true)
   expect(game.said.at(-1)).toBe('7')
-  await game.tap('Quadradinho da figura alta', 6, true)
+  await game.tap('Quadradinho da figura alta', 6, true, true)
   expect(game.said.at(-1)).toBe('6')
   await game.tap('Quadradinho da figura alta 3')
   expect(game.said.at(-1)).toBe('Esse já foi contado: é o 3.')
@@ -345,7 +360,7 @@ test('E11 R2: contar os quadradinhos; a alta parece maior, a larga tem 7', async
     marks: ['contar', 'figura-0'],
   })
   await game.mark(['contar', 'figura-0'])
-  expect(game.container.querySelectorAll('.fg-wrong')).toHaveLength(1)
+  expect(porDesenho(game.container, '.fg-wrong')).toEqual({ largo: 1, emPe: 1 })
   await game.tap('Escolher a figura larga')
   expect(game.evaluate()).toMatchObject({ result: 'passed', feedback: explanation(item) })
   await game.close()
@@ -382,7 +397,7 @@ test('E12 R1: a figura 4 tem 8 cubos; com 7, os amarelos mostram os DOIS novos',
     feedback: 'De uma figura para a outra chegam DOIS cubos. Olhe os amarelos!',
     marks: ['novos'],
   })
-  await game.tap('Cubo da cesta', 2)
+  await game.tap('Cubo da cesta', 2, false, true)
   await game.tap('Figura 4 com 9 cubos')
   expect(game.state().play).toMatchObject({ count: 8 })
   expect(game.evaluate()).toMatchObject({ result: 'passed', feedback: explanation(item) })

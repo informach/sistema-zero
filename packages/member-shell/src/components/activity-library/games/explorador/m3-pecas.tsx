@@ -254,6 +254,7 @@ export function M3Cartas({
   label,
   onPick,
   tamanho = 1,
+  retrato = tamanho,
 }: Readonly<{
   options: readonly number[]
   value: number | null
@@ -265,11 +266,13 @@ export function M3Cartas({
   label: string
   onPick: (value: number) => void
   tamanho?: number
+  /** O tamanho no contêiner estreito (celular em pé): as cartas cabem numa fileira. */
+  retrato?: number
 }>) {
   return (
     <fieldset
-      className="flex flex-wrap justify-center border-0 p-0"
-      style={{ gap: 18 * tamanho }}
+      className="flex flex-wrap justify-center gap-[calc(18px*var(--t))] border-0 p-0 [--t:var(--t-largo)] @max-[599px]/m3:[--t:var(--t-retrato)]"
+      style={{ '--t-largo': tamanho, '--t-retrato': retrato } as CSSProperties}
       disabled={disabled}
     >
       <legend className="sr-only">{label}</legend>
@@ -290,9 +293,9 @@ export function M3Cartas({
             )}
             style={{
               ...M3_TEXTO,
-              width: 140 * tamanho,
-              height: 120 * tamanho,
-              fontSize: 60 * tamanho,
+              width: 'calc(140px * var(--t))',
+              height: 'calc(120px * var(--t))',
+              fontSize: 'calc(60px * var(--t))',
               lineHeight: 1,
               color: M3_COR.funda,
               background: ok ? M3_COR.verdeClaro : ruim ? M3_COR.vermelhoClaro : '#fff',
@@ -326,40 +329,104 @@ export function M3Tabela({
   destaque: number
 }>) {
   return (
+    <>
+      <M3TabelaDeitada coluna={coluna} linhas={linhas} destaque={destaque} />
+      <table
+        aria-label={`Tabela: figura e ${coluna.toLowerCase()}`}
+        className="overflow-hidden rounded-[22px] bg-white @max-[599px]/m3:hidden"
+        style={{
+          width: 260,
+          boxShadow: `0 0 0 3px ${M3_COR.linha}`,
+          flex: 'none',
+          borderCollapse: 'collapse',
+          ...M3_TEXTO,
+        }}
+      >
+        <thead>
+          <tr style={{ height: 52, background: M3_COR.ilha, color: '#fff', fontSize: 22 }}>
+            <th style={{ width: 120, fontWeight: 800 }}>Figura</th>
+            <th style={{ width: 140, fontWeight: 800 }}>{coluna}</th>
+          </tr>
+        </thead>
+        <tbody>
+          {linhas.map(([a, b], i) => (
+            <tr
+              key={a}
+              style={{
+                height: 56,
+                fontSize: 32,
+                borderTop: `2px solid ${M3_COR.clara}`,
+                background: i === destaque ? M3_COR.creme : '#fff',
+              }}
+            >
+              <td style={{ textAlign: 'center', color: M3_COR.funda }}>{a}</td>
+              <td
+                style={{ textAlign: 'center', color: i === destaque ? M3_COR.ilha : M3_COR.tinta }}
+              >
+                {b}
+              </td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </>
+  )
+}
+
+/** A mesma tabela deitada (duas linhas), para o celular em pé. */
+function M3TabelaDeitada({
+  coluna,
+  linhas,
+  destaque,
+}: Readonly<{
+  coluna: string
+  linhas: readonly (readonly [string, string])[]
+  destaque: number
+}>) {
+  const cabeca: CSSProperties = {
+    background: M3_COR.ilha,
+    color: '#fff',
+    fontSize: 15,
+    fontWeight: 800,
+    padding: '0 8px',
+    textAlign: 'left',
+  }
+  const celula = (i: number): CSSProperties => ({
+    textAlign: 'center',
+    borderLeft: `2px solid ${M3_COR.clara}`,
+    background: i === destaque ? M3_COR.creme : '#fff',
+  })
+  return (
     <table
       aria-label={`Tabela: figura e ${coluna.toLowerCase()}`}
-      className="overflow-hidden rounded-[22px] bg-white"
+      className="hidden overflow-hidden rounded-[18px] bg-white @max-[599px]/m3:table"
       style={{
-        width: 260,
         boxShadow: `0 0 0 3px ${M3_COR.linha}`,
         flex: 'none',
         borderCollapse: 'collapse',
         ...M3_TEXTO,
       }}
     >
-      <thead>
-        <tr style={{ height: 52, background: M3_COR.ilha, color: '#fff', fontSize: 22 }}>
-          <th style={{ width: 120, fontWeight: 800 }}>Figura</th>
-          <th style={{ width: 140, fontWeight: 800 }}>{coluna}</th>
-        </tr>
-      </thead>
       <tbody>
-        {linhas.map(([a, b], i) => (
-          <tr
-            key={a}
-            style={{
-              height: 56,
-              fontSize: 32,
-              borderTop: `2px solid ${M3_COR.clara}`,
-              background: i === destaque ? M3_COR.creme : '#fff',
-            }}
-          >
-            <td style={{ textAlign: 'center', color: M3_COR.funda }}>{a}</td>
-            <td style={{ textAlign: 'center', color: i === destaque ? M3_COR.ilha : M3_COR.tinta }}>
+        <tr style={{ height: 36, fontSize: 22 }}>
+          <th style={cabeca}>Figura</th>
+          {linhas.map(([a], i) => (
+            <td key={a} style={{ ...celula(i), width: 44, color: M3_COR.funda }}>
+              {a}
+            </td>
+          ))}
+        </tr>
+        <tr style={{ height: 40, fontSize: 24, borderTop: `2px solid ${M3_COR.clara}` }}>
+          <th style={cabeca}>{coluna}</th>
+          {linhas.map(([a, b], i) => (
+            <td
+              key={a}
+              style={{ ...celula(i), color: i === destaque ? M3_COR.ilha : M3_COR.tinta }}
+            >
               {b}
             </td>
-          </tr>
-        ))}
+          ))}
+        </tr>
       </tbody>
     </table>
   )

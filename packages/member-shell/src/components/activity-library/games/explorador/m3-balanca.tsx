@@ -33,12 +33,126 @@ import type { ExploradorGameProps } from './tipos'
 type Config = FaiscaGameConfigOf<'pesos'>
 type Play = FaiscaGamePlayOf<'pesos'>
 
-// O desenho da balança (960 × 370): o eixo no meio, os pratos a 300 dele.
-const W = 960
-const H = 370
-const PIVO = { x: 480, y: 70 }
-const BRACO = 300
 const CUBO = 56
+
+/**
+ * As medidas do desenho da balança. `LARGO` é o do canvas (960 × 370, os pratos a 300 do eixo);
+ * no contêiner estreito (celular em pé) vale o `retrato`: 310 de largura, pratos juntos, as peças
+ * de 46 em fileiras de 3 e o prato fundo o bastante para a pilha mais alta.
+ */
+type Geo = Readonly<{
+  W: number
+  H: number
+  px: number
+  py: number
+  braco: number
+  fundo: number
+  prato: number
+  cubo: number
+  passo: number
+  porLinha: number
+  dirX: number
+  esqX: number
+  escX: number
+  saco: readonly [number, number]
+  sacoPasso: number
+  bola: number
+  bolaPasso: number
+  melao: readonly [number, number]
+  melaoPasso: number
+  melX: number
+  mini: number
+  miniPasso: readonly [number, number]
+  miniDx: number
+  miniDy: number
+  posteFim: number
+  baseY: readonly [number, number]
+  baseMeia: readonly [number, number]
+  poste: number
+  bracoMeio: number
+  bracoAltura: number
+  pivo: number
+  statusDy: number
+  statusFonte: number
+}>
+const LARGO: Geo = {
+  W: 960,
+  H: 370,
+  px: 480,
+  py: 70,
+  braco: 300,
+  fundo: 210,
+  prato: 320,
+  cubo: CUBO,
+  passo: 58,
+  porLinha: 5,
+  dirX: -146,
+  esqX: 92,
+  escX: -148,
+  saco: [116, 138],
+  sacoPasso: 120,
+  bola: 92,
+  bolaPasso: 100,
+  melao: [130, 90],
+  melaoPasso: 136,
+  melX: -140,
+  mini: 22,
+  miniPasso: [26, 25],
+  miniDx: 37,
+  miniDy: 38,
+  posteFim: 336,
+  baseY: [326, 366],
+  baseMeia: [80, 44],
+  poste: 20,
+  bracoMeio: 310,
+  bracoAltura: 18,
+  pivo: 28,
+  statusDy: 52,
+  statusFonte: 24,
+}
+function retrato(config: Config): Geo {
+  const direita =
+    config.stage === 'desenho' ? (config.basket ?? 0) : Math.max(config.rightCubes ?? 0, 1)
+  const fileiras = Math.ceil(direita / 3)
+  const fundo = Math.max(fileiras * 48, 56, (config.leftCubes ?? 0) * 48) + 12
+  const py = 32
+  const posteFim = py + fundo + 28
+  return {
+    W: 310,
+    H: posteFim + 20,
+    px: 155,
+    py,
+    braco: 80,
+    fundo,
+    prato: 150,
+    cubo: 46,
+    passo: 48,
+    porLinha: 3,
+    dirX: -71,
+    esqX: 25,
+    escX: -71,
+    saco: [46, 55],
+    sacoPasso: 48,
+    bola: 46,
+    bolaPasso: 48,
+    melao: [68, 47],
+    melaoPasso: 70,
+    melX: -69,
+    mini: 9,
+    miniPasso: [11, 10],
+    miniDx: 16,
+    miniDy: 17,
+    posteFim,
+    baseY: [posteFim - 6, posteFim + 18],
+    baseMeia: [44, 26],
+    poste: 10,
+    bracoMeio: 104,
+    bracoAltura: 10,
+    pivo: 18,
+    statusDy: 30,
+    statusFonte: 18,
+  }
+}
 
 const ESCONDIDO = {
   saco: { um: 'saco', varios: 'sacos', num: 'num saco', iguais: 'Os sacos são iguais' },
@@ -63,9 +177,9 @@ export function CuboM3({ size = CUBO }: Readonly<{ size?: number }>) {
     </svg>
   )
 }
-function Fantasma() {
+function Fantasma({ size = CUBO }: Readonly<{ size?: number }>) {
   return (
-    <svg width={CUBO} height={CUBO} viewBox="0 0 56 56" aria-hidden="true">
+    <svg width={size} height={size} viewBox="0 0 56 56" aria-hidden="true">
       <rect
         x="4"
         y="4"
@@ -80,9 +194,9 @@ function Fantasma() {
     </svg>
   )
 }
-function Saco({ aberto }: Readonly<{ aberto: boolean }>) {
+function Saco({ aberto, w = 116, h = 138 }: Readonly<{ aberto: boolean; w?: number; h?: number }>) {
   return (
-    <svg width="116" height="138" viewBox="0 0 100 120" aria-hidden="true">
+    <svg width={w} height={h} viewBox="0 0 100 120" aria-hidden="true">
       {aberto ? (
         <>
           <path
@@ -176,9 +290,15 @@ const LARANJA = (
     <ellipse cx="36" cy="7" rx="9" ry="4.5" fill="#45a85f" transform="rotate(-20 36 7)" />
   </>
 )
-function Laranja() {
+function Laranja({ size }: Readonly<{ size?: number }>) {
   return (
-    <svg width="56" height="56" viewBox="0 0 56 56" aria-hidden="true">
+    <svg
+      width={size}
+      height={size}
+      viewBox="0 0 56 56"
+      aria-hidden="true"
+      className={size ? undefined : 'size-full'}
+    >
       {LARANJA}
     </svg>
   )
@@ -218,12 +338,6 @@ export function PesosGame({
         ? config.count * (config.per ?? 0) - play.pan
         : 0
   const ang = inclinacao(dif)
-  const dy = BRACO * Math.sin((ang * Math.PI) / 180)
-  const ponta = {
-    L: { x: PIVO.x - BRACO, y: PIVO.y - dy },
-    R: { x: PIVO.x + BRACO, y: PIVO.y + dy },
-  }
-  const prato = { L: ponta.L.y + 210, R: ponta.R.y + 210 }
   const tremendo = (id: string) => marks.has(id) || treme.includes(id)
 
   const mexer = (next: Play, fala?: string) => {
@@ -325,258 +439,300 @@ export function PesosGame({
       encher(Number(alvo.slice('escondido-'.length)))
   })
 
-  // ── O desenho ──
-  const pecas: ReactNode[] = []
-  const naDir = (k: number) => ({
-    x: ponta.R.x - 146 + (k % 5) * 58,
-    y: prato.R - 58 * (Math.floor(k / 5) + 1),
-  })
-  const peca = (
-    key: string,
-    x: number,
-    y: number,
-    w: number,
-    h: number,
-    conteudo: ReactNode,
-    extra: Readonly<{
-      label?: string
-      onTap?: () => void
-      drag?: string
-      drop?: string
-      className?: string
-      style?: CSSProperties
-    }> = {},
-  ) => {
-    const bind = extra.drag ? drag.bind(extra.drag, disabled) : null
-    const estilo: CSSProperties = {
-      position: 'absolute',
-      left: x,
-      top: y,
-      width: w,
-      height: h,
-      transition: drag.dragging === extra.drag ? 'none' : 'left .45s ease, top .45s ease',
-      zIndex: drag.dragging && drag.dragging === extra.drag ? 50 : 20,
-      ...extra.style,
+  // ── O desenho (com as medidas do canvas, ou em retrato) ──
+  const status = dif === 0
+  const desenhar = (g: Geo) => {
+    const dy = g.braco * Math.sin((ang * Math.PI) / 180)
+    const ponta = {
+      L: { x: g.px - g.braco, y: g.py - dy },
+      R: { x: g.px + g.braco, y: g.py + dy },
     }
-    pecas.push(
-      extra.onTap ? (
-        <div key={key} data-fg-drop={extra.drop} className={extra.className} style={estilo}>
-          <button
-            type="button"
-            aria-label={extra.label}
-            disabled={disabled}
-            {...(bind ?? {})}
-            onClick={bind ? drag.tap(extra.onTap) : extra.onTap}
-            className="grid size-full touch-none place-items-center rounded-2xl border-0 bg-transparent p-0 disabled:cursor-default"
-            style={bind?.style}
+    const prato = { L: ponta.L.y + g.fundo, R: ponta.R.y + g.fundo }
+    const pecas: ReactNode[] = []
+    const naDir = (k: number) => ({
+      x: ponta.R.x + g.dirX + (k % g.porLinha) * g.passo,
+      y: prato.R - g.passo * (Math.floor(k / g.porLinha) + 1),
+    })
+    const peca = (
+      key: string,
+      x: number,
+      y: number,
+      w: number,
+      h: number,
+      conteudo: ReactNode,
+      extra: Readonly<{
+        label?: string
+        onTap?: () => void
+        drag?: string
+        drop?: string
+        className?: string
+        style?: CSSProperties
+      }> = {},
+    ) => {
+      const bind = extra.drag ? drag.bind(extra.drag, disabled) : null
+      const estilo: CSSProperties = {
+        position: 'absolute',
+        left: x,
+        top: y,
+        width: w,
+        height: h,
+        transition: drag.dragging === extra.drag ? 'none' : 'left .45s ease, top .45s ease',
+        zIndex: drag.dragging && drag.dragging === extra.drag ? 50 : 20,
+        ...extra.style,
+      }
+      pecas.push(
+        extra.onTap ? (
+          <div key={key} data-fg-drop={extra.drop} className={extra.className} style={estilo}>
+            <button
+              type="button"
+              aria-label={extra.label}
+              disabled={disabled}
+              {...(bind ?? {})}
+              onClick={bind ? drag.tap(extra.onTap) : extra.onTap}
+              className="grid size-full touch-none place-items-center rounded-2xl border-0 bg-transparent p-0 disabled:cursor-default"
+              style={bind?.style}
+            >
+              {conteudo}
+            </button>
+          </div>
+        ) : (
+          <div
+            key={key}
+            data-fg-drop={extra.drop}
+            aria-hidden="true"
+            className={extra.className}
+            style={{ ...estilo, pointerEvents: 'none' }}
           >
             {conteudo}
-          </button>
-        </div>
-      ) : (
-        <div
-          key={key}
-          data-fg-drop={extra.drop}
-          aria-hidden="true"
-          className={extra.className}
-          style={{ ...estilo, pointerEvents: 'none' }}
-        >
-          {conteudo}
-        </div>
-      ),
-    )
-  }
-
-  if (config.stage === 'desenho') {
-    for (let k = 0; k < config.count; k++)
-      peca(
-        `m${k}`,
-        ponta.L.x - 140 + k * 136,
-        prato.L - 90,
-        130,
-        90,
-        <svg width="130" height="90" viewBox="0 0 130 90" aria-hidden="true">
-          {MELAO}
-        </svg>,
-        {
-          label: 'Melão',
-          onTap: () => onSay(`Um melão pesa o mesmo que ${m3Extenso(config.per ?? 0)} laranjas.`),
-          className: tremendo(`escondido-${k}`) ? 'fg-m3-pisca' : undefined,
-        },
+          </div>
+        ),
       )
-    for (let k = 0; k < play.pan; k++) {
-      const p = naDir(k)
-      peca(`l${k}`, p.x, p.y, 56, 56, <Laranja />, {
-        label: 'Laranja no prato, toque para tirar',
-        onTap: () => laranja(false),
-        drag: k === play.pan - 1 ? 'laranja-prato' : undefined,
-      })
     }
-  } else {
-    const fechados = config.stage === 'objeto' && !aberto
-    for (let k = 0; k < config.count; k++) {
-      const bola = config.hidden === 'bola'
-      const w = bola ? 92 : 116
-      const h = bola ? 92 : 138
-      const x = ponta.L.x - 148 + k * (bola ? 100 : 120)
-      const y = prato.L - h
-      const n = play.fill[k] ?? 0
-      peca(`p${k}`, x, y, w, h, bola ? <BolaM3 aberta /> : <Saco aberto={!fechados} />, {
-        label: fechados
-          ? `${m3Maiuscula(nome.um)} fechado`
-          : `${m3Maiuscula(nome.um)} ${k + 1} aberto${bola ? 'a' : ''} com ${n} cubos`,
-        onTap: () => encher(k),
-        drop: `escondido-${k}`,
-        className: tremendo(`escondido-${k}`) ? 'fg-wrong' : undefined,
-        style: {
-          zIndex: 12,
-          borderRadius: 18,
-          boxShadow: fechados ? 'none' : `0 0 0 4px ${M3_COR.amarelo}`,
-        },
-      })
-      // Os cubos dentro, pequenos, de três em três.
-      const x0 = x + w / 2 - 37
-      const y0 = y + h - (bola ? 40 : 38)
-      for (let i = 0; i < n; i++)
-        pecas.push(
-          <span
-            key={`mini-${k}-${i}`}
+
+    if (config.stage === 'desenho') {
+      for (let k = 0; k < config.count; k++)
+        peca(
+          `m${k}`,
+          ponta.L.x + g.melX + k * g.melaoPasso,
+          prato.L - g.melao[1],
+          g.melao[0],
+          g.melao[1],
+          <svg width={g.melao[0]} height={g.melao[1]} viewBox="0 0 130 90" aria-hidden="true">
+            {MELAO}
+          </svg>,
+          {
+            label: 'Melão',
+            onTap: () => onSay(`Um melão pesa o mesmo que ${m3Extenso(config.per ?? 0)} laranjas.`),
+            className: tremendo(`escondido-${k}`) ? 'fg-m3-pisca' : undefined,
+          },
+        )
+      for (let k = 0; k < play.pan; k++) {
+        const p = naDir(k)
+        peca(`l${k}`, p.x, p.y, g.cubo, g.cubo, <Laranja size={g.cubo} />, {
+          label: 'Laranja no prato, toque para tirar',
+          onTap: () => laranja(false),
+          drag: k === play.pan - 1 ? 'laranja-prato' : undefined,
+        })
+      }
+    } else {
+      const fechados = config.stage === 'objeto' && !aberto
+      for (let k = 0; k < config.count; k++) {
+        const bola = config.hidden === 'bola'
+        const w = bola ? g.bola : g.saco[0]
+        const h = bola ? g.bola : g.saco[1]
+        const x = ponta.L.x + g.escX + k * (bola ? g.bolaPasso : g.sacoPasso)
+        const y = prato.L - h
+        const n = play.fill[k] ?? 0
+        const desenho = bola ? (
+          <BolaM3 aberta size={g.bola} />
+        ) : (
+          <Saco aberto={!fechados} w={w} h={h} />
+        )
+        peca(`p${k}`, x, y, w, h, desenho, {
+          label: fechados
+            ? `${m3Maiuscula(nome.um)} fechado`
+            : `${m3Maiuscula(nome.um)} ${k + 1} ${bola ? 'aberta' : 'aberto'} com ${n} cubos`,
+          onTap: () => encher(k),
+          drop: `escondido-${k}`,
+          className: tremendo(`escondido-${k}`) ? 'fg-wrong' : undefined,
+          style: {
+            zIndex: 12,
+            borderRadius: g.cubo / 3,
+            boxShadow: fechados ? 'none' : `0 0 0 ${g.cubo > 50 ? 4 : 3}px ${M3_COR.amarelo}`,
+          },
+        })
+        // Os cubos dentro, pequenos, de três em três.
+        const x0 = x + w / 2 - g.miniDx
+        const y0 = y + h - g.miniDy - (bola ? 2 : 0)
+        for (let i = 0; i < n; i++)
+          pecas.push(
+            <span
+              key={`mini-${k}-${i}`}
+              aria-hidden="true"
+              className="fg-pop"
+              style={{
+                position: 'absolute',
+                left: x0 + (i % 3) * g.miniPasso[0],
+                top: y0 - Math.floor(i / 3) * g.miniPasso[1],
+                width: g.mini,
+                height: g.mini,
+                borderRadius: g.mini / 4,
+                background: M3_COR.amarelo,
+                boxShadow: `0 0 0 2px ${M3_COR.tinta}`,
+                zIndex: 30,
+                pointerEvents: 'none',
+              }}
+            />,
+          )
+      }
+      for (let k = 0; k < esquerda; k++)
+        peca(
+          `e${k}`,
+          ponta.L.x + g.esqX,
+          prato.L - g.passo * (k + 1),
+          g.cubo,
+          g.cubo,
+          <CuboM3 size={g.cubo} />,
+          {
+            label: 'Cubo da esquerda',
+            onTap: () => tirarUm('L'),
+          },
+        )
+      const fantasmas = aberto ? usados : 0
+      for (let k = 0; k < direita; k++) {
+        const p = naDir(k)
+        const fantasma = k >= direita - fantasmas
+        if (fantasma) peca(`d${k}`, p.x, p.y, g.cubo, g.cubo, <Fantasma size={g.cubo} />)
+        else
+          peca(`d${k}`, p.x, p.y, g.cubo, g.cubo, <CuboM3 size={g.cubo} />, {
+            label: 'Cubo da direita',
+            onTap: aberto
+              ? () => onSay(`Toque ${nome.num} para pôr um cubo dentro.`)
+              : () => tirarUm('R'),
+            drag: aberto ? `cubo-${k}` : undefined,
+          })
+      }
+    }
+
+    const esc = g.prato / 320
+    return (
+      <M3Quadro largura={g.W} altura={g.H} className="mx-auto">
+        <svg
+          aria-hidden="true"
+          width={g.W}
+          height={g.H}
+          viewBox={`0 0 ${g.W} ${g.H}`}
+          style={{ position: 'absolute', inset: 0 }}
+        >
+          <path
+            d={`M${g.px} ${g.py + 10} L ${g.px} ${g.posteFim}`}
+            stroke={M3_COR.escura}
+            strokeWidth={g.poste}
+            strokeLinecap="round"
+          />
+          <path
+            d={`M${g.px - g.baseMeia[0]} ${g.baseY[1]} L ${g.px + g.baseMeia[0]} ${g.baseY[1]} L ${g.px + g.baseMeia[1]} ${g.baseY[0]} L ${g.px - g.baseMeia[1]} ${g.baseY[0]} Z`}
+            style={{ fill: M3_COR.escura }}
+          />
+        </svg>
+        {(['L', 'R'] as const).map((lado) => (
+          <div
+            key={lado}
             aria-hidden="true"
-            className="fg-pop"
+            data-fg-drop={lado === 'R' && config.stage === 'desenho' ? 'prato' : undefined}
             style={{
               position: 'absolute',
-              left: x0 + (i % 3) * 26,
-              top: y0 - Math.floor(i / 3) * 25,
-              width: 22,
-              height: 22,
-              borderRadius: 5,
-              background: M3_COR.amarelo,
-              boxShadow: `0 0 0 2px ${M3_COR.tinta}`,
-              zIndex: 30,
-              pointerEvents: 'none',
+              left: ponta[lado].x - g.prato / 2,
+              top: ponta[lado].y,
+              width: g.prato,
+              height: g.fundo + 22,
+              zIndex: 5,
+              transition: 'left .45s ease, top .45s ease',
             }}
-          />,
-        )
-    }
-    for (let k = 0; k < esquerda; k++)
-      peca(`e${k}`, ponta.L.x + 92, prato.L - 58 * (k + 1), 56, 56, <CuboM3 />, {
-        label: 'Cubo da esquerda',
-        onTap: () => tirarUm('L'),
-      })
-    const fantasmas = aberto ? usados : 0
-    for (let k = 0; k < direita; k++) {
-      const p = naDir(k)
-      const fantasma = k >= direita - fantasmas
-      if (fantasma) peca(`d${k}`, p.x, p.y, 56, 56, <Fantasma />)
-      else
-        peca(`d${k}`, p.x, p.y, 56, 56, <CuboM3 />, {
-          label: 'Cubo da direita',
-          onTap: aberto
-            ? () => onSay(`Toque ${nome.num} para pôr um cubo dentro.`)
-            : () => tirarUm('R'),
-          drag: aberto ? `cubo-${k}` : undefined,
-        })
-    }
-  }
-
-  const status = dif === 0
-  const balanca = (
-    <M3Quadro largura={W} altura={H} className="mx-auto">
-      <svg
-        aria-hidden="true"
-        width={W}
-        height={H}
-        viewBox={`0 0 ${W} ${H}`}
-        style={{ position: 'absolute', inset: 0 }}
-      >
-        <path
-          d={`M${PIVO.x} ${PIVO.y + 10} L ${PIVO.x} 336`}
-          stroke={M3_COR.escura}
-          strokeWidth="20"
-          strokeLinecap="round"
-        />
-        <path
-          d={`M${PIVO.x - 80} 366 L ${PIVO.x + 80} 366 L ${PIVO.x + 44} 326 L ${PIVO.x - 44} 326 Z`}
-          style={{ fill: M3_COR.escura }}
-        />
-      </svg>
-      {(['L', 'R'] as const).map((lado) => (
+          >
+            <svg
+              width={g.prato}
+              height={g.fundo + 22}
+              viewBox={`0 0 ${g.prato} ${g.fundo + 22}`}
+              aria-hidden="true"
+            >
+              <path
+                d={`M${g.prato / 2} 0 L ${12 * esc} ${g.fundo} M${g.prato / 2} 0 L ${g.prato - 12 * esc} ${g.fundo}`}
+                stroke="#8b6cc4"
+                strokeWidth={esc < 1 ? 3 : 4}
+              />
+              <path
+                d={`M0 ${g.fundo} Q ${g.prato / 2} ${g.fundo + 40 * esc} ${g.prato} ${g.fundo} Z`}
+                style={{ fill: M3_COR.lilas }}
+              />
+              <path
+                d={`M0 ${g.fundo} L ${g.prato} ${g.fundo}`}
+                stroke={M3_COR.escura}
+                strokeWidth={esc < 1 ? 5 : 7}
+                strokeLinecap="round"
+              />
+            </svg>
+          </div>
+        ))}
         <div
-          key={lado}
           aria-hidden="true"
-          data-fg-drop={lado === 'R' && config.stage === 'desenho' ? 'prato' : undefined}
           style={{
             position: 'absolute',
-            left: ponta[lado].x - 160,
-            top: ponta[lado].y,
-            width: 320,
-            height: 232,
-            zIndex: 5,
-            transition: 'left .45s ease, top .45s ease',
+            left: g.px - g.bracoMeio,
+            top: g.py - g.bracoAltura / 2,
+            width: 2 * g.bracoMeio,
+            height: g.bracoAltura,
+            borderRadius: g.bracoAltura / 2,
+            background: '#8b6cc4',
+            boxShadow: `inset 0 -${Math.round(g.bracoAltura / 3.6)}px 0 #6b4f9e`,
+            transform: `rotate(${ang.toFixed(1)}deg)`,
+            transition: 'transform .45s ease',
+            zIndex: 6,
+          }}
+        />
+        <span
+          aria-hidden="true"
+          style={{
+            position: 'absolute',
+            left: g.px - g.pivo / 2,
+            top: g.py - g.pivo / 2,
+            width: g.pivo,
+            height: g.pivo,
+            borderRadius: '50%',
+            background: M3_COR.amarelo,
+            border: `${g.pivo > 20 ? 4 : 3}px solid ${M3_COR.amareloEscuro}`,
+            boxSizing: 'border-box',
+            zIndex: 7,
+          }}
+        />
+        <span
+          role="status"
+          className={cn(tremendo('balanca') && 'fg-wrong')}
+          style={{
+            ...M3_TEXTO,
+            position: 'absolute',
+            left: g.px - 100,
+            top: g.py - g.statusDy,
+            width: 200,
+            textAlign: 'center',
+            fontSize: g.statusFonte,
+            color: status ? M3_COR.verdeEscuro : M3_COR.vermelho,
+            zIndex: 7,
           }}
         >
-          <svg width="320" height="232" viewBox="0 0 320 232" aria-hidden="true">
-            <path d="M160 0 L 12 210 M160 0 L 308 210" stroke="#8b6cc4" strokeWidth="4" />
-            <path d="M0 210 Q 160 250 320 210 Z" style={{ fill: M3_COR.lilas }} />
-            <path
-              d="M0 210 L 320 210"
-              stroke={M3_COR.escura}
-              strokeWidth="7"
-              strokeLinecap="round"
-            />
-          </svg>
-        </div>
-      ))}
-      <div
-        aria-hidden="true"
-        style={{
-          position: 'absolute',
-          left: PIVO.x - 310,
-          top: PIVO.y - 9,
-          width: 620,
-          height: 18,
-          borderRadius: 9,
-          background: '#8b6cc4',
-          boxShadow: 'inset 0 -5px 0 #6b4f9e',
-          transform: `rotate(${ang.toFixed(1)}deg)`,
-          transition: 'transform .45s ease',
-          zIndex: 6,
-        }}
-      />
-      <span
-        aria-hidden="true"
-        style={{
-          position: 'absolute',
-          left: PIVO.x - 14,
-          top: PIVO.y - 14,
-          width: 28,
-          height: 28,
-          borderRadius: '50%',
-          background: M3_COR.amarelo,
-          border: `4px solid ${M3_COR.amareloEscuro}`,
-          boxSizing: 'border-box',
-          zIndex: 7,
-        }}
-      />
-      <span
-        role="status"
-        className={cn(tremendo('balanca') && 'fg-wrong')}
-        style={{
-          ...M3_TEXTO,
-          position: 'absolute',
-          left: PIVO.x - 100,
-          top: PIVO.y - 52,
-          width: 200,
-          textAlign: 'center',
-          fontSize: 24,
-          color: status ? M3_COR.verdeEscuro : M3_COR.vermelho,
-          zIndex: 7,
-        }}
-      >
-        {status ? 'igual' : 'diferente'}
-      </span>
-      {pecas}
-    </M3Quadro>
+          {status ? 'igual' : 'diferente'}
+        </span>
+        {pecas}
+      </M3Quadro>
+    )
+  }
+  const balanca = (
+    <>
+      <div className="w-full @max-[599px]/m3:hidden">{desenhar(LARGO)}</div>
+      <div className="hidden w-full @max-[599px]/m3:block" data-m3-retrato="">
+        {desenhar(retrato(config))}
+      </div>
+    </>
   )
 
   // ── Embaixo da balança ──
@@ -589,10 +745,10 @@ export function PesosGame({
         </span>
         <div
           className={cn(
-            'grid place-items-center rounded-[22px] bg-white',
+            'grid h-20 w-[104px] place-items-center rounded-[22px] bg-white @max-[599px]/m3:h-16 @max-[599px]/m3:w-[72px]',
             fora === lado && tremendo('balanca') && 'fg-wrong',
           )}
-          style={{ width: 104, height: 80, boxShadow: `inset 0 0 0 3px ${M3_COR.lilas}` }}
+          style={{ boxShadow: `inset 0 0 0 3px ${M3_COR.lilas}` }}
         >
           {fora === lado ? (
             <button
@@ -600,7 +756,7 @@ export function PesosGame({
               aria-label="Cubo fora da balança, toque para devolver"
               disabled={disabled}
               onClick={devolver}
-              className="grid size-16 place-items-center rounded-2xl border-0 bg-transparent p-0"
+              className="grid size-16 place-items-center rounded-2xl border-0 bg-transparent p-0 @max-[599px]/m3:size-14"
             >
               <CuboM3 />
             </button>
@@ -611,7 +767,7 @@ export function PesosGame({
     baixo = (
       <div
         className="grid w-full grid-cols-[auto_minmax(0,1fr)_auto] items-end gap-3"
-        style={{ maxWidth: W }}
+        style={{ maxWidth: LARGO.W }}
       >
         {bandeja('L')}
         <div className="flex justify-center">
@@ -667,67 +823,69 @@ export function PesosGame({
     baixo = (
       <div
         className="flex w-full flex-wrap items-end justify-between gap-4"
-        style={{ maxWidth: W }}
+        style={{ maxWidth: LARGO.W }}
       >
-        <M3Quadro largura={330} altura={150}>
-          <div
-            role="img"
-            aria-label={`Dica: um melão pesa o mesmo que ${m3Extenso(config.per ?? 0)} laranjas`}
-            style={{
-              width: 330,
-              height: 150,
-              borderRadius: 24,
-              background: '#fff',
-              boxShadow: `0 0 0 3px ${M3_COR.amarelo}, 0 6px 0 3px ${M3_COR.amareloEscuro}`,
-            }}
-          >
-            <svg width="330" height="150" viewBox="0 0 330 150" aria-hidden="true">
-              <g transform="translate(296 10)">
-                <rect
-                  x="0"
-                  y="10"
-                  width="22"
-                  height="18"
-                  rx="4"
-                  fill="#ffc02e"
-                  stroke="#b98100"
-                  strokeWidth="3"
-                />
-                <path
-                  d="M5 10 v-3 a6 6 0 0 1 12 0 v3"
-                  stroke="#b98100"
-                  strokeWidth="3.5"
-                  fill="none"
-                />
-              </g>
-              <path
-                d="M165 30 V 128"
-                stroke={M3_COR.escura}
-                strokeWidth="8"
-                strokeLinecap="round"
-              />
-              <path d="M130 138 H 200 L 186 124 H 144 Z" style={{ fill: M3_COR.escura }} />
-              <rect x="30" y="26" width="270" height="9" rx="4" fill="#8b6cc4" />
-              <circle cx="165" cy="30" r="7" fill="#ffc02e" stroke="#b98100" strokeWidth="3" />
-              <path d="M18 104 Q 80 122 142 104 Z" style={{ fill: M3_COR.lilas }} />
-              <path d="M188 104 Q 250 122 312 104 Z" style={{ fill: M3_COR.lilas }} />
-              <path
-                d="M80 34 L 22 104 M80 34 L 138 104 M250 34 L 192 104 M250 34 L 308 104"
-                stroke="#8b6cc4"
-                strokeWidth="2.5"
-              />
-              <g transform="translate(46 54) scale(.52)">{MELAO}</g>
-              {lista(config.per ?? 0).map((i) => (
-                <g
-                  key={i}
-                  transform={`translate(${250 - ((config.per ?? 0) * 30) / 2 + i * 30 - 4} 74) scale(.5)`}
-                >
-                  {LARANJA}
+        <div className="w-[330px] max-w-full @max-[599px]/m3:w-[120px]">
+          <M3Quadro largura={330} altura={150}>
+            <div
+              role="img"
+              aria-label={`Dica: um melão pesa o mesmo que ${m3Extenso(config.per ?? 0)} laranjas`}
+              style={{
+                width: 330,
+                height: 150,
+                borderRadius: 24,
+                background: '#fff',
+                boxShadow: `0 0 0 3px ${M3_COR.amarelo}, 0 6px 0 3px ${M3_COR.amareloEscuro}`,
+              }}
+            >
+              <svg width="330" height="150" viewBox="0 0 330 150" aria-hidden="true">
+                <g transform="translate(296 10)">
+                  <rect
+                    x="0"
+                    y="10"
+                    width="22"
+                    height="18"
+                    rx="4"
+                    fill="#ffc02e"
+                    stroke="#b98100"
+                    strokeWidth="3"
+                  />
+                  <path
+                    d="M5 10 v-3 a6 6 0 0 1 12 0 v3"
+                    stroke="#b98100"
+                    strokeWidth="3.5"
+                    fill="none"
+                  />
                 </g>
-              ))}
-            </svg>
-          </div>
-        </M3Quadro>
+                <path
+                  d="M165 30 V 128"
+                  stroke={M3_COR.escura}
+                  strokeWidth="8"
+                  strokeLinecap="round"
+                />
+                <path d="M130 138 H 200 L 186 124 H 144 Z" style={{ fill: M3_COR.escura }} />
+                <rect x="30" y="26" width="270" height="9" rx="4" fill="#8b6cc4" />
+                <circle cx="165" cy="30" r="7" fill="#ffc02e" stroke="#b98100" strokeWidth="3" />
+                <path d="M18 104 Q 80 122 142 104 Z" style={{ fill: M3_COR.lilas }} />
+                <path d="M188 104 Q 250 122 312 104 Z" style={{ fill: M3_COR.lilas }} />
+                <path
+                  d="M80 34 L 22 104 M80 34 L 138 104 M250 34 L 192 104 M250 34 L 308 104"
+                  stroke="#8b6cc4"
+                  strokeWidth="2.5"
+                />
+                <g transform="translate(46 54) scale(.52)">{MELAO}</g>
+                {lista(config.per ?? 0).map((i) => (
+                  <g
+                    key={i}
+                    transform={`translate(${250 - ((config.per ?? 0) * 30) / 2 + i * 30 - 4} 74) scale(.5)`}
+                  >
+                    {LARANJA}
+                  </g>
+                ))}
+              </svg>
+            </div>
+          </M3Quadro>
+        </div>
         <div className="flex flex-col items-center gap-1">
           <span
             style={{ fontFamily: M3_NUNITO, fontWeight: 900, fontSize: 18, color: M3_COR.cinza }}
@@ -736,10 +894,8 @@ export function PesosGame({
           </span>
           <div
             data-fg-drop="cesta"
-            className="flex flex-wrap content-start gap-1 rounded-[22px] p-2"
+            className="flex min-h-[132px] w-[316px] flex-wrap content-start gap-1 rounded-[22px] p-2 @max-[599px]/m3:min-h-0 @max-[599px]/m3:w-[170px]"
             style={{
-              width: 316,
-              minHeight: 132,
               background: '#fbe6c8',
               boxShadow: 'inset 0 0 0 3px #e0b77a',
             }}
@@ -756,7 +912,7 @@ export function PesosGame({
                   disabled={disabled}
                   {...(solta ? bind : {})}
                   onClick={drag.tap(() => laranja(true))}
-                  className="grid size-14 touch-none place-items-center rounded-2xl border-0 bg-transparent p-0"
+                  className="grid size-14 touch-none place-items-center rounded-2xl border-0 bg-transparent p-0 @max-[599px]/m3:size-[48px]"
                   style={solta ? bind.style : undefined}
                 >
                   <Laranja />
@@ -769,7 +925,12 @@ export function PesosGame({
     )
   } else {
     baixo = (
-      <M3Botao label="Repartir de novo" onClick={esvaziar} disabled={disabled || usados === 0}>
+      <M3Botao
+        label="Repartir de novo"
+        onClick={esvaziar}
+        disabled={disabled || usados === 0}
+        className="@max-[599px]/m3:min-h-12"
+      >
         Repartir de novo
       </M3Botao>
     )

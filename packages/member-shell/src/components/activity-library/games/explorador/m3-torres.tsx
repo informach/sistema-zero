@@ -86,43 +86,154 @@ function Torres({ config, play, disabled, marks, onPlay, onSay }: ExploradorGame
     if (alvo === 'torre') por()
   })
 
-  const cubos: ReactNode[] = []
-  const torre = (t: number, quantos: number) => {
-    const valor =
-      t + 1 === config.target ? anterior : exploradorTorresValue(config, t + 1) - config.step
-    for (let i = 0; i < quantos; i++) {
-      const row = Math.floor(i / 2)
-      const novo = novos && i >= valor
-      cubos.push(
-        <span
-          key={`${t}-${i}`}
-          aria-hidden="true"
-          className={cn(t + 1 === config.target && i === quantos - 1 && 'fg-pop')}
-          style={{
-            position: 'absolute',
-            left: (TX[t] ?? 0) + (i % 2) * B,
-            top: CHAO - (row + 1) * B,
-            width: B,
-            height: B,
-            boxSizing: 'border-box',
-            borderRadius: 10,
-            background: novo ? M3_COR.amarelo : M3_COR.ilha,
-            boxShadow: `inset 0 -7px 0 ${novo ? '#c98d00' : M3_COR.escura}, inset 0 3px 0 rgba(255,255,255,.4)`,
-            border: `2px solid ${M3_COR.tinta}`,
-            pointerEvents: 'none',
-            zIndex: 5,
-          }}
-        />,
-      )
+  /** Os cubos das torres, com as medidas de um dos desenhos (o do canvas ou o em pé). */
+  const torres = (tx: readonly number[], b: number, chao: number) => {
+    const cubos: ReactNode[] = []
+    const torre = (t: number, quantos: number) => {
+      const valor =
+        t + 1 === config.target ? anterior : exploradorTorresValue(config, t + 1) - config.step
+      for (let i = 0; i < quantos; i++) {
+        const row = Math.floor(i / 2)
+        const novo = novos && i >= valor
+        cubos.push(
+          <span
+            key={`${t}-${i}`}
+            aria-hidden="true"
+            className={cn(t + 1 === config.target && i === quantos - 1 && 'fg-pop')}
+            style={{
+              position: 'absolute',
+              left: (tx[t] ?? 0) + (i % 2) * b,
+              top: chao - (row + 1) * b,
+              width: b,
+              height: b,
+              boxSizing: 'border-box',
+              borderRadius: b / 5.6,
+              background: novo ? M3_COR.amarelo : M3_COR.ilha,
+              boxShadow: `inset 0 -${Math.round(b / 8)}px 0 ${novo ? '#c98d00' : M3_COR.escura}, inset 0 3px 0 rgba(255,255,255,.4)`,
+              border: `2px solid ${M3_COR.tinta}`,
+              pointerEvents: 'none',
+              zIndex: 5,
+            }}
+          />,
+        )
+      }
     }
+    for (let t = 0; t < config.shown; t++) torre(t, exploradorTorresValue(config, t + 1))
+    torre(config.target - 1, n)
+    return cubos
   }
-  for (let t = 0; t < config.shown; t++) torre(t, exploradorTorresValue(config, t + 1))
-  torre(config.target - 1, n)
+  const cubos = torres(TX, B, CHAO)
   const x4 = TX[config.target - 1] ?? 0
 
+  // Em pé (celular): as torres juntas em cima, a cesta embaixo com os cubos grandes.
+  const RB = 28
+  const RTX = Array.from({ length: config.target }, (_, t) => 11 + t * 76)
+  const fileiras = Math.ceil(Math.max(config.basket ?? 0, anterior) / 2)
+  const RCHAO = 10 + fileiras * RB
+  const rx4 = RTX[config.target - 1] ?? 0
+  const retrato = (
+    <div
+      className="hidden w-full flex-col items-center gap-2 @max-[599px]/m3:flex"
+      data-m3-retrato=""
+    >
+      <M3Quadro largura={310} altura={RCHAO + 48}>
+        <div
+          aria-hidden="true"
+          style={{
+            position: 'absolute',
+            left: 2,
+            top: RCHAO,
+            width: 306,
+            height: 6,
+            borderRadius: 3,
+            background: M3_COR.apagada,
+          }}
+        />
+        <span
+          aria-hidden="true"
+          style={{
+            position: 'absolute',
+            left: rx4 - 4,
+            top: RCHAO - RB - 4,
+            width: 2 * RB + 8,
+            height: RB + 4,
+            boxSizing: 'border-box',
+            borderRadius: 8,
+            border: `3px dashed ${M3_COR.ilha}`,
+            background: 'rgba(255,255,255,.6)',
+          }}
+        />
+        <button
+          type="button"
+          aria-label={`Figura ${config.target} com ${n} cubos. Toque para tirar o de cima.`}
+          data-fg-drop="torre"
+          disabled={disabled}
+          onClick={tirar}
+          className="border-0 bg-transparent p-0"
+          style={{
+            position: 'absolute',
+            left: rx4 - 10,
+            top: 0,
+            width: 2 * RB + 20,
+            height: RCHAO + 4,
+            zIndex: 6,
+          }}
+        />
+        {torres(RTX, RB, RCHAO)}
+        {RTX.map((x, t) => (
+          <M3Selo
+            key={x}
+            size={34}
+            cor={t + 1 === config.target ? M3_COR.ilha : M3_COR.funda}
+            style={{ position: 'absolute', left: x + RB - 17, top: RCHAO + 10 }}
+          >
+            {t + 1}
+          </M3Selo>
+        ))}
+      </M3Quadro>
+      <div
+        data-fg-drop="cesta"
+        className="flex w-full flex-wrap content-start justify-center gap-1 rounded-[22px] p-2"
+        style={{ minHeight: 108, background: '#e8c48f', boxShadow: 'inset 0 0 0 4px #b98a4a' }}
+      >
+        {Array.from({ length: cesta }, (_, k) => {
+          const bind = drag.bind('cubo', disabled)
+          const solto = k === cesta - 1
+          return (
+            <button
+              // biome-ignore lint/suspicious/noArrayIndexKey: cubos iguais da cesta
+              key={k}
+              type="button"
+              aria-label={`Cubo da cesta. Toque para pôr na figura ${config.target}.`}
+              disabled={disabled}
+              {...(solto ? bind : {})}
+              onClick={drag.tap(por)}
+              className="size-11 touch-none border-0 bg-transparent p-0.5"
+              style={solto ? bind.style : undefined}
+            >
+              <span
+                style={{
+                  display: 'block',
+                  width: '100%',
+                  height: '100%',
+                  boxSizing: 'border-box',
+                  borderRadius: 9,
+                  background: M3_COR.ilha,
+                  boxShadow: `inset 0 -6px 0 ${M3_COR.escura}, inset 0 3px 0 rgba(255,255,255,.4)`,
+                  border: `2px solid ${M3_COR.tinta}`,
+                }}
+              />
+            </button>
+          )
+        })}
+      </div>
+    </div>
+  )
+
   return (
-    <M3Cena className="flex flex-wrap items-start justify-center gap-4">
-      <M3Quadro largura={W} altura={H}>
+    <M3Cena className="flex flex-wrap items-start justify-center gap-4 @max-[599px]/m3:gap-2">
+      {retrato}
+      <M3Quadro largura={W} altura={H} className="@max-[599px]/m3:hidden">
         <div
           aria-hidden="true"
           style={{
@@ -244,14 +355,63 @@ function Torres({ config, play, disabled, marks, onPlay, onSay }: ExploradorGame
 
 const S = 120
 
+/** As medidas das casinhas: as do canvas e as do celular em pé (310 de largura). */
+type GeoPalitos = Readonly<{
+  S: number
+  X: number
+  Y: number
+  W: (alvo: number) => number
+  grosso: number
+  recuo: number
+  palito: number
+  m: number
+  x0: number
+  miniY: number
+  traco: number
+  vao: number
+  selo: number
+  seloTop: number
+  alvoSelo: (X: number, Y: number) => readonly [number, number]
+}>
+const PALITOS_LARGO: GeoPalitos = {
+  S,
+  X: 112,
+  Y: 196,
+  W: (alvo) => 112 + alvo * S + 60,
+  grosso: 56,
+  recuo: 14,
+  palito: 12,
+  m: 44,
+  x0: 50,
+  miniY: 20,
+  traco: 6,
+  vao: 62,
+  selo: 44,
+  seloTop: 80,
+  alvoSelo: (X, Y) => [X - 92, Y + S / 2 - 22],
+}
+const PALITOS_RETRATO: GeoPalitos = {
+  S: 66,
+  X: 23,
+  Y: 128,
+  W: () => 310,
+  grosso: 44,
+  recuo: 10,
+  palito: 9,
+  m: 24,
+  x0: 12,
+  miniY: 6,
+  traco: 4,
+  vao: 30,
+  selo: 30,
+  seloTop: 38,
+  alvoSelo: (X) => [X, 80],
+}
+
 function Palitos({ config, play, disabled, marks, onPlay }: ExploradorGameProps<'torres'>) {
   const alvo = config.target
   const lugares = exploradorTorresSticks(alvo)
   const pronto = play.sticks.length === lugares.total
-  const X = 112
-  const Y = 196
-  const W = X + alvo * S + 60
-  const H = Y + S + 50
   const mexer = (k: number) => {
     const sticks = play.sticks.includes(k)
       ? play.sticks.filter((s) => s !== k)
@@ -259,134 +419,174 @@ function Palitos({ config, play, disabled, marks, onPlay }: ExploradorGameProps<
     onPlay({ ...play, sticks, answer: null })
   }
 
-  // As figuras prontas, pequenas, em cima.
-  const mini: ReactNode[] = []
-  const m = 44
-  let x0 = 50
-  const selos: ReactNode[] = []
-  for (let q = 1; q <= config.shown; q++) {
-    for (let i = 0; i < q; i++) {
-      mini.push(<rect key={`t${q}-${i}`} x={x0 + i * m} y={20} width={m + 6} height={6} rx="3" />)
-      mini.push(
-        <rect key={`b${q}-${i}`} x={x0 + i * m} y={20 + m} width={m + 6} height={6} rx="3" />,
+  const desenho = (g: GeoPalitos) => {
+    const { S: L, X, Y, m } = g
+    const W = g.W(alvo)
+    const H = Y + L + 50
+    // As figuras prontas, pequenas, em cima.
+    const mini: ReactNode[] = []
+    let x0 = g.x0
+    const selos: ReactNode[] = []
+    for (let q = 1; q <= config.shown; q++) {
+      for (let i = 0; i < q; i++) {
+        mini.push(
+          <rect
+            key={`t${q}-${i}`}
+            x={x0 + i * m}
+            y={g.miniY}
+            width={m + g.traco}
+            height={g.traco}
+            rx={g.traco / 2}
+          />,
+        )
+        mini.push(
+          <rect
+            key={`b${q}-${i}`}
+            x={x0 + i * m}
+            y={g.miniY + m}
+            width={m + g.traco}
+            height={g.traco}
+            rx={g.traco / 2}
+          />,
+        )
+      }
+      for (let j = 0; j <= q; j++)
+        mini.push(
+          <rect
+            key={`v${q}-${j}`}
+            x={x0 + j * m}
+            y={g.miniY}
+            width={g.traco}
+            height={m + g.traco}
+            rx={g.traco / 2}
+          />,
+        )
+      selos.push(
+        <M3Selo
+          key={q}
+          size={g.selo}
+          style={{ position: 'absolute', left: x0 + (q * m) / 2 - g.selo / 2 + 3, top: g.seloTop }}
+        >
+          {q}
+        </M3Selo>,
       )
+      x0 += q * m + g.vao
     }
-    for (let j = 0; j <= q; j++)
-      mini.push(<rect key={`v${q}-${j}`} x={x0 + j * m} y={20} width={6} height={m + 6} rx="3" />)
-    selos.push(
-      <M3Selo key={q} style={{ position: 'absolute', left: x0 + (q * m) / 2 - 19, top: 80 }}>
-        {q}
-      </M3Selo>,
-    )
-    x0 += q * m + 62
-  }
 
-  const botoes: ReactNode[] = []
-  for (let k = 0; k < lugares.total; k++) {
-    const on = play.sticks.includes(k)
-    const marcado = marks.has(`palito-${k}`)
-    const divide = marcado && on
-    const falta = marcado && !on
-    let caixa: {
-      x: number
-      y: number
-      w: number
-      h: number
-      sx: number
-      sy: number
-      sw: number
-      sh: number
-    }
-    if (k >= 2 * alvo) {
-      const j = k - 2 * alvo
-      caixa = {
-        x: X + j * S - 28,
-        y: Y + 14,
-        w: 56,
-        h: S - 28,
-        sx: 22,
-        sy: -20,
-        sw: 12,
-        sh: S + 12,
+    const meio = g.grosso / 2
+    const botoes: ReactNode[] = []
+    for (let k = 0; k < lugares.total; k++) {
+      const on = play.sticks.includes(k)
+      const marcado = marks.has(`palito-${k}`)
+      const divide = marcado && on
+      const falta = marcado && !on
+      let caixa: {
+        x: number
+        y: number
+        w: number
+        h: number
+        sx: number
+        sy: number
+        sw: number
+        sh: number
       }
-    } else {
-      const embaixo = k >= alvo
-      const i = embaixo ? k - alvo : k
-      caixa = {
-        x: X + i * S + 14,
-        y: (embaixo ? Y + S : Y) - 28,
-        w: S - 28,
-        h: 56,
-        sx: -20,
-        sy: 22,
-        sw: S + 12,
-        sh: 12,
+      if (k >= 2 * alvo) {
+        const j = k - 2 * alvo
+        caixa = {
+          x: X + j * L - meio,
+          y: Y + g.recuo,
+          w: g.grosso,
+          h: L - 2 * g.recuo,
+          sx: meio - g.palito / 2,
+          sy: -(g.recuo + 6),
+          sw: g.palito,
+          sh: L + 12,
+        }
+      } else {
+        const embaixo = k >= alvo
+        const i = embaixo ? k - alvo : k
+        caixa = {
+          x: X + i * L + g.recuo,
+          y: (embaixo ? Y + L : Y) - meio,
+          w: L - 2 * g.recuo,
+          h: g.grosso,
+          sx: -(g.recuo + 6),
+          sy: meio - g.palito / 2,
+          sw: L + 12,
+          sh: g.palito,
+        }
       }
-    }
-    botoes.push(
-      <button
-        key={k}
-        type="button"
-        aria-label={on ? 'Palito. Toque para tirar.' : 'Lugar de palito. Toque para pôr.'}
-        aria-pressed={on}
-        disabled={disabled}
-        onClick={() => mexer(k)}
-        className={cn('rounded-[14px] border-0 p-0', (divide || falta) && 'fg-m3-pisca')}
-        style={{
-          position: 'absolute',
-          left: caixa.x,
-          top: caixa.y,
-          width: caixa.w,
-          height: caixa.h,
-          background: divide
-            ? 'rgba(207,63,54,.18)'
-            : falta
-              ? 'rgba(255,192,46,.45)'
-              : 'transparent',
-          zIndex: on ? 6 : 5,
-        }}
-      >
-        <span
-          aria-hidden="true"
+      botoes.push(
+        <button
+          key={k}
+          type="button"
+          aria-label={on ? 'Palito. Toque para tirar.' : 'Lugar de palito. Toque para pôr.'}
+          aria-pressed={on}
+          disabled={disabled}
+          onClick={() => mexer(k)}
+          className={cn('rounded-[14px] border-0 p-0', (divide || falta) && 'fg-m3-pisca')}
           style={{
             position: 'absolute',
-            left: caixa.sx,
-            top: caixa.sy,
-            width: caixa.sw,
-            height: caixa.sh,
-            boxSizing: 'border-box',
-            borderRadius: 6,
-            background: on ? (divide ? M3_COR.vermelho : '#d9a04a') : 'rgba(255,255,255,.7)',
-            border: on ? '2px solid #8a5a2b' : `3px dashed ${M3_COR.apagada}`,
+            left: caixa.x,
+            top: caixa.y,
+            width: caixa.w,
+            height: caixa.h,
+            background: divide
+              ? 'rgba(207,63,54,.18)'
+              : falta
+                ? 'rgba(255,192,46,.45)'
+                : 'transparent',
+            zIndex: on ? 6 : 5,
           }}
-        />
-      </button>,
+        >
+          <span
+            aria-hidden="true"
+            style={{
+              position: 'absolute',
+              left: caixa.sx,
+              top: caixa.sy,
+              width: caixa.sw,
+              height: caixa.sh,
+              boxSizing: 'border-box',
+              borderRadius: g.palito / 2,
+              background: on ? (divide ? M3_COR.vermelho : '#d9a04a') : 'rgba(255,255,255,.7)',
+              border: on
+                ? '2px solid #8a5a2b'
+                : `${g.palito > 10 ? 3 : 2}px dashed ${M3_COR.apagada}`,
+            }}
+          />
+        </button>,
+      )
+    }
+    const [sx, sy] = g.alvoSelo(X, Y)
+    return (
+      <M3Quadro largura={W} altura={H} className="mx-auto">
+        <svg
+          aria-hidden="true"
+          width={W}
+          height={g.miniY + m + 20}
+          style={{ position: 'absolute', left: 0, top: 0 }}
+        >
+          <g fill="#d9a04a" stroke="#8a5a2b" strokeWidth={g.traco > 5 ? 2 : 1.5}>
+            {mini}
+          </g>
+        </svg>
+        {selos}
+        <M3Selo size={g.selo} cor={M3_COR.ilha} style={{ position: 'absolute', left: sx, top: sy }}>
+          {alvo}
+        </M3Selo>
+        {botoes}
+      </M3Quadro>
     )
   }
   const errou = play.answer !== null && marks.size > 0
   return (
-    <M3Cena className="flex flex-wrap items-start justify-center gap-4">
-      <div className="flex min-w-0 max-w-full flex-col items-center gap-3">
-        <M3Quadro largura={W} altura={H}>
-          <svg
-            aria-hidden="true"
-            width={W}
-            height="80"
-            style={{ position: 'absolute', left: 0, top: 0 }}
-          >
-            <g fill="#d9a04a" stroke="#8a5a2b" strokeWidth="2">
-              {mini}
-            </g>
-          </svg>
-          {selos}
-          <M3Selo
-            cor={M3_COR.ilha}
-            style={{ position: 'absolute', left: X - 92, top: Y + S / 2 - 22 }}
-          >
-            {alvo}
-          </M3Selo>
-          {botoes}
-        </M3Quadro>
+    <M3Cena className="flex flex-wrap items-start justify-center gap-4 @max-[599px]/m3:gap-2">
+      <div className="flex min-w-0 max-w-full flex-col items-center gap-3 @max-[599px]/m3:w-full @max-[599px]/m3:gap-2">
+        <div className="max-w-full @max-[599px]/m3:hidden">{desenho(PALITOS_LARGO)}</div>
+        <div className="hidden w-full @max-[599px]/m3:block" data-m3-retrato="">
+          {desenho(PALITOS_RETRATO)}
+        </div>
         {pronto ? (
           <M3Cartas
             options={config.options ?? []}
@@ -396,6 +596,7 @@ function Palitos({ config, play, disabled, marks, onPlay }: ExploradorGameProps<
             label="Quantos palitos tem a figura?"
             onPick={(answer) => onPlay({ ...play, answer })}
             tamanho={0.85}
+            retrato={0.62}
           />
         ) : null}
       </div>
@@ -547,6 +748,7 @@ function Bolinhas({
               label="Quantas bolinhas na figura?"
               onPick={escolher}
               tamanho={0.85}
+              retrato={0.62}
             />
           ) : null}
         </div>

@@ -96,10 +96,10 @@ const PADARIA = (
 function CaixaSeta({ seta, ok }: Readonly<{ seta: keyof typeof SETA; ok: boolean }>) {
   return (
     <span
-      className="relative grid size-14 shrink-0 place-items-center rounded-2xl @max-[560px]/m3:size-11"
+      className="relative grid size-14 shrink-0 place-items-center rounded-2xl @max-[599px]/m3:size-11"
       style={{ background: ok ? M3_COR.verde : '#e9edf3' }}
     >
-      <svg viewBox="0 0 24 24" aria-hidden="true" className="size-9 @max-[560px]/m3:size-7">
+      <svg viewBox="0 0 24 24" aria-hidden="true" className="size-9 @max-[599px]/m3:size-7">
         <path
           d={SETA[seta]}
           stroke={ok ? '#fff' : '#9aa6ba'}
@@ -273,7 +273,8 @@ export function RuasGame({
     x: gx - G + 22,
     y: config.goal[1] === config.rows - 1 ? gy - G + 22 : gy + 22,
   }
-  const ALVO = Math.min(84, G - 30)
+  // O toque é maior que o círculo (64): quase o passo todo da malha.
+  const ALVO = Math.min(104, G - 22)
   const pontos: ReactNode[] = []
   for (let y = 0; y < config.rows; y++)
     for (let x = 0; x < config.cols; x++) {
@@ -445,18 +446,21 @@ export function RuasGame({
   const placa = (
     <div
       className={cn(
-        'flex min-h-[88px] items-center gap-3 rounded-[26px] bg-white px-4 @max-[560px]/m3:min-h-16 @max-[560px]/m3:gap-2 @max-[560px]/m3:px-3',
+        'flex min-h-[88px] items-center gap-3 rounded-[26px] bg-white px-4 @max-[599px]/m3:order-1 @max-[599px]/m3:min-h-14 @max-[599px]/m3:min-w-[212px] @max-[599px]/m3:flex-1 @max-[599px]/m3:gap-2 @max-[599px]/m3:px-3',
         ruim.placa && 'fg-wrong',
       )}
       style={{ boxShadow: `0 0 0 3px ${ruim.placa ? M3_COR.vermelho : M3_COR.lilas}` }}
     >
       {config.only ? (
         <>
-          <span style={{ ...M3_TEXTO, fontSize: 28, color: M3_COR.funda, marginRight: 4 }}>
+          <span
+            className="@max-[599px]/m3:sr-only"
+            style={{ ...M3_TEXTO, fontSize: 28, color: M3_COR.funda, marginRight: 4 }}
+          >
             Só vale:
           </span>
           <span
-            className="flex gap-2 @max-[560px]/m3:gap-1"
+            className="flex gap-2 @max-[599px]/m3:gap-1"
             role="img"
             aria-label="Só vale ir para a direita e para cima"
           >
@@ -469,17 +473,20 @@ export function RuasGame({
       ) : (
         <>
           <span
-            className="grid shrink-0 place-items-center rounded-2xl"
+            className="grid size-[60px] shrink-0 place-items-center rounded-2xl @max-[599px]/m3:size-11 @max-[599px]/m3:[&>svg]:size-9"
             style={{
-              width: 60,
-              height: 60,
               background: M3_COR.creme,
               boxShadow: `0 0 0 3px ${M3_COR.vermelho}`,
             }}
           >
             <Cone size={48} />
           </span>
-          <span style={{ ...M3_TEXTO, fontSize: 28, color: M3_COR.funda }}>Obra: não passa</span>
+          <span
+            className="text-[28px] @max-[599px]/m3:whitespace-nowrap @max-[599px]/m3:text-[19px]"
+            style={{ ...M3_TEXTO, color: M3_COR.funda }}
+          >
+            Obra: não passa
+          </span>
         </>
       )}
     </div>
@@ -487,10 +494,16 @@ export function RuasGame({
   const passos = path.length - 1
   const contador = (
     <div
-      className="flex min-h-[88px] items-center gap-4 rounded-[26px] bg-white px-5 @max-[560px]/m3:min-h-16"
+      className="flex min-h-[88px] items-center gap-4 rounded-[26px] bg-white px-5 @max-[599px]/m3:order-3 @max-[599px]/m3:min-h-14 @max-[599px]/m3:flex-col @max-[599px]/m3:justify-center @max-[599px]/m3:gap-0 @max-[599px]/m3:px-3"
       style={{ boxShadow: `0 0 0 3px ${M3_COR.lilas}` }}
     >
-      <svg width="48" height="48" viewBox="0 0 24 24" aria-hidden="true">
+      <svg
+        width="48"
+        height="48"
+        viewBox="0 0 24 24"
+        aria-hidden="true"
+        className="@max-[599px]/m3:hidden"
+      >
         <path
           d="M6 20c0-3 3-3 3-6s-3-3-3-6M14 20c0-3 3-3 3-6s-3-3-3-6"
           strokeWidth="2.6"
@@ -500,24 +513,34 @@ export function RuasGame({
           style={{ stroke: M3_COR.ilha }}
         />
       </svg>
-      <span style={{ ...M3_TEXTO, fontSize: 30, color: M3_COR.funda }}>Quarteirões:</span>
+      <span
+        className="text-[30px] @max-[599px]/m3:text-[13px]"
+        style={{ ...M3_TEXTO, color: M3_COR.funda }}
+      >
+        Quarteirões:
+      </span>
       <span
         aria-live="polite"
-        style={{ ...M3_TEXTO, fontSize: 60, lineHeight: 1, color: M3_COR.ilha }}
+        className="text-[60px] @max-[599px]/m3:text-[32px]"
+        style={{ ...M3_TEXTO, lineHeight: 1, color: M3_COR.ilha }}
       >
         {passos}
       </span>
     </div>
   )
   const achados = caminhos ? (
-    <div className="flex flex-col gap-2">
+    <div className="flex flex-col gap-2 @max-[599px]/m3:order-4">
       <span
-        className="@max-[560px]/m3:sr-only"
+        className="@max-[599px]/m3:sr-only"
         style={{ ...M3_TEXTO, fontSize: 24, color: M3_COR.funda }}
       >
         Caminhos achados
       </span>
-      <div className="flex flex-wrap gap-3" role="list" aria-label="Caminhos achados">
+      <div
+        className="flex flex-wrap gap-3 @max-[599px]/m3:gap-2"
+        role="list"
+        aria-label="Caminhos achados"
+      >
         {Array.from({ length: config.ways }, (_, i) => {
           const item = play.found[i] ?? null
           const repetido = ruim.achado === i || marks.has(`achado-${i}`)
@@ -530,7 +553,7 @@ export function RuasGame({
                 item ? `Caminho ${i + 1}: ${item.length - 1} quarteirões` : 'Vaga de caminho'
               }
               className={cn(
-                'relative grid h-[94px] w-[120px] place-items-center rounded-[20px] @max-[560px]/m3:h-[70px] @max-[560px]/m3:w-[90px]',
+                'relative grid h-[94px] w-[120px] place-items-center rounded-[20px] @max-[599px]/m3:h-12 @max-[599px]/m3:w-[56px]',
                 repetido && 'fg-wrong',
                 item && !repetido && 'fg-m3-chega',
               )}
@@ -555,9 +578,9 @@ export function RuasGame({
   ) : null
 
   return (
-    <M3Cena className="flex flex-wrap items-center justify-center gap-5">
+    <M3Cena className="flex flex-wrap items-center justify-center gap-5 @max-[599px]/m3:gap-3">
       {malha}
-      <div className="flex w-[400px] max-w-full flex-col gap-4 @max-[560px]/m3:gap-2">
+      <div className="flex w-[400px] max-w-full flex-col gap-4 @max-[599px]/m3:w-full @max-[599px]/m3:flex-row @max-[599px]/m3:flex-wrap @max-[599px]/m3:items-center @max-[599px]/m3:gap-2">
         {placa}
         {contador}
         {achados}
@@ -565,7 +588,7 @@ export function RuasGame({
           label="Apagar o caminho"
           onClick={apagar}
           disabled={disabled || passos === 0}
-          className="self-start"
+          className="self-start @max-[599px]/m3:order-2 @max-[599px]/m3:min-h-14 @max-[599px]/m3:self-auto @max-[599px]/m3:px-3"
         >
           <svg width="34" height="34" viewBox="0 0 24 24" aria-hidden="true">
             <path
@@ -582,7 +605,7 @@ export function RuasGame({
               strokeLinecap="round"
             />
           </svg>
-          Apagar o caminho
+          <span className="@max-[599px]/m3:sr-only">Apagar o caminho</span>
         </M3Botao>
       </div>
     </M3Cena>

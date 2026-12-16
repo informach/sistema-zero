@@ -53,7 +53,11 @@ export function CobrirGame(props: ExploradorGameProps<'cobrir'>) {
 }
 
 /** Um quadradinho de peça (com o degrau embaixo, como no canvas). */
-function Quadradinho({ cor, size, anel }: Readonly<{ cor: Cor; size: number; anel?: string }>) {
+function Quadradinho({
+  cor,
+  size,
+  anel,
+}: Readonly<{ cor: Cor; size: number | string; anel?: string }>) {
   const c = COR_PECA[cor]
   return (
     <span
@@ -74,7 +78,6 @@ function Quadradinho({ cor, size, anel }: Readonly<{ cor: Cor; size: number; ane
 
 const C = 88
 const MARGEM = 16
-const NA_BANDEJA = 70
 
 function Montar({ config, play, disabled, marks, onPlay, onSay }: ExploradorGameProps<'cobrir'>) {
   const [sel, setSel] = useState<number | null>(null)
@@ -251,7 +254,7 @@ function Montar({ config, play, disabled, marks, onPlay, onSay }: ExploradorGame
 
   const naBandeja = pieces.map((piece, i) => ({ piece, i })).filter(({ i }) => !play.at[i])
   return (
-    <M3Cena className="flex flex-wrap items-center justify-center gap-5">
+    <M3Cena className="flex flex-wrap items-center justify-center gap-5 @max-[599px]/m3:gap-3">
       <M3Quadro largura={W} altura={H}>
         {casas}
         {naMalha}
@@ -261,10 +264,10 @@ function Montar({ config, play, disabled, marks, onPlay, onSay }: ExploradorGame
         data-fg-drop="bandeja"
         aria-label="Bandeja de peças"
         role="group"
-        className="flex w-[440px] max-w-full flex-col gap-4 rounded-[26px] p-4"
+        className="flex w-[440px] max-w-full flex-col gap-4 rounded-[26px] p-4 [--c:70px] @max-[599px]/m3:w-full @max-[599px]/m3:flex-row @max-[599px]/m3:flex-wrap @max-[599px]/m3:items-center @max-[599px]/m3:gap-2 @max-[599px]/m3:p-2 @max-[599px]/m3:[--c:42px]"
         style={{ background: M3_COR.clara, boxShadow: `inset 0 0 0 3px ${M3_COR.lilas}` }}
       >
-        <div className="flex min-h-[150px] flex-wrap items-center justify-around gap-4">
+        <div className="flex min-h-[150px] flex-wrap items-center justify-around gap-4 @max-[599px]/m3:min-h-[126px] @max-[599px]/m3:min-w-0 @max-[599px]/m3:flex-1 @max-[599px]/m3:gap-2">
           {naBandeja.map(({ piece, i }) => {
             const cells = exploradorCobrirTurn(piece.cells, play.turns[i] ?? 0)
             const [w = 1, h = 1] = tamanho(cells)
@@ -279,20 +282,24 @@ function Montar({ config, play, disabled, marks, onPlay, onSay }: ExploradorGame
                 {...bind}
                 onClick={drag.tap(() => escolher(i))}
                 className="relative touch-none rounded-2xl border-0 bg-transparent p-0"
-                style={{ width: w * NA_BANDEJA, height: h * NA_BANDEJA, ...bind.style }}
+                style={{
+                  width: `calc(${w} * var(--c))`,
+                  height: `calc(${h} * var(--c))`,
+                  ...bind.style,
+                }}
               >
                 {cells.map(([x, y]) => (
                   <span
                     key={`${x}-${y}`}
                     style={{
                       position: 'absolute',
-                      left: x * NA_BANDEJA + 2,
-                      top: y * NA_BANDEJA + 2,
+                      left: `calc(${x} * var(--c) + 2px)`,
+                      top: `calc(${y} * var(--c) + 2px)`,
                     }}
                   >
                     <Quadradinho
                       cor={piece.color}
-                      size={NA_BANDEJA - 4}
+                      size="calc(var(--c) - 4px)"
                       anel={escolhida ? `0 0 0 4px ${M3_COR.tinta}` : undefined}
                     />
                   </span>
@@ -308,9 +315,10 @@ function Montar({ config, play, disabled, marks, onPlay, onSay }: ExploradorGame
             </span>
           ) : null}
         </div>
-        <div className="flex flex-wrap justify-center gap-3">
+        <div className="flex flex-wrap justify-center gap-3 @max-[599px]/m3:flex-col @max-[599px]/m3:gap-2 @max-[599px]/m3:px-1">
           <M3Botao
             label="Girar a peça escolhida"
+            className="@max-[599px]/m3:min-h-14 @max-[599px]/m3:px-2.5"
             disabled={disabled}
             onClick={() => (sel === null ? onSay('Toque numa peça primeiro.') : girar(sel))}
             style={{ opacity: sel === null ? 0.5 : 1 }}
@@ -332,15 +340,32 @@ function Montar({ config, play, disabled, marks, onPlay, onSay }: ExploradorGame
                 style={{ stroke: M3_COR.ilha }}
               />
             </svg>
-            Girar
+            <span className="@max-[599px]/m3:sr-only">Girar</span>
           </M3Botao>
           {sel !== null && play.at[sel] ? (
             <M3Botao
               label="Devolver a peça escolhida para a bandeja"
+              className="@max-[599px]/m3:min-h-14 @max-[599px]/m3:px-2.5"
               disabled={disabled}
               onClick={devolver}
             >
-              Devolver
+              <svg
+                width="32"
+                height="32"
+                viewBox="0 0 24 24"
+                aria-hidden="true"
+                className="hidden @max-[599px]/m3:block"
+              >
+                <path
+                  d="M9 14 4 9l5-5M4 9h10a6 6 0 0 1 0 12h-3"
+                  strokeWidth="2.8"
+                  fill="none"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  style={{ stroke: M3_COR.ilha }}
+                />
+              </svg>
+              <span className="@max-[599px]/m3:sr-only">Devolver</span>
             </M3Botao>
           ) : null}
         </div>
@@ -353,10 +378,16 @@ function Montar({ config, play, disabled, marks, onPlay, onSay }: ExploradorGame
 function ToqueParaContar() {
   return (
     <div
-      className="flex items-center gap-4 rounded-[26px] bg-white px-5 py-4"
+      className="flex items-center gap-4 rounded-[26px] bg-white px-5 py-4 @max-[599px]/m3:gap-3 @max-[599px]/m3:px-3 @max-[599px]/m3:py-2"
       style={{ boxShadow: `0 0 0 3px ${M3_COR.lilas}` }}
     >
-      <svg width="132" height="48" viewBox="0 0 132 48" aria-hidden="true">
+      <svg
+        width="132"
+        height="48"
+        viewBox="0 0 132 48"
+        aria-hidden="true"
+        className="@max-[599px]/m3:h-auto @max-[599px]/m3:w-[88px]"
+      >
         {[0, 1, 2].map((k) => (
           <g key={k}>
             <rect
@@ -387,7 +418,12 @@ function ToqueParaContar() {
           </g>
         ))}
       </svg>
-      <span style={{ ...M3_TEXTO, fontSize: 26, color: M3_COR.funda }}>Toque para contar</span>
+      <span
+        className="text-[26px] @max-[599px]/m3:whitespace-nowrap @max-[599px]/m3:text-[20px]"
+        style={{ ...M3_TEXTO, color: M3_COR.funda }}
+      >
+        Toque para contar
+      </span>
     </div>
   )
 }
@@ -418,19 +454,76 @@ function contar(
 
 // ── Desenho: qual ocupa mais lugar ──────────────────────────────────────────────────────────
 
-const Q = 64
+/** As medidas do desenho: as do canvas e as do celular em pé (310 de largura, figuras juntas). */
+type GeoComparar = Readonly<{
+  Q: number
+  x0: number
+  vao: number
+  W: (fim: number) => number
+  base: (alto: number) => number
+  H: (base: number) => number
+  botao: readonly [number, number, number]
+  fonte: number
+  fonteBotao: number
+}>
+const COMPARAR_LARGO: GeoComparar = {
+  Q: 64,
+  x0: 80,
+  vao: 176,
+  W: (fim) => Math.max(640, fim + 75),
+  base: () => 404,
+  H: () => 510,
+  botao: [170, 76, 22],
+  fonte: 32,
+  fonteBotao: 26,
+}
+const COMPARAR_RETRATO: GeoComparar = {
+  Q: 42,
+  x0: 26,
+  vao: 26,
+  W: () => 310,
+  base: (alto) => alto * 42 + 6,
+  H: (base) => base + 66,
+  botao: [96, 54, 12],
+  fonte: 22,
+  fonteBotao: 20,
+}
 
-function Comparar({ config, play, disabled, marks, onPlay, onSay }: ExploradorGameProps<'cobrir'>) {
+function Comparar(props: ExploradorGameProps<'cobrir'>) {
+  return (
+    <M3Cena className="flex flex-wrap items-start justify-center gap-5 @max-[599px]/m3:gap-3">
+      <div className="max-w-full @max-[599px]/m3:hidden">
+        <CompararQuadro {...props} g={COMPARAR_LARGO} />
+      </div>
+      <div className="hidden w-full @max-[599px]/m3:block" data-m3-retrato="">
+        <CompararQuadro {...props} g={COMPARAR_RETRATO} />
+      </div>
+      <ToqueParaContar />
+    </M3Cena>
+  )
+}
+
+function CompararQuadro({
+  config,
+  play,
+  disabled,
+  marks,
+  onPlay,
+  onSay,
+  g,
+}: ExploradorGameProps<'cobrir'> & Readonly<{ g: GeoComparar }>) {
+  const { Q } = g
   const figures = config.figures ?? []
-  const base = 404
+  const alto = Math.max(...figures.flatMap((figure) => figure.cells.map(([, y]) => y + 1)))
+  const base = g.base(alto)
   const xs: number[] = []
-  let x0 = 80
+  let x0 = g.x0
   for (const figure of figures) {
     xs.push(x0)
-    x0 += (Math.max(...figure.cells.map(([x]) => x)) + 1) * Q + 176
+    x0 += (Math.max(...figure.cells.map(([x]) => x)) + 1) * Q + g.vao
   }
-  const W = Math.max(640, x0 - 176 + 75)
-  const H = 510
+  const W = g.W(x0 - g.vao)
+  const H = g.H(base)
   const mostrar = play.pick !== null || marks.has('contar')
   const quadros: ReactNode[] = []
   const escolhas: ReactNode[] = []
@@ -464,7 +557,7 @@ function Comparar({ config, play, disabled, marks, onPlay, onSay }: ExploradorGa
             borderRadius: 10,
             background: n ? '#ffe7a3' : c.clara,
             border: `3px solid ${c.cor}`,
-            fontSize: 32,
+            fontSize: g.fonte,
             color: M3_COR.tinta,
           }}
         >
@@ -473,6 +566,9 @@ function Comparar({ config, play, disabled, marks, onPlay, onSay }: ExploradorGa
       )
     })
     const centro = (xs[f] ?? 0) + (largura * Q) / 2
+    const [bw, bh, bt] = g.botao
+    // No retrato o botão acompanha a figura estreita (a alta), para não sair do quadro.
+    const larguraBotao = g === COMPARAR_LARGO ? bw : Math.min(bw, largura * Q + 36)
     const on = play.pick === f
     const errada = on && marks.has(`figura-${f}`)
     escolhas.push(
@@ -490,11 +586,11 @@ function Comparar({ config, play, disabled, marks, onPlay, onSay }: ExploradorGa
         style={{
           ...M3_TEXTO,
           position: 'absolute',
-          left: centro - 85,
-          top: base + 22,
-          width: 170,
-          height: 76,
-          fontSize: 26,
+          left: Math.max(2, centro - larguraBotao / 2),
+          top: base + bt,
+          width: larguraBotao,
+          height: bh,
+          fontSize: g.fonteBotao,
           color: M3_COR.tinta,
           background: errada ? M3_COR.vermelhoClaro : '#fff',
           boxShadow: errada
@@ -509,13 +605,10 @@ function Comparar({ config, play, disabled, marks, onPlay, onSay }: ExploradorGa
     )
   })
   return (
-    <M3Cena className="flex flex-wrap items-start justify-center gap-5">
-      <M3Quadro largura={W} altura={H}>
-        {quadros}
-        {escolhas}
-      </M3Quadro>
-      <ToqueParaContar />
-    </M3Cena>
+    <M3Quadro largura={W} altura={H} className="mx-auto">
+      {quadros}
+      {escolhas}
+    </M3Quadro>
   )
 }
 
@@ -617,6 +710,7 @@ function ContarSobra({
               label="Quantos sobraram?"
               onPick={escolher}
               tamanho={0.85}
+              retrato={0.62}
             />
           </>
         ) : null}
