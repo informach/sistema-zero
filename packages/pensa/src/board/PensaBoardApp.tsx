@@ -591,6 +591,11 @@ function BoardWorkspace({
             {...(adapter.mascotImages?.happy ? { zappy: adapter.mascotImages.happy } : {})}
             help={presentation.help}
             notices={alerts}
+            saved={
+              adapter.boardStorage === 'temporary'
+                ? 'Guardado nesta prévia'
+                : 'Guardado na sua conta'
+            }
             listen={listenPlatform}
             onNew={createBoard}
             onOpen={(id) => void state.open(id)}

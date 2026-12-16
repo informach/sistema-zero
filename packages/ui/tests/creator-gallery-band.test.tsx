@@ -41,6 +41,30 @@ describe('a tela inicial das ferramentas por faixa', () => {
     }
   })
 
+  test('Faísca: a fala trocada e o "Ouvir" dentro do balão (o Pensa, 16/12/2026)', () => {
+    const plain = renderToStaticMarkup(
+      <CreatorGalleryBandIntro tool="pensa" visual="faisca" onStart={() => {}} />,
+    )
+    // Sem as props novas, a marcação de sempre: o balão é o <p> com a frase da faixa.
+    expect(plain).toContain(
+      `<p class="sz-tool-band-intro__bubble">${CREATOR_GALLERY_BAND_COPY.pensa.faisca.text}</p>`,
+    )
+    expect(plain).not.toContain('sz-tool-band-intro__bubble--say')
+    const html = renderToStaticMarkup(
+      <CreatorGalleryBandIntro
+        tool="pensa"
+        visual="faisca"
+        onStart={() => {}}
+        text="Vamos contar uma ideia?"
+        say={<button type="button">Ouvir o Zappy</button>}
+      />,
+    )
+    expect(html).toContain(
+      '<div class="sz-tool-band-intro__bubble sz-tool-band-intro__bubble--say"><p>Vamos contar uma ideia?</p><button type="button">Ouvir o Zappy</button></div>',
+    )
+    expect(html).not.toContain(CREATOR_GALLERY_BAND_COPY.pensa.faisca.text)
+  })
+
   test('Explorador: a frase do que fazer e o "Novo" grande, sem o Zappy', () => {
     const html = renderToStaticMarkup(
       <CreatorGalleryBandIntro tool="pinta" visual="explorador" onStart={() => {}} />,

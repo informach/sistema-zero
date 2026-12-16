@@ -59,6 +59,7 @@ export const FX_PATHS = {
   denovo: ['M4 12a8 8 0 1 0 2.5-5.8', 'M4 4v4h4'],
   som: ['M4 9v6h4l5 4V5L8 9z', 'M16.5 8.5a5 5 0 0 1 0 7'],
   quadro: ['M4 4h16v16H4z', 'M4 10h16M10 4v16'],
+  procurar: ['M4 11a7 7 0 1 0 14 0a7 7 0 1 0 -14 0', 'M21 21l-4.3-4.3'],
   microfone: [
     'M12 3a3 3 0 0 1 3 3v5a3 3 0 0 1-6 0V6a3 3 0 0 1 3-3z',
     'M5 11a7 7 0 0 0 14 0M12 18v3',
@@ -137,7 +138,7 @@ export function actionInk(action: FaiscaAction): CSSProperties {
 }
 
 /** Os tamanhos do selo do lugar no canvas (lado em px). */
-export type FxChipSize = 38 | 40 | 44 | 48 | 52 | 56 | 64
+export type FxChipSize = 30 | 38 | 40 | 44 | 48 | 52 | 56 | 64
 
 /** O selo do lugar: o número do passo ou o ícone de Quem e Onde, na cor do lugar. */
 export function SlotChip({
@@ -200,6 +201,7 @@ export function FxMenu({
   disabled = false,
   place = 'below',
   size = 60,
+  trigger = 'square',
 }: {
   label: string
   items: readonly FxMenuItem[]
@@ -207,6 +209,11 @@ export function FxMenu({
   /** `above`: a folha abre por cima do botão (o "⋯" do cartão da galeria). */
   place?: 'below' | 'above'
   size?: 60
+  /**
+   * O desenho do botão: o quadrado de 60 do canvas (`square`, o quadro), o quadrado das faixas do
+   * cabeçalho (`tool`, o mesmo do Estúdio) ou o redondo do cartão da galeria (`round`).
+   */
+  trigger?: 'square' | 'tool' | 'round'
 }) {
   const [open, setOpen] = useState(false)
   const button = useRef<HTMLButtonElement>(null)
@@ -249,7 +256,13 @@ export function FxMenu({
       <button
         ref={button}
         type="button"
-        className={`pz-fx-sq pz-fx-sq--${size}`}
+        className={
+          trigger === 'tool'
+            ? 'sz-tool-icon-btn'
+            : trigger === 'round'
+              ? 'pz-fx-more'
+              : `pz-fx-sq pz-fx-sq--${size}`
+        }
         aria-label={label}
         aria-haspopup="menu"
         aria-expanded={open}

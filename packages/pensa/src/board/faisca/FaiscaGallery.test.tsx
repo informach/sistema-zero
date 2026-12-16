@@ -110,16 +110,68 @@ describe('Faísca: Minhas ideias', () => {
     expect(onRename.mock.calls[0]).toEqual(['b', 'Robô na lua'])
   })
 
-  test('o "⋯" de cima: abrir cópia e a ajuda para o adulto', () => {
+  test('"Importar" e o fechamento abrem a cópia; o "⋯" de cima só tem a ajuda', () => {
     const { onOpenCopy } = gallery(ITEMS)
-    const more = () =>
-      fireEvent.click(screen.getByRole('button', { name: 'Mais coisas, para um adulto' }))
-    more()
-    fireEvent.click(screen.getByRole('menuitem', { name: 'Abrir cópia de um quadro' }))
-    expect(onOpenCopy).toHaveBeenCalled()
-    more()
+    fireEvent.click(screen.getByRole('button', { name: 'Importar' }))
+    fireEvent.click(screen.getByRole('button', { name: 'Importar uma ideia' }))
+    expect(onOpenCopy).toHaveBeenCalledTimes(2)
+    fireEvent.click(screen.getByRole('button', { name: 'Mais coisas, para um adulto' }))
+    expect(screen.getAllByRole('menuitem').map((item) => item.textContent)).toEqual([
+      'Como o Pensa ajuda a criança',
+    ])
     fireEvent.click(screen.getByRole('menuitem', { name: 'Como o Pensa ajuda a criança' }))
     expect(screen.getByRole('dialog').textContent).toContain('O Pensa ajuda a criança')
+  })
+
+  test('o cabeçalho do Meus Jogos: título, subtítulo e o selo "Guardado"', () => {
+    gallery(ITEMS, { saved: 'Guardado na sua conta' })
+    expect(screen.getByRole('heading', { level: 1, name: 'Minhas ideias' })).toBeTruthy()
+    expect(screen.getByText('Conte suas histórias em cinco partes...')).toBeTruthy()
+    expect(screen.getByText('Guardado na sua conta')).toBeTruthy()
+  })
+
+  test('sem o selo, o cabeçalho não inventa um', () => {
+    gallery(ITEMS)
+    expect(screen.queryByText(/Guardado/)).toBeNull()
+  })
+
+  test('o fechamento conta as ideias, no singular e no plural', () => {
+    gallery(ITEMS)
+    expect(screen.getByRole('heading', { name: '2 ideias guardadas' })).toBeTruthy()
+    cleanup()
+    gallery([{ id: 'a', title: 'Sapo na lagoa' }])
+    expect(screen.getByRole('heading', { name: '1 ideia guardada' })).toBeTruthy()
+    cleanup()
+    gallery([])
+    expect(screen.queryByRole('heading', { name: /^\d+ ideias? guardadas?$/ })).toBeNull()
+  })
+
+  test('"Procurar" acha pelo nome, sem acento, e "Limpar busca" volta tudo', () => {
+    gallery([...ITEMS, { id: 'c', title: 'Pássaro na árvore' }])
+    const field = screen.getByRole('searchbox', { name: 'Procurar uma ideia pelo nome' })
+    fireEvent.change(field, { target: { value: 'ROBO' } })
+    expect(open('Robô no espaço')).toBeTruthy()
+    expect(open('Sapo na lagoa')).toBeNull()
+    fireEvent.change(field, { target: { value: '  passaro  ' } })
+    expect(open('Pássaro na árvore')).toBeTruthy()
+    expect(open('Robô no espaço')).toBeNull()
+    fireEvent.change(field, { target: { value: 'dragão' } })
+    expect(screen.getByRole('status').textContent).toBe('Nenhuma ideia com esse nome.')
+    fireEvent.click(screen.getByRole('button', { name: 'Limpar busca' }))
+    expect(open('Sapo na lagoa')).toBeTruthy()
+    expect(open('Robô no espaço')).toBeTruthy()
+  })
+
+  test('Esc no campo limpa a busca; sem ideias, não há "Procurar"', () => {
+    gallery(ITEMS)
+    const field = screen.getByRole('searchbox', { name: 'Procurar uma ideia pelo nome' })
+    fireEvent.change(field, { target: { value: 'sapo' } })
+    expect(open('Robô no espaço')).toBeNull()
+    fireEvent.keyDown(field, { key: 'Escape' })
+    expect(open('Robô no espaço')).toBeTruthy()
+    cleanup()
+    gallery([])
+    expect(screen.queryByText('Procurar')).toBeNull()
   })
 
   test('o nome é da criança: o "Ouvir" dele usa a voz do aparelho', () => {
@@ -144,7 +196,7 @@ describe('Faísca: os selos do cartão', () => {
     onde: filled.includes('onde') ? 'lagoa' : null,
   })
 
-  test('com os cinco lugares, "História pronta"; com o projeto, "No Estúdio"', () => {
+  test('com os cinco lugares, a etiqueta "História pronta" no lugar das marcas; com o projeto, "No Estúdio"', () => {
     gallery([
       {
         id: 'a',
@@ -153,9 +205,13 @@ describe('Faísca: os selos do cartão', () => {
         inStudio: true,
       },
     ])
-    expect(screen.getByText('História pronta')).toBeTruthy()
-    expect(screen.getByText('No Estúdio')).toBeTruthy()
-    expect(screen.getByRole('img', { name: '5 de 5 partes prontas' })).toBeTruthy()
+    const ready = screen.getByText('História pronta')
+    const studio = screen.getByText('No Estúdio')
+    // As duas são etiquetas na mesma linha, fora da capa (em cima dela elas se sobrepunham).
+    expect(ready.parentElement?.className).toBe('pz-fx-tags')
+    expect(studio.parentElement).toBe(ready.parentElement)
+    expect(document.querySelector('.pz-fx-cover')?.textContent).toBe('')
+    expect(screen.queryByRole('img', { name: /partes prontas/ })).toBeNull()
   })
 
   test('marca o que falta, cheio e vazio', () => {
@@ -163,6 +219,7 @@ describe('Faísca: os selos do cartão', () => {
     const marks = screen.getByRole('img', { name: '3 de 5 partes prontas' })
     expect(marks.querySelectorAll('.pz-fx-chip').length).toBe(5)
     expect(marks.querySelectorAll('.pz-fx-chip.is-empty').length).toBe(2)
+    expect(marks.querySelectorAll('.pz-fx-chip--30').length).toBe(5)
     expect(screen.queryByText('História pronta')).toBeNull()
   })
 
