@@ -2,7 +2,7 @@ import { STUDIO_THREE_TYPES_VERSION, STUDIO_THREE_VERSION } from './three-versio
 
 /** Packages installed in the isolated, network-free build image. Versions are exact. */
 export const STUDIO_PRO_REMOTE_PACKAGES = {
-  vite: '8.1.6',
+  vite: '8.1.7',
   typescript: '5.9.3',
   '@vitejs/plugin-react': '6.0.2',
   react: '19.2.0',
