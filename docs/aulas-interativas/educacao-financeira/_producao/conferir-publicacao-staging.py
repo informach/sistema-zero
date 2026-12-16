@@ -17,7 +17,10 @@ def run(context):
     assert len(audit['courses']) == 9 and all(c['status'] == 'published' for c in audit['courses'])
     assert len(catalogue['libraries']) == 34
     assert all(l['state'] == 'published' and l['activityCount'] == l['publishedActivityCount'] for l in catalogue['libraries'])
-    assert sum(l['publishedActivityCount'] for l in catalogue['libraries']) == 961
+    catalog = read(ROOT / 'docs/aulas-interativas/educacao-financeira/_producao/catalogo-nativo.json')
+    expected = sum(l['activities'] for l in catalog['libraries'])
+    published = sum(l['publishedActivityCount'] for l in catalogue['libraries'])
+    assert published == expected, (published, expected)
     assert sum(t['status'] == 'published' for t in catalogue['tracks']) == 7
     errors = []
     page = context.new_page()
@@ -37,7 +40,6 @@ def run(context):
     page.set_viewport_size({'width': 1440, 'height': 1000})
     page.goto(BASE + '/admin/bibliotecas')
     page.get_by_role('heading', name='Bibliotecas de atividades', exact=True).wait_for(timeout=60000)
-    catalog = read(ROOT / 'docs/aulas-interativas/educacao-financeira/_producao/catalogo-nativo.json')
     for library in catalog['libraries']:
         title = read(ROOT / library['files'][0])['library']['title']
         button = page.get_by_role('button', name=title, exact=True)
@@ -60,9 +62,9 @@ def run(context):
         tracks.append(dict(id=track['id'],status=track['status']))
     page.close()
     assert not errors, errors
-    result = dict(checkedAt=datetime.now(timezone.utc).isoformat(),environment='staging',courses=courses,libraries=34,publishedActivities=961,tracks=tracks,pageErrors=errors,scope='Estados reais no Admin: nove catálogos publicados em desktop e celular, 34 bibliotecas com contagem publicada e nove trilhas. Não simula vídeo, matrícula nem progresso.')
+    result = dict(checkedAt=datetime.now(timezone.utc).isoformat(),environment='staging',courses=courses,libraries=34,publishedActivities=published,tracks=tracks,pageErrors=errors,scope='Estados reais no Admin: nove catálogos publicados em desktop e celular, 34 bibliotecas com contagem publicada e nove trilhas. Não simula vídeo, matrícula nem progresso.')
     (CACHE / 'browser-publication.json').write_text(json.dumps(result,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
-    print('Publicação conferida na interface: 9 cursos, 34 bibliotecas, 961 atividades e 7 trilhas; 2 trilhas adultas pendentes.',flush=True)
+    print(f'Publicação conferida na interface: 9 cursos, 34 bibliotecas, {published} atividades e 7 trilhas; 2 trilhas adultas pendentes.',flush=True)
 
 if __name__ == '__main__':
     with sync_playwright() as p:

@@ -15,7 +15,7 @@ const root = resolve(import.meta.dir, '../../../..')
 const json = (path: string): unknown => JSON.parse(readFileSync(resolve(root, path), 'utf8'))
 type Catalog = {
   courses: { lessons: string[] }[]
-  libraries: { files: string[] }[]
+  libraries: { slug: string; activities: number; files: string[] }[]
   tracks: unknown[]
 }
 const catalog = json(
@@ -27,11 +27,26 @@ let steps = 0
 let closedChecks = 0
 let lessons = 0
 const checked = new Set<string>()
+const games = new Map([
+  ['educacao-financeira-faisca-basico', 9],
+  ['educacao-financeira-faisca-intermediario', 17],
+])
+for (const [slug, count] of games) {
+  const matches = catalog.libraries.filter((library) => library.slug === slug)
+  assert.equal(matches.length, 1, slug)
+  assert.equal(matches[0]?.activities, count, slug)
+  assert.deepEqual(matches[0]?.files, [
+    `docs/aulas-interativas/faisca/educacao-financeira/nativo/${slug}-jogos-03.biblioteca.json`,
+  ])
+}
 for (const library of catalog.libraries) {
+  const previous = activities
   for (const path of library.files) {
     const manifest = ActivityManifestSchema.parse(json(path))
     assert.equal(manifest.kind, 'library')
     if (manifest.kind !== 'library') continue
+    assert.equal(manifest.library.slug, library.slug, path)
+    if (games.has(library.slug)) assert.equal(manifest.contentVersion, 3, path)
     manifests++
     for (const entry of manifest.activities) {
       assert(!checked.has(entry.key), `Identidade duplicada: ${entry.key}`)
@@ -43,6 +58,15 @@ for (const library of catalog.libraries) {
         return `00000000-0000-4000-8000-${sequence.toString(16).padStart(12, '0')}`
       })
       const variant = content.variants[0]!
+      if (games.has(library.slug)) {
+        assert.equal(variant.steps.length, 3, entry.key)
+        for (const { workspace } of variant.steps) {
+          assert(
+            workspace.kind === 'interactive' && workspace.interaction.kind === 'faisca_game',
+            entry.key,
+          )
+        }
+      }
       const learner = toLearnerActivityContent(content, variant.id)
       assert(learner)
       assert(!JSON.stringify(learner).includes('sampleResponse'))
@@ -98,6 +122,7 @@ for (const library of catalog.libraries) {
       }
     }
   }
+  assert.equal(activities - previous, library.activities, library.slug)
 }
 for (const course of catalog.courses) {
   for (const path of course.lessons) {
@@ -120,11 +145,11 @@ const report = {
   limits: [
     'Não valida compreensão com estudantes.',
     'Não comprova importação ou publicação remota.',
-    'Bibliotecas exigem revisão de outra pessoa antes da publicação.',
+    'Em produção, a publicação exige revisão independente.',
   ],
 }
 writeFileSync(
   resolve(import.meta.dir, 'verificacao-nativa.json'),
-  JSON.stringify(report, null, 2) + '\n',
+  `${JSON.stringify(report, null, 2)}\n`,
 )
 console.log(JSON.stringify(report))

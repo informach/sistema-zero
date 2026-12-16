@@ -3,13 +3,13 @@
   "lessonPlacements": 127,
   "libraries": 34,
   "manifests": 52,
-  "activities": 962,
-  "steps": 1899,
-  "closedChecks": 3406,
+  "activities": 955,
+  "steps": 1894,
+  "closedChecks": 3346,
   "errors": [],
   "limits": [
     "Não valida compreensão com estudantes.",
     "Não comprova importação ou publicação remota.",
-    "Bibliotecas exigem revisão de outra pessoa antes da publicação."
+    "Em produção, a publicação exige revisão independente."
   ]
 }
