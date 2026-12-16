@@ -158,7 +158,7 @@ const option = (value: string, label: string, src: string): CenaOption => ({ val
 
 const dotsOptions = (labels: readonly string[], start = 1): CenaOption[] =>
   labels.map((label, index) => {
-    const count = (index + start) as 1 | 2 | 3 | 4
+    const count = (index + start) as 1 | 2 | 3 | 4 | 5
     return option(String(count), label, CENA_DOTS[count])
   })
 
@@ -168,7 +168,8 @@ export const CENA_DIRECTIONS: readonly CenaOption[] = [
   option('cima', 'para cima', CENA_ICONS.cima),
   option('baixo', 'para baixo', CENA_ICONS.baixo),
 ]
-const STEPS = dotsOptions(['uma casa', 'duas casas', 'três casas', 'quatro casas'])
+// Até 5: a largura do palco são 5 passos (pedido dela, 16/12/2026).
+const STEPS = dotsOptions(['uma casa', 'duas casas', 'três casas', 'quatro casas', 'cinco casas'])
 const STARS = dotsOptions(['uma estrela', 'duas estrelas', 'três estrelas'])
 const STAR_LABELS = ['nenhuma estrela', 'uma estrela', 'duas estrelas', 'três estrelas'] as const
 const STAR_AMOUNTS: readonly CenaOption[] = STAR_LABELS.map((label, count) =>
@@ -327,7 +328,7 @@ export const CENA_BLOCKS: readonly CenaBlockEntry[] = [
     parts: [icon('pegadas', 48), select('SETA', CENA_DIRECTIONS), select('CASAS', STEPS, true)],
     word: 'andar',
     label: 'Andar',
-    tooltip: 'Anda uma a quatro casas na direção da seta.',
+    tooltip: 'Anda de uma a cinco casas na direção da seta.',
   },
   {
     method: 'pular',

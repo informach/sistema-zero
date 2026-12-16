@@ -110,12 +110,15 @@ export function cenaCountIcon(
   colour: string,
   style: CenaCountStyle = 'dot',
 ): string {
-  const marks = Math.max(0, Math.min(4, count))
+  const marks = Math.max(0, Math.min(style === 'bar' ? 5 : 4, count))
   if (style === 'bar') {
+    // Cinco casas (a largura do palco): quadradinhos menores, para a pílula não esticar.
+    const side = marks > 4 ? 11 : 14
+    const step = marks > 4 ? 14 : 18
     let body = numeral(12, count, 34, 25)
     for (let i = 0; i < marks; i++)
-      body += `<rect x="${30 + i * 18}" y="17" width="14" height="14" rx="3" fill="${colour}"/>`
-    return svg(30 + marks * 18, body)
+      body += `<rect x="${30 + i * step}" y="${24 - side / 2}" width="${side}" height="${side}" rx="3" fill="${colour}"/>`
+    return svg(30 + marks * step, body)
   }
   if (style === 'star') {
     if (marks === 0) return svg(28, numeral(14, count, 34, 25))
@@ -542,6 +545,8 @@ function dressMenu(
     (look) => look.src !== undefined && svgSize(look.src).width > 72,
   )
   content.parentElement?.classList.toggle('sz-cv-menu--largo', wide)
+  // Cinco opções (o Andar até 5) cabem numa linha só, sem uma sozinha embaixo.
+  content.parentElement?.classList.toggle('sz-cv-menu--cinco', options.length === 5)
 }
 
 /** O menu aberto de um campo da Cena Viva ganha a classe (grade branca) e a cor da gaveta. */
@@ -560,7 +565,12 @@ function markMenu(
     stopHearing?.()
     stopHearing = null
     const div = Blockly.DropDownDiv.getContentDiv()?.parentElement
-    div?.classList.remove(CENA_MENU_CLASS, CENA_MENU_CROSS_CLASS, 'sz-cv-menu--largo')
+    div?.classList.remove(
+      CENA_MENU_CLASS,
+      CENA_MENU_CROSS_CLASS,
+      'sz-cv-menu--largo',
+      'sz-cv-menu--cinco',
+    )
     div?.style.removeProperty('--sz-cv-cor')
   }
   internals.showEditor_ = function (this: Blockly.FieldDropdown, event?: Event) {

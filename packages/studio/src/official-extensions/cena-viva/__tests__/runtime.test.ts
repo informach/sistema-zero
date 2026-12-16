@@ -193,6 +193,16 @@ describe('motor da Cena Viva', () => {
     expect(api.estado().rodando).toBe(0)
   })
 
+  test('anda até 5 casas: a largura inteira do palco (16/12/2026)', () => {
+    const api = boot(
+      scene(
+        script('comecar', 'pronta:gato', '', 'eu.andar("esquerda", 1); eu.andar("direita", 5);'),
+      ),
+    )
+    advance(5000)
+    expect(where(api, 'pronta:gato')).toEqual([5, 2])
+  })
+
   test('na borda o personagem para (não sai do palco)', () => {
     const api = boot(scene(script('comecar', 'pronta:gato', '', 'eu.andar("esquerda", 4);')))
     advance(5000)

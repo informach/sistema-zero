@@ -61,6 +61,8 @@ describe('pílulas brancas (L3, A1 e F9)', () => {
   })
 
   test('a quantidade é o número escuro com as marcas na cor da gaveta', () => {
+    // Cinco casas: os quadradinhos menores cabem na mesma pílula.
+    expect(decode(cenaCountIcon(5, '#2f6fe0', 'bar')).match(/<rect /g)?.length).toBe(5)
     for (const count of [1, 2, 3, 4]) {
       const bars = decode(cenaCountIcon(count, '#2f6fe0', 'bar'))
       expect(bars).toContain(`>${count}</text>`)
