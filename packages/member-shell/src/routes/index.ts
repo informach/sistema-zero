@@ -45,7 +45,7 @@ import {
 import { getEnv } from '../lib/env'
 import { documentMatchesParentSession, parentSessionOf } from '../lib/parent-session'
 import { redactProfilesForProfileSession } from '../lib/profile-redaction'
-import { IMPERSONATION_MODES } from '../lib/types'
+import { IMPERSONATION_MODES, PAYMENT_KINDS } from '../lib/types'
 import { watermarkIdentity } from '../lib/watermark-identity'
 import type { AuthClient, MembersClient, PaymentsClient, ProfilesClient } from '../server/clients'
 import type { GatewayModule, GatewayResponse } from '../server/gateway'
@@ -1922,8 +1922,79 @@ export function createShellRoutes(deps: ShellRoutesDeps) {
       const url = new URL(req.url)
       const limit = clampInt(url.searchParams.get('limit'), 20, 1, 100)
       const offset = clampInt(url.searchParams.get('offset'), 0, 0, 1_000_000)
-      const { status, body } = await payments.listMyPayments({ limit, offset })
+      // Mesa da família, lote 6: filtro por tipo e o histórico da família, ambos opcionais.
+      // Sem eles, a chamada é a de antes. Valor fora da lista = 400 (nunca ignorado).
+      const kindParam = url.searchParams.get('kind')
+      const scopeParam = url.searchParams.get('scope')
+      const kind = kindParam === null ? undefined : PAYMENT_KINDS.find((item) => item === kindParam)
+      if ((kindParam !== null && !kind) || (scopeParam !== null && scopeParam !== 'family'))
+        return invalidInput()
+      if (scopeParam === 'family') {
+        const denied = await requireOwnBillingSession()
+        if (denied) return denied
+      }
+      const { status, body } = await payments.listMyPayments({
+        limit,
+        offset,
+        ...(kind ? { kind } : {}),
+        ...(scopeParam === 'family' ? { scope: 'family' as const } : {}),
+      })
       return NextResponse.json(body, { status })
+    },
+  }
+
+  /**
+   * A cobrança da família (Mesa da família, lote 6): qualquer adulto ATUAL vê a assinatura do
+   * pacote e pausa ou cancela a renovação. A sessão própria do adulto (suporte e criança
+   * recusados aqui, como na troca de cartão); a família vem do Auth no payments. O 403
+   * `PARENT_REAUTH_REQUIRED` do payments passa com o código (o Família abre o "confirmar").
+   */
+  const paymentsMyFamilySubscriptions = {
+    GET: async () => {
+      const denied = await requireOwnBillingSession()
+      if (denied) return denied
+      const { status, body } = await payments.listFamilySubscriptions()
+      return NextResponse.json(body, { status })
+    },
+  }
+  const paymentsMyFamilySubscription = {
+    DELETE: async (req: Request, ctx: { params: Promise<{ id: string }> }) => {
+      const denied = await requireOwnBillingSession()
+      if (denied) return denied
+      const { id } = await ctx.params
+      if (!UUID_RE.test(id)) return invalidInput()
+      let reason: ExitReason | undefined
+      if (req.body && req.headers.get('content-length') !== '0') {
+        let input: unknown
+        try {
+          input = await readJsonBodyWithLimit(req, 1024, req.signal)
+        } catch {
+          return invalidInput()
+        }
+        const parsed = CancelReasonBody.safeParse(input)
+        if (!parsed.success) return invalidInput()
+        reason = parsed.data.reason
+      }
+      const { status, body } = await payments.cancelFamilySubscription(id, reason)
+      return NextResponse.json(body ?? { ok: status === 200 }, { status })
+    },
+  }
+  const paymentsMyFamilySubscriptionPause = {
+    POST: async (req: Request, ctx: { params: Promise<{ id: string }> }) => {
+      const denied = await requireOwnBillingSession()
+      if (denied) return denied
+      const { id } = await ctx.params
+      if (!UUID_RE.test(id)) return invalidInput()
+      let input: unknown
+      try {
+        input = await readJsonBodyWithLimit(req, 1024, req.signal)
+      } catch {
+        return invalidInput()
+      }
+      const parsed = PauseSubscriptionBody.safeParse(input)
+      if (!parsed.success) return invalidInput()
+      const { status, body } = await payments.pauseFamilySubscription(id, parsed.data.reminderDays)
+      return NextResponse.json(body ?? { ok: status === 200 }, { status })
     },
   }
 
@@ -2036,12 +2107,13 @@ export function createShellRoutes(deps: ShellRoutesDeps) {
 
   /**
    * Cancela a PRÓPRIA assinatura (o acesso segue até o fim do ciclo pago +
-   * carência). Escrita → sessão real (impersonação read-only).
+   * carência). Desde o lote 6 da Mesa da família, a régua da pausa: só a sessão própria do adulto
+   * (suporte em qualquer modo e criança recusados); o login recente é conferido no payments.
    */
   const paymentsMySubscriptionCancel = {
     DELETE: async (req: Request, ctx: { params: Promise<{ id: string }> }) => {
-      const readonly = await requireWritableSession()
-      if (readonly) return readonly
+      const denied = await requireOwnBillingSession()
+      if (denied) return denied
       const { id } = await ctx.params
       if (!UUID_RE.test(id)) return invalidInput()
       // O motivo da saída é opcional (melhoria do admin, Lote 12): sem corpo, cancela como sempre.
@@ -2377,6 +2449,9 @@ export function createShellRoutes(deps: ShellRoutesDeps) {
     paymentsMyRetryIntent,
     paymentsMySubscriptionCancel,
     paymentsMySubscriptionPause,
+    paymentsMyFamilySubscriptions,
+    paymentsMyFamilySubscription,
+    paymentsMyFamilySubscriptionPause,
     profilesList,
     profileCreate,
     profileUpdate,

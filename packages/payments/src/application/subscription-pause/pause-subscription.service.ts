@@ -1,6 +1,12 @@
-import { familyPauseReminderAt, isFamilyPauseReminderDays } from '@sistemazero/core/family-commerce'
+import {
+  type FamilyPauseReminderDays,
+  familyPauseReminderAt,
+  isFamilyPauseReminderDays,
+} from '@sistemazero/core/family-commerce'
+import type { FamilySubscriptionReadRepository } from '../../domain/family-billing/family-billing'
 import type { SubscriptionMyReadRepository } from '../../domain/ports/subscription-my-read.port'
 import { ValidationError } from '../../domain/shared/errors'
+import type { SubscriptionAggregate } from '../../domain/subscription/subscription.aggregate'
 import { SubscriptionNotFoundError } from '../../domain/subscription/subscription.errors'
 import type { SubscriptionBillingRepository } from '../../domain/subscription/subscription-billing'
 import {
@@ -30,11 +36,14 @@ const DAY_MS = 86_400_000
 export class PauseSubscriptionService {
   constructor(
     private readonly myRead: SubscriptionMyReadRepository,
-    private readonly cancellation: Pick<CancelSubscriptionService, 'executeForEmail'>,
+    private readonly cancellation: Pick<CancelSubscriptionService, 'executeForEmail'> &
+      Partial<Pick<CancelSubscriptionService, 'executeForFamily'>>,
     private readonly reminders: Pick<PauseReminderRepository, 'request'>,
     private readonly billing: Pick<SubscriptionBillingRepository, 'readForSubscriptions'>,
     private readonly logger: Logger,
     private readonly clock: () => Date = () => new Date(),
+    /** Leitura escopada pela família do Auth — exigida SÓ pelo `executeForFamily` (lote 6). */
+    private readonly familyRead?: Pick<FamilySubscriptionReadRepository, 'findByFamilyAndId'>,
   ) {}
 
   async executeForEmail(
@@ -47,12 +56,46 @@ export class PauseSubscriptionService {
       throw new ValidationError('Escolha o lembrete em 30 ou 60 dias.')
     const scoped = await this.myRead.findByEmailAndId(email, id)
     if (!scoped) throw new SubscriptionNotFoundError(id)
+    return this.pause(scoped, actorId, days, () =>
+      this.cancellation.executeForEmail(email, scoped.id, actorId),
+    )
+  }
+
+  /**
+   * A mesma pausa pela família (Mesa da família, lote 6): qualquer adulto atual, a família vinda
+   * do Auth, só a assinatura do pedido familiar DESTA família (senão 404). O lembrete e o
+   * cancelamento guardam a conta real do adulto que pediu.
+   */
+  async executeForFamily(
+    familyId: string,
+    id: string,
+    actorAccountId: string,
+    days: number,
+  ): Promise<{ subscription: MySubscriptionView; reminder: PauseReminderView }> {
+    if (!isFamilyPauseReminderDays(days))
+      throw new ValidationError('Escolha o lembrete em 30 ou 60 dias.')
+    const cancelForFamily = this.cancellation.executeForFamily
+    if (!this.familyRead || !cancelForFamily)
+      throw new Error('executeForFamily exige a leitura da família')
+    const scoped = await this.familyRead.findByFamilyAndId(familyId, id)
+    if (!scoped) throw new SubscriptionNotFoundError(id)
+    return this.pause(scoped, actorAccountId, days, () =>
+      cancelForFamily.call(this.cancellation, familyId, scoped.id, actorAccountId),
+    )
+  }
+
+  private async pause(
+    scoped: SubscriptionAggregate,
+    actorId: string,
+    days: FamilyPauseReminderDays,
+    cancel: () => Promise<MySubscriptionView>,
+  ): Promise<{ subscription: MySubscriptionView; reminder: PauseReminderView }> {
     if (!acceptsPauseReminder(scoped)) throw new SubscriptionPauseUnavailableError()
 
     let subscription: MySubscriptionView | null = null
     let pending = false
     try {
-      subscription = await this.cancellation.executeForEmail(email, scoped.id, actorId)
+      subscription = await cancel()
     } catch (error) {
       if (!(error instanceof SubscriptionCancellationPendingError)) throw error
       pending = true

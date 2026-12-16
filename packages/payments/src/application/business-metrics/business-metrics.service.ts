@@ -97,4 +97,17 @@ export class RecordExitReasonService {
     if (!owned) throw new SubscriptionNotFoundError(input.subscriptionId)
     await this.repository.recordExitReason(owned.id, input.reason, input.actorId, this.clock())
   }
+
+  /** O motivo pela família (lote 6): a assinatura já foi escopada pela família do Auth. */
+  async executeForFamily(input: {
+    familyRead: { findByFamilyAndId(familyId: string, id: string): Promise<{ id: string } | null> }
+    familyId: string
+    subscriptionId: string
+    reason: ExitReason
+    actorId: string
+  }): Promise<void> {
+    const owned = await input.familyRead.findByFamilyAndId(input.familyId, input.subscriptionId)
+    if (!owned) throw new SubscriptionNotFoundError(input.subscriptionId)
+    await this.repository.recordExitReason(owned.id, input.reason, input.actorId, this.clock())
+  }
 }

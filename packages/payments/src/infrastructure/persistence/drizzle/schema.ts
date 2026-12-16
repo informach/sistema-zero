@@ -229,6 +229,14 @@ export const payments = paymentsSchema.table(
     // "Minhas compras" (self-service do comprador, app community): filtro por
     // e-mail do `customer` (jsonb). Consulte SEMPRE com lower() p/ casar o índice.
     index('payments_customer_email_idx').on(sql`lower((${t.customer} ->> 'email'))`),
+    // Histórico da família (Mesa da família, lote 6): "minhas compras" e o modo `scope=family`
+    // filtram pelo e-mail e ordenam por criação; o par evita o sort da página inteira.
+    // ⚠️ A migration 0043 usa `IF NOT EXISTS`: em tabela grande, crie antes com
+    // `CREATE INDEX CONCURRENTLY IF NOT EXISTS` (ver CLAUDE.md, "Cobrança da família").
+    index('payments_customer_email_created_idx').on(
+      sql`lower((${t.customer} ->> 'email'))`,
+      t.createdAt,
+    ),
     // Sort default das listas (admin + /my: ORDER BY created_at DESC) e janela
     // das agregações por criação — sem ele a lista vira full sort na tabela toda.
     index('payments_created_at_idx').on(t.createdAt),
@@ -336,6 +344,11 @@ export const subscriptions = paymentsSchema.table(
     // "Minhas assinaturas" (self-service do comprador): escopo por e-mail do
     // `customer` (jsonb). Consulte SEMPRE com lower() p/ casar o índice.
     index('subscriptions_customer_email_idx').on(sql`lower((${t.customer} ->> 'email'))`),
+    // Assinaturas do pacote da família (Mesa da família, lote 6): a família vem do Auth e a
+    // leitura casa `metadata->>'familyId'` só nas assinaturas do pedido familiar.
+    index('subscriptions_family_order_family_idx')
+      .on(sql`(${t.metadata} ->> 'familyId')`)
+      .where(sql`(${t.metadata} ->> 'billingAudienceSource') = 'family-order-v1'`),
   ],
 )
 
@@ -1067,6 +1080,92 @@ export const subscriptionPauseReminders = paymentsSchema.table(
   ],
 )
 
+/**
+ * A primeira ação aceita na assinatura do pacote da família (Mesa da família, lote 6): pausar ou
+ * cancelar a renovação, por qualquer adulto atual. Uma linha por assinatura (a chave primária é a
+ * trava): dois adultos ao mesmo tempo, ou pausa e cancelamento juntos, aplicam UMA ação; a outra
+ * recebe 409 `FAMILY_SUBSCRIPTION_ACTION_TAKEN`. Repetir a mesma ação segue idempotente. O ator é
+ * a conta real que pediu (os avisos aos adultos dizem quem foi).
+ */
+export const familySubscriptionActions = paymentsSchema.table(
+  'family_subscription_actions',
+  {
+    subscriptionId: uuid('subscription_id')
+      .primaryKey()
+      .references(() => subscriptions.id, { onDelete: 'cascade' }),
+    familyId: uuid('family_id').notNull(),
+    action: text('action').$type<'pause' | 'cancel'>().notNull(),
+    actorAccountId: uuid('actor_account_id').notNull(),
+    requestedAt: timestamp('requested_at', { withTimezone: true }).notNull(),
+    /** Os dias do lembrete da pausa pedidos (o aviso diz quando ele chega). */
+    reminderDays: integer('reminder_days'),
+    /** Quando os avisos aos adultos foram gravados (`family_subscription_notices`). */
+    noticesEnqueuedAt: timestamp('notices_enqueued_at', { withTimezone: true }),
+  },
+  (t) => [
+    check('family_subscription_actions_action_check', sql`${t.action} in ('pause','cancel')`),
+    check(
+      'family_subscription_actions_reminder_check',
+      sql`${t.reminderDays} is null or (${t.action} = 'pause' and ${t.reminderDays} in (30, 60))`,
+    ),
+    // A varredura dos avisos que faltam (ações aceitas sem aviso gravado).
+    index('family_subscription_actions_unnotified_idx')
+      .on(t.requestedAt)
+      .where(sql`${t.noticesEnqueuedAt} is null`),
+  ],
+)
+
+/**
+ * O aviso de pausa ou cancelamento da renovação a CADA adulto atual da família (Mesa da família,
+ * lote 6, revisão): um registro por destinatário, com tentativas, próximo horário e posse curta
+ * do trabalhador. Nenhum e-mail ou nome guardado: o trabalhador lê os contatos no Auth na hora.
+ */
+export const familySubscriptionNotices = paymentsSchema.table(
+  'family_subscription_notices',
+  {
+    subscriptionId: uuid('subscription_id')
+      .notNull()
+      .references(() => subscriptions.id, { onDelete: 'cascade' }),
+    accountId: uuid('account_id').notNull(),
+    familyId: uuid('family_id').notNull(),
+    action: text('action').$type<'pause' | 'cancel'>().notNull(),
+    actorAccountId: uuid('actor_account_id').notNull(),
+    reminderDays: integer('reminder_days'),
+    state: text('state')
+      .$type<'PENDING' | 'SENT' | 'SKIPPED' | 'FAILED'>()
+      .notNull()
+      .default('PENDING'),
+    attempts: integer('attempts').notNull().default(0),
+    nextAttemptAt: timestamp('next_attempt_at', { withTimezone: true }).notNull(),
+    leaseToken: uuid('lease_token'),
+    leaseUntil: timestamp('lease_until', { withTimezone: true }),
+    messageId: text('message_id'),
+    createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
+    updatedAt: timestamp('updated_at', { withTimezone: true }).notNull().defaultNow(),
+    resolvedAt: timestamp('resolved_at', { withTimezone: true }),
+  },
+  (t) => [
+    primaryKey({ columns: [t.subscriptionId, t.accountId] }),
+    check('family_subscription_notices_action_check', sql`${t.action} in ('pause','cancel')`),
+    check(
+      'family_subscription_notices_state_check',
+      sql`${t.state} in ('PENDING','SENT','SKIPPED','FAILED')`,
+    ),
+    check('family_subscription_notices_attempts_check', sql`${t.attempts} >= 0`),
+    check(
+      'family_subscription_notices_reminder_check',
+      sql`${t.reminderDays} is null or (${t.action} = 'pause' and ${t.reminderDays} in (30, 60))`,
+    ),
+    check(
+      'family_subscription_notices_resolution_check',
+      sql`(${t.state} = 'PENDING') = (${t.resolvedAt} is null) and (${t.state} <> 'SENT' or ${t.messageId} is not null)`,
+    ),
+    index('family_subscription_notices_due_idx')
+      .on(t.nextAttemptAt)
+      .where(sql`${t.state} = 'PENDING'`),
+  ],
+)
+
 /** Projeção imutável de localização. Estado e recibos vivem só no agregado de pagamento. */
 export const courseCreditKeys = paymentsSchema.table(
   'course_credit_keys',
@@ -1109,4 +1208,5 @@ export const schema = {
   metricsExclusions,
   subscriptionExitReasons,
   subscriptionPauseReminders,
+  familySubscriptionActions,
 }

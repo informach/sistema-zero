@@ -2320,6 +2320,13 @@ describe('Minhas compras (/payments/my — self-service do comprador)', () => {
 })
 
 describe('Minhas assinaturas (/payments/my/subscriptions — self-service do assinante)', () => {
+  /** Mesa da família, lote 6: as escritas da assinatura pedem a sessão própria com login recente. */
+  const ACCOUNT = '5a5a5a5a-5a5a-4a5a-8a5a-5a5a5a5a5a5a'
+  const fresh = () => ({
+    'x-auth-user-id': ACCOUNT,
+    'x-auth-regular-session-id': '6b6b6b6b-6b6b-4b6b-8b6b-6b6b6b6b6b6b',
+    'x-auth-session-auth-time': String(Math.floor(Date.now() / 1000) - 60),
+  })
   /** Semeia uma assinatura ATIVA direto no repositório em memória. */
   function seedSubscription(
     subscriptionRepo: ReturnType<typeof buildApp>['subscriptionRepo'],
@@ -2348,7 +2355,11 @@ describe('Minhas assinaturas (/payments/my/subscriptions — self-service do ass
   test('troca de cartão é autenticada e vinculada ao comprador; reentrega não cobra', async () => {
     const { app, subscriptionRepo, gateway } = buildApp()
     const id = await seedSubscription(subscriptionRepo, 'ana@example.com')
-    const headers = { 'x-auth-user-email': 'ana@example.com', 'content-type': 'application/json' }
+    const headers = {
+      'x-auth-user-email': 'ana@example.com',
+      'content-type': 'application/json',
+      ...fresh(),
+    }
     const path = `http://localhost/payments/my/subscriptions/${id}/card-intents`
     expect(
       (
@@ -2468,7 +2479,11 @@ describe('Minhas assinaturas (/payments/my/subscriptions — self-service do ass
   test('cartão recusa perfil infantil e sessão de suporte em todas as operações', async () => {
     const { app, subscriptionRepo, gateway } = buildApp()
     const id = await seedSubscription(subscriptionRepo, 'ana@example.com')
-    const headers = { 'x-auth-user-email': 'ana@example.com', 'content-type': 'application/json' }
+    const headers = {
+      'x-auth-user-email': 'ana@example.com',
+      'content-type': 'application/json',
+      ...fresh(),
+    }
     const path = `http://localhost/payments/my/subscriptions/${id}/card-intents`
     const created = await app.handle(new Request(path, { method: 'POST', headers, body: '{}' }))
     const intent = (await created.json()) as { id: string }
@@ -2540,7 +2555,7 @@ describe('Minhas assinaturas (/payments/my/subscriptions — self-service do ass
     const { app, subscriptionRepo } = buildApp()
     const mine = await seedSubscription(subscriptionRepo, 'ana@example.com')
     const others = await seedSubscription(subscriptionRepo, 'outra@example.com')
-    const headers = { 'x-auth-user-email': 'ana@example.com', 'x-auth-user-id': 'qa-customer' }
+    const headers = { 'x-auth-user-email': 'ana@example.com', ...fresh() }
 
     const forbidden = await app.handle(
       new Request(`http://localhost/payments/my/subscriptions/${others}`, {
@@ -2562,7 +2577,7 @@ describe('Minhas assinaturas (/payments/my/subscriptions — self-service do ass
     expect((await subscriptionRepo.findById(mine))?.status).toBe('CANCELED')
     expect((await subscriptionRepo.findById(mine))?.cancellationRecord).toMatchObject({
       origin: 'CUSTOMER',
-      actorId: 'qa-customer',
+      actorId: ACCOUNT,
       endedStatus: 'CANCELED',
     })
 
@@ -2605,6 +2620,62 @@ describe('Minhas assinaturas (/payments/my/subscriptions — self-service do ass
     expect(noActor.status).toBe(401)
     expect((await subscriptionRepo.findById(id))?.cancelRequestedAt).toBeNull()
     expect(gateway.canceledSubscriptionIds).toHaveLength(0)
+  })
+
+  // Mesa da família, lote 6: cancelar, trocar o cartão e pagar de novo pedem login nos últimos
+  // 15 minutos. Sem a hora, com hora 0 ou antiga: 403 PARENT_REAUTH_REQUIRED com o prazo.
+  test('login recente: sem cabeçalho, hora 0 e 16 min recusam; 14 min passa', async () => {
+    const { app, subscriptionRepo, gateway } = buildApp()
+    const id = await seedSubscription(subscriptionRepo, 'ana@example.com')
+    const base = { 'x-auth-user-email': 'ana@example.com', 'content-type': 'application/json' }
+    const nowSeconds = () => Math.floor(Date.now() / 1000)
+    const writes = [
+      [`http://localhost/payments/my/subscriptions/${id}/card-intents`, 'POST', '{}'],
+      [
+        `http://localhost/payments/my/subscriptions/${id}/retry-intents`,
+        'POST',
+        JSON.stringify({ paymentId: crypto.randomUUID() }),
+      ],
+      [`http://localhost/payments/my/subscriptions/${id}`, 'DELETE', undefined],
+    ] as const
+    const stale: Array<Record<string, string>> = [
+      { 'x-auth-user-id': ACCOUNT },
+      {
+        'x-auth-user-id': ACCOUNT,
+        'x-auth-regular-session-id': '6b6b6b6b-6b6b-4b6b-8b6b-6b6b6b6b6b6b',
+      },
+      { ...fresh(), 'x-auth-session-auth-time': '0' },
+      { ...fresh(), 'x-auth-session-auth-time': String(nowSeconds() - 16 * 60) },
+    ]
+    for (const extra of stale) {
+      for (const [url, method, body] of writes) {
+        const response = await app.handle(
+          new Request(url, { method, headers: { ...base, ...extra }, body }),
+        )
+        expect(response.status).toBe(403)
+        const json = (await response.json()) as {
+          error: { code: string; message: string; maxAgeSeconds: number }
+        }
+        expect(json.error.code).toBe('PARENT_REAUTH_REQUIRED')
+        expect(json.error.maxAgeSeconds).toBe(900)
+        expect(json.error.message.startsWith('Confirme que é você')).toBe(true)
+      }
+    }
+    expect((await subscriptionRepo.findById(id))?.cancelRequestedAt).toBeNull()
+    expect(gateway.updatedCardSubscriptionIds).toHaveLength(0)
+    const recent = {
+      ...base,
+      ...fresh(),
+      'x-auth-session-auth-time': String(nowSeconds() - 14 * 60),
+    }
+    const card = await app.handle(
+      new Request(writes[0][0], { method: 'POST', headers: recent, body: '{}' }),
+    )
+    expect(card.status).toBe(200)
+    const canceled = await app.handle(
+      new Request(writes[2][0], { method: 'DELETE', headers: recent }),
+    )
+    expect(canceled.status).toBe(200)
   })
 })
 

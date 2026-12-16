@@ -47,6 +47,19 @@ describe('áreas separadas no servidor', () => {
       }
     }
   })
+  // Mesa da família, lote 6: a cobrança da família é só dos adultos (sessão regular própria).
+  test('a criança e o suporte na área dela não alcançam a cobrança da família', () => {
+    for (const [path, method] of [
+      ['/payments/my/family-subscriptions', 'GET'],
+      ['/payments/my/family-subscriptions/sub', 'DELETE'],
+      ['/payments/my/family-subscriptions/sub/pause', 'POST'],
+      ['/payments/my?scope=family', 'GET'],
+      ['/payments/my/family-payments', 'GET'],
+    ] as const) {
+      expect(kidsMayAccess(student, path, method, 'crianca')).toBe(false)
+      expect(kidsMayAccess({ kind: 'support' } as never, path, method, 'crianca')).toBe(false)
+    }
+  })
   test('lote 7: a criança vê o retorno da moderação e pede revisão; os pais não alcançam', () => {
     const id = crypto.randomUUID()
     for (const [path, method] of [

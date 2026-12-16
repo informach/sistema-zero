@@ -402,6 +402,9 @@ const config: GatewayConfigInput = {
               'messaging-message-suppress',
               'messaging-intent-suppress',
               FAMILY_PAUSE_RETURN_ROUTE_ID,
+              // Mesa da família, lote 6: a família da conta e os contatos dos adultos (avisos).
+              'auth-internal-family-commerce-authority',
+              'auth-internal-users-emails',
             ],
           },
         ]
@@ -875,6 +878,58 @@ const config: GatewayConfigInput = {
       id: 'payments-my-subscription-pause',
       methods: ['POST'],
       pathPattern: '/payments/my/subscriptions/:id/pause',
+      service: 'payments',
+      auth: { required: true, mode: 'any', strategies: ['jwt'] },
+      authorize: { statuses: ['active'] },
+      transforms: paymentsInternalTransforms,
+      maxBodyBytes: 1024,
+      rateLimit: { max: 30, windowMs: 60_000, by: 'principal' },
+      audit: {},
+    },
+    // Mesa da família, lote 6: a cobrança da família. Qualquer adulto atual vê a assinatura do
+    // pacote e pausa ou cancela a renovação; a família vem do Auth pela conta (o payments chama
+    // `billing_view_scope`), nunca do corpo nem da query. Literal `family-subscriptions` vence
+    // o param `/payments/my/:id`. Pausar e cancelar pedem login recente (no payments).
+    // As leituras da família pedem o Auth (escopo e contatos) por um balde agregado do consumidor
+    // `payments`: o limite por pessoa é baixo para ninguém esgotar o balde de todas as famílias.
+    {
+      id: 'payments-my-family-subscriptions',
+      methods: ['GET'],
+      pathPattern: '/payments/my/family-subscriptions',
+      service: 'payments',
+      auth: { required: true, mode: 'any', strategies: ['jwt'] },
+      authorize: { statuses: ['active'] },
+      transforms: paymentsInternalTransforms,
+      rateLimit: { max: 30, windowMs: 60_000, by: 'principal' },
+    },
+    {
+      // O histórico da família (o Família chama `/api/payments/my?scope=family`; o BFF troca pela
+      // rota própria para o limite menor valer). Literal vence o param `/payments/my/:id`.
+      id: 'payments-my-family-payments',
+      methods: ['GET'],
+      pathPattern: '/payments/my/family-payments',
+      service: 'payments',
+      auth: { required: true, mode: 'any', strategies: ['jwt'] },
+      authorize: { statuses: ['active'] },
+      transforms: paymentsInternalTransforms,
+      rateLimit: { max: 30, windowMs: 60_000, by: 'principal' },
+    },
+    {
+      id: 'payments-my-family-subscription-cancel',
+      methods: ['DELETE'],
+      pathPattern: '/payments/my/family-subscriptions/:id',
+      service: 'payments',
+      auth: { required: true, mode: 'any', strategies: ['jwt'] },
+      authorize: { statuses: ['active'] },
+      transforms: paymentsInternalTransforms,
+      maxBodyBytes: 1024,
+      rateLimit: { max: 30, windowMs: 60_000, by: 'principal' },
+      audit: {},
+    },
+    {
+      id: 'payments-my-family-subscription-pause',
+      methods: ['POST'],
+      pathPattern: '/payments/my/family-subscriptions/:id/pause',
       service: 'payments',
       auth: { required: true, mode: 'any', strategies: ['jwt'] },
       authorize: { statuses: ['active'] },
@@ -1404,7 +1459,13 @@ const config: GatewayConfigInput = {
       methods: ['POST'],
       pathPattern: '/auth/internal/family-commerce-authority',
       service: 'auth',
-      auth: { required: true, mode: 'any', strategies: ['hmac'], allowedConsumers: ['funnel'] },
+      // Mesa da família, lote 6: o payments lê `billing_view_scope` (a cobrança da família).
+      auth: {
+        required: true,
+        mode: 'any',
+        strategies: ['hmac'],
+        allowedConsumers: ['funnel', 'payments'],
+      },
       transforms: authInternalTransforms,
       maxBodyBytes: SMALL_JSON_BODY_BYTES,
       rateLimit: { max: 1200, windowMs: 60_000, by: 'principal' },
@@ -1421,15 +1482,22 @@ const config: GatewayConfigInput = {
     },
     {
       // Proposta Família, avisos de 30 e 7 dias do plano de 12 meses: e-mail e primeiro nome de
-      // quem comprou, em lotes de até 100 contas. Só o funil, por HMAC; nunca JWT nem criança.
+      // quem comprou, em lotes de até 100 contas. Só por HMAC; nunca JWT nem criança. Desde o lote
+      // 6 da Mesa da família também o payments (os avisos de pausa e cancelamento aos adultos e o
+      // histórico da família); o limite é por consumidor e subiu para o histórico caber.
       id: 'auth-internal-users-emails',
       methods: ['POST'],
       pathPattern: '/auth/internal/users/emails',
       service: 'auth',
-      auth: { required: true, mode: 'any', strategies: ['hmac'], allowedConsumers: ['funnel'] },
+      auth: {
+        required: true,
+        mode: 'any',
+        strategies: ['hmac'],
+        allowedConsumers: ['funnel', 'payments'],
+      },
       transforms: authInternalTransforms,
       maxBodyBytes: SMALL_JSON_BODY_BYTES,
-      rateLimit: { max: 120, windowMs: 60_000, by: 'principal' },
+      rateLimit: { max: 600, windowMs: 60_000, by: 'principal' },
     },
     {
       id: 'auth-jwks',

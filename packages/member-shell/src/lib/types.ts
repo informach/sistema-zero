@@ -35,6 +35,7 @@ export type {
 
 // Tipos do editor embarcável (bloco `studio`) — type-only (erasado em runtime).
 import type { AnyBlockLevel, IDEMode, EditableStudioProject as Project } from '@sistemazero/studio'
+import type { MySubscriptionView as SubscriptionViewForFamily } from './subscription-card'
 
 // ── Sessão / usuário (claims do JWT do auth) ────────────────────────────────
 
@@ -1905,6 +1906,60 @@ export interface PaymentView {
   metadata: Record<string, unknown>
   createdAt: string
   paidAt: string | null
+  /** Tipo do pagamento no histórico (Mesa da família, lote 6). Opcional: payments antigo. */
+  kind?: PaymentKind
+  /** Só no histórico da família (`scope=family`): o primeiro nome de quem pagou. */
+  payerFirstName?: string | null
+  /** Só no histórico da família: a compra é de quem vê (visão completa). */
+  isMine?: boolean
+}
+
+/**
+ * Histórico da família (Mesa da família, lote 6, `scope=family`): a compra do OUTRO adulto só
+ * aparece quando é da família e vem nesta visão mínima, sem Pix, boleto, cartão, descrição nem
+ * metadata (o detalhe `GET /payments/my/:id` dela é 404 para quem não pagou).
+ */
+export interface FamilyPaymentSummaryView {
+  id: string
+  status: string
+  method: string
+  amountInCents: string
+  createdAt: string
+  paidAt: string | null
+  kind: PaymentKind
+  payerFirstName: string | null
+  offerId: string | null
+  isMine: false
+}
+/** A compra de quem vê, no histórico da família: a visão de sempre, com o tipo e o nome. */
+export type FamilyOwnPaymentView = PaymentView & {
+  kind: PaymentKind
+  payerFirstName: string | null
+  isMine: true
+}
+export type FamilyPaymentListItem = FamilyOwnPaymentView | FamilyPaymentSummaryView
+
+/** Filtro do histórico por tipo (`GET /payments/my?kind=`). */
+export const PAYMENT_KINDS = ['subscription', 'course', 'library', 'one_time'] as const
+export type PaymentKind = (typeof PAYMENT_KINDS)[number]
+
+/**
+ * A assinatura do pacote da família vista por qualquer adulto atual (Mesa da família, lote 6).
+ * `canManageCard`: trocar o cartão só quem paga e tem a cobrança da família.
+ */
+export type FamilySubscriptionItemView = Omit<SubscriptionViewForFamily, 'card'> & {
+  /** `null` quando quem paga não é adulto atual da família (saiu dela): sem cartão na tela. */
+  card: SubscriptionViewForFamily['card'] | null
+  /** `null` também quando quem paga não é adulto atual. */
+  payerFirstName: string | null
+  isMine: boolean
+  canManageCard: boolean
+}
+export interface FamilySubscriptionsView {
+  items: FamilySubscriptionItemView[]
+  adults: Array<{ firstName: string | null; isYou: boolean }>
+  principalFirstName: string | null
+  callerCanManageBilling: boolean
 }
 
 export interface Paginated<T> {

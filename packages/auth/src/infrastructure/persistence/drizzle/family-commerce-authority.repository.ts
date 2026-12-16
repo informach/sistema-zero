@@ -62,7 +62,8 @@ export class DrizzleFamilyCommerceAuthorityRepository {
       request.op === 'adult_community_scope' ||
       request.op === 'checkout_scope' ||
       request.op === 'selection_scope' ||
-      request.op === 'course_credit_scope'
+      request.op === 'course_credit_scope' ||
+      request.op === 'billing_view_scope'
     )
       return readFamilyCommerceScope(this.db, request, now, this.clock)
     return this.db.transaction(

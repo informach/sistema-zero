@@ -70,6 +70,8 @@ import type {
   CreationToolView,
   CreationUploadTicketView,
   EbookDownloadView,
+  FamilyPaymentListItem,
+  FamilySubscriptionsView,
   GamificationDelta,
   GamificationMeView,
   HelpCollectionView,
@@ -101,6 +103,7 @@ import type {
   OwnPintaSubmissionView,
   Paginated,
   ParentReportPrefsView,
+  PaymentKind,
   PaymentView,
   PintaSubmissionResultView,
   ProductAccessView,
@@ -2600,9 +2603,57 @@ export function createPaymentsClient(gw: GatewayModule) {
     listMyPayments(params: {
       limit?: number
       offset?: number
-    }): Promise<GatewayResponse<Paginated<PaymentView>>> {
-      return gw.gatewayFetch('/payments/my', {
-        query: { limit: params.limit, offset: params.offset },
+      /** Só um tipo (Mesa da família, lote 6). Ausente = todos (o comportamento de antes). */
+      kind?: PaymentKind
+      /**
+       * `family`: o histórico da família (rota própria `/payments/my/family-payments`, com limite
+       * mais baixo na borda): as compras de quem vê completas e as do outro adulto só quando são
+       * da família, na visão mínima (`FamilyPaymentSummaryView`).
+       */
+      scope?: 'family'
+    }): Promise<GatewayResponse<Paginated<PaymentView | FamilyPaymentListItem>>> {
+      return gw.gatewayFetch(
+        params.scope === 'family' ? '/payments/my/family-payments' : '/payments/my',
+        {
+          query: {
+            limit: params.limit,
+            offset: params.offset,
+            ...(params.kind ? { kind: params.kind } : {}),
+          },
+        },
+      )
+    },
+
+    /**
+     * A assinatura do pacote da família (Mesa da família, lote 6): qualquer adulto atual vê. A
+     * família vem do Auth pela conta da sessão, no payments; o BFF nunca manda qual é.
+     */
+    listFamilySubscriptions(): Promise<GatewayResponse<FamilySubscriptionsView>> {
+      return gw.gatewayFetch('/payments/my/family-subscriptions')
+    },
+    /** Qualquer adulto atual pausa a renovação do pacote (lembrete em 30 ou 60 dias). */
+    pauseFamilySubscription(
+      id: string,
+      reminderDays: SubscriptionPauseReminderDays,
+    ): Promise<
+      GatewayResponse<{
+        subscription: MySubscriptionView
+        reminder: { days: SubscriptionPauseReminderDays; remindAt: string }
+      }>
+    > {
+      return gw.gatewayFetch(`/payments/my/family-subscriptions/${enc(id)}/pause`, {
+        method: 'POST',
+        body: { reminderDays },
+      })
+    },
+    /** Qualquer adulto atual cancela a renovação do pacote (motivo opcional). */
+    cancelFamilySubscription(
+      id: string,
+      reason?: ExitReason,
+    ): Promise<GatewayResponse<MySubscriptionView>> {
+      return gw.gatewayFetch(`/payments/my/family-subscriptions/${enc(id)}`, {
+        method: 'DELETE',
+        ...(reason ? { body: { reason } } : {}),
       })
     },
 

@@ -7,6 +7,7 @@ import type {
 import type { CancelSubscriptionService } from '../../application/cancel-subscription/cancel-subscription.service'
 import type { CourseCreditService } from '../../application/course-credit/course-credit.service'
 import type { CreateSubscriptionService } from '../../application/create-subscription/create-subscription.service'
+import type { FamilyBillingService } from '../../application/family-billing/family-billing.service'
 import type { GetAdminPaymentService } from '../../application/get-admin-payment/get-admin-payment.service'
 import type { GetAdminSubscriptionService } from '../../application/get-admin-subscription/get-admin-subscription.service'
 import type { GetMyPaymentService } from '../../application/get-my-payment/get-my-payment.service'
@@ -101,6 +102,8 @@ export interface HttpDeps {
   cancelSubscription: CancelSubscriptionService
   /** Proposta Família: pausa mensal pela conta. */
   pauseSubscription?: PauseSubscriptionService
+  /** Cobrança da família (Mesa da família, lote 6). Ausente = rotas da família em 503. */
+  familyBilling?: FamilyBillingService
   recoveryPolicy: RecoveryPolicyService
   recoveryReview: ListRecoveryReviewService
   confirmSubscriptionPeriod: ConfirmSubscriptionPeriodService
@@ -372,6 +375,7 @@ export function createServer(deps: HttpDeps) {
           environment: deps.env.EFI_SANDBOX ? 'sandbox' : 'production',
         },
         internalToken: deps.internalToken,
+        ...(deps.familyBilling ? { familyBilling: deps.familyBilling } : {}),
       }),
     )
     .use(

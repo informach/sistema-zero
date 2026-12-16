@@ -1,5 +1,14 @@
 # CLAUDE.md — @sistemazero/messaging
 
+## Aviso de pausa e cancelamento da renovação da família (16/12/2026, Mesa da família, lote 6)
+
+`scripts/family-subscription-notice-templates.ts` → `family-subscription-paused` (`nome`, `quem`,
+`data`, `dias`, `link`) e `family-subscription-canceled` (`nome`, `quem`, `data`, `link`), só
+e-mail, consumer `payments`, compostos no `seed-templates.ts`. Vão a cada adulto atual da família
+depois que a pausa ou o cancelamento foi aceito; `quem` chega "Você" ou o primeiro nome de quem
+pediu, `data` é o fim do período pago. Idempotência `<modelo>:<assinatura>:<conta>`. Rodar o seed
+antes de ligar os avisos no Payments. Teste: `tests/unit/family-subscription-notice-templates.test.ts`.
+
 ## Aviso do fim do plano de 12 meses (proposta Família, 04/12/2026)
 
 `scripts/family-annual-renewal-templates.ts` → `family-annual-renewal-notice` (só e-mail, consumer

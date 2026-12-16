@@ -9,6 +9,11 @@ import { CreateSubscriptionService } from './application/create-subscription/cre
 import { FirstChargeSetupService } from './application/create-subscription/first-charge-setup.service'
 import { PlanChangeCreditService } from './application/create-subscription/plan-change-credit.service'
 import { registerPaymentEventHandlers } from './application/event-handlers/payment-event-handlers'
+import { FamilyBillingService } from './application/family-billing/family-billing.service'
+import {
+  FamilySubscriptionNoticeService,
+  FamilySubscriptionNoticeSweeper,
+} from './application/family-billing/family-subscription-notice.service'
 import { GetAdminPaymentService } from './application/get-admin-payment/get-admin-payment.service'
 import { GetAdminSubscriptionService } from './application/get-admin-subscription/get-admin-subscription.service'
 import { GetMyPaymentService } from './application/get-my-payment/get-my-payment.service'
@@ -51,6 +56,10 @@ import { loadEfiCertificate } from './infrastructure/gateways/efi/certificate'
 import { EfiClient } from './infrastructure/gateways/efi/efi.client'
 import { EfiPaymentGateway } from './infrastructure/gateways/efi/efi.gateway'
 import { EfiCobrancasClient } from './infrastructure/gateways/efi/efi-cobrancas.client'
+import {
+  cacheFamilyBillingReads,
+  createFamilyBillingClients,
+} from './infrastructure/gateways/family-billing.client'
 import { createRecoveryMessagingGateway } from './infrastructure/gateways/recovery-messaging.gateway'
 import { RecurringReviewAuthorityClient } from './infrastructure/gateways/recurring-review-authority.client'
 import { createLogger, type Logger } from './infrastructure/logging/logger'
@@ -61,6 +70,11 @@ import { DrizzleBusinessMetricsRepository } from './infrastructure/persistence/d
 import { PG_CHANNELS } from './infrastructure/persistence/drizzle/channels'
 import { DrizzleConsumerRepository } from './infrastructure/persistence/drizzle/consumer.repository'
 import { createDbConnection, type DbConnection } from './infrastructure/persistence/drizzle/db'
+import {
+  DrizzleFamilySubscriptionActionRepository,
+  DrizzleFamilySubscriptionNoticeRepository,
+  DrizzleFamilySubscriptionReadRepository,
+} from './infrastructure/persistence/drizzle/family-subscription.repository'
 import { DrizzleIdempotencyStore } from './infrastructure/persistence/drizzle/idempotency.store'
 import { DrizzleMetricsRepository } from './infrastructure/persistence/drizzle/metrics.repository'
 import { DrizzleOutboxRepository } from './infrastructure/persistence/drizzle/outbox.repository'
@@ -91,6 +105,7 @@ import { DrizzleWebhookInbox } from './infrastructure/persistence/drizzle/webhoo
 import { InMemoryRateLimiter } from './infrastructure/security/rate-limiter'
 import { WebhookRateLimiter } from './infrastructure/security/webhook-rate-limiter'
 import { ChargeCreationWorker } from './infrastructure/workers/charge-creation-worker'
+import { FamilySubscriptionNoticeWorker } from './infrastructure/workers/family-subscription-notice-worker'
 import { FirstChargeSetupWorker } from './infrastructure/workers/first-charge-setup-worker'
 import { PauseReminderWorker } from './infrastructure/workers/pause-reminder-worker'
 import { ReconciliationWorker } from './infrastructure/workers/reconciliation-worker'
@@ -329,6 +344,8 @@ export function createApplication(env: Env): Application {
   // A leitura por e-mail habilita o cancelamento SELF-SERVICE do
   // assinante (executeForEmail — "minhas assinaturas").
   const subscriptionsMyRead = new DrizzleSubscriptionMyReadRepository(db)
+  // Mesa da família, lote 6: as assinaturas do pacote pela família que o Auth devolve.
+  const familySubscriptionsRead = new DrizzleFamilySubscriptionReadRepository(db)
   const subscriptionOperations = new DrizzleSubscriptionOperationRepository(db)
   const subscriptionBilling = new DrizzleSubscriptionBillingRepository(db)
   // Lote 15: a leitura do funil traz o período pago, a cobrança do ciclo e a operação pendente.
@@ -396,6 +413,7 @@ export function createApplication(env: Env): Application {
           effectBudgetMs: env.EFI_TOTAL_RETRY_BUDGET_MS,
         }
       : undefined,
+    familySubscriptionsRead,
   )
   const subscriptionCancellationWorker = new SubscriptionCancellationWorker(
     subscriptions,
@@ -490,6 +508,9 @@ export function createApplication(env: Env): Application {
     },
   )
 
+  // Melhoria do admin, Lote 12: leituras de negócio, contas de teste e o motivo da saída.
+  const businessMetricsRepositoryForExit = new DrizzleBusinessMetricsRepository(db)
+
   // "Minhas compras" (self-service do comprador — app community). Leitura escopada
   // pelo e-mail das claims (X-Auth-User-Email injetado pelo gateway).
   const paymentsMyRead = new DrizzlePaymentMyReadRepository(db)
@@ -503,6 +524,7 @@ export function createApplication(env: Env): Application {
     subscriptionBilling,
     () => new Date(),
     pauseReminders,
+    familySubscriptionsRead,
   )
   const pauseSubscription = new PauseSubscriptionService(
     subscriptionsMyRead,
@@ -510,7 +532,70 @@ export function createApplication(env: Env): Application {
     pauseReminders,
     subscriptionBilling,
     logger,
+    () => new Date(),
+    familySubscriptionsRead,
   )
+  // Cobrança da família (Mesa da família, lote 6): a família e os e-mails dos adultos vêm do
+  // Auth pela borda (HMAC `payments`); sem Gateway/segredo as rotas respondem 503.
+  const familyBillingAuth = createFamilyBillingClients({
+    gatewayUrl: env.GATEWAY_URL,
+    hmacSecret: env.PAYMENTS_HMAC_SECRET,
+  })
+  // Cache de poucos segundos nas leituras (a lista e o histórico); pausar e cancelar leem o
+  // Auth na hora (com a sessão regular), e a varredura dos avisos também.
+  const familyBillingClients = cacheFamilyBillingReads(familyBillingAuth, { ttlMs: 5_000 })
+  // Avisos duráveis aos adultos: gravados no aceite, entregues e repetidos pelo trabalhador.
+  const familyNoticeRepository = new DrizzleFamilySubscriptionNoticeRepository(db)
+  const familyNoticeWorker =
+    env.GATEWAY_URL && env.PAYMENTS_HMAC_SECRET && env.RECOVERY_ADULT_BILLING_URL
+      ? new FamilySubscriptionNoticeWorker(
+          familyNoticeRepository,
+          new FamilySubscriptionNoticeSweeper({
+            authority: familyBillingAuth.authority,
+            notices: familyNoticeRepository,
+            logger,
+          }),
+          new FamilySubscriptionNoticeService({
+            contacts: familyBillingClients.contacts,
+            messaging: createRecoveryMessagingGateway({
+              gatewayUrl: env.GATEWAY_URL,
+              hmacSecret: env.PAYMENTS_HMAC_SECRET,
+              timeoutMs: 5_000,
+            }),
+            billing: subscriptionBilling,
+            notices: familyNoticeRepository,
+            familyLink: env.RECOVERY_ADULT_BILLING_URL,
+            logger,
+          }),
+          logger,
+          { intervalMs: 60_000, batchSize: 20, leaseMs: 60_000 },
+        )
+      : null
+  if (!familyNoticeWorker)
+    logger.warn('family_subscription.notices_disabled', {
+      reason: 'messaging_or_billing_url_missing',
+    })
+  const recordExitReason = new RecordExitReasonService(
+    subscriptionsMyRead,
+    businessMetricsRepositoryForExit,
+  )
+  const familyBilling = new FamilyBillingService({
+    authority: familyBillingClients.authority,
+    contacts: familyBillingClients.contacts,
+    familyRead: familySubscriptionsRead,
+    myRead: subscriptionsMyRead,
+    subscriptions,
+    claims: new DrizzleFamilySubscriptionActionRepository(db),
+    cancel: cancelSubscription,
+    pause: pauseSubscription,
+    list: listMySubscriptions,
+    payments: listMyPayments,
+    exitReason: recordExitReason,
+    // Os avisos são gravados mesmo sem o trabalhador ligado: quando ele ligar, entrega.
+    notices: familyNoticeRepository,
+    wakeNotices: familyNoticeWorker ? () => familyNoticeWorker.wake() : undefined,
+    logger,
+  })
   // Sem o Messaging ou a página da conta, os lembretes esperam gravados (nada se perde).
   const pauseReminderWorker =
     recoveryMessaging && env.RECOVERY_ADULT_BILLING_URL
@@ -554,13 +639,11 @@ export function createApplication(env: Env): Application {
     return { ready: checks.db === 'ok' && efiWarmupSettled, checks }
   }
 
-  // Melhoria do admin, Lote 12: leituras de negócio, contas de teste e o motivo da saída.
-  const businessMetricsRepository = new DrizzleBusinessMetricsRepository(db)
-
   // Borda HTTP
   const server = createServer({
-    businessMetrics: new BusinessMetricsService(businessMetricsRepository),
-    recordExitReason: new RecordExitReasonService(subscriptionsMyRead, businessMetricsRepository),
+    businessMetrics: new BusinessMetricsService(businessMetricsRepositoryForExit),
+    recordExitReason,
+    familyBilling,
     credits: new DrizzleCreditApplicationRepository(db),
     courseCredits: new CourseCreditService(payments, courseCreditLookup, subscriptions),
     partialRefunds: new PartialRefundService(payments, gateway, logger),
@@ -662,6 +745,7 @@ export function createApplication(env: Env): Application {
       recoveryAdmissionWorker.start()
       recoveryCaseWorker?.start()
       pauseReminderWorker?.start()
+      familyNoticeWorker?.start()
       webhookWorker.start()
       if (env.ASYNC_CHARGE_CREATION) chargeWorker.start()
       // Assina os canais para acordar os workers na hora (fail-safe: cai no poll).
@@ -768,6 +852,7 @@ export function createApplication(env: Env): Application {
         recoveryAdmissionWorker.stop(),
         recoveryCaseWorker?.stop(),
         pauseReminderWorker?.stop(),
+        familyNoticeWorker?.stop(),
         webhookWorker.stop(),
         outboxPoller.stop(),
       ])

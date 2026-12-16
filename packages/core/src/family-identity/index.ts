@@ -333,6 +333,23 @@ export const FamilyCommerceAuthorityRequestSchema = z
       accountId: IdentityUuidSchema,
       familyId: IdentityUuidSchema,
     }),
+    /**
+     * Mesa da família, lote 6: a cobrança vista pela família. Qualquer adulto ATUAL (`manage_family`)
+     * vê a assinatura do pacote e o histórico da família e pode pausar ou cancelar a renovação; o
+     * resto da cobrança continua com quem tem `manage_billing`. Sem `familyId`, a família principal
+     * da conta ou a única em que ela está.
+     */
+    z.strictObject({
+      op: z.literal('billing_view_scope'),
+      accountId: IdentityUuidSchema,
+      familyId: IdentityUuidSchema.optional(),
+      /**
+       * A sessão regular do pedido (`x-auth-regular-session-id`). Com ela, o Auth confere no banco
+       * que a sessão está viva e é desta conta e devolve a hora da última autenticação real
+       * (`session`): pausar e cancelar pedem login recente por essa hora, não só pela do token.
+       */
+      regularSessionId: IdentityUuidSchema.optional(),
+    }),
   ])
   .readonly()
 export type FamilyCommerceAuthorityRequest = z.infer<typeof FamilyCommerceAuthorityRequestSchema>
@@ -408,6 +425,54 @@ export const FamilyCommerceAuthorityResultSchema = z.discriminatedUnion('op', [
         .readonly()
         .nullable(),
     })
+    .refine(validCommerceWindow, 'Janela da autoridade comercial inválida.'),
+  z
+    .strictObject({
+      op: z.literal('billing_view_scope'),
+      accountId: IdentityUuidSchema,
+      ...commerceWindow,
+      /**
+       * `null` é a recusa: a conta não é adulta ATUAL de uma família ativa (ex-membro, conta
+       * inativa, família encerrada ou ambígua). Os adultos são os membros atuais com conta ativa,
+       * o chamador entre eles; os primeiros nomes servem para "quem pagou" e "quem pausou".
+       */
+      family: z
+        .strictObject({
+          familyId: IdentityUuidSchema,
+          familyVersion: VersionSchema,
+          principalAccountId: IdentityUuidSchema,
+          adultAccountIds: z
+            .array(IdentityUuidSchema)
+            .min(1)
+            .max(FAMILY_ADULT_CAPACITY)
+            .refine((ids) => new Set(ids).size === ids.length, 'Identidade repetida.')
+            .readonly(),
+          adultFirstNames: z.record(IdentityUuidSchema, z.string().min(1).max(80).nullable()),
+          /** O chamador tem `manage_billing` nesta família (trocar o cartão, cobrança nova). */
+          callerCanManageBilling: z.boolean(),
+        })
+        .refine(
+          (family) =>
+            Object.keys(family.adultFirstNames).length === family.adultAccountIds.length &&
+            family.adultAccountIds.every((id) => Object.hasOwn(family.adultFirstNames, id)),
+          'Nomes fora da lista de adultos.',
+        )
+        .readonly()
+        .nullable(),
+      /**
+       * Só quando o pedido trouxe `regularSessionId`: `null` = a sessão não está viva ou é de outra
+       * conta; `authenticatedAt` em segundos (`0` = hora desconhecida, nunca conta como recente).
+       */
+      session: z
+        .strictObject({ authenticatedAt: z.number().int().min(0) })
+        .readonly()
+        .nullable()
+        .optional(),
+    })
+    .refine(
+      (value) => !value.family || value.family.adultAccountIds.includes(value.accountId),
+      'O chamador precisa ser um dos adultos.',
+    )
     .refine(validCommerceWindow, 'Janela da autoridade comercial inválida.'),
 ])
 export type FamilyCommerceAuthorityResult = z.infer<typeof FamilyCommerceAuthorityResultSchema>

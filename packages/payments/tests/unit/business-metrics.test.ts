@@ -124,6 +124,7 @@ describe('contas de teste e leitura de negócio', () => {
 })
 
 describe('motivo da saída no cancelamento pela conta', () => {
+  const ACCOUNT = '5a5a5a5a-5a5a-4a5a-8a5a-5a5a5a5a5a5a'
   type Outcome = 'ok' | 'pending' | 'not-found'
   function app(outcome: Outcome) {
     const order: string[] = []
@@ -162,8 +163,11 @@ describe('motivo da saída no cancelamento pela conta', () => {
           method: 'DELETE',
           headers: {
             'x-internal-token': TOKEN,
-            'x-auth-user-id': 'conta-1',
+            'x-auth-user-id': ACCOUNT,
             'x-auth-user-email': 'ana@exemplo.com',
+            // Mesa da família, lote 6: cancelar pede login recente (15 min).
+            'x-auth-regular-session-id': '6b6b6b6b-6b6b-4b6b-8b6b-6b6b6b6b6b6b',
+            'x-auth-session-auth-time': String(Math.floor(Date.now() / 1000) - 60),
             'content-type': 'application/json',
           },
           body: body === undefined ? undefined : JSON.stringify(body),
@@ -176,7 +180,7 @@ describe('motivo da saída no cancelamento pela conta', () => {
     const withReason = app('ok')
     expect((await withReason.cancel({ reason: 'preco' })).status).toBe(200)
     expect(withReason.order).toEqual(['cancel', 'reason'])
-    expect(withReason.reasons).toEqual([[SUB, 'preco', 'conta-1']])
+    expect(withReason.reasons).toEqual([[SUB, 'preco', ACCOUNT]])
     const without = app('ok')
     expect((await without.cancel()).status).toBe(200)
     expect(without.order).toEqual(['cancel'])

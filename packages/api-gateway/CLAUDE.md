@@ -1,5 +1,22 @@
 # @sistemazero/api-gateway — Guia do Agente
 
+## A cobrança da família (Mesa da família, lote 6, 16/12/2026)
+
+`payments-my-family-subscriptions` (GET), `payments-my-family-subscription-pause` (POST, 1 KB,
+auditada) e `payments-my-family-subscription-cancel` (DELETE, 1 KB, auditada): JWT ativo e os
+mesmos `paymentsInternalTransforms` das outras `payments-my-*` (a hora do login vai como sempre).
+O consumidor HMAC `payments` passou a alcançar `auth-internal-family-commerce-authority` e
+`auth-internal-users-emails` (este de 120 para 600 por minuto: os avisos e o histórico da família).
+Teste: "a cobrança da família tem rotas próprias…" em `tests/unit/config.test.ts`.
+- **Revisão de segurança:** as duas rotas do Auth entraram também no `allowedRouteIds` do
+  consumidor `payments` em `gateway.config.ts` (sem isso o `hmac.strategy` respondia 403
+  `HMAC_ROUTE_FORBIDDEN`). Prova com a config REAL: "o payments da config real alcança a família
+  e os contatos no Auth, e só isso do Auth" (assina como `payments` e passa pelo `hmac.strategy` e
+  pelo `auth.stage`; `ensure-buyer` e `password-tokens` seguem 403). O histórico da família virou
+  rota própria, `payments-my-family-payments` (GET `/payments/my/family-payments`, mesmos
+  transforms); ela e `payments-my-family-subscriptions` têm 30 por minuto por usuário (a borda não
+  limita por query, por isso a rota separada do `?scope=family`). O Kids não alcança nenhuma.
+
 ## Criança extra depois de assinar (Mesa da família, lote 6, 16/12/2026)
 
 `family-account-routes.ts`: `extra-quote` (30 por minuto, 20 s) e `extra-order` (10 por minuto,

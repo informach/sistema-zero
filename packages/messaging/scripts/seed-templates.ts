@@ -20,6 +20,7 @@ import { DrizzleTemplateRepository } from '../src/infrastructure/persistence/dri
 import { activityDemoRetentionTemplates } from './activity-demo-retention-templates'
 import { familyAnnualRenewalTemplates } from './family-annual-renewal-templates'
 import { familyPauseTemplates } from './family-pause-templates'
+import { familySubscriptionNoticeTemplates } from './family-subscription-notice-templates'
 import { subscriptionRecoveryTemplates } from './subscription-recovery-templates'
 
 // Logos EMBUTIDAS no e-mail (attachment inline + Content-ID, padrão do
@@ -217,6 +218,7 @@ const adultGiftOrigin = (campaign: boolean) =>
 export const seeds = [
   ...subscriptionRecoveryTemplates({ emailLayout, p, ctaButton, fallbackLink }),
   ...familyPauseTemplates({ emailLayout, p, ctaButton, fallbackLink }),
+  ...familySubscriptionNoticeTemplates({ emailLayout, p, ctaButton, fallbackLink }),
   ...activityDemoRetentionTemplates({ emailLayout, p, ctaButton, fallbackLink }),
   ...familyAnnualRenewalTemplates({ emailLayout, p, ctaButton, fallbackLink }),
   ...(['kids-welcome', 'kids-new-access'] as const).flatMap((key) => {

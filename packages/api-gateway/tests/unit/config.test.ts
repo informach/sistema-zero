@@ -1,11 +1,20 @@
 import { describe, expect, test } from 'bun:test'
 import { fileURLToPath } from 'node:url'
 import { SECTION_PYTHON_PROJECT_TEST_BODY_BYTES } from '@sistemazero/core/learning'
+import { canonicalHmacMessage, signHmac } from '@sistemazero/core/security'
 import realConfig from '../../gateway.config'
+import { createAuthChain } from '../../src/application/auth/auth-chain'
+import { createHmacStrategy } from '../../src/application/auth/hmac.strategy'
+import { createAuthStage } from '../../src/application/pipeline/stages/auth.stage'
 import { loadEnv } from '../../src/infrastructure/config/env'
-import { routeConfigSchema } from '../../src/infrastructure/config/gateway-config.schema'
+import {
+  consumerConfigSchema,
+  routeConfigSchema,
+} from '../../src/infrastructure/config/gateway-config.schema'
 import { loadGatewayConfig } from '../../src/infrastructure/config/load-gateway-config'
+import { createStaticConsumerRepository } from '../../src/infrastructure/routing/consumer-registry'
 import { RouteRegistry } from '../../src/infrastructure/routing/route-registry'
+import { makeContext } from '../helpers'
 
 const env = loadEnv({})
 const service = { name: 'p', upstreamGroups: { default: [{ url: 'http://p' }] } }
@@ -161,6 +170,48 @@ describe('loadGatewayConfig', () => {
       if (method === 'POST') expect(route).toMatchObject({ maxBodyBytes: 1024, audit: {} })
       expect(registry.resolve('PUT', path!, 'v1')).toBeUndefined()
     }
+  })
+  // Mesa da família, lote 6: a cobrança da família (qualquer adulto atual pausa ou cancela).
+  test('a cobrança da família tem rotas próprias de conta ativa, com auditoria nas mutações', () => {
+    const registry = new RouteRegistry(
+      realConfig.routes.map((route) => routeConfigSchema.parse(route)),
+    )
+    for (const [method, path, id] of [
+      ['GET', '/payments/my/family-subscriptions', 'payments-my-family-subscriptions'],
+      ['GET', '/payments/my/family-payments', 'payments-my-family-payments'],
+      ['DELETE', '/payments/my/family-subscriptions/sub', 'payments-my-family-subscription-cancel'],
+      [
+        'POST',
+        '/payments/my/family-subscriptions/sub/pause',
+        'payments-my-family-subscription-pause',
+      ],
+    ] as const) {
+      const route = registry.resolve(method, path, 'v1')?.route
+      expect(route).toMatchObject({
+        id,
+        service: 'payments',
+        auth: { required: true, strategies: ['jwt'] },
+        authorize: { statuses: ['active'] },
+      })
+      // JWT de conta ativa sem papel; o token interno é o mesmo das irmãs `my`.
+      expect(route?.authorize?.roles).toBeUndefined()
+      expect(route?.transforms).toEqual(
+        registry.resolve('GET', '/payments/my/subscriptions', 'v1')?.route.transforms,
+      )
+      // Cada leitura gasta o balde agregado do consumidor `payments` no Auth: 30 por pessoa.
+      expect(route?.rateLimit).toMatchObject({ max: 30, by: 'principal' })
+      if (method === 'GET') expect(route?.audit).toBeUndefined()
+      else expect(route).toMatchObject({ maxBodyBytes: 1024, audit: {} })
+      expect(registry.resolve('PUT', path, 'v1')).toBeUndefined()
+    }
+    // O literal não cai no `/payments/my/:id` e o id nunca vira família.
+    expect(registry.resolve('GET', '/payments/my/family-subscriptions/sub', 'v1')).toBeUndefined()
+    // A autoridade e os e-mails do Auth aceitam o payments (HMAC), nunca JWT.
+    for (const path of ['/auth/internal/family-commerce-authority', '/auth/internal/users/emails'])
+      expect(registry.resolve('POST', path, 'v1')?.route.auth).toMatchObject({
+        strategies: ['hmac'],
+        allowedConsumers: ['funnel', 'payments'],
+      })
   })
   test('lote FA: a Jornada adulta saiu da borda (leitura e configuração)', () => {
     const registry = new RouteRegistry(
@@ -921,6 +972,8 @@ describe('gateway.config.ts (configuração real)', () => {
       'messaging-message-suppress',
       'messaging-intent-suppress',
       'funnel-family-pause-return',
+      'auth-internal-family-commerce-authority',
+      'auth-internal-users-emails',
     ])
     const ids = new Set(realConfig.routes.map((route) => route.id))
     for (const id of JSON.parse(result.stdout).paymentsRoutes) expect(ids.has(id)).toBe(true)
@@ -936,6 +989,52 @@ describe('gateway.config.ts (configuração real)', () => {
       auth: { required: true, strategies: ['hmac'], allowedConsumers: ['payments'] },
       maxBodyBytes: 4096,
     })
+  })
+
+  // Mesa da família, lote 6 (revisão): o consumidor `payments` da config REAL, assinando de
+  // verdade, passa pela `hmac.strategy` e pelo `allowedConsumers` das duas rotas do Auth; o resto
+  // do Auth continua fechado para ele.
+  test('o payments da config real alcança a família e os contatos no Auth, e só isso do Auth', async () => {
+    const secret = 'qa-payments-secret-with-32-characters'
+    const result = await bootRealConfig(undefined, secret)
+    expect(result.code).toBe(0)
+    const consumers = createStaticConsumerRepository([
+      consumerConfigSchema.parse({
+        id: 'payments',
+        hmacSecret: secret,
+        allowedRouteIds: JSON.parse(result.stdout).paymentsRoutes,
+      }),
+    ])
+    const stage = createAuthStage(
+      createAuthChain({ hmac: createHmacStrategy({ consumers, toleranceSeconds: 30 }) }),
+    )
+    const registry = new RouteRegistry(
+      realConfig.routes.map((route) => routeConfigSchema.parse(route)),
+    )
+    for (const [path, expected] of [
+      ['/auth/internal/family-commerce-authority', undefined],
+      ['/auth/internal/users/emails', undefined],
+      ['/auth/internal/ensure-buyer', 403],
+      ['/auth/internal/password-tokens', 403],
+    ] as const) {
+      const now = Math.floor(Date.now() / 1000)
+      const body = '{"op":"billing_view_scope"}'
+      const ctx = makeContext({
+        method: 'POST',
+        url: `http://gateway.test${path}`,
+        body,
+        headers: {
+          'x-consumer-id': 'payments',
+          'x-signature': `t=${now},v1=${signHmac(secret, canonicalHmacMessage({ method: 'POST', path, body }), now)}`,
+        },
+      })
+      ctx.route = registry.resolve('POST', path, 'v1')
+      expect(ctx.route).toBeDefined()
+      const response = await stage.run(ctx)
+      expect(response?.status).toBe(expected)
+      if (expected === undefined)
+        expect(ctx.principal).toEqual({ kind: 'hmac', subject: 'payments' })
+    }
   })
 
   test('consulta do curso-presente é exclusiva do referrals e re-assinada para members', () => {

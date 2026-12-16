@@ -109,18 +109,30 @@ test('Mesa da família, lote 6: a entrada da equipe na área da criança é audi
   )
 })
 
-test('autoridade familiar do comércio: só o funnel, por HMAC, nunca JWT nem criança', () => {
+// Mesa da família, lote 6: o Payments também lê a família (cobrança da família) e os contatos
+// dos adultos (avisos e histórico). Nenhum outro consumidor, nunca JWT.
+test('autoridade familiar do comércio: só funnel e payments, por HMAC, nunca JWT nem criança', () => {
   const registry = new RouteRegistry(config.routes.map((route) => routeConfigSchema.parse(route)))
   const route = registry.resolve('POST', '/auth/internal/family-commerce-authority', 'v1')?.route
   expect(route?.id).toBe('auth-internal-family-commerce-authority')
-  expect(route?.auth).toMatchObject({ strategies: ['hmac'], allowedConsumers: ['funnel'] })
+  expect(route?.auth).toMatchObject({ strategies: ['hmac'] })
+  const auth = route?.auth
+  expect(auth && auth !== 'public' ? [...(auth.allowedConsumers ?? [])].sort() : []).toEqual([
+    'funnel',
+    'payments',
+  ])
 })
 
-test('contatos de quem comprou (avisos do plano de 12 meses): só o funnel, por HMAC', () => {
+test('contatos de quem comprou (avisos do plano de 12 meses e da família): funnel e payments, por HMAC', () => {
   const registry = new RouteRegistry(config.routes.map((route) => routeConfigSchema.parse(route)))
   const route = registry.resolve('POST', '/auth/internal/users/emails', 'v1')?.route
   expect(route?.id).toBe('auth-internal-users-emails')
-  expect(route?.auth).toMatchObject({ strategies: ['hmac'], allowedConsumers: ['funnel'] })
+  expect(route?.auth).toMatchObject({ strategies: ['hmac'] })
+  const auth = route?.auth
+  expect(auth && auth !== 'public' ? [...(auth.allowedConsumers ?? [])].sort() : []).toEqual([
+    'funnel',
+    'payments',
+  ])
   expect(registry.resolve('GET', '/auth/internal/users/emails', 'v1')).toBeUndefined()
 })
 

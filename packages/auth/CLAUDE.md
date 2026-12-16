@@ -1,5 +1,25 @@
 # CLAUDE.md — @sistemazero/auth
 
+## A família de quem vê a cobrança: `billing_view_scope` (16/12/2026, Mesa da família, lote 6)
+
+`POST /auth/internal/family-commerce-authority` ganhou `op: 'billing_view_scope'` `{accountId}`
+(contrato no core, `FamilyCommerceAuthorityRequestSchema`/`ResultSchema`). Responde, na janela de
+sempre (`checkedAt`/`validUntil`, até 2 s), `family: {familyId, familyVersion, principalAccountId,
+adultAccountIds, adultFirstNames, callerCanManageBilling}` quando a conta é adulta ATUAL e
+confirmada de uma família ativa (com ela entre os adultos), ou `family: null` (ex-membro, conta
+inativa, família encerrada ou ambígua). Os primeiros nomes saem do `firstNameOf` (primeira palavra,
+nunca e-mail). Sem permissão nova: `callerCanManageBilling` é a `manage_billing` de sempre. Leitura
+em `family-commerce-scope.reader.ts`/`family-commerce-authority.repository.ts`. Na borda só
+`funnel` e `payments` (o Payments também lê `/auth/internal/users/emails`, para os avisos e o
+histórico). Testes: `tests/unit/family-billing-view-scope-routes.test.ts` e o bloco do lote 6 em
+`tests/db/family-commerce-authority.test.ts` (banco real).
+- **Sessão regular (revisão de segurança):** o pedido aceita `regularSessionId` (uuid, opcional).
+  Com ele, o leitor confere no SQL (`readCurrentParentSession`, o mesmo do painel do responsável)
+  que a sessão está viva e é DESTA conta e responde `session: {authenticatedAt}` (segundos da
+  última autenticação real, `0` = desconhecida) ou `session: null` (morta, revogada, de outra
+  conta); a janela `validUntil` não passa do fim da sessão. Sem `regularSessionId`, o campo não
+  vem. O Payments usa essa hora na regra dos 15 minutos de pausar e cancelar pela família.
+
 ## Visitas da equipe na área da criança e marcações das boas-vindas (16/12/2026, Mesa da família, lote 6)
 
 - **Registro de cada entrada da equipe na área da criança:** `SupportChildViewService.enter` grava
