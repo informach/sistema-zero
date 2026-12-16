@@ -91,7 +91,7 @@ export function FaiscaHome({
           desenho={<KidsMascot expression="happy" className="size-36" />}
         />
       </nav>
-      {state === 'start' || !primary ? <Combinados /> : <SuasCriacoes creations={creations} />}
+      {state === 'start' || !primary ? <Combinados /> : <MinhasCriacoes creations={creations} />}
     </div>
   )
 }
@@ -237,13 +237,14 @@ export const FAISCA_FERRAMENTA: Record<
   pensa: { Icone: Lightbulb, parte: 'pensa', nome: 'Pensa' },
 }
 
-function SuasCriacoes({ creations }: { creations: readonly HomeCreation[] }) {
+function MinhasCriacoes({ creations }: { creations: readonly HomeCreation[] }) {
   if (!creations.length) return null
   return (
     <section aria-labelledby="faisca-criacoes" className="flex flex-col gap-5">
       <div className="flex flex-wrap items-center gap-4">
+        {/* "Minhas criações", como no Criar e no Meu espaço (a mesma coisa com um nome só). */}
         <h2 id="faisca-criacoes" className="sz-display text-4xl">
-          Suas criações
+          Minhas criações
         </h2>
         <Link
           href="/criar"
@@ -254,49 +255,49 @@ function SuasCriacoes({ creations }: { creations: readonly HomeCreation[] }) {
         </Link>
       </div>
       <ul className="m-0 grid list-none gap-6 p-0 sm:grid-cols-2 lg:grid-cols-4">
-        {creations.slice(0, 4).map((creation) => {
-          const ferramenta = creation.tool ? FAISCA_FERRAMENTA[creation.tool] : null
-          const parte = ferramenta?.parte ?? 'criar'
-          const Icone = ferramenta?.Icone ?? Check
-          return (
-            <li key={`${creation.href}|${creation.title}`}>
-              <Link href={creation.href} prefetch={false} className="flex flex-col gap-3">
-                {/* Marco C (C3b): a miniatura do trabalho é o principal do cartão; sem ela, o
-                    ícone da ferramenta no bloco de cor. */}
-                <span
-                  className="fx-bloco grid aspect-[8/5] min-h-0 place-items-center"
-                  style={
-                    creation.coverImageUrl ? { ...corDa(parte), background: '#fff' } : corDa(parte)
-                  }
-                >
-                  {creation.coverImageUrl ? (
-                    <img
-                      src={creation.coverImageUrl}
-                      alt=""
-                      className="size-full object-cover"
-                      data-miniatura="imagem"
-                    />
-                  ) : (
-                    <span className="fx-peca size-24 rounded-[1.6rem]">
-                      {creation.tool ? (
-                        <ToolArt tool={creation.tool} className="size-14" />
-                      ) : (
-                        <Icone
-                          className="size-14"
-                          style={{ color: FAISCA_COR[parte].cor }}
-                          aria-hidden
-                        />
-                      )}
-                    </span>
-                  )}
-                </span>
-                <span className="px-1 font-bold text-base">{creation.title}</span>
-              </Link>
-            </li>
-          )
-        })}
+        {creations.slice(0, 4).map((creation) => (
+          <li key={`${creation.href}|${creation.title}`}>
+            <CriacaoLadrilho creation={creation} />
+          </li>
+        ))}
       </ul>
     </section>
+  )
+}
+
+/**
+ * Uma criação no Início e no Criar da Faísca: a miniatura é o principal (Marco C, C3b); sem ela, a
+ * imagem da ferramenta no bloco da cor dela. O nome vem embaixo.
+ */
+export function CriacaoLadrilho({ creation }: { creation: HomeCreation }) {
+  const ferramenta = creation.tool ? FAISCA_FERRAMENTA[creation.tool] : null
+  const parte = ferramenta?.parte ?? 'criar'
+  const Icone = ferramenta?.Icone ?? Check
+  return (
+    <Link href={creation.href} prefetch={false} className="flex flex-col gap-3">
+      <span
+        className="fx-bloco grid aspect-[8/5] min-h-0 place-items-center"
+        style={creation.coverImageUrl ? { ...corDa(parte), background: '#fff' } : corDa(parte)}
+      >
+        {creation.coverImageUrl ? (
+          <img
+            src={creation.coverImageUrl}
+            alt=""
+            className="size-full object-cover"
+            data-miniatura="imagem"
+          />
+        ) : (
+          <span className="fx-peca size-24 rounded-[1.6rem]">
+            {creation.tool ? (
+              <ToolArt tool={creation.tool} className="size-14" />
+            ) : (
+              <Icone className="size-14" style={{ color: FAISCA_COR[parte].cor }} aria-hidden />
+            )}
+          </span>
+        )}
+      </span>
+      <span className="break-words px-1 font-bold text-base">{creation.title}</span>
+    </Link>
   )
 }
 

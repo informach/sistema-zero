@@ -147,7 +147,7 @@ test('retomar: Continuar, partes da aula, números, missões, liga e a semana', 
   expect(view.getByText(/Você está em 5º\. Termina no domingo\./)).toBeTruthy()
   expect(view.getAllByRole('complementary', { name: 'Seu dia' })).toHaveLength(1)
   expect(view.getByLabelText('sexta: ainda não')).toBeTruthy()
-  expect(view.getByRole('heading', { name: 'Suas criações' })).toBeTruthy()
+  expect(view.getByRole('heading', { name: 'Minhas criações' })).toBeTruthy()
 })
 
 test('sem ranking (pais ou faixa), a liga some; sem dias (pais), o fogo some', () => {

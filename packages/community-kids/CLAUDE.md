@@ -1,5 +1,28 @@
 # CLAUDE.md — @sistemazero/community-kids
 
+## O Criar da Faísca (16/12/2026, guiado pelo guia de perfis pedagógicos)
+
+- `/criar` da Faísca tem ramo próprio (`visual === 'faisca'` em `app/(app)/criar/page.tsx`); o
+  ramo `jeitoPequeno` ficou só para o Explorador, igual ao que era. Peças em
+  `components/kids/faisca/faisca-criar.tsx` (`FaiscaCriar`, `FaiscaEscolhas`, `FaiscaContinuar`,
+  `FaiscaMinhasCriacoes`) e `mais-criacoes.tsx` (o "Ver mais criações", com o foco na primeira nova).
+- A ordem: título com Ouvir e Apoios, a fala do Zappy (`kidsPageCopy('faisca').create`, que cita as
+  quatro escolhas), Continuar (a criação mais recente, de qualquer ferramenta, ideias do Pensa
+  inclusas), as escolhas em 2×2 em toda largura (o mesmo desenho do bloco Criar do Início) e Minhas
+  criações (`readCreationsGrid`, o `CriacaoLadrilho` do Início, as ferramentas misturadas).
+- ⚠️ O título de cada escolha é o botão de começar da galeria que ela abre (`FAISCA_ESCOLHA`:
+  Desenhar, Montar, Criar um jogo, Guardar uma ideia). É cópia do `CREATOR_GALLERY_BAND_COPY` do ui
+  (arquivo `'use client'`, que não entra em Server Component); `tests/faisca-criar.test.tsx` confere
+  as duas, a fala do core e a ordem igual à do Início.
+- Estados de cada escolha: `abre`, `adulto` (fora do acesso da conta: o `ChameUmAdulto` com
+  `bloco`, cinza e com cadeado) e `fechada` (consulta falhou: cinza, "Agora não abre"). Ferramenta da
+  próxima faixa não aparece.
+- ⚠️ O Ouvir do topo (`falaDoCriar`) nunca lê o nome das criações: ele vai ao serviço de voz.
+- Minhas criações vazia segue o molde das galerias ("Ainda não tem criação aqui. Escolha uma das
+  quatro e faça a primeira!"); falha mostra o recado e "Tentar de novo". Renomear e apagar ficam nas
+  galerias. Fotos: `tests/faisca-visual-browser.mjs criar` (com `state=start|erro|adulto`).
+- "Minhas criações" também é o título no Início da Faísca, do Explorador e do Arquiteto.
+
 ## Visual por faixa: Faísca e Explorador (11/12/2026)
 
 - Quem decide é `src/lib/band-visual.ts` (`bandVisual(band) → 'faisca' | 'explorador' | null`); nas

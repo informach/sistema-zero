@@ -39,7 +39,7 @@ test('retomar: o Continuar abre o trabalho e as criações aparecem com a ferram
     creations: [{ items: [homeCreation], complete: true }],
   })
   expect(view.getByRole('link', { name: 'Continuar' }).getAttribute('href')).toBe(homeCreation.href)
-  expect(view.getByRole('heading', { name: 'Suas criações' })).toBeTruthy()
+  expect(view.getByRole('heading', { name: 'Minhas criações' })).toBeTruthy()
   const blocos = view.getByRole('navigation', { name: 'Escolha o que fazer' })
   expect(blocos.querySelectorAll('a')).toHaveLength(3)
 })
