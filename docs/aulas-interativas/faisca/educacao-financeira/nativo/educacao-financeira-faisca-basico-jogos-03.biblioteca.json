@@ -212,12 +212,14 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Hoje a lista tem pão, suco e maçã. Cada um custa uma moedinha.",
-                    "hints": ["Pegue uma coisa de cada da lista: pão, suco e maçã."],
+                    "prompt": "Agora a lista é maior: pão, suco e duas maçãs. Cuidado com o pirulito! Depois conte o que sobrou.",
+                    "hints": [
+                      "Pegue uma coisa da lista de cada vez. Das seis moedinhas, quantas ficam?"
+                    ],
                     "kind": "faisca_game",
                     "config": {
                       "mechanic": "mercado",
-                      "coins": 3,
+                      "coins": 6,
                       "items": [
                         {
                           "id": "pao",
@@ -241,18 +243,30 @@
                         }
                       ],
                       "goal": "pedido",
-                      "order": ["pao", "suco", "maca"],
+                      "order": ["pao", "suco", "maca", "maca"],
+                      "ask": "sobra",
+                      "options": [1, 2, 3],
                       "theme": "lista"
                     },
                     "solution": {
                       "mechanic": "mercado",
+                      "whys": [
+                        {
+                          "value": 1,
+                          "text": "A lista tem quatro coisas, não cinco. Conte a sacola de novo."
+                        },
+                        {
+                          "value": 3,
+                          "text": "Foram quatro coisas na sacola: pão, suco e duas maçãs."
+                        }
+                      ],
                       "notes": [
                         {
                           "id": "pirulito",
                           "text": "O pirulito não está na lista de hoje."
                         }
                       ],
-                      "explanation": "Pão, suco e maçã: três coisas, três moedinhas."
+                      "explanation": "Pão, suco e duas maçãs: quatro moedinhas. Das seis, sobram duas."
                     }
                   }
                 },
@@ -526,7 +540,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Quatro moedinhas e duas coisas para escolher. O que cabe?",
+                    "prompt": "Cuidado: a bola é cara! Com quatro moedinhas, quais duas coisas cabem?",
                     "hints": [
                       "A bola custa as quatro moedinhas sozinha. Procure duas que juntas dão quatro ou menos."
                     ],
@@ -1451,8 +1465,8 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Chegam duas moedinhas por dia. Em quantos dias dá para comprar a bola de seis?",
-                    "hints": ["Conte de dois em dois até chegar a seis."],
+                    "prompt": "Agora a bola custa sete! Chegam duas moedinhas por dia. Em quantos dias dá para comprar?",
+                    "hints": ["Conte de dois em dois: dois, quatro, seis… E o sete?"],
                     "kind": "faisca_game",
                     "config": {
                       "mechanic": "cofrinho",
@@ -1461,27 +1475,27 @@
                         {
                           "id": "bola",
                           "product": "bola",
-                          "price": 6
+                          "price": 7
                         }
                       ],
                       "target": "bola",
                       "ask": "dias",
-                      "options": [2, 3, 4]
+                      "options": [3, 4, 5]
                     },
                     "solution": {
                       "mechanic": "cofrinho",
-                      "answer": 3,
+                      "answer": 4,
                       "whys": [
                         {
-                          "value": 2,
-                          "text": "Em dois dias o cofrinho tem quatro: ainda falta para a bola."
+                          "value": 3,
+                          "text": "Em três dias o cofrinho tem seis: falta uma para a bola."
                         },
                         {
-                          "value": 4,
-                          "text": "No terceiro dia já dá seis: não precisa esperar mais um."
+                          "value": 5,
+                          "text": "No quarto dia já tem oito: dá para comprar antes."
                         }
                       ],
-                      "explanation": "Dois, quatro, seis: em três dias a bola cabe no cofrinho."
+                      "explanation": "Dois, quatro, seis, oito: seis ainda não paga sete, então são quatro dias."
                     }
                   }
                 },
@@ -1718,29 +1732,34 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "O bolo do aniversário custa três. Hoje chega uma, amanhã chegam duas.",
-                    "hints": ["Se o pirulito sair hoje, quanto fica para o bolo amanhã?"],
+                    "prompt": "Três dias até a festa! O bolo custa quatro. Cuidado: no caminho tem pirulito e sorvete.",
+                    "hints": ["Uma, mais uma, mais duas. Se gastar no caminho, o bolo chega?"],
                     "kind": "faisca_game",
                     "config": {
                       "mechanic": "cofrinho",
-                      "income": [1, 2],
+                      "income": [1, 1, 2],
                       "items": [
                         {
                           "id": "bolo",
                           "product": "bolo",
-                          "price": 3
+                          "price": 4
                         },
                         {
                           "id": "pirulito",
                           "product": "pirulito",
                           "price": 1
+                        },
+                        {
+                          "id": "sorvete",
+                          "product": "sorvete",
+                          "price": 2
                         }
                       ],
                       "target": "bolo"
                     },
                     "solution": {
                       "mechanic": "cofrinho",
-                      "explanation": "Uma de hoje e duas de amanhã: três moedinhas para o bolo."
+                      "explanation": "Guardando tudo: uma, mais uma, mais duas. No terceiro dia, quatro moedinhas pagam o bolo."
                     }
                   }
                 },
@@ -2163,7 +2182,138 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Escolha três coisas diferentes do lanche que cabem em cinco moedinhas.",
+                    "prompt": "A lista tem banana e suco. Compre só o que está na lista.",
+                    "hints": ["Olhe a lista: banana e suco. O pirulito está nela?"],
+                    "kind": "faisca_game",
+                    "config": {
+                      "mechanic": "mercado",
+                      "coins": 4,
+                      "items": [
+                        {
+                          "id": "banana",
+                          "product": "banana",
+                          "price": 1
+                        },
+                        {
+                          "id": "suco",
+                          "product": "suco",
+                          "price": 2
+                        },
+                        {
+                          "id": "pirulito",
+                          "product": "pirulito",
+                          "price": 1
+                        }
+                      ],
+                      "goal": "pedido",
+                      "order": ["banana", "suco"],
+                      "theme": "lista"
+                    },
+                    "solution": {
+                      "mechanic": "mercado",
+                      "notes": [
+                        {
+                          "id": "pirulito",
+                          "text": "O pirulito não está na lista do lanche."
+                        }
+                      ],
+                      "explanation": "Banana e suco: três moedinhas, e o pirulito fica na barraca."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "ef-planejar",
+                  "problemFamilyKey": "ef:jogo:lista-do-lanche",
+                  "purpose": "independent-practice",
+                  "domain": "common",
+                  "sourceItemId": "ef.faisca.jogo.basic.08:1"
+                },
+                "criterionKeys": ["rodada-1"],
+                "assets": []
+              },
+              {
+                "key": "rodada-2",
+                "title": "Rodada 2",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Agora a lista é maior: pão, suco e maçã. Compre só a lista e conte o que sobrou.",
+                    "hints": ["O sorvete está na lista? Pão custa duas, suco duas e maçã uma."],
+                    "kind": "faisca_game",
+                    "config": {
+                      "mechanic": "mercado",
+                      "coins": 6,
+                      "items": [
+                        {
+                          "id": "pao",
+                          "product": "pao",
+                          "price": 2
+                        },
+                        {
+                          "id": "suco",
+                          "product": "suco",
+                          "price": 2
+                        },
+                        {
+                          "id": "maca",
+                          "product": "maca",
+                          "price": 1
+                        },
+                        {
+                          "id": "sorvete",
+                          "product": "sorvete",
+                          "price": 2
+                        }
+                      ],
+                      "goal": "pedido",
+                      "order": ["pao", "suco", "maca"],
+                      "ask": "sobra",
+                      "options": [0, 1, 2],
+                      "theme": "lista"
+                    },
+                    "solution": {
+                      "mechanic": "mercado",
+                      "whys": [
+                        {
+                          "value": 0,
+                          "text": "A lista custa cinco: das seis, ainda sobra."
+                        },
+                        {
+                          "value": 2,
+                          "text": "Conte de novo: o pão e o suco custam duas cada um."
+                        }
+                      ],
+                      "notes": [
+                        {
+                          "id": "sorvete",
+                          "text": "O sorvete é gostoso, mas não está na lista de hoje."
+                        }
+                      ],
+                      "explanation": "Pão, suco e maçã custam cinco. Das seis, sobra uma."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "ef-planejar",
+                  "problemFamilyKey": "ef:jogo:lista-do-lanche",
+                  "purpose": "independent-practice",
+                  "domain": "common",
+                  "sourceItemId": "ef.faisca.jogo.basic.08:2"
+                },
+                "criterionKeys": ["rodada-2"],
+                "assets": []
+              },
+              {
+                "key": "rodada-3",
+                "title": "Rodada 3",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Agora é você quem faz a lista! Três coisas diferentes que cabem em cinco moedinhas.",
                     "hints": ["Procure as coisas mais baratas e some as bolinhas."],
                     "kind": "faisca_game",
                     "config": {
@@ -2208,137 +2358,6 @@
                     "solution": {
                       "mechanic": "mercado",
                       "explanation": "Três coisas que juntas custam até cinco moedinhas."
-                    }
-                  }
-                },
-                "learning": {
-                  "skillKey": "ef-planejar",
-                  "problemFamilyKey": "ef:jogo:lista-do-lanche",
-                  "purpose": "independent-practice",
-                  "domain": "common",
-                  "sourceItemId": "ef.faisca.jogo.basic.08:1"
-                },
-                "criterionKeys": ["rodada-1"],
-                "assets": []
-              },
-              {
-                "key": "rodada-2",
-                "title": "Rodada 2",
-                "learnerDocument": null,
-                "workspace": {
-                  "kind": "interactive",
-                  "interaction": {
-                    "version": 1,
-                    "prompt": "A lista diz: pão, suco e maçã. Compre só o que está na lista.",
-                    "hints": ["Leia a lista de novo antes de pagar. O sorvete está nela?"],
-                    "kind": "faisca_game",
-                    "config": {
-                      "mechanic": "mercado",
-                      "coins": 5,
-                      "items": [
-                        {
-                          "id": "pao",
-                          "product": "pao",
-                          "price": 2
-                        },
-                        {
-                          "id": "suco",
-                          "product": "suco",
-                          "price": 2
-                        },
-                        {
-                          "id": "maca",
-                          "product": "maca",
-                          "price": 1
-                        },
-                        {
-                          "id": "sorvete",
-                          "product": "sorvete",
-                          "price": 2
-                        }
-                      ],
-                      "goal": "pedido",
-                      "order": ["pao", "suco", "maca"],
-                      "theme": "lista"
-                    },
-                    "solution": {
-                      "mechanic": "mercado",
-                      "notes": [
-                        {
-                          "id": "sorvete",
-                          "text": "O sorvete é gostoso, mas não está na lista de hoje."
-                        }
-                      ],
-                      "explanation": "Pão, suco e maçã: as cinco moedinhas pagam a lista inteira."
-                    }
-                  }
-                },
-                "learning": {
-                  "skillKey": "ef-planejar",
-                  "problemFamilyKey": "ef:jogo:lista-do-lanche",
-                  "purpose": "independent-practice",
-                  "domain": "common",
-                  "sourceItemId": "ef.faisca.jogo.basic.08:2"
-                },
-                "criterionKeys": ["rodada-2"],
-                "assets": []
-              },
-              {
-                "key": "rodada-3",
-                "title": "Rodada 3",
-                "learnerDocument": null,
-                "workspace": {
-                  "kind": "interactive",
-                  "interaction": {
-                    "version": 1,
-                    "prompt": "A lista tem banana e suco. Pague e conte quantas moedinhas sobram.",
-                    "hints": ["Banana custa uma e suco duas. Das cinco, quantas ficam?"],
-                    "kind": "faisca_game",
-                    "config": {
-                      "mechanic": "mercado",
-                      "coins": 5,
-                      "items": [
-                        {
-                          "id": "banana",
-                          "product": "banana",
-                          "price": 1
-                        },
-                        {
-                          "id": "suco",
-                          "product": "suco",
-                          "price": 2
-                        },
-                        {
-                          "id": "pirulito",
-                          "product": "pirulito",
-                          "price": 1
-                        }
-                      ],
-                      "goal": "pedido",
-                      "order": ["banana", "suco"],
-                      "ask": "sobra",
-                      "options": [1, 2, 3],
-                      "theme": "lista"
-                    },
-                    "solution": {
-                      "mechanic": "mercado",
-                      "whys": [
-                        {
-                          "value": 1,
-                          "text": "A lista custa três: das cinco, sobram mais que uma."
-                        },
-                        {
-                          "value": 3,
-                          "text": "Conte o suco com duas moedinhas: a lista custa três."
-                        }
-                      ],
-                      "notes": [
-                        {
-                          "id": "pirulito",
-                          "text": "O pirulito não está na lista do lanche."
-                        }
-                      ],
-                      "explanation": "Banana (uma) e suco (duas) custam três. Das cinco, sobram duas."
                     }
                   }
                 },
@@ -2602,17 +2621,17 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "O carrinho custa seis. Chegam duas moedinhas por dia. Em quantos dias dá?",
-                    "hints": ["Conte de dois em dois até chegar a seis."],
+                    "prompt": "O desafio final: o carrinho custa oito. Chegam três moedinhas por dia. Em quantos dias dá?",
+                    "hints": ["Conte de três em três: três, seis… E depois?"],
                     "kind": "faisca_game",
                     "config": {
                       "mechanic": "cofrinho",
-                      "income": [2, 2, 2, 2],
+                      "income": [3, 3, 3],
                       "items": [
                         {
                           "id": "carrinho",
                           "product": "carrinho",
-                          "price": 6
+                          "price": 8
                         }
                       ],
                       "target": "carrinho",
@@ -2625,14 +2644,14 @@
                       "whys": [
                         {
                           "value": 2,
-                          "text": "Em dois dias o cofrinho tem quatro: ainda falta para o carrinho."
+                          "text": "Em dois dias o cofrinho tem seis: ainda falta para o carrinho."
                         },
                         {
                           "value": 4,
-                          "text": "No terceiro dia já dá seis: não precisa esperar mais."
+                          "text": "No terceiro dia já tem nove: dá para comprar antes."
                         }
                       ],
-                      "explanation": "Dois, quatro, seis: em três dias o carrinho cabe no cofrinho."
+                      "explanation": "Três, seis, nove: no terceiro dia o cofrinho passa de oito."
                     }
                   }
                 },

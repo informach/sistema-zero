@@ -10,11 +10,11 @@
 
 [cheerful, celebrating voice] Três frutas custam três moedinhas. Das cinco, sobram duas.
 
-[warm, playful voice] Hoje a lista tem pão, suco e maçã. Cada um custa uma moedinha.
+[warm, playful voice] Agora a lista é maior: pão, suco e duas maçãs. Cuidado com o pirulito! Depois conte o que sobrou.
 
-[gentle, encouraging voice] Pegue uma coisa de cada da lista: pão, suco e maçã.
+[gentle, encouraging voice] Pegue uma coisa da lista de cada vez. Das seis moedinhas, quantas ficam?
 
-[cheerful, celebrating voice] Pão, suco e maçã: três coisas, três moedinhas.
+[cheerful, celebrating voice] Pão, suco e duas maçãs: quatro moedinhas. Das seis, sobram duas.
 
 [warm, playful voice] Escolha duas coisas diferentes para o piquenique que dá para pagar com cinco moedinhas.
 
@@ -28,7 +28,7 @@
 
 [cheerful, celebrating voice] Suco (dois) e maçã (um) custam três moedinhas. Das quatro, sobra uma.
 
-[warm, playful voice] Quatro moedinhas e duas coisas para escolher. O que cabe?
+[warm, playful voice] Cuidado: a bola é cara! Com quatro moedinhas, quais duas coisas cabem?
 
 [gentle, encouraging voice] A bola custa as quatro moedinhas sozinha. Procure duas que juntas dão quatro ou menos.
 
@@ -82,11 +82,11 @@
 
 [cheerful, celebrating voice] Um, dois, três: no terceiro dia o carrinho cabe no cofrinho.
 
-[warm, playful voice] Chegam duas moedinhas por dia. Em quantos dias dá para comprar a bola de seis?
+[warm, playful voice] Agora a bola custa sete! Chegam duas moedinhas por dia. Em quantos dias dá para comprar?
 
-[gentle, encouraging voice] Conte de dois em dois até chegar a seis.
+[gentle, encouraging voice] Conte de dois em dois: dois, quatro, seis… E o sete?
 
-[cheerful, celebrating voice] Dois, quatro, seis: em três dias a bola cabe no cofrinho.
+[cheerful, celebrating voice] Dois, quatro, seis, oito: seis ainda não paga sete, então são quatro dias.
 
 [warm, playful voice] Hoje dá para o pirulito. Esperando um dia, dá para a pipa. Qual você escolhe?
 
@@ -100,11 +100,11 @@
 
 [cheerful, celebrating voice] Guardando o sorvete de hoje, amanhã dá para o guarda-chuva da chuva.
 
-[warm, playful voice] O bolo do aniversário custa três. Hoje chega uma, amanhã chegam duas.
+[warm, playful voice] Três dias até a festa! O bolo custa quatro. Cuidado: no caminho tem pirulito e sorvete.
 
-[gentle, encouraging voice] Se o pirulito sair hoje, quanto fica para o bolo amanhã?
+[gentle, encouraging voice] Uma, mais uma, mais duas. Se gastar no caminho, o bolo chega?
 
-[cheerful, celebrating voice] Uma de hoje e duas de amanhã: três moedinhas para o bolo.
+[cheerful, celebrating voice] Guardando tudo: uma, mais uma, mais duas. No terceiro dia, quatro moedinhas pagam o bolo.
 
 [warm, playful voice] Cinco moedinhas e três potes. O suco pede duas e a pipa também. E o resto?
 
@@ -124,23 +124,23 @@
 
 [cheerful, celebrating voice] Duas para o lanche primeiro. As outras duas podem começar a pipa ou ir para o cofrinho.
 
-[warm, playful voice] Escolha três coisas diferentes do lanche que cabem em cinco moedinhas.
+[warm, playful voice] A lista tem banana e suco. Compre só o que está na lista.
+
+[gentle, encouraging voice] Olhe a lista: banana e suco. O pirulito está nela?
+
+[cheerful, celebrating voice] Banana e suco: três moedinhas, e o pirulito fica na barraca.
+
+[warm, playful voice] Agora a lista é maior: pão, suco e maçã. Compre só a lista e conte o que sobrou.
+
+[gentle, encouraging voice] O sorvete está na lista? Pão custa duas, suco duas e maçã uma.
+
+[cheerful, celebrating voice] Pão, suco e maçã custam cinco. Das seis, sobra uma.
+
+[warm, playful voice] Agora é você quem faz a lista! Três coisas diferentes que cabem em cinco moedinhas.
 
 [gentle, encouraging voice] Procure as coisas mais baratas e some as bolinhas.
 
 [cheerful, celebrating voice] Três coisas que juntas custam até cinco moedinhas.
-
-[warm, playful voice] A lista diz: pão, suco e maçã. Compre só o que está na lista.
-
-[gentle, encouraging voice] Leia a lista de novo antes de pagar. O sorvete está nela?
-
-[cheerful, celebrating voice] Pão, suco e maçã: as cinco moedinhas pagam a lista inteira.
-
-[warm, playful voice] A lista tem banana e suco. Pague e conte quantas moedinhas sobram.
-
-[gentle, encouraging voice] Banana custa uma e suco duas. Das cinco, quantas ficam?
-
-[cheerful, celebrating voice] Banana (uma) e suco (duas) custam três. Das cinco, sobram duas.
 
 [warm, playful voice] Seis moedinhas para dois presentes diferentes. Quais cabem?
 
@@ -154,8 +154,8 @@
 
 [cheerful, celebrating voice] Duas bananas na Lua custam duas moedinhas. Das quatro, sobram duas.
 
-[warm, playful voice] O carrinho custa seis. Chegam duas moedinhas por dia. Em quantos dias dá?
+[warm, playful voice] O desafio final: o carrinho custa oito. Chegam três moedinhas por dia. Em quantos dias dá?
 
-[gentle, encouraging voice] Conte de dois em dois até chegar a seis.
+[gentle, encouraging voice] Conte de três em três: três, seis… E depois?
 
-[cheerful, celebrating voice] Dois, quatro, seis: em três dias o carrinho cabe no cofrinho.
+[cheerful, celebrating voice] Três, seis, nove: no terceiro dia o cofrinho passa de oito.
