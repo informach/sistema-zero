@@ -1,5 +1,16 @@
 # CLAUDE.md — @sistemazero/core
 
+## Autorizações: leitura agregada e "antes e agora" (16/12/2026, Mesa da família, lote 3)
+
+`consents/index.ts`: `CONSENT_PURPOSE_LABELS` (os nomes que a família lê, iguais aos do cartão do
+Família), `ParentConsentOverviewSchema`/`ParentConsentOverviewItemSchema` (`{profileId, items}`,
+até 1.000 linhas, sem repetir finalidade + aplicação; cada linha com `purposeLabel`, `context`,
+`contextName` só na escola, `state` = efetivo com `withdrawn` quando a última decisão é retirada,
+`effective`, `policy` publicada com `publishedAt`, `lastDecision` com `decidedBy`
+`you|other_guardian|support`, `ownDecision`, `versionChanged`, `blockedByGeneralDecision`). O
+`versionChange` da revisão ganhou, OPCIONAIS, `previousTextBody`, `previousPublishedAt` e
+`publishedAt`. Teste: bloco "Mesa da família, lote 3" de `tests/consents.test.ts`.
+
 ## `ParentDashboard.courses` (Mesa da família, lote 2, 15/12/2026)
 
 `family-identity/parent-dashboard.ts`: `courses` é opcional (o members de antes não manda) e tem até

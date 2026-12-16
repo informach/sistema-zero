@@ -137,6 +137,31 @@ export class DireitoAoJogo {
     }
   }
 
+  /**
+   * Se o perfil é da família deste responsável (16/12/2026, permissões por criança): o Members diz
+   * `not_authorized` para perfil de outra conta; coberto ou não, o perfil é dela. `null` =
+   * indisponível (sem Members, sem a sessão ou resposta estranha): nunca vale como "é da família".
+   */
+  async daConta(responsavel: Responsavel, perfilId: string): Promise<boolean | null> {
+    const leitor = this.deps.leitor
+    if (!leitor || !responsavel.sessaoId) return null
+    try {
+      const resposta = await leitor.lerCobertura(
+        { userId: responsavel.contaId, sessionId: responsavel.sessaoId },
+        [perfilId],
+      )
+      const id = perfilId.toLowerCase()
+      const perfil = resposta.profiles.find((p) => p.profileId.toLowerCase() === id)
+      if (!perfil || perfil.state === 'unavailable') return null
+      return perfil.state !== 'not_authorized'
+    } catch (erro) {
+      this.deps.logger?.warn('arquipelago.direito.perfil_da_conta_indisponivel', {
+        erro: erro instanceof Error ? erro.name : 'desconhecido',
+      })
+      return null
+    }
+  }
+
   /** A casa de um amigo só aparece se quem mora nela tem o jogo coberto agora (só licença). */
   async casasCobertas(perfis: readonly string[]): Promise<ReadonlySet<string> | null> {
     const leitor = this.deps.leitor

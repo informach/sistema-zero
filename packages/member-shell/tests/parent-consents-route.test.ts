@@ -1,11 +1,15 @@
 import { describe, expect, test } from 'bun:test'
 import type {
   ConsentDecision,
+  ParentConsentOverview,
   ParentConsentReview,
   RecordConsentCommand,
 } from '@sistemazero/core/consents'
 import type { SessionUser } from '../src/lib/types'
-import { createParentConsentRoutes } from '../src/routes/parent-consents'
+import {
+  createParentConsentOverviewRoute,
+  createParentConsentRoutes,
+} from '../src/routes/parent-consents'
 
 const parentId = '22222222-aaaa-4222-8222-222222222222'
 const sessionId = '33333333-aaaa-4333-8333-333333333333'
@@ -282,5 +286,114 @@ describe('parent consent BFF', () => {
         )
       ).status,
     ).toBe(201)
+  })
+})
+
+describe('parent consent overview BFF (Mesa da família, lote 3)', () => {
+  const overview: ParentConsentOverview = {
+    profileId,
+    items: [
+      {
+        purpose: 'live_camera',
+        purposeLabel: 'Câmera na oficina',
+        context: { kind: 'workshop_session', sessionId: policyId },
+        contextName: null,
+        state: 'denied',
+        effective: { state: 'denied', reason: 'negative_decision' },
+        policy: {
+          id: policyId,
+          policyVersion: '1',
+          textVersion: '1',
+          publishedAt: '2026-08-01T12:00:00.000Z',
+        },
+        lastDecision: {
+          decision: 'deny',
+          decidedAt: '2026-12-01T12:00:00.000Z',
+          decidedBy: 'other_guardian',
+          policyVersion: '1',
+          textVersion: '1',
+        },
+        ownDecision: null,
+        versionChanged: false,
+        blockedByGeneralDecision: false,
+      },
+    ],
+  }
+  function setup(user: SessionUser | null = parent, body: unknown = overview, status = 200) {
+    const calls: { path: string; options: unknown }[] = []
+    const route = createParentConsentOverviewRoute(
+      { getSession: async () => user },
+      async (path, options) => {
+        calls.push({ path, options })
+        return { status, body }
+      },
+    )
+    return { route, calls }
+  }
+  const get = (query = '', headers: Record<string, string> = {}) =>
+    new Request(
+      `https://familia.test/api/familia/children/${profileId}/consents/overview${query}`,
+      {
+        headers: { 'x-sz-session': sessionId, ...headers },
+      },
+    )
+
+  test('forwards the parent read to Auth and returns only the requested child', async () => {
+    const { route, calls } = setup()
+    const input = get()
+    const result = await route.GET(input, context())
+    expect(result.status).toBe(200)
+    expect(result.headers.get('cache-control')).toBe('private, no-store')
+    expect(await result.json()).toEqual(overview)
+    expect(calls).toEqual([
+      {
+        path: `/auth/profiles/${profileId}/consents/overview`,
+        options: { signal: input.signal, timeoutMs: 10_000 },
+      },
+    ])
+    const other = setup(parent, { ...overview, profileId: policyId })
+    expect((await other.route.GET(get(), context())).status).toBe(503)
+    const extra = setup(parent, { ...overview, userId: parentId })
+    expect((await extra.route.GET(get(), context())).status).toBe(503)
+  })
+  test('requires the document session and a valid child id before transport', async () => {
+    for (const [user, headers, id, status] of [
+      [null, {}, profileId, 401],
+      [{ ...parent, act: { sub: profileId, mode: 'readonly' as const } }, {}, profileId, 403],
+      [parent, { 'x-sz-session': profileId }, profileId, 409],
+      [parent, {}, 'nao-uuid', 400],
+    ] as const) {
+      const { route, calls } = setup(user)
+      expect((await route.GET(get('', headers), context(id))).status).toBe(status)
+      expect(calls).toHaveLength(0)
+    }
+    const { route, calls } = setup()
+    expect((await route.GET(get('?contextKind=institution'), context())).status).toBe(400)
+    expect(calls).toHaveLength(0)
+  })
+  test('keeps Auth refusals distinct from an unavailable source', async () => {
+    for (const [status, expected] of [
+      [401, 401],
+      [403, 403],
+      [404, 404],
+      [500, 503],
+    ] as const) {
+      const { route } = setup(parent, { error: { code: 'PROFILE_NOT_FOUND' } }, status)
+      expect((await route.GET(get(), context())).status).toBe(expected)
+    }
+    const thrown = createParentConsentOverviewRoute(
+      { getSession: async () => parent },
+      async () => {
+        throw new Error('rede')
+      },
+    )
+    const failed = await thrown.GET(get(), context())
+    expect(failed.status).toBe(503)
+    expect(await failed.json()).toEqual({
+      error: {
+        code: 'SERVICE_UNAVAILABLE',
+        message: 'Não conseguimos confirmar as autorizações agora.',
+      },
+    })
   })
 })

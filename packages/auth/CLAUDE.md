@@ -1,5 +1,26 @@
 # CLAUDE.md — @sistemazero/auth
 
+## Todas as autorizações da criança e o "antes e agora" (16/12/2026, Mesa da família, lote 3)
+
+- **`GET /auth/profiles/:id/consents/overview`** (`parent-consents.routes.ts`, gateway
+  `auth-profile-consent-overview`): só a sessão do responsável (o suporte recebe 403, como no
+  `/changes`). `DrizzleConsentRepository.overview` repete a porta da conferência: SID atual,
+  `manage_consents` no começo e no fim, perfil ativo com custódia `family_account` ou
+  `recovery_pending` (senão `PROFILE_NOT_FOUND`), RR readonly e janela de 2 s. A montagem é pura
+  (`domain/consents/consent-overview.ts`, `buildConsentOverview`, com o mesmo
+  `resolveCurrentConsent`). Aplicações: a plataforma, cada `workshop_session`/`institution` com
+  alguma decisão e cada escola em que a criança está (`institution_links` ativo do perfil ou
+  `institution_learner_profiles` sem fim). Finalidades: as que têm texto publicado para aquele tipo
+  ou alguma decisão ali. O nome da escola sai do crachá ou do bilhete mais recente
+  (`institution_name`); a oficina fica só com o tipo (o Auth não sabe o nome dela). Quem decidiu é
+  `you`/`other_guardian`/`support`, nunca a identidade do outro responsável.
+- **`versionChange` da revisão** ganhou `previousTextBody`, `previousPublishedAt` e `publishedAt`
+  (opcionais no core). O texto antigo continua em `consent_policies` (a versão substituída vira
+  `withdrawn`, nunca é apagada); só sai quando o hash guardado e o da decisão conferem, senão `null`.
+- Sem migration. Provas: `tests/unit/consent-overview.test.ts`, o bloco da leitura agregada em
+  `tests/integration/http-server.test.ts` e dois casos "Mesa da família, lote 3" em
+  `tests/db/family-identity.test.ts` (opt-in).
+
 ## A junção do perfil da escola no da família (lote M do Sistema Zero Escola, 08/12/2026)
 
 Desenho e limites: `docs/implantacao/escola/README.md`, "Lote M". O Auth coordena.

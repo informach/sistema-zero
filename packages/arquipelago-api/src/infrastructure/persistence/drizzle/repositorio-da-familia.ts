@@ -1,5 +1,9 @@
-import type { PermissoesDaFamilia } from '@sistemazero/arquipelago-contracts'
-import { and, asc, between, eq, gt, gte, inArray, lte, ne } from 'drizzle-orm'
+import {
+  PERFIS_DA_FAMILIA_MAXIMO,
+  type PermissoesDaCrianca,
+  type PermissoesDaFamilia,
+} from '@sistemazero/arquipelago-contracts'
+import { and, asc, between, desc, eq, gt, gte, inArray, lte, ne } from 'drizzle-orm'
 import type {
   AparenciaAplicada,
   RepositorioDaFamilia,
@@ -9,6 +13,7 @@ import type { Database } from './db'
 import {
   mudancasDeAparencia,
   perfisDaConta,
+  permissoesDaCrianca,
   permissoesDaFamilia,
   salvamentos,
   sessoesDeTempo,
@@ -161,4 +166,46 @@ export class DrizzleRepositorioDaFamilia implements RepositorioDaFamilia {
       })
     return linha ?? valores
   }
+
+  async lerPermissoesDasCriancas(
+    contaId: string,
+    perfis?: readonly string[],
+  ): Promise<PermissoesDaCrianca[]> {
+    if (perfis && perfis.length === 0) return []
+    const daConta = eq(permissoesDaCrianca.contaId, contaId)
+    return this.db
+      .select(COLUNAS_DA_CRIANCA)
+      .from(permissoesDaCrianca)
+      .where(perfis ? and(daConta, inArray(permissoesDaCrianca.perfilId, [...perfis])) : daConta)
+      .orderBy(desc(permissoesDaCrianca.atualizadoEm), asc(permissoesDaCrianca.perfilId))
+      .limit(perfis ? perfis.length : PERFIS_DA_FAMILIA_MAXIMO)
+  }
+
+  async gravarPermissoesDaCrianca(
+    contaId: string,
+    p: PermissoesDaCrianca,
+    agora: Date,
+  ): Promise<PermissoesDaCrianca> {
+    const valores = {
+      visitasDeIrmaos: p.visitasDeIrmaos,
+      visitasDeOutrasCriancas: p.visitasDeOutrasCriancas,
+      fotosNoClube: p.fotosNoClube,
+    }
+    const [linha] = await this.db
+      .insert(permissoesDaCrianca)
+      .values({ contaId, perfilId: p.perfilId, ...valores, atualizadoEm: agora })
+      .onConflictDoUpdate({
+        target: [permissoesDaCrianca.contaId, permissoesDaCrianca.perfilId],
+        set: { ...valores, atualizadoEm: agora },
+      })
+      .returning(COLUNAS_DA_CRIANCA)
+    return linha ?? { perfilId: p.perfilId, ...valores }
+  }
+}
+
+const COLUNAS_DA_CRIANCA = {
+  perfilId: permissoesDaCrianca.perfilId,
+  visitasDeIrmaos: permissoesDaCrianca.visitasDeIrmaos,
+  visitasDeOutrasCriancas: permissoesDaCrianca.visitasDeOutrasCriancas,
+  fotosNoClube: permissoesDaCrianca.fotosNoClube,
 }

@@ -3,6 +3,7 @@ import {
   ConsentSelectionSchema,
   consentContextKey,
   ParentConsentChangesSchema,
+  ParentConsentOverviewSchema,
   ParentConsentReviewSchema,
   RecordConsentCommandSchema,
 } from '@sistemazero/core/consents'
@@ -198,4 +199,41 @@ export function createParentConsentChangesRoute(
       },
     }
   })
+}
+
+/**
+ * Tudo o que a criança pode fazer (aba Autorizações da página da criança no Família, Mesa da
+ * família, lote 3, 16/12/2026): plataforma, oficinas e escola numa leitura só. Mesma sessão do
+ * documento das irmãs (`x-sz-session`, sem consulta de dono financeiro) e as mesmas frases das
+ * autorizações; o Auth confere a guarda e o `manage_consents`. A resposta tem de ser da criança
+ * pedida e estrita.
+ */
+export function createParentConsentOverviewRoute(
+  session: Pick<SessionModule, 'getSession'>,
+  gateway: (path: string, options: CallOpts) => Promise<GatewayResponse>,
+) {
+  return {
+    GET: async (request: Request, context: RouteContext) => {
+      const parent = await readParentDocumentSession(session, request)
+      if (parent instanceof Response) return parent
+      const profileId = IdentityUuidSchema.safeParse((await context.params).id)
+      if (!profileId.success || [...new URL(request.url).searchParams.keys()].length)
+        return invalid()
+      let result: GatewayResponse
+      try {
+        result = await gateway(`/auth/profiles/${profileId.data}/consents/overview`, {
+          signal: request.signal,
+          timeoutMs: 10_000,
+        })
+      } catch {
+        request.signal.throwIfAborted()
+        return unavailable()
+      }
+      request.signal.throwIfAborted()
+      if (result.status !== 200) return upstreamError(result)
+      const parsed = ParentConsentOverviewSchema.safeParse(result.body)
+      if (!parsed.success || parsed.data.profileId !== profileId.data) return unavailable()
+      return response(parsed.data)
+    },
+  }
 }

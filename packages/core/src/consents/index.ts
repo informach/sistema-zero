@@ -414,6 +414,15 @@ export const ParentConsentReviewSchema = z
         previousPolicyVersion: PolicyVersionSchema,
         previousTextVersion: PolicyVersionSchema,
         changeSummary: z.string().max(CONSENT_CHANGE_SUMMARY_MAX).nullable(),
+        /**
+         * "Antes e agora" (Mesa da família, lote 3, 16/12/2026), opcionais: o Auth antigo não
+         * manda. O texto integral da versão que esta pessoa permitiu (a versão antiga continua
+         * guardada; `null` quando ela não confere com o hash da decisão) e quando cada versão
+         * foi publicada.
+         */
+        previousTextBody: ConsentTextBodySchema.nullable().optional(),
+        previousPublishedAt: InstantSchema.nullable().optional(),
+        publishedAt: InstantSchema.nullable().optional(),
       })
       .readonly()
       .nullable()
@@ -507,3 +516,139 @@ export const ParentConsentChangesSchema = z
   })
   .readonly()
 export type ParentConsentChanges = z.infer<typeof ParentConsentChangesSchema>
+
+/**
+ * O nome de cada finalidade como a família lê (Mesa da família, lote 3, 16/12/2026): o mesmo do
+ * cartão de autorizações do Família, agora numa fonte só para o Auth devolver na leitura agregada.
+ */
+export const CONSENT_PURPOSE_LABELS: Readonly<Record<ConsentPurpose, string>> = {
+  learning_followup: 'Acompanhamento da aprendizagem',
+  community_participation: 'Participação na comunidade',
+  social_publication: 'Publicação de criações',
+  voice_messages: 'Voz para recados',
+  conversational_ai: 'Conversa com o Zappy',
+  live_microphone: 'Microfone na oficina',
+  live_camera: 'Câmera na oficina',
+  live_transmission: 'Transmissão ao vivo',
+  live_recording: 'Gravação da oficina',
+  support_access: 'Ajuda do suporte na área da criança',
+}
+
+/**
+ * Como a tabela da família lê cada linha: o estado efetivo, com a retirada separada da pendência
+ * (efetivo `pending` cuja última decisão própria ou alheia naquele contexto é `withdraw`).
+ */
+export const PARENT_CONSENT_OVERVIEW_STATES = [
+  'allowed',
+  'denied',
+  'pending',
+  'withdrawn',
+  'temporarily_unavailable',
+] as const
+export const PARENT_CONSENT_OVERVIEW_MAX_ITEMS = 1_000
+/** Quem tomou a última decisão da linha, sem identidade nem prova de outro responsável. */
+export const PARENT_CONSENT_DECIDED_BY = ['you', 'other_guardian', 'support'] as const
+export const ParentConsentOverviewItemSchema = z
+  .strictObject({
+    purpose: ConsentPurposeSchema,
+    purposeLabel: z.string().min(1).max(120),
+    context: ConsentContextSchema,
+    /** O nome da escola quando o Auth o conhece; oficina e plataforma sempre `null`. */
+    contextName: z.string().min(1).max(160).nullable(),
+    state: z.enum(PARENT_CONSENT_OVERVIEW_STATES),
+    effective: z
+      .strictObject({ state: ConsentStateSchema, reason: ConsentReasonSchema })
+      .readonly(),
+    /** A versão publicada agora para a finalidade e o tipo de aplicação; `null` sem texto. */
+    policy: z
+      .strictObject({
+        id: IdentityUuidSchema,
+        policyVersion: PolicyVersionSchema,
+        textVersion: PolicyVersionSchema,
+        publishedAt: InstantSchema,
+      })
+      .readonly()
+      .nullable(),
+    /** A decisão que explica a linha: a que vale agora ou, sem ela, a mais recente no contexto. */
+    lastDecision: z
+      .strictObject({
+        decision: z.enum(['allow', 'deny', 'withdraw']),
+        decidedAt: InstantSchema,
+        decidedBy: z.enum(PARENT_CONSENT_DECIDED_BY),
+        policyVersion: PolicyVersionSchema,
+        textVersion: PolicyVersionSchema,
+      })
+      .readonly()
+      .nullable(),
+    /** A última decisão desta pessoa no contexto (sequência e referência para mudar de ideia). */
+    ownDecision: z
+      .strictObject({
+        id: IdentityUuidSchema,
+        decision: z.enum(['allow', 'deny', 'withdraw']),
+        sequence: VersionSchema,
+        policyId: IdentityUuidSchema,
+        policyVersion: PolicyVersionSchema,
+        textVersion: PolicyVersionSchema,
+        createdAt: InstantSchema,
+      })
+      .readonly()
+      .nullable(),
+    /** A permissão desta pessoa foi dada numa versão que não é a publicada agora. */
+    versionChanged: z.boolean(),
+    /** Uma negativa da plataforma decide esta aplicação específica. */
+    blockedByGeneralDecision: z.boolean(),
+  })
+  .superRefine((value, ctx) => {
+    const { state } = value.effective
+    const expected =
+      state === 'pending' && value.lastDecision?.decision === 'withdraw' ? 'withdrawn' : state
+    if (value.effective.reason !== consentReasonByState[state] || value.state !== expected)
+      ctx.addIssue({ code: 'custom', path: ['state'], message: 'Estado da linha incoerente.' })
+    if (
+      value.blockedByGeneralDecision &&
+      (value.context.kind === 'platform' || value.effective.state !== 'denied')
+    )
+      ctx.addIssue({
+        code: 'custom',
+        path: ['blockedByGeneralDecision'],
+        message: 'Negativa geral incompatível com a aplicação.',
+      })
+    if (value.context.kind !== 'institution' && value.contextName !== null)
+      ctx.addIssue({ code: 'custom', path: ['contextName'], message: 'Nome fora da escola.' })
+    if (
+      value.versionChanged &&
+      !(
+        value.policy &&
+        value.ownDecision?.decision === 'allow' &&
+        value.ownDecision.policyId !== value.policy.id
+      )
+    )
+      ctx.addIssue({
+        code: 'custom',
+        path: ['versionChanged'],
+        message: 'Mudança de versão incoerente.',
+      })
+  })
+  .readonly()
+export type ParentConsentOverviewItem = z.infer<typeof ParentConsentOverviewItemSchema>
+
+/**
+ * Tudo o que a criança pode fazer (aba Autorizações do Família, Mesa da família, lote 3,
+ * 16/12/2026): uma linha por finalidade e aplicação conhecidas (plataforma, sessões de oficina e
+ * escolas), sem identidade de outro responsável. Linhas únicas por finalidade + aplicação.
+ */
+export const ParentConsentOverviewSchema = z
+  .strictObject({
+    profileId: IdentityUuidSchema,
+    items: z
+      .array(ParentConsentOverviewItemSchema)
+      .max(PARENT_CONSENT_OVERVIEW_MAX_ITEMS)
+      .readonly(),
+  })
+  .superRefine((value, ctx) => {
+    const keys = value.items.map((item) => `${item.purpose}|${consentContextKey(item.context)}`)
+    if (new Set(keys).size !== keys.length)
+      ctx.addIssue({ code: 'custom', path: ['items'], message: 'Linha repetida.' })
+  })
+  .readonly()
+export type ParentConsentOverview = z.infer<typeof ParentConsentOverviewSchema>

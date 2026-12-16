@@ -6,7 +6,6 @@ import {
   type CasasDeAmigos,
   migrarSalvamento,
   OBJETOS_DA_CASA,
-  PERMISSOES_PADRAO,
   type QuartoDoJogo,
   VERSAO_DAS_VISITAS_DE_AMIGOS,
 } from '@sistemazero/arquipelago-contracts'
@@ -26,20 +25,25 @@ import {
 import type { DireitoAoJogo } from './direito-ao-jogo'
 import { AcessoBloqueadoError, IrmaoNaoEncontradoError, SomenteLeituraError } from './erros'
 import { obraEstendidaNaVisita } from './obra-na-visita'
+import { algumaCriancaLiga, permissoesDe } from './permissoes-efetivas'
 
 const hashDoCodigo = (codigo: string) => createHash('sha256').update(codigo).digest('hex')
 
 /**
  * Visitas de outras crianças (N08a, 30/10/2026): o responsável gera o convite de uma criança dele;
  * o responsável de outra família aceita com um apelido; a criança visitante vê a casa, só leitura.
- * Tudo exige "Visitas de outras crianças" ligado nas DUAS contas, conferido a cada leitura. O
+ * Tudo exige "Visitas de outras crianças" ligado para as DUAS crianças, a que visita e a que mora
+ * na casa (16/12/2026: a escolha de cada uma ou, sem ela, a da família), conferido a cada leitura. O
  * serviço nunca sabe nomes. Plano: `docs/superpowers/plans/2026-10-30-arquipelago-visitas-de-amigos.md`.
  */
 export class ServicoDasVisitasDeAmigos {
   constructor(
     private readonly deps: {
       repo: RepositorioDasVisitasDeAmigos
-      familia: Pick<RepositorioDaFamilia, 'perfisDaConta' | 'salvamentos' | 'lerPermissoes'>
+      familia: Pick<
+        RepositorioDaFamilia,
+        'perfisDaConta' | 'salvamentos' | 'lerPermissoes' | 'lerPermissoesDasCriancas'
+      >
       politica: PoliticaDeAcesso
       membros?: Pick<PortaDosMembros, 'lerQuarto'> | null
       /** O andar de cima e o terreno de quem é visitado; sem o repositório, a casa vem sem. */
@@ -58,9 +62,14 @@ export class ServicoDasVisitasDeAmigos {
     return this.deps.agora?.() ?? new Date()
   }
 
-  private async ligado(contaId: string): Promise<boolean> {
-    const p = (await this.deps.familia.lerPermissoes(contaId)) ?? PERMISSOES_PADRAO
-    return p.visitasDeOutrasCriancas
+  /**
+   * Com `perfilId`, o que vale para aquela criança (a dela ou a da família). Sem, o que é da conta
+   * inteira (aceitar convite, a situação do cartão): ligado se a família ou alguma criança liga.
+   */
+  private async ligado(contaId: string, perfilId?: string): Promise<boolean> {
+    if (perfilId === undefined)
+      return algumaCriancaLiga(this.deps.familia, contaId, 'visitasDeOutrasCriancas')
+    return (await permissoesDe(this.deps.familia, contaId, perfilId)).visitasDeOutrasCriancas
   }
 
   /**
@@ -96,7 +105,9 @@ export class ServicoDasVisitasDeAmigos {
 
   async gerarConvite(r: Responsavel, perfilId: string) {
     if (r.somenteLeitura) throw new SomenteLeituraError()
-    if (!(await this.ligado(r.contaId))) throw new VisitasDeAmigosDesligadasError()
+    // A escolha da própria criança (a chave leva a conta: perfil de outra família só leria a regra
+    // desta família, e cai logo abaixo).
+    if (!(await this.ligado(r.contaId, perfilId))) throw new VisitasDeAmigosDesligadasError()
     const daConta = await this.deps.familia.perfisDaConta(r.contaId, [perfilId])
     if (!daConta.includes(perfilId) || !(await this.veOJogo(r.contaId, r.equipe, perfilId)))
       throw new IrmaoNaoEncontradoError()
@@ -159,7 +170,7 @@ export class ServicoDasVisitasDeAmigos {
     for (const c of casas) {
       if (!c.conviteAtivo || c.contaAnfitria === null) continue
       if (c.perfilAnfitriao === jogador.id) continue
-      if (!(await this.ligado(c.contaAnfitria))) continue
+      if (!(await this.ligado(c.contaAnfitria, c.perfilAnfitriao))) continue
       const pelaPolitica = decidirAcesso(this.deps.politica, {
         id: c.perfilAnfitriao,
         publico: 'kids',
@@ -179,7 +190,7 @@ export class ServicoDasVisitasDeAmigos {
 
   async casas(jogador: Jogador): Promise<CasasDeAmigos> {
     const contaId = this.exigirCrianca(jogador)
-    if (!(await this.ligado(contaId)))
+    if (!(await this.ligado(contaId, jogador.id)))
       return { versao: VERSAO_DAS_VISITAS_DE_AMIGOS, situacao: 'desligado', casas: [] }
     const validas = await this.validas(jogador, contaId)
     return {
@@ -191,7 +202,7 @@ export class ServicoDasVisitasDeAmigos {
 
   async casa(jogador: Jogador, id: string): Promise<CasaDeAmigo> {
     const contaId = this.exigirCrianca(jogador)
-    if (!(await this.ligado(contaId))) throw new VisitasDeAmigosDesligadasError()
+    if (!(await this.ligado(contaId, jogador.id))) throw new VisitasDeAmigosDesligadasError()
     const c = (await this.validas(jogador, contaId)).find((k) => k.id === id)
     if (!c) throw new CasaDeAmigoIndisponivelError()
     const s = migrarSalvamento(
@@ -207,7 +218,7 @@ export class ServicoDasVisitasDeAmigos {
     )
     // Depois das esperas (salvamento e Members), a mesma conferência de novo: um convite apagado,
     // um interruptor desligado ou um aceite removido no meio do caminho não deixa a casa sair.
-    if (!(await this.ligado(contaId))) throw new VisitasDeAmigosDesligadasError()
+    if (!(await this.ligado(contaId, jogador.id))) throw new VisitasDeAmigosDesligadasError()
     if (!(await this.validas(jogador, contaId)).some((k) => k.id === c.id))
       throw new CasaDeAmigoIndisponivelError()
     return {

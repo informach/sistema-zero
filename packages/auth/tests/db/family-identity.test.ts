@@ -54,6 +54,7 @@ import {
   ConsentPolicyPublicationReceiptSchema,
   ConsentPolicyWithdrawalReceiptSchema,
   CurrentConsentStateSchema,
+  ParentConsentOverviewSchema,
   ParentConsentReviewSchema,
   type PublishConsentPolicyCommand,
   PublishConsentPolicyCommandSchema,
@@ -12827,6 +12828,80 @@ describe.skipIf(!configuredUrl)('família durável e guardiões no PostgreSQL re
     expect(
       await rejectionOf(() => fixture.repository.review(fixture.actor, fixture.selection)),
     ).toBeInstanceOf(UnauthorizedError)
+  })
+  test('Mesa da família, lote 3: leitura agregada junta plataforma, oficina e escola', async () => {
+    const fixture = await consentFixture(),
+      workshopPolicy = await consentPolicy('live_camera', 'workshop_session'),
+      schoolPolicy = await consentPolicy('learning_followup', 'institution'),
+      sessionId = randomUUID(),
+      institutionId = randomUUID()
+    const allowed = await fixture.repository.record(fixture.actor, fixture.command)
+    await fixture.repository.record(fixture.actor, {
+      ...fixture.command,
+      requestId: randomUUID(),
+      purpose: 'live_camera',
+      context: { kind: 'workshop_session', sessionId },
+      decision: 'deny',
+      policyId: workshopPolicy.id,
+    })
+    await fixture.repository.record(fixture.actor, {
+      ...fixture.command,
+      requestId: randomUUID(),
+      purpose: 'learning_followup',
+      context: { kind: 'institution', institutionId },
+      policyId: schoolPolicy.id,
+    })
+    const view = await fixture.repository.overview(fixture.actor, fixture.home.profileId)
+    expect(ParentConsentOverviewSchema.safeParse(view).success).toBe(true)
+    const own = view.items.filter((item) => item.lastDecision?.decidedBy === 'you')
+    expect(own.map((item) => [item.purpose, item.context.kind, item.state])).toEqual([
+      ['conversational_ai', 'platform', 'allowed'],
+      ['live_camera', 'workshop_session', 'denied'],
+      ['learning_followup', 'institution', 'allowed'],
+    ])
+    expect(own[0]).toMatchObject({
+      purposeLabel: 'Conversa com o Zappy',
+      ownDecision: { id: allowed.id, sequence: 1 },
+      lastDecision: { decidedAt: allowed.createdAt, textVersion: fixture.policy.textVersion },
+    })
+    for (const secret of [allowed.authorityDecisionRef, fixture.actor.sessionId])
+      expect(JSON.stringify(view)).not.toContain(secret)
+    // Quem não é responsável, ou acompanha sem `manage_consents`, não lê.
+    const stranger = await newUser(),
+      strangerSession = await parentSession(stranger)
+    expect(
+      await rejectionOf(() =>
+        fixture.repository.overview(
+          { userId: stranger, sessionId: strangerSession.sessionId },
+          fixture.home.profileId,
+        ),
+      ),
+    ).toMatchObject({ code: 'PROFILE_NOT_FOUND' })
+    const guest = await companion(fixture.home.profileId, ['read_progress']),
+      guestSession = await parentSession(guest.userId)
+    expect(
+      await rejectionOf(() =>
+        fixture.repository.overview(
+          { userId: guest.userId, sessionId: guestSession.sessionId },
+          fixture.home.profileId,
+        ),
+      ),
+    ).toMatchObject({ code: 'PROFILE_NOT_FOUND' })
+  })
+  test('Mesa da família, lote 3: revisão mostra o texto e as datas das duas versões', async () => {
+    const fixture = await consentFixture()
+    await fixture.repository.record(fixture.actor, fixture.command)
+    const replacement = await consentPolicy()
+    const review = await fixture.repository.review(fixture.actor, fixture.selection)
+    expect(review.policy?.id).toBe(replacement.id)
+    // Antes do `toMatchObject`: o do Bun grava os comparadores (`expect.any`) no objeto recebido.
+    expect(ParentConsentReviewSchema.safeParse(review).success).toBe(true)
+    expect(review.versionChange).toMatchObject({
+      previousPolicyVersion: fixture.policy.policyVersion,
+      previousTextBody: fixture.policy.textBody,
+      previousPublishedAt: expect.any(String),
+      publishedAt: expect.any(String),
+    })
   })
   test('revisão parental preserva referência da negativa própria ao trocar o texto publicado', async () => {
     const fixture = await consentFixture(),

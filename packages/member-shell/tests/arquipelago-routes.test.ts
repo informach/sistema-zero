@@ -536,6 +536,45 @@ describe('repasse do Arquipélago', () => {
     expect((await routes.arquipelagoPermissoesDaFamilia.PUT(pedido('{x'))).status).toBe(400)
   })
 
+  test('permissões por criança (16/12/2026): ?porCrianca=1 e o perfilId seguem; porCrianca do corpo sai', async () => {
+    const escolha = { visitasDeIrmaos: true, visitasDeOutrasCriancas: false, fotosNoClube: true }
+    const porCrianca = Array.from({ length: 20 }, (_, i) => ({
+      perfilId: `11111111-1111-4111-8111-${String(i).padStart(12, '0')}`,
+      ...escolha,
+    }))
+    const { routes, chamadas } = montar({ status: 200, body: { ...escolha, porCrianca } })
+    const url = 'http://local/api/familia/arquipelago/permissoes'
+    await routes.arquipelagoPermissoesDaFamilia.GET(new Request(`${url}?porCrianca=1&x=y`))
+    await routes.arquipelagoPermissoesDaFamilia.GET(new Request(`${url}?porCrianca=sim`))
+    const corpo = { ...escolha, perfilId: PERFIL, porCrianca }
+    expect(JSON.stringify(corpo).length).toBeGreaterThan(1024)
+    const r = await routes.arquipelagoPermissoesDaFamilia.PUT(
+      new Request(`${url}?porCrianca=1`, { method: 'PUT', body: JSON.stringify(corpo) }),
+    )
+    expect(r.status).toBe(200)
+    expect(chamadas).toEqual([
+      {
+        caminho: '/arquipelago/familia/permissoes',
+        metodo: 'GET',
+        corpo: undefined,
+        query: { porCrianca: '1' },
+      },
+      { caminho: '/arquipelago/familia/permissoes', metodo: 'GET', corpo: undefined },
+      {
+        caminho: '/arquipelago/familia/permissoes',
+        metodo: 'PUT',
+        corpo: { ...escolha, perfilId: PERFIL },
+        query: { porCrianca: '1' },
+      },
+    ])
+    // Fora o porCrianca, o corpo continua pequeno: o resto acima de 1 KB não sai do BFF.
+    const grande = { ...escolha, sobra: 'x'.repeat(2000) }
+    expect(
+      (await routes.arquipelagoPermissoesDaFamilia.PUT(pedido(JSON.stringify(grande)))).status,
+    ).toBe(400)
+    expect(chamadas).toHaveLength(3)
+  })
+
   test('a galeria: ler e comprar vão ao serviço do jogo, a compra com corpo pequeno', async () => {
     const compra = { aparencia: 'forno-classico', chave: '11111111-1111-4111-8111-111111111111' }
     const { routes, chamadas } = montar({ status: 200, body: { possuidas: [] } })
