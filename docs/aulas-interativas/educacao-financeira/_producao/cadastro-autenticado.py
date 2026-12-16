@@ -114,7 +114,8 @@ def run(context,action):
         libraries=[];tracks=[]
         for l in catalog['libraries']:
             receipt=read(CACHE/'imports'/(Path(l['files'][0]).name+'.json'))
-            current=call('/api/activity-library/libraries/'+receipt['libraryId'])
+            identity=receipt['libraryId']
+            current=call('/api/activity-library/libraries/'+identity)
             conferir_contagem(l,current)
             if current['state']=='published' and l['slug'] in ('educacao-financeira-faisca-basico','educacao-financeira-faisca-intermediario'):
                 conferir_ativas(call,current,receipt,read(ROOT/l['files'][0]))

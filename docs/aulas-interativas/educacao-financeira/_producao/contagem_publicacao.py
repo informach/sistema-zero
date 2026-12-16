@@ -21,7 +21,8 @@ def conferir_ativas(call, current, receipt, manifest):
     assert current['id'] == receipt['libraryId']
     titles = {entry['key']: entry['content']['title'] for entry in manifest['activities']}
     expected = {item['activityId']: titles[item['key']] for item in receipt['items']}
-    assert len(expected) == current['publishedActivityCount']
+    assert {item['key'] for item in receipt['items']} == set(titles)
+    assert len(expected) == len(receipt['items']) == len(titles) == current['publishedActivityCount']
     path = '/api/activity-library/libraries/' + current['id'] + '/activities?'
     query = {'limit': 20}
     seen, active = set(), {}
@@ -30,10 +31,16 @@ def conferir_ativas(call, current, receipt, manifest):
         assert page['items']
         for row in page['items']:
             identity = row['activityId']
-            assert identity not in seen
+            assert row['libraryId'] == current['id'] and identity not in seen
             seen.add(identity)
             if row['currentRevisionId']:
-                active[identity] = row['title']
+                # O resumo da atividade traz o título do rascunho.
+                revisions = call('/api/activity-library/activities/' + identity + '/revisions')
+                live = [revision for revision in revisions if revision['current']]
+                assert len(live) == 1 and live[0]['id'] == row['currentRevisionId']
+                assert live[0]['activityId'] == identity and live[0]['libraryId'] == current['id']
+                assert not live[0]['withdrawal']
+                active[identity] = live[0]['title']
         assert len(seen) <= current['activityCount']
         if not page.get('nextCursor'):
             break

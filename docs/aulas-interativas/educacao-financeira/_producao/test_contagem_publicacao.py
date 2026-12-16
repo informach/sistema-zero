@@ -15,12 +15,17 @@ class ContagemPublicacao(unittest.TestCase):
         self.manifest = json.loads((root / self.library['files'][0]).read_text())
         self.current = dict(id='a', slug=slug, state='published', activityCount=25, publishedActivityCount=9)
         self.receipt = dict(libraryId='a', items=[])
-        self.rows = [dict(activityId=i, currentRevisionId=None) for i in range(16)]
+        self.rows = [dict(activityId=str(i), libraryId='a', currentRevisionId=None) for i in range(16)]
         for i, entry in enumerate(self.manifest['activities'], 16):
-            self.receipt['items'].append(dict(activityId=i, key=entry['key']))
-            self.rows.append(dict(activityId=i, title=entry['content']['title'], currentRevisionId='b'))
+            self.receipt['items'].append(dict(activityId=str(i), key=entry['key']))
+            self.rows.append(dict(activityId=str(i), libraryId='a', title=entry['content']['title'], currentRevisionId='b'))
 
     def page(self, path):
+        if path.endswith('/revisions'):
+            identity = path.split('/')[-2]
+            row = self.rows[int(identity)]
+            return [dict(activityId=identity, libraryId='a', current=True, withdrawal=None,
+                         id=row['currentRevisionId'], title=row['title'])]
         params = parse_qs(urlparse(path).query)
         if 'after' in params:
             self.assertEqual(json.loads(params['after'][0]), {'id': 19})

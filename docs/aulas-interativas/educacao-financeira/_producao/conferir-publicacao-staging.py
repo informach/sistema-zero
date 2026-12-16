@@ -3,7 +3,6 @@ import json
 from datetime import datetime, timezone
 from pathlib import Path
 from playwright.sync_api import sync_playwright
-from contagem_publicacao import conferir_contagem
 
 ROOT = Path(__file__).resolve().parents[4]
 CACHE = ROOT / '.cache/olitef'
@@ -17,12 +16,9 @@ def run(context):
     catalogue = read(CACHE / 'catalogue-audit.json')
     assert len(audit['courses']) == 9 and all(c['status'] == 'published' for c in audit['courses'])
     assert len(catalogue['libraries']) == 34
+    assert all(l['state'] == 'published' for l in catalogue['libraries'])
     by_slug = {l['slug']: l for l in catalogue['libraries']}
     catalog = read(ROOT / 'docs/aulas-interativas/educacao-financeira/_producao/catalogo-nativo.json')
-    for library in catalog['libraries']:
-        current = by_slug[library['slug']]
-        assert current['state'] == 'published'
-        conferir_contagem(library, current)
     expected = sum(l['activities'] for l in catalog['libraries'])
     published = sum(l['publishedActivityCount'] for l in catalogue['libraries'])
     assert published == expected, (published, expected)
@@ -56,9 +52,10 @@ def run(context):
             page.wait_for_timeout(250)
         button.wait_for(timeout=15000)
         row = button.locator('xpath=ancestor::tr')
-        total = by_slug[library['slug']]['activityCount']
-        assert 'Publicada' in row.inner_text()
-        assert row.get_by_role('cell', name=f"{library['activities']} de {total}", exact=True).count() == 1
+        cells = [cell.strip() for cell in row.get_by_role('cell').all_inner_texts()]
+        current = by_slug[library['slug']]
+        assert current['publishedActivityCount'] == library['activities']
+        assert 'Publicada' in cells and f"{library['activities']} de {current['activityCount']}" in cells
     tracks = []
     for track in catalogue['tracks']:
         page.goto(BASE + '/admin/faixas/trilhas/' + track['id'])
