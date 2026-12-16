@@ -203,6 +203,13 @@ try {
         const clipped = await page.evaluate(() =>
           [...document.querySelectorAll<HTMLElement>('.fg-stage *:not(.sr-only)')].some(
             (element) => {
+              // No retrato há também rótulos sr-only ativados por consulta de contêiner.
+              if (
+                element.clientWidth === 1 &&
+                element.clientHeight === 1 &&
+                [...element.classList].some((name) => name.endsWith(':sr-only'))
+              )
+                return false
               const overflow = getComputedStyle(element).overflowX
               return overflow !== 'visible' && element.scrollWidth > element.clientWidth + 1
             },
@@ -220,6 +227,12 @@ try {
         fullPage: true,
         animations: 'disabled',
       })
+      if (viewport.width === 360 && name === 'explorador-jogo-2-r2') {
+        // O desenho antes de encolher não deve contar como conteúdo abaixo do palco.
+        const alvo = await page.getByRole('button', { name: 'Buraco 1: vazio' }).boundingBox()
+        if (!alvo || Math.min(alvo.width, alvo.height) < 38)
+          throw new Error('O vagão ficou pequeno demais para o toque')
+      }
       if (viewport.width === 360 && name.endsWith('-r3')) {
         const testar = page.getByRole('button', { name: 'Testar no brinquedo' })
         // Um instantâneo não revela a oscilação entre a escala do jogo e o mínimo do tema.

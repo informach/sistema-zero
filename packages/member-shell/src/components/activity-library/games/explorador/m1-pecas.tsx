@@ -116,7 +116,7 @@ export function Quadro({
   return (
     <div
       ref={caixa}
-      className={cn('relative max-w-full', className)}
+      className={cn('relative max-w-full overflow-clip', className)}
       style={{ width: largura, minWidth: 0, flexShrink: 1, aspectRatio: `${largura} / ${altura}` }}
     >
       <div

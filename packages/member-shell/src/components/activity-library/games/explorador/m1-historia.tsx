@@ -171,7 +171,9 @@ function Linha({
       />
       <span
         style={{
-          ...em(x - 80, rotuloY, 160),
+          ...em(x, rotuloY),
+          width: 'max-content',
+          transform: 'translateX(-50%)',
           ...BALOO,
           fontSize: 26,
           textAlign: 'center',
