@@ -1755,6 +1755,8 @@ export function CombinacoesFields({
 /** Os tipos de alternativa que valem para a brincadeira (a mesma regra do núcleo). */
 export function cardKindsFor(config: FaiscaGameConfig): FaiscaCardOption['kind'][] {
   const kinds: FaiscaCardOption['kind'][] = ['numero']
+  // O Explorador confere as próprias alternativas (formas, setas, dias e peças, além de números).
+  if (isExploradorGame(config)) return [...kinds, 'forma', 'seta', 'dia', 'peca']
   if (config.mechanic === 'caminho') kinds.push('casa')
   if (config.mechanic === 'espelho' && config.mode === 'dobra') kinds.push('folha')
   if (config.mechanic === 'montagem') kinds.push('peca')

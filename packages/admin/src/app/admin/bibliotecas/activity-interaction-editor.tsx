@@ -48,7 +48,7 @@ const kindLabels = {
   justification: 'Explicar o raciocínio',
   lab: 'Investigar em um laboratório',
   pieces: 'Montar figuras e sólidos',
-  faisca_game: 'Jogo da Faísca (5–6 anos)',
+  faisca_game: 'Jogo (Faísca e Explorador)',
 }
 const bandLabels = { explorador: 'Explorador', construtor: 'Construtor', inventor: 'Inventor' }
 const commandLabels = { N: '↑ Cima', E: '→ Direita', S: '↓ Baixo', W: '← Esquerda' }
