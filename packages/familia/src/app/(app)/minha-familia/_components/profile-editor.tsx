@@ -27,7 +27,7 @@ import { ParentAgeRegularization } from './parent-age-regularization'
 import { ParentShell } from './parent-shell'
 import { archiveProfile, RemoveProfileDialog, showProfileActionError } from './remove-profile'
 
-/** O recado para a página da criança viaja no endereço (lido e apagado por ela, `child-client`). */
+/** O recado para a página da criança viaja no endereço (lido e apagado por ela, `crianca-pagina`). */
 function comAviso(href: string, aviso: 'fala-entrar' | 'fala-nao-gravou'): string {
   return `${href}${href.includes('?') ? '&' : '?'}aviso=${aviso}`
 }

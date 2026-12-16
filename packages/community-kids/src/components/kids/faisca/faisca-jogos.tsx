@@ -28,7 +28,6 @@ import {
   Bird,
   Box,
   CalendarDays,
-  Check,
   Clock3,
   FlipHorizontal2,
   Gem,
@@ -67,11 +66,10 @@ import {
   type FaiscaParada,
   faiscaParadaDoJogo,
   faiscaTrilhaDaBiblioteca,
-  faiscaTrilhaDasParadas,
-  type Item,
 } from '@/lib/faisca-biblioteca'
 import { KidsMascot } from '../mascot'
-import { ZappyFala } from './faisca-parts'
+import { COR_DA_ILHA, faiscaCorDaParada, variaveisDaIlha } from './faisca-cores'
+import { FaiscaTrilhaBiblioteca, situacoesDaTrilha } from './faisca-mapa'
 
 /**
  * Os jogos da Matemática · Faísca · Básico no Kids (proposta aprovada no Canvas, 15/12/2026): a
@@ -109,40 +107,6 @@ export function faiscaGameMechanic(content: LearnerActivityContent): FaiscaGameM
     mechanic ??= interaction.config.mechanic
   }
   return mechanic
-}
-
-/**
- * As cores das ilhas, dos mapas aprovados das duas bibliotecas (Básico e Intermediário): Ilha 1
- * azul, Ilha 2 verde, Ilha 3 roxa e o Desafio 3D (a parada dos cubos) em azul-marinho. A mesma ilha
- * tem a mesma cor no mapa e na tela do jogo. `clara` é o fundo da tela de jogo e `linha`, as bordas.
- */
-type CorDeIlha = Readonly<{ cor: string; degrau: string; clara: string; linha: string }>
-const COR_DA_ILHA: Readonly<Record<1 | 2 | 3 | 'desafio', CorDeIlha>> = {
-  1: { cor: '#1b5cf3', degrau: '#1343b8', clara: '#dbe6ff', linha: '#a9cdf0' },
-  // O verde da proposta (#0f9a55) um tom mais fundo: o texto branco miúdo da pílula pede 4,5:1.
-  2: { cor: '#0d874b', degrau: '#0a6e3c', clara: '#d5f2e1', linha: '#9fd8b8' },
-  3: { cor: '#6d3bf5', degrau: '#4b22c9', clara: '#e5e0f7', linha: '#c8bdf0' },
-  desafio: { cor: '#0f1a33', degrau: '#000000', clara: '#d6deea', linha: '#9fb3c8' },
-}
-
-/** A cor de uma parada: a da ilha, ou a do Desafio 3D na parada dos cubos. */
-export function faiscaCorDaParada(
-  island: 1 | 2 | 3,
-  mechanic: FaiscaGameMechanic | null,
-): CorDeIlha {
-  return mechanic === 'cubos3d' ? COR_DA_ILHA.desafio : COR_DA_ILHA[island]
-}
-
-/** As variáveis de cor (`--fx-*` das peças e `--fg-ilha*` da tela de jogo) de uma cor de ilha. */
-function variaveisDaIlha({ cor, degrau, clara, linha }: CorDeIlha): CSSProperties {
-  return {
-    '--fx-cor': cor,
-    '--fx-degrau': degrau,
-    '--fg-ilha': cor,
-    '--fg-ilha-escura': degrau,
-    '--fg-ilha-clara': clara,
-    '--fg-ilha-linha': linha,
-  } as CSSProperties
 }
 
 /** A rodada que é um cartão de desafio (a figura parada e as alternativas A–E). */
@@ -1001,169 +965,7 @@ function useProximaParada(libraryId: string, title: string, mechanic: FaiscaGame
 
 export { type FaiscaParada, faiscaTrilhaDaBiblioteca } from '@/lib/faisca-biblioteca'
 
-type Situacao = 'feita' | 'jogando' | 'agora' | 'depois'
-
-/** Feita, jogando (há tentativa aberta), a de agora (a primeira que falta) ou depois. */
-export function situacoesDaTrilha(
-  paradas: readonly FaiscaParada[],
-  attempts: readonly ActivityAttemptCard[],
-): Situacao[] {
-  const feitas = new Set<string>(),
-    abertas = new Set<string>()
-  for (const attempt of attempts) {
-    if (attempt.sharedSessionId) continue
-    if (attempt.state === 'completed' || attempt.state === 'closed_pending_validation')
-      feitas.add(attempt.activityId)
-    else if (['created', 'in_progress', 'paused', 'ready_for_review'].includes(attempt.state))
-      abertas.add(attempt.activityId)
-  }
-  let agora = false
-  return paradas.map((parada) => {
-    if (parada.item.done || feitas.has(parada.item.activityId)) return 'feita'
-    if (abertas.has(parada.item.activityId)) {
-      agora = true
-      return 'jogando'
-    }
-    if (agora) return 'depois'
-    agora = true
-    return 'agora'
-  })
-}
-
-/** A trilha da biblioteca: as ilhas, cada uma com as suas paradas num caminho de ondinha. */
-export function FaiscaTrilhaBiblioteca({
-  paradas,
-  attempts,
-  href,
-}: {
-  paradas: readonly FaiscaParada[]
-  attempts: readonly ActivityAttemptCard[]
-  href: (item: Item) => string
-}) {
-  const trilha = faiscaTrilhaDasParadas(paradas)
-  const situacoes = situacoesDaTrilha(paradas, attempts)
-  const feitas = situacoes.filter((situacao) => situacao === 'feita').length
-  const fala =
-    feitas === paradas.length
-      ? 'Você fez a trilha inteira! Pode jogar de novo quando quiser.'
-      : 'Escolha uma parada da trilha. A que pisca é a próxima!'
-  return (
-    <div className="flex flex-col gap-8">
-      <div className="flex flex-wrap items-center gap-4">
-        <ZappyFala texto={fala} pose="speaking" tamanho="size-24" className="flex-1 basis-72" />
-        <span
-          className="rounded-full bg-white px-5 py-2 font-black text-lg shadow-sm"
-          role="status"
-        >
-          {feitas} de {paradas.length} feitas
-        </span>
-      </div>
-      {trilha.islands.map((ilha) => {
-        const daIlha = paradas
-          .map((parada, index) => ({ parada, situacao: situacoes[index] ?? 'depois' }))
-          .filter(({ parada }) => parada.island === ilha.number)
-        if (!daIlha.length) return null
-        const titulo = `Ilha ${ilha.number}: ${ilha.title}`
-        return (
-          <section
-            key={ilha.number}
-            aria-label={titulo}
-            className="fx-hero flex flex-col gap-5 px-5 py-6 md:px-8"
-            style={variaveisDaIlha(COR_DA_ILHA[ilha.number as 1 | 2 | 3])}
-          >
-            <div className="flex flex-wrap items-center gap-3">
-              <h2 className="sz-display fx-sombra text-2xl md:text-3xl">{titulo}</h2>
-              <ZappyOuvirButton
-                textos={[titulo, ...daIlha.map(({ parada }) => parada.title)]}
-                rotulo={`Ouvir a ilha ${ilha.number}`}
-                className="fx-ouvir shrink-0 px-4"
-              />
-            </div>
-            <ol className="relative m-0 flex list-none flex-wrap justify-center gap-x-4 gap-y-10 p-0 pt-8 sm:justify-start sm:pb-10">
-              {daIlha.map(({ parada, situacao }, index) => (
-                <Parada
-                  key={parada.item.activityId}
-                  parada={parada}
-                  situacao={situacao}
-                  baixa={index % 2 === 1}
-                  href={href(parada.item)}
-                />
-              ))}
-            </ol>
-          </section>
-        )
-      })}
-    </div>
-  )
-}
-
-function Parada({
-  parada,
-  situacao,
-  baixa,
-  href,
-}: {
-  parada: FaiscaParada
-  situacao: Situacao
-  baixa: boolean
-  href: string
-}) {
-  const Icone = MECANICA_ICONE[parada.mechanic]
-  const estado =
-    situacao === 'feita'
-      ? 'feita'
-      : situacao === 'jogando'
-        ? 'começada'
-        : situacao === 'agora'
-          ? 'a próxima'
-          : 'para jogar'
-  return (
-    <li
-      className={cn('flex w-32 flex-col items-center sm:w-36', baixa && 'sm:translate-y-8')}
-      style={parada.mechanic === 'cubos3d' ? variaveisDaIlha(COR_DA_ILHA.desafio) : undefined}
-    >
-      <Link
-        href={href}
-        prefetch={false}
-        aria-label={`Parada ${parada.number}: ${parada.item.title}, ${estado}`}
-        className="group flex min-h-11 flex-col items-center gap-2 rounded-3xl p-1 text-center focus-visible:outline-4 focus-visible:outline-white focus-visible:outline-offset-2"
-      >
-        <span className="relative">
-          {situacao === 'agora' || situacao === 'jogando' ? (
-            <span className="absolute -top-9 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full bg-white px-3 py-1 font-black text-[var(--fx-degrau)] text-sm shadow">
-              {situacao === 'agora' ? 'Agora!' : 'Continuar'}
-            </span>
-          ) : null}
-          <span
-            className={cn(
-              'fx-peca grid size-24 rounded-full transition-transform group-hover:scale-105',
-              situacao === 'agora' && 'fg-agora',
-              situacao === 'feita' && 'bg-[#e7f8ef]',
-            )}
-            style={{ color: 'var(--fx-cor)' }}
-          >
-            <Icone className="size-11" strokeWidth={2.3} aria-hidden />
-          </span>
-          <span
-            aria-hidden
-            className="absolute -bottom-1 -left-1 grid size-9 place-items-center rounded-full bg-[var(--fx-degrau)] font-black text-white"
-          >
-            {parada.number}
-          </span>
-          {situacao === 'feita' ? (
-            <span
-              aria-hidden
-              className="absolute -top-1 -right-1 grid size-9 place-items-center rounded-full bg-[#ffc02e] text-white shadow"
-            >
-              <Check className="size-6" strokeWidth={3.5} />
-            </span>
-          ) : null}
-        </span>
-        <span className="font-extrabold text-base leading-tight">{parada.item.title}</span>
-      </Link>
-    </li>
-  )
-}
+export { FaiscaTrilhaBiblioteca, type Situacao, situacoesDaTrilha } from './faisca-mapa'
 
 /** Os links da etapa voltam à trilha de origem. O Members já enviou o progresso com a etapa. */
 export function FaiscaEtapaBiblioteca({
