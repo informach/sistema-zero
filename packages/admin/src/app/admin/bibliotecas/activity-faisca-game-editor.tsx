@@ -14,6 +14,7 @@ import {
 import { FAISCA_BASICO_ACTIVITIES } from '@sistemazero/core/activity-games/catalog'
 import { FAISCA_AVANCADO_ACTIVITIES } from '@sistemazero/core/activity-games/catalog-avancado'
 import { EXPLORADOR_BASICO_ACTIVITIES } from '@sistemazero/core/activity-games/catalog-explorador'
+import { EXPLORADOR_INTERMEDIARIO_ACTIVITIES } from '@sistemazero/core/activity-games/catalog-explorador-intermediario'
 import { evaluateFaiscaGame } from '@sistemazero/core/activity-games/evaluate'
 import {
   ACTIVITY_INTERACTION_VERSION,
@@ -123,6 +124,16 @@ const EXPLORER_ROUNDS = EXPLORADOR_BASICO_ACTIVITIES.flatMap((activity) =>
   })),
 )
 
+/** As rodadas do Explorador Intermediário (chave `exi-jogo-rodada`), lidas do catálogo. */
+const EXPLORER_INTERMEDIATE_ROUNDS = EXPLORADOR_INTERMEDIARIO_ACTIVITIES.flatMap((activity) =>
+  activity.rounds.map((round, index) => ({
+    key: `exi-${activity.number}-${index + 1}`,
+    activity,
+    index,
+    round,
+  })),
+)
+
 /**
  * As brincadeiras do Avançado com desenho próprio (malhas, figuras, moldes) e os modos novos das
  * brincadeiras antigas (criar, achar todos, o mínimo, a placa do Zappy). Os campos delas vêm da
@@ -181,7 +192,12 @@ function fromRound(key: string): GameDefinition | null {
       solution: model.solution,
     }) as GameDefinition
   }
-  const found = [...ROUNDS, ...ADVANCED_ROUNDS, ...EXPLORER_ROUNDS].find((item) => item.key === key)
+  const found = [
+    ...ROUNDS,
+    ...ADVANCED_ROUNDS,
+    ...EXPLORER_ROUNDS,
+    ...EXPLORER_INTERMEDIATE_ROUNDS,
+  ].find((item) => item.key === key)
   if (!found) return null
   return structuredClone({
     version: ACTIVITY_INTERACTION_VERSION,
@@ -261,6 +277,20 @@ export function ActivityFaiscaGameEditor({ id, value, disabled, onChange }: Prop
               ))}
             </optgroup>
           ))}
+          {EXPLORADOR_INTERMEDIARIO_ACTIVITIES.map((activity) => (
+            <optgroup
+              key={`exi-${activity.number}`}
+              label={`Explorador Intermediário ${activity.number}. ${activity.title}`}
+            >
+              {EXPLORER_INTERMEDIATE_ROUNDS.filter((item) => item.activity === activity).map(
+                (item) => (
+                  <option key={item.key} value={item.key}>
+                    Rodada {item.index + 1}
+                  </option>
+                ),
+              )}
+            </optgroup>
+          ))}
           <optgroup label="Brincadeiras novas do Intermediário (modelo)">
             {NEW_MECHANICS.map((mechanic) => (
               <option key={mechanic} value={`novo-${mechanic}`}>
@@ -279,7 +309,8 @@ export function ActivityFaiscaGameEditor({ id, value, disabled, onChange }: Prop
           Brincadeira do Explorador: o desenho, os números e as regras vêm da rodada pronta, porque
           o avaliador confere a partir deles. Aqui dá para ajustar o enunciado, as dicas e o cartão
           de desafio. Para mudar o brinquedo, peça à equipe de conteúdo para mudar o catálogo do
-          Explorador (`core/src/activity-games/catalog-explorador-m1.ts` a `-m5.ts`).
+          Explorador (`core/src/activity-games/catalog-explorador-m1.ts` a `-m5.ts` no Básico e
+          `catalog-explorador-i1.ts` a `-i5.ts` no Intermediário).
         </p>
       ) : usesAdvancedMode(config) ? (
         <p className="rounded-xl border border-border p-3 text-sm text-muted-foreground">

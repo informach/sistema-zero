@@ -22,11 +22,13 @@ const BASICO = '9d000000-0000-4000-8000-000000000001'
 const INTERMEDIARIO = '9d000000-0000-4000-8000-000000000002'
 const AVANCADO = '9d000000-0000-4000-8000-000000000003'
 const EXPLORADOR = '9d000000-0000-4000-8000-000000000004'
+const EXPLORADOR_INTERMEDIARIO = '9d000000-0000-4000-8000-000000000005'
 
 /**
  * A abertura de um jogo (`?tela=abertura&jogo=N`) e a página do mapa da biblioteca
  * (`?tela=trilha[&nivel=intermediario|avancado][&feitas=N]`): N paradas feitas e a seguinte com 1 rodada.
- * O Explorador Básico: `&perfil=explorador` (sem `feitas`, a expedição começa do zero, como no canvas).
+ * O Explorador: `&perfil=explorador` (Básico) ou `&perfil=explorador&nivel=intermediario` (sem
+ * `feitas`, a expedição começa do zero, como nos canvas).
  */
 function FaiscaTela({ tela }: { tela: string }) {
   const [data, setData] = useState<{
@@ -47,7 +49,9 @@ function FaiscaTela({ tela }: { tela: string }) {
     const quantas = Number(params.get('feitas') ?? (explorador ? 0 : 2))
     const nivel = params.get('nivel')
     const libraryId = explorador
-      ? EXPLORADOR
+      ? nivel === 'intermediario'
+        ? EXPLORADOR_INTERMEDIARIO
+        : EXPLORADOR
       : nivel === 'avancado'
         ? AVANCADO
         : nivel === 'intermediario'
@@ -75,6 +79,10 @@ function FaiscaTela({ tela }: { tela: string }) {
             { libraryId: INTERMEDIARIO, title: 'Matemática · Faísca · Intermediário' },
             { libraryId: AVANCADO, title: 'Matemática · Faísca · Avançado' },
             { libraryId: EXPLORADOR, title: 'Matemática · Explorador · Básico' },
+            {
+              libraryId: EXPLORADOR_INTERMEDIARIO,
+              title: 'Matemática · Explorador · Intermediário',
+            },
           ],
           attempts: feitas,
           rodadas: new Map(agora && quantas ? [[agora.item.activityId, 1]] : []),

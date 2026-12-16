@@ -232,3 +232,213 @@ export const EXPLORADOR_BASICO_PAGINAS: Readonly<Record<number, FaiscaPagina>> =
     ],
   },
 }
+
+/**
+ * As páginas dos jogos do Explorador · Intermediário (canvas “Matemática · Explorador ·
+ * Intermediário — proposta interativa”): a fala do Zappy na abertura, as três rodadas (cada uma com
+ * o seu passo a mais) e a gaveta “Para o adulto”. Dados PÚBLICOS: nada aqui diz a resposta.
+ * A chave é o número da parada (`explorador-intermediario.ts`).
+ */
+export const EXPLORADOR_INTERMEDIARIO_PAGINAS: Readonly<Record<number, FaiscaPagina>> = {
+  1: {
+    fala: 'Na fábrica, dez envelopes fecham uma caixa de cem. Hoje tem duas trocas e um desafio do Dedé!',
+    rodadas: ['Duas trocas', 'Confira o Dedé', 'Cartão A–E'],
+    ajudar: [
+      'Pergunte antes de escolher: “Dá para fechar mais um envelope? E mais uma caixa?”.',
+      'Na rodada do Dedé, deixe a criança decidir sozinha se ele acertou; depois confiram juntos no quadro.',
+      'No cartão, pergunte onde o zero vale menos.',
+    ],
+    observar: [
+      'Fecha os envelopes antes da caixa?',
+      'Concorda com o Dedé sem conferir no material?',
+    ],
+  },
+  2: {
+    fala: 'O trem entra no túnel e some! Dá para saber o que vem lá na frente sem ver?',
+    rodadas: ['Até a bandeira', 'Confira o Dedé', 'Cartão A–E'],
+    ajudar: [
+      'Peça para a criança dizer o bloco que se repete, como uma música.',
+      'Pergunte: “Quantos blocos inteiros cabem antes da bandeira? E o que sobra?”.',
+      'Na reta, uma jogada é ir 10 e voltar 2: deixe a criança fazer as jogadas.',
+    ],
+    observar: [
+      'Engata blocos inteiros ou vagão por vagão?',
+      'Lembra do vagão que sobra depois do último bloco?',
+    ],
+  },
+  3: {
+    fala: 'De frente a construção parece uma coisa; de cima, outra. Vamos olhar dos dois lados?',
+    rodadas: ['Dois jeitos', 'Confira a Debinha', 'Cartão A–E'],
+    ajudar: [
+      'Pergunte: “De frente, a torre de trás aparece?”.',
+      'Na rodada da Debinha, separem as torres e contem uma de cada vez.',
+      'Empilhem blocos de verdade e olhem de frente e de cima.',
+    ],
+    observar: [
+      'Entende que a fileira de trás pode se esconder?',
+      'Conta os cubos que não aparecem?',
+    ],
+  },
+  4: {
+    fala: 'Estas histórias têm dois passos. Primeiro um, depois o outro. Vamos desenhar?',
+    rodadas: ['Quem está no meio?', 'Primeiro o Téo', 'Cartão A–E'],
+    ajudar: [
+      'Peça para a criança dizer qual é o primeiro passo antes de mexer.',
+      'Pergunte: “Essa resposta é a do meio do caminho ou a do fim?”.',
+      'Desenhem as barras no papel e apontem cada parte.',
+    ],
+    observar: ['Resolve a primeira etapa e para?', 'Conta o Dedé ou a Debinha como “entre”?'],
+  },
+  5: {
+    fala: 'Um metro tem cem centímetros. Hoje a gente mede fitas e confere um troco!',
+    rodadas: ['Juntas dão 1 metro?', 'Confira o troco', 'Cartão A–E'],
+    ajudar: [
+      'Pergunte: “Onde a primeira fita termina? A segunda começa ali?”.',
+      'No troco, contem subindo do preço até a nota, como na lojinha.',
+      'No cartão, troquem os metros por centímetros antes de comparar.',
+    ],
+    observar: [
+      'Troca 3 metros por 300 centímetros antes de comparar?',
+      'Completa o troco passando pelo 40?',
+    ],
+  },
+  6: {
+    fala: 'O robô vira para a direita DELE. Hoje tem um programa para consertar e voltas que se repetem.',
+    rodadas: ['Conserte o programa', 'Quantas vezes?', 'Cartão A–E'],
+    ajudar: [
+      'Peça para a criança seguir o robô com o dedo, um cartão de cada vez.',
+      'Pergunte: “Uma repetição sobe quantos degraus?”.',
+      'No cartão, contem as voltas inteiras de 4 em 4 antes do resto.',
+    ],
+    observar: [
+      'Confunde a direita do robô com a sua?',
+      'Tira as voltas inteiras (4, 8, 12) antes de contar o resto?',
+    ],
+  },
+  7: {
+    fala: 'Quantos jeitos existem? Hoje o desafio é achar todos, sem esquecer nem repetir.',
+    rodadas: ['Todos os números', 'A árvore dos lanches', 'Cartão A–E'],
+    ajudar: [
+      'Sugira organizar: “Primeiro todos que começam com 1”.',
+      'Na árvore, pergunte: “Cada pão vai com quantos recheios?”.',
+      'Se a criança somar, desenhem a árvore juntos no papel.',
+    ],
+    observar: ['Organiza pela carta da frente?', 'Soma as escolhas em vez de combinar?'],
+  },
+  8: {
+    fala: 'A escola fez uma pesquisa. Vamos arrumar os votos e descobrir o que eles contam?',
+    rodadas: ['Turma e fruta', 'A planta do meio', 'Cartão A–E'],
+    ajudar: [
+      'Antes de comparar, pergunte: “Já somou as duas turmas?”.',
+      'Na rodada das plantas, peça para pôr em ordem antes de achar a do meio.',
+      'No cartão, pergunte o que falta para chegar ao total.',
+    ],
+    observar: ['Compara só uma turma?', 'Pega “a do meio” antes de pôr em ordem?'],
+  },
+  9: {
+    fala: 'Uma fruta vale outras. Troque pela dica e a balança continua igual!',
+    rodadas: ['Troque tudo', 'Tire dos dois lados', 'Cartão A–E'],
+    ajudar: [
+      'Pergunte: “Se você trocar o abacaxi pela dica, a balança muda?”.',
+      'Na rodada 2, lembre: o que sai de um lado sai do outro também.',
+      'No cartão, troquem tudo por cubos antes de contar.',
+    ],
+    observar: ['Tira de um lado só?', 'Faz a segunda troca (maçã por morangos)?'],
+  },
+  10: {
+    fala: 'Quantos caminhos curtos levam até lá? Dá para contar sem desenhar todos!',
+    rodadas: ['Todos os caminhos', 'Números nas esquinas', 'Cartão A–E'],
+    ajudar: [
+      'Sugira organizar os caminhos: primeiro os que sobem antes.',
+      'Na rodada 2, pergunte: “Quantos chegam pela esquerda? E por baixo?”.',
+      'Desenhem o quarteirão em papel quadriculado e escrevam os números.',
+    ],
+    observar: ['Organiza os caminhos ou desenha ao acaso?', 'Soma as duas esquinas que chegam?'],
+  },
+  11: {
+    fala: 'Dobra, corta e abre: o furo se multiplica! E a Debinha contou os quadradinhos. Será?',
+    rodadas: ['Dobra dupla', 'Confira a Debinha', 'Cartão A–E'],
+    ajudar: [
+      'Dobrem uma folha em quatro e furem juntos antes de jogar.',
+      'Na rodada da Debinha, contem as fileiras de 8 antes de tirar o pedaço.',
+      'Pergunte: “Quantas camadas o furo atravessa?”.',
+    ],
+    observar: [
+      'Lembra que cada furo atravessa todas as camadas?',
+      'Conta fileiras inteiras ou de 1 em 1?',
+    ],
+  },
+  12: {
+    fala: 'As figuras crescem sempre do mesmo jeito. Dá para saber como é uma lá na frente?',
+    rodadas: ['Dez casinhas', 'Os dois trens', 'Cartão A–E'],
+    ajudar: [
+      'Olhem a tabela juntos: “De uma para a outra, chegam quantos?”.',
+      'Nos trens, pergunte em que dia cada um vai estar.',
+      'No cartão, a pergunta é o número da figura, não a quantidade.',
+    ],
+    observar: ['Usa a tabela ou constrói tudo?', 'Confunde o número da figura com a quantidade?'],
+  },
+  13: {
+    fala: 'Ter certeza é pensar no azar. E se as outras saírem primeiro?',
+    rodadas: ['Duas azuis', 'Espalhe nas caixas', 'Cartão A–E'],
+    ajudar: [
+      'Pergunte: “E se der muito azar, o que sai primeiro?”.',
+      'Na rodada das caixas, peça para espalhar igual antes de pensar na próxima bola.',
+      'Brinquem com meias no escuro.',
+    ],
+    observar: ['Confunde “pode vir” com “é certo”?', 'Espalha igual nas caixas?'],
+  },
+  14: {
+    fala: 'Cada símbolo vale sempre o mesmo. E uma regra diz o que pode e o que não pode!',
+    rodadas: ['Duas pistas', 'A regra da caixa', 'Cartão A–E'],
+    ajudar: [
+      'Pergunte: “As duas pistas acendem verde?”.',
+      'Na regra da caixa, leiam a regra juntos: ela fala só dos triângulos.',
+      'No cartão, descubram primeiro o triângulo.',
+    ],
+    observar: [
+      'Testa as duas pistas ao mesmo tempo?',
+      'Acha que todo listrado precisa ser triângulo?',
+    ],
+  },
+  15: {
+    fala: 'Primeiro juntar, depois repartir. Quantos cabem, quantos sobram?',
+    rodadas: ['Pratos de 6', 'Sobram ou faltam?', 'Cartão A–E'],
+    ajudar: [
+      'Pergunte: “Quantos bolinhos há ao todo antes de repartir?”.',
+      'No auditório, contem as fileiras de 8 em 8.',
+      'No cartão, pergunte para onde vão os que sobram.',
+    ],
+    observar: ['Conta tudo antes de repartir?', 'Esquece a última van, a que não fica cheia?'],
+  },
+  16: {
+    fala: 'Um quilo são mil gramas. Dá para fazer um quilo de muitos jeitos!',
+    rodadas: ['Dois jeitos', 'Quanto cabe?', 'Cartão A–E'],
+    ajudar: [
+      'Pergunte: “Quantos pesos de 500 fazem um quilo?”.',
+      'Na sacola, peça para completar primeiro até o 700.',
+      'Leiam rótulos de verdade: 500 g, 1 kg, 250 mL.',
+    ],
+    observar: ['Sabe que 1 kg são 1000 g?', 'Completa até uma marca redonda antes de ir a 1000?'],
+  },
+  17: {
+    fala: 'O mês acaba e vira outro. A hora cheia passa e o relógio segue. Vamos contar?',
+    rodadas: ['Virar o mês', 'Passar da hora', 'Cartão A–E'],
+    ajudar: [
+      'Pergunte: “Abril tem quantos dias? E depois do 30?”.',
+      'No relógio, primeiro cheguem à hora cheia.',
+      'Usem o calendário e o relógio da casa.',
+    ],
+    observar: ['Faz conta de número comum com horas?', 'Para na hora cheia e esquece o resto?'],
+  },
+  18: {
+    fala: 'O maior, o menor, o melhor: como saber que não existe outro?',
+    rodadas: ['O maior par', 'Todos os retângulos', 'Cartão A–E'],
+    ajudar: [
+      'Depois de achar o maior, pergunte: “Ele é par?”.',
+      'Nos retângulos, tentem as larguras 1, 2, 3… em ordem.',
+      'No cartão, o menor número não começa com zero.',
+    ],
+    observar: ['Lembra da condição “par” depois de achar o maior?', 'Põe zero na frente do menor?'],
+  },
+}

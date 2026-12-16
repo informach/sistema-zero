@@ -154,6 +154,14 @@ export function tituloDaBiblioteca({ perfil, level }: QualMapa): string {
 /** O nome do curso do Explorador, no alto do mapa (canvas “Biblioteca” do Explorador). */
 export const CURSO_DO_EXPLORADOR: Readonly<Partial<Record<FaiscaTrail['level'], string>>> = {
   basico: 'Detetives dos números e das formas',
+  intermediario: 'Detetives dos números e das formas',
+}
+
+/** O rótulo em cima do nome do curso, no mapa do Explorador (o Intermediário é a segunda expedição). */
+export function rotuloDaExpedicao(level: FaiscaTrail['level']): string {
+  return level === 'intermediario'
+    ? 'Matemática · Intermediário · a segunda expedição'
+    : `Matemática · ${NOME_DO_NIVEL[level]}`
 }
 
 /** O nome curto de cada acampamento do Explorador, nos rótulos do mapa (canvas). */
@@ -452,6 +460,28 @@ const ALTO_DA_EXPEDICAO: Regra = {
   zappy: false,
 }
 
+/**
+ * O alto do Intermediário (celular), como no canvas do Explorador Intermediário: uma fileira por
+ * acampamento (4 paradas de 56 px), a mesma leitura do mapa médio no tamanho do celular.
+ */
+const ALTO_EM_FILEIRAS_DA_EXPEDICAO: Regra = {
+  largura: 360,
+  xs: [50, 137, 223, 310],
+  topo: 100,
+  passo: 132,
+  salto: 0,
+  parada: 56,
+  nome: 86,
+  letra: 12,
+  rotulo: 12,
+  dede: 60,
+  zona: { lado: 44, cima: 70, baixo: 56 },
+  onda: 16,
+  volta: 56,
+  rodape: 70,
+  zappy: false,
+}
+
 /** A partir de que largura o mapa do Explorador usa o médio e o largo. */
 export const LARGURA_DA_EXPEDICAO_MEDIA = 560
 export const LARGURA_DA_EXPEDICAO_LARGA = 900
@@ -460,12 +490,15 @@ export const LARGURA_DA_EXPEDICAO_LARGA = 900
 export function desenhoDaExpedicao(
   largura: number,
   acampamentos: readonly Acampamento[],
+  level: FaiscaTrail['level'] = 'basico',
 ): DesenhoDaExpedicao {
   const regra =
     largura >= LARGURA_DA_EXPEDICAO_LARGA
       ? LARGO_DA_EXPEDICAO
       : largura >= LARGURA_DA_EXPEDICAO_MEDIA
         ? MEDIO_DA_EXPEDICAO
-        : ALTO_DA_EXPEDICAO
+        : level === 'intermediario'
+          ? ALTO_EM_FILEIRAS_DA_EXPEDICAO
+          : ALTO_DA_EXPEDICAO
   return serpentina(acampamentos, regra)
 }

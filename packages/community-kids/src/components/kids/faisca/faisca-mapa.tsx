@@ -32,6 +32,7 @@ import {
   NOME_DO_NIVEL,
   nomeDoMapa,
   type QualMapa,
+  rotuloDaExpedicao,
   tituloDaBiblioteca,
 } from './faisca-mapa-dados'
 import { ExpedicaoMapa, ExpedicaoMapaBarra } from './faisca-mapa-expedicao'
@@ -115,9 +116,11 @@ export function falaDoMapa(paradas: readonly FaiscaParada[], situacoes: readonly
   if (explorador) {
     // Na expedição quem anda pela trilha é o Dedé; o Zappy fala de baixo do mapa.
     const nenhuma = situacoes.every((situacao) => situacao === 'agora' || situacao === 'depois')
-    return nenhuma && parada.number === paradas[0]?.number
-      ? `Bem-vindo à expedição! Cada parada é um jogo de três rodadas. Comece pela ${parada.number}.`
-      : `Toque numa parada para jogar. O Dedé está na ${parada.number}!`
+    if (nenhuma && parada.number === paradas[0]?.number)
+      return parada.level === 'intermediario'
+        ? `Segunda expedição! Agora cada parada junta duas pistas. Comece pela ${parada.number}.`
+        : `Bem-vindo à expedição! Cada parada é um jogo de três rodadas. Comece pela ${parada.number}.`
+    return `Toque numa parada para jogar. O Dedé está na ${parada.number}!`
   }
   const onde = `Eu estou ${nomeDaParada(parada)}!`
   if (parada.level === 'avancado')
@@ -785,7 +788,7 @@ export function FaiscaBibliotecaMapaTela({
         {qual.perfil === 'explorador' ? (
           <ExpedicaoMapaBarra
             voltar={voltar}
-            rotulo={`Matemática · ${NOME_DO_NIVEL[qual.level]}`}
+            rotulo={rotuloDaExpedicao(qual.level)}
             titulo={CURSO_DO_EXPLORADOR[qual.level] ?? tituloDaBiblioteca(qual)}
             niveis={<NiveisDoMapa niveis={niveis} />}
             estrelas={ganhas}
