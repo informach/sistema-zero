@@ -42,13 +42,13 @@ export const cenaView3DSource = `
 
   function cellCenter(col, row) { return { x: col - COLS / 2 + 0.5, z: row - ROWS / 2 + 0.5 }; }
 
-  // As cores das cenas prontas: o céu e as duas cores do chão em casas (a prancha P2 é o campo).
+  // As cores das cenas prontas: as duas cores do chão em casas e a da borda (a prancha P2 é o campo).
   var SCENES = {
-    'pronta:praia': { sky: 0xbfe6ff, a: 0xf3d9a0, b: 0xe6c788, edge: 0xcaa865 },
-    'pronta:floresta': { sky: 0xcdeccf, a: 0x8fd27a, b: 0x7bc566, edge: 0x5aa84a },
-    'pronta:noite': { sky: 0x1b2350, a: 0x3d4f8a, b: 0x334379, edge: 0x24305e }
+    'pronta:praia': { a: 0xf3d9a0, b: 0xe6c788, edge: 0xcaa865 },
+    'pronta:floresta': { a: 0x8fd27a, b: 0x7bc566, edge: 0x5aa84a },
+    'pronta:noite': { a: 0x3d4f8a, b: 0x334379, edge: 0x24305e }
   };
-  var FIELD = { sky: 0xbfe6ff, a: 0x8fd27a, b: 0x7bc566, edge: 0x5aa84a };
+  var FIELD = { a: 0x8fd27a, b: 0x7bc566, edge: 0x5aa84a };
 
   function createViewRenderer(canvas) {
     // O Three registra a restauração antes de inicializar a GPU. Se o contexto se perder no
@@ -172,6 +172,9 @@ export const cenaView3DSource = `
     var frameGeometry = new THREE.ShapeGeometry(frame);
     frameGeometry.rotateX(-Math.PI / 2);
     V.ring = new THREE.Mesh(frameGeometry, new THREE.MeshBasicMaterial({ color: 0xffc02e, side: THREE.DoubleSide }));
+    var glow = new THREE.PlaneGeometry(0.9, 0.9);
+    glow.rotateX(-Math.PI / 2);
+    V.ring.add(new THREE.Mesh(glow, new THREE.MeshBasicMaterial({ color: 0xffc02e, transparent: true, opacity: 0.16, depthWrite: false })));
     V.ring.visible = false;
     V.scene.add(V.ring);
     // A7 e F6 como no 2D: a casa de destino do arraste (branca, vermelha se ocupada) e o rastro.
@@ -201,7 +204,8 @@ export const cenaView3DSource = `
 
   function buildBoard() {
     V.board = new THREE.Group();
-    var geometry = new THREE.BoxGeometry(0.98, 0.14, 0.98);
+    // As casas encostadas (sem vão), como o chão liso do palco 2D: quem divide é a grade tracejada.
+    var geometry = new THREE.BoxGeometry(1, 0.14, 1);
     for (var r = 0; r < ROWS; r++) {
       for (var c = 0; c < COLS; c++) {
         var tile = new THREE.Mesh(geometry, new THREE.MeshLambertMaterial({ color: 0xffffff }));
@@ -216,7 +220,36 @@ export const cenaView3DSource = `
     base.position.y = -0.2;
     V.base = base;
     V.board.add(base);
+    V.board.add(dashedGrid());
     V.scene.add(V.board);
+  }
+
+  // A grade tracejada branca do palco 2D (drawGrid de runtimeView2D.ts), deitada na mesa: um
+  // traço é um retângulo fino no chão (a linha do WebGL tem sempre 1 px), tudo numa malha só.
+  function dashedGrid() {
+    var points = [], DASH = 0.07, GAP = 0.07, HALF = 0.016, Y = 0.004;
+    function dash(x1, z1, x2, z2) {
+      var horizontal = z1 === z2, a = horizontal ? x1 : z1, b = horizontal ? x2 : z2;
+      for (var t = a; t < b - 0.001; t += DASH + GAP) {
+        var e = Math.min(t + DASH, b);
+        var q = horizontal
+          ? [t, z1 - HALF, e, z1 - HALF, e, z1 + HALF, t, z1 + HALF]
+          : [x1 - HALF, t, x1 + HALF, t, x1 + HALF, e, x1 - HALF, e];
+        points.push(q[0], Y, q[1], q[2], Y, q[3], q[4], Y, q[5], q[0], Y, q[1], q[4], Y, q[5], q[6], Y, q[7]);
+      }
+    }
+    var x0 = -COLS / 2, z0 = -ROWS / 2, edge = 0.03;
+    for (var c = 1; c < COLS; c++) dash(x0 + c, z0, x0 + c, -z0);
+    for (var r = 1; r < ROWS; r++) dash(x0, z0 + r, -x0, z0 + r);
+    dash(x0 + edge, z0 + edge, -x0 - edge, z0 + edge);
+    dash(x0 + edge, -z0 - edge, -x0 - edge, -z0 - edge);
+    dash(x0 + edge, z0 + edge, x0 + edge, -z0 - edge);
+    dash(-x0 - edge, z0 + edge, -x0 - edge, -z0 - edge);
+    var grid = new THREE.BufferGeometry();
+    grid.setAttribute('position', new THREE.Float32BufferAttribute(points, 3));
+    var lines = new THREE.Mesh(grid, new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.55, side: THREE.DoubleSide, depthWrite: false }));
+    lines.raycast = function () {};
+    return lines;
   }
 
   /** O céu e o chão da cena atual (as prontas por cor; um desenho do Pinta vira o fundo). */
@@ -227,11 +260,12 @@ export const cenaView3DSource = `
     var look = SCENES[P.scene] || FIELD;
     var dim = P.light ? 1 : 0.45;
     function tint(hex) { return new THREE.Color(hex).multiplyScalar(dim); }
+    // O chão liso, na cor da cena (o xadrez forte saiu: quem marca as casas é a grade).
     V.tiles.forEach(function (tile) {
       var cell = tile.userData.szCell;
-      tile.material.color.copy(tint((cell.col + cell.row) % 2 === 0 ? look.a : look.b));
+      tile.material.color.copy(tint(look.a)).lerp(tint(look.b), (cell.col + cell.row) % 2 === 0 ? 0 : 0.35);
     });
-    V.base.material.color.copy(tint(look.edge));
+    V.base.material.color.copy(tint(look.edge)).multiplyScalar(0.85);
     V.ambient.intensity = P.light ? 1.6 : 0.6;
     V.sun.intensity = P.light ? 1.5 : 0.4;
     var handle = !SCENES[P.scene] && imageUrl(P.scene) ? picture(P.scene, 1, 1024) : null;
@@ -240,7 +274,8 @@ export const cenaView3DSource = `
       V.scene.background = handle.texture;
       V.pictureBackground = true;
     } else {
-      V.scene.background = tint(look.sky);
+      // Em volta da mesa, o mesmo azul-escuro do painel do palco (canvas de 15/12/2026).
+      V.scene.background = new THREE.Color(0x1b2547);
       // O desenho do fundo ainda está chegando: pinta de novo quando chegar.
       if (handle) V.sceneKey = '';
     }

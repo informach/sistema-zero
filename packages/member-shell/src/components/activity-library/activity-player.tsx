@@ -236,6 +236,7 @@ export function ActivityPlayer({
   /** Tela de jogo: a gaveta do adulto ou o Sair abertos, e a rodada que acabou de virar estrela. */
   const [panel, setPanel] = useState<'adulto' | 'sair' | null>(null)
   const [win, setWin] = useState<string | null>(null)
+  const restart = useRef<{ key: string; operationId: string } | null>(null)
   const doneBefore = useRef(new Set(initial.steps.filter((s) => s.done).map((s) => s.stepId)))
   const attempt = view.attempt
   const interactive = view.content.modality === 'interactive'
@@ -449,8 +450,15 @@ export function ActivityPlayer({
         </h1>
         {faisca.finish(view, {
           busy,
+          error: message?.tone === 'error' ? message.text : null,
           playAgain: async () => {
-            const next = await run(() => api.restart(attempt.id, attempt.version))
+            if (busy) return
+            // O servidor pode ter criado a nova tentativa antes de a resposta se perder.
+            const key = `${attempt.id}:${attempt.version}`
+            if (restart.current?.key !== key)
+              restart.current = { key, operationId: crypto.randomUUID() }
+            const { operationId } = restart.current
+            const next = await run(() => api.restart(attempt.id, attempt.version, operationId))
             if (next) onRestarted?.(next.attempt.id)
           },
         })}

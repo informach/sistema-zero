@@ -97,7 +97,7 @@ function saveProjectAt(
 
 /**
  * Chamadas do player ao BFF do app (`base`, ex.: `/api/bibliotecas`). Cada comando sorteia o
- * próprio `operationId`, menos salvar: quem chama repete o MESMO salvamento (queda de rede) com o
+ * próprio `operationId`, menos salvar e jogar de novo: quem chama repete o MESMO salvamento (queda de rede) com o
  * mesmo id, e o Members devolve a revisão já gravada em vez de conflito.
  */
 export function createActivityPlayerApi(base: string) {
@@ -110,9 +110,9 @@ export function createActivityPlayerApi(base: string) {
       post(`${attempt(attemptId)}/pause`, { operationId: operationId(), expectedVersion }),
     resume: (attemptId: string, expectedVersion: number) =>
       post(`${attempt(attemptId)}/resume`, { operationId: operationId(), expectedVersion }),
-    restart: (attemptId: string, expectedVersion: number) =>
+    restart: (attemptId: string, expectedVersion: number, restartId: string = operationId()) =>
       post(`${attempt(attemptId)}/restarts`, {
-        operationId: operationId(),
+        operationId: restartId,
         expectedVersion,
         reason: 'learner_restart',
       }),

@@ -6,9 +6,10 @@ import { FieldCenaWord } from '../blocklyWords'
 import { cenaVivaBlocks } from '../blocks'
 import { CENA_DRAWERS } from '../catalog'
 import { cenaDrawerCss } from '../faisca'
-import { CENA_DOTS } from '../icons'
+import { CENA_DOTS, MOLDA_PIECE_ICON } from '../icons'
 import {
   CENA_PILL_INK,
+  cenaActorPoseArt,
   cenaCountIcon,
   cenaPillLook,
   cenaPillOptions,
@@ -168,6 +169,87 @@ describe('a ordem do bloco: figura, palavra, pílulas (canvas de 15/12/2026)', (
       return state
     }
     expect(saved(pill)).toEqual(saved(plain))
+  })
+})
+
+describe('Trocar pose mostra o próprio personagem (15/12/2026)', () => {
+  const PNG = 'data:image/png;base64,AAAA'
+  const drawing = (extra: Record<string, unknown>) =>
+    ({ name: 'heroi', kind: 'image', dataUrl: PNG, ...extra }) as never
+
+  test('arte pronta: a pose 1 e a pose 2 do personagem', () => {
+    const one = decode(cenaActorPoseArt('pronta:gato', 1, []) ?? '')
+    const two = decode(cenaActorPoseArt('pronta:gato', 2, []) ?? '')
+    expect(one).toContain('<image href="data:image/svg+xml')
+    expect(two).toContain('<image href="data:image/svg+xml')
+    expect(one).not.toBe(two)
+    // As duas poses são figuras diferentes: nenhum número no canto.
+    expect(two).not.toContain('<circle cx="40" cy="40"')
+  })
+
+  test('desenho do projeto com quadros: o 1º e o 2º quadro, como no palco', () => {
+    const assets = [
+      drawing({ width: 64, height: 32, sprite: { frameW: 32, frameH: 32, animations: [] } }),
+    ]
+    expect(decode(cenaActorPoseArt('heroi', 1, assets) ?? '')).toContain('viewBox="0 0 32 32"')
+    expect(decode(cenaActorPoseArt('heroi', 2, assets) ?? '')).toContain('viewBox="32 0 32 32"')
+    // Quadros em grade: o 2º fica na linha de baixo quando só cabe uma coluna.
+    const tall = [
+      drawing({ width: 32, height: 64, sprite: { frameW: 32, frameH: 32, animations: [] } }),
+    ]
+    expect(decode(cenaActorPoseArt('heroi', 2, tall) ?? '')).toContain('viewBox="0 32 32 32"')
+  })
+
+  test('desenho sem segundo quadro: a mesma figura, com o 2 no canto da pose 2', () => {
+    const assets = [drawing({ width: 32, height: 32 })]
+    const one = decode(cenaActorPoseArt('heroi', 1, assets) ?? '')
+    const two = decode(cenaActorPoseArt('heroi', 2, assets) ?? '')
+    expect(one).toContain(`href="${PNG}"`)
+    expect(one).not.toContain('<circle cx="40" cy="40"')
+    expect(two).toContain('<circle cx="40" cy="40"')
+  })
+
+  test('peça do Molda: o ícone da peça; ninguém ou desconhecido: nada', () => {
+    const piece = { name: 'nave', kind: 'model3d', dataUrl: 'data:x' } as never
+    expect(cenaActorPoseArt('nave', 1, [piece])).toBe(MOLDA_PIECE_ICON)
+    expect(cenaActorPoseArt(null, 1, [])).toBeNull()
+    expect(cenaActorPoseArt('ninguem', 1, [])).toBeNull()
+    expect(cenaActorPoseArt('pronta:praia', 1, [])).toBeNull()
+  })
+
+  test('no "Quando", a pílula é o personagem; fora dele, a figura de antes; o salvo não muda', () => {
+    const ws = workspaceWith(true)
+    ;(ws as unknown as { __szAssets: () => unknown[] }).__szAssets = () => [
+      drawing({ width: 64, height: 32, sprite: { frameW: 32, frameH: 32, animations: [] } }),
+    ]
+    const hat = ws.newBlock('sz_frame_cv_comecar')
+    const pose = ws.newBlock('sz_cv_desenho')
+    const plain = workspaceWith(false).newBlock('sz_cv_desenho')
+    const alone = optionSources(pose, 'QUADRO').map(decode)
+    // Na paleta (sem "Quando"), as figuras de desenho de sempre.
+    expect(alone).toHaveLength(2)
+    expect(alone.join()).not.toContain('<image href')
+    hat.nextConnection?.connect(pose.previousConnection as Blockly.Connection)
+    hat.setFieldValue('heroi', 'QUEM')
+    const inHat = optionSources(pose, 'QUADRO').map(decode)
+    expect(inHat[0]).toContain('viewBox="0 0 32 32"')
+    expect(inHat[1]).toContain('viewBox="32 0 32 32"')
+    hat.setFieldValue('pronta:robo', 'QUEM')
+    expect(optionSources(pose, 'QUADRO').map(decode)[0]).toContain(
+      '<image href="data:image/svg+xml',
+    )
+    const values = (block: Blockly.Block) =>
+      (block.getField('QUADRO') as Blockly.FieldDropdown).getOptions(false).map(([, v]) => v)
+    expect(values(pose)).toEqual(values(plain))
+    pose.setFieldValue('2', 'QUADRO')
+    plain.setFieldValue('2', 'QUADRO')
+    const saved = (block: Blockly.Block) => {
+      const { id: _id, ...state } =
+        Blockly.serialization.blocks.save(block, { addNextBlocks: false }) ?? {}
+      return state
+    }
+    const { x: _x, y: _y, ...state } = saved(pose) as Record<string, unknown>
+    expect(state.fields).toEqual((saved(plain) as Record<string, unknown>).fields)
   })
 })
 

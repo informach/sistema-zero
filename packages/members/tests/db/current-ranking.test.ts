@@ -690,3 +690,93 @@ sqlTest(
   },
   120000,
 )
+
+sqlTest(
+  'ranking mensal não adota XP sem origem e só exclui o par se o Auth comprovar faixa nula',
+  async () => {
+    const f = await fixture(),
+      me = await f.child('realizador', 35),
+      peer = await f.child('realizador', 70)
+    const pending = randomUUID()
+    await f.db.insert(gamificationProfiles).values({
+      id: randomUUID(),
+      userId: pending,
+      accountId: randomUUID(),
+      audience: 'kids',
+      xp: 400,
+      createdAt: now,
+      updatedAt: now,
+    })
+    const ranking = () => f.service.monthly(me.actor, { audience: 'kids', limit: 20 })
+    const page = await ranking()
+    expect(page.total).toBe(2)
+    expect(page.me?.position).toBe(2)
+    expect(page.items.map((row) => row.xp)).toEqual([70, 35])
+    f.bands.set(pending, 'realizador')
+    expect(await errorCode(ranking())).toBe('LEARNING_SUBJECT_CLASSIFICATION_REQUIRED')
+    const [orphan] = await f.db
+      .select()
+      .from(gamificationProfiles)
+      .where(eq(gamificationProfiles.userId, pending))
+    expect(orphan?.xp).toBe(400)
+    f.bands.set(pending, null)
+    const peerPage = await f.service.monthly(peer.actor, { audience: 'kids', limit: 20 })
+    expect(peerPage.me?.position).toBe(1)
+  },
+  60000,
+)
+
+sqlTest(
+  'compra alocada da família atual vale no ranking mesmo com pagador antigo e sem matrícula',
+  async () => {
+    const f = await fixture(),
+      me = await f.child('realizador', 35),
+      peer = await f.child('realizador', 70)
+    await f.db.execute(
+      sql`delete from members.entitlements where user_id in (${me.creator}::uuid,${peer.creator}::uuid)`,
+    )
+    const ranking = () => f.service.monthly(me.actor, { audience: 'kids', limit: 20 })
+    const grant = async (familyId: string, profileId: string) => {
+      const rights = new DrizzleAccessRightsRepository(f.db),
+        source = { kind: 'purchase' as const, id: randomUUID(), version: 1 },
+        beneficiary = { kind: 'family' as const, familyId },
+        allocationId = randomUUID()
+      await rights.applySource(
+        {
+          operationId: randomUUID(),
+          expectedVersion: 0,
+          source,
+          beneficiary,
+          profileCapacity: 1,
+          state: 'confirmed',
+          grants: [
+            {
+              id: randomUUID(),
+              source,
+              beneficiary,
+              resource: { kind: 'digital_catalog', audience: 'family' },
+              actions: ['read'],
+              startsAt: now.toISOString(),
+              endsAt: null,
+              status: 'active',
+              policyVersion: 'test-v1',
+            },
+          ],
+        },
+        now,
+      )
+      await rights.allocate({ operationId: randomUUID(), allocationId, source, profileId }, now)
+      return () =>
+        rights.release({ operationId: randomUUID(), allocationId, expectedVersion: 1 }, now)
+    }
+    await grant(randomUUID(), me.id)
+    expect(await errorCode(ranking())).toBe('RANKING_NOT_IN_PLAN')
+    const release = await grant(me.source.financialOrigin.familyId!, me.id)
+    expect((await ranking()).total).toBe(1)
+    await grant(peer.source.financialOrigin.familyId!, peer.id)
+    expect((await ranking()).me?.position).toBe(2)
+    await release()
+    expect(await errorCode(ranking())).toBe('RANKING_NOT_IN_PLAN')
+  },
+  60000,
+)
