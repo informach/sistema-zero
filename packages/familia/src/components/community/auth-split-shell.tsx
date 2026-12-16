@@ -4,67 +4,67 @@ import Link from 'next/link'
 import type { ReactNode } from 'react'
 import { cn } from '@/lib/cn'
 
-/**
- * A moldura das páginas de entrada (redesenho pelo perfil Realizador, 12/12/2026): o formulário à
- * esquerda, numa folha branca, e à direita a coluna clara com o painel de cada página (`aside`). A
- * coluna só aparece a partir de 1024 px: no celular a logo fica acima da folha. Sem `aside`, a
- * folha fica sozinha e centrada.
- */
+/** No celular, a marca fica acima do formulário. Sem painel, a folha é centrada em toda largura. */
 export function AuthSplitShell({ children, aside }: { children: ReactNode; aside?: ReactNode }) {
   return (
-    <main className="flex min-h-screen bg-background">
+    <main className="flex min-h-dvh flex-col bg-background lg:flex-row">
       {aside ? (
-        <aside className="sz-palco order-2 hidden min-w-0 flex-[0_0_35rem] flex-col gap-12 border-border border-l bg-(--sz-familia-page-alt) px-14 py-12 lg:flex xl:px-16">
-          <Link
-            href="/login"
-            aria-label="Sistema Zero Família: ir para Entrar"
-            className="self-start rounded-md focus-visible:outline-3 focus-visible:outline-ring focus-visible:outline-offset-2"
-          >
-            <SystemLogo
-              system="familia"
-              surface="claro"
-              priority
-              className="w-[13rem] max-w-full"
-            />
-          </Link>
-          <div className="flex flex-1 items-center">{aside}</div>
+        <aside className="sz-palco hidden w-[47%] flex-none flex-col lg:flex">
+          <div className="mx-auto flex w-full max-w-[41rem] flex-1 flex-col px-[min(5vw,5rem)] pt-[clamp(2rem,7vh,5rem)]">
+            <AuthLogo />
+            <div className="flex flex-1 items-center py-7">{aside}</div>
+          </div>
+          {/* A estrela ocupa sua própria faixa, mesmo com texto ampliado ou uma janela baixa. */}
+          <div className="relative h-[clamp(6rem,22vh,17rem)] overflow-hidden" aria-hidden="true">
+            <svg
+              viewBox="0 0 260 200"
+              className="absolute right-[1%] -bottom-[16%] h-[116%] max-w-[68%]"
+            >
+              <circle cx="23" cy="32" r="18" fill="var(--sz-community-blue)" />
+              <path
+                d="M160 0l27.5 72.5L260 100l-72.5 27.5L160 200l-27.5-72.5L60 100l72.5-27.5Z"
+                fill="var(--estrela)"
+              />
+            </svg>
+          </div>
         </aside>
       ) : null}
-      <div className="flex min-w-0 flex-1 justify-center px-4 pt-8 pb-14 sm:px-6 sm:pt-12 lg:items-center lg:py-12">
-        <div className="flex w-full max-w-[32rem] flex-col gap-6">
-          <Link
-            href="/login"
-            aria-label="Sistema Zero Família: ir para Entrar"
-            className={cn(
-              'self-start rounded-md focus-visible:outline-3 focus-visible:outline-ring focus-visible:outline-offset-2',
-              aside && 'lg:hidden',
-            )}
-          >
-            <SystemLogo
-              system="familia"
-              surface="claro"
-              priority
-              className="w-[10rem] max-w-full sm:w-[12rem]"
-            />
-          </Link>
-          <div className="sz-card px-5 py-7 sm:px-9 sm:py-9">{children}</div>
+      <div className="flex min-w-0 flex-1 flex-col">
+        <div className={cn('sz-palco flex justify-center py-3', aside && 'lg:hidden')}>
+          <AuthLogo />
+        </div>
+        <div className="flex flex-1 items-start justify-center px-3 py-5 sm:items-center sm:px-6 sm:py-6">
+          <div className="sz-card w-full min-w-0 max-w-[28rem] px-4 py-6 sm:p-8">{children}</div>
         </div>
       </div>
     </main>
   )
 }
 
+function AuthLogo() {
+  return (
+    <Link
+      href="/login"
+      aria-label="Sistema Zero Família: ir para Entrar"
+      className="inline-flex min-h-11 items-center self-start rounded-md focus-visible:outline-3 focus-visible:outline-ring focus-visible:outline-offset-2"
+    >
+      <SystemLogo
+        system="familia"
+        surface="escuro"
+        priority
+        className="w-[12rem] max-w-full lg:w-[16rem]"
+      />
+    </Link>
+  )
+}
+
 export interface AuthAsideItem {
-  /** Ícone do item; sem ele, o número da ordem, em pixel. */
+  /** A etapa numerada é o padrão das instruções. Os destaques do login têm ícones. */
   icon?: LucideIcon
   title?: string
   text: ReactNode
 }
 
-/** A cor dos números do painel: a da ação, sóbria como o Realizador. */
-const NUMBER_TONES = ['text-(--acao-texto)', 'text-(--acao-texto)', 'text-(--acao-texto)'] as const
-
-/** O conteúdo do palco: um sobretítulo em pixel, o título grande, a frase e até três itens. */
 export function AuthAside({
   label,
   kicker,
@@ -79,32 +79,25 @@ export function AuthAside({
   items: AuthAsideItem[]
 }) {
   return (
-    <section aria-label={label} className="flex max-w-[36rem] flex-col gap-9">
-      <div className="flex flex-col gap-4">
-        {kicker ? (
-          <span className="font-(family-name:--font-rotulo) text-(--menta) text-[0.9rem] uppercase tracking-[0.06em]">
-            {kicker}
-          </span>
-        ) : null}
-        <h2 className="sz-h1">{title}</h2>
-        {lead ? <p className="sz-lead m-0">{lead}</p> : null}
+    <section aria-label={label} className="flex max-w-[26rem] flex-col gap-8">
+      <div className="flex flex-col gap-3">
+        {kicker ? <span className="sz-kicker">{kicker}</span> : null}
+        <h2 className="sz-h1 text-[clamp(2.15rem,3.7vw,3.2rem)] text-white">{title}</h2>
+        {lead ? <p className="sz-lead text-(--texto-claro) text-[1.08rem]">{lead}</p> : null}
       </div>
       <ul className="m-0 flex list-none flex-col gap-4 p-0">
         {items.map((item, i) => {
           const Icon = item.icon
           return (
-            <li key={item.title ?? i} className="flex items-start gap-4">
+            <li key={item.title ?? i} className="flex items-center gap-3.5">
               <span
                 aria-hidden="true"
-                className={cn(
-                  'inline-flex size-[2.4rem] flex-none items-center justify-center rounded-xl bg-(--carta) font-(family-name:--font-rotulo)',
-                  NUMBER_TONES[i % NUMBER_TONES.length],
-                )}
+                className="grid size-10 flex-none place-items-center rounded-[0.8rem] bg-white/10 font-extrabold text-(--estrela)"
               >
-                {Icon ? <Icon className="size-6" /> : i + 1}
+                {Icon ? <Icon className="size-5" /> : i + 1}
               </span>
-              <span className="pt-1.5 text-(--texto-claro-2)">
-                {item.title ? <strong className="text-foreground">{item.title} </strong> : null}
+              <span className="font-bold">
+                {item.title ? <strong className="text-white">{item.title} </strong> : null}
                 {item.text}
               </span>
             </li>
