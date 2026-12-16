@@ -182,13 +182,17 @@ describe('apagar a própria resposta', () => {
   })
 
   test('a resposta que respondia a apagada fica; com `apagadas=1` a apagada aparece sem texto', async () => {
-    const ctx = buildApp()
+    // No mesmo milissegundo o desempate é pelo UUID, que é aleatório nesta prova.
+    let ms = Date.parse('2026-12-16T10:00:00.000Z')
+    const ctx = buildApp({ clock: () => new Date(ms) })
     const channelId = await seedChannel(ctx)
     const author = studentHeaders(randomUUID())
     const other = studentHeaders(randomUUID())
     const threadId = await post(ctx, channelId, other)
     const mine = await reply(ctx, threadId, author, 'Pergunta')
+    ms += 1000
     const answer = await reply(ctx, threadId, other, 'Resposta à pergunta', mine.id)
+    ms += 1000
     const lonely = await reply(ctx, threadId, author, 'Sem resposta')
     expect((await apagar(ctx, mine.id, author)).status).toBe(200)
     expect((await apagar(ctx, lonely.id, author)).status).toBe(200)
