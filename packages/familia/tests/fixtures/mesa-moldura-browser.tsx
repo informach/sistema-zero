@@ -9,6 +9,7 @@ import { PageBand, PageBody } from '../../src/components/community/page'
 import { ChildWeekSection } from '../../src/components/familia/home/child-week'
 import { PorOndeSeguir, VagaParaCrianca } from '../../src/components/familia/home/por-onde-seguir'
 import { PrecisaDeVoce } from '../../src/components/familia/home/precisa-de-voce'
+import { criancaDeExemplo, LIA } from './home-children'
 
 const router = { back() {}, forward() {}, refresh() {}, push() {}, replace() {}, prefetch() {} }
 const params = new URLSearchParams(window.location.search)
@@ -73,9 +74,9 @@ function Fixture() {
                     </section>
                   </div>
                   <ChildWeekSection
-                    profiles={[
-                      { id: '44444444-aaaa-4444-8444-444444444444', name: 'Theo', photoUrl: null },
-                      { id: '55555555-aaaa-4555-8555-555555555555', name: 'Lia', photoUrl: null },
+                    criancas={[
+                      criancaDeExemplo(),
+                      criancaDeExemplo({ id: LIA, name: 'Lia', band: 'construtor' }),
                     ]}
                   />
                 </>

@@ -1,7 +1,7 @@
 'use client'
 
 import type { AgeBand } from '@sistemazero/core/age-bands'
-import type { CSSProperties } from 'react'
+import type { CSSProperties, ReactNode } from 'react'
 import { cn } from '@/lib/cn'
 import { useBandNames } from './band-names-provider'
 
@@ -41,6 +41,49 @@ export function ChildAvatar({
       className={cn('sz-av', size === 'sm' && 'sz-av-sm', size === 'lg' && 'sz-av-lg', className)}
     >
       {photoUrl ? <img src={photoUrl} alt="" /> : childInitial(name)}
+    </span>
+  )
+}
+
+/**
+ * O pedaço da tela na cor da criança (Início, Mesa da família, lote 2): põe `--faixa` e a classe
+ * `sz-crianca`, que fazem `--parte` e `--parte-suave` seguirem a faixa (cabeçalho tingido, barra,
+ * etiquetas, ladrilho). Ilha mínima: o que vai dentro pode ser do servidor.
+ */
+export function ChildTone({
+  band,
+  as: Tag = 'div',
+  className,
+  children,
+  ...rest
+}: {
+  band: AgeBand | null | undefined
+  as?: 'div' | 'article' | 'section' | 'span'
+  className?: string
+  children?: ReactNode
+  'aria-labelledby'?: string
+}) {
+  const tone = useChildTone(band)
+  return (
+    <Tag style={tone} className={cn('sz-crianca', className)} {...rest}>
+      {children}
+    </Tag>
+  )
+}
+
+/** "Explorador · 7 e 8 anos", pelos nomes da autoria; sem faixa, nada. */
+export function BandLabel({
+  band,
+  className,
+}: {
+  band: AgeBand | null | undefined
+  className?: string
+}) {
+  const names = useBandNames()
+  if (!band) return null
+  return (
+    <span className={className}>
+      {names.label(band)} · {names.ageLabel(band)}
     </span>
   )
 }

@@ -128,7 +128,7 @@ await runFamiliaComponentBrowser(
     // O cartão da pessoa no pé, com o apelido público.
     await menu.getByText('Lua Criadora').waitFor()
     await page.getByText('Estação Órbita').waitFor()
-    await page.getByRole('region', { name: 'A semana de Theo' }).waitFor()
+    await page.getByRole('region', { name: 'A semana das crianças' }).waitFor()
     await assertFonts()
     await page.screenshot({ path: join(artifacts, 'inicio-com-filhos-1440.png'), fullPage: true })
 

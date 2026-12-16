@@ -453,11 +453,13 @@ async function readContinuation(
   const nextStepRead = course
     ? await getCourseNextStepReadonly(course.slug).catch(() => null)
     : null
-  const nextStep = nextStepRead?.status === 200 ? (nextStepRead.body?.nextStep?.text ?? null) : null
+  const note = nextStepRead?.status === 200 ? (nextStepRead.body?.nextStep ?? null) : null
+  const nextStep = note?.text ?? null
+  const nextStepNote = note ? { lessonId: note.lessonId, updatedAt: note.updatedAt } : null
   const candidate = course ? nextLessonOf(course) : null
   // Curso cujas aulas já estão todas feitas não tem aula para continuar: o cartão sai.
   const next = candidate && !candidate.lesson.completed ? candidate : null
-  return { nextCourse, course, next, nextStep }
+  return { nextCourse, course, next, nextStep, nextStepNote }
 }
 
 /** "Minha lista" cruzada com o catálogo. A lista com itens e o catálogo fora: não dá para mostrar. */

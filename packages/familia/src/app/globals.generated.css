@@ -1,5 +1,5 @@
 /* Gerado por packages/ui/scripts/lesson-theme.mjs. Não editar.
- * Fontes SHA-256: b9f5de08f1957b82245f212b64312781fa052f955f5bb9a9862be09b27f03e86
+ * Fontes SHA-256: 9e95ebe7e7421d0d934362051283b8ccfffd4603a2a097b7271a73ca2c339e7e
  */
 @import "tailwindcss";
 /* Tokens + @theme do Estúdio DENTRO do pipeline Tailwind (registra as cores sz para o
@@ -1665,6 +1665,94 @@ html:has(.sz-app[data-embedded="true"] [data-sz-tool-notice]) :where(.sz-communi
     width: 100%;
     height: 100%;
     object-fit: cover;
+  }
+  /* O INÍCIO (Mesa da família, lote 2). A criança: quem está dentro lê a cor da faixa dela como a
+     `--parte` (a barra, o ladrilho, a etiqueta) e o tom suave dela (13% sobre o cartão). */
+  :where(body:not(:has(.sz-lesson-ui)), .sz-community-chrome) .sz-crianca {
+    --parte: var(--faixa, var(--parte-conta));
+    --parte-suave: color-mix(in oklab, var(--parte) 13%, var(--card));
+  }
+  /* A etiqueta na cor da parte ou da criança ("Planejar · 1 vez"). */
+  :where(body:not(:has(.sz-lesson-ui)), .sz-community-chrome) .sz-tag-parte {
+    background: color-mix(in oklab, var(--parte, var(--parte-conta)) 12%, var(--card));
+    color: var(--parte, var(--parte-conta));
+  }
+  /* A tinta escura da parte: a frase de apoio sobre o tom suave ("Só o que depende…"). */
+  :where(body:not(:has(.sz-lesson-ui)), .sz-community-chrome) .sz-tinta-parte-escura {
+    color: color-mix(in oklab, var(--parte) 70%, var(--foreground));
+  }
+  /* O ladrilho da data ("18 / qui") de "Nos próximos dias". */
+  :where(body:not(:has(.sz-lesson-ui)), .sz-community-chrome) .sz-data {
+    display: flex;
+    flex: none;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: calc(3.2 * var(--sz-community-rem, 1rem));
+    height: calc(3.2 * var(--sz-community-rem, 1rem));
+    border-radius: 14px;
+    background: var(--parte-suave);
+    color: var(--parte);
+    font-weight: 900;
+    line-height: 1.05;
+  }
+  /* A CAPA de curso da mesa: o bloco na cor da parte com o número de aulas e o título em branco.
+     Com a imagem da autoria por baixo, uma sombra marinho do pé garante a leitura do título. */
+  :where(body:not(:has(.sz-lesson-ui)), .sz-community-chrome) .sz-capa {
+    position: relative;
+    isolation: isolate;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: calc(0.6 * var(--sz-community-rem, 1rem));
+    min-height: calc(8.3 * var(--sz-community-rem, 1rem));
+    overflow: hidden;
+    border-radius: 16px;
+    padding: calc(1 * var(--sz-community-rem, 1rem));
+    background: var(--parte, var(--topo));
+    color: var(--pen-cartao);
+  }
+  :where(body:not(:has(.sz-lesson-ui)), .sz-community-chrome) .sz-capa > img {
+    position: absolute;
+    inset: 0;
+    z-index: -2;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  :where(body:not(:has(.sz-lesson-ui)), .sz-community-chrome) .sz-capa:has(> img)::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: linear-gradient(
+      to top,
+      color-mix(in oklab, var(--topo) 90%, transparent),
+      color-mix(in oklab, var(--topo) 40%, transparent)
+    );
+  }
+  :where(body:not(:has(.sz-lesson-ui)), .sz-community-chrome) .sz-capa .sz-kicker {
+    color: color-mix(in oklab, var(--pen-cartao) 82%, var(--parte, var(--topo)));
+  }
+  :where(body:not(:has(.sz-lesson-ui)), .sz-community-chrome) .sz-capa :is(h2, h3) {
+    color: var(--pen-cartao);
+  }
+  /* O convite tracejado no tom da criança ("Sugerir uma atividade"). */
+  :where(body:not(:has(.sz-lesson-ui)), .sz-community-chrome) .sz-convite {
+    border: 1px dashed color-mix(in oklab, var(--parte) 45%, var(--card));
+    border-radius: 14px;
+    background: color-mix(in oklab, var(--parte) 6%, var(--card));
+  }
+  /* A linha verde de "Nenhuma decisão esperando por você.". */
+  :where(body:not(:has(.sz-lesson-ui)), .sz-community-chrome) .sz-linha-ok {
+    border-radius: 14px;
+    background: var(--ok-suave);
+    color: var(--ok);
+  }
+  /* O cartão chapado no tom da parte ("Na comunidade"): sem linha nem sombra. */
+  :where(body:not(:has(.sz-lesson-ui)), .sz-community-chrome) .sz-cartao-parte {
+    border-radius: 20px;
+    background: var(--parte-suave);
   }
   :where(body:not(:has(.sz-lesson-ui)), .sz-community-chrome) .sz-num {
     display: inline-flex;

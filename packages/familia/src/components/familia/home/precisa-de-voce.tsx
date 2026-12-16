@@ -1,5 +1,6 @@
 'use client'
 
+import type { AgeBand } from '@sistemazero/core/age-bands'
 import { ParentConsentChangesSchema } from '@sistemazero/core/consents'
 import { GuardianManagementViewSchema } from '@sistemazero/core/family-identity/guardian-management'
 import { maskFamilyInvitationEmail } from '@sistemazero/core/family-membership/nickname'
@@ -7,9 +8,12 @@ import { PedidosMuralDoResponsavelSchema } from '@sistemazero/core/mural/pedidos
 import { sessionFetch as fetch } from '@sistemazero/member-shell/lib/session-fetch'
 import { Image as ImageIcon, ShieldCheck, Tablet, UserRoundCheck } from 'lucide-react'
 import Link from 'next/link'
-import { useEffect, useState } from 'react'
+import { type ReactNode, useEffect, useState } from 'react'
 import { PURPOSE_LABELS } from '@/app/(app)/minha-familia/_components/consent-card'
 import { childHref } from '@/app/(app)/minha-familia/parent-routes'
+import { ChildAvatar } from '@/components/familia/child-tone'
+import { responsaveisHref } from '@/lib/familia-routes'
+import type { PendingDecision } from '@/lib/pending-decisions'
 
 export interface AparelhoPendente {
   profileId: string
@@ -64,7 +68,7 @@ async function lerPorFilho<T>(
  * do servidor; os pedidos do Mural de cada filho, das rotas que a página do filho já usa. Cada
  * leitura falha sozinha: o que não deu para ler não vira "nada pendente" escondido, só não entra.
  */
-export function PrecisaDeVoce({
+function PrecisaDeVoceAntigo({
   aparelhos,
   filhos,
   titulo = 'Precisa de você',
@@ -259,6 +263,152 @@ export function PrecisaDeVoce({
           ))}
         </ul>
       )}
+    </section>
+  )
+}
+
+type Antigo = Parameters<typeof PrecisaDeVoceAntigo>[0]
+
+/** As decisões já lidas no servidor (Início, Mesa da família, lote 2). */
+interface Lido {
+  items: readonly PendingDecision[]
+  /** A faixa e a foto de cada criança, para a bolinha na cor dela. */
+  criancas: readonly { id: string; band: AgeBand | null; photoUrl: string | null }[]
+}
+
+/**
+ * "Precisa de você". Com `items` (o Início da Mesa da família), as decisões já vêm lidas do
+ * servidor e nada é buscado aqui; sem `items` (Minha família, até o lote 3), o comportamento de
+ * antes, que lê no navegador.
+ */
+export function PrecisaDeVoce(props: Antigo | Lido) {
+  return 'items' in props ? <PrecisaDeVoceLido {...props} /> : <PrecisaDeVoceAntigo {...props} />
+}
+
+/** A frase de apoio do aparelho, pela ação que a área da família já escolheu. */
+const APARELHO_APOIO: Record<string, string> = {
+  'Preparar acesso': 'Gere um código e digite no aparelho da criança. Leva um minuto.',
+  'Renovar prazo': 'Renove para não interromper.',
+  'Renovar acesso': 'Renove ou autorize outro aparelho para a criança voltar a entrar.',
+}
+
+/** O nome da criança em negrito dentro da frase pronta ("Theo ainda não tem aparelho…"). */
+function comNome(frase: string, name: string): ReactNode {
+  const at = name ? frase.indexOf(name) : -1
+  if (at < 0) return frase
+  return (
+    <>
+      {frase.slice(0, at)}
+      <b>{name}</b>
+      {frase.slice(at + name.length)}
+    </>
+  )
+}
+
+function linhaDe(item: PendingDecision): {
+  key: string
+  frase: ReactNode
+  apoio: string
+  acao: string
+  href: string
+} {
+  switch (item.kind) {
+    case 'aparelho':
+      return {
+        key: `aparelho-${item.profileId}`,
+        frase: comNome(item.title, item.name),
+        apoio: APARELHO_APOIO[item.action] ?? 'Abra os aparelhos da criança para decidir.',
+        acao: item.action,
+        href: childHref(item.profileId, 'aparelhos'),
+      }
+    case 'mural':
+      return {
+        key: `mural-${item.profileId}-${item.pedidoId}`,
+        frase: (
+          <>
+            <b>{item.name}</b> pediu para mostrar “{item.titulo}” no Mural dos Criadores.
+          </>
+        ),
+        apoio: 'Você vê a capa antes de decidir.',
+        acao: 'Ver o pedido',
+        href: childHref(item.profileId, 'progresso'),
+      }
+    case 'autorizacao':
+      return {
+        key: `autorizacao-${item.profileId}-${item.purpose}`,
+        frase: (
+          <>
+            A autorização{' '}
+            <b>{PURPOSE_LABELS[item.purpose as keyof typeof PURPOSE_LABELS] ?? item.purpose}</b> de{' '}
+            {item.name} mudou.
+          </>
+        ),
+        apoio: 'Leia o que mudou e decida. Até lá, vale a sua escolha anterior.',
+        acao: 'Ler e decidir',
+        href: childHref(item.profileId, 'autorizacoes'),
+      }
+    case 'responsavel':
+      return {
+        key: `responsavel-${item.profileId}-${item.email}`,
+        frase: (
+          <>
+            <b>{item.email}</b> aceitou acompanhar {item.name}.
+          </>
+        ),
+        apoio: 'Confira o que a pessoa pode fazer.',
+        acao: 'Ver permissões',
+        href: responsaveisHref(item.profileId),
+      }
+  }
+}
+
+function PrecisaDeVoceLido({ items, criancas }: Lido) {
+  const byId = new Map(criancas.map((child) => [child.id, child]))
+  if (!items.length) return null
+  return (
+    <section
+      aria-labelledby="precisa-de-voce"
+      className="sz-card sz-parte-familia flex flex-col overflow-hidden"
+    >
+      <div className="flex items-center justify-between gap-3 bg-(--parte-suave) px-5 py-4">
+        <div className="flex min-w-0 flex-col gap-0.5">
+          <h2 id="precisa-de-voce" className="sz-h2 text-(--parte)">
+            Precisa de você
+          </h2>
+          <span className="sz-tinta-parte-escura text-[0.85rem]">
+            Só o que depende de uma decisão sua.
+          </span>
+        </div>
+        <span className="sz-tag bg-(--parte) text-(--pen-cartao)">
+          {items.length}
+          <span className="sr-only"> {items.length === 1 ? 'decisão' : 'decisões'}</span>
+        </span>
+      </div>
+      <ul className="flex flex-col px-5 pt-1 pb-2.5">
+        {items.map((item) => {
+          const linha = linhaDe(item)
+          const child = byId.get(item.profileId)
+          return (
+            <li
+              key={linha.key}
+              className="flex flex-wrap items-center gap-3.5 border-border border-t py-3.5 first:border-t-0"
+            >
+              <ChildAvatar
+                name={item.name}
+                band={child?.band ?? null}
+                photoUrl={child?.photoUrl ?? null}
+              />
+              <div className="flex min-w-0 flex-1 basis-52 flex-col gap-0.5">
+                <p className="[overflow-wrap:anywhere]">{linha.frase}</p>
+                <span className="text-[0.85rem] text-muted-foreground">{linha.apoio}</span>
+              </div>
+              <Link href={linha.href} prefetch={false} className="sz-btn-outline">
+                {linha.acao}
+              </Link>
+            </li>
+          )
+        })}
+      </ul>
     </section>
   )
 }

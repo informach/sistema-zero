@@ -94,6 +94,8 @@ export interface HomeData {
   next: NextLesson | null
   /** O próximo passo anotado ao parar ou no fim da aula; `null` sem anotação ou sem leitura. */
   nextStep: string | null
+  /** Onde e quando o próximo passo foi anotado ("Sua anotação na aula 4, sexta-feira"). */
+  nextStepNote: { lessonId: string | null; updatedAt: string } | null
   /** As trilhas do adulto (Realizador e livres), na ordem da autoria. */
   tracks: Read<LearnerTracksView>
   /** O catálogo do adulto ("Para você"). */
