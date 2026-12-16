@@ -105,12 +105,16 @@ export function FaiscaGameBar({
         className={cn(
           'min-h-14 min-w-0 items-center gap-2 rounded-[1.1rem] py-1.5 pr-3 pl-1.5 text-white sm:min-h-[4.25rem] sm:[@media(max-height:800px)]:min-h-14 sm:min-w-44 sm:flex-initial sm:gap-3 sm:rounded-[1.5rem] sm:pr-5 sm:pl-2',
           inGame ? 'hidden sm:flex' : 'flex flex-1',
+          plano && !inGame && 'max-[340px]:gap-1 max-[340px]:pr-1.5',
         )}
         style={{ background: ILHA, boxShadow: `0 5px 0 ${ILHA_ESCURA}` }}
       >
         {stop.number !== null ? (
           <span
-            className="sz-display grid size-11 shrink-0 place-items-center rounded-[0.9rem] bg-white text-2xl sm:size-[3.25rem] sm:rounded-[1.05rem] sm:text-[1.8rem]"
+            className={cn(
+              'sz-display grid size-11 shrink-0 place-items-center rounded-[0.9rem] bg-white text-2xl sm:size-[3.25rem] sm:rounded-[1.05rem] sm:text-[1.8rem]',
+              plano && !inGame && 'max-[340px]:size-8 max-[340px]:rounded-xl max-[340px]:text-xl',
+            )}
             style={{ color: ILHA }}
           >
             {stop.number}
