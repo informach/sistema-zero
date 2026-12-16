@@ -3,6 +3,7 @@ import { afterAll, beforeAll, describe, expect, test } from 'bun:test'
 import { randomUUID } from 'node:crypto'
 import { HubAccessCheckRequestSchema } from '@sistemazero/core/hub-access'
 import { eq } from 'drizzle-orm'
+import { AccessCheckService } from '../../src/application/access-check/access-check.service'
 import { HubAccessCheckService } from '../../src/application/access-check/hub-access-check.service'
 import { readProfileHubAccess } from '../../src/application/access-check/profile-hub-access'
 import { PURCHASE_FULFILLMENT_POLICY } from '../../src/domain/commerce/purchase-delivery'
@@ -107,7 +108,7 @@ describe.skipIf(!accessRightsDatabaseUrl)('mural por perfil, fonte e espaço rea
     ).toEqual(['mesma-chave'])
     expect(isClosed(await read(profileA))).toBe(true)
   })
-  test('o pacote da casa abre as Conversas e o Mural adultos, com origem confirmada e prazo atual', async () => {
+  test('o pacote da casa abre as ferramentas, as Conversas e o Mural adultos, com origem confirmada e prazo atual', async () => {
     const db = database.connection.db,
       at = Date.parse('2027-04-02T12:00:00Z')
     let now = at
@@ -182,6 +183,39 @@ describe.skipIf(!accessRightsDatabaseUrl)('mural por perfil, fonte e espaço rea
     ).toEqual([])
     expect(reads).toBe(0)
     expect((await read([familyId])).access.communities).toEqual([])
+    const account = randomUUID()
+    const tools = ['adult-estudio-completo', 'adult-molda', 'adult-pinta', 'adult-pensa']
+    const refs = [...tools, 'molda', 'adult-outro', 'adult-mural-dos-criadores']
+    const readTools = (
+      families = [familyId],
+      adult = account,
+      validFor = 1000,
+      adultTools = true,
+      profileId?: string,
+    ) => {
+      const service = new AccessCheckService(
+        { listActiveByUser: async () => [] },
+        clock,
+        undefined,
+        undefined,
+        {
+          reader: createHubAccessReader(db, clock),
+          authority: {
+            async adultCommunityScope() {
+              return {
+                op: 'adult_community_scope',
+                accountId: adult,
+                familyIds: families,
+                checkedAt: clock().toISOString(),
+                validUntil: new Date(now + validFor).toISOString(),
+              }
+            },
+          },
+        },
+      )
+      return service.executeQualified(account, refs, profileId, { adultTools })
+    }
+    expect((await readTools()).access.communities).toEqual([])
     await db.insert(purchaseSourcePeriods).values({
       sourceKind: source.kind,
       sourceId: source.id,
@@ -193,6 +227,20 @@ describe.skipIf(!accessRightsDatabaseUrl)('mural por perfil, fonte e espaço rea
     })
     expect((await read([randomUUID()])).access.communities).toEqual([])
     expect((await read([familyId], 'adult_account', [full], true)).access.communities).toEqual([])
+    expect((await readTools([familyId], account, 1000, false)).access.communities).toEqual([])
+    expect(
+      (await readTools([familyId], account, 1000, true, randomUUID())).access.communities,
+    ).toEqual([])
+    const paid = await readTools()
+    expect(paid.access.communities).toEqual(tools)
+    expect(paid.access.familyTool).toBe(true)
+    expect(paid.access.hasMaster).toBe(false)
+    expect(paid.nextChangeAt).toEqual(new Date(at + 1000))
+    expect(paid.coverage['adult-pinta']).toEqual(paid.nextChangeAt)
+    expect((await readTools([])).access.communities).toEqual([])
+    expect((await readTools([randomUUID()])).access.communities).toEqual([])
+    expect((await readTools([familyId], randomUUID())).access.communities).toEqual([])
+    expect((await readTools([familyId], account, 0)).access.communities).toEqual([])
     const answer = await read([randomUUID(), familyId])
     expect(answer.access.communities).toEqual([club, full])
     expect((await read([familyId], 'adult_account', [club])).access.communities).toEqual([club])
@@ -200,14 +248,17 @@ describe.skipIf(!accessRightsDatabaseUrl)('mural por perfil, fonte e espaço rea
     expect((await read([familyId], 'learner_profile')).access.communities).toEqual([])
     expect(answer.validUntil).toEqual(new Date(at + 1000).toISOString())
     now = at + 900
+    expect((await readTools()).nextChangeAt).toEqual(end)
     expect((await read([familyId])).validUntil).toEqual(end.toISOString())
     now = at + 1500
+    expect((await readTools()).access.communities).toEqual([])
     expect((await read([familyId])).access.communities).toEqual([])
     now = at
     await db
       .update(accessGrantSources)
       .set({ state: 'revoked', version: 2 })
       .where(eq(accessGrantSources.id, source.id))
+    expect((await readTools()).access.communities).toEqual([])
     expect((await read([familyId])).access.communities).toEqual([])
   })
 })
