@@ -6064,6 +6064,18 @@ const config: GatewayConfigInput = {
       maxBodyBytes: SMALL_JSON_BODY_BYTES,
       rateLimit: { max: 60, windowMs: 60_000, by: 'principal' },
     },
+    // Mesa da família, lote 5 (16/12/2026): o AUTOR apaga a própria resposta (apagamento lógico;
+    // o Hub confere que é o autor e devolve a marca "Resposta apagada"). Sem corpo.
+    {
+      id: 'hub-comment-delete',
+      methods: ['DELETE'],
+      pathPattern: '/hub/comments/:id',
+      service: 'hub',
+      auth: { required: true, mode: 'any', strategies: ['jwt'] },
+      authorize: { statuses: ['active'] },
+      transforms: hubInternalTransforms,
+      rateLimit: { max: 60, windowMs: 60_000, by: 'principal' },
+    },
     ...communityAgreementsGatewayRoutes(hubInternalTransforms),
     {
       id: 'hub-thread-react-add',

@@ -1,6 +1,6 @@
 import type { AgeBand } from '@sistemazero/core/age-bands'
 import { isInstitutionGrade } from '@sistemazero/core/institutions'
-import { and, asc, desc, eq, inArray, isNull, max, or, type SQL, sql } from 'drizzle-orm'
+import { and, asc, count, desc, eq, gt, inArray, isNull, max, or, type SQL, sql } from 'drizzle-orm'
 import {
   CommentNotFoundError,
   ConcurrencyConflictError,
@@ -16,12 +16,15 @@ import {
 import type {
   CreateCommentInput,
   CreateThreadInput,
+  DeleteOwnCommentInput,
+  DeleteOwnCommentOutcome,
   FirstVisibleCommentsOpts,
   ListCommentsOpts,
   ListThreadsOpts,
 } from '../../../domain/ports/thread-repository.port'
 import type { Comment, Thread } from '../../../domain/thread/thread'
 import { COMMENT_HIDDEN_BY_MOVE } from '../../../domain/thread/thread'
+import { deleteOwnCommentInTransaction } from './comment-author-delete'
 import { assertCommunityAgreementOn } from './community-agreements.repository'
 import { lockContentThread } from './content-lock'
 import type { Database } from './db'
@@ -36,7 +39,12 @@ import {
 } from './general-subject-context'
 import { ownMuralBandFilter } from './mural-band-filter.sql'
 import { type CommentRow, channels, comments, spaces, type ThreadRow, threads } from './schema'
-import { DrizzleThreadRepository, firstVisibleCommentFilters } from './thread.repository'
+import {
+  authorDeletedWithReplies,
+  commentPage,
+  DrizzleThreadRepository,
+  firstVisibleCommentFilters,
+} from './thread.repository'
 
 const toThread = (r: ThreadRow): Thread => ({
   ...r,
@@ -150,6 +158,36 @@ export class DrizzleGeneralThreadRepository extends DrizzleThreadRepository {
         )
         .groupBy(threads.channelId)
       for (const row of rows) if (row.last) result.set(row.id, row.last)
+      return result
+    })
+  }
+  override async unreadCountByChannel(
+    since: ReadonlyMap<string, Date>,
+    cap: number,
+    context?: HubActorIdentityContext,
+    muralBand?: AgeBand,
+  ): Promise<Map<string, number>> {
+    return withGeneralHubOperation(this.generalDb, context, undefined, async (scope) => {
+      const result = new Map<string, number>()
+      if (since.size === 0) return result
+      await scope.budget()
+      // Uma consulta agrupada para a lista de canais (nunca uma por canal).
+      const rows = await scope.tx
+        .select({ id: threads.channelId, n: count() })
+        .from(threads)
+        .where(
+          and(
+            eq(threads.status, 'visible'),
+            muralBand ? eq(threads.publishedKidsBand, muralBand) : undefined,
+            or(
+              ...[...since].map(([channelId, at]) =>
+                and(eq(threads.channelId, channelId), gt(threads.lastActivityAt, at)),
+              ),
+            ),
+          ),
+        )
+        .groupBy(threads.channelId)
+      for (const row of rows) if (row.n > 0) result.set(row.id, Math.min(Number(row.n), cap))
       return result
     })
   }
@@ -357,6 +395,31 @@ export class DrizzleGeneralThreadRepository extends DrizzleThreadRepository {
       },
     )
   }
+  /**
+   * O autor apaga a própria resposta (Mesa da família, lote 5). Só o sujeito do vínculo: a
+   * equipe, que o `withGeneralContentEdit` deixa editar, apaga pela moderação, nunca por aqui.
+   */
+  override async deleteOwnComment(input: DeleteOwnCommentInput): Promise<DeleteOwnCommentOutcome> {
+    return withGeneralContentEdit(
+      this.generalDb,
+      input.context,
+      { kind: 'comment', id: input.commentId },
+      async (scope, binding) => {
+        if (!sameHubSubject(scope.subject, binding))
+          throw new HubSubjectClassificationRequiredError()
+        await scope.budget()
+        return deleteOwnCommentInTransaction(scope.tx, {
+          commentId: input.commentId,
+          expectedChannelId: input.expectedChannelId,
+          now: input.now,
+          author: {
+            authorId: binding.subjectId,
+            authorAccountId: binding.creatorAccountSnapshotId,
+          },
+        })
+      },
+    )
+  }
   override async listByAuthor(
     authorId: string,
     limit: number,
@@ -384,7 +447,7 @@ export class DrizzleGeneralThreadRepository extends DrizzleThreadRepository {
   override async listThreads(
     channelId: string,
     opts: ListThreadsOpts,
-  ): Promise<{ items: Thread[]; hasMore: boolean }> {
+  ): Promise<{ items: Thread[]; hasMore: boolean; total?: number }> {
     return withGeneralHubOperation(this.generalDb, opts.context, opts.viewerId, async (scope) => {
       const vis =
         or(
@@ -414,7 +477,21 @@ export class DrizzleGeneralThreadRepository extends DrizzleThreadRepository {
         filters.push(
           sql`${threads.authorId} in(select wp.profile_id from hub.wall_participants wp where wp.space_id=${opts.participantsOfSpace}::uuid)`,
         )
+      // "Sem resposta" (lote 5): combina com "Os meus" e com a ordem.
+      if (opts.unansweredOnly) filters.push(eq(threads.commentCount, 0))
       const challenge = filters.length > 0 ? and(...filters) : undefined
+      // O total da lista inteira (Tema do mês, lote 5): os mesmos filtros, sem cursor nem limite.
+      let total: number | undefined
+      if (opts.countTotal) {
+        await scope.budget()
+        const [row] = await scope.tx
+          .select({ n: count() })
+          .from(threads)
+          .where(and(eq(threads.channelId, channelId), vis, challenge))
+        total = Number(row?.n ?? 0)
+      }
+      const withTotal = <T extends object>(page: T) =>
+        total === undefined ? page : { ...page, total }
       const sort = opts.sort ?? 'activity'
       if (sort !== 'activity') {
         // Filtros do Mural ("Novidades" e "Mais jogados"): ordem ÚNICA, sem puxar os
@@ -445,14 +522,14 @@ export class DrizzleGeneralThreadRepository extends DrizzleThreadRepository {
           .where(and(...where))
           .orderBy(...order)
           .limit(opts.limit + 1)
-        return {
+        return withTotal({
           items: await projectGeneralSubjects(
             scope.tx,
             'thread',
             rows.slice(0, opts.limit).map(toThread),
           ),
           hasMore: rows.length > opts.limit,
-        }
+        })
       }
       // Página 1 (sem cursor): os FIXADOS vêm primeiro (sempre visíveis).
       const pinned =
@@ -487,10 +564,10 @@ export class DrizzleGeneralThreadRepository extends DrizzleThreadRepository {
 
       const hasMore = rows.length > opts.limit
       const page = rows.slice(0, opts.limit)
-      return {
+      return withTotal({
         items: await projectGeneralSubjects(scope.tx, 'thread', [...pinned, ...page].map(toThread)),
         hasMore,
-      }
+      })
     })
   }
   override async listComments(
@@ -511,24 +588,25 @@ export class DrizzleGeneralThreadRepository extends DrizzleThreadRepository {
           ),
         ) as SQL,
       ]
+      // Mesa da família, lote 5: a resposta que o autor apagou e que ainda tem resposta visível
+      // entra como marca ("Resposta apagada"), só quando a leitura pede.
+      if (opts.includeAuthorDeleted) where[1] = or(where[1], authorDeletedWithReplies) as SQL
       where.push(sql`${comments.movedAt} is null`)
       if (opts.participantsOfSpace)
         where.push(
           sql`${comments.authorId} in(select wp.profile_id from hub.wall_participants wp where wp.space_id=${opts.participantsOfSpace}::uuid)`,
         )
-      if (opts.after) {
-        // ISO + cast pelo mesmo motivo da listagem de tópicos: `Date` cru num `sql` quebra
-        // no postgres.js, e o "Carregar mais respostas" morria na 2ª página.
-        where.push(
-          sql`(${comments.createdAt}, ${comments.id}) > (${opts.after.t.toISOString()}::timestamptz, ${opts.after.id}::uuid)`,
-        )
-      }
+      // ISO + cast pelo mesmo motivo da listagem de tópicos: `Date` cru num `sql` quebra
+      // no postgres.js, e o "Carregar mais respostas" morria na 2ª página. `desc` (lote 5) pagina
+      // pelo `before`; o `after` crescente continua igual.
+      const page = commentPage(opts)
+      where.push(...page.where)
       await scope.budget()
       const rows = await scope.tx
         .select()
         .from(comments)
         .where(and(...where))
-        .orderBy(asc(comments.createdAt), asc(comments.id))
+        .orderBy(...page.orderBy)
         .limit(opts.limit + 1)
       const hasMore = rows.length > opts.limit
       return {

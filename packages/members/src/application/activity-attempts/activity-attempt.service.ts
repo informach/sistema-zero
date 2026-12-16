@@ -71,6 +71,7 @@ import {
   ActivityAccessUnavailableError,
   ActivityRevisionWithdrawnError,
 } from '../../domain/activity-library/errors'
+import type { ActivityMeasurementView } from '../../domain/activity-measurements/measurements'
 import type { AttemptObjectLicenses } from '../../domain/ports/activity-attempt-objects.port'
 import type { ActivityCatalogueReader } from '../../domain/ports/activity-catalogue.port'
 import type {
@@ -89,6 +90,7 @@ import type { WorkContinuityService } from '../access-rights/work-continuity.ser
 import type { LearnerGateSubject } from '../learning/lesson-section-gate'
 import { activityCatalogueQuery, qualifyCataloguePage } from './catalogue-page'
 
+type AccessReader = { decide(input: LearnerAccessDecisionRequest): Promise<AccessDecision> }
 type Library = Pick<DrizzleActivityLibraryRepository, 'pinnedRevision'>
 /** A transação da operação da criança (a mesma que `inLearnerOperation` entrega). */
 type AttemptTx = Parameters<
@@ -228,7 +230,7 @@ export class ActivityAttemptService {
       repository: Repository
       library: Library
       catalogue: ActivityCatalogueReader
-      access: { decide(input: LearnerAccessDecisionRequest): Promise<AccessDecision> }
+      access: AccessReader & { forLibraryPage?(): AccessReader }
       continuity?: Pick<WorkContinuityService, 'prepareStart'>
       rules: ActivityRuleSource
       evaluator: ActivityObjectiveEvaluator | null
@@ -327,10 +329,11 @@ export class ActivityAttemptService {
   ): Promise<LearnerLibraryPage> {
     const learner = await this.learner(input)
     const page = await this.deps.catalogue.libraries(learner, activityCatalogueQuery(rawQuery))
+    const access = this.deps.access.forLibraryPage?.() ?? this.deps.access
     const cards = await qualifyCataloguePage(
       page.items,
       async (library): Promise<LearnerLibraryCard | null> => {
-        const license = await this.readLicense(learner, library.libraryId)
+        const license = await this.resolveLicense(learner, library.libraryId, access)
         return license ? { ...library, libraryLicenseId: license } : null
       },
     )
@@ -343,8 +346,16 @@ export class ActivityAttemptService {
    * licença. Indisponível nunca vira "sem licença". Serve ao catálogo e ao "Para fazer".
    */
   async readLicense(learner: ActivityLearner, libraryId: string): Promise<string | null> {
+    return this.resolveLicense(learner, libraryId, this.deps.access)
+  }
+
+  private async resolveLicense(
+    learner: ActivityLearner,
+    libraryId: string,
+    access: AccessReader,
+  ): Promise<string | null> {
     learner.assertCurrent()
-    const decision = await this.deps.access.decide({
+    const decision = await access.decide({
       actor: learner.actor,
       resource: { kind: 'activity_library', libraryId, catalogAudience: 'family' },
       action: 'read',
@@ -416,17 +427,38 @@ export class ActivityAttemptService {
   }
 
   async get(input: ActivityLearnerInput, attemptId: string): Promise<ActivityPlayerView> {
-    return (await this.readAuthorized(input, attemptId)).view
+    const { learner, attempt } = await this.authorizedAttempt(input, attemptId)
+    const view = await this.view(learner, attempt)
+    learner.assertCurrent()
+    return view
   }
 
   /** Same original Study/access window for consumers that must persist after the read. */
-  async readAuthorized(input: ActivityLearnerInput, attemptId: string) {
+  private async authorizedAttempt(input: ActivityLearnerInput, attemptId: string) {
     const learner = await this.learner(input)
     const attempt = await this.own(learner, attemptId)
     await this.allowed(learner, attempt.libraryId, 'read', attempt.id)
-    const view = await this.view(learner, attempt)
     learner.assertCurrent()
-    return { learner, view }
+    return { learner, attempt }
+  }
+
+  /** Para os contadores bastam a variante e as etapas. Evita ler projetos,
+   * evidências e interações e recalcular a conclusão a cada lote. */
+  async readForMeasurement(
+    input: ActivityLearnerInput,
+    attemptId: string,
+  ): Promise<{ learner: ActivityLearner; view: ActivityMeasurementView }> {
+    const { learner, attempt } = await this.authorizedAttempt(input, attemptId)
+    const { content } = await this.readContent(attempt)
+    learner.assertCurrent()
+    return {
+      learner,
+      view: {
+        attempt: toAttemptView(attempt),
+        content,
+        steps: attempt.policy.steps.map(({ stepId, stage }) => ({ stepId, stage })),
+      },
+    }
   }
 
   // ── Começar, recomeçar, trocar variante ─────────────────────────────────────────────────
@@ -1431,9 +1463,7 @@ export class ActivityAttemptService {
     }
   }
 
-  async view(learner: ActivityLearner, attempt: AttemptRecord): Promise<ActivityPlayerView> {
-    learner.assertCurrent()
-    if (attempt.profileId !== learner.profileId) throw attemptErrors.notFound()
+  private async readContent(attempt: AttemptRecord) {
     const pinned = await this.pinned(attempt.revisionId)
     if (pinned.revision.withdrawal?.blocksExecution) throw new ActivityRevisionWithdrawnError()
     const deferFeedback =
@@ -1442,6 +1472,13 @@ export class ActivityAttemptService {
       revealAssessmentHints: !deferFeedback,
     })
     if (!content) throw new ActivityAccessDeniedError()
+    return { pinned, content, deferFeedback }
+  }
+
+  async view(learner: ActivityLearner, attempt: AttemptRecord): Promise<ActivityPlayerView> {
+    learner.assertCurrent()
+    if (attempt.profileId !== learner.profileId) throw attemptErrors.notFound()
+    const { pinned, content, deferFeedback } = await this.readContent(attempt)
     const { facts, revisions, evidence, interactions } = await this.facts(attempt, true)
     const decision = decideAttemptCompletion(attempt.policy, facts)
     const missing = decision.kind === 'complete' ? [] : decision.missing

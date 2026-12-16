@@ -5,6 +5,7 @@ import {
   type LearnerLibraryAccessSchema,
 } from '@sistemazero/core/activity-attempts'
 import type { LearnerActivityContent } from '@sistemazero/core/activity-library'
+import { EsperaDaFaixa } from '@sistemazero/member-shell/components/estados/estados-da-faixa'
 import { sessionFetch as fetch } from '@sistemazero/member-shell/lib/session-fetch'
 import { Button } from '@sistemazero/ui/button'
 import { Puzzle } from 'lucide-react'
@@ -181,9 +182,14 @@ export function ActivitySheet(props: {
   if (!sheet || !home)
     return (
       <KidsBand tone="creme">
-        <p role="status" aria-busy="true">
-          Abrindo a atividade...
-        </p>
+        <EsperaDaFaixa
+          ferramenta="jogo"
+          padrao={
+            <p role="status" aria-busy="true">
+              Abrindo a atividade...
+            </p>
+          }
+        />
       </KidsBand>
     )
   const open = home.attempts.find(

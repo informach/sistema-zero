@@ -57,7 +57,7 @@ test('retomar: o Continuar abre o trabalho e as criações aparecem com a ferram
     creations: [{ items: [homeCreation], complete: true }],
   })
   expect(view.getByRole('link', { name: 'Continuar' }).getAttribute('href')).toBe(homeCreation.href)
-  expect(view.getByRole('heading', { name: 'Suas criações' })).toBeTruthy()
+  expect(view.getByRole('heading', { name: 'Minhas criações' })).toBeTruthy()
   const blocos = view.getByRole('navigation', { name: 'Escolha o que fazer' })
   expect(blocos.querySelectorAll('a')).toHaveLength(3)
 })
@@ -73,7 +73,7 @@ test('canvas do Início: a novidade vem depois das portas e antes das criações
     { novidade, aviso: true },
   )
   const novidadeH = view.getByRole('heading', { name: 'Novidade!' })
-  const criacoes = view.getByRole('heading', { name: 'Suas criações' })
+  const criacoes = view.getByRole('heading', { name: 'Minhas criações' })
   const portas = view.getByRole('navigation', { name: 'Escolha o que fazer' })
   const depois = (a: Node, b: Node) =>
     Boolean(a.compareDocumentPosition(b) & Node.DOCUMENT_POSITION_FOLLOWING)
@@ -97,7 +97,7 @@ test('canvas do Início: primeira vez sem novidade, mesmo com uma no ar', () => 
 
 test('canvas do Início: sem criações, a prateleira convida a fazer a primeira', () => {
   const view = renderHome({ ...emptyHome(), courses: [homeCourse(1, 'aula-2')] })
-  expect(view.getByRole('heading', { name: 'Suas criações' })).toBeTruthy()
+  expect(view.getByRole('heading', { name: 'Minhas criações' })).toBeTruthy()
   expect(view.getByRole('link', { name: /Faça sua primeira criação/ }).getAttribute('href')).toBe(
     '/criar',
   )

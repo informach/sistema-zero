@@ -1,3 +1,3 @@
 import { shell } from '@/server/shell'
 
-export const { PATCH } = shell.routes.hubComment
+export const { PATCH, DELETE } = shell.routes.hubComment

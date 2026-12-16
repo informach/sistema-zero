@@ -83,6 +83,7 @@ import type {
   HubPage,
   HubResolvedAttachment,
   HubSpaceView,
+  HubThreadPage,
   HubThreadSort,
   HubThreadView,
   LeagueMeView,
@@ -130,6 +131,7 @@ import type {
 import { clientForwardHeaders, type GatewayModule, type GatewayResponse } from './gateway'
 import { pageSellableStatus } from './page-sellable'
 import { createPensaClient } from './pensa-client'
+import { createPensaReadonlyClient } from './pensa-readonly'
 import type { AuthTokens } from './session'
 
 const enc = encodeURIComponent
@@ -1191,6 +1193,7 @@ export function createMembersClient(
       return creativeToolsAccessReadonlyCached()
     },
     ...createPensaClient(gw, audience),
+    ...createPensaReadonlyClient(gw, audience),
     /**
      * Consome 1 crédito de IA da CONTA (quota diária + mensal, keyada no members
      * pelos headers confiáveis — irmãos da mesma conta kids dividem o teto).
@@ -2202,8 +2205,10 @@ export function createHubClient(gw: GatewayModule, opts: { audience: MembersAudi
         authors?: readonly string[]
         /** O cartão do Mural do Construtor: o primeiro comentário visível de cada post (em lote). */
         primeiroComentario?: boolean
+        /** "Sem resposta" (Comunidade do Família, lote 5): só os tópicos sem comentário. */
+        semResposta?: boolean
       } = {},
-    ): Promise<GatewayResponse<HubPage<HubThreadView>>> {
+    ): Promise<GatewayResponse<HubThreadPage>> {
       return gw.gatewayFetch(`/hub/channels/${enc(channelId)}/threads`, {
         // `challenge` = prateleira do Desafio do mês (`m:YYYY-MM`) — só posts com a tag.
         query: {
@@ -2215,6 +2220,7 @@ export function createHubClient(gw: GatewayModule, opts: { audience: MembersAudi
           mine: params.mine ? '1' : undefined,
           authors: params.authors ? params.authors.join(',') : undefined,
           primeiroComentario: params.primeiroComentario ? '1' : undefined,
+          semResposta: params.semResposta ? '1' : undefined,
         },
       })
     },
@@ -2271,10 +2277,24 @@ export function createHubClient(gw: GatewayModule, opts: { audience: MembersAudi
     },
     listComments(
       threadId: string,
-      params: { after?: string; limit?: number } = {},
+      params: {
+        after?: string
+        limit?: number
+        /** Mesa da família, lote 5: `desc` = "Mais recentes", paginado por `before`. */
+        order?: 'asc' | 'desc'
+        before?: string
+        /** Mostra a resposta apagada pelo autor que ainda tem resposta (`deleted: true`). */
+        apagadas?: boolean
+      } = {},
     ): Promise<GatewayResponse<HubPage<HubCommentView>>> {
       return gw.gatewayFetch(`/hub/threads/${enc(threadId)}/comments`, {
-        query: { after: params.after, limit: params.limit },
+        query: {
+          after: params.after,
+          limit: params.limit,
+          order: params.order,
+          before: params.before,
+          apagadas: params.apagadas ? '1' : undefined,
+        },
       })
     },
     createComment(
@@ -2292,6 +2312,10 @@ export function createHubClient(gw: GatewayModule, opts: { audience: MembersAudi
         method: 'PATCH',
         body: { body, version },
       })
+    },
+    /** Mesa da família, lote 5: o autor apaga a própria resposta (devolve a resposta apagada). */
+    deleteComment(id: string): Promise<GatewayResponse<HubCommentView>> {
+      return gw.gatewayFetch(`/hub/comments/${enc(id)}`, { method: 'DELETE' })
     },
     react(
       target: 'thread' | 'comment',

@@ -214,6 +214,7 @@ export async function createApplication(env: Env): Promise<Application> {
     accessResolution,
     readStateRepo,
     threadRepo,
+    () => new Date(),
   )
   const threadService = new ThreadService(
     communityRead,

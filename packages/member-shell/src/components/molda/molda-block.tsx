@@ -40,6 +40,7 @@ import { measureMoldaLessonGlb } from '../../lib/molda-lesson-glb'
 import { PendingLearningOperation } from '../../lib/pending-learning-operation'
 import { requestPersistentStorage } from '../../lib/persistent-storage'
 import type { MoldaBlock, MoldaStateView, MoldaSubmissionResultView } from '../../lib/types'
+import { EsperaDaFaixa, NaoAbriuDaFaixa } from '../estados/estados-da-faixa'
 import { useLessonCopy } from '../lesson-copy-context'
 import {
   LessonDraftStatus,
@@ -717,17 +718,25 @@ function MoldaBlockSession({
         )}
       >
         {loadError ? (
-          <div className="flex h-full flex-col items-center justify-center gap-3 p-6 text-center text-sm text-muted-foreground">
-            <p>{molda.naoAbriu}</p>
-            <Button
-              type="button"
-              size="sm"
-              variant="outline"
-              onClick={() => setLoadAttempt((attempt) => attempt + 1)}
-            >
-              Tentar novamente
-            </Button>
-          </div>
+          <NaoAbriuDaFaixa
+            ferramenta="molda"
+            titulo="Seu modelo não abriu"
+            detalhe="Ele continua guardado."
+            tentarDeNovo={() => setLoadAttempt((attempt) => attempt + 1)}
+            padrao={
+              <div className="flex h-full flex-col items-center justify-center gap-3 p-6 text-center text-sm text-muted-foreground">
+                <p>{molda.naoAbriu}</p>
+                <Button
+                  type="button"
+                  size="sm"
+                  variant="outline"
+                  onClick={() => setLoadAttempt((attempt) => attempt + 1)}
+                >
+                  Tentar novamente
+                </Button>
+              </div>
+            }
+          />
         ) : ready && MoldaLesson ? (
           <MoldaLesson
             presentation={creatorPresentation.presentation}
@@ -742,9 +751,15 @@ function MoldaBlockSession({
             onUnreadableDraft={setIlegivel}
           />
         ) : (
-          <div className="flex h-full items-center justify-center gap-2 text-sm text-muted-foreground">
-            <Spinner /> {molda.abrindo}
-          </div>
+          <EsperaDaFaixa
+            ferramenta="molda"
+            zappy
+            padrao={
+              <div className="flex h-full items-center justify-center gap-2 text-sm text-muted-foreground">
+                <Spinner /> {molda.abrindo}
+              </div>
+            }
+          />
         )}
       </div>
 

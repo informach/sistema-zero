@@ -18,6 +18,7 @@ import { pensaIdeaStudioPath } from '../../lib/pensa-idea'
 import { navigatePensaMission, pensaMissionPath } from '../../lib/pensa-next-mission'
 import { createPensaPintaDrawings } from '../../lib/pensa-pinta-drawings'
 import { notePensaRestoreFromView, sendPensaWithSourcePause } from '../../lib/pensa-restore-pending'
+import { NaoAbriuDaFaixa } from '../estados/estados-da-faixa'
 import { ZappyOuvirButton } from '../zappy-ouvir-button'
 import { EMBEDDED_APP_FRAME, EmbeddedAppLoadingBody } from './embedded-app-loading'
 import { useFocusMode } from './focus-mode'
@@ -256,7 +257,11 @@ export function PensaClient({
   return (
     <div className={EMBEDDED_APP_FRAME}>
       {loadError ? (
-        <PensaLoadError kids={audience === 'kids'} onRetry={() => void load()} />
+        <NaoAbriuDaFaixa
+          ferramenta="pensa"
+          tentarDeNovo={() => void load()}
+          padrao={<PensaLoadError kids={audience === 'kids'} onRetry={() => void load()} />}
+        />
       ) : module ? (
         <CreatorPresentationProvider value={presentation}>
           <CreatorPresentationActionsProvider value={presentationControls ?? null}>
@@ -283,7 +288,7 @@ export function PensaClient({
           </CreatorPresentationActionsProvider>
         </CreatorPresentationProvider>
       ) : (
-        <EmbeddedAppLoadingBody label="Carregando o Pensa…" />
+        <EmbeddedAppLoadingBody label="Carregando o Pensa…" ferramenta="pensa" />
       )}
     </div>
   )

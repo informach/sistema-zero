@@ -2,7 +2,9 @@ import { ZappyOuvirButton } from '@sistemazero/member-shell/components/zappy-ouv
 import { Mail } from 'lucide-react'
 import { redirect } from 'next/navigation'
 import { ConstrutorTopo } from '@/components/kids/explorador/explorador-parts'
+import { FaiscaPedacoNaoVeio } from '@/components/kids/faisca/faisca-estados'
 import { FaiscaCabecalho } from '@/components/kids/faisca/faisca-parts'
+import { HomeRetry } from '@/components/kids/home/home-retry'
 import { KidsBand } from '@/components/kids/kids-band'
 import { KidsPageHeader } from '@/components/kids/kids-page-header'
 import { KidsSectionHeader } from '@/components/kids/kids-section-header'
@@ -74,10 +76,14 @@ export default async function RecadosPage() {
             initialNextCursor={res.body?.nextCursor ?? null}
             visual={visual}
           />
+        ) : visual === 'faisca' ? (
+          // Estados da Faísca (16/12/2026): o cartão com o Zappy e um botão de verdade.
+          <FaiscaPedacoNaoVeio titulo="Seus recados não vieram agora." ouvir />
         ) : (
-          <p role="status" className="fx-carta-plana p-5 font-bold">
-            Não conseguimos abrir seus recados agora. Abra esta página de novo para tentar.
-          </p>
+          <div role="status" className="fx-carta-plana flex flex-col items-start gap-3 p-5">
+            <p className="font-bold">Não conseguimos abrir seus recados agora.</p>
+            <HomeRetry />
+          </div>
         )}
         {visual === 'faisca' ? null : (
           <section

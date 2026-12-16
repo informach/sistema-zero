@@ -54,6 +54,7 @@ import { createStudioCloudTransport } from '../../lib/studio-cloud-transport'
 import { authorizeJavaScriptCreation } from '../../lib/studio-javascript-creation'
 import { studioPresentationForTier } from '../../lib/studio-presentation'
 import { ArquipelagoProFrame } from '../arquipelago-pro-frame'
+import { NaoAbriuDaFaixa } from '../estados/estados-da-faixa'
 import { EMBEDDED_STUDIO_FRAME, EmbeddedAppLoadingBody } from './embedded-app-loading'
 import { PensaMissionBlocked } from './pensa-mission-blocked'
 import { StudioFullEditor } from './studio-full-editor'
@@ -842,18 +843,24 @@ export function StudioFullClient({
           </div>
         </div>
       ) : loadError ? (
-        <div className="grid h-full place-items-center p-6 text-center">
-          <div className="flex max-w-sm flex-col items-center gap-3">
-            <p className="font-semibold">Não consegui carregar o Estúdio.</p>
-            <button
-              type="button"
-              onClick={() => void loadStudio()}
-              className="inline-flex min-h-11 items-center gap-2 rounded-full bg-primary px-4 font-bold text-primary-foreground"
-            >
-              <RefreshCw className="size-4" /> Tentar de novo
-            </button>
-          </div>
-        </div>
+        <NaoAbriuDaFaixa
+          ferramenta="estudio"
+          tentarDeNovo={() => void loadStudio()}
+          padrao={
+            <div className="grid h-full place-items-center p-6 text-center">
+              <div className="flex max-w-sm flex-col items-center gap-3">
+                <p className="font-semibold">Não consegui carregar o Estúdio.</p>
+                <button
+                  type="button"
+                  onClick={() => void loadStudio()}
+                  className="inline-flex min-h-11 items-center gap-2 rounded-full bg-primary px-4 font-bold text-primary-foreground"
+                >
+                  <RefreshCw className="size-4" /> Tentar de novo
+                </button>
+              </div>
+            </div>
+          }
+        />
       ) : openingProject === 'error' ? (
         <div className="grid h-full place-items-center p-6 text-center">
           <div className="flex max-w-md flex-col gap-3">
@@ -887,7 +894,7 @@ export function StudioFullClient({
           </div>
         </div>
       ) : openingProject === 'loading' ? (
-        <EmbeddedAppLoadingBody label="Abrindo seu jogo…" />
+        <EmbeddedAppLoadingBody label="Abrindo seu jogo…" ferramenta="estudio" />
       ) : // Espera do guia da tarefa (deep link do Pensa) e espera do pacote viram
       // UMA só: os dois correm em paralelo, e mostrar dois textos diferentes em
       // sequência fazia `/estudio?missao=` ter uma tela a mais.
@@ -895,7 +902,7 @@ export function StudioFullClient({
       // nova NÃO troca o editor pela tela de carregamento: canvas, desfazer e posição ficam
       // (ver `useStudioTaskHandoff`).
       (taskHandoffStatus === 'loading' && !taskHandoff) || mod === null ? (
-        <EmbeddedAppLoadingBody label="Carregando o Estúdio…" />
+        <EmbeddedAppLoadingBody label="Carregando o Estúdio…" ferramenta="estudio" />
       ) : (
         // A moldura é BLOCO e a lista/o editor se dimensionam por `h-full`; o Provider
         // não é elemento DOM, então nada entra no fluxo. A região viva do selo fica no

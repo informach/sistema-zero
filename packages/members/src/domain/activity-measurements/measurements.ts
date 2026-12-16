@@ -5,6 +5,10 @@ import type {
 import { ValidationError } from '@sistemazero/core/errors'
 import { localDateSaoPaulo } from '../gamification/gamification'
 
+export type ActivityMeasurementView = Pick<ActivityPlayerView, 'attempt' | 'content'> & {
+  readonly steps: readonly Pick<ActivityPlayerView['steps'][number], 'stepId' | 'stage'>[]
+}
+
 /**
  * Medição agregada do Jogo de Treino (estudo de 04/12/2026): contadores por revisão, variante,
  * etapa, dia e "depois de concluir". Nunca leva o perfil, a tentativa nem a família: a equipe
@@ -30,7 +34,7 @@ export type ActivityMeasurementCounter = Readonly<{
  * jogar) e soma por etapa. A tentativa já foi autorizada por quem chamou.
  */
 export function measurementCounters(
-  view: ActivityPlayerView,
+  view: ActivityMeasurementView,
   command: ActivityMeasurementsCommand,
   now: Date,
 ): readonly ActivityMeasurementCounter[] {

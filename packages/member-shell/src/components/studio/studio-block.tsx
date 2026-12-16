@@ -95,6 +95,7 @@ import type {
   StudioStateView,
   StudioSubmissionResultView,
 } from '../../lib/types'
+import { EsperaDaFaixa, NaoAbriuDaFaixa } from '../estados/estados-da-faixa'
 import { useLessonCopy } from '../lesson-copy-context'
 import {
   LessonDraftStatus,
@@ -390,10 +391,16 @@ function BoundLessonStudioBlockView(props: Props) {
       </div>
     )
   return (
-    <div role="status" className="flex items-center justify-center gap-2 p-6">
-      <Spinner />
-      Abrindo seu projeto…
-    </div>
+    <EsperaDaFaixa
+      ferramenta="estudio"
+      zappy
+      padrao={
+        <div role="status" className="flex items-center justify-center gap-2 p-6">
+          <Spinner />
+          Abrindo seu projeto…
+        </div>
+      }
+    />
   )
 }
 
@@ -1569,6 +1576,33 @@ function LessonStudioBlockView({
             persistence={persistence}
             blockUnloadWhenDirty={false}
           />
+        ) : seedLoadFailed && !seedLoadFailure?.storageRecovery && !seedLoadFailure?.recovery ? (
+          // Sem cópia a recuperar: na Faísca, a peça "não abriu" (estados da Faísca, 16/12/2026).
+          <NaoAbriuDaFaixa
+            ferramenta="estudio"
+            titulo="Seu jogo não abriu"
+            detalhe="Ele continua guardado."
+            tentarDeNovo={() => {
+              if (admission && !admission.bound && onAdmissionRetry) onAdmissionRetry()
+              else setSeedLoadAttempt((attempt) => attempt + 1)
+            }}
+            padrao={
+              <div className="flex h-full flex-col items-center justify-center gap-3 p-6 text-center">
+                <p role="alert" className="text-sm text-muted-foreground">
+                  {seedLoadFailure?.message ?? estudio.erroAoAbrir}
+                </p>
+                <Button
+                  variant="outline"
+                  onClick={() => {
+                    if (admission && !admission.bound && onAdmissionRetry) onAdmissionRetry()
+                    else setSeedLoadAttempt((attempt) => attempt + 1)
+                  }}
+                >
+                  Tentar novamente
+                </Button>
+              </div>
+            }
+          />
         ) : seedLoadFailed ? (
           <div className="flex h-full flex-col items-center justify-center gap-3 p-6 text-center">
             <p role="alert" className="text-sm text-muted-foreground">
@@ -1613,9 +1647,15 @@ function LessonStudioBlockView({
             ) : null}
           </div>
         ) : (
-          <div className="flex h-full items-center justify-center gap-2 text-sm text-muted-foreground">
-            <Spinner /> Carregando o Estúdio...
-          </div>
+          <EsperaDaFaixa
+            ferramenta="estudio"
+            zappy
+            padrao={
+              <div className="flex h-full items-center justify-center gap-2 text-sm text-muted-foreground">
+                <Spinner /> Carregando o Estúdio...
+              </div>
+            }
+          />
         )}
       </div>
 
