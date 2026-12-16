@@ -8,6 +8,7 @@ import { DomainError } from '@sistemazero/core/errors'
 import type { LearningStorageIdentity } from '@sistemazero/core/learning-identity'
 import { sha256Hex } from '@sistemazero/core/security'
 import { saoPauloNextMidnight } from '@sistemazero/core/time'
+import { LearningSubjectClassificationRequiredError } from '../learning/learning-subject.errors'
 import { canonicalJson } from '../shared/stable-json'
 import type { CurrentCohortEvidence } from './current-cohort'
 import { localDateSaoPaulo } from './gamification'
@@ -15,12 +16,13 @@ import { localDateSaoPaulo } from './gamification'
 export function cohortProfileIds(evidence: CurrentCohortEvidence): string[] {
   evidence.assertCurrent()
   return [
-    ...new Set(
-      [
+    ...new Set([
+      ...(evidence.capture.pendingBands ?? []).map((row) => row.profileId),
+      ...[
         ...evidence.capture.candidates.map((row) => row.target.identity),
         evidence.window.viewer.identity,
       ].flatMap((identity) => (identity.kind === 'learner_profile' ? [identity.profileId] : [])),
-    ),
+    ]),
   ].sort()
 }
 /** Observações privadas completas na janela original. Nunca lê retrato curricular. */
@@ -48,7 +50,14 @@ export class CurrentRankingAges {
     if (rows.length !== ids.length || rows.some((row, i) => row.profileId !== ids[i]))
       return evidence.window.fail()
     evidence.window.narrow(saoPauloNextMidnight(new Date(acceptedAt)).toISOString())
-    return new CurrentRankingAges(evidence, new Map(rows.map((row) => [row.profileId, row.band])))
+    const bands = new Map(rows.map((row) => [row.profileId, row.band]))
+    // Um perfil sem faixa atual nunca entra no ranking mensal de uma faixa.
+    // Qualquer faixa conhecida ainda exige a classificação integral do histórico.
+    for (const pending of evidence.capture.pendingBands ?? []) {
+      if (bands.get(pending.profileId) !== null)
+        throw new LearningSubjectClassificationRequiredError()
+    }
+    return new CurrentRankingAges(evidence, bands)
   }
   assertFor(evidence: CurrentCohortEvidence) {
     if (this.evidence !== evidence) return evidence.window.fail()

@@ -64,6 +64,9 @@ export class DrizzleGamificationCohortRepository implements GamificationCohortRe
     )
   }
   readQualified(evidence: CurrentCohortEvidence) {
+    // Esta leitura genérica não tem a prova de faixa de CurrentRankingAges.
+    if (evidence.capture.pendingBands?.length)
+      throw new LearningSubjectClassificationRequiredError()
     return this.run(evidence.window, (tx, beforeSql) =>
       withQualifiedGamificationCohortOn(
         tx,
