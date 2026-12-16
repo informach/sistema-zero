@@ -533,6 +533,12 @@ export function membersRoutes(deps: MembersRoutesDeps) {
                 audience === 'kids' && headers['x-auth-kids-context'] === 'student'
                   ? resolveUserId(headers)
                   : undefined,
+                {
+                  adultTools:
+                    audience === 'adult' &&
+                    !headers['x-auth-kids-context'] &&
+                    resolveUserId(headers) === resolveAccountId(headers),
+                },
               )
               const validSet = new Set(valid)
               const access: Record<string, boolean> = {}

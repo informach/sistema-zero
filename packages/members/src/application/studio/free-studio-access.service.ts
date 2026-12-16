@@ -76,7 +76,9 @@ export class FreeStudioAccessService {
         throw new AccessDeniedError('A faixa Realizador não libera projetos Pro.')
       if (!actor.privileged) {
         const ref = creativeToolAccessRef('estudio-completo', 'adult')
-        const qualified = await this.access.executeQualified(actor.accountId, [ref])
+        const qualified = await this.access.executeQualified(actor.accountId, [ref], undefined, {
+          adultTools: true,
+        })
         const owned = qualified.access
         if (!owned.grants.includes(ref) && !owned.communities.includes(ref))
           throw new AccessDeniedError('Você não tem acesso ao Estúdio Completo adulto.')

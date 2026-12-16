@@ -95,7 +95,9 @@ export function pensaRoutes(deps: PensaRoutesDeps, audience: 'kids' | 'adult' = 
       await deps.adultTools.assert(who.profileId, 'ai', who.privileged)
       if (who.privileged) return
       const ref = creativeToolAccessRef('pensa', 'adult')
-      const access = await deps.accessCheck.execute(who.accountId, [ref])
+      const access = await deps.accessCheck.execute(who.accountId, [ref], undefined, {
+        adultTools: true,
+      })
       if (!access.grants.includes(ref) && !access.communities.includes(ref))
         throw new AccessDeniedError('O Pensa não está liberado para esta conta.')
       return

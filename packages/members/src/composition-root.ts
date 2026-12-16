@@ -616,6 +616,10 @@ export async function createApplication(env: Env): Promise<Application> {
       forChild: (profileId) => parentControls.forChild(profileId),
     },
     profileScopedAccess,
+    {
+      authority: familyCommerceAuthority({ env, clock }),
+      reader: createHubAccessReader(db, clock),
+    },
   )
   const cenariosRepo = new DrizzleCenariosRepository(db)
   const cenariosService = new CenariosService(cenariosRepo, clock, {
@@ -3015,6 +3019,7 @@ import { createConversationHistory } from './conversation-history.composition'
 import { createConversations } from './conversations.composition'
 import { createCreationCutAdmin } from './creation-cut-admin.composition'
 import { createCurrentOwnedLesson } from './current-owned-lesson.composition'
+import { familyCommerceAuthority } from './family-commerce-coverage.composition'
 import { createHubAccessCheck } from './hub-access-check.composition'
 import { createHubModerationDeliveryService } from './hub-moderation-delivery.composition'
 import { createLearnerCertificateIdentityHttpGateway } from './infrastructure/gateways/learner-certificate-identity-http.gateway'
@@ -3031,6 +3036,7 @@ import {
   DrizzleEditorialRepository,
   DrizzleEditorialTargetStatus,
 } from './infrastructure/persistence/drizzle/editorial.repository'
+import { createHubAccessReader } from './infrastructure/persistence/drizzle/hub-access.reader'
 import { DrizzleLearnerTrackReader } from './infrastructure/persistence/drizzle/learner-track.reader'
 import { DrizzleLearningAppearanceReader } from './infrastructure/persistence/drizzle/learning-appearance.reader'
 import { DrizzleLearningIndicatorsRepository } from './infrastructure/persistence/drizzle/learning-indicators.repository'

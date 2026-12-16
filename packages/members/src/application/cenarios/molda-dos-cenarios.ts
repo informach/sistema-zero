@@ -58,9 +58,11 @@ export function criarConferenciaDoMolda(deps: {
       contaId,
       [ref],
       audiencia === 'kids' ? perfilId : undefined,
+      { adultTools: audiencia === 'adult' && contaId === perfilId },
     )
     if (!acesso.grants.includes(ref) && !acesso.communities.includes(ref)) return false
-    if (audiencia === 'adult') rememberToolOwned(contaId, 'molda', agora(), desde, audiencia)
+    if (audiencia === 'adult' && !acesso.familyTool)
+      rememberToolOwned(contaId, 'molda', agora(), desde, audiencia)
     return true
   }
 
