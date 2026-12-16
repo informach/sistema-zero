@@ -480,7 +480,7 @@ test('a biblioteca do Explorador vira o mapa da expedição: 18 paradas, 5 acamp
   const cores = ['#1b5cf3', '#0b7a54', '#6d3bf5', '#c2410c', '#a3195b']
   for (const stop of EXPLORADOR_BASICO_STOPS) {
     const link = screen.getByRole('link', { name: new RegExp(`^Parada ${stop.number}:`) })
-    expect(link.getAttribute('style')).toContain(cores[stop.island - 1])
+    expect(link.getAttribute('style')).toContain(cores[stop.island - 1] ?? 'sem cor')
   }
   for (const acampamento of EXPLORADOR_BASICO_ISLANDS)
     expect(screen.getByText(new RegExp(`^Acampamento ${acampamento.number} · `))).toBeTruthy()
