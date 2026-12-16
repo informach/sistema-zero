@@ -3,6 +3,7 @@ import json,sys,uuid,os,base64,time
 from pathlib import Path
 from datetime import datetime,timezone
 from playwright.sync_api import sync_playwright
+from contagem_publicacao import conferir_ativas, conferir_contagem
 
 ROOT=Path(__file__).resolve().parents[4]
 CACHE=ROOT/'.cache/olitef'
@@ -115,22 +116,9 @@ def run(context,action):
             receipt=read(CACHE/'imports'/(Path(l['files'][0]).name+'.json'))
             identity=receipt['libraryId']
             current=call('/api/activity-library/libraries/'+identity)
-            assert current['slug']==l['slug'] and current['state'] in ['draft','published']
-            expected=l['activities']
-            basic=l['slug']=='educacao-financeira-faisca-basico'
-            # Retirar a revisão preserva o cadastro e as tentativas antigas no Members.
-            assert current['activityCount'] in ({expected,expected+16} if basic else {expected})
-            assert 0 <= current['publishedActivityCount'] <= expected
-            if current['state']=='published':
-                assert current['publishedActivityCount']==expected
-                if basic:
-                    keys={a['key'] for a in read(ROOT/l['files'][0])['activities']}
-                    assert {a['key'] for a in receipt['items']}==keys and len(keys)==expected
-                    ids={a['activityId'] for a in receipt['items']}
-                    assert len(ids)==len(receipt['items'])==expected
-                    for activity in ids:
-                        item=call('/api/activity-library/libraries/'+identity+'/activities/'+activity)
-                        assert item['activityId']==activity and item['libraryId']==identity and item['currentRevisionId']
+            conferir_contagem(l,current)
+            if current['state']=='published' and l['slug'] in ('educacao-financeira-faisca-basico','educacao-financeira-faisca-intermediario'):
+                conferir_ativas(call,current,receipt,read(ROOT/l['files'][0]))
             libraries.append({k:current[k] for k in ['id','slug','title','state','activityCount','publishedActivityCount','version']})
         for path in sorted((CACHE/'tracks').glob('*.json')):
             expected=read(path)[0];current=call('/api/members/faixas/trilhas/'+expected['id'])
