@@ -1,9 +1,11 @@
 import { InstantSchema } from '@sistemazero/core/contracts'
 import { creativeToolAccessRef } from '@sistemazero/core/creations'
 import { ValidationError } from '@sistemazero/core/errors'
+import { CourseHelpRequestSchema } from '@sistemazero/core/learning/course-help'
 import {
   LearningCourseDeliveryActorSchema,
   LearningOwnReadReceiptSchema,
+  MarkCourseIdeaDoneBodySchema,
   PutCourseNextStepBodySchema,
 } from '@sistemazero/core/learning-identity'
 import { MoradaHouseSchema } from '@sistemazero/core/morada'
@@ -46,8 +48,10 @@ import type { GetCourseRatingService } from '../../../application/get-course-rat
 import type { GetEbookDownloadService } from '../../../application/get-ebook-download/get-ebook-download.service'
 import type { GetMyCourseService } from '../../../application/get-my-course/get-my-course.service'
 import type { IssueCertificateService } from '../../../application/issue-certificate/issue-certificate.service'
+import type { CourseHelpService } from '../../../application/learning/course-help.service'
 import type { LearningCourseRequest } from '../../../application/learning/learning-course-authorization'
 import type { LearningExecutionService } from '../../../application/learning/learning-execution.service'
+import type { LessonTranscriptsService } from '../../../application/learning/lesson-transcripts.service'
 import type { ListCatalogService } from '../../../application/list-catalog/list-catalog.service'
 import type { ListMyCoursesService } from '../../../application/list-my-courses/list-my-courses.service'
 import type { ParentControlsService } from '../../../application/parent-controls/parent-controls.service'
@@ -208,9 +212,14 @@ export interface MembersRoutesDeps {
     /** "Minha lista" (Família 1.8): marcador privado, sem acesso nem progresso. */
     saved: Pick<LearningCourseExecution['saved'], 'list' | 'save' | 'remove'>
     /** O próximo passo do adulto num curso (redesenho do Família, 12/12/2026). */
-    nextStep?: Pick<LearningCourseExecution['nextStep'], 'get' | 'put'>
+    nextStep?: Partial<Pick<LearningCourseExecution['nextStep'], 'list' | 'markIdeaDone'>> &
+      Pick<LearningCourseExecution['nextStep'], 'get' | 'put'>
     materialActors: Pick<LearningCourseExecution['materialActors'], 'resolve'>
+    /** A dúvida sobre o curso inteiro (Mesa da família, lote 4); sem ela, a rota recusa. */
+    help?: Pick<CourseHelpService, 'ask'>
   }
+  /** A transcrição dos vídeos da aula, sob demanda (Mesa da família, lote 4). */
+  lessonTranscripts?: Pick<LessonTranscriptsService, 'read'>
   /** P1-03: comparação em sombra das ferramentas livres; nunca muda a resposta. */
   accessShadow?: {
     observeTools(profileId: string, legacy: Readonly<Record<string, boolean>>): void
@@ -1304,6 +1313,13 @@ export function membersRoutes(deps: MembersRoutesDeps) {
         set.headers['cache-control'] = 'private, no-store'
         return deps.courseExecution.saved.list(courseRequest(headers))
       })
+      // "Onde parei" do Seu percurso (Mesa da família, lote 4): as anotações da conta adulta em
+      // todos os cursos. O literal `next-steps` vence o `:slug`, como o `saved`.
+      .get('/courses/next-steps', ({ headers, set }) => {
+        set.headers['cache-control'] = 'private, no-store'
+        if (!deps.courseExecution.nextStep?.list) throw new LearningIdentityUnavailableError()
+        return deps.courseExecution.nextStep.list(courseRequest(headers))
+      })
       .get(
         '/courses/:slug',
         async ({ headers, params, query }) => {
@@ -1390,6 +1406,23 @@ export function membersRoutes(deps: MembersRoutesDeps) {
         },
         { params: SlugParams, body: t.Unknown() },
       )
+      // "Marcar como feita" (e desfazer) da ideia para casa do curso (Mesa da família, lote 4).
+      .patch(
+        '/courses/:slug/next-step/idea',
+        ({ headers, params, body, set }) => {
+          set.headers['cache-control'] = 'private, no-store'
+          if (!deps.courseExecution.nextStep?.markIdeaDone)
+            throw new LearningIdentityUnavailableError()
+          const parsed = MarkCourseIdeaDoneBodySchema.safeParse(body)
+          if (!parsed.success) throw new ValidationError('Diga se a ideia foi feita.')
+          return deps.courseExecution.nextStep.markIdeaDone(
+            courseRequest(headers),
+            params.slug,
+            parsed.data,
+          )
+        },
+        { params: SlugParams, body: t.Unknown() },
+      )
       .get(
         '/courses/:slug/lessons/:lessonId',
         async ({ headers, params, query }) => {
@@ -1403,6 +1436,37 @@ export function membersRoutes(deps: MembersRoutesDeps) {
           )
         },
         { params: SlugLessonParams, query: AudienceQuery },
+      )
+      // "Ler a transcrição" (Mesa da família, lote 4): o texto limpo dos vídeos da aula, lido sob
+      // demanda com o MESMO acesso da leitura da aula. Lista vazia = sem transcrição.
+      .get(
+        '/courses/:slug/lessons/:lessonId/transcripts',
+        async ({ headers, params, query, set }) => {
+          set.headers['cache-control'] = 'private, no-store'
+          if (!deps.lessonTranscripts) throw new LearningIdentityUnavailableError()
+          if (query.audience === 'adult')
+            await assertCopyNotMoved(deps, params.slug, params.lessonId)
+          return deps.lessonTranscripts.read(
+            learningRequest(headers),
+            params.slug,
+            params.lessonId,
+            query.audience,
+          )
+        },
+        { params: SlugLessonParams, query: AudienceQuery },
+      )
+      // A dúvida sobre o curso inteiro (Mesa da família, lote 4): vai a Recados como a da aula,
+      // com o curso e o título do curso, sem aula nem parte.
+      .post(
+        '/courses/:slug/course-help',
+        ({ headers, params, body, set }) => {
+          set.headers['cache-control'] = 'private, no-store'
+          if (!deps.courseExecution.help) throw new LearningIdentityUnavailableError()
+          const parsed = CourseHelpRequestSchema.safeParse(body)
+          if (!parsed.success) throw new ValidationError('Escreva a sua dúvida.')
+          return deps.courseExecution.help.ask(courseRequest(headers), params.slug, parsed.data)
+        },
+        { params: SlugParams, body: t.Unknown() },
       )
       // Resolução de download de anexo (consumida SÓ pelo servidor do community —
       // a `storageRef` devolvida nunca deve ser repassada ao browser).

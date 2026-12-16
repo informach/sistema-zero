@@ -33,6 +33,9 @@ export interface CourseView {
   subtitle: string | null
   description: string | null
   coverImageUrl: string | null
+  /** Quem apresenta o curso (nome até 80 e foto, como a capa); `null` = sem. */
+  presenterName: string | null
+  presenterPhotoUrl: string | null
   /** Página de vendas (funil) — de `metadata.salesPageUrl`; `null` se não setada. */
   salesPageUrl: string | null
   /** A oferta de venda do curso no catálogo (`metadata.salesOfferRef`); `null` sem ela. */
@@ -89,6 +92,8 @@ export function toCourseView(c: Course): CourseView {
     subtitle: c.subtitle,
     description: c.description,
     coverImageUrl: c.coverImageUrl,
+    presenterName: c.presenterName ?? null,
+    presenterPhotoUrl: c.presenterPhotoUrl ?? null,
     salesPageUrl: resolveSalesPageUrl(c),
     salesOfferRef: resolveSalesOfferRef(c),
     deliverable: resolveDeliverable(c),

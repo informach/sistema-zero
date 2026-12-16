@@ -623,6 +623,11 @@ export const courses = members.table(
     subtitle: text('subtitle'),
     description: text('description'),
     coverImageUrl: text('cover_image_url'),
+    // Quem apresenta o curso (16/12/2026, Mesa da família, lote 4): o nome das capas ("com Helena")
+    // e a foto do cabeçalho do curso na área da família. Anuláveis, sem default. Régua no core
+    // (`course/presenter`); a foto segue a da capa (URL http(s)). Não viajam na sincronização.
+    presenterName: varchar('presenter_name', { length: 80 }),
+    presenterPhotoUrl: text('presenter_photo_url'),
     status: courseStatusEnum('status').notNull().default('draft'),
     audience: courseAudienceEnum('audience').notNull().default('adult'),
     // Dificuldade do curso (iniciante/intermediário/avançado). Default `iniciante`
@@ -1866,6 +1871,32 @@ export const adultCourseNextSteps = members.table(
   (t) => [
     primaryKey({ columns: [t.accountId, t.courseId] }),
     check('adult_course_next_steps_text_ck', sql`char_length(btrim(${t.text})) between 1 and 280`),
+  ],
+)
+
+/**
+ * A ideia para casa do adulto num curso (Mesa da família, lote 4, 16/12/2026, migration 0335):
+ * "Leve uma ideia para casa" da aula, uma por curso (a prancha mostra uma; guardar de novo troca
+ * e volta a "por fazer"), com `done_at` para "Marcar como feita". Tabela própria e nova: a
+ * `adult_course_next_steps` (o "onde parei") fica como está, sem troca de chave nem índice novo
+ * em tabela ativa. Só a conta adulta. Privada.
+ */
+export const adultCourseHomeIdeas = members.table(
+  'adult_course_home_ideas',
+  {
+    accountId: uuid('account_id').notNull(),
+    courseId: uuid('course_id')
+      .notNull()
+      .references(() => courses.id, { onDelete: 'cascade' }),
+    lessonId: uuid('lesson_id'),
+    text: varchar('text', { length: 280 }).notNull(),
+    spoken: boolean('spoken').notNull().default(false),
+    updatedAt: timestamp('updated_at', { withTimezone: true }).notNull(),
+    doneAt: timestamp('done_at', { withTimezone: true }),
+  },
+  (t) => [
+    primaryKey({ columns: [t.accountId, t.courseId] }),
+    check('adult_course_home_ideas_text_ck', sql`char_length(btrim(${t.text})) between 1 and 280`),
   ],
 )
 

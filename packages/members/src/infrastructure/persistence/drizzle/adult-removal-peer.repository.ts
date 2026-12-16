@@ -32,6 +32,7 @@ import { withPrivateLearningStorage } from './private-learning-storage'
 import {
   activityGuardianDemoRevisions,
   activityGuardianDemos,
+  adultCourseHomeIdeas,
   adultCourseNextSteps,
   adultJourneyGrants,
   adultJourneyReached,
@@ -277,6 +278,12 @@ const DELETE_STEPS: Step[] = [
     key: 'adult_course_next_steps',
     table: adultCourseNextSteps,
     where: (a) => eq(adultCourseNextSteps.accountId, a),
+  },
+  // A ideia para casa do adulto (Mesa da família, lote 4, 16/12/2026): só a conta adulta.
+  {
+    key: 'adult_course_home_ideas',
+    table: adultCourseHomeIdeas,
+    where: (a) => eq(adultCourseHomeIdeas.accountId, a),
   },
   // "Experimentar como adulto": a demonstração é só do adulto (as revisões antes, pela FK).
   {

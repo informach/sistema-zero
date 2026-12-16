@@ -5,7 +5,9 @@ import {
   ActivityCatalogueLibraryPageSchema,
   ActivityCataloguePageSchema,
   type ActivityCatalogueQuery,
+  GuardianActivityCataloguePageSchema,
 } from '@sistemazero/core/activity-attempts'
+import { ActivitySuggestedAgesSchema } from '@sistemazero/core/activity-library'
 import { AgeBandSchema } from '@sistemazero/core/age-bands'
 import { ValidationError } from '@sistemazero/core/errors'
 import {
@@ -37,6 +39,7 @@ type ActivityRow = {
   ageBand: string | null
   learningArea: string | null
   pedagogicalClassifications?: unknown
+  suggestedAges?: unknown
   createdAt: string
 }
 const exact = (column: SQL) =>
@@ -197,6 +200,12 @@ export class DrizzleActivityCatalogueReader implements ActivityCatalogueReader {
       : band.mode === 'faixa'
         ? sql`(${ageBand}=${band.band} or ${ageBand} is null)`
         : sql`${ageBand}=${band.band}`
+    // A idade sugerida da ficha só vai ao responsável (Mesa da família, lote 4): a página da
+    // criança continua só com `levels`.
+    const guardian = !(current instanceof CurrentActivityLearner)
+    const suggestedAges = guardian
+      ? sql`,r.content->'record'->'suggestedAges' as "suggestedAges"`
+      : sql``
     return this.read(current, async (tx, budget) => {
       await budget()
       const rows = await tx.execute<ActivityRow>(sql`
@@ -205,7 +214,7 @@ export class DrizzleActivityCatalogueReader implements ActivityCatalogueReader {
             from jsonb_array_elements(r.content->'variants') v where v->>'audience'='home'),'[]'::jsonb) as variants,
           r.content->'record'->'levels' as levels,
           r.content->'record'->'pedagogicalClassifications' as "pedagogicalClassifications",
-          r.content->'record'->>'ageBand' as "ageBand",r.content->'record'->>'learningArea' as "learningArea"
+          r.content->'record'->>'ageBand' as "ageBand",r.content->'record'->>'learningArea' as "learningArea"${suggestedAges}
         from members.activities a join members.activity_libraries l on l.id=a.library_id
         join members.activity_revisions r on r.id=a.current_revision_id
         left join members.activity_revision_withdrawals w on w.revision_id=r.id
@@ -214,18 +223,25 @@ export class DrizzleActivityCatalogueReader implements ActivityCatalogueReader {
       const items = Array.from(rows).slice(0, query.limit),
         last = items.at(-1),
         hasMore = rows.length > query.limit
-      return ActivityCataloguePageSchema.parse({
-        items: items.map(({ createdAt: _at, pedagogicalClassifications, ...item }) => {
-          const referenceBand = AgeBandSchema.safeParse(band?.band ?? item.ageBand)
-          const classifications = toLearnerPedagogicalClassifications(
-            coursePedagogicalClassifications({ pedagogicalClassifications }),
-            referenceBand.success ? referenceBand.data : null,
-          )
-          return {
-            ...item,
-            ...(classifications.length > 0 ? { pedagogicalClassifications: classifications } : {}),
-          }
-        }),
+      return (guardian ? GuardianActivityCataloguePageSchema : ActivityCataloguePageSchema).parse({
+        items: items.map(
+          ({ createdAt: _at, pedagogicalClassifications, suggestedAges: ages, ...item }) => {
+            const referenceBand = AgeBandSchema.safeParse(band?.band ?? item.ageBand)
+            const classifications = toLearnerPedagogicalClassifications(
+              coursePedagogicalClassifications({ pedagogicalClassifications }),
+              referenceBand.success ? referenceBand.data : null,
+            )
+            // Ficha sem idade (ou de antes da ficha) = `null`; nunca derivada da faixa ou do nível.
+            const parsedAges = ActivitySuggestedAgesSchema.safeParse(ages)
+            return {
+              ...item,
+              ...(classifications.length > 0
+                ? { pedagogicalClassifications: classifications }
+                : {}),
+              ...(guardian ? { suggestedAges: parsedAges.success ? parsedAges.data : null } : {}),
+            }
+          },
+        ),
         hasMore,
         nextCursor:
           hasMore && last

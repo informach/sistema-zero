@@ -13,6 +13,8 @@ export async function prepareContentReadinessTables(conn: DbConnection): Promise
       'subtitle text',
       'description text',
       'cover_image_url text',
+      'presenter_name varchar(80)',
+      'presenter_photo_url text',
       "status text not null default 'draft'",
       "audience text not null default 'kids'",
       "level text not null default 'iniciante'",

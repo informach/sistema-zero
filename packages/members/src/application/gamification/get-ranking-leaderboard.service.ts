@@ -10,6 +10,7 @@ import type { RankingCursorCodec } from '../../domain/ports/ranking-cursor.port'
 import {
   anonymizeSelfOnly,
   type RankingSelfOnlyReader,
+  readSelfOnly,
 } from '../../domain/ports/ranking-self-only.port'
 import { ValidationError } from '../../domain/shared/errors'
 import type { RankingEntryView, RankingLeaderboardView } from '../mappers/views'
@@ -104,15 +105,13 @@ export class GetRankingLeaderboardService {
     const unique = [...new Map(all.map((entry) => [entry.userId, entry])).values()]
     const [identities, hidden] = await Promise.all([
       this.identities(unique, input.audience),
-      this.selfOnly
-        ? this.selfOnly
-            .selfOnly(
-              unique.filter((entry) => entry.userId !== userId).map((e) => e.userId),
-              // O adulto do Família também pode sair do ranking (Realizador, 12/12/2026).
-              input.audience === 'adult' ? 'adult_account' : 'learner_profile',
-            )
-            .catch((): ReadonlySet<string> => new Set())
-        : Promise.resolve<ReadonlySet<string>>(new Set()),
+      readSelfOnly(
+        this.selfOnly,
+        unique.filter((entry) => entry.userId !== userId).map((e) => e.userId),
+        // O adulto do Família também pode sair do ranking (Realizador, 12/12/2026); sem escolha,
+        // fica de fora para os outros (16/12/2026).
+        input.audience === 'adult' ? 'adult_account' : 'learner_profile',
+      ),
     ])
 
     const toPublic = (entry: (typeof page.items)[number]): RankingEntryView => {

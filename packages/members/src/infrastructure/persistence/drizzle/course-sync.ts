@@ -58,6 +58,10 @@ function withoutDistribution<T extends object>(row: T): T {
     journeyRole: _journeyRole,
     // A data da primeira ida ao ar é de cada banco (0332): não viaja e não entra no plano.
     publishedAt: _publishedAt,
+    // Quem apresenta (0336) é de cada curso: a cópia adulta guarda o seu, e a promoção para a
+    // produção não manda o campo (a produção antiga recusaria a captura estrita).
+    presenterName: _presenterName,
+    presenterPhotoUrl: _presenterPhotoUrl,
     metadata,
     ...content
   } = row as T & {
@@ -70,6 +74,8 @@ function withoutDistribution<T extends object>(row: T): T {
     careerSlot?: unknown
     journeyRole?: unknown
     publishedAt?: unknown
+    presenterName?: unknown
+    presenterPhotoUrl?: unknown
     metadata?: Record<string, unknown> | null
   }
   return {

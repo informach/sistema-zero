@@ -45,6 +45,8 @@ export function createCourseExecutionHttpFixture(input: {
   saved: MembersRoutesDeps['courseExecution']['saved']
   /** C2: the badge course projection (`LearnerCourseService.schoolDetail`). */
   schoolDetail?: MembersRoutesDeps['courseExecution']['courses']['schoolDetail']
+  /** Onde parei e ideia para casa (Mesa da família, lote 4): o serviço real, quando o teste dá. */
+  nextStep?: MembersRoutesDeps['courseExecution']['nextStep']
 }): MembersRoutesDeps['courseExecution'] {
   const { legacy, courses, certificates, clock } = input
   async function own(request: LearningCourseRequest) {
@@ -141,6 +143,7 @@ export function createCourseExecutionHttpFixture(input: {
     },
     materialActors: input.materialActors,
     saved: input.saved,
+    ...(input.nextStep ? { nextStep: input.nextStep } : {}),
     courses: {
       // C2: the badge projection is a separate school source; tests inject it explicitly.
       schoolDetail:

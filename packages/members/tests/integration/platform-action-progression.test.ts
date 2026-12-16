@@ -154,12 +154,16 @@ describe('platform actions as section criteria', () => {
     expect(await (await ctx.ownAccountRequest()).json()).toEqual({
       palette: 'pink',
       creatorTools: { version: 1, tools: {} },
+      platform: { version: 1, leagueSelfOnly: true },
+      leagueVisibility: { selfOnly: true, chosen: false },
     })
     expect((await ctx.request('/preferences', 'PUT', { palette: null })).status).toBe(200)
     expect(await (await ctx.verify()).json()).toMatchObject({ passed: false })
     expect(await (await ctx.ownAccountRequest()).json()).toEqual({
       palette: 'pink',
       creatorTools: { version: 1, tools: {} },
+      platform: { version: 1, leagueSelfOnly: true },
+      leagueVisibility: { selfOnly: true, chosen: false },
     })
   })
   test('a different current authorizer does not move the child preference or reset the lesson criterion', async () => {

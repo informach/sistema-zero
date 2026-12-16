@@ -71,6 +71,13 @@ export interface Course {
   subtitle: string | null
   description: string | null
   coverImageUrl: string | null
+  /**
+   * Quem apresenta o curso (16/12/2026, migration 0336): o nome das capas ("com Helena") e a foto
+   * do cabeçalho do curso na área da família. `null` = sem; opcional para quem monta cursos à mão
+   * (ausente = não lido, e a vista não manda o campo).
+   */
+  presenterName?: string | null
+  presenterPhotoUrl?: string | null
   status: CourseStatus
   audience: CourseAudience
   /** Dificuldade do curso (iniciante/intermediário/avançado). Default `iniciante`. */

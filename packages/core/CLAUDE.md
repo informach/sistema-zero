@@ -1,5 +1,58 @@
 # CLAUDE.md — @sistemazero/core
 
+## Quem apresenta o curso (16/12/2026, Mesa da família, lote 4)
+
+- Subpath `@sistemazero/core/course/presenter` (sem zod no caminho das funções; os schemas usam
+  zod): `MAX_COURSE_PRESENTER_NAME_LENGTH` (80), `MAX_COURSE_PRESENTER_PHOTO_URL_LENGTH` (2000),
+  `normalizeCoursePresenterName` (junta espaços e apara; vazio = `null`),
+  `coursePresenterNameIssue`, `normalizeCoursePresenterPhotoUrl`/`isCoursePresenterPhotoUrl` (só
+  `http(s)://`, como a capa), `CoursePresenterNameSchema`, `CoursePresenterPhotoUrlSchema` e
+  `CoursePresenterViewFieldsSchema`. Não confundir com as assinaturas do certificado
+  (`course/certificate.ts`).
+- `band-tracks`: `LearnerTrackItemView.presenterName?` (opcional e anulável; o Members só manda
+  para o adulto). Teste: `src/course/presenter.test.ts`.
+
+## Oficinas e bibliotecas na Mesa da família (16/12/2026, Mesa da família, lote 4)
+
+- `live/contracts.ts`: `LiveSessionSummary` ganhou, OPCIONAIS, `encounterNumber`/`encounterCount`
+  ("encontro N de M", pela ordem das sessões) e `attended: boolean | null` ("Você esteve": só no
+  catálogo da própria pessoa adulta com vaga ativa; `null` = ainda não se sabe).
+  `live/evidence.ts` `liveSessionAttendance(learnerId, sessionId, occurrences)`: a mesma régua do
+  `liveEnrollmentEvidence` (admitida num encontro `live` ou `ended`); `false` só com encontro
+  encerrado. Teste: `tests/live-evidence.test.ts`.
+- `activity-attempts/catalogue-page.ts`: as páginas do RESPONSÁVEL (`GuardianCataloguePageSchema`)
+  usam esquemas próprios (`GuardianCatalogueLibraryPageSchema`, `GuardianActivityCataloguePageSchema`)
+  com, opcionais, `access` (`'included' | 'standalone'`, `GUARDIAN_LIBRARY_ACCESS`) por biblioteca e
+  na página de atividades, e, por atividade, `suggestedAges` (`{from,to}` da ficha ou `null`) e
+  `learnerProgress` (`GUARDIAN_LEARNER_ACTIVITY_PROGRESS`). ⚠️ O `ActivityCataloguePageSchema` da
+  criança continua estrito e recusa esses campos (a criança nunca recebe idade nem andamento).
+- `access-rights/index.ts`: o `covered` do `ProfileCoverageSchema` ganhou `viaDigitalCatalog?`, só
+  dentro do processo do members (a rota S2S nunca manda: o arquipelago-api lê estrito).
+  Teste: `tests/familia-mesa-lote4-bibliotecas.test.ts`.
+
+## Transcrição da aula e dúvida do curso (16/12/2026, Mesa da família, lote 4)
+
+- `learning/lesson-transcripts.ts` (`@sistemazero/core/learning/lesson-transcripts`):
+  `LessonTranscriptsSchema` (`{lessonId, transcripts: [{blockId, lang, paragraphs}]}`, estrito, até
+  50 vídeos, 1000 parágrafos de até 2000 caracteres, sem `blockId` repetido; lista vazia = a aula
+  não tem transcrição) e `vttToTranscriptParagraphs(vtt)`, puro: tira o cabeçalho, os blocos
+  NOTE/STYLE/REGION, os ids, os tempos, as marcas e as entidades, junta a fala repetida seguida e
+  abre parágrafo na pausa de 2,5 s ou depois de ~450 caracteres no fim de uma frase (corte duro em
+  1200).
+- `learning/course-help.ts` (`@sistemazero/core/learning/course-help`): `CourseHelpRequestSchema`
+  (`{body, requestId?, spoken?}`, texto aparado de 1 a 8000) e `CourseHelpReceiptSchema`
+  (`{threadId}`): a dúvida sobre o curso inteiro, sem parte.
+- Teste: `tests/familia-mesa-lote4-aula.test.ts`.
+
+## Onde parei e ideia para casa (16/12/2026, Mesa da família, lote 4)
+
+`learning-identity/course-next-step.ts`: `CourseNextStepKindSchema` (`onde_parei | ideia`);
+`PutCourseNextStepBodySchema.kind` e, na vista, `kind`/`doneAt` OPCIONAIS (o members só manda
+quando o pedido falou de tipo; o members antigo recusa `kind` no corpo estrito: mande só para a
+ideia); `MarkCourseIdeaDoneBodySchema` (`{done}`); `CourseNextStepEntrySchema` e
+`CourseNextStepsResponseSchema` (`{nextSteps}`, até `COURSE_NEXT_STEPS_LIMIT` = 200 de cada tipo;
+`doneAt` só na ideia). Teste: `course-next-step.test.ts`.
+
 ## Convite para várias crianças e quem sugeriu (16/12/2026, Mesa da família, lote 3)
 
 `family-identity/guardian-management.ts`: `IssueGuardianInvitationSchema` aceita `profileId` OU

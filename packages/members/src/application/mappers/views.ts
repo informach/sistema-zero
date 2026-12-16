@@ -117,6 +117,13 @@ export interface CertificateView {
   revokedAt: string | null
   /** Carga horária em horas inteiras (a da emissão ou, nos antigos, a do curso). */
   workloadHours: number | null
+  /**
+   * Quem apresenta o curso e as aulas no ar dele HOJE (Mesa da família, lote 4: a lista de
+   * certificados do Família). Só na lista do próprio aluno; `null` = curso sem quem apresenta ou
+   * que saiu do catálogo.
+   */
+  presenterName?: string | null
+  lessonCount?: number | null
 }
 
 export function toCertificateView(
@@ -535,6 +542,8 @@ export interface MyCourseView {
   /** Faixa do curso (nula = sem faixa) e "para todas as idades", para o filtro do Início Kids. */
   ageBand?: string | null
   allAges?: boolean
+  /** Quem apresenta o curso ("com Helena" no "Continue assistindo"); `null` = sem. */
+  presenterName?: string | null
 }
 
 export function toMyCourseView(
@@ -562,6 +571,38 @@ export function toMyCourseView(
       : {}),
     ...(course.ageBand !== undefined ? { ageBand: course.ageBand } : {}),
     ...(course.allAges !== undefined ? { allAges: course.allAges } : {}),
+    ...presenterNameField(course),
+  }
+}
+
+type PresenterCourse = Pick<Course, 'presenterName' | 'audience' | 'learner'>
+
+/**
+ * Quem apresenta o curso nas vistas (Mesa da família, lote 4). Só nos cursos que o ADULTO lê (o
+ * adulto e o curso para pais): o curso da criança nunca leva o campo. E só quando o curso foi lido
+ * com ele (o repositório sempre lê; o curso montado à mão nos testes não tem): a vista não ganha
+ * uma chave `undefined`.
+ */
+function showsPresenter(course: Pick<Course, 'audience' | 'learner'>): boolean {
+  return course.audience === 'adult' || course.learner === 'parents'
+}
+
+export function presenterNameField(course: PresenterCourse): { presenterName?: string | null } {
+  return showsPresenter(course) && course.presenterName !== undefined
+    ? { presenterName: course.presenterName }
+    : {}
+}
+
+/** O nome e a foto de quem apresenta (o cabeçalho do curso). */
+export function presenterFields(course: PresenterCourse & Pick<Course, 'presenterPhotoUrl'>): {
+  presenterName?: string | null
+  presenterPhotoUrl?: string | null
+} {
+  return {
+    ...presenterNameField(course),
+    ...(showsPresenter(course) && course.presenterPhotoUrl !== undefined
+      ? { presenterPhotoUrl: course.presenterPhotoUrl }
+      : {}),
   }
 }
 
@@ -598,6 +639,8 @@ export interface CatalogCourseView {
   lessonsCount?: number
   /** Criação do curso (ISO) — alimenta o seletor de ordem por data do catálogo. */
   createdAt: string
+  /** Quem apresenta o curso ("com Helena" na capa e na tabela "Todos os cursos"); `null` = sem. */
+  presenterName?: string | null
 }
 
 export function toCatalogCourseView(
@@ -620,6 +663,7 @@ export function toCatalogCourseView(
     salesOfferRef: resolveSalesOfferRef(course),
     description: course.description,
     createdAt: course.createdAt.toISOString(),
+    ...presenterNameField(course),
   }
 }
 
@@ -798,6 +842,9 @@ export interface CourseDetailView {
   myRating: CourseRatingView | null
   /** URL da página de vendas (compartilhar) — `metadata.salesPageUrl`; `null` se não setada. */
   salesPageUrl: string | null
+  /** Quem apresenta o curso: o nome e a foto do cabeçalho do curso (`null` = sem). */
+  presenterName?: string | null
+  presenterPhotoUrl?: string | null
   modules: ModuleOutlineView[]
 }
 
@@ -861,6 +908,7 @@ export function toCourseDetailViewWithAccess(
     continueLessonId,
     myRating: myRating ? toCourseRatingView(myRating) : null,
     salesPageUrl: resolveSalesPageUrl(course),
+    ...presenterFields(course),
     modules: modules.map((m) => ({
       id: m.id,
       title: m.title,

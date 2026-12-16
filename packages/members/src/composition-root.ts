@@ -104,6 +104,7 @@ import { LearningOwnIdentityService } from './application/learning/learning-own-
 import { LessonInvestigationsService } from './application/learning/lesson-learner-investigations.service'
 import { LessonLearnerNotesService } from './application/learning/lesson-learner-notes.service'
 import { LessonSectionGate } from './application/learning/lesson-section-gate'
+import { LessonTranscriptsService } from './application/learning/lesson-transcripts.service'
 import { PintaLessonModelAuthoringService } from './application/learning/pinta-lesson-model-authoring.service'
 import { PintaLessonModelSourceService } from './application/learning/pinta-lesson-model-source.service'
 import { PintaLessonSourceService } from './application/learning/pinta-lesson-source.service'
@@ -212,6 +213,7 @@ import { createGuardianAuthorizationHttpGateway } from './infrastructure/gateway
 import { createHubHttpGateway, noopHubGateway } from './infrastructure/gateways/hub-http.gateway'
 import { createHubSubjectReportHttpGateway } from './infrastructure/gateways/hub-subject-report-http.gateway'
 import { createLearnerRemovalPurposeHttpGateway } from './infrastructure/gateways/learner-removal-purpose-http.gateway'
+import { HttpLessonCaptionsReader } from './infrastructure/gateways/lesson-captions-http.reader'
 import { LiveProfileOwnershipGateway } from './infrastructure/gateways/live-profile-ownership.gateway'
 import { OpenRouterOAuthGateway } from './infrastructure/gateways/openrouter-oauth'
 import { createParentReportAcceptanceHttpGateway } from './infrastructure/gateways/parent-report-acceptance-http.gateway'
@@ -1458,6 +1460,8 @@ export async function createApplication(env: Env): Promise<Application> {
         return false
       }
     },
+    // O adulto sem a escolha do ranking não mostra a posição aos outros (16/12/2026).
+    rankingSelfOnly,
   )
   const getChallenge = new GetChallengeService(gamificationRepo, challengeConfigRepo, clock)
   const challengeAdmin = new ChallengeAdminService(challengeConfigRepo, clock)
@@ -2317,6 +2321,11 @@ export async function createApplication(env: Env): Promise<Application> {
       }),
       execution: learningExecution,
       courseExecution,
+      // "Ler a transcrição" (Mesa da família, lote 4): a legenda do vídeo, sob demanda.
+      lessonTranscripts: new LessonTranscriptsService({
+        execution: learningExecution,
+        captions: new HttpLessonCaptionsReader(),
+      }),
       accessShadow: accessRights.shadow,
       adultTools,
       listMyCourses,

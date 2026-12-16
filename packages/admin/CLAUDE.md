@@ -1,5 +1,15 @@
 # CLAUDE.md — @sistemazero/admin
 
+## Quem apresenta o curso (16/12/2026, Mesa da família, lote 4)
+
+- Formulário do curso (`cursos/course-form-dialog.tsx`), logo depois da capa e só nos cursos que
+  o adulto lê (público adulto ou curso para pais): "Quem apresenta" (`#presenterName`, até 80,
+  `MAX_COURSE_PRESENTER_NAME_LENGTH` do core) e "Foto de quem apresenta" (`ImageUploader`
+  `scope="course"` com URL manual, `#presenterPhoto`, como a capa). O PATCH leva `presenterName` e
+  `presenterPhotoUrl` (vazio = `null`, apaga); no curso da criança os campos não aparecem e não vão
+  no corpo (o Members guarda o que tinha). `CourseView.presenterName?`/`presenterPhotoUrl?`.
+- Teste: `tests/course-presenter.test.tsx`.
+
 ## Dificuldade dentro da faixa (09/12/2026)
 
 - `PedagogicalClassificationsEditor` é compartilhado pela ficha da atividade e pela aba Faixa e

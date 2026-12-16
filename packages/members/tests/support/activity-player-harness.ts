@@ -218,8 +218,8 @@ export async function openActivityPlayerHarness(
       },
     },
     coverage: {
-      async coverage(input) {
-        const response = await accessRights.guardianCoverage.coverage(input)
+      async coverage(input, detail) {
+        const response = await accessRights.guardianCoverage.coverage(input, detail)
         await options.beforeCoverageReturn?.()
         return response
       },
@@ -295,8 +295,16 @@ export async function openActivityPlayerHarness(
     .use(activityLearningRoutes(player.httpDeps.activityLearning))
     .use(activityGuidanceRoutes(player.httpDeps.activityGuidance))
 
-  /** Concessão real da biblioteca (rota interna da P1-03), com vigência controlada. */
-  async function grantLibrary(libraryId: string, profileId: string, endsInDays = 30) {
+  /**
+   * Concessão real da biblioteca (rota interna da P1-03), com vigência controlada. `viaCatalog`
+   * concede o catálogo digital da família (a assinatura) em vez da biblioteca avulsa.
+   */
+  async function grantLibrary(
+    libraryId: string,
+    profileId: string,
+    endsInDays = 30,
+    viaCatalog = false,
+  ) {
     const ref = { kind: 'purchase' as const, id: randomUUID(), version: 1 }
     const beneficiary = { kind: 'profile' as const, profileId }
     const command: AccessSourceCommand = {
@@ -311,11 +319,13 @@ export async function openActivityPlayerHarness(
           id: randomUUID(),
           beneficiary,
           source: ref,
-          resource: {
-            kind: 'activity_library',
-            libraryId,
-            catalogAudience: 'family',
-          },
+          resource: viaCatalog
+            ? { kind: 'digital_catalog', audience: 'family' }
+            : {
+                kind: 'activity_library',
+                libraryId,
+                catalogAudience: 'family',
+              },
           actions: ['start', 'continue', 'edit', 'execute', 'read', 'export'],
           startsAt: new Date(clock().getTime() - 60_000).toISOString(),
           endsAt: new Date(clock().getTime() + endsInDays * DAY).toISOString(),

@@ -286,9 +286,12 @@ describe('Liga adulta: foto e etapa só de quem mostra o perfil', () => {
           new Map(ids.map((id) => [id, { nickname: 'Lua Criadora', moderated: false }])),
       },
     }) // semana corrente w:2026-06-01
-    const { app, gamification, avatar } = ctx
+    const { app, gamification, avatar, rankingShownIds } = ctx
     const PUB = '22222222-2222-2222-2222-222222222222'
     const PRIV = '33333333-3333-3333-3333-333333333333'
+    // Os dois escolheram aparecer na liga (o adulto sem escolha não aparece, 16/12/2026).
+    rankingShownIds.add(PUB)
+    rankingShownIds.add(PRIV)
     const course = seedSampleCourse(ctx.courses, 'curso-adulto-liga', 'published', 'adult')
     for (const [u, xp] of [
       [USER, 30],

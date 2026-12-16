@@ -10,6 +10,7 @@ import { lockedLessonSetForCourse } from '../lesson-locking/lesson-locking'
 import {
   type AccessView,
   type CourseDetailView,
+  presenterFields,
   resolveSalesPageUrl,
   toCourseDetailViewWithAccess,
   toCourseProgressView,
@@ -33,6 +34,9 @@ export interface CourseContentPreviewView {
   subtitle: string | null
   description: string | null
   coverImageUrl: string | null
+  /** Quem apresenta o curso (Mesa da família, lote 4); `null` = sem. */
+  presenterName?: string | null
+  presenterPhotoUrl?: string | null
   audience: CourseAudience
   access: AccessView
   /** Sem sujeito de estudo: nenhum progresso, opinião ou marco é simulado. */
@@ -82,6 +86,7 @@ export class LearnerCourseService {
         subtitle: course.subtitle,
         description: course.description,
         coverImageUrl: course.coverImageUrl,
+        ...presenterFields(course),
         audience: course.audience,
         access: scope.access,
         progress: null,
