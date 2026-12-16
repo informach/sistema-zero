@@ -6,19 +6,25 @@ import { createRoot } from 'react-dom/client'
 import {
   FaiscaJogoAbertura,
   FaiscaTelaDeJogo,
-  FaiscaTrilhaBiblioteca,
   faiscaGameMechanic,
   faiscaJogoNaTrilha,
   faiscaTelaDoJogo,
   faiscaTrilhaDaBiblioteca,
 } from '../../src/components/kids/faisca/faisca-jogos'
+import { FaiscaBibliotecaMapaTela } from '../../src/components/kids/faisca/faisca-mapa'
 
 const MAPA = { href: '#mapa', label: 'Voltar ao mapa da trilha' }
 
 const api = createActivityPlayerApi('/__preview')
 const unused = () => null
 
-/** A abertura de um jogo (`?tela=abertura&jogo=N`) e a trilha da biblioteca (`?tela=trilha`). */
+const BASICO = '9d000000-0000-4000-8000-000000000001'
+const INTERMEDIARIO = '9d000000-0000-4000-8000-000000000002'
+
+/**
+ * A abertura de um jogo (`?tela=abertura&jogo=N`) e a página do mapa da biblioteca
+ * (`?tela=trilha[&nivel=intermediario][&feitas=N]`): N paradas feitas e a seguinte com 1 rodada.
+ */
 function FaiscaTela({ tela }: { tela: string }) {
   const [data, setData] = useState<{
     content: Parameters<typeof faiscaGameMechanic>[0]
@@ -33,16 +39,34 @@ function FaiscaTela({ tela }: { tela: string }) {
   if (tela === 'trilha') {
     const paradas = faiscaTrilhaDaBiblioteca(data.items)
     if (!paradas) return <p role="alert">Trilha não reconhecida.</p>
-    const feitas = paradas.slice(0, 3).map((parada, index) => ({
+    const params = new URLSearchParams(location.search)
+    const quantas = Number(params.get('feitas') ?? 2)
+    const libraryId = params.get('nivel') === 'intermediario' ? INTERMEDIARIO : BASICO
+    const feitas = paradas.slice(0, quantas + 1).map((parada, index) => ({
       attemptId: `9c000000-0000-4000-8000-${String(index + 1).padStart(12, '0')}`,
       activityId: parada.item.activityId,
-      libraryId: '9d000000-0000-4000-8000-000000000001',
+      libraryId,
       activityTitle: parada.item.title,
-      state: index < 2 ? ('completed' as const) : ('paused' as const),
+      state: index < quantas ? ('completed' as const) : ('in_progress' as const),
       sharedSessionId: null,
       updatedAt: new Date().toISOString(),
     }))
-    return <FaiscaTrilhaBiblioteca paradas={paradas} attempts={feitas} href={() => '#'} />
+    const agora = paradas[quantas]
+    return (
+      <FaiscaBibliotecaMapaTela
+        paradas={paradas}
+        libraryId={libraryId}
+        href={() => '#'}
+        dados={{
+          bibliotecas: [
+            { libraryId: BASICO, title: 'Matemática · Faísca · Básico' },
+            { libraryId: INTERMEDIARIO, title: 'Matemática · Faísca · Intermediário' },
+          ],
+          attempts: feitas,
+          rodadas: new Map(agora ? [[agora.item.activityId, 1]] : []),
+        }}
+      />
+    )
   }
   const mechanic = faiscaGameMechanic(data.content)
   if (!mechanic) return <p role="alert">Não é um jogo.</p>
@@ -63,7 +87,7 @@ function FaiscaTela({ tela }: { tela: string }) {
 /** Ensaio local: usa o player e o CSS reais. Nenhuma chamada ao ambiente publicado. */
 function Preview() {
   const tela = new URLSearchParams(location.search).get('tela')
-  if (tela === 'abertura') return <FaiscaTela tela={tela} />
+  if (tela === 'abertura' || tela === 'trilha') return <FaiscaTela tela={tela} />
   if (tela)
     return (
       <Frame>

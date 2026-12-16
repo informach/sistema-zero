@@ -1,8 +1,6 @@
 'use client'
 
 import {
-  type ActivityAttemptCard,
-  ActivityAttemptCardSchema,
   type ActivityCatalogueCursor,
   type ActivityCataloguePage,
   ActivityCataloguePageSchema,
@@ -12,16 +10,16 @@ import {
   useCataloguePage,
 } from '@sistemazero/member-shell/components/activity-library/catalogue-page'
 import { Button } from '@sistemazero/ui/button'
-import { Puzzle } from 'lucide-react'
+import { Library, Puzzle } from 'lucide-react'
 import Link from 'next/link'
-import { useCallback, useEffect, useMemo, useState } from 'react'
-import {
-  FaiscaTrilhaBiblioteca,
-  faiscaTrilhaDaBiblioteca,
-} from '@/components/kids/faisca/faisca-jogos'
+import { type ReactNode, useCallback, useMemo } from 'react'
+import { FaiscaBibliotecaMapa } from '@/components/kids/faisca/faisca-mapa'
 import { KidsAccessUnavailable } from '@/components/kids/kids-access-unavailable'
+import { KidsBand } from '@/components/kids/kids-band'
 import { KidsEmptyState } from '@/components/kids/kids-empty-state'
+import { KidsPageHeader } from '@/components/kids/kids-page-header'
 import { PedagogicalDifficultyBadges } from '@/components/kids/pedagogical-difficulty-badges'
+import { faiscaTrilhaDaBiblioteca } from '@/lib/faisca-biblioteca'
 
 const activityKey = (item: { activityId: string }) => item.activityId
 const activityHref = (libraryId: string) => (item: { activityId: string; revisionId: string }) =>
@@ -29,9 +27,12 @@ const activityHref = (libraryId: string) => (item: { activityId: string; revisio
 export function LibraryActivities({
   libraryId,
   subjectKey,
+  avaliacoes,
 }: {
   libraryId: string
   subjectKey: string
+  /** As avaliações da biblioteca: embaixo do mapa ou antes da lista. */
+  avaliacoes?: ReactNode
 }) {
   const load = useCallback(
     async (cursor: ActivityCatalogueCursor | null, signal: AbortSignal) => {
@@ -52,7 +53,41 @@ export function LibraryActivities({
   const items = catalog.page?.items
   // A biblioteca dos jogos da Faísca vira uma trilha com ilhas; as outras seguem a lista.
   const trilha = useMemo(() => (items ? faiscaTrilhaDaBiblioteca(items) : null), [items])
-  const attempts = useTrailAttempts(trilha !== null)
+  if (trilha)
+    return (
+      <FaiscaBibliotecaMapa
+        paradas={trilha}
+        libraryId={libraryId}
+        href={activityHref(libraryId)}
+        depois={avaliacoes}
+      />
+    )
+  return (
+    <>
+      <KidsBand tone="creme">
+        <KidsPageHeader
+          back={{ href: '/bibliotecas', label: 'Bibliotecas' }}
+          eyebrow="Bibliotecas"
+          eyebrowIcon={Library}
+          title="Atividades"
+          subtitle="Cada atividade tem construir, testar, jogar e contar como foi."
+        />
+      </KidsBand>
+      <KidsBand tone="ceu">
+        {avaliacoes}
+        <Lista catalog={catalog} libraryId={libraryId} />
+      </KidsBand>
+    </>
+  )
+}
+
+function Lista({
+  catalog,
+  libraryId,
+}: {
+  catalog: ReturnType<typeof useCataloguePage<ActivityCataloguePage['items'][number]>>
+  libraryId: string
+}) {
   if (catalog.error && !catalog.page)
     return <KidsAccessUnavailable title={catalog.error} onRetry={catalog.reload} />
   if (!catalog.page)
@@ -63,13 +98,7 @@ export function LibraryActivities({
     )
   return (
     <div className="flex flex-col gap-4">
-      {trilha ? (
-        <FaiscaTrilhaBiblioteca
-          paradas={trilha}
-          attempts={attempts}
-          href={activityHref(libraryId)}
-        />
-      ) : catalog.page.items.length ? (
+      {catalog.page.items.length ? (
         <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
           {catalog.page.items.map((item) => (
             <li key={item.activityId}>
@@ -105,23 +134,4 @@ export function LibraryActivities({
       ) : null}
     </div>
   )
-}
-
-/** As tentativas da criança, para marcar as paradas feitas e a de agora (sem elas, a trilha abre igual). */
-function useTrailAttempts(enabled: boolean): readonly ActivityAttemptCard[] {
-  const [attempts, setAttempts] = useState<readonly ActivityAttemptCard[]>([])
-  useEffect(() => {
-    if (!enabled) return
-    const request = new AbortController()
-    void fetch('/api/bibliotecas/tentativas', { cache: 'no-store', signal: request.signal })
-      .then(async (response) =>
-        response.ok ? ActivityAttemptCardSchema.array().parse(await response.json()) : [],
-      )
-      .then((cards) => {
-        if (!request.signal.aborted) setAttempts(cards)
-      })
-      .catch(() => undefined)
-    return () => request.abort()
-  }, [enabled])
-  return attempts
 }
