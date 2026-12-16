@@ -30,6 +30,7 @@ const checked = new Set<string>()
 const games = new Map([
   ['educacao-financeira-faisca-basico', 9],
   ['educacao-financeira-faisca-intermediario', 17],
+  ['educacao-financeira-faisca-avancado', 17],
 ])
 for (const [slug, count] of games) {
   const matches = catalog.libraries.filter((library) => library.slug === slug)

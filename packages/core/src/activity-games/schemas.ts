@@ -9,6 +9,8 @@ import {
   faiscaNetFoldsCube,
   faiscaTopView,
 } from './avancado-geometria'
+import { cenaDecisao } from './cenas-decisoes'
+import { decisaoValida, jogadaDecisao } from './decisoes'
 import {
   createFaiscaFinPlay,
   FAISCA_FIN_PLAYS,
@@ -76,6 +78,7 @@ export const FAISCA_GAME_MECHANICS = [
   'mochila',
   'cofrinho',
   'potes',
+  'decisoes',
   'planejamento',
 ] as const
 export type FaiscaGameMechanic = (typeof FAISCA_GAME_MECHANICS)[number]
@@ -1241,6 +1244,7 @@ function configIssues(config: z.infer<typeof faiscaGameConfigUnion>): [string[],
     }
     return null
   }
+  if (config.mechanic === 'decisoes') return null
   if (isFaiscaFinConfig(config)) return faiscaFinConfigIssue(config)
   return avancadoIssues(config)
 }
@@ -1378,6 +1382,14 @@ const faiscaGameConfigUnion = z.discriminatedUnion('mechanic', [
       mechanic: z.literal('planejamento'),
       steps: z.array(etapaDoPlano).min(1).max(4).readonly(),
       card: card.optional(),
+    })
+    .readonly(),
+  z
+    .strictObject({
+      mechanic: z.literal('decisoes'),
+      game: int(1, 17),
+      round: int(1, 3),
+      card: z.never().optional(),
     })
     .readonly(),
   faiscaMercadoConfig,
@@ -1605,6 +1617,15 @@ export const FaiscaGameSolutionSchema = z
         rules: z.array(regraDoPlano).max(4).readonly(),
         explanation,
         card: cardSolution.optional(),
+      })
+      .readonly(),
+    z
+      .strictObject({
+        mechanic: z.literal('decisoes'),
+        accepted: z.array(int(0, 4)).min(1).max(5).refine(unique).readonly(),
+        hint: explanation,
+        explanation,
+        card: z.never().optional(),
       })
       .readonly(),
     ...FAISCA_FIN_SOLUTIONS,
@@ -1886,6 +1907,7 @@ export const FaiscaGamePlaySchema = z.discriminatedUnion('mechanic', [
       folded: z.array(int(0, 3)).max(4).refine(unique).readonly(),
     })
     .readonly(),
+  jogadaDecisao,
   jogadaDoPlano,
   ...FAISCA_FIN_PLAYS,
 ])
@@ -2530,6 +2552,12 @@ export function faiscaGameSolutionIssue(
     if (solution.card.reasons.some((reason, index) => index !== solution.card?.answer && !reason))
       return 'Explique por que cada alternativa errada não serve.'
   }
+  if (config.mechanic === 'decisoes' && solution.mechanic === 'decisoes') {
+    const { options } = cenaDecisao(config)
+    return solution.accepted.some((i) => !options[i]) || solution.accepted.length === options.length
+      ? 'Confira as alternativas da decisão.'
+      : null
+  }
   if (config.mechanic === 'planejamento' && solution.mechanic === 'planejamento') {
     if (solution.rules.length !== (config.card ? 0 : config.steps.length))
       return 'Confira as etapas da missão.'
@@ -2888,6 +2916,8 @@ export function createFaiscaGameState(config: FaiscaGameConfig): ActivityFaiscaG
       case 'cofrinho':
       case 'potes':
         return createFaiscaFinPlay(config)
+      case 'decisoes':
+        return { mechanic: 'decisoes', moves: [], answer: null, prediction: null }
       case 'planejamento':
         return { mechanic: 'planejamento', step: 0, moves: config.steps.map(movimentoVazio) }
     }
@@ -3145,6 +3175,12 @@ export function parseFaiscaGameState(
     )
       fail('Foto desconhecida.')
   }
+  if (
+    config.mechanic === 'decisoes' &&
+    play.mechanic === 'decisoes' &&
+    !decisaoValida(cenaDecisao(config), play, config.round)
+  )
+    fail('A jogada não cabe nesta rodada.')
   if (config.mechanic === 'planejamento' && play.mechanic === 'planejamento') {
     if (
       play.moves.length !== config.steps.length ||
@@ -3322,6 +3358,12 @@ export function isFaiscaGameAnswered(config: FaiscaGameConfig, raw: unknown): bo
     case 'cofrinho':
     case 'potes':
       return faiscaFinAnswered(play)
+    case 'decisoes':
+      return (
+        config.mechanic === 'decisoes' &&
+        play.answer !== null &&
+        decisaoValida(cenaDecisao(config), play, config.round)
+      )
     case 'planejamento':
       return (
         config.mechanic === 'planejamento' &&

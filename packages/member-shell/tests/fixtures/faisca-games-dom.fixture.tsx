@@ -287,3 +287,33 @@ test('exemplo do Mercadinho mexe no tabuleiro sem alterar a cesta da criança', 
     container.remove()
   }
 })
+
+test('a demonstração do Avançado tira e devolve a maçã com as fichas', async () => {
+  const { DemoDecisao } = await import('../../src/components/activity-library/games/decisao-stage')
+  const container = document.createElement('div')
+  document.body.append(container)
+  const root = createRoot(container)
+  await act(async () =>
+    root.render(<DemoDecisao config={{ mechanic: 'decisoes', game: 1, round: 1 }} />),
+  )
+  async function next() {
+    const button = container.querySelector<HTMLButtonElement>('[aria-label="Passo seguinte"]')
+    if (!button) throw Error('Passo seguinte')
+    await act(async () => button.click())
+  }
+  const check = (value: number, items: number) => {
+    expect(container.querySelector('.cash .amt')?.textContent?.trim()).toBe(String(value))
+    expect(container.querySelectorAll('.bucket [data-art="apple"]')).toHaveLength(items)
+    expect(container.querySelectorAll('.food [data-art="apple"]')).toHaveLength(1 - items)
+  }
+  try {
+    check(5, 0)
+    await next()
+    check(2, 1)
+    await next()
+    check(5, 0)
+  } finally {
+    await act(async () => root.unmount())
+    container.remove()
+  }
+})

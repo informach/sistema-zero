@@ -26,7 +26,7 @@ Cursos importados conservam vídeos planejados. Apostilas não se tornam aulas e
 
 Após publicar os nove jogos e retirar as revisões anteriores, refaça a leitura com `cadastro-autenticado.py catalogue-audit` antes de rodar `conferir-publicacao-staging.py`. O Admin pode mostrar 9 de 25 quando preserva os 16 cadastros anteriores, ou 9 de 9 em uma biblioteca nova. As duas conferências de publicação verificam se os nove IDs do recibo do manifesto 03 estão vigentes. Uma atividade antiga ainda publicada impede a aprovação dessa conferência.
 
-A auditoria também compara os títulos das revisões vigentes do Básico e do Intermediário com os manifestos de jogos. O resumo individual mostra o título do rascunho, que pode mudar antes da publicação. Para testar a conferência nesta pasta, rode `python3 -m unittest test_contagem_publicacao`.
+A auditoria também compara os títulos das revisões vigentes do Básico, do Intermediário e do Avançado com os manifestos de jogos. O resumo individual mostra o título do rascunho, que pode mudar antes da publicação. Para testar a conferência nesta pasta, rode `python3 -m unittest test_contagem_publicacao`.
 
 ## Limites de evidência
 

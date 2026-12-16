@@ -29,7 +29,7 @@ A biblioteca básica de atividades passou a ser um mapa amarelo com 9 jogos em 5
 - Gerar de novo, a partir da raiz do repositório: `bun docs/aulas-interativas/faisca/educacao-financeira/bibliotecas/gerar-faisca-basico-jogos.ts`. Com `--check`, só confere se os arquivos estão em dia (falha quando alguém mudou o catálogo e esqueceu de gerar).
 - No Admin, o editor de jogos da Faísca oferece as 27 rodadas como "rodada pronta" (grupo "Educação financeira"). As moedinhas, os preços e os potes não são editáveis lá: mudar é mudar o catálogo e gerar de novo.
 
-O [catálogo de produção](../../educacao-financeira/_producao/catalogo-nativo.json) e seu gerador selecionam somente o manifesto 03 do Básico. O verificador confere as 9 atividades do Básico e as 17 do Intermediário, cada uma com 3 rodadas. O arquivo da versão 2 permanece como histórico.
+O [catálogo de produção](../../educacao-financeira/_producao/catalogo-nativo.json) e seu gerador selecionam somente o manifesto 03 do Básico. O verificador confere as 9 atividades do Básico, as 17 do Intermediário e as 17 do Avançado, cada uma com 3 rodadas. O arquivo da versão 2 permanece como histórico.
 
 ### Publicar no lugar da biblioteca antiga
 
@@ -56,3 +56,13 @@ O mapa reúne os 16 jogos em oito paradas. Uma estrela em cada parada abre o ba�
 2. Importe como rascunhos na mesma biblioteca. Preserve as revisões anteriores e o histórico das crianças. Outra pessoa precisa revisar o conteúdo antes da publicação pelo fluxo editorial.
 3. Publique as revisões e o baú em conjunto. O mapa depende dos títulos do catálogo de jogos. Com títulos antigos e novos misturados o Kids mostra a lista comum.
 4. Em staging, confira uma tentativa existente e uma nova, a devolução da maçã, a retomada, a ajuda por voz, a seleção do cartão depois de testar e a abertura do baú. Confira também as falas com um adulto antes da promoção.
+
+## Avançado · Moedinhas e planos
+
+O [manifesto 03](nativo/educacao-financeira-faisca-avancado-jogos-03.biblioteca.json) substitui a versão 2 na mesma biblioteca. Mantém as chaves das 16 atividades, seus objetivos, os vínculos às aulas e a distinção entre missões e laboratórios. O baú acrescenta três rodadas de síntese às 48 das oito paradas. Uma estrela por parada libera o baú no mapa.
+
+Cada jogo começa com uma experiência concreta. A segunda rodada muda uma condição. Na terceira, a criança pode prever, conferir com as peças e rever a escolha. O teste no brinquedo é independente da resposta. As demonstrações usam a mesma mesa e as mesmas regras de movimentação das partidas.
+
+- O roteiro público versionado está em `packages/core/src/activity-games/cenas-decisoes.ts`. Preserve as cenas das revisões já publicadas ao criar novas versões. As respostas ficam no catálogo editorial `catalog-decisoes.ts` e a avaliação ocorre no servidor.
+- Para conferir o manifesto e o [roteiro de gravação](vozes/jogos-faisca-avancado.elevenlabs.txt), execute `bun docs/aulas-interativas/faisca/educacao-financeira/bibliotecas/gerar-faisca-avancado-jogos.ts --check` na raiz. Omita `--check` para gerar os arquivos.
+- No Admin, selecione uma rodada de Educação financeira · Avançado. O cadastro e a publicação em cada ambiente são etapas separadas da atualização do catálogo. Confira o mapa com `?tela=trilha&nivel=financas-avancado` na prévia local do Kids.

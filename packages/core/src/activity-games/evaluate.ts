@@ -1,4 +1,5 @@
 import { evaluateFaiscaAvancado } from './avancado-evaluate'
+import { cenaDecisao } from './cenas-decisoes'
 import { evaluateFaiscaFinancas } from './financas-evaluate'
 import {
   type FaiscaCell,
@@ -90,6 +91,22 @@ export function evaluateFaiscaGame(
     )
   }
 
+  if (
+    config.mechanic === 'decisoes' &&
+    solution.mechanic === 'decisoes' &&
+    play.mechanic === 'decisoes'
+  ) {
+    const scene = cenaDecisao(config)
+    if (play.answer === null) return notYet(scene.ask, 'Decisão incompleta')
+    const answer = scene.options[play.answer]
+    const summary =
+      play.prediction === null
+        ? String(answer)
+        : `Previu ${scene.options[play.prediction]} · Escolheu ${answer}`
+    return solution.accepted.includes(play.answer)
+      ? ok(done, summary)
+      : notYet(solution.hint, summary, [`opcao-${play.answer}`])
+  }
   if (
     config.mechanic === 'planejamento' &&
     solution.mechanic === 'planejamento' &&

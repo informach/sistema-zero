@@ -1,4 +1,5 @@
 @import "./faisca-planos.css";
+@import "./faisca-decisoes.css";
 /* ============================================================
    JOGOS DA FAÍSCA (15/12/2026): o movimento dos jogos `faisca_game` (biblioteca
    Matemática · Faísca · Básico). Mora no member-shell porque dois hosts desenham o jogo:

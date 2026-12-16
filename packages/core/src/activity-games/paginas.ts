@@ -1,3 +1,4 @@
+import { PAGINAS_AVANCADAS } from './financas-avancado'
 import { PAGINAS_FINANCEIRAS } from './financas-intermediario'
 /**
  * As páginas de cada jogo da Faísca (proposta "A tela é o jogo", canvas de 15/12/2026): a fala do
@@ -652,6 +653,7 @@ export type FaiscaPaginaNivel =
   | 'avancado'
   | 'financas-basico'
   | 'financas-intermediario'
+  | 'financas-avancado'
 
 export const FAISCA_PAGINAS: Readonly<
   Record<FaiscaPaginaNivel, Readonly<Record<number, FaiscaPagina>>>
@@ -660,6 +662,7 @@ export const FAISCA_PAGINAS: Readonly<
   intermediario: INTERMEDIARIO,
   avancado: AVANCADO,
   'financas-basico': FINANCAS_BASICO,
+  'financas-avancado': PAGINAS_AVANCADAS,
   'financas-intermediario': PAGINAS_FINANCEIRAS,
 }
 

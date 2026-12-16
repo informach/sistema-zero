@@ -430,6 +430,16 @@ export function ActivityPlayer({
   }, [faisca, attempt.state, attempt.id, attempt.version, api, run])
   const roundsDone = rounds.filter((entry) => entry.done).length
   const winIndex = win ? rounds.findIndex((entry) => entry.item.id === win) : -1
+  const winWorkspace = rounds[winIndex]?.item.workspace
+  const winInteraction = winWorkspace?.kind === 'interactive' ? winWorkspace.interaction : null
+  const winState = view.interactions?.find((entry) => entry.stepId === win)?.state
+  const winDecision =
+    winInteraction?.kind === 'faisca_game' &&
+    winInteraction.config.mechanic === 'decisoes' &&
+    winState?.kind === 'faisca_game' &&
+    winState.play.mechanic === 'decisoes'
+      ? { config: winInteraction.config, play: winState.play }
+      : undefined
   const allDone = rounds.length > 0 && roundsDone === rounds.length
   const askedNow =
     workspace?.kind === 'interactive'
@@ -1023,6 +1033,7 @@ export function ActivityPlayer({
       )}
       {faisca && win && winIndex >= 0 ? (
         <FaiscaRoundWin
+          decision={winDecision}
           round={winIndex + 1}
           last={allDone}
           message={view.interactions?.find((item) => item.stepId === win)?.feedback}

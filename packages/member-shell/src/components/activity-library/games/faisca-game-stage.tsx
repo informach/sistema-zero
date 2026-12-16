@@ -12,6 +12,7 @@ import { type RefObject, useEffect, useLayoutEffect, useRef, useState } from 're
 import { cn } from '../../../lib/cn'
 import { ZappyStill } from '../../lesson-ui/mascot'
 import { ZappyOuvirButton } from '../../zappy-ouvir-button'
+import { DecisaoStage } from './decisao-stage'
 import { FaiscaCardOptions } from './faisca-card'
 import { faiscaCardFigure } from './faisca-card-figure'
 import { FaiscaGameFields } from './faisca-game-fields'
@@ -192,6 +193,8 @@ export type GameStageProps = Readonly<{
   preencher?: boolean
 }>
 export function FaiscaGameStage(props: GameStageProps) {
+  if (props.config.mechanic === 'decisoes')
+    return <DecisaoStage key={props.stepId} {...props} config={props.config} />
   if (props.config.mechanic === 'planejamento')
     return <PlanoStage key={props.stepId} {...props} config={props.config} />
   return <GameStage {...props} />
