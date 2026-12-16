@@ -413,6 +413,29 @@ try {
     if (aberto !== (await painel.getByRole('link').count()) > 0)
       throw new Error('O baú deve liberar o jogo com uma estrela por parada.')
   }
+  // Em 320 px, a numeração não pode deixar a última letra sozinha em outra linha.
+  for (const [jogo, titulo] of [
+    [1, 'Mercadinho'],
+    [12, 'O combinado'],
+    [16, 'Dois combinados'],
+  ] as const) {
+    await planos.goto(`${base}/?tela=abertura&nivel=financas-avancado&jogo=${jogo}`)
+    const nome = planos.locator('[data-faisca-bar]').getByText(titulo, { exact: true })
+    await nome.waitFor()
+    const cortou = await nome.evaluate(async (element) => {
+      await document.fonts.ready
+      const text = element.firstChild
+      if (!(text instanceof Text)) throw new Error('Título ausente')
+      for (const word of text.data.matchAll(/\S+/gu)) {
+        const range = document.createRange()
+        range.setStart(text, word.index)
+        range.setEnd(text, word.index + word[0].length)
+        if (range.getClientRects().length > 1) return true
+      }
+      return document.documentElement.scrollWidth > innerWidth
+    })
+    if (cortou) throw new Error(`O título não cabe no celular: ${titulo}`)
+  }
   await planos.close()
   if (errors.length) throw new Error(errors.join('\n'))
   console.log(
