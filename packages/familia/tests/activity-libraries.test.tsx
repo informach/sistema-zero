@@ -255,7 +255,12 @@ const originalFetch = globalThis.fetch
 type Call = { path: string; method: string; body: unknown }
 let calls: Call[] = []
 
-function install(options: { suggestions?: GuardianActivitySuggestion[]; libraries?: boolean }) {
+function install(options: {
+  suggestions?: GuardianActivitySuggestion[]
+  libraries?: boolean
+  /** Os campos do lote 4 (Mesa da família): como a família tem a biblioteca e a ficha. */
+  mesa?: boolean
+}) {
   calls = []
   let list = options.suggestions ?? []
   globalThis.fetch = Object.assign(
@@ -294,6 +299,9 @@ function install(options: { suggestions?: GuardianActivitySuggestion[]; librarie
                 publishedAt: '2026-12-01T12:00:00.000Z',
                 variants: [{ id: VARIANT, title: 'Completar a regra' }],
                 levels: { from: 2, to: 2 },
+                ...(options.mesa
+                  ? { suggestedAges: { from: 7, to: 8 }, learnerProgress: 'completed' }
+                  : {}),
               },
             ],
             nextCursor: null,
@@ -308,7 +316,14 @@ function install(options: { suggestions?: GuardianActivitySuggestion[]; librarie
             items:
               options.libraries === false
                 ? []
-                : [{ libraryId: LIBRARY, title: 'Jogos de treino', description: 'Doze jogos.' }],
+                : [
+                    {
+                      libraryId: LIBRARY,
+                      title: 'Jogos de treino',
+                      description: 'Doze jogos.',
+                      ...(options.mesa ? { access: 'included' } : {}),
+                    },
+                  ],
             nextCursor: null,
             hasMore: false,
           },
@@ -385,17 +400,20 @@ describe('a aba das bibliotecas de um filho', () => {
       />,
     )
     fireEvent.click(await screen.findByRole('button', { name: /Jogos de treino/ }))
-    expect(await screen.findByText('Loja de balas')).toBeTruthy()
-    expect(screen.getByText('Matemática · Explorador')).toBeTruthy()
-    expect(screen.getByText('Sem faixa')).toBeTruthy()
-    expect(screen.queryByText('Loja de figurinhas') === null).toBe(true)
+    // A atividade é o botão da linha da tabela (a ficha ao lado repete o título).
+    expect(await screen.findByRole('button', { name: 'Loja de balas' })).toBeTruthy()
+    // Na faixa da criança o título já diz a faixa: sem a etiqueta repetida em cada linha.
+    expect(screen.queryByText('Matemática · Explorador') === null).toBe(true)
+    expect(screen.getByRole('button', { name: 'Sem faixa' })).toBeTruthy()
+    expect(screen.queryByRole('button', { name: 'Loja de figurinhas' }) === null).toBe(true)
     expect(screen.getByRole('group', { name: 'Quais atividades mostrar' })).toBeTruthy()
     fireEvent.click(screen.getByRole('button', { name: 'Desafios' }))
-    expect(await screen.findByText('Loja de figurinhas')).toBeTruthy()
+    expect(await screen.findByRole('button', { name: 'Loja de figurinhas' })).toBeTruthy()
     expect(screen.getByText('Desafio')).toBeTruthy()
     fireEvent.click(screen.getByRole('button', { name: 'Todas as atividades' }))
-    expect(await screen.findByText('Loja de balas')).toBeTruthy()
-    expect(screen.getByText('Loja de figurinhas')).toBeTruthy()
+    expect(await screen.findByRole('button', { name: 'Loja de balas' })).toBeTruthy()
+    expect(screen.getByRole('button', { name: 'Loja de figurinhas' })).toBeTruthy()
+    expect(screen.getByText('Matemática · Explorador')).toBeTruthy()
     // A primeira leitura já veio filtrada (esperou a faixa): a lista nunca encolhe.
     expect(asked).toEqual(['explorador:faixa', 'construtor:desafio', '-:-'])
   })
@@ -407,8 +425,9 @@ describe('a aba das bibliotecas de um filho', () => {
     expect(
       (await screen.findByRole('link', { name: 'Experimentar como adulto' })).getAttribute('href'),
     ).toBe(`/aprender/bibliotecas/experimentar?crianca=${THEO.id}&revisao=${REVISION}`)
-    expect(screen.getByText('Nível 2 · referência BNCC: 2º ano')).toBeTruthy()
-    fireEvent.click(await screen.findByRole('button', { name: 'Guia de mediação' }))
+    // A ficha ao lado (prancha Bibliotecas): nível, BNCC e o guia de mediação, lido ao abrir.
+    expect(screen.getByText('BNCC').nextElementSibling?.textContent).toBe('2º ano')
+    expect(screen.getByRole('heading', { name: 'Guia de mediação' })).toBeTruthy()
     expect(await screen.findByText('A regra do ponto')).toBeTruthy()
     expect(
       calls.some((call) => call.path.endsWith(`/${LIBRARY}/atividades/${ACTIVITY}/guia`)),
@@ -423,6 +442,28 @@ describe('a aba das bibliotecas de um filho', () => {
       expect(screen.queryByRole('button', { name: 'Sugerir para Theo' }) === null).toBe(true),
     )
     expect(screen.getByText('Sugerida para Theo · Ainda não começou')).toBeTruthy()
+  })
+
+  test('Mesa da família: a etiqueta da assinatura, a idade sugerida e o andamento da criança', async () => {
+    install({ mesa: true })
+    render(<LibrariesClient viewerId={VIEWER} kids={[THEO]} child={THEO} />)
+    // A primeira biblioteca já vem aberta, como na prancha.
+    expect(await screen.findByRole('button', { name: 'Jogo de treino' })).toBeTruthy()
+    expect(screen.getByText('Incluído na sua assinatura')).toBeTruthy()
+    expect(screen.getByRole('columnheader', { name: 'Para Theo' })).toBeTruthy()
+    expect(screen.getByRole('columnheader', { name: 'Idade sugerida' })).toBeTruthy()
+    expect(screen.getByText('Já fez')).toBeTruthy()
+    expect(screen.getAllByText('7 e 8 anos').length).toBe(2)
+    expect(screen.getByText('Jogos de treino · incluída')).toBeTruthy()
+  })
+
+  test('sem os campos novos, as colunas de idade e andamento somem (nada inventado)', async () => {
+    install({})
+    render(<LibrariesClient viewerId={VIEWER} kids={[THEO]} child={THEO} />)
+    await screen.findByRole('button', { name: 'Jogo de treino' })
+    expect(screen.queryByRole('columnheader', { name: 'Para Theo' }) === null).toBe(true)
+    expect(screen.queryByRole('columnheader', { name: 'Idade sugerida' }) === null).toBe(true)
+    expect(screen.queryByText('Incluído na sua assinatura') === null).toBe(true)
   })
 
   test('a sugestão aberta mostra o andamento e pode ser retirada', async () => {

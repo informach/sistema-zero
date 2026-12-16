@@ -1,71 +1,154 @@
 'use client'
 
+import {
+  KidsPlatformPreferencesSchema,
+  LeagueVisibilitySchema,
+} from '@sistemazero/core/kids-platform'
 import { sessionFetch as fetch } from '@sistemazero/member-shell/lib/session-fetch'
-import { useEffect, useState } from 'react'
-import { lerPreferenciasDeUso } from '@/components/familia/account/como-prefiro-usar'
+import { useCallback, useEffect, useId, useState } from 'react'
+import { z } from 'zod'
+import { cn } from '@/lib/cn'
+
+const Resposta = z.object({
+  platform: KidsPlatformPreferencesSchema.nullable().optional(),
+  leagueVisibility: LeagueVisibilitySchema.optional(),
+})
+
+type Escolha = { aparece: boolean; escolheu: boolean | null }
 
 /**
- * Sair do ranking e da liga (redesenho do Família pelo perfil Realizador, 12/12/2026; guia: não
- * exigir competição). Desligado, a pessoa continua vendo a própria posição; para os outros ela
- * aparece sem nome nem foto. Volta atrás com um toque.
+ * A escolha lida da conta: o `leagueVisibility` do members (16/12/2026: quem nunca escolheu não
+ * aparece para os outros). Com o members anterior, sem ele, vale o `leagueSelfOnly` gravado, e sem
+ * ele o adulto também não aparece. `null` = não deu para ler.
  */
-export function SairDoRanking({ viewerId }: { viewerId: string }) {
-  const [aparece, setAparece] = useState<boolean | null>(null)
+export async function lerEscolhaDoRanking(viewerId: string): Promise<Escolha | null> {
+  const response = await fetch('/api/members/preferences', {
+    headers: { 'x-sz-viewer': viewerId },
+    cache: 'no-store',
+  }).catch(() => null)
+  if (!response?.ok) return null
+  const parsed = Resposta.safeParse(await response.json().catch(() => null))
+  if (!parsed.success) return null
+  const { leagueVisibility, platform } = parsed.data
+  if (leagueVisibility)
+    return { aparece: !leagueVisibility.selfOnly, escolheu: leagueVisibility.chosen }
+  return { aparece: platform?.leagueSelfOnly === false, escolheu: null }
+}
+
+/** A frase do estado, que diz o padrão a quem nunca escolheu. */
+export function fraseDoRanking(escolha: Escolha): string {
+  if (escolha.aparece) return 'Ligado: os outros veem você no ranking do mês e na liga.'
+  if (escolha.escolheu === false)
+    return 'Desligado: você ainda não escolheu, e quem não escolhe não aparece para os outros.'
+  return 'Desligado: você não aparece para os outros. Você continua vendo a sua posição.'
+}
+
+/**
+ * "Aparecer no ranking e na liga" (Mesa da família, lote 4; guia: não exigir competição). Desligado
+ * de saída: quem nunca escolheu não aparece para os outros, e a tela diz isso. Desligado, a pessoa
+ * continua vendo a própria posição. Volta atrás com um toque. `variante="linha"` é a linha da
+ * prancha Percurso (dentro do cartão "Ranking e liga"); a de sempre é o cartão do ranking.
+ */
+export function SairDoRanking({
+  viewerId,
+  variante = 'cartao',
+  readOnly = false,
+}: {
+  viewerId: string
+  variante?: 'cartao' | 'linha'
+  readOnly?: boolean
+}) {
+  const ids = useId()
+  const [escolha, setEscolha] = useState<Escolha | null>(null)
+  const [estado, setEstado] = useState<'lendo' | 'pronto' | 'falhou'>('lendo')
   const [erro, setErro] = useState(false)
+  const ler = useCallback(
+    (vivo: () => boolean) => {
+      setEstado('lendo')
+      void lerEscolhaDoRanking(viewerId).then((lida) => {
+        if (!vivo()) return
+        setEscolha(lida)
+        setEstado(lida ? 'pronto' : 'falhou')
+      })
+    },
+    [viewerId],
+  )
   useEffect(() => {
     let vivo = true
-    lerPreferenciasDeUso(viewerId).then((prefs) => {
-      const lido = prefs as { leagueSelfOnly?: boolean } | null
-      // Sem escolha, o adulto não aparece (16/12/2026): o members manda o valor efetivo, e sem
-      // leitura o interruptor fica desligado.
-      if (vivo) setAparece(lido ? lido.leagueSelfOnly !== true : false)
-    })
+    ler(() => vivo)
     return () => {
       vivo = false
     }
-  }, [viewerId])
+  }, [ler])
 
   async function trocar() {
-    if (aparece === null) return
-    const proximo = !aparece
-    setAparece(proximo)
+    if (!escolha) return
+    const anterior = escolha
+    const proximo = { aparece: !escolha.aparece, escolheu: true }
+    setEscolha(proximo)
     setErro(false)
     const response = await fetch('/api/members/preferences', {
       method: 'PUT',
       headers: { 'content-type': 'application/json', 'x-sz-viewer': viewerId },
-      body: JSON.stringify({ platform: { version: 1, leagueSelfOnly: !proximo } }),
+      body: JSON.stringify({ platform: { version: 1, leagueSelfOnly: !proximo.aparece } }),
     }).catch(() => null)
     if (!response?.ok) {
-      setAparece(!proximo)
+      setEscolha(anterior)
       setErro(true)
     }
   }
 
+  const titulo =
+    variante === 'linha'
+      ? 'Aparecer no ranking e na liga'
+      : 'Aparecer no ranking e na liga para os outros'
   return (
-    <div className="sz-card flex flex-wrap items-center gap-3 px-5 py-4">
-      <div className="flex min-w-0 flex-1 flex-col">
-        <strong>Aparecer no ranking e na liga para os outros</strong>
-        <span className="text-muted-foreground text-sm">
-          Participar não é obrigatório. Desligado, você ainda vê a sua posição; os outros não veem o
-          seu nome nem a sua foto.
+    <div
+      className={cn(
+        'flex flex-wrap items-center gap-3',
+        variante === 'linha'
+          ? 'rounded-[14px] border border-border bg-card px-4 py-3'
+          : 'sz-card px-5 py-4',
+      )}
+    >
+      <div className="flex min-w-0 flex-1 basis-[14rem] flex-col gap-0.5">
+        <strong id={`${ids}-titulo`}>{titulo}</strong>
+        <span id={`${ids}-estado`} className="text-[0.85rem] text-muted-foreground">
+          {estado === 'lendo'
+            ? 'Lendo a sua escolha…'
+            : escolha
+              ? fraseDoRanking(escolha)
+              : 'Não deu para ler a sua escolha agora.'}
         </span>
       </div>
-      <button
-        type="button"
-        role="switch"
-        aria-checked={aparece ?? false}
-        aria-label="Aparecer no ranking e na liga para os outros"
-        disabled={aparece === null}
-        onClick={trocar}
-        className="relative h-7 w-12 shrink-0 rounded-full bg-muted transition-colors aria-checked:bg-primary disabled:opacity-50"
-      >
-        <span
-          aria-hidden
-          className={`absolute top-1 left-1 size-5 rounded-full bg-white shadow transition-transform ${aparece === true ? 'translate-x-5' : ''}`}
-        />
-      </button>
+      {estado === 'falhou' ? (
+        <button
+          type="button"
+          className="sz-btn-outline sz-btn-sm min-h-11 text-[0.85rem]"
+          onClick={() => ler(() => true)}
+        >
+          Tentar de novo
+        </button>
+      ) : (
+        <button
+          type="button"
+          role="switch"
+          aria-checked={escolha?.aparece ?? false}
+          aria-labelledby={`${ids}-titulo`}
+          aria-describedby={`${ids}-estado`}
+          disabled={!escolha || readOnly}
+          onClick={() => void trocar()}
+          // O alvo de toque tem 44 px; o desenho do interruptor fica no meio.
+          className="group relative grid min-h-11 min-w-11 shrink-0 place-items-center rounded-full disabled:opacity-50"
+        >
+          <span
+            aria-hidden
+            className="sz-switch group-aria-checked:bg-(--ok) group-aria-checked:after:translate-x-[1rem]"
+          />
+        </button>
+      )}
       {erro ? (
-        <p role="alert" className="w-full text-destructive text-sm">
+        <p role="alert" className="w-full text-[0.85rem] text-destructive">
           Não deu para guardar agora. Tente de novo.
         </p>
       ) : null}

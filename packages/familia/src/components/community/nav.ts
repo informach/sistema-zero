@@ -56,7 +56,7 @@ export const NAV_ITEMS: readonly NavItem[] = [
     href: FAMILIA_ROUTES.criar,
     label: 'Criar',
     icon: Sparkles,
-    match: ['/estudio', '/pinta', '/molda', '/pensa', '/progresso'],
+    match: ['/estudio', '/pinta', '/molda', '/pensa'],
   },
   {
     href: FAMILIA_ROUTES.comunidade,
@@ -86,7 +86,7 @@ export const MOBILE_TABS: readonly NavItem[] = NAV_ITEMS
  * só aparece com o jogo liberado (`visibleCommunityNav`).
  */
 export const PROFILE_LINKS: readonly NavItem[] = [
-  { href: '/oficinas', label: 'Oficinas ao vivo', icon: Radio },
+  { href: FAMILIA_ROUTES.oficinas, label: 'Oficinas ao vivo', icon: Radio },
   { href: '/arquipelago', label: 'Arquipélago', icon: TreePalm },
   { href: FAMILIA_ROUTES.certificados, label: 'Meus certificados', icon: Award },
   { href: '/meu-avatar', label: 'Meu avatar 3D', icon: PersonStanding },

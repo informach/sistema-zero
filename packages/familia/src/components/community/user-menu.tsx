@@ -4,6 +4,7 @@ import { ChevronRight, LogOut, Trophy } from 'lucide-react'
 import Link from 'next/link'
 import { useEffect, useId, useRef, useState } from 'react'
 import { cn } from '@/lib/cn'
+import { FAMILIA_ROUTES } from '@/lib/familia-routes'
 import type { SessionUserWithAvatar } from '@/lib/types'
 import { getUserDisplayName, getUserInitials } from '@/lib/user-display'
 import { useAdultGamification } from './gamification-provider'
@@ -217,14 +218,14 @@ export function UserMenu({
             </div>
           </div>
           <Link
-            href="/progresso"
+            href={FAMILIA_ROUTES.percurso}
             prefetch={false}
             onClick={close}
             className={cn(item, 'min-h-[calc(3.2*var(--sz-community-rem,1rem))] bg-background')}
           >
             <Trophy className="size-5 text-primary" aria-hidden />
             <span className="flex min-w-0 flex-1 flex-col">
-              <strong>Seu progresso</strong>
+              <strong>Seu percurso</strong>
               {progress ? (
                 <span className="text-[calc(0.85*var(--sz-community-rem,1rem))] text-muted-foreground">
                   {progress.xp} XP · sequência de {progress.streak.current}{' '}

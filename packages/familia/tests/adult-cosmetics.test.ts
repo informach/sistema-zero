@@ -33,7 +33,7 @@ describe('as páginas ligam a pele adulta', () => {
     expect(quarto).toContain('<AdultRoomBuilder')
     expect(quarto).toContain('trophyHints={ADULT_TROPHY_HINTS}')
     // O voltar mora na linha das moedas e do Salvar desde 27/10/2026 (como o avatar).
-    expect(quarto).toContain("{ href: '/progresso', label: 'Seu progresso' }")
+    expect(quarto).toContain("{ href: FAMILIA_ROUTES.percurso, label: 'Seu percurso' }")
   })
 
   test('o globals.css importa o CSS da pele', () => {

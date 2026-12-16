@@ -1,235 +1,294 @@
-import type { LearnerTrackItemView } from '@sistemazero/core/band-tracks'
-import { CourseCollectionPreview } from '@sistemazero/member-shell/components/course-collection-preview'
-import { Check, Info } from 'lucide-react'
+'use client'
+
+import type {
+  LearnerTrackItemView,
+  LearnerTracksView,
+  LearnerTrackView,
+} from '@sistemazero/core/band-tracks'
+import { Check } from 'lucide-react'
 import Link from 'next/link'
-import { notFound } from 'next/navigation'
-import { PageBand, PageBody } from '@/components/community/page'
-import { ChildrenTrackCard } from '@/components/familia/learn/children-band-cards'
+import {
+  Barra,
+  BOTAO_PEQUENO,
+  PontoDoCurso,
+} from '@/components/familia/aprender/cursos/aprender-blocos'
+import { useBandNames } from '@/components/familia/band-names-provider'
+import { NaoDeuParaLer } from '@/components/familia/crianca/partes'
+import {
+  andamentoDaTrilha,
+  ESTADO_DO_PASSO,
+  type EstadoDoPasso,
+  estadoDoPasso,
+  linhasDoPasso,
+  outrasTrilhas,
+  passoAtual,
+  percentual,
+  tomDaTrilha,
+} from '@/lib/aprender-cursos'
 import { cn } from '@/lib/cn'
 import { lockedCourseLink } from '@/lib/continuity'
-import { FAMILIA_ROUTES } from '@/lib/familia-routes'
-import { trackItemsNoun } from '@/lib/learn-shelves'
-import { readFamilyChildren } from '@/server/family-children'
-import { listCatalog, listMyCourses } from '@/server/members'
-import { getSession } from '@/server/session'
-import { shell } from '@/server/shell-context'
+import { cursoHref, FAMILIA_ROUTES, trilhaHref } from '@/lib/familia-routes'
 
-const COVER_COLORS = ['#d97a00', '#1b5cf3', '#6b3fd1', '#0b7a3e', '#0e7c86'] as const
+/** O caminho "Aprender › Trilhas" acima do cabeçalho (prancha Trilha). */
+function Caminho({ atual }: { atual: string }) {
+  return (
+    <nav
+      aria-label="Caminho"
+      className="flex flex-wrap items-center gap-2 font-bold text-[0.85rem] text-muted-foreground"
+    >
+      <Link
+        href={FAMILIA_ROUTES.aprender}
+        prefetch={false}
+        className="inline-flex min-h-11 items-center text-(--link) hover:underline"
+      >
+        Aprender
+      </Link>
+      <span aria-hidden>›</span>
+      <span aria-current="page">{atual}</span>
+    </nav>
+  )
+}
 
-/** Quantos itens a sequência mostra antes do "E mais N cursos" (a prancha mostra cinco). */
-const SHOWN = 5
+type Passo = {
+  item: LearnerTrackItemView
+  estado: EstadoDoPasso
+  atual: boolean
+  href: string | null
+  acao: string
+  travado: boolean
+}
 
-type Action = 'Revisar' | 'Continuar' | 'Começar' | 'Ver na Biblioteca'
-
-function itemLine(item: LearnerTrackItemView): { line: string; action: Action } {
-  // A atividade mora na Biblioteca (o adulto a experimenta pelo contexto de um filho).
+function passoDe(
+  item: LearnerTrackItemView,
+  index: number,
+  atual: number,
+  locked: ReadonlySet<string>,
+): Passo {
+  const estado = estadoDoPasso(item, index, atual)
+  const travado = item.kind === 'course' && locked.has(item.id)
   if (item.kind === 'activity')
-    return item.done
-      ? { line: 'Atividade da Biblioteca · você já fez', action: 'Ver na Biblioteca' }
-      : { line: 'Atividade da Biblioteca', action: 'Ver na Biblioteca' }
-  const lessons = item.lessons ?? { done: 0, total: 0 }
-  const aulas = lessons.total === 1 ? '1 aula' : `${lessons.total} aulas`
-  if (item.done) return { line: `Curso · ${aulas} · você concluiu`, action: 'Revisar' }
-  if (lessons.done > 0)
-    return { line: `Curso · ${lessons.done} de ${lessons.total} aulas`, action: 'Continuar' }
-  return { line: `Curso · ${aulas}`, action: 'Começar' }
+    return {
+      item,
+      estado,
+      atual: index === atual,
+      href: FAMILIA_ROUTES.bibliotecas,
+      acao: 'Ver na Biblioteca',
+      travado: false,
+    }
+  const href = item.slug
+    ? travado
+      ? lockedCourseLink({ courseSlug: item.slug }).href
+      : cursoHref(item.slug)
+    : null
+  const acao = travado
+    ? 'Ver o pacote'
+    : estado === 'feito'
+      ? 'Ver de novo'
+      : estado === 'em-andamento'
+        ? 'Continuar'
+        : 'Começar'
+  return { item, estado, atual: index === atual, href, acao, travado }
+}
+
+const TAG_DO_ESTADO: Record<EstadoDoPasso, string> = {
+  feito: 'sz-tag-ok',
+  'em-andamento': 'sz-tag-azul',
+  'a-seguir': 'sz-tag-azul',
+  'a-fazer': '',
 }
 
 /**
- * Uma trilha por dentro no Família (trilhas por faixa, U2: prancha Fam-Trilha): o nome e o
- * objetivo, "Cursos concluídos X de Y" com a barra, a sequência sugerida (feitos com o visto, o
- * próximo em destaque, o resto numerado; a ordem é sugestão, dá para começar por qualquer um) e, ao
- * lado, o caminho para Criar e o aviso de que o progresso de cada pessoa é só dela. A trilha é a da
- * leitura de trilhas do members (a faixa Realizador e as livres); fora dela, 404. O curso sem acesso
- * leva à página do pacote, como no resto do Aprender.
+ * Uma trilha por dentro (Mesa da família, lote 4, prancha Trilha): o caminho "Aprender › Trilhas",
+ * o cabeçalho na cor da área com o selo da faixa, "Sugerida, não obrigatória" e "Seu andamento"
+ * com "Continuar a trilha"; "O caminho sugerido" numerado, com o estado de cada passo por extenso
+ * (Feito, Em andamento, A seguir, A fazer), misturando cursos e atividades da Biblioteca; ao lado,
+ * "Como usar esta trilha" e "Outras trilhas". O curso que a conta não tem leva ao pacote.
  */
-export async function BandTrackPage({ trackId }: { trackId: string }) {
-  // A prévia de conteúdo (equipe) mostra a coleção sem ler fato nenhum de quem aprende: nem a
-  // trilha com o feito de cada item.
-  const collection = await listMyCourses()
-  if (collection.status === 200 && collection.body?.viewMode === 'content_preview')
-    return <CourseCollectionPreview courses={collection.body.courses} skin="adult" />
-  const [track, catalog, family] = await Promise.all([
-    shell.members.bandTrackReadonly(trackId),
-    listCatalog().catch(() => null),
-    // Os filhos da família (só os nomes): "A trilha dos seus filhos" na mesma área.
-    getSession().then((session) => readFamilyChildren(session, { photos: false })),
-  ])
-  if (track === 'not-found') notFound()
-  if (track === null)
-    return (
-      <>
-        <PageBand back={{ href: FAMILIA_ROUTES.aprender, label: 'Aprender' }} title="Trilha" />
-        <PageBody>
-          <p role="status" className="sz-card p-6 text-muted-foreground">
-            Trilha indisponível agora. Tente novamente mais tarde.
-          </p>
-        </PageBody>
-      </>
-    )
-  const access = new Map(
-    (catalog?.status === 200 ? (catalog.body?.courses ?? []) : []).map((course) => [
-      course.courseId,
-      course,
-    ]),
-  )
-  const currentIndex = track.items.findIndex((item) => !item.done)
-  const shown = track.items.slice(0, Math.max(SHOWN, currentIndex + 1))
-  const rest = track.items.slice(shown.length)
-  const percent = track.total > 0 ? Math.round((track.done / track.total) * 100) : 0
-  const kinds = track.items.map((item) => item.kind)
-  const noun = trackItemsNoun(kinds, 2)
+export function BandTrackPage({
+  track,
+  outras,
+  locked,
+}: {
+  track: LearnerTrackView
+  /** As trilhas do adulto ("Outras trilhas"); `null` quando a leitura falhou. */
+  outras: LearnerTracksView | null
+  /** Os cursos da trilha fora do acesso da conta. */
+  locked: readonly string[]
+}) {
+  const names = useBandNames()
+  const todas = outras ? [...outras.official, ...outras.free] : []
+  const posicao = todas.findIndex((item) => item.id === track.id)
+  const tom = tomDaTrilha(track.areaSlug, posicao >= 0 ? posicao : 0)
+  const atual = passoAtual(track.items)
+  const travados = new Set(locked)
+  const passos = track.items.map((item, index) => passoDe(item, index, atual, travados))
+  const continuar = atual >= 0 ? passos[atual] : null
+  const temAtividade = track.items.some((item) => item.kind === 'activity')
+  const vizinhas = outrasTrilhas(outras, track.id)
 
   return (
-    <>
-      <PageBand
-        back={{ href: FAMILIA_ROUTES.aprender, label: 'Aprender' }}
-        title={track.name}
-        lead={
-          track.objective
-            ? `${track.objective} Sugerida, não obrigatória. Pule o que você já sabe.`
-            : 'Sugerida, não obrigatória. Pule o que você já sabe.'
-        }
-        actions={
-          track.ageBand === 'realizador' ? (
-            <span className="sz-chip">Faixa Realizador</span>
-          ) : track.ageBand === null ? (
-            <span className="sz-chip">Para todas as idades</span>
-          ) : null
-        }
-      />
-      <PageBody className="pt-7">
-        <div className="grid items-start gap-6 lg:grid-cols-[minmax(0,1fr)_20rem]">
-          <section aria-labelledby="sequencia" className="sz-card flex flex-col gap-5 p-6 md:p-7">
-            <div className="flex flex-wrap items-center justify-between gap-4">
-              <div>
-                <span className="sz-kicker">
-                  {noun.charAt(0).toUpperCase() + noun.slice(1)} concluídos
-                </span>
-                <p className="mt-1 font-extrabold text-[1.15rem]">
-                  {track.done} de {track.total}
-                </p>
-              </div>
-              <div
-                role="progressbar"
-                aria-label={`${track.done} de ${track.total} concluídos`}
-                aria-valuemin={0}
-                aria-valuemax={Math.max(track.total, 1)}
-                aria-valuenow={Math.min(track.done, Math.max(track.total, 1))}
-                className="h-2.5 w-60 max-w-full overflow-hidden rounded-full bg-muted"
-              >
-                <div
-                  className="h-full rounded-full bg-(--pen-ok-texto)"
-                  style={{ width: `${percent}%` }}
-                />
-              </div>
-            </div>
-            <h2 id="sequencia" className="sz-kicker">
-              Sequência sugerida
-            </h2>
-            <ol className="m-0 flex list-none flex-col p-0">
-              {shown.map((item, index) => {
-                const { line, action } = itemLine(item)
-                const isCurrent = index === currentIndex
-                const course = item.kind === 'course' ? access.get(item.id) : undefined
-                const locked = course ? !course.hasAccess : false
-                const href =
-                  item.kind === 'activity'
-                    ? FAMILIA_ROUTES.bibliotecas
-                    : item.slug
-                      ? locked && course
-                        ? lockedCourseLink(course).href
-                        : `/cursos/${encodeURIComponent(item.slug)}`
-                      : null
-                return (
-                  <li
-                    key={`${item.kind}:${item.id}`}
-                    className="flex items-center gap-4 border-border border-t py-4"
-                  >
-                    <span
-                      aria-hidden="true"
-                      className={cn(
-                        'grid size-8 shrink-0 place-items-center rounded-full font-extrabold text-sm',
-                        item.done
-                          ? 'bg-(--pen-ok-texto) text-white'
-                          : isCurrent
-                            ? 'bg-primary text-primary-foreground'
-                            : 'bg-muted text-muted-foreground',
-                      )}
-                    >
-                      {item.done ? <Check className="size-4" /> : index + 1}
-                    </span>
-                    {item.coverImageUrl ? (
-                      <img
-                        src={item.coverImageUrl}
-                        alt=""
-                        className="h-[4.75rem] w-[8.125rem] shrink-0 rounded-[0.9rem] object-cover"
-                      />
-                    ) : (
-                      <span
-                        aria-hidden="true"
-                        className="flex h-[4.75rem] w-[8.125rem] shrink-0 items-end rounded-[0.9rem] p-2.5 font-extrabold text-[0.8rem] text-white leading-tight"
-                        style={{ backgroundColor: COVER_COLORS[index % COVER_COLORS.length] }}
-                      >
-                        {item.title}
-                      </span>
+    <div className="sz-page flex flex-col gap-6 pt-6 pb-16 md:pt-8">
+      <Caminho atual="Trilhas" />
+      <header
+        className={cn(
+          'sz-band-tone grid items-end gap-7 md:grid-cols-[minmax(0,1fr)_17rem]',
+          `sz-parte-${tom}`,
+        )}
+      >
+        <div className="flex min-w-0 flex-col gap-2.5">
+          <div className="flex flex-wrap gap-2">
+            <span className="sz-tag bg-(--parte) text-(--pen-cartao)">
+              {track.ageBand === null
+                ? 'Para todas as idades'
+                : `Faixa ${names.label(track.ageBand)}`}
+            </span>
+          </div>
+          <h1 className="sz-h1 [overflow-wrap:anywhere]">{track.name}</h1>
+          {track.objective ? <p className="sz-lead">{track.objective}</p> : null}
+          <p className="text-[1rem]">Sugerida, não obrigatória. Pule o que você já sabe.</p>
+        </div>
+        <div className="sz-card flex flex-col gap-2 p-5 shadow-none">
+          <span className="sz-kicker text-muted-foreground">Seu andamento</span>
+          <b className="font-extrabold text-[1.22rem]">{andamentoDaTrilha(track)}</b>
+          <Barra
+            percent={percentual(track.done, track.total)}
+            label={`Andamento da trilha ${track.name}`}
+          />
+          {continuar?.href ? (
+            <Link href={continuar.href} prefetch={false} className="sz-btn mt-1.5">
+              Continuar a trilha
+            </Link>
+          ) : atual < 0 ? (
+            <span className="sz-tag sz-tag-ok mt-1.5 self-start">
+              <Check aria-hidden />
+              Trilha feita
+            </span>
+          ) : null}
+        </div>
+      </header>
+
+      <div className="grid items-start gap-6 lg:grid-cols-[minmax(0,1fr)_17.8rem]">
+        <section aria-labelledby="caminho-sugerido" className="flex min-w-0 flex-col gap-3">
+          <h2 id="caminho-sugerido" className="sz-h2">
+            O caminho sugerido
+          </h2>
+          <ol className="m-0 flex list-none flex-col gap-3 p-0">
+            {passos.map((passo, index) => {
+              const { kicker, linha } = linhasDoPasso(passo.item)
+              const feito = passo.estado === 'feito'
+              return (
+                <li
+                  key={`${passo.item.kind}:${passo.item.id}`}
+                  aria-current={passo.atual ? 'step' : undefined}
+                  className={cn(
+                    'sz-card flex flex-wrap items-center gap-x-4 gap-y-3 px-5 py-[1.1rem] max-md:px-4',
+                    passo.atual &&
+                      'border-(--parte-aprender) shadow-[0_0_0_2px_var(--parte-aprender-suave)]',
+                  )}
+                >
+                  <span
+                    aria-hidden
+                    className={cn(
+                      'sz-av sz-av-sm',
+                      feito
+                        ? 'bg-(--ok)'
+                        : passo.atual
+                          ? 'border-2 border-(--parte-aprender) bg-(--parte-aprender)'
+                          : 'border-2 border-(--linha-forte) bg-card text-muted-foreground',
                     )}
-                    <span className="flex min-w-0 flex-1 flex-col">
-                      <strong className="font-extrabold">{item.title}</strong>
-                      <span className="text-[0.9rem] text-muted-foreground">
-                        {item.done ? <span className="sr-only">Feito. </span> : null}
-                        {line}
-                      </span>
+                  >
+                    {feito ? <Check className="size-4" /> : index + 1}
+                  </span>
+                  <span className="flex min-w-0 flex-[1_1_14rem] flex-col gap-0.5">
+                    <span className="font-bold text-[0.85rem] text-muted-foreground">{kicker}</span>
+                    <b className="font-extrabold text-[1.05rem] [overflow-wrap:anywhere]">
+                      {passo.item.title}
+                    </b>
+                    {linha ? (
+                      <span className="text-[0.85rem] text-muted-foreground">{linha}</span>
+                    ) : null}
+                  </span>
+                  <span className="flex flex-wrap items-center gap-3 max-md:w-full max-md:justify-between">
+                    <span className={cn('sz-tag', TAG_DO_ESTADO[passo.estado])}>
+                      {feito ? <Check aria-hidden /> : null}
+                      {ESTADO_DO_PASSO[passo.estado]}
                     </span>
-                    {href ? (
+                    {passo.href ? (
                       <Link
-                        href={href}
+                        href={passo.href}
                         prefetch={false}
-                        aria-label={`${locked ? 'Ver o acesso' : action}: ${item.title}`}
-                        className={cn('shrink-0', isCurrent ? 'sz-btn' : 'sz-btn-outline')}
+                        className={cn(
+                          feito
+                            ? 'sz-btn-quiet'
+                            : passo.atual && !passo.travado
+                              ? 'sz-btn'
+                              : 'sz-btn-outline',
+                          BOTAO_PEQUENO,
+                        )}
                       >
-                        {locked ? 'Ver o acesso' : action}
+                        {passo.acao}
+                        <span className="sr-only">: {passo.item.title}</span>
                       </Link>
                     ) : null}
-                  </li>
-                )
-              })}
-            </ol>
-            {rest.length > 0 ? (
-              <p className="text-[0.9rem] text-muted-foreground">
-                E mais {rest.length}{' '}
-                {trackItemsNoun(
-                  rest.map((item) => item.kind),
-                  rest.length,
-                )}
-                , até {rest.at(-1)?.title}.
+                  </span>
+                </li>
+              )
+            })}
+          </ol>
+        </section>
+        <aside className="flex min-w-0 flex-col gap-4">
+          <section aria-labelledby="como-usar" className="sz-card flex flex-col gap-2.5 p-5">
+            <h3 id="como-usar" className="sz-h3">
+              Como usar esta trilha
+            </h3>
+            {[
+              'A ordem é uma sugestão. Comece por qualquer passo.',
+              'O que você já fez em outro lugar conta aqui.',
+              ...(temAtividade
+                ? [
+                    'As atividades da Biblioteca são para fazer junto com a criança, quando fizer sentido.',
+                  ]
+                : []),
+            ].map((frase) => (
+              <p key={frase} className="flex items-start gap-2.5 text-[0.85rem]">
+                <Check className="mt-0.5 size-[1.1rem] shrink-0 text-(--ok)" aria-hidden />
+                <span>{frase}</span>
               </p>
-            ) : null}
+            ))}
           </section>
-          <div className="flex flex-col gap-5">
-            <section aria-labelledby="para-criar" className="sz-card flex flex-col gap-3 p-6">
-              <h2 id="para-criar" className="sz-h3">
-                Para criar à vontade
-              </h2>
-              <p className="text-[0.9rem] text-muted-foreground">
-                Pensa, Pinta, Molda e Estúdio ficam em Criar, com tudo o que você já fez.
-              </p>
-              <Link href={FAMILIA_ROUTES.criar} prefetch={false} className="sz-link font-bold">
-                Ir para Criar
-              </Link>
+          {vizinhas.length ? (
+            <section aria-labelledby="outras-trilhas" className="sz-card flex flex-col gap-1 p-5">
+              <h3 id="outras-trilhas" className="sz-h3 mb-1.5">
+                Outras trilhas
+              </h3>
+              {vizinhas.map((trilha) => (
+                <Link
+                  key={trilha.id}
+                  href={trilhaHref(trilha.id)}
+                  prefetch={false}
+                  className="flex min-h-11 items-center gap-2.5 font-bold text-(--link)"
+                >
+                  <PontoDoCurso tom={trilha.tom} className="size-3" />
+                  {trilha.name}
+                </Link>
+              ))}
             </section>
-            <ChildrenTrackCard
-              family={family.map((child) => ({ id: child.id, name: child.name }))}
-              areaSlug={track.areaSlug}
-            />
-            <p className="sz-soft flex items-start gap-3 px-5 py-4 font-bold text-[0.9rem]">
-              <Info aria-hidden className="mt-0.5 size-[1.1rem] shrink-0" />
-              Seu progresso é só seu. Fazer um curso que também está na trilha do seu filho não
-              conta nada para ele.
-            </p>
-          </div>
-        </div>
-      </PageBody>
-    </>
+          ) : null}
+        </aside>
+      </div>
+    </div>
+  )
+}
+
+/** A trilha que não deu para ler: o caminho de volta e "Tentar de novo", sem fingir trilha vazia. */
+export function TrilhaQueFalhou() {
+  return (
+    <div className="sz-page flex flex-col gap-6 pt-6 pb-16 md:pt-8">
+      <Caminho atual="Trilhas" />
+      <section role="status" className="sz-card p-6">
+        <h1 className="sz-h2 mb-3">Trilha</h1>
+        <NaoDeuParaLer>O seu andamento continua guardado.</NaoDeuParaLer>
+      </section>
+    </div>
   )
 }

@@ -32,7 +32,12 @@ export async function runFamiliaComponentBrowser(options, verify) {
     requireStudio = createRequire(join(root, 'packages/studio/package.json')),
     { chromium } = requireStudio('playwright-core'),
     postcss = createRequire(requireApp.resolve('@tailwindcss/postcss'))('postcss'),
-    cssPath = join(appRoot, 'src/app/globals.css'),
+    // `css: 'generated'`: o CSS de produção (`globals.generated.css`, com o tema da aula do Kids,
+    // que o `layout.tsx` importa). Por padrão, o `globals.css` (sem o tema da aula).
+    cssPath = join(
+      appRoot,
+      options.css === 'generated' ? 'src/app/globals.generated.css' : 'src/app/globals.css',
+    ),
     css = (
       await postcss([requireApp('@tailwindcss/postcss')({ base: appRoot })]).process(
         readFileSync(cssPath, 'utf8'),

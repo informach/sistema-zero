@@ -38,8 +38,11 @@ interface Props {
   /** URL da página de vendas (compartilhar) — `null` esconde o botão Compartilhar. */
   shareUrl: string | null
   viewer: RatingViewer
-  /** `button`: o botão contornado "Avaliar o curso" da página do curso. O padrão é o link da aula. */
-  trigger?: 'link' | 'button'
+  /**
+   * `button`: o botão contornado "Avaliar o curso". `quiet`: o "Avaliar" discreto do cartão
+   * "Avaliar o curso" (Mesa da família, lote 4, prancha Curso). O padrão é o link da aula.
+   */
+  trigger?: 'link' | 'button' | 'quiet'
 }
 
 type Step = 1 | 2 | 3 | 4 | 5
@@ -250,6 +253,18 @@ function CourseRatingForTarget({
         >
           <Star className="size-[1.1em]" aria-hidden />
           Avaliar o curso
+        </button>
+      ) : null}
+      {!hasRated && trigger === 'quiet' ? (
+        <button
+          type="button"
+          onClick={() => {
+            setStep(1)
+            setOpen(true)
+          }}
+          className="sz-btn-quiet min-h-11 self-start px-0 text-[1rem]"
+        >
+          Avaliar
         </button>
       ) : null}
       {!hasRated && trigger === 'link' ? (

@@ -1,9 +1,10 @@
+import type { AgeBand } from '@sistemazero/core/age-bands'
+import { ParentChildBandsSchema } from '@sistemazero/core/family-identity/parent-dashboard'
 import { parentDirectoryProfileId } from '@sistemazero/core/family-identity/parent-directory'
 import { ActivityLearningPanel } from '@sistemazero/member-shell/components/activity-library/activity-learning-panel'
-import { BookOpen } from 'lucide-react'
 import Link from 'next/link'
-import { PageBand, PageBody } from '@/components/community/page'
-import { LearnTabs } from '@/components/familia/learn/learn-tabs'
+import { PageBody } from '@/components/community/page'
+import { CabecalhoAprender } from '@/components/familia/aprender/cabecalho-aprender'
 import { LibrariesClient } from '@/components/familia/learn/libraries/libraries-client'
 import { LibraryOffers } from '@/components/familia/learn/libraries/library-offers'
 import { LIBRARY_PROMISE } from '@/components/familia/learn/libraries/library-promise'
@@ -41,22 +42,23 @@ export default async function LibrariesPage({
         }))
       : []
   // Os nomes das áreas (editáveis no admin): as etiquetas "Matemática · Explorador" das atividades.
-  const bands = parent ? await shell.members.ageBandsReadonly().catch(() => null) : null
+  // A faixa de cada criança dá a cor do chip "Olhando para" (melhor esforço: sem ela, o marinho).
+  const [bands, childBands] = await Promise.all([
+    parent ? shell.members.ageBandsReadonly().catch(() => null) : null,
+    children.length ? readChildBands(children.map((kid) => kid.id)) : {},
+  ])
   const areaNames = Object.fromEntries((bands?.areas ?? []).map((area) => [area.slug, area.name]))
   const requested = (await searchParams).crianca
   const child = chosenLibraryChild(children, typeof requested === 'string' ? requested : null)
 
   return (
     <>
-      <PageBand
-        tone="aprender"
-        icon={BookOpen}
-        kicker="Aprender"
-        title="Bibliotecas de atividades"
-        lead={`Atividades em que a criança constrói ou completa parte de um jogo antes de jogar. ${LIBRARY_PROMISE} Aqui você consulta o guia e sugere uma atividade.`}
-      >
-        <LearnTabs current="bibliotecas" />
-      </PageBand>
+      <CabecalhoAprender
+        atual="bibliotecas"
+        titulo="Bibliotecas de atividades"
+        lead={`Atividades para fazer junto ou para a criança escolher no Kids. Sem XP, sem ranking e sem nota. ${LIBRARY_PROMISE}`}
+        temCrianca={children.length > 0 || directory?.kind !== 'ok'}
+      />
       <PageBody>
         {!parent || !viewerId ? (
           <section role="status" className="sz-card flex flex-col gap-2 p-6">
@@ -65,7 +67,7 @@ export default async function LibrariesPage({
         ) : directory?.kind !== 'ok' ? (
           <section role="alert" className="sz-card flex flex-col items-start gap-3 p-6">
             <p>Não deu para carregar as crianças da família agora.</p>
-            <a href={FAMILIA_ROUTES.bibliotecas} className="sz-btn-outline">
+            <a href={FAMILIA_ROUTES.bibliotecas} className="sz-btn-outline min-h-11">
               Tentar novamente
             </a>
           </section>
@@ -76,7 +78,7 @@ export default async function LibrariesPage({
               As atividades das bibliotecas são feitas pela criança, no Kids. Cadastre uma criança
               em Minha família para consultar o catálogo e sugerir atividades.
             </p>
-            <Link href={NEW_CHILD_HREF} prefetch={false} className="sz-btn">
+            <Link href={NEW_CHILD_HREF} prefetch={false} className="sz-btn min-h-11">
               Cadastrar uma criança
             </Link>
           </section>
@@ -88,6 +90,7 @@ export default async function LibrariesPage({
               kids={children}
               child={child}
               areaNames={areaNames}
+              bands={childBands}
             />
             <ActivityLearningPanel
               endpoint={`/api/familia/children/${child.id}/bibliotecas/acompanhamento`}
@@ -101,4 +104,13 @@ export default async function LibrariesPage({
       </PageBody>
     </>
   )
+}
+
+/** A faixa de cada criança (`GET /members/parents/children-bands`), em melhor esforço. */
+async function readChildBands(ids: string[]): Promise<Record<string, AgeBand | null>> {
+  const response = await shell.members.getChildBandsReadonly(ids).catch(() => null)
+  const parsed = response?.status === 200 ? ParentChildBandsSchema.safeParse(response.body) : null
+  if (!parsed?.success) return {}
+  const byId = new Map(parsed.data.bands.map((fact) => [fact.profileId.toLowerCase(), fact.band]))
+  return Object.fromEntries(ids.map((id) => [id, byId.get(id.toLowerCase()) ?? null]))
 }

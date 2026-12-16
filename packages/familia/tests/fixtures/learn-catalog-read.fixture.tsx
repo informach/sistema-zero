@@ -60,8 +60,8 @@ for (const failure of ['failed', 'throws'] as const)
   test(`catálogo ${failure}: informa falha sem declarar ausência de cursos`, async () => {
     mode = failure
     const html = renderToStaticMarkup(await CatalogPage())
-    expect(html).toContain('Catálogo indisponível agora.')
-    expect(html).toContain('Tentar novamente')
+    expect(html).toContain('Não deu para ler o catálogo de cursos agora.')
+    expect(html).toContain('Tentar de novo')
     expect(html).not.toContain('Nenhum curso publicado ainda.')
   })
 
@@ -69,7 +69,7 @@ test('catálogo vazio confirmado mantém o estado vazio', async () => {
   mode = 'empty'
   const html = renderToStaticMarkup(await CatalogPage())
   expect(html).toContain('Nenhum curso publicado ainda.')
-  expect(html).not.toContain('Catálogo indisponível agora.')
+  expect(html).not.toContain('Não deu para ler o catálogo de cursos agora.')
 })
 
 test('retomada conserva a primeira aula acessada ao casar Meus cursos com catálogo', async () => {

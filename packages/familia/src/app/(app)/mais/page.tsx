@@ -56,7 +56,7 @@ const GRUPOS: readonly { titulo: string; lugares: readonly Lugar[] }[] = [
     titulo: 'Aprender',
     lugares: [
       {
-        href: '/progresso',
+        href: FAMILIA_ROUTES.percurso,
         label: 'Seu percurso',
         hint: 'O que você já estudou e criou',
         icon: ChartNoAxesColumn,
@@ -70,7 +70,7 @@ const GRUPOS: readonly { titulo: string; lugares: readonly Lugar[] }[] = [
         parte: 'aprender',
       },
       {
-        href: '/oficinas',
+        href: FAMILIA_ROUTES.oficinas,
         label: 'Oficinas ao vivo',
         hint: 'Seus encontros e os das crianças',
         icon: Radio,

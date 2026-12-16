@@ -1,364 +1,335 @@
 'use client'
 
-import { Bookmark, Search, SearchX } from 'lucide-react'
-import Link from 'next/link'
-import { useSearchParams } from 'next/navigation'
-import { type ReactNode, useCallback, useMemo, useState } from 'react'
-import { CatalogCourseCard } from '@/components/community/catalog-course-card'
-import { CatalogFilterBar } from '@/components/community/catalog-filter-bar'
-import { useBandNames } from '@/components/familia/band-names-provider'
-import { cn } from '@/lib/cn'
-import { lockedCourseLink } from '@/lib/continuity'
-import { trilhaHref } from '@/lib/familia-routes'
+import { applyCatalogSort } from '@sistemazero/member-shell/lib/catalog-sort'
+import { BookOpen, Search, SearchX } from 'lucide-react'
+import { useRouter, useSearchParams } from 'next/navigation'
+import { useCallback, useEffect, useMemo, useState } from 'react'
+import { PageBand, PageBody, type PartTone } from '@/components/community/page'
 import {
-  type BandTrackCard,
-  continueWatching,
-  type LearnCourse,
-  type LearnTab,
-  parentShelf,
-  readLearnTab,
-  type SavedCourseRef,
-  savedShelf,
-  trackItemsNoun,
-} from '@/lib/learn-shelves'
-import { type CatalogFilters, useCatalogFilters } from '@/lib/use-catalog-filters'
-import { Shelf, ShelfItem } from './shelf'
-import { ShelfCourseCard } from './shelf-course-card'
+  AcaoDoCurso,
+  AndamentoNaTabela,
+  BOTAO_PEQUENO,
+  Cadeado,
+  CapasDoAprender,
+  ContinueAssistindo,
+  MinhaListaCartao,
+  PontoDoCurso,
+  TrilhasParaVoce,
+} from '@/components/familia/aprender/cursos/aprender-blocos'
+import { NaoDeuParaLer } from '@/components/familia/crianca/partes'
+import { TrilhaDasCriancas } from '@/components/familia/learn/children-band-cards'
+import { LearnTabs } from '@/components/familia/learn/learn-tabs'
+import {
+  type AprenderData,
+  aulasDoCurso,
+  cursosParaVoce,
+  type FiltroDeAcesso,
+  filtrarPorAcesso,
+  filtroDeAcesso,
+  ordemDosCursos,
+  tonsDosCursos,
+} from '@/lib/aprender-cursos'
+import { cn } from '@/lib/cn'
+import { type LearnCourse, savedShelf } from '@/lib/learn-shelves'
+import { useCatalogFilters } from '@/lib/use-catalog-filters'
 
-const TAB_LABELS: Record<LearnTab, string> = {
-  todas: 'Todas as trilhas',
-  'minha-lista': 'Minha lista',
-}
+/** A frase do cabeçalho, a do Realizador (Guia de Perfis Pedagógicos). */
+const TITULO = 'Construa a partir do seu objetivo'
+const APOIO =
+  'Cada pessoa no seu ritmo. Comece por um curso, siga uma trilha ou retome de onde parou.'
 
-/** A capa de cada área (as cores das telas das trilhas). */
-const AREA_COLORS: Record<string, string> = {
-  'criacao-de-jogos': '#0f1a33',
-  computacao: '#0e7c86',
-  matematica: '#0b7a3e',
-  'lingua-portuguesa': '#d97a00',
-  ciencias: '#0e7c86',
-  arte: '#6b3fd1',
-  'emocoes-e-convivencia': '#1b5cf3',
-}
-const COVER_COLORS = ['#6b3fd1', '#d97a00', '#0b7a3e', '#0e7c86', '#1b5cf3'] as const
+const FILTROS: readonly { value: FiltroDeAcesso; label: string }[] = [
+  { value: 'todos', label: 'Todos' },
+  { value: 'liberados', label: 'Incluídos' },
+  { value: 'lista', label: 'Na minha lista' },
+]
 
 /**
- * O Aprender (proposta Família 1.8 e trilhas por faixa, U2: prancha Fam-Aprender): a busca no alto,
- * as abas (todas as trilhas e Minha lista) e as prateleiras. Na aba de todas: "Continue
- * assistindo", "Minha lista", "Trilhas para você" (as trilhas da faixa Realizador e as livres, em
- * cartões; "Ver trilha" abre a sequência sugerida), "Para pais" e "Todos os cursos" com os filtros. Com uma busca, as prateleiras saem e ficam os resultados. A busca, o
- * acesso e a ordem são do MESMO hook (`?q=&acesso=&ordem=`); a aba é `?aba=`. Só dados do
- * catálogo, de Meus cursos, da lista e das trilhas publicadas: nada de duração ou professor.
+ * O Aprender (Mesa da família, lote 4, prancha Aprender): o cabeçalho azul com a busca, as cinco
+ * abas, "Continue assistindo" (o curso largo com a anotação e o da coluna), "Trilhas para você",
+ * "Cursos para você" em capas, "Minha lista" e "A trilha das crianças" lado a lado e a tabela
+ * "Todos os cursos" com os filtros em linha. A busca, o acesso e a ordem moram na URL
+ * (`?q=&acesso=&ordem=`, o hook `useCatalogFilters`); com uma busca, os blocos de cima saem e fica
+ * a tabela. A falha de cada leitura aparece no lugar dela, nunca como lista vazia.
  */
-export function LearnCatalog({
-  courses,
-  saved,
-  bandTracks = [],
-}: {
-  courses: LearnCourse[]
-  /** Os salvos, do mais novo ao mais antigo; `null` quando a lista não pôde ser lida agora. */
-  saved: readonly SavedCourseRef[] | null
-  /** As trilhas do adulto (`bandTrackCards`); vazia sem leitura. */
-  bandTracks?: readonly BandTrackCard[]
-}) {
+export function LearnCatalog({ data }: { data: AprenderData }) {
   const searchParams = useSearchParams()
-  const tab = readLearnTab(searchParams.get('aba'))
-  const { filters, filtered, setFilter, clearFilters, hasActiveFilters } =
-    useCatalogFilters(courses)
-  const [savedIds, setSavedIds] = useState<string[]>(() => (saved ?? []).map((ref) => ref.courseId))
-  const savedSet = useMemo(() => new Set(savedIds), [savedIds])
+  const router = useRouter()
+  // O endereço de antes da "Minha lista" (`?aba=minha-lista`, o "Ver tudo" do Início) vira o
+  // filtro "Na minha lista" da tabela.
+  const abaAntiga = searchParams.get('aba') === 'minha-lista' && !searchParams.get('acesso')
+  useEffect(() => {
+    if (abaAntiga) router.replace('/aprender?acesso=lista#todos-os-cursos', { scroll: false })
+  }, [abaAntiga, router])
+  const { filters, filtered, setFilter, clearFilters } = useCatalogFilters(data.courses)
+  const [savedIds, setSavedIds] = useState<string[]>(() =>
+    (data.saved ?? []).map((ref) => ref.courseId),
+  )
+  const salvos = useMemo(() => new Set(savedIds), [savedIds])
   const onSavedChange = useCallback((courseId: string, next: boolean) => {
     setSavedIds((current) => {
       const without = current.filter((id) => id !== courseId)
       return next ? [courseId, ...without] : without
     })
   }, [])
-
-  const forParents = useMemo(() => parentShelf(courses), [courses])
-  const tabs: LearnTab[] = ['todas', 'minha-lista']
-  const watching = useMemo(() => continueWatching(courses), [courses])
-  const mine = useMemo(
+  const tons = useMemo(() => tonsDosCursos(data.courses), [data.courses])
+  const agora = useMemo(() => new Date(data.agora), [data.agora])
+  const lista = useMemo(
     () =>
       savedShelf(
         savedIds.map((courseId) => ({ courseId })),
-        courses,
+        data.courses,
       ),
-    [savedIds, courses],
+    [savedIds, data.courses],
   )
-  const searching = filters.q.trim().length > 0
-
-  const card = (course: LearnCourse) => (
-    <ShelfCourseCard
-      course={course}
-      saved={savedSet.has(course.courseId)}
-      onSavedChange={onSavedChange}
-    />
+  const acesso = filtroDeAcesso(searchParams.get('acesso'), searchParams.get('aba'))
+  const ordem = ordemDosCursos(searchParams.get('ordem'))
+  const linhas = useMemo(
+    () => applyCatalogSort(filtrarPorAcesso(filtered, acesso, salvos), ordem),
+    [filtered, acesso, salvos, ordem],
   )
-  const shelfItems = (list: readonly LearnCourse[]) =>
-    list.map((course) => <ShelfItem key={course.courseSlug}>{card(course)}</ShelfItem>)
-  const grid = (list: readonly LearnCourse[]) => (
-    <ul className="grid gap-x-5 gap-y-7 sm:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-4">
-      {list.map((course) => (
-        <li key={course.courseSlug}>{card(course)}</li>
-      ))}
-    </ul>
-  )
+  const busca = filters.q.trim()
+  const vazio = data.catalogo === 'ok' && data.paraResponsaveis === 'ok' && !data.courses.length
 
   return (
-    <div className="flex flex-col gap-10">
-      <div className="flex flex-col gap-5">
-        <label className="flex min-h-[3.2rem] w-full max-w-xl items-center gap-3 rounded-full border-2 border-input bg-card px-5 focus-within:outline-3 focus-within:outline-offset-2 focus-within:outline-(--ring)">
-          <Search className="size-5 shrink-0 text-muted-foreground" aria-hidden />
-          <span className="sr-only">Buscar curso</span>
-          <input
-            type="search"
-            value={filters.q}
-            onChange={(event) => setFilter('q', event.target.value)}
-            placeholder="Buscar curso pelo nome"
-            className="min-w-0 flex-1 bg-transparent py-2 text-foreground outline-none placeholder:text-muted-foreground"
-          />
-        </label>
-        {searching ? null : (
-          <nav aria-label="Seções do Aprender" className="-mx-1 overflow-x-auto px-1 pb-1">
-            <ul className="flex w-max gap-2">
-              {tabs.map((value) => {
-                const current = value === tab
-                return (
-                  <li key={value}>
-                    <Link
-                      href={value === 'todas' ? '/aprender' : `/aprender?aba=${value}`}
-                      prefetch={false}
-                      scroll={false}
-                      aria-current={current ? 'page' : undefined}
-                      className={cn(
-                        'inline-flex min-h-11 items-center gap-2 rounded-full px-4 font-bold whitespace-nowrap no-underline transition-colors',
-                        current
-                          ? 'bg-(--acao-tint) text-(--acao-texto)'
-                          : 'text-muted-foreground hover:bg-muted hover:text-foreground',
-                      )}
-                    >
-                      {value === 'minha-lista' ? <Bookmark className="size-4" aria-hidden /> : null}
-                      {TAB_LABELS[value]}
-                      {value === 'minha-lista' && savedIds.length > 0 ? (
-                        <span className="text-[0.85rem] font-normal">({savedIds.length})</span>
-                      ) : null}
-                    </Link>
-                  </li>
-                )
-              })}
-            </ul>
-          </nav>
-        )}
-      </div>
-
-      {searching ? (
-        <section aria-labelledby="resultados" className="flex flex-col gap-5">
-          <div className="flex flex-wrap items-baseline justify-between gap-3">
-            <h2 id="resultados" className="sz-h3">
-              Resultados para “{filters.q.trim()}”
-            </h2>
-            <span aria-live="polite" className="text-[0.9rem] text-muted-foreground">
-              {filtered.length} {filtered.length === 1 ? 'curso' : 'cursos'}
-            </span>
+    <>
+      <PageBand
+        tone="aprender"
+        icon={BookOpen}
+        kicker="Aprender"
+        title={TITULO}
+        lead={APOIO}
+        below={
+          <div className="flex w-full min-w-0 max-w-[18rem] flex-col gap-1.5">
+            <label htmlFor="buscar-curso" className="font-extrabold text-[0.85rem]">
+              Buscar curso
+            </label>
+            <div className="flex min-h-11 items-center gap-2.5 rounded-[12px] border-[1.5px] border-(--linha-forte) bg-card px-3.5 text-muted-foreground focus-within:outline-3 focus-within:outline-offset-2 focus-within:outline-(--ring)">
+              <Search className="size-5 shrink-0" aria-hidden />
+              <input
+                id="buscar-curso"
+                type="search"
+                value={filters.q}
+                onChange={(event) => setFilter('q', event.target.value)}
+                placeholder="Nome do curso ou tema"
+                className="min-h-11 min-w-0 flex-1 self-stretch bg-transparent font-semibold text-[0.85rem] text-foreground outline-none placeholder:text-muted-foreground"
+              />
+            </div>
           </div>
-          {filtered.length === 0 ? (
-            <EmptyState icon={<SearchX className="size-9" aria-hidden />}>
-              <p>Nenhum curso encontrado com esse nome.</p>
-              <button type="button" onClick={clearFilters} className="sz-btn-outline sz-btn-sm">
-                Limpar a busca
-              </button>
-            </EmptyState>
-          ) : (
-            grid(filtered)
-          )}
-        </section>
-      ) : tab === 'minha-lista' ? (
-        <section aria-labelledby="minha-lista" className="flex flex-col gap-5">
-          <h2 id="minha-lista" className="sz-h3">
-            Minha lista
-          </h2>
-          {saved === null ? (
-            <EmptyState icon={<Bookmark className="size-9" aria-hidden />}>
-              <p>
-                Não conseguimos abrir a sua lista agora. Recarregue a página para tentar de novo.
-              </p>
-            </EmptyState>
-          ) : mine.length === 0 ? (
-            <EmptyState icon={<Bookmark className="size-9" aria-hidden />}>
-              <p className="font-bold text-foreground">A sua lista está vazia</p>
-              <p>
-                Toque em “Minha lista” na capa de um curso para guardá-lo aqui. Só você vê esta
-                lista.
-              </p>
-            </EmptyState>
-          ) : (
-            grid(mine)
-          )}
-        </section>
-      ) : tab === 'todas' ? (
-        <>
-          {watching.length > 0 ? (
-            <Shelf id="continue-assistindo" title="Continue assistindo" count={watching.length}>
-              {shelfItems(watching)}
-            </Shelf>
-          ) : null}
-          {mine.length > 0 ? (
-            <Shelf
-              id="prateleira-minha-lista"
-              title="Minha lista"
-              count={mine.length}
-              action={<ShelfLink href="/aprender?aba=minha-lista">Ver tudo</ShelfLink>}
-            >
-              {shelfItems(mine)}
-            </Shelf>
-          ) : null}
-          {bandTracks.length > 0 ? <TracksForYou tracks={bandTracks} /> : null}
-          {forParents.length > 0 ? (
-            <Shelf id="para-voce" title="Cursos para você" count={forParents.length}>
-              {shelfItems(forParents)}
-            </Shelf>
-          ) : null}
-          <AllCourses
-            total={courses.length}
-            filtered={filtered}
-            filters={filters}
+        }
+      >
+        <LearnTabs current="cursos" temCrianca={data.temCrianca} />
+      </PageBand>
+      <PageBody className="gap-8">
+        {data.catalogo === 'falhou' ? (
+          <section role="status" className="sz-card p-5">
+            <NaoDeuParaLer>Não deu para ler o catálogo de cursos agora.</NaoDeuParaLer>
+          </section>
+        ) : null}
+        {data.paraResponsaveis === 'falhou' ? (
+          <section role="status" className="sz-card p-5">
+            <NaoDeuParaLer>Não deu para ler os cursos para responsáveis agora.</NaoDeuParaLer>
+          </section>
+        ) : null}
+        {vazio ? (
+          <section className="sz-card flex flex-col items-center gap-3 px-6 py-14 text-center">
+            <BookOpen className="size-9 text-muted-foreground" aria-hidden />
+            <p className="text-muted-foreground">Nenhum curso publicado ainda.</p>
+          </section>
+        ) : null}
+        {busca ? null : (
+          <>
+            <ContinueAssistindo itens={data.emAndamento} tons={tons} agora={agora} />
+            <TrilhasParaVoce trilhas={data.trilhas} />
+            <CapasDoAprender
+              cursos={cursosParaVoce(data.courses)}
+              tons={tons}
+              salvos={salvos}
+              onSavedChange={onSavedChange}
+            />
+            {data.courses.length || data.saved === null || data.criancas ? (
+              <div className={cn('grid items-start gap-5', data.criancas && 'md:grid-cols-2')}>
+                <MinhaListaCartao lista={lista} tons={tons} falhou={data.saved === null} />
+                {data.criancas ? <TrilhaDasCriancas criancas={data.criancas} /> : null}
+              </div>
+            ) : null}
+          </>
+        )}
+        {data.courses.length ? (
+          <TodosOsCursos
+            linhas={linhas}
+            total={data.courses.length}
+            tons={tons}
+            busca={busca}
+            acesso={acesso}
+            ordem={ordem}
             setFilter={setFilter}
             clearFilters={clearFilters}
-            hasActiveFilters={hasActiveFilters}
+            primeiro={data.emAndamento[0]?.course.courseId ?? null}
           />
-        </>
-      ) : null}
-    </div>
+        ) : null}
+      </PageBody>
+    </>
   )
 }
 
-/** "Trilhas para você" (prancha Fam-Aprender): um cartão por trilha, com a capa na cor da área. */
-function TracksForYou({ tracks }: { tracks: readonly BandTrackCard[] }) {
-  const names = useBandNames()
-  const ownBand = tracks.some((track) => track.ageBand === 'realizador')
-  return (
-    <section aria-labelledby="trilhas-para-voce" className="flex flex-col gap-5">
-      <div className="flex flex-wrap items-center justify-between gap-3">
-        <h2 id="trilhas-para-voce" className="sz-h2">
-          Trilhas para você
-        </h2>
-        {ownBand ? <span className="sz-chip">Faixa {names.label('realizador')}</span> : null}
-      </div>
-      <ul className="m-0 grid list-none gap-5 p-0 sm:grid-cols-2 xl:grid-cols-3">
-        {tracks.map((track, index) => (
-          <li key={track.id} className="sz-card flex flex-col gap-3 p-6">
-            <span
-              aria-hidden="true"
-              className="flex h-[7.5rem] items-end rounded-[1.1rem] p-3.5 font-extrabold text-[1.15rem] text-white"
-              style={{
-                backgroundColor:
-                  AREA_COLORS[track.areaSlug ?? ''] ?? COVER_COLORS[index % COVER_COLORS.length],
-              }}
-            >
-              {track.name}
-            </span>
-            <strong className="font-extrabold">{track.name}</strong>
-            {track.ageBand === null ? (
-              <span className="sz-chip self-start">Para todas as idades</span>
-            ) : null}
-            <span className="text-[0.9rem] text-muted-foreground">
-              {track.objective ? `${track.objective} ` : ''}
-              {`${track.total} ${trackItemsNoun(track.kinds, track.total)}.`}
-              {track.done > 0 ? ` Você já fez ${track.done}.` : ''}
-            </span>
-            <Link
-              href={trilhaHref(track.id)}
-              prefetch={false}
-              aria-label={`Ver a trilha ${track.name}`}
-              className="sz-link mt-auto font-bold"
-            >
-              Ver trilha
-            </Link>
-          </li>
-        ))}
-      </ul>
-    </section>
-  )
-}
-
-/** "Todos os cursos" (direção de arte de 18/10/2026): a contagem, os filtros e os cartões deitados. */
-function AllCourses({
+/** "Todos os cursos" (prancha Aprender): os filtros em linha e a tabela; no celular, um bloco por curso. */
+function TodosOsCursos({
+  linhas,
   total,
-  filtered,
-  filters,
+  tons,
+  busca,
+  acesso,
+  ordem,
   setFilter,
   clearFilters,
-  hasActiveFilters,
+  primeiro,
 }: {
+  linhas: readonly LearnCourse[]
   total: number
-  filtered: LearnCourse[]
-  filters: CatalogFilters
-  setFilter: (name: keyof CatalogFilters, value: string) => void
+  tons: ReadonlyMap<string, PartTone>
+  busca: string
+  acesso: FiltroDeAcesso
+  ordem: 'recentes' | 'az'
+  setFilter: (name: 'q' | 'acesso' | 'ordem', value: string) => void
   clearFilters: () => void
-  hasActiveFilters: boolean
+  /** O curso de "Continue assistindo": o "Continuar" dele é o botão cheio da tabela. */
+  primeiro: string | null
 }) {
-  const noun = total === 1 ? 'curso' : 'cursos'
-  const count = hasActiveFilters ? `${filtered.length} de ${total} ${noun}` : `${total} ${noun}`
+  const algumApresentador = linhas.some((course) => course.presenterName)
   return (
-    <section aria-labelledby="todos-os-cursos" className="flex flex-col gap-6">
-      <div className="flex flex-wrap items-end justify-between gap-4">
-        <h2 id="todos-os-cursos" className="sz-h2">
-          Todos os cursos
+    <section
+      id="todos-os-cursos"
+      aria-labelledby="todos-os-cursos-titulo"
+      className="sz-card flex min-w-0 scroll-mt-6 flex-col gap-3.5 p-5 max-md:p-4"
+    >
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <h2 id="todos-os-cursos-titulo" className="sz-h2">
+          {busca ? `Resultados para “${busca}”` : 'Todos os cursos'}
         </h2>
-        <div className="flex flex-wrap items-center gap-3">
-          <span aria-live="polite" className="text-[0.85rem] text-muted-foreground">
-            {count}
+        <div className="flex flex-wrap items-center gap-2">
+          <span id="filtro-acesso" className="font-extrabold text-[0.85rem] text-muted-foreground">
+            Acesso
           </span>
-          {hasActiveFilters && filtered.length > 0 ? (
-            <button type="button" onClick={clearFilters} className="sz-btn-quiet sz-btn-sm">
-              Limpar filtros
-            </button>
-          ) : null}
+          <div role="group" aria-labelledby="filtro-acesso" className="flex flex-wrap gap-2">
+            {FILTROS.map((filtro) => (
+              <button
+                key={filtro.value}
+                type="button"
+                aria-pressed={acesso === filtro.value}
+                onClick={() => setFilter('acesso', filtro.value === 'todos' ? '' : filtro.value)}
+                className="sz-filtro min-h-11 text-[0.85rem]"
+              >
+                {filtro.label}
+              </button>
+            ))}
+          </div>
+          <label
+            htmlFor="ordem-dos-cursos"
+            className="ml-2 font-extrabold text-[0.85rem] text-muted-foreground"
+          >
+            Ordem
+          </label>
+          <select
+            id="ordem-dos-cursos"
+            value={ordem}
+            onChange={(event) => setFilter('ordem', event.target.value)}
+            className="min-h-11 rounded-[12px] border-[1.5px] border-(--linha-forte) bg-card px-3 font-semibold text-[0.85rem]"
+          >
+            <option value="recentes">Mais recentes</option>
+            <option value="az">A a Z</option>
+          </select>
         </div>
       </div>
-      <CatalogFilterBar filters={filters} onChange={setFilter} />
-      {filtered.length === 0 ? (
-        <EmptyState icon={<SearchX className="size-9" aria-hidden />}>
-          <p>Nenhum curso encontrado com esses filtros.</p>
-          <button type="button" onClick={clearFilters} className="sz-btn-outline sz-btn-sm">
-            Limpar filtros
+      <p aria-live="polite" className="sr-only">
+        {linhas.length} de {total} {total === 1 ? 'curso' : 'cursos'}
+      </p>
+      {linhas.length === 0 ? (
+        <div className="flex flex-col items-center gap-3 px-6 py-10 text-center text-muted-foreground">
+          <SearchX className="size-9" aria-hidden />
+          <p>
+            {acesso === 'lista' && !busca
+              ? 'Nenhum curso na sua lista ainda. Salve um curso pelo marcador do cartão.'
+              : 'Nenhum curso encontrado com esses filtros.'}
+          </p>
+          <button
+            type="button"
+            onClick={clearFilters}
+            className={cn('sz-btn-outline', BOTAO_PEQUENO)}
+          >
+            {busca ? 'Limpar a busca' : 'Limpar filtros'}
           </button>
-        </EmptyState>
+        </div>
       ) : (
-        <ul className="grid gap-6 lg:grid-cols-2">
-          {filtered.map((course) => (
-            <li key={course.courseSlug}>
-              <CatalogCourseCard
-                course={course}
-                progress={course.progress}
-                locked={lockedCourseLink(course)}
-              />
-            </li>
-          ))}
-        </ul>
+        <table className="sz-tabela max-md:block">
+          <thead className="max-md:hidden">
+            <tr>
+              <th scope="col">Curso</th>
+              {algumApresentador ? <th scope="col">Quem apresenta</th> : null}
+              <th scope="col">Aulas</th>
+              <th scope="col">Seu andamento</th>
+              <th scope="col" className="text-right">
+                Ação
+              </th>
+            </tr>
+          </thead>
+          <tbody className="max-md:flex max-md:flex-col">
+            {linhas.map((course) => {
+              const total = aulasDoCurso(course)
+              return (
+                <tr
+                  key={course.courseId}
+                  className={cn(
+                    'text-[0.85rem] max-md:flex max-md:flex-wrap max-md:items-center max-md:gap-x-3 max-md:gap-y-1.5 max-md:border-border max-md:border-b max-md:py-3.5 max-md:[&>td]:border-0 max-md:[&>td]:p-0',
+                    !course.hasAccess && 'bg-background',
+                  )}
+                >
+                  <td className="max-md:w-full">
+                    <span className="flex items-center gap-2.5">
+                      {course.hasAccess ? (
+                        <PontoDoCurso tom={tons.get(course.courseId) ?? 'conta'} />
+                      ) : (
+                        <Cadeado />
+                      )}
+                      <b className="font-extrabold text-[1rem] [overflow-wrap:anywhere]">
+                        {course.title}
+                      </b>
+                    </span>
+                  </td>
+                  {algumApresentador ? (
+                    <td className="text-muted-foreground max-md:order-1">
+                      {course.presenterName ? (
+                        <>
+                          <span className="md:hidden">com </span>
+                          {course.presenterName}
+                        </>
+                      ) : null}
+                    </td>
+                  ) : null}
+                  <td className="max-md:order-1 max-md:text-muted-foreground">
+                    {total ? (
+                      <>
+                        {total}
+                        <span className="md:hidden"> {total === 1 ? 'aula' : 'aulas'}</span>
+                      </>
+                    ) : null}
+                  </td>
+                  <td className="max-md:order-2 max-md:w-full">
+                    <AndamentoNaTabela course={course} />
+                  </td>
+                  <td className="text-right max-md:order-3 max-md:w-full max-md:text-left">
+                    <AcaoDoCurso
+                      course={course}
+                      primario={course.courseId === primeiro}
+                      className="max-md:w-full"
+                    />
+                  </td>
+                </tr>
+              )
+            })}
+          </tbody>
+        </table>
       )}
     </section>
-  )
-}
-
-function ShelfLink({ href, children }: { href: string; children: ReactNode }) {
-  return (
-    <Link
-      href={href}
-      prefetch={false}
-      scroll={false}
-      className="inline-flex min-h-11 items-center font-bold text-(--link) no-underline hover:underline"
-    >
-      {children}
-    </Link>
-  )
-}
-
-function EmptyState({ icon, children }: { icon: ReactNode; children: ReactNode }) {
-  return (
-    <div className="sz-card flex flex-col items-center gap-3 px-6 py-14 text-center text-muted-foreground">
-      {icon}
-      {children}
-    </div>
   )
 }

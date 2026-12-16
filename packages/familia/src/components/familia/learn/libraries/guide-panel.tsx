@@ -82,11 +82,20 @@ function References({ items }: { items: ActivityMediationGuide['curricularRefere
   )
 }
 
-/** O conteúdo do guia, já lido (separado para o teste). */
-export function GuideContent({ guide }: { guide: ActivityMediationGuide }) {
+/**
+ * O conteúdo do guia, já lido (separado para o teste). `semResumo`: a ficha da atividade (prancha
+ * Bibliotecas) já mostra nível, BNCC e idade logo acima, então o resumo da ficha não se repete.
+ */
+export function GuideContent({
+  guide,
+  semResumo = false,
+}: {
+  guide: ActivityMediationGuide
+  semResumo?: boolean
+}) {
   return (
     <div className="flex flex-col gap-4 text-sm">
-      {guide.record ? <RecordSummary record={guide.record} /> : null}
+      {guide.record && !semResumo ? <RecordSummary record={guide.record} /> : null}
       {guide.description ? <p>{guide.description}</p> : null}
       <List title="Objetivo" items={guide.objectives} />
       <List title="Como mediar este desafio" items={guide.homeGuidance ?? []} />
@@ -150,11 +159,13 @@ export function GuidePanel({
   childId,
   libraryId,
   activityId,
+  semResumo = false,
 }: {
   viewerId: string
   childId: string
   libraryId: string
   activityId: string
+  semResumo?: boolean
 }) {
   const [state, setState] = useState<
     | { kind: 'loading' }
@@ -181,5 +192,5 @@ export function GuidePanel({
   }, [viewerId, childId, libraryId, activityId])
   if (state.kind === 'loading') return <p role="status">Abrindo o guia...</p>
   if (state.kind === 'error') return <p role="alert">{state.text}</p>
-  return <GuideContent guide={state.guide} />
+  return <GuideContent guide={state.guide} semResumo={semResumo} />
 }

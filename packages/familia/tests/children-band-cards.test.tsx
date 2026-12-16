@@ -1,64 +1,59 @@
 import { afterEach, describe, expect, mock, test } from 'bun:test'
 import { cleanup, render, screen } from '@testing-library/react'
-import { parentDashboardFixture } from '../../core/tests/fixtures/parent-dashboard'
-import {
-  ChildrenBandGuides,
-  ChildrenTrackCard,
-} from '../src/components/familia/learn/children-band-cards'
+import * as navigation from 'next/navigation'
+import { FALHOU, lido } from '../src/lib/home-data'
+
+// O "Tentar de novo" lê a página de novo pelo roteador (o registro de módulos do Bun é um só:
+// o resto do módulo fica o de verdade).
+mock.module('next/navigation', () => ({
+  ...navigation,
+  useRouter: () => ({ refresh() {}, push() {}, replace() {}, prefetch() {} }),
+}))
+const { TrilhaDasCriancas } = await import('../src/components/familia/learn/children-band-cards')
 
 const THEO = '22222222-2222-4222-8222-222222222222'
 const SOFIA = '33333333-3333-4333-8333-333333333333'
-const originalFetch = globalThis.fetch
 
-afterEach(() => {
-  cleanup()
-  globalThis.fetch = originalFetch
-})
+afterEach(() => cleanup())
 
-function serveStats() {
-  globalThis.fetch = Object.assign(
-    mock(async () =>
-      Response.json({ children: [parentDashboardFixture(THEO), parentDashboardFixture(SOFIA)] }),
-    ),
-    { preconnect: originalFetch.preconnect },
-  )
-}
-
-const family = [
-  { id: THEO, name: 'Theo' },
-  { id: SOFIA, name: 'Sofia' },
-]
-
-describe('os filhos nas telas do Aprender (U2)', () => {
-  test('a trilha dos seus filhos: a da mesma área na faixa de cada um', async () => {
-    serveStats()
-    render(<ChildrenTrackCard family={family} areaSlug="criacao-de-jogos" />)
-    expect(await screen.findByText('A trilha dos seus filhos')).toBeTruthy()
-    expect(screen.getAllByText('Criação de Jogos · Explorador · 3 de 8')).toHaveLength(2)
-  })
-
-  test('outra área sem trilha dos filhos: o cartão não aparece', async () => {
-    serveStats()
-    const { container } = render(<ChildrenTrackCard family={family} areaSlug="matematica" />)
-    await new Promise((resolve) => setTimeout(resolve, 20))
-    expect(container.textContent).toBe('')
-  })
-
-  test('os guias: o da faixa dos filhos (com os nomes) e o da faixa seguinte', async () => {
-    serveStats()
+/** "A trilha das crianças" do Aprender (Mesa da família, lote 4). */
+describe('a trilha das crianças', () => {
+  test('cada criança com a faixa e o guia da faixa, quando há guia publicado', () => {
     render(
-      <ChildrenBandGuides
-        family={family}
-        guides={[
-          { band: 'explorador', slug: 'guia-explorador', title: 'Guia Explorador' },
-          { band: 'construtor', slug: 'guia-construtor', title: 'Guia Construtor' },
-          { band: 'inventor', slug: 'guia-inventor', title: 'Guia Inventor' },
-        ]}
+      <TrilhaDasCriancas
+        criancas={lido([
+          {
+            id: THEO,
+            name: 'Theo',
+            band: 'explorador',
+            guia: { slug: 'guia-explorador', title: 'Guia Explorador' },
+          },
+          { id: SOFIA, name: 'Sofia', band: 'inventor', guia: null },
+        ])}
       />,
     )
-    expect(await screen.findByText('Guia da faixa Explorador')).toBeTruthy()
-    expect(screen.getByText('7 e 8 anos · Theo e Sofia')).toBeTruthy()
-    expect(screen.getByText('9 e 10 anos · a próxima faixa de Theo e Sofia')).toBeTruthy()
-    expect(screen.queryByText('Guia da faixa Inventor') === null).toBe(true)
+    expect(screen.getByRole('heading', { name: 'A trilha das crianças' })).toBeTruthy()
+    expect(screen.getByText(/· Faixa Explorador/)).toBeTruthy()
+    expect(screen.getByText(/· Faixa Inventor/)).toBeTruthy()
+    const guia = screen.getByRole('link', { name: 'Abrir o guia da faixa de Theo' })
+    expect(guia.getAttribute('href')).toBe('/cursos/guia-explorador')
+    // Sem guia publicado, sem botão (a tela não inventa um destino).
+    expect(screen.queryByRole('link', { name: 'Abrir o guia da faixa de Sofia' }) === null).toBe(
+      true,
+    )
+  })
+
+  test('sem faixa conhecida, só o nome', () => {
+    render(
+      <TrilhaDasCriancas criancas={lido([{ id: THEO, name: 'Theo', band: null, guia: null }])} />,
+    )
+    expect(screen.getByText('Theo')).toBeTruthy()
+    expect(screen.queryByText(/Faixa/) === null).toBe(true)
+  })
+
+  test('a leitura que falhou diz que falhou, sem lista vazia', () => {
+    render(<TrilhaDasCriancas criancas={FALHOU} />)
+    expect(screen.getByText('Não deu para ler agora')).toBeTruthy()
+    expect(screen.getByRole('button', { name: 'Tentar de novo' })).toBeTruthy()
   })
 })

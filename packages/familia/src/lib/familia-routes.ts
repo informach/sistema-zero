@@ -8,6 +8,9 @@ export const FAMILIA_ROUTES = {
   inicio: '/',
   aprender: '/aprender',
   certificados: '/aprender/certificados',
+  // Oficinas ao vivo e Seu percurso dentro de Aprender (Mesa da família, lote 4, 16/12/2026). A sala
+  // de cada encontro continua em `/oficinas/aulas/<id>` (câmera e microfone pelos cabeçalhos dela).
+  oficinas: '/aprender/oficinas',
   bibliotecas: '/aprender/bibliotecas',
   experimentar: '/aprender/bibliotecas/experimentar',
   comunidade: '/comunidade',
@@ -26,8 +29,9 @@ export const FAMILIA_ROUTES = {
   conviteDeOficina: '/convite/oficina',
   ajuda: '/ajuda',
   recados: '/recados',
-  // Seu percurso (o progresso do adulto) e os responsáveis de cada criança (Mesa da família, lote 2).
-  percurso: '/progresso',
+  // Seu percurso (o progresso do adulto; em Aprender desde o lote 4) e os responsáveis de cada
+  // criança (Mesa da família, lote 2).
+  percurso: '/aprender/percurso',
   responsaveis: '/minha-familia/responsaveis',
   // A aba Mais do celular (redesenho do Realizador, 12/12/2026).
   mais: '/mais',
@@ -118,6 +122,10 @@ export const FAMILIA_REDIRECTS: readonly { source: string; destination: string }
   { source: '/minha-familia/nova-crianca', destination: FAMILIA_ROUTES.novaCrianca },
   { source: '/minha-familia/duplas', destination: FAMILIA_ROUTES.fazerJunto },
   { source: '/minha-familia/oficinas', destination: FAMILIA_ROUTES.fazerJunto },
+  // Mesa da família, lote 4 (16/12/2026): as cinco abas de Aprender. Só a raiz de `/oficinas` muda:
+  // `/oficinas/aulas/<id>` (a sala) fica onde está.
+  { source: '/oficinas', destination: FAMILIA_ROUTES.oficinas },
+  { source: '/progresso', destination: FAMILIA_ROUTES.percurso },
 ]
 
 /** O 308 de cada endereço antigo, na forma do `redirects()` do Next. */

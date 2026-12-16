@@ -23,8 +23,8 @@ test.beforeEach(async ({ page }) => {
 test('adult enters as the account, sees persisted progress and the Realizador band tools', async ({
   page,
 }) => {
-  await page.goto('/progresso')
-  await expect(page.getByRole('heading', { name: 'Seu progresso', exact: true })).toBeVisible()
+  await page.goto('/aprender/percurso')
+  await expect(page.getByRole('heading', { name: 'Seu percurso', exact: true })).toBeVisible()
   const progress = await page.evaluate(async () => {
     const response = await fetch('/api/members/gamification/me')
     return { status: response.status, body: await response.json() }

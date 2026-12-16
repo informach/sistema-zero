@@ -9,7 +9,7 @@ O redesenho da área dos adultos (`packages/familia`), pela proposta aprovada no
 | 1 | Moldura, tema e peças (todas as telas) | feito |
 | 2 | Início e as variações | feito |
 | 3 | Minha família e a página da criança | feito |
-| 4 | Aprender | em andamento (serviço feito) |
+| 4 | Aprender | feito |
 | 5 | Criar e Comunidade | a fazer |
 | 6 | Recados, Conta e Ajuda | a fazer |
 | 7 | Entrada e estados | a fazer |
@@ -205,3 +205,51 @@ Cinco dados novos, cada um no seu commit:
 
 ⚠️ Ordem de deploy: o member-shell valida estrito as leituras das bibliotecas do responsável; o
 Família sobe junto ou antes do Members.
+
+## Lote 4: as telas de Aprender
+
+As oito pranchas (Aprender, Trilha, Curso, Aula, Bibliotecas, Oficinas, Certificados e Percurso).
+Detalhes de onde mora cada coisa: `packages/familia/CLAUDE.md`, seções "Mesa da família, lote 4".
+
+- **A moldura da área:** as cinco páginas têm o cabeçalho azul de Aprender e as cinco abas (Cursos
+  e trilhas, Bibliotecas de atividades, Oficinas ao vivo, Certificados, Seu percurso; sem criança,
+  Bibliotecas some). Oficinas e Percurso mudaram de endereço: `/aprender/oficinas` e
+  `/aprender/percurso`, com 308 de `/oficinas` e `/progresso`. A sala ao vivo continua em
+  `/oficinas/aulas/:id`. Percurso deixou de acender Criar no menu. As abas de página (`PageTabs`,
+  também as de Criar) passaram a usar `sz-abas`/`sz-aba`: a aba atual ficava branca sobre a página.
+- **A aula** usa o tema da aula (o do Kids, `globals.generated.css`): as peças do Família dentro
+  dela levam `.sz-community-chrome`. A prova `virada-v6-aula-browser` passou a montar o CSS gerado
+  (`css: 'generated'` no `familia-component-browser.mjs`), como em produção. A apresentação dos
+  blocos continua a do member-shell; a aula do adulto agora difere de propósito da do Kids na casca
+  (o `verify-lesson-parity.ts` manual do Kids não vale mais para ela).
+- **Provas:** `tests/mesa-cursos-browser.mjs` (Aprender, Trilha, Curso e Aula) e
+  `tests/mesa-aprender-browser.mjs` (Bibliotecas, Oficinas, Certificados e Percurso), a 1440 e
+  390 px, com as variações de falha e vazio; fotos em `.cache/familia-mesa/cursos/` e
+  `.cache/familia-mesa/aprender/`. As duas entram no laço "Mesa da família" do CI.
+
+Divergências das pranchas:
+
+- **Curso:** curso concluído mostra "Rever" em vez de "Ver certificado" (não há leitura dos
+  certificados na página do curso). Sem foto de quem apresenta, a coluna usa a capa; sem as duas,
+  sai. "Materiais de apoio" lista as aulas com material e leva a elas (não há download direto
+  fora da aula). A avaliação fica na página do curso, não na aula. Curso fechado: "Ver o pacote".
+- **Trilha:** "1 de 8 aulas" em vez de "Aula 2 de 8". Só "Criação de Jogos" tem cor própria; as
+  outras trilhas alternam. O cartão da trilha das crianças sai da página da trilha.
+- **Aprender:** "Cursos para você" alterna um curso para responsáveis e um do adulto. Leitura que
+  falhou tira só a sua parte ("Na minha lista", "Onde você parou").
+- **Aula:** "Com legendas" (não "Legendas ligadas"), com a transcrição acima das partes (o vídeo é
+  desenhado dentro do `LessonSections` do member-shell). A dúvida da aula é o "Preciso de ajuda"
+  e a navegação é a do member-shell. "Falar" fica nos cartões de anotação. "Salvar e sair" volta
+  ao curso. No celular, as aulas do curso ficam numa gaveta fechada.
+- **Bibliotecas:** os ladrilhos são as bibliotecas reais; "Avulsa" sem o "ver no pacote" (a
+  vitrine avulsa continua embaixo). Frases neutras quanto ao gênero ("Para Theo", "Já fez"). O guia
+  é uma seção aberta. A atividade já sugerida mostra "Sugerida para Theo" com o andamento.
+- **Oficinas:** "Rever a gravação" (quando publicada) ou "Ver o encontro" no lugar de "Ver
+  materiais" (não há material por encontro); "Prazo encerrado" e "Cancelado" quando é o caso. A
+  tabela "Depois deste" (os encontros seguintes) não está na prancha. A sala abre 15 minutos
+  antes, não 10.
+- **Certificados:** "Confira em" mostra `/validar/<id>` (a validação é pelo id). Com mais de um
+  certificado, "Ver a prévia" troca a prévia.
+- **Percurso:** "Sem anotação. Você fez N de M aulas." (não há a aula exata em que parou). A ideia
+  feita mostra a data e "Desfazer". "Ver o ranking" a mais. A frase do ranking diz que quem nunca
+  escolheu não aparece para os outros. A nota da prancha sobre as conquistas não entrou.

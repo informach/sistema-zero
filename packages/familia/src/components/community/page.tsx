@@ -18,6 +18,7 @@ export function PageBand({
   lead,
   back,
   actions,
+  below,
   children,
   compact = false,
   ouvir,
@@ -29,6 +30,8 @@ export function PageBand({
   lead?: ReactNode
   back?: { href: string; label: string }
   actions?: ReactNode
+  /** Só com `tone`: o que vem dentro da caixa tingida, embaixo do título (a busca de Aprender). */
+  below?: ReactNode
   children?: ReactNode
   compact?: boolean
   /** O que o "Ouvir esta página" lê (o título e a frase de apoio, em geral). Sem ele, sem botão. */
@@ -74,6 +77,7 @@ export function PageBand({
               <div className="flex min-w-0 flex-1 flex-col gap-1.5">{heading}</div>
             </div>
             {side}
+            {below ? <div className="w-full basis-full">{below}</div> : null}
           </div>
           {children}
         </div>

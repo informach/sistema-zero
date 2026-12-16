@@ -1,11 +1,77 @@
 # CLAUDE.md — @sistemazero/familia
 
-## Mesa da família, lote 4: transcrição e dúvida do curso (16/12/2026)
+## Mesa da família, lote 4: Bibliotecas, Oficinas, Certificados e Seu percurso (16/12/2026)
 
-Só os atalhos: `api/members/courses/[slug]/lessons/[lessonId]/transcripts` (`GET`,
-`shell.routes.lessonTranscripts`, `?parents=1` para o curso para pais) e
-`api/members/courses/[slug]/course-help` (`POST`, `shell.routes.courseHelp`). As telas ainda não
-chamam. Formato e regras: CLAUDE.md do member-shell e do members.
+Pranchas `Bibliotecas`, `Oficinas`, `Certificados` e `Percurso`; divergências em
+`docs/implantacao/familia-mesa/README.md`. ⚠️ O que as seções antigas dizem de `/oficinas`,
+`/progresso` (`progress-client.tsx`) e da lista de cartões das bibliotecas é HISTÓRICO.
+
+- **Endereços:** as quatro moram em Aprender (`/aprender/bibliotecas|oficinas|certificados|percurso`,
+  `FAMILIA_ROUTES`); `/oficinas` e `/progresso` respondem 308. A sala segue em
+  `/oficinas/aulas/:id`, aberta por `<a>` (câmera e microfone). Topo comum:
+  `components/familia/aprender/cabecalho-aprender.tsx` (`PageBand tone="aprender"` + `LearnTabs`).
+  `PageTabs` (`page-tabs.tsx`) agora usa `sz-abas`/`sz-aba`: o `--menu-ativo` virou o branco da
+  pílula do trilho e a aba atual sumia.
+- **Onde mora:** `server/percurso.ts` (`readPercurso`, `readCertificados`, `readOficinas`: tudo em
+  paralelo, cada parte um `Read<T>`, rotas chamadas em processo como no Início) → regras puras em
+  `lib/aprender-{datas,oficinas,percurso,certificados,bibliotecas}.ts` → componentes
+  `components/familia/aprender/{oficinas,certificados,percurso}.tsx`. A prévia da equipe do
+  percurso continua o `CourseCollectionPreview` (só `listMyCourses`).
+- **Bibliotecas** (`learn/libraries/libraries-client.tsx`): chips "Olhando para" na cor da faixa
+  (a página lê `getChildBandsReadonly` e passa `bands`, que também dispensa a leitura do resumo),
+  ladrilhos com "Incluído na sua assinatura"/"Avulsa" (`access`), a primeira biblioteca já aberta,
+  tabela (nível, idade sugerida e "Para <nome>": as colunas somem sem `suggestedAges` ou
+  `learnerProgress`), a ficha ao lado do `lg` (a primeira atividade já aberta; no celular, abaixo da
+  tabela) com o guia (`GuidePanel semResumo`), e "Meus experimentos" em linhas.
+- **Oficinas:** `SALA_ABRE_MINUTOS_ANTES` (15) é conferido contra o `LIVE_LOBBY_EARLY_MS` do members
+  (`tests/workshop-agenda.test.tsx`). "encontro N de M" e "Você esteve" só com o dado do members
+  (`null` não diz nada). Sem botão de compra; as oficinas das crianças vão a Fazer junto.
+- **Seu percurso:** a semana de `streak.weekDays` (com a pausa), cursos, "Onde parei"
+  (`GET /api/members/courses/next-steps`; a ideia para casa por
+  `PATCH .../next-step/idea {done}`, 404 `COURSE_IDEA_NOT_FOUND` tira a linha), conquistas de
+  `lib/adult-badges.ts` e o ranking (`sair-do-ranking.tsx`, desligado para quem nunca escolheu,
+  `leagueVisibility`). `components/community/missions.tsx` (`AdultMissions`) ficou sem uso.
+- **Provas:** `tests/workshop-agenda.test.tsx`, `tests/adult-percurso.test.tsx`,
+  `tests/certificados-mesa.test.tsx`, `tests/activity-libraries.test.tsx` e
+  `tests/mesa-aprender-browser.mjs` (fixture `tests/fixtures/mesa-aprender-browser.tsx`: as quatro
+  telas e as variações vazia e com falha a 1440 e 390 px, letra mínima, alvos de 44 px, cinco abas;
+  fotos ao lado das pranchas em `.cache/familia-mesa/aprender/`).
+
+## Mesa da família, lote 4: Aprender, Trilha, Curso e Aula (16/12/2026)
+
+Pranchas `Aprender`, `Trilha`, `Curso` e `Aula`. ⚠️ As seções antigas sobre as prateleiras e as
+abas `?aba=` do Aprender, a `EditorialTrackPage`, o `ProximoPasso` e a lista de aulas da aula
+(`LessonOutlineContent`, `EdgePanelHandle`) são HISTÓRICO.
+
+- **Onde mora:** a leitura no servidor, em três arquivos para o Aprender não carregar o
+  `course-reads`: `server/aprender.ts` (`readAprender`, `readTrilha`), `server/aprender-curso.ts`
+  (`readCurso`, `readAnotacoesDaAula`) e `server/aprender-leituras.ts` (`ler`, `readNextSteps`).
+  Tudo em paralelo, e cada parte é um `Read<T>`. As regras puras e os tipos ficam em
+  `lib/aprender-cursos.ts`. As telas: `learn/learn-catalog.tsx` (`LearnCatalog({data})`),
+  `learn/band-track-page.tsx` (`BandTrackPage`, `TrilhaQueFalhou`) e
+  `components/familia/aprender/cursos/` (`aprender-blocos.tsx`, `curso-view.tsx` e `aula.tsx`).
+  A busca do Aprender entra no `PageBand` pela prop nova `below`, dentro da caixa tingida.
+- **Curso:** a dúvida vai por `POST .../course-help` (`{body, requestId}`; o mesmo `requestId` até
+  dar certo) e termina em "Ver em Recados". A avaliação usa `CourseRatingFlow trigger="quiet"`.
+  "Na minha lista" some quando a lista falhou.
+- **Aula:** a barra marinho (`BarraDaAula`), os gomos das partes, a transcrição (`GET
+  .../transcripts`, só quando a pessoa abre; `?parents=1` no curso para responsáveis), as duas
+  anotações (`AnotacaoDaAula` em `learn/proximo-passo.tsx`: `PUT .../next-step` com `kind: 'ideia'`
+  só na ideia; "Salvar e sair" volta ao curso) e o painel `#kids-lesson-outline`, aberto no `lg`.
+  O painel fica com esse id porque o tema da aula reserva o espaço dele (`padding-right` do
+  `.kids-aula`) e afasta a navegação fixa. ⚠️ A aula usa o tema do Kids (`globals.generated.css`,
+  com raiz de 16 px): as peças do Família (`sz-card`, `sz-btn*`, `sz-tag` e as cores da mesa) só
+  valem dentro de `.sz-community-chrome`, e cada peça nossa da aula leva essa classe. A medida
+  arbitrária em `rem` não cresce com ela, então a letra de 15 px é `text-[0.9375rem]`.
+- **Provas:** `tests/aprender-cursos.test.ts` (regras), `tests/learn-browser.mjs` (Minha lista e
+  filtros) e `tests/mesa-cursos-browser.mjs`. Esta última tem a fixture
+  `tests/fixtures/mesa-cursos-browser.tsx` e os dados em `fixtures/aprender-cursos-exemplo.ts`.
+  Passa oito telas a 1440 e a 390 px e fotografa cada uma ao lado das pranchas, em
+  `.cache/familia-mesa/cursos/`. A prova monta o CSS de produção: o harness aceita a opção
+  `css: 'generated'`, sem a qual a aula fica sem o tema. A `virada-v6-aula-browser.mjs` também
+  passou a usar essa opção.
+- Atalhos (`api/members/courses/[slug]/lessons/[lessonId]/transcripts` e `.../course-help`):
+  formato e regras no CLAUDE.md do member-shell e do members.
 
 ## Mesa da família, lote 3: Minha família (16/12/2026)
 

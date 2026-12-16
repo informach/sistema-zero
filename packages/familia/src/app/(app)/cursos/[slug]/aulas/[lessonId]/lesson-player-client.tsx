@@ -6,14 +6,12 @@ import {
   type LessonPlayerContextValue,
   LessonPlayerProvider,
 } from '@sistemazero/member-shell/components/lesson-player-context'
-import { LessonProgressBar } from '@sistemazero/member-shell/components/lesson-progress-bar'
 import { LessonResume } from '@sistemazero/member-shell/components/lesson-resume'
 import {
   LessonSections,
   useLessonLearning,
 } from '@sistemazero/member-shell/components/lesson-sections'
 import { LessonActionEvidence } from '@sistemazero/member-shell/components/lesson-ui/action-evidence'
-import { CreatorBackButton } from '@sistemazero/member-shell/components/lesson-ui/back-button'
 import { CreatorLessonBlocks } from '@sistemazero/member-shell/components/lesson-ui/blocks'
 import { LessonCelebration } from '@sistemazero/member-shell/components/lesson-ui/celebration'
 import { createAdultLessonDraftScope } from '@sistemazero/member-shell/lib/adult-lesson-draft-scope'
@@ -27,18 +25,27 @@ import type {
 } from '@sistemazero/member-shell/lib/types'
 import { useLessonRefresh } from '@sistemazero/member-shell/lib/use-lesson-refresh'
 import videoGateVoice from '@sistemazero/member-shell/lib/zappy-video-gate-voice.json'
-import { EdgePanelHandle } from '@sistemazero/ui/edge-panel-handle'
 import { Spinner } from '@sistemazero/ui/spinner'
-import { CheckCircle2, X } from 'lucide-react'
+import { CheckCircle2 } from 'lucide-react'
 import { useRouter } from 'next/navigation'
-import { useCallback, useLayoutEffect, useMemo, useRef, useState } from 'react'
+import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import { toast } from 'sonner'
 import type { RatingViewer } from '@/components/community/course-rating-flow'
 import { useAdultGamification } from '@/components/community/gamification-provider'
-import { LessonOutlineContent } from '@/components/community/lesson-outline-content'
-import { ProximoPasso, TextoMaiorButton } from '@/components/familia/learn/proximo-passo'
+import {
+  BarraDaAula,
+  GomosDaAula,
+  PainelDasAulas,
+  TranscricaoDaParte,
+  videosDaParte,
+} from '@/components/familia/aprender/cursos/aula'
+import { NaoDeuParaLer } from '@/components/familia/crianca/partes'
+import { AnotacaoDaAula } from '@/components/familia/learn/proximo-passo'
 import { type ApiError, apiSend } from '@/lib/api'
-import { cn } from '@/lib/cn'
+import { type AnotacoesDaAula, gomosDaAula, temLegenda, textosDaParte } from '@/lib/aprender-cursos'
+import { lessonNumbers } from '@/lib/course-outline'
+import { cursoHref } from '@/lib/familia-routes'
+import type { Read } from '@/lib/home-data'
 import type { CourseDetailView, LessonDetailView } from '@/lib/types'
 
 interface Props {
@@ -56,10 +63,19 @@ interface Props {
   viewerSessionId: string | null
   lessonDraftsEnabled: boolean
   creationSharingEnabled: boolean
-  /** Identidade exibida no agradecimento do rating (avatar + nome). */
+  /**
+   * Identidade do agradecimento da avaliação e a página de venda do "Compartilhar". Desde o lote 4
+   * da Mesa da família a avaliação mora na página do curso; ficam no contrato do player.
+   */
   viewer: RatingViewer
-  /** Página de vendas do curso (salesPageUrl ?? FUNNEL_URL) — modal Compartilhar. */
   shareUrl: string | null
+  /**
+   * As anotações do curso ("Onde parei" e a ideia para casa), lidas pelo servidor (Mesa da
+   * família, lote 4). Ausente (as provas antigas): os cartões começam vazios.
+   */
+  anotacoes?: Read<AnotacoesDaAula>
+  /** O curso é um curso para responsáveis (a transcrição pede `?parents=1`). */
+  parents?: boolean
 }
 
 export function LessonPlayer(props: Props) {
@@ -117,8 +133,8 @@ function ResumedLessonPlayer({
   viewerId,
   lessonDrafts,
   creationSharingEnabled,
-  viewer,
-  shareUrl,
+  anotacoes,
+  parents = false,
 }: Props & { lessonDrafts?: KidsLessonDraftCloud }) {
   const router = useRouter()
   const gamification = useAdultGamification()
@@ -143,7 +159,11 @@ function ResumedLessonPlayer({
     gamification: GamificationDelta | null
   } | null>(null)
   const [completing, setCompleting] = useState(false)
-  const [outlineOpen, setOutlineOpen] = useState(false)
+  // A lista de aulas: aberta no computador e fechada no celular até medir a janela (`null`).
+  const [outlineOpen, setOutlineOpen] = useState<boolean | null>(null)
+  useEffect(() => {
+    setOutlineOpen(window.matchMedia?.('(min-width: 1024px)').matches ?? false)
+  }, [])
   const [sectionPosition, setSectionPosition] = useState<{ index: number; total: number } | null>(
     () => {
       const sections = lesson.sections ?? []
@@ -154,7 +174,7 @@ function ResumedLessonPlayer({
       return { index: savedIndex >= 0 ? savedIndex : 0, total: sections.length }
     },
   )
-  const courseHref = `/cursos/${encodeURIComponent(course.slug)}`
+  const courseHref = cursoHref(course.slug)
 
   const blockedByQuiz = missing('QUIZ_GATE_NOT_PASSED')
   const blockedByStudio = missing('STUDIO_GATE_NOT_SUBMITTED')
@@ -300,109 +320,104 @@ function ResumedLessonPlayer({
                   ? 'Envie seu projeto do Estúdio para concluir a aula'
                   : null
 
+  const parte = sectionPosition?.index ?? 0
+  const gomos = gomosDaAula(
+    lesson.sectionProgress?.sections ??
+      (lesson.sections ?? []).map((section) => ({ id: section.id })),
+    parte,
+  )
+  const numeros = lessonNumbers(course.modules)
+  const notas: Read<AnotacoesDaAula> = anotacoes ?? {
+    state: 'ok',
+    value: { ondeParei: null, ideia: null },
+  }
+
   return (
     <LessonPlayerProvider value={playerContext}>
-      {/* `sz-aula-adulto`: gancho do fundo alternativo da aula (a régua do Pen), aplicado no
-          invólucro do app pelo `globals.css` sem mexer no layout. */}
-      <div className="flex flex-col gap-6 lg:flex-row lg:items-start lg:gap-0">
-        {/* Conteúdo principal */}
-        <div className="flex min-w-0 flex-1 flex-col gap-6">
-          <div className="mx-auto flex w-full max-w-[860px] items-center gap-3 md:gap-4">
-            <CreatorBackButton href={courseHref} label={`Voltar ao curso ${course.title}`} />
-            <div className="min-w-0 flex-1">
-              <LessonProgressBar
-                progress={lesson.sectionProgress}
-                position={sectionPosition}
-                activities={blockedByComingSoon ? [] : requirements}
-                compact
-              />
-            </div>
-            <div className="hidden items-center gap-2 md:flex">
-              <TextoMaiorButton />
-            </div>
-          </div>
-          {/* Realizador (12/12/2026): pausar com o próximo passo anotado, para retomar depois. */}
-          {lesson.completed ? null : (
-            <div className="mx-auto flex w-full max-w-[860px] justify-end">
-              <ProximoPasso
-                courseSlug={course.slug}
-                lessonId={lesson.id}
-                viewerId={viewerId}
-                variant="parar"
-              />
-            </div>
-          )}
-          <LessonSections
-            kids
-            key={`${viewerId}:${lesson.id}`}
-            lesson={lesson}
-            lessonTitle={lesson.title}
-            immersive
-            onSectionChange={setSectionPosition}
-            completionAction={completionAction}
-            completionMessage={completionMessage}
-            renderBlocks={(blocks) => (
-              <CreatorLessonBlocks blocks={blocks} enableStudioShare={creationSharingEnabled} />
-            )}
+      {/* A aula de foco (Mesa da família, lote 4, prancha Aula): a barra marinho de ponta a ponta
+          (a margem negativa desfaz o respiro do `<main>` da aula), os gomos das partes, a
+          transcrição, as partes do member-shell e os dois cartões de anotação. ⚠️ A aula usa o tema
+          do Kids (`globals.generated.css`): as peças do Família (`sz-card`, `sz-btn*`, `sz-tag`, as
+          cores da mesa) só valem dentro de `.sz-community-chrome`, que cada peça nossa leva. */}
+      <div className="-mx-4 -mt-6 flex flex-col md:-mx-8 md:-mt-8">
+        <BarraDaAula
+          course={course}
+          lessonTitle={lesson.title}
+          numero={numeros.get(lesson.id) ?? null}
+          total={course.progress.totalLessons}
+          textosParaOuvir={textosDaParte(lesson, parte)}
+          listaAberta={outlineOpen}
+          onLista={() =>
+            setOutlineOpen((open) =>
+              open === null ? !window.matchMedia?.('(min-width: 1024px)').matches : !open,
+            )
+          }
+        />
+      </div>
+      <div className="sz-community-chrome mx-auto flex w-full max-w-[860px] flex-col gap-5 pt-7 pb-5">
+        <GomosDaAula gomos={gomos} aberta={parte} />
+        {temLegenda(lesson, parte) ? (
+          <TranscricaoDaParte
+            key={`${lesson.id}:${parte}`}
+            courseSlug={course.slug}
+            lessonId={lesson.id}
+            parents={parents}
+            blockIds={videosDaParte(lesson, parte)}
           />
-          {lesson.completed ? (
-            <ProximoPasso
+        ) : null}
+      </div>
+      <div className="flex min-w-0 flex-col gap-6">
+        <LessonSections
+          kids
+          key={`${viewerId}:${lesson.id}`}
+          lesson={lesson}
+          lessonTitle={lesson.title}
+          immersive
+          onSectionChange={setSectionPosition}
+          completionAction={completionAction}
+          completionMessage={completionMessage}
+          renderBlocks={(blocks) => (
+            <CreatorLessonBlocks blocks={blocks} enableStudioShare={creationSharingEnabled} />
+          )}
+        />
+        {notas.state === 'ok' ? (
+          <div className="sz-community-chrome mx-auto grid w-full max-w-[860px] gap-4 md:grid-cols-2">
+            <AnotacaoDaAula
+              kind="onde-parei"
               courseSlug={course.slug}
               lessonId={lesson.id}
               viewerId={viewerId}
-              variant="fim"
+              inicial={notas.value.ondeParei}
+              onSaved={() => router.push(courseHref)}
             />
-          ) : null}
-        </div>
-
-        {/* A alça usa a mesma largura responsiva da gaveta e permanece visível fechada. */}
-        <EdgePanelHandle
-          side="right"
-          open={outlineOpen}
-          openOffset="var(--lesson-outline-width)"
-          label={outlineOpen ? 'Esconder lista de aulas' : 'Mostrar lista de aulas'}
-          controlsId="kids-lesson-outline"
-          onToggle={() => setOutlineOpen((open) => !open)}
-          className="z-[62] border-border bg-card text-foreground lg:z-[42]"
-        />
-        {/* Lista de aulas sob demanda: gaveta no celular, lateral contínua no desktop. */}
-        <button
-          type="button"
-          onClick={() => setOutlineOpen(false)}
-          aria-label="Fechar lista de aulas"
-          aria-hidden={!outlineOpen}
-          inert={!outlineOpen}
-          className={cn(
-            'fixed inset-0 z-[60] bg-foreground/25 transition-opacity duration-300 motion-reduce:transition-none lg:hidden',
-            outlineOpen ? 'opacity-100' : 'pointer-events-none opacity-0',
-          )}
-        />
-        <aside
-          id="kids-lesson-outline"
-          aria-hidden={!outlineOpen}
-          inert={!outlineOpen}
-          className={cn(
-            'fixed inset-y-0 right-0 z-[61] flex w-(--lesson-outline-width) flex-col overflow-hidden border-border border-l bg-card transition-transform duration-300 ease-in-out motion-reduce:transition-none lg:z-40',
-            !outlineOpen ? 'pointer-events-none translate-x-full' : 'translate-x-0',
-          )}
-        >
-          <button
-            type="button"
-            onClick={() => setOutlineOpen(false)}
-            aria-label="Fechar lista de aulas"
-            className="ml-auto flex size-11 items-center justify-center lg:hidden"
+            <AnotacaoDaAula
+              kind="ideia"
+              courseSlug={course.slug}
+              lessonId={lesson.id}
+              viewerId={viewerId}
+              inicial={notas.value.ideia}
+            />
+          </div>
+        ) : (
+          <section
+            aria-label="Suas anotações"
+            className="sz-community-chrome sz-card mx-auto w-full max-w-[860px] p-5"
           >
-            <X className="size-5" aria-hidden />
-          </button>
-          <LessonOutlineContent
-            course={course}
-            courseHref={courseHref}
-            currentLessonId={lesson.id}
-            shareUrl={shareUrl}
-            viewer={viewer}
-          />
-        </aside>
+            {/* A raiz da aula é de 16 px: a frase e o botão sobem para 15 px. */}
+            <NaoDeuParaLer className="[&_button]:text-[0.9375rem] [&_p]:text-[0.9375rem]">
+              As suas anotações deste curso continuam guardadas.
+            </NaoDeuParaLer>
+          </section>
+        )}
       </div>
+      <PainelDasAulas
+        course={course}
+        lessonId={lesson.id}
+        numeros={numeros}
+        partes={gomos}
+        aberto={outlineOpen}
+        onFechar={() => setOutlineOpen(false)}
+      />
       {celebration ? (
         <LessonCelebration
           progressBefore={celebration.progress}
