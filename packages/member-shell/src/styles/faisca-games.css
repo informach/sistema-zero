@@ -33,6 +33,19 @@
   .fg-agora {
     animation: fg-agora 1.8s ease-out infinite;
   }
+  /* O mapa da biblioteca: o anel que pulsa na parada de agora e a parada que afunda ao tocar. */
+  .fg-pulso {
+    animation: fg-pulso 1.6s ease-out infinite;
+  }
+  .fg-parada {
+    transition: transform 0.15s ease;
+  }
+  .fg-parada:hover {
+    transform: translateY(-3px);
+  }
+  .fg-parada:active {
+    transform: translateY(3px);
+  }
 
   /* A estrela que a rodada ganha (a festa da tela de jogo) e as três da tela de fim. */
   .fg-voa {
@@ -173,6 +186,16 @@
     box-shadow: 0 0 0 18px rgb(255 192 46 / 0);
   }
 }
+@keyframes fg-pulso {
+  0% {
+    transform: scale(1);
+    opacity: 0.7;
+  }
+  100% {
+    transform: scale(1.7);
+    opacity: 0;
+  }
+}
 @keyframes fg-star {
   0% {
     transform: translate(0, 0) scale(0.4);
@@ -234,6 +257,7 @@
   .fg-hop,
   .fg-float,
   .fg-agora,
+  .fg-pulso,
   .fg-toque,
   .fg-star {
     animation: none;
@@ -241,8 +265,12 @@
   .fg-confete {
     display: none;
   }
-  .fg-mao {
+  .fg-mao,
+  .fg-parada {
     transition: none;
+  }
+  .fg-pulso {
+    display: none;
   }
   .fg-star {
     opacity: 0;
