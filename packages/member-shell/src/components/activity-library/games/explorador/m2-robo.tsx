@@ -140,26 +140,44 @@ function Icone({
   )
 }
 
-/** A legenda das mãos do robô (pisca quando o erro é a direita trocada). */
-function Maos({ pisca }: Readonly<{ pisca: boolean }>) {
+/**
+ * A legenda das mãos do robô (pisca quando o erro é a direita trocada). Deitada (`deitada`) no
+ * celular em pé, para caber ao lado dos botões.
+ */
+function Maos({ pisca, deitada = false }: Readonly<{ pisca: boolean; deitada?: boolean }>) {
+  const nomes = (
+    <>
+      <span style={{ color: '#a44c0c' }}>esquerda</span>
+      <span style={{ color: '#0a6e3c' }}>direita</span>
+    </>
+  )
   return (
     <div
       role="img"
       aria-label="As mãos do robô: a esquerda é laranja, a direita é verde."
       className={cn(
-        'flex w-[150px] shrink-0 flex-col items-center rounded-[22px] bg-white px-2 pt-2 pb-2',
+        'flex shrink-0 items-center rounded-[22px] bg-white',
+        deitada ? 'gap-1.5 px-2 py-1.5' : 'w-[150px] flex-col px-2 pt-2 pb-2',
         pisca && 'animate-pulse',
       )}
       style={{ boxShadow: pisca ? '0 0 0 5px #ffc02e' : `0 0 0 3px ${VERDE.linha}` }}
     >
-      <RoboSvg className="size-[78px]" />
-      <span className="flex w-full justify-between px-1 text-[15px] font-black">
-        <span style={{ color: '#a44c0c' }}>esquerda</span>
-        <span style={{ color: '#0a6e3c' }}>direita</span>
-      </span>
-      <span className="text-[13px] font-extrabold" style={{ color: '#46536e' }}>
-        do robô
-      </span>
+      <RoboSvg className={deitada ? 'size-[50px]' : 'size-[78px]'} />
+      {deitada ? (
+        <span className="flex flex-col text-[14px] leading-[1.1] font-black">
+          {nomes}
+          <span className="text-[12px] font-extrabold" style={{ color: '#46536e' }}>
+            do robô
+          </span>
+        </span>
+      ) : (
+        <>
+          <span className="flex w-full justify-between px-1 text-[15px] font-black">{nomes}</span>
+          <span className="text-[13px] font-extrabold" style={{ color: '#46536e' }}>
+            do robô
+          </span>
+        </>
+      )}
     </div>
   )
 }
@@ -266,7 +284,10 @@ function Bairro({
   const lado = (n: number, total: number) => `${(n / total) * 100}%`
   const malha = (
     <div
-      className="relative w-full max-w-[540px] shrink-0 rounded-[22px] p-[6px]"
+      className={cn(
+        'relative w-full shrink-0 rounded-[22px] p-[6px] @min-[44rem]:max-w-[540px]',
+        desenho ? 'max-w-[540px]' : 'max-w-[300px]',
+      )}
       style={{ background: '#b9c4b0' }}
     >
       <div
@@ -362,7 +383,11 @@ function Bairro({
     <div
       role="group"
       aria-label="Programa"
-      className="grid w-full max-w-[540px] grid-cols-4 gap-2 rounded-[22px] bg-white p-2.5 @min-[44rem]:grid-cols-8 @min-[44rem]:gap-1.5"
+      className={cn(
+        'w-full max-w-[540px] grid-cols-4 gap-2 rounded-[22px] bg-white p-2 @min-[44rem]:grid-cols-8 @min-[44rem]:gap-1.5 @min-[44rem]:p-2.5',
+        // No desenho em pé o programa já aparece em fichas, embaixo da malha.
+        desenho ? 'hidden @min-[44rem]:grid' : 'grid',
+      )}
       style={{ boxShadow: `inset 0 0 0 3px ${VERDE.linha}` }}
     >
       {Array.from({ length: EXPLORADOR_ROBO_MAX }, (_, index) => {
@@ -379,7 +404,10 @@ function Bairro({
           )
         const ruim = bateu === index || bateuMarcado === index
         const ativo = passo === index
-        const className = cn('grid h-[60px] place-items-center rounded-2xl', ruim && 'fg-wrong')
+        const className = cn(
+          'grid h-[58px] place-items-center rounded-2xl @min-[44rem]:h-[60px]',
+          ruim && 'fg-wrong',
+        )
         const style = {
           background: ruim ? '#cf3f36' : COR[command][0],
           boxShadow: ativo || ruim ? '0 0 0 4px #ffc02e' : undefined,
@@ -418,7 +446,7 @@ function Bairro({
   )
 
   const lateral = desenho ? (
-    <div className="flex w-full flex-col gap-3 @min-[44rem]:w-[300px]">
+    <div className="hidden w-[300px] flex-col gap-3 @min-[44rem]:flex">
       <p
         className="sz-display text-[26px] leading-[1.15] font-extrabold"
         style={{ color: VERDE.texto }}
@@ -445,73 +473,127 @@ function Bairro({
         Toque na casa onde ele vai parar.
       </p>
     </div>
-  ) : (
-    <div className="grid w-full grid-cols-2 gap-3 @min-[44rem]:flex @min-[44rem]:w-[300px] @min-[44rem]:flex-col">
-      {(['frente', 'direita', 'esquerda'] as const).map((command) => (
-        <Botao
-          key={command}
-          tom={command === 'frente' ? 'cinza' : command === 'direita' ? 'azulado' : 'laranja'}
-          label={NOME[command]}
-          disabled={travado}
-          onClick={() => add(command)}
-          className="min-h-[76px] justify-start gap-3 px-3 text-[22px] @min-[44rem]:text-[28px]"
+  ) : null
+
+  /** Em pé, embaixo da malha: os passos dados em fichas, a frase e as mãos. */
+  const lateralEmPe = desenho ? (
+    <div className="flex w-full flex-col gap-2.5 @min-[44rem]:hidden">
+      <ol
+        className="grid gap-2"
+        style={{ gridTemplateColumns: `repeat(${Math.max(1, program.length)}, minmax(0, 1fr))` }}
+      >
+        {program.map((command, index) => (
+          <li
+            // biome-ignore lint/suspicious/noArrayIndexKey: os passos do programa, em ordem
+            key={index}
+            className="sz-display flex h-[58px] items-center justify-center gap-1 rounded-[18px] px-1.5 text-center text-[16px] leading-[1.05] font-extrabold text-white"
+            style={{
+              background: COR[command][0],
+              boxShadow: passo === index ? '0 0 0 4px #ffc02e' : `0 4px 0 ${COR[command][1]}`,
+            }}
+          >
+            <Icone command={command} size={26} />
+            {NOME[command]}
+          </li>
+        ))}
+      </ol>
+      <div className="flex items-center gap-3">
+        <p
+          className="sz-display min-w-0 flex-1 text-[20px] leading-[1.15] font-extrabold"
+          style={{ color: VERDE.texto }}
         >
-          <span className="grid size-[52px] shrink-0 place-items-center rounded-[16px] bg-white/20">
-            <Icone command={command} />
-          </span>
-          {NOME[command]}
-        </Botao>
-      ))}
-      <Botao
-        tom="amarelo"
-        label="Andar"
-        disabled={travado}
-        onClick={andar}
-        className="min-h-[84px] text-[32px] @min-[44rem]:mt-2"
-      >
-        <svg width="30" height="30" viewBox="0 0 24 24" aria-hidden="true">
-          <path d="M7 4l13 8-13 8z" fill={TINTA} />
-        </svg>
-        Andar
-      </Botao>
-      <Botao
-        tom="branco"
-        label="Apagar o programa"
-        disabled={travado || !play.program.length}
-        onClick={() => {
-          volta()
-          onPlay({ ...play, program: [] })
-        }}
-        className="col-span-2 min-h-[64px] text-[20px] @min-[44rem]:w-[200px]"
-      >
-        <svg width="30" height="30" viewBox="0 0 24 24" aria-hidden="true">
-          <path
-            d="M9 5h11v14H9l-6-7z"
-            fill="none"
-            stroke={TINTA}
-            strokeWidth="2.2"
-            strokeLinejoin="round"
-          />
-          <path d="M12 9l5 6M17 9l-5 6" stroke="#cf3f36" strokeWidth="2.4" strokeLinecap="round" />
-        </svg>
-        Apagar
-      </Botao>
+          O robô vem na sua direção. Toque na casa onde ele para.
+        </p>
+        <Maos pisca={marks.has('maos')} deitada />
+      </div>
     </div>
+  ) : null
+
+  const comandos = (['frente', 'direita', 'esquerda'] as const).map((command) => (
+    <Botao
+      key={command}
+      tom={command === 'frente' ? 'cinza' : command === 'direita' ? 'azulado' : 'laranja'}
+      label={NOME[command]}
+      disabled={travado}
+      onClick={() => add(command)}
+      className="min-h-[76px] flex-col gap-0.5 px-1.5 py-1 text-[16px] leading-[1.05] @min-[44rem]:flex-row @min-[44rem]:justify-start @min-[44rem]:gap-3 @min-[44rem]:px-3 @min-[44rem]:text-[28px]"
+    >
+      <span className="grid size-[40px] shrink-0 place-items-center rounded-[14px] bg-white/20 @min-[44rem]:size-[52px] @min-[44rem]:rounded-[16px]">
+        <Icone command={command} size={32} />
+      </span>
+      {NOME[command]}
+    </Botao>
+  ))
+  const andarBotao = (
+    <Botao
+      tom="amarelo"
+      label="Andar"
+      disabled={travado}
+      onClick={andar}
+      className="min-h-[70px] flex-1 text-[28px] @min-[44rem]:mt-2 @min-[44rem]:min-h-[84px] @min-[44rem]:flex-none @min-[44rem]:text-[32px]"
+    >
+      <svg width="30" height="30" viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M7 4l13 8-13 8z" fill={TINTA} />
+      </svg>
+      Andar
+    </Botao>
+  )
+  const apagarBotao = (
+    <Botao
+      tom="branco"
+      label="Apagar o programa"
+      disabled={travado || !play.program.length}
+      onClick={() => {
+        volta()
+        onPlay({ ...play, program: [] })
+      }}
+      className="min-h-[70px] min-w-[72px] px-3 text-[20px] @min-[44rem]:min-h-[64px] @min-[44rem]:w-[200px]"
+    >
+      <svg width="30" height="30" viewBox="0 0 24 24" aria-hidden="true">
+        <path
+          d="M9 5h11v14H9l-6-7z"
+          fill="none"
+          stroke={TINTA}
+          strokeWidth="2.2"
+          strokeLinejoin="round"
+        />
+        <path d="M12 9l5 6M17 9l-5 6" stroke="#cf3f36" strokeWidth="2.4" strokeLinecap="round" />
+      </svg>
+      <span className="hidden @min-[44rem]:inline">Apagar</span>
+    </Botao>
+  )
+  /** Os botões do objeto: em pé, três comandos lado a lado e a linha Apagar, Andar, mãos. */
+  const botoes = desenho ? null : (
+    <>
+      <div className="grid w-full grid-cols-3 gap-2 @min-[44rem]:hidden">{comandos}</div>
+      <div className="flex w-full items-center gap-2.5 @min-[44rem]:hidden">
+        {apagarBotao}
+        {andarBotao}
+        <Maos pisca={marks.has('maos')} deitada />
+      </div>
+      <div className="hidden w-[300px] flex-col gap-3 @min-[44rem]:flex">
+        {comandos}
+        {andarBotao}
+        {apagarBotao}
+      </div>
+    </>
   )
 
   return (
     <div className="@container w-full py-1">
-      <div className="flex flex-col items-center gap-4 @min-[44rem]:flex-row @min-[44rem]:items-start">
-        <div className="flex w-full flex-col items-center gap-3 @min-[44rem]:w-auto @min-[44rem]:flex-1">
+      <div className="flex flex-col items-center gap-2.5 @min-[44rem]:flex-row @min-[44rem]:items-start @min-[44rem]:gap-4">
+        <div className="flex w-full flex-col items-center gap-2.5 @min-[44rem]:w-auto @min-[44rem]:flex-1 @min-[44rem]:gap-3">
           {malha}
           {fila}
         </div>
+        {lateralEmPe}
         {lateral}
+        {botoes}
         <div className="hidden @min-[56rem]:block">
           <Maos pisca={marks.has('maos')} />
         </div>
       </div>
-      <div className="mt-3 flex justify-center @min-[56rem]:hidden">
+      <div className="mt-3 hidden justify-center @min-[44rem]:flex @min-[56rem]:hidden">
         <Maos pisca={marks.has('maos')} />
       </div>
     </div>
@@ -563,8 +645,8 @@ function Seta({
 
   return (
     <div className="@container w-full py-1">
-      <div className="flex flex-col items-center gap-5 @min-[44rem]:flex-row @min-[44rem]:justify-center @min-[44rem]:gap-10">
-        <div className="relative aspect-square w-full max-w-[380px] shrink-0">
+      <div className="flex flex-col items-center gap-3 @min-[44rem]:flex-row @min-[44rem]:justify-center @min-[44rem]:gap-10">
+        <div className="relative aspect-square w-full max-w-[250px] shrink-0 @min-[44rem]:max-w-[380px]">
           <svg viewBox="0 0 420 420" aria-hidden="true" className="absolute inset-0 h-full w-full">
             <circle cx="210" cy="210" r="150" fill="#fff" stroke="#bfe3cf" strokeWidth="6" />
             {[0, 1, 2, 3].map((i) => {
@@ -614,13 +696,16 @@ function Seta({
             </svg>
           </div>
         </div>
-        <div className="flex w-full max-w-[440px] flex-col gap-5">
-          <div className="flex items-center gap-4">
-            <span className="sz-display text-[28px] font-extrabold" style={{ color: VERDE.texto }}>
+        <div className="flex w-full max-w-[440px] flex-col gap-3 @min-[44rem]:gap-5">
+          <div className="flex items-center justify-center gap-4 @min-[44rem]:justify-start">
+            <span
+              className="sz-display text-[24px] font-extrabold @min-[44rem]:text-[28px]"
+              style={{ color: VERDE.texto }}
+            >
               Quartos de volta:
             </span>
             <span
-              className="sz-display grid h-[84px] min-w-[84px] place-items-center rounded-[24px] text-[54px] font-extrabold text-white"
+              className="sz-display grid h-[64px] min-w-[64px] place-items-center rounded-[20px] text-[42px] font-extrabold text-white @min-[44rem]:h-[84px] @min-[44rem]:min-w-[84px] @min-[44rem]:rounded-[24px] @min-[44rem]:text-[54px]"
               style={{ background: VERDE.main }}
               aria-live="polite"
             >
@@ -632,20 +717,20 @@ function Seta({
             label="Um quarto de volta"
             disabled={disabled}
             onClick={girar}
-            className="min-h-[92px] justify-start gap-3.5 px-5 text-[28px] @min-[44rem]:text-[32px]"
+            className="min-h-[80px] justify-start gap-3.5 px-5 text-[28px] @min-[44rem]:min-h-[92px] @min-[44rem]:text-[32px]"
           >
             <span className="grid size-[60px] shrink-0 place-items-center rounded-[18px] bg-white/20">
               <Icone command="direita" size={44} />
             </span>
             Um quarto de volta
           </Botao>
-          <div className="flex flex-wrap gap-4">
+          <div className="flex gap-3 @min-[44rem]:flex-wrap @min-[44rem]:gap-4">
             <Botao
               tom="amarelo"
               label="Pronto"
               disabled={disabled}
               onClick={pronto}
-              className="min-h-[88px] flex-1 text-[32px]"
+              className="min-h-[76px] flex-1 text-[30px] @min-[44rem]:min-h-[88px] @min-[44rem]:text-[32px]"
             >
               Pronto
             </Botao>
@@ -657,7 +742,7 @@ function Seta({
                 onPlay({ ...play, turns: 0 })
                 onSay('A seta voltou para cima.')
               }}
-              className="min-h-[84px] px-6 text-[22px]"
+              className="min-h-[76px] px-5 text-[22px] @min-[44rem]:min-h-[84px] @min-[44rem]:px-6"
             >
               Recomeçar
             </Botao>

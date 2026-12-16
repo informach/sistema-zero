@@ -167,7 +167,10 @@ export function Cartas({
   className?: string
 }>) {
   return (
-    <fieldset className={cn('flex flex-wrap justify-center gap-4', className)} disabled={disabled}>
+    <fieldset
+      className={cn('flex flex-wrap justify-center gap-3 @min-[44rem]:gap-4', className)}
+      disabled={disabled}
+    >
       <legend className="sr-only">Escolha uma carta</legend>
       {options.map((option) => {
         const on = value === option
@@ -181,7 +184,8 @@ export function Cartas({
             aria-pressed={on}
             onClick={() => onPick(option)}
             className={cn(
-              'fg-card sz-display grid h-[104px] w-[124px] shrink-0 place-items-center rounded-[26px] text-[56px] font-extrabold transition active:translate-y-1',
+              // Em pé (contêiner estreito) as cartas ficam um pouco menores, para caber três numa linha.
+              'fg-card sz-display grid h-[88px] w-[100px] shrink-0 place-items-center rounded-[24px] text-[48px] font-extrabold transition active:translate-y-1 @min-[44rem]:h-[104px] @min-[44rem]:w-[124px] @min-[44rem]:rounded-[26px] @min-[44rem]:text-[56px]',
               ruim && 'fg-wrong',
             )}
             style={{

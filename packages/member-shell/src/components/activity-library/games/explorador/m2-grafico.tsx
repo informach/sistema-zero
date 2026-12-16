@@ -504,7 +504,7 @@ function Colunas({
                 disabled={disabled}
                 marks={marks}
                 onPick={(answer) => onDecide?.({ ...play, answer })}
-                className="max-w-[300px]"
+                className="@min-[48rem]:max-w-[300px]"
               />
             </>
           ) : (
@@ -588,14 +588,17 @@ function Pictograma({ config, play, disabled, marks, onPlay }: ExploradorGamePro
 
   return (
     <div className="@container w-full py-1">
-      <div className="flex flex-col gap-4">
-        <div className="flex flex-wrap items-start justify-between gap-3">
-          <div className="flex flex-col gap-1">
-            <span className="sz-display text-[26px] font-extrabold" style={{ color: VERDE.texto }}>
+      <div className="flex flex-col gap-3 @min-[40rem]:gap-4">
+        <div className="flex items-center justify-between gap-3 @min-[40rem]:flex-wrap @min-[40rem]:items-start">
+          <div className="flex min-w-0 flex-col gap-1">
+            <span
+              className="sz-display hidden text-[26px] font-extrabold @min-[40rem]:inline"
+              style={{ color: VERDE.texto }}
+            >
               Frutas da turma
             </span>
             <span
-              className="text-[20px] font-black @min-[40rem]:text-[22px]"
+              className="text-[18px] leading-[1.15] font-black @min-[40rem]:text-[22px] @min-[40rem]:leading-normal"
               style={{ color: TINTA }}
             >
               Na turma, {picto.children} crianças escolheram {NOME_FRUTA[fruta]}.
@@ -605,32 +608,35 @@ function Pictograma({ config, play, disabled, marks, onPlay }: ExploradorGamePro
             role="img"
             aria-label={`Legenda: cada figurinha vale ${palavraF(picto.scale)} crianças`}
             className={cn(
-              'flex items-center gap-3 rounded-[24px] bg-white px-4 py-2.5',
+              'flex shrink-0 items-center gap-2 rounded-[20px] bg-white px-2.5 py-2 @min-[40rem]:gap-3 @min-[40rem]:rounded-[24px] @min-[40rem]:px-4 @min-[40rem]:py-2.5',
               marks.has('legenda') && 'animate-pulse',
             )}
             style={{ boxShadow: '0 0 0 4px #ffc02e, 0 6px 0 4px #b98100' }}
           >
-            <span className="size-[58px] shrink-0">
+            <span className="size-[44px] shrink-0 @min-[40rem]:size-[58px]">
               <Figurinha />
             </span>
-            <span className="sz-display text-[30px] font-extrabold" style={{ color: TINTA }}>
+            <span
+              className="sz-display text-[22px] leading-[1.05] font-extrabold @min-[40rem]:text-[30px]"
+              style={{ color: TINTA }}
+            >
               = {picto.scale} crianças
             </span>
           </div>
         </div>
-        <div className="flex flex-col gap-4 @min-[48rem]:flex-row @min-[48rem]:items-start">
-          <div className="flex min-w-0 flex-1 flex-col gap-3">
+        <div className="flex flex-col gap-3 @min-[48rem]:flex-row @min-[48rem]:items-start @min-[48rem]:gap-4">
+          <div className="flex min-w-0 flex-1 flex-col gap-2 @min-[40rem]:gap-3">
             {picto.rows.map((row, index) => {
               const vazia = index === picto.fill
               return (
-                <div key={row.fruit} className="flex items-center gap-2.5">
+                <div key={row.fruit} className="flex items-center gap-2 @min-[40rem]:gap-2.5">
                   <div
-                    className="sz-display flex h-[84px] w-[112px] shrink-0 flex-col items-center justify-center rounded-[18px] bg-white text-[18px] font-extrabold @min-[40rem]:w-[160px] @min-[40rem]:flex-row @min-[40rem]:gap-2 @min-[40rem]:text-[22px]"
+                    className="sz-display flex h-[68px] w-[76px] shrink-0 flex-col items-center justify-center rounded-[16px] bg-white text-[15px] leading-none font-extrabold @min-[40rem]:h-[84px] @min-[40rem]:w-[160px] @min-[40rem]:flex-row @min-[40rem]:gap-2 @min-[40rem]:rounded-[18px] @min-[40rem]:text-[22px] @min-[40rem]:leading-normal"
                     style={{ boxShadow: `0 0 0 3px ${VERDE.linha}`, color: VERDE.texto }}
                   >
                     <FrutaSvg
                       fruta={row.fruit}
-                      className="size-[38px] shrink-0 @min-[40rem]:size-[48px]"
+                      className="size-[34px] shrink-0 @min-[40rem]:size-[48px]"
                     />
                     {NOME_FRUTA[row.fruit]}
                   </div>
@@ -639,7 +645,7 @@ function Pictograma({ config, play, disabled, marks, onPlay }: ExploradorGamePro
                       data-fg-drop="linha"
                       aria-label={`Fileira da ${NOME_FRUTA[row.fruit]}`}
                       role="group"
-                      className="flex min-h-[84px] min-w-0 flex-1 flex-wrap items-center gap-2 rounded-[18px] p-2.5"
+                      className="flex min-h-[68px] min-w-0 flex-1 flex-wrap items-center gap-1.5 rounded-[16px] p-1.5 @min-[40rem]:min-h-[84px] @min-[40rem]:gap-2 @min-[40rem]:rounded-[18px] @min-[40rem]:p-2.5"
                       style={{ background: '#fff8dc', boxShadow: 'inset 0 0 0 3px #ffc02e' }}
                     >
                       {Array.from({ length: play.stickers }, (_, k) => {
@@ -662,7 +668,7 @@ function Pictograma({ config, play, disabled, marks, onPlay }: ExploradorGamePro
                       })}
                     </div>
                   ) : (
-                    <div className="flex min-w-0 flex-1 flex-wrap items-center gap-2 px-2.5">
+                    <div className="flex min-w-0 flex-1 flex-wrap items-center gap-1.5 px-1.5 @min-[40rem]:gap-2 @min-[40rem]:px-2.5">
                       {linha(index, row.stickers)}
                     </div>
                   )}
@@ -672,12 +678,15 @@ function Pictograma({ config, play, disabled, marks, onPlay }: ExploradorGamePro
           </div>
           <div
             data-fg-drop="banco"
-            className="flex flex-col items-center gap-2 @min-[48rem]:w-[230px]"
+            className="flex flex-col items-center gap-1.5 @min-[48rem]:w-[230px] @min-[48rem]:gap-2"
           >
-            <span className="text-[18px] font-black" style={{ color: '#46536e' }}>
+            <span
+              className="text-[16px] font-black @min-[40rem]:text-[18px]"
+              style={{ color: '#46536e' }}
+            >
               Figurinhas
             </span>
-            <div className="flex flex-wrap justify-center gap-2.5 @min-[48rem]:grid @min-[48rem]:grid-cols-3">
+            <div className="flex flex-wrap justify-center gap-2 @min-[48rem]:grid @min-[48rem]:grid-cols-3 @min-[48rem]:gap-2.5">
               {Array.from({ length: soltas }, (_, k) => {
                 const bound = drag.bind('banco', disabled)
                 return (
@@ -778,10 +787,10 @@ function Tabela({
   })
   return (
     <div className="@container w-full py-1">
-      <div className="flex flex-col gap-5 @min-[48rem]:flex-row @min-[48rem]:items-start">
-        <div className="flex min-w-0 flex-1 flex-col gap-4">
+      <div className="flex flex-col gap-3 @min-[48rem]:flex-row @min-[48rem]:items-start @min-[48rem]:gap-5">
+        <div className="flex min-w-0 flex-1 flex-col gap-3 @min-[40rem]:gap-4">
           <div
-            className="grid gap-2.5"
+            className="grid gap-2 @min-[40rem]:gap-2.5"
             style={{
               gridTemplateColumns: `minmax(96px, 1.3fr) repeat(${table.columns.length}, 1fr)`,
             }}
@@ -794,12 +803,12 @@ function Tabela({
                 aria-label={`Coluna ${item}`}
                 disabled={disabled}
                 onClick={() => tocar(item, coluna)}
-                className="sz-display flex h-[88px] flex-col items-center justify-center rounded-[20px] text-[18px] font-extrabold transition active:translate-y-1 @min-[40rem]:flex-row @min-[40rem]:gap-2 @min-[40rem]:text-[22px]"
+                className="sz-display flex h-[72px] flex-col items-center justify-center rounded-[20px] text-[17px] leading-none font-extrabold transition active:translate-y-1 @min-[40rem]:h-[88px] @min-[40rem]:flex-row @min-[40rem]:gap-2 @min-[40rem]:text-[22px] @min-[40rem]:leading-normal"
                 style={anel(marca === item)}
               >
                 <BrinquedoSvg
                   item={item}
-                  className="size-[40px] shrink-0 @min-[40rem]:size-[48px]"
+                  className="size-[34px] shrink-0 @min-[40rem]:size-[48px]"
                 />
                 {item}
               </button>
@@ -811,10 +820,14 @@ function Tabela({
                   aria-label={`Linha ${chave}`}
                   disabled={disabled}
                   onClick={() => tocar(chave, null)}
-                  className="sz-display flex h-[96px] items-center justify-center gap-1.5 rounded-[20px] text-[18px] font-extrabold transition active:translate-y-1 @min-[40rem]:text-[22px]"
+                  className="sz-display flex h-[72px] items-center justify-center gap-1.5 rounded-[20px] text-[17px] font-extrabold transition active:translate-y-1 @min-[40rem]:h-[96px] @min-[40rem]:text-[22px]"
                   style={anel(marca === chave)}
                 >
-                  <svg viewBox="0 0 60 60" aria-hidden="true" className="size-[44px] shrink-0">
+                  <svg
+                    viewBox="0 0 60 60"
+                    aria-hidden="true"
+                    className="size-[34px] shrink-0 @min-[40rem]:size-[44px]"
+                  >
                     <PessoaForma menina={chave === 'meninas'} />
                   </svg>
                   {chave}
@@ -824,7 +837,7 @@ function Tabela({
                   return (
                     <span
                       key={table.columns[coluna]}
-                      className="sz-display grid h-[96px] place-items-center rounded-[18px] text-[48px] font-extrabold transition-colors"
+                      className="sz-display grid h-[72px] place-items-center rounded-[18px] text-[40px] font-extrabold transition-colors @min-[40rem]:h-[96px] @min-[40rem]:text-[48px]"
                       style={{
                         color: TINTA,
                         background: on ? '#fff3c4' : '#fff',
@@ -840,23 +853,23 @@ function Tabela({
           </div>
           {juntou ? (
             <div
-              className="flex items-center gap-3 rounded-[22px] bg-white px-4 py-3"
+              className="flex items-center gap-2 rounded-[22px] bg-white px-3 py-2 @min-[40rem]:gap-3 @min-[40rem]:px-4 @min-[40rem]:py-3"
               style={{ boxShadow: `inset 0 0 0 3px ${VERDE.linha}` }}
             >
               <BrinquedoSvg
                 item={table.columns[table.ask] ?? 'bola'}
-                className="size-[52px] shrink-0"
+                className="size-[40px] shrink-0 @min-[40rem]:size-[52px]"
               />
               <div
                 role="img"
                 aria-label={`${table.girls[table.ask] ?? 0} meninas e ${table.boys[table.ask] ?? 0} meninos juntos`}
-                className="flex flex-wrap gap-2"
+                className="flex flex-wrap gap-1.5 @min-[40rem]:gap-2"
               >
                 {Array.from({ length: total }, (_, i) => (
                   <span
                     // biome-ignore lint/suspicious/noArrayIndexKey: bolinhas iguais, em fila
                     key={i}
-                    className="fg-pop size-[30px] rounded-full"
+                    className="fg-pop size-[22px] rounded-full @min-[40rem]:size-[30px]"
                     style={{
                       background: i < (table.girls[table.ask] ?? 0) ? '#f368a6' : '#1b5cf3',
                       boxShadow: `0 0 0 2px ${TINTA}`,
@@ -868,8 +881,8 @@ function Tabela({
             </div>
           ) : null}
         </div>
-        <div className="flex flex-col items-center gap-4 @min-[48rem]:w-[300px]">
-          <Pergunta className="text-center">
+        <div className="flex flex-col items-center gap-3 @min-[48rem]:w-[300px] @min-[48rem]:gap-4">
+          <Pergunta className="text-center text-[22px] @min-[48rem]:text-[26px]">
             Quantas escolheram {table.columns[table.ask] ?? 'bola'}?
           </Pergunta>
           <Cartas
@@ -880,7 +893,7 @@ function Tabela({
             passou={toy && play.answer === total}
             errada={errada}
             onPick={escolher}
-            className="max-w-[300px]"
+            className="@min-[48rem]:max-w-[300px]"
           />
         </div>
       </div>

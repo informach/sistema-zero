@@ -327,7 +327,7 @@ function Estudio({ config, play, disabled, marks, onPlay, onSay }: ExploradorGam
               : 'Lugar vazio'
         }
         className={cn(
-          'grid aspect-[17/15] place-items-center rounded-[18px]',
+          'grid aspect-[4/3] place-items-center rounded-[18px] @min-[44rem]:aspect-[17/15]',
           k === repetida && 'fg-wrong',
           k === nova && 'fg-pop',
         )}
@@ -347,12 +347,13 @@ function Estudio({ config, play, disabled, marks, onPlay, onSay }: ExploradorGam
 
   return (
     <div className="@container w-full py-1">
-      <div className="flex flex-col gap-4 @min-[44rem]:flex-row @min-[44rem]:items-stretch">
+      <div className="flex flex-col gap-3 @min-[44rem]:flex-row @min-[44rem]:items-stretch @min-[44rem]:gap-4">
+        {/* Em pé: o estúdio à esquerda; os bichos e os chapéus em duas linhas à direita. */}
         <div
-          className="flex flex-col gap-3 rounded-[26px] p-3 @min-[44rem]:w-[44%]"
+          className="grid grid-cols-[auto_1fr] items-center gap-x-3 gap-y-2 rounded-[26px] p-3 @min-[44rem]:flex @min-[44rem]:w-[44%] @min-[44rem]:flex-col @min-[44rem]:items-stretch @min-[44rem]:gap-3"
           style={{ background: '#fff7e6', boxShadow: 'inset 0 0 0 3px #f0d9a8' }}
         >
-          <div className="flex items-center gap-3">
+          <div className="col-start-2 row-start-1 flex items-center gap-2 @min-[44rem]:gap-3">
             {animals.map((animal, index) => (
               <button
                 key={animal}
@@ -361,7 +362,7 @@ function Estudio({ config, play, disabled, marks, onPlay, onSay }: ExploradorGam
                 aria-pressed={bicho === index}
                 disabled={disabled}
                 onClick={() => setBicho(index)}
-                className="grid size-[88px] shrink-0 place-items-center rounded-[24px] transition active:translate-y-1 @min-[44rem]:size-[104px]"
+                className="grid size-[68px] shrink-0 place-items-center rounded-[20px] transition active:translate-y-1 @min-[44rem]:size-[104px] @min-[44rem]:rounded-[24px]"
                 style={{
                   background: bicho === index ? '#fff3c4' : '#fff',
                   boxShadow:
@@ -374,7 +375,7 @@ function Estudio({ config, play, disabled, marks, onPlay, onSay }: ExploradorGam
               </button>
             ))}
             <span
-              className="sz-display text-[20px] leading-[1.1] font-extrabold @min-[44rem]:text-[22px]"
+              className="sz-display hidden text-[22px] leading-[1.1] font-extrabold @min-[44rem]:inline"
               style={{ color: '#8a5a2b' }}
             >
               Escolha o bicho e o chapéu.
@@ -384,12 +385,12 @@ function Estudio({ config, play, disabled, marks, onPlay, onSay }: ExploradorGam
             data-fg-drop="estudio"
             role="img"
             aria-label={`${NOME_BICHO[bichoAtual]}${chapeuAtual ? ` de chapéu ${chapeuAtual}` : ' sem chapéu'}`}
-            className="mx-auto grid aspect-square w-[52%] max-w-[230px] place-items-center rounded-full"
+            className="col-start-1 row-span-2 row-start-1 grid aspect-square w-[96px] place-items-center rounded-full @min-[44rem]:mx-auto @min-[44rem]:w-[52%] @min-[44rem]:max-w-[230px]"
             style={{ background: '#ffe9b8' }}
           >
             <BichoSvg bicho={bichoAtual} chapeu={chapeuAtual} className="h-[96%] w-[96%]" />
           </div>
-          <div className="flex justify-center gap-3">
+          <div className="col-start-2 row-start-2 flex gap-2 @min-[44rem]:justify-center @min-[44rem]:gap-3">
             {hats.map((hat, index) => (
               <button
                 key={hat}
@@ -399,7 +400,7 @@ function Estudio({ config, play, disabled, marks, onPlay, onSay }: ExploradorGam
                 disabled={disabled}
                 {...drag.bind(String(index), disabled)}
                 onClick={drag.tap(() => vestir(index))}
-                className="grid h-[84px] w-[104px] touch-none place-items-center rounded-[22px] transition @min-[44rem]:h-[96px] @min-[44rem]:w-[116px]"
+                className="grid h-[60px] w-[62px] touch-none place-items-center rounded-[18px] transition @min-[44rem]:h-[96px] @min-[44rem]:w-[116px] @min-[44rem]:rounded-[22px]"
                 style={{
                   background: chapeu === index ? '#fff3c4' : '#fff',
                   boxShadow:
@@ -414,18 +415,21 @@ function Estudio({ config, play, disabled, marks, onPlay, onSay }: ExploradorGam
             ))}
           </div>
         </div>
-        <div className="flex min-w-0 flex-1 flex-col gap-3">
-          <span className="sz-display text-[26px] font-extrabold" style={{ color: VERDE.texto }}>
+        <div className="flex min-w-0 flex-1 flex-col gap-2 @min-[44rem]:gap-3">
+          <span
+            className="sz-display text-[22px] leading-none font-extrabold @min-[44rem]:text-[26px] @min-[44rem]:leading-normal"
+            style={{ color: VERDE.texto }}
+          >
             Álbum
           </span>
           {org ? (
             <div
-              className="grid gap-2.5"
-              style={{ gridTemplateColumns: `minmax(56px, 0.55fr) repeat(${hats.length}, 1fr)` }}
+              className="grid gap-2 @min-[44rem]:gap-2.5"
+              style={{ gridTemplateColumns: `minmax(48px, 0.55fr) repeat(${hats.length}, 1fr)` }}
             >
               <span />
               {hats.map((hat) => (
-                <Cabeca key={hat} className="h-[52px]">
+                <Cabeca key={hat} className="h-[40px] @min-[44rem]:h-[52px]">
                   <ChapeuSvg chapeu={hat} className="h-[38px]" />
                 </Cabeca>
               ))}
@@ -443,7 +447,7 @@ function Estudio({ config, play, disabled, marks, onPlay, onSay }: ExploradorGam
             </div>
           ) : (
             <div
-              className="grid gap-3.5"
+              className="grid gap-2 @min-[44rem]:gap-3.5"
               style={{ gridTemplateColumns: `repeat(${Math.min(3, hats.length)}, 1fr)` }}
             >
               {Array.from({ length: total }, (_, k) => {
@@ -454,13 +458,13 @@ function Estudio({ config, play, disabled, marks, onPlay, onSay }: ExploradorGam
               })}
             </div>
           )}
-          <div className="mt-auto flex flex-wrap gap-4 pt-1">
+          <div className="mt-auto flex gap-3 pt-1 @min-[44rem]:flex-wrap @min-[44rem]:gap-4">
             <Botao
               tom="amarelo"
               label="Tirar foto"
               disabled={disabled}
               onClick={foto}
-              className="min-h-[80px] flex-1 px-5 text-[28px]"
+              className="min-h-[68px] flex-1 gap-1.5 px-2 text-[22px] whitespace-nowrap @min-[44rem]:min-h-[80px] @min-[44rem]:px-5 @min-[44rem]:text-[28px]"
             >
               <svg width="40" height="40" viewBox="0 0 24 24" aria-hidden="true">
                 <path
@@ -480,7 +484,7 @@ function Estudio({ config, play, disabled, marks, onPlay, onSay }: ExploradorGam
               pressed={org}
               disabled={disabled}
               onClick={organizar}
-              className="min-h-[80px] flex-1 px-5 text-[26px]"
+              className="min-h-[68px] flex-1 gap-1.5 px-2 text-[22px] whitespace-nowrap @min-[44rem]:min-h-[80px] @min-[44rem]:px-5 @min-[44rem]:text-[26px]"
               style={
                 org
                   ? {
@@ -647,7 +651,7 @@ function Sorvetes({
             disabled={disabled}
             marks={marks}
             onPick={(answer) => onDecide?.({ ...play, answer })}
-            className="max-w-[300px]"
+            className="@min-[48rem]:max-w-[300px]"
           />
         </div>
       </div>
@@ -783,7 +787,7 @@ function TabelaFotos({
               passou={toy && play.answer === total}
               errada={errada}
               onPick={escolher}
-              className="max-w-[300px]"
+              className="@min-[48rem]:max-w-[300px]"
             />
           </div>
         ) : null}
