@@ -4,8 +4,10 @@ import * as Blockly from 'blockly/core'
  * "Tocar para encaixar" (faixa Faísca): o guia de perfis pede, para quem ainda tem pouca
  * coordenação, "alvos grandes, seleção por toque e ALTERNATIVA AO ARRASTAR". Tocar num bloco da
  * gaveta (sem arrastar) já faz o Blockly criá-lo na bancada; aqui ele vai para o lugar certo:
- * um chapéu ("Quando…") vai para um espaço livre embaixo dos programas, e um comando encaixa no
- * fim do programa em que a criança mexeu por último.
+ * um chapéu ("Quando…") vai para a primeira coluna livre (`freeColumnSpot`), e um comando encaixa no
+ * fim do programa em que a criança mexeu por último. Depois, a bancada rola só o necessário para a
+ * pilha inteira ficar à vista e fora do canto do zoom e da lixeira (`revealBox`; antes centralizava
+ * o bloco novo e a pilha ia para baixo do zoom ou para fora da tela).
  */
 export interface TapToAddOptions {
   /** O bloco é um começo de programa (chapéu)? */
@@ -29,20 +31,113 @@ function lastOfChain(root: Blockly.Block): Blockly.Block {
   return last
 }
 
-/** Um lugar livre embaixo de tudo o que está na bancada. */
+export interface Box {
+  left: number
+  top: number
+  right: number
+  bottom: number
+}
+
+/**
+ * F5 da proposta do canvas da Faísca (15/12/2026): o chapéu novo vai para a primeira coluna livre,
+ * à esquerda, de cima para baixo. Uma coluna é o trecho na largura do bloco novo; ele entra embaixo
+ * do que já está nela enquanto couber na altura da tela, senão passa para a coluna da direita.
+ * Antes ia sempre para baixo de tudo, fora da tela depois do segundo programa.
+ */
+export function freeColumnSpot(
+  others: readonly Box[],
+  size: { width: number; height: number },
+  viewHeight: number,
+  gap = GAP,
+): { x: number; y: number } {
+  if (others.length === 0) return { x: gap, y: gap }
+  const top = Math.min(...others.map((box) => box.top))
+  let x = Math.min(...others.map((box) => box.left))
+  for (let column = 0; column < 24; column++) {
+    const inColumn = others.filter((box) => box.left < x + size.width && box.right > x)
+    if (inColumn.length === 0) return { x, y: top }
+    const y = Math.max(...inColumn.map((box) => box.bottom)) + gap
+    if (y + size.height <= top + viewHeight) return { x, y }
+    x = Math.max(...inColumn.map((box) => box.right)) + gap
+  }
+  return {
+    x: Math.min(...others.map((box) => box.left)),
+    y: Math.max(...others.map((b) => b.bottom)) + gap,
+  }
+}
+
+/**
+ * F5: o canto do zoom e da lixeira (em pixels da tela). A pilha que chega nele sobe até ficar
+ * inteira acima do cartão.
+ */
+export const DOCK_RESERVE_PX = { width: 120, height: 240 }
+
+/**
+ * A caixa que precisa ficar à vista: a pilha inteira e, se ela passa pela faixa do canto do zoom
+ * e da lixeira, também o espaço do cartão embaixo dela. O `scrollBoundsIntoView` do Blockly rola
+ * só o necessário e, se não couber, prefere o topo da pilha.
+ */
+export function revealBox(stack: Box, view: Box, scale: number, dock = DOCK_RESERVE_PX): Box {
+  const dockLeft = view.right - dock.width / scale
+  const box =
+    stack.right <= dockLeft ? stack : { ...stack, bottom: stack.bottom + dock.height / scale }
+  // Pilha mais alta que a tela: o que importa é o FIM dela, onde o bloco tocado acabou de entrar
+  // (o Blockly, com a caixa maior que a tela, mostraria o topo).
+  const height = view.bottom - view.top - 32 / scale
+  if (box.bottom - box.top <= height) return box
+  return { ...box, top: box.bottom - height }
+}
+
+function boxOf(block: Blockly.BlockSvg): Box {
+  const rect = block.getBoundingRectangle()
+  return { left: rect.left, top: rect.top, right: rect.right, bottom: rect.bottom }
+}
+
+/** Um lugar livre para um programa novo. */
 function freeSpot(
   workspace: Blockly.WorkspaceSvg,
-  except: Blockly.Block,
+  block: Blockly.BlockSvg,
 ): Blockly.utils.Coordinate {
-  let bottom = 0
-  let left = Number.POSITIVE_INFINITY
-  for (const top of workspace.getTopBlocks(false)) {
-    if (top === except) continue
-    const box = (top as Blockly.BlockSvg).getBoundingRectangle()
-    bottom = Math.max(bottom, box.bottom)
-    left = Math.min(left, box.left)
+  const others = workspace
+    .getTopBlocks(false)
+    .filter((top) => top !== block)
+    .map((top) => boxOf(top as Blockly.BlockSvg))
+  const view = workspace.getMetricsManager().getViewMetrics(true)
+  const spot = freeColumnSpot(others, block.getHeightWidth(), view.height)
+  return new Blockly.utils.Coordinate(spot.x, spot.y)
+}
+
+/** Rola só o necessário para a pilha inteira ficar à vista, fora do canto do zoom. */
+function reveal(workspace: Blockly.WorkspaceSvg, block: Blockly.BlockSvg): void {
+  const root = block.getRootBlock() as Blockly.BlockSvg
+  const show = () => {
+    if (root.isDisposed() || workspace.isDragging()) return
+    const view = workspace.getMetricsManager().getViewMetrics(true)
+    const box = revealBox(
+      boxOf(root),
+      {
+        left: view.left,
+        top: view.top,
+        right: view.left + view.width,
+        bottom: view.top + view.height,
+      },
+      workspace.scale,
+    )
+    workspace.scrollBoundsIntoView?.(
+      new Blockly.utils.Rect(box.top, box.bottom, box.left, box.right),
+      16,
+    )
   }
-  return new Blockly.utils.Coordinate(Number.isFinite(left) ? left : GAP, bottom + GAP)
+  // O encaixe só redesenha a pilha no próximo quadro: a caixa antes disso é a antiga.
+  const pending = Blockly.renderManagement?.finishQueuedRenders?.()
+  if (pending) void pending.then(show, () => {})
+  else show()
+}
+
+/** Põe um programa novo (um chapéu recém-criado) no primeiro lugar livre e o mostra. */
+export function placeNewRoot(workspace: Blockly.WorkspaceSvg, block: Blockly.BlockSvg): void {
+  block.moveTo(freeSpot(workspace, block))
+  reveal(workspace, block)
 }
 
 export function attachTapToAdd(
@@ -88,7 +183,7 @@ export function attachTapToAdd(
         return
       connection.connect(block.previousConnection)
     } else return
-    workspace.centerOnBlock?.(block.id)
+    reveal(workspace, block)
   }
 
   const listener = (event: Blockly.Events.Abstract) => {

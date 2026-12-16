@@ -464,6 +464,16 @@ describe('app Escola só no staging (A1 do Sistema Zero Escola)', () => {
   const envOf = async (id: string | undefined, name: string) =>
     Object.keys((await servicesOf('staging', id)).find((item) => item.name === name)?.env ?? {})
 
+  test('a chave de comércio do Funnel é preservada só no staging', async () => {
+    expect(await envOf(undefined, 'funnel')).toContain('FAMILY_COMMERCE_ENABLED')
+    expect(await envOf(undefined, 'catalog')).toContain('FAMILY_COMMERCE_ENABLED')
+    const production = (await servicesOf('production', undefined)).find(
+      (item) => item.name === 'funnel',
+    )
+    expect(production).toBeDefined()
+    expect(Object.keys(production?.env ?? {})).not.toContain('FAMILY_COMMERCE_ENABLED')
+  })
+
   test('A2: variável vazia, o institutions declara o que o painel tem hoje, sem a ESCOLA_URL', async () => {
     for (const id of [undefined, '']) {
       expect((await envOf(id, 'institutions')).sort()).toEqual(institutionsHoje)
@@ -735,6 +745,27 @@ describe('serviço Multiplayer só no staging, atrás do portão (lote 6.1)', ()
       else process.env.MULTIPLAYER_SERVICE_ID = previous
     }
   }
+
+  test('sobreposição e drenagem de Kids e Família ficam restritas ao staging', async () => {
+    const staging = await servicesOf('staging', undefined)
+    const production = await servicesOf('production', undefined)
+    for (const name of [
+      'api-gateway',
+      'auth',
+      'members',
+      'funnel',
+      'community',
+      'community-kids',
+    ]) {
+      const original = JSON.parse(read(`.railway/services/${name}.json`)).deploy
+      expect(production.find((s) => s.name === name)?.deploy).toEqual(original)
+      expect(staging.find((s) => s.name === name)?.deploy).toEqual({
+        ...original,
+        overlapSeconds: 30,
+        drainingSeconds: 60,
+      })
+    }
+  })
 
   test('o gate atualiza build e deploy do serviço existente, mas nunca o cria', () => {
     expect(validatePinnedPlan(stagingPlan([multiplayerBuild]), 'staging', tree)).toBe(1)

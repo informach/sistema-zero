@@ -161,6 +161,7 @@ export function VectorColorsPanel({
       {/* A grade da tela-modelo, igual à do pixel: o "sem cor" (o tom claro com o proibido) e os
           quadradinhos com o anel azul na cor do canal (o `p-1` é o lugar do anel). */}
       <div
+        data-pin-swatches=""
         className={clsx(
           'grid max-h-52 grid-cols-5 justify-items-center gap-1.5 overflow-y-auto p-1',
           picking && 'cursor-crosshair rounded-lg ring-2 ring-pin-accent/60',

@@ -5,6 +5,7 @@ import Link from 'next/link'
 import { notFound, redirect } from 'next/navigation'
 import { getEnv } from '@/lib/env'
 import type { LessonOutlineView } from '@/lib/types'
+import { readAnotacoesDaAula } from '@/server/aprender-curso'
 import { courseReads } from '@/server/course-reads'
 import { getAvatarReadonly } from '@/server/members'
 import { getSession } from '@/server/session'
@@ -58,7 +59,7 @@ export default async function LessonPage({
   params: Promise<{ slug: string; lessonId: string }>
 }) {
   const { slug, lessonId } = await params
-  const [{ course: courseRes, lesson: lessonRes }, session] = await Promise.all([
+  const [{ course: courseRes, lesson: lessonRes, parents }, session] = await Promise.all([
     courseReads.lesson(slug, lessonId),
     getSession(),
   ])
@@ -94,7 +95,10 @@ export default async function LessonPage({
   if (course.viewMode === 'content_preview')
     return <LessonContentPreview course={course} lesson={lesson} />
   if (course.viewMode !== 'study') throw new Error('Resposta de curso inválida.')
-  const avatarRes = await getAvatarReadonly().catch(() => null)
+  const [avatarRes, anotacoes] = await Promise.all([
+    getAvatarReadonly().catch(() => null),
+    readAnotacoesDaAula({ id: course.id, slug: course.slug }),
+  ])
   const avatarPhotoUrl = avatarRes?.status === 200 ? (avatarRes.body?.photoUrl ?? null) : null
 
   // Próxima aula após concluir; a navegação durante a aula é por seções.
@@ -131,6 +135,8 @@ export default async function LessonPage({
       }}
       // URL de compartilhar (env é server-only — resolve aqui, igual a /cursos).
       shareUrl={course.salesPageUrl ?? getEnv().FUNNEL_URL ?? null}
+      anotacoes={anotacoes}
+      parents={parents}
     />
   )
 }

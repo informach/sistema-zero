@@ -1,6 +1,7 @@
 'use client'
 
 import type { AiCreditsView } from '@sistemazero/core/ai-credits'
+import type { PensaFaiscaStory } from '@sistemazero/core/pensa/faisca'
 import { useFreeStudioOptions } from '@sistemazero/member-shell/components/studio/use-free-options'
 // O CSS do Estúdio (tokens + @theme que GERA as utilitárias sz-*) é carregado pelo
 // `@import` em `app/globals.css`, DENTRO do pipeline Tailwind — um JS-import aqui só
@@ -28,6 +29,11 @@ import { createStoredSyncedMarks } from '../../lib/creations-sync'
 import { creatorStorageNamespace } from '../../lib/creator-storage-namespace'
 import type { EmbeddedCreationControl } from '../../lib/embedded-creation-control'
 import { createMultiplayerOnlineAdapter } from '../../lib/multiplayer-online'
+import {
+  loadPensaIdeaStory,
+  pensaIdeaBoardPath,
+  pensaIdeaMatchesProject,
+} from '../../lib/pensa-idea'
 import { editorExitPath, linkStudioMission } from '../../lib/pensa-mission-link'
 import {
   clearPensaRestore,
@@ -51,6 +57,7 @@ import { ArquipelagoProFrame } from '../arquipelago-pro-frame'
 import { EMBEDDED_STUDIO_FRAME, EmbeddedAppLoadingBody } from './embedded-app-loading'
 import { PensaMissionBlocked } from './pensa-mission-blocked'
 import { StudioFullEditor } from './studio-full-editor'
+import * as studioGallery from './studio-gallery'
 import { useCreatorPresentationState } from './use-creator-presentation-state'
 import { HostChromeAnnouncer, useHostChrome } from './use-host-chrome'
 import {
@@ -65,9 +72,9 @@ import { useStudioTaskSession } from './use-studio-task-session'
 import { useKidsStudioTutor } from './use-studio-tutor'
 
 // O package do Estúdio é pesado (Monaco/Blockly/IndexedDB) e NÃO roda no SSR — por
-// isso carregamos o módulo inteiro DENTRO de um effect (igual ao public-player) e o
+// isso carregamos a galeria DENTRO de um effect (igual ao public-player) e o
 // server renderiza só o placeholder. `mod` guarda os exports carregados.
-type StudioModule = typeof import('@sistemazero/studio')
+type StudioModule = typeof studioGallery
 type View =
   | { name: 'list' }
   | { name: 'editor' | 'pro'; projectId: string }
@@ -96,6 +103,7 @@ export function StudioFullClient({
   aiCredits = null,
   taskId = null,
   initialProjectId = null,
+  ideaBoardId = null,
   pintaOwned = false,
   moldaOwned = false,
   narrationEnabled = false,
@@ -143,6 +151,11 @@ export function StudioFullClient({
   taskId?: string | null
   /** Resume an existing item from the creator hub; never creates a replacement. */
   initialProjectId?: string | null
+  /**
+   * O quadro do Pensa Faísca de onde veio o projeto (`?ideia=`, "Fazer no Estúdio"). Só vale com o
+   * `initialProjectId` daquele quadro: o editor mostra a faixa "Minha ideia" relida do quadro.
+   */
+  ideaBoardId?: string | null
   /**
    * Posse do PINTA (a página checa `refs=pinta,estudio-completo` numa ida) —
    * liga o "Trazer do Pinta" na aba "Imagens". Produtos vendidos à parte:
@@ -363,7 +376,10 @@ export function StudioFullClient({
       // despejá-los (Safari ~7 dias sem visita; pressão de disco). Best-effort, 1×/sessão.
       requestPersistentStorage()
       try {
-        const m = await import('@sistemazero/studio')
+        // A galeria chega junto com esta rota autorizada, sem esperar pela hidratação
+        // para iniciar outra rodada de downloads. O editor continua sob demanda.
+        // Deixe a limpeza de uma montagem cancelada ocorrer antes de ligar o espelho.
+        const m = await Promise.resolve(studioGallery)
         if (isCurrent && !isCurrent()) return
         // Isola o armazenamento LOCAL por PERFIL (kids): irmãos no mesmo navegador NÃO compartilham
         // a lista de projetos. ANTES de renderizar a ProjectList. Vazio (sem sessão) = store padrão.
@@ -416,8 +432,6 @@ export function StudioFullClient({
           setSyncing(false)
         }
         setMod(m)
-        // Aquece os chunks pesados (Blockly/Monaco) enquanto a criança olha a lista.
-        m.prefetchStudioModes()
       } catch {
         if (isCurrent && !isCurrent()) return
         setLoadError(true)
@@ -669,6 +683,44 @@ export function StudioFullClient({
       }
     },
     [precisaPrepararAbertura, preparePensaOpen],
+  )
+  // "Fazer no Estúdio" (Pensa Faísca): a faixa "Minha ideia" relê o quadro. Falha na leitura só
+  // deixa o projeto sem a faixa; o jogo abre igual.
+  const ideaProjectId =
+    !taskId && pensaIdeaMatchesProject(ideaBoardId, initialProjectId) ? initialProjectId : null
+  const [loadedIdea, setLoadedIdea] = useState<{
+    story: PensaFaiscaStory
+    boardId: string
+    viewerId: string | null
+  } | null>(null)
+  const ideaStory =
+    loadedIdea && loadedIdea.boardId === ideaBoardId && loadedIdea.viewerId === viewerId
+      ? loadedIdea.story
+      : null
+  useEffect(() => {
+    if (!ideaProjectId || !ideaBoardId) return
+    const controller = new AbortController()
+    void loadPensaIdeaStory(ideaBoardId, viewerId, controller.signal)
+      .then((story) => {
+        if (!controller.signal.aborted)
+          setLoadedIdea(story ? { story, boardId: ideaBoardId, viewerId } : null)
+      })
+      .catch(() => {})
+    return () => controller.abort()
+  }, [ideaProjectId, ideaBoardId, viewerId])
+  const pensaIdea = useMemo(
+    () =>
+      ideaStory && ideaProjectId && ideaBoardId
+        ? {
+            story: ideaStory,
+            projectId: ideaProjectId,
+            sync: async () => {
+              if (cloud?.supported) await cloud.confirm(ideaProjectId, { timeoutMs: 12000 })
+            },
+            onBack: () => window.location.assign(pensaIdeaBoardPath(ideaBoardId)),
+          }
+        : undefined,
+    [ideaStory, ideaProjectId, ideaBoardId, cloud],
   )
   const backToList = useCallback(() => {
     setView({ name: 'list' })
@@ -944,6 +996,7 @@ export function StudioFullClient({
                   recordedSpeechAllowed={recordedSpeechAllowed}
                   professional={proAvailable && tier.canPromoteToPro}
                   taskSession={taskSession}
+                  {...(pensaIdea && view.projectId === pensaIdea.projectId ? { pensaIdea } : {})}
                   pintaLibrary={pintaLibrary}
                   moldaLibrary={moldaLibrary}
                   teamLibrary={teamLibrary}

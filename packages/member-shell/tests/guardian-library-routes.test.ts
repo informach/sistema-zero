@@ -230,6 +230,48 @@ describe('bibliotecas no Família: BFF do responsável (gateway dublê)', () => 
   })
 })
 
+describe('bibliotecas no Família: quem sugeriu (Mesa da família, lote 3)', () => {
+  test('o nome de quem sugeriu passa pela lista e pela sugestão; nulo também', async () => {
+    const named = [
+      { ...view, suggestedByName: 'Mãe Ana' },
+      { ...view, suggestionId: randomUUID(), mine: false, suggestedByName: null },
+    ]
+    const { routes } = routesFor(parent, (call) =>
+      call.method === 'GET' ? { suggestions: named, nextCursor: null, hasMore: false } : named[0],
+    )
+    const list = await routes.suggestions.GET(
+      parentRequest('http://fixture'),
+      params({ profileId: profile }),
+    )
+    expect(list.status).toBe(200)
+    expect(await list.json()).toEqual({ suggestions: named, nextCursor: null, hasMore: false })
+    const created = await routes.suggestions.POST(
+      parentRequest('http://fixture', {
+        method: 'POST',
+        body: JSON.stringify({ operationId: randomUUID(), revisionId: revision }),
+      }),
+      params({ profileId: profile }),
+    )
+    expect(created.status).toBe(200)
+    expect(await created.json()).toEqual(named[0])
+  })
+
+  test('o Members de antes, sem o campo, continua aceito', async () => {
+    const { routes } = routesFor(parent, () => ({
+      suggestions: [view],
+      nextCursor: null,
+      hasMore: false,
+    }))
+    const list = await routes.suggestions.GET(
+      parentRequest('http://fixture'),
+      params({ profileId: profile }),
+    )
+    expect(list.status).toBe(200)
+    const body = (await list.json()) as { suggestions: Record<string, unknown>[] }
+    expect('suggestedByName' in (body.suggestions[0] ?? {})).toBe(false)
+  })
+})
+
 describe('"Para fazer" da criança no BFF', () => {
   test('lê as sugestões da própria sessão de estudo; responsável não usa esta rota', async () => {
     const storage = {

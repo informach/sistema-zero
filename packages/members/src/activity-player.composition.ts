@@ -21,6 +21,7 @@ import { PinnedRevisionActivityRules } from './application/activity-attempts/stu
 import { ActivityDemoService } from './application/activity-guidance/activity-demo.service'
 import { ActivityDemoNoticeService } from './application/activity-guidance/activity-demo-notice.service'
 import { ActivityGuidanceService } from './application/activity-guidance/activity-guidance.service'
+import type { SuggesterNamesSource } from './application/activity-guidance/suggester-names'
 import type { ActivityLearnerService } from './application/activity-library/activity-learner.service'
 import type { JourneyCourseAuthority } from './application/journey-executions/journey-course-authority'
 import { JourneyExecutionService } from './application/journey-executions/journey-execution.service'
@@ -69,7 +70,12 @@ export function createActivityPlayer(input: {
   logger: Logger
   access: { decide(input: LearnerAccessDecisionRequest): Promise<AccessDecision> }
   continuity?: Pick<WorkContinuityService, 'prepareStart'>
-  coverage: { coverage(input: GuardianCoverageRequest): Promise<GuardianCoverageResponse> }
+  coverage: {
+    coverage(
+      input: GuardianCoverageRequest,
+      detail?: { viaDigitalCatalog?: boolean },
+    ): Promise<GuardianCoverageResponse>
+  }
   reader: Pick<ActivityLearnerService, 'read'>
   evaluator: ActivityObjectiveEvaluator | null
   objectiveMaterials?: ActivityObjectiveMaterials | null
@@ -78,6 +84,8 @@ export function createActivityPlayer(input: {
   journeyAuthority: JourneyCourseAuthority
   guardianAuthority: GuardianAuthorizationAuthority | undefined
   learnerSubject: LearnerSubjectFactory
+  /** Nome público dos adultos que sugerem atividades (Mesa da família, lote 3); sem ele, sem nome. */
+  adultNames?: SuggesterNamesSource | null
 }): {
   attempts: ActivityAttemptService
   noticeEnabled: boolean
@@ -168,6 +176,7 @@ export function createActivityPlayer(input: {
     guardian: input.guardianAuthority,
     coverage: input.coverage,
     clock: input.clock,
+    adultNames: input.adultNames ?? null,
   })
   // "Experimentar como adulto": agregado próprio, sem tentativa, evidência nem conclusão.
   const demos = new ActivityDemoService({

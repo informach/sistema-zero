@@ -89,6 +89,7 @@ import {
   liveSeatConfirmation,
   liveSeatHoldCurrent,
   liveSeatHoldExpiry,
+  liveSessionAttendance,
   liveTurnActive,
   occurrenceIsOpen,
   sameLiveRecordingPolicy,
@@ -320,16 +321,21 @@ const sessionSummaries = (
   aggregate: LiveCohortAggregate,
   now: number,
   titles?: Map<string, string>,
-) =>
-  aggregate.sessions.map((session) =>
-    summary(
+) => {
+  // "encontro N de M" (Mesa da família, lote 4): a posição pela ordem dos encontros da turma.
+  const ordered = [...aggregate.sessions].sort((a, b) => a.order - b.order)
+  return aggregate.sessions.map((session) => ({
+    ...summary(
       session,
       now,
       aggregate.occurrences.find((occurrence) => occurrence.id === session.occurrenceId),
       aggregate,
       titles,
     ),
-  )
+    encounterNumber: ordered.indexOf(session) + 1,
+    encounterCount: ordered.length,
+  }))
+}
 const courseSummary = ({
   status: _status,
   modality: _modality,
@@ -2548,7 +2554,21 @@ export class LiveService {
                 (enrollment) => own(enrollment) && enrollment.status === 'active',
               )),
         )
-        .flatMap(summaries),
+        .flatMap((item) => {
+          const rows = summaries(item)
+          // "Você esteve" (Mesa da família, lote 4): só na agenda do ADULTO, na turma adulta em
+          // que ele tem a vaga; a criança (Kids) e a vitrine da família não ganham o campo.
+          const ownAdultSeat =
+            mode === 'learner' &&
+            item.cohort.course?.audience === 'adult' &&
+            item.enrollments.some((enrollment) => own(enrollment) && enrollment.status === 'active')
+          return ownAdultSeat
+            ? rows.map((row) => ({
+                ...row,
+                attended: liveSessionAttendance(actor.id, row.id, item.occurrences),
+              }))
+            : rows
+        }),
       enrollments: visible.flatMap((item) =>
         item.enrollments.filter(own).map(publicLiveEnrollment),
       ),

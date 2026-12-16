@@ -298,6 +298,12 @@ export const ProfileCoverageSchema = z.discriminatedUnion('state', [
     profileId: IdentityUuidSchema,
     sourceGrantIds: z.array(IdentityUuidSchema).min(1).max(1_000),
     validUntil: InstantSchema.nullable(),
+    /**
+     * Alguma concessão que cobre é o catálogo digital da família (a assinatura). Só na leitura
+     * em processo do members que pede o detalhe (bibliotecas do responsável, Mesa da família,
+     * lote 4); a rota S2S `/guardian-coverage` nunca manda (os leitores antigos são estritos).
+     */
+    viaDigitalCatalog: z.boolean().optional(),
   }),
   z.strictObject({ state: z.literal('not_covered'), profileId: IdentityUuidSchema }),
   z.strictObject({ state: z.literal('not_authorized'), profileId: IdentityUuidSchema }),

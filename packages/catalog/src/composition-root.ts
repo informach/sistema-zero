@@ -22,6 +22,11 @@ import { withSentryMirror } from './infrastructure/observability/sentry'
 import { DrizzleCouponRepository } from './infrastructure/persistence/drizzle/coupon.repository'
 import { createDbConnection, type DbConnection } from './infrastructure/persistence/drizzle/db'
 import { DrizzleFamilyPricingRepository } from './infrastructure/persistence/drizzle/family-pricing.repository'
+import {
+  activateFamilyStaging,
+  inFamilyStaging,
+  stagingTerms,
+} from './infrastructure/persistence/drizzle/family-staging-activation'
 import { DrizzleOfferRepository } from './infrastructure/persistence/drizzle/offer.repository'
 import { DrizzleProductRepository } from './infrastructure/persistence/drizzle/product.repository'
 import { createServer } from './interfaces/http/server'
@@ -95,6 +100,13 @@ export function createApplication(env: Env): Application {
   }
 
   const server = createServer({
+    ...(inFamilyStaging(process.env) &&
+    env.FAMILY_COMMERCE_ENABLED &&
+    env.FAMILY_CHECKOUT_TERMS_VERSION === stagingTerms.version
+      ? {
+          activateStaging: (ids: string[]) => activateFamilyStaging(db, ids, new Date()),
+        }
+      : {}),
     familyPricing: new FamilyPricingService(
       new DrizzleFamilyPricingRepository(db, {
         newId: () => crypto.randomUUID(),

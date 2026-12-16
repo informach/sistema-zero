@@ -22,42 +22,61 @@ export function isParentHelpContext(context: string): boolean {
   return context === 'lesson_section' || context === 'general'
 }
 
-/** As partes de "Minha família" (a navegação do topo da área). */
-export const PARENT_SECTIONS: readonly { id: ParentSectionId; label: string; href: string }[] = [
-  // Redesenho do Realizador (12/12/2026): Resumo e Crianças viram uma tela só, no endereço da área.
-  { id: 'familia', label: 'Crianças', href: BASE },
-  { id: 'recados', label: 'Recados das crianças', href: `${BASE}/recados` },
-  { id: 'oficinas', label: 'Oficinas', href: `${BASE}/oficinas` },
-  { id: 'duplas', label: 'Duplas', href: `${BASE}/duplas` },
-]
+/**
+ * As partes de "Minha família". Mesa da família, lote 3 (16/12/2026): a área não tem mais a
+ * navegação própria em pílulas (o menu da moldura já leva a ela e às crianças); as outras telas
+ * abrem pelos links da visão geral. Recados das crianças segue no endereço de sempre até o lote 6.
+ */
+export const FAZER_JUNTO_HREF = FAMILIA_ROUTES.fazerJunto
+export const RESPONSAVEIS_HREF = FAMILIA_ROUTES.responsaveis
+export const RECADOS_DAS_CRIANCAS_HREF = `${BASE}/recados`
 
 /**
- * As abas da página de cada filho. Sem `aba`, abre no Progresso. Lote F: `escola` só aparece para o
- * filho com matrícula ativa numa escola (sem ela, a página abre no Progresso).
+ * As abas da página de cada criança (Mesa da família, lote 3, 16/12/2026, prancha CriancaSemana):
+ * quatro, no lugar das sete de antes. Sem `aba`, abre na Semana. A Escola virou o filtro "Em casa |
+ * Na escola" da Semana (`?onde=escola`); Aparelhos e o Arquipélago ("No jogo") moram em Limites.
  */
-export type ChildTab =
-  | 'progresso'
-  | 'escola'
-  | 'aparelhos'
-  | 'limites'
-  | 'autorizacoes'
-  | 'jogo'
-  | 'perfil'
-export const CHILD_TABS: readonly ChildTab[] = [
-  'progresso',
-  'escola',
-  'aparelhos',
-  'limites',
-  // Redesenho do Realizador (12/12/2026): as autorizações saem de Limites e ganham a própria aba.
-  'autorizacoes',
-  'jogo',
-  'perfil',
-]
+export type ChildTab = 'semana' | 'limites' | 'autorizacoes' | 'perfil'
+export const CHILD_TABS: readonly ChildTab[] = ['semana', 'limites', 'autorizacoes', 'perfil']
+
+/** Os rótulos das abas, os da prancha. */
+export const CHILD_TAB_LABELS: Readonly<Record<ChildTab, string>> = {
+  semana: 'Semana',
+  limites: 'Limites e aparelhos',
+  autorizacoes: 'Autorizações',
+  perfil: 'Perfil',
+}
+
+/**
+ * Os nomes das abas de antes do lote 3. Links salvos (e-mails, favoritos) e telas que ainda não
+ * passaram para os nomes novos continuam abrindo no lugar certo: `childTabOf` e `childHref` os
+ * traduzem. `acesso` era o nome da aba de aparelhos até 14/11/2026.
+ */
+export type LegacyChildTab = 'progresso' | 'escola' | 'aparelhos' | 'jogo' | 'acesso'
+
+const LEGACY_TABS: Readonly<Record<LegacyChildTab, ChildTab>> = {
+  progresso: 'semana',
+  escola: 'semana',
+  aparelhos: 'limites',
+  jogo: 'limites',
+  acesso: 'limites',
+}
 
 export function childTabOf(value: string | null | undefined): ChildTab {
-  // `acesso` era o nome da aba de aparelhos até 14/11/2026: links salvos continuam abrindo nela.
-  if (value === 'acesso') return 'aparelhos'
-  return CHILD_TABS.find((tab) => tab === value) ?? 'progresso'
+  const tab = CHILD_TABS.find((item) => item === value)
+  if (tab) return tab
+  return value && Object.hasOwn(LEGACY_TABS, value)
+    ? LEGACY_TABS[value as LegacyChildTab]
+    : 'semana'
+}
+
+/** Onde a Semana olha: em casa (o padrão) ou na escola (o filtro, ou o antigo `?aba=escola`). */
+export type ChildPlace = 'casa' | 'escola'
+export function childPlaceOf(
+  aba: string | null | undefined,
+  onde: string | null | undefined,
+): ChildPlace {
+  return onde === 'escola' || aba === 'escola' ? 'escola' : 'casa'
 }
 
 /** Os cursos para pais: a prateleira "Para pais" do Aprender e o curso pelo endereço de conteúdo. */
@@ -67,7 +86,12 @@ export function parentCourseHref(slug: string, lessonId?: string | null): string
   return lessonId ? `${base}/aulas/${encodeURIComponent(lessonId)}` : base
 }
 
-export const NEW_CHILD_HREF = `${BASE}/nova-crianca`
+/**
+ * Adicionar uma criança: um cadastro só, o canônico (Mesa da família, lote 3). O antigo
+ * `/minha-familia/nova-crianca` responde 308 para cá.
+ */
+export const NEW_CHILD_HREF = FAMILIA_ROUTES.novaCrianca
+export const FAMILY_CHILD_HREF = NEW_CHILD_HREF
 
 /** A conversa com a equipe: a Ajuda do Família. */
 export const PARENT_SUPPORT_HREF = FAMILIA_ROUTES.ajuda
@@ -79,12 +103,23 @@ export const PARENT_SUPPORT_HREF = FAMILIA_ROUTES.ajuda
 export const FAMILY_PLANS_HREF = '/conta/assinar'
 
 /**
- * A página do filho; `aba` escolhe a aba (sem ela, o Progresso). `aluno` é a aula do link que
- * trouxe o responsável: ela viaja junto até a página do filho e até a entrada da criança.
+ * A página da criança; `aba` escolhe a aba (sem ela, ou `semana`, a Semana). Os nomes de antes
+ * (`LegacyChildTab`) viram os novos: `escola` é a Semana com o filtro "Na escola". `aluno` é a aula
+ * do link que trouxe o responsável: ela viaja junto até a página e até a entrada da criança.
+ * `pedido` abre o diálogo de um pedido do Mural na Semana.
  */
-export function childHref(profileId: string, aba?: ChildTab, aluno?: string): string {
+export function childHref(
+  profileId: string,
+  aba?: ChildTab | LegacyChildTab,
+  aluno?: string,
+  options: { onde?: ChildPlace; pedido?: string } = {},
+): string {
   const params = new URLSearchParams()
-  if (aba) params.set('aba', aba)
+  const tab = aba ? childTabOf(aba) : 'semana'
+  if (tab !== 'semana') params.set('aba', tab)
+  if (tab === 'semana' && (options.onde === 'escola' || aba === 'escola'))
+    params.set('onde', 'escola')
+  if (tab === 'semana' && options.pedido) params.set('pedido', options.pedido)
   if (aluno) params.set('aluno', aluno)
   const query = params.toString()
   return `${BASE}/crianca/${encodeURIComponent(profileId)}${query ? `?${query}` : ''}`

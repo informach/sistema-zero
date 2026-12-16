@@ -1,7 +1,7 @@
 'use client'
 
 import { type ApiError, apiSend } from '@sistemazero/member-shell/lib/api'
-import { Check, Plus } from 'lucide-react'
+import { Bookmark, Check, Plus } from 'lucide-react'
 import { useState } from 'react'
 import { cn } from '@/lib/cn'
 
@@ -16,12 +16,19 @@ export function SaveCourseButton({
   saved,
   onChange,
   className,
+  variant = 'pilula',
 }: {
   courseSlug: string
   courseTitle: string
   saved: boolean
   onChange: (saved: boolean) => void
   className?: string
+  /**
+   * `marcador`: só o marcador, no pé da capa (Mesa da família, lote 4, prancha Aprender: "Salve um
+   * curso pelo marcador do cartão"). Cheio quando o curso está na lista. `cabecalho`: o botão
+   * contornado do cabeçalho marinho do curso ("Na minha lista", prancha Curso). O padrão é a pílula.
+   */
+  variant?: 'pilula' | 'marcador' | 'cabecalho'
 }) {
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState<string | null>(null)
@@ -51,6 +58,52 @@ export function SaveCourseButton({
   const label = saved
     ? `Tirar ${courseTitle} da Minha lista`
     : `Guardar ${courseTitle} na Minha lista`
+  if (variant === 'cabecalho')
+    return (
+      <>
+        <button
+          type="button"
+          aria-pressed={saved}
+          aria-label={label}
+          title={error ?? undefined}
+          disabled={busy}
+          onClick={toggle}
+          className={cn(
+            'sz-btn-outline border-(--texto-claro-2) bg-transparent text-(--texto-claro) hover:bg-(--topo-vidro)',
+            className,
+          )}
+        >
+          <Bookmark className={cn(saved && 'fill-current')} aria-hidden />
+          <span aria-hidden>{saved ? 'Na minha lista' : 'Guardar na minha lista'}</span>
+        </button>
+        <span role="status" className="sr-only">
+          {error ?? ''}
+        </span>
+      </>
+    )
+  if (variant === 'marcador')
+    return (
+      <>
+        <button
+          type="button"
+          aria-pressed={saved}
+          aria-label={label}
+          title={error ?? label}
+          disabled={busy}
+          onClick={toggle}
+          className={cn(
+            'inline-flex size-11 shrink-0 items-center justify-center rounded-full transition-colors hover:bg-muted focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-(--ring) disabled:opacity-80',
+            saved ? 'text-(--link)' : 'text-muted-foreground',
+            className,
+          )}
+        >
+          <Bookmark className={cn('size-5', saved && 'fill-current')} aria-hidden />
+        </button>
+        <span role="status" className="sr-only">
+          {error ?? ''}
+        </span>
+      </>
+    )
   return (
     <>
       <button

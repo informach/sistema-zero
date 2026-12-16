@@ -4,6 +4,7 @@ import {
   CENA_MAX_CAST,
   CENA_ROWS,
   type CenaStageData,
+  firstFreeCenaCell,
   normalizeCenaStageData,
 } from './stage'
 
@@ -16,11 +17,13 @@ export type CenaStageRequest =
   | { acao: 'casa'; quem: string; coluna: number; linha: number }
   | { acao: 'escolhido'; quem: string }
   | { acao: 'inicio'; cena: string }
-  | { acao: 'trazer' }
-  /** O + do palco 3D: trazer uma peça do Molda. */
-  | { acao: 'trazer-molda' }
   /** O Rodar do palco: as edições seguintes voltam a rodar sozinhas. */
   | { acao: 'rodar' }
+  /**
+   * O Parar (e o Começo) do palco: o Estúdio mostra "Parado" e as edições seguintes abrem paradas,
+   * até o próximo Rodar (F2 da proposta do canvas da Faísca, 15/12/2026).
+   */
+  | { acao: 'parar' }
 
 export interface CenaStageMessage {
   type: 'sz:cena-viva'
@@ -56,18 +59,16 @@ export function readCenaStageMessage(value: unknown): CenaStageMessage | null {
       return isCenaName(data.cena)
         ? { type: 'sz:cena-viva', projectId, request: { acao: 'inicio', cena: data.cena } }
         : null
-    case 'trazer':
-      return { type: 'sz:cena-viva', projectId, request: { acao: 'trazer' } }
-    case 'trazer-molda':
-      return { type: 'sz:cena-viva', projectId, request: { acao: 'trazer-molda' } }
     case 'rodar':
       return { type: 'sz:cena-viva', projectId, request: { acao: 'rodar' } }
+    case 'parar':
+      return { type: 'sz:cena-viva', projectId, request: { acao: 'parar' } }
     default:
       return null
   }
 }
 
-/** O pedido muda o palco arrumado (os dados do serializador); `trazer` não muda nada aqui. */
+/** O pedido muda o palco arrumado (os dados do serializador); `rodar`/`parar` não mudam nada aqui. */
 export function applyCenaStageRequest(raw: unknown, request: CenaStageRequest): CenaStageData {
   const data = normalizeCenaStageData(raw)
   // Só quem está em cena (o palco assentado lista todos) muda de casa ou vira o escolhido.
@@ -120,4 +121,52 @@ export function readCenaRunningLines(
     if (!linhas.includes(line)) linhas.push(line)
   }
   return { projectId: typeof data.projectId === 'string' ? data.projectId : null, linhas }
+}
+
+/**
+ * A arrumação do palco feita pelo ESTÚDIO (o painel embaixo da prévia, L2 da proposta do canvas
+ * da Faísca, 15/12/2026): pôr um personagem em cena e tirar. Nunca vem do documento do jogo
+ * (`readCenaStageMessage` não conhece estes pedidos), só da fila `uiStore.cenaArrumacao`.
+ */
+export type CenaArrumacaoRequest =
+  | { acao: 'colocar'; quem: string }
+  | { acao: 'tirar'; quem: string }
+
+export function readCenaArrumacaoRequest(value: unknown): CenaArrumacaoRequest | null {
+  if (!value || typeof value !== 'object') return null
+  const data = value as Record<string, unknown>
+  if ((data.acao === 'colocar' || data.acao === 'tirar') && isCenaName(data.quem))
+    return { acao: data.acao, quem: data.quem }
+  return null
+}
+
+/**
+ * Põe em cena (na primeira casa livre) e escolhe. Quem já está em cena (também quem entrou
+ * sozinho) vira escolha da criança e o escolhido, sem trocar de casa. Palco cheio: nada muda.
+ */
+export function placeCenaActor(raw: unknown, quem: string): CenaStageData {
+  const data = normalizeCenaStageData(raw)
+  const index = data.casas.findIndex((m) => m.quem === quem)
+  if (index >= 0) {
+    const { auto: _auto, ...member } = data.casas[index] as CenaStageData['casas'][number]
+    const casas = data.casas.map((m, i) => (i === index ? member : m))
+    return { ...data, casas, escolhido: quem }
+  }
+  if (data.casas.length >= CENA_MAX_CAST) return data
+  const cell = firstFreeCenaCell(data.casas)
+  if (!cell) return data
+  return {
+    ...data,
+    casas: [...data.casas, { quem, coluna: cell[0], linha: cell[1] }],
+    escolhido: quem,
+  }
+}
+
+/** Tira de cena; o escolhido passa ao primeiro que ficou (ou a ninguém). */
+export function removeCenaActor(raw: unknown, quem: string): CenaStageData {
+  const data = normalizeCenaStageData(raw)
+  const casas = data.casas.filter((m) => m.quem !== quem)
+  const { escolhido: _escolhido, ...rest } = data
+  const escolhido = data.escolhido && data.escolhido !== quem ? data.escolhido : casas[0]?.quem
+  return { ...rest, casas, ...(escolhido ? { escolhido } : {}) }
 }

@@ -2,7 +2,7 @@ import type { AgeBand } from '../age-bands'
 
 const COPY: Record<AgeBand, { create: string; space: string; help: string; community: string }> = {
   faisca: {
-    create: 'Escolha uma: desenhar, montar, criar um jogo ou guardar uma ideia.',
+    create: 'Escolha uma: desenhar, montar, criar um jogo ou ter uma nova ideia.',
     space: 'Seu nome, seu personagem e as coisas que você fez.',
     help: 'Escolha uma imagem ou um assunto. Você pode ouvir a explicação e chamar alguém para ajudar.',
     community:

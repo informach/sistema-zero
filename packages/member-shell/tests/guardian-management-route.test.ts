@@ -110,6 +110,7 @@ test('responsáveis BFF: consulta por perfil sem lista financeira e valida corre
   expect(result.status).toBe(200)
   expect(result.headers.get('cache-control')).toBe('private, no-store')
   expect(f.calls[0]?.path).toBe(`/auth/profiles/${profileId}/guardian-management`)
+  expect(f.calls[0]?.options.headers?.['x-family-view-version']).toBe('2')
   f.reply({ ...view, profileId: randomUUID() })
   expect((await f.routes.management.GET(request(), context())).status).toBe(503)
   f.reply({ ...view, tokenHash: token })
@@ -219,4 +220,95 @@ test('responsáveis BFF: lista crianças por guarda e rejeita parâmetros descon
     ).status,
   ).toBe(400)
   expect(f.calls).toHaveLength(1)
+})
+
+// Mesa da família, lote 3 (16/12/2026): um link para várias crianças e a data em que cada
+// responsável passou a acompanhar.
+test('responsáveis BFF: lote 3, o link de várias crianças repassa profileIds e as respostas novas', async () => {
+  const sibling = randomUUID(),
+    siblingInvitation = randomUUID()
+  // O link de várias crianças responde pelo convite da primeira e lista o de cada uma.
+  const issued = {
+    invitationId,
+    version: 1,
+    delivery: { token },
+    invitations: [
+      { profileId, invitationId, version: 1 },
+      { profileId: sibling, invitationId: siblingInvitation, version: 1 },
+    ],
+  }
+  const f = fixture(parent, issued),
+    { profileId: _single, ...base } = issue(),
+    command = { ...base, profileIds: [profileId, sibling] },
+    result = await f.routes.issue.POST(request('POST', command))
+  expect(result.status).toBe(200)
+  expect(await result.json()).toEqual(issued)
+  expect(f.calls[0]?.options.body).toEqual({ ...command, recipientEmail: 'outra@example.test' })
+  // Os dois jeitos juntos, a mesma criança duas vezes ou o "substitui" no link de várias: 400.
+  for (const bad of [
+    { ...command, profileId },
+    { ...command, profileIds: [profileId, profileId] },
+    { ...command, replaces: { invitationId, expectedVersion: 1 } },
+    { ...command, profileIds: [] },
+  ])
+    expect((await f.routes.issue.POST(request('POST', bad))).status).toBe(400)
+  expect(f.calls).toHaveLength(1)
+
+  f.reply({
+    invitationId,
+    profileId,
+    profileLabel: 'Lia',
+    inviterLabel: 'Ana',
+    permissions: ['read_progress'],
+    expiresAt: '2026-12-10T12:00:00Z',
+    state: 'pending',
+    profiles: [
+      { invitationId, profileId, profileLabel: 'Lia', permissions: ['read_progress'] },
+      {
+        invitationId: siblingInvitation,
+        profileId: sibling,
+        profileLabel: 'Téo',
+        permissions: ['read_progress'],
+      },
+    ],
+  })
+  const preview = await f.routes.preview.POST(request('POST', { token }))
+  expect(preview.status).toBe(200)
+  expect(((await preview.json()) as { profiles: unknown[] }).profiles).toHaveLength(2)
+
+  const accepted = {
+    profileId,
+    authorizationVersion: 1,
+    profiles: [
+      { profileId, authorizationVersion: 1 },
+      { profileId: sibling, authorizationVersion: 1 },
+    ],
+  }
+  f.reply(accepted)
+  const accept = await f.routes.accept.POST(request('POST', { token, requestId: randomUUID() }))
+  expect(accept.status).toBe(200)
+  expect(await accept.json()).toEqual(accepted)
+  // O aceite antigo (uma criança, sem `profiles`) continua passando igual.
+  f.reply({ profileId, authorizationVersion: 2 })
+  expect(
+    await (await f.routes.accept.POST(request('POST', { token, requestId: randomUUID() }))).json(),
+  ).toEqual({ profileId, authorizationVersion: 2 })
+})
+
+test('responsáveis BFF: lote 3, a gestão repassa acceptedAt de cada responsável', async () => {
+  const guardian = {
+    userId: randomUUID(),
+    label: 'Bruno',
+    role: 'companion',
+    state: 'active',
+    current: true,
+    permissions: ['read_progress'],
+    authorizationVersion: 1,
+    acceptedAt: '2026-12-01T15:00:00.000Z',
+  }
+  const f = fixture(parent, { ...view, guardians: [guardian] }),
+    result = await f.routes.management.GET(request(), context())
+  expect(result.status).toBe(200)
+  const body = (await result.json()) as { guardians: { acceptedAt?: string | null }[] }
+  expect(body.guardians[0]?.acceptedAt).toBe('2026-12-01T15:00:00.000Z')
 })

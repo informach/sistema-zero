@@ -802,6 +802,16 @@ export const studyDevices = auth.table(
   ],
 )
 
+/** Um PIN por perfil, nunca parte da projeção pública de perfil ou da autorização. */
+export const studyProfilePins = auth.table('study_profile_pins', {
+  profileId: uuid('profile_id')
+    .primaryKey()
+    .references(() => profiles.id, { onDelete: 'cascade' }),
+  pinHash: text('pin_hash').notNull(),
+  failures: integer('failures').notNull().default(0),
+  blockedUntil: timestamp('blocked_until', { withTimezone: true }),
+})
+
 function studyGrantColumns() {
   return {
     id: uuid('id').primaryKey(),
@@ -815,6 +825,7 @@ function studyGrantColumns() {
       .notNull()
       .references(() => studyDevices.id, { onDelete: 'cascade' }),
     label: text('label').notNull(),
+    continuous: boolean('continuous').notNull().default(false),
     expiresAt: timestamp('expires_at', { withTimezone: true }).notNull(),
     revokedAt: timestamp('revoked_at', { withTimezone: true }),
     lastUsedAt: timestamp('last_used_at', { withTimezone: true }),
@@ -1303,6 +1314,42 @@ export const guardianInvitations = auth.table(
       'guardian_invitations_permissions_ck',
       sql`cardinality(${t.permissions}) between 1 and 4 and ${t.permissions} <@ ARRAY[${sqlList(PROFILE_GUARDIAN_PERMISSIONS)}]::text[]`,
     ),
+  ],
+)
+
+/**
+ * Um link para várias crianças (Mesa da família, lote 3, 16/12/2026). O grupo só amarra os
+ * convites por criança de `guardian_invitations` (um por perfil, com toda a régua de sempre) a
+ * UM segredo; o estado de cada criança continua no convite dela. Os ids ficam em array (lidos
+ * pela chave primária) para não precisar de coluna nem índice novo na tabela ativa de convites.
+ * O segredo dos convites por criança do grupo nunca é entregue.
+ */
+export const guardianInvitationGroups = auth.table(
+  'guardian_invitation_groups',
+  {
+    id: uuid('id').primaryKey(),
+    issuedBy: uuid('issued_by').notNull(),
+    recipientEmail: text('recipient_email').notNull(),
+    /** Na ordem do pedido; o primeiro é o que a resposta antiga (`invitationId`) mostra. */
+    invitationIds: uuid('invitation_ids').array().notNull(),
+    tokenHash: text('token_hash').notNull(),
+    requestId: uuid('request_id').notNull(),
+    requestHash: text('request_hash').notNull(),
+    expiresAt: timestamp('expires_at', { withTimezone: true }).notNull(),
+    createdAt: timestamp('created_at', { withTimezone: true }).notNull(),
+  },
+  (t) => [
+    uniqueIndex('guardian_invitation_groups_request_uq').on(t.issuedBy, t.requestId),
+    uniqueIndex('guardian_invitation_groups_token_uq').on(t.tokenHash),
+    check(
+      'guardian_invitation_groups_hash_ck',
+      sql`${t.tokenHash} ~ '^[0-9a-f]{64}$' and ${t.requestHash} ~ '^[0-9a-f]{64}$'`,
+    ),
+    check(
+      'guardian_invitation_groups_size_ck',
+      sql`cardinality(${t.invitationIds}) between 2 and 10`,
+    ),
+    check('guardian_invitation_groups_dates_ck', sql`${t.expiresAt} > ${t.createdAt}`),
   ],
 )
 
@@ -2798,6 +2845,7 @@ export const schema = {
   desktopPairings,
   desktopDevices,
   studyDevices,
+  studyProfilePins,
   studyGrants,
   studyGrantHistory,
   studyCodes,

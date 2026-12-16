@@ -179,6 +179,7 @@ export function GalleryScreen(): JSX.Element {
   // A tela inicial por faixa (11/12/2026): Faísca em blocos grandes, Explorador com a frase e o
   // "Novo desenho", Construtor na tabela de projetos. `null` = a galeria de sempre.
   const bandVisual = useCreatorGalleryBand()
+  const faisca = bandVisual === 'faisca'
   // As 7 faixas (C3, 12/12/2026): do Arquiteto em diante um só começo (o "Criar novo" do
   // cabeçalho), o portfólio do Visionário e a tabela do Realizador. Sem faixa, a de sempre.
   const look = useCreatorGalleryLook()
@@ -735,7 +736,7 @@ export function GalleryScreen(): JSX.Element {
                   {hostChrome?.menu || hostChrome?.back ? (
                     <div className="sz-tool-header__nav">
                       {hostChrome.menu ? <HostMenuButton menu={hostChrome.menu} /> : null}
-                      <CreatorPresentationControls />
+                      {faisca ? null : <CreatorPresentationControls />}
                       {hostChrome.back ? <HostBackLink back={hostChrome.back} /> : null}
                     </div>
                   ) : null}
@@ -771,10 +772,14 @@ export function GalleryScreen(): JSX.Element {
                       event.target.value = ''
                     }}
                   />
-                  <Button variant="pill" onClick={openPhoto}>
-                    <ImageIcon aria-hidden="true" />
-                    {COPY.gallery.importImage}
-                  </Button>
+                  {/* Na Faísca o "Trazer foto" mora na linha do Zappy, ao lado dos blocos de
+                      começar (a imagem-modelo de 14/12/2026). */}
+                  {faisca ? null : (
+                    <Button variant="pill" onClick={openPhoto}>
+                      <ImageIcon aria-hidden="true" />
+                      {COPY.gallery.importImage}
+                    </Button>
+                  )}
                   {/* Um só botão de começar por galeria (C3, 12/12/2026): até o Inventor é o
                       botão grande da abertura (na Faísca o "Desenhar", que abre um desenho na
                       hora; no Explorador e nas tabelas o diálogo); do Arquiteto em diante, e sem
@@ -786,6 +791,8 @@ export function GalleryScreen(): JSX.Element {
                       {COPY.gallery.create}
                     </Button>
                   )}
+                  {/* Na Faísca o "Ouvir" e os "Apoios" ficam no canto direito do cabeçalho. */}
+                  {faisca ? <CreatorPresentationControls lado="fim" /> : null}
                 </div>
               </div>
 
@@ -797,36 +804,45 @@ export function GalleryScreen(): JSX.Element {
                   onStart={bandVisual === 'faisca' ? () => void startDrawing() : openCreate}
                   zappy={!(ready && assets.length === 0)}
                   extra={
-                    bandVisual === 'faisca' ? (
-                      // O segundo bloco da Faísca, no mesmo desenho do "Desenhar".
-                      <button
-                        type="button"
-                        className="sz-tool-band-start sz-tool-band-start--faisca sz-tool-band-start--modelo"
-                        disabled={creating}
-                        onClick={openTemplates}
-                      >
-                        <Sparkles aria-hidden="true" />
-                        {COPY.gallery.startFromTemplate}
-                      </button>
+                    faisca ? (
+                      <>
+                        {/* O segundo bloco da Faísca, no mesmo desenho do "Desenhar". */}
+                        <button
+                          type="button"
+                          className="sz-tool-band-start sz-tool-band-start--faisca sz-tool-band-start--modelo"
+                          disabled={creating}
+                          onClick={openTemplates}
+                        >
+                          <Sparkles aria-hidden="true" />
+                          {COPY.gallery.startFromTemplate}
+                        </button>
+                        <button
+                          type="button"
+                          className="sz-tool-band-start sz-tool-band-start--faisca sz-tool-band-start--branco"
+                          onClick={openPhoto}
+                        >
+                          <ImageIcon aria-hidden="true" />
+                          {COPY.gallery.importImage}
+                        </button>
+                      </>
+                    ) : null
+                  }
+                  end={
+                    faisca && ready && assets.length > 0 ? (
+                      // Faísca: poucas palavras na frente. Os filtros e a busca seguem aqui,
+                      // guardados no "Procurar" (aberto, é a mesma linha de sempre).
+                      <details className="sz-tool-band-search">
+                        <summary className="sz-tool-pill sz-tool-pill--quiet w-fit cursor-pointer list-none">
+                          <Search aria-hidden="true" />
+                          Procurar
+                        </summary>
+                        {toolbar}
+                      </details>
                     ) : null
                   }
                 />
               ) : null}
-              {ready && assets.length > 0 ? (
-                bandVisual === 'faisca' ? (
-                  // Faísca: poucas palavras na frente. Os filtros e a busca seguem aqui, guardados
-                  // no "Procurar" (aberto, é a mesma linha de sempre).
-                  <details className="mt-6">
-                    <summary className="sz-tool-pill sz-tool-pill--quiet w-fit cursor-pointer list-none">
-                      <Search aria-hidden="true" />
-                      Procurar
-                    </summary>
-                    {toolbar}
-                  </details>
-                ) : (
-                  toolbar
-                )
-              ) : null}
+              {ready && assets.length > 0 && !faisca ? toolbar : null}
             </div>
           </header>
 

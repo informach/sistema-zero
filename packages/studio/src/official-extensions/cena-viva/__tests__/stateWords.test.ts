@@ -96,7 +96,7 @@ describe('Cena Viva: a fala acompanha a pergunta desenhada no bloco', () => {
     expect(speech(block)).toBe(
       'Repete os blocos de dentro até que o placar tenha exatamente duas estrelas. Se já estiver assim, segue sem repetir.',
     )
-    expect(words(block)).toEqual(['repetir até'])
+    expect(words(block)).toEqual(['Repetir até'])
     block.setFieldValue('luz-apagada', 'COND')
     expect(speech(block)).toBe(
       'Repete os blocos de dentro até que a luz esteja apagada. Se já estiver assim, segue sem repetir.',
@@ -119,8 +119,8 @@ describe('Cena Viva: zero, começo guardado e mudanças da contagem', () => {
     expect(speech(reset)).toBe(
       'Volta à quantidade inicial de estrelas. Sem um começo escolhido, volta ao placar vazio.',
     )
-    expect(words(initial)).toEqual(['começar com'])
-    expect(words(reset)).toEqual(['voltar ao começo'])
+    expect(words(initial)).toEqual(['Começar com'])
+    expect(words(reset)).toEqual(['Estrelas do começo'])
     expect(reset.getField('N')).toBeNull()
     expect(commandPicture(initial) === commandPicture(reset)).toBe(false)
     expect(commandPicture(reset) === empty.src).toBe(false)
@@ -135,8 +135,8 @@ describe('Cena Viva: zero, começo guardado e mudanças da contagem', () => {
     expect(chosenPicture(add, 'N')).toEqual(chosenPicture(remove, 'N'))
     expect(speech(add)).toBe('Acrescenta duas estrelas ao placar.')
     expect(speech(remove)).toBe('Retira duas estrelas do placar.')
-    expect(words(add)).toEqual(['acrescentar'])
-    expect(words(remove)).toEqual(['retirar'])
+    expect(words(add)).toEqual(['Mais estrelas'])
+    expect(words(remove)).toEqual(['Menos estrelas'])
     expect(commandPicture(add) === commandPicture(remove)).toBe(false)
   })
 })
@@ -165,8 +165,8 @@ describe('Cena Viva: emitir e receber o mesmo sinal', () => {
       pictures.add(picture.src)
     }
     expect(pictures.size).toBe(3)
-    expect(words(send)).toEqual(['enviar sinal'])
-    expect(words(receive)).toEqual(['receber sinal'])
+    expect(words(send)).toEqual(['Enviar'])
+    expect(words(receive)).toEqual(['Receber'])
     expect(commandPicture(send) === commandPicture(receive)).toBe(false)
   })
 })
@@ -177,13 +177,13 @@ describe('Cena Viva: palavras conhecidas continuam com o mesmo sentido', () => {
     const star = ws.newBlock('sz_cv_estrela')
     const home = ws.newBlock('sz_cv_voltar')
     const light = ws.newBlock('sz_cv_luz')
-    expect(words(star)).toEqual(['estrela'])
+    expect(words(star)).toEqual(['Ganhar estrela'])
     expect(speech(star)).toBe('Acende uma estrela no placar.')
-    expect(words(home)).toEqual(['voltar'])
+    expect(words(home)).toEqual(['Voltar ao começo'])
     expect(speech(home)).toBe('Volta para a casa onde começou.')
     light.setFieldValue('apagar', 'LUZ')
     await new Promise((resolve) => setTimeout(resolve, 10))
-    expect(words(light)).toEqual(['apagar'])
+    expect(words(light)).toEqual(['Apagar'])
     expect(speech(light)).toBe('Luz, apagar.')
     const move = ws.newBlock('sz_cv_andar')
     move.setFieldValue('esquerda', 'SETA')

@@ -26,20 +26,17 @@ describe('endereços dos cursos para pais e das abas do filho', () => {
     expect(parentCourseHref('ajudar', 'l1')).toBe('/cursos/ajudar/aulas/l1')
   })
 
-  test('a aba do filho: as sete conhecidas (Escola do lote F, Autorizações do Realizador), o nome antigo e o padrão', () => {
-    expect(CHILD_TABS).toEqual([
-      'progresso',
-      'escola',
-      'aparelhos',
-      'limites',
-      'autorizacoes',
-      'jogo',
-      'perfil',
-    ])
-    expect(childTabOf('jogo')).toBe('jogo')
-    expect(childTabOf('acesso')).toBe('aparelhos')
-    expect(childTabOf('qualquer')).toBe('progresso')
-    expect(childTabOf(undefined)).toBe('progresso')
+  test('a aba do filho: as quatro da Mesa, os nomes antigos e o padrão', () => {
+    expect(CHILD_TABS).toEqual(['semana', 'limites', 'autorizacoes', 'perfil'])
+    expect(childTabOf('limites')).toBe('limites')
+    // Os nomes de antes do lote 3 continuam abrindo no lugar certo.
+    expect(childTabOf('jogo')).toBe('limites')
+    expect(childTabOf('aparelhos')).toBe('limites')
+    expect(childTabOf('acesso')).toBe('limites')
+    expect(childTabOf('progresso')).toBe('semana')
+    expect(childTabOf('escola')).toBe('semana')
+    expect(childTabOf('qualquer')).toBe('semana')
+    expect(childTabOf(undefined)).toBe('semana')
   })
 })
 

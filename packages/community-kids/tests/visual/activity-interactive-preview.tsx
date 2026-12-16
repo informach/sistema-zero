@@ -1,14 +1,111 @@
 import type { ActivityPlayerView } from '@sistemazero/core/activity-attempts'
 import { ActivityPlayer } from '@sistemazero/member-shell/components/activity-library/activity-player'
 import { createActivityPlayerApi } from '@sistemazero/member-shell/components/activity-library/activity-player-api'
-import { useEffect, useState } from 'react'
+import { type ReactNode, useEffect, useState } from 'react'
 import { createRoot } from 'react-dom/client'
+import {
+  FaiscaJogoAbertura,
+  FaiscaTelaDeJogo,
+  faiscaGameMechanic,
+  faiscaJogoNaTrilha,
+  faiscaTelaDoJogo,
+  faiscaTrilhaDaBiblioteca,
+} from '../../src/components/kids/faisca/faisca-jogos'
+import { FaiscaBibliotecaMapaTela } from '../../src/components/kids/faisca/faisca-mapa'
+
+const MAPA = { href: '#mapa', label: 'Voltar ao mapa da trilha' }
 
 const api = createActivityPlayerApi('/__preview')
 const unused = () => null
 
+const BASICO = '9d000000-0000-4000-8000-000000000001'
+const INTERMEDIARIO = '9d000000-0000-4000-8000-000000000002'
+const AVANCADO = '9d000000-0000-4000-8000-000000000003'
+
+/**
+ * A abertura de um jogo (`?tela=abertura&jogo=N`) e a página do mapa da biblioteca
+ * (`?tela=trilha[&nivel=intermediario|avancado][&feitas=N]`): N paradas feitas e a seguinte com 1 rodada.
+ */
+function FaiscaTela({ tela }: { tela: string }) {
+  const [data, setData] = useState<{
+    content: Parameters<typeof faiscaGameMechanic>[0]
+    items: Parameters<typeof faiscaTrilhaDaBiblioteca>[0]
+  } | null>(null)
+  useEffect(() => {
+    fetch(`/__preview/faisca${location.search}`)
+      .then((response) => response.json())
+      .then(setData)
+  }, [])
+  if (!data) return <p>Preparando…</p>
+  if (tela === 'trilha') {
+    const paradas = faiscaTrilhaDaBiblioteca(data.items)
+    if (!paradas) return <p role="alert">Trilha não reconhecida.</p>
+    const params = new URLSearchParams(location.search)
+    const quantas = Number(params.get('feitas') ?? 2)
+    const nivel = params.get('nivel')
+    const libraryId =
+      nivel === 'avancado' ? AVANCADO : nivel === 'intermediario' ? INTERMEDIARIO : BASICO
+    const feitas = paradas.slice(0, quantas + 1).map((parada, index) => ({
+      attemptId: `9c000000-0000-4000-8000-${String(index + 1).padStart(12, '0')}`,
+      activityId: parada.item.activityId,
+      libraryId,
+      activityTitle: parada.item.title,
+      state: index < quantas ? ('completed' as const) : ('in_progress' as const),
+      sharedSessionId: null,
+      updatedAt: new Date().toISOString(),
+    }))
+    const agora = paradas[quantas]
+    return (
+      <FaiscaBibliotecaMapaTela
+        paradas={paradas}
+        libraryId={libraryId}
+        href={() => '#'}
+        dados={{
+          bibliotecas: [
+            { libraryId: BASICO, title: 'Matemática · Faísca · Básico' },
+            { libraryId: INTERMEDIARIO, title: 'Matemática · Faísca · Intermediário' },
+            { libraryId: AVANCADO, title: 'Matemática · Faísca · Avançado' },
+          ],
+          attempts: feitas,
+          rodadas: new Map(agora ? [[agora.item.activityId, 1]] : []),
+        }}
+      />
+    )
+  }
+  const mechanic = faiscaGameMechanic(data.content)
+  if (!mechanic) return <p role="alert">Não é um jogo.</p>
+  return (
+    <FaiscaTelaDeJogo cores={faiscaJogoNaTrilha(data.content.title, mechanic).cores}>
+      <FaiscaJogoAbertura
+        content={data.content}
+        mechanic={mechanic}
+        withdrawn={false}
+        message={null}
+        acao={{ kind: 'start', busy: false, onStart: () => {} }}
+        back={{ label: MAPA.label, onExit: () => (location.hash = 'saiu') }}
+      />
+    </FaiscaTelaDeJogo>
+  )
+}
+
 /** Ensaio local: usa o player e o CSS reais. Nenhuma chamada ao ambiente publicado. */
 function Preview() {
+  const tela = new URLSearchParams(location.search).get('tela')
+  if (tela === 'abertura' || tela === 'trilha') return <FaiscaTela tela={tela} />
+  if (tela)
+    return (
+      <Frame>
+        <FaiscaTela tela={tela} />
+      </Frame>
+    )
+  return <PlayerPreview />
+}
+
+function Frame({ children }: { children: ReactNode }) {
+  return <main className="mx-auto flex max-w-5xl flex-col gap-6 p-4 sm:p-8">{children}</main>
+}
+
+function PlayerPreview() {
   const [initial, setInitial] = useState<ActivityPlayerView | null>(null)
   const [error, setError] = useState<string | null>(null)
   useEffect(() => {
@@ -20,6 +117,29 @@ function Preview() {
       .then(setInitial)
       .catch((failure) => setError(String(failure)))
   }, [])
+  // Os jogos da Faísca abrem na tela de jogo, como na tentativa do Kids.
+  const mechanic = initial ? faiscaGameMechanic(initial.content) : null
+  if (initial && mechanic) {
+    const tela = faiscaTelaDoJogo(initial, mechanic, {
+      back: MAPA,
+      onExit: () => {
+        location.hash = 'saiu'
+      },
+    })
+    return (
+      <FaiscaTelaDeJogo cores={tela.cores}>
+        <ActivityPlayer
+          key={initial.attempt.id}
+          initial={initial}
+          api={api}
+          workspace={unused}
+          playStage={unused}
+          onRestarted={() => location.reload()}
+          game={tela.game}
+        />
+      </FaiscaTelaDeJogo>
+    )
+  }
   return (
     <main className="mx-auto flex max-w-4xl flex-col gap-6 p-4 sm:p-8">
       <header className="flex items-center justify-between gap-4 border-b border-border pb-4">

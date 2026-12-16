@@ -99,6 +99,20 @@ interface UIStore {
    * os blocos carregados, e a esvazia. Escrito com `setState` pela prévia, como as chaves acima.
    */
   cenaStageRequests: readonly { projectId: string; request: unknown }[]
+  /**
+   * A arrumação pedida pelo painel do Estúdio embaixo da prévia (pôr e tirar personagem,
+   * `readCenaArrumacaoRequest`): nunca vem do documento do jogo. O editor de blocos consome a fila
+   * como a de cima.
+   */
+  cenaArrumacao: readonly { projectId: string; request: unknown }[]
+  /**
+   * "Ver os blocos" de um personagem (o cartão do escolhido no painel da Cena Viva): o editor de
+   * blocos rola até os programas que o citam e os destaca por um instante. `at` distingue dois
+   * pedidos seguidos do mesmo personagem.
+   */
+  cenaVerBlocos: { projectId: string; quem: string; at: number } | null
+  /** O botão de som da barra (Faísca): o jogo toca sem som. O `projectMuted` do host vence. */
+  soundOff: boolean
   /** O editor de blocos está aberto para receber os pedidos do palco (sem ele, nada é guardado). */
   cenaStageEditorOpen: boolean
   /**
@@ -112,9 +126,10 @@ interface UIStore {
   /**
    * Alguém de fora pediu para trazer arte de uma biblioteca (o + do palco da Cena Viva: o Pinta
    * no palco 2D, o Molda no 3D): a janela dos materiais abre o diálogo dela e limpa o pedido.
-   * Escrito com `setState`.
+   * `pinta-cenario` (o + dos Cenários, 16/12/2026) abre o Pinta só com os fundos, e fechar a
+   * janela do Pinta fecha a dos materiais junto. Escrito com `setState`.
    */
-  libraryImportPending: 'pinta' | 'molda' | null
+  libraryImportPending: 'pinta' | 'pinta-cenario' | 'molda' | null
   /**
    * O gravador das falas da Cena Viva aberto pelo bloco "falar" (só com a autorização dos
    * responsáveis): `onSaved` recebe o nome do som guardado. Escrito com `setState`.
@@ -164,6 +179,9 @@ export function createUIStore(): StoreApi<UIStore> {
     trialRun: null,
     testeDaParte: null,
     cenaStageRequests: [],
+    cenaArrumacao: [],
+    cenaVerBlocos: null,
+    soundOff: false,
     cenaStageEditorOpen: false,
     cenaRodadas: 0,
     versoesAbertas: false,

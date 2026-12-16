@@ -223,7 +223,7 @@ interface ProjectStore {
   createProjectFromIR: (
     name: string,
     ir: SZIRV2,
-    options?: { isCurrent(): boolean },
+    options?: { isCurrent(): boolean; assets?: readonly ProjectAsset[] },
   ) => Promise<Project>
   createPythonProject: (
     name: string,
@@ -425,6 +425,8 @@ export interface NewAssetInput {
   source?: ProjectAsset['source']
   /** `microphone`: o som saiu do gravador do Estúdio (a fala da criança). Só vale em `audio`. */
   capture?: ProjectAsset['capture']
+  /** O desenho é um fundo (ver `ProjectAsset.background`). Só vale em imagem. */
+  background?: boolean
   libId?: string
   libRevision?: number
   /** Origem da criação quando `libId` é `personal:<id>` (ver `ProjectAsset.libOrigin`). */
@@ -478,6 +480,8 @@ export interface UpdateAssetImageInput {
   /** Revisão dos bytes na biblioteca pessoal. */
   libRevision?: number
   pintaImage?: unknown
+  /** Marca o desenho como fundo (nunca tira a marca; ver `ProjectAsset.background`). */
+  background?: true
 }
 
 /** As versões dos blocos valem no clássico em JavaScript, com os blocos carregados, para o autor. */
@@ -836,7 +840,7 @@ export function createProjectStore(
         const scope = captureProjectStorageScope()
         const { buildProjectFromIR } = await import('../projects/projectFromIR')
         if (options && !options.isCurrent()) throw new Error('A criação foi cancelada.')
-        const p = buildProjectFromIR(sanitizeProjectName(name), ir)
+        const p = buildProjectFromIR(sanitizeProjectName(name), ir, { assets: options?.assets })
         await persistProject(p, {}, scope)
         assertProjectCreationScope(scope)
         return p
@@ -1668,6 +1672,7 @@ export function createProjectStore(
             ? { capture: 'microphone' as const }
             : {}),
           ...(license ? { license } : {}),
+          ...(isImage && input.background === true ? { background: true as const } : {}),
           ...(isImage && typeof input.width === 'number' && input.width > 0
             ? { width: input.width }
             : {}),
@@ -1847,6 +1852,7 @@ export function createProjectStore(
               canonicalJson(target.tilemapFront ?? null) ===
                 canonicalJson(image.tilemapFront ?? null)) &&
           (libRevision === undefined || target.libRevision === libRevision) &&
+          (image.background !== true || target.background === true || target.kind !== 'image') &&
           (pintaImage === undefined ||
             canonicalJson(target.pintaImage ?? null) === canonicalJson(pintaImage))
         ) {
@@ -1923,6 +1929,7 @@ export function createProjectStore(
         // nome na biblioteca de propósito (o "Adicionar ao projeto" sufixa `-2`).
         const next: ProjectAsset = {
           ...target,
+          ...(image.background === true && target.kind === 'image' ? { background: true } : {}),
           dataUrl: image.dataUrl,
           ...(width ? { width } : {}),
           ...(height ? { height } : {}),

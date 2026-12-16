@@ -15,11 +15,14 @@ import Link from 'next/link'
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { apiGet, apiSend } from '@/lib/api'
 import { SECONDARY_ACTION } from '../../_components/parent-actions'
-import { ParentShell } from '../../_components/parent-shell'
-import { ParentPageTitle, ParentSection } from '../../_components/parent-ui'
 import { childHref, PARENT_SUPPORT_HREF } from '../../parent-routes'
 import { GuardianFeedback, guardianErrorCode } from '../../responsaveis/guardian-ui'
-import { FamilyProfileWorkspace, type ProfileCommand } from './family-profile-creation-client'
+import {
+  CartaoDaNovaCrianca,
+  FamilyProfileWorkspace,
+  MolduraDaNovaCrianca,
+  type ProfileCommand,
+} from './family-profile-creation-client'
 import {
   claimProfileRequest,
   groupRecoveredProfiles,
@@ -43,13 +46,7 @@ type View =
   | { kind: 'resolve'; result: FamilyProfileRequestResolution }
 
 /** The reference outlives the form; only a server receipt or fenced negative resolution unlocks it. */
-export function FamilyProfileCreationClient({
-  parentId,
-  parentName,
-}: {
-  parentId: string
-  parentName?: string
-}) {
+export function FamilyProfileCreationClient({ parentId }: { parentId: string }) {
   const [view, setView] = useState<View>({ kind: 'loading' }),
     [error, setError] = useState<string | null>(null),
     frozen = useRef<ProfileCommand | null>(null),
@@ -223,7 +220,6 @@ export function FamilyProfileCreationClient({
     return (
       <FamilyProfileWorkspace
         key={view.profile?.profileId ?? 'new'}
-        parentName={parentName}
         recovered={view.profile}
         onCommand={(input) => void execute(input)}
         onOpen={(profile) => void open(profile)}
@@ -239,16 +235,7 @@ export function FamilyProfileCreationClient({
       ? frozen.current
       : null
   return (
-    <ParentShell active="familia" parentName={parentName}>
-      <ParentPageTitle
-        title="Adicionar uma criança"
-        text="Vamos conferir se há um pedido anterior antes de começar."
-        action={
-          <Link href="/minha-familia/criancas" className={SECONDARY_ACTION}>
-            Voltar para a Família
-          </Link>
-        }
-      />
+    <MolduraDaNovaCrianca lead="Vamos conferir se há um pedido anterior antes de começar.">
       <GuardianFeedback code={view.kind === 'error' ? view.code : error} loginHref={loginHref} />
       {view.kind === 'loading' ? (
         <p role="status" className="flex items-center gap-2 text-muted-foreground">
@@ -257,7 +244,7 @@ export function FamilyProfileCreationClient({
         </p>
       ) : null}
       {view.kind === 'error' ? (
-        <ParentSection title="Precisamos conferir o pedido antes de continuar">
+        <CartaoDaNovaCrianca titulo="Precisamos conferir o pedido antes de continuar">
           <p>
             Não foi possível recuperar todas as informações. Não vamos iniciar outro cadastro
             enquanto a situação anterior estiver incerta. Se o navegador bloquear o armazenamento,
@@ -270,11 +257,11 @@ export function FamilyProfileCreationClient({
           >
             Consultar pedidos novamente
           </button>
-        </ParentSection>
+        </CartaoDaNovaCrianca>
       ) : null}
       {unresolved ? (
-        <ParentSection
-          title={
+        <CartaoDaNovaCrianca
+          titulo={
             unresolved.state === 'not_observed'
               ? 'A resposta do pedido ainda não foi confirmada'
               : 'O pedido foi registrado'
@@ -321,10 +308,10 @@ export function FamilyProfileCreationClient({
               </button>
             )}
           </div>
-        </ParentSection>
+        </CartaoDaNovaCrianca>
       ) : null}
       {view.kind === 'choose' ? (
-        <ParentSection title="Qual pedido você quer acompanhar?">
+        <CartaoDaNovaCrianca titulo="Qual pedido você quer acompanhar?">
           <p>
             Encontramos pedidos de mais de uma criança. Escolha o perfil que deseja acompanhar
             agora.
@@ -342,13 +329,17 @@ export function FamilyProfileCreationClient({
               </li>
             ))}
           </ul>
-        </ParentSection>
+        </CartaoDaNovaCrianca>
       ) : null}
       {view.kind !== 'loading' ? (
-        <Link href={PARENT_SUPPORT_HREF} className={`${SECONDARY_ACTION} self-start`}>
+        <Link
+          href={PARENT_SUPPORT_HREF}
+          prefetch={false}
+          className={`${SECONDARY_ACTION} self-start`}
+        >
           Pedir ajuda à equipe
         </Link>
       ) : null}
-    </ParentShell>
+    </MolduraDaNovaCrianca>
   )
 }

@@ -324,6 +324,13 @@ export const pensaBoards = members.table(
      * sem texto nem imagem), gerada ao salvar para as listas. Nula no quadro salvo antes dela.
      */
     thumb: text('thumb'),
+    /**
+     * Pensa Faísca (15/12/2026): o resumo do quadro de cinco lugares (`pensaFaiscaSummary`: os
+     * lugares preenchidos e os ids da figura pronta do Quem e do cenário do Onde, nunca texto),
+     * gerado ao salvar para a capa e os selos da galeria. Nulo fora da Faísca e no quadro salvo
+     * antes dela.
+     */
+    faisca: jsonb('faisca').$type<import('@sistemazero/core/pensa').PensaFaiscaSummary>(),
     updatedAt: timestamp('updated_at', { withTimezone: true }).notNull(),
     deletedAt: timestamp('deleted_at', { withTimezone: true }),
   },
@@ -616,6 +623,11 @@ export const courses = members.table(
     subtitle: text('subtitle'),
     description: text('description'),
     coverImageUrl: text('cover_image_url'),
+    // Quem apresenta o curso (16/12/2026, Mesa da família, lote 4): o nome das capas ("com Helena")
+    // e a foto do cabeçalho do curso na área da família. Anuláveis, sem default. Régua no core
+    // (`course/presenter`); a foto segue a da capa (URL http(s)). Não viajam na sincronização.
+    presenterName: varchar('presenter_name', { length: 80 }),
+    presenterPhotoUrl: text('presenter_photo_url'),
     status: courseStatusEnum('status').notNull().default('draft'),
     audience: courseAudienceEnum('audience').notNull().default('adult'),
     // Dificuldade do curso (iniciante/intermediário/avançado). Default `iniciante`
@@ -667,6 +679,10 @@ export const courses = members.table(
     supportCourseId: uuid('support_course_id').references((): AnyPgColumn => courses.id, {
       onDelete: 'set null',
     }),
+    // Primeira ida ao ar (14/12/2026): gravada quando o curso passa a `published` pela primeira
+    // vez e nunca mais trocada (republicar não muda). Nula = nunca publicado. É a ordem dos
+    // "Últimos lançamentos" do Início Kids. Os antigos receberam o `created_at` no backfill.
+    publishedAt: timestamp('published_at', { withTimezone: true }),
     createdAt: timestamp('created_at', { withTimezone: true }).notNull(),
     updatedAt: timestamp('updated_at', { withTimezone: true }).notNull(),
   },
@@ -1855,6 +1871,32 @@ export const adultCourseNextSteps = members.table(
   (t) => [
     primaryKey({ columns: [t.accountId, t.courseId] }),
     check('adult_course_next_steps_text_ck', sql`char_length(btrim(${t.text})) between 1 and 280`),
+  ],
+)
+
+/**
+ * A ideia para casa do adulto num curso (Mesa da família, lote 4, 16/12/2026, migration 0335):
+ * "Leve uma ideia para casa" da aula, uma por curso (a prancha mostra uma; guardar de novo troca
+ * e volta a "por fazer"), com `done_at` para "Marcar como feita". Tabela própria e nova: a
+ * `adult_course_next_steps` (o "onde parei") fica como está, sem troca de chave nem índice novo
+ * em tabela ativa. Só a conta adulta. Privada.
+ */
+export const adultCourseHomeIdeas = members.table(
+  'adult_course_home_ideas',
+  {
+    accountId: uuid('account_id').notNull(),
+    courseId: uuid('course_id')
+      .notNull()
+      .references(() => courses.id, { onDelete: 'cascade' }),
+    lessonId: uuid('lesson_id'),
+    text: varchar('text', { length: 280 }).notNull(),
+    spoken: boolean('spoken').notNull().default(false),
+    updatedAt: timestamp('updated_at', { withTimezone: true }).notNull(),
+    doneAt: timestamp('done_at', { withTimezone: true }),
+  },
+  (t) => [
+    primaryKey({ columns: [t.accountId, t.courseId] }),
+    check('adult_course_home_ideas_text_ck', sql`char_length(btrim(${t.text})) between 1 and 280`),
   ],
 )
 
@@ -8835,9 +8877,11 @@ export const muralRequests = members.table(
       'mural_requests_cover_check',
       sql`${t.cover} is null or (${t.cover} like 'data:image/%' and char_length(${t.cover}) <= ${sql.raw(String(PEDIDO_MURAL_CAPA_MAX))})`,
     ),
+    // O recado do adulto (nome de antes: `refusal_note`) vale na recusa e, desde a 0334 (16/12/2026),
+    // também na aprovação; continua quando o pedido aprovado vira `publicado`. Nunca no pendente.
     check(
       'mural_requests_refusal_check',
-      sql`(${t.refusalNote} is null or (${t.status} = 'recusado' and char_length(${t.refusalNote}) between 1 and ${sql.raw(String(PEDIDO_MURAL_RECADO_MAX))}))`,
+      sql`(${t.refusalNote} is null or (${t.status} in ('aprovado', 'recusado', 'publicado') and char_length(${t.refusalNote}) between 1 and ${sql.raw(String(PEDIDO_MURAL_RECADO_MAX))}))`,
     ),
     check(
       'mural_requests_decision_check',

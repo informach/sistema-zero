@@ -342,6 +342,32 @@ describe('ProjectList × faixa', () => {
     expect(screen.getByRole('menuitem', { name: t('projects.delete') })).toBeTruthy()
   })
 
+  it('Faísca: "Importar" branco na linha do Zappy, "Procurar" no fim e os selos abaixo do nome', async () => {
+    const { container } = await listaNaFaixa('faisca')
+    const intro = container.querySelector('.sz-tool-band-intro')
+    // Um "Importar" só, o bloco branco da linha do Zappy (o do cabeçalho some).
+    const importar = screen.getAllByRole('button', { name: t('projects.import') })
+    expect(importar).toHaveLength(1)
+    expect(importar[0]?.className).toContain('sz-tool-band-start--branco')
+    expect(intro?.contains(importar[0] ?? null)).toBe(true)
+    // Ele abre o MESMO input de arquivo do botão de sempre.
+    const input = container.querySelector('input[name="project-import-file"]') as HTMLInputElement
+    let clicou = 0
+    input.addEventListener('click', () => {
+      clicou += 1
+    })
+    fireEvent.click(importar[0] as HTMLElement)
+    expect(clicou).toBe(1)
+    // "Procurar" à direita da mesma linha.
+    const procurar = screen.getByText('Procurar').closest('details')
+    expect(procurar?.parentElement?.className).toContain('sz-tool-band-intro__end')
+    // Os selos numa linha própria, fora da capa.
+    const cartao = container.querySelector('.sz-project-card--block')
+    const selos = cartao?.querySelector('.sz-project-tags--inline')
+    expect(selos?.textContent).toContain('JavaScript')
+    expect(cartao?.querySelector('.sz-project-card__cover .sz-project-tags')).toBeNull()
+  })
+
   it('Explorador: a frase e o "Novo jogo", com os cartões de sempre', async () => {
     const { container } = await listaNaFaixa('explorador')
     expect(screen.getByText('Monte, rode e mude as regras do seu jogo.')).toBeTruthy()

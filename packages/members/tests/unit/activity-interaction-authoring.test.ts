@@ -72,3 +72,89 @@ test('o impedimento usa geometria, inclusive uma solução diferente da referên
     )[0]?.code,
   ).toBe('BASELINE_ALREADY_SATISFIES')
 })
+
+test('rodadas Faísca: o catálogo passa e uma rodada que já começa resolvida é recusada', async () => {
+  const { FAISCA_BASICO_ACTIVITIES } = await import('@sistemazero/core/activity-games/catalog')
+  const faisca = (round: (typeof FAISCA_BASICO_ACTIVITIES)[number]['rounds'][number]) =>
+    content({
+      version: 1,
+      kind: 'faisca_game',
+      prompt: round.prompt,
+      hints: round.hints,
+      config: round.config,
+      solution: round.solution,
+    } as never)
+  for (const activity of FAISCA_BASICO_ACTIVITIES)
+    for (const round of activity.rounds)
+      expect(activityInteractionAuthoringIssues(faisca(round))).toEqual([])
+  const solved = faisca({
+    prompt: 'Arrume o saquinho.',
+    hints: [],
+    config: { mechanic: 'sorteio', bag: ['estrela'], questions: [], arrange: 'estrela', draws: 0 },
+    solution: { mechanic: 'sorteio', answers: [], explanation: 'Já estava certo.' },
+  })
+  expect(activityInteractionAuthoringIssues(solved)).toMatchObject([
+    { code: 'BASELINE_ALREADY_SATISFIES' },
+  ])
+})
+
+test('rodadas Faísca Intermediário: as 39 rodadas passam, inclusive os cartões de desafio', async () => {
+  const { FAISCA_INTERMEDIARIO_ACTIVITIES } = await import(
+    '@sistemazero/core/activity-games/catalog-intermediario'
+  )
+  let cards = 0
+  for (const activity of FAISCA_INTERMEDIARIO_ACTIVITIES)
+    for (const round of activity.rounds) {
+      if (round.config.card) cards += 1
+      const issues = activityInteractionAuthoringIssues(
+        content({
+          version: 1,
+          kind: 'faisca_game',
+          prompt: round.prompt,
+          hints: round.hints,
+          config: round.config,
+          solution: round.solution,
+        } as never),
+      )
+      expect(issues).toEqual([])
+    }
+  expect(cards).toBe(13)
+})
+
+test('rodadas Faísca Avançado: as 39 rodadas passam, com as mecânicas novas e os cartões', async () => {
+  const { FAISCA_AVANCADO_ACTIVITIES } = await import(
+    '@sistemazero/core/activity-games/catalog-avancado'
+  )
+  const mechanics = new Set<string>()
+  let cards = 0
+  for (const activity of FAISCA_AVANCADO_ACTIVITIES)
+    for (const round of activity.rounds) {
+      mechanics.add(round.config.mechanic)
+      if (round.config.card) cards += 1
+      const issues = activityInteractionAuthoringIssues(
+        content({
+          version: 1,
+          kind: 'faisca_game',
+          prompt: round.prompt,
+          hints: round.hints,
+          config: round.config,
+          solution: round.solution,
+        } as never),
+      )
+      expect(issues).toEqual([])
+    }
+  expect(cards).toBe(13)
+  for (const mechanic of [
+    'filas',
+    'malha',
+    'molduras',
+    'dominos',
+    'regua',
+    'contorno',
+    'noites',
+    'tocaaqui',
+    'fotos',
+    'moldes',
+  ])
+    expect([mechanic, mechanics.has(mechanic)]).toEqual([mechanic, true])
+})

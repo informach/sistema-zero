@@ -31,7 +31,14 @@ export function guardianManagementRoutes(deps: {
       '/auth/profiles/:id/guardian-management',
       async ({ headers, params, query }) => {
         const { actor } = await parent(headers)
-        return deps.guardians.readManagement(actor, { profileId: params.id, ...query })
+        const view = await deps.guardians.readManagement(actor, { profileId: params.id, ...query })
+        // Durante a troca de versões o Família anterior ainda lê um contrato estrito.
+        // A versão escolhe apenas a representação, depois de verificar a autoridade.
+        if (headers['x-family-view-version'] === '2') return view
+        return {
+          ...view,
+          guardians: view.guardians.map(({ acceptedAt: _acceptedAt, ...guardian }) => guardian),
+        }
       },
       {
         params: t.Object({ id }),

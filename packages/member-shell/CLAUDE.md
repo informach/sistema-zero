@@ -1,5 +1,77 @@
 # CLAUDE.md — @sistemazero/member-shell
 
+## Transcrição da aula, "Ouvir" e dúvida do curso (16/12/2026, Mesa da família, lote 4)
+
+- Cliente: `members.getLessonTranscripts(slug, lessonId, {parents?})` e
+  `members.askCourseHelp(slug, body)`. Rotas (`routes/course-help-transcripts.ts`, espalhadas no
+  `createShellRoutes`): `lessonTranscripts.GET` (`?parents=1` = curso para pais; a resposta passa
+  pelo `LessonTranscriptsSchema` e tem de ser da aula pedida, senão 502) e `courseHelp.POST`
+  (sessão gravável, corpo pelo `CourseHelpRequestSchema`, recibo conferido). No Família:
+  `/api/members/courses/[slug]/lessons/[lessonId]/transcripts` e `/api/members/courses/[slug]/course-help`.
+- "Ouvir" na aula adulta: o `ZappyOuvirButton` de sempre (`textos` com os parágrafos da parte,
+  passados pelo `textoFalado` do core), que na área adulta usa só a voz do navegador
+  (`useSceneVoice`, pt-BR; o botão some sem voz em português). A voz da plataforma
+  (`VozDoZappyNaPlataforma`) é só do Kids; nenhum serviço novo.
+- Teste: `tests/course-help-transcripts-routes.test.ts`.
+
+## Onde parei e ideia para casa (16/12/2026, Mesa da família, lote 4)
+
+Cliente do members: `listCourseNextStepsReadonly`/`listCourseNextSteps` (`GET
+/members/courses/next-steps`, `CourseNextStepsResponse` do core) e `markCourseIdeaDone(slug,
+{done})` (`PATCH .../next-step/idea`). Rotas: `courseNextSteps` (GET) e `courseIdeaDone` (PATCH,
+sessão gravável, corpo pelo `MarkCourseIdeaDoneBodySchema`). Guardar a ideia é o `courseNextStep`
+de sempre com `kind: 'ideia'`. No Família: `/api/members/courses/next-steps` e
+`/api/members/courses/[slug]/next-step/idea`. Teste: `tests/course-next-steps-routes.test.ts`.
+
+## Convite de várias crianças e quem sugeriu (16/12/2026, Mesa da família, lote 3)
+
+`routes/guardian-management.ts`: a emissão repassa `profileIds` (o schema do core valida) e devolve
+`invitations`; a prévia devolve `profiles`; o aceite agora confere a resposta pelo
+`GuardianInvitationAcceptedSchema` do core (com `profiles` opcional; antes era um schema local
+estrito que recusaria o campo); a gestão repassa `guardians[].acceptedAt`. `routes/activity-player.ts`
+repassa `suggestedByName` das sugestões (pelo schema do core). Testes: casos "lote 3" de
+`tests/guardian-management-route.test.ts` e `tests/guardian-library-routes.test.ts`.
+
+## Todas as autorizações da criança (16/12/2026, Mesa da família, lote 3)
+
+`routes/parent-consents.ts`: `createParentConsentOverviewRoute` (GET, sem query) lê
+`/auth/profiles/:id/consents/overview` com a sessão do documento (`x-sz-session`) e as frases das
+autorizações (`upstreamError`: 404 "Estas autorizações não estão disponíveis para sua conta", 503
+"Não conseguimos confirmar as autorizações agora"); a resposta passa pelo
+`ParentConsentOverviewSchema` e tem de ser da criança pedida. No Família:
+`familyConsentOverview` (`src/server/guardian-management.ts`) e
+`/api/familia/children/[id]/consents/overview`. Teste: `tests/parent-consents-route.test.ts`.
+
+## Ouvir redondo: `ZappyOuvirButton compacto` (15/12/2026)
+
+- `compacto` mostra só o alto-falante num círculo de 48 px (`size-12`); a palavra "Ouvir" (ou
+  "Parar", "Carregando…") fica `sr-only`, então o nome acessível não muda e os testes que acham o
+  botão por `{ name: 'Ouvir' }` seguem valendo. Usado no Início da Faísca (canvas de 15/12/2026).
+
+## Pensa Faísca → Estúdio: "Fazer no Estúdio" (15/12/2026)
+
+- `lib/pensa-idea.ts`: `pensaIdeaStudioPath(boardId)` (`/estudio?projeto=ideia-<hex>&ideia=<quadro>`),
+  `pensaIdeaBoardPath`, `pensaIdeaMatchesProject` (o `?ideia=` só vale para o projeto daquele quadro)
+  e `loadPensaIdeaStory` (relê `/api/pensa/boards/<id>` pelo `sessionFetch`, confere com o
+  `PensaBoardViewSchema` e devolve `readPensaFaiscaStory`; qualquer falha = `null`). O quadro é a
+  verdade: nada da história viaja no endereço.
+- `PensaClient` ganhou `studioIdeas` (padrão `false`): só no Kids e fora do suporte só leitura, liga
+  `adapter.onOpenStudio`, que carrega `@sistemazero/studio/pensa-cena` sob demanda, cria o projeto
+  no namespace do perfil (`creatorStorageNamespace`) e navega com `navigatePensaMission`.
+- `StudioFullClient` ganhou `ideaBoardId`: com o projeto da ideia aberto, lê a história e passa
+  `pensaIdea` ao `StudioFullEditor` (que repassa ao `StudioEditor`); "Voltar ao meu plano" vai a
+  `/pensa?quadro=<id>`. Leitura que falha só esconde a faixa.
+- Testes: `tests/pensa-idea.test.ts`; a porta do Kids em `community-kids/tests/fixtures/pensa-page-support.tsx`.
+- **Selo "No Estúdio" e "Meus desenhos" (15/12/2026).** Com `studioIdeas`, o adaptador também ganha
+  `ideasInStudio` (`pensaIdeaProjectsExisting` do `@sistemazero/studio/pensa-cena`, no namespace do
+  perfil). A prop `pintaDrawings` (padrão `false`; só Kids, com `viewerId` e fora do suporte) liga
+  `adapter.pintaDrawings` de `lib/pensa-pinta-drawings.ts` (`createPensaPintaDrawings`): a lista
+  vem de `listGalleryForStudio` (import dinâmico de `@sistemazero/pinta/studio-library`, nunca a
+  raiz), só os desenhos com miniatura (lembradas; um id desconhecido relê a lista); `image` redesenha a
+  miniatura num canvas de até 256 px e exporta WebP 0,8 (PNG onde não há WebP). O resultado precisa
+  ser PNG, JPEG ou WebP de até 350.000 caracteres, senão "O desenho não coube no quadro.". O canvas não roda
+  no happy-dom: o tamanho é conferido no e2e do Pensa. Teste: `tests/pensa-pinta-drawings.test.ts`.
+
 ## O desenho como resposta na aula (Explorador, 11/12/2026)
 
 `routes/lesson-drawing.ts` (subpath `./routes/lesson-drawing`): `learningDrawing.GET|PUT`
@@ -2252,7 +2324,9 @@ O jogo mora em pacotes próprios (`docs/arquipelago.md`); aqui só fica a porta 
   NOME pelo id e tira quem não está na lista; Auth fora ou resposta fora do contrato → 502.
   `arquipelagoCasaDoIrmao` (GET `:id` uuid) é repasse. As duas sem cache; `/irmaos` e
   `/irmaos/<uuid>/casa` no host (`caminhoDoJogo`). `arquipelagoPermissoesDaFamilia`
-  (GET/PUT, corpo pequeno) é repasse. `arquipelagoCliente` (GET
+  (GET/PUT, corpo pequeno) é repasse. Desde 16/12/2026 (permissões por criança) repassa
+  `?porCrianca=1` e o `perfilId` do corpo, e tira do corpo o `porCrianca` devolvido (lê até 8 KB;
+  o resto precisa caber em 1 KB, o teto do gateway). `arquipelagoCliente` (GET
   `/api/arquipelago/cliente/:arquivo`) repassa o cliente compilado na mesma origem, só nomes do
   build (`.js`, `.js.map`, `.glb`, `.json`), com o IP de quem pediu e só os cabeçalhos de cache.
   Desafios (27/10/2026): `arquipelagoDesafios` (GET, `?ilha=` conferida), `arquipelagoDesafio`

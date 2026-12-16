@@ -418,6 +418,19 @@ export type LiveSessionSummary = Omit<LiveSession, 'plan'> & {
   occurrenceState?: LiveOccurrenceState
   /** Some occurrence of this lesson has a published, ready recording. */
   recordingPublished?: boolean
+  /**
+   * "encontro N de M" (Mesa da família, lote 4): a posição do encontro na turma, a partir de 1, pela
+   * ordem dos encontros. Ausente com o members anterior.
+   */
+  encounterNumber?: number
+  /** Quantos encontros a turma tem (o M de "encontro N de M"). Ausente com o members anterior. */
+  encounterCount?: number
+  /**
+   * "Você esteve" (Mesa da família, lote 4): só na agenda do ADULTO (`GET /members/live/catalog`,
+   * a vaga dele numa turma adulta), se ele esteve neste encontro (`liveSessionAttendance`). `null` =
+   * ainda não se sabe. Ausente na agenda da criança, na vitrine da família e no Admin.
+   */
+  attended?: boolean | null
 }
 export interface LiveRecordingSummary {
   occurrenceId: string

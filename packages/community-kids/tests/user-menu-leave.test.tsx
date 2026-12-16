@@ -4,7 +4,7 @@ import { UserMenu } from '../src/components/kids/user-menu'
 import type { SessionUserWithAvatar } from '../src/lib/types'
 
 /**
- * O "Sair deste aparelho?" vai ao `<body>` por portal (10/10/2026). Montado dentro do menu, o
+ * O "Esquecer este aparelho?" vai ao `<body>` por portal (10/10/2026). Montado dentro do menu, o
  * diálogo herdava o empilhamento da barra lateral (ou da de cima) e ficava POR BAIXO do rodapé
  * fixo da aula: a criança via os botões da aula por cima da pergunta.
  */
@@ -36,12 +36,12 @@ describe('sair deste aparelho', () => {
     )
     expect(document.body.querySelector('[role="dialog"]')).toBeNull()
     fireEvent.click(screen.getByRole('button', { name: 'Conta' }))
-    fireEvent.click(screen.getByRole('button', { name: 'Sair' }))
-    const dialog = screen.getByRole('dialog', { name: 'Sair deste aparelho?' })
+    fireEvent.click(screen.getByRole('button', { name: 'Esquecer este aparelho' }))
+    const dialog = screen.getByRole('dialog', { name: 'Esquecer este aparelho?' })
     expect(container.contains(dialog)).toBe(false)
     const overlay = dialog.closest('.sz-overlay')
     expect(overlay?.parentElement).toBe(document.body)
     fireEvent.click(screen.getByRole('button', { name: 'Continuar aqui' }))
-    expect(screen.queryByRole('dialog', { name: 'Sair deste aparelho?' })).toBeNull()
+    expect(screen.queryByRole('dialog', { name: 'Esquecer este aparelho?' })).toBeNull()
   })
 })

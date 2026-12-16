@@ -4,7 +4,7 @@ import { BilheteFlow } from '../src/components/familia/school/bilhete-flow'
 import { ChildSchoolPanel } from '../src/components/familia/school/child-school-panel'
 import { SchoolAgreements } from '../src/components/familia/school/school-agreements'
 import { SchoolFamilySection } from '../src/components/familia/school/school-family-home'
-import { SchoolProgressFilter } from '../src/components/familia/school/school-progress-filter'
+import { FALHOU, lido } from '../src/lib/home-data'
 import { TICKET_STORAGE_KEY } from '../src/lib/school-ticket'
 
 /**
@@ -137,7 +137,7 @@ describe('o bilhete (F1 a F3)', () => {
     expect(screen.getByRole('heading', { name: 'A escola não vê' })).toBeTruthy()
     await screen.findByText('Desligada pela escola')
     expect(screen.getByRole('link', { name: 'Ir para Minha família' }).getAttribute('href')).toBe(
-      `/minha-familia/crianca/${child}?aba=escola`,
+      `/minha-familia/crianca/${child}?onde=escola`,
     )
   })
 
@@ -434,65 +434,71 @@ describe('a aba Escola (F5) e os combinados', () => {
     expect(screen.queryByText(/A escola não desliga a conversa agora/) === null).toBe(true)
   })
 
-  test('o filtro do Progresso: Na escola não inventa número e leva à aba Escola', () => {
-    const opened: string[] = []
-    render(
-      <SchoolProgressFilter name="Theo" onOpenSchool={() => opened.push('escola')}>
-        <p>progresso de casa</p>
-      </SchoolProgressFilter>,
-    )
-    expect(screen.getByText('progresso de casa')).toBeTruthy()
-    fireEvent.click(screen.getByRole('button', { name: 'Na escola' }))
-    // Revisão do C3: o progresso que existe continua na tela, embaixo da frase.
-    expect(screen.queryByText('progresso de casa') !== null).toBe(true)
-    expect(screen.getByText(/no tablet da escola entram no mesmo progresso/)).toBeTruthy()
-    fireEvent.click(screen.getByRole('button', { name: 'Ver a aba Escola' }))
-    expect(opened).toEqual(['escola'])
-  })
-
-  test('C3: o tablet grava no mesmo perfil; nenhuma frase diz que a escola fica de fora', () => {
-    render(
-      <SchoolProgressFilter name="Theo" onOpenSchool={() => {}}>
-        <p>progresso junto</p>
-      </SchoolProgressFilter>,
-    )
-    expect(
-      screen.getByText(/junta o que Theo faz em casa e as aulas feitas no tablet/),
-    ).toBeTruthy()
-    expect(screen.queryByText(/contam o que Theo faz em casa/)).toBe(null)
-    // "Em casa" não finge separar: diz que ainda não dá. Revisão do C3: e não esconde o progresso
-    // que existe (do perfil da família ligado à escola e do perfil assumido da escola).
-    fireEvent.click(screen.getByRole('button', { name: 'Em casa' }))
-    expect(screen.getByText('Ainda não dá para separar o que Theo fez em casa.')).toBeTruthy()
-    expect(screen.getByText(/O progresso abaixo junta o que Theo faz em casa/)).toBeTruthy()
-    expect(screen.queryByText('progresso junto') !== null).toBe(true)
-    expect(screen.queryByRole('button', { name: 'Ver tudo' }) === null).toBe(true)
-    expect(screen.queryByText(/não entram nas habilidades/) === null).toBe(true)
-  })
+  // O filtro "Em casa | Na escola" virou parte da Semana da criança (Mesa da família, lote 3):
+  // links que levam a `?onde=escola`, provados em `tests/crianca-pagina.test.tsx`. A frase do C3
+  // (o tablet grava no mesmo perfil) segue lá.
 })
 
-describe('o Início da família só com a escola (F7)', () => {
-  test('a semana na escola, o que ele tem pela escola e o cartão comum, sem nada da escola nele', async () => {
-    on('GET', `/api/familia/children/${child}/escola/recados`, () =>
-      Response.json({ threads: [thread] }),
-    )
-    on('GET', '/api/familia/children-stats', () => Response.json({ children: [] }))
+describe('o Início da família só com a escola (F7, prancha InicioEscola)', () => {
+  test('o cartão da criança, as atividades, o recado, o que a escola vê e o pacote comum', () => {
+    const now = new Date('2027-03-10T15:00:00.000Z')
     render(
       <SchoolFamilySection
-        items={[{ id: child, name: 'Bruno Tavares', photoUrl: null, school }]}
+        now={now}
+        items={[
+          {
+            id: child,
+            name: 'Bruno Tavares',
+            photoUrl: null,
+            band: 'inventor',
+            school,
+            recado: lido({
+              body: 'O que o jogo precisa esquecer quando recomeça?',
+              createdAt: '2027-03-09T14:02:00.000Z',
+              className: '5º ano B',
+            }),
+          },
+        ]}
       />,
     )
-    expect(screen.getByRole('heading', { name: 'A semana de Bruno' })).toBeTruthy()
-    expect(screen.getByText('A Chave do Farol · aula 3: A luz do farol')).toBeTruthy()
-    await screen.findByText('"O que o jogo precisa esquecer quando recomeça?"')
-    expect(screen.getByRole('heading', { name: 'O que Bruno tem pela escola' })).toBeTruthy()
-    const card = screen.getByRole('heading', { name: 'Sistema Zero Família' }).closest('section')
-    if (!card) throw new Error('o cartão do Família não apareceu')
-    // O cartão comum não usa nada do que a escola sabe do aluno.
-    expect(card.textContent?.includes('Bruno')).toBe(false)
-    expect(card.textContent?.includes('Escola Ipê')).toBe(false)
-    expect(within(card).getByRole('link', { name: 'Conhecer' }).getAttribute('href')).toBe(
-      '/aprender',
+    const card = within(screen.getByRole('article', { name: 'Bruno' }))
+    expect(card.getByRole('link', { name: 'Em casa' }).getAttribute('href')).toBe(
+      `/minha-familia/crianca/${child}`,
     )
+    expect(card.getByText('Na escola').getAttribute('aria-current')).toBe('true')
+    // Sem atividade recebida nesta semana: as abertas, sem dizer o que a criança fez.
+    expect(card.getByRole('heading', { name: 'Atividades abertas da escola' })).toBeTruthy()
+    expect(card.getByText('A Chave do Farol · aula 3')).toBeTruthy()
+    expect(card.queryByText(/Feita|feitas/) === null).toBe(true)
+    expect(card.getByText('“O que o jogo precisa esquecer quando recomeça?”')).toBeTruthy()
+    expect(card.getByText('Só leitura · ontem')).toBeTruthy()
+    expect(card.getByText('Prof. da turma 5º ano B')).toBeTruthy()
+    expect(screen.getByRole('heading', { name: 'O que a escola vê' })).toBeTruthy()
+    expect(
+      screen.getByRole('link', { name: 'Decidir o que a escola pode saber' }).getAttribute('href'),
+    ).toBe(`/minha-familia/crianca/${child}?aba=autorizacoes`)
+    const pacote = screen.getByRole('heading', { name: 'O pacote da família' }).closest('section')
+    if (!pacote) throw new Error('o cartão do pacote não apareceu')
+    // O cartão do pacote é o comum: o preço do quadro único e nada do que a escola sabe do aluno.
+    expect(pacote.textContent?.includes('R$ 297')).toBe(true)
+    expect(pacote.textContent?.includes('R$ 3.190 por 12 meses')).toBe(true)
+    expect(pacote.textContent?.includes('Bruno')).toBe(false)
+    expect(pacote.textContent?.includes('Escola Ipê')).toBe(false)
+    expect(
+      within(pacote).getByRole('link', { name: 'Ver o que vem no pacote' }).getAttribute('href'),
+    ).toBe('/pacote')
+  })
+
+  test('o recado que não carregou diz isso; sem recado, o bloco sai', () => {
+    const now = new Date('2027-03-10T15:00:00.000Z')
+    const base = { id: child, name: 'Bruno Tavares', photoUrl: null, band: null, school }
+    const { unmount } = render(
+      <SchoolFamilySection now={now} items={[{ ...base, recado: FALHOU }]} />,
+    )
+    expect(screen.getByText('Não deu para ler os recados da professora agora.')).toBeTruthy()
+    unmount()
+    render(<SchoolFamilySection now={now} items={[{ ...base, recado: lido(null) }]} />)
+    expect(screen.queryByText('Recado da professora') === null).toBe(true)
+    expect(screen.queryByText(/Não deu para ler/) === null).toBe(true)
   })
 })

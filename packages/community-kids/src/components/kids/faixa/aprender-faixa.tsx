@@ -40,6 +40,7 @@ import { cn } from '@/lib/cn'
 import { fromTrack } from '@/lib/course-return'
 import { areaColor } from '../band-tracks/track-parts'
 import { cenaComposta } from '../faisca/cena-art'
+import { AprenderFaisca } from '../faisca/faisca-aprender'
 import { corDa, type FaiscaParte } from '../faisca/faisca-parts'
 import type { ParaFazerLook } from '../para-fazer/para-fazer'
 
@@ -280,6 +281,14 @@ function hrefDoBotao(track: LearnerTrackView): string {
   )
 }
 
+/** A capa da trilha: a do próximo item por fazer; sem ela, a primeira capa que a trilha tiver. */
+export function capaDaTrilha(track: Pick<LearnerTrackView, 'items'>): string | null {
+  const proximo = track.items.find((item) => !item.done)
+  return (
+    proximo?.coverImageUrl ?? track.items.find((item) => item.coverImageUrl)?.coverImageUrl ?? null
+  )
+}
+
 function Barra({
   done,
   total,
@@ -325,6 +334,62 @@ function TrilhaCartao({
   const area = areaName(track.areaSlug, catalog)
   const acao = trackAction(track)
   const proxima = proximaEtapa(track)
+  if (look.kind === 'faixa') {
+    // Da Faísca ao Inventor (14/12/2026): a capa em cima, o nome, a frase, a barra e o botão azul.
+    const capa = capaDaTrilha(track)
+    const tom = areaColor(track.areaSlug)
+    return (
+      <li className={cn(p.carta, 'flex flex-col overflow-hidden')}>
+        <div
+          className="relative h-40 shrink-0"
+          style={{ background: `color-mix(in oklab, ${tom} 14%, white)` }}
+        >
+          {capa ? (
+            <img src={capa} alt="" className="size-full object-contain p-3" />
+          ) : (
+            <span aria-hidden className="grid size-full place-items-center" style={{ color: tom }}>
+              <Icone className="size-16" strokeWidth={2} />
+            </span>
+          )}
+          {p.ouvir ? (
+            <ZappyOuvirButton
+              textos={[track.name, etapasFalada(track.done, track.total), proxima ?? '']}
+              className="fx-ouvir absolute top-3 right-3"
+            />
+          ) : null}
+        </div>
+        <div className="flex flex-1 flex-col gap-3 p-5">
+          <div className="flex min-w-0 flex-col gap-1">
+            <Link
+              href={`/trilhas/${track.id}`}
+              prefetch={false}
+              className="sz-display text-2xl leading-tight [overflow-wrap:anywhere]"
+            >
+              {track.name}
+            </Link>
+            {track.objective ? (
+              <p className="m-0 line-clamp-1 font-bold text-(--sz-ink-muted)">{track.objective}</p>
+            ) : null}
+          </div>
+          <div className="flex items-center gap-3">
+            <Barra done={track.done} total={track.total} />
+            <b className="whitespace-nowrap text-(--sz-ink-muted) text-sm">
+              {etapasLine(track.done, track.total)}
+            </b>
+          </div>
+          <Link
+            href={hrefDoBotao(track)}
+            prefetch={false}
+            className={cn(p.botao, 'mt-auto w-full')}
+            style={corDa('inicio')}
+          >
+            <Play className="size-5" fill="currentColor" aria-hidden />
+            {acao}
+          </Link>
+        </div>
+      </li>
+    )
+  }
   return (
     <li className={cn(p.carta, 'flex flex-col gap-3 p-5')}>
       <div className="flex items-start gap-3">
@@ -366,7 +431,6 @@ function TrilhaCartao({
         href={hrefDoBotao(track)}
         prefetch={false}
         className={cn('mt-auto', acao === 'Continuar' ? p.botao : p.botaoBranco)}
-        style={acao === 'Continuar' && look.kind === 'faixa' ? corDa('inicio') : undefined}
       >
         {acao === 'Continuar' ? <Play className="size-5" fill="currentColor" aria-hidden /> : null}
         {acao}
@@ -392,35 +456,40 @@ function TrilhaDestaque({
   const area = areaName(track.areaSlug, catalog)
   const acao = trackAction(track)
   const proxima = proximaEtapa(track)
-  const rotulo = [acao === 'Continuar' ? 'Em andamento' : 'Sua trilha', area]
-    .filter(Boolean)
-    .join(' · ')
-  if (look.kind === 'faixa')
+  if (look.kind === 'faixa') {
+    // O banner verde (14/12/2026): o nome da trilha em cima, a próxima etapa grande, a barra, o
+    // botão branco e, à direita, a capa da próxima etapa.
+    const proximo = track.items.find((item) => !item.done) ?? null
+    const capa = capaDaTrilha(track)
     return (
       <li
-        className="relative flex flex-wrap items-start gap-5 rounded-[1.875rem] p-6 text-white md:col-span-full"
+        className="relative flex flex-col-reverse overflow-hidden rounded-[1.875rem] text-white md:col-span-full md:flex-row"
         style={{
           ...corDa('aprender'),
           background: 'var(--fx-cor)',
           boxShadow: '0 8px 0 var(--fx-degrau)',
         }}
       >
-        <span
-          aria-hidden
-          className="fx-peca size-20 shrink-0 rounded-[1.4rem]"
-          style={{ color: 'var(--fx-cor)' }}
-        >
-          <Icone className="size-10" strokeWidth={2.25} />
-        </span>
-        <div className="flex min-w-0 flex-[1_1_18rem] flex-col gap-2.5">
-          <span className="font-black text-sm uppercase tracking-[0.1em] opacity-90">{rotulo}</span>
-          <Link
-            href={`/trilhas/${track.id}`}
-            prefetch={false}
-            className="sz-display text-3xl leading-tight md:text-4xl"
-          >
-            {track.name}
-          </Link>
+        <div className="flex min-w-0 flex-1 flex-col gap-3 p-6 md:p-8">
+          <div className="flex items-center gap-3 pr-28 md:pr-0">
+            <span
+              aria-hidden
+              className="fx-peca size-12 shrink-0 rounded-[1rem]"
+              style={{ color: 'var(--fx-cor)' }}
+            >
+              <Icone className="size-6" strokeWidth={2.25} />
+            </span>
+            <Link
+              href={`/trilhas/${track.id}`}
+              prefetch={false}
+              className="font-black text-sm uppercase tracking-[0.1em] opacity-95 [overflow-wrap:anywhere]"
+            >
+              {track.name}
+            </Link>
+          </div>
+          <span className="sz-display text-3xl leading-tight [overflow-wrap:anywhere] md:text-4xl">
+            {proximo?.title ?? track.name}
+          </span>
           <div className="flex max-w-[34rem] items-center gap-3">
             <Barra
               done={track.done}
@@ -430,7 +499,6 @@ function TrilhaDestaque({
             />
             <b className="whitespace-nowrap">{etapasLine(track.done, track.total)}</b>
           </div>
-          {proxima ? <p className="m-0 font-extrabold">{proxima}</p> : null}
           <Link
             href={hrefDoBotao(track)}
             prefetch={false}
@@ -440,14 +508,25 @@ function TrilhaDestaque({
             {acao}
           </Link>
         </div>
+        {capa ? (
+          <div className="h-44 shrink-0 bg-white/15 md:h-auto md:w-[40%] md:max-w-[26rem]">
+            <img src={capa} alt="" className="size-full object-cover" />
+          </div>
+        ) : null}
         {p.ouvir ? (
           <ZappyOuvirButton
-            textos={[track.name, etapasFalada(track.done, track.total), proxima ?? '']}
-            className="fx-ouvir shrink-0"
+            textos={[
+              track.name,
+              proximo?.title ?? '',
+              etapasFalada(track.done, track.total),
+              proxima ?? '',
+            ]}
+            className="fx-ouvir absolute top-4 right-4"
           />
         ) : null}
       </li>
     )
+  }
   return (
     <li
       className={cn(p.carta, 'flex flex-col-reverse overflow-hidden md:col-span-full lg:flex-row')}
@@ -738,6 +817,9 @@ export function AprenderLista({
   /** O destaque "Para fazer" (`ParaFazerDestaque`), ou nada. */
   paraFazer?: ReactNode
 }) {
+  // A Faísca tem a página própria (canvas "Aprender da Faísca", 15/12/2026).
+  if (look.kind === 'faixa' && look.visual === 'faisca')
+    return <AprenderFaisca view={view} catalog={catalog} pedidos={paraFazer} />
   const p = pecas(look)
   const adulto = band === 'realizador'
   const { destaque, demais } = aprenderTrilhas(view)
@@ -749,6 +831,47 @@ export function AprenderLista({
     : faixa
       ? `Trilhas da faixa ${bandName(faixa, catalog)}`
       : 'Trilhas'
+  if (look.kind === 'faixa' && (destaque || desafios.length)) {
+    // Da Faísca ao Inventor (14/12/2026): o banner da trilha em andamento sozinho, em cima, e as
+    // outras em "Outras trilhas".
+    const outras = demais.length + desafios.length > 0
+    return (
+      <div className="flex flex-col gap-8">
+        {paraFazer}
+        {destaque ? (
+          <ul aria-label="Sua trilha agora" className="m-0 list-none p-0">
+            <TrilhaDestaque track={destaque} catalog={catalog} look={look} adulto={adulto} />
+          </ul>
+        ) : null}
+        {outras ? (
+          <section aria-labelledby="aprender-trilhas" className="flex flex-col gap-4">
+            <h2 id="aprender-trilhas" className={p.secao}>
+              {destaque ? 'Outras trilhas' : tituloTrilhas}
+            </h2>
+            <ul
+              className={cn(
+                'm-0 grid list-none gap-5 p-0 md:grid-cols-2',
+                look.visual === 'faisca' ? null : 'xl:grid-cols-3',
+              )}
+            >
+              {demais.map((track) => (
+                <TrilhaCartao key={track.id} track={track} catalog={catalog} look={look} />
+              ))}
+              {desafios.map((desafio) => (
+                <DesafioCartao
+                  key={desafio.trackId}
+                  desafio={desafio}
+                  catalog={catalog}
+                  look={look}
+                />
+              ))}
+            </ul>
+          </section>
+        ) : null}
+        <ParaRelembrar view={view} catalog={catalog} look={look} />
+      </div>
+    )
+  }
   return (
     <div className="flex flex-col gap-8">
       {paraFazer}
@@ -780,25 +903,38 @@ export function AprenderLista({
         </p>
       )}
 
-      {view.review.length ? (
-        <Lista
-          id="aprender-relembrar"
-          titulo="Para relembrar"
-          frase="Trilhas das faixas de antes. Abertas para rever quando quiser."
-          look={look}
-        >
-          {view.review.map((track) => (
-            <LinhaCompacta
-              key={track.id}
-              href={`/trilhas/${track.id}`}
-              icone={<Route className="size-5" />}
-              titulo={track.name}
-              faixa={track.ageBand ? `Faixa ${bandName(track.ageBand, catalog)}` : null}
-              feitos={{ done: track.done, total: track.total }}
-            />
-          ))}
-        </Lista>
-      ) : null}
+      <ParaRelembrar view={view} catalog={catalog} look={look} />
     </div>
+  )
+}
+
+function ParaRelembrar({
+  view,
+  catalog,
+  look,
+}: {
+  view: LearnerTracksView
+  catalog: AgeBandsCatalog | null
+  look: ParaFazerLook
+}) {
+  if (!view.review.length) return null
+  return (
+    <Lista
+      id="aprender-relembrar"
+      titulo="Para relembrar"
+      frase="Trilhas das faixas de antes. Abertas para rever quando quiser."
+      look={look}
+    >
+      {view.review.map((track) => (
+        <LinhaCompacta
+          key={track.id}
+          href={`/trilhas/${track.id}`}
+          icone={<Route className="size-5" />}
+          titulo={track.name}
+          faixa={track.ageBand ? `Faixa ${bandName(track.ageBand, catalog)}` : null}
+          feitos={{ done: track.done, total: track.total }}
+        />
+      ))}
+    </Lista>
   )
 }

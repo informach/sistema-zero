@@ -206,6 +206,8 @@ export interface CatalogCourseView {
   title: string
   subtitle: string | null
   coverImageUrl: string | null
+  /** Quem apresenta o curso (Mesa da família, lote 4); só nos cursos do adulto. Opcional: members antigo não manda. */
+  presenterName?: string | null
   hasAccess: boolean
   /** Dificuldade do curso — opcional p/ tolerar members antigo. */
   level?: CourseLevelSlug
@@ -298,6 +300,13 @@ export interface CertificateView {
    * e o PDF sai sem a carga.
    */
   workloadHours?: number | null
+  /**
+   * Quem apresenta o curso e quantas aulas no ar ele tem hoje (Mesa da família, lote 4). Só na
+   * lista do próprio adulto; `null` = sem quem apresenta ou curso fora do catálogo. Opcionais: um
+   * members anterior não manda.
+   */
+  presenterName?: string | null
+  lessonCount?: number | null
 }
 
 /** Resposta da emissão: registro + config do bloco. */
@@ -368,6 +377,8 @@ export interface MyCourseView {
   title: string
   subtitle: string | null
   coverImageUrl: string | null
+  /** Quem apresenta o curso (Mesa da família, lote 4); só nos cursos do adulto. Opcional: members antigo não manda. */
+  presenterName?: string | null
   /** Dificuldade do curso — opcional p/ tolerar members antigo. */
   level?: CourseLevelSlug
   /** Eixo 2D/3D — opcional p/ tolerar members antigo (ausente ≙ `2d`). */
@@ -378,6 +389,12 @@ export interface MyCourseView {
   progress: CourseProgress
   /** Atalho seguro do card: última aula acessada, ou a próxima liberada se a última travou. */
   continueLessonId: string | null
+  /** Primeira ida ao ar (ISO). Ausente = members antigo; nula = sem data. */
+  publishedAt?: string | null
+  /** Faixa do curso (nula = sem faixa). Ausente = members antigo. */
+  ageBand?: string | null
+  /** "Para todas as idades". Ausente = members antigo. */
+  allAges?: boolean
 }
 
 export interface LessonOutlineView {
@@ -479,6 +496,9 @@ export interface CourseDetailView {
   subtitle: string | null
   description: string | null
   coverImageUrl: string | null
+  /** Quem apresenta o curso (Mesa da família, lote 4); só nos cursos do adulto. Opcional: members antigo não manda. */
+  presenterName?: string | null
+  presenterPhotoUrl?: string | null
   /** Dificuldade do curso — opcional p/ tolerar members antigo. */
   level?: CourseLevelSlug
   /** Eixo 2D/3D — opcional p/ tolerar members antigo (ausente ≙ `2d`). */
@@ -508,6 +528,8 @@ export interface CourseContentPreviewView {
   subtitle: string | null
   description: string | null
   coverImageUrl: string | null
+  presenterName?: string | null
+  presenterPhotoUrl?: string | null
   audience: 'kids' | 'adult'
   access: AccessView
   progress: null
@@ -526,6 +548,7 @@ export interface CourseCollectionPreviewEntry {
   subtitle: string | null
   description: string | null
   coverImageUrl: string | null
+  presenterName?: string | null
   audience: 'kids' | 'adult'
   level: string
   track: string
@@ -1530,6 +1553,8 @@ export interface ChildStatsView {
 /** Preferência do report semanal dos pais (opt-out por CONTA). */
 export interface ParentReportPrefsView {
   disabled: boolean
+  /** Próximo envio do resumo (ISO); `null` desligado ou sem envio no ambiente. Ausente com members antigo. */
+  nextSendAt?: string | null
 }
 
 /**

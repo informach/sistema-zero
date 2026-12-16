@@ -1,0 +1,321 @@
+import { afterEach, expect, mock, test } from 'bun:test'
+import { FAISCA_BASICO_ACTIVITIES } from '@sistemazero/core/activity-games/catalog'
+import { ACTIVITY_INTERACTION_VERSION } from '@sistemazero/core/activity-interactions'
+import { cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react'
+import { forwardRef, type ReactNode } from 'react'
+import { PLAYER_IDS, playerView } from './activity-player-view'
+
+const { FAISCA_PACE } = await import(
+  '@sistemazero/member-shell/components/activity-library/games/faisca-game-kit'
+)
+// O barquinho conta junto antes de responder: aqui, depressa.
+FAISCA_PACE.count = 5
+
+// A tela de jogo da Faísca na tentativa (proposta "A tela é o jogo"): a barra, a festa de cada
+// rodada, a gaveta do adulto, o Sair que guarda e a tela de fim com a próxima parada.
+const pushes: string[] = []
+mock.module('next/navigation', () => ({
+  useRouter: () => ({ push: (url: string) => pushes.push(url), refresh() {} }),
+}))
+mock.module('next/link', () => ({
+  default: ({
+    href,
+    children,
+    prefetch: _prefetch,
+    ...rest
+  }: {
+    href: string
+    children: ReactNode
+    prefetch?: boolean
+  }) => (
+    <a href={href} {...rest}>
+      {children}
+    </a>
+  ),
+}))
+mock.module('@/components/kids/mascot', () => ({ KidsMascot: () => null }))
+mock.module('server-only', () => ({}))
+mock.module('@sistemazero/studio/player', () => ({
+  StudioProjectPlayer: forwardRef<HTMLIFrameElement, { title: string }>(function Fake(props, ref) {
+    return <iframe ref={ref} title={props.title} />
+  }),
+}))
+mock.module('@sistemazero/studio/project-validation', () => ({
+  sanitizeProjectForHost: (project: unknown) => project,
+}))
+const { AttemptPlayer } = await import(
+  '../../src/app/(app)/bibliotecas/tentativa/[attemptId]/attempt-player'
+)
+
+const originalFetch = globalThis.fetch
+type Call = { url: string; method: string; body: unknown }
+function network(read: (call: Call) => Response) {
+  const calls: Call[] = []
+  globalThis.fetch = Object.assign(
+    async (input: RequestInfo | URL, init?: RequestInit) => {
+      const call = {
+        url: String(input),
+        method: init?.method ?? 'GET',
+        body: init?.body ? JSON.parse(String(init.body)) : null,
+      }
+      calls.push(call)
+      return read(call)
+    },
+    { preconnect: originalFetch.preconnect },
+  )
+  return calls
+}
+afterEach(() => {
+  cleanup()
+  globalThis.fetch = originalFetch
+  pushes.length = 0
+})
+
+const barquinhoDoCatalogo = FAISCA_BASICO_ACTIVITIES[1]
+if (!barquinhoDoCatalogo) throw new Error('Sem o barquinho no catálogo.')
+const barquinho = barquinhoDoCatalogo
+const stepId = (index: number) => `9a000000-0000-4000-8000-00000000000${index + 1}`
+const base = playerView()
+const content = {
+  ...base.content,
+  title: barquinho.title,
+  startingInstructions: 'Os sapos vão pular para o barco. Você adivinha quantos ficam?',
+  steps: barquinho.rounds.map((round, index) => ({
+    id: stepId(index),
+    title: `Rodada ${index + 1}`,
+    learnerDocument: base.content.steps[0]?.learnerDocument,
+    workspace: {
+      kind: 'interactive' as const,
+      interaction: {
+        version: ACTIVITY_INTERACTION_VERSION,
+        kind: 'faisca_game' as const,
+        prompt: round.prompt,
+        hints: round.hints,
+        config: round.config,
+      },
+    },
+    criterionIds: [],
+    assets: [],
+  })),
+}
+function gameView(done: number, state: 'in_progress' | 'paused' | 'completed' = 'in_progress') {
+  return playerView({
+    attempt: {
+      ...base.attempt,
+      state,
+      version: 3 + done,
+      completedAt: state === 'completed' ? '2027-02-01T13:20:00.000Z' : null,
+      completionMode: state === 'completed' ? ('independent' as const) : null,
+    },
+    activityTitle: barquinho.title,
+    content: content as never,
+    steps: content.steps.map((step, index) => ({
+      stepId: step.id,
+      stage: 'create' as const,
+      latestRevision: 0,
+      done: index < done,
+    })),
+    checks: [],
+    interactions: [],
+    missing: content.steps.slice(done).map((step) => ({
+      kind: 'interactive_response' as const,
+      stepId: step.id,
+      criterionId: null,
+    })),
+  })
+}
+const attemptUrl = `/api/bibliotecas/tentativas/${PLAYER_IDS.attempt}`
+
+test('a rodada vira tela de jogo: barra com estrelas, festa, adulto na gaveta e Sair que guarda', async () => {
+  const calls = network(({ url, method, body }) => {
+    if (method === 'POST' && url.endsWith('/interactions')) {
+      const view = gameView(1)
+      return Response.json({
+        ...view,
+        interactions: [
+          {
+            stepId: stepId(0),
+            state: (body as { state: unknown }).state,
+            result: 'passed',
+            feedback: 'Isso! Três e mais dois dá cinco sapos.',
+            summary: '',
+            withSupport: false,
+            recordedAt: '2027-02-01T13:05:00.000Z',
+          },
+        ],
+      })
+    }
+    if (method === 'POST' && url.endsWith('/pause')) return Response.json(gameView(1, 'paused'))
+    return Response.json(gameView(0))
+  })
+  render(<AttemptPlayer attemptId={PLAYER_IDS.attempt} />)
+  const rodadas = await screen.findByRole('navigation', { name: 'Rodadas' })
+  expect(within(rodadas).getAllByRole('button')).toHaveLength(3)
+  expect(within(rodadas).getByRole('button', { name: 'Rodada 1, agora' })).toBeTruthy()
+  // O cabeçalho de atividade sai: sem "Pausar", sem "Em andamento".
+  expect(screen.queryByRole('button', { name: 'Pausar' })).toBeNull()
+  expect(screen.queryByText('Em andamento')).toBeNull()
+
+  // Como no canvas: tocar a carta mostra os sapos pulando, conta junto e já responde.
+  expect(screen.queryByRole('button', { name: 'Conferir' })).toBeNull()
+  fireEvent.click(screen.getByRole('button', { name: '5' }))
+  const festa = await screen.findByRole('dialog', { name: 'Rodada 1 feita' })
+  // A festa fala a frase da rodada (a devolutiva do acerto), não uma frase de prêmio.
+  expect(festa.textContent).toContain('Isso! Três e mais dois dá cinco sapos.')
+  expect(festa.textContent).not.toContain('Você ganhou uma estrela!')
+  fireEvent.click(within(festa).getByRole('button', { name: 'Próxima rodada' }))
+  await waitFor(() => expect(screen.queryByRole('dialog', { name: 'Rodada 1 feita' })).toBeNull())
+  expect(screen.getByRole('button', { name: 'Rodada 1, feita' })).toBeTruthy()
+  expect(screen.getByRole('button', { name: 'Rodada 2, agora' })).toBeTruthy()
+
+  fireEvent.click(screen.getByRole('button', { name: 'Para o adulto' }))
+  const adulto = screen.getByRole('dialog', { name: 'Para o adulto' })
+  expect(adulto.textContent).toContain('Juntar e retirar')
+  expect(adulto.textContent).toContain('1 de 3 rodadas feitas')
+  fireEvent.click(within(adulto).getByRole('button', { name: 'Fechar' }))
+
+  fireEvent.click(screen.getByRole('button', { name: 'Voltar ao mapa da trilha' }))
+  const sair = screen.getByRole('dialog', { name: /Quer parar agora\?/ })
+  fireEvent.click(within(sair).getByRole('button', { name: 'Parar e guardar' }))
+  await waitFor(() => expect(pushes).toEqual([`/bibliotecas/${PLAYER_IDS.library}`]))
+  expect(calls.some((call) => call.method === 'POST' && call.url === `${attemptUrl}/pause`)).toBe(
+    true,
+  )
+  expect(calls.filter((call) => call.url.endsWith('/resume'))).toHaveLength(0)
+})
+
+test('uma pausa indisponível não sai do jogo e a nova tentativa só pausa', async () => {
+  let pauses = 0
+  const calls = network(({ url }) => {
+    if (!url.endsWith('/pause')) return Response.json(gameView(1))
+    if (++pauses === 1)
+      return Response.json({ error: { message: 'Não deu para pausar.' } }, { status: 503 })
+    return Response.json(gameView(1, 'paused'))
+  })
+  render(<AttemptPlayer attemptId={PLAYER_IDS.attempt} />)
+  const parar = async () => {
+    fireEvent.click(await screen.findByRole('button', { name: 'Voltar ao mapa da trilha' }))
+    fireEvent.click(screen.getByRole('button', { name: 'Parar e guardar' }))
+  }
+  await parar()
+  await screen.findByText('Não deu para pausar.')
+  expect(pushes).toHaveLength(0)
+  await parar()
+  await waitFor(() => expect(pushes).toHaveLength(1))
+  expect(pauses).toBe(2)
+  expect(calls.filter((call) => call.url.endsWith('/resume'))).toHaveLength(0)
+})
+
+test('uma resposta automática indisponível permite repetir a mesma operação sem refazer a jogada', async () => {
+  const enviados: unknown[] = []
+  network(({ url, method, body }) => {
+    if (method !== 'POST' || !url.endsWith('/interactions')) return Response.json(gameView(0))
+    enviados.push(body)
+    if (enviados.length === 1)
+      return Response.json(
+        { error: { code: 'ACTIVITY_UNAVAILABLE', message: 'Tente novamente.' } },
+        { status: 503 },
+      )
+    return Response.json(gameView(1))
+  })
+  render(<AttemptPlayer attemptId={PLAYER_IDS.attempt} />)
+  fireEvent.click(await screen.findByRole('button', { name: '5' }))
+  fireEvent.click(await screen.findByRole('button', { name: 'Tentar de novo' }))
+  await screen.findByRole('dialog', { name: 'Rodada 1 feita' })
+  expect(enviados).toHaveLength(2)
+  expect(enviados[1]).toEqual(enviados[0])
+  expect(screen.queryByRole('button', { name: 'Tentar de novo' })).toBeNull()
+})
+
+test('a última estrela conclui e abre o fim com a próxima parada da trilha', async () => {
+  const id = (n: number) => `9b000000-0000-4000-8000-${String(n).padStart(12, '0')}`
+  const items = FAISCA_BASICO_ACTIVITIES.map((activity) => ({
+    activityId: activity.number === 2 ? PLAYER_IDS.activity : id(activity.number),
+    revisionId: PLAYER_IDS.revision,
+    number: activity.number,
+    title: activity.title,
+    publishedAt: '2026-12-15T00:00:00.000Z',
+    variants: [{ id: PLAYER_IDS.variant, title: 'Jogar' }],
+    levels: null,
+  }))
+  const restarts: unknown[] = []
+  const calls = network(({ url, method, body }) => {
+    if (url.includes('/acervo/')) return Response.json({ items, hasMore: false, nextCursor: null })
+    if (url === '/api/bibliotecas/tentativas')
+      return Response.json([
+        {
+          attemptId: id(101),
+          activityId: id(1),
+          libraryId: PLAYER_IDS.library,
+          activityTitle: 'x',
+          state: 'completed',
+          sharedSessionId: null,
+          updatedAt: '2026-12-15T00:00:00Z',
+        },
+      ])
+    if (method === 'POST' && url.endsWith('/complete'))
+      return Response.json(gameView(3, 'completed'))
+    if (method === 'POST' && url.endsWith('/restarts')) {
+      restarts.push(body)
+      if (restarts.length === 1)
+        return Response.json({ error: { message: 'Tente jogar de novo.' } }, { status: 503 })
+      const fresh = gameView(0)
+      return Response.json({ ...fresh, attempt: { ...fresh.attempt, id: id(900) } })
+    }
+    return Response.json(gameView(3))
+  })
+  render(<AttemptPlayer attemptId={PLAYER_IDS.attempt} />)
+  // As três rodadas feitas (a festa só aparece no acerto): o "Ver as estrelas" conclui.
+  fireEvent.click(await screen.findByRole('button', { name: 'Ver as estrelas' }))
+  await screen.findByRole('heading', { name: 'Você fez o jogo todo!' })
+  expect(calls.some((call) => call.method === 'POST' && call.url.endsWith('/complete'))).toBe(true)
+  const proxima = await screen.findByRole('link', { name: /Próxima parada · 3/ })
+  expect(proxima.textContent).toContain('A balança das maçãs')
+  expect(proxima.getAttribute('href')).toBe(
+    `/bibliotecas/atividade/${id(3)}?revisao=${PLAYER_IDS.revision}&biblioteca=${PLAYER_IDS.library}`,
+  )
+  expect(screen.getByText('2 de 13 paradas')).toBeTruthy()
+  expect(screen.getByRole('link', { name: 'Voltar ao mapa' }).getAttribute('href')).toBe(
+    `/bibliotecas/${PLAYER_IDS.library}`,
+  )
+  // Jogar de novo começa outra tentativa e vai direto à rodada 1 (sem passar pela abertura).
+  fireEvent.click(screen.getByRole('button', { name: 'Jogar de novo' }))
+  expect((await screen.findByRole('alert')).textContent).toContain('Tente jogar de novo.')
+  expect(pushes).toHaveLength(0)
+  fireEvent.click(screen.getByRole('button', { name: 'Jogar de novo' }))
+  await waitFor(() => expect(pushes).toEqual([`/bibliotecas/tentativa/${id(900)}`]))
+  expect(restarts).toHaveLength(2)
+  expect(restarts[1]).toEqual(restarts[0])
+  expect(calls.some((call) => call.method === 'POST' && call.url.endsWith('/restarts'))).toBe(true)
+})
+
+test('um jogo guardado com Parar e guardar volta jogando', async () => {
+  const calls = network(({ url, method }) =>
+    method === 'POST' && url.endsWith('/resume')
+      ? Response.json(gameView(1))
+      : Response.json(gameView(1, 'paused')),
+  )
+  render(<AttemptPlayer attemptId={PLAYER_IDS.attempt} />)
+  await screen.findByRole('navigation', { name: 'Rodadas' })
+  await waitFor(() =>
+    expect(calls.some((call) => call.method === 'POST' && call.url.endsWith('/resume'))).toBe(true),
+  )
+  // Ao reabrir, nenhuma festa da rodada que já estava feita.
+  expect(screen.queryByRole('dialog', { name: /feita/ })).toBeNull()
+})
+
+test('quem reabre uma partida pausada pode tentar retomar após indisponibilidade', async () => {
+  let resumes = 0
+  network(({ url }) => {
+    if (!url.endsWith('/resume')) return Response.json(gameView(1, 'paused'))
+    if (++resumes === 1)
+      return Response.json({ error: { message: 'Não deu para retomar.' } }, { status: 503 })
+    return Response.json(gameView(1))
+  })
+  render(<AttemptPlayer attemptId={PLAYER_IDS.attempt} />)
+  await screen.findByText('Não deu para retomar.')
+  fireEvent.click(screen.getByRole('button', { name: 'Retomar o jogo' }))
+  await waitFor(() => expect(screen.queryByText('Retomar o jogo')).toBeNull())
+  expect(resumes).toBe(2)
+  expect(screen.getByRole('button', { name: 'Rodada 2, agora' })).toBeTruthy()
+})

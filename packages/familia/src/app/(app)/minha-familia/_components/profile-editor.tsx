@@ -27,7 +27,7 @@ import { ParentAgeRegularization } from './parent-age-regularization'
 import { ParentShell } from './parent-shell'
 import { archiveProfile, RemoveProfileDialog, showProfileActionError } from './remove-profile'
 
-/** O recado para a página da criança viaja no endereço (lido e apagado por ela, `child-client`). */
+/** O recado para a página da criança viaja no endereço (lido e apagado por ela, `crianca-pagina`). */
 function comAviso(href: string, aviso: 'fala-entrar' | 'fala-nao-gravou'): string {
   return `${href}${href.includes('?') ? '&' : '?'}aviso=${aviso}`
 }
@@ -232,7 +232,7 @@ function ProfileEditorForTarget({
             setBusy(false)
             return
           }
-          navigate(comAviso(childHref(criado.profile.id, 'aparelhos'), 'fala-entrar'))
+          navigate(comAviso(childHref(criado.profile.id, 'limites'), 'fala-entrar'))
           return
         }
         if (!current.current) return
@@ -261,7 +261,7 @@ function ProfileEditorForTarget({
           return
         }
         // Criança nova: o passo seguinte é o acesso nos aparelhos. Edição: fica no perfil.
-        const destino = childHref(result.profile.id, existing ? 'perfil' : 'aparelhos')
+        const destino = childHref(result.profile.id, existing ? 'perfil' : 'limites')
         navigate(falaNaoGravou ? comAviso(destino, 'fala-nao-gravou') : destino)
       } catch (error) {
         if (error instanceof StudyRequestError && error.code === 'PROFILE_AGE_RESTRICTED')
@@ -319,6 +319,7 @@ function ProfileEditorForTarget({
         busy={busy}
         showGuideHint={showGuideHint}
         voiceAvailable={voiceAvailable}
+        embedded={embedded}
         onCancel={() => navigate(back)}
         onSave={save}
         onArchive={() => setRemoving(true)}

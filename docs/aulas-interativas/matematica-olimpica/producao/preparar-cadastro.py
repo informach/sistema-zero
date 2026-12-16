@@ -48,6 +48,17 @@ def prepare():
             for file in sorted((folder / kind / 'importacao').glob('*.json')):
                 manifest = read(file)
                 slug = manifest['library']['slug']
+                # Os arquivos 01 da Faísca continuam no repositório como histórico, não como parte da v2.
+                if slug in (
+                    'matematica-faisca-basico',
+                    'matematica-faisca-intermediario',
+                    'matematica-faisca-avancado',
+                ):
+                    current = next(i for i in read(folder / kind / 'composicao.json') if i['id'] == slug)
+                    if file.name not in current['arquivos']:
+                        continue
+                    if manifest['contentVersion'] != current['versaoDoConteudo']:
+                        raise ValueError(f'Versão da biblioteca diverge: {slug}')
                 group = libraries.setdefault(slug, {'slug': slug, 'title': manifest['library']['title'], 'profile': course['band'], 'kind': kind, 'files': [], 'items': 0})
                 group['files'].append(relative(file))
                 group['items'] += len(manifest['activities'])

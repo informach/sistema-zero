@@ -30,12 +30,21 @@ export class GuardianCoverageService {
     },
   ) {}
 
-  async coverage(input: GuardianCoverageRequest): Promise<GuardianCoverageResponse> {
+  /**
+   * `detail.viaDigitalCatalog` (só em processo, Mesa da família, lote 4): o coberto diz se alguma
+   * concessão que cobre é o catálogo digital da família. A rota S2S nunca pede (leitores estritos).
+   */
+  async coverage(
+    input: GuardianCoverageRequest,
+    detail: { viaDigitalCatalog?: boolean } = {},
+  ): Promise<GuardianCoverageResponse> {
     const request = GuardianCoverageRequestSchema.parse(input)
     const profiles: ProfileCoverage[] = [],
       deadlines = new Map<string, number>()
     for (const profileId of request.profileIds)
-      profiles.push(await this.one(request, profileId, deadlines))
+      profiles.push(
+        await this.one(request, profileId, deadlines, detail.viaDigitalCatalog === true),
+      )
     const now = this.deps.clock().getTime()
     return {
       profiles: profiles.map((profile) => {
@@ -119,6 +128,7 @@ export class GuardianCoverageService {
     request: GuardianCoverageRequest,
     profileId: string,
     deadlines: Map<string, number>,
+    viaDigitalCatalog = false,
   ): Promise<ProfileCoverage> {
     try {
       const authorized = await authorizeGuardianAction(this.deps.guardian, this.deps.clock, {
@@ -150,6 +160,13 @@ export class GuardianCoverageService {
           profileId,
           sourceGrantIds: coverage.sourceGrantIds,
           validUntil: new Date(validUntil).toISOString(),
+          ...(viaDigitalCatalog
+            ? {
+                viaDigitalCatalog: coverage.grants.some(
+                  (evidence) => evidence.grant.resource.kind === 'digital_catalog',
+                ),
+              }
+            : {}),
         }
       }
       return coverage.state === 'unavailable'

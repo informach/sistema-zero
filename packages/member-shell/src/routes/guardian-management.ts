@@ -2,6 +2,7 @@ import { VersionSchema } from '@sistemazero/core/contracts'
 import { GuardedProfilePageSchema } from '@sistemazero/core/family-identity'
 import {
   AcceptGuardianInvitationSchema,
+  GuardianInvitationAcceptedSchema,
   GuardianInvitationIssuedSchema,
   GuardianInvitationPreviewSchema,
   GuardianInvitationTokenSchema,
@@ -32,10 +33,6 @@ type Context = { params: Promise<{ id: string }> }
 type Gateway = (path: string, options: CallOpts) => Promise<GatewayResponse>
 const VersionReceipt = z.strictObject({ version: VersionSchema }),
   GuardReceipt = z.strictObject({ authorizationVersion: VersionSchema }),
-  AcceptReceipt = z.strictObject({
-    profileId: IdentityUuidSchema,
-    authorizationVersion: VersionSchema,
-  }),
   RevokeBody = z.strictObject({ expectedVersion: VersionSchema, requestId: IdentityUuidSchema }),
   PreviewBody = z.strictObject({ token: GuardianInvitationTokenSchema })
 
@@ -156,6 +153,7 @@ export function createGuardianManagementRoutes(deps: {
             {
               signal: request.signal,
               timeoutMs: 15000,
+              headers: { 'x-family-view-version': '2' },
               query: {
                 limit: input.limit,
                 guardiansAfter: input.guardiansAfter,
@@ -225,7 +223,8 @@ export function createGuardianManagementRoutes(deps: {
                 request,
                 '/auth/profile-guardian-invitations/accept',
                 { method: 'POST', body: parsed.data },
-                AcceptReceipt,
+                // Mesa da família, lote 3: o link de várias crianças devolve também `profiles`.
+                GuardianInvitationAcceptedSchema,
               )
             : invalid()
         }),

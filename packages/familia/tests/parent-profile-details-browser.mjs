@@ -39,6 +39,7 @@ const profileId = '44444444-aaaa-4444-8444-444444444444',
   }
 let mode = 'canonical',
   releaseControls,
+  controlReads = 0,
   consentReads = 0,
   writes = 0
 const ageTerms = {
@@ -114,13 +115,16 @@ await runFamiliaComponentBrowser(
         if (mode === 'unknown404') return send({ error: { code: 'NOT_FOUND' } }, 404)
         return send(details)
       }
-      if (url.pathname.endsWith('/controls'))
+      if (url.pathname.endsWith('/controls')) {
+        controlReads += 1
+        if (controlReads > 1) return send({ controls })
         return await new Promise((resolve) => {
           releaseControls = () => {
             send({ controls })
             resolve()
           }
         })
+      }
       if (url.pathname.endsWith('/usage')) return send({}, 503)
       if (url.pathname.endsWith('/consents')) {
         consentReads += 1
@@ -194,23 +198,38 @@ await runFamiliaComponentBrowser(
       await page.setViewportSize({ width, height: 1000 })
       await capture(`cadastro-legado-${width}.png`)
     }
-    await page.goto(`${origin}/?view=limits`)
-    await page.getByText('Abrindo os limites…', { exact: true }).waitFor()
-    await page.getByText('Câmera na oficina', { exact: true }).click()
+    // A página da criança (Mesa da família, lote 3): a aba Autorizações chega lida do servidor; o
+    // texto da autorização só é lido quando a pessoa abre "Ler o texto", e nada é gravado sem a
+    // decisão explícita.
+    await page.goto(`${origin}/minha-familia/crianca/${profileId}?aba=autorizacoes`)
+    await page.getByRole('heading', { name: 'Tudo o que Lua pode fazer', exact: true }).waitFor()
+    assert.equal(consentReads, 0)
+    await page.getByRole('button', { name: /^Ler o texto/ }).click()
     await page.getByText(text, { exact: true }).waitFor()
     await page.getByRole('checkbox').check()
     assert.equal(consentReads, 1)
     for (const width of [1280, 768, 390, 320]) {
       await page.setViewportSize({ width, height: 1000 })
+      const heading = page.getByRole('heading', { name: 'Lua', exact: true, level: 1 })
+      assert.ok(
+        await heading.evaluate((element) => {
+          const line = Number.parseFloat(getComputedStyle(element).lineHeight)
+          return element.clientHeight <= Math.ceil(line)
+        }),
+        `Nome curto quebrado em mais de uma linha em ${width}px`,
+      )
       await capture(`autorizacoes-members-pendente-${width}.png`)
     }
-    assert.equal(typeof releaseControls, 'function')
-    releaseControls()
-    await page.getByRole('switch', { name: /Deixar Lua conversar com o Zappy/ }).waitFor()
     assert.equal(await page.getByRole('checkbox').isChecked(), true)
     assert.equal(consentReads, 1)
     assert.equal(writes, 0)
     assert.equal(ageWrites, 1)
     await capture('autorizacoes-preservadas.png')
+    // As chaves chegam lidas do servidor: a aba Limites não pede as chaves de novo.
+    await page.goto(`${origin}/minha-familia/crianca/${profileId}?aba=limites`)
+    await page.getByRole('switch', { name: /Deixar Lua conversar com o Zappy/ }).waitFor()
+    assert.equal(controlReads, 0)
+    assert.equal(typeof releaseControls, 'undefined')
+    assert.equal(writes, 0)
   },
 )

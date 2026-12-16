@@ -4,7 +4,9 @@ import { compileStatements } from '../../../generators/js'
 import { parseJS } from '../../../parsers/js'
 import { gameTwoDRuntime } from '../../game-2d/runtime'
 import { cenaVivaExtension } from '..'
+import { CENA_READY_ART, svgDataUrl } from '../art'
 import {
+  cenaRuntimeArtUrl,
   cenaViva3DRuntime,
   cenaVivaRuntime,
   cenaVivaRuntimeForVariant,
@@ -41,6 +43,7 @@ interface CenaApi {
       tamanho: number
       cara: string
       desenho: number
+      virado: boolean
     }[]
   }
 }
@@ -134,9 +137,26 @@ describe('motor da Cena Viva', () => {
     // - 58.681: o jeito do Explorador (L8, 11/12/2026): a linha de cada passo e o aviso das linhas
     //   que rodam (o bloco aceso), o Começo, o número das estrelas, o nome embaixo dos botões e o
     //   selo "Repetindo: vez N de M". Tudo dorme sem a dica do Estúdio. Teto de 59.500 (1,4%).
+    // - 66.947: as figuras novas do Pensa Faísca (15/12/2026: sapo, cachorro, pássaro, robô,
+    //   foguete e a lagoa), que o palco precisa desenhar quando a ideia vira cena no Estúdio.
+    //   Teto de 67.800 (1,3%).
+    // - 68.224: a proposta do canvas da Faísca (L1 a L4, 15/12/2026). A faixa e o + saíram do
+    //   jogo (65.550 depois do L2); voltaram o guia da Faísca (bloco aceso, Começo, rastro), a casa
+    //   de destino acesa ao arrastar, a estrela que voa ao placar e a estrela grande do fim.
+    //   Teto de 69.250 (1,5%).
+    // - 72.053: os itens que faltavam do canvas (15/12/2026): o halo e o balão de quem age (as
+    //   figuras dos blocos, sem o cabeçalho do SVG repetido), o tremor da casa ocupada e o
+    //   "encaixou". Teto de 73.150 (1,5%).
+    // - 72.252: o palco escuro do canvas "Cena Viva: blocos e palco redesenhados" (15/12/2026):
+    //   botões, estrelas, tabuleiro na cena inteira com a grade tracejada e a casa dourada. Mesmo
+    //   teto.
+    // - 72.589: o Andar até 5 casas e o bloco Virar (16/12/2026: o espelho do personagem nas
+    //   duas vistas). Mesmo teto.
+    // - 69.984: os personagens prontos olham para o lado (16/12/2026, "olhos para o lado": a arte
+    //   cresceu) e a arte entra no motor pelo endereço curto (`cenaRuntimeArtUrl`). Mesmo teto.
     expect(cenaVivaRuntime.startsWith(gameTwoDRuntime)).toBe(true)
     const layer = cenaVivaRuntime.length - gameTwoDRuntime.length
-    expect(layer).toBeLessThanOrEqual(59_500)
+    expect(layer).toBeLessThanOrEqual(73_150)
     expect(layer).toBeGreaterThanOrEqual(19_000)
   })
 
@@ -178,6 +198,43 @@ describe('motor da Cena Viva', () => {
     expect(where(api, 'pronta:gato')).toEqual([4, 1])
     advance(1000)
     expect(api.estado().rodando).toBe(0)
+  })
+
+  test('anda até 5 casas: a largura inteira do palco (16/12/2026)', () => {
+    const api = boot(
+      scene(
+        script('comecar', 'pronta:gato', '', 'eu.andar("esquerda", 1); eu.andar("direita", 5);'),
+      ),
+    )
+    advance(5000)
+    expect(where(api, 'pronta:gato')).toEqual([5, 2])
+  })
+
+  test('a arte pronta no motor tem o endereço curto e é a mesma imagem (16/12/2026)', () => {
+    for (const art of CENA_READY_ART) {
+      for (const svg of [art.svg, art.svg2].filter((s): s is string => !!s)) {
+        const url = cenaRuntimeArtUrl(svg)
+        expect(url.startsWith('data:image/svg+xml;charset=utf-8,')).toBe(true)
+        expect(/[\s"<>#]/.test(url)).toBe(false)
+        const back = decodeURIComponent(url.slice(url.indexOf(',') + 1)).replace(/'/g, '"')
+        expect(back).toBe(svg)
+        expect(cenaVivaRuntime.includes(JSON.stringify(url))).toBe(true)
+      }
+    }
+    expect(cenaRuntimeArtUrl("<svg a='1'/>")).toBe(svgDataUrl("<svg a='1'/>"))
+  })
+
+  test('virar espelha o personagem; virar de novo desfaz; o começo desvira (16/12/2026)', () => {
+    const uma = boot(scene(script('comecar', 'pronta:gato', '', 'eu.virar();')))
+    expect(uma.estado().personagens[0]?.virado).toBe(false)
+    advance(2000)
+    expect(uma.estado().personagens[0]?.virado).toBe(true)
+    expect(where(uma, 'pronta:gato')).toEqual([1, 2])
+    uma.disposeAll()
+    delete win.SZCenaViva
+    const duas = boot(scene(script('comecar', 'pronta:gato', '', 'eu.virar(); eu.virar();')))
+    advance(2000)
+    expect(duas.estado().personagens[0]?.virado).toBe(false)
   })
 
   test('na borda o personagem para (não sai do palco)', () => {

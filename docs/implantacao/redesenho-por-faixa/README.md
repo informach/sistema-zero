@@ -26,7 +26,7 @@ resumo:
 
 | Tela | Faísca | Explorador | Construtor |
 | --- | --- | --- | --- |
-| Início | R (falta "Outros cursos" e avisos de baixo) | R (idem) | R (idem) |
+| Início | R (falta avisos de baixo; "Outros cursos" virou "Últimos lançamentos" em 14/12/2026) | R (idem) | R (idem) |
 | Aprender | P (só topo e trilha principal) | P | P |
 | Trilha | R (perde "Nesta trilha você vai") | R (idem) | R (idem) |
 | Desafio da faixa seguinte | I | I | I |

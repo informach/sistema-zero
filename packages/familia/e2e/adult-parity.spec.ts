@@ -23,8 +23,8 @@ test.beforeEach(async ({ page }) => {
 test('adult enters as the account, sees persisted progress and the Realizador band tools', async ({
   page,
 }) => {
-  await page.goto('/progresso')
-  await expect(page.getByRole('heading', { name: 'Seu progresso', exact: true })).toBeVisible()
+  await page.goto('/aprender/percurso')
+  await expect(page.getByRole('heading', { name: 'Seu percurso', exact: true })).toBeVisible()
   const progress = await page.evaluate(async () => {
     const response = await fetch('/api/members/gamification/me')
     return { status: response.status, body: await response.json() }
@@ -40,4 +40,24 @@ test('adult enters as the account, sees persisted progress and the Realizador ba
     const status = await page.evaluate(async (url) => (await fetch(url)).status, path)
     expect(status, path).toBe(200)
   }
+})
+
+test('a página da família alcança as três operações de perfil pelo BFF', async ({ page }) => {
+  // Dados inválidos param no contrato do shell sem alterar a criança usada pela suíte.
+  const statuses = await page.evaluate(async () => {
+    const send = async (path: string, method: string) =>
+      (
+        await fetch(path, {
+          method,
+          headers: { 'content-type': 'application/json' },
+          body: method === 'DELETE' ? undefined : '{}',
+        })
+      ).status
+    return Promise.all([
+      send('/api/profiles', 'POST'),
+      send('/api/profiles/id-invalido', 'PATCH'),
+      send('/api/profiles/id-invalido', 'DELETE'),
+    ])
+  })
+  expect(statuses).toEqual([400, 400, 400])
 })

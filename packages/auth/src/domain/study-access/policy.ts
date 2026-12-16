@@ -15,7 +15,11 @@ export const STUDY_GRANT_RETENTION_MS = 90 * 24 * 60 * 60 * 1000
 /** Falhas por chave (IP no resgate, conta na emissão) dentro da janela de 10 minutos. */
 export const STUDY_ATTEMPT_LIMIT = 10
 export const STUDY_ATTEMPT_WINDOW_MS = 10 * 60 * 1000
-export const STUDY_DURATIONS = [0, 7, 30, 90] as const
+// Este prazo é renovado somente em uma entrada autorizada, inclusive pelo PIN.
+export const CONTINUOUS_STUDY_DAYS = 365
+export const STUDY_PIN_LIMIT = 5
+export const STUDY_PIN_LOCK_MS = 10 * 60 * 1000
+export const STUDY_DURATIONS = [0, 7, 30, 90, CONTINUOUS_STUDY_DAYS] as const
 export type StudyDuration = (typeof STUDY_DURATIONS)[number]
 const CODE_ALPHABET = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'
 
@@ -29,7 +33,7 @@ export function createStudyCode(): string {
 }
 
 export function studyAccessExpiresAt(days: number, now = new Date()): Date {
-  if (days !== 0 && days !== 7 && days !== 30 && days !== 90)
+  if (days !== 0 && days !== 7 && days !== 30 && days !== 90 && days !== CONTINUOUS_STUDY_DAYS)
     throw new ValidationError('Prazo de acesso inválido')
   if (days !== 0) return new Date(now.getTime() + days * 86_400_000)
   // O dia do produto é São Paulo (UTC-3); não depende do fuso do servidor ou do aparelho.

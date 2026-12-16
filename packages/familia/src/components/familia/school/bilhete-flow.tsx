@@ -6,6 +6,7 @@ import { Check, Info } from 'lucide-react'
 import Link from 'next/link'
 import { useEffect, useRef, useState } from 'react'
 import { ConfirmIdentityForm } from '@/app/(app)/minha-familia/confirmar/confirm-form'
+import { childHref } from '@/app/(app)/minha-familia/parent-routes'
 import { AuthAlert, Field, inputClass, LiveMessage } from '@/components/community/auth/auth-fields'
 import { firstName } from '@/lib/child-school'
 import { cn } from '@/lib/cn'
@@ -644,7 +645,7 @@ export function BilheteFlow({
               Fazer outro bilhete
             </button>
             <Link
-              href={`/minha-familia/crianca/${encodeURIComponent(done.profileId)}?aba=escola`}
+              href={childHref(done.profileId, 'semana', undefined, { onde: 'escola' })}
               className="sz-btn min-h-12 px-6"
             >
               Ir para Minha família

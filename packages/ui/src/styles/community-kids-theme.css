@@ -61,4 +61,29 @@
   --sz-community-lilac: var(--sz-lilac);
   --sz-community-pink-surface: var(--sz-pink-surface);
   --sz-community-yellow-surface: var(--sz-yellow-surface);
+
+  /* A mesa da Família (15/12/2026): moldura, chão e tom das partes. NÃO seguem a cor escolhida */
+  --sz-community-familia-chao: var(--sz-familia-chao);
+  --sz-community-familia-chao-2: var(--sz-familia-chao-2);
+  --sz-community-familia-linha: var(--sz-familia-linha);
+  --sz-community-familia-linha-2: var(--sz-familia-linha-2);
+  --sz-community-familia-marinho: var(--sz-familia-marinho);
+  --sz-community-familia-marinho-2: var(--sz-familia-marinho-2);
+  --sz-community-familia-marinho-tinta: var(--sz-familia-marinho-tinta);
+  --sz-community-familia-marinho-suave: var(--sz-familia-marinho-suave);
+  --sz-community-familia-estrela: var(--sz-familia-estrela);
+  --sz-community-familia-estrela-suave: var(--sz-familia-estrela-suave);
+  --sz-community-parte-familia: var(--sz-parte-familia);
+  --sz-community-parte-familia-suave: var(--sz-parte-familia-suave);
+  --sz-community-parte-aprender: var(--sz-parte-aprender);
+  --sz-community-parte-aprender-suave: var(--sz-parte-aprender-suave);
+  --sz-community-parte-criar: var(--sz-parte-criar);
+  --sz-community-parte-criar-suave: var(--sz-parte-criar-suave);
+  --sz-community-parte-comunidade: var(--sz-parte-comunidade);
+  --sz-community-parte-comunidade-suave: var(--sz-parte-comunidade-suave);
+  --sz-community-parte-conta: var(--sz-parte-conta);
+  --sz-community-parte-conta-suave: var(--sz-parte-conta-suave);
+  --sz-community-estado-ok-suave: var(--sz-estado-ok-suave);
+  --sz-community-estado-erro: var(--sz-estado-erro);
+  --sz-community-estado-erro-suave: var(--sz-estado-erro-suave);
 }

@@ -1,5 +1,50 @@
 # CLAUDE.md — @sistemazero/auth
 
+## Um convite para várias crianças e o `acceptedAt` (16/12/2026, Mesa da família, lote 3)
+
+- **Emitir:** `POST /auth/profile-guardian-invitations` aceita `profileIds` (1 a 10, sem repetir) no
+  lugar de `profileId` (o BFF antigo continua com `profileId`; os dois juntos = 400). Com mais de
+  uma criança, `GuardianInvitationService.issueGroup` cria UM convite por criança com a régua de
+  sempre (`issueChild` no repositório: autoridade do principal em CADA criança, e-mail diferente do
+  emissor, permissões contidas nas do emissor, 7 dias) e os amarra numa linha de
+  `guardian_invitation_groups` (migration `0063`, tabela nova com `invitation_ids uuid[]`, segredo
+  só como sha256). O segredo de cada convite por criança é sorteado e descartado: só o do grupo abre
+  o aceite. O `requestId` de cada criança é derivado (`groupChildRequestId`, uuid do sha256 de
+  `requestId` + perfil). `replaces` só no convite de uma criança. Tudo numa transação: uma criança
+  recusada desfaz o grupo inteiro (`GroupRefused`). Resposta: a de sempre (o convite da primeira) +
+  `invitations: [{profileId, invitationId, version}]` (só quando veio `profileIds`).
+- **Prévia e aceite:** o `tokenHash` que não é de um convite avulso é procurado nos grupos. A
+  prévia exige que cada criança passe e devolve `profiles` (a validade é a menor). O aceite trava
+  as contas e os perfis em ordem, aceita cada convite pela régua do avulso (`acceptChild`) e cria
+  as guardas juntas; uma criança indisponível = nenhuma guarda. Resposta:
+  `{profileId, authorizationVersion, profiles: [{profileId, authorizationVersion}]}`. O convite de
+  uma criança retirado depois da emissão fica de fora do aceite; todos retirados = indisponível.
+- **Gestão:** `readManagement` devolve `guardians[].acceptedAt` (`accepted_at` da guarda, senão
+  `starts_at`).
+- Provas: `tests/unit/guardian-invitation-group.test.ts` e os quatro casos "Mesa da família, lote
+  3" de `tests/db/family-identity.test.ts` (opt-in).
+
+## Todas as autorizações da criança e o "antes e agora" (16/12/2026, Mesa da família, lote 3)
+
+- **`GET /auth/profiles/:id/consents/overview`** (`parent-consents.routes.ts`, gateway
+  `auth-profile-consent-overview`): só a sessão do responsável (o suporte recebe 403, como no
+  `/changes`). `DrizzleConsentRepository.overview` repete a porta da conferência: SID atual,
+  `manage_consents` no começo e no fim, perfil ativo com custódia `family_account` ou
+  `recovery_pending` (senão `PROFILE_NOT_FOUND`), RR readonly e janela de 2 s. A montagem é pura
+  (`domain/consents/consent-overview.ts`, `buildConsentOverview`, com o mesmo
+  `resolveCurrentConsent`). Aplicações: a plataforma, cada `workshop_session`/`institution` com
+  alguma decisão e cada escola em que a criança está (`institution_links` ativo do perfil ou
+  `institution_learner_profiles` sem fim). Finalidades: as que têm texto publicado para aquele tipo
+  ou alguma decisão ali. O nome da escola sai do crachá ou do bilhete mais recente
+  (`institution_name`); a oficina fica só com o tipo (o Auth não sabe o nome dela). Quem decidiu é
+  `you`/`other_guardian`/`support`, nunca a identidade do outro responsável.
+- **`versionChange` da revisão** ganhou `previousTextBody`, `previousPublishedAt` e `publishedAt`
+  (opcionais no core). O texto antigo continua em `consent_policies` (a versão substituída vira
+  `withdrawn`, nunca é apagada); só sai quando o hash guardado e o da decisão conferem, senão `null`.
+- Sem migration. Provas: `tests/unit/consent-overview.test.ts`, o bloco da leitura agregada em
+  `tests/integration/http-server.test.ts` e dois casos "Mesa da família, lote 3" em
+  `tests/db/family-identity.test.ts` (opt-in).
+
 ## A junção do perfil da escola no da família (lote M do Sistema Zero Escola, 08/12/2026)
 
 Desenho e limites: `docs/implantacao/escola/README.md`, "Lote M". O Auth coordena.

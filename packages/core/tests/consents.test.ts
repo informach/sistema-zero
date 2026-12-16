@@ -347,3 +347,118 @@ describe('"O que mudou nesta versão" (Realizador, 12/12/2026)', () => {
     ).toHaveLength(1)
   })
 })
+
+describe('Mesa da família, lote 3 (16/12/2026)', () => {
+  const baseReview = {
+    selection,
+    policy: {
+      id: policy.id,
+      purpose: policy.purpose,
+      contextKind: policy.contextKind,
+      policyVersion: 'ai-v2',
+      textVersion: 'ai-text-v2',
+      textSha256: policy.textSha256,
+      textBody: 'Texto novo.',
+      changeSummary: 'Agora outras crianças podem copiar o jogo.',
+    },
+    ownDecision: null,
+    effective: { state: 'pending', reason: 'missing_consent' },
+    custody: 'family_account',
+    blockedByGeneralDecision: false,
+    reauthenticationRequired: false,
+    canAllow: true,
+  }
+  const change = {
+    previousPolicyVersion: 'ai-v1',
+    previousTextVersion: 'ai-text-v1',
+    changeSummary: 'Agora outras crianças podem copiar o jogo.',
+  }
+
+  test('o "antes e agora" é opcional: sem os campos novos continua valendo (Auth antigo)', async () => {
+    const { ParentConsentReviewSchema: schema } = await import('../src/consents')
+    expect(schema.safeParse({ ...baseReview, versionChange: change }).success).toBe(true)
+    const full = schema.parse({
+      ...baseReview,
+      versionChange: {
+        ...change,
+        previousTextBody: '  Texto antigo.  ',
+        previousPublishedAt: '2026-08-01T12:00:00.000Z',
+        publishedAt: '2026-12-01T12:00:00.000Z',
+      },
+    })
+    expect(full.versionChange?.previousTextBody).toBe('Texto antigo.')
+    expect(
+      schema.safeParse({
+        ...baseReview,
+        versionChange: { ...change, previousTextBody: null, previousPublishedAt: null },
+      }).success,
+    ).toBe(true)
+    for (const extra of [
+      { previousPublishedAt: 'ontem' },
+      { previousTextBody: '' },
+      { previousText: 'campo desconhecido' },
+    ])
+      expect(
+        schema.safeParse({ ...baseReview, versionChange: { ...change, ...extra } }).success,
+      ).toBe(false)
+  })
+
+  test('leitura agregada: linhas estritas, estado coerente e sem linha repetida', async () => {
+    const { CONSENT_PURPOSE_LABELS, CONSENT_PURPOSES, ParentConsentOverviewSchema } = await import(
+      '../src/consents'
+    )
+    expect(Object.keys(CONSENT_PURPOSE_LABELS).sort()).toEqual([...CONSENT_PURPOSES].sort())
+    const item = {
+      purpose: 'live_camera',
+      purposeLabel: CONSENT_PURPOSE_LABELS.live_camera,
+      context: { kind: 'workshop_session', sessionId: randomUUID() },
+      contextName: null,
+      state: 'withdrawn',
+      effective: { state: 'pending', reason: 'missing_consent' },
+      policy: {
+        id: policy.id,
+        policyVersion: 'v1',
+        textVersion: 't1',
+        publishedAt: '2026-08-01T12:00:00.000Z',
+      },
+      lastDecision: {
+        decision: 'withdraw',
+        decidedAt: '2026-12-01T12:00:00.000Z',
+        decidedBy: 'you',
+        policyVersion: 'v1',
+        textVersion: 't1',
+      },
+      ownDecision: null,
+      versionChanged: false,
+      blockedByGeneralDecision: false,
+    }
+    const school = {
+      ...item,
+      purpose: 'learning_followup',
+      purposeLabel: CONSENT_PURPOSE_LABELS.learning_followup,
+      context: { kind: 'institution', institutionId: randomUUID() },
+      contextName: 'Escola Sol Nascente',
+      state: 'allowed',
+      effective: { state: 'allowed', reason: 'current_consent' },
+      lastDecision: { ...item.lastDecision, decision: 'allow', decidedBy: 'other_guardian' },
+    }
+    expect(
+      ParentConsentOverviewSchema.safeParse({ profileId, items: [item, school] }).success,
+    ).toBe(true)
+    for (const broken of [
+      { ...item, state: 'pending' },
+      { ...item, contextName: 'Oficina' },
+      { ...item, blockedByGeneralDecision: true },
+      { ...item, versionChanged: true },
+      { ...item, lastDecision: { ...item.lastDecision, decidedBy: randomUUID() } },
+      { ...item, userId: randomUUID() },
+      { ...school, effective: { state: 'allowed', reason: 'missing_consent' } },
+    ])
+      expect(ParentConsentOverviewSchema.safeParse({ profileId, items: [broken] }).success).toBe(
+        false,
+      )
+    expect(ParentConsentOverviewSchema.safeParse({ profileId, items: [item, item] }).success).toBe(
+      false,
+    )
+  })
+})

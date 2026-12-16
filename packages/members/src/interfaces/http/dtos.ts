@@ -6,6 +6,7 @@ import {
 } from '@sistemazero/core/course/certificate'
 import { COURSE_LEARNERS } from '@sistemazero/core/course/learner'
 import { COURSE_MODALITIES } from '@sistemazero/core/course/modality'
+import { MAX_COURSE_PRESENTER_NAME_LENGTH } from '@sistemazero/core/course/presenter'
 import { CONTENT_FINGERPRINT_PATTERN } from '@sistemazero/core/creations'
 import {
   HELP_COLLECTION_ICONS,
@@ -964,6 +965,14 @@ const CourseBodyProperties = {
   subtitle: NULLABLE_TEXT,
   description: NULLABLE_TEXT,
   coverImageUrl: NULLABLE_URL,
+  // Quem apresenta o curso (Mesa da família, lote 4): o nome (até 80, aparado e com os espaços
+  // juntos na rota; vazio limpa) e a foto (a régua da capa). AUSENTE PRESERVA no PATCH (build
+  // antigo do Admin não apaga), `null` limpa. ⚠️ Declarados aqui: o `normalize` do Elysia descarta
+  // campo que o schema não conhece.
+  presenterName: t.Optional(
+    t.Union([t.String({ maxLength: MAX_COURSE_PRESENTER_NAME_LENGTH }), t.Null()]),
+  ),
+  presenterPhotoUrl: NULLABLE_URL,
   // Página de vendas (funil): vira `metadata.salesPageUrl` — é para onde o
   // cadeado do catálogo "Todos os cursos" leva quem não tem acesso.
   salesPageUrl: NULLABLE_URL,

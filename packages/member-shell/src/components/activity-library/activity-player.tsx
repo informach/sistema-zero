@@ -14,6 +14,7 @@ import {
   activityLevelsLabel,
 } from '@sistemazero/core/activity-library'
 import { Button } from '@sistemazero/ui/button'
+import { ArrowRight, Star, Trophy } from 'lucide-react'
 import {
   type ComponentType,
   type ReactNode,
@@ -32,6 +33,13 @@ import {
   ActivityRequestError,
   type SavedProject,
 } from './activity-player-api'
+import {
+  FaiscaAdultDrawer,
+  FaiscaExitDialog,
+  FaiscaGameBar,
+  type FaiscaGameChrome,
+  FaiscaRoundWin,
+} from './games/faisca-game-chrome'
 
 export type ActivityWorkspaceProps = Readonly<{
   attemptId: string
@@ -197,6 +205,7 @@ export function ActivityPlayer({
   helpAction,
   onRestarted,
   comoConferiu,
+  game,
 }: Readonly<{
   initial: ActivityPlayerView
   api: ActivityPlayerApi
@@ -206,6 +215,12 @@ export function ActivityPlayer({
   onRestarted?: (attemptId: string) => void
   /** "Como você conferiu?" nas respostas (a faixa Arquiteto); ausente, como sempre. */
   comoConferiu?: { viewerId: string | null }
+  /**
+   * A tela de jogo da Faísca (o Kids): com todas as etapas `faisca_game`, a barra de jogo, a festa
+   * de cada rodada, o Sair que guarda, a gaveta do adulto e a tela de fim no lugar do cabeçalho e
+   * do rodapé de atividade. Ausente, o modo jogo de sempre.
+   */
+  game?: FaiscaGameChrome
 }>) {
   const [view, setView] = useState(initial)
   const [busy, setBusy] = useState(false)
@@ -218,6 +233,11 @@ export function ActivityPlayer({
   const [interactionDirty, setInteractionDirty] = useState(false)
   const [versionConflict, setVersionConflict] = useState(false)
   const [reloadKey, setReloadKey] = useState(0)
+  /** Tela de jogo: a gaveta do adulto ou o Sair abertos, e a rodada que acabou de virar estrela. */
+  const [panel, setPanel] = useState<'adulto' | 'sair' | null>(null)
+  const [win, setWin] = useState<string | null>(null)
+  const restart = useRef<{ key: string; operationId: string } | null>(null)
+  const doneBefore = useRef(new Set(initial.steps.filter((s) => s.done).map((s) => s.stepId)))
   const attempt = view.attempt
   const interactive = view.content.modality === 'interactive'
   const phaseLabel = (phase: Phase) =>
@@ -353,6 +373,16 @@ export function ActivityPlayer({
     }),
   })).filter((group) => group.steps.length > 0)
   const currentPhase = phases.find((group) => group.steps.some(({ item }) => item.id === current))
+  /** Rodadas da Faísca: todas as etapas são jogos; a navegação vira estrelas, sem texto. */
+  const gameMode =
+    view.content.steps.length > 0 &&
+    view.content.steps.every(
+      (item) =>
+        item.workspace.kind === 'interactive' && item.workspace.interaction.kind === 'faisca_game',
+    )
+  const rounds = phases.flatMap((group) => group.steps).sort((a, b) => a.index - b.index)
+  const currentRound = rounds.find((entry) => entry.item.id === current)
+  const nextRound = rounds.find((entry) => !entry.done && entry.item.id !== current)
   const subtitle = [
     ACTIVITY_FORMAT_LABELS[view.content.format],
     view.content.levels ? activityLevelsLabel(view.content.levels) : null,
@@ -381,48 +411,125 @@ export function ActivityPlayer({
     (item) => item.stepId === current && item.kind === 'learner_declaration' && item.criterionId,
   )
 
+  // A tela de jogo da Faísca: só com o host pedindo e com todas as etapas sendo rodadas de jogo.
+  const faisca = gameMode && game ? game : null
+  // A rodada que acabou de passar no Conferir vira a festa (não ao abrir uma tentativa já andada).
+  useEffect(() => {
+    const now = view.steps.filter((entry) => entry.done).map((entry) => entry.stepId)
+    const fresh = now.find((stepId) => !doneBefore.current.has(stepId))
+    doneBefore.current = new Set(now)
+    if (fresh && faisca && OPEN.includes(view.attempt.state)) setWin(fresh)
+  }, [view.steps, view.attempt.state, faisca])
+  // Quem parou e guardou volta jogando: a pausa da tela de jogo se desfaz sozinha ao abrir.
+  // Só a pausa que veio na abertura. A que acabamos de gravar ao sair precisa permanecer.
+  const resumeOnOpen = useRef(initial.attempt.state === 'paused')
+  useEffect(() => {
+    if (!faisca || !resumeOnOpen.current || attempt.state !== 'paused') return
+    resumeOnOpen.current = false
+    void run(() => api.resume(attempt.id, attempt.version))
+  }, [faisca, attempt.state, attempt.id, attempt.version, api, run])
+  const roundsDone = rounds.filter((entry) => entry.done).length
+  const winIndex = win ? rounds.findIndex((entry) => entry.item.id === win) : -1
+  const allDone = rounds.length > 0 && roundsDone === rounds.length
+  const askedNow =
+    workspace?.kind === 'interactive'
+      ? workspace.interaction.prompt
+      : view.content.startingInstructions
+  async function leave(chrome: FaiscaGameChrome) {
+    if (busy) return
+    const shouldPause = open && attempt.state !== 'paused' && !interactionDirty
+    const result = shouldPause ? await run(() => api.pause(attempt.id, attempt.version)) : view
+    setPanel(null)
+    if (result) chrome.onExit()
+  }
+  if (faisca && attempt.state === 'completed')
+    return (
+      <section className="flex flex-col gap-4" aria-labelledby="atividade-titulo">
+        <h1 id="atividade-titulo" className="sr-only">
+          {view.activityTitle}
+        </h1>
+        {faisca.finish(view, {
+          busy,
+          error: message?.tone === 'error' ? message.text : null,
+          playAgain: async () => {
+            if (busy) return
+            // O servidor pode ter criado a nova tentativa antes de a resposta se perder.
+            const key = `${attempt.id}:${attempt.version}`
+            if (restart.current?.key !== key)
+              restart.current = { key, operationId: crypto.randomUUID() }
+            const { operationId } = restart.current
+            const next = await run(() => api.restart(attempt.id, attempt.version, operationId))
+            if (next) onRestarted?.(next.attempt.id)
+          },
+        })}
+      </section>
+    )
+
   return (
     <section className="flex flex-col gap-4" aria-labelledby="atividade-titulo">
-      <header className="flex flex-wrap items-center gap-3">
-        <div className="flex flex-col">
-          <h1
-            id="atividade-titulo"
-            className={
-              interactive
-                ? 'sz-display text-3xl font-bold leading-tight sm:text-4xl'
-                : 'text-2xl font-semibold'
-            }
-          >
+      {faisca ? (
+        <>
+          <h1 id="atividade-titulo" className="sr-only">
             {view.activityTitle}
           </h1>
-          {subtitle ? <p className="text-sm text-muted-foreground">{subtitle}</p> : null}
-        </div>
-        <span
-          className="rounded-full border border-border px-3 py-1 text-sm"
-          data-state={attempt.state}
-        >
-          {chip}
-        </span>
-        <div className="ml-auto flex flex-wrap gap-2">
-          {helpAction}
-          {open ? (
-            <Button
-              variant="outline"
-              className={interactive ? 'min-h-11 rounded-full px-4' : undefined}
-              disabled={busy || (interactionDirty && attempt.state !== 'paused')}
-              onClick={() =>
-                run(() =>
-                  attempt.state === 'paused'
-                    ? api.resume(attempt.id, attempt.version)
-                    : api.pause(attempt.id, attempt.version),
-                )
+          <FaiscaGameBar
+            title={view.activityTitle}
+            stop={faisca.stop}
+            exitLabel={faisca.exitLabel}
+            onExit={() => setPanel('sair')}
+            onAdult={() => setPanel('adulto')}
+            listen={[askedNow]}
+            rounds={rounds.map((entry) => ({
+              id: entry.item.id,
+              done: entry.done,
+              current: entry.item.id === current,
+            }))}
+            onSelect={setCurrent}
+            disabled={busy || interactionDirty}
+          />
+        </>
+      ) : (
+        <header className="flex flex-wrap items-center gap-3">
+          <div className="flex flex-col">
+            <h1
+              id="atividade-titulo"
+              className={
+                interactive
+                  ? 'sz-display text-3xl font-bold leading-tight sm:text-4xl'
+                  : 'text-2xl font-semibold'
               }
             >
-              {attempt.state === 'paused' ? 'Continuar' : 'Pausar'}
-            </Button>
-          ) : null}
-        </div>
-      </header>
+              {view.activityTitle}
+            </h1>
+            {subtitle ? <p className="text-sm text-muted-foreground">{subtitle}</p> : null}
+          </div>
+          <span
+            className="rounded-full border border-border px-3 py-1 text-sm"
+            data-state={attempt.state}
+          >
+            {chip}
+          </span>
+          <div className="ml-auto flex flex-wrap gap-2">
+            {helpAction}
+            {open ? (
+              <Button
+                variant="outline"
+                className={interactive ? 'min-h-11 rounded-full px-4' : undefined}
+                disabled={busy || (interactionDirty && attempt.state !== 'paused')}
+                onClick={() =>
+                  run(() =>
+                    attempt.state === 'paused'
+                      ? api.resume(attempt.id, attempt.version)
+                      : api.pause(attempt.id, attempt.version),
+                  )
+                }
+              >
+                {attempt.state === 'paused' ? 'Continuar' : 'Pausar'}
+              </Button>
+            ) : null}
+          </div>
+        </header>
+      )}
 
       {view.revisionWithdrawn ? (
         <p role="status" className="rounded-2xl border border-border p-3 text-sm">
@@ -441,6 +548,14 @@ export function ActivityPlayer({
         >
           {message.text}
         </p>
+      ) : null}
+      {faisca && attempt.state === 'paused' && !busy && !versionConflict ? (
+        <Button
+          className="min-h-14 rounded-full"
+          onClick={() => run(() => api.resume(attempt.id, attempt.version))}
+        >
+          Retomar o jogo
+        </Button>
       ) : null}
       {interactive && versionConflict ? (
         <div className="flex flex-wrap items-center gap-3 rounded-2xl border border-border bg-card p-4">
@@ -465,7 +580,30 @@ export function ActivityPlayer({
         </div>
       ) : null}
 
-      <nav aria-label="Etapas da atividade" className="flex flex-col gap-2">
+      {gameMode && !faisca ? (
+        <nav aria-label="Rodadas" className="flex flex-wrap items-center justify-center gap-3">
+          {rounds.map((entry, index) => (
+            <button
+              key={entry.item.id}
+              type="button"
+              aria-current={entry.item.id === current ? 'step' : undefined}
+              aria-label={`Rodada ${index + 1}${entry.done ? ', feita' : ''}`}
+              disabled={busy || interactionDirty}
+              onClick={() => setCurrent(entry.item.id)}
+              className="flex size-16 items-center justify-center rounded-full bg-card shadow-[0_5px_0_rgb(15_23_42/0.12)] aria-[current=step]:ring-4 aria-[current=step]:ring-amber-300 disabled:opacity-60"
+            >
+              <Star
+                className={
+                  entry.done ? 'size-10 fill-yellow-300 text-yellow-500' : 'size-10 text-slate-300'
+                }
+                aria-hidden="true"
+              />
+            </button>
+          ))}
+        </nav>
+      ) : null}
+
+      <nav aria-label="Etapas da atividade" className={gameMode ? 'hidden' : 'flex flex-col gap-2'}>
         <ol className="flex flex-wrap gap-2">
           {phases.map((group, index) => {
             const only = group.steps.length === 1 ? group.steps[0] : undefined
@@ -514,12 +652,22 @@ export function ActivityPlayer({
       {step && progress ? (
         <div
           className={
-            interactive
-              ? 'kids-carta flex min-w-0 flex-col gap-5 rounded-3xl bg-card p-4 text-card-foreground sm:p-7'
-              : 'flex flex-col gap-3 rounded-3xl border border-border p-4'
+            faisca
+              ? 'flex min-w-0 flex-col gap-5'
+              : interactive
+                ? 'kids-carta flex min-w-0 flex-col gap-5 rounded-3xl bg-card p-4 text-card-foreground sm:p-7'
+                : 'flex flex-col gap-3 rounded-3xl border border-border p-4'
           }
         >
-          <h2 className={interactive ? 'sz-display text-2xl font-bold' : 'text-lg font-semibold'}>
+          <h2
+            className={
+              gameMode
+                ? 'sr-only'
+                : interactive
+                  ? 'sz-display text-2xl font-bold'
+                  : 'text-lg font-semibold'
+            }
+          >
             {step.title}
           </h2>
           {guidance && workspace?.kind !== 'interactive' ? (
@@ -569,7 +717,19 @@ export function ActivityPlayer({
               onBusy={setBusy}
               onDirty={setInteractionDirty}
               comoConferiu={comoConferiu}
+              preencherJogo={Boolean(faisca)}
             />
+          ) : null}
+          {gameMode && currentRound?.done && nextRound && !win ? (
+            <div className="flex justify-center">
+              <Button
+                className="min-h-16 gap-2 rounded-full px-8 text-xl"
+                disabled={busy || interactionDirty}
+                onClick={() => setCurrent(nextRound.item.id)}
+              >
+                Próxima rodada <ArrowRight className="size-7" aria-hidden="true" />
+              </Button>
+            </div>
           ) : null}
 
           {workspace?.kind === 'project' ? (
@@ -784,7 +944,28 @@ export function ActivityPlayer({
         </div>
       ) : null}
 
-      {open ? (
+      {open && gameMode && view.missing.length === 0 && !interactionDirty && !win ? (
+        <div className="flex flex-col items-center gap-3">
+          <Button
+            className="min-h-16 gap-2 rounded-full px-8 text-xl"
+            disabled={busy || attempt.state === 'paused'}
+            onClick={() =>
+              run(() => api.complete(attempt.id, attempt.version), 'Atividade concluída.')
+            }
+          >
+            {faisca ? (
+              <>
+                <Star className="size-7 fill-current" aria-hidden="true" /> Ver as estrelas
+              </>
+            ) : (
+              <>
+                <Trophy className="size-7" aria-hidden="true" /> Terminei!
+              </>
+            )}
+          </Button>
+        </div>
+      ) : null}
+      {open && !gameMode ? (
         <footer
           className={`flex flex-col gap-3 rounded-3xl border border-border p-4 ${interactive ? 'bg-card sm:p-6' : ''}`}
         >
@@ -829,7 +1010,7 @@ export function ActivityPlayer({
             </Button>
           </div>
         </footer>
-      ) : (
+      ) : open ? null : (
         <p role="status" className="rounded-3xl border border-border p-4 text-sm">
           {attempt.state === 'completed'
             ? interactive
@@ -840,6 +1021,50 @@ export function ActivityPlayer({
               : 'Esta tentativa foi encerrada. O que você fez continua guardado.'}
         </p>
       )}
+      {faisca && win && winIndex >= 0 ? (
+        <FaiscaRoundWin
+          round={winIndex + 1}
+          last={allDone}
+          message={view.interactions?.find((item) => item.stepId === win)?.feedback}
+          busy={busy}
+          onClose={() => setWin(null)}
+          onNext={() => {
+            setWin(null)
+            if (nextRound) setCurrent(nextRound.item.id)
+          }}
+          onFinish={async () => {
+            await run(() => api.complete(attempt.id, attempt.version))
+            setWin(null)
+          }}
+        />
+      ) : null}
+      {faisca && panel === 'sair' ? (
+        <FaiscaExitDialog
+          busy={busy}
+          onStay={() => setPanel(null)}
+          onLeave={() => void leave(faisca)}
+        />
+      ) : null}
+      {faisca && panel === 'adulto' ? (
+        <FaiscaAdultDrawer
+          onClose={() => setPanel(null)}
+          footer={
+            open ? (
+              <button
+                type="button"
+                className="fx-botao fx-botao--branco mt-2"
+                style={{ color: '#0f1a33' }}
+                disabled={busy}
+                onClick={() => void leave(faisca)}
+              >
+                Parar e guardar
+              </button>
+            ) : null
+          }
+        >
+          {faisca.adult({ done: roundsDone, total: rounds.length })}
+        </FaiscaAdultDrawer>
+      ) : null}
     </section>
   )
 }

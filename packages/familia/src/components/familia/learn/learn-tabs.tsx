@@ -1,17 +1,21 @@
 import { type PageTab, PageTabs } from '@/components/familia/page-tabs'
 import { FAMILIA_ROUTES } from '@/lib/familia-routes'
 
-export type LearnTab = 'cursos' | 'bibliotecas'
+export type LearnTab = 'cursos' | 'bibliotecas' | 'oficinas' | 'certificados' | 'percurso'
 
 const TABS: readonly PageTab<LearnTab>[] = [
   { key: 'cursos', href: FAMILIA_ROUTES.aprender, label: 'Cursos e trilhas' },
   { key: 'bibliotecas', href: FAMILIA_ROUTES.bibliotecas, label: 'Bibliotecas de atividades' },
+  { key: 'oficinas', href: FAMILIA_ROUTES.oficinas, label: 'Oficinas ao vivo' },
+  { key: 'certificados', href: FAMILIA_ROUTES.certificados, label: 'Certificados' },
+  { key: 'percurso', href: FAMILIA_ROUTES.percurso, label: 'Seu percurso' },
 ]
 
 /**
- * As duas áreas de Aprender (proposta Família: "Cursos e trilhas por interesse; bibliotecas de
- * atividades em aba própria, com guias"). Trilha organiza cursos; biblioteca de atividades é outra
- * estrutura, com licença própria: as abas não misturam as duas.
+ * As cinco abas de Aprender (Mesa da família, lote 4, pranchas Aprender a Percurso): Cursos e
+ * trilhas, Bibliotecas de atividades, Oficinas ao vivo, Certificados e Seu percurso, iguais nas
+ * cinco páginas. Trilha organiza cursos; biblioteca de atividades é outra estrutura, com licença
+ * própria: as abas não misturam as duas.
  */
 export function LearnTabs({
   current,
@@ -21,7 +25,7 @@ export function LearnTabs({
   /** Sem perfil de criança (redesenho de 12/12/2026), as bibliotecas das crianças não aparecem. */
   temCrianca?: boolean
 }) {
-  const tabs = temCrianca || current === 'bibliotecas' ? TABS : TABS.slice(0, 1)
-  if (tabs.length < 2) return null
+  const tabs =
+    temCrianca || current === 'bibliotecas' ? TABS : TABS.filter((tab) => tab.key !== 'bibliotecas')
   return <PageTabs label="Aprender" tabs={tabs} current={current} />
 }

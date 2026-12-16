@@ -1,12 +1,16 @@
 import { ZappyOuvirButton } from '@sistemazero/member-shell/components/zappy-ouvir-button'
-import { ArrowLeft } from 'lucide-react'
+import { ArrowLeft, type LucideIcon } from 'lucide-react'
 import Link from 'next/link'
 import type { ReactNode } from 'react'
 import { cn } from '@/lib/cn'
 
+/** As partes do Família, cada uma com o seu tom (Mesa da família, 15/12/2026). */
+export type PartTone = 'familia' | 'aprender' | 'criar' | 'comunidade' | 'conta'
+
 /**
- * O cabeçalho de toda página do Família (`sz-band`): sobre o fundo branco da página, o
- * sobretítulo, o título em Nunito 800 e a frase de apoio (Realizador, 12/12/2026).
+ * O cabeçalho de toda página do Família (`sz-band`): o sobretítulo, o título em Nunito 900 e a
+ * frase de apoio. Com `tone` (Mesa da família, 15/12/2026), a faixa fica tingida com o tom suave
+ * da parte, com o ladrilho do ícone e o sobretítulo na cor dela.
  */
 export function PageBand({
   kicker,
@@ -14,20 +18,71 @@ export function PageBand({
   lead,
   back,
   actions,
+  below,
   children,
   compact = false,
   ouvir,
+  tone,
+  icon: Icon,
 }: {
   kicker?: ReactNode
   title: ReactNode
   lead?: ReactNode
   back?: { href: string; label: string }
   actions?: ReactNode
+  /** Só com `tone`: o que vem dentro da caixa tingida, embaixo do título (a busca de Aprender). */
+  below?: ReactNode
   children?: ReactNode
   compact?: boolean
   /** O que o "Ouvir esta página" lê (o título e a frase de apoio, em geral). Sem ele, sem botão. */
   ouvir?: readonly string[]
+  /** O tom da parte: a faixa tingida (Aprender, Criar, Comunidade, Recados, Minha família). */
+  tone?: PartTone
+  /** O ícone do ladrilho, junto com o `tone`. */
+  icon?: LucideIcon
 }) {
+  const heading = (
+    <>
+      {kicker ? <span className="sz-kicker">{kicker}</span> : null}
+      <h1 className={compact ? 'sz-h1-sm' : 'sz-h1'}>{title}</h1>
+      {lead ? <p className="sz-lead text-muted-foreground">{lead}</p> : null}
+    </>
+  )
+  const side =
+    actions || ouvir?.length ? (
+      <div className="flex flex-wrap items-center gap-3">
+        {ouvir?.length ? (
+          <ZappyOuvirButton textos={ouvir} rotulo="Ouvir esta página" className="sz-ouvir-pagina" />
+        ) : null}
+        {actions}
+      </div>
+    ) : null
+  if (tone)
+    return (
+      <section className="sz-band">
+        <div className={cn('sz-page flex flex-col gap-3', compact ? 'pt-5 pb-1' : 'pt-7 pb-1')}>
+          {back ? <BackLink href={back.href} label={back.label} /> : null}
+          <div
+            className={cn(
+              'sz-band-tone flex flex-wrap items-end justify-between gap-6',
+              `sz-parte-${tone}`,
+            )}
+          >
+            <div className="flex min-w-0 max-w-4xl flex-1 basis-[24rem] items-start gap-4">
+              {Icon ? (
+                <span className="sz-ico sz-ico-forte max-sm:hidden">
+                  <Icon aria-hidden />
+                </span>
+              ) : null}
+              <div className="flex min-w-0 flex-1 flex-col gap-1.5">{heading}</div>
+            </div>
+            {side}
+            {below ? <div className="w-full basis-full">{below}</div> : null}
+          </div>
+          {children}
+        </div>
+      </section>
+    )
   return (
     <section className="sz-band">
       <div

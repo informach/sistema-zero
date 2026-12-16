@@ -10,11 +10,7 @@ function Fixture() {
       <button type="button" onClick={() => setInstance((value) => value + 1)}>
         Reabrir a tela da prova
       </button>
-      <FamilyProfileCreationClient
-        key={instance}
-        parentId="11111111-1111-4111-8111-111111111111"
-        parentName="Ana"
-      />
+      <FamilyProfileCreationClient key={instance} parentId="11111111-1111-4111-8111-111111111111" />
     </>
   )
 }

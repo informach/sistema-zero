@@ -4,10 +4,11 @@ import type {
 } from '@sistemazero/core/access-rights'
 import { GuardianCoverageResponseSchema } from '@sistemazero/core/access-rights'
 import {
-  ActivityCatalogueLibraryPageSchema,
   activityBandFilterOf,
+  GuardianCatalogueLibraryPageSchema,
   type GuardianCataloguePage,
   type GuardianCatalogueQuerySchema,
+  type GuardianLibraryAccess,
 } from '@sistemazero/core/activity-attempts'
 import type { ParentProfileActor } from '@sistemazero/core/family-identity'
 import type { z } from 'zod'
@@ -19,7 +20,14 @@ import type { ActivityCatalogueReader } from '../../domain/ports/activity-catalo
 import { qualifyCataloguePage } from './catalogue-page'
 
 export type GuardianCoverageSource = {
-  coverage(input: GuardianCoverageRequest): Promise<GuardianCoverageResponse>
+  /**
+   * `detail.viaDigitalCatalog` pede, no coberto, se a assinatura (catálogo digital) cobre. Fonte
+   * que não sabe (fakes, versão anterior) só não manda: a biblioteca sai sem `access`.
+   */
+  coverage(
+    input: GuardianCoverageRequest,
+    detail?: { viaDigitalCatalog?: boolean },
+  ): Promise<GuardianCoverageResponse>
 }
 
 /**
@@ -35,13 +43,34 @@ export async function guardianLibraryCovered(
   current?: CurrentActivityGuardian,
   action: 'start' | 'read' = 'start',
 ) {
+  return (await guardianLibraryAccess(source, actor, profileIds, libraryId, current, action))
+    .covered
+}
+
+/**
+ * A mesma cobertura de `guardianLibraryCovered`, com COMO a família tem a biblioteca (Mesa da
+ * família, lote 4): `included` quando, para todos os perfis pedidos, alguma concessão que cobre é
+ * o catálogo digital da família (a assinatura); senão `standalone` (a compra avulsa da biblioteca
+ * ou outra concessão dela). `access` ausente = não coberta, ou a fonte não disse.
+ */
+export async function guardianLibraryAccess(
+  source: GuardianCoverageSource,
+  actor: ParentProfileActor,
+  profileIds: readonly string[],
+  libraryId: string,
+  current?: CurrentActivityGuardian,
+  action: 'start' | 'read' = 'start',
+): Promise<{ covered: boolean; access?: GuardianLibraryAccess }> {
   const parsed = GuardianCoverageResponseSchema.safeParse(
-    await source.coverage({
-      actor,
-      profileIds: [...profileIds],
-      resource: { kind: 'activity_library', libraryId, catalogAudience: 'family' },
-      action,
-    }),
+    await source.coverage(
+      {
+        actor,
+        profileIds: [...profileIds],
+        resource: { kind: 'activity_library', libraryId, catalogAudience: 'family' },
+        action,
+      },
+      { viaDigitalCatalog: true },
+    ),
   )
   if (!parsed.success) throw new ParentAuthorityUnavailableError()
   const response = parsed.data
@@ -57,10 +86,15 @@ export async function guardianLibraryCovered(
       current?.shorten(profile.validUntil)
   if (response.profiles.some((profile) => profile.state === 'unavailable'))
     throw new ParentAuthorityUnavailableError()
-  return (
+  const covered =
     response.profiles.length === profileIds.length &&
     response.profiles.every((profile) => profile.state === 'covered')
+  if (!covered) return { covered }
+  const via = response.profiles.map((profile) =>
+    profile.state === 'covered' ? profile.viaDigitalCatalog : undefined,
   )
+  if (via.some((value) => value === undefined)) return { covered }
+  return { covered, access: via.every((value) => value === true) ? 'included' : 'standalone' }
 }
 
 /**
@@ -75,10 +109,14 @@ export async function guardianCataloguePage(
 ): Promise<GuardianCataloguePage> {
   const { libraryId, band, bandMode, ...page } = query
   if (libraryId) {
-    if (
-      !(await guardianLibraryCovered(deps.coverage, current.actor, profileIds, libraryId, current))
+    const { covered, access } = await guardianLibraryAccess(
+      deps.coverage,
+      current.actor,
+      profileIds,
+      libraryId,
+      current,
     )
-      throw new ActivityAccessDeniedError()
+    if (!covered) throw new ActivityAccessDeniedError()
     const library = await deps.catalogue.library(current, libraryId)
     if (!library) throw attemptErrors.notFound()
     const activities = await deps.catalogue.activities(
@@ -88,24 +126,23 @@ export async function guardianCataloguePage(
       activityBandFilterOf({ band, bandMode }),
     )
     current.assertCurrent()
-    return { kind: 'activities', libraryId, page: activities }
+    return { kind: 'activities', libraryId, ...(access ? { access } : {}), page: activities }
   }
   const libraries = await deps.catalogue.libraries(current, page)
-  const allowed = await qualifyCataloguePage(libraries.items, async (library) =>
-    (await guardianLibraryCovered(
+  const allowed = await qualifyCataloguePage(libraries.items, async (library) => {
+    const { covered, access } = await guardianLibraryAccess(
       deps.coverage,
       current.actor,
       profileIds,
       library.libraryId,
       current,
-    ))
-      ? library
-      : null,
-  )
+    )
+    return covered ? { ...library, ...(access ? { access } : {}) } : null
+  })
   current.assertCurrent()
   return {
     kind: 'libraries',
-    page: ActivityCatalogueLibraryPageSchema.parse({
+    page: GuardianCatalogueLibraryPageSchema.parse({
       ...libraries,
       items: allowed.filter((item) => item !== null),
     }),

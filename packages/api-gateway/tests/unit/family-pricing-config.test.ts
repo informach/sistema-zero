@@ -11,6 +11,7 @@ test('catálogo familiar: escrita e leitura da fonte exigem gestão ativa por JW
     ['POST', 'libraries/search'],
     ['GET', 'prepared'],
     ['GET', 'state'],
+    ['POST', 'activate-staging'],
     ['POST', 'prepare'],
     ['POST', 'revisions'],
     ['POST', 'revisions/11111111-1111-4111-8111-111111111111/publish'],

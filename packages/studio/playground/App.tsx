@@ -19,6 +19,7 @@ import { studioEssentialPackage } from '../src/core/essentialPackages'
 import { DemoHostChrome, HOST_DEMO } from './hostChromeDemo'
 import {
   E2E_AUTOSAVE_MS,
+  PLAYGROUND_ALL_BLOCKS,
   PLAYGROUND_MULTIPLAYER_LAB,
   PLAYGROUND_PEDAGOGICAL_BAND,
   PLAYGROUND_PREVIEW_SHELL_URL,
@@ -356,7 +357,11 @@ function EditorScreen({
       <StudioEditor
         pedagogicalPresentation={PLAYGROUND_PEDAGOGICAL_BAND ? presentation : undefined}
         presentationControls={PLAYGROUND_PEDAGOGICAL_BAND ? controls : undefined}
-        grantedBlockIds={studioEssentialPackage(PLAYGROUND_PEDAGOGICAL_BAND)?.blocks}
+        grantedBlockIds={
+          PLAYGROUND_ALL_BLOCKS
+            ? undefined
+            : studioEssentialPackage(PLAYGROUND_PEDAGOGICAL_BAND)?.blocks
+        }
         allowExtensions={
           PLAYGROUND_PEDAGOGICAL_BAND
             ? [studioEssentialPackage(PLAYGROUND_PEDAGOGICAL_BAND)!.extensionId]
@@ -382,6 +387,13 @@ function EditorScreen({
                 blockWords: true,
                 faisca:
                   PLAYGROUND_PEDAGOGICAL_BAND === 'faisca' &&
+                  state.project.installedExtensions.some(
+                    (extension) => extension.id === 'cena-viva',
+                  ),
+                // Como o host (`member-shell/lib/cena-viva-band.ts`): o jeito do Explorador só num
+                // projeto da Cena Viva.
+                explorador:
+                  PLAYGROUND_PEDAGOGICAL_BAND === 'explorador' &&
                   state.project.installedExtensions.some(
                     (extension) => extension.id === 'cena-viva',
                   ),

@@ -10,8 +10,8 @@ export {
   studyRequest,
 } from '@sistemazero/member-shell/lib/study-request'
 
-export async function enterStudyProfile(profileId: string, destination = '/') {
-  await studyRequest('/api/study/enter', { profileId })
+export async function enterStudyProfile(profileId: string, destination = '/', pin?: string) {
+  await studyRequest('/api/study/enter', { profileId, pin })
   startRenovationVisit(profileId)
   notifySessionChange()
   window.location.replace(destination)

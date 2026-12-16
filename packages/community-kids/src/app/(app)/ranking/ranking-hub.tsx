@@ -43,6 +43,8 @@ export function RankingHub({
   header,
   initialRanking,
   league,
+  rankingReview = false,
+  leagueReview = false,
   rankingOutside = false,
   leagueOutside = false,
   hiddenByParent = false,
@@ -61,6 +63,8 @@ export function RankingHub({
    * falha, então a tela mostra um recado neutro, sem "Tentar de novo". Nunca fala de plano nem
    * de compra com a criança.
    */
+  rankingReview?: boolean
+  leagueReview?: boolean
   rankingOutside?: boolean
   leagueOutside?: boolean
   /**
@@ -161,6 +165,8 @@ export function RankingHub({
             title="O ranking está desligado para você agora"
             description={RANKING_OFF_DESCRIPTION}
           />
+        ) : rankingReview ? (
+          <ScoreboardReview title="O ranking do mês precisa de uma conferência" />
         ) : (
           <GeneralRanking
             available={initialRanking !== null}
@@ -179,6 +185,8 @@ export function RankingHub({
           title="A liga da semana está desligada para você agora"
           description={RANKING_OFF_DESCRIPTION}
         />
+      ) : leagueReview ? (
+        <ScoreboardReview title="A liga da semana precisa de uma conferência" />
       ) : league ? (
         <LeagueBoard league={league} bandLabel={bandLabel} divisoes={divisoes} descida={descida} />
       ) : (
@@ -190,7 +198,11 @@ export function RankingHub({
       {/* O quadro fala de subir no placar: some quando QUALQUER das leituras diz que a criança
           está fora (do acesso da conta ou desligada pelos pais), e na liga (a prancha só o põe
           no ranking do mês). */}
-      {rankingOutside || leagueOutside || hiddenByParent || tab !== 'general' ? null : (
+      {rankingReview ||
+      rankingOutside ||
+      leagueOutside ||
+      hiddenByParent ||
+      tab !== 'general' ? null : (
         <HowToClimb canPublish={canPublish} />
       )}
     </KidsBand>
@@ -432,6 +444,14 @@ const RANKING_OFF_DESCRIPTION =
  * botão de tentar de novo (não é falha) e sem falar de plano nem de compra com a criança. O XP
  * continua valendo e fica no perfil.
  */
+function ScoreboardReview({ title }: { title: string }) {
+  return (
+    <OutsideThisSpace
+      title={title}
+      description="Peça a um responsável para avisar o suporte do Sistema Zero. Você pode continuar criando e fazendo suas aulas."
+    />
+  )
+}
 function OutsideThisSpace({
   title,
   description = 'Você continua ganhando XP em cada aula e atividade, e ele fica no seu perfil.',

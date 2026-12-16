@@ -3,6 +3,7 @@ import Link from 'next/link'
 import { challengeMonthName } from '@/components/community/community/challenge-month'
 import { PageBand, PageBody } from '@/components/community/page'
 import { ComunidadeTabs } from '@/components/familia/comunidade-tabs'
+import { FAMILIA_ROUTES } from '@/lib/familia-routes'
 import { getCreativeToolsState } from '@/server/creative-tools'
 import { shell } from '@/server/shell-context'
 
@@ -84,7 +85,7 @@ export default async function AdultChallengesPage() {
                 Criar meu jogo
               </Link>
             ) : (
-              <Link href="/progresso" prefetch={false} className="sz-btn">
+              <Link href={FAMILIA_ROUTES.percurso} prefetch={false} className="sz-btn">
                 Consultar requisitos e acesso
               </Link>
             )}

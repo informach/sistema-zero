@@ -10,6 +10,9 @@ import { projectUsesRaylib, projectUsesRaylib3D } from '../../core/raylibMediaPa
  * - As extensões **Jogo 3D** (o kit iniciante, desde os blocos "Criar o objeto … com o
  *   modelo" e "Usar o céu 360°" do lote 7 do Molda, 09/2026), **Jogo 3D Avançado** e
  *   **Mundo 3D**.
+ * - A **Cena Viva na mesa 3D** (`szCenaViva.palco === '3d'` no estado dos blocos, 16/12/2026):
+ *   as peças do Molda viram personagens da mesa ("Trazer do Molda" no painel de arrumação).
+ *   No palco 2D a peça não tem uso (vira um cubo), então o 2D continua sem a porta.
  * - A categoria de núcleo **Canvas 3D**, que carrega o modelo por
  *   `loader.load('modelo.glb')`: o sinal é o import do three no código gerado, ou um
  *   bloco `sz_t3d_` no blocksState (projeto novo em Blocos, antes da geração).
@@ -77,6 +80,13 @@ function hasBlockTypeWithPrefix(state: object, prefix: string): boolean {
   return false
 }
 
+/** A Cena Viva com o palco na mesa 3D (lido direto da chave do palco: sem andar o estado). */
+function cenaVivaOnTable(project: ThreeDConsumerProjectLike): boolean {
+  if (!(project.installedExtensions ?? []).some((e) => e.id === 'cena-viva')) return false
+  const blocksState = project.blocksState as { szCenaViva?: { palco?: unknown } } | null | undefined
+  return blocksState?.szCenaViva?.palco === '3d'
+}
+
 export function projectHas3DConsumer(
   project: ThreeDConsumerProjectLike | null | undefined,
 ): boolean {
@@ -88,6 +98,7 @@ export function projectHas3DConsumer(
   if ((project.installedExtensions ?? []).some((e) => THREE_D_CONSUMER_EXTENSIONS.has(e.id))) {
     return true
   }
+  if (cenaVivaOnTable(project)) return true
   const files = project.files as unknown as Record<string, string | undefined> | undefined
   if (/from\s+['"]three(['"]|\/)/.test(files?.['script.js'] ?? '')) return true
   return blocksStateUsesCanvas3D(project.blocksState)

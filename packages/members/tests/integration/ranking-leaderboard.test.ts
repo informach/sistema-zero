@@ -257,7 +257,7 @@ describe('Ranking geral paginado', () => {
 describe('Ranking adulto: foto só de quem mostra o perfil, sem etapa', () => {
   test('a foto de quem não mostra o perfil não sai do members; a própria pessoa vê a dela', async () => {
     let nickname: string | null = 'Lua Criadora'
-    const { app, courses, entitlements, gamification, avatar } = buildApp({
+    const { app, courses, entitlements, gamification, avatar, rankingShownIds } = buildApp({
       now: new Date('2026-09-06T12:01:00.000Z'),
       authGateway: {
         getAccountIdentities: async () => [],
@@ -288,6 +288,9 @@ describe('Ranking adulto: foto só de quem mostra o perfil, sem etapa', () => {
       })
       await avatar.setPhotoUrl(id, id, 'adult', `https://cdn.exemplo/${id}.png`, new Date())
     }
+    // Os dois escolheram aparecer no ranking (o adulto sem escolha não aparece, 16/12/2026).
+    rankingShownIds.add(TIED_PUBLIC)
+    rankingShownIds.add(TIED_PRIVATE)
     for (const [id, publicEnabled] of [
       [TIED_PUBLIC, true],
       [TIED_PRIVATE, false],

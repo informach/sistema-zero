@@ -216,6 +216,6 @@ describe('criar a criança com a fala marcada e login antigo', () => {
     expect(corpos[0]?.requestId).toMatch(/^[a-f0-9-]{36}$/)
     expect(corpos[1]?.requestId).toBe(corpos[0]?.requestId)
     expect(corpos[1]?.name).toBe('Sofia')
-    expect(destinos[0]).toBe('/minha-familia/crianca/nova?aba=aparelhos&aviso=fala-entrar')
+    expect(destinos[0]).toBe('/minha-familia/crianca/nova?aba=limites&aviso=fala-entrar')
   })
 })

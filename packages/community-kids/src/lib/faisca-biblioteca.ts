@@ -1,0 +1,91 @@
+import type { ActivityCataloguePage } from '@sistemazero/core/activity-attempts'
+import {
+  FAISCA_TRAILS,
+  type FaiscaGameMechanic,
+  type FaiscaTrail,
+  type FaiscaTrailStop,
+} from '@sistemazero/core/activity-games'
+export type Item = Pick<
+  ActivityCataloguePage['items'][number],
+  'activityId' | 'revisionId' | 'title'
+> & { done?: boolean }
+export type FaiscaParada = FaiscaTrailStop & { item: Item; level: FaiscaTrail['level'] }
+
+/**
+ * As paradas da trilha, quando TODAS as atividades listadas são jogos de uma mesma trilha da Faísca
+ * (Básico, Intermediário ou Avançado, reconhecidos pelo título, na ordem da trilha); senão `null` e a
+ * biblioteca usa a lista comum.
+ */
+export function faiscaTrilhaDaBiblioteca(items: readonly Item[]): FaiscaParada[] | null {
+  if (!items.length) return null
+  for (const trail of FAISCA_TRAILS) {
+    const paradas = paradasDa(trail, items)
+    if (paradas) return paradas
+  }
+  return null
+}
+
+function paradasDa(trail: FaiscaTrail, items: readonly Item[]): FaiscaParada[] | null {
+  const porTitulo = new Map(trail.stops.map((stop) => [stop.title, stop]))
+  const paradas: FaiscaParada[] = []
+  for (const item of items) {
+    const stop = porTitulo.get(item.title)
+    if (!stop) return null
+    porTitulo.delete(item.title)
+    paradas.push({ ...stop, item, level: trail.level })
+  }
+  return paradas.sort((a, b) => a.number - b.number)
+}
+
+/** A trilha das paradas (as ilhas e o nível), pela primeira parada. */
+export function faiscaTrilhaDasParadas(paradas: readonly FaiscaParada[]): FaiscaTrail {
+  const level = paradas[0]?.level ?? 'basico'
+  return FAISCA_TRAILS.find((trail) => trail.level === level) ?? (FAISCA_TRAILS[0] as FaiscaTrail)
+}
+
+/** O jogo da mesma aula no nível de baixo, para rever se a criança travar. */
+export type FaiscaRever = Readonly<{ nivel: 'Básico' | 'Intermediário'; stop: FaiscaTrailStop }>
+
+/**
+ * A parada de um jogo aberto pela ficha (a abertura da atividade), pelo título e pela mecânica:
+ * dá o “o que treina” da parada e o jogo da mesma aula para rever (o do Básico no Intermediário, o
+ * do Intermediário no Avançado).
+ */
+export function faiscaParadaDoJogo(
+  title: string,
+  mechanic: FaiscaGameMechanic,
+): { trail: FaiscaTrail; stop: FaiscaTrailStop; rever: FaiscaRever | null } | null {
+  for (const trail of FAISCA_TRAILS) {
+    const stop = trail.stops.find((each) => each.title === title && each.mechanic === mechanic)
+    if (!stop) continue
+    return { trail, stop, rever: jogoParaRever(trail.level, stop) }
+  }
+  // No Avançado, uma rodada pode usar outro brinquedo que o da parada (as filas no jogo 1, o colar
+  // no 4, os moldes no 13): vale o título, quando ele é de uma parada só.
+  const porTitulo = FAISCA_TRAILS.flatMap((trail) =>
+    trail.stops.filter((each) => each.title === title).map((stop) => ({ trail, stop })),
+  )
+  const unica = porTitulo.length === 1 ? porTitulo[0] : undefined
+  if (!unica) return null
+  return {
+    trail: unica.trail,
+    stop: unica.stop,
+    rever: jogoParaRever(unica.trail.level, unica.stop),
+  }
+}
+
+function jogoParaRever(level: FaiscaTrail['level'], stop: FaiscaTrailStop): FaiscaRever | null {
+  const daTrilha = (nivel: FaiscaTrail['level'], number: number | undefined) =>
+    number === undefined
+      ? null
+      : (FAISCA_TRAILS.find((each) => each.level === nivel)?.stops.find(
+          (each) => each.number === number,
+        ) ?? null)
+  if (level === 'avancado') {
+    const intermediario = daTrilha('intermediario', stop.intermediario)
+    if (intermediario) return { nivel: 'Intermediário', stop: intermediario }
+  }
+  if (level === 'basico') return null
+  const basico = daTrilha('basico', stop.basico)
+  return basico ? { nivel: 'Básico', stop: basico } : null
+}

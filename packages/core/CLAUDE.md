@@ -1,5 +1,121 @@
 # CLAUDE.md — @sistemazero/core
 
+## Quem apresenta o curso (16/12/2026, Mesa da família, lote 4)
+
+- Subpath `@sistemazero/core/course/presenter` (sem zod no caminho das funções; os schemas usam
+  zod): `MAX_COURSE_PRESENTER_NAME_LENGTH` (80), `MAX_COURSE_PRESENTER_PHOTO_URL_LENGTH` (2000),
+  `normalizeCoursePresenterName` (junta espaços e apara; vazio = `null`),
+  `coursePresenterNameIssue`, `normalizeCoursePresenterPhotoUrl`/`isCoursePresenterPhotoUrl` (só
+  `http(s)://`, como a capa), `CoursePresenterNameSchema`, `CoursePresenterPhotoUrlSchema` e
+  `CoursePresenterViewFieldsSchema`. Não confundir com as assinaturas do certificado
+  (`course/certificate.ts`).
+- `band-tracks`: `LearnerTrackItemView.presenterName?` (opcional e anulável; o Members só manda
+  para o adulto). Teste: `src/course/presenter.test.ts`.
+
+## Oficinas e bibliotecas na Mesa da família (16/12/2026, Mesa da família, lote 4)
+
+- `live/contracts.ts`: `LiveSessionSummary` ganhou, OPCIONAIS, `encounterNumber`/`encounterCount`
+  ("encontro N de M", pela ordem das sessões) e `attended: boolean | null` ("Você esteve": só no
+  catálogo da própria pessoa adulta com vaga ativa; `null` = ainda não se sabe).
+  `live/evidence.ts` `liveSessionAttendance(learnerId, sessionId, occurrences)`: a mesma régua do
+  `liveEnrollmentEvidence` (admitida num encontro `live` ou `ended`); `false` só com encontro
+  encerrado. Teste: `tests/live-evidence.test.ts`.
+- `activity-attempts/catalogue-page.ts`: as páginas do RESPONSÁVEL (`GuardianCataloguePageSchema`)
+  usam esquemas próprios (`GuardianCatalogueLibraryPageSchema`, `GuardianActivityCataloguePageSchema`)
+  com, opcionais, `access` (`'included' | 'standalone'`, `GUARDIAN_LIBRARY_ACCESS`) por biblioteca e
+  na página de atividades, e, por atividade, `suggestedAges` (`{from,to}` da ficha ou `null`) e
+  `learnerProgress` (`GUARDIAN_LEARNER_ACTIVITY_PROGRESS`). ⚠️ O `ActivityCataloguePageSchema` da
+  criança continua estrito e recusa esses campos (a criança nunca recebe idade nem andamento).
+- `access-rights/index.ts`: o `covered` do `ProfileCoverageSchema` ganhou `viaDigitalCatalog?`, só
+  dentro do processo do members (a rota S2S nunca manda: o arquipelago-api lê estrito).
+  Teste: `tests/familia-mesa-lote4-bibliotecas.test.ts`.
+
+## Transcrição da aula e dúvida do curso (16/12/2026, Mesa da família, lote 4)
+
+- `learning/lesson-transcripts.ts` (`@sistemazero/core/learning/lesson-transcripts`):
+  `LessonTranscriptsSchema` (`{lessonId, transcripts: [{blockId, lang, paragraphs}]}`, estrito, até
+  50 vídeos, 1000 parágrafos de até 2000 caracteres, sem `blockId` repetido; lista vazia = a aula
+  não tem transcrição) e `vttToTranscriptParagraphs(vtt)`, puro: tira o cabeçalho, os blocos
+  NOTE/STYLE/REGION, os ids, os tempos, as marcas e as entidades, junta a fala repetida seguida e
+  abre parágrafo na pausa de 2,5 s ou depois de ~450 caracteres no fim de uma frase (corte duro em
+  1200).
+- `learning/course-help.ts` (`@sistemazero/core/learning/course-help`): `CourseHelpRequestSchema`
+  (`{body, requestId?, spoken?}`, texto aparado de 1 a 8000) e `CourseHelpReceiptSchema`
+  (`{threadId}`): a dúvida sobre o curso inteiro, sem parte.
+- Teste: `tests/familia-mesa-lote4-aula.test.ts`.
+
+## Onde parei e ideia para casa (16/12/2026, Mesa da família, lote 4)
+
+`learning-identity/course-next-step.ts`: `CourseNextStepKindSchema` (`onde_parei | ideia`);
+`PutCourseNextStepBodySchema.kind` e, na vista, `kind`/`doneAt` OPCIONAIS (o members só manda
+quando o pedido falou de tipo; o members antigo recusa `kind` no corpo estrito: mande só para a
+ideia); `MarkCourseIdeaDoneBodySchema` (`{done}`); `CourseNextStepEntrySchema` e
+`CourseNextStepsResponseSchema` (`{nextSteps}`, até `COURSE_NEXT_STEPS_LIMIT` = 200 de cada tipo;
+`doneAt` só na ideia). Teste: `course-next-step.test.ts`.
+
+## Convite para várias crianças e quem sugeriu (16/12/2026, Mesa da família, lote 3)
+
+`family-identity/guardian-management.ts`: `IssueGuardianInvitationSchema` aceita `profileId` OU
+`profileIds` (1 a `GUARDIAN_INVITATION_MAX_PROFILES` = 10, sem repetir; `replaces` só com uma
+criança); `guardianInvitationProfileIds(command)` devolve a lista. Opcionais novos:
+`GuardianInvitationIssuedSchema.invitations`, `GuardianInvitationPreviewSchema.profiles`,
+`GuardianManagementViewSchema.guardians[].acceptedAt` e o schema novo
+`GuardianInvitationAcceptedSchema` (`{profileId, authorizationVersion, profiles?}`).
+`activity-guidance`: `GuardianActivitySuggestionSchema.suggestedByName` (opcional e anulável, até
+64). ⚠️ Os schemas são estritos: o Auth e o Members que mandam os campos novos precisam do BFF que
+os conhece. Teste: `tests/familia-mesa-lote3-contratos.test.ts`.
+
+## Autorizações: leitura agregada e "antes e agora" (16/12/2026, Mesa da família, lote 3)
+
+`consents/index.ts`: `CONSENT_PURPOSE_LABELS` (os nomes que a família lê, iguais aos do cartão do
+Família), `ParentConsentOverviewSchema`/`ParentConsentOverviewItemSchema` (`{profileId, items}`,
+até 1.000 linhas, sem repetir finalidade + aplicação; cada linha com `purposeLabel`, `context`,
+`contextName` só na escola, `state` = efetivo com `withdrawn` quando a última decisão é retirada,
+`effective`, `policy` publicada com `publishedAt`, `lastDecision` com `decidedBy`
+`you|other_guardian|support`, `ownDecision`, `versionChanged`, `blockedByGeneralDecision`). O
+`versionChange` da revisão ganhou, OPCIONAIS, `previousTextBody`, `previousPublishedAt` e
+`publishedAt`. Teste: bloco "Mesa da família, lote 3" de `tests/consents.test.ts`.
+
+## `ParentDashboard.courses` (Mesa da família, lote 2, 15/12/2026)
+
+`family-identity/parent-dashboard.ts`: `courses` é opcional (o members de antes não manda) e tem até
+20 itens estritos (`courseId`, `title`, `currentLesson`, `totalLessons`, `completedLessons`): os
+cursos começados e não concluídos da criança, os mais recentes primeiro. O Início do Família mostra
+o primeiro na semana da criança ("Cadê Todo Mundo? · Aula 2 de 3"); sem o campo, só não mostra.
+
+## A faixa de cada criança para a moldura do Família (Mesa da família, 15/12/2026)
+
+`family-identity/parent-dashboard.ts`: `ParentChildBandsSchema` (`{bands: [{profileId, band}]}`,
+até 100, estrito; `band` nula quando não há faixa conhecida). É a resposta do
+`/members/parents/children-bands`, lida pelo member-shell (`getChildBandsReadonly`) para pintar a
+bolinha de cada criança no menu do Família.
+
+## `cena-art`: a arte pronta da Cena Viva e do Pensa (15/12/2026)
+
+- `src/cena-art/index.ts` (subpath `@sistemazero/core/cena-art`): `CENA_READY_ART` (personagens e
+  cenários em SVG no traço da Cena Viva), `cenaReadyArt`, `cenaReadyArtById`, `cenaReadyArtOfKind` e
+  `svgDataUrl`. `src/cena-art/icons.ts` (`/cena-art/icons`): `CENA_ICONS`, os ícones das ações.
+- Vieram de `studio/src/official-extensions/cena-viva/` (o studio só reexporta), para o Pensa
+  Faísca usar as mesmas figuras sem depender do studio.
+- ⚠️ Módulos PUROS, sem nenhum import: entram na janela leve de criação da Cena Viva e no motor
+  (o teste `cenaVivaStartSpeech.test.ts` do studio confere). O `id` de cada figura é o `pronta:<id>`
+  dos projetos salvos e o `figura:<id>` dos quadros do Pensa: nunca renomear.
+- Os personagens olham para a DIREITA (16/12/2026, "olhos para o lado"): o bloco Virar da Cena
+  Viva espelha a figura e precisa que ela tenha um lado. Personagem novo segue a regra.
+
+## `pensa/faisca.ts`: as ações e a história da Faísca (15/12/2026)
+
+- `FAISCA_ACTIONS` (ícone de `CENA_ICONS`, verbo, gaveta e o bloco da Cena Viva de cada ação),
+  `FAISCA_DRAWERS` e `faiscaAction`, exportados em `@sistemazero/core/pensa`. O quadro do Pensa e a
+  ponte com o Estúdio leem o mesmo catálogo.
+- `readPensaFaiscaStory(doc)`: a ideia de um quadro de cinco lugares só com ids (`quem`, `onde`, os
+  três passos com `acao`/`figura`) e o título. Nunca leva o balão escrito pela criança. Quadro sem
+  os cinco lugares = `null`. Teste: `src/pensa/faisca.test.ts`.
+- Subpath próprio `@sistemazero/core/pensa/faisca` (sem zod: o host e o Estúdio leem no navegador).
+  `faiscaFigureArticle` (o artigo da figura, "o sapo", "a lagoa") e `pensaIdeaProjectId(boardId)`:
+  o id do projeto do Estúdio de uma ideia, `ideia-<32 hex>` (o uuid do quadro sem hífens; quadro
+  inválido lança). ⚠️ `pensa-<32 hex>` é do jogo das missões do Pensa: os dois nunca se cruzam.
+
 ## Classificação completa de dificuldade e BNCC (09/12/2026)
 
 - `src/missao-saber/classification-data/` contém a revisão editorial explícita das 896 atividades

@@ -295,6 +295,29 @@ describe('inputBridge — window.__szInput', () => {
     expect(input.y).toBe(50)
   })
 
+  it('ignora o alvo que lança ao ser lido (Firefox: evento de uma extensão do navegador)', () => {
+    const canvas = {
+      isConnected: true,
+      getContext: () => ({}),
+      getBoundingClientRect: () => ({ left: 0, top: 0, width: 100, height: 100 }),
+      width: 100,
+      height: 100,
+    }
+    const { input, fire } = load({ canvas })
+    const strange = {
+      clientX: 30,
+      clientY: 40,
+      get target(): never {
+        throw new Error('Permission denied to access property "target"')
+      },
+    }
+    expect(() => fire('pointermove', strange)).not.toThrow()
+    expect(() => fire('pointerdown', strange)).not.toThrow()
+    expect(input.x).toBe(30)
+    expect(input.y).toBe(40)
+    expect(input.down).toBe(true)
+  })
+
   it('limpa as teclas apertadas no blur (corrige tecla presa após alt-tab)', () => {
     const { input, fire } = load()
     fire('keydown', { key: 'ArrowLeft', code: 'ArrowLeft' })

@@ -72,7 +72,7 @@ describe('as palavras do Criar da Faísca', () => {
       'Desenhar',
       'Montar',
       'Criar um jogo',
-      'Guardar uma ideia',
+      'Nova ideia',
       'Minhas criações',
     ])
     expect(falaDoCriar(FALA, abertas.slice(0, 3), criacoesVazias(3)).at(-1)).toBe(
@@ -94,7 +94,7 @@ describe('a tela', () => {
       '/estudio-completo',
       '/pensa',
     ])
-    expect(escolhas.textContent?.includes('Guardar uma ideiano pensa')).toBe(true)
+    expect(escolhas.textContent?.includes('Nova ideiano pensa')).toBe(true)
     expect(view.getByRole('heading', { name: 'Minhas criações' })).toBeTruthy()
   })
 
@@ -107,7 +107,7 @@ describe('a tela', () => {
     expect(nomes()).toBe(4)
     fireEvent.click(view.getByRole('button', { name: 'Ver mais criações' }))
     expect(nomes()).toBe(12)
-    expect(document.activeElement?.textContent).toBe('Criação 5')
+    expect(document.activeElement?.getAttribute('aria-label')).toBe('Criação 5')
     fireEvent.click(view.getByRole('button', { name: 'Ver mais criações' }))
     expect(nomes()).toBe(14)
     expect(view.queryByRole('button', { name: 'Ver mais criações' }) === null).toBe(true)
@@ -147,6 +147,6 @@ describe('a tela', () => {
     expect(escolhas.querySelectorAll('a')).toHaveLength(1)
     const adulto = view.getByRole('button', { name: /Montar.*Chamar um adulto/ })
     expect(adulto.querySelector('[data-tool-art="molda"]') !== null).toBe(true)
-    expect(escolhas.textContent?.includes('Guardar uma ideiaAgora não abre')).toBe(true)
+    expect(escolhas.textContent?.includes('Nova ideiaAgora não abre')).toBe(true)
   })
 })

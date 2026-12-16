@@ -2271,6 +2271,29 @@ describe('gameTwoDRuntime.onPointer', () => {
     expect(api.pointer.down).toBe(false)
   })
 
+  it('ignora o evento cujo alvo lança ao ser lido (Firefox: evento de uma extensão)', () => {
+    const { api, firePointer, stage } = loadWithPointer()
+    let calls = 0
+    api.onPointer(() => {
+      calls += 1
+    })
+    const strange = (extra: Record<string, unknown>) => ({
+      clientX: 10,
+      clientY: 20,
+      pointerId: 3,
+      ...extra,
+      get target(): never {
+        throw new Error('Permission denied to access property "target"')
+      },
+    })
+    expect(() => firePointer('pointerdown', strange({}))).not.toThrow()
+    expect(() => firePointer('pointermove', strange({}))).not.toThrow()
+    expect(calls).toBe(0)
+    expect(api.pointer.down).toBe(false)
+    firePointer('pointerdown', { clientX: 10, clientY: 20, pointerId: 4, target: stage })
+    expect(calls).toBe(1)
+  })
+
   it('ignora valores que não são função', () => {
     const { api, firePointerDown } = loadWithPointer()
     expect(() => {

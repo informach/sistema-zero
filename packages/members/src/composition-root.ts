@@ -30,6 +30,7 @@ import { CenariosService } from './application/cenarios/cenarios.service'
 import { criarConferenciaDoMolda } from './application/cenarios/molda-dos-cenarios'
 import { PublicacoesDeCenariosService } from './application/cenarios/publicacoes.service'
 import { SendChallengeLifecycleService } from './application/challenge-lifecycle/send-challenge-lifecycle.service'
+import { GetGuardianChildBandsService } from './application/children-stats/get-guardian-child-bands.service'
 import { GetGuardianChildrenStatsService } from './application/children-stats/get-guardian-children-stats.service'
 import { ClassRankingService } from './application/class-ranking/class-ranking.service'
 import {
@@ -103,6 +104,7 @@ import { LearningOwnIdentityService } from './application/learning/learning-own-
 import { LessonInvestigationsService } from './application/learning/lesson-learner-investigations.service'
 import { LessonLearnerNotesService } from './application/learning/lesson-learner-notes.service'
 import { LessonSectionGate } from './application/learning/lesson-section-gate'
+import { LessonTranscriptsService } from './application/learning/lesson-transcripts.service'
 import { PintaLessonModelAuthoringService } from './application/learning/pinta-lesson-model-authoring.service'
 import { PintaLessonModelSourceService } from './application/learning/pinta-lesson-model-source.service'
 import { PintaLessonSourceService } from './application/learning/pinta-lesson-source.service'
@@ -211,6 +213,7 @@ import { createGuardianAuthorizationHttpGateway } from './infrastructure/gateway
 import { createHubHttpGateway, noopHubGateway } from './infrastructure/gateways/hub-http.gateway'
 import { createHubSubjectReportHttpGateway } from './infrastructure/gateways/hub-subject-report-http.gateway'
 import { createLearnerRemovalPurposeHttpGateway } from './infrastructure/gateways/learner-removal-purpose-http.gateway'
+import { HttpLessonCaptionsReader } from './infrastructure/gateways/lesson-captions-http.reader'
 import { LiveProfileOwnershipGateway } from './infrastructure/gateways/live-profile-ownership.gateway'
 import { OpenRouterOAuthGateway } from './infrastructure/gateways/openrouter-oauth'
 import { createParentReportAcceptanceHttpGateway } from './infrastructure/gateways/parent-report-acceptance-http.gateway'
@@ -615,6 +618,10 @@ export async function createApplication(env: Env): Promise<Application> {
       forChild: (profileId) => parentControls.forChild(profileId),
     },
     profileScopedAccess,
+    {
+      authority: familyCommerceAuthority({ env, clock }),
+      reader: createHubAccessReader(db, clock),
+    },
   )
   const cenariosRepo = new DrizzleCenariosRepository(db)
   const cenariosService = new CenariosService(cenariosRepo, clock, {
@@ -800,6 +807,13 @@ export async function createApplication(env: Env): Promise<Application> {
           clock,
         })
       : undefined
+  // Mesa da família: o envio só existe com estes quatro; sem eles, a tela não promete um dia.
+  const parentReportSends = Boolean(
+    parentReportAcceptanceSource &&
+      env.GATEWAY_URL &&
+      env.MEMBERS_HMAC_SECRET &&
+      env.KIDS_COMMUNITY_URL,
+  )
   const parentReportPrefs = new ParentReportPrefsService({
     identity: new LearningOwnIdentityService({
       regular: createOwnRegularSessionHttpGateway({
@@ -810,6 +824,9 @@ export async function createApplication(env: Env): Promise<Application> {
       clock,
     }),
     preferences: parentReports,
+    ...(parentReportSends
+      ? { schedule: { dow: env.PARENT_REPORT_DOW, hour: env.PARENT_REPORT_HOUR, clock } }
+      : {}),
   })
   // Auth S2S (nomes/flag-público das crianças) — reusado pelo report dos pais E pela
   // liga kids (rosto+nome dos colegas). `null` (dev/local sem envs) → ambos degradam.
@@ -823,6 +840,7 @@ export async function createApplication(env: Env): Promise<Application> {
         })
       : null
   const parentReportSender =
+    parentReportSends &&
     parentReportAcceptanceSource &&
     env.GATEWAY_URL &&
     env.MEMBERS_HMAC_SECRET &&
@@ -1212,6 +1230,17 @@ export async function createApplication(env: Env): Promise<Application> {
     logger,
   })
   const guardianChildrenStats = new GetGuardianChildrenStatsService(guardianDashboard)
+  // Mesa da família (15/12/2026): a faixa de cada criança para a moldura do Família.
+  const guardianChildBands = new GetGuardianChildBandsService({
+    authority: guardianAuthority,
+    bands: {
+      bandsOf: async (profileIds) => {
+        const views = await learnerBands.service.ofProfiles(profileIds)
+        return new Map([...views].map(([id, view]) => [id, view.band]))
+      },
+    },
+    clock,
+  })
   const guardianGames = new GetGuardianGamesService({
     authority: guardianAuthority,
     lifecycle: createLearningEventDeliveryLifecycleHttpGateway({
@@ -1435,6 +1464,8 @@ export async function createApplication(env: Env): Promise<Application> {
         return false
       }
     },
+    // O adulto sem a escolha do ranking não mostra a posição aos outros (16/12/2026).
+    rankingSelfOnly,
   )
   const getChallenge = new GetChallengeService(gamificationRepo, challengeConfigRepo, clock)
   const challengeAdmin = new ChallengeAdminService(challengeConfigRepo, clock)
@@ -1952,6 +1983,7 @@ export async function createApplication(env: Env): Promise<Application> {
     journeyAuthority: new LearningJourneyCourseAuthority(courseExecution.authorization),
     guardianAuthority,
     learnerSubject,
+    adultNames: authGateway,
   })
   // P1-02: fontes da família para a criação de perfil, só com a gestão familiar atestada (D2).
   const familyAccessAuthority =
@@ -2090,6 +2122,7 @@ export async function createApplication(env: Env): Promise<Application> {
         authority: guardianAuthority,
         pedidos: pedidosMural,
         clock,
+        ...(authGateway ? { identidades: authGateway } : {}),
       }),
       internalToken: env.INTERNAL_API_TOKEN,
     },
@@ -2292,6 +2325,11 @@ export async function createApplication(env: Env): Promise<Application> {
       }),
       execution: learningExecution,
       courseExecution,
+      // "Ler a transcrição" (Mesa da família, lote 4): a legenda do vídeo, sob demanda.
+      lessonTranscripts: new LessonTranscriptsService({
+        execution: learningExecution,
+        captions: new HttpLessonCaptionsReader(),
+      }),
       accessShadow: accessRights.shadow,
       adultTools,
       listMyCourses,
@@ -2322,6 +2360,7 @@ export async function createApplication(env: Env): Promise<Application> {
       getLeague,
       getRankingLeaderboard,
       guardianChildrenStats,
+      guardianChildBands,
       parentReportPrefs,
       parentControls,
       usageTime,
@@ -2989,6 +3028,7 @@ import { createConversationHistory } from './conversation-history.composition'
 import { createConversations } from './conversations.composition'
 import { createCreationCutAdmin } from './creation-cut-admin.composition'
 import { createCurrentOwnedLesson } from './current-owned-lesson.composition'
+import { familyCommerceAuthority } from './family-commerce-coverage.composition'
 import { createHubAccessCheck } from './hub-access-check.composition'
 import { createHubModerationDeliveryService } from './hub-moderation-delivery.composition'
 import { createLearnerCertificateIdentityHttpGateway } from './infrastructure/gateways/learner-certificate-identity-http.gateway'
@@ -3005,6 +3045,7 @@ import {
   DrizzleEditorialRepository,
   DrizzleEditorialTargetStatus,
 } from './infrastructure/persistence/drizzle/editorial.repository'
+import { createHubAccessReader } from './infrastructure/persistence/drizzle/hub-access.reader'
 import { DrizzleLearnerTrackReader } from './infrastructure/persistence/drizzle/learner-track.reader'
 import { DrizzleLearningAppearanceReader } from './infrastructure/persistence/drizzle/learning-appearance.reader'
 import { DrizzleLearningIndicatorsRepository } from './infrastructure/persistence/drizzle/learning-indicators.repository'

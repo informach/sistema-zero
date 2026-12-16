@@ -1,8 +1,8 @@
 import type {
   ActivityBandFilter,
   ActivityCatalogueLibraryPage,
-  ActivityCataloguePage,
   ActivityCatalogueQuery,
+  GuardianActivityCataloguePage,
 } from '@sistemazero/core/activity-attempts'
 import type { CurrentActivityGuardian } from '../activity-attempts/activity-guardian-context'
 import type { CurrentActivityLearner } from '../activity-attempts/activity-operation-context'
@@ -14,13 +14,16 @@ export interface ActivityCatalogueReader {
     current: ActivityCatalogueAuthority,
     query: ActivityCatalogueQuery,
   ): Promise<ActivityCatalogueLibraryPage>
-  /** As atividades de uma biblioteca; `band` filtra pela faixa da ficha (só o responsável pede). */
+  /**
+   * As atividades de uma biblioteca; `band` filtra pela faixa da ficha (só o responsável pede). Ao
+   * responsável vai também a idade sugerida da ficha (`suggestedAges`); à criança, nunca.
+   */
   activities(
     current: ActivityCatalogueAuthority,
     libraryId: string,
     query: ActivityCatalogueQuery,
     band?: ActivityBandFilter | null,
-  ): Promise<ActivityCataloguePage>
+  ): Promise<GuardianActivityCataloguePage>
   library(
     current: ActivityCatalogueAuthority,
     libraryId: string,

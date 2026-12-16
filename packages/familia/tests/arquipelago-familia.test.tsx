@@ -1,6 +1,5 @@
 import { afterEach, expect, mock, test } from 'bun:test'
-import { act, fireEvent, render, screen, waitFor, within } from '@testing-library/react'
-import { ArquipelagoDoFilho } from '../src/app/(app)/minha-familia/_components/arquipelago-do-filho'
+import { act, fireEvent, render, screen, waitFor } from '@testing-library/react'
 import {
   comoComecam,
   ladrilhosDaSemana,
@@ -219,54 +218,8 @@ test('semana ou permissões fora do ar: só aquela parte some, o limite fica', a
   expect(screen.queryByRole('alert')).toBeNull()
 })
 
-test('a aba No jogo mostra só a semana do filho dela', async () => {
-  servidor({
-    '/semana': () => Response.json(SEMANA),
-    '/minijogos': () => Response.json({ minijogos: [] }),
-  })
-  render(<ArquipelagoDoFilho perfilId={LIA} nome="Lia" />)
-  const semana = await screen.findByRole('region', { name: 'A semana no jogo' })
-  expect(within(semana).getByText('Dos últimos 7 dias, de 22/10 a 28/10.')).toBeTruthy()
-  expect(within(semana).getByText('Lia')).toBeTruthy()
-  expect(within(semana).getByText('desafios do Estúdio aprovados')).toBeTruthy()
-  expect(within(semana).getByText('1 de ilhas anteriores')).toBeTruthy()
-  expect(within(semana).getByText('1 h 10 min')).toBeTruthy()
-  expect(within(semana).queryByText('Tom')).toBeNull()
-})
-
-test('a aba No jogo de quem ainda não jogou diz que os números chegam quando jogar', async () => {
-  servidor({
-    '/semana': () => Response.json(SEMANA),
-    '/minijogos': () => Response.json({ minijogos: [] }),
-  })
-  render(<ArquipelagoDoFilho perfilId={TOM} nome="Tom" />)
-  const semana = await screen.findByRole('region', { name: 'A semana no jogo' })
-  expect(
-    within(semana).getByText('Ainda sem números do jogo. Eles aparecem quando a criança jogar.'),
-  ).toBeTruthy()
-  expect(within(semana).queryByText('Lia')).toBeNull()
-})
-
-test('a aba No jogo: jogo fechado não oferece minijogos; falha na leitura avisa', async () => {
-  const fechado = servidor({
-    '/semana': () => Response.json({ ...SEMANA, algumaCriancaVe: false }),
-    '/minijogos': () => Response.json({ minijogos: [] }),
-  })
-  const primeira = render(<ArquipelagoDoFilho perfilId={LIA} nome="Lia" />)
-  await screen.findByText(/ainda não abriu para a sua família/)
-  expect(fechado.some((call) => call.url.includes('/minijogos'))).toBe(false)
-  primeira.unmount()
-
-  servidor({
-    '/semana': () => Response.json({}, { status: 503 }),
-    '/minijogos': () => Response.json({ minijogos: [] }),
-  })
-  render(<ArquipelagoDoFilho perfilId={LIA} nome="Lia" />)
-  expect(
-    await screen.findByText('Não conseguimos ler o jogo agora. Tente de novo daqui a pouco.'),
-  ).toBeTruthy()
-  expect(screen.queryByText(/ainda não abriu/)).toBeNull()
-})
+// A semana no jogo de cada filho saiu da página da criança na Mesa da família (lote 3): a aba
+// Limites e aparelhos traz só as escolhas "No Arquipélago" (tests/crianca-limites.test.tsx).
 
 test('jogo fechado para a família: nem a semana nem as permissões são pedidas', async () => {
   const calls = servidor({

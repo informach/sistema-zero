@@ -21,6 +21,7 @@ import { createStore, getMany, keys } from 'idb-keyval'
 import { readPintaLessonDocument } from '../assets/lesson'
 import { pintaValuesEqual } from '../core/assetEquality'
 import type { PintaWorkshopAsset } from '../core/assetMemory'
+import { pintaCloudThumbCached } from '../core/cloudThumb'
 import {
   type PintaResourceObservation,
   pintaLocalOriginOf,
@@ -802,6 +803,8 @@ export function createLocalPintaPersistence<Asset extends PintaWorkshopAsset>(
           byte.toString(16).padStart(2, '0'),
         ).join('')
         blobs.set(asset.id, gzip)
+        // A miniatura da galeria mínima da conta (null sem canvas: sobe sem ela).
+        const thumb = await pintaCloudThumbCached(asset)
         puts.push({
           itemId: asset.id,
           name: asset.name,
@@ -810,6 +813,7 @@ export function createLocalPintaPersistence<Asset extends PintaWorkshopAsset>(
           formatVersion,
           bytes: gzip.size,
           sha256,
+          ...(thumb ? { thumb } : {}),
         })
       }
       signal.throwIfAborted()

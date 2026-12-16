@@ -205,6 +205,15 @@ await runFamiliaComponentBrowser(
       '/pacote?de=comunidade',
     )
     await page.screenshot({ path: `${artifacts}/comunidade-fechada-1280.png` })
+    await page.goto(`${origin}/?mural=1`)
+    await page
+      .getByRole('heading', { name: 'O Mural de adultos não está aberto para a sua conta' })
+      .waitFor()
+    assert.equal(
+      await page.getByRole('link', { name: 'Compras e assinatura' }).getAttribute('href'),
+      '/conta/compras',
+    )
+    assert.equal(await page.getByText('Comunidade não encontrada.').count(), 0)
   },
 )
 console.log('Comunidade do Família: ok')

@@ -1,14 +1,13 @@
 import { afterEach, describe, expect, mock, test } from 'bun:test'
+import type { ConsentPurpose } from '@sistemazero/core/consents'
 import { DEFAULT_PARENT_CONTROLS } from '@sistemazero/core/parent-controls'
 import { act, fireEvent, render, screen, waitFor } from '@testing-library/react'
-import { ChildConsents } from '../src/app/(app)/minha-familia/_components/child-consents'
-import {
-  ChildAuthorizations,
-  ChildLimits,
-} from '../src/app/(app)/minha-familia/_components/child-limits'
+import { ChildLimits } from '../src/app/(app)/minha-familia/_components/child-limits'
+import { ParentConsentCard } from '../src/app/(app)/minha-familia/_components/consent-card'
 
-// Autorizações por finalidade na aba Limites (P1-02 A7): o cartão só lê o Auth quando a linha abre,
-// grava pelo BFF de consentimentos e não mostra botão numa sessão recusada (suporte).
+// O cartão de uma autorização (P1-02 A7), que a aba Autorizações abre num diálogo (Mesa da família,
+// lote 3): lê o texto pelo BFF de consentimentos, grava a decisão e não mostra botão numa sessão
+// recusada (suporte). A lista da aba está em `crianca-autorizacoes-aba.test.tsx`.
 
 const originalFetch = globalThis.fetch
 const PERFIL = '11111111-1111-4111-8111-111111111111'
@@ -55,17 +54,9 @@ function review(overrides: Record<string, unknown> = {}) {
   }
 }
 
-async function open(name: RegExp) {
-  const summary = screen.getByText(name)
-  const details = summary.closest('details')
-  if (!(details instanceof HTMLDetailsElement)) throw new Error('Finalidade sem controle nativo.')
-  await act(async () => {
-    const toggled = new Promise<void>((resolve) =>
-      details.addEventListener('toggle', () => resolve(), { once: true }),
-    )
-    details.open = true
-    await toggled
-  })
+const PLATFORM = { kind: 'platform' } as const
+function card(purpose: ConsentPurpose) {
+  return render(<ParentConsentCard profileId={PERFIL} purpose={purpose} context={PLATFORM} />)
 }
 
 describe('autorizações da criança', () => {
@@ -74,8 +65,7 @@ describe('autorizações da criança', () => {
     'storage',
   ] as const)('troca de sessão retira texto, escolhas e comandos do cartão: %s', async (eventKind) => {
     const calls = serve(() => Response.json(review()))
-    render(<ChildConsents profileId={PERFIL} name="Gabriel" />)
-    await open(/Conversa com o Zappy/)
+    card('conversational_ai')
     await screen.findByText('O Zappy conversa sobre a aula.')
     fireEvent.click(screen.getByRole('checkbox'))
     await act(async () => {
@@ -96,8 +86,7 @@ describe('autorizações da criança', () => {
   test('troca de sessão cancela a leitura e descarta o texto que chega depois', async () => {
     const deferred = Promise.withResolvers<Response>()
     const calls = serve(() => deferred.promise)
-    render(<ChildConsents profileId={PERFIL} name="Gabriel" />)
-    await open(/Conversa com o Zappy/)
+    card('conversational_ai')
     await waitFor(() => expect(calls).toHaveLength(1))
     await act(async () => {
       window.dispatchEvent(new Event('sz:session-changed'))
@@ -121,11 +110,10 @@ describe('autorizações da criança', () => {
     render(
       <>
         <ChildLimits profileId={PERFIL} name="Gabriel" />
-        <ChildAuthorizations profileId={PERFIL} name="Gabriel" />
+        <ParentConsentCard profileId={PERFIL} purpose="conversational_ai" context={PLATFORM} />
       </>,
     )
     expect(screen.getByText('Abrindo os limites…')).toBeTruthy()
-    await open(/Conversa com o Zappy/)
     await screen.findByText('O Zappy conversa sobre a aula.')
     expect(calls.filter((call) => call.url.includes('/consents?'))).toHaveLength(1)
     controls.resolve(Response.json({ controls: DEFAULT_PARENT_CONTROLS }))
@@ -133,15 +121,6 @@ describe('autorizações da criança', () => {
     await waitFor(() => expect(screen.queryByText('Abrindo os limites…') === null).toBe(true))
     expect(screen.getByText('O Zappy conversa sobre a aula.')).toBeTruthy()
     expect(calls.filter((call) => call.url.includes('/consents?'))).toHaveLength(1)
-  })
-
-  test('lista as finalidades sem ler o Auth antes de abrir', () => {
-    const calls = serve(() => Response.json({}))
-    render(<ChildConsents profileId={PERFIL} name="Gabriel" />)
-    expect(screen.getAllByRole('listitem').length).toBe(10)
-    expect(screen.getByText('Conversa com o Zappy')).toBeTruthy()
-    expect(screen.getByText('Ajuda do suporte na área da criança')).toBeTruthy()
-    expect(calls.length).toBe(0)
   })
 
   test('abre a finalidade, lê o texto e registra o aceite', async () => {
@@ -191,8 +170,7 @@ describe('autorizações da criança', () => {
           : review(),
       )
     })
-    render(<ChildConsents profileId={PERFIL} name="Gabriel" />)
-    await open(/Conversa com o Zappy/)
+    card('conversational_ai')
     await screen.findByText('O Zappy conversa sobre a aula.')
     const get = new URL(calls[0]?.url ?? '', 'https://kids.test')
     expect(get.searchParams.get('purpose')).toBe('conversational_ai')
@@ -233,8 +211,7 @@ describe('autorizações da criança', () => {
         }),
       ),
     )
-    render(<ChildConsents profileId={PERFIL} name="Gabriel" />)
-    await open(/Voz para recados/)
+    card('voice_messages')
     await screen.findByText(/Não há um texto publicado/)
     expect(screen.queryByRole('button', { name: /Autorizar|Não autorizar/ }) === null).toBe(true)
   })
@@ -243,8 +220,7 @@ describe('autorizações da criança', () => {
     serve(() =>
       Response.json({ error: { code: 'PARENT_SESSION_REQUIRED', message: 'x' } }, { status: 403 }),
     )
-    render(<ChildConsents profileId={PERFIL} name="Gabriel" />)
-    await open(/Câmera na oficina/)
+    card('live_camera')
     await screen.findByText(/Use a própria sessão do responsável/)
     expect(screen.queryByRole('button', { name: /Autorizar|Não autorizar|Retirar/ }) === null).toBe(
       true,
@@ -253,8 +229,7 @@ describe('autorizações da criança', () => {
 
   test('login antigo pede para entrar de novo antes de aceitar', async () => {
     serve(() => Response.json(review({ reauthenticationRequired: true, canAllow: false })))
-    render(<ChildConsents profileId={PERFIL} name="Gabriel" />)
-    await open(/Conversa com o Zappy/)
+    card('conversational_ai')
     const link = await screen.findByRole('link', { name: 'Entrar novamente para decidir' })
     expect(link.getAttribute('href')?.startsWith('/minha-familia/confirmar?next=')).toBe(true)
     expect(screen.queryByRole('button', { name: 'Autorizar esta versão' }) === null).toBe(true)

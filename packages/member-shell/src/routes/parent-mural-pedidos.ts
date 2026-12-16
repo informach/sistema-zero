@@ -27,22 +27,30 @@ const invalido = () => error('VALIDATION_ERROR', 'Revise a decisão antes de con
  * capa e o nome, e aprova ou recusa. Mesma sessão e mesmo transporte dos outros dados do
  * acompanhamento; o Members confere `manage_consents` no Auth. Resposta de outro perfil ou fora do
  * contrato vira indisponível.
+ *
+ * Desde 16/12/2026 (Mesa da família, lote 3) o recado curto vale também no aprovar, e a lista pode
+ * trazer `apelidoPublico` e o `projetoId` de cada pedido (opcionais, o contrato do core).
  */
 export function createParentMuralPedidosRoutes(
   session: Pick<SessionModule, 'getSession'>,
   gateway: Gateway,
 ) {
-  const lista = createParentReportRoute(session, gateway, (params: { id: string }) => {
-    const profile = IdentityUuidSchema.safeParse(params.id)
-    if (!profile.success) return null
-    return {
-      path: `/members/parents/children/${profile.data}/mural-pedidos`,
-      parse(body: unknown) {
-        const parsed = PedidosMuralDoResponsavelSchema.safeParse(body)
-        return parsed.success && parsed.data.profileId === profile.data ? parsed.data : null
-      },
-    }
-  })
+  const lista = createParentReportRoute(
+    session,
+    (path, options) =>
+      gateway(path, { ...options, headers: { ...options.headers, 'x-family-view-version': '2' } }),
+    (params: { id: string }) => {
+      const profile = IdentityUuidSchema.safeParse(params.id)
+      if (!profile.success) return null
+      return {
+        path: `/members/parents/children/${profile.data}/mural-pedidos`,
+        parse(body: unknown) {
+          const parsed = PedidosMuralDoResponsavelSchema.safeParse(body)
+          return parsed.success && parsed.data.profileId === profile.data ? parsed.data : null
+        },
+      }
+    },
+  )
   const decisao = {
     POST: async (request: Request, context: DecisaoContext) => {
       const parent = await readParentDocumentSession(session, request)
@@ -73,11 +81,16 @@ export function createParentMuralPedidosRoutes(
       }
       const command = DecisaoPedidoMuralSchema.safeParse(body)
       if (!command.success) return invalido()
+      // Aprovar sem recado vai sem o campo, como antes: o Members de antes recusa `recado` no aprovar.
+      const decisaoDoCorpo =
+        command.data.decisao === 'aprovar' && !command.data.recado
+          ? { decisao: 'aprovar' as const }
+          : command.data
       let result: GatewayResponse
       try {
         result = await gateway(
           `/members/parents/children/${profile.data}/mural-pedidos/${pedido.data}/decisao`,
-          { method: 'POST', body: command.data, signal: request.signal, timeoutMs: 10_000 },
+          { method: 'POST', body: decisaoDoCorpo, signal: request.signal, timeoutMs: 10_000 },
         )
       } catch {
         request.signal.throwIfAborted()

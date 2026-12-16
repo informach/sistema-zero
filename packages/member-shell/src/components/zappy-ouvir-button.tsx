@@ -36,6 +36,7 @@ export function ZappyOuvirButton({
   audioUrl,
   rotulo = 'Ouvir',
   textoLivre = false,
+  compacto = false,
   className,
 }: {
   /** O que a voz do navegador lê, e a legenda do MP3. */
@@ -52,6 +53,11 @@ export function ZappyOuvirButton({
    * nem vira MP3 público. Fica na voz do navegador, como sempre foi.
    */
   textoLivre?: boolean
+  /**
+   * Só o ícone, num círculo (o "Ouvir" ao lado de um nome ou de um título). A palavra fica para
+   * o leitor de tela, que já lê o `rotulo`.
+   */
+  compacto?: boolean
   className?: string
 }) {
   const voz = useSceneVoice()
@@ -79,7 +85,11 @@ export function ZappyOuvirButton({
       variant="outline"
       // O alvo de toque do público infantil (o ui desenha 36px), como no balão.
       // `sz-zappy-ouvir`: o gancho para o app pintar o botão no jeito da faixa.
-      className={cn('sz-zappy-ouvir min-h-11 gap-2 rounded-full', className)}
+      className={cn(
+        'sz-zappy-ouvir min-h-11 gap-2 rounded-full',
+        compacto && 'size-12 shrink-0 p-0',
+        className,
+      )}
       aria-label={carregando ? 'Carregando…' : voz.falando ? 'Parar' : rotulo}
       aria-busy={carregando || undefined}
       onClick={() => {
@@ -123,13 +133,15 @@ export function ZappyOuvirButton({
       }}
     >
       {carregando ? (
-        <Loader2 size={16} aria-hidden className="animate-spin" />
+        <Loader2 size={compacto ? 22 : 16} aria-hidden className="animate-spin" />
       ) : voz.falando ? (
-        <Square size={16} aria-hidden />
+        <Square size={compacto ? 22 : 16} aria-hidden />
       ) : (
-        <Volume2 size={16} aria-hidden />
+        <Volume2 size={compacto ? 24 : 16} aria-hidden />
       )}
-      {carregando ? 'Carregando…' : voz.falando ? 'Parar' : 'Ouvir'}
+      <span className={compacto ? 'sr-only' : undefined}>
+        {carregando ? 'Carregando…' : voz.falando ? 'Parar' : 'Ouvir'}
+      </span>
     </Button>
   )
 }

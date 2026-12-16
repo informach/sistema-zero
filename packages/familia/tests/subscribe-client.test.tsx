@@ -77,6 +77,32 @@ function renderClient(over: Partial<Parameters<typeof SubscribeClient>[0]> = {})
 }
 
 describe('a tela de assinar o pacote', () => {
+  test('só pede os dados do pagador e a configuração do cartão com cotação disponível', async () => {
+    let enabled = false
+    install({
+      '/assinatura/cotacao': () =>
+        enabled
+          ? Response.json(quoteView())
+          : Response.json(
+              { error: { code: 'FAMILY_ORDER_CONFLICT', message: 'Assinatura indisponível.' } },
+              { status: 409 },
+            ),
+      '/card-config': () =>
+        Response.json({ available: false, accountIdentifier: null, environment: 'sandbox' }),
+    })
+    renderClient()
+    const retry = await screen.findByRole('button', { name: 'Tentar de novo' })
+    expect(screen.queryByLabelText('CPF') === null).toBe(true)
+    expect(calls.some(({ path }) => path.endsWith('/card-config'))).toBe(false)
+    enabled = true
+    fireEvent.click(retry)
+    expect(await screen.findByLabelText('CPF')).toBeTruthy()
+    await waitFor(() =>
+      expect(calls.filter(({ path }) => path.endsWith('/card-config'))).toHaveLength(1),
+    )
+    expect(posts('/pedido')).toHaveLength(0)
+  })
+
   test('anual no Pix com o crédito do curso: pede e mostra o Pix para pagar', async () => {
     install({
       '/assinatura/cotacao': () => Response.json(quoteView()),
@@ -101,6 +127,7 @@ describe('a tela de assinar o pacote', () => {
     fireEvent.click(screen.getByRole('checkbox'))
     fireEvent.click(screen.getByRole('button', { name: /Assinar e pagar/ }))
     expect(await screen.findByText('Falta pagar o Pix')).toBeTruthy()
+    expect(screen.getByText('A pagar')).toBeTruthy()
     const [order] = posts('/pedido')
     expect(order?.viewer).toBe(viewerId)
     const body = order?.body as Record<string, unknown>
@@ -355,6 +382,17 @@ describe('a tela de assinar o pacote', () => {
     })
   }
 
+  test('pagamento confirmado não pede outro pagamento durante a liberação', async () => {
+    install({
+      '/assinatura/estado': () =>
+        Response.json(orderView({ state: 'paid_pending_fulfillment', charges: [] })),
+    })
+    renderClient({ initialOrderId: orderId })
+    expect(await screen.findByText('Pagamento confirmado')).toBeTruthy()
+    expect(screen.getByText('Valor pago')).toBeTruthy()
+    expect(screen.queryByText('A pagar')).toBeNull()
+  })
+
   test('com o pedido na URL, acompanha e mostra a assinatura liberada', async () => {
     install({
       '/assinatura/estado': () =>
@@ -378,8 +416,11 @@ describe('a tela de assinar o pacote', () => {
     })
     renderClient({ initialOrderId: orderId })
     expect(await screen.findByText('Assinatura liberada')).toBeTruthy()
+    expect(screen.queryByText('A pagar')).toBeNull()
+    expect(screen.getByText('Valor pago')).toBeTruthy()
     expect(posts('/estado')[0]?.body).toEqual({ orderId })
     expect(posts('/cotacao')).toHaveLength(0)
+    expect(calls.some(({ path }) => path.endsWith('/card-config'))).toBe(false)
     expect(screen.getByText('Liberado')).toBeTruthy()
     expect(screen.getByRole('link', { name: 'Ir para Minha família' }).getAttribute('href')).toBe(
       '/minha-familia',

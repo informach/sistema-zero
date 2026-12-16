@@ -19,7 +19,7 @@ export default async function WorkshopInvitationPage() {
   return (
     <>
       <PageBand
-        back={{ href: FAMILIA_ROUTES.oficinasDaFamilia, label: 'Oficinas ao vivo' }}
+        back={{ href: FAMILIA_ROUTES.fazerJunto, label: 'Oficinas ao vivo' }}
         title="Convite para uma oficina"
         lead="Uma família convidou a sua criança para a turma dela."
       />

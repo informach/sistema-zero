@@ -21,7 +21,7 @@ export const FAISCA_ESCOLHA: Record<CreativeToolId, string> = {
   pinta: 'Desenhar',
   molda: 'Montar',
   'estudio-completo': 'Criar um jogo',
-  pensa: 'Guardar uma ideia',
+  pensa: 'Nova ideia',
 }
 
 /** As cores de um bloco que não abre: cinza escuro o bastante para o texto branco (AA). */
@@ -177,7 +177,7 @@ export function criacoesVazias(escolhas: number): string {
 }
 
 /**
- * Minhas criações: a mesma grade do Início, as ferramentas misturadas e da mais nova para a mais
+ * Minhas criações: os mesmos cartões do Início, as ferramentas misturadas e da mais nova para a mais
  * antiga, com um só "Ver mais criações". Renomear e apagar continuam nas galerias.
  */
 export function FaiscaMinhasCriacoes({

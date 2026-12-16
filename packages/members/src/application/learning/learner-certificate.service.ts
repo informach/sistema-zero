@@ -20,7 +20,7 @@ import type {
   LearningCertificate,
   LearningCertificateRepository,
 } from '../../domain/ports/learning-certificate-repository.port'
-import { toCertificateView } from '../mappers/views'
+import { presenterNameField, toCertificateView } from '../mappers/views'
 import type { LearnerCertificateNameService } from './learner-certificate-name.service'
 import type {
   LearningCourseAuthorization,
@@ -51,7 +51,8 @@ export class LearnerCertificateService {
       certificates: LearningCertificateRepository
       issuance: LearningCertificateIssuance
       names: Pick<LearnerCertificateNameService, 'resolve'>
-      courses: Pick<CourseRepository, 'findLessonWithContent' | 'findPublishedCertificateBlock'>
+      courses: Pick<CourseRepository, 'findLessonWithContent' | 'findPublishedCertificateBlock'> &
+        Partial<Pick<CourseRepository, 'findCoursesByIds' | 'countPublishedLessonsByCourseIds'>>
       clock: () => Date
     },
   ) {}
@@ -60,10 +61,55 @@ export class LearnerCertificateService {
     const own = await this.deps.own.resolve(request),
       result = await this.deps.certificates.list(own.context, input)
     own.assertCurrent()
+    // Só a lista do adulto ganha os dois campos: o perfil da criança lê como antes.
+    const courseFacts =
+      own.context.kind === 'learner_profile'
+        ? null
+        : await this.courseFacts(result.certificates.map((c) => c.courseId))
     return {
       ...result,
-      certificates: result.certificates.map(toCertificateView),
+      certificates: result.certificates.map((certificate) => {
+        const view = toCertificateView(certificate),
+          facts = courseFacts?.get(certificate.courseId)
+        if (!courseFacts) return view
+        return {
+          ...view,
+          presenterName: facts?.presenterName ?? null,
+          lessonCount: facts?.lessonCount ?? null,
+        }
+      }),
       readReceipt: this.receipt(own),
+    }
+  }
+
+  /**
+   * Quem apresenta e quantas aulas no ar tem cada curso da lista (Mesa da família, lote 4), em
+   * melhor esforço DEPOIS da leitura autorizada: sem o repositório ou com a leitura falhando, a
+   * lista sai como antes, sem os dois campos. Curso que saiu do catálogo = `null` nos dois.
+   */
+  private async courseFacts(
+    courseIds: string[],
+  ): Promise<Map<string, { presenterName: string | null; lessonCount: number | null }> | null> {
+    const { findCoursesByIds, countPublishedLessonsByCourseIds } = this.deps.courses
+    if (!findCoursesByIds || !countPublishedLessonsByCourseIds) return null
+    const ids = [...new Set(courseIds)]
+    if (ids.length === 0) return new Map()
+    try {
+      const [courses, counts] = await Promise.all([
+        findCoursesByIds.call(this.deps.courses, ids),
+        countPublishedLessonsByCourseIds.call(this.deps.courses, ids),
+      ])
+      return new Map(
+        courses.map((course) => [
+          course.id,
+          {
+            presenterName: presenterNameField(course).presenterName ?? null,
+            lessonCount: counts.get(course.id) ?? 0,
+          },
+        ]),
+      )
+    } catch {
+      return null
     }
   }
 

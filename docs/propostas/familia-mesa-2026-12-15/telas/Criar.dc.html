@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Criar</title>
+
+<link rel="stylesheet" href="../familia.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;600;700;800;900&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+.tool{border-radius:20px;padding:20px;display:flex;flex-direction:column;gap:12px;background:#fff;border:1px solid var(--line);box-shadow:var(--sh)}
+.tool .ico{width:48px;height:48px;border-radius:14px;color:#fff}
+.game{border-radius:16px;background:#fff;border:1px solid var(--line);overflow:hidden;display:flex;flex-direction:column}
+.menu-b{width:36px;height:36px;border-radius:10px;border:1.5px solid var(--line-2);background:#fff;display:grid;place-items:center;color:var(--ink)}
+</style>
+</helmet>
+<div class="app" style="flex-wrap:wrap;min-height:100vh">
+  <nav class="rail" aria-label="Menu principal">
+    <img class="logo" src="../logo-escuro.svg" alt="Sistema Zero Família">
+    <a href="Inicio.dc.html"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/></svg>Início</a>
+    <a href="Familia.dc.html"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7"/><path d="M18 14a6 6 0 0 1 3.5 6"/></svg>Minha família<span class="n">3</span></a>
+    <a href="Aprender.dc.html"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 4h7a3 3 0 0 1 3 3v14a2 2 0 0 0-2-2H2z"/><path d="M22 4h-7a3 3 0 0 0-3 3v14a2 2 0 0 1 2-2h8z"/></svg>Aprender</a>
+    <a class="on" href="Criar.dc.html"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.8 4.7 4.7 1.8-4.7 1.8L12 16l-1.8-4.7-4.7-1.8 4.7-1.8z"/><path d="M19 15l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z"/></svg>Criar</a>
+    <a href="Comunidade.dc.html"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20.5l1.4-4.9A8 8 0 1 1 21 12z"/></svg>Comunidade</a>
+    <div class="kids">
+      <span class="kicker">Crianças</span>
+      <a href="CriancaSemana.dc.html" style="padding:6px 8px;min-height:40px"><span class="av av-sm" style="background:var(--explorador)">T</span>Theo</a>
+      <a href="CriancaSemana.dc.html" style="padding:6px 8px;min-height:40px"><span class="av av-sm" style="background:var(--inventor)">S</span>Sofia</a>
+    </div>
+    <div class="sep"></div>
+    <a href="Recados.dc.html"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>Recados<span class="n">1</span></a>
+    <a href="Ajuda.dc.html"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6V14"/><path d="M12 17.5h.01"/></svg>Ajuda</a>
+    <a href="Conta.dc.html"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>Conta</a>
+    <div class="me"><span class="av av-sm" style="background:var(--star);color:var(--navy)">M</span><div class="col" style="gap:0"><b style="color:#fff;font-size:14px">Mariana</b><span class="xs" style="color:var(--navy-mute)">Lua Criadora</span></div></div>
+  </nav>
+  <main class="main" style="max-width:1240px">
+    <div style="background:var(--criar-50);border-radius:24px;padding:28px 32px;display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap">
+      <div class="col" style="gap:8px;max-width:680px">
+        <span class="row" style="gap:10px"><span class="ico" style="background:var(--criar);color:#fff;width:36px;height:36px;border-radius:10px"><svg viewBox="0 0 24 24" aria-hidden="true" style="width:20px;height:20px"><path d="M12 3l1.8 4.7 4.7 1.8-4.7 1.8L12 16l-1.8-4.7-4.7-1.8 4.7-1.8z"/><path d="M19 15l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z"/></svg></span><span class="kicker" style="color:var(--criar)">Suas ferramentas de criação</span></span>
+        <h1>Criar</h1>
+        <p style="color:#5E1532">Parta de um objetivo real. Crie uma versão possível e use exemplos ou fundamentos conforme precisar.</p>
+      </div>
+      <div class="row" style="gap:10px"><a class="btn btn-s" href="Aprender.dc.html">Trilha Criação de Jogos</a><a class="btn btn-p" href="#" style="background:var(--criar)"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width:18px;height:18px"><path d="M12 5v14M5 12h14"/></svg>Nova criação</a></div>
+    </div>
+
+    <section class="col" style="gap:14px" aria-labelledby="fer">
+      <h2 id="fer">Ferramentas</h2>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(250px,100%),1fr));gap:16px">
+        <article class="tool">
+          <div class="row" style="justify-content:space-between"><span class="ico" style="background:#d97a00"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2V16h5v-.1c0-.8.4-1.5 1-2A6 6 0 0 0 12 3z"/></svg></span><span class="tag" style="background:#FDEBD3;color:#8A4B00">3 planos</span></div>
+          <div class="col" style="gap:4px"><h3>Pensa</h3><p class="small muted">Registre e organize suas ideias. Comece com uma ideia. Organize e retome quando precisar.</p></div>
+          <p class="xs muted" style="font-weight:700">Último: “Jogo da hora de dormir”, ontem</p>
+          <a class="btn btn-s btn-sm" href="#" style="align-self:flex-start">Abrir o Pensa</a>
+        </article>
+        <article class="tool">
+          <div class="row" style="justify-content:space-between"><span class="ico" style="background:#6b3fd1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="m13.5 6.5 4 4"/></svg></span><span class="tag" style="background:#ECE5FB;color:#5A32B5">5 desenhos</span></div>
+          <div class="col" style="gap:4px"><h3>Pinta</h3><p class="small muted">Desenhe personagens e cenários. Consulte as ferramentas conforme precisar.</p></div>
+          <p class="xs muted" style="font-weight:700">Último: “Coruja da floresta”, sexta</p>
+          <a class="btn btn-s btn-sm" href="#" style="align-self:flex-start">Abrir o Pinta</a>
+        </article>
+        <article class="tool">
+          <div class="row" style="justify-content:space-between"><span class="ico" style="background:#0e7c86"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 3.5 7.5v9L12 21l8.5-4.5v-9z"/><path d="M3.5 7.5 12 12l8.5-4.5M12 12v9"/></svg></span><span class="tag" style="background:#DDF0F1;color:#0A5F67">1 modelo</span></div>
+          <div class="col" style="gap:4px"><h3>Molda</h3><p class="small muted">Modele em 3D. Comece pelas formas e vistas. Consulte medidas quando precisar.</p></div>
+          <p class="xs muted" style="font-weight:700">Último: “Farol”, há 2 semanas</p>
+          <a class="btn btn-s btn-sm" href="#" style="align-self:flex-start">Abrir o Molda</a>
+        </article>
+        <article class="tool">
+          <div class="row" style="justify-content:space-between"><span class="ico" style="background:#1b5cf3"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m10 9.5 4.5 2.5-4.5 2.5z"/></svg></span><span class="tag" style="background:#E3EBFE;color:#1545BD">2 jogos, 1 publicado</span></div>
+          <div class="col" style="gap:4px"><h3>Estúdio</h3><p class="small muted">Junte tudo e teste o jogo. Comece por uma regra e observe seu efeito.</p></div>
+          <p class="xs muted" style="font-weight:700">Último: “Noite de estrelas”, hoje</p>
+          <a class="btn btn-s btn-sm" href="#" style="align-self:flex-start">Abrir o Estúdio</a>
+        </article>
+      </div>
+      <div class="flat row" style="gap:12px;background:var(--conta-50)"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="color:var(--navy)"><rect x="2.5" y="4" width="19" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg><p class="small"><b>Para criar, use o computador.</b> No celular dá para ver e jogar.</p></div>
+    </section>
+
+    <div style="display:grid;grid-template-columns:minmax(0,1.6fr) minmax(300px,1fr);gap:20px;align-items:start">
+      <section class="card col" style="gap:8px;padding:20px 22px" aria-labelledby="rec">
+        <div class="row" style="justify-content:space-between"><h2 id="rec">Recentes</h2><div class="row" style="gap:8px"><span class="chip on">Todas</span><span class="chip">Pensa</span><span class="chip">Pinta</span><span class="chip">Molda</span><span class="chip">Estúdio</span></div></div>
+        <div style="overflow-x:auto">
+        <table class="tbl">
+          <thead><tr><th>Nome</th><th>Ferramenta</th><th>Mudou em</th><th>Situação</th><th>Ações</th></tr></thead>
+          <tbody>
+            <tr><td><b>Noite de estrelas</b></td><td><span class="row" style="gap:8px"><span style="width:10px;height:10px;border-radius:3px;background:#1b5cf3"></span>Estúdio</span></td><td class="muted">Hoje, 14:20</td><td><span class="tag t-ok">Publicado</span></td><td><button class="menu-b" aria-label="Mais ações para Noite de estrelas"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width:18px;height:18px"><circle cx="5" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/></svg></button></td></tr>
+            <tr><td><b>Jogo da hora de dormir</b></td><td><span class="row" style="gap:8px"><span style="width:10px;height:10px;border-radius:3px;background:#d97a00"></span>Pensa</span></td><td class="muted">Ontem, 21:05</td><td><span class="tag t-nv">Rascunho</span></td><td><button class="menu-b" aria-label="Mais ações para Jogo da hora de dormir"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width:18px;height:18px"><circle cx="5" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/></svg></button></td></tr>
+            <tr><td><b>Coruja da floresta</b></td><td><span class="row" style="gap:8px"><span style="width:10px;height:10px;border-radius:3px;background:#6b3fd1"></span>Pinta</span></td><td class="muted">Sexta, 10:12</td><td><span class="tag t-nv">Rascunho</span></td><td><button class="menu-b" aria-label="Mais ações para Coruja da floresta"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width:18px;height:18px"><circle cx="5" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/></svg></button></td></tr>
+            <tr><td><b>Farol</b></td><td><span class="row" style="gap:8px"><span style="width:10px;height:10px;border-radius:3px;background:#0e7c86"></span>Molda</span></td><td class="muted">2 de dezembro</td><td><span class="tag t-nv">Rascunho</span></td><td><button class="menu-b" aria-label="Mais ações para Farol"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" style="width:18px;height:18px"><circle cx="5" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/></svg></button></td></tr>
+          </tbody>
+        </table>
+        </div>
+        <p class="xs muted">No menu de cada linha: Abrir, Renomear, Duplicar, Baixar e Excluir. Rascunhos são só seus.</p>
+      </section>
+
+      <div class="col" style="gap:20px">
+        <section class="card col" style="gap:10px" aria-labelledby="exp">
+          <div class="row" style="justify-content:space-between"><h3 id="exp">Meus experimentos</h3><a class="small" href="Bibliotecas.dc.html">Bibliotecas</a></div>
+          <p class="small muted">Atividades que você fez como adulto nas bibliotecas. Nada aqui conta como trabalho das crianças.</p>
+          <div class="row" style="justify-content:space-between;padding:10px 0;border-top:1px solid var(--line)"><div class="col" style="gap:0"><b class="small">Sequência de passos</b><span class="xs muted">Biblioteca de lógica · terça</span></div><a class="btn btn-q btn-sm" href="#">Abrir</a></div>
+          <div class="row" style="justify-content:space-between;padding:10px 0;border-top:1px solid var(--line)"><div class="col" style="gap:0"><b class="small">Contar até três</b><span class="xs muted">Biblioteca de matemática · 8 dez</span></div><a class="btn btn-q btn-sm" href="#">Abrir</a></div>
+        </section>
+        <section class="card col" style="gap:8px;background:var(--aprender-50);border-color:transparent;box-shadow:none">
+          <h3 style="color:var(--aprender)">Quer aprender a criar jogos?</h3>
+          <p class="small">A trilha Criação de Jogos está em Aprender. Sugerida, não obrigatória.</p>
+          <a class="small" href="Trilha.dc.html">Ver a trilha</a>
+        </section>
+      </div>
+    </div>
+
+    <section class="col" style="gap:14px" aria-labelledby="mf">
+      <div class="row" style="justify-content:space-between;flex-wrap:wrap;gap:10px"><div class="col" style="gap:2px"><h2 id="mf">Mural da família</h2><span class="small muted">Os jogos que você e as crianças da casa publicaram. Só aparece o que foi autorizado.</span></div><a href="Mural.dc.html">Abrir o Mural</a></div>
+      <div style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px">
+        <a class="game" href="#" style="color:var(--ink)"><div data-picture-slot style="aspect-ratio:4/3;background:#E3EBFE;display:grid;place-items:center;color:#1545BD;font-size:12px;font-weight:800">Capa do jogo</div><div class="col" style="gap:6px;padding:12px"><b>Noite de estrelas</b><span class="tag t-nv" style="align-self:flex-start">Adulto · Mariana</span></div></a>
+        <a class="game" href="#" style="color:var(--ink)"><div data-picture-slot style="aspect-ratio:4/3;background:color-mix(in oklab,var(--inventor) 14%,white);display:grid;place-items:center;color:var(--inventor);font-size:12px;font-weight:800">Capa do jogo</div><div class="col" style="gap:6px;padding:12px"><b>Noite no farol</b><span class="tag" style="align-self:flex-start;background:color-mix(in oklab,var(--inventor) 14%,white);color:var(--inventor)"><span style="width:8px;height:8px;border-radius:50%;background:var(--inventor)"></span>Criança · Sofia</span></div></a>
+        <a class="game" href="#" style="color:var(--ink)"><div data-picture-slot style="aspect-ratio:4/3;background:color-mix(in oklab,var(--explorador) 14%,white);display:grid;place-items:center;color:var(--explorador);font-size:12px;font-weight:800">Capa do jogo</div><div class="col" style="gap:6px;padding:12px"><b>A chave colorida</b><span class="tag" style="align-self:flex-start;background:color-mix(in oklab,var(--explorador) 14%,white);color:var(--explorador)"><span style="width:8px;height:8px;border-radius:50%;background:var(--explorador)"></span>Criança · Theo</span></div></a>
+        <a class="game" href="#" style="color:var(--ink)"><div data-picture-slot style="aspect-ratio:4/3;background:var(--paper-2);display:grid;place-items:center;color:var(--ink-2);font-size:12px;font-weight:800">Capa do jogo</div><div class="col" style="gap:6px;padding:12px"><b>Labirinto do quintal</b><span class="tag t-nv" style="align-self:flex-start">Adulto · Rafael</span></div></a>
+      </div>
+      <p class="xs muted">O jogo de uma criança abre no Kids, na página pública dela. Rascunhos dos adultos continuam privados.</p>
+    </section>
+  </main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1760}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

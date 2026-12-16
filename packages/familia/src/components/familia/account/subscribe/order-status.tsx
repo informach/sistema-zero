@@ -39,6 +39,12 @@ export function OrderStatus({
   onRestart: () => void
 }) {
   const copy = phaseCopy(kind, phase)
+  const amountLabel =
+    phase === 'done' || phase === 'activating'
+      ? 'Valor pago'
+      : phase === 'pix'
+        ? 'A pagar'
+        : 'Valor da cobrança'
   const pix = phase === 'pix' ? openPix(order) : null
   const waiting = phase === 'pix' || phase === 'processing' || phase === 'activating'
   return (
@@ -94,7 +100,7 @@ export function OrderStatus({
           </div>
         ) : null}
         <div className="flex justify-between gap-3 font-extrabold">
-          <dt>A pagar</dt>
+          <dt>{amountLabel}</dt>
           <dd>{money(order.newMoneyCents)}</dd>
         </div>
       </dl>
@@ -122,7 +128,11 @@ export function OrderStatus({
                   ? 'Liberado'
                   : component.paid
                     ? 'Pago'
-                    : 'Aguardando pagamento'}
+                    : phase === 'closed'
+                      ? 'Encerrado'
+                      : phase === 'failed'
+                        ? 'Pagamento não aprovado'
+                        : 'Aguardando pagamento'}
             </span>
           </li>
         ))}
@@ -141,7 +151,7 @@ export function OrderStatus({
                 Ir para as bibliotecas
               </Link>
             ) : kind === 'workshop' || kind === 'workshop-group' ? (
-              <Link className="sz-btn" href={FAMILIA_ROUTES.oficinasDaFamilia}>
+              <Link className="sz-btn" href={FAMILIA_ROUTES.fazerJunto}>
                 Ver as oficinas
               </Link>
             ) : (

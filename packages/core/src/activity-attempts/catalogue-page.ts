@@ -1,5 +1,5 @@
 import { z } from 'zod'
-import { ActivityLevelRangeSchema } from '../activity-library/record'
+import { ActivityLevelRangeSchema, ActivitySuggestedAgesSchema } from '../activity-library/record'
 import { AgeBandSchema } from '../age-bands'
 import { LearningAreaSlugSchema } from '../band-authoring/area-slug'
 import { IdentityUuidSchema } from '../identity'
@@ -74,17 +74,60 @@ export const ActivityCatalogueItemSchema = z.strictObject({
   pedagogicalClassifications: LearnerPedagogicalClassificationsSchema.optional(),
 })
 export const ActivityCataloguePageSchema = activityCataloguePageSchema(ActivityCatalogueItemSchema)
+
+/**
+ * Como a família tem a biblioteca (Mesa da família, lote 4): `included` = pela assinatura (alguma
+ * concessão que cobre é o catálogo digital da família); `standalone` = só pela compra avulsa (ou
+ * outra concessão da própria biblioteca). Sai da mesma cobertura de licença que decide o acesso.
+ */
+export const GUARDIAN_LIBRARY_ACCESS = ['included', 'standalone'] as const
+export type GuardianLibraryAccess = (typeof GUARDIAN_LIBRARY_ACCESS)[number]
+/**
+ * "Ele já fez / ainda não" (Mesa da família, lote 4): o andamento da criança escolhida numa
+ * atividade, em QUALQUER revisão (a régua das sugestões e da trilha): `completed` = alguma
+ * tentativa concluída; `in_progress` = uma aberta; `not_started` = nenhuma.
+ */
+export const GUARDIAN_LEARNER_ACTIVITY_PROGRESS = [
+  'completed',
+  'in_progress',
+  'not_started',
+] as const
+export type GuardianLearnerActivityProgress = (typeof GUARDIAN_LEARNER_ACTIVITY_PROGRESS)[number]
+
+/** A biblioteca na visão do responsável. `access` ausente = o members anterior ou sem a fonte. */
+export const GuardianCatalogueLibrarySchema = ActivityCatalogueLibrarySchema.extend({
+  access: z.enum(GUARDIAN_LIBRARY_ACCESS).optional(),
+})
+export const GuardianCatalogueLibraryPageSchema = activityCataloguePageSchema(
+  GuardianCatalogueLibrarySchema,
+)
+/**
+ * A atividade na visão do responsável (nunca na da criança: a página dela continua
+ * `ActivityCataloguePageSchema`, estrita). `suggestedAges` = a idade sugerida da ficha (`null` na
+ * revisão sem ela); `learnerProgress` só com UMA criança pedida. Ausentes com o members anterior.
+ */
+export const GuardianActivityCatalogueItemSchema = ActivityCatalogueItemSchema.extend({
+  suggestedAges: ActivitySuggestedAgesSchema.nullable().optional(),
+  learnerProgress: z.enum(GUARDIAN_LEARNER_ACTIVITY_PROGRESS).optional(),
+})
+export const GuardianActivityCataloguePageSchema = activityCataloguePageSchema(
+  GuardianActivityCatalogueItemSchema,
+)
 export const GuardianCataloguePageSchema = z.discriminatedUnion('kind', [
-  z.strictObject({ kind: z.literal('libraries'), page: ActivityCatalogueLibraryPageSchema }),
+  z.strictObject({ kind: z.literal('libraries'), page: GuardianCatalogueLibraryPageSchema }),
   z.strictObject({
     kind: z.literal('activities'),
     libraryId: IdentityUuidSchema,
-    page: ActivityCataloguePageSchema,
+    /** Como a família tem esta biblioteca (ver `GUARDIAN_LIBRARY_ACCESS`). */
+    access: z.enum(GUARDIAN_LIBRARY_ACCESS).optional(),
+    page: GuardianActivityCataloguePageSchema,
   }),
 ])
 export type LearnerLibraryPage = z.infer<typeof LearnerLibraryPageSchema>
 export type ActivityCataloguePage = z.infer<typeof ActivityCataloguePageSchema>
 export type ActivityCatalogueLibraryPage = z.infer<typeof ActivityCatalogueLibraryPageSchema>
+export type GuardianCatalogueLibraryPage = z.infer<typeof GuardianCatalogueLibraryPageSchema>
+export type GuardianActivityCataloguePage = z.infer<typeof GuardianActivityCataloguePageSchema>
 export type GuardianCataloguePage = z.infer<typeof GuardianCataloguePageSchema>
 
 /**

@@ -109,7 +109,10 @@ const SCHOOL_CLASS_RANKING = '/institutions/school-student/class-ranking'
 const ACTIVITY_ROUTE =
   /^\/institutions\/school-student\/activities\/[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}\/(open|thread|messages)$/
 const UUID = '[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}'
-/** O slug do curso como o Members grava (minúsculas, números e hífens). `saved` é a Minha lista. */
+/**
+ * O slug do curso como o Members grava (minúsculas, números e hífens). `saved` é a Minha lista e
+ * `next-steps` as anotações do adulto (Mesa da família, lote 4): nenhum dos dois é curso.
+ */
 const SLUG = '[a-z0-9](?:[a-z0-9-]{0,198}[a-z0-9])?'
 /**
  * C2: o player comum da aula no tablet, pelos caminhos nativos que o Members despacha para a
@@ -122,7 +125,7 @@ const SLUG = '[a-z0-9](?:[a-z0-9-]{0,198}[a-z0-9])?'
  * pelo transporte privado do BFF (HMAC), nunca por aqui.
  */
 const SCHOOL_PLAYER_ROUTES: readonly { method: string; pattern: RegExp }[] = [
-  { method: 'GET', pattern: new RegExp(`^/members/courses/(?!saved$)${SLUG}$`) },
+  { method: 'GET', pattern: new RegExp(`^/members/courses/(?!(?:saved|next-steps)$)${SLUG}$`) },
   { method: 'GET', pattern: new RegExp(`^/members/courses/${SLUG}/lessons/${UUID}$`) },
   { method: 'POST', pattern: new RegExp(`^/members/lessons/${UUID}/complete$`) },
   { method: 'PUT', pattern: new RegExp(`^/members/lessons/${UUID}/navigation$`) },

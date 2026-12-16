@@ -6,6 +6,7 @@ import { createParentLessonDrawingsRoutes } from '@sistemazero/member-shell/rout
 import { createParentAgeDeclarationRoutes } from '@sistemazero/member-shell/routes/parent-age-declaration'
 import {
   createParentConsentChangesRoute,
+  createParentConsentOverviewRoute,
   createParentConsentRoutes,
 } from '@sistemazero/member-shell/routes/parent-consents'
 import { createParentCourseProgressRoutes } from '@sistemazero/member-shell/routes/parent-course-progress'
@@ -36,6 +37,11 @@ export const familyProfileCreation = createFamilyProfileCreationRoutes({
 export const familyConsents = createParentConsentRoutes(shell.session, shell.gateway.gatewayFetch)
 /** O que mudou de versão depois que a pessoa permitiu (Realizador, 12/12/2026). */
 export const familyConsentChanges = createParentConsentChangesRoute(
+  shell.session,
+  shell.gateway.gatewayFetch,
+)
+/** Tudo o que a criança pode fazer: plataforma, oficinas e escola (Mesa da família, lote 3). */
+export const familyConsentOverview = createParentConsentOverviewRoute(
   shell.session,
   shell.gateway.gatewayFetch,
 )

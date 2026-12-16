@@ -1,4 +1,5 @@
 import {
+  ActivityInteractionMarksSchema,
   ActivityInteractionReviewSchema,
   ActivityInteractionStateSchema,
   ActivityInteractionSupportSchema,
@@ -19,6 +20,7 @@ export const ActivityInteractionPayloadSchema = z
     summary: z.string().max(4000),
     submitted: z.boolean().optional(),
     review: ActivityInteractionReviewSchema.optional(),
+    marks: ActivityInteractionMarksSchema.optional(),
   })
   .readonly()
 
@@ -96,4 +98,4 @@ export function assertActivityInteractionPayloadSize(payload: ActivityInteractio
     )
 }
 
-export const ACTIVITY_INTERACTION_EVALUATOR_RELEASE = 'activity-interactions-v4'
+export const ACTIVITY_INTERACTION_EVALUATOR_RELEASE = 'activity-interactions-v7'

@@ -128,6 +128,7 @@ describe('áreas separadas no servidor', () => {
     for (const path of [
       '/payments/my',
       '/members/parents/children-stats',
+      '/members/parents/children-bands',
       '/helpdesk/portal/tickets',
       '/referrals/me/ambassador',
       '/auth/profiles/irmao/select',

@@ -149,6 +149,10 @@ import type { AuthGateway } from '../src/domain/ports/auth-gateway.port'
 import type { ResolvedOffer } from '../src/domain/ports/catalog-gateway.port'
 import type { HubAuthorActivity, HubGateway } from '../src/domain/ports/hub-gateway.port'
 import type { LearningLessonDraftReader } from '../src/domain/ports/learning-lesson-draft-reader.port'
+import {
+  effectiveSelfOnly,
+  type RankingSelfOnlyReader,
+} from '../src/domain/ports/ranking-self-only.port'
 import { StudioPythonProjectCheckUnavailableError } from '../src/domain/studio/python-project-check.errors'
 import type { Env } from '../src/infrastructure/config/env'
 import { createDbConnection } from '../src/infrastructure/persistence/drizzle/db'
@@ -300,7 +304,13 @@ export function buildApp(
     guardianProgress?: Parameters<typeof createServer>[0]['guardianProgress']
     parentReportAcceptance?: Parameters<typeof createServer>[0]['parentReportAcceptance']
     guardianChildrenStats?: import('../src/application/children-stats/get-guardian-children-stats.service').GetGuardianChildrenStatsService
+    guardianChildBands?: import('../src/application/children-stats/get-guardian-child-bands.service').GetGuardianChildBandsService
     courseDownloads?: Parameters<typeof createCourseExecutionHttpFixture>[0]['downloads']
+    /** Onde parei e ideia para casa (Mesa da família, lote 4). */
+    courseNextStep?: Parameters<typeof createCourseExecutionHttpFixture>[0]['nextStep']
+    /** Dúvida sobre o curso e transcrição da aula (Mesa da família, lote 4). */
+    courseHelp?: import('../src/interfaces/http/routes/members.routes').MembersRoutesDeps['courseExecution']['help']
+    lessonTranscripts?: import('../src/interfaces/http/routes/members.routes').MembersRoutesDeps['lessonTranscripts']
     parentCatalog?: Parameters<typeof createCourseExecutionHttpFixture>[0]['parentCatalog']
     getMemberToolUsage?: Parameters<typeof createServer>[0]['admin']['getMemberToolUsage']
     /** Virada, lote V3b: a conferência prévia da purga (padrão: pode seguir). */
@@ -602,10 +612,20 @@ export function buildApp(
   }
   const ranking = new ListRankingService(gamification, avatarsByProfiles, clock)
   // "Só para mim" (Arquiteto): os perfis aqui dentro aparecem sem nome nem foto para os colegas.
+  // `rankingShownIds`: quem escolheu aparecer (`leagueSelfOnly: false`). O adulto sem escolha não
+  // aparece (16/12/2026): a regra é a do leitor real (`effectiveSelfOnly`).
   const rankingSelfOnlyIds = new Set<string>()
-  const rankingSelfOnly = {
-    selfOnly: async (ids: readonly string[]) =>
-      new Set(ids.filter((id) => rankingSelfOnlyIds.has(id))),
+  const rankingShownIds = new Set<string>()
+  const rankingSelfOnly: RankingSelfOnlyReader = {
+    selfOnly: async (ids, subjectKind) =>
+      effectiveSelfOnly(
+        ids,
+        new Map([
+          ...[...rankingShownIds].map((id) => [id, false] as const),
+          ...[...rankingSelfOnlyIds].map((id) => [id, true] as const),
+        ]),
+        subjectKind,
+      ),
   }
   const getRankingLeaderboard = new GetRankingLeaderboardService(
     gamification,
@@ -1125,6 +1145,7 @@ export function buildApp(
     },
     downloads: opts.courseDownloads,
     schoolDetail: opts.schoolCourseDetail,
+    nextStep: opts.courseNextStep,
     saved: new LearnerSavedCoursesService({ own: courseHttpOwn, courses, saved: savedCourses }),
     legacy: courseHttpServices,
     courses,
@@ -1255,7 +1276,10 @@ export function buildApp(
       listCatalog: new ListCatalogService(courses, entitlements, gamification, clock, kidsRegistry),
       accessCheck: new AccessCheckService(entitlements, clock, parentControls),
       ...courseHttpServices,
-      courseExecution: courseHttpExecution,
+      courseExecution: opts.courseHelp
+        ? { ...courseHttpExecution, help: opts.courseHelp }
+        : courseHttpExecution,
+      ...(opts.lessonTranscripts ? { lessonTranscripts: opts.lessonTranscripts } : {}),
 
       authorizeFreeRuntime,
       teacherThreads,
@@ -1344,6 +1368,7 @@ export function buildApp(
         identities: authGateway,
       }),
       guardianChildrenStats: opts.guardianChildrenStats,
+      guardianChildBands: opts.guardianChildBands,
       parentReportPrefs: new ParentReportPrefsService({
         identity: {
           resolve: async () => {
@@ -1405,6 +1430,7 @@ export function buildApp(
             await parentControls.forChild(viewerId),
             gamification.ageBandOf(viewerId),
           ),
+        rankingSelfOnly,
       ),
       moradaHouse: opts.moradaHouse,
       getRoom: new GetRoomService(room, gamification, opts.moradaHouse),
@@ -1746,6 +1772,7 @@ export function buildApp(
     certificates,
     gamification,
     rankingSelfOnlyIds,
+    rankingShownIds,
     avatar,
     studioUnlocks,
     room,

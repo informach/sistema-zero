@@ -68,3 +68,28 @@ describe('a semana dos dias seguidos', () => {
     expect(await repo.sumXpOnDate('u1', 'kids', '2026-12-10')).toBe(0)
   })
 })
+
+describe('Seu ritmo do adulto (Mesa da família, 15/12/2026)', () => {
+  test('o adulto também recebe os dias da semana, sem o XP de hoje do Kids', async () => {
+    const { GetGamificationService } = await import(
+      '../../src/application/gamification/get-gamification.service'
+    )
+    const repo = new InMemoryGamificationRepository()
+    const adult = '3e5a7c9b-1d2f-4a6b-8c0d-2e4f6a8b0c1d'
+    const base = {
+      userId: adult,
+      audience: 'adult' as const,
+      sourceType: 'lesson_complete' as const,
+    }
+    repo.events.push(
+      { ...base, sourceId: 'a', amount: 10, createdAt: new Date('2026-12-14T15:00:00Z') },
+      { ...base, sourceId: 'b', amount: 10, createdAt: new Date('2026-12-15T15:00:00Z') },
+    )
+    const service = new GetGamificationService(repo, () => new Date('2026-12-15T18:00:00Z'), {
+      owners: async () => [],
+    })
+    const view = await service.execute(adult, adult, { audience: 'adult' })
+    expect(view.streak.weekDays).toEqual([true, true, false, false, false, false, false])
+    expect('xpToday' in view.streak).toBe(false)
+  })
+})

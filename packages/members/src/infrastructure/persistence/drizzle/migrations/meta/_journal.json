@@ -2325,6 +2325,41 @@
       "when": 1797109989789,
       "tag": "0331_blushing_squadron_sinister",
       "breakpoints": true
+    },
+    {
+      "idx": 332,
+      "version": "7",
+      "when": 1797267160864,
+      "tag": "0332_nervous_matthew_murdock",
+      "breakpoints": true
+    },
+    {
+      "idx": 333,
+      "version": "7",
+      "when": 1797353776618,
+      "tag": "0333_pensa_board_faisca",
+      "breakpoints": true
+    },
+    {
+      "idx": 334,
+      "version": "7",
+      "when": 1797411795210,
+      "tag": "0334_mural_recado_na_aprovacao",
+      "breakpoints": true
+    },
+    {
+      "idx": 335,
+      "version": "7",
+      "when": 1797423645574,
+      "tag": "0335_adult_course_home_ideas",
+      "breakpoints": true
+    },
+    {
+      "idx": 336,
+      "version": "7",
+      "when": 1797425742922,
+      "tag": "0336_course_presenter",
+      "breakpoints": true
     }
   ]
 }

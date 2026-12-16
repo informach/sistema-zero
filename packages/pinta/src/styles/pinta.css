@@ -1057,3 +1057,140 @@
   outline: 2px solid var(--color-pin-accent);
   outline-offset: 2px;
 }
+
+/* ── A coluna de cores da Faísca (C8, 14/12/2026, só layout) ─────────────────────────────────
+   O desenho da imagem dela: os quadradinhos de cor GRANDES numa grade de 5 que enche a coluna,
+   o "Mais opções" com a seta à direita e a divisória embaixo, e dentro dele a "Aparência" como
+   título grande, o "Degradê" numa pílula branca de largura inteira e cada controle com o rótulo
+   em negrito em cima do deslizador de largura inteira. A coluna (`.pin-col--faisca`, w-80) só
+   existe na Faísca (`VectorRightColumn`): as outras faixas e a fileira do celular não mudam. */
+[data-pinta-theme] .pin-col--faisca :is(.pin-section, [data-pin-stack]) {
+  width: 100%;
+}
+[data-pinta-theme] .pin-col--faisca [data-pin-right-column] > .pin-section:first-child {
+  border-bottom: 0;
+}
+[data-pinta-theme] .pin-col--faisca [data-pin-swatches] {
+  justify-items: stretch;
+  gap: 0.5rem;
+  max-height: none;
+  padding: 0.75rem 0.25rem 0.5rem;
+}
+[data-pinta-theme] .pin-col--faisca [data-pin-swatches] > .pin-swatch {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1;
+  border-radius: 0.75rem;
+}
+[data-pinta-theme] .pin-col--faisca [data-pin-swatches] > .pin-swatch--none > svg {
+  width: 1.5rem;
+  height: 1.5rem;
+}
+[data-pinta-theme] .pin-col--faisca [data-pin-swatches] > .pin-swatch[aria-pressed="true"] {
+  box-shadow:
+    inset 0 0 0 1px color-mix(in oklab, var(--color-pin-text) 14%, transparent),
+    0 0 0 3px var(--color-pin-surface),
+    0 0 0 5px var(--color-pin-accent);
+}
+
+/* "Mais opções": a linha com a seta à direita e a divisória embaixo. */
+[data-pinta-theme] .pin-mais-opcoes__resumo {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  min-height: 3rem;
+  border-bottom: 1px solid var(--color-pin-border);
+  color: var(--color-pin-text);
+  font-weight: 700;
+  font-size: 1rem;
+  list-style: none;
+  cursor: pointer;
+}
+[data-pinta-theme] .pin-mais-opcoes__resumo::-webkit-details-marker {
+  display: none;
+}
+[data-pinta-theme] .pin-mais-opcoes__resumo:focus-visible {
+  outline: 2px solid var(--color-pin-accent);
+  outline-offset: 2px;
+  border-radius: 0.5rem;
+}
+[data-pinta-theme] .pin-mais-opcoes__seta {
+  color: var(--color-pin-muted);
+  transition: rotate 0.15s ease;
+}
+[data-pinta-theme] .pin-mais-opcoes[open] .pin-mais-opcoes__seta {
+  rotate: 180deg;
+}
+
+/* Dentro dele as seções perdem a faixa cinza: o nome vira título e o corpo encosta na margem. */
+[data-pinta-theme] .pin-mais-opcoes .pin-section {
+  border-bottom: 0;
+  background: transparent;
+}
+[data-pinta-theme] .pin-mais-opcoes .pin-section-head {
+  min-height: 0;
+  padding: 1rem 0 0.25rem;
+  border-bottom: 0;
+  background: transparent;
+}
+[data-pinta-theme] .pin-mais-opcoes .pin-section-head + div {
+  padding-inline: 0;
+}
+/* O nome da seção (Camadas, Aparência): o título grande da imagem. */
+[data-pinta-theme] .pin-mais-opcoes :is(.pin-section-title, .pin-section-title > span) {
+  overflow: visible;
+  font-family: var(--font-display, "Baloo 2", ui-rounded, system-ui, sans-serif);
+  font-size: 1.5rem;
+  font-weight: 800;
+  line-height: 1.2;
+  letter-spacing: 0;
+  text-transform: none;
+  font-variant-caps: normal;
+  color: var(--color-pin-text);
+}
+[data-pinta-theme] .pin-mais-opcoes .pin-section-title {
+  padding-inline: 0;
+}
+/* As sub-seções da Aparência (Pontas, Lados, Cantos, Fonte…): o mesmo rótulo em negrito dos
+   controles de cima, não outro título. */
+[data-pinta-theme]
+  .pin-mais-opcoes
+  [data-pin-stack]
+  > .pin-section
+  + .pin-section
+  :is(.pin-section-title, .pin-section-title > span) {
+  font-family: inherit;
+  font-size: 1rem;
+}
+[data-pinta-theme]
+  .pin-mais-opcoes
+  [data-pin-stack]
+  > .pin-section
+  + .pin-section
+  .pin-section-head {
+  padding-top: 0.75rem;
+}
+[data-pinta-theme] .pin-mais-opcoes [data-pin-stack] label,
+[data-pinta-theme] .pin-mais-opcoes [data-pin-stack] legend {
+  color: var(--color-pin-text);
+  font-size: 1rem;
+  font-weight: 800;
+}
+[data-pinta-theme] .pin-mais-opcoes [data-pin-stack] label {
+  margin-top: 0.75rem;
+}
+/* O "Degradê": a pílula branca de largura inteira, com a bolinha do degradê. */
+[data-pinta-theme] .pin-mais-opcoes [data-pin-gradient] {
+  min-height: 3rem;
+  border-radius: 9999px;
+  background: var(--color-pin-surface);
+  font-weight: 800;
+  font-size: 1.0625rem;
+}
+[data-pinta-theme] .pin-mais-opcoes [data-pin-gradient] > span[aria-hidden="true"] {
+  width: 1.75rem;
+  height: 1.75rem;
+  border: 0;
+  border-radius: 9999px;
+}

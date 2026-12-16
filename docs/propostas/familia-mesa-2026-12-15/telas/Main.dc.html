@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Diagnóstico da área da família</title>
+
+<link rel="stylesheet" href="../familia.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;600;700;800;900&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+.num{width:30px;height:30px;border-radius:50%;background:var(--familia);color:#fff;display:grid;place-items:center;font-weight:900;font-size:14px;flex:none}
+.ok{background:var(--ok)}
+.rule{display:grid;grid-template-columns:minmax(0,1fr) 28px minmax(0,1.15fr);gap:12px;align-items:start;padding:14px 0;border-bottom:1px solid var(--line)}
+</style>
+</helmet>
+<div style="width:1440px;box-sizing:border-box;background:var(--paper);padding:64px 72px 72px;display:flex;flex-direction:column;gap:40px">
+  <div style="display:flex;justify-content:space-between;align-items:flex-end;gap:32px">
+    <div style="display:flex;flex-direction:column;gap:14px;max-width:880px">
+      <span class="kicker">Sistema Zero Família · área dos adultos · estudo de 15/12/2026</span>
+      <h1 style="font-size:56px;line-height:1.02">A área da família precisa parecer a casa de um adulto, não o quarto da criança.</h1>
+      <p class="muted" style="font-size:19px">Estudo do protótipo atual, do código do app Família (cerca de 60 telas, modais e estados) e do Guia de perfis pedagógicos na faixa Realizador (18+). Este quadro diz o que já funciona e o que falta. Os outros quadros propõem cada tela.</p>
+    </div>
+    <img src="../logo-claro.svg" alt="Sistema Zero Família" style="height:34px;width:auto">
+  </div>
+
+  <div style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:start">
+    <div class="card" style="padding:0;overflow:hidden">
+      <div style="padding:18px 22px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line)">
+        <h3>O protótipo de hoje (cenário “Duas crianças e pendências”)</h3>
+        <span class="tag t-nv">painel-zero-familia-jardim</span>
+      </div>
+      <p style="padding:24px;margin:0">A captura do Início do protótipo de partida fica no canvas original (não copiada para o repositório).</p>
+    </div>
+
+    <div style="display:flex;flex-direction:column;gap:28px">
+      <div style="display:flex;flex-direction:column;gap:14px">
+        <h2>O que já está certo e fica</h2>
+        <div style="display:flex;flex-direction:column;gap:10px">
+          <div class="row" style="align-items:flex-start"><span class="num ok">✓</span><p>“Precisa de você” no alto, só com o que depende de uma decisão do adulto.</p></div>
+          <div class="row" style="align-items:flex-start"><span class="num ok">✓</span><p>A semana da criança mostra o que ela <b>praticou</b> (Planejar, Testar e corrigir), e não uma nota.</p></div>
+          <div class="row" style="align-items:flex-start"><span class="num ok">✓</span><p>“Para conversar hoje” e “Seu próximo passo” anotado na aula. O guia pede isso para retomar as tarefas.</p></div>
+          <div class="row" style="align-items:flex-start"><span class="num ok">✓</span><p>Os cenários de dados separam falha de zero. “Limite indisponível agora” não é o mesmo que “Sem limite”.</p></div>
+        </div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:14px">
+        <h2>O que deixa a área morta, confusa ou fraca</h2>
+        <div style="display:flex;flex-direction:column;gap:12px">
+          <div class="row" style="align-items:flex-start"><span class="num">1</span><p><b>Não tem identidade.</b> É o visual do Realizador <i>do Kids</i> (branco, borda cinza, um azul só). A marca Família (marinho, azul e a estrela amarela) não aparece além da logo.</p></div>
+          <div class="row" style="align-items:flex-start"><span class="num">2</span><p><b>Cor sem função.</b> Theo, Sofia, os cursos, a comunidade e a urgência têm o mesmo azul. Nada ajuda a achar as coisas.</p></div>
+          <div class="row" style="align-items:flex-start"><span class="num">3</span><p><b>O tempo de tela é o protagonista</b> da semana da criança (três números grandes e um gráfico). O que ela praticou e contou fica em letra pequena.</p></div>
+          <div class="row" style="align-items:flex-start"><span class="num">4</span><p><b>Placar no Início:</b> “Sequência 0 dias · 0 XP”. Para um adulto, é cobrança e ainda mostra zero. O guia não pede prática diária.</p></div>
+          <div class="row" style="align-items:flex-start"><span class="num">5</span><p><b>Capas infantis vendem cursos do adulto</b> (ilha 3D, bichinhos). O guia diz: iniciação sem linguagem infantilizada.</p></div>
+          <div class="row" style="align-items:flex-start"><span class="num">6</span><p><b>Minha família é um cartão com cinco links de texto.</b> As abas da criança abrem páginas vazias, e o limite diário é uma lista com 49 opções.</p></div>
+          <div class="row" style="align-items:flex-start"><span class="num">7</span><p><b>Tudo em dobro:</b> Recados e Recados das crianças, Oficinas em três lugares, Certificados em dois, Ranking em três, “Seu progresso” escondido no menu do perfil.</p></div>
+          <div class="row" style="align-items:flex-start"><span class="num">8</span><p><b>Criar e Comunidade são páginas de links.</b> No celular, a Comunidade nem é aba: fica em “Mais”.</p></div>
+          <div class="row" style="align-items:flex-start"><span class="num">9</span><p><b>Fala de sistema:</b> vínculo, fonte de acesso, admissão, guarda. E dois cadastros de criança diferentes convivendo.</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card" style="padding:32px 36px;display:flex;flex-direction:column;gap:8px">
+    <div style="display:flex;justify-content:space-between;align-items:baseline;gap:24px;margin-bottom:8px">
+      <h2 style="font-size:28px">O que o Guia pede ao Realizador (18+) e como isso vira tela</h2>
+      <span class="small muted">Citações do guia oficial (06/12/2026), faixa Realizador</span>
+    </div>
+    <div class="rule"><p class="muted">“Partir da experiência real e do propósito da pessoa.”</p><span class="ico" style="background:var(--blue-50);color:var(--blue);width:28px;height:28px;border-radius:8px"><svg viewBox="0 0 24 24" aria-hidden="true" style="width:16px;height:16px"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span><p><b>O Início se ordena pelo que a pessoa escolheu</b> nas boas-vindas (Aprender para mim, Criar jogos, Acompanhar uma criança). Ela pode mudar a ordem quando quiser.</p></div>
+    <div class="rule"><p class="muted">“Usar registros para retomar uma tarefa e reduzir dependência de memória.”</p><span class="ico" style="background:var(--blue-50);color:var(--blue);width:28px;height:28px;border-radius:8px"><svg viewBox="0 0 24 24" aria-hidden="true" style="width:16px;height:16px"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span><p><b>“Continue de onde parou” traz a anotação dela</b> (“Onde parei”, “Leve uma ideia para casa”), e não só “Aula 2 de 3”.</p></div>
+    <div class="rule"><p class="muted">Não exigir “planejamento completo ou prática diária”, “rapidez”, “exposição pública, competição”.</p><span class="ico" style="background:var(--blue-50);color:var(--blue);width:28px;height:28px;border-radius:8px"><svg viewBox="0 0 24 24" aria-hidden="true" style="width:16px;height:16px"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span><p><b>Sem sequência e sem XP no Início.</b> O percurso fica em Aprender, contado em dias de estudo da semana. Ranking e liga só para quem quiser entrar.</p></div>
+    <div class="rule"><p class="muted">“Explique a finalidade de cada proposta.” “Ofereça tentativa reversível.”</p><span class="ico" style="background:var(--blue-50);color:var(--blue);width:28px;height:28px;border-radius:8px"><svg viewBox="0 0 24 24" aria-hidden="true" style="width:16px;height:16px"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span><p><b>Cada chave diz o que muda para a criança</b> e mostra o estado atual em palavras. Depois de mudar, aparece “Desfazer”.</p></div>
+    <div class="rule"><p class="muted">“Respeite escolha e privacidade.” “Mantenha a autoria das decisões.”</p><span class="ico" style="background:var(--blue-50);color:var(--blue);width:28px;height:28px;border-radius:8px"><svg viewBox="0 0 24 24" aria-hidden="true" style="width:16px;height:16px"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span><p><b>A tela diz quem vê o quê:</b> o outro responsável, a escola e o suporte. E o adulto decide pedido por pedido.</p></div>
+    <div class="rule"><p class="muted">“Ofereça iniciação sem linguagem infantilizada.” “Sem infantilizar nem exigir linguagem acadêmica.”</p><span class="ico" style="background:var(--blue-50);color:var(--blue);width:28px;height:28px;border-radius:8px"><svg viewBox="0 0 24 24" aria-hidden="true" style="width:16px;height:16px"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span><p><b>Nenhum mascote nem capa infantil nas coisas do adulto.</b> Os cursos dele ganham capa com a cor do tema e o nome de quem apresenta. As coisas da criança mantêm a cara do Kids, com moldura.</p></div>
+    <div class="rule" style="border-bottom:0"><p class="muted">“Ser pai, mãe, professor… é um papel, não condição para pertencer.”</p><span class="ico" style="background:var(--blue-50);color:var(--blue);width:28px;height:28px;border-radius:8px"><svg viewBox="0 0 24 24" aria-hidden="true" style="width:16px;height:16px"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span><p><b>Sem criança cadastrada, a Família é inteira da pessoa</b> e não fala de filho. Com criança, cada uma tem a sua cor e o seu lugar.</p></div>
+  </div>
+
+  <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px">
+    <div class="tile" style="background:var(--navy);color:#fff"><span class="kicker" style="color:var(--navy-mute)">A direção</span><h2 style="color:#fff">Mesa da família</h2><p style="color:var(--navy-ink)">Chão azul-acinzentado claro e moldura marinho da marca. A estrela amarela marca só o que é novo. Calmo como um caderno e vivo onde importa.</p></div>
+    <div class="tile" style="background:#fff;border:1px solid var(--line)"><span class="kicker">Cor com função</span><h2>Cada criança tem a sua cor</h2><p class="muted">É a cor da faixa dela no Kids: Theo é verde-azulado (Explorador) e Sofia é roxa (Inventor). Assim o adulto reconhece de relance de quem é cada aviso, recado ou limite.</p></div>
+    <div class="tile" style="background:#fff;border:1px solid var(--line)"><span class="kicker">Ordem</span><h2>Um lugar para cada coisa</h2><p class="muted">Recados num lugar só, com filtro por pessoa. Oficinas e certificados dentro de Aprender. Na criança, quatro abas em vez de oito. Comunidade como aba também no celular.</p></div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":2280}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

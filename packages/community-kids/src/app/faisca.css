@@ -112,6 +112,14 @@
     color: var(--sz-yellow);
     filter: drop-shadow(0 2px 0 #b98100);
   }
+  /* A estrela que ainda dá para ganhar (Início, 15/12/2026): miolo claro e contorno dourado
+     tracejado, para não ler como "errou". */
+  [data-para-ganhar] > .fx-estrela:not([data-acesa="true"]) {
+    color: #fff7dc;
+    stroke: #b98100;
+    stroke-width: 1.75;
+    stroke-dasharray: 3 2.5;
+  }
 
   /* Botão grande da Faísca (o "Continuar", o "Começar"). */
   .fx-botao {
@@ -159,6 +167,19 @@
     .fx-botao--g {
       padding-inline: 2.75rem;
     }
+  }
+  /* A ação principal sobre um herói colorido (o "Continuar" do Início, 15/12/2026). */
+  .fx-botao--amarelo {
+    color: var(--sz-ink);
+    background: var(--sz-yellow);
+    box-shadow: 0 6px 0 #b98100;
+  }
+  .fx-botao--amarelo:active {
+    box-shadow: 0 1px 0 #b98100;
+  }
+  .fx-botao--amarelo.fx-botao--g {
+    min-height: 5.5rem;
+    font-size: 2rem;
   }
   .fx-botao--branco {
     color: var(--sz-action);
@@ -429,4 +450,19 @@
 [data-sz-reduced-motion="true"] :is(.fx-bloco, .fx-botao) {
   transition: none;
   translate: none;
+}
+
+/* ============================================================
+   A TELA DE JOGO DA FAÍSCA (canvas "A tela é o jogo", 15/12/2026): enquanto a abertura, as
+   rodadas ou o fim de um jogo estão abertos (`FaiscaTelaDeJogo` marca o <html>), o menu do Kids
+   sai: a barra da esquerda, a de cima e a de abas do celular. O aviso de tempo de uso, as festas
+   e a faixa do suporte ficam fora da linha do menu e continuam aparecendo. Fora de camada, para
+   vencer as utilitárias do `<main>` (o `pb-24` da barra de abas).
+   ============================================================ */
+html[data-faisca-tela-cheia] .kids-shell-row > :not(:has(> main)),
+html[data-faisca-tela-cheia] .kids-shell-row > :has(> main) > :not(main) {
+  display: none;
+}
+html[data-faisca-tela-cheia] #main-content {
+  padding-bottom: 0;
 }

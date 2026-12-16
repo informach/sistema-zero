@@ -63,10 +63,14 @@ describe('i18n t()', () => {
   })
 })
 
-it('scene-gallery vocabulary enters with the editor while both full translators remain complete', () => {
+it('terminal and scene-gallery vocabulary enters with the editor while both full translators remain complete', () => {
   expect(createTranslator('pt-BR')('moldaScenes.title')).toBe('Cenários')
   expect(createTranslator('en')('moldaScenes.title')).toBe('Scenes')
   for (const locale of ['pt-BR', 'en'] as const) {
+    for (const key of ['terminal.intro.open', 'terminal.commands.install', 'terminal.restart']) {
+      expect(createSharedTranslator(locale)(key)).toBe(key)
+      expect(createTranslator(locale)(key)).not.toBe(key)
+    }
     expect(createSharedTranslator(locale)('moldaScenes.title')).toBe('moldaScenes.title')
     expect(createSharedTranslator(locale)('projects.rename')).toBe(
       createTranslator(locale)('projects.rename'),

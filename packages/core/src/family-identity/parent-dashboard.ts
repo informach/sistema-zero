@@ -65,6 +65,24 @@ export const ParentDashboardSchema = z
       coursesCompleted: Count,
       submissions: Count,
     }),
+    /**
+     * Mesa da família (15/12/2026): os cursos começados e não concluídos, os mais recentes primeiro
+     * (até 20). Opcional: o members de antes não manda, e a tela só não mostra o curso atual.
+     * `currentLesson` é a próxima aula (as concluídas + 1, no máximo o total).
+     */
+    courses: z
+      .array(
+        z.strictObject({
+          courseId: IdentityUuidSchema,
+          title: z.string(),
+          currentLesson: Count.positive(),
+          totalLessons: Count.positive(),
+          completedLessons: Count,
+        }),
+      )
+      .max(20)
+      .readonly()
+      .optional(),
     week: z.strictObject({
       xpEarned: Count,
       lessonsCompleted: Count,
@@ -117,6 +135,18 @@ export const ParentDashboardSchema = z
         message: 'Trilha com mais feitos que itens.',
       })
     if (
+      view.courses?.some(
+        (course) =>
+          course.completedLessons >= course.totalLessons ||
+          course.currentLesson > course.totalLessons,
+      )
+    )
+      ctx.addIssue({
+        code: 'custom',
+        path: ['courses'],
+        message: 'Curso em andamento com mais aulas feitas que o total.',
+      })
+    if (
       new Set(view.learningTopics.map((topic) => topic.lessonId)).size !==
       view.learningTopics.length
     )
@@ -128,3 +158,23 @@ export const ParentDashboardSchema = z
   })
   .readonly()
 export type ParentDashboard = z.infer<typeof ParentDashboardSchema>
+
+/**
+ * A faixa de cada criança para a moldura do Família (Mesa da família, 15/12/2026): a bolinha do
+ * menu e dos cartões na cor da faixa. Só os perfis com `read_progress` atual voltam; a faixa é a
+ * mesma que o resumo da semana já mostra (a efetiva), e `null` quando não há faixa conhecida.
+ */
+export const ParentChildBandsSchema = z
+  .strictObject({
+    bands: z
+      .array(
+        z.strictObject({
+          profileId: IdentityUuidSchema,
+          band: AgeBandSchema.nullable(),
+        }),
+      )
+      .max(100)
+      .readonly(),
+  })
+  .readonly()
+export type ParentChildBands = z.infer<typeof ParentChildBandsSchema>

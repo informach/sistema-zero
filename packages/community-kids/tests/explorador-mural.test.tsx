@@ -93,6 +93,28 @@ test('cada estado do pedido com a frase dele; o aprovado leva ao Estúdio; a rec
   )
 })
 
+test('o recado do adulto aparece também no aprovado e no publicado; sem recado, nada a mais', () => {
+  const view = render(
+    <MuralMostrarExplorador
+      criacoes={criacoes}
+      pedidosIniciais={[
+        pedido('aprovado', { recado: 'Adorei o farol!' }),
+        pedido('publicado', { recado: 'Que jogo bonito.' }),
+      ]}
+    />,
+  )
+  expect(view.getByText('Recado de um adulto da sua família: “Adorei o farol!”')).toBeTruthy()
+  expect(view.getByText('Recado de um adulto da sua família: “Que jogo bonito.”')).toBeTruthy()
+  cleanup()
+  const semRecado = render(
+    <MuralMostrarExplorador
+      criacoes={criacoes}
+      pedidosIniciais={[pedido('aprovado'), pedido('publicado')]}
+    />,
+  )
+  expect(semRecado.queryByText(/Recado de um adulto/) === null).toBe(true)
+})
+
 test('a recusa sem recado mostra a frase padrão; a leitura que falhou avisa', () => {
   const recusado = render(
     <MuralMostrarExplorador criacoes={criacoes} pedidosIniciais={[pedido('recusado')]} />,

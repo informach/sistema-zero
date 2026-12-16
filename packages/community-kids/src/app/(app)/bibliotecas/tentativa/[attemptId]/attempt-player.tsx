@@ -12,10 +12,18 @@ import {
 } from '@sistemazero/member-shell/components/activity-library/activity-studio-workspace'
 import { useRouter } from 'next/navigation'
 import { useCallback, useEffect, useMemo, useState } from 'react'
+import { KidsBackButton } from '@/components/kids/back-button'
+import {
+  FaiscaTelaDeJogo,
+  faiscaGameMechanic,
+  faiscaTelaDoJogo,
+} from '@/components/kids/faisca/faisca-jogos'
 import { KidsAccessUnavailable } from '@/components/kids/kids-access-unavailable'
+import { KidsBand } from '@/components/kids/kids-band'
 import { usePlatformBand } from '@/components/kids/platform-supports'
-import { activityAttemptHref } from '@/lib/activity-return'
+import { activityAttemptHref, activityBackTarget, activityOrigin } from '@/lib/activity-return'
 import { bandTheme } from '@/lib/band-visual'
+import { resolveCourseBack } from '@/lib/course-return'
 
 /** Player da tentativa no Kids, sobre o BFF `/api/bibliotecas`. */
 export function AttemptPlayer({
@@ -49,14 +57,29 @@ export function AttemptPlayer({
   useEffect(() => {
     void load()
   }, [load])
-  if (failure) return <KidsAccessUnavailable title={failure} onRetry={load} />
-  if (!view)
+  const origin = activityOrigin(from)
+  const courseBack = origin ? resolveCourseBack(origin) : null
+  if (failure || !view)
     return (
-      <p role="status" aria-busy="true">
-        Abrindo a atividade...
-      </p>
+      <KidsBand tone="creme">
+        {courseBack ? (
+          <KidsBackButton
+            href={courseBack.href}
+            label={courseBack.label}
+            showLabel
+            className="mb-4"
+          />
+        ) : null}
+        {failure ? (
+          <KidsAccessUnavailable title={failure} onRetry={load} />
+        ) : (
+          <p role="status" aria-busy="true">
+            Abrindo a atividade...
+          </p>
+        )}
+      </KidsBand>
     )
-  return (
+  const player = (game?: Parameters<typeof ActivityPlayer>[0]['game']) => (
     <ActivityPlayer
       key={view.attempt.id}
       initial={view}
@@ -65,6 +88,31 @@ export function AttemptPlayer({
       playStage={ActivityStudioPlayStage}
       onRestarted={(next) => router.push(activityAttemptHref(next, from))}
       comoConferiu={comoConferiu}
+      game={game}
     />
+  )
+  // Os jogos da Faísca: a tela de jogo na cor da ilha, com a barra, a gaveta do adulto e o fim.
+  const mechanic = faiscaGameMechanic(view.content)
+  if (mechanic) {
+    const libraryBack = activityBackTarget(view.attempt.libraryId, origin)
+    const back = origin ? libraryBack : { ...libraryBack, label: 'Voltar ao mapa da trilha' }
+    const tela = faiscaTelaDoJogo(view, mechanic, {
+      back,
+      onExit: () => router.push(back.href),
+    })
+    return <FaiscaTelaDeJogo cores={tela.cores}>{player(tela.game)}</FaiscaTelaDeJogo>
+  }
+  return (
+    <KidsBand tone="creme">
+      {courseBack ? (
+        <KidsBackButton
+          href={courseBack.href}
+          label={courseBack.label}
+          showLabel
+          className="mb-4"
+        />
+      ) : null}
+      {player()}
+    </KidsBand>
   )
 }

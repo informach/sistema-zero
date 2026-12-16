@@ -1,6 +1,10 @@
 import { describe, expect, test } from 'bun:test'
 import { randomUUID } from 'node:crypto'
-import { ConsentDecisionSchema, ParentConsentReviewSchema } from '@sistemazero/core/consents'
+import {
+  ConsentDecisionSchema,
+  ParentConsentOverviewSchema,
+  ParentConsentReviewSchema,
+} from '@sistemazero/core/consents'
 import {
   ParentProfileDetailsReceiptSchema,
   ParentProfileDetailsSchema,
@@ -142,6 +146,7 @@ function familyHttpManagement(
       {
         preview: unexpectedFamilyHttpCall,
         issue: unexpectedFamilyHttpCall,
+        issueGroup: unexpectedFamilyHttpCall,
         withdraw: unexpectedFamilyHttpCall,
         accept: unexpectedFamilyHttpCall,
       },
@@ -4499,6 +4504,7 @@ test('consentimentos e cadastro canônico estão montados só para a sessão do 
       throw new Error('Operação fora do recorte desta prova HTTP.')
     },
     seen: { userId: string; sessionId: string }[] = [],
+    overviewSeen: { userId: string; sessionId: string; profileId: string }[] = [],
     supportSeen: { userId: string; impersonatorUserId: string }[] = [],
     { app } = buildApp({
       familyManagement: familyHttpManagement(),
@@ -4533,6 +4539,10 @@ test('consentimentos e cadastro canônico estão montados só para a sessão do 
         recordAsSupport: unexpected,
         current: unexpected,
         changes: unexpected,
+        overview: async (actor, profile) => {
+          overviewSeen.push({ ...actor, profileId: profile })
+          return ParentConsentOverviewSchema.parse({ profileId: profile, items: [] })
+        },
       }),
       parentProfileDetails: new ParentProfileDetailsService({ read: unexpected, edit: unexpected }),
     }),
@@ -4573,6 +4583,30 @@ test('consentimentos e cadastro canônico estão montados só para a sessão do 
   expect((await request({ ...support, 'x-auth-desktop-device-id': randomUUID() })).status).toBe(403)
   expect(supportSeen).toHaveLength(1)
   expect((await request({ ...parent, 'x-internal-token': 'outro' })).status).toBe(401)
+  // Mesa da família, lote 3: a leitura agregada só para a sessão do responsável (nunca o suporte).
+  const overview = (headers: Record<string, string>) =>
+    app.handle(
+      new Request(`http://localhost/auth/profiles/${profileId}/consents/overview`, { headers }),
+    )
+  const all = await overview(parent)
+  expect(all.status).toBe(200)
+  expect(all.headers.get('cache-control')).toBe('private, no-store')
+  expect(ParentConsentOverviewSchema.parse(await all.json()).profileId).toBe(profileId)
+  expect(overviewSeen).toEqual([{ userId, sessionId, profileId }])
+  expect((await overview(support)).status).toBe(403)
+  expect((await overview(accountOnly)).status).toBe(403)
+  expect((await overview({ ...parent, 'x-auth-account-id': randomUUID() })).status).toBe(403)
+  expect((await overview({ ...parent, 'x-internal-token': 'outro' })).status).toBe(401)
+  expect(
+    (
+      await app.handle(
+        new Request('http://localhost/auth/profiles/nao-uuid/consents/overview', {
+          headers: parent,
+        }),
+      )
+    ).status,
+  ).toBe(400)
+  expect(overviewSeen).toHaveLength(1)
   const extra = await app.handle(
     post(
       `/auth/profiles/${profileId}/consents`,
@@ -4665,6 +4699,7 @@ test('composição parental monta admissão, consentimentos e cadastro juntos; G
       recordAsSupport: unexpectedFamilyHttpCall,
       current: unexpectedFamilyHttpCall,
       changes: unexpectedFamilyHttpCall,
+      overview: unexpectedFamilyHttpCall,
       record: async (parent, command) => {
         consentCalls.push({ ...parent, profileId: command.profileId })
         return ConsentDecisionSchema.parse({

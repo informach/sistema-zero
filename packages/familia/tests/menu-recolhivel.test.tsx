@@ -35,10 +35,21 @@ const user = {
   avatarUrl: null,
 } as unknown as Parameters<typeof CommunityFrame>[0]['user']
 
+const criancas = [
+  { id: '11111111-1111-4111-8111-111111111111', name: 'Theo', band: 'explorador' as const },
+  { id: '22222222-2222-4222-8222-222222222222', name: 'Sofia', band: null },
+]
+
 function render(path: string, temCrianca = true) {
   pathname = path
   return renderToStaticMarkup(
-    <CommunityFrame user={user} banner={null} temCrianca={temCrianca}>
+    <CommunityFrame
+      user={user}
+      banner={null}
+      temCrianca={temCrianca}
+      criancas={temCrianca ? criancas : []}
+      nickname="Lua Criadora"
+    >
       <p>conteúdo</p>
     </CommunityFrame>,
   )
@@ -75,7 +86,7 @@ describe('o menu da esquerda recolhe, como no Kids', () => {
 
   test('a alça acompanha a largura real do menu', () => {
     const nav = source('src/components/community/community-nav.tsx')
-    expect(nav).toContain("COMMUNITY_SIDEBAR_WIDTH = '240px'")
+    expect(nav).toContain("COMMUNITY_SIDEBAR_WIDTH = '248px'")
     expect(source('src/components/community/community-frame.tsx')).toContain(
       'openOffset={menuWidth}',
     )
@@ -84,8 +95,8 @@ describe('o menu da esquerda recolhe, como no Kids', () => {
     )
     // A mesma medida veste a coluna e a alça, inclusive sob o tema da aula.
     for (const [path, width] of [
-      ['/quarto', '240px'],
-      ['/cursos/curso/aulas/aula', '240px'],
+      ['/quarto', '248px'],
+      ['/cursos/curso/aulas/aula', '248px'],
     ] as const) {
       const html = render(path)
       expect(html).toContain(`--sz-community-sidebar-width:${width}`)
@@ -119,7 +130,7 @@ describe('o Meu espaço 3D ocupa a tela, como o avatar', () => {
   })
 })
 
-describe('o menu do Família no Realizador (redesenho de 12/12/2026)', () => {
+describe('o menu do Família na Mesa da família (15/12/2026)', () => {
   test('os destinos na ordem, Recados, Ajuda e Conta no pé e nenhuma porta para instituições', () => {
     const html = render('/aprender')
     expect(html).not.toContain('/instituicao')
@@ -146,41 +157,64 @@ describe('o menu do Família no Realizador (redesenho de 12/12/2026)', () => {
     }
     // O destino da página atual (e só ele) leva `aria-current`.
     expect(aside.match(/aria-current="page"/g)?.length).toBe(1)
+    // O trilho marinho com a logo escura e a pílula branca no item ativo.
+    expect(aside).toContain('bg-(--topo)')
+    expect(aside).toContain('bg-(--menu-ativo) text-(--menu-ativo-tinta)')
+    expect(aside).toContain('familia-horizontal-fundo-escuro')
     expect(aside).toMatch(
       /href="\/aprender"[^>]*aria-current="page"|aria-current="page"[^>]*href="\/aprender"/,
     )
   })
 
-  test('o celular tem Início, Família, Aprender, Criar e Mais', () => {
+  test('o bloco Crianças leva cada criança à página dela, na cor da faixa', () => {
+    const html = render('/aprender')
+    const aside = html.slice(
+      html.indexOf('<aside id="community-sidebar"'),
+      html.indexOf('</aside>'),
+    )
+    expect(aside).toContain('aria-label="Crianças"')
+    for (const child of criancas)
+      expect(aside).toContain(`href="/minha-familia/crianca/${child.id}"`)
+    expect(aside).toContain('>Theo<')
+    // A bolinha mostra a inicial; sem a faixa, fica o marinho da moldura (sem `--faixa`).
+    expect(aside).toMatch(/style="--faixa:[^"]+"[^>]*>T</)
+    expect(aside).toMatch(/class="sz-av sz-av-sm">S</)
+    // O cartão da pessoa: o nome e o apelido público.
+    expect(aside).toContain('>Ana<')
+    expect(aside).toContain('>Lua Criadora<')
+    // Na página da criança, a linha dela acende.
+    const pagina = render(`/minha-familia/crianca/${criancas[0]?.id}`)
+    expect(pagina).toMatch(/aria-current="page"[^>]*>[\s\S]{0,200}Theo/)
+  })
+
+  test('o celular tem as cinco abas, sem Mais, e o avatar abre Você', () => {
     expect(MOBILE_TABS.map((item) => item.shortLabel ?? item.label)).toEqual([
       'Início',
       'Família',
       'Aprender',
       'Criar',
-      'Mais',
+      'Comunidade',
     ])
     const html = render('/criar')
-    expect(html).toContain('>Mais<')
+    expect(html).not.toContain('>Mais<')
     expect(html).toContain('aria-label="Minha família"')
     expect(html).toContain('>Família<')
+    expect(html).toContain('>Comunidade<')
+    expect(html).toContain('href="/mais"')
+    expect(html).toContain('aria-label="Você: conta, ajuda e mais"')
+    // Em Você, a barra vira o título com o fechar.
+    const voce = render('/mais')
+    expect(voce).toContain('aria-label="Fechar"')
   })
 
-  test('sem perfil de criança, Minha família some do menu e das abas', () => {
+  test('sem perfil de criança, Minha família e o bloco Crianças somem', () => {
     const html = render('/aprender', false)
     expect(html).not.toContain('href="/minha-familia"')
     expect(html).not.toContain('>Família<')
+    expect(html).not.toContain('aria-label="Crianças"')
     expect(html).toContain('href="/mais"')
     const comCrianca = render('/aprender', true)
     expect(comCrianca).toContain('href="/minha-familia"')
-  })
-
-  test('a aba Mais acende em Recados, Comunidade, Conta e Ajuda', () => {
-    const mais = MOBILE_TABS.at(-1)
-    if (!mais) throw new Error('sem a aba Mais')
-    for (const path of ['/mais', '/recados', '/comunidade/mural', '/conta/compras', '/ajuda']) {
-      expect(isNavItemActive(mais, path)).toBe(true)
-    }
-    expect(isNavItemActive(mais, '/aprender')).toBe(false)
   })
 
   test('cada destino acende nas próprias páginas', () => {

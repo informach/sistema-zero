@@ -263,6 +263,7 @@ export function ProjectList({
   // ("Jogo 2D"). `null` (sem faixa, Inventor em diante) = a galeria de sempre. O botão grande é o
   // MESMO "Novo projeto" (a Cena Viva na Faísca e no Explorador, a janela de sempre no resto).
   const bandVisual = useCreatorGalleryBand()
+  const faisca = bandVisual === 'faisca'
   // As 7 faixas (C3, 12/12/2026): do Arquiteto em diante a galeria de sempre com um só começo (o
   // "+ Novo projeto" do cabeçalho; o cartão da grade sai), o portfólio do Visionário e a tabela do
   // Realizador. O cartão "Novo projeto" da grade fica só sem faixa (playgrounds, Família).
@@ -591,10 +592,10 @@ export function ProjectList({
           scope.signal,
         )
       if (!current()) return
+      const cenaStarter =
+        opts?.kind === 'cena-viva' ? await import('../official-extensions/cena-viva/starter') : null
       const starter =
-        opts?.kind === 'cena-viva'
-          ? (await import('../official-extensions/cena-viva/starter')).cenaVivaStarterIR(opts.palco)
-          : null
+        cenaStarter && opts?.kind === 'cena-viva' ? cenaStarter.cenaVivaStarterIR(opts.palco) : null
       if (starter && creationPresentation.current.grantedBlockIds !== undefined) {
         const { unavailableJavaScriptStarterBlocksFromIR } = await import('./projectFromIR')
         if (
@@ -615,7 +616,14 @@ export function ProjectList({
             ? await createProProject(name, opts.templateId, { isCurrent: current })
             : starter
               ? // A Cena Viva já nasce com o palco escolhido nos dados do projeto.
-                await createProjectFromIR(name, starter, { isCurrent: current })
+                // e com o Zappy (a folha 2D ou o modelo 3D) entre os materiais.
+                await createProjectFromIR(name, starter, {
+                  isCurrent: current,
+                  assets:
+                    cenaStarter && opts?.kind === 'cena-viva'
+                      ? cenaStarter.cenaVivaStarterAssets(opts.palco)
+                      : undefined,
+                })
               : // O ponto de partida manda (D5: "Em branco" = nenhuma extensão); sem ele, o padrão
                 // do host de antes.
                 await createProject(
@@ -851,9 +859,12 @@ export function ProjectList({
                     {hostChrome?.menu || hostChrome?.back ? (
                       <div className="sz-tool-header__nav">
                         {hostChrome.menu ? <HostMenuButton menu={hostChrome.menu} /> : null}
-                        <Suspense fallback={null}>
-                          <LazyCreatorPresentationControls />
-                        </Suspense>
+                        {/* Na Faísca os apoios vão para a direita do cabeçalho (com a nuvem). */}
+                        {faisca ? null : (
+                          <Suspense fallback={null}>
+                            <LazyCreatorPresentationControls />
+                          </Suspense>
+                        )}
                         {hostChrome.back ? <HostBackLink back={hostChrome.back} /> : null}
                       </div>
                     ) : null}
@@ -867,6 +878,7 @@ export function ProjectList({
                     {themeProp === undefined && <ThemeToggle className="sz-tool-icon-btn" />}
                     <ImportButton
                       ref={importRef}
+                      hidden={faisca}
                       javascriptAvailable={javascriptAvailable}
                       authorizeJavaScript={authorizeJavaScript}
                       authorizePython={authorizePythonImport}
@@ -883,6 +895,11 @@ export function ProjectList({
                         + {t('projects.new')}
                       </button>
                     )}
+                    {faisca ? (
+                      <Suspense fallback={null}>
+                        <LazyCreatorPresentationControls lado="fim" />
+                      </Suspense>
+                    ) : null}
                   </div>
                 </div>
 
@@ -892,23 +909,39 @@ export function ProjectList({
                     visual={bandVisual}
                     onStart={openCreation}
                     zappy={projects?.length !== 0}
+                    extra={
+                      faisca ? (
+                        // O "Importar" da Faísca é um bloco branco na linha do Zappy (o mesmo
+                        // input e o mesmo aviso do botão do cabeçalho, pelo `importRef`).
+                        <button
+                          type="button"
+                          className="sz-tool-band-start sz-tool-band-start--faisca sz-tool-band-start--branco"
+                          onClick={() => importRef.current?.open()}
+                        >
+                          <IconUpload />
+                          {t('projects.import')}
+                        </button>
+                      ) : null
+                    }
+                    end={
+                      // Os filtros, a busca e a ordenação moram no "Procurar", à direita da
+                      // linha do Zappy (poucas palavras na frente).
+                      faisca ? (
+                        <details className="sz-tool-band-search">
+                          <summary className="sz-tool-pill sz-tool-pill--quiet w-fit cursor-pointer list-none">
+                            <IconSearch />
+                            Procurar
+                          </summary>
+                          {toolbar}
+                        </details>
+                      ) : null
+                    }
                   />
                 ) : null}
 
                 {/* Linha 2: os filtros de modo e os jogos prontos à esquerda, a busca e a
-                    ordenação à direita. 28px abaixo do título, como na imagem. Na Faísca ela
-                    mora no "Procurar" (poucas palavras na frente). */}
-                {bandVisual === 'faisca' ? (
-                  <details className="mt-6">
-                    <summary className="sz-tool-pill sz-tool-pill--quiet w-fit cursor-pointer list-none">
-                      <IconSearch />
-                      Procurar
-                    </summary>
-                    {toolbar}
-                  </details>
-                ) : (
-                  toolbar
-                )}
+                    ordenação à direita. 28px abaixo do título, como na imagem. */}
+                {faisca ? null : toolbar}
               </div>
             </header>
 

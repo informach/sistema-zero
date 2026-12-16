@@ -7,7 +7,7 @@ import {
   type UsageStatus,
 } from '@sistemazero/core/usage-time'
 import { sessionFetch as fetch } from '@sistemazero/member-shell/lib/session-fetch'
-import { useCallback, useEffect, useRef, useState } from 'react'
+import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { toast } from 'sonner'
 import { KidsMascot } from './mascot'
 
@@ -145,6 +145,8 @@ export function UsageGuard({ initial, profileId }: { initial: UsageStatus; profi
     }
     const onVisibility = () => {
       if (!visible()) return onPageHide()
+      // pageshow e visibilitychange também podem anunciar a mesma retomada.
+      if (!paused) return
       paused = false
       send('beat')
     }
@@ -179,7 +181,8 @@ export function UsageGuard({ initial, profileId }: { initial: UsageStatus; profi
 
   // Fechada: um diálogo do topo (acima de qualquer janela aberta, com o resto da página inerte),
   // que sai da tela cheia e confere o dia a cada minuto e na volta da aba (a pausa não conta tempo).
-  useEffect(() => {
+  // Aplique e retire inert na mesma atualização visual do diálogo, antes da pintura.
+  useLayoutEffect(() => {
     if (!blocked) return
     const dialog = dialogRef.current
     const open = () => {

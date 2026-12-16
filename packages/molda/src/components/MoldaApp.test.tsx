@@ -809,6 +809,41 @@ describe('galeria: a tela inicial por faixa', () => {
     expect((await screen.findByRole('dialog')) !== null).toBe(true)
   })
 
+  test('Faísca: "Cenários" e "Abrir o Estúdio" em blocos brancos na linha do Zappy, "Procurar" no fim', async () => {
+    let cenarios = 0
+    let estudio = 0
+    render(
+      <MoldaApp
+        persistence={createMemoryPersistence([makeModel()])}
+        adapter={{
+          presentation: creatorPedagogicalPresentation('molda', 'faisca'),
+          onOpenCenarios: () => {
+            cenarios += 1
+          },
+          studioOwned: true,
+          onOpenStudio: () => {
+            estudio += 1
+          },
+        }}
+      />,
+    )
+    const grid = await screen.findByRole('list', { name: COPY.a11y.galleryGrid })
+    await waitFor(() => expect(creations(grid)).toHaveLength(1))
+    const intro = screen.getByText('Vamos montar?').closest('.sz-tool-band-intro')
+    expect(intro !== null).toBe(true)
+    const abrirCenarios = screen.getByRole('button', { name: COPY.gallery.openCenarios })
+    const abrirEstudio = screen.getByRole('button', { name: COPY.gallery.openStudio })
+    for (const botao of [abrirCenarios, abrirEstudio]) {
+      expect(botao.className).toContain('sz-tool-band-start--branco')
+      expect(intro?.contains(botao)).toBe(true)
+    }
+    fireEvent.click(abrirCenarios)
+    fireEvent.click(abrirEstudio)
+    expect([cenarios, estudio]).toEqual([1, 1])
+    const procurar = screen.getByText('Procurar').closest('details')
+    expect(procurar?.parentElement?.className).toContain('sz-tool-band-intro__end')
+  })
+
   test('Explorador: a frase e o "Novo modelo", com os cartões de sempre', async () => {
     const grid = await galeriaNaFaixa('explorador', [makeModel()])
     expect(screen.getByText('Junte peças, gire e mude o tamanho.')).toBeDefined()

@@ -1,13 +1,11 @@
 'use client'
 
-import {
-  COURSE_NEXT_STEP_MAX,
-  CourseNextStepResponseSchema,
-} from '@sistemazero/core/learning-identity'
+import { COURSE_NEXT_STEP_MAX } from '@sistemazero/core/learning-identity'
 import { VoiceInputButton } from '@sistemazero/member-shell/components/voice-input/voice-input-button'
 import { sessionFetch as fetch } from '@sistemazero/member-shell/lib/session-fetch'
-import { Check, Pause, Type } from 'lucide-react'
+import { Check, House, Pause, Type } from 'lucide-react'
 import { useEffect, useId, useState } from 'react'
+import { cn } from '@/lib/cn'
 
 const TEXTO_MAIOR = 'sz:familia:texto-maior'
 
@@ -16,7 +14,7 @@ const TEXTO_MAIOR = 'sz:familia:texto-maior'
  * letras da aula inteira. A escolha fica neste aparelho; "Como prefiro usar", em Conta, guarda
  * para a conta.
  */
-export function TextoMaiorButton() {
+export function TextoMaiorButton({ className }: { className?: string } = {}) {
   const [on, setOn] = useState(false)
   useEffect(() => {
     const html = document.documentElement
@@ -49,7 +47,10 @@ export function TextoMaiorButton() {
           // Sem armazenamento: vale só nesta visita.
         }
       }}
-      className="inline-flex min-h-10 items-center gap-1.5 rounded-[0.6rem] border border-border bg-card px-3 font-bold text-sm aria-pressed:bg-(--acao-tint) aria-pressed:text-(--acao-texto)"
+      className={cn(
+        'inline-flex min-h-10 items-center gap-1.5 rounded-[0.6rem] border border-border bg-card px-3 font-bold text-sm aria-pressed:bg-(--acao-tint) aria-pressed:text-(--acao-texto)',
+        className,
+      )}
     >
       <Type className="size-4" aria-hidden />
       Texto maior
@@ -57,101 +58,115 @@ export function TextoMaiorButton() {
   )
 }
 
+const ANOTACAO = {
+  'onde-parei': {
+    titulo: 'Parar e anotar onde parei',
+    rotulo: 'Onde parei',
+    placeholder: undefined,
+    dica: 'Volta para você no Início, em “Continue de onde parou”.',
+    botao: 'Salvar e sair',
+    pronto: 'Anotado. Volta para você no Início.',
+  },
+  ideia: {
+    titulo: 'Leve uma ideia para casa',
+    rotulo: 'Uma coisa para tentar esta semana',
+    placeholder: 'Por exemplo: o que vou fazer diferente amanhã',
+    dica: 'Só você vê. Aparece como próximo passo deste curso.',
+    botao: 'Guardar a ideia',
+    pronto: 'Ideia guardada.',
+  },
+} as const
+
 /**
- * O próximo passo do adulto (Guia de Perfis Pedagógicos, Realizador: pausas e retomada com o
- * próximo passo registrado). Na aula, "Parar e anotar onde parei"; no fim, "Leve uma ideia para
- * casa". A frase é opcional, escrita ou falada, e aparece no Início e no Aprender.
+ * Os dois cartões de anotação da aula (Mesa da família, lote 4, prancha Aula), lado a lado:
+ * "Parar e anotar onde parei" (`PUT /api/members/courses/:slug/next-step` sem `kind`, e depois
+ * sai da aula) e "Leve uma ideia para casa" (o mesmo `PUT` com `kind: 'ideia'`; o texto vazio
+ * apaga a ideia). A frase pode ser escrita ou falada. O texto de antes chega lido pelo servidor.
  */
-export function ProximoPasso({
+export function AnotacaoDaAula({
+  kind,
   courseSlug,
   lessonId,
   viewerId,
-  variant,
+  inicial,
+  onSaved,
 }: {
+  kind: 'onde-parei' | 'ideia'
   courseSlug: string
   lessonId: string
   viewerId: string | null
-  variant: 'parar' | 'fim'
+  /** O que a pessoa já anotou neste curso (`null` = nada ainda). */
+  inicial: string | null
+  /** Depois de salvar (o "Salvar e sair" sai da aula). */
+  onSaved?: () => void
 }) {
   const ids = useId()
-  const [open, setOpen] = useState(variant === 'fim')
-  const [text, setText] = useState('')
+  const copy = ANOTACAO[kind]
+  const [text, setText] = useState(inicial ?? '')
+  const [guardado, setGuardado] = useState(inicial ?? '')
   const [spoken, setSpoken] = useState(false)
   const [state, setState] = useState<'idle' | 'saving' | 'saved' | 'error'>('idle')
-
-  useEffect(() => {
-    if (!open) return
-    const controller = new AbortController()
-    fetch(`/api/members/courses/${encodeURIComponent(courseSlug)}/next-step`, {
-      cache: 'no-store',
-      signal: controller.signal,
-    })
-      .then(async (response) => {
-        const parsed = CourseNextStepResponseSchema.safeParse(
-          response.ok ? await response.json() : null,
-        )
-        if (parsed.success && parsed.data.nextStep && !controller.signal.aborted)
-          setText((current) => current || (parsed.data.nextStep?.text ?? ''))
-      })
-      .catch(() => {})
-    return () => controller.abort()
-  }, [open, courseSlug])
+  const vazio = text.trim() === ''
+  // Onde parei precisa de texto; a ideia vazia só vale para apagar a que existe.
+  const travado = state === 'saving' || (vazio && (kind === 'onde-parei' || guardado === ''))
 
   async function save() {
     setState('saving')
+    const body =
+      kind === 'ideia'
+        ? { text: text.trim(), lessonId, spoken, kind: 'ideia' as const }
+        : { text: text.trim(), lessonId, spoken }
     const response = await fetch(
       `/api/members/courses/${encodeURIComponent(courseSlug)}/next-step`,
       {
         method: 'PUT',
         headers: { 'content-type': 'application/json' },
-        body: JSON.stringify({ text, lessonId, spoken }),
+        body: JSON.stringify(body),
       },
     ).catch(() => null)
-    setState(response?.ok ? 'saved' : 'error')
+    if (!response?.ok) {
+      setState('error')
+      return
+    }
+    setGuardado(text.trim())
+    setState('saved')
+    onSaved?.()
   }
 
-  if (variant === 'parar' && !open)
-    return (
-      <button
-        type="button"
-        onClick={() => setOpen(true)}
-        className="inline-flex min-h-10 items-center gap-1.5 rounded-[0.6rem] border border-border bg-card px-3 font-bold text-sm"
-      >
-        <Pause className="size-4" aria-hidden />
-        Parar e anotar onde parei
-      </button>
-    )
-
-  const titulo = variant === 'fim' ? 'Leve uma ideia para casa' : 'Parar e anotar onde parei'
-  const dica =
-    variant === 'fim'
-      ? 'Opcional. Uma frase sobre o que você quer testar ou lembrar. Ela vira o seu próximo passo no Início.'
-      : 'O ponto da aula fica guardado. Anote o próximo passo para retomar sem esforço quando voltar.'
   return (
     <section
       aria-labelledby={`${ids}-titulo`}
-      className="mx-auto flex w-full max-w-[860px] flex-col gap-3 rounded-[0.75rem] border border-border bg-card p-4"
+      className="sz-card flex min-w-0 flex-col gap-2.5 p-5"
     >
-      <h2 id={`${ids}-titulo`} className="sz-display text-lg">
-        {titulo}
-      </h2>
-      <p className="text-muted-foreground text-sm">{dica}</p>
-      <label htmlFor={`${ids}-texto`} className="sr-only">
-        Seu próximo passo
+      <div className="flex items-center gap-2.5">
+        <span className={cn('sz-ico', kind === 'ideia' ? 'sz-parte-familia' : 'sz-parte-aprender')}>
+          {kind === 'ideia' ? <House aria-hidden /> : <Pause aria-hidden />}
+        </span>
+        <h3 id={`${ids}-titulo`} className="sz-h3">
+          {copy.titulo}
+        </h3>
+      </div>
+      <label htmlFor={`${ids}-texto`} className="font-extrabold text-[0.9375rem]">
+        {copy.rotulo}
       </label>
       <textarea
         id={`${ids}-texto`}
         value={text}
         maxLength={COURSE_NEXT_STEP_MAX}
-        rows={2}
+        rows={3}
+        placeholder={copy.placeholder}
         onChange={(event) => {
           setText(event.target.value)
           setState('idle')
         }}
-        placeholder="Ex.: testar o combinado no fim de semana e voltar para a próxima aula"
-        className="w-full rounded-[0.6rem] border border-input bg-card px-3 py-2"
+        className="min-h-24 w-full rounded-[12px] border border-input bg-card px-3.5 py-2.5"
       />
+      <p className="text-[0.9375rem] text-muted-foreground">{copy.dica}</p>
       <div className="flex flex-wrap items-center gap-3">
+        <button type="button" onClick={save} disabled={travado} className="sz-btn-outline min-h-11">
+          {state === 'saved' ? <Check aria-hidden /> : null}
+          {copy.botao}
+        </button>
         <VoiceInputButton
           viewerId={viewerId}
           value={text}
@@ -163,29 +178,10 @@ export function ProximoPasso({
           onSpoken={() => setSpoken(true)}
           textareaId={`${ids}-texto`}
         />
-        <span className="flex-1" />
-        {variant === 'parar' ? (
-          <button
-            type="button"
-            onClick={() => setOpen(false)}
-            className="min-h-10 px-3 font-bold text-sm"
-          >
-            Fechar
-          </button>
-        ) : null}
-        <button
-          type="button"
-          onClick={save}
-          disabled={state === 'saving' || (text.trim() === '' && variant === 'fim')}
-          className="sz-btn-gradient h-10"
-        >
-          {state === 'saved' ? <Check className="size-4" aria-hidden /> : null}
-          {state === 'saved' ? 'Anotado' : 'Guardar o próximo passo'}
-        </button>
       </div>
-      <p role="status" className="text-sm">
+      <p role="status" className="text-[0.9375rem]">
         {state === 'saved'
-          ? 'Pronto. Ele aparece no Início, em "Continue de onde parou".'
+          ? copy.pronto
           : state === 'error'
             ? 'Não deu para guardar agora. Tente de novo.'
             : ''}

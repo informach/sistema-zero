@@ -40,6 +40,7 @@ function fixture(size = 1) {
     })
   const scope: CohortScope = {
       kind: 'ranking',
+      monthKey: 'm:2026-12',
       audience: 'adult',
       xpSnapshot: { kind: 'capture' },
     },
@@ -320,7 +321,12 @@ test('scope prepara snapshotXP/tupla sem aceitar cursorV2 ou confundir membershi
   const f = fixture(),
     { fingerprint: _fingerprint, ...body } = f.capture
   expect(
-    CohortScopeSchema.safeParse({ kind: 'ranking', audience: 'adult', cursor: 'v2' }).success,
+    CohortScopeSchema.safeParse({
+      kind: 'ranking',
+      monthKey: 'm:2026-12',
+      audience: 'adult',
+      cursor: 'v2',
+    }).success,
   ).toBe(false)
   expect(CohortCaptureSchema.safeParse({ ...f.capture, xpSnapshot: null }).success).toBe(false)
   const scope: CohortScope = {
@@ -336,6 +342,7 @@ test('scope prepara snapshotXP/tupla sem aceitar cursorV2 ou confundir membershi
   expect(CohortScopeSchema.safeParse({ ...scope, tier: 'inventado' }).success).toBe(false)
   const replay: CohortScope = {
     kind: 'ranking',
+    monthKey: 'm:2026-12',
     audience: 'adult',
     xpSnapshot: { kind: 'replay', value: '101:101:' },
   }
@@ -351,6 +358,7 @@ test('captura de outro escopo não é readotada nem dispara RPC', async () => {
       async capture() {
         const scope: CohortScope = {
             kind: 'ranking',
+            monthKey: 'm:2026-12',
             audience: 'adult',
             xpSnapshot: { kind: 'replay', value: '101:101:' },
           },
@@ -441,7 +449,12 @@ test('perfil terminal comprovado mantém motivo factual sem exigir C; ativo não
       },
       generationCreatedAt: birth,
     }
-  const scope: CohortScope = { kind: 'ranking', audience: 'kids', xpSnapshot: { kind: 'capture' } },
+  const scope: CohortScope = {
+      kind: 'ranking',
+      monthKey: 'm:2026-12',
+      audience: 'kids',
+      xpSnapshot: { kind: 'capture' },
+    },
     body = { scope, xpSnapshot: '100:100:', candidates: [{ target, factsHash: 'a'.repeat(64) }] },
     capture = CohortCaptureSchema.parse({ ...body, fingerprint: cohortCaptureHash(body) })
   if (target.identity.kind !== 'learner_profile') throw new Error('Fixture infantil ausente.')

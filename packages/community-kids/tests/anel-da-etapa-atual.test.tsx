@@ -69,6 +69,23 @@ describe('o anel da etapa atual', () => {
       expect(nome?.className.includes('absolute top-1/2')).toBe(true)
       expect(nome?.className.includes(compacta ? '100%+2rem' : '100%+2.25rem')).toBe(true)
     })
+
+  for (const compacta of [false, true])
+    test(`${compacta ? 'compacta' : 'Faísca'}: o balão "Começar" fica tão longe do anel quanto o nome`, () => {
+      const view = render(<FaiscaTrilha track={trilha} viewerId="v" readOnly compacta={compacta} />)
+      const atual = view.container.querySelector('[aria-current="step"]')
+      const balao = [...(atual?.querySelectorAll('span') ?? [])].find((s) =>
+        s.className.includes('bottom-[calc('),
+      )
+      // Folga em cima do círculo, mais a sombra do balão (5px + 2px), mais ~20px de ar: o mesmo ar
+      // que sobra entre o anel e o nome da etapa ao lado (pedido de 14/12/2026).
+      const [degrau, folga, distancia] = compacta ? [8, 10, 36] : [9, 12, 40]
+      const anel = anelDoAtual(degrau, folga)
+      const arEmCima = distancia + anel.top - 7
+      const arDoLado = (compacta ? 32 : 36) + anel.left
+      expect(balao?.className.includes(`bottom-[calc(100%+${distancia / 16}rem)]`)).toBe(true)
+      expect(Math.abs(arEmCima - arDoLado)).toBeLessThanOrEqual(2)
+    })
 })
 
 describe('o caminho em curva', () => {

@@ -158,10 +158,12 @@ await runFamiliaComponentBrowser(
     await page.getByRole('button', { name: /Matemática em jogos/ }).waitFor()
     await page.getByRole('heading', { name: 'Meus experimentos', exact: true }).waitFor()
     await page.getByRole('button', { name: 'Ver mais experimentos', exact: true }).click()
-    await page.getByRole('heading', { name: 'Experimento guardado 1', exact: true }).waitFor()
+    await page.getByText('Experimento guardado 1', { exact: true }).waitFor()
+    assert.equal(await page.getByRole('link', { name: /^Abrir o experimento / }).count(), 21)
+    // As cinco abas de Aprender (Mesa da família, lote 4).
     assert.equal(
-      await page.getByRole('link', { name: 'Abrir meu experimento', exact: true }).count(),
-      21,
+      await page.getByRole('navigation', { name: 'Aprender' }).getByRole('link').count(),
+      5,
     )
     await assertFonts()
     for (const width of [320, 390, 768, 1024, 1440]) {
@@ -174,8 +176,10 @@ await runFamiliaComponentBrowser(
       if ([390, 768, 1440].includes(width))
         await page.screenshot({ path: join(artifacts, `catalogo-${width}.png`), fullPage: true })
     }
-    await page.getByRole('button', { name: /Matemática em jogos/ }).click()
-    await page.getByRole('button', { name: 'Guia de mediação', exact: true }).click()
+    // A ficha: no computador já abre com a primeira atividade; aqui, pela linha da tabela.
+    await page.setViewportSize({ width: 768, height: 1000 })
+    await page.getByRole('button', { name: 'O jogo dos múltiplos', exact: true }).click()
+    await page.getByRole('heading', { name: 'Guia de mediação', exact: true }).waitFor()
     await page.getByText('Escolher e construir a regra do ponto', { exact: true }).waitFor()
     for (const width of [320, 390, 768, 1024, 1440]) {
       await page.setViewportSize({ width, height: 1000 })

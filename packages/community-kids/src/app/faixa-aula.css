@@ -9,6 +9,68 @@
  * ele mesmo mais específica. Por isso cada regra começa por `[data-sz-faixa]`.
  */
 
+/* Ao medir duas larguras seguidas, até uma transição de 0,01 ms devolve
+   a altura anterior e faz a rodada da formiga oscilar entre as duas. */
+@media (prefers-reduced-motion: reduce) {
+  .fg-stage [data-fg-escala] * {
+    transition-property: none;
+  }
+}
+
+[data-sz-reduced-motion="true"] .fg-stage [data-fg-escala] * {
+  transition-property: none;
+}
+
+/* Em 320 × 568, cada linha a mais no balão pode obrigar o elevador e as
+   molduras a empilhar os controles. Deixa a largura para a pergunta. */
+@media (max-width: 389px) and (max-height: 640px) {
+  [data-faisca-bar]:has(nav) > button {
+    width: 48px;
+    height: 48px;
+    min-width: 48px;
+    min-height: 48px;
+  }
+
+  section:has(> [data-faisca-bar] nav) {
+    gap: 10px;
+  }
+
+  .fg-stage > div:has(> .fg-balloon) {
+    gap: 4px;
+  }
+
+  .fg-stage > div:has(> .fg-balloon) > button:first-child > * {
+    width: 44px;
+    height: 44px;
+  }
+
+  .fg-stage .avc-acao {
+    min-height: 52px;
+  }
+
+  .fg-stage .fg-controles button {
+    min-height: 48px;
+    height: 48px;
+    min-width: 48px;
+    width: 48px;
+    padding: 0;
+    font-size: 1.25rem;
+  }
+
+  .fg-stage .fg-controles svg {
+    width: 28px;
+    height: 28px;
+  }
+}
+
+@media (max-width: 639px) {
+  /* Reserva altura antes de o desenho ser reduzido pelo palco. */
+  .fg-stage .fg-cartao .sz-zappy-ouvir,
+  .fg-stage .fg-cartao > div:first-child button {
+    min-height: 60px;
+  }
+}
+
 /* Rodapé: Anterior, Preciso de ajuda e Próxima. */
 [data-sz-faixa]
   .sz-lesson-sections
@@ -206,4 +268,46 @@ html[data-sz-faixa-plataforma] [data-sz-pagina] .kids-page-header h1 + p {
   color: var(--sz-ink-muted);
   font-size: 1.125rem;
   font-weight: 700;
+}
+
+/* No celular estreito, o texto do Ouvir espremia a pergunta até sobrar uma
+   palavra por linha. O ícone conserva o nome acessível e o alvo de toque. */
+@media (max-width: 389px) {
+  .fg-stage .fg-balloon {
+    font-size: 1rem;
+    line-height: 1.15;
+    gap: 4px;
+    padding: 6px;
+  }
+
+  html .fg-stage .fg-balloon .sz-zappy-ouvir {
+    flex: none;
+    width: 44px;
+    min-width: 44px;
+    height: 44px;
+    min-height: 44px;
+    padding: 0;
+  }
+
+  .fg-stage .fg-balloon .sz-zappy-ouvir span {
+    display: none;
+  }
+
+  .fg-stage .fg-balloon .sz-zappy-ouvir svg {
+    width: 22px;
+    height: 22px;
+  }
+
+  /* A viagem encolhe junto com o ônibus. Reserva o tamanho antes da escala. */
+  .fg-stage [data-fg-escala] .fg-viagem {
+    min-height: 88px;
+    font-size: 1.3125rem;
+  }
+}
+
+@media (max-width: 389px) and (max-height: 640px) {
+  .fg-stage .fg-balloon {
+    padding-block: 3px;
+    line-height: 1.1;
+  }
 }

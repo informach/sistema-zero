@@ -6,6 +6,10 @@ import {
 } from '@sistemazero/core/course/certificate'
 import { defaultCourseDestination } from '@sistemazero/core/course/distribution'
 import { type CourseModality, LIVE_COHORT_ELIGIBLE_KEY } from '@sistemazero/core/course/modality'
+import {
+  coursePresenterNameIssue,
+  isCoursePresenterPhotoUrl,
+} from '@sistemazero/core/course/presenter'
 import { ValidationError } from '@sistemazero/core/errors'
 import {
   artSlotCourseIssues,
@@ -213,6 +217,7 @@ export class CourseAdminService {
     assertParentsCourse(normalized)
     assertPrimeirosPassosIn2d(normalized)
     assertWorkloadHours(normalized.workloadHours)
+    assertCoursePresenter(normalized)
     const refusal = normalized.distribution
       ? distributionChoiceRefusal(normalized, normalized.distribution)
       : null
@@ -267,6 +272,8 @@ export class CourseAdminService {
       modality,
       learner,
       distribution,
+      presenterName,
+      presenterPhotoUrl,
       version: _version,
       ...rest
     } = fields
@@ -340,6 +347,10 @@ export class CourseAdminService {
       modality: nextModality,
       // `learner` AUSENTE preserva o atual (régua do audience).
       learner: nextLearner,
+      // Quem apresenta: AUSENTE preserva (build antigo do Admin não apaga); `null` limpa.
+      presenterName: presenterName === undefined ? (existing.presenterName ?? null) : presenterName,
+      presenterPhotoUrl:
+        presenterPhotoUrl === undefined ? (existing.presenterPhotoUrl ?? null) : presenterPhotoUrl,
       metadata: withCourseMetadata(existing.metadata, {
         salesPageUrl,
         salesOfferRef,
@@ -353,6 +364,7 @@ export class CourseAdminService {
     assertParentsCourse(merged)
     assertPrimeirosPassosIn2d(merged)
     assertWorkloadHours(merged.workloadHours)
+    assertCoursePresenter(merged)
     // A escolha nova, a Jornada compartilhada e o Escola continuam conferidos depois de trocar o
     // público ou o "Para quem". O específico do Kids e do Família acompanha o público sozinho (a
     // regra do banco da J4).
@@ -384,6 +396,19 @@ export class CourseAdminService {
 }
 
 /** Carga horária do certificado: horas inteiras de 1 a 200 (padrão e mínimo 1). */
+/** Quem apresenta (Mesa da família, lote 4): nome até 80 e foto com a régua da capa. */
+function assertCoursePresenter(course: {
+  presenterName?: string | null
+  presenterPhotoUrl?: string | null
+}): void {
+  const issue = coursePresenterNameIssue(course.presenterName)
+  if (issue) throw new InvalidContentCommandError(issue)
+  if (course.presenterPhotoUrl && !isCoursePresenterPhotoUrl(course.presenterPhotoUrl))
+    throw new InvalidContentCommandError(
+      'A foto de quem apresenta precisa ser um endereço de imagem começando com https://.',
+    )
+}
+
 function assertWorkloadHours(hours: number): void {
   if (!isWorkloadHours(hours))
     throw new InvalidContentCommandError(

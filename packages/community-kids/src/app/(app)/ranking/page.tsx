@@ -68,7 +68,7 @@ export default async function RankingPage() {
   )
 
   const visual = bandVisual(band)
-  const frase = `No ranking do mês vale o XP de ${month ?? 'cada mês'}. Na sua liga, a disputa recomeça toda semana. Você disputa com quem também está na ${bandLabel ? `faixa ${bandLabel}` : 'sua faixa'}.`
+  const frase = `No ranking do mês vale o XP confirmado de ${month ?? 'cada mês'}. Na sua liga, a disputa recomeça toda semana. Você disputa com quem também está na ${bandLabel ? `faixa ${bandLabel}` : 'sua faixa'}.`
   return (
     <>
       <FocusRefresh />
@@ -93,6 +93,8 @@ export default async function RankingPage() {
         }
         initialRanking={ranking}
         league={league}
+        rankingReview={rankingRead.state === 'classification-required'}
+        leagueReview={leagueRead.state === 'classification-required'}
         rankingOutside={rankingRead.state === 'not-in-plan'}
         leagueOutside={leagueRead.state === 'not-in-plan'}
         hiddenByParent={

@@ -15,6 +15,10 @@ import { STUDIO_PROJECT_ID_PATTERN } from '../studio/project-format'
  * - `aprovado`: o adulto liberou; falta a criança colocar no Mural pelo Estúdio;
  * - `recusado`: não foi desta vez (com um recado curto do adulto);
  * - `publicado`: a publicação aprovada entrou no Mural.
+ *
+ * O recado curto do adulto (opcional) vale para recusar e, desde 16/12/2026 (Mesa da família, lote
+ * 3), também para aprovar: a criança lê no pedido aprovado e ele continua quando o pedido vira
+ * `publicado`.
  */
 export const PEDIDO_MURAL_ESTADOS = ['pendente', 'aprovado', 'recusado', 'publicado'] as const
 export const PedidoMuralEstadoSchema = z.enum(PEDIDO_MURAL_ESTADOS)
@@ -29,6 +33,8 @@ export const PEDIDO_MURAL_ABERTOS = [
 export const PEDIDO_MURAL_TITULO_MAX = 120
 export const PEDIDO_MURAL_DESCRICAO_MAX = 140
 export const PEDIDO_MURAL_RECADO_MAX = 140
+/** O apelido público da criança que o responsável lê no pedido (o mesmo que o Mural mostraria). */
+export const PEDIDO_MURAL_APELIDO_MAX = 64
 /** A miniatura guardada com a criação (data URL pequena), o mesmo teto da lista de criações. */
 export const PEDIDO_MURAL_CAPA_MAX = 20_000
 /** Quantos pedidos abertos a criança pode ter ao mesmo tempo. */
@@ -98,7 +104,10 @@ export const PedidoMuralSchema = z.strictObject({
   titulo,
   capa: PedidoMuralCapaSchema.nullable(),
   estado: PedidoMuralEstadoSchema,
-  /** O recado curto do adulto (só na recusa). */
+  /**
+   * O recado curto do adulto: na recusa e, desde 16/12/2026, também no aprovado e no publicado
+   * (o recado da aprovação continua depois de publicar). Nunca no pendente.
+   */
   recado: recado.nullable(),
   criadoEm: InstantSchema,
   decididoEm: InstantSchema.nullable(),
@@ -113,13 +122,28 @@ export type PedidosMural = z.infer<typeof PedidosMuralSchema>
 /** A resposta do pedido: o pedido como ficou (o mesmo, quando já havia um aberto). */
 export const PedidoMuralCriadoSchema = z.strictObject({ pedido: PedidoMuralSchema })
 
-/** Os pedidos que esperam o responsável, com a capa e o nome. */
+/** O apelido público da criança, o mesmo nome que o Mural mostraria como autor do jogo. */
+export const PedidoMuralApelidoSchema = z.string().trim().min(1).max(PEDIDO_MURAL_APELIDO_MAX)
+
+/**
+ * Os pedidos que esperam o responsável, com a capa e o nome.
+ *
+ * Campos opcionais desde 16/12/2026 (Mesa da família, lote 3; opcionais porque o Members de antes
+ * não os manda):
+ * - `apelidoPublico`: o apelido público da criança, o que o Mural mostra como autor (o Hub tira do
+ *   mesmo apelido do Auth). `null` quando não deu para ler agora. O nome completo nunca vem aqui.
+ * - `projetoId` de cada pedido: o projeto do Estúdio da criança. Não há link para jogar: o projeto
+ *   ainda não publicado fica no espaço da criança, que o adulto não abre (o `/jogar` só serve jogo
+ *   visível no Mural).
+ */
 export const PedidosMuralDoResponsavelSchema = z.strictObject({
   profileId: IdentityUuidSchema,
+  apelidoPublico: PedidoMuralApelidoSchema.nullable().optional(),
   pedidos: z
     .array(
       z.strictObject({
         id: IdentityUuidSchema,
+        projetoId: PedidoMuralProjetoIdSchema.optional(),
         titulo,
         descricao: descricao.nullable(),
         capa: PedidoMuralCapaSchema.nullable(),
@@ -131,9 +155,13 @@ export const PedidosMuralDoResponsavelSchema = z.strictObject({
 })
 export type PedidosMuralDoResponsavel = z.infer<typeof PedidosMuralDoResponsavelSchema>
 
-/** A decisão do responsável: aprovar, ou recusar com um recado curto opcional. */
+/**
+ * A decisão do responsável: aprovar ou recusar, as duas com um recado curto opcional. No aprovar o
+ * recado é só opcional (sem `default`): a decisão sem recado segue byte a byte a de antes, e o
+ * Members de antes (que recusa o campo no aprovar) continua aceitando.
+ */
 export const DecisaoPedidoMuralSchema = z.discriminatedUnion('decisao', [
-  z.strictObject({ decisao: z.literal('aprovar') }),
+  z.strictObject({ decisao: z.literal('aprovar'), recado: recado.nullable().optional() }),
   z.strictObject({ decisao: z.literal('recusar'), recado: recado.nullable().default(null) }),
 ])
 export type DecisaoPedidoMural = z.infer<typeof DecisaoPedidoMuralSchema>

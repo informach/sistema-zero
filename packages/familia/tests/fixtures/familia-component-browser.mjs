@@ -32,7 +32,12 @@ export async function runFamiliaComponentBrowser(options, verify) {
     requireStudio = createRequire(join(root, 'packages/studio/package.json')),
     { chromium } = requireStudio('playwright-core'),
     postcss = createRequire(requireApp.resolve('@tailwindcss/postcss'))('postcss'),
-    cssPath = join(appRoot, 'src/app/globals.css'),
+    // `css: 'generated'`: o CSS de produção (`globals.generated.css`, com o tema da aula do Kids,
+    // que o `layout.tsx` importa). Por padrão, o `globals.css` (sem o tema da aula).
+    cssPath = join(
+      appRoot,
+      options.css === 'generated' ? 'src/app/globals.generated.css' : 'src/app/globals.css',
+    ),
     css = (
       await postcss([requireApp('@tailwindcss/postcss')({ base: appRoot })]).process(
         readFileSync(cssPath, 'utf8'),
@@ -41,10 +46,13 @@ export async function runFamiliaComponentBrowser(options, verify) {
     ).css,
     fonts = await loadKidsBrowserFonts(),
     temp = mkdtempSync(join(tmpdir(), 'sz-familia-component-')),
-    artifacts = resolve(root, '.cache/fase1-familias', options.artifacts),
+    // `cache`: a pasta das fotos em `.cache/` (a da frente; por padrão, a da fase 1 das famílias).
+    cache = resolve(root, '.cache', options.cache ?? 'fase1-familias'),
+    artifacts = resolve(cache, options.artifacts),
     errors = [],
     requests = []
-  assert.equal(dirname(artifacts), resolve(root, '.cache/fase1-familias'))
+  assert.equal(dirname(cache), resolve(root, '.cache'))
+  assert.equal(dirname(artifacts), cache)
   mkdirSync(artifacts, { recursive: true })
   writeFileSync(join(artifacts, 'fontes.json'), JSON.stringify(fonts.proofs, null, 2))
   let server, browser, page

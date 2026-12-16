@@ -103,6 +103,8 @@ const toCourse = (r: CourseRow): Course => ({
   subtitle: r.subtitle,
   description: r.description,
   coverImageUrl: r.coverImageUrl,
+  presenterName: r.presenterName ?? null,
+  presenterPhotoUrl: r.presenterPhotoUrl ?? null,
   status: r.status,
   audience: r.audience,
   sequentialLock: r.sequentialLock,
@@ -113,6 +115,7 @@ const toCourse = (r: CourseRow): Course => ({
   level: r.level,
   track: r.track,
   metadata: r.metadata ?? null,
+  publishedAt: r.publishedAt ?? null,
   createdAt: r.createdAt,
   updatedAt: r.updatedAt,
 })
@@ -344,6 +347,9 @@ export class DrizzleContentAdminRepository implements ContentAdminRepository {
       subtitle: fields.subtitle,
       description: fields.description,
       coverImageUrl: fields.coverImageUrl,
+      // Quem apresenta (0336): ausente no create = sem.
+      presenterName: fields.presenterName ?? null,
+      presenterPhotoUrl: fields.presenterPhotoUrl ?? null,
       status: fields.status,
       // O service normaliza `audience` no create; o `?? 'adult'` cobre chamadas diretas.
       audience: fields.audience ?? ('adult' as const),
@@ -363,6 +369,8 @@ export class DrizzleContentAdminRepository implements ContentAdminRepository {
       // `salesPageUrl` e `studioUnlockBlocks` moram no metadata (jsonb) — as duas
       // chaves geridas pelo form do curso (a 2ª é o currículo do Estúdio livre).
       metadata: buildCourseMetadata(fields),
+      // Primeira ida ao ar: o curso que já nasce publicado tem a data de agora.
+      publishedAt: fields.status === 'published' ? now : null,
       createdAt: now,
       updatedAt: now,
     }
@@ -422,6 +430,9 @@ export class DrizzleContentAdminRepository implements ContentAdminRepository {
         subtitle: src.subtitle,
         description: src.description,
         coverImageUrl: src.coverImageUrl,
+        // O clone leva quem apresenta, como a capa.
+        presenterName: src.presenterName,
+        presenterPhotoUrl: src.presenterPhotoUrl,
         status: 'draft' as const,
         audience: overrides.audience,
         sequentialLock: src.sequentialLock,
@@ -700,6 +711,14 @@ export class DrizzleContentAdminRepository implements ContentAdminRepository {
                 subtitle: course.subtitle,
                 description: course.description,
                 coverImageUrl: course.coverImageUrl,
+                // Quem apresenta: o serviço já juntou com o guardado; o curso montado sem o campo
+                // (ausente) não mexe na coluna.
+                ...(course.presenterName !== undefined
+                  ? { presenterName: course.presenterName }
+                  : {}),
+                ...(course.presenterPhotoUrl !== undefined
+                  ? { presenterPhotoUrl: course.presenterPhotoUrl }
+                  : {}),
                 status: course.status,
                 audience: course.audience,
                 sequentialLock: course.sequentialLock,
@@ -723,6 +742,10 @@ export class DrizzleContentAdminRepository implements ContentAdminRepository {
                   previous?.metadata,
                 ),
                 ...(distribution ? distributionFromChoice(distribution) : {}),
+                // Primeira ida ao ar: grava só quando ainda não tem; republicar não muda a data.
+                ...(course.status === 'published'
+                  ? { publishedAt: sql`coalesce(${courses.publishedAt}, now())` }
+                  : {}),
                 updatedAt: new Date(),
                 version: expectedVersion + 1,
               })

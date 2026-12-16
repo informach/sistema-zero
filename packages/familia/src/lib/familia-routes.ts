@@ -8,6 +8,9 @@ export const FAMILIA_ROUTES = {
   inicio: '/',
   aprender: '/aprender',
   certificados: '/aprender/certificados',
+  // Oficinas ao vivo e Seu percurso dentro de Aprender (Mesa da família, lote 4, 16/12/2026). A sala
+  // de cada encontro continua em `/oficinas/aulas/<id>` (câmera e microfone pelos cabeçalhos dela).
+  oficinas: '/aprender/oficinas',
   bibliotecas: '/aprender/bibliotecas',
   experimentar: '/aprender/bibliotecas/experimentar',
   comunidade: '/comunidade',
@@ -16,7 +19,9 @@ export const FAMILIA_ROUTES = {
   criar: '/criar',
   mural: '/comunidade/mural',
   minhaFamilia: '/minha-familia',
-  oficinasDaFamilia: '/minha-familia/oficinas',
+  // Oficinas, duplas e sugestões de biblioteca numa tela só (Mesa da família, lote 3, 16/12/2026).
+  fazerJunto: '/minha-familia/fazer-junto',
+  novaCrianca: '/minha-familia/criancas/nova',
   conta: '/conta',
   compras: '/conta/compras',
   bibliotecaAvulsa: '/conta/biblioteca',
@@ -24,15 +29,54 @@ export const FAMILIA_ROUTES = {
   conviteDeOficina: '/convite/oficina',
   ajuda: '/ajuda',
   recados: '/recados',
+  // Seu percurso (o progresso do adulto; em Aprender desde o lote 4) e os responsáveis de cada
+  // criança (Mesa da família, lote 2).
+  percurso: '/aprender/percurso',
+  responsaveis: '/minha-familia/responsaveis',
   // A aba Mais do celular (redesenho do Realizador, 12/12/2026).
   mais: '/mais',
+  // O Estúdio do adulto e o pacote da família (Início sem criança e só pela escola, lote 2).
+  estudio: '/estudio',
+  pacote: '/pacote',
 } as const
+
+/**
+ * As boas-vindas (fora da moldura do app): a pergunta "o que você quer fazer por aqui?", que
+ * organiza o Início ("Mudar o que aparece primeiro").
+ */
+export const BOAS_VINDAS_HREF = '/boas-vindas'
+
+/** "Minha lista" em Aprender. */
+export const MINHA_LISTA_HREF = `${FAMILIA_ROUTES.aprender}?${new URLSearchParams({ aba: 'minha-lista' })}`
 
 const segment = (value: string) => encodeURIComponent(value)
 
 /** Uma trilha por dentro (trilhas por faixa, U2: a Realizador ou uma livre), pelo id dela. */
 export const trilhaHref = (trackId: string) =>
   `${FAMILIA_ROUTES.aprender}/trilhas/${segment(trackId)}`
+
+/** O curso e, com `lessonId`, a aula (endereço de conteúdo, inalterado). */
+export const cursoHref = (slug: string, lessonId?: string | null) =>
+  `/cursos/${segment(slug)}${lessonId ? `/aulas/${segment(lessonId)}` : ''}`
+
+/** Uma criação do Estúdio aberta de novo (`?projeto=<itemId>`). */
+export const estudioProjetoHref = (itemId: string) =>
+  `${FAMILIA_ROUTES.estudio}?${new URLSearchParams({ projeto: itemId })}`
+
+/** Uma conversa de Recados. */
+export const recadoHref = (threadId: string) => `${FAMILIA_ROUTES.recados}/${segment(threadId)}`
+
+/** A Comunidade já aberta num canal (`?canal=<slug>`). */
+export const comunidadeCanalHref = (channelSlug: string) =>
+  `${FAMILIA_ROUTES.comunidade}?${new URLSearchParams({ canal: channelSlug })}`
+
+/** As bibliotecas de atividades com a criança escolhida (`?crianca=`), para sugerir uma atividade. */
+export const bibliotecasDaCriancaHref = (profileId: string) =>
+  `${FAMILIA_ROUTES.bibliotecas}?${new URLSearchParams({ crianca: profileId })}`
+
+/** Quem acompanha a criança, já nela (`?perfil=`). */
+export const responsaveisHref = (profileId: string) =>
+  `${FAMILIA_ROUTES.responsaveis}?${new URLSearchParams({ perfil: profileId })}`
 
 /** A compra de uma biblioteca avulsa, na condição escolhida na vitrine. */
 export const bibliotecaAvulsaHref = (item: { libraryId: string; slug: string }, plano: string) =>
@@ -73,6 +117,15 @@ export const FAMILIA_REDIRECTS: readonly { source: string; destination: string }
   { source: '/mural-dos-criadores-adulto', destination: FAMILIA_ROUTES.mural },
   { source: '/compras', destination: FAMILIA_ROUTES.compras },
   { source: '/perfil', destination: FAMILIA_ROUTES.conta },
+  // Mesa da família, lote 3 (16/12/2026): um cadastro só (o canônico) e as oficinas e as duplas
+  // dentro de "Fazer junto".
+  { source: '/minha-familia/nova-crianca', destination: FAMILIA_ROUTES.novaCrianca },
+  { source: '/minha-familia/duplas', destination: FAMILIA_ROUTES.fazerJunto },
+  { source: '/minha-familia/oficinas', destination: FAMILIA_ROUTES.fazerJunto },
+  // Mesa da família, lote 4 (16/12/2026): as cinco abas de Aprender. Só a raiz de `/oficinas` muda:
+  // `/oficinas/aulas/<id>` (a sala) fica onde está.
+  { source: '/oficinas', destination: FAMILIA_ROUTES.oficinas },
+  { source: '/progresso', destination: FAMILIA_ROUTES.percurso },
 ]
 
 /** O 308 de cada endereço antigo, na forma do `redirects()` do Next. */

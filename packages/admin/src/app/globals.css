@@ -16,6 +16,7 @@
    sem este @import o @source não acha as cores e as utilitárias fill-scene-* somem. */
 @import "../../../member-shell/src/styles/scene.css";
 @import "../../../member-shell/src/styles/help.css";
+@import "../../../member-shell/src/styles/faisca-games.css";
 @import "../../../member-shell/src/styles/conheca.css";
 @source "../../../molda/src";
 @source "../../../pensa/src";

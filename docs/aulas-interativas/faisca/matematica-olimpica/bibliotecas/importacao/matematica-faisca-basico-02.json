@@ -1,0 +1,3586 @@
+{
+  "schemaVersion": 1,
+  "kind": "library",
+  "sourceNamespace": "sistemazero.matematica.olimpica",
+  "key": "matematica-faisca-basico",
+  "contentVersion": 2,
+  "library": {
+    "slug": "matematica-faisca-basico",
+    "title": "Matemática · Faísca · Básico",
+    "description": "13 jogos para 5 e 6 anos, com três rodadas cada: contar, padrões, formas, caminhos, medidas, tempo, pistas e chance. Lógica, raciocínio e resolver problemas, com a voz do Zappy e sem precisar ler.",
+    "curriculumFramework": null
+  },
+  "activities": [
+    {
+      "sourceNamespace": "sistemazero.matematica.olimpica",
+      "key": "mo.faisca.jogo.basic.01",
+      "contentVersion": 1,
+      "content": {
+        "title": "Cada passarinho no seu ninho",
+        "description": "Contar um a um: três rodadas para brincar, pensar e conferir.",
+        "objectives": [
+          {
+            "key": "jogar",
+            "observableResult": "Resolver as três rodadas de “Cada passarinho no seu ninho”, testando e conferindo cada ideia.",
+            "criterionKeys": ["rodada-1", "rodada-2", "rodada-3"]
+          }
+        ],
+        "criteria": [
+          {
+            "key": "rodada-1",
+            "statement": "Resolver a rodada 1.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-2",
+            "statement": "Resolver a rodada 2.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-3",
+            "statement": "Resolver a rodada 3.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          }
+        ],
+        "skillsPracticed": ["raciocinar", "testar"],
+        "curricularReferences": [],
+        "startingInstructions": "Os passarinhos querem dormir! Leve cada um para um ninho e conte com o Zappy.",
+        "playtestProcedure": [],
+        "homeGuide": null,
+        "professionalGuide": null,
+        "homeGuidance": [
+          "Ligar cada coisa a um lugar é a base de contar sem pular nem repetir. Pergunte: como você sabe que não contou duas vezes?",
+          "Deixe a criança tocar e errar: o jogo mostra onde olhar de novo. Se ela pedir, toque em Dica juntos; não conte a resposta.",
+          "Lógica, raciocínio e resolver problemas: pergunte como ela pensou depois de cada rodada."
+        ],
+        "professionalGuidance": [
+          "A criança leva cada passarinho a um ninho (arrastando ou tocando no passarinho e depois no ninho) e responde com cartas de bolinhas. Rodadas: 4 e 4 (quantos nos ninhos), 5 e 4 (quantos sem ninho), 6 e 4 (quantos ninhos faltam).",
+          "Objetivo olímpico: correspondência um a um e “quantos faltam”, presentes desde a OBMEP Mirim 1.",
+          "Observe se a criança conta cada passarinho uma única vez e se usa os pares para responder sem recontar tudo."
+        ],
+        "variants": [
+          {
+            "key": "jogar",
+            "title": "Brincar e pensar",
+            "modality": "interactive",
+            "interactionPolicy": {
+              "mode": "mastery"
+            },
+            "audience": "home",
+            "devices": ["desktop", "tablet", "phone"],
+            "format": "solve",
+            "authorialContribution": "Testar ideias no jogo, conferir e tentar de novo.",
+            "requiredChanges": [],
+            "baseline": null,
+            "solution": null,
+            "estimatedMinutes": 8,
+            "prerequisites": [],
+            "supports": ["Voz do Zappy em todas as falas.", "Toque no lugar do arraste."],
+            "alternatives": ["Jogar com um adulto lendo e apontando junto."],
+            "steps": [
+              {
+                "key": "rodada-1",
+                "title": "Rodada 1",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Leve cada passarinho para um ninho. Quantos passarinhos estão nos ninhos?",
+                    "hints": ["Leve um passarinho de cada vez para um ninho."],
+                    "kind": "faisca_game",
+                    "config": {
+                      "mechanic": "ninhos",
+                      "birds": 4,
+                      "nests": 4,
+                      "question": "nos_ninhos",
+                      "options": [3, 4, 5]
+                    },
+                    "solution": {
+                      "mechanic": "ninhos",
+                      "answer": 4,
+                      "explanation": "Isso! Quatro passarinhos, um em cada ninho."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "f-contar",
+                  "problemFamilyKey": "mo:jogo:cada-passarinho-no-seu-ninho",
+                  "purpose": "independent-practice",
+                  "domain": "common",
+                  "sourceItemId": "mo.faisca.jogo.basic.01:1"
+                },
+                "criterionKeys": ["rodada-1"],
+                "assets": []
+              },
+              {
+                "key": "rodada-2",
+                "title": "Rodada 2",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Agora são mais passarinhos. Encha os ninhos! Quantos passarinhos ficaram sem ninho?",
+                    "hints": ["Encha os ninhos. Quem ficou no chão?"],
+                    "kind": "faisca_game",
+                    "config": {
+                      "mechanic": "ninhos",
+                      "birds": 5,
+                      "nests": 4,
+                      "question": "sem_ninho",
+                      "options": [0, 1, 2]
+                    },
+                    "solution": {
+                      "mechanic": "ninhos",
+                      "answer": 1,
+                      "explanation": "Isso! Cinco passarinhos e quatro ninhos: um ficou sem ninho."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "f-contar",
+                  "problemFamilyKey": "mo:jogo:cada-passarinho-no-seu-ninho",
+                  "purpose": "independent-practice",
+                  "domain": "common",
+                  "sourceItemId": "mo.faisca.jogo.basic.01:2"
+                },
+                "criterionKeys": ["rodada-2"],
+                "assets": []
+              },
+              {
+                "key": "rodada-3",
+                "title": "Rodada 3",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Encha os ninhos e veja quem sobrou. Quantos ninhos faltam para todos?",
+                    "hints": ["Cada passarinho no chão precisa de mais um ninho."],
+                    "kind": "faisca_game",
+                    "config": {
+                      "mechanic": "ninhos",
+                      "birds": 6,
+                      "nests": 4,
+                      "question": "ninhos_faltam",
+                      "options": [1, 2, 3]
+                    },
+                    "solution": {
+                      "mechanic": "ninhos",
+                      "answer": 2,
+                      "explanation": "Isso! Dois passarinhos no chão, então faltam dois ninhos."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "f-contar",
+                  "problemFamilyKey": "mo:jogo:cada-passarinho-no-seu-ninho",
+                  "purpose": "independent-practice",
+                  "domain": "common",
+                  "sourceItemId": "mo.faisca.jogo.basic.01:3"
+                },
+                "criterionKeys": ["rodada-3"],
+                "assets": []
+              }
+            ]
+          }
+        ],
+        "record": {
+          "levels": {
+            "from": 0,
+            "to": 1
+          },
+          "suggestedAges": {
+            "from": 5,
+            "to": 6
+          },
+          "primaryArea": "ma-contagem-numeracao",
+          "secondaryAreas": [],
+          "ageBand": "faisca",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "faisca",
+              "topic": "Contar",
+              "difficulty": {
+                "from": "basic",
+                "to": "basic"
+              },
+              "status": "reviewed",
+              "rationale": "Três rodadas crescentes de uma mesma ideia, com a terceira no formato de olimpíada.",
+              "objective": "Resolver e conferir as rodadas de “Cada passarinho no seu ninho”.",
+              "prerequisites": ["Nenhum: a primeira rodada apresenta a ideia."],
+              "supports": [
+                "Voz do Zappy, figuras grandes, cartas de bolinhas e alternativa por toque para todo arraste."
+              ],
+              "rubricVersion": 1
+            }
+          ],
+          "learningArea": "matematica"
+        },
+        "learning": {
+          "sourceNamespace": "sistemazero.matematica.olimpica",
+          "sourceKey": "mo.faisca.jogo.basic.01",
+          "skillKeys": ["f-contar"],
+          "prerequisiteKeys": [],
+          "trackKeys": [],
+          "stage": "practice",
+          "gradeRange": {
+            "from": 0,
+            "to": 1
+          }
+        }
+      }
+    },
+    {
+      "sourceNamespace": "sistemazero.matematica.olimpica",
+      "key": "mo.faisca.jogo.basic.02",
+      "contentVersion": 1,
+      "content": {
+        "title": "O barquinho dos sapos",
+        "description": "Juntar e retirar: três rodadas para brincar, pensar e conferir.",
+        "objectives": [
+          {
+            "key": "jogar",
+            "observableResult": "Resolver as três rodadas de “O barquinho dos sapos”, testando e conferindo cada ideia.",
+            "criterionKeys": ["rodada-1", "rodada-2", "rodada-3"]
+          }
+        ],
+        "criteria": [
+          {
+            "key": "rodada-1",
+            "statement": "Resolver a rodada 1.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-2",
+            "statement": "Resolver a rodada 2.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-3",
+            "statement": "Resolver a rodada 3.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          }
+        ],
+        "skillsPracticed": ["raciocinar", "testar"],
+        "curricularReferences": [],
+        "startingInstructions": "Os sapos vão pular para o barco. Você adivinha quantos ficam?",
+        "playtestProcedure": [],
+        "homeGuide": null,
+        "professionalGuide": null,
+        "homeGuidance": [
+          "Prever antes de ver treina pensar na mudança, não só contar. Peça para a criança dizer o número antes de os sapos pularem.",
+          "Deixe a criança tocar e errar: o jogo mostra onde olhar de novo. Se ela pedir, toque em Dica juntos; não conte a resposta.",
+          "Lógica, raciocínio e resolver problemas: pergunte como ela pensou depois de cada rodada."
+        ],
+        "professionalGuidance": [
+          "A criança prevê com uma carta antes de ver os sapos pularem; depois confere vendo o barco. Rodadas: 3 + 2, 5 − 2 e 4 com 3 entrando e 3 saindo (a carta 7 é a armadilha de somar tudo).",
+          "Objetivo olímpico: problemas de estado, transformação e estado final, comuns no Canguru e na OBMEP Mirim.",
+          "Observe a primeira previsão: ela mostra se a criança pensa na mudança ou só junta os números que vê."
+        ],
+        "variants": [
+          {
+            "key": "jogar",
+            "title": "Brincar e pensar",
+            "modality": "interactive",
+            "interactionPolicy": {
+              "mode": "mastery"
+            },
+            "audience": "home",
+            "devices": ["desktop", "tablet", "phone"],
+            "format": "solve",
+            "authorialContribution": "Testar ideias no jogo, conferir e tentar de novo.",
+            "requiredChanges": [],
+            "baseline": null,
+            "solution": null,
+            "estimatedMinutes": 8,
+            "prerequisites": [],
+            "supports": ["Voz do Zappy em todas as falas.", "Toque no lugar do arraste."],
+            "alternatives": ["Jogar com um adulto lendo e apontando junto."],
+            "steps": [
+              {
+                "key": "rodada-1",
+                "title": "Rodada 1",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Dois sapos vão pular para o barco. Quantos vão ficar no barco?",
+                    "hints": ["Conte os sapos do barco. Depois conte os que vão chegar."],
+                    "kind": "faisca_game",
+                    "config": {
+                      "mechanic": "barquinho",
+                      "start": 3,
+                      "moves": [
+                        {
+                          "dir": "in",
+                          "count": 2
+                        }
+                      ],
+                      "options": [4, 5, 6]
+                    },
+                    "solution": {
+                      "mechanic": "barquinho",
+                      "answer": 5,
+                      "explanation": "Isso! Três e mais dois dá cinco sapos."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "f-operar",
+                  "problemFamilyKey": "mo:jogo:o-barquinho-dos-sapos",
+                  "purpose": "independent-practice",
+                  "domain": "common",
+                  "sourceItemId": "mo.faisca.jogo.basic.02:1"
+                },
+                "criterionKeys": ["rodada-1"],
+                "assets": []
+              },
+              {
+                "key": "rodada-2",
+                "title": "Rodada 2",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Dois sapos vão sair do barco. Quantos vão ficar?",
+                    "hints": ["Quem tem a seta vai sair do barco."],
+                    "kind": "faisca_game",
+                    "config": {
+                      "mechanic": "barquinho",
+                      "start": 5,
+                      "moves": [
+                        {
+                          "dir": "out",
+                          "count": 2
+                        }
+                      ],
+                      "options": [2, 3, 4]
+                    },
+                    "solution": {
+                      "mechanic": "barquinho",
+                      "answer": 3,
+                      "explanation": "Isso! Cinco, saem dois, ficam três."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "f-operar",
+                  "problemFamilyKey": "mo:jogo:o-barquinho-dos-sapos",
+                  "purpose": "independent-practice",
+                  "domain": "common",
+                  "sourceItemId": "mo.faisca.jogo.basic.02:2"
+                },
+                "criterionKeys": ["rodada-2"],
+                "assets": []
+              },
+              {
+                "key": "rodada-3",
+                "title": "Rodada 3",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Três entram e três saem, ao mesmo tempo. Quantos ficam no barco?",
+                    "hints": ["Olhe bem: quantos entram e quantos saem?"],
+                    "kind": "faisca_game",
+                    "config": {
+                      "mechanic": "barquinho",
+                      "start": 4,
+                      "moves": [
+                        {
+                          "dir": "in",
+                          "count": 3
+                        },
+                        {
+                          "dir": "out",
+                          "count": 3
+                        }
+                      ],
+                      "options": [3, 4, 7]
+                    },
+                    "solution": {
+                      "mechanic": "barquinho",
+                      "answer": 4,
+                      "explanation": "Isso! Entraram três e saíram três: continua com quatro."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "f-operar",
+                  "problemFamilyKey": "mo:jogo:o-barquinho-dos-sapos",
+                  "purpose": "independent-practice",
+                  "domain": "common",
+                  "sourceItemId": "mo.faisca.jogo.basic.02:3"
+                },
+                "criterionKeys": ["rodada-3"],
+                "assets": []
+              }
+            ]
+          }
+        ],
+        "record": {
+          "levels": {
+            "from": 0,
+            "to": 1
+          },
+          "suggestedAges": {
+            "from": 5,
+            "to": 6
+          },
+          "primaryArea": "ma-operacoes-calculo",
+          "secondaryAreas": [],
+          "ageBand": "faisca",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "faisca",
+              "topic": "Operar",
+              "difficulty": {
+                "from": "basic",
+                "to": "basic"
+              },
+              "status": "reviewed",
+              "rationale": "Três rodadas crescentes de uma mesma ideia, com a terceira no formato de olimpíada.",
+              "objective": "Resolver e conferir as rodadas de “O barquinho dos sapos”.",
+              "prerequisites": ["Nenhum: a primeira rodada apresenta a ideia."],
+              "supports": [
+                "Voz do Zappy, figuras grandes, cartas de bolinhas e alternativa por toque para todo arraste."
+              ],
+              "rubricVersion": 1
+            }
+          ],
+          "learningArea": "matematica"
+        },
+        "learning": {
+          "sourceNamespace": "sistemazero.matematica.olimpica",
+          "sourceKey": "mo.faisca.jogo.basic.02",
+          "skillKeys": ["f-operar"],
+          "prerequisiteKeys": [],
+          "trackKeys": [],
+          "stage": "practice",
+          "gradeRange": {
+            "from": 0,
+            "to": 1
+          }
+        }
+      }
+    },
+    {
+      "sourceNamespace": "sistemazero.matematica.olimpica",
+      "key": "mo.faisca.jogo.basic.03",
+      "contentVersion": 1,
+      "content": {
+        "title": "A balança das maçãs",
+        "description": "Deixar igual: três rodadas para brincar, pensar e conferir.",
+        "objectives": [
+          {
+            "key": "jogar",
+            "observableResult": "Resolver as três rodadas de “A balança das maçãs”, testando e conferindo cada ideia.",
+            "criterionKeys": ["rodada-1", "rodada-2", "rodada-3"]
+          }
+        ],
+        "criteria": [
+          {
+            "key": "rodada-1",
+            "statement": "Resolver a rodada 1.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-2",
+            "statement": "Resolver a rodada 2.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-3",
+            "statement": "Resolver a rodada 3.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          }
+        ],
+        "skillsPracticed": ["raciocinar", "testar"],
+        "curricularReferences": [],
+        "startingInstructions": "A balança está torta! Passe maçãs de um prato para o outro até ela ficar reta.",
+        "playtestProcedure": [],
+        "homeGuide": null,
+        "professionalGuide": null,
+        "homeGuidance": [
+          "Igualar grupos prepara para a ideia de metade e de diferença. Pergunte: dava para fazer com menos passadas?",
+          "Deixe a criança tocar e errar: o jogo mostra onde olhar de novo. Se ela pedir, toque em Dica juntos; não conte a resposta.",
+          "Lógica, raciocínio e resolver problemas: pergunte como ela pensou depois de cada rodada."
+        ],
+        "professionalGuidance": [
+          "A balança inclina conforme a diferença; cada maçã passada de um prato ao outro conta uma passada. Rodadas: 5 e 3, 6 e 2, e 7 e 3 com no máximo 2 passadas.",
+          "Objetivo olímpico: “quantos passar para ficarem iguais” é metade da diferença, um clássico da OBMEP Mirim e do Canguru.",
+          "Observe as idas e voltas: quem planeja antes de passar costuma acertar a terceira rodada na primeira tentativa."
+        ],
+        "variants": [
+          {
+            "key": "jogar",
+            "title": "Brincar e pensar",
+            "modality": "interactive",
+            "interactionPolicy": {
+              "mode": "mastery"
+            },
+            "audience": "home",
+            "devices": ["desktop", "tablet", "phone"],
+            "format": "solve",
+            "authorialContribution": "Testar ideias no jogo, conferir e tentar de novo.",
+            "requiredChanges": [],
+            "baseline": null,
+            "solution": null,
+            "estimatedMinutes": 8,
+            "prerequisites": [],
+            "supports": ["Voz do Zappy em todas as falas.", "Toque no lugar do arraste."],
+            "alternatives": ["Jogar com um adulto lendo e apontando junto."],
+            "steps": [
+              {
+                "key": "rodada-1",
+                "title": "Rodada 1",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Passe maçãs de um prato para o outro até a balança ficar reta.",
+                    "hints": ["Leve uma maçã do lado que desceu para o lado que subiu."],
+                    "kind": "faisca_game",
+                    "config": {
+                      "mechanic": "balanca",
+                      "left": 5,
+                      "right": 3
+                    },
+                    "solution": {
+                      "mechanic": "balanca",
+                      "explanation": "Balança reta! Quatro de cada lado."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "f-operar",
+                  "problemFamilyKey": "mo:jogo:a-balanca-das-macas",
+                  "purpose": "independent-practice",
+                  "domain": "common",
+                  "sourceItemId": "mo.faisca.jogo.basic.03:1"
+                },
+                "criterionKeys": ["rodada-1"],
+                "assets": []
+              },
+              {
+                "key": "rodada-2",
+                "title": "Rodada 2",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Passe maçãs de um prato para o outro até a balança ficar reta.",
+                    "hints": ["Passe uma de cada vez e olhe a balança."],
+                    "kind": "faisca_game",
+                    "config": {
+                      "mechanic": "balanca",
+                      "left": 6,
+                      "right": 2
+                    },
+                    "solution": {
+                      "mechanic": "balanca",
+                      "explanation": "Balança reta! Quatro de cada lado."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "f-operar",
+                  "problemFamilyKey": "mo:jogo:a-balanca-das-macas",
+                  "purpose": "independent-practice",
+                  "domain": "common",
+                  "sourceItemId": "mo.faisca.jogo.basic.03:2"
+                },
+                "criterionKeys": ["rodada-2"],
+                "assets": []
+              },
+              {
+                "key": "rodada-3",
+                "title": "Rodada 3",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Deixe a balança reta passando o MENOR número de maçãs.",
+                    "hints": ["Conte quantas sobram de um lado. Passe só a metade."],
+                    "kind": "faisca_game",
+                    "config": {
+                      "mechanic": "balanca",
+                      "left": 7,
+                      "right": 3,
+                      "maxMoves": 2
+                    },
+                    "solution": {
+                      "mechanic": "balanca",
+                      "explanation": "Só duas passadas! Cinco de cada lado."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "f-operar",
+                  "problemFamilyKey": "mo:jogo:a-balanca-das-macas",
+                  "purpose": "independent-practice",
+                  "domain": "common",
+                  "sourceItemId": "mo.faisca.jogo.basic.03:3"
+                },
+                "criterionKeys": ["rodada-3"],
+                "assets": []
+              }
+            ]
+          }
+        ],
+        "record": {
+          "levels": {
+            "from": 0,
+            "to": 1
+          },
+          "suggestedAges": {
+            "from": 5,
+            "to": 6
+          },
+          "primaryArea": "ma-padroes-igualdade",
+          "secondaryAreas": [],
+          "ageBand": "faisca",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "faisca",
+              "topic": "Igualdade",
+              "difficulty": {
+                "from": "basic",
+                "to": "basic"
+              },
+              "status": "reviewed",
+              "rationale": "Três rodadas crescentes de uma mesma ideia, com a terceira no formato de olimpíada.",
+              "objective": "Resolver e conferir as rodadas de “A balança das maçãs”.",
+              "prerequisites": ["Nenhum: a primeira rodada apresenta a ideia."],
+              "supports": [
+                "Voz do Zappy, figuras grandes, cartas de bolinhas e alternativa por toque para todo arraste."
+              ],
+              "rubricVersion": 1
+            }
+          ],
+          "learningArea": "matematica"
+        },
+        "learning": {
+          "sourceNamespace": "sistemazero.matematica.olimpica",
+          "sourceKey": "mo.faisca.jogo.basic.03",
+          "skillKeys": ["f-operar"],
+          "prerequisiteKeys": [],
+          "trackKeys": [],
+          "stage": "practice",
+          "gradeRange": {
+            "from": 0,
+            "to": 1
+          }
+        }
+      }
+    },
+    {
+      "sourceNamespace": "sistemazero.matematica.olimpica",
+      "key": "mo.faisca.jogo.basic.04",
+      "contentVersion": 1,
+      "content": {
+        "title": "O colar que se repete",
+        "description": "Padrões: três rodadas para brincar, pensar e conferir.",
+        "objectives": [
+          {
+            "key": "jogar",
+            "observableResult": "Resolver as três rodadas de “O colar que se repete”, testando e conferindo cada ideia.",
+            "criterionKeys": ["rodada-1", "rodada-2", "rodada-3"]
+          }
+        ],
+        "criteria": [
+          {
+            "key": "rodada-1",
+            "statement": "Resolver a rodada 1.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-2",
+            "statement": "Resolver a rodada 2.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-3",
+            "statement": "Resolver a rodada 3.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          }
+        ],
+        "skillsPracticed": ["raciocinar", "testar"],
+        "curricularReferences": [],
+        "startingInstructions": "O colar se repete: sol, lua, sol, lua… Que conta vem agora?",
+        "playtestProcedure": [],
+        "homeGuide": null,
+        "professionalGuide": null,
+        "homeGuidance": [
+          "Achar o pedaço que se repete é o começo de prever o que vem depois. Cantem juntos o padrão em voz alta.",
+          "Deixe a criança tocar e errar: o jogo mostra onde olhar de novo. Se ela pedir, toque em Dica juntos; não conte a resposta.",
+          "Lógica, raciocínio e resolver problemas: pergunte como ela pensou depois de cada rodada."
+        ],
+        "professionalGuidance": [
+          "Tocar numa conta de baixo põe a próxima no colar; tocar numa conta posta a tira. Rodadas: bloco de 2 cores, bloco de 3 com o corte onde o colar recomeça, e bloco de 3 com uma folha cobrindo duas contas.",
+          "Objetivo olímpico: sequências com termo escondido e “qual o bloco que se repete”, frequentes na OBMEP Mirim e no Canguru.",
+          "Observe se a criança encontra o bloco (e não só a próxima conta) e se volta ao início para descobrir o que está sob a folha."
+        ],
+        "variants": [
+          {
+            "key": "jogar",
+            "title": "Brincar e pensar",
+            "modality": "interactive",
+            "interactionPolicy": {
+              "mode": "mastery"
+            },
+            "audience": "home",
+            "devices": ["desktop", "tablet", "phone"],
+            "format": "solve",
+            "authorialContribution": "Testar ideias no jogo, conferir e tentar de novo.",
+            "requiredChanges": [],
+            "baseline": null,
+            "solution": null,
+            "estimatedMinutes": 8,
+            "prerequisites": [],
+            "supports": ["Voz do Zappy em todas as falas.", "Toque no lugar do arraste."],
+            "alternatives": ["Jogar com um adulto lendo e apontando junto."],
+            "steps": [
+              {
+                "key": "rodada-1",
+                "title": "Rodada 1",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Que conta vem agora? Toque nas contas de baixo.",
+                    "hints": ["Diga em voz alta: amarela, azul, amarela, azul… E agora?"],
+                    "kind": "faisca_game",
+                    "config": {
+                      "mechanic": "colar",
+                      "colors": ["amarelo", "azul"],
+                      "beads": [
+                        "amarelo",
+                        "azul",
+                        "amarelo",
+                        "azul",
+                        "amarelo",
+                        "azul",
+                        null,
+                        null,
+                        null
+                      ],
+                      "cut": false
+                    },
+                    "solution": {
+                      "mechanic": "colar",
+                      "block": ["amarelo", "azul"],
+                      "explanation": "Isso! Amarela, azul, amarela, azul…"
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "f-padrao",
+                  "problemFamilyKey": "mo:jogo:o-colar-que-se-repete",
+                  "purpose": "independent-practice",
+                  "domain": "common",
+                  "sourceItemId": "mo.faisca.jogo.basic.04:1"
+                },
+                "criterionKeys": ["rodada-1"],
+                "assets": []
+              },
+              {
+                "key": "rodada-2",
+                "title": "Rodada 2",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Complete o colar. Depois corte onde o pedaço que se repete termina.",
+                    "hints": ["Repita junto: amarela, azul, azul. Amarela, azul, azul…"],
+                    "kind": "faisca_game",
+                    "config": {
+                      "mechanic": "colar",
+                      "colors": ["amarelo", "azul", "rosa"],
+                      "beads": [
+                        "amarelo",
+                        "azul",
+                        "azul",
+                        "amarelo",
+                        "azul",
+                        "azul",
+                        null,
+                        null,
+                        null
+                      ],
+                      "cut": true
+                    },
+                    "solution": {
+                      "mechanic": "colar",
+                      "block": ["amarelo", "azul", "azul"],
+                      "cutAfter": 3,
+                      "explanation": "Isso! O pedaço tem três contas: amarela, azul, azul."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "f-padrao",
+                  "problemFamilyKey": "mo:jogo:o-colar-que-se-repete",
+                  "purpose": "independent-practice",
+                  "domain": "common",
+                  "sourceItemId": "mo.faisca.jogo.basic.04:2"
+                },
+                "criterionKeys": ["rodada-2"],
+                "assets": []
+              },
+              {
+                "key": "rodada-3",
+                "title": "Rodada 3",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Uma folha caiu no colar! Quais contas estão embaixo dela?",
+                    "hints": ["Comece do início e vá contando até chegar na folha."],
+                    "kind": "faisca_game",
+                    "config": {
+                      "mechanic": "colar",
+                      "colors": ["amarelo", "azul", "rosa"],
+                      "beads": [
+                        "amarelo",
+                        "azul",
+                        "rosa",
+                        "amarelo",
+                        null,
+                        null,
+                        "amarelo",
+                        "azul",
+                        "rosa"
+                      ],
+                      "leaf": [4, 5],
+                      "cut": false
+                    },
+                    "solution": {
+                      "mechanic": "colar",
+                      "block": ["amarelo", "azul", "rosa"],
+                      "explanation": "Isso! Embaixo da folha estavam a azul e a rosa."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "f-padrao",
+                  "problemFamilyKey": "mo:jogo:o-colar-que-se-repete",
+                  "purpose": "independent-practice",
+                  "domain": "common",
+                  "sourceItemId": "mo.faisca.jogo.basic.04:3"
+                },
+                "criterionKeys": ["rodada-3"],
+                "assets": []
+              }
+            ]
+          }
+        ],
+        "record": {
+          "levels": {
+            "from": 0,
+            "to": 1
+          },
+          "suggestedAges": {
+            "from": 5,
+            "to": 6
+          },
+          "primaryArea": "ma-padroes-igualdade",
+          "secondaryAreas": [],
+          "ageBand": "faisca",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "faisca",
+              "topic": "Padrao",
+              "difficulty": {
+                "from": "basic",
+                "to": "basic"
+              },
+              "status": "reviewed",
+              "rationale": "Três rodadas crescentes de uma mesma ideia, com a terceira no formato de olimpíada.",
+              "objective": "Resolver e conferir as rodadas de “O colar que se repete”.",
+              "prerequisites": ["Nenhum: a primeira rodada apresenta a ideia."],
+              "supports": [
+                "Voz do Zappy, figuras grandes, cartas de bolinhas e alternativa por toque para todo arraste."
+              ],
+              "rubricVersion": 1
+            }
+          ],
+          "learningArea": "matematica"
+        },
+        "learning": {
+          "sourceNamespace": "sistemazero.matematica.olimpica",
+          "sourceKey": "mo.faisca.jogo.basic.04",
+          "skillKeys": ["f-padrao"],
+          "prerequisiteKeys": [],
+          "trackKeys": [],
+          "stage": "practice",
+          "gradeRange": {
+            "from": 0,
+            "to": 1
+          }
+        }
+      }
+    },
+    {
+      "sourceNamespace": "sistemazero.matematica.olimpica",
+      "key": "mo.faisca.jogo.basic.05",
+      "contentVersion": 1,
+      "content": {
+        "title": "Gira e encaixa",
+        "description": "Formas que giram: três rodadas para brincar, pensar e conferir.",
+        "objectives": [
+          {
+            "key": "jogar",
+            "observableResult": "Resolver as três rodadas de “Gira e encaixa”, testando e conferindo cada ideia.",
+            "criterionKeys": ["rodada-1", "rodada-2", "rodada-3"]
+          }
+        ],
+        "criteria": [
+          {
+            "key": "rodada-1",
+            "statement": "Resolver a rodada 1.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-2",
+            "statement": "Resolver a rodada 2.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-3",
+            "statement": "Resolver a rodada 3.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          }
+        ],
+        "skillsPracticed": ["raciocinar", "testar"],
+        "curricularReferences": [],
+        "startingInstructions": "Essa peça quer entrar no buraco. Gire e veja se ela encaixa!",
+        "playtestProcedure": [],
+        "homeGuide": null,
+        "professionalGuide": null,
+        "homeGuidance": [
+          "Girar uma forma na cabeça é uma habilidade de visualização. Pergunte antes de girar: quantas vezes vai precisar?",
+          "Deixe a criança tocar e errar: o jogo mostra onde olhar de novo. Se ela pedir, toque em Dica juntos; não conte a resposta.",
+          "Lógica, raciocínio e resolver problemas: pergunte como ela pensou depois de cada rodada."
+        ],
+        "professionalGuidance": [
+          "Tocar na peça ou em Girar gira 90°; arrastar ou tocar num buraco põe a peça nele. Rodadas: peça em L que precisa de 3 giros, peça em T de cabeça para baixo, e uma peça com dois buracos parecidos, um deles espelhado.",
+          "Objetivo olímpico: rotação mental e figura espelhada, presença constante no Canguru Pré-Ecolier.",
+          "Observe se a criança antecipa quantos giros precisa e se percebe que o buraco espelhado nunca serve, por mais que gire."
+        ],
+        "variants": [
+          {
+            "key": "jogar",
+            "title": "Brincar e pensar",
+            "modality": "interactive",
+            "interactionPolicy": {
+              "mode": "mastery"
+            },
+            "audience": "home",
+            "devices": ["desktop", "tablet", "phone"],
+            "format": "solve",
+            "authorialContribution": "Testar ideias no jogo, conferir e tentar de novo.",
+            "requiredChanges": [],
+            "baseline": null,
+            "solution": null,
+            "estimatedMinutes": 8,
+            "prerequisites": [],
+            "supports": ["Voz do Zappy em todas as falas.", "Toque no lugar do arraste."],
+            "alternatives": ["Jogar com um adulto lendo e apontando junto."],
+            "steps": [
+              {
+                "key": "rodada-1",
+                "title": "Rodada 1",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Gire a peça e encaixe no buraco.",
+                    "hints": ["Olhe a ponta da peça. Gire até ela ficar como no buraco."],
+                    "kind": "faisca_game",
+                    "config": {
+                      "mechanic": "encaixe",
+                      "piece": [[0, 0], [1, 0], [0, 1]],
+                      "holes": [
+                        {
+                          "id": "buraco",
+                          "cells": [[2, 1], [2, 2], [3, 2]]
+                        }
+                      ],
+                      "startTurns": 0
+                    },
+                    "solution": {
+                      "mechanic": "encaixe",
+                      "hole": "buraco",
+                      "explanation": "Encaixou! A peça girou e ficou igual ao buraco."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "f-forma",
+                  "problemFamilyKey": "mo:jogo:gira-e-encaixa",
+                  "purpose": "independent-practice",
+                  "domain": "common",
+                  "sourceItemId": "mo.faisca.jogo.basic.05:1"
+                },
+                "criterionKeys": ["rodada-1"],
+                "assets": []
+              },
+              {
+                "key": "rodada-2",
+                "title": "Rodada 2",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Outra peça! Quantas vezes precisa girar?",
+                    "hints": ["Gire duas vezes e compare com o buraco."],
+                    "kind": "faisca_game",
+                    "config": {
+                      "mechanic": "encaixe",
+                      "piece": [[1, 0], [0, 1], [1, 1], [2, 1]],
+                      "holes": [
+                        {
+                          "id": "buraco",
+                          "cells": [[1, 2], [2, 2], [3, 2], [2, 3]]
+                        }
+                      ],
+                      "startTurns": 0
+                    },
+                    "solution": {
+                      "mechanic": "encaixe",
+                      "hole": "buraco",
+                      "explanation": "Encaixou! Duas voltas e a peça ficou de cabeça para baixo."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "f-forma",
+                  "problemFamilyKey": "mo:jogo:gira-e-encaixa",
+                  "purpose": "independent-practice",
+                  "domain": "common",
+                  "sourceItemId": "mo.faisca.jogo.basic.05:2"
+                },
+                "criterionKeys": ["rodada-2"],
+                "assets": []
+              },
+              {
+                "key": "rodada-3",
+                "title": "Rodada 3",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Duas peças parecidas. Só uma cabe no buraco!",
+                    "hints": ["Gire as duas. Só uma consegue ficar igual ao buraco."],
+                    "kind": "faisca_game",
+                    "config": {
+                      "mechanic": "encaixe",
+                      "pieces": [
+                        {
+                          "id": "laranja",
+                          "cells": [[0, 0], [0, 1], [1, 1], [1, 2]]
+                        },
+                        {
+                          "id": "roxa",
+                          "cells": [[1, 0], [0, 1], [1, 1], [0, 2]]
+                        }
+                      ],
+                      "holes": [
+                        {
+                          "id": "buraco",
+                          "cells": [[2, 1], [3, 1], [1, 2], [2, 2]]
+                        }
+                      ],
+                      "startTurns": 0
+                    },
+                    "solution": {
+                      "mechanic": "encaixe",
+                      "hole": "buraco",
+                      "piece": "laranja",
+                      "explanation": "Isso! A roxa é espelhada: girando, ela nunca cabe no buraco."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "f-forma",
+                  "problemFamilyKey": "mo:jogo:gira-e-encaixa",
+                  "purpose": "independent-practice",
+                  "domain": "common",
+                  "sourceItemId": "mo.faisca.jogo.basic.05:3"
+                },
+                "criterionKeys": ["rodada-3"],
+                "assets": []
+              }
+            ]
+          }
+        ],
+        "record": {
+          "levels": {
+            "from": 0,
+            "to": 1
+          },
+          "suggestedAges": {
+            "from": 5,
+            "to": 6
+          },
+          "primaryArea": "ma-formas-transformacoes",
+          "secondaryAreas": [],
+          "ageBand": "faisca",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "faisca",
+              "topic": "Forma",
+              "difficulty": {
+                "from": "basic",
+                "to": "basic"
+              },
+              "status": "reviewed",
+              "rationale": "Três rodadas crescentes de uma mesma ideia, com a terceira no formato de olimpíada.",
+              "objective": "Resolver e conferir as rodadas de “Gira e encaixa”.",
+              "prerequisites": ["Nenhum: a primeira rodada apresenta a ideia."],
+              "supports": [
+                "Voz do Zappy, figuras grandes, cartas de bolinhas e alternativa por toque para todo arraste."
+              ],
+              "rubricVersion": 1
+            }
+          ],
+          "learningArea": "matematica"
+        },
+        "learning": {
+          "sourceNamespace": "sistemazero.matematica.olimpica",
+          "sourceKey": "mo.faisca.jogo.basic.05",
+          "skillKeys": ["f-forma"],
+          "prerequisiteKeys": [],
+          "trackKeys": [],
+          "stage": "practice",
+          "gradeRange": {
+            "from": 0,
+            "to": 1
+          }
+        }
+      }
+    },
+    {
+      "sourceNamespace": "sistemazero.matematica.olimpica",
+      "key": "mo.faisca.jogo.basic.06",
+      "contentVersion": 1,
+      "content": {
+        "title": "Zappy volta pra casa",
+        "description": "Caminhos: três rodadas para brincar, pensar e conferir.",
+        "objectives": [
+          {
+            "key": "jogar",
+            "observableResult": "Resolver as três rodadas de “Zappy volta pra casa”, testando e conferindo cada ideia.",
+            "criterionKeys": ["rodada-1", "rodada-2", "rodada-3"]
+          }
+        ],
+        "criteria": [
+          {
+            "key": "rodada-1",
+            "statement": "Resolver a rodada 1.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-2",
+            "statement": "Resolver a rodada 2.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-3",
+            "statement": "Resolver a rodada 3.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          }
+        ],
+        "skillsPracticed": ["raciocinar", "testar"],
+        "curricularReferences": [],
+        "startingInstructions": "O Zappy quer voltar pra casa! Monte as setas e veja ele voar.",
+        "playtestProcedure": [],
+        "homeGuide": null,
+        "professionalGuide": null,
+        "homeGuidance": [
+          "Planejar os passos antes de andar é pensar como quem programa. Peça para a criança mostrar o caminho com o dedo primeiro.",
+          "Deixe a criança tocar e errar: o jogo mostra onde olhar de novo. Se ela pedir, toque em Dica juntos; não conte a resposta.",
+          "Lógica, raciocínio e resolver problemas: pergunte como ela pensou depois de cada rodada."
+        ],
+        "professionalGuidance": [
+          "Setas grandes montam o caminho (até 10); Voar! mostra o Zappy andando e marca o passo que bate na pedra. Rodadas: 3 para a direita, desvio de 2 pedras, e dois caminhos em que só o mais curto (6 setas) vale.",
+          "Objetivo olímpico: caminhos em malha e menor percurso (OBMEP Mirim e Canguru), base para o pensamento computacional.",
+          "Observe quantas vezes a criança executa antes de conferir e se ela compara os dois caminhos contando as setas."
+        ],
+        "variants": [
+          {
+            "key": "jogar",
+            "title": "Brincar e pensar",
+            "modality": "interactive",
+            "interactionPolicy": {
+              "mode": "mastery"
+            },
+            "audience": "home",
+            "devices": ["desktop", "tablet", "phone"],
+            "format": "solve",
+            "authorialContribution": "Testar ideias no jogo, conferir e tentar de novo.",
+            "requiredChanges": [],
+            "baseline": null,
+            "solution": null,
+            "estimatedMinutes": 8,
+            "prerequisites": [],
+            "supports": ["Voz do Zappy em todas as falas.", "Toque no lugar do arraste."],
+            "alternatives": ["Jogar com um adulto lendo e apontando junto."],
+            "steps": [
+              {
+                "key": "rodada-1",
+                "title": "Rodada 1",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Monte as setas para o Zappy chegar em casa.",
+                    "hints": ["Conte os quadrados até a casa."],
+                    "kind": "faisca_game",
+                    "config": {
+                      "mechanic": "caminho",
+                      "columns": 7,
+                      "rows": 4,
+                      "start": {
+                        "x": 0,
+                        "y": 1
+                      },
+                      "home": {
+                        "x": 3,
+                        "y": 1
+                      },
+                      "rocks": [],
+                      "maxCommands": 10
+                    },
+                    "solution": {
+                      "mechanic": "caminho",
+                      "goal": "reach",
+                      "explanation": "Chegou! Três setas para a direita."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "f-caminho",
+                  "problemFamilyKey": "mo:jogo:zappy-volta-pra-casa",
+                  "purpose": "independent-practice",
+                  "domain": "common",
+                  "sourceItemId": "mo.faisca.jogo.basic.06:1"
+                },
+                "criterionKeys": ["rodada-1"],
+                "assets": []
+              },
+              {
+                "key": "rodada-2",
+                "title": "Rodada 2",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Cuidado com as pedras! Monte o caminho.",
+                    "hints": ["As pedras não deixam passar. Por onde dá?"],
+                    "kind": "faisca_game",
+                    "config": {
+                      "mechanic": "caminho",
+                      "columns": 7,
+                      "rows": 4,
+                      "start": {
+                        "x": 0,
+                        "y": 3
+                      },
+                      "home": {
+                        "x": 2,
+                        "y": 0
+                      },
+                      "rocks": [
+                        {
+                          "x": 1,
+                          "y": 3
+                        },
+                        {
+                          "x": 1,
+                          "y": 2
+                        }
+                      ],
+                      "maxCommands": 10
+                    },
+                    "solution": {
+                      "mechanic": "caminho",
+                      "goal": "reach",
+                      "explanation": "Chegou! Você desviou das pedras."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "f-caminho",
+                  "problemFamilyKey": "mo:jogo:zappy-volta-pra-casa",
+                  "purpose": "independent-practice",
+                  "domain": "common",
+                  "sourceItemId": "mo.faisca.jogo.basic.06:2"
+                },
+                "criterionKeys": ["rodada-2"],
+                "assets": []
+              },
+              {
+                "key": "rodada-3",
+                "title": "Rodada 3",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Ache o caminho MAIS CURTO até a casa.",
+                    "hints": ["Tem dois caminhos. Conte as setas de cada um."],
+                    "kind": "faisca_game",
+                    "config": {
+                      "mechanic": "caminho",
+                      "columns": 7,
+                      "rows": 4,
+                      "start": {
+                        "x": 0,
+                        "y": 1
+                      },
+                      "home": {
+                        "x": 4,
+                        "y": 1
+                      },
+                      "rocks": [
+                        {
+                          "x": 2,
+                          "y": 1
+                        },
+                        {
+                          "x": 2,
+                          "y": 2
+                        }
+                      ],
+                      "maxCommands": 10
+                    },
+                    "solution": {
+                      "mechanic": "caminho",
+                      "goal": "shortest",
+                      "explanation": "Isso! Seis setas: o caminho mais curto."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "f-caminho",
+                  "problemFamilyKey": "mo:jogo:zappy-volta-pra-casa",
+                  "purpose": "independent-practice",
+                  "domain": "common",
+                  "sourceItemId": "mo.faisca.jogo.basic.06:3"
+                },
+                "criterionKeys": ["rodada-3"],
+                "assets": []
+              }
+            ]
+          }
+        ],
+        "record": {
+          "levels": {
+            "from": 0,
+            "to": 1
+          },
+          "suggestedAges": {
+            "from": 5,
+            "to": 6
+          },
+          "primaryArea": "ma-localizacao-caminhos",
+          "secondaryAreas": [],
+          "ageBand": "faisca",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "faisca",
+              "topic": "Caminho",
+              "difficulty": {
+                "from": "basic",
+                "to": "basic"
+              },
+              "status": "reviewed",
+              "rationale": "Três rodadas crescentes de uma mesma ideia, com a terceira no formato de olimpíada.",
+              "objective": "Resolver e conferir as rodadas de “Zappy volta pra casa”.",
+              "prerequisites": ["Nenhum: a primeira rodada apresenta a ideia."],
+              "supports": [
+                "Voz do Zappy, figuras grandes, cartas de bolinhas e alternativa por toque para todo arraste."
+              ],
+              "rubricVersion": 1
+            }
+          ],
+          "learningArea": "matematica"
+        },
+        "learning": {
+          "sourceNamespace": "sistemazero.matematica.olimpica",
+          "sourceKey": "mo.faisca.jogo.basic.06",
+          "skillKeys": ["f-caminho"],
+          "prerequisiteKeys": [],
+          "trackKeys": [],
+          "stage": "practice",
+          "gradeRange": {
+            "from": 0,
+            "to": 1
+          }
+        }
+      }
+    },
+    {
+      "sourceNamespace": "sistemazero.matematica.olimpica",
+      "key": "mo.faisca.jogo.basic.07",
+      "contentVersion": 1,
+      "content": {
+        "title": "Duas peças, um quadrado",
+        "description": "Montar figuras: três rodadas para brincar, pensar e conferir.",
+        "objectives": [
+          {
+            "key": "jogar",
+            "observableResult": "Resolver as três rodadas de “Duas peças, um quadrado”, testando e conferindo cada ideia.",
+            "criterionKeys": ["rodada-1", "rodada-2", "rodada-3"]
+          }
+        ],
+        "criteria": [
+          {
+            "key": "rodada-1",
+            "statement": "Resolver a rodada 1.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-2",
+            "statement": "Resolver a rodada 2.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-3",
+            "statement": "Resolver a rodada 3.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          }
+        ],
+        "skillsPracticed": ["raciocinar", "testar"],
+        "curricularReferences": [],
+        "startingInstructions": "Duas peças cobrem o quadrado. Arraste e descubra como!",
+        "playtestProcedure": [],
+        "homeGuide": null,
+        "professionalGuide": null,
+        "homeGuidance": [
+          "Ver uma figura como soma de partes ajuda a contar áreas e a resolver quebra-cabeças. Pergunte: e se a peça girasse?",
+          "Deixe a criança tocar e errar: o jogo mostra onde olhar de novo. Se ela pedir, toque em Dica juntos; não conte a resposta.",
+          "Lógica, raciocínio e resolver problemas: pergunte como ela pensou depois de cada rodada."
+        ],
+        "professionalGuidance": [
+          "A criança escolhe uma peça, toca numa casa do quadro e gira quando precisa (também pode arrastar ou usar as setas do teclado). Rodadas: 2 dominós num quadrado 2×2, L e quadradinho, e L, dominó que precisa girar e quadradinho num retângulo 3×2.",
+          "Objetivo olímpico: “qual peça completa a figura”, frequente no Canguru Pré-Ecolier.",
+          "Observe os giros antes do primeiro encaixe e o tipo de erro que a conferência marca: buraco, peça em cima de peça ou pedaço para fora."
+        ],
+        "variants": [
+          {
+            "key": "jogar",
+            "title": "Brincar e pensar",
+            "modality": "interactive",
+            "interactionPolicy": {
+              "mode": "mastery"
+            },
+            "audience": "home",
+            "devices": ["desktop", "tablet", "phone"],
+            "format": "solve",
+            "authorialContribution": "Testar ideias no jogo, conferir e tentar de novo.",
+            "requiredChanges": [],
+            "baseline": null,
+            "solution": null,
+            "estimatedMinutes": 8,
+            "prerequisites": [],
+            "supports": ["Voz do Zappy em todas as falas.", "Toque no lugar do arraste."],
+            "alternatives": ["Jogar com um adulto lendo e apontando junto."],
+            "steps": [
+              {
+                "key": "rodada-1",
+                "title": "Rodada 1",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Arraste as duas peças para cobrir o quadrado.",
+                    "hints": ["Uma peça em cima, outra embaixo."],
+                    "kind": "faisca_game",
+                    "config": {
+                      "mechanic": "montagem",
+                      "target": [[0, 0], [1, 0], [0, 1], [1, 1]],
+                      "pieces": [
+                        {
+                          "id": "verde",
+                          "cells": [[0, 0], [1, 0]],
+                          "color": "verde"
+                        },
+                        {
+                          "id": "laranja",
+                          "cells": [[0, 0], [1, 0]],
+                          "color": "laranja"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "mechanic": "montagem",
+                      "reference": [
+                        {
+                          "id": "verde",
+                          "x": 0,
+                          "y": 0,
+                          "turns": 0
+                        },
+                        {
+                          "id": "laranja",
+                          "x": 0,
+                          "y": 1,
+                          "turns": 0
+                        }
+                      ],
+                      "explanation": "Isso! Duas peças formaram um quadrado."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "f-montagem",
+                  "problemFamilyKey": "mo:jogo:duas-pecas-um-quadrado",
+                  "purpose": "independent-practice",
+                  "domain": "common",
+                  "sourceItemId": "mo.faisca.jogo.basic.07:1"
+                },
+                "criterionKeys": ["rodada-1"],
+                "assets": []
+              },
+              {
+                "key": "rodada-2",
+                "title": "Rodada 2",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Outras peças! Cubra o quadrado de novo.",
+                    "hints": ["Ponha a peça grande primeiro. Onde sobra um buraquinho?"],
+                    "kind": "faisca_game",
+                    "config": {
+                      "mechanic": "montagem",
+                      "target": [[0, 0], [1, 0], [0, 1], [1, 1]],
+                      "pieces": [
+                        {
+                          "id": "azul",
+                          "cells": [[0, 0], [0, 1], [1, 1]],
+                          "color": "azul"
+                        },
+                        {
+                          "id": "amarela",
+                          "cells": [[0, 0]],
+                          "color": "amarelo"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "mechanic": "montagem",
+                      "reference": [
+                        {
+                          "id": "azul",
+                          "x": 0,
+                          "y": 0,
+                          "turns": 0
+                        },
+                        {
+                          "id": "amarela",
+                          "x": 1,
+                          "y": 0,
+                          "turns": 0
+                        }
+                      ],
+                      "explanation": "Isso! A peça grande e o quadradinho cobriram tudo."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "f-montagem",
+                  "problemFamilyKey": "mo:jogo:duas-pecas-um-quadrado",
+                  "purpose": "independent-practice",
+                  "domain": "common",
+                  "sourceItemId": "mo.faisca.jogo.basic.07:2"
+                },
+                "criterionKeys": ["rodada-2"],
+                "assets": []
+              },
+              {
+                "key": "rodada-3",
+                "title": "Rodada 3",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Três peças! Uma precisa girar. Toque nela.",
+                    "hints": ["A peça roxa fica em pé. Toque nela para girar."],
+                    "kind": "faisca_game",
+                    "config": {
+                      "mechanic": "montagem",
+                      "target": [[0, 0], [1, 0], [2, 0], [0, 1], [1, 1], [2, 1]],
+                      "pieces": [
+                        {
+                          "id": "verde",
+                          "cells": [[0, 0], [1, 0], [0, 1]],
+                          "color": "verde"
+                        },
+                        {
+                          "id": "roxa",
+                          "cells": [[0, 0], [1, 0]],
+                          "color": "roxo"
+                        },
+                        {
+                          "id": "amarela",
+                          "cells": [[0, 0]],
+                          "color": "amarelo"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "mechanic": "montagem",
+                      "reference": [
+                        {
+                          "id": "verde",
+                          "x": 0,
+                          "y": 0,
+                          "turns": 0
+                        },
+                        {
+                          "id": "roxa",
+                          "x": 2,
+                          "y": 0,
+                          "turns": 1
+                        },
+                        {
+                          "id": "amarela",
+                          "x": 1,
+                          "y": 1,
+                          "turns": 0
+                        }
+                      ],
+                      "explanation": "Isso! A peça roxa girou e ficou em pé."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "f-montagem",
+                  "problemFamilyKey": "mo:jogo:duas-pecas-um-quadrado",
+                  "purpose": "independent-practice",
+                  "domain": "common",
+                  "sourceItemId": "mo.faisca.jogo.basic.07:3"
+                },
+                "criterionKeys": ["rodada-3"],
+                "assets": []
+              }
+            ]
+          }
+        ],
+        "record": {
+          "levels": {
+            "from": 0,
+            "to": 1
+          },
+          "suggestedAges": {
+            "from": 5,
+            "to": 6
+          },
+          "primaryArea": "ma-formas-transformacoes",
+          "secondaryAreas": [],
+          "ageBand": "faisca",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "faisca",
+              "topic": "Montagem",
+              "difficulty": {
+                "from": "basic",
+                "to": "basic"
+              },
+              "status": "reviewed",
+              "rationale": "Três rodadas crescentes de uma mesma ideia, com a terceira no formato de olimpíada.",
+              "objective": "Resolver e conferir as rodadas de “Duas peças, um quadrado”.",
+              "prerequisites": ["Nenhum: a primeira rodada apresenta a ideia."],
+              "supports": [
+                "Voz do Zappy, figuras grandes, cartas de bolinhas e alternativa por toque para todo arraste."
+              ],
+              "rubricVersion": 1
+            }
+          ],
+          "learningArea": "matematica"
+        },
+        "learning": {
+          "sourceNamespace": "sistemazero.matematica.olimpica",
+          "sourceKey": "mo.faisca.jogo.basic.07",
+          "skillKeys": ["f-montagem"],
+          "prerequisiteKeys": [],
+          "trackKeys": [],
+          "stage": "practice",
+          "gradeRange": {
+            "from": 0,
+            "to": 1
+          }
+        }
+      }
+    },
+    {
+      "sourceNamespace": "sistemazero.matematica.olimpica",
+      "key": "mo.faisca.jogo.basic.08",
+      "contentVersion": 1,
+      "content": {
+        "title": "Qual cobrinha é maior?",
+        "description": "Medir: três rodadas para brincar, pensar e conferir.",
+        "objectives": [
+          {
+            "key": "jogar",
+            "observableResult": "Resolver as três rodadas de “Qual cobrinha é maior?”, testando e conferindo cada ideia.",
+            "criterionKeys": ["rodada-1", "rodada-2", "rodada-3"]
+          }
+        ],
+        "criteria": [
+          {
+            "key": "rodada-1",
+            "statement": "Resolver a rodada 1.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-2",
+            "statement": "Resolver a rodada 2.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-3",
+            "statement": "Resolver a rodada 3.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          }
+        ],
+        "skillsPracticed": ["raciocinar", "testar"],
+        "curricularReferences": [],
+        "startingInstructions": "Duas cobrinhas querem saber quem é maior. Encoste as duas na parede!",
+        "playtestProcedure": [],
+        "homeGuide": null,
+        "professionalGuide": null,
+        "homeGuidance": [
+          "Para comparar tamanhos, as duas coisas começam do mesmo lugar. Brinque de medir objetos da casa encostados na parede.",
+          "Deixe a criança tocar e errar: o jogo mostra onde olhar de novo. Se ela pedir, toque em Dica juntos; não conte a resposta.",
+          "Lógica, raciocínio e resolver problemas: pergunte como ela pensou depois de cada rodada."
+        ],
+        "professionalGuidance": [
+          "Botões levam cada cobrinha até a parede; com as duas encostadas, os blocos aparecem numerados. Rodadas: qual é maior, quantos blocos a mais, e a pegadinha da cobrinha que “vai mais longe” mas é menor.",
+          "Objetivo olímpico: comparar medidas a partir da mesma origem e diferença como “blocos que sobram”, base da subtração por comparação (OBMEP Mirim, Canguru nível P).",
+          "Observe se a criança escolhe a maior antes ou depois de alinhar, e o que diz quando o alinhamento contraria o que parecia."
+        ],
+        "variants": [
+          {
+            "key": "jogar",
+            "title": "Brincar e pensar",
+            "modality": "interactive",
+            "interactionPolicy": {
+              "mode": "mastery"
+            },
+            "audience": "home",
+            "devices": ["desktop", "tablet", "phone"],
+            "format": "solve",
+            "authorialContribution": "Testar ideias no jogo, conferir e tentar de novo.",
+            "requiredChanges": [],
+            "baseline": null,
+            "solution": null,
+            "estimatedMinutes": 8,
+            "prerequisites": [],
+            "supports": ["Voz do Zappy em todas as falas.", "Toque no lugar do arraste."],
+            "alternatives": ["Jogar com um adulto lendo e apontando junto."],
+            "steps": [
+              {
+                "key": "rodada-1",
+                "title": "Rodada 1",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Encoste as duas cobrinhas na parede. Qual é a maior?",
+                    "hints": ["Arraste as cobrinhas até encostar na parede."],
+                    "kind": "faisca_game",
+                    "config": {
+                      "mechanic": "medir",
+                      "snakes": [
+                        {
+                          "id": "verde",
+                          "color": "verde",
+                          "length": 5,
+                          "offset": 3
+                        },
+                        {
+                          "id": "laranja",
+                          "color": "laranja",
+                          "length": 7,
+                          "offset": 1
+                        }
+                      ],
+                      "asks": ["maior"],
+                      "askBeforeAligning": false
+                    },
+                    "solution": {
+                      "mechanic": "medir",
+                      "bigger": "laranja",
+                      "explanation": "Isso! A laranja tem sete blocos, a verde tem cinco."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "f-medida",
+                  "problemFamilyKey": "mo:jogo:qual-cobrinha-e-maior",
+                  "purpose": "independent-practice",
+                  "domain": "common",
+                  "sourceItemId": "mo.faisca.jogo.basic.08:1"
+                },
+                "criterionKeys": ["rodada-1"],
+                "assets": []
+              },
+              {
+                "key": "rodada-2",
+                "title": "Rodada 2",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Encoste as duas na parede. Quantos blocos a laranja tem a mais?",
+                    "hints": ["Conte os blocos que sobram na laranja."],
+                    "kind": "faisca_game",
+                    "config": {
+                      "mechanic": "medir",
+                      "snakes": [
+                        {
+                          "id": "verde",
+                          "color": "verde",
+                          "length": 4,
+                          "offset": 1
+                        },
+                        {
+                          "id": "laranja",
+                          "color": "laranja",
+                          "length": 6,
+                          "offset": 2
+                        }
+                      ],
+                      "asks": ["diferenca"],
+                      "askBeforeAligning": false,
+                      "options": [1, 2, 3]
+                    },
+                    "solution": {
+                      "mechanic": "medir",
+                      "bigger": "laranja",
+                      "difference": 2,
+                      "explanation": "Isso! Sobram dois blocos na laranja."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "f-medida",
+                  "problemFamilyKey": "mo:jogo:qual-cobrinha-e-maior",
+                  "purpose": "independent-practice",
+                  "domain": "common",
+                  "sourceItemId": "mo.faisca.jogo.basic.08:2"
+                },
+                "criterionKeys": ["rodada-2"],
+                "assets": []
+              },
+              {
+                "key": "rodada-3",
+                "title": "Rodada 3",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Qual cobrinha é maior? Olhe bem! Depois encoste as duas na parede.",
+                    "hints": ["Para comparar, as duas começam no mesmo lugar."],
+                    "kind": "faisca_game",
+                    "config": {
+                      "mechanic": "medir",
+                      "snakes": [
+                        {
+                          "id": "verde",
+                          "color": "verde",
+                          "length": 5,
+                          "offset": 5
+                        },
+                        {
+                          "id": "laranja",
+                          "color": "laranja",
+                          "length": 7,
+                          "offset": 0
+                        }
+                      ],
+                      "asks": ["maior", "diferenca"],
+                      "askBeforeAligning": true,
+                      "options": [1, 2, 3]
+                    },
+                    "solution": {
+                      "mechanic": "medir",
+                      "bigger": "laranja",
+                      "difference": 2,
+                      "explanation": "Isso! A verde ia mais longe, mas a laranja é maior: tem dois blocos a mais."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "f-medida",
+                  "problemFamilyKey": "mo:jogo:qual-cobrinha-e-maior",
+                  "purpose": "independent-practice",
+                  "domain": "common",
+                  "sourceItemId": "mo.faisca.jogo.basic.08:3"
+                },
+                "criterionKeys": ["rodada-3"],
+                "assets": []
+              }
+            ]
+          }
+        ],
+        "record": {
+          "levels": {
+            "from": 0,
+            "to": 1
+          },
+          "suggestedAges": {
+            "from": 5,
+            "to": 6
+          },
+          "primaryArea": "ma-medidas",
+          "secondaryAreas": [],
+          "ageBand": "faisca",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "faisca",
+              "topic": "Medida",
+              "difficulty": {
+                "from": "basic",
+                "to": "basic"
+              },
+              "status": "reviewed",
+              "rationale": "Três rodadas crescentes de uma mesma ideia, com a terceira no formato de olimpíada.",
+              "objective": "Resolver e conferir as rodadas de “Qual cobrinha é maior?”.",
+              "prerequisites": ["Nenhum: a primeira rodada apresenta a ideia."],
+              "supports": [
+                "Voz do Zappy, figuras grandes, cartas de bolinhas e alternativa por toque para todo arraste."
+              ],
+              "rubricVersion": 1
+            }
+          ],
+          "learningArea": "matematica"
+        },
+        "learning": {
+          "sourceNamespace": "sistemazero.matematica.olimpica",
+          "sourceKey": "mo.faisca.jogo.basic.08",
+          "skillKeys": ["f-medida"],
+          "prerequisiteKeys": [],
+          "trackKeys": [],
+          "stage": "practice",
+          "gradeRange": {
+            "from": 0,
+            "to": 1
+          }
+        }
+      }
+    },
+    {
+      "sourceNamespace": "sistemazero.matematica.olimpica",
+      "key": "mo.faisca.jogo.basic.09",
+      "contentVersion": 1,
+      "content": {
+        "title": "O que vem primeiro?",
+        "description": "Tempo e sequência: três rodadas para brincar, pensar e conferir.",
+        "objectives": [
+          {
+            "key": "jogar",
+            "observableResult": "Resolver as três rodadas de “O que vem primeiro?”, testando e conferindo cada ideia.",
+            "criterionKeys": ["rodada-1", "rodada-2", "rodada-3"]
+          }
+        ],
+        "criteria": [
+          {
+            "key": "rodada-1",
+            "statement": "Resolver a rodada 1.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-2",
+            "statement": "Resolver a rodada 2.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-3",
+            "statement": "Resolver a rodada 3.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          }
+        ],
+        "skillsPracticed": ["raciocinar", "testar"],
+        "curricularReferences": [],
+        "startingInstructions": "Toda história tem começo, meio e fim. Coloque as figuras na ordem!",
+        "playtestProcedure": [],
+        "homeGuide": null,
+        "professionalGuide": null,
+        "homeGuidance": [
+          "Ordenar acontecimentos é contar uma história com começo, meio e fim. Peça para a criança contar a história com as figuras.",
+          "Deixe a criança tocar e errar: o jogo mostra onde olhar de novo. Se ela pedir, toque em Dica juntos; não conte a resposta.",
+          "Lógica, raciocínio e resolver problemas: pergunte como ela pensou depois de cada rodada."
+        ],
+        "professionalGuidance": [
+          "A criança toca numa figura e depois numa casinha (ou arrasta) e pode trocar de lugar à vontade; a conferência marca só as que estão fora. Rodadas: a plantinha, o dia do Zappy e a borboleta com um intruso (o pintinho).",
+          "Objetivo olímpico: separar o que é relevante do que distrai, habilidade cobrada desde o nível mais baixo das olimpíadas.",
+          "Observe se a criança conta a história em voz alta para ordenar e se deixa o intruso de fora sem precisar de dica."
+        ],
+        "variants": [
+          {
+            "key": "jogar",
+            "title": "Brincar e pensar",
+            "modality": "interactive",
+            "interactionPolicy": {
+              "mode": "mastery"
+            },
+            "audience": "home",
+            "devices": ["desktop", "tablet", "phone"],
+            "format": "solve",
+            "authorialContribution": "Testar ideias no jogo, conferir e tentar de novo.",
+            "requiredChanges": [],
+            "baseline": null,
+            "solution": null,
+            "estimatedMinutes": 8,
+            "prerequisites": [],
+            "supports": ["Voz do Zappy em todas as falas.", "Toque no lugar do arraste."],
+            "alternatives": ["Jogar com um adulto lendo e apontando junto."],
+            "steps": [
+              {
+                "key": "rodada-1",
+                "title": "Rodada 1",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Conte a história da plantinha. O que acontece primeiro?",
+                    "hints": ["O que vem primeiro: a sementinha ou a flor?"],
+                    "kind": "faisca_game",
+                    "config": {
+                      "mechanic": "sequencia",
+                      "cards": [
+                        {
+                          "id": "flor",
+                          "picture": "flor"
+                        },
+                        {
+                          "id": "semente",
+                          "picture": "semente"
+                        },
+                        {
+                          "id": "planta",
+                          "picture": "planta"
+                        },
+                        {
+                          "id": "broto",
+                          "picture": "broto"
+                        }
+                      ],
+                      "slots": 4
+                    },
+                    "solution": {
+                      "mechanic": "sequencia",
+                      "order": ["semente", "broto", "planta", "flor"],
+                      "explanation": "Isso! Semente, broto, planta e flor."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "f-tempo",
+                  "problemFamilyKey": "mo:jogo:o-que-vem-primeiro",
+                  "purpose": "independent-practice",
+                  "domain": "common",
+                  "sourceItemId": "mo.faisca.jogo.basic.09:1"
+                },
+                "criterionKeys": ["rodada-1"],
+                "assets": []
+              },
+              {
+                "key": "rodada-2",
+                "title": "Rodada 2",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Arrume o dia do Zappy: do amanhecer até a noite.",
+                    "hints": ["Quando o sol aparece? E quando chega a lua?"],
+                    "kind": "faisca_game",
+                    "config": {
+                      "mechanic": "sequencia",
+                      "cards": [
+                        {
+                          "id": "tarde",
+                          "picture": "tarde"
+                        },
+                        {
+                          "id": "noite",
+                          "picture": "noite"
+                        },
+                        {
+                          "id": "manha",
+                          "picture": "manha"
+                        },
+                        {
+                          "id": "meiodia",
+                          "picture": "meiodia"
+                        }
+                      ],
+                      "slots": 4
+                    },
+                    "solution": {
+                      "mechanic": "sequencia",
+                      "order": ["manha", "meiodia", "tarde", "noite"],
+                      "explanation": "Isso! Manhã, meio-dia, tarde e noite."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "f-tempo",
+                  "problemFamilyKey": "mo:jogo:o-que-vem-primeiro",
+                  "purpose": "independent-practice",
+                  "domain": "common",
+                  "sourceItemId": "mo.faisca.jogo.basic.09:2"
+                },
+                "criterionKeys": ["rodada-2"],
+                "assets": []
+              },
+              {
+                "key": "rodada-3",
+                "title": "Rodada 3",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Conte a história da borboleta. Cuidado: uma figura não é dessa história!",
+                    "hints": ["A borboleta nasce de um ovinho na folha. E o pintinho?"],
+                    "kind": "faisca_game",
+                    "config": {
+                      "mechanic": "sequencia",
+                      "cards": [
+                        {
+                          "id": "casulo",
+                          "picture": "casulo"
+                        },
+                        {
+                          "id": "pintinho",
+                          "picture": "pintinho"
+                        },
+                        {
+                          "id": "borboleta",
+                          "picture": "borboleta"
+                        },
+                        {
+                          "id": "ovos",
+                          "picture": "ovos"
+                        },
+                        {
+                          "id": "lagarta",
+                          "picture": "lagarta"
+                        }
+                      ],
+                      "slots": 4
+                    },
+                    "solution": {
+                      "mechanic": "sequencia",
+                      "order": ["ovos", "lagarta", "casulo", "borboleta"],
+                      "explanation": "Isso! Ovinhos, lagarta, casulo e borboleta. O pintinho é de outra história."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "f-tempo",
+                  "problemFamilyKey": "mo:jogo:o-que-vem-primeiro",
+                  "purpose": "independent-practice",
+                  "domain": "common",
+                  "sourceItemId": "mo.faisca.jogo.basic.09:3"
+                },
+                "criterionKeys": ["rodada-3"],
+                "assets": []
+              }
+            ]
+          }
+        ],
+        "record": {
+          "levels": {
+            "from": 0,
+            "to": 1
+          },
+          "suggestedAges": {
+            "from": 5,
+            "to": 6
+          },
+          "primaryArea": "ma-tempo-dinheiro",
+          "secondaryAreas": [],
+          "ageBand": "faisca",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "faisca",
+              "topic": "Tempo",
+              "difficulty": {
+                "from": "basic",
+                "to": "basic"
+              },
+              "status": "reviewed",
+              "rationale": "Três rodadas crescentes de uma mesma ideia, com a terceira no formato de olimpíada.",
+              "objective": "Resolver e conferir as rodadas de “O que vem primeiro?”.",
+              "prerequisites": ["Nenhum: a primeira rodada apresenta a ideia."],
+              "supports": [
+                "Voz do Zappy, figuras grandes, cartas de bolinhas e alternativa por toque para todo arraste."
+              ],
+              "rubricVersion": 1
+            }
+          ],
+          "learningArea": "matematica"
+        },
+        "learning": {
+          "sourceNamespace": "sistemazero.matematica.olimpica",
+          "sourceKey": "mo.faisca.jogo.basic.09",
+          "skillKeys": ["f-tempo"],
+          "prerequisiteKeys": [],
+          "trackKeys": [],
+          "stage": "practice",
+          "gradeRange": {
+            "from": 0,
+            "to": 1
+          }
+        }
+      }
+    },
+    {
+      "sourceNamespace": "sistemazero.matematica.olimpica",
+      "key": "mo.faisca.jogo.basic.10",
+      "contentVersion": 1,
+      "content": {
+        "title": "Quem é o monstrinho?",
+        "description": "Pistas: três rodadas para brincar, pensar e conferir.",
+        "objectives": [
+          {
+            "key": "jogar",
+            "observableResult": "Resolver as três rodadas de “Quem é o monstrinho?”, testando e conferindo cada ideia.",
+            "criterionKeys": ["rodada-1", "rodada-2", "rodada-3"]
+          }
+        ],
+        "criteria": [
+          {
+            "key": "rodada-1",
+            "statement": "Resolver a rodada 1.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-2",
+            "statement": "Resolver a rodada 2.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-3",
+            "statement": "Resolver a rodada 3.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          }
+        ],
+        "skillsPracticed": ["raciocinar", "testar"],
+        "curricularReferences": [],
+        "startingInstructions": "Um monstrinho está escondido! Ouça as pistas e risque quem não é.",
+        "playtestProcedure": [],
+        "homeGuide": null,
+        "professionalGuide": null,
+        "homeGuidance": [
+          "Eliminar o que não serve é um jeito poderoso de pensar. Pergunte: por que você riscou esse?",
+          "Deixe a criança tocar e errar: o jogo mostra onde olhar de novo. Se ela pedir, toque em Dica juntos; não conte a resposta.",
+          "Lógica, raciocínio e resolver problemas: pergunte como ela pensou depois de cada rodada."
+        ],
+        "professionalGuidance": [
+          "Pistas 100% visuais (selo verde = é, selo vermelho = não é); tocar numa pista faz o Zappy dizê-la e tocar num monstrinho o risca. Rodadas com 2, 3 e 4 pistas; na terceira, a criança também aponta a pista que não ajudou.",
+          "Objetivo olímpico: lógica por eliminação e informação inútil, um truque frequente no Canguru e na OBMEP.",
+          "Observe se a criança usa uma pista de cada vez e se consegue explicar por que cada riscado saiu."
+        ],
+        "variants": [
+          {
+            "key": "jogar",
+            "title": "Brincar e pensar",
+            "modality": "interactive",
+            "interactionPolicy": {
+              "mode": "mastery"
+            },
+            "audience": "home",
+            "devices": ["desktop", "tablet", "phone"],
+            "format": "solve",
+            "authorialContribution": "Testar ideias no jogo, conferir e tentar de novo.",
+            "requiredChanges": [],
+            "baseline": null,
+            "solution": null,
+            "estimatedMinutes": 8,
+            "prerequisites": [],
+            "supports": ["Voz do Zappy em todas as falas.", "Toque no lugar do arraste."],
+            "alternatives": ["Jogar com um adulto lendo e apontando junto."],
+            "steps": [
+              {
+                "key": "rodada-1",
+                "title": "Rodada 1",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Quem é o monstrinho escondido? Ele é verde e tem chifres. Toque para riscar quem não é.",
+                    "hints": ["Primeiro risque os que não são verdes."],
+                    "kind": "faisca_game",
+                    "config": {
+                      "mechanic": "pistas",
+                      "monsters": [
+                        {
+                          "id": "a",
+                          "color": "azul",
+                          "eyes": 1,
+                          "horns": true
+                        },
+                        {
+                          "id": "b",
+                          "color": "azul",
+                          "eyes": 2,
+                          "horns": false
+                        },
+                        {
+                          "id": "c",
+                          "color": "verde",
+                          "eyes": 1,
+                          "horns": false
+                        },
+                        {
+                          "id": "d",
+                          "color": "verde",
+                          "eyes": 2,
+                          "horns": true
+                        },
+                        {
+                          "id": "e",
+                          "color": "rosa",
+                          "eyes": 2,
+                          "horns": true
+                        },
+                        {
+                          "id": "f",
+                          "color": "rosa",
+                          "eyes": 1,
+                          "horns": false
+                        }
+                      ],
+                      "clues": [
+                        {
+                          "id": "verde",
+                          "about": "cor",
+                          "color": "verde",
+                          "yes": true
+                        },
+                        {
+                          "id": "chifres",
+                          "about": "chifres",
+                          "yes": true
+                        }
+                      ],
+                      "askUseless": false
+                    },
+                    "solution": {
+                      "mechanic": "pistas",
+                      "hidden": "d",
+                      "explanation": "Achou! Verde e com chifres."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "f-pistas",
+                  "problemFamilyKey": "mo:jogo:quem-e-o-monstrinho",
+                  "purpose": "independent-practice",
+                  "domain": "common",
+                  "sourceItemId": "mo.faisca.jogo.basic.10:1"
+                },
+                "criterionKeys": ["rodada-1"],
+                "assets": []
+              },
+              {
+                "key": "rodada-2",
+                "title": "Rodada 2",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Agora são três pistas. Toque numa pista para ouvir, e risque quem não combina.",
+                    "hints": ["Toque numa pista e risque quem não combina com ela."],
+                    "kind": "faisca_game",
+                    "config": {
+                      "mechanic": "pistas",
+                      "monsters": [
+                        {
+                          "id": "a",
+                          "color": "azul",
+                          "eyes": 1,
+                          "horns": true
+                        },
+                        {
+                          "id": "b",
+                          "color": "azul",
+                          "eyes": 2,
+                          "horns": false
+                        },
+                        {
+                          "id": "c",
+                          "color": "verde",
+                          "eyes": 1,
+                          "horns": false
+                        },
+                        {
+                          "id": "d",
+                          "color": "verde",
+                          "eyes": 2,
+                          "horns": true
+                        },
+                        {
+                          "id": "e",
+                          "color": "rosa",
+                          "eyes": 2,
+                          "horns": true
+                        },
+                        {
+                          "id": "f",
+                          "color": "rosa",
+                          "eyes": 1,
+                          "horns": false
+                        }
+                      ],
+                      "clues": [
+                        {
+                          "id": "nao-rosa",
+                          "about": "cor",
+                          "color": "rosa",
+                          "yes": false
+                        },
+                        {
+                          "id": "um-olho",
+                          "about": "olhos",
+                          "eyes": 1,
+                          "yes": true
+                        },
+                        {
+                          "id": "sem-chifres",
+                          "about": "chifres",
+                          "yes": false
+                        }
+                      ],
+                      "askUseless": false
+                    },
+                    "solution": {
+                      "mechanic": "pistas",
+                      "hidden": "c",
+                      "explanation": "Achou! Não é rosa, tem um olho e não tem chifres."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "f-pistas",
+                  "problemFamilyKey": "mo:jogo:quem-e-o-monstrinho",
+                  "purpose": "independent-practice",
+                  "domain": "common",
+                  "sourceItemId": "mo.faisca.jogo.basic.10:2"
+                },
+                "criterionKeys": ["rodada-2"],
+                "assets": []
+              },
+              {
+                "key": "rodada-3",
+                "title": "Rodada 3",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Quatro pistas! Mas atenção: uma delas não ajuda em nada.",
+                    "hints": ["Uma pista não tira ninguém. Qual?"],
+                    "kind": "faisca_game",
+                    "config": {
+                      "mechanic": "pistas",
+                      "monsters": [
+                        {
+                          "id": "a",
+                          "color": "azul",
+                          "eyes": 1,
+                          "horns": true
+                        },
+                        {
+                          "id": "b",
+                          "color": "azul",
+                          "eyes": 2,
+                          "horns": false
+                        },
+                        {
+                          "id": "c",
+                          "color": "verde",
+                          "eyes": 1,
+                          "horns": false
+                        },
+                        {
+                          "id": "d",
+                          "color": "verde",
+                          "eyes": 2,
+                          "horns": true
+                        },
+                        {
+                          "id": "e",
+                          "color": "rosa",
+                          "eyes": 2,
+                          "horns": true
+                        },
+                        {
+                          "id": "f",
+                          "color": "rosa",
+                          "eyes": 1,
+                          "horns": false
+                        }
+                      ],
+                      "clues": [
+                        {
+                          "id": "boca",
+                          "about": "boca",
+                          "yes": true
+                        },
+                        {
+                          "id": "dois-olhos",
+                          "about": "olhos",
+                          "eyes": 2,
+                          "yes": true
+                        },
+                        {
+                          "id": "nao-verde",
+                          "about": "cor",
+                          "color": "verde",
+                          "yes": false
+                        },
+                        {
+                          "id": "chifres",
+                          "about": "chifres",
+                          "yes": true
+                        }
+                      ],
+                      "askUseless": true
+                    },
+                    "solution": {
+                      "mechanic": "pistas",
+                      "hidden": "e",
+                      "useless": "boca",
+                      "explanation": "Achou! E todo monstrinho tem boca: essa pista não tirou ninguém."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "f-pistas",
+                  "problemFamilyKey": "mo:jogo:quem-e-o-monstrinho",
+                  "purpose": "independent-practice",
+                  "domain": "common",
+                  "sourceItemId": "mo.faisca.jogo.basic.10:3"
+                },
+                "criterionKeys": ["rodada-3"],
+                "assets": []
+              }
+            ]
+          }
+        ],
+        "record": {
+          "levels": {
+            "from": 0,
+            "to": 1
+          },
+          "suggestedAges": {
+            "from": 5,
+            "to": 6
+          },
+          "primaryArea": "pc-logica-decisoes",
+          "secondaryAreas": [],
+          "ageBand": "faisca",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "faisca",
+              "topic": "Pistas",
+              "difficulty": {
+                "from": "basic",
+                "to": "basic"
+              },
+              "status": "reviewed",
+              "rationale": "Três rodadas crescentes de uma mesma ideia, com a terceira no formato de olimpíada.",
+              "objective": "Resolver e conferir as rodadas de “Quem é o monstrinho?”.",
+              "prerequisites": ["Nenhum: a primeira rodada apresenta a ideia."],
+              "supports": [
+                "Voz do Zappy, figuras grandes, cartas de bolinhas e alternativa por toque para todo arraste."
+              ],
+              "rubricVersion": 1
+            }
+          ],
+          "learningArea": "matematica"
+        },
+        "learning": {
+          "sourceNamespace": "sistemazero.matematica.olimpica",
+          "sourceKey": "mo.faisca.jogo.basic.10",
+          "skillKeys": ["f-pistas"],
+          "prerequisiteKeys": [],
+          "trackKeys": [],
+          "stage": "practice",
+          "gradeRange": {
+            "from": 0,
+            "to": 1
+          }
+        }
+      }
+    },
+    {
+      "sourceNamespace": "sistemazero.matematica.olimpica",
+      "key": "mo.faisca.jogo.basic.11",
+      "contentVersion": 1,
+      "content": {
+        "title": "O que vai sair do saquinho?",
+        "description": "Chance: três rodadas para brincar, pensar e conferir.",
+        "objectives": [
+          {
+            "key": "jogar",
+            "observableResult": "Resolver as três rodadas de “O que vai sair do saquinho?”, testando e conferindo cada ideia.",
+            "criterionKeys": ["rodada-1", "rodada-2", "rodada-3"]
+          }
+        ],
+        "criteria": [
+          {
+            "key": "rodada-1",
+            "statement": "Resolver a rodada 1.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-2",
+            "statement": "Resolver a rodada 2.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-3",
+            "statement": "Resolver a rodada 3.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          }
+        ],
+        "skillsPracticed": ["raciocinar", "testar"],
+        "curricularReferences": [],
+        "startingInstructions": "O Zappy vai tirar uma coisa do saquinho sem olhar. O que pode sair?",
+        "playtestProcedure": [],
+        "homeGuide": null,
+        "professionalGuide": null,
+        "homeGuidance": [
+          "Certo, pode ser e impossível são as primeiras ideias de chance. Brinquem com um saquinho de verdade e prevejam juntos.",
+          "Deixe a criança tocar e errar: o jogo mostra onde olhar de novo. Se ela pedir, toque em Dica juntos; não conte a resposta.",
+          "Lógica, raciocínio e resolver problemas: pergunte como ela pensou depois de cada rodada."
+        ],
+        "professionalGuidance": [
+          "A criança responde “com certeza”, “pode ser” ou “impossível” olhando o saquinho e depois testa tirando de verdade. Rodadas: só estrelas, estrelas e luas, e arrumar o saquinho para ter certeza de tirar estrela.",
+          "Objetivo olímpico: primeiras ideias de probabilidade sem números e o raciocínio inverso de “o que mudar para ter certeza”, ligado ao princípio da casa dos pombos (OBMEP).",
+          "Observe se a resposta muda depois das tiradas: a criança precisa entender que um resultado não muda o que é possível."
+        ],
+        "variants": [
+          {
+            "key": "jogar",
+            "title": "Brincar e pensar",
+            "modality": "interactive",
+            "interactionPolicy": {
+              "mode": "mastery"
+            },
+            "audience": "home",
+            "devices": ["desktop", "tablet", "phone"],
+            "format": "solve",
+            "authorialContribution": "Testar ideias no jogo, conferir e tentar de novo.",
+            "requiredChanges": [],
+            "baseline": null,
+            "solution": null,
+            "estimatedMinutes": 8,
+            "prerequisites": [],
+            "supports": ["Voz do Zappy em todas as falas.", "Toque no lugar do arraste."],
+            "alternatives": ["Jogar com um adulto lendo e apontando junto."],
+            "steps": [
+              {
+                "key": "rodada-1",
+                "title": "Rodada 1",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "O Zappy vai tirar uma coisa do saquinho sem olhar. Vai sair estrela? E lua?",
+                    "hints": ["Olhe dentro do saquinho: tem alguma lua?"],
+                    "kind": "faisca_game",
+                    "config": {
+                      "mechanic": "sorteio",
+                      "bag": ["estrela", "estrela", "estrela"],
+                      "questions": [
+                        {
+                          "target": "estrela"
+                        },
+                        {
+                          "target": "lua"
+                        }
+                      ],
+                      "draws": 3
+                    },
+                    "solution": {
+                      "mechanic": "sorteio",
+                      "answers": ["certeza", "impossivel"],
+                      "explanation": "Isso! Só tem estrela: estrela é certeza e lua é impossível."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "f-chance",
+                  "problemFamilyKey": "mo:jogo:o-que-vai-sair-do-saquinho",
+                  "purpose": "independent-practice",
+                  "domain": "common",
+                  "sourceItemId": "mo.faisca.jogo.basic.11:1"
+                },
+                "criterionKeys": ["rodada-1"],
+                "assets": []
+              },
+              {
+                "key": "rodada-2",
+                "title": "Rodada 2",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "E agora, com estrelas e luas? Vai sair estrela?",
+                    "hints": ["Tem estrelas e tem luas lá dentro..."],
+                    "kind": "faisca_game",
+                    "config": {
+                      "mechanic": "sorteio",
+                      "bag": ["estrela", "lua", "estrela", "lua"],
+                      "questions": [
+                        {
+                          "target": "estrela"
+                        }
+                      ],
+                      "draws": 3
+                    },
+                    "solution": {
+                      "mechanic": "sorteio",
+                      "answers": ["pode"],
+                      "explanation": "Isso! Pode sair estrela, e pode sair lua."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "f-chance",
+                  "problemFamilyKey": "mo:jogo:o-que-vai-sair-do-saquinho",
+                  "purpose": "independent-practice",
+                  "domain": "common",
+                  "sourceItemId": "mo.faisca.jogo.basic.11:2"
+                },
+                "criterionKeys": ["rodada-2"],
+                "assets": []
+              },
+              {
+                "key": "rodada-3",
+                "title": "Rodada 3",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Arrume o saquinho para ter certeza de que vai sair estrela. Toque para tirar ou pôr de volta.",
+                    "hints": ["Toque nas luas para tirar do saquinho."],
+                    "kind": "faisca_game",
+                    "config": {
+                      "mechanic": "sorteio",
+                      "bag": ["lua", "estrela", "lua", "estrela", "lua"],
+                      "questions": [],
+                      "arrange": "estrela",
+                      "draws": 3
+                    },
+                    "solution": {
+                      "mechanic": "sorteio",
+                      "answers": [],
+                      "explanation": "Isso! Sem luas no saquinho, só pode sair estrela."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "f-chance",
+                  "problemFamilyKey": "mo:jogo:o-que-vai-sair-do-saquinho",
+                  "purpose": "independent-practice",
+                  "domain": "common",
+                  "sourceItemId": "mo.faisca.jogo.basic.11:3"
+                },
+                "criterionKeys": ["rodada-3"],
+                "assets": []
+              }
+            ]
+          }
+        ],
+        "record": {
+          "levels": {
+            "from": 0,
+            "to": 1
+          },
+          "suggestedAges": {
+            "from": 5,
+            "to": 6
+          },
+          "primaryArea": "ma-acaso-chances",
+          "secondaryAreas": [],
+          "ageBand": "faisca",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "faisca",
+              "topic": "Chance",
+              "difficulty": {
+                "from": "basic",
+                "to": "basic"
+              },
+              "status": "reviewed",
+              "rationale": "Três rodadas crescentes de uma mesma ideia, com a terceira no formato de olimpíada.",
+              "objective": "Resolver e conferir as rodadas de “O que vai sair do saquinho?”.",
+              "prerequisites": ["Nenhum: a primeira rodada apresenta a ideia."],
+              "supports": [
+                "Voz do Zappy, figuras grandes, cartas de bolinhas e alternativa por toque para todo arraste."
+              ],
+              "rubricVersion": 1
+            }
+          ],
+          "learningArea": "matematica"
+        },
+        "learning": {
+          "sourceNamespace": "sistemazero.matematica.olimpica",
+          "sourceKey": "mo.faisca.jogo.basic.11",
+          "skillKeys": ["f-chance"],
+          "prerequisiteKeys": [],
+          "trackKeys": [],
+          "stage": "practice",
+          "gradeRange": {
+            "from": 0,
+            "to": 1
+          }
+        }
+      }
+    },
+    {
+      "sourceNamespace": "sistemazero.matematica.olimpica",
+      "key": "mo.faisca.jogo.basic.12",
+      "contentVersion": 1,
+      "content": {
+        "title": "Mostre do seu jeito",
+        "description": "Desenhar o raciocínio: três rodadas para brincar, pensar e conferir.",
+        "objectives": [
+          {
+            "key": "jogar",
+            "observableResult": "Resolver as três rodadas de “Mostre do seu jeito”, testando e conferindo cada ideia.",
+            "criterionKeys": ["rodada-1", "rodada-2", "rodada-3"]
+          }
+        ],
+        "criteria": [
+          {
+            "key": "rodada-1",
+            "statement": "Resolver a rodada 1.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-2",
+            "statement": "Resolver a rodada 2.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-3",
+            "statement": "Resolver a rodada 3.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          }
+        ],
+        "skillsPracticed": ["raciocinar", "testar"],
+        "curricularReferences": [],
+        "startingInstructions": "Desenhe com o dedo para mostrar o que você pensou!",
+        "playtestProcedure": [],
+        "homeGuide": null,
+        "professionalGuide": null,
+        "homeGuidance": [
+          "Desenhar é um jeito de explicar o que pensou, sem precisar escrever. Peça para a criança contar o que desenhou.",
+          "Deixe a criança tocar e errar: o jogo mostra onde olhar de novo. Se ela pedir, toque em Dica juntos; não conte a resposta.",
+          "Lógica, raciocínio e resolver problemas: pergunte como ela pensou depois de cada rodada."
+        ],
+        "professionalGuidance": [
+          "A criança explica desenhando: rodinhas em volta das figuras ou linhas ligando os pares (também pode tocar nas figuras e no botão de rodinha). O jogo lê o desenho: quantas figuras em cada rodinha e quais bichinhos foram ligados.",
+          "Objetivo olímpico: divisão com resto e correspondência um a um, base de muitas questões de Canguru; na terceira rodada os peixinhos estão espalhados para parecer que são mais.",
+          "Observe se a criança faz as rodinhas do tamanho pedido e se confia no pareamento mais do que na impressão do espaço ocupado."
+        ],
+        "variants": [
+          {
+            "key": "jogar",
+            "title": "Brincar e pensar",
+            "modality": "interactive",
+            "interactionPolicy": {
+              "mode": "mastery"
+            },
+            "audience": "home",
+            "devices": ["desktop", "tablet", "phone"],
+            "format": "solve",
+            "authorialContribution": "Testar ideias no jogo, conferir e tentar de novo.",
+            "requiredChanges": [],
+            "baseline": null,
+            "solution": null,
+            "estimatedMinutes": 8,
+            "prerequisites": [],
+            "supports": ["Voz do Zappy em todas as falas.", "Toque no lugar do arraste."],
+            "alternatives": ["Jogar com um adulto lendo e apontando junto."],
+            "steps": [
+              {
+                "key": "rodada-1",
+                "title": "Rodada 1",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Faça rodinhas em volta das maçãs: cada rodinha com 2 maçãs.",
+                    "hints": ["Faça uma roda em volta de 2 maçãs. Depois mais 2..."],
+                    "kind": "faisca_game",
+                    "config": {
+                      "mechanic": "desenho",
+                      "items": [
+                        {
+                          "id": "maca-1",
+                          "picture": "maca",
+                          "x": 140,
+                          "y": 190
+                        },
+                        {
+                          "id": "maca-2",
+                          "picture": "maca",
+                          "x": 290,
+                          "y": 230
+                        },
+                        {
+                          "id": "maca-3",
+                          "picture": "maca",
+                          "x": 520,
+                          "y": 170
+                        },
+                        {
+                          "id": "maca-4",
+                          "picture": "maca",
+                          "x": 700,
+                          "y": 250
+                        },
+                        {
+                          "id": "maca-5",
+                          "picture": "maca",
+                          "x": 220,
+                          "y": 440
+                        },
+                        {
+                          "id": "maca-6",
+                          "picture": "maca",
+                          "x": 600,
+                          "y": 450
+                        }
+                      ],
+                      "rule": {
+                        "kind": "grupos",
+                        "size": 2,
+                        "askRemainder": false
+                      }
+                    },
+                    "solution": {
+                      "mechanic": "desenho",
+                      "explanation": "Isso! Três rodinhas de duas maçãs."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "f-contar",
+                  "problemFamilyKey": "mo:jogo:mostre-do-seu-jeito",
+                  "purpose": "independent-practice",
+                  "domain": "common",
+                  "sourceItemId": "mo.faisca.jogo.basic.12:1"
+                },
+                "criterionKeys": ["rodada-1"],
+                "assets": []
+              },
+              {
+                "key": "rodada-2",
+                "title": "Rodada 2",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Agora faça rodinhas de 3 estrelas. Quantas vão sobrar?",
+                    "hints": ["Faça rodas em volta de 3 estrelas."],
+                    "kind": "faisca_game",
+                    "config": {
+                      "mechanic": "desenho",
+                      "items": [
+                        {
+                          "id": "estrela-1",
+                          "picture": "estrela",
+                          "x": 120,
+                          "y": 170
+                        },
+                        {
+                          "id": "estrela-2",
+                          "picture": "estrela",
+                          "x": 250,
+                          "y": 220
+                        },
+                        {
+                          "id": "estrela-3",
+                          "picture": "estrela",
+                          "x": 140,
+                          "y": 360
+                        },
+                        {
+                          "id": "estrela-4",
+                          "picture": "estrela",
+                          "x": 470,
+                          "y": 160
+                        },
+                        {
+                          "id": "estrela-5",
+                          "picture": "estrela",
+                          "x": 640,
+                          "y": 210
+                        },
+                        {
+                          "id": "estrela-6",
+                          "picture": "estrela",
+                          "x": 520,
+                          "y": 340
+                        },
+                        {
+                          "id": "estrela-7",
+                          "picture": "estrela",
+                          "x": 840,
+                          "y": 260
+                        }
+                      ],
+                      "rule": {
+                        "kind": "grupos",
+                        "size": 3,
+                        "askRemainder": true,
+                        "options": [0, 1, 2]
+                      }
+                    },
+                    "solution": {
+                      "mechanic": "desenho",
+                      "remainder": 1,
+                      "explanation": "Isso! Duas rodinhas de três, e sobrou uma estrela."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "f-contar",
+                  "problemFamilyKey": "mo:jogo:mostre-do-seu-jeito",
+                  "purpose": "independent-practice",
+                  "domain": "common",
+                  "sourceItemId": "mo.faisca.jogo.basic.12:2"
+                },
+                "criterionKeys": ["rodada-2"],
+                "assets": []
+              },
+              {
+                "key": "rodada-3",
+                "title": "Rodada 3",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Tem mais gatinhos ou mais peixinhos? Ligue cada gatinho a um peixinho com uma linha.",
+                    "hints": ["Risque uma linha de um gatinho até um peixinho."],
+                    "kind": "faisca_game",
+                    "config": {
+                      "mechanic": "desenho",
+                      "items": [
+                        {
+                          "id": "gato-1",
+                          "picture": "gato",
+                          "x": 300,
+                          "y": 160
+                        },
+                        {
+                          "id": "gato-2",
+                          "picture": "gato",
+                          "x": 420,
+                          "y": 160
+                        },
+                        {
+                          "id": "gato-3",
+                          "picture": "gato",
+                          "x": 540,
+                          "y": 160
+                        },
+                        {
+                          "id": "gato-4",
+                          "picture": "gato",
+                          "x": 660,
+                          "y": 160
+                        },
+                        {
+                          "id": "gato-5",
+                          "picture": "gato",
+                          "x": 780,
+                          "y": 160
+                        },
+                        {
+                          "id": "peixe-1",
+                          "picture": "peixe",
+                          "x": 100,
+                          "y": 440
+                        },
+                        {
+                          "id": "peixe-2",
+                          "picture": "peixe",
+                          "x": 360,
+                          "y": 440
+                        },
+                        {
+                          "id": "peixe-3",
+                          "picture": "peixe",
+                          "x": 620,
+                          "y": 440
+                        },
+                        {
+                          "id": "peixe-4",
+                          "picture": "peixe",
+                          "x": 880,
+                          "y": 440
+                        }
+                      ],
+                      "rule": {
+                        "kind": "pares",
+                        "from": "gato",
+                        "to": "peixe"
+                      }
+                    },
+                    "solution": {
+                      "mechanic": "desenho",
+                      "more": "gato",
+                      "explanation": "Isso! Um gatinho ficou sem peixe: tem mais gatinhos, mesmo os peixes ocupando mais espaço."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "f-contar",
+                  "problemFamilyKey": "mo:jogo:mostre-do-seu-jeito",
+                  "purpose": "independent-practice",
+                  "domain": "common",
+                  "sourceItemId": "mo.faisca.jogo.basic.12:3"
+                },
+                "criterionKeys": ["rodada-3"],
+                "assets": []
+              }
+            ]
+          }
+        ],
+        "record": {
+          "levels": {
+            "from": 0,
+            "to": 1
+          },
+          "suggestedAges": {
+            "from": 5,
+            "to": 6
+          },
+          "primaryArea": "ma-contagem-numeracao",
+          "secondaryAreas": [],
+          "ageBand": "faisca",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "faisca",
+              "topic": "Contar",
+              "difficulty": {
+                "from": "basic",
+                "to": "basic"
+              },
+              "status": "reviewed",
+              "rationale": "Três rodadas crescentes de uma mesma ideia, com a terceira no formato de olimpíada.",
+              "objective": "Resolver e conferir as rodadas de “Mostre do seu jeito”.",
+              "prerequisites": ["Nenhum: a primeira rodada apresenta a ideia."],
+              "supports": [
+                "Voz do Zappy, figuras grandes, cartas de bolinhas e alternativa por toque para todo arraste."
+              ],
+              "rubricVersion": 1
+            }
+          ],
+          "learningArea": "matematica"
+        },
+        "learning": {
+          "sourceNamespace": "sistemazero.matematica.olimpica",
+          "sourceKey": "mo.faisca.jogo.basic.12",
+          "skillKeys": ["f-contar"],
+          "prerequisiteKeys": [],
+          "trackKeys": [],
+          "stage": "practice",
+          "gradeRange": {
+            "from": 0,
+            "to": 1
+          }
+        }
+      }
+    },
+    {
+      "sourceNamespace": "sistemazero.matematica.olimpica",
+      "key": "mo.faisca.jogo.basic.13",
+      "contentVersion": 1,
+      "content": {
+        "title": "Quantos cubinhos?",
+        "description": "Desafio extra em 3D: três rodadas para brincar, pensar e conferir.",
+        "objectives": [
+          {
+            "key": "jogar",
+            "observableResult": "Resolver as três rodadas de “Quantos cubinhos?”, testando e conferindo cada ideia.",
+            "criterionKeys": ["rodada-1", "rodada-2", "rodada-3"]
+          }
+        ],
+        "criteria": [
+          {
+            "key": "rodada-1",
+            "statement": "Resolver a rodada 1.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-2",
+            "statement": "Resolver a rodada 2.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "rodada-3",
+            "statement": "Resolver a rodada 3.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          }
+        ],
+        "skillsPracticed": ["raciocinar", "testar"],
+        "curricularReferences": [],
+        "startingInstructions": "Quantos cubinhos tem aqui? Gire, separe e não esqueça os escondidos!",
+        "playtestProcedure": [],
+        "homeGuide": null,
+        "professionalGuide": null,
+        "homeGuidance": [
+          "Contar o que não se vê pede imaginar o espaço. Montem torres com blocos e contem juntos, inclusive os de baixo.",
+          "Deixe a criança tocar e errar: o jogo mostra onde olhar de novo. Se ela pedir, toque em Dica juntos; não conte a resposta.",
+          "Lógica, raciocínio e resolver problemas: pergunte como ela pensou depois de cada rodada."
+        ],
+        "professionalGuidance": [
+          "Cubos em 3D leve (CSS, sem biblioteca). A torre só gira quando a criança arrasta ou toca nos botões; Separar afasta e numera os cubinhos para a contagem um a um. Rodadas: torre de 4, escada de 6 e cubo 2×2×2 com um faltando atrás.",
+          "Objetivo olímpico: contagem de blocos escondidos, muito comum no Canguru.",
+          "Observe se a criança conta só o que vê ou procura os cubinhos de baixo e de trás antes de responder."
+        ],
+        "variants": [
+          {
+            "key": "jogar",
+            "title": "Brincar e pensar",
+            "modality": "interactive",
+            "interactionPolicy": {
+              "mode": "mastery"
+            },
+            "audience": "home",
+            "devices": ["desktop", "tablet", "phone"],
+            "format": "solve",
+            "authorialContribution": "Testar ideias no jogo, conferir e tentar de novo.",
+            "requiredChanges": [],
+            "baseline": null,
+            "solution": null,
+            "estimatedMinutes": 8,
+            "prerequisites": [],
+            "supports": ["Voz do Zappy em todas as falas.", "Toque no lugar do arraste."],
+            "alternatives": ["Jogar com um adulto lendo e apontando junto."],
+            "steps": [
+              {
+                "key": "rodada-1",
+                "title": "Rodada 1",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Quantos cubinhos tem nessa torre? Você pode girar e separar.",
+                    "hints": ["Conte os de baixo, depois os de cima."],
+                    "kind": "faisca_game",
+                    "config": {
+                      "mechanic": "cubos3d",
+                      "cubes": [[0, 0, 0], [1, 0, 0], [2, 0, 0], [1, 1, 0]],
+                      "options": [3, 4, 5]
+                    },
+                    "solution": {
+                      "mechanic": "cubos3d",
+                      "answer": 4,
+                      "explanation": "Isso! Três embaixo e um em cima: quatro cubinhos."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "f-forma",
+                  "problemFamilyKey": "mo:jogo:quantos-cubinhos",
+                  "purpose": "independent-practice",
+                  "domain": "common",
+                  "sourceItemId": "mo.faisca.jogo.basic.13:1"
+                },
+                "criterionKeys": ["rodada-1"],
+                "assets": []
+              },
+              {
+                "key": "rodada-2",
+                "title": "Rodada 2",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Uma escada! Quantos cubinhos foram usados?",
+                    "hints": ["Tem cubinhos embaixo dos degraus! Gire ou separe."],
+                    "kind": "faisca_game",
+                    "config": {
+                      "mechanic": "cubos3d",
+                      "cubes": [[0, 0, 0], [1, 0, 0], [2, 0, 0], [1, 1, 0], [2, 1, 0], [2, 2, 0]],
+                      "options": [3, 5, 6]
+                    },
+                    "solution": {
+                      "mechanic": "cubos3d",
+                      "answer": 6,
+                      "explanation": "Isso! Três, mais dois, mais um: seis cubinhos."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "f-forma",
+                  "problemFamilyKey": "mo:jogo:quantos-cubinhos",
+                  "purpose": "independent-practice",
+                  "domain": "common",
+                  "sourceItemId": "mo.faisca.jogo.basic.13:2"
+                },
+                "criterionKeys": ["rodada-2"],
+                "assets": []
+              },
+              {
+                "key": "rodada-3",
+                "title": "Rodada 3",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Um cubão! Quantos cubinhos tem? Cuidado com o que está escondido.",
+                    "hints": ["Gire a torre e olhe por trás."],
+                    "kind": "faisca_game",
+                    "config": {
+                      "mechanic": "cubos3d",
+                      "cubes": [
+                        [0, 0, 0],
+                        [1, 0, 0],
+                        [0, 1, 0],
+                        [1, 1, 0],
+                        [1, 0, 1],
+                        [0, 1, 1],
+                        [1, 1, 1]
+                      ],
+                      "options": [6, 7, 8]
+                    },
+                    "solution": {
+                      "mechanic": "cubos3d",
+                      "answer": 7,
+                      "explanation": "Isso! Seriam oito, mas falta um atrás: sete cubinhos."
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "f-forma",
+                  "problemFamilyKey": "mo:jogo:quantos-cubinhos",
+                  "purpose": "independent-practice",
+                  "domain": "common",
+                  "sourceItemId": "mo.faisca.jogo.basic.13:3"
+                },
+                "criterionKeys": ["rodada-3"],
+                "assets": []
+              }
+            ]
+          }
+        ],
+        "record": {
+          "levels": {
+            "from": 0,
+            "to": 1
+          },
+          "suggestedAges": {
+            "from": 5,
+            "to": 6
+          },
+          "primaryArea": "ma-formas-transformacoes",
+          "secondaryAreas": [],
+          "ageBand": "faisca",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "faisca",
+              "topic": "Forma",
+              "difficulty": {
+                "from": "basic",
+                "to": "basic"
+              },
+              "status": "reviewed",
+              "rationale": "Três rodadas crescentes de uma mesma ideia, com a terceira no formato de olimpíada.",
+              "objective": "Resolver e conferir as rodadas de “Quantos cubinhos?”.",
+              "prerequisites": ["Nenhum: a primeira rodada apresenta a ideia."],
+              "supports": [
+                "Voz do Zappy, figuras grandes, cartas de bolinhas e alternativa por toque para todo arraste."
+              ],
+              "rubricVersion": 1
+            }
+          ],
+          "learningArea": "matematica"
+        },
+        "learning": {
+          "sourceNamespace": "sistemazero.matematica.olimpica",
+          "sourceKey": "mo.faisca.jogo.basic.13",
+          "skillKeys": ["f-forma"],
+          "prerequisiteKeys": [],
+          "trackKeys": [],
+          "stage": "practice",
+          "gradeRange": {
+            "from": 0,
+            "to": 1
+          }
+        }
+      }
+    }
+  ]
+}

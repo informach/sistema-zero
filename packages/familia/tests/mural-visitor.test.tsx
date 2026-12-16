@@ -84,6 +84,7 @@ describe('conversa do Mural para o visitante', () => {
 describe('cabeçalho do Mural adulto para o visitante', () => {
   test('só é visitante quando o hub responde canInteract: false', () => {
     expect(muralVisitor({ status: 200, body: { canInteract: false } })).toBe(true)
+    expect(muralVisitor({ status: 200, body: { canInteract: false, locked: true } })).toBe(false)
     expect(muralVisitor({ status: 200, body: { canInteract: true } })).toBe(false)
     // Hub fora ou resposta sem o campo: a página segue como sempre (o hub decide no clique).
     expect(muralVisitor(null)).toBe(false)

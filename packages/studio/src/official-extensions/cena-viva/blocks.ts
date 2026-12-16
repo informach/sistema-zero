@@ -8,6 +8,7 @@ import type { ProjectAsset } from '../../core/projectAssets'
 import { buildExtensionPalette, flatFamily } from '../extensionPalette'
 import { CENA_STAGE_DATA_KEY } from './areas'
 import { CENA_READY_ART, cenaReadyArtOfKind, svgDataUrl } from './art'
+import { cenaAssetPicture, isCenaSceneAsset } from './assetPicture'
 import {
   CENA_BLOCKS,
   CENA_COMMAND_CHECK,
@@ -19,7 +20,7 @@ import {
   cenaBlockType,
   isCenaName,
 } from './catalog'
-import { CENA_ICONS, MOLDA_PIECE_ICON, RECORD_NEW_ICON, recordingIcon } from './icons'
+import { CENA_ICONS, RECORD_NEW_ICON, recordingIcon } from './icons'
 
 /** As fontes do campo de ator (`field_actor_picker`) da Cena Viva. */
 export const CENA_ACTOR_SOURCE = 'cv-elenco'
@@ -36,20 +37,18 @@ const readyOptions = (kind: 'character' | 'scene'): ActorPickerOption[] =>
 const assetOption = (asset: ProjectAsset): ActorPickerOption => ({
   value: asset.name,
   label: asset.name,
-  src: asset.dataUrl,
+  src: cenaAssetPicture(asset),
 })
 
 /**
- * Quem pode fazer: as artes prontas e os desenhos do projeto (vindos do Pinta). Um desenho do
- * Pinta Cenários (`asset.scene`) é cenário, não personagem. Na mesa 3D, também as peças do Molda.
+ * Quem pode fazer: as artes prontas e os desenhos do projeto (vindos do Pinta). Um cenário (o do
+ * Pinta Cenários ou um fundo, `isCenaSceneAsset`) não é personagem. Na mesa 3D, também as peças do Molda.
  */
 registerActorPickerSource(CENA_ACTOR_SOURCE, ({ assets, workspace }) => [
   ...readyOptions('character'),
-  ...assets.filter((asset) => asset.kind === 'image' && !asset.scene).map(assetOption),
+  ...assets.filter((asset) => asset.kind === 'image' && !isCenaSceneAsset(asset)).map(assetOption),
   ...(usesTableStage(workspace)
-    ? assets
-        .filter((asset) => asset.kind === 'model3d' && isCenaName(asset.name))
-        .map((asset) => ({ value: asset.name, label: asset.name, src: MOLDA_PIECE_ICON }))
+    ? assets.filter((asset) => asset.kind === 'model3d' && isCenaName(asset.name)).map(assetOption)
     : []),
 ])
 
@@ -61,7 +60,7 @@ function usesTableStage(workspace: unknown): boolean {
 }
 registerActorPickerSource(CENA_SCENE_SOURCE, ({ assets }) => [
   ...readyOptions('scene'),
-  ...assets.filter((asset) => asset.kind === 'image' && asset.scene).map(assetOption),
+  ...assets.filter(isCenaSceneAsset).map(assetOption),
 ])
 /** O valor da opção "gravar uma fala" (uma ação: nunca fica gravado no bloco). */
 export const CENA_RECORD_NEW_VALUE = 'fala-nova'
@@ -137,9 +136,24 @@ function field(part: CenaPart, entry: CenaBlockEntry): Record<string, unknown> {
   }
 }
 
+/**
+ * A ordem À VISTA das partes: a figura do bloco primeiro, depois as escolhas (canvas "Cena Viva:
+ * blocos e palco redesenhados", 15/12/2026: no chapéu, a bandeira vem antes de quem faz). Só a
+ * vista muda: os campos, os argumentos e o que é salvo continuam na ordem do catálogo.
+ */
+export function cenaMessageOrder(parts: readonly CenaPart[]): number[] {
+  const indexes = parts.map((_, index) => index)
+  return [
+    ...indexes.filter((index) => parts[index]?.kind === 'icon'),
+    ...indexes.filter((index) => parts[index]?.kind !== 'icon'),
+  ]
+}
+
 function blockOf(entry: CenaBlockEntry): BlockDefinition {
   const base = {
-    message0: entry.parts.map((_, index) => `%${index + 1}`).join(' '),
+    message0: cenaMessageOrder(entry.parts)
+      .map((index) => `%${index + 1}`)
+      .join(' '),
     args0: entry.parts.map((part) => field(part, entry)),
     inputsInline: true,
     tooltip: entry.tooltip,
@@ -187,7 +201,7 @@ export const CENA_PALETTE = CENA_DRAWERS.map((drawer) =>
 
 const CENA_PALETTE_VIEW = buildExtensionPalette({
   name: 'Cena Viva',
-  colour: CENA_DRAWERS[0]?.colour ?? '#e8a317',
+  colour: CENA_DRAWERS[0]?.colour ?? '#e0960a',
   tree: CENA_PALETTE,
   familyColours: CENA_DRAWERS.map((drawer) => drawer.colour),
   blocks: CENA_BLOCK_DEFINITIONS,

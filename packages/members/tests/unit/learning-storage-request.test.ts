@@ -360,6 +360,8 @@ test('prepared HTTP endpoints derive subject from headers, reject injected conte
   expect(await adultResponse.json()).toEqual({
     palette: 'pink',
     creatorTools: { version: 1, tools: {} },
+    platform: { version: 1, leagueSelfOnly: true },
+    leagueVisibility: { selfOnly: true, chosen: false },
   })
   expect(childResponse.headers.get('cache-control')).toBe('private, no-store')
   expect(

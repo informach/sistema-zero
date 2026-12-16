@@ -45,3 +45,11 @@ export function parentDirectoryMenuEntry(entry: ParentLearnerDirectoryEntry) {
     photoUrl: entry.kind === 'guarded_profile' ? entry.profile.avatarUrl : null,
   }
 }
+
+/** Somente a guarda formal traz versões de consentimentos e convites para o cartão de pendências. */
+export function guardianAttention(profile: Pick<GuardedProfileSummary, 'guardian'>) {
+  return {
+    canManageConsents: profile.guardian.permissions.includes('manage_consents'),
+    principal: profile.guardian.role === 'principal',
+  }
+}

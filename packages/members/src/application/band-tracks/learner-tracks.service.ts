@@ -345,6 +345,10 @@ export class LearnerTracksService {
         title: item.title,
         subtitle: item.subtitle,
         coverImageUrl: item.coverImageUrl,
+        // Quem apresenta: só o adulto, só quando o curso tem (a criança lê como antes).
+        ...(audience === 'adult' && item.presenterName
+          ? { presenterName: item.presenterName }
+          : {}),
         ageBand: item.ageBand,
         ...(classifications.length > 0 ? { pedagogicalClassifications: classifications } : {}),
         done: isDone(item),

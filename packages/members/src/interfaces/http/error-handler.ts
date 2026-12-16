@@ -174,6 +174,8 @@ const DOMAIN_STATUS: Record<string, number> = {
   RANKING_COHORT_CHANGED: 409,
   COURSE_NOT_FOUND: 404,
   LESSON_NOT_FOUND: 404,
+  // A ideia para casa que não existe (Mesa da família, lote 4).
+  COURSE_IDEA_NOT_FOUND: 404,
   // Conjuntos de aulas e evidências (Famílias e Escolas, lote 18).
   LESSON_SET_INVALID: 400,
   LESSON_SET_NOT_FOUND: 404,

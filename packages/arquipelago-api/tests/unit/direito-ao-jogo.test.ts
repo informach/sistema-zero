@@ -178,3 +178,29 @@ describe('direito positivo ao jogo (P1-03)', () => {
     ]).toEqual([PERFIL])
   })
 })
+
+describe('o perfil é da família do responsável (16/12/2026, permissões por criança)', () => {
+  test('coberto ou não é da família; not_authorized não é; indisponível nunca vale como sim', async () => {
+    const direito = new DireitoAoJogo({ leitor: leitor(async () => liberado(0)) })
+    expect(await direito.daConta(responsavel, PERFIL)).toBe(true)
+    expect(await direito.daConta(responsavel, OUTRO)).toBe(false)
+    const naoCoberto = new DireitoAoJogo({
+      leitor: {
+        ...leitor(async () => liberado(0)),
+        lerCobertura: async () => ({ profiles: [{ state: 'not_covered', profileId: OUTRO }] }),
+      },
+    })
+    expect(await naoCoberto.daConta(responsavel, OUTRO)).toBe(true)
+    const fora = new DireitoAoJogo({
+      leitor: {
+        ...leitor(async () => liberado(0)),
+        lerCobertura: async () => {
+          throw new Error('fora do ar')
+        },
+      },
+    })
+    expect(await fora.daConta(responsavel, PERFIL)).toBeNull()
+    expect(await direito.daConta({ ...responsavel, sessaoId: null }, PERFIL)).toBeNull()
+    expect(await new DireitoAoJogo({ leitor: null }).daConta(responsavel, PERFIL)).toBeNull()
+  })
+})

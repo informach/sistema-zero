@@ -108,7 +108,7 @@ export interface AssetsPanelProps {
    * Alguém de fora pediu para trazer do Pinta ou do Molda (o + do palco da Cena Viva): a janela
    * abre o diálogo da biblioteca e avisa que atendeu (`onLibraryImportHandled`).
    */
-  libraryImportPending?: 'pinta' | 'molda' | null
+  libraryImportPending?: 'pinta' | 'pinta-cenario' | 'molda' | null
   onLibraryImportHandled?: () => void
 }
 
@@ -285,6 +285,7 @@ export function AssetsPanel({
   const pintaLibrary = useStudioPintaLibrary()
   const [pintaOpen, setPintaOpen] = useState(false)
   const [pintaTarget, setPintaTarget] = useState<ProjectAsset | undefined>()
+  const [pintaCenario, setPintaCenario] = useState(false)
   // "Trazer do Molda" (modelos .glb, texturas .png, céus .hdr): mesma mecânica, outra
   // galeria. O import também grava na biblioteca pessoal (com `kind`), então a
   // re-listagem abaixo serve aos dois.
@@ -294,7 +295,15 @@ export function AssetsPanel({
   // (aula, admin), a janela fica na aba e o pedido também é limpo.
   useEffect(() => {
     if (!open || !libraryImportPending) return
-    if (libraryImportPending === 'pinta' && pintaLibrary) setPintaOpen(true)
+    if (libraryImportPending === 'pinta' && pintaLibrary) {
+      setPintaCenario(false)
+      setPintaOpen(true)
+    }
+    if (libraryImportPending === 'pinta-cenario' && pintaLibrary) {
+      setPintaTarget(undefined)
+      setPintaCenario(true)
+      setPintaOpen(true)
+    }
     if (libraryImportPending === 'molda' && moldaLibrary) setMoldaOpen(true)
     onLibraryImportHandled?.()
   }, [open, libraryImportPending, pintaLibrary, moldaLibrary, onLibraryImportHandled])
@@ -1092,6 +1101,7 @@ export function AssetsPanel({
                   pintaLibrary
                     ? () => {
                         setPintaTarget(undefined)
+                        setPintaCenario(false)
                         setPintaOpen(true)
                       }
                     : null
@@ -1100,6 +1110,7 @@ export function AssetsPanel({
                   pintaLibrary && isPython
                     ? (asset) => {
                         setPintaTarget(structuredClone(asset))
+                        setPintaCenario(false)
                         setPintaOpen(true)
                       }
                     : undefined
@@ -1191,7 +1202,15 @@ export function AssetsPanel({
       {pintaOpen && pintaLibrary ? (
         <PintaImportDialog
           initialTarget={pintaTarget}
-          onClose={() => setPintaOpen(false)}
+          {...(pintaCenario ? { purpose: 'cenario' as const } : {})}
+          onClose={() => {
+            setPintaOpen(false)
+            // O cenário veio do painel da Cena Viva: a janela dos materiais era só o caminho.
+            if (pintaCenario) {
+              setPintaCenario(false)
+              onClose()
+            }
+          }}
           onImported={() => setPersonalTick((tick) => tick + 1)}
         />
       ) : null}

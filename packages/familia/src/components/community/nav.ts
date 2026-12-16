@@ -3,16 +3,15 @@ import {
   BookOpen,
   CircleHelp,
   Home,
-  LayoutGrid,
   Mail,
+  MessageCircle,
   PersonStanding,
-  Puzzle,
   Radio,
   Receipt,
   Sofa,
+  Sparkles,
   TreePalm,
   UserRound,
-  Users,
   UsersRound,
 } from 'lucide-react'
 import { FAMILIA_ROUTES } from '@/lib/familia-routes'
@@ -56,13 +55,13 @@ export const NAV_ITEMS: readonly NavItem[] = [
   {
     href: FAMILIA_ROUTES.criar,
     label: 'Criar',
-    icon: Puzzle,
-    match: ['/estudio', '/pinta', '/molda', '/pensa', '/progresso'],
+    icon: Sparkles,
+    match: ['/estudio', '/pinta', '/molda', '/pensa'],
   },
   {
     href: FAMILIA_ROUTES.comunidade,
     label: 'Comunidade',
-    icon: Users,
+    icon: MessageCircle,
     match: ['/desafios', '/criador', '/ranking'],
   },
 ]
@@ -75,34 +74,11 @@ export const FOOTER_ITEMS: readonly NavItem[] = [
 ]
 
 /**
- * As abas de baixo do celular: Início, Família (só com criança), Aprender, Criar e Mais. A página
- * Mais junta Recados, Comunidade, progresso, oficinas, certificados, compras, Conta e Ajuda, e
- * acende em todas elas.
+ * As abas de baixo do celular (Mesa da família, 15/12/2026): os mesmos cinco destinos do menu
+ * lateral, Início, Família (só com criança), Aprender, Criar e Comunidade. A aba "Mais" saiu: o
+ * avatar da barra do topo abre "Você" (`/mais`), com Recados, Conta, Ajuda e o resto.
  */
-export const MOBILE_TABS: readonly NavItem[] = [
-  NAV_ITEMS[0] as NavItem,
-  NAV_ITEMS[1] as NavItem,
-  NAV_ITEMS[2] as NavItem,
-  NAV_ITEMS[3] as NavItem,
-  {
-    href: FAMILIA_ROUTES.mais,
-    label: 'Mais',
-    icon: LayoutGrid,
-    match: [
-      FAMILIA_ROUTES.recados,
-      FAMILIA_ROUTES.comunidade,
-      '/desafios',
-      '/criador',
-      '/ranking',
-      FAMILIA_ROUTES.conta,
-      FAMILIA_ROUTES.ajuda,
-      '/como-fazer',
-      '/meu-avatar',
-      '/quarto',
-      '/arquipelago',
-    ],
-  },
-]
+export const MOBILE_TABS: readonly NavItem[] = NAV_ITEMS
 
 /**
  * O que mora no menu do perfil (o cartão da pessoa no computador, a foto no celular): os lugares
@@ -110,7 +86,7 @@ export const MOBILE_TABS: readonly NavItem[] = [
  * só aparece com o jogo liberado (`visibleCommunityNav`).
  */
 export const PROFILE_LINKS: readonly NavItem[] = [
-  { href: '/oficinas', label: 'Oficinas ao vivo', icon: Radio },
+  { href: FAMILIA_ROUTES.oficinas, label: 'Oficinas ao vivo', icon: Radio },
   { href: '/arquipelago', label: 'Arquipélago', icon: TreePalm },
   { href: FAMILIA_ROUTES.certificados, label: 'Meus certificados', icon: Award },
   { href: '/meu-avatar', label: 'Meu avatar 3D', icon: PersonStanding },

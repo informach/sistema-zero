@@ -5,23 +5,6 @@ export const en: Record<string, string> = {
   'console.filter.errors': 'Errors',
   'console.filter.empty': 'Nothing here with this filter.',
   'run.repl.running': 'The program is still running. Wait for it to finish to try.',
-  'terminal.intro.title': 'The terminal is the programmers’ window',
-  'terminal.intro.body':
-    'Here you write commands for the computer, like installing a new part in the game. It is an advanced feature: the game runs without it.',
-  'terminal.intro.open': 'Open the terminal',
-  'terminal.intro.what': 'What can I do with it?',
-  'terminal.intro.noDev': 'The game already runs with the Run button: no npm run dev here.',
-  'terminal.commands.label': 'Useful commands',
-  'terminal.commands.list': 'See the files',
-  'terminal.commands.pieces': 'See the game parts',
-  'terminal.commands.libraries': 'See the libraries',
-  'terminal.commands.install': 'Install a library',
-  'terminal.commands.clear': 'Clear the screen',
-  'terminal.commands.stop': 'Stop what is running',
-  'terminal.restart': 'Stuck? Restart the terminal',
-  'terminal.restartHint': 'Restart the terminal if it gets stuck',
-  'terminal.intro.tech':
-    'The terminal uses WebContainers, an isolated Node.js inside the browser, and needs the server’s COOP/COEP isolation.',
   'run.controls': 'Run and stop',
   // ── The unified run labels (owner's decision, 08/11/2026): Run / Run again / Stop in EVERY
   // preview (Pro and classic Bridge). The public player keeps "Play", which is another action.
@@ -342,6 +325,9 @@ export const en: Record<string, string> = {
   'pintaImport.button': '🎨 Bring from Pinta',
   'pintaImport.title': 'Bring from Pinta',
   'pintaImport.subtitle': 'Choose a drawing from your Pinta gallery to use in this project.',
+  'pintaImport.titleCenario': 'Bring a scene from Pinta',
+  'pintaImport.subtitleCenario': 'Choose a background you drew in Pinta.',
+  'pintaImport.useAsScene': 'Use as scene',
   'pintaImport.search.label': 'Search drawings',
   'pintaImport.search.placeholder': 'Drawing name…',
   'pintaImport.loading': 'Opening your Pinta gallery…',

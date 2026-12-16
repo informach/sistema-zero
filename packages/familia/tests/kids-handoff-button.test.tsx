@@ -46,9 +46,9 @@ describe('entregar o aparelho pelo botão', () => {
     render(<KidsHandoffButton profileId={child} childName="Theo" next="/cursos/farol" />)
     fireEvent.click(screen.getByRole('button', { name: 'Abrir o Kids de Theo' }))
     const dialog = await screen.findByRole('dialog')
-    expect(within(dialog).getByText('Entregar este aparelho a Theo?')).toBeTruthy()
+    expect(within(dialog).getByText('Entregar este aparelho para Theo?')).toBeTruthy()
     expect(posted).toHaveLength(0)
-    fireEvent.click(within(dialog).getByRole('button', { name: 'Abrir o Kids' }))
+    fireEvent.click(within(dialog).getByRole('button', { name: 'Entregar e abrir o Kids de Theo' }))
     await waitFor(() => expect(assigned).toEqual([kidsUrl]))
     expect(posted).toEqual([
       {
@@ -59,12 +59,12 @@ describe('entregar o aparelho pelo botão', () => {
     expect(localStorage.getItem(FAMILY_LOCK_STORAGE_KEY)).toBeTruthy()
   })
 
-  test('Cancelar não pede nada ao servidor', async () => {
+  test('Agora não, não pede nada ao servidor', async () => {
     install(() => Response.json({ ok: true, kidsUrl: 'https://kids.test/login/aluno' }))
     render(<KidsHandoffButton />)
     fireEvent.click(screen.getByRole('button', { name: 'Ir para a área da criança' }))
     const dialog = await screen.findByRole('dialog')
-    fireEvent.click(within(dialog).getByRole('button', { name: 'Cancelar' }))
+    fireEvent.click(within(dialog).getByRole('button', { name: 'Agora não' }))
     await waitFor(() => expect(screen.queryByRole('dialog') === null).toBe(true))
     expect(posted).toHaveLength(0)
     expect(assigned).toHaveLength(0)
@@ -75,7 +75,7 @@ describe('entregar o aparelho pelo botão', () => {
     render(<KidsHandoffButton profileId={child} childName="Theo" />)
     fireEvent.click(screen.getByRole('button', { name: 'Abrir o Kids de Theo' }))
     const dialog = await screen.findByRole('dialog')
-    fireEvent.click(within(dialog).getByRole('button', { name: 'Abrir o Kids' }))
+    fireEvent.click(within(dialog).getByRole('button', { name: 'Entregar e abrir o Kids de Theo' }))
     const alert = await within(dialog).findByRole('alert')
     expect(alert.textContent).toBe(
       'Não foi possível fechar a sua área neste aparelho. Tente novamente.',

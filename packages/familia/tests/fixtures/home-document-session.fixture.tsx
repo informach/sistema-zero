@@ -9,7 +9,7 @@ import {
 } from '@sistemazero/member-shell/lib/session-fetch'
 import type { SessionUser } from '@sistemazero/member-shell/lib/types'
 import { render, screen, waitFor } from '@testing-library/react'
-import type { ReactNode } from 'react'
+import { type ReactNode, useEffect, useState } from 'react'
 
 // Processo isolado: somente as leituras remotas e os invólucros visuais do layout são substituídos.
 // O layout, a régua parental, o cartão e o transporte documental são os de produção.
@@ -27,8 +27,11 @@ mock.module('@/components/familia/parents/family-lock-listener', () => ({
   FamilyLockListener: () => null,
 }))
 mock.module('@/server/members', () => ({ getAvatarReadonly: async () => null }))
-// O layout pergunta se a família tem criança (o menu com ou sem Minha família, 12/12/2026).
-mock.module('@/server/family-children', () => ({ familyHasChildren: async () => true }))
+// O layout pergunta se a família tem criança e quais são (o bloco Crianças, Mesa da família).
+mock.module('@/server/family-children', () => ({
+  familyHasChildren: async () => true,
+  readFrameChildren: async () => ({ temCrianca: true, criancas: [] }),
+}))
 mock.module('@/server/public-identity', () => ({ readPublicIdentityReadonly: async () => null }))
 mock.module('@/server/shell-context', () => ({
   shell: {
@@ -48,8 +51,31 @@ const session: SessionUser = {
 let currentSession = session
 mock.module('@/server/session', () => ({ getSession: async () => currentSession }))
 const AppLayout = (await import('../../src/app/(app)/layout')).default
-const { ChildWeekSection } = await import('../../src/components/familia/home/child-week')
 const profile = { id: '44444444-4444-4444-8444-444444444444', name: 'Lua', photoUrl: null }
+
+/**
+ * O Início agora lê a semana da criança no servidor (Mesa da família, lote 2). As leituras que
+ * continuam no navegador (Minha família, a página da criança) usam o mesmo `sessionFetch`: este
+ * leitor mínimo prova que a sessão do layout chega a elas.
+ */
+function ChildTimeReader({ id }: { id: string }) {
+  const [text, setText] = useState<string | null>(null)
+  useEffect(() => {
+    let alive = true
+    void Promise.all([
+      sessionFetch(`/api/familia/children/${id}/usage`).then((r) => r.json()),
+      sessionFetch(`/api/familia/children/${id}/controls`).then((r) => r.json()),
+    ]).then(([usage, controls]) => {
+      if (!alive) return
+      const minutes = Math.round(usage.usage.todaySeconds / 60)
+      setText(`${minutes} min de ${controls.controls.dailyLimitMinutes} min`)
+    })
+    return () => {
+      alive = false
+    }
+  }, [id])
+  return text ? <p>{text}</p> : null
+}
 const originalFetch = globalThis.fetch
 const previousHref = window.location.href
 const happy = (window as unknown as { happyDOM: { setURL(url: string): void } }).happyDOM
@@ -84,8 +110,8 @@ test('a sessão do layout chega às leituras da página inicial e não acompanha
     },
     { preconnect: originalFetch.preconnect },
   )
-  render(await AppLayout({ children: <ChildWeekSection profiles={[profile]} /> }))
-  await waitFor(() => expect(screen.queryByText('25 min') !== null).toBe(true))
+  render(await AppLayout({ children: <ChildTimeReader id={profile.id} /> }))
+  await waitFor(() => expect(screen.queryByText('25 min de 30 min') !== null).toBe(true))
   expect(statuses).toEqual([200, 200])
   expect(document.querySelectorAll('meta[name="sz-session"]').length).toBe(1)
   authenticatedParent = {

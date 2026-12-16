@@ -10,20 +10,29 @@ import {
   useCataloguePage,
 } from '@sistemazero/member-shell/components/activity-library/catalogue-page'
 import { Button } from '@sistemazero/ui/button'
-import { Puzzle } from 'lucide-react'
+import { Library, Puzzle } from 'lucide-react'
 import Link from 'next/link'
-import { useCallback } from 'react'
+import { type ReactNode, useCallback, useMemo } from 'react'
+import { FaiscaBibliotecaMapa } from '@/components/kids/faisca/faisca-mapa'
 import { KidsAccessUnavailable } from '@/components/kids/kids-access-unavailable'
+import { KidsBand } from '@/components/kids/kids-band'
 import { KidsEmptyState } from '@/components/kids/kids-empty-state'
+import { KidsPageHeader } from '@/components/kids/kids-page-header'
 import { PedagogicalDifficultyBadges } from '@/components/kids/pedagogical-difficulty-badges'
+import { faiscaTrilhaDaBiblioteca } from '@/lib/faisca-biblioteca'
 
 const activityKey = (item: { activityId: string }) => item.activityId
+const activityHref = (libraryId: string) => (item: { activityId: string; revisionId: string }) =>
+  `/bibliotecas/atividade/${item.activityId}?revisao=${item.revisionId}&biblioteca=${libraryId}`
 export function LibraryActivities({
   libraryId,
   subjectKey,
+  avaliacoes,
 }: {
   libraryId: string
   subjectKey: string
+  /** As avaliações da biblioteca: embaixo do mapa ou antes da lista. */
+  avaliacoes?: ReactNode
 }) {
   const load = useCallback(
     async (cursor: ActivityCatalogueCursor | null, signal: AbortSignal) => {
@@ -41,6 +50,44 @@ export function LibraryActivities({
     load,
     activityKey,
   )
+  const items = catalog.page?.items
+  // A biblioteca dos jogos da Faísca vira uma trilha com ilhas; as outras seguem a lista.
+  const trilha = useMemo(() => (items ? faiscaTrilhaDaBiblioteca(items) : null), [items])
+  if (trilha)
+    return (
+      <FaiscaBibliotecaMapa
+        paradas={trilha}
+        libraryId={libraryId}
+        href={activityHref(libraryId)}
+        depois={avaliacoes}
+      />
+    )
+  return (
+    <>
+      <KidsBand tone="creme">
+        <KidsPageHeader
+          back={{ href: '/bibliotecas', label: 'Bibliotecas' }}
+          eyebrow="Bibliotecas"
+          eyebrowIcon={Library}
+          title="Atividades"
+          subtitle="Cada atividade tem construir, testar, jogar e contar como foi."
+        />
+      </KidsBand>
+      <KidsBand tone="ceu">
+        {avaliacoes}
+        <Lista catalog={catalog} libraryId={libraryId} />
+      </KidsBand>
+    </>
+  )
+}
+
+function Lista({
+  catalog,
+  libraryId,
+}: {
+  catalog: ReturnType<typeof useCataloguePage<ActivityCataloguePage['items'][number]>>
+  libraryId: string
+}) {
   if (catalog.error && !catalog.page)
     return <KidsAccessUnavailable title={catalog.error} onRetry={catalog.reload} />
   if (!catalog.page)
@@ -56,7 +103,7 @@ export function LibraryActivities({
           {catalog.page.items.map((item) => (
             <li key={item.activityId}>
               <Link
-                href={`/bibliotecas/atividade/${item.activityId}?revisao=${item.revisionId}&biblioteca=${libraryId}`}
+                href={activityHref(libraryId)(item)}
                 className="kids-carta flex min-h-11 flex-col gap-1 p-4"
               >
                 <PedagogicalDifficultyBadges

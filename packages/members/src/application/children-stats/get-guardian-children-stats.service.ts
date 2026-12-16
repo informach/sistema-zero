@@ -27,14 +27,21 @@ export class GetGuardianChildrenStatsService {
     const prepared = await Promise.all(
       parsed.data.map((profileId) => this.dashboard.prepare(actor, profileId)),
     )
-    const children = prepared.map((entry, index) => {
+    const pendingProfileIds: string[] = []
+    const children = prepared.flatMap((entry, index) => {
       entry.assertCurrent()
+      if (entry.pending) {
+        if (entry.profileId !== parsed.data[index]) throw new ParentAuthorityUnavailableError()
+        pendingProfileIds.push(entry.profileId)
+        return []
+      }
       const value = ParentDashboardSchema.safeParse(entry.value)
       if (!value.success || value.data.profileId !== parsed.data[index])
         throw new ParentAuthorityUnavailableError()
       return value.data
     })
     for (const entry of prepared) entry.assertCurrent()
-    return { children }
+    if (!children.length && prepared[0]?.pending) throw prepared[0].pending
+    return pendingProfileIds.length ? { children, pendingProfileIds } : { children }
   }
 }

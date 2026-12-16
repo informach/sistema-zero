@@ -101,6 +101,9 @@ describe('C2: a sessão do crachá no player comum da aula', () => {
       // progresso, opinião, baú, anexos e e-book.
       ['PUT', `${lesson}/position`],
       ['GET', '/members/courses/saved'],
+      // As anotações do adulto (Mesa da família, lote 4) não são curso nem do crachá.
+      ['GET', '/members/courses/next-steps'],
+      ['PATCH', `${course}/next-step/idea`],
       ['PUT', `${course}/saved`],
       ['GET', `${course}/progress`],
       ['GET', `${course}/rating`],

@@ -1082,6 +1082,7 @@ const config: GatewayConfigInput = {
     ...[
       'grants/list',
       'grants',
+      'pin',
       'device',
       'redeem',
       'enter',
@@ -3223,6 +3224,18 @@ const config: GatewayConfigInput = {
       transforms: membersInternalTransforms,
       rateLimit: { max: 120, windowMs: 60_000, by: 'principal' },
     },
+    // Mesa da família (15/12/2026): só a faixa de cada criança, para a moldura do Família (uma
+    // leitura por página). A mesma régua do children-stats: `read_progress` de cada perfil no Auth.
+    {
+      id: 'members-children-bands',
+      methods: ['GET'],
+      pathPattern: '/members/parents/children-bands',
+      service: 'members',
+      auth: { required: true, mode: 'any', strategies: ['jwt'] },
+      authorize: { statuses: ['active'] },
+      transforms: membersInternalTransforms,
+      rateLimit: { max: 240, windowMs: 60_000, by: 'principal' },
+    },
     // Preferência do REPORT semanal dos pais (opt-out) — mesma régua do
     // children-stats: keyada na CONTA; o BFF gateia atrás do portão de senha.
     {
@@ -3457,6 +3470,30 @@ const config: GatewayConfigInput = {
       transforms: membersInternalTransforms,
       rateLimit: { max: 600, windowMs: 60_000, by: 'principal' },
     },
+    // Mesa da família, lote 4 (16/12/2026): a transcrição dos vídeos da aula, sob demanda (o
+    // mesmo acesso da leitura da aula) e a dúvida sobre o curso inteiro, que vira conversa nos
+    // Recados (o Members recusa a criança: a dela é o "Preciso de ajuda").
+    {
+      id: 'members-lesson-transcripts',
+      methods: ['GET'],
+      pathPattern: '/members/courses/:slug/lessons/:lessonId/transcripts',
+      service: 'members',
+      auth: { required: true, mode: 'any', strategies: ['jwt'] },
+      authorize: { statuses: ['active'] },
+      transforms: membersInternalTransforms,
+      rateLimit: { max: 60, windowMs: 60_000, by: 'principal' },
+    },
+    {
+      id: 'members-course-help',
+      methods: ['POST'],
+      pathPattern: '/members/courses/:slug/course-help',
+      service: 'members',
+      auth: { required: true, mode: 'any', strategies: ['jwt'] },
+      authorize: { statuses: ['active'] },
+      transforms: membersInternalTransforms,
+      rateLimit: { max: 10, windowMs: 60_000, by: 'principal' },
+      maxBodyBytes: SMALL_JSON_BODY_BYTES,
+    },
     // Resolução de download de anexo (devolve a localização real do arquivo) —
     // consumida SÓ pelo servidor do community; a storageRef nunca chega ao browser.
     {
@@ -3580,6 +3617,30 @@ const config: GatewayConfigInput = {
       transforms: membersInternalTransforms,
       rateLimit: { max: 60, windowMs: 60_000, by: 'principal' },
       maxBodyBytes: 2048,
+    },
+    // Onde parei e ideia para casa (Mesa da família, lote 4, 16/12/2026): a lista da pessoa em
+    // todos os cursos (o literal `next-steps` vence o `:slug` do detalhe, como o `saved`) e o
+    // "Marcar como feita" da ideia. Mesmo perfil do próximo passo; o members decide o dono.
+    {
+      id: 'members-course-next-steps-list',
+      methods: ['GET'],
+      pathPattern: '/members/courses/next-steps',
+      service: 'members',
+      auth: { required: true, mode: 'any', strategies: ['jwt'] },
+      authorize: { statuses: ['active'] },
+      transforms: membersInternalTransforms,
+      rateLimit: { max: 120, windowMs: 60_000, by: 'principal' },
+    },
+    {
+      id: 'members-course-next-step-idea-patch',
+      methods: ['PATCH'],
+      pathPattern: '/members/courses/:slug/next-step/idea',
+      service: 'members',
+      auth: { required: true, mode: 'any', strategies: ['jwt'] },
+      authorize: { statuses: ['active'] },
+      transforms: membersInternalTransforms,
+      rateLimit: { max: 60, windowMs: 60_000, by: 'principal' },
+      maxBodyBytes: 1024,
     },
     {
       id: 'members-learning-navigation',

@@ -157,7 +157,7 @@ export function SpaceViewClient({
       .then(async (sp) => {
         // Bloqueado: o Hub devolve só a vitrine e recusa os canais; a tela diz que está fechado.
         const none: { items: HubChannelView[] } = { items: [] }
-        if (sp.locked && !showcase) return { sp, ch: none }
+        if (sp.locked) return { sp, ch: none }
         return {
           sp,
           ch: await apiGet<{ items: HubChannelView[] }>(`/api/hub/spaces/${slug}/channels`),
@@ -520,6 +520,25 @@ export function SpaceViewClient({
 
   // ── O Mural: a grade de jogos; "Comentários e reações" abre a conversa no lugar da grade ──
   if (showcase) {
+    if (space.locked)
+      return (
+        <section className="sz-card flex flex-col gap-3 p-6" aria-labelledby="mural-fechado">
+          <h2 id="mural-fechado" className="sz-h3">
+            O Mural de adultos não está aberto para a sua conta
+          </h2>
+          <p>
+            Confira seus acessos em{' '}
+            <Link className="sz-link" href="/conta/compras">
+              Compras e assinatura
+            </Link>
+            . Se esperava ter acesso,{' '}
+            <Link className="sz-link" href="/ajuda">
+              fale com o suporte
+            </Link>
+            .
+          </p>
+        </section>
+      )
     if (detail) return <div className="mx-auto w-full max-w-[46rem]">{detail}</div>
     return (
       <>
@@ -570,7 +589,14 @@ export function SpaceViewClient({
   // ── O fórum: canais, tópicos e conversa lado a lado no computador; um de cada vez no celular ──
   const paneOpen = Boolean(thread) || showNew
   const band = embedded ? (
-    <PageBand title={embedded.title} lead={embedded.lead} actions={<ModerationNotices />}>
+    <PageBand
+      tone="comunidade"
+      icon={MessageCircle}
+      kicker="Comunidade"
+      title={embedded.title}
+      lead={embedded.lead}
+      actions={<ModerationNotices />}
+    >
       {embedded.tabs}
     </PageBand>
   ) : (

@@ -2,12 +2,13 @@ import { AdultRoomBuilder } from '@sistemazero/member-shell/components/cosmetics
 import { ChevronLeft } from 'lucide-react'
 import Link from 'next/link'
 import { ADULT_TROPHY_HINTS } from '@/lib/adult-trophy-hints'
+import { FAMILIA_ROUTES } from '@/lib/familia-routes'
 import { getAvatarReadonly } from '@/server/members'
 
 export const dynamic = 'force-dynamic'
 
-/** Para onde o voltar leva (o espaço se abre a partir de Seu progresso). */
-const ROOM_BACK = { href: '/progresso', label: 'Seu progresso' } as const
+/** Para onde o voltar leva (o espaço se abre a partir de Seu percurso). */
+const ROOM_BACK = { href: FAMILIA_ROUTES.percurso, label: 'Seu percurso' } as const
 
 export default async function AdultRoomPage() {
   const avatar = await getAvatarReadonly()

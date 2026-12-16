@@ -160,7 +160,7 @@ export const CREATOR_GALLERY_BAND_COPY: Record<
     construtor: { start: 'Novo projeto', text: 'Modele em 3D com vistas e materiais.' },
   },
   pensa: {
-    faisca: { start: 'Guardar uma ideia', text: 'Vamos guardar uma ideia?' },
+    faisca: { start: 'Nova ideia', text: 'Vamos pensar numa ideia nova?' },
     explorador: { start: 'Nova ideia', text: 'Junte imagens e palavras e ligue suas ideias.' },
     construtor: { start: 'Novo projeto', text: 'Planeje com o quadro e o Zappy.' },
   },
@@ -184,6 +184,7 @@ export function CreatorGalleryBandIntro({
   zappySrc = '/zappy/happy.webp',
   zappy = true,
   extra = null,
+  end = null,
 }: {
   tool: CreatorGalleryTool
   visual: CreatorBandVisual
@@ -201,6 +202,11 @@ export function CreatorGalleryBandIntro({
    * Faísca, decisão da dona de 12/12/2026). É quem chama que decide; o comum é nada.
    */
   extra?: ReactNode
+  /**
+   * O que fica no fim da linha, encostado à direita (o "Procurar" das galerias da Faísca,
+   * 14/12/2026). Aberto, ele desce para a linha de baixo e ocupa a largura toda.
+   */
+  end?: ReactNode
 }) {
   const copy = CREATOR_GALLERY_BAND_COPY[tool][visual]
   const [zappyMissing, setZappyMissing] = useState(false)
@@ -244,6 +250,7 @@ export function CreatorGalleryBandIntro({
       )}
       {start}
       {extra}
+      {end ? <div className="sz-tool-band-intro__end">{end}</div> : null}
     </div>
   )
 }
@@ -593,7 +600,7 @@ export const CREATOR_GALLERY_EMPTY: Record<
     realizador: ['Nenhuma criação.', 'Crie uma em Criar novo ou importe um arquivo do Molda.'],
   },
   pensa: {
-    faisca: ['Ainda não tem ideia aqui.', 'Toque em Guardar uma ideia e faça a primeira!'],
+    faisca: ['Ainda não tem ideia aqui.', 'Toque em Nova ideia e faça a primeira!'],
     explorador: ['Seus quadros estão vazios.', 'Toque em Nova ideia para começar o primeiro.'],
     construtor: ['Nenhum quadro ainda.', 'Comece em Novo projeto: o plano do jogo com o Zappy.'],
     arquiteto: [

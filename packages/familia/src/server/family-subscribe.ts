@@ -167,7 +167,15 @@ export function createFamilySubscribeRoutes(deps: FamilySubscribeDeps) {
         deps,
         FamilyAccountSubscribeOrderRequestSchema,
         FamilyAccountSubscribeOrderViewSchema,
-        deps.order,
+        async (body) => {
+          const result = await deps.order(body)
+          if (result.status !== 503) return result
+          // O pagamento pode ter sido confirmado enquanto a autorização da primeira
+          // chamada expirava. Consulte uma vez com a sessão atual, sem reenviar o cartão.
+          const { idempotencyKey, quoteId } = FamilyAccountSubscribeOrderRequestSchema.parse(body)
+          const lookup = await deps.status({ idempotencyKey, quoteId })
+          return lookup.status === 200 ? lookup : result
+        },
         ORDER_UNKNOWN,
       ),
     },

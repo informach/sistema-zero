@@ -3,12 +3,11 @@ import type { JSX, ReactNode } from 'react'
 import { useRef, useState } from 'react'
 import { Button, cn, Modal } from '#ui'
 import { speak, speechAvailable } from '../../core/deviceSpeech'
-import { cenaReadyArt, svgDataUrl } from '../../official-extensions/cena-viva/art'
+import { CENA_ZAPPY_POSES, cenaReadyArt, svgDataUrl } from '../../official-extensions/cena-viva/art'
 import {
   CENA_COLUMNS,
   CENA_DEFAULT_SCENE,
   CENA_ROWS,
-  CENA_STARTER_ACTOR,
   CENA_STARTER_CELL,
 } from '../../official-extensions/cena-viva/stageGrid'
 import {
@@ -194,10 +193,12 @@ function StartCard({
   )
 }
 
-/** O palco 2D: a praia com o gato na casa onde ele começa (`CENA_STARTER_CELL`, das 6 × 4). */
+/** O Zappy, que já está em cena numa criação nova (`cena-viva/zappy.ts`). */
+const ZAPPY = svgDataUrl(CENA_ZAPPY_POSES[0])
+
+/** O palco 2D: a praia com o Zappy na casa onde ele começa (`CENA_STARTER_CELL`, das 6 × 4). */
 function StageFigure(): JSX.Element {
   const scene = cenaReadyArt(CENA_DEFAULT_SCENE)
-  const actor = cenaReadyArt(CENA_STARTER_ACTOR)
   return (
     <span
       aria-hidden="true"
@@ -206,24 +207,21 @@ function StageFigure(): JSX.Element {
       {scene ? (
         <img src={svgDataUrl(scene.svg)} alt="" className="absolute inset-0 size-full" />
       ) : null}
-      {actor ? (
-        <img
-          src={svgDataUrl(actor.svg)}
-          alt=""
-          className="absolute w-[18%] -translate-x-1/2 -translate-y-1/2"
-          style={{
-            left: `${((CENA_STARTER_CELL.coluna + 0.5) / CENA_COLUMNS) * 100}%`,
-            top: `${((CENA_STARTER_CELL.linha + 0.5) / CENA_ROWS) * 100}%`,
-          }}
-        />
-      ) : null}
+      <img
+        src={ZAPPY}
+        alt=""
+        className="absolute w-[18%] -translate-x-1/2 -translate-y-1/2"
+        style={{
+          left: `${((CENA_STARTER_CELL.coluna + 0.5) / CENA_COLUMNS) * 100}%`,
+          top: `${((CENA_STARTER_CELL.linha + 0.5) / CENA_ROWS) * 100}%`,
+        }}
+      />
     </span>
   )
 }
 
-/** A mesa 3D: as mesmas 6 × 4 casas vistas de cima e de lado, com o gato em pé. */
+/** A mesa 3D: as mesmas 6 × 4 casas vistas de cima e de lado, com o Zappy em pé. */
 function TableFigure(): JSX.Element {
-  const actor = cenaReadyArt(CENA_STARTER_ACTOR)
   // Casa (coluna, linha) → ponto no desenho isométrico da mesa.
   const at = (column: number, row: number) => ({
     x: 100 + (column - row) * 18,
@@ -239,7 +237,7 @@ function TableFigure(): JSX.Element {
     lines.push({ from: at(column, 0), to: at(column, CENA_ROWS) })
   for (let row = 1; row < CENA_ROWS; row++)
     lines.push({ from: at(0, row), to: at(CENA_COLUMNS, row) })
-  const cat = at(CENA_STARTER_CELL.coluna + 0.5, CENA_STARTER_CELL.linha + 0.5)
+  const zappy = at(CENA_STARTER_CELL.coluna + 0.5, CENA_STARTER_CELL.linha + 0.5)
   return (
     <svg
       viewBox="0 0 236 120"
@@ -267,9 +265,7 @@ function TableFigure(): JSX.Element {
           strokeDasharray="3 3"
         />
       ))}
-      {actor ? (
-        <image href={svgDataUrl(actor.svg)} x={cat.x - 15} y={cat.y - 28} width="30" height="30" />
-      ) : null}
+      <image href={ZAPPY} x={zappy.x - 17} y={zappy.y - 32} width="34" height="34" />
     </svg>
   )
 }
