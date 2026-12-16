@@ -1,5 +1,5 @@
 import type { LearnerStorageIdentity } from '@sistemazero/core/learning-identity'
-import { and, count, eq, inArray, sql } from 'drizzle-orm'
+import { and, count, eq, inArray, max, sql } from 'drizzle-orm'
 import { localDateSaoPaulo } from '../../../domain/gamification/gamification'
 import {
   monthBoundsUtc,
@@ -11,6 +11,7 @@ import type { GuardianActionAuthorization } from '../../../domain/guardians/guar
 import { LearningConflictError } from '../../../domain/learning/learning.errors'
 import { childSkillsView } from '../../../domain/learning/skill-practice'
 import type {
+  GuardianDashboardCourse,
   GuardianDashboardFacts,
   GuardianDashboardReader,
 } from '../../../domain/ports/guardian-dashboard-reader.port'
@@ -83,7 +84,11 @@ export async function readLearnerDashboardFacts(
   const completions =
     qualified.length && courseIds.length
       ? await tx
-          .select({ courseId: lessons.courseId, total: count() })
+          .select({
+            courseId: lessons.courseId,
+            total: count(),
+            lastAt: max(lessonCompletions.completedAt),
+          })
           .from(lessonCompletions)
           .innerJoin(lessons, eq(lessons.id, lessonCompletions.lessonId))
           .innerJoin(modules, eq(modules.id, lessons.moduleId))
@@ -155,21 +160,40 @@ export async function readLearnerDashboardFacts(
   const completedByCourse = new Map(
     completions.map((row) => [row.courseId, nonnegativeCount(row.total)]),
   )
+  const lastByCourse = new Map(
+    completions.map((row) => [row.courseId, row.lastAt ? new Date(row.lastAt).getTime() : 0]),
+  )
   let coursesInProgress = 0,
     coursesCompleted = 0
+  const started: (GuardianDashboardCourse & { lastAt: number })[] = []
   for (const course of courses) {
     const total = totals.get(course.id) ?? 0,
       done = completedByCourse.get(course.id) ?? 0
     if (total === 0) continue
     if (done >= total) coursesCompleted++
-    else if (done > 0) coursesInProgress++
+    else if (done > 0) {
+      coursesInProgress++
+      started.push({
+        courseId: course.id,
+        title: course.title,
+        currentLesson: Math.min(done + 1, total),
+        totalLessons: total,
+        completedLessons: done,
+        lastAt: lastByCourse.get(course.id) ?? 0,
+      })
+    }
   }
+  const inProgress = started
+    .sort((a, b) => b.lastAt - a.lastAt)
+    .slice(0, 20)
+    .map(({ lastAt: _lastAt, ...course }) => course)
   return {
     profileId: owner.userId,
     gamification,
     badgesCount: nonnegativeCount(row.badgesCount),
     coursesInProgress,
     coursesCompleted,
+    courses: inProgress,
     submissionsCount: nonnegativeCount(row.submissionsCount),
     learningTopics: topics.topics,
     skills: childSkillsView(skills.facts, { weekFrom, monthFrom }),

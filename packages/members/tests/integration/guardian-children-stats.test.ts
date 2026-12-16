@@ -9,6 +9,8 @@ import { ParentAuthorityUnavailableError } from '../../src/domain/parent-control
 import type { GuardianDashboardFacts } from '../../src/domain/ports/guardian-dashboard-reader.port'
 import { buildApp } from '../helpers'
 
+const COURSE_ID = '6f1c7a3e-2b4d-4e8f-9a1b-3c5d7e9f0a12'
+
 /** Trilhas por faixa (U2): as trilhas do filho no resumo (aqui, sem trilha na faixa). */
 const CHILD_TRACKS = {
   band: { band: 'explorador', source: 'age', classEndsOn: null, stale: false },
@@ -76,6 +78,15 @@ function fixture(pendingId?: string, error = new LearningSubjectClassificationRe
             badgesCount: 3,
             coursesInProgress: 2,
             coursesCompleted: 1,
+            courses: [
+              {
+                courseId: COURSE_ID,
+                title: 'A Chave do Farol',
+                currentLesson: 3,
+                totalLessons: 5,
+                completedLessons: 2,
+              },
+            ],
             submissionsCount: 4,
             learningTopics: [],
             skills: { week: [], month: [], highlight: null },
@@ -125,6 +136,16 @@ test('B lê perfil com UUID igual ao adulto sem usar conta compradora ou inventa
     profileId: actor.userId,
     gamification: { state: 'not_recorded' },
     counts: { badges: 3, submissions: 4 },
+    // Mesa da família: o curso em andamento vai inteiro (título, aula atual e total).
+    courses: [
+      {
+        courseId: COURSE_ID,
+        title: 'A Chave do Farol',
+        currentLesson: 3,
+        totalLessons: 5,
+        completedLessons: 2,
+      },
+    ],
   })
   expect(body.children[0].xp).toBeUndefined()
   expect(ctx.calls).toEqual([{ actor, profileId: actor.userId, permission: 'read_progress' }])

@@ -452,6 +452,8 @@ describe('Gamificação — GET /members/gamification/me', () => {
         freezesAvailable: 0,
         onVacation: false,
         vacationUntil: null,
+        // "Seu ritmo" do adulto (Mesa da família): os dias da semana com atividade.
+        weekDays: [false, false, false, false, false, false, false],
       },
       // Catálogo completo do domain, todo bloqueado (derivado — robusto a novos slugs), menos as
       // conquistas que só aparecem depois de ganhas (as das oficinas ao vivo, que não se divulgam).
@@ -480,6 +482,8 @@ describe('Gamificação — GET /members/gamification/me', () => {
       freezesAvailable: 1,
       onVacation: false,
       vacationUntil: null,
+      // 2026-06-02 é terça: o dia da aula marca a semana do adulto.
+      weekDays: [false, true, false, false, false, false, false],
     })
     const first = active.badges.find((b: { slug: string }) => b.slug === 'first-lesson')
     expect(first.unlockedAt).not.toBeNull()

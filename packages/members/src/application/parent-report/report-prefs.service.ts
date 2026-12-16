@@ -1,4 +1,8 @@
 import { AccessDeniedError } from '../../domain/entitlement/entitlement.errors'
+import {
+  nextParentReportAt,
+  type ParentReportSchedule,
+} from '../../domain/parent-report/next-report'
 import type { ParentReportOwnPreferencesRepository } from '../../domain/ports/parent-report-own-preferences.port'
 import type { LearningCourseRequest } from '../learning/learning-course-authorization'
 import type { LearningOwnIdentityService } from '../learning/learning-own-identity.service'
@@ -6,6 +10,11 @@ import type { LearningOwnIdentityService } from '../learning/learning-own-identi
 export interface ParentReportPrefsView {
   /** `true` = o responsável DESATIVOU o resumo semanal por e-mail. */
   disabled: boolean
+  /**
+   * Mesa da família (15/12/2026): quando sai o próximo resumo (ISO), pela mesma régua do envio.
+   * `null` com o resumo desligado ou sem o envio configurado neste ambiente.
+   */
+  nextSendAt: string | null
 }
 
 /**
@@ -17,8 +26,19 @@ export class ParentReportPrefsService {
     private readonly own: {
       identity: Pick<LearningOwnIdentityService, 'resolve'>
       preferences: ParentReportOwnPreferencesRepository
+      /** O gatilho do envio; sem ele (o envio não está configurado), `nextSendAt` é `null`. */
+      schedule?: ParentReportSchedule & { clock: () => Date }
     },
   ) {}
+
+  private view(disabled: boolean): ParentReportPrefsView {
+    const schedule = this.own.schedule
+    return {
+      disabled,
+      nextSendAt:
+        disabled || !schedule ? null : nextParentReportAt(schedule.clock(), schedule).toISOString(),
+    }
+  }
 
   private async currentParent(request: LearningCourseRequest) {
     const identity = await this.own.identity.resolve(request)
@@ -34,7 +54,7 @@ export class ParentReportPrefsService {
     const identity = await this.currentParent(request)
     const disabled = await this.own.preferences.readOwn(identity)
     identity.assertCurrent()
-    return { disabled }
+    return this.view(disabled)
   }
   async setForCurrentParent(
     request: LearningCourseRequest,
@@ -43,6 +63,6 @@ export class ParentReportPrefsService {
     const identity = await this.currentParent(request)
     await this.own.preferences.writeOwn(identity, disabled)
     identity.assertCurrent()
-    return { disabled }
+    return this.view(disabled)
   }
 }

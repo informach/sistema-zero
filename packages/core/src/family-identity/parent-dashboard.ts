@@ -65,6 +65,24 @@ export const ParentDashboardSchema = z
       coursesCompleted: Count,
       submissions: Count,
     }),
+    /**
+     * Mesa da família (15/12/2026): os cursos começados e não concluídos, os mais recentes primeiro
+     * (até 20). Opcional: o members de antes não manda, e a tela só não mostra o curso atual.
+     * `currentLesson` é a próxima aula (as concluídas + 1, no máximo o total).
+     */
+    courses: z
+      .array(
+        z.strictObject({
+          courseId: IdentityUuidSchema,
+          title: z.string(),
+          currentLesson: Count.positive(),
+          totalLessons: Count.positive(),
+          completedLessons: Count,
+        }),
+      )
+      .max(20)
+      .readonly()
+      .optional(),
     week: z.strictObject({
       xpEarned: Count,
       lessonsCompleted: Count,
@@ -115,6 +133,18 @@ export const ParentDashboardSchema = z
         code: 'custom',
         path: ['tracks'],
         message: 'Trilha com mais feitos que itens.',
+      })
+    if (
+      view.courses?.some(
+        (course) =>
+          course.completedLessons >= course.totalLessons ||
+          course.currentLesson > course.totalLessons,
+      )
+    )
+      ctx.addIssue({
+        code: 'custom',
+        path: ['courses'],
+        message: 'Curso em andamento com mais aulas feitas que o total.',
       })
     if (
       new Set(view.learningTopics.map((topic) => topic.lessonId)).size !==

@@ -1536,6 +1536,8 @@ export interface ChildStatsView {
 /** Preferência do report semanal dos pais (opt-out por CONTA). */
 export interface ParentReportPrefsView {
   disabled: boolean
+  /** Próximo envio do resumo (ISO); `null` desligado ou sem envio no ambiente. Ausente com members antigo. */
+  nextSendAt?: string | null
 }
 
 /**
