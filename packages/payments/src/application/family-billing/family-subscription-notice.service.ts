@@ -44,6 +44,7 @@ export type FamilyNoticeOutcome = 'sent' | 'skipped' | 'retry' | 'failed'
 export class FamilySubscriptionNoticeService {
   constructor(
     private readonly deps: {
+      authority: FamilyBillingAuthority
       contacts: FamilyAdultContacts
       messaging: Pick<RecoveryMessagingGateway, 'send'>
       billing: Pick<SubscriptionBillingRepository, 'readForSubscriptions'>
@@ -66,8 +67,22 @@ export class FamilySubscriptionNoticeService {
     const log = { subscriptionId: notice.subscriptionId, action: notice.action }
     let receiptId: string
     try {
+      // O vínculo pode mudar enquanto o aviso espera na fila. Sem resposta do Auth,
+      // a tentativa volta à fila. Uma saída confirmada encerra apenas este destinatário.
+      const scope = await this.deps.authority.readScope(notice.accountId)
+      if (
+        scope?.familyId !== notice.familyId ||
+        !scope.adultAccountIds.includes(notice.accountId)
+      ) {
+        await this.deps.notices.markSkipped(lease, this.now())
+        return 'skipped'
+      }
+      const ids = [notice.accountId]
+      const actorIsCurrent = scope.adultAccountIds.includes(notice.actorAccountId)
+      if (actorIsCurrent && notice.actorAccountId !== notice.accountId)
+        ids.push(notice.actorAccountId)
       const [contacts, billing] = await Promise.all([
-        this.deps.contacts.read([notice.accountId, notice.actorAccountId]),
+        this.deps.contacts.read(ids),
         this.deps.billing.readForSubscriptions([notice.subscriptionId], this.now()),
       ])
       const recipient = contacts.find((item) => item.accountId === notice.accountId)
@@ -78,7 +93,9 @@ export class FamilySubscriptionNoticeService {
         return 'skipped'
       }
       const paidEndsAt = billing.get(notice.subscriptionId)?.paidPeriod?.endsAt ?? null
-      const actor = contacts.find((item) => item.accountId === notice.actorAccountId)
+      const actor = actorIsCurrent
+        ? contacts.find((item) => item.accountId === notice.actorAccountId)
+        : undefined
       const nome = firstNameOf(recipient.firstName) ?? 'família'
       const templateKey =
         notice.action === 'pause'
