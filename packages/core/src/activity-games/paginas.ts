@@ -2,9 +2,9 @@
  * As páginas de cada jogo da Faísca (proposta "A tela é o jogo", canvas de 15/12/2026): a fala do
  * Zappy na abertura, o resumo de cada rodada e o texto da gaveta "Para o adulto", próprios de cada
  * parada. Dados PÚBLICOS: nada aqui diz a resposta de uma rodada. O teste
- * `activity-games-paginas.test.ts` confere que toda parada das duas trilhas tem a sua página.
+ * `activity-games-paginas.test.ts` confere que toda parada das três trilhas tem a sua página.
  *
- * A chave é o nível da trilha e o número da parada (os mesmos de `basico.ts` e `intermediario.ts`).
+ * A chave é o nível da trilha e o número da parada (os mesmos de `basico.ts`, `intermediario.ts` e `avancado.ts`).
  */
 export type FaiscaPagina = Readonly<{
   /** O que o Zappy diz na abertura: o convite do jogo, sem a resposta. */
@@ -350,11 +350,182 @@ const INTERMEDIARIO: Readonly<Record<number, FaiscaPagina>> = {
   },
 }
 
+const AVANCADO: Readonly<Record<number, FaiscaPagina>> = {
+  1: {
+    fala: 'Todo mundo quer andar na montanha-russa. Será que ninguém fica de fora?',
+    rodadas: ['O mínimo de carrinhos', 'A fila comprida tem mais?', 'Cartão A–E'],
+    ajudar: [
+      'Pergunte: “Dá para usar menos carrinhos?”.',
+      'Na rodada 2, peça para ligar uma criança de cima com uma de baixo, de par em par.',
+      'No cartão, lembre que quem sobra também precisa de um carrinho.',
+    ],
+    observar: [
+      'Enche cada carrinho antes de pegar outro?',
+      'Acredita no Zappy só porque a fila parece maior, ou liga os pares para conferir?',
+    ],
+  },
+  2: {
+    fala: 'O elevador da Debinha sobe parando em cada andar. Você inventa a viagem?',
+    rodadas: ['Invente dois jeitos', 'Volte o filme', 'Cartão A–E'],
+    ajudar: [
+      'Na rodada 1, pergunte: “E se entrar menos gente no primeiro andar?”.',
+      'Para voltar o filme, quem saiu volta a entrar e quem entrou sai.',
+      'Brinquem de elevador com bonecos e contem juntos a cada andar.',
+    ],
+    observar: [
+      'Inventa um jeito novo ou repete o primeiro?',
+      'Na volta, desfaz cada andar ao contrário ou faz a mesma conta da ida?',
+    ],
+  },
+  3: {
+    fala: 'No mercado, cada fruta pesa diferente. As balancinhas dão a dica. Vamos equilibrar?',
+    rodadas: ['A melancia em maçãs', 'Com menos frutas', 'Cartão A–E'],
+    ajudar: [
+      'Mostre as balancinhas-dica: o que vale o mesmo que o quê?',
+      'Pergunte: “Dá para trocar duas maçãs por uma fruta só?”.',
+      'Brinquem de trocas com moedas: quantas pequenas valem uma grande?',
+    ],
+    observar: [
+      'Usa as duas dicas uma depois da outra?',
+      'Depois de equilibrar, procura um jeito com menos frutas?',
+    ],
+  },
+  4: {
+    fala: 'Esta figura cresce um pouquinho de cada vez. Você descobre como ela cresce?',
+    rodadas: ['Pinte a próxima figura', 'Invente um colar', 'Cartão A–E'],
+    ajudar: [
+      'Peça para comparar uma figura com a seguinte: o que mudou?',
+      'No colar, pergunte qual conta do bloco cai na posição da bandeirinha.',
+      'Montem figuras que crescem com palitos ou tampinhas.',
+    ],
+    observar: [
+      'Vê o que cada figura ganha ou copia a anterior?',
+      'Inventa um colar diferente quando o Zappy pede outro?',
+    ],
+  },
+  5: {
+    fala: 'Tem quadrado escondido aqui dentro! Use as molduras para achar todos, sem repetir.',
+    rodadas: ['Os quadrados de um quadrado', 'As fileiras de uma faixa', 'Cartão A–E'],
+    ajudar: [
+      'Sugira começar pelos pequenos e depois passar aos maiores.',
+      'Pergunte: “E o quadrado que junta vários?”.',
+      'Desenhem uma malha no papel e contornem os quadrados com cores diferentes.',
+    ],
+    observar: [
+      'Segue uma ordem (primeiro os pequenos, depois os grandes) ou procura ao acaso?',
+      'Percebe quando um quadrado já foi achado?',
+    ],
+  },
+  6: {
+    fala: 'O programa do Zappy tem um defeito. Você conserta e ainda acha outros caminhos?',
+    rodadas: ['Troque só uma seta', 'Todos os caminhos', 'Cartão A–E'],
+    ajudar: [
+      'Peça para mostrar com o dedo onde o Zappy bate antes de trocar uma seta.',
+      'Pergunte: “Esse caminho é diferente dos que você já achou?”.',
+      'Brinquem de robô no chão da casa, com passos para a frente e para o lado.',
+    ],
+    observar: [
+      'Acha a seta errada ou troca várias de uma vez?',
+      'Organiza os caminhos para não repetir nem esquecer nenhum?',
+    ],
+  },
+  7: {
+    fala: 'Cada dominó cobre duas casas. Será que sempre dá para cobrir tudo?',
+    rodadas: ['Cubra de dois jeitos', 'Dá para cobrir tudo?', 'Cartão A–E'],
+    ajudar: [
+      'Na rodada 1, peça outro jeito de cobrir: “Dá para começar de outro lado?”.',
+      'Na rodada 2, deixe ela tentar bastante antes de apertar “Não dá!”. Não diga que é impossível.',
+      'Pergunte: “Por que sempre sobra uma?”. Contar de dois em dois ajuda.',
+    ],
+    observar: [
+      'Acredita no Zappy só porque ele falou, ou testa antes?',
+      'No cartão, conta as casas ou tenta cobrir cada figura?',
+    ],
+  },
+  8: {
+    fala: 'A régua quebrou e não começa no zero. Ainda dá para medir?',
+    rodadas: ['Medir sem o zero', 'A volta da formiga', 'Cartão A–E'],
+    ajudar: [
+      'Peça para contar os pulinhos entre as marcas, não as marcas.',
+      'Na rodada 2, a formiga anda pela borda: contem juntos cada pedacinho.',
+      'Meçam coisas de casa com uma régua, começando de outro número.',
+    ],
+    observar: [
+      'Conta os espaços ou lê o número onde a fita acaba?',
+      'Percebe que a mesma quantidade de quadradinhos pode ter voltas diferentes?',
+    ],
+  },
+  9: {
+    fala: 'Falta pouco para o aniversário! Quantas vezes você vai dormir até lá?',
+    rodadas: ['Noites até a festa', 'Os dias que podem ser', 'Cartão A–E'],
+    ajudar: [
+      'Conte as noites com a criança, uma lua de cada vez.',
+      'Pergunte: “Só tem um dia que serve? E do outro lado?”.',
+      'Marquem num calendário de verdade quantas noites faltam para uma data da família.',
+    ],
+    observar: [
+      'Conta as noites ou conta os dias, junto com hoje?',
+      'Procura mais de uma resposta quando pode haver duas?',
+    ],
+  },
+  10: {
+    fala: 'O Zappy escolheu um monstrinho. Faça as perguntas certas para descobrir!',
+    rodadas: ['Só duas perguntas', 'Uma pista basta?', 'Cartão A–E'],
+    ajudar: [
+      'Antes de perguntar, pergunte: “Essa pergunta vai tirar alguém?”.',
+      'Na rodada 2, peça para mostrar dois jeitos que obedecem à pista.',
+      'Brinquem de adivinhar um objeto da sala com poucas perguntas de sim ou não.',
+    ],
+    observar: [
+      'Escolhe perguntas que separam os monstrinhos?',
+      'Percebe quando ainda falta pista para saber?',
+    ],
+  },
+  11: {
+    fala: 'No escuro não dá para ver. Mas dá para pensar no azar!',
+    rodadas: ['Monte a caixa', 'Um par no escuro', 'Cartão A–E'],
+    ajudar: [
+      'Lembre as palavras: pode acontecer, é certo e é impossível.',
+      'Na rodada 2, pergunte: “E se der azar?”.',
+      'Brinquem com meias ou tampinhas de duas cores num saco, sem olhar.',
+    ],
+    observar: ['Monta a caixa pensando em cada regra?', 'Pensa no pior caso ou conta com a sorte?'],
+  },
+  12: {
+    fala: 'Duas listras, três cores. Quantas bandeiras diferentes dá para fazer?',
+    rodadas: ['Todas as bandeiras', 'As fotos que faltam', 'Cartão A–E'],
+    ajudar: [
+      'Sugira fixar a cor de cima e trocar só a de baixo.',
+      'Olhem o álbum juntos: tem repetida? Falta alguma?',
+      'Montem filas com bonecos e contem os jeitos diferentes.',
+    ],
+    observar: [
+      'Segue uma ordem para não esquecer nenhuma?',
+      'Desconfia quando o Zappy diz que achou todas?',
+    ],
+  },
+  13: {
+    fala: 'Como o Zappy vê a construção lá de cima? Gire e imagine!',
+    rodadas: ['A vista de cima', 'Os moldes que viram caixa', 'Cartão A–E'],
+    ajudar: [
+      'Peça para girar a construção antes de pintar.',
+      'Pergunte: “Lá de cima, dá para ver a altura?”.',
+      'Recortem moldes de papel e dobrem juntos para ver quais fecham.',
+    ],
+    observar: [
+      'Pinta só as casas ocupadas, sem contar a altura?',
+      'Imagina a dobra antes de apertar Dobrar?',
+    ],
+  },
+}
+
+export type FaiscaPaginaNivel = 'basico' | 'intermediario' | 'avancado'
+
 export const FAISCA_PAGINAS: Readonly<
-  Record<'basico' | 'intermediario', Readonly<Record<number, FaiscaPagina>>>
-> = { basico: BASICO, intermediario: INTERMEDIARIO }
+  Record<FaiscaPaginaNivel, Readonly<Record<number, FaiscaPagina>>>
+> = { basico: BASICO, intermediario: INTERMEDIARIO, avancado: AVANCADO }
 
 /** A página de uma parada da trilha, ou `null` fora da trilha. */
-export function faiscaPagina(level: 'basico' | 'intermediario', stop: number): FaiscaPagina | null {
+export function faiscaPagina(level: FaiscaPaginaNivel, stop: number): FaiscaPagina | null {
   return FAISCA_PAGINAS[level][stop] ?? null
 }

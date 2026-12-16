@@ -110,4 +110,44 @@ export const FAISCA_GAME_MECHANIC_GUIDE: Readonly<
     skill: 'Combinar',
     home: 'Arrumar as escolhas numa tabela ajuda a não esquecer nenhuma e a não repetir. Montem roupas de boneca juntos e contem.',
   },
+  filas: {
+    skill: 'Fazer pares para comparar',
+    home: 'Uma fila comprida pode ter menos gente. Ligar um de cada lado mostra quem sobra, sem contar. Façam pares com talheres e pratos.',
+  },
+  malha: {
+    skill: 'Padrões que crescem',
+    home: 'Descobrir o que a figura ganha de uma vez para a outra deixa prever as próximas. Pergunte: e a figura seguinte?',
+  },
+  molduras: {
+    skill: 'Achar todos sem repetir',
+    home: 'Contar figuras escondidas pede ordem: primeiro as pequenas, depois as grandes. Pergunte: como sabe que achou todas?',
+  },
+  dominos: {
+    skill: 'Cobrir ou mostrar que não dá',
+    home: 'Cada dominó cobre duas casas. Com um número ímpar de casas, sempre sobra uma: às vezes a resposta é “não dá”.',
+  },
+  regua: {
+    skill: 'Medir com a régua',
+    home: 'Medir é contar os pulinhos de marca em marca, não ler o número da ponta. Meçam começando no 3 em vez do zero.',
+  },
+  contorno: {
+    skill: 'A volta da figura',
+    home: 'Figuras com os mesmos quadradinhos podem ter voltas diferentes. Contem os lados com o dedo, um pedacinho de cada vez.',
+  },
+  noites: {
+    skill: 'Contar o tempo',
+    home: 'Quantas noites até o passeio? Contem as noites, não os dias. Às vezes há duas respostas certas.',
+  },
+  tocaaqui: {
+    skill: 'Contar duplas',
+    home: 'Cada dupla conta uma vez só. Desenhem os amigos em roda e liguem cada dupla com um traço.',
+  },
+  fotos: {
+    skill: 'Todas as ordens',
+    home: 'Arrumar por quem vai na frente ajuda a achar todas as ordens sem repetir. Brinquem de fila com três bonecos.',
+  },
+  moldes: {
+    skill: 'Moldes do cubo',
+    home: 'Nem todo papel de seis quadrados dobra numa caixa. Recortem moldes e dobrem para ver qual fecha.',
+  },
 }

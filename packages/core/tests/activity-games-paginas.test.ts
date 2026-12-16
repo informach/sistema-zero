@@ -1,11 +1,13 @@
 import { describe, expect, test } from 'bun:test'
 import { FAISCA_PAGINAS, faiscaPagina } from '@sistemazero/core/activity-games'
 import { FAISCA_BASICO_ACTIVITIES } from '@sistemazero/core/activity-games/catalog'
+import { FAISCA_AVANCADO_ACTIVITIES } from '@sistemazero/core/activity-games/catalog-avancado'
 import { FAISCA_INTERMEDIARIO_ACTIVITIES } from '@sistemazero/core/activity-games/catalog-intermediario'
 
 const trilhas = [
   ['basico', FAISCA_BASICO_ACTIVITIES],
   ['intermediario', FAISCA_INTERMEDIARIO_ACTIVITIES],
+  ['avancado', FAISCA_AVANCADO_ACTIVITIES],
 ] as const
 
 describe('páginas dos jogos da Faísca', () => {
@@ -38,5 +40,6 @@ describe('páginas dos jogos da Faísca', () => {
   test('parada que não existe não tem página', () => {
     expect(faiscaPagina('basico', 14)).toBeNull()
     expect(faiscaPagina('intermediario', 0)).toBeNull()
+    expect(faiscaPagina('avancado', 14)).toBeNull()
   })
 })

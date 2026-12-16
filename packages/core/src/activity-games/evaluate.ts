@@ -1,3 +1,4 @@
+import { evaluateFaiscaAvancado } from './avancado-evaluate'
 import {
   type FaiscaCell,
   faiscaFittingTurns,
@@ -86,6 +87,10 @@ export function evaluateFaiscaGame(
       [`opcao-${choice}`],
     )
   }
+
+  // Avançado: criar, achar todos, a placa do Zappy e os brinquedos novos.
+  const avancado = evaluateFaiscaAvancado(config, solution, state)
+  if (avancado) return avancado
 
   if (
     config.mechanic === 'ninhos' &&
@@ -787,7 +792,7 @@ export function evaluateFaiscaGame(
     )
     if (broken.length && firstBroken)
       return notYet(
-        `Olhe a pista vermelha: ${faiscaHouseClueSpeech(firstBroken)}`,
+        `Olhe a pista vermelha: ${faiscaHouseClueSpeech(firstBroken, config.mode)}`,
         `${broken.length} pistas fora.`,
         broken,
       )

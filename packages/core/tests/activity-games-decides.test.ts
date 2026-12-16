@@ -12,6 +12,7 @@ import {
   faiscaNumberWord,
 } from '@sistemazero/core/activity-games'
 import { FAISCA_BASICO_ACTIVITIES } from '@sistemazero/core/activity-games/catalog'
+import { FAISCA_AVANCADO_ACTIVITIES } from '@sistemazero/core/activity-games/catalog-avancado'
 import { FAISCA_INTERMEDIARIO_ACTIVITIES } from '@sistemazero/core/activity-games/catalog-intermediario'
 import { evaluateFaiscaGame } from '@sistemazero/core/activity-games/evaluate'
 
@@ -44,8 +45,11 @@ describe('quando o jogo responde, como nos canvas', () => {
     expect(withButton(FAISCA_BASICO_ACTIVITIES)).toEqual([3, 4, 7, 9])
     // Intermediário: minhocas, melancia, espelho, peça que sobra, medir, casas e roupas.
     expect(withButton(FAISCA_INTERMEDIARIO_ACTIVITIES)).toEqual([1, 3, 5, 7, 8, 10, 12])
+    // Avançado: balança, figura que cresce e vista de cima; criar e achar todos têm Guardar e
+    // Achei todos.
+    expect(withButton(FAISCA_AVANCADO_ACTIVITIES)).toEqual([3, 4, 13])
     // No cartão, a alternativa responde: nunca há Conferir.
-    for (const activity of FAISCA_INTERMEDIARIO_ACTIVITIES)
+    for (const activity of [...FAISCA_INTERMEDIARIO_ACTIVITIES, ...FAISCA_AVANCADO_ACTIVITIES])
       expect(faiscaGameHasCheckButton(activity.rounds[2]?.config as FaiscaGameConfig)).toBe(false)
   })
 

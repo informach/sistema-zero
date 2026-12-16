@@ -116,19 +116,30 @@ export function faiscaMonsterOutReason(item: FaiscaMonster, clue: FaiscaMonsterC
 // ── Casas e fila ─────────────────────────────────────────────────────────────────────────
 
 const HOUSE_NAMES = ['azul', 'amarela', 'verde'] as const
+const CHAIR_PLACES = ['perto da janela', 'no meio', 'longe da janela'] as const
 const HOUSE_PEOPLE: Record<FaiscaHouseClue['item'], string> = {
   ana: 'Ana',
   bia: 'Bia',
   caio: 'Caio',
+  lia: 'Lia',
+  teo: 'Téo',
   gato: 'o gato',
   cachorro: 'o cachorro',
   coelho: 'o coelho',
 }
 
 /** A frase da pista das casas ou da fila: “O gato mora na casa amarela.” */
-export function faiscaHouseClueSpeech(clue: FaiscaHouseClue): string {
+export function faiscaHouseClueSpeech(
+  clue: FaiscaHouseClue,
+  mode: 'casas' | 'fila' | 'cadeiras' = 'casas',
+): string {
   const who = faiscaCapitalize(HOUSE_PEOPLE[clue.item])
   const house = HOUSE_NAMES[clue.slot ?? 0] ?? HOUSE_NAMES[0]
+  if (mode === 'cadeiras' && (clue.rule === 'em' || clue.rule === 'nao_em')) {
+    // As cadeiras: a janela fica à esquerda (lugar 0).
+    const where = CHAIR_PLACES[clue.slot ?? 0] ?? CHAIR_PLACES[0]
+    return `${who} ${clue.rule === 'em' ? 'está' : 'não está'} ${where}.`
+  }
   switch (clue.rule) {
     case 'em':
       return `${who} mora na casa ${house}.`
@@ -141,6 +152,18 @@ export function faiscaHouseClueSpeech(clue: FaiscaHouseClue): string {
     case 'antes':
       return `${who} é mais alta que ${clue.other ? HOUSE_PEOPLE[clue.other] : ''}.`
   }
+}
+
+/** Onde alguém está agora: “o gato está na casa azul.”, “Lia está no meio.” */
+export function faiscaHousePlaceSpeech(
+  item: FaiscaHouseClue['item'],
+  slot: number,
+  mode: 'casas' | 'fila' | 'cadeiras' = 'casas',
+): string {
+  const who = HOUSE_PEOPLE[item]
+  if (mode === 'cadeiras') return `${who} está ${CHAIR_PLACES[slot] ?? CHAIR_PLACES[0]}.`
+  if (mode === 'fila') return `${who} está no lugar ${slot + 1} da fila.`
+  return `${who} está na casa ${HOUSE_NAMES[slot] ?? HOUSE_NAMES[0]}.`
 }
 
 // ── Ônibus: a viagem contada parada por parada ─────────────────────────────────────────

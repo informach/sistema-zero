@@ -1,5 +1,5 @@
 /**
- * Manifestos das bibliotecas de jogos da Faísca (Básico e Intermediário, versão 2: 13 jogos com
+ * Manifestos das bibliotecas de jogos da Faísca (Básico, Intermediário e Avançado, versão 2: 13 jogos com
  * 3 rodadas cada). Privado: leva as soluções. Só o gerador de docs, os testes e a prévia local
  * importam este arquivo.
  */
@@ -10,6 +10,7 @@ import {
   PortableActivityContentSchema,
 } from '../activity-manifests/schemas'
 import { FAISCA_BASICO_ACTIVITIES, type FaiscaCatalogActivity } from './catalog'
+import { FAISCA_AVANCADO_ACTIVITIES } from './catalog-avancado'
 import { FAISCA_INTERMEDIARIO_ACTIVITIES } from './catalog-intermediario'
 import { faiscaPagina } from './paginas'
 
@@ -105,7 +106,7 @@ const TEAM: Record<number, readonly [string, string, string]> = {
 }
 
 type Level = Readonly<{
-  difficulty: 'basic' | 'intermediate'
+  difficulty: 'basic' | 'intermediate' | 'advanced'
   team: Record<number, readonly [string, string, string]>
   rationale: string
   prerequisites: (activity: FaiscaCatalogActivity) => string[]
@@ -122,6 +123,12 @@ const BASICO: Level = {
 }
 
 const activityEntry = (activity: FaiscaCatalogActivity) => faiscaActivityEntry(activity, BASICO)
+
+const PAGINA_LEVEL = {
+  basic: 'basico',
+  intermediate: 'intermediario',
+  advanced: 'avancado',
+} as const
 
 function faiscaActivityEntry(activity: FaiscaCatalogActivity, level: Level) {
   const area = AREAS[activity.number]
@@ -154,8 +161,8 @@ function faiscaActivityEntry(activity: FaiscaCatalogActivity, level: Level) {
       skillsPracticed: ['raciocinar', 'testar'],
       curricularReferences: [],
       startingInstructions:
-        faiscaPagina(level.difficulty === 'basic' ? 'basico' : 'intermediario', activity.number)
-          ?.fala ?? 'Ouça o Zappy e brinque.',
+        faiscaPagina(PAGINA_LEVEL[level.difficulty], activity.number)?.fala ??
+        'Ouça o Zappy e brinque.',
       playtestProcedure: [],
       homeGuide: null,
       professionalGuide: null,
@@ -364,6 +371,113 @@ export function createFaiscaIntermediarioManifest(): ActivityManifest {
     },
     activities: FAISCA_INTERMEDIARIO_ACTIVITIES.map((activity) =>
       faiscaActivityEntry(activity, INTERMEDIARIO),
+    ),
+  })
+}
+
+/** Orientação da equipe no Avançado: o que o jogo faz, o objetivo olímpico e o que observar. */
+const TEAM_AVANCADO: Record<number, readonly [string, string, string]> = {
+  1: [
+    'Crianças nos carrinhos da montanha-russa e duas filas ligadas por pares. Rodadas: 7 crianças, 2 por carrinho, com o MENOR número de carrinhos (4); o Zappy diz que a fila espalhada tem mais e a criança liga os pares para mostrar que ele errou (5 contra 6); cartão “10 crianças, 3 por carro: no mínimo quantos carros?” (4).',
+    'Objetivo olímpico: divisão com resto arredondada para cima (“no mínimo”) e correspondência um a um contra a impressão do espaço, frequentes na OBMEP Mirim e no Canguru.',
+    'Observe se a criança enche um carrinho antes de usar outro e se usa os pares, e não o tamanho da fila, para dizer quem tem mais.',
+  ],
+  2: [
+    'Elevador que para em andares; a criança escolhe quantos entram (+) ou saem (−) em cada andar. Rodadas: inventar dois jeitos de sair com 2 e chegar com 5; voltar o filme para achar quantos havia no começo (5); cartão “desceram 3, subiram 5, agora há 9: quantos havia?” (7).',
+    'Objetivo olímpico: problemas com mais de uma solução e o raciocínio de trás para a frente (operação inversa), comuns no Canguru e na OBMEP Mirim.',
+    'Observe se, no segundo jeito, a criança muda de verdade a estratégia e se, ao voltar o filme, inverte cada passo (quem saiu volta) em vez de repetir a conta.',
+  ],
+  3: [
+    'Balança com três pesos e balancinhas-dica (melancia = 2 abacaxis, abacaxi = 2 maçãs; caixas grande, média e pequena). Rodadas: equilibrar a melancia com maçãs (4); melancia e maçã com o MENOR número de frutas (2 abacaxis e 1 maçã); cartão “a grande vale quantas pequenas?” (6).',
+    'Objetivo olímpico: trocas em cadeia (equivalências transitivas) e o menor número de peças, clássicos de balança do Canguru e da OBMEP Mirim.',
+    'Observe se a criança encadeia as duas trocas ou para na primeira (o “dois” em abacaxis) e se lembra da fruta leve que está junto da melancia.',
+  ],
+  4: [
+    'Malha para pintar e colar para inventar. Rodadas: as figuras 1, 2 e 3 crescem em L; pintar a figura 4 (7 casas); inventar dois colares de 9 contas com bloco de 3, duas cores e a 7ª conta vermelha; cartão “quantos quadradinhos na figura 5?” (9).',
+    'Objetivo olímpico: padrões que crescem (sequência aritmética) e a posição de um termo pelo bloco que se repete, presentes na OBMEP Mirim e no Canguru.',
+    'Observe se a criança descobre a regra (ganha um em cima e um do lado) em vez de copiar a última figura, e se conta 1, 2, 3, 1, 2, 3, 1 para achar a 7ª conta.',
+  ],
+  5: [
+    'Molduras transparentes sobre a figura: cada quadrado achado é guardado e repetido não conta; Achei todos confere. Rodadas: quadrado 2×2 (5 quadrados); fileira de 3 (6 fileiras); cartão “quantos quadrados no 3×2?” (8).',
+    'Objetivo olímpico: contagem exaustiva e organizada (por tamanho), um clássico do Canguru.',
+    'Observe se a criança organiza a busca (primeiro os pequenos, depois os grandes) e como sabe que achou todos.',
+  ],
+  6: [
+    'Setas na malha e o botão Voar. Rodadas: o programa do Zappy bate numa pedra; trocar SÓ UMA seta para ele chegar (a 3ª); achar todos os caminhos de exatamente 3 setas (3); cartão “só para a direita e para cima: quantos caminhos?” (6).',
+    'Objetivo olímpico: depurar um algoritmo e contar caminhos em malha, ligados ao pensamento computacional e frequentes na OBMEP Mirim e no Canguru.',
+    'Observe se a criança segue o programa com o dedo para achar onde ele bate e se varia de forma organizada o lugar da seta diferente.',
+  ],
+  7: [
+    'Dominós sobre uma figura (tocar em duas casas vizinhas) e o botão Não dá! Rodadas: cobrir a mesma figura de dois jeitos; o Zappy diz que dá para cobrir o 3×3 e a criança mostra que sempre sobra uma; cartão “qual figura NÃO dá para cobrir?” (a cruz de cinco).',
+    'Objetivo olímpico: mostrar que algo é impossível usando paridade (de dois em dois sobra um), uma ideia central da OBMEP.',
+    'Observe se a criança passa de tentar ao acaso para o argumento “nove é ímpar” e se usa a contagem das casas no cartão.',
+  ],
+  8: [
+    'Régua quebrada (começa no 3 ou no 4) com pulinhos para tocar, e a volta da formiga em duas figuras. Rodadas: medir a fita do 3 ao 7 (4); o Zappy diz que figuras de mesma área têm a mesma volta e a criança conta os lados (8 contra 10); cartão do lápis do 4 ao 9 (5).',
+    'Objetivo olímpico: medir como distância (e não ler o número da ponta) e diferenciar área de perímetro, recorrentes no Canguru e na OBMEP Mirim.',
+    'Observe se a criança conta as marcas ou os pulinhos e se separa “quantos quadradinhos” de “quanto mede a volta”.',
+  ],
+  9: [
+    'Faixa de dias com luas entre eles (as noites). Rodadas: de quinta até segunda, quantas noites (4); marcar TODOS os dias seguidos ao sábado (sexta e domingo); cartão “ontem foi sexta: que dia é depois de amanhã?” (segunda).',
+    'Objetivo olímpico: contar intervalos e não pontos, e procurar todas as respostas possíveis, frequentes na OBMEP Mirim.',
+    'Observe se a criança conta as luas (noites) e não os dias, e se procura dos dois lados do sábado.',
+  ],
+  10: [
+    'Perguntas aos monstrinhos e casas com pistas. Rodadas: achar o monstrinho do Zappy com no máximo 2 perguntas (uma delas não tira ninguém); o Zappy diz que uma pista basta e a criança mostra dois jeitos que cumprem a pista; cartão das cadeiras “Lia no meio, Téo longe da janela: quem fica perto da janela?” (Bia).',
+    'Objetivo olímpico: escolher boas perguntas, perceber quando falta informação e eliminar com negação, presentes no Canguru e na OBMEP Mirim.',
+    'Observe se a criança escolhe perguntas que tiram vários de uma vez e se aceita que “dois jeitos” quer dizer que falta pista.',
+  ],
+  11: [
+    'Caixa para montar e gaveta para tirar sem olhar, com o botão “E se der azar?”. Rodadas: montar duas caixas em que estrela PODE sair e lua é IMPOSSÍVEL; meias 3 azuis e 3 vermelhas, quantas para ter certeza de um par (3); cartão “2 vermelhas e 3 azuis: quantas para ter as duas cores?” (4).',
+    'Objetivo olímpico: possível, certo e impossível e o pior caso (princípio da casa dos pombos), clássicos da OBMEP.',
+    'Observe se a criança diferencia “pode” de “com certeza” e se pensa no maior azar antes de escolher a carta.',
+  ],
+  12: [
+    'Bandeiras de duas listras numa tabela, fotos de três bichos em fila e toca-aqui entre amigos. Rodadas: todas as bandeiras de 3 cores com listras diferentes (6); o álbum do Zappy tem 4 fotos e a criança acha as 2 que faltam; cartão “4 amigos, cada um bate com cada outro uma vez” (6).',
+    'Objetivo olímpico: listar todas as possibilidades sem repetir (combinações e permutações), frequentes no Canguru e na OBMEP Mirim.',
+    'Observe se a criança fixa uma escolha e varia a outra, e se percebe que bandeira de cor repetida ou toca-aqui consigo mesmo não vale.',
+  ],
+  13: [
+    'Construções de cubinhos em 3D que giram, malha para pintar a vista de cima e moldes de papel que dobram. Rodadas: pintar a vista de cima de 5 cubinhos com uma torre (4 casas); marcar todos os moldes que viram caixa (2 de 3); cartão “qual é a vista de cima?” com a vista espelhada e a de frente como armadilhas.',
+    'Objetivo olímpico: vistas de sólidos e planificações do cubo, desafios espaciais típicos do Canguru.',
+    'Observe se a criança gira a construção para ver lá atrás e se percebe que a torre, de cima, ocupa uma casa só.',
+  ],
+}
+
+const AVANCADO: Level = {
+  difficulty: 'advanced',
+  team: TEAM_AVANCADO,
+  rationale:
+    'Inventar mais de um jeito, achar todos, achar o mínimo e mostrar quando o Zappy erra, sem escrever: o que a criança monta é a explicação. A terceira rodada é um cartão de desafio com cinco alternativas, no formato das olimpíadas.',
+  prerequisites: (activity) => {
+    const inter = FAISCA_INTERMEDIARIO_ACTIVITIES.find((item) => item.number === activity.number)
+    return inter
+      ? [`O jogo do Intermediário da mesma aula: “${inter.title}”.`]
+      : ['Nenhum: a primeira rodada apresenta a ideia.']
+  },
+  supports:
+    'Voz do Zappy, figuras grandes, botões Guardar e Achei todos, a placa “O Zappy diz” com Certo e Errado, cartão com cinco alternativas lidas em voz alta, brinquedo para testar e alternativa por toque para todo arraste.',
+}
+
+export const FAISCA_AVANCADO_LIBRARY_KEY = 'matematica-faisca-avancado'
+export const FAISCA_AVANCADO_CONTENT_VERSION = 2
+
+export function createFaiscaAvancadoManifest(): ActivityManifest {
+  return ActivityManifestSchema.parse({
+    schemaVersion: 1,
+    kind: 'library',
+    sourceNamespace: FAISCA_BASICO_NAMESPACE,
+    key: FAISCA_AVANCADO_LIBRARY_KEY,
+    contentVersion: FAISCA_AVANCADO_CONTENT_VERSION,
+    library: {
+      slug: FAISCA_AVANCADO_LIBRARY_KEY,
+      title: 'Matemática · Faísca · Avançado',
+      description:
+        '13 jogos para 5 e 6 anos que pedem inventar outro jeito, achar todos, achar o mínimo e mostrar quando o Zappy erra: carrinhos, elevador, balanças, figuras que crescem, quadrados escondidos, programas com defeito, dominós, régua quebrada, noites, pistas, meias no escuro, bandeiras e vistas de cima. A terceira rodada é um cartão de desafio com cinco alternativas, lidas pelo Zappy.',
+      curriculumFramework: null,
+    },
+    activities: FAISCA_AVANCADO_ACTIVITIES.map((activity) =>
+      faiscaActivityEntry(activity, AVANCADO),
     ),
   })
 }
