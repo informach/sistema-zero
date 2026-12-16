@@ -8,6 +8,7 @@ import {
   createParentConsentChangesRoute,
   createParentConsentOverviewRoute,
   createParentConsentRoutes,
+  createParentSupportViewsRoute,
 } from '@sistemazero/member-shell/routes/parent-consents'
 import { createParentCourseProgressRoutes } from '@sistemazero/member-shell/routes/parent-course-progress'
 import { createParentDashboardRoutes } from '@sistemazero/member-shell/routes/parent-dashboard'
@@ -42,6 +43,11 @@ export const familyConsentChanges = createParentConsentChangesRoute(
 )
 /** Tudo o que a criança pode fazer: plataforma, oficinas e escola (Mesa da família, lote 3). */
 export const familyConsentOverview = createParentConsentOverviewRoute(
+  shell.session,
+  shell.gateway.gatewayFetch,
+)
+/** As últimas entradas da equipe na área da criança (Mesa da família, lote 6). */
+export const familySupportViews = createParentSupportViewsRoute(
   shell.session,
   shell.gateway.gatewayFetch,
 )

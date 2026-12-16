@@ -1,5 +1,19 @@
 # @sistemazero/api-gateway — Guia do Agente
 
+## Criança extra depois de assinar (Mesa da família, lote 6, 16/12/2026)
+
+`family-account-routes.ts`: `extra-quote` (30 por minuto, 20 s) e `extra-order` (10 por minuto,
+corpo até 8 KiB, 45 s), as duas com auditoria, como as outras da porta da conta do funil. Teste:
+`tests/unit/family-order-config.test.ts`.
+
+## Cancelar o recado já entregue (Mesa da família, lote 6, 16/12/2026)
+
+`members-parents-child-conversation-withdraw` (POST
+`/members/parents/children/:profileId/conversations/:conversationId/withdraw`, em
+`support-routing-routes.ts`): JWT de conta ativa, 30 por minuto por pessoa, corpo até 1 KB e
+auditoria. Quem confere `communicate` e a criança é o Members. Teste:
+`tests/unit/support-routing-routes-config.test.ts`.
+
 ## Apagar a própria resposta (Mesa da família, lote 5, 16/12/2026)
 
 `hub-comment-delete` (DELETE `/hub/comments/:id`, ao lado do `hub-comment-edit`): JWT de conta

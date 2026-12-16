@@ -2827,6 +2827,12 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 
 ## Como fazer: a biblioteca de ajuda do Kids (26/09/2026)
 
+**Tipo do tutorial (16/12/2026, Mesa da família, lote 6):** o editor tem o campo "Tipo" (Passo a
+passo ou Pergunta, `#t-kind`), que grava `draft.kind`; o padrão (`passo_a_passo`) fica fora do
+documento, então o tutorial de antes não muda ao abrir. O import aceita a chave `kind`
+(`CHAVES_DRAFT`). ⚠️ Ordem de deploy: members antes do admin (o `HelpDocumentSchema` do members é
+fechado). Trava: os dois últimos casos de `tests/help-editor-client.test.tsx`.
+
 Item **Como fazer** no grupo Configuração (`LifeBuoy`) → `/admin/como-fazer`
 (`como-fazer-client.tsx`: abas **Tutoriais** (lista com filtros e "Novo tutorial"), **Coleções**
 (criar/editar/subir/descer/arquivar/restaurar; ícone e cor vêm das allowlists do core) e

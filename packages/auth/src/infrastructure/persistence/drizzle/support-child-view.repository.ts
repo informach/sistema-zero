@@ -1,12 +1,27 @@
-import type { CurrentConsentState } from '@sistemazero/core/consents'
+import {
+  type CurrentConsentState,
+  type ParentSupportViews,
+  ParentSupportViewsSchema,
+} from '@sistemazero/core/consents'
+import type { VerifiedActor } from '@sistemazero/core/family-identity'
+import { IdentityUuidSchema } from '@sistemazero/core/identity'
 import type { KidsSessionClaim } from '@sistemazero/core/security'
-import { and, eq, gt, isNull } from 'drizzle-orm'
+import { and, desc, eq, gt, isNull } from 'drizzle-orm'
+import type { SupportChildViewEntry } from '../../../application/support-child-view/support-child-view.service'
 import { canImpersonate } from '../../../domain/impersonation/impersonation.policy'
+import { ProfileNotFoundError } from '../../../domain/profile/profile.errors'
 import type { UserRole } from '../../../domain/user/user.role'
 import { activeAccountPredicate } from './account-deletion-state'
 import type { Database } from './db'
 import { readGuardianAuthority } from './family.repository'
-import { profileGuardians, profiles, refreshTokenFamilies, users } from './schema'
+import { readForCurrentParent } from './parent-session-state'
+import {
+  profileGuardians,
+  profiles,
+  refreshTokenFamilies,
+  supportChildViews,
+  users,
+} from './schema'
 
 /** Cada entrada do suporte na área da criança dura no máximo 30 minutos (texto aprovado). */
 export const SUPPORT_CHILD_VIEW_MAX_MS = 30 * 60_000
@@ -29,6 +44,7 @@ export class DrizzleSupportChildViewRepository {
         context: { kind: 'platform' }
       }): Promise<CurrentConsentState>
     },
+    private readonly clock: () => Date = () => new Date(),
   ) {}
 
   /** A conta pode abrir a área desta criança para o suporte agora? */
@@ -128,5 +144,78 @@ export class DrizzleSupportChildViewRepository {
     )
       return false
     return (await this.allowed({ accountUserId, profileId, now })).ok
+  }
+
+  /**
+   * Grava a entrada da equipe na área da criança (Mesa da família, lote 6). O serviço chama antes
+   * de emitir a sessão: se a gravação falhar, a equipe não entra.
+   */
+  async record(entry: SupportChildViewEntry): Promise<void> {
+    await this.db.insert(supportChildViews).values({
+      id: entry.id,
+      profileId: entry.profileId,
+      accountUserId: entry.accountUserId,
+      staffUserId: entry.staffUserId,
+      staffName: entry.staffName,
+      enteredAt: entry.enteredAt,
+      expiresAt: entry.expiresAt,
+    })
+  }
+
+  /**
+   * As últimas entradas da equipe na área da criança, para a família (Mesa da família, lote 6).
+   * Mesma porta das autorizações: a sessão própria do responsável (relida na transação) e a guarda
+   * atual com `manage_consents` numa criança ativa da família; senão `PROFILE_NOT_FOUND`. Só
+   * quando, até quando e o primeiro nome de quem entrou.
+   */
+  recentForParent(
+    actor: VerifiedActor,
+    profileInput: string,
+    limit: number,
+  ): Promise<ParentSupportViews> {
+    const profileId = IdentityUuidSchema.parse(profileInput)
+    const now = this.clock()
+    return readForCurrentParent(this.db, this.clock, actor, now, async (tx, userId) => {
+      const authority = await readGuardianAuthority(
+        tx,
+        userId,
+        profileId,
+        'manage_consents',
+        now,
+        false,
+      )
+      if (!authority) throw new ProfileNotFoundError()
+      const [profile] = await tx
+        .select({ status: profiles.status, custodyKind: profiles.custodyKind })
+        .from(profiles)
+        .where(eq(profiles.id, profileId))
+        .limit(1)
+      if (
+        profile?.status !== 'active' ||
+        !['family_account', 'recovery_pending'].includes(profile.custodyKind ?? '')
+      )
+        throw new ProfileNotFoundError()
+      const rows = await tx
+        .select({
+          enteredAt: supportChildViews.enteredAt,
+          expiresAt: supportChildViews.expiresAt,
+          staffName: supportChildViews.staffName,
+        })
+        .from(supportChildViews)
+        .where(eq(supportChildViews.profileId, profileId))
+        .orderBy(desc(supportChildViews.enteredAt), desc(supportChildViews.id))
+        .limit(limit)
+      return {
+        value: ParentSupportViewsSchema.parse({
+          profileId,
+          views: rows.map((row) => ({
+            at: row.enteredAt.toISOString(),
+            until: row.expiresAt.toISOString(),
+            staffName: row.staffName,
+          })),
+        }),
+        validUntil: authority.validUntil?.getTime() ?? Infinity,
+      }
+    })
   }
 }

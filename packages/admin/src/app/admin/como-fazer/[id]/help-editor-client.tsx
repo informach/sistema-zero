@@ -2,9 +2,14 @@
 
 import {
   HELP_TOOL_REFS,
+  HELP_TUTORIAL_KIND_DEFAULT,
+  HELP_TUTORIAL_KIND_LABEL,
+  HELP_TUTORIAL_KINDS,
   type HelpTutorialDocument,
+  type HelpTutorialKind,
   type HelpTutorialStep,
   helpEditorialWarnings,
+  helpTutorialKindOf,
   isHelpSlug,
   validateHelpTutorial,
 } from '@sistemazero/core/help'
@@ -598,6 +603,28 @@ function HelpEditorForPlatform({
                       setDirty(true)
                     }}
                   />
+                </Field>
+                <Field
+                  label="Tipo"
+                  htmlFor="t-kind"
+                  hint="Aparece na busca da Ajuda: “Passo a passo · coleção” ou “Pergunta · coleção”. Pergunta é uma resposta curta, num passo só."
+                >
+                  <Select
+                    id="t-kind"
+                    value={helpTutorialKindOf(draft)}
+                    disabled={readOnly}
+                    onChange={(e) => {
+                      const kind = e.target.value as HelpTutorialKind
+                      // O padrão fica fora do documento: o tutorial de antes não muda ao abrir.
+                      update({ kind: kind === HELP_TUTORIAL_KIND_DEFAULT ? undefined : kind })
+                    }}
+                  >
+                    {HELP_TUTORIAL_KINDS.map((kind) => (
+                      <option key={kind} value={kind}>
+                        {HELP_TUTORIAL_KIND_LABEL[kind]}
+                      </option>
+                    ))}
+                  </Select>
                 </Field>
                 <Field
                   label="Ferramenta de que o tutorial fala"

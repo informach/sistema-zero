@@ -1,6 +1,6 @@
 import { z } from 'zod'
 import { GrantSourceSchema } from '../access-rights'
-import { VersionSchema } from '../contracts'
+import { InstantSchema, VersionSchema } from '../contracts'
 import { IdentityUuidSchema } from '../identity'
 
 export const FamilyProfileAllocationChoiceSchema = z.strictObject({
@@ -37,6 +37,8 @@ export const FamilyProfileAllocationPageSchema = z
           id: IdentityUuidSchema,
           version: VersionSchema,
           source: GrantSourceSchema,
+          /** "Desde" (Mesa da família, lote 6): início da vaga. OPCIONAL: o members antigo não manda. */
+          startsAt: InstantSchema.optional(),
         }),
       )
       .max(50),

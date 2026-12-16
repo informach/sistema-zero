@@ -22,6 +22,12 @@ const fields = {
   courseId: IdentityUuidSchema.nullable(),
   courseTitle: z.string().nullable().optional(),
   lessonId: IdentityUuidSchema.nullable(),
+  /**
+   * Mesa da família, lote 6 (OPCIONAIS: o members antigo não manda): "aula 2", a posição da aula
+   * no curso entre as publicadas, e o título dela. Só quando a conversa tem `lessonId`.
+   */
+  lessonLabel: z.string().max(40).nullable().optional(),
+  lessonTitle: z.string().nullable().optional(),
   title: z.string().nullable(),
   workflowStatus: workflow,
   lastMessageSequence: z.number().int().nonnegative(),

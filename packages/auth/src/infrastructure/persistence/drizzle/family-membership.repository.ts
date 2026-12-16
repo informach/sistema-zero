@@ -9,6 +9,7 @@ import {
   FamilyMembershipViewSchema,
   familyReplacementAvailableAt,
   maskFamilyInvitationEmail,
+  welcomeAudienceForPurposes,
 } from '@sistemazero/core/family-membership'
 import { and, asc, desc, eq, gt, inArray, isNull, lte, or, sql } from 'drizzle-orm'
 import {
@@ -103,6 +104,8 @@ function identityView(
   return AdultPublicIdentityViewSchema.parse({
     nickname: row?.nickname ?? null,
     welcomeAudience: row?.welcomeAudience ?? null,
+    // Só com marcações gravadas: o Família de antes confere a resposta estrita (lote 6).
+    ...(row?.welcomePurposes?.length ? { welcomePurposes: row.welcomePurposes } : {}),
     nicknameModerated: Boolean(row?.nicknameModeratedAt) && row?.nickname === null,
     version: row?.version ?? 0,
   })
@@ -169,10 +172,17 @@ export class DrizzleFamilyMembershipRepository implements FamilyMembershipReposi
             command.nickname === undefined
               ? {}
               : { nickname: command.nickname, nicknameModeratedAt: null, nicknameModeratedBy: null }
+          // Lote 6: com as marcações, grava a lista e deriva a resposta dela; só com a resposta
+          // (o Família de antes), a resposta muda e as marcações gravadas ficam como estavam.
           const audienceChange =
-            command.welcomeAudience === undefined
-              ? {}
-              : { welcomeAudience: command.welcomeAudience }
+            command.welcomePurposes !== undefined
+              ? {
+                  welcomePurposes: [...command.welcomePurposes],
+                  welcomeAudience: welcomeAudienceForPurposes(new Set(command.welcomePurposes)),
+                }
+              : command.welcomeAudience === undefined
+                ? {}
+                : { welcomeAudience: command.welcomeAudience }
           const [saved] = row
             ? await tx
                 .update(adultPublicIdentities)
@@ -196,6 +206,8 @@ export class DrizzleFamilyMembershipRepository implements FamilyMembershipReposi
                   userId: actor.actorId,
                   nickname: command.nickname ?? null,
                   welcomeAudience: command.welcomeAudience ?? null,
+                  welcomePurposes: null,
+                  ...audienceChange,
                   lastRequestId: command.requestId,
                   version: 1,
                   createdAt: now,

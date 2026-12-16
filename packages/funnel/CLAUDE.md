@@ -1,5 +1,48 @@
 # CLAUDE.md — `@sistemazero/funnel`
 
+## Criança extra depois de assinar, pela conta (16/12/2026, Mesa da família, lote 6)
+
+Ações `extra-quote` e `extra-order` da porta da conta (`family-order/account-extra.ts`,
+`createAccountExtra`, composta em `wiring.ts` por `familyAccountExtra`; a página
+`pages/api/internal/family-account/[action].ts` passa `extra`). As duas pedem login de até 15 min
+(403 `PARENT_REAUTH_REQUIRED`, "Confirme sua identidade para incluir uma criança extra.") e o
+`FAMILY_COMMERCE_ENABLED` (antes de qualquer chamada); o pedido aceita até 8 KiB.
+- **Cotação** (`{extras: 1..3}`, `FamilyAccountExtraQuoteRequestSchema`): `buyerFamily` sem
+  família pedida (conta que não paga a assinatura = `FAMILY_EXTRA_BILLING_ONLY`), `assertCurrent`,
+  cobertura do Members e `checkExtraBase` (régua pura): sem base vigente, base que acabou ou base
+  mensal com mais de uma cobrança candidata = `FAMILY_EXTRA_BASE_NOT_CURRENT`; extras ativas +
+  pedidas > 3 = `FAMILY_EXTRA_LIMIT`; na mensal, cobrança da base que não está `paid`, ciclo
+  esperando o período (`awaiting_period`) ou período pago vencido = `FAMILY_EXTRA_BASE_OVERDUE`;
+  dia (São Paulo) do fim pago até amanhã = `FAMILY_EXTRA_NEXT_CHARGE_TOO_CLOSE` (o espelho da recusa
+  do Payments a menos de 1 dia). Base anual ou mês zerado pelo crédito: a extra termina com a base
+  (`joinsMonthly: false`). O Catalog cota SÓ a oferta da extra da condição
+  (`FAMILY_PACKAGE_OFFER_CODES[plano].extra`), com `quantity = extras`; a volta precisa ter
+  `extras` componentes `additional_profile`, cada um com `coTerm` da licença da base (senão
+  dependência). Vista `FamilyAccountExtraQuoteViewSchema` (base, componentes com `remainingDays`/
+  `referenceDays` da `prorateByRemainingDays`, `monthlyCents` só na mensal).
+- **Leitor da mensalidade** (`account-extra-store.ts`, `createExtraBaseBillingStore`): o mesmo
+  candidato do `monthlyBase` das extras na mensalidade (geração 1 concluída cuja fonte é a licença),
+  dentro do `account.read` (janela de 2 s); devolve `none` (base sem assinatura mensal),
+  `ambiguous` ou `{chargeState, paidThrough, awaitingPeriod}`.
+- **Pedido** (`FamilyAccountExtraOrderRequestSchema`): `createExtraForAccount` (checkout-components)
+  só aceita o corpo autorizado (`assertFor('extra-order')`), cobrança única Pix ou cartão, sem
+  `recurringCard`, sem crédito do curso e sem oficina; o e-mail é o da conta. `createOrder` recebe
+  o formato da cotação (`AccountQuoteShape`): `no_coterm` no `subscribe-order` (cotação de extra
+  coterminal recusada ali) e `extra_only` aqui (só `additional_profile` coterminal da MESMA base,
+  quantidade 1, mesmo número de aceites; cotação vencida = `FAMILY_EXTRA_QUOTE_EXPIRED`, que também
+  vem do Catalog no `claim` como `FAMILY_QUOTE_EXPIRED`; limite de novo; meio fora da cotação =
+  422). A repetição pela mesma chave volta antes das conferências (mesmo pedido). O pedido sai
+  `existing_family_license`/`co_termed` (seção "criança extra numa base vigente") e, pago, a extra
+  da mensal entra na fila `recurring_riders` (`joining`); a da anual termina com a base.
+- **Recusas:** `FamilyExtraRefusedError` (`ports.ts`, frases em `FAMILY_EXTRA_REFUSAL_MESSAGES`) vira
+  409 com o código `FAMILY_EXTRA_*` do Core (`http-errors.ts`).
+- **Limite conhecido:** assinatura mensal cancelada mas ainda paga não é visível ao funil (a
+  cobrança segue `paid`): a extra seria cotada e a entrada na mensalidade cairia na conferência.
+- Ordem de deploy: Core/Funil → Gateway (rotas `extra-quote`/`extra-order`) → Família.
+- Testes: `tests/unit/family-account-extra.test.ts`, o bloco "criança extra depois de assinar" de
+  `family-account-http.test.ts` e "lote 6: criança extra depois de assinar…" em
+  `tests/integration/family-order-postgres.test.ts` (`FAMILY_ORDERS_TEST_DATABASE_URL`).
+
 ## As duas portas do pacote da família (proposta Família, 04/12/2026)
 
 "Um único pacote, vendido por duas portas"; "Conteúdo e ordem diferentes; o quadro do pacote e o

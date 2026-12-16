@@ -23,6 +23,8 @@ import {
   FAMILY_EXIT_KINDS,
   FAMILY_EXIT_REVIEW_REASONS,
   FAMILY_WELCOME_AUDIENCES,
+  FAMILY_WELCOME_PURPOSES,
+  type FamilyWelcomePurpose,
 } from '@sistemazero/core/family-membership'
 import { GUARDIANSHIP_POLICY_WITHDRAW_REASONS } from '@sistemazero/core/guardianship'
 import {
@@ -1366,6 +1368,8 @@ export const adultPublicIdentities = auth.table(
       .references(() => users.id, { onDelete: 'cascade' }),
     nickname: text('nickname'),
     welcomeAudience: text('welcome_audience', { enum: FAMILY_WELCOME_AUDIENCES }),
+    /** As marcações das boas-vindas na ordem marcada (Mesa da família, lote 6); `null` = nunca vieram. */
+    welcomePurposes: text('welcome_purposes').array().$type<FamilyWelcomePurpose[]>(),
     nicknameModeratedAt: timestamp('nickname_moderated_at', { withTimezone: true }),
     nicknameModeratedBy: uuid('nickname_moderated_by'),
     lastRequestId: uuid('last_request_id').notNull(),
@@ -1384,10 +1388,45 @@ export const adultPublicIdentities = auth.table(
       sql`${t.welcomeAudience} is null or ${t.welcomeAudience} in (${sqlList(FAMILY_WELCOME_AUDIENCES)})`,
     ),
     check(
+      'adult_public_identities_purposes_ck',
+      sql`${t.welcomePurposes} is null or (cardinality(${t.welcomePurposes}) between 1 and ${sql.raw(String(FAMILY_WELCOME_PURPOSES.length))} and ${t.welcomePurposes} <@ ARRAY[${sqlList(FAMILY_WELCOME_PURPOSES)}]::text[])`,
+    ),
+    check(
       'adult_public_identities_moderation_ck',
       sql`(${t.nicknameModeratedAt} is null) = (${t.nicknameModeratedBy} is null)`,
     ),
     check('adult_public_identities_dates_ck', sql`${t.updatedAt} >= ${t.createdAt}`),
+  ],
+)
+
+/**
+ * Cada entrada da equipe na área da criança (Mesa da família, lote 6, 16/12/2026): a Ajuda do
+ * Família mostra as últimas à família. Gravada pelo Auth antes de emitir a sessão de leitura
+ * (falha fechada: sem a linha, a equipe não entra). `staff_name` é o primeiro nome do operador no
+ * momento da entrada (a família nunca vê e-mail nem id da equipe). A linha some com o perfil.
+ */
+export const supportChildViews = auth.table(
+  'support_child_views',
+  {
+    id: uuid('id').primaryKey(),
+    profileId: uuid('profile_id')
+      .notNull()
+      .references(() => profiles.id, { onDelete: 'cascade' }),
+    /** A conta do responsável pela qual o suporte entrou (snapshot, sem FK). */
+    accountUserId: uuid('account_user_id').notNull(),
+    /** O operador real (snapshot, sem FK: a trilha fica mesmo se a conta da equipe sair). */
+    staffUserId: uuid('staff_user_id').notNull(),
+    staffName: text('staff_name'),
+    enteredAt: timestamp('entered_at', { withTimezone: true }).notNull(),
+    expiresAt: timestamp('expires_at', { withTimezone: true }).notNull(),
+  },
+  (t) => [
+    index('support_child_views_profile_entered_idx').on(t.profileId, t.enteredAt),
+    check('support_child_views_dates_ck', sql`${t.expiresAt} >= ${t.enteredAt}`),
+    check(
+      'support_child_views_name_ck',
+      sql`${t.staffName} is null or char_length(${t.staffName}) between 1 and 100`,
+    ),
   ],
 )
 

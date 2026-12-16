@@ -20,6 +20,9 @@ export interface LearningConversationView extends LearningConversationMetadata {
   audience: 'kids' | 'adult'
   lastMessageSequence: number
   courseTitle?: string | null
+  /** "aula 2" e o título da aula (Mesa da família, lote 6); só quando a conversa tem `lessonId`. */
+  lessonLabel?: string | null
+  lessonTitle?: string | null
   contextType: TeacherThreadContext
   contextRef: string | null
   workflowStatus: TeacherWorkflowStatus

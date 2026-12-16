@@ -31,6 +31,7 @@ import { LessonNotFoundError } from '../../src/domain/course/course.errors'
 import { captureLearningStorageWindow } from '../../src/domain/learning/learning-storage-window'
 import type { HelpConversationWriter } from '../../src/domain/ports/support-routing.port'
 import { createProfileAffiliationHttpDirectory } from '../../src/infrastructure/gateways/profile-affiliation-http.gateway'
+import { assertCanonicalConversationSource } from '../../src/infrastructure/persistence/drizzle/conversation-source-control'
 import type { DbConnection } from '../../src/infrastructure/persistence/drizzle/db'
 import { DrizzleGuardianConversationReader } from '../../src/infrastructure/persistence/drizzle/guardian-conversation.reader'
 import {
@@ -43,6 +44,7 @@ import {
   learningConversations as teacherThreads,
 } from '../../src/infrastructure/persistence/drizzle/schema'
 import { DrizzleSchoolWorkshopHelpConversations } from '../../src/infrastructure/persistence/drizzle/school-workshop-help.repository'
+import { appendStaffConversationMessage } from '../../src/infrastructure/persistence/drizzle/staff-conversation.repository'
 import { DrizzleSupportRoutingRepository } from '../../src/infrastructure/persistence/drizzle/support-routing.repository'
 import { DrizzleSystemTeamConversationInboxReader } from '../../src/infrastructure/persistence/drizzle/system-team-conversation-inbox.reader'
 import { DrizzleSystemTeamConversationReadRepository } from '../../src/infrastructure/persistence/drizzle/system-team-conversation-read.repository'
@@ -1278,6 +1280,136 @@ describe.skipIf(!accessRightsDatabaseUrl)(
         .from(helpRequests)
         .where(eq(helpRequests.id, pending.requestId))
       expect(stored?.body).toBeNull()
+    })
+
+    test('Mesa da família, lote 6: o responsável retira o recado que ninguém respondeu', async () => {
+      const kid = child()
+      const parent = { userId: randomUUID(), sessionId: randomUUID() }
+      const stranger = { userId: randomUUID(), sessionId: randomUUID() }
+      guardians.set(parent.userId, new Set([kid.profileId]))
+      const delivered = await service.request({ ...input(kid), command: lessonCommand() })
+      if (delivered.state !== 'delivered') throw new Error('não entregue')
+
+      // A lista traz o começo da última mensagem, quem escreveu e se dá para retirar.
+      const list = await guardian.conversations(parent, kid.profileId, 0)
+      const [summary] = list.conversations
+      expect(summary).toMatchObject({
+        id: delivered.conversationId,
+        workflowStatus: 'waiting_teacher',
+        lastMessageRole: 'student',
+        lastMessageSequence: 1,
+        withdrawable: true,
+      })
+      expect(summary?.lastMessagePreview).toContain('Não entendi o pulo')
+      const seen = { expected: { lastMessageSequence: 1, workflowStatus: 'waiting_teacher' } }
+
+      // Terceiro e conversa de outra criança: 404 sem revelar.
+      expect(
+        await failure(guardian.withdraw(stranger, kid.profileId, delivered.conversationId, seen)),
+      ).toBe('CONTENT_NOT_FOUND')
+      const other = child()
+      const otherResult = await service.request({ ...input(other), command: generalCommand() })
+      if (otherResult.state !== 'delivered') throw new Error('não entregue')
+      expect(
+        await failure(guardian.withdraw(parent, kid.profileId, otherResult.conversationId, seen)),
+      ).toBe('CONTENT_NOT_FOUND')
+      // Estado que o responsável viu não é o de agora: 409 de versão, nada muda.
+      expect(
+        await failure(
+          guardian.withdraw(parent, kid.profileId, delivered.conversationId, {
+            expected: { lastMessageSequence: 2, workflowStatus: 'waiting_teacher' },
+          }),
+        ),
+      ).toBe('HELP_VERSION_CONFLICT')
+
+      // Duas abas ao mesmo tempo: uma retira, a outra recebe o conflito.
+      const results = await Promise.allSettled([
+        guardian.withdraw(parent, kid.profileId, delivered.conversationId, seen),
+        guardian.withdraw(parent, kid.profileId, delivered.conversationId, seen),
+      ])
+      const ok = results.filter((r) => r.status === 'fulfilled')
+      const refused = results.flatMap((r) =>
+        r.status === 'rejected' ? [(r.reason as { code?: string }).code] : [],
+      )
+      expect(ok).toHaveLength(1)
+      expect(refused).toEqual(['HELP_VERSION_CONFLICT'])
+      const withdrawn = ok[0]?.status === 'fulfilled' ? ok[0].value : null
+      expect(withdrawn).toMatchObject({
+        id: delivered.conversationId,
+        workflowStatus: 'resolved',
+        withdrawable: false,
+      })
+      const [thread] = await database.connection.db
+        .select()
+        .from(teacherThreads)
+        .where(eq(teacherThreads.id, delivered.conversationId))
+      expect(thread?.workflowStatus).toBe('resolved')
+      expect(thread?.lastMessageSequence).toBe(1)
+      const events = await database.connection.db
+        .select()
+        .from(helpRouteEvents)
+        .where(eq(helpRouteEvents.conversationId, delivered.conversationId))
+      const canceled = events.filter((event) => event.kind === 'canceled')
+      expect(canceled).toHaveLength(1)
+      expect(canceled[0]).toMatchObject({ actorKind: 'guardian', reason: 'guardian_withdrawn' })
+      // Retirar de novo: já está resolvida.
+      expect(
+        await failure(
+          guardian.withdraw(parent, kid.profileId, delivered.conversationId, {
+            expected: { lastMessageSequence: 1, workflowStatus: 'resolved' },
+          }),
+        ),
+      ).toBe('HELP_INVALID_STATE')
+
+      // A equipe já respondeu: não dá mais para retirar.
+      const answered = await service.request({ ...input(kid), command: lessonCommand() })
+      if (answered.state !== 'delivered') throw new Error('não entregue')
+      await database.connection.db.transaction(async (tx) => {
+        await assertCanonicalConversationSource(tx)
+        await appendStaffConversationMessage(
+          tx,
+          {
+            kind: 'learner_profile',
+            profileId: kid.profileId,
+            creatorAccountSnapshotId: kid.accountId,
+          },
+          {
+            subject: { kind: 'learner_profile', profileId: kid.profileId },
+            scope: { audience: 'kids', scopeKey: 'profile' },
+          },
+          {
+            id: randomUUID(),
+            conversationId: answered.conversationId,
+            body: 'Olha o passo 2.',
+            authorName: 'Equipe',
+          },
+          staffActor.userId,
+          now,
+        )
+        // A criança escreve de novo e a conversa volta a esperar a equipe.
+        await tx
+          .update(teacherThreads)
+          .set({ workflowStatus: 'waiting_teacher' })
+          .where(eq(teacherThreads.id, answered.conversationId))
+      })
+      const afterReply = await guardian.conversations(parent, kid.profileId, 0)
+      // A mesma aula volta à mesma conversa: a sequência é a de agora, não a do começo.
+      const replied = afterReply.conversations.find((c) => c.id === answered.conversationId)
+      expect(replied).toMatchObject({
+        lastMessageRole: 'teacher',
+        lastMessagePreview: 'Olha o passo 2.',
+        withdrawable: false,
+      })
+      expect(
+        await failure(
+          guardian.withdraw(parent, kid.profileId, answered.conversationId, {
+            expected: {
+              lastMessageSequence: replied?.lastMessageSequence ?? -1,
+              workflowStatus: 'waiting_teacher',
+            },
+          }),
+        ),
+      ).toBe('HELP_INVALID_STATE')
     })
 
     test('uma falha no recibo reverte mensagem, conversa, rota e evento juntos', async () => {

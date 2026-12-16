@@ -1,4 +1,5 @@
 import {
+  CUSTOMER_TICKET_QUEUES,
   KNOWLEDGE_AUDIENCES,
   KNOWLEDGE_PRODUCTS,
   TICKET_CATEGORIES,
@@ -25,6 +26,9 @@ const TICKET_STATUS = t.Union(TICKET_STATUSES.map((value) => t.Literal(value)))
 const TICKET_CATEGORY = t.Union(TICKET_CATEGORIES.map((value) => t.Literal(value)))
 
 const TICKET_PRIORITY = t.Union(TICKET_PRIORITIES.map((value) => t.Literal(value)))
+
+// Fila do cliente (lote 6): os três cartões "Falar com a equipe" da Ajuda adulta.
+const CUSTOMER_TICKET_QUEUE = t.Union(CUSTOMER_TICKET_QUEUES.map((value) => t.Literal(value)))
 
 // Área do aluno que abriu o chamado (espelha o `audience` do member-shell).
 const TICKET_PORTAL = t.Union(TICKET_PORTALS.map((value) => t.Literal(value)))
@@ -96,6 +100,7 @@ export const NoteBody = t.Object({
 // ── Portal do responsável ───────────────────────────────────────────────────
 export const CustomerTicketsQuery = t.Object({
   status: t.Optional(TICKET_STATUS),
+  queue: t.Optional(CUSTOMER_TICKET_QUEUE),
   limit: t.Optional(t.Numeric({ minimum: 1, maximum: 50 })),
   cursor: t.Optional(t.String({ minLength: 1, maxLength: 256 })),
 })
@@ -111,6 +116,9 @@ export const CustomerTicketCreateBody = t.Object({
   // Injetado pelo BFF a partir da config compilada do app (o cliente não escolhe).
   portal: t.Optional(TICKET_PORTAL),
   purpose: t.Optional(TICKET_PURPOSE),
+  // Lote 6: a fila escolhida no cartão. O serviço converte para purpose + category; se vier
+  // junto de purpose/category que apontam para outro lugar, 400 CUSTOMER_TICKET_QUEUE_MISMATCH.
+  queue: t.Optional(CUSTOMER_TICKET_QUEUE),
 })
 
 /**

@@ -7,7 +7,11 @@ import type {
   SettingsView as SharedSettingsView,
   TicketView as SharedTicketView,
 } from '@sistemazero/helpdesk-contracts'
-import { HANDOFF_REASONS, type PublicCitation } from '@sistemazero/helpdesk-contracts'
+import {
+  HANDOFF_REASONS,
+  type PublicCitation,
+  queueOfTicket,
+} from '@sistemazero/helpdesk-contracts'
 import type { GmailConnection } from '../domain/connection/gmail-connection'
 import type { KbArticle } from '../domain/kb/kb-article'
 import type { HelpdeskSettings } from '../domain/settings/settings'
@@ -128,6 +132,8 @@ export function toCustomerTicketView(ticket: Ticket): SharedCustomerTicketView {
     status: ticket.status,
     category: ticket.category,
     purpose: ticket.purpose,
+    // Lote 6 (16/12/2026): a fila do cliente é derivada, não gravada.
+    queue: queueOfTicket(ticket),
     lastMessageAt: ticket.lastMessageAt.toISOString(),
     messageCount: ticket.messageCount,
     createdAt: ticket.createdAt.toISOString(),

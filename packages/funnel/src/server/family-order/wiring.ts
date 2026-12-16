@@ -2,6 +2,8 @@ import type { Database } from '../../db/client'
 import type { GatewayClient } from '../../lib/gateway-client'
 import { createFamilyOrderService, type FamilyOrderService } from '../checkout-components'
 import { type AccountCourseCredit, createAccountCourseCredit } from './account-course-credit'
+import { type AccountExtra, createAccountExtra } from './account-extra'
+import { createExtraBaseBillingStore } from './account-extra-store'
 import { type AccountLibrary, createAccountLibrary } from './account-library'
 import { type AccountSubscribe, createAccountSubscribe } from './account-subscribe'
 import { createAnnualNoticeStore } from './annual-notice-store'
@@ -47,6 +49,7 @@ let earlyExits: EarlyExits | undefined
 let recurringRiders: RecurringRiders | undefined
 let accountCourseCredit: AccountCourseCredit | undefined
 let accountSubscribe: AccountSubscribe | undefined
+let accountExtra: AccountExtra | undefined
 let accountLibrary: AccountLibrary | undefined
 let workshopWithdrawals: WorkshopWithdrawals | undefined
 let workshopCancellations: WorkshopCancellations | undefined
@@ -146,6 +149,24 @@ export function familyAccountSubscribe(
     enabled: options.enabled,
   })
   return accountSubscribe
+}
+
+/** A criança extra depois de assinar pela conta do Família (Mesa da família, lote 6). */
+export function familyAccountExtra(
+  db: Database,
+  gateway: GatewayClient,
+  log: (msg: string, meta?: Record<string, unknown>) => void,
+  options: Readonly<{ enabled: boolean }>,
+): AccountExtra {
+  accountExtra ??= createAccountExtra({
+    family: gatewayFamilyAuthority(gateway),
+    catalog: gatewayFamilyPackageCatalog(gateway),
+    orders: familyOrderService(db, gateway, log),
+    billing: createExtraBaseBillingStore(db),
+    pix: gatewayPixCharges(gateway),
+    enabled: options.enabled,
+  })
+  return accountExtra
 }
 
 /** A desistência da turma exclusiva no prazo (CDC, art. 49): libera no Members e devolve. */

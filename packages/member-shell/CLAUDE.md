@@ -1,5 +1,24 @@
 # CLAUDE.md — @sistemazero/member-shell
 
+## Cancelar o recado já entregue (16/12/2026, Mesa da família, lote 6)
+
+`createGuardianHelpRoutes` ganhou `withdraw.POST` (params `{id, threadId}`): sessão gravável do
+responsável, ids UUID e corpo pelo `GuardianConversationWithdrawCommandSchema` (senão 400 sem
+rede), repassa a `/members/parents/children/:id/conversations/:threadId/withdraw` e confere a
+resposta pelo `GuardianConversationSummarySchema` (outra conversa = 503). Os 409 do Members
+(`HELP_VERSION_CONFLICT`, `HELP_INVALID_STATE`) passam com o código. No Família:
+`/api/familia/children/[id]/recados/[threadId]/cancelar`. Só o Família monta; o Kids não muda.
+Teste: `tests/guardian-help-withdraw-routes.test.ts`.
+
+## Filas do atendimento (16/12/2026, Mesa da família, lote 6)
+
+`routes/helpdesk.ts` repassa `queue` (opcional, `CUSTOMER_TICKET_QUEUES` do contrato) na lista
+(`?queue=`) e na criação; o Helpdesk converte em `purpose` + `category`. O
+`CustomerHelpdeskPortal` ganhou `initialQueue?`: abre direto o formulário com Canal e Categoria
+marcados pelo `customerTicketQueueTarget` (vence o `initialPurpose`); o envio segue mandando
+`purpose`/`category` como sempre. Sem a prop (o Kids), nada muda. `lib/customer-helpdesk.ts`
+reexporta rótulos, frases e o mapa das filas. Teste: `tests/customer-helpdesk-queue.test.tsx`.
+
 ## "Desenhar um novo" na gaveta da Cena Viva (16/12/2026)
 
 `use-studio-creation-libraries.ts`: os adaptadores do Pinta e do Molda ganharam `openEditor`, que

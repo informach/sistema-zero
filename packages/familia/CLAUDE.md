@@ -885,6 +885,15 @@ mensalidade, oferece "Retirar da mensalidade" com diálogo de confirmação.
   `/minha-familia/confirmar?next=/conta/compras` (`safeConfirmNext` agora aceita `/minha-familia`
   e `/conta`).
 - Testes: `tests/family-extras.test.ts` e `tests/family-extras-section.test.tsx`.
+- **Incluir uma criança extra depois de assinar (16/12/2026, Mesa da família, lote 6, sem tela):**
+  `POST /api/familia/conta/extras/cotacao` (`{extras: 1..3}`) e `.../extras/pedido` (corpo da
+  `FamilyAccountExtraOrderRequestSchema`) → `/funnel/internal/family-account/extra-quote|
+  extra-order` (`createFamilyExtraOrderRoutes`, composta como `familyExtraOrder`); o andamento é o
+  `/api/familia/conta/assinatura/estado`. Mesmas guardas da assinatura (sessão regular própria,
+  `x-sz-viewer` e `x-sz-session` do documento, corpo estrito, resposta conferida pelo Core). As
+  recusas `FAMILY_EXTRA_*` passam com o código e a frase do funil; `PARENT_REAUTH_REQUIRED` vira
+  "Por segurança, confirme que é você para incluir uma criança extra."; o 503 do pedido consulta
+  uma vez pela chave e pela cotação. Teste: `tests/family-extra-order.test.ts`.
 
 ## Crédito do curso para o outro adulto, em Conta › Compras (proposta Família, 04/12/2026)
 

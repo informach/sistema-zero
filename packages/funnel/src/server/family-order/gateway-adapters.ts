@@ -45,6 +45,7 @@ import {
   FamilyOrderConflictError,
   FamilyOrderValidationError,
   type FamilyPackageCatalog,
+  FamilyQuoteExpiredError,
   type LibraryDirectory,
   type MembersDelivery,
   OrderDependencyUnavailableError,
@@ -93,9 +94,17 @@ export function gatewayCatalogQuotes(gateway: GatewayClient): CatalogQuotes {
     },
     async claim(quoteId, input) {
       // A reserva devolve `{quote, claim}`; o preço vem da cotação persistida no Catalog.
+      const result = await gateway.claimFamilyQuote(quoteId, input)
+      // Cotação vencida tem nome próprio (a criança extra devolve o motivo à família); continua
+      // sendo um conflito para os outros pedidos.
+      if (
+        result.status === 409 &&
+        CatalogRefusalSchema.safeParse(result.body).data?.error.code === 'FAMILY_QUOTE_EXPIRED'
+      )
+        throw new FamilyQuoteExpiredError()
       return read(
         'catalog',
-        await gateway.claimFamilyQuote(quoteId, input),
+        result,
         z.object({ quote: FamilyPricingQuoteSchema }).transform((value) => value.quote),
       )
     },

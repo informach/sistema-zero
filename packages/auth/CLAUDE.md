@@ -1,5 +1,34 @@
 # CLAUDE.md — @sistemazero/auth
 
+## Visitas da equipe na área da criança e marcações das boas-vindas (16/12/2026, Mesa da família, lote 6)
+
+- **Registro de cada entrada da equipe na área da criança:** `SupportChildViewService.enter` grava
+  uma linha em `support_child_views` (migration `0064`, tabela nova: perfil com FK em cascata,
+  conta do responsável, operador real, `staff_name` = primeiro nome do operador no momento,
+  `entered_at`, `expires_at`; índice `(profile_id, entered_at)`) ANTES de emitir a sessão: sem a
+  linha, a equipe não entra (falha fechada; uma emissão que falhe depois deixa a tentativa
+  registrada). O `audit_logs` não servia sozinho (não tem "até quando" nem nome); o gateway também
+  passou a auditar a rota `auth-support-child-view` (`audit: {}`, ator real pelo `act.sub`,
+  criança no `target_id`). O log `auth.support.child_view.entered` continua.
+- **`GET /auth/parents/profiles/:id/support-views`** (`parent-support-views.routes.ts`, gateway
+  `auth-parent-support-views`, 60/min): só a sessão própria do responsável
+  (`resolveParentGatewaySession`; suporte, perfil e Kids recusados).
+  `DrizzleSupportChildViewRepository.recentForParent` relê a sessão (`readForCurrentParent`, RR
+  readonly) e exige guarda atual com `manage_consents` numa criança ativa `family_account` ou
+  `recovery_pending` (senão `PROFILE_NOT_FOUND`). Resposta `ParentSupportViewsSchema` do core:
+  `{profileId, views: [{at, until, staffName}]}`, até 5, mais recente primeiro, nunca e-mail nem
+  id da equipe.
+- **Boas-vindas:** `adult_public_identities.welcome_purposes text[]` (migration `0064`, check de 1 a
+  3 valores de `FAMILY_WELCOME_PURPOSES`). O `PUT /auth/me/public-identity` aceita
+  `welcomePurposes` (lista ordenada sem repetição, `FamilyWelcomePurposesSchema`; fora da lista,
+  repetida, vazia ou incoerente com o `welcomeAudience` enviado junto = 400). Com a lista, grava a
+  lista e o `welcomeAudience` derivado (`welcomeAudienceForPurposes`); só com o `welcomeAudience`
+  (o Família de antes), muda a resposta e mantém as marcações gravadas. O GET devolve
+  `welcomePurposes` só quando há marcações gravadas (o Família de antes confere estrito).
+- Provas: `tests/unit/support-child-view.test.ts`, o bloco "Mesa da família, lote 6" de
+  `tests/integration/http-server.test.ts` e dois casos "Mesa da família, lote 6" em
+  `tests/db/family-membership.test.ts` (opt-in, `FAMILY_IDENTITY_TEST_DATABASE_URL`).
+
 ## Um convite para várias crianças e o `acceptedAt` (16/12/2026, Mesa da família, lote 3)
 
 - **Emitir:** `POST /auth/profile-guardian-invitations` aceita `profileIds` (1 a 10, sem repetir) no
@@ -1758,7 +1787,8 @@ Decisão e texto aprovado: `docs/propostas/sistema-zero-familia-2026-12-03/supor
   (`DrizzleSupportChildViewRepository.allowed`) e emite uma família comum com
   `kids_context = { kind: 'support', sessionId }`, o operador em `impersonator_user_id`,
   `impersonation_writable = false`, a criança como perfil ativo e prazo de no máximo 30 minutos
-  (nunca além da família de suporte de origem). Sem tabela nova.
+  (nunca além da família de suporte de origem). Cada entrada fica em `support_child_views` (lote 6,
+  ver o topo).
 - `validateSession` roda a cada verificação de JWT (`validateKidsSession`), na renovação
   (`RefreshService.kidsSessionValid`), no escopo de aprendizagem (`learner-storage.repository`,
   `supportCaseId` = a própria sessão) e no controle de acesso (`access-identity`, só `read`).

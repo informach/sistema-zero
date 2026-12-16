@@ -3,10 +3,11 @@ import { and, desc, eq, inArray, sql } from 'drizzle-orm'
 import type { LearningConversationCursor } from '../../../domain/conversations/learning-conversation'
 import type { GuardianActionAuthorization } from '../../../domain/guardians/guardian-action-authorization'
 import { LearningConflictError } from '../../../domain/learning/learning.errors'
-import type {
-  GuardianConversationHeader,
-  GuardianConversationReader,
-} from '../../../domain/ports/guardian-conversation-reader.port'
+import type { GuardianConversationReader } from '../../../domain/ports/guardian-conversation-reader.port'
+import {
+  guardianConversationHeader,
+  readGuardianConversationContext,
+} from './conversation-lesson-context'
 import { assertCanonicalConversationSource } from './conversation-source-control'
 import type { Database } from './db'
 import { withGuardianSubjectRead } from './guardian-learning-read'
@@ -18,14 +19,6 @@ import { helpRequests, helpRoutes, learningConversations } from './schema'
 import { qualifyHelpRequest, toHelpRouteRecord } from './support-routing.repository'
 
 type Tx = Parameters<Parameters<Database['transaction']>[0]>[0]
-const header = (row: typeof learningConversations.$inferSelect): GuardianConversationHeader => ({
-  id: row.id,
-  title: row.title,
-  contextType: row.contextType,
-  workflowStatus: row.workflowStatus,
-  lastMessageAt: row.lastMessageAt,
-  createdAt: row.createdAt,
-})
 
 /** Communicate authority lasts through the complete read-only snapshot. Never marks the child's inbox. */
 export class DrizzleGuardianConversationReader implements GuardianConversationReader {
@@ -83,8 +76,9 @@ export class DrizzleGuardianConversationReader implements GuardianConversationRe
       for (const route of routes)
         if (route.subjectKind !== 'profile' || route.subjectId !== identity.profileId)
           throw new LearningConflictError()
+      const contexts = await readGuardianConversationContext(tx, visible)
       return {
-        conversations: visible.map(header),
+        conversations: visible.map((row) => guardianConversationHeader(row, contexts.get(row.id))),
         routes: new Map(routes.map((route) => [route.conversationId, toHelpRouteRecord(route)])),
         hasMore: rows.length > 50,
       }
@@ -107,8 +101,9 @@ export class DrizzleGuardianConversationReader implements GuardianConversationRe
           route.subjectId !== identity.profileId)
       )
         throw new LearningConflictError()
+      const contexts = await readGuardianConversationContext(tx, [conversation])
       return {
-        conversation: header(conversation),
+        conversation: guardianConversationHeader(conversation, contexts.get(conversation.id)),
         route: route ? toHelpRouteRecord(route) : null,
         ...page,
       }

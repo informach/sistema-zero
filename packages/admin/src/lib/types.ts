@@ -1637,6 +1637,8 @@ export interface HelpTutorialAdminSummaryView {
   title: string
   summary: string
   toolRef: string | null
+  /** Passo a passo ou pergunta (lote 6); um members anterior não manda. */
+  kind?: import('@sistemazero/core/help').HelpTutorialKind
   revision: number
   position: number
   /** O rascunho mudou depois da última publicação. */

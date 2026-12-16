@@ -223,7 +223,7 @@ export interface CatalogCourseView {
    */
   salesOfferRef?: string | null
   description?: string | null
-  /** Aulas publicadas; só no catálogo dos cursos para pais. */
+  /** Aulas publicadas: no catálogo dos cursos para pais e no do adulto (Mesa da família, lote 6). */
   lessonsCount?: number
   /** Criação do curso (ISO) — ordena o seletor por data; opcional p/ members antigo. */
   createdAt?: string

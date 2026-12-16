@@ -13,6 +13,7 @@ import {
   HELP_COLLECTION_TONES,
   HELP_SLUG_MAX,
   HELP_TOOL_REFS,
+  HELP_TUTORIAL_KINDS,
   HELP_TUTORIAL_STATUSES,
   HELP_VIDEO_PROVIDERS,
 } from '@sistemazero/core/help'
@@ -1949,6 +1950,7 @@ const HELP_SLUG = t.String({
 const HELP_COLLECTION_ICON = t.Union(HELP_COLLECTION_ICONS.map((icon) => t.Literal(icon)))
 const HELP_COLLECTION_TONE = t.Union(HELP_COLLECTION_TONES.map((tone) => t.Literal(tone)))
 const HELP_TOOL_REF = t.Union(HELP_TOOL_REFS.map((tool) => t.Literal(tool)))
+const HELP_TUTORIAL_KIND = t.Union(HELP_TUTORIAL_KINDS.map((kind) => t.Literal(kind)))
 const HELP_VIDEO_PROVIDER = t.Union(HELP_VIDEO_PROVIDERS.map((provider) => t.Literal(provider)))
 const HELP_STATUS = t.Union(HELP_TUTORIAL_STATUSES.map((status) => t.Literal(status)))
 const HELP_URL = t.String({ minLength: 1, maxLength: 2000, pattern: HTTP_URL_PATTERN })
@@ -1982,6 +1984,8 @@ export const HelpDocumentSchema = t.Object(
     ),
     steps: t.Array(HelpStepSchema, { maxItems: 60 }),
     related: t.Optional(t.Array(HELP_SLUG, { maxItems: 20 })),
+    // Lote 6 (16/12/2026): passo a passo ou pergunta. Ausente = passo a passo.
+    kind: t.Optional(HELP_TUTORIAL_KIND),
   },
   { additionalProperties: false },
 )

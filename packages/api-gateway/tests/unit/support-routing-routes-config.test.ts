@@ -40,6 +40,7 @@ test('recados do filho: só o responsável na área dos pais, nunca a criança',
     ['GET', `/members/parents/children/${ID}/conversations/${OTHER}`],
     ['GET', `/members/parents/children/${ID}/help-requests`],
     ['POST', `/members/parents/children/${ID}/help-requests/${OTHER}/cancel`],
+    ['POST', `/members/parents/children/${ID}/conversations/${OTHER}/withdraw`],
   ] as const) {
     const route = registry.resolve(method, path, 'v1')?.route
     expect(route?.service).toBe('members')
@@ -48,6 +49,22 @@ test('recados do filho: só o responsável na área dos pais, nunca a criança',
     if (method === 'POST') expect(route?.audit).toBeDefined()
     expect(kidsMayAccess(student(), path, method, ID)).toBe(false)
   }
+  // Mesa da família, lote 6: o cancelamento do pedido entregue tem rota própria, auditada.
+  const withdraw = registry.resolve(
+    'POST',
+    `/members/parents/children/${ID}/conversations/${OTHER}/withdraw`,
+    'v1',
+  )?.route
+  expect(withdraw?.id).toBe('members-parents-child-conversation-withdraw')
+  expect(withdraw?.maxBodyBytes).toBe(1_024)
+  expect(withdraw?.audit).toBeDefined()
+  expect(
+    registry.resolve(
+      'GET',
+      `/members/parents/children/${ID}/conversations/${OTHER}/withdraw`,
+      'v1',
+    ),
+  ).toBeUndefined()
 })
 
 test('equipe: rota do recado no curinga dos recados e resumo da fila só para a equipe', () => {

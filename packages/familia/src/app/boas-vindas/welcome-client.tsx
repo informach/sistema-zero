@@ -80,8 +80,11 @@ export function WelcomeClient({
   const [firstName, setFirstName] = useState(initialFirst)
   const [lastName, setLastName] = useState(initialLast)
   const [nickname, setNickname] = useState(identity?.nickname ?? '')
+  // A ordem do Set é a ordem em que a pessoa marcou; volta como o Auth guardou (lote 6).
   const [purposes, setPurposes] = useState<ReadonlySet<FamilyWelcomePurpose>>(() =>
-    purposesForWelcomeAudience(identity?.welcomeAudience ?? null),
+    identity?.welcomePurposes
+      ? new Set(identity.welcomePurposes)
+      : purposesForWelcomeAudience(identity?.welcomeAudience ?? null),
   )
   const audience = welcomeAudienceForPurposes(purposes)
   function toggle(value: FamilyWelcomePurpose) {
@@ -133,6 +136,7 @@ export function WelcomeClient({
           lastName: lastName.trim(),
           nickname: normalizeAdultNickname(nickname),
           welcomeAudience: audience,
+          ...(purposes.size > 0 ? { welcomePurposes: [...purposes] } : {}),
           expectedVersion: identity?.version ?? 0,
           requestId: crypto.randomUUID(),
         }),

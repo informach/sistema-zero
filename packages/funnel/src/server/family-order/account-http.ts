@@ -13,6 +13,7 @@ import {
   type FamilyAccountSessionAuthority,
 } from './account-authority'
 import type { AccountCourseCredit } from './account-course-credit'
+import type { AccountExtra } from './account-extra'
 import type { AccountLibrary } from './account-library'
 import type { AccountSubscribe } from './account-subscribe'
 import { familyOrderErrorResponse } from './http-errors'
@@ -59,7 +60,9 @@ export type AccountSession = Readonly<{ email: string | null }>
  * avulsa ("avulsos para não assinantes"): `library-offers` (a vitrine) e `library-quote` (a
  * cotação); o pedido e o estado são os da assinatura. Ingresso da oficina oficial (Etapa 4):
  * `workshop-quote` (reserva a vaga da criança e mostra o texto) e `workshop-order` (o pedido, Pix ou
- * cartão); o estado é o `subscribe-status`.
+ * cartão); o estado é o `subscribe-status`. Criança extra depois de assinar (Mesa da família, lote
+ * 6): `extra-quote` e `extra-order`, só para quem paga a assinatura e com login recente; o estado é
+ * o `subscribe-status`.
  */
 export function familyAccountActions(
   deps: Readonly<{
@@ -81,10 +84,14 @@ export function familyAccountActions(
     library: Pick<AccountLibrary, 'offersForAccount' | 'quoteForAccount'>
     /** A desistência da turma exclusiva no prazo (ausente: a ação não existe). */
     withdrawals?: Pick<WorkshopWithdrawals, 'withdrawForAccount'>
+    /** A criança extra depois de assinar (ausente: as ações não existem). */
+    extra?: Pick<AccountExtra, 'quoteForAccount' | 'orderForAccount'>
   }>,
 ): Readonly<Record<string, FamilyAccountAction>> {
   const benefit = 'Confirme sua identidade para mudar a autorização do crédito do curso.'
   const withdrawals = deps.withdrawals
+  const extra = deps.extra
+  const extraReauth = 'Confirme sua identidade para incluir uma criança extra.'
   return {
     'recurring-riders': {
       run: (accountId, _body, authority) => deps.riders.listForAccount(accountId, authority),
@@ -161,6 +168,27 @@ export function familyAccountActions(
             reauthMessage: 'Para desistir da turma, entre de novo na sua conta.',
             run: (accountId: string, body: unknown, authority: CurrentFamilyAccountAuthority) =>
               withdrawals.withdrawForAccount(accountId, body, authority),
+          } satisfies FamilyAccountAction,
+        }
+      : {}),
+    // A criança extra depois de assinar: muda o que a família paga (agora e, na mensal, nas
+    // próximas mensalidades); só com login recente, inclusive para cotar.
+    ...(extra
+      ? {
+          'extra-quote': {
+            reauthMessage: extraReauth,
+            run: (accountId: string, body: unknown, authority: CurrentFamilyAccountAuthority) =>
+              extra.quoteForAccount(accountId, body, authority),
+          } satisfies FamilyAccountAction,
+          'extra-order': {
+            reauthMessage: extraReauth,
+            maxBodyBytes: 8 * 1024,
+            run: (
+              accountId: string,
+              body: unknown,
+              authority: CurrentFamilyAccountAuthority,
+              session: AccountSession,
+            ) => extra.orderForAccount(accountId, body, session.email, authority),
           } satisfies FamilyAccountAction,
         }
       : {}),

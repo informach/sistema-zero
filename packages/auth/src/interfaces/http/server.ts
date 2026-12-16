@@ -137,6 +137,7 @@ import { parentLearnerDirectoryRoutes } from './routes/parent-learner-directory.
 import { parentProfileDetailsRoutes } from './routes/parent-profile-details.routes'
 import { parentReportDeliveryRoutes } from './routes/parent-report-delivery.routes'
 import { parentReportGamesRoutes } from './routes/parent-report-games.routes'
+import { parentSupportViewsRoutes } from './routes/parent-support-views.routes'
 import { pensaParticipantFactsRoutes } from './routes/pensa-participant-facts.routes'
 import { profileAffiliationsRoutes } from './routes/profile-affiliations.routes'
 import {
@@ -372,6 +373,15 @@ export function createServer(deps: HttpDeps) {
       app.use(
         parentConsentsRoutes({
           service: deps.consents,
+          internalToken: deps.env.AUTH_INTERNAL_TOKEN,
+        }),
+      )
+    // Mesa da família, lote 6: as últimas entradas da equipe na área da criança.
+    if (deps.supportChildView)
+      app.use(
+        parentSupportViewsRoutes({
+          service: deps.familyManagement.guardians,
+          views: deps.supportChildView,
           internalToken: deps.env.AUTH_INTERNAL_TOKEN,
         }),
       )

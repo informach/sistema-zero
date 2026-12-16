@@ -208,4 +208,45 @@ describe.skipIf(!testDatabaseUrl)('Drizzle do Como fazer no Postgres real', () =
     expect((await tutorials.listPublished()).map((t) => t.slug)).toContain(slug)
     expect((await tutorials.listAll({ q: 'IMPORTADO' })).map((t) => t.slug)).toEqual([slug])
   })
+  // Lote 6 (16/12/2026): o tipo do tutorial mora no jsonb, sem coluna; ida e volta no banco.
+  test('o tipo do tutorial (pergunta) volta igual do jsonb do rascunho e do publicado', async () => {
+    const collections = new DrizzleHelpCollectionRepository(conn.db)
+    const tutorials = new DrizzleHelpTutorialRepository(conn.db)
+    const now = new Date('2026-12-16T12:00:00.000Z')
+    const colecao = await collections.create({
+      id: randomUUID(),
+      slug: `conta-${randomUUID().slice(0, 8)}`,
+      title: 'Conta e acesso',
+      description: '',
+      icon: 'user',
+      tone: 'marca',
+      position: 0,
+      now,
+    })
+    const pergunta: HelpTutorialDocument = { ...documento, kind: 'pergunta' }
+    const criado = await tutorials.create({
+      id: randomUUID(),
+      slug: `pergunta-${randomUUID().slice(0, 8)}`,
+      collectionId: colecao.id,
+      draft: pergunta,
+      position: 0,
+      actorId: null,
+      now,
+    })
+    expect((await tutorials.findById(criado.id))?.draft.kind).toBe('pergunta')
+    await tutorials.setStatus(
+      criado.id,
+      criado.revision,
+      {
+        status: 'published',
+        published: pergunta,
+        publishedSearchText: buildHelpSearchText(pergunta),
+        publishedAt: now,
+      },
+      null,
+      now,
+    )
+    const lido = (await tutorials.listPublished()).find((t) => t.id === criado.id)
+    expect(lido?.published?.kind).toBe('pergunta')
+  })
 })

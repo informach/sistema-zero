@@ -155,6 +155,44 @@ describe('boas-vindas do adulto', () => {
     }
   })
 
+  test('lote 6: as marcações vão ao Auth na ordem marcada, com a resposta derivada delas', async () => {
+    const bodies: unknown[] = []
+    const route = createWelcomeRoute({
+      getSession: async () => adult,
+      updateName: async () => ({ status: 200, body: {} }),
+      saveIdentity: async (body) => {
+        bodies.push(body)
+        return {
+          status: 200,
+          body: {
+            ...identity,
+            welcomeAudience: 'me_and_child_now',
+            welcomePurposes: ['criar', 'acompanhar'],
+          },
+        }
+      },
+    })
+    const response = await route.POST(
+      request({ welcomeAudience: 'me_and_child_now', welcomePurposes: ['criar', 'acompanhar'] }),
+    )
+    expect(response.status).toBe(200)
+    expect(((await response.json()) as { next: string }).next).toBe('/minha-familia/criancas/nova')
+    expect(bodies).toEqual([
+      {
+        nickname: 'Lua Criadora',
+        welcomeAudience: 'me_and_child_now',
+        welcomePurposes: ['criar', 'acompanhar'],
+        expectedVersion: 0,
+        requestId: '77777777-aaaa-4777-8777-777777777777',
+      },
+    ])
+    for (const welcomePurposes of [['criar', 'criar'], ['jogar'], []]) {
+      const { route: refused, saveIdentity } = setup()
+      expect((await refused.POST(request({ welcomePurposes }))).status).toBe(400)
+      expect(saveIdentity).not.toHaveBeenCalled()
+    }
+  })
+
   test('o próximo passo segue só a resposta', () => {
     expect(welcomeDestination('just_me')).toBe('/')
     expect(welcomeDestination('child_later')).toBe('/')

@@ -1,3 +1,4 @@
+import { queueOfTicket } from '@sistemazero/helpdesk-contracts'
 import type { GmailConnection } from '../../src/domain/connection/gmail-connection'
 import type { ConnectionRepository } from '../../src/domain/ports/connection-repository.port'
 import type {
@@ -506,6 +507,7 @@ export class InMemoryCustomerTicketRepository implements CustomerTicketRepositor
     const all = [...this.tickets.rows.values()]
       .filter((ticket) => this.owns(ticket, filter))
       .filter((ticket) => !filter.status || ticket.status === filter.status)
+      .filter((ticket) => !filter.queue || queueOfTicket(ticket) === filter.queue)
       .sort(
         (a, b) => b.lastMessageAt.getTime() - a.lastMessageAt.getTime() || a.id.localeCompare(b.id),
       )

@@ -1,5 +1,6 @@
 import { randomUUID } from 'node:crypto'
-import { and, asc, count, desc, eq, gt, isNull, lt, or, sql } from 'drizzle-orm'
+import { customerTicketQueueConditions } from '@sistemazero/helpdesk-contracts'
+import { and, asc, count, desc, eq, gt, inArray, isNull, lt, or, sql } from 'drizzle-orm'
 import { ConcurrencyConflictError } from '../../../domain/helpdesk-errors'
 import type {
   CustomerTicketOwner,
@@ -173,7 +174,7 @@ export class DrizzleCustomerTicketRepository implements CustomerTicketRepository
     items: (typeof tickets.$inferSelect)[]
     total: number
   }> {
-    const owned = this.ownedWhere(filter, filter.status)
+    const owned = and(this.ownedWhere(filter, filter.status), queueWhere(filter.queue))
     const afterCursor = filter.cursor
       ? or(
           lt(tickets.lastMessageAt, filter.cursor.lastMessageAt),
@@ -331,4 +332,19 @@ export class DrizzleCustomerTicketRepository implements CustomerTicketRepository
     if (!ticket || !message) throw new ConcurrencyConflictError('Resultado do comando indisponível')
     return { ticket, message }
   }
+}
+
+/** Lote 6: a fila do cliente como condição de colunas (mesma régua de `queueOfTicket`). */
+function queueWhere(queue: CustomerTicketsFilter['queue']) {
+  if (!queue) return undefined
+  return or(
+    ...customerTicketQueueConditions(queue).map((condition) =>
+      condition.categories === null
+        ? eq(tickets.purpose, condition.purpose)
+        : and(
+            eq(tickets.purpose, condition.purpose),
+            inArray(tickets.category, [...condition.categories]),
+          ),
+    ),
+  )
 }

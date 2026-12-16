@@ -3,6 +3,7 @@ import { readFileSync } from 'node:fs'
 import {
   AcceptFamilyAdultInvitationSchema,
   AdultPublicIdentitiesRequestSchema,
+  AdultPublicIdentityViewSchema,
   FAMILY_PARTICIPATION_TERMS_VERSION,
   FAMILY_REPLACEMENT_COOLDOWN_DAYS,
   familyReplacementAvailableAt,
@@ -92,6 +93,40 @@ describe('comandos da pertença familiar', () => {
       requestId: uuid,
     })
     expect(parsed.nickname).toBe('Leo Pai')
+  })
+
+  test('lote 6: as marcações das boas-vindas vão em ordem, sem repetir e coerentes com a resposta', () => {
+    const base = { expectedVersion: 0, requestId: uuid }
+    const parsed = UpdateAdultPublicIdentitySchema.parse({
+      ...base,
+      welcomePurposes: ['criar', 'acompanhar'],
+    })
+    expect(parsed.welcomePurposes).toEqual(['criar', 'acompanhar'])
+    expect(
+      UpdateAdultPublicIdentitySchema.safeParse({
+        ...base,
+        welcomePurposes: ['acompanhar', 'aprender'],
+        welcomeAudience: 'me_and_child_now',
+      }).success,
+    ).toBe(true)
+    for (const wrong of [
+      { welcomePurposes: [] },
+      { welcomePurposes: ['criar', 'criar'] },
+      { welcomePurposes: ['jogar'] },
+      { welcomePurposes: ['aprender', 'criar', 'acompanhar', 'aprender'] },
+      { welcomePurposes: ['criar'], welcomeAudience: 'me_and_child_now' },
+    ])
+      expect(UpdateAdultPublicIdentitySchema.safeParse({ ...base, ...wrong }).success).toBe(false)
+    const view = { nickname: null, welcomeAudience: null, nicknameModerated: false, version: 0 }
+    // Sem marcações gravadas o Auth não manda o campo: o Família de antes segue lendo.
+    expect(AdultPublicIdentityViewSchema.safeParse(view).success).toBe(true)
+    expect(
+      AdultPublicIdentityViewSchema.parse({
+        ...view,
+        welcomeAudience: 'just_me',
+        welcomePurposes: ['criar', 'aprender'],
+      }).welcomePurposes,
+    ).toEqual(['criar', 'aprender'])
   })
 
   test('o convite normaliza o e-mail', () => {
