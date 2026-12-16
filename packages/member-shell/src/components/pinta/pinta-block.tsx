@@ -49,6 +49,7 @@ import {
 } from '../../lib/pinta-lesson-document'
 import { resolvePintaSeed } from '../../lib/pinta-seed'
 import type { PintaBlock, PintaStateView, PintaSubmissionResultView } from '../../lib/types'
+import { EsperaDaFaixa, NaoAbriuDaFaixa } from '../estados/estados-da-faixa'
 import { useLessonCopy } from '../lesson-copy-context'
 import {
   LessonDraftStatus,
@@ -617,17 +618,25 @@ export function PintaBlockView({
         )}
       >
         {loadError ? (
-          <div className="flex h-full flex-col items-center justify-center gap-3 p-6 text-center text-sm text-muted-foreground">
-            <p>Não consegui abrir o seu desenho.</p>
-            <Button
-              type="button"
-              size="sm"
-              variant="outline"
-              onClick={() => setLoadAttempt((attempt) => attempt + 1)}
-            >
-              Tentar novamente
-            </Button>
-          </div>
+          <NaoAbriuDaFaixa
+            ferramenta="pinta"
+            titulo="Seu desenho não abriu"
+            detalhe="Ele continua guardado."
+            tentarDeNovo={() => setLoadAttempt((attempt) => attempt + 1)}
+            padrao={
+              <div className="flex h-full flex-col items-center justify-center gap-3 p-6 text-center text-sm text-muted-foreground">
+                <p>Não consegui abrir o seu desenho.</p>
+                <Button
+                  type="button"
+                  size="sm"
+                  variant="outline"
+                  onClick={() => setLoadAttempt((attempt) => attempt + 1)}
+                >
+                  Tentar novamente
+                </Button>
+              </div>
+            }
+          />
         ) : ready && PintaLesson && persistence && initialDocument ? (
           <PintaLesson
             presentation={creatorPresentation.presentation}
@@ -640,9 +649,15 @@ export function PintaBlockView({
             allowTools={content.allowTools}
           />
         ) : (
-          <div className="flex h-full items-center justify-center gap-2 text-sm text-muted-foreground">
-            <Spinner /> Abrindo o seu desenho...
-          </div>
+          <EsperaDaFaixa
+            ferramenta="pinta"
+            zappy
+            padrao={
+              <div className="flex h-full items-center justify-center gap-2 text-sm text-muted-foreground">
+                <Spinner /> Abrindo o seu desenho...
+              </div>
+            }
+          />
         )}
       </div>
 

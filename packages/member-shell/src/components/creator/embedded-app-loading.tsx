@@ -1,4 +1,5 @@
 import type { JSX } from 'react'
+import { EsperaDaFaixa, type FerramentaDoEstado } from '../estados/estados-da-faixa'
 
 /**
  * ⚠️ ESTE ARQUIVO É O CONTRATO da espera dos apps embarcados (Pensa, Pinta,
@@ -43,29 +44,47 @@ export const EMBEDDED_STUDIO_FRAME = 'min-h-[34rem] w-full flex-1 overflow-hidde
  * `h-full` + `flex-1` juntos de propósito: preenche tanto na moldura bloco do
  * Estúdio quanto na coluna flex do Pensa/Pinta, sem precisar de variante.
  */
-export function EmbeddedAppLoadingBody({ label }: { label: string }): JSX.Element {
+export function EmbeddedAppLoadingBody({
+  label,
+  ferramenta,
+}: {
+  label: string
+  /**
+   * De quem é a espera. Na Faísca (Kids), a espera vira a peça da faixa ("Abrindo o Pinta", a
+   * figura e os pontinhos, `EsperaDaFaixa`); nas outras faixas, o `label` de sempre. A rota e o
+   * client passam a MESMA ferramenta, senão as duas esperas ficam diferentes.
+   */
+  ferramenta?: FerramentaDoEstado
+}): JSX.Element {
   return (
-    <div
-      aria-busy="true"
-      className="grid h-full flex-1 place-items-center text-muted-foreground text-sm"
-    >
-      {label}
-    </div>
+    <EsperaDaFaixa
+      ferramenta={ferramenta}
+      padrao={
+        <div
+          aria-busy="true"
+          className="grid h-full flex-1 place-items-center text-muted-foreground text-sm"
+        >
+          {label}
+        </div>
+      }
+    />
   )
 }
 
 /** Moldura + miolo: é o corpo inteiro de um `loading.tsx` de rota embarcada. */
 export function EmbeddedAppLoading({
   label,
+  ferramenta,
   frame = EMBEDDED_APP_FRAME,
 }: {
   label: string
+  ferramenta?: FerramentaDoEstado
   /** Passe `EMBEDDED_STUDIO_FRAME` na rota do Estúdio (ver acima). */
   frame?: string
 }): JSX.Element {
   return (
     <div className={frame}>
-      <EmbeddedAppLoadingBody label={label} />
+      <EmbeddedAppLoadingBody label={label} ferramenta={ferramenta} />
     </div>
   )
 }

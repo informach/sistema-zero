@@ -9,5 +9,11 @@ import { EMBEDDED_STUDIO_FRAME, EmbeddedAppLoading } from '@/components/kids/emb
  * troca aparece como um piscar. Não duplique as classes aqui.
  */
 export default function EstudioLoading() {
-  return <EmbeddedAppLoading label="Carregando o Estúdio…" frame={EMBEDDED_STUDIO_FRAME} />
+  return (
+    <EmbeddedAppLoading
+      label="Carregando o Estúdio…"
+      ferramenta="estudio"
+      frame={EMBEDDED_STUDIO_FRAME}
+    />
+  )
 }

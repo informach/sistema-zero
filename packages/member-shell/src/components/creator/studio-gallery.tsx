@@ -14,7 +14,9 @@ const Editor = lazy(async () => ({
 
 export function StudioEditor(props: StudioEditorProps) {
   return (
-    <Suspense fallback={<EmbeddedAppLoadingBody label="Carregando o Estúdio…" />}>
+    <Suspense
+      fallback={<EmbeddedAppLoadingBody label="Carregando o Estúdio…" ferramenta="estudio" />}
+    >
       <Editor {...props} />
     </Suspense>
   )

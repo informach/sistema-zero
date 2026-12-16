@@ -1,5 +1,15 @@
 # CLAUDE.md — @sistemazero/member-shell
 
+## Os estados no jeito da faixa (16/12/2026)
+
+`components/estados/estados-da-faixa.tsx`: `EsperaDaFaixa` e `NaoAbriuDaFaixa` desenham o `padrao`
+de sempre, a não ser que quem hospeda dê peças pelo `EstadosDaFaixaProvider` (só o Kids, para a
+Faísca; CLAUDE.md de lá). `EmbeddedAppLoadingBody`/`EmbeddedAppLoading` ganharam `ferramenta` (a
+rota e o client passam a mesma), e as falhas dos editores e a espera e a falha dos blocos Pinta,
+Molda, Pensa e Estúdio da aula passam por elas. O arquivo da espera continua sem `'use client'`. O
+Estúdio da aula só usa a peça quando não há cópia a recuperar. Sem o provedor (Família, Escola,
+testes), nada muda.
+
 ## Transcrição da aula, "Ouvir" e dúvida do curso (16/12/2026, Mesa da família, lote 4)
 
 - Cliente: `members.getLessonTranscripts(slug, lessonId, {parents?})` e

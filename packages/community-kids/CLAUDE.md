@@ -1,5 +1,32 @@
 # CLAUDE.md — @sistemazero/community-kids
 
+## Os estados da Faísca: espera, falha e vazio (16/12/2026)
+
+- Canvas "Estados da Faísca: carregando, falha e vazio" (artifact 1t5kPR3mT9q13eN72TsHiz). Peças em
+  `components/kids/faisca/faisca-estados.tsx`: `FaiscaEspera` (a figura da ferramenta flutuando ou o
+  Zappy falando, "Abrindo o Pinta" com o Ouvir e três pontinhos; aparece depois de 0,4 s pelo CSS
+  `.fx-espera`; aos 8 s, "Está demorando um pouco." com "Tentar de novo" e "Chamar um adulto"),
+  `FaiscaNaoAbriu`, `FaiscaPedacoNaoVeio` (cartão com botão de verdade; sem `tentarDeNovo`, relê a
+  página) e `FaiscaVazio`. Frases por ferramenta em `FERRAMENTA_DO_ESTADO`. CSS no fim de `faisca.css`
+  (parado com menos movimento). `ChameUmAdulto` ganhou `branco`.
+- **Como o member-shell chega nelas:** `EstadosDaFaixaKids` (`components/kids/faixa/estados-da-faixa-kids.tsx`)
+  embrulha o `{children}` do `(app)/layout.tsx` e entrega ao contexto do member-shell
+  (`EsperaDaFaixa`/`NaoAbriuDaFaixa`) peças que perguntam a faixa a `useFaixaDosEstados()`: na aula,
+  a do `FaixaDaAula` (o `lesson-player-client` passa a `visual` das ferramentas); fora dela, a da raiz
+  (`data-sz-faixa-plataforma`, pelo `useSyncExternalStore`). ⚠️ No servidor e na primeira pintura não
+  há faixa: a espera de sempre aparece até o menu marcar a raiz (sem erro de hidratação). Só a
+  Faísca muda; as outras faixas veem o `padrao`.
+- Onde entra: a espera dos cinco editores (rota e client, `ferramenta` no `EmbeddedAppLoading*`), a
+  falha deles, a espera e a falha dos blocos de criar da aula (com o Zappy), "Abrindo a atividade"
+  (`ferramenta="jogo"`), `(app)/error.tsx` e `KidsAccessUnavailable` ("Esta tela não abriu"), o
+  Início e o Criar ("Uma parte não veio agora.", "Suas criações não vieram agora."), os Recados e o
+  Mural (botão "Tentar de novo" em todas as faixas) e a trilha vazia (`FaiscaVazio` com "Chamar um
+  adulto"). O 404 e o `global-error` não sabem a faixa: frase curta, Zappy e um botão grande para todos.
+- ⚠️ O Ouvir dos estados só lê frases fixas (vão ao serviço de voz); nunca nome de criação.
+- Fica para depois: o selo de salvar da aula, os esqueletos no jeito da Faísca, o recado do baú da
+  trilha (toast), `kids-pensa-unavailable` e `help-unavailable`.
+- Testes: `tests/faisca-estados.test.tsx` e `tests/embedded-app-loading.test.tsx`.
+
 ## O Criar da Faísca (16/12/2026, guiado pelo guia de perfis pedagógicos)
 
 - `/criar` da Faísca tem ramo próprio (`visual === 'faisca'` em `app/(app)/criar/page.tsx`); o

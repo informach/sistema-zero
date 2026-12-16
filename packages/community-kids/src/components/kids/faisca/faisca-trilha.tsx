@@ -19,6 +19,7 @@ import { TrackChest } from '../band-tracks/track-chest'
 import { UnitAnimationThumb } from '../band-tracks/unit-animation'
 import type { TrailArtSide } from '../trail-layout'
 import { TrailUnitBody } from '../trail-unit-body'
+import { FaiscaVazio } from './faisca-estados'
 import { corDa, FaiscaEstrelas } from './faisca-parts'
 
 /**
@@ -298,9 +299,14 @@ export function FaiscaTrilha({
       >
         <div className="min-w-0">
           {!track.items.length ? (
-            <p className="kids-carta p-6 font-bold text-lg">
-              Ainda não há etapas nesta trilha. Peça ajuda a um adulto.
-            </p>
+            compacta ? (
+              <p className="kids-carta p-6 font-bold text-lg">
+                Ainda não há etapas nesta trilha. Peça ajuda a um adulto.
+              </p>
+            ) : (
+              // Estados da Faísca (16/12/2026): o vazio com o Zappy, o Ouvir e "Chamar um adulto".
+              <FaiscaVazio frase="Esta trilha ainda está vazia." adulto />
+            )
           ) : view === 'path' ? (
             <Caminho
               track={track}

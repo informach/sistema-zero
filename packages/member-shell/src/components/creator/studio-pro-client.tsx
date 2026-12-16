@@ -326,7 +326,7 @@ function StudioProClientSession({
           />
         </mod.StudioHostChromeProvider>
       ) : (
-        <EmbeddedAppLoadingBody label="Carregando o Estúdio…" />
+        <EmbeddedAppLoadingBody label="Carregando o Estúdio…" ferramenta="estudio" />
       )}
     </div>
   )

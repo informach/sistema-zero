@@ -24,6 +24,13 @@ const telas = [
   ['aula-isso', '/aula?band=faisca&state=isso'],
   ['aula-quase', '/aula?band=faisca&state=quase'],
   ['aula-fim', '/aula?band=faisca&state=fim'],
+  ['estados-espera', '/estados?band=faisca&state=espera'],
+  ['estados-aula', '/estados?band=faisca&state=aula'],
+  ['estados-demorando', '/estados?band=faisca&state=demorando'],
+  ['estados-nao-abriu', '/estados?band=faisca&state=nao-abriu'],
+  ['estados-pedaco', '/estados?band=faisca&state=pedaco'],
+  ['estados-vazio', '/estados?band=faisca&state=vazio'],
+  ['estados-vazio-galeria', '/estados?band=faisca&state=vazio-galeria'],
 ].filter(([nome]) => !only.length || only.some((o) => nome.includes(o)))
 await runKidsComponentBrowser(
   {
@@ -42,6 +49,9 @@ await runKidsComponentBrowser(
         await page.goto(`${origin}${rota}`)
         await page.locator('main[data-ready]').waitFor()
         await assertFonts()
+        // A espera diz que está demorando aos 8 s (`ESPERA_DEMORANDO_MS`).
+        if (nome === 'estados-demorando')
+          await page.locator('[data-faisca-estado="demorando"]').waitFor({ timeout: 15_000 })
         await page
           .locator('main img')
           .evaluateAll((images) => Promise.all(images.map((image) => image.decode())))

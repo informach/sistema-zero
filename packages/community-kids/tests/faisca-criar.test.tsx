@@ -121,14 +121,14 @@ describe('a tela', () => {
     ).toBeTruthy()
   })
 
-  test('as criações não carregaram: o recado diz que continuam guardadas', () => {
+  test('as criações não vieram: o recado diz que continuam guardadas', () => {
     for (const props of [
       { criacoes: null, completo: false },
       { criacoes: [], completo: false },
     ]) {
       const view = renderCriar(props)
       expect(view.getByRole('status').textContent).toContain(
-        'Suas criações não carregaram agora. Elas continuam guardadas.',
+        'Suas criações não vieram agora. Elas continuam guardadas.',
       )
       expect(view.getByRole('button', { name: 'Tentar de novo' })).toBeTruthy()
       cleanup()

@@ -30,6 +30,7 @@ import {
   type MoldaPersistenceLike,
 } from '../../lib/molda-cloud-persistence'
 import { createCloudMirroredPintaPersistence } from '../../lib/pinta-cloud-persistence'
+import { NaoAbriuDaFaixa } from '../estados/estados-da-faixa'
 import { EMBEDDED_APP_FRAME, EmbeddedAppLoadingBody } from './embedded-app-loading'
 import { useFocusMode } from './focus-mode'
 import { type MoldaGuidePersistence, MoldaMissionGuide } from './molda-mission-guide'
@@ -402,20 +403,26 @@ export function MoldaClient({
     // invisível em vez de um piscar.
     <div className={EMBEDDED_APP_FRAME}>
       {loadError ? (
-        <div className="grid flex-1 place-items-center p-6 text-center">
-          <div className="flex max-w-sm flex-col items-center gap-3">
-            <p className="font-semibold">Não consegui carregar o Molda.</p>
-            <button
-              type="button"
-              onClick={() => void loadMolda()}
-              className="inline-flex min-h-11 items-center gap-2 rounded-full bg-primary px-4 font-bold text-primary-foreground"
-            >
-              <RefreshCw className="size-4" /> Tentar de novo
-            </button>
-          </div>
-        </div>
+        <NaoAbriuDaFaixa
+          ferramenta="molda"
+          tentarDeNovo={() => void loadMolda()}
+          padrao={
+            <div className="grid flex-1 place-items-center p-6 text-center">
+              <div className="flex max-w-sm flex-col items-center gap-3">
+                <p className="font-semibold">Não consegui carregar o Molda.</p>
+                <button
+                  type="button"
+                  onClick={() => void loadMolda()}
+                  className="inline-flex min-h-11 items-center gap-2 rounded-full bg-primary px-4 font-bold text-primary-foreground"
+                >
+                  <RefreshCw className="size-4" /> Tentar de novo
+                </button>
+              </div>
+            </div>
+          }
+        />
       ) : mod === null ? (
-        <EmbeddedAppLoadingBody label="Carregando o Molda…" />
+        <EmbeddedAppLoadingBody label="Carregando o Molda…" ferramenta="molda" />
       ) : taskId && handoff.status !== 'success' ? (
         <div className="grid flex-1 place-content-center gap-4 p-6">
           <p role="status">{handoff.error ?? 'Buscando o Guia do Pensa…'}</p>
