@@ -47,6 +47,8 @@ bolinha de cada criança no menu do Família.
 - ⚠️ Módulos PUROS, sem nenhum import: entram na janela leve de criação da Cena Viva e no motor
   (o teste `cenaVivaStartSpeech.test.ts` do studio confere). O `id` de cada figura é o `pronta:<id>`
   dos projetos salvos e o `figura:<id>` dos quadros do Pensa: nunca renomear.
+- Os personagens olham para a DIREITA (16/12/2026, "olhos para o lado"): o bloco Virar da Cena
+  Viva espelha a figura e precisa que ela tenha um lado. Personagem novo segue a regra.
 
 ## `pensa/faisca.ts`: as ações e a história da Faísca (15/12/2026)
 

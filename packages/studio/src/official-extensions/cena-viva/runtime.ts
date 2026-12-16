@@ -18,9 +18,21 @@ import { CENA_VIVA_3D_VARIANT } from './variant'
  * linguagem. Duas variantes: o palco 2D (script clássico) e o palco 3D (script de módulo, com o
  * `import` do three e o carregador de modelos compartilhado dos runtimes 3D).
  */
-const readyArt = Object.fromEntries(CENA_READY_ART.map((art) => [art.value, svgDataUrl(art.svg)]))
+/**
+ * O endereço de imagem da arte pronta DENTRO do motor, mais curto que o `svgDataUrl` (16/12/2026,
+ * "olhos para o lado"): aspas simples no lugar das duplas (o JSON as escreveria como `\"`) e só
+ * `%`, `#`, `<`, `>` e o espaço em código. A imagem é a mesma; o motor leva ~3.700 caracteres a
+ * menos. Arte com aspas simples (nenhuma hoje) volta ao `svgDataUrl`.
+ */
+export function cenaRuntimeArtUrl(svg: string): string {
+  if (svg.includes("'")) return svgDataUrl(svg)
+  return `data:image/svg+xml;charset=utf-8,${svg.replace(/"/g, "'").replace(/[%#<> ]/g, encodeURIComponent)}`
+}
+const readyArt = Object.fromEntries(
+  CENA_READY_ART.map((art) => [art.value, cenaRuntimeArtUrl(art.svg)]),
+)
 const readyArt2 = Object.fromEntries(
-  CENA_READY_ART.flatMap((art) => (art.svg2 ? [[art.value, svgDataUrl(art.svg2)]] : [])),
+  CENA_READY_ART.flatMap((art) => (art.svg2 ? [[art.value, cenaRuntimeArtUrl(art.svg2)]] : [])),
 )
 const faces = {
   feliz: CENA_ICONS.feliz,

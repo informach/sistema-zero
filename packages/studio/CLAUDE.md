@@ -38,9 +38,18 @@ peça do Molda pelo grupo `facing` (`scale.x = -1`, de frente para a câmera). S
 quem age (como o Trocar pose). Entrou no pacote essencial da Faísca e do Explorador sem subir a
 versão: o congelamento do members une as listas da mesma versão (`onConflictDoUpdate`), então
 bloco novo chega a quem já tinha o pacote; TIRAR um bloco exige versão nova. Catraca do 2D: 72.589
-(teto 73.150). ⚠️ O Zappy e as artes prontas olham de frente e são simétricos: o espelho deles
-quase não aparece; quem mostra o Virar é um desenho do Pinta de perfil. Teste: "virar espelha o
-personagem" em `runtime.test.ts`.
+(teto 73.150). Teste: "virar espelha o personagem" em `runtime.test.ts`.
+- **Olhos para o lado** (decisão dela, mesmo dia): de frente e simétricos, o Zappy e as artes
+  prontas ficavam iguais depois do Virar. Agora todos olham para a DIREITA: no core
+  (`cena-art/index.ts`) o olhar, o focinho e a boca puxados para a direita, olhos na estrela e na
+  lâmpada, o peixe virado e o foguete inclinado; no Zappy 2D (`zappyArt.ts`) as pupilas e os
+  brilhos dos dois olhos. Mesa 3D: a peça do Molda gira `TURN` (0,6 rad) para a direita da tela e,
+  virada, para a esquerda (`facing.rotation.y = AZIMUTH ± TURN`, com o espelho): o modelo do Zappy
+  é simétrico, e só o espelho não mudava nada.
+- **Endereço curto da arte no motor** (`cenaRuntimeArtUrl`, `runtime.ts`): aspas simples e só
+  `%#<>` e o espaço em código, no lugar do `svgDataUrl`. A arte maior passava do teto (73.378); com
+  o endereço curto a catraca ficou em **69.984** (teto 73.150 mantido). O teste confere que o
+  endereço volta à mesma imagem. O `svgDataUrl` do core não mudou (o Pensa e as telas usam).
 
 ## Blocos, palco e Estúdio da Faísca no desenho do canvas "Cena Viva: blocos e palco redesenhados" (15/12/2026)
 

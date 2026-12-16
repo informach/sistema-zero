@@ -4,7 +4,9 @@ import { compileStatements } from '../../../generators/js'
 import { parseJS } from '../../../parsers/js'
 import { gameTwoDRuntime } from '../../game-2d/runtime'
 import { cenaVivaExtension } from '..'
+import { CENA_READY_ART, svgDataUrl } from '../art'
 import {
+  cenaRuntimeArtUrl,
   cenaViva3DRuntime,
   cenaVivaRuntime,
   cenaVivaRuntimeForVariant,
@@ -150,6 +152,8 @@ describe('motor da Cena Viva', () => {
     //   teto.
     // - 72.589: o Andar até 5 casas e o bloco Virar (16/12/2026: o espelho do personagem nas
     //   duas vistas). Mesmo teto.
+    // - 69.984: os personagens prontos olham para o lado (16/12/2026, "olhos para o lado": a arte
+    //   cresceu) e a arte entra no motor pelo endereço curto (`cenaRuntimeArtUrl`). Mesmo teto.
     expect(cenaVivaRuntime.startsWith(gameTwoDRuntime)).toBe(true)
     const layer = cenaVivaRuntime.length - gameTwoDRuntime.length
     expect(layer).toBeLessThanOrEqual(73_150)
@@ -204,6 +208,20 @@ describe('motor da Cena Viva', () => {
     )
     advance(5000)
     expect(where(api, 'pronta:gato')).toEqual([5, 2])
+  })
+
+  test('a arte pronta no motor tem o endereço curto e é a mesma imagem (16/12/2026)', () => {
+    for (const art of CENA_READY_ART) {
+      for (const svg of [art.svg, art.svg2].filter((s): s is string => !!s)) {
+        const url = cenaRuntimeArtUrl(svg)
+        expect(url.startsWith('data:image/svg+xml;charset=utf-8,')).toBe(true)
+        expect(/[\s"<>#]/.test(url)).toBe(false)
+        const back = decodeURIComponent(url.slice(url.indexOf(',') + 1)).replace(/'/g, '"')
+        expect(back).toBe(svg)
+        expect(cenaVivaRuntime.includes(JSON.stringify(url))).toBe(true)
+      }
+    }
+    expect(cenaRuntimeArtUrl("<svg a='1'/>")).toBe(svgDataUrl("<svg a='1'/>"))
   })
 
   test('virar espelha o personagem; virar de novo desfaz; o começo desvira (16/12/2026)', () => {
