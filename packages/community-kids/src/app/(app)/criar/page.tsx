@@ -1,6 +1,7 @@
 import { creatorPedagogicalPresentation } from '@sistemazero/core/creator-tools'
 import type { CreativeToolId } from '@sistemazero/core/journey'
 import { kidsPageCopy } from '@sistemazero/core/kids-platform'
+import { StudioWarmup } from '@sistemazero/member-shell/components/creator/studio-warmup'
 import { LiveCreationList } from '@sistemazero/member-shell/components/live/live-creation-list'
 import { Code2, Plus, Sparkles } from 'lucide-react'
 import Link from 'next/link'
@@ -84,6 +85,7 @@ export default async function CriarPage() {
   const order = young ? (['pinta', 'molda', 'estudio-completo', 'pensa'] as const) : ORDEM
   const ordered = order.flatMap((id) => tools.filter((tool) => tool.id === id))
   const primeira = ordered.find(opens)
+  const warmup = primeira?.id === 'estudio-completo' ? <StudioWarmup /> : null
   const aviso = nextBandToolsLine(
     learner,
     (band) => bandName(band, catalog),
@@ -114,6 +116,7 @@ export default async function CriarPage() {
     )
     return (
       <KidsBand tone="creme" innerClassName="flex flex-col gap-6">
+        {warmup}
         <div className="flex flex-wrap items-start gap-4">
           <div className="min-w-0 flex-1">
             <h1 className="sz-display text-[2.375rem] leading-tight">Criar</h1>
@@ -230,6 +233,7 @@ export default async function CriarPage() {
     )
     return (
       <KidsBand tone="creme" innerClassName="flex flex-col gap-8">
+        {warmup}
         <FaiscaCabecalho
           titulo="Criar"
           fala={[
@@ -347,6 +351,7 @@ export default async function CriarPage() {
     const acervo = await getCreationArchive(abertas, plannerAvailable).catch(() => null)
     return (
       <KidsBand tone="creme" innerClassName="flex flex-col gap-7">
+        {warmup}
         <ConstrutorTopo
           titulo="Criar"
           frase={kidsPageCopy(band).create}
@@ -461,6 +466,7 @@ export default async function CriarPage() {
   }
   return (
     <KidsBand tone="creme" innerClassName="flex flex-col gap-6">
+      {warmup}
       <div className="flex flex-wrap items-start justify-between gap-4">
         <KidsPageHeader title="Criar" subtitle={kidsPageCopy(band).create} />
         {primeira ? (
