@@ -4,7 +4,11 @@ import type {
   CreatorPedagogicalPresentation,
   CreatorPresentationResolution,
 } from '@sistemazero/core/creator-tools'
-import { creatorBandDeProjeto, creatorBandIsInventor } from '@sistemazero/core/creator-tools'
+import {
+  creatorBandArquitetoMais,
+  creatorBandDeProjeto,
+  creatorBandIsInventor,
+} from '@sistemazero/core/creator-tools'
 import { useFreeStudioRuntime } from '@sistemazero/member-shell/components/studio/use-free-runtime'
 import type { StudioTier } from '@sistemazero/member-shell/lib/studio-tier'
 import type {
@@ -350,6 +354,7 @@ export function StudioFullEditor({
               // Inventor recebe o mesmo e o que é dele (partes do projeto, fichas, Ponte explicada).
               construtor: creatorBandDeProjeto(pedagogicalPresentation?.band),
               inventor: creatorBandIsInventor(pedagogicalPresentation?.band),
+              arquiteto: creatorBandArquitetoMais(pedagogicalPresentation?.band),
               blockWords: pedagogicalPresentation?.supports.words ?? cena.blockWords,
             }}
             onPromoteToPro={handlePromoteToPro}

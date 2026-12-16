@@ -86,3 +86,15 @@ describe('resolvePreviewSecurity — timeout do terminal', () => {
     )
   })
 })
+
+describe('resolveStudioConfig — a janela "Trazer materiais" do Arquiteto em diante', () => {
+  it('liga só com a marca e nenhuma faixa mais nova', () => {
+    expect(resolveStudioConfig({ arquiteto: true }, undefined).arquiteto).toBe(true)
+    expect(resolveStudioConfig(undefined, undefined).arquiteto).toBe(false)
+    for (const band of ['faisca', 'explorador', 'construtor', 'inventor'] as const) {
+      expect(resolveStudioConfig({ arquiteto: true, [band]: true }, undefined).arquiteto).toBe(
+        false,
+      )
+    }
+  })
+})

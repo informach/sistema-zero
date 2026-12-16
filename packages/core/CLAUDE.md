@@ -1,5 +1,11 @@
 # CLAUDE.md — @sistemazero/core
 
+## `creatorBandArquitetoMais` (16/12/2026)
+
+`creator-tools/pedagogical-presentation.ts`: verdadeiro para arquiteto, visionario e realizador. O
+member-shell liga com ele o `features.arquiteto` do Estúdio (a janela "Trazer materiais"). Teste no
+`pedagogical-presentation.test.ts`.
+
 ## Jogadas no Mural da família (16/12/2026, Mesa da família, lote 5)
 
 `FamilyShowcaseItemSchema.playsCount` (inteiro ≥ 0, opcional): o Hub preenche em

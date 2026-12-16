@@ -438,6 +438,15 @@ function EditorScreen({
                   state.project.installedExtensions.some(
                     (extension) => extension.id === 'cena-viva',
                   ),
+                // As janelas "Trazer do Pinta/Molda" por faixa, como o host liga.
+                construtor:
+                  PLAYGROUND_PEDAGOGICAL_BAND === 'construtor' ||
+                  PLAYGROUND_PEDAGOGICAL_BAND === 'inventor',
+                inventor: PLAYGROUND_PEDAGOGICAL_BAND === 'inventor',
+                arquiteto:
+                  PLAYGROUND_PEDAGOGICAL_BAND === 'arquiteto' ||
+                  PLAYGROUND_PEDAGOGICAL_BAND === 'visionario' ||
+                  PLAYGROUND_PEDAGOGICAL_BAND === 'realizador',
               }
             : isPro
               ? { professional: true }

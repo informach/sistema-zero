@@ -1,5 +1,5 @@
 import { expect, it, spyOn } from 'bun:test'
-import { act, fireEvent, render, waitFor } from '@testing-library/react'
+import { act, fireEvent, render, waitFor, within } from '@testing-library/react'
 import { isPythonProject } from '../../core/editableProject'
 import { buildProAssetBundle } from '../../core/proAssets'
 import { createEmptyProject, type ProjectAsset } from '../../core/project'
@@ -10,6 +10,7 @@ import { documentFixture } from '../../state/fixtures/projectDocuments'
 import { refinePythonProjectDocument } from '../../state/pythonProjectValidation'
 import { StudioStoresContext } from '../../state/storesContext'
 import { createStudioStores } from '../../state/studioStores'
+import { STANDALONE_CONFIG, StudioConfigProvider } from '../../studio/config'
 import { StudioMoldaLibraryProvider } from '../../studio/molda-library'
 import { StudioPintaLibraryProvider } from '../../studio/pinta-library'
 import * as materializer from './editorAssetEntries'
@@ -279,4 +280,23 @@ it('sem adapter não há botão; quem só observa também não vê; o material t
   // A galeria grava no projeto; a lista nova chega pela prop e o material novo fica escolhido.
   view.rerender(content([...assets, image('drawn', 'heroi')]))
   expect(await view.findByRole('img', { name: 'heroi' })).toBeTruthy()
+})
+
+it('do Arquiteto em diante, o "Trazer do Pinta" do Pro abre a janela única "Trazer materiais"', async () => {
+  const view = render(
+    <StudioConfigProvider value={{ ...STANDALONE_CONFIG, arquiteto: true }}>
+      <StudioPintaLibraryProvider value={pintaAdapter}>
+        <StudioMoldaLibraryProvider value={moldaAdapter}>
+          <ProAssetPaths assets={[]} onBring={() => {}} />
+        </StudioMoldaLibraryProvider>
+      </StudioPintaLibraryProvider>
+    </StudioConfigProvider>,
+  )
+  fireEvent.click(await view.findByRole('button', { name: 'Trazer do Pinta' }))
+  const janela = await view.findByRole('dialog', { name: 'Trazer materiais' })
+  // As duas fontes na mesma janela, começando pela que foi pedida.
+  const fontes = within(janela).getAllByRole('tab')
+  expect(fontes.map((fonte) => fonte.textContent?.split(' ·')[0])).toEqual(['Pinta', 'Molda'])
+  expect(fontes[0]?.getAttribute('aria-selected')).toBe('true')
+  expect(view.queryByRole('dialog', { name: 'Trazer do Pinta' })).toBeNull()
 })

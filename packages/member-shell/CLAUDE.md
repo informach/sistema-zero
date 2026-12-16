@@ -1,5 +1,13 @@
 # CLAUDE.md — @sistemazero/member-shell
 
+## As janelas "Trazer" por faixa (16/12/2026)
+
+`studio-full-editor.tsx` e `studio-block.tsx` ligam `arquiteto: creatorBandArquitetoMais(band)`
+(core) junto do `construtor`/`inventor` de antes: do Arquiteto ao Realizador o Estúdio troca as três
+janelas de trazer pela "Trazer materiais" (CLAUDE.md do studio). `use-studio-creation-libraries.ts`
+repassa os números do cartão que o Pinta dá (`frames`, `width`, `height`, `tiles`, `cols`, `rows`)
+e o `bytes` do Molda, só quando vêm.
+
 ## "Desenhar um novo" na gaveta da Cena Viva (16/12/2026)
 
 `use-studio-creation-libraries.ts`: os adaptadores do Pinta e do Molda ganharam `openEditor`, que
