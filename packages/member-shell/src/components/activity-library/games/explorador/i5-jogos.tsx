@@ -1,5 +1,7 @@
 'use client'
 
+import { MelhorGame, melhorCartao } from './i5-melhor'
+import { ViradaGame, viradaCartao } from './i5-virada'
 import type { ExploradorFiguras, ExploradorJogos } from './tipos'
 
 /**
@@ -8,7 +10,13 @@ import type { ExploradorFiguras, ExploradorJogos } from './tipos'
  * tem tela. Peças comuns do Intermediário: `PlacaConferir` (`placa-conferir.tsx`) e, do Avançado,
  * `FileiraDeAchados` e `BotaoAcheiTodos` (`../faisca-av-kit`).
  */
-export const I5_JOGOS: ExploradorJogos = {}
+export const I5_JOGOS: ExploradorJogos = {
+  virada: ViradaGame,
+  melhor: MelhorGame,
+}
 
 /** As figuras dos cartões A–E deste acampamento. */
-export const I5_FIGURAS: ExploradorFiguras = {}
+export const I5_FIGURAS: ExploradorFiguras = {
+  virada: viradaCartao,
+  melhor: melhorCartao,
+}
