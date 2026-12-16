@@ -114,7 +114,8 @@ function OptionDrawing({
           style={{ background: day?.color }}
           aria-hidden="true"
         >
-          {day?.short}
+          {/* O Explorador lê: o nome do dia por extenso, como no protótipo. */}
+          {isExploradorGame(config) ? day?.name : day?.short}
         </span>
       )
     }
