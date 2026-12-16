@@ -1,6 +1,16 @@
 import type { ProjectAsset } from '../../core/projectAssets'
-import { CENA_ZAPPY_POSES, isCenaZappyModel, svgDataUrl } from './art'
+import { CENA_ZAPPY_POSES, cenaReadyArt, isCenaZappyModel, svgDataUrl } from './art'
 import { MOLDA_PIECE_ICON } from './icons'
+import { CENA_STARTER_ACTOR } from './stageGrid'
+
+/**
+ * O nome é da PLATAFORMA (uma arte pronta, o Zappy do começo), não um nome que a criança
+ * escreveu. Só fala com nomes assim vai à voz do Zappy (ElevenLabs): o texto sai do aparelho e
+ * vira um MP3 público (proteção do menor, `core/deviceSpeech.ts`).
+ */
+export function isCenaPlatformName(value: string): boolean {
+  return Boolean(cenaReadyArt(value)) || value === CENA_STARTER_ACTOR
+}
 
 /**
  * Um desenho do projeto que é CENÁRIO, não personagem: o do Pinta Cenários (`scene`) ou um fundo

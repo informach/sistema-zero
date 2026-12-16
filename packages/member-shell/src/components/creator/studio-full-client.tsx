@@ -58,6 +58,7 @@ import { EMBEDDED_STUDIO_FRAME, EmbeddedAppLoadingBody } from './embedded-app-lo
 import { PensaMissionBlocked } from './pensa-mission-blocked'
 import { StudioFullEditor } from './studio-full-editor'
 import * as studioGallery from './studio-gallery'
+import { VozDoZappyNoEstudio } from './studio-zappy-voice'
 import { useCreatorPresentationState } from './use-creator-presentation-state'
 import { HostChromeAnnouncer, useHostChrome } from './use-host-chrome'
 import {
@@ -766,6 +767,7 @@ export function StudioFullClient({
   // dimensionam por `h-full` contando com isso.
   return (
     <div className={EMBEDDED_STUDIO_FRAME}>
+      <VozDoZappyNoEstudio />
       {taskHandoffStatus === 'error' ||
       // Missão de outra pessoa: depois de reler o guia, a tela certa é a da missão bloqueada
       // (com "Voltar ao plano"), e não o erro da abertura.

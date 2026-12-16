@@ -4,6 +4,7 @@ import type {
   ToolboxConfiguration,
 } from '../../blockly/toolbox'
 import { cenaReadyArt } from './art'
+import { isCenaPlatformName } from './assetPicture'
 import { cenaVivaToolboxCategory } from './blocks'
 import {
   CENA_DRAWERS,
@@ -131,6 +132,20 @@ export function cenaBlockSpeech(
   const who = values.QUEM ?? ''
   const label = cenaReadyArt(who)?.label ?? who.replace(/^pronta:/, '')
   return label ? `${speech} Quem faz: ${label}.` : speech
+}
+
+/**
+ * A fala de `cenaBlockSpeech` é toda do código? As escolhas ditas são rótulos do catálogo; só o
+ * "Quem faz" do chapéu pode trazer o nome de um desenho do projeto.
+ */
+export function cenaBlockSpeechIsFixed(
+  type: string,
+  values: Readonly<Record<string, string>>,
+): boolean {
+  const entry = cenaEntryOfBlock(type)
+  if (!entry?.hat) return true
+  const who = values.QUEM ?? ''
+  return who === '' || isCenaPlatformName(who)
 }
 
 /** Os nomes dos campos de um bloco da Cena Viva (para quem lê os valores do bloco). */

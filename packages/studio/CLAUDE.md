@@ -1,5 +1,32 @@
 # @sistemazero/studio
 
+## As falas na voz do Zappy (16/12/2026)
+
+Pedido dela: "As vozes tem que ser no Zappy do elevenlabs." Desenho e privacidade:
+`docs/voz-do-zappy.md`, "As falas da Cena Viva no Estúdio".
+- **O encaixe** (`core/deviceSpeech.ts`, subpath `./zappy-voice`): o host registra um
+  `StudioZappyVoice` (`ready(texto)`: as URLs já conhecidas, `null` = sem voz, `undefined` = falta
+  perguntar; `resolve(texto, signal)`) com `setStudioZappyVoice`, que devolve quem o tira. O
+  registro mora em `globalThis[Symbol.for('sz.studio.zappy-voice')]` (o host e o editor carregado
+  sob demanda veem o mesmo) e é uma PILHA de cópias: vale a última, e tirar uma não tira a de outro
+  bloco do Estúdio na mesma página. Sem registro, tudo é a voz do aparelho, como antes.
+- **`speak(texto, {fixa})`**: só a fala FIXA vai ao Zappy. URLs conhecidas tocam na hora; senão
+  pergunta (prazo de 4 s) e toca os MP3 em sequência num `Audio` só. `null`, falha, `play()`
+  recusado ou prazo vencido: a fala INTEIRA na voz do aparelho. Uma fala nova cancela a anterior
+  (resposta atrasada não toca). `stopSpeech()` para as duas vozes; `speechAvailable()` vale também
+  só com o encaixe.
+- ⚠️ **iPhone**: `primeSpeech()` toca um silêncio no mesmo `Audio`, DENTRO do gesto (o `onDown` do
+  segurar para ouvir, do menu e do fantasma), só com o encaixe e até o primeiro som.
+- ⚠️ **Quem diz se a fala é fixa é quem fala**, e nome que a criança escreveu (desenho ou som do
+  projeto) nunca é fixo: `cenaBlockSpeechIsFixed` (`cena-viva/faisca.ts`), `isCenaPlatformWord`
+  (`pills.ts`, o menu) e `isCenaPlatformName` (`assetPicture.ts`, as miniaturas do
+  `CenaArrumacao`). O `blockText` do `holdToHear` pode devolver `{text, fixa}`. Fala nova com nome
+  do projeto: sem `fixa`.
+- Testes: `core/__tests__/deviceSpeech.test.ts`, as réguas em `cena-viva/__tests__/faisca.test.ts`
+  e `pills.test.ts`; o host em `community-kids/tests/studio-zappy-voice.test.tsx`. Conferido no
+  playground com um encaixe de teste: "Qual cenário?" e segurar a gaveta tocam o MP3; a miniatura
+  de um cenário do Pinta fala na voz do aparelho.
+
 ## O Zappy é o personagem do começo da Cena Viva (16/12/2026)
 
 Decisões dela: "Zappy nos dois palcos" (o gato continua entre os personagens prontos) e "um Zappy

@@ -9,7 +9,7 @@ import { useStudioConfig } from '../../studio/config'
 import { useStudioExecution } from '../../studio/observation'
 import { cenaActorUsage, cenaStageOf } from './arrumacao'
 import { CENA_READY_ART, cenaReadyArt, cenaReadyArtOfKind, svgDataUrl } from './art'
-import { cenaAssetPicture, isCenaSceneAsset } from './assetPicture'
+import { cenaAssetPicture, isCenaPlatformName, isCenaSceneAsset } from './assetPicture'
 import { isCenaName } from './catalog'
 import { CENA_MAX_CAST } from './stage'
 
@@ -77,8 +77,13 @@ function sceneFigures(assets: readonly ProjectAsset[]): Figure[] {
   ]
 }
 
-const say = (text: string) => {
-  if (speechAvailable()) speak(text)
+/**
+ * Diz o texto. Sem `who`, a fala é toda do código e vai à voz do Zappy (quando o host a liga);
+ * com `who`, só se o nome for da plataforma: o nome de um desenho do projeto foi a criança que
+ * escreveu e fica na voz do aparelho, com a frase inteira.
+ */
+const say = (text: string, who?: string) => {
+  if (speechAvailable()) speak(text, { fixa: who === undefined || isCenaPlatformName(who) })
 }
 
 const cap = (text: string) => text.charAt(0).toLocaleUpperCase('pt-BR') + text.slice(1)
@@ -124,7 +129,7 @@ export function CenaArrumacao(): JSX.Element | null {
     const fresh = sceneValues.split('\n').find((value) => !waitingScene.before.includes(value))
     if (fresh) {
       setWaitingScene(null)
-      say(fresh)
+      say(fresh, fresh)
       const request = { acao: 'inicio', cena: fresh }
       ui.setState((state) => ({
         cenaStageRequests: [...state.cenaStageRequests, { projectId, request }],
@@ -151,19 +156,19 @@ export function CenaArrumacao(): JSX.Element | null {
     ui.setState((state) => ({ cenaArrumacao: [...state.cenaArrumacao, { projectId, request }] }))
 
   const choose = (figure: Figure) => {
-    say(figure.label)
+    say(figure.label, figure.value)
     setAsking(null)
     if (!readOnly && figure.value !== chosen) pushStage({ acao: 'escolhido', quem: figure.value })
   }
   const place = (figure: Figure) => {
-    say(`${figure.label} entrou na cena`)
+    say(`${figure.label} entrou na cena`, figure.value)
     setTrayOpen(false)
     setAsking(null)
     pushArrumacao({ acao: 'colocar', quem: figure.value })
   }
   const remove = (figure: Figure) => {
     setAsking(null)
-    say(`${figure.label} saiu da cena. Para voltar, toque em Desfazer.`)
+    say(`${figure.label} saiu da cena. Para voltar, toque em Desfazer.`, figure.value)
     pushArrumacao({ acao: 'tirar', quem: figure.value })
   }
   const askRemove = (figure: Figure) => {
@@ -177,6 +182,7 @@ export function CenaArrumacao(): JSX.Element | null {
       usage.citado
         ? `${figure.label} aparece em outro programa. Veja os blocos antes de tirar.`
         : `${figure.label} tem ${programs(usage.programas)}. Tirar tudo?`,
+      figure.value,
     )
   }
   const bringArt = () => {
@@ -272,7 +278,7 @@ export function CenaArrumacao(): JSX.Element | null {
                   wide
                   disabled={readOnly}
                   onPress={() => {
-                    say(figure.label)
+                    say(figure.label, figure.value)
                     if (figure.value !== stage.inicio)
                       pushStage({ acao: 'inicio', cena: figure.value })
                   }}
@@ -306,7 +312,7 @@ export function CenaArrumacao(): JSX.Element | null {
                   type="button"
                   className={cn('sz-cena-btn', !words && 'sz-cena-btn--redondo')}
                   aria-label={`Ouvir: ${chosenFigure.label}`}
-                  onClick={() => speak(chosenFigure.label)}
+                  onClick={() => say(chosenFigure.label, chosenFigure.value)}
                 >
                   <SpeakerIcon />
                   {words ? <span>Ouvir</span> : null}
