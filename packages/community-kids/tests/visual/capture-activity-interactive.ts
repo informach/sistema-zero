@@ -331,6 +331,28 @@ try {
     }
     await page.close()
   }
+  // Com 13 jogos completos e um em andamento ainda falta a oitava parada.
+  // Com 14 completos, a estrela do 15º jogo já abre o baú (17º jogo).
+  const planos = await browser.newPage({
+    viewport: { width: 320, height: 568 },
+    reducedMotion: 'reduce',
+  })
+  planos.on('pageerror', (error) => errors.push(error.message))
+  for (const feitas of [13, 14]) {
+    await planos.goto(`${base}/?tela=trilha&nivel=financas-intermediario&feitas=${feitas}`)
+    const bau = planos.getByRole('button', { name: /^Parada 9, Baú da Faísca/ })
+    await bau.click()
+    const imagem = bau.locator('img')
+    await imagem.evaluate((node: HTMLImageElement) => node.decode())
+    const aberto = feitas === 14
+    if ((await imagem.getAttribute('src'))?.includes('/chestOpen.') !== aberto)
+      throw new Error('A imagem do baú não acompanha as estrelas do mapa.')
+    const painel = planos.getByRole('region', { name: 'Escolha um jogo' })
+    await painel.waitFor()
+    if (aberto !== (await painel.getByRole('link').count()) > 0)
+      throw new Error('O baú deve liberar o jogo com uma estrela por parada.')
+  }
+  await planos.close()
   if (errors.length) throw new Error(errors.join('\n'))
   console.log(
     `12 capturas; desktop e celular; paletas azul e rosa; sem transbordamento ou erros de página; caminho conferido e concluído nos dois tamanhos. Faísca: ${faisca} capturas (Básico: 13 jogos, abertura e trilha; Intermediário e Avançado: 13 jogos e 13 cartões cada, abertura e trilha; em 1440, 820 e 390), sem transbordamento e com alvos de 44px em escala natural. Cartões do Intermediário e do Avançado jogados no celular: ${cartoes} (testar, errar com o porquê, acertar). Tela de jogo: ${telas} capturas (abertura, adulto, rodada, festa com a fala da rodada, Sair, última estrela, fim e Jogar de novo direto na rodada; Básico e Intermediário; 1440 e 390).`,

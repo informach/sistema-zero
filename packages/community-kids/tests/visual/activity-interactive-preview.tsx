@@ -20,6 +20,8 @@ const unused = () => null
 
 const BASICO = '9d000000-0000-4000-8000-000000000001'
 const INTERMEDIARIO = '9d000000-0000-4000-8000-000000000002'
+const FINANCAS_BASICO = '9d000000-0000-4000-8000-000000000004'
+const FINANCAS_INTERMEDIARIO = '9d000000-0000-4000-8000-000000000005'
 const AVANCADO = '9d000000-0000-4000-8000-000000000003'
 
 /**
@@ -44,7 +46,15 @@ function FaiscaTela({ tela }: { tela: string }) {
     const quantas = Number(params.get('feitas') ?? 2)
     const nivel = params.get('nivel')
     const libraryId =
-      nivel === 'avancado' ? AVANCADO : nivel === 'intermediario' ? INTERMEDIARIO : BASICO
+      nivel === 'financas-basico'
+        ? FINANCAS_BASICO
+        : nivel === 'financas-intermediario'
+          ? FINANCAS_INTERMEDIARIO
+          : nivel === 'avancado'
+            ? AVANCADO
+            : nivel === 'intermediario'
+              ? INTERMEDIARIO
+              : BASICO
     const feitas = paradas.slice(0, quantas + 1).map((parada, index) => ({
       attemptId: `9c000000-0000-4000-8000-${String(index + 1).padStart(12, '0')}`,
       activityId: parada.item.activityId,
@@ -65,6 +75,11 @@ function FaiscaTela({ tela }: { tela: string }) {
             { libraryId: BASICO, title: 'Matemática · Faísca · Básico' },
             { libraryId: INTERMEDIARIO, title: 'Matemática · Faísca · Intermediário' },
             { libraryId: AVANCADO, title: 'Matemática · Faísca · Avançado' },
+            { libraryId: FINANCAS_BASICO, title: 'Educação financeira · Faísca · Básico' },
+            {
+              libraryId: FINANCAS_INTERMEDIARIO,
+              title: 'Educação financeira · Faísca · Intermediário',
+            },
           ],
           attempts: feitas,
           rodadas: new Map(agora ? [[agora.item.activityId, 1]] : []),
