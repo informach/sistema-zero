@@ -1,4 +1,4 @@
-import { afterEach, describe, expect, mock, test } from 'bun:test'
+import { afterEach, describe, expect, mock, setSystemTime, test } from 'bun:test'
 import { act, fireEvent, render, screen, waitFor, within } from '@testing-library/react'
 import { StudentEntry } from '../src/components/kids/student-entry'
 import { SupportProfileSelector } from '../src/components/kids/support-profile-selector'
@@ -35,10 +35,32 @@ const profiles = [
   { id: siblingId, name: 'Débora', available: false, expiresAt: null, revoked: false },
 ]
 afterEach(() => {
+  setSystemTime()
   globalThis.fetch = originalFetch
 })
 
 describe('entrada da criança', () => {
+  test('o prazo até meia-noite mostra o último dia de acesso no horário de São Paulo', async () => {
+    setSystemTime(new Date('2026-12-31T18:00:00Z'))
+    install(() => Response.json({ ok: true }))
+    await act(async () => {
+      render(
+        <StudentEntry
+          profiles={[
+            { ...profiles[0], expiresAt: '2027-01-01T03:00:00.000Z' },
+            { ...profiles[1], available: true, expiresAt: '2027-01-01T03:01:00.000Z' },
+          ]}
+        />,
+      )
+    })
+    expect(screen.getByRole('button', { name: /André/ }).textContent).toContain(
+      'O acesso termina em 31/12, à meia-noite.',
+    )
+    expect(screen.getByRole('button', { name: /Débora/ }).textContent).toContain(
+      'O acesso termina em 01/01.',
+    )
+  })
+
   test('perfil autorizado com PIN só envia a entrada após 4 ou 6 algarismos e limpa o campo em erro', async () => {
     const submitted: unknown[] = []
     install((path, body) => {
