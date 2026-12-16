@@ -8,7 +8,7 @@ import type { ProjectAsset } from '../../core/projectAssets'
 import { buildExtensionPalette, flatFamily } from '../extensionPalette'
 import { CENA_STAGE_DATA_KEY } from './areas'
 import { CENA_READY_ART, cenaReadyArtOfKind, svgDataUrl } from './art'
-import { cenaAssetPicture } from './assetPicture'
+import { cenaAssetPicture, isCenaSceneAsset } from './assetPicture'
 import {
   CENA_BLOCKS,
   CENA_COMMAND_CHECK,
@@ -41,12 +41,12 @@ const assetOption = (asset: ProjectAsset): ActorPickerOption => ({
 })
 
 /**
- * Quem pode fazer: as artes prontas e os desenhos do projeto (vindos do Pinta). Um desenho do
- * Pinta Cenários (`asset.scene`) é cenário, não personagem. Na mesa 3D, também as peças do Molda.
+ * Quem pode fazer: as artes prontas e os desenhos do projeto (vindos do Pinta). Um cenário (o do
+ * Pinta Cenários ou um fundo, `isCenaSceneAsset`) não é personagem. Na mesa 3D, também as peças do Molda.
  */
 registerActorPickerSource(CENA_ACTOR_SOURCE, ({ assets, workspace }) => [
   ...readyOptions('character'),
-  ...assets.filter((asset) => asset.kind === 'image' && !asset.scene).map(assetOption),
+  ...assets.filter((asset) => asset.kind === 'image' && !isCenaSceneAsset(asset)).map(assetOption),
   ...(usesTableStage(workspace)
     ? assets.filter((asset) => asset.kind === 'model3d' && isCenaName(asset.name)).map(assetOption)
     : []),
@@ -60,7 +60,7 @@ function usesTableStage(workspace: unknown): boolean {
 }
 registerActorPickerSource(CENA_SCENE_SOURCE, ({ assets }) => [
   ...readyOptions('scene'),
-  ...assets.filter((asset) => asset.kind === 'image' && asset.scene).map(assetOption),
+  ...assets.filter(isCenaSceneAsset).map(assetOption),
 ])
 /** O valor da opção "gravar uma fala" (uma ação: nunca fica gravado no bloco). */
 export const CENA_RECORD_NEW_VALUE = 'fala-nova'

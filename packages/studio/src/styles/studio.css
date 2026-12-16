@@ -3220,6 +3220,11 @@
     gap: 0.625rem;
     min-width: 0;
   }
+  /* No máximo 5 por linha (os 4 prontos e o + de trazer, 16/12/2026): um cenário trazido a mais
+     quebra a linha em vez de alargar a coluna e empurrar o + dos personagens para baixo. */
+  .sz-cena-row--cenas .sz-cena-row__items {
+    max-width: calc(5 * (var(--sz-cena-thumb) + 0.5rem) + 4 * 0.625rem);
+  }
   .sz-cena-arrumacao--cheio .sz-cena-row--cenas .sz-cena-row__items {
     display: grid;
     grid-template-columns: repeat(2, auto);

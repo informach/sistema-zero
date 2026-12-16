@@ -3,6 +3,14 @@ import { CENA_ZAPPY_POSES, isCenaZappyModel, svgDataUrl } from './art'
 import { MOLDA_PIECE_ICON } from './icons'
 
 /**
+ * Um desenho do projeto que é CENÁRIO, não personagem: o do Pinta Cenários (`scene`) ou um fundo
+ * (`background`: o desenho com o papel fundo no Pinta, ou o que veio pelo + dos Cenários).
+ */
+export function isCenaSceneAsset(asset: ProjectAsset): boolean {
+  return asset.kind === 'image' && (!!asset.scene || asset.background === true)
+}
+
+/**
  * A figura de um material do projeto nas miniaturas e nos menus de quem faz: o Zappy da mesa pelo
  * desenho dele, outra peça do Molda pelo ícone da peça e um desenho com folha de quadros (o Zappy
  * do palco, um sprite do Pinta) pelo 1º quadro, não pela folha inteira.

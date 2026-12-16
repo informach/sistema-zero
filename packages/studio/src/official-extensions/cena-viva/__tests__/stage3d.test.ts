@@ -93,12 +93,12 @@ const SOURCE = `SZCenaViva.cena({
   ],
 });`
 
-function boot(): CenaApi {
+function boot(source = SOURCE, image = Image): CenaApi {
   const THREE = { ...REAL_THREE, WebGLRenderer: FakeRenderer }
   const body = cenaViva3DRuntime.replace("import * as THREE from 'three';\n", '')
-  new Function('THREE', body)(THREE)
+  new Function('THREE', 'Image', body)(THREE, image)
   const api = win.SZCenaViva as CenaApi
-  const program = new Function('SZCenaViva', compileStatements(parseJS(SOURCE), 0))
+  const program = new Function('SZCenaViva', compileStatements(parseJS(source), 0))
   api.runProject(() => program(api))
   return api
 }
@@ -133,6 +133,36 @@ function pointer(type: string, at: { clientX: number; clientY: number }, target:
 }
 
 describe('mesa 3D da Cena Viva', () => {
+  test('Virar espelha só a textura do gato e Voltar ao começo restaura a figura', async () => {
+    class LoadedImage {
+      naturalWidth = 256
+      naturalHeight = 256
+      onload?: () => void
+      set src(_value: string) {
+        this.onload?.()
+      }
+    }
+    boot(
+      SOURCE.replace('eu.andar("direita", 2)', 'eu.virar()'),
+      LoadedImage as unknown as typeof Image,
+    )
+    await wait(350)
+    const scene = drawn?.scene as REAL_THREE.Scene
+    function leftEdge(actor: string) {
+      const sprite = scene.children
+        .find((child) => child.userData.szActor === actor)
+        ?.getObjectByProperty('type', 'Sprite') as REAL_THREE.Sprite
+      const texture = sprite.material.map as REAL_THREE.Texture
+      texture.updateMatrix()
+      return texture.transformUv(new REAL_THREE.Vector2(0, 0.5)).x
+    }
+    expect(leftEdge('pronta:gato')).toBe(1)
+    expect(leftEdge('pronta:peixe')).toBe(0)
+    ;(document.querySelector('[aria-label="Voltar ao começo"]') as HTMLElement).click()
+    await wait(80)
+    expect(leftEdge('pronta:gato')).toBe(0)
+  })
+
   test('o rastro: discos no chão nas casas por onde o personagem passou', async () => {
     boot()
     await wait(1600)

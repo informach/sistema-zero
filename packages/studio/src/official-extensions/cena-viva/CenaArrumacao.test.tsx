@@ -166,6 +166,68 @@ describe('a arrumação da Cena Viva no Estúdio (L2)', () => {
     expect(screen.queryByRole('button', { name: 'Tirar gato da cena' }) === null).toBe(true)
   })
 
+  it('o + dos Cenários abre o Pinta só com os fundos; o fundo que chega vira o começo (16/12/2026)', async () => {
+    const stores = palco()
+    const mais = await screen.findByRole('button', { name: 'Trazer um cenário' })
+    expect(mais.className.includes('sz-cena-thumb--wide')).toBe(true)
+    fireEvent.click(mais)
+    expect(stores.ui.getState().libraryImportPending).toBe('pinta-cenario')
+    expect(stores.ui.getState().showAssets).toBe(true)
+    // A janela do Pinta traz um fundo: ele entra na fileira e vira o cenário do começo.
+    const fundo = {
+      id: 'fundo-1',
+      name: 'meu-castelo',
+      kind: 'image',
+      mimeType: 'image/png',
+      dataUrl: 'data:image/png;base64,AAAA',
+      background: true,
+    }
+    act(() => {
+      const project = stores.project.getState().project as never as { assets: unknown[] }
+      stores.project.setState({ project: { ...project, assets: [fundo] } as never })
+      stores.ui.setState({ showAssets: false, libraryImportPending: null })
+    })
+    expect(stores.ui.getState().cenaStageRequests).toEqual([
+      { projectId: ID, request: { acao: 'inicio', cena: 'meu-castelo' } },
+    ])
+    expect(screen.getByRole('button', { name: 'meu-castelo' })).toBeTruthy()
+    // O fundo é cenário, não personagem: a bandeja do + dos personagens não o oferece.
+    fireEvent.click(screen.getByRole('button', { name: 'Pôr um personagem' }))
+    const tray = screen.getByRole('group', { name: 'Quem vai entrar' })
+    expect(tray.querySelector('[aria-label="meu-castelo"]') === null).toBe(true)
+  })
+
+  it('fechar a janela sem trazer cenário desiste: um desenho de depois não troca o começo', async () => {
+    const stores = palco()
+    fireEvent.click(await screen.findByRole('button', { name: 'Trazer um cenário' }))
+    act(() => stores.ui.setState({ showAssets: false, libraryImportPending: null }))
+    act(() => {
+      const project = stores.project.getState().project as never as { assets: unknown[] }
+      stores.project.setState({
+        project: {
+          ...project,
+          assets: [
+            {
+              id: 'fundo-2',
+              name: 'outro-fundo',
+              kind: 'image',
+              mimeType: 'image/png',
+              dataUrl: 'data:image/png;base64,AAAA',
+              background: true,
+            },
+          ],
+        } as never,
+      })
+    })
+    expect(stores.ui.getState().cenaStageRequests).toEqual([])
+  })
+
+  it('quem só assiste não tem o + dos Cenários', async () => {
+    palco({ observer: true })
+    await screen.findByRole('button', { name: 'gato' })
+    expect(screen.queryByRole('button', { name: 'Trazer um cenário' }) === null).toBe(true)
+  })
+
   it('Faísca: figura sem palavra; Explorador: a palavra ao lado da figura', async () => {
     palco({ faisca: false })
     const gato = await screen.findByRole('button', { name: 'gato' })

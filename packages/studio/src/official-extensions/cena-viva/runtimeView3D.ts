@@ -384,8 +384,11 @@ export const cenaView3DSource = `
       it.sprite.material.needsUpdate = true;
     }
     var tall = 1.1;
-    // Virado: a figura espelhada (a escala negativa vira a imagem no lugar).
-    it.sprite.scale.set((a.flip ? -1 : 1) * tall * Math.min(1.3, hit.aspect), tall * Math.min(1.3, hit.aspect) / hit.aspect, 1);
+    // O shader de Sprite usa o comprimento da escala e perde o sinal.
+    // Espelha a textura do personagem e do quadro atual, sem recriar a imagem.
+    hit.texture.repeat.x = a.flip ? -1 : 1;
+    hit.texture.offset.x = a.flip ? 1 : 0;
+    it.sprite.scale.set(tall * Math.min(1.3, hit.aspect), tall * Math.min(1.3, hit.aspect) / hit.aspect, 1);
     it.sprite.visible = true;
   }
   /** A cara num balão roxo (como no palco 2D), em pé ao lado da cabeça. */
