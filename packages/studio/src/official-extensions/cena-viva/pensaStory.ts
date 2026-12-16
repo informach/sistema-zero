@@ -19,7 +19,7 @@ import { CENA_BLOCKS, CENA_EXTENSION_ID } from './catalog'
 import { buildCenaScene } from './codec'
 import type { CenaCommand, CenaScene } from './ir'
 import type { CenaStageData, CenaStageKind, CenaStoredMember } from './stage'
-import { CENA_DEFAULT_SCENE, CENA_STARTER_ACTOR, CENA_STARTER_CELL } from './stageGrid'
+import { CENA_DEFAULT_SCENE, CENA_READY_FALLBACK_ACTOR, CENA_STARTER_CELL } from './stageGrid'
 
 /** As casas dos personagens que aparecem nos passos, à direita do Quem (que fica no começo). */
 const STEP_CELLS = [
@@ -36,7 +36,7 @@ function readyValue(id: string | null, kind: 'character' | 'scene'): string | nu
 
 /** O personagem principal da ideia na Cena Viva: o Quem, ou o gato do começo de sempre. */
 export function pensaStoryActor(story: PensaFaiscaStory): string {
-  return readyValue(story.quem, 'character') ?? CENA_STARTER_ACTOR
+  return readyValue(story.quem, 'character') ?? CENA_READY_FALLBACK_ACTOR
 }
 
 /**

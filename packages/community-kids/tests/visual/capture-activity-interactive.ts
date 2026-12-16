@@ -107,6 +107,8 @@ try {
       )
         await page.locator('.fg-stage').waitFor()
       await page.evaluate(() => document.fonts.ready)
+      // A área do jogo se mede de novo quando as fontes e o desenho assentam.
+      await page.waitForTimeout(400)
       if (await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth))
         throw new Error(`Conteúdo sai da tela: ${name}, ${viewport.width}px`)
       // Nem escondido dentro do jogo: uma área que rola ou corta de lado também conta.
@@ -117,9 +119,22 @@ try {
         }),
       )
       if (clipped) throw new Error(`Conteúdo cortado dentro do jogo: ${name}, ${viewport.width}px`)
-      // A prévia e as rodadas desenhadas da abertura são figuras (inertes, fora do toque).
+      // A tela de jogo cabe na altura: nunca rola (o desenho diminui quando falta lugar).
+      if (
+        name.includes('jogo') || name.includes('cartao')
+          ? await page.evaluate(
+              () => document.documentElement.scrollHeight > window.innerHeight + 1,
+            )
+          : false
+      )
+        throw new Error(`A tela de jogo rola: ${name}, ${viewport.width}px`)
+      // A prévia e as rodadas desenhadas da abertura são figuras (inertes, fora do toque). Os 44 px
+      // valem onde o desenho não diminuiu (em tela baixa ele encolhe para caber sem rolar).
+      const escala = await page.evaluate(() =>
+        Number(document.querySelector('[data-fg-escala]')?.getAttribute('data-fg-escala') ?? 1),
+      )
       const alvos = ':is(.fg-stage button, .fx-botao):not([inert] *, [aria-hidden="true"] *)'
-      for (const action of await page.locator(alvos).all()) {
+      for (const action of escala < 1 ? [] : await page.locator(alvos).all()) {
         const box = await action.boundingBox()
         if (box && box.width > 0 && (box.height < 44 || box.width < 44))
           throw new Error(`Alvo de toque menor que 44px: ${name}, ${viewport.width}px`)

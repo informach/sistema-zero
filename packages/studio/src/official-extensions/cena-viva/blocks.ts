@@ -8,6 +8,7 @@ import type { ProjectAsset } from '../../core/projectAssets'
 import { buildExtensionPalette, flatFamily } from '../extensionPalette'
 import { CENA_STAGE_DATA_KEY } from './areas'
 import { CENA_READY_ART, cenaReadyArtOfKind, svgDataUrl } from './art'
+import { cenaAssetPicture } from './assetPicture'
 import {
   CENA_BLOCKS,
   CENA_COMMAND_CHECK,
@@ -19,7 +20,7 @@ import {
   cenaBlockType,
   isCenaName,
 } from './catalog'
-import { CENA_ICONS, MOLDA_PIECE_ICON, RECORD_NEW_ICON, recordingIcon } from './icons'
+import { CENA_ICONS, RECORD_NEW_ICON, recordingIcon } from './icons'
 
 /** As fontes do campo de ator (`field_actor_picker`) da Cena Viva. */
 export const CENA_ACTOR_SOURCE = 'cv-elenco'
@@ -36,7 +37,7 @@ const readyOptions = (kind: 'character' | 'scene'): ActorPickerOption[] =>
 const assetOption = (asset: ProjectAsset): ActorPickerOption => ({
   value: asset.name,
   label: asset.name,
-  src: asset.dataUrl,
+  src: cenaAssetPicture(asset),
 })
 
 /**
@@ -47,9 +48,7 @@ registerActorPickerSource(CENA_ACTOR_SOURCE, ({ assets, workspace }) => [
   ...readyOptions('character'),
   ...assets.filter((asset) => asset.kind === 'image' && !asset.scene).map(assetOption),
   ...(usesTableStage(workspace)
-    ? assets
-        .filter((asset) => asset.kind === 'model3d' && isCenaName(asset.name))
-        .map((asset) => ({ value: asset.name, label: asset.name, src: MOLDA_PIECE_ICON }))
+    ? assets.filter((asset) => asset.kind === 'model3d' && isCenaName(asset.name)).map(assetOption)
     : []),
 ])
 

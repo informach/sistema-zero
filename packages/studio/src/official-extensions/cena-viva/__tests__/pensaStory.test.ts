@@ -11,7 +11,7 @@ import {
   pensaStepMethod,
   pensaStoryActor,
 } from '../pensaStory'
-import { CENA_DEFAULT_SCENE, CENA_STARTER_ACTOR } from '../stageGrid'
+import { CENA_DEFAULT_SCENE, CENA_READY_FALLBACK_ACTOR } from '../stageGrid'
 
 const story = (over: Partial<PensaFaiscaStory> = {}): PensaFaiscaStory => ({
   titulo: 'O sapo na lagoa',
@@ -68,8 +68,8 @@ describe('a ideia do Pensa vira palco da Cena Viva', () => {
     expect(data).toEqual({
       palco: '3d',
       inicio: CENA_DEFAULT_SCENE,
-      casas: [{ quem: CENA_STARTER_ACTOR, coluna: 1, linha: 2 }],
-      escolhido: CENA_STARTER_ACTOR,
+      casas: [{ quem: CENA_READY_FALLBACK_ACTOR, coluna: 1, linha: 2 }],
+      escolhido: CENA_READY_FALLBACK_ACTOR,
     })
   })
 

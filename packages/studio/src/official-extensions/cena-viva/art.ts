@@ -15,3 +15,11 @@ export {
   cenaReadyArtOfKind,
   svgDataUrl,
 } from '@sistemazero/core/cena-art'
+// O Zappy da criação nova (16/12/2026): fora das artes prontas, porque não entra no motor.
+export {
+  CENA_ZAPPY_FRAME,
+  CENA_ZAPPY_MODEL_SHA,
+  CENA_ZAPPY_POSES,
+  CENA_ZAPPY_SHEET,
+  isCenaZappyModel,
+} from './zappyArt'
