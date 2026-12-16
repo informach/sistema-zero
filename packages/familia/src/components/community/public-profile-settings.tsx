@@ -10,6 +10,8 @@ import { Mic, MicOff, ShieldCheck } from 'lucide-react'
 import Link from 'next/link'
 import { useState } from 'react'
 import { toast } from 'sonner'
+import { ContaGaveta } from '@/components/familia/account/conta-gaveta'
+import { NaoDeuParaLer } from '@/components/familia/crianca/partes'
 import { AiCreditsPanel } from './profile/ai-credits-panel'
 
 /** A Política de Privacidade do adulto (publicada pelo funil em `/pro/privacidade`). */
@@ -19,7 +21,8 @@ const CHECKBOX =
   'mt-0.5 size-[1.4rem] shrink-0 cursor-pointer accent-primary disabled:cursor-not-allowed'
 
 /**
- * "Identidade na comunidade" e "Créditos e voz" (direção de arte de 18/10/2026). As duas seções gravam o
+ * "Na comunidade" e "Créditos e voz", duas gavetas de "Outras partes da conta" (Mesa da família,
+ * lote 6; antes, "Identidade na comunidade", direção de arte de 18/10/2026). As duas seções gravam o
  * MESMO registro (`/api/members/adult/profile`), então dividem o estado salvo: cada botão envia só
  * o que a sua seção mudou sobre a última versão salva, e salvar uma nunca desfaz a outra.
  */
@@ -88,31 +91,18 @@ export function PublicProfileSettings({
   }
 
   const unavailable = (
-    <div className="flex flex-col items-start gap-3">
-      <p role="status" className="text-muted-foreground">
-        Preferências indisponíveis agora.
-      </p>
-      <button
-        type="button"
-        className="sz-btn-outline sz-btn-sm"
-        disabled={busy !== null}
-        onClick={() => void reload()}
-      >
-        Tentar novamente
-      </button>
-    </div>
+    <NaoDeuParaLer onRetry={() => void reload()} retrying={busy !== null}>
+      Suas preferências continuam guardadas.
+    </NaoDeuParaLer>
   )
 
   return (
     <>
-      <section
+      <ContaGaveta
         id="identidade"
-        aria-labelledby="perfil-identidade"
-        className="sz-card flex scroll-mt-28 flex-col gap-5 p-6 md:p-8"
+        titulo="Na comunidade"
+        apoio="Mostrar meu perfil para outros adultos da comunidade"
       >
-        <h2 id="perfil-identidade" className="sz-h3">
-          Identidade na comunidade
-        </h2>
         {saved && identity ? (
           <>
             <p className="text-muted-foreground">
@@ -158,18 +148,19 @@ export function PublicProfileSettings({
         ) : (
           unavailable
         )}
-      </section>
+      </ContaGaveta>
 
       {ai ? (
-        <section
+        <ContaGaveta
           id="creditos"
-          aria-labelledby="perfil-creditos"
-          className="sz-card flex scroll-mt-28 flex-col gap-6 p-6 md:p-8"
+          titulo="Créditos e voz"
+          apoio={
+            ai.pensaUnlocked
+              ? 'Créditos do Zappy e do Pensa, voz no Pensa e no Zappy'
+              : 'Créditos do Zappy e a voz'
+          }
         >
           <div className="flex flex-col gap-1.5">
-            <h2 id="perfil-creditos" className="sz-h3">
-              Créditos e voz
-            </h2>
             <p className="text-[0.9rem] text-muted-foreground">
               {ai.pensaUnlocked
                 ? 'A ajuda do Zappy no Estúdio e no Pensa está disponível para sua conta. Aqui você vê quantos créditos restam.'
@@ -250,7 +241,7 @@ export function PublicProfileSettings({
               )}
             </div>
           ) : null}
-        </section>
+        </ContaGaveta>
       ) : null}
     </>
   )

@@ -5,6 +5,7 @@ import { Button } from '@sistemazero/ui/button'
 import { Dialog } from '@sistemazero/ui/dialog'
 import { useCallback, useEffect, useState } from 'react'
 import { toast } from 'sonner'
+import { NaoDeuParaLer } from '@/components/familia/crianca/partes'
 import { apiGet, apiSend } from '@/lib/api'
 import { cn } from '@/lib/cn'
 import { courseCreditErrorMessage, courseCreditLine } from '@/lib/family-course-credits'
@@ -19,7 +20,7 @@ type Loaded =
   | { kind: 'ready'; view: FamilyAccountCourseCreditsView }
 
 /**
- * "Crédito dos seus cursos avulsos" (Conta › Compras): o titular de um curso avulso autoriza o
+ * "Crédito de curso" (Conta › Compras): o titular de um curso avulso autoriza o
  * outro adulto da família a usar o crédito dele na assinatura (proposta Família, passo 7). Some
  * enquanto carrega e quando a conta não tem curso avulso. Mexe no que a família paga: o servidor
  * pede login recente e a tela leva ao "Confirme que é você".
@@ -77,30 +78,34 @@ export function CourseCreditsSection({ viewerId }: { viewerId: string }) {
     return (
       <section aria-labelledby="creditos-titulo" className="sz-card flex flex-col gap-3 p-6">
         <h2 id="creditos-titulo" className="sz-h3">
-          Crédito dos seus cursos avulsos
+          Crédito de curso
         </h2>
-        <p role="alert">Não conseguimos conferir os seus cursos agora.</p>
-        <Button variant="outline" className="self-start" onClick={() => void load()}>
-          Tentar de novo
-        </Button>
+        <div role="alert">
+          <NaoDeuParaLer onRetry={() => void load()}>
+            Os seus cursos avulsos e as autorizações continuam guardados.
+          </NaoDeuParaLer>
+        </div>
       </section>
     )
   const { view } = state
   if (view.courses.length === 0) return null
 
   return (
-    <section aria-labelledby="creditos-titulo" className="sz-card flex flex-col gap-4 p-6 md:p-8">
+    <section
+      aria-labelledby="creditos-titulo"
+      className="sz-card flex flex-col gap-3.5 p-6 max-md:p-5"
+    >
       <div className="flex flex-col gap-1.5">
         <h2 id="creditos-titulo" className="sz-h3">
-          Crédito dos seus cursos avulsos
+          Crédito de curso
         </h2>
-        <p className="text-muted-foreground">
+        <p className="text-[0.85rem] text-muted-foreground">
           O valor de um curso avulso pode abater a primeira cobrança da assinatura da família,
           dentro do limite e do prazo do curso. Se quem for assinar for o outro adulto da família,
           você autoriza aqui o uso do crédito.
         </p>
         {view.otherAdult ? null : (
-          <p className="text-muted-foreground">
+          <p className="text-[0.85rem] text-muted-foreground">
             Quando o outro adulto estiver confirmado em Minha família, você poderá autorizar.
           </p>
         )}
@@ -116,33 +121,37 @@ export function CourseCreditsSection({ viewerId }: { viewerId: string }) {
             >
               <div className="flex min-w-0 flex-1 basis-[16rem] flex-col gap-1">
                 <p className="font-bold">{course.name}</p>
-                {line.note ? <p className="text-muted-foreground">{line.note}</p> : null}
+                {line.note ? (
+                  <p className="text-[0.85rem] text-muted-foreground">{line.note}</p>
+                ) : null}
               </div>
               <span
                 className={cn(
-                  line.tone === 'ok' ? 'sz-chip sz-chip-ok' : 'sz-chip',
+                  line.tone === 'ok' ? 'sz-tag sz-tag-ok' : 'sz-tag sz-tag-azul',
                   'h-auto whitespace-normal',
                 )}
               >
                 {line.status}
               </span>
               {line.action === 'authorize' ? (
-                <Button
-                  variant="outline"
+                <button
+                  type="button"
+                  className="sz-btn-outline min-h-11 text-[0.85rem]"
                   disabled={sending !== null}
                   onClick={() => setConfirming(course)}
                 >
                   Autorizar
-                </Button>
+                </button>
               ) : null}
               {line.action === 'revoke' ? (
-                <Button
-                  variant="outline"
+                <button
+                  type="button"
+                  className="sz-btn-outline min-h-11 text-[0.85rem]"
                   disabled={sending !== null}
                   onClick={() => void change(course, 'revoke')}
                 >
                   {busy ? 'Salvando…' : 'Deixar de autorizar'}
-                </Button>
+                </button>
               ) : null}
             </li>
           )

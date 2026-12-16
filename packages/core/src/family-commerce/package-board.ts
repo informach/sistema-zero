@@ -106,6 +106,33 @@ export const FAMILY_PACKAGE_BOARD_TEXT = Object.freeze({
     'Comunidade entre famílias.',
     'Criação de jogos para adultos e crianças, com Estúdio, Pinta, Molda e Pensa.',
   ]),
+  /**
+   * Lote 6 (Mesa da família, prancha `Pacote`): o que o pacote inclui, em título e detalhe, para as
+   * telas do app Família (o cadeado do Pacote). Os mesmos fatos de `inclui`, que o funil lê e não
+   * muda, ditos sem "pais" (as telas do Família falam com "você") e com quem cabe no fim.
+   */
+  itensDoPacote: Object.freeze([
+    Object.freeze({
+      titulo: 'Todo o catálogo digital',
+      detalhe: 'Cursos, trilhas e o que for publicado enquanto você assina',
+    }),
+    Object.freeze({
+      titulo: 'Bibliotecas de atividades',
+      detalhe: 'Com guias para acompanhar a criança',
+    }),
+    Object.freeze({
+      titulo: 'Comunidade',
+      detalhe: 'Conversas com outras famílias e o Mural dos Criadores',
+    }),
+    Object.freeze({
+      titulo: 'As quatro ferramentas',
+      detalhe: 'Pensa, Pinta, Molda e Estúdio, para você e para as crianças',
+    }),
+    Object.freeze({
+      titulo: `${FAMILY_PACKAGE_BOARD.adults} adultos e ${FAMILY_PACKAGE_BOARD.children} crianças`,
+      detalhe: 'Cada pessoa com a própria conta e o próprio progresso',
+    }),
+  ]) as readonly Readonly<{ titulo: string; detalhe: string }>[],
   extras: `Mais crianças: até ${FAMILY_PACKAGE_BOARD.extraChildren.max} extras, cada uma por ${familyPackagePrice(FAMILY_PACKAGE_BOARD.extraChildren.monthlyCents)} por mês ou ${familyPackagePrice(FAMILY_PACKAGE_BOARD.extraChildren.annualCents)} por 12 meses, terminando junto com o pacote.`,
   aParte: 'Oficinas ao vivo e presenciais são vendidas à parte, por vaga.',
   credito:

@@ -76,6 +76,7 @@ export function VoiceInputButton({
   className,
   preserveOverflow = false,
   transcriptMaxChars,
+  label = 'Falar',
 }: {
   viewerId: string | null
   /** Onde a criança está (título da aula · parte); ajuda a acertar o vocabulário. */
@@ -100,6 +101,11 @@ export function VoiceInputButton({
    * tutor). O Pensa passa `PENSA_SPOKEN_TEXT_MAX_CHARS` (4000), e é o único que pode.
    */
   transcriptMaxChars?: number
+  /**
+   * O texto do botão parado. Padrão "Falar" (o Kids e o resto); os Recados do Família passam
+   * "Falar em vez de escrever", a frase da prancha (o nome acessível já é essa frase).
+   */
+  label?: string
 }) {
   const [ultimoFalado, setUltimoFalado] = useState('')
   const [cortado, setCortado] = useState(false)
@@ -199,7 +205,7 @@ export function VoiceInputButton({
           ) : (
             <Mic className="size-4" aria-hidden />
           )}
-          {gravando ? 'Parar' : 'Falar'}
+          {gravando ? 'Parar' : label}
         </Button>
         {abrindo ? (
           // O pedido de permissão pode ficar escondido (o aviso do navegador): sempre há saída.

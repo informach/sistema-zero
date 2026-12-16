@@ -38,7 +38,15 @@ export function scholarshipStatus(item: FamilyScholarshipView) {
  * mostra o motivo da decisão (é da equipe). O fim de uma bolsa não apaga projetos nem outras
  * compras, e a bolsa nunca vira cobrança.
  */
-export function FamilyScholarships() {
+export function FamilyScholarships({
+  embutido = false,
+}: {
+  /**
+   * Mesa da família, lote 6 (Compras): dentro do cartão "Bolsas e compras pendentes", com a
+   * linha "Nenhuma bolsa nesta conta" quando a leitura deu certo e não há bolsa.
+   */
+  embutido?: boolean
+} = {}) {
   const [items, setItems] = useState<FamilyScholarshipView[] | null>(null)
   const [names, setNames] = useState<ReadonlyMap<string, string>>(new Map())
   const [failed, setFailed] = useState(false)
@@ -102,17 +110,34 @@ export function FamilyScholarships() {
         </div>
       </section>
     )
-  if (!items || items.length === 0) return null
+  if (!items) return null
+  if (items.length === 0)
+    return embutido ? (
+      <p className="flex flex-wrap justify-between gap-2 border-border border-b pb-3">
+        <span>Bolsas</span>
+        <span className="text-muted-foreground">Nenhuma bolsa nesta conta</span>
+      </p>
+    ) : null
   return (
     <section aria-labelledby="conta-bolsas" className="flex flex-col gap-3">
-      <h2 id="conta-bolsas" className="sz-h3">
-        Bolsas da família
-      </h2>
+      {embutido ? (
+        <h3 id="conta-bolsas" className="sz-h4">
+          Bolsas
+        </h3>
+      ) : (
+        <h2 id="conta-bolsas" className="sz-h3">
+          Bolsas da família
+        </h2>
+      )}
       <ul className="m-0 flex list-none flex-col gap-3 p-0">
         {items.map((item) => (
           <li
             key={item.awardId}
-            className="sz-card flex flex-col gap-2 p-6 text-sm"
+            className={
+              embutido
+                ? 'sz-flat flex flex-col gap-2 p-4'
+                : 'sz-card flex flex-col gap-2 p-6 text-sm'
+            }
             data-scholarship={item.awardId}
             data-state={item.state}
           >

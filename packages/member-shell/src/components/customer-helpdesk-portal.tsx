@@ -98,6 +98,8 @@ export function CustomerHelpdeskPortal({
   headingLevel = 'h1',
   initialPurpose = 'support',
   initialQueue,
+  initialTicketId,
+  onClose,
 }: {
   initialPage?: CustomerTicketPage
   initialLoadFailed?: boolean
@@ -113,6 +115,16 @@ export function CustomerHelpdeskPortal({
    * `initialPurpose`. Ausente (o Kids), nada muda.
    */
   initialQueue?: CustomerTicketQueue
+  /**
+   * Lote 6 (Família): o chamado clicado na tabela "Seus chamados" da Ajuda já abre a conversa
+   * dele. Ausente (o Kids), nada muda.
+   */
+  initialTicketId?: string
+  /**
+   * Lote 6 (Família): a Ajuda tem a própria lista de chamados; "Voltar" e "Cancelar" devolvem a
+   * ela em vez de abrir a lista do portal. Ausente (o Kids), nada muda.
+   */
+  onClose?: () => void
 }) {
   const Heading = headingLevel
   const queueTarget = initialQueue ? customerTicketQueueTarget(initialQueue) : null
@@ -133,10 +145,12 @@ export function CustomerHelpdeskPortal({
     queueTarget?.purpose === 'support' ? (queueTarget.category ?? '') : '',
   )
   const [purpose, setPurpose] = useState<TicketPurpose>(queueTarget?.purpose ?? initialPurpose)
-  // Atalho de canal (ou de fila) abre direto o formulário do chamado novo.
+  // Atalho de canal (ou de fila) abre direto o formulário do chamado novo; o chamado escolhido
+  // fora do portal (`initialTicketId`) abre a conversa dele.
   // biome-ignore lint/correctness/useExhaustiveDependencies: só na montagem.
   useEffect(() => {
-    if (queueTarget || initialPurpose !== 'support') setMode('new')
+    if (initialTicketId) void openTicket(initialTicketId)
+    else if (queueTarget || initialPurpose !== 'support') setMode('new')
   }, [])
   const [firstMessage, setFirstMessage] = useState('')
   const [reply, setReply] = useState('')
@@ -341,6 +355,10 @@ export function CustomerHelpdeskPortal({
   }
 
   function showList() {
+    if (onClose) {
+      onClose()
+      return
+    }
     setMode('list')
     setDetail(null)
     clearFeedback()

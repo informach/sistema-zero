@@ -223,6 +223,8 @@ describe('o menu do Família na Mesa da família (15/12/2026)', () => {
     expect(active('/')).toEqual(['Início'])
     expect(active('/cursos/curso/aulas/aula')).toEqual(['Aprender'])
     expect(active('/aprender/trilhas/2d')).toEqual(['Aprender'])
+    // O cadeado do pacote mora em Aprender (prancha `Pacote`, lote 6).
+    expect(active('/pacote')).toEqual(['Aprender'])
     expect(active('/criar')).toEqual(['Criar'])
     expect(active('/estudio')).toEqual(['Criar'])
     // Trilhas por faixa (U2): o Mural é uma aba da Comunidade.

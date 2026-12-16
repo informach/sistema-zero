@@ -1,6 +1,7 @@
 'use client'
 
 import { Spinner } from '@sistemazero/ui/spinner'
+import { Copy } from 'lucide-react'
 import Link from 'next/link'
 import { useState } from 'react'
 import { toast } from 'sonner'
@@ -14,7 +15,9 @@ export const AMBASSADOR_TERMS =
 const SUPPORT_HREF = '/ajuda#atendimento'
 
 /**
- * "Embaixador" em Meu perfil (20/10/2026): a pessoa adulta vira embaixadora do presente com um
+ * "Indicações" na Conta (Mesa da família, lote 6: o Embaixador com o nome novo, o mesmo cadastro,
+ * os mesmos links e o mesmo Pix; a âncora é `#indicacoes`, e `#embaixador` ainda chega aqui).
+ * Antes, "Embaixador" em Meu perfil (20/10/2026): a pessoa adulta vira embaixadora do presente com um
  * clique e copia um link para cada público (um adulto que quer criar o próprio jogo ou uma família
  * com criança de 5 a 17 anos). A lógica dos estados é a do cartão da área dos pais do Kids
  * (`community-kids/src/app/pais/_components/ambassador-card.tsx`), na voz do adulto.
@@ -87,98 +90,89 @@ export function AmbassadorSection({ initial }: { initial: AmbassadorEnrollmentVi
 
   return (
     <section
-      id="embaixador"
-      aria-labelledby="perfil-embaixador"
-      // O presente é comemoração: o bloco de palco no meio da bancada (Estúdio à noite).
-      className="sz-palco flex scroll-mt-28 flex-col gap-5 rounded-[1.2rem] p-6 md:p-8"
+      id="indicacoes"
+      aria-labelledby="perfil-indicacoes"
+      className="sz-card relative flex scroll-mt-28 flex-col gap-3 p-6 md:p-7"
     >
-      <div className="flex flex-col gap-1.5">
-        {ambassador && !paused ? <span className="sz-kicker text-(--cta)">Embaixador</span> : null}
-        <h2 id="perfil-embaixador" className="sz-h3">
-          {ambassador && !paused ? 'Você é embaixador(a) do Sistema Zero' : 'Embaixador'}
-        </h2>
-        {paused ? (
-          <p className="text-[0.9rem] text-muted-foreground">
-            Sua página de embaixador está pausada no momento, então os links do presente não
-            funcionam. Se quiser reativar, fale com a gente pelo{' '}
-            <Link href={SUPPORT_HREF} prefetch={false} className="sz-link">
-              Atendimento
-            </Link>
-            .
-          </p>
-        ) : ambassador ? (
-          <p className="text-[0.9rem] text-muted-foreground">
-            {redeemed} presente{redeemed === 1 ? '' : 's'} resgatado{redeemed === 1 ? '' : 's'}{' '}
-            pelos seus links
-            {bonusTotal > 0
-              ? ` e ${bonusTotal} bônus a caminho ou pago${bonusTotal === 1 ? '' : 's'}`
-              : ''}
-            . O bônus e a chave Pix ficam na sua página.
-          </p>
-        ) : view.emailPending ? (
-          // Já existe embaixador com este e-mail: por segurança o link vai para a CAIXA do dono
-          // (a plataforma não verifica e-mail), então aqui não aparece link nenhum.
-          <p className="text-[0.9rem] text-muted-foreground">
-            Já existe um cadastro de embaixador com o seu e-mail. Por segurança, o link da página
-            vai sempre por e-mail: procure a mensagem com o link da sua página de embaixador. Se não
-            chegar, fale com a gente pelo{' '}
-            <Link href={SUPPORT_HREF} prefetch={false} className="sz-link">
-              Atendimento
-            </Link>
-            .
-          </p>
-        ) : (
-          <p className="text-[0.9rem] text-muted-foreground">
-            Dê 7 dias no Sistema Zero, sem custo para quem recebe, a um adulto que quer criar o
-            próprio jogo ou a uma família com criança de 5 a 17 anos. Se alguém que recebeu o seu
-            presente assinar a Comunidade dos Criadores, adulta ou Kids, você recebe um
-            agradecimento{bonusValue ? ` de ${bonusValue}` : ''} por Pix, depois da garantia de 7
-            dias.
-          </p>
-        )}
-      </div>
+      {/* O endereço antigo (`/conta#embaixador`) ainda chega aqui. */}
+      <span id="embaixador" aria-hidden="true" className="absolute top-0 scroll-mt-28" />
+      <h2 id="perfil-indicacoes" className="sz-h3">
+        Indicações
+      </h2>
+      {paused ? (
+        <p className="text-[0.85rem] text-muted-foreground">
+          Sua página de indicações está pausada no momento, então os links do presente não
+          funcionam. Se quiser reativar, fale com a gente pelo{' '}
+          <Link href={SUPPORT_HREF} prefetch={false} className="sz-link">
+            Atendimento
+          </Link>
+          .
+        </p>
+      ) : ambassador ? (
+        <p className="text-[0.85rem] text-muted-foreground">
+          Conhece outra família que ia gostar? Mande o seu link. {redeemed} presente
+          {redeemed === 1 ? '' : 's'} resgatado{redeemed === 1 ? '' : 's'} pelos seus links
+          {bonusTotal > 0
+            ? ` e ${bonusTotal} bônus a caminho ou pago${bonusTotal === 1 ? '' : 's'}`
+            : ''}
+          . O bônus e a chave Pix ficam na sua página.
+        </p>
+      ) : view.emailPending ? (
+        // Já existe embaixador com este e-mail: por segurança o link vai para a CAIXA do dono
+        // (a plataforma não verifica e-mail), então aqui não aparece link nenhum.
+        <p className="text-[0.85rem] text-muted-foreground">
+          Já existe um cadastro de embaixador com o seu e-mail. Por segurança, o link da página vai
+          sempre por e-mail: procure a mensagem com o link da sua página de embaixador. Se não
+          chegar, fale com a gente pelo{' '}
+          <Link href={SUPPORT_HREF} prefetch={false} className="sz-link">
+            Atendimento
+          </Link>
+          .
+        </p>
+      ) : (
+        <p className="text-[0.85rem] text-muted-foreground">
+          Dê 7 dias no Sistema Zero, sem custo para quem recebe, a um adulto que quer criar o
+          próprio jogo ou a uma família com criança de 5 a 17 anos. Se alguém que recebeu o seu
+          presente assinar a Comunidade dos Criadores, adulta ou Kids, você recebe um agradecimento
+          {bonusValue ? ` de ${bonusValue}` : ''} por Pix, depois da garantia de 7 dias.
+        </p>
+      )}
 
       {ambassador && !paused ? (
         <>
           {needsPixKey ? (
-            <p role="status" className="sz-soft p-3 text-[0.9rem] text-foreground">
+            <p role="status" className="sz-soft p-3 text-[0.85rem] text-foreground">
               Falta a sua chave Pix para o dinheiro chegar. Abra a sua página e cadastre a chave:
               sem ela o pagamento fica parado esperando.
             </p>
           ) : null}
-          <div className="flex flex-wrap items-center gap-2.5">
-            {adultUrl ? (
-              <button
-                type="button"
-                className="sz-btn"
-                onClick={() => void copy(adultUrl, 'Link para um adulto copiado.')}
-              >
-                Copiar link para um adulto
-              </button>
-            ) : null}
-            {familyUrl ? (
-              <button
-                type="button"
-                className="sz-btn-outline"
-                onClick={() => void copy(familyUrl, 'Link para uma família copiado.')}
-              >
-                Copiar link para uma família
-              </button>
-            ) : null}
-            <a
-              href={ambassador.pageUrl}
-              target="_blank"
-              rel="noreferrer"
-              className="sz-link inline-flex min-h-[2.8rem] items-center px-2"
-            >
-              Abrir minha página
-              <span className="sr-only"> (abre em outra aba)</span>
-            </a>
-          </div>
+          {adultUrl ? (
+            <LinkParaCopiar
+              url={adultUrl}
+              para="um adulto"
+              onCopy={() => void copy(adultUrl, 'Link para um adulto copiado.')}
+            />
+          ) : null}
+          {familyUrl ? (
+            <LinkParaCopiar
+              url={familyUrl}
+              para="uma família"
+              onCopy={() => void copy(familyUrl, 'Link para uma família copiado.')}
+            />
+          ) : null}
+          <a
+            href={ambassador.pageUrl}
+            target="_blank"
+            rel="noreferrer"
+            className="sz-link inline-flex min-h-11 items-center self-start"
+          >
+            Abrir minha página
+            <span className="sr-only"> (abre em outra aba)</span>
+          </a>
           {manualCopy ? (
             // O sucesso é anunciado por toast; a falha precisa do mesmo tratamento no leitor de
             // tela.
-            <p role="alert" className="text-[0.9rem] text-muted-foreground">
+            <p role="alert" className="text-[0.85rem] text-muted-foreground">
               Não foi possível copiar sozinho. Selecione e copie o link:{' '}
               <code className="break-all rounded bg-muted px-1 py-0.5">{manualCopy}</code>
             </p>
@@ -186,10 +180,10 @@ export function AmbassadorSection({ initial }: { initial: AmbassadorEnrollmentVi
         </>
       ) : !view.enrolled && !view.emailPending ? (
         <>
-          <p className="text-xs text-muted-foreground">{AMBASSADOR_TERMS}</p>
+          <p className="text-[0.85rem] text-muted-foreground">{AMBASSADOR_TERMS}</p>
           <button
             type="button"
-            className="sz-btn self-start"
+            className="sz-btn min-h-11 self-start"
             onClick={() => void enroll()}
             disabled={enrolling}
           >
@@ -199,6 +193,34 @@ export function AmbassadorSection({ initial }: { initial: AmbassadorEnrollmentVi
         </>
       ) : null}
     </section>
+  )
+}
+
+/** O link de indicação num campo só de leitura, com "Copiar" ao lado (prancha `Conta`). */
+function LinkParaCopiar({ url, para, onCopy }: { url: string; para: string; onCopy: () => void }) {
+  const rotulo = `Seu link para ${para}`
+  return (
+    <div className="flex flex-col gap-1.5">
+      <span className="font-bold text-[0.85rem]">Para {para}</span>
+      <div className="flex gap-2">
+        <input
+          className="h-11 min-w-0 flex-1 rounded-[12px] border-[1.5px] border-(--linha-forte) bg-(--chao-2) px-3 text-[0.85rem] text-muted-foreground"
+          value={url}
+          readOnly
+          aria-label={rotulo}
+          onFocus={(event) => event.currentTarget.select()}
+        />
+        <button
+          type="button"
+          className="sz-btn-outline min-h-11"
+          aria-label={`Copiar link para ${para}`}
+          onClick={onCopy}
+        >
+          <Copy aria-hidden />
+          Copiar
+        </button>
+      </div>
+    </div>
   )
 }
 

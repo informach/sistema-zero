@@ -13,7 +13,7 @@ import {
 import { Dialog } from '@sistemazero/ui/dialog'
 import { loadEfi, tokenizeEfiCard } from '@sistemazero/ui/efi-card-token'
 import { Input } from '@sistemazero/ui/input'
-import { type FormEvent, useEffect, useId, useRef, useState } from 'react'
+import { type FormEvent, type ReactNode, useEffect, useId, useRef, useState } from 'react'
 import { apiGet, apiSend } from '../../lib/api'
 import { formatCentsStr } from '../../lib/format'
 import type {
@@ -33,10 +33,15 @@ type OperationProps = { subscriptionId: string; onUpdated: () => void; className
 
 /**
  * `label` troca o texto do botão (lote 15: "Trocar o cartão" em "Você paga hoje", na Conta do
- * Kids); sem ele, "Alterar cartão".
+ * Kids); sem ele, "Alterar cartão". `icon` (opcional, decorativo) vai antes do texto, como o ícone do
+ * cartão na prancha `Compras` do Família (Mesa, lote 6); sem ele, o botão é o de sempre.
  */
-export function SubscriptionCardUpdate({ label, ...props }: OperationProps & { label?: string }) {
-  return <SubscriptionCardOperation {...props} label={label} />
+export function SubscriptionCardUpdate({
+  label,
+  icon,
+  ...props
+}: OperationProps & { label?: string; icon?: ReactNode }) {
+  return <SubscriptionCardOperation {...props} label={label} icon={icon} />
 }
 
 /** Visible independently of the payment history, including after its status becomes PAID. */
@@ -67,11 +72,13 @@ function SubscriptionCardOperation({
   className,
   retryPaymentId,
   label,
-}: OperationProps & { retryPaymentId?: string; label?: string }) {
+  icon,
+}: OperationProps & { retryPaymentId?: string; label?: string; icon?: ReactNode }) {
   const [open, setOpen] = useState(false)
   return (
     <>
       <Button variant="outline" className={className} onClick={() => setOpen(true)}>
+        {retryPaymentId ? null : icon}
         {retryPaymentId ? 'Conferir regularização' : (label ?? 'Alterar cartão')}
       </Button>
       <Dialog

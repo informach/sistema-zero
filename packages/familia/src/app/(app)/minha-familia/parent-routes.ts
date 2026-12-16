@@ -25,11 +25,12 @@ export function isParentHelpContext(context: string): boolean {
 /**
  * As partes de "Minha família". Mesa da família, lote 3 (16/12/2026): a área não tem mais a
  * navegação própria em pílulas (o menu da moldura já leva a ela e às crianças); as outras telas
- * abrem pelos links da visão geral. Recados das crianças segue no endereço de sempre até o lote 6.
+ * abrem pelos links da visão geral. Lote 6 (16/12/2026): os recados das crianças moram nos Recados
+ * (`/minha-familia/recados` responde 308).
  */
 export const FAZER_JUNTO_HREF = FAMILIA_ROUTES.fazerJunto
 export const RESPONSAVEIS_HREF = FAMILIA_ROUTES.responsaveis
-export const RECADOS_DAS_CRIANCAS_HREF = `${BASE}/recados`
+export const RECADOS_DAS_CRIANCAS_HREF = FAMILIA_ROUTES.recados
 
 /**
  * As abas da página de cada criança (Mesa da família, lote 3, 16/12/2026, prancha CriancaSemana):
@@ -100,7 +101,7 @@ export const PARENT_SUPPORT_HREF = FAMILIA_ROUTES.ajuda
  * Mais uma criança: a assinatura do pacote pela conta (as crianças extras entram nela). Os planos
  * antigos do Kids não são vendidos aqui (#32: um pacote só).
  */
-export const FAMILY_PLANS_HREF = '/conta/assinar'
+export const FAMILY_PLANS_HREF = FAMILIA_ROUTES.assinar
 
 /**
  * A página da criança; `aba` escolhe a aba (sem ela, ou `semana`, a Semana). Os nomes de antes

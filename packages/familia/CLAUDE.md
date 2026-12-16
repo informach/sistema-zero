@@ -1,5 +1,135 @@
 # CLAUDE.md — @sistemazero/familia
 
+## Mesa da família, lote 6: Conta, Compras, Assinar e Pacote (16/12/2026)
+
+Pranchas `Conta`, `Compras`, `Assinar` e `Pacote`. ⚠️ O que as seções antigas dizem de Meu perfil
+(`perfil/page.tsx`, a seção do avatar `avatar-section.tsx`, que saiu), da Compras como lista de
+assinaturas com "Alterar cartão"/"Cancelar assinatura", do `/conta/assinar` dentro da moldura (com o
+`select` das extras) e do `/pacote` "Comprar este curso" é HISTÓRICO.
+
+- **Conta** (`/conta`): `server/conta.ts` (`readConta`, tudo em paralelo, cada parte em melhor
+  esforço) → `lib/conta.ts` (`ContaDados`, `PARTES_DA_CONTA` na ordem da prancha, `partesDaConta`,
+  `linhaDaPessoa`, `voceNoSistemaZero`) → `components/familia/account/conta-view.tsx`
+  (`ContaView`; a página só monta). O cartão marinho com o apelido e "Tenho um código" (`/bilhete`,
+  só a conta própria); o menu (`profile-nav.tsx`, `Partes da conta`); "Como prefiro usar" primeiro
+  (a prévia de 17/19 px); a cor (`PalettePicker` vestido pelos filhos, sem mexer no componente);
+  Dados pessoais; "Você no Sistema Zero" (as respostas das boas-vindas na ordem marcada; a leitura
+  que falhou diz "Não deu para ler agora", nunca "sem resposta"); Indicações (`#indicacoes`; o
+  `#embaixador` antigo continua como âncora); e "Na comunidade", "Créditos e voz" e "Senha" como
+  gavetas (`conta-gaveta.tsx`, `<details>`).
+- **Compras** (`/conta/compras`, `components/familia/account/compras/compras-view.tsx`, a página
+  inteira, migalha e título incluídos; a página do servidor só lê as crianças, o teto do plano, quem
+  paga e a escola). Regras puras em `lib/compras.ts`. A assinatura em destaque
+  (`SubscriptionsSection`, `purchases-client.tsx`) lê também `GET /api/payments/my/family-subscriptions`
+  (rotas do lote 6 do payments, ver o CLAUDE.md de lá): QUALQUER adulto atual vê, pausa e cancela a
+  renovação pela rota da família (`rotaDaAssinatura`); trocar o cartão só quem paga
+  (`canManageCard`). Sem família que veja a cobrança (`FAMILY_BILLING_SCOPE_REQUIRED`,
+  `OWN_ACCOUNT_REQUIRED`, 404), as assinaturas da própria conta, como antes. `PARENT_REAUTH_REQUIRED`
+  vira o aviso com "Confirmar que sou eu" (`CONFIRMAR_PARA_COMPRAS`). "De onde vem a vaga"
+  (`origem-das-vagas.tsx`: diretório das famílias + `/vagas?profileId=`, `ORIGEM_DA_VAGA`; "Desde" é
+  o `startsAt`, opcional), as crianças extras com "Incluir uma criança extra"
+  (`incluir-crianca-extra.tsx`, sobre as rotas `extras/cotacao|pedido` e o `OrderProgress
+  kind="extra"`; só com a assinatura da família ativa e paga por esta conta), o crédito de curso, as
+  bolsas (`FamilyScholarships embutido`) com as compras pendentes, e o histórico
+  (`PurchasesClient familia`: `scope=family`, "Quem pagou", filtros Tudo/Assinatura/Cursos/
+  Bibliotecas, um `kind` por pedido porque o Payments filtra um tipo só). A compra do outro adulto
+  vem com `isMine: false` na visão mínima (`FamilyPaymentSummaryView`): sem "Ver detalhes"
+  (`compraTemDetalhe`, o detalhe é 404) e com o nome do tipo no lugar da descrição
+  (`descricaoDaCompra`, `lib/compras.ts`).
+- **Assinar** (`/conta/assinar`): mora no grupo **`(checkout)`** (`app/(checkout)/layout.tsx`, a
+  mesma guarda do `(app)`, sem a moldura) com `AssinarMoldura` (logo e "Voltar sem assinar"). A volta
+  é `voltaDoAssinar` (`lib/assinar.ts`): `?de=` interno, senão o Referer da mesma origem, senão a
+  Compras; nunca `//`, `\`, `/api`, `/login` ou o próprio assinar. Quem manda para cá usa
+  `assinarHref(de)` (`familia-routes.ts`). A tela tem duas colunas com os passos numerados e o resumo
+  fixo; as extras são "Menos uma"/"Mais uma"; o crédito do curso já vem aplicado, com "Não usar o
+  crédito agora".
+- **Pacote** (`/pacote`, `package-lock-view.tsx`): a capa do curso (aulas e quem apresenta, quando
+  há), o quadro do Core (`FAMILY_PACKAGE_BOARD_TEXT`: os itens vêm de `itensDoPacote`, nunca de
+  `inclui`, que é do funil e diz "pais"; a anual por mês), "Criança extra: R$ 49,90 por mês" e, com
+  a oferta do curso, "Prefere só este curso?" com o preço e o prazo da oferta
+  (`precoDoCursoSozinho`). No cadeado de curso, "para você e para Rafael" pelo nome do outro adulto
+  (`otherAdultFirstName` sobre `shell.payments.listFamilySubscriptions`, em melhor esforço: método
+  ausente, falha ou sozinho na família → "para o outro adulto da casa"; sem artigo, o gênero do
+  nome não é dado). O menu acende Aprender em `/pacote` (`nav.ts`).
+- **Armadilhas:** o `pageFile` de `tests/familia-routes.test.ts` procura em `(app)` e em
+  `(checkout)`. Os preços do `money()` saem com espaço não separável (nos testes, `R\$\s97`). O
+  `Input`/`Select` do `ui` tem 40 px aqui: nos campos do pagamento use `CAMPO` (`checkout.tsx`). O
+  `Button` do `ui` (o do `SubscriptionCardUpdate` e do `CommercePurchaseButton`) só fica com a cara
+  de contorno com utilitárias `!`. O cabeçalho do histórico é `aria-hidden` (não é tabela): na
+  prova, procure o texto.
+- **Provas:** `tests/conta-regras.test.ts`, `tests/compras-regras.test.ts`, `tests/assinar.test.ts`
+  (regras), `tests/compras-familia.test.tsx` (assinatura da família, histórico e criança extra com
+  fetch falso), `tests/package-lock*.test.tsx`, `tests/subscribe-client.test.tsx`,
+  `tests/fixtures/subscribe-page-order.fixture.tsx` e `tests/mesa-conta-browser.mjs` (fixture
+  `tests/fixtures/mesa-conta-browser.tsx`: Conta com e sem as leituras, Compras de quem paga, do
+  outro adulto, com a criança extra e com falha parcial, Assinar e Pacote com e sem "Só este curso",
+  a 1440 e 390 px, letra mínima, alvos de 44 px e sem rolagem lateral; `MESA_CONTA_SO=compras`
+  passa só um grupo; fotos ao lado das pranchas em `.cache/familia-mesa/conta/`).
+
+## Mesa da família, lote 6: Recados e Ajuda (16/12/2026)
+
+Pranchas `Recados` e `Ajuda`. ⚠️ O que as seções antigas dizem de "Recados por contexto"
+(`recados-client`/`recados-screen`, botões "Dúvida na aula"…), de `/minha-familia/recados`
+(`ChildrenHelp`) e da Ajuda com a busca em `components/familia/ajuda-busca.tsx` é HISTÓRICO.
+
+- **Endereços:** `/minha-familia/recados` responde 308 para `/recados` (`FAMILIA_REDIRECTS`; a
+  página antiga saiu). `RECADOS_DAS_CRIANCAS_HREF` (`parent-routes.ts`), o `next` do login
+  (`lib/login-next.ts`) e a entrega do Kids (`community-kids/src/lib/familia-handoff.ts`) apontam
+  para `/recados`, mantendo `?child=`. A conversa da criança é
+  `/recados/crianca/<childId>/<conversaId>` (`recadoDaCriancaHref`), só para ler; a do adulto segue
+  `/recados/<threadId>`.
+- **Onde mora (Recados):** `server/recados.ts` (`readRecados`: diretório, conversas do adulto, as
+  de cada criança com `communicate` e os pedidos guardados, em paralelo, pelas rotas do
+  `guardianHelp` chamadas em processo com `lerRota`; `readConversaDaCrianca`; `recadosMais`, a rota
+  `GET /api/familia/recados?cursor=`) → `lib/recados.ts` (tipos, cursor composto, filtros, datas,
+  frases) → `components/familia/recados/` (`recados-view.tsx`, `conversa-da-crianca.tsx`,
+  `acoes.ts`). A lista mora em `recados/layout.tsx` (persiste entre as conversas; a página de cada
+  conversa é o `children`). `router.refresh()` relê o layout; filtros e itens já carregados ficam.
+- **Conversa aberta em `/recados`:** no computador, a direita já mostra a conversa do adulto mais
+  recente (a primeira dele na lista, pelo filtro de agora; sem nenhuma, o vazio de `page.tsx`), com
+  a linha em destaque (`lg:`). É o `RecadoThreadClient` (`components/familia/recados/`) com `previa`:
+  aparecer NÃO marca como lida (o "1 novo" fica); qualquer gesto dentro dela (clique, foco, resposta)
+  marca e avisa a lista (`onLida`). Em `/recados/<id>` marca ao abrir, como sempre. No celular,
+  `/recados` é só a lista. O botão de voz diz "Falar em vez de escrever" (`label` do
+  `VoiceInputButton`).
+- **Cursor composto:** `?cursor=` = base64url de `{adulto?: string|null, criancas?: {<uuid>:
+  página}, pedidos?: uuid[]}` (zod estrito, até 20 crianças); resposta `{itens, seguinte, falhas}`,
+  `private, no-store`, 400 no cursor torto, 401 sem sessão. ⚠️ A lista para na FRONTEIRA
+  (`recadosVisiveis`): o mais antigo já lido entre as fontes que ainda têm página; o que está abaixo
+  espera o "Carregar mais", senão um recado velho de uma criança passaria à frente de um recente
+  do adulto. Cada fonte falha sozinha ("Tentar de novo" relê só ela). "N novos" conta só o adulto.
+  Filtros "De quem" e "Assunto" (6 chips) no navegador, espelhados no endereço por
+  `history.replaceState`. Os recados da escola NÃO entram.
+- **Cancelar:** o pedido guardado vai com `{expectedVersion}`
+  (`/api/familia/children/<id>/pedidos-de-ajuda/<pedido>/cancelar`); o já entregue, só com
+  `withdrawable`, com `{expected: {lastMessageSequence, workflowStatus}}`
+  (`/api/familia/children/<id>/recados/<threadId>/cancelar`). O 409 relê a fonte e avisa que o pedido
+  mudou. A conversa do adulto mostra "Curso · aula N", "Abrir a aula N", "Só você e a equipe veem
+  esta conversa." e o `VoiceInputButton`.
+- **Onde mora (Ajuda):** `server/ajuda.ts` (`readAjuda`: coleções e tutoriais, chamados
+  `/helpdesk/portal/tickets`, autorizações e última visita da equipe por criança, em paralelo) →
+  `lib/ajuda.ts` (cores das coleções pelas cores das ferramentas de `lib/criar.ts` e das partes,
+  estado do suporte `ligado|desligado|sem-permissao|falhou`, `abertoDoEndereco`) →
+  `components/familia/ajuda/` (`ajuda-view.tsx`, `ajuda-busca.tsx` com o `searchHelpTutorials`
+  e a contagem dentro da caixa; sem JS o formulário vai a `/como-fazer`; `falar-com-a-equipe.tsx`).
+- **Falar com a equipe:** três cartões das filas (`initialQueue` do portal), "Pedido sobre os seus
+  dados" e a tabela "Seus chamados" (Assunto, Tipo, Situação; no celular o Tipo vai para baixo do
+  assunto). O portal abre no lugar com `initialTicketId`/`onClose` (props opcionais novas do
+  `CustomerHelpdeskPortal`); sem JS, `/ajuda?fila=<fila>|canal=privacidade|chamado=<uuid>#falar`.
+- **Armadilhas:** a lista leva o `next/navigation` pelos ganchos; nos testes de componente o
+  registro de módulos do Bun é um só, então os arquivos que montam `RecadosView`/`ConversaDaCrianca`
+  também trocam o `next/navigation` (os contextos do Next sozinhos falham na suíte inteira). O
+  consentimento da fixture da Ajuda vem de `autorizacoesDoTheo()` (o schema estrito recusa item
+  feito à mão e a criança aparece como "falhou").
+- **Provas:** `tests/recados.test.ts` e `tests/ajuda.test.ts` (regras),
+  `tests/recados-context-filter.test.tsx` (lista e filtros), `tests/support-routing.test.tsx`
+  (cancelar e a conversa da criança), `tests/recados-server.test.ts` e `tests/ajuda-server.test.ts`
+  (leituras em processo próprio), `tests/help-routing-browser.mjs` (nome mantido, roda no CI),
+  `tests/mesa-recados-browser.mjs` e `tests/mesa-ajuda-browser.mjs` (fixtures
+  `tests/fixtures/mesa-{recados,ajuda}-browser.tsx`, dados em `fixtures/{recados,ajuda}-exemplo.ts`,
+  medidas comuns em `fixtures/mesa-lote6-medidas.mjs`; fotos a 1440 e 390 px ao lado das pranchas
+  em `.cache/familia-mesa/{recados,ajuda}/`).
+
 ## Mesa da família, lote 5: Comunidade, Conversa e Mural (16/12/2026)
 
 Pranchas `Comunidade`, `Conversa` e `Mural`. ⚠️ O que as seções antigas dizem do fórum adulto como
@@ -181,8 +311,8 @@ da casca, de `/minha-familia/duplas`, `/oficinas` e `/nova-crianca` é HISTÓRIC
 
 - **Endereços:** a casca (`_components/parent-shell.tsx`) perdeu as pílulas e `PARENT_SECTIONS`
   saiu. `NEW_CHILD_HREF` = `/minha-familia/criancas/nova`, `FAZER_JUNTO_HREF`
-  (`FAMILIA_ROUTES.fazerJunto`), `RESPONSAVEIS_HREF`, `RECADOS_DAS_CRIANCAS_HREF` (o endereço de
-  sempre, num link discreto no pé da visão geral). 308 em `FAMILIA_REDIRECTS`:
+  (`FAMILIA_ROUTES.fazerJunto`), `RESPONSAVEIS_HREF`, `RECADOS_DAS_CRIANCAS_HREF` (desde o
+  lote 6, `/recados`, num link discreto no pé da visão geral). 308 em `FAMILIA_REDIRECTS`:
   `/minha-familia/nova-crianca` → `criancas/nova`; `duplas` e `oficinas` → `fazer-junto`.
 - **Visão geral** (`/minha-familia` e `/minha-familia/criancas`, a mesma tela; `?child=` vai aos
   Limites da criança): `server/minha-familia.ts` (`readFamilyOverview`, tudo em paralelo, cada
@@ -590,7 +720,7 @@ Família em `member-shell/tests/studio-openrouter.test.ts`.
   e lê `/api/familia/familias/<id>/bolsas` (`createFamilyScholarshipsRoute`); os nomes vêm do
   diretório da família. Sem bolsa, nada aparece; nunca mostra o motivo; o fim da bolsa não apaga
   projetos nem outras compras. Teste: `tests/family-scholarships-familia.test.tsx`.
-- **Recados por contexto** (`/recados`): com mais de um tipo de conversa carregado, os botões
+- ⚠️ HISTÓRICO (lote 6, 16/12/2026: ver a seção do alto). **Recados por contexto** (`/recados`): com mais de um tipo de conversa carregado, os botões
   "Todas", "Dúvida na aula", "Oficina ao vivo"… filtram a lista. As dúvidas dos cursos para pais são
   conversas da própria conta e abrem em `/recados/<id>` (o Kids manda `/pais/ajuda/duvidas/<id>`
   para cá). Teste: `tests/recados-context-filter.test.tsx`.
@@ -1121,8 +1251,8 @@ porta o responsável é a do member-shell (`readParentSession`, seção de lá).
 - **Páginas** (`app/(app)/minha-familia/`): Resumo (`page.tsx` + `parents-client.tsx`), `criancas`
   (os cartões), `criancas/nova` e `nova-crianca` (cadastro), `crianca/[id]` (abas Progresso,
   Aparelhos, Limites, Jogo e Perfil; `childTabOf` aceita o antigo `acesso`), `responsaveis`,
-  `duplas`, `recados` (as conversas de cada filho com a equipe e os pedidos de ajuda, o
-  `ChildrenHelp` que era da Ajuda dos pais do Kids), `oficinas`, `acompanhamento` (só redireciona
+  `duplas`, `recados` (HISTÓRICO: desde o lote 6 é 308 para `/recados`; as conversas de cada
+  filho com a equipe e os pedidos de ajuda, o `ChildrenHelp` que era da Ajuda dos pais do Kids), `oficinas`, `acompanhamento` (só redireciona
   links de e-mails antigos para o Progresso) e `confirmar`. Endereços em `parent-routes.ts`
   (`PARENT_SECTIONS`, `childHref`, `NEW_CHILD_HREF`...). A casca é `_components/parent-shell.tsx`:
   navegação interna (Resumo, Crianças, Responsáveis, Recados, Oficinas) e a entrega do aparelho

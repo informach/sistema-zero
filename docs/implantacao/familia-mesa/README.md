@@ -11,7 +11,7 @@ O redesenho da área dos adultos (`packages/familia`), pela proposta aprovada no
 | 3 | Minha família e a página da criança | feito |
 | 4 | Aprender | feito |
 | 5 | Criar e Comunidade | feito |
-| 6 | Recados, Conta e Ajuda | a fazer |
+| 6 | Recados, Conta e Ajuda | feito |
 | 7 | Entrada e estados | a fazer |
 
 ## Lote 1: moldura, tema e peças
@@ -301,3 +301,83 @@ Divergências das pranchas:
   o pedido de motivo de antes.
 - **Mural:** Novidades e Mais jogados só na aba de adultos; a da família tem o filtro por pessoa.
   "Editar" o próprio jogo ficou fora (o item não traz o projeto).
+
+## Lote 6: o serviço (dados de Recados, Ajuda, Conta e a criança extra)
+
+- **Recados:** a família cancela o pedido de ajuda já entregue enquanto a equipe não respondeu
+  (`withdraw` no members, com `{expected: {lastMessageSequence, workflowStatus}}` e o evento
+  `canceled` do responsável; os 409 voltam com o código). O resumo da conversa da criança traz a
+  prévia, o curso e a aula; a conversa do adulto traz a aula.
+- **Ajuda:** as três filas do cliente (acesso, conta e compra; denúncia na comunidade; problema
+  técnico) derivadas de `purpose` + `category` no Helpdesk, com filtro e criação por fila. O tipo do
+  tutorial (Passo a passo ou Pergunta) no Como fazer e no editor do Admin.
+- **Auth (migration 0064):** cada entrada da equipe na tela da criança fica registrada e a família lê
+  as cinco últimas; as respostas das boas-vindas ficam guardadas na ordem marcada.
+- **Conta e Pacote:** os números da anual no quadro do pacote (core) e `itensDoPacote` (os cinco itens
+  da prancha, sem "pais"; o `inclui` fica para o funil); o número de aulas no catálogo do adulto; o
+  "Desde" de cada vaga.
+- **Funil:** incluir uma criança extra depois de assinar (cotação proporcional e pedido coterminal,
+  só quem paga, com login recente), entrando na mensalidade pela fila de extras na base mensal.
+
+## Lote 6: a cobrança da família
+
+Decisão da dona: qualquer adulto atual da família VÊ a assinatura e o histórico da família e pode
+PAUSAR ou CANCELAR a renovação. Trocar o cartão, incluir uma criança extra e toda cobrança nova ficam
+com quem paga (`manage_billing`).
+
+- **Auth:** `billing_view_scope` na rota interna de autoridade, para qualquer adulto atual (ex-membro,
+  suporte e criança recusados), com a sessão do pedido (`authenticatedAt`, para o login recente).
+- **Payments:** `GET /payments/my/family-subscriptions`, `POST .../:id/pause`, `DELETE .../:id` e
+  `GET /payments/my/family-payments`. A família vem do Auth, nunca do corpo; assinatura de outra
+  família ou fora do pedido da família = 404. Pausar e cancelar pela família pedem login dos
+  últimos 15 min (`PARENT_REAUTH_REQUIRED`; Auth sem resposta = 503). No histórico, as compras de
+  quem vê vêm completas; as do outro adulto, só as da família e na visão mínima (sem descrição, Pix,
+  boleto, cartão nem metadata; o detalhe é 404). Quem paga e saiu da família aparece sem cartão e sem
+  nome.
+- **Aviso aos adultos:** tabela `family_subscription_notices` e um trabalhador (a cada 60 s, lotes de
+  20, `SKIP LOCKED`, novas tentativas em 1 min, 5 min, 15 min, 1 h, 6 h e 24 h); modelos
+  `family-subscription-paused` e `family-subscription-canceled` no Messaging (seed). Os e-mails vêm do
+  Auth pela rota interna.
+- **Migration 0043 do Payments:** os índices das tabelas grandes saíram da transação: o `db:migrate`
+  roda `scripts/migrate.ts` e depois `scripts/online-indexes.ts` (`CREATE INDEX CONCURRENTLY IF NOT
+  EXISTS`, conferindo a definição). Em produção pode levar alguns minutos.
+- **Gateway:** as duas leituras da família com 30 pedidos por minuto por pessoa; o consumidor HMAC do
+  Payments alcança a autoridade da família e os e-mails dos adultos no Auth.
+
+## Lote 6: as telas de Recados, Conta, Compras, Assinar, Pacote e Ajuda
+
+Pranchas Recados, Conta, Compras, Assinar, Pacote e Ajuda. Não há prancha de celular: a 390 px valem
+as regras dos lotes 1 a 5. Detalhes em `packages/familia/CLAUDE.md`, seções "Mesa da família,
+lote 6".
+
+- **Endereços:** `/minha-familia/recados` responde 308 para `/recados`; a conversa da criança é
+  `/recados/crianca/<id>/<conversa>`; Assinar mora no grupo `(checkout)`, sem a moldura.
+- **Provas:** `tests/mesa-recados-browser.mjs`, `tests/mesa-ajuda-browser.mjs` e
+  `tests/mesa-conta-browser.mjs` (Conta, Compras, Assinar e Pacote), a 1440 e a 390 px, no laço da
+  Mesa do CI; fotos em `.cache/familia-mesa/{recados,ajuda,conta}/`.
+
+Divergências das pranchas:
+
+- **Assinar:** Pix só na anual (a mensal é só cartão, como a oferta manda); a nota da anual segue o
+  core ("você aceita de novo"), não "renovar"; o endereço inteiro de quem paga (a Efí pede).
+- **Compras:** "De onde vem a vaga" mostra só o "Desde" (a regra dos 30 dias não existe e a frase
+  saiu). Filtros do histórico Tudo, Assinatura, Cursos e Bibliotecas (o Payments filtra um tipo por
+  vez). Os rótulos de situação do histórico são do Família. A compra do outro adulto aparece sem
+  "Ver detalhes" e com o nome do tipo no lugar da descrição.
+- **Pacote:** "para você e para Rafael" sem artigo (o nome não diz o gênero); sem o nome do outro
+  adulto, "para o outro adulto da casa".
+- **Recados:** os recados da escola ficam na página da criança, fora da lista. O botão de voz quebra a
+  linha quando a caixa é estreita.
+- **Ajuda:** os tutoriais da família no Como fazer são trabalho editorial, fora do lote.
+
+## Lote 6: ordem de deploy
+
+1. Core e contratos (helpdesk-contracts).
+2. Auth (`billing_view_scope` com a sessão, boas-vindas, registro da equipe na tela da criança).
+3. Members, Helpdesk, Messaging (rodar o seed dos modelos antes de ligar os avisos) e Payments
+   (variáveis `GATEWAY_URL`, `PAYMENTS_HMAC_SECRET` e `RECOVERY_ADULT_BILLING_URL`). ⚠️ Auth e Gateway
+   antes do Payments: o Payments novo com o Auth antigo responde 503 ao pausar e cancelar pela família.
+   O Members antes do Admin (o tipo do tutorial).
+4. Funil.
+5. Gateway.
+6. Família e Kids por último (o member-shell confere estrito).

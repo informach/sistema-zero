@@ -28,6 +28,8 @@ export const FAMILIA_ROUTES = {
   novaCrianca: '/minha-familia/criancas/nova',
   conta: '/conta',
   compras: '/conta/compras',
+  // Assinar o pacote, fora da moldura (Mesa da família, lote 6: grupo de rotas `(checkout)`).
+  assinar: '/conta/assinar',
   bibliotecaAvulsa: '/conta/biblioteca',
   ingressoDeOficina: '/conta/oficina',
   conviteDeOficina: '/convite/oficina',
@@ -70,6 +72,10 @@ export const estudioProjetoHref = (itemId: string) =>
 /** Uma conversa de Recados. */
 export const recadoHref = (threadId: string) => `${FAMILIA_ROUTES.recados}/${segment(threadId)}`
 
+/** A conversa de uma criança com a equipe, só para ler (Mesa da família, lote 6, 16/12/2026). */
+export const recadoDaCriancaHref = (childId: string, conversaId: string) =>
+  `${FAMILIA_ROUTES.recados}/crianca/${segment(childId)}/${segment(conversaId)}`
+
 /** A Comunidade já aberta num canal (`?canal=<slug>`). */
 export const comunidadeCanalHref = (channelSlug: string) =>
   `${FAMILIA_ROUTES.comunidade}?${new URLSearchParams({ canal: channelSlug })}`
@@ -88,6 +94,13 @@ export const bibliotecasDaCriancaHref = (profileId: string) =>
 /** Quem acompanha a criança, já nela (`?perfil=`). */
 export const responsaveisHref = (profileId: string) =>
   `${FAMILIA_ROUTES.responsaveis}?${new URLSearchParams({ perfil: profileId })}`
+
+/**
+ * Assinar o pacote lembrando de onde a pessoa veio (`?de=`, só caminho interno; "Voltar sem
+ * assinar" volta para lá, Mesa da família, lote 6).
+ */
+export const assinarHref = (de?: string | null) =>
+  de ? `${FAMILIA_ROUTES.assinar}?${new URLSearchParams({ de })}` : FAMILIA_ROUTES.assinar
 
 /** A compra de uma biblioteca avulsa, na condição escolhida na vitrine. */
 export const bibliotecaAvulsaHref = (item: { libraryId: string; slug: string }, plano: string) =>
@@ -139,6 +152,8 @@ export const FAMILIA_REDIRECTS: readonly { source: string; destination: string }
   { source: '/progresso', destination: FAMILIA_ROUTES.percurso },
   // Mesa da família, lote 5 (16/12/2026): o Tema do mês mora nas abas da Comunidade.
   { source: '/desafios', destination: FAMILIA_ROUTES.temaDoMes },
+  // Mesa da família, lote 6 (16/12/2026): os recados das crianças entram nos Recados.
+  { source: '/minha-familia/recados', destination: FAMILIA_ROUTES.recados },
 ]
 
 /** O 308 de cada endereço antigo, na forma do `redirects()` do Next. */

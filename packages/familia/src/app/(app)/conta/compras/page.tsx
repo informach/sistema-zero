@@ -1,84 +1,100 @@
-import { PendingPurchases } from '@sistemazero/member-shell/components/commerce/pending-purchases'
 import { resolveProfileAllowance } from '@sistemazero/member-shell/lib/profile-allowance'
 import { Suspense } from 'react'
 import { parentDirectoryGroups } from '@/app/(app)/minha-familia/parent-directory-presentation'
-import { PageBand, PageBody } from '@/components/community/page'
-import { CourseCreditsSection } from '@/components/familia/account/course-credits-section'
-import { FamilyExtrasSection } from '@/components/familia/account/family-extras-section'
-import { FamilyScholarships } from '@/components/familia/account/family-scholarships'
+import { ComprasView } from '@/components/familia/account/compras/compras-view'
 import {
   ChildrenSchoolAccessAfterRead,
   SchoolIfSomethingChangesAfterRead,
 } from '@/components/familia/school/children-school-access'
+import type { CriancaDaFamilia, CriancasNoPlano } from '@/lib/compras'
+import { readOrderId } from '@/lib/family-subscribe'
 import { canViewParentArea } from '@/lib/parent-view-session'
+import { readOwnCheckout } from '@/server/own-checkout'
 import { readParentLearnerDirectory } from '@/server/parent-learner-directory'
 import { readChildrenSchoolAccessReadonly } from '@/server/school-routes'
 import { getSession } from '@/server/session'
 import { shell } from '@/server/shell-context'
-import { PurchasesClient, SubscriptionsSection } from './purchases-client'
 
 export const dynamic = 'force-dynamic'
+export const metadata = { title: 'Compras e assinatura' }
 
-export default async function PurchasesPage() {
-  // As extras da mensalidade e o crédito do curso são da conta adulta própria com a sessão regular do Família; o
-  // servidor confere de novo e recusa suporte, perfil e Kids.
+/**
+ * Compras e assinatura (Mesa da família, lote 6, prancha `Compras`). A página só lê o que é do
+ * servidor (as crianças da família, o teto do plano, quem paga e a escola) e monta `ComprasView`;
+ * a assinatura, as vagas, as extras, o crédito, as bolsas e o histórico são lidos no navegador
+ * pelas rotas do BFF de sempre. `?pedido=` retoma a criança extra pedida.
+ */
+export default async function PurchasesPage({
+  searchParams,
+}: {
+  searchParams: Promise<Record<string, string | string[] | undefined>>
+}) {
+  const params = await searchParams
+  // As partes da família são da conta adulta própria com a sessão regular do Família; o servidor
+  // confere de novo e recusa suporte, perfil e Kids.
   const session = await getSession()
-  const extrasViewer =
+  const contaPropria =
     session && !session.act && !session.kids && !session.activeProfile && session.regularSessionId
       ? session.id
       : null
   // Lote D1 (F6 do canvas): a fonte Escola de cada filho, POR PERFIL (a vaga lida no Members). A
-  // leitura começa aqui e NÃO é esperada: as duas seções a esperam dentro do Suspense, e a assinatura
-  // e as compras aparecem antes. Sem filho com a vaga lida, nada da escola aparece.
+  // leitura começa aqui e NÃO é esperada: as duas seções a esperam dentro do Suspense.
   const schoolAccess = readChildrenSchoolAccessReadonly(session).catch(() => null)
-  // Realizador (12/12/2026): "Crianças no plano" (quantas a família usa e o teto do plano).
-  const criancas = await criancasNoPlano(session).catch(() => null)
+  const [familia, buyer] = await Promise.all([
+    criancasDaFamilia(session).catch(() => null),
+    contaPropria ? readOwnCheckout().catch(() => null) : null,
+  ])
   return (
-    <>
-      <PageBand
-        back={{ href: '/conta', label: 'Meu perfil' }}
-        title="Compras e assinatura"
-        lead="O que você comprou, como pagou e a sua assinatura."
-      >
-        {/* A assinatura no palco, o histórico na bancada (Estúdio à noite). */}
-        <div className="mt-6">
-          <SubscriptionsSection criancas={criancas} />
-        </div>
-      </PageBand>
-      <PageBody className="gap-10">
+    <ComprasView
+      contaPropria={contaPropria}
+      criancas={familia?.criancas ?? null}
+      filhos={familia?.filhos ?? []}
+      initialPayer={buyer?.initialPayer ?? null}
+      pedidoDaExtra={contaPropria ? readOrderId(params.pedido) : null}
+      escola={
         <Suspense fallback={null}>
           <ChildrenSchoolAccessAfterRead read={schoolAccess} />
         </Suspense>
-        {extrasViewer ? <FamilyExtrasSection viewerId={extrasViewer} /> : null}
-        {extrasViewer ? <CourseCreditsSection viewerId={extrasViewer} /> : null}
-        {/* As bolsas da família (P1-09, vindas do Kids com o #32): sem bolsa, nada aparece. */}
-        {extrasViewer ? <FamilyScholarships /> : null}
-        <PendingPurchases />
-        <PurchasesClient />
+      }
+      escolaDepois={
         <Suspense fallback={null}>
           <SchoolIfSomethingChangesAfterRead read={schoolAccess} />
         </Suspense>
-      </PageBody>
-    </>
+      }
+    />
   )
 }
 
-async function criancasNoPlano(
+/**
+ * As crianças da família (o diretório do responsável) e o teto do plano: "2 de 2" e os nomes no
+ * destaque, e as linhas de "De onde vem a vaga". Sem o diretório, `null` (as duas partes somem).
+ */
+async function criancasDaFamilia(
   session: Awaited<ReturnType<typeof getSession>>,
-): Promise<{ usadas: number; limite: number | null } | null> {
+): Promise<{ criancas: CriancasNoPlano | null; filhos: CriancaDaFamilia[] } | null> {
   if (!session || !canViewParentArea(session)) return null
   const [directory, allowanceRes] = await Promise.all([
     readParentLearnerDirectory(),
     shell.members?.getProfileAllowanceReadonly().catch(() => null) ?? null,
   ])
-  if (directory.kind !== 'ok' || !allowanceRes) return null
+  if (directory.kind !== 'ok') return null
   const { legacy, guarded } = parentDirectoryGroups(directory.value)
+  const filhos: CriancaDaFamilia[] = [
+    ...legacy.map((profile) => ({ profileId: profile.id, nome: profile.name })),
+    ...guarded.map((profile) => ({ profileId: profile.profileId, nome: profile.label })),
+  ]
+  const nomes = filhos.map((filho) => filho.nome)
+  if (!allowanceRes) return { criancas: null, filhos }
   const allowance = resolveProfileAllowance({
     status: allowanceRes.status,
     maxProfiles: allowanceRes.body?.maxProfiles,
   })
-  const usadas = legacy.length + guarded.length
-  if (allowance.kind === 'limited') return { usadas, limite: allowance.maxProfiles }
-  if (allowance.kind === 'none') return { usadas, limite: 0 }
-  return { usadas, limite: null }
+  const usadas = filhos.length
+  const criancas: CriancasNoPlano =
+    allowance.kind === 'limited'
+      ? { usadas, limite: allowance.maxProfiles, nomes }
+      : allowance.kind === 'none'
+        ? { usadas, limite: 0, nomes }
+        : { usadas, limite: null, nomes }
+  return { criancas, filhos }
 }

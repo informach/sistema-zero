@@ -1,5 +1,26 @@
 # CLAUDE.md — @sistemazero/member-shell
 
+## A cobrança da família (16/12/2026, Mesa da família, lote 6)
+
+Cliente: `payments.listFamilySubscriptions()`, `pauseFamilySubscription(id, dias)`,
+`cancelFamilySubscription(id, motivo?)` e `listMyPayments({…, kind?, scope?: 'family'})`. Rotas:
+`paymentsMyFamilySubscriptions.GET`, `paymentsMyFamilySubscription.DELETE` e
+`paymentsMyFamilySubscriptionPause.POST` (UUID e corpo estrito antes da rede), todas com
+`requireOwnBillingSession` (suporte em qualquer modo e criança recusados). O cancelamento da
+própria assinatura (`paymentsMySubscriptionCancel`) passou à mesma guarda. `paymentsMy.GET` repassa
+`kind` (`PAYMENT_KINDS` de `lib/types.ts`) e `scope=family` (só com a sessão própria); valor fora
+da lista = 400. O 403 `PARENT_REAUTH_REQUIRED` (com `maxAgeSeconds`) do Payments passa como veio.
+Tipos novos opcionais: `PaymentView.kind?`/`payerFirstName?`, `FamilySubscriptionsView`. O Kids
+não monta as rotas novas. Teste: `tests/family-billing-routes.test.ts`.
+- **Revisão de segurança:** com `scope: 'family'` o cliente chama `/payments/my/family-payments`
+  (sem `scope` na query); a interface do BFF (`/api/payments/my?scope=family`) não mudou. Cada item
+  traz `isMine`: as compras de quem vê vêm completas (`FamilyOwnPaymentView`), as do outro adulto
+  só quando são da família e na visão mínima `FamilyPaymentSummaryView` (`id, status, method,
+  amountInCents, createdAt, paidAt, kind, payerFirstName, offerId`; sem descrição, Pix, boleto,
+  cartão nem metadata; o detalhe dela é 404). `FamilySubscriptionItemView.card` e
+  `payerFirstName` vêm `null` quando quem paga não é mais adulto da família: a tela não pode ler
+  `card.last4` sem conferir.
+
 ## Cancelar o recado já entregue (16/12/2026, Mesa da família, lote 6)
 
 `createGuardianHelpRoutes` ganhou `withdraw.POST` (params `{id, threadId}`): sessão gravável do
@@ -18,6 +39,11 @@ Teste: `tests/guardian-help-withdraw-routes.test.ts`.
 marcados pelo `customerTicketQueueTarget` (vence o `initialPurpose`); o envio segue mandando
 `purpose`/`category` como sempre. Sem a prop (o Kids), nada muda. `lib/customer-helpdesk.ts`
 reexporta rótulos, frases e o mapa das filas. Teste: `tests/customer-helpdesk-queue.test.tsx`.
+Também opcionais (a Ajuda do Família): `initialTicketId` abre direto a conversa daquele chamado e
+`onClose` substitui a lista do portal no "Voltar aos chamados" (quem hospeda troca a tela). Teste:
+`tests/customer-helpdesk-portal-ajuda.test.tsx`.
+`VoiceInputButton` ganhou `label?` (o texto do botão parado; padrão "Falar", o Kids não muda): os
+Recados do Família passam "Falar em vez de escrever".
 
 ## As janelas "Trazer" por faixa (16/12/2026)
 

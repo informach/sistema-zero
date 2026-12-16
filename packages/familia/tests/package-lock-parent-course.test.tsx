@@ -28,7 +28,7 @@ const offer: CommerceCatalogOffer = {
   installmentsMax: null,
   accessMode: 'fixed',
   accessDurationValue: 6,
-  accessDurationUnit: 'month',
+  accessDurationUnit: 'months',
   product: {
     id: '50000000-0000-4000-8000-000000000009',
     audience: 'kids',
@@ -57,7 +57,9 @@ describe('o cadeado do curso para pais', () => {
       />,
     )
     expect(html).toContain('Só este curso')
-    expect(html).toContain('Comprar este curso')
+    // Mesa da família, lote 6: o botão é "Só este curso", com o preço e o prazo ao lado.
+    expect(html).toContain('Prefere só este curso?')
+    expect(html).toMatch(/R\$\s97 · acesso por 6 meses/)
     expect(html).toContain('Quem assina o pacote já tem este curso.')
     expect(html).toContain('href="/conta/assinar"')
   })

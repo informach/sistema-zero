@@ -28,11 +28,17 @@ describe('a volta do login', () => {
       `/minha-familia/crianca/${id}`,
       `/cursos/${'a'.repeat(160)}/aulas/${id}`,
       `/recados/${id}`,
+      `/recados/crianca/${id}/${id}`,
     ])
       expect(safeLoginNext(`${path}?token=descartar#privado`)).toBe(path)
+    // Mesa da família, lote 6: os recados das crianças moram nos Recados.
+    expect(safeLoginNext('/minha-familia/recados?child=x')).toBe('/recados')
     for (const path of [
       '/recados/x',
       `/recados/${id}/extra`,
+      `/recados/crianca/${id}`,
+      `/recados/crianca/x/${id}`,
+      `/recados/crianca/${id}/${id}/extra`,
       `/cursos/a/b/aulas/${id}`,
       `/minha-familia/confirmar/${id}`,
       '/minha-familia/duplas/extra',

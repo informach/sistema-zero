@@ -32,7 +32,7 @@ await runFamiliaComponentBrowser(
   async ({ page, origin: base, artifacts, assertFonts }) => {
     origin = base
     const other = await page.context().newPage()
-    await other.goto(`${base}/minha-familia/recados`)
+    await other.goto(`${base}/minha-familia`)
     await other.getByRole('heading', { name: 'Minha família' }).waitFor()
 
     await page.setViewportSize({ width: 390, height: 844 })

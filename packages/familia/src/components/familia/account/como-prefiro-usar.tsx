@@ -2,7 +2,6 @@
 
 import { KidsPlatformPreferencesSchema } from '@sistemazero/core/kids-platform'
 import { sessionFetch as fetch } from '@sistemazero/member-shell/lib/session-fetch'
-import { Captions, Mic, Sparkles, Type, Volume2 } from 'lucide-react'
 import { useEffect, useId, useState } from 'react'
 import { z } from 'zod'
 
@@ -14,42 +13,36 @@ const OPCOES: readonly {
   key: PreferenciaDeUso
   titulo: string
   texto: string
-  icon: typeof Type
   padrao: boolean
 }[] = [
   {
     key: 'largeText',
     titulo: 'Texto maior',
-    texto: 'Aumenta as letras de toda a plataforma, também nas aulas.',
-    icon: Type,
+    texto: 'Todas as letras sobem um pouco, inclusive nas aulas.',
     padrao: false,
   },
   {
     key: 'listen',
     titulo: 'Mostrar o botão Ouvir',
     texto: 'Lê em voz alta os textos das páginas e das aulas.',
-    icon: Volume2,
     padrao: true,
   },
   {
     key: 'captions',
     titulo: 'Legendas nos vídeos',
     texto: 'Ligadas sempre que o vídeo tiver legenda.',
-    icon: Captions,
     padrao: false,
   },
   {
     key: 'reducedMotion',
     titulo: 'Menos movimento',
-    texto: 'Tira as animações de comemoração e de troca de tela.',
-    icon: Sparkles,
+    texto: 'Tira as animações de comemoração e as transições entre telas.',
     padrao: false,
   },
   {
     key: 'voiceInput',
     titulo: 'Falar em vez de escrever',
     texto: 'Nos campos de texto das aulas e dos recados.',
-    icon: Mic,
     padrao: false,
   },
 ]
@@ -80,6 +73,10 @@ export async function lerPreferenciasDeUso(viewerId: string): Promise<Preferenci
  * "Como prefiro usar", em Conta (redesenho do Família pelo perfil Realizador, 12/12/2026): texto
  * maior, o botão Ouvir, legendas, menos movimento e falar em vez de escrever. Fica salvo na conta
  * e vale em qualquer aparelho em que a pessoa entrar.
+ *
+ * Mesa da família, lote 6 (prancha `Conta`): a PRIMEIRA parte da conta, com a prévia "Assim fica o
+ * texto" ao lado (17 px; 19 px com "Texto maior", pelo `html[data-sz-texto-maior]`, que a troca
+ * aplica na hora).
  */
 export function ComoPrefiroUsar({ viewerId, readOnly }: { viewerId: string; readOnly: boolean }) {
   const titulo = useId()
@@ -118,52 +115,68 @@ export function ComoPrefiroUsar({ viewerId, readOnly }: { viewerId: string; read
     <section
       id="como-prefiro-usar"
       aria-labelledby={titulo}
-      className="sz-card flex scroll-mt-28 flex-col gap-2 p-6 md:p-8"
+      className="sz-card grid scroll-mt-28 gap-7 p-6 md:p-7 lg:grid-cols-[minmax(0,1.5fr)_minmax(15rem,1fr)]"
     >
-      <h2 id={titulo} className="sz-h3">
-        Como prefiro usar
-      </h2>
-      <p className="text-[0.9rem] text-muted-foreground">
-        Vale para você, em qualquer aparelho em que você entrar.
-      </p>
-      <ul className="mt-2 flex flex-col">
-        {OPCOES.map(({ key, titulo: nome, texto, icon: Icon, padrao }) => {
-          const ligado = prefs ? (prefs[key] ?? padrao) : padrao
-          return (
-            <li
-              key={key}
-              className="flex items-center gap-3.5 border-border border-b py-3 last:border-b-0"
-            >
-              <span className="grid size-10 shrink-0 place-items-center rounded-[0.6rem] bg-muted">
-                <Icon className="size-5" aria-hidden />
-              </span>
-              <span className="flex min-w-0 flex-1 flex-col">
-                <strong>{nome}</strong>
-                <span className="text-muted-foreground text-sm">{texto}</span>
-              </span>
-              <button
-                type="button"
-                role="switch"
-                aria-checked={ligado}
-                aria-label={nome}
-                disabled={readOnly || prefs === null}
-                onClick={() => trocar(key, !ligado)}
-                className="relative h-7 w-12 shrink-0 rounded-full bg-muted transition-colors aria-checked:bg-primary disabled:opacity-50"
-              >
-                <span
-                  aria-hidden
-                  className={`absolute top-1 left-1 size-5 rounded-full bg-white shadow transition-transform ${ligado ? 'translate-x-5' : ''}`}
-                />
-              </button>
-            </li>
-          )
-        })}
-      </ul>
-      {erro ? (
-        <p role="alert" className="text-destructive text-sm">
-          Não deu para guardar agora. Tente de novo.
+      <div className="flex min-w-0 flex-col gap-1">
+        <h2 id={titulo} className="sz-h2">
+          Como prefiro usar
+        </h2>
+        <p className="mb-1.5 text-[0.85rem] text-muted-foreground">
+          Vale para todas as telas da Família, neste e nos outros aparelhos em que você entrar.
         </p>
-      ) : null}
+        <ul className="flex flex-col">
+          {OPCOES.map(({ key, titulo: nome, texto, padrao }) => {
+            const ligado = prefs ? (prefs[key] ?? padrao) : padrao
+            return (
+              <li
+                key={key}
+                className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-4 border-border border-t py-3.5"
+              >
+                <span className="flex min-w-0 flex-col gap-0.5">
+                  <strong>{nome}</strong>
+                  <span className="text-[0.85rem] text-muted-foreground">{texto}</span>
+                </span>
+                <span className="flex items-center gap-2.5">
+                  <span aria-hidden className="font-extrabold text-[0.85rem] text-muted-foreground">
+                    {ligado ? 'Ligado' : 'Desligado'}
+                  </span>
+                  {/* O alvo de toque tem 44 px; o desenho do interruptor fica no meio. */}
+                  <button
+                    type="button"
+                    role="switch"
+                    aria-checked={ligado}
+                    aria-label={nome}
+                    disabled={readOnly || prefs === null}
+                    onClick={() => trocar(key, !ligado)}
+                    className="group relative grid min-h-11 min-w-11 shrink-0 place-items-center rounded-full disabled:cursor-not-allowed disabled:opacity-50"
+                  >
+                    <span
+                      aria-hidden
+                      className="sz-switch group-aria-checked:bg-(--ok) group-aria-checked:after:translate-x-[1rem]"
+                    />
+                  </button>
+                </span>
+              </li>
+            )
+          })}
+        </ul>
+        {erro ? (
+          <p role="alert" className="text-[0.85rem] text-destructive">
+            Não deu para guardar agora. Tente de novo.
+          </p>
+        ) : null}
+      </div>
+      <div className="sz-flat flex flex-col gap-3 self-start p-5">
+        <span className="sz-kicker">Assim fica o texto</span>
+        <p className="text-[17px] leading-[1.55] [html[data-sz-texto-maior=true]_&]:text-[19px]">
+          Hoje tem aula nova no seu curso. Abra quando tiver uns minutos e anote uma ideia para
+          testar em casa.
+        </p>
+        <hr className="border-border" />
+        <p className="text-[0.85rem] text-muted-foreground">
+          Com “Texto maior” desligado, este trecho fica em 17 px. Ligado, em 19 px.
+        </p>
+      </div>
     </section>
   )
 }

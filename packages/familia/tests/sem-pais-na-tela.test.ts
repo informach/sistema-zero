@@ -1,6 +1,7 @@
 import { describe, expect, test } from 'bun:test'
 import { readdirSync, readFileSync, statSync } from 'node:fs'
 import { join, relative } from 'node:path'
+import { FAMILY_PACKAGE_BOARD_TEXT } from '@sistemazero/core/family-commerce'
 
 /**
  * "Pais" não aparece na tela do Família (redesenho pelo perfil Realizador, 12/12/2026, pedido
@@ -37,4 +38,21 @@ describe('o texto das telas do Família não chama ninguém de pai', () => {
     })
     expect(achados).toEqual([])
   }, 60_000)
+})
+
+describe('o texto do pacote que vem do core e aparece no Família', () => {
+  // O cadeado (`/pacote`) mostra o quadro do core, que este varrimento de `src/` não lê: os itens
+  // do pacote, o texto geral, os preços e o "à parte". Aqui, nem "pais" solto.
+  test('nenhum "pais" nos itens, no texto e nos preços do quadro', () => {
+    const board = FAMILY_PACKAGE_BOARD_TEXT
+    const textos = [
+      board.texto,
+      board.aParte,
+      board.anualPorMes,
+      ...board.planos.flatMap((plano) => Object.values(plano).map(String)),
+      ...board.itensDoPacote.flatMap((item) => [item.titulo, item.detalhe]),
+    ]
+    expect(board.itensDoPacote.length).toBeGreaterThan(0)
+    expect(textos.filter((texto) => /\b[Pp]ais\b/.test(texto))).toEqual([])
+  })
 })

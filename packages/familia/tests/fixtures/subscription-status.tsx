@@ -68,11 +68,11 @@ test('adulto distingue leitura indisponível, lista com pagamento incerto e atua
   }
   await act(async () => refresh().click())
   expect(host.textContent).toContain('Não repita a cobrança')
-  expect(host.textContent).toContain('Alterar cartão')
+  expect(host.textContent).toContain('Trocar o cartão')
   expect(host.textContent).not.toContain('Conferir regularização')
   await act(async () => refresh().click())
   expect(host.querySelector('[role=alert]')).not.toBeNull()
-  expect(host.textContent).not.toContain('Alterar cartão')
+  expect(host.textContent).not.toContain('Trocar o cartão')
   expect(calls).toEqual(['GET', 'GET', 'GET'])
 })
 
@@ -201,6 +201,6 @@ test('sem a pausa disponível (anual ou payments antigo), o botão não aparece'
     host.remove()
   }
   await act(async () => root.render(<SubscriptionsSection />))
-  expect(host.textContent).toContain('Cancelar assinatura')
+  expect(host.textContent).toContain('Cancelar a renovação')
   expect([...host.querySelectorAll('button')].some((b) => b.textContent === 'Pausar')).toBe(false)
 })

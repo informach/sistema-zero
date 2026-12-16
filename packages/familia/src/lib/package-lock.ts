@@ -104,3 +104,20 @@ export function muralOpen(
 ): boolean {
   return space?.status === 200 && space.body?.locked !== true && space.body?.canInteract === true
 }
+
+/**
+ * O primeiro nome do outro adulto da família, pela leitura dos adultos que o payments já faz para
+ * Compras (`/payments/my/family-subscriptions`, a família vem do Auth). Melhor esforço: leitura
+ * fora, sem família ou sem o segundo adulto dão `null` (a frase volta ao "outro adulto da casa").
+ */
+export function otherAdultFirstName(
+  read: {
+    status: number
+    body?: { adults?: readonly { firstName?: unknown; isYou?: unknown }[] } | null
+  } | null,
+): string | null {
+  if (read?.status !== 200 || !Array.isArray(read.body?.adults)) return null
+  const outro = read.body.adults.find((adult) => adult.isYou === false)
+  const nome = typeof outro?.firstName === 'string' ? outro.firstName.trim() : ''
+  return nome || null
+}

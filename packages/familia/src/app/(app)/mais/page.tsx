@@ -103,7 +103,7 @@ const GRUPOS: readonly { titulo: string; lugares: readonly Lugar[] }[] = [
         parte: 'conta',
       },
       {
-        href: `${FAMILIA_ROUTES.conta}#embaixador`,
+        href: `${FAMILIA_ROUTES.conta}#indicacoes`,
         label: 'Indicações',
         hint: 'Convide outra família',
         icon: Gift,

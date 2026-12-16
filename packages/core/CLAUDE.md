@@ -1,5 +1,15 @@
 # CLAUDE.md — @sistemazero/core
 
+## `billing_view_scope` na autoridade da família (16/12/2026, Mesa da família, lote 6)
+
+`FamilyCommerceAuthorityRequestSchema` aceita `{op: 'billing_view_scope', accountId, familyId?}` e
+o `ResultSchema` devolve `family: {familyId, familyVersion, principalAccountId, adultAccountIds (1
+até a capacidade, sem repetir), adultFirstNames, callerCanManageBilling} | null` com a janela de
+sempre (`isCurrentFamilyCommerceProof`). Quem lê é o Payments (cobrança da família); o Auth
+responde. Teste: `tests/family-commerce-authority.test.ts`.
+Revisão de segurança: o pedido aceita `regularSessionId?` (uuid) e o resultado `session?:
+{authenticatedAt: inteiro >= 0} | null` (estrito; só vem quando a sessão foi pedida).
+
 ## Criança extra depois de assinar (16/12/2026, Mesa da família, lote 6)
 
 `commerce/family-order.ts`: `FamilyAccountExtraQuoteRequestSchema` (`{extras: 1..3}`),
@@ -36,7 +46,10 @@ Teste: `tests/family-extra-contracts.test.ts`.
   baixo no centavo) e `FAMILY_PACKAGE_ANNUAL_SAVINGS_CENTS` (12 mensais menos a anual), calculados
   de `FAMILY_PACKAGE_BOARD`; `FAMILY_PACKAGE_BOARD_TEXT` ganhou `capacidade` ("2 adultos e 2
   crianças"), `anualPorMes` ("R$ 265,83 por mês") e `economiaNoAno` ("R$ 374 a menos no ano"). O
-  `inclui` não mudou (o funil lê). Testes: `tests/family-package-board.test.ts`, o bloco "lote 6"
+  `inclui` não mudou (o funil lê). Para as telas do Família, `itensDoPacote` (`{titulo, detalhe}[]`,
+  os cinco itens da prancha `Pacote`, sem "pais", o último é a capacidade); o
+  `sem-pais-na-tela` e o `copy-sem-ia` do Família também leem esse quadro. Testes:
+  `tests/family-package-board.test.ts`, o bloco "lote 6"
   de `tests/consents.test.ts` e o caso "lote 6" de `tests/family-membership.test.ts`.
 
 ## `creatorBandArquitetoMais` (16/12/2026)

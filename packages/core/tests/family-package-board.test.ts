@@ -43,3 +43,43 @@ describe('os números da anual no quadro do pacote (Mesa da família, lote 6)', 
     )
   })
 })
+
+describe('os itens do pacote nas telas do Família (Mesa da família, lote 6)', () => {
+  const itens = FAMILY_PACKAGE_BOARD_TEXT.itensDoPacote
+
+  test('cinco itens, cada um com título e detalhe, na ordem da prancha', () => {
+    expect(itens.map((item) => item.titulo)).toEqual([
+      'Todo o catálogo digital',
+      'Bibliotecas de atividades',
+      'Comunidade',
+      'As quatro ferramentas',
+      '2 adultos e 2 crianças',
+    ])
+    for (const item of itens) {
+      expect(item.titulo.trim().length).toBeGreaterThan(0)
+      expect(item.detalhe.trim().length).toBeGreaterThan(0)
+      expect(Object.isFrozen(item)).toBe(true)
+    }
+    expect(Object.isFrozen(itens)).toBe(true)
+  })
+
+  test('só fatos do quadro: o que ele inclui e quem cabe', () => {
+    expect(FAMILY_PACKAGE_BOARD.includes.digitalCatalog).toBe(true)
+    expect(FAMILY_PACKAGE_BOARD.includes.libraries).toBe(true)
+    expect(FAMILY_PACKAGE_BOARD.includes.freeTools).toBe(true)
+    expect(itens.at(-1)?.titulo).toBe(
+      `${FAMILY_PACKAGE_BOARD.adults} adultos e ${FAMILY_PACKAGE_BOARD.children} crianças`,
+    )
+    // As oficinas não entram (são vendidas à parte).
+    expect(FAMILY_PACKAGE_BOARD.workshopsIncluded).toBe(false)
+    expect(itens.some((item) => /oficina/i.test(`${item.titulo} ${item.detalhe}`))).toBe(false)
+  })
+
+  test('sem "pais" e sem "IA" no texto (as telas do Família falam com "você")', () => {
+    for (const item of itens) {
+      const texto = `${item.titulo} ${item.detalhe}`
+      expect(/\bpais\b/i.test(texto)).toBe(false)
+      expect(/\bIAs?\b/.test(texto) || /intelig[êe]ncia artificial/i.test(texto)).toBe(false)
+    }
+  })
+})

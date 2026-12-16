@@ -1,6 +1,7 @@
 import { describe, expect, test } from 'bun:test'
 import { readFileSync } from 'node:fs'
 import { join, relative } from 'node:path'
+import { FAMILY_PACKAGE_BOARD_TEXT } from '@sistemazero/core/family-commerce'
 // A MESMA máquina dos guardas de copy do Kids (só leitura): duas cópias do detector envelheceriam
 // separadas.
 import {
@@ -88,6 +89,19 @@ describe('copy adulta: o recurso tem nome, sem "IA" solta', () => {
       )
       expect({ arquivo, presente: textos.includes(trecho) }).toEqual({ arquivo, presente: true })
     }
+  })
+
+  test('o quadro do pacote que vem do core (itens, texto e preços do cadeado) também não diz "IA"', () => {
+    const board = FAMILY_PACKAGE_BOARD_TEXT
+    const textos = [
+      board.texto,
+      board.aParte,
+      board.anualPorMes,
+      ...board.planos.flatMap((plano) => Object.values(plano).map(String)),
+      ...board.itensDoPacote.flatMap((item) => [item.titulo, item.detalhe]),
+    ]
+    expect(board.itensDoPacote.length).toBeGreaterThan(0)
+    expect(textos.filter(TEM_IA)).toEqual([])
   })
 
   test('o detector pega "IA" de tela e deixa passar comentário e log', () => {

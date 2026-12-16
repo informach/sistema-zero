@@ -115,12 +115,21 @@ await runFamiliaComponentBrowser(
     ])
       await fill(label, value)
     await page.getByLabel('Estado', { exact: true }).selectOption(payer.address.state)
-    await page.getByRole('checkbox').check()
+    const aceite = page.getByRole('checkbox', { name: /Li e aceito/ })
+    await aceite.check()
     // Uma cotação nova exige confirmação nova, inclusive no navegador real.
-    await page.getByLabel('Crianças além das duas do pacote').selectOption('3')
-    await page.getByRole('checkbox').waitFor()
-    assert.equal(await page.getByRole('checkbox').isChecked(), false)
-    await page.getByRole('checkbox').check()
+    for (let n = 1; n <= 3; n++) {
+      await page.getByRole('button', { name: 'Mais uma' }).click()
+      await page.getByLabel(`${n} ${n === 1 ? 'criança extra' : 'crianças extras'}`).waitFor()
+    }
+    await aceite.waitFor()
+    await page.waitForFunction(() =>
+      [...document.querySelectorAll('input[type=checkbox]')].some(
+        (el) => el.closest('label')?.textContent?.includes('Li e aceito') && !el.checked,
+      ),
+    )
+    assert.equal(await aceite.isChecked(), false)
+    await aceite.check()
     await page.getByRole('button', { name: /Assinar e pagar/ }).click()
     await page.getByRole('button', { name: 'Conferir o pedido', exact: true }).waitFor()
     assert.equal(posts.length, 1)

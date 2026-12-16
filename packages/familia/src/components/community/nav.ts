@@ -32,7 +32,8 @@ export interface NavItem {
  * Os destinos do Sistema Zero Família no redesenho pelo perfil Realizador (12/12/2026): Início,
  * Minha família, Aprender, Criar e Comunidade. Sem perfil de criança, o Família é todo da pessoa e
  * Minha família some (`navParaPessoa`).
- * - Aprender acende também no detalhe do curso e nas aulas (`/cursos/<curso>`) e nas oficinas.
+ * - Aprender acende também no detalhe do curso e nas aulas (`/cursos/<curso>`), nas oficinas e no
+ *   cadeado do pacote (`/pacote`, prancha `Pacote` do lote 6 da Mesa da família).
  * - Criar é a página das ferramentas e acende dentro de cada ferramenta e no progresso.
  * - Comunidade reúne as conversas, o Mural, o Tema do mês e o ranking (`/comunidade/*`), e acende
  *   também no endereço antigo do Tema do mês (`/desafios`, 308 desde o lote 5 da Mesa da família),
@@ -51,7 +52,7 @@ export const NAV_ITEMS: readonly NavItem[] = [
     href: FAMILIA_ROUTES.aprender,
     label: 'Aprender',
     icon: BookOpen,
-    match: ['/cursos', '/oficinas'],
+    match: ['/cursos', '/oficinas', '/pacote'],
   },
   {
     href: FAMILIA_ROUTES.criar,

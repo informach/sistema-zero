@@ -94,6 +94,8 @@ function holdSeats() {
 
 const fakeShell = {
   session: { getSession: async () => session },
+  // Mesa da família, lote 6: a página lê quem paga (`readOwnCheckout`); sem o Auth, segue sem.
+  auth: {},
   gateway: {
     gatewayFetchReadonly: async (path: string) => {
       calls.push(path)
@@ -179,7 +181,11 @@ function boundaries(node: ReactNode): ReactElement<BoundaryProps>[] {
   if (Array.isArray(node)) return node.flatMap((item: ReactNode) => boundaries(item))
   if (!isValidElement<BoundaryProps>(node)) return []
   if (Object.is(node.type, Suspense)) return [node]
-  return boundaries(node.props.children)
+  // Mesa da família, lote 6: as seções da escola chegam ao `ComprasView` como props (`escola`,
+  // `escolaDepois`), não só como filhos.
+  return Object.values(node.props as Record<string, unknown>).flatMap((value) =>
+    boundaries(value as ReactNode),
+  )
 }
 
 const wait = (ms: number) => new Promise<'esperou'>((done) => setTimeout(() => done('esperou'), ms))
@@ -187,7 +193,10 @@ const wait = (ms: number) => new Promise<'esperou'>((done) => setTimeout(() => d
 describe('Conta › Compras não espera a escola', () => {
   test('a página sai com as vagas ainda lendo; as seções da escola vêm no Suspense', async () => {
     holdSeats()
-    const tree = await Promise.race([PurchasesPage(), wait(1500)])
+    const tree = await Promise.race([
+      PurchasesPage({ searchParams: Promise.resolve({}) }),
+      wait(1500),
+    ])
     if (tree === 'esperou') throw new Error('A página esperou as vagas da escola.')
     const found = boundaries(tree)
     expect(found.length).toBe(2)

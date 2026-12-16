@@ -62,6 +62,8 @@ mock.module('@/server/family-course-credits-routes', () => ({
 mock.module('@/server/shell-context', () => ({
   shell: {
     hub: { getSpaceReadonly: async () => null },
+    // Os adultos da família (o nome do outro adulto no Pacote); sem leitura, a frase genérica.
+    payments: { listFamilySubscriptions: async () => ({ status: 503, body: null }) },
     // Trilhas por faixa (U2): as trilhas e as faixas de Aprender; sem leitura, só elas somem.
     members: { bandTracksReadonly: async () => null, ageBandsReadonly: async () => null },
   },

@@ -1,7 +1,29 @@
 import { AppRouterContext } from 'next/dist/shared/lib/app-router-context.shared-runtime'
+import {
+  PathnameContext,
+  SearchParamsContext,
+} from 'next/dist/shared/lib/hooks-client-context.shared-runtime'
 import { createRoot } from 'react-dom/client'
-import { ChildrenHelp } from '../../src/app/(app)/minha-familia/recados/children-help'
+import RecadosPage from '../../src/app/(app)/recados/page'
+import { ConversaDaCrianca } from '../../src/components/familia/recados/conversa-da-crianca'
+import { RecadosView } from '../../src/components/familia/recados/recados-view'
+import {
+  CRIANCAS,
+  conversaDoTheo,
+  leituraDosRecados,
+  NOITE,
+  pedidoGuardado,
+  recadosDaPrancha,
+  SOFIA,
+  THEO,
+} from './recados-exemplo'
 
+/**
+ * P1-14: os pedidos de ajuda das crianças na tela real dos Recados do Família (Mesa da família,
+ * lote 6; antes em `/minha-familia/recados`). A central de ajuda da criança continua no Kids
+ * (`packages/community-kids/tests/fixtures/help-routing-browser.tsx`).
+ */
+const pathname = window.location.pathname
 const router = {
   back() {},
   forward() {},
@@ -10,25 +32,32 @@ const router = {
   replace() {},
   prefetch() {},
 }
+const [theo] = CRIANCAS
 
-/**
- * P1-14: tela real dos recados do filho na área dos pais do Família (a central de ajuda da criança
- * continua no Kids, `packages/community-kids/tests/fixtures/help-routing-browser.tsx`).
- */
 function Fixture() {
   return (
     <AppRouterContext.Provider value={router as never}>
-      <main className="mx-auto max-w-4xl space-y-6 p-4 sm:p-8">
-        <section className="sz-card flex flex-col gap-3 p-6">
-          <h1 className="sz-display text-xl">Conversas dos seus filhos com a equipe</h1>
-          <ChildrenHelp
-            items={[
-              { id: '11111111-1111-4111-8111-111111111111', name: 'Lua' },
-              { id: '22222222-2222-4222-8222-222222222222', name: 'Teo' },
-            ]}
-          />
-        </section>
-      </main>
+      <PathnameContext.Provider value={pathname}>
+        <SearchParamsContext.Provider value={new URLSearchParams() as never}>
+          <main className="mx-auto w-full max-w-6xl p-4 sm:p-8">
+            <RecadosView
+              voce="M"
+              leitura={leituraDosRecados({
+                itens: [
+                  ...recadosDaPrancha(),
+                  { kind: 'guardado', childId: SOFIA, pedido: pedidoGuardado() },
+                ],
+              })}
+            >
+              {pathname === `/recados/crianca/${THEO}/${NOITE}` && theo ? (
+                <ConversaDaCrianca crianca={theo} inicial={conversaDoTheo()} />
+              ) : (
+                <RecadosPage />
+              )}
+            </RecadosView>
+          </main>
+        </SearchParamsContext.Provider>
+      </PathnameContext.Provider>
     </AppRouterContext.Provider>
   )
 }

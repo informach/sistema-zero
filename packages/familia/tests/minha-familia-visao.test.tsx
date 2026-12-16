@@ -120,7 +120,7 @@ describe('a visão geral com decisões', () => {
     ])
     expect(await screen.findByText(/Exclusões marcadas: nenhuma/)).toBeTruthy()
     expect(screen.getByRole('link', { name: 'Recados das crianças' }).getAttribute('href')).toBe(
-      '/minha-familia/recados',
+      '/recados',
     )
   })
 

@@ -120,11 +120,18 @@ describe('a tela de assinar o pacote', () => {
       body: { plano: 'anual', extras: 0 },
     })
     expect(screen.getByText('7 dias para desistir da compra.')).toBeTruthy()
-    fireEvent.click(screen.getByRole('radio', { name: /Transformando o vilão em aliado/ }))
+    // Mesa da família, lote 6 (prancha Assinar): o crédito usável já vem aplicado, com a
+    // opção de não usar agora.
+    expect(screen.getByText(/Crédito do seu curso avulso/)).toBeTruthy()
+    expect(screen.getByRole('button', { name: /Assinar e pagar R\$ 2\.993,00/ })).toBeTruthy()
+    const semCredito = screen.getByRole('checkbox', { name: 'Não usar o crédito agora' })
+    fireEvent.click(semCredito)
+    expect(screen.getByRole('button', { name: /Assinar e pagar R\$ 3\.190,00/ })).toBeTruthy()
+    fireEvent.click(semCredito)
     expect(screen.getByRole('button', { name: /Assinar e pagar R\$ 2\.993,00/ })).toBeTruthy()
     fireEvent.click(screen.getByRole('radio', { name: 'Pix' }))
     fillPayer()
-    fireEvent.click(screen.getByRole('checkbox'))
+    fireEvent.click(screen.getByRole('checkbox', { name: /Li e aceito/ }))
     fireEvent.click(screen.getByRole('button', { name: /Assinar e pagar/ }))
     expect(await screen.findByText('Falta pagar o Pix')).toBeTruthy()
     expect(screen.getByText('A pagar')).toBeTruthy()
@@ -178,7 +185,7 @@ describe('a tela de assinar o pacote', () => {
     await screen.findByText('Pacote da família por 12 meses')
     fireEvent.click(screen.getByRole('radio', { name: 'Pix' }))
     fillPayer()
-    fireEvent.click(screen.getByRole('checkbox'))
+    fireEvent.click(screen.getByRole('checkbox', { name: /Li e aceito/ }))
     fireEvent.click(screen.getByRole('button', { name: /Assinar e pagar/ }))
     expect(await screen.findByText(/Não tivemos a resposta do pedido/)).toBeTruthy()
     fireEvent.click(screen.getByRole('button', { name: 'Conferir o pedido' }))
@@ -205,7 +212,7 @@ describe('a tela de assinar o pacote', () => {
     await screen.findByText('Pacote da família por 12 meses')
     fireEvent.click(screen.getByRole('radio', { name: 'Pix' }))
     fillPayer()
-    fireEvent.click(screen.getByRole('checkbox'))
+    fireEvent.click(screen.getByRole('checkbox', { name: /Li e aceito/ }))
     fireEvent.click(screen.getByRole('button', { name: /Assinar e pagar/ }))
     expect(await screen.findByText('A família já tem uma assinatura vigente.')).toBeTruthy()
     fireEvent.click(screen.getByRole('button', { name: /Assinar e pagar/ }))
@@ -245,11 +252,14 @@ describe('a tela de assinar o pacote', () => {
     expect(screen.queryByRole('radio', { name: 'Pix' }) === null).toBe(true)
     expect(screen.getByText('Esta condição é paga no cartão de crédito.')).toBeTruthy()
     expect(screen.getByLabelText('Número do cartão')).toBeTruthy()
-    fireEvent.change(screen.getByLabelText('Crianças além das duas do pacote'), {
-      target: { value: '2' },
-    })
+    fireEvent.click(screen.getByRole('button', { name: 'Mais uma' }))
     await waitFor(() => expect(posts('/cotacao').length).toBe(2))
-    expect(posts('/cotacao')[1]?.body).toEqual({ plano: 'mensal', extras: 2 })
+    fireEvent.click(screen.getByRole('button', { name: 'Mais uma' }))
+    await waitFor(() => expect(posts('/cotacao').length).toBe(3))
+    expect(posts('/cotacao')[2]?.body).toEqual({ plano: 'mensal', extras: 2 })
+    fireEvent.click(screen.getByRole('button', { name: 'Menos uma' }))
+    await waitFor(() => expect(posts('/cotacao').length).toBe(4))
+    expect(posts('/cotacao')[3]?.body).toEqual({ plano: 'mensal', extras: 1 })
   })
 
   for (const change of ['extras', 'expired'] as const) {
@@ -274,21 +284,21 @@ describe('a tela de assinar o pacote', () => {
       await screen.findByText('Pacote da família por 12 meses')
       fireEvent.click(screen.getByRole('radio', { name: 'Pix' }))
       fillPayer()
-      fireEvent.click(screen.getByRole('checkbox'))
+      fireEvent.click(screen.getByRole('checkbox', { name: /Li e aceito/ }))
       if (change === 'extras') {
-        fireEvent.change(screen.getByLabelText('Crianças além das duas do pacote'), {
-          target: { value: '1' },
-        })
+        fireEvent.click(screen.getByRole('button', { name: 'Mais uma' }))
       } else {
         fireEvent.click(screen.getByRole('button', { name: /Assinar e pagar/ }))
       }
       await waitFor(() => expect(quotes).toBe(2))
       await screen.findByText('Pacote da família por 12 meses')
-      expect((screen.getByRole('checkbox') as HTMLInputElement).checked).toBe(false)
+      expect(
+        (screen.getByRole('checkbox', { name: /Li e aceito/ }) as HTMLInputElement).checked,
+      ).toBe(false)
       fireEvent.click(screen.getByRole('button', { name: /Assinar e pagar/ }))
       expect(await screen.findByText(/marque que leu e aceita os termos/)).toBeTruthy()
       expect(posts('/pedido')).toHaveLength(0)
-      fireEvent.click(screen.getByRole('checkbox'))
+      fireEvent.click(screen.getByRole('checkbox', { name: /Li e aceito/ }))
       fireEvent.click(screen.getByRole('button', { name: /Assinar e pagar/ }))
       await screen.findByText('Falta pagar o Pix')
       expect((posts('/pedido')[0]?.body as { quoteId: string }).quoteId).toBe(
@@ -359,7 +369,7 @@ describe('a tela de assinar o pacote', () => {
       await screen.findByText('Pacote da família por 12 meses')
       fireEvent.click(screen.getByRole('radio', { name: 'Pix' }))
       fillPayer()
-      fireEvent.click(screen.getByRole('checkbox'))
+      fireEvent.click(screen.getByRole('checkbox', { name: /Li e aceito/ }))
       fireEvent.click(screen.getByRole('button', { name: /Assinar e pagar/ }))
       await waitFor(() => expect(posts('/pedido')).toHaveLength(1))
       if (kind === 'viewer') {
