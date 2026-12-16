@@ -8865,9 +8865,19 @@ describe.skipIf(!configuredUrl)('família durável e guardiões no PostgreSQL re
       }),
     )
     expect(listed.status).toBe(200)
-    expect(GuardianManagementViewSchema.parse(await listed.json()).invitations).toMatchObject([
-      { id: issued.invitationId, state: 'pending' },
-    ])
+    const previousView = GuardianManagementViewSchema.parse(await listed.json())
+    expect(previousView.guardians[0]).toBeDefined()
+    expect(previousView.guardians[0]).not.toHaveProperty('acceptedAt')
+    const currentView = await app.handle(
+      new Request(`http://auth.test/auth/profiles/${home.profileId}/guardian-management`, {
+        headers: { ...a.headers, 'x-family-view-version': '2' },
+      }),
+    )
+    expect(currentView.status).toBe(200)
+    expect(
+      GuardianManagementViewSchema.parse(await currentView.json()).guardians[0],
+    ).toHaveProperty('acceptedAt')
+    expect(previousView.invitations).toMatchObject([{ id: issued.invitationId, state: 'pending' }])
     const preview = await post('/auth/profile-guardian-invitations/preview', b.headers, {
       token: issued.delivery.token,
     })

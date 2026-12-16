@@ -110,6 +110,7 @@ test('responsáveis BFF: consulta por perfil sem lista financeira e valida corre
   expect(result.status).toBe(200)
   expect(result.headers.get('cache-control')).toBe('private, no-store')
   expect(f.calls[0]?.path).toBe(`/auth/profiles/${profileId}/guardian-management`)
+  expect(f.calls[0]?.options.headers?.['x-family-view-version']).toBe('2')
   f.reply({ ...view, profileId: randomUUID() })
   expect((await f.routes.management.GET(request(), context())).status).toBe(503)
   f.reply({ ...view, tokenHash: token })
