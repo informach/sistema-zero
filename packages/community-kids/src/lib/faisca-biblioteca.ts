@@ -67,7 +67,11 @@ export function faiscaParadaDoJogo(
   )
   const unica = porTitulo.length === 1 ? porTitulo[0] : undefined
   if (!unica) return null
-  return { trail: unica.trail, stop: unica.stop, rever: jogoParaRever(unica.trail.level, unica.stop) }
+  return {
+    trail: unica.trail,
+    stop: unica.stop,
+    rever: jogoParaRever(unica.trail.level, unica.stop),
+  }
 }
 
 function jogoParaRever(level: FaiscaTrail['level'], stop: FaiscaTrailStop): FaiscaRever | null {
