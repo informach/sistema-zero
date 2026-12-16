@@ -4287,6 +4287,16 @@
 .pensa-planner .pz-fx--gallery > .sz-tool-band:last-child {
   flex: 1 0 auto;
 }
+/* O botão pode cair sozinho no início da segunda linha. Ancore o menu no cabeçalho. */
+.pensa-planner .pz-fx-gallery__head .sz-tool-header {
+  position: relative;
+}
+.pensa-planner .pz-fx-gallery__head .pz-fx-menu-wrap {
+  position: static;
+}
+.pensa-planner .pz-fx-gallery__head .pz-fx-menu {
+  max-width: 100%;
+}
 @media (min-width: 64rem) {
   .pensa-planner .pz-fx-gallery__head {
     padding-top: 3rem;
