@@ -307,7 +307,7 @@ export function FaiscaGameStage({
           >
             <FaiscaEscala.Provider value={area?.escala ?? 1}>
               {card ? (
-                <div className="flex flex-col gap-4">
+                <div className="fg-cartao flex flex-col gap-4">
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     <span className="rounded-full bg-violet-100 px-4 py-1 text-base font-black text-violet-700">
                       {toy ? 'Brinquedo do cartão' : 'Cartão de desafio'}
@@ -402,7 +402,7 @@ export function FaiscaGameStage({
       {!readOnly && !passed ? (
         <div
           className={cn(
-            'flex items-center justify-center gap-2.5 sm:gap-4',
+            'fg-controles flex items-center justify-center gap-2.5 sm:gap-4',
             preencher && BAIXA.controles,
           )}
         >

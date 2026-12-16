@@ -350,7 +350,7 @@ export function NoitesGameC({
                 treme === `l${k}` ? 'avc-treme' : pisca ? 'avc-pisca3' : undefined,
               )}
               style={{
-                ...naPlaca(k, PLACA.w + (PASSO - PLACA.w) / 2 - 38, 132, 76, 76).style,
+                ...naPlaca(k, PLACA.w + (PASSO - PLACA.w) / 2 - 43, 127, 86, 86).style,
                 border: 0,
                 padding: 0,
                 borderRadius: '50%',
