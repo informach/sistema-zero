@@ -48,6 +48,21 @@ palavra) e as palavras TAMBÉM na Faísca (antes a Faísca era só figura e voz)
   abaixo de 30rem as fileiras empilham e o cartão do escolhido fica numa linha só, compacto (em
   duas linhas o "Tirar da cena" caía abaixo da dobra). Conferido no navegador com 1 a 9 personagens
   em 1600, 1280 e 1024 px.
+- **Trocar pose mostra o personagem** (16/12/2026, pedido dela): o campo `QUADRO` vira um gerador
+  (`dressPoseField` em `pills.ts`) com o personagem do `QUEM` do chapéu nas duas poses
+  (`cenaActorPoseArt`): arte pronta = `svg`/`svg2`; desenho do projeto = o 1º ou o 2º quadro da
+  folha (`asset.sprite.frameW/frameH`, a mesma conta do `frameRect` do palco 2D), e sem 2º quadro
+  a mesma figura com o "2" no canto; peça do Molda = `MOLDA_PIECE_ICON`; na paleta ou sem
+  personagem, as figuras `desenho1/2` de antes. Os valores seguem '1'/'2' (salvo igual). O
+  `render_` do campo escolhe a figura do personagem de agora, e o `setOnChange` do bloco redesenha
+  quando o bloco muda de "Quando" ou o `QUEM` troca. O centro da cruz do Andar usa o mesmo
+  resolvedor (antes só arte pronta).
+- **Mesa 3D no jeito do palco 2D** (16/12/2026, `runtimeView3D.ts`): em volta da mesa o
+  azul-escuro do painel (`0x1b2547`; o desenho do Pinta como fundo continua), casas encostadas com
+  o xadrez suave, a grade tracejada branca (`dashedGrid`: traços como retângulos numa malha só,
+  com `raycast` vazio para não roubar o toque) e o miolo dourado translúcido dentro da moldura do
+  escolhido. O motor 3D não tem catraca própria (a de `runtime.test.ts` mede o 2D, que não mudou:
+  72.252); a camada 3D foi de 109.728 para 111.186. Prova: `stage3d.test.ts`.
 - ⚠️ O playground do Vite NÃO recarrega mudança só no `studio.css`: toque um `.tsx` para o CSS novo
   chegar (sem isso a conferência fotografa o CSS antigo).
 - Testes: `pills.test.ts`, `stateWords.test.ts`, `faisca.test.ts`, `stage2d.test.ts`, o teste

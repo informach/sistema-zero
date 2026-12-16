@@ -147,6 +147,36 @@ describe('mesa 3D da Cena Viva', () => {
     }
   })
 
+  test('o jeito do palco 2D: fundo escuro, grade tracejada fora do toque e a casa dourada', async () => {
+    boot()
+    await wait(1600)
+    const scene = drawn?.scene as REAL_THREE.Scene
+    // Em volta da mesa, o azul-escuro do painel (não mais o céu da cena).
+    expect((scene.background as REAL_THREE.Color).getHex()).toBe(0x1b2547)
+    // A grade: uma malha só de traços brancos, que o raio do toque atravessa.
+    const grid = visibleIn(scene, flat('BufferGeometry')).find(
+      (mesh) => (mesh.material as REAL_THREE.MeshBasicMaterial).color?.getHex() === 0xffffff,
+    )
+    expect(grid).toBeDefined()
+    const hits: REAL_THREE.Intersection[] = []
+    grid?.raycast(
+      new REAL_THREE.Raycaster(new REAL_THREE.Vector3(0, 5, 0), new REAL_THREE.Vector3(0, -1, 0)),
+      hits,
+    )
+    expect(hits.length).toBe(0)
+    // Parado: a moldura dourada e o miolo dourado translúcido na casa do escolhido.
+    ;(document.querySelector('[aria-label="Voltar ao começo"]') as HTMLElement).click()
+    await wait(80)
+    const gold = visibleIn(scene, (o) => {
+      if (!(o instanceof REAL_THREE.Mesh)) return false
+      return (o.material as REAL_THREE.MeshBasicMaterial).color?.getHex() === 0xffc02e
+    })
+    expect(gold.length).toBe(2)
+    expect(gold.some((mesh) => (mesh.material as REAL_THREE.MeshBasicMaterial).transparent)).toBe(
+      true,
+    )
+  })
+
   test('arrastando parado: a casa de destino acende (vermelha sobre outro) e o personagem cresce', async () => {
     boot()
     await wait(1600)

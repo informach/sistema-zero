@@ -11,12 +11,14 @@
 import * as Blockly from 'blockly/core'
 import { FieldActorPicker } from '../../blockly/fields/FieldActorPicker'
 import { speak, speechAvailable } from '../../core/deviceSpeech'
+import type { ProjectAsset } from '../../core/projectAssets'
 import { cenaReadyArt, svgDataUrl } from './art'
 import { CENA_DRAWERS, cenaEntryOfBlock } from './catalog'
-import { CENA_BELLS, CENA_DOTS, CENA_ICONS, CENA_STAR_COUNTS } from './icons'
+import { CENA_BELLS, CENA_DOTS, CENA_ICONS, CENA_STAR_COUNTS, MOLDA_PIECE_ICON } from './icons'
 
 interface PillsWorkspace {
   __szCenaPills?: boolean
+  __szAssets?: () => ProjectAsset[]
   targetWorkspace?: PillsWorkspace | null
 }
 
@@ -350,14 +352,153 @@ interface DropdownInternals {
 }
 
 const MENU_WORD_CLASS = 'sz-cv-menu-palavra'
+
+/** As palavras do menu do Trocar pose (a figura de cada quadrado é o próprio personagem). */
+const POSE_WORDS = new Map<string, CenaMenuLook>([
+  ['1', { word: 'pose 1' }],
+  ['2', { word: 'pose 2' }],
+])
+
+interface DropdownSelection {
+  selectedOption?: Blockly.MenuOption
+}
+
+/**
+ * O Trocar pose mostra o personagem do "Quando" nas duas poses (pedido dela, 15/12/2026), no
+ * lugar das figuras de desenho. Os valores continuam '1' e '2' (IR, código e projeto iguais).
+ * As opções vêm de um gerador lido na hora; quem faz muda (o bloco foi para outro "Quando", o
+ * `QUEM` do chapéu trocou), e a pílula se refaz no próximo desenho do campo.
+ */
+function dressPoseField(field: Blockly.FieldDropdown, fallback: ImageOption[]): void {
+  const block = field.getSourceBlock()
+  if (!block) return
+  let shownFor: string | null | undefined
+  const options = (): ImageOption[] => {
+    const source = field.getSourceBlock()
+    const who = actorOf(source)
+    const assets = projectAssetsOf(source)
+    return fallback.map(([image, value]) => {
+      const pose = value === '2' ? 2 : 1
+      const src = cenaActorPoseArt(who, pose, assets)
+      if (!src) return [image, value]
+      const size = svgSize(src)
+      return [
+        { src, width: size.width, height: size.height, alt: `pose ${pose === 2 ? 'dois' : 'um'}` },
+        value,
+      ]
+    })
+  }
+  field.setOptions(options as unknown as Blockly.MenuGeneratorFunction)
+  const internals = field as unknown as { render_?: () => void } & DropdownSelection
+  const render = internals.render_
+  if (typeof render === 'function') {
+    internals.render_ = function (this: Blockly.FieldDropdown) {
+      // Escolhe a figura do personagem de AGORA antes de desenhar a pílula.
+      const who = actorOf(this.getSourceBlock())
+      shownFor = who
+      const value = this.getValue()
+      const chosen = (this.getOptions(false) as ImageOption[]).find(([, v]) => v === value)
+      if (chosen) (this as unknown as DropdownSelection).selectedOption = chosen
+      render.call(this)
+    }
+  }
+  block.setOnChange(function (this: Blockly.Block, event: Blockly.Events.Abstract) {
+    if (
+      event.type !== Blockly.Events.BLOCK_MOVE &&
+      event.type !== Blockly.Events.BLOCK_CHANGE &&
+      event.type !== Blockly.Events.FINISHED_LOADING
+    )
+      return
+    if (this.isDisposed() || shownFor === undefined) return
+    if (actorOf(this) !== shownFor) field.forceRerender()
+  })
+}
 const MENU_CENTER_CLASS = 'sz-cv-menu-centro'
 
-/** O personagem do "Quando" em que o bloco está (o centro da cruz do Andar). */
-function actorArtOf(block: Blockly.Block | null): string | null {
+/** Quem faz: o `QUEM` do "Quando" em que o bloco está (na paleta, ninguém). */
+function actorOf(block: Blockly.Block | null): string | null {
   const root = block?.getRootBlock()
   const who = root?.getField('QUEM') ? root.getFieldValue('QUEM') : null
-  const art = typeof who === 'string' ? cenaReadyArt(who) : undefined
-  return art ? svgDataUrl(art.svg) : null
+  return typeof who === 'string' && who ? who : null
+}
+
+function projectAssetsOf(block: Blockly.Block | null): readonly ProjectAsset[] {
+  const own = block?.workspace as unknown as PillsWorkspace | undefined
+  const workspace = own?.targetWorkspace ?? own
+  try {
+    return workspace?.__szAssets?.() ?? []
+  } catch {
+    return []
+  }
+}
+
+/** A figura de um personagem dentro de um quadrado 40 × 40 (a imagem inteira ou um quadro dela). */
+function actorPicture(
+  href: string,
+  frame?: { x: number; y: number; w: number; h: number; width: number; height: number },
+): string {
+  const image = frame
+    ? `<svg x="0" y="0" width="40" height="40" viewBox="${frame.x} ${frame.y} ${frame.w} ${frame.h}"><image href="${href}" width="${frame.width}" height="${frame.height}"/></svg>`
+    : `<image href="${href}" width="40" height="40"/>`
+  return image
+}
+
+/** Um selo azul-escuro com o número da pose, no canto (quando as duas poses são iguais). */
+const poseBadge = (pose: 1 | 2) =>
+  `<circle cx="40" cy="40" r="8" fill="${CENA_PILL_INK}"/><text x="40" y="40.5" text-anchor="middle" dominant-baseline="central" font-family="${FONT}" font-size="12" font-weight="900" fill="#ffffff">${pose}</text>`
+
+/**
+ * A figura do personagem numa pose (1 ou 2), do tamanho da pílula. Arte pronta: o desenho da pose
+ * (`svg2` na pose 2). Desenho do projeto com quadros (`sprite.frameW`/`frameH`): o 1º ou o 2º quadro, a
+ * mesma conta do palco (`frameRect` de `runtimeView2D.ts`). Sem segunda pose, a mesma figura com o
+ * número no canto. Peça do Molda: o ícone da peça. Sem personagem: `null` (fica a figura de antes).
+ */
+export function cenaActorPoseArt(
+  who: string | null,
+  pose: 1 | 2,
+  assets: readonly ProjectAsset[],
+): string | null {
+  if (!who) return null
+  const ready = cenaReadyArt(who)
+  if (ready) {
+    if (ready.kind !== 'character') return null
+    const second = pose === 2 ? ready.svg2 : undefined
+    const body = actorPicture(svgDataUrl(pose === 2 ? (second ?? ready.svg) : ready.svg))
+    return svg(
+      48,
+      `<g transform="translate(4 4)">${body}</g>${pose === 2 && !second ? poseBadge(2) : ''}`,
+    )
+  }
+  const asset = assets.find((item) => item.name === who)
+  if (!asset) return null
+  if (asset.kind === 'model3d') return MOLDA_PIECE_ICON
+  if (asset.kind !== 'image' || !asset.dataUrl) return null
+  const { width, height } = asset
+  const frameW = asset.sprite?.frameW
+  const frameH = asset.sprite?.frameH
+  const cols = width && frameW ? Math.floor(width / frameW) : 0
+  const rows = height && frameH ? Math.floor(height / frameH) : 0
+  const framed = Boolean(width && height && frameW && frameH && cols >= 1 && rows >= 1)
+  const hasSecond = framed && cols * rows >= 2
+  const index = pose === 2 && hasSecond ? 1 : 0
+  const frame =
+    framed && width && height && frameW && frameH
+      ? {
+          x: (index % cols) * frameW,
+          y: Math.floor(index / cols) * frameH,
+          w: frameW,
+          h: frameH,
+          width,
+          height,
+        }
+      : undefined
+  const badge = pose === 2 && !hasSecond ? poseBadge(2) : ''
+  return svg(48, `<g transform="translate(4 4)">${actorPicture(asset.dataUrl, frame)}</g>${badge}`)
+}
+
+/** O personagem do "Quando" em que o bloco está (o centro da cruz do Andar), na pose 1. */
+function actorArtOf(block: Blockly.Block | null): string | null {
+  return cenaActorPoseArt(actorOf(block), 1, projectAssetsOf(block))
 }
 
 /** Troca a figura e põe a palavra embaixo de cada quadrado do menu aberto. */
@@ -494,6 +635,11 @@ export function applyCenaPills(block: Blockly.Block): void {
         field.name ?? '',
       )
       if (look) field.setOptions(look.options)
+      if (field.name === 'QUADRO' && look) {
+        dressPoseField(field, look.options)
+        markMenu(field, colour, false, POSE_WORDS)
+        continue
+      }
       markMenu(field, colour, field.name === 'SETA', look?.menu ?? null)
     }
 }
