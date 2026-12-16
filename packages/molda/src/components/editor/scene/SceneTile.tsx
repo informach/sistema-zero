@@ -8,7 +8,7 @@
 
 import { useCreatorPresentation } from '@sistemazero/ui/creator-presentation'
 import { clsx } from 'clsx'
-import type { ButtonHTMLAttributes, CSSProperties, JSX, Ref } from 'react'
+import type { ButtonHTMLAttributes, CSSProperties, JSX, ReactNode, Ref } from 'react'
 import type { LucideIcon } from '../../ui/icons'
 
 /** A grade dos ladrilhos: duas colunas na coluna; uma fileira só quando ela deita (abaixo de `lg`). */
@@ -16,6 +16,7 @@ export const SCENE_TILE_GRID = 'mld-tool-tiles grid grid-cols-1 gap-1.5'
 
 export function SceneTile({
   icon: Icon,
+  artwork,
   label,
   ink,
   tint = false,
@@ -27,6 +28,7 @@ export function SceneTile({
   ...props
 }: Omit<ButtonHTMLAttributes<HTMLButtonElement>, 'children' | 'aria-pressed'> & {
   icon: LucideIcon
+  artwork?: ReactNode
   label: string
   /** A cor do ícone (a da forma); o ladrilho ligado usa a tinta dele. */
   ink?: string
@@ -58,7 +60,7 @@ export function SceneTile({
       style={resolvedStyle}
       {...props}
     >
-      <Icon aria-hidden="true" />
+      {artwork ?? <Icon aria-hidden="true" />}
       <span
         className="mld-tile-label"
         style={presentation?.supports.words === false ? { display: 'none' } : undefined}

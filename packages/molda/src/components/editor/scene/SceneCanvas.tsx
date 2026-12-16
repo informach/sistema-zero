@@ -1,6 +1,6 @@
 import { creatorBandDeProjeto, creatorBandLayout } from '@sistemazero/core/creator-tools'
 import { useCreatorPresentation } from '@sistemazero/ui/creator-presentation'
-import { type ReactNode, useEffect, useMemo, useState, useSyncExternalStore } from 'react'
+import { type ReactNode, useEffect, useMemo, useRef, useState, useSyncExternalStore } from 'react'
 import { createPortal } from 'react-dom'
 import { COPY } from '../../../core/copy'
 import { SCENE_PAINT_COPY } from '../../../core/scenePaintCopy'
@@ -40,11 +40,14 @@ import {
   Lasso,
   Lightbulb,
   type LucideIcon,
+  Maximize2,
   Minus,
   MousePointer2,
+  Move,
   Move3d,
   Plus,
   Rotate3d,
+  RotateCw,
   Scale3d,
   Scan,
   ScanEye,
@@ -162,6 +165,10 @@ const TOOL_ICONS: Record<SceneCanvasTool, LucideIcon> = {
   rotate: Rotate3d,
   scale: Scale3d,
 }
+
+const SIMPLE_ICONS = { ...TOOL_ICONS, move: Move, scale: Maximize2, rotate: RotateCw }
+const MONTAR_ZOOM = 0.66
+const MONTAR_VIEWS = ['front', 'right', 'top', 'free'] as const
 
 const inactiveSubscription = () => () => {}
 
@@ -508,12 +515,21 @@ function SceneCanvasAttempt({
     setBrushMode('off')
     setTool(name)
   }
+  const presentation = useCreatorPresentation()
+  const simple = mode === 'model' && creatorBandLayout(presentation?.band) !== null && !!slots
+  // Reserva espaço para as alças na abertura, sem interferir no zoom escolhido depois.
+  const initialView = useRef<SceneViewportPort | null>(null)
+  useEffect(() => {
+    if (!view.viewport || initialView.current === view.viewport) return
+    initialView.current = view.viewport
+    if (simple) view.viewport.zoom?.(MONTAR_ZOOM)
+  }, [simple, view.viewport])
   const toolTile = (name: SceneCanvasTool) => {
     const key = sceneCommand(`tool.${name}`).shortcut?.display
     return (
       <SceneTile
         key={name}
-        icon={TOOL_ICONS[name]}
+        icon={simple ? SIMPLE_ICONS[name] : TOOL_ICONS[name]}
         label={toolLabel(name)}
         title={key ? `${toolLabel(name)} (${key})` : undefined}
         aria-keyshortcuts={key}
@@ -540,7 +556,6 @@ function SceneCanvasAttempt({
     </Button>
   )
   const isArea = (name: SceneCanvasTool) => name === 'box' || name === 'lasso'
-  const presentation = useCreatorPresentation()
   // O Explorador e o Construtor (propostas visuais de 11/12/2026): as casas da mesa nas bordas do
   // chão, letras nas linhas e números nas colunas (`SceneGroundLabels`).
   const casasNaMesa =
@@ -552,16 +567,24 @@ function SceneCanvasAttempt({
   const [expandedTools, setExpandedTools] = useState(false)
   const availableMainTools =
     slots?.areaTools === undefined ? tools : tools.filter((name) => !isArea(name))
+  const isPrimary = (name: SceneCanvasTool) =>
+    (simple && name === 'rotate') ||
+    !presentation ||
+    presentation.primaryActions.includes(name === 'scale' ? 'size' : name)
   const mainTools = availableMainTools.filter(
-    (name) =>
-      !presentation ||
-      expandedTools ||
-      name === activeTool ||
-      presentation.primaryActions.includes(name === 'scale' ? 'size' : name),
+    (name) => expandedTools || name === activeTool || isPrimary(name),
   )
   const areaTools = slots?.areaTools === undefined ? [] : tools.filter(isArea)
 
   // ── a dica do momento ───────────────────────────────────────────────────────────────────
+  const touchHint = () => {
+    if (!document.nodes.length && can('model.pieces')) return 'Escolha uma forma para começar!'
+    if (!selection.length || activeTool === 'select') return 'Toque na peça que você quer mudar.'
+    if (activeTool === 'move') return 'Puxe uma bolinha colorida para mover a peça.'
+    if (activeTool === 'scale') return 'Toque em Menor ou Maior para mudar o tamanho.'
+    if (activeTool === 'rotate') return 'Puxe um arco colorido para girar a peça.'
+    return copy.gizmoHint
+  }
   const hint = guideInput?.rig
     ? guideInput.rig.hint
       ? guideInput.rig.hint
@@ -607,7 +630,9 @@ function SceneCanvasAttempt({
                         ? copy.componentPullHint(componentSelection.mode)
                         : copy.componentTransformHint
                 : areaTool === 'point'
-                  ? copy.gizmoHint
+                  ? simple
+                    ? touchHint()
+                    : copy.gizmoHint
                   : copy.areaHint
   const throughBox = (areaTool !== 'point' || componentSelection) && (
     <label className="flex min-h-11 items-center gap-2 text-sm">
@@ -657,7 +682,7 @@ function SceneCanvasAttempt({
       onClick={() => setGridVisible((visible) => !visible)}
     >
       <Grid3x3 aria-hidden="true" />
-      <span className="sr-only">{copy.showGrid}</span>
+      <span className={simple ? undefined : 'sr-only'}>{copy.showGrid}</span>
     </button>
   ) : (
     <Button
@@ -682,7 +707,7 @@ function SceneCanvasAttempt({
       onClick={() => setXray((on) => !on)}
     >
       <SquaresIntersect aria-hidden="true" />
-      <span className="sr-only">{copy.xray}</span>
+      <span className={simple ? undefined : 'sr-only'}>{copy.xray}</span>
     </button>
   ) : (
     <Button
@@ -699,6 +724,7 @@ function SceneCanvasAttempt({
   const frame = () => {
     skinPaint?.cancel()
     view.viewport?.frame(false)
+    if (simple) view.viewport?.zoom?.(MONTAR_ZOOM)
   }
   const frameButton = shell ? (
     <button
@@ -739,7 +765,7 @@ function SceneCanvasAttempt({
   const faiscaViews = (
     <fieldset className="m-0 flex flex-wrap items-center gap-2 border-0 p-0">
       <legend className="sr-only">Olhar de outro lado</legend>
-      {(['front', 'right', 'top', 'free'] as const).map((name) => (
+      {MONTAR_VIEWS.map((name) => (
         <Button
           key={name}
           variant={camera === name ? 'primary' : 'ghost'}
@@ -757,7 +783,8 @@ function SceneCanvasAttempt({
       ))}
     </fieldset>
   )
-  const cameraMenu = creatorBandLayout(presentation?.band) ? (
+  const inlineViews = !simple && creatorBandLayout(presentation?.band)
+  const cameraMenu = inlineViews ? (
     faiscaViews
   ) : (
     // As seis vistas atrás de UM botão: deitadas elas pediam 432px. O rótulo leva a vista ATUAL.
@@ -789,7 +816,7 @@ function SceneCanvasAttempt({
         <Button variant="ghost" className="text-sm" onClick={() => view.viewport?.frame(true)}>
           Enquadrar só a escolhida
         </Button>
-        {CAMERA_VIEWS.map((name) => (
+        {(simple ? MONTAR_VIEWS : CAMERA_VIEWS).map((name) => (
           <Button
             key={name}
             variant="ghost"
@@ -799,6 +826,7 @@ function SceneCanvasAttempt({
             onClick={() => {
               skinPaint?.cancel()
               view.viewport?.setView(name)
+              if (simple) view.viewport?.zoom?.(MONTAR_ZOOM)
               setCamera(name)
             }}
           >
@@ -810,6 +838,7 @@ function SceneCanvasAttempt({
     </details>
   )
   const hints = useCanvasHints(mode)
+  const compactView = simple && slots?.view !== undefined && slots.toggles !== undefined
   const settingsMenu = (
     // Apoios e passo do movimento: pouco usados, e o passo é o mais abstrato daqui.
     <details className="relative">
@@ -819,6 +848,12 @@ function SceneCanvasAttempt({
         {shell && <ChevronDown aria-hidden="true" className="size-4" />}
       </summary>
       <SceneStageDropdown className={dropClass('settings')}>
+        {compactView && (
+          <>
+            {gridButton}
+            {xrayButton}
+          </>
+        )}
         {mode === 'paint' && onPaintGridChange && (
           <>
             <Button
@@ -1018,7 +1053,20 @@ function SceneCanvasAttempt({
         {showTools && shell && slots.tools === undefined && tools.map(toolButton)}
         {showTools && !look && (
           <p className="flex items-center gap-2 text-sm font-semibold text-mld-text">
-            <Lightbulb aria-hidden="true" className="mld-hint-bulb" />
+            {simple ? (
+              <img
+                className="mld-zappy"
+                src="/zappy/speaking.webp"
+                alt=""
+                width={56}
+                height={56}
+                onError={(event) => {
+                  event.currentTarget.hidden = true
+                }}
+              />
+            ) : (
+              <Lightbulb aria-hidden="true" className="mld-hint-bulb" />
+            )}
             <span role={mode === 'animation' && pendingPose ? 'status' : undefined}>
               {mode === 'model' &&
                 tool !== 'pivot' &&
@@ -1133,19 +1181,16 @@ function SceneCanvasAttempt({
           slots?.tools,
           <>
             {mainTools.map(toolTile)}
-            {presentation &&
-              availableMainTools.some(
-                (name) => !presentation.primaryActions.includes(name === 'scale' ? 'size' : name),
-              ) && (
-                <Button
-                  size="compact"
-                  variant="ghost"
-                  aria-expanded={expandedTools}
-                  onClick={() => setExpandedTools((value) => !value)}
-                >
-                  {expandedTools ? 'Recolher ferramentas' : 'Mais ferramentas'}
-                </Button>
-              )}
+            {presentation && availableMainTools.some((name) => !isPrimary(name)) && (
+              <Button
+                size="compact"
+                variant="ghost"
+                aria-expanded={expandedTools}
+                onClick={() => setExpandedTools((value) => !value)}
+              >
+                {expandedTools ? 'Recolher ferramentas' : 'Mais ferramentas'}
+              </Button>
+            )}
           </>,
           () => null,
         )}
@@ -1166,8 +1211,8 @@ function SceneCanvasAttempt({
         <>
           {mode !== 'paint' && lookButton}
           {cameraMenu}
-          {slots?.view !== undefined && gridButton}
-          {slots?.view !== undefined && xrayButton}
+          {slots?.view !== undefined && !compactView && gridButton}
+          {slots?.view !== undefined && !compactView && xrayButton}
           {frameButton}
         </>,
         () => null,
@@ -1179,7 +1224,7 @@ function SceneCanvasAttempt({
       {slots?.context !== undefined &&
         place(
           slots.context,
-          <div data-molda-theme="dark" className="contents">
+          <div data-molda-theme={simple ? undefined : 'dark'} className="contents">
             {hintCard}
           </div>,
           () => null,
@@ -1269,7 +1314,7 @@ function SceneCanvasAttempt({
           </button>
         </div>
         {/* O palco continua 3D durante a pintura; a legenda compartilha as cores das alças. */}
-        {shell && (
+        {shell && !simple && (
           <p aria-hidden="true" className="mld-axis-legend">
             <span className="mld-axis-item">
               <span className="mld-axis" data-axis="x">
@@ -1301,6 +1346,7 @@ function SceneCanvasAttempt({
         >
           <canvas
             ref={view.canvas}
+            data-mld-montar={simple || undefined}
             aria-label={componentSelection ? copy.componentViewport : copy.viewport}
             tabIndex={0}
             className="absolute inset-0 size-full touch-none"

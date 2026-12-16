@@ -33,6 +33,7 @@ import { ScenePivotChoices } from './SceneModelGuideControls'
 import { SceneOndeEsta } from './SceneOndeEsta'
 import { ScenePathProperties } from './ScenePathProperties'
 import { ScenePieceCoordinates } from './ScenePieceCoordinates'
+import { SceneShapeIcon } from './SceneShapeIcon'
 import { SceneSurfaceStrip } from './SceneSurfaceStrip'
 import { SceneTransformCoordinates } from './SceneTransformCoordinates'
 import { QUARTOS_E_OITAVOS, SceneTransformSteps } from './SceneTransformSteps'
@@ -66,7 +67,7 @@ export function SceneNodeProperties({
   const copy = COPY.scene
   // A Faísca e o Explorador (propostas visuais de 11/12/2026, pranchas F4): sem números de posição,
   // tamanho e giro (o guia do Explorador: sem coordenadas formais nem graus); Tamanho, Mover e
-  // Girar em passos por toque, cada um no seu grupo.
+  // Girar em passos por toque, conforme a ferramenta escolhida.
   const band = useCreatorPresentation()?.band
   const faisca = creatorBandLayout(band) !== null
   const explorador = creatorBandLayout(band) === 'explorador'
@@ -82,6 +83,8 @@ export function SceneNodeProperties({
     can(name === 'pivot' ? 'model.pivot' : 'model.pieces'),
   )
   const mode = modes.find((mode) => mode === chosenMode)
+  const actionLabel =
+    mode && mode !== 'pivot' ? { scale: 'Tamanho', move: 'Mover', rotate: 'Girar' }[mode] : null
   const precise = can('model.precise')
   const { primary, selected, run, document, index } = workshop
   const geometry = primary?.kind === 'mesh' ? index.geometries.get(primary.geometryId) : undefined
@@ -116,10 +119,13 @@ export function SceneNodeProperties({
     <div className="space-y-4">
       <div className="mld-piece-heading">
         <div className="flex w-full min-w-0 items-center gap-2">
+          {faisca && geometry && geometry.kind !== 'mesh' && geometry.kind !== 'path' && (
+            <SceneShapeIcon kind={geometry.kind} />
+          )}
           <p className="mld-display min-w-0 flex-1 truncate text-[1.0625rem] text-mld-text">
             {primary?.name ?? copy.selection(selected.length)}
           </p>
-          {kindLabel && (
+          {kindLabel && (!faisca || kindLabel.toLowerCase() !== primary?.name.toLowerCase()) && (
             <span className="mld-kind-chip" style={{ '--mld-chip': kindInk } as CSSProperties}>
               {kindLabel}
             </span>
@@ -210,24 +216,11 @@ export function SceneNodeProperties({
         ) : (
           <ScenePieceCoordinates workshop={workshop} />
         ))}
-      {primary && faisca && mode !== 'pivot' && can('model.pieces') && (
-        // A peça na Faísca (proposta visual de 11/12/2026, prancha F4): sem números de posição,
-        // tamanho e giro; os passos por toque à vista, um grupo por transformação.
-        <div className="space-y-4">
-          {(['scale', 'move', 'rotate'] as const).map((fixed) => (
-            <section key={fixed} className="space-y-2">
-              <h3 className="mld-kicker">
-                {{ scale: 'Tamanho', move: 'Mover', rotate: 'Girar' }[fixed]}
-              </h3>
-              <SceneTransformSteps
-                workshop={workshop}
-                toolOverride={fixed}
-                simples
-                rotulo={{ scale: 'Tamanho', move: 'Mover', rotate: 'Girar' }[fixed]}
-              />
-            </section>
-          ))}
-        </div>
+      {primary && faisca && actionLabel && (
+        <section className="space-y-2">
+          <h3 className="mld-kicker">{actionLabel}</h3>
+          <SceneTransformSteps workshop={workshop} simples rotulo={actionLabel} />
+        </section>
       )}
       {primary && explorador && mode !== 'pivot' && (
         // Explorador (prancha F4): a casa do chão em frase, sem coordenadas nem números de eixo.
@@ -244,6 +237,7 @@ export function SceneNodeProperties({
           />
         </details>
       )}
+      {faisca && <SceneSurfaceStrip workshop={workshop} />}
       <RequiresTool family="model.pieces">
         <SceneFlipControls workshop={workshop} />
       </RequiresTool>
@@ -282,7 +276,7 @@ export function SceneNodeProperties({
           )}
         </div>
       )}
-      <SceneSurfaceStrip workshop={workshop} />
+      {!faisca && <SceneSurfaceStrip workshop={workshop} />}
       {selected.length === 1 &&
         !workshop.components.selection &&
         can('model.mesh') &&
