@@ -24,7 +24,7 @@ await runFamiliaComponentBrowser(
     await page.goto(`${origin}/`)
     await page.getByRole('heading', { name: 'A semana das crianças' }).waitFor()
     const theo = page.getByRole('article', { name: 'Theo', exact: true })
-    await theo.getByText('Cadê Todo Mundo?').waitFor()
+    await theo.getByText('Cadê Todo Mundo?', { exact: true }).waitFor()
     await assertFonts()
     await theo.getByText('1 curso em andamento').waitFor()
     await theo.getByText(/^Hoje 25 min de 1 h · 4 de 7 dias na semana$/).waitFor()
@@ -57,6 +57,9 @@ await runFamiliaComponentBrowser(
     const handoff = lia.getByRole('button', { name: 'Abrir o Kids de Lia Oliveira dos Santos' })
     for (const width of [320, 375, 390]) {
       await page.setViewportSize({ width, height: 844 })
+      await theo
+        .getByText('Cadê Todo Mundo? · Aula 2 de 3 · Hoje 25 min de 1 h', { exact: true })
+        .waitFor()
       assert.equal(
         await handoff.evaluate((el) => {
           const card = el.closest('article')?.getBoundingClientRect()
