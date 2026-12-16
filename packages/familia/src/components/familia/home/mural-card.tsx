@@ -22,7 +22,11 @@ export function MuralCard({ mural, now }: { mural: NonNullable<HomeData['mural']
         <h3 id="no-mural" className="sz-h3 text-(--parte)">
           No Mural
         </h3>
-        {!lido ? (
+        {mural.state === 'fechado' ? (
+          <span className="text-[0.85rem] text-muted-foreground">
+            Acesso fechado para esta conta
+          </span>
+        ) : !lido ? (
           <span className="sz-tag sz-tag-erro">Não deu para ler agora</span>
         ) : lido.novos === 0 ? (
           <span className="text-[0.85rem] text-muted-foreground">Nada novo</span>

@@ -216,19 +216,6 @@ mock.module('@/server/public-identity', () => ({
       ? null
       : { nickname: 'Lua', welcomeAudience: 'just_me', nicknameModerated: false, version: 1 },
 }))
-mock.module('@/server/showcase', () => ({
-  readShowcasePage: async () =>
-    falha('mural')
-      ? null
-      : {
-          items: [
-            { ...thread('m1', 1), isShowcase: true },
-            { ...thread('m2', 3), isShowcase: true },
-            { ...thread('m3', 9), isShowcase: true },
-          ],
-          hasMore: false,
-        },
-}))
 mock.module('@/server/shell', () => ({
   shell: {
     routes: {
@@ -300,22 +287,39 @@ mock.module('@/server/shell-context', () => ({
         }),
     },
     hub: {
-      listChannels: () =>
-        resposta('channels', {
+      listChannels: async (slug: string) => {
+        const mural = slug === 'mural-dos-criadores-adulto'
+        if (falha(mural ? 'mural-fechado' : 'clube-fechado'))
+          return { status: 403, body: { error: { code: 'ACCESS_DENIED' } } }
+        if (falha('sessao')) return { status: 403, body: { error: { code: 'FORBIDDEN' } } }
+        if (mural) return resposta('mural', { items: [{ id: 'parede', slug: 'parede' }] })
+        return resposta('channels', {
           items: [
             { id: 'canal-a', slug: 'dia-a-dia', name: 'Dia a dia em casa' },
             { id: 'canal-b', slug: 'telas', name: 'Telas e aparelhos' },
           ],
-        }),
-      listThreads: (channelId: string) =>
-        resposta(`threads:${channelId}`, {
+        })
+      },
+      listThreads: (channelId: string) => {
+        if (channelId === 'parede')
+          return resposta('jogos', {
+            items: [
+              { ...thread('m1', 1), isShowcase: true },
+              { ...thread('m2', 3), isShowcase: true },
+              { ...thread('m3', 9), isShowcase: true },
+              { ...thread('m4', 1), isShowcase: true, pending: true },
+            ],
+            hasMore: false,
+          })
+        return resposta(`threads:${channelId}`, {
           items:
             channelId === 'canal-a'
               ? [thread('a1', 1), thread('a2', 8)]
               : [thread('b1', 1), thread('b2', 2), { ...thread('b3', 1), pending: true }],
           nextCursor: null,
           hasMore: false,
-        }),
+        })
+      },
     },
     familyPlans: { readFamilyPlan: async () => ({ state: falha('plano') ? 'unknown' : 'none' }) },
   },
@@ -578,4 +582,22 @@ test('o pedido da página leva a sessão do responsável, nunca a que veio no ca
   expect(request.headers.get('x-forwarded-proto')).toBe('https')
   const anonymous = await homeRequest(null)
   expect(anonymous.headers.get('x-sz-session')).toBeNull()
+})
+
+test('o Hub distingue bloqueio explícito, erro de sessão e indisponibilidade por espaço', async () => {
+  reset()
+  falhar.add('clube-fechado')
+  const anual = await inicio()
+  expect(anual.community.state).toBe('fechado')
+  expect(anual.mural?.state).toBe('ok')
+  falhar.add('mural-fechado')
+  expect((await inicio()).mural?.state).toBe('fechado')
+  reset()
+  falhar.add('sessao')
+  const sessao = await inicio()
+  expect(sessao.community.state).toBe('falhou')
+  expect(sessao.mural?.state).toBe('falhou')
+  reset()
+  falhar.add('channels')
+  expect((await inicio()).community.state).toBe('falhou')
 })

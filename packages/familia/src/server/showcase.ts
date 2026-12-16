@@ -7,6 +7,7 @@ import {
   redactAuthors,
 } from '@sistemazero/member-shell/lib/hub-redact'
 import type { HubPage, HubThreadView } from '@/lib/types'
+import { readHomeChannels } from '@/server/home-channels'
 import { shell } from '@/server/shell-context'
 
 /**
@@ -15,15 +16,17 @@ import { shell } from '@/server/shell-context'
  * identidade é relida no members e falha fechada), e o id cru de terceiros nunca chega à página.
  *
  * `null` quando a leitura falhou (o hub fora): quem chama diz "Não deu para ler agora", nunca zero.
+ * `fechado` quando o Hub negou acesso ao espaço.
  * Sem o canal, a página lida é vazia. Só os posts de projeto já aprovados.
  */
 export async function readShowcasePage(
   viewerId: string | null,
-): Promise<{ items: HubThreadView[]; hasMore: boolean } | null> {
+): Promise<{ items: HubThreadView[]; hasMore: boolean } | 'fechado' | null> {
   try {
-    const channels = await shell.hub.listChannels(CREATOR_SHOWCASE_SLUGS.adult)
-    if (channels.status !== 200 || !Array.isArray(channels.body?.items)) return null
-    const channel = channels.body.items.find((item) => item.slug === 'parede')
+    const channels = await readHomeChannels(CREATOR_SHOWCASE_SLUGS.adult)
+    if (channels.state === 'fechado') return 'fechado'
+    if (channels.state !== 'ok') return null
+    const channel = channels.value.find((item) => item.slug === 'parede')
     if (!channel) return { items: [], hasMore: false }
     const page = await shell.hub.listThreads(channel.id, { limit: 12, sort: 'recent' })
     if (page.status !== 200 || !page.body || !Array.isArray(page.body.items)) return null
@@ -50,5 +53,6 @@ export async function readShowcasePage(
 
 /** Os `shown` jogos mais novos do Mural adulto; best-effort: sem canal, sem jogo ou com o hub fora, `[]`. */
 export async function loadShowcase(viewerId: string | null, shown = 3): Promise<HubThreadView[]> {
-  return ((await readShowcasePage(viewerId))?.items ?? []).slice(0, shown)
+  const page = await readShowcasePage(viewerId)
+  return page && page !== 'fechado' ? page.items.slice(0, shown) : []
 }
