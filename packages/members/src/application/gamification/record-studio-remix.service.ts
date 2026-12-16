@@ -54,6 +54,7 @@ export class RecordStudioRemixService {
         input.accountId,
         [accessRef],
         input.audience === 'kids' ? input.userId : undefined,
+        { adultTools: input.audience === 'adult' && input.userId === input.accountId },
       )
       const allowed = result.grants.includes(accessRef) || result.communities.includes(accessRef)
       if (!allowed) throw new AccessDeniedError('Você não tem acesso ao Estúdio Completo')
