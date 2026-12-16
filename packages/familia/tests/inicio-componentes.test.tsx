@@ -1,5 +1,7 @@
 import { describe, expect, test } from 'bun:test'
 import { render, screen } from '@testing-library/react'
+import { ComunidadeCard } from '../src/components/familia/home/comunidade-card'
+import { MuralCard } from '../src/components/familia/home/mural-card'
 import { PrecisaDeVoce } from '../src/components/familia/home/precisa-de-voce'
 import { ProximosDias } from '../src/components/familia/home/proximos-dias'
 import { FALHOU, lido } from '../src/lib/home-data'
@@ -64,4 +66,23 @@ describe('Nos próximos dias', () => {
     expect(screen.queryByText('Não deu para ler a agenda agora.') !== null).toBe(true)
     expect(screen.queryByText('Nada marcado para os próximos 7 dias.') === null).toBe(true)
   })
+})
+
+test('os cartões de espaços fechados mantêm o caminho para conferir o acesso', () => {
+  const now = new Date()
+  render(
+    <>
+      <ComunidadeCard community={{ state: 'fechado' }} now={now} />
+      <MuralCard mural={{ state: 'fechado' }} now={now} />
+    </>,
+  )
+  expect(screen.getAllByText('Acesso fechado para esta conta')).toHaveLength(2)
+  expect(screen.queryByText('Não deu para ler agora')).toBeNull()
+  expect(screen.queryByText('Nada novo')).toBeNull()
+  expect(screen.getByRole('link', { name: 'Ir para a Comunidade' }).getAttribute('href')).toBe(
+    '/comunidade',
+  )
+  expect(screen.getByRole('link', { name: 'Ver o Mural' }).getAttribute('href')).toBe(
+    '/comunidade/mural',
+  )
 })

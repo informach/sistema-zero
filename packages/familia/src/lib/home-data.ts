@@ -29,6 +29,8 @@ import type {
  */
 export type Read<T> = { state: 'ok'; value: T } | { state: 'falhou' }
 
+export type HubRead<T> = Read<T> | { state: 'fechado' }
+
 export const lido = <T>(value: T): Read<T> => ({ state: 'ok', value })
 export const FALHOU: Read<never> = Object.freeze({ state: 'falhou' })
 
@@ -157,7 +159,7 @@ export interface HomeData {
   /** "Seu ritmo": a gamificação do adulto. */
   rhythm: Read<HomeRhythm>
   /** "Na comunidade": o canal com mais conversas novas; `null` (lido) = nada novo em 7 dias. */
-  community: Read<HomeCommunityChannel | null>
+  community: HubRead<HomeCommunityChannel | null>
   /** Sem criança e com vaga no plano: o cartão de cadastrar uma criança (a falha esconde). */
   vagaParaCrianca: boolean
   /**
@@ -168,7 +170,7 @@ export interface HomeData {
   /** Sem criança: a última criação do Estúdio ("Seu jogo em andamento"). `null` com criança. */
   criacao: Read<HomeCreation | null> | null
   /** Sem criança: "No Mural", os jogos novos de adultos. `null` com criança. */
-  mural: Read<HomeMural> | null
+  mural: HubRead<HomeMural> | null
   /** A família só com o acesso da escola (sem curso e sem plano): o Início da escola. */
   escola: readonly SchoolHomeChild[] | null
 }

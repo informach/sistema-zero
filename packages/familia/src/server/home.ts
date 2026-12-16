@@ -30,6 +30,7 @@ import {
   type HomeMural,
   type HomeRead,
   type HomeRhythm,
+  type HubRead,
   lido,
   type Read,
   type SchoolHomeChild,
@@ -41,6 +42,7 @@ import type { PendingDecisions } from '@/lib/pending-decisions'
 import type { CatalogCourseView, ParentReportPrefsView } from '@/lib/types'
 import { type FamilyChildProfile, readFamilyChildren } from '@/server/family-children'
 import { parentGames, parentLessonNotes } from '@/server/guardian-management'
+import { readHomeChannels } from '@/server/home-channels'
 import {
   getCourseNextStepReadonly,
   getMyCourse,
@@ -244,10 +246,10 @@ async function readChildren(
 }
 
 /** "Na comunidade": o canal do fórum adulto com mais conversas começadas nos últimos 7 dias. */
-async function readCommunity(now: Date): Promise<Read<HomeCommunityChannel | null>> {
-  const channels = await shell.hub.listChannels(CREATOR_CLUB_SLUGS.adult).catch(() => null)
-  const items = channels ? ok200(channels)?.items : null
-  if (!Array.isArray(items)) return FALHOU
+async function readCommunity(now: Date): Promise<HubRead<HomeCommunityChannel | null>> {
+  const channels = await readHomeChannels(CREATOR_CLUB_SLUGS.adult)
+  if (channels.state !== 'ok') return channels
+  const items = channels.value
   const since = new Date(now.getTime() - SETE_DIAS)
   const counts = await Promise.all(
     items.slice(0, CANAIS_LIDOS).map(async (channel) => {
@@ -379,9 +381,10 @@ async function readCreation(): Promise<Read<HomeCreation | null>> {
 }
 
 /** "No Mural": quantos jogos de adultos entraram no Mural nos últimos 7 dias. */
-async function readMural(viewerId: string | null, now: Date): Promise<Read<HomeMural>> {
+async function readMural(viewerId: string | null, now: Date): Promise<HubRead<HomeMural>> {
   const page = await readShowcasePage(viewerId)
   if (!page) return FALHOU
+  if (page === 'fechado') return { state: 'fechado' }
   const since = new Date(now.getTime() - SETE_DIAS)
   const novos = page.items.filter((thread) => Date.parse(thread.createdAt) >= since.getTime())
   return lido({

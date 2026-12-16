@@ -27,7 +27,11 @@ export function ComunidadeCard({
         <h3 id="na-comunidade" className="sz-h3 text-(--parte)">
           Na comunidade
         </h3>
-        {community.state !== 'ok' ? (
+        {community.state === 'fechado' ? (
+          <span className="text-[0.85rem] text-muted-foreground">
+            Acesso fechado para esta conta
+          </span>
+        ) : community.state !== 'ok' ? (
           <span className="sz-tag sz-tag-erro">Não deu para ler agora</span>
         ) : canal ? null : (
           <span className="text-[0.85rem] text-muted-foreground">Nada novo</span>
