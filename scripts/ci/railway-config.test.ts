@@ -746,6 +746,27 @@ describe('serviço Multiplayer só no staging, atrás do portão (lote 6.1)', ()
     }
   }
 
+  test('sobreposição e drenagem de Kids e Família ficam restritas ao staging', async () => {
+    const staging = await servicesOf('staging', undefined)
+    const production = await servicesOf('production', undefined)
+    for (const name of [
+      'api-gateway',
+      'auth',
+      'members',
+      'funnel',
+      'community',
+      'community-kids',
+    ]) {
+      const original = JSON.parse(read(`.railway/services/${name}.json`)).deploy
+      expect(production.find((s) => s.name === name)?.deploy).toEqual(original)
+      expect(staging.find((s) => s.name === name)?.deploy).toEqual({
+        ...original,
+        overlapSeconds: 30,
+        drainingSeconds: 60,
+      })
+    }
+  })
+
   test('o gate atualiza build e deploy do serviço existente, mas nunca o cria', () => {
     expect(validatePinnedPlan(stagingPlan([multiplayerBuild]), 'staging', tree)).toBe(1)
     expect(() =>
