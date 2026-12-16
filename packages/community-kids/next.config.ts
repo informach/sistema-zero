@@ -178,6 +178,11 @@ const nextConfig: NextConfig = {
     '@sistemazero/molda-cenarios-motor',
     'three',
   ],
+  // O acesso direto ao Estúdio em rede de alta latência esperava dezenas de
+  // arquivos em sequência. Agrupe os menores sem antecipar o editor ou os modos.
+  experimental: {
+    turbopackChunking: { minChunkSize: 220_000, maxMergeChunkSize: 700_000 },
+  },
   turbopack: {
     // Turbopack no Windows ainda não aceita um caminho absoluto `C:\...` no
     // alias; esta pasta é o link do workspace para a mesma raiz calculada acima.
