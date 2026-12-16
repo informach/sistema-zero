@@ -1,5 +1,45 @@
 # CLAUDE.md — @sistemazero/hub
 
+## Apagar a própria resposta e "Mais recentes" (16/12/2026, Mesa da família, lote 5, migration 0045)
+
+- `DELETE /hub/comments/:id` (`ThreadService.deleteComment`): só o AUTOR (vínculo de sujeito); outra
+  pessoa e a equipe recebem 403 `ACCESS_DENIED` (a equipe apaga pela moderação). Apagamento lógico:
+  `status = deleted`, `comments.author_deleted_at` (`0045_comment_author_deleted`), `version + 1`; o
+  texto fica no banco (denúncias e moderação seguem com a evidência). `comment_count` desce 1 só se
+  estava `visible` (pendente não conta); `last_activity_at` não muda. Repetir devolve a mesma marca;
+  inexistente, oculta, movida ou já apagada pela equipe = 404. Responde 200 com o `CommentView`
+  apagado (`deleted: true`, `body: ''`, `status: 'deleted'`, sem reações nem anexos).
+  SQL em `comment-author-delete.ts` (trava o post, `FOR UPDATE` no comentário, canal conferido =
+  409). O repositório Root recusa (`HubLegacyOperationRetiredError`); só o geral apaga.
+- `GET /hub/threads/:id/comments`: `?apagadas=1` inclui a resposta que o AUTOR apagou quando ainda
+  há resposta visível com `replyToId` para ela (a tela mostra "Resposta apagada"); a apagada pela
+  equipe nunca aparece. `?order=desc&before=<nextCursor>` = "Mais recentes" (mesmo cursor opaco);
+  `after` com `desc`, `before` sem `desc` ou `order` torto = 400 `VALIDATION_ERROR`. Sem os
+  parâmetros, a lista de sempre (o Kids não muda).
+- `GET /hub/showcase/family`: cada item traz `playsCount` (as jogadas do post).
+- Testes: `tests/integration/familia-lote5-respostas.test.ts`, o caso novo de
+  `family-showcase.test.ts` e o SQL em `tests/db/familia-lote5-respostas.test.ts`
+  (`HUB_TEST_DATABASE_URL`, loopback).
+
+## Conversas da Comunidade: reações curadas, Sem resposta, não lidos e total do tema (16/12/2026, Mesa da família, lote 5, sem migration)
+
+- **Reações curadas no fórum adulto** (`CREATOR_CLUB_SLUGS.adult`, `clube-dos-criadores-adulto`): só
+  as chaves `ADULT_FORUM_REACTIONS` do core (`ajudou`, `obrigado`, `tambem-passo`), em tópico e
+  comentário; outra = 400 `EMOJI_NOT_ALLOWED` "Esta reação não existe na Comunidade." (conferida
+  antes do combinado). `isAllowedEmoji(emoji, audience, spaceSlug)` em `domain/reactions/emoji.ts`;
+  a leitura do fórum adulto (lista, detalhe, comentários) passa por `readableReactions` e devolve só
+  as curadas. O Mural adulto e o Kids não mudam. Reação antiga (ex. 👍) fica no banco, só não aparece.
+- **`GET /hub/channels/:id/threads?semResposta=1`**: só tópicos com `comment_count = 0`
+  (`ListThreadsOpts.unansweredOnly`); combina com `mine=1`, `sort` e o cursor. Outro valor = 400.
+- **`unreadCount`** em cada canal de `GET /hub/spaces/:slug/channels`: tópicos visíveis com
+  `last_activity_at` depois do `lastSeenAt` da pessoa no canal (sem ele, os dos últimos 7 dias),
+  teto `CHANNEL_UNREAD_CAP` 99. Uma consulta agrupada (`unreadCountByChannel`), só quando algum canal
+  tem novidade. O `ReadCommunityService` recebe o relógio (5º argumento).
+- **`challengeTotal`** na resposta da lista quando a consulta traz `challenge`: o total do tema no
+  canal (com a mesma visibilidade), não só a página (`ListThreadsOpts.countTotal`).
+- Testes: `tests/integration/familia-lote5-conversas.test.ts`; Postgres real:
+  `tests/db/familia-lote5-conversas.test.ts` (`HUB_TEST_DATABASE_URL`).
+
 ## "De onde veio" como dado do post (Construtor, 11/12/2026, migration 0043)
 
 - `threads.origem` (jsonb, `0043_whole_frog_thor`): `[{tipo, quantidade}]` com os tipos de

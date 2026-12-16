@@ -115,6 +115,11 @@ export interface CommentView {
   replyToId: string | null
   createdAt: string
   editedAt: string | null
+  /**
+   * Mesa da família, lote 5: o AUTOR apagou esta resposta. Vem só na marca ("Resposta apagada"):
+   * `body` vazio, sem reações nem anexos. Ausente = resposta comum.
+   */
+  deleted?: true
 }
 
 export interface Page<T> {
@@ -169,6 +174,28 @@ export function toCommentView(
   reactions: ReactionSummaryItem[] = [],
   attachments: AttachmentView[] = [],
 ): CommentView {
+  // Lote 5: a resposta que o autor apagou sai sem o texto, as reações e os anexos (o texto fica
+  // só na linha, para denúncias e moderação).
+  if (c.authorDeletedAt && c.status === 'deleted')
+    return {
+      isOwn: c.viewerOwns === true,
+      authorKind: c.authorSubject?.subjectKind ?? 'unknown',
+      id: c.id,
+      version: c.version,
+      threadId: c.threadId,
+      authorId: c.authorId,
+      authorDisplayName: c.authorDisplayName,
+      authorPublic: c.authorPublic,
+      body: '',
+      status: 'deleted',
+      pending: false,
+      reactions: [],
+      attachments: [],
+      replyToId: c.replyToId,
+      createdAt: c.createdAt.toISOString(),
+      editedAt: null,
+      deleted: true,
+    }
   return {
     isOwn: c.viewerOwns === true,
     authorKind: c.authorSubject?.subjectKind ?? 'unknown',

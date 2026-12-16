@@ -40,6 +40,11 @@ export interface ChannelPublicView {
   requiresApproval: boolean
   /** Há tópicos com atividade depois da última visita do aluno (badge de novidade). */
   hasUnread: boolean
+  /**
+   * Lote 5: quantos tópicos tiveram atividade depois da última visita àquele canal (sem visita, os
+   * dos últimos 7 dias), até 99. Só na listagem de canais do aluno.
+   */
+  unreadCount?: number
 }
 
 export function toSpacePublicView(

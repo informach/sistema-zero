@@ -91,6 +91,25 @@ function num(raw: string | null): number | undefined {
   return Number.isFinite(n) ? n : undefined
 }
 
+/**
+ * Mesa da família, lote 5: "Mais recentes" (`order=desc` com o cursor `before`) e a resposta
+ * apagada pelo autor (`apagadas=1`). Valor fora do vocabulário é ignorado (a página de sempre); o
+ * Hub recusa a mistura de cursores.
+ */
+function commentOrder(params: URLSearchParams): {
+  order?: 'asc' | 'desc'
+  before?: string
+  apagadas?: boolean
+} {
+  const order = params.get('order')
+  const before = params.get('before')
+  return {
+    ...(order === 'asc' || order === 'desc' ? { order } : {}),
+    ...(before ? { before } : {}),
+    ...(params.get('apagadas') === '1' ? { apagadas: true } : {}),
+  }
+}
+
 async function readJson(req: Request): Promise<unknown> {
   return req.json().catch(() => null)
 }
@@ -249,6 +268,8 @@ export function createHubRoutes(deps: {
           ...(url.searchParams.get('primeiroComentario') === '1'
             ? { primeiroComentario: true }
             : {}),
+          // "Sem resposta" (Comunidade do Família, lote 5): só o pedido exato liga.
+          ...(url.searchParams.get('semResposta') === '1' ? { semResposta: true } : {}),
         }),
         viewerId(),
       ])
@@ -320,6 +341,7 @@ export function createHubRoutes(deps: {
         hub.listComments(id, {
           after: url.searchParams.get('after') ?? undefined,
           limit: num(url.searchParams.get('limit')),
+          ...commentOrder(url.searchParams),
         }),
         viewerId(),
       ])
@@ -352,6 +374,14 @@ export function createHubRoutes(deps: {
       if (!id) return invalid()
       const r = await hub.editComment(id, stripImageMarkdown(parsed.data.body), parsed.data.version)
       return okRedacted(r, await viewerId())
+    },
+    /** Mesa da família, lote 5: o autor apaga a própria resposta (o Hub confere a autoria). */
+    DELETE: async (_req: Request, ctx: { params: Promise<{ id: string }> }) => {
+      const readonly = await requireWritableSession()
+      if (readonly) return readonly
+      const id = await idFrom(ctx)
+      if (!id) return invalid()
+      return okRedacted(await hub.deleteComment(id), await viewerId())
     },
   }
 
