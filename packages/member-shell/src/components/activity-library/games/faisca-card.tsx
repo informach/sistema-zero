@@ -36,7 +36,10 @@ export function FaiscaCardOptions({
     <fieldset className="@container/cartao flex flex-col gap-3" disabled={disabled}>
       <legend className="sr-only">Escolha uma alternativa, de A até E</legend>
       <div className="flex justify-end">
-        <ZappyOuvirButton textos={[faiscaCardReading(card)]} rotulo="Ouvir as alternativas" />
+        <ZappyOuvirButton
+          textos={[faiscaCardReading(card, eitherOf(config))]}
+          rotulo="Ouvir as alternativas"
+        />
       </div>
       <div className="grid grid-cols-3 gap-2 @min-[34rem]/cartao:grid-cols-5 sm:gap-3">
         {card.options.map((option, index) => {
@@ -48,7 +51,7 @@ export function FaiscaCardOptions({
               key={index}
               type="button"
               aria-pressed={chosen}
-              aria-label={`${letter}: ${faiscaCardOptionLabel(option, index)}`}
+              aria-label={`${letter}: ${faiscaCardOptionLabel(option, index, eitherOf(config))}`}
               data-fg-option={index}
               onClick={() => onChoose(index)}
               className={cn(
@@ -73,6 +76,11 @@ export function FaiscaCardOptions({
       </div>
     </fieldset>
   )
+}
+
+/** Nas cadeiras (Avançado), duas pessoas na mesma alternativa se leem “A ou B”. */
+function eitherOf(config: FaiscaGameConfig): boolean {
+  return config.mechanic === 'casas' && config.mode === 'cadeiras'
 }
 
 function OptionDrawing({
@@ -114,7 +122,9 @@ function OptionDrawing({
             return (
               <span key={item} className="flex items-center gap-1">
                 {index > 0 ? (
-                  <span className="text-xl font-black text-violet-500 sm:text-3xl">=</span>
+                  <span className="text-xl font-black text-violet-500 sm:text-3xl">
+                    {eitherOf(config) ? 'ou' : '='}
+                  </span>
                 ) : null}
                 <span className="flex flex-col items-center">
                   <span
@@ -232,6 +242,69 @@ function OptionDrawing({
               stroke="rgb(15 23 42 / 0.25)"
             />
           ))}
+        </svg>
+      )
+    }
+    case 'figura': {
+      // Uma figura de casas (dominós): a mini-malha, sem a resposta (quem cobre é a criança).
+      const xs = option.cells.map(([x]) => x)
+      const ys = option.cells.map(([, y]) => y)
+      const minX = Math.min(...xs)
+      const minY = Math.min(...ys)
+      const size = 18
+      const width = (Math.max(...xs) - minX + 1) * size
+      const height = (Math.max(...ys) - minY + 1) * size
+      return (
+        <svg
+          viewBox={`0 0 ${width} ${height}`}
+          className="h-16 w-auto max-w-full sm:h-20"
+          aria-hidden="true"
+        >
+          {option.cells.map(([x, y]) => (
+            <rect
+              key={`${x},${y}`}
+              x={(x - minX) * size + 1}
+              y={(y - minY) * size + 1}
+              width={size - 2}
+              height={size - 2}
+              rx={3}
+              fill="#fef3c7"
+              stroke="#b45309"
+              strokeWidth={1.5}
+            />
+          ))}
+        </svg>
+      )
+    }
+    case 'vista': {
+      // A vista de cima pintada na malha 3×3: casas [x, fundo], fundo 0 é a linha de cima.
+      const columns = Math.max(3, ...option.cells.map(([x]) => x + 1))
+      const rows = Math.max(3, ...option.cells.map(([, y]) => y + 1))
+      const size = 18
+      const painted = new Set(option.cells.map(([x, y]) => `${x},${y}`))
+      return (
+        <svg
+          viewBox={`0 0 ${columns * size} ${rows * size}`}
+          className="h-16 w-auto max-w-full sm:h-20"
+          aria-hidden="true"
+        >
+          {Array.from({ length: columns * rows }, (_, index) => {
+            const x = index % columns
+            const y = Math.floor(index / columns)
+            return (
+              <rect
+                // biome-ignore lint/suspicious/noArrayIndexKey: casas fixas da malha
+                key={index}
+                x={x * size + 1}
+                y={y * size + 1}
+                width={size - 2}
+                height={size - 2}
+                rx={3}
+                fill={painted.has(`${x},${y}`) ? '#3b82f6' : '#f1f5f9'}
+                stroke="#cbd5e1"
+              />
+            )
+          })}
         </svg>
       )
     }

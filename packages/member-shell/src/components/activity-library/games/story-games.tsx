@@ -494,6 +494,10 @@ function SaquinhoPerguntas({
 const CHANCE_NAME: Record<ChanceItem, { one: string; many: string }> = {
   estrela: { one: 'estrela', many: 'estrelas' },
   lua: { one: 'lua', many: 'luas' },
+  // Avançado (a caixa e as bolas): os brinquedos ficam em `av-jogos-c.tsx`.
+  coracao: { one: 'coração', many: 'corações' },
+  azul: { one: 'bola azul', many: 'bolas azuis' },
+  vermelho: { one: 'bola vermelha', many: 'bolas vermelhas' },
 }
 
 function chanceCount(count: number, item: ChanceItem): string {

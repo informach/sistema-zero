@@ -264,7 +264,7 @@ function BarquinhoClassic({
       </div>
       {mode === 'play' ? (
         <AnswerCards
-          options={config.options}
+          options={config.options ?? []}
           value={play.answer}
           disabled={disabled || counting.running}
           marks={marks}
@@ -888,7 +888,7 @@ function ViagemGame({
       </ol>
       {mode === 'play' ? (
         <AnswerCards
-          options={config.options}
+          options={config.options ?? []}
           value={play.answer}
           disabled={disabled || (back ? step !== first : touring)}
           marks={marks}
