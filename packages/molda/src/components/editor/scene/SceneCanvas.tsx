@@ -839,6 +839,28 @@ function SceneCanvasAttempt({
   )
   const hints = useCanvasHints(mode)
   const compactView = simple && slots?.view !== undefined && slots.toggles !== undefined
+  const zoomControls = (
+    <div className="mld-zoom">
+      <button
+        type="button"
+        aria-label="Aproximar"
+        title="Aproximar"
+        disabled={!view.viewport?.zoom}
+        onClick={() => view.viewport?.zoom?.(1.2)}
+      >
+        <Plus aria-hidden="true" />
+      </button>
+      <button
+        type="button"
+        aria-label="Afastar"
+        title="Afastar"
+        disabled={!view.viewport?.zoom}
+        onClick={() => view.viewport?.zoom?.(1 / 1.2)}
+      >
+        <Minus aria-hidden="true" />
+      </button>
+    </div>
+  )
   const settingsMenu = (
     // Apoios e passo do movimento: pouco usados, e o passo é o mais abstrato daqui.
     <details className="relative">
@@ -1214,6 +1236,7 @@ function SceneCanvasAttempt({
           {slots?.view !== undefined && !compactView && gridButton}
           {slots?.view !== undefined && !compactView && xrayButton}
           {frameButton}
+          {compactView && zoomControls}
         </>,
         () => null,
       )}
@@ -1293,26 +1316,7 @@ function SceneCanvasAttempt({
       )}
       <div className="relative flex min-h-0 flex-1">
         {detailPanel}
-        <div className="mld-zoom">
-          <button
-            type="button"
-            aria-label="Aproximar"
-            title="Aproximar"
-            disabled={!view.viewport?.zoom}
-            onClick={() => view.viewport?.zoom?.(1.2)}
-          >
-            <Plus aria-hidden="true" />
-          </button>
-          <button
-            type="button"
-            aria-label="Afastar"
-            title="Afastar"
-            disabled={!view.viewport?.zoom}
-            onClick={() => view.viewport?.zoom?.(1 / 1.2)}
-          >
-            <Minus aria-hidden="true" />
-          </button>
-        </div>
+        {!compactView && zoomControls}
         {/* O palco continua 3D durante a pintura; a legenda compartilha as cores das alças. */}
         {shell && !simple && (
           <p aria-hidden="true" className="mld-axis-legend">

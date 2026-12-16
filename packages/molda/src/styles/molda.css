@@ -3771,6 +3771,17 @@
   flex-wrap: wrap;
   justify-content: center;
 }
+/* Junto das vistas, o zoom não intercepta o arraste das alças da peça. */
+[data-mld-montar] .mld-stage-toolbar .mld-zoom {
+  position: static;
+  flex-direction: row;
+  flex: none;
+  box-shadow: none;
+}
+[data-mld-montar] .mld-stage-toolbar .mld-zoom > button + button {
+  border-top: 0;
+  border-left: 1px solid var(--color-mld-border);
+}
 [data-mld-montar] .mld-stage-toolbar .sz-tool-pill {
   min-height: 44px;
   font-size: 0.94rem;
@@ -3909,8 +3920,14 @@
   [data-mld-montar] .mld-workshop-rail .mld-tile {
     font-size: 0.8rem;
   }
+  [data-mld-montar] .mld-workshop-rail .mld-kicker {
+    overflow-wrap: anywhere;
+  }
   [data-mld-montar] .mld-rail-more button {
     padding-inline: 0;
+  }
+  [data-mld-montar] .mld-workshop-stage:has(canvas[data-mld-montar]) {
+    min-height: 472px;
   }
   [data-mld-montar] .mld-stage-toolbar {
     padding: 4px;
