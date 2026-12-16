@@ -19,7 +19,7 @@ import type { ActivityAttemptService, ActivityLearnerInput } from './activity-at
 export class ActivityMeasurementService {
   constructor(
     private readonly deps: {
-      attempts: Pick<ActivityAttemptService, 'readAuthorized'>
+      attempts: Pick<ActivityAttemptService, 'readForMeasurement'>
       repository: ActivityMeasurementRepository
       clock: () => Date
     },
@@ -32,7 +32,7 @@ export class ActivityMeasurementService {
   ): Promise<ActivityMeasurementsReceipt> {
     const parsed = ActivityMeasurementsCommandSchema.safeParse(raw)
     if (!parsed.success) throw new ValidationError('Medição inválida para esta atividade.')
-    const current = await this.deps.attempts.readAuthorized(input, attemptId)
+    const current = await this.deps.attempts.readForMeasurement(input, attemptId)
     const counters = measurementCounters(current.view, parsed.data, this.deps.clock())
     await this.deps.repository.add(current, counters)
     current.learner.assertCurrent()
