@@ -32,7 +32,8 @@ export function vistaDoPedido(pedido: PedidoMuralGuardado): PedidoMural {
     titulo: pedido.titulo,
     capa: pedido.capa,
     estado: pedido.estado,
-    recado: pedido.estado === 'recusado' ? pedido.recado : null,
+    // O recado do adulto vale na recusa e, desde 16/12/2026, no aprovado e no publicado.
+    recado: pedido.estado === 'pendente' ? null : pedido.recado,
     criadoEm: pedido.criadoEm.toISOString(),
     decididoEm: pedido.decididoEm ? pedido.decididoEm.toISOString() : null,
   }

@@ -8846,9 +8846,11 @@ export const muralRequests = members.table(
       'mural_requests_cover_check',
       sql`${t.cover} is null or (${t.cover} like 'data:image/%' and char_length(${t.cover}) <= ${sql.raw(String(PEDIDO_MURAL_CAPA_MAX))})`,
     ),
+    // O recado do adulto (nome de antes: `refusal_note`) vale na recusa e, desde a 0334 (16/12/2026),
+    // também na aprovação; continua quando o pedido aprovado vira `publicado`. Nunca no pendente.
     check(
       'mural_requests_refusal_check',
-      sql`(${t.refusalNote} is null or (${t.status} = 'recusado' and char_length(${t.refusalNote}) between 1 and ${sql.raw(String(PEDIDO_MURAL_RECADO_MAX))}))`,
+      sql`(${t.refusalNote} is null or (${t.status} in ('aprovado', 'recusado', 'publicado') and char_length(${t.refusalNote}) between 1 and ${sql.raw(String(PEDIDO_MURAL_RECADO_MAX))}))`,
     ),
     check(
       'mural_requests_decision_check',

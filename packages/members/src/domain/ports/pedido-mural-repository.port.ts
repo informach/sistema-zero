@@ -9,6 +9,10 @@ export interface PedidoMuralGuardado {
   descricao: string | null
   capa: string | null
   estado: PedidoMuralEstado
+  /**
+   * O recado curto do adulto (`refusal_note`, nome de antes): na recusa e, desde 16/12/2026, na
+   * aprovação; publicar não o apaga.
+   */
   recado: string | null
   playId: string | null
   criadoEm: Date
@@ -45,7 +49,10 @@ export interface PedidoMuralRepository {
   }): Promise<PedidoMuralGuardado | null>
   /** O pedido aprovado (ainda sem publicar) do perfil para o projeto. */
   aprovado(profileId: string, projetoId: string): Promise<PedidoMuralGuardado | null>
-  /** Marca o aprovado como publicado; `null` quando o pedido não está aprovado. */
+  /**
+   * Marca o aprovado como publicado (o recado da aprovação continua); `null` quando o pedido não
+   * está aprovado.
+   */
   publicar(input: {
     profileId: string
     id: string

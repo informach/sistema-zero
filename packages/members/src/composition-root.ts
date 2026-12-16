@@ -2113,6 +2113,7 @@ export async function createApplication(env: Env): Promise<Application> {
         authority: guardianAuthority,
         pedidos: pedidosMural,
         clock,
+        ...(authGateway ? { identidades: authGateway } : {}),
       }),
       internalToken: env.INTERNAL_API_TOKEN,
     },

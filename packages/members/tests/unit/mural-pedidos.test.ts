@@ -26,7 +26,11 @@ const pedido = (projetoId = 'gato-na-praia') => ({
   capa: CAPA,
 })
 
-function montar(allowed = true) {
+type Identidades = NonNullable<
+  ConstructorParameters<typeof PedidosMuralDoResponsavelService>[0]['identidades']
+>
+
+function montar(allowed = true, identidades?: Identidades) {
   const repo = new InMemoryPedidoMuralRepository()
   let tick = 0
   const clock = () => new Date(now.getTime() + tick++)
@@ -46,6 +50,7 @@ function montar(allowed = true) {
       },
     },
     pedidos: repo,
+    ...(identidades ? { identidades } : {}),
   })
   return { repo, service, responsavel, requests }
 }
@@ -124,6 +129,43 @@ describe('o responsável decide com a guarda atual (manage_consents)', () => {
     expect(requests).toEqual([{ actor, profileId: PERFIL, permission: 'manage_consents' }])
   })
 
+  test('a lista traz o projeto e o apelido público (o mesmo do Mural), nunca outro perfil', async () => {
+    const pedidos: string[][] = []
+    const { service, responsavel } = montar(true, {
+      async getProfileIdentities(ids) {
+        pedidos.push(ids)
+        return new Map([[PERFIL, { firstName: 'Estrela Rosa', public: false }]])
+      },
+    })
+    await service.pedir({ profileId: PERFIL }, pedido())
+    const lista = await responsavel.listar(actor, PERFIL)
+    expect(lista.apelidoPublico).toBe('Estrela Rosa')
+    expect(lista.pedidos[0]?.projetoId).toBe('gato-na-praia')
+    expect(pedidos).toEqual([[PERFIL]])
+  })
+
+  test('sem o Auth, com o Auth fora do ar ou sem o perfil, o apelido vem nulo e a lista segue', async () => {
+    for (const identidades of [
+      undefined,
+      {
+        async getProfileIdentities(): Promise<never> {
+          throw new Error('auth fora do ar')
+        },
+      },
+      { getProfileIdentities: async () => new Map() },
+      {
+        getProfileIdentities: async () =>
+          new Map([[PERFIL, { firstName: 'x'.repeat(200), public: false }]]),
+      },
+    ]) {
+      const { service, responsavel } = montar(true, identidades)
+      await service.pedir({ profileId: PERFIL }, pedido())
+      const lista = await responsavel.listar(actor, PERFIL)
+      expect(lista.apelidoPublico).toBeNull()
+      expect(lista.pedidos).toHaveLength(1)
+    }
+  })
+
   test('sem a guarda, o perfil "não existe" e nada muda', async () => {
     const { service, responsavel, repo } = montar(false)
     const { pedido: aberto } = await service.pedir({ profileId: PERFIL }, pedido())
@@ -156,6 +198,51 @@ describe('o responsável decide com a guarda atual (manage_consents)', () => {
     ).rejects.toMatchObject({ code: 'PEDIDO_MURAL_NAO_ENCONTRADO' })
     // Recusado, o projeto pode ser pedido de novo.
     expect((await service.pedir({ profileId: PERFIL }, pedido())).pedido.id).not.toBe(aberto.id)
+  })
+
+  test('aprovar com recado: a criança lê no aprovado, e o recado continua depois de publicar', async () => {
+    const { service, responsavel, repo } = montar()
+    const { pedido: aberto } = await service.pedir({ profileId: PERFIL }, pedido())
+    expect(
+      await responsavel.decidir(actor, PERFIL, aberto.id, {
+        decisao: 'aprovar',
+        recado: '  Adorei o farol! ',
+      }),
+    ).toEqual({ id: aberto.id, estado: 'aprovado' })
+    expect(repo.rows[0]).toMatchObject({ estado: 'aprovado', recado: 'Adorei o farol!' })
+    const [aprovado] = (await service.listar({ profileId: PERFIL })).pedidos
+    expect(aprovado).toMatchObject({ estado: 'aprovado', recado: 'Adorei o farol!' })
+    const { pedido: publicado } = await service.publicado({ profileId: PERFIL }, aberto.id, {
+      playId: PLAY,
+    })
+    expect(publicado).toMatchObject({ estado: 'publicado', recado: 'Adorei o farol!' })
+    expect((await service.listar({ profileId: PERFIL })).pedidos[0]?.recado).toBe('Adorei o farol!')
+  })
+
+  test('aprovar sem recado (ou com recado nulo) segue como antes', async () => {
+    const { service, responsavel, repo } = montar()
+    const a = (await service.pedir({ profileId: PERFIL }, pedido('a'))).pedido
+    const b = (await service.pedir({ profileId: PERFIL }, pedido('b'))).pedido
+    await responsavel.decidir(actor, PERFIL, a.id, { decisao: 'aprovar' })
+    await responsavel.decidir(actor, PERFIL, b.id, { decisao: 'aprovar', recado: null })
+    expect(repo.rows.map((row) => [row.estado, row.recado])).toEqual([
+      ['aprovado', null],
+      ['aprovado', null],
+    ])
+    expect(
+      (await service.listar({ profileId: PERFIL })).pedidos.map((item) => item.recado),
+    ).toEqual([null, null])
+  })
+
+  test('recado longo demais ou vazio não decide nada', async () => {
+    const { service, responsavel, repo } = montar()
+    const { pedido: aberto } = await service.pedir({ profileId: PERFIL }, pedido())
+    for (const recado of ['x'.repeat(141), '   '])
+      for (const decisao of ['aprovar', 'recusar'])
+        await expect(
+          responsavel.decidir(actor, PERFIL, aberto.id, { decisao, recado }),
+        ).rejects.toThrow('inválida')
+    expect(repo.rows[0]?.estado).toBe('pendente')
   })
 
   test('o pedido de outra criança não é decidido pela rota de um filho', async () => {
@@ -260,6 +347,32 @@ describe('as rotas', () => {
       (await call('POST', '/members/mural/pedidos', crianca, { ...pedido(), combinados: false }))
         .status,
     ).toBe(400)
+  })
+
+  test('o responsável aprova com recado pela rota; recado longo demais é recusado', async () => {
+    const { call } = app()
+    const criado = await call('POST', '/members/mural/pedidos', crianca, pedido())
+    const { pedido: aberto } = (await criado.json()) as { pedido: { id: string } }
+    const responsavel = {
+      'x-internal-token': TOKEN,
+      'x-auth-user-id': actor.userId,
+      'x-auth-regular-session-id': actor.sessionId,
+    }
+    const caminho = `/members/parents/children/${PERFIL}/mural-pedidos/${aberto.id}/decisao`
+    expect(
+      (await call('POST', caminho, responsavel, { decisao: 'aprovar', recado: 'x'.repeat(141) }))
+        .status,
+    ).toBe(400)
+    const decisao = await call('POST', caminho, responsavel, {
+      decisao: 'aprovar',
+      recado: 'Adorei o farol!',
+    })
+    expect(decisao.status).toBe(200)
+    expect(await decisao.json()).toEqual({ id: aberto.id, estado: 'aprovado' })
+    const lista = await call('GET', '/members/mural/pedidos', crianca)
+    expect(
+      ((await lista.json()) as { pedidos: { recado: string | null }[] }).pedidos[0]?.recado,
+    ).toBe('Adorei o farol!')
   })
 
   test('a criança não alcança a decisão do responsável', async () => {

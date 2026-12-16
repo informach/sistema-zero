@@ -1,5 +1,30 @@
 # CLAUDE.md — @sistemazero/members
 
+## Recado na aprovação do pedido do Mural (Mesa da família, lote 3, 16/12/2026, migration 0334)
+
+- O recado curto do adulto (`refusal_note`, nome mantido) vale também na APROVAÇÃO: `DecisaoBody`
+  e `DecisaoPedidoMuralSchema` (core) aceitam `recado` opcional no `aprovar`. A `0334` troca o CHECK
+  `mural_requests_refusal_check` para aceitar o recado com `aprovado`, `recusado` ou `publicado`
+  (nunca `pendente`). Publicar (`publicar` do repositório) não mexe no recado: o da aprovação continua.
+- A criança lê o recado em todo pedido decidido (`vistaDoPedido`: só o `pendente` vai `null`).
+- A lista do responsável (`PedidosMuralDoResponsavelService.listar`) traz `projetoId` em cada pedido
+  e `apelidoPublico` (o apelido do Auth por `getProfileIdentities`, o mesmo que o Hub mostra como
+  autor no Mural; falha, perfil ausente ou fora do contrato = `null`, a lista segue).
+- Não há link para "Jogar antes de decidir": o projeto não publicado fica no espaço da criança e o
+  `/jogar` só serve jogo visível no Mural. Fica só o `projetoId`.
+- Testes: `tests/unit/mural-pedidos.test.ts`; Postgres real: `tests/db/mural-pedidos.test.ts`.
+
+## Quem sugeriu a atividade (16/12/2026, Mesa da família, lote 3)
+
+`ActivityGuidanceService` (sugerir, listar e retirar do responsável) põe `suggestedByName` em cada
+sugestão: o apelido público do adulto (não moderado, `getAdultPublicIdentities`) ou o primeiro nome
+da conta (`getAccountIdentities`), nunca o nome completo nem o e-mail
+(`application/activity-guidance/suggester-names.ts`). A leitura vai ao Auth DEPOIS da leitura
+autorizada e do `assertCurrent` (não gasta a janela de 2 s), com teto de 1,5 s; qualquer falha deixa
+`null` e a lista segue. A fonte é o `authGateway` do composition-root (`adultNames` no
+`createActivityPlayer`); sem ela, a vista sai como antes, sem o campo. Teste:
+`tests/unit/activity-suggester-names.test.ts`.
+
 ## O que o Início do Família lê do members (Mesa da família, lote 2, 15/12/2026)
 
 - **Cursos em andamento da criança:** o resumo dos pais (`children-stats`, leitor
