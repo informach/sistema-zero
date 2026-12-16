@@ -29,7 +29,7 @@ async function verify(files: Record<string, string>) {
 
 const files = {
   'package.json': JSON.stringify({
-    devDependencies: { vite: '8.1.6' },
+    devDependencies: { vite: '8.1.7' },
     dependencies: { three: '0.184.0' },
   }),
   'src/main.ts':
@@ -59,7 +59,7 @@ test('real remote typechecking resolves installed declarations and reports seman
 test('an installed but undeclared library cannot silently pass, and noCheck does not suppress evidence', async () => {
   const undeclared = await verify({
     ...files,
-    'package.json': '{"devDependencies":{"vite":"8.1.6"}}',
+    'package.json': '{"devDependencies":{"vite":"8.1.7"}}',
   })
   expect(undeclared.code).toBe(1)
   expect(undeclared.output).toContain('não está declarada')
@@ -93,7 +93,7 @@ const compiledPlatform =
 const platformPath = 'public/sz-ext/game-2d.js'
 const platformHash = createHash('sha256').update(compiledPlatform).digest('hex')
 const converted = {
-  'package.json': '{"devDependencies":{"vite":"8.1.6"}}',
+  'package.json': '{"devDependencies":{"vite":"8.1.7"}}',
   'tsconfig.json':
     '{"compilerOptions":{"target":"ES2022","module":"ESNext","moduleResolution":"bundler","strict":true,"allowJs":true,"checkJs":true,"skipLibCheck":true},"include":["src","public/**/*.js"]}',
   [platformPath]: compiledPlatform,

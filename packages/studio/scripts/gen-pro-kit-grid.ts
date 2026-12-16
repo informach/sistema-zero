@@ -27,7 +27,7 @@ for (const [id, engine] of [
             ? { three: STUDIO_THREE_VERSION }
             : {},
       devDependencies: {
-        vite: '8.1.6',
+        vite: '8.1.7',
         typescript: '5.9.3',
         ...(engine === 'three' ? { '@types/three': STUDIO_THREE_TYPES_VERSION } : {}),
       },

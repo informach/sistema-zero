@@ -132,6 +132,7 @@ nativeTest(
         'check-approach-3d.mjs',
         'check-models-ready.mjs',
         'check-keypress.mjs',
+        'check-probe-globals.mjs',
       ])
         await writeFile(path.join(temporary, file), await readFile(path.join(runtime, file)))
       for (const generated of ['execution-observation.generated.mjs', 'click-target.generated.mjs'])
