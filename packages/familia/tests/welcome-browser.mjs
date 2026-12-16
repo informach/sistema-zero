@@ -29,7 +29,7 @@ await runFamiliaComponentBrowser(
             },
             400,
           )
-        return send({ ok: true, next: '/minha-familia/nova-crianca' })
+        return send({ ok: true, next: '/minha-familia/criancas/nova' })
       }
       return send({ error: { code: 'NOT_FOUND' } }, 404)
     },
@@ -71,7 +71,7 @@ await runFamiliaComponentBrowser(
     await page.screenshot({ path: join(artifacts, 'boas-vindas-390.png'), fullPage: true })
 
     await Promise.all([
-      page.waitForURL((url) => url.pathname === '/minha-familia/nova-crianca'),
+      page.waitForURL((url) => url.pathname === '/minha-familia/criancas/nova'),
       page.getByRole('button', { name: 'Continuar' }).click(),
     ])
     assert.equal(posts.length, 1)

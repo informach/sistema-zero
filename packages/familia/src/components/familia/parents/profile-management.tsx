@@ -45,6 +45,7 @@ export function ProfileForm({
   onSave,
   onArchive,
   canonical: legacyCanonical = false,
+  embedded = false,
 }: {
   editing:
     | { mode: 'create' }
@@ -63,6 +64,11 @@ export function ProfileForm({
    * cadastro. O perfil público e a fala viram autorizações próprias, na aba Limites.
    */
   canonical?: boolean
+  /**
+   * Dentro da aba Perfil da página da criança (Mesa da família, lote 3): sem o cartão próprio nem
+   * o título de página, porque a aba já tem os dois ("Dados de <nome>").
+   */
+  embedded?: boolean
 }) {
   const isEdit = editing.mode !== 'create'
   const profile = editing.mode === 'edit' ? editing.profile : null
@@ -98,7 +104,11 @@ export function ProfileForm({
   const birthDateMissing = birthDate.length === 0
 
   return (
-    <div className="mx-auto flex w-full max-w-xl flex-col gap-6">
+    <div
+      className={
+        embedded ? 'flex w-full flex-col gap-6' : 'mx-auto flex w-full max-w-xl flex-col gap-6'
+      }
+    >
       {showGuideHint ? (
         <div
           role="status"
@@ -122,10 +132,18 @@ export function ProfileForm({
         </div>
       ) : null}
       {/* O formulário num cartão branco, dentro da moldura da área dos pais. */}
-      <section className="sz-card flex flex-col gap-6 px-6 py-8 md:px-10 md:py-10">
-        <h1 className="sz-display text-[clamp(1.75rem,3vw,2.25rem)]">
-          {isEdit ? `Editar o perfil de ${label}` : 'Adicionar filho(a)'}
-        </h1>
+      <section
+        className={
+          embedded
+            ? 'flex flex-col gap-6'
+            : 'sz-card flex flex-col gap-6 px-6 py-8 md:px-10 md:py-10'
+        }
+      >
+        {embedded ? null : (
+          <h1 className="sz-display text-[clamp(1.75rem,3vw,2.25rem)]">
+            {isEdit ? `Editar o perfil de ${label}` : 'Adicionar filho(a)'}
+          </h1>
+        )}
         {/* `noValidate`: sem ele, o aviso do próprio navegador ("Preencha este campo.") barra o
             envio antes do `onSubmit` e a mensagem da plataforma nunca aparece. */}
         <form

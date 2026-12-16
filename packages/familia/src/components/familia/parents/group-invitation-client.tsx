@@ -125,7 +125,7 @@ export function GroupInvitationClient({ viewerId }: { viewerId: string }) {
     return (
       <section className="sz-card flex flex-col items-start gap-3 p-6">
         <p role="alert">{INVALID}</p>
-        <Link className="sz-btn sz-btn-outline" href={FAMILIA_ROUTES.oficinasDaFamilia}>
+        <Link className="sz-btn sz-btn-outline" href={FAMILIA_ROUTES.fazerJunto}>
           Ver as oficinas
         </Link>
       </section>
@@ -158,7 +158,7 @@ export function GroupInvitationClient({ viewerId }: { viewerId: string }) {
           Os encontros aparecem em Minha família, na aba Oficinas. Lá você também decide sobre a
           gravação.
         </p>
-        <Link className="sz-btn" href={FAMILIA_ROUTES.oficinasDaFamilia}>
+        <Link className="sz-btn" href={FAMILIA_ROUTES.fazerJunto}>
           Ver as oficinas
         </Link>
       </section>

@@ -16,7 +16,9 @@ export const FAMILIA_ROUTES = {
   criar: '/criar',
   mural: '/comunidade/mural',
   minhaFamilia: '/minha-familia',
-  oficinasDaFamilia: '/minha-familia/oficinas',
+  // Oficinas, duplas e sugestões de biblioteca numa tela só (Mesa da família, lote 3, 16/12/2026).
+  fazerJunto: '/minha-familia/fazer-junto',
+  novaCrianca: '/minha-familia/criancas/nova',
   conta: '/conta',
   compras: '/conta/compras',
   bibliotecaAvulsa: '/conta/biblioteca',
@@ -111,6 +113,11 @@ export const FAMILIA_REDIRECTS: readonly { source: string; destination: string }
   { source: '/mural-dos-criadores-adulto', destination: FAMILIA_ROUTES.mural },
   { source: '/compras', destination: FAMILIA_ROUTES.compras },
   { source: '/perfil', destination: FAMILIA_ROUTES.conta },
+  // Mesa da família, lote 3 (16/12/2026): um cadastro só (o canônico) e as oficinas e as duplas
+  // dentro de "Fazer junto".
+  { source: '/minha-familia/nova-crianca', destination: FAMILIA_ROUTES.novaCrianca },
+  { source: '/minha-familia/duplas', destination: FAMILIA_ROUTES.fazerJunto },
+  { source: '/minha-familia/oficinas', destination: FAMILIA_ROUTES.fazerJunto },
 ]
 
 /** O 308 de cada endereço antigo, na forma do `redirects()` do Next. */

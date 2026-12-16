@@ -1,6 +1,5 @@
 import { afterEach, expect, mock, test } from 'bun:test'
 import type { SessionUser } from '@sistemazero/member-shell/lib/types'
-import type { ReactNode } from 'react'
 import { renderToStaticMarkup } from 'react-dom/server'
 
 // Página/guard SSR reais; sessão e diretório controlados, sem prova Auth/guarda.
@@ -42,10 +41,8 @@ mock.module('@/server/parent-learner-directory', () => ({
     }
   },
 }))
-mock.module('../../src/app/(app)/minha-familia/_components/parent-shell', () => ({
-  ParentShell: ({ children }: { children: ReactNode }) => <main>{children}</main>,
-}))
-const { default: Page } = await import('../../src/app/(app)/minha-familia/duplas/page')
+// Mesa da família, lote 3 (16/12/2026): as duplas moram em Fazer junto.
+const { default: Page } = await import('../../src/app/(app)/minha-familia/fazer-junto/page')
 afterEach(() => {
   session = own
   reads = 0

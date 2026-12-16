@@ -34,7 +34,7 @@ describe('Precisa de você', () => {
     render(<PrecisaDeVoce items={[mural]} criancas={criancas} />)
     expect(screen.getByRole('heading', { name: 'Precisa de você' })).toBeTruthy()
     expect(screen.getByRole('link', { name: 'Ver o pedido' }).getAttribute('href')).toBe(
-      `/minha-familia/crianca/${THEO}?aba=progresso`,
+      `/minha-familia/crianca/${THEO}?pedido=88888888-aaaa-4888-8888-888888888888`,
     )
   })
 })

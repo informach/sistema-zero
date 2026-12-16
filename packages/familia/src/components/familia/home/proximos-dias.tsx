@@ -38,7 +38,7 @@ export function ProximosDias({
           Nos próximos dias
         </h2>
         <Link
-          href={FAMILIA_ROUTES.oficinasDaFamilia}
+          href={FAMILIA_ROUTES.fazerJunto}
           prefetch={false}
           className="inline-flex min-h-11 items-center font-bold text-(--link) text-[0.85rem] max-md:hidden"
         >

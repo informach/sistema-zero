@@ -54,26 +54,27 @@ await runFamiliaComponentBrowser(
         })
       }
     }
-    await page.goto(`${origin}/minha-familia/criancas`)
-    await page.getByRole('link', { name: 'Ver a página de Lua', exact: true }).waitFor()
-    assert.equal(await page.getByText(/Seu plano tem|Você usa|Nenhum perfil liberado/).count(), 0)
-    await capture('familia')
-    await page.getByRole('link', { name: 'Ver a página de Lua', exact: true }).click()
+    // A página da criança (Mesa da família, lote 3) chega lida do servidor: só a Semana e o
+    // Perfil, sem aparelhos, limites ou cadastro, e o navegador não pede nada da criança.
+    await page.goto(`${origin}/minha-familia/crianca/${profileId}`)
     await page.getByRole('heading', { name: 'Lua', level: 1 }).waitFor()
-    await page
-      .getByText('XP e dias seguidos ainda não têm registro neste perfil.', { exact: true })
-      .waitFor()
-    assert.equal(await page.getByRole('tab', { name: 'Aparelhos', exact: true }).count(), 0)
-    assert.equal(await page.getByRole('tab', { name: 'Limites', exact: true }).count(), 0)
+    await page.getByRole('heading', { name: 'No total', exact: true }).waitFor()
+    const abas = page.getByRole('navigation', { name: 'Partes da página de Lua' })
+    assert.deepEqual(
+      (await abas.getByRole('link').allTextContents()).map((texto) => texto.trim()),
+      ['Semana', 'Perfil'],
+    )
     assert.equal(await page.getByLabel('Nome completo da criança', { exact: true }).count(), 0)
-    await capture('progresso')
-    const progress = page.getByRole('tab', { name: 'Progresso', exact: true })
-    await progress.focus()
-    await page.keyboard.press('End')
+    await capture('semana')
+    assert.equal(
+      await abas.getByRole('link', { name: 'Perfil', exact: true }).getAttribute('href'),
+      `/minha-familia/crianca/${profileId}?aba=perfil`,
+    )
+    await page.goto(`${origin}/minha-familia/crianca/${profileId}?aba=perfil`)
     await page.getByRole('heading', { name: 'Seu acompanhamento', exact: true }).waitFor()
     assert.equal(
-      await page.getByRole('tab', { name: 'Perfil', exact: true }).getAttribute('aria-selected'),
-      'true',
+      await abas.getByRole('link', { name: 'Perfil', exact: true }).getAttribute('aria-current'),
+      'page',
     )
     assert.equal(
       await page.getByRole('button', { name: 'Arquivar perfil', exact: true }).count(),

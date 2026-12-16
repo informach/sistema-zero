@@ -76,6 +76,24 @@ export function formatAccessDate(value: Date | string): string {
 }
 
 /**
+ * A data curta da tabela de aparelhos (prancha CriancaLimites): "hoje", "ontem" ou "10 nov" (com o
+ * ano só fora do ano corrente: "10 nov 2025"), no dia de São Paulo.
+ */
+export function formatAccessShortDate(value: Date | string, now = new Date()): string {
+  const day = (date: Date) => date.toLocaleDateString('en-CA', { timeZone: SAO_PAULO })
+  const date = new Date(value)
+  const key = day(date)
+  if (key === day(now)) return 'hoje'
+  if (key === day(new Date(now.getTime() - DAY_MS))) return 'ontem'
+  const [dia, mes] = date
+    .toLocaleDateString('pt-BR', { day: 'numeric', month: 'short', timeZone: SAO_PAULO })
+    .replace(/\./g, '')
+    .split(' de ')
+  const ano = key.slice(0, 4)
+  return `${dia} ${mes}${ano === day(now).slice(0, 4) ? '' : ` ${ano}`}`
+}
+
+/**
  * O fim de um acesso como o responsável entende: "08 de jan. de 2027". O "Somente hoje" termina
  * à 00h00 de São Paulo do dia SEGUINTE, e dizer a data do dia seguinte faria parecer um dia a
  * mais; por isso ele vira "10 de out. de 2026, à meia-noite".

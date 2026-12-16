@@ -58,6 +58,9 @@ describe('os endereços do Família (proposta de 03/12/2026)', () => {
       '/mural-dos-criadores-adulto': '/comunidade/mural',
       '/compras': '/conta/compras',
       '/perfil': '/conta',
+      '/minha-familia/nova-crianca': '/minha-familia/criancas/nova',
+      '/minha-familia/duplas': '/minha-familia/fazer-junto',
+      '/minha-familia/oficinas': '/minha-familia/fazer-junto',
     })
   })
 

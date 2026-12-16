@@ -1,5 +1,83 @@
 # CLAUDE.md — @sistemazero/familia
 
+## Mesa da família, lote 3: Minha família (16/12/2026)
+
+Pranchas `Familia`, `FamiliaCelular`, `Responsaveis`, `NovaCrianca` e `FazerJunto`; registro e
+divergências em `docs/implantacao/familia-mesa/README.md`. A página da criança (`crianca/[id]`) é
+de outra frente do mesmo lote. ⚠️ O que as seções antigas dizem de `PARENT_SECTIONS`, das pílulas
+da casca, de `/minha-familia/duplas`, `/oficinas` e `/nova-crianca` é HISTÓRICO.
+
+- **Endereços:** a casca (`_components/parent-shell.tsx`) perdeu as pílulas e `PARENT_SECTIONS`
+  saiu. `NEW_CHILD_HREF` = `/minha-familia/criancas/nova`, `FAZER_JUNTO_HREF`
+  (`FAMILIA_ROUTES.fazerJunto`), `RESPONSAVEIS_HREF`, `RECADOS_DAS_CRIANCAS_HREF` (o endereço de
+  sempre, num link discreto no pé da visão geral). 308 em `FAMILIA_REDIRECTS`:
+  `/minha-familia/nova-crianca` → `criancas/nova`; `duplas` e `oficinas` → `fazer-junto`.
+- **Visão geral** (`/minha-familia` e `/minha-familia/criancas`, a mesma tela; `?child=` vai aos
+  Limites da criança): `server/minha-familia.ts` (`readFamilyOverview`, tudo em paralelo, cada
+  parte um `Read<T>`) → `lib/minha-familia.ts` (tipos e regras puras) → a página só monta
+  `components/familia/minha-familia/visao-geral.tsx` (`VisaoGeralFamilia`). Peças: `cabecalho.tsx`
+  (o `PageBand` da parte, com as pílulas das crianças no celular), "Precisa de você" (o mesmo
+  componente do Início), cartões das crianças (frase da semana, etiquetas, quatro atalhos),
+  "Adicionar uma criança" com o preço real (`PRECO_DA_CRIANCA_EXTRA`), Adultos da casa, Fazer junto,
+  `tempo-livre.tsx` (Arquipélago, passo de 5 min) e as exclusões marcadas (`PendingRemovals`).
+- **Adultos da casa** (`responsaveis`, `adultos-da-casa.tsx`): um cartão por adulto com a grade
+  criança × permissão (salvar, encerrar com confirmação no próprio cartão), o convite ao lado e os
+  convites esperando. O convite para mais de uma criança está isolado em `lib/convite-de-adulto.ts`
+  (`comandoDoConvite`: `profileIds` com mais de uma criança, `replaces` só com uma; `emitirConvite`).
+  `?perfil=` abre a página com aquela criança escolhida. Saíram `guardians-client.tsx` e
+  `guardian-management-panel.tsx` (o `guardian-ui.tsx` e o aceite em `convite/` ficam).
+- **Adicionar uma criança** (`criancas/nova`): três passos no mesmo `FamilyProfileCreationClient`
+  (a criança, a vaga, a responsabilidade), com o trilho, o resumo do passo feito ("Mudar") e o
+  "Depois disso". A lógica de criação, a repetição pela mesma chave e a recuperação não mudaram.
+  `MolduraDaNovaCrianca` e `CartaoDaNovaCrianca` servem também à recuperação.
+- **Fazer junto** (`fazer-junto/page.tsx`, `fazer-junto.tsx`): oficinas ao vivo (o `LiveCatalog`
+  do member-shell e as turmas do grupo), duplas (`duplas.tsx`, o antigo `duplas/pairs-client.tsx`)
+  e sugestões de biblioteca por criança (`sugestoes.tsx`, com "Sugerida por …"). A vitrine de
+  oficinas à venda (`WorkshopOffers`) não aparece aqui.
+- **Armadilha:** `sz-btn-sm` tem 32 px e letra de 14,4 px; nas telas deste lote use
+  `min-h-11 px-4 text-[0.85rem]` (a prova reprova alvo menor que 44 px).
+- **Provas:** `tests/minha-familia.test.ts` (regras), `tests/minha-familia-visao.test.tsx`
+  (componente), `tests/minha-familia-server.test.ts` (leitura em processo próprio) e
+  `tests/mesa-familia-browser.mjs` (fixture `tests/fixtures/mesa-familia-browser.tsx`, CSS e fontes
+  reais; as variações a 1440 e 390 px ao lado das pranchas em `.cache/familia-mesa/familia/`).
+
+## Mesa da família, lote 3: a página da criança (16/12/2026)
+
+Pranchas `CriancaSemana`, `CriancaLimites`, `CriancaAparelhos`, `CriancaAutorizacoes`,
+`CriancaPerfil`, `EntregarAparelho`, `PedidoMural` e a parte da criança de `FamiliaCelular`;
+divergências em `docs/implantacao/familia-mesa/README.md`. ⚠️ O que as seções antigas dizem das abas
+Progresso, Escola, Aparelhos, Jogo e Acesso, de `child-client`/`guarded-child-client`, de
+`SchoolProgressFilter` e dos cartões `guardian-*-card` é HISTÓRICO.
+
+- **Onde mora:** `server/crianca.ts` (`readChildPage`: a guarda, o cabeçalho e SÓ a aba aberta, em
+  paralelo, cada leitura um `Read<T>` pelas rotas BFF de sempre com `lerRota` e a sessão do
+  documento de `homeRequest`) → `lib/crianca-data.ts` (tipos, `permissoesDaGuarda`,
+  `abasPermitidas`, `juntarTextosEDesenhos`) → `crianca/[id]/page.tsx` (só monta) →
+  `components/familia/crianca/` (`CriancaPaginaView` e uma peça por aba; `partes.tsx` com o
+  "Não deu para ler agora"). Regras puras em `lib/crianca-tempo.ts`, `lib/crianca-faixa.ts` e
+  `lib/crianca-autorizacoes.ts`. O diálogo da mesa é `components/familia/mesa-dialogo.tsx`. O que
+  escreve (chaves, aparelhos, autorizações, cadastro, pedidos do Mural) continua no navegador.
+- **Abas e endereços** (`parent-routes.ts`): `ChildTab` = `semana | limites | autorizacoes |
+  perfil`, abas são links (`?aba=`). `childTabOf`/`childHref` traduzem os nomes antigos
+  (`progresso` e `escola` → Semana; `aparelhos`, `jogo` e `acesso` → Limites). A escola é o filtro
+  da Semana (`?onde=escola`, `childPlaceOf`); `?pedido=<uuid>` abre o pedido do Mural na Semana.
+- **Quem vê o quê:** o perfil de antes tem tudo; na guarda nova, `read_progress` dá a Semana,
+  `organize_activities` os aparelhos (Limites) e o cadastro, `manage_consents` as chaves, o
+  Arquipélago, os pedidos do Mural e Autorizações; os outros adultos só para o principal. Aba fora
+  do alcance cai na primeira permitida. Com matrícula, a Semana existe pela escola.
+- **Armadilhas:** a tabela de aparelhos vira blocos pela largura do CARTÃO (`@container` e
+  `@max-2xl:`), não da janela: na coluna de Limites o cartão é estreito mesmo a 1440 px. Link dentro
+  de frase com alvo de 44 px usa `-my-3 inline-block py-3` (o `inline-flex min-h-11` estica a
+  linha). O editor do cadastro embutido passa `embedded` até o `ProfileForm` (sem o cartão e sem o
+  `<h1>` próprio: a página tem um só). `sz-tag`, `sz-kicker` e o título das colunas da `sz-tabela`
+  são da moldura (abaixo de 15 px por desenho); o `sz-filtro` da página leva `text-[0.85rem]`.
+- **Provas:** `tests/crianca-regras.test.ts` (regras puras e endereços), `tests/crianca-pagina.test.tsx`
+  e `tests/crianca-pedido-mural.test.tsx` (componentes), `tests/crianca-server.test.ts` (a leitura
+  em processo próprio, `fixtures/crianca-server.fixture.ts`) e `tests/mesa-crianca-browser.mjs`
+  (fixture `tests/fixtures/mesa-crianca-browser.tsx`, dados em `fixtures/crianca-pagina.ts`: as
+  quatro abas e os três diálogos a 1440 e 390 px, ao lado das pranchas em
+  `.cache/familia-mesa/crianca/`).
+
 ## Mesa da família, lote 2: o Início (16/12/2026)
 
 Pranchas `Inicio*` em `docs/propostas/familia-mesa-2026-12-15/telas/`; registro e divergências em

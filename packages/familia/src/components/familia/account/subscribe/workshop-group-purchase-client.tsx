@@ -207,7 +207,7 @@ function WorkshopGroupPurchase({
           <Button disabled={quoteState.kind === 'loading'} onClick={() => void reserve()}>
             {quoteState.kind === 'loading' ? 'Reservando a turma…' : 'Reservar a turma inteira'}
           </Button>
-          <Link className="sz-btn sz-btn-outline" href={FAMILIA_ROUTES.oficinasDaFamilia}>
+          <Link className="sz-btn sz-btn-outline" href={FAMILIA_ROUTES.fazerJunto}>
             Voltar às oficinas
           </Link>
         </div>

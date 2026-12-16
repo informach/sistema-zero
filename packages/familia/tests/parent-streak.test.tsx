@@ -29,16 +29,16 @@ describe('aba Limites: dias seguidos', () => {
     )
     render(<ChildLimits profileId={PERFIL} name="Gabriel" />)
     const chave = await screen.findByRole('switch', {
-      name: /Mostrar a sequência de dias para Gabriel/,
+      name: /Deixar Gabriel ver a sequência de dias/,
     })
-    expect((chave as HTMLInputElement).checked).toBe(true)
+    expect(chave.getAttribute('aria-checked') === 'true').toBe(true)
     expect(document.body.textContent).toContain('Falhar um dia não tira nada')
     expect(document.body.textContent).toContain('Gabriel sabe que você acompanha')
     fireEvent.click(chave)
     await waitFor(() => expect(calls.some((call) => call.init?.method === 'PUT')).toBe(true))
     const put = calls.find((call) => call.init?.method === 'PUT')
     expect(JSON.parse(String(put?.init?.body))).toEqual({ streak: false })
-    await waitFor(() => expect((chave as HTMLInputElement).checked === false).toBe(true))
+    await waitFor(() => expect(chave.getAttribute('aria-checked') === 'false').toBe(true))
   })
 
   test('enquanto uma chave grava, a outra espera (a tela nunca mostra o que não foi salvo)', async () => {
@@ -57,9 +57,9 @@ describe('aba Limites: dias seguidos', () => {
     const zappy = await screen.findByRole('switch', { name: /conversar com o Zappy/ })
     const sequencia = screen.getByRole('switch', { name: /sequência de dias/ })
     fireEvent.click(zappy)
-    await waitFor(() => expect((sequencia as HTMLInputElement).disabled).toBe(true))
+    await waitFor(() => expect((sequencia as HTMLButtonElement).disabled).toBe(true))
     soltar?.()
-    await waitFor(() => expect((sequencia as HTMLInputElement).disabled).toBe(false))
-    expect((sequencia as HTMLInputElement).checked).toBe(true)
+    await waitFor(() => expect((sequencia as HTMLButtonElement).disabled).toBe(false))
+    expect(sequencia.getAttribute('aria-checked') === 'true').toBe(true)
   })
 })

@@ -1,45 +1,38 @@
 import { afterEach, describe, expect, mock, test } from 'bun:test'
-import type { ParentDashboard } from '@sistemazero/core/family-identity/parent-dashboard'
-import { fireEvent, render, screen, waitFor, within } from '@testing-library/react'
-import { parentDashboardFixture } from '../../core/tests/fixtures/parent-dashboard'
-import { ChildProgress } from '../src/app/(app)/minha-familia/_components/child-progress'
-import type { ChildrenStats } from '../src/app/(app)/minha-familia/_components/use-children-stats'
-import { WeeklyReportToggle } from '../src/app/(app)/minha-familia/_components/weekly-report-toggle'
+import { cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react'
+import * as navigation from 'next/navigation'
 import { KidsOriginProvider } from '../src/components/familia/parents/kids-origin'
+import { FALHOU, lido } from '../src/lib/home-data'
+import { paginaDoTheo } from './fixtures/crianca-pagina'
+
+// O "Tentar de novo" relê a página pelo roteador: o registro de módulos do Bun é um só, então
+// este arquivo também troca o `next/navigation`.
+mock.module('next/navigation', () => ({
+  ...navigation,
+  useRouter: () => ({
+    back() {},
+    forward() {},
+    push() {},
+    replace() {},
+    prefetch() {},
+    refresh() {},
+  }),
+}))
+const { CriancaPaginaView } = await import('../src/components/familia/crianca/crianca-pagina')
+const { ResumoPorEmail } = await import('../src/components/familia/crianca/semana')
 
 /**
- * O progresso de uma criança e o resumo da semana por e-mail, na área dos pais do Família (vieram
- * do `parent-surfaces.test.tsx` do Kids; os créditos, as compras e a Ajuda continuam lá).
+ * A semana de uma criança e o resumo da semana por e-mail (vieram do `parent-surfaces.test.tsx`
+ * do Kids; desde a Mesa da família, lote 3, a Semana chega lida do servidor).
  */
-
 const originalFetch = globalThis.fetch
 const originalUrl = window.location.href
+// O cartão do jogo monta o endereço a partir da página: o happy-dom começa sem uma.
 function setBrowserUrl(url: string) {
-  if (
-    !('happyDOM' in window) ||
-    !window.happyDOM ||
-    typeof window.happyDOM !== 'object' ||
-    !('setURL' in window.happyDOM) ||
-    typeof window.happyDOM.setURL !== 'function'
-  )
-    throw new Error('Janela do navegador de teste ausente.')
-  window.happyDOM.setURL(url)
+  const happy = (window as unknown as { happyDOM?: { setURL?: (url: string) => void } }).happyDOM
+  if (typeof happy?.setURL !== 'function') throw new Error('Janela do navegador de teste ausente.')
+  happy.setURL(url)
 }
-
-const profileId = '11111111-1111-4111-8111-111111111111'
-const child: ParentDashboard = {
-  ...parentDashboardFixture(profileId),
-  gamification: { state: 'recorded', xp: 480, streak: { current: 4, best: 8 } },
-  counts: { badges: 3, coursesInProgress: 2, coursesCompleted: 1, submissions: 5 },
-  week: {
-    xpEarned: 80,
-    lessonsCompleted: 2,
-    quizzesPassed: 1,
-    badgesUnlocked: 1,
-    submissionsSubmitted: 1,
-  },
-}
-
 function installFetch(handler: (path: string, method: string, init?: RequestInit) => Response) {
   const calls: Array<{ path: string; method: string; body?: unknown }> = []
   globalThis.fetch = Object.assign(
@@ -53,147 +46,122 @@ function installFetch(handler: (path: string, method: string, init?: RequestInit
   )
   return calls
 }
-
 afterEach(() => {
+  cleanup()
   globalThis.fetch = originalFetch
   setBrowserUrl(originalUrl)
 })
 
-describe('o progresso de uma criança', () => {
-  test('jogos indisponíveis não viram zero e os extras não consultados são explícitos', async () => {
-    installFetch(() => Response.json({}, { status: 503 }))
-    render(
-      <ChildProgress
-        profileId={profileId}
-        name="Lia"
-        stats={{ state: 'ready', children: [child] }}
-      />,
-    )
-    const week = screen.getByRole('region', { name: 'Esta semana' })
-    expect(within(week).getByText('80')).toBeTruthy()
-    expect(within(week).getByText('Aulas concluídas')).toBeTruthy()
-    expect(await screen.findByText('Não foi possível consultar os jogos agora.')).toBeTruthy()
-    expect(
-      screen.getByText(
-        'Ferramentas, ranking e publicações pendentes não foram consultados neste resumo.',
-      ),
-    ).toBeTruthy()
-    expect(screen.queryByText('0 jogos publicados')).toBeNull()
-    // Trilhas por faixa (U2): as trilhas da faixa no lugar da Jornada.
-    const tracks = screen.getByRole('region', { name: 'Trilhas de Lia' })
-    expect(within(tracks).getByText('Criação de Jogos · Explorador')).toBeTruthy()
-    expect(within(tracks).getByText('3 de 8 · agora: A Chave do Farol')).toBeTruthy()
-    expect(within(tracks).getByText(/Desafio é opcional/)).toBeTruthy()
-    const totals = screen.getByRole('region', { name: 'No total' })
-    expect(within(totals).getByText('480')).toBeTruthy()
-    expect(within(totals).getByText('4')).toBeTruthy()
-    expect(within(totals).getByText('8')).toBeTruthy()
-  })
-
-  test('XP não registrado não é zero e cartão conserva o jogo factual do canal parental', async () => {
-    setBrowserUrl('https://familia.test/minha-familia/acompanhamento')
-    installFetch(() =>
-      Response.json({
-        profileId,
-        state: 'available',
-        games: [
-          {
-            id: '22222222-2222-4222-8222-222222222222',
-            title: 'Corre Dino',
-            playId: 'play-1',
-            publishedAt: '2026-12-03T12:00:00Z',
-          },
-        ],
-        nextCursor: null,
-      }),
-    )
-    // O jogo da criança toca no `/jogar` do Kids: o link e o cartão usam a origem do Kids.
+describe('a semana de uma criança', () => {
+  test('o jogo publicado toca no Kids e tem o cartão para imprimir', () => {
+    setBrowserUrl('https://familia.test/minha-familia/crianca/theo')
+    installFetch(() => Response.json({}))
     render(
       <KidsOriginProvider origin="https://kids.test">
-        <ChildProgress
-          profileId={profileId}
-          stats={{ state: 'ready', children: [parentDashboardFixture(profileId)] }}
-        />
+        <CriancaPaginaView pagina={paginaDoTheo()} />
       </KidsOriginProvider>,
     )
-    expect(screen.getByText('XP e dias seguidos ainda não têm registro neste perfil.')).toBeTruthy()
-    expect(within(screen.getByRole('region', { name: 'No total' })).queryByText('XP')).toBeNull()
-    const games = screen.getByRole('region', { name: 'Jogos publicados nesta semana' })
+    const jogos = screen
+      .getByRole('heading', { name: 'Jogos publicados nesta semana' })
+      .closest('section') as HTMLElement
     expect(
-      (await within(games).findByRole('link', { name: /^Corre Dino/ })).getAttribute('href'),
-    ).toBe('https://kids.test/jogar/play-1')
-    fireEvent.click(within(games).getByRole('button', { name: /Cartão do jogo/ }))
-    expect(screen.getByRole('dialog')).toBeTruthy()
+      within(jogos)
+        .getByRole('link', { name: /^Jogar Esconde-esconde/ })
+        .getAttribute('href'),
+    ).toBe('https://kids.test/jogar/esconde-esconde')
+    fireEvent.click(within(jogos).getByRole('button', { name: /cartão do jogo/i }))
+    expect(screen.getAllByRole('dialog').length).toBeGreaterThan(0)
   })
 
-  // O e-mail semanal manda desligar o resumo no Acompanhamento: o interruptor não pode depender
-  // de a criança ter números nem de a consulta ter dado certo.
-  test('o que vai ao lado aparece em todo estado', () => {
-    const aside = <p>interruptor do resumo</p>
-    const estados: ChildrenStats[] = [
-      { state: 'loading' },
-      { state: 'failed' },
-      { state: 'ready', children: [] },
-      { state: 'ready', children: [child] },
-    ]
-    for (const stats of estados) {
-      const view = render(<ChildProgress profileId={profileId} stats={stats} aside={aside} />)
-      expect(screen.getByText('interruptor do resumo')).toBeTruthy()
-      view.unmount()
-    }
+  test('jogos que não deu para ler não viram zero; sem jogo na semana, o bloco some', () => {
+    installFetch(() => Response.json({}))
+    const pagina = paginaDoTheo()
+    const semana = pagina.semana
+    if (!semana) throw new Error('semana ausente')
+    const falhou = render(
+      <CriancaPaginaView pagina={{ ...pagina, semana: { ...semana, jogos: FALHOU } }} />,
+    )
+    const jogos = screen
+      .getByRole('heading', { name: 'Jogos publicados nesta semana' })
+      .closest('section') as HTMLElement
+    expect(within(jogos).getByText('Não deu para ler agora')).toBeTruthy()
+    // Sem a leitura dos jogos, "Para conversar" não pergunta sobre jogo nenhum.
+    expect(screen.queryByText('Que ideia você quis colocar neste jogo?') === null).toBe(true)
+    falhou.unmount()
+    render(
+      <CriancaPaginaView
+        pagina={{
+          ...pagina,
+          semana: {
+            ...semana,
+            jogos: lido({
+              profileId: pagina.crianca.id,
+              state: 'available',
+              games: [],
+              nextCursor: null,
+            }),
+          },
+        }}
+      />,
+    )
+    expect(screen.queryByRole('heading', { name: 'Jogos publicados nesta semana' }) === null).toBe(
+      true,
+    )
   })
 
-  test('só o perfil pendente do lote recebe o aviso de preparação', () => {
-    const stats: ChildrenStats = { state: 'ready', children: [child], pendingProfileIds: ['outra'] }
-    const view = render(<ChildProgress profileId="outra" stats={stats} />)
-    expect(screen.getByText(/O acompanhamento está em preparação/)).toBeTruthy()
-    view.rerender(<ChildProgress profileId={profileId} stats={stats} />)
-    expect(screen.queryByText(/O acompanhamento está em preparação/)).toBeNull()
-  })
-
-  test('falha da consulta oferece tentar de novo; criança sem dados ganha um recado', () => {
-    const failed = render(<ChildProgress profileId={profileId} stats={{ state: 'failed' }} />)
+  test('a trilha da faixa, o tempo dos 7 dias e o total', () => {
+    installFetch(() => Response.json({}))
+    render(<CriancaPaginaView pagina={paginaDoTheo()} />)
+    const trilha = screen.getByRole('heading', { name: 'Trilha de Theo' }).closest('section')
+    expect(trilha?.textContent).toContain('Faixa Explorador')
     expect(
-      screen.getByText('Não foi possível abrir o acompanhamento agora. Tente novamente.'),
+      screen.getByRole('progressbar', { name: 'Criação de Jogos · Explorador: 3 de 10' }),
     ).toBeTruthy()
-    expect(screen.getByRole('button', { name: /Tentar de novo/ })).toBeTruthy()
-    failed.unmount()
-    render(<ChildProgress profileId="outra" stats={{ state: 'ready', children: [child] }} />)
-    expect(
-      screen.getByText('Não foi possível abrir o acompanhamento agora. Tente novamente.'),
-    ).toBeTruthy()
+    expect(trilha?.textContent).toContain('3 de 10 · agora: Cadê Todo Mundo?')
+    const tempo = screen.getByRole('heading', { name: 'Tempo nesta semana' }).closest('section')
+    expect(tempo?.textContent).toContain('4 de 7 dias')
+    expect(within(tempo as HTMLElement).getByRole('link', { name: 'Mudar o limite' })).toBeTruthy()
+    const total = screen.getByRole('heading', { name: 'No total' }).closest('section')
+    expect(total?.textContent).toContain('Cursos concluídos2')
+    expect(total?.textContent).toContain('Medalhas4')
+  })
+
+  test('o tempo que não deu para ler diz que o limite continua valendo', () => {
+    installFetch(() => Response.json({}))
+    const pagina = paginaDoTheo()
+    const semana = pagina.semana
+    if (!semana) throw new Error('semana ausente')
+    render(<CriancaPaginaView pagina={{ ...pagina, semana: { ...semana, uso: FALHOU } }} />)
+    const tempo = screen.getByRole('heading', { name: 'Tempo nesta semana' }).closest('section')
+    expect(tempo?.textContent).toContain('Não deu para ler agora')
+    expect(tempo?.textContent).toContain('O limite continua valendo.')
+    expect(tempo?.textContent?.includes('0 de 7 dias')).toBe(false)
   })
 })
 
-describe('os cartões da conta', () => {
-  test('o resumo da semana é um interruptor que grava a escolha', async () => {
+describe('o resumo da semana por e-mail', () => {
+  test('é um interruptor que grava a escolha', async () => {
     const calls = installFetch((path, method) => {
       if (path === '/api/familia/report-prefs' && method === 'PUT')
         return Response.json({ disabled: true })
-      if (path === '/api/familia/report-prefs') return Response.json({ disabled: false })
       throw new Error(`fetch de teste não previsto: ${method} ${path}`)
     })
-    render(<WeeklyReportToggle />)
-    const toggle = await screen.findByRole('switch', {
-      name: /Receber o resumo da semana por e-mail/,
-    })
-    expect((toggle as HTMLInputElement).checked).toBe(true)
+    render(<ResumoPorEmail inicial={lido({ disabled: false })} />)
+    const toggle = screen.getByRole('switch', { name: 'Receber o resumo da semana por e-mail' })
+    expect(toggle.getAttribute('aria-checked')).toBe('true')
     fireEvent.click(toggle)
     await waitFor(() =>
       expect(calls.find((call) => call.method === 'PUT')?.body).toBe(
         JSON.stringify({ disabled: true }),
       ),
     )
-    await waitFor(() => expect((toggle as HTMLInputElement).checked).toBe(false))
+    await waitFor(() => expect(toggle.getAttribute('aria-checked')).toBe('false'))
+    expect(screen.getByText('Desligado: você não recebe o resumo.')).toBeTruthy()
   })
 
-  test('falha na leitura não deixa o interruptor do resumo na tela', async () => {
-    const calls = installFetch(() => {
-      throw new TypeError('offline')
-    })
-    render(<WeeklyReportToggle />)
-    await waitFor(() => expect(calls.length).toBe(1))
-    await new Promise((resolve) => setTimeout(resolve, 20))
-    expect(screen.queryByRole('switch') === null).toBe(true)
+  test('a leitura que falhou não deixa o interruptor na tela', () => {
+    installFetch(() => Response.json({}))
+    const view = render(<ResumoPorEmail inicial={FALHOU} />)
+    expect(view.container.innerHTML).toBe('')
   })
 })

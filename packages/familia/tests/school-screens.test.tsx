@@ -4,7 +4,6 @@ import { BilheteFlow } from '../src/components/familia/school/bilhete-flow'
 import { ChildSchoolPanel } from '../src/components/familia/school/child-school-panel'
 import { SchoolAgreements } from '../src/components/familia/school/school-agreements'
 import { SchoolFamilySection } from '../src/components/familia/school/school-family-home'
-import { SchoolProgressFilter } from '../src/components/familia/school/school-progress-filter'
 import { FALHOU, lido } from '../src/lib/home-data'
 import { TICKET_STORAGE_KEY } from '../src/lib/school-ticket'
 
@@ -138,7 +137,7 @@ describe('o bilhete (F1 a F3)', () => {
     expect(screen.getByRole('heading', { name: 'A escola não vê' })).toBeTruthy()
     await screen.findByText('Desligada pela escola')
     expect(screen.getByRole('link', { name: 'Ir para Minha família' }).getAttribute('href')).toBe(
-      `/minha-familia/crianca/${child}?aba=escola`,
+      `/minha-familia/crianca/${child}?onde=escola`,
     )
   })
 
@@ -435,41 +434,9 @@ describe('a aba Escola (F5) e os combinados', () => {
     expect(screen.queryByText(/A escola não desliga a conversa agora/) === null).toBe(true)
   })
 
-  test('o filtro do Progresso: Na escola não inventa número e leva à aba Escola', () => {
-    const opened: string[] = []
-    render(
-      <SchoolProgressFilter name="Theo" onOpenSchool={() => opened.push('escola')}>
-        <p>progresso de casa</p>
-      </SchoolProgressFilter>,
-    )
-    expect(screen.getByText('progresso de casa')).toBeTruthy()
-    fireEvent.click(screen.getByRole('button', { name: 'Na escola' }))
-    // Revisão do C3: o progresso que existe continua na tela, embaixo da frase.
-    expect(screen.queryByText('progresso de casa') !== null).toBe(true)
-    expect(screen.getByText(/no tablet da escola entram no mesmo progresso/)).toBeTruthy()
-    fireEvent.click(screen.getByRole('button', { name: 'Ver a aba Escola' }))
-    expect(opened).toEqual(['escola'])
-  })
-
-  test('C3: o tablet grava no mesmo perfil; nenhuma frase diz que a escola fica de fora', () => {
-    render(
-      <SchoolProgressFilter name="Theo" onOpenSchool={() => {}}>
-        <p>progresso junto</p>
-      </SchoolProgressFilter>,
-    )
-    expect(
-      screen.getByText(/junta o que Theo faz em casa e as aulas feitas no tablet/),
-    ).toBeTruthy()
-    expect(screen.queryByText(/contam o que Theo faz em casa/)).toBe(null)
-    // "Em casa" não finge separar: diz que ainda não dá. Revisão do C3: e não esconde o progresso
-    // que existe (do perfil da família ligado à escola e do perfil assumido da escola).
-    fireEvent.click(screen.getByRole('button', { name: 'Em casa' }))
-    expect(screen.getByText('Ainda não dá para separar o que Theo fez em casa.')).toBeTruthy()
-    expect(screen.getByText(/O progresso abaixo junta o que Theo faz em casa/)).toBeTruthy()
-    expect(screen.queryByText('progresso junto') !== null).toBe(true)
-    expect(screen.queryByRole('button', { name: 'Ver tudo' }) === null).toBe(true)
-    expect(screen.queryByText(/não entram nas habilidades/) === null).toBe(true)
-  })
+  // O filtro "Em casa | Na escola" virou parte da Semana da criança (Mesa da família, lote 3):
+  // links que levam a `?onde=escola`, provados em `tests/crianca-pagina.test.tsx`. A frase do C3
+  // (o tablet grava no mesmo perfil) segue lá.
 })
 
 describe('o Início da família só com a escola (F7, prancha InicioEscola)', () => {

@@ -7,7 +7,7 @@ import {
 } from '@sistemazero/core/account-removal/learner-view'
 import { useLearningRequestInstance } from '@sistemazero/member-shell/lib/learning-request-instance'
 import { Button } from '@sistemazero/ui/button'
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
+import { type ReactNode, useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { AuthAlert, LiveMessage } from '@/components/community/auth/auth-fields'
 import { LearnerRemovalPanel } from '@/components/familia/removal/learner-removal-panel'
 import {
@@ -41,7 +41,11 @@ export function LearnerRemovalCard({ profileId, name }: { profileId: string; nam
   )
 }
 
-export function PendingRemovals() {
+/**
+ * `vazio` (Mesa da família, lote 3): o que aparece quando não há exclusão marcada. Sem ele, nada
+ * aparece, como antes.
+ */
+export function PendingRemovals({ vazio = null }: { vazio?: ReactNode } = {}) {
   const [items, setItems] = useState<LearnerRemovalList['removals'] | null>(null)
   const [error, setError] = useState<ReturnType<typeof removalFailure> | null>(null)
   const [notice, setNotice] = useState(''),
@@ -128,7 +132,7 @@ export function PendingRemovals() {
         A sessão mudou. Reabra esta página na sua própria conta para conferir as exclusões.
       </p>
     )
-  if (items?.length === 0 && !notice && !error) return null
+  if (items?.length === 0 && !notice && !error) return vazio
   return (
     <section
       aria-label="Exclusões marcadas"

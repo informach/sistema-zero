@@ -49,7 +49,7 @@ type Round = Readonly<{ id: string; done: boolean; current: boolean }>
 
 /** O Ouvir amarelo da barra (só o ícone no celular, como no canvas). */
 export const FAISCA_OUVIR_BARRA =
-  'min-h-14 shrink-0 gap-2 !rounded-[1.1rem] !border-0 !bg-[#ffc02e] px-5 font-black !text-[#0f1a33] text-xl shadow-[0_6px_0_#b98100] hover:!bg-[#ffcb52] max-sm:w-14 max-sm:px-0 sm:min-h-[4.25rem] sm:!rounded-[1.4rem] [&>svg]:size-6 max-sm:[&>span]:sr-only'
+  'min-h-14 shrink-0 gap-2 !rounded-[1.1rem] !border-0 !bg-[#ffc02e] px-5 font-black !text-[#0f1a33] text-xl shadow-[0_6px_0_#b98100] hover:!bg-[#ffcb52] max-sm:w-14 max-sm:px-0 sm:min-h-[4.25rem] sm:[@media(max-height:800px)]:min-h-14 sm:!rounded-[1.4rem] [&>svg]:size-6 max-sm:[&>span]:sr-only'
 
 /**
  * A barra de jogo, numa linha só (canvas "A tela é o jogo"). Na abertura: voltar, a parada,
@@ -85,14 +85,14 @@ export function FaiscaGameBar({
         type="button"
         onClick={onExit}
         aria-label={exitLabel}
-        className="grid size-14 shrink-0 place-items-center rounded-[1.1rem] bg-white text-[#0f1a33] sm:size-[4.25rem] sm:rounded-[1.4rem]"
+        className="grid size-14 shrink-0 place-items-center rounded-[1.1rem] bg-white text-[#0f1a33] sm:size-[4.25rem] sm:[@media(max-height:800px)]:size-14 sm:rounded-[1.4rem]"
         style={{ boxShadow: `0 5px 0 ${ILHA_LINHA}` }}
       >
         <ArrowLeft className="size-7 sm:size-8" strokeWidth={3} aria-hidden />
       </button>
       <div
         className={cn(
-          'min-h-14 min-w-0 items-center gap-2 rounded-[1.1rem] py-1.5 pr-3 pl-1.5 text-white sm:min-h-[4.25rem] sm:flex-none sm:gap-3 sm:rounded-[1.5rem] sm:pr-5 sm:pl-2',
+          'min-h-14 min-w-0 items-center gap-2 rounded-[1.1rem] py-1.5 pr-3 pl-1.5 text-white sm:min-h-[4.25rem] sm:[@media(max-height:800px)]:min-h-14 sm:flex-none sm:gap-3 sm:rounded-[1.5rem] sm:pr-5 sm:pl-2',
           inGame ? 'hidden sm:flex' : 'flex flex-1',
         )}
         style={{ background: ILHA, boxShadow: `0 5px 0 ${ILHA_ESCURA}` }}
@@ -134,7 +134,7 @@ export function FaiscaGameBar({
                   aria-label={`Rodada ${index + 1}${round.done ? ', feita' : round.current ? ', agora' : ''}`}
                   disabled={disabled}
                   onClick={() => onSelect?.(round.id)}
-                  className="grid size-12 place-items-center rounded-full bg-white disabled:cursor-default sm:size-[3.75rem] aria-[current=step]:ring-4 aria-[current=step]:ring-[#ffc02e] sm:aria-[current=step]:ring-[5px]"
+                  className="grid size-12 place-items-center rounded-full bg-white disabled:cursor-default sm:size-[3.75rem] sm:[@media(max-height:800px)]:size-12 aria-[current=step]:ring-4 aria-[current=step]:ring-[#ffc02e] sm:aria-[current=step]:ring-[5px]"
                   style={{ boxShadow: `0 5px 0 ${round.current ? '#b98100' : ILHA_LINHA}` }}
                 >
                   <Star
