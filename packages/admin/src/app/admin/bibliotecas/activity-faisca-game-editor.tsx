@@ -11,6 +11,7 @@ import {
 } from '@sistemazero/core/activity-games'
 import { FAISCA_BASICO_ACTIVITIES } from '@sistemazero/core/activity-games/catalog'
 import { FAISCA_AVANCADO_ACTIVITIES } from '@sistemazero/core/activity-games/catalog-avancado'
+import { DECISOES_FINANCEIRAS } from '@sistemazero/core/activity-games/catalog-decisoes'
 import { FAISCA_FINANCAS_BASICO_ACTIVITIES } from '@sistemazero/core/activity-games/catalog-financas'
 import { PLANOS_FINANCEIROS } from '@sistemazero/core/activity-games/catalog-planejamento'
 import { evaluateFaiscaGame } from '@sistemazero/core/activity-games/evaluate'
@@ -85,6 +86,7 @@ const MECHANIC_LABELS: Readonly<Record<FaiscaGameMechanic, string>> = {
   mercado: 'Mercadinho (pagar com moedinhas)',
   mochila: 'Mochila (preciso ou quero)',
   cofrinho: 'Cofrinho (guardar para depois)',
+  decisoes: 'Moedinhas e planos',
   planejamento: 'Moedinhas e escolhas',
   potes: 'Potes (cada moedinha num lugar)',
 }
@@ -107,14 +109,17 @@ const ROUNDS = FAISCA_BASICO_ACTIVITIES.flatMap((activity) =>
   })),
 )
 /** As rodadas da Educação financeira (chave `ef-jogo-rodada`): moedinhas, preços e escolhas. */
-const MONEY_ROUNDS = [...FAISCA_FINANCAS_BASICO_ACTIVITIES, ...PLANOS_FINANCEIROS].flatMap(
-  (activity) =>
-    activity.rounds.map((round, index) => ({
-      key: `ef-${'key' in activity ? 'intermediario-' : ''}${activity.number}-${index + 1}`,
-      activity,
-      index,
-      round,
-    })),
+const MONEY_ROUNDS = [
+  ...FAISCA_FINANCAS_BASICO_ACTIVITIES,
+  ...PLANOS_FINANCEIROS,
+  ...DECISOES_FINANCEIRAS,
+].flatMap((activity) =>
+  activity.rounds.map((round, index) => ({
+    key: `ef-${round.config.mechanic === 'decisoes' ? 'avancado-' : 'key' in activity ? 'intermediario-' : ''}${activity.number}-${index + 1}`,
+    activity,
+    index,
+    round,
+  })),
 )
 /** As rodadas do Avançado: a mesma autoria parte delas (chave `av-jogo-rodada`). */
 const ADVANCED_ROUNDS = FAISCA_AVANCADO_ACTIVITIES.flatMap((activity) =>
@@ -153,6 +158,7 @@ const MONEY_MECHANICS: readonly FaiscaGameMechanic[] = [
   'mochila',
   'cofrinho',
   'potes',
+  'decisoes',
   'planejamento',
 ]
 
@@ -265,10 +271,14 @@ export function ActivityFaiscaGameEditor({ id, value, disabled, onChange }: Prop
               ))}
             </optgroup>
           ))}
-          {[...FAISCA_FINANCAS_BASICO_ACTIVITIES, ...PLANOS_FINANCEIROS].map((activity) => (
+          {[
+            ...FAISCA_FINANCAS_BASICO_ACTIVITIES,
+            ...PLANOS_FINANCEIROS,
+            ...DECISOES_FINANCEIRAS,
+          ].map((activity) => (
             <optgroup
-              key={`ef-${activity.slug}`}
-              label={`Educação financeira · ${'key' in activity ? 'Intermediário' : 'Básico'} ${activity.number}. ${activity.title}`}
+              key={`${activity.rounds[0].config.mechanic}-${activity.slug}`}
+              label={`Educação financeira · ${activity.rounds[0].config.mechanic === 'decisoes' ? 'Avançado' : 'key' in activity ? 'Intermediário' : 'Básico'} ${activity.number}. ${activity.title}`}
             >
               {MONEY_ROUNDS.filter((item) => item.activity === activity).map((item) => (
                 <option key={item.key} value={item.key}>
@@ -296,9 +306,11 @@ export function ActivityFaiscaGameEditor({ id, value, disabled, onChange }: Prop
           pronta, porque o avaliador confere a partir deles. Para mudar, peça à equipe de conteúdo
           para mudar o catálogo em{' '}
           <code>
-            {config.mechanic === 'planejamento'
-              ? 'core/src/activity-games/catalog-planejamento.ts'
-              : 'core/src/activity-games/catalog-financas.ts'}
+            {config.mechanic === 'decisoes'
+              ? 'core/src/activity-games/catalog-decisoes.ts'
+              : config.mechanic === 'planejamento'
+                ? 'core/src/activity-games/catalog-planejamento.ts'
+                : 'core/src/activity-games/catalog-financas.ts'}
           </code>
           .
         </p>

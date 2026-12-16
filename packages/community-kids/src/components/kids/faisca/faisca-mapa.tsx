@@ -108,7 +108,7 @@ export function falaDoMapa(paradas: readonly FaiscaParada[], situacoes: readonly
   const parada = agora === null ? null : paradas[agora]
   if (!parada) return 'Você fez a trilha inteira! Pode jogar de novo quando quiser.'
   const onde = `Eu estou ${nomeDaParada(parada)}!`
-  if (parada.level === 'financas-intermediario')
+  if (parada.level === 'financas-intermediario' || parada.level === 'financas-avancado')
     return 'Escolha uma parada. Há dois jogos em cada uma!'
   if (parada.level === 'financas-basico')
     return `Toque numa parada para brincar com as moedinhas. ${onde}`
@@ -159,7 +159,7 @@ export function FaiscaMapa({
   href: (item: Item) => string
   fala: string
 }) {
-  if (paradas[0]?.level === 'financas-intermediario')
+  if (paradas[0]?.level === 'financas-intermediario' || paradas[0]?.level === 'financas-avancado')
     return <MapaDosPlanos {...{ paradas, situacoes, estrelas, href, fala }} />
   return <MapaDasIlhas {...{ paradas, situacoes, estrelas, href, fala }} />
 }
@@ -785,10 +785,14 @@ export function FaiscaBibliotecaMapaTela({
   const estrelas = estrelasDasParadas(paradas, situacoes, dados.rodadas)
   const fala = falaDoMapa(paradas, situacoes)
   const nivel = faiscaTrilhaDasParadas(paradas).level
-  if (nivel === 'financas-intermediario')
+  if (nivel === 'financas-intermediario' || nivel === 'financas-avancado')
     return (
       <section
-        aria-label="Mapa da biblioteca · Intermediário"
+        aria-label={
+          nivel === 'financas-avancado'
+            ? 'Mapa da biblioteca · Avançado'
+            : 'Mapa da biblioteca · Intermediário'
+        }
         className="w-full flex-1 bg-[#e9eef5]"
       >
         <MapaDosPlanos header {...{ paradas, situacoes, estrelas, href, fala }} />

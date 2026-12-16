@@ -80,6 +80,9 @@ function Estrela({ done }: { done: boolean }) {
 }
 type Props = ComponentProps<typeof FaiscaMapa> & { header?: boolean }
 export function MapaDosPlanos({ paradas, situacoes, estrelas, href, fala, header }: Props) {
+  const advanced = paradas[0]?.level === 'financas-avancado'
+  const titleMap = advanced ? 'Moedinhas e planos' : 'Moedinhas e escolhas'
+  const short = (title: string) => (advanced ? title.replace(/ · Moedinhas e planos$/, '') : title)
   const [chosen, choose] = useState<number | null>(null)
   const [adult, showAdult] = useState(false)
   const side = useRef<HTMLElement>(null)
@@ -133,7 +136,10 @@ export function MapaDosPlanos({ paradas, situacoes, estrelas, href, fala, header
               <FiguraPlano icon="moeda" size={44} />
             </span>
             <span>
-              Moedinhas e escolhas<small>Educação Financeira · Faísca · Nível intermediário</small>
+              {titleMap}
+              <small>
+                Educação Financeira · Faísca · Nível {advanced ? 'avançado' : 'intermediário'}
+              </small>
             </span>
           </h1>
           <span>
@@ -244,7 +250,7 @@ export function MapaDosPlanos({ paradas, situacoes, estrelas, href, fala, header
                   <span className="fp-side-art">
                     <Art icon={games[game.p.number - 1] ?? group.icon} open={unlocked} />
                   </span>
-                  <h2>{game.p.title}</h2>
+                  <h2>{short(game.p.title)}</h2>
                 </div>
               )}
             </>
@@ -260,7 +266,7 @@ export function MapaDosPlanos({ paradas, situacoes, estrelas, href, fala, header
                     <Art icon={games[item.p.number - 1] ?? group.icon} open={unlocked} />
                   </span>
                   <span>
-                    {item.p.title}
+                    {short(item.p.title)}
                     <small>
                       {item.stars} de 3 ·{' '}
                       {item.stars === 3 ? 'Concluído' : `Rodada ${item.stars + 1}`}
@@ -293,10 +299,12 @@ export function MapaDosPlanos({ paradas, situacoes, estrelas, href, fala, header
       {adult && (
         <FaiscaAdultDrawer onClose={() => showAdult(false)}>
           <div className="flex flex-col gap-4 text-lg leading-normal">
-            <h2 className="sz-display text-3xl">Moedinhas e escolhas</h2>
+            <h2 className="sz-display text-3xl">{titleMap}</h2>
             <p>
               São oito paradas com dois jogos em cada uma. Primeiro a criança experimenta, depois
-              compara o que mudou e resolve um desafio com cinco opções.
+              compara o que mudou e resolve um desafio com cinco opções.{' '}
+              {advanced &&
+                'No desafio, ela pode prever o resultado antes de testar e rever a escolha.'}
             </p>
             <p>
               Uma estrela em cada parada abre o baú. O contador acompanha as 48 rodadas do caminho.

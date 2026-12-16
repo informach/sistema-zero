@@ -5,6 +5,7 @@ import {
   type ActivityPlayerView,
   RecordActivityInteractionCommandSchema,
 } from '@sistemazero/core/activity-attempts'
+import { createFaiscaFinancasAvancadoManifest } from '@sistemazero/core/activity-games/catalog-decisoes'
 import { createFaiscaFinancasIntermediarioManifest } from '@sistemazero/core/activity-games/catalog-planejamento'
 import {
   createFaiscaAvancadoManifest,
@@ -68,6 +69,7 @@ const faiscaManifests = {
   intermediario: createFaiscaIntermediarioManifest(),
   avancado: createFaiscaAvancadoManifest(),
   'financas-basico': createFaiscaFinancasBasicoManifest(),
+  'financas-avancado': createFaiscaFinancasAvancadoManifest(),
   'financas-intermediario': createFaiscaFinancasIntermediarioManifest(),
 }
 const nivelDa = (url: URL): keyof typeof faiscaManifests => {
@@ -75,6 +77,7 @@ const nivelDa = (url: URL): keyof typeof faiscaManifests => {
   return nivel === 'intermediario' ||
     nivel === 'avancado' ||
     nivel === 'financas-basico' ||
+    nivel === 'financas-avancado' ||
     nivel === 'financas-intermediario'
     ? nivel
     : 'basico'

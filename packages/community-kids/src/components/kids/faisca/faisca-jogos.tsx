@@ -11,10 +11,15 @@ import {
   type FaiscaGameMechanic,
   type FaiscaPagina,
   faiscaPagina,
+  JOGOS_AVANCADOS,
 } from '@sistemazero/core/activity-games'
 import { createActivityInteractionState } from '@sistemazero/core/activity-interactions'
 import type { LearnerActivityContent } from '@sistemazero/core/activity-library'
 import { cataloguePageQuery } from '@sistemazero/member-shell/components/activity-library/catalogue-page'
+import {
+  AmostraDecisao,
+  DemoDecisao,
+} from '@sistemazero/member-shell/components/activity-library/games/decisao-stage'
 import {
   FAISCA_OUVIR_BARRA,
   FaiscaAdultDrawer,
@@ -89,7 +94,7 @@ import { FaiscaTrilhaBiblioteca, situacoesDaTrilha, useMapaDaBiblioteca } from '
 
 /**
  * Os jogos da Matemática · Faísca (Básico, Intermediário e Avançado) e da Educação financeira
- * (Básico, 16/12/2026) no Kids (proposta aprovada no Canvas, 15/12/2026): a
+ * (Básico, Intermediário e Avançado) no Kids (proposta aprovada no Canvas, 15/12/2026): a
  * abertura de cada atividade (o desenho da brincadeira, as 3 rodadas, o "Vamos!" e a gaveta para o
  * adulto) e a trilha da biblioteca (3 ilhas, 13 paradas). Só dados públicos: a configuração das
  * rodadas que a ficha já entrega e a trilha de `@sistemazero/core/activity-games`.
@@ -126,6 +131,7 @@ export const MECANICA_ICONE: Readonly<Record<FaiscaGameMechanic, LucideIcon>> = 
   mochila: Backpack,
   cofrinho: PiggyBank,
   potes: Coins,
+  decisoes: Coins,
   planejamento: Coins,
 }
 
@@ -172,17 +178,20 @@ export function faiscaJogoNaTrilha(
   return {
     parada,
     cores: {
-      ...(mechanic === 'planejamento' ? { '--fp-plano': 1 } : {}),
+      ...(mechanic === 'planejamento' || mechanic === 'decisoes' ? { '--fp-plano': 1 } : {}),
       ...variaveisDaIlha(
-        mechanic === 'planejamento'
+        mechanic === 'planejamento' || mechanic === 'decisoes'
           ? { cor: '#0b7a54', degrau: '#005639', clara: '#e9eef5', linha: '#9fd8b8' }
           : corDaIlha,
       ),
     } as CSSProperties,
     stop: {
-      ...(mechanic === 'planejamento' ? { planejamento: true } : {}),
+      ...(mechanic === 'planejamento' || mechanic === 'decisoes'
+        ? { planejamento: true, avancado: mechanic === 'decisoes' }
+        : {}),
       number:
-        parada?.trail.level === 'financas-intermediario'
+        parada?.trail.level === 'financas-intermediario' ||
+        parada?.trail.level === 'financas-avancado'
           ? Math.ceil(parada.stop.number / 2)
           : (parada?.stop.number ?? null),
       eyebrow: ilha
@@ -580,6 +589,7 @@ export function FaiscaJogoAbertura({
       : null
   const plano = config?.mechanic === 'planejamento' ? config : null
   const scene = plano?.steps[0]
+  const decision = config?.mechanic === 'decisoes' ? config : null
   return (
     <article aria-labelledby="jogo-titulo" className="flex flex-col gap-4 sm:gap-6">
       <h1 id="jogo-titulo" className="sr-only">
@@ -601,33 +611,43 @@ export function FaiscaJogoAbertura({
         </p>
       ) : null}
 
-      {plano && scene ? (
+      {(plano && scene) || decision ? (
         <div className="fp-intro">
           <div className="fp-story">
             <div className="fp-awning" />
             <small>Rodada 1 de 3 · Experimentar</small>
             <ZappyStill expression="speaking" className="size-20 lg:size-24" />
             <h2>
-              {scene.mode === 'cesta'
-                ? 'A cesta do piquenique'
-                : (pagina?.rodadas[0] ?? content.title)}
+              {decision
+                ? JOGOS_AVANCADOS[decision.game - 1]?.scene
+                : scene?.mode === 'cesta'
+                  ? 'A cesta do piquenique'
+                  : (pagina?.rodadas[0] ?? content.title)}
             </h2>
             <p className="fp-bubble">{fala}</p>
-            <div className="fp-sample" aria-hidden>
-              {scene.mode === 'cesta' ? (
-                <>
-                  <FiguraPlano icon="maca" size={66} />
-                  <FiguraPlano icon="bolo" size={66} />
-                  <FiguraPlano icon="cesta" size={66} />
-                </>
-              ) : (
-                (scene.scene.length ? scene.scene : scene.options.flatMap((o) => o.pieces))
-                  .slice(0, 3)
-                  .map((p, i) => <FiguraPlano key={p.icon + String(i)} icon={p.icon} size={66} />)
-              )}
-            </div>
+            {decision ? (
+              <AmostraDecisao config={decision} />
+            ) : (
+              scene && (
+                <div className="fp-sample" aria-hidden>
+                  {scene.mode === 'cesta' ? (
+                    <>
+                      <FiguraPlano icon="maca" size={66} />
+                      <FiguraPlano icon="bolo" size={66} />
+                      <FiguraPlano icon="cesta" size={66} />
+                    </>
+                  ) : (
+                    (scene.scene.length ? scene.scene : scene.options.flatMap((o) => o.pieces))
+                      .slice(0, 3)
+                      .map((p, i) => (
+                        <FiguraPlano key={p.icon + String(i)} icon={p.icon} size={66} />
+                      ))
+                  )}
+                </div>
+              )
+            )}
           </div>
-          <PlanoDemo config={plano} />
+          {decision ? <DemoDecisao config={decision} /> : plano && <PlanoDemo config={plano} />}
           <div className="fp-intro-foot">
             <ol aria-label="Rodadas">
               {['Experimentar', 'O que mudou?', 'Desafio'].map((t, n) => (
@@ -827,8 +847,10 @@ export function FaiscaJogoFim({
   onPlayAgain: () => void
 }) {
   const proxima = useProximaParada(libraryId, title, mechanic)
+  const shortTitle = (name: string) =>
+    mechanic === 'decisoes' ? name.replace(/ · Moedinhas e planos$/, '') : name
   const fala = proxima.parada
-    ? `Você fez o jogo todo! Três estrelas. A próxima parada é ${proxima.parada.title}.`
+    ? `Você fez o jogo todo! Três estrelas. A próxima parada é ${shortTitle(proxima.parada.title)}.`
     : 'Você fez o jogo todo! Três estrelas.'
   const branco = { color: 'var(--fg-ilha)', boxShadow: '0 6px 0 var(--fg-ilha-escura)' }
   return (
@@ -907,11 +929,13 @@ export function FaiscaJogoFim({
             </span>
             <span className="flex min-w-0 flex-col">
               <span className="font-black text-xs uppercase tracking-[0.06em] sm:text-base">
-                {mechanic === 'planejamento' ? 'Próximo jogo' : 'Próxima parada'} ·{' '}
-                {proxima.parada.number}
+                {mechanic === 'planejamento' || mechanic === 'decisoes'
+                  ? 'Próximo jogo'
+                  : 'Próxima parada'}{' '}
+                · {proxima.parada.number}
               </span>
               <span className="sz-display break-words text-[1.75rem] leading-[1.02] sm:text-[2.5rem]">
-                {proxima.parada.title}
+                {shortTitle(proxima.parada.title)}
               </span>
             </span>
           </Link>
@@ -965,7 +989,8 @@ export function FaiscaJogoFim({
                 />
               ))}
             </span>
-            {proxima.feitas} de {proxima.total} {mechanic === 'planejamento' ? 'jogos' : 'paradas'}
+            {proxima.feitas} de {proxima.total}{' '}
+            {mechanic === 'planejamento' || mechanic === 'decisoes' ? 'jogos' : 'paradas'}
           </span>
         ) : null}
       </div>
@@ -1071,7 +1096,10 @@ function useProximaParada(libraryId: string, title: string, mechanic: FaiscaGame
   ).length
   const next = dados.paradas.find((parada) => parada.number === atual.stop.number + 1) ?? null
   // O mapa confere também as estrelas de tentativas parciais antes de abrir o baú.
-  const seguinte = mechanic === 'planejamento' && next?.desafio && feitas < 16 ? null : next
+  const seguinte =
+    (mechanic === 'planejamento' || mechanic === 'decisoes') && next?.desafio && feitas < 16
+      ? null
+      : next
   return {
     parada: seguinte,
     href: seguinte ? activityHrefDe(libraryId, seguinte.item, undefined) : null,
@@ -1080,7 +1108,7 @@ function useProximaParada(libraryId: string, title: string, mechanic: FaiscaGame
     fimDaTrilha:
       dados.paradas.length > 0 &&
       next === null &&
-      (mechanic !== 'planejamento' || feitas === dados.paradas.length),
+      ((mechanic !== 'planejamento' && mechanic !== 'decisoes') || feitas === dados.paradas.length),
   }
 }
 

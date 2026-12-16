@@ -527,3 +527,42 @@ test('Financeira intermediária agrupa os 16 jogos em pares e preserva cada revi
     fireEvent.click(within(dialog).getByRole('button', { name: 'Ver o caminho' }))
   }
 })
+
+test('Financeira avançada agrupa os 16 jogos em pares e preserva cada revisão no link', async () => {
+  const { DECISOES_FINANCEIRAS } = await import('@sistemazero/core/activity-games/catalog-decisoes')
+  const libraryId = '9d000000-0000-4000-8000-000000000006'
+  const items = DECISOES_FINANCEIRAS.map((activity) =>
+    item(activity.number, activity.title),
+  ).reverse()
+  const home = casa([])
+  home.libraries.items.push({
+    libraryId,
+    title: 'Educação financeira • Faísca • Avançado',
+    description: '',
+    libraryLicenseId: PLAYER_IDS.license,
+  })
+  network((url) =>
+    url === '/api/bibliotecas'
+      ? Response.json(home)
+      : Response.json({ items, hasMore: false, nextCursor: null }),
+  )
+  render(<LibraryActivities subjectKey="child" libraryId={libraryId} />)
+  const lista = await screen.findByRole('list', { name: 'Paradas da trilha' })
+  expect(screen.getByText(/Nível avançado/)).toBeTruthy()
+  const stops = within(lista).getAllByRole('button')
+  expect(stops).toHaveLength(9)
+  for (const [i, stop] of stops.entries()) {
+    fireEvent.click(stop)
+    const dialog = screen.getByRole('region', { name: 'Escolha um jogo' })
+    if (i === 8) expect(dialog.textContent).toContain('Complete uma rodada')
+    else {
+      const links = within(dialog).getAllByRole('link').slice(0, 2)
+      expect(links).toHaveLength(2)
+      for (const [k, link] of links.entries())
+        expect(link.getAttribute('href')).toContain(
+          `/${id(2 * i + 1 + k)}?revisao=${PLAYER_IDS.revision}&biblioteca=${libraryId}`,
+        )
+    }
+    fireEvent.click(within(dialog).getByRole('button', { name: 'Ver o caminho' }))
+  }
+})

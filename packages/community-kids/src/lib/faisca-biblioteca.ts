@@ -85,6 +85,10 @@ function jogoParaRever(level: FaiscaTrail['level'], stop: FaiscaTrailStop): Fais
     const intermediario = daTrilha('intermediario', stop.intermediario)
     if (intermediario) return { nivel: 'Intermediário', stop: intermediario }
   }
+  if (level === 'financas-avancado') {
+    const anterior = daTrilha('financas-intermediario', stop.intermediario)
+    return anterior ? { nivel: 'Intermediário', stop: anterior } : null
+  }
   if (level === 'financas-intermediario') {
     const anterior = daTrilha('financas-basico', stop.basico)
     return anterior ? { nivel: 'Básico', stop: anterior } : null

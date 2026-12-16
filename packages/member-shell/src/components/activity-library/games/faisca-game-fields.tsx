@@ -9,6 +9,7 @@ import { faiscaAvGame } from './av-jogos'
 import { CombinacoesGame } from './combinations-game'
 import { BalancaGame, BarquinhoGame, ColarGame, NinhosGame } from './counting-games'
 import { Cubos3dGame } from './cubes-game'
+import { DecisaoFields } from './decisao-stage'
 import { DesenhoGame } from './drawing-game'
 import type { FaiscaRound } from './faisca-av-kit'
 import type { FaiscaGameMode } from './faisca-game-kit'
@@ -63,6 +64,8 @@ export function FaiscaGameFields({
     onDecide: (next: FaiscaGamePlay) => (onDecide ?? onChange)({ ...state, play: next }),
     round,
   }
+  if (config.mechanic === 'decisoes' && play.mechanic === 'decisoes')
+    return <DecisaoFields {...common} config={config} play={play} />
   if (config.mechanic === 'planejamento' && play.mechanic === 'planejamento')
     return <PlanoGame {...common} config={config} play={play} />
   const avancado = faiscaAvGame(config, play, common)

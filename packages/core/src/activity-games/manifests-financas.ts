@@ -81,8 +81,9 @@ const TEAM: Record<number, readonly [string, string, string]> = {
 export function financasActivityEntry(
   activity: FaiscaFinCatalogActivity & { key?: string; objective?: string; lesson?: string },
 ) {
-  const intermediate = Boolean(activity.key)
-  const team = intermediate
+  const advanced = activity.rounds[0].config.mechanic === 'decisoes'
+  const revised = Boolean(activity.key)
+  const team = revised
     ? [
         activity.objective ?? activity.skill,
         'Preparação para a OLITEF. Observe como a criança revê uma escolha quando uma condição muda.',
@@ -96,7 +97,7 @@ export function financasActivityEntry(
   return {
     sourceNamespace: FAISCA_FINANCAS_NAMESPACE,
     key,
-    contentVersion: intermediate ? 3 : 1,
+    contentVersion: revised ? 3 : 1,
     content: PortableActivityContentSchema.parse({
       title: activity.title,
       description:
@@ -122,15 +123,19 @@ export function financasActivityEntry(
       skillsPracticed: ['planejar', 'testar'],
       curricularReferences: [],
       startingInstructions:
-        faiscaPagina(intermediate ? 'financas-intermediario' : 'financas-basico', activity.number)
-          ?.fala ?? 'Ouça o Zappy e brinque.',
+        faiscaPagina(
+          advanced ? 'financas-avancado' : revised ? 'financas-intermediario' : 'financas-basico',
+          activity.number,
+        )?.fala ?? 'Ouça o Zappy e brinque.',
       playtestProcedure: [],
       homeGuide: null,
       professionalGuide: null,
       homeGuidance: [
         activity.home,
         'Deixe a criança tocar e tentar de novo: o jogo mostra onde olhar. Se ela pedir, toque em Dica juntos; não conte a resposta.',
-        'As moedinhas do jogo valem 1. Em casa, tampinhas ou botões servem de moedinha para brincar de feira.',
+        advanced
+          ? 'Usem tampinhas para representar as fichas da história.'
+          : 'As moedinhas do jogo valem 1. Em casa, tampinhas ou botões servem de moedinha para brincar de feira.',
       ],
       professionalGuidance: [...team],
       record: {
@@ -144,23 +149,31 @@ export function financasActivityEntry(
           {
             ageBand: 'faisca',
             topic: 'Educação financeira',
-            difficulty: intermediate
-              ? { from: 'intermediate', to: 'intermediate' }
-              : { from: 'basic', to: 'basic' },
+            difficulty: advanced
+              ? { from: 'advanced', to: 'advanced' }
+              : revised
+                ? { from: 'intermediate', to: 'intermediate' }
+                : { from: 'basic', to: 'basic' },
             status: 'reviewed',
-            rationale: intermediate
-              ? 'A criança articula duas condições, compara uma mudança e resolve um cartão com apoio opcional.'
-              : 'Três rodadas crescentes de uma mesma situação de dinheiro, com moedinhas de valor 1 e quantidades até 8.',
+            rationale: advanced
+              ? 'A criança antecipa, testa e revê uma decisão combinando quantidades, prazos ou resultados possíveis.'
+              : revised
+                ? 'A criança articula duas condições, compara uma mudança e resolve um cartão com apoio opcional.'
+                : 'Três rodadas crescentes de uma mesma situação de dinheiro, com moedinhas de valor 1 e quantidades até 8.',
             objective: `Resolver e conferir as rodadas de “${activity.title}”.`,
             prerequisites: [
-              intermediate
-                ? 'Contar até seis e comparar quantidades com apoio visual.'
-                : activity.number === 1
-                  ? 'Nenhum: a primeira rodada apresenta a moedinha.'
-                  : 'Contar até 8 e a troca de uma moedinha por uma coisa (Troca-troca).',
+              advanced
+                ? 'Distribuir fichas e comparar duas opções com apoio visual.'
+                : revised
+                  ? 'Contar até seis e comparar quantidades com apoio visual.'
+                  : activity.number === 1
+                    ? 'Nenhum: a primeira rodada apresenta a moedinha.'
+                    : 'Contar até 8 e a troca de uma moedinha por uma coisa (Troca-troca).',
             ],
             supports: [
-              'Voz do Zappy, preços em bolinhas, figuras grandes e alternativa por toque para todo arraste.',
+              advanced
+                ? 'Voz do Zappy, demonstração por etapas, fichas, linha do tempo, previsão opcional e alternativa por toque.'
+                : 'Voz do Zappy, preços em bolinhas, figuras grandes e alternativa por toque para todo arraste.',
             ],
             rubricVersion: 1,
           },
@@ -216,7 +229,7 @@ export function financasActivityEntry(
               skillKey: skill,
               problemFamilyKey: `ef:jogo:${activity.slug}`,
               purpose: 'independent-practice',
-              domain: intermediate ? 'olitef' : 'common',
+              domain: revised ? 'olitef' : 'common',
               sourceItemId: `${key}:${index + 1}`,
             },
           })),
