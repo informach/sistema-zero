@@ -182,15 +182,13 @@ describe('apagar a própria resposta', () => {
   })
 
   test('a resposta que respondia a apagada fica; com `apagadas=1` a apagada aparece sem texto', async () => {
-    // Relógio próprio: duas respostas no mesmo milissegundo empatariam e o desempate pelo id
-    // (aleatório) trocaria a ordem de vez em quando (falhou assim no CI).
+    // No mesmo milissegundo o desempate é pelo UUID, que é aleatório nesta prova.
     let ms = Date.parse('2026-12-16T10:00:00.000Z')
     const ctx = buildApp({ clock: () => new Date(ms) })
     const channelId = await seedChannel(ctx)
     const author = studentHeaders(randomUUID())
     const other = studentHeaders(randomUUID())
     const threadId = await post(ctx, channelId, other)
-    ms += 1000
     const mine = await reply(ctx, threadId, author, 'Pergunta')
     ms += 1000
     const answer = await reply(ctx, threadId, other, 'Resposta à pergunta', mine.id)
