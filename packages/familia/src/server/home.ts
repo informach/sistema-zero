@@ -1,0 +1,486 @@
+import 'server-only'
+import { CREATOR_CLUB_SLUGS } from '@sistemazero/core/creations'
+import {
+  ParentChildBandsSchema,
+  type ParentDashboard,
+  ParentDashboardSchema,
+} from '@sistemazero/core/family-identity/parent-dashboard'
+import { type ParentGames, ParentGamesSchema } from '@sistemazero/core/family-identity/parent-games'
+import { IdentityUuidSchema } from '@sistemazero/core/identity'
+import { ParentLessonNotesSchema } from '@sistemazero/core/learning/lesson-learner-notes'
+import type { LiveCatalogView } from '@sistemazero/core/live'
+import { isParentDailyLimit, type ParentControls } from '@sistemazero/core/parent-controls'
+import type { ChildUsageView } from '@sistemazero/core/usage-time'
+import { studyCourseOf, studyCoursesOf } from '@sistemazero/member-shell/lib/course-view'
+import { readParentSession } from '@sistemazero/member-shell/lib/parent-session'
+import {
+  canAddProfile,
+  resolveProfileAllowance,
+} from '@sistemazero/member-shell/lib/profile-allowance'
+import type { SessionUser } from '@sistemazero/member-shell/lib/types'
+import { headers } from 'next/headers'
+import { z } from 'zod'
+import type { SchoolFamilyChild } from '@/components/familia/school/school-family-home'
+import { nextLessonOf } from '@/lib/course-outline'
+import {
+  FALHOU,
+  type HomeChild,
+  type HomeCommunityChannel,
+  type HomeRead,
+  type HomeRhythm,
+  lido,
+  type Read,
+} from '@/lib/home-data'
+import { type LearnCourse, nextTrackCourse, savedShelf } from '@/lib/learn-shelves'
+import type { PendingDecisions } from '@/lib/pending-decisions'
+import type { CatalogCourseView, ParentReportPrefsView } from '@/lib/types'
+import { type FamilyChildProfile, readFamilyChildren } from '@/server/family-children'
+import { parentGames, parentLessonNotes } from '@/server/guardian-management'
+import {
+  getCourseNextStepReadonly,
+  getMyCourse,
+  getProfileAllowanceReadonly,
+  getTeacherThreadsUnreadReadonly,
+  listCatalog,
+  listMyCourses,
+  listSavedCoursesReadonly,
+  listTeacherThreadsReadonly,
+} from '@/server/members'
+import { requireParentGateAccountOnly } from '@/server/parent-gate'
+import { lerRota, readPendingDecisions } from '@/server/pending-decisions'
+import { readChildrenSchoolsReadonly } from '@/server/school-routes'
+import { shell } from '@/server/shell-context'
+
+/**
+ * O Início do Família (Mesa da família, lote 2): tudo o que a página mostra, lido no servidor e em
+ * paralelo. Cada leitura é em melhor esforço e diz se deu certo (`Read<T>`): a que falha vira
+ * `{state: 'falhou'}` sozinha, sem derrubar as outras e sem virar zero ou lista vazia. Só a lista
+ * dos cursos é obrigatória (sem ela a página dá erro, como antes).
+ *
+ * As leituras da criança chamam as rotas BFF de sempre aqui mesmo (`lerRota`), com a sessão do
+ * documento (`x-sz-session`) que `homeRequest` sintetiza: a guarda e a recusa são as das rotas.
+ */
+
+/**
+ * As rotas BFF compostas (`server/shell.ts`), carregadas só depois da lista dos cursos: a prévia da
+ * equipe e quem só importa os tipos não montam o shell das rotas.
+ */
+type Rotas = typeof import('@/server/shell')['shell']['routes']
+
+const SETE_DIAS = 7 * 24 * 60 * 60 * 1000
+/** Quantos canais do fórum adulto e quantas conversas por canal o cartão "Na comunidade" lê. */
+const CANAIS_LIDOS = 8
+const CONVERSAS_POR_CANAL = 20
+
+/**
+ * O pedido que as rotas BFF da criança esperam, montado no render da página: os cabeçalhos do
+ * documento (cookies, `x-forwarded-*`) mais `x-sz-session` com a sessão do responsável (sem ela,
+ * as rotas recusam e cada leitura da criança vira `falhou`).
+ */
+export async function homeRequest(session: SessionUser | null): Promise<Request> {
+  const incoming = await headers()
+  const forwarded = new Headers(incoming)
+  forwarded.delete('x-sz-session')
+  const parent = session ? readParentSession(session) : null
+  if (parent?.ok) forwarded.set('x-sz-session', parent.parent.sessionId)
+  const host = incoming.get('x-forwarded-host') ?? incoming.get('host') ?? 'localhost'
+  const proto = incoming.get('x-forwarded-proto')?.split(',')[0]?.trim() || 'http'
+  return new Request(new URL('/', `${proto}://${host}`), { headers: forwarded })
+}
+
+/** Uma leitura em melhor esforço: o que lança ou não passa em `pick` vira `falhou`. */
+async function ler<R, T>(call: () => Promise<R>, pick: (result: R) => Read<T>): Promise<Read<T>> {
+  try {
+    return pick(await call())
+  } catch {
+    return FALHOU
+  }
+}
+
+type Reply<T> = { status: number; body?: T | null }
+const ok200 = <T>(reply: Reply<T>): T | null => (reply.status === 200 ? (reply.body ?? null) : null)
+
+/** O corpo JSON de uma resposta 2xx de rota BFF; `null` no resto. */
+async function corpoDaRota(call: () => Response | Promise<Response>): Promise<unknown> {
+  const response = await Promise.resolve()
+    .then(call)
+    .catch(() => null)
+  if (!response?.ok) return null
+  return response.json().catch(() => null)
+}
+
+const ChildrenStatsSchema = z
+  .object({
+    children: z.array(ParentDashboardSchema),
+    pendingProfileIds: z.array(IdentityUuidSchema).optional(),
+  })
+  .strict()
+
+const UsageSchema = z.object({
+  usage: z.object({
+    todaySeconds: z.number().nonnegative(),
+    days: z.array(z.object({ day: z.string(), seconds: z.number().nonnegative() })).max(31),
+    weekSeconds: z.number().nonnegative(),
+    activeDays: z.number().int().nonnegative(),
+  }),
+})
+
+const ReportPrefsSchema = z.object({
+  disabled: z.boolean(),
+  nextSendAt: z.string().nullable().optional(),
+})
+
+/** O resumo de cada criança: uma leitura para todas; a criança que não veio (ou pendente) falha. */
+async function readChildrenStats(
+  request: Request,
+  routes: Rotas,
+): Promise<Read<ReadonlyMap<string, ParentDashboard>>> {
+  const body = await corpoDaRota(() =>
+    requireParentGateAccountOnly(routes.childrenStats.GET)(request, undefined),
+  )
+  const parsed = ChildrenStatsSchema.safeParse(body)
+  if (!parsed.success) return FALHOU
+  return lido(new Map(parsed.data.children.map((child) => [child.profileId.toLowerCase(), child])))
+}
+
+async function readBands(ids: readonly string[]) {
+  const bands = await shell.members
+    .getChildBandsReadonly([...ids])
+    .then((response) =>
+      response.status === 200 ? ParentChildBandsSchema.safeParse(response.body) : null,
+    )
+    .catch(() => null)
+  return new Map(
+    bands?.success ? bands.data.bands.map((fact) => [fact.profileId.toLowerCase(), fact.band]) : [],
+  )
+}
+
+async function readChild(
+  request: Request,
+  routes: Rotas,
+  child: FamilyChildProfile,
+  withGames: boolean,
+): Promise<Pick<HomeChild, 'notes' | 'usage' | 'controls' | 'games'>> {
+  const [notes, usage, controls, games] = await Promise.all([
+    lerRota(request, parentLessonNotes.GET, child, 'lesson-notes').then((body) => {
+      const parsed = ParentLessonNotesSchema.safeParse(body)
+      return parsed.success && parsed.data.profileId.toLowerCase() === child.id.toLowerCase()
+        ? lido([...parsed.data.notes].sort((a, b) => b.updatedAt.localeCompare(a.updatedAt)))
+        : FALHOU
+    }),
+    lerRota(
+      request,
+      requireParentGateAccountOnly(routes.parentChildUsage.GET),
+      child,
+      'usage',
+    ).then((body): Read<ChildUsageView> => {
+      const parsed = UsageSchema.safeParse(body)
+      return parsed.success ? lido(parsed.data.usage) : FALHOU
+    }),
+    lerRota(
+      request,
+      requireParentGateAccountOnly(routes.parentChildControls.GET),
+      child,
+      'controls',
+    ).then((body): Read<ParentControls> => {
+      const controls = (body as { controls?: unknown } | null)?.controls
+      return typeof controls === 'object' &&
+        controls !== null &&
+        'dailyLimitMinutes' in controls &&
+        isParentDailyLimit(controls.dailyLimitMinutes)
+        ? lido(controls as ParentControls)
+        : FALHOU
+    }),
+    withGames
+      ? lerRota(request, parentGames.GET, child, 'games').then((body): Read<ParentGames> => {
+          const parsed = ParentGamesSchema.safeParse(body)
+          return parsed.success && parsed.data.profileId.toLowerCase() === child.id.toLowerCase()
+            ? lido(parsed.data)
+            : FALHOU
+        })
+      : Promise.resolve(null),
+  ])
+  return { notes, usage, controls, games }
+}
+
+/** As crianças com as leituras delas; cada leitura falha sozinha. */
+async function readChildren(
+  request: Request,
+  routes: Rotas,
+  children: readonly FamilyChildProfile[],
+): Promise<HomeChild[]> {
+  if (!children.length) return []
+  const withGames = children.length === 1
+  const [stats, bands, reads] = await Promise.all([
+    readChildrenStats(request, routes).catch(() => FALHOU),
+    readBands(children.map((child) => child.id)),
+    Promise.all(
+      children.map(async (child) => ({
+        child,
+        read: await readChild(request, routes, child, withGames),
+      })),
+    ),
+  ])
+  return reads.map(({ child, read }): HomeChild => {
+    const dashboard =
+      stats.state === 'ok' ? (stats.value.get(child.id.toLowerCase()) ?? null) : null
+    return {
+      id: child.id,
+      name: child.name,
+      photoUrl: child.photoUrl,
+      band: bands.get(child.id.toLowerCase()) ?? dashboard?.band.band ?? null,
+      ...(child.attention ? { attention: child.attention } : {}),
+      stats: dashboard ? lido(dashboard) : FALHOU,
+      ...read,
+    }
+  })
+}
+
+/** "Na comunidade": o canal do fórum adulto com mais conversas começadas nos últimos 7 dias. */
+async function readCommunity(now: Date): Promise<Read<HomeCommunityChannel | null>> {
+  const channels = await shell.hub.listChannels(CREATOR_CLUB_SLUGS.adult).catch(() => null)
+  const items = channels ? ok200(channels)?.items : null
+  if (!Array.isArray(items)) return FALHOU
+  const since = new Date(now.getTime() - SETE_DIAS)
+  const counts = await Promise.all(
+    items.slice(0, CANAIS_LIDOS).map(async (channel) => {
+      const page = await shell.hub
+        .listThreads(channel.id, { limit: CONVERSAS_POR_CANAL, sort: 'recent' })
+        .catch(() => null)
+      const threads = page ? ok200(page) : null
+      if (!threads || !Array.isArray(threads.items)) return null
+      const fresh = threads.items.filter(
+        (thread) =>
+          !thread.pending &&
+          thread.status === 'visible' &&
+          Date.parse(thread.createdAt) >= since.getTime(),
+      )
+      return {
+        id: channel.id,
+        slug: channel.slug,
+        name: channel.name,
+        newThreads: fresh.length,
+        // A página veio cheia de conversas novas: há (pelo menos) mais uma página.
+        more: fresh.length === threads.items.length && threads.hasMore,
+        since: since.toISOString(),
+      }
+    }),
+  )
+  const read = counts.filter((count) => count !== null)
+  const best = read.reduce<HomeCommunityChannel | null>(
+    (top, count) => (count.newThreads > (top?.newThreads ?? 0) ? count : top),
+    null,
+  )
+  // Sem canal com novidade entre os lidos e algum canal que falhou: não dá para dizer "nada novo".
+  if (!best && read.length < counts.length) return FALHOU
+  return lido(best)
+}
+
+async function readRhythm(): Promise<Read<HomeRhythm>> {
+  return ler(
+    () => shell.members.getGamificationReadonly(),
+    (reply) => {
+      const streak = ok200(reply)?.streak
+      if (!streak) return FALHOU
+      const weekDays =
+        Array.isArray(streak.weekDays) &&
+        streak.weekDays.length === 7 &&
+        streak.weekDays.every((day) => typeof day === 'boolean')
+          ? streak.weekDays
+          : null
+      return lido({ weekDays, daysThisWeek: weekDays ? weekDays.filter(Boolean).length : null })
+    },
+  )
+}
+
+/** A família só com o acesso da escola (sem curso nem plano): os itens do Início da escola. */
+async function readSchoolOnly(
+  children: readonly FamilyChildProfile[],
+): Promise<SchoolFamilyChild[] | null> {
+  const schools = await readChildrenSchoolsReadonly(children.map((child) => child.id)).catch(
+    () => null,
+  )
+  if (!schools) return null
+  const items = children.flatMap((child) => {
+    const school = schools[child.id]
+    return school?.enrollments.length ? [{ ...child, school }] : []
+  })
+  if (!items.length) return null
+  // Plano que não deu para ler não vira "sem plano".
+  const plan = await shell.familyPlans.readFamilyPlan().catch(() => ({ state: 'unknown' }))
+  return plan.state === 'none' ? items : null
+}
+
+/**
+ * O Início. `request` é o pedido das rotas da criança (`homeRequest`); pode vir como função, para
+ * só ser montado depois da lista dos cursos (a prévia da equipe não lê nada da pessoa).
+ */
+export async function readHome(
+  requestOf: Request | (() => Promise<Request>),
+  session: SessionUser | null,
+  now: Date = new Date(),
+): Promise<HomeRead> {
+  const collection = await listMyCourses().catch(() => null)
+  if (collection?.status !== 200) return { kind: 'cursos-falharam' }
+  if (collection.body?.viewMode === 'content_preview')
+    return { kind: 'previa', courses: collection.body.courses }
+  const myCourses = studyCoursesOf(collection.body)
+  if (!myCourses) return { kind: 'cursos-falharam' }
+  const request = typeof requestOf === 'function' ? await requestOf() : requestOf
+  const routes: Rotas = (await import('@/server/shell')).shell.routes
+
+  const [threads, unread, catalog, saved, profiles, tracks, rhythm, community, decisions] =
+    await Promise.all([
+      ler(listTeacherThreadsReadonly, (reply) => {
+        const body = ok200(reply)
+        return Array.isArray(body?.threads) ? lido(body.threads) : FALHOU
+      }),
+      ler(getTeacherThreadsUnreadReadonly, (reply) => {
+        const count = ok200(reply)?.count
+        return typeof count === 'number' ? lido(count) : FALHOU
+      }),
+      ler(listCatalog, (reply) => {
+        const body = ok200(reply)
+        return Array.isArray(body?.courses) ? lido(body.courses) : FALHOU
+      }),
+      ler(listSavedCoursesReadonly, (reply) => {
+        const body = ok200(reply)
+        return Array.isArray(body?.courses) ? lido(body.courses) : FALHOU
+      }),
+      readFamilyChildren(session).catch((): FamilyChildProfile[] => []),
+      // As trilhas do adulto (Realizador e livres): o próximo curso segue a ordem delas.
+      ler(
+        () => shell.members.bandTracksReadonly(),
+        (view) => (view ? lido(view) : FALHOU),
+      ),
+      readRhythm(),
+      readCommunity(now).catch(() => FALHOU),
+      ler(
+        () => readPendingDecisions(request),
+        (result): Read<PendingDecisions> => (result ? lido(result) : FALHOU),
+      ),
+    ])
+  const temCrianca = profiles.length > 0
+
+  const [continuation, escola, children, reportPrefs, workshops, vagaParaCrianca] =
+    await Promise.all([
+      readContinuation(myCourses, tracks.state === 'ok' ? tracks.value : null),
+      temCrianca && myCourses.length === 0 ? readSchoolOnly(profiles) : Promise.resolve(null),
+      readChildren(request, routes, profiles),
+      temCrianca
+        ? ler(
+            () =>
+              corpoDaRota(() =>
+                requireParentGateAccountOnly(routes.parentReportPrefs.GET)(request, undefined),
+              ),
+            (body): Read<ParentReportPrefsView> => {
+              const parsed = ReportPrefsSchema.safeParse(body)
+              return parsed.success ? lido(parsed.data) : FALHOU
+            },
+          )
+        : Promise.resolve(null),
+      temCrianca
+        ? ler(
+            () =>
+              corpoDaRota(() =>
+                requireParentGateAccountOnly(routes.parentLive)(
+                  new Request(new URL('/api/familia/live/enrollments', request.url), {
+                    headers: request.headers,
+                    signal: request.signal,
+                  }),
+                  { params: Promise.resolve({ path: ['enrollments'] }) },
+                ),
+              ),
+            (body): Read<LiveCatalogView> => {
+              const view = body as Partial<LiveCatalogView> | null
+              return view && Array.isArray(view.enrollments) && Array.isArray(view.sessions)
+                ? lido(view as LiveCatalogView)
+                : FALHOU
+            },
+          )
+        : Promise.resolve(null),
+      // Sem perfil de criança: a vaga do plano decide se aparece o cartão de cadastrar uma criança.
+      temCrianca
+        ? Promise.resolve(false)
+        : getProfileAllowanceReadonly()
+            .then((allowance) =>
+              canAddProfile(
+                resolveProfileAllowance({
+                  status: allowance.status,
+                  maxProfiles: allowance.body?.maxProfiles,
+                }),
+                0,
+              ),
+            )
+            .catch(() => false),
+    ])
+
+  return {
+    kind: 'inicio',
+    myCourses,
+    ...continuation,
+    tracks,
+    catalog,
+    savedCourses: savedOf(saved, catalog, myCourses),
+    recados: { threads, unread },
+    children,
+    temCrianca,
+    decisions,
+    aparelhos:
+      decisions.state === 'ok'
+        ? decisions.value.items.flatMap((item) => (item.kind === 'aparelho' ? [item] : []))
+        : [],
+    reportPrefs,
+    workshops,
+    rhythm,
+    community,
+    vagaParaCrianca,
+    escola,
+  }
+}
+
+type StudyCourses = NonNullable<ReturnType<typeof studyCoursesOf>>
+
+/** O "continuar": o próximo curso pelas trilhas, o detalhe dele, a próxima aula e o próximo passo. */
+async function readContinuation(
+  myCourses: StudyCourses,
+  tracks: Parameters<typeof nextTrackCourse>[0],
+) {
+  const nextCourse = nextTrackCourse(tracks, myCourses)
+  const detail = nextCourse ? await getMyCourse(nextCourse.courseSlug).catch(() => null) : null
+  const course = studyCourseOf(detail?.status === 200 ? detail.body : null)
+  // O próximo passo anotado ao parar ou no fim da aula (Realizador): melhor esforço.
+  const nextStepRead = course
+    ? await getCourseNextStepReadonly(course.slug).catch(() => null)
+    : null
+  const nextStep = nextStepRead?.status === 200 ? (nextStepRead.body?.nextStep?.text ?? null) : null
+  const candidate = course ? nextLessonOf(course) : null
+  // Curso cujas aulas já estão todas feitas não tem aula para continuar: o cartão sai.
+  const next = candidate && !candidate.lesson.completed ? candidate : null
+  return { nextCourse, course, next, nextStep }
+}
+
+/** "Minha lista" cruzada com o catálogo. A lista com itens e o catálogo fora: não dá para mostrar. */
+function savedOf(
+  saved: Read<Parameters<typeof savedShelf>[0]>,
+  catalog: Read<CatalogCourseView[]>,
+  myCourses: StudyCourses,
+): Read<LearnCourse[]> {
+  if (saved.state !== 'ok') return FALHOU
+  if (!saved.value.length) return lido([])
+  if (catalog.state !== 'ok') return FALHOU
+  const progressBySlug = new Map(myCourses.map((item) => [item.courseSlug, item.progress]))
+  return lido(
+    savedShelf(
+      saved.value,
+      catalog.value.map(
+        (item): LearnCourse => ({
+          ...item,
+          progress: progressBySlug.get(item.courseSlug) ?? null,
+          continueLessonId:
+            myCourses.find((mine) => mine.courseId === item.courseId)?.continueLessonId ?? null,
+        }),
+      ),
+    ),
+  )
+}
