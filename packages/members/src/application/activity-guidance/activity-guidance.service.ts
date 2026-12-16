@@ -46,6 +46,7 @@ import {
 } from '../activity-attempts/guardian-catalogue'
 import { authorizeGuardianAction } from '../guardians/authorize-guardian-action'
 import { GuardianActivityAccess } from './guardian-activity-access'
+import { readSuggesterNames, type SuggesterNamesSource } from './suggester-names'
 
 type Tx = Parameters<Parameters<DrizzleActivityAttemptRepository['inGuardianOperation']>[5]>[0]
 
@@ -75,6 +76,8 @@ export class ActivityGuidanceService {
       guardian: GuardianAuthorizationAuthority | undefined
       coverage: GuardianCoverageSource
       clock: () => Date
+      /** Fonte do nome público dos adultos (o Auth). Sem ela, a vista sai sem `suggestedByName`. */
+      adultNames?: SuggesterNamesSource | null
     },
   ) {
     this.access = new GuardianActivityAccess(deps)
@@ -208,19 +211,21 @@ export class ActivityGuidanceService {
         return { suggestionId: raced.id }
       },
     )
-    const [view] = await this.deps.repository.inGuardianRead(
+    const read = await this.deps.repository.inGuardianRead(
       current,
       profileId,
-      async (tx, beforeSql) =>
-        this.guardianViews(
-          actor.userId,
-          profileId,
-          [await this.mustFind(String(response.suggestionId), profileId, tx, beforeSql)],
-          tx,
-          beforeSql,
-        ),
+      async (tx, beforeSql) => {
+        const records = [
+          await this.mustFind(String(response.suggestionId), profileId, tx, beforeSql),
+        ]
+        return {
+          records,
+          views: await this.guardianViews(actor.userId, profileId, records, tx, beforeSql),
+        }
+      },
     )
     current.assertCurrent()
+    const [view] = await this.withSuggesterNames(read.views, read.records)
     return GuardianActivitySuggestionSchema.parse(view)
   }
 
@@ -245,26 +250,29 @@ export class ActivityGuidanceService {
         permission: 'read_progress',
       }),
     )
-    const response = await this.deps.repository.inGuardianRead(
+    const read = await this.deps.repository.inGuardianRead(
       current,
       profileId,
       async (tx, beforeSql) => {
         const page = await this.deps.suggestions.openPageForProfile(profileId, query, tx, beforeSql)
-        return GuardianActivitySuggestionListSchema.parse({
-          suggestions: await this.guardianViews(
+        return {
+          page,
+          views: await this.guardianViews(
             current.actor.userId,
             profileId,
             page.items,
             tx,
             beforeSql,
           ),
-          nextCursor: page.nextCursor,
-          hasMore: page.hasMore,
-        })
+        }
       },
     )
     current.assertCurrent()
-    return response
+    return GuardianActivitySuggestionListSchema.parse({
+      suggestions: await this.withSuggesterNames(read.views, read.page.items),
+      nextCursor: read.page.nextCursor,
+      hasMore: read.page.hasMore,
+    })
   }
 
   /** Retira a sugestão (de qualquer responsável do filho). Repetir não muda nada. */
@@ -307,19 +315,19 @@ export class ActivityGuidanceService {
         return { suggestionId }
       },
     )
-    const [view] = await this.deps.repository.inGuardianRead(
+    const read = await this.deps.repository.inGuardianRead(
       current,
       profileId,
-      async (tx, beforeSql) =>
-        this.guardianViews(
-          actor.userId,
-          profileId,
-          [await this.mustFind(suggestionId, profileId, tx, beforeSql)],
-          tx,
-          beforeSql,
-        ),
+      async (tx, beforeSql) => {
+        const records = [await this.mustFind(suggestionId, profileId, tx, beforeSql)]
+        return {
+          records,
+          views: await this.guardianViews(actor.userId, profileId, records, tx, beforeSql),
+        }
+      },
     )
     current.assertCurrent()
+    const [view] = await this.withSuggesterNames(read.views, read.records)
     return GuardianActivitySuggestionSchema.parse(view)
   }
 
@@ -366,6 +374,28 @@ export class ActivityGuidanceService {
         suggestedAt: suggestion.createdAt.toISOString(),
       })
     return views
+  }
+
+  /**
+   * Quem sugeriu (Mesa da família, lote 3): o apelido público do adulto ou o primeiro nome, lido
+   * no Auth DEPOIS da leitura autorizada e da conferência da janela (a chamada de rede não gasta
+   * a janela de 2 s da autoridade). Falha ou prazo deixam `null`: a lista nunca cai por isso.
+   * Sem a fonte composta, a vista sai como antes (sem o campo).
+   */
+  private async withSuggesterNames(
+    views: GuardianActivitySuggestion[],
+    records: readonly ActivitySuggestionRecord[],
+  ): Promise<GuardianActivitySuggestion[]> {
+    const source = this.deps.adultNames
+    if (!source || views.length === 0) return views
+    const names = await readSuggesterNames(
+      source,
+      records.map((record) => record.suggestedByAccountId),
+    ).catch(() => new Map<string, string | null>())
+    return views.map((view, index) => {
+      const accountId = records[index]?.suggestedByAccountId
+      return { ...view, suggestedByName: (accountId && names.get(accountId)) ?? null }
+    })
   }
 
   /** Revisões fixadas lidas uma vez por pedido. */

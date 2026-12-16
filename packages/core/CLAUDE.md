@@ -1,5 +1,17 @@
 # CLAUDE.md — @sistemazero/core
 
+## Convite para várias crianças e quem sugeriu (16/12/2026, Mesa da família, lote 3)
+
+`family-identity/guardian-management.ts`: `IssueGuardianInvitationSchema` aceita `profileId` OU
+`profileIds` (1 a `GUARDIAN_INVITATION_MAX_PROFILES` = 10, sem repetir; `replaces` só com uma
+criança); `guardianInvitationProfileIds(command)` devolve a lista. Opcionais novos:
+`GuardianInvitationIssuedSchema.invitations`, `GuardianInvitationPreviewSchema.profiles`,
+`GuardianManagementViewSchema.guardians[].acceptedAt` e o schema novo
+`GuardianInvitationAcceptedSchema` (`{profileId, authorizationVersion, profiles?}`).
+`activity-guidance`: `GuardianActivitySuggestionSchema.suggestedByName` (opcional e anulável, até
+64). ⚠️ Os schemas são estritos: o Auth e o Members que mandam os campos novos precisam do BFF que
+os conhece. Teste: `tests/familia-mesa-lote3-contratos.test.ts`.
+
 ## Autorizações: leitura agregada e "antes e agora" (16/12/2026, Mesa da família, lote 3)
 
 `consents/index.ts`: `CONSENT_PURPOSE_LABELS` (os nomes que a família lê, iguais aos do cartão do

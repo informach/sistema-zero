@@ -219,6 +219,7 @@ import {
   familyIdentityBackfillRuns,
   familyMembers,
   guardianAuthorities,
+  guardianInvitationGroups,
   guardianInvitations,
   impersonationTokens,
   institutionLinkSources,
@@ -9788,6 +9789,175 @@ describe.skipIf(!configuredUrl)('família durável e guardiões no PostgreSQL re
         ),
       )
     expect(audit).toHaveLength(1)
+  })
+
+  async function groupInvitationFixture() {
+    const home = await household()
+    const sibling = await legacyProfile(home.principalId)
+    expect(await repository.preserveLegacyOwner(home.principalId, sibling, now)).toBeTruthy()
+    const recipientId = await newUser()
+    const [recipient] = await current()
+      .db.select({ email: users.email })
+      .from(users)
+      .where(eq(users.id, recipientId))
+    if (!recipient) throw new Error('Destinatário ausente.')
+    const command = {
+      profileIds: [home.profileId, sibling],
+      recipientEmail: recipient.email,
+      permissions: ['read_progress' as const],
+      requestId: randomUUID(),
+      replaces: null,
+    }
+    const service = invitationService()
+    const issued = await service.issue(actor(home.principalId), command, true)
+    if (!issued.delivery) throw new Error('O link deveria sair na primeira emissão.')
+    return { ...home, sibling, recipientId, command, service, issued, token: issued.delivery.token }
+  }
+
+  async function guardsOf(userId: string, profileIds: string[]) {
+    return current()
+      .db.select()
+      .from(profileGuardians)
+      .where(
+        and(eq(profileGuardians.userId, userId), inArray(profileGuardians.profileId, profileIds)),
+      )
+  }
+
+  test('Mesa da família, lote 3: um link para duas crianças cria as duas guardas no aceite', async () => {
+    const f = await groupInvitationFixture()
+    const children = [f.profileId, f.sibling]
+    expect(f.issued.invitations?.map((invitation) => invitation.profileId)).toEqual(children)
+    const stored = await current()
+      .db.select()
+      .from(guardianInvitations)
+      .where(eq(guardianInvitations.issuedBy, f.principalId))
+    expect(stored.map((row) => row.profileId).sort()).toEqual([...children].sort())
+    const [group] = await current()
+      .db.select()
+      .from(guardianInvitationGroups)
+      .where(eq(guardianInvitationGroups.issuedBy, f.principalId))
+    expect(group?.invitationIds).toEqual(f.issued.invitations?.map((i) => i.invitationId) ?? [])
+    // Só o hash do link fica guardado; o segredo de cada criança não é o do link.
+    expect(JSON.stringify([group, stored])).not.toContain(f.token)
+    expect(stored.every((row) => row.tokenHash !== group?.tokenHash)).toBe(true)
+    // Repetir o pedido devolve os mesmos convites, sem link novo.
+    const replay = await f.service.issue(actor(f.principalId), f.command, true)
+    expect(replay.delivery).toBeNull()
+    expect(replay.invitations).toEqual(f.issued.invitations)
+    const preview = await f.service.preview(actor(f.recipientId), f.token)
+    expect(preview.state).toBe('pending')
+    expect(preview.profiles?.map((profile) => profile.profileId)).toEqual(children)
+    const accepted = await f.service.accept(actor(f.recipientId), f.token, randomUUID(), true)
+    expect(accepted.profiles?.map((profile) => profile.profileId)).toEqual(children)
+    const guards = await guardsOf(f.recipientId, children)
+    expect(guards).toHaveLength(2)
+    expect(guards.every((guard) => guard.state === 'active' && guard.role === 'companion')).toBe(
+      true,
+    )
+    // O aceite repetido devolve o mesmo, sem guarda nem auditoria a mais.
+    expect(await f.service.accept(actor(f.recipientId), f.token, randomUUID(), true)).toEqual(
+      accepted,
+    )
+    const audit = await current()
+      .db.select()
+      .from(auditLogs)
+      .where(
+        and(
+          inArray(auditLogs.targetId, f.issued.invitations?.map((i) => i.invitationId) ?? []),
+          eq(auditLogs.action, 'auth.guardian.invitation_accepted'),
+        ),
+      )
+    expect(audit).toHaveLength(2)
+    // A gestão de cada criança mostra o convite aceito e quando o adulto começou.
+    const management = new GuardianService(repository, () => now)
+    for (const profileId of children) {
+      const view = await management.readManagement(actor(f.principalId), { profileId })
+      expect(view.invitations.map((invitation) => invitation.state)).toEqual(['accepted'])
+      const companion = view.guardians.find((guardian) => guardian.userId === f.recipientId)
+      expect(companion?.acceptedAt).toBe(now.toISOString())
+      const principal = view.guardians.find((guardian) => guardian.userId === f.principalId)
+      expect(typeof principal?.acceptedAt).toBe('string')
+    }
+  })
+
+  test('Mesa da família, lote 3: falha numa criança do link não cria a guarda em nenhuma', async () => {
+    const f = await groupInvitationFixture()
+    // O adulto já acompanha a segunda criança: o convite dela não vale mais.
+    await companion(f.sibling, ['read_progress'], f.recipientId)
+    expect(
+      await rejectionOf(() => f.service.accept(actor(f.recipientId), f.token, randomUUID(), true)),
+    ).toBeInstanceOf(ForbiddenError)
+    expect(
+      await rejectionOf(() => f.service.preview(actor(f.recipientId), f.token)),
+    ).toBeInstanceOf(ForbiddenError)
+    expect(await guardsOf(f.recipientId, [f.profileId])).toHaveLength(0)
+    const pending = await current()
+      .db.select({ state: guardianInvitations.state })
+      .from(guardianInvitations)
+      .where(eq(guardianInvitations.issuedBy, f.principalId))
+    expect(pending.map((row) => row.state)).toEqual(['pending', 'pending'])
+    const audit = await current()
+      .db.select()
+      .from(auditLogs)
+      .where(
+        and(
+          inArray(auditLogs.targetId, f.issued.invitations?.map((i) => i.invitationId) ?? []),
+          eq(auditLogs.action, 'auth.guardian.invitation_accepted'),
+        ),
+      )
+    expect(audit).toHaveLength(0)
+  })
+
+  test('Mesa da família, lote 3: emitir o link exige a autoridade em cada criança, tudo ou nada', async () => {
+    const home = await household()
+    const stranger = await household()
+    const recipientId = await newUser()
+    const [recipient] = await current()
+      .db.select({ email: users.email })
+      .from(users)
+      .where(eq(users.id, recipientId))
+    if (!recipient) throw new Error('Destinatário ausente.')
+    expect(
+      await rejectionOf(() =>
+        invitationService().issue(
+          actor(home.principalId),
+          {
+            profileIds: [home.profileId, stranger.profileId],
+            recipientEmail: recipient.email,
+            permissions: ['read_progress'],
+            requestId: randomUUID(),
+            replaces: null,
+          },
+          true,
+        ),
+      ),
+    ).toBeInstanceOf(ForbiddenError)
+    const created = await current()
+      .db.select({ id: guardianInvitations.id })
+      .from(guardianInvitations)
+      .where(eq(guardianInvitations.issuedBy, home.principalId))
+    expect(created).toHaveLength(0)
+    const groups = await current()
+      .db.select({ id: guardianInvitationGroups.id })
+      .from(guardianInvitationGroups)
+      .where(eq(guardianInvitationGroups.issuedBy, home.principalId))
+    expect(groups).toHaveLength(0)
+  })
+
+  test('Mesa da família, lote 3: convite retirado de uma criança fica fora do aceite do link', async () => {
+    const f = await groupInvitationFixture()
+    const second = f.issued.invitations?.[1]
+    if (!second) throw new Error('Convite da segunda criança ausente.')
+    await f.service.withdraw(
+      actor(f.principalId),
+      { invitationId: second.invitationId, expectedVersion: 1, requestId: randomUUID() },
+      true,
+    )
+    const accepted = await f.service.accept(actor(f.recipientId), f.token, randomUUID(), true)
+    expect(accepted.profiles?.map((profile) => profile.profileId)).toEqual([f.profileId])
+    expect(
+      (await guardsOf(f.recipientId, [f.profileId, f.sibling])).map((g) => g.profileId),
+    ).toEqual([f.profileId])
   })
 
   test('retirada e aceite concorrentes têm uma única transição vencedora', async () => {

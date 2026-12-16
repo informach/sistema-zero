@@ -1,8 +1,11 @@
 import { randomBytes } from 'node:crypto'
 import { VersionSchema } from '@sistemazero/core/contracts'
-import type { VerifiedActor } from '@sistemazero/core/family-identity'
+import type { ProfileGuardianPermission, VerifiedActor } from '@sistemazero/core/family-identity'
 import {
+  type GuardianInvitationAccepted,
+  type GuardianInvitationIssued,
   GuardianInvitationTokenSchema,
+  guardianInvitationProfileIds,
   IssueGuardianInvitationSchema,
 } from '@sistemazero/core/family-identity/guardian-management'
 import { ForbiddenError } from '@sistemazero/core/http'
@@ -15,6 +18,17 @@ import { ParentReauthenticationRequiredError } from '../../domain/study-access/e
 
 const issueSchema = IssueGuardianInvitationSchema
 type IssueCommand = z.input<typeof issueSchema>
+const INVITATION_TTL_MS = 7 * 86_400_000
+
+/**
+ * O `requestId` do convite de cada criança do link de várias: derivado do pedido e da criança
+ * (estável no retry), porque o convite por criança é único por quem convida e pedido.
+ */
+export function groupChildRequestId(requestId: string, profileId: string): string {
+  const hash = sha256Hex(`guardian-invitation-group:${requestId}:${profileId}`)
+  const variant = (8 | (Number.parseInt(hash.slice(16, 17), 16) & 3)).toString(16)
+  return `${hash.slice(0, 8)}-${hash.slice(8, 12)}-5${hash.slice(13, 16)}-${variant}${hash.slice(17, 20)}-${hash.slice(20, 32)}`
+}
 
 /** A sessão e a autenticação recente são resolvidas na mesma borda dos outros comandos parentais. */
 export class GuardianInvitationService {
@@ -32,22 +46,37 @@ export class GuardianInvitationService {
     return preview
   }
 
-  async issue(actor: VerifiedActor, command: IssueCommand, recentAuthentication: boolean) {
+  async issue(
+    actor: VerifiedActor,
+    command: IssueCommand,
+    recentAuthentication: boolean,
+  ): Promise<GuardianInvitationIssued> {
     this.requireParent(actor, recentAuthentication)
     const parsed = issueSchema.parse(command)
     const permissions = [...parsed.permissions].sort()
-    const requestHash = sha256Hex(JSON.stringify({ ...parsed, permissions }))
+    const profileIds = guardianInvitationProfileIds(parsed)
+    if (profileIds.length > 1) return this.issueGroup(actor, parsed, profileIds, permissions)
+    const [profileId] = profileIds
+    if (!profileId) throw new ForbiddenError('Não foi possível emitir o convite.')
+    // O hash do convite de uma criança segue o comando antigo, campo a campo e na mesma ordem.
+    const single = {
+      profileId,
+      recipientEmail: parsed.recipientEmail,
+      permissions,
+      requestId: parsed.requestId,
+      replaces: parsed.replaces,
+    }
+    const requestHash = sha256Hex(JSON.stringify(single))
     const token = randomBytes(32).toString('base64url')
     const now = this.clock()
     const result = await this.repository.issue({
-      ...parsed,
-      permissions,
+      ...single,
       requestHash,
       id: this.newId(),
       actorUserId: actor.actorId,
       actorSessionId: actor.sessionId,
       tokenHash: sha256Hex(token),
-      expiresAt: new Date(now.getTime() + 7 * 86_400_000),
+      expiresAt: new Date(now.getTime() + INVITATION_TTL_MS),
     })
     if (result.outcome === 'conflict') throw new GuardianVersionConflictError()
     if (result.outcome === 'not_found')
@@ -57,6 +86,78 @@ export class GuardianInvitationService {
       invitationId: result.invitationId,
       version: result.version,
       delivery: result.outcome === 'issued' ? { token } : null,
+      ...(parsed.profileIds
+        ? {
+            invitations: [
+              { profileId, invitationId: result.invitationId, version: result.version },
+            ],
+          }
+        : {}),
+    }
+  }
+
+  /**
+   * Um link para várias crianças (Mesa da família, lote 3): um convite por criança, com toda a
+   * régua do convite avulso, amarrado a UM segredo. O segredo de cada convite por criança é
+   * sorteado e descartado (nunca entregue): só o do grupo abre o aceite.
+   */
+  private async issueGroup(
+    actor: VerifiedActor,
+    parsed: z.output<typeof issueSchema>,
+    profileIds: readonly string[],
+    permissions: readonly ProfileGuardianPermission[],
+  ): Promise<GuardianInvitationIssued> {
+    const requestHash = sha256Hex(
+      JSON.stringify({
+        profileIds,
+        recipientEmail: parsed.recipientEmail,
+        permissions,
+        requestId: parsed.requestId,
+        replaces: null,
+      }),
+    )
+    const token = randomBytes(32).toString('base64url')
+    const now = this.clock()
+    const invitations = profileIds.map((profileId) => {
+      const requestId = groupChildRequestId(parsed.requestId, profileId)
+      return {
+        id: this.newId(),
+        profileId,
+        tokenHash: sha256Hex(randomBytes(32).toString('base64url')),
+        requestId,
+        requestHash: sha256Hex(
+          JSON.stringify({
+            profileId,
+            recipientEmail: parsed.recipientEmail,
+            permissions,
+            requestId,
+            replaces: null,
+          }),
+        ),
+      }
+    })
+    const result = await this.repository.issueGroup({
+      id: this.newId(),
+      actorUserId: actor.actorId,
+      actorSessionId: actor.sessionId,
+      recipientEmail: parsed.recipientEmail,
+      permissions,
+      tokenHash: sha256Hex(token),
+      requestId: parsed.requestId,
+      requestHash,
+      expiresAt: new Date(now.getTime() + INVITATION_TTL_MS),
+      invitations,
+    })
+    if (result.outcome === 'conflict') throw new GuardianVersionConflictError()
+    if (result.outcome === 'not_found')
+      throw new ForbiddenError('Não foi possível emitir o convite.')
+    const [first] = result.invitations
+    if (!first) throw new ForbiddenError('Não foi possível emitir o convite.')
+    return {
+      invitationId: first.invitationId,
+      version: first.version,
+      delivery: result.outcome === 'issued' ? { token } : null,
+      invitations: result.invitations.map((invitation) => ({ ...invitation })),
     }
   }
 
@@ -84,7 +185,7 @@ export class GuardianInvitationService {
     token: string,
     requestId: string,
     recentAuthentication: boolean,
-  ) {
+  ): Promise<GuardianInvitationAccepted> {
     this.requireParent(actor, recentAuthentication)
     const secret = GuardianInvitationTokenSchema.parse(token)
     const result = await this.repository.accept({
@@ -95,7 +196,12 @@ export class GuardianInvitationService {
     })
     if (result.outcome === 'unavailable')
       throw new ForbiddenError('Convite indisponível para esta conta.')
-    return { profileId: result.profileId, authorizationVersion: result.authorizationVersion }
+    const accepted: GuardianInvitationAccepted = {
+      profileId: result.profileId,
+      authorizationVersion: result.authorizationVersion,
+      ...(result.profiles ? { profiles: result.profiles.map((profile) => ({ ...profile })) } : {}),
+    }
+    return accepted
   }
 
   private requireParent(actor: VerifiedActor, recentAuthentication: boolean) {

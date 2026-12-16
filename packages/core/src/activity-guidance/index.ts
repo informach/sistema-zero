@@ -63,7 +63,7 @@ export const ActivitySuggestionStateSchema = z.enum(ACTIVITY_SUGGESTION_STATES)
 export const ActivitySuggestionProgressSchema = z.enum(['not_started', 'in_progress', 'completed'])
 export type ActivitySuggestionProgress = z.infer<typeof ActivitySuggestionProgressSchema>
 
-/** O que o responsável vê das sugestões de um filho. `mine` separa quem sugeriu sem expor o outro adulto. */
+/** O que o responsável vê das sugestões de um filho. `mine` separa as próprias das do outro adulto. */
 export const GuardianActivitySuggestionSchema = z.strictObject({
   suggestionId: IdentityUuidSchema,
   profileId: IdentityUuidSchema,
@@ -75,6 +75,12 @@ export const GuardianActivitySuggestionSchema = z.strictObject({
   state: ActivitySuggestionStateSchema,
   progress: ActivitySuggestionProgressSchema,
   mine: z.boolean(),
+  /**
+   * Como os adultos da família veem quem sugeriu (Mesa da família, lote 3, 16/12/2026): o
+   * apelido público do adulto ou, sem apelido, o primeiro nome. `null` quando o nome não pôde
+   * ser lido; opcional para o Members antigo.
+   */
+  suggestedByName: z.string().trim().min(1).max(64).nullable().optional(),
   suggestedAt: z.iso.datetime(),
 })
 export type GuardianActivitySuggestion = z.infer<typeof GuardianActivitySuggestionSchema>

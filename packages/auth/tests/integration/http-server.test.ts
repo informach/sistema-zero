@@ -146,6 +146,7 @@ function familyHttpManagement(
       {
         preview: unexpectedFamilyHttpCall,
         issue: unexpectedFamilyHttpCall,
+        issueGroup: unexpectedFamilyHttpCall,
         withdraw: unexpectedFamilyHttpCall,
         accept: unexpectedFamilyHttpCall,
       },

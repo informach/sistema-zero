@@ -1,5 +1,14 @@
 # CLAUDE.md — @sistemazero/member-shell
 
+## Convite de várias crianças e quem sugeriu (16/12/2026, Mesa da família, lote 3)
+
+`routes/guardian-management.ts`: a emissão repassa `profileIds` (o schema do core valida) e devolve
+`invitations`; a prévia devolve `profiles`; o aceite agora confere a resposta pelo
+`GuardianInvitationAcceptedSchema` do core (com `profiles` opcional; antes era um schema local
+estrito que recusaria o campo); a gestão repassa `guardians[].acceptedAt`. `routes/activity-player.ts`
+repassa `suggestedByName` das sugestões (pelo schema do core). Testes: casos "lote 3" de
+`tests/guardian-management-route.test.ts` e `tests/guardian-library-routes.test.ts`.
+
 ## Todas as autorizações da criança (16/12/2026, Mesa da família, lote 3)
 
 `routes/parent-consents.ts`: `createParentConsentOverviewRoute` (GET, sem query) lê
