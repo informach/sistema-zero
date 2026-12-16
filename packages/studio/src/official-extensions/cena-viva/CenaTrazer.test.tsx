@@ -2,6 +2,10 @@ import { afterEach, describe, expect, it } from 'bun:test'
 import { act, cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react'
 import { createEmptyProject } from '#core'
 import { ClassicStage } from '../../components/preview/ClassicStage'
+import {
+  captureProjectStorageScope,
+  setProjectStorageNamespace,
+} from '../../state/projectStorageRuntime'
 import { StudioStoresContext } from '../../state/storesContext'
 import { createStudioStores } from '../../state/studioStores'
 import { STANDALONE_CONFIG, StudioConfigProvider } from '../../studio/config'
@@ -36,6 +40,14 @@ const DRAWINGS: StudioPintaDrawingSummary[] = [
   { id: 'b1', name: 'por-do-sol', role: 'background', updatedAt: 2, thumbDataUrl: PNG },
   { id: 't1', name: 'grama', role: 'tileset', updatedAt: 1, thumbDataUrl: PNG },
 ]
+
+function respostaPendente() {
+  let resolve!: () => void
+  const promise = new Promise<void>((done) => {
+    resolve = done
+  })
+  return { promise, resolve }
+}
 
 function fakePinta(drawings = DRAWINGS) {
   const imports: string[] = []
@@ -331,6 +343,67 @@ describe('a gaveta Trazer do Pinta e do Molda (Cena Viva, 16/12/2026)', () => {
     expect(calls).toEqual([undefined, 'tok-1'])
     const modelo = stores.project.getState().project?.assets?.find((a) => a.name === 'foguete')
     expect(modelo?.kind).toBe('model3d')
+  })
+
+  for (const troca of ['projeto', 'perfil', 'permissão'] as const) {
+    it(`descarta a resposta atrasada do Pinta após troca de ${troca}`, async () => {
+      const pinta = fakePinta()
+      const importar = pinta.adapter.import
+      const espera = respostaPendente()
+      pinta.adapter.import = async (id, options) => {
+        const desenho = importar(id, options)
+        await espera.promise
+        return desenho
+      }
+      const stores = stage({ pinta: pinta.adapter })
+      await openCharacters()
+      fireEvent.click(await screen.findByRole('button', { name: 'dragao verde' }))
+      expect(pinta.imports).toEqual(['d1'])
+      const original = captureProjectStorageScope().namespace
+      try {
+        await act(async () => {
+          if (troca === 'projeto')
+            stores.project.setState({ project: createEmptyProject('outro', 'Outro palco') })
+          if (troca === 'perfil') setProjectStorageNamespace('outro-perfil-cena')
+          if (troca === 'permissão') stores.project.setState({ editingAccess: 'observer' })
+          espera.resolve()
+        })
+        expect(stores.project.getState().project?.assets ?? []).toEqual([])
+        expect(stores.ui.getState().cenaArrumacao).toEqual([])
+      } finally {
+        if (troca === 'perfil') setProjectStorageNamespace(original)
+      }
+    })
+  }
+
+  it('fechar a gaveta impede o aceite tardio da revisão do Molda', async () => {
+    const espera = respostaPendente()
+    let chamadas = 0
+    const molda: StudioMoldaLibraryAdapter = {
+      list: async () => [
+        { id: 'm1', name: 'foguete', kind: 'model', updatedAt: 3, thumbDataUrl: PNG },
+      ],
+      import: async () => {
+        chamadas++
+        await espera.promise
+        return {
+          ok: false,
+          error: 'Revise.',
+          code: 'needs-review',
+          review: { token: 'tok-1', losses: ['cor'] },
+        }
+      },
+    }
+    const stores = stage({ palco: '3d', molda })
+    fireEvent.click(await screen.findByRole('button', { name: 'Pôr um personagem' }))
+    fireEvent.click(screen.getByRole('button', { name: 'Trazer do Molda' }))
+    fireEvent.click(await screen.findByRole('button', { name: 'foguete' }))
+    expect(chamadas).toBe(1)
+    fireEvent.keyDown(document, { key: 'Escape' })
+    expect(screen.queryByRole('dialog')).toBeNull()
+    await act(async () => espera.resolve())
+    expect(chamadas).toBe(1)
+    expect(stores.ui.getState().cenaArrumacao).toEqual([])
   })
 
   it('erro do Pinta aparece na gaveta e nada entra em cena', async () => {

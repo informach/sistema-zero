@@ -11,6 +11,7 @@ import {
 } from '@sistemazero/core/activity-games'
 import { FAISCA_BASICO_ACTIVITIES } from '@sistemazero/core/activity-games/catalog'
 import { FAISCA_AVANCADO_ACTIVITIES } from '@sistemazero/core/activity-games/catalog-avancado'
+import { FAISCA_FINANCAS_BASICO_ACTIVITIES } from '@sistemazero/core/activity-games/catalog-financas'
 import { evaluateFaiscaGame } from '@sistemazero/core/activity-games/evaluate'
 import {
   ACTIVITY_INTERACTION_VERSION,
@@ -80,6 +81,10 @@ const MECHANIC_LABELS: Readonly<Record<FaiscaGameMechanic, string>> = {
   tocaaqui: 'Toca-aqui (cada um com cada outro)',
   fotos: 'Fotos em fila (todas as ordens)',
   moldes: 'Moldes do cubo (dobrar e marcar)',
+  mercado: 'Mercadinho (pagar com moedinhas)',
+  mochila: 'Mochila (preciso ou quero)',
+  cofrinho: 'Cofrinho (guardar para depois)',
+  potes: 'Potes (cada moedinha num lugar)',
 }
 const QUESTION_LABELS = {
   nos_ninhos: 'Quantos passarinhos ficam nos ninhos?',
@@ -94,6 +99,15 @@ const NEW_MECHANICS = ['espelho', 'roda', 'casas', 'combinacoes'] as const
 const ROUNDS = FAISCA_BASICO_ACTIVITIES.flatMap((activity) =>
   activity.rounds.map((round, index) => ({
     key: `${activity.number}-${index + 1}`,
+    activity,
+    index,
+    round,
+  })),
+)
+/** As rodadas da Educação financeira (chave `ef-jogo-rodada`): moedinhas, preços e escolhas. */
+const MONEY_ROUNDS = FAISCA_FINANCAS_BASICO_ACTIVITIES.flatMap((activity) =>
+  activity.rounds.map((round, index) => ({
+    key: `ef-${activity.number}-${index + 1}`,
     activity,
     index,
     round,
@@ -125,7 +139,14 @@ const ADVANCED_MECHANICS: readonly FaiscaGameMechanic[] = [
   'tocaaqui',
   'fotos',
   'moldes',
+  'mercado',
+  'mochila',
+  'cofrinho',
+  'potes',
 ]
+/** As brincadeiras da Educação financeira: sem cartão de desafio (o schema recusa `card`). */
+const MONEY_MECHANICS: readonly FaiscaGameMechanic[] = ['mercado', 'mochila', 'cofrinho', 'potes']
+
 function usesAdvancedMode(config: FaiscaGameConfig): boolean {
   if (ADVANCED_MECHANICS.includes(config.mechanic)) return true
   switch (config.mechanic) {
@@ -167,7 +188,7 @@ function fromRound(key: string): GameDefinition | null {
       solution: model.solution,
     }) as GameDefinition
   }
-  const found = [...ROUNDS, ...ADVANCED_ROUNDS].find((item) => item.key === key)
+  const found = [...ROUNDS, ...ADVANCED_ROUNDS, ...MONEY_ROUNDS].find((item) => item.key === key)
   if (!found) return null
   return structuredClone({
     version: ACTIVITY_INTERACTION_VERSION,
@@ -235,6 +256,18 @@ export function ActivityFaiscaGameEditor({ id, value, disabled, onChange }: Prop
               ))}
             </optgroup>
           ))}
+          {FAISCA_FINANCAS_BASICO_ACTIVITIES.map((activity) => (
+            <optgroup
+              key={`ef-${activity.number}`}
+              label={`Educação financeira ${activity.number}. ${activity.title}`}
+            >
+              {MONEY_ROUNDS.filter((item) => item.activity === activity).map((item) => (
+                <option key={item.key} value={item.key}>
+                  Rodada {item.index + 1}
+                </option>
+              ))}
+            </optgroup>
+          ))}
           <optgroup label="Brincadeiras novas do Intermediário (modelo)">
             {NEW_MECHANICS.map((mechanic) => (
               <option key={mechanic} value={`novo-${mechanic}`}>
@@ -248,7 +281,13 @@ export function ActivityFaiscaGameEditor({ id, value, disabled, onChange }: Prop
         <strong>{MECHANIC_LABELS[config.mechanic]}</strong> · treina: {guide.skill}.
       </p>
 
-      {usesAdvancedMode(config) ? (
+      {MONEY_MECHANICS.includes(config.mechanic) ? (
+        <p className="rounded-xl border border-border p-3 text-sm text-muted-foreground">
+          Brincadeira da Educação financeira: as moedinhas, os preços e os potes vêm da rodada
+          pronta, porque o avaliador confere a partir deles. Para mudar, peça à equipe de conteúdo
+          para mudar o catálogo (`core/src/activity-games/catalog-financas.ts`).
+        </p>
+      ) : usesAdvancedMode(config) ? (
         <p className="rounded-xl border border-border p-3 text-sm text-muted-foreground">
           Brincadeira do Avançado: o desenho e as regras (criar, achar todos, o mínimo, a placa do
           Zappy) vêm da rodada pronta, porque o avaliador confere a partir deles. Aqui dá para
@@ -387,14 +426,16 @@ export function ActivityFaiscaGameEditor({ id, value, disabled, onChange }: Prop
           ) : null}
         </>
       )}
-      <CardEditor
-        id={id}
-        config={config}
-        solution={solution}
-        onChange={(nextConfig, nextSolution) =>
-          onChange({ ...value, config: nextConfig, solution: nextSolution })
-        }
-      />
+      {MONEY_MECHANICS.includes(config.mechanic) ? null : (
+        <CardEditor
+          id={id}
+          config={config}
+          solution={solution}
+          onChange={(nextConfig, nextSolution) =>
+            onChange({ ...value, config: nextConfig, solution: nextSolution })
+          }
+        />
+      )}
       <FaiscaGameTryOut key={JSON.stringify(config)} id={id} value={value} />
     </fieldset>
   )

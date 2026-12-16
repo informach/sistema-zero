@@ -25,11 +25,13 @@ import { FaiscaGameFields } from '@sistemazero/member-shell/components/activity-
 import { ZappyOuvirButton } from '@sistemazero/member-shell/components/zappy-ouvir-button'
 import {
   ArrowLeft,
+  Backpack,
   Bird,
   Box,
   CalendarDays,
   Camera,
   Clock3,
+  Coins,
   Columns2,
   FlipHorizontal2,
   Footprints,
@@ -43,6 +45,7 @@ import {
   Moon,
   PackageOpen,
   Pencil,
+  PiggyBank,
   Play,
   Pointer,
   Puzzle,
@@ -55,6 +58,7 @@ import {
   Shapes,
   Shirt,
   ShoppingBag,
+  ShoppingBasket,
   Star,
   Users,
 } from 'lucide-react'
@@ -80,7 +84,8 @@ import { COR_DA_ILHA, faiscaCorDaParada, variaveisDaIlha } from './faisca-cores'
 import { FaiscaTrilhaBiblioteca, situacoesDaTrilha, useMapaDaBiblioteca } from './faisca-mapa'
 
 /**
- * Os jogos da Matemática · Faísca (Básico, Intermediário e Avançado) no Kids (proposta aprovada no Canvas, 15/12/2026): a
+ * Os jogos da Matemática · Faísca (Básico, Intermediário e Avançado) e da Educação financeira
+ * (Básico, 16/12/2026) no Kids (proposta aprovada no Canvas, 15/12/2026): a
  * abertura de cada atividade (o desenho da brincadeira, as 3 rodadas, o "Vamos!" e a gaveta para o
  * adulto) e a trilha da biblioteca (3 ilhas, 13 paradas). Só dados públicos: a configuração das
  * rodadas que a ficha já entrega e a trilha de `@sistemazero/core/activity-games`.
@@ -113,6 +118,10 @@ export const MECANICA_ICONE: Readonly<Record<FaiscaGameMechanic, LucideIcon>> = 
   tocaaqui: Hand,
   fotos: Camera,
   moldes: PackageOpen,
+  mercado: ShoppingBasket,
+  mochila: Backpack,
+  cofrinho: PiggyBank,
+  potes: Coins,
 }
 
 /** A mecânica, quando TODAS as etapas da variante são rodadas de jogo da Faísca; senão `null`. */
@@ -153,16 +162,18 @@ export function faiscaJogoNaTrilha(
   mechanic: FaiscaGameMechanic,
 ): FaiscaJogoNaTrilha {
   const parada = faiscaParadaDoJogo(title, mechanic)
-  const corDaIlha = parada
-    ? faiscaCorDaParada(parada.stop.island, parada.stop.mechanic)
-    : COR_DA_ILHA[1]
+  const corDaIlha = parada ? faiscaCorDaParada(parada.stop) : COR_DA_ILHA[1]
   const ilha = parada?.trail.islands.find((each) => each.number === parada.stop.island)
   return {
     parada,
     cores: variaveisDaIlha(corDaIlha),
     stop: {
       number: parada?.stop.number ?? null,
-      eyebrow: ilha ? `Ilha ${ilha.number} · ${ilha.title}` : 'Jogo de pensar',
+      eyebrow: ilha
+        ? parada?.stop.desafio
+          ? ilha.title
+          : `Ilha ${ilha.number} · ${ilha.title}`
+        : 'Jogo de pensar',
     },
   }
 }

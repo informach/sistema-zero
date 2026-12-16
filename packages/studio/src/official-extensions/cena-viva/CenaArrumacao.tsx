@@ -9,6 +9,7 @@ import { useStudioConfig } from '../../studio/config'
 import { useStudioMoldaLibrary } from '../../studio/molda-library'
 import { useStudioExecution } from '../../studio/observation'
 import { useStudioPintaLibrary } from '../../studio/pinta-library'
+import { miniaturasDosModelos } from '../../three/modelThumbnails'
 import { cenaActorUsage, cenaStageOf } from './arrumacao'
 import { CENA_READY_ART, cenaReadyArt, cenaReadyArtOfKind, svgDataUrl } from './art'
 import { cenaAssetPicture, isCenaPlatformName, isCenaSceneAsset } from './assetPicture'
@@ -103,6 +104,9 @@ export function CenaArrumacao(): JSX.Element | null {
   const ui = useUIStoreApi()
   const config = useStudioConfig()
   const execution = useStudioExecution()
+  // A miniatura de uma peça do Molda fica pronta depois (desenhada pelo three.js): redesenha.
+  const [, setThumbTick] = useState(0)
+  useEffect(() => miniaturasDosModelos.aoFicarPronta(() => setThumbTick((tick) => tick + 1)), [])
   const [trayOpen, setTrayOpen] = useState(false)
   const [asking, setAsking] = useState<string | null>(null)
   // O + dos Cenários: os cenários de antes de abrir o Pinta. O que aparecer de novo vira o cenário

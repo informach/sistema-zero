@@ -63,11 +63,18 @@ describe('i18n t()', () => {
   })
 })
 
-it('terminal and scene-gallery vocabulary enters with the editor while both full translators remain complete', () => {
+it('terminal and import dialogs load with the editor while both full translators remain complete', () => {
   expect(createTranslator('pt-BR')('moldaScenes.title')).toBe('Cenários')
   expect(createTranslator('en')('moldaScenes.title')).toBe('Scenes')
   for (const locale of ['pt-BR', 'en'] as const) {
-    for (const key of ['terminal.intro.open', 'terminal.commands.install', 'terminal.restart']) {
+    for (const key of [
+      'terminal.intro.open',
+      'terminal.commands.install',
+      'terminal.restart',
+      'pintaImport.titleCenario',
+      'moldaImport.title',
+      'teamImport.title',
+    ]) {
       expect(createSharedTranslator(locale)(key)).toBe(key)
       expect(createTranslator(locale)(key)).not.toBe(key)
     }

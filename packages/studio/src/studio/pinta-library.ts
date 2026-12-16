@@ -41,6 +41,17 @@ export interface StudioPintaDrawingSummary {
   regionalWorld?: true
   /** Optional, explicitly requested facts for selecting a portable Python image. */
   imageSelection?: PintaImageSelectionSummary
+  /**
+   * Os números do cartão (16/12/2026, janelas por faixa), quando o host os traz: quadros e
+   * tamanho do quadro do personagem, tamanho do cenário, peças do conjunto, colunas × linhas do
+   * mapa. Host antigo não manda: o cartão só não mostra.
+   */
+  frames?: number
+  width?: number
+  height?: number
+  tiles?: number
+  cols?: number
+  rows?: number
 }
 
 export interface StudioPintaImagePreview {

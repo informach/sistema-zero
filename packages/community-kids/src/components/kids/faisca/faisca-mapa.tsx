@@ -21,13 +21,16 @@ import { z } from 'zod'
 import { cn } from '@/lib/cn'
 import { type FaiscaParada, faiscaTrilhaDasParadas, type Item } from '@/lib/faisca-biblioteca'
 import { KidsMascot } from '../mascot'
-import { COR_DA_ILHA, type CorDeIlha } from './faisca-cores'
+import { COR_DA_ILHA, type CorDeIlha, faiscaIlhaVisual, type IlhaVisual } from './faisca-cores'
 import {
   type DesenhoDoMapa,
   desenhoDoMapa,
+  type FaiscaMateria,
   FUNDO_DO_MAPA,
   ICONE_DA_PARADA,
-  ILHA_CURTA,
+  ilhaCurta,
+  ilhasDaLegenda,
+  materiaDoNivel,
   NOME_DO_NIVEL,
 } from './faisca-mapa-dados'
 
@@ -35,7 +38,8 @@ import {
  * O mapa das bibliotecas da Faísca (canvas "Biblioteca", Básico, Intermediário e Avançado, 15/12/2026):
  * a barra (voltar, Matemática, o nível, o total de estrelas e o Ouvir), uma trilha só, contínua,
  * pelas três ilhas e o Desafio 3D, cada parada com o ícone do jogo, o número e 0 a 3 estrelas, e o
- * Zappy voando na parada de agora. Toda parada abre (a trilha não tranca).
+ * Zappy voando na parada de agora. Toda parada abre (a trilha não tranca). A Educação financeira
+ * (16/12/2026) usa o mesmo mapa com quatro ilhas e o Desafio da Faísca.
  */
 
 export type Situacao = 'feita' | 'jogando' | 'agora' | 'depois'
@@ -92,7 +96,9 @@ function paradaDeAgora(situacoes: readonly Situacao[]): number | null {
 }
 
 function nomeDaParada(parada: FaiscaParada) {
-  return parada.mechanic === 'cubos3d' ? 'no Desafio 3D' : `na ${parada.number}`
+  if (parada.mechanic === 'cubos3d') return 'no Desafio 3D'
+  if (parada.desafio) return 'no Desafio da Faísca'
+  return `na ${parada.number}`
 }
 
 /** O que o Zappy diz no mapa (as falas dos canvas), com a parada de agora. */
@@ -101,6 +107,8 @@ export function falaDoMapa(paradas: readonly FaiscaParada[], situacoes: readonly
   const parada = agora === null ? null : paradas[agora]
   if (!parada) return 'Você fez a trilha inteira! Pode jogar de novo quando quiser.'
   const onde = `Eu estou ${nomeDaParada(parada)}!`
+  if (parada.level === 'financas-basico')
+    return `Toque numa parada para brincar com as moedinhas. ${onde}`
   if (parada.level === 'avancado')
     return `Nível Avançado! Aqui você inventa, acha todos e descobre quando eu erro. ${onde}`
   return parada.level === 'intermediario'
@@ -108,13 +116,13 @@ export function falaDoMapa(paradas: readonly FaiscaParada[], situacoes: readonly
     : `Toque numa parada para brincar. ${onde}`
 }
 
-/** A cor da ilha no mapa; o Desafio 3D é a ilha azul-marinho. */
-function corDaIlha(numero: 1 | 2 | 3 | 4): CorDeIlha {
-  return numero === 4 ? COR_DA_ILHA.desafio : COR_DA_ILHA[numero]
+/** A cor da ilha no mapa; o desafio (3D ou da Faísca) é a ilha azul-marinho. */
+function corDaIlha(numero: IlhaVisual): CorDeIlha {
+  return COR_DA_ILHA[numero]
 }
-/** O fundo de cada ilha (o claro e a borda mais escura embaixo); a do 3D é escura, como no canvas. */
-function chaoDaIlha(numero: 1 | 2 | 3 | 4) {
-  if (numero === 4) return { claro: '#2b3a63', borda: '#7f8cab' }
+/** O fundo de cada ilha (o claro e a borda mais escura embaixo); a do desafio é escura, como no canvas. */
+function chaoDaIlha(numero: IlhaVisual) {
+  if (numero === 'desafio') return { claro: '#2b3a63', borda: '#7f8cab' }
   const cor = COR_DA_ILHA[numero]
   return { claro: cor.clara, borda: cor.linha }
 }
@@ -149,9 +157,9 @@ export function FaiscaMapa({
   fala: string
 }) {
   const { caixa, largura } = useLargura()
-  const desenho = desenhoDoMapa(largura)
-  const agora = paradaDeAgora(situacoes)
   const nivel = paradas[0]?.level ?? 'basico'
+  const desenho = desenhoDoMapa(largura, nivel)
+  const agora = paradaDeAgora(situacoes)
   const largo = desenho.forma === 'elipse'
   return (
     <div className="flex flex-col gap-4">
@@ -164,7 +172,7 @@ export function FaiscaMapa({
             background: FUNDO_DO_MAPA[nivel],
           }}
         >
-          <FundoDoMapa desenho={desenho} />
+          <FundoDoMapa desenho={desenho} nivel={nivel} />
           {largo ? (
             <div
               className="absolute"
@@ -198,7 +206,7 @@ export function FaiscaMapa({
           />
         </div>
       </div>
-      {largo ? <LegendaDasIlhas /> : null}
+      {largo ? <LegendaDasIlhas nivel={nivel} /> : null}
     </div>
   )
 }
@@ -211,7 +219,7 @@ function porcento(valor: number, total: number) {
   return `${(valor / total) * 100}%`
 }
 
-function FundoDoMapa({ desenho }: { desenho: DesenhoDoMapa }) {
+function FundoDoMapa({ desenho, nivel }: { desenho: DesenhoDoMapa; nivel: FaiscaParada['level'] }) {
   const pontos = desenho.paradas.map(({ x, y }) => `${x},${y}`).join(' ')
   const traco = desenho.forma === 'elipse' ? 10 : 8
   return (
@@ -286,15 +294,30 @@ function FundoDoMapa({ desenho }: { desenho: DesenhoDoMapa }) {
         fill="none"
       />
       {desenho.rotulos.map((rotulo) => (
-        <RotuloDaIlha key={rotulo.numero} x={rotulo.x} y={rotulo.y} numero={rotulo.numero} />
+        <RotuloDaIlha
+          key={rotulo.numero}
+          x={rotulo.x}
+          y={rotulo.y}
+          numero={rotulo.numero}
+          texto={ilhaCurta(nivel, rotulo.numero)}
+        />
       ))}
     </svg>
   )
 }
 
 /** No celular, o nome curto de cada ilha no alto do cartão dela. */
-function RotuloDaIlha({ x, y, numero }: { x: number; y: number; numero: 1 | 2 | 3 | 4 }) {
-  const texto = ILHA_CURTA[numero]
+function RotuloDaIlha({
+  x,
+  y,
+  numero,
+  texto,
+}: {
+  x: number
+  y: number
+  numero: IlhaVisual
+  texto: string
+}) {
   const largura = texto.length * 8.4 + 28
   return (
     <g>
@@ -331,8 +354,7 @@ function ParadaDoMapa({
   atual: boolean
   href: string
 }) {
-  const ilha = parada.mechanic === 'cubos3d' ? 4 : parada.island
-  const cor = corDaIlha(ilha)
+  const cor = corDaIlha(faiscaIlhaVisual(parada))
   const lado = atual ? desenho.paradaAtual : desenho.parada
   const icone = atual ? desenho.icone * 1.28 : desenho.icone
   const m = (px: number) => medida(desenho, px)
@@ -472,16 +494,16 @@ function BalaoDoMapa({ fala, escala }: { fala: string; escala?: (px: number) => 
   )
 }
 
-function LegendaDasIlhas() {
+function LegendaDasIlhas({ nivel }: { nivel: FaiscaParada['level'] }) {
   return (
     <ul className="m-0 flex list-none flex-wrap justify-center gap-2 p-0" aria-label="As ilhas">
-      {([1, 2, 3, 4] as const).map((numero) => (
+      {ilhasDaLegenda(nivel).map(([numero, texto]) => (
         <li
           key={numero}
           className="rounded-full px-4 py-1.5 font-black text-sm text-white"
           style={{ background: corDaIlha(numero).cor }}
         >
-          {ILHA_CURTA[numero]}
+          {texto}
         </li>
       ))}
     </ul>
@@ -507,6 +529,11 @@ export function faiscaNiveis(
   bibliotecas: readonly { libraryId: string; title: string }[],
   atual: string,
 ): FaiscaNivel[] {
+  // Fora de uma biblioteca da Matemática (a Educação financeira), não há troca de nível.
+  const daMatematica = NIVEIS.some((nivel) =>
+    bibliotecas.some((each) => each.libraryId === atual && each.title.trim() === nivel.titulo),
+  )
+  if (!daMatematica) return []
   return NIVEIS.flatMap((nivel) => {
     const biblioteca = bibliotecas.find((each) => each.title.trim() === nivel.titulo)
     return biblioteca
@@ -525,18 +552,21 @@ export function faiscaNiveis(
 /** Os pontinhos de cada nível (1 no Básico, 2 no Intermediário, 3 no Avançado). */
 const PONTOS = ['um', 'dois', 'tres'] as const
 
-/** A barra do mapa (canvas): voltar, Matemática, o nível, o total de estrelas e o Ouvir. */
+/** A barra do mapa (canvas): voltar, a matéria, o nível, o total de estrelas e o Ouvir. */
 export function FaiscaMapaBarra({
   voltar,
   niveis,
   estrelas,
   fala,
+  materia = 'matematica',
 }: {
   voltar: Readonly<{ href: string; label: string }>
   niveis: readonly FaiscaNivel[]
   estrelas: number
   fala: string
+  materia?: FaiscaMateria
 }) {
+  const financas = materia === 'financas'
   const sombra = { boxShadow: '0 6px 0 #8fb6cf' }
   return (
     <div className="flex flex-wrap items-center gap-3 sm:gap-4">
@@ -550,18 +580,30 @@ export function FaiscaMapaBarra({
         <ArrowLeft className="size-7 sm:size-8" strokeWidth={3} aria-hidden />
       </Link>
       <h1
-        className="sz-display m-0 flex min-w-[10rem] flex-1 items-center gap-3 rounded-[1.4rem] bg-[#1b5cf3] py-1.5 pr-5 pl-1.5 text-2xl text-white sm:flex-none sm:rounded-[1.6rem] sm:py-2 sm:pl-2.5 sm:text-[2.125rem]"
-        style={{ boxShadow: '0 6px 0 #1343b8' }}
+        className="sz-display m-0 flex min-w-[10rem] flex-1 items-center gap-3 rounded-[1.4rem] py-1.5 pr-5 pl-1.5 text-2xl text-white sm:flex-none sm:rounded-[1.6rem] sm:py-2 sm:pl-2.5 sm:text-[2.125rem]"
+        style={
+          financas
+            ? { background: '#0d874b', boxShadow: '0 6px 0 #0a6e3c' }
+            : { background: '#1b5cf3', boxShadow: '0 6px 0 #1343b8' }
+        }
       >
         <span className="grid size-11 shrink-0 place-items-center rounded-2xl bg-white sm:size-[3.25rem]">
-          <svg viewBox="0 0 34 34" className="size-7 sm:size-[2.1rem]" aria-hidden="true">
-            <rect x="3" y="3" width="13" height="13" rx="3" fill="#1b5cf3" />
-            <circle cx="25" cy="10" r="7" fill="#ffc02e" />
-            <polygon points="10,19 17,31 3,31" fill="#f368a6" />
-            <rect x="19" y="19" width="12" height="12" rx="3" fill="#0f9a55" />
-          </svg>
+          {financas ? (
+            <svg viewBox="0 0 34 34" className="size-7 sm:size-[2.1rem]" aria-hidden="true">
+              <circle cx="17" cy="17" r="14" fill="#ffc02e" />
+              <circle cx="17" cy="17" r="10" fill="none" stroke="#b98100" strokeWidth="2.5" />
+              <path d="M17 11v12M13.5 14.5h7M13.5 19.5h7" stroke="#b98100" strokeWidth="2.5" />
+            </svg>
+          ) : (
+            <svg viewBox="0 0 34 34" className="size-7 sm:size-[2.1rem]" aria-hidden="true">
+              <rect x="3" y="3" width="13" height="13" rx="3" fill="#1b5cf3" />
+              <circle cx="25" cy="10" r="7" fill="#ffc02e" />
+              <polygon points="10,19 17,31 3,31" fill="#f368a6" />
+              <rect x="19" y="19" width="12" height="12" rx="3" fill="#0f9a55" />
+            </svg>
+          )}
         </span>
-        <span className="truncate">Matemática</span>
+        <span className="truncate">{financas ? 'Educação financeira' : 'Matemática'}</span>
       </h1>
       {niveis.length > 1 ? (
         <nav
@@ -741,6 +783,7 @@ export function FaiscaBibliotecaMapaTela({
           niveis={faiscaNiveis(dados.bibliotecas, libraryId)}
           estrelas={estrelas.reduce((soma, each) => soma + each, 0)}
           fala={fala}
+          materia={materiaDoNivel(nivel)}
         />
         <FaiscaMapa
           paradas={paradas}

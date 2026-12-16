@@ -83,6 +83,13 @@ export function useStudioCreationLibraries(
           ...(d.projectName ? { projectName: d.projectName } : {}),
           ...(d.imageSelection ? { imageSelection: d.imageSelection } : {}),
           ...(d.regionalWorld ? { regionalWorld: true as const } : {}),
+          // Os números do cartão das janelas por faixa (opcionais: só os que se aplicam).
+          ...(d.frames !== undefined ? { frames: d.frames } : {}),
+          ...(d.width !== undefined ? { width: d.width } : {}),
+          ...(d.height !== undefined ? { height: d.height } : {}),
+          ...(d.tiles !== undefined ? { tiles: d.tiles } : {}),
+          ...(d.cols !== undefined ? { cols: d.cols } : {}),
+          ...(d.rows !== undefined ? { rows: d.rows } : {}),
         }))
       },
       async importDrawings(input, options) {
@@ -304,6 +311,7 @@ export function useStudioCreationLibraries(
           kind: item.kind,
           updatedAt: item.updatedAt,
           thumbDataUrl: item.thumbDataUrl,
+          ...(Number.isFinite(item.bytes) ? { bytes: item.bytes } : {}),
         }))
       },
       async import(creationId, options) {

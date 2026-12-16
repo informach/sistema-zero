@@ -14,6 +14,7 @@ import type { FaiscaRound } from './faisca-av-kit'
 import type { FaiscaGameMode } from './faisca-game-kit'
 import { CasasGame } from './houses-game'
 import { EspelhoGame } from './mirror-game'
+import { CofrinhoGame, MercadoGame, MochilaGame, PotesGame } from './money-games'
 import { CaminhoGame, EncaixeGame, MedirGame, MontagemGame } from './shape-games'
 import { PistasGame, SequenciaGame, SorteioGame } from './story-games'
 import { RodaGame } from './week-wheel-game'
@@ -97,5 +98,14 @@ export function FaiscaGameFields({
     return <CasasGame {...common} config={config} play={play} />
   if (config.mechanic === 'combinacoes' && play.mechanic === 'combinacoes')
     return <CombinacoesGame {...common} config={config} play={play} />
+  // Educação financeira: os jogos de dinheiro.
+  if (config.mechanic === 'mercado' && play.mechanic === 'mercado')
+    return <MercadoGame {...common} config={config} play={play} />
+  if (config.mechanic === 'mochila' && play.mechanic === 'mochila')
+    return <MochilaGame {...common} config={config} play={play} />
+  if (config.mechanic === 'cofrinho' && play.mechanic === 'cofrinho')
+    return <CofrinhoGame {...common} config={config} play={play} />
+  if (config.mechanic === 'potes' && play.mechanic === 'potes')
+    return <PotesGame {...common} config={config} play={play} />
   return null
 }
