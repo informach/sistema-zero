@@ -92,7 +92,7 @@ export function FaiscaGameBar({
       </button>
       <div
         className={cn(
-          'min-h-14 min-w-0 items-center gap-2 rounded-[1.1rem] py-1.5 pr-3 pl-1.5 text-white sm:min-h-[4.25rem] sm:[@media(max-height:800px)]:min-h-14 sm:flex-none sm:gap-3 sm:rounded-[1.5rem] sm:pr-5 sm:pl-2',
+          'min-h-14 min-w-0 items-center gap-2 rounded-[1.1rem] py-1.5 pr-3 pl-1.5 text-white sm:min-h-[4.25rem] sm:[@media(max-height:800px)]:min-h-14 sm:min-w-44 sm:flex-initial sm:gap-3 sm:rounded-[1.5rem] sm:pr-5 sm:pl-2',
           inGame ? 'hidden sm:flex' : 'flex flex-1',
         )}
         style={{ background: ILHA, boxShadow: `0 5px 0 ${ILHA_ESCURA}` }}
@@ -111,20 +111,20 @@ export function FaiscaGameBar({
               {stop.eyebrow}
             </span>
           ) : null}
-          <span className="sz-display break-words text-lg leading-[1.05] sm:text-[1.65rem]">
+          <span className="sz-display break-words text-lg leading-[1.05] sm:text-[1.65rem] sm:max-lg:text-[1.3rem] sm:max-lg:[overflow-wrap:normal]">
             {title}
           </span>
         </span>
       </div>
       {rounds ? (
-        <nav aria-label="Rodadas" className="flex min-w-0 flex-1 justify-center">
+        <nav aria-label="Rodadas" className="flex min-w-max flex-1 justify-center">
           <ol className="m-0 flex list-none items-center p-0">
             {rounds.map((round, index) => (
               <li key={round.id} className="flex items-center">
                 {index ? (
                   <span
                     aria-hidden
-                    className="h-1.5 w-3 rounded-full min-[400px]:w-4 sm:h-2 sm:w-8"
+                    className="h-1.5 w-3 rounded-full min-[400px]:w-4 sm:h-2 sm:w-8 sm:max-lg:w-4"
                     style={{ background: round.done || round.current ? ILHA : ILHA_LINHA }}
                   />
                 ) : null}
@@ -134,7 +134,7 @@ export function FaiscaGameBar({
                   aria-label={`Rodada ${index + 1}${round.done ? ', feita' : round.current ? ', agora' : ''}`}
                   disabled={disabled}
                   onClick={() => onSelect?.(round.id)}
-                  className="grid size-12 place-items-center rounded-full bg-white disabled:cursor-default sm:size-[3.75rem] sm:[@media(max-height:800px)]:size-12 aria-[current=step]:ring-4 aria-[current=step]:ring-[#ffc02e] sm:aria-[current=step]:ring-[5px]"
+                  className="grid size-12 place-items-center rounded-full bg-white disabled:cursor-default sm:size-[3.75rem] sm:max-lg:size-12 sm:[@media(max-height:800px)]:size-12 aria-[current=step]:ring-4 aria-[current=step]:ring-[#ffc02e] sm:aria-[current=step]:ring-[5px]"
                   style={{ boxShadow: `0 5px 0 ${round.current ? '#b98100' : ILHA_LINHA}` }}
                 >
                   <Star

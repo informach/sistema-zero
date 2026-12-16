@@ -34,6 +34,7 @@ import {
   useState,
 } from 'react'
 import { cn } from '../../../lib/cn'
+import type { FaiscaRound } from './faisca-av-kit'
 
 /**
  * Peças comuns dos jogos da Faísca (5–6 anos): sem leitura obrigatória, alvos grandes, e todo
@@ -60,6 +61,8 @@ export type FaiscaGameProps<M extends FaiscaGameMechanic> = Readonly<{
    * quem responde é o cartão).
    */
   mode?: FaiscaGameMode
+  /** Avançado: o que a rodada guarda fora da jogada (placa, jeitos achados, “Achei todos”). */
+  round?: FaiscaRound
 }>
 export type FaiscaGameMode = 'play' | 'still' | 'toy'
 
@@ -157,13 +160,19 @@ export const FAISCA_PERSON_STYLE = {
   gato: { name: 'gato', color: '#f97316', initial: 'G' },
   cachorro: { name: 'cachorro', color: '#a16207', initial: 'C' },
   coelho: { name: 'coelho', color: '#94a3b8', initial: 'C' },
+  lia: { name: 'Lia', color: '#f59e0b', initial: 'L' },
+  teo: { name: 'Téo', color: '#10b981', initial: 'T' },
 } as const
 
 /** Bolinhas como num dado: o número sem precisar ler o algarismo. */
 export function Dots({ count, className }: Readonly<{ count: number; className?: string }>) {
   return (
     <span
-      className={cn('grid gap-1', count > 9 ? 'grid-cols-4' : 'grid-cols-3', className)}
+      className={cn(
+        'grid gap-1',
+        count > 12 ? 'grid-cols-5' : count > 9 ? 'grid-cols-4' : 'grid-cols-3',
+        className,
+      )}
       aria-hidden="true"
     >
       {Array.from({ length: count }, (_, index) => (

@@ -49,7 +49,11 @@ def prepare():
                 manifest = read(file)
                 slug = manifest['library']['slug']
                 # Os arquivos 01 da Faísca continuam no repositório como histórico, não como parte da v2.
-                if slug in ('matematica-faisca-basico', 'matematica-faisca-intermediario'):
+                if slug in (
+                    'matematica-faisca-basico',
+                    'matematica-faisca-intermediario',
+                    'matematica-faisca-avancado',
+                ):
                     current = next(i for i in read(folder / kind / 'composicao.json') if i['id'] == slug)
                     if file.name not in current['arquivos']:
                         continue

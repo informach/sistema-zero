@@ -28,12 +28,20 @@ import {
   Bird,
   Box,
   CalendarDays,
+  Camera,
   Clock3,
+  Columns2,
   FlipHorizontal2,
+  Footprints,
+  Frame,
   Gem,
+  Grid3x3,
+  Hand,
   House,
   type LucideIcon,
   Map as MapIcon,
+  Moon,
+  PackageOpen,
   Pencil,
   Play,
   Pointer,
@@ -72,7 +80,7 @@ import { COR_DA_ILHA, faiscaCorDaParada, variaveisDaIlha } from './faisca-cores'
 import { FaiscaTrilhaBiblioteca, situacoesDaTrilha, useMapaDaBiblioteca } from './faisca-mapa'
 
 /**
- * Os jogos da Matemática · Faísca · Básico no Kids (proposta aprovada no Canvas, 15/12/2026): a
+ * Os jogos da Matemática · Faísca (Básico, Intermediário e Avançado) no Kids (proposta aprovada no Canvas, 15/12/2026): a
  * abertura de cada atividade (o desenho da brincadeira, as 3 rodadas, o "Vamos!" e a gaveta para o
  * adulto) e a trilha da biblioteca (3 ilhas, 13 paradas). Só dados públicos: a configuração das
  * rodadas que a ficha já entrega e a trilha de `@sistemazero/core/activity-games`.
@@ -95,6 +103,16 @@ export const MECANICA_ICONE: Readonly<Record<FaiscaGameMechanic, LucideIcon>> = 
   roda: CalendarDays,
   casas: House,
   combinacoes: Shirt,
+  filas: Users,
+  malha: Grid3x3,
+  molduras: Frame,
+  dominos: Columns2,
+  regua: Ruler,
+  contorno: Footprints,
+  noites: Moon,
+  tocaaqui: Hand,
+  fotos: Camera,
+  moldes: PackageOpen,
 }
 
 /** A mecânica, quando TODAS as etapas da variante são rodadas de jogo da Faísca; senão `null`. */
@@ -254,10 +272,11 @@ export function FaiscaAdultoConteudo({
           ))}
         </ul>
       </section>
-      {daTrilha?.basico ? (
+      {daTrilha?.rever ? (
         <p className="text-[#33405c]">
-          <strong className="text-[#0f1a33]">Se travar:</strong> vale rever o jogo do Básico “
-          {daTrilha.basico.title}”, que treina a mesma ideia com um passo a menos.
+          <strong className="text-[#0f1a33]">Se travar:</strong> vale rever o jogo do{' '}
+          {daTrilha.rever.nivel} “{daTrilha.rever.stop.title}”, que treina a mesma ideia com um
+          passo a menos.
         </p>
       ) : null}
       <ul className="m-0 flex list-none flex-wrap gap-2 p-0 font-extrabold text-sm">

@@ -1,4 +1,14 @@
 import { z } from 'zod'
+import {
+  FAISCA_THREE_ORDERS,
+  type FaiscaGridCell,
+  faiscaBorderSides,
+  faiscaCellsAdjacent,
+  faiscaDominoTileable,
+  faiscaFramePlacements,
+  faiscaNetFoldsCube,
+  faiscaTopView,
+} from './avancado-geometria'
 import { type FaiscaCell, faiscaFittingTurns, faiscaPlacedCells } from './geometry'
 
 /**
@@ -27,6 +37,17 @@ export const FAISCA_GAME_MECHANICS = [
   'roda',
   'casas',
   'combinacoes',
+  // Avançado: dez brinquedos novos.
+  'filas',
+  'malha',
+  'molduras',
+  'dominos',
+  'regua',
+  'contorno',
+  'noites',
+  'tocaaqui',
+  'fotos',
+  'moldes',
 ] as const
 export type FaiscaGameMechanic = (typeof FAISCA_GAME_MECHANICS)[number]
 
@@ -71,7 +92,16 @@ export const FAISCA_WEEK_DAYS = [
 ] as const
 export const FAISCA_PAPER_SHAPES = ['bola', 'triangulo_esquerda', 'triangulo_direita'] as const
 export const FAISCA_TRAIL_COLORS = ['azul', 'laranja', 'verde', 'rosa', 'roxo'] as const
-export const FAISCA_HOUSE_ITEMS = ['gato', 'cachorro', 'coelho', 'ana', 'bia', 'caio'] as const
+export const FAISCA_HOUSE_ITEMS = [
+  'gato',
+  'cachorro',
+  'coelho',
+  'ana',
+  'bia',
+  'caio',
+  'lia',
+  'teo',
+] as const
 export const FAISCA_HOUSE_RULES = ['em', 'nao_em', 'pontas', 'nao_pontas', 'antes'] as const
 export const FAISCA_WAYPOINTS = ['maca', 'flor'] as const
 export const FAISCA_COMBO_ITEMS = [
@@ -85,9 +115,13 @@ export const FAISCA_COMBO_ITEMS = [
   'menta',
   'granulado',
   'calda',
+  // Cores das listras das bandeiras (Avançado).
+  'vermelha',
+  'azul',
 ] as const
 export const FAISCA_CARD_LETTERS = ['A', 'B', 'C', 'D', 'E'] as const
-export const FAISCA_CHANCE_ITEMS = ['estrela', 'lua'] as const
+/** Estrela e lua nos saquinhos; coração na caixa do Avançado; azul e vermelho, meias e bolas. */
+export const FAISCA_CHANCE_ITEMS = ['estrela', 'lua', 'coracao', 'azul', 'vermelho'] as const
 export const FAISCA_CHANCE_ANSWERS = ['certeza', 'pode', 'impossivel'] as const
 export const FAISCA_MONSTER_COLORS = ['azul', 'verde', 'rosa'] as const
 export const FAISCA_PATH_COMMANDS = ['up', 'right', 'down', 'left'] as const
@@ -119,7 +153,8 @@ const paperMark = z
   .strictObject({ shape: z.enum(FAISCA_PAPER_SHAPES), x: int(0, 7), y: int(0, 4) })
   .readonly()
 const cardOption = z.discriminatedUnion('kind', [
-  z.strictObject({ kind: z.literal('numero'), value: int(0, 12) }).readonly(),
+  /** Até 20: as cartas do Avançado erram somando tudo (17, 13, 16). */
+  z.strictObject({ kind: z.literal('numero'), value: int(0, 20) }).readonly(),
   /** Uma casa da malha do caminho; a figura marca a casa com a letra da alternativa. */
   z.strictObject({ kind: z.literal('casa'), x: int(0, 9), y: int(0, 9) }).readonly(),
   /** O papel aberto, com os furos nas duas metades. */
@@ -137,6 +172,16 @@ const cardOption = z.discriminatedUnion('kind', [
     .readonly(),
   /** Um dos caminhos da formiga; a figura marca o caminho com a letra da alternativa. */
   z.strictObject({ kind: z.literal('trilha'), id }).readonly(),
+  /** Uma figura de casas (dominós); `label` é o nome que o Zappy lê (“cruz de cinco”). */
+  z
+    .strictObject({
+      kind: z.literal('figura'),
+      cells,
+      label: z.string().trim().min(1).max(40),
+    })
+    .readonly(),
+  /** Uma vista de cima pintada na malha: casas [x, fundo] (fundo 0 é lá atrás). */
+  z.strictObject({ kind: z.literal('vista'), cells }).readonly(),
 ])
 export type FaiscaCardOption = z.infer<typeof cardOption>
 /**
@@ -161,8 +206,18 @@ const ninhos = z
     nests: int(1, 8),
     /** Quantos cabem em cada lugar: 2 no “duas minhocas para cada filhote”. */
     perNest: int(2, 3).optional(),
-    theme: z.enum(['filhotes']).optional(),
-    question: z.enum(['nos_ninhos', 'sem_ninho', 'ninhos_faltam', 'alimentar', 'faltam', 'total']),
+    /** filhotes (Intermediário); carrinhos: crianças nos carrinhos da montanha-russa (Avançado). */
+    theme: z.enum(['filhotes', 'carrinhos']).optional(),
+    /** `minimo`: sentar todos usando o menor número de lugares (Avançado). */
+    question: z.enum([
+      'nos_ninhos',
+      'sem_ninho',
+      'ninhos_faltam',
+      'alimentar',
+      'faltam',
+      'total',
+      'minimo',
+    ]),
     options: options.optional(),
     card: card.optional(),
   })
@@ -185,9 +240,19 @@ const barquinho = z
       .max(3)
       .readonly()
       .optional(),
-    theme: z.enum(['onibus']).optional(),
+    theme: z.enum(['onibus', 'elevador']).optional(),
     ask: z.enum(['fim', 'inicio']).optional(),
-    options,
+    /** Sem cartas só no `criar`. */
+    options: options.optional(),
+    /**
+     * Avançado, criar: a criança escolhe quanto entra (+) ou sai (−) em cada andar e faz o elevador
+     * chegar com `target`; `ways` jeitos diferentes. Cada andar muda alguma coisa.
+     */
+    goal: z.literal('criar').optional(),
+    target: int(0, 12).optional(),
+    floors: int(1, 3).optional(),
+    ways: int(1, 3).optional(),
+    capacity: int(2, 12).optional(),
     card: card.optional(),
   })
   .readonly()
@@ -204,6 +269,21 @@ const balanca = z
       .optional(),
     /** Maçãs na cesta, para pôr e tirar do prato direito (com melancias). */
     basket: int(1, 12).optional(),
+    /**
+     * Avançado: três tipos de peso, do mais pesado ao mais leve (frutas: melancia 4, abacaxi 2,
+     * maçã 1; caixas: grande 6, média 3, pequena 1). `left` é o prato fixo, `basket` a cesta. As
+     * balancinhas-dica mostram as trocas. Com `fruits`, `left`/`right` da raiz são 0.
+     */
+    fruits: z
+      .strictObject({
+        theme: z.enum(['frutas', 'caixas']),
+        left: z.tuple([int(0, 3), int(0, 3), int(0, 6)]).readonly(),
+        basket: z.tuple([int(0, 3), int(0, 6), int(0, 12)]).readonly(),
+      })
+      .readonly()
+      .optional(),
+    /** Equilibrar com o MENOR número de peças. */
+    fewest: z.boolean().optional(),
     card: card.optional(),
   })
   .readonly()
@@ -227,6 +307,15 @@ const colar = z
       })
       .readonly()
       .optional(),
+    /**
+     * Avançado, criar: `beads` é o bloco (todas vazias); o colar repete o bloco até `length` contas
+     * e a conta `position` (contando do 1) tem de sair `color`, usando exatamente `colors` cores.
+     */
+    create: z
+      .strictObject({ length: int(4, 16), position: int(1, 16), color: bead, colors: int(1, 4) })
+      .readonly()
+      .optional(),
+    ways: int(1, 3).optional(),
     card: card.optional(),
   })
   .readonly()
@@ -273,8 +362,15 @@ const caminho = z
       .max(2)
       .readonly()
       .optional(),
-    /** Setas já montadas: a criança só aperta Voar. */
+    /** Setas já montadas: a criança só aperta Voar (ou, com `fix`, conserta uma). */
     given: z.array(z.enum(FAISCA_PATH_COMMANDS)).min(1).max(12).readonly().optional(),
+    /** Avançado: o programa `given` tem defeito; trocar SÓ UMA seta (tocar gira a seta). */
+    fix: z.boolean().optional(),
+    /** Avançado, todos: achar todos os programas de exatamente `length` setas que chegam. */
+    goal: z.literal('todos').optional(),
+    length: int(1, 8).optional(),
+    /** A placa “O Zappy diz:” (o Zappy errou?). */
+    claim: shortText.optional(),
     card: card.optional(),
   })
   .readonly()
@@ -391,6 +487,11 @@ const pistas = z
       .refine((items) => unique(items.map((item) => item.id)))
       .readonly(),
     askUseless: z.boolean(),
+    /**
+     * Avançado: as pistas viram perguntas (“Tem chifre?”) que a criança escolhe; `yes` é a resposta
+     * do monstrinho do Zappy. Ela pode fazer no máximo `choose` perguntas.
+     */
+    choose: int(1, 3).optional(),
     card: card.optional(),
   })
   .readonly()
@@ -405,13 +506,30 @@ const sorteio = z
       .readonly(),
     /** Arrumar o saquinho para que sair este item seja certo. */
     arrange: chanceItem.optional(),
-    draws: int(0, 5),
+    /** Até 6: no pior caso do Avançado dá para tirar a gaveta inteira. */
+    draws: int(0, 6),
     /** Segundo saquinho: em qual é mais fácil tirar estrela? (`bag` é o primeiro) */
     compareWith: z.array(chanceItem).min(1).max(6).readonly().optional(),
     /** Itens na mesa para pôr no saquinho: arrumar para estrela e lua terem a mesma chance. */
     equalize: z.array(chanceItem).max(6).readonly().optional(),
     /** Tirar sem olhar até ter certeza de pegar este item (o brinquedo do cartão). */
     guarantee: chanceItem.optional(),
+    /**
+     * Avançado, criar: montar a caixa (`bag` são os tipos da bandeja) para que `may` possa sair, mas
+     * não seja certo, e `never` seja impossível; `ways` caixas diferentes.
+     */
+    build: z
+      .strictObject({ may: chanceItem, never: chanceItem, max: int(2, 8) })
+      .readonly()
+      .optional(),
+    ways: int(1, 3).optional(),
+    /**
+     * Avançado, o pior caso: `bag` é o que há na gaveta; quantas tirar para ter CERTEZA de um par da
+     * mesma cor (`par`) ou das duas cores (`cores`). “E se der azar?” tira na ordem do azar.
+     */
+    worst: z.enum(['par', 'cores']).optional(),
+    theme: z.enum(['meias', 'bolas']).optional(),
+    options: options.optional(),
     card: card.optional(),
   })
   .readonly()
@@ -450,7 +568,10 @@ const cubos3d = z
       .max(12)
       .refine(unique)
       .readonly(),
-    options,
+    /** Sem cartas só na vista de cima. */
+    options: options.optional(),
+    /** Avançado: pintar na malha a vista de cima da construção (sem cartas). */
+    view: z.literal('cima').optional(),
     /** Caixa a completar (largura, altura, fundo): a pergunta vira “quantos faltam?”. */
     target: z
       .tuple([int(1, 3), int(1, 3), int(1, 3)])
@@ -502,20 +623,152 @@ const houseClue = z
 const casas = z
   .strictObject({
     mechanic: z.literal('casas'),
-    /** casas: bichos em três casas (azul, amarela, verde). fila: crianças do mais alto ao mais baixo. */
-    mode: z.enum(['casas', 'fila']),
+    /**
+     * casas: bichos em três casas (azul, amarela, verde). fila: crianças do mais alto ao mais baixo.
+     * cadeiras (Avançado): três cadeiras numa fila, a janela à esquerda (lugar 0).
+     */
+    mode: z.enum(['casas', 'fila', 'cadeiras']),
     items: z.array(z.enum(FAISCA_HOUSE_ITEMS)).length(3).refine(unique).readonly(),
     clues: z.array(houseClue).min(1).max(3).refine(unique).readonly(),
+    /** Avançado, criar: as pistas deixam mais de um jeito; mostrar `ways` jeitos diferentes. */
+    goal: z.literal('criar').optional(),
+    ways: int(1, 3).optional(),
+    claim: shortText.optional(),
     card: card.optional(),
   })
   .readonly()
 const combinacoes = z
   .strictObject({
     mechanic: z.literal('combinacoes'),
-    theme: z.enum(['roupas', 'sorvete']),
+    /** bandeiras (Avançado): listra de cima × listra de baixo, cores diferentes; achar todas. */
+    theme: z.enum(['roupas', 'sorvete', 'bandeiras']),
     /** Linhas da tabela (chapéus, sabores) e colunas (camisetas, coberturas). */
     rows: z.array(z.enum(FAISCA_COMBO_ITEMS)).min(2).max(3).refine(unique).readonly(),
     columns: z.array(z.enum(FAISCA_COMBO_ITEMS)).min(2).max(3).refine(unique).readonly(),
+    card: card.optional(),
+  })
+  .readonly()
+
+// ── Avançado: brinquedos novos ───────────────────────────────────────────────────────────
+
+/** Duas filas de crianças; ligar pares (uma de cima com uma de baixo) mostra quem sobra. */
+const filas = z
+  .strictObject({
+    mechanic: z.literal('filas'),
+    top: int(1, 8),
+    bottom: int(1, 8),
+    /** A fila que PARECE maior (espalhada): a pegadinha. */
+    longer: z.enum(['top', 'bottom']),
+    claim: shortText,
+    card: card.optional(),
+  })
+  .readonly()
+/** Pintar casas de uma malha: a figura `target` (vale em qualquer lugar da malha). */
+const malha = z
+  .strictObject({
+    mechanic: z.literal('malha'),
+    columns: int(3, 6),
+    rows: int(3, 6),
+    /** As figuras de exemplo, em ordem (figura 1, 2, 3…). */
+    shown: z.array(cells).min(1).max(4).readonly(),
+    /** O número da figura pedida e as suas casas. */
+    label: int(2, 9),
+    target: cells,
+    /** A regra, dita no erro (“Cada figura ganha UM em cima e UM do lado.”). */
+    rule: shortText,
+    card: card.optional(),
+  })
+  .readonly()
+const frameSize = z.tuple([int(1, 4), int(1, 4)]).readonly()
+/** Molduras transparentes sobre uma figura em malha: achar TODOS os quadrados (ou fileiras). */
+const molduras = z
+  .strictObject({
+    mechanic: z.literal('molduras'),
+    columns: int(1, 4),
+    rows: int(1, 4),
+    /** Tamanhos das molduras da bandeja (largura × altura). */
+    frames: z.array(frameSize).min(1).max(4).refine(unique).readonly(),
+    /** Como o Zappy chama o que se procura. */
+    noun: z.enum(['quadrado', 'fileira']),
+    card: card.optional(),
+  })
+  .readonly()
+/** Cobrir uma figura com dominós (tocar em duas casas vizinhas) ou mostrar que não dá. */
+const dominos = z
+  .strictObject({
+    mechanic: z.literal('dominos'),
+    cells,
+    /** Criar: cobrir de `ways` jeitos diferentes (só em figura que dá para cobrir). */
+    ways: int(1, 3).optional(),
+    claim: shortText.optional(),
+    card: card.optional(),
+  })
+  .readonly()
+/** A régua quebrada: marcas de `start` a `end`; o objeto vai de `from` a `to`. */
+const regua = z
+  .strictObject({
+    mechanic: z.literal('regua'),
+    start: int(0, 11),
+    end: int(1, 12),
+    from: int(0, 11),
+    to: int(1, 12),
+    object: z.enum(['fita', 'lapis']),
+    /** Sem cartas só no brinquedo do cartão. */
+    options: options.optional(),
+    card: card.optional(),
+  })
+  .readonly()
+/** A volta da formiga em duas figuras: contar os lados da borda e escolher a volta maior. */
+const contorno = z
+  .strictObject({
+    mechanic: z.literal('contorno'),
+    figures: z
+      .array(z.strictObject({ id, name: z.string().trim().min(1).max(40), cells }).readonly())
+      .length(2)
+      .refine((items) => unique(items.map((item) => item.id)))
+      .readonly(),
+    claim: shortText,
+    card: card.optional(),
+  })
+  .readonly()
+/**
+ * Uma faixa de dias (dia da semana de cada placa, 0 = domingo) com luas entre eles (as noites).
+ * noites: quantas noites de `today` até `event`. vizinhos: todos os dias seguidos a `day`.
+ * dia: ontem foi `today`; andar `steps` dias (o brinquedo do cartão).
+ */
+const noites = z
+  .strictObject({
+    mechanic: z.literal('noites'),
+    days: z.array(int(0, 6)).min(3).max(9).readonly(),
+    ask: z.enum(['noites', 'vizinhos', 'dia']),
+    today: int(0, 8),
+    event: int(0, 8).optional(),
+    steps: int(1, 6).optional(),
+    options: options.optional(),
+    card: card.optional(),
+  })
+  .readonly()
+/** Amigos em roda; tocar em dois desenha o toca-aqui. Achar todos, sem repetir. */
+const tocaaqui = z
+  .strictObject({ mechanic: z.literal('tocaaqui'), people: int(3, 6), card: card.optional() })
+  .readonly()
+const order = z.tuple([int(0, 2), int(0, 2), int(0, 2)]).readonly()
+/** Três bichos em fila para a foto; o álbum do Zappy já tem algumas ordens. Achar as que faltam. */
+const fotos = z
+  .strictObject({
+    mechanic: z.literal('fotos'),
+    animals: z.array(z.enum(FAISCA_HOUSE_ITEMS)).length(3).refine(unique).readonly(),
+    /** As fotos do Zappy: o bicho (índice de `animals`) em cada lugar, da frente para trás. */
+    album: z.array(order).min(1).max(5).refine(unique).readonly(),
+    claim: shortText,
+    card: card.optional(),
+  })
+  .readonly()
+/** Moldes de papel de seis quadrados: marcar TODOS os que dobram numa caixa (cubo). */
+const moldes = z
+  .strictObject({
+    mechanic: z.literal('moldes'),
+    nets: z.array(cells).min(2).max(4).readonly(),
     card: card.optional(),
   })
   .readonly()
@@ -535,11 +788,38 @@ function configIssues(config: z.infer<typeof faiscaGameConfigUnion>): [string[],
       return [['perNest'], 'No tema filhotes, diga quantas minhocas cada filhote come.']
     if (config.question === 'alimentar') {
       if (config.birds < room) return [['birds'], 'Para dar comida a todos, faltam minhocas.']
+    } else if (config.question === 'minimo') {
+      if (config.theme !== 'carrinhos') return [['theme'], 'O mínimo é dos carrinhos.']
+      if (config.birds > room) return [['birds'], 'Precisa caber todo mundo nos carrinhos.']
+      if (config.options) return [['options'], 'Sentar no mínimo não usa cartas.']
+      if (faiscaMinimumSeats(config) === config.nests)
+        return [['nests'], 'Deixe carrinho a mais, para o mínimo valer.']
     } else if (!config.options) return [['options'], 'Escolha as cartas da pergunta.']
+    if (config.theme === 'carrinhos' && config.question !== 'minimo' && !config.card)
+      return [['question'], 'Os carrinhos perguntam o mínimo.']
     if (config.question === 'faltam' && config.birds >= room)
       return [['birds'], 'Para perguntar quantas faltam, precisa faltar alguma.']
   }
-  if (config.mechanic === 'barquinho') {
+  if (config.mechanic === 'barquinho' && config.goal === 'criar') {
+    if (config.theme !== 'elevador') return [['theme'], 'Inventar a viagem é no elevador.']
+    if (config.moves || config.stops || config.options || config.ask)
+      return [['goal'], 'No criar, a criança escolhe as paradas: sem passos, paradas nem cartas.']
+    if (config.target === undefined || !config.floors || !config.ways)
+      return [['target'], 'Diga a meta, os andares e quantos jeitos.']
+    if (config.target === config.start) return [['target'], 'A meta não pode ser o começo.']
+    if (config.target > (config.capacity ?? 8) || config.start > (config.capacity ?? 8))
+      return [['capacity'], 'A meta precisa caber no elevador.']
+    if (config.card) return [['card'], 'Inventar não é cartão de desafio.']
+  } else if (config.mechanic === 'barquinho') {
+    if (
+      config.goal ||
+      config.target !== undefined ||
+      config.floors ||
+      config.ways ||
+      config.capacity
+    )
+      return [['goal'], 'Meta, andares e jeitos só no criar.']
+    if (!config.options) return [['options'], 'Escolha as cartas da pergunta.']
     if (!config.moves === !config.stops)
       return [['moves'], 'Use passos (entra ou sai) ou paradas, um dos dois.']
     const changes = config.stops
@@ -553,7 +833,18 @@ function configIssues(config: z.infer<typeof faiscaGameConfigUnion>): [string[],
         return [['moves'], 'Em todo momento precisa haver de 0 a 12 passageiros.']
     }
   }
-  if (config.mechanic === 'balanca' && config.melons) {
+  if (config.mechanic === 'balanca' && config.fruits) {
+    const weight = faiscaWeightOf(config.fruits.theme, config.fruits.left)
+    if (config.melons || config.basket !== undefined || config.maxMoves !== undefined)
+      return [['fruits'], 'Com os três pesos não há melancias soltas, cesta de maçãs nem limite.']
+    if (config.left !== weight || config.right !== 0)
+      return [['left'], 'Com os três pesos, `left` é o peso do prato fixo e `right` começa em 0.']
+    if (weight === 0) return [['fruits', 'left'], 'Ponha algo no prato fixo.']
+    if (faiscaFewestPieces(config.fruits.theme, config.fruits.basket, weight) === null)
+      return [['fruits', 'basket'], 'A cesta precisa ter peças para equilibrar.']
+  } else if (config.mechanic === 'balanca' && config.fewest) {
+    return [['fewest'], 'O menor número de peças é com os três pesos.']
+  } else if (config.mechanic === 'balanca' && config.melons) {
     const heavy = config.melons.count * config.melons.weight + config.left
     if (config.basket === undefined) return [['basket'], 'Ponha maçãs na cesta.']
     if (config.maxMoves !== undefined)
@@ -567,7 +858,21 @@ function configIssues(config: z.infer<typeof faiscaGameConfigUnion>): [string[],
       return [['right'], 'A balança só equilibra com um total par de maçãs.']
     if (config.left === config.right) return [['right'], 'A balança não pode começar equilibrada.']
   }
-  if (config.mechanic === 'colar' && !config.train && config.beads.length < 4)
+  if (config.mechanic === 'colar' && config.create) {
+    const { length, position, color, colors } = config.create
+    if (config.train || config.cut || config.leaf?.length)
+      return [['create'], 'Inventar o bloco não usa trem, corte nem folha.']
+    if (config.beads.some((value) => value !== null))
+      return [['beads'], 'No criar, o bloco começa vazio.']
+    if (position > length) return [['create'], 'A conta marcada fica dentro do colar.']
+    if (!config.colors.includes(color)) return [['create'], 'A cor pedida está na paleta.']
+    if (colors > config.colors.length || colors > config.beads.length)
+      return [['create'], 'Não há cores ou contas para isso.']
+    if (!config.ways) return [['ways'], 'Diga quantos colares diferentes.']
+    if (config.card) return [['card'], 'Inventar não é cartão de desafio.']
+  } else if (config.mechanic === 'colar' && config.ways)
+    return [['ways'], 'Jeitos diferentes só no criar.']
+  if (config.mechanic === 'colar' && !config.train && !config.create && config.beads.length < 4)
     return [['beads'], 'O colar precisa de pelo menos quatro contas.']
   if (config.mechanic === 'colar' && config.train) {
     const { wagons, flag, countOf } = config.train
@@ -587,7 +892,7 @@ function configIssues(config: z.infer<typeof faiscaGameConfigUnion>): [string[],
     if (countOf !== undefined && !config.card)
       return [['card'], 'Contar as figuras do trem é o brinquedo do cartão.']
     if (config.leaf?.length || config.cut) return [['train'], 'O trem não usa folha nem corte.']
-  } else if (config.mechanic === 'colar') {
+  } else if (config.mechanic === 'colar' && !config.create) {
     const blanks = config.beads.flatMap((value, index) => (value === null ? [index] : []))
     if (blanks.length === 0) return [['beads'], 'Deixe ao menos uma conta para a criança.']
     if (config.beads.some((value) => value !== null && !config.colors.includes(value)))
@@ -618,7 +923,14 @@ function configIssues(config: z.infer<typeof faiscaGameConfigUnion>): [string[],
       new Set(stops.map((stop) => `${stop.x},${stop.y}`)).size !== stops.length
     )
       return [['waypoints'], 'Cada parada fica numa casa livre só dela.']
-    if (config.given) {
+    if (config.fix) {
+      if (!config.given || !config.home) return [['given'], 'Conserte um programa que existe.']
+      if (config.card || config.goal) return [['fix'], 'Consertar é uma rodada só dela.']
+      if (faiscaTracePath(config, config.given).reached)
+        return [['given'], 'O programa com defeito não pode chegar em casa.']
+      if (faiscaFixes(config).length !== 1)
+        return [['given'], 'Só uma troca de seta pode consertar o programa.']
+    } else if (config.given) {
       if (!config.card) return [['card'], 'Setas prontas só no brinquedo do cartão.']
       if (config.given.length > config.maxCommands)
         return [['given'], 'As setas prontas passam do limite.']
@@ -633,6 +945,15 @@ function configIssues(config: z.infer<typeof faiscaGameConfigUnion>): [string[],
           'O Zappy precisa conseguir chegar em casa com as setas permitidas.',
         ]
     }
+    if (config.goal === 'todos') {
+      if (!config.length || config.length > config.maxCommands)
+        return [['length'], 'Diga com quantas setas, dentro do limite.']
+      if (config.given || config.waypoints?.length)
+        return [['goal'], 'Achar todos parte de setas vazias, sem paradas.']
+      const total = faiscaPathsOfLength(config).length
+      if (total < 2 || total > 8) return [['length'], 'Precisa haver de 2 a 8 caminhos.']
+    } else if (config.length !== undefined) return [['length'], 'O tamanho é só no achar todos.']
+    if (config.fix && !config.claim) return [['claim'], 'O programa com defeito vem com a placa.']
   }
   if (config.mechanic === 'montagem' && config.blocked) {
     const target = new Set(config.target.map(([x, y]) => `${x},${y}`))
@@ -677,6 +998,13 @@ function configIssues(config: z.infer<typeof faiscaGameConfigUnion>): [string[],
   }
   if (config.mechanic === 'sequencia' && config.cards.length < config.slots)
     return [['slots'], 'São necessárias cartas para todas as casinhas.']
+  if (config.mechanic === 'pistas' && config.choose !== undefined) {
+    if (config.askUseless) return [['askUseless'], 'Escolhendo perguntas, não há pista inútil.']
+    if (config.clues.length <= config.choose)
+      return [['clues'], 'Ofereça mais perguntas do que a criança pode fazer.']
+    const best = faiscaBestQuestions(config)
+    if (best === null) return [['clues'], 'As perguntas precisam conseguir achar o monstrinho.']
+  }
   if (config.mechanic === 'pistas') {
     for (const item of config.clues) {
       if (item.about === 'cor' && !item.color)
@@ -691,12 +1019,33 @@ function configIssues(config: z.infer<typeof faiscaGameConfigUnion>): [string[],
       config.compareWith !== undefined,
       config.equalize !== undefined,
       config.guarantee !== undefined,
+      config.build !== undefined,
+      config.worst !== undefined,
     ].filter(Boolean).length
     if (modes !== 1)
       return [
         ['questions'],
-        'Escolha uma brincadeira: perguntar, comparar dois saquinhos, igualar ou ter certeza.',
+        'Escolha uma brincadeira: perguntar, comparar dois saquinhos, igualar, ter certeza, montar a caixa ou o pior caso.',
       ]
+    if (config.build) {
+      const { may, never } = config.build
+      if (may === never) return [['build'], 'O que pode sair e o que nunca sai são diferentes.']
+      if (![may, never].every((item) => config.bag.includes(item)) || config.bag.length < 3)
+        return [['bag'], 'A bandeja tem o que pode, o que nunca e mais alguma coisa.']
+      if (!config.ways) return [['ways'], 'Diga quantas caixas diferentes.']
+      if (config.draws !== 0 || config.options || config.card)
+        return [['build'], 'Montar a caixa não sorteia nem usa cartas.']
+    } else if (config.ways) return [['ways'], 'Jeitos diferentes só no montar a caixa.']
+    if (config.worst) {
+      const kinds = new Set(config.bag)
+      if (kinds.size !== 2 || [...kinds].some((item) => item !== 'azul' && item !== 'vermelho'))
+        return [['bag'], 'O pior caso usa azuis e vermelhas.']
+      if (!config.theme) return [['theme'], 'Meias ou bolas?']
+      if (config.draws !== config.bag.length)
+        return [['draws'], 'No pior caso dá para tirar tudo: `draws` é o tamanho da gaveta.']
+      if (!config.card && !config.options?.includes(faiscaWorstCase(config)))
+        return [['options'], 'As cartas precisam incluir a resposta.']
+    } else if (config.theme || config.options) return [['theme'], 'Tema e cartas só no pior caso.']
     if (config.equalize) {
       const stars = [...config.bag, ...config.equalize].filter((item) => item === 'estrela').length
       const moons = config.bag.length + config.equalize.length - stars
@@ -745,13 +1094,32 @@ function configIssues(config: z.infer<typeof faiscaGameConfigUnion>): [string[],
         (clueItem.other === clueItem.item || !config.items.includes(clueItem.other))
       )
         return [['clues'], 'Compare duas crianças diferentes da fila.']
+      if (
+        config.mode === 'cadeiras' &&
+        (clueItem.rule === 'pontas' || clueItem.rule === 'nao_pontas')
+      )
+        return [['clues'], 'Nas cadeiras, as pistas dizem onde cada um senta.']
       if ((config.mode === 'fila') !== (clueItem.rule === 'antes'))
         return [['clues'], 'Na fila, as pistas comparam alturas; nas casas, dizem onde moram.']
     }
-    if (faiscaHouseSolutions(config).length !== 1)
+    const solutions = faiscaHouseSolutions(config).length
+    if (config.goal === 'criar') {
+      if (!config.ways || solutions < config.ways)
+        return [['clues'], 'As pistas precisam deixar jeitos suficientes para mostrar.']
+      if (config.card) return [['card'], 'Mostrar jeitos não é cartão de desafio.']
+    } else if (config.ways) return [['ways'], 'Jeitos diferentes só no criar.']
+    else if (solutions !== 1)
       return [['clues'], 'As pistas precisam deixar um jeito só de arrumar.']
   }
-  if (config.mechanic === 'combinacoes') {
+  if (config.mechanic === 'combinacoes' && config.theme === 'bandeiras') {
+    const palette = ['vermelha', 'azul', 'amarela', 'verde', 'roxa']
+    if (
+      config.rows.some((item) => !palette.includes(item)) ||
+      config.rows.length !== config.columns.length ||
+      config.rows.some((item, index) => config.columns[index] !== item)
+    )
+      return [['rows'], 'As duas listras usam as mesmas cores.']
+  } else if (config.mechanic === 'combinacoes') {
     const groups =
       config.theme === 'roupas'
         ? [
@@ -786,7 +1154,17 @@ function configIssues(config: z.infer<typeof faiscaGameConfigUnion>): [string[],
     if (from === to || config.items.some((item) => item.picture !== from && item.picture !== to))
       return [['rule'], 'Os pares ligam duas figuras diferentes.']
   }
-  if (config.mechanic === 'cubos3d') {
+  if (config.mechanic === 'cubos3d' && config.view) {
+    if (config.target || config.options)
+      return [['view'], 'A vista de cima não usa caixa nem cartas.']
+    if (!cubesConnectedToGround(config.cubes))
+      return [['cubes'], 'Todo cubinho precisa estar colado na construção, ligada ao chão.']
+    if (config.cubes.some(([x, , z]) => x > 2 || z > 2))
+      return [['cubes'], 'A construção cabe na malha 3 × 3.']
+  } else if (config.mechanic === 'cubos3d' && !config.options)
+    return [['options'], 'Escolha as cartas da pergunta.']
+  else if (config.mechanic === 'cubos3d') {
+    const options = config.options ?? []
     const has = (x: number, y: number, z: number) =>
       config.cubes.some((c) => c[0] === x && c[1] === y && c[2] === z)
     if (config.target) {
@@ -802,12 +1180,106 @@ function configIssues(config: z.infer<typeof faiscaGameConfigUnion>): [string[],
       if (config.cubes.some(([x, y, z]) => x >= w || y >= h || z >= d))
         return [['cubes'], 'Os cubinhos ficam dentro da caixa.']
       if (config.cubes.length >= w * h * d) return [['target'], 'Deixe buracos na caixa.']
-      if (!config.options.includes(faiscaCubesMissing(config)))
+      if (!options.includes(faiscaCubesMissing(config)))
         return [['options'], 'As cartas precisam incluir quantos faltam.']
-    } else if (!config.options.includes(config.cubes.length))
+    } else if (!options.includes(config.cubes.length))
       return [['options'], 'As cartas precisam incluir a quantidade de cubinhos.']
   }
-  return null
+  return avancadoIssues(config)
+}
+
+/** As validações dos brinquedos novos do Avançado. */
+function avancadoIssues(config: z.infer<typeof faiscaGameConfigUnion>): [string[], string] | null {
+  switch (config.mechanic) {
+    case 'filas':
+      if (config.top === config.bottom) return [['bottom'], 'Uma das filas precisa ter mais.']
+      if ((config.longer === 'top') === config.top > config.bottom)
+        return [['longer'], 'A fila que parece maior é a que tem MENOS (a pegadinha).']
+      return null
+    case 'malha': {
+      const inside = (list: readonly (readonly number[])[]) =>
+        list.every(([x = 0, y = 0]) => x >= 0 && y >= 0 && x < config.columns && y < config.rows)
+      if (!inside(config.target)) return [['target'], 'A figura pedida cabe na malha.']
+      if (config.shown.some((figure) => figure.length >= config.target.length))
+        return [['shown'], 'As figuras de exemplo são menores que a pedida.']
+      return null
+    }
+    case 'molduras':
+      if (config.frames.some(([w, h]) => w > config.columns || h > config.rows))
+        return [['frames'], 'Toda moldura cabe na figura.']
+      return null
+    case 'dominos': {
+      const tileable = faiscaDominoTileable(config.cells as FaiscaGridCell[])
+      if (!faiscaCellsConnected(config.cells as FaiscaGridCell[]))
+        return [['cells'], 'A figura é uma peça só.']
+      if (config.ways && (!tileable || config.card || config.claim))
+        return [['ways'], 'Cobrir de vários jeitos só numa figura que dá, sem placa nem cartão.']
+      if (!config.ways && !config.card && tileable)
+        return [['cells'], 'Numa figura que dá, peça os jeitos de cobrir.']
+      if (!config.ways && !config.card && !config.claim)
+        return [['claim'], 'A figura que não dá vem com a placa do Zappy.']
+      return null
+    }
+    case 'regua':
+      if (config.start >= config.end || config.end - config.start > 10)
+        return [['end'], 'A régua tem de 1 a 10 pulinhos.']
+      if (config.from < config.start || config.to > config.end || config.from >= config.to)
+        return [['from'], 'O objeto fica em cima da régua.']
+      if (!config.card && !config.options?.includes(config.to - config.from))
+        return [['options'], 'As cartas precisam incluir a medida.']
+      return null
+    case 'contorno': {
+      const [a, b] = config.figures
+      if (!a || !b) return null
+      const sideA = faiscaBorderSides(a.cells as FaiscaGridCell[]).length
+      const sideB = faiscaBorderSides(b.cells as FaiscaGridCell[]).length
+      if (sideA === sideB) return [['figures'], 'As voltas precisam ser diferentes.']
+      if (sideA + sideB > 40) return [['figures'], 'Figuras pequenas: até 40 lados ao todo.']
+      return null
+    }
+    case 'noites': {
+      const n = config.days.length
+      if (
+        config.days.some(
+          (day, index) => index > 0 && day !== ((config.days[index - 1] ?? 0) + 1) % 7,
+        )
+      )
+        return [['days'], 'Os dias da faixa vêm em ordem.']
+      if (config.today >= n) return [['today'], 'O dia de hoje está na faixa.']
+      if (config.ask === 'noites') {
+        if (config.event === undefined || config.event <= config.today || config.event >= n)
+          return [['event'], 'O dia esperado vem depois de hoje, na faixa.']
+        if (!config.card && !config.options?.includes(config.event - config.today))
+          return [['options'], 'As cartas precisam incluir quantas noites.']
+      } else if (config.event !== undefined)
+        return [['event'], 'Só a pergunta das noites tem evento.']
+      if (config.ask === 'vizinhos' && (config.today === 0 || config.today === n - 1))
+        return [['today'], 'O dia marcado tem vizinhos dos dois lados.']
+      if (config.ask === 'dia') {
+        if (!config.steps || config.today + config.steps >= n)
+          return [['steps'], 'Andar dentro da faixa.']
+        if (!config.card) return [['card'], 'Andar pelos dias é o brinquedo do cartão.']
+      } else if (config.steps) return [['steps'], 'Andar só na pergunta do dia.']
+      if (config.ask !== 'noites' && config.options) return [['options'], 'Cartas só nas noites.']
+      return null
+    }
+    case 'fotos':
+      if (config.album.length >= FAISCA_THREE_ORDERS.length)
+        return [['album'], 'Deixe fotos faltando no álbum.']
+      if (config.album.some((item) => new Set(item).size !== 3))
+        return [['album'], 'Cada foto tem os três bichos.']
+      return null
+    case 'moldes': {
+      if (config.nets.some((net) => net.length !== 6))
+        return [['nets'], 'Cada molde tem seis quadrados.']
+      const folds = config.nets.filter((net) => faiscaNetFoldsCube(net as FaiscaGridCell[])).length
+      if (folds === 0 || folds === config.nets.length)
+        return [['nets'], 'Misture moldes que fecham e que não fecham.']
+      return null
+    }
+    default:
+      return null
+  }
 }
 
 const faiscaGameConfigUnion = z.discriminatedUnion('mechanic', [
@@ -828,6 +1300,16 @@ const faiscaGameConfigUnion = z.discriminatedUnion('mechanic', [
   roda,
   casas,
   combinacoes,
+  filas,
+  malha,
+  molduras,
+  dominos,
+  regua,
+  contorno,
+  noites,
+  tocaaqui,
+  fotos,
+  moldes,
 ])
 export const FaiscaGameConfigSchema = faiscaGameConfigUnion
   .superRefine((config, ctx) => {
@@ -853,6 +1335,14 @@ const poses = z
   .refine((items) => unique(items.map((item) => item.id)))
   .readonly()
 
+/** O porquê de cartas erradas que valem uma fala própria (“Sete é onde a fita acaba.”). */
+const whys = z
+  .array(z.strictObject({ value: int(0, 12), text: z.string().trim().min(1).max(300) }).readonly())
+  .max(6)
+  .refine((items) => unique(items.map((item) => item.value)))
+  .readonly()
+  .optional()
+
 /** A alternativa certa do cartão e o porquê de cada errada (o Zappy diz depois de conferir). */
 const cardSolution = z
   .strictObject({
@@ -874,7 +1364,9 @@ export const FaiscaGameSolutionSchema = z
     z
       .strictObject({
         mechanic: z.literal('barquinho'),
+        /** No criar, um jeito de exemplo chega com a meta: `answer` é a meta. */
         answer: int(0, 12),
+        whys,
         explanation,
         card: cardSolution.optional(),
       })
@@ -952,6 +1444,9 @@ export const FaiscaGameSolutionSchema = z
         answers: z.array(z.enum(FAISCA_CHANCE_ANSWERS)).max(2).readonly(),
         /** Com dois saquinhos: o índice (0 = `bag`, 1 = `compareWith`) onde estrela é mais fácil. */
         pick: int(0, 1).optional(),
+        /** O pior caso: quantas tirar para ter certeza. */
+        count: int(0, 12).optional(),
+        whys,
         explanation,
         card: cardSolution.optional(),
       })
@@ -1000,6 +1495,36 @@ export const FaiscaGameSolutionSchema = z
         card: cardSolution.optional(),
       })
       .readonly(),
+    ...(
+      ['filas', 'malha', 'molduras', 'dominos', 'contorno', 'tocaaqui', 'fotos', 'moldes'] as const
+    ).map((mechanic) =>
+      z
+        .strictObject({
+          mechanic: z.literal(mechanic),
+          explanation,
+          card: cardSolution.optional(),
+        })
+        .readonly(),
+    ),
+    z
+      .strictObject({
+        mechanic: z.literal('regua'),
+        answer: int(0, 12),
+        whys,
+        explanation,
+        card: cardSolution.optional(),
+      })
+      .readonly(),
+    z
+      .strictObject({
+        mechanic: z.literal('noites'),
+        /** noites: quantas; vizinhos e dia: não há número (0). */
+        answer: int(0, 12),
+        whys,
+        explanation,
+        card: cardSolution.optional(),
+      })
+      .readonly(),
   ])
   .readonly()
 export type FaiscaGameSolution = z.infer<typeof FaiscaGameSolutionSchema>
@@ -1013,13 +1538,25 @@ export const FaiscaGamePlaySchema = z.discriminatedUnion('mechanic', [
       answer,
     })
     .readonly(),
-  z.strictObject({ mechanic: z.literal('barquinho'), answer }).readonly(),
+  z
+    .strictObject({
+      mechanic: z.literal('barquinho'),
+      answer,
+      /** Criar: quanto entra (+) ou sai (−) em cada andar, do 1º para cima. */
+      deltas: z.array(int(-8, 8)).max(3).readonly().optional(),
+    })
+    .readonly(),
   z
     .strictObject({
       mechanic: z.literal('balanca'),
       left: int(0, 24),
       right: int(0, 24),
       moves: int(0, 200),
+      /** Três pesos: quantas peças de cada tipo no prato direito (`right` é o peso). */
+      pan: z
+        .tuple([int(0, 3), int(0, 6), int(0, 12)])
+        .readonly()
+        .optional(),
     })
     .readonly(),
   z
@@ -1074,6 +1611,9 @@ export const FaiscaGamePlaySchema = z.discriminatedUnion('mechanic', [
       mechanic: z.literal('pistas'),
       crossed: z.array(id).max(8).refine(unique).readonly(),
       useless: id.nullable(),
+      /** Escolhendo perguntas: as perguntas feitas, em ordem, e o monstrinho tocado no fim. */
+      asked: z.array(id).max(5).refine(unique).readonly().optional(),
+      pick: id.nullable().optional(),
     })
     .readonly(),
   z
@@ -1086,6 +1626,10 @@ export const FaiscaGamePlaySchema = z.discriminatedUnion('mechanic', [
       pick: int(0, 1).nullable().optional(),
       /** Mesa: quais itens foram para o saquinho. */
       added: z.array(z.boolean()).max(6).readonly().optional(),
+      /** Montar a caixa: o que está dentro. */
+      box: z.array(chanceItem).max(8).readonly().optional(),
+      /** O pior caso: a carta escolhida. */
+      answer: answer.optional(),
     })
     .readonly(),
   z
@@ -1107,6 +1651,13 @@ export const FaiscaGamePlaySchema = z.discriminatedUnion('mechanic', [
       added: z
         .array(z.tuple([int(0, 3), int(0, 3), int(0, 3)]).readonly())
         .max(27)
+        .refine(unique)
+        .readonly()
+        .optional(),
+      /** Vista de cima: as casas [x, fundo] pintadas na malha. */
+      painted: z
+        .array(z.tuple([int(0, 2), int(0, 2)]).readonly())
+        .max(9)
         .refine(unique)
         .readonly()
         .optional(),
@@ -1146,6 +1697,112 @@ export const FaiscaGamePlaySchema = z.discriminatedUnion('mechanic', [
         .readonly(),
     })
     .readonly(),
+  // ── Avançado ──
+  z
+    .strictObject({
+      mechanic: z.literal('filas'),
+      /** Pares ligados: [criança de cima, criança de baixo]. */
+      pairs: z
+        .array(z.tuple([int(0, 7), int(0, 7)]).readonly())
+        .max(8)
+        .refine(unique)
+        .readonly(),
+    })
+    .readonly(),
+  z
+    .strictObject({
+      mechanic: z.literal('malha'),
+      painted: z
+        .array(z.tuple([int(0, 5), int(0, 5)]).readonly())
+        .max(36)
+        .refine(unique)
+        .readonly(),
+    })
+    .readonly(),
+  z
+    .strictObject({
+      mechanic: z.literal('molduras'),
+      /** Os achados: a moldura (x, y, largura, altura) de cada quadrado guardado. */
+      found: z
+        .array(
+          z.strictObject({ x: int(0, 3), y: int(0, 3), w: int(1, 4), h: int(1, 4) }).readonly(),
+        )
+        .max(30)
+        .refine(unique)
+        .readonly(),
+    })
+    .readonly(),
+  z
+    .strictObject({
+      mechanic: z.literal('dominos'),
+      /** Cada dominó: duas casas vizinhas. */
+      pieces: z
+        .array(z.tuple([cell, cell]).readonly())
+        .max(8)
+        .readonly(),
+      /** A criança apertou “Não dá!”. */
+      none: z.boolean(),
+      /** No brinquedo do cartão: a figura escolhida (índice da alternativa). */
+      figure: int(0, 4).nullable().optional(),
+    })
+    .readonly(),
+  z
+    .strictObject({
+      mechanic: z.literal('regua'),
+      /** Pulinhos tocados (o espaço entre a marca i e i + 1, contando do começo da régua). */
+      hops: z.array(int(0, 11)).max(12).refine(unique).readonly(),
+      answer,
+    })
+    .readonly(),
+  z
+    .strictObject({
+      mechanic: z.literal('contorno'),
+      /** Lados tocados: [figura, x, y, lado (0 cima, 1 direita, 2 baixo, 3 esquerda)]. */
+      sides: z
+        .array(z.tuple([int(0, 1), int(-2, 12), int(-2, 12), int(0, 3)]).readonly())
+        .max(40)
+        .refine(unique)
+        .readonly(),
+      /** A figura escolhida como a de volta maior. */
+      pick: int(0, 1).nullable(),
+    })
+    .readonly(),
+  z
+    .strictObject({
+      mechanic: z.literal('noites'),
+      /** Luas tocadas: a noite entre a placa i e a i + 1. */
+      moons: z.array(int(0, 7)).max(8).refine(unique).readonly(),
+      /** Placas marcadas (vizinhos; ou hoje, amanhã… no brinquedo do cartão). */
+      marked: z.array(int(0, 8)).max(9).refine(unique).readonly(),
+      answer,
+    })
+    .readonly(),
+  z
+    .strictObject({
+      mechanic: z.literal('tocaaqui'),
+      pairs: z
+        .array(z.tuple([int(0, 5), int(0, 5)]).readonly())
+        .max(15)
+        .refine(unique)
+        .readonly(),
+    })
+    .readonly(),
+  z
+    .strictObject({
+      mechanic: z.literal('fotos'),
+      /** As fotos novas (mesmo formato do álbum: o bicho em cada lugar). */
+      orders: z.array(order).max(6).refine(unique).readonly(),
+    })
+    .readonly(),
+  z
+    .strictObject({
+      mechanic: z.literal('moldes'),
+      /** Os moldes marcados como “vira caixa”. */
+      marked: z.array(int(0, 3)).max(4).refine(unique).readonly(),
+      /** Os moldes já dobrados (para ver). */
+      folded: z.array(int(0, 3)).max(4).refine(unique).readonly(),
+    })
+    .readonly(),
 ])
 export type FaiscaGamePlay = z.infer<typeof FaiscaGamePlaySchema>
 export type FaiscaGamePlayOf<M extends FaiscaGameMechanic> = Extract<
@@ -1161,6 +1818,12 @@ export const ActivityFaiscaGameStateSchema = z
     choice: int(0, 4).nullable().optional(),
     /** A criança abriu o brinquedo do cartão (conta como apoio). */
     tested: z.boolean().optional(),
+    /** A placa do Zappy: a criança disse que está certo ou que não está. */
+    verdict: z.enum(['certo', 'errado']).nullable().optional(),
+    /** Criar e achar todos: os jeitos guardados (cada um é uma jogada inteira). */
+    found: z.array(FaiscaGamePlaySchema).max(8).readonly().optional(),
+    /** Quantas vezes a criança apertou “Achei todos”. */
+    done: int(0, 50).optional(),
   })
   .readonly()
 export type ActivityFaiscaGameState = z.infer<typeof ActivityFaiscaGameStateSchema>
@@ -1361,6 +2024,157 @@ export function faiscaCubesMissing(config: FaiscaGameConfigOf<'cubos3d'>): numbe
   return w * h * d - config.cubes.length
 }
 
+// ── Avançado: contas públicas ────────────────────────────────────────────────────────────
+
+/** O menor número de carrinhos (lugares) para sentar todos. */
+export function faiscaMinimumSeats(config: FaiscaGameConfigOf<'ninhos'>): number {
+  return Math.ceil(config.birds / (config.perNest ?? 1))
+}
+
+/** Pesos dos três tipos, do mais pesado ao mais leve. */
+export const FAISCA_WEIGHTS = { frutas: [4, 2, 1], caixas: [6, 3, 1] } as const
+
+export function faiscaWeightOf(
+  theme: keyof typeof FAISCA_WEIGHTS,
+  counts: readonly number[],
+): number {
+  return FAISCA_WEIGHTS[theme].reduce(
+    (sum, weight, index) => sum + weight * (counts[index] ?? 0),
+    0,
+  )
+}
+
+/** O menor número de peças da cesta que pesa `weight`; `null` se não dá. */
+export function faiscaFewestPieces(
+  theme: keyof typeof FAISCA_WEIGHTS,
+  basket: readonly number[],
+  weight: number,
+): number | null {
+  let best: number | null = null
+  for (let a = 0; a <= (basket[0] ?? 0); a++)
+    for (let b = 0; b <= (basket[1] ?? 0); b++)
+      for (let c = 0; c <= (basket[2] ?? 0); c++)
+        if (faiscaWeightOf(theme, [a, b, c]) === weight && (best === null || a + b + c < best))
+          best = a + b + c
+  return best
+}
+
+/** As trocas de UMA seta do programa com defeito que levam o Zappy para casa. */
+export function faiscaFixes(
+  config: FaiscaGameConfigOf<'caminho'>,
+): { index: number; command: (typeof FAISCA_PATH_COMMANDS)[number] }[] {
+  const given = config.given ?? []
+  const out: { index: number; command: (typeof FAISCA_PATH_COMMANDS)[number] }[] = []
+  given.forEach((original, index) => {
+    for (const command of FAISCA_PATH_COMMANDS) {
+      if (command === original) continue
+      const next = given.map((item, i) => (i === index ? command : item))
+      if (faiscaTracePath(config, next).reached) out.push({ index, command })
+    }
+  })
+  return out
+}
+
+/** Todos os programas de exatamente `length` setas que levam o Zappy para casa sem bater. */
+export function faiscaPathsOfLength(
+  config: FaiscaGameConfigOf<'caminho'>,
+): (typeof FAISCA_PATH_COMMANDS)[number][][] {
+  const length = config.length ?? 0
+  let all: (typeof FAISCA_PATH_COMMANDS)[number][][] = [[]]
+  for (let i = 0; i < length; i++)
+    all = all.flatMap((prefix) => FAISCA_PATH_COMMANDS.map((command) => [...prefix, command]))
+  return all.filter((commands) => {
+    const trace = faiscaTracePath(config, commands)
+    return trace.blockedAt === null && trace.reached
+  })
+}
+
+/** O monstrinho do Zappy (o único que cumpre todas as respostas). */
+export function faiscaHiddenMonster(config: FaiscaGameConfigOf<'pistas'>): FaiscaMonster | null {
+  const fits = config.monsters.filter((item) =>
+    config.clues.every((entry) => faiscaMonsterMatches(item, entry)),
+  )
+  return fits.length === 1 ? (fits[0] as FaiscaMonster) : null
+}
+
+/** Os monstrinhos que sobram depois destas perguntas (respondidas pelo Zappy). */
+export function faiscaMonstersLeft(
+  config: FaiscaGameConfigOf<'pistas'>,
+  asked: readonly string[],
+): FaiscaMonster[] {
+  const questions = config.clues.filter((entry) => asked.includes(entry.id))
+  return config.monsters.filter((item) =>
+    questions.every((entry) => faiscaMonsterMatches(item, entry)),
+  )
+}
+
+/** Perguntas (até `choose`) que deixam só o monstrinho do Zappy; `null` se não há. */
+export function faiscaBestQuestions(config: FaiscaGameConfigOf<'pistas'>): string[] | null {
+  if (!faiscaHiddenMonster(config)) return null
+  const ids = config.clues.map((entry) => entry.id)
+  const limit = config.choose ?? ids.length
+  const search = (start: number, picked: string[]): string[] | null => {
+    if (faiscaMonstersLeft(config, picked).length === 1) return picked
+    if (picked.length >= limit) return null
+    for (let i = start; i < ids.length; i++) {
+      const found = search(i + 1, [...picked, ids[i] as string])
+      if (found) return found
+    }
+    return null
+  }
+  return search(0, [])
+}
+
+/** Quantas tirar, sem olhar, para ter certeza: um par da mesma cor ou as duas cores. */
+export function faiscaWorstCase(config: FaiscaGameConfigOf<'sorteio'>): number {
+  const counts = [...new Set(config.bag)].map(
+    (kind) => config.bag.filter((item) => item === kind).length,
+  )
+  return config.worst === 'cores' ? Math.max(...counts) + 1 : counts.length + 1
+}
+
+/** A ordem do azar: a pior sequência de tiradas (o par ou a outra cor saem o mais tarde possível). */
+export function faiscaUnluckyDraws(
+  config: FaiscaGameConfigOf<'sorteio'>,
+): (typeof FAISCA_CHANCE_ITEMS)[number][] {
+  const kinds = [...new Set(config.bag)]
+  const count = (kind: string) => config.bag.filter((item) => item === kind).length
+  if (config.worst === 'cores') {
+    const most = [...kinds].sort((a, b) => count(b) - count(a))
+    const [first, second] = most as [
+      (typeof FAISCA_CHANCE_ITEMS)[number],
+      (typeof FAISCA_CHANCE_ITEMS)[number],
+    ]
+    return [...Array(count(first)).fill(first), second]
+  }
+  return [...kinds, kinds[0] as (typeof FAISCA_CHANCE_ITEMS)[number]]
+}
+
+/** As casas formam uma figura só (vizinhas de lado). */
+export function faiscaCellsConnected(cells: readonly FaiscaGridCell[]): boolean {
+  if (!cells.length) return false
+  const all = new Set(cells.map(([x, y]) => `${x},${y}`))
+  const first = cells[0] as FaiscaGridCell
+  const seen = new Set([`${first[0]},${first[1]}`])
+  const queue = [first]
+  while (queue.length) {
+    const [x, y] = queue.shift() as FaiscaGridCell
+    for (const next of [
+      [x + 1, y],
+      [x - 1, y],
+      [x, y + 1],
+      [x, y - 1],
+    ] as const) {
+      const k = `${next[0]},${next[1]}`
+      if (all.has(k) && !seen.has(k)) {
+        seen.add(k)
+        queue.push(next)
+      }
+    }
+  }
+  return seen.size === all.size
+}
+
 /** A pista vale para esta arrumação? `slots[i]` é a casa (ou o lugar na fila) de `items[i]`. */
 export function faiscaHouseClueHolds(
   config: FaiscaGameConfigOf<'casas'>,
@@ -1459,15 +2273,22 @@ function faiscaCardOptionsIssue(config: z.infer<typeof faiscaGameConfigUnion>): 
     } else if (option.kind === 'peca') {
       if (config.mechanic !== 'montagem') return 'Peças só na montagem.'
     } else if (option.kind === 'dia') {
-      if (config.mechanic !== 'roda') return 'Dias só na roda dos dias.'
+      if (config.mechanic !== 'roda' && config.mechanic !== 'noites')
+        return 'Dias só na roda ou na faixa dos dias.'
     } else if (option.kind === 'pessoas') {
-      if (config.mechanic !== 'casas' || config.mode !== 'fila')
-        return 'Crianças só na fila das alturas.'
+      if (config.mechanic !== 'casas' || config.mode === 'casas')
+        return 'Crianças só na fila das alturas ou nas cadeiras.'
       if (option.ids.some((item) => !config.items.includes(item)))
         return 'A alternativa fala de quem não está na fila.'
     } else if (option.kind === 'trilha') {
       if (config.mechanic !== 'medir' || !config.trails?.some((item) => item.id === option.id))
         return 'A alternativa precisa apontar um caminho da formiga.'
+    } else if (option.kind === 'figura') {
+      if (config.mechanic !== 'dominos') return 'Figuras de casas só nos dominós.'
+    } else if (option.kind === 'vista') {
+      if (config.mechanic !== 'cubos3d' || !config.view) return 'Vistas só na vista de cima.'
+      if (option.cells.some(([x, z]) => x < 0 || z < 0 || x > 2 || z > 2))
+        return 'A vista cabe na malha 3 × 3.'
     }
   }
   return null
@@ -1481,6 +2302,7 @@ function faiscaCardExpected(config: FaiscaGameConfig, solution: FaiscaGameSoluti
   switch (config.mechanic) {
     case 'ninhos': {
       const room = config.nests * (config.perNest ?? 1)
+      if (config.question === 'minimo') return numberAt(faiscaMinimumSeats(config))
       if (config.question === 'total' || config.question === 'alimentar') return numberAt(room)
       if (config.question === 'faltam') return numberAt(room - config.birds)
       return solution.mechanic === 'ninhos' ? numberAt(solution.answer) : null
@@ -1488,6 +2310,10 @@ function faiscaCardExpected(config: FaiscaGameConfig, solution: FaiscaGameSoluti
     case 'barquinho':
       return solution.mechanic === 'barquinho' ? numberAt(solution.answer) : null
     case 'balanca':
+      if (config.fruits) {
+        const [heavy, medium] = config.fruits.basket
+        return heavy === 0 && medium === 0 ? numberAt(config.left) : null
+      }
       return config.melons
         ? numberAt(config.melons.count * config.melons.weight + config.left)
         : null
@@ -1500,6 +2326,7 @@ function faiscaCardExpected(config: FaiscaGameConfig, solution: FaiscaGameSoluti
       return numberAt(count)
     }
     case 'caminho': {
+      if (config.goal === 'todos') return numberAt(faiscaPathsOfLength(config).length)
       if (!config.given) return null
       const end = faiscaTracePath(config, config.given).points.at(-1)
       return options.findIndex(
@@ -1524,6 +2351,7 @@ function faiscaCardExpected(config: FaiscaGameConfig, solution: FaiscaGameSoluti
       return options.findIndex((option) => option.kind === 'trilha' && option.id === longest)
     }
     case 'sorteio': {
+      if (config.worst) return numberAt(faiscaWorstCase(config))
       if (!config.guarantee) return null
       return numberAt(config.bag.filter((item) => item !== config.guarantee).length + 1)
     }
@@ -1537,17 +2365,62 @@ function faiscaCardExpected(config: FaiscaGameConfig, solution: FaiscaGameSoluti
       return options.findIndex((option) => option.kind === 'dia' && option.day === day)
     }
     case 'casas': {
-      if (config.mode !== 'fila') return null
+      if (config.mode === 'casas') return null
       const only = faiscaHouseSolutions(config)[0]
-      const last = only ? config.items[only.indexOf(2)] : undefined
+      // Na fila, o mais baixo (último lugar); nas cadeiras, quem fica perto da janela (lugar 0).
+      const last = only ? config.items[only.indexOf(config.mode === 'fila' ? 2 : 0)] : undefined
       return options.findIndex(
         (option) => option.kind === 'pessoas' && option.ids.length === 1 && option.ids[0] === last,
       )
     }
     case 'combinacoes':
       return numberAt(config.rows.length * config.columns.length)
-    case 'cubos3d':
+    case 'cubos3d': {
+      if (config.view) {
+        const top = faiscaTopView(config.cubes).join(';')
+        const matches = options.flatMap((option, index) =>
+          option.kind === 'vista' &&
+          option.cells
+            .map(([x, z]) => `${x},${z}`)
+            .sort()
+            .join(';') === top
+            ? [index]
+            : [],
+        )
+        return matches.length === 1 ? (matches[0] as number) : -1
+      }
       return config.target ? numberAt(faiscaCubesMissing(config)) : numberAt(config.cubes.length)
+    }
+    case 'filas':
+      return null
+    case 'malha':
+      return numberAt(config.target.length)
+    case 'molduras':
+      return numberAt(faiscaFramePlacements(config.columns, config.rows, config.frames).length)
+    case 'dominos': {
+      const bad = options.flatMap((option, index) =>
+        option.kind === 'figura' && !faiscaDominoTileable(option.cells as FaiscaGridCell[])
+          ? [index]
+          : [],
+      )
+      return bad.length === 1 ? (bad[0] as number) : -1
+    }
+    case 'regua':
+      return numberAt(config.to - config.from)
+    case 'noites': {
+      if (config.ask === 'noites') return numberAt((config.event ?? 0) - config.today)
+      if (config.ask !== 'dia') return null
+      const day = config.days[config.today + (config.steps ?? 0)]
+      return options.findIndex((option) => option.kind === 'dia' && option.day === day)
+    }
+    case 'tocaaqui':
+      return numberAt((config.people * (config.people - 1)) / 2)
+    case 'fotos':
+      return numberAt(FAISCA_THREE_ORDERS.length - config.album.length)
+    case 'moldes':
+      return numberAt(
+        config.nets.filter((net) => faiscaNetFoldsCube(net as FaiscaGridCell[])).length,
+      )
     default:
       return null
   }
@@ -1571,22 +2444,26 @@ export function faiscaGameSolutionIssue(
   if (config.mechanic === 'ninhos' && solution.mechanic === 'ninhos') {
     const room = config.nests * (config.perNest ?? 1)
     const expected =
-      config.question === 'nos_ninhos'
-        ? Math.min(config.birds, room)
-        : config.question === 'sem_ninho' || config.question === 'ninhos_faltam'
-          ? Math.max(0, config.birds - room)
-          : config.question === 'faltam'
-            ? room - config.birds
-            : room
+      config.question === 'minimo'
+        ? faiscaMinimumSeats(config)
+        : config.question === 'nos_ninhos'
+          ? Math.min(config.birds, room)
+          : config.question === 'sem_ninho' || config.question === 'ninhos_faltam'
+            ? Math.max(0, config.birds - room)
+            : config.question === 'faltam'
+              ? room - config.birds
+              : room
     if (solution.answer !== expected) return 'A resposta não corresponde aos ninhos e passarinhos.'
     if (config.options && !config.options.includes(expected))
       return 'As cartas precisam incluir a resposta.'
   }
-  if (config.mechanic === 'barquinho' && solution.mechanic === 'barquinho') {
+  if (config.mechanic === 'barquinho' && solution.mechanic === 'barquinho' && config.goal) {
+    if (solution.answer !== config.target) return 'No criar, a resposta é a meta.'
+  } else if (config.mechanic === 'barquinho' && solution.mechanic === 'barquinho') {
     const delta = faiscaBusDelta(config)
     const total = config.ask === 'inicio' ? config.start - delta : config.start + delta
     if (solution.answer !== total) return 'A resposta não corresponde aos passageiros da viagem.'
-    if (!config.options.includes(total)) return 'As cartas precisam incluir a resposta.'
+    if (!config.options?.includes(total)) return 'As cartas precisam incluir a resposta.'
   }
   if (config.mechanic === 'balanca' && config.maxMoves !== undefined) {
     if (Math.abs(config.left - config.right) / 2 > config.maxMoves)
@@ -1605,6 +2482,10 @@ export function faiscaGameSolutionIssue(
       return 'Mostre ao menos um pedaço inteiro do trem antes do túnel.'
     if (solution.cutAfter !== undefined && solution.cutAfter >= config.beads.length)
       return 'O corte precisa ficar dentro do colar.'
+    if (config.create) {
+      const issue = faiscaCreatedBlockIssue(config, solution.block)
+      if (issue) return `O bloco de exemplo não serve: ${issue}`
+    }
   }
   if (config.mechanic === 'encaixe' && solution.mechanic === 'encaixe') {
     const hole = config.holes.find((item) => item.id === solution.hole)
@@ -1666,7 +2547,11 @@ export function faiscaGameSolutionIssue(
     if (solution.order.some((item) => !config.cards.some((card) => card.id === item)))
       return 'A ordem usa uma carta que não existe.'
   }
-  if (config.mechanic === 'pistas' && solution.mechanic === 'pistas') {
+  if (config.mechanic === 'pistas' && solution.mechanic === 'pistas' && config.choose) {
+    if (faiscaHiddenMonster(config)?.id !== solution.hidden)
+      return 'As respostas do Zappy precisam apontar o monstrinho escondido.'
+    if (solution.useless !== undefined) return 'Escolhendo perguntas, não há pista inútil.'
+  } else if (config.mechanic === 'pistas' && solution.mechanic === 'pistas') {
     const fits = config.monsters.filter((item) =>
       config.clues.every((entry) => faiscaMonsterMatches(item, entry)),
     )
@@ -1683,6 +2568,8 @@ export function faiscaGameSolutionIssue(
   if (config.mechanic === 'sorteio' && solution.mechanic === 'sorteio') {
     if (solution.answers.length !== config.questions.length)
       return 'Responda cada pergunta do saquinho.'
+    if (config.worst ? solution.count !== faiscaWorstCase(config) : solution.count !== undefined)
+      return 'No pior caso, a resposta é quantas tirar para ter certeza (e só nele).'
     if (
       config.questions.some(
         (question, index) =>
@@ -1717,7 +2604,10 @@ export function faiscaGameSolutionIssue(
       if (solution.more !== (a > b ? from : to)) return 'O grupo maior não corresponde às figuras.'
     }
   }
-  if (config.mechanic === 'cubos3d' && solution.mechanic === 'cubos3d') {
+  if (config.mechanic === 'cubos3d' && solution.mechanic === 'cubos3d' && config.view) {
+    if (solution.answer !== faiscaTopView(config.cubes).length)
+      return 'A resposta é quantas casas a vista de cima pinta.'
+  } else if (config.mechanic === 'cubos3d' && solution.mechanic === 'cubos3d') {
     const expected = config.target ? faiscaCubesMissing(config) : config.cubes.length
     if (solution.answer !== expected)
       return config.target
@@ -1729,12 +2619,56 @@ export function faiscaGameSolutionIssue(
       return 'O dia da resposta não corresponde aos passos.'
   }
   if (config.mechanic === 'casas' && solution.mechanic === 'casas') {
-    const only = faiscaHouseSolutions(config)[0]
-    if (!only || only.some((slot, index) => solution.slots[index] !== slot))
-      return 'A arrumação não cumpre as pistas.'
+    const all = faiscaHouseSolutions(config)
+    const ok = config.goal
+      ? all.some((slots) => slots.every((slot, index) => solution.slots[index] === slot))
+      : all[0]?.every((slot, index) => solution.slots[index] === slot)
+    if (!ok) return 'A arrumação não cumpre as pistas.'
   }
+  if (config.mechanic === 'regua' && solution.mechanic === 'regua') {
+    if (solution.answer !== config.to - config.from) return 'A medida é do começo ao fim do objeto.'
+  }
+  if (config.mechanic === 'noites' && solution.mechanic === 'noites') {
+    const expected = config.ask === 'noites' ? (config.event ?? 0) - config.today : 0
+    if (solution.answer !== expected) return 'A resposta não corresponde às noites.'
+  }
+  const whyList = 'whys' in solution && solution.whys ? solution.whys.map((item) => item.value) : []
+  if ('answer' in solution && whyList.includes(solution.answer as number))
+    return 'O porquê é das cartas erradas, não da certa.'
   return null
 }
+
+/** O bloco inventado no colar do Avançado: o que está errado, ou `null`. */
+export function faiscaCreatedBlockIssue(
+  config: FaiscaGameConfigOf<'colar'>,
+  block: readonly ((typeof FAISCA_BEAD_COLORS)[number] | null)[],
+): string | null {
+  const create = config.create
+  if (!create) return null
+  if (block.length !== config.beads.length || block.some((value) => value === null))
+    return 'Pinte todas as contas do bloco.'
+  const colors = new Set(block).size
+  if (colors !== create.colors)
+    return colors < create.colors
+      ? `Só tem ${colors === 1 ? 'uma cor' : `${colors} cores`}. Use ${create.colors === 2 ? 'duas' : create.colors} cores!`
+      : `Tem ${colors === 3 ? 'três' : colors} cores. Use só ${create.colors === 2 ? 'duas' : create.colors}!`
+  const at = (create.position - 1) % block.length
+  const got = block[at]
+  if (got !== create.color)
+    return `A ${create.position}ª conta saiu ${FAISCA_BEAD_NAMES[got as keyof typeof FAISCA_BEAD_NAMES] ?? got}. A ${create.position}ª é igual a qual conta do bloco?`
+  return null
+}
+
+/** O nome da cor de uma conta (a conta: feminino). */
+export const FAISCA_BEAD_NAMES = {
+  amarelo: 'amarela',
+  azul: 'azul',
+  verde: 'verde',
+  rosa: 'rosa',
+  roxo: 'roxa',
+  vermelho: 'vermelha',
+  laranja: 'laranja',
+} as const satisfies Record<(typeof FAISCA_BEAD_COLORS)[number], string>
 
 export function createFaiscaGameState(config: FaiscaGameConfig): ActivityFaiscaGameState {
   const play = ((): FaiscaGamePlay => {
@@ -1742,9 +2676,17 @@ export function createFaiscaGameState(config: FaiscaGameConfig): ActivityFaiscaG
       case 'ninhos':
         return { mechanic: 'ninhos', nestOf: Array(config.birds).fill(null), answer: null }
       case 'barquinho':
-        return { mechanic: 'barquinho', answer: null }
+        return config.goal
+          ? {
+              mechanic: 'barquinho',
+              answer: null,
+              deltas: Array(config.floors ?? 1).fill(0),
+            }
+          : { mechanic: 'barquinho', answer: null }
       case 'balanca':
-        return { mechanic: 'balanca', left: config.left, right: config.right, moves: 0 }
+        return config.fruits
+          ? { mechanic: 'balanca', left: config.left, right: 0, moves: 0, pan: [0, 0, 0] }
+          : { mechanic: 'balanca', left: config.left, right: config.right, moves: 0 }
       case 'colar':
         return {
           mechanic: 'colar',
@@ -1762,7 +2704,7 @@ export function createFaiscaGameState(config: FaiscaGameConfig): ActivityFaiscaG
             }
           : { mechanic: 'encaixe', turns: config.startTurns, hole: null }
       case 'caminho':
-        return { mechanic: 'caminho', commands: [] }
+        return { mechanic: 'caminho', commands: config.fix ? [...(config.given ?? [])] : [] }
       case 'montagem':
         return { mechanic: 'montagem', placed: [] }
       case 'medir':
@@ -1777,7 +2719,9 @@ export function createFaiscaGameState(config: FaiscaGameConfig): ActivityFaiscaG
       case 'sequencia':
         return { mechanic: 'sequencia', slots: Array(config.slots).fill(null) }
       case 'pistas':
-        return { mechanic: 'pistas', crossed: [], useless: null }
+        return config.choose
+          ? { mechanic: 'pistas', crossed: [], useless: null, asked: [], pick: null }
+          : { mechanic: 'pistas', crossed: [], useless: null }
       case 'sorteio':
         return {
           mechanic: 'sorteio',
@@ -1786,11 +2730,18 @@ export function createFaiscaGameState(config: FaiscaGameConfig): ActivityFaiscaG
           draws: [],
           ...(config.compareWith ? { pick: null } : {}),
           ...(config.equalize ? { added: config.equalize.map(() => false) } : {}),
+          ...(config.build ? { box: [] } : {}),
+          ...(config.worst ? { answer: null } : {}),
         }
       case 'desenho':
         return { mechanic: 'desenho', strokes: [], remainder: null, more: null }
       case 'cubos3d':
-        return { mechanic: 'cubos3d', answer: null, ...(config.target ? { added: [] } : {}) }
+        return {
+          mechanic: 'cubos3d',
+          answer: null,
+          ...(config.target ? { added: [] } : {}),
+          ...(config.view ? { painted: [] } : {}),
+        }
       case 'espelho':
         return { mechanic: 'espelho', painted: [], opened: false }
       case 'roda':
@@ -1799,11 +2750,88 @@ export function createFaiscaGameState(config: FaiscaGameConfig): ActivityFaiscaG
         return { mechanic: 'casas', slotOf: [null, null, null] }
       case 'combinacoes':
         return { mechanic: 'combinacoes', photos: [] }
+      case 'filas':
+        return { mechanic: 'filas', pairs: [] }
+      case 'malha':
+        return { mechanic: 'malha', painted: [] }
+      case 'molduras':
+        return { mechanic: 'molduras', found: [] }
+      case 'dominos':
+        return config.card
+          ? { mechanic: 'dominos', pieces: [], none: false, figure: null }
+          : { mechanic: 'dominos', pieces: [], none: false }
+      case 'regua':
+        return { mechanic: 'regua', hops: [], answer: null }
+      case 'contorno':
+        return { mechanic: 'contorno', sides: [], pick: null }
+      case 'noites':
+        return { mechanic: 'noites', moons: [], marked: [], answer: null }
+      case 'tocaaqui':
+        return { mechanic: 'tocaaqui', pairs: [] }
+      case 'fotos':
+        return { mechanic: 'fotos', orders: [] }
+      case 'moldes':
+        return { mechanic: 'moldes', marked: [], folded: [] }
     }
   })()
+  const extra = {
+    ...(faiscaGameClaim(config) ? { verdict: null } : {}),
+    ...(faiscaGameGoal(config) === 'criar' || faiscaGameUsesFound(config) ? { found: [] } : {}),
+    ...(faiscaGameGoal(config) === 'todos' ? { done: 0 } : {}),
+  }
   return config.card
-    ? { kind: 'faisca_game', play, choice: null, tested: false }
-    : { kind: 'faisca_game', play }
+    ? { kind: 'faisca_game', play, choice: null, tested: false, ...extra }
+    : { kind: 'faisca_game', play, ...extra }
+}
+
+/** A placa “O Zappy diz:” da rodada, se houver. */
+export function faiscaGameClaim(config: FaiscaGameConfig): string | null {
+  if (config.card) return null
+  return 'claim' in config && config.claim ? config.claim : null
+}
+
+/**
+ * O modo do Avançado: `criar` (inventar jeitos diferentes, guardados em `found`) ou `todos`
+ * (achar todos; a criança aperta “Achei todos”, contado em `done`). `null` nos outros.
+ */
+export function faiscaGameGoal(config: FaiscaGameConfig): 'criar' | 'todos' | null {
+  if (config.card) return null
+  switch (config.mechanic) {
+    case 'barquinho':
+    case 'casas':
+      return config.goal ?? null
+    case 'colar':
+      return config.create ? 'criar' : null
+    case 'sorteio':
+      return config.build ? 'criar' : null
+    case 'dominos':
+      return config.ways ? 'criar' : null
+    case 'caminho':
+      return config.goal ?? null
+    case 'noites':
+      return config.ask === 'vizinhos' ? 'todos' : null
+    case 'combinacoes':
+      return config.theme === 'bandeiras' ? 'todos' : null
+    case 'molduras':
+    case 'tocaaqui':
+    case 'fotos':
+    case 'moldes':
+      return 'todos'
+    default:
+      return null
+  }
+}
+
+/** Rodadas cujos achados são jogadas inteiras guardadas em `found` (e não uma lista da jogada). */
+export function faiscaGameUsesFound(config: FaiscaGameConfig): boolean {
+  return (
+    faiscaGameGoal(config) === 'criar' || (config.mechanic === 'caminho' && config.goal === 'todos')
+  )
+}
+
+/** Quantos jeitos diferentes o `criar` pede. */
+export function faiscaGameWays(config: FaiscaGameConfig): number {
+  return 'ways' in config && config.ways ? config.ways : 1
 }
 
 /** Estado incompleto é salvável; ids desconhecidos, tamanhos trocados e mecânica errada não são. */
@@ -1818,6 +2846,13 @@ export function parseFaiscaGameState(
   }
   if (play.mechanic !== config.mechanic) fail('A resposta pertence a outro jogo.')
   if (!config.card && (state.choice != null || state.tested)) fail('Este jogo não tem cartão.')
+  if (state.verdict != null && !faiscaGameClaim(config)) fail('Este jogo não tem placa do Zappy.')
+  if (state.found?.length) {
+    if (!faiscaGameUsesFound(config)) fail('Este jogo não guarda jeitos.')
+    for (const item of state.found)
+      parseFaiscaGameState(config, { kind: 'faisca_game', play: item })
+  }
+  if (state.done && faiscaGameGoal(config) !== 'todos') fail('Este jogo não tem “Achei todos”.')
   if (config.mechanic === 'ninhos' && play.mechanic === 'ninhos') {
     if (play.nestOf.length !== config.birds) fail('A quantidade de passarinhos não confere.')
     if (play.nestOf.some((nest) => nest !== null && nest >= config.nests))
@@ -1829,9 +2864,20 @@ export function parseFaiscaGameState(
     if (play.answer !== null && !config.options?.includes(play.answer)) fail('Carta desconhecida.')
   }
   if (config.mechanic === 'barquinho' && play.mechanic === 'barquinho') {
-    if (play.answer !== null && !config.options.includes(play.answer)) fail('Carta desconhecida.')
+    if (play.answer !== null && !config.options?.includes(play.answer)) fail('Carta desconhecida.')
+    if (config.goal ? play.deltas?.length !== config.floors : play.deltas !== undefined)
+      fail('Os andares não conferem.')
   }
-  if (config.mechanic === 'balanca' && play.mechanic === 'balanca') {
+  if (config.mechanic === 'balanca' && play.mechanic === 'balanca' && config.fruits) {
+    const fruits = config.fruits
+    if (!play.pan) fail('Falta o prato.')
+    const pan = play.pan ?? [0, 0, 0]
+    if (pan.some((count, index) => count > (fruits.basket[index] ?? 0)))
+      fail('Peças demais no prato.')
+    if (play.left !== config.left || play.right !== faiscaWeightOf(fruits.theme, pan))
+      fail('Os pesos não conferem.')
+  } else if (config.mechanic === 'balanca' && play.mechanic === 'balanca') {
+    if (play.pan) fail('Este prato não tem três pesos.')
     if (config.melons) {
       if (play.left !== config.left) fail('O prato da melancia não se mexe.')
       if (play.right > config.right + (config.basket ?? 0)) fail('Maçãs demais no prato.')
@@ -1865,7 +2911,9 @@ export function parseFaiscaGameState(
   }
   if (config.mechanic === 'caminho' && play.mechanic === 'caminho') {
     if (play.commands.length > config.maxCommands) fail('Setas demais para este caminho.')
-    if (config.given && play.commands.length) fail('As setas deste caminho já vêm prontas.')
+    if (config.fix) {
+      if (play.commands.length !== config.given?.length) fail('O programa tem as mesmas setas.')
+    } else if (config.given && play.commands.length) fail('As setas deste caminho já vêm prontas.')
   }
   if (config.mechanic === 'montagem' && play.mechanic === 'montagem') {
     if (play.placed.some((pose) => !config.pieces.some((piece) => piece.id === pose.id)))
@@ -1904,6 +2952,12 @@ export function parseFaiscaGameState(
       fail('Monstrinho desconhecido.')
     if (play.useless !== null && !config.clues.some((item) => item.id === play.useless))
       fail('Pista desconhecida.')
+    if (!config.choose && (play.asked !== undefined || play.pick !== undefined))
+      fail('Aqui não se escolhem perguntas.')
+    if (play.asked?.some((value) => !config.clues.some((item) => item.id === value)))
+      fail('Pergunta desconhecida.')
+    if (play.pick != null && !config.monsters.some((item) => item.id === play.pick))
+      fail('Monstrinho desconhecido.')
   }
   if (config.mechanic === 'sorteio' && play.mechanic === 'sorteio') {
     if (play.answers.length !== config.questions.length) fail('As respostas não conferem.')
@@ -1917,6 +2971,11 @@ export function parseFaiscaGameState(
     if (play.pick != null && !config.compareWith) fail('Só há um saquinho.')
     if (play.added && play.added.length !== (config.equalize?.length ?? -1))
       fail('A mesa não confere.')
+    if (play.box && (!config.build || play.box.length > config.build.max))
+      fail('A caixa não confere.')
+    if (play.box?.some((item) => !config.bag.includes(item))) fail('Isso não está na bandeja.')
+    if (play.answer != null && (!config.worst || !config.options?.includes(play.answer)))
+      fail('Carta desconhecida.')
   }
   if (config.mechanic === 'desenho' && play.mechanic === 'desenho') {
     if (
@@ -1931,7 +2990,8 @@ export function parseFaiscaGameState(
       fail('Escolha desconhecida.')
   }
   if (config.mechanic === 'cubos3d' && play.mechanic === 'cubos3d') {
-    if (play.answer !== null && !config.options.includes(play.answer)) fail('Carta desconhecida.')
+    if (play.answer !== null && !config.options?.includes(play.answer)) fail('Carta desconhecida.')
+    if (play.painted && !config.view) fail('Aqui não se pinta a vista.')
     if (play.added) {
       const [w, h, d] = config.target ?? [0, 0, 0]
       const taken = new Set(config.cubes.map((c) => c.join(',')))
@@ -1959,7 +3019,85 @@ export function parseFaiscaGameState(
     const used = play.slotOf.filter((slot) => slot !== null)
     if (new Set(used).size !== used.length) fail('Dois na mesma casa.')
   }
+  if (config.mechanic === 'combinacoes' && play.mechanic === 'combinacoes') {
+    if (
+      play.photos.some(
+        ([row, column]) => row >= config.rows.length || column >= config.columns.length,
+      )
+    )
+      fail('Foto desconhecida.')
+  }
+  avancadoPlayIssue(config, play, fail)
   return state
+}
+
+function avancadoPlayIssue(
+  config: FaiscaGameConfig,
+  play: FaiscaGamePlay,
+  fail: (message: string) => never,
+): void {
+  const used = (values: readonly number[]) => new Set(values).size !== values.length
+  if (config.mechanic === 'filas' && play.mechanic === 'filas') {
+    if (play.pairs.some(([a, b]) => a >= config.top || b >= config.bottom))
+      fail('Criança desconhecida.')
+    if (used(play.pairs.map(([a]) => a)) || used(play.pairs.map(([, b]) => b)))
+      fail('Uma criança está em dois pares.')
+  }
+  if (config.mechanic === 'malha' && play.mechanic === 'malha') {
+    if (play.painted.some(([x, y]) => x >= config.columns || y >= config.rows))
+      fail('Casa fora da malha.')
+  }
+  if (config.mechanic === 'molduras' && play.mechanic === 'molduras') {
+    const sizes = config.frames.map(([w, h]) => `${w}x${h}`)
+    if (
+      play.found.some(
+        (rect) =>
+          !sizes.includes(`${rect.w}x${rect.h}`) ||
+          rect.x + rect.w > config.columns ||
+          rect.y + rect.h > config.rows,
+      )
+    )
+      fail('Moldura fora da figura.')
+  }
+  if (config.mechanic === 'dominos' && play.mechanic === 'dominos') {
+    const option = play.figure != null ? config.card?.options[play.figure] : undefined
+    if (play.figure != null && option?.kind !== 'figura') fail('Figura desconhecida.')
+    if (play.figure !== undefined && !config.card) fail('Este jogo não escolhe figura.')
+    const figure = option?.kind === 'figura' ? option.cells : config.cells
+    const inside = new Set(figure.map(([x, y]) => `${x},${y}`))
+    const covered = play.pieces.flatMap(([a, b]) => [`${a[0]},${a[1]}`, `${b[0]},${b[1]}`])
+    if (play.pieces.some(([a, b]) => !faiscaCellsAdjacent(a, b))) fail('Dominó em casas separadas.')
+    if (covered.some((item) => !inside.has(item))) fail('Dominó fora da figura.')
+    if (new Set(covered).size !== covered.length) fail('Dois dominós na mesma casa.')
+  }
+  if (config.mechanic === 'regua' && play.mechanic === 'regua') {
+    if (play.hops.some((hop) => hop >= config.end - config.start)) fail('Pulinho fora da régua.')
+    if (play.answer !== null && !config.options?.includes(play.answer)) fail('Carta desconhecida.')
+  }
+  if (config.mechanic === 'contorno' && play.mechanic === 'contorno') {
+    const sides = config.figures.map(
+      (figure) => new Set(faiscaBorderSides(figure.cells as FaiscaGridCell[])),
+    )
+    if (play.sides.some(([f, x, y, side]) => !sides[f]?.has(`${x},${y},${side}`)))
+      fail('Esse lado não é da borda.')
+  }
+  if (config.mechanic === 'noites' && play.mechanic === 'noites') {
+    if (play.moons.some((moon) => moon >= config.days.length - 1)) fail('Noite fora da faixa.')
+    if (play.marked.some((day) => day >= config.days.length)) fail('Dia fora da faixa.')
+    if (play.answer !== null && !config.options?.includes(play.answer)) fail('Carta desconhecida.')
+  }
+  if (config.mechanic === 'tocaaqui' && play.mechanic === 'tocaaqui') {
+    if (play.pairs.some(([a, b]) => a >= b || b >= config.people)) fail('Dupla desconhecida.')
+  }
+  if (config.mechanic === 'fotos' && play.mechanic === 'fotos') {
+    const album = new Set(config.album.map((item) => item.join(',')))
+    if (play.orders.some((item) => new Set(item).size !== 3)) fail('Cada foto tem os três bichos.')
+    if (play.orders.some((item) => album.has(item.join(',')))) fail('Essa foto já está no álbum.')
+  }
+  if (config.mechanic === 'moldes' && play.mechanic === 'moldes') {
+    if ([...play.marked, ...play.folded].some((index) => index >= config.nets.length))
+      fail('Molde desconhecido.')
+  }
 }
 
 /** Distingue uma jogada pronta para conferir de um começo vazio. */
@@ -1971,14 +3109,17 @@ export function isFaiscaGameAnswered(config: FaiscaGameConfig, raw: unknown): bo
     return false
   }
   if (config.card) return state.choice != null
+  if ((state.found?.length ?? 0) > 0 || (state.done ?? 0) > 0) return true
   const play = state.play
   switch (play.mechanic) {
     case 'ninhos':
-      return config.mechanic === 'ninhos' && config.question === 'alimentar'
+      return config.mechanic === 'ninhos' &&
+        (config.question === 'alimentar' || config.question === 'minimo')
         ? play.nestOf.some((nest) => nest !== null)
         : play.answer !== null
-    case 'barquinho':
     case 'cubos3d':
+      return play.painted ? play.painted.length > 0 : play.answer !== null
+    case 'barquinho':
     case 'roda':
       return play.answer !== null
     case 'balanca':
@@ -1990,7 +3131,9 @@ export function isFaiscaGameAnswered(config: FaiscaGameConfig, raw: unknown): bo
     case 'encaixe':
       return play.hole !== null
     case 'caminho':
-      return play.commands.length > 0
+      return config.mechanic === 'caminho' && config.fix
+        ? play.commands.some((command, index) => command !== config.given?.[index])
+        : play.commands.length > 0
     case 'montagem':
       return play.placed.length > 0
     case 'medir':
@@ -2003,7 +3146,7 @@ export function isFaiscaGameAnswered(config: FaiscaGameConfig, raw: unknown): bo
     case 'sequencia':
       return play.slots.some((value) => value !== null)
     case 'pistas':
-      return play.crossed.length > 0
+      return play.crossed.length > 0 || play.pick != null || (play.asked?.length ?? 0) > 0
     case 'sorteio':
       return (
         (config.mechanic === 'sorteio' &&
@@ -2012,7 +3155,9 @@ export function isFaiscaGameAnswered(config: FaiscaGameConfig, raw: unknown): bo
         play.kept.some((value) => !value) ||
         play.draws.length > 0 ||
         play.pick != null ||
-        (play.added?.some(Boolean) ?? false)
+        (play.added?.some(Boolean) ?? false) ||
+        (play.box?.length ?? 0) > 0 ||
+        play.answer != null
       )
     case 'desenho':
       return play.strokes.length > 0
@@ -2022,5 +3167,25 @@ export function isFaiscaGameAnswered(config: FaiscaGameConfig, raw: unknown): bo
       return play.slotOf.some((slot) => slot !== null)
     case 'combinacoes':
       return play.photos.length > 0
+    case 'filas':
+      return play.pairs.length > 0
+    case 'malha':
+      return play.painted.length > 0
+    case 'molduras':
+      return play.found.length > 0 || (state.done ?? 0) > 0
+    case 'dominos':
+      return play.pieces.length > 0 || play.none || (state.found?.length ?? 0) > 0
+    case 'regua':
+      return play.answer !== null
+    case 'contorno':
+      return play.pick !== null
+    case 'noites':
+      return play.answer !== null || play.marked.length > 0
+    case 'tocaaqui':
+      return play.pairs.length > 0
+    case 'fotos':
+      return play.orders.length > 0 || (state.done ?? 0) > 0
+    case 'moldes':
+      return play.marked.length > 0 || (state.done ?? 0) > 0
   }
 }
