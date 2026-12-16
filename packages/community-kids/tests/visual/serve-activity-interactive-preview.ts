@@ -5,7 +5,9 @@ import {
   type ActivityPlayerView,
   RecordActivityInteractionCommandSchema,
 } from '@sistemazero/core/activity-attempts'
+import { FAISCA_TRAILS } from '@sistemazero/core/activity-games'
 import {
+  createExploradorBasicoManifest,
   createFaiscaAvancadoManifest,
   createFaiscaBasicoManifest,
   createFaiscaIntermediarioManifest,
@@ -61,19 +63,43 @@ const sessions = new Map<
 // Os 13 jogos da Faísca (`?jogo=1` a `?jogo=13`), do mesmo manifesto 02 que vai ao Admin: o Básico,
 // o Intermediário com `&nivel=intermediario` ou o Avançado com `&nivel=avancado`. `&rodada=3` abre
 // direto na rodada 3 (o cartão).
+// Os 18 jogos do Explorador Básico: `&perfil=explorador` (`?jogo=1` a `?jogo=18`).
+/** O manifesto do Explorador, enquanto os jogos chegam (sem nenhum, o manifesto não fecha). */
+function exploradorManifest() {
+  try {
+    return createExploradorBasicoManifest()
+  } catch {
+    return null
+  }
+}
 const faiscaManifests = {
   basico: createFaiscaBasicoManifest(),
   intermediario: createFaiscaIntermediarioManifest(),
   avancado: createFaiscaAvancadoManifest(),
+  explorador: exploradorManifest(),
 }
 const nivelDa = (url: URL): keyof typeof faiscaManifests => {
+  if (url.searchParams.get('perfil') === 'explorador') return 'explorador'
   const nivel = url.searchParams.get('nivel')
   return nivel === 'intermediario' || nivel === 'avancado' ? nivel : 'basico'
 }
+/** A trilha pública de cada chave da prévia (o Explorador é o Básico do perfil Explorador). */
+const trilhaDa = (nivel: keyof typeof faiscaManifests) =>
+  FAISCA_TRAILS.find((trail) =>
+    nivel === 'explorador'
+      ? trail.perfil === 'explorador' && trail.level === 'basico'
+      : trail.perfil === 'faisca' && trail.level === nivel,
+  )
+const paradasDo = (nivel: keyof typeof faiscaManifests) => trilhaDa(nivel)?.stops.length ?? 13
 function faiscaPublication(number: number, nivel: keyof typeof faiscaManifests = 'basico') {
   const faiscaManifest = faiscaManifests[nivel]
-  if (faiscaManifest.kind !== 'library') return null
-  const entry = faiscaManifest.activities[number - 1]
+  if (faiscaManifest?.kind !== 'library') return null
+  // Pela chave (`….NN`): no Explorador, os jogos podem chegar fora de ordem.
+  const suffix = `.${String(number).padStart(2, '0')}`
+  const entry =
+    nivel === 'explorador'
+      ? faiscaManifest.activities.find((item) => item.key.endsWith(suffix))
+      : faiscaManifest.activities[number - 1]
   if (!entry) return null
   const diagnosis = diagnoseActivityDraft(
     materializeActivityManifestContent(entry.content, () => randomUUID()),
@@ -87,15 +113,18 @@ const interactionsOf = (publication: ReturnType<typeof faiscaPublication>) =>
       step.workspace.kind === 'interactive' ? [[step.id, step.workspace.interaction] as const] : [],
     ),
   )
-/** As 13 paradas de um nível, como o acervo da biblioteca as entrega. */
+/**
+ * As paradas de um nível, como o acervo da biblioteca as entrega. Enquanto um jogo do Explorador não
+ * chega ao catálogo, a parada leva o título da trilha pública (o mapa só precisa do título).
+ */
 function trilhaDoNivel(nivel: keyof typeof faiscaManifests) {
-  return Array.from({ length: 13 }, (_, index) => {
+  return Array.from({ length: paradasDo(nivel) }, (_, index) => {
     const item = faiscaPublication(index + 1, nivel)
     return {
       activityId: `9b000000-0000-4000-8000-${String(index + 1).padStart(12, '0')}`,
       revisionId: '9e000000-0000-4000-8000-000000000001',
       number: index + 1,
-      title: item?.title ?? '',
+      title: item?.title ?? trilhaDa(nivel)?.stops[index]?.title ?? '',
       publishedAt: new Date().toISOString(),
       variants: [],
       levels: null,
@@ -123,6 +152,9 @@ const server = Bun.serve({
       )
     if (path.startsWith('/marca/') && /^\/marca\/[a-z-]+\.svg$/.test(path))
       return new Response(Bun.file(resolve(app, `public${path}`)))
+    // As ilustrações do Kids (o Dedé do mapa da expedição).
+    if (/^\/ilustra\/[a-z-]+\.webp$/.test(path))
+      return new Response(Bun.file(resolve(app, `public${path}`)))
     // As poses paradas do Zappy (a do balão e as que os jogos usam, como a da roda dos dias).
     if (/^\/edisvg\/[a-z]+\.[0-9a-f]+\.webp$/.test(path))
       return new Response(Bun.file(resolve(workspace, `packages/edisvg/assets${path.slice(7)}`)))
@@ -131,13 +163,15 @@ const server = Bun.serve({
       return Response.json({ items: trilhaDoNivel(ultimoNivel), hasMore: false, nextCursor: null })
     if (path === '/api/bibliotecas/tentativas') return Response.json([])
     if (path === '/__preview/faisca') {
-      // A ficha (abertura) de um jogo e a trilha da biblioteca, com dados públicos.
+      // A ficha (abertura) de um jogo e a trilha da biblioteca, com dados públicos. A trilha abre
+      // mesmo sem o jogo (o Explorador chega aos poucos): `content` fica nulo.
       const nivel = nivelDa(url)
       const publication = faiscaPublication(Number(url.searchParams.get('jogo') ?? 1), nivel)
       const variant = publication?.variants[0]
-      if (!publication || !variant) return new Response('Jogo inexistente', { status: 404 })
+      if (url.searchParams.get('tela') !== 'trilha' && (!publication || !variant))
+        return new Response('Jogo inexistente', { status: 404 })
       return Response.json({
-        content: toLearnerActivityContent(publication, variant.id),
+        content: publication && variant ? toLearnerActivityContent(publication, variant.id) : null,
         items: trilhaDoNivel(nivel),
       })
     }

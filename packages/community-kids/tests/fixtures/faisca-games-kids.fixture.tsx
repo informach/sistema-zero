@@ -1,6 +1,12 @@
 import { afterEach, expect, mock, test } from 'bun:test'
+import {
+  EXPLORADOR_BASICO_ISLANDS,
+  EXPLORADOR_BASICO_PAGINAS,
+  EXPLORADOR_BASICO_STOPS,
+} from '@sistemazero/core/activity-games'
 import { FAISCA_BASICO_ACTIVITIES } from '@sistemazero/core/activity-games/catalog'
 import { FAISCA_AVANCADO_ACTIVITIES } from '@sistemazero/core/activity-games/catalog-avancado'
+import { EXPLORADOR_BASICO_ACTIVITIES } from '@sistemazero/core/activity-games/catalog-explorador'
 import { FAISCA_INTERMEDIARIO_ACTIVITIES } from '@sistemazero/core/activity-games/catalog-intermediario'
 import { ACTIVITY_INTERACTION_VERSION } from '@sistemazero/core/activity-interactions'
 import { cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react'
@@ -174,6 +180,7 @@ const attempt = (n: number, state: string) => ({
 
 const INTERMEDIARIO = '9d000000-0000-4000-8000-000000000002'
 const AVANCADO = '9d000000-0000-4000-8000-000000000003'
+const EXPLORADOR = '9d000000-0000-4000-8000-000000000004'
 /** A casa da criança (`/api/bibliotecas`): as bibliotecas (para o nível) e as tentativas. */
 const casa = (attempts: unknown[]) => ({
   libraries: {
@@ -193,6 +200,12 @@ const casa = (attempts: unknown[]) => ({
       {
         libraryId: AVANCADO,
         title: 'Matemática · Faísca · Avançado',
+        description: '',
+        libraryLicenseId: PLAYER_IDS.license,
+      },
+      {
+        libraryId: EXPLORADOR,
+        title: 'Matemática · Explorador · Básico',
         description: '',
         libraryLicenseId: PLAYER_IDS.license,
       },
@@ -443,4 +456,69 @@ test('a biblioteca do Avançado vira o mapa lilás, com as 13 paradas e a fala d
       'Nível Avançado! Aqui você inventa, acha todos e descobre quando eu erro. Eu estou na 2!',
     ),
   ).toBeTruthy()
+})
+
+test('a biblioteca do Explorador vira o mapa da expedição: 18 paradas, 5 acampamentos e o Dedé', async () => {
+  // O mesmo nível (Básico) da Faísca: a trilha vem do perfil, reconhecida pelos títulos.
+  const items = [...EXPLORADOR_BASICO_STOPS].reverse().map((stop) => item(stop.number, stop.title))
+  network((url) =>
+    url === '/api/bibliotecas'
+      ? Response.json(casa([]))
+      : Response.json({ items, hasMore: false, nextCursor: null }),
+  )
+  const { container } = render(<LibraryActivities subjectKey="child" libraryId={EXPLORADOR} />)
+  await screen.findByRole('list', { name: 'Paradas da trilha' })
+  const total = EXPLORADOR_BASICO_STOPS.length * 3
+  await waitFor(() =>
+    expect(screen.getByRole('status', { name: `0 de ${total} estrelas` })).toBeTruthy(),
+  )
+  expect(screen.getByRole('region', { name: 'Mapa da expedição · Básico' })).toBeTruthy()
+  expect(paradas()).toHaveLength(EXPLORADOR_BASICO_STOPS.length)
+  const [primeira] = EXPLORADOR_BASICO_STOPS
+  expect(paradas()[0]).toBe(`Parada 1: ${primeira?.title}, a próxima, 0 de 3 estrelas`)
+  // Cada acampamento com a sua cor (azul, verde, roxo, laranja e vinho).
+  const cores = ['#1b5cf3', '#0b7a54', '#6d3bf5', '#c2410c', '#a3195b']
+  for (const stop of EXPLORADOR_BASICO_STOPS) {
+    const link = screen.getByRole('link', { name: new RegExp(`^Parada ${stop.number}:`) })
+    expect(link.getAttribute('style')).toContain(cores[stop.island - 1] ?? 'sem cor')
+  }
+  for (const acampamento of EXPLORADOR_BASICO_ISLANDS)
+    expect(screen.getByText(new RegExp(`^Acampamento ${acampamento.number} · `))).toBeTruthy()
+  // O Dedé (decorativo) fica na parada de agora.
+  expect(
+    container.querySelector('img[src="/ilustra/dede.webp"]')?.getAttribute('alt') ?? null,
+  ).toBe('')
+  expect(
+    screen.getByRole('heading', { level: 1, name: 'Detetives dos números e das formas' }),
+  ).toBeTruthy()
+  // Sem o seletor de nível: o Explorador só tem o Básico e não se mistura com a Faísca.
+  expect(screen.queryByRole('navigation', { name: 'Nível' })).toBeNull()
+  expect(
+    screen.getAllByText(
+      'Bem-vindo à expedição! Cada parada é um jogo de três rodadas. Comece pela 1.',
+    ).length,
+  ).toBeGreaterThan(0)
+})
+
+test('o jogo do Explorador abre no acampamento, com a fala da parada e o cartão A–E desenhado', async () => {
+  const [loja] = EXPLORADOR_BASICO_ACTIVITIES
+  network((url) =>
+    url.includes('/tentativas?')
+      ? Response.json([])
+      : Response.json(gameSheet(loja as never, 'Arrume as figurinhas.')),
+  )
+  const { container } = render(<ActivitySheet {...props} />)
+  await screen.findByRole('button', { name: 'Vamos!' })
+  const acampamento = EXPLORADOR_BASICO_ISLANDS.find(
+    (each) => each.number === EXPLORADOR_BASICO_STOPS[0]?.island,
+  )
+  expect(
+    screen.getByText(`Acampamento ${acampamento?.number} · ${acampamento?.title}`),
+  ).toBeTruthy()
+  expect(screen.getByText(EXPLORADOR_BASICO_PAGINAS[1]?.fala ?? '')).toBeTruthy()
+  expect(
+    within(screen.getByRole('list', { name: '3 rodadas' })).getAllByRole('listitem'),
+  ).toHaveLength(3)
+  expect(container.querySelector('[data-cartao-pequeno]')).toBeTruthy()
+  expect(JSON.stringify(gameSheet(loja as never))).not.toContain('"solution"')
 })

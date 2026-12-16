@@ -1,6 +1,8 @@
 'use client'
 
 import {
+  EXPLORADOR_ARROWS,
+  EXPLORADOR_SHAPES,
   FAISCA_BEAD_COLORS,
   FAISCA_CARD_LETTERS,
   type FAISCA_CHANCE_ITEMS,
@@ -16,6 +18,7 @@ import {
   type FaiscaGameConfig,
   type FaiscaGameMechanic,
   type FaiscaGameSolution,
+  isExploradorGame,
 } from '@sistemazero/core/activity-games'
 import { Button } from '@sistemazero/ui/button'
 import { Input } from '@sistemazero/ui/input'
@@ -124,6 +127,8 @@ const CARD_KIND_LABELS: Record<FaiscaCardOption['kind'], string> = {
   trilha: 'Caminho da formiga',
   figura: 'Figura de casas (dominós)',
   vista: 'Vista de cima (malha 3 × 3)',
+  forma: 'Forma (Explorador)',
+  seta: 'Seta (Explorador)',
 }
 
 // ── Modelos das brincadeiras novas (a primeira rodada de cada jogo do Intermediário) ──────
@@ -1750,6 +1755,8 @@ export function CombinacoesFields({
 /** Os tipos de alternativa que valem para a brincadeira (a mesma regra do núcleo). */
 export function cardKindsFor(config: FaiscaGameConfig): FaiscaCardOption['kind'][] {
   const kinds: FaiscaCardOption['kind'][] = ['numero']
+  // O Explorador confere as próprias alternativas (formas, setas, dias e peças, além de números).
+  if (isExploradorGame(config)) return [...kinds, 'forma', 'seta', 'dia', 'peca']
   if (config.mechanic === 'caminho') kinds.push('casa')
   if (config.mechanic === 'espelho' && config.mode === 'dobra') kinds.push('folha')
   if (config.mechanic === 'montagem') kinds.push('peca')
@@ -1802,6 +1809,10 @@ function newOption(
       }
     case 'vista':
       return { kind, cells: Array.from({ length: index + 1 }, (_, at) => [at % 3, 2] as const) }
+    case 'forma':
+      return { kind, shape: EXPLORADOR_SHAPES[index % EXPLORADOR_SHAPES.length] ?? 'bola' }
+    case 'seta':
+      return { kind, arrow: EXPLORADOR_ARROWS[index % EXPLORADOR_ARROWS.length] ?? 'cima' }
   }
 }
 
@@ -1836,7 +1847,7 @@ function CardOptionFields({
             label="Número"
             value={option.value}
             min={0}
-            max={20}
+            max={isExploradorGame(config) ? 999 : 20}
             onChange={(value) => onChange({ ...option, value })}
           />
         ) : null}
@@ -1878,6 +1889,24 @@ function CardOptionFields({
               onChange={(event) => onChange({ ...option, label: event.target.value })}
             />
           </Field>
+        ) : null}
+        {option.kind === 'forma' ? (
+          <Pick
+            id={`${id}-shape`}
+            label="Forma"
+            value={option.shape}
+            options={EXPLORADOR_SHAPES.map((shape) => [shape, shape] as const)}
+            onChange={(shape) => onChange({ ...option, shape })}
+          />
+        ) : null}
+        {option.kind === 'seta' ? (
+          <Pick
+            id={`${id}-arrow`}
+            label="Seta"
+            value={option.arrow}
+            options={EXPLORADOR_ARROWS.map((arrow) => [arrow, arrow] as const)}
+            onChange={(arrow) => onChange({ ...option, arrow })}
+          />
         ) : null}
         {option.kind === 'peca' ? (
           <Pick

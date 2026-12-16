@@ -3,14 +3,17 @@
 import {
   type ActivityFaiscaGameState,
   createFaiscaGameState,
+  EXPLORADOR_MECHANIC_LABELS,
   FAISCA_CARD_LETTERS,
   FAISCA_GAME_MECHANIC_GUIDE,
   type FaiscaGameConfig,
   type FaiscaGameMechanic,
   type FaiscaGameSolution,
+  isExploradorGame,
 } from '@sistemazero/core/activity-games'
 import { FAISCA_BASICO_ACTIVITIES } from '@sistemazero/core/activity-games/catalog'
 import { FAISCA_AVANCADO_ACTIVITIES } from '@sistemazero/core/activity-games/catalog-avancado'
+import { EXPLORADOR_BASICO_ACTIVITIES } from '@sistemazero/core/activity-games/catalog-explorador'
 import { evaluateFaiscaGame } from '@sistemazero/core/activity-games/evaluate'
 import {
   ACTIVITY_INTERACTION_VERSION,
@@ -80,6 +83,7 @@ const MECHANIC_LABELS: Readonly<Record<FaiscaGameMechanic, string>> = {
   tocaaqui: 'Toca-aqui (cada um com cada outro)',
   fotos: 'Fotos em fila (todas as ordens)',
   moldes: 'Moldes do cubo (dobrar e marcar)',
+  ...EXPLORADOR_MECHANIC_LABELS,
 }
 const QUESTION_LABELS = {
   nos_ninhos: 'Quantos passarinhos ficam nos ninhos?',
@@ -103,6 +107,16 @@ const ROUNDS = FAISCA_BASICO_ACTIVITIES.flatMap((activity) =>
 const ADVANCED_ROUNDS = FAISCA_AVANCADO_ACTIVITIES.flatMap((activity) =>
   activity.rounds.map((round, index) => ({
     key: `av-${activity.number}-${index + 1}`,
+    activity,
+    index,
+    round,
+  })),
+)
+
+/** As rodadas do Explorador Básico (chave `ex-jogo-rodada`), lidas do catálogo. */
+const EXPLORER_ROUNDS = EXPLORADOR_BASICO_ACTIVITIES.flatMap((activity) =>
+  activity.rounds.map((round, index) => ({
+    key: `ex-${activity.number}-${index + 1}`,
     activity,
     index,
     round,
@@ -167,7 +181,7 @@ function fromRound(key: string): GameDefinition | null {
       solution: model.solution,
     }) as GameDefinition
   }
-  const found = [...ROUNDS, ...ADVANCED_ROUNDS].find((item) => item.key === key)
+  const found = [...ROUNDS, ...ADVANCED_ROUNDS, ...EXPLORER_ROUNDS].find((item) => item.key === key)
   if (!found) return null
   return structuredClone({
     version: ACTIVITY_INTERACTION_VERSION,
@@ -179,7 +193,7 @@ function fromRound(key: string): GameDefinition | null {
   }) as GameDefinition
 }
 
-/** O ponto de partida do tipo "Jogo da Faísca": a primeira rodada do Básico. */
+/** O ponto de partida do tipo "Jogo (Faísca e Explorador)": a primeira rodada do Básico da Faísca. */
 export function createDefaultFaiscaGameInteraction(): GameDefinition {
   const first = fromRound('1-1')
   if (!first) throw new Error('Catálogo da Faísca sem rodadas.')
@@ -235,6 +249,18 @@ export function ActivityFaiscaGameEditor({ id, value, disabled, onChange }: Prop
               ))}
             </optgroup>
           ))}
+          {EXPLORADOR_BASICO_ACTIVITIES.map((activity) => (
+            <optgroup
+              key={`ex-${activity.number}`}
+              label={`Explorador ${activity.number}. ${activity.title}`}
+            >
+              {EXPLORER_ROUNDS.filter((item) => item.activity === activity).map((item) => (
+                <option key={item.key} value={item.key}>
+                  Rodada {item.index + 1}
+                </option>
+              ))}
+            </optgroup>
+          ))}
           <optgroup label="Brincadeiras novas do Intermediário (modelo)">
             {NEW_MECHANICS.map((mechanic) => (
               <option key={mechanic} value={`novo-${mechanic}`}>
@@ -248,7 +274,14 @@ export function ActivityFaiscaGameEditor({ id, value, disabled, onChange }: Prop
         <strong>{MECHANIC_LABELS[config.mechanic]}</strong> · treina: {guide.skill}.
       </p>
 
-      {usesAdvancedMode(config) ? (
+      {isExploradorGame(config) ? (
+        <p className="rounded-xl border border-border p-3 text-sm text-muted-foreground">
+          Brincadeira do Explorador: o desenho, os números e as regras vêm da rodada pronta, porque
+          o avaliador confere a partir deles. Aqui dá para ajustar o enunciado, as dicas e o cartão
+          de desafio. Para mudar o brinquedo, peça à equipe de conteúdo para mudar o catálogo do
+          Explorador (`core/src/activity-games/catalog-explorador-m1.ts` a `-m5.ts`).
+        </p>
+      ) : usesAdvancedMode(config) ? (
         <p className="rounded-xl border border-border p-3 text-sm text-muted-foreground">
           Brincadeira do Avançado: o desenho e as regras (criar, achar todos, o mínimo, a placa do
           Zappy) vêm da rodada pronta, porque o avaliador confere a partir deles. Aqui dá para

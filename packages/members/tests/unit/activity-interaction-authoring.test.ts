@@ -158,3 +158,31 @@ test('rodadas Faísca Avançado: as 39 rodadas passam, com as mecânicas novas e
   ])
     expect([mechanic, mechanics.has(mechanic)]).toEqual([mechanic, true])
 })
+
+test('rodadas do Explorador Básico: as do catálogo passam e o avaliador é o activity-interactions-v8', async () => {
+  const { EXPLORADOR_BASICO_ACTIVITIES } = await import(
+    '@sistemazero/core/activity-games/catalog-explorador'
+  )
+  const { isExploradorGame } = await import('@sistemazero/core/activity-games')
+  const { ACTIVITY_INTERACTION_EVALUATOR_RELEASE } = await import(
+    '../../src/domain/activity-attempts/interactive-response'
+  )
+  // As mecânicas do Explorador só existem a partir do v8: a evidência gravada leva esse release.
+  expect(ACTIVITY_INTERACTION_EVALUATOR_RELEASE).toBe('activity-interactions-v8')
+  const rounds = EXPLORADOR_BASICO_ACTIVITIES.flatMap((activity) => activity.rounds)
+  expect(rounds.length).toBeGreaterThan(0)
+  for (const round of rounds) {
+    expect(isExploradorGame(round.config)).toBe(true)
+    const issues = activityInteractionAuthoringIssues(
+      content({
+        version: 1,
+        kind: 'faisca_game',
+        prompt: round.prompt,
+        hints: round.hints,
+        config: round.config,
+        solution: round.solution,
+      } as never),
+    )
+    expect([round.config.mechanic, issues]).toEqual([round.config.mechanic, []])
+  }
+})

@@ -15,12 +15,30 @@ export const COR_DA_ILHA: Readonly<Record<1 | 2 | 3 | 'desafio', CorDeIlha>> = {
   desafio: { cor: '#0f1a33', degrau: '#000000', clara: '#d6deea', linha: '#9fb3c8' },
 }
 
-/** A cor de uma parada: a da ilha, ou a do Desafio 3D na parada dos cubos. */
+/**
+ * As cores dos 5 acampamentos do Explorador (canvas do Explorador Básico): A azul, B verde, C roxo,
+ * D laranja e E vinho. Mesmo formato das ilhas da Faísca.
+ */
+export const COR_DO_ACAMPAMENTO: Readonly<Record<1 | 2 | 3 | 4 | 5, CorDeIlha>> = {
+  1: { cor: '#1b5cf3', degrau: '#1343b8', clara: '#dde7fb', linha: '#a9c0f0' },
+  2: { cor: '#0b7a54', degrau: '#075c3f', clara: '#d9efe4', linha: '#9cd1b5' },
+  3: { cor: '#6d3bf5', degrau: '#4b22c9', clara: '#e6e0f8', linha: '#c0b2ee' },
+  4: { cor: '#c2410c', degrau: '#8f2f08', clara: '#fbe6d8', linha: '#eab08d' },
+  5: { cor: '#a3195b', degrau: '#741040', clara: '#f7deea', linha: '#e0a0bf' },
+}
+
+/**
+ * A cor de uma parada: a da ilha, ou a do Desafio 3D na parada dos cubos. No Explorador, a do
+ * acampamento.
+ */
 export function faiscaCorDaParada(
-  island: 1 | 2 | 3,
+  island: 1 | 2 | 3 | 4 | 5,
   mechanic: FaiscaGameMechanic | null,
+  perfil: 'faisca' | 'explorador' = 'faisca',
 ): CorDeIlha {
-  return mechanic === 'cubos3d' ? COR_DA_ILHA.desafio : COR_DA_ILHA[island]
+  if (perfil === 'explorador') return COR_DO_ACAMPAMENTO[island]
+  if (mechanic === 'cubos3d') return COR_DA_ILHA.desafio
+  return island === 4 || island === 5 ? COR_DA_ILHA.desafio : COR_DA_ILHA[island]
 }
 
 /** As variáveis de cor (`--fx-*` das peças e `--fg-ilha*` da tela de jogo) de uma cor de ilha. */

@@ -3,6 +3,7 @@ import { resolve } from 'node:path'
 import { chromium } from '@playwright/test'
 import { FAISCA_BASICO_ACTIVITIES } from '@sistemazero/core/activity-games/catalog'
 import { FAISCA_AVANCADO_ACTIVITIES } from '@sistemazero/core/activity-games/catalog-avancado'
+import { EXPLORADOR_BASICO_ACTIVITIES } from '@sistemazero/core/activity-games/catalog-explorador'
 import { FAISCA_INTERMEDIARIO_ACTIVITIES } from '@sistemazero/core/activity-games/catalog-intermediario'
 
 // Execute o serve-activity-interactive-preview.ts antes. Somente um servidor local de ensaio.
@@ -160,6 +161,66 @@ try {
         animations: 'disabled',
       })
       faisca++
+    }
+    await page.close()
+  }
+  // Explorador Básico: o mapa da expedição, a abertura e as 3 rodadas de cada jogo do catálogo, em
+  // oito tamanhos. A tela de jogo nunca rola nem sai de lado; o mapa pode rolar no celular.
+  let explorador = 0
+  for (const viewport of [
+    { width: 1440, height: 900 },
+    { width: 1366, height: 768 },
+    { width: 1280, height: 720 },
+    { width: 1024, height: 768 },
+    { width: 820, height: 1180 },
+    { width: 390, height: 844 },
+    { width: 375, height: 667 },
+    { width: 360, height: 640 },
+  ]) {
+    const page = await browser.newPage({ viewport, deviceScaleFactor: 1, reducedMotion: 'reduce' })
+    page.on('pageerror', (error) => errors.push(error.message))
+    const ex = '&perfil=explorador'
+    const screens = [
+      ['explorador-trilha', `/?tela=trilha${ex}`],
+      ['explorador-trilha-feitas', `/?tela=trilha${ex}&feitas=8`],
+      ...EXPLORADOR_BASICO_ACTIVITIES.flatMap((jogo) => [
+        [`explorador-abertura-${jogo.number}`, `/?tela=abertura&jogo=${jogo.number}${ex}`],
+        ...jogo.rounds.map((_, index) => [
+          `explorador-jogo-${jogo.number}-r${index + 1}`,
+          `/?jogo=${jogo.number}${ex}&rodada=${index + 1}`,
+        ]),
+      ]),
+    ] as const
+    for (const [name, path] of screens) {
+      await page.goto(`${base}${path}`, { waitUntil: 'networkidle' })
+      const jogo = name.startsWith('explorador-jogo')
+      if (jogo) await page.locator('.fg-stage').waitFor()
+      await page.evaluate(() => document.fonts.ready)
+      await page.waitForTimeout(400)
+      if (await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth))
+        throw new Error(`Conteúdo sai da tela: ${name}, ${viewport.width}×${viewport.height}`)
+      if (jogo) {
+        const clipped = await page.evaluate(() =>
+          [...document.querySelectorAll<HTMLElement>('.fg-stage *:not(.sr-only)')].some(
+            (element) => {
+              const overflow = getComputedStyle(element).overflowX
+              return overflow !== 'visible' && element.scrollWidth > element.clientWidth + 1
+            },
+          ),
+        )
+        if (clipped)
+          throw new Error(`Conteúdo cortado dentro do jogo: ${name}, ${viewport.width}px`)
+        if (
+          await page.evaluate(() => document.documentElement.scrollHeight > window.innerHeight + 1)
+        )
+          throw new Error(`A tela de jogo rola: ${name}, ${viewport.width}×${viewport.height}`)
+      }
+      await page.screenshot({
+        path: resolve(output, `${name}-${viewport.width}x${viewport.height}.png`),
+        fullPage: true,
+        animations: 'disabled',
+      })
+      explorador++
     }
     await page.close()
   }
@@ -333,7 +394,7 @@ try {
   }
   if (errors.length) throw new Error(errors.join('\n'))
   console.log(
-    `12 capturas; desktop e celular; paletas azul e rosa; sem transbordamento ou erros de página; caminho conferido e concluído nos dois tamanhos. Faísca: ${faisca} capturas (Básico: 13 jogos, abertura e trilha; Intermediário e Avançado: 13 jogos e 13 cartões cada, abertura e trilha; em 1440, 820 e 390), sem transbordamento e com alvos de 44px em escala natural. Cartões do Intermediário e do Avançado jogados no celular: ${cartoes} (testar, errar com o porquê, acertar). Tela de jogo: ${telas} capturas (abertura, adulto, rodada, festa com a fala da rodada, Sair, última estrela, fim e Jogar de novo direto na rodada; Básico e Intermediário; 1440 e 390).`,
+    `12 capturas; desktop e celular; paletas azul e rosa; sem transbordamento ou erros de página; caminho conferido e concluído nos dois tamanhos. Faísca: ${faisca} capturas (Básico: 13 jogos, abertura e trilha; Intermediário e Avançado: 13 jogos e 13 cartões cada, abertura e trilha; em 1440, 820 e 390), sem transbordamento e com alvos de 44px em escala natural. Cartões do Intermediário e do Avançado jogados no celular: ${cartoes} (testar, errar com o porquê, acertar). Tela de jogo: ${telas} capturas (abertura, adulto, rodada, festa com a fala da rodada, Sair, última estrela, fim e Jogar de novo direto na rodada; Básico e Intermediário; 1440 e 390). Explorador: ${explorador} capturas (mapa da expedição, abertura e as 3 rodadas de ${EXPLORADOR_BASICO_ACTIVITIES.length} jogos, em 8 tamanhos), sem transbordamento e sem rolar no jogo.`,
   )
 } finally {
   await browser.close()

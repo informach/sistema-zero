@@ -26,6 +26,12 @@ def write(path,text):
 def slug(s):
     return re.sub('[^a-z0-9]+','-',unicodedata.normalize('NFKD',s).encode('ascii','ignore').decode().lower()).strip('-')
 def folder(band):return BASE/band/'matematica-olimpica'
+def bibliotecas_v2(band):
+    """As bibliotecas da faixa na versão 2 ou depois (jogos gerados do catálogo, `versaoDoConteudo >= 2`).
+    Os scripts de produção não as reescrevem: composição, manifestos, histórico e README ficam como estão."""
+    p=folder(band)/'bibliotecas/composicao.json'
+    if not p.exists():return {}
+    return {e['id']:e for e in json.loads(p.read_text(encoding='utf-8')) if e.get('versaoDoConteudo',1)>=2}
 def title(topic):return topic.replace('f-','').replace('-',' ').capitalize()
 
 SOURCES={}
@@ -231,16 +237,25 @@ def main():
                     q.update(id=key,band=band,difficulty=DIFF[lv],variant=variant,usage='practice')
                     new.append(q);bank.append(q)
         dump(out/'bibliotecas/banco-autoral.json',new)
-        compose=[]
+        compose=[];v2=bibliotecas_v2(band)
         for lv in range(3):
+            key='matematica-'+band+'-'+['basico','intermediario','avancado'][lv]
+            if key in v2:
+                # Versão 2: a composição e os manifestos vêm do gerador dos jogos; os arquivos antigos ficam como histórico.
+                kept=v2[key];compose.append(kept)
+                acts=[a for f in kept['arquivos'] for a in json.loads((out/'bibliotecas/importacao'/f).read_text(encoding='utf-8'))['activities']]
+                summary.append(dict(faixa=band,dificuldade=DIFF[lv],existentes=kept['existentes'],novas=kept['novas'],total=len(acts)))
+                for a in acts:refs.append(dict(faixa=band,dificuldade=DIFF[lv],namespace=a['sourceNamespace'],key=a['key'],titulo=a['content']['title'],biblioteca=key))
+                continue
             selected=old[(band,lv)];added=[entry(q,band,lv,q['id']) for q in new if q['difficulty']==DIFF[lv]]
-            acts=selected+added;key='matematica-'+band+'-'+['basico','intermediario','avancado'][lv]
+            acts=selected+added
             files=chunks(out/'bibliotecas/importacao',key,'Matemática · '+BANDS[band]['nome']+' · '+LABEL[lv],acts)
             compose.append(dict(id=key,faixa=band,dificuldade=DIFF[lv],existentes=len(selected),novas=len(added),atividades=[dict(namespace=a['sourceNamespace'],key=a['key']) for a in acts],arquivos=files))
             summary.append(dict(faixa=band,dificuldade=DIFF[lv],existentes=len(selected),novas=len(added),total=len(acts)))
             for a in acts:refs.append(dict(faixa=band,dificuldade=DIFF[lv],namespace=a['sourceNamespace'],key=a['key'],titulo=a['content']['title'],biblioteca=key))
         dump(out/'bibliotecas/composicao.json',compose)
-        write(out/'bibliotecas/README.md',f'# Bibliotecas de matemática · {BANDS[band]["nome"]}\n\nTrês níveis de dificuldade, com perguntas autorais e seleção do acervo existente. Os arquivos em `importacao/` são manifestos nativos em partes. `composicao.json` registra cada identidade.\n\nAs atividades existentes conservam origem e chave. Importar um pacote local não comprova migração de bibliotecas persistidas; conferir a prévia antes de aplicar. Não apagar bibliotecas antigas nem retirar direitos ou tentativas. Itens reservados não entram na prática. Os exemplos didáticos dos cursos não usam as sementes dos simulados.\n\nOs tópicos ausentes no banco novo continuam cobertos por atividades curadas e pelas experiências; a matriz geral mostra as referências.\n')
+        # O README de uma faixa com biblioteca v2 tem as seções da versão 2: fica como está.
+        if not v2:write(out/'bibliotecas/README.md',f'# Bibliotecas de matemática · {BANDS[band]["nome"]}\n\nTrês níveis de dificuldade, com perguntas autorais e seleção do acervo existente. Os arquivos em `importacao/` são manifestos nativos em partes. `composicao.json` registra cada identidade.\n\nAs atividades existentes conservam origem e chave. Importar um pacote local não comprova migração de bibliotecas persistidas; conferir a prévia antes de aplicar. Não apagar bibliotecas antigas nem retirar direitos ou tentativas. Itens reservados não entram na prática. Os exemplos didáticos dos cursos não usam as sementes dos simulados.\n\nOs tópicos ausentes no banco novo continuam cobertos por atividades curadas e pelas experiências; a matriz geral mostra as referências.\n')
     dump(COMMON/'catalogo-cursos.json',[{k:v for k,v in c.items() if k!='aulas'}|dict(aulas=len(c['aulas']),partes=sum(len(a['partes']) for a in c['aulas'])) for c in courses])
     dump(COMMON/'pesquisa/resumo-bibliotecas.json',summary)
     dump(COMMON/'pesquisa/indice-atividades.json',refs)
