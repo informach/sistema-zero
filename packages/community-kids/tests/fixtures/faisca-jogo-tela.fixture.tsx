@@ -179,6 +179,29 @@ test('a rodada vira tela de jogo: barra com estrelas, festa, adulto na gaveta e 
   expect(calls.some((call) => call.method === 'POST' && call.url === `${attemptUrl}/pause`)).toBe(
     true,
   )
+  expect(calls.filter((call) => call.url.endsWith('/resume'))).toHaveLength(0)
+})
+
+test('uma pausa indisponível não sai do jogo e a nova tentativa só pausa', async () => {
+  let pauses = 0
+  const calls = network(({ url }) => {
+    if (!url.endsWith('/pause')) return Response.json(gameView(1))
+    if (++pauses === 1)
+      return Response.json({ error: { message: 'Não deu para pausar.' } }, { status: 503 })
+    return Response.json(gameView(1, 'paused'))
+  })
+  render(<AttemptPlayer attemptId={PLAYER_IDS.attempt} />)
+  const parar = async () => {
+    fireEvent.click(await screen.findByRole('button', { name: 'Voltar ao mapa da trilha' }))
+    fireEvent.click(screen.getByRole('button', { name: 'Parar e guardar' }))
+  }
+  await parar()
+  await screen.findByText('Não deu para pausar.')
+  expect(pushes).toHaveLength(0)
+  await parar()
+  await waitFor(() => expect(pushes).toHaveLength(1))
+  expect(pauses).toBe(2)
+  expect(calls.filter((call) => call.url.endsWith('/resume'))).toHaveLength(0)
 })
 
 test('uma resposta automática indisponível permite repetir a mesma operação sem refazer a jogada', async () => {
@@ -260,4 +283,20 @@ test('um jogo guardado com Parar e guardar volta jogando', async () => {
   )
   // Ao reabrir, nenhuma festa da rodada que já estava feita.
   expect(screen.queryByRole('dialog', { name: /feita/ })).toBeNull()
+})
+
+test('quem reabre uma partida pausada pode tentar retomar após indisponibilidade', async () => {
+  let resumes = 0
+  network(({ url }) => {
+    if (!url.endsWith('/resume')) return Response.json(gameView(1, 'paused'))
+    if (++resumes === 1)
+      return Response.json({ error: { message: 'Não deu para retomar.' } }, { status: 503 })
+    return Response.json(gameView(1))
+  })
+  render(<AttemptPlayer attemptId={PLAYER_IDS.attempt} />)
+  await screen.findByText('Não deu para retomar.')
+  fireEvent.click(screen.getByRole('button', { name: 'Retomar o jogo' }))
+  await waitFor(() => expect(screen.queryByText('Retomar o jogo')).toBeNull())
+  expect(resumes).toBe(2)
+  expect(screen.getByRole('button', { name: 'Rodada 2, agora' })).toBeTruthy()
 })

@@ -49,7 +49,10 @@ await runFamiliaComponentBrowser(
     await page.getByRole('heading', { name: 'Todos os cursos' }).waitFor()
     // O curso fora do acesso leva ao pacote na mesma aba (o cadeado que mostra valor).
     const all = page.getByRole('region', { name: /^Todos os cursos/ })
-    const locked = all.getByRole('link', { name: /Cabana das peças/ }).first()
+    const locked = all
+      .getByRole('article')
+      .filter({ has: page.getByRole('heading', { name: 'Cabana das peças' }) })
+      .getByRole('link', { name: 'Ver como abrir' })
     assert.equal(await locked.getAttribute('target'), null)
     assert.equal(await locked.getAttribute('href'), '/pacote?curso=curso-5')
     await page.screenshot({ path: join(artifacts, 'aprender-1280.png'), fullPage: true })

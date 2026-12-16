@@ -43,7 +43,7 @@ await runFamiliaComponentBrowser(
     await page.getByText('Paulo · publicado em 2 de out. de 2025').waitFor()
     await page
       .getByText(
-        'Só os adultos da sua família veem esta aba. Os projetos de Theo não aparecem para outros pais.',
+        'Só os adultos da sua família veem esta aba. Os projetos de Theo não aparecem para outras famílias.',
       )
       .waitFor()
     await page.screenshot({ path: `${artifacts}/familia-1280.png`, fullPage: true })
