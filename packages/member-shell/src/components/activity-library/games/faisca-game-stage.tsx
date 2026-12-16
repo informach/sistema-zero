@@ -240,8 +240,10 @@ function GameStage({
    * medida para não ficarem com menos de 44 px na tela. A Faísca não muda.
    */
   const alvoDoCartao =
+    // A altura respeita o mínimo do tema. Substituir minHeight fazia o botão encolher
+    // de 60 para 57 px ao tentar ampliá-lo e disparava outra medição a cada quadro.
     isExploradorGame(config) && area && area.escala < 44 / 56
-      ? { minHeight: Math.ceil(44 / area.escala) }
+      ? { height: Math.ceil(44 / area.escala) }
       : undefined
   const marks = new Set(!delayed && result?.result === 'not_yet' ? (result.marks ?? []) : [])
   const locked = disabled || readOnly || passed
