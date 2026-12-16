@@ -120,3 +120,41 @@ test('rodadas Faísca Intermediário: as 39 rodadas passam, inclusive os cartõe
     }
   expect(cards).toBe(13)
 })
+
+test('rodadas Faísca Avançado: as 39 rodadas passam, com as mecânicas novas e os cartões', async () => {
+  const { FAISCA_AVANCADO_ACTIVITIES } = await import(
+    '@sistemazero/core/activity-games/catalog-avancado'
+  )
+  const mechanics = new Set<string>()
+  let cards = 0
+  for (const activity of FAISCA_AVANCADO_ACTIVITIES)
+    for (const round of activity.rounds) {
+      mechanics.add(round.config.mechanic)
+      if (round.config.card) cards += 1
+      const issues = activityInteractionAuthoringIssues(
+        content({
+          version: 1,
+          kind: 'faisca_game',
+          prompt: round.prompt,
+          hints: round.hints,
+          config: round.config,
+          solution: round.solution,
+        } as never),
+      )
+      expect(issues).toEqual([])
+    }
+  expect(cards).toBe(13)
+  for (const mechanic of [
+    'filas',
+    'malha',
+    'molduras',
+    'dominos',
+    'regua',
+    'contorno',
+    'noites',
+    'tocaaqui',
+    'fotos',
+    'moldes',
+  ])
+    expect([mechanic, mechanics.has(mechanic)]).toEqual([mechanic, true])
+})
