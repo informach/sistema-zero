@@ -1,41 +1,20 @@
-import { type PintaImageRecipe, pintaImageRecipeKey } from '@sistemazero/core/studio/pinta-image'
-import { type JSX, lazy, Suspense, useEffect, useLayoutEffect, useMemo, useState } from 'react'
-import { useShallow } from 'zustand/react/shallow'
+import type { PintaImageRecipe } from '@sistemazero/core/studio/pinta-image'
+import { type JSX, lazy, Suspense, useState } from 'react'
 import type { ProjectAsset } from '#core'
 import { Button, Modal } from '#ui'
 import { personalIdOf } from '../../asset-library/personalSync'
-import { isPythonProject } from '../../core/editableProject'
 import { normalizeSearchText } from '../../core/searchText'
-import {
-  pintaImageRuntimeCompatible,
-  pintaRegionalRuntimeCompatible,
-} from '../../runtime/pintaImageCompatibility'
-import { readLocalRevision } from '../../state/projectStorageRevision'
-import { captureProjectStorageScope } from '../../state/projectStorageRuntime'
-import { useProjectStore, useProjectStoreApi } from '../../state/projectStore'
 import { useStudioConfig } from '../../studio/config'
 import { useT } from '../../studio/i18n'
-import { type StudioPintaDrawingSummary, useStudioPintaLibrary } from '../../studio/pinta-library'
-import { useStudioRuntimeEnvironment } from '../../studio/runtime-environment'
-import {
-  addPintaCreationToProject,
-  projectAssetFromCreation,
-  projectPintaImageFromRecipe,
-} from './addCreationToProject'
+import type { StudioPintaDrawingSummary } from '../../studio/pinta-library'
 import {
   FAISCA_DESENHO_NAO_ENTROU,
   FAISCA_DESENHOS_NAO_VIERAM,
   FaiscaImportFailure,
 } from './FaiscaImportFailure'
+import { usePintaImporter } from './importers/usePintaImporter'
 
 const PintaImageSelection = lazy(() => import('./PintaImageSelection'))
-
-/**
- * The local writer lineage changes only when the open document is replaced (reopen,
- * host replacement, recovered draft), never on an ordinary edit of the same document.
- */
-const documentLineage = (project: { id: string } | null | undefined) =>
-  project ? readLocalRevision(project)?.lineage : undefined
 
 /**
  * Modal "Trazer do Pinta" — o fluxo PULL de imagens: lista TODOS os desenhos
@@ -92,13 +71,6 @@ const KIND_EMOJI: Record<StudioPintaDrawingSummary['role'], string> = {
   tilemap: '🗺️',
 }
 
-const EMPTY_ASSETS: ProjectAsset[] = []
-
-type LoadState =
-  | { phase: 'loading' }
-  | { phase: 'error' }
-  | { phase: 'ready'; drawings: StudioPintaDrawingSummary[] }
-
 export function PintaImportDialog({
   onClose,
   onImported,
@@ -109,269 +81,34 @@ export function PintaImportDialog({
   const t = useT()
   // Faísca: a falha vira o cartão grande com "Tentar de novo" e "Voltar ao jogo" (canvas parte 2).
   const faisca = useStudioConfig().faisca === true
-  const adapter = useStudioPintaLibrary()
-  const environment = useStudioRuntimeEnvironment()
-  const assets = useProjectStore(useShallow((s) => s.project?.assets ?? EMPTY_ASSETS))
-  const storeApi = useProjectStoreApi()
-  const python = useProjectStore((s) => !!s.project && isPythonProject(s.project))
-
-  const [load, setLoad] = useState<LoadState>({ phase: 'loading' })
-  const [reloadKey, setReloadKey] = useState(0)
   const [query, setQuery] = useState('')
-  const [busyId, setBusyId] = useState<string | null>(null)
-  const [error, setError] = useState<string | null>(null)
-  const owner = useMemo(
-    () => ({
-      adapter,
-      storeApi,
-      environment,
-      active: false,
-      lifetime: new AbortController(),
-      pending: null as AbortController | null,
-      preview: null as AbortController | null,
-    }),
-    [adapter, storeApi, environment],
-  )
-  const [selection, setSelection] = useState<{ owner: typeof owner; drawingId: string } | null>(
-    () =>
-      initialTarget?.pintaImage
-        ? { owner, drawingId: initialTarget.pintaImage.recipe.drawingId }
-        : null,
-  )
-  const selectedDrawingId = selection?.owner === owner ? selection.drawingId : null
-  const setSelectedDrawingId = (drawingId: string | null) =>
-    setSelection(drawingId ? { owner, drawingId } : null)
-  useLayoutEffect(() => {
-    if (owner.lifetime.signal.aborted) owner.lifetime = new AbortController()
-    owner.active = true
-    setBusyId(null)
-    setError(null)
-    // Observe every transition, including A→B→A batched into one React render.
-    // Ordinary source/name edits keep the same project id and lineage and remain valid;
-    // replacing the document with another revision cancels like switching projects.
-    const unsubscribe = storeApi.subscribe((state, previous) => {
-      if (
-        state.project?.id !== previous.project?.id ||
-        state.editingAccess !== previous.editingAccess ||
-        documentLineage(state.project) !== documentLineage(previous.project) ||
-        (state.project?.programmingLanguage ?? 'javascript') !==
-          (previous.project?.programmingLanguage ?? 'javascript')
-      ) {
-        owner.pending?.abort()
-        owner.preview?.abort()
-        if (owner.active) setSelection(null)
-      }
-    })
-    return () => {
-      owner.active = false
-      owner.lifetime.abort()
-      unsubscribe()
-    }
-  }, [owner, storeApi])
-  const close = () => {
-    if (!owner.active) return
-    owner.active = false
-    owner.lifetime.abort()
-    onClose()
-  }
-
-  useEffect(() => {
-    if (!adapter) return
-    // `reloadKey` re-dispara a listagem no "Tentar de novo".
-    void reloadKey
-    // StrictMode monta→limpa→monta: a flag descarta a resposta da montagem morta.
-    let cancelled = false
-    const controller = new AbortController()
-    const scope = captureProjectStorageScope()
-    const signal = AbortSignal.any([
-      controller.signal,
-      owner.lifetime.signal,
-      ...(scope.signal ? [scope.signal] : []),
-    ])
-    setLoad({ phase: 'loading' })
-    adapter
-      .list({ signal, ...(python ? { includeImageSelection: true } : {}) })
-      .then((drawings) => {
-        if (!cancelled && owner.active && !signal.aborted) setLoad({ phase: 'ready', drawings })
-      })
-      .catch(() => {
-        if (!cancelled && owner.active && !signal.aborted) setLoad({ phase: 'error' })
-      })
-    return () => {
-      cancelled = true
-      controller.abort()
-    }
-  }, [adapter, owner, python, reloadKey])
-
-  // Quais desenhos já estão NESTE projeto (o elo é o libId `personal:<id>`).
-  const inProject = new Set(assets.map((a) => personalIdOf(a)).filter(Boolean))
-
+  const {
+    adapter,
+    assets,
+    python,
+    load,
+    reload,
+    busyId,
+    error,
+    setError,
+    owner,
+    close,
+    selectedDrawingId,
+    setSelectedDrawingId,
+    inProject,
+    add,
+  } = usePintaImporter({
+    onClose,
+    onImported,
+    initialTarget,
+    cenario,
+    closeAfterAdd: !!initialTarget || cenario,
+  })
   const handleAdd = async (
     drawing: StudioPintaDrawingSummary,
-    requestedRecipe?: PintaImageRecipe,
+    recipe?: PintaImageRecipe,
   ): Promise<void> => {
-    const initial = storeApi.getState()
-    if (
-      !adapter ||
-      !owner.active ||
-      owner.pending ||
-      !initial.project ||
-      initial.editingAccess !== 'author'
-    )
-      return
-    const recipe = requestedRecipe ? structuredClone(requestedRecipe) : undefined
-    const pythonProject = isPythonProject(initial.project)
-    const completeScene = pythonProject && drawing.regionalWorld === true && !recipe
-    if (pythonProject !== (!!recipe || completeScene) || (recipe && !adapter.previewImage)) {
-      setError(t('pintaImport.image.unavailable'))
-      return
-    }
-    if (
-      completeScene &&
-      !pintaRegionalRuntimeCompatible(
-        initial.project.runtime,
-        initial.project.installedExtensions,
-        environment?.catalog,
-      )
-    ) {
-      setError(t('pintaImport.image.sceneRuntimeUnavailable'))
-      return
-    }
-    // O cenário que já está no projeto (trazido antes como personagem): só ganha a marca de fundo.
-    const already = cenario && !recipe ? projectAssetFromCreation(initial, drawing.id) : null
-    if (already) {
-      const err = initial.updateAssetImage(already.id, {
-        dataUrl: already.dataUrl,
-        background: true,
-      })
-      if (err) {
-        setError(err)
-        return
-      }
-      onImported?.()
-      close()
-      return
-    }
-    const expectedTarget = recipe
-      ? structuredClone(initialTarget ?? projectPintaImageFromRecipe(initial, recipe) ?? null)
-      : undefined
-    const projectId = initial.project.id
-    const lineage = documentLineage(initial.project)
-    const controller = new AbortController()
-    const scope = captureProjectStorageScope()
-    const signal = AbortSignal.any([
-      controller.signal,
-      owner.lifetime.signal,
-      ...(scope.signal ? [scope.signal] : []),
-    ])
-    if (signal.aborted) return
-    owner.pending = controller
-    const current = () =>
-      owner.active &&
-      owner.pending === controller &&
-      !signal.aborted &&
-      storeApi.getState().project?.id === projectId &&
-      // A first save stamps an unstamped document in place; the subscription covers replacements.
-      (lineage === undefined || documentLineage(storeApi.getState().project) === lineage) &&
-      !!storeApi.getState().project &&
-      isPythonProject(storeApi.getState().project!) === pythonProject &&
-      storeApi.getState().editingAccess === 'author'
-    const aborted = () => {
-      if (owner.pending !== controller) return
-      owner.pending = null
-      if (owner.active) setBusyId(null)
-    }
-    signal.addEventListener('abort', aborted, { once: true })
-    setBusyId(drawing.id)
-    setError(null)
-    try {
-      const imageModel = recipe ? await import('../../asset-library/pintaImageTarget') : undefined
-      if (!current()) return
-      const result = await adapter.import(drawing.id, {
-        signal,
-        ...(recipe && imageModel
-          ? {
-              image: {
-                recipe,
-                limits: imageModel.pintaImageTargetLimits(
-                  storeApi.getState().project?.assets ?? [],
-                  expectedTarget?.id,
-                ),
-              },
-            }
-          : {}),
-      })
-      if (!current()) return
-      if (!result.ok) {
-        setError(result.error)
-        if (result.code === 'not-found' && load.phase === 'ready') {
-          // Apagado no Pinta entre listar e importar → o card sai da lista.
-          setLoad({ phase: 'ready', drawings: load.drawings.filter((d) => d.id !== drawing.id) })
-        }
-        return
-      }
-      const state = storeApi.getState()
-      if (completeScene && !result.asset.regional) {
-        setError(t('pintaImport.image.selectionChanged'))
-        return
-      }
-      if (recipe && imageModel) {
-        if (!result.asset.pintaImage) {
-          setError(t('pintaImport.image.selectionChanged'))
-          return
-        }
-        if (
-          !state.project ||
-          !isPythonProject(state.project) ||
-          !pintaImageRuntimeCompatible(
-            result.asset.pintaImage,
-            state.project.runtime,
-            environment?.catalog,
-          )
-        ) {
-          setError(t('pintaImport.image.sceneRuntimeUnavailable'))
-          return
-        }
-        imageModel.assertPintaImageFits(
-          { dataUrl: result.asset.dataUrl, derivation: result.asset.pintaImage },
-          imageModel.pintaImageTargetLimits(state.project?.assets ?? [], expectedTarget?.id),
-        )
-        if (pintaImageRecipeKey(result.asset.pintaImage.recipe) !== pintaImageRecipeKey(recipe)) {
-          setError(t('pintaImport.image.selectionChanged'))
-          return
-        }
-      }
-      // Existing regional maps and rasterized vectors have explicit refresh actions.
-      if (
-        !recipe &&
-        !result.asset.regional &&
-        projectAssetFromCreation(state, result.asset.id) &&
-        !result.asset.dataUrl.startsWith('data:image/svg+xml')
-      ) {
-        setError(t('pintaImport.vectorTooLarge'))
-        return
-      }
-      // O MESMO "adicionar ao projeto" do Molda e da equipe (atualiza se já estiver lá).
-      const err = result.asset.regional
-        ? await state.importRegionalPintaMaterial(result.asset, signal)
-        : addPintaCreationToProject(state, result.asset, expectedTarget, {
-            background: cenario || drawing.role === 'background',
-          })
-      if (err) {
-        setError(err)
-        return
-      }
-      if (current()) onImported?.()
-      if ((initialTarget || cenario) && current()) close()
-    } catch (cause) {
-      if (current())
-        setError(recipe && cause instanceof Error ? cause.message : t('pintaImport.importError'))
-    } finally {
-      const active = current()
-      signal.removeEventListener('abort', aborted)
-      if (owner.pending === controller) owner.pending = null
-      if (active) setBusyId(null)
-    }
+    await add(drawing, recipe)
   }
 
   const visible =
@@ -389,7 +126,7 @@ export function PintaImportDialog({
       return
     }
     setSelectedDrawingId(null)
-    setReloadKey((value) => value + 1)
+    reload()
     setError(null)
   }
 
@@ -471,13 +208,13 @@ export function PintaImportDialog({
         {load.phase === 'error' && faisca ? (
           <FaiscaImportFailure
             titulo={FAISCA_DESENHOS_NAO_VIERAM}
-            onRetry={() => setReloadKey((k) => k + 1)}
+            onRetry={reload}
             onBack={close}
           />
         ) : load.phase === 'error' ? (
           <div role="alert" className="flex flex-wrap items-center gap-2">
             <p className="text-sm text-sz-fg-soft">{t('pintaImport.loadError')}</p>
-            <Button variant="subtle" size="sm" onClick={() => setReloadKey((k) => k + 1)}>
+            <Button variant="subtle" size="sm" onClick={() => reload()}>
               {t('pintaImport.retry')}
             </Button>
           </div>

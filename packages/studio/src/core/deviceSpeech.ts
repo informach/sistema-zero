@@ -151,7 +151,8 @@ function audioElement(): HTMLAudioElement | null {
   return s.audio
 }
 
-function stopAll(): void {
+/** Para a fala que estiver saindo, nas duas vozes. */
+export function stopSpeech(): void {
   const s = state()
   s.turn += 1
   s.pending?.abort()
@@ -160,11 +161,8 @@ function stopAll(): void {
   if (el) {
     el.onended = null
     el.onerror = null
-    try {
-      el.pause()
-    } catch {
-      /* sem áudio */
-    }
+    // `pause()` não lança (o `Audio` existe: foi criado aqui).
+    el.pause()
   }
   if (deviceSpeechAvailable()) {
     try {
@@ -173,11 +171,6 @@ function stopAll(): void {
       /* sem voz */
     }
   }
-}
-
-/** Para a fala que estiver saindo, nas duas vozes. */
-export function stopSpeech(): void {
-  stopAll()
 }
 
 /**
@@ -261,7 +254,7 @@ function playFiles(urls: readonly string[], text: string, turn: number): void {
  */
 export function speak(text: string, options: SpeakOptions = {}): void {
   if (!text) return
-  stopAll()
+  stopSpeech()
   const s = state()
   const voice = options.fixa === true ? currentVoice() : null
   if (!voice) {
