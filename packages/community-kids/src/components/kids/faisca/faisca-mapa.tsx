@@ -190,7 +190,7 @@ export function FaiscaMapa({
           </ol>
           <ZappyNoMapa
             desenho={desenho}
-            ponto={desenho.paradas[agora ?? paradas.length - 1] ?? null}
+            ponto={desenho.paradas[agora ?? paradas.length - 1]?.zappy ?? null}
             festa={agora === null}
           />
         </div>
@@ -433,26 +433,8 @@ function ZappyNoMapa({
   festa: boolean
 }) {
   if (!ponto) return null
-  const { tamanho, dx, dy } = desenho.zappy
-  // Ao lado, em cima ou embaixo da parada, onde há mais espaço: longe das outras e dentro do mapa.
-  const lugar = (deX: number, deY: number) => {
-    const x = ponto.x + deX
-    const y = ponto.y + deY
-    const fora =
-      x < tamanho / 2 ||
-      x > desenho.largura - tamanho / 2 ||
-      y < tamanho / 2 ||
-      y > desenho.altura - tamanho / 2
-    const perto = Math.min(
-      ...desenho.paradas
-        .filter((outro) => outro !== ponto)
-        .map((outro) => Math.hypot(outro.x - x, outro.y - y)),
-    )
-    return { x, y, nota: fora ? -1 : perto }
-  }
-  const { x, y } = [lugar(dx, dy), lugar(-dx, dy), lugar(0, -dx), lugar(0, dx)].reduce(
-    (melhor, cada) => (cada.nota > melhor.nota ? cada : melhor),
-  )
+  const { x, y } = ponto
+  const tamanho = desenho.tamanhoZappy
   return (
     <div
       aria-hidden="true"
