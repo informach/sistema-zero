@@ -1,5 +1,14 @@
 # @sistemazero/api-gateway — Guia do Agente
 
+## Transcrição da aula e dúvida do curso (Mesa da família, lote 4, 16/12/2026)
+
+`members-lesson-transcripts` (GET `/members/courses/:slug/lessons/:lessonId/transcripts`, 60/min)
+e `members-course-help` (POST `/members/courses/:slug/course-help`, 10/min, corpo pequeno, o mesmo
+teto da `members-section-help`): JWT de conta ativa, sem papel, `membersInternalTransforms`. A
+política do Kids não mudou: o aluno alcança pela regra de `/members/*` (o Members recusa a criança
+na dúvida do curso), o suporte só lê e o crachá não alcança. Teste:
+`tests/unit/lesson-transcripts-course-help-routes.test.ts`.
+
 ## Observação dos circuitos em staging (12/12/2026)
 
 O JSON de `/metrics`, com a mesma proteção `METRICS_TOKEN`, inclui `circuits` por destino

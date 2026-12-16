@@ -1,3 +1,7 @@
+import {
+  normalizeCoursePresenterName,
+  normalizeCoursePresenterPhotoUrl,
+} from '@sistemazero/core/course/presenter'
 import { ZAPPY_SOURCE_CONTENT_MAX_BYTES } from '@sistemazero/core/zappy'
 import { Elysia, t } from 'elysia'
 import type {
@@ -62,6 +66,13 @@ const courseFields = (b: CourseInput | CourseUpdateInput): CourseFields => ({
   subtitle: b.subtitle ?? null,
   description: b.description ?? null,
   coverImageUrl: b.coverImageUrl ?? null,
+  // Quem apresenta: ausente preserva no PATCH; vazio ou null limpa.
+  presenterName: Object.hasOwn(b, 'presenterName')
+    ? normalizeCoursePresenterName(b.presenterName)
+    : undefined,
+  presenterPhotoUrl: Object.hasOwn(b, 'presenterPhotoUrl')
+    ? normalizeCoursePresenterPhotoUrl(b.presenterPhotoUrl)
+    : undefined,
   salesPageUrl: b.salesPageUrl?.trim() ? b.salesPageUrl.trim() : null,
   // Ausente preserva no PATCH (como o currículo do Estúdio); vazio ou null limpa.
   salesOfferRef: Object.hasOwn(b, 'salesOfferRef') ? b.salesOfferRef?.trim() || null : undefined,

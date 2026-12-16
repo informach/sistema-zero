@@ -23,7 +23,12 @@ import { computeProgress, resolveContinueLesson } from '../../domain/progress/pr
 import { assertKidsProfileOfAccount } from '../access/kids-profile-ownership'
 import type { KidsProfileRegistry } from '../gamification/get-gamification.service'
 import { lockedLessonSetForCourse } from '../lesson-locking/lesson-locking'
-import { type MyCourseView, resolveSalesPageUrl, toMyCourseView } from '../mappers/views'
+import {
+  type MyCourseView,
+  presenterNameField,
+  resolveSalesPageUrl,
+  toMyCourseView,
+} from '../mappers/views'
 import type { LearnerLegacyRecordedAccessService } from './learner-legacy-recorded-access.service'
 import type { LearningCourseRequest } from './learning-course-authorization'
 import type { LearningOwnIdentityService } from './learning-own-identity.service'
@@ -36,6 +41,8 @@ export interface CourseCollectionPreviewEntry {
   subtitle: string | null
   description: string | null
   coverImageUrl: string | null
+  /** Quem apresenta o curso (Mesa da família, lote 4); `null` = sem. */
+  presenterName?: string | null
   audience: CourseAudience
   level: string
   track: string
@@ -90,6 +97,7 @@ export class LearnerCoursesService {
           subtitle: course.subtitle,
           description: course.description,
           coverImageUrl: course.coverImageUrl,
+          ...presenterNameField(course),
           audience: course.audience,
           level: course.level,
           track: course.track,

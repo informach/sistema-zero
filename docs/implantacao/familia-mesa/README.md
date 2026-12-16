@@ -9,7 +9,7 @@ O redesenho da área dos adultos (`packages/familia`), pela proposta aprovada no
 | 1 | Moldura, tema e peças (todas as telas) | feito |
 | 2 | Início e as variações | feito |
 | 3 | Minha família e a página da criança | feito |
-| 4 | Aprender | a fazer |
+| 4 | Aprender | em andamento (serviço feito) |
 | 5 | Criar e Comunidade | a fazer |
 | 6 | Recados, Conta e Ajuda | a fazer |
 | 7 | Entrada e estados | a fazer |
@@ -176,3 +176,32 @@ Detalhes do código no `CLAUDE.md` do pacote ("Mesa da família, lote 3: a pági
   `tests/crianca-pedido-mural.test.tsx`, `tests/crianca-server.test.ts`, e as provas de sempre
   atualizadas (`parent-consent`, `parent-profile-details`, `learner-removal`, `guarded-parent`,
   `device-handoff`, `escola-do-filho`, `minha-familia-escola`).
+
+## Lote 4: o serviço
+
+Cinco dados novos, cada um no seu commit:
+
+- **Onde parei e ideia para casa** (members 0335): a ideia mora em `adult_course_home_ideas`
+  (uma por curso, com `done_at`), separada do "onde parei" de `adult_course_next_steps` (trocar a
+  PK da tabela ativa travaria). `PUT .../next-step` com `kind: 'ideia'`, `PATCH .../next-step/idea`
+  (feita / desfazer) e `GET /members/courses/next-steps` (todas as anotações da pessoa).
+- **Quem apresenta o curso** (members 0336): `presenter_name` e `presenter_photo_url` no curso,
+  editados no Admin logo depois da capa, só em cursos para adultos e para responsáveis; saem no
+  catálogo, no detalhe, nas trilhas e na lista de certificados (que também ganha `lessonCount`).
+  A cópia entre ambientes não leva os dois campos: a equipe preenche em cada um.
+- **Transcrição, Ouvir e dúvida do curso:** `GET .../lessons/:id/transcripts` lê sob demanda a
+  legenda que o Admin guarda no bloco de vídeo (mesmo acesso da aula; sem legenda, lista vazia e o
+  botão some). "Ouvir" usa a voz do navegador pelo `ZappyOuvirButton` (não há serviço de voz para
+  o adulto). `POST .../course-help` manda a dúvida do curso inteiro aos Recados.
+- **Oficinas e bibliotecas** (sem migration): `encounterNumber`/`encounterCount` e `attended`
+  (só do próprio adulto) em cada encontro; `access: 'included' | 'standalone'`, `learnerProgress`
+  e `suggestedAges` na lista de bibliotecas do responsável. A sala abre 15 minutos antes (o real,
+  `LIVE_LOBBY_EARLY_MS`).
+- **Ranking desligado por padrão:** o adulto que nunca escolheu não aparece para os outros no
+  ranking do mês, na liga e no perfil público; quem escolheu fica como está. O ranking e a liga ao
+  vivo (`CurrentRankingService`) não liam a escolha do adulto e agora leem. Kids sem mudança.
+  ⚠️ Achado: no caminho ao vivo, o "Só para mim" da criança também é ignorado (só os serviços
+  antigos o aplicam). Fica para decisão, fora deste lote.
+
+⚠️ Ordem de deploy: o member-shell valida estrito as leituras das bibliotecas do responsável; o
+Família sobe junto ou antes do Members.

@@ -20,6 +20,7 @@ import {
 } from '../age-bands'
 import { LearningAreaSlugSchema } from '../band-authoring/area-slug'
 import { type ModuleAnimation, ModuleAnimationSchema } from '../course/module-animation'
+import { CoursePresenterNameSchema } from '../course/presenter'
 import { IdentityUuidSchema } from '../identity'
 import {
   type LearnerPedagogicalClassification,
@@ -472,6 +473,11 @@ export interface LearnerTrackItemView {
   /** A frase do item (o subtítulo do curso); `null` sem frase. */
   readonly subtitle: string | null
   readonly coverImageUrl: string | null
+  /**
+   * Quem apresenta o curso ("com Helena", Mesa da família, lote 4). Só no adulto e só quando o
+   * curso tem: ausente no Kids, na atividade e no members anterior.
+   */
+  readonly presenterName?: string | null
   readonly ageBand: AgeBand | null
   /** Concluído (um curso, um progresso: vale em todas as trilhas em que aparece). */
   readonly done: boolean
@@ -567,6 +573,7 @@ const LearnerTrackItemViewSchema = z.strictObject({
   title: z.string(),
   subtitle: z.string().nullable(),
   coverImageUrl: z.string().nullable(),
+  presenterName: CoursePresenterNameSchema.nullable().optional(),
   ageBand: AgeBandSchema.nullable(),
   done: z.boolean(),
   lessons: z

@@ -106,7 +106,36 @@ export class ActivityGuidanceService {
     if (!parsed.success) throw new ValidationError('Página inválida. Abra a lista novamente.')
     const current = new CurrentActivityGuardian(actor, sessionExpiresAt, this.deps.clock)
     await this.organize(current, profileId)
-    return guardianCataloguePage(this.deps, current, [profileId], parsed.data)
+    const page = await guardianCataloguePage(this.deps, current, [profileId], parsed.data)
+    if (page.kind !== 'activities' || page.page.items.length === 0) return page
+    // "Ele já fez / ainda não" (Mesa da família, lote 4): o andamento DESTA criança em cada
+    // atividade da página, em qualquer revisão, pela régua das sugestões. Mesma autorização
+    // (`organize_activities`) e mesma leitura que a lista de sugestões já faz.
+    const facts = await this.deps.repository.inGuardianRead(current, profileId, (tx, beforeSql) =>
+      this.deps.repository.suggestionAttemptFacts(
+        profileId,
+        page.page.items.map((item) => item.activityId),
+        tx,
+        beforeSql,
+      ),
+    )
+    current.assertCurrent()
+    return {
+      ...page,
+      page: {
+        ...page.page,
+        items: page.page.items.map((item) => ({
+          ...item,
+          learnerProgress: suggestionProgress(
+            item.activityId,
+            (facts.get(item.activityId)?.states ?? []).map((state) => ({
+              activityId: item.activityId,
+              state,
+            })),
+          ),
+        })),
+      },
+    }
   }
 
   /** Guia de mediação da revisão vigente (só variantes domésticas). */

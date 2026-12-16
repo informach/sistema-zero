@@ -50,3 +50,29 @@ export function liveEnrollmentEvidence(
       }
     })
 }
+
+/**
+ * "Você esteve" (Mesa da família, lote 4): a presença de UMA pessoa num encontro, pela mesma régua
+ * da evidência (admitida na sala de uma ocorrência `live` ou `ended`). `true` = esteve; `false` =
+ * o encontro terminou sem ela; `null` = ainda não se sabe (não aconteceu, foi cancelado ou está
+ * acontecendo sem ela por enquanto).
+ */
+export function liveSessionAttendance(
+  learnerId: string,
+  sessionId: string,
+  occurrences: readonly Pick<LiveOccurrence, 'sessionId' | 'state' | 'participants'>[],
+): boolean | null {
+  const mine = occurrences.filter((item) => item.sessionId === sessionId)
+  if (
+    mine.some(
+      (item) =>
+        ['live', 'ended'].includes(item.state) &&
+        item.participants.some(
+          (participant) =>
+            participant.learnerId === learnerId && participant.admission === 'admitted',
+        ),
+    )
+  )
+    return true
+  return mine.some((item) => item.state === 'ended') ? false : null
+}

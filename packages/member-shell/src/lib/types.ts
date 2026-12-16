@@ -206,6 +206,8 @@ export interface CatalogCourseView {
   title: string
   subtitle: string | null
   coverImageUrl: string | null
+  /** Quem apresenta o curso (Mesa da família, lote 4); só nos cursos do adulto. Opcional: members antigo não manda. */
+  presenterName?: string | null
   hasAccess: boolean
   /** Dificuldade do curso — opcional p/ tolerar members antigo. */
   level?: CourseLevelSlug
@@ -298,6 +300,13 @@ export interface CertificateView {
    * e o PDF sai sem a carga.
    */
   workloadHours?: number | null
+  /**
+   * Quem apresenta o curso e quantas aulas no ar ele tem hoje (Mesa da família, lote 4). Só na
+   * lista do próprio adulto; `null` = sem quem apresenta ou curso fora do catálogo. Opcionais: um
+   * members anterior não manda.
+   */
+  presenterName?: string | null
+  lessonCount?: number | null
 }
 
 /** Resposta da emissão: registro + config do bloco. */
@@ -368,6 +377,8 @@ export interface MyCourseView {
   title: string
   subtitle: string | null
   coverImageUrl: string | null
+  /** Quem apresenta o curso (Mesa da família, lote 4); só nos cursos do adulto. Opcional: members antigo não manda. */
+  presenterName?: string | null
   /** Dificuldade do curso — opcional p/ tolerar members antigo. */
   level?: CourseLevelSlug
   /** Eixo 2D/3D — opcional p/ tolerar members antigo (ausente ≙ `2d`). */
@@ -485,6 +496,9 @@ export interface CourseDetailView {
   subtitle: string | null
   description: string | null
   coverImageUrl: string | null
+  /** Quem apresenta o curso (Mesa da família, lote 4); só nos cursos do adulto. Opcional: members antigo não manda. */
+  presenterName?: string | null
+  presenterPhotoUrl?: string | null
   /** Dificuldade do curso — opcional p/ tolerar members antigo. */
   level?: CourseLevelSlug
   /** Eixo 2D/3D — opcional p/ tolerar members antigo (ausente ≙ `2d`). */
@@ -514,6 +528,8 @@ export interface CourseContentPreviewView {
   subtitle: string | null
   description: string | null
   coverImageUrl: string | null
+  presenterName?: string | null
+  presenterPhotoUrl?: string | null
   audience: 'kids' | 'adult'
   access: AccessView
   progress: null
@@ -532,6 +548,7 @@ export interface CourseCollectionPreviewEntry {
   subtitle: string | null
   description: string | null
   coverImageUrl: string | null
+  presenterName?: string | null
   audience: 'kids' | 'adult'
   level: string
   track: string

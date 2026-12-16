@@ -16,9 +16,13 @@ import { creatorCommunityAccessRef } from '@sistemazero/core/creations'
 import type { ParentDashboard } from '@sistemazero/core/family-identity/parent-dashboard'
 import type { FamilyShowcaseQuery, FamilyShowcaseView } from '@sistemazero/core/family-membership'
 import type { InstitutionGrade, MyWallsView } from '@sistemazero/core/institutions'
+import type { CourseHelpReceipt, CourseHelpRequest } from '@sistemazero/core/learning/course-help'
+import type { LessonTranscripts } from '@sistemazero/core/learning/lesson-transcripts'
 import type {
   CourseNextStepResponse,
+  CourseNextStepsResponse,
   LearningCourseDeliveryActor,
+  MarkCourseIdeaDoneBody,
   PutCourseNextStepBody,
   SaveCourseResponse,
   SavedCourseView,
@@ -1604,6 +1608,47 @@ export function createMembersClient(
       body: PutCourseNextStepBody,
     ): Promise<GatewayResponse<CourseNextStepResponse>> {
       return gw.gatewayFetch(`/members/courses/${enc(slug)}/next-step`, { method: 'PUT', body })
+    },
+    /**
+     * Onde parei e ideia para casa (Mesa da família, lote 4): as anotações da conta adulta em todos
+     * os cursos (o "Onde parei" do Seu percurso), as mais recentes primeiro.
+     */
+    listCourseNextStepsReadonly(): Promise<GatewayResponse<CourseNextStepsResponse>> {
+      return gw.gatewayFetchReadonly('/members/courses/next-steps')
+    },
+    listCourseNextSteps(): Promise<GatewayResponse<CourseNextStepsResponse>> {
+      return gw.gatewayFetch('/members/courses/next-steps')
+    },
+    /** "Marcar como feita" (`done: true`) e desfazer (`false`) da ideia para casa do curso. */
+    markCourseIdeaDone(
+      slug: string,
+      body: MarkCourseIdeaDoneBody,
+    ): Promise<GatewayResponse<CourseNextStepResponse>> {
+      return gw.gatewayFetch(`/members/courses/${enc(slug)}/next-step/idea`, {
+        method: 'PATCH',
+        body,
+      })
+    },
+    /**
+     * A transcrição dos vídeos da aula (Mesa da família, lote 4): texto limpo em parágrafos, lido
+     * sob demanda (não pesa na leitura da aula). Lista vazia = a aula não tem transcrição.
+     */
+    getLessonTranscripts(
+      slug: string,
+      lessonId: string,
+      options?: CourseReadOptions,
+    ): Promise<GatewayResponse<LessonTranscripts>> {
+      return gw.gatewayFetch(
+        `/members/courses/${enc(slug)}/lessons/${enc(lessonId)}/transcripts`,
+        courseAudienceQuery(options),
+      )
+    },
+    /** A dúvida sobre o curso inteiro (sem parte): vira conversa nos Recados, com o curso. */
+    askCourseHelp(
+      slug: string,
+      body: CourseHelpRequest,
+    ): Promise<GatewayResponse<CourseHelpReceipt>> {
+      return gw.gatewayFetch(`/members/courses/${enc(slug)}/course-help`, { method: 'POST', body })
     },
 
     /** Submete o quiz (score no servidor; correções/gabarito só na resposta). */

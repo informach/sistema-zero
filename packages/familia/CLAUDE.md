@@ -1,5 +1,12 @@
 # CLAUDE.md — @sistemazero/familia
 
+## Mesa da família, lote 4: transcrição e dúvida do curso (16/12/2026)
+
+Só os atalhos: `api/members/courses/[slug]/lessons/[lessonId]/transcripts` (`GET`,
+`shell.routes.lessonTranscripts`, `?parents=1` para o curso para pais) e
+`api/members/courses/[slug]/course-help` (`POST`, `shell.routes.courseHelp`). As telas ainda não
+chamam. Formato e regras: CLAUDE.md do member-shell e do members.
+
 ## Mesa da família, lote 3: Minha família (16/12/2026)
 
 Pranchas `Familia`, `FamiliaCelular`, `Responsaveis`, `NovaCrianca` e `FazerJunto`; registro e

@@ -1,4 +1,5 @@
 import { InstantSchema } from '@sistemazero/core/contracts'
+import { MAX_COURSE_PRESENTER_NAME_LENGTH } from '@sistemazero/core/course/presenter'
 import { IdentityUuidSchema } from '@sistemazero/core/identity'
 import { z } from 'zod'
 import { isCertificateBlock } from './lesson-block-content'
@@ -42,6 +43,8 @@ export const PublicOwnCertificateListSchema: z.ZodType<PublicOwnCertificateList>
         issuedAt: InstantSchema,
         revokedAt: InstantSchema.nullable(),
         workloadHours: z.number().nullable().optional(),
+        presenterName: z.string().max(MAX_COURSE_PRESENTER_NAME_LENGTH).nullable().optional(),
+        lessonCount: z.number().int().min(0).nullable().optional(),
       }),
     )
     .max(100),

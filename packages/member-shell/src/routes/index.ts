@@ -3,13 +3,17 @@ import { EXIT_REASONS, type ExitReason } from '@sistemazero/core/business-metric
 import { ConversationReceiptSchema } from '@sistemazero/core/conversations'
 import { RequestBodyTooLargeError, readJsonBodyWithLimit } from '@sistemazero/core/http'
 import { IdentityUuidSchema } from '@sistemazero/core/identity'
-import { PutCourseNextStepBodySchema } from '@sistemazero/core/learning-identity'
+import {
+  MarkCourseIdeaDoneBodySchema,
+  PutCourseNextStepBodySchema,
+} from '@sistemazero/core/learning-identity'
 import { parseParentControlsPatch } from '@sistemazero/core/parent-controls'
 import { StudentTestRunInputSchema } from '@sistemazero/core/studio/student-test-runs'
 import { isUsageTabId } from '@sistemazero/core/usage-time'
 import { captureCourseDownloadRead } from '../server/course-download-read'
 import { createFamilyLearnerList } from '../server/family-learner-list'
 import { createAvatarFileRoutes } from './avatar-files'
+import { createCourseHelpTranscriptsRoutes } from './course-help-transcripts'
 import { createGalleryDeliveryRoutes } from './gallery-delivery'
 import { createGamificationLeagueRoutes } from './gamification-league'
 import { createLearningRoutes } from './learning'
@@ -1157,6 +1161,40 @@ export function createShellRoutes(deps: ShellRoutesDeps) {
     },
   }
 
+  /**
+   * Onde parei e ideia para casa (Mesa da família, lote 4): a lista da pessoa em todos os cursos
+   * (`GET`). A ideia é gravada pelo `courseNextStep` com `kind: 'ideia'`.
+   */
+  const courseNextSteps = {
+    GET: async () => {
+      const { status, body } = await members.listCourseNextSteps()
+      return NextResponse.json(body ?? { ok: status === 200 }, {
+        status,
+        headers: { 'cache-control': 'private, no-store' },
+      })
+    },
+  }
+
+  /** "Marcar como feita" (e desfazer) da ideia para casa do curso (`PATCH {done}`). */
+  const courseIdeaDone = {
+    PATCH: async (req: Request, ctx: { params: Promise<{ slug: string }> }) => {
+      const readonly = await requireWritableSession()
+      if (readonly) return readonly
+      const { slug } = await ctx.params
+      const parsed = MarkCourseIdeaDoneBodySchema.safeParse(await req.json().catch(() => null))
+      if (!parsed.success)
+        return NextResponse.json(
+          { error: { code: 'VALIDATION_ERROR', message: 'Diga se a ideia foi feita.' } },
+          { status: 400 },
+        )
+      const { status, body } = await members.markCourseIdeaDone(slug, parsed.data)
+      return NextResponse.json(body ?? { ok: status === 200 }, {
+        status,
+        headers: { 'cache-control': 'private, no-store' },
+      })
+    },
+  }
+
   /** Única mutação do player: marca a aula como concluída (idempotente no members). */
   const lessonComplete = {
     POST: async (req: Request, ctx: { params: Promise<{ lessonId: string }> }) => {
@@ -2247,6 +2285,9 @@ export function createShellRoutes(deps: ShellRoutesDeps) {
     savedCourses,
     savedCourse,
     courseNextStep,
+    courseNextSteps,
+    courseIdeaDone,
+    ...createCourseHelpTranscriptsRoutes({ members, requireWritableSession }),
     lessonComplete,
     gamificationMe,
     gamificationRanking,

@@ -59,6 +59,7 @@ type ItemRow = {
   title: string
   subtitle: string | null
   cover_image_url: string | null
+  presenter_name?: string | null
   age_band: AgeBand | null
   pedagogical_classifications?: unknown
   challenge: boolean
@@ -84,6 +85,7 @@ function item(row: ItemRow): OpenableTrackItem {
     title: row.title,
     subtitle: row.subtitle,
     coverImageUrl: row.cover_image_url,
+    presenterName: row.presenter_name ?? null,
     ageBand: row.age_band,
     pedagogicalClassifications: coursePedagogicalClassifications({
       pedagogicalClassifications: row.pedagogical_classifications,
@@ -123,7 +125,7 @@ export class DrizzleLearnerTrackReader implements LearnerTrackReader {
     const items = await this.db.execute<ItemRow>(sql`
       select i.track_id, i.kind, coalesce(i.course_id, i.activity_id, i.library_id) as id,
         c.origin, c.destination, c.audience::text as audience, c.learner, c.slug, coalesce(c.title, r.title, lib.title, '') as title, c.subtitle, c.cover_image_url,
-        coalesce(c.age_band, r.content -> 'record' ->> 'ageBand') as age_band, i.challenge,
+        c.presenter_name, coalesce(c.age_band, r.content -> 'record' ->> 'ageBand') as age_band, i.challenge,
         case when i.kind = 'course' then c.metadata -> 'pedagogicalClassifications'
           when i.kind = 'activity' then r.content -> 'record' -> 'pedagogicalClassifications' end as pedagogical_classifications,
         coalesce(a.library_id, i.library_id) as library_id, r.id as revision_id, i.unit_id
@@ -249,7 +251,7 @@ export class DrizzleLearnerTrackReader implements LearnerTrackReader {
     const rows = await this.db.execute<ItemRow>(sql`
       select null as track_id, 'course' as kind, c.id, c.origin, c.destination,
         c.audience::text as audience, c.learner, c.slug, c.title, c.subtitle, c.cover_image_url,
-        c.age_band, false as challenge, null as library_id, null as revision_id
+        c.presenter_name, c.age_band, false as challenge, null as library_id, null as revision_id
         , c.metadata -> 'pedagogicalClassifications' as pedagogical_classifications
       from members.courses c
       where c.all_ages and ${courseOpenable(audience)}

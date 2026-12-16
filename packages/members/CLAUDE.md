@@ -1,5 +1,114 @@
 # CLAUDE.md — @sistemazero/members
 
+## Quem apresenta o curso (16/12/2026, Mesa da família, lote 4, migration 0336)
+
+- **Colunas** em `courses` (`0336_course_presenter`, gerada; nulas, sem padrão, sem reescrever a
+  tabela): `presenter_name varchar(80)` e `presenter_photo_url text` (a mesma régua da capa:
+  `NULLABLE_URL` no DTO). Não confundir com as assinaturas do certificado.
+- **Admin:** `POST/PATCH /members/admin/courses` aceitam `presenterName` (aparado, espaços
+  juntados, vazio = `null`) e `presenterPhotoUrl`; ausente no PATCH = fica o guardado; `null`
+  apaga. O clone leva os dois. A vista do Admin sempre traz os dois (`null` sem valor).
+  ⚠️ A sincronização entre públicos e ambientes (`course-sync.ts`, `withoutDistribution`) NÃO leva
+  quem apresenta (o contrato da captura é estrito no ambiente antigo).
+- **Leituras do adulto** (só quando o curso é de público adulto ou para pais; o curso da criança
+  nunca leva): `presenterName` no catálogo, em "meus cursos" e na prévia da coleção;
+  `presenterName` + `presenterPhotoUrl` no detalhe e na prévia do conteúdo
+  (`presenterNameField`/`presenterFields` em `application/mappers/views.ts`); nas trilhas,
+  `presenterName` só no público adulto e com valor (`learner-tracks.service.ts`, lido por
+  `learner-track.reader.ts`). Na lista de certificados da própria pessoa adulta
+  (`learner-certificate.service.ts`, nunca no perfil da criança): `presenterName` e `lessonCount`
+  (aulas publicadas), em melhor esforço: a leitura que falha deixa os dois de fora.
+- Testes: `tests/integration/course-presenter.test.ts`, `tests/unit/course-presenter-views.test.ts`,
+  o caso novo de `tests/unit/learner-tracks.test.ts` e `tests/db/course-presenter.test.ts` (opt-in).
+
+## Oficinas e bibliotecas na Mesa da família (16/12/2026, Mesa da família, lote 4, sem migration)
+
+- **Oficinas:** `LiveService.catalog` põe `encounterNumber`/`encounterCount` em cada sessão (todos
+  os modos, pela `order`) e, só no modo `learner` de curso adulto com vaga ativa da própria conta,
+  `attended` (`liveSessionAttendance` do core: `true` admitida num encontro `live`/`ended`, `false`
+  com encontro encerrado sem ela, `null` antes). A sala abre 15 min antes por `LIVE_LOBBY_EARLY_MS`
+  (`live.service.ts`; o member-shell repete em `lib/live/schedule.ts`).
+- **Bibliotecas do responsável** (`/members/parents/children/:id/activity-libraries`):
+  - `access` (`included` | `standalone`) em cada biblioteca e na página de atividades. Vem da mesma
+    cobertura que decide o acesso (`GuardianCoverageService.coverage(input, { viaDigitalCatalog:
+    true })`): `included` = todo perfil coberto por um grant `digital_catalog`. A rota S2S
+    `guardian-coverage` segue sem o campo.
+  - Por atividade: `suggestedAges` (o `record.suggestedAges` da revisão, `null` sem ficha; leitor
+    `activity-catalogue.reader.ts`, só para o responsável) e `learnerProgress`
+    (`suggestionAttemptFacts` + `suggestionProgress`, a régua das sugestões: qualquer revisão e
+    qualquer origem; só no caminho de uma criança, não na dupla), lido em `inGuardianRead`.
+  - A página da criança continua sem esses campos.
+- Testes: `tests/unit/live-adult-attendance.test.ts`, `tests/db/activity-catalogue-guardian-lote4.test.ts`
+  (opt-in). O harness `tests/support/activity-player-harness.ts` ganhou `grantLibrary(..., viaCatalog)`.
+
+## Transcrição da aula e dúvida do curso (Mesa da família, lote 4, 16/12/2026, sem migration)
+
+- **Transcrição:** `GET /members/courses/:slug/lessons/:lessonId/transcripts[?audience=adult]`
+  (`LessonTranscriptsService`, `application/learning/lesson-transcripts.service.ts`). Abre a aula
+  pelo MESMO `execution.open` da leitura (mesmo acesso, partes travadas fora, a cópia movida do
+  adulto recusada), pega a legenda de cada vídeo (pt primeiro) e lê o VTT pelo
+  `HttpLessonCaptionsReader` (`infrastructure/gateways/lesson-captions-http.reader.ts`: só https
+  na 443, sem usuário na URL, nome de host público, todo IP resolvido fora das faixas privadas,
+  sem seguir redirecionamento, até 480 KB, UTF-8 estrito, 8 s; guardado 10 min, a falha 60 s).
+  A leitura da aula não muda (não pesa). Vídeo sem legenda ou legenda que não abre fica de fora;
+  lista vazia = sem transcrição. ⚠️ A conferência do IP e o `fetch` resolvem o nome duas vezes
+  (o rebinding de DNS segue possível); a defesa é não seguir redirecionamento e só aceitar https.
+- **Dúvida do curso:** `POST /members/courses/:slug/course-help` `{body, requestId?, spoken?}`
+  (`CourseHelpService`, no `courseExecution.help`): a conversa nos Recados com contexto `general`,
+  `metadata = {courseId, lessonId: null, title: <título do curso>}` e `helpContext` nulo; só a
+  conta adulta estudando (a equipe com acesso privilegiado, a prévia e o perfil da criança são
+  recusados; a criança usa o "Preciso de ajuda"; o suporte só leitura para antes, no BFF e na
+  borda). Com `requestId`, o id da conversa é determinístico (repetir
+  não duplica). O `section-help` não mudou.
+- Testes: `tests/unit/lesson-transcripts-course-help.test.ts`,
+  `tests/integration/lesson-transcripts-course-help-routes.test.ts` (o `buildApp` aceita
+  `courseHelp` e `lessonTranscripts`).
+
+## Onde parei e ideia para casa (Mesa da família, lote 4, 16/12/2026, migration 0335)
+
+- **Tabela nova** `adult_course_home_ideas` (0335, gerada; PK `(account_id, course_id)`, `done_at`
+  nulo = por fazer): a "Leve uma ideia para casa" da aula, UMA por curso (a prancha mostra uma por
+  curso e diz "aparece como próximo passo deste curso"); guardar de novo troca a frase e volta a
+  por fazer. O `onde_parei` continua em `adult_course_next_steps` (0331), sem coluna nem chave nova:
+  tabela à parte para não trocar a PK nem criar índice numa tabela ativa.
+- **Rotas** (só a conta adulta, a identidade própria da Minha lista; criança, prévia e suporte
+  recusados): `GET/PUT /members/courses/:slug/next-step` seguem iguais e sem `kind` falam do
+  `onde_parei` (a resposta sem `kind`/`doneAt`, o Família antigo é estrito); o `PUT` com
+  `kind: 'ideia'` grava a ideia (texto vazio apaga só ela) e responde com `kind` e `doneAt`.
+  `PATCH /members/courses/:slug/next-step/idea` `{done}` marca (a primeira data fica) e desfaz;
+  sem ideia, 404 `COURSE_IDEA_NOT_FOUND`. `GET /members/courses/next-steps` (o literal vence o
+  `:slug`) lista as duas, até 200 de cada tipo, as mais recentes primeiro, com curso, aula
+  (`lessonNumber` contado nas aulas publicadas, em ordem de módulo e aula; nulo se saiu do ar),
+  texto e `doneAt`; curso que a pessoa não enxerga some.
+- `AdultCourseNextStepService` (`list`, `markIdeaDone`), repositório com `kind` opcional
+  (`onde_parei` por padrão), `list` e `setIdeaDone`. A purga, a remoção adulta e a cobertura da
+  exclusão (`not_child`) cobrem a tabela nova.
+- Testes: `tests/unit/adult-course-next-step.service.test.ts`,
+  `tests/integration/course-next-steps-routes.test.ts` (o `buildApp` aceita `courseNextStep`) e o
+  caso "ideia para casa" de `tests/db/learning-saved-courses.test.ts` (opt-in).
+
+## Ranking e liga desligados por padrão para o adulto (16/12/2026, Mesa da família, lote 4, sem migration)
+
+- Decisão da dona: a conta adulta (Família) que NUNCA escolheu (`platform.leagueSelfOnly` ausente)
+  não aparece para os outros; `false` guardado = aparece, `true` = não aparece. A criança não muda
+  (só o `true` esconde; o padrão dela segue a faixa e as chaves dos responsáveis).
+- A regra é uma só, em `domain/ports/ranking-self-only.port.ts`: `adultLeagueVisibility`,
+  `effectiveSelfOnly` (o `DrizzleRankingSelfOnlyReader` lê só os booleanos guardados e aplica a
+  regra) e `readSelfOnly` (sem leitor ou com a leitura falhando, o adulto fica de fora; a criança,
+  como antes). "Não aparecer" = a linha fica com posição e XP, sem nome, foto, divisão nem link
+  (`anonymizeSelfOnly`); a própria pessoa sempre se vê e nunca é perguntada.
+- Onde vale: o caminho vivo `CurrentRankingService` (`/gamification/ranking` e
+  `/gamification/league/me`, dependência `selfOnly` no `current-ranking.composition.ts`; antes ele
+  não lia a preferência), os legados `GetRankingLeaderboardService`/`GetLeagueService` (o fixture
+  dos testes) e a posição no perfil público adulto (`GetPublicProfileService`, último parâmetro).
+- Leitura das preferências (`LearningPreferencesService`, `withLeagueVisibility`): para a conta
+  adulta, `platform.leagueSelfOnly` sai com o valor efetivo e vem `leagueVisibility: { selfOnly,
+  chosen }` (`LeagueVisibilitySchema` do core, opcional). O repositório continua cru (nada gravado).
+- Testes: `tests/unit/adult-ranking-default.test.ts`, `tests/unit/learning-preferences.test.ts`
+  (ajustados para a vista adulta), `tests/integration/league.test.ts` e `ranking-leaderboard.test.ts`
+  (os adultos escolhem aparecer: `rankingShownIds` do `buildApp`) e o caso adulto de
+  `tests/db/current-ranking.test.ts` (opt-in).
+
 ## Recado na aprovação do pedido do Mural (Mesa da família, lote 3, 16/12/2026, migration 0334)
 
 - O recado curto do adulto (`refusal_note`, nome mantido) vale também na APROVAÇÃO: `DecisaoBody`

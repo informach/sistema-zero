@@ -18,6 +18,7 @@ import type { GamificationRepository } from '../../domain/ports/gamification-rep
 import {
   anonymizeSelfOnly,
   type RankingSelfOnlyReader,
+  readSelfOnly,
 } from '../../domain/ports/ranking-self-only.port'
 import type {
   GetAvatarsByProfilesService,
@@ -229,14 +230,11 @@ export class GetLeagueService {
         : this.auth
           ? this.auth.getProfileIdentities(ids).catch(() => new Map<string, ProfileIdentity>())
           : Promise.resolve(new Map<string, ProfileIdentity>()),
-      this.selfOnly
-        ? this.selfOnly
-            .selfOnly(
-              rows.filter((r) => !r.isMe).map((r) => r.id),
-              audience === 'adult' ? 'adult_account' : 'learner_profile',
-            )
-            .catch((): ReadonlySet<string> => new Set())
-        : Promise.resolve<ReadonlySet<string>>(new Set()),
+      readSelfOnly(
+        this.selfOnly,
+        rows.filter((r) => !r.isMe).map((r) => r.id),
+        audience === 'adult' ? 'adult_account' : 'learner_profile',
+      ),
     ])
     return rows.map((r) => {
       const avatar = avatars[r.id]

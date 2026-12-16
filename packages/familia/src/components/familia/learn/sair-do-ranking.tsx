@@ -16,7 +16,9 @@ export function SairDoRanking({ viewerId }: { viewerId: string }) {
     let vivo = true
     lerPreferenciasDeUso(viewerId).then((prefs) => {
       const lido = prefs as { leagueSelfOnly?: boolean } | null
-      if (vivo) setAparece(lido ? lido.leagueSelfOnly !== true : true)
+      // Sem escolha, o adulto não aparece (16/12/2026): o members manda o valor efetivo, e sem
+      // leitura o interruptor fica desligado.
+      if (vivo) setAparece(lido ? lido.leagueSelfOnly !== true : false)
     })
     return () => {
       vivo = false
@@ -51,7 +53,7 @@ export function SairDoRanking({ viewerId }: { viewerId: string }) {
       <button
         type="button"
         role="switch"
-        aria-checked={aparece ?? true}
+        aria-checked={aparece ?? false}
         aria-label="Aparecer no ranking e na liga para os outros"
         disabled={aparece === null}
         onClick={trocar}
@@ -59,7 +61,7 @@ export function SairDoRanking({ viewerId }: { viewerId: string }) {
       >
         <span
           aria-hidden
-          className={`absolute top-1 left-1 size-5 rounded-full bg-white shadow transition-transform ${aparece !== false ? 'translate-x-5' : ''}`}
+          className={`absolute top-1 left-1 size-5 rounded-full bg-white shadow transition-transform ${aparece === true ? 'translate-x-5' : ''}`}
         />
       </button>
       {erro ? (

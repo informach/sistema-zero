@@ -400,3 +400,26 @@ test('o resumo e a animação da unidade (Marco B, B6) chegam à criança; a imp
     'animation' in (implicita ?? {}),
   ]).toEqual(['Unidade 1', false, false])
 })
+
+test('quem apresenta o curso (Mesa da família, lote 4): só o adulto vê, só quando o curso tem', async () => {
+  const comApresentadora = (audience: BandTrackAudience) =>
+    audience === 'kids'
+      ? [trilha('jornada', null, [item('farol', { presenterName: 'Helena' })])]
+      : [
+          trilha('realizador', 'realizador', [
+            item('vilao', { presenterName: 'Helena' }),
+            item('sem', { presenterName: null }),
+          ]),
+        ]
+  const { service } = montar('explorador', {
+    published: async (audience) => comApresentadora(audience),
+  })
+  const adulto = await service.forLearner(ADULTO, FAMILIA)
+  const [vilao, sem] = adulto.official[0]?.items ?? []
+  expect(vilao?.presenterName).toBe('Helena')
+  expect(sem !== undefined && 'presenterName' in sem).toBe(false)
+  const crianca = await service.forLearner(CRIANCA, KIDS)
+  const farol = crianca.free[0]?.items[0]
+  expect(farol?.id).toBe('farol')
+  expect(farol !== undefined && 'presenterName' in farol).toBe(false)
+})

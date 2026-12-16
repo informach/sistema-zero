@@ -40,6 +40,8 @@ function toCourse(row: typeof courses.$inferSelect): Course {
     subtitle: row.subtitle,
     description: row.description,
     coverImageUrl: row.coverImageUrl,
+    presenterName: row.presenterName ?? null,
+    presenterPhotoUrl: row.presenterPhotoUrl ?? null,
     status: row.status,
     audience: row.audience,
     sequentialLock: row.sequentialLock,

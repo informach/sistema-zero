@@ -70,7 +70,12 @@ export function createActivityPlayer(input: {
   logger: Logger
   access: { decide(input: LearnerAccessDecisionRequest): Promise<AccessDecision> }
   continuity?: Pick<WorkContinuityService, 'prepareStart'>
-  coverage: { coverage(input: GuardianCoverageRequest): Promise<GuardianCoverageResponse> }
+  coverage: {
+    coverage(
+      input: GuardianCoverageRequest,
+      detail?: { viaDigitalCatalog?: boolean },
+    ): Promise<GuardianCoverageResponse>
+  }
   reader: Pick<ActivityLearnerService, 'read'>
   evaluator: ActivityObjectiveEvaluator | null
   objectiveMaterials?: ActivityObjectiveMaterials | null

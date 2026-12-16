@@ -33,6 +33,13 @@ export interface CourseFields {
   subtitle: string | null
   description: string | null
   coverImageUrl: string | null
+  /**
+   * Quem apresenta o curso (nome até 80, já normalizado pela rota) e a foto (URL http(s), a régua
+   * da capa). AUSENTE (`undefined`) preserva no PATCH (build antigo do Admin não apaga); `null`
+   * limpa. No create, ausente = sem.
+   */
+  presenterName?: string | null
+  presenterPhotoUrl?: string | null
   /** Página de vendas (funil) — persiste em `metadata.salesPageUrl` (jsonb). */
   salesPageUrl: string | null
   /**

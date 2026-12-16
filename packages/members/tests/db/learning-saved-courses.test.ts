@@ -6,6 +6,7 @@ import { CourseNotFoundError, LessonNotFoundError } from '../../src/domain/cours
 import { DrizzleAdultCourseNextStepRepository } from '../../src/infrastructure/persistence/drizzle/adult-course-next-step.repository'
 import { DrizzleLearningSavedCourseRepository } from '../../src/infrastructure/persistence/drizzle/learning-saved-course.repository'
 import {
+  adultCourseHomeIdeas,
   courses,
   entitlements,
   learningSavedCourses,
@@ -201,5 +202,69 @@ describe.skipIf(!accessRightsDatabaseUrl)('Minha lista: curso guardado por sujei
     expect((await repo.put(adult, { ...note, lessonId: null })).lessonId).toBeNull()
     await repo.remove(adult, adultCourse)
     expect(await repo.get(adult, adultCourse)).toBeNull()
+  })
+
+  test('ideia para casa (lote 4): tabela própria, uma por curso, feita com a primeira data, lista dos dois tipos', async () => {
+    const db = database.connection.db
+    const repo = new DrizzleAdultCourseNextStepRepository(db, clock)
+    now = base + 10_000
+    const where = await repo.put(adult, {
+      courseId: adultCourse,
+      lessonId: null,
+      text: 'Onde parei',
+      spoken: false,
+    })
+    expect(where).toMatchObject({ kind: 'onde_parei', doneAt: null })
+    now = base + 11_000
+    const idea = await repo.put(adult, {
+      kind: 'ideia',
+      courseId: adultCourse,
+      lessonId: null,
+      text: 'Uma ideia',
+      spoken: true,
+    })
+    expect(idea).toMatchObject({ kind: 'ideia', text: 'Uma ideia', doneAt: null })
+    // A ideia não troca o onde parei, e o onde parei não lê a ideia.
+    expect(await repo.get(adult, adultCourse)).toEqual(where)
+    expect(await repo.get(adult, adultCourse, 'ideia')).toEqual(idea)
+    now = base + 12_000
+    const done = await repo.setIdeaDone(adult, adultCourse, true)
+    expect(done?.doneAt?.toISOString()).toBe(new Date(base + 12_000).toISOString())
+    now = base + 13_000
+    expect((await repo.setIdeaDone(adult, adultCourse, true))?.doneAt).toEqual(done?.doneAt ?? null)
+    expect((await repo.setIdeaDone(adult, adultCourse, false))?.doneAt).toBeNull()
+    await repo.setIdeaDone(adult, adultCourse, true)
+    // Guardar de novo troca a frase e volta a "por fazer".
+    now = base + 14_000
+    const again = await repo.put(adult, {
+      kind: 'ideia',
+      courseId: adultCourse,
+      lessonId: null,
+      text: 'Outra ideia',
+      spoken: false,
+    })
+    expect(again).toMatchObject({ text: 'Outra ideia', doneAt: null })
+    expect(await repo.setIdeaDone(adult, otherCourse, true)).toBeNull()
+    expect(
+      await repo.setIdeaDone({ kind: 'adult_account', accountId: randomUUID() }, adultCourse, true),
+    ).toBeNull()
+    expect((await repo.list(adult, 10)).map((row) => `${row.kind}:${row.text}`)).toEqual([
+      'ideia:Outra ideia',
+      'onde_parei:Onde parei',
+    ])
+    expect(await repo.list({ kind: 'adult_account', accountId: randomUUID() }, 10)).toEqual([])
+    const refusal = await db
+      .insert(adultCourseHomeIdeas)
+      .values({ accountId: sharedId, courseId: otherCourse, text: '   ', updatedAt: clock() })
+      .then(
+        () => null,
+        (error: unknown) => error,
+      )
+    expect(refusal === null).toBe(false)
+    await repo.remove(adult, adultCourse, 'ideia')
+    expect(await repo.get(adult, adultCourse, 'ideia')).toBeNull()
+    expect(await repo.get(adult, adultCourse)).toEqual(where)
+    await repo.remove(adult, adultCourse)
+    now = base
   })
 })

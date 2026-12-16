@@ -1,5 +1,28 @@
 # CLAUDE.md — @sistemazero/member-shell
 
+## Transcrição da aula, "Ouvir" e dúvida do curso (16/12/2026, Mesa da família, lote 4)
+
+- Cliente: `members.getLessonTranscripts(slug, lessonId, {parents?})` e
+  `members.askCourseHelp(slug, body)`. Rotas (`routes/course-help-transcripts.ts`, espalhadas no
+  `createShellRoutes`): `lessonTranscripts.GET` (`?parents=1` = curso para pais; a resposta passa
+  pelo `LessonTranscriptsSchema` e tem de ser da aula pedida, senão 502) e `courseHelp.POST`
+  (sessão gravável, corpo pelo `CourseHelpRequestSchema`, recibo conferido). No Família:
+  `/api/members/courses/[slug]/lessons/[lessonId]/transcripts` e `/api/members/courses/[slug]/course-help`.
+- "Ouvir" na aula adulta: o `ZappyOuvirButton` de sempre (`textos` com os parágrafos da parte,
+  passados pelo `textoFalado` do core), que na área adulta usa só a voz do navegador
+  (`useSceneVoice`, pt-BR; o botão some sem voz em português). A voz da plataforma
+  (`VozDoZappyNaPlataforma`) é só do Kids; nenhum serviço novo.
+- Teste: `tests/course-help-transcripts-routes.test.ts`.
+
+## Onde parei e ideia para casa (16/12/2026, Mesa da família, lote 4)
+
+Cliente do members: `listCourseNextStepsReadonly`/`listCourseNextSteps` (`GET
+/members/courses/next-steps`, `CourseNextStepsResponse` do core) e `markCourseIdeaDone(slug,
+{done})` (`PATCH .../next-step/idea`). Rotas: `courseNextSteps` (GET) e `courseIdeaDone` (PATCH,
+sessão gravável, corpo pelo `MarkCourseIdeaDoneBodySchema`). Guardar a ideia é o `courseNextStep`
+de sempre com `kind: 'ideia'`. No Família: `/api/members/courses/next-steps` e
+`/api/members/courses/[slug]/next-step/idea`. Teste: `tests/course-next-steps-routes.test.ts`.
+
 ## Convite de várias crianças e quem sugeriu (16/12/2026, Mesa da família, lote 3)
 
 `routes/guardian-management.ts`: a emissão repassa `profileIds` (o schema do core valida) e devolve

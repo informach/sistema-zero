@@ -20,11 +20,13 @@ import { DrizzleAccessRightsRepository } from '../../src/infrastructure/persiste
 import { DrizzleCurrentRankingRepository } from '../../src/infrastructure/persistence/drizzle/current-ranking.repository'
 import { institutionalProfileProvenance } from '../../src/infrastructure/persistence/drizzle/institutional-profile-provenance'
 import { withLearningStorageWrite } from '../../src/infrastructure/persistence/drizzle/learning-storage-context'
+import { DrizzleRankingSelfOnlyReader } from '../../src/infrastructure/persistence/drizzle/ranking-self-only.reader'
 import {
   adultProfiles,
   avatarConfigs,
   gamificationProfiles,
   leagueMembership,
+  learningPreferences,
   parentControls,
   xpEvents,
 } from '../../src/infrastructure/persistence/drizzle/schema'
@@ -168,6 +170,7 @@ async function fixture() {
     identities: async (ids) =>
       new Map(ids.flatMap((id) => (names.has(id) ? [[id, names.get(id)!] as const] : []))),
     cursors: new EncryptedRankingCursorCodec('sql-current-cohort'),
+    selfOnly: new DrizzleRankingSelfOnlyReader(db),
     clock,
   })
   async function child(band: AgeBand, xp = 10, allocated = false) {
@@ -591,6 +594,40 @@ sqlTest(
       .update(adultProfiles)
       .set({ publicEnabled: true })
       .where(eq(adultProfiles.userId, peer.id))
+    // Perfil público sem a escolha do ranking: o adulto não aparece (padrão de 16/12/2026).
+    const unchosen = await f.service.monthly(me.actor, { audience: 'adult', limit: 20 })
+    expect(unchosen.items[0]?.firstName).toBeNull()
+    expect(unchosen.items[0]?.photoUrl).toBeNull()
+    expect(unchosen.items[0]?.profileId).toBeUndefined()
+    expect(unchosen.me?.photoUrl).toContain(me.id)
+    const choose = (leagueSelfOnly: boolean) =>
+      f.db
+        .insert(learningPreferences)
+        .values({
+          subjectKind: 'adult_account',
+          subjectId: peer.id,
+          creatorToolPreferences: {
+            version: 1,
+            tools: {},
+            platform: { version: 1, leagueSelfOnly },
+          },
+          updatedAt: now,
+        })
+        .onConflictDoUpdate({
+          target: [learningPreferences.subjectKind, learningPreferences.subjectId],
+          set: {
+            creatorToolPreferences: {
+              version: 1,
+              tools: {},
+              platform: { version: 1, leagueSelfOnly },
+            },
+          },
+        })
+    await choose(true)
+    expect(
+      (await f.service.monthly(me.actor, { audience: 'adult', limit: 20 })).items[0]?.firstName,
+    ).toBeNull()
+    await choose(false)
     const shown = await f.service.monthly(me.actor, { audience: 'adult', limit: 20 })
     expect(shown.items[0]?.photoUrl).toContain(peer.id)
     expect(shown.items[0]?.firstName).toBe('Apelido público')
