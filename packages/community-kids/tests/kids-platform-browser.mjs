@@ -82,6 +82,11 @@ await runKidsComponentBrowser(
     },
   },
   async ({ page, origin, artifacts, assertFonts }) => {
+    const tentarFaisca = page
+      .locator('main')
+      .getByRole('status')
+      .filter({ hasText: 'Uma parte não veio agora.' })
+      .getByRole('button', { name: 'Tentar de novo', exact: true })
     for (const width of widths) {
       await page.setViewportSize({ width, height: 1000 })
       for (const [index, band] of bands.entries()) {
@@ -123,8 +128,7 @@ await runKidsComponentBrowser(
                 '/pinta',
               )
             if (state === 'unavailable') {
-              await main.getByRole('status').filter({ hasText: 'não carregaram' }).waitFor()
-              await main.getByRole('button', { name: 'Tentar de novo' }).waitFor()
+              await tentarFaisca.waitFor()
             }
             for (const parte of ['Aprender', 'Criar', 'Meu espaço'])
               await main
@@ -265,6 +269,16 @@ await runKidsComponentBrowser(
             screenshot: file,
             verdict: 'PASS',
           })
+          if (band === 'faisca' && state === 'unavailable' && width === 375) {
+            // O refresh recarrega a página na prova. Meça a primeira abertura antes do clique.
+            const url = page.url()
+            await Promise.all([
+              page.waitForEvent('framenavigated', (frame) => frame === page.mainFrame()),
+              tentarFaisca.click(),
+            ])
+            await tentarFaisca.waitFor()
+            assert.equal(page.url(), url)
+          }
         }
         {
           // Marco C (C1): o Aprender numa coluna só, nas 7 faixas: as trilhas em lista, o desafio

@@ -20,6 +20,7 @@ import type { HomeAction, HomeCreation, homeModel } from '@/lib/home-model'
 import type { MyCourseView } from '@/lib/types'
 import { brilho, casas, cenaComposta } from '../faisca/cena-art'
 import { FaiscaApoios } from '../faisca/faisca-apoios'
+import { FaiscaPedacoNaoVeio } from '../faisca/faisca-estados'
 import {
   corDa,
   FAISCA_COR,
@@ -32,7 +33,9 @@ import {
 import { KidsMascot } from '../mascot'
 import { ToolArt } from '../tool-art'
 import { FaiscaPorta } from './faisca-porta'
-import { HomeRetry } from './home-retry'
+
+/** Um pedaço do Início não veio (estados da Faísca, 16/12/2026). */
+export const UMA_PARTE_NAO_VEIO = 'Uma parte não veio agora.'
 
 /**
  * O Início da Faísca (proposta visual de 11/12/2026, redesenhado em 15/12/2026 pelo canvas
@@ -73,16 +76,16 @@ export function FaiscaHome({
     <div className="flex flex-col gap-8 md:gap-10">
       <FaiscaCabecalho
         titulo={greeting}
-        fala={[greeting, fala, 'Aprender. Criar. Meu espaço.']}
+        fala={[
+          greeting,
+          fala,
+          'Aprender. Criar. Meu espaço.',
+          ...(model.hasReadFailure ? [UMA_PARTE_NAO_VEIO] : []),
+        ]}
         extra={<FaiscaApoios />}
       />
       {liveSlot}
-      {model.hasReadFailure ? (
-        <div role="status" className="kids-carta flex flex-col gap-3 p-5">
-          <p className="font-bold text-lg">Algumas coisas não carregaram agora.</p>
-          <HomeRetry />
-        </div>
-      ) : null}
+      {model.hasReadFailure ? <FaiscaPedacoNaoVeio titulo={UMA_PARTE_NAO_VEIO} /> : null}
       {primeiraVez ? (
         <BoasVindas primary={primary} fala={fala} pintaAvailable={pintaAvailable} />
       ) : (

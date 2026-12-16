@@ -15,9 +15,12 @@ const FALA = 'Chame um adulto. Ele vai ver com você.'
  */
 export function ChameUmAdulto({
   grande = true,
+  branco = false,
   bloco,
 }: {
   grande?: boolean
+  /** O botão branco, ao lado do "Tentar de novo" dos estados de espera e de falha (16/12/2026). */
+  branco?: boolean
   /**
    * O bloco de uma ferramenta fora do acesso da conta no Criar da Faísca: o próprio bloco (cinza,
    * com o cadeado no desenho) abre a janela, e "Chamar um adulto" fica no lugar da frase.
@@ -47,8 +50,10 @@ export function ChameUmAdulto({
         <button
           type="button"
           onClick={() => janela.current?.showModal()}
-          className={`fx-botao ${grande ? 'fx-botao--g' : ''}`}
-          style={{ '--fx-cor': '#0f1a33', '--fx-degrau': '#000' } as CSSProperties}
+          className={`fx-botao ${grande ? 'fx-botao--g' : ''} ${branco ? 'fx-botao--branco' : ''}`}
+          style={
+            branco ? undefined : ({ '--fx-cor': '#0f1a33', '--fx-degrau': '#000' } as CSSProperties)
+          }
         >
           <Users className="size-8" aria-hidden />
           Chamar um adulto

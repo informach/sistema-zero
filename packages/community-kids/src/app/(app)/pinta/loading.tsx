@@ -8,5 +8,5 @@ import { EmbeddedAppLoading } from '@/components/kids/embedded-app-loading'
  * troca aparece como um piscar. Não duplique as classes aqui.
  */
 export default function PintaLoading() {
-  return <EmbeddedAppLoading label="Carregando o Pinta…" />
+  return <EmbeddedAppLoading label="Carregando o Pinta…" ferramenta="pinta" />
 }

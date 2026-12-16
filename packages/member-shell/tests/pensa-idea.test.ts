@@ -109,4 +109,13 @@ describe('loadPensaIdeaStory', () => {
     answer(200, view(BOARD_ID, free))
     expect(await loadPensaIdeaStory(BOARD_ID, 'viewer-1')).toBeNull()
   })
+
+  test('servidor fora do ar ou ocupado: lança, para o Estúdio mostrar "Tentar de novo"', async () => {
+    answer(503, { error: { code: 'SERVICE_UNAVAILABLE', message: 'x' } })
+    await expect(loadPensaIdeaStory(BOARD_ID, 'viewer-1')).rejects.toThrow('PENSA_IDEA_UNAVAILABLE')
+    answer(429, { error: { code: 'RATE_LIMITED', message: 'x' } })
+    await expect(loadPensaIdeaStory(BOARD_ID, 'viewer-1')).rejects.toThrow('PENSA_IDEA_UNAVAILABLE')
+    answer(403, { error: { code: 'FORBIDDEN', message: 'x' } })
+    expect(await loadPensaIdeaStory(BOARD_ID, 'viewer-1')).toBeNull()
+  })
 })

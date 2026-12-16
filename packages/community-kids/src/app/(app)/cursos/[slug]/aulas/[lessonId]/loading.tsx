@@ -1,4 +1,5 @@
 import { Skeleton } from '@sistemazero/ui/skeleton'
+import { EsqueletoDaFaixa } from '@/components/kids/faisca/faisca-esqueleto'
 
 // Chaves estáveis dos blocos-fantasma.
 const LINE_KEYS = ['l1', 'l2', 'l3']
@@ -10,7 +11,7 @@ const OUTLINE_KEYS = ['o1', 'o2', 'o3', 'o4', 'o5']
  * "AULA N DE M" e o título, os blocos em cartões brancos e, no computador, o índice da aula
  * num cartão à direita. O fundo azul-claro é o do `<main>` da aula (`kids-aula`).
  */
-export default function LessonLoading() {
+function LessonLoadingPadrao() {
   return (
     <div aria-busy="true" className="flex flex-col gap-6 lg:flex-row lg:items-start lg:gap-10">
       <span role="status" className="sr-only">
@@ -51,4 +52,9 @@ export default function LessonLoading() {
       </div>
     </div>
   )
+}
+
+/** Na Faísca, o esqueleto com o desenho da página (canvas "Estados da Faísca, parte 2"). */
+export default function LessonLoading() {
+  return <EsqueletoDaFaixa pagina="aula" padrao={<LessonLoadingPadrao />} />
 }

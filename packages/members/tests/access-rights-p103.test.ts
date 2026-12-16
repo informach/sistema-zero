@@ -250,6 +250,65 @@ describe('P1-03: decisão pela sessão de estudo', () => {
       logger,
     })
 
+  test('listagem compartilha só a identidade em curso, com decisão por biblioteca', async () => {
+    let calls = 0
+    const decisions: string[] = []
+    const service = new LearnerAccessService({
+      learner: {
+        resolve: async () => {
+          calls++
+          return { verifiedActor: learner } as never
+        },
+      },
+      decisions: {
+        decide: async (_actor, { resource }) => {
+          if (resource.kind !== 'activity_library') throw new Error('biblioteca esperada')
+          decisions.push(resource.libraryId)
+          return { status: 'denied', reason: 'policy_blocked' }
+        },
+      },
+      rights: { recordDecision: async () => {} },
+      clock: () => now,
+      id: () => randomUUID(),
+      logger,
+    })
+    const read = (libraryId: string) =>
+      ({
+        actor: request.actor,
+        resource: { kind: 'activity_library', libraryId, catalogAudience: 'family' },
+        action: 'read',
+      }) as const
+    const page = service.forLibraryPage()
+    const ids = Array.from({ length: 4 }, () => randomUUID())
+    await Promise.all(ids.map((id) => page.decide(read(id))))
+    expect(calls).toBe(1)
+    expect(decisions).toEqual(ids)
+    await Promise.all([
+      page.decide(read(ids[0]!)),
+      service.forLibraryPage().decide(read(ids[0]!)),
+      page.decide({ ...read(ids[1]!), actor: { ...request.actor, sessionId: randomUUID() } }),
+    ])
+    expect(calls).toBe(4)
+    expect(decisions).toHaveLength(6)
+  })
+
+  test('uma falha de identidade não fica guardada para a próxima leva', async () => {
+    let calls = 0
+    const page = build(async () => {
+      if (++calls === 1) throw new Error('Auth indisponível')
+      return { verifiedActor: learner }
+    }).forLibraryPage()
+    const result = await Promise.all([page.decide(request), page.decide(request)])
+    expect(result.map((d) => d.status)).toEqual([
+      'temporarily_unavailable',
+      'temporarily_unavailable',
+    ])
+    expect(calls).toBe(1)
+    expect((await page.decide(request)).status).toBe('allowed')
+    expect(calls).toBe(2)
+    audit.length = 0
+  })
+
   test('o ator vem só do Auth; sessão recusada é negada e auditada; Auth fora é indisponível', async () => {
     const resolved = {
       state: 'resolved',

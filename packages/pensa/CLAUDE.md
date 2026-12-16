@@ -203,9 +203,15 @@ final), cada um com UM item e um balão. Sem schema novo: tudo é `PensaBoardDoc
   gaveta ou o tracejado "Você escolhe o bloco no Estúdio"; "Agora não" e "Abrir no Estúdio"). Com o
   projeto já no aparelho (`linked`), o botão vira "Abrir no Estúdio" e vai direto. O `PensaBoardApp`
   grava antes (`flush`), relê a história do documento SALVO (`readPensaFaiscaStory`) e chama
-  `onOpenStudio({story, boardId})`; enquanto isso "Abrindo o Estúdio…"; falha = "Não consegui abrir
-  o Estúdio agora. A sua ideia está guardada. Tente de novo." O nome com artigo da figura ("o sapo")
-  vem de `faiscaFigureArticle` (core).
+  `onOpenStudio({story, boardId})`. O nome com artigo da figura ("o sapo") vem de
+  `faiscaFigureArticle` (core).
+- **A passagem** (`board/faisca/FaiscaPassagem.tsx`, Estados da Faísca parte 2, 16/12/2026):
+  enquanto abre, `FxPassagemIndo` ("Levando sua ideia para o Estúdio", as duas figuras com os
+  pontinhos, `role="status"`); a falha é `FxNaoVeio` ("O Estúdio não abriu / Sua ideia continua no
+  Pensa.", o Zappy pensando, Ouvir, "Tentar de novo" e "Ficar no Pensa"), na ponte e na fileira do
+  Zappy. "Meus desenhos do Pinta" usa a mesma peça: a lista que não veio ("Seus desenhos não vieram
+  agora / Sua história continua aqui.", relê) e o desenho que não veio ("O desenho não veio", tenta o
+  MESMO desenho). CSS `.pz-fx-passagem*` em `pensa.css`.
 - **O catálogo das ações mora no core** (`@sistemazero/core/pensa`, `faisca.ts`: `FAISCA_ACTIONS`,
   `FAISCA_DRAWERS`, `faiscaAction`); `model.ts` reexporta.
 - **CSS:** `.pensa-planner .pz-fx*` no fim de `pensa.css`. O quadro mede a si mesmo

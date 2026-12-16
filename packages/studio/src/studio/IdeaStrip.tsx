@@ -60,7 +60,65 @@ function Figure({ id, empty }: { id: string | null; empty: string }) {
  * faixa só lembra o plano. Usa as receitas do painel da missão (`tool-chrome.css`): coluna à
  * direita com espaço, faixa embaixo na tela estreita, e recolhe numa linha.
  */
+export const IDEIA_NAO_VEIO = 'Sua ideia não veio agora'
+
 export function IdeaStrip({ idea, save }: { idea: StudioPensaIdea; save: () => Promise<void> }) {
+  const { story } = idea
+  return story ? (
+    <IdeaStripLoaded idea={idea} story={story} save={save} />
+  ) : (
+    <IdeaStripNotLoaded idea={idea} />
+  )
+}
+
+/** A leitura do quadro falhou: a faixa avisa, com "Tentar de novo"; o jogo segue aberto. */
+function IdeaStripNotLoaded({ idea }: { idea: StudioPensaIdea }) {
+  return (
+    <aside
+      className="sz-tool-guide sz-tool-mission-panel sz-idea"
+      aria-label="Minha ideia do Pensa"
+      data-workshop="studio"
+      data-idea-state="failed"
+    >
+      <h2 className="sz-tool-mission-panel__heading">
+        <span className="sz-tool-mission-panel__head">
+          <span className="sz-tool-mission-panel__lamp">
+            <LampIcon />
+          </span>
+          <span className="sz-tool-mission-panel__head-text">
+            <span className="sz-tool-mission-panel__kicker">Pensa · Minha ideia</span>
+          </span>
+        </span>
+      </h2>
+      <div className="sz-tool-mission-panel__main">
+        <div className="sz-tool-mission-panel__body" role="alert">
+          <p className="sz-idea-failed">{IDEIA_NAO_VEIO}</p>
+        </div>
+        {idea.retry ? (
+          <div className="sz-tool-mission-panel__foot">
+            <button
+              type="button"
+              className="sz-tool-mission-panel__btn"
+              onClick={() => idea.retry?.()}
+            >
+              Tentar de novo
+            </button>
+          </div>
+        ) : null}
+      </div>
+    </aside>
+  )
+}
+
+function IdeaStripLoaded({
+  idea,
+  story,
+  save,
+}: {
+  idea: StudioPensaIdea
+  story: NonNullable<StudioPensaIdea['story']>
+  save: () => Promise<void>
+}) {
   const [leaving, setLeaving] = useState<'idle' | 'saving' | 'failed'>('idle')
   async function goBack() {
     if (!idea.onBack || leaving === 'saving') return
@@ -76,7 +134,6 @@ export function IdeaStrip({ idea, save }: { idea: StudioPensaIdea; save: () => P
   const mainId = useId()
   const [collapsed, setCollapsed] = useState(false)
   const ir = useProjectStore((state) => state.project?.ir)
-  const { story } = idea
   const actor = pensaStoryActor(story)
   const steps = story.passos.map((step) => ({
     step,

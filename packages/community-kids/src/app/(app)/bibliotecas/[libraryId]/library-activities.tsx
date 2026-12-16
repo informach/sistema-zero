@@ -13,7 +13,17 @@ import { Button } from '@sistemazero/ui/button'
 import { Library, Puzzle } from 'lucide-react'
 import Link from 'next/link'
 import { type ReactNode, useCallback, useMemo } from 'react'
+import {
+  FAISCA_ATIVIDADES_ABRINDO,
+  FAISCA_ATIVIDADES_NAO_VIERAM,
+  FaiscaEspera,
+  FaiscaNaoAbriu,
+  FaiscaPedacoNaoVeio,
+  FaiscaVazio,
+  FaiscaVerMais,
+} from '@/components/kids/faisca/faisca-estados'
 import { FaiscaBibliotecaMapa } from '@/components/kids/faisca/faisca-mapa'
+import { useFaixaDosEstados } from '@/components/kids/faixa/estados-da-faixa-kids'
 import { KidsAccessUnavailable } from '@/components/kids/kids-access-unavailable'
 import { KidsBand } from '@/components/kids/kids-band'
 import { KidsEmptyState } from '@/components/kids/kids-empty-state'
@@ -88,10 +98,24 @@ function Lista({
   catalog: ReturnType<typeof useCataloguePage<ActivityCataloguePage['items'][number]>>
   libraryId: string
 }) {
+  const faisca = useFaixaDosEstados() === 'faisca'
   if (catalog.error && !catalog.page)
-    return <KidsAccessUnavailable title={catalog.error} onRetry={catalog.reload} />
+    return faisca ? (
+      <FaiscaNaoAbriu
+        titulo={FAISCA_ATIVIDADES_NAO_VIERAM}
+        tentarDeNovo={() => void catalog.reload()}
+      />
+    ) : (
+      <KidsAccessUnavailable title={catalog.error} onRetry={catalog.reload} />
+    )
   if (!catalog.page)
-    return (
+    return faisca ? (
+      <FaiscaEspera
+        frase={FAISCA_ATIVIDADES_ABRINDO}
+        zappy
+        tentarDeNovo={() => void catalog.reload()}
+      />
+    ) : (
       <p role="status" aria-busy="true">
         Carregando as atividades...
       </p>
@@ -117,7 +141,11 @@ function Lista({
           ))}
         </ul>
       ) : catalog.page.hasMore ? (
-        <p role="status">Ainda há atividades para conferir.</p>
+        faisca ? null : (
+          <p role="status">Ainda há atividades para conferir.</p>
+        )
+      ) : faisca ? (
+        <FaiscaVazio frase="Ainda não tem atividade aqui." adulto />
       ) : (
         <KidsEmptyState
           icon={Puzzle}
@@ -126,11 +154,25 @@ function Lista({
           tone="pausa"
         />
       )}
-      {catalog.error ? <p role="alert">{catalog.error}</p> : null}
+      {catalog.error ? (
+        faisca ? (
+          <FaiscaPedacoNaoVeio
+            titulo={FAISCA_ATIVIDADES_NAO_VIERAM}
+            tentarDeNovo={() => void catalog.more()}
+            ouvir
+          />
+        ) : (
+          <p role="alert">{catalog.error}</p>
+        )
+      ) : null}
       {catalog.page.hasMore ? (
-        <Button disabled={catalog.loading} onClick={() => void catalog.more()}>
-          Ver mais atividades
-        </Button>
+        faisca ? (
+          <FaiscaVerMais carregando={catalog.loading} onClick={() => void catalog.more()} />
+        ) : (
+          <Button disabled={catalog.loading} onClick={() => void catalog.more()}>
+            Ver mais atividades
+          </Button>
+        )
       ) : null}
     </div>
   )

@@ -5,15 +5,17 @@ import {
   type LearnerTrackChestView,
   type LearnerTrackUnitView,
 } from '@sistemazero/core/band-tracks'
+import { ZappyOuvirButton } from '@sistemazero/member-shell/components/zappy-ouvir-button'
 import { sessionFetch as fetch } from '@sistemazero/member-shell/lib/session-fetch'
 import { useModalA11y } from '@sistemazero/ui/use-modal-a11y'
-import { Archive } from 'lucide-react'
+import { Archive, RefreshCw } from 'lucide-react'
 import { useRouter } from 'next/navigation'
 import { useRef, useState } from 'react'
 import { toast } from 'sonner'
 import { cn } from '@/lib/cn'
 import { ChestClosedFallback, ChestIcon } from '../chest-icon'
 import { ChestReward } from '../chest-reward'
+import { KidsMascot } from '../mascot'
 import { UnitAnimationThumb } from './unit-animation'
 
 /**
@@ -45,6 +47,16 @@ export function chestPrizeLine(chest: Pick<LearnerTrackChestView, 'xp' | 'coins'
   const moedas = chest.coins === 1 ? '1 moeda' : `${chest.coins} moedas`
   return chest.coins > 0 ? `+${chest.xp} XP e ${moedas}` : `+${chest.xp} XP`
 }
+
+/** O aviso de sempre quando o baú não abre (as outras faixas). */
+export const BAU_NAO_ABRIU_AVISO = 'Não consegui abrir o baú agora. Tente de novo!'
+/**
+ * O recado da Faísca quando o baú não abre (parte 2 dos estados, 16/12/2026): fica parado ao lado
+ * do baú até ela tocar de novo, no lugar do aviso no canto da tela que some sozinho. O servidor só
+ * dá um prêmio por baú, então tentar de novo é seguro, e a segunda frase responde o medo dela.
+ */
+export const BAU_NAO_ABRIU = 'O baú não abriu'
+export const BAU_PREMIO_CONTINUA = 'O prêmio continua lá dentro.'
 
 /** O endereço do BFF que abre o baú da unidade. */
 export function chestClaimPath(target: TrackChestTarget): string {
@@ -82,6 +94,7 @@ export function TrackChest({
   sober = false,
   big = false,
   readOnly = false,
+  faisca = false,
   no,
 }: {
   target: TrackChestTarget
@@ -91,6 +104,8 @@ export function TrackChest({
   /** O baú do fim da trilha, maior. */
   big?: boolean
   readOnly?: boolean
+  /** A Faísca: a falha vira o recado parado ao lado do baú (com o Ouvir), não o aviso do canto. */
+  faisca?: boolean
   /**
    * No caminho da trilha, o baú é o último nó da unidade, desenhado como o baú do módulo na página
    * do curso (`kids-node--chest`), com o nome e a linha ao lado como os nomes das etapas.
@@ -100,6 +115,7 @@ export function TrackChest({
   const router = useRouter()
   const [abrindo, setAbrindo] = useState(false)
   const [abertoAgora, setAbertoAgora] = useState(false)
+  const [falhou, setFalhou] = useState(false)
   const [premio, setPremio] = useState<{ xp: number; coins: number } | null>(null)
   const raiz = useRef<HTMLDivElement>(null)
   const estado = abertoAgora ? 'aberto' : chest.state
@@ -108,11 +124,13 @@ export function TrackChest({
   async function abrir() {
     if (abrindo || estado !== 'pronto' || readOnly) return
     setAbrindo(true)
+    setFalhou(false)
+    const naoAbriu = () => (faisca ? setFalhou(true) : toast.error(BAU_NAO_ABRIU_AVISO))
     try {
       const res = await fetch(chestClaimPath(target), { method: 'POST' })
       const body = res.ok ? ((await res.json().catch(() => null)) as ChestClaim | null) : null
       if (!body) {
-        toast.error('Não consegui abrir o baú agora. Tente de novo!')
+        naoAbriu()
         return
       }
       setAbertoAgora(true)
@@ -120,7 +138,7 @@ export function TrackChest({
         setPremio({ xp: body.xpAwarded ?? 0, coins: body.coinsAwarded ?? 0 })
       router.refresh()
     } catch {
-      toast.error('Não consegui abrir o baú agora. Tente de novo!')
+      naoAbriu()
     } finally {
       setAbrindo(false)
     }
@@ -196,6 +214,24 @@ export function TrackChest({
         ) : null}
       </span>
     )
+    const recado =
+      falhou && podeAbrir ? (
+        <div
+          role="alert"
+          data-trail-obstacle
+          data-bau-nao-abriu
+          className={cn(
+            'absolute top-1/2 flex w-max max-w-60 -translate-y-1/2 flex-col gap-2 leading-tight',
+            no.nomeAEsquerda
+              ? 'right-[calc(100%+1rem)] items-end text-right'
+              : 'left-[calc(100%+1rem)] items-start text-left',
+          )}
+          style={no.larguraDoNome ? { maxWidth: no.larguraDoNome } : undefined}
+        >
+          <BauNaoAbriuFala />
+          <BauTentarDeNovo abrindo={abrindo} onClick={() => void abrir()} />
+        </div>
+      ) : null
     return (
       <>
         <div
@@ -204,7 +240,12 @@ export function TrackChest({
           data-chest-state={estado}
           className="relative flex items-center rounded-full outline-none"
         >
-          {podeAbrir ? (
+          {recado ? (
+            <>
+              {disco}
+              {recado}
+            </>
+          ) : podeAbrir ? (
             <button
               type="button"
               onClick={() => void abrir()}
@@ -258,7 +299,12 @@ export function TrackChest({
           </span>
           <span className="font-bold text-(--sz-ink-muted) text-sm">{line}</span>
         </span>
-        {estado === 'pronto' && !readOnly ? (
+        {falhou && estado === 'pronto' && !readOnly ? (
+          <div role="alert" data-bau-nao-abriu className="flex flex-wrap items-center gap-3">
+            <BauNaoAbriuFala />
+            <BauTentarDeNovo abrindo={abrindo} onClick={() => void abrir()} />
+          </div>
+        ) : estado === 'pronto' && !readOnly ? (
           <button
             type="button"
             onClick={() => void abrir()}
@@ -272,6 +318,41 @@ export function TrackChest({
       </div>
       {festa}
     </>
+  )
+}
+
+/** O Zappy pensando e as duas frases do baú que não abriu, com o Ouvir. */
+function BauNaoAbriuFala() {
+  return (
+    <span className="flex items-center gap-2">
+      <KidsMascot expression="thinking" className="size-14 shrink-0" />
+      <span className="flex min-w-0 flex-col gap-0.5">
+        <span className="sz-display text-(--sz-ink) text-xl leading-tight">{BAU_NAO_ABRIU}</span>
+        <span className="font-extrabold text-(--sz-ink-muted) text-base">
+          {BAU_PREMIO_CONTINUA}
+        </span>
+      </span>
+      <ZappyOuvirButton
+        textos={[BAU_NAO_ABRIU, BAU_PREMIO_CONTINUA]}
+        compacto
+        className="fx-ouvir shrink-0"
+      />
+    </span>
+  )
+}
+
+/** O "Tentar de novo" do baú: o amarelo do "Abrir", grande, com a seta de recomeçar. */
+function BauTentarDeNovo({ abrindo, onClick }: { abrindo: boolean; onClick: () => void }) {
+  return (
+    <button
+      type="button"
+      onClick={onClick}
+      disabled={abrindo}
+      className="inline-flex min-h-14 items-center gap-2 rounded-2xl bg-(--sz-yellow) px-5 font-black text-(--sz-ink) text-xl shadow-[0_5px_0_#b98100] disabled:cursor-wait"
+    >
+      <RefreshCw className="size-6" strokeWidth={2.75} aria-hidden />
+      {abrindo ? 'Abrindo…' : 'Tentar de novo'}
+    </button>
   )
 }
 

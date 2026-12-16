@@ -27,6 +27,12 @@ import {
 import { FaiscaCriar, type FaiscaEscolha } from '../../src/components/kids/faisca/faisca-criar'
 import { FaiscaCursoHeroi } from '../../src/components/kids/faisca/faisca-curso-heroi'
 import { FaiscaEspacoTopo } from '../../src/components/kids/faisca/faisca-espaco'
+import {
+  FaiscaEspera,
+  FaiscaNaoAbriu,
+  FaiscaPedacoNaoVeio,
+  FaiscaVazio,
+} from '../../src/components/kids/faisca/faisca-estados'
 import { FaiscaTrilha } from '../../src/components/kids/faisca/faisca-trilha'
 import { AprenderLista } from '../../src/components/kids/faixa/aprender-faixa'
 import { FamilyWatchNotice } from '../../src/components/kids/family-watch-notice'
@@ -164,6 +170,8 @@ function Fixture() {
                         viewerId={viewerId}
                         feedbackVariant={band === 'construtor' ? 'construtor' : 'faisca'}
                       />
+                    ) : location.pathname === '/estados' ? (
+                      <EstadosFixture state={state} />
                     ) : location.pathname === '/criar' && band === 'arquiteto' ? (
                       <ArquitetoCriacoes
                         criacoes={arqCriacoes}
@@ -533,3 +541,35 @@ function Fixture() {
 const root = document.getElementById('root')
 if (!root) throw Error('Missing visual qualification root')
 createRoot(root).render(<Fixture />)
+
+/** Os estados da Faísca (canvas de 16/12/2026), na moldura dos editores embarcados. */
+function EstadosFixture({ state }: { state: string | null }) {
+  if (state === 'nao-abriu')
+    return (
+      <div className="flex min-h-[34rem] flex-col">
+        <FaiscaNaoAbriu
+          titulo="O Pinta não abriu"
+          detalhe="Seus desenhos continuam guardados."
+          tentarDeNovo={() => {}}
+        />
+      </div>
+    )
+  if (state === 'pedaco') return <FaiscaPedacoNaoVeio titulo="Uma parte não veio agora." />
+  if (state === 'vazio') return <FaiscaVazio frase="Esta trilha ainda está vazia." adulto />
+  if (state === 'vazio-galeria')
+    return (
+      <FaiscaVazio
+        frase="Ainda não tem desenho aqui."
+        acao={{ href: '/pinta', rotulo: 'Desenhar', ferramenta: 'pinta' }}
+      />
+    )
+  return (
+    <div className="flex min-h-[34rem] flex-col">
+      <FaiscaEspera
+        ferramenta={state === 'demorando' ? 'estudio' : 'pinta'}
+        zappy={state === 'aula'}
+        tentarDeNovo={() => {}}
+      />
+    </div>
+  )
+}

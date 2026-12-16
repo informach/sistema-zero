@@ -1,11 +1,12 @@
 import { Skeleton } from '@sistemazero/ui/skeleton'
+import { EsqueletoDaFaixa } from '@/components/kids/faisca/faisca-esqueleto'
 import { KidsBand } from '@/components/kids/kids-band'
 
 // Chaves estáveis dos nós-fantasma da trilha.
 const NODE_KEYS = ['n1', 'n2', 'n3', 'n4', 'n5']
 
 /** Esqueleto do cabeçalho simples e da trilha de aulas. */
-export default function CourseLoading() {
+function CourseLoadingPadrao() {
   return (
     <div aria-busy="true" className="contents">
       <span role="status" className="sr-only">
@@ -27,4 +28,9 @@ export default function CourseLoading() {
       </KidsBand>
     </div>
   )
+}
+
+/** Na Faísca, o esqueleto com o desenho da página (canvas "Estados da Faísca, parte 2"). */
+export default function CourseLoading() {
+  return <EsqueletoDaFaixa pagina="curso" padrao={<CourseLoadingPadrao />} />
 }

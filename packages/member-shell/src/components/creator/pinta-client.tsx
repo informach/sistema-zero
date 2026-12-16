@@ -32,6 +32,7 @@ import {
 import { recordPintaImageExport } from '../../lib/pinta-image-export'
 import { pintaRecoveryHelpFor } from '../../lib/pinta-recovery-help'
 import { PINTA_WORKSHOP_CAPABILITIES } from '../../lib/pinta-workshop-capabilities'
+import { NaoAbriuDaFaixa } from '../estados/estados-da-faixa'
 import { EMBEDDED_APP_FRAME, EmbeddedAppLoadingBody } from './embedded-app-loading'
 import { useFocusMode } from './focus-mode'
 import { PensaMissionBlocked } from './pensa-mission-blocked'
@@ -442,23 +443,29 @@ export function PintaClient({
           onBackToPlan={() => router.push(`/pensa?plano=${encodeURIComponent(handoff.project.id)}`)}
         />
       ) : current?.status === 'error' ? (
-        <div className="grid flex-1 place-items-center p-6 text-center">
-          <div className="flex max-w-sm flex-col items-center gap-3">
-            <p className="font-semibold">Não consegui carregar o Pinta.</p>
-            <button
-              type="button"
-              onClick={() => setAttempt((value) => value + 1)}
-              className="inline-flex min-h-11 items-center gap-2 rounded-full bg-primary px-4 font-bold text-primary-foreground"
-            >
-              <RefreshCw className="size-4" /> Tentar de novo
-            </button>
-          </div>
-        </div>
+        <NaoAbriuDaFaixa
+          ferramenta="pinta"
+          tentarDeNovo={() => setAttempt((value) => value + 1)}
+          padrao={
+            <div className="grid flex-1 place-items-center p-6 text-center">
+              <div className="flex max-w-sm flex-col items-center gap-3">
+                <p className="font-semibold">Não consegui carregar o Pinta.</p>
+                <button
+                  type="button"
+                  onClick={() => setAttempt((value) => value + 1)}
+                  className="inline-flex min-h-11 items-center gap-2 rounded-full bg-primary px-4 font-bold text-primary-foreground"
+                >
+                  <RefreshCw className="size-4" /> Tentar de novo
+                </button>
+              </div>
+            </div>
+          }
+        />
       ) : // Espera do brief (deep link do Pensa) e espera do pacote viram UMA só:
       // os dois fetches correm em paralelo, e mostrar dois textos diferentes em
       // sequência fazia `/pinta?missao=` ter quatro telas.
       (handoffStatus === 'loading' && !handoff) || mod === null ? (
-        <EmbeddedAppLoadingBody label="Carregando o Pinta…" />
+        <EmbeddedAppLoadingBody label="Carregando o Pinta…" ferramenta="pinta" />
       ) : (
         <>
           {/* A região viva do selo fica no HOST (sempre montada; só offline/erro falam). */}

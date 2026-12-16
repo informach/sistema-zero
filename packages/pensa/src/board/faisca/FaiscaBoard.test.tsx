@@ -308,10 +308,12 @@ describe('o quadro da Faísca', () => {
       expect(screen.queryByText('Você ainda não tem desenhos no Pinta.') !== null).toBe(true)
     })
     unmount()
+    let pedidos = 0
     const fora = {
       ...adapter(),
       pintaDrawings: {
         list: async () => {
+          pedidos += 1
           throw Error('fora do ar')
         },
         image: async () => '',
@@ -320,8 +322,12 @@ describe('o quadro da Faísca', () => {
     const second = render(<Harness start={faiscaEmptyBoard()} host={fora} />)
     choose('Onde?', 'Do Pinta')
     await waitFor(() => {
-      expect(screen.queryByText('Não consegui abrir seus desenhos agora.') !== null).toBe(true)
+      expect(screen.queryByText('Seus desenhos não vieram agora') !== null).toBe(true)
     })
+    expect(screen.queryByText('Sua história continua aqui.') !== null).toBe(true)
+    const antes = pedidos
+    fireEvent.click(screen.getByRole('button', { name: 'Tentar de novo' }))
+    await waitFor(() => expect(pedidos).toBe(antes + 1))
     second.unmount()
     render(<Harness start={faiscaEmptyBoard()} host={adapter()} />)
     fireEvent.click(screen.getByRole('button', { name: 'Pôr algo em Onde?' }))
@@ -547,7 +553,11 @@ describe('no PensaBoardApp', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Fazer no Estúdio' }))
     fireEvent.click(screen.getByRole('button', { name: 'Abrir no Estúdio' }))
     await waitFor(() => expect(screen.queryByRole('alert') !== null).toBe(true))
-    expect(screen.getByRole('alert').textContent).toContain('Não consegui abrir o Estúdio agora')
+    // A falha diz onde a ideia ficou e oferece voltar, sem pedir que a criança confira nada.
+    expect(screen.getByRole('alert').textContent).toContain('O Estúdio não abriu')
+    expect(screen.getByRole('alert').textContent).toContain('Sua ideia continua no Pensa.')
+    expect(screen.getByRole('alert').textContent).not.toContain('Confira')
+    expect(screen.queryByRole('button', { name: 'Ficar no Pensa' }) !== null).toBe(true)
     expect(opened).toEqual([
       {
         boardId: id,
@@ -566,7 +576,7 @@ describe('no PensaBoardApp', () => {
     expect(JSON.stringify(opened)).not.toContain('vovó')
 
     fail = false
-    fireEvent.click(screen.getByRole('button', { name: 'Abrir no Estúdio' }))
+    fireEvent.click(screen.getByRole('button', { name: 'Tentar de novo' }))
     await waitFor(() => expect(opened.length).toBe(2))
     await waitFor(() => expect(screen.queryByRole('dialog') === null).toBe(true))
   })

@@ -4,9 +4,9 @@ import Link from 'next/link'
 import type { CSSProperties, ReactNode } from 'react'
 import type { HomeCreation } from '@/lib/home-model'
 import { CriacaoLadrilho, FAISCA_FERRAMENTA } from '../home/faisca-home'
-import { HomeRetry } from '../home/home-retry'
 import { ToolArt } from '../tool-art'
 import { ChameUmAdulto } from './chame-um-adulto'
+import { FaiscaPedacoNaoVeio } from './faisca-estados'
 import { FAISCA_COR, FaiscaBloco, FaiscaBotao, FaiscaCabecalho, ZappyFala } from './faisca-parts'
 import { MaisCriacoes } from './mais-criacoes'
 
@@ -165,8 +165,10 @@ export function FaiscaContinuar({ criacao }: { criacao: HomeCreation }) {
   )
 }
 
-export const CRIACOES_NAO_CARREGARAM =
-  'Suas criações não carregaram agora. Elas continuam guardadas.'
+/** Parte das criações veio e parte não (estados da Faísca, 16/12/2026). */
+export const ALGUMAS_NAO_VIERAM = 'Algumas criações não vieram agora.'
+
+export const CRIACOES_NAO_CARREGARAM = 'Suas criações não vieram agora. Elas continuam guardadas.'
 
 /** A frase da primeira vez, no molde do vazio das galerias ("Ainda não tem desenho aqui"). */
 export function criacoesVazias(escolhas: number): string {
@@ -197,10 +199,7 @@ export function FaiscaMinhasCriacoes({
         Minhas criações
       </h2>
       {falhou ? (
-        <div role="status" className="kids-carta flex flex-col gap-3 p-5 md:p-6">
-          <p className="font-extrabold text-xl">{CRIACOES_NAO_CARREGARAM}</p>
-          <HomeRetry />
-        </div>
+        <FaiscaPedacoNaoVeio titulo={CRIACOES_NAO_CARREGARAM} />
       ) : criacoes.length === 0 ? (
         <div className="kids-carta flex items-center gap-5 p-6">
           <span
@@ -218,12 +217,7 @@ export function FaiscaMinhasCriacoes({
               <CriacaoLadrilho key={`${criacao.href}|${criacao.title}`} creation={criacao} />
             ))}
           />
-          {completo ? null : (
-            <div role="status" className="flex flex-wrap items-center gap-3">
-              <p className="font-bold text-lg">Algumas criações não carregaram agora.</p>
-              <HomeRetry />
-            </div>
-          )}
+          {completo ? null : <FaiscaPedacoNaoVeio titulo={ALGUMAS_NAO_VIERAM} />}
         </>
       )}
     </section>
@@ -274,7 +268,9 @@ export function FaiscaCriar({
       ? CRIACOES_NAO_CARREGARAM
       : criacoes.length === 0
         ? criacoesVazias(escolhas.length)
-        : null
+        : completo
+          ? null
+          : ALGUMAS_NAO_VIERAM
   return (
     <div className="flex flex-col gap-7 md:gap-8">
       <FaiscaCabecalho titulo="Criar" fala={falaDoCriar(fala, escolhas, recado)} extra={apoios} />

@@ -25,9 +25,11 @@ import { createPensaLessonTransport, preparePensaLessonDraft } from '../../lib/p
 import { createPensaLessonStore } from '../../lib/pensa-lesson-store'
 import type { PensaBlock, PensaStateView } from '../../lib/types'
 import { useCreatorPresentationState } from '../creator/use-creator-presentation-state'
+import { EsperaDaFaixa, NaoAbriuDaFaixa } from '../estados/estados-da-faixa'
 import {
   LessonDraftStatus,
   useLessonDraftEditor,
+  useLessonDraftRetry,
   useLessonDraftState,
 } from '../lesson-draft-status'
 import { useLessonPlayer } from '../lesson-player-context'
@@ -216,6 +218,7 @@ function PensaBlockSession({
     player?.lessonDrafts?.pensa,
   ])
 
+  const retryDraft = useLessonDraftRetry(player?.lessonDrafts, lessonId, blockId)
   const saving = useLessonDraftEditor(player?.lessonDrafts, lessonId, 'pensa', blockId, {
     async save() {
       if (readOnly) return
@@ -300,7 +303,7 @@ function PensaBlockSession({
     >
       <div className="flex flex-wrap items-center justify-end gap-2">
         <span className="mr-auto">
-          <LessonDraftStatus state={draftState} />
+          <LessonDraftStatus state={draftState} tool="pensa" onRetry={retryDraft} />
         </span>
         <LessonVideoToggle expanded={expanded} size="sm" />
         {other && !readOnly ? (
@@ -339,7 +342,22 @@ function PensaBlockSession({
       <div
         className={`min-h-96 overflow-auto rounded-2xl border border-border ${expanded || fillHeight ? 'min-h-0 flex-1' : ''}`}
       >
-        {loadError ? (
+        {loadError && !loadOutdated ? (
+          <NaoAbriuDaFaixa
+            ferramenta="pensa"
+            titulo="Seu quadro não abriu"
+            detalhe="Ele continua guardado."
+            tentarDeNovo={() => setAttempt((value) => value + 1)}
+            padrao={
+              <div role="alert" className="p-4">
+                <p>Não foi possível abrir o quadro desta aula.</p>
+                <Button variant="outline" onClick={() => setAttempt((value) => value + 1)}>
+                  Tentar novamente
+                </Button>
+              </div>
+            }
+          />
+        ) : loadError ? (
           <div role="alert" className="p-4">
             <p>
               {loadOutdated
@@ -366,10 +384,16 @@ function PensaBlockSession({
             onDirtyChange={setDirty}
           />
         ) : (
-          <div role="status" className="flex items-center gap-2 p-4">
-            <Spinner />
-            Abrindo o quadro…
-          </div>
+          <EsperaDaFaixa
+            ferramenta="pensa"
+            zappy
+            padrao={
+              <div role="status" className="flex items-center gap-2 p-4">
+                <Spinner />
+                Abrindo o quadro…
+              </div>
+            }
+          />
         )}
       </div>
       {submittedAt ? (

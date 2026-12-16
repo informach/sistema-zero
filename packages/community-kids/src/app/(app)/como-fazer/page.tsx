@@ -46,7 +46,7 @@ export default async function ComoFazerPage() {
   if (indisponivel) {
     return (
       <KidsBand tone="creme">
-        <HelpUnavailable />
+        <HelpUnavailable visual={bandVisual(band)} />
       </KidsBand>
     )
   }
