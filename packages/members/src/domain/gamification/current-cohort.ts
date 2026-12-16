@@ -26,6 +26,7 @@ export const CohortScopeSchema = z.discriminatedUnion('kind', [
   z
     .strictObject({
       kind: z.literal('ranking'),
+      monthKey: z.string().regex(/^m:\d{4}-(0[1-9]|1[012])$/),
       audience: z.enum(['kids', 'adult']),
       xpSnapshot: z.discriminatedUnion('kind', [
         z.strictObject({ kind: z.literal('capture') }).readonly(),
@@ -69,12 +70,6 @@ export const CohortCaptureSchema = z
         }
       })
       .readonly(),
-    // Só no ranking infantil. A identidade física é necessária para perguntar ao Auth
-    // pela faixa. O hash mantém a linha na revalidação, sem torná-la participante.
-    pendingBands: z
-      .array(z.strictObject({ profileId: IdentityUuidSchema, factsHash: Sha256Schema }).readonly())
-      .readonly()
-      .optional(),
     fingerprint: Sha256Schema,
   })
   .superRefine((capture, ctx) => {
@@ -199,15 +194,6 @@ export class CurrentCohortEvidence {
     if (
       capture.scope.audience !==
       (window.viewer.identity.kind === 'adult_account' ? 'adult' : 'kids')
-    )
-      return window.fail()
-    const viewer = window.viewer.identity
-    if (
-      capture.pendingBands?.length &&
-      (capture.scope.kind !== 'ranking' ||
-        capture.scope.audience !== 'kids' ||
-        viewer.kind !== 'learner_profile' ||
-        capture.pendingBands.some(({ profileId }) => profileId === viewer.profileId))
     )
       return window.fail()
     if (fingerprint !== cohortCaptureHash(body)) return window.fail()
