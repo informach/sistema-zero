@@ -902,6 +902,7 @@ function ViagemGame({
       {mode === 'still' ? null : (
         <GameButton
           label={label}
+          className="fg-viagem"
           tone={back ? 'violet' : 'green'}
           disabled={disabled || touring}
           onClick={advance}
