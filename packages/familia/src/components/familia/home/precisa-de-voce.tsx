@@ -253,7 +253,7 @@ function PrecisaDeVoceAntigo({
                 Criadores.
               </span>
               <Link
-                href={childHref(pedido.profileId, 'progresso')}
+                href={childHref(pedido.profileId, 'semana')}
                 prefetch={false}
                 className="sz-btn-outline sz-btn-sm"
               >
@@ -319,7 +319,7 @@ function linhaDe(item: PendingDecision): {
         frase: comNome(item.title, item.name),
         apoio: APARELHO_APOIO[item.action] ?? 'Abra os aparelhos da criança para decidir.',
         acao: item.action,
-        href: childHref(item.profileId, 'aparelhos'),
+        href: childHref(item.profileId, 'limites'),
       }
     case 'mural':
       return {
@@ -331,7 +331,8 @@ function linhaDe(item: PendingDecision): {
         ),
         apoio: 'Você vê a capa antes de decidir.',
         acao: 'Ver o pedido',
-        href: childHref(item.profileId, 'progresso'),
+        // A Semana da criança abre o diálogo do pedido (prancha PedidoMural).
+        href: childHref(item.profileId, 'semana', undefined, { pedido: item.pedidoId }),
       }
     case 'autorizacao':
       return {

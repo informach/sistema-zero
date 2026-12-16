@@ -151,7 +151,7 @@ export function OrderStatus({
                 Ir para as bibliotecas
               </Link>
             ) : kind === 'workshop' || kind === 'workshop-group' ? (
-              <Link className="sz-btn" href={FAMILIA_ROUTES.oficinasDaFamilia}>
+              <Link className="sz-btn" href={FAMILIA_ROUTES.fazerJunto}>
                 Ver as oficinas
               </Link>
             ) : (

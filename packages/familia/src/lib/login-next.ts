@@ -20,6 +20,8 @@ const FAMILY_RETURNS: readonly string[] = [
   '/minha-familia/duplas',
   '/minha-familia/acompanhamento',
   '/minha-familia/oficinas',
+  // Mesa da família, lote 3: as oficinas e as duplas moram em "Fazer junto".
+  '/minha-familia/fazer-junto',
   '/aprender',
   '/aprender/certificados',
   '/conta',

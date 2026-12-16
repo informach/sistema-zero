@@ -26,7 +26,7 @@ export default async function WorkshopPurchasePage({
   const buyer = await readOwnCheckout()
   const band = (
     <PageBand
-      back={{ href: FAMILIA_ROUTES.oficinasDaFamilia, label: 'Oficinas ao vivo' }}
+      back={{ href: FAMILIA_ROUTES.fazerJunto, label: 'Oficinas ao vivo' }}
       title="Comprar o ingresso"
       lead="A vaga de uma criança da família em todos os encontros da turma, sem assinar o pacote."
     />
@@ -44,7 +44,7 @@ export default async function WorkshopPurchasePage({
         <section className="sz-card flex flex-col items-start gap-3 p-6">
           <h2 className="sz-h3">{title}</h2>
           <p className="text-muted-foreground">{text}</p>
-          <Link className="sz-btn sz-btn-outline" href={FAMILIA_ROUTES.oficinasDaFamilia}>
+          <Link className="sz-btn sz-btn-outline" href={FAMILIA_ROUTES.fazerJunto}>
             Ver as oficinas
           </Link>
         </section>

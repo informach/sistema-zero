@@ -195,6 +195,20 @@ await runFamiliaComponentBrowser(
     },
   },
   async ({ page, origin, artifacts, assertFonts }) => {
+    // Os três passos (A criança, A vaga, Responsabilidade) até o formulário pronto para enviar.
+    const preencher = async (tab) => {
+      await tab.getByRole('radio', { name: /Família de Ana/ }).check()
+      await tab
+        .getByLabel('Nome completo (só a família e o certificado veem)')
+        .fill('Outra Criança')
+      await tab.getByLabel('Apelido (o que aparece para os colegas)').fill('Bia')
+      await tab.getByLabel('Data de nascimento', { exact: true }).fill('2016-01-02')
+      await tab.getByRole('button', { name: 'Continuar para o passo 2', exact: true }).click()
+      await tab.getByRole('radio', { name: /Compra da família/ }).check()
+      await tab.getByRole('button', { name: 'Continuar para o passo 3', exact: true }).click()
+      await tab.getByRole('checkbox', { name: /Li o texto acima/ }).check()
+      await tab.getByRole('checkbox', { name: /Declaro que a data/ }).check()
+    }
     const capture = async (name) => {
       await page.evaluate(() => window.scrollTo(0, 0))
       await page.screenshot({ path: join(artifacts, name), fullPage: true })
@@ -207,18 +221,30 @@ await runFamiliaComponentBrowser(
     await page.getByLabel('Nome completo (só a família e o certificado veem)').fill('Criança Teste')
     await page.getByLabel('Apelido (o que aparece para os colegas)').fill('Lia')
     await page.getByLabel('Data de nascimento', { exact: true }).fill('2017-01-02')
+    // A faixa aparece assim que a data é digitada (Mesa da família, lote 3: três passos).
+    await page.getByText(/^Faixa .+ \(\d/).waitFor()
+    await capture('passo-1-tablet.png')
+    await page.getByRole('button', { name: 'Continuar para o passo 2', exact: true }).click()
     await page.getByRole('radio', { name: /Compra da família/ }).check()
-    await page.getByRole('checkbox', { name: /Li o texto acima/ }).check()
-    await page.getByRole('checkbox', { name: /Declaro que a data/ }).check()
     // A refreshed version invalidates the old selection; reselect explicitly.
     await page.getByRole('button', { name: 'Atualizar acessos disponíveis', exact: true }).click()
     const updatedSource = page.locator(`input[value="purchase:${sourceId}:2"]`)
     await updatedSource.waitFor()
     assert.equal(
-      await page.getByRole('button', { name: 'Criar o perfil', exact: true }).isDisabled(),
+      await page
+        .getByRole('button', { name: 'Continuar para o passo 3', exact: true })
+        .isDisabled(),
       true,
     )
     await updatedSource.check()
+    await capture('passo-2-tablet.png')
+    await page.getByRole('button', { name: 'Continuar para o passo 3', exact: true }).click()
+    await page.getByRole('checkbox', { name: /Li o texto acima/ }).check()
+    assert.equal(
+      await page.getByRole('button', { name: 'Criar o perfil', exact: true }).isDisabled(),
+      true,
+    )
+    await page.getByRole('checkbox', { name: /Declaro que a data/ }).check()
     await assertFonts()
     await capture('formulario-tablet.png')
     await page.getByRole('button', { name: 'Criar o perfil', exact: true }).click()
@@ -270,24 +296,10 @@ await runFamiliaComponentBrowser(
     // A different command loses its body on reload. Absence alone cannot unlock a new form.
     uncertain = true
     await page.goto(`${origin}/minha-familia/criancas/nova`)
-    await page.getByRole('radio', { name: /Família de Ana/ }).check()
-    await page.getByLabel('Nome completo (só a família e o certificado veem)').fill('Outra Criança')
-    await page.getByLabel('Apelido (o que aparece para os colegas)').fill('Bia')
-    await page.getByLabel('Data de nascimento', { exact: true }).fill('2016-01-02')
-    await page.getByRole('radio', { name: /Compra da família/ }).check()
-    await page.getByRole('checkbox', { name: /Li o texto acima/ }).check()
-    await page.getByRole('checkbox', { name: /Declaro que a data/ }).check()
+    await preencher(page)
     const otherTab = await page.context().newPage()
     await otherTab.goto(`${origin}/minha-familia/criancas/nova`)
-    await otherTab.getByRole('radio', { name: /Família de Ana/ }).check()
-    await otherTab
-      .getByLabel('Nome completo (só a família e o certificado veem)')
-      .fill('Outra Criança')
-    await otherTab.getByLabel('Apelido (o que aparece para os colegas)').fill('Bia')
-    await otherTab.getByLabel('Data de nascimento', { exact: true }).fill('2016-01-02')
-    await otherTab.getByRole('radio', { name: /Compra da família/ }).check()
-    await otherTab.getByRole('checkbox', { name: /Li o texto acima/ }).check()
-    await otherTab.getByRole('checkbox', { name: /Declaro que a data/ }).check()
+    await preencher(otherTab)
     // Hold the real browser lock, queue both ready forms, then release them.
     await page.evaluate(() => {
       void navigator.locks.request(

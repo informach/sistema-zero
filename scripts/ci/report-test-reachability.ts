@@ -37,8 +37,8 @@ export const memberScopes: readonly ReachabilityScope[] = [
     name: 'familia',
     packageRoot: join(repositoryRoot, 'packages/familia'),
     criticalFiles: [
-      'app/(app)/minha-familia/_components/child-progress.tsx',
-      'app/(app)/minha-familia/crianca/[id]/child-client.tsx',
+      'components/familia/crianca/crianca-pagina.tsx',
+      'server/crianca.ts',
       'app/(app)/minha-familia/parents-client.tsx',
       'server/family-access.ts',
     ],

@@ -252,7 +252,7 @@ describe('ingresso da oficina: a compra', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Reservar a vaga' }))
     expect(await screen.findByText('Esta turma já está completa.')).toBeTruthy()
     expect(screen.getByRole('link', { name: 'Voltar às oficinas' }).getAttribute('href')).toBe(
-      '/minha-familia/oficinas',
+      '/minha-familia/fazer-junto',
     )
     expect(posts('/api/familia/conta/oficinas/pedido')).toHaveLength(0)
   })

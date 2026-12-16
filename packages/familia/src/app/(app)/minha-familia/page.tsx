@@ -27,8 +27,8 @@ export default async function ParentsPage({
     params.child &&
     profilesRes.value.some((entry) => parentDirectoryProfileId(entry) === params.child)
   )
-    redirect(childHref(params.child, 'aparelhos', studentDestination))
-  // Redesenho do Realizador (12/12/2026): Resumo e Crianças viram uma tela só. O endereço da área
-  // mostra as crianças, com o que precisa da atenção no alto (`criancas/page.tsx`).
+    redirect(childHref(params.child, 'limites', studentDestination))
+  // Mesa da família, lote 3 (16/12/2026): a visão geral (`criancas/page.tsx`) é a mesma tela nos
+  // dois endereços.
   return FamilyPage({ searchParams: Promise.resolve({ aluno: params.aluno }) })
 }

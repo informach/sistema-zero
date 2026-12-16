@@ -136,7 +136,7 @@ await runFamiliaComponentBrowser(
         })
       }
     }
-    await page.goto(`${base}/minha-familia/duplas`)
+    await page.goto(`${base}/minha-familia/fazer-junto`)
     await page.getByRole('button', { name: 'Ver atividades das duas', exact: true }).click()
     await page.getByRole('button', { name: 'Biblioteca de jogos', exact: true }).click()
     await page.getByRole('radio', { name: /Regra que muda o jogo/ }).check()

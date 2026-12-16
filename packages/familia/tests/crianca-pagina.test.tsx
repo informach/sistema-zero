@@ -1,0 +1,418 @@
+import { afterEach, describe, expect, mock, test } from 'bun:test'
+import { cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react'
+import * as navigation from 'next/navigation'
+import { FALHOU } from '../src/lib/home-data'
+import type { ProfileView } from '../src/lib/types'
+import { guardaDoTheo, PEDIDO, paginaDoTheo, THEO } from './fixtures/crianca-pagina'
+
+// O roteador da prova: o registro de módulos do Bun é um só e outros arquivos trocam o
+// `next/navigation`; este também troca, com o `refresh` que conta as releituras.
+let refreshes = 0
+mock.module('next/navigation', () => ({
+  ...navigation,
+  usePathname: () => `/minha-familia/crianca/${THEO}`,
+  useSearchParams: () => new URLSearchParams(),
+  useRouter: () => ({
+    back() {},
+    forward() {},
+    push() {},
+    replace() {},
+    prefetch() {},
+    refresh: () => {
+      refreshes += 1
+    },
+  }),
+}))
+const { CriancaPaginaView } = await import('../src/components/familia/crianca/crianca-pagina')
+
+/**
+ * A página da criança (Mesa da família, lote 3): o cabeçalho, as quatro abas e cada aba com o que
+ * o servidor leu. Quem acompanha sem todas as permissões vê só o que a guarda alcança; leitura
+ * que falhou diz "Não deu para ler agora", nunca zero.
+ */
+const originalFetch = globalThis.fetch
+type Chamada = { url: string; method: string; body: unknown }
+function install(handler: (chamada: Chamada) => Response = () => Response.json({})) {
+  const chamadas: Chamada[] = []
+  globalThis.fetch = Object.assign(
+    async (input: RequestInfo | URL, init?: RequestInit) => {
+      const chamada = {
+        url: String(input),
+        method: init?.method ?? 'GET',
+        body: init?.body ? JSON.parse(String(init.body)) : null,
+      }
+      chamadas.push(chamada)
+      return handler(chamada)
+    },
+    { preconnect: originalFetch.preconnect },
+  )
+  return chamadas
+}
+afterEach(() => {
+  cleanup()
+  globalThis.fetch = originalFetch
+})
+
+const abas = () =>
+  within(screen.getByRole('navigation', { name: 'Partes da página de Theo' }))
+    .getAllByRole('link')
+    .map((link) => ({
+      texto: link.textContent,
+      href: link.getAttribute('href'),
+      atual: link.getAttribute('aria-current') === 'page',
+    }))
+
+describe('o cabeçalho e as abas', () => {
+  test('o caminho, a faixa, a próxima faixa e as quatro abas com o número das autorizações', () => {
+    install()
+    render(<CriancaPaginaView pagina={paginaDoTheo()} />)
+    const caminho = screen.getByRole('navigation', { name: 'Caminho' })
+    expect(within(caminho).getByRole('link', { name: 'Minha família' }).getAttribute('href')).toBe(
+      '/minha-familia/criancas',
+    )
+    expect(screen.getByRole('heading', { level: 1, name: 'Theo' })).toBeTruthy()
+    expect(screen.getByText(/Passa para a faixa Construtor/)).toBeTruthy()
+    expect(abas()).toEqual([
+      { texto: 'Semana', href: `/minha-familia/crianca/${THEO}`, atual: true },
+      {
+        texto: 'LimitesLimites e aparelhos',
+        href: `/minha-familia/crianca/${THEO}?aba=limites`,
+        atual: false,
+      },
+      {
+        texto: 'Autorizações1 esperando sua decisão',
+        href: `/minha-familia/crianca/${THEO}?aba=autorizacoes`,
+        atual: false,
+      },
+      { texto: 'Perfil', href: `/minha-familia/crianca/${THEO}?aba=perfil`, atual: false },
+    ])
+    expect(screen.getByRole('button', { name: /Abrir o Kids de Theo/ })).toBeTruthy()
+  })
+
+  test('quem só acompanha (sem decidir nem organizar) vê a Semana e o Perfil', () => {
+    install()
+    render(
+      <CriancaPaginaView
+        pagina={paginaDoTheo({ guarda: guardaDoTheo('companion', ['read_progress']) })}
+      />,
+    )
+    expect(abas().map((aba) => aba.texto)).toEqual(['Semana', 'Perfil'])
+    expect(screen.getByText(/Você acompanha como responsável/)).toBeTruthy()
+    // Sem decidir: nem os pedidos do Mural nem o limite do dia.
+    expect(screen.queryByText('Pedidos do Mural') === null).toBe(true)
+  })
+
+  test('quem só organiza abre direto em Limites e aparelhos, só com os aparelhos', () => {
+    install()
+    render(
+      <CriancaPaginaView
+        pagina={paginaDoTheo({ guarda: guardaDoTheo('companion', ['organize_activities']) })}
+      />,
+    )
+    expect(abas().map((aba) => [aba.texto, aba.atual])).toEqual([
+      ['LimitesLimites e aparelhos', true],
+      ['Perfil', false],
+    ])
+    expect(screen.getByRole('heading', { name: 'Aparelhos' })).toBeTruthy()
+    expect(screen.queryByRole('heading', { name: 'Tempo por dia' }) === null).toBe(true)
+    expect(screen.queryByRole('heading', { name: 'No Arquipélago' }) === null).toBe(true)
+    expect(screen.getByText(/ficam com quem decide pela criança/)).toBeTruthy()
+  })
+
+  test('perfil antigo sem data: o aviso leva à aba Perfil', () => {
+    install()
+    const pagina = paginaDoTheo()
+    render(
+      <CriancaPaginaView
+        pagina={{
+          ...pagina,
+          origem: {
+            kind: 'legado',
+            profile: { ...(pagina.origem.profile as ProfileView), birthDate: null },
+          },
+        }}
+      />,
+    )
+    expect(screen.getByRole('link', { name: 'Informar a data' }).getAttribute('href')).toBe(
+      `/minha-familia/crianca/${THEO}?aba=perfil`,
+    )
+  })
+})
+
+describe('a aba Semana', () => {
+  test('o que contou, praticou, jogos, testes, para conversar, trilha, tempo e total', () => {
+    install()
+    render(<CriancaPaginaView pagina={paginaDoTheo()} />)
+    expect(screen.getByRole('heading', { name: 'O que contou nas aulas' })).toBeTruthy()
+    expect(screen.getByText('“Troquei a cor da chave porque ninguém achava ela.”')).toBeTruthy()
+    expect(screen.getByText('falado')).toBeTruthy()
+    expect(screen.getByText('Desenhou na aula.')).toBeTruthy()
+    expect(screen.getByRole('img', { name: 'Desenho de Theo · O primeiro achado' })).toBeTruthy()
+    expect(screen.getByRole('heading', { name: 'Praticou nesta semana' })).toBeTruthy()
+    expect(screen.getByRole('heading', { name: 'Jogos publicados nesta semana' })).toBeTruthy()
+    expect(screen.getAllByText('Esconde-esconde no jardim', { selector: 'b' }).length).toBe(2)
+    expect(screen.getByText('A porta não abria com a chave', { selector: 'td' })).toBeTruthy()
+    expect(screen.getAllByText('Se confirmou').length).toBeGreaterThan(0)
+    expect(screen.getByText('Que ideia você quis colocar neste jogo?')).toBeTruthy()
+    expect(screen.getByRole('heading', { name: 'Tempo nesta semana' })).toBeTruthy()
+    expect(screen.getByRole('heading', { name: 'No total' })).toBeTruthy()
+    expect(screen.getByText(/Últimos 7 dias · de 9 a 15 de dezembro/)).toBeTruthy()
+    // O pedido do Mural espera em "Precisa de você".
+    expect(screen.getByRole('heading', { name: 'Pedidos do Mural' })).toBeTruthy()
+  })
+
+  test('o link de "Precisa de você" abre o pedido do Mural no diálogo', () => {
+    install()
+    render(<CriancaPaginaView pagina={paginaDoTheo({ pedido: PEDIDO })} />)
+    const dialog = screen.getByRole('dialog', {
+      name: 'Theo quer mostrar um jogo no Mural dos Criadores',
+    })
+    expect(dialog.textContent).toContain('Theo Veloz')
+  })
+
+  test('a semana que falhou não vira zero, e o "Tentar de novo" relê a página', () => {
+    install()
+    const pagina = paginaDoTheo()
+    const semana = pagina.semana
+    if (!semana) throw new Error('semana ausente')
+    render(
+      <CriancaPaginaView
+        pagina={{
+          ...pagina,
+          semana: { ...semana, painel: FALHOU, notas: FALHOU, uso: FALHOU },
+        }}
+      />,
+    )
+    expect(screen.getByText(/A semana de Theo não carregou/)).toBeTruthy()
+    expect(screen.queryByRole('heading', { name: 'Praticou nesta semana' }) === null).toBe(true)
+    expect(screen.queryByRole('heading', { name: 'No total' }) === null).toBe(true)
+    expect(screen.getAllByText('Não deu para ler agora').length).toBeGreaterThan(1)
+    const antes = refreshes
+    fireEvent.click(screen.getAllByRole('button', { name: 'Tentar de novo' })[0] as HTMLElement)
+    expect(refreshes).toBe(antes + 1)
+  })
+
+  test('com escola: o filtro Em casa | Na escola e a parte da escola no lugar da semana', () => {
+    install(() => Response.json({ threads: [] }))
+    const escola = { enrollments: [] } as never
+    const { unmount } = render(<CriancaPaginaView pagina={paginaDoTheo({ escola })} />)
+    const filtro = screen.getByRole('navigation', { name: 'Onde Theo praticou' })
+    expect(
+      within(filtro)
+        .getAllByRole('link')
+        .map((link) => [
+          link.textContent,
+          link.getAttribute('href'),
+          link.getAttribute('aria-current'),
+        ]),
+    ).toEqual([
+      ['Em casa', `/minha-familia/crianca/${THEO}`, 'page'],
+      ['Na escola', `/minha-familia/crianca/${THEO}?onde=escola`, null],
+    ])
+    expect(
+      screen.getByText(/junta o que Theo faz em casa e as aulas feitas no tablet/),
+    ).toBeTruthy()
+    unmount()
+    render(<CriancaPaginaView pagina={paginaDoTheo({ escola, onde: 'escola' })} />)
+    expect(screen.queryByRole('heading', { name: 'O que contou nas aulas' }) === null).toBe(true)
+  })
+})
+
+describe('a aba Limites e aparelhos', () => {
+  test('tempo por dia, aparelhos, No Arquipélago e as chaves, sem ler de novo no navegador', () => {
+    const chamadas = install()
+    render(<CriancaPaginaView pagina={paginaDoTheo({ aba: 'limites' })} />)
+    expect(screen.getByRole('heading', { name: 'Tempo por dia' })).toBeTruthy()
+    expect(screen.getByRole('button', { name: '1 h 30' }).getAttribute('aria-pressed')).toBe('true')
+    expect(screen.getByRole('heading', { name: 'Aparelhos' })).toBeTruthy()
+    expect(screen.getByRole('cell', { name: /Notebook da sala/ })).toBeTruthy()
+    expect(screen.getByRole('heading', { name: 'No Arquipélago' })).toBeTruthy()
+    expect(screen.getByRole('switch', { name: /Visitas de Sofia/ })).toBeTruthy()
+    expect(screen.getByRole('heading', { name: 'Conversas e participação' })).toBeTruthy()
+    expect(chamadas).toEqual([])
+  })
+
+  test('No Arquipélago grava as três escolhas desta criança com o perfil', async () => {
+    const chamadas = install((chamada) => Response.json(chamada.body ?? {}))
+    render(<CriancaPaginaView pagina={paginaDoTheo({ aba: 'limites' })} />)
+    const fotos = screen.getByRole('switch', { name: /Fotos no Clube/ })
+    fireEvent.click(fotos)
+    await waitFor(() => expect(chamadas.length).toBe(1))
+    expect(chamadas[0]).toEqual({
+      url: '/api/familia/arquipelago/permissoes',
+      method: 'PUT',
+      body: {
+        visitasDeIrmaos: true,
+        visitasDeOutrasCriancas: false,
+        fotosNoClube: true,
+        perfilId: THEO,
+      },
+    })
+    expect(fotos.getAttribute('aria-checked')).toBe('true')
+  })
+
+  test('No Arquipélago que não gravou volta atrás e avisa', async () => {
+    install(() => Response.json({}, { status: 503 }))
+    render(<CriancaPaginaView pagina={paginaDoTheo({ aba: 'limites' })} />)
+    const outras = screen.getByRole('switch', { name: /Visitas de outras crianças/ })
+    fireEvent.click(outras)
+    expect((await screen.findByRole('alert')).textContent).toContain('A escolha de antes')
+    expect(outras.getAttribute('aria-checked')).toBe('false')
+  })
+
+  test('com o serviço que ainda não grava por criança, a escolha é da família e a tela diz', async () => {
+    const chamadas = install((chamada) => Response.json(chamada.body ?? {}))
+    const pagina = paginaDoTheo({ aba: 'limites' })
+    const limites = pagina.limites
+    if (limites?.arquipelago?.state !== 'ok') throw new Error('arquipélago ausente')
+    render(
+      <CriancaPaginaView
+        pagina={{
+          ...pagina,
+          limites: {
+            ...limites,
+            arquipelago: {
+              state: 'ok',
+              value: { ...limites.arquipelago.value, porCrianca: false },
+            },
+          },
+        }}
+      />,
+    )
+    expect(screen.getByText(/valem para todas as crianças da família/)).toBeTruthy()
+    fireEvent.click(screen.getByRole('switch', { name: /Fotos no Clube/ }))
+    await waitFor(() => expect(chamadas.length).toBe(1))
+    expect(chamadas[0]?.body).toEqual({
+      visitasDeIrmaos: true,
+      visitasDeOutrasCriancas: false,
+      fotosNoClube: true,
+    })
+  })
+
+  test('jogo fechado e leitura que falhou não inventam escolhas', () => {
+    install()
+    const pagina = paginaDoTheo({ aba: 'limites' })
+    const limites = pagina.limites
+    if (!limites) throw new Error('limites ausentes')
+    const fechado = render(
+      <CriancaPaginaView
+        pagina={{ ...pagina, limites: { ...limites, arquipelago: { state: 'fechado' } } }}
+      />,
+    )
+    expect(screen.getByText(/ainda não abriu para a sua família/)).toBeTruthy()
+    expect(screen.queryByRole('switch', { name: /Fotos no Clube/ }) === null).toBe(true)
+    fechado.unmount()
+    render(
+      <CriancaPaginaView
+        pagina={{ ...pagina, limites: { ...limites, arquipelago: FALHOU, aparelhos: FALHOU } }}
+      />,
+    )
+    expect(screen.getByText('As visitas e as fotos continuam como estavam.')).toBeTruthy()
+    expect(screen.getByText(/Os aparelhos autorizados continuam entrando/)).toBeTruthy()
+  })
+})
+
+describe('a aba Autorizações', () => {
+  test('"Precisa de você" com o antes e o agora, a lista e quem vê o quê', () => {
+    install()
+    render(<CriancaPaginaView pagina={paginaDoTheo({ aba: 'autorizacoes' })} />)
+    expect(
+      screen.getByRole('heading', { name: 'Publicar no Mural dos Criadores mudou' }),
+    ).toBeTruthy()
+    expect(screen.getAllByText('Aguardando sua decisão').length).toBeGreaterThan(0)
+    // O parágrafo que entrou na versão nova vem em negrito, com "(novo)" para o leitor de tela.
+    const novo = screen.getByText('Cada jogo passa antes pelo seu pedido de aprovação.', {
+      selector: 'b',
+    })
+    expect(novo.textContent).toContain('(novo)')
+    expect(screen.getByRole('heading', { name: 'Tudo o que Theo pode fazer' })).toBeTruthy()
+    expect(screen.getByText('Decisão de outro responsável', { exact: false })).toBeTruthy()
+    const quem = screen.getByRole('heading', { name: 'Quem vê o quê' }).closest('section')
+    expect(quem?.textContent).toContain('Rafael')
+    expect(quem?.textContent).toContain('Não decide autorizações.')
+    expect(quem?.textContent).toContain('Hoje não entra na área de Theo')
+  })
+
+  test('os filtros mostram só as linhas daquele estado', () => {
+    install()
+    render(<CriancaPaginaView pagina={paginaDoTheo({ aba: 'autorizacoes' })} />)
+    const grupo = screen.getByRole('group', { name: 'Mostrar' })
+    const botoes = within(grupo).getAllByRole('button')
+    expect(botoes.length).toBeGreaterThan(1)
+    const lista = () =>
+      screen
+        .getByRole('heading', { name: 'Tudo o que Theo pode fazer' })
+        .closest('section')
+        ?.querySelectorAll('li').length ?? 0
+    const todas = lista()
+    fireEvent.click(botoes[1] as HTMLElement)
+    expect(botoes[1]?.getAttribute('aria-pressed')).toBe('true')
+    expect(lista() < todas).toBe(true)
+  })
+
+  test('"Ler e decidir" abre o cartão da autorização num diálogo e relê ao fechar', async () => {
+    const chamadas = install(() => Response.json({}, { status: 503 }))
+    render(<CriancaPaginaView pagina={paginaDoTheo({ aba: 'autorizacoes' })} />)
+    fireEvent.click(screen.getByRole('button', { name: 'Ler e decidir' }))
+    expect(screen.getByRole('dialog', { name: 'Publicar no Mural dos Criadores' })).toBeTruthy()
+    const fechar = screen.getAllByRole('button', { name: 'Fechar' })
+    fireEvent.click(fechar[0] as HTMLElement)
+    await waitFor(() =>
+      expect(chamadas.some((chamada) => chamada.url.endsWith('/consents/overview'))).toBe(true),
+    )
+    // A releitura que falhou mantém a lista que já estava na tela.
+    expect(screen.getByRole('heading', { name: 'Tudo o que Theo pode fazer' })).toBeTruthy()
+  })
+
+  test('a lista que não deu para ler oferece ler de novo, sem fingir lista vazia', async () => {
+    const pagina = paginaDoTheo({ aba: 'autorizacoes' })
+    const autorizacoes = pagina.autorizacoes
+    if (!autorizacoes) throw new Error('autorizações ausentes')
+    const chamadas = install(() => Response.json({}, { status: 503 }))
+    render(
+      <CriancaPaginaView
+        pagina={{ ...pagina, autorizacoes: { ...autorizacoes, visao: FALHOU } }}
+      />,
+    )
+    expect(screen.getByText('As autorizações continuam como estavam.')).toBeTruthy()
+    expect(screen.queryByText('Nenhuma autorização para decidir agora.') === null).toBe(true)
+    fireEvent.click(screen.getByRole('button', { name: 'Tentar de novo' }))
+    await waitFor(() => expect(chamadas.length).toBe(1))
+  })
+})
+
+describe('a aba Perfil', () => {
+  test('os dados, a faixa com as vizinhas, a escola e a vaga', () => {
+    install(() => Response.json({}, { status: 404 }))
+    render(<CriancaPaginaView pagina={paginaDoTheo({ aba: 'perfil' })} />)
+    expect(screen.getByRole('heading', { name: 'Dados de Theo' })).toBeTruthy()
+    expect(
+      screen.getByRole('heading', { name: /Por que Theo está na faixa Explorador/ }),
+    ).toBeTruthy()
+    const faixas = screen.getByRole('list', { name: 'Faixas' })
+    expect(within(faixas).getAllByRole('listitem').length).toBe(3)
+    expect(screen.getByText(/passa para a faixa/)).toBeTruthy()
+    expect(screen.getByText('Sem escola ligada')).toBeTruthy()
+    expect(
+      screen.getByRole('link', { name: 'Tenho um bilhete: usar o código' }).getAttribute('href'),
+    ).toBe('/bilhete')
+    expect(screen.getByRole('link', { name: /Ver as vagas/ }).getAttribute('href')).toBe(
+      `/minha-familia/crianca/${THEO}/acessos`,
+    )
+  })
+
+  test('quem só acompanha vê o próprio acompanhamento, sem editar nem excluir', () => {
+    install()
+    render(
+      <CriancaPaginaView
+        pagina={paginaDoTheo({
+          aba: 'perfil',
+          guarda: guardaDoTheo('companion', ['read_progress', 'communicate']),
+        })}
+      />,
+    )
+    expect(screen.getByRole('heading', { name: 'Seu acompanhamento' })).toBeTruthy()
+    expect(screen.queryByRole('link', { name: /Ver as vagas/ }) === null).toBe(true)
+    expect(screen.queryByText(/Quer só parar por um tempo/) === null).toBe(true)
+  })
+})

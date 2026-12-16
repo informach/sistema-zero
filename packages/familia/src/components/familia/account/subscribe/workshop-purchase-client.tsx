@@ -296,7 +296,7 @@ function WorkshopPurchase({
         ) : children.children.length === 0 ? (
           <div className="flex flex-col items-start gap-3">
             <p>Cadastre a criança antes de comprar o ingresso.</p>
-            <Link className="sz-btn sz-btn-outline" href="/minha-familia/nova-crianca">
+            <Link className="sz-btn sz-btn-outline" href={FAMILIA_ROUTES.novaCrianca}>
               Cadastrar uma criança
             </Link>
           </div>
@@ -354,7 +354,7 @@ function WorkshopPurchase({
       {quoteState.kind === 'error' ? (
         <section className="sz-card flex flex-col items-start gap-3 p-6">
           <p role="alert">{quoteState.message}</p>
-          <Link className="sz-btn sz-btn-outline" href={FAMILIA_ROUTES.oficinasDaFamilia}>
+          <Link className="sz-btn sz-btn-outline" href={FAMILIA_ROUTES.fazerJunto}>
             Voltar às oficinas
           </Link>
         </section>

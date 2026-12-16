@@ -42,16 +42,19 @@ describe('aba Limites: a chave do Clube dos Criadores', () => {
     const chave = await screen.findByRole('switch', {
       name: /Deixar Gabriel participar do Clube dos Criadores/,
     })
-    expect((chave as HTMLInputElement).checked).toBe(true)
+    expect(chave.getAttribute('aria-checked') === 'true').toBe(true)
     expect(document.body.textContent).toContain(
-      'Desligada, Gabriel não vê o Clube nem escreve nele. O que Gabriel já escreveu continua lá.',
+      'Ligado: Gabriel lê e reage às criações de outras crianças.',
     )
     fireEvent.click(chave)
     await waitFor(() => expect(calls.some((call) => call.init?.method === 'PUT')).toBe(true))
     const put = calls.find((call) => call.init?.method === 'PUT')
     expect(put?.url).toBe(`/api/familia/children/${PERFIL}/controls`)
     expect(JSON.parse(String(put?.init?.body))).toEqual({ clube: false })
-    await waitFor(() => expect((chave as HTMLInputElement).checked === false).toBe(true))
+    await waitFor(() => expect(chave.getAttribute('aria-checked') === 'false').toBe(true))
+    expect(document.body.textContent).toContain(
+      'Desligado: Gabriel não vê o Clube nem escreve nele. O que já escreveu continua lá.',
+    )
   })
 
   test('desligada na leitura aparece desligada; se não gravar, volta ao que era', async () => {
@@ -62,9 +65,9 @@ describe('aba Limites: a chave do Clube dos Criadores', () => {
     )
     render(<ChildLimits profileId={PERFIL} name="Gabriel" />)
     const chave = await screen.findByRole('switch', { name: /participar do Clube dos Criadores/ })
-    expect((chave as HTMLInputElement).checked).toBe(false)
+    expect(chave.getAttribute('aria-checked') === 'true').toBe(false)
     fireEvent.click(chave)
-    await waitFor(() => expect((chave as HTMLInputElement).disabled === false).toBe(true))
-    expect((chave as HTMLInputElement).checked).toBe(false)
+    await waitFor(() => expect((chave as HTMLButtonElement).disabled === false).toBe(true))
+    expect(chave.getAttribute('aria-checked') === 'true').toBe(false)
   })
 })

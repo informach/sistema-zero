@@ -1,0 +1,288 @@
+import assert from 'node:assert/strict'
+import { dirname, join, resolve } from 'node:path'
+import { fileURLToPath, pathToFileURL } from 'node:url'
+import { runFamiliaComponentBrowser } from './fixtures/familia-component-browser.mjs'
+
+// A página da criança da Mesa da família (lote 3), com o CSS e as fontes reais, a 1440 e a 390 px:
+// as quatro abas (Semana, Limites e aparelhos, Autorizações, Perfil) e os três diálogos (entregar
+// o aparelho, o pedido do Mural e autorizar um aparelho). Confere o cabeçalho na cor da faixa, a
+// aba aberta marcada, o número de autorizações esperando, que nada da aba fechada é lido no
+// navegador e a página sem rolagem para o lado a 390. As fotos ficam em
+// `.cache/familia-mesa/crianca/`, ao lado das fotos das pranchas abertas no mesmo navegador.
+const THEO = '44444444-aaaa-4444-8444-444444444444'
+const PEDIDO = '88888888-aaaa-4888-8888-888888888888'
+const TELAS = resolve(
+  dirname(fileURLToPath(import.meta.url)),
+  '../../../docs/propostas/familia-mesa-2026-12-15/telas',
+)
+const PRANCHAS = [
+  ['CriancaSemana', 1440],
+  ['CriancaLimites', 1440],
+  ['CriancaAparelhos', 1440],
+  ['CriancaAutorizacoes', 1440],
+  ['CriancaPerfil', 1440],
+  ['EntregarAparelho', 1440],
+  ['PedidoMural', 1440],
+  ['FamiliaCelular', 390],
+]
+
+/** A página não rola para o lado; se rolar, diz quem passou da janela. */
+async function semRolagemLateral(page, onde) {
+  const { cabe, largura, quem } = await page.evaluate(() => {
+    const janela = window.innerWidth
+    const quem = []
+    for (const el of document.querySelectorAll('body *')) {
+      const rect = el.getBoundingClientRect()
+      if (rect.width > 0 && rect.right > janela + 1 && quem.length < 5) {
+        let pai = el.parentElement
+        let rola = false
+        while (pai) {
+          const style = getComputedStyle(pai)
+          if (style.overflowX === 'auto' || style.overflowX === 'scroll') rola = true
+          pai = pai.parentElement
+        }
+        if (!rola) quem.push(`${el.tagName.toLowerCase()}.${el.className}`.slice(0, 120))
+      }
+    }
+    return {
+      cabe: document.documentElement.scrollWidth <= janela,
+      largura: document.documentElement.scrollWidth,
+      quem,
+    }
+  })
+  assert.equal(cabe, true, `${onde}: a página rola para o lado (${largura}px): ${quem.join(' | ')}`)
+}
+
+/**
+ * Nenhum texto da página abaixo de 15 px (a raiz é 18 px: 0,85rem). As etiquetas e os sobretítulos
+ * (`sz-tag`, `sz-chip`, `sz-kicker` e o título das colunas da `sz-tabela`) são as peças da moldura do lote 1, com a medida da prancha.
+ */
+async function letraMinima(page, onde) {
+  const pequenos = await page.evaluate(() => {
+    const achados = []
+    const main = document.querySelector('main') ?? document.body
+    const walker = document.createTreeWalker(main, NodeFilter.SHOW_TEXT)
+    while (walker.nextNode()) {
+      const node = walker.currentNode
+      const el = node.parentElement
+      if (!el || !node.textContent?.trim()) continue
+      if (
+        el.closest(
+          '.sr-only, [aria-hidden="true"], svg, .sz-tag, .sz-chip, .sz-kicker, .sz-tabela th',
+        )
+      )
+        continue
+      const style = getComputedStyle(el)
+      if (style.display === 'none' || style.visibility === 'hidden') continue
+      const rect = el.getBoundingClientRect()
+      if (rect.width === 0 || rect.height === 0) continue
+      const size = Number.parseFloat(style.fontSize)
+      if (size < 14.9 && achados.length < 5)
+        achados.push(`${size}px "${node.textContent.trim().slice(0, 40)}"`)
+    }
+    return achados
+  })
+  assert.deepEqual(pequenos, [], `${onde}: letra abaixo de 15 px`)
+}
+
+/** O cabeçalho da criança no tom da faixa (o suave da parte), com a bolinha na cor da faixa. */
+async function cabecalhoNaCorDaFaixa(page, onde) {
+  const [fundo, suave, bolinha, faixa] = await page
+    .locator('.sz-page.sz-crianca')
+    .evaluate((pagina) => {
+      const cabecalho = pagina.querySelector('h1')?.closest('.rounded-\\[20px\\]')
+      const probe = document.createElement('div')
+      probe.style.background = 'var(--parte-suave)'
+      probe.style.color = 'var(--parte)'
+      pagina.append(probe)
+      const valores = [getComputedStyle(probe).backgroundColor, getComputedStyle(probe).color]
+      probe.remove()
+      const avatar = pagina.querySelector('.sz-av')
+      return [
+        cabecalho ? getComputedStyle(cabecalho).backgroundColor : null,
+        valores[0],
+        avatar ? getComputedStyle(avatar).backgroundColor : null,
+        valores[1],
+      ]
+    })
+  assert.equal(fundo, suave, `${onde}: o cabeçalho no tom suave da faixa`)
+  assert.equal(bolinha, faixa, `${onde}: a bolinha na cor da faixa`)
+}
+
+const pedidos = []
+await runFamiliaComponentBrowser(
+  {
+    entry: 'tests/fixtures/mesa-crianca-browser.tsx',
+    cache: 'familia-mesa',
+    artifacts: 'crianca',
+    sessionId: '77777777-aaaa-4777-8777-777777777777',
+    async api(request, url, send) {
+      pedidos.push(`${request.method} ${url.pathname}`)
+      // A moldura lê o número de decisões e os recados.
+      if (url.pathname === '/api/familia/pendencias') return send({ count: 3, items: [] })
+      if (url.pathname.includes('unread')) return send({ count: 1 })
+      // O Perfil abre o editor com a leitura canônica do cadastro.
+      if (url.pathname === `/api/familia/children/${THEO}/cadastro`)
+        return send({ kind: 'legacy_profile', profileId: THEO })
+      // Autorizar um aparelho: o código e a lista de novo.
+      if (url.pathname === '/api/study/grants' && request.method === 'POST')
+        return send({
+          code: 'R4K7P2',
+          codeExpiresAt: new Date(Date.now() + 10 * 60_000).toISOString(),
+        })
+      if (url.pathname === '/api/study/grants') return send({ grants: [], pinRequired: false })
+      return send({ error: { code: 'NOT_FOUND' } }, 404)
+    },
+  },
+  async ({ page, origin, artifacts, assertFonts }) => {
+    const base = `${origin}/minha-familia/crianca/${THEO}`
+    let fontes = false
+    for (const largura of [1440, 390]) {
+      await page.setViewportSize({ width: largura, height: largura === 390 ? 844 : 1000 })
+      const abrir = async (consulta, onde) => {
+        pedidos.length = 0
+        await page.goto(`${base}${consulta}`)
+        await page.getByRole('heading', { level: 1, name: 'Theo' }).waitFor()
+        if (!fontes) {
+          await assertFonts()
+          fontes = true
+        }
+        await cabecalhoNaCorDaFaixa(page, onde)
+        const abas = page.getByRole('navigation', { name: 'Partes da página de Theo' })
+        assert.equal(await abas.getByRole('link').count(), 4, `${onde}: quatro abas`)
+        // O número da aba Autorizações, com o texto para o leitor de tela.
+        await abas.getByRole('link', { name: /Autorizações 1 esperando sua decisão/ }).waitFor()
+        return abas
+      }
+      const foto = async (nome, onde) => {
+        if (largura === 390) await semRolagemLateral(page, onde)
+        await letraMinima(page, onde)
+        await page.screenshot({ path: join(artifacts, `${nome}-${largura}.png`), fullPage: true })
+      }
+
+      // Semana.
+      let onde = `semana a ${largura}`
+      let abas = await abrir('', onde)
+      assert.equal(
+        await abas.getByRole('link', { name: 'Semana' }).getAttribute('aria-current'),
+        'page',
+      )
+      for (const titulo of ['O que contou nas aulas', 'Praticou nesta semana', 'Para conversar'])
+        await page.getByRole('heading', { name: titulo }).waitFor()
+      await page.getByText('Mostra o que Theo fez, e não mede o quanto sabe.').waitFor()
+      await page
+        .getByText(/54 min de 1 h 30/)
+        .first()
+        .waitFor()
+      // A Semana chega lida do servidor: o navegador não pede as leituras da criança.
+      assert.deepEqual(
+        pedidos.filter((p) => p.includes(`/children/${THEO}/`)),
+        [],
+        `${onde}: nada da criança lido no navegador`,
+      )
+      await foto('semana', onde)
+
+      // Entregar o aparelho (o diálogo antes de qualquer pedido).
+      onde = `entregar a ${largura}`
+      await page.getByRole('button', { name: 'Abrir o Kids de Theo' }).click()
+      const entregar = page.getByRole('dialog', { name: 'Entregar este aparelho para Theo?' })
+      await entregar.waitFor()
+      await entregar.getByText(/hoje ainda tem 36 min/).waitFor()
+      await entregar.getByRole('button', { name: 'Entregar e abrir o Kids de Theo' }).waitFor()
+      assert.equal(
+        pedidos.some((p) => p.includes('entregar-aparelho')),
+        false,
+      )
+      await foto('entregar', onde)
+      await page.keyboard.press('Escape')
+
+      // O pedido do Mural.
+      onde = `pedido a ${largura}`
+      await abrir(`?pedido=${PEDIDO}`, onde)
+      const pedido = page.getByRole('dialog', {
+        name: 'Theo quer mostrar um jogo no Mural dos Criadores',
+      })
+      await pedido.waitFor()
+      await pedido
+        .getByText(/Theo Veloz/)
+        .first()
+        .waitFor()
+      await pedido.getByRole('button', { name: 'Aprovar' }).waitFor()
+      await pedido.getByRole('button', { name: 'Agora não' }).waitFor()
+      // Fora por decisão: não há como jogar antes de publicar.
+      assert.equal(await pedido.getByText('Jogar antes de decidir').count(), 0)
+      await foto('pedido', onde)
+
+      // Limites e aparelhos.
+      onde = `limites a ${largura}`
+      abas = await abrir('?aba=limites', onde)
+      assert.equal(
+        await abas.getByRole('link', { name: /Limites/ }).getAttribute('aria-current'),
+        'page',
+      )
+      for (const titulo of ['Tempo por dia', 'No Arquipélago'])
+        await page.getByRole('heading', { name: titulo }).waitFor()
+      await page.getByText('Notebook da sala').first().waitFor()
+      await page.getByRole('switch').first().waitFor()
+      assert.deepEqual(
+        pedidos.filter((p) => p.includes('/controls') || p.includes('/api/study/grants')),
+        [],
+        `${onde}: as chaves e os aparelhos chegam lidos`,
+      )
+      await foto('limites', onde)
+
+      // Autorizar um aparelho: o nome, o código e o prazo.
+      onde = `aparelhos a ${largura}`
+      await page.getByRole('button', { name: 'Autorizar aparelho' }).click()
+      const autorizar = page.getByRole('dialog', { name: 'Autorizar um aparelho para Theo' })
+      await autorizar.waitFor()
+      await autorizar.getByLabel('Nome do aparelho').fill('Tablet da sala')
+      await autorizar.getByRole('button', { name: 'Gerar código' }).click()
+      await autorizar.getByRole('button', { name: 'Pronto, já digitei' }).waitFor()
+      await autorizar
+        .getByText(/R4K7P2|R 4 K 7 P 2/)
+        .first()
+        .waitFor()
+      await foto('aparelhos', onde)
+      await page.keyboard.press('Escape')
+
+      // Autorizações.
+      onde = `autorizacoes a ${largura}`
+      abas = await abrir('?aba=autorizacoes', onde)
+      assert.equal(
+        await abas.getByRole('link', { name: /Autorizações/ }).getAttribute('aria-current'),
+        'page',
+      )
+      await page.getByRole('heading', { name: /mudou$/ }).waitFor()
+      await page.getByRole('heading', { name: 'Tudo o que Theo pode fazer' }).waitFor()
+      await page.getByText('Aguardando sua decisão').first().waitFor()
+      await page.getByText('Rafael').first().waitFor()
+      await foto('autorizacoes', onde)
+
+      // Perfil.
+      onde = `perfil a ${largura}`
+      abas = await abrir('?aba=perfil', onde)
+      assert.equal(
+        await abas.getByRole('link', { name: 'Perfil' }).getAttribute('aria-current'),
+        'page',
+      )
+      await page.getByRole('heading', { name: 'Dados de Theo' }).waitFor()
+      await page.getByRole('heading', { name: /^Por que Theo está na faixa/ }).waitFor()
+      await foto('perfil', onde)
+    }
+
+    // As pranchas abertas no mesmo navegador (com a folha da proposta), para olhar lado a lado.
+    // Numa aba à parte: os scripts do canvas não rodam fora dele e não contam como erro da tela.
+    const prancha = await page.context().newPage()
+    for (const [nome, largura] of PRANCHAS) {
+      await prancha.setViewportSize({ width: largura, height: largura === 390 ? 844 : 1000 })
+      await prancha.goto(pathToFileURL(join(TELAS, `${nome}.dc.html`)).href, {
+        waitUntil: 'domcontentloaded',
+      })
+      await prancha.waitForTimeout(300)
+      await prancha.screenshot({ path: join(artifacts, `prancha-${nome}.png`), fullPage: true })
+    }
+    await prancha.close()
+  },
+)
+console.log('mesa-crianca: ok')

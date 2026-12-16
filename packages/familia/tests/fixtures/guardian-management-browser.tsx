@@ -1,32 +1,20 @@
-import type { GuardedProfileSummary } from '@sistemazero/core/family-identity'
+import { AppRouterContext } from 'next/dist/shared/lib/app-router-context.shared-runtime'
 import { createRoot } from 'react-dom/client'
-import { ParentPageTitle } from '../../src/app/(app)/minha-familia/_components/parent-ui'
-import { GuardianManagementPanel } from '../../src/app/(app)/minha-familia/responsaveis/guardian-management-panel'
-import { KidsOriginProvider } from '../../src/components/familia/parents/kids-origin'
+import { AdultosDaCasa } from '../../src/components/familia/minha-familia/adultos-da-casa'
 
-const profile: GuardedProfileSummary = {
-  profileId: '44444444-aaaa-4444-8444-444444444444',
-  label: 'Lia',
-  avatarUrl: null,
-  admission: 'ready',
-  custodyKind: 'family_account',
-  guardian: {
-    role: 'principal',
-    permissions: ['read_progress', 'communicate', 'organize_activities', 'manage_consents'],
-    authorizationVersion: 1,
-  },
-}
+/**
+ * Adultos da casa (Mesa da família, lote 3, prancha Responsaveis) com o componente real: a lista
+ * das crianças (`/api/familia/guardians`), a grade de cada adulto e o convite. O link do convite
+ * abre a entrada do próprio Família (`/convite/responsavel`, #32).
+ */
+const router = { back() {}, forward() {}, refresh() {}, push() {}, replace() {}, prefetch() {} }
 const root = document.getElementById('root')
 if (!root) throw new Error('Raiz da prova ausente.')
-// O link do convite abre a entrada do próprio Família (`/convite/responsavel`, #32).
 createRoot(root).render(
-  <KidsOriginProvider origin={window.location.origin}>
-    <main className="mx-auto max-w-4xl space-y-6 p-4 sm:p-8">
-      <ParentPageTitle
-        title="Responsáveis"
-        text="Cada criança conserva seu perfil e sua história."
-      />
-      <GuardianManagementPanel profile={profile} userId="22222222-aaaa-4222-8222-222222222222" />
-    </main>
-  </KidsOriginProvider>,
+  <AppRouterContext.Provider value={router as never}>
+    <AdultosDaCasa
+      userId="22222222-aaaa-4222-8222-222222222222"
+      initialProfileId={new URLSearchParams(window.location.search).get('perfil')}
+    />
+  </AppRouterContext.Provider>,
 )

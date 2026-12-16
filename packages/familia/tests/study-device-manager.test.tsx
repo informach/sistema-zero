@@ -112,7 +112,11 @@ describe('painel de aparelhos na área dos pais', () => {
     await renderManager()
     fireEvent.click(screen.getByRole('button', { name: 'Autorizar aparelho' }))
     expect(screen.queryByRole('radio', { name: /^Neste aparelho/ }) === null).toBe(true)
-    expect(screen.getByText(/André digita no Sistema Zero Kids/)).toBeTruthy()
+    const dialog = screen.getByRole('dialog', { name: 'Autorizar um aparelho para André' })
+    // Os três passos, com o de agora marcado.
+    expect(
+      within(dialog).getByText('Dar um nome').closest('li')?.getAttribute('aria-current'),
+    ).toBe('step')
     fireEvent.change(screen.getByLabelText('Nome do aparelho'), {
       target: { value: 'Notebook da sala' },
     })
@@ -121,14 +125,15 @@ describe('painel de aparelhos na área dos pais', () => {
     expect(
       screen.getByText(`Se o código for usado hoje, termina ${accessEndPreviewPhrase(7)}.`),
     ).toBeTruthy()
-    const summary = screen.getByText('Resumo').parentElement as HTMLElement
-    expect(within(summary).getByText('André')).toBeTruthy()
-    expect(within(summary).getByText('Notebook da sala')).toBeTruthy()
-    expect(within(summary).getByText(/^7 dias, termina/)).toBeTruthy()
     fireEvent.click(screen.getByRole('button', { name: 'Gerar código' }))
     expect(((await screen.findByLabelText('Código para copiar')) as HTMLInputElement).value).toBe(
       'ABCDE-FGHJK',
     )
+    expect(
+      within(dialog).getByText('Digitar o código').closest('li')?.getAttribute('aria-current'),
+    ).toBe('step')
+    expect(within(dialog).getByText('Notebook da sala')).toBeTruthy()
+    expect(within(dialog).getByText('Vale por 10 minutos e só uma vez')).toBeTruthy()
     expect(submitted).toEqual({
       profileId,
       label: 'Notebook da sala',
@@ -185,8 +190,10 @@ describe('painel de aparelhos na área dos pais', () => {
       return Response.json({ ok: true })
     })
     await renderManager()
+    // O prazo escolhido no diálogo de autorizar fica guardado depois de fechar.
     fireEvent.click(screen.getByRole('button', { name: 'Autorizar aparelho' }))
     fireEvent.click(screen.getByRole('radio', { name: '7 dias' }))
+    fireEvent.click(screen.getByRole('button', { name: 'Cancelar' }))
     fireEvent.click(screen.getByRole('button', { name: 'Renovar prazo' }))
     const dialog = screen.getByRole('dialog', { name: 'Renovar prazo' })
     expect(within(dialog).getByText('André')).toBeTruthy()
@@ -198,7 +205,6 @@ describe('painel de aparelhos na área dos pais', () => {
     ).toBeTruthy()
     fireEvent.click(within(dialog).getByRole('button', { name: 'Cancelar' }))
     expect(screen.queryByRole('dialog', { name: 'Renovar prazo' })).toBeNull()
-    expect((screen.getByRole('radio', { name: '7 dias' }) as HTMLInputElement).checked).toBe(true)
     expect(patches).toEqual([])
     // Reaberto, o diálogo nasce no prazo padrão e confirma só o que foi escolhido nele.
     fireEvent.click(screen.getByRole('button', { name: 'Renovar prazo' }))
@@ -208,6 +214,7 @@ describe('painel de aparelhos na área dos pais', () => {
     ).toBe(true)
     fireEvent.click(within(again).getByRole('button', { name: 'Confirmar novo prazo' }))
     await waitFor(() => expect(patches).toEqual([{ action: 'renew', durationDays: 90 }]))
+    fireEvent.click(screen.getByRole('button', { name: 'Autorizar aparelho' }))
     expect((screen.getByRole('radio', { name: '7 dias' }) as HTMLInputElement).checked).toBe(true)
   })
 
@@ -240,14 +247,20 @@ describe('painel de aparelhos na área dos pais', () => {
         ((await screen.findByLabelText('Endereço da plataforma')) as HTMLInputElement).value,
       ).toBe('kids.sistemazero.com.br')
       expect(screen.getByText(/abra o Sistema Zero Kids neste endereço/)).toBeTruthy()
-      expect(screen.getByText(/Depois de usar o código, o acesso dura pelo prazo/)).toBeTruthy()
-      // Ainda não entrou: o painel diz e o código fica.
-      fireEvent.click(screen.getByRole('button', { name: 'Conferir se a criança já entrou' }))
+      // Ainda não entrou: o diálogo diz e o código fica.
+      fireEvent.click(screen.getByRole('button', { name: 'Pronto, já digitei' }))
       expect(await screen.findByText(/Ainda não\./)).toBeTruthy()
       joined = true
-      fireEvent.click(screen.getByRole('button', { name: 'Conferir se a criança já entrou' }))
+      fireEvent.click(screen.getByRole('button', { name: 'Pronto, já digitei' }))
       expect(await screen.findByText(/Pronto! André já entrou em PC da sala/)).toBeTruthy()
       expect(screen.queryByLabelText('Código para copiar')).toBeNull()
+      expect(screen.getByText('Pronto', { selector: 'li' }).getAttribute('aria-current')).toBe(
+        'step',
+      )
+      const closers = screen.getAllByRole('button', { name: 'Fechar' })
+      fireEvent.click(closers[closers.length - 1] as HTMLElement)
+      expect(screen.queryByRole('dialog') === null).toBe(true)
+      expect(screen.getByRole('cell', { name: /PC da sala/ })).toBeTruthy()
     } finally {
       happy?.setURL(previousUrl)
     }
@@ -272,7 +285,7 @@ describe('painel de aparelhos na área dos pais', () => {
     expect(screen.getByText(/abra o Sistema Zero Kids,/)).toBeTruthy()
   })
 
-  test('cada acesso mostra Vence em breve e Vencido, com alvos de 44px', async () => {
+  test('a tabela mostra o prazo de cada acesso com palavras, com alvos de 44px', async () => {
     install((path) =>
       path.includes('/grants?')
         ? Response.json({
@@ -291,11 +304,19 @@ describe('painel de aparelhos na área dos pais', () => {
         : Response.json({ ok: true }),
     )
     await renderManager()
-    expect(screen.getByText('Vence em breve')).toBeTruthy()
-    expect(screen.getByText('Vencido')).toBeTruthy()
+    for (const header of ['Aparelho', 'Desde', 'Último uso', 'Prazo'])
+      expect(screen.getByRole('columnheader', { name: header })).toBeTruthy()
+    expect(screen.getByText(/^Vence /)).toBeTruthy()
+    expect(screen.getByText('Acesso terminou')).toBeTruthy()
+    // O que terminou não renova: autoriza de novo, com o nome já escrito.
+    const again = screen.getByRole('button', { name: 'Autorizar de novo: Tablet' })
+    expect(again.className).toContain('min-h-11')
+    fireEvent.click(again)
+    expect((screen.getByLabelText('Nome do aparelho') as HTMLInputElement).value).toBe('Tablet')
+    fireEvent.click(screen.getByRole('button', { name: 'Cancelar' }))
     // Alvos de toque de 44px: o Renovar e o menu de cada aparelho.
     for (const renew of screen.getAllByRole('button', { name: 'Renovar prazo' }))
-      expect(renew.className).toContain('h-11')
+      expect(renew.className).toContain('min-h-11')
     for (const more of screen.getAllByRole('button', { name: /^Mais opções de / }))
       expect(more.className).toContain('min-h-11')
   })
@@ -317,15 +338,15 @@ describe('painel de aparelhos na área dos pais', () => {
         onGrants={() => {}}
       />,
     )
-    expect(await screen.findByRole('alert')).toBeTruthy()
-    fireEvent.click(screen.getByRole('button', { name: 'Tentar novamente' }))
+    expect(await screen.findByText('Não deu para ler agora')).toBeTruthy()
+    fireEvent.click(screen.getByRole('button', { name: 'Tentar de novo' }))
     await waitFor(() =>
       expect(
         screen.getByRole('button', { name: 'Autorizar aparelho' }).hasAttribute('disabled'),
       ).toBe(false),
     )
     expect(attempts).toBe(2)
-    expect(screen.queryByRole('alert')).toBeNull()
+    expect(screen.queryByText('Não deu para ler agora') === null).toBe(true)
   })
 
   test('uma autorização remota não afirma que o navegador atual está liberado', async () => {
@@ -337,9 +358,11 @@ describe('painel de aparelhos na área dos pais', () => {
         : Response.json({ ok: true }),
     )
     await renderManager()
-    expect(screen.getByText('Liberado')).toBeTruthy()
+    expect(screen.getByText(/^Até /)).toBeTruthy()
     expect(Boolean(screen.queryByText(/próprio perfil neste aparelho/))).toBe(false)
-    expect(screen.getByText(/No aparelho autorizado/)).toBeTruthy()
+    expect(screen.queryByText('Este navegador') === null).toBe(true)
+    // Com um aparelho valendo, o aviso de "ainda não tem aparelho" sai.
+    expect(screen.queryByText(/ainda não tem aparelho de casa autorizado/) === null).toBe(true)
   })
 })
 
@@ -364,8 +387,63 @@ describe('o painel percebe a criança que voltou a um navegador já conhecido', 
     fireEvent.click(screen.getByRole('button', { name: 'Gerar código' }))
     expect(await screen.findByLabelText('Código para copiar')).toBeTruthy()
     renewed = true
-    fireEvent.click(screen.getByRole('button', { name: 'Conferir se a criança já entrou' }))
+    fireEvent.click(screen.getByRole('button', { name: 'Pronto, já digitei' }))
     expect(await screen.findByText(/Pronto! André já entrou em Computador de casa/)).toBeTruthy()
     expect(screen.queryByLabelText('Código para copiar')).toBeNull()
+  })
+})
+
+describe('aparelhos com a leitura do servidor (Mesa da família, lote 3)', () => {
+  test('não lê de novo, mostra o aviso sem aparelho e a linha dos tablets da escola', async () => {
+    install(() => Response.json({ ok: true }))
+    const fetchMock = globalThis.fetch as unknown as { mock: { calls: unknown[] } }
+    render(
+      <StudyDeviceManager
+        profileId={profileId}
+        name="André"
+        accountId="parent"
+        escola
+        inicial={{ state: 'ok', value: { grants: [], pinRequired: null } }}
+      />,
+    )
+    expect(screen.getByText(/André ainda não tem aparelho de casa autorizado/)).toBeTruthy()
+    expect(screen.getByRole('cell', { name: /Tablets da escola/ })).toBeTruthy()
+    expect(screen.getByText('A escola decide')).toBeTruthy()
+    expect(
+      screen.getByRole('button', { name: 'Autorizar aparelho' }).hasAttribute('disabled'),
+    ).toBe(false)
+    expect(fetchMock.mock.calls).toHaveLength(0)
+  })
+
+  test('a leitura que falhou no servidor diz que não deu para ler, sem fingir lista vazia', () => {
+    install(() => Response.json({ ok: true }))
+    render(
+      <StudyDeviceManager
+        profileId={profileId}
+        name="André"
+        accountId="parent"
+        inicial={{ state: 'falhou' }}
+      />,
+    )
+    expect(screen.getByText('Não deu para ler agora')).toBeTruthy()
+    expect(screen.queryByText(/ainda não tem aparelho/) === null).toBe(true)
+  })
+
+  test('o login antigo leva a entrar de novo e volta à aba Limites e aparelhos', async () => {
+    install((path) =>
+      path.includes('/grants?')
+        ? Response.json({ grants: [] })
+        : Response.json(
+            { error: { code: 'PARENT_REAUTH_REQUIRED', message: 'x' } },
+            { status: 403 },
+          ),
+    )
+    await renderManager()
+    fireEvent.click(screen.getByRole('button', { name: 'Autorizar aparelho' }))
+    fireEvent.click(screen.getByRole('button', { name: 'Gerar código' }))
+    const link = await screen.findByRole('link', { name: 'Entrar novamente como responsável' })
+    expect(link.getAttribute('href')).toBe(
+      `/minha-familia/confirmar?next=${encodeURIComponent(`/minha-familia/crianca/${profileId}?aba=limites`)}`,
+    )
   })
 })
