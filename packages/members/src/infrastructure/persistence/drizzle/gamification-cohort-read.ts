@@ -49,6 +49,7 @@ export interface CohortDomainOriginsReader {
 }
 const keyText = (key: CohortPhysicalKey) => `${key.physicalAudience}:${key.userId}:${key.accountId}`
 type PhysicalRow = {
+  unanchored?: boolean
   userId: string
   accountId: string | null
   id: string
@@ -77,6 +78,7 @@ export async function captureGamificationCohortOn(
     xpSnapshot = row.value
   }
   const candidates: CohortCapture['candidates'][number][] = []
+  const pendingBands: { profileId: string; factsHash: string }[] = []
   let after: string | null = null
   while (true) {
     await beforeSql()
@@ -85,6 +87,16 @@ export async function captureGamificationCohortOn(
       const { xpAfterSnapshot, snapshotXp } = rankingXpSourceOn(tx, scope.audience, xpSnapshot)
       const query = tx
         .select({
+          // Não inferir um dono. Apenas a ausência das duas provas permite
+          // consultar se o par tem faixa. Provas parciais ou conflitantes continuam fatais.
+          unanchored:
+            scope.audience === 'kids'
+              ? sql<boolean>`
+            not exists(select 1 from members.creation_subject_generations g
+              where g.subject_id=${gamificationProfiles.userId} and g.subject_kind='learner_profile')
+            and not exists(select 1 from members.subject_domain_origins d
+              where d.subject_id=${gamificationProfiles.userId} and d.subject_kind='learner_profile' and d.domain='gamification')`
+              : sql<boolean>`false`,
           userId: gamificationProfiles.userId,
           accountId: gamificationProfiles.accountId,
           id: gamificationProfiles.id,
@@ -146,6 +158,18 @@ export async function captureGamificationCohortOn(
     }
     window.assertCurrent()
     if (rows.length === 0) break
+    const last = rows.at(-1)
+    if (!last || (after !== null && last.userId <= after)) return window.fail()
+    after = last.userId
+    rows = rows.filter((row) => {
+      if (!row.unanchored) return true
+      const viewer = window.viewer.identity
+      if (viewer.kind !== 'learner_profile' || viewer.profileId === row.userId)
+        throw new LearningSubjectClassificationRequiredError()
+      pendingBands.push({ profileId: row.userId, factsHash: sha256Hex(canonicalJson(row)) })
+      return false
+    })
+    if (!rows.length) continue
     const keys = rows.map((row) => ({
         physicalAudience: scope.audience,
         userId: row.userId,
@@ -201,11 +225,8 @@ export async function captureGamificationCohortOn(
         jsonb_build_array('creation-subject-generation-institution-v1',g.subject_kind,g.subject_id,g.institution_origin_sha256,to_char(g.auth_created_at at time zone 'UTC','YYYY-MM-DD"T"HH24:MI:SS.US"Z"'))
         else jsonb_build_array('creation-subject-generation-v1',g.subject_kind,g.subject_id,g.creator_account_snapshot_id,to_char(g.auth_created_at at time zone 'UTC','YYYY-MM-DD"T"HH24:MI:SS.US"Z"')) end::text,'UTF8')),'hex') limit 1`)
     if (invalid.length) throw new LearningSubjectClassificationRequiredError()
-    const last = rows.at(-1)
-    if (!last || (after !== null && last.userId <= after)) return window.fail()
-    after = last.userId
   }
-  const body = { scope, xpSnapshot, candidates }
+  const body = { scope, xpSnapshot, candidates, ...(pendingBands.length ? { pendingBands } : {}) }
   window.assertCurrent()
   return CohortCaptureSchema.parse({ ...body, fingerprint: cohortCaptureHash(body) })
 }
@@ -320,22 +341,30 @@ export async function withQualifiedGamificationCohortOn<T>(
   }
   const allocated = new Set<string>()
   if (original.scope.audience === 'kids') {
-    const targets = [
-      ...new Set([
-        ...evidence.records.flatMap((record) =>
-          recordIsCurrent(record) &&
-          record.result.state === 'observed' &&
-          record.result.financialOrigin.state === 'known' &&
-          record.result.financialOrigin.accountId === null &&
-          record.target.identity.kind === 'learner_profile'
-            ? [record.target.identity.profileId]
-            : [],
-        ),
-        ...(viewer.identity.kind === 'learner_profile' && viewer.financialOrigin.accountId === null
-          ? [viewer.identity.profileId]
-          : []),
-      ]),
-    ]
+    // Uma conta antiga pode coexistir com uma vaga do pacote novo. Para esses
+    // perfis a compra precisa pertencer à família atual e estar alocada ao perfil.
+    const targetsByFamily = new Map<string, string | null>()
+    for (const record of evidence.records) {
+      if (
+        !recordIsCurrent(record) ||
+        record.result.state !== 'observed' ||
+        record.target.identity.kind !== 'learner_profile'
+      )
+        continue
+      const origin = record.result.financialOrigin
+      if (origin.state !== 'known') continue
+      const id = record.target.identity.profileId
+      if (origin.accountId === null) targetsByFamily.set(id, null)
+      else if (origin.kind === 'family_legacy' && !eligible.has(origin.accountId))
+        targetsByFamily.set(id, origin.familyId)
+    }
+    if (viewer.identity.kind === 'learner_profile') {
+      const { accountId, familyId } = viewer.financialOrigin
+      if (accountId === null) targetsByFamily.set(viewer.identity.profileId, null)
+      else if (familyId && !eligible.has(accountId))
+        targetsByFamily.set(viewer.identity.profileId, familyId)
+    }
+    const targets = [...targetsByFamily.keys()]
     for (let start = 0; start < targets.length; start += 200) {
       const grants = await readProfileGrantEvidenceBatchOn(
         tx,
@@ -349,12 +378,17 @@ export async function withQualifiedGamificationCohortOn<T>(
           resource: { kind: 'digital_catalog' as const, audience: 'family' as const },
           action: 'read' as const,
         }
+        const familyId = targetsByFamily.get(id)
+        if (familyId === undefined) return window.fail()
         const coverage = licenseCoverage(
           selection,
-          inventory.filter(
-            (item) =>
-              ['purchase', 'scholarship', 'manual'].includes(item.grant.source.kind) &&
-              item.grant.beneficiary.kind !== 'institution',
+          inventory.filter((item) =>
+            familyId === null
+              ? ['purchase', 'scholarship', 'manual'].includes(item.grant.source.kind) &&
+                item.grant.beneficiary.kind !== 'institution'
+              : item.grant.source.kind === 'purchase' &&
+                item.grant.beneficiary.kind === 'family' &&
+                item.grant.beneficiary.familyId === familyId,
           ),
           new Date(window.assertCurrent()),
         )
