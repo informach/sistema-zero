@@ -1,6 +1,7 @@
 import { afterEach, expect, mock, test } from 'bun:test'
 import { FAISCA_BASICO_ACTIVITIES } from '@sistemazero/core/activity-games/catalog'
 import { FAISCA_AVANCADO_ACTIVITIES } from '@sistemazero/core/activity-games/catalog-avancado'
+import { FAISCA_FINANCAS_BASICO_ACTIVITIES } from '@sistemazero/core/activity-games/catalog-financas'
 import { FAISCA_INTERMEDIARIO_ACTIVITIES } from '@sistemazero/core/activity-games/catalog-intermediario'
 import { ACTIVITY_INTERACTION_VERSION } from '@sistemazero/core/activity-interactions'
 import { cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react'
@@ -442,5 +443,47 @@ test('a biblioteca do Avançado vira o mapa lilás, com as 13 paradas e a fala d
     screen.getByText(
       'Nível Avançado! Aqui você inventa, acha todos e descobre quando eu erro. Eu estou na 2!',
     ),
+  ).toBeTruthy()
+})
+
+test('a biblioteca da Educação financeira vira o mapa amarelo: 4 ilhas, 9 paradas e o Desafio da Faísca', async () => {
+  const FINANCAS = '9d000000-0000-4000-8000-000000000004'
+  const items = [...FAISCA_FINANCAS_BASICO_ACTIVITIES]
+    .reverse()
+    .map((activity) => item(activity.number, activity.title))
+  const daCasa = casa([{ ...attempt(1, 'completed'), libraryId: FINANCAS }])
+  daCasa.libraries.items.push({
+    libraryId: FINANCAS,
+    title: 'Educação financeira • Faísca • Básico',
+    description: '',
+    libraryLicenseId: PLAYER_IDS.license,
+  })
+  network((url) =>
+    url === '/api/bibliotecas'
+      ? Response.json(daCasa)
+      : Response.json({ items, hasMore: false, nextCursor: null }),
+  )
+  render(<LibraryActivities subjectKey="child" libraryId={FINANCAS} />)
+  await screen.findByRole('list', { name: 'Paradas da trilha' })
+  await waitFor(() => expect(screen.getByRole('status', { name: '3 estrelas' })).toBeTruthy())
+  const mapa = screen.getByRole('region', { name: 'Mapa da biblioteca · Básico' })
+  expect(mapa.getAttribute('style')).toMatch(/#fff0b8|rgb\(255, 240, 184\)/i)
+  expect(paradas()).toHaveLength(9)
+  expect(screen.getByRole('link', { name: /^Parada 1: Troca-troca, feita/ })).toBeTruthy()
+  expect(
+    screen.getByRole('link', {
+      name: 'Parada 2: Mercadinho do piquenique, a próxima, 0 de 3 estrelas',
+    }),
+  ).toBeTruthy()
+  const cor = (n: number) =>
+    screen.getByRole('link', { name: new RegExp(`^Parada ${n}:`) }).getAttribute('style')
+  expect(cor(1)).toContain('#1b5cf3')
+  expect(cor(7)).toContain('#b45309')
+  expect(cor(9)).toContain('#0f1a33')
+  // A barra diz a matéria e não mostra os níveis da Matemática.
+  expect(screen.getByRole('heading', { level: 1, name: 'Educação financeira' })).toBeTruthy()
+  expect(screen.queryByRole('navigation', { name: 'Nível' })).toBeNull()
+  expect(
+    screen.getByText('Toque numa parada para brincar com as moedinhas. Eu estou na 2!'),
   ).toBeTruthy()
 })

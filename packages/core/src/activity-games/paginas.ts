@@ -2,7 +2,7 @@
  * As páginas de cada jogo da Faísca (proposta "A tela é o jogo", canvas de 15/12/2026): a fala do
  * Zappy na abertura, o resumo de cada rodada e o texto da gaveta "Para o adulto", próprios de cada
  * parada. Dados PÚBLICOS: nada aqui diz a resposta de uma rodada. O teste
- * `activity-games-paginas.test.ts` confere que toda parada das três trilhas tem a sua página.
+ * `activity-games-paginas.test.ts` confere que toda parada das trilhas tem a sua página.
  *
  * A chave é o nível da trilha e o número da parada (os mesmos de `basico.ts`, `intermediario.ts` e `avancado.ts`).
  */
@@ -519,11 +519,142 @@ const AVANCADO: Readonly<Record<number, FaiscaPagina>> = {
   },
 }
 
-export type FaiscaPaginaNivel = 'basico' | 'intermediario' | 'avancado'
+/** O Básico da Educação financeira: as mesmas regras de página, com moedinhas que valem 1. */
+const FINANCAS_BASICO: Readonly<Record<number, FaiscaPagina>> = {
+  1: {
+    fala: 'Na feirinha, cada moedinha vale uma fruta. Vamos trocar?',
+    rodadas: ['Uma moedinha por fruta', 'Só o que a vovó pediu', 'Pão, suco e maçã'],
+    ajudar: [
+      'Peça para a criança passar uma moedinha de cada vez, contando em voz alta.',
+      'Se sobrar moedinha, pergunte: “Ainda dá para levar mais uma fruta?”.',
+      'A Dica ajuda sem contar por ela; usar a Dica fica registrado como ajuda.',
+    ],
+    observar: [
+      'Troca uma moedinha por uma fruta, sem pular nem repetir?',
+      'Na rodada 2, para quando a lista acaba e conta o que sobrou?',
+    ],
+  },
+  2: {
+    fala: 'O piquenique vai começar! Veja o preço de cada coisa e o que cabe nas suas moedinhas.',
+    rodadas: [
+      'Duas coisas que dá para pagar',
+      'Suco e maçã: sobra quanto?',
+      'O que cabe nas moedinhas',
+    ],
+    ajudar: [
+      'Antes de pagar, pergunte: “Quanto custa? Quantas moedinhas você tem?”.',
+      'Se faltar moedinha, peça para trocar uma coisa por outra mais barata.',
+      'Deixe a criança contar as bolinhas do preço com o dedo.',
+    ],
+    observar: [
+      'Olha o preço antes de escolher ou escolhe pelo que mais gosta?',
+      'Percebe que coisas diferentes custam moedinhas diferentes?',
+    ],
+  },
+  3: {
+    fala: 'A mochila é pequena! Leve só o que você precisa agora.',
+    rodadas: ['Vai chover lá fora', 'Hora do lanche', 'Lanche com moedinhas'],
+    ajudar: [
+      'Pergunte sobre cada coisa: “Precisa agora ou só quer?”.',
+      'Lembre a situação: está chovendo, está com fome, vai passear.',
+      'Querer não é errado: a conversa é sobre o que vem primeiro.',
+    ],
+    observar: [
+      'Escolhe pela situação ou pelo brinquedo mais bonito?',
+      'Consegue dizer por que deixou uma coisa de fora?',
+    ],
+  },
+  4: {
+    fala: 'Na barraca do Sol e na barraca da Lua o preço muda. Onde sobra mais moedinha?',
+    rodadas: ['Um suco, duas barracas', 'Suco e pão', 'Três coisas, sobra quanto?'],
+    ajudar: [
+      'Peça para olhar o preço nas duas barracas antes de tocar.',
+      'Pergunte: “Em qual barraca custa menos?”.',
+      'Depois de pagar, contem juntos as moedinhas que sobraram.',
+    ],
+    observar: [
+      'Compara os dois preços ou compra na primeira barraca?',
+      'Na rodada 2, escolhe a barraca de cada coisa em separado?',
+    ],
+  },
+  5: {
+    fala: 'A bola custa mais do que você tem hoje. Vamos guardar no cofrinho, um dia de cada vez?',
+    rodadas: ['Guardar para a bola', 'O carrinho e o sorvete', 'Quantos dias faltam?'],
+    ajudar: [
+      'Em cada dia, pergunte: “Guardar ou gastar?”.',
+      'Mostre quantas moedinhas já tem no cofrinho e quantas faltam.',
+      'Se gastar no caminho, conversem sobre o que aconteceu com a bola.',
+    ],
+    observar: [
+      'Lembra do que quer comprar enquanto passa pelos dias?',
+      'Na rodada 3, conta os dias de dois em dois?',
+    ],
+  },
+  6: {
+    fala: 'Uma coisa pequena agora ou uma maior depois? Você escolhe e o Zappy conta os dias.',
+    rodadas: ['O pirulito ou a pipa', 'Vai chover amanhã', 'Esperar pelo bolo'],
+    ajudar: [
+      'Antes de escolher, pergunte: “E amanhã, o que vai acontecer?”.',
+      'Mostre que esperar um dia faz o cofrinho crescer.',
+      'Não há castigo em escolher agora: conversem sobre o que valeu mais.',
+    ],
+    observar: [
+      'Consegue esperar um dia para ter algo que quer mais?',
+      'Na rodada 2, pensa no que vai precisar amanhã?',
+    ],
+  },
+  7: {
+    fala: 'Três potes: lanche, brincar e guardar. Para onde vai cada moedinha?',
+    rodadas: ['Lanche e brincar', 'Guardar o que sobra', 'A pipa precisa de três'],
+    ajudar: [
+      'Comece pelo pote que tem preço: quantas moedinhas o lanche pede?',
+      'Pergunte: “Depois do lanche, quantas sobraram para os outros potes?”.',
+      'Na rodada 3, há mais de um jeito que dá certo.',
+    ],
+    observar: [
+      'Põe primeiro o que precisa e depois o resto?',
+      'Conta o que já está em cada pote antes de pôr mais?',
+    ],
+  },
+  8: {
+    fala: 'A lista do lanche já está pronta. Compre só o que está nela!',
+    rodadas: ['Três coisas que cabem', 'Pão, suco e maçã', 'Banana e suco: sobra quanto?'],
+    ajudar: [
+      'Leiam a lista juntos antes de ir à prateleira.',
+      'Se pegar algo fora da lista, pergunte: “Isto está na lista?”.',
+      'Depois de pagar, contem as moedinhas que sobraram.',
+    ],
+    observar: ['Consulta a lista enquanto escolhe?', 'Resiste ao sorvete que não está na lista?'],
+  },
+  9: {
+    fala: 'O baú da Faísca! Pague, escolha, guarde e planeje para abrir o tesouro.',
+    rodadas: [
+      'Dois brinquedos que cabem',
+      'Duas bananas mais baratas',
+      'Quantos dias de cofrinho?',
+    ],
+    ajudar: [
+      'Lembre o que a criança fez nas ilhas: preço, barraca, cofrinho.',
+      'Peça para contar como pensou antes de conferir.',
+      'A Dica ajuda sem dar a resposta; usar a Dica fica registrado como ajuda.',
+    ],
+    observar: [
+      'Usa sozinha o que aprendeu nas ilhas?',
+      'Explica a escolha com as moedinhas, não só com o gosto?',
+    ],
+  },
+}
+
+export type FaiscaPaginaNivel = 'basico' | 'intermediario' | 'avancado' | 'financas-basico'
 
 export const FAISCA_PAGINAS: Readonly<
   Record<FaiscaPaginaNivel, Readonly<Record<number, FaiscaPagina>>>
-> = { basico: BASICO, intermediario: INTERMEDIARIO, avancado: AVANCADO }
+> = {
+  basico: BASICO,
+  intermediario: INTERMEDIARIO,
+  avancado: AVANCADO,
+  'financas-basico': FINANCAS_BASICO,
+}
 
 /** A página de uma parada da trilha, ou `null` fora da trilha. */
 export function faiscaPagina(level: FaiscaPaginaNivel, stop: number): FaiscaPagina | null {

@@ -34,6 +34,7 @@ export function faiscaGameHasCheckButton(config: FaiscaGameConfig): boolean {
     case 'casas':
     case 'combinacoes':
     case 'malha':
+    case 'potes':
       return true
     case 'cubos3d':
       return Boolean(config.view)
@@ -171,6 +172,23 @@ export function faiscaGameDecides(
         now.draws.length === config.draws &&
         was.draws.length === config.draws - 1
       return answered || lastDraw
+    }
+    case 'mercado':
+      return was.mechanic === 'mercado' && picked(was.answer, now.answer)
+    case 'mochila':
+      // A mochila encheu (ou trocou uma coisa com ela cheia).
+      return (
+        was.mechanic === 'mochila' &&
+        config.mechanic === 'mochila' &&
+        now.bag.length === config.slots &&
+        now.bag.some((item) => !was.bag.includes(item))
+      )
+    case 'cofrinho': {
+      if (was.mechanic !== 'cofrinho' || config.mechanic !== 'cofrinho') return false
+      if (config.ask) return picked(was.answer, now.answer)
+      const comprou = now.days.includes(config.target) && !was.days.includes(config.target)
+      const acabou = now.days.length === config.income.length && was.days.length < now.days.length
+      return comprou || acabou
     }
     case 'desenho':
       return (
