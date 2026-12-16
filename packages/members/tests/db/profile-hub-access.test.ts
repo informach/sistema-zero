@@ -107,7 +107,7 @@ describe.skipIf(!accessRightsDatabaseUrl)('mural por perfil, fonte e espaço rea
     ).toEqual(['mesma-chave'])
     expect(isClosed(await read(profileA))).toBe(true)
   })
-  test('o pacote da casa abre só o Mural adulto, com origem confirmada e prazo atual', async () => {
+  test('o pacote da casa abre as Conversas e o Mural adultos, com origem confirmada e prazo atual', async () => {
     const db = database.connection.db,
       at = Date.parse('2027-04-02T12:00:00Z')
     let now = at
@@ -141,12 +141,13 @@ describe.skipIf(!accessRightsDatabaseUrl)('mural por perfil, fonte e espaço rea
       },
       clock(),
     )
-    const full = 'adult-mural-dos-criadores'
+    const full = 'adult-mural-dos-criadores',
+      club = 'adult-clube-dos-criadores'
     let reads = 0
     const read = async (
       families: string[],
       kind: 'adult_account' | 'learner_profile' = 'adult_account',
-      refs = [full, 'mural-dos-criadores'],
+      refs = [club, full, 'clube-dos-criadores', 'mural-dos-criadores'],
       wrongAccount = false,
     ) => {
       const actor = freeToolActorFixture({ clock, kind })
@@ -177,7 +178,7 @@ describe.skipIf(!accessRightsDatabaseUrl)('mural por perfil, fonte e espaço rea
     }
     expect((await read([familyId], 'learner_profile')).access.communities).toEqual([])
     expect(
-      (await read([familyId], 'adult_account', ['adult-clube-dos-criadores'])).access.communities,
+      (await read([familyId], 'adult_account', ['clube-dos-criadores'])).access.communities,
     ).toEqual([])
     expect(reads).toBe(0)
     expect((await read([familyId])).access.communities).toEqual([])
@@ -193,7 +194,10 @@ describe.skipIf(!accessRightsDatabaseUrl)('mural por perfil, fonte e espaço rea
     expect((await read([randomUUID()])).access.communities).toEqual([])
     expect((await read([familyId], 'adult_account', [full], true)).access.communities).toEqual([])
     const answer = await read([randomUUID(), familyId])
-    expect(answer.access.communities).toEqual([full])
+    expect(answer.access.communities).toEqual([club, full])
+    expect((await read([familyId], 'adult_account', [club])).access.communities).toEqual([club])
+    expect((await read([familyId], 'adult_account', [full])).access.communities).toEqual([full])
+    expect((await read([familyId], 'learner_profile')).access.communities).toEqual([])
     expect(answer.validUntil).toEqual(new Date(at + 1000).toISOString())
     now = at + 900
     expect((await read([familyId])).validUntil).toEqual(end.toISOString())

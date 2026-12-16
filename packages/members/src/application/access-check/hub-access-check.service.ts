@@ -1,4 +1,5 @@
 import { type AgeBand, ProfileAgeBandsResponseSchema } from '@sistemazero/core/age-bands'
+import { creatorCommunityAccessRef } from '@sistemazero/core/creations'
 import { isCurrentFamilyCommerceProof } from '@sistemazero/core/family-commerce'
 import {
   HubAccessCheckRequestSchema,
@@ -8,6 +9,7 @@ import {
 import { isTeamRole } from '@sistemazero/core/identity'
 import { saoPauloDayKey, saoPauloNextMidnight } from '@sistemazero/core/time'
 import { ADULT_MURAL_FULL_REF } from '../../domain/entitlement/mural-visitor'
+import { CLUBE_ACCESS_REF } from '../../domain/gamification/missions'
 import { LearningIdentityUnavailableError } from '../../domain/learning/learning-identity.errors'
 import type { CurrentLearningActorAuthority } from '../../domain/ports/current-learning-actor-authority.port'
 import type { AdultCommunityAuthority } from '../../domain/ports/family-commerce-authority.port'
@@ -152,14 +154,14 @@ export class HubAccessCheckService {
       )
     }
     assertCurrent()
-    // O pacote paga o Mural dos adultos da casa. Não cria matrícula pessoal,
-    // visita permanente, acesso ao Clube ou direito nos espaços de criança.
-    if (
-      context.kind === 'adult_account' &&
-      request.communityRefs.includes(ADULT_MURAL_FULL_REF) &&
-      !access.communities.includes(ADULT_MURAL_FULL_REF) &&
-      this.deps.families
-    ) {
+    // As duas abas da Comunidade dos adultos usam a mesma prova da casa.
+    // Entregar somente as referências solicitadas, sem conceder acesso infantil.
+    const adultClub = creatorCommunityAccessRef(CLUBE_ACCESS_REF, 'adult')
+    const missing = request.communityRefs.filter(
+      (ref) =>
+        (ref === ADULT_MURAL_FULL_REF || ref === adultClub) && !access.communities.includes(ref),
+    )
+    if (context.kind === 'adult_account' && missing.length > 0 && this.deps.families) {
       const startedAt = new Date(assertCurrent())
       const scope = await this.deps.families
         .adultCommunityScope(context.identity.accountId)
@@ -180,12 +182,12 @@ export class HubAccessCheckService {
         }
         const grantEnd = await this.deps.reader.read(
           { validUntil: new Date(until).toISOString(), assertCurrent: current },
-          async (session) => session.adultMuralUntil?.(scope.familyIds) ?? null,
+          async (session) => session.adultCommunityUntil?.(scope.familyIds) ?? null,
         )
         if (grantEnd !== null) {
           deadline = Math.min(until, grantEnd)
           assertCurrent()
-          access = { ...access, communities: [...access.communities, ADULT_MURAL_FULL_REF].sort() }
+          access = { ...access, communities: [...access.communities, ...missing].sort() }
         }
       }
     }
