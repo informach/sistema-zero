@@ -556,7 +556,8 @@ export function createApplication(env: Env): Application {
             logger,
           }),
           new FamilySubscriptionNoticeService({
-            contacts: familyBillingClients.contacts,
+            authority: familyBillingAuth.authority,
+            contacts: familyBillingAuth.contacts,
             messaging: createRecoveryMessagingGateway({
               gatewayUrl: env.GATEWAY_URL,
               hmacSecret: env.PAYMENTS_HMAC_SECRET,

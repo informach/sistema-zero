@@ -426,6 +426,7 @@ function setup(options: { authorityDown?: boolean; enqueueFails?: boolean } = {}
     },
   }
   const noticeService = new FamilySubscriptionNoticeService({
+    authority,
     contacts: {
       async read(ids) {
         return (await contacts.read(ids)).filter((contact) => contact.email !== '')
@@ -534,6 +535,7 @@ function setup(options: { authorityDown?: boolean; enqueueFails?: boolean } = {}
     delivered,
     claimRows,
     authorityCalls,
+    scopes,
     sessions,
     noticeRows,
     messagingState,
@@ -961,6 +963,37 @@ describe('cobrança da família: quem paga saiu da família', () => {
 })
 
 describe('cobrança da família: o aviso é durável', () => {
+  test('a cada tentativa exclui quem mudou de família e omite o nome de quem saiu', async () => {
+    const f = setup()
+    const id = await f.seed(familySubscription())
+    f.messagingState.down = true
+    expect((await cancelCall(f.app, id, adult(BRUNO))).status).toBe(200)
+    expect(await f.deliver()).toEqual(['retry', 'retry'])
+    f.scopes.set(BRUNO, scopeOf(OTHER_FAMILY, [BRUNO], BRUNO))
+    f.scopes.set(ANA, scopeOf(FAMILY, [ANA], ANA))
+    f.messagingState.down = false
+    f.setNow(new Date(NOW.getTime() + 61_000))
+    expect((await f.deliver()).sort()).toEqual(['sent', 'skipped'])
+    expect(f.sent.map((request) => request.recipient.email)).toEqual([EMAILS[ANA]])
+    expect(f.sent[0]?.variables.quem).toBe('Um adulto da família')
+    expect(f.noticeRows.get(`${id}:${BRUNO}`)?.state).toBe('SKIPPED')
+  })
+
+  test('Auth indisponível na entrega mantém o aviso pendente até conferir a família', async () => {
+    const options = { authorityDown: false }
+    const f = setup(options)
+    const id = await f.seed(familySubscription())
+    expect((await pauseCall(f.app, id, adult(ANA))).status).toBe(200)
+    options.authorityDown = true
+    expect(await f.deliver()).toEqual(['retry', 'retry'])
+    expect(f.sent).toHaveLength(0)
+    options.authorityDown = false
+    f.scopes.set(BRUNO, null)
+    f.setNow(new Date(NOW.getTime() + 61_000))
+    expect((await f.deliver()).sort()).toEqual(['sent', 'skipped'])
+    expect(f.sent.map((request) => request.recipient.email)).toEqual([EMAILS[ANA]])
+  })
+
   test('Messaging fora: volta à fila com espera e a mesma chave; depois entrega uma vez', async () => {
     const f = setup()
     const id = await f.seed(familySubscription())
