@@ -207,7 +207,7 @@ function CubaoFigure({ config }: Readonly<{ config: FaiscaGameConfigOf<'cubos3d'
     <div
       role="img"
       aria-label={`Uma construção de ${config.cubes.length} cubinhos: ${config.cubes.length - top} embaixo e ${top} em cima, no fundo. Ao lado, o cubão de ${full.length} cubinhos.`}
-      className="grid gap-4 sm:grid-cols-2"
+      className="grid grid-cols-2 gap-2 sm:gap-4"
     >
       <div aria-hidden="true" className="w-full">
         {scene(config.cubes)}
