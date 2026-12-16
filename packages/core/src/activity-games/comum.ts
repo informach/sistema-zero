@@ -1,4 +1,5 @@
 import { z } from 'zod'
+import { pecaDoPlano } from './planejamento'
 
 /**
  * O que os jogos da Faísca e do Explorador dividem sem depender das mecânicas: as listas fixas
@@ -45,6 +46,14 @@ export const paperMark = z
   .strictObject({ shape: z.enum(FAISCA_PAPER_SHAPES), x: int(0, 7), y: int(0, 4) })
   .readonly()
 const cardOption = z.discriminatedUnion('kind', [
+  /** Educação financeira: uma compra do planejamento (uma ou duas peças). */
+  z
+    .strictObject({
+      kind: z.literal('compra'),
+      label: shortText,
+      pieces: z.array(pecaDoPlano).min(1).max(2).readonly(),
+    })
+    .readonly(),
   /**
    * Até 20 na Faísca (as cartas do Avançado erram somando tudo: 17, 13, 16); até 999 no
    * Explorador, em algarismos (“4 dezenas e 13 unidades” tem a alternativa 413).
