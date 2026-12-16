@@ -1,7 +1,8 @@
 import assert from 'node:assert/strict'
 import { runFamiliaComponentBrowser } from './fixtures/familia-component-browser.mjs'
 
-// 1.8 (proposta Família, tela "Criar jogos: Mural"): a aba "Da minha família".
+// A aba "Da minha família" do Mural (desenho da Mesa da família, lote 5). As telas inteiras estão
+// em `mesa-comunidade-browser.mjs`; aqui ficam os estados do componente.
 await runFamiliaComponentBrowser(
   {
     entry: 'tests/fixtures/family-showcase-browser.tsx',
@@ -26,49 +27,53 @@ await runFamiliaComponentBrowser(
 
     const games = page.getByRole('listitem').filter({ has: page.getByRole('heading') })
     assert.equal(await games.count(), 3)
-    // Jogo da criança: abre no Kids, em outra aba.
-    const theo = page.getByRole('link', { name: /Fuga da Lava/ })
+    // Jogo da criança: "Jogar no Kids", em outra aba.
+    const theo = games.filter({ has: page.getByRole('heading', { name: 'Fuga da Lava' }) })
+    const jogarNoKids = theo.getByRole('link', { name: /^Jogar no Kids.*Fuga da Lava/ })
     assert.equal(
-      await theo.getAttribute('href'),
+      await jogarNoKids.getAttribute('href'),
       'https://kids.example.com/jogar/21111111-aaaa-4111-8111-111111111111',
     )
-    assert.equal(await theo.getAttribute('target'), '_blank')
-    await theo.getByText('Theo · publicado em 3 de dez.').waitFor()
-    await theo.getByText('Criança', { exact: true }).waitFor()
-    // Jogo do próprio adulto: abre no Família.
-    const own = page.getByRole('link', { name: /Labirinto do Robô/ })
-    assert.equal(await own.getAttribute('href'), '/jogar/22222222-aaaa-4222-8222-222222222222')
-    assert.equal(await own.getAttribute('target'), null)
-    await own.getByText('Mariana · seu projeto').waitFor()
-    await page.getByText('Paulo · publicado em 2 de out. de 2025').waitFor()
-    await page
-      .getByText(
-        'Só os adultos da sua família veem esta aba. Os projetos de Theo não aparecem para outras famílias.',
-      )
-      .waitFor()
+    assert.equal(await jogarNoKids.getAttribute('target'), '_blank')
+    await theo.getByText('Criança · Theo').waitFor()
+    await theo.getByText('Publicado ontem · abre no Kids').waitFor()
+    // Jogo do próprio adulto: "Jogar" no Família, na mesma aba, sem "Fazer a minha versão".
+    const own = games.filter({ has: page.getByRole('heading', { name: /Labirinto do Robô/ }) })
+    const jogar = own.getByRole('link', { name: /^Jogar.*Labirinto do Robô/ })
+    assert.equal(await jogar.getAttribute('href'), '/jogar/22222222-aaaa-4222-8222-222222222222')
+    assert.equal(await jogar.getAttribute('target'), null)
+    await own.getByText('Adulto · Mariana').waitFor()
+    await own.getByText('Publicado em 28 de novembro').waitFor()
+    assert.equal(await page.getByRole('button', { name: /minha versão/ }).count(), 0)
+    // Ano só fora do corrente.
+    await page.getByText('Publicado em 2 de outubro de 2025').waitFor()
+    // O filtro por pessoa: Todos, a própria pessoa primeiro, os outros adultos e as crianças.
+    const pessoas = page.getByRole('group', { name: 'Mostrar os jogos de' })
+    assert.deepEqual(await pessoas.getByRole('button').allTextContents(), [
+      'Todos',
+      'Mariana',
+      'Paulo',
+      'Theo',
+    ])
+    await page.getByText('Aqui aparece só o que já foi autorizado.', { exact: false }).waitFor()
     await page.screenshot({ path: `${artifacts}/familia-1280.png`, fullPage: true })
-
     // Sem o endereço do Kids, o jogo da criança fica sem link (nunca um link quebrado).
     await page.goto(`${origin}/?kids=nao`)
     await page.getByRole('heading', { name: 'Fuga da Lava' }).waitFor()
     assert.equal(await page.getByRole('link', { name: /Fuga da Lava/ }).count(), 0)
-
     await page.goto(`${origin}/?estado=vazio`)
     await page
       .getByText('Ainda não há jogos publicados pela sua família.', { exact: false })
       .waitFor()
-    await page
-      .getByText('Os projetos das crianças da família não aparecem', { exact: false })
-      .waitFor()
-
+    await page.getByText('Aqui aparece só o que já foi autorizado.', { exact: false }).waitFor()
     await page.goto(`${origin}/?estado=recusa`)
     await page.getByRole('status').getByText('Esta aba é só dos adultos da família.').waitFor()
-
+    // Falha nunca vira lista vazia: "Não deu para ler agora" e o "Tentar de novo".
     await page.goto(`${origin}/?estado=fora`)
-    await page
-      .getByRole('status')
-      .getByText('Não consegui carregar agora. Tente de novo.')
-      .waitFor()
+    await page.getByText('Não deu para ler agora').waitFor()
+    await page.getByText('Não consegui carregar agora. Os jogos da família voltam logo.').waitFor()
+    await page.getByRole('button', { name: 'Tentar de novo' }).waitFor()
+    assert.equal(await page.getByText(/Ainda não há jogos/).count(), 0)
 
     await page.setViewportSize({ width: 390, height: 844 })
     await page.goto(`${origin}/`)

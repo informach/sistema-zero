@@ -1,5 +1,6 @@
 import { describe, expect, test } from 'bun:test'
 import { renderToStaticMarkup } from 'react-dom/server'
+import { CabecalhoDoMural } from '../src/components/familia/community/mural-telas'
 import {
   MURAL_VISITOR_NOTE,
   ThreadDetail,
@@ -97,8 +98,18 @@ describe('cabeçalho do Mural adulto para o visitante', () => {
       new URL('../src/app/(app)/comunidade/mural/page.tsx', import.meta.url),
     ).text()
     expect(source).toContain('shell.hub.getSpaceReadonly(CREATOR_SHOWCASE_SLUGS.adult)')
-    expect(source).toContain('const visitor = muralVisitor(space)')
-    expect(source).toMatch(/visitor \? undefined : \(\s*<Link[\s\S]*Publicar um jogo meu/)
-    expect(source).toMatch(/visitor\s*\?\s*'Jogos prontos da comunidade\. Jogue no navegador\.'/)
+    expect(source).toContain('visitor: muralVisitor(space)')
+    expect(source).toMatch(/<CabecalhoDoMural[\s\S]*visitor=\{remix\.visitor\}/)
+
+    // O cabeçalho (Mesa da família, lote 5) com e sem o visitante.
+    const cabecalho = (visitor: boolean) =>
+      renderToStaticMarkup(<CabecalhoDoMural locked={false} visitor={visitor} studioReady />)
+    const membro = cabecalho(false)
+    expect(membro).toContain('Publicar um jogo meu')
+    expect(membro).toContain('Jogue, comente e faça a sua versão no Estúdio.')
+    const visitante = cabecalho(true)
+    expect(visitante).not.toContain('Publicar um jogo meu')
+    expect(visitante).not.toContain('comente')
+    expect(visitante).toContain('Jogue no navegador.')
   })
 })

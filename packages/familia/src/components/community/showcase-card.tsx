@@ -14,7 +14,9 @@ import Link from 'next/link'
 import { useRouter } from 'next/navigation'
 import { useLayoutEffect, useRef, useState } from 'react'
 import { toast } from 'sonner'
+import { BOTAO_DA_PARTE } from '@/components/familia/comunidade-tabs'
 import { cn } from '@/lib/cn'
+import { capaDoJogo } from '@/lib/family-showcase'
 import { challengeMonthName } from './community/challenge-month'
 import { PersonFace } from './person-face'
 
@@ -35,102 +37,12 @@ export function ShowcaseCard({
   capability: StudioRemixCapability | null
   onOpen: () => void
 }) {
-  const router = useRouter()
-  const [busy, setBusy] = useState(false)
-  const pending = useRef<AbortController | null>(null)
-  const accessKey = JSON.stringify(capability)
-  // biome-ignore lint/correctness/useExhaustiveDependencies: trocar perfil, jogo ou capacidades cancela a autorização em andamento.
-  useLayoutEffect(() => {
-    const cancel = () => pending.current?.abort()
-    const storage = (event: StorageEvent) => {
-      if (event.key === 'sz:kids:session-change') cancel()
-    }
-    window.addEventListener('sz:session-changed', cancel)
-    window.addEventListener('storage', storage)
-    return () => {
-      cancel()
-      window.removeEventListener('sz:session-changed', cancel)
-      window.removeEventListener('storage', storage)
-    }
-  }, [viewerId, accessKey, thread.playId])
-  async function remix() {
-    if (!capability || !viewerId || !thread.playId || busy || pending.current) return
-    const controller = new AbortController()
-    const signal = AbortSignal.any([controller.signal, AbortSignal.timeout(60_000)])
-    pending.current = controller
-    setBusy(true)
-    try {
-      const response = await sessionFetch(`/api/studio/play/${encodeURIComponent(thread.playId)}`, {
-        signal,
-        cache: 'no-store',
-      })
-      if (!response.ok) throw new Error('Jogo indisponível')
-      let snapshot: unknown = await response.json()
-      signal.throwIfAborted()
-      const requirement = remixRequirementFromSnapshot(snapshot)
-      if (!studioRemixCovered(capability, requirement)) {
-        toast.info('Este jogo usa ferramentas que você ainda não liberou na sua jornada.')
-        return
-      }
-      if (requirement.programmingLanguage === 'python') {
-        const { authorizePythonRemix } = await import(
-          '@sistemazero/member-shell/lib/studio-python-remix'
-        )
-        signal.throwIfAborted()
-        const optionsResponse = await sessionFetch('/api/studio/free-options', {
-          signal,
-          cache: 'no-store',
-        })
-        if (!optionsResponse.ok) throw new Error('Ambiente Python indisponível')
-        snapshot = await authorizePythonRemix({
-          snapshot,
-          viewerId,
-          audience: 'adult',
-          options: await optionsResponse.json(),
-          signal,
-          request: async (input) => {
-            const decision = await sessionFetch('/api/studio/free-runtime', {
-              method: 'POST',
-              headers: { 'content-type': 'application/json' },
-              body: JSON.stringify(input),
-              signal,
-            })
-            if (!decision.ok) throw new Error('Acesso ao ambiente Python indisponível')
-            return decision.json()
-          },
-        })
-      } else {
-        const { authorizeJavaScriptCreation } = await import(
-          '@sistemazero/member-shell/lib/studio-javascript-creation'
-        )
-        signal.throwIfAborted()
-        await authorizeJavaScriptCreation(requirement.pro ? 'pro' : 'classic', signal)
-      }
-      signal.throwIfAborted()
-      const projectId = await importCreatorRemix(snapshot, {
-        viewerId,
-        audience: 'adult',
-        capability,
-        name: `Remix de ${thread.title}`,
-        signal,
-      })
-      if (signal.aborted) return
-      void sessionFetch('/api/studio/remix', {
-        method: 'POST',
-        headers: { 'content-type': 'application/json' },
-        body: JSON.stringify({ playId: thread.playId }),
-      }).catch(() => {})
-      toast.success('Sua versão foi criada.')
-      router.push(`/estudio?projeto=${encodeURIComponent(projectId)}`)
-    } catch {
-      if (!signal.aborted) toast.error('Não foi possível criar sua versão. Tente novamente.')
-    } finally {
-      if (pending.current === controller) {
-        pending.current = null
-        setBusy(false)
-      }
-    }
-  }
+  const { busy, remix } = useFazerMinhaVersao({
+    playId: thread.playId,
+    title: thread.title,
+    viewerId,
+    capability,
+  })
   const author = thread.authorDisplayName || 'Criador'
   const challengeMonth = thread.challengeKey ? challengeMonthName(thread.challengeKey) : null
   // O selo vem do `studioMeta` do post (posts antigos não têm: o clique ainda confere no snapshot).
@@ -151,7 +63,10 @@ export function ShowcaseCard({
       ) : (
         <div
           aria-hidden
-          className="flex aspect-video w-full items-center justify-center bg-(--topo) text-(--sz-community-blue-light)"
+          className={cn(
+            'flex aspect-video w-full items-center justify-center',
+            capaDoJogo(thread.id),
+          )}
         >
           <Gamepad2 className="size-[2.6rem]" />
         </div>
@@ -209,7 +124,7 @@ export function ShowcaseCard({
         <div className="mt-auto flex flex-col gap-2.5 pt-2">
           {thread.playId ? (
             <Link
-              className="sz-btn w-full"
+              className={cn(BOTAO_DA_PARTE, 'w-full')}
               href={`/jogar/${thread.playId}`}
               target="_blank"
               rel="noopener noreferrer"
@@ -230,7 +145,7 @@ export function ShowcaseCard({
                 className={cn(
                   // Quebra em duas linhas quando a coluna é estreita (grade de 2 ou 3 jogos), em vez
                   // de passar por cima do botão de comentários.
-                  'sz-btn-outline sz-btn-sm min-w-0 flex-1 whitespace-normal py-2',
+                  'sz-btn-outline min-h-11 min-w-0 flex-1 whitespace-normal px-3 py-2 text-[0.85rem]',
                   locked && 'border-dashed border-muted-foreground text-muted-foreground',
                 )}
               >
@@ -244,7 +159,7 @@ export function ShowcaseCard({
               aria-label="Comentários e reações"
               title="Comentários e reações"
               className={cn(
-                'sz-iconbtn size-[2.4rem]',
+                'sz-iconbtn size-11 shrink-0',
                 !(capability && thread.playId) && 'ml-auto',
               )}
             >
@@ -260,4 +175,120 @@ export function ShowcaseCard({
       </div>
     </article>
   )
+}
+
+/**
+ * "Fazer minha versão" de um jogo publicado (o remix pelo `playId`): confere no snapshot jogável
+ * se as ferramentas da pessoa cobrem o jogo, autoriza o Python ou o JavaScript, importa a cópia no
+ * Estúdio e abre o projeto. Serve ao cartão do Mural adulto e, desde a Mesa da família (lote 5), ao
+ * jogo de outro adulto da família no Mural "Da minha família".
+ */
+export function useFazerMinhaVersao({
+  playId,
+  title,
+  viewerId,
+  capability,
+}: {
+  playId: string | null
+  title: string
+  viewerId: string
+  capability: StudioRemixCapability | null
+}) {
+  const router = useRouter()
+  const [busy, setBusy] = useState(false)
+  const pending = useRef<AbortController | null>(null)
+  const accessKey = JSON.stringify(capability)
+  // biome-ignore lint/correctness/useExhaustiveDependencies: trocar perfil, jogo ou capacidades cancela a autorização em andamento.
+  useLayoutEffect(() => {
+    const cancel = () => pending.current?.abort()
+    const storage = (event: StorageEvent) => {
+      if (event.key === 'sz:kids:session-change') cancel()
+    }
+    window.addEventListener('sz:session-changed', cancel)
+    window.addEventListener('storage', storage)
+    return () => {
+      cancel()
+      window.removeEventListener('sz:session-changed', cancel)
+      window.removeEventListener('storage', storage)
+    }
+  }, [viewerId, accessKey, playId])
+  async function remix() {
+    if (!capability || !viewerId || !playId || busy || pending.current) return
+    const controller = new AbortController()
+    const signal = AbortSignal.any([controller.signal, AbortSignal.timeout(60_000)])
+    pending.current = controller
+    setBusy(true)
+    try {
+      const response = await sessionFetch(`/api/studio/play/${encodeURIComponent(playId)}`, {
+        signal,
+        cache: 'no-store',
+      })
+      if (!response.ok) throw new Error('Jogo indisponível')
+      let snapshot: unknown = await response.json()
+      signal.throwIfAborted()
+      const requirement = remixRequirementFromSnapshot(snapshot)
+      if (!studioRemixCovered(capability, requirement)) {
+        toast.info('Este jogo usa ferramentas que você ainda não liberou na sua jornada.')
+        return
+      }
+      if (requirement.programmingLanguage === 'python') {
+        const { authorizePythonRemix } = await import(
+          '@sistemazero/member-shell/lib/studio-python-remix'
+        )
+        signal.throwIfAborted()
+        const optionsResponse = await sessionFetch('/api/studio/free-options', {
+          signal,
+          cache: 'no-store',
+        })
+        if (!optionsResponse.ok) throw new Error('Ambiente Python indisponível')
+        snapshot = await authorizePythonRemix({
+          snapshot,
+          viewerId,
+          audience: 'adult',
+          options: await optionsResponse.json(),
+          signal,
+          request: async (input) => {
+            const decision = await sessionFetch('/api/studio/free-runtime', {
+              method: 'POST',
+              headers: { 'content-type': 'application/json' },
+              body: JSON.stringify(input),
+              signal,
+            })
+            if (!decision.ok) throw new Error('Acesso ao ambiente Python indisponível')
+            return decision.json()
+          },
+        })
+      } else {
+        const { authorizeJavaScriptCreation } = await import(
+          '@sistemazero/member-shell/lib/studio-javascript-creation'
+        )
+        signal.throwIfAborted()
+        await authorizeJavaScriptCreation(requirement.pro ? 'pro' : 'classic', signal)
+      }
+      signal.throwIfAborted()
+      const projectId = await importCreatorRemix(snapshot, {
+        viewerId,
+        audience: 'adult',
+        capability,
+        name: `Remix de ${title}`,
+        signal,
+      })
+      if (signal.aborted) return
+      void sessionFetch('/api/studio/remix', {
+        method: 'POST',
+        headers: { 'content-type': 'application/json' },
+        body: JSON.stringify({ playId: playId }),
+      }).catch(() => {})
+      toast.success('Sua versão foi criada.')
+      router.push(`/estudio?projeto=${encodeURIComponent(projectId)}`)
+    } catch {
+      if (!signal.aborted) toast.error('Não foi possível criar sua versão. Tente novamente.')
+    } finally {
+      if (pending.current === controller) {
+        pending.current = null
+        setBusy(false)
+      }
+    }
+  }
+  return { busy, remix }
 }

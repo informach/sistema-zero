@@ -10,7 +10,7 @@ O redesenho da área dos adultos (`packages/familia`), pela proposta aprovada no
 | 2 | Início e as variações | feito |
 | 3 | Minha família e a página da criança | feito |
 | 4 | Aprender | feito |
-| 5 | Criar e Comunidade | a fazer |
+| 5 | Criar e Comunidade | feito |
 | 6 | Recados, Conta e Ajuda | a fazer |
 | 7 | Entrada e estados | a fazer |
 
@@ -253,3 +253,51 @@ Divergências das pranchas:
 - **Percurso:** "Sem anotação. Você fez N de M aulas." (não há a aula exata em que parou). A ideia
   feita mostra a data e "Desfazer". "Ver o ranking" a mais. A frase do ranking diz que quem nunca
   escolheu não aparece para os outros. A nota da prancha sobre as conquistas não entrou.
+
+## Lote 5: o serviço
+
+- **Reações do fórum adulto:** só Ajudou, Obrigado e Também passo por isso (`ADULT_FORUM_REACTIONS`
+  no core, chaves `ajudou`, `obrigado`, `tambem-passo`); outra reação no fórum adulto é recusada
+  (`EMOJI_NOT_ALLOWED`) e as antigas ficam no banco sem aparecer. O Mural adulto e o Kids não mudam.
+- **Lista de conversas:** `semResposta=1`, `unreadCount` por canal (até 99) e `challengeTotal`
+  quando a lista vem com o tema.
+- **Respostas:** o autor apaga a própria (`DELETE /hub/comments/:id`, apagamento lógico, hub 0045
+  `author_deleted_at`; a equipe continua apagando pela moderação); `order=desc` com `before`;
+  `apagadas=1` devolve a apagada que alguém respondeu, como "Resposta apagada".
+- **Mural da família:** `playsCount` em cada jogo. **Pensa:** leitura somente leitura no
+  member-shell para o Criar.
+
+⚠️ Ordem de deploy: o Família (com o core novo) sobe junto ou antes do Hub; a rota nova do gateway
+antes do Família oferecer o apagar.
+
+## Lote 5: as telas de Criar e Comunidade
+
+Pranchas Criar, Comunidade, Conversa, Mural e TemaDoMes. Não há prancha de celular: a 390 px
+valem as regras dos lotes 1 a 4 (mesma ordem, nada rolando de lado, alvos de 44 px, letra de 15 px).
+Detalhes em `packages/familia/CLAUDE.md`, seções "Mesa da família, lote 5".
+
+- **Endereços:** a conversa ganhou página (`/comunidade/conversas/<id>`); o Tema do mês foi para
+  `/comunidade/tema-do-mes` (308 de `/desafios`); `/ranking` fica, e vira o link "Ranking, se quiser
+  participar" ao lado das abas Conversas, Mural e Tema do mês.
+- **Provas:** `tests/mesa-criar-browser.mjs` (Criar e Tema do mês) e
+  `tests/mesa-comunidade-browser.mjs` (Conversas, Conversa e Mural), com as variações de vazio,
+  falha e fechado; fotos em `.cache/familia-mesa/criar/` e `.cache/familia-mesa/comunidade/`.
+
+Divergências das pranchas:
+
+- **Criar:** Recentes com Nome, Ferramenta, Mudou em e "Abrir", sem a coluna Situação e sem o menu
+  (Renomear e Duplicar não existem no serviço; Pinta e Molda não abrem um item; excluir fora do
+  editor arrisca a cópia do aparelho). Pinta e Molda dizem "mais de 24" acima da primeira página.
+  "Nova criação" e "Abrir o Estúdio" usam a cor de ação da pessoa. Os botões do cabeçalho ficam à
+  direita, como em todo cabeçalho. Jogo sem capa mostra um ícone. "Último:" usa "ontem", "sábado",
+  "2 de dezembro" (não "há 2 semanas").
+- **Tema do mês:** os passos 1 e 2 dizem o que é verdade ("Pode ser um jogo novo ou um que você
+  ainda não publicou"; "Atualizar um jogo já publicado não muda o mês dele"). O interruptor é
+  "Aparecer no ranking e na liga" (o mesmo de Seu percurso). A prateleira tem "Ver todos".
+- **Comunidade:** os combinados são o texto oficial versionado (trocar pelos itens da prancha
+  obrigaria todos a aceitar de novo). Busca e "seguir" no canal não existem no Hub.
+- **Conversa:** respostas planas com "Em resposta a X" (o Hub não aninha). O botão de voz diz
+  "Falar" (o nome inteiro, "Falar em vez de escrever", fica para o leitor de tela). Denunciar segue
+  o pedido de motivo de antes.
+- **Mural:** Novidades e Mais jogados só na aba de adultos; a da família tem o filtro por pessoa.
+  "Editar" o próprio jogo ficou fora (o item não traz o projeto).
