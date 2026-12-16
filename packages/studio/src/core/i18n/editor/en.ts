@@ -1,5 +1,22 @@
 /** Vocabulary used only after opening the editor, in Classic and Pro. */
 export const en: Record<string, string> = {
+  'terminal.intro.title': 'The terminal is the programmers’ window',
+  'terminal.intro.body':
+    'Here you write commands for the computer, like installing a new part in the game. It is an advanced feature: the game runs without it.',
+  'terminal.intro.open': 'Open the terminal',
+  'terminal.intro.what': 'What can I do with it?',
+  'terminal.intro.noDev': 'The game already runs with the Run button: no npm run dev here.',
+  'terminal.commands.label': 'Useful commands',
+  'terminal.commands.list': 'See the files',
+  'terminal.commands.pieces': 'See the game parts',
+  'terminal.commands.libraries': 'See the libraries',
+  'terminal.commands.install': 'Install a library',
+  'terminal.commands.clear': 'Clear the screen',
+  'terminal.commands.stop': 'Stop what is running',
+  'terminal.restart': 'Stuck? Restart the terminal',
+  'terminal.restartHint': 'Restart the terminal if it gets stuck',
+  'terminal.intro.tech':
+    'The terminal uses WebContainers, an isolated Node.js inside the browser, and needs the server’s COOP/COEP isolation.',
   'moldaScenes.source': 'Choose what to bring from Molda',
   'moldaScenes.creations': 'My creations',
   'moldaScenes.title': 'Scenes',

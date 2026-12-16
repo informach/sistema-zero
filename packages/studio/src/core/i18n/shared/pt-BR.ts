@@ -5,23 +5,6 @@ export const ptBR: Record<string, string> = {
   'console.filter.errors': 'Erros',
   'console.filter.empty': 'Nada aqui com este filtro.',
   'run.repl.running': 'O programa ainda está rodando. Espere ele terminar para testar.',
-  'terminal.intro.title': 'O terminal é a janela dos programadores',
-  'terminal.intro.body':
-    'Aqui você escreve comandos para o computador, como instalar uma peça nova no jogo. É um recurso avançado: o jogo roda sem ele.',
-  'terminal.intro.open': 'Abrir o terminal',
-  'terminal.intro.what': 'O que dá para fazer nele?',
-  'terminal.intro.noDev': 'O jogo já roda pelo botão Rodar: aqui não precisa de npm run dev.',
-  'terminal.commands.label': 'Comandos úteis',
-  'terminal.commands.list': 'Ver os arquivos',
-  'terminal.commands.pieces': 'Ver as peças do jogo',
-  'terminal.commands.libraries': 'Ver as bibliotecas',
-  'terminal.commands.install': 'Instalar uma biblioteca',
-  'terminal.commands.clear': 'Limpar a tela',
-  'terminal.commands.stop': 'Parar o que está rodando',
-  'terminal.restart': 'Travou? Reiniciar terminal',
-  'terminal.restartHint': 'Reiniciar o terminal se ele travar',
-  'terminal.intro.tech':
-    'O terminal usa WebContainers, um Node.js isolado dentro do navegador, e precisa do isolamento COOP/COEP do servidor.',
   'run.controls': 'Rodar e parar',
   // ── Os rótulos unificados de execução (decisão da dona, 08/11/2026): Rodar / Rodar de novo /
   // Parar em TODA prévia (Pro e Ponte clássica). O player público mantém "Jogar", que é outra ação.
