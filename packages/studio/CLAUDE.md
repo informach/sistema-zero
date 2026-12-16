@@ -1,5 +1,39 @@
 # @sistemazero/studio
 
+## A gaveta "Trazer do Pinta / do Molda" da Cena Viva (Faísca e Explorador, 16/12/2026)
+
+Canvas "Trazer do Pinta e do Molda: janelas por faixa" (https://claude.ai/artifact/LC9tYiiNKHAUJqiUxtA1Kq);
+decisão dela: "Implementar as duas". `cena-viva/CenaTrazer.tsx` (sob demanda, do `CenaArrumacao`).
+- **Quando**: com `features.faisca` ou `explorador` E a galeria do host (Pinta no palco 2D, Molda
+  na mesa 3D). O "Trazer do Pinta"/"Trazer do Molda" da bandeja e o + dos Cenários abrem a gaveta
+  no lugar da janela dos materiais. As outras faixas e o host sem galeria seguem pela janela de
+  sempre (`libraryImportPending`), com os testes de antes.
+- **Onde**: portal no `.sz-pro-stage` (o `ClassicStage` ganha `relative` só com a Cena Viva): sobe
+  de baixo por cima do palco, com um véu que fecha no toque; Esc e o X também fecham.
+- **O que entra**: Personagens = papel `sprite` do Pinta; Cenários = só `background` (mapas e peças
+  são do Jogo 2D); na mesa só `kind: 'model'` do Molda. O desenho que já está no projeto (o
+  `personalIdOf`) não é trazido de novo: em cena ganha o visto e tocar só escolhe; num cenário só
+  ganha a marca `background`. Trazer usa as mesmas funções da janela (`addPintaCreationToProject`
+  com `background` nos cenários, `importRegionalPintaMaterial`, `addMoldaCreationToProject`); a
+  revisão do Molda (`needs-review`) é aceita sem perguntar, como o modelo da aula. Depois, o painel
+  pede `colocar` (ou `inicio` no cenário) pelas filas de sempre; cena cheia deixa o desenho nos
+  materiais e diz isso.
+- **Faísca**: escura, sem texto (o nome é só o `aria-label`), 4 colunas; a pergunta falada ao abrir
+  ("Quem vai entrar?", "Qual cenário?", "Quem vai entrar na mesa?"); um toque traz e a gaveta desce.
+  Galeria vazia: o + grande e "Vamos desenhar no Pinta?". **Explorador**: clara, nome com o hífen
+  virando espaço (`nomeFalado`), botão "Trazer"/"Usar como cenário"/"No jogo", filtros Personagens
+  e Cenários (o de saída é o do +), busca só com mais de 12 no filtro; fica aberta com a linha
+  "<nome> entrou no jogo. A gaveta fica aberta para trazer mais.".
+- **Voz**: o título é fala fixa (Zappy); segurar um cartão 600 ms diz o nome na voz do aparelho e
+  não traz (o clique seguinte é engolido); "<nome> entrou na cena" também vai ao aparelho (nome da
+  criança).
+- **"Desenhar um novo"**: `openEditor?()` OPCIONAL nos dois adaptadores (o member-shell abre
+  `/pinta` ou `/molda` numa aba nova); sem ele o + some. Depois de abrir, a gaveta relê a galeria
+  quando a janela volta ao foco.
+- Testes: `cena-viva/CenaTrazer.test.tsx` (as duas faixas, cenário, mesa 3D com a revisão, segurar,
+  já no jogo, busca, galeria vazia, erro). Conferido no playground (`?faixa=faisca` e
+  `?faixa=explorador`, palco e mesa), que ganhou desenhos de demonstração e o `openEditor`.
+
 ## As falas na voz do Zappy (16/12/2026)
 
 Pedido dela: "As vozes tem que ser no Zappy do elevenlabs." Desenho e privacidade:
@@ -87,7 +121,8 @@ Pedido dela (o anexo com o + tracejado no fim dos Cenários). Só no palco 2D, s
   caminho) e quando a criança escolhe pelo + dos Cenários. A Cena Viva trata como cenário o que
   `isCenaSceneAsset` diz (`assetPicture.ts`: `scene` do Pinta Cenários OU `background`): o menu de
   cenário dos blocos o oferece, o de quem faz e a bandeja do + dos personagens não.
-- **O caminho:** o + (`data-sz-cena-trazer-cenario`, `CenaArrumacao.tsx`) diz "Qual cenário?",
+- **O caminho** (desde a gaveta, só fora da Faísca e do Explorador, ou sem a galeria do host): o +
+  (`data-sz-cena-trazer-cenario`, `CenaArrumacao.tsx`) diz "Qual cenário?",
   guarda os cenários de antes e pede `libraryImportPending: 'pinta-cenario'`. O `AssetsPanel`
   abre o `PintaImportDialog` com `purpose="cenario"`: título "Trazer um cenário do Pinta", só os
   papéis fundo e mapa, botão "Usar como cenário"; o desenho já no projeto só ganha a marca (sem

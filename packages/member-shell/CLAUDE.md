@@ -1,5 +1,12 @@
 # CLAUDE.md — @sistemazero/member-shell
 
+## "Desenhar um novo" na gaveta da Cena Viva (16/12/2026)
+
+`use-studio-creation-libraries.ts`: os adaptadores do Pinta e do Molda ganharam `openEditor`, que
+abre `/pinta` ou `/molda` do próprio app numa aba nova (`window.open(…, '_blank', 'noopener')`).
+É o + da gaveta "Trazer do Pinta / do Molda" da Cena Viva (CLAUDE.md do studio); a gaveta relê a
+galeria quando a aba do Estúdio volta ao foco. Os dois apps têm as rotas.
+
 ## Transcrição da aula, "Ouvir" e dúvida do curso (16/12/2026, Mesa da família, lote 4)
 
 - Cliente: `members.getLessonTranscripts(slug, lessonId, {parents?})` e
