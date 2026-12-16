@@ -220,6 +220,23 @@ try {
         fullPage: true,
         animations: 'disabled',
       })
+      if (viewport.width === 360 && name.endsWith('-r3')) {
+        const testar = page.getByRole('button', { name: 'Testar no brinquedo' })
+        // Um instantâneo não revela a oscilação entre a escala do jogo e o mínimo do tema.
+        const estavel = await testar.evaluate(async (button) => {
+          const initial = button.getBoundingClientRect()
+          for (let i = 0; i < 8; i++) {
+            await new Promise(requestAnimationFrame)
+            const rect = button.getBoundingClientRect()
+            if (rect.height < 44 || rect.height !== initial.height || rect.y !== initial.y)
+              return false
+          }
+          return true
+        })
+        if (!estavel) throw new Error(`Botão do cartão pequeno ou instável: ${name}`)
+        await testar.click()
+        await page.getByRole('button', { name: 'Voltar ao cartão' }).click()
+      }
       explorador++
     }
     await page.close()
