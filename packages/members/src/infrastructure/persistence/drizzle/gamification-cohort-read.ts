@@ -16,7 +16,7 @@ import {
   cohortRecordHasCurrentLifecycle,
 } from '../../../domain/gamification/current-cohort'
 import { localDateSaoPaulo } from '../../../domain/gamification/gamification'
-import { weeklyPeriodKey } from '../../../domain/gamification/missions'
+import { monthBoundsUtc, weeklyPeriodKey } from '../../../domain/gamification/missions'
 import { LearningSubjectClassificationRequiredError } from '../../../domain/learning/learning-subject.errors'
 import type { QualifiedCohortRead } from '../../../domain/ports/gamification-cohort.port'
 import { canonicalJson } from '../../../domain/shared/stable-json'
@@ -49,7 +49,6 @@ export interface CohortDomainOriginsReader {
 }
 const keyText = (key: CohortPhysicalKey) => `${key.physicalAudience}:${key.userId}:${key.accountId}`
 type PhysicalRow = {
-  unanchored?: boolean
   userId: string
   accountId: string | null
   id: string
@@ -78,25 +77,41 @@ export async function captureGamificationCohortOn(
     xpSnapshot = row.value
   }
   const candidates: CohortCapture['candidates'][number][] = []
-  const pendingBands: { profileId: string; factsHash: string }[] = []
   let after: string | null = null
   while (true) {
     await beforeSql()
     let rows: PhysicalRow[]
     if (scope.kind === 'ranking') {
       const { xpAfterSnapshot, snapshotXp } = rankingXpSourceOn(tx, scope.audience, xpSnapshot)
+      const month = monthBoundsUtc(scope.monthKey)
+      const viewer = window.viewer.identity
+      // A população é a do mês e do snapshot do cursor. Nenhum XP de outro mês
+      // entra na seleção, mesmo quando o saldo vitalício do perfil é positivo.
+      const scored = sql`exists (
+        select 1 from members.xp_events e
+        where e.user_id=${gamificationProfiles.userId} and e.audience=${scope.audience}
+          and e.created_at>=${month.from.toISOString()}::timestamptz
+          and e.created_at<${month.to.toISOString()}::timestamptz
+          and pg_visible_in_snapshot(e.transaction_id,${xpSnapshot}::pg_snapshot)
+        having sum(e.amount)>0)`
+      // Uma linha histórica de outro perfil ainda sem classificação não é
+      // participante. A origem, a geração e o vínculo canônico são requisitos
+      // de entrada. Abaixo, os recibos e a integridade das três provas continuam
+      // obrigatórios. O próprio perfil nunca pode escapar da conferência.
+      const classifiedPeer =
+        viewer.kind === 'learner_profile'
+          ? sql`(
+        ${gamificationProfiles.userId}=${viewer.profileId}::uuid or (
+          exists (select 1 from members.subject_domain_origins d where d.subject_kind='learner_profile'
+            and d.subject_id=${gamificationProfiles.userId} and d.domain='gamification')
+          and exists (select 1 from members.creation_subject_generations g
+            where g.subject_kind='learner_profile' and g.subject_id=${gamificationProfiles.userId})
+          and exists (select 1 from members.canonical_learner_profiles p
+            where p.profile_id=${gamificationProfiles.userId} and p.deleted_at is null)
+        ))`
+          : undefined
       const query = tx
         .select({
-          // Não inferir um dono. Apenas a ausência das duas provas permite
-          // consultar se o par tem faixa. Provas parciais ou conflitantes continuam fatais.
-          unanchored:
-            scope.audience === 'kids'
-              ? sql<boolean>`
-            not exists(select 1 from members.creation_subject_generations g
-              where g.subject_id=${gamificationProfiles.userId} and g.subject_kind='learner_profile')
-            and not exists(select 1 from members.subject_domain_origins d
-              where d.subject_id=${gamificationProfiles.userId} and d.subject_kind='learner_profile' and d.domain='gamification')`
-              : sql<boolean>`false`,
           userId: gamificationProfiles.userId,
           accountId: gamificationProfiles.accountId,
           id: gamificationProfiles.id,
@@ -113,6 +128,8 @@ export async function captureGamificationCohortOn(
             eq(gamificationProfiles.audience, scope.audience),
             eq(gamificationProfiles.privileged, false),
             gt(snapshotXp, 0),
+            scored,
+            classifiedPeer,
             scope.audience === 'kids'
               ? sql`${gamificationProfiles.userId} not in (select ${parentControls.userId} from ${parentControls} where ${parentControls.ranking}=false)`
               : undefined,
@@ -158,18 +175,6 @@ export async function captureGamificationCohortOn(
     }
     window.assertCurrent()
     if (rows.length === 0) break
-    const last = rows.at(-1)
-    if (!last || (after !== null && last.userId <= after)) return window.fail()
-    after = last.userId
-    rows = rows.filter((row) => {
-      if (!row.unanchored) return true
-      const viewer = window.viewer.identity
-      if (viewer.kind !== 'learner_profile' || viewer.profileId === row.userId)
-        throw new LearningSubjectClassificationRequiredError()
-      pendingBands.push({ profileId: row.userId, factsHash: sha256Hex(canonicalJson(row)) })
-      return false
-    })
-    if (!rows.length) continue
     const keys = rows.map((row) => ({
         physicalAudience: scope.audience,
         userId: row.userId,
@@ -225,8 +230,11 @@ export async function captureGamificationCohortOn(
         jsonb_build_array('creation-subject-generation-institution-v1',g.subject_kind,g.subject_id,g.institution_origin_sha256,to_char(g.auth_created_at at time zone 'UTC','YYYY-MM-DD"T"HH24:MI:SS.US"Z"'))
         else jsonb_build_array('creation-subject-generation-v1',g.subject_kind,g.subject_id,g.creator_account_snapshot_id,to_char(g.auth_created_at at time zone 'UTC','YYYY-MM-DD"T"HH24:MI:SS.US"Z"')) end::text,'UTF8')),'hex') limit 1`)
     if (invalid.length) throw new LearningSubjectClassificationRequiredError()
+    const last = rows.at(-1)
+    if (!last || (after !== null && last.userId <= after)) return window.fail()
+    after = last.userId
   }
-  const body = { scope, xpSnapshot, candidates, ...(pendingBands.length ? { pendingBands } : {}) }
+  const body = { scope, xpSnapshot, candidates }
   window.assertCurrent()
   return CohortCaptureSchema.parse({ ...body, fingerprint: cohortCaptureHash(body) })
 }

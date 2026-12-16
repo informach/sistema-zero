@@ -78,16 +78,19 @@ export class DrizzleCurrentRankingRepository
           ? row.target.identity.profileId
           : row.target.identity.accountId,
       )
-    if (viewer.identity.kind === 'adult_account')
-      return { ownId, ids: [...new Set([...eligible, ownId])] }
-    const ids = [...new Set([...eligible, ownId])],
-      controls = new Map<string, boolean | null>()
-    for (let start = 0; start < ids.length; start += 200) {
+    // Só a liga admite a primeira entrada com zero XP. No mês até a própria
+    // pontuação tem de vir da população comprovada, nunca só do ID da sessão.
+    const ids =
+      evidence.capture.scope.kind === 'ranking' ? eligible : [...new Set([...eligible, ownId])]
+    if (viewer.identity.kind === 'adult_account') return { ownId, ids }
+    const controls = new Map<string, boolean | null>()
+    const profilesToCheck = ids.includes(ownId) ? ids : [...ids, ownId]
+    for (let start = 0; start < profilesToCheck.length; start += 200) {
       await beforeSql()
       const rows = await tx
         .select({ id: parentControls.userId, ranking: parentControls.ranking })
         .from(parentControls)
-        .where(inArray(parentControls.userId, ids.slice(start, start + 200)))
+        .where(inArray(parentControls.userId, profilesToCheck.slice(start, start + 200)))
       for (const row of rows) controls.set(row.id, row.ranking)
     }
     if (!parentRankingShown({ ranking: controls.get(ownId) ?? null }, band))
@@ -269,6 +272,11 @@ export class DrizzleCurrentRankingRepository
       after?: { xp: number; userId: string }
     },
   ) {
+    if (
+      evidence.capture.scope.kind !== 'ranking' ||
+      evidence.capture.scope.monthKey !== input.monthKey
+    )
+      return evidence.window.fail()
     return this.qualified(evidence, ages, async (tx, roster, beforeSql) => {
       const scores = await this.scores(
         tx,

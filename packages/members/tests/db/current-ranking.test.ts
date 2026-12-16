@@ -692,36 +692,72 @@ sqlTest(
 )
 
 sqlTest(
-  'ranking mensal não adota XP sem origem e só exclui o par se o Auth comprovar faixa nula',
+  'ranking mensal só inclui XP conferido do mês e preserva o histórico de outra criança',
   async () => {
     const f = await fixture(),
       me = await f.child('realizador', 35),
       peer = await f.child('realizador', 70)
-    const pending = randomUUID()
-    await f.db.insert(gamificationProfiles).values({
-      id: randomUUID(),
-      userId: pending,
-      accountId: randomUUID(),
-      audience: 'kids',
-      xp: 400,
-      createdAt: now,
-      updatedAt: now,
-    })
+    const pendingChild = await f.child('realizador', 0)
+    const pending = pendingChild.id
     const ranking = () => f.service.monthly(me.actor, { audience: 'kids', limit: 20 })
     const page = await ranking()
     expect(page.total).toBe(2)
     expect(page.me?.position).toBe(2)
     expect(page.items.map((row) => row.xp)).toEqual([70, 35])
     f.bands.set(pending, 'realizador')
-    expect(await errorCode(ranking())).toBe('LEARNING_SUBJECT_CLASSIFICATION_REQUIRED')
+    await f.db.insert(xpEvents).values({
+      id: randomUUID(),
+      userId: pending,
+      audience: 'kids',
+      sourceType: 'lesson_complete',
+      sourceId: randomUUID(),
+      amount: 400,
+      createdAt: now,
+    })
+    // Um evento solto, sem perfil de pontuação, não entra nem pelo ID da sessão.
+    expect(
+      (await f.service.monthly(pendingChild.actor, { audience: 'kids', limit: 20 })).me,
+    ).toBeNull()
+    const orphanId = randomUUID()
+    await f.db.insert(gamificationProfiles).values({
+      id: randomUUID(),
+      userId: orphanId,
+      accountId: randomUUID(),
+      audience: 'kids',
+      xp: 400,
+      createdAt: now,
+      updatedAt: now,
+    })
+    await f.db.insert(xpEvents).values({
+      id: randomUUID(),
+      userId: orphanId,
+      audience: 'kids',
+      sourceType: 'lesson_complete',
+      sourceId: randomUUID(),
+      amount: 400,
+      createdAt: now,
+    })
+    f.bands.set(orphanId, 'realizador')
+    expect((await ranking()).total).toBe(2)
+    const previous = await f.child('realizador', 900)
+    await f.db
+      .update(xpEvents)
+      .set({ createdAt: new Date('2026-12-01T02:59:59Z') })
+      .where(eq(xpEvents.userId, previous.id))
+    expect((await ranking()).total).toBe(2)
+    await f.db
+      .update(xpEvents)
+      .set({ createdAt: new Date('2026-12-01T03:00:00Z') })
+      .where(eq(xpEvents.userId, previous.id))
+    expect((await ranking()).total).toBe(3)
     const [orphan] = await f.db
       .select()
       .from(gamificationProfiles)
-      .where(eq(gamificationProfiles.userId, pending))
+      .where(eq(gamificationProfiles.userId, orphanId))
     expect(orphan?.xp).toBe(400)
-    f.bands.set(pending, null)
+    f.bands.set(orphanId, null)
     const peerPage = await f.service.monthly(peer.actor, { audience: 'kids', limit: 20 })
-    expect(peerPage.me?.position).toBe(1)
+    expect(peerPage.me?.position).toBe(2)
   },
   60000,
 )
