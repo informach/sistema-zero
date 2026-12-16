@@ -238,7 +238,8 @@ test('a última estrela conclui e abre o fim com a próxima parada da trilha', a
     variants: [{ id: PLAYER_IDS.variant, title: 'Jogar' }],
     levels: null,
   }))
-  const calls = network(({ url, method }) => {
+  const restarts: unknown[] = []
+  const calls = network(({ url, method, body }) => {
     if (url.includes('/acervo/')) return Response.json({ items, hasMore: false, nextCursor: null })
     if (url === '/api/bibliotecas/tentativas')
       return Response.json([
@@ -255,6 +256,9 @@ test('a última estrela conclui e abre o fim com a próxima parada da trilha', a
     if (method === 'POST' && url.endsWith('/complete'))
       return Response.json(gameView(3, 'completed'))
     if (method === 'POST' && url.endsWith('/restarts')) {
+      restarts.push(body)
+      if (restarts.length === 1)
+        return Response.json({ error: { message: 'Tente jogar de novo.' } }, { status: 503 })
       const fresh = gameView(0)
       return Response.json({ ...fresh, attempt: { ...fresh.attempt, id: id(900) } })
     }
@@ -276,7 +280,12 @@ test('a última estrela conclui e abre o fim com a próxima parada da trilha', a
   )
   // Jogar de novo começa outra tentativa e vai direto à rodada 1 (sem passar pela abertura).
   fireEvent.click(screen.getByRole('button', { name: 'Jogar de novo' }))
+  expect((await screen.findByRole('alert')).textContent).toContain('Tente jogar de novo.')
+  expect(pushes).toHaveLength(0)
+  fireEvent.click(screen.getByRole('button', { name: 'Jogar de novo' }))
   await waitFor(() => expect(pushes).toEqual([`/bibliotecas/tentativa/${id(900)}`]))
+  expect(restarts).toHaveLength(2)
+  expect(restarts[1]).toEqual(restarts[0])
   expect(calls.some((call) => call.method === 'POST' && call.url.endsWith('/restarts'))).toBe(true)
 })
 
