@@ -11,6 +11,7 @@ import {
 } from '../activity-manifests/schemas'
 import { FAISCA_BASICO_ACTIVITIES, type FaiscaCatalogActivity } from './catalog'
 import { FAISCA_AVANCADO_ACTIVITIES } from './catalog-avancado'
+import { EXPLORADOR_BASICO_ACTIVITIES } from './catalog-explorador'
 import { FAISCA_INTERMEDIARIO_ACTIVITIES } from './catalog-intermediario'
 import { faiscaPagina } from './paginas'
 
@@ -105,7 +106,26 @@ const TEAM: Record<number, readonly [string, string, string]> = {
   ],
 }
 
+/** Faixa, idades, anos e chaves: Faísca (5–6 anos) ou Explorador (7–8 anos). */
+type Perfil = Readonly<{
+  id: 'faisca' | 'explorador'
+  levels: Readonly<{ from: number; to: number }>
+  suggestedAges: Readonly<{ from: number; to: number }>
+  gradeRange: Readonly<{ from: number; to: number }>
+  areas: Record<number, Area>
+}>
+
+const FAISCA: Perfil = {
+  id: 'faisca',
+  levels: { from: 0, to: 1 },
+  suggestedAges: { from: 5, to: 6 },
+  gradeRange: { from: 0, to: 1 },
+  areas: AREAS,
+}
+
 type Level = Readonly<{
+  /** Sem perfil, é a Faísca. */
+  perfil?: Perfil
   difficulty: 'basic' | 'intermediate' | 'advanced'
   team: Record<number, readonly [string, string, string]>
   rationale: string
@@ -131,10 +151,11 @@ const PAGINA_LEVEL = {
 } as const
 
 function faiscaActivityEntry(activity: FaiscaCatalogActivity, level: Level) {
-  const area = AREAS[activity.number]
+  const perfil = level.perfil ?? FAISCA
+  const area = perfil.areas[activity.number]
   const team = level.team[activity.number]
   if (!area || !team) throw new Error(`Atividade sem área ou orientação: ${activity.number}`)
-  const key = `mo.faisca.jogo.${level.difficulty}.${String(activity.number).padStart(2, '0')}`
+  const key = `mo.${perfil.id}.jogo.${level.difficulty}.${String(activity.number).padStart(2, '0')}`
   const criteria = activity.rounds.map((_, index) => `rodada-${index + 1}`)
   return {
     sourceNamespace: FAISCA_BASICO_NAMESPACE,
@@ -161,7 +182,7 @@ function faiscaActivityEntry(activity: FaiscaCatalogActivity, level: Level) {
       skillsPracticed: ['raciocinar', 'testar'],
       curricularReferences: [],
       startingInstructions:
-        faiscaPagina(PAGINA_LEVEL[level.difficulty], activity.number)?.fala ??
+        faiscaPagina(PAGINA_LEVEL[level.difficulty], activity.number, perfil.id)?.fala ??
         'Ouça o Zappy e brinque.',
       playtestProcedure: [],
       homeGuide: null,
@@ -173,15 +194,15 @@ function faiscaActivityEntry(activity: FaiscaCatalogActivity, level: Level) {
       ],
       professionalGuidance: [...team],
       record: {
-        ageBand: 'faisca',
-        levels: { from: 0, to: 1 },
-        suggestedAges: { from: 5, to: 6 },
+        ageBand: perfil.id,
+        levels: perfil.levels,
+        suggestedAges: perfil.suggestedAges,
         primaryArea: area.primaryArea,
         secondaryAreas: [],
         learningArea: 'matematica',
         pedagogicalClassifications: [
           {
-            ageBand: 'faisca',
+            ageBand: perfil.id,
             topic: area.topic,
             difficulty: { from: level.difficulty, to: level.difficulty },
             status: 'reviewed',
@@ -200,7 +221,7 @@ function faiscaActivityEntry(activity: FaiscaCatalogActivity, level: Level) {
         prerequisiteKeys: [],
         trackKeys: [],
         stage: 'practice',
-        gradeRange: { from: 0, to: 1 },
+        gradeRange: perfil.gradeRange,
       },
       variants: [
         {
@@ -478,6 +499,181 @@ export function createFaiscaAvancadoManifest(): ActivityManifest {
     },
     activities: FAISCA_AVANCADO_ACTIVITIES.map((activity) =>
       faiscaActivityEntry(activity, AVANCADO),
+    ),
+  })
+}
+
+const AREAS_EXPLORADOR: Record<number, Area> = {
+  1: {
+    primaryArea: 'ma-contagem-numeracao',
+    skill: 'decimal',
+    topic: 'Sistema de numeração decimal',
+  },
+  2: { primaryArea: 'ma-padroes-igualdade', skill: 'ciclo', topic: 'Sequências que se repetem' },
+  3: {
+    primaryArea: 'ma-formas-transformacoes',
+    skill: 'transformacoes',
+    topic: 'Formas e sólidos',
+  },
+  4: {
+    primaryArea: 'ma-contagem-numeracao',
+    skill: 'problemas-com-desenho',
+    topic: 'Problemas com barras',
+  },
+  5: { primaryArea: 'ma-medidas', skill: 'regua', topic: 'Régua' },
+  6: { primaryArea: 'ma-localizacao-caminhos', skill: 'caminhos', topic: 'Direções e giros' },
+  7: { primaryArea: 'ma-contagem-numeracao', skill: 'contagem', topic: 'Combinações com tabela' },
+  8: { primaryArea: 'ma-dados-graficos', skill: 'dados', topic: 'Gráficos e tabelas' },
+  9: { primaryArea: 'ma-padroes-igualdade', skill: 'igualdade', topic: 'Igualdade' },
+  10: { primaryArea: 'ma-localizacao-caminhos', skill: 'caminhos', topic: 'Caminhos' },
+  11: {
+    primaryArea: 'ma-formas-transformacoes',
+    skill: 'formas-e-posicoes',
+    topic: 'Composição e área',
+  },
+  12: {
+    primaryArea: 'ma-padroes-igualdade',
+    skill: 'sequencias-iniciais',
+    topic: 'Padrões que crescem',
+  },
+  13: { primaryArea: 'pc-logica-decisoes', skill: 'logica', topic: 'Pior caso' },
+  14: { primaryArea: 'ma-padroes-igualdade', skill: 'igualdade', topic: 'Símbolos com valor' },
+  15: { primaryArea: 'ma-operacoes-calculo', skill: 'operacoes', topic: 'Grupos iguais e resto' },
+  16: { primaryArea: 'ma-medidas', skill: 'medidas-unidades', topic: 'Unidades de medida' },
+  17: { primaryArea: 'ma-tempo-dinheiro', skill: 'calendario', topic: 'Calendário e relógio' },
+  18: { primaryArea: 'pc-logica-decisoes', skill: 'extremos', topic: 'Extremos' },
+}
+
+/** Orientação da equipe do Explorador · Básico: as rodadas, o objetivo olímpico e o que observar. */
+const TEAM_EXPLORADOR: Record<number, readonly [string, string, string]> = {
+  1: [
+    'R1 objeto: 34 figurinhas soltas viram 3 envelopes de 10 + 4; escolher 34 (43 = trocou; 7 = contou grupos). R2 desenho: dar barras e bolinhas até Debinha ter tanto quanto Dedé (42). R3 cartão: 4 dezenas e 13 unidades → 53 (413 = juntou os números).',
+    'Objetivo olímpico: valor posicional com troca (Mirim 1).',
+    'Observe: contou de 10 em 10 ou de 1 em 1?',
+  ],
+  2: [
+    'R1 objeto: completar os vagões 7–12 com o bloco estrela, bola, bola. R2 desenho: sapo na reta de 5 em 5 (20 e 30; 16 = de um em um). R3 cartão: estrela, bola, quadrado → vagão 12 é quadrado.',
+    'Objetivo olímpico: posição numa sequência que se repete.',
+    'Observe: usou “Marcar blocos”?',
+  ],
+  3: [
+    'R1 objeto: levar os 3 quadrados (um girado) para a caixa; retângulo e losango ficam. R2 desenho: qual sólido deixou cada marca (cubo, cilindro, cone). R3 cartão: a mesma peça L, só girada (espelhada não vale).',
+    'Objetivo olímpico: rotação não é reflexão (Canguru P).',
+    'Observe: deixou o quadrado girado de fora?',
+  ],
+  4: [
+    'R1 objeto: Ana 8, Beto 3 a mais → 11 (3 = só a parte a mais). R2 desenho: juntos 12, Beto 2 a mais → Ana 5, Beto 7. R3 cartão: duas caixas iguais + 4 = 12 → 4.',
+    'Objetivo olímpico: problemas com barras, base da álgebra sem letras.',
+    'Observe: alinhou as barras no mesmo começo?',
+  ],
+  5: [
+    'R1 objeto: a fita que começa antes parece maior; encostar na parede e medir com clipes. R2 desenho: fita do 3 ao 8 → 5 (8 = leu a ponta). R3 cartão: lápis do 2 ao 9 → 7.',
+    'Objetivo olímpico: medir fora do zero (régua quebrada).',
+    'Observe: contou marcas ou espaços?',
+  ],
+  6: [
+    'R1 objeto: programar o robô até a padaria com Frente e viradas. R2 desenho: o robô vem de frente para a criança; a direita dele é a esquerda dela. R3 cartão: 3 quartos de volta para a direita → aponta para a esquerda.',
+    'Objetivo olímpico: referência do corpo que anda e giros.',
+    'Observe: errou a direita na R2?',
+  ],
+  7: [
+    'R1 objeto: 2 bichos × 3 chapéus = 6 fotos no álbum; repetida treme. R2 desenho: tabela de sorvetes com uma casa proibida → 5 (6 = esqueceu a proibição). R3 cartão: 4 bichos e 3 chapéus → 12 (7 = somou).',
+    'Objetivo olímpico: contagem com tabela e casa proibida.',
+    'Observe: usou “Organizar”?',
+  ],
+  8: [
+    'R1 objeto: montar o gráfico das frutas; maçã ganhou da banana por 1. R2 desenho: cada figurinha vale 2; 8 crianças → 4 figurinhas (8 = ignorou a legenda). R3 cartão: tabela de dupla entrada, bola = 5 + 6 = 11.',
+    'Objetivo olímpico: gráfico com escala e dupla entrada.',
+    'Observe: olhou a legenda antes de completar?',
+  ],
+  9: [
+    'R1 objeto: 2 sacos + 3 = 11; tirar dos dois lados e repartir → 4 em cada saco. R2 desenho: 1 melão = 3 laranjas; 2 melões → 6 laranjas. R3 cartão: 3 bolas = 12 cubos → 4.',
+    'Objetivo olímpico: igualdade e balança.',
+    'Observe: tirou de um lado só?',
+  ],
+  10: [
+    'R1 objeto: dois caminhos diferentes só com → e ↑ (5 quarteirões). R2 desenho: desviar das obras pelo caminho mais curto (o jogo calcula o mínimo). R3 cartão: malha 2×1, só → e ↑ → 3 caminhos.',
+    'Objetivo olímpico: contar caminhos e menor caminho com obstáculo.',
+    'Observe: o segundo caminho foi mesmo diferente?',
+  ],
+  11: [
+    'R1 objeto: cobrir o retângulo 4×2 com 3 peças, girando. R2 desenho: a alta e fina (6) contra o T (7); contar casas. R3 cartão: 4×3 perdeu 2 → 10.',
+    'Objetivo olímpico: área por contagem e recorte.',
+    'Observe: escolheu a figura mais alta sem contar?',
+  ],
+  12: [
+    'R1 objeto: torres 2, 4, 6 → figura 4 com 8 cubos, com tabela ao lado. R2 desenho: casinhas de palitos 4, 7, 10 → 13 (16 = não dividiu o palito). R3 cartão: 3, 5, 7 bolinhas → figura 5 = 11.',
+    'Objetivo olímpico: padrão que cresce e tabela posição × quantidade.',
+    'Observe: usou a tabela?',
+  ],
+  13: [
+    'R1 objeto: 3 vermelhas e 4 azuis; certeza de uma azul → 4 (o Zappy tira “com azar”). R2 desenho: meias de 2 cores → 3 para um par. R3 cartão: 5 verdes e 2 amarelas → 6.',
+    'Objetivo olímpico: princípio das gavetas e pior caso.',
+    'Observe: confundiu “pode vir” com “é certo”?',
+  ],
+  14: [
+    'R1 objeto: estrela + estrela = 14 → 7; estrela + lua = 11 → 4, repartindo cubos. R2 desenho: o cofre com 3 pistas (■ 3, ▲ 4, ● 2). R3 cartão: ♥ + ♥ = 10, ♥ + ★ = 8 → 3.',
+    'Objetivo olímpico: lógica de símbolos, cada um com um valor só.',
+    'Observe: começou pela pista certa?',
+  ],
+  15: [
+    'R1 objeto: 4 bandejas de 6 → 24. R2 desenho: 23 bolinhos em caixas de 4 → 6 caixas (5 = esqueceu os 3 que sobram). R3 cartão: 17 em caixas de 5 → 4.',
+    'Objetivo olímpico: divisão com resto e “no mínimo”.',
+    'Observe: o que fez com os que sobraram?',
+  ],
+  16: [
+    'R1 objeto: jarra alta (5 copos) contra baixa e larga (7). R2 desenho: mesa de 6 palitos = 12 borrachas (3 = repartiu). R3 cartão: fita de 4 palitos, palito = 2 clipes → 8.',
+    'Objetivo olímpico: unidade de medida menor dá número maior.',
+    'Observe: escolheu a jarra alta sem medir?',
+  ],
+  17: [
+    'R1 objeto: do dia 3 ao dia 10 = 7 pulos do sapo (8 = contou a casa de partida). R2 desenho: 9h30 + meia hora = 10h, com o arco do tempo. R3 cartão: quarta + 9 dias → sexta.',
+    'Objetivo olímpico: calendário e duração.',
+    'Observe: contou o dia de hoje?',
+  ],
+  18: [
+    'R1 objeto: cartas 3, 8, 5 → 85; depois aparece a lista de todos, a prova de que não há maior. R2 desenho: 0, 6, 2 → menor de dois algarismos 20 (02 não vale). R3 cartão: 4, 0, 7 → 74.',
+    'Objetivo olímpico: maior e menor, e saber que não existe melhor.',
+    'Observe: pôs a maior carta nas dezenas de primeira?',
+  ],
+}
+
+const EXPLORADOR_BASICO: Level = {
+  perfil: {
+    id: 'explorador',
+    levels: { from: 2, to: 3 },
+    suggestedAges: { from: 7, to: 8 },
+    gradeRange: { from: 2, to: 3 },
+    areas: AREAS_EXPLORADOR,
+  },
+  difficulty: 'basic',
+  team: TEAM_EXPLORADOR,
+  rationale:
+    'Do objeto ao desenho e ao número: a rodada 1 mexe nas peças, a 2 mostra o mesmo problema desenhado e a 3 é um cartão de desafio com cinco alternativas, no formato das olimpíadas.',
+  prerequisites: () => ['Nenhum: a primeira rodada apresenta a ideia com objetos.'],
+  supports:
+    'Voz do Zappy, frases curtas, números em algarismos (sem teclado), cartão com cinco alternativas lidas em voz alta, brinquedo para testar e alternativa por toque para todo arraste.',
+}
+
+export const EXPLORADOR_BASICO_LIBRARY_KEY = 'matematica-explorador-basico'
+export const EXPLORADOR_BASICO_CONTENT_VERSION = 2
+
+export function createExploradorBasicoManifest(): ActivityManifest {
+  return ActivityManifestSchema.parse({
+    schemaVersion: 1,
+    kind: 'library',
+    sourceNamespace: FAISCA_BASICO_NAMESPACE,
+    key: EXPLORADOR_BASICO_LIBRARY_KEY,
+    contentVersion: EXPLORADOR_BASICO_CONTENT_VERSION,
+    library: {
+      slug: EXPLORADOR_BASICO_LIBRARY_KEY,
+      title: 'Matemática · Explorador · Básico',
+      description:
+        '18 jogos para 7 e 8 anos, um por aula do curso “Detetives dos números e das formas”, com três rodadas cada: o objeto, o desenho e o número. Dezenas, padrões, formas, barras, medidas, direções, tabelas, balança, caminhos, área, certeza, códigos, grupos, unidades, calendário e o maior número. O jogo confere sozinho, com a voz do Zappy e sem teclado.',
+      curriculumFramework: null,
+    },
+    activities: EXPLORADOR_BASICO_ACTIVITIES.map((activity) =>
+      faiscaActivityEntry(activity, EXPLORADOR_BASICO),
     ),
   })
 }

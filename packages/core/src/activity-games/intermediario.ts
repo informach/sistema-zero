@@ -18,7 +18,8 @@ export type FaiscaTrailStop = Readonly<{
   number: number
   title: string
   mechanic: FaiscaGameMechanic
-  island: 1 | 2 | 3
+  /** A ilha (Faísca) ou o acampamento (Explorador, 1 a 5). */
+  island: 1 | 2 | 3 | 4 | 5
   /** O que treina, quando difere do guia da mecânica. */
   skill?: string
   home?: string

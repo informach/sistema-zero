@@ -331,7 +331,9 @@ function ParadaDoMapa({
   atual: boolean
   href: string
 }) {
-  const ilha = parada.mechanic === 'cubos3d' ? 4 : parada.island
+  // As ilhas da Faísca vão de 1 a 3 (4 é o Desafio 3D); o mapa do Explorador tem desenho próprio.
+  const ilha =
+    parada.island === 4 || parada.island === 5 || parada.mechanic === 'cubos3d' ? 4 : parada.island
   const cor = corDaIlha(ilha)
   const lado = atual ? desenho.paradaAtual : desenho.parada
   const icone = atual ? desenho.icone * 1.28 : desenho.icone

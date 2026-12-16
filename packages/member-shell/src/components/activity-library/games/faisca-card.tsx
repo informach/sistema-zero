@@ -1,11 +1,14 @@
 'use client'
 
 import {
+  type ExploradorArrow,
+  type ExploradorShape,
   FAISCA_CARD_LETTERS,
   type FaiscaCardOption,
   type FaiscaGameConfig,
   faiscaCardOptionLabel,
   faiscaCardReading,
+  isExploradorGame,
 } from '@sistemazero/core/activity-games'
 import { cn } from '../../../lib/cn'
 import { ZappyOuvirButton } from '../../zappy-ouvir-button'
@@ -90,6 +93,13 @@ function OptionDrawing({
 }: Readonly<{ config: FaiscaGameConfig; option: FaiscaCardOption; letter: string }>) {
   switch (option.kind) {
     case 'numero':
+      // O Explorador lê algarismos: só o número, grande.
+      if (isExploradorGame(config))
+        return (
+          <span className="text-4xl font-black leading-none text-violet-800" aria-hidden="true">
+            {option.value}
+          </span>
+        )
       return (
         <span className="flex flex-col items-center gap-2 text-violet-800" aria-hidden="true">
           {option.value > 0 ? <Dots count={option.value} /> : <span className="h-3" />}
@@ -321,7 +331,62 @@ function OptionDrawing({
         </span>
       )
     }
+    case 'forma':
+      return <FormaDrawing shape={option.shape} />
+    case 'seta':
+      return <SetaDrawing arrow={option.arrow} />
   }
+}
+
+/** Formas do Explorador (cartões do E02): desenho simples, cor própria. */
+function FormaDrawing({ shape }: Readonly<{ shape: ExploradorShape }>) {
+  const fill = SHAPE_HEX[shape]
+  return (
+    <svg viewBox="0 0 40 40" className="size-14" aria-hidden="true">
+      {shape === 'bola' ? <circle cx={20} cy={20} r={15} fill={fill} /> : null}
+      {shape === 'quadrado' ? <rect x={6} y={6} width={28} height={28} rx={3} fill={fill} /> : null}
+      {shape === 'triangulo' ? <polygon points="20,5 36,34 4,34" fill={fill} /> : null}
+      {shape === 'estrela' ? (
+        <polygon
+          points="20,3 24.7,14.5 37,15.3 27.5,23.2 30.6,35.3 20,28.6 9.4,35.3 12.5,23.2 3,15.3 15.3,14.5"
+          fill={fill}
+        />
+      ) : null}
+      {shape === 'coracao' ? (
+        <path
+          d="M20 35 C6 25 3 17 7 11 C11 5 18 7 20 12 C22 7 29 5 33 11 C37 17 34 25 20 35 Z"
+          fill={fill}
+        />
+      ) : null}
+    </svg>
+  )
+}
+
+const SHAPE_HEX: Record<ExploradorShape, string> = {
+  estrela: '#f59e0b',
+  bola: '#ef4444',
+  quadrado: '#3b82f6',
+  triangulo: '#10b981',
+  coracao: '#ec4899',
+}
+
+/** Setas do Explorador (cartões do E06): a direção do passo do robô. */
+const ARROW_ROTATION: Record<ExploradorArrow, number> = {
+  cima: -90,
+  direita: 0,
+  baixo: 90,
+  esquerda: 180,
+  diagonal: -45,
+}
+
+function SetaDrawing({ arrow }: Readonly<{ arrow: ExploradorArrow }>) {
+  return (
+    <svg viewBox="0 0 40 40" className="size-14" aria-hidden="true">
+      <g transform={`rotate(${ARROW_ROTATION[arrow]} 20 20)`}>
+        <path d="M6 17 H24 V9 L36 20 L24 31 V23 H6 Z" fill="#0ea5e9" />
+      </g>
+    </svg>
+  )
 }
 
 export const TRAIL_HEX = {

@@ -1,3 +1,4 @@
+import { EXPLORADOR_MECHANIC_GUIDE } from './explorador'
 import type { FaiscaGameMechanic } from './schemas'
 
 /**
@@ -19,7 +20,7 @@ export type FaiscaBasicoStop = Readonly<{
   number: number
   title: string
   mechanic: FaiscaGameMechanic
-  island: 1 | 2 | 3
+  island: 1 | 2 | 3 | 4 | 5
 }>
 
 export const FAISCA_BASICO_STOPS: readonly FaiscaBasicoStop[] = [
@@ -150,4 +151,6 @@ export const FAISCA_GAME_MECHANIC_GUIDE: Readonly<
     skill: 'Moldes do cubo',
     home: 'Nem todo papel de seis quadrados dobra numa caixa. Recortem moldes e dobrem para ver qual fecha.',
   },
+  // Explorador: cada mecânica traz o seu texto (pasta `explorador/`).
+  ...EXPLORADOR_MECHANIC_GUIDE,
 }

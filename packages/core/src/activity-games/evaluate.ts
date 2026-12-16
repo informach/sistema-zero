@@ -9,6 +9,7 @@ import {
 } from './geometry'
 import {
   type ActivityFaiscaGameState,
+  exploradorLogica,
   FAISCA_CARD_LETTERS,
   FAISCA_DRAW_REACH,
   FAISCA_TRAIN_PICTURES,
@@ -26,6 +27,7 @@ import {
   faiscaMonsterMatches,
   faiscaShortestPath,
   faiscaTracePath,
+  isExploradorGame,
   parseFaiscaGameState,
 } from './schemas'
 import {
@@ -87,6 +89,10 @@ export function evaluateFaiscaGame(
       [`opcao-${choice}`],
     )
   }
+
+  // Explorador: cada mecânica confere a sua jogada.
+  if (isExploradorGame(config))
+    return exploradorLogica(config).evaluate(config, solution, play, state)
 
   // Avançado: criar, achar todos, a placa do Zappy e os brinquedos novos.
   const avancado = evaluateFaiscaAvancado(config, solution, state)

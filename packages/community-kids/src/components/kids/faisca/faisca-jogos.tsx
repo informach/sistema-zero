@@ -7,6 +7,8 @@ import {
   type ActivityPlayerView,
 } from '@sistemazero/core/activity-attempts'
 import {
+  EXPLORADOR_MECHANICS,
+  type ExploradorMechanic,
   FAISCA_GAME_MECHANIC_GUIDE,
   type FaiscaGameMechanic,
   type FaiscaPagina,
@@ -31,6 +33,7 @@ import {
   Camera,
   Clock3,
   Columns2,
+  Compass,
   FlipHorizontal2,
   Footprints,
   Frame,
@@ -113,6 +116,11 @@ export const MECANICA_ICONE: Readonly<Record<FaiscaGameMechanic, LucideIcon>> = 
   tocaaqui: Hand,
   fotos: Camera,
   moldes: PackageOpen,
+  // Explorador Básico: um ícone por acampamento ainda não; a bússola do explorador vale para todos.
+  ...(Object.fromEntries(EXPLORADOR_MECHANICS.map((mechanic) => [mechanic, Compass])) as Record<
+    ExploradorMechanic,
+    LucideIcon
+  >),
 }
 
 /** A mecânica, quando TODAS as etapas da variante são rodadas de jogo da Faísca; senão `null`. */
@@ -154,7 +162,7 @@ export function faiscaJogoNaTrilha(
 ): FaiscaJogoNaTrilha {
   const parada = faiscaParadaDoJogo(title, mechanic)
   const corDaIlha = parada
-    ? faiscaCorDaParada(parada.stop.island, parada.stop.mechanic)
+    ? faiscaCorDaParada(parada.stop.island, parada.stop.mechanic, parada.trail.perfil)
     : COR_DA_ILHA[1]
   const ilha = parada?.trail.islands.find((each) => each.number === parada.stop.island)
   return {

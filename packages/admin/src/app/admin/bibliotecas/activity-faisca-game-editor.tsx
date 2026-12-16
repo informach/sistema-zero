@@ -3,6 +3,7 @@
 import {
   type ActivityFaiscaGameState,
   createFaiscaGameState,
+  EXPLORADOR_MECHANIC_LABELS,
   FAISCA_CARD_LETTERS,
   FAISCA_GAME_MECHANIC_GUIDE,
   type FaiscaGameConfig,
@@ -80,6 +81,7 @@ const MECHANIC_LABELS: Readonly<Record<FaiscaGameMechanic, string>> = {
   tocaaqui: 'Toca-aqui (cada um com cada outro)',
   fotos: 'Fotos em fila (todas as ordens)',
   moldes: 'Moldes do cubo (dobrar e marcar)',
+  ...EXPLORADOR_MECHANIC_LABELS,
 }
 const QUESTION_LABELS = {
   nos_ninhos: 'Quantos passarinhos ficam nos ninhos?',

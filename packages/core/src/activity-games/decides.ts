@@ -6,9 +6,11 @@ import {
 import { faiscaAllCount, faiscaFoundCount, faiscaNeighborDays } from './avancado-modos'
 import {
   type ActivityFaiscaGameState,
+  exploradorLogica,
   type FaiscaGameConfig,
   faiscaGameGoal,
   faiscaGameUsesFound,
+  isExploradorGame,
 } from './schemas'
 
 /**
@@ -18,6 +20,7 @@ import {
  */
 export function faiscaGameHasCheckButton(config: FaiscaGameConfig): boolean {
   if (config.card) return false
+  if (isExploradorGame(config)) return exploradorLogica(config).hasCheckButton(config)
   // Criar e achar todos têm os seus botões (Guardar e Achei todos).
   if (faiscaGameGoal(config)) return false
   switch (config.mechanic) {
@@ -58,6 +61,7 @@ export function faiscaGameDecides(
   const was = before.play
   const now = after.play
   if (was.mechanic !== now.mechanic) return false
+  if (isExploradorGame(config)) return exploradorLogica(config).decides?.(config, was, now) ?? false
   // Avançado: “Achei todos” confere sempre; criar confere quando guardou os jeitos pedidos.
   if ((after.done ?? 0) > (before.done ?? 0)) return true
   if (faiscaGameUsesFound(config)) {

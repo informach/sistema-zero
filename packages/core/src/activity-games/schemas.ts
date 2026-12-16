@@ -9,7 +9,47 @@ import {
   faiscaNetFoldsCube,
   faiscaTopView,
 } from './avancado-geometria'
+import {
+  card,
+  cardSolution,
+  EXPLORADOR_ARROWS,
+  EXPLORADOR_SHAPES,
+  FAISCA_BEAD_COLORS,
+  FAISCA_HOUSE_ITEMS,
+  FAISCA_PAPER_SHAPES,
+  type FaiscaCard,
+  type FaiscaCardOption,
+  paperMark,
+} from './comum'
+import {
+  EXPLORADOR_CONFIGS,
+  EXPLORADOR_LOGICA,
+  EXPLORADOR_MECHANIC_LABELS,
+  EXPLORADOR_MECHANICS,
+  EXPLORADOR_PLAYS,
+  EXPLORADOR_SOLUTIONS,
+  type ExploradorLogica,
+  type ExploradorMechanic,
+  isExploradorMechanic,
+} from './explorador'
 import { type FaiscaCell, faiscaFittingTurns, faiscaPlacedCells } from './geometry'
+
+export type ExploradorShape = (typeof EXPLORADOR_SHAPES)[number]
+export type ExploradorArrow = (typeof EXPLORADOR_ARROWS)[number]
+
+export {
+  EXPLORADOR_ARROWS,
+  EXPLORADOR_MECHANIC_LABELS,
+  EXPLORADOR_MECHANICS,
+  EXPLORADOR_SHAPES,
+  type ExploradorMechanic,
+  FAISCA_BEAD_COLORS,
+  FAISCA_HOUSE_ITEMS,
+  FAISCA_PAPER_SHAPES,
+  type FaiscaCard,
+  type FaiscaCardOption,
+  isExploradorMechanic,
+}
 
 /**
  * Jogos da Faísca (5–6 anos): treze mecânicas manipuláveis, uma rodada por etapa.
@@ -48,18 +88,11 @@ export const FAISCA_GAME_MECHANICS = [
   'tocaaqui',
   'fotos',
   'moldes',
+  // Explorador (7–8 anos): uma mecânica por jogo, na pasta `explorador/`.
+  ...EXPLORADOR_MECHANICS,
 ] as const
 export type FaiscaGameMechanic = (typeof FAISCA_GAME_MECHANICS)[number]
 
-export const FAISCA_BEAD_COLORS = [
-  'amarelo',
-  'azul',
-  'verde',
-  'rosa',
-  'roxo',
-  'vermelho',
-  'laranja',
-] as const
 export const FAISCA_PICTURES = [
   'semente',
   'broto',
@@ -90,18 +123,7 @@ export const FAISCA_WEEK_DAYS = [
   'sexta',
   'sábado',
 ] as const
-export const FAISCA_PAPER_SHAPES = ['bola', 'triangulo_esquerda', 'triangulo_direita'] as const
 export const FAISCA_TRAIL_COLORS = ['azul', 'laranja', 'verde', 'rosa', 'roxo'] as const
-export const FAISCA_HOUSE_ITEMS = [
-  'gato',
-  'cachorro',
-  'coelho',
-  'ana',
-  'bia',
-  'caio',
-  'lia',
-  'teo',
-] as const
 export const FAISCA_HOUSE_RULES = ['em', 'nao_em', 'pontas', 'nao_pontas', 'antes'] as const
 export const FAISCA_WAYPOINTS = ['maca', 'flor'] as const
 export const FAISCA_COMBO_ITEMS = [
@@ -147,55 +169,6 @@ const cells = z.array(cell).min(1).max(16).refine(unique).readonly()
 const point = z.strictObject({ x: int(0, 9), y: int(0, 9) }).readonly()
 const answer = int(0, 12).nullable()
 const shortText = z.string().trim().min(1).max(200)
-
-/** Uma alternativa do cartão de desafio (rodada 3 do Intermediário). */
-const paperMark = z
-  .strictObject({ shape: z.enum(FAISCA_PAPER_SHAPES), x: int(0, 7), y: int(0, 4) })
-  .readonly()
-const cardOption = z.discriminatedUnion('kind', [
-  /** Até 20: as cartas do Avançado erram somando tudo (17, 13, 16). */
-  z.strictObject({ kind: z.literal('numero'), value: int(0, 20) }).readonly(),
-  /** Uma casa da malha do caminho; a figura marca a casa com a letra da alternativa. */
-  z.strictObject({ kind: z.literal('casa'), x: int(0, 9), y: int(0, 9) }).readonly(),
-  /** O papel aberto, com os furos nas duas metades. */
-  z
-    .strictObject({ kind: z.literal('folha'), marks: z.array(paperMark).min(1).max(8).readonly() })
-    .readonly(),
-  z.strictObject({ kind: z.literal('peca'), cells, color: bead }).readonly(),
-  z.strictObject({ kind: z.literal('dia'), day: int(0, 6) }).readonly(),
-  /** Uma pessoa; duas são “iguais”; nenhuma é “não dá para saber”. */
-  z
-    .strictObject({
-      kind: z.literal('pessoas'),
-      ids: z.array(z.enum(FAISCA_HOUSE_ITEMS)).max(2).refine(unique).readonly(),
-    })
-    .readonly(),
-  /** Um dos caminhos da formiga; a figura marca o caminho com a letra da alternativa. */
-  z.strictObject({ kind: z.literal('trilha'), id }).readonly(),
-  /** Uma figura de casas (dominós); `label` é o nome que o Zappy lê (“cruz de cinco”). */
-  z
-    .strictObject({
-      kind: z.literal('figura'),
-      cells,
-      label: z.string().trim().min(1).max(40),
-    })
-    .readonly(),
-  /** Uma vista de cima pintada na malha: casas [x, fundo] (fundo 0 é lá atrás). */
-  z.strictObject({ kind: z.literal('vista'), cells }).readonly(),
-])
-export type FaiscaCardOption = z.infer<typeof cardOption>
-/**
- * Cartão de desafio: a figura é o próprio brinquedo da rodada, parado; as 5 alternativas ficam aqui
- * e a certa fica na solução privada. “Testar no brinquedo” abre a mesma configuração e vira apoio.
- */
-const card = z
-  .strictObject({
-    options: z.array(cardOption).length(5).refine(unique).readonly(),
-    /** O que o Zappy diz quando a criança abre o brinquedo. */
-    toyPrompt: shortText,
-  })
-  .readonly()
-export type FaiscaCard = z.infer<typeof card>
 
 const ninhos = z
   .strictObject({
@@ -774,6 +747,7 @@ const moldes = z
   .readonly()
 
 function configIssues(config: z.infer<typeof faiscaGameConfigUnion>): [string[], string] | null {
+  if (isExploradorGame(config)) return exploradorLogica(config).configIssue?.(config) ?? null
   const cardIssue = config.card ? faiscaCardOptionsIssue(config) : null
   if (cardIssue) return [['card', 'options'], cardIssue]
   if (config.mechanic === 'encaixe') {
@@ -1310,6 +1284,7 @@ const faiscaGameConfigUnion = z.discriminatedUnion('mechanic', [
   tocaaqui,
   fotos,
   moldes,
+  ...EXPLORADOR_CONFIGS,
 ])
 export const FaiscaGameConfigSchema = faiscaGameConfigUnion
   .superRefine((config, ctx) => {
@@ -1325,6 +1300,24 @@ export type FaiscaGameConfigOf<M extends FaiscaGameMechanic> = Extract<
   FaiscaGameConfig,
   { mechanic: M }
 >
+
+/** É um jogo do Explorador (configuração, jogada ou solução de uma mecânica de `explorador/`). */
+export function isExploradorGame<T extends Readonly<{ mechanic: string }>>(
+  value: T,
+): value is Extract<T, { mechanic: ExploradorMechanic }> {
+  return isExploradorMechanic(value.mechanic)
+}
+
+/** A lógica da mecânica do Explorador (quem chama já separou com `isExploradorGame`). */
+export function exploradorLogica(
+  value: Readonly<{ mechanic: string }>,
+): ExploradorLogica<unknown, unknown, unknown> {
+  const logicas: Readonly<Record<string, ExploradorLogica<unknown, unknown, unknown>>> =
+    EXPLORADOR_LOGICA
+  const logica = logicas[value.mechanic]
+  if (!logica) throw new Error(`Mecânica do Explorador sem lógica: ${value.mechanic}`)
+  return logica
+}
 
 const poseSchema = z
   .strictObject({ id, x: int(-2, 12), y: int(-2, 12), turns: int(0, 3) })
@@ -1342,14 +1335,6 @@ const whys = z
   .refine((items) => unique(items.map((item) => item.value)))
   .readonly()
   .optional()
-
-/** A alternativa certa do cartão e o porquê de cada errada (o Zappy diz depois de conferir). */
-const cardSolution = z
-  .strictObject({
-    answer: int(0, 4),
-    reasons: z.array(z.string().trim().max(300)).length(5).readonly(),
-  })
-  .readonly()
 
 export const FaiscaGameSolutionSchema = z
   .discriminatedUnion('mechanic', [
@@ -1525,6 +1510,7 @@ export const FaiscaGameSolutionSchema = z
         card: cardSolution.optional(),
       })
       .readonly(),
+    ...EXPLORADOR_SOLUTIONS,
   ])
   .readonly()
 export type FaiscaGameSolution = z.infer<typeof FaiscaGameSolutionSchema>
@@ -1803,6 +1789,7 @@ export const FaiscaGamePlaySchema = z.discriminatedUnion('mechanic', [
       folded: z.array(int(0, 3)).max(4).refine(unique).readonly(),
     })
     .readonly(),
+  ...EXPLORADOR_PLAYS,
 ])
 export type FaiscaGamePlay = z.infer<typeof FaiscaGamePlaySchema>
 export type FaiscaGamePlayOf<M extends FaiscaGameMechanic> = Extract<
@@ -2259,8 +2246,15 @@ const sameMarks = (
 
 /** As alternativas do cartão combinam com o brinquedo? */
 function faiscaCardOptionsIssue(config: z.infer<typeof faiscaGameConfigUnion>): string | null {
+  // O Explorador confere as próprias alternativas (na `configIssue` da mecânica).
+  if (isExploradorGame(config)) return null
   for (const option of config.card?.options ?? []) {
-    if (option.kind === 'numero') continue
+    if (option.kind === 'numero') {
+      if (option.value > 20) return 'Na Faísca, as cartas vão até 20.'
+      continue
+    }
+    if (option.kind === 'forma' || option.kind === 'seta')
+      return 'Formas e setas só nos jogos do Explorador.'
     if (option.kind === 'casa') {
       if (config.mechanic !== 'caminho') return 'Casas da malha só no caminho.'
       if (option.x >= config.columns || option.y >= config.rows)
@@ -2297,6 +2291,8 @@ function faiscaCardOptionsIssue(config: z.infer<typeof faiscaGameConfigUnion>): 
 /** A alternativa que o brinquedo garante, quando dá para calcular. */
 function faiscaCardExpected(config: FaiscaGameConfig, solution: FaiscaGameSolution): number | null {
   const options = config.card?.options ?? []
+  if (isExploradorGame(config))
+    return exploradorLogica(config).cardExpected?.(config, options) ?? null
   const numberAt = (value: number) =>
     options.findIndex((option) => option.kind === 'numero' && option.value === value)
   switch (config.mechanic) {
@@ -2441,6 +2437,8 @@ export function faiscaGameSolutionIssue(
     if (solution.card.reasons.some((reason, index) => index !== solution.card?.answer && !reason))
       return 'Explique por que cada alternativa errada não serve.'
   }
+  if (isExploradorGame(config))
+    return exploradorLogica(config).solutionIssue?.(config, solution) ?? null
   if (config.mechanic === 'ninhos' && solution.mechanic === 'ninhos') {
     const room = config.nests * (config.perNest ?? 1)
     const expected =
@@ -2672,6 +2670,8 @@ export const FAISCA_BEAD_NAMES = {
 
 export function createFaiscaGameState(config: FaiscaGameConfig): ActivityFaiscaGameState {
   const play = ((): FaiscaGamePlay => {
+    if (isExploradorGame(config))
+      return FaiscaGamePlaySchema.parse(exploradorLogica(config).initialPlay(config))
     switch (config.mechanic) {
       case 'ninhos':
         return { mechanic: 'ninhos', nestOf: Array(config.birds).fill(null), answer: null }
@@ -3028,6 +3028,10 @@ export function parseFaiscaGameState(
       fail('Foto desconhecida.')
   }
   avancadoPlayIssue(config, play, fail)
+  if (isExploradorGame(config)) {
+    const issue = exploradorLogica(config).playIssue?.(config, play)
+    if (issue) fail(issue)
+  }
   return state
 }
 
@@ -3111,6 +3115,7 @@ export function isFaiscaGameAnswered(config: FaiscaGameConfig, raw: unknown): bo
   if (config.card) return state.choice != null
   if ((state.found?.length ?? 0) > 0 || (state.done ?? 0) > 0) return true
   const play = state.play
+  if (isExploradorGame(play)) return exploradorLogica(play).answered(config, play)
   switch (play.mechanic) {
     case 'ninhos':
       return config.mechanic === 'ninhos' &&
