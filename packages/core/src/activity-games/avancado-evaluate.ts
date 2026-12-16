@@ -382,7 +382,7 @@ function evaluate(
           : play.painted.length > config.target.length
             ? 'Passou! Tem casa a mais.'
             : 'A figura ficou diferente.'
-      return notYet(`${start} ${config.rule}`, summary)
+      return notYet(`${start} ${config.rule}`, summary, malhaMarks(config, play.painted))
     }
     case 'molduras': {
       if (play.mechanic !== 'molduras') return null
@@ -615,4 +615,42 @@ function frameName(
   if (index === 0) return 'a moldura pequena'
   if (index === sizes.length - 1) return 'a moldura grande'
   return 'a moldura média'
+}
+
+/**
+ * Na malha, a figura certa vale em qualquer lugar: as marcas comparam o que foi pintado com a
+ * figura pedida na posição em que ela mais coincide (`falta-x-y` acende a casa que falta,
+ * `sobra-x-y` a que passou).
+ */
+function malhaMarks(
+  config: Readonly<{
+    columns: number
+    rows: number
+    target: readonly (readonly [number, number])[]
+  }>,
+  painted: readonly (readonly [number, number])[],
+): string[] {
+  if (!config.target.length) return []
+  const minX = Math.min(...config.target.map(([x]) => x))
+  const minY = Math.min(...config.target.map(([, y]) => y))
+  const shape = config.target.map(([x, y]) => [x - minX, y - minY] as const)
+  const width = Math.max(...shape.map(([x]) => x)) + 1
+  const height = Math.max(...shape.map(([, y]) => y)) + 1
+  const has = new Set(painted.map(([x, y]) => `${x},${y}`))
+  let best: (readonly [number, number])[] = []
+  let bestHits = -1
+  for (let dy = 0; dy + height <= config.rows; dy++)
+    for (let dx = 0; dx + width <= config.columns; dx++) {
+      const placed = shape.map(([x, y]) => [x + dx, y + dy] as const)
+      const hits = placed.filter(([x, y]) => has.has(`${x},${y}`)).length
+      if (hits > bestHits) {
+        best = placed
+        bestHits = hits
+      }
+    }
+  const inBest = new Set(best.map(([x, y]) => `${x},${y}`))
+  return [
+    ...best.filter(([x, y]) => !has.has(`${x},${y}`)).map(([x, y]) => `falta-${x}-${y}`),
+    ...painted.filter(([x, y]) => !inBest.has(`${x},${y}`)).map(([x, y]) => `sobra-${x}-${y}`),
+  ]
 }

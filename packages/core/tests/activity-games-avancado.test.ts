@@ -268,6 +268,12 @@ describe('Ilha 1: contar, trocar e inventar', () => {
       'Essa é igual à figura 3. Cada figura ganha UM em cima e UM do lado.',
     )
     expect(check(grow, { painted: [] }).feedback).toBe('Toque nas casas para pintar.')
+    // Faltou a última casa do braço de cima e sobrou uma solta: as duas acendem.
+    const [first, ...rest] = moved
+    const stray = [0, 0]
+    const wrong = check(grow, { painted: [...rest, stray] })
+    expect(wrong.marks).toContain(`falta-${first?.[0]}-${first?.[1]}`)
+    expect(wrong.marks).toContain('sobra-0-0')
   })
 
   test('colar inventado: a 7ª conta e dois colares diferentes', () => {

@@ -60,7 +60,14 @@ export function faiscaParadaDoJogo(
     if (!stop) continue
     return { trail, stop, rever: jogoParaRever(trail.level, stop) }
   }
-  return null
+  // No Avançado, uma rodada pode usar outro brinquedo que o da parada (as filas no jogo 1, o colar
+  // no 4, os moldes no 13): vale o título, quando ele é de uma parada só.
+  const porTitulo = FAISCA_TRAILS.flatMap((trail) =>
+    trail.stops.filter((each) => each.title === title).map((stop) => ({ trail, stop })),
+  )
+  const unica = porTitulo.length === 1 ? porTitulo[0] : undefined
+  if (!unica) return null
+  return { trail: unica.trail, stop: unica.stop, rever: jogoParaRever(unica.trail.level, unica.stop) }
 }
 
 function jogoParaRever(level: FaiscaTrail['level'], stop: FaiscaTrailStop): FaiscaRever | null {
