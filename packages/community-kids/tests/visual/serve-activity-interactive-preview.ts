@@ -6,6 +6,7 @@ import {
   RecordActivityInteractionCommandSchema,
 } from '@sistemazero/core/activity-attempts'
 import {
+  createExploradorBasicoManifest,
   createFaiscaAvancadoManifest,
   createFaiscaBasicoManifest,
   createFaiscaIntermediarioManifest,
@@ -61,19 +62,36 @@ const sessions = new Map<
 // Os 13 jogos da Faísca (`?jogo=1` a `?jogo=13`), do mesmo manifesto 02 que vai ao Admin: o Básico,
 // o Intermediário com `&nivel=intermediario` ou o Avançado com `&nivel=avancado`. `&rodada=3` abre
 // direto na rodada 3 (o cartão).
+// Os 18 jogos do Explorador Básico: `&perfil=explorador` (`?jogo=1` a `?jogo=18`).
+/** O manifesto do Explorador, enquanto os jogos chegam (sem nenhum, o manifesto não fecha). */
+function exploradorManifest() {
+  try {
+    return createExploradorBasicoManifest()
+  } catch {
+    return null
+  }
+}
 const faiscaManifests = {
   basico: createFaiscaBasicoManifest(),
   intermediario: createFaiscaIntermediarioManifest(),
   avancado: createFaiscaAvancadoManifest(),
+  explorador: exploradorManifest(),
 }
 const nivelDa = (url: URL): keyof typeof faiscaManifests => {
+  if (url.searchParams.get('perfil') === 'explorador') return 'explorador'
   const nivel = url.searchParams.get('nivel')
   return nivel === 'intermediario' || nivel === 'avancado' ? nivel : 'basico'
 }
+const paradasDo = (nivel: keyof typeof faiscaManifests) => (nivel === 'explorador' ? 18 : 13)
 function faiscaPublication(number: number, nivel: keyof typeof faiscaManifests = 'basico') {
   const faiscaManifest = faiscaManifests[nivel]
-  if (faiscaManifest.kind !== 'library') return null
-  const entry = faiscaManifest.activities[number - 1]
+  if (faiscaManifest?.kind !== 'library') return null
+  // Pela chave (`….NN`): no Explorador, os jogos podem chegar fora de ordem.
+  const suffix = `.${String(number).padStart(2, '0')}`
+  const entry =
+    nivel === 'explorador'
+      ? faiscaManifest.activities.find((item) => item.key.endsWith(suffix))
+      : faiscaManifest.activities[number - 1]
   if (!entry) return null
   const diagnosis = diagnoseActivityDraft(
     materializeActivityManifestContent(entry.content, () => randomUUID()),
@@ -89,7 +107,7 @@ const interactionsOf = (publication: ReturnType<typeof faiscaPublication>) =>
   )
 /** As 13 paradas de um nível, como o acervo da biblioteca as entrega. */
 function trilhaDoNivel(nivel: keyof typeof faiscaManifests) {
-  return Array.from({ length: 13 }, (_, index) => {
+  return Array.from({ length: paradasDo(nivel) }, (_, index) => {
     const item = faiscaPublication(index + 1, nivel)
     return {
       activityId: `9b000000-0000-4000-8000-${String(index + 1).padStart(12, '0')}`,
