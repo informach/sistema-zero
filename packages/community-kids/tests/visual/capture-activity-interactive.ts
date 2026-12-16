@@ -176,6 +176,36 @@ try {
     throw new Error('Ver a viagem precisa ficar visível com pelo menos 44px em 320 × 568')
   if (await pequeno.evaluate(() => document.documentElement.scrollHeight > innerHeight + 1))
     throw new Error('A rodada do ônibus rola em 320 × 568')
+  // A grade da formiga oscilava entre duas alturas com a redução de movimento.
+  // Verifica vários quadros seguidos: uma única leitura podia pegar o que coube.
+  for (const jogo of FAISCA_AVANCADO_ACTIVITIES) {
+    for (const rodada of [1, 2, 3]) {
+      await pequeno.goto(`${base}/?jogo=${jogo.number}&nivel=avancado&rodada=${rodada}`)
+      await pequeno.locator('[data-fg-escala]').waitFor()
+      await pequeno.evaluate(() => document.fonts.ready)
+      await pequeno.waitForTimeout(400)
+      const cabe = await pequeno.evaluate(async () => {
+        const raiz = document.documentElement
+        for (let i = 0; i < 8; i++) {
+          await new Promise(requestAnimationFrame)
+          if (raiz.scrollWidth > innerWidth || raiz.scrollHeight > innerHeight + 1) return false
+        }
+        return true
+      })
+      if (!cabe)
+        throw new Error(`Avançado rola em 320 × 568, jogo ${jogo.number}, rodada ${rodada}`)
+      if (jogo.number === 3 && rodada === 1) {
+        for (const nome of ['Pôr no prato: maçã', 'Tirar do prato: maçã']) {
+          const botao = pequeno.getByRole('button', { name: nome })
+          const area = await botao.boundingBox()
+          if (!area || Math.min(area.width, area.height) < 44)
+            throw new Error(`Botão da balança menor que 44px: ${nome}`)
+          await botao.click()
+        }
+        await pequeno.getByRole('img', { name: 'Maçã no prato: 0' }).waitFor()
+      }
+    }
+  }
   await pequeno.close()
 
   // Os 13 cartões do Intermediário e os 13 do Avançado no celular: testar no brinquedo, voltar, errar (ouve o porquê
@@ -303,7 +333,7 @@ try {
   }
   if (errors.length) throw new Error(errors.join('\n'))
   console.log(
-    `12 capturas; desktop e celular; paletas azul e rosa; sem transbordamento ou erros de página; caminho conferido e concluído nos dois tamanhos. Faísca: ${faisca} capturas (Básico: 13 jogos, abertura e trilha; Intermediário: 13 jogos, 13 cartões, abertura e trilha; em 1440, 820 e 390), sem transbordamento e com alvos de 44px. Cartões do Intermediário jogados no celular: ${cartoes} (testar, errar com o porquê, acertar). Tela de jogo: ${telas} capturas (abertura, adulto, rodada, festa com a fala da rodada, Sair, última estrela, fim e Jogar de novo direto na rodada; Básico e Intermediário; 1440 e 390).`,
+    `12 capturas; desktop e celular; paletas azul e rosa; sem transbordamento ou erros de página; caminho conferido e concluído nos dois tamanhos. Faísca: ${faisca} capturas (Básico: 13 jogos, abertura e trilha; Intermediário e Avançado: 13 jogos e 13 cartões cada, abertura e trilha; em 1440, 820 e 390), sem transbordamento e com alvos de 44px em escala natural. Cartões do Intermediário e do Avançado jogados no celular: ${cartoes} (testar, errar com o porquê, acertar). Tela de jogo: ${telas} capturas (abertura, adulto, rodada, festa com a fala da rodada, Sair, última estrela, fim e Jogar de novo direto na rodada; Básico e Intermediário; 1440 e 390).`,
   )
 } finally {
   await browser.close()
