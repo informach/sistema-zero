@@ -160,8 +160,9 @@ export type CenaIcon = keyof typeof CENA_ICONS
 
 /** Quantidade em bolinhas (o guia pede marcas concretas antes de numerais). */
 function dots(count: number): string {
-  const radius = 5
-  const gap = 4
+  // Cinco bolinhas (o Andar vai até 5, a largura do palco) ficam um pouco menores para caber.
+  const radius = count > 4 ? 4 : 5
+  const gap = count > 4 ? 2 : 4
   const width = count * 2 * radius + (count - 1) * gap
   const start = (48 - width) / 2 + radius
   let body = ''
@@ -170,11 +171,12 @@ function dots(count: number): string {
   return filled(body)
 }
 
-export const CENA_DOTS: Readonly<Record<1 | 2 | 3 | 4, string>> = {
+export const CENA_DOTS: Readonly<Record<1 | 2 | 3 | 4 | 5, string>> = {
   1: dots(1),
   2: dots(2),
   3: dots(3),
   4: dots(4),
+  5: dots(5),
 }
 
 /** O mesmo placar concreto de três estrelas: preenchidas e vazias, inclusive no zero. */

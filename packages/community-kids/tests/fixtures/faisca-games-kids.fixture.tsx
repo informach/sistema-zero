@@ -171,39 +171,95 @@ const attempt = (n: number, state: string) => ({
   updatedAt: '2026-12-15T00:00:00Z',
 })
 
-test('a biblioteca dos jogos vira a trilha: 3 ilhas, feitas, a de agora e a começada', async () => {
+const INTERMEDIARIO = '9d000000-0000-4000-8000-000000000002'
+/** A casa da criança (`/api/bibliotecas`): as bibliotecas (para o nível) e as tentativas. */
+const casa = (attempts: unknown[]) => ({
+  libraries: {
+    items: [
+      {
+        libraryId: PLAYER_IDS.library,
+        title: 'Matemática · Faísca · Básico',
+        description: '',
+        libraryLicenseId: PLAYER_IDS.license,
+      },
+      {
+        libraryId: INTERMEDIARIO,
+        title: 'Matemática · Faísca · Intermediário',
+        description: '',
+        libraryLicenseId: PLAYER_IDS.license,
+      },
+    ],
+    hasMore: false,
+    nextCursor: null,
+  },
+  attempts,
+})
+const paradas = () =>
+  within(screen.getByRole('list', { name: 'Paradas da trilha' }))
+    .getAllByRole('link')
+    .map((link) => link.getAttribute('aria-label'))
+
+test('a biblioteca dos jogos vira o mapa: trilha de 13 paradas, estrelas, nível e o Zappy', async () => {
   // O acervo chega fora de ordem: a trilha segue a ordem das paradas.
   const items = [...FAISCA_BASICO_ACTIVITIES]
     .reverse()
     .map((activity) => item(activity.number, activity.title))
+  const seen: string[] = []
   network((url) => {
-    if (url.startsWith('/api/bibliotecas/tentativas'))
-      return Response.json([attempt(1, 'completed'), attempt(2, 'completed'), attempt(5, 'paused')])
+    seen.push(url)
+    if (url === '/api/bibliotecas')
+      return Response.json(
+        casa([attempt(1, 'completed'), attempt(2, 'completed'), attempt(3, 'paused')]),
+      )
+    // A parada começada: duas rodadas certas (a mesma duas vezes conta uma).
+    if (url === `/api/bibliotecas/tentativas/${id(103)}`)
+      return Response.json({
+        interactions: [
+          { stepId: 'r1', result: 'passed' },
+          { stepId: 'r1', result: 'passed' },
+          { stepId: 'r2', result: 'passed' },
+          { stepId: 'r3', result: 'failed' },
+        ],
+      })
     return Response.json({ items, hasMore: false, nextCursor: null })
   })
   render(<LibraryActivities subjectKey="child" libraryId={PLAYER_IDS.library} />)
-  const ilha1 = await screen.findByRole('region', { name: 'Ilha 1: Contar e perceber padrões' })
-  expect(screen.getByRole('region', { name: 'Ilha 2: Formas, caminhos e medidas' })).toBeTruthy()
-  expect(screen.getByRole('region', { name: 'Ilha 3: Tempo, pistas e descobertas' })).toBeTruthy()
-  await screen.findByText('2 de 13 feitas')
-  const links = within(ilha1).getAllByRole('link')
-  expect(links.map((link) => link.getAttribute('aria-label'))).toEqual([
-    'Parada 1: Cada passarinho no seu ninho, feita',
-    'Parada 2: O barquinho dos sapos, feita',
-    'Parada 3: A balança das maçãs, a próxima',
-    'Parada 4: O colar que se repete, para jogar',
+  await screen.findByRole('list', { name: 'Paradas da trilha' })
+  await waitFor(() => expect(screen.getByRole('status', { name: '8 estrelas' })).toBeTruthy())
+  expect(paradas().slice(0, 5)).toEqual([
+    'Parada 1: Cada passarinho no seu ninho, feita, 3 de 3 estrelas',
+    'Parada 2: O barquinho dos sapos, feita, 3 de 3 estrelas',
+    'Parada 3: A balança das maçãs, começada, 2 de 3 estrelas',
+    'Parada 4: O colar que se repete, para jogar, 0 de 3 estrelas',
+    'Parada 5: Gira e encaixa, para jogar, 0 de 3 estrelas',
   ])
-  expect(
-    screen.getByRole('link', { name: 'Parada 5: Gira e encaixa, começada' }).getAttribute('href'),
-  ).toBe(
-    `/bibliotecas/atividade/${id(5)}?revisao=${PLAYER_IDS.revision}&biblioteca=${PLAYER_IDS.library}`,
+  expect(paradas()).toHaveLength(13)
+  const agora = screen.getByRole('link', { name: /^Parada 3:/ })
+  expect(agora.getAttribute('aria-current')).toBe('step')
+  expect(agora.getAttribute('href')).toBe(
+    `/bibliotecas/atividade/${id(3)}?revisao=${PLAYER_IDS.revision}&biblioteca=${PLAYER_IDS.library}`,
   )
+  // A barra: voltar, Matemática, o nível (Básico marcado) e o Ouvir com a fala do Zappy.
+  expect(screen.getByRole('heading', { level: 1, name: 'Matemática' })).toBeTruthy()
+  expect(screen.getByRole('link', { name: 'Voltar às bibliotecas' }).getAttribute('href')).toBe(
+    '/bibliotecas',
+  )
+  const nivel = screen.getByRole('navigation', { name: 'Nível' })
+  expect(within(nivel).getByRole('link', { current: 'page' }).textContent).toBe('Básico')
+  expect(within(nivel).getByRole('link', { name: 'Intermediário' }).getAttribute('href')).toBe(
+    `/bibliotecas/${INTERMEDIARIO}`,
+  )
+  expect(screen.getByText('Toque numa parada para brincar. Eu estou na 3!')).toBeTruthy()
+  // A lista comum e o cabeçalho "Atividades" saem: a página é o mapa.
+  expect(screen.queryByText('Ver a atividade')).toBeNull()
+  expect(screen.queryByRole('heading', { name: 'Atividades' })).toBeNull()
+  expect(seen).not.toContain(`/api/bibliotecas/tentativas/${id(101)}`)
 })
 
 test('uma atividade fora da trilha devolve a lista comum', async () => {
   network((url) =>
-    url.startsWith('/api/bibliotecas/tentativas')
-      ? Response.json([])
+    url === '/api/bibliotecas'
+      ? Response.json(casa([]))
       : Response.json({
           items: [item(1, 'Cada passarinho no seu ninho'), item(30, 'Outra atividade')],
           hasMore: false,
@@ -212,7 +268,8 @@ test('uma atividade fora da trilha devolve a lista comum', async () => {
   )
   render(<LibraryActivities subjectKey="child" libraryId={PLAYER_IDS.library} />)
   await screen.findByText('Outra atividade')
-  expect(screen.queryByRole('region', { name: /^Ilha/ })).toBeNull()
+  expect(screen.queryByRole('list', { name: 'Paradas da trilha' })).toBeNull()
+  expect(screen.getByRole('heading', { name: 'Atividades' })).toBeTruthy()
   expect(screen.getAllByText('Ver a atividade')).toHaveLength(2)
 })
 
@@ -245,10 +302,11 @@ test('Aprender abre a mesma trilha de 13 jogos com progresso, revisão e volta �
       }}
     />,
   )
-  expect(screen.getAllByRole('region', { name: /^Ilha/ })).toHaveLength(3)
-  expect(screen.getAllByRole('link', { name: /^Parada/ })).toHaveLength(13)
-  expect(screen.getByText('1 de 13 feitas')).toBeTruthy()
-  const next = screen.getByRole('link', { name: 'Parada 2: O barquinho dos sapos, a próxima' })
+  expect(paradas()).toHaveLength(13)
+  expect(paradas()[0]).toBe('Parada 1: Cada passarinho no seu ninho, feita, 3 de 3 estrelas')
+  const next = screen.getByRole('link', {
+    name: 'Parada 2: O barquinho dos sapos, a próxima, 0 de 3 estrelas',
+  })
   expect(next.getAttribute('href')).toBe(
     `/bibliotecas/atividade/${id(2)}?revisao=${PLAYER_IDS.revision}&biblioteca=${PLAYER_IDS.library}&de=trilha-${trackId}`,
   )
@@ -274,34 +332,35 @@ test('o Intermediário abre com o que a parada treina, o cartão A–E e o jogo 
   expect(JSON.stringify(gameSheet(onibus))).not.toContain('reasons')
 })
 
-test('a biblioteca do Intermediário vira a trilha de 3 ilhas (azul, verde, roxa) e 13 paradas', async () => {
+test('a biblioteca do Intermediário vira o mapa nas cores das ilhas (azul, verde, roxa e o 3D)', async () => {
   const items = [...FAISCA_INTERMEDIARIO_ACTIVITIES]
     .reverse()
     .map((activity) => item(activity.number, activity.title))
   network((url) =>
-    url.startsWith('/api/bibliotecas/tentativas')
-      ? Response.json([attempt(1, 'completed')])
+    url === '/api/bibliotecas'
+      ? Response.json(casa([{ ...attempt(1, 'completed'), libraryId: INTERMEDIARIO }]))
       : Response.json({ items, hasMore: false, nextCursor: null }),
   )
-  render(<LibraryActivities subjectKey="child" libraryId={PLAYER_IDS.library} />)
-  const ilha1 = await screen.findByRole('region', { name: 'Ilha 1: Contar e combinar' })
-  expect(screen.getByRole('region', { name: 'Ilha 2: Formas, caminhos e medidas' })).toBeTruthy()
-  expect(screen.getByRole('region', { name: 'Ilha 3: Tempo, pistas e escolhas' })).toBeTruthy()
+  render(<LibraryActivities subjectKey="child" libraryId={INTERMEDIARIO} />)
+  await screen.findByRole('list', { name: 'Paradas da trilha' })
+  await waitFor(() => expect(screen.getByRole('status', { name: '3 estrelas' })).toBeTruthy())
   // As cores do mapa aprovado: Ilha 1 azul, Ilha 2 verde, Ilha 3 roxa; a parada 13 em azul-marinho.
-  expect(ilha1.getAttribute('style')).toContain('#1b5cf3')
+  const cor = (n: number) =>
+    screen.getByRole('link', { name: new RegExp(`^Parada ${n}:`) }).getAttribute('style')
+  expect(cor(1)).toContain('#1b5cf3')
+  expect(cor(5)).toContain('#0d874b')
+  expect(cor(9)).toContain('#6d3bf5')
+  expect(cor(13)).toContain('#0f1a33')
+  expect(paradas()).toHaveLength(13)
   expect(
-    screen
-      .getByRole('region', { name: 'Ilha 2: Formas, caminhos e medidas' })
-      .getAttribute('style'),
-  ).toContain('#0d874b')
+    screen.getByRole('link', { name: 'Parada 2: O ônibus da Debinha, a próxima, 0 de 3 estrelas' }),
+  ).toBeTruthy()
   expect(
-    screen.getByRole('region', { name: 'Ilha 3: Tempo, pistas e escolhas' }).getAttribute('style'),
-  ).toContain('#6d3bf5')
-  const cubao = screen.getByRole('link', { name: /^Parada 13:/ }).closest('li')
-  expect(cubao?.getAttribute('style')).toContain('#0f1a33')
-  expect(screen.getAllByRole('link', { name: /^Parada/ })).toHaveLength(13)
-  await screen.findByText('1 de 13 feitas')
+    within(screen.getByRole('navigation', { name: 'Nível' })).getByRole('link', {
+      current: 'page',
+    }).textContent,
+  ).toBe('Intermediário')
   expect(
-    screen.getByRole('link', { name: 'Parada 2: O ônibus da Debinha, a próxima' }),
+    screen.getByText('Nível Intermediário! Agora cada jogo junta duas ideias. Eu estou na 2!'),
   ).toBeTruthy()
 })

@@ -1,8 +1,5 @@
 import { ActivityAssessmentList } from '@sistemazero/member-shell/components/activity-library/activity-assessment-list'
-import { Library } from 'lucide-react'
 import { notFound, redirect } from 'next/navigation'
-import { KidsBand } from '@/components/kids/kids-band'
-import { KidsPageHeader } from '@/components/kids/kids-page-header'
 import { getSession } from '@/server/session'
 import { LibraryActivities } from './library-activities'
 
@@ -18,25 +15,13 @@ export default async function BibliotecaPage({
   if (!session) redirect('/login')
   const { libraryId } = await params
   if (!UUID.test(libraryId)) notFound()
+  // A biblioteca dos jogos da Faísca abre no mapa (com a barra dela); as outras, na lista.
   return (
-    <>
-      <KidsBand tone="creme">
-        <KidsPageHeader
-          back={{ href: '/bibliotecas', label: 'Bibliotecas' }}
-          eyebrow="Bibliotecas"
-          eyebrowIcon={Library}
-          title="Atividades"
-          subtitle="Cada atividade tem construir, testar, jogar e contar como foi."
-        />
-      </KidsBand>
-      <KidsBand tone="ceu">
-        <ActivityAssessmentList libraryId={libraryId} subjectKey={session.id} />
-        <LibraryActivities
-          key={`${session.id}:${libraryId}`}
-          subjectKey={session.id}
-          libraryId={libraryId}
-        />
-      </KidsBand>
-    </>
+    <LibraryActivities
+      key={`${session.id}:${libraryId}`}
+      subjectKey={session.id}
+      libraryId={libraryId}
+      avaliacoes={<ActivityAssessmentList libraryId={libraryId} subjectKey={session.id} />}
+    />
   )
 }

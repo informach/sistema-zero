@@ -140,7 +140,7 @@ export const cenaEngineSource = `
       var args = Array.prototype.slice.call(arguments), line = userLine();
       if (name === 'andar') {
         // Cada casa é um passo: entre uma casa e outra o personagem pode encostar em alguém.
-        var count = Math.max(1, Math.min(4, Number(args[1]) || 1));
+        var count = Math.max(1, Math.min(5, Number(args[1]) || 1));
         for (var i = 0; i < count; i++) REC.push({ m: 'passo', a: [args[0]], l: line });
         return;
       }

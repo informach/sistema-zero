@@ -28,7 +28,7 @@ SZCenaViva.cena({
 
 - Quando: comecar, tocar, encostar (com quem), juntar (1 a 3 estrelas), acender, cena (qual),
   sinal (sol|lua|coracao em com).
-- Comandos: andar(direita|esquerda|cima|baixo, 1 a 4), pular, irAte(quem), voltar,
+- Comandos: andar(direita|esquerda|cima|baixo, 1 a 5), pular, irAte(quem), voltar,
   cara(feliz|triste|bravo|surpreso), mostrar(aparecer|sumir), tamanho(crescer|diminuir),
   desenho(1|2), luz(acender|apagar), falar(gravação), som(palma|sino|bicho), nota(do|mi|sol),
   repetir(2 a 4 ou "sempre", function () {…}), esperar(1 a 3), estrela, mudarCena(qual), fim.
