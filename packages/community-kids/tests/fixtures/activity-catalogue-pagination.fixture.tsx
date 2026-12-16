@@ -23,9 +23,7 @@ const { LibraryActivities } = await import(
 const { ActivitySheet } = await import(
   '../../src/app/(app)/bibliotecas/atividade/[activityId]/activity-sheet'
 )
-const { PairsClient } = await import(
-  '../../../familia/src/app/(app)/minha-familia/duplas/pairs-client'
-)
+const { PairsClient } = await import('../../../familia/src/components/familia/minha-familia/duplas')
 const originalFetch = globalThis.fetch
 // O "Para fazer" da página Atividades é uma leitura própria: responde à parte, fora das contagens.
 function replaceFetch(
