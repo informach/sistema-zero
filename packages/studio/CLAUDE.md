@@ -27,6 +27,21 @@ só" (o mesmo modelo do Arquipélago).
   `parado` no lugar (o mixer é solto no `viewDispose`). Camada 3D maior; o 2D não mudou.
 - Playground: `?blocos=todos` dá o catálogo inteiro (sem ele, só o pacote essencial da faixa).
 
+## O bloco Virar da Cena Viva (16/12/2026)
+
+Pedido dela ("um bloco de flip pro personagem"). `sz_cv_virar` na gaveta Jeito (depois do Trocar
+pose), figura das duas setas trocando de lado (`CENA_ICONS.virar` no core), sem escolha: cada
+Virar espelha o personagem e o seguinte desfaz. Direto, sem animação. Motor: `a.flip` e o método
+de palco `flip`; o Começo e o Rodar desviram; `estado().personagens[].virado`. Vista 2D: o
+desenho espelhado em volta do próprio meio. Mesa 3D: a figura em pé com a escala x negativa e a
+peça do Molda pelo grupo `facing` (`scale.x = -1`, de frente para a câmera). Sem figura no balão de
+quem age (como o Trocar pose). Entrou no pacote essencial da Faísca e do Explorador sem subir a
+versão: o congelamento do members une as listas da mesma versão (`onConflictDoUpdate`), então
+bloco novo chega a quem já tinha o pacote; TIRAR um bloco exige versão nova. Catraca do 2D: 72.589
+(teto 73.150). ⚠️ O Zappy e as artes prontas olham de frente e são simétricos: o espelho deles
+quase não aparece; quem mostra o Virar é um desenho do Pinta de perfil. Teste: "virar espelha o
+personagem" em `runtime.test.ts`.
+
 ## Blocos, palco e Estúdio da Faísca no desenho do canvas "Cena Viva: blocos e palco redesenhados" (15/12/2026)
 
 Decisão dela: blocos, palco e o Estúdio inteiro iguais ao canvas, com tudo branco no bloco (figura e

@@ -27,10 +27,10 @@ export const cenaEngineSource = `
   var DIR = { direita: [1, 0], esquerda: [-1, 0], cima: [0, -1], baixo: [0, 1] };
   var STATES = /*__SZ_CENA_STATES__*/ {};
   var EVENTS = ['comecar', 'tocar', 'encostar', 'juntar', 'acender', 'cena', 'sinal'];
-  var METHODS = ['andar', 'pular', 'irAte', 'voltar', 'cara', 'mostrar', 'tamanho', 'desenho', 'luz',
+  var METHODS = ['andar', 'pular', 'irAte', 'voltar', 'cara', 'mostrar', 'tamanho', 'desenho', 'virar', 'luz',
     'falar', 'som', 'nota', 'esperar', 'estrela', 'iniciarEstrelas', 'acrescentarEstrelas',
     'retirarEstrelas', 'reiniciarEstrelas', 'enviarSinal', 'mudarCena', 'fim'];
-  var STAGE_METHODS = ['mount', 'render', 'move', 'jump', 'face', 'visible', 'size', 'frame', 'light',
+  var STAGE_METHODS = ['mount', 'render', 'move', 'jump', 'face', 'visible', 'size', 'frame', 'flip', 'light',
     'scene', 'stars', 'condition', 'notice', 'signal', 'sound', 'note', 'recording', 'celebrate', 'stop', 'pause', 'resume', 'dispose', 'passos'];
   var MAX_STARS = STATES.maxStars;
   var MIN_SIZE = 0.5, MAX_SIZE = 2, SIZE_STEP = 1.25;
@@ -190,7 +190,7 @@ export const cenaEngineSource = `
       if (!inside(col, row)) return;
       S.actors[member.quem] = {
         quem: member.quem, col: col, row: row, startCol: col, startRow: row,
-        visible: true, size: 1, face: '', frame: 1
+        visible: true, size: 1, face: '', frame: 1, flip: false
       };
       S.order.push(member.quem);
     });
@@ -366,6 +366,8 @@ export const cenaEngineSource = `
         a.size = Math.max(MIN_SIZE, Math.min(MAX_SIZE, arg === 'diminuir' ? a.size / SIZE_STEP : a.size * SIZE_STEP));
         call('size', name, a.size); return 0;
       case 'desenho': a.frame = Number(arg) === 2 ? 2 : 1; call('frame', name, a.frame); return 0;
+      // Virar: cada vez olha para o outro lado (espelho).
+      case 'virar': a.flip = !a.flip; call('flip', name, a.flip); return 0;
       case 'luz': {
         var on = arg !== 'apagar', was = S.light;
         S.light = on; call('light', on);
@@ -596,7 +598,7 @@ export const cenaEngineSource = `
       fim: S.ended, rodando: S.threads.length,
       personagens: S.order.map(function (name) {
         var a = S.actors[name];
-        return { quem: name, coluna: a.col, linha: a.row, aparece: a.visible, tamanho: a.size, cara: a.face, desenho: a.frame };
+        return { quem: name, coluna: a.col, linha: a.row, aparece: a.visible, tamanho: a.size, cara: a.face, desenho: a.frame, virado: a.flip };
       })
     };
   };

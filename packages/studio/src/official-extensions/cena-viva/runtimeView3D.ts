@@ -341,6 +341,7 @@ export const cenaView3DSource = `
         facing.rotation.y = AZIMUTH;
         facing.add(clone);
         it.root.add(facing);
+        it.facing = facing;
         // Uma peça com os movimentos parado e voar (o Zappy) bate as asas na mesa: parado no
         // lugar, voar enquanto anda. Sem esses nomes, a peça fica como veio.
         var anim = models.animator(clone, hit, { owner: 'o personagem "' + a.quem + '"' });
@@ -381,7 +382,8 @@ export const cenaView3DSource = `
       it.sprite.material.needsUpdate = true;
     }
     var tall = 1.1;
-    it.sprite.scale.set(tall * Math.min(1.3, hit.aspect), tall * Math.min(1.3, hit.aspect) / hit.aspect, 1);
+    // Virado: a figura espelhada (a escala negativa vira a imagem no lugar).
+    it.sprite.scale.set((a.flip ? -1 : 1) * tall * Math.min(1.3, hit.aspect), tall * Math.min(1.3, hit.aspect) / hit.aspect, 1);
     it.sprite.visible = true;
   }
   /** A cara num balão roxo (como no palco 2D), em pé ao lado da cabeça. */
@@ -459,6 +461,8 @@ export const cenaView3DSource = `
       it.root.visible = a.visible || P.parado || dragging;
       updateSprite(a, it);
       updateFace(a, it);
+      // A peça do Molda virada: o espelho de frente para a câmera, como a figura em pé.
+      if (it.facing) it.facing.scale.x = a.flip ? -1 : 1;
       if (it.anim) {
         var moving = a.dur > 0 && t - a.t0 < a.dur && hasClip(it, 'voar');
         it.anim.play(moving ? 'voar' : 'parado');

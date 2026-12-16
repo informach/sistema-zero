@@ -41,6 +41,7 @@ interface CenaApi {
       tamanho: number
       cara: string
       desenho: number
+      virado: boolean
     }[]
   }
 }
@@ -147,6 +148,8 @@ describe('motor da Cena Viva', () => {
     // - 72.252: o palco escuro do canvas "Cena Viva: blocos e palco redesenhados" (15/12/2026):
     //   botões, estrelas, tabuleiro na cena inteira com a grade tracejada e a casa dourada. Mesmo
     //   teto.
+    // - 72.589: o Andar até 5 casas e o bloco Virar (16/12/2026: o espelho do personagem nas
+    //   duas vistas). Mesmo teto.
     expect(cenaVivaRuntime.startsWith(gameTwoDRuntime)).toBe(true)
     const layer = cenaVivaRuntime.length - gameTwoDRuntime.length
     expect(layer).toBeLessThanOrEqual(73_150)
@@ -201,6 +204,19 @@ describe('motor da Cena Viva', () => {
     )
     advance(5000)
     expect(where(api, 'pronta:gato')).toEqual([5, 2])
+  })
+
+  test('virar espelha o personagem; virar de novo desfaz; o começo desvira (16/12/2026)', () => {
+    const uma = boot(scene(script('comecar', 'pronta:gato', '', 'eu.virar();')))
+    expect(uma.estado().personagens[0]?.virado).toBe(false)
+    advance(2000)
+    expect(uma.estado().personagens[0]?.virado).toBe(true)
+    expect(where(uma, 'pronta:gato')).toEqual([1, 2])
+    uma.disposeAll()
+    delete win.SZCenaViva
+    const duas = boot(scene(script('comecar', 'pronta:gato', '', 'eu.virar(); eu.virar();')))
+    advance(2000)
+    expect(duas.estado().personagens[0]?.virado).toBe(false)
   })
 
   test('na borda o personagem para (não sai do palco)', () => {

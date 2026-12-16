@@ -69,7 +69,7 @@ export const CENA_DRAWERS: readonly CenaDrawerInfo[] = [
     name: 'Jeito',
     colour: '#7b4fd6',
     icon: CENA_ICONS.feliz,
-    speech: 'Jeito: cara, aparecer, tamanho, desenho e luz.',
+    speech: 'Jeito: cara, aparecer, tamanho, desenho, virar e luz.',
   },
   {
     id: 'som',
@@ -393,6 +393,15 @@ export const CENA_BLOCKS: readonly CenaBlockEntry[] = [
     word: 'desenho',
     label: 'Trocar\npose',
     tooltip: 'Troca entre os dois desenhos do personagem.',
+  },
+  {
+    method: 'virar',
+    block: 'virar',
+    drawer: 'jeito',
+    parts: [icon('virar', 48)],
+    word: 'virar',
+    label: 'Virar',
+    tooltip: 'Vira o personagem para o outro lado.',
   },
   {
     method: 'luz',
