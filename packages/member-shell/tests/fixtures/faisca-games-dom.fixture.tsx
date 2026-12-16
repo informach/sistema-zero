@@ -230,3 +230,60 @@ test('desenho e cubos: rodinhas e pares por toque, e contar os cubinhos', async 
     result: 'passed',
   })
 })
+
+test('exemplo do Mercadinho mexe no tabuleiro sem alterar a cesta da criança', async () => {
+  const { PLANOS_FINANCEIROS } = await import(
+    '@sistemazero/core/activity-games/catalog-planejamento'
+  )
+  const round = PLANOS_FINANCEIROS[0]?.rounds[0]
+  if (!round) throw Error('Mercadinho')
+  const { config } = round
+  let state = createFaiscaGameState(config)
+  const container = document.createElement('div')
+  document.body.append(container)
+  const root = createRoot(container)
+  function render() {
+    root.render(
+      <FaiscaGameFields
+        id="feira"
+        config={config}
+        state={state}
+        disabled={false}
+        marks={new Set()}
+        onChange={(next) => {
+          state = next
+          render()
+        }}
+        onSay={() => undefined}
+      />,
+    )
+  }
+  async function tap(text: string) {
+    const button = [...container.querySelectorAll('button')].find(
+      (b) => b.getAttribute('aria-label') === text || b.textContent?.includes(text),
+    )
+    if (!button) throw Error(`Botão ausente ${text}`)
+    await act(async () => button.click())
+  }
+  await act(async () => render())
+  try {
+    await tap('Banana')
+    const original = JSON.stringify(state)
+    await tap('Ver como')
+    const balance = () => container.querySelector('[data-saldo]')?.getAttribute('data-saldo')
+    expect(balance()).toBe('4')
+    await tap('Passo seguinte')
+    expect(balance()).toBe('3')
+    expect(container.querySelector('[aria-label="Devolver Maçã"]')).toBeTruthy()
+    await tap('Passo seguinte')
+    expect(balance()).toBe('4')
+    expect(container.querySelector('[aria-label="Devolver Maçã"]')).toBeNull()
+    await tap('Voltar ao jogo')
+    expect(JSON.stringify(state)).toBe(original)
+    await tap('Sorvete')
+    expect(evaluateFaiscaGame(config, round.solution, state).result).toBe('passed')
+  } finally {
+    await act(async () => root.unmount())
+    container.remove()
+  }
+})

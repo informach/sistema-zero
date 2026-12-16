@@ -12,6 +12,7 @@ import {
 import { FAISCA_BASICO_ACTIVITIES } from '@sistemazero/core/activity-games/catalog'
 import { FAISCA_AVANCADO_ACTIVITIES } from '@sistemazero/core/activity-games/catalog-avancado'
 import { FAISCA_FINANCAS_BASICO_ACTIVITIES } from '@sistemazero/core/activity-games/catalog-financas'
+import { PLANOS_FINANCEIROS } from '@sistemazero/core/activity-games/catalog-planejamento'
 import { evaluateFaiscaGame } from '@sistemazero/core/activity-games/evaluate'
 import {
   ACTIVITY_INTERACTION_VERSION,
@@ -84,6 +85,7 @@ const MECHANIC_LABELS: Readonly<Record<FaiscaGameMechanic, string>> = {
   mercado: 'Mercadinho (pagar com moedinhas)',
   mochila: 'Mochila (preciso ou quero)',
   cofrinho: 'Cofrinho (guardar para depois)',
+  planejamento: 'Moedinhas e escolhas',
   potes: 'Potes (cada moedinha num lugar)',
 }
 const QUESTION_LABELS = {
@@ -105,13 +107,14 @@ const ROUNDS = FAISCA_BASICO_ACTIVITIES.flatMap((activity) =>
   })),
 )
 /** As rodadas da Educação financeira (chave `ef-jogo-rodada`): moedinhas, preços e escolhas. */
-const MONEY_ROUNDS = FAISCA_FINANCAS_BASICO_ACTIVITIES.flatMap((activity) =>
-  activity.rounds.map((round, index) => ({
-    key: `ef-${activity.number}-${index + 1}`,
-    activity,
-    index,
-    round,
-  })),
+const MONEY_ROUNDS = [...FAISCA_FINANCAS_BASICO_ACTIVITIES, ...PLANOS_FINANCEIROS].flatMap(
+  (activity) =>
+    activity.rounds.map((round, index) => ({
+      key: `ef-${'key' in activity ? 'intermediario-' : ''}${activity.number}-${index + 1}`,
+      activity,
+      index,
+      round,
+    })),
 )
 /** As rodadas do Avançado: a mesma autoria parte delas (chave `av-jogo-rodada`). */
 const ADVANCED_ROUNDS = FAISCA_AVANCADO_ACTIVITIES.flatMap((activity) =>
@@ -144,8 +147,14 @@ const ADVANCED_MECHANICS: readonly FaiscaGameMechanic[] = [
   'cofrinho',
   'potes',
 ]
-/** As brincadeiras da Educação financeira: sem cartão de desafio (o schema recusa `card`). */
-const MONEY_MECHANICS: readonly FaiscaGameMechanic[] = ['mercado', 'mochila', 'cofrinho', 'potes']
+/** As brincadeiras da Educação financeira: rodadas prontas com solução própria. */
+const MONEY_MECHANICS: readonly FaiscaGameMechanic[] = [
+  'mercado',
+  'mochila',
+  'cofrinho',
+  'potes',
+  'planejamento',
+]
 
 function usesAdvancedMode(config: FaiscaGameConfig): boolean {
   if (ADVANCED_MECHANICS.includes(config.mechanic)) return true
@@ -256,10 +265,10 @@ export function ActivityFaiscaGameEditor({ id, value, disabled, onChange }: Prop
               ))}
             </optgroup>
           ))}
-          {FAISCA_FINANCAS_BASICO_ACTIVITIES.map((activity) => (
+          {[...FAISCA_FINANCAS_BASICO_ACTIVITIES, ...PLANOS_FINANCEIROS].map((activity) => (
             <optgroup
-              key={`ef-${activity.number}`}
-              label={`Educação financeira ${activity.number}. ${activity.title}`}
+              key={`ef-${activity.slug}`}
+              label={`Educação financeira · ${'key' in activity ? 'Intermediário' : 'Básico'} ${activity.number}. ${activity.title}`}
             >
               {MONEY_ROUNDS.filter((item) => item.activity === activity).map((item) => (
                 <option key={item.key} value={item.key}>
@@ -285,7 +294,13 @@ export function ActivityFaiscaGameEditor({ id, value, disabled, onChange }: Prop
         <p className="rounded-xl border border-border p-3 text-sm text-muted-foreground">
           Brincadeira da Educação financeira: as moedinhas, os preços e os potes vêm da rodada
           pronta, porque o avaliador confere a partir deles. Para mudar, peça à equipe de conteúdo
-          para mudar o catálogo (`core/src/activity-games/catalog-financas.ts`).
+          para mudar o catálogo em{' '}
+          <code>
+            {config.mechanic === 'planejamento'
+              ? 'core/src/activity-games/catalog-planejamento.ts'
+              : 'core/src/activity-games/catalog-financas.ts'}
+          </code>
+          .
         </p>
       ) : usesAdvancedMode(config) ? (
         <p className="rounded-xl border border-border p-3 text-sm text-muted-foreground">

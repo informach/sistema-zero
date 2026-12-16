@@ -2303,9 +2303,9 @@
       "profile": "faisca",
       "tier": "intermediario",
       "slug": "educacao-financeira-faisca-intermediario",
-      "activities": 16,
+      "activities": 17,
       "files": [
-        "docs/aulas-interativas/faisca/educacao-financeira/nativo/educacao-financeira-faisca-intermediario-parte-01.biblioteca.json"
+        "docs/aulas-interativas/faisca/educacao-financeira/nativo/educacao-financeira-faisca-intermediario-jogos-03.biblioteca.json"
       ]
     },
     {

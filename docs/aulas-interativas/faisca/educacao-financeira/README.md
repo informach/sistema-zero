@@ -37,3 +37,20 @@ O manifesto novo usa a MESMA biblioteca do antigo ([nativo/educacao-financeira-f
 2. Revise e publique as 9 atividades novas.
 3. ⚠️ Reimportar não remove as 16 atividades antigas. O Kids só desenha o mapa quando TODAS as atividades que a biblioteca lista para a criança são jogos da trilha, reconhecidos pelo título (`faiscaTrilhaDaBiblioteca` em `packages/community-kids/src/lib/faisca-biblioteca.ts`). Enquanto alguma das 16 antigas continuar publicada na biblioteca, a criança vê a lista comum, sem o mapa. Tire as antigas do catálogo no Admin ao publicar as novas.
 4. Grave as falas do arquivo de vozes e confira o mapa no Kids de staging antes de promover.
+
+## Intermediário · Moedinhas e escolhas
+
+A [versão 3 da biblioteca](nativo/educacao-financeira-faisca-intermediario-jogos-03.biblioteca.json) substitui as 16 atividades da versão 2 e acrescenta o baú. O catálogo de produção aponta para um único manifesto deste nível. O arquivo anterior fica como histórico. A origem, as chaves das atividades, as habilidades e os vínculos com as aulas são os mesmos.
+
+O mapa reúne os 16 jogos em oito paradas. Uma estrela em cada parada abre o baú no mapa. O contador mostra as 48 rodadas do caminho e o baú traz mais três. Cada jogo passa pela experimentação, por uma mudança nas condições e por um cartão com cinco alternativas. No cartão a criança pode testar no brinquedo sem perder a alternativa marcada. O cartão exige confirmação.
+
+- Os textos e o mapa vêm de `packages/core/src/activity-games/financas-intermediario.ts` e do Kids. O catálogo com as soluções fica em `packages/core/src/activity-games/catalog-planejamento.ts`. O jogador recebe apenas a definição pública e o servidor avalia a tentativa.
+- Para gerar o manifesto e as [falas para gravação](vozes/jogos-faisca-intermediario.elevenlabs.txt), rode `bun docs/aulas-interativas/faisca/educacao-financeira/bibliotecas/gerar-faisca-intermediario-jogos.ts` na raiz. Acrescente `--check` para conferir os arquivos. A lista de falas não contém gravações.
+- Para conferir o acervo completo, rode `bun docs/aulas-interativas/educacao-financeira/_producao/verificar-nativo.ts`.
+
+### Substituição no Admin
+
+1. Depois de disponibilizar o código em staging, faça a prévia de importação **apenas** do manifesto intermediário de jogos 03 em Bibliotecas. Na versão 2 sem alterações locais, confira 16 atualizações e uma criação. Analise divergências de autoria antes de decidir sobre conflitos.
+2. Importe como rascunhos na mesma biblioteca. Preserve as revisões anteriores e o histórico das crianças. Outra pessoa precisa revisar o conteúdo antes da publicação pelo fluxo editorial.
+3. Publique as revisões e o baú em conjunto. O mapa depende dos títulos do catálogo de jogos. Com títulos antigos e novos misturados o Kids mostra a lista comum.
+4. Em staging, confira uma tentativa existente e uma nova, a devolução da maçã, a retomada, a ajuda por voz, a seleção do cartão depois de testar e a abertura do baú. Confira também as falas com um adulto antes da promoção.

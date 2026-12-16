@@ -228,6 +228,14 @@ def generate():
     experiments=read(COMMON/'experiencias/atividades-experimentais.json')
     for band,folder in TARGETS.items():
         for tier in TIERS:
+            # A versão 3 vem do catálogo de jogos. O manifesto v2 fica como histórico.
+            if band == 'faisca' and tier == 'intermediario':
+                slug = 'educacao-financeira-faisca-intermediario'
+                file = folder / 'nativo' / (slug + '-jogos-03.biblioteca.json')
+                games = read(file)
+                catalog['libraries'].append(dict(profile=band, tier=tier, slug=slug,
+                    activities=len(games['activities']), files=[file.relative_to(REPO).as_posix()]))
+                continue
             source=folder/'bibliotecas'/(tier+'.json')
             if source.exists():
                 lib=read(source);entries=[]

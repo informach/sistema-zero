@@ -18,7 +18,7 @@ import { ZappyOuvirButton } from '../../zappy-ouvir-button'
  */
 export type FaiscaGameChrome = Readonly<{
   /** A pílula da barra: o número da parada (quando o jogo está numa trilha) e o rótulo pequeno. */
-  stop: Readonly<{ number: number | null; eyebrow: string | null }>
+  stop: Readonly<{ number: number | null; eyebrow: string | null; planejamento?: boolean }>
   /** O nome do voltar ("Voltar ao mapa da trilha"). */
   exitLabel: string
   onExit: () => void
@@ -79,6 +79,7 @@ export function FaiscaGameBar({
   disabled?: boolean
 }>) {
   const inGame = Boolean(rounds)
+  const plano = stop.planejamento
   return (
     <div className="flex items-center gap-2 sm:gap-3.5" data-faisca-bar>
       <button
@@ -106,7 +107,7 @@ export function FaiscaGameBar({
           </span>
         ) : null}
         <span className="flex min-w-0 flex-col">
-          {stop.eyebrow && !inGame ? (
+          {stop.eyebrow && !inGame && !plano ? (
             <span className="hidden truncate font-black text-[0.8rem] uppercase tracking-[0.06em] opacity-90 sm:block">
               {stop.eyebrow}
             </span>
@@ -114,9 +115,22 @@ export function FaiscaGameBar({
           <span className="sz-display break-words text-lg leading-[1.05] sm:text-[1.65rem] sm:max-lg:text-[1.3rem] sm:max-lg:[overflow-wrap:normal]">
             {title}
           </span>
+          {plano && (
+            <span className="hidden text-sm font-extrabold sm:block">
+              Faísca · Nível intermediário
+            </span>
+          )}
         </span>
       </div>
-      {rounds ? (
+      {plano && !rounds ? (
+        <div className="fp-rounds" aria-hidden>
+          <b>1</b>
+          <span />
+          <b>2</b>
+          <span />
+          <b>3</b>
+        </div>
+      ) : rounds ? (
         <nav aria-label="Rodadas" className="flex min-w-max flex-1 justify-center">
           <ol className="m-0 flex list-none items-center p-0">
             {rounds.map((round, index) => (
@@ -135,16 +149,24 @@ export function FaiscaGameBar({
                   disabled={disabled}
                   onClick={() => onSelect?.(round.id)}
                   className="grid size-12 place-items-center rounded-full bg-white disabled:cursor-default sm:size-[3.75rem] sm:max-lg:size-12 sm:[@media(max-height:800px)]:size-12 aria-[current=step]:ring-4 aria-[current=step]:ring-[#ffc02e] sm:aria-[current=step]:ring-[5px]"
-                  style={{ boxShadow: `0 5px 0 ${round.current ? '#b98100' : ILHA_LINHA}` }}
+                  style={
+                    plano && round.current
+                      ? undefined
+                      : { boxShadow: `0 5px 0 ${round.current ? '#b98100' : ILHA_LINHA}` }
+                  }
                 >
-                  <Star
-                    aria-hidden
-                    className={cn(
-                      'size-8 sm:size-10',
-                      round.done ? 'fill-[#ffc02e] text-[#b98100]' : 'text-slate-300',
-                    )}
-                    strokeWidth={1.6}
-                  />
+                  {plano && !round.done ? (
+                    index + 1
+                  ) : (
+                    <Star
+                      aria-hidden
+                      className={cn(
+                        'size-8 sm:size-10',
+                        round.done ? 'fill-[#ffc02e] text-[#b98100]' : 'text-slate-300',
+                      )}
+                      strokeWidth={1.6}
+                    />
+                  )}
                 </button>
               </li>
             ))}
@@ -161,10 +183,10 @@ export function FaiscaGameBar({
           'hidden shrink-0 items-center justify-center gap-2 rounded-[1.1rem] bg-white font-extrabold text-[#33405c] sm:flex',
           inGame ? 'size-14' : 'min-h-14 px-4 text-base',
         )}
-        style={{ boxShadow: `0 0 0 2px ${ILHA_LINHA}` }}
+        style={plano ? undefined : { boxShadow: `0 0 0 2px ${ILHA_LINHA}` }}
       >
         <Users className="size-6" aria-hidden />
-        {inGame ? null : <span>Para o adulto</span>}
+        {inGame && !plano ? null : <span>Para o adulto</span>}
       </button>
       <ZappyOuvirButton textos={listen} className={FAISCA_OUVIR_BARRA} />
     </div>

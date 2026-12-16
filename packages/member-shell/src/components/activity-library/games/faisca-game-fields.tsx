@@ -15,6 +15,7 @@ import type { FaiscaGameMode } from './faisca-game-kit'
 import { CasasGame } from './houses-game'
 import { EspelhoGame } from './mirror-game'
 import { CofrinhoGame, MercadoGame, MochilaGame, PotesGame } from './money-games'
+import { PlanoGame } from './plano-game'
 import { CaminhoGame, EncaixeGame, MedirGame, MontagemGame } from './shape-games'
 import { PistasGame, SequenciaGame, SorteioGame } from './story-games'
 import { RodaGame } from './week-wheel-game'
@@ -62,6 +63,8 @@ export function FaiscaGameFields({
     onDecide: (next: FaiscaGamePlay) => (onDecide ?? onChange)({ ...state, play: next }),
     round,
   }
+  if (config.mechanic === 'planejamento' && play.mechanic === 'planejamento')
+    return <PlanoGame {...common} config={config} play={play} />
   const avancado = faiscaAvGame(config, play, common)
   if (avancado !== undefined) return avancado
   if (config.mechanic === 'ninhos' && play.mechanic === 'ninhos')

@@ -162,6 +162,10 @@ export const FAISCA_GAME_MECHANIC_GUIDE: Readonly<
     skill: 'Guardar para depois',
     home: 'Guardar um pouco de cada vez ajuda a comprar algo maior. Contem juntos quantos dias faltam no cofrinho.',
   },
+  planejamento: {
+    skill: 'Escolher e rever um plano',
+    home: 'Usem tampinhas para testar uma escolha e depois mudem o preço ou o dia.',
+  },
   potes: {
     skill: 'Cada moedinha num lugar',
     home: 'Três potes em casa (lanche, brincar e guardar) mostram para onde vai cada moedinha. Dividam juntos.',

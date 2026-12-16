@@ -8,6 +8,7 @@ import {
   faiscaPointInStroke,
   faiscaSameShape,
 } from './geometry'
+import { prontoNoPlano, respostaDoPlano } from './planejamento'
 import {
   type ActivityFaiscaGameState,
   FAISCA_CARD_LETTERS,
@@ -89,6 +90,32 @@ export function evaluateFaiscaGame(
     )
   }
 
+  if (
+    config.mechanic === 'planejamento' &&
+    solution.mechanic === 'planejamento' &&
+    play.mechanic === 'planejamento'
+  ) {
+    const summary: string[] = []
+    for (const [i, step] of config.steps.entries()) {
+      const move = play.moves[i],
+        rule = solution.rules[i]
+      if (!move || !rule || !prontoNoPlano(step, move))
+        return notYet(step.ask, 'Plano incompleto', [`etapa-${i}`])
+      const answer = respostaDoPlano(step, move)
+      const label =
+        step.mode === 'dividir'
+          ? answer.join(' + ')
+          : answer.map((j) => step.options[j]?.label).join(' + ')
+      summary.push(label)
+      if (
+        !rule.accepted.some(
+          (row) => row.length === answer.length && row.every((v, j) => v === answer[j]),
+        )
+      )
+        return notYet(rule.hint, summary.join(' · '), [`etapa-${i}`])
+    }
+    return ok(done, summary.join(' · '))
+  }
   // Educação financeira: os jogos de dinheiro.
   const financas = evaluateFaiscaFinancas(config, solution, state)
   if (financas) return financas

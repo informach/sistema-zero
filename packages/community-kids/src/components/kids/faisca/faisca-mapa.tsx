@@ -33,6 +33,7 @@ import {
   materiaDoNivel,
   NOME_DO_NIVEL,
 } from './faisca-mapa-dados'
+import { MapaDosPlanos } from './mapa-dos-planos'
 
 /**
  * O mapa das bibliotecas da Faísca (canvas "Biblioteca", Básico, Intermediário e Avançado, 15/12/2026):
@@ -107,6 +108,8 @@ export function falaDoMapa(paradas: readonly FaiscaParada[], situacoes: readonly
   const parada = agora === null ? null : paradas[agora]
   if (!parada) return 'Você fez a trilha inteira! Pode jogar de novo quando quiser.'
   const onde = `Eu estou ${nomeDaParada(parada)}!`
+  if (parada.level === 'financas-intermediario')
+    return 'Escolha uma parada. Há dois jogos em cada uma!'
   if (parada.level === 'financas-basico')
     return `Toque numa parada para brincar com as moedinhas. ${onde}`
   if (parada.level === 'avancado')
@@ -156,6 +159,17 @@ export function FaiscaMapa({
   href: (item: Item) => string
   fala: string
 }) {
+  if (paradas[0]?.level === 'financas-intermediario')
+    return <MapaDosPlanos {...{ paradas, situacoes, estrelas, href, fala }} />
+  return <MapaDasIlhas {...{ paradas, situacoes, estrelas, href, fala }} />
+}
+function MapaDasIlhas({
+  paradas,
+  situacoes,
+  estrelas,
+  href,
+  fala,
+}: Parameters<typeof FaiscaMapa>[0]) {
   const { caixa, largura } = useLargura()
   const nivel = paradas[0]?.level ?? 'basico'
   const desenho = desenhoDoMapa(largura, nivel)
@@ -771,6 +785,16 @@ export function FaiscaBibliotecaMapaTela({
   const estrelas = estrelasDasParadas(paradas, situacoes, dados.rodadas)
   const fala = falaDoMapa(paradas, situacoes)
   const nivel = faiscaTrilhaDasParadas(paradas).level
+  if (nivel === 'financas-intermediario')
+    return (
+      <section
+        aria-label="Mapa da biblioteca · Intermediário"
+        className="w-full flex-1 bg-[#e9eef5]"
+      >
+        <MapaDosPlanos header {...{ paradas, situacoes, estrelas, href, fala }} />
+        {depois}
+      </section>
+    )
   return (
     <section
       aria-label={`Mapa da biblioteca · ${NOME_DO_NIVEL[nivel]}`}

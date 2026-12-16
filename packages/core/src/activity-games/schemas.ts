@@ -24,6 +24,15 @@ import {
   faiscaPotesConfig,
 } from './financas-schemas'
 import { type FaiscaCell, faiscaFittingTurns, faiscaPlacedCells } from './geometry'
+import {
+  etapaDoPlano,
+  jogadaDoPlano,
+  movimentoInvalido,
+  movimentoVazio,
+  pecaDoPlano,
+  prontoNoPlano,
+  regraDoPlano,
+} from './planejamento'
 
 /**
  * Jogos da Faísca (5–6 anos): treze mecânicas manipuláveis, uma rodada por etapa.
@@ -67,6 +76,7 @@ export const FAISCA_GAME_MECHANICS = [
   'mochila',
   'cofrinho',
   'potes',
+  'planejamento',
 ] as const
 export type FaiscaGameMechanic = (typeof FAISCA_GAME_MECHANICS)[number]
 
@@ -172,6 +182,13 @@ const paperMark = z
   .strictObject({ shape: z.enum(FAISCA_PAPER_SHAPES), x: int(0, 7), y: int(0, 4) })
   .readonly()
 const cardOption = z.discriminatedUnion('kind', [
+  z
+    .strictObject({
+      kind: z.literal('compra'),
+      label: shortText,
+      pieces: z.array(pecaDoPlano).min(1).max(2).readonly(),
+    })
+    .readonly(),
   /** Até 20: as cartas do Avançado erram somando tudo (17, 13, 16). */
   z.strictObject({ kind: z.literal('numero'), value: int(0, 20) }).readonly(),
   /** Uma casa da malha do caminho; a figura marca a casa com a letra da alternativa. */
@@ -1204,6 +1221,26 @@ function configIssues(config: z.infer<typeof faiscaGameConfigUnion>): [string[],
     } else if (!options.includes(config.cubes.length))
       return [['options'], 'As cartas precisam incluir a quantidade de cubinhos.']
   }
+  if (config.mechanic === 'planejamento') {
+    if (config.card && (config.steps.length !== 1 || config.steps[0]?.mode !== 'comparar'))
+      return [['card'], 'O cartão abre uma comparação.']
+    for (const step of config.steps) {
+      if (
+        ['cesta', 'plano', 'dividir'].includes(step.mode) &&
+        (!step.coins || step.options.some((x) => !x.pieces[0]?.value))
+      )
+        return [['steps'], 'Indique a carteira e os preços.']
+      if (
+        step.mode === 'dividir' &&
+        (step.options.length > 3 ||
+          step.options.reduce((a, b) => a + (b.pieces[0]?.value ?? 0), 0) > (step.coins ?? 0))
+      )
+        return [['steps'], 'A divisão precisa caber na carteira.']
+      if (step.mode === 'comparar' && step.options.length < 2)
+        return [['steps'], 'Compare pelo menos duas opções.']
+    }
+    return null
+  }
   if (isFaiscaFinConfig(config)) return faiscaFinConfigIssue(config)
   return avancadoIssues(config)
 }
@@ -1336,6 +1373,13 @@ const faiscaGameConfigUnion = z.discriminatedUnion('mechanic', [
   tocaaqui,
   fotos,
   moldes,
+  z
+    .strictObject({
+      mechanic: z.literal('planejamento'),
+      steps: z.array(etapaDoPlano).min(1).max(4).readonly(),
+      card: card.optional(),
+    })
+    .readonly(),
   faiscaMercadoConfig,
   faiscaMochilaConfig,
   faiscaCofrinhoConfig,
@@ -1551,6 +1595,14 @@ export const FaiscaGameSolutionSchema = z
         /** noites: quantas; vizinhos e dia: não há número (0). */
         answer: int(0, 12),
         whys,
+        explanation,
+        card: cardSolution.optional(),
+      })
+      .readonly(),
+    z
+      .strictObject({
+        mechanic: z.literal('planejamento'),
+        rules: z.array(regraDoPlano).max(4).readonly(),
         explanation,
         card: cardSolution.optional(),
       })
@@ -1834,6 +1886,7 @@ export const FaiscaGamePlaySchema = z.discriminatedUnion('mechanic', [
       folded: z.array(int(0, 3)).max(4).refine(unique).readonly(),
     })
     .readonly(),
+  jogadaDoPlano,
   ...FAISCA_FIN_PLAYS,
 ])
 export type FaiscaGamePlay = z.infer<typeof FaiscaGamePlaySchema>
@@ -2292,6 +2345,10 @@ const sameMarks = (
 /** As alternativas do cartão combinam com o brinquedo? */
 function faiscaCardOptionsIssue(config: z.infer<typeof faiscaGameConfigUnion>): string | null {
   for (const option of config.card?.options ?? []) {
+    if (option.kind === 'compra' && config.mechanic !== 'planejamento')
+      return 'Compra só no planejamento.'
+    if (config.mechanic === 'planejamento' && option.kind !== 'numero' && option.kind !== 'compra')
+      return 'Use números ou compras no cartão.'
     if (option.kind === 'numero') continue
     if (option.kind === 'casa') {
       if (config.mechanic !== 'caminho') return 'Casas da malha só no caminho.'
@@ -2472,6 +2529,27 @@ export function faiscaGameSolutionIssue(
       return 'A alternativa certa do cartão não corresponde ao brinquedo.'
     if (solution.card.reasons.some((reason, index) => index !== solution.card?.answer && !reason))
       return 'Explique por que cada alternativa errada não serve.'
+  }
+  if (config.mechanic === 'planejamento' && solution.mechanic === 'planejamento') {
+    if (solution.rules.length !== (config.card ? 0 : config.steps.length))
+      return 'Confira as etapas da missão.'
+    for (const [i, rule] of solution.rules.entries()) {
+      const step = config.steps[i]
+      if (!step) return 'Etapa desconhecida.'
+      for (const a of rule.accepted) {
+        const move =
+          step.mode === 'dividir'
+            ? { ...movimentoVazio(), amounts: a }
+            : {
+                ...movimentoVazio(),
+                picks: a,
+                trials: step.mode === 'comparar' ? step.options.map((_, i) => i) : [],
+              }
+        if (movimentoInvalido(step, move) || !prontoNoPlano(step, move))
+          return 'Resposta incompatível com a missão.'
+      }
+    }
+    return null
   }
   if (isFaiscaFinConfig(config)) return faiscaFinSolutionIssue(config, solution as never)
   if (config.mechanic === 'ninhos' && solution.mechanic === 'ninhos') {
@@ -2810,6 +2888,8 @@ export function createFaiscaGameState(config: FaiscaGameConfig): ActivityFaiscaG
       case 'cofrinho':
       case 'potes':
         return createFaiscaFinPlay(config)
+      case 'planejamento':
+        return { mechanic: 'planejamento', step: 0, moves: config.steps.map(movimentoVazio) }
     }
   })()
   const extra = {
@@ -3065,6 +3145,14 @@ export function parseFaiscaGameState(
     )
       fail('Foto desconhecida.')
   }
+  if (config.mechanic === 'planejamento' && play.mechanic === 'planejamento') {
+    if (
+      play.moves.length !== config.steps.length ||
+      !config.steps[play.step] ||
+      play.moves.some((m, i) => !config.steps[i] || movimentoInvalido(config.steps[i], m))
+    )
+      fail('A jogada não cabe no plano.')
+  }
   avancadoPlayIssue(config, play, fail)
   if (isFaiscaFinConfig(config)) {
     const issue = faiscaFinPlayIssue(config, play as never)
@@ -3234,5 +3322,13 @@ export function isFaiscaGameAnswered(config: FaiscaGameConfig, raw: unknown): bo
     case 'cofrinho':
     case 'potes':
       return faiscaFinAnswered(play)
+    case 'planejamento':
+      return (
+        config.mechanic === 'planejamento' &&
+        config.steps.every((step, i) => {
+          const move = play.moves[i]
+          return move && prontoNoPlano(step, move)
+        })
+      )
   }
 }
