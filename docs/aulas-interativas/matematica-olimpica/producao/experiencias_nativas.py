@@ -2,7 +2,7 @@
 from pathlib import Path
 from copy import deepcopy
 import json, random
-from gerar_conteudo import ROOT,BASE,COMMON,BANDS,DIFF,LABEL,NS,dump,entry,folder,chunks
+from gerar_conteudo import ROOT,BASE,COMMON,BANDS,DIFF,LABEL,NS,dump,entry,folder,chunks,bibliotecas_v2
 from bancos import N,J
 
 COLORS=['#0b6b74','#1b5cf3','#a34a00','#7036a7','#0b7a3e','#a3271f']
@@ -58,8 +58,8 @@ def generate():
             dump(folder(band)/'experiencias/nativas'/('oficina-'+DIFF[lv]+'.json'),dict(schemaVersion=1,kind='activity',**a))
             # A mesma identidade entra na biblioteca correspondente; o arquivo avulso é uma alternativa.
             keylib='matematica-'+band+'-'+['basico','intermediario','avancado'][lv]
-            # A oficina antiga continua avulsa. A composição da Faísca v2 vem do catálogo de jogos.
-            if keylib not in ('matematica-faisca-basico', 'matematica-faisca-intermediario', 'matematica-faisca-avancado'):
+            # A oficina antiga continua avulsa. A composição de uma biblioteca v2 vem do catálogo de jogos.
+            if keylib not in bibliotecas_v2(band):
                 out=folder(band)/'bibliotecas/importacao';files=sorted(out.glob(keylib+'-*.json'));last=files[-1];data=json.loads(last.read_text(encoding='utf-8'))
                 found=any(any(e['sourceNamespace']==NS and e['key']==key for e in json.loads(f.read_text(encoding='utf-8'))['activities']) for f in files)
                 if not found:
