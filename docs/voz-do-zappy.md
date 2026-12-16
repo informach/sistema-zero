@@ -268,6 +268,29 @@ serviço do Kids, 503, e o layout nem liga a voz (o botão fica no navegador sem
 **O que não muda.** O balão do Zappy (`dialogue-block.tsx`) continua sem queda: sem MP3, sem botão.
 As aulas continuam gerando a voz pelo admin.
 
+**As falas da Cena Viva no Estúdio (16/12/2026).** Pedido dela: "As vozes tem que ser no Zappy do
+elevenlabs." As falas FIXAS da Cena Viva usam esta mesma rota: segurar um bloco ou uma gaveta,
+segurar um item do menu, o "Comece pela bandeira", "Qual cenário?", "Quem vai entrar?", a janela
+de novo projeto e o "Ouvir" do "Uma mudança, um teste". O Estúdio não conhece a rota: ele tem um
+encaixe (`setStudioZappyVoice`, em `packages/studio/src/core/deviceSpeech.ts`, subpath
+`@sistemazero/studio/zappy-voice`) e o Kids o liga com `VozDoZappyNoEstudio`
+(`member-shell/src/components/creator/studio-zappy-voice.tsx`), montado no Estúdio livre e no
+Estúdio da aula, só quando o provedor da plataforma está ligado. O resto é o que já vale aqui: a
+memória da página, um minuto sem perguntar depois de uma falha, a fala inteira na voz do aparelho
+quando falta um trecho (ou com a resposta passando de 4 s), e o silêncio tocado no gesto para o
+iPhone (`primeSpeech`).
+
+- **Fala que cita um nome do projeto fica INTEIRA na voz do aparelho.** O nome de um desenho ou de
+  um som (por exemplo "ceu-do-pinta") foi a criança que escreveu, e texto escrito por uma pessoa
+  nunca vai à rota. A régua: `cenaBlockSpeechIsFixed` (o bloco só é fixo quando todo valor da fala
+  é do catálogo: figura pronta, direção, número, pose), `isCenaPlatformWord` (o item do menu) e
+  `isCenaPlatformName` (a miniatura do painel de arrumação). O Zappy e as outras figuras prontas
+  vão para o Zappy.
+- Família, Escola, tablet, Arquipélago e o playground não têm o provedor: tudo segue na voz do
+  aparelho, como antes.
+- A cota é a mesma (40 falas NOVAS por perfil por dia). As frases da Cena Viva são poucas e iguais
+  para todas as crianças: depois da primeira vez, o HEAD acha o MP3 e nada é gerado.
+
 **Ligar no ambiente.** O serviço `community-kids` já declara `ELEVENLABS_API_KEY`,
 `ELEVENLABS_VOICE_ID` e as `R2_*` em `.railway/variables.ts` (Pensa v2 e avatar). Para funcionar,
 o painel precisa ter `ELEVENLABS_API_KEY` e as variáveis do bucket público (`R2_ACCOUNT_ID`,
@@ -297,6 +320,8 @@ ausente nos dois).
 | O lado do navegador (memória, provedor) | `packages/member-shell/src/components/voz-zappy-plataforma.tsx` |
 | O atalho da rota no Kids | `packages/community-kids/src/app/api/voz-zappy/falas/route.ts` |
 | Onde o Kids liga a voz da plataforma | `packages/community-kids/src/app/(app)/layout.tsx` |
+| O encaixe da voz no Estúdio (falas fixas e livres, iPhone) | `packages/studio/src/core/deviceSpeech.ts` |
+| Quem liga o encaixe no Kids | `packages/member-shell/src/components/creator/studio-zappy-voice.tsx` |
 
 Os MP3 ficam no bucket R2 **público**, em `aulas/voz/<hash>.mp3`, com cache imutável. O hash cobre o
 roteiro efetivo, o perfil, a voz e o modelo: trocar qualquer um deles não quebra nada no ar — os

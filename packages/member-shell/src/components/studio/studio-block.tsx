@@ -19,6 +19,7 @@ import {
   createStudioPublicationAdapter,
   createStudioShareStatus,
 } from '../../lib/studio-publication-adapter'
+import { VozDoZappyNoEstudio } from '../creator/studio-zappy-voice'
 import { useCreatorPresentationState } from '../creator/use-creator-presentation-state'
 import { SchoolWallSend } from './school-wall-send'
 import { useLessonRuntime } from './use-lesson-runtime'
@@ -208,17 +209,23 @@ export function StudioBlockView(props: Props) {
   // ⭐ Aula de curso AO VIVO na sala (14/10/2026): o bloco é o PROJETO AO VIVO da criança (um
   // projeto só, com a ajuda da professora), sem rascunho local nem "Enviar para a equipe". A
   // curadoria é a do bloco. Fora da sala o contexto não traz `liveWorkspace` e nada muda.
-  if (player?.liveWorkspace)
-    return (
-      <LiveBlockWorkspace
-        workspace={player.liveWorkspace}
-        blockId={props.blockId}
-        title={estudio.titulo}
-        fillHeight={props.fillHeight}
-        curation={curation}
-      />
-    )
-  return <BoundLessonStudioBlockView {...props} />
+  // A voz do Zappy nas falas fixas do Estúdio (só com o provedor do Kids ligado).
+  return (
+    <>
+      <VozDoZappyNoEstudio />
+      {player?.liveWorkspace ? (
+        <LiveBlockWorkspace
+          workspace={player.liveWorkspace}
+          blockId={props.blockId}
+          title={estudio.titulo}
+          fillHeight={props.fillHeight}
+          curation={curation}
+        />
+      ) : (
+        <BoundLessonStudioBlockView {...props} />
+      )}
+    </>
+  )
 }
 
 /** Resolve the server's original authoring configuration before touching any local/cloud work. */

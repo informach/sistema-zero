@@ -12,6 +12,7 @@
     ".": "./src/index.ts",
     "./cenario-raylib": "./src/runtime/python/raylib/cenarioFonte.ts",
     "./editor": "./src/studio/StudioEditor.tsx",
+    "./zappy-voice": "./src/core/deviceSpeech.ts",
     "./project": "./src/core/project.ts",
     "./course-models": "./src/core/courseModels.ts",
     "./pro-toolchain": "./src/core/proToolchain.ts",
