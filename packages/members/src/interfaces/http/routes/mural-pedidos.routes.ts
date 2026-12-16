@@ -114,9 +114,15 @@ export function muralPedidosRoutes(deps: {
     )
     .get(
       '/members/parents/children/:profileId/mural-pedidos',
-      ({ headers, params, request }) => {
+      async ({ headers, params, request }) => {
         semFiltros(request)
-        return responsavel().listar(resolveParentActor(headers), params.profileId)
+        const view = await responsavel().listar(resolveParentActor(headers), params.profileId)
+        // A interface anterior valida a lista e cada item com um contrato estrito.
+        if (headers['x-family-view-version'] === '2') return view
+        return {
+          profileId: view.profileId,
+          pedidos: view.pedidos.map(({ projetoId: _projetoId, ...pedido }) => pedido),
+        }
       },
       { params: t.Object({ profileId: t.String({ format: 'uuid' }) }) },
     )

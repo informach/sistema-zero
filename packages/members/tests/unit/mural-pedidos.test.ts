@@ -349,6 +349,30 @@ describe('as rotas', () => {
     ).toBe(400)
   })
 
+  test('a lista do responsável preserva a versão anterior até o Família pedir os campos novos', async () => {
+    const { call } = app()
+    const criado = await call('POST', '/members/mural/pedidos', crianca, pedido())
+    expect(criado.ok).toBe(true)
+    const headers = {
+      'x-internal-token': TOKEN,
+      'x-auth-user-id': actor.userId,
+      'x-auth-regular-session-id': actor.sessionId,
+    }
+    const path = `/members/parents/children/${PERFIL}/mural-pedidos`
+    const previous = await call('GET', path, headers)
+    expect(previous.status).toBe(200)
+    const oldList = (await previous.json()) as { pedidos: unknown[] }
+    expect(oldList).not.toHaveProperty('apelidoPublico')
+    expect(oldList.pedidos[0]).toBeDefined()
+    expect(oldList.pedidos[0]).not.toHaveProperty('projetoId')
+    const current = await call('GET', path, { ...headers, 'x-family-view-version': '2' })
+    expect(current.status).toBe(200)
+    expect(await current.json()).toMatchObject({
+      apelidoPublico: null,
+      pedidos: [{ projetoId: 'gato-na-praia' }],
+    })
+  })
+
   test('o responsável aprova com recado pela rota; recado longo demais é recusado', async () => {
     const { call } = app()
     const criado = await call('POST', '/members/mural/pedidos', crianca, pedido())

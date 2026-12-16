@@ -13,14 +13,14 @@ export type DesenhoDoMapa = Readonly<{
   largura: number
   altura: number
   /** O centro das 13 paradas, na ordem da trilha. */
-  paradas: readonly Ponto[]
+  paradas: readonly (Ponto & { zappy: Ponto })[]
   /** As ilhas: elipses no largo, cartões arredondados no alto (rx e ry são as metades). */
   ilhas: readonly Ilha[]
   forma: 'elipse' | 'cartao'
   parada: number
   paradaAtual: number
   icone: number
-  zappy: Readonly<{ tamanho: number; dx: number; dy: number }>
+  tamanhoZappy: number
   /** No alto, o nome de cada ilha fica no alto do cartão dela. */
   rotulos: readonly (Ponto & { numero: 1 | 2 | 3 | 4 })[]
   enfeites: boolean
@@ -30,20 +30,21 @@ export type DesenhoDoMapa = Readonly<{
 const LARGO: DesenhoDoMapa = {
   largura: 1200,
   altura: 660,
+  // Centros fixos no desenho, reservando também o salto do Zappy acima da figura.
   paradas: [
-    { x: 110, y: 540 },
-    { x: 230, y: 440 },
-    { x: 130, y: 330 },
-    { x: 270, y: 240 },
-    { x: 440, y: 220 },
-    { x: 560, y: 320 },
-    { x: 520, y: 480 },
-    { x: 680, y: 560 },
-    { x: 840, y: 480 },
-    { x: 960, y: 380 },
-    { x: 860, y: 260 },
-    { x: 1000, y: 160 },
-    { x: 1110, y: 540 },
+    { x: 110, y: 540, zappy: { x: 220, y: 594 } },
+    { x: 230, y: 440, zappy: { x: 344, y: 440 } },
+    { x: 130, y: 330, zappy: { x: 108, y: 217 } },
+    { x: 270, y: 240, zappy: { x: 156, y: 226 } },
+    { x: 440, y: 220, zappy: { x: 560, y: 216 } },
+    { x: 560, y: 320, zappy: { x: 680, y: 320 } },
+    { x: 520, y: 480, zappy: { x: 404, y: 480 } },
+    { x: 680, y: 560, zappy: { x: 660, y: 444 } },
+    { x: 840, y: 480, zappy: { x: 728, y: 454 } },
+    { x: 960, y: 380, zappy: { x: 1080, y: 380 } },
+    { x: 860, y: 260, zappy: { x: 744, y: 260 } },
+    { x: 1000, y: 160, zappy: { x: 884, y: 160 } },
+    { x: 1110, y: 540, zappy: { x: 990, y: 540 } },
   ],
   ilhas: [
     { x: 200, y: 380, rx: 190, ry: 250, numero: 1 },
@@ -55,7 +56,7 @@ const LARGO: DesenhoDoMapa = {
   parada: 88,
   paradaAtual: 112,
   icone: 42,
-  zappy: { tamanho: 108, dx: 118, dy: -34 },
+  tamanhoZappy: 92,
   rotulos: [],
   enfeites: true,
 }
@@ -67,20 +68,25 @@ function alto(): DesenhoDoMapa {
   const passo = 100
   const ilhaAltura = 480
   const vao = 28
-  const paradas: Ponto[] = []
+  const paradas: (Ponto & { zappy: Ponto })[] = []
   const ilhas: Ilha[] = []
   const rotulos: (Ponto & { numero: 1 | 2 | 3 | 4 })[] = []
   let topo = 8
   for (const numero of [1, 2, 3] as const) {
     ilhas.push({ x: largura / 2, y: topo + ilhaAltura / 2, rx: 168, ry: ilhaAltura / 2, numero })
     rotulos.push({ x: 24, y: topo + 22, numero })
-    for (let k = 0; k < 4; k++) paradas.push({ x: xs[k] ?? 96, y: topo + 96 + k * passo })
+    for (const [k, x] of xs.entries()) {
+      const y = topo + 96 + k * passo
+      // Na terceira parada, um pouco abaixo para não cobrir as estrelas da segunda.
+      const zappy = { x: x < largura / 2 ? x + 90 : x - 84, y: y + (k === 2 ? 30 : 8) }
+      paradas.push({ x, y, zappy })
+    }
     topo += ilhaAltura + vao
   }
   const desafio = 176
   ilhas.push({ x: largura / 2, y: topo + desafio / 2, rx: 168, ry: desafio / 2, numero: 4 })
   rotulos.push({ x: 24, y: topo + 22, numero: 4 })
-  paradas.push({ x: 180, y: topo + 96 })
+  paradas.push({ x: 180, y: topo + 96, zappy: { x: 90, y: topo + 100 } })
   return {
     largura,
     altura: topo + desafio + 8,
@@ -90,7 +96,7 @@ function alto(): DesenhoDoMapa {
     parada: 76,
     paradaAtual: 92,
     icone: 36,
-    zappy: { tamanho: 76, dx: 88, dy: -26 },
+    tamanhoZappy: 64,
     rotulos,
     enfeites: false,
   }

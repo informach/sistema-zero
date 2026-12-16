@@ -153,6 +153,7 @@ export function createGuardianManagementRoutes(deps: {
             {
               signal: request.signal,
               timeoutMs: 15000,
+              headers: { 'x-family-view-version': '2' },
               query: {
                 limit: input.limit,
                 guardiansAfter: input.guardiansAfter,

@@ -35,17 +35,22 @@ export function createParentMuralPedidosRoutes(
   session: Pick<SessionModule, 'getSession'>,
   gateway: Gateway,
 ) {
-  const lista = createParentReportRoute(session, gateway, (params: { id: string }) => {
-    const profile = IdentityUuidSchema.safeParse(params.id)
-    if (!profile.success) return null
-    return {
-      path: `/members/parents/children/${profile.data}/mural-pedidos`,
-      parse(body: unknown) {
-        const parsed = PedidosMuralDoResponsavelSchema.safeParse(body)
-        return parsed.success && parsed.data.profileId === profile.data ? parsed.data : null
-      },
-    }
-  })
+  const lista = createParentReportRoute(
+    session,
+    (path, options) =>
+      gateway(path, { ...options, headers: { ...options.headers, 'x-family-view-version': '2' } }),
+    (params: { id: string }) => {
+      const profile = IdentityUuidSchema.safeParse(params.id)
+      if (!profile.success) return null
+      return {
+        path: `/members/parents/children/${profile.data}/mural-pedidos`,
+        parse(body: unknown) {
+          const parsed = PedidosMuralDoResponsavelSchema.safeParse(body)
+          return parsed.success && parsed.data.profileId === profile.data ? parsed.data : null
+        },
+      }
+    },
+  )
   const decisao = {
     POST: async (request: Request, context: DecisaoContext) => {
       const parent = await readParentDocumentSession(session, request)

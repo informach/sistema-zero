@@ -23,7 +23,13 @@ afterEach(() => {
 const PEDIDO = '7a1d2e3f-4a5b-4c6d-8e7f-901a2b3c4d5e'
 const PERFIL = '3c1d2e3f-4a5b-4c6d-8e7f-901a2b3c4d5e'
 const CAPA = 'data:image/png;base64,iVBORw0KGgo='
-type Call = { path: string; method?: string; body?: unknown; query?: unknown }
+type Call = {
+  path: string
+  method?: string
+  body?: unknown
+  query?: unknown
+  headers?: Readonly<Record<string, string>>
+}
 
 function publicacao(opts: { faixa: string | null; aprovado: string | null; liberacao?: number }) {
   const objects = new Map<string, Uint8Array>()
@@ -328,6 +334,7 @@ describe('o BFF do Família: o responsável lê os pendentes e decide', () => {
     expect(f.calls.map((call) => call.path)).toEqual([
       `/members/parents/children/${PERFIL}/mural-pedidos`,
     ])
+    expect(f.calls[0]?.headers?.['x-family-view-version']).toBe('2')
     const outro = familia({ status: 200, body: { ...body, profileId: PEDIDO } })
     expect((await outro.ler()).status).toBe(503)
   })
