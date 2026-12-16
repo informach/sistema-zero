@@ -116,7 +116,8 @@ test('a atividade de jogo abre com a brincadeira, as 3 rodadas, o Vamos! e a gav
   expect(screen.getByRole('figure', { name: 'Assim é o jogo' })).toBeTruthy()
   expect(screen.getByRole('button', { name: 'Voltar ao mapa da trilha' })).toBeTruthy()
   expect(screen.queryByText('Bibliotecas')).toBeNull()
-  fireEvent.click(screen.getByRole('button', { name: 'Para o adulto' }))
+  // Na abertura há dois: na barra (computador) e embaixo (celular).
+  fireEvent.click(screen.getAllByRole('button', { name: 'Para o adulto' })[0] as HTMLElement)
   const adulto = screen.getByRole('dialog', { name: 'Para o adulto' })
   expect(adulto.textContent).toContain('Eliminar o que não serve')
   expect(adulto.textContent).toContain('Ainda não começou: 0 de 3 rodadas')
@@ -263,7 +264,8 @@ test('o Intermediário abre com o que a parada treina, o cartão A–E e o jogo 
   render(<ActivitySheet {...props} />)
   await screen.findByRole('button', { name: 'Vamos!' })
   expect(screen.getByText('Cartão A–E')).toBeTruthy()
-  fireEvent.click(screen.getByRole('button', { name: 'Para o adulto' }))
+  // Na abertura há dois: na barra (computador) e embaixo (celular).
+  fireEvent.click(screen.getAllByRole('button', { name: 'Para o adulto' })[0] as HTMLElement)
   const adulto = screen.getByRole('dialog', { name: 'Para o adulto' })
   expect(adulto.textContent).toContain('Entra, sai e volta o filme')
   expect(adulto.textContent).toContain('cartão de desafio')

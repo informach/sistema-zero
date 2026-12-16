@@ -447,7 +447,13 @@ export function ActivityPlayer({
         <h1 id="atividade-titulo" className="sr-only">
           {view.activityTitle}
         </h1>
-        {faisca.finish(view)}
+        {faisca.finish(view, {
+          busy,
+          playAgain: async () => {
+            const next = await run(() => api.restart(attempt.id, attempt.version))
+            if (next) onRestarted?.(next.attempt.id)
+          },
+        })}
       </section>
     )
 
@@ -703,6 +709,7 @@ export function ActivityPlayer({
               onBusy={setBusy}
               onDirty={setInteractionDirty}
               comoConferiu={comoConferiu}
+              preencherJogo={Boolean(faisca)}
             />
           ) : null}
           {gameMode && currentRound?.done && nextRound && !win ? (
@@ -1010,6 +1017,7 @@ export function ActivityPlayer({
         <FaiscaRoundWin
           round={winIndex + 1}
           last={allDone}
+          message={view.interactions?.find((item) => item.stepId === win)?.feedback}
           busy={busy}
           onClose={() => setWin(null)}
           onNext={() => {

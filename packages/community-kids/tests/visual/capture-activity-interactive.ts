@@ -117,7 +117,9 @@ try {
         }),
       )
       if (clipped) throw new Error(`Conteúdo cortado dentro do jogo: ${name}, ${viewport.width}px`)
-      for (const action of await page.locator('.fg-stage button, .fx-botao').all()) {
+      // A prévia e as rodadas desenhadas da abertura são figuras (inertes, fora do toque).
+      const alvos = ':is(.fg-stage button, .fx-botao):not([inert] *, [aria-hidden="true"] *)'
+      for (const action of await page.locator(alvos).all()) {
         const box = await action.boundingBox()
         if (box && box.width > 0 && (box.height < 44 || box.width < 44))
           throw new Error(`Alvo de toque menor que 44px: ${name}, ${viewport.width}px`)
@@ -221,6 +223,9 @@ try {
         if (await viagem.count()) await viagem.click()
         const festa = page.getByRole('dialog', { name: `Rodada ${index + 1} feita` })
         await festa.waitFor()
+        // A festa fala o acerto da rodada (a devolutiva do jogo), não uma frase de enfeite.
+        if (await festa.getByText('Você ganhou uma estrela!').count())
+          throw new Error(`Festa sem a fala da rodada: ${nome}, rodada ${index + 1}`)
         if (index === 0) await shot(`${nome}-festa`)
         if (index < jogo.rounds.length - 1) {
           if (index === 0) {
@@ -239,12 +244,17 @@ try {
       await page.getByRole('heading', { name: 'Você fez o jogo todo!' }).waitFor()
       await page.getByRole('link', { name: /Próxima parada · 3/ }).waitFor()
       await shot(`${nome}-fim`)
+      // Jogar de novo volta direto à rodada 1, sem passar pela abertura.
+      await page.getByRole('button', { name: /Jogar de novo|De novo/ }).click()
+      await page.getByRole('button', { name: 'Rodada 1, agora' }).waitFor()
+      if (await page.getByRole('button', { name: 'Vamos!' }).count())
+        throw new Error(`Jogar de novo voltou à abertura: ${nome}`)
     }
     await page.close()
   }
   if (errors.length) throw new Error(errors.join('\n'))
   console.log(
-    `12 capturas; desktop e celular; paletas azul e rosa; sem transbordamento ou erros de página; caminho conferido e concluído nos dois tamanhos. Faísca: ${faisca} capturas (Básico: 13 jogos, abertura e trilha; Intermediário: 13 jogos, 13 cartões, abertura e trilha; em 1440, 820 e 390), sem transbordamento e com alvos de 44px. Cartões do Intermediário jogados no celular: ${cartoes} (testar, errar com o porquê, acertar). Tela de jogo: ${telas} capturas (abertura, adulto, rodada, festa, Sair, última estrela e fim; Básico e Intermediário; 1440 e 390).`,
+    `12 capturas; desktop e celular; paletas azul e rosa; sem transbordamento ou erros de página; caminho conferido e concluído nos dois tamanhos. Faísca: ${faisca} capturas (Básico: 13 jogos, abertura e trilha; Intermediário: 13 jogos, 13 cartões, abertura e trilha; em 1440, 820 e 390), sem transbordamento e com alvos de 44px. Cartões do Intermediário jogados no celular: ${cartoes} (testar, errar com o porquê, acertar). Tela de jogo: ${telas} capturas (abertura, adulto, rodada, festa com a fala da rodada, Sair, última estrela, fim e Jogar de novo direto na rodada; Básico e Intermediário; 1440 e 390).`,
   )
 } finally {
   await browser.close()
