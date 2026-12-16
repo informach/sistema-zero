@@ -686,35 +686,43 @@ export function StudioFullClient({
     },
     [precisaPrepararAbertura, preparePensaOpen],
   )
-  // "Fazer no Estúdio" (Pensa Faísca): a faixa "Minha ideia" relê o quadro. Falha na leitura só
-  // deixa o projeto sem a faixa; o jogo abre igual.
+  // "Fazer no Estúdio" (Pensa Faísca): a faixa "Minha ideia" relê o quadro. Quadro que não é uma
+  // ideia da Faísca: sem faixa. Falha de rede ou do servidor: a faixa diz "Sua ideia não veio
+  // agora" com "Tentar de novo" (canvas "Estados da Faísca, parte 2"); o jogo abre igual.
   const ideaProjectId =
     !taskId && pensaIdeaMatchesProject(ideaBoardId, initialProjectId) ? initialProjectId : null
   const [loadedIdea, setLoadedIdea] = useState<{
-    story: PensaFaiscaStory
+    story: PensaFaiscaStory | 'failed'
     boardId: string
     viewerId: string | null
   } | null>(null)
+  const [ideaAttempt, setIdeaAttempt] = useState(0)
   const ideaStory =
     loadedIdea && loadedIdea.boardId === ideaBoardId && loadedIdea.viewerId === viewerId
       ? loadedIdea.story
       : null
   useEffect(() => {
     if (!ideaProjectId || !ideaBoardId) return
+    void ideaAttempt
     const controller = new AbortController()
-    void loadPensaIdeaStory(ideaBoardId, viewerId, controller.signal)
-      .then((story) => {
+    void loadPensaIdeaStory(ideaBoardId, viewerId, controller.signal).then(
+      (story) => {
         if (!controller.signal.aborted)
           setLoadedIdea(story ? { story, boardId: ideaBoardId, viewerId } : null)
-      })
-      .catch(() => {})
+      },
+      () => {
+        if (!controller.signal.aborted)
+          setLoadedIdea({ story: 'failed', boardId: ideaBoardId, viewerId })
+      },
+    )
     return () => controller.abort()
-  }, [ideaProjectId, ideaBoardId, viewerId])
+  }, [ideaProjectId, ideaBoardId, viewerId, ideaAttempt])
   const pensaIdea = useMemo(
     () =>
       ideaStory && ideaProjectId && ideaBoardId
         ? {
-            story: ideaStory,
+            story: ideaStory === 'failed' ? null : ideaStory,
+            ...(ideaStory === 'failed' ? { retry: () => setIdeaAttempt((n) => n + 1) } : {}),
             projectId: ideaProjectId,
             sync: async () => {
               if (cloud?.supported) await cloud.confirm(ideaProjectId, { timeoutMs: 12000 })

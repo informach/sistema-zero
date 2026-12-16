@@ -3111,6 +3111,14 @@
     margin: 0;
     color: var(--sz-tool-muted, var(--color-sz-fg-soft));
   }
+  /* A leitura do quadro falhou: a frase grande, no lugar da faixa que sumia. */
+  .sz-idea-failed {
+    margin: 0;
+    font-family: var(--font-display, inherit);
+    font-size: 1.5rem;
+    font-weight: 800;
+    line-height: 1.15;
+  }
 }
 
 /* A arrumação do palco da Cena Viva no Estúdio (L2 da proposta do canvas da Faísca, 15/12/2026,

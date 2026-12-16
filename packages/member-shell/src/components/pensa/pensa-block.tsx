@@ -29,6 +29,7 @@ import { EsperaDaFaixa, NaoAbriuDaFaixa } from '../estados/estados-da-faixa'
 import {
   LessonDraftStatus,
   useLessonDraftEditor,
+  useLessonDraftRetry,
   useLessonDraftState,
 } from '../lesson-draft-status'
 import { useLessonPlayer } from '../lesson-player-context'
@@ -217,6 +218,7 @@ function PensaBlockSession({
     player?.lessonDrafts?.pensa,
   ])
 
+  const retryDraft = useLessonDraftRetry(player?.lessonDrafts, lessonId, blockId)
   const saving = useLessonDraftEditor(player?.lessonDrafts, lessonId, 'pensa', blockId, {
     async save() {
       if (readOnly) return
@@ -301,7 +303,7 @@ function PensaBlockSession({
     >
       <div className="flex flex-wrap items-center justify-end gap-2">
         <span className="mr-auto">
-          <LessonDraftStatus state={draftState} />
+          <LessonDraftStatus state={draftState} tool="pensa" onRetry={retryDraft} />
         </span>
         <LessonVideoToggle expanded={expanded} size="sm" />
         {other && !readOnly ? (

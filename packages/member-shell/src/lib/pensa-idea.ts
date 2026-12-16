@@ -46,6 +46,9 @@ export async function loadPensaIdeaStory(
     headers: viewerId ? { 'x-sz-viewer': viewerId } : {},
     ...(signal ? { signal } : {}),
   })
+  // Servidor fora ou ocupado: lança, e a faixa mostra "Sua ideia não veio agora" com "Tentar de
+  // novo". Quadro que não existe ou não é dela: nenhuma faixa.
+  if (response.status >= 500 || response.status === 429) throw new Error('PENSA_IDEA_UNAVAILABLE')
   if (!response.ok) return null
   const parsed = PensaBoardViewSchema.safeParse(await response.json().catch(() => null))
   if (!parsed.success || parsed.data.id !== boardId) return null

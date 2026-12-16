@@ -54,6 +54,7 @@ import { useLessonCopy } from '../lesson-copy-context'
 import {
   LessonDraftStatus,
   useLessonDraftEditor,
+  useLessonDraftRetry,
   useLessonDraftState,
 } from '../lesson-draft-status'
 import { useLessonPlayer } from '../lesson-player-context'
@@ -501,6 +502,11 @@ export function PintaBlockView({
 
   const PintaLesson = mod?.PintaLesson
   const ready = Boolean(PintaLesson && persistence && initialDocument)
+  const retryDraft = useLessonDraftRetry(
+    channel ? player?.lessonDrafts : undefined,
+    lessonId,
+    blockId,
+  )
   const savingDrafts = useLessonDraftEditor(
     channel ? player?.lessonDrafts : undefined,
     lessonId,
@@ -544,6 +550,8 @@ export function PintaBlockView({
         <span className="mr-auto">
           <LessonDraftStatus
             state={draftState}
+            tool="pinta"
+            onRetry={retryDraft}
             onReload={async () => {
               // A página nova junta a versão da conta com a daqui; o desenho da tela vai ao disco antes.
               // Com prazo: um IndexedDB travado deixava o botão desligado para sempre.

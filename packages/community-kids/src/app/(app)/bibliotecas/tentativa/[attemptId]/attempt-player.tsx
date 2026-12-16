@@ -72,7 +72,11 @@ export function AttemptPlayer({
           />
         ) : null}
         {failure ? (
-          <KidsAccessUnavailable title={failure} onRetry={load} />
+          <KidsAccessUnavailable
+            title={failure}
+            onRetry={load}
+            faiscaTitulo="A atividade não abriu"
+          />
         ) : (
           <EsperaDaFaixa
             ferramenta="jogo"

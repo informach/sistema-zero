@@ -8,9 +8,15 @@ import { projectUsesRaylib } from '../../core/raylibMediaPaths'
 import { normalizeSearchText } from '../../core/searchText'
 import { captureProjectStorageScope } from '../../state/projectStorageRuntime'
 import { useProjectStore, useProjectStoreApi } from '../../state/projectStore'
+import { useStudioConfig } from '../../studio/config'
 import { useT } from '../../studio/i18n'
 import { type StudioMoldaCreationSummary, useStudioMoldaLibrary } from '../../studio/molda-library'
 import { addMoldaCreationToProject, raylibReadyCreation } from './addCreationToProject'
+import {
+  FAISCA_MODELO_NAO_ENTROU,
+  FAISCA_MODELOS_NAO_VIERAM,
+  FaiscaImportFailure,
+} from './FaiscaImportFailure'
 import { creation3DNoteKey, creationBlockedFor3D, projectHas3DConsumer } from './has3DConsumer'
 import { MoldaScenesPanel } from './MoldaScenesPanel'
 
@@ -68,6 +74,8 @@ type LoadState =
 
 export function MoldaImportDialog({ onClose, onImported }: MoldaImportDialogProps): JSX.Element {
   const t = useT()
+  // Faísca: a falha vira o cartão grande com "Tentar de novo" e "Voltar ao jogo" (canvas parte 2).
+  const faisca = useStudioConfig().faisca === true
   const adapter = useStudioMoldaLibrary()
   const storeApi = useProjectStoreApi()
   const { assets, has3D, raylib, projectId } = useProjectStore(
@@ -281,7 +289,13 @@ export function MoldaImportDialog({ onClose, onImported }: MoldaImportDialogProp
               className="h-9 min-w-0 rounded-md border border-sz-border bg-sz-bg px-3 text-sm font-normal text-sz-fg outline-none focus:border-sz-accent"
             />
 
-            {error ? (
+            {error && faisca ? (
+              <FaiscaImportFailure
+                titulo={FAISCA_MODELO_NAO_ENTROU}
+                tecnico={error}
+                onBack={onClose}
+              />
+            ) : error ? (
               <p
                 role="alert"
                 className="rounded-md border border-red-500/40 bg-red-500/10 px-3 py-2 text-xs text-red-400"
@@ -330,7 +344,13 @@ export function MoldaImportDialog({ onClose, onImported }: MoldaImportDialogProp
               </p>
             ) : null}
 
-            {load.phase === 'error' ? (
+            {load.phase === 'error' && faisca ? (
+              <FaiscaImportFailure
+                titulo={FAISCA_MODELOS_NAO_VIERAM}
+                onRetry={() => setReloadKey((k) => k + 1)}
+                onBack={onClose}
+              />
+            ) : load.phase === 'error' ? (
               <div role="alert" className="flex flex-wrap items-center gap-2">
                 <p className="text-sm text-sz-fg-soft">{t('moldaImport.loadError')}</p>
                 <Button variant="subtle" size="sm" onClick={() => setReloadKey((k) => k + 1)}>

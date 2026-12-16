@@ -11,12 +11,14 @@ import { Button } from '@sistemazero/ui/button'
 import { Puzzle } from 'lucide-react'
 import { useRouter } from 'next/navigation'
 import { type ReactNode, useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react'
+import { FaiscaVazio } from '@/components/kids/faisca/faisca-estados'
 import {
   FaiscaJogoAbertura,
   FaiscaTelaDeJogo,
   faiscaGameMechanic,
   faiscaJogoNaTrilha,
 } from '@/components/kids/faisca/faisca-jogos'
+import { useFaixaDosEstados } from '@/components/kids/faixa/estados-da-faixa-kids'
 import { KidsAccessUnavailable } from '@/components/kids/kids-access-unavailable'
 import { KidsBand } from '@/components/kids/kids-band'
 import { KidsPageHeader } from '@/components/kids/kids-page-header'
@@ -44,6 +46,11 @@ const OPEN = new Set(['created', 'in_progress', 'paused', 'ready_for_review'])
 const DEVICE: Record<string, string> = { desktop: 'computador', tablet: 'tablet', phone: 'celular' }
 
 /** A página comum da atividade: o cabeçalho "Bibliotecas · Atividade" e a ficha. */
+/** As frases da Faísca na ficha (parte 2 dos estados, 16/12/2026): o que ela não resolve sozinha vai a um adulto. */
+const FAISCA_ATIVIDADE_NAO_ABRIU = 'A atividade não abriu'
+const FAISCA_ATIVIDADE_MUDOU = 'Esta atividade mudou.'
+const FAISCA_ATIVIDADE_FECHADA = 'Esta atividade não abre agora.'
+
 function PaginaComum({
   back,
   children,
@@ -70,6 +77,7 @@ export function ActivitySheet(props: {
   initialVariantId?: string | null
   from?: string
 }) {
+  const faisca = useFaixaDosEstados() === 'faisca'
   const router = useRouter()
   const sequence = useRef(0)
   const origin = activityOrigin(props.from)
@@ -176,7 +184,11 @@ export function ActivitySheet(props: {
   if (failure)
     return (
       <PaginaComum back={back}>
-        <KidsAccessUnavailable title={failure} onRetry={load} />
+        <KidsAccessUnavailable
+          title={failure}
+          onRetry={load}
+          faiscaTitulo={FAISCA_ATIVIDADE_NAO_ABRIU}
+        />
       </PaginaComum>
     )
   if (!sheet || !home)
@@ -282,7 +294,9 @@ export function ActivitySheet(props: {
           ageBand={content.ageBand}
         />
         <h2 className="text-2xl font-semibold">{content.title}</h2>
-        {sheet.withdrawn ? (
+        {sheet.withdrawn && faisca ? (
+          <FaiscaVazio frase={FAISCA_ATIVIDADE_MUDOU} adulto />
+        ) : sheet.withdrawn ? (
           <p role="status" className="rounded-2xl border border-border p-3 text-sm">
             Esta versão foi substituída. Quem já começou continua; para começar, abra a atividade de
             novo pela biblioteca.
@@ -342,7 +356,9 @@ export function ActivitySheet(props: {
             <Button disabled={busy || variantPending} onClick={start}>
               Começar
             </Button>
-          ) : (
+          ) : faisca && !sheet.withdrawn ? (
+            <FaiscaVazio frase={FAISCA_ATIVIDADE_FECHADA} adulto className="w-full" />
+          ) : faisca ? null : (
             <p role="status" className="text-sm">
               Esta biblioteca não está liberada para você agora.
             </p>

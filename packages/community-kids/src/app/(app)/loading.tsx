@@ -1,4 +1,5 @@
 import { Skeleton } from '@sistemazero/ui/skeleton'
+import { EsqueletoDaFaixa } from '@/components/kids/faisca/faisca-esqueleto'
 import { KidsBand } from '@/components/kids/kids-band'
 
 // Chaves estáveis dos cartões-fantasma (evita usar o índice do array como key).
@@ -14,7 +15,7 @@ const CARD_KEYS = ['s1', 's2', 's3', 's4']
  * fechamento no lilás. As faixas já chegam na cor certa, para a tela não piscar branca nem
  * "pular" quando a página real chega. A sidebar e a top bar do layout ficam fixas.
  */
-export default function AppLoading() {
+function AppLoadingPadrao() {
   return (
     <div aria-busy="true" className="contents">
       <span role="status" className="sr-only">
@@ -42,4 +43,9 @@ export default function AppLoading() {
       </KidsBand>
     </div>
   )
+}
+
+/** Na Faísca, o esqueleto com o desenho da página (canvas "Estados da Faísca, parte 2"). */
+export default function AppLoading() {
+  return <EsqueletoDaFaixa padrao={<AppLoadingPadrao />} />
 }

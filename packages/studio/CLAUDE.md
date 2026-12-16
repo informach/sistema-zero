@@ -303,8 +303,21 @@ palavra) e as palavras TAMBÉM na Faísca (antes a Faísca era só figura e voz)
   `projectId`, o `StudioCore` mostra a faixa `studio/IdeaStrip.tsx` (carregada sob demanda, fora do
   pacote de abertura): o palco e os três passos com o ícone da ação e "Feito", recolhível, com
   "Voltar ao meu plano" (`onBack`). CSS `.sz-idea-*` em `styles/studio.css`.
+- Leitura que falhou (16/12/2026, Estados da Faísca parte 2): `story: null` com `retry` mostra a
+  faixa no estado `data-idea-state="failed"`, com "Sua ideia não veio agora" (`IDEIA_NAO_VEIO`,
+  `.sz-idea-failed`) e "Tentar de novo". Quadro que não é dela continua sem faixa (o host não passa
+  `pensaIdea`).
 - Testes: `cena-viva/__tests__/pensaStory.test.ts`, `projects/pensaCenaProject.test.ts` e
   `studio/IdeaStrip.test.tsx`.
+
+## A importação do Pinta e do Molda na Faísca (16/12/2026)
+
+`components/assets/FaiscaImportFailure.tsx`: com `useStudioConfig().faisca`, o `PintaImportDialog`
+e o `MoldaImportDialog` trocam a frase pequena de erro por um cartão laranja com frase grande ("Seus
+desenhos não vieram agora", "O desenho não entrou no jogo", "Seu jogo continua aqui."), "Tentar de
+novo" (a lista que não veio relê pelo `reloadKey`) e "Voltar ao jogo"; o texto técnico fica num
+`<details>` "Para um adulto". Fora da Faísca, nada muda. Teste: o caso Faísca de
+`PintaImportDialog.cases.tsx`.
 
 ## A arte pronta e os ícones da Cena Viva moram no core (Pensa Faísca, 15/12/2026)
 

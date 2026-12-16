@@ -24,6 +24,16 @@ import Link from 'next/link'
 import { useRouter } from 'next/navigation'
 import { useCallback, useLayoutEffect, useRef, useState } from 'react'
 import { z } from 'zod'
+import {
+  FAISCA_ATIVIDADES_ABRINDO,
+  FAISCA_ATIVIDADES_NAO_VIERAM,
+  FaiscaEspera,
+  FaiscaNaoAbriu,
+  FaiscaPedacoNaoVeio,
+  FaiscaVazio,
+  FaiscaVerMais,
+} from '@/components/kids/faisca/faisca-estados'
+import { useFaixaDosEstados } from '@/components/kids/faixa/estados-da-faixa-kids'
 import { KidsAccessUnavailable } from '@/components/kids/kids-access-unavailable'
 import { KidsEmptyState } from '@/components/kids/kids-empty-state'
 import { ToDoList } from './to-do-list'
@@ -41,6 +51,7 @@ const libraryKey = (item: LearnerLibraryCard) => item.libraryId
 const pairKey = (item: SharedLearningSessionView) => item.id
 export function LibrariesHome({ subjectKey }: { subjectKey: string }) {
   const router = useRouter()
+  const faisca = useFaixaDosEstados() === 'faisca'
   const current = useRef<{
     subjectKey: string
     epoch: number
@@ -151,9 +162,15 @@ export function LibrariesHome({ subjectKey }: { subjectKey: string }) {
   }
 
   if (catalog.error && !catalog.page)
-    return <KidsAccessUnavailable title="Não deu para abrir as bibliotecas" onRetry={load} />
+    return faisca ? (
+      <FaiscaNaoAbriu titulo={FAISCA_ATIVIDADES_NAO_VIERAM} tentarDeNovo={() => void load()} />
+    ) : (
+      <KidsAccessUnavailable title="Não deu para abrir as bibliotecas" onRetry={load} />
+    )
   if (!home || !catalog.page)
-    return (
+    return faisca ? (
+      <FaiscaEspera frase={FAISCA_ATIVIDADES_ABRINDO} zappy tentarDeNovo={() => void load()} />
+    ) : (
       <p role="status" aria-busy="true">
         Carregando as bibliotecas...
       </p>
@@ -187,7 +204,11 @@ export function LibrariesHome({ subjectKey }: { subjectKey: string }) {
             ))}
           </ul>
         ) : catalog.page.hasMore ? (
-          <p role="status">Ainda há bibliotecas para conferir.</p>
+          faisca ? null : (
+            <p role="status">Ainda há bibliotecas para conferir.</p>
+          )
+        ) : faisca ? (
+          <FaiscaVazio frase="Ainda não tem biblioteca aqui." adulto />
         ) : (
           <KidsEmptyState
             icon={BookOpen}
@@ -196,11 +217,25 @@ export function LibrariesHome({ subjectKey }: { subjectKey: string }) {
             tone="pausa"
           />
         )}
-        {catalog.error ? <p role="alert">{catalog.error}</p> : null}
+        {catalog.error ? (
+          faisca ? (
+            <FaiscaPedacoNaoVeio
+              titulo={FAISCA_ATIVIDADES_NAO_VIERAM}
+              tentarDeNovo={() => void catalog.more()}
+              ouvir
+            />
+          ) : (
+            <p role="alert">{catalog.error}</p>
+          )
+        ) : null}
         {catalog.page.hasMore ? (
-          <Button disabled={catalog.loading} onClick={() => void catalog.more()}>
-            Ver mais bibliotecas
-          </Button>
+          faisca ? (
+            <FaiscaVerMais carregando={catalog.loading} onClick={() => void catalog.more()} />
+          ) : (
+            <Button disabled={catalog.loading} onClick={() => void catalog.more()}>
+              Ver mais bibliotecas
+            </Button>
+          )
         ) : null}
       </section>
       <ToDoList subjectKey={subjectKey} />

@@ -45,6 +45,7 @@ import { useLessonCopy } from '../lesson-copy-context'
 import {
   LessonDraftStatus,
   useLessonDraftEditor,
+  useLessonDraftRetry,
   useLessonDraftState,
 } from '../lesson-draft-status'
 import { useLessonPlayer } from '../lesson-player-context'
@@ -625,6 +626,11 @@ function MoldaBlockSession({
 
   const MoldaLesson = mod?.MoldaLesson as MoldaComponent | undefined
   const ready = Boolean(MoldaLesson) && !paused
+  const retryDraft = useLessonDraftRetry(
+    channel ? player?.lessonDrafts : undefined,
+    lessonId,
+    blockId,
+  )
   const savingDrafts = useLessonDraftEditor(
     channel ? player?.lessonDrafts : undefined,
     lessonId,
@@ -670,6 +676,8 @@ function MoldaBlockSession({
         <span className="mr-auto">
           <LessonDraftStatus
             state={draftState}
+            tool="molda"
+            onRetry={retryDraft}
             onReload={async () => {
               await Promise.race([
                 handleRef.current?.flush().catch(() => null),

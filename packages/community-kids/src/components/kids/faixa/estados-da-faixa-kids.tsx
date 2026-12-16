@@ -5,10 +5,12 @@ import {
   type EstadosDaFaixa,
   EstadosDaFaixaProvider,
   type NaoAbriuDaFaixaProps,
+  type SeloDeSalvarDaFaixaProps,
 } from '@sistemazero/member-shell/components/estados/estados-da-faixa'
 import { createContext, type ReactNode, useContext, useSyncExternalStore } from 'react'
 import { type BandVisual, bandVisual } from '@/lib/band-visual'
 import { FaiscaEspera, FaiscaNaoAbriu, FERRAMENTA_DO_ESTADO } from '../faisca/faisca-estados'
+import { FaiscaSelo } from '../faisca/faisca-selo'
 
 /**
  * A faixa dos estados de espera e de falha (canvas "Estados da Faísca", 16/12/2026).
@@ -69,7 +71,13 @@ function NaoAbriuKids({ ferramenta, titulo, detalhe, tentarDeNovo, padrao }: Nao
   )
 }
 
-const ESTADOS: EstadosDaFaixa = { Espera: EsperaKids, NaoAbriu: NaoAbriuKids }
+/** O selo de salvar do bloco da aula: a nuvem grande da Faísca ou a pílula de sempre. */
+function SeloKids(props: SeloDeSalvarDaFaixaProps) {
+  const visual = useFaixaDosEstados()
+  return visual === 'faisca' ? <FaiscaSelo {...props} /> : props.padrao
+}
+
+const ESTADOS: EstadosDaFaixa = { Espera: EsperaKids, NaoAbriu: NaoAbriuKids, Selo: SeloKids }
 
 /** Liga os estados da faixa para o member-shell (editores, blocos da aula). Mora no layout `(app)`. */
 export function EstadosDaFaixaKids({ children }: { children: ReactNode }) {

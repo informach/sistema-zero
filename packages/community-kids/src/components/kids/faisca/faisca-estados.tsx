@@ -3,7 +3,7 @@
 import type { CreativeToolId } from '@sistemazero/core/journey'
 import type { FerramentaDoEstado } from '@sistemazero/member-shell/components/estados/estados-da-faixa'
 import { ZappyOuvirButton } from '@sistemazero/member-shell/components/zappy-ouvir-button'
-import { RefreshCw } from 'lucide-react'
+import { ChevronDown, RefreshCw } from 'lucide-react'
 import { useRouter } from 'next/navigation'
 import { type ReactNode, useEffect, useState } from 'react'
 import { cn } from '@/lib/cn'
@@ -78,6 +78,12 @@ export const FERRAMENTA_DO_ESTADO: Readonly<Record<FerramentaDoEstado, Ferrament
   },
 }
 
+/** As frases das bibliotecas e do Para fazer (parte 2 dos estados, 16/12/2026). */
+export const FAISCA_ATIVIDADES_ABRINDO = 'Abrindo as atividades'
+export const FAISCA_ATIVIDADES_NAO_VIERAM = 'As atividades não vieram agora'
+export const FAISCA_PARA_FAZER_VAZIO = 'Sua família ainda não mandou nada.'
+export const FAISCA_PARA_FAZER_VAZIO_DETALHE = 'Quando mandar, aparece aqui.'
+
 /** Depois de quanto tempo a espera diz que está demorando (e oferece tentar de novo). */
 export const ESPERA_DEMORANDO_MS = 8000
 export const FALA_DEMORANDO = 'Está demorando um pouco.'
@@ -115,17 +121,21 @@ export function TentarDeNovo({
  */
 export function FaiscaEspera({
   ferramenta = 'jogo',
+  frase,
   zappy = false,
   tentarDeNovo = recarregar,
   className,
 }: {
   ferramenta?: FerramentaDoEstado
+  /** No lugar do "Abrindo o …" da ferramenta ("Abrindo as atividades"). */
+  frase?: string
   /** O Zappy falando no lugar da figura da ferramenta (a aula). */
   zappy?: boolean
   tentarDeNovo?: () => void
   className?: string
 }) {
   const dados = FERRAMENTA_DO_ESTADO[ferramenta]
+  const abrindo = frase ?? dados.abrindo
   const [demorando, setDemorando] = useState(false)
   useEffect(() => {
     const relogio = window.setTimeout(() => setDemorando(true), ESPERA_DEMORANDO_MS)
@@ -155,8 +165,8 @@ export function FaiscaEspera({
           <KidsMascot expression="speaking" className="fx-espera-figura size-32 md:size-36" />
         )}
         <div className="flex flex-wrap items-center justify-center gap-4">
-          <p className="sz-display text-4xl md:text-5xl">{dados.abrindo}</p>
-          <ZappyOuvirButton textos={[dados.abrindo]} className="fx-ouvir" />
+          <p className="sz-display text-4xl md:text-5xl">{abrindo}</p>
+          <ZappyOuvirButton textos={[abrindo]} className="fx-ouvir" />
         </div>
         <span aria-hidden className="fx-pontos">
           <span />
@@ -262,11 +272,14 @@ export function FaiscaPedacoNaoVeio({
  */
 export function FaiscaVazio({
   frase,
+  detalhe,
   acao,
   adulto = false,
   className,
 }: {
   frase: string
+  /** A segunda frase, menor ("Quando mandar, aparece aqui."). */
+  detalhe?: string
   acao?: Readonly<{ href: string; rotulo: string; ferramenta?: CreativeToolId }>
   adulto?: boolean
   className?: string
@@ -282,8 +295,11 @@ export function FaiscaVazio({
       <KidsMascot expression={adulto ? 'thinking' : 'happy'} className="size-28 md:size-32" />
       <div className="flex flex-wrap items-center justify-center gap-4">
         <p className="sz-display text-3xl leading-tight md:text-4xl">{frase}</p>
-        <ZappyOuvirButton textos={[frase]} className="fx-ouvir" />
+        <ZappyOuvirButton textos={detalhe ? [frase, detalhe] : [frase]} className="fx-ouvir" />
       </div>
+      {detalhe ? (
+        <p className="font-extrabold text-(--sz-ink-muted) text-xl md:text-2xl">{detalhe}</p>
+      ) : null}
       {acao ? (
         <FaiscaBotao
           href={acao.href}
@@ -300,5 +316,63 @@ export function FaiscaVazio({
       ) : null}
       {adulto ? <ChameUmAdulto /> : null}
     </div>
+  )
+}
+
+/**
+ * Um pedaço da página esperando (uma lista dentro da página, como o Para fazer): o cartão com o
+ * Zappy falando, a frase com o Ouvir e os três pontinhos. A página inteira esperando usa a
+ * `FaiscaEspera`.
+ */
+export function FaiscaCarregandoPedaco({
+  frase,
+  className,
+}: {
+  frase: string
+  className?: string
+}) {
+  return (
+    <div
+      role="status"
+      aria-busy="true"
+      data-faisca-estado="esperando"
+      className={cn('fx-espera kids-carta flex flex-wrap items-center gap-5 p-5 md:p-6', className)}
+    >
+      <KidsMascot expression="speaking" className="fx-espera-figura size-20 shrink-0 md:size-24" />
+      <div className="flex min-w-0 flex-1 basis-56 flex-col items-start gap-3">
+        <div className="flex flex-wrap items-center gap-3">
+          <p className="sz-display text-2xl leading-tight md:text-3xl">{frase}</p>
+          <ZappyOuvirButton textos={[frase]} compacto className="fx-ouvir" />
+        </div>
+        <span aria-hidden className="fx-pontos">
+          <span />
+          <span />
+          <span />
+        </span>
+      </div>
+    </div>
+  )
+}
+
+/** O "Ver mais" das listas na Faísca: um botão grande, sem a frase "Ainda há … para conferir". */
+export function FaiscaVerMais({
+  onClick,
+  carregando = false,
+}: {
+  onClick: () => void
+  carregando?: boolean
+}) {
+  return (
+    <button
+      type="button"
+      onClick={onClick}
+      disabled={carregando}
+      aria-busy={carregando || undefined}
+      className="fx-botao self-center disabled:opacity-60"
+      style={corDa('aprender')}
+    >
+      <ChevronDown className="size-7" strokeWidth={2.75} aria-hidden />
+      Ver mais
+    </button>
   )
 }

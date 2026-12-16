@@ -644,6 +644,7 @@ function Trecho({
                   }}
                   chest={parada.unidade.chest}
                   readOnly={readOnly}
+                  faisca
                   no={{
                     tamanho,
                     nomeAEsquerda: lado > 0,
@@ -1132,6 +1133,7 @@ function Lista({
                 }}
                 chest={unidade.chest}
                 readOnly={readOnly}
+                faisca
               />
             </div>
           </section>

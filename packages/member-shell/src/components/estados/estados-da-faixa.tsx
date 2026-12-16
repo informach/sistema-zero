@@ -30,9 +30,29 @@ export type NaoAbriuDaFaixaProps = Readonly<{
   padrao: ReactNode
 }>
 
+/**
+ * O selo de salvar do bloco da aula (parte 2 dos estados, 16/12/2026). `estado` já resolve o que a
+ * pílula de sempre diria: guardando, guardado, guardado neste aparelho (sem internet ou na pausa da
+ * virada), não guardou e a página que precisa atualizar.
+ */
+export type EstadoDoSelo = 'guardando' | 'guardado' | 'aqui' | 'nao-guardou' | 'atualizar'
+
+export type SeloDeSalvarDaFaixaProps = Readonly<{
+  estado: EstadoDoSelo
+  /** De quem é o trabalho: a frase do que continua na tela ("O desenho está aqui na tela."). */
+  ferramenta?: 'studio' | 'pinta' | 'molda' | 'pensa'
+  /** Guardar de novo (`nao-guardou`). Sem ele, a peça não oferece o botão. */
+  tentarDeNovo?: () => Promise<void> | void
+  /** Atualizar a página (`atualizar`), o mesmo da pílula de sempre. */
+  atualizar?: () => Promise<void> | void
+  padrao: ReactNode
+}>
+
 export type EstadosDaFaixa = Readonly<{
   Espera: ComponentType<EsperaDaFaixaProps>
   NaoAbriu: ComponentType<NaoAbriuDaFaixaProps>
+  /** Opcional: sem ele, a pílula de sempre em todas as faixas. */
+  Selo?: ComponentType<SeloDeSalvarDaFaixaProps>
 }>
 
 const Contexto = createContext<EstadosDaFaixa | null>(null)
@@ -57,4 +77,10 @@ export function EsperaDaFaixa(props: EsperaDaFaixaProps) {
 export function NaoAbriuDaFaixa(props: NaoAbriuDaFaixaProps) {
   const estados = useContext(Contexto)
   return estados ? <estados.NaoAbriu {...props} /> : props.padrao
+}
+
+/** O selo de salvar do bloco da aula: a peça da faixa ou o `padrao` (a pílula de sempre). */
+export function SeloDeSalvarDaFaixa(props: SeloDeSalvarDaFaixaProps) {
+  const estados = useContext(Contexto)
+  return estados?.Selo ? <estados.Selo {...props} /> : props.padrao
 }

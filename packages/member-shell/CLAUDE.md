@@ -10,6 +10,14 @@ Molda, Pensa e Estúdio da aula passam por elas. O arquivo da espera continua se
 Estúdio da aula só usa a peça quando não há cópia a recuperar. Sem o provedor (Família, Escola,
 testes), nada muda.
 
+Parte 2 (16/12/2026): `SeloDeSalvarDaFaixa` (peça opcional `Selo` do provedor) embrulha a pílula do
+`lesson-draft-status.tsx` nos blocos do Pinta, Molda, Estúdio e Pensa. `estadoDoSelo` traduz o
+estado do rascunho (`guardando`, `guardado`, `aqui`, `nao-guardou`, `atualizar`), os blocos passam
+`tool` e `onRetry`, e `useLessonDraftRetry` guarda de novo. `loadPensaIdeaStory` (`lib/pensa-idea.ts`)
+agora LANÇA `PENSA_IDEA_UNAVAILABLE` no 5xx e no 429 (o resto que não é 200 segue `null`): o
+`StudioFullClient` guarda `'failed'` e passa `pensaIdea` com `story: null` e `retry` ("Sua ideia não
+veio agora" no Estúdio).
+
 ## Apagar a própria resposta, "Mais recentes" e o Pensa só leitura (16/12/2026, Mesa da família, lote 5)
 
 - `hub.deleteComment(id)` (DELETE `/hub/comments/:id`) e `shell.routes.hubComment.DELETE` (sessão
@@ -85,7 +93,8 @@ autorizações (`upstreamError`: 404 "Estas autorizações não estão disponív
 - `lib/pensa-idea.ts`: `pensaIdeaStudioPath(boardId)` (`/estudio?projeto=ideia-<hex>&ideia=<quadro>`),
   `pensaIdeaBoardPath`, `pensaIdeaMatchesProject` (o `?ideia=` só vale para o projeto daquele quadro)
   e `loadPensaIdeaStory` (relê `/api/pensa/boards/<id>` pelo `sessionFetch`, confere com o
-  `PensaBoardViewSchema` e devolve `readPensaFaiscaStory`; qualquer falha = `null`). O quadro é a
+  `PensaBoardViewSchema` e devolve `readPensaFaiscaStory`; falha = `null`, menos 5xx e 429, que
+  lançam desde 16/12/2026). O quadro é a
   verdade: nada da história viaja no endereço.
 - `PensaClient` ganhou `studioIdeas` (padrão `false`): só no Kids e fora do suporte só leitura, liga
   `adapter.onOpenStudio`, que carrega `@sistemazero/studio/pensa-cena` sob demanda, cria o projeto

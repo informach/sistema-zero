@@ -126,3 +126,17 @@ test('falha ao guardar mantém o editor e a volta só acontece após a nova grav
   expect(onBack).toHaveBeenCalledTimes(1)
   expect(save).toHaveBeenCalledTimes(2)
 })
+
+test('a leitura do quadro falhou: a faixa não some, diz que a ideia não veio e tenta de novo', () => {
+  const retry = mock(() => {})
+  render(
+    <IdeaStrip
+      save={async () => {}}
+      idea={{ story: null, projectId: 'ideia-0a1b2c3d4e5f40718899aabbccddeeff', retry }}
+    />,
+  )
+  expect(screen.getByRole('complementary', { name: 'Minha ideia do Pensa' })).toBeTruthy()
+  expect(screen.getByRole('alert').textContent).toContain('Sua ideia não veio agora')
+  fireEvent.click(screen.getByRole('button', { name: 'Tentar de novo' }))
+  expect(retry).toHaveBeenCalledTimes(1)
+})

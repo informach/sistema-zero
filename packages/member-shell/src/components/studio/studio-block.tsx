@@ -100,6 +100,7 @@ import { useLessonCopy } from '../lesson-copy-context'
 import {
   LessonDraftStatus,
   useLessonDraftEditor,
+  useLessonDraftRetry,
   useLessonDraftState,
 } from '../lesson-draft-status'
 import { useLessonPlayer } from '../lesson-player-context'
@@ -1352,6 +1353,11 @@ function LessonStudioBlockView({
   // A Cena Viva da faixa (C7b-a): numa aula da Cena Viva, a Faísca abre o editor no jeito dela (só
   // Blocos) e o Explorador vê as palavras ao lado das figuras. Fixado na montagem do editor.
   const cena = cenaVivaEditorSetup(player?.cenaViva, seed)
+  const retryDraft = useLessonDraftRetry(
+    channel ? player?.lessonDrafts : undefined,
+    lessonId,
+    blockId,
+  )
   const savingDrafts = useLessonDraftEditor(
     channel ? player?.lessonDrafts : undefined,
     lessonId,
@@ -1401,6 +1407,8 @@ function LessonStudioBlockView({
           <h3 className="sz-display text-base">{estudio.titulo}</h3>
           <LessonDraftStatus
             state={draftState}
+            tool="studio"
+            onRetry={retryDraft}
             onReload={async () => {
               // A página nova traz o Estúdio novo, que lê a versão da conta; o projeto da tela vai
               // ao disco antes (o autosave é debounced).
