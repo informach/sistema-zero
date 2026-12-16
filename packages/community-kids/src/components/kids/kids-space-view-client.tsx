@@ -2,6 +2,7 @@
 
 import type { AgeBand } from '@sistemazero/core/age-bands'
 import type { UploadedAttachment } from '@sistemazero/member-shell/components/attachment-uploader'
+import { RefreshCw } from 'lucide-react'
 import { type ReactNode, useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { toast } from 'sonner'
 import { KidsAccessUnavailable } from '@/components/kids/kids-access-unavailable'
@@ -17,10 +18,10 @@ import type {
   HubSpaceView,
   HubThreadView,
 } from '@/lib/types'
+import { FaiscaPedacoNaoVeio } from './faisca/faisca-estados'
 import { KidsLockedSpace } from './kids-locked-space'
 import { KidsSpaceContent, type KidsSpaceContentProps } from './kids-space-content'
 import { ComunidadeDaFaixa } from './kids-space-detail'
-import { KidsSpaceUnavailable } from './kids-space-unavailable'
 import type { MuralSort } from './mural-sort'
 import { AuthorBadge, type AuthorItem, displayAuthor, toggleReaction } from './space-author'
 import { pickInitialChannel } from './space-channel'
@@ -513,7 +514,7 @@ export function KidsSpaceViewClient({
     return unavailableTitle ? (
       <KidsAccessUnavailable title={unavailableTitle} onRetry={retryLoad} />
     ) : (
-      <KidsSpaceUnavailable visual={faixa} onRetry={retryLoad} />
+      <NaoVeio visual={faixa} onRetry={retryLoad} />
     )
   }
   // Sem acesso (403 sem teaser) OU teaser do hub (`locked`): a MESMA tela gentil "ainda
@@ -614,5 +615,26 @@ export function KidsSpaceViewClient({
     <ComunidadeDaFaixa faixa={faixa} construtor={construtor}>
       <KidsSpaceContent {...contentProps} />
     </ComunidadeDaFaixa>
+  )
+}
+
+/**
+ * O mural não veio e não há tela própria para isso: um botão de verdade no lugar do "Tente de
+ * novo." solto; na Faísca, o cartão com o Zappy (estados da Faísca, 16/12/2026).
+ */
+function NaoVeio({ visual, onRetry }: { visual: BandVisual | null; onRetry: () => void }) {
+  if (visual === 'faisca')
+    return <FaiscaPedacoNaoVeio titulo="O mural não veio agora." tentarDeNovo={onRetry} ouvir />
+  return (
+    <div role="status" className="flex flex-col items-start gap-3 px-4 py-8">
+      <p className="font-bold">O mural não abriu agora.</p>
+      <button
+        type="button"
+        onClick={onRetry}
+        className="inline-flex min-h-11 items-center gap-2 rounded-full bg-primary px-5 font-bold text-primary-foreground"
+      >
+        <RefreshCw className="size-4" aria-hidden /> Tentar de novo
+      </button>
+    </div>
   )
 }

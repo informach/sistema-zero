@@ -123,10 +123,8 @@ await runKidsComponentBrowser(
                 '/pinta',
               )
             if (state === 'unavailable') {
-              const aviso = main
-                .getByRole('status')
-                .filter({ hasText: 'Uma parte não veio agora.' })
-              await aviso.getByRole('button', { name: 'Tentar de novo' }).waitFor()
+              await main.getByRole('status').filter({ hasText: 'não carregaram' }).waitFor()
+              await main.getByRole('button', { name: 'Tentar de novo' }).waitFor()
             }
             for (const parte of ['Aprender', 'Criar', 'Meu espaço'])
               await main
