@@ -6,7 +6,7 @@ import { GuardianManagementViewSchema } from '@sistemazero/core/family-identity/
 import { maskFamilyInvitationEmail } from '@sistemazero/core/family-membership/nickname'
 import { PedidosMuralDoResponsavelSchema } from '@sistemazero/core/mural/pedidos'
 import { sessionFetch as fetch } from '@sistemazero/member-shell/lib/session-fetch'
-import { Image as ImageIcon, ShieldCheck, Tablet, UserRoundCheck } from 'lucide-react'
+import { ChevronRight, Image as ImageIcon, ShieldCheck, Tablet, UserRoundCheck } from 'lucide-react'
 import Link from 'next/link'
 import { type ReactNode, useEffect, useState } from 'react'
 import { PURPOSE_LABELS } from '@/app/(app)/minha-familia/_components/consent-card'
@@ -362,6 +362,11 @@ function linhaDe(item: PendingDecision): {
   }
 }
 
+/**
+ * O bloco de quem tem decisão esperando. No computador, cada linha tem a frase, a frase de apoio e
+ * o botão; no celular (prancha InicioCelular), a linha inteira é o toque: a bolinha, a frase curta
+ * e a seta.
+ */
 function PrecisaDeVoceLido({ items, criancas }: Lido) {
   const byId = new Map(criancas.map((child) => [child.id, child]))
   if (!items.length) return null
@@ -370,12 +375,12 @@ function PrecisaDeVoceLido({ items, criancas }: Lido) {
       aria-labelledby="precisa-de-voce"
       className="sz-card sz-parte-familia flex flex-col overflow-hidden"
     >
-      <div className="flex items-center justify-between gap-3 bg-(--parte-suave) px-5 py-4">
+      <div className="flex items-center justify-between gap-3 bg-(--parte-suave) px-5 py-4 max-md:px-4 max-md:py-3.5">
         <div className="flex min-w-0 flex-col gap-0.5">
-          <h2 id="precisa-de-voce" className="sz-h2 text-(--parte)">
+          <h2 id="precisa-de-voce" className="sz-h2 text-(--parte) max-md:text-[1.11rem]">
             Precisa de você
           </h2>
-          <span className="sz-tinta-parte-escura text-[0.85rem]">
+          <span className="sz-tinta-parte-escura text-[0.85rem] max-md:hidden">
             Só o que depende de uma decisão sua.
           </span>
         </div>
@@ -384,26 +389,39 @@ function PrecisaDeVoceLido({ items, criancas }: Lido) {
           <span className="sr-only"> {items.length === 1 ? 'decisão' : 'decisões'}</span>
         </span>
       </div>
-      <ul className="flex flex-col px-5 pt-1 pb-2.5">
+      <ul className="flex flex-col px-5 pt-1 pb-2.5 max-md:px-4 max-md:pt-0 max-md:pb-1">
         {items.map((item) => {
           const linha = linhaDe(item)
           const child = byId.get(item.profileId)
+          const avatar = (size: 'md' | 'sm') => (
+            <ChildAvatar
+              name={item.name}
+              band={child?.band ?? null}
+              photoUrl={child?.photoUrl ?? null}
+              size={size}
+              className={size === 'sm' ? 'size-9' : undefined}
+            />
+          )
           return (
-            <li
-              key={linha.key}
-              className="flex flex-wrap items-center gap-3.5 border-border border-t py-3.5 first:border-t-0"
-            >
-              <ChildAvatar
-                name={item.name}
-                band={child?.band ?? null}
-                photoUrl={child?.photoUrl ?? null}
-              />
-              <div className="flex min-w-0 flex-1 basis-52 flex-col gap-0.5">
-                <p className="[overflow-wrap:anywhere]">{linha.frase}</p>
-                <span className="text-[0.85rem] text-muted-foreground">{linha.apoio}</span>
+            <li key={linha.key} className="border-border border-t first:border-t-0">
+              <div className="flex flex-wrap items-center gap-3.5 py-3.5 max-md:hidden">
+                {avatar('md')}
+                <div className="flex min-w-0 flex-1 basis-52 flex-col gap-0.5">
+                  <p className="[overflow-wrap:anywhere]">{linha.frase}</p>
+                  <span className="text-[0.85rem] text-muted-foreground">{linha.apoio}</span>
+                </div>
+                <Link href={linha.href} prefetch={false} className="sz-btn-outline">
+                  {linha.acao}
+                </Link>
               </div>
-              <Link href={linha.href} prefetch={false} className="sz-btn-outline">
-                {linha.acao}
+              <Link
+                href={linha.href}
+                prefetch={false}
+                className="grid min-h-11 grid-cols-[2.25rem_minmax(0,1fr)_1.1rem] items-center gap-3 py-3 font-semibold text-[0.9rem] text-foreground md:hidden"
+              >
+                {avatar('sm')}
+                <span className="[overflow-wrap:anywhere]">{linha.frase}</span>
+                <ChevronRight className="size-[1.1rem] text-muted-foreground" aria-hidden />
               </Link>
             </li>
           )

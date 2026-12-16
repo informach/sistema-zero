@@ -7,8 +7,9 @@ import { createRoot } from 'react-dom/client'
 import { CommunityFrame } from '../../src/components/community/community-frame'
 import { PageBand, PageBody } from '../../src/components/community/page'
 import { ChildWeekSection } from '../../src/components/familia/home/child-week'
-import { PorOndeSeguir, VagaParaCrianca } from '../../src/components/familia/home/por-onde-seguir'
+import { PorOndeSeguir } from '../../src/components/familia/home/por-onde-seguir'
 import { PrecisaDeVoce } from '../../src/components/familia/home/precisa-de-voce'
+import { VagaParaCrianca } from '../../src/components/familia/home/vaga-para-crianca'
 import { criancaDeExemplo, LIA } from './home-children'
 
 const router = { back() {}, forward() {}, refresh() {}, push() {}, replace() {}, prefetch() {} }

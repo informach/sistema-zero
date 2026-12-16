@@ -20,17 +20,22 @@ import {
 import type { SessionUser } from '@sistemazero/member-shell/lib/types'
 import { headers } from 'next/headers'
 import { z } from 'zod'
-import type { SchoolFamilyChild } from '@/components/familia/school/school-family-home'
+import type { ChildSchoolThread } from '@/lib/child-school'
 import { nextLessonOf } from '@/lib/course-outline'
 import {
   FALHOU,
   type HomeChild,
   type HomeCommunityChannel,
+  type HomeCreation,
+  type HomeMural,
   type HomeRead,
   type HomeRhythm,
   lido,
   type Read,
+  type SchoolHomeChild,
+  type SchoolTeacherNote,
 } from '@/lib/home-data'
+import { cursoEmAndamento } from '@/lib/inicio'
 import { type LearnCourse, nextTrackCourse, savedShelf } from '@/lib/learn-shelves'
 import type { PendingDecisions } from '@/lib/pending-decisions'
 import type { CatalogCourseView, ParentReportPrefsView } from '@/lib/types'
@@ -48,8 +53,10 @@ import {
 } from '@/server/members'
 import { requireParentGateAccountOnly } from '@/server/parent-gate'
 import { lerRota, readPendingDecisions } from '@/server/pending-decisions'
-import { readChildrenSchoolsReadonly } from '@/server/school-routes'
+import { readPublicIdentityReadonly } from '@/server/public-identity'
+import { childSchoolRoutes, readChildrenSchoolsReadonly } from '@/server/school-routes'
 import { shell } from '@/server/shell-context'
+import { readShowcasePage } from '@/server/showcase'
 
 /**
  * O Início do Família (Mesa da família, lote 2): tudo o que a página mostra, lido no servidor e em
@@ -293,10 +300,47 @@ async function readRhythm(): Promise<Read<HomeRhythm>> {
   )
 }
 
-/** A família só com o acesso da escola (sem curso nem plano): os itens do Início da escola. */
+/** O recado mais novo da professora, em qualquer atividade (só leitura, pela rota da aba Escola). */
+async function readTeacherNote(
+  request: Request,
+  child: Pick<FamilyChildProfile, 'id'>,
+): Promise<Read<SchoolTeacherNote | null>> {
+  const body = await lerRota(
+    request,
+    requireParentGateAccountOnly(childSchoolRoutes.messages.GET),
+    child,
+    'escola/recados',
+  )
+  const threads = (body as { threads?: unknown } | null)?.threads
+  if (!Array.isArray(threads)) return FALHOU
+  const notes = (threads as ChildSchoolThread[]).flatMap((thread) =>
+    Array.isArray(thread?.messages)
+      ? thread.messages
+          .filter(
+            (message) =>
+              message.author === 'professor' &&
+              typeof message.body === 'string' &&
+              typeof message.createdAt === 'string',
+          )
+          .map((message) => ({
+            body: message.body,
+            createdAt: message.createdAt,
+            className: thread.className,
+          }))
+      : [],
+  )
+  return lido(notes.sort((a, b) => b.createdAt.localeCompare(a.createdAt))[0] ?? null)
+}
+
+/**
+ * A família só com o acesso da escola (sem curso nem plano): os itens do Início da escola, com o
+ * recado mais novo da professora de cada criança (lido aqui, sem "Lendo…" no navegador). A faixa
+ * entra depois, da leitura das crianças.
+ */
 async function readSchoolOnly(
+  request: Request,
   children: readonly FamilyChildProfile[],
-): Promise<SchoolFamilyChild[] | null> {
+): Promise<Omit<SchoolHomeChild, 'band'>[] | null> {
   const schools = await readChildrenSchoolsReadonly(children.map((child) => child.id)).catch(
     () => null,
   )
@@ -308,7 +352,44 @@ async function readSchoolOnly(
   if (!items.length) return null
   // Plano que não deu para ler não vira "sem plano".
   const plan = await shell.familyPlans.readFamilyPlan().catch(() => ({ state: 'unknown' }))
-  return plan.state === 'none' ? items : null
+  if (plan.state !== 'none') return null
+  return Promise.all(
+    items.map(async (item) => ({
+      id: item.id,
+      name: item.name,
+      photoUrl: item.photoUrl,
+      school: item.school,
+      recado: await readTeacherNote(request, item).catch(() => FALHOU),
+    })),
+  )
+}
+
+/** "Seu jogo em andamento": a criação do Estúdio salva por último (a primeira página do índice). */
+async function readCreation(): Promise<Read<HomeCreation | null>> {
+  const response = await shell.members.listCreationsReadonly('studio').catch(() => null)
+  const items = response?.status === 200 ? response.body?.items : null
+  if (!Array.isArray(items)) return FALHOU
+  let last: HomeCreation | null = null
+  for (const item of items) {
+    if (item.deletedAt || !('name' in item) || typeof item.itemUpdatedAt !== 'string') continue
+    if (!last || item.itemUpdatedAt > last.itemUpdatedAt)
+      last = { itemId: item.itemId, name: item.name, itemUpdatedAt: item.itemUpdatedAt }
+  }
+  return lido(last)
+}
+
+/** "No Mural": quantos jogos de adultos entraram no Mural nos últimos 7 dias. */
+async function readMural(viewerId: string | null, now: Date): Promise<Read<HomeMural>> {
+  const page = await readShowcasePage(viewerId)
+  if (!page) return FALHOU
+  const since = new Date(now.getTime() - SETE_DIAS)
+  const novos = page.items.filter((thread) => Date.parse(thread.createdAt) >= since.getTime())
+  return lido({
+    novos: novos.length,
+    // A página veio cheia de jogos novos: há (pelo menos) mais uma.
+    mais: novos.length > 0 && novos.length === page.items.length && page.hasMore,
+    since: since.toISOString(),
+  })
 }
 
 /**
@@ -362,58 +443,78 @@ export async function readHome(
     ])
   const temCrianca = profiles.length > 0
 
-  const [continuation, escola, children, reportPrefs, workshops, vagaParaCrianca] =
-    await Promise.all([
-      readContinuation(myCourses, tracks.state === 'ok' ? tracks.value : null),
-      temCrianca && myCourses.length === 0 ? readSchoolOnly(profiles) : Promise.resolve(null),
-      readChildren(request, routes, profiles),
-      temCrianca
-        ? ler(
-            () =>
-              corpoDaRota(() =>
-                requireParentGateAccountOnly(routes.parentReportPrefs.GET)(request, undefined),
-              ),
-            (body): Read<ParentReportPrefsView> => {
-              const parsed = ReportPrefsSchema.safeParse(body)
-              return parsed.success ? lido(parsed.data) : FALHOU
-            },
-          )
-        : Promise.resolve(null),
-      temCrianca
-        ? ler(
-            () =>
-              corpoDaRota(() =>
-                requireParentGateAccountOnly(routes.parentLive)(
-                  new Request(new URL('/api/familia/live/enrollments', request.url), {
-                    headers: request.headers,
-                    signal: request.signal,
-                  }),
-                  { params: Promise.resolve({ path: ['enrollments'] }) },
-                ),
-              ),
-            (body): Read<LiveCatalogView> => {
-              const view = body as Partial<LiveCatalogView> | null
-              return view && Array.isArray(view.enrollments) && Array.isArray(view.sessions)
-                ? lido(view as LiveCatalogView)
-                : FALHOU
-            },
-          )
-        : Promise.resolve(null),
-      // Sem perfil de criança: a vaga do plano decide se aparece o cartão de cadastrar uma criança.
-      temCrianca
-        ? Promise.resolve(false)
-        : getProfileAllowanceReadonly()
-            .then((allowance) =>
-              canAddProfile(
-                resolveProfileAllowance({
-                  status: allowance.status,
-                  maxProfiles: allowance.body?.maxProfiles,
+  const continuationRead = readContinuation(myCourses, tracks.state === 'ok' ? tracks.value : null)
+  const [
+    continuation,
+    escola,
+    children,
+    reportPrefs,
+    workshops,
+    vagaParaCrianca,
+    semCrianca,
+    muralSemCurso,
+  ] = await Promise.all([
+    continuationRead,
+    temCrianca && myCourses.length === 0
+      ? readSchoolOnly(request, profiles)
+      : Promise.resolve(null),
+    readChildren(request, routes, profiles),
+    temCrianca
+      ? ler(
+          () =>
+            corpoDaRota(() =>
+              requireParentGateAccountOnly(routes.parentReportPrefs.GET)(request, undefined),
+            ),
+          (body): Read<ParentReportPrefsView> => {
+            const parsed = ReportPrefsSchema.safeParse(body)
+            return parsed.success ? lido(parsed.data) : FALHOU
+          },
+        )
+      : Promise.resolve(null),
+    temCrianca
+      ? ler(
+          () =>
+            corpoDaRota(() =>
+              requireParentGateAccountOnly(routes.parentLive)(
+                new Request(new URL('/api/familia/live/enrollments', request.url), {
+                  headers: request.headers,
+                  signal: request.signal,
                 }),
-                0,
+                { params: Promise.resolve({ path: ['enrollments'] }) },
               ),
-            )
-            .catch(() => false),
-    ])
+            ),
+          (body): Read<LiveCatalogView> => {
+            const view = body as Partial<LiveCatalogView> | null
+            return view && Array.isArray(view.enrollments) && Array.isArray(view.sessions)
+              ? lido(view as LiveCatalogView)
+              : FALHOU
+          },
+        )
+      : Promise.resolve(null),
+    // Sem perfil de criança: a vaga do plano decide se aparece o cartão de cadastrar uma criança.
+    temCrianca
+      ? Promise.resolve(false)
+      : getProfileAllowanceReadonly()
+          .then((allowance) =>
+            canAddProfile(
+              resolveProfileAllowance({
+                status: allowance.status,
+                maxProfiles: allowance.body?.maxProfiles,
+              }),
+              0,
+            ),
+          )
+          .catch(() => false),
+    // Sem perfil de criança: a resposta das boas-vindas, o jogo em andamento e o Mural.
+    temCrianca ? Promise.resolve(null) : readSemCrianca(session, now),
+    // Com criança e sem curso em andamento, "No Mural" ocupa o lugar do "Para você"
+    // (prancha InicioSemCurso); só então o Mural é lido.
+    temCrianca
+      ? continuationRead.then((lida) =>
+          cursoEmAndamento(lida) ? null : readMural(session?.id ?? null, now).catch(() => FALHOU),
+        )
+      : Promise.resolve(null),
+  ])
 
   return {
     kind: 'inicio',
@@ -435,8 +536,25 @@ export async function readHome(
     rhythm,
     community,
     vagaParaCrianca,
-    escola,
+    boasVindas: semCrianca?.boasVindas ?? null,
+    criacao: semCrianca?.criacao ?? null,
+    mural: semCrianca?.mural ?? muralSemCurso,
+    escola:
+      escola?.map((item) => ({
+        ...item,
+        band: children.find((child) => child.id === item.id)?.band ?? null,
+      })) ?? null,
   }
+}
+
+/** O que só o Início sem criança lê, em paralelo e cada um em melhor esforço. */
+async function readSemCrianca(session: SessionUser | null, now: Date) {
+  const [identity, criacao, mural] = await Promise.all([
+    readPublicIdentityReadonly().catch(() => null),
+    readCreation().catch(() => FALHOU),
+    readMural(session?.id ?? null, now).catch(() => FALHOU),
+  ])
+  return { boasVindas: identity?.welcomeAudience ?? null, criacao, mural }
 }
 
 type StudyCourses = NonNullable<ReturnType<typeof studyCoursesOf>>

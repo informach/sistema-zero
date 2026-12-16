@@ -2,6 +2,7 @@ import { CalendarDays, Check } from 'lucide-react'
 import Link from 'next/link'
 import { childHref } from '@/app/(app)/minha-familia/parent-routes'
 import { ChildTone } from '@/components/familia/child-tone'
+import { cn } from '@/lib/cn'
 import { FAMILIA_ROUTES } from '@/lib/familia-routes'
 import type { ProximoDia } from '@/lib/inicio'
 
@@ -15,23 +16,31 @@ export function ProximosDias({
   itens,
   semDecisoes,
   agendaFalhou,
+  className,
 }: {
   itens: readonly ProximoDia[]
   semDecisoes: boolean
   /** As oficinas não deram para ler: a agenda diz isso, nunca "nada marcado". */
   agendaFalhou: boolean
+  className?: string
 }) {
   return (
-    <section aria-labelledby="proximos-dias" className="sz-card flex flex-col gap-1.5 p-5">
+    <section
+      aria-labelledby="proximos-dias"
+      className={cn('sz-card flex flex-col gap-1.5 p-5 max-md:gap-1 max-md:p-4', className)}
+    >
       <div className="flex flex-wrap items-center justify-between gap-x-3">
-        <h2 id="proximos-dias" className="sz-h2 flex items-center gap-2.5">
+        <h2
+          id="proximos-dias"
+          className="sz-h2 flex items-center gap-2.5 max-md:gap-2 max-md:text-[1.11rem]"
+        >
           <CalendarDays className="size-[1.2rem] text-(--parte-familia)" aria-hidden />
           Nos próximos dias
         </h2>
         <Link
           href={FAMILIA_ROUTES.oficinasDaFamilia}
           prefetch={false}
-          className="inline-flex min-h-11 items-center font-bold text-(--link) text-[0.85rem]"
+          className="inline-flex min-h-11 items-center font-bold text-(--link) text-[0.85rem] max-md:hidden"
         >
           Ver agenda
         </Link>
@@ -41,14 +50,14 @@ export function ProximosDias({
           {itens.map((item) => (
             <li
               key={item.key}
-              className="flex items-center gap-3.5 border-border border-t py-3 first:border-t-0"
+              className="flex items-center gap-3.5 border-border border-t py-3 first:border-t-0 max-md:py-2.5"
             >
               {item.kind === 'oficina' ? (
-                <ChildTone band={item.band} className="sz-data">
+                <ChildTone band={item.band} className="sz-data max-md:size-[2.67rem]">
                   <Ladrilho dia={item.dia} semana={item.semana} />
                 </ChildTone>
               ) : (
-                <span className="sz-data sz-parte-aprender">
+                <span className="sz-data sz-parte-aprender max-md:size-[2.67rem]">
                   <Ladrilho dia={item.dia} semana={item.semana} />
                 </span>
               )}
@@ -70,7 +79,7 @@ export function ProximosDias({
                       <Link
                         href={childHref(item.childId)}
                         prefetch={false}
-                        className="inline-flex min-h-11 items-center font-bold text-(--link)"
+                        className="py-3 font-bold text-(--link)"
                       >
                         mudar
                       </Link>
@@ -91,7 +100,7 @@ export function ProximosDias({
         </p>
       )}
       {semDecisoes ? (
-        <p className="sz-linha-ok mt-2 flex items-center gap-2.5 px-3.5 py-3 font-extrabold text-[0.85rem]">
+        <p className="sz-linha-ok mt-2 flex items-center gap-2.5 px-3.5 py-3 font-extrabold text-[0.85rem] max-md:mt-1.5 max-md:px-3 max-md:py-2.5">
           <Check className="size-5 shrink-0" aria-hidden />
           Nenhuma decisão esperando por você.
         </p>
@@ -103,7 +112,7 @@ export function ProximosDias({
 function Ladrilho({ dia, semana }: { dia: number; semana: string }) {
   return (
     <>
-      <span className="text-[1.22rem]">{dia}</span>
+      <span className="text-[1.22rem] max-md:text-[1rem]">{dia}</span>
       <span className="text-[0.85rem]">{semana}</span>
     </>
   )

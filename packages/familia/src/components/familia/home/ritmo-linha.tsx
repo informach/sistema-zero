@@ -14,7 +14,7 @@ export function RitmoLinha({ rhythm }: { rhythm: HomeData['rhythm'] }) {
       <Link
         href={FAMILIA_ROUTES.percurso}
         prefetch={false}
-        className="inline-flex min-h-11 items-center font-bold text-(--link)"
+        className="py-3 font-bold text-(--link)"
       >
         Ver seu percurso
       </Link>

@@ -29,7 +29,19 @@ export const FAMILIA_ROUTES = {
   responsaveis: '/minha-familia/responsaveis',
   // A aba Mais do celular (redesenho do Realizador, 12/12/2026).
   mais: '/mais',
+  // O Estúdio do adulto e o pacote da família (Início sem criança e só pela escola, lote 2).
+  estudio: '/estudio',
+  pacote: '/pacote',
 } as const
+
+/**
+ * As boas-vindas (fora da moldura do app): a pergunta "o que você quer fazer por aqui?", que
+ * organiza o Início ("Mudar o que aparece primeiro").
+ */
+export const BOAS_VINDAS_HREF = '/boas-vindas'
+
+/** "Minha lista" em Aprender. */
+export const MINHA_LISTA_HREF = `${FAMILIA_ROUTES.aprender}?${new URLSearchParams({ aba: 'minha-lista' })}`
 
 const segment = (value: string) => encodeURIComponent(value)
 
@@ -40,6 +52,10 @@ export const trilhaHref = (trackId: string) =>
 /** O curso e, com `lessonId`, a aula (endereço de conteúdo, inalterado). */
 export const cursoHref = (slug: string, lessonId?: string | null) =>
   `/cursos/${segment(slug)}${lessonId ? `/aulas/${segment(lessonId)}` : ''}`
+
+/** Uma criação do Estúdio aberta de novo (`?projeto=<itemId>`). */
+export const estudioProjetoHref = (itemId: string) =>
+  `${FAMILIA_ROUTES.estudio}?${new URLSearchParams({ projeto: itemId })}`
 
 /** Uma conversa de Recados. */
 export const recadoHref = (threadId: string) => `${FAMILIA_ROUTES.recados}/${segment(threadId)}`

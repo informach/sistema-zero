@@ -190,6 +190,44 @@ mock.module('@/server/parent-gate', () => ({
 }))
 mock.module('@/server/school-routes', () => ({
   readChildrenSchoolsReadonly: async () => escolas,
+  childSchoolRoutes: {
+    messages: {
+      GET: rota('escola', () => ({
+        threads: [
+          {
+            institutionName: 'Escola Ipê Amarelo',
+            className: '5º ano B',
+            activityId: 'a1',
+            activityTitle: 'A luz do farol',
+            messages: [
+              { author: 'professor', body: 'antigo', createdAt: '2026-12-01T10:00:00.000Z' },
+              { author: 'aluno', body: 'da criança', createdAt: '2026-12-14T10:00:00.000Z' },
+              { author: 'professor', body: 'novo', createdAt: '2026-12-10T10:00:00.000Z' },
+            ],
+          },
+        ],
+      })),
+    },
+  },
+}))
+mock.module('@/server/public-identity', () => ({
+  readPublicIdentityReadonly: async () =>
+    falha('identidade')
+      ? null
+      : { nickname: 'Lua', welcomeAudience: 'just_me', nicknameModerated: false, version: 1 },
+}))
+mock.module('@/server/showcase', () => ({
+  readShowcasePage: async () =>
+    falha('mural')
+      ? null
+      : {
+          items: [
+            { ...thread('m1', 1), isShowcase: true },
+            { ...thread('m2', 3), isShowcase: true },
+            { ...thread('m3', 9), isShowcase: true },
+          ],
+          hasMore: false,
+        },
 }))
 mock.module('@/server/shell', () => ({
   shell: {
@@ -243,6 +281,23 @@ mock.module('@/server/shell-context', () => ({
         }),
       getChildBandsReadonly: () =>
         resposta('bands', { bands: [{ profileId: THEO, band: 'construtor' }] }),
+      listCreationsReadonly: () =>
+        resposta('criacoes', {
+          items: [
+            {
+              itemId: 'jogo-velho',
+              name: 'Labirinto antigo',
+              itemUpdatedAt: '2026-12-01T10:00:00.000Z',
+            },
+            { itemId: 'apagado', revision: 2, deletedAt: '2026-12-15T10:00:00.000Z' },
+            {
+              itemId: 'jogo-novo',
+              name: 'Labirinto da cozinha',
+              itemUpdatedAt: '2026-12-14T23:10:00.000Z',
+            },
+          ],
+          nextCursor: null,
+        }),
     },
     hub: {
       listChannels: () =>
@@ -432,8 +487,53 @@ test('sem criança: nada da criança é lido, a vaga do plano decide o cartão',
   expect(home.decisions).toEqual({ state: 'ok', value: { count: 0, items: [] } })
   expect(home.vagaParaCrianca).toBe(true)
   expect(chamadas).toHaveLength(0)
+  // A resposta das boas-vindas, a criação salva por último (sem a apagada) e o Mural da semana.
+  expect(home.boasVindas).toBe('just_me')
+  expect(home.criacao).toEqual({
+    state: 'ok',
+    value: {
+      itemId: 'jogo-novo',
+      name: 'Labirinto da cozinha',
+      itemUpdatedAt: '2026-12-14T23:10:00.000Z',
+    },
+  })
+  expect(home.mural).toEqual({
+    state: 'ok',
+    value: { novos: 2, mais: false, since: new Date(NOW.getTime() - 7 * DIA).toISOString() },
+  })
   falhar.add('allowance')
   expect((await inicio()).vagaParaCrianca).toBe(false)
+})
+
+test('sem criança: cada leitura própria falha sozinha e nunca vira zero', async () => {
+  reset()
+  criancas = []
+  falhar.add('identidade')
+  falhar.add('criacoes')
+  falhar.add('mural')
+  const home = await inicio()
+  expect(home.boasVindas).toBeNull()
+  expect(home.criacao).toEqual({ state: 'falhou' })
+  expect(home.mural).toEqual({ state: 'falhou' })
+  expect(home.recados.threads.state).toBe('ok')
+  // Com criança, as boas-vindas e a criação não são lidas; o Mural, só sem curso em andamento
+  // (prancha InicioSemCurso).
+  reset()
+  const semCurso = await inicio()
+  expect([semCurso.boasVindas, semCurso.criacao]).toEqual([null, null])
+  expect(semCurso.mural?.state).toBe('ok')
+  cursos = [
+    {
+      courseId: 'c1',
+      courseSlug: 'curso',
+      title: 'Curso',
+      coverImageUrl: null,
+      progress: { completedLessons: 2, totalLessons: 5 },
+      continueLessonId: 'l3',
+    },
+  ]
+  const emAndamento = await inicio()
+  expect(emAndamento.mural).toBeNull()
 })
 
 test('só com a escola e sem plano: o Início da escola', async () => {
@@ -441,6 +541,17 @@ test('só com a escola e sem plano: o Início da escola', async () => {
   escolas = { [THEO]: { enrollments: [{ id: 'm1' }] } }
   const home = await inicio()
   expect(home.escola?.map((item) => item.id)).toEqual([THEO])
+  // A faixa da leitura das crianças e o recado mais novo da PROFESSORA (o da criança não conta).
+  expect(home.escola?.[0]?.band).toBe('construtor')
+  expect(home.escola?.[0]?.recado).toEqual({
+    state: 'ok',
+    value: { body: 'novo', createdAt: '2026-12-10T10:00:00.000Z', className: '5º ano B' },
+  })
+  expect(chamadas.find((chamada) => chamada.url.endsWith('/escola/recados'))?.sessao).toBe(SESSAO)
+  falhar.add('escola')
+  expect((await inicio()).escola?.[0]?.recado).toEqual({ state: 'falhou' })
+  reset()
+  escolas = { [THEO]: { enrollments: [{ id: 'm1' }] } }
   falhar.add('plano')
   expect((await inicio()).escola).toBeNull()
 })

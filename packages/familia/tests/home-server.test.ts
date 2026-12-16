@@ -14,6 +14,6 @@ test('as leituras do Início, cada uma em melhor esforço', async () => {
     child.exited,
   ])
   if (code !== 0) throw new Error(`${output}\n${errors}`)
-  expect(output + errors).toContain('10 pass')
+  expect(output + errors).toContain('11 pass')
   expect(code).toBe(0)
 }, 60_000)

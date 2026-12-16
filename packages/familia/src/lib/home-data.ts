@@ -2,13 +2,14 @@ import type { AgeBand } from '@sistemazero/core/age-bands'
 import type { LearnerTracksView } from '@sistemazero/core/band-tracks'
 import type { ParentDashboard } from '@sistemazero/core/family-identity/parent-dashboard'
 import type { ParentGames } from '@sistemazero/core/family-identity/parent-games'
+import type { FamilyWelcomeAudience } from '@sistemazero/core/family-membership/nickname'
+import type { SchoolFamilyChildView } from '@sistemazero/core/institutions'
 import type { ParentLessonNotes } from '@sistemazero/core/learning/lesson-learner-notes'
 import type { LiveCatalogView } from '@sistemazero/core/live'
 import type { ParentControls } from '@sistemazero/core/parent-controls'
 import type { ChildUsageView } from '@sistemazero/core/usage-time'
 import type { studyCourseOf, studyCoursesOf } from '@sistemazero/member-shell/lib/course-view'
 import type { guardianAttention } from '@/app/(app)/minha-familia/parent-directory-presentation'
-import type { SchoolFamilyChild } from '@/components/familia/school/school-family-home'
 import type { nextLessonOf } from '@/lib/course-outline'
 import type { LearnCourse } from '@/lib/learn-shelves'
 import type { PendingDecision, PendingDecisions } from '@/lib/pending-decisions'
@@ -82,6 +83,44 @@ export interface HomeRhythm {
   daysThisWeek: number | null
 }
 
+/** A última criação do Estúdio da pessoa ("Seu jogo em andamento", Início sem criança). */
+export interface HomeCreation {
+  itemId: string
+  name: string
+  /** Quando foi salva pela última vez (o relógio do editor). */
+  itemUpdatedAt: string
+}
+
+/** "No Mural": os jogos de adultos publicados no Mural nos últimos 7 dias. */
+export interface HomeMural {
+  /** Jogos publicados desde `since` (visíveis, sem os que esperam aprovação). */
+  novos: number
+  /** Há mais jogos novos do que a página lida (o número é "pelo menos"). */
+  mais: boolean
+  /** O início da janela (ISO): agora menos 7 dias. */
+  since: string
+}
+
+/** O recado mais novo da professora, só leitura. */
+export interface SchoolTeacherNote {
+  body: string
+  createdAt: string
+  /** A turma da atividade do recado ("5º ano B"). */
+  className: string
+}
+
+/** Uma criança no Início da família que só tem o acesso da escola. */
+export interface SchoolHomeChild {
+  id: string
+  name: string
+  photoUrl: string | null
+  school: SchoolFamilyChildView
+  /** A faixa (a cor do cabeçalho); `null` sem faixa conhecida. */
+  band: AgeBand | null
+  /** O recado mais novo da professora; `null` (lido) = nenhum recado ainda. */
+  recado: Read<SchoolTeacherNote | null>
+}
+
 export interface HomeData {
   kind: 'inicio'
   /** Os cursos do adulto (Meus cursos, modo estudo). A leitura é obrigatória: sem ela, erro. */
@@ -121,8 +160,17 @@ export interface HomeData {
   community: Read<HomeCommunityChannel | null>
   /** Sem criança e com vaga no plano: o cartão de cadastrar uma criança (a falha esconde). */
   vagaParaCrianca: boolean
+  /**
+   * Sem criança: a resposta das boas-vindas ("Primeiro: …"). `null` com criança, sem a leitura do
+   * Auth ou sem resposta: a linha sai.
+   */
+  boasVindas: FamilyWelcomeAudience | null
+  /** Sem criança: a última criação do Estúdio ("Seu jogo em andamento"). `null` com criança. */
+  criacao: Read<HomeCreation | null> | null
+  /** Sem criança: "No Mural", os jogos novos de adultos. `null` com criança. */
+  mural: Read<HomeMural> | null
   /** A família só com o acesso da escola (sem curso e sem plano): o Início da escola. */
-  escola: readonly SchoolFamilyChild[] | null
+  escola: readonly SchoolHomeChild[] | null
 }
 
 /** O que `readHome` devolve: o Início, a prévia de conteúdo ou a falha obrigatória dos cursos. */

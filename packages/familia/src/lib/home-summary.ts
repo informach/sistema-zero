@@ -111,3 +111,9 @@ export function dataDoDia(now: Date): string {
   const weekday = part('weekday').replace(/-feira$/, '')
   return `${weekday.charAt(0).toLocaleUpperCase('pt-BR')}${weekday.slice(1)}, ${part('day')} de ${part('month')}`
 }
+
+/** "Que bom te ver, Mariana" (o Início da família que só tem o acesso da escola). */
+export function queBomTeVer(apelido: string | null | undefined): string {
+  const name = apelido?.trim()
+  return `Que bom te ver${name ? `, ${name}` : ''}`
+}

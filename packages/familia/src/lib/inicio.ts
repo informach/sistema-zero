@@ -1,5 +1,9 @@
 import type { AgeBand } from '@sistemazero/core/age-bands'
 import type { ParentDashboard } from '@sistemazero/core/family-identity/parent-dashboard'
+import type {
+  SchoolFamilyActivityView,
+  SchoolFamilyChildView,
+} from '@sistemazero/core/institutions'
 import type { LiveCatalogView } from '@sistemazero/core/live'
 import type { ParentControls } from '@sistemazero/core/parent-controls'
 import { type ChildUsageView, formatUsageDuration } from '@sistemazero/core/usage-time'
@@ -414,4 +418,66 @@ export function proximosCursos(home: Capas & Pick<HomeData, 'tracks'>, limite = 
       ),
     )
   return out
+}
+
+/**
+ * "Minha lista" no Início sem criança (prancha InicioSemCrianca): as capas dos cursos guardados, na
+ * ordem da lista. A leitura que falhou não vira lista vazia: quem chama mostra a falha.
+ */
+export function minhaLista(home: Capas, limite = 3): CapaDeCurso[] {
+  if (home.savedCourses.state !== 'ok') return []
+  const { capa } = capasDe(home)
+  return home.savedCourses.value.slice(0, limite).map(capa)
+}
+
+// ── Sem criança ─────────────────────────────────────────────────────────────────────────────────
+
+/** "salvo ontem às 21h10", "salvo hoje às 9h", "salvo na sexta às 18h", "salvo em 9 de dezembro". */
+export function salvoEm(iso: string, now: Date, zone = ZONA): string | null {
+  const quando = naDia(iso, now, zone)
+  if (!quando) return null
+  if (quando.startsWith('em ')) return `salvo ${quando}`
+  return `salvo ${quando} às ${horaCurta(new Date(iso), zone)}`
+}
+
+// ── Só pela escola ──────────────────────────────────────────────────────────────────────────────
+
+type AtividadeDaEscola = SchoolFamilyActivityView
+
+/**
+ * As atividades da escola do bloco "Atividades da escola nesta semana": as recebidas nos últimos 7
+ * dias, as mais novas primeiro. Sem nenhuma nesta semana, as que ainda estão abertas (o título diz
+ * isso). Nada do que a criança fez: o serviço da escola não conta à família.
+ */
+export function atividadesDaEscola(
+  school: SchoolFamilyChildView,
+  now: Date,
+  limite = 4,
+): { titulo: string; atividades: AtividadeDaEscola[] } | null {
+  const all = school.enrollments
+    .flatMap((enrollment) => enrollment.activities)
+    .sort((a, b) => b.receivedAt.localeCompare(a.receivedAt))
+  const semana = all.filter((activity) => {
+    const at = Date.parse(activity.receivedAt)
+    return Number.isFinite(at) && at >= now.getTime() - SETE_DIAS && at <= now.getTime() + DIA
+  })
+  if (semana.length)
+    return { titulo: 'Atividades da escola nesta semana', atividades: semana.slice(0, limite) }
+  const abertas = all.filter((activity) => activity.status === 'ativa')
+  if (abertas.length)
+    return { titulo: 'Atividades abertas da escola', atividades: abertas.slice(0, limite) }
+  return null
+}
+
+/** "O Jardim Secreto · aula 2" ou "Biblioteca Escolar · Pizzaria das frações". */
+export function atividadeTitulo(activity: AtividadeDaEscola): string {
+  if (activity.kind === 'jornada_aula' && activity.number)
+    return `${activity.parentTitle} · aula ${activity.number}`
+  return `${activity.parentTitle} · ${activity.title}`
+}
+
+/** "Pedida hoje", "Pedida na segunda", "Pedida em 9 de dezembro". */
+export function atividadePedida(activity: AtividadeDaEscola, now: Date): string | null {
+  const quando = naDia(activity.receivedAt, now)
+  return quando ? `Pedida ${quando}` : null
 }
