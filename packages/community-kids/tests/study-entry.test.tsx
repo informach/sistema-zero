@@ -46,10 +46,11 @@ describe('entrada da criança', () => {
     await act(async () => {
       render(
         <StudentEntry
-          profiles={[
-            { ...profiles[0], expiresAt: '2027-01-01T03:00:00.000Z' },
-            { ...profiles[1], available: true, expiresAt: '2027-01-01T03:01:00.000Z' },
-          ]}
+          profiles={profiles.map((profile) => ({
+            ...profile,
+            available: true,
+            expiresAt: profile.id === profileId ? '2027-01-01T03:00:00Z' : '2027-01-01T03:01:00Z',
+          }))}
         />,
       )
     })
