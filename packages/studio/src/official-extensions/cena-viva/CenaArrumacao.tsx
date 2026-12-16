@@ -9,8 +9,8 @@ import { useStudioConfig } from '../../studio/config'
 import { useStudioExecution } from '../../studio/observation'
 import { cenaActorUsage, cenaStageOf } from './arrumacao'
 import { CENA_READY_ART, cenaReadyArt, cenaReadyArtOfKind, svgDataUrl } from './art'
+import { cenaAssetPicture } from './assetPicture'
 import { isCenaName } from './catalog'
-import { MOLDA_PIECE_ICON } from './icons'
 import { CENA_MAX_CAST } from './stage'
 
 /**
@@ -39,8 +39,7 @@ function figureOf(value: string, assets: readonly ProjectAsset[]): Figure {
   const ready = cenaReadyArt(value)
   if (ready) return { value, label: ready.label, src: svgDataUrl(ready.svg) }
   const asset = assets.find((item) => item.name === value)
-  if (asset?.kind === 'model3d') return { value, label: value, src: MOLDA_PIECE_ICON }
-  return { value, label: value, src: asset?.dataUrl ?? '' }
+  return { value, label: value, src: asset ? cenaAssetPicture(asset) : '' }
 }
 
 /** O que pode entrar em cena pelo +: os prontos, os desenhos do projeto e (na mesa) as peças. */
@@ -53,11 +52,11 @@ function candidates(assets: readonly ProjectAsset[], table: boolean): Figure[] {
     })),
     ...assets
       .filter((asset) => asset.kind === 'image' && !asset.scene && isCenaName(asset.name))
-      .map((asset) => ({ value: asset.name, label: asset.name, src: asset.dataUrl })),
+      .map((asset) => ({ value: asset.name, label: asset.name, src: cenaAssetPicture(asset) })),
     ...(table
       ? assets
           .filter((asset) => asset.kind === 'model3d' && isCenaName(asset.name))
-          .map((asset) => ({ value: asset.name, label: asset.name, src: MOLDA_PIECE_ICON }))
+          .map((asset) => ({ value: asset.name, label: asset.name, src: cenaAssetPicture(asset) }))
       : []),
   ]
 }

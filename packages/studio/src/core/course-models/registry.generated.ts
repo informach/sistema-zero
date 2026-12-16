@@ -251,6 +251,8 @@ export const COURSE_MODEL_LOADERS: Readonly<Record<string, () => Promise<{ defau
     import('./m-e45c4403e837872060f2a2e1f7872d0e2ae39cb3897bcb6dd0b91ea5d8de784e.generated'),
   ecff8f7cee580caa17e8075826c91e7d47155b29cbe6bdb7798d1af4af29f75b: () =>
     import('./m-ecff8f7cee580caa17e8075826c91e7d47155b29cbe6bdb7798d1af4af29f75b.generated'),
+  ed0fdf9e67a270603b1a890f389f2ab79231a02f65ebc504a4adeab6f58aedd0: () =>
+    import('./m-ed0fdf9e67a270603b1a890f389f2ab79231a02f65ebc504a4adeab6f58aedd0.generated'),
   ee5c95203cfc99f2a9eae16cec49bba991455f340aa2c13c9fa637cb55151530: () =>
     import('./m-ee5c95203cfc99f2a9eae16cec49bba991455f340aa2c13c9fa637cb55151530.generated'),
   eeb5ca402de6d4aa7d00e81511791cf2e59784e0613b5c2b2ec1ff82ea90c1a9: () =>

@@ -223,7 +223,7 @@ interface ProjectStore {
   createProjectFromIR: (
     name: string,
     ir: SZIRV2,
-    options?: { isCurrent(): boolean },
+    options?: { isCurrent(): boolean; assets?: readonly ProjectAsset[] },
   ) => Promise<Project>
   createPythonProject: (
     name: string,
@@ -836,7 +836,7 @@ export function createProjectStore(
         const scope = captureProjectStorageScope()
         const { buildProjectFromIR } = await import('../projects/projectFromIR')
         if (options && !options.isCurrent()) throw new Error('A criação foi cancelada.')
-        const p = buildProjectFromIR(sanitizeProjectName(name), ir)
+        const p = buildProjectFromIR(sanitizeProjectName(name), ir, { assets: options?.assets })
         await persistProject(p, {}, scope)
         assertProjectCreationScope(scope)
         return p

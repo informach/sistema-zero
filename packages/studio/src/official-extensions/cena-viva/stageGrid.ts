@@ -11,7 +11,13 @@ export const CENA_ROWS = 4
 
 export const CENA_DEFAULT_SCENE = 'pronta:praia'
 
-/** O personagem pronto que já está em cena (e escolhido) numa criação nova. */
-export const CENA_STARTER_ACTOR = 'pronta:gato'
+/**
+ * O personagem que já está em cena (e escolhido) numa criação nova: o Zappy (16/12/2026), um
+ * material do próprio projeto com este nome (`zappy.ts`: a folha 2D no palco, o modelo do
+ * Arquipélago na mesa 3D). O gato continua entre os personagens prontos.
+ */
+export const CENA_STARTER_ACTOR = 'zappy'
+/** O personagem pronto de reserva: a ideia do Pensa sem um "Quem" que o palco conheça. */
+export const CENA_READY_FALLBACK_ACTOR = 'pronta:gato'
 /** A casa onde ele começa: a primeira das casas livres do palco (`stage.ts`, `DEFAULT_CELLS`). */
 export const CENA_STARTER_CELL = { coluna: 1, linha: 2 } as const

@@ -4,6 +4,7 @@ import { attachHoldToHear } from '../../blockly/holdToHear'
 import { attachSnapFeedback } from '../../blockly/snapFeedback'
 import { attachTapToAdd, placeNewRoot } from '../../blockly/tapToAdd'
 import { speak as deviceSpeak, speechAvailable } from '../../core/deviceSpeech'
+import type { ProjectAsset } from '../../core/projectAssets'
 import { CENA_STAGE_DATA_KEY } from '../../official-extensions/cena-viva/areas'
 import { cenaReadyArt, svgDataUrl } from '../../official-extensions/cena-viva/art'
 import { CENA_DRAWERS, isCenaName } from '../../official-extensions/cena-viva/catalog'
@@ -16,6 +17,7 @@ import {
   isCenaHatType,
 } from '../../official-extensions/cena-viva/faisca'
 import { CENA_ICONS } from '../../official-extensions/cena-viva/icons'
+import { cenaActorPoseArt } from '../../official-extensions/cena-viva/pills'
 
 /**
  * O editor de blocos no jeito da faixa Faísca (C4), ligado na injeção do workspace:
@@ -237,8 +239,19 @@ export function attachCenaStarterGhost(
     if (chosen !== figureOf) {
       figureOf = chosen
       const art = typeof chosen === 'string' ? cenaReadyArt(chosen) : undefined
-      figure.hidden = !art
-      if (art) figure.src = svgDataUrl(art.svg)
+      // Um material do projeto (o Zappy de uma criação nova, um desenho do Pinta): a figura do
+      // 1º quadro, pelo mesmo resolvedor das pílulas.
+      const own =
+        !art && typeof chosen === 'string'
+          ? cenaActorPoseArt(
+              chosen,
+              1,
+              (workspace as { __szAssets?: () => ProjectAsset[] }).__szAssets?.() ?? [],
+            )
+          : null
+      const src = art ? svgDataUrl(art.svg) : own
+      figure.hidden = !src
+      if (src) figure.src = src
       else figure.removeAttribute('src')
     }
     const area = workspace.getMetricsManager().getAbsoluteMetrics()

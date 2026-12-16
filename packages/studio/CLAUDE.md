@@ -1,5 +1,32 @@
 # @sistemazero/studio
 
+## O Zappy é o personagem do começo da Cena Viva (16/12/2026)
+
+Decisões dela: "Zappy nos dois palcos" (o gato continua entre os personagens prontos) e "um Zappy
+só" (o mesmo modelo do Arquipélago).
+- **É um material do projeto, não arte pronta** (`CENA_STARTER_ACTOR = 'zappy'`, `cena-viva/zappy.ts`):
+  a criação nova nasce com o asset `zappy` (`cenaVivaStarterAssets(palco)`, passado por
+  `createProjectFromIR(…, {assets})` → `buildProjectFromIR`). Assim o motor não leva o Zappy e a
+  catraca do 2D (72.252, teto 73.150) não mudou. A reserva do Pensa sem "Quem" conhecido é
+  `CENA_READY_FALLBACK_ACTOR` (`pronta:gato`).
+- **2D**: folha SVG 512×256 com as duas poses do Zappy feliz do ediSVG (`zappyArt.ts`, sem import;
+  quadro 2 = "Trocar pose"). **3D**: o modelo da biblioteca dos cursos (`modelo-curso:<sha>`,
+  `courseModelStub`; o módulo `core/course-models/m-ed0fdf9e…generated.ts`), o MESMO `zappy.glb`
+  do Arquipélago: `__tests__/zappy.test.ts` compara o sha com o arquivo de lá. Trocou o GLB do
+  Arquipélago? Publique de novo na biblioteca (`scripts/course-models.ts`) e troque
+  `CENA_ZAPPY_MODEL_SHA`.
+- ⚠️ Todo import do Zappy passa pelo `art.ts` (reexporta `zappyArt.ts`): importar o `zappyArt`
+  direto criava um pedaço a mais e o `initialBundleBudget` (Blocos e Ponte, 20 arquivos) reprovava.
+- **A figura do material** (`assetPicture.ts`, `cenaAssetPicture`): o Zappy mostra a pose 1, a
+  folha mostra só o 1º quadro, outra peça do Molda o ícone. Usada no painel de arrumação, no
+  seletor de ator do bloco, no `cenaActorPoseArt` (Trocar pose e centro do Andar) e no "Começar"
+  fantasma.
+- **Mesa 3D** (`runtimeView3D.ts`): toda peça do Molda gira para a câmera (`AZIMUTH`, num grupo
+  próprio por fora do `fit`); sem isso o Zappy olhava para o lado e as asas ficavam de perfil.
+  Peça com os clipes `parado` e `voar` anima pelo `models.animator`: `voar` enquanto anda,
+  `parado` no lugar (o mixer é solto no `viewDispose`). Camada 3D maior; o 2D não mudou.
+- Playground: `?blocos=todos` dá o catálogo inteiro (sem ele, só o pacote essencial da faixa).
+
 ## Blocos, palco e Estúdio da Faísca no desenho do canvas "Cena Viva: blocos e palco redesenhados" (15/12/2026)
 
 Decisão dela: blocos, palco e o Estúdio inteiro iguais ao canvas, com tudo branco no bloco (figura e

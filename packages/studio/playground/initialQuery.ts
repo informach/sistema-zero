@@ -14,6 +14,9 @@ export const PLAYGROUND_PEDAGOGICAL_BAND = isAgeBand(band) ? band : null
 if (initialQuery.get('montagem') === 'inteira') setOnDemandMountingForTests(false)
 
 export const PLAYGROUND_DEMO_MISSION = initialQuery.get('missao')
+// `&blocos=todos`: a faixa sem o pacote essencial, com o catálogo inteiro da extensão (a foto de
+// todos os blocos para conferir). Sem o parâmetro, a faixa libera só o pacote essencial.
+export const PLAYGROUND_ALL_BLOCKS = initialQuery.get('blocos') === 'todos'
 export const E2E_AUTOSAVE_MS = Number(initialQuery.get('autosave-ms'))
 
 // `/aula?aula=<curso>/<aula>&bloco=<chave>`: monta o Estúdio de uma aula dos cursos gravados

@@ -40,6 +40,8 @@ export const cenaView3DSource = `
     getCamera: function () { return V.camera; }
   });
 
+  // O lado de onde a câmera olha a mesa (45 graus): as peças do Molda viram para ela.
+  var AZIMUTH = Math.PI / 4;
   function cellCenter(col, row) { return { x: col - COLS / 2 + 0.5, z: row - ROWS / 2 + 0.5 }; }
 
   // As cores das cenas prontas: as duas cores do chão em casas e a da borda (a prancha P2 é o campo).
@@ -150,7 +152,7 @@ export const cenaView3DSource = `
     // Câmera fixa, de cima e de lado (isométrica): a mesa inteira à vista, sem girar nem aproximar.
     var viewH = 4.9, viewW = viewH * W / H;
     V.camera = new THREE.OrthographicCamera(-viewW / 2, viewW / 2, viewH / 2, -viewH / 2, 0.1, 100);
-    var elevation = Math.PI / 6, azimuth = Math.PI / 4, distance = 30;
+    var elevation = Math.PI / 6, azimuth = AZIMUTH, distance = 30;
     V.camera.position.set(
       distance * Math.cos(elevation) * Math.sin(azimuth),
       distance * Math.sin(elevation),
@@ -333,7 +335,17 @@ export const cenaView3DSource = `
         models.fit(clone, hit, { mode: 'longest', anchor: 'floor', size: 0.9 });
         clone.traverse(function (node) { node.userData.szActor = a.quem; });
         it.model = clone;
-        it.root.add(clone);
+        // A peça olha para a câmera, como as figuras em pé (o Zappy com as asas à vista, não de
+        // perfil). O giro fica num grupo próprio: o encaixe do fit não sai do centro da casa.
+        var facing = new THREE.Group();
+        facing.rotation.y = AZIMUTH;
+        facing.add(clone);
+        it.root.add(facing);
+        // Uma peça com os movimentos parado e voar (o Zappy) bate as asas na mesa: parado no
+        // lugar, voar enquanto anda. Sem esses nomes, a peça fica como veio.
+        var anim = models.animator(clone, hit, { owner: 'o personagem "' + a.quem + '"' });
+        if (anim && hit.clipNames && hit.clipNames.indexOf('parado') >= 0) it.anim = anim;
+        else if (anim) anim.dispose();
         if (it.reserve) {
           it.root.remove(it.reserve);
           it.reserve.geometry.dispose();
@@ -352,6 +364,12 @@ export const cenaView3DSource = `
       it.root.add(it.sprite);
     }
     return it;
+  }
+  /** A peça tem este movimento? (sem o aviso do "não tem a animação"). */
+  function hasClip(it, clip) {
+    var list = it.anim.clips;
+    for (var i = 0; i < list.length; i++) if (list[i] && list[i].name === clip) return true;
+    return false;
   }
   function updateSprite(a, it) {
     if (!it.sprite) return;
@@ -441,6 +459,11 @@ export const cenaView3DSource = `
       it.root.visible = a.visible || P.parado || dragging;
       updateSprite(a, it);
       updateFace(a, it);
+      if (it.anim) {
+        var moving = a.dur > 0 && t - a.t0 < a.dur && hasClip(it, 'voar');
+        it.anim.play(moving ? 'voar' : 'parado');
+        it.anim.update(V.lastT ? Math.max(0, Math.min(0.1, (t - V.lastT) / 1000)) : 0);
+      }
       if (it.face && !it.face.userData.szPainted) it.face.userData.szPainted = it.face.userData.szPaint();
       // Apagada, a cena escurece e as figuras ficam na sombra, ainda à vista; escondido e parado,
       // a figura aparece clarinha para a criança poder arrastar.
@@ -450,6 +473,7 @@ export const cenaView3DSource = `
         it.sprite.material.opacity = opacity;
       }
     });
+    V.lastT = t;
     var chosen = P.parado && !P.drag && P.actors[P.escolhido];
     V.ring.visible = !!chosen;
     if (chosen) {
@@ -558,6 +582,7 @@ export const cenaView3DSource = `
     if (V.cancelRecovery) V.cancelRecovery();
     window.removeEventListener('resize', placeOverlay);
     if (V.observer) V.observer.disconnect();
+    Object.keys(V.items).forEach(function (key) { if (V.items[key].anim) V.items[key].anim.dispose(); });
     try { models.cancelAll(); models.disposeAll(); } catch (e) { /* já descartado */ }
     Object.keys(pictures).forEach(function (key) { if (pictures[key].texture) pictures[key].texture.dispose(); });
     if (V.scene) {

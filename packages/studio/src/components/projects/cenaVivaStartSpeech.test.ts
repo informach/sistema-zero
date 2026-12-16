@@ -24,8 +24,11 @@ test('a janela da nova criação é leve: nada do catálogo, do codec nem da IR 
   // As duas folhas não importam nada além da arte pura do core (desde 15/12/2026 as artes moram
   // em `@sistemazero/core/cena-art`, que o Pensa também lê; ela também não importa nada).
   expect(imports(read('../../official-extensions/cena-viva/stageGrid.ts'))).toEqual([])
+  // O Zappy da figura (16/12/2026): só o desenho, sem o material do projeto (`zappy.ts`).
+  expect(imports(read('../../official-extensions/cena-viva/zappyArt.ts'))).toEqual([])
   expect(imports(read('../../official-extensions/cena-viva/art.ts'))).toEqual([
     '@sistemazero/core/cena-art',
+    './zappyArt',
   ])
   expect(imports(read('../../../../core/src/cena-art/index.ts'))).toEqual([])
   expect(imports(read('cenaVivaStartSpeech.ts'))).toEqual(['../../core/deviceSpeech'])

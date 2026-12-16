@@ -592,10 +592,10 @@ export function ProjectList({
           scope.signal,
         )
       if (!current()) return
+      const cenaStarter =
+        opts?.kind === 'cena-viva' ? await import('../official-extensions/cena-viva/starter') : null
       const starter =
-        opts?.kind === 'cena-viva'
-          ? (await import('../official-extensions/cena-viva/starter')).cenaVivaStarterIR(opts.palco)
-          : null
+        cenaStarter && opts?.kind === 'cena-viva' ? cenaStarter.cenaVivaStarterIR(opts.palco) : null
       if (starter && creationPresentation.current.grantedBlockIds !== undefined) {
         const { unavailableJavaScriptStarterBlocksFromIR } = await import('./projectFromIR')
         if (
@@ -616,7 +616,14 @@ export function ProjectList({
             ? await createProProject(name, opts.templateId, { isCurrent: current })
             : starter
               ? // A Cena Viva já nasce com o palco escolhido nos dados do projeto.
-                await createProjectFromIR(name, starter, { isCurrent: current })
+                // e com o Zappy (a folha 2D ou o modelo 3D) entre os materiais.
+                await createProjectFromIR(name, starter, {
+                  isCurrent: current,
+                  assets:
+                    cenaStarter && opts?.kind === 'cena-viva'
+                      ? cenaStarter.cenaVivaStarterAssets(opts.palco)
+                      : undefined,
+                })
               : // O ponto de partida manda (D5: "Em branco" = nenhuma extensão); sem ele, o padrão
                 // do host de antes.
                 await createProject(

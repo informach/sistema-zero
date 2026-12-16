@@ -12,7 +12,7 @@ import * as Blockly from 'blockly/core'
 import { FieldActorPicker } from '../../blockly/fields/FieldActorPicker'
 import { speak, speechAvailable } from '../../core/deviceSpeech'
 import type { ProjectAsset } from '../../core/projectAssets'
-import { cenaReadyArt, svgDataUrl } from './art'
+import { CENA_ZAPPY_POSES, cenaReadyArt, isCenaZappyModel, svgDataUrl } from './art'
 import { CENA_DRAWERS, cenaEntryOfBlock } from './catalog'
 import { CENA_BELLS, CENA_DOTS, CENA_ICONS, CENA_STAR_COUNTS, MOLDA_PIECE_ICON } from './icons'
 
@@ -471,6 +471,12 @@ export function cenaActorPoseArt(
   }
   const asset = assets.find((item) => item.name === who)
   if (!asset) return null
+  // O Zappy da mesa 3D: as duas poses do desenho dele, como uma arte pronta.
+  if (isCenaZappyModel(asset))
+    return svg(
+      48,
+      `<g transform="translate(4 4)">${actorPicture(svgDataUrl(CENA_ZAPPY_POSES[pose === 2 ? 1 : 0]))}</g>`,
+    )
   if (asset.kind === 'model3d') return MOLDA_PIECE_ICON
   if (asset.kind !== 'image' || !asset.dataUrl) return null
   const { width, height } = asset

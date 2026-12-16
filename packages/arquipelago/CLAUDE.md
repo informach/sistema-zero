@@ -1,5 +1,19 @@
 # CLAUDE.md — @sistemazero/arquipelago
 
+## O Zappy feito do desenho oficial do ediSVG (16/12/2026)
+
+Pedido dela: um Zappy só, o mesmo do 2D, no jogo e na mesa 3D da Cena Viva. `arte/zappy/zappy.py`
+monta o modelo a partir de `arte/zappy/zappy-desenho.svg` (o Zappy feliz do ediSVG, achatado; lido
+por `arte/zappy/desenho.py`): cada forma do desenho vira uma peça (volumes que seguem o contorno,
+rosto pintado por cima da cabeça, tubos com a grossura do traço).
+- O contrato não mudou: raiz `zappy`, `zappy-corpo`, asas `asa-{frente|tras}-{direita|esquerda}`,
+  faixas `voar` e `parado`, material `luz`. ⚠️ A `luz` agora é a BARRIGA, na frente e embaixo do
+  tórax: `BUNDA` em `personagem/zappy.tsx` foi para `[0, -0.14, -0.05]` (luz e halo).
+- As asas são as folhas do desenho, soltas nas costas, com a raiz encostada no corpo (pedido dela:
+  "a asa tem que nascer encostada no zappy"). O script confere em todos os quadros das duas
+  animações que nenhuma asa entra no corpo e para sem gravar se entrar.
+- 11.368 triângulos, 251 KB (o antigo tinha 75 KB; o bpy do PyPI não traz Draco nem meshopt).
+
 ## Construir com as peças do Meu quarto (01/12/2026)
 
 Proposta aprovada "Montar o quarto" (https://claude.ai/artifact/BQjvY3KHCGJxvEVcws6Enu). Dentro da
@@ -941,8 +955,9 @@ decisões da dona: Canvas `https://claude.ai/artifact/5eNo1oqsndxmV6MPLxaz1W` e 
   resultado do percurso).
 - `assets/`: arquivos importados como arquivo (o Bun copia com hash para `dist/cliente/`). Resolva
   sempre com `new URL(caminho, import.meta.url)`: o caminho é relativo à pasta do cliente, não à
-  página. O Zappy (`assets/zappy.glb`, animações `voar` e `parado`, material `luz` na bunda) sai
-  de `arte/zappy/zappy.py` (Blender sem tela, o mesmo `bpy` das peças do quarto).
+  página. O Zappy (`assets/zappy.glb`, animações `voar` e `parado`, material `luz` na barriga) sai
+  de `arte/zappy/zappy.py` (Blender sem tela, o mesmo `bpy` das peças do quarto), a partir do
+  desenho do ediSVG (`arte/zappy/zappy-desenho.svg`).
 - `assets/mundo/`: o mundo feito no Blender (chão, árvores, casa, horta, bancada, farol, píer,
   pontes e ilhas do anel), um script por peça em `arte/mundo/` (`build_all.py`, nós e materiais
   no README de lá). `mundo/modelos.tsx` carrega; cada peça mostra a forma simples do código até o
