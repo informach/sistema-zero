@@ -148,6 +148,13 @@ const INSTRUMENTO: Record<TrilhoTool, ReactNode> = {
     </>
   ),
   escolher: <path d="M5 3l14 7-6 2-2 6z" />,
+  // O Pegar cor do Construtor (o conta-gotas do canvas).
+  pegar: (
+    <>
+      <path d="M14 4l6 6" />
+      <path d="M12 6l6 6-9 9H3v-6z" />
+    </>
+  ),
   mexer: (
     <>
       <path d="M12 3v18M3 12h18" />

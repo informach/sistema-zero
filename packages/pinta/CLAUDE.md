@@ -42,6 +42,89 @@ o host mande; o `FaiscaVectorEditor` (Faísca/Explorador) nunca lê a moldura.
   abre e fecha, o lápis renomeia e grava, os estados de guardar, sem moldura a `.pin-bar`) e
   `lesson/pintaLessonFrame.test.tsx` (a aula ignora a moldura).
 
+## O Pinta do Construtor (17/12/2026, prancha 2 do canvas "Pinta e Molda para o Construtor")
+
+Plano: `~/.claude/plans/cantinho-do-adulto-fica-quirky-peach.md` (§2). O personagem e o cenário
+VETORIAIS do Construtor (9–10) abrem no MESMO `FaiscaVectorEditor`, com `band="construtor"`. O
+`EditorScreen` escolhe a faixa EXATA (`faixaDoEditor`): `construtor` só fora da aula, só com
+`CONSTRUTOR_FORMATO.grava` (`@sistemazero/core/creations/named-versions`, o passo B do rollout) e
+só em `vector-sprite`/`vector-background` (as peças vetoriais seguem no comum). Pixel, mapa, aula
+e o Inventor seguem no editor comum. Nunca `creatorBandLayout` nem `creatorBandDeProjeto`.
+
+- **Régua**: a raiz leva `.pin-faisca--explorador` (a arrumação compacta) e `.pin-faisca--construtor`
+  (fim do `pinta.css`): toque 52, item de lista 44 (`--pfx-lista`), raio 16, degrau 4, trilho 104
+  com instrumentos de 88 x 66, coluna 300. As peças novas são `.pin-construtor-*`.
+- **Barra**: Voltar, miniatura, nome e "Guardado", Desfazer, Refazer, Plano, Versões, Apoios,
+  "Como fazer" (o `askHelp` do host, o mesmo link da Faísca) e Conferir no lugar do "Pronto!".
+  Os painéis (`ConstrutorPaineis.tsx`) são cartões por cima da tela, um por vez, com Fechar e Esc.
+- ⭐ **Reenvio ao Estúdio em TODA faixa**: a tela da faixa não monta o `EditorTopbar`, então o
+  `useStudioResync` passou a ser montado no `FaiscaVectorEditor` (Faísca, Explorador e Construtor).
+  Antes um desenho da Faísca/Explorador já levado a um jogo não chegava ao jogo depois de mudar.
+- **Trilho** (`CONSTRUTOR_TOOLS`, `construtorToolFor`): Escolher `select` (abre nele, com o desenho
+  todo escolhido), Lápis `brush`, Linha `line`, Formas (a ferramenta de ARRASTAR da forma:
+  `rect`/`ellipse`/`polygon` de 3 lados/`star`; Cheia, Contorno ou Os dois pelo `adoptStyle`),
+  Balde `fill` (O fundo ou O contorno: `VectorStage baldePinta`), Apagar `eraser` (só alcança a
+  camada escolhida: `VectorStage onlyGroup`) e Pegar cor `picker` (até 4 "cores do projeto").
+  Na primeira sincronização o escopo segue o trilho (o escopo nasce no pincel).
+- **Escolher** (`ConstrutorEscolher.tsx`): a etiqueta "Escolhido: o desenho todo (N camadas)",
+  "só a camada X" ou "N formas" (`alvoDaSelecao`), com a troca num toque. O desenho todo são as
+  formas visíveis e destrancadas (`idsDoDesenhoTodo`); a camada é o grupo. Três jeitos, um por
+  vez: Mover (passo fixo `passoDeMover` = lado menor / 20, pelo `nudgeSelected`, agora no contexto
+  do escopo), Tamanho (Menor/Maior, `PASSO_DE_TAMANHO` 1,25 em volta do centro) e Girar (⅛ ↺/↻ =
+  `rotateShapesAround` ±45°, Espelhar e De ponta pelo `flipSelected`). Camada travada (ou, no
+  desenho todo, qualquer travada) recusa com frase. Copiar põe a cópia numa camada NOVA (um grupo
+  novo) e deixa a seleção no original; Tirar no desenho todo só explica. A alça de girar para a
+  cada 45° só com o MOUSE (`VectorStage rotationSnap`, `pointerType`).
+- **Original**: o retrato do escolhido antes da PRIMEIRA mudança (a chave é quadro + ids) aparece
+  tracejado em roxo pelo `VectorStage overlay`, só de vista.
+- ⭐ **Prever** (`prever.ts`, puro; apoio ligado ao abrir): antes de ⅛, Espelhar e Maior, o cartão
+  na folha pergunta (2–3 respostas + "Não sei, mostra") e só depois aplica; o Zappy compara
+  (`falaDepois`). O desenho não tem "cabeça": a régua são duas setas do escolhido, a PARTE DE
+  CIMA e a FRENTE (`Orientacao`), giradas/espelhadas a cada mudança, então a pergunta seguinte
+  conta os giros de antes. Maior: `cabeDepoisDeCrescer` pela caixa. De ponta e Menor não perguntam.
+- ⭐ **Camadas** (`camadas.ts` puro + `ConstrutorCamadas.tsx`; até 6): a camada é o GRUPO
+  (`groupId` = `PintaVectorLayer.id`), o nome e o cadeado moram em `vectorLayers` (ordem = do fundo
+  para a frente), o olho é o `hidden` das formas. Desenho sem `vectorLayers` mostra um grupo por
+  linha, "Camada N", e a lista só é GRAVADA por uma ação (nome, olho, cadeado, Subir/Descer,
+  Tirar, Nova). Toda ação vale para todos os quadros de todas as animações num commit
+  (`acaoNasCamadas`, molde do `withAnimation`); a ordem reordena cada quadro por "vagas" (as soltas
+  ficam no lugar). A travada não sai; a única fica. A escolhida recebe as formas novas
+  (`setNewShapesGroupId`). Formas soltas (sem grupo) não são camada e ficam onde estão.
+- **Quadros** (`ConstrutorQuadros.tsx`, só personagem): até 8, o novo copia o ÚLTIMO; várias
+  animações (lista, nome digitado, "Nova animação"); "O que muda" escolhido (as camadas, o lugar, o
+  tamanho, a pose); Papel de seda (`onion`, ligado ao abrir); Velocidade em palavras (Devagar 4,
+  Normal 8, Rápido 12 fps); Ver mexer (`ExploradorTocador`; "menos movimento" mostra o seguinte).
+- **Ver no cenário**: escolhe um cenário VETORIAL da própria galeria (os do mesmo `projectRef`
+  primeiro) e o desenha atrás (`VectorStage behind`, cobrindo a folha); no cenário o botão vira
+  "Ver com o personagem" (o personagem na frente, do tamanho de verdade). Nunca entra no documento.
+- **Plano**: as partes vêm de `PintaHostAdapter.planParts` (o host passa os `assetSlots` da missão
+  do Pensa) ou a criança escreve; Fazer → Fazendo → Feito.
+- **Versões** (`core/vectorVersions.ts`, do formato): nome, Guardar versão, "N de 12", Comparar
+  (o retrato ao lado da folha) e "Voltar a esta" (guarda "Antes de voltar a …"). Embaixo, "Fazer
+  imagem para mostrar" (PNG do quadro pelo `vectorPngDataUrl` + `onImageExported('png')`) e
+  "Baixar arquivo" (o `.pinta.json` editável pelo `workshopAssetBundleToJson`, o do Baixar).
+- **Conferir**: a ferramenta marca camadas com nome, versão guardada HOJE e (personagem) "a
+  animação volta ao começo" (`animacaoVoltaAoComeco`: em toda animação de 2+ quadros, o centro do
+  que aparece no último fica a até 1/8 do lado menor do centro do primeiro; uma pose passa). A
+  criança marca o contraste no cenário e "alguém de fora entendeu". A prévia mostra o desenho no
+  cenário escolhido, do tamanho do jogo. Tudo marcado e com `projectRef` + `sendToStudio`: "Usar
+  no jogo" (flush, `buildStudioMapBundle`, `sendToStudio`).
+- ⭐ **Neste aparelho, sem formato novo** (`construtor.ts`, `localStorage`):
+  `sz:pinta:cores-projeto:<projectRef.id|asset.id>`, `sz:pinta:plano:<assetId>`,
+  `sz:pinta:conferir:<assetId>` e `sz:pinta:o-que-muda:<assetId>` (por animação).
+- **Galeria do Construtor** (faixa exata e `grava`): saem Trazer foto, Trazer de volta e Trazer
+  mapa; Selecionar e Baixar tudo ficam. O Inventor (mesma galeria) não muda.
+- **Frases**: `COPY.construtor` (as do canvas; o "herói" virou "o desenho" e o "braço", a camada).
+  ⚠️ Gerado: regenerar o `regionPlayer.generated.ts` (o `COPY` inteiro vai nele).
+
+Testes: `editor/faisca/construtorEditorUi.test.tsx` (portão com `grava` ligado e desligado,
+Inventor e aula no comum, galeria; Escolher com alvo e três jeitos; ⅛ = 45° com o Prever; a alça
+com ímã; Copiar; camadas em todos os quadros com um Desfazer; Nova camada recebendo formas;
+Quadros; Ver no cenário fora do documento; Plano; Versões; imagem e arquivo; Conferir e Usar no
+jogo; o reenvio ligado), `faisca/camadas.test.ts` e `faisca/prever.test.ts` (puros). Ajustados:
+`pedagogicalPresentationUi.test.tsx` e `vector/faiscaVector.test.tsx` (o vetor da caixa comum
+passou do Construtor para o Inventor).
+
 ## O Pinta do Explorador (17/12/2026, prancha 2 do canvas do Explorador)
 
 Plano: `~/.claude/plans/cantinho-do-adulto-fica-quirky-peach.md` (§1). O vetor do Explorador

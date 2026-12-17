@@ -11,13 +11,22 @@ import type { VectorTool } from '../vector/vectorTools'
 import type { FaiscaForma } from './pecas'
 
 /** As faixas com editor próprio. Compare a faixa EXATA, nunca o `creatorBandLayout`. */
-export type FaixaDoEditor = 'faisca' | 'explorador'
+export type FaixaDoEditor = 'faisca' | 'explorador' | 'construtor'
 
 export type FaiscaTool = 'lapis' | 'balde' | 'formas' | 'pecas' | 'mexer' | 'apagar'
 /** O trilho do Explorador: sem Peças, com a Linha, e o Mexer vira Escolher. */
 export type ExploradorTool = 'lapis' | 'linha' | 'formas' | 'balde' | 'escolher' | 'apagar'
-/** Um instrumento de qualquer dos dois trilhos. */
-export type TrilhoTool = FaiscaTool | ExploradorTool
+/** O trilho do Construtor (17/12/2026): Escolher primeiro, com a Linha e o Pegar cor. */
+export type ConstrutorTool =
+  | 'escolher'
+  | 'lapis'
+  | 'linha'
+  | 'formas'
+  | 'balde'
+  | 'apagar'
+  | 'pegar'
+/** Um instrumento de qualquer dos três trilhos. */
+export type TrilhoTool = FaiscaTool | ExploradorTool | ConstrutorTool
 
 export interface TrilhoToolInfo<T extends TrilhoTool = TrilhoTool> {
   id: T
@@ -143,8 +152,81 @@ export function exploradorToolFor(tool: VectorTool, current: TrilhoTool): Explor
   return null
 }
 
+/**
+ * O trilho do Construtor, na ordem do canvas. Abre em Escolher. As Formas ligam a ferramenta de
+ * arrastar da forma escolhida (`rect` de partida; o instrumento troca para `ellipse`, `polygon` ou
+ * `star`), e o Pegar cor é o conta-gotas do escopo.
+ */
+export const CONSTRUTOR_TOOLS: readonly TrilhoToolInfo<ConstrutorTool>[] = [
+  {
+    id: 'escolher',
+    label: COPY.construtor.tool.escolher,
+    tile: '#6D3BF5',
+    ink: '#FFFFFF',
+    vectorTool: 'select',
+  },
+  {
+    id: 'lapis',
+    label: COPY.construtor.tool.lapis,
+    tile: '#1B5CF3',
+    ink: '#FFFFFF',
+    vectorTool: 'brush',
+  },
+  {
+    id: 'linha',
+    label: COPY.construtor.tool.linha,
+    tile: '#0E7C86',
+    ink: '#FFFFFF',
+    vectorTool: 'line',
+  },
+  {
+    id: 'formas',
+    label: COPY.construtor.tool.formas,
+    tile: '#FFC02E',
+    ink: '#0F1A33',
+    vectorTool: 'rect',
+  },
+  {
+    id: 'balde',
+    label: COPY.construtor.tool.balde,
+    tile: '#0B7A54',
+    ink: '#FFFFFF',
+    vectorTool: 'fill',
+  },
+  {
+    id: 'apagar',
+    label: COPY.construtor.tool.apagar,
+    tile: '#B55A00',
+    ink: '#FFFFFF',
+    vectorTool: 'eraser',
+  },
+  {
+    id: 'pegar',
+    label: COPY.construtor.tool.pegar,
+    tile: '#C8246F',
+    ink: '#FFFFFF',
+    vectorTool: 'picker',
+  },
+]
+
+/** As ferramentas do escopo que são "uma forma de arrastar" (o instrumento Formas). */
+export const CONSTRUTOR_SHAPE_TOOLS: readonly VectorTool[] = ['rect', 'ellipse', 'polygon', 'star']
+
+/** O instrumento do Construtor que corresponde a uma ferramenta do escopo. */
+export function construtorToolFor(tool: VectorTool): ConstrutorTool | null {
+  if (tool === 'select') return 'escolher'
+  if (tool === 'brush') return 'lapis'
+  if (tool === 'line') return 'linha'
+  if (CONSTRUTOR_SHAPE_TOOLS.includes(tool)) return 'formas'
+  if (tool === 'fill') return 'balde'
+  if (tool === 'eraser') return 'apagar'
+  if (tool === 'picker') return 'pegar'
+  return null
+}
+
 /** O trilho da faixa. */
 export function toolsDaFaixa(band: FaixaDoEditor): readonly TrilhoToolInfo[] {
+  if (band === 'construtor') return CONSTRUTOR_TOOLS
   return band === 'explorador' ? EXPLORADOR_TOOLS : FAISCA_TOOLS
 }
 
@@ -154,6 +236,7 @@ export function trilhoToolFor(
   tool: VectorTool,
   current: TrilhoTool,
 ): TrilhoTool | null {
+  if (band === 'construtor') return construtorToolFor(tool)
   if (band === 'explorador') return exploradorToolFor(tool, current)
   return faiscaToolFor(tool, current as FaiscaTool)
 }
@@ -207,6 +290,14 @@ export const FAISCA_THICKNESS: readonly FaiscaThickness[] = [
 
 /** O médio: a grossura com que o Lápis abre. */
 export const FAISCA_START_WIDTH = 8
+
+/** As quatro grossuras do Construtor (as bolinhas do canvas: 8, 14, 22 e 30 px). Abre na Média. */
+export const CONSTRUTOR_THICKNESS: readonly FaiscaThickness[] = [
+  { label: COPY.construtor.grossuras.fina, dot: 8, width: 3 },
+  { label: COPY.construtor.grossuras.media, dot: 14, width: 6 },
+  { label: COPY.construtor.grossuras.grossa, dot: 22, width: 10 },
+  { label: COPY.construtor.grossuras.bemGrossa, dot: 30, width: 16 },
+]
 
 /** As grossuras do Explorador (as bolinhas do canvas: 10, 20 e 34 px). Abre no Médio, 8. */
 export const EXPLORADOR_THICKNESS: readonly FaiscaThickness[] = [

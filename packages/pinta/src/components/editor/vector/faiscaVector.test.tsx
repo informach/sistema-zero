@@ -48,14 +48,14 @@ test('na Faísca o vetor abre no editor da faixa: Lápis, Balde e Apagar no tril
 })
 
 test('fora da Faísca o trilho vetorial não ganha Borracha nem Balde', async () => {
-  // Desde 17/12/2026 o vetor do Explorador também abre no editor da faixa (com o Balde e o
-  // Apagar no trilho); a caixa comum fica com o Construtor em diante.
+  // Desde 17/12/2026 o vetor do Explorador e o do Construtor também abrem no editor da faixa (com
+  // o Balde e o Apagar no trilho); a caixa comum fica com o Inventor em diante.
   const asset = createVectorSpriteAsset({ name: 'outra-faixa', frameSize: 32 })
   render(
     <PintaApp
       persistence={createMemoryPersistence([asset])}
       adapter={{
-        presentation: creatorPedagogicalPresentation('pinta', 'construtor'),
+        presentation: creatorPedagogicalPresentation('pinta', 'inventor'),
         initialAssetId: asset.id,
       }}
     />,
@@ -126,13 +126,13 @@ test('na aula do Explorador as Partes só aparecem quando a criança as abre em 
   await waitFor(() => expect(partes()).toBe(false))
 })
 
-test('fora do Explorador as camadas continuam na coluna, sem o botão Partes', async () => {
+test('do Inventor em diante as camadas continuam na coluna, sem o botão Partes', async () => {
   const asset = comUmaForma()
   render(
     <PintaApp
       persistence={createMemoryPersistence([asset])}
       adapter={{
-        presentation: creatorPedagogicalPresentation('pinta', 'construtor'),
+        presentation: creatorPedagogicalPresentation('pinta', 'inventor'),
         initialAssetId: asset.id,
       }}
     />,
