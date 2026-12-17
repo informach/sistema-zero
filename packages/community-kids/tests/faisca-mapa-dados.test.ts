@@ -1,5 +1,9 @@
 import { expect, test } from 'bun:test'
-import { EXPLORADOR_BASICO_STOPS, FAISCA_TRAILS } from '@sistemazero/core/activity-games'
+import {
+  EXPLORADOR_BASICO_STOPS,
+  EXPLORADOR_INTERMEDIARIO_STOPS,
+  FAISCA_TRAILS,
+} from '@sistemazero/core/activity-games'
 import {
   type Acampamento,
   desenhoDaExpedicao,
@@ -46,10 +50,18 @@ for (const { nivel, paradas } of TRILHAS) {
 }
 
 // O mapa da expedição (Explorador · Básico): as paradas vêm da trilha do catálogo.
+// O Intermediário usa o mesmo mapa; no celular, uma fileira por acampamento (canvas do Intermediário).
 const acampamentos = EXPLORADOR_BASICO_STOPS.map((stop) => stop.island as Acampamento)
-for (const largura of [360, 820, 1440]) {
-  test(`expedição de ${largura}px: todas as paradas, rótulos e o Dedé cabem no mapa`, () => {
-    const mapa = desenhoDaExpedicao(largura, acampamentos)
+for (const [level, largura] of [
+  ['basico', 360],
+  ['basico', 820],
+  ['basico', 1440],
+  ['intermediario', 360],
+  ['intermediario', 820],
+  ['intermediario', 1440],
+] as const) {
+  test(`expedição ${level} de ${largura}px: todas as paradas, rótulos e o Dedé cabem no mapa`, () => {
+    const mapa = desenhoDaExpedicao(largura, acampamentos, level)
     expect(mapa.paradas).toHaveLength(EXPLORADOR_BASICO_STOPS.length)
     const meio = mapa.parada / 2
     for (const parada of mapa.paradas) {
@@ -112,4 +124,20 @@ test('a Educação financeira tem fundo, nome, ícones e as cinco ilhas da legen
   ])
   expect(ilhaCurta('basico', 'desafio')).toBe('Desafio 3D')
   expect(ilhaCurta('financas-basico', 4)).toBe('Ilha 4 · Planejar')
+})
+
+test('expedição Intermediário no celular: uma fileira por acampamento e paradas de 56 px', () => {
+  const doIntermediario = EXPLORADOR_INTERMEDIARIO_STOPS.map((stop) => stop.island as Acampamento)
+  const mapa = desenhoDaExpedicao(360, doIntermediario, 'intermediario')
+  expect(mapa.parada).toBe(56)
+  const fileiras = new Map<number, Set<Acampamento>>()
+  mapa.paradas.forEach((parada, index) => {
+    const acampamento = doIntermediario[index] as Acampamento
+    fileiras.set(parada.y, (fileiras.get(parada.y) ?? new Set()).add(acampamento))
+  })
+  // Cinco fileiras (4, 4, 4, 4 e 2 paradas), cada uma de um acampamento só.
+  expect(fileiras.size).toBe(5)
+  for (const deUma of fileiras.values()) expect(deUma.size).toBe(1)
+  // E o Básico continua com 2 paradas por fileira no celular.
+  expect(new Set(desenhoDaExpedicao(360, acampamentos).paradas.map((p) => p.y)).size).toBe(9)
 })

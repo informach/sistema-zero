@@ -89,3 +89,25 @@ export function defineExplorador<C extends z.ZodType, P extends z.ZodType, S ext
 ): ExploradorLogica<z.infer<C>, z.infer<P>, z.infer<S>> {
   return logica
 }
+
+// ── Peças do Intermediário (canvas de 16/12/2026: cada jogo junta duas ideias e pede um passo a mais) ──
+
+/**
+ * A placa “conferir”: o Dedé ou a Debinha dá uma resposta e a criança diz se está certa. Fica na
+ * config (é pública: a afirmação faz parte do enunciado). Não se chama `claim` de propósito: a
+ * placa do Zappy do Faísca Avançado usa o estado da rodada; aqui o veredito vai na jogada.
+ */
+export const xplaca = z
+  .strictObject({ quem: z.enum(['dede', 'debinha']), texto: xshortText })
+  .readonly()
+/** O que a criança respondeu à placa: “Está certo”, “Não está” ou ainda nada. */
+export const xveredito = z.enum(['certo', 'errado']).nullable()
+
+/** “Está certo” acabou de ser tocado: decide e o avaliador devolve o porquê (o erro típico). */
+export const xconcordou = (
+  before: Readonly<{ veredito?: 'certo' | 'errado' | null }>,
+  after: Readonly<{ veredito?: 'certo' | 'errado' | null }>,
+) => after.veredito === 'certo' && before.veredito !== 'certo'
+
+/** Achar todos / dois jeitos: a lista guardada na jogada (cada item é a chave do achado). */
+export const xachados = z.array(z.string().trim().min(1).max(60)).max(24).refine(xunique).readonly()

@@ -527,7 +527,11 @@ test('jogo do Explorador: as rodadas prontas do catálogo carregam, valem e o ca
       ...editor.container.querySelectorAll<HTMLOptGroupElement>(
         '#interaction-faisca-round optgroup',
       ),
-    ].filter((grupo) => grupo.label.startsWith('Explorador '))
+    ].filter(
+      (grupo) =>
+        grupo.label.startsWith('Explorador ') &&
+        !grupo.label.startsWith('Explorador Intermediário'),
+    )
     expect(grupos.map((grupo) => grupo.label)).toEqual(
       EXPLORADOR_BASICO_ACTIVITIES.map(
         (activity) => `Explorador ${activity.number}. ${activity.title}`,
@@ -548,7 +552,15 @@ test('jogo do Explorador: as rodadas prontas do catálogo carregam, valem e o ca
         // O brinquedo vem da rodada pronta: o aviso do Explorador aparece.
         expect(editor.container.textContent).toContain('Brincadeira do Explorador')
         if (value.kind !== 'faisca_game') throw new Error('jogo esperado')
-        expect(cardKindsFor(value.config)).toEqual(['numero', 'forma', 'seta', 'dia', 'peca'])
+        expect(cardKindsFor(value.config)).toEqual([
+          'numero',
+          'forma',
+          'seta',
+          'dia',
+          'peca',
+          'figura',
+          'folha',
+        ])
         rodadas++
       }
     expect(rodadas).toBe(EXPLORADOR_BASICO_ACTIVITIES.length * 3)
@@ -557,6 +569,44 @@ test('jogo do Explorador: as rodadas prontas do catálogo carregam, valem e o ca
     if (!ninhos) throw new Error('rodada da Faísca ausente')
     expect(cardKindsFor(ninhos)).not.toContain('forma')
     expect(cardKindsFor(ninhos)).not.toContain('seta')
+  } finally {
+    await editor.close()
+  }
+})
+
+test('jogo do Explorador Intermediário: as 54 rodadas prontas do catálogo carregam e valem', async () => {
+  const { EXPLORADOR_INTERMEDIARIO_ACTIVITIES } = await import(
+    '@sistemazero/core/activity-games/catalog-explorador-intermediario'
+  )
+  const editor = await mount(template('explicar-caminho'))
+  try {
+    await editor.change('interaction-kind', 'faisca_game')
+    const grupos = [
+      ...editor.container.querySelectorAll<HTMLOptGroupElement>(
+        '#interaction-faisca-round optgroup',
+      ),
+    ].filter((grupo) => grupo.label.startsWith('Explorador Intermediário'))
+    expect(grupos.map((grupo) => grupo.label)).toEqual(
+      EXPLORADOR_INTERMEDIARIO_ACTIVITIES.map(
+        (activity) => `Explorador Intermediário ${activity.number}. ${activity.title}`,
+      ),
+    )
+    let rodadas = 0
+    for (const activity of EXPLORADOR_INTERMEDIARIO_ACTIVITIES)
+      for (const [index, round] of activity.rounds.entries()) {
+        await editor.change('interaction-faisca-round', `exi-${activity.number}-${index + 1}`)
+        const value = editor.value()
+        expect(value).toMatchObject({
+          kind: 'faisca_game',
+          prompt: round.prompt,
+          config: round.config,
+          solution: round.solution,
+        })
+        expect(faiscaValid(value)).toBe(true)
+        expect(editor.container.textContent).toContain('Brincadeira do Explorador')
+        rodadas++
+      }
+    expect(rodadas).toBe(54)
   } finally {
     await editor.close()
   }
