@@ -2,8 +2,12 @@ export const levelNames = {
   basico: 'Básico',
   intermediario: 'Intermediário',
   inventor: 'Básico',
+  'inventor-intermediario': 'Intermediário',
   avancado: 'Avançado',
 } as const
+export function isInventor(level: keyof typeof levelNames) {
+  return level === 'inventor' || level === 'inventor-intermediario'
+}
 // O sandbox tem origem opaca. O documento pai carrega os recursos locais para
 // respeitar Cross-Origin-Resource-Policy: same-site sem liberar allow-same-origin.
 export async function gameDocument(signal: AbortSignal, level: keyof typeof levelNames = 'basico') {
@@ -25,10 +29,11 @@ export async function gameDocument(signal: AbortSignal, level: keyof typeof leve
     })
   }
   const prefix = level === 'basico' ? '' : level + '/'
-  const [html, css, extra, map, draw, play, images] = await Promise.all([
+  const [html, css, inventorCss, extra, map, draw, play, images] = await Promise.all([
     asset('tela.html'),
     asset('tela.css'),
-    prefix ? asset(prefix + 'tela.css') : '',
+    isInventor(level) ? asset('inventor/tela.css') : '',
+    prefix && level !== 'inventor' ? asset(prefix + 'tela.css') : '',
     asset(prefix + 'mapa.js'),
     asset(prefix + 'desenhos.js'),
     asset(prefix + 'jogos.js'),
@@ -36,12 +41,12 @@ export async function gameDocument(signal: AbortSignal, level: keyof typeof leve
   ])
   const code = [`const pics=${JSON.stringify(images)};`, map, draw, play].join('\n;\n')
   return html
-    .replaceAll('Construtor', level === 'inventor' ? 'Inventor' : 'Construtor')
+    .replaceAll('Construtor', isInventor(level) ? 'Inventor' : 'Construtor')
     .replace(
       'data-band="construtor"',
-      level === 'inventor' ? 'data-band="inventor"' : 'data-band="construtor"',
+      isInventor(level) ? 'data-band="inventor"' : 'data-band="construtor"',
     )
     .replaceAll('Básico', levelNames[level])
-    .replace('<!-- ESTILOS -->', () => `<style>${css}${extra}</style>`)
+    .replace('<!-- ESTILOS -->', () => `<style>${css}${inventorCss}${extra}</style>`)
     .replace('<!-- JOGOS -->', () => `<script>${code}</script>`)
 }

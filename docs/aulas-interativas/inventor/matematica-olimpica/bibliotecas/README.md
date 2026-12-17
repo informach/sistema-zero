@@ -13,3 +13,11 @@ Os cinco arquivos `importacao/matematica-inventor-basico-0{1..5}.json` formam a 
 O mapa em `mapa-basico.json` distribui 163 atividades em 25 jogos de três rodadas. A chave e a etapa (a partir de 1) identificam o conteúdo. O caso (a partir de 0) identifica a tela. São 205 telas, incluindo o segundo caso de cada um dos 14 laboratórios. Os desafios finais permitem comparar estratégias e não criam novas atividades no catálogo.
 
 O Kids identifica a composição completa pelos IDs e títulos publicados. A criança pode navegar pelas estrelas ou seguir com Continuar. As tentativas usam o avaliador da plataforma. A oficina preserva as rotações das peças. Os laboratórios salvam as duas montagens na mesma tentativa e permitem concluir a reflexão no laboratório. O diário e as montagens locais ficam separados por aluno e biblioteca.
+
+## Intermediário · Mapa do Inventor
+
+Os sete manifestos `importacao/matematica-inventor-intermediario-0{1..7}.json` compõem a versão editorial 2. As 130 atividades autorais identificam o jogo nas instruções. As 86 atividades compartilhadas mantêm a versão e o conteúdo de origem. Os IDs em `cadastro-staging.json` são os do catálogo já publicado. Confira as sete prévias antes de uma nova importação.
+
+O arquivo `mapa-intermediario.json` liga as 216 atividades a 25 jogos de três rodadas. Em cada vínculo, a etapa começa em 1 e o caso começa em 0. As 436 telas incluem duas investigações por laboratório, nove sequências para ordenar e a oficina com quatro peças em um bloco de 3 × 2 × 2. Os 25 desafios finais são exercícios de aplicação no mapa.
+
+O botão Continuar leva à próxima etapa pendente. As estrelas permitem retomar outra rodada. Nos 47 laboratórios, o Kids avalia cada montagem separadamente e salva as duas na mesma tentativa, em qualquer ordem. O registro de reflexão pode ser concluído em Continuar no laboratório. O diário de testes fica no navegador, separado por aluno e biblioteca.

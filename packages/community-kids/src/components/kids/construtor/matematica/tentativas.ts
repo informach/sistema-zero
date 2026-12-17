@@ -12,6 +12,7 @@ import advanced from './avancado.json'
 import basic from './casos.json'
 import intermediate from './intermediario.json'
 import inventor from './inventor.json'
+import inventorIntermediate from './inventor-intermediario.json'
 
 type Item = ActivityCataloguePage['items'][number]
 type View = ActivityPlayerView
@@ -28,12 +29,18 @@ const active = new Set(['created', 'in_progress', 'paused', 'ready_for_review'])
 const api = createActivityPlayerApi('/api/bibliotecas')
 const titles = new Set(basic.map((c) => c.atividade))
 const levels = {
+  'inventor-intermediario': new Map(inventorIntermediate.map((c) => [c.id, c.atividade])),
   inventor: new Map(inventor.map((c) => [c.id, c.atividade])),
   intermediario: new Map(intermediate.map((c) => [c.id, c.atividade])),
   avancado: new Map(advanced.map((c) => [c.id, c.atividade])),
 }
 export function constructorLevel(items: readonly Item[]) {
-  for (const level of ['inventor', 'avancado', 'intermediario'] as const) {
+  for (const level of [
+    'inventor-intermediario',
+    'inventor',
+    'avancado',
+    'intermediario',
+  ] as const) {
     const index = levels[level]
     if (
       items.length === index.size &&
@@ -113,7 +120,7 @@ export function answerState(view: View, input: Answer, cases = basic): State {
     case 'justification':
       return { kind: 'justification', answer }
     case 'pieces': {
-      if (cases === inventor) {
+      if (cases === inventor || cases === inventorIntermediate) {
         const { challenge } = interaction.config
         if (challenge.tipo !== 'malha-espaco') throw Error()
         const poses = Object.fromEntries(
@@ -166,8 +173,11 @@ export function answerState(view: View, input: Answer, cases = basic): State {
       const labAnswer =
         cases === intermediate && input.id === 283 ? String(Number(answer) / 100) : answer
       const saved = prior?.state.kind === 'lab' ? prior.state : null
-      if (cases === inventor) {
-        const transfer = inventor[input.id]?.transferencia
+      if (cases === inventor || cases === inventorIntermediate) {
+        const transfer =
+          cases === inventor
+            ? inventor[input.id]?.transferencia
+            : inventorIntermediate[input.id]?.transferencia
         const initial = transfer ? config.transfer.initialState : config.initialState
         if (!input.labState) throw Error()
         const updated = { ...initial }
@@ -272,13 +282,15 @@ export function answerState(view: View, input: Answer, cases = basic): State {
 export async function connect(library: string, items: readonly Item[], signal: AbortSignal) {
   const level = constructorLevel(items)
   const indexed =
-    level === 'inventor'
-      ? inventor
-      : level === 'avancado'
-        ? advanced
-        : level === 'intermediario'
-          ? intermediate
-          : null
+    level === 'inventor-intermediario'
+      ? inventorIntermediate
+      : level === 'inventor'
+        ? inventor
+        : level === 'avancado'
+          ? advanced
+          : level === 'intermediario'
+            ? intermediate
+            : null
   const cases = indexed ?? basic
   const keys = indexed ? indexed.map((c) => c.id) : basic.map((c) => c.atividade)
   const [access, history] = await Promise.all([
@@ -367,11 +379,28 @@ export async function connect(library: string, items: readonly Item[], signal: A
     let view = await open(item)
     const { id } = view.attempt
     if (view.attempt.state === 'paused') view = await api.resume(id, view.attempt.version)
-    const { id: stepId, prior } = stepOf(view, input.id, cases)
+    const { id: stepId, prior, interaction } = stepOf(view, input.id, cases)
     const state = answerState(view, input, cases)
+    let labFeedback: string | undefined
+    if (cases === inventorIntermediate && interaction.kind === 'lab' && state.kind === 'lab') {
+      // Salvar uma montagem não equivale a acertar. Avalie o caso em curso,
+      // inclusive quando a criança começa pela estrela da transferência.
+      const { getActivityLabEngine } = await import(
+        '@sistemazero/core/activity-labs/engine/registry'
+      )
+      const transfer = state.stage === 'transfer'
+      const { launch } = transfer ? interaction.config.transfer : interaction.config
+      const result = getActivityLabEngine(launch.family).assess(
+        launch,
+        transfer ? state.transferState : state.toolState,
+        transfer ? state.transferAnswer : state.answer,
+      )
+      if (result.correct !== true) return { passed: false }
+      labFeedback = result.message || result.summary
+    }
     if (signal.aborted) throw Error()
     if (
-      cases === inventor &&
+      (cases === inventor || cases === inventorIntermediate) &&
       prior?.result === 'passed' &&
       state.kind === 'numeric' &&
       prior.state.kind === 'numeric'
@@ -392,8 +421,8 @@ export async function connect(library: string, items: readonly Item[], signal: A
         !state.order.every(
           (v, j) =>
             v === old[j] ||
-            (cases === intermediate &&
-              [58, 102].includes(input.id) &&
+            (((cases === intermediate && [58, 102].includes(input.id)) ||
+              (cases === inventorIntermediate && input.id === 296)) &&
               j < 2 &&
               old.slice(0, 2).includes(v)),
         )
@@ -444,7 +473,11 @@ export async function connect(library: string, items: readonly Item[], signal: A
       views.delete(item.activityId)
       views.set(item.activityId, await api.complete(id, view.attempt.version))
     }
-    return { passed, feedback: result?.feedback, lab: state.kind === 'lab' ? id : undefined }
+    return {
+      passed,
+      feedback: labFeedback ?? result?.feedback,
+      lab: state.kind === 'lab' ? id : undefined,
+    }
   }
   // A montagem local guarda o caso resolvido. Só o histórico desta sessão
   // autoriza voltar a uma tentativa individual ainda aberta.
