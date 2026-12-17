@@ -14,7 +14,7 @@
  */
 import { readdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { resolve } from 'node:path'
-import { AULAS_FAISCA, MOMENTOS_FAISCA } from '../../../../packages/core/src/activity-games'
+import { AULAS_FAISCA, MOMENTOS_FAISCA } from '../../../../packages/core/src/activity-games/aulas-faisca'
 import { isLearningManifest } from '../../../../packages/core/src/learning'
 
 const AULAS = resolve(import.meta.dir, '../../faisca/matematica-olimpica/aulas')

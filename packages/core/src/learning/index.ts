@@ -48,6 +48,7 @@ import {
   evaluateFaiscaGameActivity,
   type FaiscaGameActivity,
   type FaiscaGameMomentoResult,
+  type FaiscaRodadaEvaluator,
   isFaiscaGameActivity,
   isPublicFaiscaGameActivity,
   type PublicFaiscaGameActivity,
@@ -793,6 +794,8 @@ export function projectPlayComplete(
 export function evaluateLearning(
   block: InteractiveBlock,
   answers: LearningAnswers,
+  /** Só o servidor passa: confere as rodadas do jogo da Faísca (`./faisca-game-server`). */
+  conferirRodada?: FaiscaRodadaEvaluator,
 ): LearningResult {
   const a = block.activity
   if (a.type === 'experimentation')
@@ -821,7 +824,14 @@ export function evaluateLearning(
     }
   }
   if (a.type === 'faisca-game') {
-    const conferido = evaluateFaiscaGameActivity(a, answers)
+    if (!conferirRodada)
+      return {
+        participated: false,
+        passed: false,
+        feedback: 'O jogo da Faísca é conferido no servidor, na aula de verdade.',
+        verifiedBy: 'server',
+      }
+    const conferido = evaluateFaiscaGameActivity(a, answers, conferirRodada)
     return {
       participated: conferido.participated,
       passed: conferido.passed,

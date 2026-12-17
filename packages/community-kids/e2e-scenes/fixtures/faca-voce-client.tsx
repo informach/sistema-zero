@@ -1,11 +1,12 @@
-import { AULAS_FAISCA, MOMENTOS_FAISCA } from '@sistemazero/core/activity-games'
+import { AULAS_FAISCA, MOMENTOS_FAISCA } from '@sistemazero/core/activity-games/aulas-faisca'
 import {
-  evaluateLearning,
   type InteractiveBlock,
   type LearningAnswers,
   type LearningResult,
   publicInteractiveBlock,
 } from '@sistemazero/core/learning'
+// Fixture de teste: a conferência real (a do servidor) roda aqui no lugar da API.
+import { evaluateLearningNoServidor } from '@sistemazero/core/learning/servidor'
 import { InteractiveLessonBlock } from '@sistemazero/member-shell/components/learning-activity'
 import { LessonCopyProvider } from '@sistemazero/member-shell/components/lesson-copy-context'
 import { LessonPreviewProvider } from '@sistemazero/member-shell/components/lesson-preview-context'
@@ -63,7 +64,7 @@ function FacaVoceFixture() {
           onChange: (id, next) => setAnswers((current) => ({ ...current, [id]: next })),
           onQuiz: async () => {},
           onAttempt: async (id, block, submitted) => {
-            const result = evaluateLearning(block, submitted)
+            const result = evaluateLearningNoServidor(block, submitted)
             setResults((current) => ({ ...current, [id]: result }))
             setOutcome(result.passed ? 'Aula concluída' : `Momento ${result.momento?.result}`)
             return result

@@ -1,7 +1,8 @@
 import { describe, expect, test } from 'bun:test'
+import { readFileSync } from 'node:fs'
 import { createFaiscaGameState } from '../src/activity-games'
 import {
-  evaluateLearning,
+  evaluateLearning as evaluateLearningNoNavegador,
   type FaiscaGameActivity,
   faiscaGameAnswerKey,
   type InteractiveBlock,
@@ -11,6 +12,7 @@ import {
   lessonCompletionRequirements,
   publicInteractiveBlock,
 } from '../src/learning'
+import { evaluateLearningNoServidor as evaluateLearning } from '../src/learning/faisca-game-server'
 
 /** Duas rodadas do barquinho da biblioteca, como se fossem os dois momentos de uma aula. */
 function rodada(start: number, count: number, options: number[], answer: number) {
@@ -136,6 +138,24 @@ describe('jogo da Faísca dentro da aula', () => {
       }),
     })
     expect(outroJogo.passed).toBe(false)
+  })
+
+  test('sem o avaliador do servidor, o navegador não confere (nem conclui) o jogo', () => {
+    const r = evaluateLearningNoNavegador(block, {
+      momento: 1,
+      [faiscaGameAnswerKey(0)]: estado(0, 5),
+      [faiscaGameAnswerKey(1)]: estado(1, 6),
+    })
+    expect(r.passed).toBe(false)
+    expect(r.momento).toBeUndefined()
+    // O módulo que vai para o navegador não importa o avaliador nem o catálogo das aulas.
+    for (const arquivo of ['../src/learning/faisca-game-activity.ts', '../src/learning/index.ts']) {
+      const fonte = readFileSync(new URL(arquivo, import.meta.url), 'utf8')
+      expect(fonte).not.toContain('activity-interactions/evaluate')
+      expect(fonte).not.toContain('aulas-faisca')
+    }
+    const jogos = readFileSync(new URL('../src/activity-games/index.ts', import.meta.url), 'utf8')
+    expect(jogos).not.toContain('aulas-faisca')
   })
 
   test('a aula pede o jogo como requisito da seção', () => {

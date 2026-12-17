@@ -1,5 +1,4 @@
 import type { ActivityFaiscaGameState } from '../activity-games'
-import { evaluateActivityInteraction } from '../activity-interactions/evaluate'
 import {
   type ActivityInteractionDefinition,
   ActivityInteractionDefinitionSchema,
@@ -132,14 +131,24 @@ function readState(raw: unknown): ActivityFaiscaGameState | null {
   }
 }
 
+/**
+ * Quem confere uma rodada. O avaliador do motor sabe as respostas, então NÃO é importado aqui
+ * (este módulo vai para o navegador): o servidor o injeta (`./faisca-game-server`).
+ */
+export type FaiscaRodadaEvaluator = (
+  interaction: FaiscaGameMomento['interaction'],
+  state: ActivityFaiscaGameState,
+) => Readonly<{ result: string; feedback: string; marks?: readonly string[] }>
+
 function evaluateMomento(
   momento: FaiscaGameMomento,
   raw: unknown,
+  conferirRodada: FaiscaRodadaEvaluator,
 ): Readonly<{ result: 'passed' | 'not_yet'; feedback: string; marks?: string[] }> | null {
   const state = readState(raw)
   if (!state) return null
   try {
-    const evaluation = evaluateActivityInteraction(momento.interaction, state)
+    const evaluation = conferirRodada(momento.interaction, state)
     return {
       result: evaluation.result === 'passed' ? 'passed' : 'not_yet',
       feedback: evaluation.feedback,
@@ -158,6 +167,7 @@ function evaluateMomento(
 export function evaluateFaiscaGameActivity(
   activity: FaiscaGameActivity,
   answers: Readonly<Record<string, unknown>>,
+  conferirRodada: FaiscaRodadaEvaluator,
 ): Readonly<{
   participated: boolean
   passed: boolean
@@ -171,7 +181,7 @@ export function evaluateFaiscaGameActivity(
       ? pedido
       : 0
   const resultados = activity.momentos.map((momento, i) =>
-    evaluateMomento(momento, answers[faiscaGameAnswerKey(i)]),
+    evaluateMomento(momento, answers[faiscaGameAnswerKey(i)], conferirRodada),
   )
   const atual = resultados[index]
   const passed = resultados.every((resultado) => resultado?.result === 'passed')
