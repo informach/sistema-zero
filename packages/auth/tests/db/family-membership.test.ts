@@ -337,12 +337,11 @@ describe.skipIf(!configuredUrl)('pertença adulta à família no PostgreSQL real
     const principal = await adult('Paula', 'Visitas')
     const home = await household(principal.id)
     const me = await session(s, principal)
-    let clock = new Date()
-    const repo = new DrizzleSupportChildViewRepository(
-      current().db,
-      { current: async () => ({ state: 'allowed' }) as never },
-      () => clock,
-    )
+    // A outra sessão pode nascer no segundo seguinte. O repositório deve usar
+    // o relógio corrente, como a emissão de ambas as sessões.
+    const repo = new DrizzleSupportChildViewRepository(current().db, {
+      current: async () => ({ state: 'allowed' }) as never,
+    })
     const staff = randomUUID()
     const base = Date.now() - 10 * 3_600_000
     for (let i = 0; i < 6; i += 1)
@@ -355,7 +354,6 @@ describe.skipIf(!configuredUrl)('pertença adulta à família no PostgreSQL real
         enteredAt: new Date(base + i * 3_600_000),
         expiresAt: new Date(base + i * 3_600_000 + 30 * 60_000),
       })
-    clock = new Date()
     const views = await repo.recentForParent(me.actor, home.profileId, 5)
     expect(views.profileId).toBe(home.profileId)
     expect(views.views.map((view) => view.staffName)).toEqual([
