@@ -116,7 +116,16 @@ export function AttemptPlayer({
       view.attempt.state,
     )
   )
-    return <VilaAttempt initial={view} api={api} game={game} origin={origin} level={level} />
+    return (
+      <VilaAttempt
+        initial={view}
+        api={api}
+        game={game.game}
+        tier={game.tier}
+        origin={origin}
+        level={level}
+      />
+    )
   if (mechanic && mechanic !== 'vila') {
     const libraryBack = activityBackTarget(view.attempt.libraryId, origin)
     const back = origin ? libraryBack : { ...libraryBack, label: 'Voltar ao mapa da trilha' }

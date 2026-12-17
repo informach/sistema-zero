@@ -266,7 +266,8 @@ export function ActivitySheet(props: {
   if (game)
     return (
       <VilaSheet
-        game={game}
+        game={game.game}
+        tier={game.tier}
         attempt={open?.attemptId}
         back={back.href}
         pending={busy}

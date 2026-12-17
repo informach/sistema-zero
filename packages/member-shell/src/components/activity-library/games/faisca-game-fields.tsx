@@ -73,6 +73,7 @@ export function FaiscaGameFields({
         key={id}
         screen="field"
         game={config.game}
+        tier={config.tier}
         level={config.round - 1}
         locked={common.disabled}
         progress={{

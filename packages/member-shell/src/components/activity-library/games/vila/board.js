@@ -1,7 +1,8 @@
-import { VILA_MISSOES as D, vilaSteps } from '@sistemazero/core/activity-games/vila'
-import { areas } from '@sistemazero/core/activity-games/vila-map'
+import { VILA_INTERMEDIARIO, VILA_MISSOES, vilaSteps } from '@sistemazero/core/activity-games/vila'
+import { areas as districts, intermediateDemos } from '@sistemazero/core/activity-games/vila-map'
 import figures from './art.json'
 import I from './icons.json'
+import { intermediateStyles } from './intermediate-styles'
 import { styles } from './styles'
 
 // O único HTML ilustrado vem do pacote do jogo, nunca da ficha ou de campos do aluno.
@@ -18,8 +19,7 @@ const A = Object.fromEntries(
   ]),
 )
 
-const order = areas.flatMap((a) => a[4]),
-  roundNames = ['Experimentar', 'O que mudou?', 'Desafio']
+const order = districts.flatMap((a) => a[4])
 export const vilaOrder = order
 /** Uma instância por tela. O ShadowRoot isola estilos e eventos do Kids e do Admin.
  * @param {HTMLElement} element
@@ -27,11 +27,31 @@ export const vilaOrder = order
  */
 export function mountVila(element, host) {
   const scope = element.shadowRoot ?? element.attachShadow({ mode: 'open' })
+  const middle = host.tier === 'intermediario'
+  const D = middle ? VILA_INTERMEDIARIO : VILA_MISSOES
+  const roundNames = ['Experimentar', 'O que mudou?', middle ? 'Explicar' : 'Desafio']
+  const areas = middle
+    ? districts.map((d, i) =>
+        d.map((x, j) =>
+          j === 5
+            ? [
+                'O que muda se a feira aceitar uma troca?',
+                'Quanto guardar para realizar o plano?',
+                'Vamos comparar o começo com o fim?',
+                'O dinheiro chega quando você precisa?',
+                'Descubra o que pode mudar o resultado.',
+                'Qual pista ajuda a tomar uma decisão?',
+              ][i]
+            : x,
+        ),
+      )
+    : districts
   const field = host.screen === 'field'
   element.toggleAttribute('data-field', field)
   scope.innerHTML =
     '<style>' +
     styles +
+    (middle ? intermediateStyles : '') +
     '</style><div role="alert" id="alert"></div><main id="app"></main><slot></slot><dialog id="modal"></dialog><div id="sr" class="sr" aria-live="polite"></div>'
   const $ = (s) => scope.querySelector(s),
     root = $('#app'),
@@ -70,6 +90,8 @@ export function mountVila(element, host) {
   for (const [key, d] of Object.entries(host.progress?.drafts ?? {})) {
     prefs.drafts[key] = {
       ...d.play,
+      prove: !!d.play?.proving || d.play?.why !== undefined,
+      why: d.play?.why ?? -1,
       touched: d.touched,
       history: [],
       links: d.play ? [...d.play.links] : [-1, -1],
@@ -146,7 +168,7 @@ export function mountVila(element, host) {
     )
   }
   function header() {
-    return `<header>${view === 'map' ? `${button('map', I.ArrowLeft, 'white back', 'Voltar às bibliotecas')}<div class="brand">${art('coin', 58)}<div><h1>Vila das Moedas</h1><small>Educação Financeira · Explorador · Nível básico</small></div></div><div class="spacer"></div>${meter()}` : `${button('map', I.ArrowLeft, 'white back', 'Voltar ao mapa')}<div class="brand gamebrand"><span>${art(g.icon, 46)}</span><div><h1>${g.title}</h1><small>Explorador · Nível básico</small></div></div><nav aria-label="Rodadas">${list(3, (i) => button('round:' + i, passed(id, i) ? star : i + 1, (i === level ? 'here ' : '') + (passed(id, i) ? 'done' : ''), 'Rodada ' + (i + 1) + ' · ' + roundNames[i], i === level ? 'aria-current="step"' : ''))}</nav>`}${controls()}</header>`
+    return `<header>${view === 'map' ? `${button('map', I.ArrowLeft, 'white back', 'Voltar às bibliotecas')}<div class="brand">${art('coin', 58)}<div><h1>Vila das Moedas</h1><small>Educação Financeira · Explorador · Nível ${middle ? 'intermediário' : 'básico'}</small></div></div><div class="spacer"></div>${meter()}` : `${button('map', I.ArrowLeft, 'white back', 'Voltar ao mapa')}<div class="brand gamebrand"><span>${art(g.icon, 46)}</span><div><h1>${g.title}</h1><small>Explorador · Nível ${middle ? 'intermediário' : 'básico'}</small></div></div><nav aria-label="Rodadas">${list(3, (i) => button('round:' + i, passed(id, i) ? star : i + 1, (i === level ? 'here ' : '') + (passed(id, i) ? 'done' : ''), 'Rodada ' + (i + 1) + ' · ' + roundNames[i], i === level ? 'aria-current="step"' : ''))}</nav>`}${controls()}</header>`
   }
   function guide(t, pose = 'ztalk') {
     return `<div class="guide">${art(pose, 83, 'Zappy')}<div class="bubble" role="status">${t}</div></div>`
@@ -174,7 +196,7 @@ export function mountVila(element, host) {
           ? innerHeight >= 920
             ? 4
             : 3
-          : innerWidth >= 601
+          : middle || innerWidth >= 601
             ? 3
             : 10,
       pages = Math.ceil(z[4].length / per)
@@ -209,7 +231,7 @@ export function mountVila(element, host) {
  <div class="mapfoot">${pages > 1 ? '<div class="pager">' + button('page:-1', I.ChevronLeft, 'soft', 'Missões anteriores', pageNo === 0 ? 'disabled' : '') + '<span aria-live="polite">' + (pageNo + 1) + ' / ' + pages + '</span>' + button('page:1', I.ChevronRight, 'soft', 'Mais missões', pageNo + 1 === pages ? 'disabled' : '') + '</div>' : ''}
  ${button('game:' + target, (recentDraft([target]) ? 'Retomar' : count(target) === 3 ? 'Repetir' : count(target) ? 'Continuar' : 'Vamos lá!') + arrow, 'green mainbtn', 'Abrir ' + D[target - 1].title)}</div></section></div>`
   }
-  const demoTexts = {
+  const basicDemos = {
     bag: [
       'Toque na maçã para pegar.',
       'A maçã foi para a cesta.',
@@ -292,7 +314,7 @@ export function mountVila(element, host) {
     offer: ['Confira a oferta.', 'Abra as condições.', 'Leia a mensagem antes de escolher.'],
     read: ['Veja o que a pergunta pede.', 'Abra a pista do início.', 'Agora confira o gasto.'],
   }
-  demoTexts.juice = [
+  basicDemos.juice = [
     'Toque no suco para pegar.',
     'O suco foi para a cesta.',
     'O suco voltou. As moedas também!',
@@ -303,35 +325,220 @@ export function mountVila(element, host) {
     labels: ['Guarda comida.', 'Leva dinheiro.'],
     samples: ['Lanche da tarde.', 'Moedas para a feira.'],
   }
-  demoTexts.change = [
+  basicDemos.change = [
     'Escolha uma moeda para o troco.',
     'Uma moeda de dois entrou.',
     'Mais uma de um. As moedas têm valores diferentes.',
   ]
-  demoTexts.match = [
+  basicDemos.match = [
     'Toque numa placa e depois no desenho.',
     'A placa escolhida fica azul.',
     'A placa chegou ao desenho. Você pode trocar.',
   ]
-  demoTexts.stamp = [
+  basicDemos.stamp = [
     'Aperte um carimbo.',
     'Agora toque no recado que combina.',
     'O recado ganhou o carimbo.',
   ]
-  demoTexts.change = [
+  basicDemos.change = [
     'Pegue a moeda de um.',
     'Uma moeda voltou para a mão de Lia.',
     'Outra moeda de um completa o troco.',
   ]
-  demoTexts.rebuild = [
+  basicDemos.rebuild = [
     'Olhe a primeira informação.',
     'Procure a sobra no primeiro cartão.',
     'Agora observe o gasto.',
   ]
+  const demoTexts = middle ? intermediateDemos : basicDemos
+  function caseArt(n, k, i) {
+    const icons = {
+      2: ['phone shield', 'paper shield'],
+      3: ['lia leo', 'bike bike'],
+      13: ['bank basket', 'bank dial'],
+      14: ['factory people', 'shop house'],
+      15: ['wallet pig', 'wallet plant'],
+      17: ['paper dial', 'paper graph'],
+      18: ['basket bank', 'bank basket'],
+      19: ['open calendar', 'wallet calendar'],
+      20: ['book people', 'paper school'],
+      21: ['paper factory', 'share graph'],
+      22: ['bank basket', 'shop paper'],
+      24: ['share basket', 'graph basket'],
+      27: ['shield people', 'graph bank'],
+      28: ['bank basket', 'paper basket'],
+      29: ['open calendar', 'wallet paper'],
+      30: ['bank basket', 'paper bank'],
+      31: ['book people', 'book people'],
+      32: ['open clock', 'clock paper'],
+      33: ['paper house', 'paper plant'],
+      34: ['people bank', 'people bank'],
+      35: ['bank share', 'phone graph'],
+      36: ['house plant', 'house plant'],
+      37: ['graph globe', 'paper share'],
+    }
+    return icons[n]?.[k - 1]?.split(' ')[i]
+  }
+  function casePicture(n, k, i) {
+    const group = (name, num) => row(list(num, () => art(name, 31)))
+    const day = (d) => row(art('calendar', 32), flag('Dia ' + d, 'blue'))
+    if (n === 2 && k === 2) return flag(i ? 'Furto' : 'Pix', i ? 'blue' : '')
+    if (n === 19 && k === 2) return i ? day(10) : row(day(8), flag('Saldo 0', 'warn'))
+    if (n === 29 && k === 2) return i ? row(day(5), I.Check) : art('open', 42)
+    if (n === 17 && k === 2) return flag(i ? 'CDI · ?' : '5% ao ano', i ? 'blue' : '')
+    if (n === 13 && k === 1 && i) return row(art('basket', 32), I.ArrowUp)
+    if (n === 34 && k === 2) return row(art(i ? 'bank' : 'people', 36), art('shield', 35))
+    if (n === 3 && k === 2) return i ? flag('Quebrou', 'warn') : flag('Funcionava')
+    if (n === 30 && k === 1 && i) return row(flag('IPCA', 'blue'), I.Plus, flag('Taxa fixa'))
+    if (n === 21 && k === 1 && i) return row(art('factory', 36), arrow, art('wallet', 36))
+    if (n === 15 && k === 2 && !i) return flag('Depósitos · 0', 'blue')
+    if (n === 32 && k === 1 && i) return row(I.Pause, flag('Pausa', 'warn'))
+    if (n === 31 || (n === 20 && k === 1)) {
+      const count = k === 1 ? (i ? 4 : 1) : i ? 3 : 0
+      return count
+        ? '<span class=yearsline>' + list(count, () => flag('5', 'blue')) + '</span>'
+        : flag('Fim')
+    }
+    if (n === 15) return k === 1 && i === 0 ? chips(5) : k === 2 && i === 1 ? chips(1) : ''
+    if (n === 14 && k === 1)
+      return i ? chips(4) : row(art('bread', 30), flag('8', 'blue'), I.ArrowRight, flag('12'))
+    if (n === 19 && k === 1) return day(i ? 10 : 8)
+    if (n === 29 && k === 1) return day(i ? 5 : 2)
+    if (n === 3 && k === 1)
+      return row(art('bike', 36), i ? I.Check : arrow, i ? '' : art('school', 36))
+    if (n === 24 && k === 1) return i ? row(art('basket', 36), art('graph', 36)) : group('share', 1)
+    if (n === 37 && k === 2)
+      return row(flag(i ? 'Ações' : 'Renda fixa', i ? '' : 'blue'), art(i ? 'share' : 'paper', 32))
+    if (n === 13 && k === 2) return i ? flag('?', 'blue') : flag(I.ArrowUp + 'Selic')
+    if (n === 35 && k === 2 && i) return flag(I.ArrowDown + 'Preço', 'warn')
+    return ''
+  }
+  const drills = [
+    [
+      ['apple', 'Maçã', 'É uma fruta.'],
+      ['juice', 'Suco', 'É uma bebida.'],
+    ],
+    [
+      ['pig', 'Cofrinho', 'Guarda moedas.'],
+      ['calendar', 'Calendário', 'Marca as semanas.'],
+    ],
+    [
+      ['clock', 'Relógio', 'Mostra a hora.'],
+      ['tag', 'Etiqueta', 'Mostra o preço.'],
+    ],
+    [
+      ['wallet', 'Carteira', 'Leva dinheiro.'],
+      ['bank', 'Banco', 'Guarda depósitos.'],
+    ],
+    [
+      ['basket', 'Cesta', 'Reúne produtos.'],
+      ['graph', 'Gráfico', 'Mostra mudanças.'],
+    ],
+    [
+      ['shield', 'Escudo', 'Indica proteção.'],
+      ['book', 'Livro', 'Conta histórias.'],
+    ],
+  ]
+  const rehearsals = [
+    [
+      ['apple', 'Fruta', 'A maçã custa 3.'],
+      ['juice', 'Bebida', 'O suco custa 2.'],
+    ],
+    [
+      ['pig', 'Cofrinho', 'Lia já tem 4 moedas.'],
+      ['bike', 'Meta', 'A bicicleta custa 7.'],
+    ],
+    [
+      ['tag', 'Ontem', 'O pão custava 2.'],
+      ['bread', 'Hoje', 'O mesmo pão custa 3.'],
+    ],
+    [
+      ['calendar', 'Plano', 'A festa é no dia 5.'],
+      ['chest', 'Caixa', 'Abre no dia 2.'],
+    ],
+    [
+      ['shop', 'Loja', 'Vendeu 3 bolas.'],
+      ['wallet', 'Caixa', 'Recebeu 6 moedas.'],
+    ],
+    [
+      ['phone', 'Mensagem', 'Pede uma senha.'],
+      ['shield', 'Aviso', 'Sua senha é secreta.'],
+    ],
+  ]
+  function rehearsal() {
+    const orig = r
+    const values = {
+      ledger: id === 26 ? [4, 1, 2] : [6, -2, 3],
+      freight: [4, 1, 5, 0],
+      goal: [1, 7, 2],
+      half: [6],
+      discount: level === 2 ? [4, -2, 1] : [6, -2, 1],
+      parts: [5, 3, 2],
+      grow: [1, 3, 1],
+      power: [8, 2, 8, 4],
+      time: [3, 2, 5, 5, 7],
+      path: [4, 6, 3],
+      offer: [2, 1, 1, 2, 6],
+      income: [4, 3, 1],
+      pack: [2, 1],
+    }
+    const drill = drills[area]
+    const practice = {
+      terms: drill.map((x) => x[1]),
+      art: drill.map((x) => x[0]),
+      labels: drill.map((x) => x[2]),
+    }
+    try {
+      r = {
+        ...orig,
+        p: values[orig.mode] || orig.p,
+        cards: orig.cards ? rehearsals[area] : undefined,
+      }
+      return drawExample(practice)
+    } finally {
+      r = orig
+    }
+  }
+  function drawExample(practice) {
+    const w = fresh(),
+      m = r.mode
+    let a = -1
+    if (pair()) {
+      if (demo === 1) a = 0
+      if (demo === 2) w.links[0] = 0
+    } else if (['half', 'goal', 'split'].includes(m)) {
+      if (demo === 1) a = 3
+      if (demo === 2) operate(w, 0)
+    } else if (m === 'bag') {
+      if (demo === 1) operate(w, 0)
+    } else if (demo) {
+      operate(w, 0)
+      if (demo === 2) operate(w, ['parts', 'discount', 'grow', 'ledger'].includes(m) ? 0 : 1)
+    }
+    if (m === 'proof' && demo < 2) a = 3
+    const text = demoTexts[demoType()][demo]
+    const aim = pair()
+      ? ['pick:0', 'act:0']
+      : ['goal', 'half', 'split', 'proof'].includes(m)
+        ? ['select', 'act:0']
+        : ['act:0', 'act:' + (['parts', 'discount', 'ledger', 'grow', 'bag'].includes(m) ? 0 : 1)]
+    if (m === 'proof') aim[1] = 'act:1'
+    const scene = table(w, true, a, practice)
+    const board =
+      demo === 2
+        ? scene
+        : scene.replace('data-a="' + aim[demo] + '"', 'data-point data-a="' + aim[demo] + '"')
+    return `<section class="card tutorial"><div class="between"><h2>Veja como</h2><span class="training">${['trade', 'bag', 'split'].includes(m) ? 'Passo a passo' : 'Exemplo de treino'}</span>${button('run', running ? I.Pause + 'Pausar' : I.Play + (demo === 1 ? 'Continuar' : 'Assistir'), 'soft')}${button('again', I.RotateCcw + 'Ver de novo', 'soft')}</div><div class="screen" inert>${board}</div>
+ <div class="captions">${button('prev', I.ArrowLeft, 'soft', 'Passo anterior', demo ? '' : 'disabled')}<div role="status">${text}<div class="steps">${list(3, (i) => '<i class="' + (i === demo ? 'active' : '') + '"></i>')}</div></div>${button('next', arrow, 'soft', 'Passo seguinte', demo === 2 ? 'disabled' : '')}</div></section>`
+  }
+
   function demoType() {
+    if (middle)
+      return r.mode === 'trade' && level === 1 ? 'direct' : id === 26 ? 'interest' : r.mode
     return r.mode === 'read' && level === 2 ? 'rebuild' : r.mode
   }
   function preview() {
+    if (middle) return rehearsal()
     let w = fresh(),
       m = demoType(),
       a = -1
@@ -365,6 +572,8 @@ export function mountVila(element, host) {
       links: [-1, -1],
       answer: -1,
       idea: -1,
+      why: -1,
+      prove: false,
       history: [],
     }
   }
@@ -382,7 +591,8 @@ export function mountVila(element, host) {
     if (pair()) return w.links.every((b) => b >= 0)
     if (r.mode === 'change') return w.a + 2 * w.b === x - y
     if (level === 2 && r.mode === 'bag') return w.a + w.b + w.c === 2 && spent(w) <= x - 2
-    if (level === 2 && r.mode === 'split') return w.a + w.b === 7 && Math.min(w.a, w.b) >= 3
+    if (level === 2 && r.mode === 'split')
+      return w.a + w.b === (middle ? 8 : 7) && Math.min(w.a, w.b) >= 3
     if (r.mode === 'bag') return w.a + w.b * 2 + w.c * 4 === y
     if (r.mode === 'split') return w.a === y && w.b === z
     if (r.mode === 'half') return w.a === x / 2
@@ -397,7 +607,8 @@ export function mountVila(element, host) {
       w[k] = 1 - w[k]
       return
     }
-    if (['cash', 'income'].includes(m) && i && !w.a) return 'Comece pela primeira etapa.'
+    if ((middle ? ['offer', 'trade'] : ['cash', 'income']).includes(m) && i && !w.a)
+      return 'Comece pela primeira etapa.'
     if (m === 'change') {
       if (w.a + 2 * w.b >= a - b)
         return w.a + 2 * w.b === 3
@@ -405,7 +616,7 @@ export function mountVila(element, host) {
           : 'O troco passou do valor. Retire uma moeda.'
     } else if (m === 'split') {
       if (level === 2) {
-        if (w.a + w.b >= a || (!w.practice && w[k] >= 4))
+        if (w.a + w.b >= a || (middle ? w[k] >= 5 : !w.practice && w[k] >= 4))
           return 'Escolha o outro destino ou devolva uma moeda.'
       } else if (w.a + w.b >= a || w[k] >= (i ? c : b) + 1)
         return 'Tire uma moeda para mudar de lugar.'
@@ -413,9 +624,10 @@ export function mountVila(element, host) {
       if (w.a >= a) return 'Devolva uma ficha ao pote.'
     } else if (m === 'pack') {
       if (w[k] >= limit(i)) return 'Este pedido já está completo.'
-    } else if (['goal', 'parts', 'grow', 'discount', 'pix'].includes(m)) {
+    } else if (['goal', 'parts', 'grow', 'discount', 'pix', 'ledger'].includes(m)) {
       if (w.a >= size()) return 'Você chegou ao fim desta sequência.'
     } else if (w[k]) {
+      if (middle) return 'Teste o outro lado para comparar.'
       if (w.a && w.b) return 'Você já conferiu os dois lados.'
       return m === 'cash'
         ? 'A venda já entrou. Agora pague os copos.'
@@ -427,6 +639,7 @@ export function mountVila(element, host) {
   }
 
   function bagTip(w) {
+    if (middle && !w.a && !w.b && !w.c) return 'Comece com um item para a cesta.'
     if (level !== 2) return 'Confira o pedido. Toque para devolver.'
     if (w.a + w.b + w.c > 2) return 'Separe só dois itens. Devolva um deles.'
     if (w.a + w.b + w.c < 2) return 'Escolha mais um item para o lanche.'
@@ -436,6 +649,7 @@ export function mountVila(element, host) {
     return safe(celebration)
   }
   function clue() {
+    if (middle) return middleHint()
     if (r.mode === 'bag' && level === 2 && !ready(v)) return bagTip(v)
     if (r.mode === 'split' && level === 2 && !ready(v))
       return v.a + v.b > 7
@@ -447,6 +661,7 @@ export function mountVila(element, host) {
     return r.hint
   }
   function feedback() {
+    if (middle) return middleFeedback()
     if (pair())
       return r.mode === 'match'
         ? 'Atenção às pistas. Troque as duas placas de lugar.'
@@ -469,9 +684,132 @@ export function mountVila(element, host) {
           : 'Mais duas moedas de entrega.'
   }
   function hidePrediction() {
+    if (middle) return ['proof', 'bag', 'path', 'offer'].includes(r.mode)
     return ['file', 'offer', 'read', 'path', 'bag'].includes(r.mode)
   }
+  function middleHint() {
+    if (r.mode === 'split' && level < 2 && (v.a > r.p[1] || v.b > r.p[2]))
+      return 'Separe apenas as moedas pedidas. Retire uma do grupo que passou da marca.'
+    if (r.mode === 'pack' && !ready(v))
+      return 'Confira o pedido. Complete a banca que ainda tem poucas maçãs.'
+    if (r.mode === 'bag') return ready(v) ? 'Some só os dois preços da cesta.' : bagTip(v)
+    if (r.mode === 'split' && level === 2 && !ready(v))
+      return v.a + v.b > 8
+        ? 'Use só oito moedas. Devolva uma à carteira.'
+        : 'Distribua oito moedas, com pelo menos três em cada lugar.'
+    if (r.mode === 'half' && v.a > size())
+      return 'Os potes precisam ficar iguais. Devolva uma ficha.'
+    return r.hint
+  }
+  function middleFeedback() {
+    if (pair()) return 'Troque as placas de lugar e confira as duas pistas.'
+    if (v.prove) return r.mode === 'bag' ? 'Quanto você precisa guardar para voltar?' : r.hint
+    return clue()
+  }
+  const total = (w) => r.p[0] + r.p.slice(1, w.a + 1).reduce((a, b) => a + b, 0)
+  function dayResult(w) {
+    const need = id === 16 ? 6 : 8,
+      d = w.day || r.p[0]
+    const yes = [0, 1].map((i) => r.p[i + 1] <= d && r.p[i + 3] >= need)
+    return [
+      'Nenhuma caixa resolve sozinha.',
+      'A caixa A já tem o necessário.',
+      'A caixa B já tem o necessário.',
+      'As duas caixas servem.',
+    ][+yes[0] + 2 * yes[1]]
+  }
+  function comparePlans() {
+    if (r.mode === 'time')
+      return (
+        '<div class="response compare whenLab">' +
+        row(
+          small('Dia do pagamento'),
+          list(5, (i) =>
+            button(
+              'day:' + (i + 1),
+              i + 1,
+              i + 1 === v.day ? 'blueBtn' : 'white',
+              'Dia ' + (i + 1),
+              'aria-pressed="' + (i + 1 === v.day) + '"',
+            ),
+          ),
+        ) +
+        flag(dayResult(v), 'blue') +
+        button('trial', I.ArrowLeft + 'Voltar ao desafio', 'yellow') +
+        '</div>'
+      )
+
+    const summarize = (w) => {
+      const [x, y, z] = r.p
+      switch (r.mode) {
+        case 'bag':
+          return (
+            'Cesta ' +
+            spent(w) +
+            ' · ' +
+            (x < spent(w) ? 'Falta ' + (spent(w) - x) : 'Sobra ' + (x - spent(w)))
+          )
+        case 'split':
+          return 'Almoço ' + w.a + ' · Meta ' + w.b + ' · Livres ' + (x - w.a - w.b)
+        case 'goal':
+          return 'Semana ' + w.a + ' · Cofre ' + (x + w.a * z)
+        case 'half':
+          return 'Lia ' + (x - w.a) + ' · Léo ' + w.a
+        case 'pack':
+          return 'A ' + (w.a ? 6 * w.a + y : 0) + ' · B ' + 4 * w.b
+        case 'parts':
+          return w.a * z + ' em ' + w.a + ' parcelas'
+        case 'discount':
+          return 'Preço ' + total(w)
+        case 'ledger':
+          return 'Saldo ' + total(w)
+        case 'offer':
+          return 'A ' + (x + w.a * y + w.b * z * r.p[3]) + ' · B ' + r.p[4]
+        case 'freight':
+          return 'A ' + (w.a ? x + y : '?') + ' · B ' + (w.b ? z + r.p[3] : '?')
+        case 'time':
+          return 'A ' + (w.a ? 'dia ' + y : '?') + ' · B ' + (w.b ? 'dia ' + z : '?')
+        case 'path':
+          return 'A ' + (w.a ? y : '?') + ' · B ' + (w.b ? z : '?')
+        case 'power':
+          return (
+            'Pães ' + (w.a ? Math.floor(x / y) : '?') + ' e ' + (w.b ? Math.floor(z / r.p[3]) : '?')
+          )
+        case 'proof':
+          return w.a + w.b + ' de 2 pistas'
+        case 'income':
+          return 'Recebido ' + (w.a * y + w.b * z)
+        case 'grow':
+          return (
+            'Rodada ' + w.a + ' · ' + (id === 9 ? x + z * w.a : x + z * w.a + ' e ' + x * 2 ** w.a)
+          )
+        default:
+          return ''
+      }
+    }
+    const old = summarize(snapshot)
+    return (
+      '<div class="response compare">' +
+      (old
+        ? row(
+            col(small('Antes'), flag(old, 'blue')),
+            arrow,
+            col(small('Agora'), flag(summarize(v))),
+          )
+        : flag(
+            snapshot.answer < 0 ? 'Teste livre' : 'Sua escolha · ' + r.opts[snapshot.answer],
+            'blue',
+          )) +
+      button('trial', I.ArrowLeft + 'Voltar ao desafio', 'yellow') +
+      (['bag', 'split'].includes(r.mode) && ready(v) && summarize(snapshot) !== summarize(v)
+        ? button('adopt', 'Usar este plano' + arrow, 'green')
+        : '') +
+      '</div>'
+    )
+  }
+
   function comparison() {
+    if (middle) return comparePlans()
     const summarize = (w) => {
       const [x, y] = r.p
       switch (r.mode) {
@@ -532,7 +870,558 @@ export function mountVila(element, host) {
     )
   }
 
-  function table(w, tutorial = false, sel = selected) {
+  function middleTable(w, tutorial = false, sel = selected, practice = null) {
+    const { mode: m, p } = r,
+      [origin, y, z, l] = p,
+      x = m === 'time' && w.practice ? w.day : origin,
+      { a, b } = w,
+      u = ready(w)
+    let head = '',
+      out = '',
+      task = ''
+    const tile = (i, html, cl = '', data = '', label = '') =>
+      button('act:' + i, html, 'tile ' + cl, label, `data-n="${i}" ${data}`)
+    const source = (k, title, txt) =>
+      button(
+        'select',
+        art(k, 85) + '<b>' + title + '</b>' + small(txt),
+        'tile source ' + (sel === 3 ? 'lit' : ''),
+        '',
+        'data-drag="source"',
+      )
+    const drop = (i) => 'data-drop="' + i + '"',
+      two = (fn) => [0, 1].map(fn).join(''),
+      lit = (n) => (n ? 'lit' : ''),
+      capt = (t) => '<b>' + t + '</b>',
+      coins = (k, t, n, total = n) => row(art(k, 58), col(small(t), chips(n, total)), badge(n))
+    const back = (i, txt = 'Tirar uma') =>
+      button(
+        'remove:' + i,
+        I.Minus + txt,
+        'soft miniBtn',
+        txt +
+          (m === 'split'
+            ? i
+              ? ' da meta'
+              : ' do almoço'
+            : m === 'pack'
+              ? i
+                ? ' da banca B'
+                : ' da banca A'
+              : ''),
+        val(w, i) ? '' : 'disabled',
+      )
+    const face = (k, n = 76) =>
+      art(
+        k,
+        n,
+        {
+          trade: { juice: 'suco', bread: 'pão', apple: 'maçã', coin: 'moedas' },
+          power: { wallet: 'Carteira', bread: 'Preço do pão' },
+          freight: { car: 'Entrega' },
+        }[m]?.[k] || '',
+      )
+    const AB = (i) => '<i class="ab">' + 'AB'[i] + '</i>'
+    if (pair()) {
+      const t = tutorial ? practice : g,
+        reverse = tutorial ? false : w.flip
+      const plate = (i) =>
+        button(
+          'pick:' + i,
+          t.terms[i],
+          'plate ' + (sel === i ? 'lit' : w.links.includes(i) ? 'dim' : ''),
+          '',
+          'data-drag="plate" aria-pressed="' + (sel === i) + '"',
+        )
+      const dest = (i) => {
+        const from = w.links[i],
+          has = from >= 0
+        return tile(
+          i,
+          face(t.art[i], 76) +
+            capt(t.labels[i]) +
+            `<span class="slot ${has ? 'filled' : ''}">${has ? t.terms[from] : I.Plus + 'Colocar placa'}</span>`,
+          (has ? 'attached ' : '') +
+            (wasWrong && has && from !== i && !tutorial ? 'incorrect' : ''),
+          drop(i),
+        )
+      }
+      head = flag('Placas da vila', 'blue') + small('Toque ou arraste')
+      out = col(row(plate(0), plate(1)), row(dest(+reverse), dest(+!reverse)))
+      task = sel >= 0 ? 'Agora escolha o destino.' : 'Escolha uma placa e toque no lugar.'
+    } else if (m === 'trade') {
+      const has = (a && x) || b
+      const wish = x ? 'bread' : 'juice'
+      head =
+        flag(
+          x
+            ? b
+              ? 'Outra compra · moedas'
+              : a
+                ? 'Troca direta · pão'
+                : 'Duas tentativas'
+            : 'Feira da vila',
+          'blue',
+        ) + row(small('Lia quer'), face('apple', 42), small('Léo quer'), face(wish, 42))
+      const person = (who, name, want, hold) =>
+        '<div class="person" ' +
+        (who === 'leo' ? 'data-drop="leo"' : '') +
+        '>' +
+        row(face(who, 91), col(capt(name), row(small('Quero'), face(want, 36)))) +
+        row(hold) +
+        '</div>'
+      const bid = (i, k, t) =>
+        tile(i, face(k, 47) + capt(t), 'bid ' + (val(w, i) ? 'lit' : ''), 'data-drag="bid"')
+      out =
+        person(
+          'lia',
+          'Lia',
+          'apple',
+          has ? row(face('apple', 60), flag('Maçã')) : face('basket', 57),
+        ) +
+        col(
+          row(bid(0, 'bread', 'Pão'), bid(1, 'coin', 'Moedas')),
+          row(
+            a ? flag(x ? '1 · Pão aceito' : 'Pão recusado', x ? '' : 'warn') : '',
+            b ? flag(x ? '2 · Moedas aceitas' : 'Moedas aceitas') : '',
+          ),
+        ) +
+        person('leo', 'Léo', wish, has ? face(b ? 'coin' : 'bread', 60) : face('apple', 57))
+      task = a
+        ? x
+          ? 'Agora simule outra compra com moedas.'
+          : 'Teste também as moedas.'
+        : 'Toque no pão ou leve-o até Léo.'
+    } else if (m === 'ledger') {
+      const balance = total(w)
+      head = coins('wallet', 'Saldo', balance) + flag('Começo · ' + x, 'blue')
+      out = col(
+        row(
+          two((i) => {
+            const delta = p[i + 1],
+              done = i < a
+            return `<div class="entry ${done ? 'posted' : ''}" data-entry="${i}">${row(face(id === 26 ? 'plant' : delta < 0 ? 'basket' : 'juice', 54), capt(id === 26 ? 'Juros' : delta < 0 ? (i ? 'Entrega' : 'Copos') : 'Venda'))}${row(flag((delta < 0 ? '− ' : '+ ') + Math.abs(delta), delta < 0 ? 'warn' : ''), done ? I.Check : small('Passo ' + (i + 1)))}${done ? capt('Saldo ' + (x + y + (i ? z : 0))) : small('A registrar')}</div>`
+          }),
+        ),
+        tile(
+          0,
+          (u
+            ? 'Movimentos registrados'
+            : id === 26
+              ? 'Receber juros'
+              : p[a + 1] < 0
+                ? 'Registrar saída'
+                : 'Registrar entrada') + arrow,
+          'horizontal',
+          u ? 'disabled' : '',
+        ),
+      )
+    } else if (m === 'freight') {
+      head = flag('Mesmo lanche', 'blue') + small('Preço + entrega')
+      out = two((i) => {
+        const n = val(w, i),
+          item = p[2 * i],
+          fee = p[2 * i + 1]
+        return tile(
+          i,
+          '<div class="awning"></div>' +
+            row(AB(i), face('juice', 48), badge(item)) +
+            row(face('car', 46), small(fee ? 'Entrega + ' + fee : 'Entrega incluída')) +
+            (n ? row(capt('Total'), badge(item + fee)) : flag('Somar', 'blue')),
+          'stall ' + lit(n),
+        )
+      })
+    } else if (m === 'offer') {
+      const n = x + a * y + b * z * l
+      head =
+        flag('Oferta por ' + l + (l === 1 ? ' mês' : ' meses'), 'blue') +
+        row(capt('Total A'), badge(n))
+      out =
+        col(
+          row(
+            AB(0),
+            face('tag', 45),
+            capt('Anúncio'),
+            badge(x),
+            level === 2 && !tutorial ? flag(face('shield', 26) + 'Pede senha', 'warn') : '',
+          ),
+          row(
+            tile(
+              0,
+              face('car', 56) + capt('Entrega') + (a ? badge(y) : flag('Abrir', 'blue')),
+              lit(a),
+            ),
+            tile(
+              1,
+              face('calendar', 56) +
+                capt('Assinatura') +
+                (b ? row(small(l + ' × ' + z), badge(z * l)) : flag('Abrir', 'blue')),
+              lit(b),
+            ),
+          ),
+        ) +
+        arrow +
+        '<div class="entry">' +
+        row(AB(1), face('shop', 65)) +
+        capt('Tudo incluído') +
+        badge(p[4]) +
+        '</div>'
+    } else if (m === 'file' || m === 'proof') {
+      head =
+        row(
+          face(tutorial ? areas[area][1] : g.icon, 46),
+          capt(m === 'proof' ? 'Qual é a pista?' : 'Pistas da vila'),
+        ) + flag(a + b + ' de 2', 'blue')
+      const clues = [0, 1].map((i) => {
+        const [symbol, title, desc] = r.cards[i]
+        const icon = tutorial ? symbol : caseArt(id, level, i) || symbol
+        const open = val(w, i),
+          visual = tutorial ? '' : casePicture(id, level, i)
+        return tile(
+          i,
+          row(face(icon, 64), capt(title)) +
+            (open
+              ? '<span class="fact">' + desc + '</span>' + visual
+              : flag((m === 'proof' ? I.Search : I.BookOpen) + 'Abrir pista', 'blue')),
+          'case ' + lit(open),
+          drop(i) + ' aria-expanded="' + !!open + '"',
+        )
+      })
+      const lens = button(
+        'select',
+        I.Search + 'Lupa',
+        'lens ' + (sel === 3 ? 'lit' : ''),
+        'Usar lupa',
+        'data-drag="source"',
+      )
+      out = clues[0] + (m === 'proof' ? lens : '') + clues[1]
+      task =
+        a + b
+          ? 'Abra a pista que falta.'
+          : m === 'proof'
+            ? 'Use a lupa ou toque.'
+            : 'Toque nos dois cartões.'
+    } else if (m === 'bag') {
+      const cost = spent(w),
+        left = x - cost
+      head =
+        coins('wallet', 'Carteira', Math.max(0, left), x) +
+        row(
+          small('Na cesta'),
+          badge(cost),
+          flag(
+            left < 0 ? 'Falta ' + -left : left === 1 ? 'Sobra 1' : 'Sobram ' + left,
+            left < 0 || (level === 2 && left < 2) ? 'warn' : '',
+          ),
+        )
+      const ks = ['apple', 'juice', 'cake'],
+        names = ['Maçã', 'Suco', 'Bolo']
+      out = `<div class="shelf" data-drop="return"><div class="awning"></div>${row(...p.slice(2).map((price, i) => (val(w, i) ? '<div class="blank">' + face(ks[i], 73) + names[i] + badge(price) + '</div>' : tile(i, face(ks[i], 77) + names[i] + badge(price), 'food', 'data-drag="food"', names[i] + ', ' + price + ' moedas'))))}</div>${arrow}<div class="basket" data-drop="basket">${face('basket', 86)}${cost ? row(...p.slice(2).map((_price, i) => (val(w, i) ? tile(i, face(ks[i], 51) + small('Retirar'), 'taken', 'data-drag="taken"', 'Retirar ' + names[i]) : ''))) : small('Cesta vazia')}</div>`
+      if (cost && !u) task = bagTip(w)
+      if (level === 2 && u) task = 'A volta está garantida!'
+    } else if (m === 'split' || m === 'goal') {
+      const split = m === 'split'
+      if (split) {
+        head =
+          coins('wallet', 'Livres', x - a - b, x) +
+          (level === 2
+            ? flag(a + b + ' de 8 separadas', a + b > 8 ? 'warn' : a + b === 8 ? '' : 'blue')
+            : '')
+        out =
+          source('wallet', 'Carteira', 'Uma por vez') +
+          arrow +
+          two((i) => {
+            const n = val(w, i),
+              cap = level === 2 ? 3 : p[i + 1]
+            return col(
+              tile(
+                i,
+                face(i ? 'pig' : 'basket') +
+                  capt(i ? 'Meta' : 'Almoço') +
+                  chips(n, Math.max(cap, n)) +
+                  flag(
+                    level === 2 ? n + ' · mínimo 3' : n + ' de ' + cap,
+                    level === 2
+                      ? n >= 3
+                        ? ''
+                        : 'blue'
+                      : n > cap
+                        ? 'warn'
+                        : n === cap
+                          ? ''
+                          : 'blue',
+                  ),
+                lit(level === 2 ? n >= 3 : n === cap),
+                drop(i),
+              ),
+              back(i),
+            )
+          })
+        if (level === 2)
+          task =
+            a + b > 8
+              ? 'Use só oito moedas. Devolva uma à carteira.'
+              : a + b === 7
+                ? 'Onde vai a última moeda?'
+                : ''
+        else if (a > y || b > z) task = 'Passou da marca. Retire uma moeda.'
+      } else {
+        const now = x + a * z
+        head =
+          row(face('bike', 64), capt('Meta da bicicleta'), badge(y)) + flag('Semana ' + a, 'blue')
+        out =
+          source('wallet', 'Depósito', z + ' por semana') +
+          arrow +
+          tile(
+            0,
+            row(face('pig', 86), capt(now + ' de ' + y)) +
+              chips(now, y) +
+              flag('No começo havia ' + x, 'blue'),
+            'wide ' + lit(u),
+            drop(0),
+          )
+      }
+    } else if (m === 'half') {
+      head = flag('Total de ' + x + ' fichas', 'blue') + capt('50% = metade')
+      out =
+        col(
+          button(
+            'select',
+            face('jar', 73) + capt('Pote de Lia') + chips(x - a, x) + badge(x - a),
+            'tile ' + lit(sel === 3),
+            '',
+            'data-drag="source"',
+          ),
+          back(0, 'Devolver'),
+        ) +
+        arrow +
+        tile(0, face('jar', 73) + capt('Pote de Léo') + chips(a, x) + badge(a), '', drop(0))
+      task =
+        a > x / 2
+          ? 'Devolva uma ficha e compare os grupos.'
+          : 'Toque no pote de Léo para mover uma ficha.'
+    } else if (m === 'income') {
+      const now = a * y + b * z
+      head = coins('wallet', 'Recebido', now) + flag('Preço pago · ' + x, 'blue')
+      out = two((i) =>
+        tile(
+          i,
+          AB(i) +
+            face(['share', 'wallet'][i]) +
+            capt(['Venda', 'Distribuição'][i]) +
+            row(capt('+'), badge(i ? z : y)) +
+            flag(val(w, i) ? 'Feito' : 'Receber', val(w, i) ? '' : 'blue'),
+          lit(val(w, i)),
+        ),
+      )
+    } else if (m === 'pack') {
+      head = row(
+        small('Pedido'),
+        list(x, () => face('apple', 36)),
+        flag('Entrega uma vez', 'blue'),
+      )
+      out = two((i) => {
+        const n = val(w, i),
+          q = i ? 1 : 2,
+          cost = i ? 4 : 6,
+          fee = !i ? y : 0,
+          total = n * cost + (n ? fee : 0)
+        return col(
+          tile(
+            i,
+            '<div class="awning"></div>' +
+              row(
+                AB(i),
+                list(q, () => face('apple', 40)),
+                badge(cost),
+              ) +
+              row(
+                small('Entrega + ' + fee),
+                flag(n * q + (n * q === 1 ? ' maçã' : ' maçãs'), 'blue'),
+              ) +
+              (n
+                ? row(
+                    capt('Total'),
+                    badge(total),
+                    flag(n === limit(i) ? I.Check : '+ Pacote', n === limit(i) ? '' : 'blue'),
+                  )
+                : flag('+ Pacote', 'blue')),
+            'stall ' + lit(n),
+          ),
+          back(i, 'Tirar pacote'),
+        )
+      })
+    } else if (m === 'parts' || m === 'discount') {
+      const parts = m === 'parts',
+        now = parts ? a * z : x + p.slice(1, a + 1).reduce((s, v) => s + v, 0)
+      head =
+        coins('wallet', parts ? 'Total das parcelas' : 'Preço agora', now) +
+        flag((parts ? 'À vista · ' : 'Preço inicial · ') + x, 'blue')
+      out = col(
+        row(
+          list(
+            size(),
+            (i) =>
+              `<div class="slip ${i < a ? 'used' : ''}">${face(parts ? 'calendar' : 'tag', 60)}${small(parts ? 'Mês ' + (i + 1) : level === 2 ? (i ? 'Sobe 50%' : 'Cai 50%') : 'Etiqueta ' + (i + 1))}${capt(parts ? z + ' moedas' : (p[i + 1] > 0 ? '+' : '') + p[i + 1])}${i < a ? I.Check : ''}</div>`,
+          ),
+        ),
+        tile(
+          0,
+          u ? I.Check + 'Tudo calculado' : (parts ? 'Somar parcela' : 'Aplicar etiqueta') + arrow,
+          'horizontal',
+          u ? 'disabled' : '',
+        ),
+      )
+    } else if (m === 'grow') {
+      const fixed = id === 9
+      head =
+        flag('Começo · ' + x, 'blue') +
+        capt('Rodada ' + a + ' de ' + y) +
+        small('Regra de brincadeira')
+      const path = (f) =>
+        `<div class="growth ${f ? 'simple' : ''}">${row(face(f ? 'coin' : 'plant', 45), capt(f ? 'Azul · + ' + z : 'Verde · dobrar'))}${row(
+          list(y + 1, (i) => {
+            const n = f ? x + z * i : x * 2 ** i
+            return (
+              (i ? arrow : '') +
+              col(
+                flag(i === 0 ? 'Início' : 'Vez ' + i, 'blue'),
+                i <= a ? chips(n) : '<b>?</b>',
+                i <= a ? badge(n) : '',
+              )
+            )
+          }),
+        )}</div>`
+      out = col(
+        path(true) + (fixed ? '' : path(false)),
+        tile(
+          0,
+          u ? I.Check + 'Rodadas completas' : arrow + 'Avançar rodada',
+          'horizontal',
+          u ? 'disabled' : '',
+        ),
+      )
+    } else if (m === 'time') {
+      head = row(
+        face('flag', 48),
+        capt((id === 16 ? 'Conserto' : 'Festa') + ' no dia ' + x),
+        flag(
+          level === 2 ? (id === 16 ? 'Preciso de 6' : 'Preciso de 8') : 'Verifique o prazo',
+          'gold',
+        ),
+      )
+      out = two((i) => {
+        const when = p[1 + i],
+          n = p[3 + i],
+          open = val(w, i)
+        return tile(
+          i,
+          row(AB(i), face(open && when <= x ? 'open' : 'chest', 76), badge(n)) +
+            capt('Abre no dia ' + when) +
+            `<div class="days">${list(5, (j) => '<span class="' + (when === (j === 4 && y === 1 && z === 90 ? 90 : j + 1) && open ? 'when ' : '') + (j + 1 === x ? 'due' : '') + '">' + (j === 4 && z === 90 ? '…90' : j + 1) + '</span>')}</div>` +
+            (open
+              ? flag(
+                  when > x
+                    ? 'Abre tarde'
+                    : level === 2 && n < (id === 16 ? 6 : 8)
+                      ? n + 1 === (id === 16 ? 6 : 8)
+                        ? 'Falta 1 moeda'
+                        : 'Faltam ' + ((id === 16 ? 6 : 8) - n) + ' moedas'
+                      : level === 2
+                        ? 'A tempo · valor suficiente'
+                        : 'A tempo',
+                  when <= x && !(level === 2 && n < (id === 16 ? 6 : 8)) ? '' : 'warn',
+                )
+              : flag('Testar', 'blue')),
+          'wide ' + lit(open),
+        )
+      })
+    } else if (m === 'power') {
+      head = flag('Mesmo tipo de pão', 'blue')
+      out = two((i) => {
+        const n = p[2 * i],
+          k = p[2 * i + 1],
+          open = val(w, i),
+          total = Math.floor(n / k)
+        return tile(
+          i,
+          capt(i ? 'Depois' : 'Antes') +
+            row(face('wallet', 46), badge(n), face('bread', 47), badge(k)) +
+            (open
+              ? col(
+                  '<span class="coins">' + list(total, () => face('bread', 32)) + '</span>',
+                  flag(total + ' pães · sobra ' + (n % k)),
+                )
+              : flag('Comprar', 'blue')),
+          'wide ' + lit(open),
+        )
+      })
+    } else if (m === 'path') {
+      head = row(face('share', 49), capt('Valor no começo'), chips(x), badge(x))
+      out = two((i) =>
+        tile(
+          i,
+          row(AB(i), capt('Caminho ' + (i ? 'B' : 'A'))) +
+            face('share', 61) +
+            (val(w, i)
+              ? col(
+                  row(chips(p[i + 1]), badge(p[i + 1])),
+                  flag(p[i + 1] > x ? 'Subiu' : 'Caiu', p[i + 1] > x ? '' : 'warn'),
+                )
+              : flag('Descobrir', 'blue')),
+          'wide ' + lit(val(w, i)),
+        ),
+      )
+    }
+    if (m === 'goal' && level === 2 && !tutorial) {
+      const trail = list(
+        size() + 1,
+        (i) =>
+          '<span class="' +
+          (i === a ? 'current' : i < a ? 'past' : '') +
+          '">' +
+          (i ? 'Sem. ' + i : 'Início') +
+          '<b>' +
+          (i <= a ? x + i * z : '?') +
+          '</b></span>',
+      )
+      out = '<div class="col">' + row(out) + '<div class="trail">' + trail + '</div></div>'
+    }
+    if (!tutorial && w.practice && m === 'time') head += flag('Desafio · dia ' + r.p[0], 'blue')
+    else if (!tutorial && w.prove)
+      head += '<span class="stepnote proofnote">' + I.Lightbulb + r.q + '</span>'
+    else if (
+      !tutorial &&
+      [
+        'file',
+        'proof',
+        'power',
+        'ledger',
+        'pack',
+        'parts',
+        'path',
+        'grow',
+        'half',
+        'goal',
+        'offer',
+        'income',
+        'discount',
+        'freight',
+      ].includes(m)
+    )
+      head += '<span class="stepnote">' + I.Lightbulb + g.story[level] + '</span>'
+    const undo = button(
+      'undo',
+      I.Undo2 + 'Desfazer',
+      'soft miniBtn',
+      '',
+      w.history.length && !tutorial ? '' : 'disabled',
+    )
+    return `<div class="table ${m} ${tutorial ? 'demotable' : ''}" data-frame="${demo}" data-example="${demoType()}"><div class="topline">${head}${tutorial ? '' : undo}</div><div class="bench">${out}</div>${tutorial ? '' : response(task)}</div>`
+  }
+
+  function table(w, tutorial = false, sel = selected, practice = null) {
+    if (middle) return middleTable(w, tutorial, sel, practice)
     const { mode: m, p } = r,
       [x, y, z] = p,
       { a, b } = w,
@@ -1010,12 +1899,15 @@ export function mountVila(element, host) {
   function response(task) {
     let opt = false
     if (v.practice) return comparison()
+    if (v.prove) return proofRow()
     if ((ready(v) || v.predict) && !pair()) {
       opt = r.opts
         .map((o, i) =>
           button(
             (v.predict ? 'guess:' : 'answer:') + i,
-            (level === 2 ? '<i class="ab">' + 'ABCDE'[i] + '</i>' : '') + o,
+            (level === 2 && (!middle || !r.opts.some((o) => /(^| )[AB]( |$)/.test(o)))
+              ? '<i class="ab">' + 'ABCDE'[i] + '</i>'
+              : '') + o,
             'choice ' +
               ((v.predict ? v.idea : v.answer) === i ? (wasWrong ? 'incorrect' : 'lit') : ''),
             '',
@@ -1023,7 +1915,7 @@ export function mountVila(element, host) {
           ),
         )
         .join('')
-      return `<div class="response ${v.predict ? 'prediction' : ''}">${opt}${v.predict ? button('predict', 'Experimentar' + arrow, 'blueBtn') : level === 2 ? button('trial', 'Testar de novo', 'soft') : ''}</div>`
+      return `<div class="response ${v.predict ? 'prediction' : ''}">${opt}${v.predict ? button('predict', 'Experimentar' + arrow, 'blueBtn') : level === 2 ? button('trial', middle && ['bag', 'split'].includes(r.mode) ? 'Comparar planos' : middle && r.mode === 'time' ? 'Mudar o dia' : 'Testar de novo', 'soft') : ''}</div>`
     }
     const progress = pair()
       ? v.links.filter((i) => i >= 0).length
@@ -1035,15 +1927,173 @@ export function mountVila(element, host) {
     return `<div class="response">${pair() ? flag(progress + ' de 2', 'blue') : row(list(size(), (i) => '<i class="tick ' + (i < progress ? 'ok' : '') + '">' + (i < progress ? I.Check : i + 1) + '</i>'))}${task && !wasWrong ? small(task) : ''}${level === 2 && !v.history.length && !hidePrediction() ? button('predict', I.Lightbulb + (v.idea >= 0 ? 'Ideia · ' + r.opts[v.idea] : 'Quero prever'), 'yellow') : level === 2 && v.idea >= 0 ? flag('Minha ideia · ' + r.opts[v.idea], 'blue') : ''}</div>`
   }
   function ask() {
-    return v.practice ? r.ask : v.predict || (ready(v) && !pair()) ? r.q : r.ask
+    return v.practice && r.mode === 'time'
+      ? 'Mude o dia do pagamento. Qual caixa serve agora?'
+      : v.prove
+        ? 'Qual pista explica sua resposta?'
+        : middle &&
+            v.practice &&
+            ready(v) &&
+            ['bag', 'split'].includes(r.mode) &&
+            (snapshot.a !== v.a || snapshot.b !== v.b || snapshot.c !== v.c)
+          ? 'Sua nova escolha está pronta. Você pode usá-la ou voltar à anterior.'
+          : v.practice
+            ? r.ask
+            : v.predict || (ready(v) && !pair())
+              ? r.q
+              : r.ask
   }
   function play() {
-    const possible = pair() ? v.links.every((i) => i >= 0) : ready(v) && v.answer >= 0
+    const possible = v.prove ? v.why >= 0 : pair() ? ready(v) : ready(v) && v.answer >= 0
     return `<section class="playing ${wasWrong ? 'wrong' : ''} ${v.predict ? 'predicting' : ''}">${guide(notice || ask(), notice ? 'zlook' : 'ztalk')}<div class="card toy">${table(v)}</div>
- <div class="tools">${notice ? button('ask', I.Volume2 + 'Missão', 'soft') : `<span class="tip">${I.MousePointerClick} ${v.practice ? 'Experimente sem perder a escolha.' : v.predict ? 'O palpite não vale ponto.' : ready(v) && v.idea >= 0 ? 'Sua ideia era ' + r.opts[v.idea] + '. E agora?' : pair() ? 'Toque ou arraste.' : ready(v) ? 'Escolha e confira.' : 'Toque nas figuras para testar.'}</span>`}
- ${button('fact', I.BookOpen + 'Descoberta', 'white')}${button('hint', I.Lightbulb + 'Pista', 'white')}${button('reset', I.RotateCcw + 'Reiniciar', 'white')}${button('help', I.Play + 'Ver como', 'white')}${v.practice || v.predict ? '' : button('check', I.Check + 'Pronto!', 'blueBtn primary', 'Conferir', possible ? '' : 'disabled')}</div></section>`
+ <div class="tools">${notice ? button('ask', I.Volume2 + 'Missão', 'soft') : `<span class="tip">${I.MousePointerClick} ${v.practice ? 'Experimente sem perder a escolha.' : v.prove ? 'Mostre por quê.' : v.predict ? 'O palpite não vale ponto.' : ready(v) && v.idea >= 0 ? 'Sua ideia era ' + r.opts[v.idea] + '. E agora?' : pair() ? 'Toque ou arraste.' : ready(v) ? 'Escolha e confira.' : 'Toque nas figuras para testar.'}</span>`}
+ ${button('fact', I.BookOpen + 'Descoberta', 'white')}${button('hint', I.Lightbulb + 'Pista', 'white')}${button('reset', I.RotateCcw + 'Reiniciar', 'white')}${button('help', I.Play + 'Ver como', 'white')}${v.practice || v.predict ? '' : button('check', I.Check + (middle && level === 2 && !v.prove ? 'Explicar' : 'Pronto!'), 'blueBtn primary', 'Conferir', possible ? '' : 'disabled')}</div></section>`
   }
+  function proofRow() {
+    return (
+      '<div class="response evidence">' +
+      flag(r.opts[v.answer], 'blue') +
+      r.proof
+        .map((o, i) =>
+          button(
+            'why:' + i,
+            o,
+            'choice ' + (v.why === i ? (wasWrong ? 'incorrect' : 'lit') : ''),
+            '',
+            'aria-pressed="' + (v.why === i) + '"',
+          ),
+        )
+        .join('') +
+      button('revise', I.ArrowLeft + 'Rever', 'soft') +
+      '</div>'
+    )
+  }
+  function middleReceipt() {
+    if (pair())
+      return row(
+        ...g.terms.map((t, i) => col(art(g.art[i], 55), '<b>' + t + '</b>', small(g.labels[i]))),
+      )
+    const [x, y, z] = r.p,
+      { a, b } = v
+    const block = (k, l, n, unit = '') =>
+      col(
+        art(k, 48),
+        small(l),
+        unit ? flag(n + ' ' + (n === 1 ? unit : unit + 's'), 'blue') : badge(n),
+      )
+    let pic = ''
+    switch (r.mode) {
+      case 'trade':
+        pic = row(
+          col(art('bread', 52), flag(level ? 'Pão aceito' : 'Pão recusado', level ? '' : 'warn')),
+          col(art('coin', 52), flag('Moedas aceitas')),
+          arrow,
+          col(art('apple', 52), small('Uma maçã')),
+        )
+        break
+      case 'bag':
+        pic = row(
+          col(
+            row(...['apple', 'juice', 'cake'].map((icon, i) => (val(v, i) ? art(icon, 45) : ''))),
+            small('Na cesta'),
+            badge(spent(v)),
+          ),
+          arrow,
+          block('wallet', 'Sobrou', x - spent(v)),
+        )
+        break
+      case 'split':
+        pic = row(
+          block('basket', 'Almoço', a),
+          block('pig', 'Meta', b),
+          block('wallet', 'Livres', x - a - b),
+        )
+        break
+      case 'goal':
+        pic = row(
+          block('pig', 'Início', x),
+          block('calendar', 'Tempo', a, 'semana'),
+          block('bike', 'Meta', y),
+        )
+        break
+      case 'half':
+        pic = row(block('jar', 'Lia', x - a, 'ficha'), block('jar', 'Léo', a, 'ficha'))
+        break
+      case 'freight':
+        pic = row(block('juice', 'Banca A', x + y), block('juice', 'Banca B', z + r.p[3]))
+        break
+      case 'ledger':
+      case 'discount':
+        pic = row(
+          block(g.icon, 'Antes', x),
+          arrow,
+          block(g.icon, 'Passo 1', x + y),
+          arrow,
+          block(g.icon, 'Fim', x + y + z),
+        )
+        break
+      case 'time':
+        pic = row(
+          block('chest', 'A · dia ' + y, r.p[3]),
+          col(art('flag', 48), small('Prazo'), flag('Dia ' + x, 'gold')),
+          block('chest', 'B · dia ' + z, r.p[4]),
+        )
+        break
+      case 'parts':
+        pic = row(block('wallet', 'À vista', x), block('calendar', 'Parcelado', y * z))
+        break
+      case 'pack':
+        pic = row(
+          block('apple', 'Banca A', Math.ceil(x / 2) * 6 + y),
+          block('apple', 'Banca B', x * 4),
+        )
+        break
+      case 'power':
+        pic = row(
+          col(art('bread', 48), small('Antes'), flag(Math.floor(x / y) + ' pães')),
+          col(art('bread', 48), small('Depois'), flag(Math.floor(z / r.p[3]) + ' pães')),
+        )
+        break
+      case 'path':
+        pic = row(
+          block('share', 'Início', x),
+          block('graph', 'Caminho A', y),
+          block('graph', 'Caminho B', z),
+        )
+        break
+      case 'income':
+        pic = row(block('share', 'Compra', x), block('wallet', 'Recebido', y + z))
+        break
+      case 'grow':
+        pic = row(
+          block('wallet', 'Início', x),
+          block('coin', 'Soma fixa', x + y * z),
+          id === 9 ? '' : block('plant', 'Dobro', x * 2 ** y),
+        )
+        break
+      case 'offer':
+        pic = row(block('tag', 'Oferta A', x + y + z * r.p[3]), block('shop', 'Oferta B', r.p[4]))
+        break
+      default:
+        pic = row(...r.cards.map(([k, t], i) => col(art(caseArt(id, level, i) || k, 56), small(t))))
+    }
+    return col(
+      pic,
+      v.idea >= 0
+        ? row(
+            small('Palpite'),
+            flag(r.opts[v.idea], 'blue'),
+            arrow,
+            small('Resultado'),
+            flag(r.opts[v.answer]),
+          )
+        : row(small(r.q), flag(r.opts[v.answer])),
+      v.prove ? flag(I.Check + r.proof[v.why], 'blue') : '',
+    )
+  }
+
   function receipt() {
+    if (middle) return middleReceipt()
     const [x, y, z, l] = r.p
     const block = (icon, t, num) =>
       col(art(icon, 43), small(t), typeof num === 'number' ? badge(num) : '<b>' + num + '</b>')
@@ -1239,7 +2289,7 @@ export function mountVila(element, host) {
       (field ? '' : header()) +
       (view === 'map' ? map() : view === 'intro' ? intro() : view === 'play' ? play() : win())
     if (field) {
-      root.querySelector('[data-a=check]')?.remove()
+      if (!middle || level !== 2 || v.prove) root.querySelector('[data-a=check]')?.remove()
       root.querySelector('[data-a=hint]')?.remove()
     }
     if (host.locked)
@@ -1250,7 +2300,10 @@ export function mountVila(element, host) {
       root.querySelectorAll('nav button').forEach((el) => {
         el.disabled = true
       })
-    if (view === 'play' && v.predict) root.querySelector('.bench').inert = true
+    if (view === 'play' && (v.predict || v.prove)) {
+      root.querySelector('.bench').inert = true
+      root.querySelector('[data-a=undo]').disabled = true
+    }
     if (!top && focus)
       root.querySelector('[data-a="' + focus + '"]')?.focus({ preventScroll: true })
     if (top) {
@@ -1300,7 +2353,21 @@ export function mountVila(element, host) {
               : notice || ask()
     let text = view === 'intro' && running && !panel && !force ? [t, demoTexts[demoType()][0]] : [t]
     if (view === 'play' && !panel && !notice) {
-      if (pair() && force)
+      if (middle) {
+        if (force && !v.prove && !v.predict && !v.practice && g.story[level] !== t)
+          text.unshift(g.story[level])
+        if (v.practice && r.mode === 'time') text.push(dayResult(v))
+        else if (v.prove) text.push(...r.proof)
+        else if (pair() && force)
+          text.push(...g.terms, ...(v.flip ? [...g.labels].reverse() : g.labels))
+        else if (t === r.q) {
+          if (force && r.cards) text = [...r.cards.flatMap((c) => c.slice(1)), r.q]
+          text.push(...r.opts)
+        } else if (r.cards && force)
+          r.cards.forEach((card, i) => {
+            text.push(...card.slice(1, val(v, i) ? 3 : 2))
+          })
+      } else if (pair() && force)
         text.push(...[...scope.querySelectorAll('.plate,.bench .tile b')].map((e) => e.textContent))
       else if (t === r.q) {
         if (force && r.mode === 'file') text = [...g.cards.flatMap((c) => c.slice(1)), r.q]
@@ -1375,7 +2442,13 @@ export function mountVila(element, host) {
       focus = scope.activeElement?.dataset.a
     screen.outerHTML = preview()
     const next = (panel === 'demo' ? modal : root).querySelector('.tutorial')
-    if (focus) next.querySelector('[data-a="' + focus + '"]')?.focus({ preventScroll: true })
+    if (focus) {
+      let target = next.querySelector('[data-a="' + focus + '"]:not(:disabled)')
+      if (!target && ['next', 'prev', 'again', 'run'].includes(focus))
+        target = next.querySelector('[data-a="' + (demo === 2 ? 'again' : 'next') + '"]')
+      target?.focus({ preventScroll: true })
+    }
+
     if (r.mode === 'bag' && old && !matchMedia('(prefers-reduced-motion:reduce)').matches) {
       const apple = next.querySelector(product),
         box = apple.getBoundingClientRect()
@@ -1418,7 +2491,108 @@ export function mountVila(element, host) {
     )
     animation.onfinish = () => token.remove()
   }
+  function middleMove(old, scope = root) {
+    const get = (x) => scope.querySelector('.table ' + x)
+    if (pair()) {
+      const i = [0, 1].find((i) => v.links[i] >= 0 && old.links[i] !== v.links[i])
+      if (i !== undefined)
+        fly(
+          get('[data-a="pick:' + v.links[i] + '"]'),
+          get('[data-drop="' + i + '"] .slot'),
+          '<b>' + g.terms[v.links[i]] + '</b>',
+        )
+      return
+    }
+    const i = v.a === old.a ? 1 : 0
+    const delta = val(v, i) - val(old, i)
+    if (r.mode === 'pack' && delta < 0) {
+      const target = get('[data-n="' + i + '"]')
+      return fly(
+        target.querySelector('.flag'),
+        target.querySelector('.amount'),
+        art('apple', 40) + (i ? '' : art('apple', 40)),
+      )
+    }
+    if (['split', 'pix', 'half', 'goal'].includes(r.mode)) {
+      const dest = get('[data-drop="' + i + '"]'),
+        source = get('[data-drag="source"]')
+      fly(
+        delta < 0 ? dest : source,
+        delta < 0 ? source : dest,
+        art('coin', 44) + (r.mode === 'goal' ? '<b>× ' + r.p[2] + '</b>' : ''),
+      )
+    } else showMove(scope, r.mode === 'ledger' ? v.a - 1 : i)
+  }
+  function showMove(scope, i) {
+    const get = (s) => scope.querySelector('.table ' + s)
+    if (['parts', 'discount'].includes(r.mode)) {
+      const box =
+        scope.querySelector('.bench .slip.used:last-of-type') ||
+        [...scope.querySelectorAll('.bench .slip.used')].at(-1)
+      const wallet = get('.topline .amount')
+      const up = r.mode === 'parts' || scope.querySelectorAll('.bench .slip.used').length > 1
+      fly(up ? box : wallet, up ? wallet : box, art('coin', 44))
+    }
+    if (r.mode === 'pack') {
+      const stall = get('[data-n="' + i + '"]')
+      if (stall)
+        fly(
+          stall.querySelector('.amount'),
+          stall.querySelector('.flag'),
+          art('apple', 40) + (i ? '' : art('apple', 40)),
+        )
+    }
+    if (r.mode === 'freight') {
+      const stall = get('[data-n="' + i + '"]')
+      if (stall && i === 0)
+        fly(
+          stall.querySelector('[data-art=car]'),
+          [...stall.querySelectorAll('.amount')].at(-1),
+          art('coin', 42),
+        )
+    }
+    if (r.mode === 'proof') fly(get('.lens'), get('[data-n="' + i + '"]'), I.Search)
+    if (r.mode === 'trade') {
+      const src = get('[data-n="' + i + '"]'),
+        leo = get('[data-drop=leo]'),
+        lia = get('.person:first-child')
+      if (i || r.p[0]) {
+        fly(src, leo, art(i ? 'coin' : 'bread', 52))
+        fly(leo, lia, art('apple', 64))
+      } else if (!matchMedia('(prefers-reduced-motion:reduce)').matches)
+        src?.animate(
+          [
+            { transform: 'translateX(0)' },
+            { transform: 'translateX(40px)' },
+            { transform: 'translateX(0)' },
+          ],
+          { duration: 500 },
+        )
+    }
+    if (r.mode === 'ledger') {
+      const a = get('[data-entry="' + i + '"]'),
+        b = get('.topline .amount')
+      if (r.p[i + 1] > 0) fly(a, b, art('coin', 44))
+      else fly(b, a, art('coin', 44))
+    }
+    if (['income', 'offer'].includes(r.mode))
+      fly(get('[data-n="' + i + '"]'), get('.topline .amount'), art('coin', 45))
+  }
+  function middleIllustrate(screen) {
+    const get = (s) => screen.querySelector(s)
+    if (demo === 2 && pair())
+      fly(get('[data-a="pick:0"]'), get('.filled'), '<b>' + drills[area][0][1] + '</b>')
+    if (demo === 2 && ['split', 'pix', 'half', 'goal'].includes(r.mode))
+      fly(
+        get('[data-drag="source"]'),
+        get('[data-drop="0"]'),
+        art('coin', 46) + (r.mode === 'goal' ? '<b>× ' + r.p[2] + '</b>' : ''),
+      )
+    if (demo > 0) showMove(screen, demo - 1)
+  }
+
   function animateMove(old, scope = root) {
+    if (middle) return middleMove(old, scope)
     const get = (x) => scope.querySelector('.table ' + x)
     if (pair()) {
       const i = [0, 1].find((i) => v.links[i] >= 0 && old.links[i] !== v.links[i])
@@ -1451,6 +2625,7 @@ export function mountVila(element, host) {
     }
   }
   function illustrate(screen) {
+    if (middle) return middleIllustrate(screen)
     const get = (s) => screen.querySelector(s)
     if (demo === 2 && pair()) fly(get('[data-a="pick:0"]'), get('.filled'), '<b>Cesta</b>')
     if (demo === 2 && ['split', 'pix', 'half', 'goal'].includes(r.mode))
@@ -1485,6 +2660,26 @@ export function mountVila(element, host) {
     remember()
     render()
     animateMove(copy)
+    if (middle) {
+      if (v.practice && ready(v) && ['bag', 'split'].includes(r.mode) && oldAsk !== ask())
+        return announce(ask())
+      if (r.mode === 'trade' && v.a && !v.b)
+        announce(
+          level
+            ? 'Léo aceitou o pão. Agora teste outra compra com moedas.'
+            : 'Léo quer suco. Tente oferecer as moedas.',
+        )
+      else if (r.cards) {
+        const i = v.a !== copy.a ? 0 : 1
+        say([...r.cards[i].slice(1), ...(ready(v) && !v.practice ? [r.q, ...r.opts] : [])])
+      } else if (r.mode === 'split' && level === 2 && v.a + v.b === 7 && !v.practice)
+        announce('Você pode mudar o destino da última moeda.')
+      else if (oldAsk !== ask()) readAloud()
+      else if (pair() && v.links.every((i) => i >= 0))
+        announce('Você pode mudar de ideia antes de conferir.')
+      else if (r.mode === 'bag' && !ready(v) && v.a + v.b + v.c > 0) announce(bagTip(v))
+      return
+    }
     if (r.mode === 'change' && !ready(v) && !v.practice)
       announce(
         v.a + v.b * 2 > 3
@@ -1519,7 +2714,7 @@ export function mountVila(element, host) {
   const helpText =
     () => `<h2>Para o adulto</h2><p>Explorador · 7 a 8 anos. São 44 missões em seis bairros. As moedas das histórias são de brincadeira. As estrelas mostram o que foi concluído.</p>
  ${view !== 'map' ? `<div class="note"><b>${g.source}</b><p>${g.skill}</p><p>${r.hint}</p></div>` : ''}
- <h3>Como acompanhar</h3><p>Peça à criança que mostre o que mudou. Se precisar, use as setas de “Ver como”. Quando aparecer “Quero prever”, convide a criança a comparar o palpite com o resultado. Nos casos com informações escondidas, deixe que investigue primeiro. Um palpite diferente do resultado não tira estrelas.</p>
+ <h3>Como acompanhar</h3><p>Peça à criança que mostre o que mudou. Se precisar, use as setas de “Ver como”. Quando aparecer “Quero prever”, convide a criança a comparar o palpite com o resultado. Nos casos com informações escondidas, deixe que investigue primeiro. ${middle ? 'Na terceira rodada, escolha uma resposta e uma pista para explicar. ' : ''}Um palpite diferente do resultado não tira estrelas.</p>
  <h3>Termos novos</h3><p>Leia os cartões junto com a criança. Ela pode consultar o modelo e ouvir as pistas. Não é necessário decorar as siglas. Taxas e crescimentos são exemplos simplificados, sem recomendação de investimento.</p>
  <h3>Progresso</h3><p>As estrelas acompanham as rodadas conferidas pelo Sistema Zero. Ao sair pela seta, a tentativa fica guardada.</p>`
   function pop(name) {
@@ -1536,7 +2731,7 @@ export function mountVila(element, host) {
     }
     const content =
       name === 'fact'
-        ? `<h2>${g.title}</h2><div class="note">${row(art(g.icon, 92), art('zlook', 98))}<p>${g.fact}</p></div>${button('readFact', I.Volume2 + 'Ouvir', 'yellow')}`
+        ? `<h2>${g.title}</h2><div class="note">${middle ? '<div class="vocab">' + g.dictionary.map(([icon, label, desc], i) => button('vocab:' + i, art(icon, 50) + '<b>' + label + '</b><span>' + desc + '</span>' + I.Volume2, 'term', 'Ouvir ' + label + ', ' + desc, 'aria-pressed="false"')).join('') + '</div>' : row(art(g.icon, 92), art('zlook', 98))}<p>${g.fact}</p></div>${button('readFact', I.Volume2 + 'Ouvir', 'yellow')}`
         : name === 'adult'
           ? helpText()
           : name === 'demo'
@@ -1545,7 +2740,7 @@ export function mountVila(element, host) {
               ? `<h2>Todas as missões</h2><p>${prefs.won.length} de 132 estrelas</p><input type="search" id="filter" aria-label="Buscar missão" placeholder="Buscar missão ou assunto">${filters()}<div id="results">${results('')}</div>`
               : ''
     modal.className = name
-    modal.innerHTML = `<div class="pophead">${button('close', I.X + (name === 'demo' ? 'Voltar ao jogo' : 'Fechar'), 'soft')}</div>${content}`
+    modal.innerHTML = `<div class="pophead">${middle && name === 'demo' ? button('hear', I.Volume2 + 'Ouvir o passo', 'yellow') : ''}${button('close', I.X + (name === 'demo' ? 'Voltar ao jogo' : 'Fechar'), 'soft')}</div>${content}`
     modal.setAttribute('aria-label', modal.querySelector('h2')?.textContent || 'Ajuda')
     if (!modal.open) modal.showModal()
     else modal.querySelector('button')?.focus()
@@ -1600,6 +2795,8 @@ export function mountVila(element, host) {
                 D[i - 1].terms ?? '',
                 D[i - 1].fact,
                 D[i - 1].skill,
+                D[i - 1].dictionary,
+                ...D[i - 1].rounds.flatMap((k) => [k.q, k.cards || '', k.opts]),
                 ...D[i - 1].story,
                 title,
               ].join(' '),
@@ -1617,8 +2814,17 @@ export function mountVila(element, host) {
     return html || '<p>Nenhuma missão encontrada. Tente outro filtro ou nome.</p>'
   }
   function playState() {
-    const { a, b, c, links, answer, idea } = v.practice ? snapshot : v
-    return { mechanic: 'vila', a, b, c, links: [...links], answer, idea }
+    const { a, b, c, links, answer, idea, prove, why } = v.practice ? snapshot : v
+    return {
+      mechanic: 'vila',
+      a,
+      b,
+      c,
+      links: [...links],
+      answer,
+      idea,
+      ...(prove && why >= 0 ? { why } : prove ? { proving: true } : {}),
+    }
   }
   function changed() {
     if (view !== 'play' || v.practice) return
@@ -1665,6 +2871,14 @@ export function mountVila(element, host) {
       modal.querySelector('[data-a="' + a + '"]').focus({ preventScroll: true })
       return
     }
+    if (cmd === 'vocab') {
+      const t = modal.querySelector('[data-a="' + a + '"]')
+      modal.querySelectorAll('.term').forEach((el) => {
+        el.setAttribute('aria-pressed', String(el === t))
+      })
+      return say(g.dictionary[i].slice(1), true)
+    }
+
     if (cmd === 'readFact') return say(g.fact, true)
     if (['adult', 'all', 'fact'].includes(cmd)) return pop(cmd)
     if (cmd === 'close') {
@@ -1677,13 +2891,15 @@ export function mountVila(element, host) {
       stop()
       save()
       render()
-      if (!prefs.quiet) readAloud()
+      if (!prefs.quiet) readAloud(true)
       return
     }
     if (cmd === 'hear') return readAloud(true)
     if (cmd === 'page') {
       pageNo += i
       render()
+      if (middle && innerWidth <= 600)
+        $('#side').scrollIntoView({ block: 'nearest', behavior: 'instant' })
       if (!scope.activeElement)
         root.querySelector('.missions button')?.focus({ preventScroll: true })
       return
@@ -1752,7 +2968,13 @@ export function mountVila(element, host) {
     if (cmd === 'hint') {
       host.onHint?.(level)
       changed()
-      notify(clue())
+      notify(
+        v.practice && r.mode === 'time'
+          ? 'Observe se a caixa abre a tempo e se as moedas bastam.'
+          : v.prove
+            ? feedback()
+            : clue(),
+      )
       const target =
         $('.table .choice')?.parentNode ||
         (pair()
@@ -1776,6 +2998,10 @@ export function mountVila(element, host) {
       if (v.practice) {
         v = fresh()
         v.practice = true
+        if (middle && r.mode === 'time') {
+          v.day = r.p[0]
+          v.a = v.b = 1
+        }
       } else {
         v = fresh()
         delete prefs.drafts[key()]
@@ -1797,11 +3023,35 @@ export function mountVila(element, host) {
       render()
       return readAloud()
     }
+    if (cmd === 'adopt' && v.practice && ready(v)) {
+      v.idea = snapshot.idea
+      v.practice = false
+      v.answer = -1
+      snapshot = null
+      notice = ''
+      selected = -1
+      wasWrong = false
+      remember()
+      render()
+      readAloud()
+      return
+    }
+    if (cmd === 'day' && v.practice && r.mode === 'time' && i >= 1 && i <= 5) {
+      v.day = i
+      notice = ''
+      render()
+      return announce(dayResult(v))
+    }
+
     if (cmd === 'trial') {
       if (!v.practice) {
         snapshot = v
         v = fresh()
         v.practice = true
+        if (middle && r.mode === 'time') {
+          v.day = r.p[0]
+          v.a = v.b = 1
+        }
       } else {
         v = snapshot
         snapshot = null
@@ -1812,6 +3062,24 @@ export function mountVila(element, host) {
       render()
       return readAloud()
     }
+    if (cmd === 'why') {
+      v.why = i
+      notice = ''
+      wasWrong = false
+      remember()
+      render()
+      return announce(r.proof[i])
+    }
+    if (cmd === 'revise') {
+      v.prove = false
+      v.why = -1
+      notice = ''
+      wasWrong = false
+      remember()
+      render()
+      return readAloud()
+    }
+
     if (cmd === 'answer' || cmd === 'guess') {
       if (cmd === 'answer') v.answer = i
       else v.idea = i
@@ -1832,6 +3100,14 @@ export function mountVila(element, host) {
       render()
       return readAloud()
     }
+    if (cmd === 'select' && r.mode === 'proof') {
+      selected = 3
+      notice = ''
+      render()
+      announce('A lupa está pronta. Toque em uma pista.')
+      return
+    }
+
     if (cmd === 'select' || cmd === 'pick') {
       selected = cmd === 'select' ? 3 : i
       wasWrong = false
@@ -1847,6 +3123,13 @@ export function mountVila(element, host) {
       return
     }
     if (cmd === 'act') {
+      if (r.mode === 'time' && v.practice) return announce(dayResult(v))
+      if (r.cards && val(v, i)) {
+        selected = -1
+        render()
+        return say(r.cards[i].slice(1))
+      }
+
       if (pair()) {
         if (selected < 0 && v.links[i] < 0)
           return notify(
@@ -1867,6 +3150,16 @@ export function mountVila(element, host) {
         if (v[k]) v[k]--
       })
     if (cmd === 'check' && !v.predict && !v.practice) {
+      if (middle && level === 2 && !v.prove) {
+        v.prove = true
+        v.why = -1
+        notice = ''
+        wasWrong = false
+        remember()
+        render()
+        readAloud()
+        return
+      }
       return submit()
     }
   }
@@ -1876,7 +3169,12 @@ export function mountVila(element, host) {
     dirty = false
     if (!reply.passed) {
       prefs.won = prefs.won.filter((star) => star !== key())
-      notify(safe(feedback() || reply.feedback), true)
+      if (middle && v.prove && !reply.retryReason) {
+        v.prove = false
+        v.why = -1
+        remember()
+      }
+      notify(safe(reply.retryReason ? reply.feedback : feedback() || reply.feedback), true)
       return
     }
     celebration = reply.feedback || 'Rodada completa!'
@@ -1905,7 +3203,7 @@ export function mountVila(element, host) {
     if (e.button !== 0 || !e.isPrimary) return
     suppress = false
     const el = e.target.closest('[data-drag]')
-    if (!el || busy || host.locked || view !== 'play' || panel || v.predict) return
+    if (!el || busy || host.locked || view !== 'play' || panel || v.predict || v.prove) return
     el.setPointerCapture(e.pointerId)
     drag = { el, x: e.clientX, y: e.clientY }
   })
@@ -1915,14 +3213,33 @@ export function mountVila(element, host) {
       const ghost = drag.el.cloneNode(true)
       ghost.className = 'ghost'
       ghost.removeAttribute('data-a')
+      ghost.setAttribute('aria-hidden', 'true')
+      ghost.tabIndex = -1
+      if (drag.el.dataset.drag === 'source' && ['split', 'half', 'goal'].includes(r.mode))
+        ghost.innerHTML = art('coin', 48) + (r.mode === 'goal' ? '<b>× ' + r.p[2] + '</b>' : '')
       scope.append(ghost)
       drag.ghost = ghost
     }
     if (drag.ghost) {
+      const target = scope.elementFromPoint(e.clientX, e.clientY)?.closest('[data-drop]')
+      root.querySelectorAll('.landing').forEach((el) => {
+        el.classList.remove('landing')
+      })
+      if (target && canDrop(drag.el.dataset.drag, target.dataset.drop))
+        target.classList.add('landing')
       drag.ghost.style.left = e.clientX + 'px'
       drag.ghost.style.top = e.clientY + 'px'
     }
   })
+  function canDrop(src, dest) {
+    return (
+      (src === 'money' && dest === 'pay') ||
+      (src === 'bid' && dest === 'leo') ||
+      (src === 'food' && dest === 'basket') ||
+      (src === 'taken' && dest === 'return') ||
+      (['source', 'plate'].includes(src) && ['0', '1'].includes(dest))
+    )
+  }
   function drop(e) {
     if (!drag || !e.isPrimary) return
     const d = drag
@@ -1930,11 +3247,15 @@ export function mountVila(element, host) {
     if (!d.ghost) return
     suppress = true
     d.ghost.remove()
+    root.querySelectorAll('.landing').forEach((el) => {
+      el.classList.remove('landing')
+    })
     if (e.type === 'pointercancel') return
     const dest = scope.elementFromPoint(e.clientX, e.clientY)?.closest('[data-drop]')?.dataset.drop,
       src = d.el.dataset.drag
-    if (!dest) return
-    if (src === 'money' && dest === 'pay') action(d.el.dataset.a)
+    if (!dest || !canDrop(src, dest) || !root.contains(d.el) || panel) return
+    if ((src === 'money' && dest === 'pay') || (src === 'bid' && dest === 'leo'))
+      action(d.el.dataset.a)
     else if ((src === 'food' && dest === 'basket') || (src === 'taken' && dest === 'return'))
       action(d.el.dataset.a)
     else if (['source', 'plate'].includes(src) && ['0', '1'].includes(dest)) {
@@ -1942,6 +3263,10 @@ export function mountVila(element, host) {
       action('act:' + dest)
     }
   }
+  listen(window, 'blur', () => {
+    if (drag) drop({ isPrimary: true, type: 'pointercancel' })
+  })
+
   listen(scope, 'pointerup', drop)
   listen(scope, 'pointercancel', drop)
   listen(scope, 'click', (e) => {

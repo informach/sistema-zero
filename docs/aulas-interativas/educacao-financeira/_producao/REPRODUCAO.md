@@ -30,7 +30,7 @@ A auditoria também compara os títulos das revisões vigentes do Básico, do In
 
 ### Básico do Explorador
 
-A [Vila das Moedas](../../explorador/educacao-financeira/README.md) usa só o arquivo `educacao-financeira-explorador-basico-jogos-03.biblioteca.json` no catálogo. Para atualizar somente esta biblioteca, selecione esse caminho do catálogo em `changed-manifests.txt`. Confira a prévia das 44 atualizações e as 132 rodadas antes de publicar. Na auditoria, compare os 44 títulos vigentes com os do manifesto. A contagem sozinha é igual à da edição anterior. No Kids, confira a entrada pelo mapa e a retomada de uma rodada pausada.
+A [Vila das Moedas](../../explorador/educacao-financeira/README.md) usa um manifesto por nível no catálogo. O básico usa `educacao-financeira-explorador-basico-jogos-03.biblioteca.json` e o intermediário usa `educacao-financeira-explorador-intermediario-jogos-03.biblioteca.json`. Para atualizar somente um nível, selecione o caminho correspondente do catálogo em `changed-manifests.txt`. Confira a prévia das 44 atualizações e as 132 rodadas antes de publicar. Na auditoria, compare os 44 títulos vigentes com os do manifesto. A contagem sozinha é igual à da edição anterior. No Kids, confira a entrada pelo mapa e a retomada de uma rodada pausada. No intermediário, confira também se a terceira rodada permite rever a justificativa sem perder a escolha correta.
 
 ## Limites de evidência
 
