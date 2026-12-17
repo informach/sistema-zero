@@ -319,9 +319,10 @@ export function VectorStage({
   layout = 'default',
 }: {
   /**
-   * `faisca` (16/12/2026, o editor da Faísca): sem réguas, sem a escolha do fundo (a folha é
-   * sempre branca), sem a barra flutuante da seleção (a carta do Mexer é quem muda) e o desenho
-   * sempre inteiro à vista, ao abrir e quando a tela muda de tamanho.
+   * `faisca` (16/12/2026, o editor da Faísca e, desde 17/12, o do Explorador): sem réguas, sem a
+   * escolha do fundo (a folha é sempre branca), sem a barra flutuante da seleção (a carta do
+   * Mexer é quem muda) e o desenho sempre inteiro à vista, ao abrir e quando a tela muda de
+   * tamanho.
    */
   layout?: 'default' | 'faisca'
 } = {}): JSX.Element {
@@ -2141,9 +2142,10 @@ export function VectorStage({
               <SceneDefs shapes={doc.shapes} />
               {onionShapes ? <SceneDefs shapes={onionShapes} idPrefix="onion-" /> : null}
               {preview ? <GradientDefs shapes={[preview]} /> : null}
-              {/* Onion skin: o quadro ANTERIOR, apagadinho e sem eventos. */}
+              {/* Onion skin: o quadro ANTERIOR, apagadinho e sem eventos. Na tela da faixa é o
+                  "Papel de seda" do Explorador, com os 28% do canvas. */}
               {onionShapes ? (
-                <g opacity={0.3} pointerEvents="none">
+                <g opacity={faiscaLayout ? 0.28 : 0.3} pointerEvents="none" data-pin-onion="">
                   {onionScene.painted.map((shape) => (
                     <ShapeElement
                       key={`onion-${shape.id}`}

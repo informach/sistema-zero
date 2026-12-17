@@ -19,8 +19,17 @@ import { IconeOuvir } from './icones'
 /** A imagem do Zappy servida pelo host (a mesma da abertura da galeria). */
 export const FAISCA_ZAPPY_SRC = '/zappy/happy.webp'
 
-/** A pílula "Ouvir" com a voz do aparelho. Some onde o aparelho não fala. */
-function OuvirAparelho({ texto }: { texto: string }): JSX.Element | null {
+/**
+ * A pílula "Ouvir" com a voz do aparelho. Some onde o aparelho não fala. `compacto` (o balão do
+ * Explorador) é o botão redondo de 46 px só com o ícone, com o nome no `aria-label`.
+ */
+function OuvirAparelho({
+  texto,
+  compacto = false,
+}: {
+  texto: string
+  compacto?: boolean
+}): JSX.Element | null {
   const [disponivel, setDisponivel] = useState(false)
   const [falando, setFalando] = useState(false)
   const atual = useRef<SpeechSynthesisUtterance | null>(null)
@@ -58,30 +67,58 @@ function OuvirAparelho({ texto }: { texto: string }): JSX.Element | null {
     setFalando(true)
     window.speechSynthesis.speak(voz)
   }
+  const rotulo = falando ? COPY.faisca.stopListen : COPY.faisca.listen
+  if (compacto)
+    return (
+      <button
+        type="button"
+        className="pin-faisca-ouvir pin-faisca-ouvir--redondo"
+        aria-label={rotulo}
+        onClick={ouvir}
+      >
+        <IconeOuvir />
+      </button>
+    )
   return (
     <button type="button" className="pin-faisca-ouvir" onClick={ouvir}>
       <IconeOuvir />
-      {falando ? COPY.faisca.stopListen : COPY.faisca.listen}
+      {rotulo}
     </button>
   )
 }
 
 /** O "Ouvir" de uma frase: o do host (voz do Zappy) ou o do aparelho. */
-export function FaiscaOuvir({ texto }: { texto: string }): JSX.Element | null {
+export function FaiscaOuvir({
+  texto,
+  compacto = false,
+}: {
+  texto: string
+  compacto?: boolean
+}): JSX.Element | null {
   const { adapter } = usePintaApp()
   if (adapter.renderPlatformListen)
     return <>{adapter.renderPlatformListen({ textos: [texto], rotulo: COPY.faisca.listen })}</>
-  return <OuvirAparelho texto={texto} />
+  return <OuvirAparelho texto={texto} compacto={compacto} />
 }
 
-/** O Zappy e o balão com a frase. */
-export function FaiscaZappyFala({ texto }: { texto: string }): JSX.Element {
+/**
+ * O Zappy e o balão com a frase. `compacto` é o do Explorador (canvas do Explorador): o Zappy de
+ * 54 px ao lado do balão, com o Ouvir redondo dentro dele.
+ */
+export function FaiscaZappyFala({
+  texto,
+  compacto = false,
+}: {
+  texto: string
+  compacto?: boolean
+}): JSX.Element {
+  const lado = compacto ? 54 : 96
   return (
-    <div className="pin-faisca-zappy">
-      <img src={FAISCA_ZAPPY_SRC} alt={COPY.faisca.zappy} width={96} height={96} />
+    <div className={`pin-faisca-zappy${compacto ? ' pin-faisca-zappy--compacto' : ''}`}>
+      <img src={FAISCA_ZAPPY_SRC} alt={COPY.faisca.zappy} width={lado} height={lado} />
       <div className="pin-faisca-balao">
         <p aria-live="polite">{texto}</p>
-        <FaiscaOuvir texto={texto} />
+        <FaiscaOuvir texto={texto} compacto={compacto} />
       </div>
     </div>
   )

@@ -392,7 +392,9 @@ describe('o que fica de fora do editor da Faísca', () => {
     expect(screen.queryByRole('navigation', { name: COPY.faisca.tools }) === null).toBe(true)
   })
 
-  test('o Explorador segue com o editor vetorial de sempre', async () => {
+  test('o Explorador abre no mesmo editor, com a régua dele (17/12/2026)', async () => {
+    // Desde 17/12/2026 o vetor do Explorador usa este editor com `band="explorador"`; os testes
+    // dele moram em `exploradorEditorUi.test.tsx`.
     const asset = desenho()
     render(
       <PintaApp
@@ -404,11 +406,10 @@ describe('o que fica de fora do editor da Faísca', () => {
       />,
     )
     await waitFor(() =>
-      expect(screen.queryByRole('toolbar', { name: COPY.a11y.tools }) !== null).toBe(true),
+      expect(screen.queryByRole('navigation', { name: COPY.faisca.tools }) !== null).toBe(true),
     )
-    expect(screen.queryByRole('navigation', { name: COPY.faisca.tools }) === null).toBe(true)
-    expect(document.querySelector('.pin-faisca') === null).toBe(true)
-    expect(screen.queryByRole('button', { name: COPY.editor.download }) !== null).toBe(true)
+    expect(document.querySelector('.pin-faisca.pin-faisca--explorador') !== null).toBe(true)
+    expect(screen.queryByRole('toolbar', { name: COPY.a11y.tools }) === null).toBe(true)
   })
 })
 
