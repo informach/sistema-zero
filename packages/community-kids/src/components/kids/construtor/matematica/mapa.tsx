@@ -31,7 +31,11 @@ export function ConstructorMap({
     const { signal } = controller
     const channel = new MessageChannel()
     const host = frame.current
-    const key = 'sz.matematica.construtor.v2:' + subject + ':' + library
+    const key =
+      (level === 'inventor' ? 'sz.matematica.inventor.v1:' : 'sz.matematica.construtor.v2:') +
+      subject +
+      ':' +
+      library
     if (!host) return
     async function run(node: HTMLIFrameElement) {
       const [markup, session] = await Promise.all([
@@ -133,7 +137,11 @@ export function ConstructorMap({
       <iframe
         ref={frame}
         sandbox="allow-scripts"
-        title={'Matemática · Construtor · ' + levelNames[level]}
+        title={
+          level === 'inventor'
+            ? 'Matemática · Inventor · Básico'
+            : 'Matemática · Construtor · ' + levelNames[level]
+        }
         className="block w-full border-0 h-[calc(100dvh-9.5rem)] md:h-dvh"
       />
       {extra}

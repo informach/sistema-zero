@@ -2798,11 +2798,11 @@ export function faiscaGameSolutionIssue(
     const expected = config.ask === 'noites' ? (config.event ?? 0) - config.today : 0
     if (solution.answer !== expected) return 'A resposta não corresponde às noites.'
   }
-  if (
-    'answer' in solution &&
-    'whys' in solution &&
-    solution.whys?.some((item) => 'value' in item && item.value === solution.answer)
-  )
+  const whyList: unknown[] =
+    'whys' in solution && solution.whys
+      ? solution.whys.flatMap((item) => ('value' in item ? [item.value] : []))
+      : []
+  if ('answer' in solution && whyList.includes(solution.answer as number))
     return 'O porquê é das cartas erradas, não da certa.'
   return null
 }
