@@ -1411,3 +1411,6 @@ textarea {
   flex-wrap: wrap;
   justify-content: center;
 }
+#check.advancing::before {
+  content: none;
+}
