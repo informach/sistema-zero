@@ -236,15 +236,15 @@ function GameStage({
   const dentro = useRef<HTMLDivElement>(null)
   const area = usePreencher(preencher, passed, palco, painel, dentro)
   /**
-   * No Explorador o palco encolhe bastante no celular em pé: os botões do cartão crescem na mesma
-   * medida para não ficarem com menos de 44 px na tela. A Faísca não muda.
+   * No Explorador o palco encolhe no celular em pé: os botões do cartão (Testar, Voltar e o Ouvir
+   * das alternativas) crescem na mesma medida para ficarem com pelo menos 56 px na tela, a meta dos
+   * canvas do Explorador. A Faísca não muda.
    */
-  const alvoDoCartao =
-    // A altura respeita o mínimo do tema. Substituir minHeight fazia o botão encolher
-    // de 60 para 57 px ao tentar ampliá-lo e disparava outra medição a cada quadro.
-    isExploradorGame(config) && area && area.escala < 44 / 56
-      ? { height: Math.ceil(44 / area.escala) }
-      : undefined
+  const explorador = isExploradorGame(config)
+  // A altura respeita o mínimo do tema: `height` (e não `minHeight`) não troca o mínimo do tema por
+  // um menor, o que fazia o botão encolher e disparava outra medição a cada quadro.
+  const alvoReal = explorador && area && area.escala < 1 ? Math.ceil(56 / area.escala) : null
+  const alvoDoCartao = alvoReal ? { height: alvoReal } : undefined
   const marks = new Set(!delayed && result?.result === 'not_yet' ? (result.marks ?? []) : [])
   const locked = disabled || readOnly || passed
   /** Cada mudança do jogo: a que decide já confere (no brinquedo do cartão, nada confere). */
@@ -284,7 +284,12 @@ function GameStage({
           )}
         >
           <p className="min-w-0 flex-1">{balloon}</p>
-          <ZappyOuvirButton key={balloon} textos={[balloon]} rotulo="Ouvir o Zappy" />
+          <ZappyOuvirButton
+            key={balloon}
+            textos={[balloon]}
+            rotulo="Ouvir o Zappy"
+            className={explorador ? 'min-h-14 min-w-14' : undefined}
+          />
         </div>
       </div>
       <div
@@ -389,6 +394,7 @@ function GameStage({
                       disabled={locked}
                       marks={marks}
                       onChoose={(choice) => play({ ...state, choice })}
+                      alvoDoOuvir={alvoReal}
                     />
                   )}
                 </div>

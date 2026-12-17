@@ -1,0 +1,539 @@
+[warm, playful voice] Guarde tudo do jeito da fábrica: dez soltas fecham um envelope, dez envelopes fecham uma caixa. Quantas figurinhas são?
+
+[gentle, encouraging voice] Primeiro feche envelopes com as soltas. Depois, dez envelopes fecham uma caixa.
+
+[cheerful, celebrating voice] Duas caixas, quatro envelopes e três soltas: 243!
+
+[warm, playful voice] A fábrica tinha 245 figurinhas. Chegaram 38. O Dedé diz que agora são 273. Está certo?
+
+[gentle, encouraging voice] Treze pontos não cabem nas unidades: dez viram uma barra.
+
+[cheerful, celebrating voice] O Dedé esqueceu a troca: 13 pontos viram 1 barra e 3 pontos. São 283!
+
+[warm, playful voice] Com as cartas 0, 5 e 6, qual é o maior número de três algarismos?
+
+[warm, clear voice, reading options slowly] A, 560. B, 506. C, 650. D, 605. E, 65.
+
+[warm, playful voice] Ponha as cartas nas casas: centenas, dezenas e unidades. Depois confira.
+
+[gentle, encouraging voice] A maior carta vai nas centenas. O zero, onde vale menos.
+
+[gentle, encouraging voice] A maior carta vai nas centenas.
+
+[gentle, encouraging voice] Zero no meio deixa menor.
+
+[gentle, encouraging voice] Seis na frente, certo! Mas o 5 vale mais nas dezenas que o 0.
+
+[gentle, encouraging voice] Esse tem só dois algarismos.
+
+[cheerful, celebrating voice] Isso! 650: seis centenas, cinco dezenas e zero unidade.
+
+[warm, playful voice] Estrela, bola, bola… O trem entra no túnel. Quantas estrelas há nos 20 primeiros vagões? Engate até a bandeira.
+
+[gentle, encouraging voice] Engate blocos inteiros até perto da bandeira. Depois, vagão por vagão.
+
+[cheerful, celebrating voice] Seis blocos dão 18 vagões e 6 estrelas. O 19 é mais uma: 7!
+
+[warm, playful voice] Em cada jogada, o sapo pula 10 e escorrega 2. O Dedé diz: depois de 4 jogadas, ele está no 40. Está certo?
+
+[gentle, encouraging voice] Uma jogada é ir 10 e voltar 2.
+
+[cheerful, celebrating voice] Cada jogada anda 8. Quatro jogadas: 32. O Dedé esqueceu os escorregões!
+
+[warm, playful voice] Estrela, bola, quadrado se repetem. Em qual vagão há um quadrado?
+
+[warm, clear voice, reading options slowly] A, 22. B, 23. C, 21. D, 20. E, 25.
+
+[warm, playful voice] Engate blocos. Depois toque num vagão do 19 ao 25 para ver a figura.
+
+[gentle, encouraging voice] Cada bloco termina num quadrado: 3, 6, 9… Continue de 3 em 3.
+
+[gentle, encouraging voice] No 22 o bloco recomeça: é estrela.
+
+[gentle, encouraging voice] O 23 é bola.
+
+[gentle, encouraging voice] O 20 é bola: os quadrados estão no 3, 6, 9…
+
+[gentle, encouraging voice] O 25 é estrela: o bloco fecha no 24.
+
+[cheerful, celebrating voice] Isso! Sete blocos de três: o vagão 21 fecha um bloco, é quadrado.
+
+[warm, playful voice] Toque nas casas da planta para pôr cubos. Monte uma construção que, de frente, fique assim.
+
+[gentle, encouraging voice] De frente, cada coluna mostra só a torre mais alta.
+
+[cheerful, celebrating voice] Dois jeitos, a mesma vista! A fileira de trás pode se esconder.
+
+[warm, playful voice] Três torres em fila, vistas de um canto. A Debinha contou 15 cubos. Está certo?
+
+[gentle, encouraging voice] Conte uma torre de cada vez.
+
+[cheerful, celebrating voice] Cinco, seis e sete: 18. A Debinha contou só os cubos que aparecem.
+
+[warm, playful voice] Na vista de cima, cada número diz quantos cubos há ali. Qual é a vista de frente?
+
+[warm, clear voice, reading options slowly] A, colunas 1, 3, 2. B, colunas 4, 4, 3. C, colunas 3, 3, 2. D, colunas 2, 3, 3. E, colunas 3, 1, 1.
+
+[warm, playful voice] Esta é a construção da planta. Toque em Olhar de frente.
+
+[gentle, encouraging voice] Em cada coluna, olhe o maior número: a torre mais alta é a que aparece.
+
+[gentle, encouraging voice] Essa é só a fileira da frente. A de trás aparece por cima.
+
+[gentle, encouraging voice] Somou as fileiras. De frente, a mais alta esconde a outra.
+
+[gentle, encouraging voice] Essa é a vista de trás: ficou ao contrário.
+
+[gentle, encouraging voice] Essa é só a fileira de trás.
+
+[cheerful, celebrating voice] Isso! Em cada coluna aparece a torre mais alta: 3, 3 e 2.
+
+[warm, playful voice] O Dedé é o 3º da esquerda. A Debinha é a 4ª da direita. Arraste as etiquetas para os lugares deles.
+
+[gentle, encouraging voice] Primeiro ache o Dedé e a Debinha. Depois conte só quem está entre.
+
+[cheerful, celebrating voice] Três de um lado, quatro do outro: sobram 8 no meio.
+
+[warm, playful voice] A Lia tem 35 figurinhas. O Téo tem 12 a mais que ela. Primeiro monte a barra do Téo.
+
+[gentle, encouraging voice] Primeiro descubra quanto o Téo tem.
+
+[cheerful, celebrating voice] Primeiro o Téo: 47. Depois juntos: 82.
+
+[warm, playful voice] Três caixas iguais e mais 5 balas somam 26 balas. Quantas balas há em cada caixa?
+
+[warm, clear voice, reading options slowly] A, 21. B, sete. C, 31. D, dez. E, oito.
+
+[warm, playful voice] Use menos e mais: as três caixas mudam juntas. Chegue na marca do 26.
+
+[gentle, encouraging voice] Tire as 5 balas soltas. O que sobra se reparte nas 3 caixas.
+
+[gentle, encouraging voice] Vinte e um são as três caixas juntas.
+
+[gentle, encouraging voice] Somou 26 e 5: as 5 balas saem.
+
+[gentle, encouraging voice] Repartiu em duas: são três caixas.
+
+[gentle, encouraging voice] Com 8 em cada caixa, daria 29.
+
+[cheerful, celebrating voice] Isso! 26 menos 5 dá 21. Repartindo em 3 caixas: 7 em cada.
+
+[warm, playful voice] Ponha as duas fitas no metro. As duas juntas chegam a 1 metro? Quanto falta?
+
+[gentle, encouraging voice] Ponha a azul no zero e a rosa logo depois dela.
+
+[cheerful, celebrating voice] Juntas medem 83. Do 83 até o 100 faltam 17 centímetros.
+
+[warm, playful voice] O lanche custa 37 reais. A Debinha pagou com 50. O Dedé, no caixa, deu 23 de troco. Está certo?
+
+[gentle, encouraging voice] Complete primeiro até o 40.
+
+[cheerful, celebrating voice] Três até o 40, dez até o 50: o troco é 13 reais, não 23.
+
+[warm, playful voice] Uma fita mede 3 metros. Outra mede 335 centímetros. Quantos centímetros uma tem a mais?
+
+[warm, clear voice, reading options slowly] A, 332. B, 35. C, 65. D, 638. E, cinco.
+
+[warm, playful voice] Toque em Trocar metros por centímetros. Depois toque no pedaço que sobra.
+
+[gentle, encouraging voice] Troque os metros por centímetros: 3 metros são 300. Depois compare.
+
+[gentle, encouraging voice] Fez 335 menos 3. Mas 3 metros são 300 centímetros!
+
+[gentle, encouraging voice] De 300 até 335 são 35.
+
+[gentle, encouraging voice] Somou. A pergunta é quanto uma tem a mais.
+
+[gentle, encouraging voice] Olhou só o último algarismo.
+
+[cheerful, celebrating voice] Isso! 3 metros são 300 centímetros. De 300 até 335 são 35.
+
+[warm, playful voice] A Debinha fez este programa para chegar à biblioteca. Ele tem um erro. Toque no cartão errado para trocar e aperte Andar.
+
+[gentle, encouraging voice] Siga o robô com o dedo. Para que lado ele precisa virar?
+
+[cheerful, celebrating voice] Era a direita DO ROBÔ. Agora ele chega!
+
+[warm, playful voice] Repete quantas vezes: frente, vira à esquerda, frente, vira à direita? Escolha para o robô chegar à bandeira.
+
+[gentle, encouraging voice] Uma repetição é um degrau. Conte os degraus.
+
+[cheerful, celebrating voice] Cada repetição sobe um degrau. Quatro degraus!
+
+[warm, playful voice] A seta aponta para cima. A cada passo, ela gira um quarto de volta para a direita. Para onde ela aponta depois de 15 passos?
+
+[warm, clear voice, reading options slowly] A, para cima. B, para a direita. C, para baixo. D, para a esquerda. E, torta, na diagonal.
+
+[warm, playful voice] Toque em Um passo e conte. A cada 4 passos, uma volta inteira. Com 15, toque em Pronto.
+
+[gentle, encouraging voice] A cada 4 passos a seta dá uma volta inteira e volta para cima.
+
+[gentle, encouraging voice] Com 16 passos ela volta para cima. São 15.
+
+[gentle, encouraging voice] Essa é com 1 passo, ou 13.
+
+[gentle, encouraging voice] Essa é com 14 passos.
+
+[gentle, encouraging voice] Um quarto de volta nunca deixa a seta torta.
+
+[cheerful, celebrating voice] Isso! 15 passos são 3 voltas inteiras e mais 3 quartos: esquerda.
+
+[warm, playful voice] Forme todos os números de dois algarismos com cartas diferentes. Guarde cada um no álbum.
+
+[gentle, encouraging voice] Ponha o 1 na frente e ache os dois números. Depois o 4.
+
+[cheerful, celebrating voice] Seis números: cada carta vai duas vezes na frente.
+
+[warm, playful voice] Cada lanche tem um pão, um recheio e um suco. Toque nos galhos da árvore. Quantos lanches diferentes?
+
+[gentle, encouraging voice] Toque no pão para ver os recheios.
+
+[cheerful, celebrating voice] Dois pães, cada um com 3 recheios, cada um com 2 sucos: 12 lanches.
+
+[warm, playful voice] Há 5 adesivos e 3 molduras. O adesivo de estrela não pode ir na moldura redonda. Quantos quadros diferentes?
+
+[warm, clear voice, reading options slowly] A, 15. B, 14. C, oito. D, doze. E, 13.
+
+[warm, playful voice] Toque em cada casa da tabela para acender o quadro. A casa riscada é proibida.
+
+[gentle, encouraging voice] Cada adesivo vai com cada moldura. Só um par é proibido.
+
+[gentle, encouraging voice] Esqueceu o par proibido.
+
+[gentle, encouraging voice] Somou 5 e 3. Cada adesivo vai com cada moldura!
+
+[gentle, encouraging voice] Tirou a estrela inteira: ela ainda vai nas outras molduras.
+
+[gentle, encouraging voice] Tirou dois: só um par é proibido.
+
+[cheerful, celebrating voice] Isso! 5 vezes 3 são 15, menos o par proibido: 14.
+
+[warm, playful voice] Ponha cada ficha na tabela: a camiseta diz a turma, a fruta diz a coluna.
+
+[gentle, encouraging voice] Some cada coluna antes de comparar.
+
+[cheerful, celebrating voice] Banana 6, maçã 4: a banana ganhou por 2.
+
+[warm, playful voice] As plantas mediram 12, 5 e 7 centímetros. Ponha em ordem, da menor para a maior. Quanto mede a do meio?
+
+[gentle, encouraging voice] Ache a menor e ponha no começo.
+
+[cheerful, celebrating voice] Em ordem: 5, 7, 12. A do meio mede 7.
+
+[warm, playful voice] Na turma há 30 crianças. Quantas meninas escolheram jogo?
+
+[warm, clear voice, reading options slowly] A, sete. B, 25. C, cinco. D, 14. E, 30.
+
+[warm, playful voice] Toque em cada casa da tabela: ela salta na reta. Depois toque no pedaço que falta até 30.
+
+[gentle, encouraging voice] Some as casas que aparecem e veja quanto falta até 30.
+
+[gentle, encouraging voice] Sete são os meninos do jogo.
+
+[gentle, encouraging voice] Vinte e cinco são as casas que aparecem. Falta tirar do 30.
+
+[gentle, encouraging voice] Catorze são todas as meninas. Tire a bola e a pipa.
+
+[gentle, encouraging voice] Trinta é a turma toda.
+
+[cheerful, celebrating voice] Isso! As casas somam 25. De 25 até 30 faltam 5.
+
+[warm, playful voice] Equilibre só com morangos. Toque numa fruta da esquerda para trocar pela dica.
+
+[gentle, encouraging voice] Toque no abacaxi para trocar pela dica.
+
+[cheerful, celebrating voice] Abacaxi vale 6 morangos, maçã vale 3: são 9!
+
+[warm, playful voice] Os sacos são iguais. Tire o mesmo dos dois lados até sobrar um saco sozinho.
+
+[gentle, encouraging voice] Primeiro tire um saco de cada lado.
+
+[cheerful, celebrating voice] Tirei um saco e cinco cubos de cada lado: um saco vale 7.
+
+[warm, playful voice] Uma bola pesa o mesmo que 2 cubos. Uma estrela pesa o mesmo que 1 bola e 1 cubo. Quantos cubos pesam 2 estrelas?
+
+[warm, clear voice, reading options slowly] A, três. B, seis. C, quatro. D, dois. E, cinco.
+
+[warm, playful voice] Toque numa estrela ou numa bola para trocar pela dica. Depois ponha cubos na direita até equilibrar.
+
+[gentle, encouraging voice] Troque cada estrela por bola e cubo. Depois, cada bola por 2 cubos.
+
+[gentle, encouraging voice] Três é uma estrela só. São duas!
+
+[gentle, encouraging voice] Cada estrela também tem um cubo a mais.
+
+[gentle, encouraging voice] Dois é o que pesa uma bola.
+
+[gentle, encouraging voice] Faltou um cubo: troque tudo por cubos.
+
+[cheerful, celebrating voice] Isso! Cada estrela vale 3 cubos. Duas estrelas: 6.
+
+[warm, playful voice] Ache TODOS os caminhos mais curtos de A até B, só para a direita e para cima.
+
+[gentle, encouraging voice] Organize: primeiro os que começam subindo.
+
+[cheerful, celebrating voice] Seis caminhos! Três sobem primeiro, três vão para a direita primeiro.
+
+[warm, playful voice] As esquinas da borda já têm 1. Toque numa esquina: quantos caminhos chegam nela?
+
+[gentle, encouraging voice] Cada esquina soma as duas que chegam nela.
+
+[cheerful, celebrating voice] Dez caminhos, sem desenhar nenhum!
+
+[warm, playful voice] Indo só para a direita e para cima, quantos caminhos curtos levam de A até B?
+
+[warm, clear voice, reading options slowly] A, seis. B, 15. C, oito. D, dez. E, doze.
+
+[warm, playful voice] Toque nas esquinas. Cada uma soma as duas que chegam nela. Vá até o B.
+
+[gentle, encouraging voice] Escreva em cada esquina a soma das duas que chegam nela.
+
+[gentle, encouraging voice] Seis é o tamanho de cada caminho, não quantos são.
+
+[gentle, encouraging voice] Somou 4, 2 e 2. Conte pelas esquinas.
+
+[gentle, encouraging voice] Dez é para 3 quarteirões para a direita. Aqui são 4.
+
+[gentle, encouraging voice] Faltam caminhos: confira a última esquina.
+
+[cheerful, celebrating voice] Isso! Somando pelas esquinas, 15 caminhos.
+
+[warm, playful voice] O papel está dobrado em 4. Fure para ficar igual ao modelo quando abrir. Depois toque em Abrir.
+
+[gentle, encouraging voice] Cada furo atravessa as quatro camadas.
+
+[cheerful, celebrating voice] Um furo na dobra dupla vira um só, no meio. O outro vira quatro!
+
+[warm, playful voice] De um retângulo de 8 por 5, cortei um pedaço de 3 por 2. A Debinha diz que sobraram 40. Está certo?
+
+[gentle, encouraging voice] Conte as fileiras de 8.
+
+[cheerful, celebrating voice] Cinco fileiras de 8 são 40. Menos o pedaço de 6: 34.
+
+[warm, playful voice] Dobro a folha ao meio duas vezes e corto um triângulo assim. Quando abro, como fica?
+
+[warm, clear voice, reading options slowly] A, papel A. B, papel B. C, papel C. D, papel D. E, papel E.
+
+[warm, playful voice] Abra uma dobra de cada vez e veja os furos.
+
+[gentle, encouraging voice] Cada dobra espelha o furo para o outro lado.
+
+[gentle, encouraging voice] Essa é com uma dobra só.
+
+[gentle, encouraging voice] Copiou para o lado: na dobra, o furo fica espelhado.
+
+[gentle, encouraging voice] O corte passa por todas as camadas.
+
+[gentle, encouraging voice] Os furos ficam um em cada parte da folha.
+
+[cheerful, celebrating voice] Isso! Cada dobra espelha o triângulo: são quatro.
+
+[warm, playful voice] A primeira casinha tem 4 palitos. Cada nova, encostada, ganha 3. Quantos palitos para 10 casinhas?
+
+[gentle, encouraging voice] Olhe a tabela: de uma para a outra, chegam 3.
+
+[cheerful, celebrating voice] A primeira tem 4, as outras 9 ganham 3 cada: 31.
+
+[warm, playful voice] O trem azul tem 10 vagões e ganha 2 por dia. O verde tem 4 e ganha 5 por dia. Em que dia ficam do mesmo tamanho?
+
+[gentle, encouraging voice] Ande um dia de cada vez e compare.
+
+[cheerful, celebrating voice] No dia 2 os dois têm 14!
+
+[warm, playful voice] A figura 1 tem 1 quadradinho, a 2 tem 3, a 3 tem 5. Qual figura tem 19 quadradinhos?
+
+[warm, clear voice, reading options slowly] A, nove. B, dez. C, 19. D, 38. E, 20.
+
+[warm, playful voice] Toque em mais uma figura e olhe a tabela até chegar a 19 quadradinhos.
+
+[gentle, encouraging voice] Cada figura ganha 2 quadradinhos. Ande na tabela até 19.
+
+[gentle, encouraging voice] A figura 9 tem 17.
+
+[gentle, encouraging voice] Dezenove é a quantidade, não o número da figura.
+
+[gentle, encouraging voice] Dobrou o 19.
+
+[gentle, encouraging voice] A figura 20 tem 39.
+
+[cheerful, celebrating voice] Isso! A figura 10 tem 19 quadradinhos.
+
+[warm, playful voice] No saco há 4 vermelhas, 3 azuis e 2 verdes. Quantas tirar, sem olhar, para ter CERTEZA de pegar DUAS azuis?
+
+[gentle, encouraging voice] Imagine que todas as outras saem primeiro.
+
+[cheerful, celebrating voice] Com azar saem 4 vermelhas e 2 verdes. A 7ª e a 8ª são azuis!
+
+[warm, playful voice] Toque numa caixa para pôr uma bola. Ponha o máximo de bolas sem nenhuma caixa ficar com 4.
+
+[gentle, encouraging voice] Espalhe igual: 3 em cada.
+
+[cheerful, celebrating voice] Com 9 dá para espalhar 3 em cada. A 10ª sempre faz uma caixa com 4.
+
+[warm, playful voice] Com 5 caixas, quantas bolas garantem que alguma caixa fique com pelo menos 4?
+
+[warm, clear voice, reading options slowly] A, 15. B, 16. C, 20. D, quatro. E, 21.
+
+[warm, playful voice] Espalhe com azar: 3 em cada caixa. Depois ponha mais uma bola.
+
+[gentle, encouraging voice] Espalhe 3 em cada caixa. Depois, mais uma.
+
+[gentle, encouraging voice] Com 15, cada caixa pode ficar com 3.
+
+[gentle, encouraging voice] Vinte é cada caixa com 4: dá com menos.
+
+[gentle, encouraging voice] Quatro bolas podem ir para caixas diferentes.
+
+[gentle, encouraging voice] Passou: com 16 já é certo.
+
+[cheerful, celebrating voice] Isso! Com 15, cada caixa pode ficar com 3. A 16ª faz uma caixa com 4.
+
+[warm, playful voice] Os 12 cubos vão para os saquinhos. Estrela mais lua dá 12, e a estrela tem 4 a mais. Toque no monte.
+
+[gentle, encouraging voice] Comece com 6 e 6. Depois passe cubos da lua para a estrela.
+
+[cheerful, celebrating voice] As duas pistas acendem: estrela 8, lua 4.
+
+[warm, playful voice] A regra da caixa: todo cartão triangular é listrado. Separe: pode estar na caixa ou não pode?
+
+[gentle, encouraging voice] A regra fala só dos triângulos.
+
+[cheerful, celebrating voice] Listrado pode ser círculo. A regra só fala dos triângulos!
+
+[warm, playful voice] Três triângulos somam 300. Um triângulo e uma bola somam 140. Quanto vale a bola?
+
+[warm, clear voice, reading options slowly] A, 100. B, 240. C, 40. D, 160. E, 70.
+
+[warm, playful voice] Mude os valores de 10 em 10 até as duas pistas acenderem.
+
+[gentle, encouraging voice] Primeiro o triângulo: três iguais dão 300.
+
+[gentle, encouraging voice] Cem é o triângulo.
+
+[gentle, encouraging voice] Somou 100 e 140.
+
+[gentle, encouraging voice] Fez 300 menos 140.
+
+[gentle, encouraging voice] Repartiu 140 ao meio.
+
+[cheerful, celebrating voice] Isso! O triângulo vale 100. A bola vale 40.
+
+[warm, playful voice] Vamos pôr TODOS os bolinhos em pratos de 6. Quantos pratos ficam cheios? Primeiro toque nas caixas.
+
+[gentle, encouraging voice] Primeiro abra as caixas e conte tudo.
+
+[cheerful, celebrating voice] 29 bolinhos: 4 pratos cheios e sobram 5.
+
+[warm, playful voice] O auditório tem 6 fileiras de 8 cadeiras. Vêm 50 crianças. Sobram ou faltam cadeiras? Quantas?
+
+[gentle, encouraging voice] Conte as fileiras de 8 em 8.
+
+[cheerful, celebrating voice] 48 cadeiras para 50 crianças: faltam 2.
+
+[warm, playful voice] Uma escola tem 3 turmas de 25 alunos. Cada van leva 10 alunos. Quantas vans, no mínimo, para levar todos?
+
+[warm, clear voice, reading options slowly] A, sete. B, oito. C, 75. D, três. E, dez.
+
+[warm, playful voice] São 75 alunos. Encha uma van de cada vez até não sobrar ninguém.
+
+[gentle, encouraging voice] Encha vans de 10. E quem sobrar também precisa de van.
+
+[gentle, encouraging voice] Sete vans levam 70: ficam 5 de fora!
+
+[gentle, encouraging voice] Setenta e cinco são os alunos.
+
+[gentle, encouraging voice] Três são as turmas.
+
+[gentle, encouraging voice] Dez é quanto cabe em cada van.
+
+[cheerful, celebrating voice] Isso! Sete vans levam 70. Os outros 5 precisam de mais uma: 8.
+
+[warm, playful voice] Equilibre o pacote de 1 quilo com os pesos. Depois ache outro jeito.
+
+[gentle, encouraging voice] Um quilo são 1000 gramas. Dois pesos de 500 fazem 1000.
+
+[cheerful, celebrating voice] Dois jeitos de fazer 1000 gramas: um quilo!
+
+[warm, playful voice] A sacola aguenta 1 quilo e já tem 650 gramas. Quanto ainda cabe? Empilhe pesinhos até o 1000.
+
+[gentle, encouraging voice] Complete primeiro até o 700.
+
+[cheerful, celebrating voice] Cinquenta até 700, trezentos até 1000: cabem 350 gramas.
+
+[warm, playful voice] Uma garrafa tem 1 litro. Cada copo tem 250 mililitros. Quantos copos enchem a garrafa?
+
+[warm, clear voice, reading options slowly] A, 250. B, quatro. C, três. D, dois. E, cinco.
+
+[warm, playful voice] Despeje copos de 250 mililitros até a garrafa encher. Conte os copos.
+
+[gentle, encouraging voice] Despeje copo a copo: 250, 500, 750…
+
+[gentle, encouraging voice] Duzentos e cinquenta é o tamanho do copo.
+
+[gentle, encouraging voice] Três copos são 750: falta um.
+
+[gentle, encouraging voice] Dois copos são 500 mililitros: meia garrafa.
+
+[gentle, encouraging voice] Cinco copos passam de 1 litro: transborda.
+
+[cheerful, celebrating voice] Isso! 250, 500, 750, 1000: quatro copos fazem 1 litro.
+
+[warm, playful voice] Hoje é 26 de abril. A viagem é daqui a 10 dias. Faça o sapo pular. Em que dia ela cai?
+
+[gentle, encouraging voice] Abril acaba no 30. Depois vem o 1º de maio.
+
+[cheerful, celebrating voice] Quatro pulos até o 30 de abril, mais seis em maio: dia 6!
+
+[warm, playful voice] O passeio começa às 9h45 e dura 85 minutos. Ande com o relógio. A que horas termina?
+
+[gentle, encouraging voice] Primeiro chegue às 10h: são 15 minutos.
+
+[cheerful, celebrating voice] Quinze minutos até as 10h, mais setenta: 11h10.
+
+[warm, playful voice] A sessão começa às 8h35 e termina às 10h10. Quantos minutos ela dura?
+
+[warm, clear voice, reading options slowly] A, 175. B, 95. C, 85. D, 125. E, 35.
+
+[warm, playful voice] O relógio está em 8h35. Ande com o ponteiro até as 10h10 e veja os minutos.
+
+[gentle, encouraging voice] Das 8h35 até as 9h são 25 minutos. Depois conte até as 10h.
+
+[gentle, encouraging voice] Fez conta de número comum. Uma hora tem 60 minutos, não 100!
+
+[gentle, encouraging voice] Das 8h35 às 9h são 25 minutos, não 15.
+
+[gentle, encouraging voice] Conte de novo: 25 até as 9h, 60 até as 10h, mais 10.
+
+[gentle, encouraging voice] Olhou só os minutos.
+
+[cheerful, celebrating voice] Isso! 25 até as 9h, 60 até as 10h e mais 10: 95 minutos.
+
+[warm, playful voice] Forme o maior número par com as cartas 3, 8 e 5. Arraste ou toque na carta e depois na casa.
+
+[gentle, encouraging voice] Um número par termina em 0, 2, 4, 6 ou 8.
+
+[cheerful, celebrating voice] Par termina em 8. O maior que sobra é 538.
+
+[warm, playful voice] Com 12 quadradinhos, faça todos os retângulos. Mude a largura e guarde cada um no álbum.
+
+[gentle, encouraging voice] Tente larguras 1, 2, 3…
+
+[cheerful, celebrating voice] Contornos 26, 16 e 14. O 3 por 4 é o menor, e não falta nenhum!
+
+[warm, playful voice] Com as cartas 5, 0, 2 e 7, faço o maior e o menor número de três algarismos. Qual é a diferença entre eles?
+
+[warm, clear voice, reading options slowly] A, 727. B, 752. C, 547. D, 205. E, 482.
+
+[warm, playful voice] Monte o maior número na fileira de cima e o menor na de baixo.
+
+[gentle, encouraging voice] O maior: cartas grandes na frente. O menor não começa com zero.
+
+[gentle, encouraging voice] O menor não começa com zero: é 205, não 25.
+
+[gentle, encouraging voice] Esse é só o maior.
+
+[gentle, encouraging voice] Esse é só o menor.
+
+[gentle, encouraging voice] O menor é 205, não 270.
+
+[cheerful, celebrating voice] Isso! 752 menos 205 dá 547.

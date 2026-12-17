@@ -8,6 +8,11 @@ import {
 import type { ReactNode } from 'react'
 import type { FaiscaRound } from '../faisca-av-kit'
 import type { FaiscaGameMode } from '../faisca-game-kit'
+import { I1_FIGURAS, I1_JOGOS } from './i1-jogos'
+import { I2_FIGURAS, I2_JOGOS } from './i2-jogos'
+import { I3_FIGURAS, I3_JOGOS } from './i3-jogos'
+import { I4_FIGURAS, I4_JOGOS } from './i4-jogos'
+import { I5_FIGURAS, I5_JOGOS } from './i5-jogos'
 import { M1_FIGURAS, M1_JOGOS } from './m1-jogos'
 import { M2_FIGURAS, M2_JOGOS } from './m2-jogos'
 import { M3_FIGURAS, M3_JOGOS } from './m3-jogos'
@@ -26,19 +31,36 @@ type Common = Readonly<{
   round: FaiscaRound
 }>
 
-const JOGOS: ExploradorJogos = { ...M1_JOGOS, ...M2_JOGOS, ...M3_JOGOS, ...M4_JOGOS, ...M5_JOGOS }
+const JOGOS: ExploradorJogos = {
+  ...M1_JOGOS,
+  ...M2_JOGOS,
+  ...M3_JOGOS,
+  ...M4_JOGOS,
+  ...M5_JOGOS,
+  ...I1_JOGOS,
+  ...I2_JOGOS,
+  ...I3_JOGOS,
+  ...I4_JOGOS,
+  ...I5_JOGOS,
+}
 const FIGURAS: ExploradorFiguras = {
   ...M1_FIGURAS,
   ...M2_FIGURAS,
   ...M3_FIGURAS,
   ...M4_FIGURAS,
   ...M5_FIGURAS,
+  ...I1_FIGURAS,
+  ...I2_FIGURAS,
+  ...I3_FIGURAS,
+  ...I4_FIGURAS,
+  ...I5_FIGURAS,
 }
 
 type AnyView = (props: Common & { config: FaiscaGameConfig; play: FaiscaGamePlay }) => ReactNode
 
 /**
- * Despacho do Explorador: cada acampamento registra os seus jogos (`mN-jogos.tsx`). Fora do
+ * Despacho do Explorador: cada acampamento registra os seus jogos (`mN-jogos.tsx` no Básico,
+ * `iN-jogos.tsx` no Intermediário). Fora do
  * Explorador devolve `undefined` e a Faísca segue como sempre.
  */
 export function exploradorGame(

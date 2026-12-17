@@ -33,6 +33,7 @@ import { ZappyStill } from '@sistemazero/member-shell/components/lesson-ui/masco
 import { ZappyOuvirButton } from '@sistemazero/member-shell/components/zappy-ouvir-button'
 import {
   ArrowLeft,
+  ArrowLeftRight,
   ArrowRight,
   ArrowUp10,
   Backpack,
@@ -43,6 +44,7 @@ import {
   Boxes,
   CalendarClock,
   CalendarDays,
+  CalendarRange,
   Camera,
   ChartBar,
   ChartColumn,
@@ -50,20 +52,25 @@ import {
   Coins,
   Columns2,
   EyeOff,
+  Factory,
   FlipHorizontal2,
   Footprints,
   Frame,
   Gem,
   GlassWater,
   Grid3x3,
+  Group,
   Hand,
   House,
   Images,
   KeyRound,
   LayoutGrid,
+  ListOrdered,
   type LucideIcon,
   Map as MapIcon,
   Moon,
+  Network,
+  Package,
   PackageOpen,
   Pencil,
   PiggyBank,
@@ -71,22 +78,32 @@ import {
   Pointer,
   Puzzle,
   RotateCcw,
+  RotateCw,
   RotateCwSquare,
   Route,
   Ruler,
   RulerDimensionLine,
   Sailboat,
   Scale,
+  Scissors,
   Search,
   Shapes,
+  ShieldCheck,
   Shirt,
   ShoppingBag,
   ShoppingBasket,
   Signpost,
   Star,
   Sticker,
+  Table2,
   TrainFront,
+  TramFront,
+  TrendingUp,
+  Trophy,
   Users,
+  Vault,
+  View,
+  Waypoints,
   Weight,
 } from 'lucide-react'
 import Link from 'next/link'
@@ -171,6 +188,25 @@ export const MECANICA_ICONE: Readonly<Record<FaiscaGameMechanic, LucideIcon>> = 
   vila: Coins,
   decisoes: Coins,
   planejamento: Coins,
+  // Explorador Intermediário: um ícone por jogo.
+  centenas: Factory,
+  tunel: TramFront,
+  vistas: View,
+  doispassos: ListOrdered,
+  metro: Coins,
+  voltas: RotateCw,
+  combinar: Network,
+  pesquisa: Table2,
+  trocas: ArrowLeftRight,
+  esquinas: Waypoints,
+  dobrar: Scissors,
+  lanafrente: TrendingUp,
+  certeza: ShieldCheck,
+  cofre: Vault,
+  agrupar: Group,
+  quilo: Package,
+  virada: CalendarRange,
+  melhor: Trophy,
 }
 
 /** A mecânica, quando TODAS as etapas da variante são rodadas de jogo da Faísca; senão `null`. */
@@ -771,6 +807,19 @@ export function FaiscaJogoAbertura({
           </div>
 
           <div className="flex flex-col gap-3 sm:gap-3.5">
+            {explorador && naTrilha.parada?.trail.level === 'intermediario' ? (
+              // O selo do canvas do Explorador Intermediário: cada jogo junta duas ideias.
+              <span
+                data-selo-nivel
+                className="self-start rounded-full bg-white px-3.5 py-1.5 font-black text-sm"
+                style={{
+                  color: 'var(--fg-ilha-escura)',
+                  boxShadow: '0 0 0 2px var(--fg-ilha-linha)',
+                }}
+              >
+                Intermediário · duas ideias
+              </span>
+            ) : null}
             <h2
               className="sz-display text-xl sm:text-[1.65rem]"
               style={{ color: 'var(--fg-ilha-escura)' }}
