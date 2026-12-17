@@ -1,5 +1,7 @@
 import { evaluateFaiscaAvancado } from './avancado-evaluate'
 import { cenaDecisao } from './cenas-decisoes'
+import { constructorMatch, constructorScene } from './construtor-financas'
+import { orientarNovaTentativa } from './construtor-retorno'
 import { evaluateFaiscaFinancas } from './financas-evaluate'
 import {
   type FaiscaCell,
@@ -94,6 +96,45 @@ export function evaluateFaiscaGame(
     )
   }
 
+  if (
+    config.mechanic === 'fin_construtor' &&
+    solution.mechanic === 'fin_construtor' &&
+    play.mechanic === 'fin_construtor'
+  ) {
+    const scene = constructorScene(config)
+    const summary = [
+      'Rodada ' + config.round,
+      play.first ? 'Primeiro pagamento ' + play.first.join(', ') : '',
+      'Mesa ' + play.values.join(', '),
+      play.reason >= 0 ? 'Explicação ' + (play.reason + 1) : '',
+    ]
+      .filter(Boolean)
+      .join(' · ')
+    if (!constructorMatch(solution, play.values)) {
+      return notYet(orientarNovaTentativa(scene.kind, scene.h, play, solution), summary)
+    }
+    if (config.game === 1 && config.round === 3) {
+      if (!play.first)
+        return notYet('Primeiro pagamento certo. Agora use outra combinação de peças.', summary, [
+          'primeiro',
+        ])
+      if (
+        !constructorMatch(solution, play.first) ||
+        play.first.every((x, i) => play.values[i] === x)
+      )
+        return notYet(
+          'As peças são as mesmas. Troque uma nota por moedas ou junte moedas em uma nota.',
+          summary,
+        )
+    }
+    if (config.round === 3) {
+      if (play.reason < 0)
+        return notYet('A montagem deu certo! Agora escolha a explicação.', summary, ['justificar'])
+      if (play.reason !== solution.reason)
+        return notYet(solution.lesson, summary, ['justificativa'])
+    }
+    return ok(done + '\n' + solution.lesson, summary)
+  }
   if (config.mechanic === 'vila' && solution.mechanic === 'vila' && play.mechanic === 'vila') {
     const scene = vilaScene(config)
     if (!vilaBoard(config, play).ready) return notYet(scene.ask, 'Rodada incompleta')

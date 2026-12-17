@@ -2,6 +2,7 @@
 import assert from 'node:assert/strict'
 import { readFileSync, writeFileSync } from 'node:fs'
 import { resolve } from 'node:path'
+import { initialConstructorPlay } from '../../../../packages/core/src/activity-games/construtor-financas'
 import { toLearnerActivityInteraction } from '../../../../packages/core/src/activity-interactions'
 import { evaluateActivityInteraction } from '../../../../packages/core/src/activity-interactions/evaluate'
 import { toLearnerActivityContent } from '../../../../packages/core/src/activity-library'
@@ -28,6 +29,7 @@ let closedChecks = 0
 let lessons = 0
 const checked = new Set<string>()
 const games = new Map([
+  ['educacao-financeira-construtor-basico', 44],
   ['educacao-financeira-explorador-basico', 44],
   ['educacao-financeira-explorador-intermediario', 44],
   ['educacao-financeira-explorador-avancado', 44],
@@ -88,7 +90,34 @@ for (const library of catalog.libraries) {
         const definition = step.workspace.interaction
         const publicData = toLearnerActivityInteraction(definition)
         assert(!Object.hasOwn(publicData, 'solution'))
-        if (definition.kind === 'faisca_game' && definition.config.mechanic === 'vila') {
+        if (definition.kind === 'faisca_game' && definition.config.mechanic === 'fin_construtor') {
+          const { solution, config } = definition
+          assert(solution.mechanic === 'fin_construtor')
+          const twice = config.game === 1 && config.round === 3
+          for (const values of solution.accepted) {
+            const first = twice ? solution.accepted.find((x) => x !== values) : undefined
+            const play = {
+              mechanic: solution.mechanic,
+              values,
+              reason: solution.reason,
+              proving: config.round === 3,
+              ...(first ? { first } : {}),
+            }
+            assert.equal(
+              evaluateActivityInteraction(definition, { kind: 'faisca_game', play }).result,
+              'passed',
+            )
+            const wrong =
+              config.round === 3
+                ? { ...play, reason: (play.reason + 1) % 3 }
+                : initialConstructorPlay(config)
+            assert.equal(
+              evaluateActivityInteraction(definition, { kind: 'faisca_game', play: wrong }).result,
+              'not_yet',
+            )
+            closedChecks += 2
+          }
+        } else if (definition.kind === 'faisca_game' && definition.config.mechanic === 'vila') {
           assert(definition.solution.mechanic === 'vila')
           for (const play of definition.solution.accepted) {
             const wrong =
