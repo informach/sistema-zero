@@ -9,7 +9,15 @@ import {
 } from '@sistemazero/core/learning/lesson-learner-notes'
 import { VoiceInputButton } from '@sistemazero/member-shell/components/voice-input/voice-input-button'
 import { ZappyOuvirButton } from '@sistemazero/member-shell/components/zappy-ouvir-button'
-import { type CSSProperties, useCallback, useEffect, useId, useRef, useState } from 'react'
+import {
+  type CSSProperties,
+  useCallback,
+  useEffect,
+  useId,
+  useLayoutEffect,
+  useRef,
+  useState,
+} from 'react'
 import { apiGet, apiSend } from '@/lib/api'
 
 /** O limite de uma previsão, de um "o que aprendi" ou de uma reflexão escrita pela criança. */
@@ -99,14 +107,20 @@ export function useTextoDaCrianca({
   const [falado, setFalado] = useState(false)
   const [estado, setEstado] = useState<EstadoDoTexto>('livre')
   const mexeu = useRef(false)
-  // A reserva do aparelho, ao trocar de destino.
-  useEffect(() => {
+  const edicao = useRef(0)
+  const envio = useRef(0)
+  // A reserva precisa estar aplicada antes de o campo aceitar a primeira edição.
+  useLayoutEffect(() => {
+    edicao.current++
     const salvo = lerReserva(reserva)
     // O que ficou no aparelho numa falha é mais novo que o da conta: não é trocado pela leitura.
     mexeu.current = Boolean(salvo)
     setTexto(salvo)
     setFalado(false)
     setEstado(salvo ? 'reserva' : 'livre')
+    return () => {
+      edicao.current++
+    }
   }, [reserva])
   // O da conta chega depois (leitura ao abrir): vale, se a criança ainda não mexeu.
   useEffect(() => {
@@ -117,6 +131,9 @@ export function useTextoDaCrianca({
   async function guardar() {
     const valor = texto.trim()
     if (!valor || !destino || !viewerId || estado === 'guardando') return
+    const enviada = edicao.current
+    const ordem = ++envio.current
+    const anterior = lerReserva(reserva)
     setEstado('guardando')
     try {
       const body = await apiSend<unknown>(
@@ -127,30 +144,38 @@ export function useTextoDaCrianca({
       )
       const salvo = LessonLearnerNoteSavedSchema.safeParse(body)
       if (!salvo.success) throw new Error('Resposta fora do contrato')
-      if (reserva)
+      // A reserva continua vinculada ao destino original, mesmo depois de trocar de aula.
+      if (reserva && lerReserva(reserva) === anterior)
         try {
           window.localStorage.removeItem(reserva)
         } catch {}
+      // Uma confirmação atrasada pertence à edição enviada, nunca à que veio depois.
+      if (edicao.current !== enviada) return
       mexeu.current = false
       setTexto(salvo.data.note.text)
       setEstado('guardado')
       aoGuardar?.(salvo.data.note)
     } catch {
-      if (reserva)
+      if (reserva && lerReserva(reserva) === anterior)
         try {
           window.localStorage.setItem(reserva, valor)
         } catch {}
-      setEstado('reserva')
+      if (edicao.current === enviada) setEstado('reserva')
+    } finally {
+      // A edição pode continuar durante o envio. Só libere outro Guardar ao terminar.
+      if (ordem === envio.current && edicao.current !== enviada)
+        setEstado((atual) => (atual === 'guardando' ? 'livre' : atual))
     }
   }
   return {
     texto,
     estado,
     mudar(valor: string) {
+      edicao.current++
       mexeu.current = true
       setTexto(valor.slice(0, TEXTO_DA_CRIANCA_MAX))
       setFalado(false)
-      setEstado('livre')
+      setEstado((atual) => (atual === 'guardando' ? atual : 'livre'))
     },
     falou() {
       setFalado(true)
