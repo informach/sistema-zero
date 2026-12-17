@@ -87,7 +87,7 @@ export function SimuladoDoExplorador(props: Props) {
 // ── O que fica no aparelho ────────────────────────────────────────────────────────────────
 
 /** A questão, as puladas e o acumulado de cada questão (milissegundos na tela e leituras). */
-type Guardado = { q: number; puladas: number[]; ms?: number[]; leituras?: number[] }
+type Guardado = { q: number; puladas: number[] } & Partial<MedidasDoSimulado>
 const chaveDoAparelho = (attemptId: string) => `sz-simulado-explorador:${attemptId}`
 const numeros = (valor: unknown) =>
   Array.isArray(valor)
