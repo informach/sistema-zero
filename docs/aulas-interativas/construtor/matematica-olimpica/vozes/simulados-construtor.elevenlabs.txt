@@ -1,0 +1,281 @@
+[warm, playful voice] No quadro há 3 fichas no milhar, 12 na centena, nenhuma na dezena e 5 na unidade. Que número o quadro mostra?
+
+[warm, clear voice, reading options slowly] A, 31205. B, 3125. C, 4205. D, 4250. E, 3205.
+
+[warm, playful voice] A barra tem 12 quadradinhos. Pintaram ¾ da barra. Quantos quadradinhos ficaram sem pintar?
+
+[warm, clear voice, reading options slowly] A, 9. B, 3. C, 4. D, 8. E, 6.
+
+[warm, playful voice] Com palitos, a figura cresce: 1 quadrado usa 4 palitos, 2 quadrados usam 7 e 3 usam 10. Quantos palitos tem a 10ª figura?
+
+[warm, clear voice, reading options slowly] A, 40. B, 30. C, 28. D, 31. E, 34.
+
+[warm, playful voice] A figura em forma de L foi feita com quadradinhos de 1 cm. Quantos centímetros tem o contorno dela?
+
+[warm, clear voice, reading options slowly] A, 14. B, 6. C, 12. D, 10. E, 24.
+
+[warm, playful voice] O gráfico mostra o esporte preferido da turma. Quantos alunos a mais escolheram futebol do que vôlei?
+
+[warm, clear voice, reading options slowly] A, 3. B, 22. C, 8. D, 14. E, 6.
+
+[warm, playful voice] Um livro custa 40 reais. Na promoção, ele tem 25% de desconto. Quanto custa o livro na promoção?
+
+[warm, clear voice, reading options slowly] A, 15. B, 10. C, 30. D, 35. E, 65.
+
+[warm, playful voice] Da casa até a escola, andando só para a direita ou para cima pelas ruas, quantos caminhos diferentes existem?
+
+[warm, clear voice, reading options slowly] A, 10. B, 6. C, 4. D, 12. E, 9.
+
+[warm, playful voice] Quantos números de 1 a 30 não são múltiplos de 3?
+
+[warm, clear voice, reading options slowly] A, 10. B, 20. C, 27. D, 21. E, 19.
+
+[warm, playful voice] Na balança, 3 caixas iguais e 4 bolinhas pesam o mesmo que 1 caixa e 12 bolinhas. Quantas bolinhas pesa cada caixa?
+
+[warm, clear voice, reading options slowly] A, 8. B, 3. C, 6. D, 2. E, 4.
+
+[warm, playful voice] Na caixa há 5 bolas vermelhas, 4 azuis e 3 verdes. Sem olhar, quantas bolas você precisa tirar para ter certeza de 3 da mesma cor?
+
+[warm, clear voice, reading options slowly] A, 3. B, 10. C, 12. D, 7. E, 6.
+
+[warm, playful voice] Na turma, 15 alunos gostam de futebol, 12 de vôlei e 5 dos dois. Todos gostam de pelo menos um. Quantos alunos tem a turma?
+
+[warm, clear voice, reading options slowly] A, 27. B, 22. C, 17. D, 32. E, 20.
+
+[warm, playful voice] Cada van leva no máximo 8 crianças. Quantas vans são necessárias para levar 50 crianças ao passeio?
+
+[warm, clear voice, reading options slowly] A, 6. B, 2. C, 58. D, 42. E, 7.
+
+[warm, playful voice] Para 4 bolos, a Debinha usa 6 ovos. Do mesmo jeito, quantos ovos ela usa para 10 bolos?
+
+[warm, clear voice, reading options slowly] A, 15. B, 12. C, 20. D, 60. E, 24.
+
+[warm, playful voice] O filme começou às 14h50 e durou 1 hora e 35 minutos. A que horas ele terminou?
+
+[warm, clear voice, reading options slowly] A, 15h85. B, 16h15. C, 15h25. D, 16h25. E, 16h45.
+
+[warm, playful voice] Com as cartas 1, 2, 3 e 4, cada uma uma vez, forme dois números de dois algarismos. Qual é a maior soma possível?
+
+[warm, clear voice, reading options slowly] A, 64. B, 75. C, 73. D, 70. E, 43.
+
+[warm, playful voice] Uma viagem de navio durou 3 dias e 5 horas. Quantas horas a viagem durou ao todo?
+
+[warm, playful voice] Estas são a vista de frente e a vista de lado de uma construção de cubos. Qual é o menor número de cubos que ela pode ter?
+
+[warm, playful voice] O cartão mostra 1986 com algarismos de relógio digital. A Lia gira o cartão meia volta. Que número ela lê?
+
+[warm, playful voice] O Leo disse: “Todo número de dois algarismos cujos algarismos somam 9 é ímpar.” Qual é o menor número que mostra que ele errou?
+
+[warm, playful voice] Figuras iguais valem números iguais. Olhe as três contas. Quanto vale o sol?
+
+[warm, playful voice] O álbum tem 240 figurinhas. A Lia já colou 96. Cada pacote traz 6 figurinhas, e nenhuma sai repetida. Quantos pacotes faltam para completar o álbum?
+
+[warm, playful voice] A escola juntou 5003 tampinhas e já levou 2748 para a reciclagem. Quantas tampinhas ainda faltam levar?
+
+[warm, playful voice] No teatro há 23 fileiras com 46 cadeiras em cada uma. Quantas cadeiras há no teatro?
+
+[warm, playful voice] Uma saca com 5 kg de arroz vai ser dividida em pacotes de 250 g. Quantos pacotes dá para encher?
+
+[warm, playful voice] Uma diagonal liga dois cantos que não são vizinhos. Quantas diagonais tem um hexágono, o polígono de 6 lados?
+
+[warm, playful voice] A reta de 0 a 1 está dividida em 12 partes iguais. Contando a partir do 0, em qual tracinho fica o ¾?
+
+[warm, playful voice] Uma camiseta custava 80 reais. O preço subiu 25%. Depois, na promoção, baixou 25% do preço novo. Quanto ela custa agora?
+
+[warm, playful voice] Andando só para a direita ou para cima pelas ruas, sem passar pela esquina fechada, quantos caminhos diferentes levam da casa à escola?
+
+[warm, playful voice] Na caixa há 7 bolas vermelhas, 4 azuis e 3 verdes. Sem olhar, quantas bolas preciso tirar para ter certeza de pegar 2 vermelhas e 1 azul?
+
+[warm, playful voice] Ana, Bia e Caio dividiram 140 figurinhas. A Bia ficou com o dobro da Ana. O Caio ficou com 20 a mais que a Bia. Quantas ficaram com o Caio?
+
+[warm, playful voice] No cofre há 2350 reais. Quantas notas de 10 reais formam esse mesmo valor?
+
+[warm, clear voice, reading options slowly] A, 5. B, 23. C, 235. D, 350. E, 2350.
+
+[warm, playful voice] A régua quebrou e agora começa no 5. O lápis vai do 7 ao 16. Quantos centímetros mede o lápis?
+
+[warm, clear voice, reading options slowly] A, 9. B, 16. C, 11. D, 10. E, 23.
+
+[warm, playful voice] O relógio mostra a hora em que o treino começou. Ele durou 50 minutos. A que horas o treino terminou?
+
+[warm, clear voice, reading options slowly] A, 8h65. B, 9h15. C, 4h30. D, 8h53. E, 9h05.
+
+[warm, playful voice] Ana, Bia, Caio, Dedé e Edu escrevem os números em ordem, um de cada vez: Ana escreve 1, Bia 2, e assim por diante. Quem escreve o 48?
+
+[warm, clear voice, reading options slowly] A, Edu. B, Caio. C, Bia. D, Dedé. E, Ana.
+
+[warm, playful voice] O gráfico mostra quantos livros a turma leu em cada mês. Quantos livros a turma leu nos quatro meses juntos?
+
+[warm, clear voice, reading options slowly] A, 14. B, 60. C, 25. D, 70. E, 80.
+
+[warm, playful voice] Na vista de cima, cada número diz quantos cubos há na torre. Quantos cubos é preciso tirar para nenhuma torre ficar com mais de 2?
+
+[warm, clear voice, reading options slowly] A, 3. B, 2. C, 13. D, 10. E, 6.
+
+[warm, playful voice] O desenho vai ser completado para ficar simétrico pela linha tracejada. Quantos quadradinhos estarão pintados ao todo?
+
+[warm, clear voice, reading options slowly] A, 12. B, 6. C, 10. D, 8. E, 4.
+
+[warm, playful voice] A pizza tem 8 fatias iguais. O Dedé comeu um quarto da pizza e a Debinha, três oitavos. Quantas fatias sobraram?
+
+[warm, clear voice, reading options slowly] A, 5. B, 1. C, 4. D, 6. E, 3.
+
+[warm, playful voice] Dois retângulos iguais, de 5 cm por 2 cm, são encostados pelo lado de 5 cm. Quantos centímetros tem o contorno da nova figura?
+
+[warm, clear voice, reading options slowly] A, 28. B, 18. C, 20. D, 14. E, 23.
+
+[warm, playful voice] Os números dizem quantos minutos leva cada trecho de rua. Qual é o menor tempo para ir da casa até a escola?
+
+[warm, clear voice, reading options slowly] A, 9. B, 8. C, 11. D, 7. E, 23.
+
+[warm, playful voice] A Debinha tem 3 blusas, 2 saias e 2 bonés. Ela sai com uma blusa, uma saia e um boné. De quantos jeitos diferentes ela pode se vestir?
+
+[warm, clear voice, reading options slowly] A, 7. B, 6. C, 12. D, 4. E, 24.
+
+[warm, playful voice] O Dedé tem 50 figurinhas e cada página do álbum tem 6 espaços. Ele enche uma página de cada vez. Quantas figurinhas faltam para completar a última página?
+
+[warm, clear voice, reading options slowly] A, 4. B, 2. C, 8. D, 9. E, 6.
+
+[warm, playful voice] Na turma de 30 alunos, 18 têm cachorro, 10 têm gato e 6 têm os dois. Quantos alunos não têm nem cachorro nem gato?
+
+[warm, clear voice, reading options slowly] A, 2. B, 22. C, 12. D, 4. E, 8.
+
+[warm, playful voice] O muro tem 40 tijolos. A turma pintou 25% dos tijolos de azul e 10% de vermelho. Quantos tijolos ficaram sem pintar?
+
+[warm, clear voice, reading options slowly] A, 14. B, 26. C, 5. D, 65. E, 30.
+
+[warm, playful voice] O dia 1º de março foi um domingo. Março tem 31 dias. Em que dia da semana cai o dia 1º de abril?
+
+[warm, clear voice, reading options slowly] A, domingo. B, terça-feira. C, quinta-feira. D, quarta-feira. E, segunda-feira.
+
+[warm, playful voice] Na balança 1, 3 bolas pesam o mesmo que 2 blocos. Na balança 2, há 6 blocos. Quantas bolas é preciso pôr no prato vazio para equilibrar?
+
+[warm, clear voice, reading options slowly] A, 4. B, 6. C, 9. D, 12. E, 18.
+
+[warm, playful voice] No pote há 6 balas de morango, 4 de uva e 3 de limão. Sem olhar, quantas balas é preciso tirar para ter certeza de uma de cada sabor?
+
+[warm, clear voice, reading options slowly] A, 3. B, 13. C, 7. D, 10. E, 11.
+
+[warm, playful voice] O cadeado tem 2 rodinhas, cada uma com os números de 1 a 5. Quantas senhas diferentes têm pelo menos um 5?
+
+[warm, clear voice, reading options slowly] A, 9. B, 10. C, 16. D, 5. E, 25.
+
+[warm, playful voice] Os algarismos de um número somam 10, e nenhum algarismo se repete. Qual é o maior número assim?
+
+[warm, clear voice, reading options slowly] A, 910. B, 7210. C, 4321. D, 43210. E, 9100.
+
+[warm, playful voice] Na conta do quadro, a estrela e a lua são algarismos diferentes. Quanto vale a estrela mais a lua?
+
+[warm, clear voice, reading options slowly] A, 66. B, 12. C, 6. D, 13. E, 24.
+
+[warm, playful voice] Às 9h, o sino e a buzina tocaram juntos. O sino toca a cada 6 minutos; a buzina, a cada 8. Quando tocam juntos pela 2ª vez depois disso?
+
+[warm, clear voice, reading options slowly] A, 9h24. B, 9h14. C, 9h48. D, 10h36. E, 10h12.
+
+[warm, playful voice] A Debinha guardou 42 lápis em três caixas. A do meio tem o dobro da menor, e a maior tem o dobro da do meio. Quantos lápis há na maior?
+
+[warm, clear voice, reading options slowly] A, 6. B, 12. C, 14. D, 28. E, 24.
+
+[warm, playful voice] Com esta planificação, monta-se um cubo. Que número fica na face oposta ao 1?
+
+[warm, clear voice, reading options slowly] A, 5. B, 6. C, 3. D, 2. E, 4.
+
+[warm, playful voice] A Debinha gira as duas roletas e soma os números em que elas param. Qual é a chance de a soma dar 4?
+
+[warm, clear voice, reading options slowly] A, 1 em 6. B, 2 em 6. C, 1 em 4. D, 1 em 5. E, 4 em 6.
+
+[warm, playful voice] Dedé tem 3 moedas de 50 centavos, 4 moedas de 25 centavos e 2 moedas de 10 centavos. Quanto dinheiro ele tem?
+
+[warm, clear voice, reading options slowly] A, R$ 27,00. B, R$ 2,50. C, R$ 2,70. D, R$ 0,85. E, R$ 2,07.
+
+[warm, playful voice] Os murais são iguais. Ana dividiu o seu em 10 partes iguais e pintou 4. Caio dividiu o seu em 5 partes iguais. Quantas ele pinta para pintar o mesmo?
+
+[warm, clear voice, reading options slowly] A, 2. B, 6. C, 4. D, 3. E, 5.
+
+[warm, playful voice] Cheio, o tanque leva 60 litros. Agora ele está 75% cheio. Quantos litros faltam para encher o tanque?
+
+[warm, clear voice, reading options slowly] A, 45. B, 25. C, 30. D, 35. E, 15.
+
+[warm, playful voice] No mapa, o barco está no ponto (2, 3). Ele anda 3 casas para a direita e 1 casa para cima. Em que ponto ele chega?
+
+[warm, clear voice, reading options slowly] A, (5, 3). B, (5, 4). C, (4, 5). D, (3, 6). E, (5, 2).
+
+[warm, playful voice] Quantos cantos com ângulo reto há, ao todo, nas cinco figuras desenhadas na malha?
+
+[warm, clear voice, reading options slowly] A, 8. B, 9. C, 19. D, 11. E, 15.
+
+[warm, playful voice] A tabela mostra quantas maçãs cada criança colheu. Se juntarem tudo e repartirem igualmente, com quantas maçãs cada uma fica?
+
+[warm, clear voice, reading options slowly] A, 9. B, 6. C, 24. D, 5. E, 7.
+
+[warm, playful voice] Uma foto de 10 cm por 15 cm foi ampliada sem deformar. O lado menor passou a medir 20 cm. Quanto mede agora o lado maior?
+
+[warm, clear voice, reading options slowly] A, 30 cm. B, 25 cm. C, 15 cm. D, 45 cm. E, 60 cm.
+
+[warm, playful voice] Debinha comprou um caderno de R$ 12,50 e uma caneta de R$ 2,85. Pagou com uma nota de R$ 20,00. Quanto recebeu de troco?
+
+[warm, clear voice, reading options slowly] A, R$ 5,65. B, R$ 7,50. C, R$ 4,65. D, R$ 15,35. E, R$ 5,35.
+
+[warm, playful voice] Quantos cubinhos faltam para esta construção virar um bloco completo de 3 por 3 por 3 cubinhos? Não há buracos escondidos.
+
+[warm, clear voice, reading options slowly] A, 27. B, 6. C, 3. D, 9. E, 18.
+
+[warm, playful voice] Uma torneira enche 12 litros em 3 minutos. Duas torneiras iguais a essa, abertas juntas, enchem quantos litros em 5 minutos?
+
+[warm, clear voice, reading options slowly] A, 20. B, 24. C, 120. D, 8. E, 40.
+
+[warm, playful voice] Dos 40 convidados da festa, 26 comeram bolo, 21 tomaram sorvete e 4 não comeram nenhum dos dois. Quantos comeram só bolo?
+
+[warm, clear voice, reading options slowly] A, 15. B, 11. C, 10. D, 22. E, 5.
+
+[warm, playful voice] Lia escreve a palavra CANGURU sem parar: CANGURUCANGURUCANGURU… Qual é a 100ª letra que ela escreve?
+
+[warm, clear voice, reading options slowly] A, letra C. B, letra A. C, letra N. D, letra G. E, letra U.
+
+[warm, playful voice] No jogo entre Azul e Verde, cada time marcou de 0 a 3 gols. Em quantos placares diferentes o Azul venceu?
+
+[warm, clear voice, reading options slowly] A, 10. B, 12. C, 6. D, 16. E, 4.
+
+[warm, playful voice] O primeiro ônibus sai às 6h40. Depois, sai um ônibus a cada 25 minutos. A que horas sai o 5º ônibus?
+
+[warm, clear voice, reading options slowly] A, 7h40. B, 8h40. C, 7h55. D, 8h20. E, 8h45.
+
+[warm, playful voice] Com 18 metros de cerca, Dedé vai cercar uma horta retangular com lados de metros inteiros. Qual é a maior área possível, em metros quadrados?
+
+[warm, clear voice, reading options slowly] A, 18. B, 81. C, 8. D, 14. E, 20.
+
+[warm, playful voice] A roleta tem 8 partes iguais. Girando uma vez, qual é a chance de a seta parar numa parte azul ou verde?
+
+[warm, clear voice, reading options slowly] A, 1/2. B, 5/8. C, 3/8. D, 2/8. E, 5/3.
+
+[warm, playful voice] Debinha disse: “Quando multiplico dois números, o resultado sempre fica maior que cada um deles.” Qual conta mostra que ela está errada?
+
+[warm, clear voice, reading options slowly] A, 3 vezes 4. B, 6 vezes 6. C, 10 vezes 2. D, 7 vezes 1. E, 2 vezes 9.
+
+[warm, playful voice] Qual é o menor número de crianças de um grupo para ter certeza de que pelo menos 3 delas nasceram no mesmo dia da semana?
+
+[warm, clear voice, reading options slowly] A, 15. B, 3. C, 21. D, 14. E, 8.
+
+[warm, playful voice] Na lousa estão os números de 1 a 12. Ana apaga dois números e escreve a soma deles. Ela repete isso até sobrar um número só. Que número sobra?
+
+[warm, clear voice, reading options slowly] A, 144. B, 13. C, 78. D, 12. E, 66.
+
+[warm, playful voice] O cadeado abre com um código de 3 algarismos diferentes. Use as pistas do quadro. Qual é o código?
+
+[warm, clear voice, reading options slowly] A, 917. B, 791. C, 179. D, 729. E, 719.
+
+[warm, playful voice] Recortando e dobrando esta planificação, de um quadrado e 4 triângulos iguais, monta-se uma pirâmide. Quantas arestas tem a pirâmide?
+
+[warm, clear voice, reading options slowly] A, 4. B, 8. C, 16. D, 12. E, 5.
+
+[warm, playful voice] Cada figura é a borda de um quadrado de quadradinhos: a 1ª tem 8, a 2ª tem 12, a 3ª tem 16. Qual figura tem 100 quadradinhos?
+
+[warm, clear voice, reading options slowly] A, 23ª figura. B, 26ª figura. C, 8ª figura. D, 24ª figura. E, 25ª figura.
+
+[warm, playful voice] O robô anda de casa em casa, para cima, para baixo ou para os lados, sem entrar nas pedras. Qual é o menor número de passos da saída à chegada?
+
+[warm, clear voice, reading options slowly] A, 14. B, 6. C, 15. D, 13. E, 10.
+
+[warm, playful voice] Dedé vai pintar o mapa: regiões que têm fronteira não podem ter a mesma cor. Qual é o menor número de cores de que ele precisa?
+
+[warm, clear voice, reading options slowly] A, 2. B, 3. C, 4. D, 5. E, 6.

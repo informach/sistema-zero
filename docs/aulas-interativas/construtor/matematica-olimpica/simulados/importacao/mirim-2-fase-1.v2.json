@@ -1,0 +1,1369 @@
+{
+  "schemaVersion": 1,
+  "kind": "library",
+  "sourceNamespace": "sistemazero.matematica.olimpica.avaliacoes",
+  "key": "avaliacao-mirim-2-fase-1",
+  "contentVersion": 2,
+  "library": {
+    "slug": "avaliacao-mirim-2-fase-1",
+    "title": "Avaliação reservada · Mirim 2 · 1ª fase",
+    "description": "Simulado autoral no formato da prova Mirim 2 · 1ª fase: 15 questões com figura, em 3 trechos com pausa, plano da prova e leitura pelo Zappy. Não é prova oficial nem tem nota de corte.",
+    "curriculumFramework": null
+  },
+  "activities": [
+    {
+      "sourceNamespace": "sistemazero.matematica.olimpica",
+      "key": "exam.mo.mirim-2-fase-1",
+      "contentVersion": 2,
+      "content": {
+        "title": "Simulado · Mirim 2 · 1ª fase",
+        "description": "Simulado autoral no formato da prova Mirim 2 · 1ª fase: 15 questões com figura, em 3 trechos com pausa, plano da prova e leitura pelo Zappy. Não é prova oficial nem tem nota de corte.",
+        "objectives": [
+          {
+            "key": "objetivo",
+            "observableResult": "Registrar as respostas do simulado e revisar as relações matemáticas depois do encerramento.",
+            "criterionKeys": [
+              "questao-01",
+              "questao-02",
+              "questao-03",
+              "questao-04",
+              "questao-05",
+              "questao-06",
+              "questao-07",
+              "questao-08",
+              "questao-09",
+              "questao-10",
+              "questao-11",
+              "questao-12",
+              "questao-13",
+              "questao-14",
+              "questao-15"
+            ]
+          }
+        ],
+        "criteria": [
+          {
+            "key": "questao-01",
+            "statement": "Questão 1: Valor de cada casa, com troca.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "questao-02",
+            "statement": "Questão 2: Fração de um inteiro.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "questao-03",
+            "statement": "Questão 3: Padrão que cresce.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "questao-04",
+            "statement": "Questão 4: Contorno não é superfície.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "questao-05",
+            "statement": "Questão 5: Ler o gráfico antes de calcular.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "questao-06",
+            "statement": "Questão 6: Porcentagem sobre uma base.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "questao-07",
+            "statement": "Questão 7: Caminhos possíveis.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "questao-08",
+            "statement": "Questão 8: Contar pelo que falta.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "questao-09",
+            "statement": "Questão 9: Igualdade na balança.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "questao-10",
+            "statement": "Questão 10: Garantir no pior caso.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "questao-11",
+            "statement": "Questão 11: Conjuntos que se sobrepõem.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "questao-12",
+            "statement": "Questão 12: Dividir e interpretar o resto.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "questao-13",
+            "statement": "Questão 13: Proporção numa receita.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "questao-14",
+            "statement": "Questão 14: Intervalos de tempo.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "questao-15",
+            "statement": "Questão 15: Saber que não existe melhor.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          }
+        ],
+        "skillsPracticed": ["planejar", "testar"],
+        "curricularReferences": [],
+        "startingInstructions": "São 15 questões, em 3 trechos com uma pausa entre eles. O Zappy lê cada questão. Dá para marcar para revisar, pular e voltar antes de entregar. A correção aparece depois de entregar. Não tem relógio: leva uns 60 minutos, com as pausas.",
+        "playtestProcedure": [],
+        "homeGuide": null,
+        "professionalGuide": null,
+        "homeGuidance": [
+          "Leia sem enfatizar a resposta. Peça que a pessoa mostre sua estratégia.",
+          "Depois da correção, proponha outro caso e registre o apoio utilizado."
+        ],
+        "professionalGuidance": [
+          "Conferir a relação matemática e as condições do enunciado.",
+          "Usar a rubrica para justificativas; quantidade de texto não determina correção.",
+          "Cada questão objetiva vale um ponto.",
+          "A conclusão registra a entrega, não uma nota de aprovação. A pontuação ponderada Canguru deve ser calculada pela regra acima após encerrar; o player nativo não soma esses pesos automaticamente."
+        ],
+        "variants": [
+          {
+            "key": "prova",
+            "title": "Mirim 2 · 1ª fase",
+            "modality": "interactive",
+            "interactionPolicy": {
+              "mode": "assessment"
+            },
+            "audience": "home",
+            "devices": ["desktop", "tablet", "phone"],
+            "format": "solve",
+            "authorialContribution": "Construir uma solução, registrar o raciocínio e conferir as condições.",
+            "requiredChanges": [],
+            "baseline": null,
+            "solution": null,
+            "estimatedMinutes": 60,
+            "prerequisites": [],
+            "supports": [
+              "Modelos visuais antes da fórmula; registros parciais e exemplos resolvidos. Separar dificuldade de cálculo e de interpretação."
+            ],
+            "alternatives": [
+              "Responder por desenho ou fala com registro fiel por quem acompanha.",
+              "Usar botões e teclado quando o gesto motor não é o objetivo."
+            ],
+            "steps": [
+              {
+                "key": "questao-01",
+                "title": "Questão 1",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "No quadro há 3 fichas no milhar, 12 na centena, nenhuma na dezena e 5 na unidade. Que número o quadro mostra?",
+                    "hints": [],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "a",
+                          "label": "31205"
+                        },
+                        {
+                          "id": "b",
+                          "label": "3125"
+                        },
+                        {
+                          "id": "c",
+                          "label": "4205"
+                        },
+                        {
+                          "id": "d",
+                          "label": "4250"
+                        },
+                        {
+                          "id": "e",
+                          "label": "3205"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar esta questão em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "c",
+                      "feedbackByChoiceId": {
+                        "blank": "Ficou em branco.",
+                        "a": "Escreveu cada casa um ao lado do outro. 12 centenas trocam: 10 viram um milhar.",
+                        "b": "Esqueceu o zero das dezenas e a troca das centenas.",
+                        "d": "Trocou dezenas e unidades: as 5 fichas estão na unidade.",
+                        "e": "Faltou a troca: 12 centenas são 1 milhar e 2 centenas."
+                      },
+                      "explanation": "12 centenas são 1 milhar e 2 centenas. Com os 3 milhares, ficam 4 milhares, 2 centenas, 0 dezena e 5 unidades: 4205."
+                    },
+                    "figure": {
+                      "kind": "explorador",
+                      "title": "O quadro de valor",
+                      "description": "Um quadro com quatro casas: milhar, centena, dezena e unidade. Embaixo de cada casa, quantas fichas ela tem: 3, 12, 0 e 5.",
+                      "desenho": "co-quadro-valor",
+                      "valores": {
+                        "casas": ["milhar", "centena", "dezena", "unidade"],
+                        "fichas": [3, 12, 0, 5]
+                      }
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "construtor-aula-01",
+                  "problemFamilyKey": "simulado-construtor:mirim-2-fase-1",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "exam.mo.mirim-2-fase-1.v2.1"
+                },
+                "criterionKeys": ["questao-01"],
+                "assets": []
+              },
+              {
+                "key": "questao-02",
+                "title": "Questão 2",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "A barra tem 12 quadradinhos. Pintaram ¾ da barra. Quantos quadradinhos ficaram sem pintar?",
+                    "hints": [],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "a",
+                          "label": "9"
+                        },
+                        {
+                          "id": "b",
+                          "label": "3"
+                        },
+                        {
+                          "id": "c",
+                          "label": "4"
+                        },
+                        {
+                          "id": "d",
+                          "label": "8"
+                        },
+                        {
+                          "id": "e",
+                          "label": "6"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar esta questão em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "b",
+                      "feedbackByChoiceId": {
+                        "blank": "Ficou em branco.",
+                        "a": "9 são os pintados. A pergunta é quantos ficaram sem pintar.",
+                        "c": "4 é em quantas partes a barra foi dividida.",
+                        "d": "Tirou 4 de 12. O ¾ fala de partes, não de 4 quadradinhos.",
+                        "e": "6 seria metade da barra."
+                      },
+                      "explanation": "Cada quarto da barra tem 3 quadradinhos. Pintaram 3 quartos; sobrou 1 quarto: 3 quadradinhos."
+                    },
+                    "figure": {
+                      "kind": "explorador",
+                      "title": "A barra de quadradinhos",
+                      "description": "Uma barra com 12 quadradinhos, sem nenhum pintado. Embaixo, a barra está dividida em 4 partes iguais, cada uma marcada com ¼. A legenda diz: pintaram ¾ da barra.",
+                      "desenho": "co-barra-fracao",
+                      "valores": {
+                        "quadradinhos": 12,
+                        "partes": 4,
+                        "parte": "¼",
+                        "fracao": "¾"
+                      }
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "construtor-aula-04",
+                  "problemFamilyKey": "simulado-construtor:mirim-2-fase-1",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "exam.mo.mirim-2-fase-1.v2.2"
+                },
+                "criterionKeys": ["questao-02"],
+                "assets": []
+              },
+              {
+                "key": "questao-03",
+                "title": "Questão 3",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Com palitos, a figura cresce: 1 quadrado usa 4 palitos, 2 quadrados usam 7 e 3 usam 10. Quantos palitos tem a 10ª figura?",
+                    "hints": [],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "a",
+                          "label": "40"
+                        },
+                        {
+                          "id": "b",
+                          "label": "30"
+                        },
+                        {
+                          "id": "c",
+                          "label": "28"
+                        },
+                        {
+                          "id": "d",
+                          "label": "31"
+                        },
+                        {
+                          "id": "e",
+                          "label": "34"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar esta questão em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "d",
+                      "feedbackByChoiceId": {
+                        "blank": "Ficou em branco.",
+                        "a": "Contou 4 palitos para cada quadrado. Quadrados vizinhos dividem um palito.",
+                        "b": "Faltou o primeiro palito da esquerda.",
+                        "c": "28 é a 9ª figura. Falta mais um passo.",
+                        "e": "Somou 3 a mais por figura vezes 10 e mais 4. A 1ª já tem os 4."
+                      },
+                      "explanation": "A cada figura entram 3 palitos. A 1ª tem 4; da 1ª à 10ª são mais 9 vezes 3 = 27. São 31 palitos."
+                    },
+                    "figure": {
+                      "kind": "explorador",
+                      "title": "Quadrados de palitos",
+                      "description": "Três figuras de palitos lado a lado: a 1ª é um quadrado (4 palitos), a 2ª são dois quadrados grudados (7 palitos) e a 3ª são três (10 palitos). Depois, reticências e a pergunta: 10ª figura.",
+                      "desenho": "co-palitos-quadrados",
+                      "valores": {
+                        "palitos": [4, 7, 10],
+                        "pergunta": 10
+                      }
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "construtor-aula-03",
+                  "problemFamilyKey": "simulado-construtor:mirim-2-fase-1",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "exam.mo.mirim-2-fase-1.v2.3"
+                },
+                "criterionKeys": ["questao-03"],
+                "assets": []
+              },
+              {
+                "key": "questao-04",
+                "title": "Questão 4",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "A figura em forma de L foi feita com quadradinhos de 1 cm. Quantos centímetros tem o contorno dela?",
+                    "hints": [],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "a",
+                          "label": "14"
+                        },
+                        {
+                          "id": "b",
+                          "label": "6"
+                        },
+                        {
+                          "id": "c",
+                          "label": "12"
+                        },
+                        {
+                          "id": "d",
+                          "label": "10"
+                        },
+                        {
+                          "id": "e",
+                          "label": "24"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar esta questão em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "a",
+                      "feedbackByChoiceId": {
+                        "blank": "Ficou em branco.",
+                        "b": "6 é a área: são 6 quadradinhos. A pergunta é o contorno.",
+                        "c": "Faltou contar 2 lados do degrau do L.",
+                        "d": "Contou só os lados de fora de um retângulo menor.",
+                        "e": "Multiplicou a área por 4: lados encostados não fazem contorno."
+                      },
+                      "explanation": "Ande pelo contorno contando os lados de 1 cm: 1 + 3 + 2 + 1 + 3 + 4 = 14 cm. É o mesmo contorno de um retângulo de 3 por 4."
+                    },
+                    "figure": {
+                      "kind": "explorador",
+                      "title": "O L na malha",
+                      "description": "Numa malha quadriculada, uma figura em forma de L com 6 quadradinhos pintados: uma coluna de 4 e, embaixo, mais 2 para a direita. O contorno está marcado. Ao lado: cada quadrado tem 1 cm de lado.",
+                      "desenho": "co-malha-l",
+                      "valores": {
+                        "celulas": [[1, 1], [1, 2], [1, 3], [1, 4], [2, 4], [3, 4]],
+                        "lado": 1
+                      }
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "construtor-aula-08",
+                  "problemFamilyKey": "simulado-construtor:mirim-2-fase-1",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "exam.mo.mirim-2-fase-1.v2.4"
+                },
+                "criterionKeys": ["questao-04"],
+                "assets": []
+              },
+              {
+                "key": "questao-05",
+                "title": "Questão 5",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "O gráfico mostra o esporte preferido da turma. Quantos alunos a mais escolheram futebol do que vôlei?",
+                    "hints": [],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "a",
+                          "label": "3"
+                        },
+                        {
+                          "id": "b",
+                          "label": "22"
+                        },
+                        {
+                          "id": "c",
+                          "label": "8"
+                        },
+                        {
+                          "id": "d",
+                          "label": "14"
+                        },
+                        {
+                          "id": "e",
+                          "label": "6"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar esta questão em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "e",
+                      "feedbackByChoiceId": {
+                        "blank": "Ficou em branco.",
+                        "a": "Contou as linhas da grade. Cada linha vale 2 alunos.",
+                        "b": "Somou futebol e vôlei. A pergunta é quantos a mais.",
+                        "c": "8 são os votos do vôlei.",
+                        "d": "14 são os votos do futebol."
+                      },
+                      "explanation": "Leia o eixo: futebol chega ao 14 e vôlei ao 8. 14 − 8 = 6 alunos a mais."
+                    },
+                    "figure": {
+                      "kind": "explorador",
+                      "title": "Esporte preferido da turma",
+                      "description": "Um gráfico de colunas com o eixo de 0 a 16, de 2 em 2. Futebol chega ao 14, vôlei ao 8, basquete ao 10 e natação ao 6.",
+                      "desenho": "co-grafico-colunas",
+                      "valores": {
+                        "titulo": "Esporte preferido da turma",
+                        "nomes": ["futebol", "vôlei", "basquete", "natação"],
+                        "alunos": [14, 8, 10, 6],
+                        "maximo": 16,
+                        "passo": 2
+                      }
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "construtor-aula-11",
+                  "problemFamilyKey": "simulado-construtor:mirim-2-fase-1",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "exam.mo.mirim-2-fase-1.v2.5"
+                },
+                "criterionKeys": ["questao-05"],
+                "assets": []
+              },
+              {
+                "key": "questao-06",
+                "title": "Questão 6",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Um livro custa 40 reais. Na promoção, ele tem 25% de desconto. Quanto custa o livro na promoção?",
+                    "hints": [],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "a",
+                          "label": "15"
+                        },
+                        {
+                          "id": "b",
+                          "label": "10"
+                        },
+                        {
+                          "id": "c",
+                          "label": "30"
+                        },
+                        {
+                          "id": "d",
+                          "label": "35"
+                        },
+                        {
+                          "id": "e",
+                          "label": "65"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar esta questão em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "c",
+                      "feedbackByChoiceId": {
+                        "blank": "Ficou em branco.",
+                        "a": "Tirou 25 reais. 25% é um quarto do preço, não 25 reais.",
+                        "b": "10 reais é o desconto. Falta tirar do preço.",
+                        "d": "Tirou só 5 reais. Um quarto de 40 é 10.",
+                        "e": "Somou em vez de descontar."
+                      },
+                      "explanation": "25% é um quarto. Um quarto de 40 é 10. Na promoção: 40 − 10 = 30 reais."
+                    },
+                    "figure": {
+                      "kind": "explorador",
+                      "title": "A etiqueta da promoção",
+                      "description": "A etiqueta de um livro com o preço de R$ 40 e, ao lado, um selo rosa: 25% de desconto. Embaixo: promoção da livraria.",
+                      "desenho": "co-etiqueta",
+                      "valores": {
+                        "item": "Livro",
+                        "preco": 40,
+                        "desconto": 25,
+                        "rodape": "promoção da livraria"
+                      }
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "construtor-aula-13",
+                  "problemFamilyKey": "simulado-construtor:mirim-2-fase-1",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "exam.mo.mirim-2-fase-1.v2.6"
+                },
+                "criterionKeys": ["questao-06"],
+                "assets": []
+              },
+              {
+                "key": "questao-07",
+                "title": "Questão 7",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Da casa até a escola, andando só para a direita ou para cima pelas ruas, quantos caminhos diferentes existem?",
+                    "hints": [],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "a",
+                          "label": "10"
+                        },
+                        {
+                          "id": "b",
+                          "label": "6"
+                        },
+                        {
+                          "id": "c",
+                          "label": "4"
+                        },
+                        {
+                          "id": "d",
+                          "label": "12"
+                        },
+                        {
+                          "id": "e",
+                          "label": "9"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar esta questão em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "a",
+                      "feedbackByChoiceId": {
+                        "blank": "Ficou em branco.",
+                        "b": "6 são só os caminhos que começam para a direita.",
+                        "c": "4 são só os caminhos que começam subindo.",
+                        "d": "12 são as esquinas da malha.",
+                        "e": "Faltou um. Conte pelas esquinas."
+                      },
+                      "explanation": "Escreva em cada esquina quantos caminhos chegam: cada uma soma a de baixo com a da esquerda. A escola fica com 10."
+                    },
+                    "figure": {
+                      "kind": "explorador",
+                      "title": "A malha das ruas",
+                      "description": "Uma malha de ruas com 3 quadras para a direita e 2 para cima. A casa fica embaixo, à esquerda, e a escola em cima, à direita. Só vale andar para a direita ou para cima.",
+                      "desenho": "co-caminhos",
+                      "valores": {
+                        "colunas": 3,
+                        "linhas": 2
+                      }
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "construtor-aula-10",
+                  "problemFamilyKey": "simulado-construtor:mirim-2-fase-1",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "exam.mo.mirim-2-fase-1.v2.7"
+                },
+                "criterionKeys": ["questao-07"],
+                "assets": []
+              },
+              {
+                "key": "questao-08",
+                "title": "Questão 8",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Quantos números de 1 a 30 não são múltiplos de 3?",
+                    "hints": [],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "a",
+                          "label": "10"
+                        },
+                        {
+                          "id": "b",
+                          "label": "20"
+                        },
+                        {
+                          "id": "c",
+                          "label": "27"
+                        },
+                        {
+                          "id": "d",
+                          "label": "21"
+                        },
+                        {
+                          "id": "e",
+                          "label": "19"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar esta questão em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "b",
+                      "feedbackByChoiceId": {
+                        "blank": "Ficou em branco.",
+                        "a": "10 são os múltiplos de 3. A pergunta é os que não são.",
+                        "c": "Tirou só 3 números. De 1 a 30 há 10 múltiplos de 3.",
+                        "d": "Contou um a mais: o 30 é múltiplo de 3.",
+                        "e": "Contou um a menos. São 30 números ao todo."
+                      },
+                      "explanation": "De 3 em 3 até 30 são 10 múltiplos. Os outros: 30 − 10 = 20 números."
+                    },
+                    "figure": {
+                      "kind": "explorador",
+                      "title": "Os números de 1 a 30",
+                      "description": "Os números de 1 a 10 em quadrinhos, com o 3, o 6 e o 9 pintados. Depois, reticências e o 30, também pintado. A legenda diz: múltiplos de 3 pintados.",
+                      "desenho": "co-quadro-numeros",
+                      "valores": {
+                        "ate": 30,
+                        "multiplo": 3,
+                        "mostra": 10
+                      }
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "construtor-aula-09",
+                  "problemFamilyKey": "simulado-construtor:mirim-2-fase-1",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "exam.mo.mirim-2-fase-1.v2.8"
+                },
+                "criterionKeys": ["questao-08"],
+                "assets": []
+              },
+              {
+                "key": "questao-09",
+                "title": "Questão 9",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Na balança, 3 caixas iguais e 4 bolinhas pesam o mesmo que 1 caixa e 12 bolinhas. Quantas bolinhas pesa cada caixa?",
+                    "hints": [],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "a",
+                          "label": "8"
+                        },
+                        {
+                          "id": "b",
+                          "label": "3"
+                        },
+                        {
+                          "id": "c",
+                          "label": "6"
+                        },
+                        {
+                          "id": "d",
+                          "label": "2"
+                        },
+                        {
+                          "id": "e",
+                          "label": "4"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar esta questão em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "e",
+                      "feedbackByChoiceId": {
+                        "blank": "Ficou em branco.",
+                        "a": "8 é o que as 2 caixas pesam juntas.",
+                        "b": "Com 3 por caixa, um lado teria 13 e o outro 15.",
+                        "c": "Com 6 por caixa, um lado teria 22 e o outro 18.",
+                        "d": "Com 2 por caixa, um lado teria 10 e o outro 14."
+                      },
+                      "explanation": "Tire 1 caixa e 4 bolinhas dos dois lados: sobram 2 caixas de um lado e 8 bolinhas do outro. Cada caixa pesa 4."
+                    },
+                    "figure": {
+                      "kind": "explorador",
+                      "title": "A balança equilibrada",
+                      "description": "Uma balança de dois pratos, equilibrada. No prato da esquerda, 3 caixas com ponto de interrogação e 4 bolinhas; no da direita, 1 caixa com ponto de interrogação e 12 bolinhas.",
+                      "desenho": "co-balanca-dupla",
+                      "valores": {
+                        "caixasEsquerda": 3,
+                        "bolinhasEsquerda": 4,
+                        "caixasDireita": 1,
+                        "bolinhasDireita": 12
+                      }
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "construtor-aula-05",
+                  "problemFamilyKey": "simulado-construtor:mirim-2-fase-1",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "exam.mo.mirim-2-fase-1.v2.9"
+                },
+                "criterionKeys": ["questao-09"],
+                "assets": []
+              },
+              {
+                "key": "questao-10",
+                "title": "Questão 10",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Na caixa há 5 bolas vermelhas, 4 azuis e 3 verdes. Sem olhar, quantas bolas você precisa tirar para ter certeza de 3 da mesma cor?",
+                    "hints": [],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "a",
+                          "label": "3"
+                        },
+                        {
+                          "id": "b",
+                          "label": "10"
+                        },
+                        {
+                          "id": "c",
+                          "label": "12"
+                        },
+                        {
+                          "id": "d",
+                          "label": "7"
+                        },
+                        {
+                          "id": "e",
+                          "label": "6"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar esta questão em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "d",
+                      "feedbackByChoiceId": {
+                        "blank": "Ficou em branco.",
+                        "a": "Com 3, podem sair cores diferentes.",
+                        "b": "Com 10 dá certo, mas dá com menos.",
+                        "c": "Tirou todas. Dá com menos.",
+                        "e": "Com 6, podem sair 2 de cada cor."
+                      },
+                      "explanation": "No pior caso saem 2 de cada cor: 6 bolas sem 3 iguais. A 7ª completa 3 de alguma cor."
+                    },
+                    "figure": {
+                      "kind": "explorador",
+                      "title": "A caixa de bolas",
+                      "description": "Uma caixa com 12 bolas: 5 vermelhas, 4 azuis e 3 verdes. Ao lado, a legenda com as três cores. Em cima: sem olhar dentro da caixa.",
+                      "desenho": "co-caixa-bolas",
+                      "valores": {
+                        "cores": ["vermelhas", "azuis", "verdes"],
+                        "quantidades": [5, 4, 3]
+                      }
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "construtor-aula-15",
+                  "problemFamilyKey": "simulado-construtor:mirim-2-fase-1",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "exam.mo.mirim-2-fase-1.v2.10"
+                },
+                "criterionKeys": ["questao-10"],
+                "assets": []
+              },
+              {
+                "key": "questao-11",
+                "title": "Questão 11",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Na turma, 15 alunos gostam de futebol, 12 de vôlei e 5 dos dois. Todos gostam de pelo menos um. Quantos alunos tem a turma?",
+                    "hints": [],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "a",
+                          "label": "27"
+                        },
+                        {
+                          "id": "b",
+                          "label": "22"
+                        },
+                        {
+                          "id": "c",
+                          "label": "17"
+                        },
+                        {
+                          "id": "d",
+                          "label": "32"
+                        },
+                        {
+                          "id": "e",
+                          "label": "20"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar esta questão em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "b",
+                      "feedbackByChoiceId": {
+                        "blank": "Ficou em branco.",
+                        "a": "Somou 15 e 12: os 5 que gostam dos dois foram contados duas vezes.",
+                        "c": "Tirou os 5 duas vezes.",
+                        "d": "Somou os três números.",
+                        "e": "15 + 5: esqueceu quem gosta só de vôlei."
+                      },
+                      "explanation": "Só futebol: 15 − 5 = 10. Só vôlei: 12 − 5 = 7. Com os 5 dos dois: 10 + 7 + 5 = 22."
+                    },
+                    "figure": {
+                      "kind": "explorador",
+                      "title": "Os dois grupos",
+                      "description": "Dois círculos que se cruzam: gostam de futebol, 15, e gostam de vôlei, 12. No meio, onde os dois se cruzam, 5: os dois. Nas outras partes, pontos de interrogação. Embaixo: todos gostam de pelo menos um.",
+                      "desenho": "co-venn",
+                      "valores": {
+                        "a": "futebol",
+                        "totalA": 15,
+                        "b": "vôlei",
+                        "totalB": 12,
+                        "ambos": 5
+                      }
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "construtor-aula-16",
+                  "problemFamilyKey": "simulado-construtor:mirim-2-fase-1",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "exam.mo.mirim-2-fase-1.v2.11"
+                },
+                "criterionKeys": ["questao-11"],
+                "assets": []
+              },
+              {
+                "key": "questao-12",
+                "title": "Questão 12",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Cada van leva no máximo 8 crianças. Quantas vans são necessárias para levar 50 crianças ao passeio?",
+                    "hints": [],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "a",
+                          "label": "6"
+                        },
+                        {
+                          "id": "b",
+                          "label": "2"
+                        },
+                        {
+                          "id": "c",
+                          "label": "58"
+                        },
+                        {
+                          "id": "d",
+                          "label": "42"
+                        },
+                        {
+                          "id": "e",
+                          "label": "7"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar esta questão em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "e",
+                      "feedbackByChoiceId": {
+                        "blank": "Ficou em branco.",
+                        "a": "Em 6 vans cabem 48. Sobram 2 crianças.",
+                        "b": "2 é o resto: as crianças que sobram.",
+                        "c": "Somou 50 e 8.",
+                        "d": "Tirou 8 de 50."
+                      },
+                      "explanation": "6 vans levam 48 crianças. Sobram 2, que precisam de mais uma van: 7 vans."
+                    },
+                    "figure": {
+                      "kind": "explorador",
+                      "title": "As vans do passeio",
+                      "description": "Duas vans de 8 lugares e reticências. Embaixo, uma fila de crianças e reticências: 50 crianças. A legenda diz: cada van leva no máximo 8.",
+                      "desenho": "co-vans",
+                      "valores": {
+                        "lugares": 8,
+                        "criancas": 50
+                      }
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "construtor-aula-21",
+                  "problemFamilyKey": "simulado-construtor:mirim-2-fase-1",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "exam.mo.mirim-2-fase-1.v2.12"
+                },
+                "criterionKeys": ["questao-12"],
+                "assets": []
+              },
+              {
+                "key": "questao-13",
+                "title": "Questão 13",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Para 4 bolos, a Debinha usa 6 ovos. Do mesmo jeito, quantos ovos ela usa para 10 bolos?",
+                    "hints": [],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "a",
+                          "label": "15"
+                        },
+                        {
+                          "id": "b",
+                          "label": "12"
+                        },
+                        {
+                          "id": "c",
+                          "label": "20"
+                        },
+                        {
+                          "id": "d",
+                          "label": "60"
+                        },
+                        {
+                          "id": "e",
+                          "label": "24"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar esta questão em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "a",
+                      "feedbackByChoiceId": {
+                        "blank": "Ficou em branco.",
+                        "b": "Somou 6 ao 6: dobrou os ovos, mas 10 bolos não são o dobro de 4.",
+                        "c": "Achou 2 ovos por bolo. São 3 ovos para 2 bolos.",
+                        "d": "Multiplicou 6 por 10.",
+                        "e": "Calculou para 16 bolos."
+                      },
+                      "explanation": "2 bolos usam 3 ovos. 10 bolos são 5 vezes 2 bolos: 5 vezes 3 = 15 ovos."
+                    },
+                    "figure": {
+                      "kind": "explorador",
+                      "title": "A receita da Debinha",
+                      "description": "O cartão da receita da Debinha: 4 bolos, uma seta com a palavra usam e 6 ovos.",
+                      "desenho": "co-receita",
+                      "valores": {
+                        "dona": "Debinha",
+                        "bolos": 4,
+                        "ovos": 6
+                      }
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "construtor-aula-14",
+                  "problemFamilyKey": "simulado-construtor:mirim-2-fase-1",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "exam.mo.mirim-2-fase-1.v2.13"
+                },
+                "criterionKeys": ["questao-13"],
+                "assets": []
+              },
+              {
+                "key": "questao-14",
+                "title": "Questão 14",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "O filme começou às 14h50 e durou 1 hora e 35 minutos. A que horas ele terminou?",
+                    "hints": [],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "a",
+                          "label": "15h85"
+                        },
+                        {
+                          "id": "b",
+                          "label": "16h15"
+                        },
+                        {
+                          "id": "c",
+                          "label": "15h25"
+                        },
+                        {
+                          "id": "d",
+                          "label": "16h25"
+                        },
+                        {
+                          "id": "e",
+                          "label": "16h45"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar esta questão em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "d",
+                      "feedbackByChoiceId": {
+                        "blank": "Ficou em branco.",
+                        "a": "Somou os minutos sem trocar: 85 minutos são 1 hora e 25.",
+                        "b": "Faltaram 10 minutos.",
+                        "c": "Somou só os 35 minutos.",
+                        "e": "Passou 20 minutos."
+                      },
+                      "explanation": "14h50 + 1 hora = 15h50. Mais 10 minutos dá 16h; faltam 25: 16h25."
+                    },
+                    "figure": {
+                      "kind": "explorador",
+                      "title": "O começo e o fim do filme",
+                      "description": "Um relógio de ponteiros marcando o começo, 14h50. Uma seta com a palavra durou e 1h35 leva a um segundo relógio, tracejado, com um ponto de interrogação: terminou.",
+                      "desenho": "co-relogio-duracao",
+                      "valores": {
+                        "horas": 14,
+                        "minutos": 50,
+                        "duracaoHoras": 1,
+                        "duracaoMinutos": 35
+                      }
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "construtor-aula-23",
+                  "problemFamilyKey": "simulado-construtor:mirim-2-fase-1",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "exam.mo.mirim-2-fase-1.v2.14"
+                },
+                "criterionKeys": ["questao-14"],
+                "assets": []
+              },
+              {
+                "key": "questao-15",
+                "title": "Questão 15",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Com as cartas 1, 2, 3 e 4, cada uma uma vez, forme dois números de dois algarismos. Qual é a maior soma possível?",
+                    "hints": [],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "a",
+                          "label": "64"
+                        },
+                        {
+                          "id": "b",
+                          "label": "75"
+                        },
+                        {
+                          "id": "c",
+                          "label": "73"
+                        },
+                        {
+                          "id": "d",
+                          "label": "70"
+                        },
+                        {
+                          "id": "e",
+                          "label": "43"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar esta questão em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "c",
+                      "feedbackByChoiceId": {
+                        "blank": "Ficou em branco.",
+                        "a": "43 + 21: dá para pôr o 3 nas dezenas também.",
+                        "b": "Não dá 75: as dezenas valem no máximo 4 e 3.",
+                        "d": "Faltou somar as unidades.",
+                        "e": "43 é o maior número que dá para formar, não a maior soma."
+                      },
+                      "explanation": "O que vale mais é a dezena: 4 e 3 nas dezenas dão 70. O 2 e o 1 nas unidades dão 3. A maior soma é 73."
+                    },
+                    "figure": {
+                      "kind": "explorador",
+                      "title": "As cartas e a soma",
+                      "description": "Quatro cartas: 1, 2, 3 e 4, cada uma usada uma vez só. Embaixo, dois números de duas casas vazias somados, igual a um ponto de interrogação: a maior soma possível.",
+                      "desenho": "co-cartas-soma",
+                      "valores": {
+                        "cartas": [1, 2, 3, 4]
+                      }
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "construtor-aula-24",
+                  "problemFamilyKey": "simulado-construtor:mirim-2-fase-1",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "exam.mo.mirim-2-fase-1.v2.15"
+                },
+                "criterionKeys": ["questao-15"],
+                "assets": []
+              }
+            ]
+          }
+        ],
+        "record": {
+          "levels": {
+            "from": 4,
+            "to": 5
+          },
+          "suggestedAges": {
+            "from": 9,
+            "to": 10
+          },
+          "primaryArea": "ma-contagem-numeracao",
+          "secondaryAreas": [],
+          "ageBand": "construtor",
+          "learningArea": "matematica",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "construtor",
+              "topic": "Decimal",
+              "difficulty": {
+                "from": "basic",
+                "to": "advanced"
+              },
+              "status": "reviewed",
+              "rationale": "Simulado autoral com itens de demandas variadas; classificação editorial sem calibração com alunos.",
+              "objective": "Resolver e conferir a relação deste problema.",
+              "prerequisites": ["Retomar o conceito correspondente no curso."],
+              "supports": [
+                "Modelos visuais antes da fórmula; registros parciais e exemplos resolvidos. Separar dificuldade de cálculo e de interpretação."
+              ],
+              "rubricVersion": 1
+            }
+          ]
+        },
+        "learning": {
+          "sourceNamespace": "sistemazero.matematica.olimpica",
+          "sourceKey": "exam.mo.mirim-2-fase-1",
+          "sourceKind": "assessment-bank",
+          "skillKeys": [
+            "construtor-aula-01",
+            "construtor-aula-03",
+            "construtor-aula-04",
+            "construtor-aula-05",
+            "construtor-aula-08",
+            "construtor-aula-09",
+            "construtor-aula-10",
+            "construtor-aula-11",
+            "construtor-aula-13",
+            "construtor-aula-14",
+            "construtor-aula-15",
+            "construtor-aula-16",
+            "construtor-aula-21",
+            "construtor-aula-23",
+            "construtor-aula-24"
+          ],
+          "prerequisiteKeys": [],
+          "trackKeys": [],
+          "stage": "assessment",
+          "gradeRange": {
+            "from": 4,
+            "to": 5
+          }
+        }
+      }
+    }
+  ]
+}

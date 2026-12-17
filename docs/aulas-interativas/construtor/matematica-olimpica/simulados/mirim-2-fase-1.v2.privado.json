@@ -1,0 +1,130 @@
+{
+  "id": "mirim-2-fase-1",
+  "titulo": "Mirim 2 · 1ª fase",
+  "band": "construtor",
+  "versao": 2,
+  "questoes": 15,
+  "pausas": [5, 10],
+  "items": [
+    {
+      "numero": 1,
+      "tema": "Valor de cada casa, com troca",
+      "aula": 1,
+      "prompt": "No quadro há 3 fichas no milhar, 12 na centena, nenhuma na dezena e 5 na unidade. Que número o quadro mostra?",
+      "correctChoice": "C",
+      "answer": "4205"
+    },
+    {
+      "numero": 2,
+      "tema": "Fração de um inteiro",
+      "aula": 4,
+      "prompt": "A barra tem 12 quadradinhos. Pintaram ¾ da barra. Quantos quadradinhos ficaram sem pintar?",
+      "correctChoice": "B",
+      "answer": "3"
+    },
+    {
+      "numero": 3,
+      "tema": "Padrão que cresce",
+      "aula": 3,
+      "prompt": "Com palitos, a figura cresce: 1 quadrado usa 4 palitos, 2 quadrados usam 7 e 3 usam 10. Quantos palitos tem a 10ª figura?",
+      "correctChoice": "D",
+      "answer": "31"
+    },
+    {
+      "numero": 4,
+      "tema": "Contorno não é superfície",
+      "aula": 8,
+      "prompt": "A figura em forma de L foi feita com quadradinhos de 1 cm. Quantos centímetros tem o contorno dela?",
+      "correctChoice": "A",
+      "answer": "14"
+    },
+    {
+      "numero": 5,
+      "tema": "Ler o gráfico antes de calcular",
+      "aula": 11,
+      "prompt": "O gráfico mostra o esporte preferido da turma. Quantos alunos a mais escolheram futebol do que vôlei?",
+      "correctChoice": "E",
+      "answer": "6"
+    },
+    {
+      "numero": 6,
+      "tema": "Porcentagem sobre uma base",
+      "aula": 13,
+      "prompt": "Um livro custa 40 reais. Na promoção, ele tem 25% de desconto. Quanto custa o livro na promoção?",
+      "correctChoice": "C",
+      "answer": "30"
+    },
+    {
+      "numero": 7,
+      "tema": "Caminhos possíveis",
+      "aula": 10,
+      "prompt": "Da casa até a escola, andando só para a direita ou para cima pelas ruas, quantos caminhos diferentes existem?",
+      "correctChoice": "A",
+      "answer": "10"
+    },
+    {
+      "numero": 8,
+      "tema": "Contar pelo que falta",
+      "aula": 9,
+      "prompt": "Quantos números de 1 a 30 não são múltiplos de 3?",
+      "correctChoice": "B",
+      "answer": "20"
+    },
+    {
+      "numero": 9,
+      "tema": "Igualdade na balança",
+      "aula": 5,
+      "prompt": "Na balança, 3 caixas iguais e 4 bolinhas pesam o mesmo que 1 caixa e 12 bolinhas. Quantas bolinhas pesa cada caixa?",
+      "correctChoice": "E",
+      "answer": "4"
+    },
+    {
+      "numero": 10,
+      "tema": "Garantir no pior caso",
+      "aula": 15,
+      "prompt": "Na caixa há 5 bolas vermelhas, 4 azuis e 3 verdes. Sem olhar, quantas bolas você precisa tirar para ter certeza de 3 da mesma cor?",
+      "correctChoice": "D",
+      "answer": "7"
+    },
+    {
+      "numero": 11,
+      "tema": "Conjuntos que se sobrepõem",
+      "aula": 16,
+      "prompt": "Na turma, 15 alunos gostam de futebol, 12 de vôlei e 5 dos dois. Todos gostam de pelo menos um. Quantos alunos tem a turma?",
+      "correctChoice": "B",
+      "answer": "22"
+    },
+    {
+      "numero": 12,
+      "tema": "Dividir e interpretar o resto",
+      "aula": 21,
+      "prompt": "Cada van leva no máximo 8 crianças. Quantas vans são necessárias para levar 50 crianças ao passeio?",
+      "correctChoice": "E",
+      "answer": "7"
+    },
+    {
+      "numero": 13,
+      "tema": "Proporção numa receita",
+      "aula": 14,
+      "prompt": "Para 4 bolos, a Debinha usa 6 ovos. Do mesmo jeito, quantos ovos ela usa para 10 bolos?",
+      "correctChoice": "A",
+      "answer": "15"
+    },
+    {
+      "numero": 14,
+      "tema": "Intervalos de tempo",
+      "aula": 23,
+      "prompt": "O filme começou às 14h50 e durou 1 hora e 35 minutos. A que horas ele terminou?",
+      "correctChoice": "D",
+      "answer": "16h25"
+    },
+    {
+      "numero": 15,
+      "tema": "Saber que não existe melhor",
+      "aula": 24,
+      "prompt": "Com as cartas 1, 2, 3 e 4, cada uma uma vez, forme dois números de dois algarismos. Qual é a maior soma possível?",
+      "correctChoice": "C",
+      "answer": "73"
+    }
+  ]
+}
