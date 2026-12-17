@@ -14,6 +14,15 @@ with games as (
 ), evidence as (
  select t.*,p.account_user_id, p.created_at as birth, u.id as adult, p.status as state, m.created_at as generation,
    m.creator_account_snapshot_id as creator, m.deleted_at,
+   exists(select from members.subject_domain_origins x where x.subject_id=t.author_id and x.subject_kind='learner_profile'
+     and x.creator_account_snapshot_id=p.account_user_id and x.auth_created_at=p.created_at) as proof,
+   exists(select from members.subject_domain_origins x where x.subject_id=t.author_id and x.subject_kind='learner_profile') as domain_known,
+   exists(select from hub.showcase_deliveries d where d.thread_id=t.id) as delivery,
+   exists(select from hub.showcase_deliveries d where d.thread_id=t.id and d.user_id=t.author_id and d.account_id=p.account_user_id and d.audience=t.audience) as delivered,
+   exists(select from hub.studio_publication_events e where e.thread_id=t.id and e.event#>>'{payload,userId}'=t.author_id::text and e.event#>>'{payload,accountId}'=p.account_user_id::text) as event_matches,
+   exists(select from auth.family_identity_backfill_items x where x.profile_id=t.author_id and x.expected_account_user_id=p.account_user_id and x.state in ('preserved','already_canonical')) as backfilled,
+   exists(select from hub.profile_merge_receipts q where t.author_id in(q.source_profile_id,q.target_profile_id)) as merged,
+   exists(select from auth.users owner where owner.id=p.account_user_id) as owner_exists,
    r.id=t.id as synthetic, r.account_id as receipt_account,
    r.phase='finalized' and r.author_id=t.author_id and r.play_id=t.play_id and r.audience=t.audience
      and r.idempotency_key=t.showcase_idempotency_key as consistent,
@@ -34,32 +43,20 @@ with games as (
 )
 select json_build_object(
  'visible', count(*),
- 'distinct_authors',count(distinct author_id) filter(where not linked),
- 'missing_profile',count(*) filter(where not linked and birth is null),
- 'too_recent',count(*) filter(where not linked and birth>created_at),
- 'active',count(*) filter(where not linked and state='active'),
- 'erased',count(*) filter(where not linked and (erased or removal or deleted_at is not null)),
- 'event',count(*) filter(where not linked and event),
- 'admission',count(*) filter(where not linked and admission),
- 'canonical',count(*) filter(where not linked and generation is not null),
- 'generation',count(*) filter(where not linked and generation=birth and creator=account_user_id),
- 'consistent',count(*) filter(where not linked and consistent),
- 'reference_only',count(*) filter(where not linked and synthetic),
- 'account',count(*) filter(where not linked and receipt_account is not null),
- 'receipt_matches',count(*) filter(where not linked and receipt_account=account_user_id),
- 'eligible',count(*) filter(where not linked and birth<=created_at and generation=birth and creator=account_user_id
-    and consistent and receipt_account=account_user_id and reservations=1 and not erased and not removal and deleted_at is null),
- 'linked', count(*) filter(where linked),
- 'mismatch', count(*) filter(where linked and (bound_id<>author_id or bound_account::text is distinct from author_account_id)),
- 'missing', count(*) filter(where not linked),
- 'kids', count(*) filter(where not linked and audience='kids'),
- 'adult', count(*) filter(where not linked and audience='adult'),
- 'no_account', count(*) filter(where not linked and author_account_id is null),
- 'no_reservation', count(*) filter(where not linked and reservations=0),
- 'one_exact', count(*) filter(where not linked and reservations=1 and exact=1),
- 'profile', count(*) filter(where not linked and birth<=created_at),
- 'profile_owner', count(*) filter(where not linked and birth<=created_at and account_user_id::text=author_account_id),
- 'legacy_uuid',count(*) filter(where not linked and adult is not null and birth is not null),
- 'user', count(*) filter(where not linked and adult is not null)
-) from evidence;
+ 'delivery',count(*) filter(where delivery),
+ 'matching_delivery',count(*) filter(where delivered),
+ 'event_matches',count(*) filter(where event_matches),
+ 'known_creator',count(*) filter(where creator=account_user_id),
+ 'owner_exists',count(*) filter(where owner_exists),
+ 'generation_proven',count(*) filter(where proof),
+ 'backfilled',count(*) filter(where backfilled),
+ 'merged',count(*) filter(where merged),
+ 'confirmed',count(*) filter(where consistent and creator=account_user_id and birth<=created_at and (event_matches or delivered or receipt_account=account_user_id)),
+ 'orphan_receipt',count(*) filter(where birth is null and receipt_account is not null),
+ 'orphan_domain',count(*) filter(where birth is null and domain_known),
+ 'orphan_event',count(*) filter(where birth is null and event),
+ 'orphan_delivery',count(*) filter(where birth is null and delivery),
+ 'orphan_profiles',count(distinct author_id) filter(where birth is null),
+ 'orphan_reference_only', count(*) filter(where birth is null and synthetic)
+) from evidence where not linked;
 rollback;
