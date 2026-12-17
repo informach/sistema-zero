@@ -7,6 +7,7 @@ import {
   MESA_CASAS,
   MESA_META,
 } from '../scene/casasDaMesa'
+import type { CameraView } from './types'
 
 export interface GroundCasaLabel {
   eixo: 'coluna' | 'linha'
@@ -75,7 +76,7 @@ export function groundCasaLabels(
 }
 
 /** De onde a mesa presa está sendo vista: a diagonal (`mesa`) ou uma das vistas retas. */
-export type TurntableLabelView = 'mesa' | 'front' | 'right' | 'top'
+export type TurntableLabelView = 'mesa' | Exclude<CameraView, 'free'>
 
 /**
  * As casas da MESA PRESA do Explorador (17/12/2026, `casasDaMesa` → mesa presa): as letras das
