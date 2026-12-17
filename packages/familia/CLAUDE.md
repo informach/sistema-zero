@@ -359,6 +359,9 @@ Estúdio") e de `/desafios` é HISTÓRICO.
   `components/familia/criar/` (`criar-view.tsx`, `ferramentas.tsx`, `recentes.tsx`,
   `meus-experimentos.tsx`, `mural-da-familia.tsx`) e
   `components/familia/comunidade/tema-do-mes/tema-do-mes-view.tsx`. As páginas só montam.
+- **Cartão de ferramenta (17/12/2026, ajuste da dona):** ícone, nome e descrição em cima; no pé
+  (`mt-auto`), o cadeado e o "Último: …" acima da etiqueta da contagem, e a etiqueta e "Abrir o …"
+  embaixo, alinhados nos quatro cartões.
 - **Criar:** a contagem de cada ferramenta vem de `listCreationsReadonly` (Pinta, Molda, Estúdio:
   a primeira página de 24, sem as lápides; `nextCursor` vira "mais de N") e de
   `listPensaProjectsReadonly` (só os planos ativos; abre em `/pensa?plano=<id>`). "N publicados"
