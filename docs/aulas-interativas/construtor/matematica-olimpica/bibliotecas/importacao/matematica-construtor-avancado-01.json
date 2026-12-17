@@ -3,11 +3,11 @@
   "kind": "library",
   "sourceNamespace": "sistemazero.matematica.olimpica",
   "key": "matematica-construtor-avancado",
-  "contentVersion": 1,
+  "contentVersion": 2,
   "library": {
     "slug": "matematica-construtor-avancado",
     "title": "Matemática · Construtor · Avançado",
-    "description": "Composição editorial de matemática por faixa e dificuldade. Importar como rascunho e conferir identidades e vínculos na prévia.",
+    "description": "25 jogos em cinco ilhas. Em cada jogo, explore três rodadas e compare estratégias. Volte ao mapa para acompanhar suas estrelas.",
     "curriculumFramework": null
   },
   "activities": [
@@ -11661,7 +11661,7 @@
     {
       "sourceNamespace": "sistemazero.matematica.olimpica",
       "key": "mo.construtor.decimal.advanced.1",
-      "contentVersion": 1,
+      "contentVersion": 2,
       "content": {
         "title": "Avançado · Desafio 01",
         "description": "Resolver, conferir e explicar uma relação de decimal.",
@@ -11684,7 +11684,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
+        "startingInstructions": "Mapa do Construtor — 18 · Senhas sem repetição. Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -11817,7 +11817,7 @@
     {
       "sourceNamespace": "sistemazero.matematica.olimpica",
       "key": "mo.construtor.decimal.advanced.2",
-      "contentVersion": 1,
+      "contentVersion": 2,
       "content": {
         "title": "Avançado · Desafio 02",
         "description": "Resolver, conferir e explicar uma relação de decimal.",
@@ -11840,7 +11840,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
+        "startingInstructions": "Mapa do Construtor — 18 · Senhas sem repetição. Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -11973,7 +11973,7 @@
     {
       "sourceNamespace": "sistemazero.matematica.olimpica",
       "key": "mo.construtor.decimal.advanced.3",
-      "contentVersion": 1,
+      "contentVersion": 2,
       "content": {
         "title": "Avançado · Desafio 03",
         "description": "Resolver, conferir e explicar uma relação de decimal.",
@@ -11996,7 +11996,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
+        "startingInstructions": "Mapa do Construtor — 18 · Senhas sem repetição. Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -12129,7 +12129,7 @@
     {
       "sourceNamespace": "sistemazero.matematica.olimpica",
       "key": "mo.construtor.decimal.advanced.4",
-      "contentVersion": 1,
+      "contentVersion": 2,
       "content": {
         "title": "Avançado · Desafio 04",
         "description": "Resolver, conferir e explicar uma relação de decimal.",
@@ -12152,7 +12152,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
+        "startingInstructions": "Mapa do Construtor — 18 · Senhas sem repetição. Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -12285,7 +12285,7 @@
     {
       "sourceNamespace": "sistemazero.matematica.olimpica",
       "key": "mo.construtor.igualdade.advanced.1",
-      "contentVersion": 1,
+      "contentVersion": 2,
       "content": {
         "title": "Avançado · Desafio 05",
         "description": "Resolver, conferir e explicar uma relação de igualdade.",
@@ -12308,7 +12308,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
+        "startingInstructions": "Mapa do Construtor — 3 · Duas coleções. Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -12441,7 +12441,7 @@
     {
       "sourceNamespace": "sistemazero.matematica.olimpica",
       "key": "mo.construtor.igualdade.advanced.2",
-      "contentVersion": 1,
+      "contentVersion": 2,
       "content": {
         "title": "Avançado · Desafio 06",
         "description": "Resolver, conferir e explicar uma relação de igualdade.",
@@ -12464,7 +12464,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
+        "startingInstructions": "Mapa do Construtor — 3 · Duas coleções. Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -12597,7 +12597,7 @@
     {
       "sourceNamespace": "sistemazero.matematica.olimpica",
       "key": "mo.construtor.igualdade.advanced.3",
-      "contentVersion": 1,
+      "contentVersion": 2,
       "content": {
         "title": "Avançado · Desafio 07",
         "description": "Resolver, conferir e explicar uma relação de igualdade.",
@@ -12620,7 +12620,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
+        "startingInstructions": "Mapa do Construtor — 3 · Duas coleções. Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -12753,7 +12753,7 @@
     {
       "sourceNamespace": "sistemazero.matematica.olimpica",
       "key": "mo.construtor.igualdade.advanced.4",
-      "contentVersion": 1,
+      "contentVersion": 2,
       "content": {
         "title": "Avançado · Desafio 08",
         "description": "Resolver, conferir e explicar uma relação de igualdade.",
@@ -12776,7 +12776,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
+        "startingInstructions": "Mapa do Construtor — 3 · Duas coleções. Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -12909,7 +12909,7 @@
     {
       "sourceNamespace": "sistemazero.matematica.olimpica",
       "key": "mo.construtor.ciclo.advanced.1",
-      "contentVersion": 1,
+      "contentVersion": 2,
       "content": {
         "title": "Avançado · Desafio 09",
         "description": "Resolver, conferir e explicar uma relação de ciclo.",
@@ -12932,7 +12932,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
+        "startingInstructions": "Mapa do Construtor — 17 · O segredo do ciclo. Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -13065,7 +13065,7 @@
     {
       "sourceNamespace": "sistemazero.matematica.olimpica",
       "key": "mo.construtor.ciclo.advanced.2",
-      "contentVersion": 1,
+      "contentVersion": 2,
       "content": {
         "title": "Avançado · Desafio 10",
         "description": "Resolver, conferir e explicar uma relação de ciclo.",
@@ -13088,7 +13088,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
+        "startingInstructions": "Mapa do Construtor — 17 · O segredo do ciclo. Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -13221,7 +13221,7 @@
     {
       "sourceNamespace": "sistemazero.matematica.olimpica",
       "key": "mo.construtor.ciclo.advanced.3",
-      "contentVersion": 1,
+      "contentVersion": 2,
       "content": {
         "title": "Avançado · Desafio 11",
         "description": "Resolver, conferir e explicar uma relação de ciclo.",
@@ -13244,7 +13244,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
+        "startingInstructions": "Mapa do Construtor — 17 · O segredo do ciclo. Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -13377,7 +13377,7 @@
     {
       "sourceNamespace": "sistemazero.matematica.olimpica",
       "key": "mo.construtor.ciclo.advanced.4",
-      "contentVersion": 1,
+      "contentVersion": 2,
       "content": {
         "title": "Avançado · Desafio 12",
         "description": "Resolver, conferir e explicar uma relação de ciclo.",
@@ -13400,7 +13400,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
+        "startingInstructions": "Mapa do Construtor — 17 · O segredo do ciclo. Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -13533,7 +13533,7 @@
     {
       "sourceNamespace": "sistemazero.matematica.olimpica",
       "key": "mo.construtor.fila.advanced.1",
-      "contentVersion": 1,
+      "contentVersion": 2,
       "content": {
         "title": "Avançado · Desafio 13",
         "description": "Resolver, conferir e explicar uma relação de fila.",
@@ -13556,7 +13556,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
+        "startingInstructions": "Mapa do Construtor — 21 · Lugares e grupos. Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -13689,7 +13689,7 @@
     {
       "sourceNamespace": "sistemazero.matematica.olimpica",
       "key": "mo.construtor.relogio.advanced.1",
-      "contentVersion": 1,
+      "contentVersion": 2,
       "content": {
         "title": "Avançado · Desafio 14",
         "description": "Resolver, conferir e explicar uma relação de relogio.",
@@ -13712,7 +13712,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
+        "startingInstructions": "Mapa do Construtor — 15 · Entre dois toques. Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -13845,7 +13845,7 @@
     {
       "sourceNamespace": "sistemazero.matematica.olimpica",
       "key": "mo.construtor.relogio.advanced.2",
-      "contentVersion": 1,
+      "contentVersion": 2,
       "content": {
         "title": "Avançado · Desafio 15",
         "description": "Resolver, conferir e explicar uma relação de relogio.",
@@ -13868,7 +13868,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
+        "startingInstructions": "Mapa do Construtor — 15 · Entre dois toques. Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -14001,7 +14001,7 @@
     {
       "sourceNamespace": "sistemazero.matematica.olimpica",
       "key": "mo.construtor.relogio.advanced.3",
-      "contentVersion": 1,
+      "contentVersion": 2,
       "content": {
         "title": "Avançado · Desafio 16",
         "description": "Resolver, conferir e explicar uma relação de relogio.",
@@ -14024,7 +14024,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
+        "startingInstructions": "Mapa do Construtor — 15 · Entre dois toques. Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -14157,7 +14157,7 @@
     {
       "sourceNamespace": "sistemazero.matematica.olimpica",
       "key": "mo.construtor.relogio.advanced.4",
-      "contentVersion": 1,
+      "contentVersion": 2,
       "content": {
         "title": "Avançado · Desafio 17",
         "description": "Resolver, conferir e explicar uma relação de relogio.",
@@ -14180,7 +14180,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
+        "startingInstructions": "Mapa do Construtor — 15 · Entre dois toques. Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -14313,7 +14313,7 @@
     {
       "sourceNamespace": "sistemazero.matematica.olimpica",
       "key": "mo.construtor.regua.advanced.1",
-      "contentVersion": 1,
+      "contentVersion": 2,
       "content": {
         "title": "Avançado · Desafio 18",
         "description": "Resolver, conferir e explicar uma relação de regua.",
@@ -14336,7 +14336,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
+        "startingInstructions": "Mapa do Construtor — 22 · A régua e o contorno. Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -14469,7 +14469,7 @@
     {
       "sourceNamespace": "sistemazero.matematica.olimpica",
       "key": "mo.construtor.fracoes.advanced.1",
-      "contentVersion": 1,
+      "contentVersion": 2,
       "content": {
         "title": "Avançado · Desafio 19",
         "description": "Resolver, conferir e explicar uma relação de fracoes.",
@@ -14492,7 +14492,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
+        "startingInstructions": "Mapa do Construtor — 24 · Partes do que sobrou. Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -14625,7 +14625,7 @@
     {
       "sourceNamespace": "sistemazero.matematica.olimpica",
       "key": "mo.construtor.fracoes.advanced.2",
-      "contentVersion": 1,
+      "contentVersion": 2,
       "content": {
         "title": "Avançado · Desafio 20",
         "description": "Resolver, conferir e explicar uma relação de fracoes.",
@@ -14648,7 +14648,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
+        "startingInstructions": "Mapa do Construtor — 24 · Partes do que sobrou. Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -14781,7 +14781,7 @@
     {
       "sourceNamespace": "sistemazero.matematica.olimpica",
       "key": "mo.construtor.fracoes.advanced.3",
-      "contentVersion": 1,
+      "contentVersion": 2,
       "content": {
         "title": "Avançado · Desafio 21",
         "description": "Resolver, conferir e explicar uma relação de fracoes.",
@@ -14804,7 +14804,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
+        "startingInstructions": "Mapa do Construtor — 24 · Partes do que sobrou. Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,

@@ -1,0 +1,860 @@
+[
+  {
+    "id": "4326cddb-c47a-58d7-a122-1787a2624eec",
+    "atividade": "Quem é mais pesado?",
+    "etapa": 0,
+    "tipo": "choice"
+  },
+  {
+    "id": "4326cddb-c47a-58d7-a122-1787a2624eec",
+    "atividade": "Quem é mais pesado?",
+    "etapa": 1,
+    "tipo": "choice"
+  },
+  {
+    "id": "4326cddb-c47a-58d7-a122-1787a2624eec",
+    "atividade": "Quem é mais pesado?",
+    "etapa": 2,
+    "tipo": "numeric"
+  },
+  {
+    "id": "4326cddb-c47a-58d7-a122-1787a2624eec",
+    "atividade": "Quem é mais pesado?",
+    "etapa": 3,
+    "tipo": "choice"
+  },
+  {
+    "id": "4326cddb-c47a-58d7-a122-1787a2624eec",
+    "atividade": "Quem é mais pesado?",
+    "etapa": 4,
+    "tipo": "choice"
+  },
+  {
+    "id": "4326cddb-c47a-58d7-a122-1787a2624eec",
+    "atividade": "Quem é mais pesado?",
+    "etapa": 5,
+    "tipo": "choice"
+  },
+  {
+    "id": "4326cddb-c47a-58d7-a122-1787a2624eec",
+    "atividade": "Quem é mais pesado?",
+    "etapa": 6,
+    "tipo": "choice"
+  },
+  {
+    "id": "4326cddb-c47a-58d7-a122-1787a2624eec",
+    "atividade": "Quem é mais pesado?",
+    "etapa": 7,
+    "tipo": "choice"
+  },
+  {
+    "id": "4326cddb-c47a-58d7-a122-1787a2624eec",
+    "atividade": "Quem é mais pesado?",
+    "etapa": 8,
+    "tipo": "ordering"
+  },
+  {
+    "id": "4326cddb-c47a-58d7-a122-1787a2624eec",
+    "atividade": "Quem é mais pesado?",
+    "etapa": 9,
+    "tipo": "justification"
+  },
+  {
+    "id": "9d50a782-50fd-513d-a042-04d6efa5ac1e",
+    "atividade": "Cobrir sem deixar buracos",
+    "etapa": 0,
+    "tipo": "numeric"
+  },
+  {
+    "id": "9d50a782-50fd-513d-a042-04d6efa5ac1e",
+    "atividade": "Cobrir sem deixar buracos",
+    "etapa": 1,
+    "tipo": "choice"
+  },
+  {
+    "id": "9d50a782-50fd-513d-a042-04d6efa5ac1e",
+    "atividade": "Cobrir sem deixar buracos",
+    "etapa": 2,
+    "tipo": "numeric"
+  },
+  {
+    "id": "9d50a782-50fd-513d-a042-04d6efa5ac1e",
+    "atividade": "Cobrir sem deixar buracos",
+    "etapa": 3,
+    "tipo": "choice"
+  },
+  {
+    "id": "9d50a782-50fd-513d-a042-04d6efa5ac1e",
+    "atividade": "Cobrir sem deixar buracos",
+    "etapa": 4,
+    "tipo": "numeric"
+  },
+  {
+    "id": "9d50a782-50fd-513d-a042-04d6efa5ac1e",
+    "atividade": "Cobrir sem deixar buracos",
+    "etapa": 5,
+    "tipo": "choice"
+  },
+  {
+    "id": "9d50a782-50fd-513d-a042-04d6efa5ac1e",
+    "atividade": "Cobrir sem deixar buracos",
+    "etapa": 6,
+    "tipo": "numeric"
+  },
+  {
+    "id": "9d50a782-50fd-513d-a042-04d6efa5ac1e",
+    "atividade": "Cobrir sem deixar buracos",
+    "etapa": 7,
+    "tipo": "choice"
+  },
+  {
+    "id": "9d50a782-50fd-513d-a042-04d6efa5ac1e",
+    "atividade": "Cobrir sem deixar buracos",
+    "etapa": 8,
+    "tipo": "ordering"
+  },
+  {
+    "id": "9d50a782-50fd-513d-a042-04d6efa5ac1e",
+    "atividade": "Cobrir sem deixar buracos",
+    "etapa": 9,
+    "tipo": "justification"
+  },
+  {
+    "id": "6d148cfc-5f67-57b5-ab5f-7eca004d1a04",
+    "atividade": "Mover sem mudar",
+    "etapa": 0,
+    "tipo": "choice"
+  },
+  {
+    "id": "6d148cfc-5f67-57b5-ab5f-7eca004d1a04",
+    "atividade": "Mover sem mudar",
+    "etapa": 1,
+    "tipo": "numeric"
+  },
+  {
+    "id": "6d148cfc-5f67-57b5-ab5f-7eca004d1a04",
+    "atividade": "Mover sem mudar",
+    "etapa": 2,
+    "tipo": "choice"
+  },
+  {
+    "id": "6d148cfc-5f67-57b5-ab5f-7eca004d1a04",
+    "atividade": "Mover sem mudar",
+    "etapa": 3,
+    "tipo": "numeric"
+  },
+  {
+    "id": "6d148cfc-5f67-57b5-ab5f-7eca004d1a04",
+    "atividade": "Mover sem mudar",
+    "etapa": 4,
+    "tipo": "choice"
+  },
+  {
+    "id": "6d148cfc-5f67-57b5-ab5f-7eca004d1a04",
+    "atividade": "Mover sem mudar",
+    "etapa": 5,
+    "tipo": "numeric"
+  },
+  {
+    "id": "6d148cfc-5f67-57b5-ab5f-7eca004d1a04",
+    "atividade": "Mover sem mudar",
+    "etapa": 6,
+    "tipo": "choice"
+  },
+  {
+    "id": "6d148cfc-5f67-57b5-ab5f-7eca004d1a04",
+    "atividade": "Mover sem mudar",
+    "etapa": 7,
+    "tipo": "choice"
+  },
+  {
+    "id": "6d148cfc-5f67-57b5-ab5f-7eca004d1a04",
+    "atividade": "Mover sem mudar",
+    "etapa": 8,
+    "tipo": "ordering"
+  },
+  {
+    "id": "6d148cfc-5f67-57b5-ab5f-7eca004d1a04",
+    "atividade": "Mover sem mudar",
+    "etapa": 9,
+    "tipo": "justification"
+  },
+  {
+    "id": "9fb8e760-5226-5050-9b36-3cd4bb9e3602",
+    "atividade": "Contar para decidir",
+    "etapa": 0,
+    "tipo": "numeric"
+  },
+  {
+    "id": "9fb8e760-5226-5050-9b36-3cd4bb9e3602",
+    "atividade": "Contar para decidir",
+    "etapa": 1,
+    "tipo": "choice"
+  },
+  {
+    "id": "9fb8e760-5226-5050-9b36-3cd4bb9e3602",
+    "atividade": "Contar para decidir",
+    "etapa": 2,
+    "tipo": "numeric"
+  },
+  {
+    "id": "9fb8e760-5226-5050-9b36-3cd4bb9e3602",
+    "atividade": "Contar para decidir",
+    "etapa": 3,
+    "tipo": "choice"
+  },
+  {
+    "id": "9fb8e760-5226-5050-9b36-3cd4bb9e3602",
+    "atividade": "Contar para decidir",
+    "etapa": 4,
+    "tipo": "numeric"
+  },
+  {
+    "id": "9fb8e760-5226-5050-9b36-3cd4bb9e3602",
+    "atividade": "Contar para decidir",
+    "etapa": 5,
+    "tipo": "choice"
+  },
+  {
+    "id": "9fb8e760-5226-5050-9b36-3cd4bb9e3602",
+    "atividade": "Contar para decidir",
+    "etapa": 6,
+    "tipo": "numeric"
+  },
+  {
+    "id": "9fb8e760-5226-5050-9b36-3cd4bb9e3602",
+    "atividade": "Contar para decidir",
+    "etapa": 7,
+    "tipo": "choice"
+  },
+  {
+    "id": "9fb8e760-5226-5050-9b36-3cd4bb9e3602",
+    "atividade": "Contar para decidir",
+    "etapa": 8,
+    "tipo": "ordering"
+  },
+  {
+    "id": "9fb8e760-5226-5050-9b36-3cd4bb9e3602",
+    "atividade": "Contar para decidir",
+    "etapa": 9,
+    "tipo": "justification"
+  },
+  {
+    "id": "0705fce9-94a3-530d-aeaf-5801c75fca3e",
+    "atividade": "Todos os caminhos do quarteirão",
+    "etapa": 0,
+    "tipo": "justification"
+  },
+  {
+    "id": "0705fce9-94a3-530d-aeaf-5801c75fca3e",
+    "atividade": "Todos os caminhos do quarteirão",
+    "etapa": 1,
+    "tipo": "justification"
+  },
+  {
+    "id": "0705fce9-94a3-530d-aeaf-5801c75fca3e",
+    "atividade": "Todos os caminhos do quarteirão",
+    "etapa": 2,
+    "tipo": "justification"
+  },
+  {
+    "id": "1833a256-1c66-52d7-b5b5-07686091894d",
+    "atividade": "Peças de papel quadriculado",
+    "etapa": 0,
+    "tipo": "justification"
+  },
+  {
+    "id": "1833a256-1c66-52d7-b5b5-07686091894d",
+    "atividade": "Peças de papel quadriculado",
+    "etapa": 1,
+    "tipo": "justification"
+  },
+  {
+    "id": "1833a256-1c66-52d7-b5b5-07686091894d",
+    "atividade": "Peças de papel quadriculado",
+    "etapa": 2,
+    "tipo": "justification"
+  },
+  {
+    "id": "3cf5df91-88a3-5b5b-bf28-249ef28e1d86",
+    "atividade": "O mapa do meu caminho",
+    "etapa": 0,
+    "tipo": "justification"
+  },
+  {
+    "id": "3cf5df91-88a3-5b5b-bf28-249ef28e1d86",
+    "atividade": "O mapa do meu caminho",
+    "etapa": 1,
+    "tipo": "justification"
+  },
+  {
+    "id": "3cf5df91-88a3-5b5b-bf28-249ef28e1d86",
+    "atividade": "O mapa do meu caminho",
+    "etapa": 2,
+    "tipo": "justification"
+  },
+  {
+    "id": "aae18e84-f134-5ebf-bfc7-6f856db08437",
+    "atividade": "O padrão da minha casa",
+    "etapa": 0,
+    "tipo": "justification"
+  },
+  {
+    "id": "aae18e84-f134-5ebf-bfc7-6f856db08437",
+    "atividade": "O padrão da minha casa",
+    "etapa": 1,
+    "tipo": "justification"
+  },
+  {
+    "id": "aae18e84-f134-5ebf-bfc7-6f856db08437",
+    "atividade": "O padrão da minha casa",
+    "etapa": 2,
+    "tipo": "justification"
+  },
+  {
+    "id": "8e8e38e9-626b-5688-b073-af30f68eb291",
+    "atividade": "A tabela da semana",
+    "etapa": 0,
+    "tipo": "justification"
+  },
+  {
+    "id": "8e8e38e9-626b-5688-b073-af30f68eb291",
+    "atividade": "A tabela da semana",
+    "etapa": 1,
+    "tipo": "justification"
+  },
+  {
+    "id": "8e8e38e9-626b-5688-b073-af30f68eb291",
+    "atividade": "A tabela da semana",
+    "etapa": 2,
+    "tipo": "justification"
+  },
+  {
+    "id": "a4caca11-fc22-5240-a311-492503dad973",
+    "atividade": "Mapas e instruções",
+    "etapa": 0,
+    "tipo": "choice"
+  },
+  {
+    "id": "a4caca11-fc22-5240-a311-492503dad973",
+    "atividade": "Mapas e instruções",
+    "etapa": 1,
+    "tipo": "numeric"
+  },
+  {
+    "id": "a4caca11-fc22-5240-a311-492503dad973",
+    "atividade": "Mapas e instruções",
+    "etapa": 2,
+    "tipo": "choice"
+  },
+  {
+    "id": "a4caca11-fc22-5240-a311-492503dad973",
+    "atividade": "Mapas e instruções",
+    "etapa": 3,
+    "tipo": "numeric"
+  },
+  {
+    "id": "a4caca11-fc22-5240-a311-492503dad973",
+    "atividade": "Mapas e instruções",
+    "etapa": 4,
+    "tipo": "choice"
+  },
+  {
+    "id": "a4caca11-fc22-5240-a311-492503dad973",
+    "atividade": "Mapas e instruções",
+    "etapa": 5,
+    "tipo": "choice"
+  },
+  {
+    "id": "a4caca11-fc22-5240-a311-492503dad973",
+    "atividade": "Mapas e instruções",
+    "etapa": 6,
+    "tipo": "numeric"
+  },
+  {
+    "id": "a4caca11-fc22-5240-a311-492503dad973",
+    "atividade": "Mapas e instruções",
+    "etapa": 7,
+    "tipo": "choice"
+  },
+  {
+    "id": "a4caca11-fc22-5240-a311-492503dad973",
+    "atividade": "Mapas e instruções",
+    "etapa": 8,
+    "tipo": "ordering"
+  },
+  {
+    "id": "a4caca11-fc22-5240-a311-492503dad973",
+    "atividade": "Mapas e instruções",
+    "etapa": 9,
+    "tipo": "justification"
+  },
+  {
+    "id": "4f07f551-1b9a-5d0f-81fd-cf86857d7f51",
+    "atividade": "Padrões em tabelas e figuras",
+    "etapa": 0,
+    "tipo": "numeric"
+  },
+  {
+    "id": "4f07f551-1b9a-5d0f-81fd-cf86857d7f51",
+    "atividade": "Padrões em tabelas e figuras",
+    "etapa": 1,
+    "tipo": "choice"
+  },
+  {
+    "id": "4f07f551-1b9a-5d0f-81fd-cf86857d7f51",
+    "atividade": "Padrões em tabelas e figuras",
+    "etapa": 2,
+    "tipo": "numeric"
+  },
+  {
+    "id": "4f07f551-1b9a-5d0f-81fd-cf86857d7f51",
+    "atividade": "Padrões em tabelas e figuras",
+    "etapa": 3,
+    "tipo": "choice"
+  },
+  {
+    "id": "4f07f551-1b9a-5d0f-81fd-cf86857d7f51",
+    "atividade": "Padrões em tabelas e figuras",
+    "etapa": 4,
+    "tipo": "numeric"
+  },
+  {
+    "id": "4f07f551-1b9a-5d0f-81fd-cf86857d7f51",
+    "atividade": "Padrões em tabelas e figuras",
+    "etapa": 5,
+    "tipo": "choice"
+  },
+  {
+    "id": "4f07f551-1b9a-5d0f-81fd-cf86857d7f51",
+    "atividade": "Padrões em tabelas e figuras",
+    "etapa": 6,
+    "tipo": "numeric"
+  },
+  {
+    "id": "4f07f551-1b9a-5d0f-81fd-cf86857d7f51",
+    "atividade": "Padrões em tabelas e figuras",
+    "etapa": 7,
+    "tipo": "choice"
+  },
+  {
+    "id": "4f07f551-1b9a-5d0f-81fd-cf86857d7f51",
+    "atividade": "Padrões em tabelas e figuras",
+    "etapa": 8,
+    "tipo": "ordering"
+  },
+  {
+    "id": "4f07f551-1b9a-5d0f-81fd-cf86857d7f51",
+    "atividade": "Padrões em tabelas e figuras",
+    "etapa": 9,
+    "tipo": "justification"
+  },
+  {
+    "id": "a619f04c-8cda-5d4b-b99c-ba1e7788934f",
+    "atividade": "Os quadrados dentro do quadrado",
+    "etapa": 0,
+    "tipo": "lab"
+  },
+  {
+    "id": "ac9fdde2-915d-566f-958b-16220c2758d2",
+    "atividade": "Desvie do bloqueio",
+    "etapa": 0,
+    "tipo": "lab"
+  },
+  {
+    "id": "81cdd85c-9585-5955-ab1e-21019772666e",
+    "atividade": "O que os dados permitem dizer?",
+    "etapa": 0,
+    "tipo": "lab"
+  },
+  {
+    "id": "81b4a6e5-b203-5b86-91cc-8b081590c8b1",
+    "atividade": "Avançado · Desafio 01",
+    "etapa": 0,
+    "tipo": "justification"
+  },
+  {
+    "id": "1221fe09-5c72-580b-8b27-7e546d04b13c",
+    "atividade": "Avançado · Desafio 02",
+    "etapa": 0,
+    "tipo": "justification"
+  },
+  {
+    "id": "37d9ab14-1afb-5ab3-a2fc-50b441a0c936",
+    "atividade": "Avançado · Desafio 03",
+    "etapa": 0,
+    "tipo": "justification"
+  },
+  {
+    "id": "53f5e03d-baf1-5fc9-b6a5-5b0885c26165",
+    "atividade": "Avançado · Desafio 04",
+    "etapa": 0,
+    "tipo": "justification"
+  },
+  {
+    "id": "04906368-f04b-5460-9fce-143e99b30c27",
+    "atividade": "Avançado · Desafio 05",
+    "etapa": 0,
+    "tipo": "justification"
+  },
+  {
+    "id": "b4cd9192-94e9-5548-b043-afe7e5624d29",
+    "atividade": "Avançado · Desafio 06",
+    "etapa": 0,
+    "tipo": "justification"
+  },
+  {
+    "id": "2056473b-f4bb-584f-9f23-f71d2287067d",
+    "atividade": "Avançado · Desafio 07",
+    "etapa": 0,
+    "tipo": "justification"
+  },
+  {
+    "id": "61949b56-9ba5-53c3-8991-67d8ef68d424",
+    "atividade": "Avançado · Desafio 08",
+    "etapa": 0,
+    "tipo": "justification"
+  },
+  {
+    "id": "8e9607bc-5a27-571c-9169-a3c4f95f01a2",
+    "atividade": "Avançado · Desafio 09",
+    "etapa": 0,
+    "tipo": "justification"
+  },
+  {
+    "id": "b3005199-5341-5a71-bd26-890fb9403b78",
+    "atividade": "Avançado · Desafio 10",
+    "etapa": 0,
+    "tipo": "justification"
+  },
+  {
+    "id": "f0257f75-6da4-5ed4-8e5b-f44833591bd4",
+    "atividade": "Avançado · Desafio 11",
+    "etapa": 0,
+    "tipo": "justification"
+  },
+  {
+    "id": "7e7456bf-0c70-593f-9379-7a29fa94cf58",
+    "atividade": "Avançado · Desafio 12",
+    "etapa": 0,
+    "tipo": "justification"
+  },
+  {
+    "id": "4668040c-fe18-53d4-9f05-e3d58cd16f1f",
+    "atividade": "Avançado · Desafio 13",
+    "etapa": 0,
+    "tipo": "justification"
+  },
+  {
+    "id": "d6b023e2-1d85-5d03-b9b3-71960f48069b",
+    "atividade": "Avançado · Desafio 14",
+    "etapa": 0,
+    "tipo": "justification"
+  },
+  {
+    "id": "698f21c1-d2c6-558b-9974-58322e917070",
+    "atividade": "Avançado · Desafio 15",
+    "etapa": 0,
+    "tipo": "justification"
+  },
+  {
+    "id": "3e162558-f27c-5860-beb8-0de330895bf4",
+    "atividade": "Avançado · Desafio 16",
+    "etapa": 0,
+    "tipo": "justification"
+  },
+  {
+    "id": "e2cc3653-2562-522b-bbbe-69733554459f",
+    "atividade": "Avançado · Desafio 17",
+    "etapa": 0,
+    "tipo": "justification"
+  },
+  {
+    "id": "7aa5ba72-9efc-54b5-9353-3d55f96aa3e1",
+    "atividade": "Avançado · Desafio 18",
+    "etapa": 0,
+    "tipo": "justification"
+  },
+  {
+    "id": "0e72997c-676c-5e5c-b327-35a357ae7e1c",
+    "atividade": "Avançado · Desafio 19",
+    "etapa": 0,
+    "tipo": "justification"
+  },
+  {
+    "id": "291c75c3-deba-59d7-8410-7594f89aa2cf",
+    "atividade": "Avançado · Desafio 20",
+    "etapa": 0,
+    "tipo": "justification"
+  },
+  {
+    "id": "fa487069-c05b-5c5c-8710-0e3b83b939ed",
+    "atividade": "Avançado · Desafio 21",
+    "etapa": 0,
+    "tipo": "justification"
+  },
+  {
+    "id": "65ffbfa2-3f01-5599-b4eb-4550654cd749",
+    "atividade": "Avançado · Desafio 22",
+    "etapa": 0,
+    "tipo": "justification"
+  },
+  {
+    "id": "3eed5f83-d0af-5fa0-a6bc-6148953fec74",
+    "atividade": "Avançado · Desafio 23",
+    "etapa": 0,
+    "tipo": "justification"
+  },
+  {
+    "id": "0312e33e-bff8-54e0-8a84-0dc375692985",
+    "atividade": "Avançado · Desafio 24",
+    "etapa": 0,
+    "tipo": "justification"
+  },
+  {
+    "id": "e6a3e5db-bbc0-5bc4-b20f-171177f7f671",
+    "atividade": "Avançado · Desafio 25",
+    "etapa": 0,
+    "tipo": "justification"
+  },
+  {
+    "id": "b079235c-baa6-5159-adff-f80b7f1b2f66",
+    "atividade": "Avançado · Desafio 26",
+    "etapa": 0,
+    "tipo": "justification"
+  },
+  {
+    "id": "26aa2e59-463f-5d25-87e7-4f21fb81f240",
+    "atividade": "Avançado · Desafio 27",
+    "etapa": 0,
+    "tipo": "justification"
+  },
+  {
+    "id": "c5a0f4d0-bd71-5239-bb20-4d5064537c9f",
+    "atividade": "Avançado · Desafio 28",
+    "etapa": 0,
+    "tipo": "justification"
+  },
+  {
+    "id": "77cdd426-e73b-593b-96c1-50554f3ec6d5",
+    "atividade": "Avançado · Desafio 29",
+    "etapa": 0,
+    "tipo": "justification"
+  },
+  {
+    "id": "f55202d6-167e-532f-b8b8-02cf531d0dae",
+    "atividade": "Avançado · Desafio 30",
+    "etapa": 0,
+    "tipo": "justification"
+  },
+  {
+    "id": "918b9010-85e9-5a7b-8d89-8aa70cac9be7",
+    "atividade": "Avançado · Desafio 31",
+    "etapa": 0,
+    "tipo": "justification"
+  },
+  {
+    "id": "d113a126-647a-5d83-9dc1-a6f9a64c367b",
+    "atividade": "Avançado · Desafio 32",
+    "etapa": 0,
+    "tipo": "justification"
+  },
+  {
+    "id": "12857132-e72d-57be-a82c-ad5b8eea8efc",
+    "atividade": "Avançado · Desafio 33",
+    "etapa": 0,
+    "tipo": "justification"
+  },
+  {
+    "id": "f335d0f3-be29-5460-b9b9-6e5908b020fe",
+    "atividade": "Avançado · Desafio 34",
+    "etapa": 0,
+    "tipo": "justification"
+  },
+  {
+    "id": "9d59897c-e7d0-5827-945e-b033b5f859ad",
+    "atividade": "Avançado · Desafio 35",
+    "etapa": 0,
+    "tipo": "justification"
+  },
+  {
+    "id": "19db8a58-ba74-520b-9782-b2e3a8e5e328",
+    "atividade": "Avançado · Desafio 36",
+    "etapa": 0,
+    "tipo": "justification"
+  },
+  {
+    "id": "5f27683b-6ab4-582b-bda2-1f945a94f328",
+    "atividade": "Avançado · Desafio 37",
+    "etapa": 0,
+    "tipo": "justification"
+  },
+  {
+    "id": "24258c46-c908-5cc2-9358-bfd8234b869f",
+    "atividade": "Avançado · Desafio 38",
+    "etapa": 0,
+    "tipo": "justification"
+  },
+  {
+    "id": "69a84329-07a6-5db7-806c-e01830d61c4c",
+    "atividade": "Avançado · Desafio 39",
+    "etapa": 0,
+    "tipo": "justification"
+  },
+  {
+    "id": "144993a8-973b-54d5-9cb4-320e0f2bef5f",
+    "atividade": "Avançado · Desafio 40",
+    "etapa": 0,
+    "tipo": "justification"
+  },
+  {
+    "id": "e3dc4317-8dc5-5aa2-8e91-88760060fd7a",
+    "atividade": "Avançado · Desafio 41",
+    "etapa": 0,
+    "tipo": "justification"
+  },
+  {
+    "id": "08461f96-9a2e-5e2d-922f-38e47356117a",
+    "atividade": "Avançado · Desafio 42",
+    "etapa": 0,
+    "tipo": "justification"
+  },
+  {
+    "id": "da33efd3-6a1e-57ee-9d7a-20426f49a245",
+    "atividade": "Avançado · Desafio 43",
+    "etapa": 0,
+    "tipo": "justification"
+  },
+  {
+    "id": "60a871c9-5eec-5de6-b4cf-bdc35c80ec51",
+    "atividade": "Avançado · Desafio 44",
+    "etapa": 0,
+    "tipo": "justification"
+  },
+  {
+    "id": "d8d9f579-8f93-5fe5-9503-e913948b29c5",
+    "atividade": "Avançado · Desafio 45",
+    "etapa": 0,
+    "tipo": "justification"
+  },
+  {
+    "id": "1d6abdf0-6a91-5da3-9a83-60ab6a222f2d",
+    "atividade": "Avançado · Desafio 46",
+    "etapa": 0,
+    "tipo": "justification"
+  },
+  {
+    "id": "0a8ea2e5-15b4-5acb-9fd9-732da1c19140",
+    "atividade": "Avançado · Desafio 47",
+    "etapa": 0,
+    "tipo": "justification"
+  },
+  {
+    "id": "a70bc793-fb36-5ba4-9659-537d331d1f14",
+    "atividade": "Avançado · Desafio 48",
+    "etapa": 0,
+    "tipo": "justification"
+  },
+  {
+    "id": "08c692b3-b00b-5d67-9d7d-4f297e469d26",
+    "atividade": "Avançado · Desafio 49",
+    "etapa": 0,
+    "tipo": "justification"
+  },
+  {
+    "id": "49b0255c-8d04-529c-93af-ccfb725744ee",
+    "atividade": "Avançado · Desafio 50",
+    "etapa": 0,
+    "tipo": "justification"
+  },
+  {
+    "id": "caad9567-3280-55ea-9278-65e112d0434f",
+    "atividade": "Avançado · Desafio 51",
+    "etapa": 0,
+    "tipo": "justification"
+  },
+  {
+    "id": "3fbd1aaf-de53-5cf5-b198-1fb296ee3332",
+    "atividade": "Avançado · Desafio 52",
+    "etapa": 0,
+    "tipo": "justification"
+  },
+  {
+    "id": "0259263b-f85f-54e8-81e7-ea9e96fd2b99",
+    "atividade": "Avançado · Desafio 53",
+    "etapa": 0,
+    "tipo": "justification"
+  },
+  {
+    "id": "99f42ade-3686-5564-af8e-36ff668ae0d9",
+    "atividade": "Avançado · Desafio 54",
+    "etapa": 0,
+    "tipo": "justification"
+  },
+  {
+    "id": "c2f97bd5-0314-5aaf-8eec-30b1cfcef14c",
+    "atividade": "Avançado · Desafio 55",
+    "etapa": 0,
+    "tipo": "justification"
+  },
+  {
+    "id": "fdd0168d-b775-594e-b7fd-37566eece029",
+    "atividade": "Avançado · Desafio 56",
+    "etapa": 0,
+    "tipo": "justification"
+  },
+  {
+    "id": "db76e2b1-9772-58b8-aaa2-2fe152286a5f",
+    "atividade": "Avançado · Desafio 57",
+    "etapa": 0,
+    "tipo": "justification"
+  },
+  {
+    "id": "c45f65ec-debf-5aee-af0d-d95bd7754ed0",
+    "atividade": "Avançado · Desafio 58",
+    "etapa": 0,
+    "tipo": "justification"
+  },
+  {
+    "id": "91516c6b-231b-52dc-b822-e2e36ea947b1",
+    "atividade": "Avançado · Desafio 59",
+    "etapa": 0,
+    "tipo": "justification"
+  },
+  {
+    "id": "6b7932ed-48a7-5256-9956-0a194bd7eb5c",
+    "atividade": "Avançado · Desafio 60",
+    "etapa": 0,
+    "tipo": "justification"
+  },
+  {
+    "id": "7867de01-be6e-5518-8841-fb6107a72a0e",
+    "atividade": "Avançado · Desafio 61",
+    "etapa": 0,
+    "tipo": "justification"
+  },
+  {
+    "id": "b8709cc3-78ff-5878-af87-7ea8f24ec035",
+    "atividade": "Avançado · Desafio 62",
+    "etapa": 0,
+    "tipo": "justification"
+  },
+  {
+    "id": "1a4f427c-b32a-5cf9-9494-457403afa452",
+    "atividade": "Oficina de peças · Avançado",
+    "etapa": 0,
+    "tipo": "numeric"
+  },
+  {
+    "id": "1a4f427c-b32a-5cf9-9494-457403afa452",
+    "atividade": "Oficina de peças · Avançado",
+    "etapa": 1,
+    "tipo": "pieces"
+  },
+  {
+    "id": "1a4f427c-b32a-5cf9-9494-457403afa452",
+    "atividade": "Oficina de peças · Avançado",
+    "etapa": 2,
+    "tipo": "justification"
+  }
+]
