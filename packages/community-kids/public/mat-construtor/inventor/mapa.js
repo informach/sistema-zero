@@ -3611,6 +3611,7 @@ function draw() {
       btn('Continuar no laboratório', "send({type:'lab',id})"),
     )
   enhance()
+  get('check').classList.toggle('advancing', win)
   get('check').textContent = win
     ? lastStep()
       ? 'Desafio final →'
@@ -3619,7 +3620,7 @@ function draw() {
       ? 'Revisei minha ideia'
       : D.kind === 'justification'
         ? 'Comparar'
-        : '✓ Conferir'
+        : 'Conferir'
 }
 function choose(j) {
   ans = options[j]
