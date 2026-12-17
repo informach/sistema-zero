@@ -480,7 +480,26 @@ export function createNativeFreeCreationsClient(
         selection(input.tool, input.catalogAudience, 'remove_own'),
         R.remove,
         (reply) => reply.result,
-        (reply) => requireFact(reply.result.revision >= input.baseRevision),
+        ({ result }) => {
+          // O Estúdio e a paleta avançam a geração ao excluir e reiniciam a revisão.
+          const base = input.studioSeal ?? input.paletteWrite
+          if (!base) {
+            requireFact(
+              !result.studioHead && !result.paletteHead && result.revision >= input.baseRevision,
+            )
+            return
+          }
+          const head = input.studioSeal ? result.studioHead : result.paletteHead
+          requireFact(
+            !!head &&
+              head.protocol === base.protocol &&
+              !(result.studioHead && result.paletteHead) &&
+              !head.exists &&
+              head.revision === 0 &&
+              result.revision === 0 &&
+              (!result.deleted || (head.adopted && head.generation !== base.baseGeneration)),
+          )
+        },
         call,
       )
     },

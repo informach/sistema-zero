@@ -51,6 +51,7 @@ import {
 import { resumeExistingCreation } from '../../lib/resume-creation'
 import { createStudioCloudSync } from '../../lib/studio-cloud'
 import { createStudioCloudTransport } from '../../lib/studio-cloud-transport'
+import { watchStudioGallery } from '../../lib/studio-gallery-refresh'
 import { authorizeJavaScriptCreation } from '../../lib/studio-javascript-creation'
 import { studioPresentationForTier } from '../../lib/studio-presentation'
 import { ArquipelagoProFrame } from '../arquipelago-pro-frame'
@@ -269,6 +270,10 @@ export function StudioFullClient({
     cancelPull: () => void
   } | null>(null)
   const cloud = cloudSync?.cloud ?? null
+  useEffect(() => {
+    if (!cloudSync?.cloud.supported || view.name !== 'list' || taskId || initialProjectId) return
+    return watchStudioGallery(cloudSync.pullMissing)
+  }, [cloudSync, view.name, taskId, initialProjectId])
   /** Reconcile the authoritative saved revision before opening a restored game. */
   const preparePensaOpen = useCallback(
     async (projectId: string): Promise<void> => {
