@@ -35,8 +35,19 @@ export class DrizzleFamilyShowcaseRosterV2Repository implements FamilyShowcaseRo
     private readonly clock: () => Date = () => new Date(),
   ) {}
   async read(input: FamilyShowcaseRosterV2Request): Promise<FamilyShowcaseRosterV2> {
-    const request = FamilyShowcaseRosterV2RequestSchema.parse(input),
+    const request = FamilyShowcaseRosterV2RequestSchema.parse(input)
+    const windowStart = Date.parse(request.window.checkedAt)
+    let started = this.clock().getTime()
+    // Em hosts distintos, o pedido pode chegar poucos ms antes do início local.
+    // Espere uma única vez, fora da transação, sem aceitar fatos futuros nem renovar o prazo.
+    if (started < windowStart) {
+      const waitMs = windowStart - started
+      if (waitMs > 25) throw new OwnRegularSessionUnavailableError()
+      await new Promise((resolve) => setTimeout(resolve, waitMs))
       started = this.clock().getTime()
+    }
+    if (!Number.isFinite(started) || started < windowStart)
+      throw new OwnRegularSessionUnavailableError()
     let highwater = started,
       deadline = Math.min(
         started + 2000,
@@ -45,12 +56,7 @@ export class DrizzleFamilyShowcaseRosterV2Repository implements FamilyShowcaseRo
       )
     const assertCurrent = () => {
       const at = this.clock().getTime()
-      if (
-        !Number.isFinite(at) ||
-        at < highwater ||
-        at < Date.parse(request.window.checkedAt) ||
-        at >= deadline
-      )
+      if (!Number.isFinite(at) || at < highwater || at < windowStart || at >= deadline)
         throw new OwnRegularSessionUnavailableError()
       highwater = at
       return at
