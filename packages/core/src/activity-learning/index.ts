@@ -465,6 +465,8 @@ export const ActivityAssessmentResultsQuestionSchema = z.strictObject({
   readRate: rate.nullable(),
 })
 export const ActivityAssessmentResultsRevisionSchema = z.strictObject({
+  // Posição na revisão publicada. Ausente em provas únicas e respostas antigas.
+  variantNumber: z.number().int().min(1).max(24).optional(),
   revisionNumber: z.number().int().positive(),
   deliveries: count,
   total: count,
@@ -482,7 +484,16 @@ export const ActivityAssessmentResultsRevisionSchema = z.strictObject({
   questions: z.array(ActivityAssessmentResultsQuestionSchema).max(200),
 })
 export const ActivityAssessmentResultsSchema = z.strictObject({
-  revisions: z.array(ActivityAssessmentResultsRevisionSchema).max(50),
+  revisions: z
+    .array(ActivityAssessmentResultsRevisionSchema)
+    .max(50 * 24)
+    .refine((reports) => {
+      const revisions = new Set(reports.map((row) => row.revisionNumber))
+      const groups = new Set(
+        reports.map((row) => `${row.revisionNumber}:${row.variantNumber ?? 1}`),
+      )
+      return revisions.size <= 50 && groups.size === reports.length
+    }),
 })
 export type ActivityAssessmentResults = z.infer<typeof ActivityAssessmentResultsSchema>
 export type ActivityAssessmentResultsRevision = z.infer<

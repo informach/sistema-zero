@@ -1,12 +1,12 @@
 import {
   type ActivityAssessmentResults,
   ActivityAssessmentResultsSchema,
-  type ActivityAssessmentStepFact,
   activityAssessmentResultsRevision,
 } from '@sistemazero/core/activity-learning'
 import { ValidationError } from '@sistemazero/core/errors'
 import { IdentityUuidSchema } from '@sistemazero/core/identity'
 import {
+  type ActivityAssessmentDelivery,
   type ActivityAssessmentResultsRepository,
   ASSESSMENT_RESULTS_MAX_DELIVERIES_PER_REVISION,
   ASSESSMENT_RESULTS_MAX_REVISIONS,
@@ -25,24 +25,33 @@ export class ActivityAssessmentResultsService {
   async report(activityId: string): Promise<ActivityAssessmentResults> {
     const id = IdentityUuidSchema.safeParse(activityId)
     if (!id.success) throw new ValidationError('Atividade inválida.')
-    const byRevision = new Map<number, ActivityAssessmentStepFact[][]>()
+    const byRevision = new Map<number, ActivityAssessmentDelivery[]>()
     for (const delivery of await this.deps.repository.deliveries(id.data)) {
       if (delivery.state !== 'completed' || delivery.mode !== 'assessment') continue
       const attempts = byRevision.get(delivery.revisionNumber) ?? []
-      if (attempts.length < ASSESSMENT_RESULTS_MAX_DELIVERIES_PER_REVISION)
-        attempts.push([...delivery.steps])
+      if (attempts.length < ASSESSMENT_RESULTS_MAX_DELIVERIES_PER_REVISION) attempts.push(delivery)
       byRevision.set(delivery.revisionNumber, attempts)
     }
     return ActivityAssessmentResultsSchema.parse({
       revisions: [...byRevision.entries()]
         .sort(([a], [b]) => b - a)
         .slice(0, ASSESSMENT_RESULTS_MAX_REVISIONS)
-        .map(([revisionNumber, attempts]) =>
-          activityAssessmentResultsRevision({
-            revisionNumber,
-            attempts: attempts.map((steps) => ({ steps })),
-          }),
-        ),
+        .flatMap(([revisionNumber, attempts]) => {
+          // O limite pertence à revisão inteira. Só depois separamos os gabaritos.
+          const groups = new Map<number, ActivityAssessmentDelivery[]>()
+          for (const attempt of attempts) {
+            const key = attempt.variantNumber ?? 0
+            const group = groups.get(key) ?? []
+            group.push(attempt)
+            groups.set(key, group)
+          }
+          return [...groups]
+            .sort(([a], [b]) => a - b)
+            .map(([variantNumber, group]) => ({
+              ...activityAssessmentResultsRevision({ revisionNumber, attempts: group }),
+              ...(variantNumber ? { variantNumber } : {}),
+            }))
+        }),
     })
   }
 }

@@ -131,6 +131,34 @@ describe('ActivityAssessmentResultsService', () => {
     expect(oldest?.questions[2]?.readRate).toBeNull()
   })
 
+  test('questões de variantes diferentes não dividem médias, alternativas nem denominadores', async () => {
+    const { svc } = serviceWith([
+      delivery(3, ['b'], { variantNumber: 2 }),
+      delivery(3, ['a', 'a'], { variantNumber: 1 }),
+      delivery(3, ['blank'], { variantNumber: 2 }),
+    ])
+    const { revisions } = await svc.report(ACTIVITY)
+    expect(revisions).toHaveLength(2)
+    expect(revisions[0]).toMatchObject({
+      revisionNumber: 3,
+      variantNumber: 1,
+      deliveries: 1,
+      total: 2,
+      averageCorrect: 2,
+    })
+    expect(revisions[1]).toMatchObject({
+      revisionNumber: 3,
+      variantNumber: 2,
+      deliveries: 2,
+      total: 1,
+      averageCorrect: 0,
+    })
+    expect(revisions[1]?.questions[0]).toMatchObject({
+      blankRate: 0.5,
+      typicalError: { letter: 'B', rate: 0.5 },
+    })
+  })
+
   test('a resposta não leva perfil, tentativa nem resposta individual', async () => {
     const { svc } = serviceWith([delivery(2, ['a', 'b']), delivery(2, ['b', 'a'])])
     const text = JSON.stringify(await svc.report(ACTIVITY))

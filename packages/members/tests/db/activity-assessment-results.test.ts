@@ -40,9 +40,18 @@ describe.skipIf(!accessRightsDatabaseUrl)('resultado agregado do simulado (Admin
     'x-auth-user-status': 'active',
   }
 
-  async function publishAssessment() {
+  async function publishAssessment(twoVariants = false) {
     const base = interactiveFixture()
-    const sourceItemId = randomUUID()
+    const variants = [...base.variants]
+    if (twoVariants) {
+      const first = variants[0]!
+      variants.push({
+        ...first,
+        id: randomUUID(),
+        title: 'Outra prova',
+        steps: first.steps.map((step) => ({ ...step, id: randomUUID() })),
+      })
+    }
     const publication = ActivityPublicationContentSchema.parse({
       ...base,
       learning: {
@@ -53,14 +62,14 @@ describe.skipIf(!accessRightsDatabaseUrl)('resultado agregado do simulado (Admin
         prerequisiteKeys: [],
         trackKeys: [],
       },
-      variants: base.variants.map((v) => ({
+      variants: variants.map((v) => ({
         ...v,
         interactionPolicy: { mode: 'assessment' },
         steps: v.steps.map((s) => ({
           ...s,
           learning: {
             skillKey: 'sequencia',
-            sourceItemId,
+            sourceItemId: randomUUID(),
             problemFamilyKey: 'sequencia-do-projeto',
             purpose: 'assessment',
             domain: 'common',
@@ -85,7 +94,7 @@ describe.skipIf(!accessRightsDatabaseUrl)('resultado agregado do simulado (Admin
       expectedVersion: library.version,
       action: 'publish',
     })
-    const start = async (kid: Child) => {
+    const start = async (kid: Child, index = 0) => {
       await h.grantLibrary(library.id, kid.profileId)
       const listed = await h.call(h.studentHeaders(kid), 'GET', '/members/activity-libraries')
       const license = LearnerLibraryPageSchema.parse(listed.body).items.find(
@@ -94,7 +103,7 @@ describe.skipIf(!accessRightsDatabaseUrl)('resultado agregado do simulado (Admin
       const result = await h.call(h.studentHeaders(kid), 'POST', '/members/activity-attempts', {
         operationId: randomUUID(),
         revisionId: revision.id,
-        variantId: publication.variants[0]!.id,
+        variantId: publication.variants[index]!.id,
         origin: { kind: 'family_library', libraryLicenseId: license.libraryLicenseId },
       })
       expect(result.status).toBe(200)
@@ -131,6 +140,27 @@ describe.skipIf(!accessRightsDatabaseUrl)('resultado agregado do simulado (Admin
     )
     expect(result.status).toBe(200)
   }
+
+  test('duas variantes na revisão mantêm as entregas e médias separadas', async () => {
+    const f = await publishAssessment(true)
+    for (const [index, state] of [correct, incorrect].entries()) {
+      const kid = h.child()
+      await complete(kid, await respond(kid, await f.start(kid, index), { state }))
+    }
+    const response = await h.call(
+      team,
+      'GET',
+      `/members/admin/library-activities/${f.activityId}/assessment-results`,
+    )
+    expect(response.status).toBe(200)
+    const { revisions } = ActivityAssessmentResultsSchema.parse(response.body)
+    expect(
+      revisions.map((r) => [r.revisionNumber, r.variantNumber, r.deliveries, r.averageCorrect]),
+    ).toEqual([
+      [1, 1, 1, 1],
+      [1, 2, 1, 0],
+    ])
+  })
 
   test('encerradas entram; em andamento fica fora; leituras e tempo da última resposta', async () => {
     const f = await publishAssessment()

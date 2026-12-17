@@ -10,6 +10,8 @@ export const ASSESSMENT_RESULTS_MAX_DELIVERIES_PER_REVISION = 2_000
  * número da revisão, o estado e o modo (para o serviço reconferir) e as respostas.
  */
 export interface ActivityAssessmentDelivery {
+  /** Posição da variante na revisão quando há mais de uma. */
+  readonly variantNumber?: number
   readonly revisionNumber: number
   readonly state: string
   readonly mode: string
