@@ -1,5 +1,31 @@
 # CLAUDE.md — @sistemazero/pinta
 
+## Ajustes das faixas (17/12/2026, pedidos dela com as telas da Faísca)
+
+- **A carta flutua**: `.pin-faisca-opcoes` é `position: absolute` dentro do `.pin-faisca-centro`
+  (`relative`), na altura do padding (`--pfx-centro-y/x`, por faixa). A folha ocupa o centro
+  inteiro (o `zoomToFit` do `ResizeObserver` a refaz). A faixa não pega toque
+  (`pointer-events: none`), só a carta. Empilhado (Faísca abaixo de 48rem) e no retrato/janela
+  baixa do Explorador/Construtor (a folha de altura fixa), a carta volta ao fluxo
+  (`position: static`). As alturas fixas de 118/100/86 px saíram.
+- **Formas só com o contorno**: `construirForma` (`faisca/pecas.ts`) nasce com `fill: 'none'` e o
+  contorno NA COR escolhida; o Quadrado com `rx: 0`. As peças prontas não mudaram. O Explorador
+  começa em "Contorno" (a "Cheia" é a forma cheia com o contorno escuro); Construtor e Inventor
+  começam em "Contorno". `IconeForma` desenha como vai nascer (`cheia`).
+- **O miolo vazio**: `vector/hitTest.ts` ganhou `isClosedShape`, `closedInteriorHitAt` e
+  `hitClosedShapeInteriorAt` (retângulo, elipse, polígono e caminho com `Z`; nunca o traço aberto
+  nem a linha). Só com `layout="faisca"` o `VectorStage` usa o miolo DEPOIS do toque de sempre: o
+  Balde enche a forma fechada vazia (tocada no meio ou no fio) e o Escolher/Mexer a escolhe. O
+  editor comum não mudou.
+- **"Desenhar" pergunta** (`GalleryScreen`, Faísca): um `Dialog` "O que você vai desenhar?" com o
+  Ouvir (`FaiscaOuvir`) e duas figuras: Personagem (`vector-sprite` 128 x 128,
+  `FAISCA_CHARACTER_SIZE`, `meu-personagem-N`) ou Cenário (o de antes). Antes tudo nascia
+  cenário, e no Estúdio a Cena Viva só lista personagem em "Quem vai entrar?". Frases em
+  `COPY.faisca.draw*` (o `regionPlayer.generated.ts` foi regenerado).
+- Testes: `faiscaEditorUi.test.tsx` (contorno, Quadrado reto, Balde e Mexer no miolo, traço do
+  Lápis, a pergunta), `exploradorEditorUi.test.tsx`, `pecas.test.ts`, `vector/hitTest.test.ts` e
+  `pedagogicalPresentationUi.test.tsx`.
+
 ## O Pinta do Inventor (17/12/2026, canvas "Pinta e Molda para o Inventor")
 
 Plano: `~/.claude/plans/cantinho-do-adulto-fica-quirky-peach.md` (§0, §1, §4). O personagem e o
@@ -261,7 +287,7 @@ editor com `band="explorador"`). Pixel e mapa seguem no editor comum.
 - **Trilho**: Lápis `brush`, Balde `fill`, Formas, Peças, Mexer `select`, Apagar `eraser`
   (`faiscaEditor.ts`). Formas e Peças também ligam `select`. Uma ferramenta trocada por fora (atalho)
   move o trilho (`faiscaToolFor`) ou volta para a do instrumento.
-- **Cartas** (faixa fixa de 118 px): grossura 3/8/16 (abre no médio 8), formas e peças
+- **Cartas** (flutuam por cima da folha desde 17/12/2026; antes, faixa fixa de 118 px): grossura 3/8/16 (abre no médio 8), formas e peças
   (`pecas.ts`), Mexer (Maior/Menor com `FAISCA_SCALE_STEP`, Copiar, Na frente/Atrás = `moveOrder(±1)`,
   Tirar). Forma e peça nascem no meio (um terço do lado menor), num commit só, escolhidas, e o trilho
   vai para o Mexer. A segunda igual nasce deslocada (`offsetInsideDoc`). Peça de várias partes nasce

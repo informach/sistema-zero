@@ -126,7 +126,10 @@ function retangulo(
   return makeRect(m.ponto(x, y), m.ponto(x + w, y + h), style, raio * m.escala)
 }
 
-/** Uma forma pronta, inteira na cor escolhida, com o contorno escuro (como na carta). */
+/**
+ * Uma forma pronta: só o CONTORNO, na cor escolhida, e sem preenchimento (pedido dela em
+ * 17/12/2026: quem enche é o Balde, se a criança quiser). O Quadrado nasce com os cantos retos.
+ */
 export function construirForma(
   forma: FaiscaForma,
   doc: { width: number; height: number },
@@ -134,15 +137,15 @@ export function construirForma(
 ): VectorShape {
   const m = mapeadorNoMeio(doc)
   const style: ShapeStyle = {
-    fill: cor,
-    stroke: { color: FAISCA_TINTA, width: contornoFaisca(m) },
+    fill: 'none',
+    stroke: { color: cor, width: contornoFaisca(m) },
     opacity: 1,
   }
   switch (forma) {
     case 'bola':
       return circulo(m, 12, 12, 10, style)
     case 'quadrado':
-      return retangulo(m, 2, 2, 20, 20, 3, style)
+      return retangulo(m, 2, 2, 20, 20, 0, style)
     case 'triangulo':
       return makePolygonFromPoints([m.ponto(12, 2), m.ponto(22, 21), m.ponto(2, 21)], style)
     case 'estrela':

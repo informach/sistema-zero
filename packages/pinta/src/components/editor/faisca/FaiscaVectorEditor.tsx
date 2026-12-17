@@ -142,6 +142,7 @@ import {
   construirPeca,
   FAISCA_FORMAS,
   FAISCA_PECAS,
+  FAISCA_TINTA,
   type FaiscaForma,
   type FaiscaPeca,
 } from './pecas'
@@ -442,7 +443,7 @@ function CartaDoExplorador({
               aria-pressed={forma === item}
               onClick={() => onForma(item)}
             >
-              <IconeForma forma={item} cor={cor} />
+              <IconeForma forma={item} cor={cor} cheia={cheia} />
             </button>
             <span aria-hidden="true">{COPY.faisca.shape[item]}</span>
           </span>
@@ -1010,8 +1011,9 @@ function EditorDasFaixas({
   // instrumento; trocar de instrumento volta para a dele. A Faísca não usa.
   const [recado, setRecado] = useState<string | null>(null)
   // Explorador: a forma escolhida na carta (entra onde a criança tocar na folha) e Cheia/Contorno.
+  // Começa no Contorno (17/12/2026): a forma nasce vazia e quem enche é o Balde.
   const [forma, setForma] = useState<FaiscaForma | null>(null)
-  const [cheia, setCheia] = useState(true)
+  const [cheia, setCheia] = useState(false)
   // Explorador e Construtor: o "Ver mexer" tocando na folha.
   const [tocando, setTocando] = useState(false)
 
@@ -1025,7 +1027,8 @@ function EditorDasFaixas({
   // "Prever" começa ligado (decisão de 17/12/2026); a criança desliga em Apoios.
   const [prever, setPrever] = useState(true)
   const [formaDoConstrutor, setFormaDoConstrutor] = useState<ConstrutorForma>('retangulo')
-  const [preenchimento, setPreenchimento] = useState<Preenchimento>('osDois')
+  // Começa no Contorno (17/12/2026): a forma nasce vazia e quem enche é o Balde.
+  const [preenchimento, setPreenchimento] = useState<Preenchimento>('contorno')
   const [balde, setBalde] = useState<BaldeModo>('fundo')
   // As cores do projeto: as do jogo do Pensa (o `projectRef`) ou, sem jogo, as deste desenho.
   const donoDasCores = asset.projectRef?.id ?? asset.id
@@ -1234,14 +1237,17 @@ function EditorDasFaixas({
     setForma(null)
   }
 
-  /** Explorador: a forma da carta, cheia na cor ou só o contorno na cor. */
+  /**
+   * Explorador: a forma da carta, só o contorno na cor (o começo, como a Faísca) ou cheia na cor
+   * com o contorno escuro.
+   */
   function formaDoExplorador(item: FaiscaForma): VectorShape {
-    const pronta = construirForma(item, doc, cor)
-    if (cheia) return pronta
+    const contorno = construirForma(item, doc, cor)
+    if (!cheia) return contorno
     return {
-      ...pronta,
-      fill: 'none',
-      stroke: { color: cor, width: pronta.stroke?.width ?? 2 },
+      ...contorno,
+      fill: cor,
+      stroke: { color: FAISCA_TINTA, width: contorno.stroke?.width ?? 2 },
     } as VectorShape
   }
 

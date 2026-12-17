@@ -12,6 +12,8 @@ export { CENA_COLUMNS, CENA_DEFAULT_SCENE, CENA_ROWS }
  */
 /** Teto defensivo de personagens em cena (bem acima do que uma criança da faixa usa). */
 export const CENA_MAX_CAST = 12
+/** Teto defensivo dos cenários tirados da fileira (`fora`). */
+export const CENA_MAX_HIDDEN_SCENES = 32
 
 export type CenaStageKind = '2d' | '3d'
 
@@ -39,6 +41,11 @@ export interface CenaStage {
   elenco: CenaCastMember[]
   /** O personagem escolhido na fileira do palco: é o que nasce nos "Quando" da paleta. */
   escolhido?: string
+  /**
+   * Os cenários que a criança tirou da fileira do Estúdio (17/12/2026). O motor não lê: viaja na
+   * IR e no código só para a ida e volta pela Ponte não os devolver. Nunca contém o `inicio`.
+   */
+  fora?: string[]
 }
 
 /** Uma casa guardada: a que a criança escolheu, ou a que o Estúdio deu (`auto`). */
@@ -52,6 +59,8 @@ export interface CenaStageData {
   casas: CenaStoredMember[]
   /** O personagem escolhido na fileira do palco: é o que nasce nos "Quando" da paleta. */
   escolhido?: string
+  /** Os cenários tirados da fileira (sem o `inicio`, sem repetir); a chave some vazia. */
+  fora?: string[]
 }
 
 export function defaultCenaStageData(): CenaStageData {
@@ -99,7 +108,25 @@ export function normalizeCenaStageData(raw: unknown): CenaStageData {
     })
   }
   const escolhido = isCenaName(record.escolhido) ? record.escolhido : undefined
-  return { palco, inicio, casas, ...(escolhido ? { escolhido } : {}) }
+  const fora = normalizeHiddenScenes(record.fora, inicio)
+  return {
+    palco,
+    inicio,
+    casas,
+    ...(escolhido ? { escolhido } : {}),
+    ...(fora.length > 0 ? { fora } : {}),
+  }
+}
+
+/** Os cenários tirados: nomes válidos, sem repetir, sem o do começo (que sempre está à vista). */
+function normalizeHiddenScenes(raw: unknown, inicio: string): string[] {
+  if (!Array.isArray(raw)) return []
+  const fora: string[] = []
+  for (const item of raw) {
+    if (fora.length >= CENA_MAX_HIDDEN_SCENES) break
+    if (isCenaName(item) && item !== inicio && !fora.includes(item)) fora.push(item)
+  }
+  return fora
 }
 
 /**
@@ -184,6 +211,7 @@ export function resolveCenaStage(data: CenaStageData, referenced: readonly strin
     inicio: data.inicio,
     elenco,
     ...(data.escolhido ? { escolhido: data.escolhido } : {}),
+    ...(data.fora?.length ? { fora: [...data.fora] } : {}),
   }
 }
 
@@ -197,6 +225,7 @@ export function cenaStageToData(stage: CenaStage): CenaStageData {
     inicio: stage.inicio,
     casas: stage.elenco,
     escolhido: stage.escolhido,
+    fora: stage.fora,
   })
 }
 

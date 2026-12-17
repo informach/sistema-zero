@@ -25,6 +25,11 @@ export interface ActorPickerOption {
 export interface ActorPickerContext {
   workspace: unknown
   assets: readonly ProjectAsset[]
+  /**
+   * O valor do campo agora: a fonte que esconde uma opção (o cenário tirado da fileira) mantém a
+   * do bloco que já a usa, com a figura certa.
+   */
+  current?: string
 }
 
 export type ActorPickerSource = (context: ActorPickerContext) => readonly ActorPickerOption[]

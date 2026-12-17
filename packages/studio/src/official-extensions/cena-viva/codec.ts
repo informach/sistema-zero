@@ -202,6 +202,9 @@ export function cenaStatementToCode(node: CenaStatement, tools: CenaCodeTools): 
     `${pad}  palco: ${quote(node.stage.palco)},`,
     `${pad}  inicio: ${quote(node.stage.inicio)},`,
     ...(node.stage.escolhido ? [`${pad}  escolhido: ${quote(node.stage.escolhido)},`] : []),
+    ...(node.stage.fora?.length
+      ? [`${pad}  fora: [${node.stage.fora.map(quote).join(', ')}],`]
+      : []),
     cast ? `${pad}  elenco: [\n${cast}\n${pad}  ],` : `${pad}  elenco: [],`,
   ].join('\n')
   // A linha de cada roteiro conta as anteriores (o corpo de cada "fazer" é compilado na linha em
@@ -372,11 +375,25 @@ function readScript(node: unknown, tools: CenaParserTools): CenaScript | null {
 
 function readScene(args: unknown[], tools: CenaParserTools): CenaScene | null {
   const props = args.length === 1 ? objectProperties(args[0]) : null
-  // `escolhido` é a única chave opcional (o personagem escolhido na fileira do palco).
+  // As chaves opcionais: `escolhido` (o personagem escolhido na fileira do palco) e `fora` (os
+  // cenários tirados da fileira, uma lista de nomes literais).
   const chosenNode = props?.get('escolhido')
-  if (!props || props.size !== (chosenNode === undefined ? 4 : 5)) return null
+  const hiddenNode = props?.get('fora')
+  const optional = (chosenNode === undefined ? 0 : 1) + (hiddenNode === undefined ? 0 : 1)
+  if (!props || props.size !== 4 + optional) return null
   const escolhido = chosenNode === undefined ? undefined : literalText(chosenNode)
   if (escolhido === null) return null
+  let fora: string[] | undefined
+  if (hiddenNode !== undefined) {
+    const items = arrayElements(hiddenNode)
+    if (!items) return null
+    fora = []
+    for (const item of items) {
+      const text = literalText(item)
+      if (text === null) return null
+      fora.push(text)
+    }
+  }
   const palco = literalText(props.get('palco'))
   const inicio = literalText(props.get('inicio'))
   const cast = arrayElements(props.get('elenco'))
@@ -414,13 +431,15 @@ function readScene(args: unknown[], tools: CenaParserTools): CenaScene | null {
     if (!script) return null
     scripts.push(script)
   }
-  const data = normalizeCenaStageData({ palco, inicio, casas, escolhido })
-  // O que a Ponte não reconhece inteiro fica como código avançado (nada se perde).
+  const data = normalizeCenaStageData({ palco, inicio, casas, escolhido, fora })
+  // O que a Ponte não reconhece inteiro fica como código avançado (nada se perde). Uma lista
+  // `fora` vazia, repetida ou com o cenário do começo também.
   if (
     data.palco !== palco ||
     data.inicio !== inicio ||
     data.casas.length !== casas.length ||
-    data.escolhido !== escolhido
+    data.escolhido !== escolhido ||
+    JSON.stringify(data.fora) !== JSON.stringify(fora)
   )
     return null
   return buildCenaScene(scripts, data)

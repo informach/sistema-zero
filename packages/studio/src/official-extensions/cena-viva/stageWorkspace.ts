@@ -9,10 +9,12 @@ import { isCenaHatType } from './faisca'
 import { defaultCenaStageData } from './stage'
 import {
   applyCenaStageRequest,
+  hideCenaScene,
   placeCenaActor,
   readCenaArrumacaoRequest,
   readCenaStageMessage,
   removeCenaActor,
+  showCenaScene,
 } from './stageRequests'
 
 /**
@@ -41,7 +43,9 @@ export function applyCenaStageRequestToWorkspace(
  * A arrumação pedida pelo painel do Estúdio (L2 da proposta do canvas da Faísca, 15/12/2026):
  * - `colocar`: o personagem entra na primeira casa livre e vira o escolhido;
  * - `tirar`: sai de cena junto com os programas dele (os "Quando…" que começam com ele), tudo num
- *   grupo de eventos só: um Desfazer volta os blocos e o palco.
+ *   grupo de eventos só: um Desfazer volta os blocos e o palco;
+ * - `tirarCenario`/`porCenario` (17/12/2026): o cenário sai da fileira ou volta a ela (e vira o do
+ *   começo). Só os dados do palco mudam; o desenho continua nos materiais do jogo.
  * Cada pedido é um gesto com Desfazer. Workspace só de leitura: nada.
  */
 export function applyCenaArrumacaoToWorkspace(workspace: Blockly.Workspace, value: unknown): void {
@@ -68,7 +72,11 @@ export function applyCenaArrumacaoToWorkspace(workspace: Blockly.Workspace, valu
     const after =
       request.acao === 'colocar'
         ? placeCenaActor(before, request.quem)
-        : removeCenaActor(before, request.quem)
+        : request.acao === 'tirar'
+          ? removeCenaActor(before, request.quem)
+          : request.acao === 'tirarCenario'
+            ? hideCenaScene(before, request.cena, request.inicio)
+            : showCenaScene(before, request.cena)
     if (JSON.stringify(after) !== JSON.stringify(before))
       setExtensionWorkspaceData(workspace, CENA_STAGE_DATA_KEY, after, { undoable: true })
   } finally {

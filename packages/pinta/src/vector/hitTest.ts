@@ -162,3 +162,71 @@ export function hitMovableShapeAt(
   }
   return null
 }
+
+/** O ponto está dentro da polilinha fechada? (par-ímpar: o furo de um caminho conta como fora) */
+function crossings(p: Vec2, points: readonly Vec2[]): number {
+  let count = 0
+  for (let i = 0, j = points.length - 1; i < points.length; j = i, i += 1) {
+    const a = points[i]
+    const b = points[j]
+    if (!a || !b) continue
+    if (a.y > p.y !== b.y > p.y && p.x < ((b.x - a.x) * (p.y - a.y)) / (b.y - a.y) + a.x) count += 1
+  }
+  return count
+}
+
+/**
+ * A forma tem miolo? O retângulo, a elipse, o polígono (e a estrela) e o caminho com algum `Z`.
+ * O traço do pincel, a linha, o texto e a figura, não.
+ */
+export function isClosedShape(
+  shape: VectorShape,
+): shape is Extract<VectorShape, { type: 'rect' | 'ellipse' | 'polygon' | 'path' }> {
+  if (shape.type === 'rect' || shape.type === 'ellipse' || shape.type === 'polygon') return true
+  if (shape.type !== 'path') return false
+  return (flattenPathD(shape.d, CHORD_TOLERANCE) ?? []).some((outline) => outline.closed)
+}
+
+/**
+ * O ponto cai no MIOLO de uma forma FECHADA, tenha ela preenchimento ou não? Fechadas são o
+ * retângulo, a elipse, o polígono (e a estrela) e o caminho com `Z`; o traço do pincel e a linha
+ * não têm miolo. É a régua das faixas (17/12/2026): as formas nascem só com o contorno, e tocar
+ * no meio delas com o Balde enche, com o Mexer escolhe. Não olha `hidden`/`locked`.
+ */
+export function closedInteriorHitAt(shape: VectorShape, point: Vec2): boolean {
+  if (!paintsSomething(shape) || !isClosedShape(shape)) return false
+  const bounds = shapeBounds(shape)
+  const local = localPoint(shape, bounds, point)
+  if (!boundsContains(bounds, local)) return false
+  switch (shape.type) {
+    case 'rect':
+      return true
+    case 'ellipse':
+      return insideEllipse(shape, local, 0)
+    case 'polygon':
+      return crossings(local, shape.points) % 2 === 1
+    case 'path': {
+      const closed = (flattenPathD(shape.d, CHORD_TOLERANCE) ?? []).filter((o) => o.closed)
+      if (closed.length === 0) return false
+      return closed.reduce((sum, outline) => sum + crossings(local, outline.points), 0) % 2 === 1
+    }
+  }
+}
+
+/**
+ * A forma LIVRE mais ao topo cujo MIOLO fechado está sob o ponto, ou `null` (as regras de
+ * escondida, trancada e máscara são as do `hitMovableShapeAt`). Quem usa chama DEPOIS do
+ * `hitMovableShapeAt`: uma forma desenhada dentro do quadrado vazio continua sendo a tocada.
+ */
+export function hitClosedShapeInteriorAt(
+  shapes: readonly VectorShape[],
+  point: Vec2,
+): VectorShape | null {
+  const scene = resolveMaskScene(shapes)
+  for (let i = scene.painted.length - 1; i >= 0; i -= 1) {
+    const shape = scene.painted[i]
+    if (!shape || shape.hidden === true || shape.locked === true) continue
+    if (pointPassesMask(scene, shape, point) && closedInteriorHitAt(shape, point)) return shape
+  }
+  return null
+}

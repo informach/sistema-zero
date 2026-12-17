@@ -197,7 +197,7 @@ describe('Linha e Formas', () => {
     expect(linha?.getAttribute('stroke-width')).toBe('16')
   })
 
-  test('a forma entra onde a criança toca, cheia na cor; um desfazer só', async () => {
+  test('a forma entra onde a criança toca, só o contorno na cor; um desfazer só', async () => {
     await abrir()
     fireEvent.click(screen.getByRole('button', { name: 'Vermelho' }))
     fireEvent.click(instrumento('Formas'))
@@ -210,28 +210,32 @@ describe('Linha e Formas', () => {
     const bola = palco().querySelector('ellipse')
     expect(Number(bola?.getAttribute('cx'))).toBe(100)
     expect(Number(bola?.getAttribute('cy'))).toBe(80)
-    expect(bola?.getAttribute('fill')?.toLowerCase()).toBe('#ff5a4e')
+    expect(bola?.getAttribute('fill')).toBe('none')
+    expect(bola?.getAttribute('stroke')?.toLowerCase()).toBe('#ff5a4e')
     expect(instrumento('Escolher').getAttribute('aria-pressed')).toBe('true')
     fireEvent.click(botao(COPY.faisca.undo))
     expect(palco().querySelector('ellipse') === null).toBe(true)
     expect(botao(COPY.faisca.undo).disabled).toBe(true)
   })
 
-  test('Contorno: a forma entra vazada, com o contorno na cor', async () => {
+  test('Cheia: a forma entra cheia na cor, com o contorno escuro', async () => {
     await abrir()
     fireEvent.click(screen.getByRole('button', { name: 'Verde' }))
     fireEvent.click(instrumento('Formas'))
     const cheia = botao(COPY.explorador.fillToggle)
-    expect(cheia.getAttribute('aria-pressed')).toBe('true')
-    fireEvent.click(cheia)
+    // Começa no Contorno (17/12/2026): quem enche é o Balde.
     expect(cheia.getAttribute('aria-pressed')).toBe('false')
     expect(cheia.parentElement?.textContent).toBe(COPY.explorador.contorno)
+    fireEvent.click(cheia)
+    expect(cheia.getAttribute('aria-pressed')).toBe('true')
+    expect(cheia.parentElement?.textContent).toBe(COPY.explorador.cheia)
     fireEvent.click(botao('Quadrado'))
     tocar(medirPalco(), 240, 180)
     const rects = [...palco().querySelectorAll('rect')].filter(
-      (r) => r.getAttribute('fill') === 'none' && r.getAttribute('stroke'),
+      (r) => r.getAttribute('fill')?.toLowerCase() === '#2fbf71',
     )
-    expect(rects.some((r) => r.getAttribute('stroke')?.toLowerCase() === '#2fbf71')).toBe(true)
+    expect(rects.length).toBe(1)
+    expect(rects[0]?.getAttribute('stroke')?.toLowerCase()).toBe('#0f1a33')
   })
 })
 

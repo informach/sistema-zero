@@ -3277,6 +3277,34 @@
     object-fit: cover;
     border-radius: 0.5rem;
   }
+  /* O cenário com a lixeira no canto (17/12/2026): só o do começo, e só com outro à vista. A
+     lixeira é irmã da miniatura (botão dentro de botão não pode). */
+  .sz-cena-scene {
+    position: relative;
+    display: flex;
+    flex: none;
+  }
+  .sz-cena-scene__out {
+    position: absolute;
+    top: -0.5rem;
+    right: -0.5rem;
+    display: grid;
+    place-items: center;
+    width: 2.5rem;
+    height: 2.5rem;
+    padding: 0;
+    border: 2px solid #1b2547;
+    border-radius: 999px;
+    background: #ef4d4d;
+    color: #ffffff;
+    box-shadow: 0 3px 0 rgb(0 0 0 / 0.3);
+    cursor: pointer;
+    touch-action: manipulation;
+  }
+  .sz-cena-scene__out:focus-visible {
+    outline: 3px solid #ffc02e;
+    outline-offset: 2px;
+  }
   .sz-cena-thumb__word {
     max-width: 100%;
     overflow: hidden;
