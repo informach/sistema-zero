@@ -167,7 +167,12 @@ export function AttemptPlayer({
         level={level}
       />
     )
-  if (mechanic && mechanic !== 'vila' && mechanic !== 'fin_construtor') {
+  if (
+    mechanic &&
+    mechanic !== 'vila' &&
+    mechanic !== 'fin_construtor' &&
+    mechanic !== 'fin_inventor'
+  ) {
     const libraryBack = activityBackTarget(view.attempt.libraryId, origin)
     const back = origin ? libraryBack : { ...libraryBack, label: 'Voltar ao mapa da trilha' }
     const tela = faiscaTelaDoJogo(view, mechanic, {

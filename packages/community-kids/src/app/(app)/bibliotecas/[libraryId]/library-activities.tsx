@@ -84,8 +84,8 @@ export function LibraryActivities({
     finance &&
     items &&
     !catalog.page?.hasMore &&
-    items.length === 44 &&
-    new Set(items.map((i) => i.title)).size === 44
+    items.length === (finance === 'inventor' ? 46 : 44) &&
+    new Set(items.map((i) => i.title)).size === items.length
   )
     return (
       <FinanceMap

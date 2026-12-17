@@ -321,7 +321,12 @@ export function ActivitySheet(props: {
         }
       />
     )
-  if (mechanic && mechanic !== 'vila' && mechanic !== 'fin_construtor')
+  if (
+    mechanic &&
+    mechanic !== 'vila' &&
+    mechanic !== 'fin_construtor' &&
+    mechanic !== 'fin_inventor'
+  )
     return (
       <FaiscaTelaDeJogo cores={faiscaJogoNaTrilha(content.title, mechanic).cores}>
         <FaiscaJogoAbertura

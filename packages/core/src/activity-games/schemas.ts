@@ -60,6 +60,14 @@ import {
 } from './financas-schemas'
 import { type FaiscaCell, faiscaFittingTurns, faiscaPlacedCells } from './geometry'
 import {
+  initialInventorPlay,
+  inventorBoard,
+  inventorConfig,
+  inventorIssue,
+  inventorPlay,
+  inventorSolution,
+} from './inventor-financas'
+import {
   etapaDoPlano,
   jogadaDoPlano,
   movimentoInvalido,
@@ -133,6 +141,7 @@ export const FAISCA_GAME_MECHANICS = [
   'mochila',
   'cofrinho',
   'potes',
+  'fin_inventor',
   'fin_construtor',
   'vila',
   'decisoes',
@@ -1227,6 +1236,7 @@ function configIssues(config: z.infer<typeof faiscaGameConfigUnion>): [string[],
     return null
   }
   if (
+    config.mechanic === 'fin_inventor' ||
     config.mechanic === 'fin_construtor' ||
     config.mechanic === 'decisoes' ||
     config.mechanic === 'vila'
@@ -1365,6 +1375,7 @@ const faiscaGameConfigUnion = z.discriminatedUnion('mechanic', [
   fotos,
   moldes,
   ...EXPLORADOR_CONFIGS,
+  inventorConfig,
   constructorConfig,
   vilaConfig,
   z
@@ -1629,6 +1640,7 @@ export const FaiscaGameSolutionSchema = z
         card: z.never().optional(),
       })
       .readonly(),
+    inventorSolution,
     constructorSolution,
     vilaSolution,
     ...FAISCA_FIN_SOLUTIONS,
@@ -1911,6 +1923,7 @@ export const FaiscaGamePlaySchema = z.discriminatedUnion('mechanic', [
     })
     .readonly(),
   ...EXPLORADOR_PLAYS,
+  inventorPlay,
   constructorPlay,
   vilaPlay,
   jogadaDecisao,
@@ -2574,6 +2587,8 @@ export function faiscaGameSolutionIssue(
   }
   if (isExploradorGame(config))
     return exploradorLogica(config).solutionIssue?.(config, solution) ?? null
+  if (config.mechanic === 'fin_inventor' && solution.mechanic === 'fin_inventor')
+    return inventorIssue(config, solution)
   if (config.mechanic === 'fin_construtor' && solution.mechanic === 'fin_construtor')
     return constructorIssue(config, solution)
   if (config.mechanic === 'vila' && solution.mechanic === 'vila') {
@@ -2950,6 +2965,8 @@ export function createFaiscaGameState(config: FaiscaGameConfig): ActivityFaiscaG
       case 'cofrinho':
       case 'potes':
         return createFaiscaFinPlay(config)
+      case 'fin_inventor':
+        return initialInventorPlay(config)
       case 'fin_construtor':
         return initialConstructorPlay(config)
       case 'vila':
@@ -3214,6 +3231,12 @@ export function parseFaiscaGameState(
       fail('Foto desconhecida.')
   }
   if (
+    config.mechanic === 'fin_inventor' &&
+    play.mechanic === 'fin_inventor' &&
+    !inventorBoard(config, play).valid
+  )
+    fail('Jogada fora dos limites da atividade.')
+  if (
     config.mechanic === 'fin_construtor' &&
     play.mechanic === 'fin_construtor' &&
     !constructorBoard(config, play).valid
@@ -3409,6 +3432,8 @@ export function isFaiscaGameAnswered(config: FaiscaGameConfig, raw: unknown): bo
     case 'cofrinho':
     case 'potes':
       return faiscaFinAnswered(play)
+    case 'fin_inventor':
+      return config.mechanic === 'fin_inventor' && inventorBoard(config, play).ready
     case 'fin_construtor':
       return config.mechanic === 'fin_construtor' && constructorBoard(config, play).ready
     case 'vila':

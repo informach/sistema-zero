@@ -6,7 +6,7 @@ import {
   ActivityCataloguePageSchema,
   type ActivityPlayerView,
 } from '@sistemazero/core/activity-attempts'
-import type { ConstructorPlay } from '@sistemazero/core/activity-games/construtor-financas'
+
 import type { LearnerActivityContent } from '@sistemazero/core/activity-library'
 import { useActivityMeasurement } from '@sistemazero/member-shell/components/activity-library/activity-player'
 import {
@@ -15,6 +15,7 @@ import {
 } from '@sistemazero/member-shell/components/activity-library/activity-player-api'
 import { cataloguePageQuery } from '@sistemazero/member-shell/components/activity-library/catalogue-page'
 import {
+  type FinancePlay,
   type FinanceProgress,
   FinanceScreen,
 } from '@sistemazero/member-shell/components/activity-library/games/construtor-financeira/screen'
@@ -218,7 +219,7 @@ export function FinanceAttempt({
     if (key !== operation.current.key) operation.current = { key, id: crypto.randomUUID() }
     return operation.current.id
   }
-  async function record(n: number, play: ConstructorPlay, action: 'save' | 'submit') {
+  async function record(n: number, play: FinancePlay, action: 'save' | 'submit') {
     const stepId = initial.content.steps[n]?.id
     if (!stepId) throw Error('Rodada indisponível.')
     if (current.current.attempt.state === 'paused')
@@ -276,6 +277,7 @@ export function FinanceAttempt({
   return (
     <FinanceScreen
       screen="attempt"
+      attemptId={id}
       tier={financeTier(initial.content.title)}
       game={game}
       level={level}

@@ -3,6 +3,7 @@ import assert from 'node:assert/strict'
 import { readFileSync, writeFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { initialConstructorPlay } from '../../../../packages/core/src/activity-games/construtor-financas'
+import { initialInventorPlay } from '../../../../packages/core/src/activity-games/inventor-financas'
 import { toLearnerActivityInteraction } from '../../../../packages/core/src/activity-interactions'
 import { evaluateActivityInteraction } from '../../../../packages/core/src/activity-interactions/evaluate'
 import { toLearnerActivityContent } from '../../../../packages/core/src/activity-library'
@@ -29,6 +30,7 @@ let closedChecks = 0
 let lessons = 0
 const checked = new Set<string>()
 const games = new Map([
+  ['educacao-financeira-inventor-basico', 46],
   ['educacao-financeira-construtor-basico', 44],
   ['educacao-financeira-construtor-intermediario', 44],
   ['educacao-financeira-construtor-avancado', 44],
@@ -92,7 +94,35 @@ for (const library of catalog.libraries) {
         const definition = step.workspace.interaction
         const publicData = toLearnerActivityInteraction(definition)
         assert(!Object.hasOwn(publicData, 'solution'))
-        if (definition.kind === 'faisca_game' && definition.config.mechanic === 'fin_construtor') {
+        if (definition.kind === 'faisca_game' && definition.config.mechanic === 'fin_inventor') {
+          const { solution, config } = definition
+          assert.equal(library.slug, 'educacao-financeira-inventor-basico')
+          assert(solution.mechanic === 'fin_inventor')
+          for (const values of solution.accepted) {
+            const play = {
+              mechanic: solution.mechanic,
+              values,
+              reason: solution.reason,
+              proving: config.round === 3,
+            }
+            assert.equal(
+              evaluateActivityInteraction(definition, { kind: 'faisca_game', play }).result,
+              'passed',
+            )
+            const wrong =
+              config.round === 3
+                ? { ...play, reason: (play.reason + 1) % 3 }
+                : initialInventorPlay(config)
+            assert.equal(
+              evaluateActivityInteraction(definition, { kind: 'faisca_game', play: wrong }).result,
+              'not_yet',
+            )
+            closedChecks += 2
+          }
+        } else if (
+          definition.kind === 'faisca_game' &&
+          definition.config.mechanic === 'fin_construtor'
+        ) {
           const { solution, config } = definition
           assert(solution.mechanic === 'fin_construtor')
           assert.equal(config.tier ?? 'basico', library.slug.split('-').at(-1))

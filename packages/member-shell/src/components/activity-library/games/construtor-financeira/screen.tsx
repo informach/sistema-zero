@@ -3,19 +3,23 @@ import type {
   ConstructorPlay,
   FinanceTier,
 } from '@sistemazero/core/activity-games/construtor-financas'
+import type { InventorPlay } from '@sistemazero/core/activity-games/inventor-financas'
 import { lazy, type ReactNode, Suspense, useEffect, useRef } from 'react'
 import { registerLessonMedia, requestLessonMediaFocus } from '../../../../lib/lesson-media-focus'
 import { useNarracaoZappy } from '../../../use-narracao-zappy'
 
+export type FinanceEdition = FinanceTier | 'inventor'
+export type FinancePlay = ConstructorPlay | InventorPlay
 export type FinanceProgress = {
   done: Record<string, number>
-  draft: Record<string, { play: ConstructorPlay; feedback?: string | null }>
+  draft: Record<string, { play: FinancePlay; feedback?: string | null }>
   last: number
   rounds: Record<number, number>
 }
 export type FinanceReply = { passed: boolean; feedback?: string | null; marks?: readonly string[] }
 type Options = {
-  tier?: FinanceTier
+  tier?: FinanceEdition
+  attemptId?: string
   screen: 'map' | 'attempt' | 'field'
   extra?: ReactNode
   warning?: boolean
@@ -27,11 +31,11 @@ type Options = {
   open?: (game: number) => Promise<void> | void
   exit?: () => Promise<void> | void
   restart?: () => Promise<void>
-  onChange?: (play: ConstructorPlay) => void
+  onChange?: (play: FinancePlay) => void
   onRound?: (level: number) => void
   onHint?: (level: number) => void
-  save?: (level: number, play: ConstructorPlay) => Promise<void>
-  submit?: (level: number, play: ConstructorPlay) => Promise<FinanceReply>
+  save?: (level: number, play: FinancePlay) => Promise<void>
+  submit?: (level: number, play: FinancePlay) => Promise<FinanceReply>
 }
 export type FinanceHost = Options & { speak: (texts: string[]) => void; stop: () => void }
 const Screen = lazy(async () => {
@@ -62,7 +66,7 @@ const Screen = lazy(async () => {
         tier,
         game,
         level,
-        onChange: (p: ConstructorPlay) => latest.current.options.onChange?.(p),
+        onChange: (p: FinancePlay) => latest.current.options.onChange?.(p),
         speak: (texts: string[]) => {
           void requestLessonMediaFocus(owner)
           latest.current.voice.falar(texts)
@@ -95,8 +99,14 @@ const Screen = lazy(async () => {
       <dialog
         ref={dialog}
         aria-label={
-          'Educação financeira · Construtor · ' +
-          (tier === 'avancado' ? 'Avançado' : tier === 'intermediario' ? 'Intermediário' : 'Básico')
+          tier === 'inventor'
+            ? 'Educação financeira · Inventor · Básico'
+            : 'Educação financeira · Construtor · ' +
+              (tier === 'avancado'
+                ? 'Avançado'
+                : tier === 'intermediario'
+                  ? 'Intermediário'
+                  : 'Básico')
         }
         onCancel={(e) => e.preventDefault()}
         style={{
