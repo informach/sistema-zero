@@ -159,7 +159,7 @@ test('rodadas Faísca Avançado: as 39 rodadas passam, com as mecânicas novas e
     expect([mechanic, mechanics.has(mechanic)]).toEqual([mechanic, true])
 })
 
-test('rodadas do Explorador Básico: as do catálogo passam e o avaliador é o activity-interactions-v9', async () => {
+test('rodadas do Explorador Básico: as do catálogo passam e o avaliador é o activity-interactions-v10', async () => {
   const { EXPLORADOR_BASICO_ACTIVITIES } = await import(
     '@sistemazero/core/activity-games/catalog-explorador'
   )
@@ -169,7 +169,7 @@ test('rodadas do Explorador Básico: as do catálogo passam e o avaliador é o a
   )
   // As mecânicas do Explorador Básico existem desde o v8 e as do Intermediário desde o v9: a
   // evidência gravada leva o release de agora.
-  expect(ACTIVITY_INTERACTION_EVALUATOR_RELEASE).toBe('activity-interactions-v9')
+  expect(ACTIVITY_INTERACTION_EVALUATOR_RELEASE).toBe('activity-interactions-v10')
   const rounds = EXPLORADOR_BASICO_ACTIVITIES.flatMap((activity) => activity.rounds)
   expect(rounds.length).toBeGreaterThan(0)
   for (const round of rounds) {
@@ -188,12 +188,35 @@ test('rodadas do Explorador Básico: as do catálogo passam e o avaliador é o a
   }
 })
 
-test('rodadas do Explorador Intermediário: as do catálogo passam no avaliador do activity-interactions-v9', async () => {
+test('rodadas do Explorador Intermediário: as do catálogo passam no avaliador do activity-interactions-v10', async () => {
   const { EXPLORADOR_INTERMEDIARIO_ACTIVITIES } = await import(
     '@sistemazero/core/activity-games/catalog-explorador-intermediario'
   )
   const { isExploradorGame } = await import('@sistemazero/core/activity-games')
   const rounds = EXPLORADOR_INTERMEDIARIO_ACTIVITIES.flatMap((activity) => activity.rounds)
+  expect(rounds).toHaveLength(54)
+  for (const round of rounds) {
+    expect(isExploradorGame(round.config)).toBe(true)
+    const issues = activityInteractionAuthoringIssues(
+      content({
+        version: 1,
+        kind: 'faisca_game',
+        prompt: round.prompt,
+        hints: round.hints,
+        config: round.config,
+        solution: round.solution,
+      } as never),
+    )
+    expect([round.config.mechanic, issues]).toEqual([round.config.mechanic, []])
+  }
+})
+
+test('rodadas do Explorador Avançado: as do catálogo passam no avaliador do activity-interactions-v10', async () => {
+  const { EXPLORADOR_AVANCADO_ACTIVITIES } = await import(
+    '@sistemazero/core/activity-games/catalog-explorador-avancado'
+  )
+  const { isExploradorGame } = await import('@sistemazero/core/activity-games')
+  const rounds = EXPLORADOR_AVANCADO_ACTIVITIES.flatMap((activity) => activity.rounds)
   expect(rounds).toHaveLength(54)
   for (const round of rounds) {
     expect(isExploradorGame(round.config)).toBe(true)

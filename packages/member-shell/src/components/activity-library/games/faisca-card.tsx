@@ -2,6 +2,7 @@
 
 import {
   type ExploradorArrow,
+  type ExploradorBootDirection,
   type ExploradorShape,
   FAISCA_CARD_LETTERS,
   type FaiscaCardOption,
@@ -398,6 +399,10 @@ function OptionDrawing({
       return <FormaDrawing shape={option.shape} />
     case 'seta':
       return <SetaDrawing arrow={option.arrow} />
+    case 'caixa':
+      return <CaixaDrawing w={option.w} d={option.d} h={option.h} />
+    case 'bota':
+      return <BotaDrawing aponta={option.aponta} espelhada={option.espelhada} />
   }
 }
 
@@ -447,6 +452,75 @@ function SetaDrawing({ arrow }: Readonly<{ arrow: ExploradorArrow }>) {
     <svg viewBox="0 0 40 40" className="size-14" aria-hidden="true">
       <g transform={`rotate(${ARROW_ROTATION[arrow]} 20 20)`}>
         <path d="M6 17 H24 V9 L36 20 L24 31 V23 H6 Z" fill="#0ea5e9" />
+      </g>
+    </svg>
+  )
+}
+
+/**
+ * Explorador Avançado (V03): a caixa de cubinhos em perspectiva, largura × fundo × altura. Só
+ * desenha os cubinhos que aparecem (frente, lado direito e topo), como no canvas.
+ */
+function CaixaDrawing({ w, d, h }: Readonly<{ w: number; d: number; h: number }>) {
+  const s = 12
+  const dx = s * 0.5
+  const dy = s * 0.4
+  const width = w * s + d * dx + 2
+  const height = h * s + d * dy + 2
+  const face = (x: number, y: number) => `M${x} ${y} h${s} v${s} h${-s} Z`
+  const top = (x: number, y: number) => `M${x} ${y} l${dx} ${-dy} h${s} l${-dx} ${dy} Z`
+  const side = (x: number, y: number) => `M${x} ${y} l${dx} ${-dy} v${s} l${-dx} ${dy} Z`
+  const front: string[] = []
+  const tops: string[] = []
+  const sides: string[] = []
+  for (let k = 0; k < h; k++)
+    for (let i = 0; i < w; i++) front.push(face(1 + i * s, 1 + d * dy + (h - 1 - k) * s))
+  for (let j = 0; j < d; j++)
+    for (let i = 0; i < w; i++) tops.push(top(1 + i * s + j * dx, 1 + (d - j) * dy))
+  for (let k = 0; k < h; k++)
+    for (let j = 0; j < d; j++)
+      sides.push(side(1 + w * s + j * dx, 1 + (d - j) * dy + (h - 1 - k) * s))
+  return (
+    <svg
+      viewBox={`0 0 ${width} ${height}`}
+      className="h-16 w-auto max-w-full sm:h-20"
+      aria-hidden="true"
+    >
+      <path d={tops.join(' ')} fill="#fde7c4" stroke="#8a5a1f" strokeWidth={1} />
+      <path d={sides.join(' ')} fill="#e8c597" stroke="#8a5a1f" strokeWidth={1} />
+      <path d={front.join(' ')} fill="#f6d8ae" stroke="#8a5a1f" strokeWidth={1} />
+    </svg>
+  )
+}
+
+const BOOT_ROTATION: Record<ExploradorBootDirection, number> = {
+  direita: 0,
+  baixo: 90,
+  esquerda: 180,
+  cima: -90,
+}
+
+/**
+ * Explorador Avançado (V06): a bota com o bico para um lado. A espelhada passou pelo espelho em pé
+ * (o calcanhar troca de lado): desenha a bota virada de cabeça para baixo e depois gira.
+ */
+function BotaDrawing({
+  aponta,
+  espelhada,
+}: Readonly<{ aponta: ExploradorBootDirection; espelhada: boolean }>) {
+  return (
+    <svg viewBox="0 0 40 40" className="size-14" aria-hidden="true">
+      <g transform={`rotate(${BOOT_ROTATION[aponta]} 20 20)`}>
+        <g transform={espelhada ? 'translate(0 40) scale(1 -1)' : undefined}>
+          <path
+            d="M9 5 H20 V21 H29 Q35 21 35 27 V33 H9 Z"
+            fill="#db2777"
+            stroke="#0f1a33"
+            strokeWidth={2}
+            strokeLinejoin="round"
+          />
+          <path d="M9 30 H35" stroke="#0f1a33" strokeWidth={2} />
+        </g>
       </g>
     </svg>
   )

@@ -9,6 +9,7 @@ import { FAISCA_TRAILS } from '@sistemazero/core/activity-games'
 import { createFaiscaFinancasAvancadoManifest } from '@sistemazero/core/activity-games/catalog-decisoes'
 import { createFaiscaFinancasIntermediarioManifest } from '@sistemazero/core/activity-games/catalog-planejamento'
 import {
+  createExploradorAvancadoManifest,
   createExploradorBasicoManifest,
   createExploradorIntermediarioManifest,
   createFaiscaAvancadoManifest,
@@ -68,7 +69,7 @@ const sessions = new Map<
 // o Intermediário com `&nivel=intermediario` ou o Avançado com `&nivel=avancado`. `&rodada=3` abre
 // direto na rodada 3 (o cartão).
 // Os 18 jogos do Explorador Básico: `&perfil=explorador` (`?jogo=1` a `?jogo=18`); os do
-// Intermediário: `&perfil=explorador&nivel=intermediario`.
+// Intermediário: `&perfil=explorador&nivel=intermediario`; Avançado: `&perfil=explorador&nivel=avancado`.
 /** O manifesto do Explorador, enquanto os jogos chegam (sem nenhum, o manifesto não fecha). */
 function exploradorManifest(criar: () => ReturnType<typeof createExploradorBasicoManifest>) {
   try {
@@ -83,6 +84,7 @@ const faiscaManifests = {
   avancado: createFaiscaAvancadoManifest(),
   explorador: exploradorManifest(createExploradorBasicoManifest),
   'explorador-intermediario': exploradorManifest(createExploradorIntermediarioManifest),
+  'explorador-avancado': exploradorManifest(createExploradorAvancadoManifest),
   'financas-basico': createFaiscaFinancasBasicoManifest(),
   'financas-avancado': createFaiscaFinancasAvancadoManifest(),
   'financas-intermediario': createFaiscaFinancasIntermediarioManifest(),
@@ -90,7 +92,11 @@ const faiscaManifests = {
 const nivelDa = (url: URL): keyof typeof faiscaManifests => {
   const nivel = url.searchParams.get('nivel')
   if (url.searchParams.get('perfil') === 'explorador')
-    return nivel === 'intermediario' ? 'explorador-intermediario' : 'explorador'
+    return nivel === 'intermediario'
+      ? 'explorador-intermediario'
+      : nivel === 'avancado'
+        ? 'explorador-avancado'
+        : 'explorador'
   return nivel === 'intermediario' ||
     nivel === 'avancado' ||
     nivel === 'financas-basico' ||
@@ -106,7 +112,9 @@ const trilhaDa = (nivel: keyof typeof faiscaManifests) =>
       ? trail.perfil === 'explorador' && trail.level === 'basico'
       : nivel === 'explorador-intermediario'
         ? trail.perfil === 'explorador' && trail.level === 'intermediario'
-        : trail.perfil === 'faisca' && trail.level === nivel,
+        : nivel === 'explorador-avancado'
+          ? trail.perfil === 'explorador' && trail.level === 'avancado'
+          : trail.perfil === 'faisca' && trail.level === nivel,
   )
 const paradasDo = (nivel: keyof typeof faiscaManifests) => trilhaDa(nivel)?.stops.length ?? 13
 function faiscaPublication(number: number, nivel: keyof typeof faiscaManifests = 'basico') {
@@ -115,7 +123,9 @@ function faiscaPublication(number: number, nivel: keyof typeof faiscaManifests =
   // Pela chave (`….NN`): no Explorador, os jogos podem chegar fora de ordem.
   const suffix = `.${String(number).padStart(2, '0')}`
   const entry =
-    nivel === 'explorador' || nivel === 'explorador-intermediario'
+    nivel === 'explorador' ||
+    nivel === 'explorador-intermediario' ||
+    nivel === 'explorador-avancado'
       ? faiscaManifest.activities.find((item) => item.key.endsWith(suffix))
       : faiscaManifest.activities[number - 1]
   if (!entry) return null

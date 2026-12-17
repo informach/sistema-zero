@@ -442,3 +442,258 @@ export const EXPLORADOR_INTERMEDIARIO_PAGINAS: Readonly<Record<number, FaiscaPag
     observar: ['Lembra da condição “par” depois de achar o maior?', 'Põe zero na frente do menor?'],
   },
 }
+
+/**
+ * Explorador · Avançado (canvas “Matemática · Explorador · Avançado”): a ideia vale sempre. Cada
+ * rodada marca o seu passo (prova, contraexemplo, vale sempre ou inventar) e várias pedem o porquê
+ * em três cartões.
+ */
+export const EXPLORADOR_AVANCADO_PAGINAS: Readonly<Record<number, FaiscaPagina>> = {
+  1: {
+    fala: 'Com 0, 5 e 6, quantos números dá para formar? Hoje você vai provar que não falta nenhum!',
+    rodadas: ['Prove que acabou', 'Vale sempre?', 'Cartão A–E'],
+    ajudar: [
+      'Com três cartas de baralho (uma delas o 0), formem juntos todos os números e arrumem pela carta da frente.',
+      'Na hora do porquê, deixe a criança escolher sozinha; se errar, leiam a frase de novo e olhem o material juntos.',
+      'A Dica ajuda sem dar a resposta; usar a Dica fica registrado como ajuda.',
+    ],
+    observar: [
+      'Organiza pela carta da frente ou tenta ao acaso?',
+      'Escolhe o porquê da árvore ou “tentei muito”?',
+      'Faz as trocas em cascata sozinha?',
+    ],
+  },
+  2: {
+    fala: 'Invente o seu colar! Depois descubra a conta 20 sem montar até lá.',
+    rodadas: ['Invente o seu', 'Preveja o longe', 'Cartão A–E'],
+    ajudar: [
+      'Façam um colar com feijões de duas cores e escondam um pedaço: qual é a conta 30?',
+      'Na hora do porquê, deixe a criança escolher sozinha; se errar, leiam a frase de novo e olhem o material juntos.',
+      'A Dica ajuda sem dar a resposta; usar a Dica fica registrado como ajuda.',
+    ],
+    observar: [
+      'Inventa um bloco que se vê (cores diferentes)?',
+      'Conta de 3 em 3 ou monta tudo?',
+      'Prevê o 60 sem montar?',
+    ],
+  },
+  3: {
+    fala: 'Quantos cubos precisa para essa vista? O Dedé acha que sabe. Será?',
+    rodadas: ['Vale sempre?', 'Invente o seu', 'Cartão A–E'],
+    ajudar: [
+      'Com blocos ou caixinhas: montem uma torre que, de frente, pareça 2 e 2 usando o menor número de peças.',
+      'Na hora do porquê, deixe a criança escolher sozinha; se errar, leiam a frase de novo e olhem o material juntos.',
+      'A Dica ajuda sem dar a resposta; usar a Dica fica registrado como ajuda.',
+    ],
+    observar: [
+      'Aceita a frase do Dedé sem testar?',
+      'Entende que uma torre esconde a casa vazia atrás?',
+      'Tira os cubos que não aparecem?',
+    ],
+  },
+  4: {
+    fala: 'Na fila, quem é contado duas vezes? Depois você inventa um problema.',
+    rodadas: ['Vale sempre?', 'Invente o seu', 'Cartão A–E'],
+    ajudar: [
+      'Em fila no corredor: “Você é a 3ª daqui e a 4ª de lá. Quantos somos?”. Depois a criança inventa uma pergunta para vocês.',
+      'Na hora do porquê, deixe a criança escolher sozinha; se errar, leiam a frase de novo e olhem o material juntos.',
+      'A Dica ajuda sem dar a resposta; usar a Dica fica registrado como ajuda.',
+    ],
+    observar: [
+      'Soma as duas posições?',
+      'Escolhe “contada duas vezes”?',
+      'No problema inventado, ajusta o número até dar 8?',
+    ],
+  },
+  5: {
+    fala: 'Duas medidas diferentes da mesma mesa: alguém errou? Vamos medir!',
+    rodadas: ['Vale sempre?', 'Invente o seu', 'Cartão A–E'],
+    ajudar: [
+      'Meçam a mesma mesa com palmos de cada pessoa da casa e comparem os números.',
+      'Na hora do porquê, deixe a criança escolher sozinha; se errar, leiam a frase de novo e olhem o material juntos.',
+      'A Dica ajuda sem dar a resposta; usar a Dica fica registrado como ajuda.',
+    ],
+    observar: [
+      'Acha que número diferente é erro?',
+      'Encosta as peças sem espaço?',
+      'Testa as peças contando de 20 em 20?',
+    ],
+  },
+  6: {
+    fala: 'Girar e espelhar a bota: a ordem muda o resultado? Descubra!',
+    rodadas: ['Vale sempre?', 'Preveja o longe', 'Cartão A–E'],
+    ajudar: [
+      'Com um sapato de verdade e um espelho: girem e espelhem em ordens diferentes e comparem.',
+      'Na hora do porquê, deixe a criança escolher sozinha; se errar, leiam a frase de novo e olhem o material juntos.',
+      'A Dica ajuda sem dar a resposta; usar a Dica fica registrado como ajuda.',
+    ],
+    observar: [
+      'Faz os dois caminhos antes de decidir?',
+      'Entende que um caso basta?',
+      'Usa o ciclo de 4 para o 100?',
+    ],
+  },
+  7: {
+    fala: 'Códigos de duas letras sem repetir: como saber que não falta nenhum?',
+    rodadas: ['Prove que acabou', 'Preveja o longe', 'Cartão A–E'],
+    ajudar: [
+      'Inventem senhas de duas letras com as iniciais da família. Quantas dá para fazer sem repetir letra?',
+      'Na hora do porquê, deixe a criança escolher sozinha; se errar, leiam a frase de novo e olhem o material juntos.',
+      'A Dica ajuda sem dar a resposta; usar a Dica fica registrado como ajuda.',
+    ],
+    observar: [
+      'Organiza pela primeira letra?',
+      'Diz “4 vezes 4” esquecendo que não repete?',
+      'Vê que sem ordem é a metade?',
+    ],
+  },
+  8: {
+    fala: 'Nivelar as torres ou pegar a do meio? Uma planta enorme vai aparecer!',
+    rodadas: ['Vale sempre?', 'Preveja o longe', 'Cartão A–E'],
+    ajudar: [
+      'Com pilhas de moedas de alturas diferentes: deixem todas iguais (nivelar) e depois achem a do meio.',
+      'Na hora do porquê, deixe a criança escolher sozinha; se errar, leiam a frase de novo e olhem o material juntos.',
+      'A Dica ajuda sem dar a resposta; usar a Dica fica registrado como ajuda.',
+    ],
+    observar: [
+      'Nivela passando um cubo de cada vez?',
+      'Confunde a nivelada com a do meio?',
+      'Prevê o 115 sem calcular?',
+    ],
+  },
+  9: {
+    fala: 'Um pote tem o triplo do outro. Passar 5 sempre deixa iguais?',
+    rodadas: ['Vale sempre?', 'Preveja o longe', 'Cartão A–E'],
+    ajudar: [
+      'Dois potes de botões, um com o triplo do outro: passem alguns e vejam quando ficam iguais.',
+      'Na hora do porquê, deixe a criança escolher sozinha; se errar, leiam a frase de novo e olhem o material juntos.',
+      'A Dica ajuda sem dar a resposta; usar a Dica fica registrado como ajuda.',
+    ],
+    observar: [
+      'Testa um caso antes de aceitar a frase?',
+      'Vê que a barra vale o que passou?',
+      'Usa a regra para o 6?',
+    ],
+  },
+  10: {
+    fala: 'Quantos caminhos passam pela praça? Combine os jeitos de chegar e de sair.',
+    rodadas: ['Prove que acabou', 'Preveja o longe', 'Cartão A–E'],
+    ajudar: [
+      'No mapa do bairro, contem os jeitos de ir à padaria passando pela praça.',
+      'Na hora do porquê, deixe a criança escolher sozinha; se errar, leiam a frase de novo e olhem o material juntos.',
+      'A Dica ajuda sem dar a resposta; usar a Dica fica registrado como ajuda.',
+    ],
+    observar: [
+      'Soma as chegadas e as saídas em vez de combinar?',
+      'Preenche as esquinas na ordem?',
+      'Tira os que passam do total?',
+    ],
+  },
+  11: {
+    fala: 'O triângulo é metade do retângulo? E o triângulo torto?',
+    rodadas: ['Prove que acabou', 'Vale sempre?', 'Cartão A–E'],
+    ajudar: [
+      'Recortem um retângulo de papel na diagonal e encaixem as duas partes. Depois um triângulo torto.',
+      'Na hora do porquê, deixe a criança escolher sozinha; se errar, leiam a frase de novo e olhem o material juntos.',
+      'A Dica ajuda sem dar a resposta; usar a Dica fica registrado como ajuda.',
+    ],
+    observar: [
+      'Conta só quadradinhos inteiros?',
+      'Encaixa as duas metades?',
+      'Acredita que “torto” muda a área?',
+    ],
+  },
+  12: {
+    fala: 'O sino toca 7 vezes: quanto tempo passa? Conte os espaços!',
+    rodadas: ['Vale sempre?', 'Preveja o longe', 'Cartão A–E'],
+    ajudar: [
+      'Batam palmas: 5 palmas têm quantos espacinhos? E 10? Contem juntos.',
+      'Na hora do porquê, deixe a criança escolher sozinha; se errar, leiam a frase de novo e olhem o material juntos.',
+      'A Dica ajuda sem dar a resposta; usar a Dica fica registrado como ajuda.',
+    ],
+    observar: ['Conta toques ou espaços?', 'Usa a tabela para o 100?', 'Multiplica direto?'],
+  },
+  13: {
+    fala: 'Quantas bolinhas garantem 3 numa caixa? Hoje você faz o papel do Azar!',
+    rodadas: ['Vale sempre?', 'Preveja o longe', 'Cartão A–E'],
+    ajudar: [
+      'Com meias de cores ou tampinhas em potes: quantas pôr para garantir 3 no mesmo pote?',
+      'Na hora do porquê, deixe a criança escolher sozinha; se errar, leiam a frase de novo e olhem o material juntos.',
+      'A Dica ajuda sem dar a resposta; usar a Dica fica registrado como ajuda.',
+    ],
+    observar: [
+      'Faz o papel do Azar espalhando?',
+      'Entende que uma a menos não garante?',
+      'Generaliza “pior caso mais um”?',
+    ],
+  },
+  14: {
+    fala: 'Patas, cartões e idades: prove que só uma resposta serve.',
+    rodadas: ['Prove que acabou', 'Vale sempre?', 'Cartão A–E'],
+    ajudar: [
+      'Brinquem de “verdade ou não”: “todo mundo aqui usa óculos”. Basta uma pessoa para derrubar?',
+      'Na hora do porquê, deixe a criança escolher sozinha; se errar, leiam a frase de novo e olhem o material juntos.',
+      'A Dica ajuda sem dar a resposta; usar a Dica fica registrado como ajuda.',
+    ],
+    observar: [
+      'Testa ao acaso ou de um em um?',
+      'Procura entre os círculos?',
+      'Acha que precisa que todos sejam lisos?',
+    ],
+  },
+  15: {
+    fala: 'Pode sobrar 3 balas repartindo de 3 em 3? Descubra qual resto pode.',
+    rodadas: ['Vale sempre?', 'Prove que acabou', 'Cartão A–E'],
+    ajudar: [
+      'Repartam balas em saquinhos de 4 e vejam quais sobras aparecem. Sobrar 4 pode?',
+      'Na hora do porquê, deixe a criança escolher sozinha; se errar, leiam a frase de novo e olhem o material juntos.',
+      'A Dica ajuda sem dar a resposta; usar a Dica fica registrado como ajuda.',
+    ],
+    observar: [
+      'Aceita o resto igual ao grupo?',
+      'Muda o total de um em um?',
+      'Explica por que o 5 vira grupo?',
+    ],
+  },
+  16: {
+    fala: 'Medida grande, número pequeno: qual jarra é maior de verdade?',
+    rodadas: ['Preveja o longe', 'Vale sempre?', 'Cartão A–E'],
+    ajudar: [
+      'Encham uma garrafa com copinhos e depois com canecas. Qual número é maior? Por quê?',
+      'Na hora do porquê, deixe a criança escolher sozinha; se errar, leiam a frase de novo e olhem o material juntos.',
+      'A Dica ajuda sem dar a resposta; usar a Dica fica registrado como ajuda.',
+    ],
+    observar: [
+      'Acha que 8 medidas é mais que 5 medidas sem olhar o tamanho?',
+      'Usa a troca para o 10?',
+    ],
+  },
+  17: {
+    fala: 'De 28 de abril a 3 de maio: quantos dias? Conte os pulos!',
+    rodadas: ['Vale sempre?', 'Preveja o longe', 'Cartão A–E'],
+    ajudar: [
+      'No calendário da cozinha: “Faltam quantos dias para o aniversário?”. Contem os pulos juntos.',
+      'Na hora do porquê, deixe a criança escolher sozinha; se errar, leiam a frase de novo e olhem o material juntos.',
+      'A Dica ajuda sem dar a resposta; usar a Dica fica registrado como ajuda.',
+    ],
+    observar: [
+      'Conta as datas ou os pulos?',
+      'Lembra que abril tem 30?',
+      'Para no fim do mês antes de seguir?',
+    ],
+  },
+  18: {
+    fala: 'Qual retângulo tem o menor contorno? Prove que não tem outro menor.',
+    rodadas: ['Prove que acabou', 'Vale sempre?', 'Cartão A–E'],
+    ajudar: [
+      'Com 12 tampinhas ou quadrados de papel, montem todos os retângulos e contem os contornos com palitos.',
+      'Na hora do porquê, deixe a criança escolher sozinha; se errar, leiam a frase de novo e olhem o material juntos.',
+      'A Dica ajuda sem dar a resposta; usar a Dica fica registrado como ajuda.',
+    ],
+    observar: [
+      'Para no primeiro que acha?',
+      'Testa larguras em ordem?',
+      'Acredita que tirar sempre diminui?',
+    ],
+  },
+}

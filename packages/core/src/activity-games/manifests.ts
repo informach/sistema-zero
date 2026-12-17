@@ -12,6 +12,7 @@ import {
 import { FAISCA_BASICO_ACTIVITIES, type FaiscaCatalogActivity } from './catalog'
 import { FAISCA_AVANCADO_ACTIVITIES } from './catalog-avancado'
 import { EXPLORADOR_BASICO_ACTIVITIES } from './catalog-explorador'
+import { EXPLORADOR_AVANCADO_ACTIVITIES } from './catalog-explorador-avancado'
 import { EXPLORADOR_INTERMEDIARIO_ACTIVITIES } from './catalog-explorador-intermediario'
 import { FAISCA_INTERMEDIARIO_ACTIVITIES } from './catalog-intermediario'
 import { faiscaPagina } from './paginas'
@@ -811,6 +812,145 @@ export function createExploradorIntermediarioManifest(): ActivityManifest {
     },
     activities: EXPLORADOR_INTERMEDIARIO_ACTIVITIES.map((activity) =>
       faiscaActivityEntry(activity, EXPLORADOR_INTERMEDIARIO),
+    ),
+  })
+}
+
+/**
+ * Orientação da equipe do Explorador · Avançado (canvas “Matemática · Explorador · Avançado”): as
+ * rodadas com o passo de cada uma (prova, contraexemplo, vale sempre ou inventar), o objetivo
+ * olímpico e o que observar.
+ */
+const TEAM_EXPLORADOR_AVANCADO: Record<number, readonly [string, string, string]> = {
+  1: [
+    'A ideia vale sempre: contar com organização prova que não falta nenhum; a troca de 10 por 1 vale em qualquer casa. R1 objeto (prova): Com 0, 5 e 6, forma os 4 números de três algarismos na árvore e escolhe por que não falta nenhum. R2 desenho (contraexemplo): O Dedé diz que somar 1 só muda a unidade. Em 1 099 + 1 ela faz as trocas em cascata e chega a 1 100. R3 cartão (prova): Com 0, 3 e 4, quantos números de três algarismos? → 4.',
+    'Objetivo olímpico: Contagem organizada com o zero; valor posicional com troca até o milhar.',
+    'Observe: Organiza pela carta da frente ou tenta ao acaso? Escolhe o porquê da árvore ou "tentei muito"? Faz as trocas em cascata sozinha?',
+  ],
+  2: [
+    'A ideia vale sempre: num bloco que se repete, a posição longe sai dos blocos inteiros e do que sobra, para qualquer colar. R1 objeto (inventar): Inventa o próprio bloco de 3 contas e descobre a 20ª sem montar: 6 blocos e sobram 2. R2 desenho (vale sempre): A posição 21 é quadrado: marca o 24 e prevê o 60, porque de 3 em 3 o bloco volta. R3 cartão (vale sempre): A 22 é estrela: qual destas também é? 23, 24, 25, 26, 27 → 25.',
+    'Objetivo olímpico: Posição numa sequência periódica; resto zero é o último do bloco.',
+    'Observe: Inventa um bloco que se vê (cores diferentes)? Conta de 3 em 3 ou monta tudo? Prevê o 60 sem montar?',
+  ],
+  3: [
+    'A ideia vale sempre: a vista não conta os cubos escondidos; o mínimo é a soma das torres que aparecem. R1 objeto (contraexemplo): O Dedé diz que as vistas 2 e 2 precisam de 8 cubos. Ela monta com 4, duas torres em cantos opostos. R2 desenho (inventar): Inventa uma construção com a vista de frente 1, 3, 2 usando o menor número de cubos: 6. R3 cartão (inventar): As peças de 3, 2, 2 e 1 cubinhos enchem qual caixa? → a de 8 (2 × 2 × 2).',
+    'Objetivo olímpico: Vistas de construções com cubos; mínimo e máximo de cubos (Canguru P).',
+    'Observe: Aceita a frase do Dedé sem testar? Entende que uma torre esconde a casa vazia atrás? Tira os cubos que não aparecem?',
+  ],
+  4: [
+    'A ideia vale sempre: quem está nas duas contagens entra uma vez só; uma história inventada precisa dar a resposta pedida. R1 objeto (contraexemplo): A Debinha é a 5ª da esquerda e a 7ª da direita. O Dedé diz 12; ela monta a fila e acha 11. R2 desenho (inventar): Inventa dois problemas diferentes (pratos, carro ou caixa) cuja resposta seja 8. R3 cartão (vale sempre): O Téo é o 6º da esquerda e o 4º da direita: quantos na fila? → 9.',
+    'Objetivo olímpico: Fila contada pelos dois lados (a pessoa contada duas vezes).',
+    'Observe: Soma as duas posições? Escolhe "contada duas vezes"? No problema inventado, ajusta o número até dar 8?',
+  ],
+  5: [
+    'A ideia vale sempre: a mesma coisa medida com unidades diferentes dá números diferentes, e os dois podem estar certos. R1 objeto (contraexemplo): Mesa de 120 cm: 12 peças de 10 e 8 peças de 15. O Dedé diz que alguém errou; ela mede e mostra que não. R2 desenho (inventar): Inventa duas peças que medem a mesa sem sobrar (20 e 30, ou 40) e vê por que 25 e 35 não dão. R3 cartão (vale sempre): A porta tem 8 palmos do Dedé; o palmo do pai é o dobro. Quantos palmos do pai? → 4.',
+    'Objetivo olímpico: Unidades não padronizadas; relação inversa entre unidade e medida.',
+    'Observe: Acha que número diferente é erro? Encosta as peças sem espaço? Testa as peças contando de 20 em 20?',
+  ],
+  6: [
+    'A ideia vale sempre: girar e espelhar: a ordem pode mudar o resultado (um caso mostra); 4 quartos de volta fecham um ciclo. R1 objeto (contraexemplo): A Debinha diz que a ordem não importa. Ela gira e espelha a bota nos dois caminhos: bico para baixo e para cima. R2 desenho (vale sempre): O robô repete "anda 2, vira à direita": 4 repetições fecham o quadrado, então 100 voltam ao começo. R3 cartão (contraexemplo): Bota para a direita: gira e espelha. Como fica? → bico para baixo, espelhada.',
+    'Objetivo olímpico: Giros e espelhamentos de uma figura; posição depois de muitas repetições.',
+    'Observe: Faz os dois caminhos antes de decidir? Entende que um caso basta? Usa o ciclo de 4 para o 100?',
+  ],
+  7: [
+    'A ideia vale sempre: para cada letra na frente há as outras atrás (4 × 3); sem ordem, cada dupla aparece duas vezes. R1 objeto (prova): Com A, B, C e D, enche a tabela dos 12 códigos (a diagonal é proibida) e escolhe por que são 12. R2 desenho (vale sempre): Liga AB com BA: 12 códigos são 6 duplas. Com 5 letras, 20 códigos → 10 duplas. R3 cartão (prova): Com 5 letras, quantos códigos de duas letras diferentes? → 20.',
+    'Objetivo olímpico: Contagem de pares ordenados e não ordenados.',
+    'Observe: Organiza pela primeira letra? Diz "4 vezes 4" esquecendo que não repete? Vê que sem ordem é a metade?',
+  ],
+  8: [
+    'A ideia vale sempre: uma medida muito grande puxa a nivelada e quase não mexe na do meio. R1 objeto (contraexemplo): Nivela as torres 5, 7 e 12 (8). A de 12 vira 36: a nivelada vai a 16 e a do meio fica 7. R2 desenho (vale sempre): A maior coluna cresce de 10 em 10 e a do meio não sai do 9. Com 115? → 9. R3 cartão (vale sempre): Notas 6, 8, 10, 12 e 39: a do meio? → 10.',
+    'Objetivo olímpico: Medidas de centro (para a equipe: média e mediana).',
+    'Observe: Nivela passando um cubo de cada vez? Confunde a nivelada com a do meio? Prevê o 115 sem calcular?',
+  ],
+  9: [
+    'A ideia vale sempre: se a maior tem o triplo e passar algumas deixa iguais, a menor tem exatamente as que passaram. R1 objeto (contraexemplo): A Debinha diz que passar 5 sempre iguala. Ela acha um caso que não dá (4 e 12) e o único que dá (5 e 15). R2 desenho (vale sempre): Nas barras, passar uma barra iguala: a barra vale o que passou. Passando 6: Debinha 6, Dedé 18. R3 cartão (vale sempre): Passando 2, ficam iguais: quantas no maior? → 6.',
+    'Objetivo olímpico: Problemas de transferência com razão (sem álgebra: barras).',
+    'Observe: Testa um caso antes de aceitar a frase? Vê que a barra vale o que passou? Usa a regra para o 6?',
+  ],
+  10: [
+    'A ideia vale sempre: os caminhos por um ponto combinam os jeitos de chegar com os de sair; os que evitam são o total menos esses. R1 objeto (prova): Malha 2 × 2: acha os 4 caminhos pela praça no álbum (2 chegadas × 2 saídas). R2 desenho (vale sempre): Malha 4 × 2: soma as esquinas até 15; passam 4 × 2 = 8; evitam 7. R3 cartão (prova): Malha 3 × 2: quantos passam pela praça? → 6.',
+    'Objetivo olímpico: Caminhos em malha (Canguru P), princípio multiplicativo.',
+    'Observe: Soma as chegadas e as saídas em vez de combinar? Preenche as esquinas na ordem? Tira os que passam do total?',
+  ],
+  11: [
+    'A ideia vale sempre: o triângulo com a mesma base e altura de um retângulo tem metade da área, reto ou torto. R1 objeto (prova): Corta o retângulo 4 × 3 na diagonal e encaixa um triângulo no outro: cada um tem 6. R2 desenho (contraexemplo): O Dedé diz que o triângulo torto tem outra área. Ela corta pela ponta, vira as metades e mostra 6. R3 cartão (vale sempre): Retângulo de 20 quadradinhos: o triângulo de mesma base e altura? → 10.',
+    'Objetivo olímpico: Área por decomposição e composição.',
+    'Observe: Conta só quadradinhos inteiros? Encaixa as duas metades? Acredita que "torto" muda a área?',
+  ],
+  12: [
+    'A ideia vale sempre: entre N toques há N − 1 intervalos, com 7, com 8 ou com 100. R1 objeto (contraexemplo): O Dedé diz 7 × 3 = 21 segundos. Ela toca o sino 7 vezes, conta 6 intervalos e acha 18. R2 desenho (vale sempre): Na tabela, os intervalos são sempre um a menos: 100 toques → 99; 8 toques de 4 em 4 → 28. R3 cartão (vale sempre): 5 toques, 6 segundos entre eles: quanto tempo? → 24.',
+    'Objetivo olímpico: Problema da cerca e dos postes (intervalos e pontos).',
+    'Observe: Conta toques ou espaços? Usa a tabela para o 100? Multiplica direto?',
+  ],
+  13: [
+    'A ideia vale sempre: para garantir N numa mesma caixa, encha todas com N − 1 e ponha mais uma. R1 objeto (contraexemplo): O Dedé diz que 10 bolinhas garantem 3 numa de 5 caixas. Ela espalha 10 com 2 em cada; a 11ª garante. R2 desenho (vale sempre): Enche o pior caso: 6 caixas com 3 → 19 para garantir 4; 3 caixas com 5 → 16 para garantir 6. R3 cartão (prova): 2 caixas, garantir 5 numa delas: quantas bolinhas? → 9.',
+    'Objetivo olímpico: Princípio das gavetas.',
+    'Observe: Faz o papel do Azar espalhando? Entende que uma a menos não garante? Generaliza "pior caso mais um"?',
+  ],
+  14: [
+    'A ideia vale sempre: tentar com organização mostra que só uma resposta serve; para derrubar um "todo", basta um caso. R1 objeto (prova): 5 animais e 14 patas: acha 2 cachorros e a tabela mostra que só esse dá (de 2 em 2 patas). R2 desenho (contraexemplo): A Debinha diz "todo triângulo é listrado". Ela vira os cartões e acha um triângulo liso. R3 cartão (prova): Irmãos com 12 anos juntos, um 4 a mais: o mais novo? → 4.',
+    'Objetivo olímpico: Problemas de tentativa organizada; lógica com "todo" e "algum".',
+    'Observe: Testa ao acaso ou de um em um? Procura entre os círculos? Acha que precisa que todos sejam lisos?',
+  ],
+  15: [
+    'A ideia vale sempre: repartindo em grupos de N, sobra sempre menos que N; se sobram N, dá mais um grupo. R1 objeto (contraexemplo): O Dedé diz "4 pratos de 3 e sobram 3, terminei". Ela faz o 5º prato com as soltas. R2 desenho (prova): Grupos de 5: guarda os restos 0, 1, 2, 3 e 4 e vê que o 5 nunca sobra. R3 cartão (vale sempre): Em grupos de 6, qual resto pode sobrar? 6, 7, 5, 8, 12 → 5.',
+    'Objetivo olímpico: Divisão com resto (interpretar o resto).',
+    'Observe: Aceita o resto igual ao grupo? Muda o total de um em um? Explica por que o 5 vira grupo?',
+  ],
+  16: [
+    'A ideia vale sempre: se 1 grande vale 2 pequenos, qualquer medida em grandes dobra em pequenos; mais medidas não quer dizer maior. R1 objeto (vale sempre): A fita mede 12 pequenos e 6 grandes: 1 grande = 2 pequenos; uma fita de 10 grandes mede 20 pequenos. R2 desenho (contraexemplo): A Debinha diz que a jarra com mais medidas é a maior. 8 copinhos contra 5 canecas (15 copinhos). R3 cartão (vale sempre): 6 pesos de 100 g equilibram o pacote. Quantos de 200 g? → 3.',
+    'Objetivo olímpico: Mudança de unidade; comparar com a mesma unidade.',
+    'Observe: Acha que 8 medidas é mais que 5 medidas sem olhar o tamanho? Usa a troca para o 10?',
+  ],
+  17: [
+    'A ideia vale sempre: os dias que passam são os pulos entre as datas; virando o mês, complete o mês primeiro. R1 objeto (contraexemplo): O Dedé diz 6 dias de 28 de abril a 3 de maio. Ela pula no calendário: 5 pulos. R2 desenho (vale sempre): De 27 de maio a 4 de junho: 4 até o fim de maio e mais 4 → 8 dias. R3 cartão (vale sempre): De 29 de abril a 2 de maio: quantos dias? → 3.',
+    'Objetivo olímpico: Duração entre datas com virada de mês.',
+    'Observe: Conta as datas ou os pulos? Lembra que abril tem 30? Para no fim do mês antes de seguir?',
+  ],
+  18: [
+    'A ideia vale sempre: para saber que é o menor, é preciso olhar todos; tirar um pedaço nem sempre diminui o contorno. R1 objeto (prova): Com 18 quadradinhos, guarda 1 × 18, 2 × 9 e 3 × 6 e prova que o 3 × 6 (contorno 18) é o menor. R2 desenho (contraexemplo): O Dedé diz que tirar um quadradinho sempre diminui o contorno. Ela tira um do canto: continua 14. R3 cartão (prova): Com 12 quadradinhos, quantos retângulos diferentes? → 3.',
+    'Objetivo olímpico: Otimização com verificação de todos os casos.',
+    'Observe: Para no primeiro que acha? Testa larguras em ordem? Acredita que tirar sempre diminui?',
+  ],
+}
+
+const EXPLORADOR_AVANCADO: Level = {
+  perfil: EXPLORADOR_BASICO.perfil,
+  difficulty: 'advanced',
+  team: TEAM_EXPLORADOR_AVANCADO,
+  rationale:
+    'A ideia vale sempre: a criança prova que não falta nenhum (ou que não existe menor), derruba com um caso uma frase geral do Dedé ou da Debinha, prevê um caso longe sem montar tudo ou inventa um caso que cumpre a regra, e escolhe o porquê entre três cartões, que o material confirma. A rodada 1 mexe nas peças, a 2 mostra o mesmo problema desenhado e a 3 é o cartão de desafio com cinco alternativas, no formato das olimpíadas.',
+  prerequisites: (activity) => {
+    const intermediario = EXPLORADOR_INTERMEDIARIO_ACTIVITIES.find(
+      (item) => item.number === activity.number,
+    )
+    return intermediario
+      ? [`O jogo do Intermediário da mesma aula: “${intermediario.title}”.`]
+      : ['A aula do curso “Detetives dos números e das formas”.']
+  },
+  supports:
+    'Voz do Zappy, frases curtas, números em algarismos (sem teclado), o porquê em três cartões lidos em voz alta (no lugar da explicação escrita), cartão com cinco alternativas, brinquedo para testar, alternativa por toque para todo arraste e telas próprias para o celular em pé.',
+}
+
+export const EXPLORADOR_AVANCADO_LIBRARY_KEY = 'matematica-explorador-avancado'
+export const EXPLORADOR_AVANCADO_CONTENT_VERSION = 2
+
+export function createExploradorAvancadoManifest(): ActivityManifest {
+  return ActivityManifestSchema.parse({
+    schemaVersion: 1,
+    kind: 'library',
+    sourceNamespace: FAISCA_BASICO_NAMESPACE,
+    key: EXPLORADOR_AVANCADO_LIBRARY_KEY,
+    contentVersion: EXPLORADOR_AVANCADO_CONTENT_VERSION,
+    library: {
+      slug: EXPLORADOR_AVANCADO_LIBRARY_KEY,
+      title: 'Matemática · Explorador · Avançado',
+      description:
+        '18 jogos para 7 e 8 anos, um por aula do curso “Detetives dos números e das formas”, com três rodadas cada. A ideia vale sempre: provar que não falta nenhum, derrubar com um caso a frase do Dedé, prever o caso longe e inventar o seu, escolhendo o porquê entre três cartões. Números com o zero e até o milhar, padrões, vistas com menos cubos, filas, medidas, giros e espelhos, códigos, a do meio e a nivelada, o triplo, caminhos pela praça, a metade do retângulo, toques e intervalos, o pior caso, pistas, o resto, unidades, dias e datas e o menor contorno. O jogo confere sozinho, com a voz do Zappy e sem teclado.',
+      curriculumFramework: null,
+    },
+    activities: EXPLORADOR_AVANCADO_ACTIVITIES.map((activity) =>
+      faiscaActivityEntry(activity, EXPLORADOR_AVANCADO),
     ),
   })
 }

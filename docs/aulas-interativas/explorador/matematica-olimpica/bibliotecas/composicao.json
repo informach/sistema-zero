@@ -189,210 +189,92 @@
     "id": "matematica-explorador-avancado",
     "faixa": "explorador",
     "dificuldade": "advanced",
-    "existentes": 4,
-    "novas": 44,
+    "existentes": 0,
+    "novas": 18,
     "atividades": [
       {
-        "namespace": "informach.missao-saber.acervo",
-        "key": "investigacao.problemas-com-desenho"
-      },
-      {
-        "namespace": "informach.missao-saber.acervo",
-        "key": "investigacao.sequencias-iniciais"
-      },
-      {
-        "namespace": "informach.missao-saber.acervo",
-        "key": "problemas-com-desenho-4"
-      },
-      {
-        "namespace": "informach.missao-saber.laboratorios",
-        "key": "laboratorio.l01.duas-quantidades"
+        "namespace": "sistemazero.matematica.olimpica",
+        "key": "mo.explorador.jogo.advanced.01"
       },
       {
         "namespace": "sistemazero.matematica.olimpica",
-        "key": "mo.explorador.decimal.advanced.1"
+        "key": "mo.explorador.jogo.advanced.02"
       },
       {
         "namespace": "sistemazero.matematica.olimpica",
-        "key": "mo.explorador.decimal.advanced.2"
+        "key": "mo.explorador.jogo.advanced.03"
       },
       {
         "namespace": "sistemazero.matematica.olimpica",
-        "key": "mo.explorador.decimal.advanced.3"
+        "key": "mo.explorador.jogo.advanced.04"
       },
       {
         "namespace": "sistemazero.matematica.olimpica",
-        "key": "mo.explorador.decimal.advanced.4"
+        "key": "mo.explorador.jogo.advanced.05"
       },
       {
         "namespace": "sistemazero.matematica.olimpica",
-        "key": "mo.explorador.igualdade.advanced.1"
+        "key": "mo.explorador.jogo.advanced.06"
       },
       {
         "namespace": "sistemazero.matematica.olimpica",
-        "key": "mo.explorador.igualdade.advanced.2"
+        "key": "mo.explorador.jogo.advanced.07"
       },
       {
         "namespace": "sistemazero.matematica.olimpica",
-        "key": "mo.explorador.igualdade.advanced.3"
+        "key": "mo.explorador.jogo.advanced.08"
       },
       {
         "namespace": "sistemazero.matematica.olimpica",
-        "key": "mo.explorador.igualdade.advanced.4"
+        "key": "mo.explorador.jogo.advanced.09"
       },
       {
         "namespace": "sistemazero.matematica.olimpica",
-        "key": "mo.explorador.ciclo.advanced.1"
+        "key": "mo.explorador.jogo.advanced.10"
       },
       {
         "namespace": "sistemazero.matematica.olimpica",
-        "key": "mo.explorador.ciclo.advanced.2"
+        "key": "mo.explorador.jogo.advanced.11"
       },
       {
         "namespace": "sistemazero.matematica.olimpica",
-        "key": "mo.explorador.ciclo.advanced.3"
+        "key": "mo.explorador.jogo.advanced.12"
       },
       {
         "namespace": "sistemazero.matematica.olimpica",
-        "key": "mo.explorador.ciclo.advanced.4"
+        "key": "mo.explorador.jogo.advanced.13"
       },
       {
         "namespace": "sistemazero.matematica.olimpica",
-        "key": "mo.explorador.fila.advanced.1"
+        "key": "mo.explorador.jogo.advanced.14"
       },
       {
         "namespace": "sistemazero.matematica.olimpica",
-        "key": "mo.explorador.relogio.advanced.1"
+        "key": "mo.explorador.jogo.advanced.15"
       },
       {
         "namespace": "sistemazero.matematica.olimpica",
-        "key": "mo.explorador.relogio.advanced.2"
+        "key": "mo.explorador.jogo.advanced.16"
       },
       {
         "namespace": "sistemazero.matematica.olimpica",
-        "key": "mo.explorador.relogio.advanced.3"
+        "key": "mo.explorador.jogo.advanced.17"
       },
       {
         "namespace": "sistemazero.matematica.olimpica",
-        "key": "mo.explorador.relogio.advanced.4"
-      },
-      {
-        "namespace": "sistemazero.matematica.olimpica",
-        "key": "mo.explorador.regua.advanced.1"
-      },
-      {
-        "namespace": "sistemazero.matematica.olimpica",
-        "key": "mo.explorador.contagem.advanced.1"
-      },
-      {
-        "namespace": "sistemazero.matematica.olimpica",
-        "key": "mo.explorador.contagem.advanced.2"
-      },
-      {
-        "namespace": "sistemazero.matematica.olimpica",
-        "key": "mo.explorador.contagem.advanced.3"
-      },
-      {
-        "namespace": "sistemazero.matematica.olimpica",
-        "key": "mo.explorador.contagem.advanced.4"
-      },
-      {
-        "namespace": "sistemazero.matematica.olimpica",
-        "key": "mo.explorador.caminhos.advanced.1"
-      },
-      {
-        "namespace": "sistemazero.matematica.olimpica",
-        "key": "mo.explorador.caminhos.advanced.2"
-      },
-      {
-        "namespace": "sistemazero.matematica.olimpica",
-        "key": "mo.explorador.caminhos.advanced.3"
-      },
-      {
-        "namespace": "sistemazero.matematica.olimpica",
-        "key": "mo.explorador.transformacoes.advanced.1"
-      },
-      {
-        "namespace": "sistemazero.matematica.olimpica",
-        "key": "mo.explorador.cubos.advanced.1"
-      },
-      {
-        "namespace": "sistemazero.matematica.olimpica",
-        "key": "mo.explorador.logica.advanced.1"
-      },
-      {
-        "namespace": "sistemazero.matematica.olimpica",
-        "key": "mo.explorador.dados.advanced.1"
-      },
-      {
-        "namespace": "sistemazero.matematica.olimpica",
-        "key": "mo.explorador.dados.advanced.2"
-      },
-      {
-        "namespace": "sistemazero.matematica.olimpica",
-        "key": "mo.explorador.dados.advanced.3"
-      },
-      {
-        "namespace": "sistemazero.matematica.olimpica",
-        "key": "mo.explorador.dados.advanced.4"
-      },
-      {
-        "namespace": "sistemazero.matematica.olimpica",
-        "key": "mo.explorador.operacoes.advanced.1"
-      },
-      {
-        "namespace": "sistemazero.matematica.olimpica",
-        "key": "mo.explorador.operacoes.advanced.2"
-      },
-      {
-        "namespace": "sistemazero.matematica.olimpica",
-        "key": "mo.explorador.operacoes.advanced.3"
-      },
-      {
-        "namespace": "sistemazero.matematica.olimpica",
-        "key": "mo.explorador.operacoes.advanced.4"
-      },
-      {
-        "namespace": "sistemazero.matematica.olimpica",
-        "key": "mo.explorador.medidas-unidades.advanced.1"
-      },
-      {
-        "namespace": "sistemazero.matematica.olimpica",
-        "key": "mo.explorador.calendario.advanced.1"
-      },
-      {
-        "namespace": "sistemazero.matematica.olimpica",
-        "key": "mo.explorador.extremos.advanced.1"
-      },
-      {
-        "namespace": "sistemazero.matematica.olimpica",
-        "key": "mo.explorador.area.advanced.1"
-      },
-      {
-        "namespace": "sistemazero.matematica.olimpica",
-        "key": "mo.explorador.gavetas.advanced.1"
-      },
-      {
-        "namespace": "sistemazero.matematica.olimpica",
-        "key": "mo.explorador.gavetas.advanced.2"
-      },
-      {
-        "namespace": "sistemazero.matematica.olimpica",
-        "key": "mo.explorador.gavetas.advanced.3"
-      },
-      {
-        "namespace": "sistemazero.matematica.olimpica",
-        "key": "mo.explorador.gavetas.advanced.4"
-      },
-      {
-        "namespace": "sistemazero.matematica.olimpica",
-        "key": "mo.explorador.oficina-pecas.advanced"
+        "key": "mo.explorador.jogo.advanced.18"
       }
     ],
-    "arquivos": [
-      "matematica-explorador-avancado-01.json",
-      "matematica-explorador-avancado-02.json"
-    ],
-    "experienciasNovas": 1
+    "arquivos": ["matematica-explorador-avancado-03.json"],
+    "experienciasNovas": 0,
+    "versaoDoConteudo": 2,
+    "substitui": {
+      "arquivos": [
+        "matematica-explorador-avancado-01.json",
+        "matematica-explorador-avancado-02.json"
+      ],
+      "atividades": 49,
+      "observacao": "As 49 atividades da versão 1 saem da composição, mas não são apagadas: tentativas e direitos continuam."
+    }
   }
 ]
