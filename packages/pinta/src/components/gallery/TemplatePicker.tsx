@@ -6,7 +6,7 @@
 import type { JSX } from 'react'
 import { useEffect, useMemo, useRef } from 'react'
 import { COPY } from '../../core/copy'
-import type { PintaAssetRole } from '../../core/project'
+import type { PintaAssetRole, PintaAssetStyle } from '../../core/project'
 import {
   type AnyTilesetAsset,
   isTilesetKind,
@@ -112,21 +112,26 @@ function TemplateThumb({
 
 export function TemplatePicker({
   role,
+  style = null,
   onPick,
   onBack,
 }: {
   /** Filtra a lista pelo papel (missão de arte do Pensa); null = todos. */
   role: PintaAssetRole | null
+  /** Filtra pelo estilo (a Faísca só abre modelos vetoriais); null = todos. */
+  style?: PintaAssetStyle | null
   onPick: (template: PintaTemplate) => void
   onBack: () => void
 }): JSX.Element {
   const entries = useMemo(
     () =>
-      PINTA_TEMPLATES.filter((t) => !role || t.role === role).map((t) => ({
+      PINTA_TEMPLATES.filter(
+        (t) => (!role || t.role === role) && (!style || t.style === style),
+      ).map((t) => ({
         template: t,
         built: t.build(),
       })),
-    [role],
+    [role, style],
   )
   return (
     <div className="flex flex-col gap-3">

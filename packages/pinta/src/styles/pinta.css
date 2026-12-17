@@ -1194,3 +1194,477 @@
   border: 0;
   border-radius: 9999px;
 }
+
+/* ── O PINTA DA FAÍSCA (16/12/2026, prancha 2 do canvas aprovado) ─────────────────────────────
+   `FaiscaVectorEditor` (`components/editor/faisca/`). As medidas são as do canvas a 1280 x 800:
+   barra de 96 px branca com o fio de 2 px; botões de 68 px (raio 22, fio de 2 px e degrau de
+   5 px); trilho de 132 px com seis instrumentos de 108 x 100 e ladrilho de 52; a carta de opções
+   numa faixa de 118 px acima da folha; coluna de 300 px com as 12 cores de 68 px e o Zappy. Os
+   tokens da faixa (`--fx-toque`, `--fx-raio`, `--fx-relevo`) mandam quando o host os põe no
+   <html>; fora dele (aula, playground) valem os números do canvas. */
+[data-pinta-theme] .pin-faisca {
+  --pfx-toque: var(--fx-toque, 4.25rem);
+  --pfx-raio: var(--fx-raio, 1.375rem);
+  --pfx-relevo: var(--fx-relevo, 5px);
+  --pfx-linha: #d6deea;
+  --pfx-degrau: #b9c6d9;
+  --pfx-tinta: #0f1a33;
+  --pfx-fundo: #e9eef6;
+  --pfx-botao: 0 0 0 2px var(--pfx-linha), 0 var(--pfx-relevo) 0 2px var(--pfx-degrau);
+  --pfx-escolhido: 0 0 0 3px #6d3bf5, 0 var(--pfx-relevo) 0 3px #4a1fc4;
+  background: var(--pfx-fundo);
+  color: var(--pfx-tinta);
+  font-family: Nunito, var(--font-sans, system-ui), sans-serif;
+}
+[data-pinta-theme] .pin-faisca button {
+  font-family: inherit;
+  cursor: pointer;
+}
+[data-pinta-theme] .pin-faisca button:focus-visible,
+[data-pinta-theme] .pin-faisca a:focus-visible {
+  outline: 3px solid #1b5cf3;
+  outline-offset: 4px;
+}
+[data-pinta-theme] .pin-faisca button:disabled {
+  cursor: default;
+  opacity: 0.5;
+}
+
+/* O botão de 68 px (o `.ib` do canvas). */
+[data-pinta-theme] .pin-faisca-ib {
+  display: inline-grid;
+  flex: none;
+  place-items: center;
+  width: var(--pfx-toque);
+  height: var(--pfx-toque);
+  padding: 0;
+  border: 0;
+  border-radius: var(--pfx-raio);
+  background: #fff;
+  color: var(--pfx-tinta);
+  box-shadow: var(--pfx-botao);
+  text-decoration: none;
+}
+[data-pinta-theme] .pin-faisca-ib[aria-pressed="true"] {
+  box-shadow: var(--pfx-escolhido);
+}
+
+/* A barra de cima. */
+[data-pinta-theme] .pin-faisca-barra {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 1rem;
+  min-height: 6rem;
+  padding: 0 1.5rem;
+  background: #fff;
+  box-shadow: 0 2px 0 var(--pfx-linha);
+}
+[data-pinta-theme] .pin-faisca-miniatura {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 3.75rem;
+  height: 3.75rem;
+  overflow: hidden;
+  border-radius: 1rem;
+  background: #fff;
+  box-shadow: 0 0 0 2px var(--pfx-linha);
+  line-height: 0;
+}
+[data-pinta-theme] .pin-faisca-miniatura > span {
+  flex: none;
+}
+[data-pinta-theme] .pin-faisca-nome {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+[data-pinta-theme] .pin-faisca-nome__texto {
+  overflow: hidden;
+  font-family: "Baloo 2", var(--font-display, ui-rounded), sans-serif;
+  font-size: 1.625rem;
+  font-weight: 800;
+  line-height: 1;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+[data-pinta-theme] .pin-faisca-selo {
+  display: inline-flex;
+  align-self: flex-start;
+  align-items: center;
+  gap: 0.375rem;
+  padding: 3px 12px;
+  border-radius: 999px;
+  font-size: 0.9375rem;
+  font-weight: 800;
+}
+[data-pinta-theme] .pin-faisca-selo--ok {
+  background: #dcf0e4;
+  color: #0b7a54;
+}
+[data-pinta-theme] .pin-faisca-selo--calmo {
+  background: var(--pfx-fundo);
+  color: #46536e;
+}
+[data-pinta-theme] .pin-faisca-selo--erro {
+  background: #fde4e1;
+  color: #a3261d;
+}
+[data-pinta-theme] .pin-faisca-espaco {
+  flex: 1;
+}
+[data-pinta-theme] .pin-faisca-divisoria {
+  flex: none;
+  width: 2px;
+  height: 3.25rem;
+  margin: 0 0.25rem;
+  background: var(--pfx-linha);
+}
+/* O "Apoios" (o `ApoiosMenu` da ui, variante ferramenta) no tamanho dos botões da barra. */
+[data-pinta-theme] .pin-faisca-apoios > button {
+  width: var(--pfx-toque);
+  height: var(--pfx-toque);
+  border: 0;
+  border-radius: var(--pfx-raio);
+  background: #fff;
+  color: var(--pfx-tinta);
+  box-shadow: var(--pfx-botao);
+}
+[data-pinta-theme] .pin-faisca-apoios > button > svg {
+  width: 1.875rem;
+  height: 1.875rem;
+}
+[data-pinta-theme] .pin-faisca-ajuda,
+[data-pinta-theme] .pin-faisca-pronto {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: 0.625rem;
+  min-height: var(--pfx-toque);
+  border: 0;
+  border-radius: var(--pfx-raio);
+  font-weight: 900;
+  text-decoration: none;
+}
+[data-pinta-theme] .pin-faisca-ajuda {
+  padding: 0 1.5rem;
+  background: #ffc02e;
+  color: var(--pfx-tinta);
+  font-size: 1.375rem;
+  box-shadow: 0 6px 0 #b98100;
+}
+[data-pinta-theme] .pin-faisca-pronto {
+  padding: 0 1.75rem;
+  background: #0b7a54;
+  color: #fff;
+  font-size: 1.5rem;
+  box-shadow: 0 6px 0 #005639;
+}
+
+/* A linha de baixo: trilho, centro e coluna. */
+[data-pinta-theme] .pin-faisca-linha {
+  display: flex;
+  min-height: 0;
+  flex: 1;
+}
+[data-pinta-theme] .pin-faisca-trilho {
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.625rem;
+  width: 8.25rem;
+  padding: 1rem 0;
+  overflow-y: auto;
+  background: #fff;
+  box-shadow: 2px 0 0 var(--pfx-linha);
+}
+[data-pinta-theme] .pin-faisca-inst {
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.375rem;
+  width: 6.75rem;
+  min-height: 6.25rem;
+  border: 0;
+  border-radius: 1.5rem;
+  background: #fff;
+  color: var(--pfx-tinta);
+  font-size: 1.0625rem;
+  font-weight: 900;
+  box-shadow: var(--pfx-botao);
+}
+[data-pinta-theme] .pin-faisca-inst[aria-pressed="true"] {
+  background: #e5e0f7;
+  color: #4a1fc4;
+  box-shadow: var(--pfx-escolhido);
+}
+[data-pinta-theme] .pin-faisca-lad {
+  display: grid;
+  place-items: center;
+  width: 3.25rem;
+  height: 3.25rem;
+  border-radius: 1rem;
+  box-shadow: inset 0 -4px 0 rgb(0 0 0 / 0.18);
+}
+[data-pinta-theme] .pin-faisca-centro {
+  display: flex;
+  min-width: 0;
+  min-height: 0;
+  flex: 1;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 1.25rem;
+  padding: 1.25rem 1.5rem;
+}
+/* A faixa da carta: sempre 118 px, com ou sem carta (a folha não pula ao trocar de instrumento). */
+[data-pinta-theme] .pin-faisca-opcoes {
+  display: flex;
+  flex: none;
+  align-items: flex-start;
+  justify-content: center;
+  height: 7.375rem;
+}
+/* As cartas e a grade de cores são `<fieldset>` (o grupo com nome): sem a moldura do navegador. */
+[data-pinta-theme] :is(.pin-faisca-carta, .pin-faisca-cores) {
+  min-width: 0;
+  margin: 0;
+  border: 0;
+}
+[data-pinta-theme] .pin-faisca-cores {
+  padding: 0;
+}
+[data-pinta-theme] .pin-faisca-carta {
+  display: flex;
+  gap: 0.875rem;
+  padding: 0.875rem 1.125rem;
+  border-radius: var(--pfx-raio);
+  background: #fff;
+  box-shadow: var(--pfx-botao);
+}
+[data-pinta-theme] .pin-faisca-carta--mexer {
+  padding: 0.75rem 1.125rem 0.625rem;
+}
+[data-pinta-theme] .pin-faisca-ponto {
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 2px rgb(15 26 51 / 0.25);
+}
+[data-pinta-theme] .pin-faisca-ctx {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.375rem;
+  font-size: 1rem;
+  font-weight: 900;
+}
+[data-pinta-theme] .pin-faisca-ctx--tirar,
+[data-pinta-theme] .pin-faisca-ctx--tirar .pin-faisca-ib {
+  color: #cf3f36;
+}
+/* O palco da Faísca: sem o fundo próprio (o da tela) e a folha com os cantos do canvas. */
+[data-pinta-theme] .pin-faisca .pin-stage {
+  background: transparent;
+}
+[data-pinta-theme] .pin-faisca .pin-paper {
+  overflow: hidden;
+  border-radius: 1.375rem;
+  line-height: 0;
+  box-shadow:
+    0 0 0 2px var(--pfx-linha),
+    0 10px 30px rgb(15 26 51 / 0.1);
+}
+
+/* A coluna da direita: as cores e o Zappy. */
+[data-pinta-theme] .pin-faisca-lado {
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  gap: 1.5rem;
+  box-sizing: border-box;
+  width: 18.75rem;
+  padding: 1.375rem;
+  overflow-y: auto;
+  background: #fff;
+  box-shadow: -2px 0 0 var(--pfx-linha);
+}
+[data-pinta-theme] .pin-faisca-cores {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.75rem;
+  justify-items: center;
+}
+[data-pinta-theme] .pin-faisca-cor {
+  width: var(--pfx-toque);
+  height: var(--pfx-toque);
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 3px rgb(15 26 51 / 0.14);
+}
+[data-pinta-theme] .pin-faisca-cor[aria-pressed="true"] {
+  box-shadow:
+    0 0 0 4px #fff,
+    0 0 0 8px var(--pfx-tinta);
+}
+[data-pinta-theme] .pin-faisca-zappy {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.375rem;
+  margin-top: auto;
+}
+[data-pinta-theme] .pin-faisca-zappy > img {
+  display: block;
+  width: 6rem;
+  height: 6rem;
+  object-fit: contain;
+}
+[data-pinta-theme] .pin-faisca-balao {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  align-self: stretch;
+  gap: 0.75rem;
+  padding: 1rem 1rem 1rem 1.25rem;
+  border-radius: 1.625rem;
+  background: #fff;
+  box-shadow: var(--pfx-botao);
+}
+[data-pinta-theme] .pin-faisca-balao::before {
+  position: absolute;
+  top: -12px;
+  left: 40px;
+  width: 24px;
+  height: 24px;
+  background: #fff;
+  box-shadow: -2px -2px 0 0 var(--pfx-linha);
+  content: "";
+  transform: rotate(45deg);
+}
+[data-pinta-theme] .pin-faisca-balao > p {
+  position: relative;
+  margin: 0;
+  font-size: 1.375rem;
+  font-weight: 800;
+  line-height: 1.3;
+}
+[data-pinta-theme] .pin-faisca-ouvir {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 3.5rem;
+  padding: 0 1.375rem;
+  border: 0;
+  border-radius: 999px;
+  background: #fff;
+  color: #1b5cf3;
+  font-size: 1.25rem;
+  font-weight: 800;
+  box-shadow:
+    0 0 0 2px var(--pfx-linha),
+    0 4px 0 2px var(--pfx-degrau);
+}
+
+/* A festa do "Pronto!" (a janela do Pinta, com a criação grande e o Zappy). */
+[data-pinta-theme] .pin-faisca-festa {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  color: #0f1a33;
+  font-family: Nunito, var(--font-sans, system-ui), sans-serif;
+}
+[data-pinta-theme] .pin-faisca-festa__obra {
+  margin: 0;
+  overflow: hidden;
+  border-radius: 1.375rem;
+  background: #fff;
+  box-shadow: 0 0 0 2px #d6deea;
+  line-height: 0;
+}
+[data-pinta-theme] .pin-faisca-zappy--festa {
+  flex-direction: row;
+  align-items: flex-start;
+  margin-top: 0;
+}
+[data-pinta-theme] .pin-faisca-zappy--festa .pin-faisca-balao {
+  flex: 1;
+  align-self: auto;
+}
+[data-pinta-theme] .pin-faisca-zappy--festa .pin-faisca-balao::before {
+  top: 30px;
+  left: -12px;
+  box-shadow: -2px 2px 0 0 #d6deea;
+}
+[data-pinta-theme] .pin-faisca-festa__acoes {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 1rem;
+}
+[data-pinta-theme] .pin-faisca-botao {
+  min-height: var(--fx-toque, 4.25rem);
+  padding: 0 1.75rem;
+  border: 0;
+  border-radius: var(--fx-raio, 1.375rem);
+  background: #fff;
+  color: #0f1a33;
+  font-size: 1.375rem;
+  font-weight: 900;
+  box-shadow:
+    0 0 0 2px #d6deea,
+    0 var(--fx-relevo, 5px) 0 2px #b9c6d9;
+}
+[data-pinta-theme] .pin-faisca-botao--verde {
+  background: #0b7a54;
+  color: #fff;
+  box-shadow: 0 6px 0 #005639;
+}
+
+/* Telas menores que o tablet deitado: a coluna encolhe; no celular, as três partes empilham. */
+@media (max-width: 64rem) {
+  [data-pinta-theme] .pin-faisca-lado {
+    width: 14rem;
+    padding: 1rem;
+  }
+  [data-pinta-theme] .pin-faisca-cor {
+    width: 3.5rem;
+    height: 3.5rem;
+  }
+  [data-pinta-theme] .pin-faisca-opcoes {
+    height: auto;
+    min-height: 7.375rem;
+    overflow-x: auto;
+  }
+}
+@media (max-width: 47.99rem) {
+  [data-pinta-theme] .pin-faisca-barra {
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    padding: 0.5rem 0.75rem;
+  }
+  [data-pinta-theme] .pin-faisca-linha {
+    flex-direction: column;
+  }
+  [data-pinta-theme] .pin-faisca-trilho {
+    flex-direction: row;
+    width: auto;
+    padding: 0.5rem;
+    overflow-x: auto;
+    overflow-y: hidden;
+  }
+  [data-pinta-theme] .pin-faisca-lado {
+    width: auto;
+    flex-direction: row;
+    overflow-x: auto;
+  }
+  [data-pinta-theme] .pin-faisca-cores {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+}

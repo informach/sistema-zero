@@ -34,7 +34,12 @@ test('mapa adapta a faixa automaticamente e conserva a expansão durante a ediç
   expect(screen.getByLabelText('Opções do mapa').textContent).toBe('advanced')
 })
 
-for (const kind of ['pixel', 'vector'] as const) {
+// O vetor da Faísca abre no editor próprio da faixa (16/12/2026), sem "Mais ferramentas": o
+// vetor segue coberto pelo Explorador, que mantém a caixa de sempre.
+for (const [kind, band] of [
+  ['pixel', 'faisca'],
+  ['vector', 'explorador'],
+] as const) {
   test(`${kind}: descobrir e recolher preserva o instrumento escolhido e o documento`, async () => {
     const asset =
       kind === 'pixel'
@@ -45,7 +50,7 @@ for (const kind of ['pixel', 'vector'] as const) {
       <PintaApp
         persistence={persistence}
         adapter={{
-          presentation: creatorPedagogicalPresentation('pinta', 'faisca'),
+          presentation: creatorPedagogicalPresentation('pinta', band),
           initialAssetId: asset.id,
         }}
       />,
@@ -105,8 +110,9 @@ test('Desenhar começa uma obra vazia sem exigir nome, tema ou escolha técnica'
     expect(screen.queryByRole('button', { name: 'Desenhar' }) !== null).toBe(true),
   )
   fireEvent.click(screen.getByRole('button', { name: 'Desenhar' }))
+  // O desenho vetorial da Faísca abre no editor da faixa (o trilho "Instrumentos").
   await waitFor(() =>
-    expect(screen.queryByRole('toolbar', { name: COPY.a11y.tools }) !== null).toBe(true),
+    expect(screen.queryByRole('navigation', { name: COPY.faisca.tools }) !== null).toBe(true),
   )
   const saved = await persistence.listAllAssets()
   expect(saved.length).toBe(1)

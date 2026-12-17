@@ -238,6 +238,40 @@ export interface PintaHostAdapter {
    * os metadados, o pacote da cena) não avisam. Best-effort: falha do host não atrapalha o download.
    */
   onImageExported?: (asset: { id: string; name: string }, format: PintaImageExportFormat) => void
+  /**
+   * O "Ouvir" da Faísca (16/12/2026, o mesmo contrato do Pensa): o host desenha o botão que lê na
+   * voz do Zappy os `textos` (frases FIXAS da plataforma, nunca texto da criança, para o cache de
+   * voz servir a todos). Ausente (playground, aula, adulto), o balão usa a voz do aparelho.
+   * ⚠️ O tipo vem por `import('react')` inline: este arquivo é alcançável do barril `/assets`, que
+   * não pode importar React (`assets/purity.test.ts`).
+   */
+  renderPlatformListen?: (props: {
+    textos: readonly string[]
+    rotulo?: string
+  }) => import('react').ReactNode
+  /**
+   * O tamanho da folha NOVA do "Desenhar" da Faísca, escolhido pelo responsável na área dele.
+   * Ausente ou fora dos limites do cenário vetorial (16 a 2048, inteiro): 480 x 360.
+   */
+  newDrawingSize?: { width: number; height: number }
+  /**
+   * Os desenhos que o responsável mandou para a criança pela área dele. Ao abrir a galeria (em
+   * qualquer faixa), cada arquivo entra pelo MESMO caminho do "Trazer de volta" e, só depois de
+   * guardado, o Pinta confirma com `ack(id)`. Falha não confirma (o arquivo volta na próxima).
+   */
+  guardianInbox?: PintaGuardianInbox
+}
+
+/** Um arquivo que o responsável mandou (`.pinta.json` ou `.zip` do Pinta). */
+export interface PintaGuardianInboxItem {
+  id: string
+  name: string
+  file: Blob
+}
+
+export interface PintaGuardianInbox {
+  list: () => Promise<PintaGuardianInboxItem[]>
+  ack: (id: string) => Promise<void>
 }
 
 /** O formato da imagem baixada (o mesmo vocabulário da conta, `core/creations/exportacoes`). */
@@ -321,4 +355,19 @@ export interface PintaHostChrome {
   back: PintaHostChromeBack | null
   account: PintaHostChromeAccount | null
   help?: PintaHostChromeHelp | null
+  /**
+   * O "Me ajuda" amarelo da barra da Faísca (16/12/2026): um link para a página de ajuda do host
+   * (`/como-fazer` no kids). Ausente ou `null`, o botão não aparece.
+   */
+  askHelp?: PintaHostChromeAskHelp | null
+}
+
+export interface PintaHostChromeAskHelp {
+  href: string
+  label: string
+  /**
+   * A navegação do host (sem recarregar). Como na seta da galeria: o clique simples chama esta e o
+   * com Ctrl/Cmd/Shift/Alt ou o botão do meio fica com o navegador. Ausente, o link navega sozinho.
+   */
+  onNavigate?: () => void
 }
