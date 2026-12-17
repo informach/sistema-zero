@@ -3,10 +3,11 @@ export const levelNames = {
   intermediario: 'Intermediário',
   inventor: 'Básico',
   'inventor-intermediario': 'Intermediário',
+  'inventor-avancado': 'Avançado',
   avancado: 'Avançado',
 } as const
 export function isInventor(level: keyof typeof levelNames) {
-  return level === 'inventor' || level === 'inventor-intermediario'
+  return level === 'inventor' || level === 'inventor-intermediario' || level === 'inventor-avancado'
 }
 // O sandbox tem origem opaca. O documento pai carrega os recursos locais para
 // respeitar Cross-Origin-Resource-Policy: same-site sem liberar allow-same-origin.
