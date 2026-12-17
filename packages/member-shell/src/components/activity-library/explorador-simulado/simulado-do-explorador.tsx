@@ -44,6 +44,9 @@ import {
  * - Sem relógio e sem teclado. O Zappy lê cada tela (botão Ouvir da barra).
  */
 
+// O rodapé da prova precisa acomodar o Zappy e os dois botões, inclusive "Revisar e entregar".
+const LARGURA_SIMULADO = 1060
+
 export type SimuladoApi = Pick<
   ActivityPlayerApi,
   'get' | 'interact' | 'complete' | 'pause' | 'resume'
@@ -163,7 +166,7 @@ function Player({
   abrirTreino,
   simulado,
 }: Props & Readonly<{ simulado: Simulado }>) {
-  const [ref, retrato] = useRetrato()
+  const [ref, retrato] = useRetrato(LARGURA_SIMULADO)
   const attemptId = initial.attempt.id
   const total = simulado.questoes.length
   const ultima = total - 1
@@ -651,7 +654,7 @@ export function AberturaDoSimulado({
   mensagem?: string | null
   onSair: () => void
 }>) {
-  const [ref, retrato] = useRetrato()
+  const [ref, retrato] = useRetrato(LARGURA_SIMULADO)
   const simulado = useMemo(() => lerSimulado(content), [content])
   if (!simulado) return <p role="alert">Este simulado não abriu. Tente de novo mais tarde.</p>
   const total = simulado.questoes.length

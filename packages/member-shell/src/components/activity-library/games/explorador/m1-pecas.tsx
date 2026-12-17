@@ -145,7 +145,7 @@ export const LARGURA_RETRATO = 640
  * palco escala, que não muda com a montagem) ou, fora do palco, a do próprio contêiner. Sem
  * medida (DOM de teste), fica o desenho largo.
  */
-export function useRetrato() {
+export function useRetrato(limite = LARGURA_RETRATO) {
   const ref = useRef<HTMLDivElement>(null)
   const [retrato, setRetrato] = useState(false)
   useLayoutEffect(() => {
@@ -155,7 +155,7 @@ export function useRetrato() {
       (el.closest('[data-fg-escala]')?.parentElement as HTMLElement | null) ?? el.parentElement
     const medir = () => {
       const largura = caixa()?.clientWidth ?? 0
-      if (largura > 0) setRetrato(largura < LARGURA_RETRATO)
+      if (largura > 0) setRetrato(largura < limite)
     }
     medir()
     window.addEventListener('resize', medir)
@@ -169,7 +169,7 @@ export function useRetrato() {
       window.removeEventListener('resize', medir)
       observador.disconnect()
     }
-  }, [])
+  }, [limite])
   return [ref, retrato] as const
 }
 

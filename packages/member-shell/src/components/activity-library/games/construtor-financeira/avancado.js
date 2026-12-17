@@ -7,8 +7,9 @@ export const advancedStyles = `.meters .boxy{gap:9px;justify-content:center;min-
 .summaries .boxy{min-width:0;padding:12px;gap:7px}.summaries .boxy>.pic,.recap .pic{height:clamp(46px,5vw,66px);width:clamp(46px,5vw,66px)}.summaries small{font-weight:900;font-size:clamp(14px,1.3vw,19px);line-height:1.22}.summaries .boxy>strong{line-height:1.14}.equation{width:100%;background:#edf3ff;color:#103986;font-weight:1000;padding:8px;border-radius:12px}.equation .fill{margin-top:5px}.optionRack{display:grid;gap:7px;width:100%}.optionRack button{width:100%;min-height:44px;font-size:clamp(16px,1.44vw,21px);padding:4px 6px}.recap{width:100%;background:#f1fff8;border:2px solid #94deba;border-radius:20px;display:grid;padding:16px;gap:8px;text-align:left;font-size:clamp(16px,1.44vw,21px);line-height:1.32}.recap div{display:flex;align-items:center;gap:10px;color:#006a45}.recap p{margin:0}.recap div:nth-of-type(2){border-top:2px dashed #9ad7b5;padding-top:9px}
 @media(max-height:800px),(max-width:740px){.summaries .boxy{padding:8px;gap:5px}.summaries .boxy>.pic,.recap .pic{height:40px;width:40px}.equation{padding:5px}.optionRack button{min-height:44px}.optionRack{gap:6px}.summaries .boxy>strong{font-size:17px}.recap{padding:12px;gap:6px}}
 @media(max-width:620px){
-#trail .mapTop{display:grid;grid-template-columns:minmax(0,1fr) max-content 44px;gap:8px;align-items:center}
-#trail .mapTop>div:first-child{width:auto;min-width:0;margin:0}
+#trail .mapTop{display:grid;grid-template-columns:44px minmax(0,1fr) max-content 44px;gap:8px;align-items:center}
+#trail .mapTop>.exitMap{height:44px;width:44px;padding:0}
+#trail .mapTop>.exitMap+div{width:auto;min-width:0;margin:0}
 #trail .mapTop strong{font-size:12px;line-height:1.2;white-space:normal;display:block}
 #trail .mapTop h1{font-size:clamp(17px,5.5vw,22px);line-height:1.08;margin-top:3px}
 #trail .mapTop .mapAudio{height:44px;min-height:44px;width:44px;padding:0}
