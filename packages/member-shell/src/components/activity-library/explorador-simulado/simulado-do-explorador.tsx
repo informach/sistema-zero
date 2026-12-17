@@ -45,7 +45,7 @@ import {
  */
 
 // O rodapé da prova precisa acomodar o Zappy e os dois botões, inclusive "Revisar e entregar".
-const LARGURA_SIMULADO = 1060
+const LARGURA_SIMULADO = 1152
 
 export type SimuladoApi = Pick<
   ActivityPlayerApi,
