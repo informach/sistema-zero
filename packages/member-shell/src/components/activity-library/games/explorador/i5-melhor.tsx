@@ -216,7 +216,7 @@ function Par({
         <div data-fg-drop="bandeja" style={{ ...em(bandeja.x, bandeja.y, bandeja.w, bandeja.h) }} />
         {[0, 1, 2].map((k) => {
           const errado = marks.has(`casa-0-${k}`)
-          const v = casas[k]
+          const v = casas[k] ?? null
           return (
             <button
               key={NOMES[k]}
