@@ -211,6 +211,18 @@ const PATHS = {
     </>
   ),
   up: <path d="m6 15 6-6 6 6" />,
+  download: (
+    <>
+      <path d="M12 4v11M7 10l5 5 5-5" />
+      <path d="M5 20h14" />
+    </>
+  ),
+  upload: (
+    <>
+      <path d="M12 15V4M7 9l5-5 5 5" />
+      <path d="M5 20h14" />
+    </>
+  ),
   down: <path d="m6 9 6 6 6-6" />,
 } as const
 

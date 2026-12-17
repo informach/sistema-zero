@@ -1,15 +1,20 @@
-import type { PensaBoardDocument, PensaBoardPlan } from '@sistemazero/core/pensa'
+import {
+  type PensaBoardDocument,
+  PensaBoardDocumentSchema,
+  type PensaBoardPlan,
+} from '@sistemazero/core/pensa'
 import {
   type KeyboardEvent,
   type MouseEvent,
   useCallback,
   useEffect,
+  useLayoutEffect,
   useMemo,
   useRef,
   useState,
 } from 'react'
 import { usePensaCredits } from '../../components/AiCredits'
-import { usePensaHostChrome } from '../../components/hostChrome'
+import { HostMenuButton, usePensaHostChrome } from '../../components/hostChrome'
 import type { PensaHostAdapter } from '../../core/types'
 import { AdultDesk, AdultList, type DeskCard, deskCards } from './AdultDesk'
 import { AdultGallery } from './AdultGallery'
@@ -153,17 +158,72 @@ function plainClick(event: MouseEvent) {
   )
 }
 
+/** "Baixar uma cópia": o quadro como `.pensa.json`, o arquivo que "Abrir cópia" lê. */
+function downloadBoard(document: PensaBoardDocument) {
+  const blob = new Blob([JSON.stringify(document, null, 2)], { type: 'application/json' })
+  const url = URL.createObjectURL(blob)
+  const anchor = window.document.createElement('a')
+  const name =
+    document.title
+      .normalize('NFD')
+      .replace(/[\u0300-\u036f]/g, '')
+      .toLowerCase()
+      .replace(/[^a-z0-9]+/g, '-')
+      .replace(/^-+|-+$/g, '')
+      .slice(0, 60) || 'quadro'
+  anchor.href = url
+  anchor.download = `${name}.pensa.json`
+  anchor.click()
+  setTimeout(() => URL.revokeObjectURL(url), 1000)
+}
+
+/** Lê o arquivo de "Abrir cópia de um quadro"; recusa o que não é quadro do Pensa. */
+async function readBoardFile(file: File): Promise<PensaBoardDocument> {
+  if (file.size > 2_100_000)
+    throw new Error('Este arquivo ficou grande. Escolha um quadro de até 2 MB.')
+  let data: unknown
+  try {
+    data = JSON.parse(await file.text())
+  } catch {
+    throw new Error('Este arquivo não é um quadro do Pensa.')
+  }
+  const parsed = PensaBoardDocumentSchema.safeParse(data)
+  if (!parsed.success) throw new Error('Este arquivo não é um quadro do Pensa.')
+  return parsed.data
+}
+
+/**
+ * A barra é um `role="toolbar"`: um ponto só no Tab (o último botão usado, ou o primeiro) e as
+ * setas, Home e End andam entre os botões.
+ */
+function rovingTabs(bar: HTMLElement | null) {
+  if (!bar) return
+  const buttons = Array.from(bar.querySelectorAll<HTMLButtonElement>('button'))
+  const enabled = buttons.filter((button) => !button.disabled)
+  const current = enabled.find((button) => button.dataset.roving === 'on') ?? enabled[0] ?? null
+  for (const button of buttons) {
+    const on = button === current
+    button.tabIndex = on ? 0 : -1
+    button.dataset.roving = on ? 'on' : 'off'
+  }
+}
+
 /** As setas andam entre os botões da barra (role toolbar). */
 function toolbarKeys(event: KeyboardEvent<HTMLElement>) {
-  if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return
+  if (!['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(event.key)) return
   const buttons = Array.from(
     event.currentTarget.querySelectorAll<HTMLButtonElement>('button:not(:disabled)'),
   )
   const index = buttons.indexOf(document.activeElement as HTMLButtonElement)
   if (index < 0) return
   event.preventDefault()
-  const step = event.key === 'ArrowRight' ? 1 : -1
-  buttons[(index + step + buttons.length) % buttons.length]?.focus()
+  const next =
+    event.key === 'Home'
+      ? 0
+      : event.key === 'End'
+        ? buttons.length - 1
+        : (index + (event.key === 'ArrowRight' ? 1 : -1) + buttons.length) % buttons.length
+  buttons[next]?.focus()
 }
 
 function AdultWorkspace({
@@ -210,6 +270,11 @@ function AdultWorkspace({
   const root = useRef<HTMLDivElement>(null)
   const desk = useRef<HTMLDivElement>(null)
   const fileInput = useRef<HTMLInputElement>(null)
+  const bar = useRef<HTMLDivElement>(null)
+  // A barra fica com um ponto só no Tab; botões que ligam e desligam mudam o ponto a cada render.
+  useLayoutEffect(() => {
+    rovingTabs(bar.current)
+  })
   const toolButton = useRef<HTMLButtonElement>(null)
   const prefsButton = useRef<HTMLButtonElement>(null)
   const rememberedOpened = useRef(false)
@@ -317,8 +382,17 @@ function AdultWorkspace({
   function write(card: DeskCard, text: string) {
     if (readOnly) return
     if (card.node) {
-      const id = card.node.id
+      const node = card.node
+      const id = node.id
+      // O cartão solto que perde todo o texto sai do quadro, mas fica na tela como o rascunho
+      // do "+ Cartão", no mesmo lugar e com o cursor, para quem só está reescrevendo.
+      const leaves =
+        !card.question && !writeCard(doc, id, text).nodes.some((item) => item.id === id)
       edit((current) => writeCard(current, id, text), 'text')
+      if (leaves) {
+        setDraft({ x: node.x, y: node.y })
+        setFocusTarget({ key: 'draft', field: true })
+      }
       return
     }
     if (!text.trim()) return
@@ -435,6 +509,26 @@ function AdultWorkspace({
     setAfter({ id, screen: target })
   }
 
+  async function openCopy(file: File) {
+    try {
+      const copy = await readBoardFile(file)
+      setNotice('')
+      board.openExample(copy)
+      setScreen('board')
+    } catch (error) {
+      setNotice(error instanceof Error ? error.message : 'Este arquivo não é um quadro do Pensa.')
+    }
+  }
+
+  async function downloadById(id: string) {
+    if (id === boardId) return downloadBoard(doc)
+    try {
+      downloadBoard(await state.read(id))
+    } catch {
+      setNotice('Não deu para baixar a cópia agora. Tente de novo.')
+    }
+  }
+
   async function confirmPlan(plan: PensaBoardPlan, previousWithProgress: boolean) {
     if (previousWithProgress && boardId) {
       const kept = await state.writeById(
@@ -483,7 +577,14 @@ function AdultWorkspace({
           onOpenBoard={(id) => openFrom(id, 'board')}
           onOpenPlan={(id) => openFrom(id, 'plan')}
           onMakePlan={(id) => openFrom(id, 'flow')}
+          onOpenCopy={(file) => void openCopy(file)}
+          onDownload={(id) => void downloadById(id)}
         />
+        {notice ? (
+          <p className="pz-ad-toast" role="alert">
+            {notice}
+          </p>
+        ) : null}
       </div>
     )
 
@@ -527,6 +628,7 @@ function AdultWorkspace({
     <div ref={root} className={rootClass} data-pz-tool="pensa">
       <header className="pz-ad-top">
         <div className="pz-ad-top-start">
+          {chrome?.menu ? <HostMenuButton menu={chrome.menu} /> : null}
           {back ? (
             <a
               href={back.href}
@@ -629,6 +731,10 @@ function AdultWorkspace({
               <PrefsMenu
                 prefs={prefs}
                 onChange={setPrefs}
+                onDownload={() => {
+                  setPopup(null)
+                  downloadBoard(doc)
+                }}
                 anchor={prefsButton}
                 onClose={(focus) => {
                   setPopup(null)
@@ -641,10 +747,18 @@ function AdultWorkspace({
       </header>
 
       <div
+        ref={bar}
         className="pz-ad-bar"
         role="toolbar"
         aria-label="Ferramentas do quadro"
         onKeyDown={toolbarKeys}
+        onFocus={(event) => {
+          const target = event.target
+          if (!(target instanceof HTMLButtonElement)) return
+          for (const button of event.currentTarget.querySelectorAll('button'))
+            button.dataset.roving = button === target ? 'on' : 'off'
+          rovingTabs(event.currentTarget)
+        }}
       >
         <div className="pz-ad-bar-group">
           <button

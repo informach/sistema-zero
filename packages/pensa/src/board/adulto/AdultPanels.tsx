@@ -811,11 +811,14 @@ export function PrefsMenu({
   prefs,
   onChange,
   onClose,
+  onDownload,
   anchor,
 }: {
   prefs: AdultPrefs
   onChange(prefs: AdultPrefs): void
   onClose(focus: boolean): void
+  /** "Baixar uma cópia deste quadro" (o arquivo que "Abrir cópia de um quadro" lê). */
+  onDownload?(): void
   anchor: RefObject<HTMLElement | null>
 }) {
   const menu = useRef<HTMLDivElement>(null)
@@ -843,6 +846,15 @@ export function PrefsMenu({
           <span>{row.label}</span>
         </button>
       ))}
+      {onDownload ? (
+        <>
+          <hr className="pz-ad-menu-sep" />
+          <button type="button" role="menuitem" onClick={onDownload}>
+            <AdIcon name="download" size={18} />
+            <span>Baixar uma cópia deste quadro</span>
+          </button>
+        </>
+      ) : null}
     </div>
   )
 }

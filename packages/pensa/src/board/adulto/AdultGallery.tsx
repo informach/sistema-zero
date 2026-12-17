@@ -43,6 +43,8 @@ export function AdultGallery({
   readOnly,
   onBack,
   onNew,
+  onOpenCopy,
+  onDownload,
   onOpenBoard,
   onOpenPlan,
   onMakePlan,
@@ -52,12 +54,17 @@ export function AdultGallery({
   readOnly: boolean
   onBack(): void
   onNew(): void
+  /** "Abrir cópia de um quadro": o arquivo `.pensa.json` vira um quadro novo. */
+  onOpenCopy(file: File): void
+  /** "Baixar uma cópia" de um quadro da lista. */
+  onDownload(id: string, title: string): void
   onOpenBoard(id: string): void
   onOpenPlan(id: string): void
   onMakePlan(id: string): void
 }) {
   const [filter, setFilter] = useState<Filter>('todos')
   const heading = useRef<HTMLHeadingElement>(null)
+  const copyInput = useRef<HTMLInputElement>(null)
   useEffect(() => heading.current?.focus(), [])
   const listed = items.filter((item) => item.cards !== 0)
   const shown = listed.filter((item) =>
@@ -77,6 +84,23 @@ export function AdultGallery({
           Meus planos
         </h1>
         <div className="pz-ad-top-end">
+          {readOnly ? null : (
+            <button type="button" className="pz-ad-util" onClick={() => copyInput.current?.click()}>
+              <AdIcon name="upload" size={18} />
+              <span>Abrir cópia de um quadro</span>
+            </button>
+          )}
+          <input
+            ref={copyInput}
+            type="file"
+            accept="application/json,.json"
+            hidden
+            onChange={(event) => {
+              const file = event.target.files?.[0]
+              event.target.value = ''
+              if (file) onOpenCopy(file)
+            }}
+          />
           {readOnly ? null : (
             <button type="button" className="pz-ad-util is-primary" onClick={onNew}>
               <AdIcon name="plus" size={18} />
@@ -195,6 +219,14 @@ export function AdultGallery({
                         Montar plano
                       </button>
                     )}
+                    <button
+                      type="button"
+                      className="pz-ad-ib"
+                      aria-label={`Baixar uma cópia de ${item.title}`}
+                      onClick={() => onDownload(item.id, item.title)}
+                    >
+                      <AdIcon name="download" size={18} />
+                    </button>
                   </div>
                 </li>
               )
