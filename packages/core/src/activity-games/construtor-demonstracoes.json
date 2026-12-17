@@ -1,0 +1,122 @@
+{
+  "pack": [
+    "Marque um item.",
+    "Acrescente outro e veja o total.",
+    "Retire o primeiro.",
+    "Cada escolha muda a soma. Agora é sua vez."
+  ],
+  "audit": [
+    "Toque em uma opção para marcar.",
+    "Você pode marcar mais de uma.",
+    "Toque outra vez para retirar uma marca.",
+    "Confira o que ficou marcado antes de decidir."
+  ],
+  "prices": [
+    "Troque a primeira etiqueta.",
+    "Troque outra. Observe o total.",
+    "Volte o primeiro preço ao valor anterior.",
+    "Confira a soma quando todos os preços forem de hoje."
+  ],
+  "rate": [
+    "Some um bloco.",
+    "Some mais um.",
+    "Devolva um bloco.",
+    "Compare a faixa preenchida com o total de dez blocos."
+  ],
+  "date": [
+    "Avance um passo no tempo.",
+    "Avance mais um. Observe o que mudou.",
+    "Volte um passo.",
+    "Use o calendário para encontrar o momento pedido."
+  ],
+  "plans": [
+    "Abra a primeira regra.",
+    "Agora abra a segunda regra.",
+    "Marque uma para testar.",
+    "Confira a data antes de decidir."
+  ],
+  "race": [
+    "Avance uma rodada nas duas contas.",
+    "Avance mais uma e veja a diferença.",
+    "Volte uma rodada.",
+    "Observe em qual conta o ganho passa a render."
+  ],
+  "pay": [
+    "Toque na nota de dois reais.",
+    "A nota entrou no caixa. Agora acrescente uma moeda.",
+    "Toque na moeda do caixa para devolvê-la.",
+    "A moeda voltou. O total caiu de três para dois reais."
+  ],
+  "link": [
+    "Escolha uma ficha. Depois toque no bilhete.",
+    "Selecionei o lápis. Agora vou tocar no bilhete.",
+    "O lápis entrou. Toque no bilhete para devolver a ficha.",
+    "A ficha voltou ao lugar. Agora tente com a sua missão."
+  ],
+  "shop": [
+    "Acrescente um pacote à loja A.",
+    "Agora veja a outra cesta.",
+    "Retire o pacote da loja B.",
+    "Compare as quantidades e os totais antes de marcar a loja."
+  ],
+  "pix": [
+    "Envie um real.",
+    "O saldo de Leo aumentou. Envie mais um.",
+    "Agora devolva um real.",
+    "Um saldo sobe e o outro desce pelo mesmo valor."
+  ],
+  "split": [
+    "Uma peça para o lanche.",
+    "Outra para o cofrinho.",
+    "Devolva a do cofrinho.",
+    "Veja como mudou a quantidade livre."
+  ],
+  "result": [
+    "Abra o primeiro final.",
+    "Agora abra o segundo.",
+    "Teste um resultado abaixo de zero.",
+    "O sinal de menos mostra uma perda."
+  ],
+  "time": [
+    "Marque o plano A.",
+    "Compare com o plano B.",
+    "Confira o dia marcado em amarelo.",
+    "A linha verde precisa chegar até a data do pagamento."
+  ],
+  "growth": [
+    "Teste uma base.",
+    "Veja como os juros mudam com outra base.",
+    "Compare o valor inicial e o saldo atualizado.",
+    "Confira qual regra vale nesta rodada."
+  ],
+  "ledger": [
+    "Marque um recibo.",
+    "Acrescente outro movimento.",
+    "Retire o primeiro recibo.",
+    "Veja como a conta mudou."
+  ],
+  "fraction": [
+    "Marque uma parte.",
+    "Junte mais uma parte igual.",
+    "Desmarque a primeira.",
+    "Observe quanto ficou marcado."
+  ],
+  "weeks": [
+    "Avance uma semana.",
+    "Mais uma semana de economia.",
+    "Volte uma semana.",
+    "Observe o valor guardado e a meta."
+  ],
+  "bill": [
+    "Inclua a primeira parcela.",
+    "Inclua outra parcela.",
+    "Retire uma parcela.",
+    "A entrada aparece só uma vez na conta."
+  ],
+  "power": [
+    "Acrescente um livro.",
+    "Veja o preço de dois.",
+    "Retire um livro.",
+    "Confira quanto ainda pode gastar."
+  ]
+}

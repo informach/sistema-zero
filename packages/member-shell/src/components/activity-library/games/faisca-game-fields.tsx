@@ -8,6 +8,7 @@ import {
 } from '@sistemazero/core/activity-games'
 import { faiscaAvGame } from './av-jogos'
 import { CombinacoesGame } from './combinations-game'
+import { FinanceScreen } from './construtor-financeira/screen'
 import { BalancaGame, BarquinhoGame, ColarGame, NinhosGame } from './counting-games'
 import { Cubos3dGame } from './cubes-game'
 import { DecisaoFields } from './decisao-stage'
@@ -67,6 +68,23 @@ export function FaiscaGameFields({
     onDecide: (next: FaiscaGamePlay) => (onDecide ?? onChange)({ ...state, play: next }),
     round,
   }
+  if (config.mechanic === 'fin_construtor' && play.mechanic === 'fin_construtor')
+    return (
+      <FinanceScreen
+        key={id}
+        screen="field"
+        game={config.game}
+        level={config.round - 1}
+        locked={common.disabled}
+        progress={{
+          done: {},
+          rounds: {},
+          last: config.game,
+          draft: { [config.game + '-' + (config.round - 1)]: { play } },
+        }}
+        onChange={common.onPlay}
+      />
+    )
   if (config.mechanic === 'vila' && play.mechanic === 'vila')
     return (
       <VilaScreen
