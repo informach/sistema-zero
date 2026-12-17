@@ -29,6 +29,7 @@ import {
 } from '@/lib/activity-library'
 import { ErrorNote, IssueList } from './activity-fields'
 import { ActivityManifestExport } from './activity-manifest-export'
+import { AssessmentResultsPanel } from './assessment-results-panel'
 import { DraftContentEditor } from './draft-content-editor'
 import { EditorialReviewPanel } from './editorial-review-panel'
 import { MeasurementsPanel, measurementLabels } from './measurements-panel'
@@ -429,6 +430,13 @@ export function DraftWorkspace({
           activityId={loaded.draft.activityId}
           labels={measurementLabels(loaded.draft.content.variants)}
         />
+      ) : null}
+
+      {loaded.revisions.length > 0 &&
+      loaded.draft.content.variants.some(
+        (variant) => variant.interactionPolicy?.mode === 'assessment',
+      ) ? (
+        <AssessmentResultsPanel activityId={loaded.draft.activityId} />
       ) : null}
     </div>
   )

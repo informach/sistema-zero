@@ -40,6 +40,13 @@ Object.assign(window, {
   },
 })
 
+// A visibilidade da página, falsa: esconder e mostrar disparam o `visibilitychange`.
+let visibilidade: DocumentVisibilityState = 'visible'
+Object.defineProperty(document, 'visibilityState', {
+  configurable: true,
+  get: () => visibilidade,
+})
+
 const { act } = await import('react')
 const { createRoot } = await import('react-dom/client')
 const { SimuladoDoExplorador } = await import(
@@ -72,7 +79,15 @@ afterEach(async () => {
   for (const desmontar of montados.splice(0)) await desmontar()
   localStorage.clear()
   falado.length = 0
+  visibilidade = 'visible'
 })
+
+async function mudarVisibilidade(valor: DocumentVisibilityState) {
+  visibilidade = valor
+  await act(async () => {
+    document.dispatchEvent(new Event('visibilitychange'))
+  })
+}
 
 /** Monta o player num DOM isolado e mexe só com toques (pelo nome acessível ou pelo texto). */
 async function montar(
@@ -373,4 +388,88 @@ test('prova já encerrada abre no resultado; sem os jogos achados, o Treinar som
   expect(p.botoes().some((b) => p.nome(b).startsWith('Treinar'))).toBe(false)
   // Nenhuma escrita numa prova encerrada.
   expect(tentativa.chamadas.filter((c) => c.metodo !== 'get')).toHaveLength(0)
+})
+
+test('o tempo na tela da questão e as leituras pedidas vão no apoio; pausa e página escondida não contam', async () => {
+  let agora = 1_000
+  const relogio = () => agora
+  const tentativa = tentativaDoSimulado(publicacao)
+  const apoio = (readAloud: number, activeSeconds: number) => ({
+    access: readAloud > 0,
+    solutionHint: false,
+    openedHints: 0,
+    readAloud,
+    activeSeconds,
+  })
+  const ultimaSalva = () => tentativa.chamadas.filter((c) => c.action === 'save').at(-1)
+  const p = await montar(tentativa.view(), tentativa.api, { pularAbertura: true, relogio })
+  expect(p.tem('Questão 1 de 15')).toBe(true)
+
+  // Q1: 40 s na tela, duas leituras pedidas e a escolha: o save leva os dois acumulados.
+  agora += 40_000
+  await p.tocar('Ouvir')
+  await p.tocar('Ouvir')
+  await p.marcar('A')
+  expect(ultimaSalva()?.support).toEqual(apoio(2, 40))
+  agora += 5_000
+  await p.tocar('Próxima')
+
+  // Q2: 10 s, a página escondida por 5 min (não conta), mais 2 s, e pula.
+  agora += 10_000
+  await mudarVisibilidade('hidden')
+  agora += 5 * 60_000
+  await mudarVisibilidade('visible')
+  agora += 2_000
+  await p.tocar('Pular por agora')
+
+  // Q3 esquecida aberta por 25 min: o trecho seguido vale no máximo 10 min.
+  expect(p.tem('Questão 3 de 15')).toBe(true)
+  agora += 25 * 60_000
+  await p.tocar('Sair e continuar depois')
+  await p.desmontar()
+  const guardado = JSON.parse(
+    localStorage.getItem(`sz-simulado-explorador:${tentativa.attemptId}`) ?? 'null',
+  ) as { puladas: number[]; ms: number[]; leituras: number[] }
+  expect(guardado.puladas).toEqual([1])
+  expect(guardado.ms.slice(0, 4)).toEqual([45_000, 12_000, 600_000, 0])
+  expect(guardado.leituras.slice(0, 3)).toEqual([2, 0, 0])
+
+  // Outro dia, no mesmo aparelho: continua somando de onde parou.
+  const p2 = await montar(await tentativa.api.get(tentativa.attemptId), tentativa.api, { relogio })
+  expect(p2.tem('Questão 3 de 15')).toBe(true)
+  agora += 20_000
+  await p2.marcar('B')
+  expect(ultimaSalva()?.support).toEqual(apoio(0, 620))
+
+  // Q4 e Q5 sem tempo; 15 min na pausa e 1 min nas questões não entram em nenhuma.
+  await p2.tocar('Próxima')
+  await p2.tocar('Próxima')
+  await p2.tocar('Próxima')
+  expect(p2.tela()).toBe('pausa')
+  agora += 15 * 60_000
+  await p2.tocar('Ver as questões')
+  agora += 60_000
+
+  // A primeira entrega grava e a resposta se perde: a repetição é o MESMO comando.
+  tentativa.falharDepois('interact')
+  await p2.tocar('Entregar o simulado')
+  await p2.tocar('Entregar assim')
+  expect(p2.tem('Não deu para entregar agora.')).toBe(true)
+  await p2.tocar('Tentar de novo')
+  expect(p2.tela()).toBe('resultado')
+  const entregues = tentativa.chamadas.filter((c) => c.action === 'submit')
+  expect(entregues).toHaveLength(16)
+  expect(entregues[1]?.stepId).toBe(entregues[0]?.stepId)
+  expect(entregues[1]?.operationId).toBe(entregues[0]?.operationId)
+  expect(entregues[1]?.support).toEqual(entregues[0]?.support)
+
+  const enviada = (i: number) => entregues.filter((c) => c.stepId === passos[i]?.id).at(-1)
+  expect(enviada(0)).toMatchObject({ choiceId: 'a', support: apoio(2, 45) })
+  // A pulada vai em branco com o tempo dela.
+  expect(enviada(1)).toMatchObject({ choiceId: 'blank', support: apoio(0, 12) })
+  expect(enviada(2)).toMatchObject({ choiceId: 'b', support: apoio(0, 620) })
+  for (const i of [3, 4, 5, 14]) expect(enviada(i)?.support).toEqual(apoio(0, 0))
+  // O "servidor" fica com o maior valor declarado de cada questão.
+  expect(tentativa.apoios().slice(0, 3)).toEqual([apoio(2, 45), apoio(0, 12), apoio(0, 620)])
+  expect(localStorage.getItem(`sz-simulado-explorador:${tentativa.attemptId}`)).toBeNull()
 })

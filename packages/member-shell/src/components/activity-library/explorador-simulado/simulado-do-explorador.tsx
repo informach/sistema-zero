@@ -5,12 +5,16 @@ import { useEffect, useMemo, useRef, useState } from 'react'
 import { type ActivityPlayerApi, ActivityRequestError } from '../activity-player-api'
 import { useRetrato } from '../games/explorador/m1-pecas'
 import {
+  type ApoioDaQuestao,
   corrigir,
   EM_BRANCO,
   escolhasGuardadas,
   faltamTexto,
   leituraDaQuestao,
   lerSimulado,
+  type MedidasDoSimulado,
+  type MedidorDoSimulado,
+  medidorDoSimulado,
   provaEncerrada,
   type Questao,
   type Simulado,
@@ -41,7 +45,10 @@ import {
  *   (`sz-simulado-explorador:<tentativa>`) para voltar outro dia na mesma questão. Sem esse
  *   registro (outro aparelho), pulada e sem resposta são a mesma coisa e a tela abre na primeira
  *   questão sem resposta.
- * - Sem relógio e sem teclado. O Zappy lê cada tela (botão Ouvir da barra).
+ * - Sem relógio na tela e sem teclado. O Zappy lê cada tela (botão Ouvir da barra).
+ * - O aparelho mede, por questão, o tempo com a tela da questão aberta e a página visível (cada
+ *   trecho seguido vale até 10 min) e quantas vezes ela pediu a leitura; os acumulados vão no
+ *   `support` de cada `save`/`submit` e ficam no `localStorage` junto das puladas.
  */
 
 // O rodapé da prova precisa acomodar o Zappy e os dois botões, inclusive "Revisar e entregar".
@@ -67,6 +74,8 @@ type Props = Readonly<{
   /** Os jogos para treinar, lidos uma vez quando o resultado aparece; sem eles, o botão some. */
   treinos?: () => Promise<TreinosDoSimulado>
   abrirTreino?: (href: string) => void
+  /** O relógio da medição, em milissegundos (`performance.now`); os testes passam um falso. */
+  relogio?: () => number
 }>
 
 export function SimuladoDoExplorador(props: Props) {
@@ -77,17 +86,56 @@ export function SimuladoDoExplorador(props: Props) {
 
 // ── O que fica no aparelho ────────────────────────────────────────────────────────────────
 
-type Guardado = { q: number; puladas: number[] }
+/** A questão, as puladas e o acumulado de cada questão (milissegundos na tela e leituras). */
+type Guardado = { q: number; puladas: number[]; ms?: number[]; leituras?: number[] }
 const chaveDoAparelho = (attemptId: string) => `sz-simulado-explorador:${attemptId}`
+const numeros = (valor: unknown) =>
+  Array.isArray(valor)
+    ? valor.map((n) => (typeof n === 'number' && Number.isFinite(n) && n > 0 ? n : 0))
+    : undefined
 function lerDoAparelho(attemptId: string): Guardado | null {
   try {
     const bruto = globalThis.localStorage?.getItem(chaveDoAparelho(attemptId))
     const valor = bruto ? (JSON.parse(bruto) as Partial<Guardado>) : null
     if (!valor || typeof valor.q !== 'number' || !Array.isArray(valor.puladas)) return null
-    return { q: valor.q, puladas: valor.puladas.filter((n) => typeof n === 'number') }
+    const ms = numeros(valor.ms)
+    const leituras = numeros(valor.leituras)
+    return {
+      q: valor.q,
+      puladas: valor.puladas.filter((n) => typeof n === 'number'),
+      ...(ms ? { ms } : {}),
+      ...(leituras ? { leituras } : {}),
+    }
   } catch {
     return null
   }
+}
+
+/**
+ * O acumulado de partida: o maior entre o do aparelho e o que o servidor já guardou (outro
+ * aparelho, ou o armazenamento apagado), para o tempo e as leituras continuarem somando.
+ */
+function medidasDePartida(
+  simulado: Simulado,
+  view: ActivityPlayerView,
+  guardado: Guardado | null,
+): MedidasDoSimulado {
+  const apoio = simulado.questoes.map(
+    (questao) => view.interactions?.find((item) => item.stepId === questao.stepId)?.support,
+  )
+  return {
+    ms: apoio.map((s, i) => Math.max(guardado?.ms?.[i] ?? 0, (s?.activeSeconds ?? 0) * 1000)),
+    leituras: apoio.map((s, i) => Math.max(guardado?.leituras?.[i] ?? 0, s?.readAloud ?? 0)),
+  }
+}
+const agoraDoAparelho = () => globalThis.performance?.now() ?? Date.now()
+/** Grava a questão e as puladas de agora com o acumulado do medidor (fecha a conta até aqui). */
+function guardarMedidas(
+  attemptId: string,
+  base: Pick<Guardado, 'q' | 'puladas'> | null,
+  medidor: MedidorDoSimulado,
+) {
+  if (base) guardarNoAparelho(attemptId, { ...base, ...medidor.medidas() })
 }
 function guardarNoAparelho(attemptId: string, valor: Guardado | null) {
   try {
@@ -164,6 +212,7 @@ function Player({
   pularAbertura = false,
   treinos,
   abrirTreino,
+  relogio,
   simulado,
 }: Props & Readonly<{ simulado: Simulado }>) {
   const [ref, retrato] = useRetrato(LARGURA_SIMULADO)
@@ -192,7 +241,22 @@ function Player({
   const [treino, setTreino] = useState<TreinosDoSimulado | null>(null)
   const fila = useRef<Promise<void>>(Promise.resolve())
   const naoGuardadas = useRef(new Set<number>())
-  const operacao = useRef({ chave: '', id: '' })
+  const operacao = useRef<{ chave: string; id: string; support: ApoioDaQuestao } | null>(null)
+  const relogioAtual = useRef(relogio ?? agoraDoAparelho)
+  relogioAtual.current = relogio ?? agoraDoAparelho
+  const [medidor] = useState(() =>
+    medidorDoSimulado(
+      total,
+      () => relogioAtual.current(),
+      medidasDePartida(
+        simulado,
+        initial,
+        provaEncerrada(initial) ? null : lerDoAparelho(attemptId),
+      ),
+    ),
+  )
+  /** A questão e as puladas como foram gravadas por último (null antes da primeira questão). */
+  const noAparelho = useRef<Pick<Guardado, 'q' | 'puladas'> | null>(null)
   const pediuTreinos = useRef(false)
   const montado = useRef(true)
 
@@ -203,11 +267,35 @@ function Player({
     [],
   )
 
-  // A questão e as puladas ficam no aparelho para voltar outro dia no mesmo lugar.
+  // A questão, as puladas e o acumulado ficam no aparelho para voltar outro dia no mesmo lugar.
   useEffect(() => {
     if (encerrada || tela === 'inicio') return
-    guardarNoAparelho(attemptId, { q, puladas: [...puladas] })
-  }, [attemptId, encerrada, tela, q, puladas])
+    noAparelho.current = { q, puladas: [...puladas] }
+    guardarMedidas(attemptId, noAparelho.current, medidor)
+  }, [attemptId, encerrada, tela, q, puladas, medidor])
+
+  // O tempo da questão: só com a TELA DA QUESTÃO aberta e a página visível. Pausa, as questões,
+  // resultado e correção não contam; esconder a página fecha a conta (e grava o acumulado).
+  const naQuestao = tela === 'questao' && !encerrada ? q : null
+  useEffect(() => {
+    if (naQuestao === null) return
+    const doc = globalThis.document
+    const visivel = () => !doc || doc.visibilityState === 'visible'
+    if (visivel()) medidor.abrir(naQuestao)
+    const mudou = () => {
+      if (visivel()) medidor.abrir(naQuestao)
+      else {
+        medidor.fechar()
+        guardarMedidas(attemptId, noAparelho.current, medidor)
+      }
+    }
+    doc?.addEventListener('visibilitychange', mudou)
+    return () => {
+      doc?.removeEventListener('visibilitychange', mudou)
+      medidor.fechar()
+      guardarMedidas(attemptId, noAparelho.current, medidor)
+    }
+  }, [naQuestao, medidor, attemptId])
 
   // Os jogos para treinar: uma leitura só, quando o resultado aparece.
   useEffect(() => {
@@ -228,7 +316,8 @@ function Player({
   )
 
   // ── Servidor ──
-  async function registrar(stepId: string, choiceId: string, action: 'save' | 'submit') {
+  async function registrar(index: number, choiceId: string, action: 'save' | 'submit') {
+    const stepId = (simulado.questoes[index] as Questao).stepId
     const abrir = async () => {
       if (view.current.attempt.state === 'paused')
         view.current = await api.resume(attemptId, view.current.attempt.version)
@@ -242,11 +331,15 @@ function Player({
         state: { kind: 'choice' as const, choiceId },
         withSupport: anterior?.withSupport ?? false,
       }
-      // Repetir o MESMO comando (queda de rede) usa o mesmo id: o servidor não grava duas vezes.
+      // Repetir o MESMO comando (queda de rede) usa o mesmo id e o MESMO apoio, congelado no
+      // primeiro envio: o tempo anda, mas a repetição tem de ser idêntica para o servidor não
+      // gravar duas vezes nem recusar o id com outro conteúdo.
       const chave = JSON.stringify(comando)
-      if (operacao.current.chave !== chave) operacao.current = { chave, id: crypto.randomUUID() }
+      if (operacao.current?.chave !== chave)
+        operacao.current = { chave, id: crypto.randomUUID(), support: medidor.apoio(index) }
       view.current = await api.interact(attemptId, {
         ...comando,
+        support: operacao.current.support,
         operationId: operacao.current.id,
       })
     }
@@ -274,7 +367,7 @@ function Player({
         return
       }
       try {
-        await registrar(questao.stepId, desejada, 'save')
+        await registrar(index, desejada, 'save')
         naoGuardadas.current.delete(index)
         if (!naoGuardadas.current.size && montado.current) setAviso(null)
       } catch {
@@ -295,7 +388,7 @@ function Player({
         const atual = view.current.interactions?.find((item) => item.stepId === questao.stepId)
         if (atual?.submitted && atual.state.kind === 'choice' && atual.state.choiceId === desejada)
           continue
-        await registrar(questao.stepId, desejada, 'submit')
+        await registrar(index, desejada, 'submit')
       }
       if (!provaEncerrada(view.current)) {
         try {
@@ -308,6 +401,7 @@ function Player({
         }
       }
       if (!view.current.assessmentReview) view.current = await api.get(attemptId)
+      noAparelho.current = null
       guardarNoAparelho(attemptId, null)
       naoGuardadas.current.clear()
       if (!montado.current) return
@@ -596,6 +690,14 @@ function Player({
         pontos={pontos}
         ouvir={ouvir}
         ouvirChave={`${tela}:${q}:${confirmar}`}
+        onOuvir={
+          naQuestao === null
+            ? undefined
+            : () => {
+                medidor.ouviu(naQuestao)
+                guardarMedidas(attemptId, noAparelho.current, medidor)
+              }
+        }
         onSair={() => void sair()}
         saindo={saindo}
       />

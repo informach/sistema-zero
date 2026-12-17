@@ -143,12 +143,19 @@ export const ActivityInteractionReviewSchema = z
   })
   .readonly()
 
+export const ACTIVITY_READ_ALOUD_MAX = 99
+export const ACTIVITY_ACTIVE_SECONDS_MAX = 7_200
+
 /** Apoio de acesso não equivale a uma pista sobre como resolver a tarefa. */
 export const ActivityInteractionSupportSchema = z
   .strictObject({
     access: z.boolean(),
     solutionHint: z.boolean(),
     openedHints: z.number().int().min(0).max(4),
+    /** Quantas vezes pediu a leitura em voz alta (acumulado no aparelho; apoio de acesso). */
+    readAloud: z.number().int().min(0).max(ACTIVITY_READ_ALOUD_MAX).optional(),
+    /** Segundos com a questão na tela e a página visível (acumulado no aparelho; não é prova). */
+    activeSeconds: z.number().int().min(0).max(ACTIVITY_ACTIVE_SECONDS_MAX).optional(),
   })
   .readonly()
 export type ActivityInteractionSupport = z.infer<typeof ActivityInteractionSupportSchema>
@@ -158,15 +165,28 @@ export function mergeActivityInteractionSupport(
   current: { withSupport: boolean; support?: ActivityInteractionSupport },
   previous?: { withSupport: boolean; support?: ActivityInteractionSupport },
 ): { withSupport: boolean; support?: ActivityInteractionSupport } {
+  /** O aparelho manda o acumulado: fica o maior valor já declarado (ausente nos dois = ausente). */
+  const maior = (campo: 'readAloud' | 'activeSeconds') => {
+    const valores = [current.support?.[campo], previous?.support?.[campo]].filter(
+      (valor): valor is number => typeof valor === 'number',
+    )
+    return valores.length ? { [campo]: Math.max(...valores) } : {}
+  }
   const support =
     current.support || previous?.support
       ? {
-          access: !!current.support?.access || !!previous?.support?.access,
+          access:
+            !!current.support?.access ||
+            !!previous?.support?.access ||
+            (current.support?.readAloud ?? 0) > 0 ||
+            (previous?.support?.readAloud ?? 0) > 0,
           solutionHint: !!current.support?.solutionHint || !!previous?.support?.solutionHint,
           openedHints: Math.max(
             current.support?.openedHints ?? 0,
             previous?.support?.openedHints ?? 0,
           ),
+          ...maior('readAloud'),
+          ...maior('activeSeconds'),
         }
       : undefined
   return {

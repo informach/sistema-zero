@@ -62,6 +62,8 @@ function detail(): ActivityAssessmentReport {
           choiceId: 'b',
           summary: 'Alternativa registrada: 524',
           feedback: 'Trocou dezenas e unidades.',
+          readAloud: 2,
+          activeSeconds: 47,
         },
       },
     ],
@@ -142,8 +144,13 @@ test('o responsável recebe o relatório por questão só da avaliação encerra
     answer: { letter: 'B', text: '524' },
     correctLetter: 'A',
     errorHint: 'Trocou dezenas e unidades.',
+    activeSeconds: 47,
+    readAloud: 2,
   })
   expect(closed?.report?.durationSeconds).toBe(41 * 60)
+  expect(closed?.report?.sections).toEqual([{ number: 1, from: 1, to: 1, activeSeconds: 47 }])
+  expect(closed?.report?.readQuestions).toBe(1)
+  expect(closed?.report?.readAloudTotal).toBe(2)
   expect(open?.attemptId).toBe(f.open.attemptId)
   expect(open?.report).toBeNull()
   expect(open?.correctItems).toBeNull()

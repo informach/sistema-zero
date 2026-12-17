@@ -6,7 +6,11 @@ import {
   ActivityPlayerViewSchema,
   type RecordActivityInteractionCommand,
 } from '@sistemazero/core/activity-attempts'
-import type { ActivityInteractionDefinition } from '@sistemazero/core/activity-interactions'
+import {
+  type ActivityInteractionDefinition,
+  type ActivityInteractionSupport,
+  mergeActivityInteractionSupport,
+} from '@sistemazero/core/activity-interactions'
 import { evaluateActivityInteraction } from '@sistemazero/core/activity-interactions/evaluate'
 import {
   type ActivityPublicationContent,
@@ -59,12 +63,16 @@ type Resposta = {
   state: Extract<RecordActivityInteractionCommand['state'], { kind: 'choice' }>
   submitted: boolean
   recordedAt: string
+  withSupport: boolean
+  support?: ActivityInteractionSupport
 }
 export type Chamada = Readonly<{
   metodo: 'get' | 'interact' | 'complete' | 'pause' | 'resume'
   action?: 'save' | 'submit'
   stepId?: string
   choiceId?: string | null
+  operationId?: string
+  support?: ActivityInteractionSupport
 }>
 
 const IDS = {
@@ -99,6 +107,10 @@ export function tentativaDoSimulado(
   let state: 'created' | 'in_progress' | 'paused' | 'completed' = 'created'
   const chamadas: Chamada[] = []
   const falhas = new Set<Chamada['metodo']>()
+  /** Rede que cai DEPOIS de o servidor gravar: a resposta se perde, a gravação fica. */
+  const falhasDepois = new Set<Chamada['metodo']>()
+  /** O livro das operações: o mesmo id com outro conteúdo é recusado; igual, repete o recibo. */
+  const operacoes = new Map<string, string>()
   const relogio = () => new Date(Date.UTC(2027, 1, 1, 13, 0, chamadas.length)).toISOString()
 
   function montar(): ActivityPlayerView {
@@ -132,7 +144,8 @@ export function tentativaDoSimulado(
           submitted: r.submitted,
           feedback: avaliada?.feedback ?? '',
           summary: avaliada?.summary ?? '',
-          withSupport: false,
+          withSupport: r.withSupport,
+          ...(r.support ? { support: r.support } : {}),
           recordedAt: r.recordedAt,
         },
       ]
@@ -202,6 +215,7 @@ export function tentativaDoSimulado(
         state: { kind: 'choice', choiceId: opcoes.respostas[i] ?? 'blank' },
         submitted: true,
         recordedAt: relogio(),
+        withSupport: false,
       })
     state = 'completed'
     version = 40
@@ -219,19 +233,41 @@ export function tentativaDoSimulado(
         action: command.action,
         stepId: command.stepId,
         choiceId: command.state.kind === 'choice' ? command.state.choiceId : undefined,
+        operationId: command.operationId,
+        ...(command.support ? { support: command.support } : {}),
       })
+      conferir('interact')
+      const pedido = JSON.stringify({ ...command, operationId: undefined })
+      const recibo = operacoes.get(command.operationId)
+      if (recibo !== undefined) {
+        if (recibo !== pedido)
+          throw new ActivityRequestError(409, 'OPERATION_REUSED', 'A operação já tem outro pedido.')
+        return montar()
+      }
       conferir('interact', command.expectedVersion)
       if (state === 'completed' || state === 'paused')
         throw new ActivityRequestError(409, 'ATTEMPT_NOT_OPEN', 'A tentativa não está aberta.')
       if (command.state.kind !== 'choice' || !definicoes.has(command.stepId))
         throw new ActivityRequestError(400, 'INVALID', 'Resposta inválida.')
+      // O apoio junta com o anterior como o Members faz (o aparelho manda o acumulado: fica o maior).
+      const anterior = respostas.get(command.stepId)
+      const apoio = mergeActivityInteractionSupport(command, anterior)
       respostas.set(command.stepId, {
         state: command.state,
         submitted: command.action === 'submit',
         recordedAt: relogio(),
+        withSupport: apoio.withSupport,
+        ...(apoio.support ? { support: apoio.support } : {}),
       })
+      operacoes.set(command.operationId, pedido)
       state = 'in_progress'
       version++
+      if (falhasDepois.delete('interact'))
+        throw new ActivityRequestError(
+          0,
+          'NETWORK',
+          'Sem conexão. Seu trabalho continua aqui; tente de novo.',
+        )
       return montar()
     },
     complete: async (_id: string, expectedVersion: number) => {
@@ -264,6 +300,10 @@ export function tentativaDoSimulado(
     chamadas,
     /** A próxima chamada deste método cai (sem conexão), uma vez. */
     falhar: (metodo: Chamada['metodo']) => falhas.add(metodo),
+    /** A próxima resposta deste método se perde depois de gravada (só `interact`), uma vez. */
+    falharDepois: (metodo: 'interact') => falhasDepois.add(metodo),
+    /** O apoio que o "servidor" guardou em cada questão (na ordem das questões). */
+    apoios: () => content.steps.map((step) => respostas.get(step.id)?.support),
     attemptId,
     publicacao,
   }

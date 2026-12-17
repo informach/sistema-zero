@@ -1,9 +1,12 @@
 // `.tsx` por causa do export `./components/*` do pacote (como o `activity-player-api.tsx`).
 import type { ActivityPlayerView } from '@sistemazero/core/activity-attempts'
-import type {
-  ActivityChoiceVisual,
-  ActivityInteractionFigure,
+import {
+  ACTIVITY_ACTIVE_SECONDS_MAX,
+  ACTIVITY_READ_ALOUD_MAX,
+  type ActivityChoiceVisual,
+  type ActivityInteractionFigure,
 } from '@sistemazero/core/activity-interactions'
+import { assessmentSections } from '@sistemazero/core/activity-learning'
 import type { LearnerActivityContent } from '@sistemazero/core/activity-library'
 
 /**
@@ -44,21 +47,15 @@ export type Simulado = Readonly<{
 }>
 
 /**
- * Os trechos com pausa: três iguais quando o número de questões divide por 3 (15 → 5, 24 → 8);
- * senão, três quase iguais (os primeiros com uma a mais); até 5 questões, um trecho só.
+ * Os trechos com pausa, na régua única do core (`assessmentSections`, a mesma do relatório e do
+ * Admin), em índices do player: três iguais quando divide por 3 (15 → 5, 24 → 8); senão três quase
+ * iguais (os primeiros com uma a mais); até 5 questões, um trecho só.
  */
-export function dividirEmTrechos(total: number): readonly Trecho[] {
-  if (total <= 5) return [{ inicio: 0, fim: total - 1 }]
-  const base = Math.floor(total / 3)
-  const sobra = total % 3
-  const trechos: Trecho[] = []
-  let inicio = 0
-  for (let i = 0; i < 3; i++) {
-    const tamanho = base + (i < sobra ? 1 : 0)
-    trechos.push({ inicio, fim: inicio + tamanho - 1 })
-    inicio += tamanho
-  }
-  return trechos
+export function trechosDaProva(total: number): readonly Trecho[] {
+  return assessmentSections(total).map((section) => ({
+    inicio: section.from - 1,
+    fim: section.to - 1,
+  }))
 }
 
 const TEMA = /^Questão\s+\d+\s*:\s*/i
@@ -77,7 +74,7 @@ function temaDo(statement: string | undefined): string | null {
  */
 export function lerSimulado(content: LearnerActivityContent): Simulado | null {
   if (!content.steps.length) return null
-  const trechos = dividirEmTrechos(content.steps.length)
+  const trechos = trechosDaProva(content.steps.length)
   const criterios = new Map(content.criteria.map((item) => [item.id, item.statement]))
   const questoes: Questao[] = []
   for (const [index, step] of content.steps.entries()) {
@@ -210,3 +207,78 @@ export function valeTreinar(
   const mais = erradas.length - limite
   return `${erradas.slice(0, limite).join(' · ')}${mais > 0 ? ` e mais ${mais}` : ''}`
 }
+
+// ── O tempo e as leituras de cada questão (medidos no aparelho) ─────────────────────────────
+
+/** Cada trecho contínuo com a questão na tela vale no máximo 10 minutos (página esquecida). */
+export const TEMPO_MAXIMO_SEGUIDO_MS = 10 * 60_000
+
+/** O acumulado de cada questão: milissegundos na tela e quantas vezes pediu a leitura. */
+export type MedidasDoSimulado = Readonly<{ ms: readonly number[]; leituras: readonly number[] }>
+
+/** O apoio que vai em cada `save`/`submit`: a leitura é apoio de acesso, não pista. */
+export type ApoioDaQuestao = Readonly<{
+  access: boolean
+  solutionHint: false
+  openedHints: 0
+  readAloud: number
+  activeSeconds: number
+}>
+
+const inteiro = (valor: unknown) =>
+  typeof valor === 'number' && Number.isFinite(valor) && valor > 0 ? Math.round(valor) : 0
+
+/**
+ * O relógio das questões. Só conta entre `abrir(q)` e `fechar()` (quem chama abre com a tela da
+ * questão aberta e a página visível); cada trecho contínuo para em `TEMPO_MAXIMO_SEGUIDO_MS`.
+ * `relogio` em milissegundos (`performance.now` no aparelho, falso nos testes).
+ */
+export function medidorDoSimulado(
+  total: number,
+  relogio: () => number,
+  inicial?: Partial<MedidasDoSimulado>,
+) {
+  const ms = Array.from({ length: total }, (_, i) => inteiro(inicial?.ms?.[i]))
+  const leituras = Array.from({ length: total }, (_, i) =>
+    Math.min(ACTIVITY_READ_ALOUD_MAX, inteiro(inicial?.leituras?.[i])),
+  )
+  let aberto: { q: number; desde: number; contado: number } | null = null
+  /** Passa para a questão o que correu do trecho aberto até agora (sem fechar). */
+  const contar = () => {
+    if (!aberto) return
+    const corrido = Math.min(TEMPO_MAXIMO_SEGUIDO_MS, Math.max(0, relogio() - aberto.desde))
+    ms[aberto.q] = (ms[aberto.q] ?? 0) + Math.max(0, corrido - aberto.contado)
+    aberto.contado = Math.max(aberto.contado, corrido)
+  }
+  return {
+    abrir(q: number) {
+      if (q < 0 || q >= total || aberto?.q === q) return
+      contar()
+      aberto = { q, desde: relogio(), contado: 0 }
+    },
+    fechar() {
+      contar()
+      aberto = null
+    },
+    ouviu(q: number) {
+      if (q < 0 || q >= total) return
+      leituras[q] = Math.min(ACTIVITY_READ_ALOUD_MAX, (leituras[q] ?? 0) + 1)
+    },
+    apoio(q: number): ApoioDaQuestao {
+      contar()
+      const readAloud = leituras[q] ?? 0
+      return {
+        access: readAloud > 0,
+        solutionHint: false,
+        openedHints: 0,
+        readAloud,
+        activeSeconds: Math.min(ACTIVITY_ACTIVE_SECONDS_MAX, Math.round((ms[q] ?? 0) / 1000)),
+      }
+    },
+    medidas(): MedidasDoSimulado {
+      contar()
+      return { ms: ms.map((valor) => Math.round(valor)), leituras: [...leituras] }
+    },
+  }
+}
+export type MedidorDoSimulado = ReturnType<typeof medidorDoSimulado>

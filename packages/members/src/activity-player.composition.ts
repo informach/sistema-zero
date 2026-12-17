@@ -10,6 +10,7 @@ import {
 } from '@sistemazero/core/activity-learning'
 import type { Logger } from '@sistemazero/core/logging'
 import type { WorkContinuityService } from './application/access-rights/work-continuity.service'
+import { ActivityAssessmentResultsService } from './application/activity-attempts/activity-assessment-results.service'
 import {
   ActivityAttemptService,
   type ActivityObjectiveEvaluator,
@@ -32,6 +33,7 @@ import type { GuardianAuthorizationAuthority } from './domain/ports/guardian-aut
 import type { LearningRepository } from './domain/ports/learning-repository.port'
 import { createActivityDemoNoticeHttpGateway } from './infrastructure/gateways/activity-demo-notice-http.gateway'
 import { R2ActivityObjectiveMaterials } from './infrastructure/gateways/r2-activity-objective-materials'
+import { DrizzleActivityAssessmentResultsRepository } from './infrastructure/persistence/drizzle/activity-assessment-results.repository'
 import { DrizzleActivityAttemptObjectsRepository } from './infrastructure/persistence/drizzle/activity-attempt-objects.repository'
 import { DrizzleActivityAttemptRepository } from './infrastructure/persistence/drizzle/activity-attempts.repository'
 import { DrizzleActivityCatalogueReader } from './infrastructure/persistence/drizzle/activity-catalogue.reader'
@@ -221,6 +223,9 @@ export function createActivityPlayer(input: {
           attempts,
           repository: new DrizzleActivityMeasurementRepository(input.db, library, input.clock),
           clock: input.clock,
+        }),
+        assessmentResults: new ActivityAssessmentResultsService({
+          repository: new DrizzleActivityAssessmentResultsRepository(input.db),
         }),
         reader: input.reader,
         journeys,

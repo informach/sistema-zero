@@ -2,7 +2,9 @@ import { describe, expect, test } from 'bun:test'
 import {
   ActivityChoiceConfigSchema,
   ActivityInteractionFigureSchema,
+  ActivityInteractionSupportSchema,
   EXPLORADOR_DESENHOS,
+  mergeActivityInteractionSupport,
 } from '../src/activity-interactions'
 import {
   ActivityPublicationContentSchema,
@@ -121,5 +123,69 @@ describe('correção da prova encerrada', () => {
   test('fora do modo avaliação não devolve gabarito', () => {
     const content = comEscolha('practice')
     expect(toActivityAssessmentReview(content, first(content.variants).id)).toEqual([])
+  })
+})
+
+describe('leituras e tempo no apoio da questão', () => {
+  test('o acumulado fica com o maior valor e a leitura conta como apoio de acesso', () => {
+    const anterior = {
+      withSupport: false,
+      support: {
+        access: false,
+        solutionHint: false,
+        openedHints: 0,
+        readAloud: 2,
+        activeSeconds: 90,
+      },
+    }
+    const merged = mergeActivityInteractionSupport(
+      {
+        withSupport: false,
+        support: {
+          access: false,
+          solutionHint: false,
+          openedHints: 0,
+          readAloud: 1,
+          activeSeconds: 120,
+        },
+      },
+      anterior,
+    )
+    expect(merged).toEqual({
+      withSupport: false,
+      support: {
+        access: true,
+        solutionHint: false,
+        openedHints: 0,
+        readAloud: 2,
+        activeSeconds: 120,
+      },
+    })
+  })
+  test('resposta antiga, sem os campos, continua igual', () => {
+    const merged = mergeActivityInteractionSupport(
+      { withSupport: false, support: { access: false, solutionHint: false, openedHints: 1 } },
+      undefined,
+    )
+    expect(merged).toEqual({
+      withSupport: true,
+      support: { access: false, solutionHint: false, openedHints: 1 },
+    })
+  })
+  test('recusa valores fora da régua', () => {
+    for (const extra of [
+      { readAloud: 100 },
+      { activeSeconds: 7201 },
+      { activeSeconds: -1 },
+      { readAloud: 1.5 },
+    ])
+      expect(
+        ActivityInteractionSupportSchema.safeParse({
+          access: false,
+          solutionHint: false,
+          openedHints: 0,
+          ...extra,
+        }).success,
+      ).toBe(false)
   })
 })

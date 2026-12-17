@@ -57,6 +57,9 @@ const AssessmentReportRowSchema = z.object({
           choiceId: nullableText,
           summary: z.string(),
           feedback: z.string(),
+          /** From the latest response's `support` (saved or submitted); null before measuring. */
+          readAloud: z.number().nullable(),
+          activeSeconds: z.number().nullable(),
         })
         .nullable(),
     }),
@@ -240,7 +243,11 @@ export class DrizzleActivityLearningRepository {
               'submitted',coalesce(e.interaction_payload->>'submitted','false')='true',
               'choiceId',e.interaction_payload#>>'{state,choiceId}',
               'summary',coalesce(e.interaction_payload->>'summary',''),
-              'feedback',coalesce(e.interaction_payload->>'feedback',''))
+              'feedback',coalesce(e.interaction_payload->>'feedback',''),
+              'readAloud',case when jsonb_typeof(e.interaction_payload#>'{support,readAloud}')='number'
+                then e.interaction_payload#>'{support,readAloud}' end,
+              'activeSeconds',case when jsonb_typeof(e.interaction_payload#>'{support,activeSeconds}')='number'
+                then e.interaction_payload#>'{support,activeSeconds}' end)
             from members.participation_evidence e
             where e.attempt_id=a.id and e.actor_id=${profileId}::uuid and e.step_id::text=t.step->>'id'
               and e.kind='interactive_response' order by e.sequence desc limit 1)

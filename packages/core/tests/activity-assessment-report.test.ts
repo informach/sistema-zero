@@ -8,6 +8,8 @@ import {
   ActivityGuardianLearningReportSchema,
   ActivityLearningReportSchema,
   activityAssessmentReport,
+  activityAssessmentResultsRevision,
+  assessmentSections,
   CANGURU_SCORING,
   canguruQuestionPoints,
   canguruScore,
@@ -79,7 +81,11 @@ test('por questão: tema do critério, aula, letra, texto, certa e o que o erro 
     correctLetter: 'A',
     errorHint: null,
     points: null,
+    activeSeconds: null,
+    readAloud: null,
   })
+  expect(report.sections).toEqual([{ number: 1, from: 1, to: 4, activeSeconds: null }])
+  expect(report.readQuestions).toBeNull()
   expect(report.questions[1]).toMatchObject({
     number: 2,
     lesson: 8,
@@ -252,4 +258,84 @@ test('o relatório só cabe no item encerrado e nunca no contrato da criança', 
       report: { ...report, correct: 1 },
     }).success,
   ).toBe(false)
+})
+
+test('trechos: um só até 5, senão três iguais ou quase iguais', () => {
+  expect(assessmentSections(0)).toEqual([])
+  expect(assessmentSections(4)).toEqual([{ number: 1, from: 1, to: 4 }])
+  expect(assessmentSections(15).map((t) => [t.from, t.to])).toEqual([
+    [1, 5],
+    [6, 10],
+    [11, 15],
+  ])
+  expect(assessmentSections(24).map((t) => [t.from, t.to])).toEqual([
+    [1, 8],
+    [9, 16],
+    [17, 24],
+  ])
+  expect(assessmentSections(7).map((t) => [t.from, t.to])).toEqual([
+    [1, 3],
+    [4, 5],
+    [6, 7],
+  ])
+})
+
+const medido = (number: number, choiceId: string, activeSeconds: number, readAloud: number) => {
+  const base = step(number, choiceId)
+  return step(number, choiceId, {
+    response: base.response ? { ...base.response, activeSeconds, readAloud } : null,
+  })
+}
+
+test('tempo por trecho e leituras pedidas, com a questão pulada contando o tempo dela', () => {
+  const steps = Array.from({ length: 15 }, (_, i) =>
+    medido(i + 1, i === 3 ? 'blank' : 'a', 60, i < 6 ? 1 : 0),
+  )
+  const report = activityAssessmentReport({
+    startedAt: '2026-12-17T13:00:00.000Z',
+    completedAt: '2026-12-17T13:41:30.000Z',
+    steps,
+  })
+  expect(report.sections.map((t) => t.activeSeconds)).toEqual([300, 300, 300])
+  expect(report.readQuestions).toBe(6)
+  expect(report.readAloudTotal).toBe(6)
+  expect(report.questions[3]).toMatchObject({ outcome: 'blank', activeSeconds: 60, readAloud: 1 })
+  // Sem a medição de uma questão, o trecho dela fica sem tempo (nunca um tempo menor que o real).
+  const semUma = activityAssessmentReport({
+    startedAt: '2026-12-17T13:00:00.000Z',
+    completedAt: '2026-12-17T13:41:30.000Z',
+    steps: steps.map((fact, i) => (i === 7 ? step(8, 'a') : fact)),
+  })
+  expect(semUma.sections.map((t) => t.activeSeconds)).toEqual([300, null, 300])
+})
+
+test('agregado da revisão: acerto, branco, erro típico, tempo médio e leituras, sem ninguém', () => {
+  const tentativa = (escolhas: string[], seconds: number, reads: number) => ({
+    steps: escolhas.map((choiceId, i) => medido(i + 1, choiceId, seconds, reads)),
+  })
+  const revision = activityAssessmentResultsRevision({
+    revisionNumber: 2,
+    attempts: [
+      tentativa(['a', 'b', 'blank', 'a'], 30, 0),
+      tentativa(['a', 'b', 'a', 'c'], 50, 1),
+      tentativa(['b', 'c', 'a', 'a'], 40, 2),
+    ],
+  })
+  expect(revision.deliveries).toBe(3)
+  expect(revision.total).toBe(4)
+  expect(revision.averageCorrect).toBeCloseTo((2 + 2 + 2) / 3)
+  expect(revision.sections).toEqual([{ number: 1, from: 1, to: 4, averageActiveSeconds: 160 }])
+  const q2 = revision.questions[1]
+  expect(q2?.correctRate).toBe(0)
+  expect(q2?.typicalError).toEqual({
+    letter: 'B',
+    text: '524',
+    rate: 2 / 3,
+    hint: 'Trocou dezenas e unidades.',
+  })
+  expect(q2?.choices.find((c) => c.letter === 'C')?.count).toBe(1)
+  expect(revision.questions[2]?.blankRate).toBeCloseTo(1 / 3)
+  expect(revision.questions[0]?.averageActiveSeconds).toBe(40)
+  expect(revision.questions[0]?.readRate).toBeCloseTo(2 / 3)
+  expect(JSON.stringify(revision)).not.toMatch(/profile|attempt|[0-9a-f]{8}-[0-9a-f]{4}-/)
 })

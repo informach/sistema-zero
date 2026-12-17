@@ -254,6 +254,14 @@ Fatias de tempo não são visitas; não calcular média por passagem ou criança
 observada na coleta do player, sem inferir eficácia.
 Teste: `tests/activity-measurements-panel.test.tsx`.
 
+`AssessmentResultsPanel` (`app/admin/bibliotecas/assessment-results-panel.tsx`, card "Resultado do
+simulado"), logo abaixo da medição quando há revisão publicada e alguma variante do rascunho é
+`interactionPolicy.mode = 'assessment'`: lê `GET /api/activity-library/activities/:activityId/
+assessment-results` (`getActivityAssessmentResults`) e mostra, por revisão (seletor quando há mais
+de uma; a mais nova por padrão), entregas, média de acertos, tempo médio por trecho e, por questão,
+acerto, branco, erro típico, tempo médio e quantos pediram a leitura. Agregado do Members, sem
+perfil. Teste: `tests/activity-assessment-results-panel.test.tsx`.
+
 ## Bibliotecas: frases do Contar (Jogo de Treino, 05/12/2026)
 
 Etapa "Reflete" no `variant-editor.tsx`: campo "Frases para a criança escolher" (`LinesField`, uma

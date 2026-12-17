@@ -117,6 +117,38 @@ export const EXPLORADOR_SIMULADO_FAMILY_PREFIX = 'simulado-explorador:'
 export const EXPLORADOR_SIMULADO_REPORT_NOTE =
   'Não houve corte pelo relógio: a criança faz no tempo dela, com pausas, e o tempo total aparece só aqui. Simulado autoral no formato da prova. Não é prova oficial nem tem nota de corte.'
 
+/** O tempo vem do aparelho da criança: a questão na tela, com a página visível. */
+export const ASSESSMENT_TIMING_NOTE =
+  'O tempo é medido no aparelho, com a questão na tela; pedir a leitura é apoio de acesso, não ajuda na matemática.'
+
+export interface ActivityAssessmentSection {
+  /** 1, 2, 3… */
+  readonly number: number
+  /** Primeira e última questão do trecho (1-based, inclusivas). */
+  readonly from: number
+  readonly to: number
+}
+
+/**
+ * Os trechos da prova, régua única do player, do relatório e do Admin: até 5 questões, um trecho
+ * só; senão três, iguais quando o total divide por 3 (15 → 5, 24 → 8) e quase iguais quando não.
+ */
+export function assessmentSections(total: number): readonly ActivityAssessmentSection[] {
+  const n = Math.max(0, Math.floor(total))
+  if (n === 0) return []
+  if (n <= 5) return [{ number: 1, from: 1, to: n }]
+  const base = Math.floor(n / 3),
+    rest = n % 3
+  const sections: ActivityAssessmentSection[] = []
+  let from = 1
+  for (let i = 0; i < 3; i++) {
+    const size = base + (i < rest ? 1 : 0)
+    sections.push({ number: i + 1, from, to: from + size - 1 })
+    from += size
+  }
+  return sections
+}
+
 /**
  * A regra do Canguru, declarada só aqui: soma-se uma base de 24 pontos; a certa vale os pontos da
  * questão (3, 4 ou 5, no fim da família: `...:4pts`), cada erro desconta 25% dos pontos dela e o
@@ -177,6 +209,10 @@ export const ActivityAssessmentQuestionSchema = z
     /** O porquê da alternativa escolhida, só quando errou. */
     errorHint: z.string().min(1).max(2_000).nullable(),
     points: z.number().int().positive().max(99).nullable(),
+    /** Segundos com a questão na tela (do aparelho); null em resposta de antes da medição. */
+    activeSeconds: count.max(7_200).nullable(),
+    /** Quantas vezes pediu a leitura; null em resposta de antes da medição. */
+    readAloud: count.max(99).nullable(),
   })
   .refine(
     (value) =>
@@ -209,7 +245,27 @@ export const ActivityAssessmentReportSchema = z
       .nullable(),
     questions: z.array(ActivityAssessmentQuestionSchema).max(200),
     practice: z.array(ActivityAssessmentPracticeSchema).max(99),
+    /** O tempo de cada trecho é a soma das questões dele; null se faltar a medição de alguma. */
+    sections: z
+      .array(
+        z.strictObject({
+          number: z.number().int().positive(),
+          from: z.number().int().positive(),
+          to: z.number().int().positive(),
+          activeSeconds: count.nullable(),
+        }),
+      )
+      .max(3),
+    /** Em quantas questões pediu a leitura e quantas vezes ao todo; null sem nenhuma medição. */
+    readQuestions: count.nullable(),
+    readAloudTotal: count.nullable(),
   })
+  .refine(
+    (value) =>
+      JSON.stringify(value.sections.map(({ number, from, to }) => ({ number, from, to }))) ===
+      JSON.stringify(assessmentSections(value.total)),
+    'Os trechos do relatório precisam seguir a régua da prova.',
+  )
   .refine(
     (value) =>
       value.total === value.questions.length &&
@@ -261,9 +317,16 @@ export interface ActivityAssessmentStepFact {
     readonly choiceId: string | null
     readonly summary: string
     readonly feedback: string
+    /** Do `support` da última resposta (salva ou enviada); ausente em respostas antigas. */
+    readonly readAloud?: number | null
+    readonly activeSeconds?: number | null
   } | null
 }
 
+const measured = (value: number | null | undefined, max: number) =>
+  typeof value === 'number' && Number.isFinite(value)
+    ? Math.min(max, Math.max(0, Math.round(value)))
+    : null
 const clip = (value: string, max: number) => (value.length > max ? value.slice(0, max) : value)
 const themeOf = (fact: ActivityAssessmentStepFact, number: number) => {
   const theme = /^Questão\s+\d+\s*:\s*(.+?)\.?\s*$/su.exec(fact.criterion ?? '')?.[1]?.trim()
@@ -276,6 +339,8 @@ function assessmentQuestion(fact: ActivityAssessmentStepFact, number: number) {
     theme: themeOf(fact, number),
     lesson: exploradorLessonOf(fact.skillKey),
     points: canguruQuestionPoints(fact.problemFamilyKey),
+    activeSeconds: measured(fact.response?.activeSeconds, 7_200),
+    readAloud: measured(fact.response?.readAloud, 99),
   }
   const response = fact.response?.submitted ? fact.response : null
   const blank = { ...base, outcome: 'blank', answer: null, errorHint: null } as const
@@ -334,6 +399,9 @@ export function activityAssessmentReport(input: {
     ),
   ].sort((a, b) => a - b)
   const elapsed = Date.parse(input.completedAt) - Date.parse(input.startedAt)
+  const reads = questions.flatMap((question) =>
+    question.readAloud === null ? [] : [question.readAloud],
+  )
   return ActivityAssessmentReportSchema.parse({
     format:
       input.steps.length > 0 &&
@@ -356,6 +424,158 @@ export function activityAssessmentReport(input: {
         ? [{ lesson, title: stop.title, skill: stop.skill ?? null, home: stop.home }]
         : []
     }),
+    sections: assessmentSections(questions.length).map((section) => {
+      const part = questions.slice(section.from - 1, section.to)
+      return {
+        ...section,
+        activeSeconds: part.every((question) => question.activeSeconds !== null)
+          ? part.reduce((sum, question) => sum + (question.activeSeconds ?? 0), 0)
+          : null,
+      }
+    }),
+    readQuestions: reads.length ? reads.filter((value) => value > 0).length : null,
+    readAloudTotal: reads.length ? reads.reduce((sum, value) => sum + value, 0) : null,
+  })
+}
+
+/**
+ * O resultado AGREGADO de uma prova, para a equipe calibrar as questões no Admin: por revisão,
+ * as entregas, a média de acertos, o tempo médio por trecho e, por questão, o acerto, o branco,
+ * cada alternativa, o erro típico (a errada mais marcada, com o porquê dela), o tempo médio e
+ * quantos pediram a leitura. Nunca leva perfil, tentativa nem resposta individual.
+ */
+const rate = z.number().min(0).max(1)
+export const ActivityAssessmentResultsQuestionSchema = z.strictObject({
+  number: z.number().int().positive(),
+  theme: z.string().min(1).max(300),
+  lesson: lessonNumber.nullable(),
+  correctLetter: letter.nullable(),
+  correctRate: rate,
+  blankRate: rate,
+  choices: z.array(z.strictObject({ letter, text: z.string().min(1).max(1_600), count })).max(26),
+  typicalError: z
+    .strictObject({
+      letter,
+      text: z.string().min(1).max(1_600),
+      rate,
+      hint: z.string().min(1).max(2_000).nullable(),
+    })
+    .nullable(),
+  averageActiveSeconds: z.number().min(0).nullable(),
+  readRate: rate.nullable(),
+})
+export const ActivityAssessmentResultsRevisionSchema = z.strictObject({
+  revisionNumber: z.number().int().positive(),
+  deliveries: count,
+  total: count,
+  averageCorrect: z.number().min(0),
+  sections: z
+    .array(
+      z.strictObject({
+        number: z.number().int().positive(),
+        from: z.number().int().positive(),
+        to: z.number().int().positive(),
+        averageActiveSeconds: z.number().min(0).nullable(),
+      }),
+    )
+    .max(3),
+  questions: z.array(ActivityAssessmentResultsQuestionSchema).max(200),
+})
+export const ActivityAssessmentResultsSchema = z.strictObject({
+  revisions: z.array(ActivityAssessmentResultsRevisionSchema).max(50),
+})
+export type ActivityAssessmentResults = z.infer<typeof ActivityAssessmentResultsSchema>
+export type ActivityAssessmentResultsRevision = z.infer<
+  typeof ActivityAssessmentResultsRevisionSchema
+>
+
+const average = (values: readonly number[]) =>
+  values.length ? values.reduce((sum, value) => sum + value, 0) / values.length : null
+
+/** Monta o agregado de UMA revisão a partir das entregas encerradas (o chamador filtra). */
+export function activityAssessmentResultsRevision(input: {
+  revisionNumber: number
+  attempts: readonly { readonly steps: readonly ActivityAssessmentStepFact[] }[]
+}): ActivityAssessmentResultsRevision {
+  const reports = input.attempts.map((attempt) =>
+    attempt.steps.map((fact, index) => ({ fact, question: assessmentQuestion(fact, index + 1) })),
+  )
+  const total = Math.max(0, ...reports.map((steps) => steps.length))
+  const deliveries = reports.length
+  const questions = Array.from({ length: total }, (_, index) => {
+    const entries = reports.flatMap((steps) => (steps[index] ? [steps[index]] : []))
+    const first = entries[0]
+    const options = (first?.fact.choices ?? []).filter(
+      (choice) => choice.id !== ASSESSMENT_BLANK_CHOICE_ID,
+    )
+    const counts = new Map<string, number>()
+    for (const entry of entries)
+      if (entry.question.answer?.letter)
+        counts.set(
+          entry.question.answer.letter,
+          (counts.get(entry.question.answer.letter) ?? 0) + 1,
+        )
+    const n = entries.length || 1
+    const choices = options.slice(0, 26).map((choice, k) => {
+      const choiceLetter = String.fromCharCode(65 + k)
+      return {
+        letter: choiceLetter,
+        text: clip(choice.label, 1_600),
+        count: counts.get(choiceLetter) ?? 0,
+      }
+    })
+    const correctLetter = first?.question.correctLetter ?? null
+    const wrong = choices
+      .filter((choice) => choice.letter !== correctLetter && choice.count > 0)
+      .sort((a, b) => b.count - a.count || a.letter.localeCompare(b.letter))[0]
+    const wrongId = wrong ? options[wrong.letter.charCodeAt(0) - 65]?.id : undefined
+    const hint = wrongId ? (first?.fact.feedbackByChoiceId?.[wrongId] ?? '').trim() : ''
+    const seconds = entries.flatMap((entry) =>
+      entry.question.activeSeconds === null ? [] : [entry.question.activeSeconds],
+    )
+    const reads = entries.flatMap((entry) =>
+      entry.question.readAloud === null ? [] : [entry.question.readAloud],
+    )
+    return {
+      number: index + 1,
+      theme: first?.question.theme ?? `Questão ${index + 1}`,
+      lesson: first?.question.lesson ?? null,
+      correctLetter,
+      correctRate: entries.filter((entry) => entry.question.outcome === 'correct').length / n,
+      blankRate: entries.filter((entry) => entry.question.outcome === 'blank').length / n,
+      choices,
+      typicalError: wrong
+        ? {
+            letter: wrong.letter,
+            text: wrong.text,
+            rate: wrong.count / n,
+            hint: hint ? clip(hint, 2_000) : null,
+          }
+        : null,
+      averageActiveSeconds: average(seconds),
+      readRate: reads.length ? reads.filter((value) => value > 0).length / reads.length : null,
+    }
+  })
+  return ActivityAssessmentResultsRevisionSchema.parse({
+    revisionNumber: input.revisionNumber,
+    deliveries,
+    total,
+    averageCorrect:
+      average(
+        reports.map(
+          (steps) => steps.filter((entry) => entry.question.outcome === 'correct').length,
+        ),
+      ) ?? 0,
+    sections: assessmentSections(total).map((section) => {
+      const sums = reports.flatMap((steps) => {
+        const part = steps.slice(section.from - 1, section.to)
+        return part.length && part.every((entry) => entry.question.activeSeconds !== null)
+          ? [part.reduce((sum, entry) => sum + (entry.question.activeSeconds ?? 0), 0)]
+          : []
+      })
+      return { ...section, averageActiveSeconds: average(sums) }
+    }),
+    questions,
   })
 }
 
