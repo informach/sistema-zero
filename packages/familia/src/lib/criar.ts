@@ -161,7 +161,7 @@ export interface CriarDados {
   /** "Meus experimentos": `null` sem criança na família (o bloco some). */
   experimentos: Read<Experimento[]> | null
   /** O Mural da família: `null` quando a sessão não lê (suporte, perfil). */
-  mural: Read<JogoDaFamilia[]> | null
+  mural: Read<JogoDaFamilia[]> | { state: 'classificacao' } | null
   /** "Não foi possível atualizar o acesso às ferramentas." */
   acessoFalhou: boolean
   /** O Mural do curso avulso (Estúdio fechado pelo plano, curso com Mural comprado). */

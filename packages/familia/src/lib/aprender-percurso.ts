@@ -43,12 +43,15 @@ export interface ConquistaDoPercurso {
 }
 
 /** A parte "Ranking e liga": se o plano tem ranking e a experiência do mês. */
-export interface RankingDoPercurso {
-  /** O plano não inclui o ranking (resposta definitiva do members). */
-  foraDoPlano: boolean
-  /** A experiência do mês (`me.xp` do ranking do mês); `null` sem linha própria. */
-  xpDoMes: number | null
-}
+export type RankingDoPercurso =
+  | { equipe: true }
+  | {
+      equipe?: false
+      /** O plano não inclui o ranking (resposta definitiva do members). */
+      foraDoPlano: boolean
+      /** A experiência do mês (`me.xp` do ranking do mês); `null` sem linha própria. */
+      xpDoMes: number | null
+    }
 
 export interface PercursoDados {
   ritmo: Read<RitmoDoPercurso>

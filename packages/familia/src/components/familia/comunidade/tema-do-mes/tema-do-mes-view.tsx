@@ -6,6 +6,7 @@ import { CabecalhoComunidade } from '@/components/familia/comunidade-tabs'
 import { NaoDeuParaLer } from '@/components/familia/crianca/partes'
 import { Vazio } from '@/components/familia/estados'
 import { SairDoRanking } from '@/components/familia/learn/sair-do-ranking'
+import { AVISO_RANKING_EQUIPE } from '@/lib/adult-scoreboard'
 import { FAMILIA_ROUTES } from '@/lib/familia-routes'
 import { packageLockHref } from '@/lib/package-lock'
 import {
@@ -230,10 +231,12 @@ export function TemaDoMesView({
   tema,
   viewerId,
   readOnly = false,
+  equipe = false,
 }: {
   tema: TemaDoMesRead
   viewerId: string
   readOnly?: boolean
+  equipe?: boolean
 }) {
   if (tema.kind === 'falhou')
     return (
@@ -256,7 +259,13 @@ export function TemaDoMesView({
           <Prateleira prateleira={dados.prateleira} />
         </div>
         <div className="flex min-w-0 flex-col gap-4">
-          <RankingOpcional viewerId={viewerId} readOnly={readOnly} />
+          {equipe ? (
+            <p id="ranking" className="sz-card m-0 p-5">
+              {AVISO_RANKING_EQUIPE}
+            </p>
+          ) : (
+            <RankingOpcional viewerId={viewerId} readOnly={readOnly} />
+          )}
         </div>
       </div>
     </Moldura>
