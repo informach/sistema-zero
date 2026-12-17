@@ -8,6 +8,10 @@
  * Olhar no alto (`top`) e as vistas: Mesa = a parada (`setTurntableStop`), Frente/Lado/Cima =
  * `setView` com a mesa ainda presa. No Olhar (`locked`) as peças não são tocadas nem arrastadas
  * e o contorno da escolhida some. Sem as cartas de baixo: girar fica no Olhar e levar, na coluna.
+ *
+ * O Construtor (17/12/2026) usa o palco do Explorador: a mesa SEMPRE presa, com as casas, nas
+ * quatro paradas (nunca `setTurntableStop(null)`); as vistas valem também no Mexer. `beside` é o
+ * desenho 2D das "2 vistas", ao lado do 3D.
  */
 import { type JSX, type ReactNode, useEffect } from 'react'
 import { COPY } from '../../../../core/copy'
@@ -40,6 +44,7 @@ export function FaiscaSceneStage({
   onTurn,
   onMove,
   band = 'faisca',
+  beside,
   view = 'mesa',
   locked = false,
   onSelect,
@@ -57,7 +62,9 @@ export function FaiscaSceneStage({
   onViewport(viewport: SceneViewportPort | null): void
   onTurn(direction: -1 | 1): void
   onMove(arrow: FaiscaArrow): void
-  band?: 'faisca' | 'explorador'
+  band?: 'faisca' | 'explorador' | 'construtor'
+  /** O que fica ao lado do 3D (o desenho das "2 vistas" do Construtor). */
+  beside?: ReactNode
   /** De onde olhar (Explorador); a Faísca fica sempre na mesa. */
   view?: ExploradorView
   /** Olhar do Explorador: tocar e arrastar não mexem nas peças. */
@@ -71,7 +78,9 @@ export function FaiscaSceneStage({
   /** O que fica por cima do 3D (a carta do "Ver de 3 jeitos"). */
   overlay?: ReactNode
 }): JSX.Element {
-  const explorador = band === 'explorador'
+  const construtor = band === 'construtor'
+  // O Construtor desenha como o Explorador (Zappy, cartas e avisos dentro do palco).
+  const explorador = band === 'explorador' || construtor
   const chosen = workshop.selected.length > 0
   const stage = useSceneViewport({
     document: workshop.document,
@@ -99,7 +108,7 @@ export function FaiscaSceneStage({
     return () => onViewport(null)
   }, [viewport, onViewport])
   useEffect(() => {
-    // As casas da mesa (letras e números) só no Explorador.
+    // As casas da mesa (letras e números) no Explorador e no Construtor.
     viewport?.setGroundLabels?.(explorador)
     viewport?.setMovementStep?.(SCENE_STACK_STEP)
   }, [viewport, explorador])
@@ -114,30 +123,50 @@ export function FaiscaSceneStage({
       {workshop.message}
     </p>
   ) : null
+  // Por cima do 3D (Explorador e Construtor): as cartas, o Zappy e o aviso. No Construtor, por
+  // cima das duas vistas.
+  const layers = explorador ? (
+    <>
+      {overlay}
+      {zappy}
+      {aviso}
+    </>
+  ) : null
+  const canvasArea = (
+    <div className="mld-fx-stage__canvas">
+      <canvas
+        ref={stage.canvas}
+        aria-label={label ?? copy.stage}
+        tabIndex={0}
+        className="absolute inset-0 size-full touch-none"
+      />
+      {!stage.viewport && !stage.error && (
+        <p role="status" className="mld-fx-stage__status">
+          {COPY.scene.loading3d}
+        </p>
+      )}
+      {(stage.error || stage.lost) && (
+        <p role="alert" className="mld-fx-stage__status">
+          {stage.error ?? COPY.scene.lost3d}
+        </p>
+      )}
+      {construtor ? null : layers}
+    </div>
+  )
   return (
     <div className="mld-fx-stage">
       {top}
-      <div className="mld-fx-stage__canvas">
-        <canvas
-          ref={stage.canvas}
-          aria-label={label ?? copy.stage}
-          tabIndex={0}
-          className="absolute inset-0 size-full touch-none"
-        />
-        {!stage.viewport && !stage.error && (
-          <p role="status" className="mld-fx-stage__status">
-            {COPY.scene.loading3d}
-          </p>
-        )}
-        {(stage.error || stage.lost) && (
-          <p role="alert" className="mld-fx-stage__status">
-            {stage.error ?? COPY.scene.lost3d}
-          </p>
-        )}
-        {explorador ? overlay : null}
-        {explorador ? zappy : null}
-        {explorador ? aviso : null}
-      </div>
+      {construtor ? (
+        // Sempre o mesmo invólucro no Construtor: ligar as "2 vistas" não remonta o canvas do 3D.
+        <div className="mld-fx-stage__duas">
+          {canvasArea}
+          {beside ? <span className="mld-fx-stage__divisa" aria-hidden="true" /> : null}
+          {beside}
+          {layers}
+        </div>
+      ) : (
+        canvasArea
+      )}
       {explorador ? null : zappy}
       {explorador ? null : aviso}
       {explorador ? null : (

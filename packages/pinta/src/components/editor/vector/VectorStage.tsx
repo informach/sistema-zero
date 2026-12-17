@@ -13,7 +13,7 @@
  */
 
 import { useCreatorPresentation } from '@sistemazero/ui/creator-presentation'
-import type { JSX, PointerEvent, KeyboardEvent as ReactKeyboardEvent } from 'react'
+import type { JSX, PointerEvent, KeyboardEvent as ReactKeyboardEvent, ReactNode } from 'react'
 import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { colorNameFor } from '../../../core/colorName'
 import { COPY } from '../../../core/copy'
@@ -265,6 +265,8 @@ interface StagePointer {
   altKey: boolean
   ctrlKey: boolean
   metaKey: boolean
+  /** `mouse`, `touch` ou `pen` (o ímã de 45° do Construtor só vale com o mouse). */
+  pointerType?: string
 }
 
 /** Um laço mais fino que isto, em px de TELA, é toque parado (limpa), não laço. */
@@ -317,6 +319,11 @@ const HANDLES: Array<{ id: ResizeHandleId; fx: number; fy: number }> = [
 
 export function VectorStage({
   layout = 'default',
+  behind = null,
+  overlay = null,
+  rotationSnap = 0,
+  baldePinta = 'fundo',
+  onlyGroup = null,
 }: {
   /**
    * `faisca` (16/12/2026, o editor da Faísca e, desde 17/12, o do Explorador): sem réguas, sem a
@@ -325,6 +332,22 @@ export function VectorStage({
    * tamanho.
    */
   layout?: 'default' | 'faisca'
+  /**
+   * O Construtor (17/12/2026): o que fica ATRÁS do desenho, só de vista (o "Ver no cenário"), em
+   * unidades do desenho. Nunca entra no documento nem nas exportações e não recebe o ponteiro.
+   */
+  behind?: ReactNode
+  /** O Construtor: o que fica NA FRENTE, só de vista (o original tracejado, o personagem). */
+  overlay?: ReactNode
+  /**
+   * O Construtor: a alça de girar para a cada `rotationSnap` graus, só com o MOUSE (o dedo e a
+   * caneta seguem livres). `0` = livre (as outras faixas).
+   */
+  rotationSnap?: number
+  /** O Construtor: o Balde pinta o fundo da forma (o de sempre) ou o contorno dela. */
+  baldePinta?: 'fundo' | 'contorno'
+  /** O Construtor: a Borracha e o Balde só alcançam as formas deste grupo (a camada escolhida). */
+  onlyGroup?: string | null
 } = {}): JSX.Element {
   const faiscaLayout = layout === 'faisca'
   const [paperChoice, setPaper] = useState<VectorPaper>('transparent')
@@ -975,9 +998,15 @@ export function VectorStage({
   }
 
   /** A Borracha: tira a forma de cima sob o ponto, sem desfazer próprio (o gesto fecha um). */
+  /** As formas que a Borracha e o Balde alcançam (no Construtor, só as da camada escolhida). */
+  function reachableShapes(): VectorShape[] {
+    const shapes = currentShapes()
+    return onlyGroup ? shapes.filter((shape) => shape.groupId === onlyGroup) : shapes
+  }
+
   function eraseAt(at: Vec2): void {
     const reach = Math.max(6 / zoom, (style.stroke?.width ?? 0) / 2)
-    const hit = hitMovableShapeAt(currentShapes(), at, reach)
+    const hit = hitMovableShapeAt(reachableShapes(), at, reach)
     if (!hit) return
     commitShapes(
       currentShapes().filter((shape) => shape.id !== hit.id),
@@ -1042,20 +1071,25 @@ export function VectorStage({
         eraseAt(at)
         return
       }
-      const hit = hitMovableShapeAt(currentShapes(), at, 6 / zoom)
+      const hit = hitMovableShapeAt(reachableShapes(), at, 6 / zoom)
       if (!hit) return
       const color = typeof style.fill === 'string' ? style.fill : null
       // A figura (imagem importada) não tem tinta para trocar.
       if (!color || color === 'none' || hit.type === 'image') return
       commitShapes(
-        currentShapes().map((shape) =>
-          shape.id !== hit.id
-            ? shape
-            : // O traço do pincel e a linha não têm miolo: o Balde pinta o fio.
-              shape.fill === 'none' && shape.stroke
-              ? { ...shape, stroke: { ...shape.stroke, color } }
-              : { ...shape, fill: color },
-        ),
+        currentShapes().map((shape) => {
+          if (shape.id !== hit.id) return shape
+          // O Balde do Construtor no "O contorno": pinta o fio (e cria um, se não havia).
+          if (baldePinta === 'contorno')
+            return {
+              ...shape,
+              stroke: { ...(shape.stroke ?? { width: style.stroke?.width ?? 2 }), color },
+            } as VectorShape
+          // O traço do pincel e a linha não têm miolo: o Balde pinta o fio.
+          return shape.fill === 'none' && shape.stroke
+            ? { ...shape, stroke: { ...shape.stroke, color } }
+            : { ...shape, fill: color }
+        }),
       )
       rememberColor(color)
       return
@@ -1639,7 +1673,12 @@ export function VectorStage({
       const angle = Math.atan2(point.y - gesture.center.y, point.x - gesture.center.x)
       // Delta TOTAL sobre a base (nunca acumulado): mesma régua do mover e do
       // redimensionar, e é o que mantém o arredondamento honesto.
-      const degrees = ((angle - gesture.startAngle) * 180) / Math.PI
+      const livre = ((angle - gesture.startAngle) * 180) / Math.PI
+      // O Construtor: com o mouse, a alça para a cada ⅛ de volta (45°); o dedo segue livre.
+      const degrees =
+        rotationSnap > 0 && event.pointerType === 'mouse'
+          ? Math.round(livre / rotationSnap) * rotationSnap
+          : livre
       // Mesma régua do mover: giro zero com nada pintado é ficar como está.
       if (degrees === 0 && editor.getState().asset === gesture.base) return
       const rotated = new Map(
@@ -2142,6 +2181,11 @@ export function VectorStage({
               <SceneDefs shapes={doc.shapes} />
               {onionShapes ? <SceneDefs shapes={onionShapes} idPrefix="onion-" /> : null}
               {preview ? <GradientDefs shapes={[preview]} /> : null}
+              {behind ? (
+                <g pointerEvents="none" data-pin-vista="atras">
+                  {behind}
+                </g>
+              ) : null}
               {/* Onion skin: o quadro ANTERIOR, apagadinho e sem eventos. Na tela da faixa é o
                   "Papel de seda" do Explorador, com os 28% do canvas. */}
               {onionShapes ? (
@@ -2177,6 +2221,11 @@ export function VectorStage({
                 </g>
               ) : null}
               {preview ? <ShapeElement shape={preview} /> : null}
+              {overlay ? (
+                <g pointerEvents="none" data-pin-vista="frente">
+                  {overlay}
+                </g>
+              ) : null}
 
               {/* Prévia da CANETA: contorno elástico até o cursor + os pontos já
                 marcados (o 1º maior = o alvo de fechar). O estilo de verdade

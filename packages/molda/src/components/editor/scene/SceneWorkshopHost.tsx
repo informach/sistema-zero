@@ -1,3 +1,4 @@
+import { CONSTRUTOR_FORMATO } from '@sistemazero/core/creations/named-versions'
 import { useCreatorPresentation } from '@sistemazero/ui/creator-presentation'
 import type { UseStore } from 'idb-keyval'
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
@@ -53,9 +54,18 @@ export function SceneWorkshopHost({
   // A Faísca (16/12/2026) tem a oficina dela, e o Explorador (17/12/2026) a mesma oficina com
   // `band="explorador"` (substitui no Explorador a montagem simplificada de 16/12). O gate é a
   // FAIXA, comparada uma a uma, nunca o `creatorBandLayout`. O bloco de aula (`exitable === false`)
-  // segue na oficina de sempre: as conferências da aula contam com as ferramentas dela.
+  // segue na oficina de sempre: as conferências da aula contam com as ferramentas dela. O
+  // Construtor (17/12/2026) também, atrás do passo B do formato (`CONSTRUTOR_FORMATO.grava`: as
+  // versões moram no documento); com ele desligado, o Construtor segue na oficina de sempre. O
+  // Inventor não muda.
   const band = useCreatorPresentation()?.band
-  const faisca = exitable && (band === 'faisca' || band === 'explorador') ? band : null
+  const faisca =
+    exitable &&
+    (band === 'faisca' ||
+      band === 'explorador' ||
+      (band === 'construtor' && CONSTRUTOR_FORMATO.grava))
+      ? band
+      : null
   const listen = useOptionalMoldaApp()?.adapter.renderPlatformListen
   const scope = useMemo(
     () => ({ store, persistence: createScenePersistence(store), active: false }),

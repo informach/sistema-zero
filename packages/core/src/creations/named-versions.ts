@@ -1,0 +1,105 @@
+/**
+ * Versões nomeadas DENTRO de uma criação (proposta "Pinta e Molda para o Construtor", 17/12/2026),
+ * com a mesma regra das versões de blocos do Estúdio (`../studio/block-versions.ts`):
+ *
+ * - "Guardar versão" acrescenta no fim; passou dos tetos (quantidade ou tamanho do JSON somado),
+ *   saem as mais antigas primeiro. Uma versão sozinha maior que o teto não é guardada (`null`).
+ * - "Voltar a esta" guarda ANTES o estado de agora como uma versão nova ("Antes de voltar a …"),
+ *   então nada se perde, e devolve o retrato escolhido para quem chamou trocar o documento.
+ *
+ * Aqui só a lista e os tetos. O retrato (`snapshot`) de cada versão passa pelo MESMO saneamento do
+ * documento da ferramenta, feito por quem lê (Pinta: `sanitizePintaAsset`; Molda: `readDocument`).
+ */
+export interface NamedVersion<T> {
+  id: string
+  name: string
+  createdAt: number
+  snapshot: T
+}
+
+export interface NamedVersionLimits {
+  /** Quantas versões no máximo. */
+  max: number
+  /** Tamanho máximo do nome. */
+  nameMax: number
+  /** Tamanho máximo do JSON de todas as versões somadas. */
+  maxChars: number
+}
+
+/** O Pinta e o Molda do Construtor: até 12 versões, nome de até 60 letras, 4 milhões de caracteres. */
+export const CREATION_VERSION_LIMITS: NamedVersionLimits = {
+  max: 12,
+  nameMax: 60,
+  maxChars: 4 * 1024 * 1024,
+}
+
+export const NAMED_VERSION_ID_PATTERN = /^[A-Za-z0-9_-]{1,64}$/
+
+/** O nome da versão que "Voltar a esta" guarda antes de trocar. */
+export function antesDeVoltarA(name: string, nameMax = CREATION_VERSION_LIMITS.nameMax): string {
+  return `Antes de voltar a ${name}`.slice(0, nameMax)
+}
+
+/** O tamanho das versões como ficam no documento (JSON). */
+export function namedVersionsChars(versions: readonly unknown[]): number {
+  return JSON.stringify(versions).length
+}
+
+/**
+ * Acrescenta uma versão no fim, tirando as mais antigas até caber nos tetos. `null` quando a versão
+ * sozinha não cabe. `measure` conta o tamanho como fica no ARQUIVO (padrão: o JSON; o Molda passa
+ * o seu, porque em memória os pixels são `Uint8Array` e no arquivo são base64).
+ */
+export function appendNamedVersion<V extends { id: string }>(
+  versions: readonly V[],
+  version: V,
+  limits: Pick<NamedVersionLimits, 'max' | 'maxChars'>,
+  measure: (versions: readonly V[]) => number = namedVersionsChars,
+): V[] | null {
+  if (measure([version]) > limits.maxChars) return null
+  const next = [...versions, version]
+  while (next.length > limits.max || measure(next) > limits.maxChars) next.shift()
+  return next
+}
+
+/**
+ * "Voltar a esta": guarda o retrato de agora como "Antes de voltar a …" e devolve a lista nova e o
+ * retrato escolhido. `null` quando a versão não existe ou o retrato de agora não cabe.
+ */
+export function restoreNamedVersion<T>(
+  versions: readonly NamedVersion<T>[],
+  id: string,
+  current: T,
+  options: {
+    now: number
+    newId: string
+    limits?: NamedVersionLimits
+    measure?: (versions: readonly NamedVersion<T>[]) => number
+  },
+): { versions: NamedVersion<T>[]; snapshot: T } | null {
+  const limits = options.limits ?? CREATION_VERSION_LIMITS
+  const chosen = versions.find((version) => version.id === id)
+  if (!chosen) return null
+  const backup: NamedVersion<T> = {
+    id: options.newId,
+    name: antesDeVoltarA(chosen.name, limits.nameMax),
+    createdAt: options.now,
+    snapshot: current,
+  }
+  const next = appendNamedVersion(versions, backup, limits, options.measure)
+  if (!next) return null
+  return { versions: next, snapshot: chosen.snapshot }
+}
+
+/**
+ * Rollout do formato novo (camadas com nome do Pinta e versões dentro do projeto nos dois editores),
+ * em DOIS passos, como manda `pinta-format.ts` ("leitor antes do gravador"):
+ *
+ * - Passo A (`grava: false`): os leitores entendem o formato novo; nada grava o formato novo e a
+ *   tela do Construtor fica desligada (o Construtor segue no editor comum).
+ * - Passo B (`grava: true`): os gravadores e a tela do Construtor ligam.
+ *
+ * É um objeto (não uma constante solta) para os testes ligarem o passo B sem depender do valor
+ * publicado. Fora dos testes, só um commit muda este valor.
+ */
+export const CONSTRUTOR_FORMATO = { grava: true }

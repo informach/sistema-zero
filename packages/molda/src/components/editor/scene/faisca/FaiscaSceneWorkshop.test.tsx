@@ -1,4 +1,5 @@
 import { describe, expect, test } from 'bun:test'
+import { CONSTRUTOR_FORMATO } from '@sistemazero/core/creations/named-versions'
 import { creatorPedagogicalPresentation } from '@sistemazero/core/creator-tools'
 import { CreatorPresentationProvider } from '@sistemazero/ui/creator-presentation'
 import { act, fireEvent, render, screen, waitFor, within } from '@testing-library/react'
@@ -429,6 +430,10 @@ describe('Molda da Faísca: quem escolhe a oficina é a faixa', () => {
     ['construtor', true, 'comum'],
   ] as const) {
     test(`${band}${exitable ? '' : ' no bloco de aula'}: oficina ${screenName}`, async () => {
+      // O Construtor tem a tela dele só com o passo B do formato (ver
+      // `ConstrutorSceneWorkshop.test.tsx`); aqui, no passo A, ele segue na oficina comum.
+      const grava = CONSTRUTOR_FORMATO.grava
+      CONSTRUTOR_FORMATO.grava = false
       const db = await nativeDatabase({ name: `faisca-host-${band}-${exitable}` })
       const probe = sceneViewportProbe()
       const source = createSceneProject({ kind: 'empty', name: 'Cena' })
@@ -457,6 +462,7 @@ describe('Molda da Faísca: quem escolhe a oficina é a faixa', () => {
         expect(sceneToJson(source).formatVersion).toBe(2)
       } finally {
         view.unmount()
+        CONSTRUTOR_FORMATO.grava = grava
       }
     })
   }

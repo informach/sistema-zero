@@ -9,6 +9,13 @@
  * dele PRECISA — todo o resto continua saindo v1, byte a byte como antes, e uma
  * versão antiga do Pinta continua lendo. O import aceita as duas; uma versão
  * antiga recusa a v2 com o recado de versão, em vez de perder os objetos calada.
+ *
+ * A v10 (Construtor, 17/12/2026) é a primeira com DOIS dígitos: personagem ou cenário vetorial
+ * com camadas com nome ou versões (`vectorNeedsConstrutorFormat`). Os números 8 e 9 já são dos
+ * envelopes regional e do ateliê (leitores próprios que reconstroem o desenho vetorial pelo
+ * sanitizador antigo e perderiam os campos calados). O medidor do backup soma o dígito a mais.
+ * Como o corpo de cada desenho na nuvem é este envelope com um asset (`assetToJson`), a v10 também
+ * impede uma aba antiga de baixar o desenho e cortá-lo.
  */
 
 import { tileLayerToWire } from '../assets/wire'
@@ -26,6 +33,7 @@ import {
   tilemapNeedsV6,
   tilemapNeedsV7,
   tilesetNeedsV4,
+  vectorNeedsConstrutorFormat,
   withPintaSchemaStamp,
 } from '../core/project'
 import { PINTA_MAX_SCHEMA, PINTA_RESOURCE_LIMITS } from '../core/projectConfig'
@@ -50,6 +58,11 @@ const COMPLETE_SCENE_VERSION = 4
 const PRECISE_SCENE_VERSION = 5
 const RESOURCE_SCENE_VERSION = 6
 const COLLISION_SCENE_VERSION = 7
+/**
+ * Camadas com nome e versões do Construtor no personagem/cenário vetorial. O leitor aceita já no
+ * passo A do rollout (`CONSTRUTOR_FORMATO`); só sai quando um desenho tem os campos novos.
+ */
+const VECTOR_LAYERS_VERSION = 10
 const READABLE_VERSIONS: ReadonlySet<unknown> = new Set([
   BASE_VERSION,
   OBJECTS_VERSION,
@@ -58,6 +71,7 @@ const READABLE_VERSIONS: ReadonlySet<unknown> = new Set([
   PRECISE_SCENE_VERSION,
   RESOURCE_SCENE_VERSION,
   COLLISION_SCENE_VERSION,
+  VECTOR_LAYERS_VERSION,
 ])
 export function canReadPintaBackupEnvelope(version: unknown): version is number {
   return READABLE_VERSIONS.has(version)
@@ -66,8 +80,9 @@ export function canReadPintaBackupEnvelope(version: unknown): version is number 
 const UTF8 = new TextEncoder()
 
 /**
- * ⚠️ Todas as versões têm UM dígito: o cabeçalho mede os mesmos bytes nas duas (o
- * medidor incremental do backup conta com isso).
+ * ⚠️ As versões até 7 têm UM dígito e o cabeçalho mede os mesmos bytes que o da v1. A v10 tem um
+ * byte a mais: o medidor incremental do backup soma `WIDE_HEADER_EXTRA_BYTES` quando algum
+ * desenho pede a v10 (`assetNeedsV10`).
  */
 function jsonHeader(version: number): string {
   return [
@@ -82,6 +97,7 @@ const EMPTY_JSON = `${JSON_HEADER}]\n}`
 const NON_EMPTY_PREFIX = `${JSON_HEADER}\n`
 const NON_EMPTY_SUFFIX = '\n  ]\n}'
 const ASSET_SEPARATOR = ',\n'
+const WIDE_HEADER_EXTRA_BYTES = String(VECTOR_LAYERS_VERSION).length - String(BASE_VERSION).length
 
 interface EncodedAssetBase {
   id: string
@@ -161,6 +177,8 @@ const ASSET_SEPARATOR_BYTES = utf8ByteLength(ASSET_SEPARATOR)
 interface CachedAssetBytes {
   updatedAt: number
   bytes: number
+  /** O desenho pede o envelope v10 (cabeçalho com um byte a mais)? */
+  wide: boolean
 }
 interface ProjectedAssetBytes extends CachedAssetBytes {
   id: string
@@ -171,6 +189,7 @@ interface InventoryEntry {
   updatedAt: number
   bytes: number | null
   asset: PintaAsset | null
+  wide: boolean
 }
 
 /**
@@ -198,7 +217,7 @@ export class GalleryBackupSizeCache {
     if (assets.length === 0) return EMPTY_JSON_BYTES
     let bytes = NON_EMPTY_FIXED_BYTES + ASSET_SEPARATOR_BYTES * (assets.length - 1)
     for (const asset of assets) bytes += this.#measure(asset, refreshIds.has(asset.id))
-    return bytes
+    return bytes + (assets.some(assetNeedsV10) ? WIDE_HEADER_EXTRA_BYTES : 0)
   }
 
   invalidate(ids: Iterable<string>): void {
@@ -255,8 +274,12 @@ export class GalleryBackupSizeCache {
   totalBytes(): number {
     if (this.#inventory.size === 0) return EMPTY_JSON_BYTES
     let bytes = NON_EMPTY_FIXED_BYTES + ASSET_SEPARATOR_BYTES * (this.#inventory.size - 1)
-    for (const entry of this.#inventory.values()) bytes += this.#entryBytes(entry)
-    return bytes
+    let wide = false
+    for (const entry of this.#inventory.values()) {
+      bytes += this.#entryBytes(entry)
+      wide ||= entry.wide
+    }
+    return bytes + (wide ? WIDE_HEADER_EXTRA_BYTES : 0)
   }
 
   /**
@@ -267,10 +290,12 @@ export class GalleryBackupSizeCache {
     const changedIds = new Set(changed.map((asset) => asset.id))
     let count = 0
     let bytes = 0
+    let wide = false
     for (const [id, entry] of this.#inventory) {
       if (changedIds.has(id)) continue
       count += 1
       bytes += this.#entryBytes(entry)
+      wide ||= entry.wide
     }
     for (const asset of changed) {
       count += 1
@@ -279,13 +304,20 @@ export class GalleryBackupSizeCache {
         id: asset.id,
         updatedAt: asset.updatedAt,
         bytes: utf8ByteLength(assetJsonFragment(asset)),
+        wide: assetNeedsV10(asset),
       }
       this.#projections.set(asset, projection)
       this.#pending.set(asset.id, projection)
       bytes += projection.bytes
+      wide ||= projection.wide
     }
     if (count === 0) return EMPTY_JSON_BYTES
-    return NON_EMPTY_FIXED_BYTES + ASSET_SEPARATOR_BYTES * (count - 1) + bytes
+    return (
+      NON_EMPTY_FIXED_BYTES +
+      ASSET_SEPARATOR_BYTES * (count - 1) +
+      bytes +
+      (wide ? WIDE_HEADER_EXTRA_BYTES : 0)
+    )
   }
 
   /** A gravação de `changed` deu certo: entram no inventário com os bytes já medidos. */
@@ -300,8 +332,9 @@ export class GalleryBackupSizeCache {
           : this.#measure(asset, true)
       this.#projections.delete(asset)
       this.#pending.delete(asset.id)
-      this.#assets.set(asset.id, { updatedAt: asset.updatedAt, bytes })
-      this.#inventory.set(asset.id, { updatedAt: asset.updatedAt, bytes, asset: null })
+      const wide = assetNeedsV10(asset)
+      this.#assets.set(asset.id, { updatedAt: asset.updatedAt, bytes, wide })
+      this.#inventory.set(asset.id, { updatedAt: asset.updatedAt, bytes, asset: null, wide })
     }
   }
 
@@ -332,6 +365,7 @@ export class GalleryBackupSizeCache {
       updatedAt: asset.updatedAt,
       bytes: known,
       asset: known === null ? asset : null,
+      wide: assetNeedsV10(asset),
     })
   }
 
@@ -348,7 +382,11 @@ export class GalleryBackupSizeCache {
     const cached = this.#assets.get(asset.id)
     if (!force && cached?.updatedAt === asset.updatedAt) return cached.bytes
     const fragmentBytes = utf8ByteLength(assetJsonFragment(asset))
-    this.#assets.set(asset.id, { updatedAt: asset.updatedAt, bytes: fragmentBytes })
+    this.#assets.set(asset.id, {
+      updatedAt: asset.updatedAt,
+      bytes: fragmentBytes,
+      wide: assetNeedsV10(asset),
+    })
     return fragmentBytes
   }
 }
@@ -477,7 +515,7 @@ export function pintaBackupContainer(assets: readonly unknown[], version: number
   return { format: FORMAT, version, assets }
 }
 
-// Internal building blocks for new containers; the public writer/reader still admits 0–7.
+// Internal building blocks for new containers; the public writer/reader admits 1–7 and 10.
 export { decodeAsset as decodePintaBackupAsset, encodeAsset as encodePintaBackupAsset }
 
 /** O desenho usa algo que o envelope v2 não descreve (pede o v3 ou o v4)? */
@@ -512,6 +550,7 @@ export function assetNeedsV5(asset: PintaAsset): boolean {
  * o arquivo inteiro com recado, em vez de importar os mapas cortados.
  */
 export function envelopeVersionFor(assets: readonly PintaAsset[]): number {
+  if (assets.some(assetNeedsV10)) return VECTOR_LAYERS_VERSION
   if (
     assets.some((asset) =>
       asset.kind === 'tilemap'
@@ -532,6 +571,18 @@ export function envelopeVersionFor(assets: readonly PintaAsset[]): number {
   if (assets.some(assetNeedsV4)) return COMPLETE_SCENE_VERSION
   if (assets.some(assetNeedsV3)) return SCENE_VERSION
   return assets.some(assetNeedsV2) ? OBJECTS_VERSION : BASE_VERSION
+}
+
+/**
+ * O personagem ou cenário vetorial tem camadas com nome ou versões (o formato do Construtor)? Só
+ * o envelope 10 descreve: um Pinta anterior recusa o arquivo inteiro em vez de importar o desenho
+ * sem eles. Decide pelo conteúdo, como os outros.
+ */
+export function assetNeedsV10(asset: PintaAsset): boolean {
+  return (
+    (asset.kind === 'vector-sprite' || asset.kind === 'vector-background') &&
+    vectorNeedsConstrutorFormat(asset)
+  )
 }
 
 /** O desenho usa algo que só o envelope v2 descreve (objetos, peças por camada)? */

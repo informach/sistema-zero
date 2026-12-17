@@ -261,6 +261,12 @@ export interface PintaHostAdapter {
    * guardado, o Pinta confirma com `ack(id)`. Falha não confirma (o arquivo volta na próxima).
    */
   guardianInbox?: PintaGuardianInbox
+  /**
+   * O Plano do Construtor (proposta de 17/12/2026): as partes que a missão do Pensa pediu (os
+   * `assetSlots` de arte da missão aberta). Com elas, o Plano mostra uma linha por parte (Fazer,
+   * Fazendo, Feito, guardado neste aparelho); sem elas, a criança escreve a própria lista.
+   */
+  planParts?: readonly { id: string; name: string }[]
 }
 
 /** Um arquivo que o responsável mandou (`.pinta.json` ou `.zip` do Pinta). */

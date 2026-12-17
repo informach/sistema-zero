@@ -3,7 +3,9 @@
  * Voltar, a miniatura e o nome com o "Guardado" em pílula menta, espaço, Desfazer, a divisória,
  * Apoios, "Me ajuda" (só quando o host manda o link) e "Pronto!". Saíram o Trazer 3D, o Salvar e
  * exportar, o Refazer e as abas: o que é do adulto mora na área do responsável. O Explorador
- * (17/12/2026) usa a mesma barra com o Refazer de volta, ao lado do Desfazer (`onRedo`).
+ * (17/12/2026) usa a mesma barra com o Refazer de volta, ao lado do Desfazer (`onRedo`). O
+ * Construtor (17/12/2026) troca os Apoios por Plano, Versões e Apoios (`tools`) e o "Pronto!"
+ * pelo Conferir (`finish`).
  */
 import type { ApoiosDeUso } from '@sistemazero/core/kids-platform'
 import { ApoiosMenu } from '@sistemazero/ui/apoios-menu'
@@ -11,7 +13,7 @@ import {
   useCreatorPresentation,
   useCreatorPresentationController,
 } from '@sistemazero/ui/creator-presentation'
-import type { JSX } from 'react'
+import type { JSX, ReactNode } from 'react'
 import { useStore } from 'zustand'
 import { EXPLORADOR_SCENE_COPY, FAISCA_SCENE_COPY } from '../../../../core/faiscaSceneCopy'
 import type { MoldaSceneDocument } from '../../../../scene/document'
@@ -27,7 +29,7 @@ const copy = FAISCA_SCENE_COPY.bar
  * orientação", que aqui seria um segundo Ouvir ao lado do Zappy). Mesma regra de gravação dele:
  * com os apoios do perfil, grava no perfil; sem eles, na preferência da ferramenta.
  */
-function FaiscaApoios(): JSX.Element | null {
+export function FaiscaApoios(): JSX.Element | null {
   const presentation = useCreatorPresentation(),
     controller = useCreatorPresentationController()
   if (!presentation || !controller) return null
@@ -84,6 +86,8 @@ export function FaiscaSceneBar({
   onRedo,
   onDone,
   doneBusy,
+  tools,
+  finish,
 }: {
   editor: EditorStore<MoldaSceneDocument>
   name: string
@@ -97,6 +101,10 @@ export function FaiscaSceneBar({
   onRedo?: () => void
   onDone(): void
   doneBusy: boolean
+  /** O que fica no lugar dos Apoios (o Plano, as Versões e os Apoios do Construtor). */
+  tools?: ReactNode
+  /** O que fica no lugar do "Pronto!" (o Conferir do Construtor). */
+  finish?: ReactNode
 }): JSX.Element {
   const host = useMoldaHostChrome()
   const canUndo = useStore(editor, (state) => state.canUndo)
@@ -161,7 +169,7 @@ export function FaiscaSceneBar({
         </button>
       ) : null}
       <span className="mld-fx-bar__divider" aria-hidden="true" />
-      <FaiscaApoios />
+      {tools ?? <FaiscaApoios />}
       {askHelp ? (
         <a
           className="mld-fx-help"
@@ -176,16 +184,18 @@ export function FaiscaSceneBar({
           {askHelp.label}
         </a>
       ) : null}
-      <button
-        type="button"
-        className="mld-fx-done"
-        aria-busy={doneBusy}
-        disabled={doneBusy}
-        onClick={onDone}
-      >
-        <FaiscaIcon.star />
-        {copy.done}
-      </button>
+      {finish ?? (
+        <button
+          type="button"
+          className="mld-fx-done"
+          aria-busy={doneBusy}
+          disabled={doneBusy}
+          onClick={onDone}
+        >
+          <FaiscaIcon.star />
+          {copy.done}
+        </button>
+      )}
     </header>
   )
 }

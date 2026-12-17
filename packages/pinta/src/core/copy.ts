@@ -1652,6 +1652,340 @@ export const COPY = {
     falaParou: 'Parou. Qual quadro você quer mudar?',
     falaUmQuadro: 'Faça mais um quadro para ver mexer.',
   },
+  // O Pinta do Construtor (proposta "Pinta e Molda para o Construtor", 17/12/2026, prancha 2 do
+  // canvas). As frases do canvas; o "herói" do exemplo virou "o desenho" e o "braço", a camada.
+  construtor: {
+    voltar: 'Voltar para Minhas criações',
+    plano: 'Plano',
+    versoes: 'Versões',
+    apoios: 'Apoios',
+    conferir: 'Conferir',
+    fechar: 'Fechar',
+    tool: {
+      escolher: 'Escolher',
+      lapis: 'Lápis',
+      linha: 'Linha',
+      formas: 'Formas',
+      balde: 'Balde',
+      apagar: 'Apagar',
+      pegar: 'Pegar cor',
+    },
+    falaInicial: 'Antes de girar, espelhar ou crescer, eu pergunto o que você espera ver.',
+    fala: {
+      escolher: 'Toque numa parte do desenho. A etiqueta diz o que vai mudar.',
+      lapis: (camada: string | null) =>
+        camada ? `Desenho livre. O traço vai para a camada ${camada}.` : 'Desenho livre.',
+      linha: 'Arraste para fazer uma linha reta.',
+      formas:
+        'Forma pronta: cheia, só o contorno ou os dois. Qual combina com o que você quer mostrar?',
+      balde: 'Toque numa forma para pintar o fundo ou o contorno dela.',
+      apagar: (camada: string | null) =>
+        camada
+          ? `Apaga só na camada ${camada}. As outras ficam como estão.`
+          : 'Passe o dedo onde quer apagar.',
+      pegar: 'Pegue uma cor do desenho para usar de novo. Cores iguais ligam as criações do jogo.',
+    },
+    grossura: 'Grossura',
+    grossuras: { fina: 'Fina', media: 'Média', grossa: 'Grossa', bemGrossa: 'Bem grossa' },
+    formas: 'Formas prontas',
+    forma: {
+      retangulo: 'Retângulo',
+      circulo: 'Círculo',
+      triangulo: 'Triângulo',
+      estrela: 'Estrela',
+    },
+    formaFala: (nome: string, camada: string | null) =>
+      camada
+        ? `${nome}. Arraste na folha para fazer do tamanho que quiser. Ela vai para a camada ${camada}.`
+        : `${nome}. Arraste na folha para fazer do tamanho que quiser.`,
+    comoFica: 'Como a forma fica',
+    preenchimento: { cheia: 'Cheia', contorno: 'Contorno', osDois: 'Os dois' },
+    preenchimentoFala: {
+      cheia: 'Cheia, sem contorno: fica mais suave.',
+      contorno: 'Só o contorno: dá para ver o que está atrás.',
+      osDois: 'Cheia e com contorno: destaca do fundo.',
+    },
+    baldePinta: 'O balde pinta',
+    baldeModo: { fundo: 'O fundo', contorno: 'O contorno' },
+    pegarDica: 'Toque no desenho para pegar uma cor',
+    guardarCor: 'Guardar nas cores do projeto',
+    corGuardada: 'Guardei nas cores do projeto. Elas aparecem em todas as criações deste jogo.',
+    coresDoProjeto: 'Cores do projeto',
+    corDoProjeto: (numero: number) => `Cor do projeto ${numero}`,
+    // Escolher: o alvo, os três jeitos e o resto da carta.
+    mudar: 'Mudar o que está escolhido',
+    jeitoDeMudar: 'Jeito de mudar',
+    jeito: { mover: 'Mover', tamanho: 'Tamanho', girar: 'Girar' },
+    jeitoFala: {
+      mover: 'Mover muda o lugar. O tamanho e o giro ficam iguais.',
+      tamanho: 'Tamanho muda as medidas. O lugar fica o mesmo.',
+      girar: 'Girar e espelhar mudam para onde aponta. O tamanho fica igual.',
+    },
+    acao: {
+      esquerda: 'Esquerda',
+      cima: 'Cima',
+      baixo: 'Baixo',
+      direita: 'Direita',
+      menor: 'Menor',
+      maior: 'Maior',
+      girarEsq: '⅛ ↺',
+      girarDir: '⅛ ↻',
+      espelhar: 'Espelhar',
+      dePonta: 'De ponta',
+    },
+    acaoAria: {
+      esquerda: 'Um passo para a esquerda',
+      cima: 'Um passo para cima',
+      baixo: 'Um passo para baixo',
+      direita: 'Um passo para a direita',
+      menor: 'Menor',
+      maior: 'Maior',
+      girarEsq: 'Girar ⅛ de volta para a esquerda',
+      girarDir: 'Girar ⅛ de volta para a direita',
+      espelhar: 'Espelhar para o lado',
+      dePonta: 'Espelhar de cabeça para baixo',
+    },
+    copiar: 'Copiar',
+    original: 'Original',
+    originalAria: 'Mostrar o original tracejado',
+    tirar: 'Tirar',
+    escolhidoTudo: (camadas: number) =>
+      camadas > 0
+        ? `Escolhido: o desenho todo (${camadas} ${camadas === 1 ? 'camada' : 'camadas'})`
+        : 'Escolhido: o desenho todo',
+    escolhidoCamada: (nome: string) => `Escolhido: só a camada ${nome}`,
+    escolhidoFormas: (formas: number) =>
+      formas === 1 ? 'Escolhido: uma forma' : `Escolhido: ${formas} formas`,
+    mexerNaCamada: (nome: string) => `Mexer só na camada ${nome}`,
+    mexerNoTodo: 'Mexer no desenho todo',
+    agoraCamada: (nome: string) => `Agora só a camada ${nome} muda. O resto fica como está.`,
+    agoraTudo: 'Agora o desenho todo muda junto: todas as camadas.',
+    escolhaPrimeiro: 'Primeiro toque numa parte do desenho.',
+    travadaCamada: (nome: string) => `A camada ${nome} está travada. Destrave para mudar.`,
+    travadaTudo: (nome: string) =>
+      `A camada ${nome} está travada, então o desenho todo não muda. Destrave ou mexa só numa camada.`,
+    andou: 'Andou um passo. O tracejado mostra onde estava.',
+    alvoTudo: 'O desenho',
+    alvoCamada: (nome: string) => `A camada ${nome}`,
+    ficouMenor: (alvo: string) => `${alvo} ficou menor. Compare com o tracejado.`,
+    ficouMaior: (alvo: string) => `${alvo} ficou maior. O tracejado mostra o tamanho de antes.`,
+    girou: 'Girou ⅛ de volta.',
+    espelhou: 'Espelhou para o lado.',
+    dePontaFala: 'De cabeça para baixo! O tamanho mudou?',
+    copiou: 'A cópia guarda o desenho como está agora. Mude o original e compare os dois.',
+    tirou: 'Tirei. O Desfazer traz de volta.',
+    tirarTudo:
+      'Para tirar uma parte, escolha a camada e toque em Tirar nela. O Desfazer traz de volta.',
+    prever: {
+      selo: 'Prever',
+      cartao: 'Prever antes de mudar',
+      naoSei: 'Não sei, mostra',
+      antes: 'Antes de mudar: o que você espera?',
+      perguntaGirar: (camada: string | null) =>
+        camada
+          ? `Depois de girar ⅛, a parte de cima da camada ${camada} vai ficar mais para que lado?`
+          : 'Depois de girar ⅛, a parte de cima do desenho vai ficar mais para que lado?',
+      lado: {
+        direita: 'Mais para a direita',
+        esquerda: 'Mais para a esquerda',
+        meio: 'Reta, no meio',
+      },
+      explicaGirar: (lado: 'direita' | 'esquerda' | 'meio') =>
+        lado === 'meio'
+          ? 'A parte de cima foi para o meio.'
+          : `A parte de cima foi para a ${lado}.`,
+      perguntaEspelhar: (agora: 'direita' | 'esquerda') =>
+        `Hoje a frente aponta para a ${agora}. Depois de espelhar, aponta para onde?`,
+      para: { direita: 'Para a direita', esquerda: 'Para a esquerda' },
+      explicaEspelhar: (lado: string) => `Agora a frente aponta para a ${lado}.`,
+      perguntaEspelharCamada: (nome: string) =>
+        `Espelhando só a camada ${nome}, o desenho todo muda de lado?`,
+      camadaVira: { mesmo: 'Não, só a camada vira', outro: 'Sim, ele todo vira' },
+      explicaEspelharCamada: 'Só a camada virou: o resto ficou igual.',
+      perguntaMaior: (camada: string | null) =>
+        camada
+          ? `Se a camada ${camada} crescer mais um passo, ainda cabe na folha?`
+          : 'Se o desenho crescer mais um passo, ainda cabe na folha?',
+      cabe: { cabe: 'Cabe', passa: 'Passa da folha' },
+      explicaCabe: 'Coube. Compare com o tracejado.',
+      explicaPassa: 'Passou da folha: uma parte saiu.',
+      previuCerto: 'Você previu certo!',
+      voceDisse: (resposta: string) => `Você disse "${resposta}".`,
+      porQue: 'Por que será?',
+      proximaVez: 'Da próxima vez, tente prever.',
+    },
+    // Ver no cenário (só de vista: nunca entra no desenho nem nas exportações).
+    verNoCenario: 'Ver no cenário',
+    verComPersonagem: 'Ver com o personagem',
+    escolherCenario: 'Escolha um cenário seu',
+    escolherPersonagem: 'Escolha um personagem seu',
+    semCenario: 'Você ainda não tem um cenário de desenho. Faça um em Minhas criações.',
+    semPersonagem: 'Você ainda não tem um personagem de desenho. Faça um em Minhas criações.',
+    soParaVer: (nome: string) => `${nome} · só para ver, não entra no desenho`,
+    cenarioFala: 'Este cenário é só para ver. O desenho aparece bem na frente dele?',
+    personagemFala: 'O personagem é só para ver. Ele aparece bem na frente deste cenário?',
+    voltouFolha: 'Voltou à folha branca.',
+    // Camadas (valem para todos os quadros).
+    camadas: (numero: number, maximo: number) => `Camadas · ${numero} de ${maximo}`,
+    nova: 'Nova',
+    novaCamada: 'Nova camada',
+    camadasDica: 'A de cima aparece na frente, em todos os quadros.',
+    semCamadas: 'Ainda não há camadas. Toque em Nova para criar a primeira.',
+    nomeDaCamada: 'Nome da camada',
+    ok: 'OK',
+    escolherCamada: (nome: string) => `Desenhar na camada ${nome}`,
+    esconderCamada: (nome: string) => `Esconder a camada ${nome}`,
+    mostrarCamada: (nome: string) => `Mostrar a camada ${nome}`,
+    travadaSelo: 'travada',
+    camadaAcao: {
+      subir: 'Subir',
+      descer: 'Descer',
+      nome: 'Nome',
+      travar: 'Travar',
+      destravar: 'Destravar',
+      tirar: 'Tirar',
+    },
+    camadaAcaoAria: {
+      subir: (nome: string) => `Subir a camada ${nome}`,
+      descer: (nome: string) => `Descer a camada ${nome}`,
+      nome: (nome: string) => `Mudar o nome da camada ${nome}`,
+      travar: (nome: string) => `Travar a camada ${nome}`,
+      destravar: (nome: string) => `Destravar a camada ${nome}`,
+      tirar: (nome: string) => `Tirar a camada ${nome}`,
+    },
+    camadasCheias: 'Seis camadas é o máximo. Tire uma que você não usa.',
+    camadaNova: 'Camada nova, em cima de todas. Escreva o nome do que ela vai guardar.',
+    camadaNomeOk: (nome: string) => `A camada se chama ${nome}. O nome diz o que ela guarda?`,
+    camadaSemNome: (nome: string) =>
+      `Ainda está "${nome}". Toque em Nome e escreva o que ela guarda, como "Sombra".`,
+    camadaSumiu: (nome: string) => `A camada ${nome} sumiu da vista. Ela continua guardada.`,
+    camadaVoltou: (nome: string) => `A camada ${nome} voltou.`,
+    camadaTravou: (nome: string) => `A camada ${nome} ficou travada: nada muda nela sem querer.`,
+    camadaDestravou: (nome: string) => `A camada ${nome} foi destravada.`,
+    ordemMudou: 'A ordem mudou em todos os quadros. Olhe o que aparece na frente.',
+    camadaTirada: (nome: string) =>
+      `Tirei a camada ${nome} de todos os quadros. O Desfazer traz de volta.`,
+    naoTiraTravada: (nome: string) => `A camada ${nome} está travada. Destrave antes de tirar.`,
+    naoTiraUnica: 'Esta é a única camada. Ela fica.',
+    camadaEscolhida: (nome: string) => `Agora você desenha na camada ${nome}.`,
+    // Quadros (só no personagem).
+    quadros: 'Quadros da animação',
+    animacao: (nome: string) => `Animação ${nome}. Trocar de animação`,
+    animacoes: 'Animações',
+    novaAnimacao: 'Nova animação',
+    nomeDaAnimacao: 'Nome da animação',
+    oQueMuda: 'O que muda:',
+    muda: {
+      camada: (nome: string) => `a camada ${nome}`,
+      lugar: 'o lugar',
+      tamanho: 'o tamanho',
+      pose: 'nada: é uma pose',
+    },
+    combinado: (muda: string) =>
+      `Combinado: nesta animação muda ${muda}. O resto fica igual em todos os quadros.`,
+    quadro: (numero: number) => `Quadro ${numero}`,
+    novoQuadro: 'Novo quadro, cópia do último',
+    falaQuadro: (numero: number) => `Quadro ${numero}. O anterior aparece clarinho para comparar.`,
+    falaNovoQuadro: (numero: number, muda: string) =>
+      `Quadro ${numero}, cópia do último. Mude só ${muda}.`,
+    quadrosCheios: 'Oito quadros é o máximo desta animação.',
+    papelDeSeda: 'Papel de seda',
+    velocidade: 'Velocidade',
+    velocidadeAria: (nome: string) => `Velocidade: ${nome}. Trocar`,
+    vel: { devagar: 'Devagar', normal: 'Normal', rapido: 'Rápido' },
+    verMexer: 'Ver mexer',
+    parar: 'Parar',
+    falaParou: 'Parou. Algum quadro pulou demais?',
+    falaUmQuadro: 'Uma pose só não mexe. Faça mais um quadro.',
+    falaMexendo: (muda: string) => `Repare no ritmo: ${muda} muda no mesmo passo?`,
+    falaProximo: (numero: number) => `Quadro ${numero}. Toque de novo para o próximo.`,
+    animacaoEscolhida: (nome: string) => `Animação ${nome}. O que muda de um quadro para o outro?`,
+    animacaoNova: (nome: string) => `Animação nova: ${nome}. Dê um nome que diga o movimento.`,
+    // Plano: Fazer, Fazendo e Feito.
+    planoTitulo: 'Plano do desenho',
+    planoDoPensa: 'Veio do plano do jogo, no Pensa',
+    etapa: { fazer: 'Fazer', fazendo: 'Fazendo', feito: 'Feito' },
+    passarPara: (item: string, etapa: string, proxima: string) =>
+      `${item}: ${etapa}. Passar para ${proxima}`,
+    toqueParaPassar: (proxima: string) => `Toque para passar para ${proxima}`,
+    planoDica: 'Uma parte de cada vez. Quando uma etapa muda, o plano muda junto.',
+    nomeDaParte: 'Nome da parte',
+    porNoPlano: 'Pôr no plano',
+    planoVazio: 'Escreva as partes do desenho, uma de cada vez.',
+    planoFala: {
+      fazer: (item: string) => `${item} voltou para fazer. O que mudou no plano?`,
+      fazendo: (item: string) => `Fazendo agora: ${item}. Uma parte de cada vez.`,
+      feito: (item: string) => `Feito: ${item}. Qual é a próxima parte?`,
+    },
+    // Versões, a imagem e o arquivo.
+    versoesConta: (numero: number, maximo: number) => `${numero} de ${maximo} guardadas`,
+    nomeDaVersao: 'Nome da versão',
+    guardarVersao: 'Guardar versão',
+    comparar: 'Comparar',
+    voltarAEsta: 'Voltar a esta',
+    voltarAVersao: (nome: string) => `Voltar à versão ${nome}`,
+    semVersoes: 'Nenhuma versão ainda. Guarde a primeira quando gostar de como está.',
+    versaoSemNome: 'Escreva um nome que diga o que mudou, como "capa azul".',
+    versaoGuardada: (nome: string) => `Guardei "${nome}". Dá para abrir e continuar dali depois.`,
+    versaoGrande:
+      'Esta versão ficou grande demais para guardar. Tire o que você não usa e tente de novo.',
+    voltou: (nome: string) =>
+      `Voltei a "${nome}". O que estava na folha ficou guardado como "Antes de voltar".`,
+    naoVoltou: 'Não deu para voltar a esta versão.',
+    comparando: (nome: string) => `Lado a lado com "${nome}". O que mudou de lá para cá?`,
+    hoje: (hora: string) => `hoje, ${hora}`,
+    ontem: (hora: string) => `ontem, ${hora}`,
+    fazerImagem: 'Fazer imagem para mostrar',
+    imagemNota:
+      'A imagem vai para Minhas criações. Ela não guarda as camadas nem os quadros: para continuar mudando, o desenho segue aqui, com as versões.',
+    imagemFeita:
+      'Fiz a imagem em Minhas criações. Ela é para mostrar: as camadas e os quadros ficaram só no desenho.',
+    baixarArquivo: 'Baixar arquivo',
+    arquivoNota: 'O arquivo guarda tudo: camadas, quadros e versões.',
+    arquivoBaixado: 'Baixei o arquivo do desenho, com tudo dentro.',
+    // Conferir antes do jogo.
+    conferirTitulo: 'Conferir antes do jogo',
+    conferirFala: 'Antes de levar ao jogo: confira cada item.',
+    check: {
+      camadas: 'Cada camada tem o nome do que guarda',
+      versao: 'Guardei uma versão hoje',
+      animacao: 'A animação volta ao começo sem pulo',
+      cenario: 'O desenho aparece bem na frente do cenário',
+      cenarioDoCenario: 'O personagem aparece bem na frente deste cenário',
+      fora: 'Alguém de fora entendeu o desenho',
+    },
+    nota: {
+      auto: 'A ferramenta conferiu',
+      camadas: 'Falta nome em uma camada',
+      semCamadas: 'Crie as camadas e dê nome a elas',
+      versao: 'Abra Versões e guarde uma',
+      animacao: 'O último quadro ficou longe do primeiro. Confira com "Ver mexer"',
+      cenario: 'Confira com "Ver no cenário"',
+      cenarioDoCenario: 'Confira com "Ver com o personagem"',
+      fora: 'Mostre a alguém e pergunte',
+    },
+    previa:
+      'Assim ele aparece no jogo, do tamanho de verdade. Dá para ver bem na frente do cenário?',
+    previaAria: 'O desenho no cenário, do tamanho do jogo',
+    tudoConferido: 'Tudo conferido.',
+    faltam: (faltam: number, total: number) =>
+      `Faltam ${faltam} de ${total}. Qual você confere agora?`,
+    usarNoJogo: 'Usar no jogo',
+    foiParaOJogo: 'O desenho foi para o jogo no Estúdio. Se mudar aqui, o jogo pega a versão nova.',
+    semJogo: 'Este desenho não é de um jogo do Pensa: no Estúdio, use "Trazer do Pinta".',
+    // Os apoios da tela (Prever começa ligado).
+    apoio: {
+      prever: {
+        nome: 'Prever antes de mudar',
+        texto: 'O Zappy pergunta o que vai acontecer antes de girar, espelhar ou crescer.',
+      },
+      cenario: {
+        nome: 'Ver no cenário',
+        texto: 'Um cenário seu aparece atrás, só para comparar.',
+      },
+      seda: { nome: 'Papel de seda', texto: 'O quadro anterior aparece clarinho.' },
+    },
+  },
   // Rótulos de acessibilidade (aria-label) + defaults do modelo que aparecem na
   // UI — centralizados aqui p/ i18n e p/ não repetir literais soltos nas telas.
   a11y: {

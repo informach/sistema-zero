@@ -21,10 +21,28 @@
  * onde a criança toca na folha), a carta do Escolher com Girar (um quarto de volta) e Espelhar,
  * as Partes (`ExploradorPartes`) e os Quadros (`ExploradorQuadros`) quando o desenho é um
  * personagem. A Faísca não muda.
+ *
+ * ⭐ O Construtor (17/12/2026, prancha 2 do canvas "Pinta e Molda para o Construtor") também usa
+ * ESTE editor, com `band="construtor"`: a barra com Plano, Versões, Apoios e Conferir, o trilho
+ * de sete instrumentos, o Escolher com o alvo, os três jeitos e o Prever (`ConstrutorEscolher`),
+ * as Camadas (`ConstrutorCamadas`), os Quadros (`ConstrutorQuadros`), o Ver no cenário e os
+ * painéis (`ConstrutorPaineis`). O reenvio ao Estúdio (`useStudioResync`) vale em toda faixa.
  */
+import { CREATION_VERSION_LIMITS } from '@sistemazero/core/creations/named-versions'
 import { type JSX, type PointerEvent, useEffect, useLayoutEffect, useRef, useState } from 'react'
+import { activeShapesOf } from '../../../core/assetEdit'
+import type { PintaWorkshopAsset } from '../../../core/assetMemory'
 import { COPY } from '../../../core/copy'
-import { PINTA_LIMITS } from '../../../core/project'
+import { newId } from '../../../core/id'
+import { PINTA_LIMITS, type VectorFrame } from '../../../core/project'
+import {
+  restoreVectorVersion,
+  saveVectorVersion,
+  type VectorVersionedAsset,
+} from '../../../core/vectorVersions'
+import { triggerDownload } from '../../../export/download'
+import { dataUrlToBlob } from '../../../export/png'
+import { buildStudioMapBundle } from '../../../export/studioMapBundle'
 import {
   boundsCenter,
   boundsUnion,
@@ -34,20 +52,60 @@ import {
   shapeBounds,
   translateShape,
 } from '../../../vector/geometry'
+import { clipPathId, resolveMaskScene } from '../../../vector/mask'
 import type { VectorShape } from '../../../vector/model'
-import { VectorFrameSvg } from '../../../vector/VectorFrameSvg'
+import { SceneDefs, ShapeElement, VectorFrameSvg } from '../../../vector/VectorFrameSvg'
+import { usePintaApp, usePintaGallery } from '../../appContext'
 import { isPlainClick, usePintaHostChrome } from '../../hostChrome'
 import { Dialog } from '../../ui/Dialog'
 import { useToast } from '../../ui/Toast'
-import { useEditor, useEditorStores } from '../editorContext'
+import { useEditor, useEditorStores, useSession } from '../editorContext'
+import { useStudioResync } from '../useStudioResync'
 import { useVectorEditor } from '../vector/VectorEditorScope'
 import { FAISCA_SCALE_STEP } from '../vector/VectorSelectionBar'
 import { VectorStage } from '../vector/VectorStage'
 import { occupiedBoundsOf, offsetInsideDoc } from '../vector/vectorTools'
+import { ConstrutorCamadas } from './ConstrutorCamadas'
+import {
+  CartaDoEscolher,
+  CartaoPrever,
+  EtiquetaDoAlvo,
+  Traco,
+  useEscolherDoConstrutor,
+} from './ConstrutorEscolher'
+import {
+  type Apoio,
+  CompararVersao,
+  EscolherVista,
+  type ItemConferido,
+  PainelApoios,
+  PainelConferir,
+  PainelPlano,
+  PainelVersoes,
+} from './ConstrutorPaineis'
+import { ConstrutorQuadros } from './ConstrutorQuadros'
+import { camadasDoDesenho, temCamadas } from './camadas'
+import {
+  animacaoVoltaAoComeco,
+  CHAVES,
+  camadasComNome,
+  ehListaDeCores,
+  ehMarcas,
+  ehPlano,
+  gravarLocal,
+  guardarCorDoProjeto,
+  type ItemDoPlano,
+  lerLocal,
+  type MarcasDaCrianca,
+  planoComPartes,
+  proximaEtapa,
+  versaoDeHoje,
+} from './construtor'
 import { ExploradorPartes } from './ExploradorPartes'
 import { ExploradorQuadros, ExploradorTocador } from './ExploradorQuadros'
 import { FAISCA_ZAPPY_SRC, FaiscaApoios, FaiscaOuvir, FaiscaZappyFala } from './FaiscaZappy'
 import {
+  CONSTRUTOR_THICKNESS,
   EXPLORADOR_FORMAS,
   EXPLORADOR_THICKNESS,
   FAISCA_COLORS,
@@ -126,19 +184,28 @@ function SeloGuardado(): JSX.Element {
   )
 }
 
+/** Os painéis da barra do Construtor (um aberto por vez). */
+type PainelDoConstrutor = 'plano' | 'versoes' | 'apoios' | 'conferir' | 'vista'
+
 function Barra({
   band,
   onBack,
   closing,
   onDone,
   finishing,
+  painel = null,
+  onPainel,
 }: {
   band: FaixaDoEditor
   onBack: (() => void) | null
   closing: boolean
   onDone: () => void
   finishing: boolean
+  /** O Construtor: o painel aberto e a troca (Plano, Versões, Apoios, Conferir). */
+  painel?: PainelDoConstrutor | null
+  onPainel?: (painel: PainelDoConstrutor) => void
 }): JSX.Element {
+  const construtor = band === 'construtor'
   const { editor } = useEditorStores()
   const name = useEditor((state) => state.asset.name)
   const canUndo = useEditor((state) => state.canUndo)
@@ -150,7 +217,7 @@ function Barra({
         <button
           type="button"
           className="pin-faisca-ib"
-          aria-label={COPY.faisca.back}
+          aria-label={construtor ? COPY.construtor.voltar : COPY.faisca.back}
           disabled={closing}
           aria-busy={closing}
           onClick={onBack}
@@ -158,7 +225,7 @@ function Barra({
           <IconeVoltar />
         </button>
       ) : null}
-      <Miniatura size={band === 'explorador' ? 52 : 60} />
+      <Miniatura size={band === 'faisca' ? 60 : band === 'explorador' ? 52 : 46} />
       <span className="pin-faisca-nome">
         <span className="pin-faisca-nome__texto" title={name}>
           {name}
@@ -175,7 +242,7 @@ function Barra({
       >
         <IconeDesfazer />
       </button>
-      {band === 'explorador' ? (
+      {band !== 'faisca' ? (
         <button
           type="button"
           className="pin-faisca-ib"
@@ -187,7 +254,39 @@ function Barra({
         </button>
       ) : null}
       <span className="pin-faisca-divisoria" aria-hidden="true" />
-      <FaiscaApoios />
+      {construtor && onPainel ? (
+        <>
+          <button
+            type="button"
+            className="pin-construtor-pilula"
+            aria-expanded={painel === 'plano'}
+            onClick={() => onPainel('plano')}
+          >
+            <Traco d="M3 4h5v16H3z M10 4h5v11h-5z M17 4h4v7h-4z" size={20} />
+            {COPY.construtor.plano}
+          </button>
+          <button
+            type="button"
+            className="pin-construtor-pilula"
+            aria-expanded={painel === 'versoes'}
+            onClick={() => onPainel('versoes')}
+          >
+            <Traco d="M3 12a9 9 0 1 0 3-6.7L3 8 M3 3v5h5 M12 7v5l3 2" size={20} />
+            {COPY.construtor.versoes}
+          </button>
+          <button
+            type="button"
+            className="pin-faisca-ib pin-construtor-apoios"
+            aria-label={COPY.construtor.apoios}
+            aria-expanded={painel === 'apoios'}
+            onClick={() => onPainel('apoios')}
+          >
+            <Traco d="M4 7h9M17 7h3M4 17h3M11 17h9 M13 7a2.2 2.2 0 1 0 4.4 0 2.2 2.2 0 1 0-4.4 0 M7 17a2.2 2.2 0 1 0 4.4 0 2.2 2.2 0 1 0-4.4 0" />
+          </button>
+        </>
+      ) : (
+        <FaiscaApoios />
+      )}
       {askHelp ? (
         <a
           className="pin-faisca-ajuda"
@@ -202,16 +301,28 @@ function Barra({
           {askHelp.label}
         </a>
       ) : null}
-      <button
-        type="button"
-        className="pin-faisca-pronto"
-        disabled={finishing}
-        aria-busy={finishing}
-        onClick={onDone}
-      >
-        <IconeEstrelaCheia />
-        {COPY.faisca.done}
-      </button>
+      {construtor && onPainel ? (
+        <button
+          type="button"
+          className="pin-faisca-pronto"
+          aria-expanded={painel === 'conferir'}
+          onClick={() => onPainel('conferir')}
+        >
+          <Traco d="M9 11l3 3 8-8 M20 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11" />
+          {COPY.construtor.conferir}
+        </button>
+      ) : (
+        <button
+          type="button"
+          className="pin-faisca-pronto"
+          disabled={finishing}
+          aria-busy={finishing}
+          onClick={onDone}
+        >
+          <IconeEstrelaCheia />
+          {COPY.faisca.done}
+        </button>
+      )}
     </header>
   )
 }
@@ -471,6 +582,238 @@ function CartaDeOpcoes({
   return null
 }
 
+/** As formas de arrastar do Construtor (a ferramenta do escopo de cada uma). */
+const CONSTRUTOR_FORMAS = [
+  { id: 'retangulo', tool: 'rect', d: 'M3 6h18v12H3z' },
+  { id: 'circulo', tool: 'ellipse', d: 'M3 12a9 9 0 1 0 18 0a9 9 0 1 0-18 0z' },
+  { id: 'triangulo', tool: 'polygon', d: 'M12 3 21 20H3z' },
+  {
+    id: 'estrela',
+    tool: 'star',
+    d: 'm12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z',
+  },
+] as const
+type ConstrutorForma = (typeof CONSTRUTOR_FORMAS)[number]['id']
+type Preenchimento = 'cheia' | 'contorno' | 'osDois'
+type BaldeModo = 'fundo' | 'contorno'
+
+/** As cartas do Construtor que não são o Escolher: grossura, formas, balde e pegar cor. */
+function CartaDoConstrutor({
+  tool,
+  cor,
+  grossura,
+  forma,
+  preenchimento,
+  balde,
+  onGrossura,
+  onForma,
+  onPreenchimento,
+  onBalde,
+  onGuardarCor,
+}: {
+  tool: TrilhoTool
+  cor: string
+  grossura: number
+  forma: ConstrutorForma
+  preenchimento: Preenchimento
+  balde: BaldeModo
+  onGrossura: (width: number) => void
+  onForma: (forma: ConstrutorForma) => void
+  onPreenchimento: (preenchimento: Preenchimento) => void
+  onBalde: (modo: BaldeModo) => void
+  onGuardarCor: () => void
+}): JSX.Element | null {
+  if (tool === 'lapis' || tool === 'linha' || tool === 'apagar')
+    return (
+      <fieldset aria-label={COPY.construtor.grossura} className="pin-faisca-carta">
+        <span className="pin-faisca-rotulo" aria-hidden="true">
+          {COPY.construtor.grossura}
+        </span>
+        {CONSTRUTOR_THICKNESS.map((item) => (
+          <span key={item.label} className="pin-faisca-ctx">
+            <button
+              type="button"
+              className="pin-faisca-ib"
+              aria-label={item.label}
+              aria-pressed={grossura === item.width}
+              onClick={() => onGrossura(item.width)}
+            >
+              <span
+                className="pin-faisca-ponto"
+                style={{ width: item.dot, height: item.dot, background: cor }}
+              />
+            </button>
+            <span aria-hidden="true">{item.label}</span>
+          </span>
+        ))}
+      </fieldset>
+    )
+  if (tool === 'formas')
+    return (
+      <fieldset
+        aria-label={COPY.construtor.formas}
+        className="pin-faisca-carta pin-faisca-carta--mexer"
+      >
+        {CONSTRUTOR_FORMAS.map((item) => (
+          <span key={item.id} className="pin-faisca-ctx">
+            <button
+              type="button"
+              className="pin-faisca-ib"
+              aria-label={COPY.construtor.forma[item.id]}
+              aria-pressed={forma === item.id}
+              onClick={() => onForma(item.id)}
+            >
+              <svg width="28" height="28" viewBox="0 0 24 24" aria-hidden="true">
+                <path
+                  d={item.d}
+                  fill={preenchimento === 'contorno' ? '#FFFFFF' : cor}
+                  stroke={preenchimento === 'contorno' ? cor : '#0F1A33'}
+                  strokeWidth={preenchimento === 'cheia' ? 0 : 1.8}
+                  strokeLinejoin="round"
+                />
+              </svg>
+            </button>
+            <span aria-hidden="true">{COPY.construtor.forma[item.id]}</span>
+          </span>
+        ))}
+        <span className="pin-faisca-divisoria" aria-hidden="true" />
+        <div className="pin-faisca-ctx">
+          <fieldset aria-label={COPY.construtor.comoFica} className="pin-construtor-segmentos">
+            {(['cheia', 'contorno', 'osDois'] as const).map((id) => (
+              <button
+                key={id}
+                type="button"
+                className="pin-construtor-segmento"
+                aria-pressed={preenchimento === id}
+                onClick={() => onPreenchimento(id)}
+              >
+                {COPY.construtor.preenchimento[id]}
+              </button>
+            ))}
+          </fieldset>
+          <span aria-hidden="true">{COPY.construtor.comoFica}</span>
+        </div>
+      </fieldset>
+    )
+  if (tool === 'balde')
+    return (
+      <fieldset aria-label={COPY.construtor.baldePinta} className="pin-faisca-carta">
+        <span className="pin-faisca-rotulo" aria-hidden="true">
+          {COPY.construtor.baldePinta}
+        </span>
+        {(['fundo', 'contorno'] as const).map((id) => (
+          <button
+            key={id}
+            type="button"
+            className="pin-construtor-segmento"
+            aria-pressed={balde === id}
+            onClick={() => onBalde(id)}
+          >
+            {COPY.construtor.baldeModo[id]}
+          </button>
+        ))}
+      </fieldset>
+    )
+  if (tool === 'pegar')
+    return (
+      <div className="pin-faisca-carta pin-construtor-pegar">
+        <span
+          className="pin-construtor-pegar__cor"
+          style={{ background: cor }}
+          aria-hidden="true"
+        />
+        <b>{COPY.construtor.pegarDica}</b>
+        <button
+          type="button"
+          className="pin-construtor-mini pin-construtor-mini--alto"
+          onClick={onGuardarCor}
+        >
+          {COPY.construtor.guardarCor}
+        </button>
+      </div>
+    )
+  return null
+}
+
+/** As até quatro "cores do projeto" (guardadas neste aparelho, pelo jogo ou pelo desenho). */
+function CoresDoProjeto({
+  cores,
+  cor,
+  onCor,
+}: {
+  cores: readonly string[]
+  cor: string
+  onCor: (hex: string) => void
+}): JSX.Element | null {
+  if (cores.length === 0) return null
+  return (
+    <fieldset aria-label={COPY.construtor.coresDoProjeto} className="pin-construtor-cores-projeto">
+      <legend className="pin-construtor-cores-projeto__nome">
+        {COPY.construtor.coresDoProjeto}
+      </legend>
+      {cores.map((hex, index) => (
+        <button
+          key={hex}
+          type="button"
+          className="pin-construtor-cor-projeto"
+          aria-label={COPY.construtor.corDoProjeto(index + 1)}
+          aria-pressed={cor.toLowerCase() === hex.toLowerCase()}
+          style={{ background: hex }}
+          onClick={() => onCor(hex)}
+        />
+      ))}
+    </fieldset>
+  )
+}
+
+/**
+ * Um desenho de VISTA dentro do palco (o cenário atrás ou o personagem na frente): um `<svg>`
+ * aninhado, nas unidades do desenho aberto. Nunca entra no documento.
+ */
+function Vista({
+  x,
+  y,
+  width,
+  height,
+  docWidth,
+  docHeight,
+  shapes,
+  cobrir,
+}: {
+  x: number
+  y: number
+  width: number
+  height: number
+  docWidth: number
+  docHeight: number
+  shapes: VectorFrame
+  /** `true` cobre a folha toda (corta as sobras); `false` cabe inteiro. */
+  cobrir: boolean
+}): JSX.Element {
+  const visiveis = shapes.filter((shape) => shape.hidden !== true)
+  return (
+    <svg
+      x={x}
+      y={y}
+      width={width}
+      height={height}
+      viewBox={`0 0 ${docWidth} ${docHeight}`}
+      preserveAspectRatio={cobrir ? 'xMidYMid slice' : 'xMidYMid meet'}
+      aria-hidden="true"
+    >
+      <SceneDefs shapes={visiveis} idPrefix="vista-" />
+      {resolveMaskScene(visiveis).painted.map((shape) => (
+        <ShapeElement
+          key={`vista-${shape.id}`}
+          shape={shape}
+          idPrefix="vista-"
+          clipPath={shape.maskId ? `url(#${clipPathId(shape.maskId, 'vista-')})` : undefined}
+        />
+      ))}
+    </svg>
+  )
+}
+
 function Cores({
   cor,
   onCor,
@@ -549,13 +892,46 @@ function Festa({
 }
 
 /** A frase do instrumento na faixa (o balão do Zappy). */
-function falaDoInstrumento(band: FaixaDoEditor, tool: TrilhoTool): string {
+function falaDoInstrumento(band: FaixaDoEditor, tool: TrilhoTool, camada: string | null): string {
+  if (band === 'construtor') {
+    const F = COPY.construtor.fala
+    if (tool === 'lapis') return F.lapis(camada)
+    if (tool === 'apagar') return F.apagar(camada)
+    const falas: Record<string, string> = {
+      escolher: F.escolher,
+      linha: F.linha,
+      formas: F.formas,
+      balde: F.balde,
+      pegar: F.pegar,
+    }
+    return falas[tool] ?? F.escolher
+  }
   if (band === 'explorador') {
     const falas: Record<string, string> = COPY.explorador.fala
     return falas[tool] ?? COPY.explorador.fala.lapis
   }
   const falas: Record<string, string> = COPY.faisca.fala
   return falas[tool] ?? COPY.faisca.fala.lapis
+}
+
+/** O desenho com camadas e versões (o personagem e o cenário vetoriais). */
+function ehVersionavel(asset: { kind: string }): asset is VectorVersionedAsset {
+  return asset.kind === 'vector-sprite' || asset.kind === 'vector-background'
+}
+
+/** O primeiro quadro de um desenho vetorial de vista (o cenário inteiro ou o 1º do personagem). */
+function quadroDeVista(
+  asset: PintaWorkshopAsset,
+): { width: number; height: number; shapes: VectorFrame } | null {
+  if (asset.kind === 'vector-background')
+    return { width: asset.width, height: asset.height, shapes: asset.shapes }
+  if (asset.kind === 'vector-sprite')
+    return {
+      width: asset.frameWidth,
+      height: asset.frameHeight,
+      shapes: (asset.animations[0]?.frames[0] ?? []) as VectorFrame,
+    }
+  return null
 }
 
 export function FaiscaVectorEditor({
@@ -566,20 +942,24 @@ export function FaiscaVectorEditor({
   /** Salva e volta para a galeria (o mesmo do Voltar do editor comum). `null` numa aula. */
   onBack: (() => void) | null
   closing: boolean
-  /** A faixa: a Faísca (o padrão) ou o Explorador. Comparada exata pelo `EditorScreen`. */
+  /** A faixa: a Faísca (o padrão), o Explorador ou o Construtor. Comparada exata pelo `EditorScreen`. */
   band?: FaixaDoEditor
 }): JSX.Element {
   const explorador = band === 'explorador'
+  const construtor = band === 'construtor'
   const ferramentas = toolsDaFaixa(band)
-  // O instrumento que escolhe e muda (Mexer na Faísca, Escolher no Explorador).
-  const mexerTool: TrilhoTool = explorador ? 'escolher' : 'mexer'
-  const { editor } = useEditorStores()
+  // O instrumento que escolhe e muda (Mexer na Faísca, Escolher no Explorador e no Construtor).
+  const mexerTool: TrilhoTool = band === 'faisca' ? 'mexer' : 'escolher'
+  const { editor, session } = useEditorStores()
+  const { adapter, gallery } = usePintaApp()
   const { showToast } = useToast()
   const {
     doc,
     tool: vectorTool,
     setTool,
+    style,
     selected,
+    selectedIds,
     setSelectedIds,
     adoptStyle,
     updateSelected,
@@ -589,21 +969,79 @@ export function FaiscaVectorEditor({
     moveOrder,
     removeSelected,
     flipSelected,
+    setNewShapesGroupId,
+    setPolygonSides,
     svgRef,
   } = useVectorEditor()
-  const [tool, setFaiscaTool] = useState<TrilhoTool>('lapis')
+  const asset = useEditor((state) => state.asset)
+  const savedAsset = useEditor((state) => state.savedAsset)
+  const animationId = useSession((state) => state.animationId)
+  const frameIndex = useSession((state) => state.frameIndex)
+  const onion = useSession((state) => state.onion)
+  const catalogo = usePintaGallery((state) => state.assets)
+  const [tool, setFaiscaTool] = useState<TrilhoTool>(construtor ? 'escolher' : 'lapis')
   const [cor, setCor] = useState(FAISCA_START_COLOR)
-  const [grossura, setGrossura] = useState(FAISCA_START_WIDTH)
+  const [grossura, setGrossura] = useState(construtor ? 6 : FAISCA_START_WIDTH)
   const [festa, setFesta] = useState(false)
   const [finishing, setFinishing] = useState(false)
-  // Explorador: a frase do momento (uma ação, uma parte, um quadro) por cima da do instrumento;
-  // trocar de instrumento volta para a dele. A Faísca não usa (a frase é sempre a do instrumento).
+  // Explorador e Construtor: a frase do momento (uma ação, uma parte, um quadro) por cima da do
+  // instrumento; trocar de instrumento volta para a dele. A Faísca não usa.
   const [recado, setRecado] = useState<string | null>(null)
   // Explorador: a forma escolhida na carta (entra onde a criança tocar na folha) e Cheia/Contorno.
   const [forma, setForma] = useState<FaiscaForma | null>(null)
   const [cheia, setCheia] = useState(true)
-  // Explorador: o "Ver mexer" tocando na folha.
+  // Explorador e Construtor: o "Ver mexer" tocando na folha.
   const [tocando, setTocando] = useState(false)
+
+  // ── Construtor (17/12/2026) ───────────────────────────────────────────────
+  const camadas = construtor && temCamadas(asset) ? camadasDoDesenho(asset) : []
+  const [camadaAtiva, setCamadaAtiva] = useState<string | null>(() =>
+    construtor && temCamadas(asset) ? (camadasDoDesenho(asset).at(-1)?.id ?? null) : null,
+  )
+  const camadaEscolhida = camadas.find((camada) => camada.id === camadaAtiva) ?? null
+  const [painel, setPainel] = useState<PainelDoConstrutor | null>(null)
+  // "Prever" começa ligado (decisão de 17/12/2026); a criança desliga em Apoios.
+  const [prever, setPrever] = useState(true)
+  const [formaDoConstrutor, setFormaDoConstrutor] = useState<ConstrutorForma>('retangulo')
+  const [preenchimento, setPreenchimento] = useState<Preenchimento>('osDois')
+  const [balde, setBalde] = useState<BaldeModo>('fundo')
+  // As cores do projeto: as do jogo do Pensa (o `projectRef`) ou, sem jogo, as deste desenho.
+  const donoDasCores = asset.projectRef?.id ?? asset.id
+  const [coresDoProjeto, setCoresDoProjeto] = useState<string[]>(() =>
+    construtor ? lerLocal(CHAVES.coresDoProjeto(donoDasCores), ehListaDeCores, []) : [],
+  )
+  const [planoGuardado, setPlanoGuardado] = useState<ItemDoPlano[]>(() =>
+    construtor ? lerLocal(CHAVES.plano(asset.id), ehPlano, []) : [],
+  )
+  const [marcas, setMarcas] = useState<MarcasDaCrianca>(() =>
+    construtor
+      ? lerLocal(CHAVES.conferir(asset.id), ehMarcas, { cenario: false, fora: false })
+      : { cenario: false, fora: false },
+  )
+  // "Ver no cenário": o desenho de vista escolhido e se ele está à mostra.
+  const [vistaId, setVistaId] = useState<string | null>(null)
+  const [vistaLigada, setVistaLigada] = useState(false)
+  const [comparar, setComparar] = useState<string | null>(null)
+  const [ocupado, setOcupado] = useState(false)
+  const [usando, setUsando] = useState(false)
+  const escolher = useEscolherDoConstrutor({
+    camadas,
+    prever,
+    ligado: construtor && tool === 'escolher',
+    onFala: setRecado,
+  })
+
+  // O reenvio ao Estúdio depois de salvar (todas as faixas): a tela da faixa não monta o
+  // `EditorTopbar`, que é onde ele morava; sem isto um desenho da Faísca ou do Explorador já
+  // levado a um jogo não chegava ao jogo depois de mudar.
+  useStudioResync({
+    asset: savedAsset,
+    animationId,
+    frameIndex,
+    gallery,
+    send: adapter.resyncToStudio,
+    onFailure: (message) => showToast(message ?? COPY.editor.studioSyncFailed),
+  })
 
   // O traço do Lápis e a tinta do Balde vêm do estilo vigente do escopo: ao abrir, a cor e a
   // grossura da Faísca (o escopo nasce com o verde e o fio de 1 das outras faixas).
@@ -615,32 +1053,109 @@ export function FaiscaVectorEditor({
     armado.current = true
     adoptStyle({
       fill: FAISCA_START_COLOR,
-      stroke: { color: FAISCA_START_COLOR, width: FAISCA_START_WIDTH },
+      stroke: { color: FAISCA_START_COLOR, width: construtor ? 6 : FAISCA_START_WIDTH },
       opacity: 1,
     })
-  }, [adoptStyle])
+  }, [adoptStyle, construtor])
 
   // Uma ferramenta do escopo que mudou por fora (um atalho de teclado): o trilho acompanha; uma
-  // que a faixa não tem volta para a do instrumento escolhido.
+  // que a faixa não tem volta para a do instrumento escolhido. Na primeira vez o escopo segue o
+  // trilho (o Construtor abre no Escolher, e o escopo nasce com o pincel).
+  const sincronizado = useRef(false)
   useEffect(() => {
     const info = ferramentas.find((item) => item.id === tool)
-    if (!info || info.vectorTool === vectorTool) return
+    if (!info || info.vectorTool === vectorTool) {
+      sincronizado.current = true
+      return
+    }
+    if (!sincronizado.current) {
+      sincronizado.current = true
+      setTool(info.vectorTool)
+      return
+    }
     const next = trilhoToolFor(band, vectorTool, tool)
     if (next) setFaiscaTool(next)
     else setTool(info.vectorTool)
   }, [vectorTool, tool, setTool, ferramentas, band])
 
+  // Construtor: o desenho todo nasce escolhido (o canvas abre no Escolher, com o alvo "o desenho
+  // todo"); as formas novas entram na camada escolhida; o Papel de seda nasce ligado no personagem.
+  const abriu = useRef(false)
+  useEffect(() => {
+    if (!construtor || abriu.current || vectorTool !== 'select') return
+    abriu.current = true
+    if (selectedIds.length === 0) escolher.escolherTudo(false)
+    if (asset.kind === 'vector-sprite' && !session.getState().onion)
+      session.getState().toggleOnion()
+  }, [construtor, vectorTool, selectedIds.length, escolher, asset.kind, session])
+  useEffect(() => {
+    if (!construtor) return
+    setNewShapesGroupId(camadaAtiva)
+    return () => setNewShapesGroupId(null)
+  }, [construtor, camadaAtiva, setNewShapesGroupId])
+  // A camada escolhida sumiu (desfazer, voltar a uma versão): escolhe a de cima.
+  const idsDasCamadas = camadas.map((camada) => camada.id).join(',')
+  useEffect(() => {
+    if (!construtor) return
+    const ids = idsDasCamadas ? idsDasCamadas.split(',') : []
+    if (camadaAtiva !== null && ids.includes(camadaAtiva)) return
+    setCamadaAtiva(ids.at(-1) ?? null)
+  }, [construtor, idsDasCamadas, camadaAtiva])
+  // Pegar cor: a cor que o conta-gotas pegou vira a cor da tela.
+  const corPega =
+    typeof style.fill === 'string' && style.fill !== 'none'
+      ? style.fill
+      : (style.stroke?.color ?? null)
+  useEffect(() => {
+    if (!construtor || tool !== 'pegar' || !corPega) return
+    setCor(corPega)
+  }, [construtor, tool, corPega])
+
   function armarTraco(color: string, width: number): void {
     adoptStyle({ fill: color, stroke: { color, width }, opacity: 1 })
   }
 
-  function escolher(next: TrilhoTool): void {
+  /** As Formas do Construtor: cheia na cor, só o contorno na cor, ou cheia com o contorno escuro. */
+  function armarFormas(color: string, modo: Preenchimento, width: number): void {
+    adoptStyle({
+      fill: modo === 'contorno' ? 'none' : color,
+      stroke:
+        modo === 'cheia'
+          ? null
+          : modo === 'contorno'
+            ? { color, width }
+            : { color: '#0F1A33', width: Math.max(2, width / 3) },
+      opacity: 1,
+    })
+  }
+
+  function ferramentaDaForma(id: ConstrutorForma) {
+    return CONSTRUTOR_FORMAS.find((item) => item.id === id)?.tool ?? 'rect'
+  }
+
+  function escolher_(next: TrilhoTool): void {
     const info = ferramentas.find((item) => item.id === next)
     if (!info) return
     setFaiscaTool(next)
-    setTool(info.vectorTool)
     setRecado(null)
     setForma(null)
+    escolher.limparPendente()
+    if (construtor && next === 'formas') {
+      if (formaDoConstrutor === 'triangulo') setPolygonSides(3)
+      setTool(ferramentaDaForma(formaDoConstrutor))
+      setSelectedIds([])
+      armarFormas(cor, preenchimento, grossura)
+      return
+    }
+    setTool(info.vectorTool)
+    if (construtor && next === 'escolher') {
+      if (selectedIds.length === 0) escolher.escolherTudo(false)
+      return
+    }
+    if (construtor && next === 'pegar') {
+      setSelectedIds([])
+      return
+    }
     // Lápis, Linha, Balde e Apagar não mexem no que estava escolhido: a cor e a grossura valem
     // para o próximo traço, não para a forma de antes.
     if (next === 'lapis' || next === 'linha' || next === 'balde' || next === 'apagar') {
@@ -653,6 +1168,10 @@ export function FaiscaVectorEditor({
     setCor(hex)
     if (tool === mexerTool && selected.length > 0) {
       updateSelected((shape) => paintShape(shape, hex))
+      return
+    }
+    if (construtor && tool === 'formas') {
+      armarFormas(hex, preenchimento, grossura)
       return
     }
     if (tool === 'lapis' || tool === 'linha' || tool === 'balde' || tool === 'apagar')
@@ -785,19 +1304,400 @@ export function FaiscaVectorEditor({
       })
   }
 
-  const fala = recado ?? falaDoInstrumento(band, tool)
+  // ── Construtor: o painel, as camadas, a vista, o plano, as versões e o conferir ──────────
+  function trocarPainel(next: PainelDoConstrutor): void {
+    setPainel((atual) => (atual === next ? null : next))
+    if (next === 'conferir' && painel !== 'conferir') setRecado(COPY.construtor.conferirFala)
+  }
+
+  function escolherCamadaAtiva(id: string | null): void {
+    setCamadaAtiva(id)
+    if (id && tool === 'escolher') escolher.escolherCamada(id, false)
+  }
+
+  function guardarCor(): void {
+    const next = guardarCorDoProjeto(coresDoProjeto, cor)
+    setCoresDoProjeto(next)
+    gravarLocal(CHAVES.coresDoProjeto(donoDasCores), next)
+    setRecado(COPY.construtor.corGuardada)
+  }
+
+  // A vista: no personagem, os cenários da criança (os do mesmo jogo primeiro); no cenário, os
+  // personagens. Só desenhos vetoriais (o palco é SVG).
+  const personagem = asset.kind === 'vector-sprite'
+  const opcoesDeVista = construtor
+    ? catalogo
+        .filter(
+          (item) =>
+            item.id !== asset.id &&
+            item.kind === (personagem ? 'vector-background' : 'vector-sprite'),
+        )
+        .sort((a, b) => {
+          const ref = asset.projectRef?.id
+          const pa = ref && a.projectRef?.id === ref ? 0 : 1
+          const pb = ref && b.projectRef?.id === ref ? 0 : 1
+          return pa - pb || b.updatedAt - a.updatedAt
+        })
+        .flatMap((item) => {
+          const quadro = quadroDeVista(item)
+          return quadro ? [{ id: item.id, nome: item.name, ...quadro }] : []
+        })
+    : []
+  const vista = vistaLigada ? (opcoesDeVista.find((item) => item.id === vistaId) ?? null) : null
+
+  function trocarVista(): void {
+    if (vista) {
+      setVistaLigada(false)
+      setRecado(COPY.construtor.voltouFolha)
+      return
+    }
+    if (vistaId && opcoesDeVista.some((item) => item.id === vistaId)) {
+      setVistaLigada(true)
+      setRecado(personagem ? COPY.construtor.cenarioFala : COPY.construtor.personagemFala)
+      return
+    }
+    setPainel('vista')
+  }
+
+  // O plano: as partes da missão do Pensa, ou a lista da criança.
+  const plano = planoComPartes(planoGuardado, adapter.planParts)
+  function gravarPlano(next: ItemDoPlano[]): void {
+    setPlanoGuardado(next)
+    gravarLocal(CHAVES.plano(asset.id), next)
+  }
+
+  const versoes = ehVersionavel(asset) ? (asset.versions ?? []) : []
+  const versaoComparada = versoes.find((versao) => versao.id === comparar) ?? null
+
+  function guardarVersao(nome: string): boolean {
+    const limpo = nome.trim()
+    if (!limpo) {
+      setRecado(COPY.construtor.versaoSemNome)
+      return false
+    }
+    const atual = editor.getState().asset
+    if (!ehVersionavel(atual)) return false
+    const next = saveVectorVersion(atual, { name: limpo, now: Date.now(), id: newId() })
+    if (!next) {
+      setRecado(COPY.construtor.versaoGrande)
+      return false
+    }
+    if (!editor.getState().commit(next)) return false
+    setRecado(COPY.construtor.versaoGuardada(limpo))
+    return true
+  }
+
+  function voltarAVersao(id: string): void {
+    const atual = editor.getState().asset
+    if (!ehVersionavel(atual)) return
+    const nome = atual.versions?.find((versao) => versao.id === id)?.name ?? ''
+    const next = restoreVectorVersion(atual, id, { now: Date.now(), newId: newId() })
+    if (!next || !editor.getState().commit(next)) {
+      setRecado(COPY.construtor.naoVoltou)
+      return
+    }
+    setSelectedIds([])
+    session.getState().selectFrame(0)
+    setComparar(null)
+    setPainel(null)
+    setRecado(COPY.construtor.voltou(nome))
+  }
+
+  /** "Fazer imagem para mostrar": o PNG do quadro de agora, e o host registra a imagem. */
+  async function fazerImagem(): Promise<void> {
+    if (ocupado) return
+    setOcupado(true)
+    try {
+      const atual = editor.getState().asset
+      const ativo = activeShapesOf(atual, { animationId, frameIndex })
+      const { vectorPngDataUrl } = await import('../../../vector/rasterize')
+      const dataUrl = ativo ? await vectorPngDataUrl(ativo) : null
+      const blob = dataUrl ? dataUrlToBlob(dataUrl) : null
+      if (!blob) {
+        showToast(COPY.toast.downloadError)
+        return
+      }
+      triggerDownload(blob, `${atual.name}.png`)
+      try {
+        adapter.onImageExported?.({ id: atual.id, name: atual.name }, 'png')
+      } catch {
+        // O registro na conta é um extra: a imagem já foi baixada.
+      }
+      setPainel(null)
+      setRecado(COPY.construtor.imagemFeita)
+    } catch {
+      showToast(COPY.toast.downloadError)
+    } finally {
+      setOcupado(false)
+    }
+  }
+
+  /** "Baixar arquivo": o `.pinta.json` editável (camadas, quadros e versões), o mesmo do Baixar. */
+  async function baixarArquivo(): Promise<void> {
+    if (ocupado) return
+    setOcupado(true)
+    try {
+      const atual = editor.getState().asset
+      const { workshopAssetBundleToJson } = await import('../../../export/workshopDocument')
+      const result = await workshopAssetBundleToJson(atual, gallery.getState().assets)
+      if (!result.ok) {
+        showToast(COPY.exportDialog.editableFailed)
+        return
+      }
+      triggerDownload(
+        new Blob([result.json], { type: 'application/json' }),
+        `${atual.name}.pinta.json`,
+      )
+      setRecado(COPY.construtor.arquivoBaixado)
+    } catch {
+      showToast(COPY.exportDialog.editableFailed)
+    } finally {
+      setOcupado(false)
+    }
+  }
+
+  // O Conferir: o que a ferramenta mede sozinha e o que a criança marca.
+  const desenhoComCamadas = temCamadas(asset) ? asset : null
+  const animacaoOk = desenhoComCamadas ? animacaoVoltaAoComeco(desenhoComCamadas) : null
+  const camadasOk = camadasComNome(camadas)
+  const versaoOk = versaoDeHoje(versoes, Date.now())
+  const N = COPY.construtor.nota
+  const itensDoConferir: ItemConferido[] = [
+    {
+      id: 'camadas',
+      texto: COPY.construtor.check.camadas,
+      auto: true,
+      feito: camadasOk,
+      nota: camadasOk ? N.auto : camadas.length > 0 ? N.camadas : N.semCamadas,
+    },
+    {
+      id: 'versao',
+      texto: COPY.construtor.check.versao,
+      auto: true,
+      feito: versaoOk,
+      nota: versaoOk ? N.auto : N.versao,
+    },
+    ...(animacaoOk === null
+      ? []
+      : [
+          {
+            id: 'animacao',
+            texto: COPY.construtor.check.animacao,
+            auto: true,
+            feito: animacaoOk,
+            nota: animacaoOk ? N.auto : N.animacao,
+          },
+        ]),
+    {
+      id: 'cenario',
+      texto: personagem ? COPY.construtor.check.cenario : COPY.construtor.check.cenarioDoCenario,
+      auto: false,
+      feito: marcas.cenario,
+      nota: personagem ? N.cenario : N.cenarioDoCenario,
+    },
+    {
+      id: 'fora',
+      texto: COPY.construtor.check.fora,
+      auto: false,
+      feito: marcas.fora,
+      nota: N.fora,
+    },
+  ]
+
+  function marcar(id: string): void {
+    const item = itensDoConferir.find((check) => check.id === id)
+    if (!item) return
+    if (item.auto) {
+      setRecado(`${item.nota}.`)
+      return
+    }
+    const chave = id === 'cenario' ? 'cenario' : 'fora'
+    const next = { ...marcas, [chave]: !marcas[chave] }
+    setMarcas(next)
+    gravarLocal(CHAVES.conferir(asset.id), next)
+  }
+
+  const podeUsar = Boolean(adapter.sendToStudio && asset.projectRef)
+  async function usarNoJogo(): Promise<void> {
+    if (!adapter.sendToStudio || usando) return
+    setUsando(true)
+    try {
+      const flushed = await editor.getState().flush()
+      if (!flushed.ok) {
+        showToast(flushed.error)
+        return
+      }
+      const atual = editor.getState().asset
+      const payload = await buildStudioMapBundle(atual, gallery.getState().assets, {
+        animationId,
+        frameIndex,
+      })
+      if (!payload) {
+        showToast(COPY.sendToStudio.error)
+        return
+      }
+      const result = await adapter.sendToStudio(payload)
+      if (!result.ok) {
+        showToast(result.error ?? COPY.sendToStudio.error)
+        return
+      }
+      setPainel(null)
+      setRecado(COPY.construtor.foiParaOJogo)
+    } catch {
+      showToast(COPY.sendToStudio.error)
+    } finally {
+      setUsando(false)
+    }
+  }
+
+  // A prévia do Conferir: no tamanho do jogo, na frente do cenário escolhido (ou numa folha
+  // branca de 480 x 360); no cenário, com o personagem escolhido na frente.
+  const fundoDaPrevia = personagem
+    ? vista
+    : { id: asset.id, nome: asset.name, width: doc.width, height: doc.height, shapes: doc.shapes }
+  const frenteDaPrevia = personagem
+    ? { width: doc.width, height: doc.height, shapes: doc.shapes }
+    : vista
+  const larguraDaPrevia = fundoDaPrevia?.width ?? 480
+  const alturaDaPrevia = fundoDaPrevia?.height ?? 360
+  const previa = construtor ? (
+    <svg
+      viewBox={`0 0 ${larguraDaPrevia} ${alturaDaPrevia}`}
+      className="pin-construtor-previa__svg"
+      role="img"
+      aria-label={COPY.construtor.previaAria}
+    >
+      <rect width={larguraDaPrevia} height={alturaDaPrevia} fill="#FFFFFF" />
+      {fundoDaPrevia ? (
+        <Vista
+          x={0}
+          y={0}
+          width={larguraDaPrevia}
+          height={alturaDaPrevia}
+          docWidth={fundoDaPrevia.width}
+          docHeight={fundoDaPrevia.height}
+          shapes={fundoDaPrevia.shapes}
+          cobrir
+        />
+      ) : null}
+      {frenteDaPrevia ? (
+        <Vista
+          x={(larguraDaPrevia - frenteDaPrevia.width) / 2}
+          y={alturaDaPrevia * 0.85 - frenteDaPrevia.height}
+          width={frenteDaPrevia.width}
+          height={frenteDaPrevia.height}
+          docWidth={frenteDaPrevia.width}
+          docHeight={frenteDaPrevia.height}
+          shapes={frenteDaPrevia.shapes}
+          cobrir={false}
+        />
+      ) : null}
+    </svg>
+  ) : null
+
+  // O que fica de vista no palco: o cenário atrás do personagem, ou o personagem na frente do
+  // cenário (do tamanho de verdade), e o original tracejado do Escolher.
+  const atras =
+    construtor && vista && personagem ? (
+      <Vista
+        x={0}
+        y={0}
+        width={doc.width}
+        height={doc.height}
+        docWidth={vista.width}
+        docHeight={vista.height}
+        shapes={vista.shapes}
+        cobrir
+      />
+    ) : null
+  const naFrente = construtor ? (
+    <>
+      {vista && !personagem ? (
+        <Vista
+          x={(doc.width - vista.width) / 2}
+          y={doc.height * 0.85 - vista.height}
+          width={vista.width}
+          height={vista.height}
+          docWidth={vista.width}
+          docHeight={vista.height}
+          shapes={vista.shapes}
+          cobrir={false}
+        />
+      ) : null}
+      {escolher.vistaOriginal}
+    </>
+  ) : null
+
+  const opcoesDeMuda = [
+    ...camadas.map((camada) => COPY.construtor.muda.camada(camada.name)),
+    COPY.construtor.muda.lugar,
+    COPY.construtor.muda.tamanho,
+    COPY.construtor.muda.pose,
+  ]
+  const apoios: Apoio[] = [
+    { id: 'prever', ligado: prever },
+    { id: 'cenario', ligado: vista !== null },
+    ...(personagem ? [{ id: 'seda' as const, ligado: onion }] : []),
+  ]
+
+  const fala = recado ?? falaDoInstrumento(band, tool, camadaEscolhida?.name ?? null)
+  const faixaClasse = explorador
+    ? ' pin-faisca--explorador'
+    : construtor
+      ? ' pin-faisca--explorador pin-faisca--construtor'
+      : ''
   return (
     <div
-      className={`pin-faisca${explorador ? ' pin-faisca--explorador' : ''} flex min-h-0 flex-1 flex-col`}
+      className={`pin-faisca${faixaClasse} flex min-h-0 flex-1 flex-col`}
       data-pin-faisca=""
       data-pin-faixa={band}
     >
-      <Barra band={band} onBack={onBack} closing={closing} onDone={pronto} finishing={finishing} />
+      <Barra
+        band={band}
+        onBack={onBack}
+        closing={closing}
+        onDone={pronto}
+        finishing={finishing}
+        painel={painel}
+        onPainel={construtor ? trocarPainel : undefined}
+      />
       <div className="pin-faisca-linha">
-        <Trilho band={band} tool={tool} onPick={escolher} />
+        <Trilho band={band} tool={tool} onPick={escolher_} />
         <div className="pin-faisca-centro">
           <div className="pin-faisca-opcoes">
-            {explorador ? (
+            {construtor ? (
+              tool === 'escolher' ? (
+                <CartaDoEscolher escolher={escolher} />
+              ) : (
+                <CartaDoConstrutor
+                  tool={tool}
+                  cor={cor}
+                  grossura={grossura}
+                  forma={formaDoConstrutor}
+                  preenchimento={preenchimento}
+                  balde={balde}
+                  onGrossura={escolherGrossura}
+                  onForma={(item) => {
+                    setFormaDoConstrutor(item)
+                    if (item === 'triangulo') setPolygonSides(3)
+                    setTool(ferramentaDaForma(item))
+                    setRecado(
+                      COPY.construtor.formaFala(
+                        COPY.construtor.forma[item],
+                        camadaEscolhida?.name ?? null,
+                      ),
+                    )
+                  }}
+                  onPreenchimento={(modo) => {
+                    setPreenchimento(modo)
+                    armarFormas(cor, modo, grossura)
+                    setRecado(COPY.construtor.preenchimentoFala[modo])
+                  }}
+                  onBalde={setBalde}
+                  onGuardarCor={guardarCor}
+                />
+              )
+            ) : explorador ? (
               <CartaDoExplorador
                 tool={tool}
                 cor={cor}
@@ -825,7 +1725,47 @@ export function FaiscaVectorEditor({
               />
             )}
           </div>
-          {explorador ? (
+          {construtor ? (
+            <div className="pin-faisca-folha pin-construtor-folha">
+              <VectorStage
+                layout="faisca"
+                behind={atras}
+                overlay={naFrente}
+                rotationSnap={45}
+                baldePinta={balde}
+                onlyGroup={tool === 'apagar' ? camadaAtiva : null}
+              />
+              {tool === 'escolher' && !tocando ? (
+                <EtiquetaDoAlvo
+                  escolher={escolher}
+                  totalCamadas={camadas.length}
+                  camadaAtiva={camadaEscolhida}
+                />
+              ) : null}
+              <button
+                type="button"
+                className="pin-construtor-vista-botao"
+                aria-pressed={vista !== null}
+                onClick={trocarVista}
+              >
+                <Traco
+                  d="M3 6a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z M3 16l5-5 4 4 3-3 6 6"
+                  size={18}
+                />
+                {personagem ? COPY.construtor.verNoCenario : COPY.construtor.verComPersonagem}
+              </button>
+              {vista ? (
+                <span className="pin-construtor-so-para-ver">
+                  {COPY.construtor.soParaVer(vista.nome)}
+                </span>
+              ) : null}
+              {tool === 'escolher' ? <CartaoPrever escolher={escolher} /> : null}
+              {versaoComparada ? (
+                <CompararVersao versao={versaoComparada} onFechar={() => setComparar(null)} />
+              ) : null}
+              {tocando ? <ExploradorTocador /> : null}
+            </div>
+          ) : explorador ? (
             <div className="pin-faisca-folha" onPointerDownCapture={tocarNaFolha}>
               <VectorStage layout="faisca" />
               {tocando ? <ExploradorTocador /> : null}
@@ -833,15 +1773,114 @@ export function FaiscaVectorEditor({
           ) : (
             <VectorStage layout="faisca" />
           )}
-          {explorador ? (
+          {construtor ? (
+            <ConstrutorQuadros
+              tocando={tocando}
+              onTocando={setTocando}
+              onFala={setRecado}
+              opcoesDeMuda={opcoesDeMuda}
+            />
+          ) : explorador ? (
             <ExploradorQuadros tocando={tocando} onTocando={setTocando} onFala={setRecado} />
           ) : null}
         </div>
         <aside className="pin-faisca-lado">
-          <Cores cor={cor} onCor={escolherCor} rotulo={explorador} />
+          <Cores cor={cor} onCor={escolherCor} rotulo={band !== 'faisca'} />
+          {construtor ? (
+            <>
+              <CoresDoProjeto cores={coresDoProjeto} cor={cor} onCor={escolherCor} />
+              <ConstrutorCamadas
+                ativa={camadaAtiva}
+                onAtiva={escolherCamadaAtiva}
+                onFala={setRecado}
+              />
+            </>
+          ) : null}
           {explorador ? <ExploradorPartes onFala={setRecado} /> : null}
-          <FaiscaZappyFala texto={fala} compacto={explorador} />
+          <FaiscaZappyFala texto={fala} compacto={band !== 'faisca'} />
         </aside>
+        {construtor && painel === 'apoios' ? (
+          <PainelApoios
+            apoios={apoios}
+            onFechar={() => setPainel(null)}
+            onTrocar={(id) => {
+              if (id === 'prever') {
+                setPrever((ligado) => !ligado)
+                escolher.limparPendente()
+              } else if (id === 'seda') session.getState().toggleOnion()
+              else trocarVista()
+            }}
+          />
+        ) : null}
+        {construtor && painel === 'plano' ? (
+          <PainelPlano
+            itens={plano}
+            doPensa={(adapter.planParts?.length ?? 0) > 0}
+            onFechar={() => setPainel(null)}
+            onPassar={(id) => {
+              const item = plano.find((parte) => parte.id === id)
+              if (!item) return
+              const etapa = proximaEtapa(item.etapa)
+              gravarPlano(plano.map((parte) => (parte.id === id ? { ...parte, etapa } : parte)))
+              const F = COPY.construtor.planoFala
+              setRecado(
+                etapa === 1
+                  ? F.fazendo(item.nome)
+                  : etapa === 2
+                    ? F.feito(item.nome)
+                    : F.fazer(item.nome),
+              )
+            }}
+            onNovo={(nome) => gravarPlano([...plano, { id: newId(), nome, etapa: 0 }])}
+          />
+        ) : null}
+        {construtor && painel === 'versoes' ? (
+          <PainelVersoes
+            versoes={versoes}
+            maximo={CREATION_VERSION_LIMITS.max}
+            agora={Date.now()}
+            ocupado={ocupado}
+            onGuardar={guardarVersao}
+            onComparar={(id) => {
+              setComparar(id)
+              setPainel(null)
+              const nome = versoes.find((versao) => versao.id === id)?.name ?? ''
+              setRecado(COPY.construtor.comparando(nome))
+            }}
+            onVoltar={voltarAVersao}
+            onFazerImagem={() => void fazerImagem()}
+            onBaixarArquivo={() => void baixarArquivo()}
+            onFechar={() => setPainel(null)}
+          />
+        ) : null}
+        {construtor && painel === 'conferir' ? (
+          <PainelConferir
+            itens={itensDoConferir}
+            previa={previa}
+            podeUsar={podeUsar}
+            usando={usando}
+            semJogo={!asset.projectRef}
+            onMarcar={marcar}
+            onUsarNoJogo={() => void usarNoJogo()}
+            onFechar={() => setPainel(null)}
+          />
+        ) : null}
+        {construtor && painel === 'vista' ? (
+          <EscolherVista
+            titulo={
+              personagem ? COPY.construtor.escolherCenario : COPY.construtor.escolherPersonagem
+            }
+            vazio={personagem ? COPY.construtor.semCenario : COPY.construtor.semPersonagem}
+            opcoes={opcoesDeVista}
+            onFechar={() => setPainel(null)}
+            onEscolher={(id) => {
+              setVistaId(id)
+              setVistaLigada(true)
+              setPainel(null)
+              setRecado(personagem ? COPY.construtor.cenarioFala : COPY.construtor.personagemFala)
+            }}
+          />
+        ) : null}
       </div>
       <Festa
         open={festa}

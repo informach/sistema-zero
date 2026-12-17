@@ -346,6 +346,13 @@ export function MoldaClient({
     }
   }, [persistence])
 
+  const planParts = useMemo(
+    () =>
+      (missionSession?.assetSlots ?? [])
+        .filter((item) => item.kind === 'model')
+        .map((item) => ({ id: item.id, name: item.name })),
+    [missionSession],
+  )
   const adapter = useMemo<MoldaHostAdapter>(
     () => ({
       theme,
@@ -357,6 +364,9 @@ export function MoldaClient({
       ),
       ...(paletteLibrary ? { paletteLibrary } : {}),
       ...(guardianInbox ? { guardianInbox } : {}),
+      // O Plano do Construtor (proposta de 17/12/2026): os modelos que a missão do Pensa pediu ao
+      // Molda. Fora de uma missão, a criança cria a lista na própria tela.
+      ...(planParts.length ? { planParts } : {}),
       studioOwned: studioAvailable,
       onOpenStudio: () => router.push('/estudio'),
       ...(cenariosAvailable ? { onOpenCenarios: () => router.push('/molda/cenarios') } : {}),
@@ -407,6 +417,7 @@ export function MoldaClient({
     // nesta plataforma (o hook que o calculava era código morto).
     [
       guardianInbox,
+      planParts,
       studioAvailable,
       presentation,
       presentationControls,

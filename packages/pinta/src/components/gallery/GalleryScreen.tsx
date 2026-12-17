@@ -1,3 +1,4 @@
+import { CONSTRUTOR_FORMATO } from '@sistemazero/core/creations/named-versions'
 import {
   CreatorGalleryBandIntro,
   CreatorGalleryEmpty,
@@ -11,6 +12,7 @@ import {
   useCreatorGalleryLook,
 } from '@sistemazero/ui/creator-gallery-band'
 import { CreatorGalleryOrderChoice } from '@sistemazero/ui/creator-gallery-order'
+import { useCreatorPresentation } from '@sistemazero/ui/creator-presentation'
 import { CreatorPresentationControls } from '@sistemazero/ui/creator-presentation-controls'
 /**
  * Tela inicial: a galeria de desenhos do perfil. CRUD completo (criar em 3
@@ -199,6 +201,12 @@ export function GalleryScreen(): JSX.Element {
   // responsável (aba "Criações" no Família). Sem Trazer foto, Trazer de volta, Trazer mapa,
   // Baixar tudo e Selecionar. A caixa do responsável (`guardianInbox`) vale em toda faixa.
   const semArquivos = faisca || bandVisual === 'explorador'
+  // Construtor (17/12/2026, com o formato novo ligado): a criança baixa o arquivo e faz a imagem,
+  // mas TRAZER arquivo de fora fica com o responsável. Saem Trazer foto, Trazer de volta e Trazer
+  // mapa; Selecionar e Baixar tudo ficam. Faixa EXATA: o Inventor (que usa a mesma galeria) não muda.
+  const construtorSemTrazer =
+    useCreatorPresentation()?.band === 'construtor' && CONSTRUTOR_FORMATO.grava
+  const semTrazer = semArquivos || construtorSemTrazer
   // As 7 faixas (C3, 12/12/2026): do Arquiteto em diante um só começo (o "Criar novo" do
   // cabeçalho), o portfólio do Visionário e a tabela do Realizador. Sem faixa, a de sempre.
   const look = useCreatorGalleryLook()
@@ -847,7 +855,7 @@ export function GalleryScreen(): JSX.Element {
                   />
                   {/* Na Faísca e no Explorador não há "Trazer foto": trazer arquivo é coisa do
                       responsável, na área dele (aba "Criações" no Família). */}
-                  {semArquivos ? null : (
+                  {semTrazer ? null : (
                     <Button variant="pill" onClick={openPhoto}>
                       <ImageIcon aria-hidden="true" />
                       {COPY.gallery.importImage}
@@ -987,7 +995,7 @@ export function GalleryScreen(): JSX.Element {
                     </Button>
                     {/* O cartão lilás não aparece sem a galeria: o backup continua à mão (fora
                         da Faísca, onde trazer arquivo é do responsável). */}
-                    {semArquivos ? null : (
+                    {semTrazer ? null : (
                       <Button
                         variant="pillSoft"
                         disabled={restoring}
@@ -998,7 +1006,7 @@ export function GalleryScreen(): JSX.Element {
                         {restoring ? COPY.gallery.restoring : COPY.gallery.restore}
                       </Button>
                     )}
-                    {!selectionMode && !semArquivos ? <TiledImportButton /> : null}
+                    {!selectionMode && !semTrazer ? <TiledImportButton /> : null}
                   </div>
                 </div>
               ) : null}
@@ -1097,16 +1105,18 @@ export function GalleryScreen(): JSX.Element {
                           {COPY.gallery.downloadAll}
                         </Button>
                       ) : null}
-                      <Button
-                        variant="pillSoft"
-                        disabled={restoring}
-                        aria-busy={restoring}
-                        onClick={openRestore}
-                      >
-                        <Upload aria-hidden="true" />
-                        {restoring ? COPY.gallery.restoring : COPY.gallery.restore}
-                      </Button>
-                      {!selectionMode ? <TiledImportButton /> : null}
+                      {construtorSemTrazer ? null : (
+                        <Button
+                          variant="pillSoft"
+                          disabled={restoring}
+                          aria-busy={restoring}
+                          onClick={openRestore}
+                        >
+                          <Upload aria-hidden="true" />
+                          {restoring ? COPY.gallery.restoring : COPY.gallery.restore}
+                        </Button>
+                      )}
+                      {!selectionMode && !construtorSemTrazer ? <TiledImportButton /> : null}
                     </div>
                   )}
                 </div>

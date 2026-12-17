@@ -52,6 +52,11 @@ export interface MoldaHostAdapter {
    * "Ouvir" com a voz do aparelho.
    */
   renderPlatformListen?: MoldaPlatformListen
+  /**
+   * O Plano do Construtor (17/12/2026): as partes que a missão do Pensa pediu ao Molda (Fazer,
+   * Fazendo e Feito, guardados no aparelho por criação). Ausente = a criança escreve a lista.
+   */
+  planParts?: readonly { id: string; name: string }[]
   /** Criações enviadas pelo responsável; ausente = nada a receber. */
   guardianInbox?: MoldaGuardianInbox
   presentation?: CreatorPedagogicalPresentation

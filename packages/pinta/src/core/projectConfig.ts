@@ -120,6 +120,18 @@ export const PINTA_RESOURCE_LIMITS = { maxVersions: 32, maxSnapshotBytes: 8 * 10
 /** O maior carimbo que este código sabe ler. */
 export const PINTA_MAX_SCHEMA = PINTA_COLLISION_SCHEMA
 
+/**
+ * Carimbo `schema` do personagem e do cenário vetoriais com camadas com nome (`vectorLayers`) ou
+ * versões (`versions`) do Construtor (17/12/2026). É uma escada SÓ destes dois tipos (a dos mapas
+ * continua em `PINTA_MAX_SCHEMA`): entra quando o desenho tem um dos campos e sai quando não tem
+ * mais. O leitor destes tipos recusa carimbo maior, em vez de descartar o que não conhece.
+ * O `1` cabe em qualquer declaração à nuvem (`pintaCanWriteNativeSchema`).
+ */
+export const PINTA_VECTOR_SCHEMA = 1
+
+/** Os tetos das camadas com nome do Construtor. */
+export const PINTA_VECTOR_LAYER_LIMITS = { maxLayers: 6, maxNameChars: 40 } as const
+
 export function uniqueAnimationName(desired: string, takenNames: Iterable<string>): string {
   const taken = new Set(takenNames)
   const base = desired.trim().slice(0, PINTA_LIMITS.maxAnimationNameChars)

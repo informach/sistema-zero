@@ -274,6 +274,8 @@ export interface VectorEditorContextValue {
   ungroupSelected: () => void
   pathfinderSelected: (op: PathfinderOp) => void
   flipSelected: (axis: 'h' | 'v') => void
+  /** Move a seleção livre (sem as trancadas) num commit; o Mover do Construtor usa um passo fixo. */
+  nudgeSelected: (dx: number, dy: number) => void
   alignSelected: (edge: AlignEdge) => void
   canDistributeSelected: boolean
   distributeSelected: (axis: DistributionAxis) => void
@@ -1676,6 +1678,7 @@ export function VectorEditorScope({ children }: { children: ReactNode }): JSX.El
     ungroupSelected,
     pathfinderSelected,
     flipSelected,
+    nudgeSelected,
     alignSelected,
     canDistributeSelected,
     distributeSelected,
