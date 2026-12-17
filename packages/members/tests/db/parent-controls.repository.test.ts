@@ -112,6 +112,14 @@ describe.skipIf(!serverUrl)('parent_controls: migração real e estado por perfi
     ).text()
     for (const statement of multiplayer.split('--> statement-breakpoint'))
       if (statement.trim()) await connection.sql.unsafe(statement)
+    const creations = await Bun.file(
+      new URL(
+        '../../src/infrastructure/persistence/drizzle/migrations/0337_guardian_creation_drops.sql',
+        import.meta.url,
+      ),
+    ).text()
+    for (const statement of creations.split('--> statement-breakpoint'))
+      if (statement.trim()) await connection.sql.unsafe(statement)
   })
   afterAll(async () => {
     if (connection) await connection.close()
@@ -273,6 +281,14 @@ describe.skipIf(!serverUrl)('parent_controls: migração real e estado por perfi
       aiChat: false,
       clube: false,
     })
+  })
+  test('a folha do Pinta muda só no perfil escolhido e sobrevive a outra preferência', async () => {
+    const repo = new DrizzleParentControlsRepository(current().db, () => now)
+    const profile = randomUUID()
+    await repo.save(profile, { pintaPaperSize: 'grande' }, randomUUID(), now, authorization)
+    await repo.save(profile, { clube: false }, randomUUID(), now, authorization)
+    expect((await repo.get(profile))?.pintaPaperSize).toBe('grande')
+    expect((await repo.get(legacyProfile))?.pintaPaperSize).toBe('media')
   })
   test('o PostgreSQL continua recusando limite fora da régua', async () => {
     let rejected = false
