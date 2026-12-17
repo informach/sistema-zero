@@ -308,7 +308,13 @@ test('Começar: criar o bosque pronto e pintar materiais sem preparar regras', a
   await cdp.send('Emulation.setCPUThrottlingRate', {
     rate: Number(info.project.metadata.cpuSlowdown ?? 1),
   })
-  // Na Faísca o catálogo é vetorial. Mapas prontos ficam na galeria completa.
+  // Desde 16/12/2026 a Faísca só mostra modelos vetoriais no "Começar de um modelo" (o editor da
+  // faixa é o vetor): o bosque de pixel não aparece lá.
+  await page.goto(`/?faixa=faisca&namespace=prepared-terrain-${info.project.name}-${Date.now()}`)
+  await page.getByRole('button', { name: 'Começar de um modelo', exact: true }).click()
+  await expect(page.getByRole('button', { name: /Fantasminha/ })).toBeVisible()
+  await expect(page.getByRole('button', { name: /Bosque com terrenos/ })).toHaveCount(0)
+  // O bosque pronto começa no Explorador, a faixa seguinte: "Novo desenho" e "Modelos prontos".
   await page.goto(
     `/?faixa=explorador&namespace=prepared-terrain-${info.project.name}-${Date.now()}`,
   )
