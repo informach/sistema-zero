@@ -25,6 +25,12 @@
  * mesmos; a barra troca os Apoios por Plano, Versões e Apoios e o "Pronto!" pelo Conferir, e o
  * resto (a coluna com Peça escolhida e Partes, os quatro jeitos, o boneco, o Medir, o Prever) mora
  * no `useConstrutorScene` e no `ConstrutorSceneParts`. Sem Pintar nem Animar.
+ *
+ * ⭐ O Inventor (17/12/2026, prancha 3 do canvas "Pinta e Molda para o Inventor") também usa ESTA
+ * oficina, com `band="inventor"` (`.mld-fx--explorador.mld-fx--construtor.mld-fx--inventor`): a
+ * barra com Plano, Versões, Registro, Arquivo e Apoios (sem "Pronto!"), as tarefas Montar |
+ * Pintar | Animar | Conferir no jogo, as vistas embaixo do palco com as "4 vistas", o rodapé com o
+ * Zappy e os atalhos. O resto mora no `useInventorScene` e no `InventorSceneParts`.
  */
 
 import { useCreatorPresentationController } from '@sistemazero/ui/creator-presentation'
@@ -44,9 +50,11 @@ import {
   EXPLORADOR_SCENE_COPY,
   FAISCA_SCENE_COPY,
   type FaiscaPieceId,
+  INVENTOR_SCENE_COPY,
 } from '../../../../core/faiscaSceneCopy'
 import { triggerDownload } from '../../../../export/download'
 import {
+  type ExportForStudioResult,
   exportLoadedSceneForStudio,
   sameSceneStudioContent,
 } from '../../../../export/studioLibrary'
@@ -78,6 +86,7 @@ import { isMoldaDialogOpen } from '../../../ui/Dialog'
 import { isTypingTarget } from '../../../ui/interaction'
 import { type ResyncToStudio, useStudioResync } from '../../useStudioResync'
 import type { SceneExitMode } from '../SceneExitControl'
+import type { RestoreSceneProject } from '../SceneProjectRestore'
 import { SceneSaveProtection } from '../SceneSaveProtection'
 import { SceneStorageNotice } from '../SceneStorageNotice'
 import { adjustScene } from '../sceneAdjustment'
@@ -124,13 +133,24 @@ import {
   faiscaRgba,
   faiscaSwatchOf,
 } from './faiscaScene'
+import {
+  InventorBarTools,
+  InventorDialogs,
+  InventorFooter,
+  InventorSide,
+  InventorStageLayer,
+  InventorStageTop,
+  InventorViewBar,
+} from './InventorSceneParts'
+import { INVENTOR_PIECES } from './inventorScene'
 import { useConstrutorScene } from './useConstrutorScene'
+import { useInventorScene } from './useInventorScene'
 
 const copy = FAISCA_SCENE_COPY
 const xcopy = EXPLORADOR_SCENE_COPY
 
 /** As faixas desta oficina; a escolha é do `SceneWorkshopHost` pela faixa, nunca pelo layout. */
-export type FaiscaSceneBand = 'faisca' | 'explorador' | 'construtor'
+export type FaiscaSceneBand = 'faisca' | 'explorador' | 'construtor' | 'inventor'
 
 export function FaiscaSceneWorkshop({
   band = 'faisca',
@@ -143,10 +163,12 @@ export function FaiscaSceneWorkshop({
   resyncToStudio,
   canResyncToStudio,
   listen,
+  onRestore,
+  exportGlb,
 }: {
   /**
-   * `explorador` = a tela do Explorador e `construtor` = a do Construtor (17/12/2026); sem ela, a
-   * da Faísca de sempre.
+   * `explorador` = a tela do Explorador, `construtor` = a do Construtor e `inventor` = a do Inventor
+   * (17/12/2026); sem ela, a da Faísca de sempre.
    */
   band?: FaiscaSceneBand
   editor: EditorStore<MoldaSceneDocument>
@@ -159,10 +181,21 @@ export function FaiscaSceneWorkshop({
   canResyncToStudio?: (id: string) => Promise<boolean>
   /** O "Ouvir" da plataforma (`MoldaHostAdapter.renderPlatformListen`). */
   listen?: MoldaPlatformListen
+  /** "Trazer de volta um arquivo seu" do Arquivo do Inventor (o import de projeto de sempre). */
+  onRestore?: RestoreSceneProject
+  /** O .glb do Estúdio no Conferir do Inventor (padrão: `exportLoadedSceneForStudio`). */
+  exportGlb?: (document: MoldaSceneDocument) => Promise<ExportForStudioResult>
 }): JSX.Element {
   const construtor = band === 'construtor'
   const explorador = band === 'explorador'
-  const pieces = construtor ? CONSTRUTOR_PIECES : explorador ? EXPLORADOR_PIECES : FAISCA_PIECES
+  const inventor = band === 'inventor'
+  const pieces = inventor
+    ? INVENTOR_PIECES
+    : construtor
+      ? CONSTRUTOR_PIECES
+      : explorador
+        ? EXPLORADOR_PIECES
+        : FAISCA_PIECES
   const colors = explorador ? EXPLORADOR_COLORS : FAISCA_COLORS
   const workshop = useSceneWorkshop(editor)
   const { document, selected, run, setTool, tool } = workshop
@@ -178,7 +211,8 @@ export function FaiscaSceneWorkshop({
   const [doneBusy, setDoneBusy] = useState(false)
   const [viewport, setViewport] = useState<SceneViewportPort | null>(null)
   const savedAsset = useStore(editor, (state) => state.savedAsset)
-  const planParts = useOptionalMoldaApp()?.adapter.planParts
+  const adapter = useOptionalMoldaApp()?.adapter
+  const planParts = adapter?.planParts
   // Os apoios de uso da plataforma moram na carta Apoios do Construtor (quando o host os dá).
   const platformSupports = useCreatorPresentationController() !== null
   const setWorkshopMessage = workshop.setMessage
@@ -241,6 +275,31 @@ export function FaiscaSceneWorkshop({
     setView,
     backup,
     ...(planParts ? { planParts } : {}),
+  })
+  const inv = useInventorScene({
+    active: inventor,
+    editor,
+    workshop,
+    viewport,
+    backup,
+    ...(planParts ? { planParts } : {}),
+    ...(adapter?.pintaSketches ? { pintaSketches: adapter.pintaSketches } : {}),
+    ...(exportGlb ? { exportGlb } : {}),
+    sendToGame: async () => {
+      // "Usar no jogo": guardar e mandar pelo mesmo caminho do reenvio ao Estúdio.
+      try {
+        await editor.getState().flush()
+        const state = editor.getState()
+        if (state.saveState !== 'saved' || state.asset !== state.savedAsset) return 'failed'
+        if (!resyncToStudio) return 'saved'
+        const linked = canResyncToStudio ? await canResyncToStudio(state.savedAsset.id) : true
+        if (!linked) return 'saved'
+        await studioSync.flush(state.savedAsset)
+        return 'sent'
+      } catch {
+        return 'failed'
+      }
+    },
   })
   const primary = workshop.primary?.kind === 'mesh' ? workshop.primary : undefined
   const piece: FaiscaPieceId | null = faiscaPieceOf(document, primary?.id, pieces)
@@ -474,41 +533,51 @@ export function FaiscaSceneWorkshop({
   }
   function onKeyDown(event: KeyboardEvent<HTMLElement>) {
     if (event.defaultPrevented || isMoldaDialogOpen() || party !== false) return
+    if (inventor && event.key === 'Escape' && inv.onKey(event)) {
+      event.preventDefault()
+      return
+    }
     if (isTypingTarget(event.target)) return
     const key = event.key.toLowerCase()
     if ((event.ctrlKey || event.metaKey) && key === 'z' && !event.shiftKey) {
       event.preventDefault()
-      if (construtor) kit.undo()
+      if (inventor) inv.undo()
+      else if (construtor) kit.undo()
       else undo()
     } else if (
-      (explorador || construtor) &&
+      (explorador || construtor || inventor) &&
       (event.ctrlKey || event.metaKey) &&
       ((key === 'z' && event.shiftKey) || key === 'y')
     ) {
       event.preventDefault()
-      if (construtor) kit.redo()
+      if (inventor) inv.redo()
+      else if (construtor) kit.redo()
       else redo()
     } else if ((event.key === 'Delete' || event.key === 'Backspace') && editable) {
       event.preventDefault()
-      if (construtor) kit.remove()
+      if (inventor) inv.remove()
+      else if (construtor) kit.remove()
       else remove()
-    }
+    } else if (inventor && inv.onKey(event)) event.preventDefault()
   }
 
   return (
     <section
       aria-label={document.name}
       data-molda-theme={theme}
-      data-mld-faisca={explorador || construtor ? undefined : ''}
+      data-mld-faisca={explorador || construtor || inventor ? undefined : ''}
       data-mld-explorador={explorador ? '' : undefined}
       data-mld-construtor={construtor ? '' : undefined}
+      data-mld-inventor={inventor ? '' : undefined}
       onKeyDown={onKeyDown}
       className={
-        construtor
-          ? 'mld-fx mld-fx--explorador mld-fx--construtor'
-          : explorador
-            ? 'mld-fx mld-fx--explorador'
-            : 'mld-fx'
+        inventor
+          ? 'mld-fx mld-fx--explorador mld-fx--construtor mld-fx--inventor'
+          : construtor
+            ? 'mld-fx mld-fx--explorador mld-fx--construtor'
+            : explorador
+              ? 'mld-fx mld-fx--explorador'
+              : 'mld-fx'
       }
     >
       <FaiscaSceneBar
@@ -519,8 +588,8 @@ export function FaiscaSceneWorkshop({
         backup={backup}
         cancelPreview={workshop.cancelGesture}
         requestTransition={workshop.requestTransition}
-        onUndo={construtor ? kit.undo : undo}
-        onRedo={construtor ? kit.redo : explorador ? redo : undefined}
+        onUndo={inventor ? inv.undo : construtor ? kit.undo : undo}
+        onRedo={inventor ? inv.redo : construtor ? kit.redo : explorador ? redo : undefined}
         onDone={() => void done()}
         doneBusy={doneBusy}
         {...(construtor
@@ -529,23 +598,29 @@ export function FaiscaSceneWorkshop({
               finish: <ConstrutorBarCheck kit={kit} />,
             }
           : {})}
+        {...(inventor ? { tools: <InventorBarTools kit={inv} />, finish: false } : {})}
       />
       <SceneSaveProtection editor={editor} recovery={recovery} backup={backup} />
       {storage && <SceneStorageNotice observer={storage} />}
       <div className="mld-fx-body">
         <nav aria-label={copy.rail} className="mld-fx-rail">
+          {inventor ? <p className="mld-inv-rotulo">{INVENTOR_SCENE_COPY.railTitle}</p> : null}
           {pieces.map((entry, index) => (
             <button
               key={entry.id}
               type="button"
               className="mld-fx-inst"
+              title={inventor ? INVENTOR_SCENE_COPY.railAdd(entry.label) : undefined}
               // No Olhar do Construtor o toque explica por que nada entra (aria-disabled).
               disabled={locked && !construtor}
               aria-disabled={(construtor && locked) || undefined}
-              onClick={() => (construtor ? kit.add(index) : add(index))}
+              onClick={() => (inventor ? inv.add(index) : construtor ? kit.add(index) : add(index))}
             >
               <span className="mld-fx-lad" style={{ background: entry.tile }}>
-                <FaiscaPieceDrawing piece={entry.id} size={explorador || construtor ? 24 : 34} />
+                <FaiscaPieceDrawing
+                  piece={entry.id}
+                  size={explorador || construtor || inventor ? 24 : 34}
+                />
               </span>
               {entry.label}
             </button>
@@ -556,9 +631,9 @@ export function FaiscaSceneWorkshop({
           transform={transform}
           factory={viewportFactory}
           stop={stop}
-          phrase={construtor ? kit.phrase.text : phrase}
+          phrase={inventor ? inv.phrase.text : construtor ? kit.phrase.text : phrase}
           // Frase com o nome que a criança deu não vai para a voz da plataforma.
-          listen={construtor && kit.phrase.own ? undefined : listen}
+          listen={(construtor && kit.phrase.own) || inventor ? undefined : listen}
           onViewport={setViewport}
           onTurn={turn}
           onMove={move}
@@ -579,6 +654,24 @@ export function FaiscaSceneWorkshop({
                     looking={looking}
                   />
                 ) : null,
+              }
+            : {})}
+          {...(inventor
+            ? {
+                band,
+                view: inv.palco.view,
+                quad: inv.palco.quad,
+                groundLabels: inv.apoios.casas,
+                onSelect: inv.pick,
+                label: INVENTOR_SCENE_COPY.stage.label(
+                  inv.tarefa === 'conferir'
+                    ? INVENTOR_SCENE_COPY.cameras.rotulo
+                    : INVENTOR_SCENE_COPY.vistas[inv.vista],
+                  document.name,
+                ),
+                top: <InventorStageTop kit={inv} />,
+                overlay: <InventorStageLayer kit={inv} name={document.name} />,
+                bottom: <InventorViewBar kit={inv} />,
               }
             : {})}
           {...(explorador
@@ -603,7 +696,9 @@ export function FaiscaSceneWorkshop({
               }
             : {})}
         />
-        {construtor ? (
+        {inventor ? (
+          <InventorSide kit={inv} document={document} />
+        ) : construtor ? (
           <ConstrutorSide kit={kit} looking={looking} document={document} />
         ) : explorador ? (
           <ExploradorPieceColumn
@@ -708,6 +803,20 @@ export function FaiscaSceneWorkshop({
           name={document.name}
           platformSupports={platformSupports ? <FaiscaApoios /> : null}
         />
+      ) : null}
+      {inventor ? (
+        <>
+          <InventorFooter kit={inv} listen={listen} />
+          <InventorDialogs
+            kit={inv}
+            document={document}
+            platformSupports={platformSupports ? <FaiscaApoios /> : null}
+            voice={adapter?.renderVoiceInput}
+            authorNickname={adapter?.authorNickname ?? null}
+            onRestore={onRestore}
+            viewportFactory={viewportFactory}
+          />
+        </>
       ) : null}
       {party !== false ? (
         <FaiscaFesta

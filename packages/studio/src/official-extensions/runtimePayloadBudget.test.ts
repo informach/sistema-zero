@@ -137,15 +137,23 @@ const BUDGETS: readonly {
   // Medidas abaixo são do mesmo texto/hash, Bun 1.3.11 Windows e compressor Linux em
   // oven/bun:1.3.11, sem rede. Os tetos próximos das medidas preservam a catraca; os
   // outros motores não mudam. Recibo: docs/qa/multiplayer/MP-36-integracao-payload.json.
+  // ⚠️ 17/12/2026 ("Pinta e Molda do Inventor", contato só no corpo): SUBIU nas OITO entradas.
+  // O carregador comum mede também a caixa de CONTATO (só as peças sem `szSemContato` nos extras
+  // do nó, uma vez por molde) e o `fit` devolve as meias-medidas e o centro dela; o Jogo 3D põe o
+  // centro do contato no objeto e o toque/sólido pulam a peça marcada, o Avançado soma o centro à
+  // caixa da peça e o Mundo 3D tira o raio do colisor do contato. Medido no Bun 1.3.13 Linux, a
+  // diferença sobre o mesmo texto sem a mudança: Jogo 3D +1_087 caracteres / +352 gzip (as quatro
+  // variantes), Mundo 3D +1_014 / +329, Avançado +1_116 / +345. Os tetos somam essa diferença
+  // (gzip com ~+10 de folga) aos de antes; o CI (Bun 1.3.11) confere o gzip de cada plataforma.
   {
     // 22/11 (lote 6 da conclusão: o bloco "Quando entrar na região", pago pela troca do laço de
     // apoio pelo `fisica.apoio` do SDK e pelos comentários de fim de linha levados para linha própria):
     // 248_020 caracteres, gzip Windows 69_686 (o Linux desce com a medida do CI).
     extension: gameThreeDExtension,
     // MP-36 medido: 259_049 caracteres; gzip Linux 70_076 / Windows 72_704.
-    maxChars: 259_150,
-    maxGzipBytes: 70_200,
-    maxGzipBytesWindows: 72_850,
+    maxChars: 260_250,
+    maxGzipBytes: 70_560,
+    maxGzipBytesWindows: 73_210,
   },
   // Sem cenário, com o kit. Medido: 241_722 caracteres; gzip Windows 68_289. Antes de 19/11
   // (e193c8f8f): 238_497 / Linux 64_810 / Windows 67_291 (teto 238_550). A diferença,
@@ -158,9 +166,9 @@ const BUDGETS: readonly {
     context: { code: 'SZGame3D.loadStage(cena, mapa)' },
     // 22/11 (lote 6): 240_939 caracteres, gzip Windows 67_786.
     // MP-36 medido: 251_924 caracteres; gzip Linux 68_256 / Windows 70_805.
-    maxChars: 252_050,
-    maxGzipBytes: 68_400,
-    maxGzipBytesWindows: 70_950,
+    maxChars: 253_150,
+    maxGzipBytes: 68_760,
+    maxGzipBytesWindows: 71_310,
   },
   // ⬇️ Lote 14 do review 3D (P2): o Kit Plataforma (`runtimePlatform.ts`) só entra quando o
   // código do projeto usa um método dele (`game-3d/platformKitVariant.ts`); os outros 20
@@ -195,9 +203,9 @@ const BUDGETS: readonly {
     // Windows 58_573. A mesma composição da variante "sem cenário" do Jogo 3D.
     // 22/11 (lote 6): 207_326 caracteres, gzip Windows 58_329.
     // MP-36 medido: 218_311 caracteres; gzip Linux 59_078 / Windows 61_330.
-    maxChars: 218_450,
-    maxGzipBytes: 59_200,
-    maxGzipBytesWindows: 61_450,
+    maxChars: 219_550,
+    maxGzipBytes: 59_560,
+    maxGzipBytesWindows: 61_810,
   },
   // Com cenário, sem o kit. Medido 20/11: 214_683 caracteres; gzip Windows 60_412. Linux
   // medido no CI em 386eb685b (89 caracteres a menos): 58_082.
@@ -209,9 +217,9 @@ const BUDGETS: readonly {
     },
     // 22/11 (lote 6): 214_407 caracteres, gzip Windows 60_237.
     // MP-36 medido: 225_436 caracteres; gzip Linux 60_889 / Windows 63_225.
-    maxChars: 225_550,
-    maxGzipBytes: 61_000,
-    maxGzipBytesWindows: 63_350,
+    maxChars: 226_650,
+    maxGzipBytes: 61_360,
+    maxGzipBytesWindows: 63_710,
   },
   // Medido: 341_986 caracteres, 93_312 bytes gzip.
   // ⚠️ SUBIU nos lotes 8-9 do review 3D: o Mundo 3D passou a injetar o fragmento COMPARTILHADO
@@ -290,9 +298,9 @@ const BUDGETS: readonly {
     // Integração MP-38: mundo publicado somente leitura, foto atual antes da suspensão e anel
     // contado no orçamento (+763 caracteres). Mesmos bytes: 106_781 gzip Linux / 111_054 Windows;
     // recibo MP-38-integracao-payload.json, SHA-256 3bfe4cd6…; demais motores preservados.
-    maxChars: 378_400,
-    maxGzipBytes: 106_900,
-    maxGzipBytesWindows: 111_200,
+    maxChars: 379_400,
+    maxGzipBytes: 107_240,
+    maxGzipBytesWindows: 111_540,
   },
   // Sem cenário. Medido: 349_931 caracteres; gzip Windows 104_710. Antes de 19/11: 346_415 /
   // Windows 103_642 (teto 346_500). A diferença é da mesma natureza da do Jogo 3D: ganchos do
@@ -306,9 +314,9 @@ const BUDGETS: readonly {
     // 03/12 (MP-38, a mesma justificativa do completo): base 23ed806b5 342_602 / Windows 101_147.
     // Medido: 369_770 caracteres; gzip Windows 108_563, Linux 104_412 (SHA-256 2837a978…).
     // Mesmo ajuste: 370_533 caracteres, gzip Linux 104_715 / Windows 108_897 (987f101c…).
-    maxChars: 370_650,
-    maxGzipBytes: 104_850,
-    maxGzipBytesWindows: 109_050,
+    maxChars: 371_650,
+    maxGzipBytes: 105_190,
+    maxGzipBytesWindows: 109_390,
   },
   // Medido: 213_707 caracteres, 62_113 bytes gzip.
   // ⬇️ DESCEU no lote 11 (o Avançado consome as regras comuns): entrou o fragmento
@@ -379,9 +387,9 @@ const BUDGETS: readonly {
     // Integração MP-37: +176 caracteres pelas guardas de descarte e camada vigente.
     // Medido: 233_100; gzip Linux 65_306 / Windows 67_866, ainda nos tetos existentes.
     // Recibo: docs/qa/multiplayer/MP-37-integracao-payload.json.
-    maxChars: 233_200,
-    maxGzipBytes: 65_400,
-    maxGzipBytesWindows: 67_950,
+    maxChars: 234_300,
+    maxGzipBytes: 65_760,
+    maxGzipBytesWindows: 68_310,
   },
   // Sem cenário. Medido: 213_058 caracteres; gzip Windows 62_755. Antes de 19/11 (81dfb3d8d):
   // 210_644 / Windows 62_048 (teto 210_700). Mesma natureza: ganchos do cenário na física, na
@@ -394,9 +402,9 @@ const BUDGETS: readonly {
     // antes 213_058 / 62_755). Revisão do lote 4: 210_202 / Windows 61_269 (Linux ~58_940).
     // MP-37 medido: 225_242 caracteres; gzip Linux 63_126 / Windows 65_581.
     // Mesmas guardas: 225_418 caracteres; gzip Linux 63_174 / Windows 65_630.
-    maxChars: 225_500,
-    maxGzipBytes: 63_250,
-    maxGzipBytesWindows: 65_700,
+    maxChars: 226_600,
+    maxGzipBytes: 63_610,
+    maxGzipBytesWindows: 66_060,
   },
 ]
 

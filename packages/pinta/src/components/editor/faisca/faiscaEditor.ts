@@ -10,8 +10,11 @@ import type { VectorShape } from '../../../vector/model'
 import type { VectorTool } from '../vector/vectorTools'
 import type { FaiscaForma } from './pecas'
 
-/** As faixas com editor próprio. Compare a faixa EXATA, nunca o `creatorBandLayout`. */
-export type FaixaDoEditor = 'faisca' | 'explorador' | 'construtor'
+/**
+ * As faixas com editor próprio. Compare a faixa EXATA, nunca o `creatorBandLayout`. O Inventor
+ * (17/12/2026) monta a tela dele (`InventorEditor`), com o trilho próprio (`INVENTOR_TOOLS`).
+ */
+export type FaixaDoEditor = 'faisca' | 'explorador' | 'construtor' | 'inventor'
 
 export type FaiscaTool = 'lapis' | 'balde' | 'formas' | 'pecas' | 'mexer' | 'apagar'
 /** O trilho do Explorador: sem Peças, com a Linha, e o Mexer vira Escolher. */
@@ -226,7 +229,7 @@ export function construtorToolFor(tool: VectorTool): ConstrutorTool | null {
 
 /** O trilho da faixa. */
 export function toolsDaFaixa(band: FaixaDoEditor): readonly TrilhoToolInfo[] {
-  if (band === 'construtor') return CONSTRUTOR_TOOLS
+  if (band === 'construtor' || band === 'inventor') return CONSTRUTOR_TOOLS
   return band === 'explorador' ? EXPLORADOR_TOOLS : FAISCA_TOOLS
 }
 
@@ -236,7 +239,7 @@ export function trilhoToolFor(
   tool: VectorTool,
   current: TrilhoTool,
 ): TrilhoTool | null {
-  if (band === 'construtor') return construtorToolFor(tool)
+  if (band === 'construtor' || band === 'inventor') return construtorToolFor(tool)
   if (band === 'explorador') return exploradorToolFor(tool, current)
   return faiscaToolFor(tool, current as FaiscaTool)
 }

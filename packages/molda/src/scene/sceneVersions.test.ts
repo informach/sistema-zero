@@ -73,7 +73,7 @@ describe('leitor: formatVersion 2 e 3', () => {
     const read = readSceneDocument(json)
     expect(read).toEqual({ status: 'valid', document: source })
     // Formato futuro continua recusado sem tocar em nada.
-    expect(readSceneDocument({ ...json, formatVersion: 4 }).status).toBe('unsupported')
+    expect(readSceneDocument({ ...json, formatVersion: 5 }).status).toBe('unsupported')
   })
 
   test('versão torta recusa o documento inteiro (o leitor é estrito)', () => {

@@ -1311,9 +1311,11 @@ const world3DRuntimeSource = `import * as THREE from 'three';
   }
 
   // Raio de colisão do modelo no plano XZ (metade da diagonal da caixa medida no parse).
+  // A caixa de CONTATO: as peças szSemContato (a bandeira, a antena) não barram ninguém.
   function modelRadius(hit) {
     var b = hit && hit.bounds;
     if (!b) return 0;
+    b = b.contact || b;
     return Math.sqrt(b.size.x * b.size.x + b.size.z * b.size.z) * 0.35;
   }
 
@@ -1395,7 +1397,7 @@ const world3DRuntimeSource = `import * as THREE from 'three';
     holder.position.set(x, heightAt(x, z), z);
     holder.rotation.y = num(rec.deg, 0) * Math.PI / 180;
     ensureNatureGroup().add(holder);
-    var r = Math.max(fitted.hw, fitted.hd) * 0.8;
+    var r = Math.max(fitted.contact.hw, fitted.contact.hd) * 0.8;
     var placed = { rec: rec, holder: holder, root: root, anim: null, coll: r > 0.35 ? colliderAdd(x, z, r) : null };
     // Posto DURANTE a partida: o recomeçar leve o tira (com ossos e animador).
     if (rec.live) liveModels.push(placed);

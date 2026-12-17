@@ -1,4 +1,4 @@
-import { CONSTRUTOR_FORMATO } from '@sistemazero/core/creations/named-versions'
+import { CONSTRUTOR_FORMATO, INVENTOR_FORMATO } from '@sistemazero/core/creations/named-versions'
 import { useCreatorPresentation } from '@sistemazero/ui/creator-presentation'
 import { CreatorPresentationControls } from '@sistemazero/ui/creator-presentation-controls'
 import { EditorFrameBar, EditorFrameHeader } from '@sistemazero/ui/editor-frame'
@@ -1071,6 +1071,8 @@ export function EditorScreen({
   // Explorador e no Construtor o bloco de aula segue no editor comum; a Faísca usa o editor da
   // faixa também na aula. O Construtor só abre com o formato novo ligado
   // (`CONSTRUTOR_FORMATO.grava`, o passo B do rollout): antes disso ele segue no editor comum.
+  // O Inventor (17/12/2026) é igual ao Construtor, com o interruptor dele
+  // (`INVENTOR_FORMATO.grava`): no passo A ele segue no editor comum.
   const faixaDoEditor: FaixaDoEditor | null =
     band === 'faisca'
       ? 'faisca'
@@ -1078,15 +1080,17 @@ export function EditorScreen({
         ? 'explorador'
         : band === 'construtor' && !lesson && CONSTRUTOR_FORMATO.grava
           ? 'construtor'
-          : null
+          : band === 'inventor' && !lesson && INVENTOR_FORMATO.grava
+            ? 'inventor'
+            : null
   const faixaAsset = stores.editor.getState().asset
-  // O Construtor só no personagem e no cenário vetoriais (as camadas e as versões são deles); as
-  // peças vetoriais seguem no editor comum.
+  // O Construtor e o Inventor só no personagem e no cenário vetoriais (as camadas e as versões
+  // são deles); as peças vetoriais seguem no editor comum.
   const faiscaVector =
     faixaDoEditor !== null &&
     editorContext !== null &&
     assetStyle(faixaAsset.kind) === 'vector' &&
-    (faixaDoEditor !== 'construtor' ||
+    ((faixaDoEditor !== 'construtor' && faixaDoEditor !== 'inventor') ||
       faixaAsset.kind === 'vector-sprite' ||
       faixaAsset.kind === 'vector-background')
   // A moldura do Família veste o editor comum (nunca a faixa da Faísca/Explorador nem a aula). O

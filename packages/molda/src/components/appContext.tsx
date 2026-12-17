@@ -45,6 +45,26 @@ export type MoldaPlatformListen = (props: {
   rotulo?: string
 }) => ReactNode
 
+/**
+ * O "Falar" do Registro do Inventor (17/12/2026): o host desenha o botão de falar do Kids (o
+ * `VoiceInputButton`) e devolve o texto ouvido em `onTexto`. O texto é da criança: fica no campo
+ * para ela conferir e nunca vai para a voz da plataforma.
+ */
+export type MoldaVoiceInput = (props: {
+  rotulo: string
+  onTexto: (texto: string) => void
+}) => ReactNode
+
+/**
+ * Os desenhos do Pinta da criança para o "Esboço" do Molda do Inventor (17/12/2026): a lista e o
+ * PNG (data URL) de um deles, que fica atrás da vista de frente só como referência (nunca entra no
+ * arquivo, na foto nem no .glb). `png` devolve `null` quando não dá para abrir.
+ */
+export interface MoldaPintaSketches {
+  list(): Promise<Array<{ id: string; name: string }>>
+  png(id: string): Promise<string | null>
+}
+
 export interface MoldaHostAdapter {
   /**
    * O "Ouvir" da Faísca (16/12/2026): as frases fixas do Zappy saem na voz da plataforma. Só
@@ -59,6 +79,12 @@ export interface MoldaHostAdapter {
   planParts?: readonly { id: string; name: string }[]
   /** Criações enviadas pelo responsável; ausente = nada a receber. */
   guardianInbox?: MoldaGuardianInbox
+  /** O "Falar" do Registro do Inventor (só no Kids); ausente = sem o botão de falar. */
+  renderVoiceInput?: MoldaVoiceInput
+  /** O apelido público da criança: a autoria na ficha do Arquivo do Inventor. */
+  authorNickname?: string | null
+  /** Os desenhos do Pinta para o "Esboço" do Inventor; ausente = sem o botão Esboço. */
+  pintaSketches?: MoldaPintaSketches
   presentation?: CreatorPedagogicalPresentation
   presentationControls?: import('@sistemazero/ui/creator-presentation').CreatorPresentationController
   /** "Minhas paletas" compartilhada com o Pinta pelo mesmo perfil. */

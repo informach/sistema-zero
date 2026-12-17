@@ -318,10 +318,10 @@ describe('entrega do bloco de Molda', () => {
   })
 
   test('um modelo de outra versão do Molda diz isso, e o arquivo continua baixável', () => {
-    const future = { kind: 'model', formatVersion: 4, name: 'nave-futura' }
+    const future = { kind: 'model', formatVersion: 5, name: 'nave-futura' }
     expect(readMoldaSubmission(future)).toEqual({
       status: 'invalid',
-      message: 'Este modelo é de outra versão do Molda (4) e não dá para resumir aqui.',
+      message: 'Este modelo é de outra versão do Molda (5) e não dá para resumir aqui.',
     })
     expect(prepareMoldaDownload(future)?.filename).toBe('nave-futura.molda.json')
   })

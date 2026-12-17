@@ -253,9 +253,21 @@ autorizações (`upstreamError`: 404 "Estas autorizações não estão disponív
 - As telas em si moram no `pinta` e no `molda` (seções "Faísca" e "Explorador" dos CLAUDE.md de lá).
 - Construtor (17/12/2026): o `useFaiscaToolHost` liga a tela cheia e o "Como fazer" só com
   `CONSTRUTOR_FORMATO.grava` (`@sistemazero/core/creations/named-versions`, o passo B do rollout do
-  formato novo); no passo A o Construtor segue no editor comum, com o menu. O Inventor nunca.
+  formato novo); no passo A o Construtor segue no editor comum, com o menu.
   `pinta-client` e `molda-client` passam `planParts` (as partes que a missão do Pensa pediu à
   ferramenta: `assetSlots` dos tipos dela) para o Plano da tela do Construtor.
+- Inventor (17/12/2026, plano "Pinta e Molda do Inventor"): o `useFaiscaToolHost` devolve
+  `inventor` e liga a tela cheia e o "Como fazer" só com `INVENTOR_FORMATO.grava`. Os dois clients
+  passam ao adapter `renderVoiceInput` (`components/creator/inventor-host.tsx`: o `VoiceInputButton`
+  de sempre com a caixa vazia, cada fala vai a `onTexto`; só no Kids com a prop `voiceInputEnabled`)
+  e `authorNickname`; o Molda também `pintaSketches` (`lib/inventor-pinta-sketches.ts`: a galeria do
+  Pinta do perfil pelo `studio-library`, só desenhos com imagem, `png` = o PNG ou `null`). A página
+  do Kids decide os dois props em `community-kids/src/server/inventor-host.ts` (só na faixa
+  Inventor; a fala pela régua do Pensa e só com o interruptor ligado). ⚠️ Registro, créditos e plano
+  são texto da criança: nunca vão ao `renderPlatformListen`. O envio numerado aceita a cena do
+  Molda em 4 (`server/native-numbered-creation-files.ts`). Testes: `tests/inventor-host.test.ts`, o
+  caso do Inventor em `tests/fixtures/faisca-tool-host.fixture.tsx` e o `molda4` de
+  `tests/native-numbered-creation-files.test.ts`.
 
 ## Pensa Faísca → Estúdio: "Fazer no Estúdio" (15/12/2026)
 

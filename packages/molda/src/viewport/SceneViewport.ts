@@ -12,6 +12,7 @@ import {
 } from 'three'
 import type { OrbitControls } from 'three/addons/controls/OrbitControls.js'
 import { prepareSceneBounds, sceneBounds } from '../scene/bounds'
+import { SceneQuadView } from './SceneQuadView'
 import { ViewportThumbnail } from './viewportThumbnail'
 
 /** Mesmo papel claro do editor antigo: a galeria mostra as duas gerações lado a lado. */
@@ -113,7 +114,12 @@ export type SceneRenderer = Pick<
   WebGLRenderer,
   'setPixelRatio' | 'setClearColor' | 'setSize' | 'render' | 'dispose'
 > &
-  Partial<Pick<WebGLRenderer, 'forceContextLoss' | 'shadowMap'>>
+  Partial<
+    Pick<
+      WebGLRenderer,
+      'forceContextLoss' | 'shadowMap' | 'setScissor' | 'setViewport' | 'setScissorTest'
+    >
+  >
 
 /** Browser owner only: navigation, picking, context lifecycle and demand scheduling. */
 export class SceneViewport implements SceneViewportPort {
@@ -143,6 +149,8 @@ export class SceneViewport implements SceneViewportPort {
    * (`setView` com a mesa ligada): `null` = a diagonal da parada.
    */
   private turntableView: Exclude<CameraView, 'free'> | null = null
+  /** As "4 vistas" do Inventor (`setQuadView`): quatro câmeras no mesmo WebGL; `null` = uma. */
+  private quad: SceneQuadView | null = null
   private gridWanted = true
   private guideAnnotation: SceneGuideAnnotation | null = null
   private groundLabels: SceneGroundLabels | null = null
@@ -373,9 +381,10 @@ export class SceneViewport implements SceneViewportPort {
           )
         }
         this.guideAnnotation?.draw(this.rig.camera, this.previewGuide.ghostLabelPoints)
-        this.groundLabels?.draw(this.rig.camera, this.rig.target)
+        if (!this.quad) this.groundLabels?.draw(this.rig.camera, this.rig.target)
         this.paint?.draw()
-        this.renderer.render(this.scene, this.rig.camera)
+        if (this.quad) this.renderQuad()
+        else this.renderer.render(this.scene, this.rig.camera)
         return moving
       })
       if (callbacks.paint)
@@ -415,6 +424,8 @@ export class SceneViewport implements SceneViewportPort {
         (event) => {
           const pointer = { x: event.clientX, y: event.clientY }
           if (this.bodyMoving || this.bodySelection) return { ...pointer }
+          // Nas 4 vistas o toque só escolhe (pelo `onUp`, na área sob o ponteiro): nada se arrasta.
+          if (this.quad) return null
           const guide = this.callbacks.guideInput?.()
           if (guide?.cut || guide?.knife || guide?.pivot || guide?.rig) return null
           if (guide && !this.contextLost && this.paintMode !== 'look') {
@@ -1393,9 +1404,51 @@ export class SceneViewport implements SceneViewportPort {
   setGroundLabels(visible: boolean): void {
     if (this.disposed) return
     this.groundLabelsWanted = visible
-    // Na mesa presa a grade fica escondida, mas a mesa tem as casas dela.
-    this.groundLabels?.setEnabled(visible && (this.turntable !== null || this.ground.grid.visible))
+    // Na mesa presa a grade fica escondida, mas a mesa tem as casas dela. Nas 4 vistas, nada.
+    this.groundLabels?.setEnabled(
+      visible && !this.quad && (this.turntable !== null || this.ground.grid.visible),
+    )
     this.request()
+  }
+
+  /**
+   * ⭐ As "4 vistas" do Inventor (17/12/2026): a diagonal da mesa e as vistas de frente, de lado e
+   * de cima JUNTAS, ao vivo, no mesmo WebGL (`SceneQuadView`, com `setScissor`/`setViewport`).
+   * O toque escolhe a peça pela área sob o ponteiro; nada se arrasta nas 4 vistas. Abaixo de 30
+   * quadros por segundo seguidos, as três pequenas viram fotos refeitas ao soltar.
+   */
+  setQuadView(on: boolean): void {
+    if (this.disposed || on === !!this.quad) return
+    this.cancelGesture()
+    if (on) {
+      this.quad = new SceneQuadView(this.renderer, this.scene, this.request)
+      this.groundLabels?.setEnabled(false)
+    } else {
+      this.quad?.dispose()
+      this.quad = null
+      this.setGroundLabels(this.groundLabelsWanted)
+    }
+    this.request()
+  }
+
+  /** O modo das 4 vistas (`null` desligadas): ao vivo ou com as três pequenas em fotos. */
+  get quadViewMode(): 'live' | 'photos' | null {
+    return this.quad?.mode ?? null
+  }
+
+  /** O que as 4 vistas enquadram: a mesa presa inteira (ou a criação, sem a mesa). */
+  private quadBounds() {
+    return this.turntable !== null ? turntableTable(this.bounds(false)).bounds : this.bounds(false)
+  }
+
+  private renderQuad(): void {
+    const quad = this.quad
+    if (!quad) return
+    const parent = this.canvas.parentElement ?? this.canvas
+    const width = parent.clientWidth || this.canvas.clientWidth
+    const height = parent.clientHeight || this.canvas.clientHeight
+    quad.frame(this.quadBounds(), this.turntable ?? 0, width, height)
+    quad.render(width, height, typeof performance === 'undefined' ? Date.now() : performance.now())
   }
 
   setXray(on: boolean): void {
@@ -1812,6 +1865,14 @@ export class SceneViewport implements SceneViewportPort {
       return
     const rect = this.canvas.getBoundingClientRect()
     if (rect.width <= 0 || rect.height <= 0) return
+    if (this.quad) {
+      this.quad.frame(this.quadBounds(), this.turntable ?? 0, rect.width, rect.height)
+      const picked =
+        this.index &&
+        this.quad.pick(event.clientX - rect.left, event.clientY - rect.top, this.resource)
+      if (picked) this.callbacks.select(picked.id, event.shiftKey || event.ctrlKey || event.metaKey)
+      return
+    }
     const rig = this.callbacks.guideInput?.()?.rig
     if (rig) {
       if (!rig.enabled) return
@@ -1973,6 +2034,8 @@ export class SceneViewport implements SceneViewportPort {
     if (this.disposed) return
     this.disposed = true
     this.loop?.dispose()
+    this.quad?.dispose()
+    this.quad = null
     this.gizmo?.dispose()
     this.guideAnnotation?.dispose()
     this.groundLabels?.dispose()

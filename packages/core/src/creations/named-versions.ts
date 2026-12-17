@@ -103,3 +103,17 @@ export function restoreNamedVersion<T>(
  * publicado. Fora dos testes, só um commit muda este valor.
  */
 export const CONSTRUTOR_FORMATO = { grava: true }
+
+/**
+ * Rollout do formato do Inventor (proposta "Pinta e Molda para o Inventor", 17/12/2026): grupos de
+ * camadas, plano, registro de hipóteses, créditos e conferências guardados DENTRO do projeto (Pinta:
+ * carimbo `PINTA_VECTOR_SCHEMA` 2 e declaração de nuvem 3; Molda: `formatVersion` 4 e a marca
+ * `noContact` das peças). Os mesmos dois passos do Construtor:
+ *
+ * - Passo A (`grava: false`): os leitores entendem o formato do Inventor; nada o grava e a tela do
+ *   Inventor fica desligada (o Inventor segue nos editores completos).
+ * - Passo B (`grava: true`): os gravadores e a tela do Inventor ligam. Só depois de A verificado.
+ *
+ * Objeto pelo mesmo motivo do `CONSTRUTOR_FORMATO`: os testes ligam o passo B.
+ */
+export const INVENTOR_FORMATO = { grava: true }

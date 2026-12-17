@@ -1,5 +1,24 @@
 # @sistemazero/studio
 
+## Contato só no corpo: a caixa de contato dos modelos 3D (17/12/2026)
+
+Plano "Pinta e Molda do Inventor", seção 3. O Molda do Inventor marca peças sem contato (a
+bandeira, a antena); no .glb elas saem com `extras: { szSemContato: true }` no NÓ, que o
+GLTFLoader copia para `userData.szSemContato`.
+- **Carregador comum** (`three3dModelsRuntime.ts`): o `measure` (uma vez por molde) devolve em
+  `bounds.contact` a caixa só dos nós sem a marca (nem neles nem num ancestral). Sem marca, ou com
+  tudo marcado, `bounds.contact === bounds`. O `fit` escala e posiciona pela caixa INTEIRA (como
+  antes) e devolve também `contact: {hw, hh, hd, x, y, z}` (meias-medidas e centro do contato, no
+  espaço do pai da raiz).
+- **Só a colisão troca**: Jogo 3D (`runtimeModelAssets.ts`) leva o centro do contato para o objeto e
+  grava `hw/hh/hd` do contato; o toque, o sólido e o chão (`boxOf`, `solidParts`) pulam a peça
+  marcada como pulam a `szSemCaixa` (`outOfBox`). Avançado: a `partBox` do molde usa as
+  meias-medidas do contato e soma o centro (`cx/cy/cz`) na união. Mundo 3D: o raio do colisor do
+  "Pôr" e do espalhado sai do contato (o círculo continua no meio do modelo).
+- Catraca: +~1,1 mil caracteres nas oito entradas (`runtimePayloadBudget.test.ts`). Testes:
+  "caixa de contato" em `three3dModelsRuntime.test.ts` e o caso `szSemContato` em
+  `game-3d/__tests__/beginner.test.ts`.
+
 ## A moldura do Família (17/12/2026)
 
 Lote D do Pensa do Família (canvas "Pensa do Família · proposta", prancha "Um padrão, quatro

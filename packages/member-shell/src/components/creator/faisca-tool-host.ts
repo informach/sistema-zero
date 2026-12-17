@@ -1,7 +1,7 @@
 'use client'
 
 import type { AgeBand } from '@sistemazero/core/age-bands'
-import { CONSTRUTOR_FORMATO } from '@sistemazero/core/creations/named-versions'
+import { CONSTRUTOR_FORMATO, INVENTOR_FORMATO } from '@sistemazero/core/creations/named-versions'
 import { kidsPlatformPresentation } from '@sistemazero/core/kids-platform'
 import type { GuardianCreationTool } from '@sistemazero/core/parent-controls/guardian-creations'
 import { useEffect, useMemo } from 'react'
@@ -22,8 +22,9 @@ export function quietGuardianInbox(tool: GuardianCreationTool, viewerId: string)
 
 /**
  * O que o host do Kids dá às ferramentas da Faísca, do Explorador e do Construtor (propostas "Pinta
- * e Molda para a Faísca", 16/12/2026, "para o Explorador" e "para o Construtor", 17/12/2026): o "Me ajuda" da barra e a tela cheia
- * enquanto o editor está aberto. As duas faixas têm tela própria no Pinta e no Molda.
+ * e Molda para a Faísca", 16/12/2026, "para o Explorador", "para o Construtor" e "do Inventor",
+ * 17/12/2026): o "Me ajuda" da barra e a tela cheia enquanto o editor está aberto. Essas faixas têm
+ * tela própria no Pinta e no Molda.
  *
  * A tela cheia é a MESMA marca da tela de jogo da Faísca (`html[data-faisca-tela-cheia]`, regra em
  * `community-kids/src/app/faisca.css`): o menu lateral, a barra de cima e a de abas do celular saem.
@@ -35,7 +36,10 @@ export function useFaiscaToolHost(band: AgeBand | null | undefined, editorOpen: 
   // O Construtor (proposta de 17/12/2026) só tem tela própria com o formato novo ligado
   // (`CONSTRUTOR_FORMATO.grava`, o passo B do rollout); antes disso segue no editor comum, com o menu.
   const construtor = band === 'construtor' && CONSTRUTOR_FORMATO.grava
-  const telaPropria = faisca || explorador || construtor
+  // O Inventor (plano "Pinta e Molda do Inventor", 17/12/2026) segue a mesma régua, com o
+  // interruptor dele (`INVENTOR_FORMATO.grava`): no passo A, o editor comum com o menu.
+  const inventor = band === 'inventor' && INVENTOR_FORMATO.grava
+  const telaPropria = faisca || explorador || construtor || inventor
   useEffect(() => {
     if (!telaPropria || !editorOpen) return
     const raiz = document.documentElement
@@ -47,5 +51,5 @@ export function useFaiscaToolHost(band: AgeBand | null | undefined, editorOpen: 
     () => (telaPropria ? { href: '/como-fazer', label: helpLabel } : null),
     [telaPropria, helpLabel],
   )
-  return { faisca, explorador, construtor, askHelp }
+  return { faisca, explorador, construtor, inventor, askHelp }
 }

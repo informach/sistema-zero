@@ -10,7 +10,8 @@ import { VectorFrameSvg } from '../../../vector/VectorFrameSvg'
 import type { ItemDoPlano } from './construtor'
 import { quando } from './construtor'
 
-function Painel({
+/** O cartão por cima da tela (um de cada vez), com Fechar e Esc. O Inventor também usa. */
+export function Painel({
   rotulo,
   titulo,
   lado,

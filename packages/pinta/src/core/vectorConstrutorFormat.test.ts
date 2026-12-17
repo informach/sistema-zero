@@ -16,6 +16,7 @@ import { DEFAULT_STYLE, makeRect } from '../vector/shapes'
 import {
   createVectorBackgroundAsset,
   createVectorSpriteAsset,
+  PINTA_VECTOR_INVENTOR_SCHEMA,
   PINTA_VECTOR_SCHEMA,
   pintaAssetSchema,
   sanitizePintaAsset,
@@ -75,7 +76,7 @@ test('camadas com nome sobrevivem ao sanitizador, com carimbo', () => {
   expect(roundTrip(read)).toEqual(read)
 })
 
-test('camadas tortas caem uma a uma; só as 6 primeiras válidas ficam', () => {
+test('camadas tortas caem uma a uma; o leitor aceita até 12 (o Inventor)', () => {
   const read = roundTrip({
     ...personagem(),
     vectorLayers: [
@@ -90,9 +91,25 @@ test('camadas tortas caem uma a uma; só as 6 primeiras válidas ficam', () => {
       { id: 'f', name: 'F' },
       { id: 'g', name: 'G' },
       { id: 'h', name: 'H' },
+      ...['i', 'j', 'k', 'l', 'm', 'n'].map((id) => ({ id, name: id.toUpperCase() })),
     ],
   }) as VectorSpriteAsset
-  expect(read.vectorLayers?.map((layer) => layer.id)).toEqual(['b', 'c', 'd', 'e', 'f', 'g'])
+  expect(read.vectorLayers?.map((layer) => layer.id)).toEqual([
+    'b',
+    'c',
+    'd',
+    'e',
+    'f',
+    'g',
+    'h',
+    'i',
+    'j',
+    'k',
+    'l',
+    'm',
+  ])
+  // Mais de 6 camadas já é formato do Inventor: carimbo 2.
+  expect(read.schema).toBe(PINTA_VECTOR_INVENTOR_SCHEMA)
   expect(read.vectorLayers?.[0]).toEqual({ id: 'b', name: 'B' })
   expect(read.vectorLayers?.[1]?.name).toHaveLength(40)
   // Lista que ficou vazia some (e o carimbo junto).
@@ -154,7 +171,7 @@ test('acima de 12 versões, saem as mais antigas', () => {
 
 test('carimbo mais novo do que este código conhece: recusa, não corta', () => {
   for (const asset of [cenario(), personagem()]) {
-    expect(roundTrip({ ...asset, schema: PINTA_VECTOR_SCHEMA + 1 })).toBeNull()
+    expect(roundTrip({ ...asset, schema: PINTA_VECTOR_INVENTOR_SCHEMA + 1 })).toBeNull()
     expect(roundTrip({ ...asset, schema: 99 })).toBeNull()
     expect(roundTrip({ ...asset, schema: 1.5 })).toBeNull()
     expect(roundTrip({ ...asset, schema: '1' })).toBeNull()
@@ -188,7 +205,7 @@ test('envelope 10: o arquivo com os campos novos sai e volta inteiro; o medidor 
   expect(back.warnings).toEqual([])
   expect(back.asset).toEqual({ ...asset, schema: PINTA_VECTOR_SCHEMA })
   // Um leitor que só conhece até 7 recusaria o arquivo inteiro (aqui, simulado pelo número).
-  expect(importPintaJson(text.replace('"version": 10', '"version": 11')).assets).toEqual([])
+  expect(importPintaJson(text.replace('"version": 10', '"version": 12')).assets).toEqual([])
 
   const galeria = [personagem(), asset]
   const json = galleryToPintaJson(galeria)

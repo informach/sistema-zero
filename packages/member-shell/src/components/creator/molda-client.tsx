@@ -26,6 +26,7 @@ import type { CreationsCloud } from '../../lib/creations-cloud'
 import { creatorStorageNamespace } from '../../lib/creator-storage-namespace'
 import type { EmbeddedCreationControl } from '../../lib/embedded-creation-control'
 import type { HostEditorFrameData } from '../../lib/host-chrome'
+import { createInventorPintaSketches } from '../../lib/inventor-pinta-sketches'
 import {
   createCloudMirroredMoldaPersistence,
   type MoldaPersistenceLike,
@@ -36,6 +37,7 @@ import { ZappyOuvirButton } from '../zappy-ouvir-button'
 import { EMBEDDED_APP_FRAME, EmbeddedAppLoadingBody } from './embedded-app-loading'
 import { quietGuardianInbox, useFaiscaToolHost } from './faisca-tool-host'
 import { useFocusMode } from './focus-mode'
+import { inventorVoiceInput } from './inventor-host'
 import { type MoldaGuidePersistence, MoldaMissionGuide } from './molda-mission-guide'
 import { PensaMissionBlocked } from './pensa-mission-blocked'
 import { usePintaAccount } from './pinta-account-scope'
@@ -78,6 +80,8 @@ export function MoldaClient({
   narrationEnabled = false,
   onCompletionControlChange,
   initialModel,
+  voiceInputEnabled = false,
+  authorNickname = null,
 }: {
   viewerId: string | null
   /** Virada, lote V6: onde as criações moram, pela leitura de acesso da página (o servidor decide). */
@@ -95,6 +99,13 @@ export function MoldaClient({
   toolAccess?: MoldaToolAccess | null
   narrationEnabled?: boolean
   onCompletionControlChange?: (control: EmbeddedCreationControl | null) => void
+  /**
+   * O "Falar" do Registro da tela do Inventor: a página do Kids liga com a mesma régua dos outros
+   * usos (a fala ligada pelos pais no próprio perfil, fora da sessão de suporte). Padrão desligado.
+   */
+  voiceInputEnabled?: boolean
+  /** O apelido público da sessão de perfil (autoria no Arquivo do Inventor); nunca o nome completo. */
+  authorNickname?: string | null
 }) {
   const paletteAccount = usePintaAccount(viewerId, audience)
   const { presentation, controls: presentationControls } = useCreatorPresentationState({
@@ -353,6 +364,21 @@ export function MoldaClient({
         .map((item) => ({ id: item.id, name: item.name })),
     [missionSession],
   )
+  // A tela do Inventor (17/12/2026): o "Falar" do Registro (texto da criança, nunca a voz da
+  // plataforma) e o "Esboço do Pinta" (a galeria do Pinta do mesmo perfil). Só no Kids.
+  const renderVoiceInput = useMemo(
+    () =>
+      inventorVoiceInput(
+        viewerId,
+        audience === 'kids' && voiceInputEnabled,
+        'Molda: registro do meu modelo',
+      ),
+    [viewerId, audience, voiceInputEnabled],
+  )
+  const pintaSketches = useMemo(
+    () => (audience === 'kids' ? createInventorPintaSketches(localNamespace) : undefined),
+    [audience, localNamespace],
+  )
   const adapter = useMemo<MoldaHostAdapter>(
     () => ({
       theme,
@@ -367,6 +393,9 @@ export function MoldaClient({
       // O Plano do Construtor (proposta de 17/12/2026): os modelos que a missão do Pensa pediu ao
       // Molda. Fora de uma missão, a criança cria a lista na própria tela.
       ...(planParts.length ? { planParts } : {}),
+      ...(renderVoiceInput ? { renderVoiceInput } : {}),
+      ...(authorNickname ? { authorNickname } : {}),
+      ...(pintaSketches ? { pintaSketches } : {}),
       studioOwned: studioAvailable,
       onOpenStudio: () => router.push('/estudio'),
       ...(cenariosAvailable ? { onOpenCenarios: () => router.push('/molda/cenarios') } : {}),
@@ -428,6 +457,9 @@ export function MoldaClient({
       stableAccess,
       localNamespace,
       paletteLibrary,
+      renderVoiceInput,
+      authorNickname,
+      pintaSketches,
     ],
   )
 

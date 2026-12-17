@@ -1,4 +1,4 @@
-import { CONSTRUTOR_FORMATO } from '@sistemazero/core/creations/named-versions'
+import { CONSTRUTOR_FORMATO, INVENTOR_FORMATO } from '@sistemazero/core/creations/named-versions'
 import { useCreatorPresentation } from '@sistemazero/ui/creator-presentation'
 import type { UseStore } from 'idb-keyval'
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
@@ -57,13 +57,15 @@ export function SceneWorkshopHost({
   // segue na oficina de sempre: as conferências da aula contam com as ferramentas dela. O
   // Construtor (17/12/2026) também, atrás do passo B do formato (`CONSTRUTOR_FORMATO.grava`: as
   // versões moram no documento); com ele desligado, o Construtor segue na oficina de sempre. O
-  // Inventor não muda.
+  // Inventor (17/12/2026) idem, atrás do passo B do formato 4 (`INVENTOR_FORMATO.grava`: plano,
+  // registro, créditos, conferências e a marca `noContact` moram no documento).
   const band = useCreatorPresentation()?.band
   const faisca =
     exitable &&
     (band === 'faisca' ||
       band === 'explorador' ||
-      (band === 'construtor' && CONSTRUTOR_FORMATO.grava))
+      (band === 'construtor' && CONSTRUTOR_FORMATO.grava) ||
+      (band === 'inventor' && INVENTOR_FORMATO.grava))
       ? band
       : null
   const listen = useOptionalMoldaApp()?.adapter.renderPlatformListen
@@ -206,6 +208,7 @@ export function SceneWorkshopHost({
           theme={theme}
           onExit={leave}
           listen={listen}
+          {...(faisca === 'inventor' ? { onRestore: restore } : {})}
           {...(resyncToStudio ? { resyncToStudio, canResyncToStudio } : {})}
         />
       ) : current ? (

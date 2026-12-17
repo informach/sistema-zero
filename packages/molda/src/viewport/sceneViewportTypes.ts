@@ -110,6 +110,12 @@ export interface SceneViewportPort {
    * `setGroundLabels(true)`, as casas da mesa presa (letras e números) aparecem na diagonal e de cima.
    */
   setTurntableStop?(stop: SceneTurntableStop | null): void
+  /**
+   * As "4 vistas" do Inventor (17/12/2026): a diagonal da mesa e as vistas de frente, de lado e de
+   * cima ao vivo no MESMO WebGL (uma câmera por área). O toque escolhe pela área sob o ponteiro;
+   * nada se arrasta nelas. Abaixo de 30 quadros por segundo, as três pequenas viram fotos.
+   */
+  setQuadView?(on: boolean): void
   zoom?(factor: number): void
   ensureVisible?(ids: readonly string[]): void
   setTransformTool(tool: SceneTransformTool): void

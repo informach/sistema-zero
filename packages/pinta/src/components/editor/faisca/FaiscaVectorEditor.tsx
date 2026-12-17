@@ -27,6 +27,10 @@
  * de sete instrumentos, o Escolher com o alvo, os três jeitos e o Prever (`ConstrutorEscolher`),
  * as Camadas (`ConstrutorCamadas`), os Quadros (`ConstrutorQuadros`), o Ver no cenário e os
  * painéis (`ConstrutorPaineis`). O reenvio ao Estúdio (`useStudioResync`) vale em toda faixa.
+ *
+ * ⭐ O Inventor (17/12/2026, canvas "Pinta e Molda para o Inventor") chega aqui com
+ * `band="inventor"` e este editor só escolhe o que montar: a tela dele mora em arquivos próprios
+ * (`InventorEditor` e os `Inventor*.tsx`, `inventor*.ts`). Nada das outras faixas muda.
  */
 import { CREATION_VERSION_LIMITS } from '@sistemazero/core/creations/named-versions'
 import { type JSX, type PointerEvent, useEffect, useLayoutEffect, useRef, useState } from 'react'
@@ -118,6 +122,7 @@ import {
   toolsDaFaixa,
   trilhoToolFor,
 } from './faiscaEditor'
+import { InventorEditor } from './InventorEditor'
 import {
   type FaiscaMexerAcao,
   IconeAjuda,
@@ -942,8 +947,25 @@ export function FaiscaVectorEditor({
   /** Salva e volta para a galeria (o mesmo do Voltar do editor comum). `null` numa aula. */
   onBack: (() => void) | null
   closing: boolean
-  /** A faixa: a Faísca (o padrão), o Explorador ou o Construtor. Comparada exata pelo `EditorScreen`. */
+  /**
+   * A faixa: a Faísca (o padrão), o Explorador, o Construtor ou o Inventor. Comparada exata pelo
+   * `EditorScreen`.
+   */
   band?: FaixaDoEditor
+}): JSX.Element | null {
+  if (band === 'inventor') return <InventorEditor onBack={onBack} closing={closing} />
+  return <EditorDasFaixas onBack={onBack} closing={closing} band={band} />
+}
+
+/** Faísca, Explorador e Construtor: o mesmo editor, com as partes de cada faixa. */
+function EditorDasFaixas({
+  onBack,
+  closing,
+  band,
+}: {
+  onBack: (() => void) | null
+  closing: boolean
+  band: Exclude<FaixaDoEditor, 'inventor'>
 }): JSX.Element {
   const explorador = band === 'explorador'
   const construtor = band === 'construtor'

@@ -1,5 +1,70 @@
 # CLAUDE.md — @sistemazero/pinta
 
+## O Pinta do Inventor (17/12/2026, canvas "Pinta e Molda para o Inventor")
+
+Plano: `~/.claude/plans/cantinho-do-adulto-fica-quirky-peach.md` (§0, §1, §4). O personagem e o
+cenário VETORIAIS do Inventor (11–12) abrem no `FaiscaVectorEditor` com `band="inventor"`, que só
+monta o `InventorEditor` (as partes do Inventor moram em `faisca/Inventor*.tsx`, `inventor.ts` e
+`inventorGrupos.ts`; as outras faixas viraram o `EditorDasFaixas` interno, sem mudança). Portão no
+`EditorScreen` (`faixaDoEditor`): `band === 'inventor' && !lesson && INVENTOR_FORMATO.grava`
+(`@sistemazero/core/creations/named-versions`), só `vector-sprite`/`vector-background`. Pixel,
+mapas, peças e aula seguem no comum. Faixa EXATA, nunca `creatorBandLayout`.
+
+- **Formato (passo A, o leitor)**: `PintaVectorLayer.groupId?` e `vectorLayerGroups?`
+  (`PintaVectorLayerGroup` `{id, name, hidden?: true, locked?: true}`, até 8, nome até 40; `groupId`
+  sem grupo existente some), `plan?`, `testLog?`, `credits?`, `checks?` pelos saneadores do núcleo
+  (`@sistemazero/core/creations/inventor-work`) e `PintaVectorVersion.why?` ("o que mudou e por
+  quê", até 80). O leitor aceita 12 camadas (`PINTA_VECTOR_LAYER_LIMITS.maxLayers`; a tela do
+  Construtor segue em 6 pelo `CAMADAS_MAX`). Carimbo: `PINTA_VECTOR_INVENTOR_SCHEMA` (2) com
+  qualquer campo do Inventor (`vectorNeedsInventorFormat`, inclusive mais de 6 camadas ou um retrato
+  de versão com grupos); 1 continua para o que só tem campos do Construtor; acima de
+  `PINTA_VECTOR_MAX_SCHEMA` (2) o sanitizador recusa. Envelope `.pinta.json` 11 (`assetNeedsV11`).
+  Sem os campos, o documento é o de sempre. O retrato das versões guarda os grupos, nunca o trabalho
+  do Inventor: voltar a uma versão não apaga plano, registro, créditos nem conferências.
+- ⚠️ **Créditos no pixel**: o "Trazer foto" do Inventor cria pixel; `credits?` também é lido no
+  `pixel-sprite`/`pixel-background` (`pixelNeedsInventorFormat`, envelope 11). O pixel não tem
+  carimbo: a proteção é a ordem A→B do rollout e o envelope. O conjunto de peças trazido por foto
+  fica sem crédito (não tem onde guardar).
+- **Camadas em grupos** (`inventorGrupos.ts` puro + `InventorCamadas.tsx`): a camada é a do
+  Construtor (`camadas.ts`, que ganhou `max` e preserva o `groupId`); o grupo junta camadas, aparece
+  no lugar da camada mais da frente; olho e cadeado do grupo marcam as formas das camadas dele
+  (mostrar o grupo mostra todas). Subir/Descer: a camada troca com a vizinha DO MESMO GRUPO; o grupo
+  troca de bloco (normaliza as camadas dele juntas). "Novo grupo" leva a escolhida; "Nova camada"
+  num desenho sem camadas leva as formas soltas. Tudo em todos os quadros, num commit.
+- **Desenhar** (`InventorDesenhar.tsx`): "Só a camada | O grupo todo"; Mover (passo
+  `passoDeMover`), Tamanho (1,2; sem "Manter a proporção", largura e altura separadas), Girar ⅛
+  (`rotateShapesAround` ±45, alça com ímã de 45° no mouse), Espelhar em volta do centro do
+  escolhido. O "Comparar a mudança" conta os toques (`MudancaLiquida`, não a caixa: girar muda a
+  caixa sem mudar o tamanho) desde a PRIMEIRA mudança do escolhido; Desfazer ou edição por fora
+  desfaz a comparação. Números e "como era antes" pelo `VectorStage overlay`.
+- **Conferir no jogo** (`InventorConferir.tsx`): prévia de 640 x 360 com herói de 48 px; contraste
+  WCAG da cor principal (a forma cheia de maior área) com o céu; "Contorno claro" e "Ajustar o
+  quadro ao desenho" (`resizeAsset` depois de levar o desenho ao canto, folga 4) são commits. ⭐
+  Cada conferência guarda `impressaoParaConferir`: `pintaContentFingerprint` do `pintaAssetToWire`
+  SEM trabalho do Inventor, versões, camadas/grupos (nomes e ordem), carimbo e cadeado das formas.
+  Mexer no desenho → "Mudou depois" (`inventorCheckState`). "Usar no jogo" recalcula a impressão e
+  só envia com as três conferidas (flush + `buildStudioMapBundle` + `sendToStudio`, com `projectRef`).
+- **Painéis** (`InventorPaineis.tsx`, o `Painel` do Construtor): Plano (`planoDoInventor`: as
+  `planParts` da missão entram no documento quando a criança mexe; espera por
+  `inventorPartWaitsFor`), Versões (o "por quê", duas lado a lado, critérios só da tela), Registro
+  (`renderVoiceInput` do host), Arquivo (autoria pelo `authorNickname`, créditos, `.pinta.json`, PNG
+  e o "Trazer de volta" da galeria), Apoios, atalhos ("?") e a Referência (só de vista).
+- **Rodapé**: a dica com o Ouvir. Frase com texto da criança vai com `fixa: false` e usa só a voz do
+  aparelho (`OuvirAparelho`); só as fixas chegam ao `renderPlatformListen`.
+- **Contrato novo** (`core/types.ts`, exportado): `PintaHostAdapter.renderVoiceInput?(props:
+  PintaVoiceInputProps)` e `authorNickname?: string | null`.
+- **Frases**: `COPY.inventor`. ⚠️ Gerado: `regionPlayer.generated.ts` regenerado (só entrou o bloco).
+- CSS: `.pin-faisca--inventor` e `.pin-inventor-*` no fim do `pinta.css` (a raiz leva também os
+  modificadores do Explorador e do Construtor e reaproveita as peças `.pin-construtor-*`).
+
+Testes: `faisca/inventorEditorUi.test.tsx` (portão ligado/desligado, pixel e aula no comum,
+Construtor intacto, tarefas, trilho com letras, transformar com e sem proporção e o comparar,
+grupos em todos os quadros com um Desfazer, Animar com 12 quadros e ritmo, Conferir com "Mudou
+depois", ajustar e usar no jogo, Plano, Registro com Falar, Arquivo com apelido e crédito, Versões
+com "por quê", Apoios e atalhos), `faisca/inventor.test.ts` (puros), `core/vectorInventorFormat.test.ts`
+(formato) e `gallery/inventorFotoCredito.test.tsx`. Ajustado: `core/vectorConstrutorFormat.test.ts`
+(12 camadas lidas, carimbo 2 conhecido, envelope 11 legível).
+
 ## A moldura do Família (17/12/2026)
 
 A conta adulta do Família manda `frame` no chrome (`PintaHostChrome.frame?: EditorFrameInfo |

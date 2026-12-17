@@ -1,4 +1,5 @@
-import { CONSTRUTOR_FORMATO } from '@sistemazero/core/creations/named-versions'
+import { newInventorId } from '@sistemazero/core/creations/inventor-work'
+import { CONSTRUTOR_FORMATO, INVENTOR_FORMATO } from '@sistemazero/core/creations/named-versions'
 import {
   CreatorGalleryBandIntro,
   CreatorGalleryEmpty,
@@ -204,8 +205,11 @@ export function GalleryScreen(): JSX.Element {
   // Construtor (17/12/2026, com o formato novo ligado): a criança baixa o arquivo e faz a imagem,
   // mas TRAZER arquivo de fora fica com o responsável. Saem Trazer foto, Trazer de volta e Trazer
   // mapa; Selecionar e Baixar tudo ficam. Faixa EXATA: o Inventor (que usa a mesma galeria) não muda.
-  const construtorSemTrazer =
-    useCreatorPresentation()?.band === 'construtor' && CONSTRUTOR_FORMATO.grava
+  const bandaExata = useCreatorPresentation()?.band
+  const construtorSemTrazer = bandaExata === 'construtor' && CONSTRUTOR_FORMATO.grava
+  // Inventor (17/12/2026, faixa EXATA e o formato do Inventor ligado): a galeria fica como é, mas o
+  // "Trazer foto" pede o crédito (de onde veio) e o guarda no `credits` do desenho criado.
+  const inventorPedeCredito = bandaExata === 'inventor' && INVENTOR_FORMATO.grava
   const semTrazer = semArquivos || construtorSemTrazer
   // As 7 faixas (C3, 12/12/2026): do Arquiteto em diante um só começo (o "Criar novo" do
   // cabeçalho), o portfólio do Visionário e a tabela do Realizador. Sem faixa, a de sempre.
@@ -271,6 +275,10 @@ export function GalleryScreen(): JSX.Element {
   const [restoring, setRestoring] = useState(false)
   const photoRef = useRef<HTMLInputElement>(null)
   const [importImage, setImportImage] = useState<RGBAImage | null>(null)
+  // O Inventor: a foto que espera o crédito e o crédito escrito (vai para o desenho criado).
+  const [fotoSemCredito, setFotoSemCredito] = useState<RGBAImage | null>(null)
+  const [creditoDaFoto, setCreditoDaFoto] = useState('')
+  const [creditoAceito, setCreditoAceito] = useState<string | null>(null)
   const restoreRef = useRef<HTMLInputElement>(null)
   // Busca (nome, tipo, jogo) + filtros de estilo e tipo. Sem teto de desenhos, são
   // eles que mantêm a galeria navegável.
@@ -511,6 +519,12 @@ export function GalleryScreen(): JSX.Element {
     const decoded = await decodeImageFile(file)
     if (!decoded) {
       showToast(COPY.gallery.importDecodeError)
+      return
+    }
+    if (inventorPedeCredito) {
+      setCreditoDaFoto('')
+      setCreditoAceito(null)
+      setFotoSemCredito(decoded)
       return
     }
     setImportImage(decoded)
@@ -1266,11 +1280,27 @@ export function GalleryScreen(): JSX.Element {
           <LazyImportImageDialog
             open
             image={importImage}
-            onClose={() => setImportImage(null)}
+            onClose={() => {
+              setImportImage(null)
+              setCreditoAceito(null)
+            }}
             onImport={(asset) => {
+              // O Inventor: o crédito da foto vai para o desenho criado (o personagem e o cenário
+              // de pixel levam `credits`; o conjunto de peças não tem onde guardar).
+              const comCredito =
+                creditoAceito &&
+                (asset.kind === 'pixel-sprite' || asset.kind === 'pixel-background')
+                  ? {
+                      ...asset,
+                      credits: [
+                        { id: newInventorId('c'), kind: 'reuso' as const, text: creditoAceito },
+                      ],
+                    }
+                  : asset
+              setCreditoAceito(null)
               void gallery
                 .getState()
-                .importAssets([asset])
+                .importAssets([comCredito])
                 .then(({ added }) => {
                   showToast(
                     added > 0
@@ -1282,6 +1312,47 @@ export function GalleryScreen(): JSX.Element {
           />
         </Suspense>
       ) : null}
+
+      <Dialog
+        open={fotoSemCredito !== null}
+        onClose={() => setFotoSemCredito(null)}
+        title={COPY.inventor.fotoTitulo}
+      >
+        <form
+          className="flex flex-col gap-3"
+          onSubmit={(event) => {
+            event.preventDefault()
+            const texto = creditoDaFoto.replace(/\s+/g, ' ').trim().slice(0, 80)
+            if (!texto) {
+              showToast(COPY.inventor.fotoVazio)
+              return
+            }
+            setCreditoAceito(texto)
+            setImportImage(fotoSemCredito)
+            setFotoSemCredito(null)
+          }}
+        >
+          <p className="text-sm text-pin-muted">{COPY.inventor.fotoTexto}</p>
+          <input
+            name="pinta-foto-credito"
+            autoComplete="off"
+            maxLength={80}
+            value={creditoDaFoto}
+            onChange={(event) => setCreditoDaFoto(event.target.value)}
+            aria-label={COPY.inventor.fotoCampo}
+            placeholder={COPY.inventor.fotoCampo}
+            className="min-h-11 rounded-xl border-2 border-pin-border bg-pin-bg px-4 text-base outline-none focus:border-pin-accent"
+          />
+          <div className="flex justify-end gap-2">
+            <Button variant="ghost" onClick={() => setFotoSemCredito(null)}>
+              {COPY.inventor.fotoCancelar}
+            </Button>
+            <Button type="submit" variant="primary">
+              {COPY.inventor.fotoSeguir}
+            </Button>
+          </div>
+        </form>
+      </Dialog>
 
       <Dialog
         open={renameTarget !== null}

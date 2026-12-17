@@ -1,5 +1,30 @@
 # CLAUDE.md — @sistemazero/core
 
+## O trabalho do Inventor e o formato dele (17/12/2026, Pinta e Molda do Inventor)
+
+- `creations/inventor-work.ts` (só pelo subpath `@sistemazero/core/creations/inventor-work`, fora
+  do barril `creations`, que os pacotes do studio-runtime importam): o plano por partes
+  (`InventorPlanPart`: estado, `dependsOn`, como conferir, estimativa e quanto levou), o registro de
+  hipóteses (`InventorTest`, com a conferência ligada), os créditos (`mim | reuso | ajuda`) e as
+  conferências do "Conferir no jogo" (`InventorChecks`: tamanho, visivel, contato → a impressão do
+  conteúdo de quando foi marcada). Saneadores que nunca lançam (`sanitizeInventorWork`; dependência
+  que fecharia ciclo cai), `inventorPartWaitsFor`, `inventorCheckState` (hipótese, conferido ou
+  mudou; sem a impressão de agora, a marcada conta como mudou), `withoutInventorWork`. Os mesmos
+  campos no Pinta (vetor) e no Molda (cena). Os textos são da criança: nunca vão à voz da plataforma.
+- ⚠️ A impressão das conferências é a do conteúdo SEM estes campos (e sem as versões): marcar uma
+  conferência não pode mudar o desenho. O Pinta tira os campos antes de chamar
+  `pintaContentFingerprint` (`content-fingerprint.ts` NÃO mudou: ele entra nos pacotes do
+  studio-runtime); `moldaContentFingerprint` aceita o formato 4 e já ignora os quatro campos (mas
+  conta a marca `noContact` das peças, que muda o jogo).
+- `INVENTOR_FORMATO = { grava: false }` (`named-versions.ts`): o passo A. Com `grava`, o personagem e
+  o cenário vetoriais declaram `PINTA_INVENTOR_VECTOR_WRITE_FORMAT_VERSION` (3) à nuvem
+  (`pintaWriteFormatVersion`), o Molda grava o `formatVersion` 4 e as telas do Inventor ligam. O
+  passo B é um commit que só troca para `true`, depois de A verificado. Na staging os dois passos
+  subiram juntos em 17/12/2026 (como o Construtor); na produção, primeiro o deploy com `false`,
+  depois o commit que só troca para `true`. Os testes que medem o Construtor sozinho desligam o
+  `grava` do Inventor e restauram depois.
+- Testes: `src/creations/inventor-work.test.ts` e o caso do Inventor em `pinta-format.test.ts`.
+
 ## Versões nomeadas e o formato do Construtor (17/12/2026, Pinta e Molda do Construtor)
 
 - `creations/named-versions.ts` (só pelo subpath `@sistemazero/core/creations/named-versions`, fora do barrel de `creations`):

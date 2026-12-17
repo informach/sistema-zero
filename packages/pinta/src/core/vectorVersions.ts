@@ -11,6 +11,10 @@
  *
  * ⚠️ Formato novo: o desenho com `versions` grava o carimbo `PINTA_VECTOR_SCHEMA` e o envelope 10.
  * A tela só deve oferecer isto com `CONSTRUTOR_FORMATO.grava` (passo B).
+ *
+ * Inventor (17/12/2026): o retrato guarda também os grupos de camadas (`vectorLayerGroups`), e a
+ * versão pode guardar "o que mudou e por quê" (`why`, texto da criança). Plano, registro,
+ * créditos e conferências NÃO entram no retrato: voltar a uma versão não apaga o trabalho.
  */
 import {
   appendNamedVersion,
@@ -20,6 +24,8 @@ import {
   restoreNamedVersion,
 } from '@sistemazero/core/creations/named-versions'
 import {
+  PINTA_VERSION_WHY_MAX,
+  type PintaVectorVersion,
   type PintaVectorVersionSnapshot,
   type VectorBackgroundAsset,
   type VectorSpriteAsset,
@@ -30,9 +36,12 @@ export type VectorVersionedAsset = VectorSpriteAsset | VectorBackgroundAsset
 
 /** O retrato do desenho de agora, sem as versões. Cópia funda: editar depois não muda o retrato. */
 export function snapshotVectorAsset(asset: VectorVersionedAsset): PintaVectorVersionSnapshot {
-  const layers = asset.vectorLayers?.length
-    ? { vectorLayers: structuredClone(asset.vectorLayers) }
-    : {}
+  const layers = {
+    ...(asset.vectorLayers?.length ? { vectorLayers: structuredClone(asset.vectorLayers) } : {}),
+    ...(asset.vectorLayerGroups?.length
+      ? { vectorLayerGroups: structuredClone(asset.vectorLayerGroups) }
+      : {}),
+  }
   if (asset.kind === 'vector-sprite')
     return {
       kind: asset.kind,
@@ -59,7 +68,7 @@ function versionName(name: string): string | null {
 /** O desenho com a lista nova (o carimbo acompanha: entra com versões, sai sem nada novo). */
 function withVersions<T extends VectorVersionedAsset>(
   asset: T,
-  versions: NamedVersion<PintaVectorVersionSnapshot>[],
+  versions: readonly (NamedVersion<PintaVectorVersionSnapshot> | PintaVectorVersion)[],
 ): T {
   const { versions: _old, ...rest } = asset
   return withPintaSchemaStamp((versions.length ? { ...rest, versions } : rest) as unknown as T)
@@ -71,14 +80,23 @@ function withVersions<T extends VectorVersionedAsset>(
  */
 export function saveVectorVersion<T extends VectorVersionedAsset>(
   asset: T,
-  options: { name: string; now: number; id: string },
+  options: { name: string; now: number; id: string; why?: string },
 ): T | null {
   const name = versionName(options.name)
   if (!name || !NAMED_VERSION_ID_PATTERN.test(options.id)) return null
   if (asset.versions?.some((version) => version.id === options.id)) return null
-  const versions = appendNamedVersion(
+  // "O que mudou e por quê" (Inventor): opcional; vazio não grava o campo.
+  const why = (options.why ?? '').replace(/\s+/g, ' ').trim().slice(0, PINTA_VERSION_WHY_MAX)
+  const version: PintaVectorVersion = {
+    id: options.id,
+    name,
+    createdAt: options.now,
+    snapshot: snapshotVectorAsset(asset),
+    ...(why ? { why } : {}),
+  }
+  const versions = appendNamedVersion<PintaVectorVersion>(
     asset.versions ?? [],
-    { id: options.id, name, createdAt: options.now, snapshot: snapshotVectorAsset(asset) },
+    version,
     CREATION_VERSION_LIMITS,
   )
   return versions ? withVersions(asset, versions) : null
@@ -109,8 +127,13 @@ export function restoreVectorVersion<T extends VectorVersionedAsset>(
   })
   if (!restored) return null
   const snapshot = structuredClone(restored.snapshot)
-  const { vectorLayers: _layers, ...rest } = asset
-  const layers = snapshot.vectorLayers?.length ? { vectorLayers: snapshot.vectorLayers } : {}
+  const { vectorLayers: _layers, vectorLayerGroups: _groups, ...rest } = asset
+  const layers = {
+    ...(snapshot.vectorLayers?.length ? { vectorLayers: snapshot.vectorLayers } : {}),
+    ...(snapshot.vectorLayerGroups?.length
+      ? { vectorLayerGroups: snapshot.vectorLayerGroups }
+      : {}),
+  }
   const content =
     snapshot.kind === 'vector-sprite'
       ? {

@@ -1,8 +1,9 @@
-import { afterEach, expect, test } from 'bun:test'
-import { CONSTRUTOR_FORMATO } from './named-versions'
+import { afterEach, beforeEach, expect, test } from 'bun:test'
+import { CONSTRUTOR_FORMATO, INVENTOR_FORMATO } from './named-versions'
 import {
   isPintaConstrutorVectorKind,
   isPintaVersionedKind,
+  PINTA_INVENTOR_VECTOR_WRITE_FORMAT_VERSION,
   PINTA_MAP_WRITE_FORMAT_VERSION,
   PINTA_MAX_READ_FORMAT_VERSION,
   PINTA_VECTOR_WRITE_FORMAT_VERSION,
@@ -14,8 +15,14 @@ import {
 } from './pinta-format'
 
 const publicado = CONSTRUTOR_FORMATO.grava
+const inventorPublicado = INVENTOR_FORMATO.grava
+// Os casos do Construtor medem o formato dele sozinho: o do Inventor fica no passo A.
+beforeEach(() => {
+  INVENTOR_FORMATO.grava = false
+})
 afterEach(() => {
   CONSTRUTOR_FORMATO.grava = publicado
+  INVENTOR_FORMATO.grava = inventorPublicado
 })
 
 test('o piso das dependências preserva formatos futuros e separa a capacidade de leitura da escrita do item', () => {
@@ -140,4 +147,31 @@ test('os números de hoje estão travados: mudar é seguir o procedimento do pin
   // Construtor: escada própria do personagem e do cenário vetoriais (passo B do rollout).
   expect(PINTA_VECTOR_WRITE_FORMAT_VERSION as number).toBe(2)
   expect(pintaCanReadFormatVersion(PINTA_MAP_WRITE_FORMAT_VERSION)).toBe(true)
+})
+
+test('Inventor, passo A: nada declara 3; passo B: só o personagem e o cenário vetoriais', () => {
+  const publicadoInventor = INVENTOR_FORMATO.grava
+  try {
+    CONSTRUTOR_FORMATO.grava = true
+    INVENTOR_FORMATO.grava = false
+    for (const kind of ['vector-sprite', 'vector-background'])
+      expect(pintaWriteFormatVersion(kind)).toBe(PINTA_VECTOR_WRITE_FORMAT_VERSION)
+    // O leitor do passo A já aceita o que o passo B vai declarar.
+    expect(pintaCanReadFormatVersion(PINTA_INVENTOR_VECTOR_WRITE_FORMAT_VERSION)).toBe(true)
+    INVENTOR_FORMATO.grava = true
+    for (const kind of ['vector-sprite', 'vector-background'])
+      expect(pintaWriteFormatVersion(kind)).toBe(PINTA_INVENTOR_VECTOR_WRITE_FORMAT_VERSION)
+    for (const kind of ['tilemap', 'tileset', 'vector-tileset', 'map-set'])
+      expect(pintaWriteFormatVersion(kind)).toBe(PINTA_MAP_WRITE_FORMAT_VERSION)
+    for (const kind of ['pixel-sprite', 'sprite', '']) expect(pintaWriteFormatVersion(kind)).toBe(1)
+    // A cliente do Construtor declara 2: o servidor a recusa sobre um item em 3.
+    expect(PINTA_INVENTOR_VECTOR_WRITE_FORMAT_VERSION).toBeGreaterThan(
+      PINTA_VECTOR_WRITE_FORMAT_VERSION,
+    )
+    expect(PINTA_INVENTOR_VECTOR_WRITE_FORMAT_VERSION).toBeLessThanOrEqual(
+      PINTA_MAX_READ_FORMAT_VERSION,
+    )
+  } finally {
+    INVENTOR_FORMATO.grava = publicadoInventor
+  }
 })

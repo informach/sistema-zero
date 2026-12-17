@@ -1,5 +1,90 @@
 # CLAUDE.md — @sistemazero/molda
 
+## ⭐ O Molda do Inventor (17/12/2026, canvas "Pinta e Molda para o Inventor")
+
+Plano: `~/.claude/plans/cantinho-do-adulto-fica-quirky-peach.md` §0, §2 e §4. A MESMA oficina da
+Faísca, do Explorador e do Construtor: `FaiscaSceneWorkshop band="inventor"` (raiz
+`.mld-fx.mld-fx--explorador.mld-fx--construtor.mld-fx--inventor` + `data-mld-inventor`). Partes só
+do Inventor: `faisca/useInventorScene.ts` (estado e ações; cada ação no modelo = UM `run` = um
+desfazer), `faisca/InventorSceneParts.tsx` (só desenha), `faisca/inventorScene.ts` (puro) e
+`INVENTOR_SCENE_COPY` em `core/faiscaSceneCopy.ts` (frases do protótipo).
+
+- **Formato 4** (`scene/inventorFormat.ts`): o 3 com `plan`, `testLog`, `credits` e `checks` no
+  topo (tipos, tetos e saneadores do núcleo, `@sistemazero/core/creations/inventor-work`) e a marca
+  `noContact?: true` no nó. O leitor estrito aceita esses campos SÓ no 4 (no 2/3 recusa; `noContact`
+  só `true`), saneia pelo núcleo e devolve 4 se, e só se, há algum deles (também a marca nos
+  retratos das versões); sem eles o 4 volta como 3/2. `MOLDA_MAX_READ_VERSION` = 4; 5 é recusado.
+  O documento em memória carrega o formato que o conteúdo pede (`withSceneFormat`, usado pelos
+  comandos `patchSceneInventorWork`/`setSceneNodesNoContact` e pelo `withVersions` das versões).
+  O gravador (`sceneToJson`) só escreve 4 com `INVENTOR_FORMATO.grava` (passo B); no passo A tira
+  tudo (`withoutInventorFormat`) e o arquivo sai como antes. `moldaContentFingerprint` ignora o
+  trabalho do Inventor e considera `noContact`.
+- **GLB:** o nó que DESENHA uma peça marcada (ou dentro de um grupo marcado), inclusive o reflexo
+  de um espelho e o `skin-draw`, sai com `extras.szSemContato: true` ao lado de `extras.molda`
+  (`export/sceneGlbHierarchy.ts`). O GLTFLoader copia para `object.userData.szSemContato`. Sem
+  nenhuma marca o GLB é byte a byte o de antes (conferido contra a hierarquia da HEAD).
+- **Gate:** `SceneWorkshopHost`: `exitable && band === 'inventor' && INVENTOR_FORMATO.grava`.
+  Passo A ou bloco de aula = oficina comum. Construtor, Explorador e Faísca não mudam.
+- **Régua (CSS no fim do `molda.css`):** toque 50 (grande 58), ladrilho 36, raio 15, itens 44,
+  barra 68, trilho 92, coluna 332, rodapé 44. Classes próprias `.mld-inv-*`.
+- **Barra:** Voltar, miniatura, nome e "Guardado", Desfazer/Refazer, Plano, Versões, Registro,
+  Arquivo, Apoios e "Como fazer" (`hostChrome.askHelp`); sem "Pronto!" (`finish={false}`).
+  **Rodapé:** o Zappy com a dica (`role="status"`); o Ouvir usa a voz da plataforma só em frase
+  fixa (`phrase.own` = texto da criança vai para a voz do aparelho) e os atalhos REAIS lidos do
+  `sceneCommandRegistry` (G mover, R girar, S tamanho → trocam o jeito no Montar) e 1 a 5 (vistas).
+- **Tarefas** Montar | Pintar | Animar | Conferir no jogo trocam a coluna. Barra do palco:
+  "Esboço" (só com `MoldaHostAdapter.pintaSketches`: escolhe um desenho e mostra o PNG atrás da
+  vista de Frente, como imagem de tela fora da foto, do arquivo e do GLB) e "Robô ao lado"
+  (`setReferenceGuide({ robo })`, 1 casa × 2 blocos, na casa livre ao lado do modelo).
+- **Vistas** embaixo do palco: Perspectiva (mesa presa, parada 0), Frente/Lado/Cima (`setView` na
+  mesa presa) e **4 vistas** (`SceneViewport.setQuadView`, `viewport/SceneQuadView.ts`): quatro
+  câmeras ortográficas (diagonal, frente, lado, cima) no MESMO WebGL com
+  `setScissor`/`setViewport`, render sob demanda, toque escolhe pela área sob o ponteiro (sem
+  arrasto nas 4 vistas; casas da mesa somem). `SceneQuadFrameMeter` mede quadros SEGUIDOS: abaixo
+  de 30 qps as três pequenas viram texturas (fotos) refeitas ~220 ms depois que os quadros param.
+  No Conferir a barra vira "Câmera do jogo" (De lado = frente, De cima, Perspectiva).
+- **Unidades:** 1 bloco = 1 casa = 2 unidades (`SCENE_STACK_STEP`); passos de meio bloco. Casas da
+  mesa presa (`construtorFaixa`). Eixos (apoio, desligado ao abrir) contados do canto da casa A1
+  (−x, −z), em blocos, sem negativo; desenhados pelo guia de referência (`eixos`).
+- **Montar:** "Onde está", "Em relação a" (par do espelho, senão a peça embaixo, em cima ou a mais
+  perto), Mover (meio bloco; recusa no chão e na borda), Girar ¼/⅛ (graus no apoio), Tamanho
+  Largura/Altura/Fundo (`stretchSceneNodes`; peça girada ⅛ recusa) ou com "Manter a proporção"
+  (`scaleSceneNodesOnBase`), **espelho de montagem** (`inventorPar`: pelo nome esquerdo/direito
+  ou pela forma espelhada em x; o par recebe o mesmo comando e fica espelhado em −x pelo
+  `inventorAlinharPar`, no MESMO `run`). Recusas por `RefusedError` não abrem passo de desfazer.
+  "Comparar a mudança" (o retrato antes da primeira mudança da escolha) e "Isso também muda" com
+  as conferências velhas. Partes com grupos, olho e cadeado (`setSceneNodeFlag`).
+- **Pintar:** peça inteira (`patchScenePieceAppearance`) ou só o topo (`paintSceneTop`: material
+  próprio na face `py`/`slope`/`top`; bola, cone, anel e telhado pintam inteiros), 12 cores + 4 do
+  projeto, Fosco/Com brilho (`SCENE_FINISH_PRESETS`).
+- **Animar:** um movimento por peça (`inventorComMovimento`: os clipes de uma faixa só dela saem e
+  entra o preset Pular/Balançar/Girar), velocidade 0,5/1/2/3 por segundo (= 1/duração), Ver mexer
+  pelo `workshop.animation` (o palco recebe `animation`); Menos movimento = um passo de ⅛.
+- **Conferir:** Tamanho (cerca de N casas e quantas vezes o robô 1 × 2 × 1), "O que a câmera
+  mostra" (`inventorCameraMostra`: peça coberta e toda atrás de outra fica escondida), Contato
+  (a caixa do corpo sem as peças `noContact`, desenhada pelo guia `contato`; o botão marca ou
+  desmarca a escolhida/o grupo). Cartões Hipótese | Conferido | Mudou depois
+  (`inventorCheckState` com `moldaContentFingerprint(sceneToJson(doc))`, recalculada ~120 ms
+  depois de cada mudança; marcar recalcula na hora). "Usar no jogo" só com as três: `flush` e o
+  `studioSync.flush` do reenvio de sempre quando o host liga a ponte. Peso do .glb pelo
+  `exportLoadedSceneForStudio` do modelo GUARDADO, só com o Conferir aberto (`exportGlb` injetável
+  nos testes).
+- **Painéis** (um por vez, Fechar e Esc): Plano (`plan` do documento, ou as `planParts` do host até
+  a criança mexer; Fazer → Fazendo → Feito, "Espera", "Como confiro", estimativa), Versões
+  (`sceneVersions`; o "por quê" vai no nome depois de ": "; duas lado a lado de frente ou de cima
+  pelo `construtorDesenho`; critérios só na sessão), Registro (começos por tarefa, Falar pelo
+  `MoldaHostAdapter.renderVoiceInput`), Arquivo (ficha com `authorNickname`, créditos, `.molda.json`,
+  `.glb`, "Trazer de volta" = `SceneProjectRestore` com o `restore` do host), Apoios.
+- **Contrato com o host** (`components/appContext.tsx`, exportados no `index.ts`):
+  `renderVoiceInput?: MoldaVoiceInput`, `authorNickname?: string | null`,
+  `pintaSketches?: MoldaPintaSketches` (`list()` e `png(id)` → data URL PNG ou `null`).
+- **Testes:** `scene/inventorFormat.test.ts` (comandos, leitor 4, recusa do 5, sem campos = igual,
+  passo A/B, impressão, GLB com `extras` e o GLTFLoader), `faisca/inventorScene.test.ts` (puro),
+  `faisca/InventorSceneWorkshop.test.tsx` (gate, tela, vistas e 4 vistas no probe, eixos, relação,
+  espelho, proporção, pintar, animar, contato, conferências, painéis) e
+  `viewport/SceneViewport.quad.test.ts` (quatro câmeras, toque por área, sem arrasto, medidor). O
+  `sceneViewportProbe` registra `quadView`.
+
 ## A moldura do Família (17/12/2026)
 
 A peça é da ui (`@sistemazero/ui/editor-frame`: `EditorFrameHeader`/`Bar`/`Footer`, CSS `.sz-ed-*`

@@ -12,6 +12,11 @@
  * O Construtor (17/12/2026) usa o palco do Explorador: a mesa SEMPRE presa, com as casas, nas
  * quatro paradas (nunca `setTurntableStop(null)`); as vistas valem também no Mexer. `beside` é o
  * desenho 2D das "2 vistas", ao lado do 3D.
+ *
+ * O Inventor (17/12/2026) usa o mesmo palco: a mesa presa na diagonal (Perspectiva) ou reta
+ * (Frente, Lado, Cima), as "4 vistas" (`setQuadView`), as casas só com o apoio ligado, a barra de
+ * vistas embaixo (`bottom`) e o movimento das peças tocando (`animation`). O Zappy dele mora no
+ * rodapé da oficina, não no palco.
  */
 import { type JSX, type ReactNode, useEffect } from 'react'
 import { COPY } from '../../../../core/copy'
@@ -51,6 +56,9 @@ export function FaiscaSceneStage({
   label,
   top,
   overlay,
+  quad = false,
+  bottom,
+  groundLabels,
 }: {
   workshop: ReturnType<typeof useSceneWorkshop>
   /** As ações do arrasto na mesa (as da oficina, com o assentar ao soltar). */
@@ -62,7 +70,13 @@ export function FaiscaSceneStage({
   onViewport(viewport: SceneViewportPort | null): void
   onTurn(direction: -1 | 1): void
   onMove(arrow: FaiscaArrow): void
-  band?: 'faisca' | 'explorador' | 'construtor'
+  band?: 'faisca' | 'explorador' | 'construtor' | 'inventor'
+  /** As "4 vistas" do Inventor (`setQuadView`). */
+  quad?: boolean
+  /** O que fica embaixo do palco (a barra de vistas do Inventor). */
+  bottom?: ReactNode
+  /** As casas da mesa (padrão: no Explorador e no Construtor; no Inventor, pelo apoio). */
+  groundLabels?: boolean
   /** O que fica ao lado do 3D (o desenho das "2 vistas" do Construtor). */
   beside?: ReactNode
   /** De onde olhar (Explorador); a Faísca fica sempre na mesa. */
@@ -79,8 +93,9 @@ export function FaiscaSceneStage({
   overlay?: ReactNode
 }): JSX.Element {
   const construtor = band === 'construtor'
-  // O Construtor desenha como o Explorador (Zappy, cartas e avisos dentro do palco).
-  const explorador = band === 'explorador' || construtor
+  const inventor = band === 'inventor'
+  // O Construtor e o Inventor desenham como o Explorador (cartas e avisos dentro do palco).
+  const explorador = band === 'explorador' || construtor || inventor
   const chosen = workshop.selected.length > 0
   const stage = useSceneViewport({
     document: workshop.document,
@@ -100,6 +115,8 @@ export function FaiscaSceneStage({
     paintTarget: null,
     paintMode: 'off',
     flipbook: workshop.flipbook,
+    // O Animar do Inventor: o "Ver mexer" mostra o movimento no palco.
+    ...(inventor ? { animation: workshop.animation } : {}),
     onThumb: (thumb) => workshop.editor.getState().setThumb(thumb),
   })
   const { viewport } = stage
@@ -109,9 +126,12 @@ export function FaiscaSceneStage({
   }, [viewport, onViewport])
   useEffect(() => {
     // As casas da mesa (letras e números) no Explorador e no Construtor.
-    viewport?.setGroundLabels?.(explorador)
+    viewport?.setGroundLabels?.(groundLabels ?? explorador)
     viewport?.setMovementStep?.(SCENE_STACK_STEP)
-  }, [viewport, explorador])
+  }, [viewport, explorador, groundLabels])
+  useEffect(() => {
+    if (inventor) viewport?.setQuadView?.(quad)
+  }, [viewport, inventor, quad])
   useEffect(() => {
     // A parada liga a mesa presa; a vista reta olha a mesma mesa (a ordem importa: primeiro a mesa).
     if (view === 'mesa') viewport?.setTurntableStop?.(stop)
@@ -128,7 +148,7 @@ export function FaiscaSceneStage({
   const layers = explorador ? (
     <>
       {overlay}
-      {zappy}
+      {inventor ? null : zappy}
       {aviso}
     </>
   ) : null
@@ -167,6 +187,7 @@ export function FaiscaSceneStage({
       ) : (
         canvasArea
       )}
+      {bottom}
       {explorador ? null : zappy}
       {explorador ? null : aviso}
       {explorador ? null : (

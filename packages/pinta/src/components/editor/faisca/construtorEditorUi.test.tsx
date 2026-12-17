@@ -18,7 +18,7 @@ import {
   spyOn,
   test,
 } from 'bun:test'
-import { CONSTRUTOR_FORMATO } from '@sistemazero/core/creations/named-versions'
+import { CONSTRUTOR_FORMATO, INVENTOR_FORMATO } from '@sistemazero/core/creations/named-versions'
 import { creatorPedagogicalPresentation } from '@sistemazero/core/creator-tools'
 import { cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react'
 import { COPY } from '../../../core/copy'
@@ -173,18 +173,24 @@ describe('o portão do Construtor: o que fica no editor comum', () => {
     }
   })
 
-  test('o Inventor não muda', async () => {
-    const asset = cenario()
-    render(
-      <PintaApp
-        persistence={createMemoryPersistence([asset])}
-        adapter={{
-          presentation: creatorPedagogicalPresentation('pinta', 'inventor'),
-          initialAssetId: asset.id,
-        }}
-      />,
-    )
-    await esperarEditorComum()
+  test('o Inventor no passo A do formato dele segue no editor comum', async () => {
+    const inventorPublicado = INVENTOR_FORMATO.grava
+    INVENTOR_FORMATO.grava = false
+    try {
+      const asset = cenario()
+      render(
+        <PintaApp
+          persistence={createMemoryPersistence([asset])}
+          adapter={{
+            presentation: creatorPedagogicalPresentation('pinta', 'inventor'),
+            initialAssetId: asset.id,
+          }}
+        />,
+      )
+      await esperarEditorComum()
+    } finally {
+      INVENTOR_FORMATO.grava = inventorPublicado
+    }
   })
 
   test('o bloco de aula do Construtor segue no editor comum', async () => {

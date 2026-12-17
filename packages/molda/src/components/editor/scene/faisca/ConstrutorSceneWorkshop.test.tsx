@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, test } from 'bun:test'
-import { CONSTRUTOR_FORMATO } from '@sistemazero/core/creations/named-versions'
+import { CONSTRUTOR_FORMATO, INVENTOR_FORMATO } from '@sistemazero/core/creations/named-versions'
 import { creatorPedagogicalPresentation } from '@sistemazero/core/creator-tools'
 import { CreatorPresentationProvider } from '@sistemazero/ui/creator-presentation'
 import { act, fireEvent, render, screen, waitFor, within } from '@testing-library/react'
@@ -21,13 +21,18 @@ import { FaiscaSceneWorkshop } from './FaiscaSceneWorkshop'
 const c = CONSTRUTOR_SCENE_COPY
 const fcopy = FAISCA_SCENE_COPY
 const grava = CONSTRUTOR_FORMATO.grava
+const inventorGrava = INVENTOR_FORMATO.grava
 
+// O Inventor tem a oficina dele desde o passo B do formato dele; aqui ele fica no passo A, na
+// oficina comum (a oficina do Inventor é conferida no InventorSceneWorkshop.test.tsx).
 beforeEach(() => {
   CONSTRUTOR_FORMATO.grava = true
+  INVENTOR_FORMATO.grava = false
   localStorage.clear()
 })
 afterEach(() => {
   CONSTRUTOR_FORMATO.grava = grava
+  INVENTOR_FORMATO.grava = inventorGrava
 })
 
 function mount({

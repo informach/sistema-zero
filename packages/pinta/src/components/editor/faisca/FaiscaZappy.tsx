@@ -23,7 +23,11 @@ export const FAISCA_ZAPPY_SRC = '/zappy/happy.webp'
  * A pílula "Ouvir" com a voz do aparelho. Some onde o aparelho não fala. `compacto` (o balão do
  * Explorador) é o botão redondo de 46 px só com o ícone, com o nome no `aria-label`.
  */
-function OuvirAparelho({
+/**
+ * O Ouvir com a voz do APARELHO (nunca a da plataforma). O Inventor usa direto quando a frase traz
+ * texto da criança (nome de camada, de parte): esse texto nunca vai para o `renderPlatformListen`.
+ */
+export function OuvirAparelho({
   texto,
   compacto = false,
 }: {

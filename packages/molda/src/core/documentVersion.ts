@@ -20,8 +20,12 @@ export const MOLDA_V1_MAX_READ_VERSION = READABLE_VERSIONS[
  * Construtor (17/12/2026): 3 = a cena com versões nomeadas. Passo A do rollout: este número sobe
  * (o leitor entende 3) e o gravador continua em 2; passo B: `CONSTRUTOR_FORMATO.grava` liga a
  * gravação do 3 (`sceneToJson`). Rollback de B para A: A ainda lê tudo o que B gravou.
+ *
+ * Inventor (17/12/2026): 4 = a cena com o plano, o registro, os créditos, as conferências e a
+ * marca `noContact` das peças. Mesmo rollout: este número sobe no passo A e o gravador só escreve
+ * 4 com `INVENTOR_FORMATO.grava` (passo B).
  */
-export const MOLDA_MAX_READ_VERSION = 3
+export const MOLDA_MAX_READ_VERSION = 4
 /** @deprecated Use the explicit read capability or write version at the boundary. */
 export const MOLDA_DOCUMENT_VERSION = MOLDA_DOCUMENT_WRITE_VERSION
 
