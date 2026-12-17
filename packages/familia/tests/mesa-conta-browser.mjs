@@ -5,7 +5,7 @@ import { runFamiliaComponentBrowser } from './fixtures/familia-component-browser
 import { quoteView } from './fixtures/family-subscribe.ts'
 
 // Conta, Compras e assinatura, Assinar e Pacote da Mesa da família (lote 6), com o CSS e as
-// fontes reais, a 1440 e a 390 px. Confere os blocos de cada prancha: na Conta, o cartão marinho
+// fontes reais, a 1440, 390 e 320 px. Confere os blocos de cada prancha: na Conta, o cartão marinho
 // com o apelido e "Tenho um código", o menu na ordem da prancha, "Como prefiro usar", a cor, "Você
 // no Sistema Zero" (com falha e sem resposta) e as gavetas; em Compras, a assinatura da família
 // para quem paga e para o outro adulto (as rotas da família, sem "Trocar o cartão" para quem não
@@ -358,9 +358,12 @@ await runFamiliaComponentBrowser(
     const so = process.env.MESA_CONTA_SO
     for (const [nome, caminho, titulo, qual] of TELAS_DA_PROVA) {
       if (so && !nome.startsWith(so)) continue
-      for (const largura of [1440, 390]) {
+      for (const largura of [1440, 390, 320]) {
         if (qual) cenario = qual
-        await page.setViewportSize({ width: largura, height: largura === 390 ? 844 : 1000 })
+        await page.setViewportSize({
+          width: largura,
+          height: largura === 320 ? 568 : largura === 390 ? 844 : 1000,
+        })
         await page.goto(`${origin}${caminho}`)
         await page.getByRole('heading', { level: 1, name: titulo }).waitFor()
         if (!fontes) {
@@ -583,7 +586,7 @@ await runFamiliaComponentBrowser(
             0,
           )
 
-        if (largura === 390) await semRolagemLateral(page, onde)
+        if (largura <= 390) await semRolagemLateral(page, onde)
         await alvosDeToque(page, onde)
         await letraMinima(page, onde)
         // A foto de página inteira com a página no alto (o menu e o trilho são `sticky`).
