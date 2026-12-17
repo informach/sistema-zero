@@ -2798,7 +2798,10 @@ export function faiscaGameSolutionIssue(
     const expected = config.ask === 'noites' ? (config.event ?? 0) - config.today : 0
     if (solution.answer !== expected) return 'A resposta não corresponde às noites.'
   }
-  const whyList = 'whys' in solution && solution.whys ? solution.whys.map((item) => item.value) : []
+  const whyList: unknown[] =
+    'whys' in solution && solution.whys
+      ? solution.whys.flatMap((item) => ('value' in item ? [item.value] : []))
+      : []
   if ('answer' in solution && whyList.includes(solution.answer as number))
     return 'O porquê é das cartas erradas, não da certa.'
   return null

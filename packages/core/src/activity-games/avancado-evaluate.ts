@@ -55,7 +55,7 @@ const notYet = (feedback: string, summary: string, marks?: string[]): FaiscaGame
 /** O porquê da carta errada, escrito na solução; senão o texto padrão. */
 function whyOf(solution: FaiscaGameSolution, answer: number, fallback: string): string {
   const whys = 'whys' in solution ? solution.whys : undefined
-  return whys?.find((item) => item.value === answer)?.text ?? fallback
+  return whys?.find((item) => 'value' in item && item.value === answer)?.text ?? fallback
 }
 
 /** Quanto falta para o “Achei todos”: a primeira vez é uma dica geral; depois, quantos faltam. */
