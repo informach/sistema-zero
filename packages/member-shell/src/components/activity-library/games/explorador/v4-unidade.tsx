@@ -246,7 +246,7 @@ function FitaR1({
 
   const u = e1 ? (retrato ? 28 : 72) : retrato ? 16 : 43
   const o = retrato ? 54 : 216
-  const faixa = (k: 'fita' | 'p' | 'g') =>
+  const faixa = (k: 'fita' | 'p' | 'g'): { x: number; w: number } | { y: number; h: number } =>
     retrato
       ? { x: k === 'fita' ? 8 : k === 'p' ? 64 : 140, w: k === 'fita' ? 40 : 60 }
       : { y: k === 'fita' ? 72 : k === 'p' ? 148 : 232, h: k === 'fita' ? 56 : 64 }
