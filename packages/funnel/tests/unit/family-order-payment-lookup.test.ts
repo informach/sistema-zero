@@ -18,6 +18,7 @@ function reader(
   status: number,
   body: unknown,
   observe?: (url: string, input?: RequestInit) => void,
+  expected: 'gateway' | 'funnel' = 'funnel',
 ) {
   const fetchImpl: typeof fetch = Object.assign(
     async (url: string | URL | Request, init?: RequestInit) => {
@@ -33,6 +34,7 @@ function reader(
       hmacSecret: 'segredo-de-teste',
       fetchImpl,
     }),
+    expected,
   )
 }
 const errorOf = (work: Promise<unknown>) =>
@@ -109,4 +111,19 @@ test.each([
       reader(status, { error: { message: 'Falha temporária.' } }).lookupPaidOneTime(key),
     ),
   ).toBeInstanceOf(OrderDependencyUnavailableError)
+})
+
+test('reassinatura usa só o consumidor configurado, inclusive para uma cobrança pendente', async () => {
+  const pending = { ...payment, status: 'PENDING', paidAt: null, consumerId: 'gateway' }
+  expect(await reader(200, pending, undefined, 'gateway').lookupPaidOneTime(key)).toBeNull()
+  for (const consumerId of ['funnel', 'outro', undefined]) {
+    expect(
+      await errorOf(
+        reader(200, { ...pending, consumerId }, undefined, 'gateway').lookupPaidOneTime(key),
+      ),
+    ).toBeInstanceOf(OrderDependencyUnavailableError)
+  }
+  expect(await errorOf(reader(200, pending).lookupPaidOneTime(key))).toBeInstanceOf(
+    OrderDependencyUnavailableError,
+  )
 })

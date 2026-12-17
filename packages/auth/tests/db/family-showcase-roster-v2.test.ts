@@ -230,6 +230,39 @@ describe.skipIf(!url)('roster V2 factual na mesma RR Auth', () => {
       held.release()
     }
   }, 5000)
+  test('Hub alguns milissegundos à frente: lê só ao alcançar a janela original', async () => {
+    const { request: r } = await request()
+    const start = Date.parse(r.window.checkedAt)
+    let first = true
+    const repo = new DrizzleFamilyShowcaseRosterV2Repository(f.connection.db, () => {
+      const at = first ? start - 4 : start
+      first = false
+      return new Date(at)
+    })
+    const frame = await repo.read(r)
+    expect(frame.decision.state).toBe('resolved')
+    expect(frame.checkedAt).toBe(r.window.checkedAt)
+    expect(frame.validUntil).toBe(r.window.validUntil)
+  })
+
+  test('sem alcançar o início da janela ou se a espera a esgotar, recusa a leitura', async () => {
+    const { request: r } = await request()
+    const start = Date.parse(r.window.checkedAt)
+    for (const [before, after] of [
+      [-4, -2],
+      [-4, 2000],
+      [-26, 0],
+    ] as const) {
+      let first = true
+      const repo = new DrizzleFamilyShowcaseRosterV2Repository(f.connection.db, () => {
+        const at = first ? start + before : start + after
+        first = false
+        return new Date(at)
+      })
+      await expect(repo.read(r)).rejects.toMatchObject({ code: 'OWN_REGULAR_SESSION_UNAVAILABLE' })
+    }
+  })
+
   test('relógio regressivo e janela vencida falham fechado', async () => {
     const { request: r } = await request()
     let count = 0

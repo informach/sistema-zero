@@ -69,14 +69,17 @@ describe('P1-05: contrato com o Payments', () => {
     return event.toPayload()
   }
 
-  function oneTimePayment(metadata: Record<string, unknown> = {}): {
+  function oneTimePayment(
+    metadata: Record<string, unknown> = {},
+    consumerId = 'funnel',
+  ): {
     id: string
     idempotencyKey: string
     markPaid(at: Date): void
     pullEvents(): Event[]
   } {
     return payments.PaymentAggregate.create({
-      consumerId: 'funnel',
+      consumerId,
       amount: payments.Money.fromCents(19_900),
       method: payments.PaymentMethod.pix(),
       idempotencyKey: payments.IdempotencyKey.create(randomUUID()),
@@ -84,9 +87,12 @@ describe('P1-05: contrato com o Payments', () => {
     })
   }
 
-  test('consulta canônica aceita o mapper atual do Payments e conserva o instante original', async () => {
+  test.each([
+    'gateway',
+    'funnel',
+  ] as const)('consulta canônica conserva a data do Payments para o consumidor %s', async (consumerId) => {
     const metadata = { familyOrderId: randomUUID(), chargeId: randomUUID() }
-    const payment = oneTimePayment(metadata)
+    const payment = oneTimePayment(metadata, consumerId)
     payment.markPaid(PAID_AT)
     const view: unknown = payments.toPaymentView(payment)
     const fetchImpl: typeof fetch = Object.assign(async () => Response.json(view), {
@@ -99,6 +105,7 @@ describe('P1-05: contrato com o Payments', () => {
         hmacSecret: 'segredo-de-teste',
         fetchImpl,
       }),
+      consumerId,
     )
     expect(await port.lookupPaidOneTime(payment.idempotencyKey)).toEqual({
       paymentId: payment.id,
@@ -211,6 +218,7 @@ describe('P1-05: contrato com o Payments', () => {
           return Response.json(body, { status })
         }) as typeof fetch,
       }),
+      'funnel',
     )
     return { port, accepted }
   }
