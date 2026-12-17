@@ -2,11 +2,13 @@
 
 ## Versões nomeadas e o formato do Construtor (17/12/2026, Pinta e Molda do Construtor)
 
-- `creations/named-versions.ts` (subpath `@sistemazero/core/creations/named-versions`, no barrel):
+- `creations/named-versions.ts` (só pelo subpath `@sistemazero/core/creations/named-versions`, fora do barrel de `creations`):
   `NamedVersion<T>`, `appendNamedVersion(versions, version, limits, measure?)` (no fim; passou dos
   tetos saem as mais antigas; uma sozinha grande demais = `null`), `restoreNamedVersion` (guarda o
   agora como "Antes de voltar a …"; `options.measure` opcional), `CREATION_VERSION_LIMITS` (12, 60,
-  4 M chars) e o interruptor `CONSTRUTOR_FORMATO.grava` (objeto, para os testes ligarem os passos).
+  4 M chars) e o interruptor `CONSTRUTOR_FORMATO.grava` (objeto, para os testes ligarem os passos). Na staging os
+  dois passos subiram juntos (`true`) em 17/12/2026, por decisão dela; na produção, a ordem vale:
+  primeiro um deploy com `false` (passo A), depois o commit que só troca para `true` (passo B).
   `measure` existe porque o Molda guarda pixels em `Uint8Array` (no arquivo, base64).
 - `creations/pinta-format.ts`: `PINTA_VECTOR_WRITE_FORMAT_VERSION = 2` e
   `isPintaConstrutorVectorKind`. Personagem e cenário vetoriais declaram 2 só com `grava`
