@@ -1,5 +1,6 @@
 import { AgeBandSchema } from '@sistemazero/core/age-bands'
 import {
+  PensaAdultApp,
   PensaApp,
   PensaBoardApp,
   type PensaHostAdapter,
@@ -18,7 +19,9 @@ import './styles.css'
 
 const params = new URLSearchParams(location.search)
 const scene = (params.get('cena') ?? (params.has('vazio') ? 'vazio' : 'projeto')) as PlaygroundScene
-const adult = params.has('adulto')
+const adult = params.has('adulto') || params.has('familia')
+/** `?familia=1`: o quadro do Pensa do Família (`PensaAdultApp`, 17/12/2026), guardado no localStorage. */
+const familia = params.has('familia')
 const PROJECT_SCENES: PlaygroundScene[] = [
   'organizando',
   'pergunta',
@@ -104,9 +107,11 @@ function Playground() {
   )
   const transport = useMemo(
     () =>
-      params.has('faixa')
-        ? createBoardPlaygroundTransport(params.get('faixa') ?? 'unknown')
-        : createProjectServer({ scene }),
+      familia
+        ? createBoardPlaygroundTransport('familia')
+        : params.has('faixa')
+          ? createBoardPlaygroundTransport(params.get('faixa') ?? 'unknown')
+          : createProjectServer({ scene }),
     [],
   )
   const adapter = useMemo<PensaHostAdapter>(
@@ -201,7 +206,9 @@ function Playground() {
           <span>Meu espaço</span>
         </aside>
         <div className="pg-app">
-          {params.has('faixa') ? (
+          {familia ? (
+            <PensaAdultApp adapter={adapter} />
+          ) : params.has('faixa') ? (
             <CreatorPresentationProvider value={presentation}>
               <CreatorPresentationActionsProvider value={controls}>
                 <PensaBoardApp

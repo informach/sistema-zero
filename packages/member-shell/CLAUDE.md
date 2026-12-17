@@ -1,5 +1,12 @@
 # CLAUDE.md — @sistemazero/member-shell
 
+## O Pensa do Família no `PensaClient` (17/12/2026, Pensa do Família, lotes B e C)
+
+`components/creator/pensa-client.tsx`: com `audience === 'adult'` e fora do planejador antigo
+(`planner`), o cliente monta o `PensaAdultApp` (`@sistemazero/pensa`) no lugar do `PensaBoardApp`,
+com o mesmo `adapter`, `aiAllowed`, `initialBoardId` e `onWorkspaceChange`. Só o Família usa a
+audiência adulta; o Kids e os blocos da aula seguem no `PensaBoardApp`. Detalhes no CLAUDE.md do pensa.
+
 ## Sugestão de missões do quadro do Pensa (17/12/2026, Pensa do Família, lote A)
 
 `routes/pensa-board.ts`: `POST /api/pensa/boards/:id/missions` (`PensaBoardMissionsRequestSchema`).

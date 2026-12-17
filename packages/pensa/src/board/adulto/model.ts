@@ -149,7 +149,7 @@ export function adultCardKind(node: PensaBoardNode): AdultCardKind {
 }
 
 /** Onde cada pergunta nasce no quadro (coordenadas do documento, 0 a 4000). */
-const PLACES: Record<AdultQuestion | 'anotacao', { x: number; y: number }> = {
+export const ADULT_QUESTION_PLACES: Record<AdultQuestion | 'anotacao', { x: number; y: number }> = {
   ideia: { x: 340, y: 40 },
   personagem: { x: 40, y: 320 },
   desafio: { x: 445, y: 320 },
@@ -196,7 +196,7 @@ export function newQuestionNode(
   question: AdultQuestion | 'anotacao',
   text = '',
 ): PensaBoardNode {
-  const place = freeSpot(doc, PLACES[question].x, PLACES[question].y)
+  const place = freeSpot(doc, ADULT_QUESTION_PLACES[question].x, ADULT_QUESTION_PLACES[question].y)
   const node = { ...pensaBoardNode('text', place.x, place.y), text }
   if (question === 'decisao') return { ...node, role: 'decision' }
   if (question === 'duvida') return { ...node, role: 'question' }
@@ -403,4 +403,235 @@ export function adultExampleBoard(): PensaBoardDocument {
       link(desafio, duvida),
     ],
   }
+}
+
+/** A largura de um cartão no quadro (a ideia principal é mais larga). */
+export const ADULT_CARD_WIDTH = 370
+export const ADULT_MAIN_CARD_WIDTH = 500
+
+/** O título sugerido pela ideia principal de agora (`null` sem texto). */
+export function titleSuggestion(doc: PensaBoardDocument) {
+  return suggestedTitle(questionNode(doc, 'ideia')?.text ?? '')
+}
+
+/**
+ * O título ainda acompanha a ideia: é o de partida ou é a sugestão do texto de agora. Um título
+ * escrito à mão fica até a pessoa escolher "Usar sugestão".
+ */
+export function titleFollowsIdea(doc: PensaBoardDocument) {
+  return doc.title === ADULT_BOARD_TITLE || doc.title === titleSuggestion(doc)
+}
+
+/** Escreve a ideia principal; o título que acompanha a ideia muda junto. */
+export function writeIdea(doc: PensaBoardDocument, text: string): PensaBoardDocument {
+  const follows = titleFollowsIdea(doc)
+  const next = writeQuestion(doc, 'ideia', text)
+  if (!follows) return next
+  return { ...next, title: suggestedTitle(text) ?? ADULT_BOARD_TITLE }
+}
+
+/** Escreve num cartão que existe; o da ideia principal passa pelo `writeIdea`. */
+export function writeCard(doc: PensaBoardDocument, id: string, text: string) {
+  const node = doc.nodes.find((item) => item.id === id)
+  if (node?.slot === 'ideia') return writeIdea(doc, text)
+  return writeNode(doc, id, text)
+}
+
+/** Um cartão de Anotação no lugar pedido (o "+ Cartão"), com o texto já escrito. */
+export function addCard(
+  doc: PensaBoardDocument,
+  x: number,
+  y: number,
+  text: string,
+): { doc: PensaBoardDocument; id: string } | null {
+  if (!text.trim() || doc.nodes.length >= 100) return null
+  const place = freeSpot(doc, Math.round(x), Math.round(y))
+  const node: PensaBoardNode = {
+    ...pensaBoardNode('text', place.x, place.y),
+    text,
+    slot: 'anotacao',
+  }
+  return { doc: { ...doc, nodes: [...doc.nodes, node] }, id: node.id }
+}
+
+/** Onde cai o próximo cartão novo: embaixo de tudo, na primeira coluna livre. */
+export function nextCardSpot(doc: PensaBoardDocument) {
+  const bottom = doc.nodes.reduce((max, node) => Math.max(max, node.y), 320)
+  return freeSpot(doc, 40, Math.min(4000, bottom + 200))
+}
+
+const FLOW_TOP = 920
+const FLOW_STEP_X = 405
+const FLOW_STEP_Y = 200
+
+/**
+ * "Ver tudo e alinhar os cartões": as perguntas voltam aos lugares delas e o resto segue em
+ * fileiras embaixo, os de um grupo juntos. Ligações, grupos e textos não mudam.
+ */
+export function realign(doc: PensaBoardDocument): PensaBoardDocument {
+  const placed = new Map<string, { x: number; y: number }>()
+  const questions: AdultQuestion[] = ['ideia', ...ADULT_FIRST_QUESTIONS, ...ADULT_MORE_QUESTIONS]
+  for (const question of questions) {
+    const node = questionNode(doc, question)
+    if (node && node.kind !== 'group') placed.set(node.id, ADULT_QUESTION_PLACES[question])
+  }
+  const groups = doc.nodes.filter((node) => node.kind === 'group')
+  const loose = doc.nodes.filter((node) => node.kind !== 'group' && !placed.has(node.id))
+  const ordered = [
+    ...loose.filter((node) => node.groupId === null),
+    ...groups.flatMap((group) => loose.filter((node) => node.groupId === group.id)),
+    ...loose.filter((node) => node.groupId !== null && !groups.some((g) => g.id === node.groupId)),
+  ]
+  ordered.forEach((node, index) => {
+    placed.set(node.id, {
+      x: 40 + (index % 3) * FLOW_STEP_X,
+      y: Math.min(4000, FLOW_TOP + Math.floor(index / 3) * FLOW_STEP_Y),
+    })
+  })
+  return {
+    ...doc,
+    nodes: doc.nodes.map((node) => {
+      const spot = placed.get(node.id)
+      return spot ? { ...node, ...spot } : node
+    }),
+  }
+}
+
+/** Move um cartão (não um grupo) para cima ou para baixo na ordem da Lista. */
+export function moveInList(
+  doc: PensaBoardDocument,
+  id: string,
+  direction: -1 | 1,
+): PensaBoardDocument {
+  const cards = doc.nodes.filter((node) => node.kind !== 'group')
+  const from = cards.findIndex((node) => node.id === id)
+  const to = from + direction
+  if (from < 0 || to < 0 || to >= cards.length) return doc
+  const reordered = [...cards]
+  const [moved] = reordered.splice(from, 1)
+  if (!moved) return doc
+  reordered.splice(to, 0, moved)
+  let next = 0
+  return {
+    ...doc,
+    nodes: doc.nodes.map((node) => {
+      if (node.kind === 'group') return node
+      const item = reordered[next]
+      next += 1
+      return item ?? node
+    }),
+  }
+}
+
+/** Move um cartão (e, sendo um grupo, os cartões dele) por um deslocamento, dentro do quadro. */
+export function moveCard(
+  doc: PensaBoardDocument,
+  id: string,
+  dx: number,
+  dy: number,
+): PensaBoardDocument {
+  const target = doc.nodes.find((node) => node.id === id)
+  if (!target || (dx === 0 && dy === 0)) return doc
+  const moves = (node: PensaBoardNode) =>
+    node.id === id || (target.kind === 'group' && node.groupId === id)
+  const clamp = (value: number) => Math.max(0, Math.min(4000, Math.round(value)))
+  return {
+    ...doc,
+    nodes: doc.nodes.map((node) =>
+      moves(node) ? { ...node, x: clamp(node.x + dx), y: clamp(node.y + dy) } : node,
+    ),
+  }
+}
+
+/** Liga dois cartões (uma ligação só por par, sem ligar um cartão a ele mesmo). */
+export function linkCards(doc: PensaBoardDocument, from: string, to: string): PensaBoardDocument {
+  if (from === to || doc.links.length >= 200) return doc
+  const exists = doc.links.some(
+    (link) => (link.from === from && link.to === to) || (link.from === to && link.to === from),
+  )
+  if (exists || !doc.nodes.some((n) => n.id === from) || !doc.nodes.some((n) => n.id === to))
+    return doc
+  return { ...doc, links: [...doc.links, { id: crypto.randomUUID(), from, to, label: '' }] }
+}
+
+export function unlink(doc: PensaBoardDocument, linkId: string): PensaBoardDocument {
+  return { ...doc, links: doc.links.filter((link) => link.id !== linkId) }
+}
+
+/** Põe o cartão num grupo que existe ou num grupo novo com o nome dado (`null` tira do grupo). */
+export function setCardGroup(
+  doc: PensaBoardDocument,
+  id: string,
+  group: { id: string } | { name: string } | null,
+): PensaBoardDocument {
+  const node = doc.nodes.find((item) => item.id === id)
+  if (!node || node.kind === 'group') return doc
+  if (group === null)
+    return { ...doc, nodes: doc.nodes.map((n) => (n.id === id ? { ...n, groupId: null } : n)) }
+  if ('id' in group) {
+    if (!doc.nodes.some((n) => n.id === group.id && n.kind === 'group')) return doc
+    return { ...doc, nodes: doc.nodes.map((n) => (n.id === id ? { ...n, groupId: group.id } : n)) }
+  }
+  const name = group.name.trim().slice(0, 120)
+  if (!name || doc.nodes.length >= 100) return doc
+  const box: PensaBoardNode = { ...pensaBoardNode('group', node.x, node.y), text: name }
+  return {
+    ...doc,
+    nodes: [...doc.nodes.map((n) => (n.id === id ? { ...n, groupId: box.id } : n)), box],
+  }
+}
+
+/** As etiquetas do cartão (até 8, de 1 a 60 caracteres, sem repetir). */
+export function setCardLabels(
+  doc: PensaBoardDocument,
+  id: string,
+  labels: readonly string[],
+): PensaBoardDocument {
+  const clean: string[] = []
+  for (const label of labels) {
+    const text = label.trim().slice(0, 60)
+    if (
+      text &&
+      !clean.some((item) => item.toLocaleLowerCase('pt-BR') === text.toLocaleLowerCase('pt-BR'))
+    )
+      clean.push(text)
+  }
+  return {
+    ...doc,
+    nodes: doc.nodes.map((n) => (n.id === id ? { ...n, labels: clean.slice(0, 8) } : n)),
+  }
+}
+
+/** A referência do cartão: um link https, ou `null` para tirar. Link torto = `null` (recusado). */
+export function referenceLink(value: string): string | null {
+  const text = value.trim()
+  if (!text) return null
+  try {
+    const url = new URL(text)
+    return url.protocol === 'https:' && text.length <= 2000 ? url.toString() : null
+  } catch {
+    return null
+  }
+}
+
+export function setCardReference(
+  doc: PensaBoardDocument,
+  id: string,
+  reference: string | null,
+): PensaBoardDocument {
+  return { ...doc, nodes: doc.nodes.map((n) => (n.id === id ? { ...n, reference } : n)) }
+}
+
+/** Um cartão novo com desenho ou imagem, no lugar livre de baixo. */
+export function addMedia(
+  doc: PensaBoardDocument,
+  media: { strokes: { x: number; y: number }[][] } | { image: string },
+): { doc: PensaBoardDocument; id: string } | null {
+  if (doc.nodes.length >= 100) return null
+  const spot = nextCardSpot(doc)
+  const node: PensaBoardNode =
+    'image' in media
+      ? { ...pensaBoardNode('image', spot.x, spot.y), image: media.image, slot: 'anotacao' }
+      : { ...pensaBoardNode('drawing', spot.x, spot.y), strokes: media.strokes }
+  return { doc: { ...doc, nodes: [...doc.nodes, node] }, id: node.id }
 }

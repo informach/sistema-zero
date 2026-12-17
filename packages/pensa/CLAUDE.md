@@ -15,6 +15,44 @@ conta adulta do Família muda; o Kids e os editores das aulas continuam com o `P
   ("Como foi?"), `isPreChangeBoard` e o exemplo `adultExampleBoard` ("Corrida até o mar").
   Duplicar um cartão de pergunta vira Anotação (uma pergunta, um cartão).
 - Teste: `board/adulto/model.test.ts`.
+- **Lotes B e C (o quadro, o plano e "Meus planos").** Entrada: `PensaAdultApp` (`index.ts`), que o
+  `PensaClient` do member-shell monta na audiência adulta. Raiz `div.pensa-planner.pz-ad`
+  (`data-pz-tool="pensa"`); quatro telas: `board`, `flow` (montar o plano), `plan` e `gallery`.
+  - `useAdultBoard.ts`: rascunho LOCAL por cima do `usePensaBoard` (o `change` de lá recusa edição
+    com gravação no ar). O quadro novo é virtual até o primeiro texto (`create` já com ele); a
+    entrega espera 400 ms da última letra e o `usePensaBoard` mais 700 ms. Sete estados do salvar
+    (`AdultSaveState`); "Guardado na conta" só com o servidor confirmando. Conflito: "Ver o que
+    mudou" (`CompareDialog`), "Usar a versão guardada" (`keepStored`) ou "Guardar o meu como cópia".
+  - `AdultDesk.tsx`: a mesa (cartões absolutos, fios tracejados, grupos que arrastam pelo título,
+    teclado no cartão) e a `AdultList` (os mesmos cartões; subir/descer não move no quadro).
+    `deskCards` junta os nós reais com as perguntas virtuais e o rascunho do "+ Cartão".
+  - `AdultPanels.tsx`: o "…" do cartão (`CardMenu`), Perguntas (vai ao cartão ou cria o que
+    falta), Organizar (etiquetas, referência https, ligações, grupos), Desenhar, a troca de
+    ferramenta (`FAMILIA_TOOLS`), Preferências (`sz:pensa:prefs:adulto`: perguntas de apoio, texto
+    maior, menos movimento), o nome e a comparação.
+  - `AdultPlan.tsx`: `PlanFlow` em três passos (escolher os cartões com o texto que vai ser usado;
+    "Como montar" com a sugestão automática, que pede confirmação de 1 crédito e o quadro guardado,
+    ou escrever as missões, que não usa créditos; revisar). Cancelar em qualquer passo não muda o
+    quadro. Trocar um plano com progresso pede `ReplaceDialog` e guarda o anterior numa cópia
+    ("<título> (anterior)", `writeById` com `fresh`). `PlanView`: progresso, próximo passo,
+    checklist com registro, "De onde veio", "Como foi?" (vira cartão Anotação) e "Fica para depois".
+  - `AdultGallery.tsx`: "Meus planos" (continuar de onde parei, filtros Todos/Com plano/Só ideia,
+    ladrilhos com o resumo do plano do Members). Esconde o quadro sem cartões (`cards === 0`).
+  - O último quadro aberto volta sozinho (`sz:pensa:ultimo:<viewer>`). Abaixo de 560px a tela abre
+    na Lista (o cartão principal tem 500px); entre isso e o quadro inteiro, a mesa abre centrada na
+    ideia principal.
+  - CSS: `.pensa-planner.pz-ad` e `.pensa-planner .pz-ad-*` no fim de `pensa.css`, com os papéis do
+    Família (`--sz-familia-*`, que seguem o `data-sz-palette`) e a reserva do canvas. Abaixo de
+    640px os rótulos das ferramentas, do "Ver como" e dos botões do cabeçalho ficam só para o
+    leitor de tela (recorte, nunca `display: none`, senão o botão perde o nome).
+  - Playground: `?familia=1` monta o `PensaAdultApp` sobre o servidor de quadros do localStorage
+    (a lista dele devolve `plan` e `cards` como o Members).
+  - Fica para depois: "Abrir cópia de um quadro" na galeria; o botão de menu do host
+    (`chrome.menu`) no cabeçalho; o cartão rascunho que perde todo o texto some; a barra de
+    ferramentas anda pelas setas, mas cada botão ainda é um ponto do Tab.
+  - Teste: `board/adulto/PensaAdultApp.test.tsx` (escrever sem nomear, nome pelo lápis, falha ao
+    guardar, só leitura, conflito, plano manual sem o cartão desmarcado, voltar sem criar) e
+    `board/adulto/model-b.test.ts`.
 
 ## Regras do produto
 

@@ -6141,3 +6141,1706 @@
   animation: none !important;
   transition: none !important;
 }
+
+/*
+ * O Pensa do Família (17/12/2026, canvas "Pensa do Família · proposta"): o quadro adulto, o plano
+ * de jogo e "Meus planos". Só a conta adulta monta (`PensaAdultApp`). As cores leem os papéis do
+ * Família (`--sz-familia-*`, que seguem o `data-sz-palette`), com a reserva do canvas para o
+ * playground. ⚠️ O `.pz-ad` não rola: quem rola é a mesa e o corpo das telas (os menus do cartão
+ * são absolutos no `.pz-ad` e as janelas são fixas).
+ */
+.pensa-planner.pz-ad {
+  --ad-navy: var(--sz-familia-dark, #012c73);
+  --ad-navy-2: var(--sz-familia-dark-2, #0a3a8c);
+  --ad-on-navy: var(--sz-familia-dark-ink, #fff);
+  --ad-on-navy-muted: var(--sz-familia-dark-ink-muted, #c9d6ee);
+  --ad-paper: var(--sz-familia-page, #eef3fa);
+  --ad-paper-2: var(--sz-familia-page-alt, #e3eaf4);
+  --ad-line: var(--sz-familia-line, #d9e1ee);
+  --ad-ink: var(--sz-familia-ink, #0f1a33);
+  --ad-muted: var(--sz-familia-ink-muted, #47526b);
+  --ad-card: var(--sz-familia-card, #fff);
+  --ad-action: var(--sz-familia-action, #1b5cf3);
+  --ad-action-step: var(--sz-familia-action-step, #1343b8);
+  --ad-on-action: var(--sz-familia-on-action, #fff);
+  --ad-action-50: color-mix(in oklab, var(--ad-action) 10%, var(--ad-card));
+  --ad-green: #0b7a54;
+  --ad-green-50: #dcf0e4;
+  --ad-warn: #a64b00;
+  --ad-warn-50: #fcefdc;
+  --ad-red: #b42f27;
+  --ad-off: #c9d2e3;
+  --ad-off-ink: #5c6680;
+  --pz-font-sans: var(--font-sans, "Nunito", ui-sans-serif, system-ui, sans-serif);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: var(--ad-paper);
+  color: var(--ad-ink);
+  font-family: var(--pz-font-sans);
+  font-size: 16px;
+}
+.pensa-planner.pz-ad :where(h1, h2, h3, p, ol, ul) {
+  margin: 0;
+}
+.pensa-planner.pz-ad :where(ol, ul) {
+  padding: 0;
+  list-style: none;
+}
+.pensa-planner.pz-ad :where(button, input, select, textarea) {
+  font: inherit;
+  color: inherit;
+}
+.pensa-planner.pz-ad :focus-visible {
+  outline: 3px solid var(--ad-action);
+  outline-offset: 2px;
+}
+.pensa-planner .pz-ad-top :focus-visible {
+  outline-color: #fff;
+}
+
+/* Os quadradinhos das ferramentas (o mesmo tom nas quatro). */
+.pensa-planner .pz-ad-tile {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+  background: #ffbb32;
+  color: #4a2a00;
+}
+.pensa-planner .pz-ad-tile[data-tool="pinta"] {
+  background: #6b3fd1;
+  color: #fff;
+}
+.pensa-planner .pz-ad-tile[data-tool="molda"] {
+  background: #0e7c86;
+  color: #fff;
+}
+.pensa-planner .pz-ad-tile[data-tool="estudio"] {
+  background: #1b5cf3;
+  color: #fff;
+}
+
+/* Cabeçalho marinho. */
+.pensa-planner .pz-ad-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 12px 20px;
+  background: var(--ad-navy);
+  color: var(--ad-on-navy);
+}
+.pensa-planner .pz-ad-top-start,
+.pensa-planner .pz-ad-top-end {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+.pensa-planner .pz-ad-top-end {
+  margin-left: auto;
+}
+.pensa-planner .pz-ad-back,
+.pensa-planner .pz-ad-ib.is-on-navy {
+  display: inline-grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 1.5px solid rgb(255 255 255 / 0.22);
+  border-radius: 12px;
+  background: transparent;
+  color: var(--ad-on-navy);
+  cursor: pointer;
+  text-decoration: none;
+}
+.pensa-planner .pz-ad-back:hover,
+.pensa-planner .pz-ad-ib.is-on-navy:hover {
+  background: rgb(255 255 255 / 0.1);
+}
+.pensa-planner .pz-ad-anchor {
+  position: relative;
+}
+.pensa-planner .pz-ad-tool {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 48px;
+  padding: 2px 10px 2px 2px;
+  border: 0;
+  border-radius: 14px;
+  background: transparent;
+  color: var(--ad-on-navy);
+  font-size: 24px;
+  font-weight: 900;
+  cursor: pointer;
+}
+.pensa-planner .pz-ad-tool:hover {
+  background: rgb(255 255 255 / 0.08);
+}
+.pensa-planner .pz-ad-divider {
+  width: 1px;
+  height: 30px;
+  background: rgb(255 255 255 / 0.25);
+}
+.pensa-planner .pz-ad-titlebox {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+.pensa-planner .pz-ad-title {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  font-size: 18px;
+  font-weight: 800;
+}
+.pensa-planner .pz-ad-suggest {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  color: var(--ad-on-navy-muted);
+  font-size: 14px;
+}
+.pensa-planner .pz-ad-suggest b {
+  color: var(--ad-on-navy);
+}
+.pensa-planner .pz-ad-save {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--ad-on-navy-muted);
+  font-size: 14px;
+  font-weight: 700;
+}
+.pensa-planner .pz-ad-save[data-state="failed"],
+.pensa-planner .pz-ad-save[data-state="conflict"] {
+  color: #ffd18a;
+}
+.pensa-planner .pz-ad-util {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  padding: 0 14px;
+  border: 1.5px solid rgb(255 255 255 / 0.22);
+  border-radius: 12px;
+  background: transparent;
+  color: var(--ad-on-navy);
+  font-weight: 800;
+  cursor: pointer;
+}
+.pensa-planner .pz-ad-util:hover {
+  background: rgb(255 255 255 / 0.1);
+}
+.pensa-planner .pz-ad-util.is-primary {
+  border-color: transparent;
+  background: var(--ad-action);
+  color: var(--ad-on-action);
+}
+
+/* Menus (ferramentas, preferências, o "…" do cartão). */
+.pensa-planner .pz-ad-menu {
+  position: absolute;
+  z-index: 30;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  width: 260px;
+  padding: 8px;
+  border: 1px solid var(--ad-line);
+  border-radius: 16px;
+  background: var(--ad-card);
+  color: var(--ad-ink);
+  box-shadow: 0 12px 40px rgb(14 27 61 / 0.16);
+}
+.pensa-planner .pz-ad-anchor > .pz-ad-menu {
+  top: calc(100% + 6px);
+  left: 0;
+}
+.pensa-planner .pz-ad-top-end .pz-ad-anchor > .pz-ad-menu {
+  right: 0;
+  left: auto;
+}
+.pensa-planner .pz-ad-menu :where(button, a) {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  padding: 0 10px;
+  border: 0;
+  border-radius: 10px;
+  background: transparent;
+  color: var(--ad-ink);
+  font-weight: 700;
+  text-align: left;
+  text-decoration: none;
+  cursor: pointer;
+}
+.pensa-planner .pz-ad-menu :where(button, a):hover:not(:disabled),
+.pensa-planner .pz-ad-menu :where(button, a):focus-visible {
+  background: var(--ad-paper);
+}
+.pensa-planner .pz-ad-menu button:disabled {
+  color: var(--ad-off-ink);
+  cursor: default;
+}
+.pensa-planner .pz-ad-menu .is-danger {
+  color: var(--ad-red);
+}
+.pensa-planner .pz-ad-menu kbd {
+  margin-left: auto;
+  padding: 1px 6px;
+  border: 1px solid var(--ad-line);
+  border-radius: 6px;
+  color: var(--ad-muted);
+  font: 700 12px var(--pz-font-sans);
+}
+.pensa-planner .pz-ad-menu-sep {
+  width: 100%;
+  height: 1px;
+  border: 0;
+  margin: 4px 0;
+  background: var(--ad-line);
+}
+.pensa-planner .pz-ad-tools {
+  width: 300px;
+}
+.pensa-planner .pz-ad-tools a[aria-current="page"] {
+  background: var(--ad-action-50);
+}
+.pensa-planner .pz-ad-tools .pz-ad-tile {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+}
+.pensa-planner .pz-ad-tools-name {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  line-height: 1.2;
+}
+.pensa-planner .pz-ad-tools-name span {
+  color: var(--ad-muted);
+  font-size: 13px;
+  font-weight: 600;
+}
+.pensa-planner .pz-ad-kicker {
+  padding: 4px 10px;
+  color: var(--ad-muted);
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+.pensa-planner .pz-ad-menu-note {
+  padding: 6px 10px 2px;
+  color: var(--ad-muted);
+  font-size: 13px;
+}
+.pensa-planner .pz-ad-switch {
+  position: relative;
+  flex: none;
+  width: 36px;
+  height: 22px;
+  border-radius: 999px;
+  background: var(--ad-off);
+}
+.pensa-planner .pz-ad-switch::after {
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: #fff;
+  content: "";
+  transition: transform 0.15s;
+}
+.pensa-planner .pz-ad-switch.is-on {
+  background: var(--ad-action);
+}
+.pensa-planner .pz-ad-switch.is-on::after {
+  transform: translateX(14px);
+}
+
+/* Barra de ferramentas. */
+.pensa-planner .pz-ad-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px;
+  padding: 10px 20px;
+  border-bottom: 1px solid var(--ad-line);
+  background: var(--ad-card);
+}
+.pensa-planner .pz-ad-bar-group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px;
+}
+.pensa-planner .pz-ad-bar-group.is-end {
+  margin-left: auto;
+}
+.pensa-planner .pz-ad-tb {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: 12px;
+  background: transparent;
+  color: var(--ad-ink);
+  font-size: 15px;
+  font-weight: 800;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.pensa-planner .pz-ad-tb.is-icon {
+  justify-content: center;
+  padding: 0;
+}
+.pensa-planner .pz-ad-tb:hover:not(:disabled) {
+  background: var(--ad-paper);
+}
+.pensa-planner .pz-ad-tb[aria-pressed="true"],
+.pensa-planner .pz-ad-tb.is-soft {
+  background: var(--ad-action-50);
+  color: var(--ad-action-step);
+}
+.pensa-planner .pz-ad-tb.is-primary {
+  padding: 0 16px;
+  background: var(--ad-action);
+  color: var(--ad-on-action);
+}
+.pensa-planner .pz-ad-tb.is-primary:hover:not(:disabled) {
+  background: var(--ad-action-step);
+}
+.pensa-planner .pz-ad-tb:disabled {
+  color: var(--ad-off-ink);
+  cursor: default;
+}
+.pensa-planner .pz-ad-tb.is-primary:disabled {
+  background: var(--ad-off);
+}
+.pensa-planner .pz-ad-sep {
+  width: 1px;
+  height: 28px;
+  margin: 0 4px;
+  background: var(--ad-line);
+}
+
+/* Faixas (conflito, só leitura, quadro de antes, grande, recados). */
+.pensa-planner .pz-ad-banners:empty {
+  display: none;
+}
+.pensa-planner .pz-ad-banners {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 10px 20px 0;
+}
+.pensa-planner .pz-ad-banner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 12px;
+  padding: 12px 16px;
+  border: 1px solid var(--ad-line);
+  border-radius: 14px;
+  background: var(--ad-card);
+}
+.pensa-planner .pz-ad-banner p {
+  flex: 1 1 260px;
+}
+.pensa-planner .pz-ad-banner.is-warn {
+  border-color: #efcb7b;
+  background: var(--ad-warn-50);
+}
+.pensa-planner .pz-ad-banner > svg {
+  flex: none;
+  color: var(--ad-warn);
+}
+
+/* Corpo: a mesa e a lateral. */
+.pensa-planner .pz-ad-body {
+  display: flex;
+  flex: 1 1 auto;
+  min-height: 0;
+}
+.pensa-planner .pz-ad-desk {
+  position: relative;
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: auto;
+  background-color: var(--ad-paper);
+  background-image: radial-gradient(#c9d3e3 1.2px, transparent 1.3px);
+  background-size: 22px 22px;
+}
+.pensa-planner .pz-ad-desk.is-list {
+  background-image: none;
+}
+.pensa-planner .pz-ad-zoom {
+  position: relative;
+}
+.pensa-planner .pz-ad-stage {
+  position: relative;
+  transform-origin: 0 0;
+}
+.pensa-planner .pz-ad-wires {
+  position: absolute;
+  inset: 0;
+  overflow: visible;
+  pointer-events: none;
+}
+.pensa-planner .pz-ad-wires path {
+  fill: none;
+  stroke: #9fb0cc;
+  stroke-width: 2;
+  stroke-dasharray: 6 6;
+}
+.pensa-planner .pz-ad-group {
+  position: absolute;
+  border: 2px dashed #b8c5db;
+  border-radius: 20px;
+  background: rgb(255 255 255 / 0.35);
+}
+.pensa-planner .pz-ad-group-h {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  padding: 0 14px;
+  color: var(--ad-muted);
+  font-size: 14px;
+  cursor: grab;
+  touch-action: none;
+}
+.pensa-planner .pz-ad-hint {
+  color: var(--ad-muted);
+  font-size: 15px;
+}
+.pensa-planner .pz-ad-stage > .pz-ad-hint {
+  position: absolute;
+  left: 40px;
+  max-width: 560px;
+}
+
+/* O cartão. */
+.pensa-planner .pz-ad-nt {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 12px 12px 16px 16px;
+  border: 1px solid var(--ad-line);
+  border-radius: 16px;
+  background: var(--ad-card);
+  box-shadow: 0 2px 10px rgb(14 27 61 / 0.06);
+}
+.pensa-planner .pz-ad-list .pz-ad-nt {
+  position: relative;
+}
+.pensa-planner .pz-ad-nt--main {
+  border-color: #efcb7b;
+  background: #fff6df;
+}
+.pensa-planner .pz-ad-nt.is-virtual:not(.pz-ad-nt--main) {
+  border-style: dashed;
+  background: rgb(255 255 255 / 0.8);
+}
+.pensa-planner .pz-ad-nt.is-selected {
+  outline: 3px solid var(--ad-action);
+  outline-offset: 2px;
+}
+.pensa-planner .pz-ad-nt.is-dragging {
+  z-index: 5;
+  box-shadow: 0 12px 40px rgb(14 27 61 / 0.16);
+}
+.pensa-planner .pz-ad-nt-h {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 40px;
+  touch-action: none;
+  cursor: grab;
+}
+.pensa-planner .pz-ad-nt-h b {
+  font-size: 16px;
+  font-weight: 900;
+}
+.pensa-planner .pz-ad-ki {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  width: 32px;
+  height: 32px;
+  border-radius: 9px;
+}
+.pensa-planner .pz-ad-grip {
+  display: inline-grid;
+  place-items: center;
+  width: 24px;
+  height: 32px;
+  color: var(--ad-muted);
+}
+.pensa-planner .pz-ad-mn {
+  display: inline-grid;
+  place-items: center;
+  width: 44px;
+  height: 40px;
+  margin-left: auto;
+  border: 0;
+  border-radius: 10px;
+  background: transparent;
+  color: var(--ad-muted);
+  cursor: pointer;
+}
+.pensa-planner .pz-ad-mn:hover {
+  background: var(--ad-paper);
+}
+.pensa-planner .pz-ad-nt textarea.pz-ad-text {
+  width: 100%;
+  min-height: 48px;
+  padding: 0;
+  overflow: hidden;
+  border: 0;
+  background: transparent;
+  font-size: 16px;
+  line-height: 1.5;
+  resize: none;
+}
+.pensa-planner .pz-ad-text::placeholder {
+  color: #6b7590;
+}
+.pensa-planner .pz-ad-nt textarea.pz-ad-text:focus {
+  outline: none;
+}
+.pensa-planner .pz-ad-nt:has(textarea:focus-visible) {
+  outline: 3px solid var(--ad-action);
+  outline-offset: 2px;
+}
+.pensa-planner p.pz-ad-text {
+  font-size: 16px;
+  line-height: 1.5;
+  white-space: pre-wrap;
+}
+.pensa-planner.pz-ad.is-large-text :where(.pz-ad-text) {
+  font-size: 20px;
+}
+.pensa-planner .pz-ad-drawing,
+.pensa-planner .pz-ad-image {
+  width: 100%;
+  border-radius: 10px;
+  background: #fff;
+}
+.pensa-planner .pz-ad-drawing path {
+  fill: none;
+  stroke: var(--ad-ink);
+  stroke-width: 6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.pensa-planner .pz-ad-image {
+  display: block;
+  height: auto;
+  object-fit: contain;
+}
+.pensa-planner .pz-ad-nt .pz-ad-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.pensa-planner .pz-ad-chip,
+.pensa-planner .pz-ad-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: var(--ad-paper-2);
+  color: var(--ad-ink);
+  font-size: 13px;
+  font-weight: 700;
+}
+.pensa-planner .pz-ad-tag.is-ok {
+  background: var(--ad-green-50);
+  color: var(--ad-green);
+}
+.pensa-planner .pz-ad-tag.is-warn {
+  background: var(--ad-warn-50);
+  color: var(--ad-warn);
+}
+.pensa-planner .pz-ad-nt .pz-ad-meta a {
+  color: var(--ad-action-step);
+  font-weight: 700;
+}
+
+/* A cor de cada tipo de cartão. */
+.pensa-planner [data-kind="main"] .pz-ad-ki {
+  background: #fdebd3;
+  color: #8a4b00;
+}
+.pensa-planner [data-kind="per"] .pz-ad-ki {
+  background: #ece5fb;
+  color: #5a32b5;
+}
+.pensa-planner [data-kind="des"] .pz-ad-ki {
+  background: #fbe4e2;
+  color: #b42f27;
+}
+.pensa-planner [data-kind="ven"] .pz-ad-ki {
+  background: #dcf0e4;
+  color: #0b7a54;
+}
+.pensa-planner [data-kind="cen"] .pz-ad-ki {
+  background: #ddf0f1;
+  color: #0a5f67;
+}
+.pensa-planner [data-kind="mov"] .pz-ad-ki {
+  background: #e3ebfe;
+  color: #1546c2;
+}
+.pensa-planner [data-kind="dec"] .pz-ad-ki {
+  background: #e3e9f7;
+  color: #012c73;
+}
+.pensa-planner [data-kind="duv"] .pz-ad-ki {
+  background: #e6f0ff;
+  color: #0062d6;
+}
+.pensa-planner [data-kind="ano"] .pz-ad-ki {
+  background: #e3eaf4;
+  color: #47526b;
+}
+.pensa-planner [data-kind="err"] .pz-ad-ki {
+  background: #fce9d7;
+  color: #a64b00;
+}
+
+/* Lista. */
+.pensa-planner .pz-ad-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 20px;
+}
+.pensa-planner .pz-ad-list-note {
+  color: var(--ad-muted);
+  font-size: 14px;
+}
+.pensa-planner .pz-ad-list ol {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.pensa-planner .pz-ad-list-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+}
+.pensa-planner .pz-ad-list-row > .pz-ad-nt.pz-ad-nt {
+  flex: 1;
+}
+.pensa-planner .pz-ad-list-move {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+/* Botões comuns. */
+.pensa-planner .pz-ad-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 44px;
+  padding: 0 16px;
+  border: 1.5px solid var(--ad-line);
+  border-radius: 12px;
+  background: var(--ad-card);
+  color: var(--ad-ink);
+  font-weight: 800;
+  cursor: pointer;
+}
+.pensa-planner .pz-ad-btn:hover:not(:disabled) {
+  border-color: #b8c5db;
+  background: var(--ad-paper);
+}
+.pensa-planner .pz-ad-btn.is-primary {
+  border-color: transparent;
+  background: var(--ad-action);
+  color: var(--ad-on-action);
+}
+.pensa-planner .pz-ad-btn.is-primary:hover:not(:disabled) {
+  background: var(--ad-action-step);
+}
+.pensa-planner .pz-ad-btn.is-small {
+  padding: 0 12px;
+  font-size: 14px;
+}
+.pensa-planner .pz-ad-btn:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+.pensa-planner .pz-ad-ib,
+.pensa-planner .pz-ad-x {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  border-radius: 12px;
+  background: transparent;
+  color: var(--ad-ink);
+  cursor: pointer;
+}
+.pensa-planner .pz-ad-ib:not(.is-on-navy):hover:not(:disabled),
+.pensa-planner .pz-ad-x:hover:not(:disabled) {
+  background: var(--ad-paper);
+}
+.pensa-planner .pz-ad-ib:disabled {
+  color: var(--ad-off);
+  cursor: default;
+}
+.pensa-planner .pz-ad-ib.is-danger {
+  color: var(--ad-red);
+}
+.pensa-planner .pz-ad-link {
+  min-height: 44px;
+  padding: 0 4px;
+  border: 0;
+  background: transparent;
+  color: var(--ad-action-step);
+  font-weight: 800;
+  text-decoration: underline;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+}
+.pensa-planner .pz-ad-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+.pensa-planner .pz-ad-row.is-end {
+  justify-content: flex-end;
+}
+.pensa-planner .pz-ad-row.is-between {
+  justify-content: space-between;
+}
+.pensa-planner .pz-ad-muted {
+  color: var(--ad-muted);
+}
+.pensa-planner .pz-ad-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.pensa-planner button.pz-ad-chip,
+.pensa-planner .pz-ad-chip-btn {
+  min-height: 44px;
+  padding: 0 14px;
+  border: 1.5px solid var(--ad-line);
+  border-radius: 999px;
+  background: var(--ad-card);
+  font-size: 14px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 700;
+}
+.pensa-planner button.pz-ad-chip[aria-pressed="true"],
+.pensa-planner .pz-ad-chip-btn.is-on {
+  border-color: var(--ad-action);
+  background: var(--ad-action-50);
+  color: var(--ad-action-step);
+}
+.pensa-planner .pz-ad-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-weight: 700;
+}
+.pensa-planner .pz-ad-field :where(input, select, textarea) {
+  min-height: 44px;
+  padding: 8px 12px;
+  border: 1.5px solid var(--ad-line);
+  border-radius: 12px;
+  background: var(--ad-card);
+  font-weight: 600;
+}
+.pensa-planner .pz-ad-inline {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: flex-end;
+}
+.pensa-planner .pz-ad-inline > .pz-ad-field {
+  flex: 1 1 200px;
+}
+
+/* Paineis laterais (Perguntas, Organizar). */
+.pensa-planner .pz-ad-panel,
+.pensa-planner .pz-ad-side {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  flex: none;
+  width: 380px;
+  max-width: 100%;
+  padding: 20px;
+  overflow: auto;
+  border-left: 1px solid var(--ad-line);
+  background: var(--ad-card);
+}
+.pensa-planner .pz-ad-panel-h {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.pensa-planner .pz-ad-panel-h h2,
+.pensa-planner .pz-ad-panel h2 {
+  font-size: 18px;
+  font-weight: 900;
+}
+.pensa-planner .pz-ad-side-body {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.pensa-planner .pz-ad-q {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 10px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--ad-line);
+}
+.pensa-planner .pz-ad-q > span:first-of-type {
+  flex: 1 1 160px;
+}
+
+/* Rodapé. */
+.pensa-planner .pz-ad-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 20px;
+  border-top: 1px solid var(--ad-line);
+  background: var(--ad-card);
+}
+.pensa-planner .pz-ad-foot-start,
+.pensa-planner .pz-ad-foot-end {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+.pensa-planner .pz-ad-foot-end {
+  margin-left: auto;
+}
+.pensa-planner .pz-ad-seg {
+  display: inline-flex;
+  gap: 4px;
+  padding: 4px;
+  border-radius: 12px;
+  background: var(--ad-paper-2);
+}
+.pensa-planner .pz-ad-seg button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 40px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: 9px;
+  background: transparent;
+  color: var(--ad-muted);
+  font-weight: 800;
+  cursor: pointer;
+}
+.pensa-planner .pz-ad-seg button.is-on {
+  background: var(--ad-card);
+  color: var(--ad-action-step);
+  box-shadow: 0 1px 3px rgb(14 27 61 / 0.12);
+}
+.pensa-planner .pz-ad-zoom-ctl {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+}
+.pensa-planner .pz-ad-zoom-value {
+  min-width: 52px;
+  font-weight: 800;
+  text-align: center;
+}
+.pensa-planner .pz-ad-go {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 48px;
+  padding: 0 20px;
+  border: 0;
+  border-radius: 12px;
+  background: var(--ad-action);
+  color: var(--ad-on-action);
+  font-size: 16px;
+  font-weight: 800;
+  cursor: pointer;
+}
+.pensa-planner .pz-ad-go:hover:not(:disabled) {
+  background: var(--ad-action-step);
+}
+.pensa-planner .pz-ad-go:disabled {
+  background: var(--ad-off);
+  color: var(--ad-off-ink);
+  cursor: default;
+}
+
+/* Janelas. */
+.pensa-planner .pz-ad-veil {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  display: grid;
+  place-items: center;
+  padding: 16px;
+  background: rgb(1 20 60 / 0.38);
+}
+.pensa-planner .pz-ad-dialog {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  width: min(520px, 100%);
+  max-height: calc(100dvh - 32px);
+  padding: 20px;
+  overflow: auto;
+  border-radius: 20px;
+  background: var(--ad-card);
+  color: var(--ad-ink);
+  box-shadow: 0 12px 40px rgb(14 27 61 / 0.16);
+}
+.pensa-planner .pz-ad-dialog.is-wide {
+  width: min(860px, 100%);
+}
+.pensa-planner .pz-ad-dialog-h {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.pensa-planner .pz-ad-dialog-h h2 {
+  font-size: 20px;
+  font-weight: 900;
+}
+.pensa-planner .pz-ad-pad {
+  width: 100%;
+  aspect-ratio: 8 / 5;
+  border: 1.5px solid var(--ad-line);
+  border-radius: 14px;
+  background: #fff;
+  touch-action: none;
+}
+.pensa-planner .pz-ad-pad path {
+  fill: none;
+  stroke: var(--ad-ink);
+  stroke-width: 6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.pensa-planner .pz-ad-compare {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 16px;
+}
+.pensa-planner .pz-ad-compare-col {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 14px;
+  border: 1px solid var(--ad-line);
+  border-radius: 14px;
+}
+.pensa-planner .pz-ad-compare-col li {
+  padding: 4px 0;
+  border-bottom: 1px solid var(--ad-line);
+  font-size: 14px;
+}
+.pensa-planner .pz-ad-toast {
+  position: fixed;
+  bottom: 16px;
+  left: 50%;
+  z-index: 70;
+  max-width: calc(100% - 32px);
+  padding: 12px 16px;
+  border-radius: 12px;
+  background: var(--ad-navy);
+  color: var(--ad-on-navy);
+  transform: translateX(-50%);
+}
+
+/* O plano de jogo e "Meus planos". */
+.pensa-planner .pz-ad-flow {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  min-height: 0;
+}
+.pensa-planner .pz-ad-planbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 20px;
+  padding: 12px 20px;
+  background: var(--ad-navy);
+  color: var(--ad-on-navy);
+}
+.pensa-planner .pz-ad-planbar-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 20px;
+  font-weight: 900;
+}
+.pensa-planner .pz-ad-planbar-end {
+  margin-left: auto;
+}
+.pensa-planner .pz-ad-planbar .pz-ad-btn {
+  border-color: rgb(255 255 255 / 0.22);
+  background: transparent;
+  color: var(--ad-on-navy);
+}
+.pensa-planner .pz-ad-planbar .pz-ad-btn:hover {
+  background: rgb(255 255 255 / 0.1);
+}
+.pensa-planner .pz-ad-planbar :focus-visible {
+  outline-color: #fff;
+}
+.pensa-planner .pz-ad-steps {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 14px;
+  color: var(--ad-on-navy-muted);
+  font-size: 14px;
+  font-weight: 700;
+}
+.pensa-planner .pz-ad-steps li {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.pensa-planner .pz-ad-steps li.is-on {
+  color: var(--ad-on-navy);
+}
+.pensa-planner .pz-ad-step-n {
+  display: inline-grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 8px;
+  background: rgb(255 255 255 / 0.14);
+  font-size: 13px;
+}
+.pensa-planner .pz-ad-steps li.is-on .pz-ad-step-n {
+  background: var(--ad-action);
+  color: #fff;
+}
+.pensa-planner .pz-ad-steps li.is-ok .pz-ad-step-n {
+  background: var(--ad-green-50);
+  color: var(--ad-green);
+}
+.pensa-planner .pz-ad-flow-body {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  gap: 16px;
+  min-height: 0;
+  padding: 20px;
+  overflow: auto;
+}
+.pensa-planner .pz-ad-flow-body h2:focus {
+  outline: none;
+}
+.pensa-planner .pz-ad-flow-body h2 {
+  font-size: 22px;
+  font-weight: 900;
+}
+.pensa-planner .pz-ad-flow-body h3 {
+  font-size: 17px;
+  font-weight: 900;
+}
+.pensa-planner .pz-ad-cols {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+  align-items: start;
+  gap: 16px;
+}
+.pensa-planner .pz-ad-flow-body.pz-ad-cols {
+  display: grid;
+  align-content: start;
+}
+.pensa-planner .pz-ad-pnl {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 20px;
+  border: 1px solid var(--ad-line);
+  border-radius: 20px;
+  background: var(--ad-card);
+}
+.pensa-planner .pz-ad-plan-side {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.pensa-planner .pz-ad-pick {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.pensa-planner .pz-ad-pick label {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  min-height: 44px;
+  padding: 10px 12px;
+  border: 1.5px solid var(--ad-line);
+  border-radius: 14px;
+  cursor: pointer;
+}
+.pensa-planner .pz-ad-pick label:has(input:checked) {
+  border-color: var(--ad-action);
+  background: var(--ad-action-50);
+}
+.pensa-planner .pz-ad-pick input,
+.pensa-planner .pz-ad-checklist input,
+.pensa-planner .pz-ad-option input {
+  flex: none;
+  width: 22px;
+  height: 22px;
+  margin: 4px 0 0;
+  accent-color: var(--ad-action);
+}
+.pensa-planner .pz-ad-pick label > span:last-child {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.pensa-planner .pz-ad-pick-text {
+  overflow-wrap: anywhere;
+}
+.pensa-planner.pz-ad ol.pz-ad-used {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding-left: 22px;
+  list-style: decimal;
+}
+.pensa-planner .pz-ad-note {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 12px 14px;
+  border-radius: 14px;
+  background: var(--ad-paper);
+  color: var(--ad-muted);
+}
+.pensa-planner .pz-ad-note b {
+  color: var(--ad-ink);
+}
+.pensa-planner .pz-ad-alert {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 12px 14px;
+  border: 1px solid #efcb7b;
+  border-radius: 14px;
+  background: var(--ad-warn-50);
+}
+.pensa-planner .pz-ad-alert > svg {
+  flex: none;
+  color: var(--ad-warn);
+}
+.pensa-planner .pz-ad-alert.is-block > div {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.pensa-planner .pz-ad-how,
+.pensa-planner .pz-ad-review {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  max-width: 860px;
+}
+.pensa-planner .pz-ad-options {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 12px;
+}
+.pensa-planner .pz-ad-option {
+  display: flex;
+  gap: 12px;
+  padding: 16px;
+  border: 1.5px solid var(--ad-line);
+  border-radius: 16px;
+  background: var(--ad-card);
+  cursor: pointer;
+}
+.pensa-planner .pz-ad-option:has(input:checked) {
+  border-color: var(--ad-action);
+  background: var(--ad-action-50);
+}
+.pensa-planner .pz-ad-option.is-off {
+  cursor: default;
+}
+.pensa-planner .pz-ad-option-body {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.pensa-planner .pz-ad-option-tags {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+.pensa-planner .pz-ad-routine {
+  margin: 0;
+}
+.pensa-planner .pz-ad-routine legend {
+  padding: 0;
+  font-weight: 900;
+  float: left;
+  width: 100%;
+}
+.pensa-planner .pz-ad-choice {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.pensa-planner .pz-ad-choice-label {
+  font-weight: 700;
+}
+.pensa-planner .pz-ad-flow-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 20px;
+  border-top: 1px solid var(--ad-line);
+  background: var(--ad-card);
+}
+.pensa-planner .pz-ad-flow-foot .pz-ad-go {
+  margin-left: auto;
+}
+.pensa-planner .pz-ad-count {
+  margin-left: 6px;
+  color: var(--ad-muted);
+  font-size: 14px;
+  font-weight: 700;
+}
+.pensa-planner.pz-ad .pz-ad-missions {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 10px;
+}
+.pensa-planner .pz-ad-mission {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 12px;
+  border: 1px solid var(--ad-line);
+  border-radius: 14px;
+  background: var(--ad-card);
+}
+.pensa-planner .pz-ad-mission-n {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  width: 28px;
+  height: 28px;
+  margin-top: 8px;
+  border-radius: 8px;
+  background: var(--ad-paper-2);
+  font-weight: 800;
+}
+.pensa-planner .pz-ad-mission-body {
+  display: flex;
+  flex: 1 1 240px;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+.pensa-planner .pz-ad-mission-body textarea {
+  width: 100%;
+  min-height: 44px;
+  line-height: 1.45;
+  resize: vertical;
+  padding: 8px 12px;
+  border: 1.5px solid var(--ad-line);
+  border-radius: 12px;
+}
+.pensa-planner .pz-ad-mission-from {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.pensa-planner .pz-ad-mission-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 2px;
+}
+.pensa-planner .pz-ad-later {
+  padding-top: 8px;
+  border-top: 1px dashed var(--ad-line);
+}
+.pensa-planner .pz-ad-progress {
+  display: block;
+  height: 10px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: var(--ad-paper-2);
+}
+.pensa-planner .pz-ad-progress > span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--ad-green);
+}
+.pensa-planner .pz-ad-progress.is-thin {
+  height: 6px;
+}
+.pensa-planner .pz-ad-progress-text {
+  font-weight: 800;
+}
+.pensa-planner .pz-ad-next {
+  padding: 12px 14px;
+  border-radius: 14px;
+  background: var(--ad-action-50);
+}
+.pensa-planner .pz-ad-next b {
+  display: block;
+  color: var(--ad-action-step);
+  font-size: 13px;
+  text-transform: uppercase;
+}
+.pensa-planner .pz-ad-next.is-done {
+  background: var(--ad-green-50);
+  color: var(--ad-green);
+  font-weight: 800;
+}
+.pensa-planner .pz-ad-checklist {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.pensa-planner .pz-ad-checklist label {
+  display: flex;
+  gap: 10px;
+  min-height: 44px;
+  padding: 10px 12px;
+  border: 1px solid var(--ad-line);
+  border-radius: 14px;
+  cursor: pointer;
+}
+.pensa-planner .pz-ad-checklist li.is-done label > span {
+  color: var(--ad-muted);
+  text-decoration: line-through;
+}
+.pensa-planner .pz-ad-done-by {
+  display: block;
+  color: var(--ad-green);
+  font-size: 13px;
+  font-weight: 700;
+  text-decoration: none;
+}
+.pensa-planner .pz-ad-log,
+.pensa-planner .pz-ad-later-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 14px;
+}
+.pensa-planner .pz-ad-log time {
+  color: var(--ad-muted);
+  font-weight: 700;
+}
+.pensa-planner .pz-ad-resume {
+  border-color: #efcb7b;
+  background: #fff6df;
+}
+.pensa-planner .pz-ad-resume .pz-ad-kicker {
+  padding: 0;
+}
+.pensa-planner.pz-ad .pz-ad-tiles {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr));
+  gap: 14px;
+  margin-top: 12px;
+}
+.pensa-planner .pz-ad-tile-card {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 16px;
+  border: 1px solid var(--ad-line);
+  border-radius: 18px;
+  background: var(--ad-card);
+}
+.pensa-planner .pz-ad-tile-card h3 {
+  overflow-wrap: anywhere;
+}
+.pensa-planner .pz-ad-tile-card .pz-ad-row {
+  margin-top: auto;
+}
+.pensa-planner .pz-ad-tile-card.is-new {
+  padding: 0;
+  border: 2px dashed #b8c5db;
+  background: transparent;
+}
+.pensa-planner .pz-ad-tile-card.is-new button {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+  min-height: 160px;
+  padding: 16px;
+  border: 0;
+  border-radius: 16px;
+  background: transparent;
+  color: var(--ad-action-step);
+  text-align: left;
+  cursor: pointer;
+}
+.pensa-planner .pz-ad-tile-card.is-new span {
+  color: var(--ad-muted);
+}
+.pensa-planner .pz-ad-plan-line {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 14px;
+  font-weight: 700;
+}
+.pensa-planner .pz-ad-plan-line.is-done {
+  flex-direction: row;
+  align-items: center;
+  color: var(--ad-green);
+}
+.pensa-planner .pz-ad-plan-line.is-none {
+  color: var(--ad-muted);
+}
+.pensa-planner .pz-ad-gallery .pz-ad-title:focus {
+  outline: none;
+}
+
+/* Peças das laterais. */
+.pensa-planner p.pz-ad-text.is-empty {
+  color: #6b7590;
+}
+.pensa-planner .pz-ad-qs {
+  display: flex;
+  flex-direction: column;
+}
+.pensa-planner .pz-ad-q-text {
+  display: flex;
+  flex: 1 1 160px;
+  flex-direction: column;
+  min-width: 0;
+}
+.pensa-planner .pz-ad-q-text span {
+  color: var(--ad-muted);
+  font-size: 14px;
+}
+.pensa-planner .pz-ad-q-act {
+  margin-left: auto;
+}
+.pensa-planner .pz-ad-tip {
+  display: flex;
+  gap: 10px;
+  padding: 12px 14px;
+  border-radius: 14px;
+  background: #fff6df;
+}
+.pensa-planner .pz-ad-tip > svg {
+  flex: none;
+  color: #8a4b00;
+}
+.pensa-planner .pz-ad-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.pensa-planner .pz-ad-pills li {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding-left: 12px;
+  border-radius: 999px;
+  background: var(--ad-paper-2);
+  font-size: 14px;
+  font-weight: 700;
+}
+.pensa-planner .pz-ad-pills button {
+  display: inline-grid;
+  place-items: center;
+  width: 44px;
+  height: 36px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  cursor: pointer;
+}
+.pensa-planner .pz-ad-checks {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+.pensa-planner .pz-ad-checks label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  padding: 0 12px;
+  border: 1px solid var(--ad-line);
+  border-radius: 12px;
+  cursor: pointer;
+}
+.pensa-planner .pz-ad-checks input {
+  flex: none;
+  width: 20px;
+  height: 20px;
+  accent-color: var(--ad-action);
+}
+.pensa-planner .pz-ad-error-text {
+  color: var(--ad-red);
+  font-size: 14px;
+  font-weight: 700;
+}
+.pensa-planner .pz-ad-side-sum {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-top: auto;
+  padding-top: 12px;
+  border-top: 1px solid var(--ad-line);
+}
+.pensa-planner .pz-ad-side-sum .pz-ad-kicker {
+  padding: 0;
+}
+.pensa-planner .pz-ad-prefs {
+  width: 300px;
+}
+
+/* Telas estreitas: a lateral vira folha por cima da mesa; o rodapé quebra e a ação ocupa a linha. */
+.pensa-planner .pz-ad-list .pz-ad-grip {
+  display: none;
+}
+@container (max-width: 900px) {
+  .pensa-planner .pz-ad-divider {
+    display: none;
+  }
+  .pensa-planner .pz-ad-body {
+    position: relative;
+  }
+  .pensa-planner .pz-ad-panel,
+  .pensa-planner .pz-ad-side {
+    position: absolute;
+    inset: 0 0 0 auto;
+    z-index: 20;
+    width: min(380px, 100%);
+    box-shadow: -12px 0 40px rgb(14 27 61 / 0.16);
+  }
+  .pensa-planner .pz-ad-cols,
+  .pensa-planner .pz-ad-flow-body.pz-ad-cols {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@container (max-width: 640px) {
+  .pensa-planner .pz-ad-top,
+  .pensa-planner .pz-ad-bar,
+  .pensa-planner .pz-ad-foot,
+  .pensa-planner .pz-ad-planbar,
+  .pensa-planner .pz-ad-flow-foot {
+    padding-right: 12px;
+    padding-left: 12px;
+  }
+  /* Os rótulos das ferramentas, do "Ver como" e dos botões do cabeçalho ficam só para o leitor de tela. */
+  .pensa-planner .pz-ad-tb-label,
+  .pensa-planner .pz-ad-util > span {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+  .pensa-planner .pz-ad-bar {
+    gap: 2px;
+  }
+  .pensa-planner .pz-ad-bar .pz-ad-tb:has(> .pz-ad-tb-label) {
+    padding: 0;
+    justify-content: center;
+  }
+  .pensa-planner .pz-ad-foot {
+    gap: 8px;
+  }
+  .pensa-planner .pz-ad-foot-start {
+    gap: 8px;
+  }
+  .pensa-planner .pz-ad-tool {
+    font-size: 20px;
+  }
+  .pensa-planner .pz-ad-bar-group.is-end {
+    margin-left: 0;
+  }
+  .pensa-planner .pz-ad-foot-end,
+  .pensa-planner .pz-ad-foot-end .pz-ad-go,
+  .pensa-planner .pz-ad-flow-foot .pz-ad-go {
+    width: 100%;
+    margin-left: 0;
+  }
+  .pensa-planner .pz-ad-flow-body {
+    padding: 14px 12px;
+  }
+  .pensa-planner .pz-ad-planbar-end {
+    margin-left: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pensa-planner .pz-ad-switch::after {
+    transition: none;
+  }
+}
+.pensa-planner.pz-ad.is-less-motion :where(*) {
+  transition: none;
+  animation: none;
+}

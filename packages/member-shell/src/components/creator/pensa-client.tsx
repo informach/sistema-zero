@@ -274,6 +274,13 @@ export function PensaClient({
                   initialHelpMissionId={initialHelpMissionId}
                   onWorkspaceChange={setWorkspaceActive}
                 />
+              ) : audience === 'adult' ? (
+                <module.PensaAdultApp
+                  adapter={adapter}
+                  aiAllowed={aiAllowed}
+                  initialBoardId={initialBoardId}
+                  onWorkspaceChange={setWorkspaceActive}
+                />
               ) : (
                 <module.PensaBoardApp
                   adapter={adapter}
