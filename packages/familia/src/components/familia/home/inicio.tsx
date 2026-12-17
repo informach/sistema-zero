@@ -266,8 +266,7 @@ function MinhaLista({ home }: { home: HomeData }) {
       />
       {capas.length ? (
         <CapasDeCurso
-          capas={capas.map((capa) => ({ ...capa, salvo: false }))}
-          nota={() => 'Salvo na sua lista'}
+          capas={capas}
           tons={['sz-parte-aprender', 'sz-parte-conta', 'sz-parte-familia']}
           faixa
         />

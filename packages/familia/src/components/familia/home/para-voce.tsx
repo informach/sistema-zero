@@ -1,18 +1,21 @@
 import Link from 'next/link'
 import type { ReactNode } from 'react'
+import { CapaCheia } from '@/components/familia/capa-cheia'
 import { cn } from '@/lib/cn'
 import { FAMILIA_ROUTES } from '@/lib/familia-routes'
 import type { CapaDeCurso } from '@/lib/inicio'
+import { MarcadorDaCapa } from './marcador-da-capa'
 
 /** O tom de cada capa, na ordem (as pranchas alternam as cores das partes). */
 const TONS = ['sz-parte-comunidade', 'sz-parte-criar', 'sz-parte-aprender'] as const
 
 /**
- * As capas de curso da mesa (pranchas Inicio, InicioSemCurso e InicioSemCrianca): o bloco na cor
- * da parte com "N aulas" e o título; embaixo, "Na sua lista" quando o curso está salvo. ⚠️ O
- * catálogo não traz quem apresenta o curso: a linha "com <pessoa>" da prancha só aparece quando
- * houver o dado. Com `faixa` (o "Para você" do celular, prancha InicioCelularEmDia), abaixo de
- * 768 px as capas passam para o lado numa faixa que rola, e o "na sua lista" sobe para a capa.
+ * As capas de curso do Início ("Para você", "Escolha o seu próximo curso" e "Minha lista"). Desde
+ * 17/12/2026 (pedido da dona, o mesmo do Aprender) são a `CapaCheia`: a ilustração no cartão
+ * inteiro, "N aulas" na pílula, o título embaixo e o marcador da "Minha lista" por cima do canto
+ * (cheio quando o curso está salvo; o "Na sua lista" escrito saiu). ⚠️ O catálogo não traz quem
+ * apresenta o curso: a linha pequena é só a `nota`. Com `faixa` (o "Para você" do celular, prancha
+ * InicioCelularEmDia), abaixo de 768 px as capas passam para o lado numa faixa que rola.
  */
 export function CapasDeCurso({
   capas,
@@ -30,65 +33,34 @@ export function CapasDeCurso({
   return (
     <ul
       className={cn(
-        'grid grid-cols-[repeat(auto-fill,minmax(min(10.5rem,100%),1fr))] gap-4',
+        'm-0 grid list-none grid-cols-[repeat(auto-fill,minmax(min(10.5rem,100%),1fr))] gap-4 p-0',
         faixa &&
           'max-md:-mr-[0.8rem] max-md:flex max-md:gap-3 max-md:overflow-x-auto max-md:pr-[0.8rem]',
       )}
     >
-      {capas.map((capa, index) => {
-        const extra = [nota?.(capa, index), capa.salvo ? 'Na sua lista' : null].filter(Boolean)
-        const aulas = capa.aulas ? `${capa.aulas} ${capa.aulas === 1 ? 'aula' : 'aulas'}` : null
-        return (
-          <li
-            key={capa.courseId}
-            className={cn('flex', faixa && 'max-md:w-[11.1rem] max-md:flex-none')}
-          >
-            <Link
-              href={capa.href}
-              prefetch={false}
-              className={cn(
-                'sz-card flex w-full flex-col gap-2.5 p-2.5 text-foreground hover:border-(--linha-forte)',
-                faixa && 'max-md:border-0 max-md:bg-transparent max-md:p-0 max-md:shadow-none',
-              )}
-            >
-              <div
-                className={cn(
-                  'sz-capa',
-                  tons[index % tons.length],
-                  faixa && 'max-md:min-h-[6.7rem] max-md:rounded-[14px] max-md:p-3.5',
-                )}
-              >
-                {capa.coverImageUrl ? <img src={capa.coverImageUrl} alt="" loading="lazy" /> : null}
-                {aulas || (faixa && capa.salvo) ? (
-                  <span className="sz-kicker">
-                    {aulas}
-                    {faixa && capa.salvo ? (
-                      <span className="md:hidden">
-                        {aulas ? ' · na sua lista' : 'Na sua lista'}
-                      </span>
-                    ) : null}
-                  </span>
-                ) : (
-                  <span />
-                )}
-                <h3 className="sz-h3 [overflow-wrap:anywhere] max-md:text-[0.95rem]">
-                  {capa.title}
-                </h3>
-              </div>
-              {extra.length ? (
-                <span
-                  className={cn(
-                    'px-1.5 pb-1.5 text-[0.85rem] text-muted-foreground',
-                    faixa && 'max-md:hidden',
-                  )}
-                >
-                  {extra.join(' · ')}
-                </span>
-              ) : null}
-            </Link>
-          </li>
-        )
-      })}
+      {capas.map((capa, index) => (
+        <li
+          key={capa.courseId}
+          className={cn('flex min-w-0', faixa && 'max-md:w-[11.1rem] max-md:flex-none')}
+        >
+          <CapaCheia
+            href={capa.href}
+            titulo={capa.title}
+            capaUrl={capa.coverImageUrl}
+            aulas={capa.aulas ? `${capa.aulas} ${capa.aulas === 1 ? 'aula' : 'aulas'}` : null}
+            linha={nota?.(capa, index) ?? null}
+            tom={tons[index % tons.length] ?? TONS[0]}
+            faixa={faixa}
+            marcador={
+              <MarcadorDaCapa
+                courseSlug={capa.courseSlug}
+                courseTitle={capa.title}
+                salvo={capa.salvo}
+              />
+            }
+          />
+        </li>
+      ))}
     </ul>
   )
 }
