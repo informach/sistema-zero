@@ -1,7 +1,404 @@
-import type { FaiscaCatalogActivity } from './catalog'
+import type { FaiscaCatalogActivity, FaiscaCatalogRound } from './catalog'
+import { EXPLORADOR_AVANCADO_STOPS } from './explorador-avancado'
+import type { FaiscaCardOption, FaiscaGameConfig, FaiscaGameSolution } from './schemas'
 
 /**
  * Catálogo editorial do Explorador · Avançado, acampamento 3 (com as soluções). Uso exclusivo do
  * gerador de manifesto, dos testes e da prévia local: nunca importe em código do navegador.
+ *
+ * Jogos V09–V12 dos protótipos do canvas “Matemática · Explorador · Avançado” (`V09-Triplo`,
+ * `V10-Praca`, `V11-Metade`, `V12-Toques`): falas, dicas, números, porquês e os três cartões de
+ * razão de lá (o `prompt` é a fala do Zappy na rodada; a dica, a do protótipo).
  */
-export const EXPLORADOR_V3_ACTIVITIES: readonly FaiscaCatalogActivity[] = []
+const round = (
+  prompt: string,
+  hint: string,
+  config: FaiscaGameConfig,
+  solution: FaiscaGameSolution,
+): FaiscaCatalogRound => ({ prompt, hints: [hint], config, solution })
+
+const numbers = (...values: number[]): FaiscaCardOption[] =>
+  values.map((value) => ({ kind: 'numero', value }))
+
+/** O que vem da trilha pública: título, habilidade, acampamento e o texto para a família. */
+const stop = (number: number) => {
+  const item = EXPLORADOR_AVANCADO_STOPS.find((entry) => entry.number === number)
+  if (!item?.skill || !item.home) throw new Error(`Parada ausente: ${number}`)
+  return { number, title: item.title, skill: item.skill, island: item.island, home: item.home }
+}
+
+export const EXPLORADOR_V3_ACTIVITIES: readonly FaiscaCatalogActivity[] = [
+  {
+    ...stop(9),
+    slug: 'o-triplo-e-a-troca',
+    rounds: [
+      round(
+        'O Dedé tem sempre o triplo. A Debinha diz: passar 5 sempre deixa iguais. Vale sempre?',
+        'Teste 4 no pote da Debinha. Depois procure o que dá certo.',
+        {
+          mechanic: 'triplo',
+          stage: 'objeto',
+          passa: 5,
+          inicio: 2,
+          teste: 4,
+          placa: {
+            quem: 'debinha',
+            texto: 'se um pote tem o triplo do outro, passar 5 sempre deixa iguais.',
+            sim: 'Vale sempre',
+            nao: 'Não vale',
+          },
+        },
+        {
+          mechanic: 'triplo',
+          agree: 'Será? Ponha 4 no pote da Debinha e passe 5.',
+          explanation: 'Só com 5 e 15: ficam 10 e 10. Com outros números, não!',
+        },
+      ),
+      round(
+        'A Debinha tem 1 barra. O Dedé tem o triplo: 3 barras. Passe uma barra do Dedé para a Debinha.',
+        'Passar uma barra deixa iguais. Quanto vale a barra?',
+        {
+          mechanic: 'triplo',
+          stage: 'desenho',
+          passa: 6,
+          cartas: [6, 12, 18, 3],
+          cartasDede: [18, 12, 9, 6],
+        },
+        {
+          mechanic: 'triplo',
+          whys: [
+            { value: 12, text: '12 é o que cada um fica no fim.' },
+            { value: 18, text: '18 é o Dedé.' },
+            { value: 3, text: 'Passar 6 é passar uma barra inteira: a barra vale 6.' },
+          ],
+          whysDede: [
+            { value: 12, text: '12 é o fim. O Dedé tinha 3 barras.' },
+            { value: 9, text: 'O Dedé tem 3 barras de 6.' },
+            { value: 6, text: '6 é a Debinha. O Dedé tinha 3 barras de 6.' },
+          ],
+          explanation:
+            'Debinha 6, Dedé 18. Passando 6, ficam 12 e 12. Vale para qualquer número que passar!',
+        },
+      ),
+      round(
+        'Um pote tem o triplo do outro. Passando 2 do maior ao menor, ficam iguais. Quantas havia no maior?',
+        'O menor é uma barra. O que passa é do tamanho dela.',
+        {
+          mechanic: 'triplo',
+          stage: 'brinquedo',
+          passa: 2,
+          inicio: 1,
+          card: {
+            options: numbers(2, 4, 6, 8, 3),
+            toyPrompt: 'Mude o pote da Debinha e toque em Passar 2. Ache quando ficam iguais.',
+          },
+        },
+        {
+          mechanic: 'triplo',
+          explanation: 'Isso! A barra vale 2. O maior tinha 3 barras: 6.',
+          card: {
+            answer: 2,
+            reasons: [
+              '2 é o menor: a barra vale 2.',
+              '4 é o que cada um fica no fim.',
+              '',
+              'O maior tem 3 barras de 2.',
+              '3 é quantas barras o maior tem.',
+            ],
+          },
+        },
+      ),
+    ],
+  },
+  {
+    ...stop(10),
+    slug: 'caminhos-que-passam-pela-praca',
+    rounds: [
+      round(
+        'Só para a direita ou para cima. Ache todos os caminhos da casa à escola que passam pela praça.',
+        'Primeiro chegue à praça por um lado. Depois saia pelos dois.',
+        {
+          mechanic: 'praca',
+          stage: 'objeto',
+          cols: 2,
+          rows: 2,
+          praca: [1, 1],
+          porque: {
+            pergunta: 'Por que são 4?',
+            itens: [
+              '2 + 2',
+              '2 jeitos até a praça; 2 depois de cada',
+              'Porque a praça fica no meio',
+            ],
+          },
+        },
+        {
+          mechanic: 'praca',
+          porque: {
+            certo: 1,
+            falas: [
+              'Somar não: cada começo vai com cada fim.',
+              'Cada jeito de chegar combina com cada jeito de sair: 2 e 2 dão 4.',
+              'Mude a praça de lugar e o número muda. O que conta são os jeitos.',
+            ],
+          },
+          explanation: 'Dois jeitos de chegar à praça, dois de sair: 4 caminhos.',
+        },
+      ),
+      round(
+        'As esquinas da borda já têm 1. Toque nas outras: cada uma soma a de baixo com a da esquerda.',
+        'Cada esquina soma a de baixo com a da esquerda.',
+        {
+          mechanic: 'praca',
+          stage: 'desenho',
+          cols: 4,
+          rows: 2,
+          praca: [3, 1],
+          cartas: [7, 8, 15, 6],
+        },
+        {
+          mechanic: 'praca',
+          whys: [
+            { value: 8, text: '8 são os que passam pela praça. A pergunta é os que evitam.' },
+            { value: 15, text: '15 são todos os caminhos.' },
+            { value: 6, text: 'Passam 8: os 4 jeitos de chegar combinam com os 2 de sair.' },
+          ],
+          explanation: 'Passam 4 × 2 = 8. Todos são 15. Evitam 15 − 8 = 7.',
+        },
+      ),
+      round(
+        'Malha 3 por 2, só para a direita ou para cima: quantos caminhos da casa à escola passam pela praça?',
+        'Conte os jeitos de chegar à praça e os jeitos de sair.',
+        {
+          mechanic: 'praca',
+          stage: 'brinquedo',
+          cols: 3,
+          rows: 2,
+          praca: [2, 1],
+          card: {
+            options: numbers(6, 10, 4, 5, 3),
+            toyPrompt: 'Toque em Só pela praça. Depois toque nas esquinas até a escola.',
+          },
+        },
+        {
+          mechanic: 'praca',
+          explanation: 'Isso! 3 jeitos de chegar à praça e 2 de sair: 6.',
+          card: {
+            answer: 0,
+            reasons: [
+              '',
+              '10 são todos os caminhos.',
+              '4 são os que evitam a praça.',
+              'Não é 3 + 2: cada jeito de chegar vai com cada jeito de sair.',
+              '3 são só os jeitos de chegar à praça.',
+            ],
+          },
+        },
+      ),
+    ],
+  },
+  {
+    ...stop(11),
+    slug: 'metade-do-retangulo',
+    rounds: [
+      round(
+        'Um retângulo de 4 por 3. Toque nele para contar os quadradinhos. Depois corte na diagonal.',
+        'Corte e ponha um triângulo em cima do outro.',
+        {
+          mechanic: 'metade',
+          stage: 'objeto',
+          base: 4,
+          altura: 3,
+          cartas: [6, 12, 7, 3],
+          porque: {
+            pergunta: 'Por que é a metade?',
+            itens: [
+              'Porque o triângulo tem 3 lados',
+              'Porque eu contei 6 quadradinhos inteiros',
+              'Dois triângulos iguais formam o retângulo',
+            ],
+          },
+        },
+        {
+          mechanic: 'metade',
+          whys: [
+            { value: 12, text: '12 é o retângulo inteiro.' },
+            { value: 7, text: 'Os pedaços cortados juntam: dá 6.' },
+            { value: 3, text: '3 é a altura.' },
+          ],
+          porque: {
+            certo: 2,
+            falas: [
+              'Não é o número de lados. É que dois iguais fecham o retângulo.',
+              'Há quadradinhos cortados no meio. Por isso o encaixe prova.',
+              'Dois iguais fazem o retângulo de 12: cada um tem 6.',
+            ],
+          },
+          explanation: 'Dois triângulos iguais fazem o retângulo de 12: cada um tem 6.',
+        },
+      ),
+      round(
+        'Mesma base e mesma altura do retângulo. O Dedé diz: esse torto tem área diferente. Vale sempre?',
+        'Corte o retângulo em dois pela linha da ponta.',
+        {
+          mechanic: 'metade',
+          stage: 'desenho',
+          base: 4,
+          altura: 3,
+          ponta: 1,
+          placa: {
+            quem: 'dede',
+            texto: 'esse triângulo torto tem área diferente, porque é torto.',
+            sim: 'Vale sempre',
+            nao: 'Não vale',
+          },
+          cartas: [6, 12, 4, 9],
+        },
+        {
+          mechanic: 'metade',
+          agree: 'Será? Corte o retângulo na linha da ponta.',
+          whys: [
+            { value: 12, text: '12 é o retângulo todo.' },
+            { value: 4, text: 'Some as duas metades: 1 e meio mais 4 e meio.' },
+            { value: 9, text: '9 é só o retângulo da direita.' },
+          ],
+          explanation: 'Cada pedaço é metade do seu retângulo: o torto também tem 6!',
+        },
+      ),
+      round(
+        'Um retângulo tem 20 quadradinhos. Com a mesma base e altura, qual é a área do triângulo?',
+        'O triângulo é a metade do retângulo.',
+        {
+          mechanic: 'metade',
+          stage: 'brinquedo',
+          base: 5,
+          altura: 4,
+          ponta: 3,
+          card: {
+            options: numbers(20, 40, 10, 5, 15),
+            toyPrompt: 'Corte na linha da ponta e vire os dois pedaços de fora.',
+          },
+        },
+        {
+          mechanic: 'metade',
+          explanation: 'Isso! Mesma base e mesma altura: metade de 20, 10.',
+          card: {
+            answer: 2,
+            reasons: [
+              'Esse é o retângulo inteiro.',
+              'Dobrou. O triângulo é a metade.',
+              '',
+              'Cinco seria um quarto.',
+              'Não é tirar 5: é a metade de 20.',
+            ],
+          },
+        },
+      ),
+    ],
+  },
+  {
+    ...stop(12),
+    slug: 'toques-e-intervalos',
+    rounds: [
+      round(
+        'O sinal toca 7 vezes, de 3 em 3 segundos. O Dedé diz: 7 vezes 3, 21 segundos. Vale sempre?',
+        'Conte os espaços entre os toques, não os toques.',
+        {
+          mechanic: 'toques',
+          stage: 'objeto',
+          toques: 7,
+          segundos: 3,
+          placa: {
+            quem: 'dede',
+            texto: 'é só fazer 7 vezes 3. Passam 21 segundos.',
+            sim: 'Vale sempre',
+            nao: 'Não vale',
+          },
+          cartas: [18, 21, 24, 15],
+          porque: {
+            pergunta: 'Por que não é 7 vezes 3?',
+            itens: [
+              'Entre 7 toques há 6 intervalos',
+              'Porque o último toque é mais curto',
+              'Porque 3 segundos é pouco',
+            ],
+          },
+        },
+        {
+          mechanic: 'toques',
+          agree: 'Será? Toque o sino 7 vezes.',
+          whys: [
+            { value: 21, text: 'Esse é o do Dedé: ele contou um intervalo a mais.' },
+            { value: 24, text: 'Contou 8 intervalos: entre 7 toques há 6.' },
+            { value: 15, text: 'Faltou um intervalo: são 6.' },
+          ],
+          porque: {
+            certo: 0,
+            falas: [
+              'Seis intervalos de 3 segundos: 18.',
+              'Todos os toques são iguais. Conte os intervalos.',
+              'Com 10 segundos também seria 6 intervalos.',
+            ],
+          },
+          explanation: 'Entre 7 toques há 6 intervalos: 6 vezes 3, 18 segundos.',
+        },
+      ),
+      round(
+        'Toque em cada linha da tabela: quantos intervalos há entre os toques?',
+        'Compare os números de cada linha da tabela.',
+        {
+          mechanic: 'toques',
+          stage: 'desenho',
+          toques: 8,
+          segundos: 4,
+          linhas: [2, 3, 4, 5],
+          longe: 100,
+          cartasLonge: [99, 100, 101, 50],
+          cartas: [28, 32, 36, 12],
+        },
+        {
+          mechanic: 'toques',
+          whysLonge: [
+            { value: 100, text: 'Olhe a tabela: os intervalos são sempre um a menos.' },
+            { value: 101, text: 'Um a mais não: um a menos.' },
+            { value: 50, text: 'Não é a metade: é um a menos.' },
+          ],
+          whys: [
+            { value: 32, text: '8 × 4 conta um intervalo a mais.' },
+            { value: 36, text: 'Contou 9 intervalos.' },
+            { value: 12, text: 'Somou 8 e 4.' },
+          ],
+          explanation: '7 intervalos de 4 segundos: 28.',
+        },
+      ),
+      round(
+        'Um sinal toca 5 vezes, de 6 em 6 segundos. Quanto tempo passa do primeiro ao último toque?',
+        'Conte os intervalos entre 5 toques.',
+        {
+          mechanic: 'toques',
+          stage: 'brinquedo',
+          toques: 5,
+          segundos: 6,
+          card: {
+            options: numbers(30, 24, 36, 11, 6),
+            toyPrompt: 'Toque o sino 5 vezes e veja os intervalos de 6 segundos.',
+          },
+        },
+        {
+          mechanic: 'toques',
+          explanation: 'Isso! Entre 5 toques há 4 intervalos: 24 segundos.',
+          card: {
+            answer: 1,
+            reasons: [
+              '5 × 6 conta um intervalo a mais: entre 5 toques há 4.',
+              '',
+              'Contou 6 intervalos. São 4.',
+              'Somou 5 e 6.',
+              '6 é um intervalo só.',
+            ],
+          },
+        },
+      ),
+    ],
+  },
+]
