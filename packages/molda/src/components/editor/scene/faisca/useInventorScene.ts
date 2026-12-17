@@ -1037,14 +1037,14 @@ export function useInventorScene({
     }
   }, [painel, document])
   const baixarEditavel = () => {
-    if (backup()) setPhrase(say.file.json(`${arquivo}.molda.json`))
+    if (backup()) setPhrase(say.file.json)
   }
   const baixarGlb = async () => {
     try {
       const result = await exportGlb(editor.getState().savedAsset)
       const blob = result.ok ? dataUrlBlob(result.asset.dataUrl, 'model/gltf-binary') : null
       if (blob && triggerDownload(blob, `${arquivo}.glb`, 'model/gltf-binary')) {
-        setPhrase(say.file.glb(`${arquivo}.glb`))
+        setPhrase(say.file.glb)
         return
       }
     } catch {

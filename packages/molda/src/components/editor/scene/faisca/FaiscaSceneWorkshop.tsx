@@ -142,7 +142,7 @@ import {
   InventorStageTop,
   InventorViewBar,
 } from './InventorSceneParts'
-import { INVENTOR_PIECES } from './inventorScene'
+import { INVENTOR_PIECES, inventorArquivo } from './inventorScene'
 import { useConstrutorScene } from './useConstrutorScene'
 import { useInventorScene } from './useInventorScene'
 
@@ -499,7 +499,7 @@ export function FaiscaSceneWorkshop({
       if (
         !triggerDownload(
           JSON.stringify(sceneToJson(snapshot)),
-          `${snapshot.id}.molda.json`,
+          `${inventor ? inventorArquivo(snapshot.name) : snapshot.id}.molda.json`,
           'application/json',
         )
       )
