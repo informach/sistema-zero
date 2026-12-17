@@ -13,40 +13,104 @@
       "plannedVideo": "Título: Veja uma possibilidade\n\nFala integral e direção visual no roteiro 05-formas.roteiro.md, Parte 2."
     },
     {
-      "key": "verificacao",
+      "key": "faca-voce",
       "content": {
-        "kind": "quiz",
-        "passingScore": 100,
-        "questions": [
-          {
-            "id": "q1",
-            "prompt": "Quantos lados retos tem um triângulo?",
-            "choices": [
-              {
-                "id": "a",
-                "label": "3.0"
-              },
-              {
-                "id": "b",
-                "label": "4.0"
-              },
-              {
-                "id": "c",
-                "label": "5.0"
-              },
-              {
-                "id": "d",
-                "label": "6.0"
-              },
-              {
-                "id": "e",
-                "label": "7.0"
+        "kind": "interactive",
+        "title": "Faça você",
+        "instructions": "Agora é a sua vez: faça como no vídeo e depois um caso novo.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "No vídeo: vire a ponta do triângulo para outro lado. Ele continua com três lados retos e três cantos.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Toque em cada lado do triângulo. Vamos contar!",
+                "hints": [
+                  "Toque em cada lado reto do triângulo. Conte junto.",
+                  "Depois de contar, aperte Girar.",
+                  "Girar não muda os lados. Se quiser, conte de novo."
+                ],
+                "config": {
+                  "mechanic": "aula_gira",
+                  "momento": 1,
+                  "pontos": [[60, 320], [366, 320], [150, 70]],
+                  "cartas": [2, 3, 4]
+                },
+                "solution": {
+                  "mechanic": "aula_gira",
+                  "lados": 3,
+                  "explanation": "Girou e continua com três lados. Ainda é um triângulo!"
+                }
               }
-            ],
-            "correctChoiceIds": ["a"],
-            "explanation": "Um triângulo é formado por três lados retos."
-          }
-        ]
+            },
+            {
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "No vídeo: gire um quadrado e passe o dedo pelos quatro lados. Girar não muda os lados.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Toque em todos os triângulos, até os que viraram.",
+                "hints": [
+                  "Conte os lados de cada figura. Triângulo tem três.",
+                  "Ponta para cima, para baixo ou deitado: todos têm três lados."
+                ],
+                "config": {
+                  "mechanic": "aula_gira",
+                  "momento": 2,
+                  "figuras": [
+                    {
+                      "forma": "triangulo",
+                      "nome": "triângulo de ponta para cima",
+                      "cor": "laranja",
+                      "pontos": [[100, 14], [186, 166], [14, 166]]
+                    },
+                    {
+                      "forma": "quadrado",
+                      "nome": "quadrado girado",
+                      "cor": "azul",
+                      "pontos": [[100, 8], [184, 90], [100, 172], [16, 90]]
+                    },
+                    {
+                      "forma": "circulo",
+                      "nome": "círculo",
+                      "cor": "rosa"
+                    },
+                    {
+                      "forma": "retangulo",
+                      "nome": "retângulo",
+                      "cor": "ciano",
+                      "pontos": [[8, 44], [192, 44], [192, 136], [8, 136]]
+                    },
+                    {
+                      "forma": "triangulo",
+                      "nome": "triângulo deitado",
+                      "cor": "roxo",
+                      "pontos": [[22, 14], [22, 166], [190, 104]]
+                    },
+                    {
+                      "forma": "triangulo",
+                      "nome": "triângulo de ponta para baixo",
+                      "cor": "verde",
+                      "pontos": [[14, 20], [186, 20], [116, 170]]
+                    }
+                  ]
+                },
+                "solution": {
+                  "mechanic": "aula_gira",
+                  "triangulos": [0, 4, 5],
+                  "explanation": "Você achou os três triângulos, até os que viraram! Aula feita!"
+                }
+              }
+            }
+          ]
+        }
       }
     }
   ],
@@ -80,18 +144,19 @@
       }
     },
     {
-      "key": "revisao",
-      "title": "Uma resposta para conferir",
-      "objective": "Aplicar a ideia num caso novo.",
-      "intent": "explanation",
-      "blockKeys": ["verificacao"],
+      "key": "faca-voce",
+      "title": "Faça você",
+      "objective": "Mostrar a relação por uma escolha, construção ou previsão.",
+      "intent": "application",
+      "blockKeys": ["faca-voce"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
       "completion": {
         "version": 1,
-        "blockIds": []
+        "blockIds": ["faca-voce"]
       }
     }
-  ]
+  ],
+  "retireBlockKeys": ["verificacao"]
 }

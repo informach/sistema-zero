@@ -380,6 +380,24 @@ export function LearningBuilder({
 
       {avisoDaTroca}
       {a.type === 'project-play' && <ProjectPlayEditor value={a} onChange={activity} />}
+      {a.type === 'faisca-game' && (
+        // O jogo da Faísca vem do manifesto do curso (seção "Faça você"): cada momento é uma rodada
+        // do motor das bibliotecas, com a solução. Para mudar, atualize o manifesto da aula.
+        <div className="space-y-2 rounded-xl bg-muted/40 p-4 text-sm">
+          <p className="font-semibold">Jogo da Faísca · {a.momentos.length} momentos</p>
+          <ol className="list-decimal space-y-1 pl-5">
+            {a.momentos.map((momento) => (
+              <li key={momento.key}>
+                <strong>{momento.title}</strong> ({momento.interaction.config.mechanic}):{' '}
+                {momento.interaction.prompt}
+              </li>
+            ))}
+          </ol>
+          <p className="text-muted-foreground">
+            Vem do manifesto do curso. Para mudar os momentos, atualize o manifesto da aula.
+          </p>
+        </div>
+      )}
 
       {cena && (
         <div className="space-y-4">
@@ -717,7 +735,7 @@ export function LearningBuilder({
       {/* A pergunta anexa vale para HTML e cena, não para o jogo pronto. Na cena ela é o terceiro
           tempo do ciclo (mexer, prever, enunciar a regra) e só aparece para a criança DEPOIS de a
           descoberta acontecer — antes disso, perguntar "por quê?" é pedir adivinhação. */}
-      {a.type !== 'project-play' && (
+      {a.type !== 'project-play' && a.type !== 'faisca-game' && (
         <label className="flex min-h-11 items-center gap-3">
           <input
             type="checkbox"

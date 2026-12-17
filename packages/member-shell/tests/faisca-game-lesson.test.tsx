@@ -1,0 +1,67 @@
+import { describe, expect, test } from 'bun:test'
+import { type InteractiveBlock, publicInteractiveBlock } from '@sistemazero/core/learning'
+import { renderToStaticMarkup } from 'react-dom/server'
+import { InteractiveLessonBlock } from '../src/components/learning-activity'
+
+/** O "Faça você" das aulas da Faísca: dois momentos do jogo da Faísca dentro da aula. */
+function rodada(start: number, options: number[], answer: number) {
+  return {
+    version: 1 as const,
+    kind: 'faisca_game' as const,
+    prompt: `Havia ${start} sapos. Quantos ficam?`,
+    hints: ['Conte os sapos do barco.'],
+    config: {
+      mechanic: 'barquinho' as const,
+      start,
+      moves: [{ dir: 'in' as const, count: 2 }],
+      options,
+    },
+    solution: { mechanic: 'barquinho' as const, answer, explanation: 'Gabarito secreto!' },
+  }
+}
+const completo: InteractiveBlock = {
+  kind: 'interactive',
+  title: 'Faça você',
+  instructions: 'Agora é a sua vez.',
+  hints: [],
+  required: true,
+  activity: {
+    type: 'faisca-game',
+    momentos: [
+      {
+        key: 'como-no-video',
+        title: 'Como no vídeo',
+        rever: 'Chegaram dois sapos.',
+        interaction: rodada(3, [4, 5, 6], 5),
+      },
+      { key: 'outro-caso', title: 'Agora outro caso', interaction: rodada(4, [5, 6, 7], 6) },
+    ],
+  },
+}
+function marcacao(content: unknown) {
+  return renderToStaticMarkup(
+    <InteractiveLessonBlock
+      block={{ id: 'faca', blockRevision: 'r1', kind: 'interactive', sortOrder: 0, content }}
+    />,
+  )
+}
+
+describe('o jogo da Faísca dentro da aula', () => {
+  test('mostra o primeiro momento com a barra dos dois momentos e o Rever', () => {
+    const html = marcacao(publicInteractiveBlock(completo))
+    expect(html).toContain('data-chip="faisca-game"')
+    expect(html).toContain('Faça você')
+    expect(html).toContain('Como no vídeo')
+    expect(html).toContain('Agora outro caso')
+    expect(html).toContain('Rever')
+    expect(html).toContain('data-momento="como-no-video"')
+    expect(html).toContain('Havia 3 sapos. Quantos ficam?')
+    // Sem o botão genérico de conferir: a rodada confere sozinha, como na biblioteca.
+    expect(html).not.toContain('Conferir minha descoberta')
+    expect(html).not.toContain('Gabarito secreto!')
+  })
+
+  test('o bloco com a solução não chega ao player', () => {
+    expect(marcacao(completo)).toContain('precisa de uma configuração válida')
+  })
+})

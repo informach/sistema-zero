@@ -1,4 +1,5 @@
 import { ValidationError } from '@sistemazero/core/errors'
+import type { FaiscaGameMomento } from '@sistemazero/core/learning'
 import {
   EXECUTION_COMPARES,
   EXECUTION_GAME_FIELDS,
@@ -712,6 +713,22 @@ export const InteractiveBlockSchema = t.Object({
           height: t.Number({ exclusiveMinimum: 0, maximum: 8192 }),
         }),
         { minItems: 0, maxItems: 12 },
+      ),
+    }),
+    t.Object({
+      type: t.Literal('faisca-game'),
+      // Cada rodada é do motor da Faísca: o domínio (`isFaiscaGameActivity`) confere a rodada
+      // inteira com o schema do motor; a borda só garante a forma e preserva o resto.
+      momentos: t.Array(
+        t.Object({
+          key: t.String({ minLength: 1, maxLength: 40 }),
+          title: t.String({ minLength: 1, maxLength: 60 }),
+          rever: t.Optional(t.String({ minLength: 1, maxLength: 600 })),
+          interaction: t.Unsafe<FaiscaGameMomento['interaction']>(
+            t.Record(t.String(), t.Unknown()),
+          ),
+        }),
+        { minItems: 1, maxItems: 3 },
       ),
     }),
   ]),

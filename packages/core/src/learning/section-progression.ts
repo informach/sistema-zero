@@ -638,10 +638,13 @@ export function sectionCompletionIssues(
       if (content.kind === 'interactive') {
         // A cena traz a própria sessão; o jogo pronto traz os alvos encontrados
         // (evidência de participação, não prova antitrapaça). HTML livre ainda
-        // exige uma pergunta corrigida pelo servidor.
+        // exige uma pergunta corrigida pelo servidor. O jogo da Faísca é conferido no servidor
+        // rodada a rodada (a solução fica na revisão).
         const atividadeObservavel =
           isInteractiveBlock(content) &&
-          (content.activity.type === 'experimentation' || content.activity.type === 'project-play')
+          (content.activity.type === 'experimentation' ||
+            content.activity.type === 'project-play' ||
+            content.activity.type === 'faisca-game')
         if (!isInteractiveBlock(content) || (!atividadeObservavel && !content.checkpoint))
           add(
             'Use uma exploração nativa ou jogo pronto com objetivo observável, ou uma resposta corrigida no servidor.',

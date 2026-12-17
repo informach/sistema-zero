@@ -226,6 +226,20 @@ export const MECANICA_ICONE: Readonly<Record<FaiscaGameMechanic, LucideIcon>> = 
   unidade: GlassWater,
   diasdatas: CalendarDays,
   perimetro: Frame,
+  // As experiências do "Faça você" das aulas do curso: não ficam na trilha da biblioteca, mas o
+  // mapa é total sobre as mecânicas.
+  aula_lugares: LayoutGrid,
+  aula_chegou: ShoppingBasket,
+  aula_iguais: ArrowLeftRight,
+  aula_bloco: Boxes,
+  aula_gira: RotateCw,
+  aula_passos: Footprints,
+  aula_montar: Shapes,
+  aula_fitas: Ruler,
+  aula_semente: CalendarDays,
+  aula_pistas: Search,
+  aula_sacola: ShoppingBag,
+  aula_pares: Users,
 }
 
 /** A mecânica, quando TODAS as etapas da variante são rodadas de jogo da Faísca; senão `null`. */

@@ -1,7 +1,6 @@
 import { createHash } from 'node:crypto'
 import { ValidationError } from '@sistemazero/core/errors'
 import {
-  evaluateLearning,
   type InteractiveBlock,
   isLearningAnswers,
   isLegacyMaterialLesson,
@@ -24,6 +23,7 @@ import {
   type SceneStart,
   sceneStart,
 } from '@sistemazero/core/learning/scene'
+import { evaluateLearningNoServidor } from '@sistemazero/core/learning/servidor'
 import type { LessonBlock, LessonWithContent } from '../course/course'
 import { LessonNotFoundError } from '../course/course.errors'
 import { LearningConflictError } from './learning.errors'
@@ -269,7 +269,7 @@ export function prepareLearningAttempt(
     revision: input.revision,
     answers,
     hintsUsed: input.hintsUsed,
-    result: evaluateLearning(block.content, answers),
+    result: evaluateLearningNoServidor(block.content, answers),
     createdAt: at.toISOString(),
   }
   return attempt

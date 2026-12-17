@@ -32,6 +32,7 @@ python docs/aulas-interativas/matematica-olimpica/producao/experiencias_nativas.
 python docs/aulas-interativas/matematica-olimpica/producao/simulados.py
 python docs/aulas-interativas/matematica-olimpica/producao/ilustracoes.py
 python docs/aulas-interativas/matematica-olimpica/producao/finalizar.py
+bun docs/aulas-interativas/matematica-olimpica/producao/faca-voce-faisca.ts
 python docs/aulas-interativas/matematica-olimpica/producao/diagramar.py
 bun docs/aulas-interativas/matematica-olimpica/producao/gerar-caderno.ts
 python docs/aulas-interativas/matematica-olimpica/producao/renderizar.py
@@ -39,6 +40,8 @@ python docs/aulas-interativas/matematica-olimpica/producao/word-canonico.py
 python docs/aulas-interativas/matematica-olimpica/producao/documentar.py
 python docs/aulas-interativas/matematica-olimpica/producao/formatar.py
 ```
+
+O `faca-voce-faisca.ts` põe nas 12 aulas da Faísca a seção "Faça você" (o jogo da Faísca com dois momentos: como no vídeo e outro caso, do catálogo `AULAS_FAISCA` do core) no lugar da pergunta de múltipla escolha. Com `--check`, só confere.
 
 As capas ilustradas já estão no pacote; a reprodução não gera novas imagens nem substitui personagens automaticamente. O estágio `diagramar.py` organiza o conteúdo, e o estágio `gerar-caderno.ts` aplica as peças visuais oficiais. A renderização mede e pagina no navegador antes de salvar o PDF. O Word usa essa paginação e é conferido novamente no Word.
 

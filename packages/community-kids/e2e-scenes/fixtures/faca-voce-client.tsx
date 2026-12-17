@@ -1,0 +1,95 @@
+import { AULAS_FAISCA, MOMENTOS_FAISCA } from '@sistemazero/core/activity-games/aulas-faisca'
+import {
+  type InteractiveBlock,
+  type LearningAnswers,
+  type LearningResult,
+  publicInteractiveBlock,
+} from '@sistemazero/core/learning'
+// Fixture de teste: a conferência real (a do servidor) roda aqui no lugar da API.
+import { evaluateLearningNoServidor } from '@sistemazero/core/learning/servidor'
+import { InteractiveLessonBlock } from '@sistemazero/member-shell/components/learning-activity'
+import { LessonCopyProvider } from '@sistemazero/member-shell/components/lesson-copy-context'
+import { LessonPreviewProvider } from '@sistemazero/member-shell/components/lesson-preview-context'
+import { KIDS_LESSON_COPY } from '@sistemazero/member-shell/lib/lesson-copy-kids'
+import { useState } from 'react'
+import { createRoot } from 'react-dom/client'
+
+/**
+ * O "Faça você" de uma aula da Faísca (`?aula=1…12`), com o player e o CSS reais do Kids e a
+ * conferência do core no lugar do servidor. Sem login, backend nem dados de alunos.
+ */
+const aula = Number(new URLSearchParams(location.search).get('aula') ?? '1')
+const momentos = AULAS_FAISCA[aula]
+if (!momentos) throw new Error(`Aula ${aula} sem "Faça você"`)
+const content: InteractiveBlock = {
+  kind: 'interactive',
+  title: 'Faça você',
+  instructions: 'Agora é a sua vez: faça como no vídeo e depois um caso novo.',
+  hints: [],
+  required: true,
+  activity: {
+    type: 'faisca-game',
+    momentos: momentos.map((momento, i) => ({
+      key: MOMENTOS_FAISCA[i]?.key ?? `m${i}`,
+      title: MOMENTOS_FAISCA[i]?.title ?? `Momento ${i + 1}`,
+      rever: momento.rever,
+      interaction: {
+        version: 1,
+        kind: 'faisca_game',
+        prompt: momento.prompt,
+        hints: [...momento.hints],
+        config: momento.config,
+        solution: momento.solution,
+      },
+    })),
+  },
+}
+const root = document.getElementById('root')
+if (!root) throw new Error('Raiz ausente')
+
+function FacaVoceFixture() {
+  const [answers, setAnswers] = useState<Record<string, LearningAnswers>>({})
+  const [results, setResults] = useState<Record<string, LearningResult>>({})
+  const [outcome, setOutcome] = useState('Aguardando')
+  return (
+    <main data-sz-faixa="faisca" className="sz-lesson-sections mx-auto max-w-5xl p-4">
+      <LessonPreviewProvider
+        value={{
+          answers,
+          hintsUsed: {},
+          results,
+          workspaces: {},
+          onWorkspaceChange: () => {},
+          onProjectCheck: async () => '',
+          onChange: (id, next) => setAnswers((current) => ({ ...current, [id]: next })),
+          onQuiz: async () => {},
+          onAttempt: async (id, block, submitted) => {
+            const result = evaluateLearningNoServidor(block, submitted)
+            setResults((current) => ({ ...current, [id]: result }))
+            setOutcome(result.passed ? 'Aula concluída' : `Momento ${result.momento?.result}`)
+            return result
+          },
+        }}
+      >
+        <div className="sz-lesson-block">
+          <InteractiveLessonBlock
+            block={{
+              id: 'faca-voce',
+              kind: 'interactive',
+              sortOrder: 0,
+              content: publicInteractiveBlock(content),
+            }}
+            previewContent={content}
+          />
+        </div>
+      </LessonPreviewProvider>
+      <output aria-label="Resultado da aula">{outcome}</output>
+    </main>
+  )
+}
+
+createRoot(root).render(
+  <LessonCopyProvider value={KIDS_LESSON_COPY}>
+    <FacaVoceFixture />
+  </LessonCopyProvider>,
+)

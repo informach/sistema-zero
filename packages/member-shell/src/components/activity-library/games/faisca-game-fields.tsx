@@ -4,6 +4,7 @@ import {
   type ActivityFaiscaGameState,
   type FaiscaGameConfig,
   type FaiscaGamePlay,
+  isAulaFaiscaMechanic,
   isExploradorGame,
 } from '@sistemazero/core/activity-games'
 import { faiscaAvGame } from './av-jogos'
@@ -105,7 +106,9 @@ export function FaiscaGameFields({
   const explorador = exploradorGame(config, play, common)
   if (explorador !== undefined)
     return (
-      <FaiscaAlgarismos.Provider value={isExploradorGame(config)}>
+      <FaiscaAlgarismos.Provider
+        value={isExploradorGame(config) && !isAulaFaiscaMechanic(config.mechanic)}
+      >
         {explorador}
       </FaiscaAlgarismos.Provider>
     )
