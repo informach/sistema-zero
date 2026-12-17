@@ -225,7 +225,10 @@ test('versões: o "por quê" e os grupos no retrato; voltar a uma versão não a
   expect(read.versions?.[0]?.why).toBe('O verde sumia no gramado.')
   expect(read.schema).toBe(PINTA_VECTOR_INVENTOR_SCHEMA)
   // Voltar: os grupos voltam do retrato; o plano, o registro e os créditos ficam.
-  const mudado = { ...(salvo as VectorSpriteAsset), vectorLayerGroups: undefined }
+  const mudado: VectorSpriteAsset = {
+    ...(salvo as VectorSpriteAsset),
+    vectorLayerGroups: undefined,
+  }
   const voltou = restoreVectorVersion(mudado, 'v1', { now: 20, newId: 'v2' })
   expect(voltou?.vectorLayerGroups).toEqual(asset.vectorLayerGroups)
   expect(voltou?.plan).toEqual(asset.plan)
