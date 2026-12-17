@@ -98,7 +98,16 @@ export function defineExplorador<C extends z.ZodType, P extends z.ZodType, S ext
  * placa do Zappy do Faísca Avançado usa o estado da rodada; aqui o veredito vai na jogada.
  */
 export const xplaca = z
-  .strictObject({ quem: z.enum(['dede', 'debinha']), texto: xshortText })
+  .strictObject({
+    quem: z.enum(['dede', 'debinha']),
+    texto: xshortText,
+    /**
+     * Avançado: os rótulos dos dois botões, quando a placa traz uma frase GERAL (“sempre”,
+     * “precisa”, “todo”): “Vale sempre” / “Não vale”. Ausentes = “Está certo” / “Não está”.
+     */
+    sim: z.string().trim().min(1).max(24).optional(),
+    nao: z.string().trim().min(1).max(24).optional(),
+  })
   .readonly()
 /** O que a criança respondeu à placa: “Está certo”, “Não está” ou ainda nada. */
 export const xveredito = z.enum(['certo', 'errado']).nullable()
@@ -111,3 +120,68 @@ export const xconcordou = (
 
 /** Achar todos / dois jeitos: a lista guardada na jogada (cada item é a chave do achado). */
 export const xachados = z.array(z.string().trim().min(1).max(60)).max(24).refine(xunique).readonly()
+
+// ── Peças do Avançado (canvas de 17/12/2026: a ideia vale sempre) ──
+
+/**
+ * O porquê: depois do acerto principal da rodada, três cartões de razão, lidos pelo Zappy. Os
+ * textos ficam na config (públicos, como as alternativas do cartão); qual é o certo e a fala de
+ * cada um ficam na solução privada (`xporqueSolucao`). A escolha vai na jogada (`porque`, índice).
+ *
+ * Como a rodada anda: com o acerto principal e sem porquê, o avaliador devolve `not_yet` com a
+ * marca `porque` (a tela abre o painel); o porquê certo passa; o errado devolve a fala dele com as
+ * marcas `porque` e `porque-<índice>` (o cartão treme e o painel continua aberto).
+ */
+export const xporque = z
+  .strictObject({
+    pergunta: xshortText,
+    itens: z.array(z.string().trim().min(1).max(80)).length(3).refine(xunique).readonly(),
+  })
+  .readonly()
+export const xporqueSolucao = z
+  .strictObject({
+    certo: xint(0, 2),
+    /** A fala de cada cartão: a do certo é a comemoração; a dos outros, o porquê de não ser. */
+    falas: z.array(z.string().trim().min(1).max(300)).length(3).readonly(),
+  })
+  .readonly()
+/** A escolha do porquê na jogada (o índice do cartão) ou ainda nada. */
+export const xporqueEscolha = xint(0, 2).nullable()
+
+/** O porquê acabou de ser tocado: decide (confere na hora). */
+export const xescolheuPorque = (
+  before: Readonly<{ porque?: number | null }>,
+  after: Readonly<{ porque?: number | null }>,
+) => after.porque != null && after.porque !== before.porque
+
+/** A config tem o porquê e a solução também (os dois juntos, ou nenhum). */
+export function xporqueIssue(
+  config: Readonly<{ porque?: z.infer<typeof xporque> }>,
+  solution: Readonly<{ porque?: z.infer<typeof xporqueSolucao> }>,
+): string | null {
+  if (Boolean(config.porque) !== Boolean(solution.porque))
+    return 'O porquê precisa estar na config e na solução.'
+  return null
+}
+
+/**
+ * A conferência depois do acerto principal: pede o porquê, passa com o certo ou devolve a fala do
+ * errado. `summary` vai para a equipe. Sem porquê na config, passa com `semPorque`.
+ */
+export function xporqueAvalia(
+  config: Readonly<{ porque?: z.infer<typeof xporque> }>,
+  solution: Readonly<{ porque?: z.infer<typeof xporqueSolucao> }>,
+  escolha: number | null | undefined,
+  semPorque: FaiscaGameEvaluation,
+): FaiscaGameEvaluation {
+  const porque = config.porque
+  const resposta = solution.porque
+  if (!porque || !resposta) return semPorque
+  if (escolha == null) return xnotYet(porque.pergunta, 'Acertou; falta o porquê.', ['porque'])
+  if (escolha === resposta.certo)
+    return xok(resposta.falas[escolha] ?? semPorque.feedback, `Porquê ${escolha + 1}.`)
+  return xnotYet(resposta.falas[escolha] ?? 'Esse não é o porquê.', `Porquê ${escolha + 1}.`, [
+    'porque',
+    `porque-${escolha}`,
+  ])
+}

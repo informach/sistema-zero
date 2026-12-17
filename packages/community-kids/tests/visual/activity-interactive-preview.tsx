@@ -26,6 +26,7 @@ const FINANCAS_INTERMEDIARIO = '9d000000-0000-4000-8000-000000000005'
 const AVANCADO = '9d000000-0000-4000-8000-000000000003'
 const EXPLORADOR = '9d000000-0000-4000-8000-000000000004'
 const EXPLORADOR_INTERMEDIARIO = '9d000000-0000-4000-8000-000000000007'
+const EXPLORADOR_AVANCADO = '9d000000-0000-4000-8000-000000000008'
 
 /**
  * A abertura de um jogo (`?tela=abertura&jogo=N`) e a página do mapa da biblioteca
@@ -54,7 +55,9 @@ function FaiscaTela({ tela }: { tela: string }) {
     const libraryId = explorador
       ? nivel === 'intermediario'
         ? EXPLORADOR_INTERMEDIARIO
-        : EXPLORADOR
+        : nivel === 'avancado'
+          ? EXPLORADOR_AVANCADO
+          : EXPLORADOR
       : nivel === 'financas-basico'
         ? FINANCAS_BASICO
         : nivel === 'financas-avancado'
@@ -97,6 +100,7 @@ function FaiscaTela({ tela }: { tela: string }) {
               libraryId: EXPLORADOR_INTERMEDIARIO,
               title: 'Matemática · Explorador · Intermediário',
             },
+            { libraryId: EXPLORADOR_AVANCADO, title: 'Matemática · Explorador · Avançado' },
           ],
           attempts: feitas,
           rodadas: new Map(agora && quantas ? [[agora.item.activityId, 1]] : []),

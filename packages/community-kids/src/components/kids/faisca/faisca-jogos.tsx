@@ -207,6 +207,24 @@ export const MECANICA_ICONE: Readonly<Record<FaiscaGameMechanic, LucideIcon>> = 
   quilo: Package,
   virada: CalendarRange,
   melhor: Trophy,
+  naofalta: Network,
+  meucolar: Gem,
+  menoscubos: Boxes,
+  duasvezes: Users,
+  medidas: Ruler,
+  giros: FlipHorizontal2,
+  codigos: KeyRound,
+  nivelar: ChartColumn,
+  triplo: Scale,
+  praca: Waypoints,
+  metade: Scissors,
+  toques: Clock3,
+  piorcaso: Package,
+  provar: Search,
+  resto: Group,
+  unidade: GlassWater,
+  diasdatas: CalendarDays,
+  perimetro: Frame,
 }
 
 /** A mecânica, quando TODAS as etapas da variante são rodadas de jogo da Faísca; senão `null`. */
@@ -807,8 +825,11 @@ export function FaiscaJogoAbertura({
           </div>
 
           <div className="flex flex-col gap-3 sm:gap-3.5">
-            {explorador && naTrilha.parada?.trail.level === 'intermediario' ? (
-              // O selo do canvas do Explorador Intermediário: cada jogo junta duas ideias.
+            {explorador &&
+            (naTrilha.parada?.trail.level === 'intermediario' ||
+              naTrilha.parada?.trail.level === 'avancado') ? (
+              // O selo dos canvas do Explorador: o Intermediário junta duas ideias; no Avançado a
+              // ideia vale sempre.
               <span
                 data-selo-nivel
                 className="self-start rounded-full bg-white px-3.5 py-1.5 font-black text-sm"
@@ -817,7 +838,9 @@ export function FaiscaJogoAbertura({
                   boxShadow: '0 0 0 2px var(--fg-ilha-linha)',
                 }}
               >
-                Intermediário · duas ideias
+                {naTrilha.parada?.trail.level === 'avancado'
+                  ? 'Avançado · vale sempre'
+                  : 'Intermediário · duas ideias'}
               </span>
             ) : null}
             <h2

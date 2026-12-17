@@ -261,13 +261,17 @@ export function tituloDaBiblioteca({ perfil, level }: QualMapa): string {
 export const CURSO_DO_EXPLORADOR: Readonly<Partial<Record<FaiscaTrail['level'], string>>> = {
   basico: 'Detetives dos números e das formas',
   intermediario: 'Detetives dos números e das formas',
+  avancado: 'Detetives dos números e das formas',
 }
 
-/** O rótulo em cima do nome do curso, no mapa do Explorador (o Intermediário é a segunda expedição). */
+/**
+ * O rótulo em cima do nome do curso, no mapa do Explorador (o Intermediário é a segunda expedição;
+ * o Avançado, a terceira).
+ */
 export function rotuloDaExpedicao(level: FaiscaTrail['level']): string {
-  return level === 'intermediario'
-    ? 'Matemática · Intermediário · a segunda expedição'
-    : `Matemática · ${NOME_DO_NIVEL[level]}`
+  if (level === 'intermediario') return 'Matemática · Intermediário · a segunda expedição'
+  if (level === 'avancado') return 'Matemática · Avançado · a terceira expedição'
+  return `Matemática · ${NOME_DO_NIVEL[level]}`
 }
 
 /** O nome curto de cada acampamento do Explorador, nos rótulos do mapa (canvas). */
@@ -627,8 +631,8 @@ const ALTO_DA_EXPEDICAO: Regra = {
 }
 
 /**
- * O alto do Intermediário (celular), como no canvas do Explorador Intermediário: uma fileira por
- * acampamento (4 paradas de 56 px), a mesma leitura do mapa médio no tamanho do celular.
+ * O alto do Intermediário e do Avançado (celular), como no canvas do Explorador Intermediário: uma
+ * fileira por acampamento (4 paradas de 56 px), a mesma leitura do mapa médio no tamanho do celular.
  */
 const ALTO_EM_FILEIRAS_DA_EXPEDICAO: Regra = {
   largura: 360,
@@ -663,7 +667,7 @@ export function desenhoDaExpedicao(
       ? LARGO_DA_EXPEDICAO
       : largura >= LARGURA_DA_EXPEDICAO_MEDIA
         ? MEDIO_DA_EXPEDICAO
-        : level === 'intermediario'
+        : level === 'intermediario' || level === 'avancado'
           ? ALTO_EM_FILEIRAS_DA_EXPEDICAO
           : ALTO_DA_EXPEDICAO
   return serpentina(acampamentos, regra)
