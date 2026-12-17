@@ -321,6 +321,8 @@ function juntar(names: readonly string[]): string {
 
 export interface CapaDeCurso {
   courseId: string
+  /** O slug do curso (o marcador da "Minha lista" grava por ele). */
+  courseSlug: string
   title: string
   coverImageUrl: string | null
   /** O número de aulas, quando se sabe (Meus cursos ou o catálogo). */
@@ -352,6 +354,7 @@ function capasDe(home: Capas) {
       const total = mine.get(course.courseId)?.progress.totalLessons
       return {
         courseId: course.courseId,
+        courseSlug: course.courseSlug,
         title: course.title,
         coverImageUrl: course.coverImageUrl,
         aulas: total || course.lessonsCount || null,

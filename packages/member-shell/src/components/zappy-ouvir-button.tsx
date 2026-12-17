@@ -3,7 +3,7 @@
 import { filaDeVoz, roteiroDoZappy, type SceneVozes } from '@sistemazero/core/learning/voice'
 import { Button } from '@sistemazero/ui/button'
 import { Loader2, Square, Volume2 } from 'lucide-react'
-import { useCallback, useEffect, useRef, useState } from 'react'
+import { type CSSProperties, useCallback, useEffect, useRef, useState } from 'react'
 import { cn } from '../lib/cn'
 import { registerLessonMedia, requestLessonMediaFocus } from '../lib/lesson-media-focus'
 import { trechosDaFala, useSceneVoice } from './use-scene-voice'
@@ -38,6 +38,7 @@ export function ZappyOuvirButton({
   textoLivre = false,
   compacto = false,
   className,
+  style,
 }: {
   /** O que a voz do navegador lê, e a legenda do MP3. */
   textos: readonly string[]
@@ -59,6 +60,8 @@ export function ZappyOuvirButton({
    */
   compacto?: boolean
   className?: string
+  /** Medidas que o host calcula (o alvo de 56 px do Explorador dentro do palco que encolhe). */
+  style?: CSSProperties
 }) {
   const voz = useSceneVoice()
   const plataforma = useVozDoZappyNaPlataforma() && !textoLivre && !audioUrl
@@ -90,6 +93,7 @@ export function ZappyOuvirButton({
         compacto && 'size-12 shrink-0 p-0',
         className,
       )}
+      style={style}
       aria-label={carregando ? 'Carregando…' : voz.falando ? 'Parar' : rotulo}
       aria-busy={carregando || undefined}
       onClick={() => {

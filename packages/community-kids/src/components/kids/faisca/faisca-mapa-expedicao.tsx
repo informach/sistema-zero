@@ -71,9 +71,13 @@ export function ExpedicaoMapa({
   fala: string
 }) {
   const { caixa, largura } = useLarguraDoMapa()
-  const desenho = desenhoDaExpedicao(largura, paradas.map(acampamentoDe))
   const m = (px: number) => medida(desenho, px)
   const primeira = paradas[0]
+  const desenho = desenhoDaExpedicao(
+    largura,
+    paradas.map(acampamentoDe),
+    primeira?.level ?? 'basico',
+  )
   const fundo = fundoDoMapa({ perfil: 'explorador', level: primeira?.level ?? 'basico' })
   const dede = desenho.paradas[agora ?? paradas.length - 1]?.dede ?? null
   return (

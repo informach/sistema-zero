@@ -448,6 +448,9 @@ Divergências das pranchas:
 
 - **Aprender, "Cursos para você" (pedido da dona, 17/12):** a capa ocupa o cartão inteiro, com o
   marcador por cima, no lugar da capa com o pé branco da prancha Aprender.
+- **Início, capas de curso (pedido da dona, 17/12):** "Para você", "Escolha o seu próximo curso" e
+  "Minha lista" ganharam a mesma capa cheia (`CapaCheia`), com o marcador da lista por cima, no
+  lugar do cartão branco com "Na sua lista" escrito embaixo das pranchas Inicio*.
 
 ## Lote 7: deploy
 
