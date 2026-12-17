@@ -1,0 +1,2521 @@
+[
+  {
+    "id": 1,
+    "source": "Para que existe dinheiro?",
+    "skill": "Explicar como uma unidade de valor facilita trocas e reconhecer que o dinheiro disponível é limitado.",
+    "icon": "wallet",
+    "rounds": [
+      {
+        "mode": "notes",
+        "p": [3, 1],
+        "ask": "Some as notas de cada carteira.",
+        "q": "Qual carteira vale mais?",
+        "opts": ["Empate", "Depois", "Antes"],
+        "hint": "Veja quanto vale cada nota de 2. Some as três antes de comparar com 5.",
+        "proof": [],
+        "notes": [[2, 2, 2], [5]]
+      },
+      {
+        "mode": "notes",
+        "p": [2, 1],
+        "ask": "Some as notas de cada carteira.",
+        "q": "Como ficou o valor depois da troca?",
+        "opts": ["Ficou igual", "Aumentou", "Diminuiu"],
+        "hint": "O valor de duas notas de 2 chega a 5?",
+        "proof": [],
+        "notes": [[2, 2], [5]]
+      },
+      {
+        "mode": "notes",
+        "p": [5, 1],
+        "ask": "Some as notas de cada carteira.",
+        "q": "O que mudou com a troca?",
+        "opts": ["Só o valor", "Só o número de notas", "Os dois"],
+        "hint": "Confira os dois totais. Depois conte quantas notas há em cada lado.",
+        "proof": ["As duas somas dão 10", "Uma nota sempre vale menos"],
+        "notes": [[2, 2, 2, 2, 2], [10]]
+      }
+    ],
+    "story": [
+      "Lia trocou três notas por uma.",
+      "Agora Lia entrega só duas notas.",
+      "Lia recebeu uma nota de 10."
+    ],
+    "title": "Quanto vale a carteira?",
+    "dictionary": [
+      ["wallet", "Nota", "O número mostra quanto ela vale."],
+      ["coin", "Total", "Some o valor das notas."]
+    ],
+    "fact": "Olhe o valor escrito em cada nota. O número mostra quanto ela vale. Some o valor das notas.",
+    "intro": "Lia trocou três notas por uma.",
+    "whyHint": "Conte as notas. Depois compare os dois valores nas carteiras.",
+    "coach": "Cinco notas de 2 ou uma de 10. Com qual dá para comprar mais?"
+  },
+  {
+    "id": 2,
+    "source": "Dinheiro, conta, Pix e instituições",
+    "skill": "Distinguir saldo, meio de pagamento e instituição; relacionar serviços a seus responsáveis.",
+    "icon": "bank",
+    "rounds": [
+      {
+        "mode": "match",
+        "p": [],
+        "ask": "Escolha uma placa e encaixe no desenho.",
+        "q": "",
+        "opts": [],
+        "hint": "Banco. Oferece um CDB.",
+        "proof": []
+      },
+      {
+        "mode": "file",
+        "p": [],
+        "ask": "Abra as duas pistas e compare.",
+        "q": "Quem define a meta da Selic?",
+        "opts": ["Copom", "Banco", "Os dois"],
+        "hint": "Veja quem participa da reunião.",
+        "proof": [],
+        "cards": [
+          ["bank", "Vitrine", "O banco oferece o CDB."],
+          ["people", "Reunião", "O Copom decide a meta."]
+        ]
+      },
+      {
+        "mode": "proof",
+        "p": [],
+        "ask": "Investigue o novo caso com a lupa.",
+        "q": "A meta mudou com a oferta?",
+        "opts": ["Diminuiu", "Ficou igual", "Aumentou"],
+        "hint": "Leia a decisão do Copom.",
+        "proof": ["O Copom manteve a meta", "O CDB mudou"],
+        "cards": [
+          ["paper", "Novo CDB", "O banco mudou o valor que paga."],
+          ["dial", "Selic", "O Copom manteve a meta."]
+        ]
+      }
+    ],
+    "story": [
+      "Um banco anunciou um CDB. Quem decide a meta dos juros?",
+      "Lia encontrou um CDB no banco.",
+      "O banco mudou a oferta."
+    ],
+    "title": "Quem decide a taxa?",
+    "terms": ["Banco", "Copom"],
+    "labels": ["Oferece um CDB", "Decide a meta da Selic"],
+    "art": ["bank", "people"],
+    "fact": "Banco. Oferece um CDB. Copom. Decide a meta da Selic.",
+    "dictionary": [
+      ["bank", "Banco", "Oferece um CDB."],
+      ["people", "Copom", "Decide a meta da Selic."],
+      ["paper", "CDB", "No CDB, você empresta dinheiro a um banco."]
+    ],
+    "intro": "Um banco anunciou um CDB. Quem decide a meta dos juros?",
+    "whyHint": "Quem mudou a oferta? Quem podia mudar a meta?",
+    "coach": "Se outro banco mudar a oferta, quem ainda decide a meta?",
+    "compare": [
+      ["Banco", "Ofereceu um CDB.", "Mudou a oferta."],
+      ["Copom", "Decidiu a meta.", "Manteve a meta."]
+    ]
+  },
+  {
+    "id": 3,
+    "source": "O que importa nesta escolha?",
+    "skill": "Comparar necessidades, desejos, contexto e influência da publicidade sem moralizar o consumo.",
+    "icon": "book",
+    "rounds": [
+      {
+        "mode": "kit",
+        "p": [5, 0, 7],
+        "ask": "Compare o livro sozinho com o kit.",
+        "q": "Qual opção gasta menos?",
+        "opts": ["Com brinde", "Empate", "Só livro"],
+        "hint": "Conte só o que Lia precisa e compare o gasto total.",
+        "proof": []
+      },
+      {
+        "mode": "kit",
+        "p": [5, 3, 7],
+        "ask": "Monte as duas opções de compra.",
+        "q": "Qual compra dos dois custa menos?",
+        "opts": ["Empate", "Separados", "Kit"],
+        "hint": "Conte só o que Lia precisa e compare o gasto total.",
+        "proof": []
+      },
+      {
+        "mode": "kit",
+        "p": [5, 1, 7],
+        "ask": "Monte as duas opções de compra.",
+        "q": "Qual compra dos dois custa menos agora?",
+        "opts": ["Separados", "Empate", "Kit"],
+        "hint": "Conte só o que Lia precisa e compare o gasto total.",
+        "proof": ["O brinde sempre compensa", "5 mais 1 dá 6"]
+      }
+    ],
+    "story": [
+      "Lia precisa só de um livro.",
+      "Lia precisa de livro e lápis.",
+      "O lápis entrou em promoção."
+    ],
+    "title": "Um brinde de verdade?",
+    "dictionary": [
+      ["book", "Compra avulsa", "Você escolhe cada item."],
+      ["pencil", "Kit", "Os produtos vêm juntos por um preço."]
+    ],
+    "fact": "Conte só o que Lia precisa e compare o gasto total. Você escolhe cada item. Os produtos vêm juntos por um preço.",
+    "intro": "Lia precisa só de um livro.",
+    "whyHint": "Some o preço do livro ao novo preço do lápis.",
+    "coach": "Quanto o lápis teria de custar para dar empate?"
+  },
+  {
+    "id": 4,
+    "source": "Entradas, saídas e saldo",
+    "skill": "Organizar receitas e despesas do mesmo período e calcular ou representar o saldo.",
+    "icon": "pig",
+    "rounds": [
+      {
+        "mode": "budget",
+        "p": [9, 4, 6],
+        "ask": "Separe o compromisso e teste a compra.",
+        "q": "Quanto falta para comprar?",
+        "opts": ["4", "1", "Nada"],
+        "hint": "Tire do saldo o que já tem destino. Compare o que sobra com o preço.",
+        "proof": []
+      },
+      {
+        "mode": "budget",
+        "p": [10, 5, 6],
+        "ask": "Separe o compromisso e teste a compra.",
+        "q": "Quanto está livre para a compra?",
+        "opts": ["10", "6", "5"],
+        "hint": "Tire do saldo o que já tem destino. Compare o que sobra com o preço.",
+        "proof": []
+      },
+      {
+        "mode": "budget",
+        "p": [10, 4, 6],
+        "ask": "Separe o compromisso e teste a compra.",
+        "q": "A compra cabe agora?",
+        "opts": ["Cabe certinho", "Falta 1", "Sobram 2"],
+        "hint": "Tire do saldo o que já tem destino. Compare o que sobra com o preço.",
+        "proof": ["6 estão livres", "Todas as 10 estão livres"]
+      }
+    ],
+    "story": [
+      "Há 9 moedas. Quatro já têm destino.",
+      "Entrou 1 moeda. A reserva subiu para 5.",
+      "O compromisso caiu para 4."
+    ],
+    "title": "O dinheiro já reservado",
+    "dictionary": [
+      ["wallet", "Saldo", "O total que você tem."],
+      ["pig", "Compromisso", "Parte que já tem destino."]
+    ],
+    "fact": "Tire do saldo o que já tem destino. Compare o que sobra com o preço. O total que você tem. Parte que já tem destino.",
+    "intro": "Há 9 moedas. Quatro já têm destino.",
+    "whyHint": "Aponte a reserva e conte só o que ficou livre.",
+    "coach": "O que aconteceria se a reserva voltasse a 5?"
+  },
+  {
+    "id": 5,
+    "source": "Comparar o que realmente se compra",
+    "skill": "Comparar quantidades equivalentes, preço por unidade e custo completo.",
+    "icon": "apple",
+    "rounds": [
+      {
+        "mode": "pack",
+        "p": [1, 0, 9, 5],
+        "ask": "Monte o pedido nas duas bancas.",
+        "q": "Onde ela paga menos?",
+        "opts": ["Empate", "Banca A", "Banca B"],
+        "hint": "O preço por maçã pode ser menor e o pacote inteiro custar mais.",
+        "proof": []
+      },
+      {
+        "mode": "pack",
+        "p": [1, 0, 11, 6],
+        "ask": "Monte o pedido nas duas bancas.",
+        "q": "Qual é o menor gasto?",
+        "opts": ["12", "11", "6"],
+        "hint": "O preço por maçã pode ser menor e o pacote inteiro custar mais.",
+        "proof": []
+      },
+      {
+        "mode": "pack",
+        "p": [2, 0, 11, 6],
+        "ask": "Monte o pedido nas duas bancas.",
+        "q": "Qual banca atende por menos?",
+        "opts": ["Empate", "Banca A", "Banca B"],
+        "hint": "O preço por maçã pode ser menor e o pacote inteiro custar mais.",
+        "proof": ["A dupla custa 11 e as avulsas, 12", "Uma avulsa basta"]
+      }
+    ],
+    "story": [
+      "Lia precisa de uma única maçã.",
+      "Os preços mudaram. Basta uma maçã.",
+      "Agora a receita pede duas maçãs."
+    ],
+    "title": "Um pacote ou só um?",
+    "dictionary": [
+      ["apple", "Unidade", "Uma maçã por vez."],
+      ["basket", "Pacote", "Tem um preço pelo conjunto."]
+    ],
+    "fact": "Compare quanto precisa pagar para levar o pedido inteiro. Pense também no que vai sobrar.",
+    "intro": "Lia precisa de uma única maçã.",
+    "whyHint": "Veja quanto custam duas avulsas e compare com o pacote.",
+    "coach": "Em que pedido sobra uma maçã na banca A?"
+  },
+  {
+    "id": 6,
+    "source": "Quanto falta e em quanto tempo?",
+    "skill": "Relacionar valor inicial, objetivo, aporte e prazo sem confundir poupar e obter rendimento.",
+    "icon": "bike",
+    "rounds": [
+      {
+        "mode": "goal",
+        "p": [2, 8, 2],
+        "ask": "Leve um depósito por semana até o cofre.",
+        "q": "Quantas semanas de depósitos?",
+        "opts": ["4", "2", "3"],
+        "hint": "Conte os depósitos. Não conte o dinheiro inicial como uma semana.",
+        "proof": []
+      },
+      {
+        "mode": "goal",
+        "p": [2, 10, 2],
+        "ask": "Leve um depósito por semana até o cofre.",
+        "q": "Quantas semanas serão necessárias?",
+        "opts": ["4", "5", "3"],
+        "hint": "Conte os depósitos. Não conte o dinheiro inicial como uma semana.",
+        "proof": []
+      },
+      {
+        "mode": "goal",
+        "p": [2, 10, 4],
+        "ask": "Leve um depósito por semana até o cofre.",
+        "q": "Em quantas semanas ele chega a 10?",
+        "opts": ["4", "3", "2"],
+        "hint": "Conte os depósitos. Não conte o dinheiro inicial como uma semana.",
+        "proof": ["A bicicleta ficou mais barata", "2 mais 4 mais 4 dá 10"]
+      }
+    ],
+    "story": [
+      "Léo tem 2 e quer chegar a 8.",
+      "A bicicleta ficou 2 moedas mais cara.",
+      "Agora ele pode guardar 4 por semana."
+    ],
+    "title": "A meta mudou",
+    "dictionary": [
+      ["wallet", "Depósito", "Dinheiro que Léo colocou."],
+      ["plant", "Rendimento", "Ganho da aplicação."]
+    ],
+    "fact": "Conte cada depósito feito por Léo. O preço da meta e o valor que ele guarda por semana mudam o prazo.",
+    "intro": "Léo tem 2 e quer chegar a 8.",
+    "whyHint": "Comece em 2 e avance de 4 em 4 até a meta.",
+    "coach": "O que muda se a bicicleta ficar mais cara?"
+  },
+  {
+    "id": 7,
+    "source": "Uma parte de qual total?",
+    "skill": "Reconhecer metade de um todo por grupos iguais e conhecer a correspondência com 50%.",
+    "icon": "jar",
+    "rounds": [
+      {
+        "mode": "halves",
+        "p": [8, 16],
+        "ask": "Divida cada coleção em dois grupos iguais.",
+        "q": "Qual metade tem mais fichas?",
+        "opts": ["A de Lia", "A de Léo", "São iguais"],
+        "hint": "Compare um grupo de cada coleção. Cada metade depende do total.",
+        "proof": []
+      },
+      {
+        "mode": "halves",
+        "p": [12, 24],
+        "ask": "Divida cada coleção em dois grupos iguais.",
+        "q": "Quanto vale metade de 24?",
+        "opts": ["12", "24", "6"],
+        "hint": "Aperte os dois potes. Veja um grupo da coleção de 24.",
+        "proof": []
+      },
+      {
+        "mode": "halves",
+        "p": [12, 12],
+        "ask": "Divida cada coleção em dois grupos iguais.",
+        "q": "A metade de Lia vale tanto quanto a de Léo?",
+        "opts": ["Sim, ambas valem 6", "Léo tem mais", "Lia tem mais"],
+        "hint": "Compare um grupo de cada coleção. Cada metade depende do total.",
+        "proof": ["50% sempre vale 6", "Os totais são iguais"]
+      }
+    ],
+    "story": [
+      "Lia divide 8 fichas. Léo divide 16.",
+      "Agora os potes têm 12 e 24 fichas.",
+      "Léo devolveu 12 das suas 24 fichas."
+    ],
+    "title": "Metades de dois potes",
+    "dictionary": [
+      ["jar", "Metade", "Uma de duas partes iguais."],
+      ["coin", "50%", "Metade do total."]
+    ],
+    "fact": "Compare um grupo de cada coleção. Cada metade depende do total. Uma de duas partes iguais. Metade do total.",
+    "intro": "Lia divide 8 fichas. Léo divide 16.",
+    "whyHint": "Confira o tamanho dos dois grupos antes de dividi-los.",
+    "coach": "Quando metade de um pote vale mais do que metade do outro?"
+  },
+  {
+    "id": 8,
+    "source": "Desconto, aumento e nova base",
+    "skill": "Distinguir desconto e preço final por duas quantidades visíveis.",
+    "icon": "tag",
+    "rounds": [
+      {
+        "mode": "discount",
+        "p": [10, -2, 2],
+        "ask": "Aplique as etiquetas na ordem.",
+        "q": "Qual é o preço no fim?",
+        "opts": ["8", "12", "10"],
+        "hint": "A segunda etiqueta muda o preço que ficou depois da primeira.",
+        "proof": []
+      },
+      {
+        "mode": "discount",
+        "p": [10, -2, 1],
+        "ask": "Aplique as etiquetas na ordem.",
+        "q": "Quanto falta para voltar a 10?",
+        "opts": ["Nada", "2", "1"],
+        "hint": "A segunda etiqueta muda o preço que ficou depois da primeira.",
+        "proof": []
+      },
+      {
+        "mode": "discount",
+        "p": [10, -2, 4],
+        "ask": "Aplique as etiquetas na ordem.",
+        "q": "Quanto ficou acima do início?",
+        "opts": ["4", "6", "2"],
+        "hint": "A segunda etiqueta muda o preço que ficou depois da primeira.",
+        "proof": ["O aumento começou em 10", "12 menos 10 dá 2"]
+      }
+    ],
+    "story": [
+      "O preço cai 2 e depois sobe 2.",
+      "Agora a segunda etiqueta soma só 1.",
+      "Depois do desconto, o preço sobe 4."
+    ],
+    "title": "Duas etiquetas",
+    "dictionary": [
+      ["tag", "Desconto", "Quanto sai do preço."],
+      ["basket", "Preço final", "Quanto vamos pagar."]
+    ],
+    "fact": "A segunda etiqueta muda o preço que ficou depois da primeira. Quanto sai do preço. Quanto vamos pagar.",
+    "intro": "O preço cai 2 e depois sobe 2.",
+    "whyHint": "Marque o começo e o fim. Quanto separa os dois preços?",
+    "coach": "Qual aumento desfaz o desconto?"
+  },
+  {
+    "id": 9,
+    "source": "O valor inicial como referência",
+    "skill": "Distinguir o valor inicial e os acréscimos constantes numa sequência preparada.",
+    "icon": "coin",
+    "rounds": [
+      {
+        "mode": "grow",
+        "p": [3, 2, 2],
+        "ask": "Avance duas vezes e acompanhe os saltos.",
+        "q": "O que ficou igual?",
+        "opts": ["O saldo", "O total de 3", "O salto de 2"],
+        "hint": "Compare o que entrou em cada passo com o total do grupo.",
+        "proof": []
+      },
+      {
+        "mode": "grow",
+        "p": [4, 2, 3],
+        "ask": "Avance duas vezes e acompanhe os saltos.",
+        "q": "Onde termina a sequência?",
+        "opts": ["10", "12", "7"],
+        "hint": "Compare o que entrou em cada passo com o total do grupo.",
+        "proof": []
+      },
+      {
+        "mode": "grow",
+        "p": [5, 2, 3],
+        "ask": "Avance duas vezes e acompanhe os saltos.",
+        "q": "O que continua igual?",
+        "opts": ["O começo", "O saldo final", "O salto de 3"],
+        "hint": "Observe o quanto foi adicionado em cada salto azul.",
+        "proof": ["Dobrei a cada vez", "Somei 3 duas vezes"]
+      }
+    ],
+    "story": [
+      "Comece com 3 e ganhe 2 a cada vez.",
+      "Comece com 4 e some 3 por vez.",
+      "Só o começo mudou. Agora são 5."
+    ],
+    "title": "Saltos do mesmo tamanho",
+    "dictionary": [
+      ["wallet", "Início", "O que já havia no cofre."],
+      ["coin", "Acréscimo", "O que entrou a mais."]
+    ],
+    "fact": "Compare o que entrou em cada passo com o total do grupo. O que já havia no cofre. O que entrou a mais.",
+    "intro": "Comece com 3 e ganhe 2 a cada vez.",
+    "whyHint": "Mostre o que entrou no primeiro salto e no segundo.",
+    "coach": "Mudar o início também muda o tamanho do salto?"
+  },
+  {
+    "id": 10,
+    "source": "Quando os juros entram na base",
+    "skill": "Comparar duas tabelas prontas e reconhecer que o saldo atualizado pode virar a nova base.",
+    "icon": "plant",
+    "rounds": [
+      {
+        "mode": "grow",
+        "p": [3, 2, 3],
+        "ask": "Avance e compare a trilha verde com a azul.",
+        "q": "Quanto a verde ganhou no segundo salto?",
+        "opts": ["12", "3", "6"],
+        "hint": "Na verde, o grupo inteiro vira o tamanho do próximo salto.",
+        "proof": []
+      },
+      {
+        "mode": "grow",
+        "p": [1, 2, 1],
+        "ask": "Avance e compare a trilha verde com a azul.",
+        "q": "Qual chega a 4 em dois passos?",
+        "opts": ["Azul", "Verde", "As duas"],
+        "hint": "Na verde, o grupo inteiro vira o tamanho do próximo salto.",
+        "proof": []
+      },
+      {
+        "mode": "grow",
+        "p": [2, 2, 1],
+        "ask": "Avance e compare a trilha verde com a azul.",
+        "q": "Qual trilha termina com 8?",
+        "opts": ["Azul", "Nenhuma", "Verde"],
+        "hint": "Na verde, o grupo inteiro vira o tamanho do próximo salto.",
+        "proof": ["A verde soma sempre 1", "A verde dobra o grupo"]
+      }
+    ],
+    "story": [
+      "A trilha verde dobra a cada passo.",
+      "As duas trilhas começam com 1.",
+      "Agora comece com 2 nas duas trilhas."
+    ],
+    "title": "Dobrar ou somar?",
+    "dictionary": [
+      ["coin", "Soma fixa", "Entra sempre o mesmo grupo."],
+      ["plant", "Dobro", "Entra um grupo igual ao saldo."]
+    ],
+    "fact": "Na verde, o grupo inteiro vira o tamanho do próximo salto. Entra sempre o mesmo grupo. Entra um grupo igual ao saldo.",
+    "intro": "A trilha verde dobra a cada passo.",
+    "whyHint": "Compare cada grupo verde com o grupo verde anterior.",
+    "coach": "O segundo salto vale tanto quanto o primeiro?"
+  },
+  {
+    "id": 11,
+    "source": "Uma parcela faz parte de um compromisso",
+    "skill": "Comparar total, prazo e condições de crédito e distinguir juros de amortização.",
+    "icon": "calendar",
+    "rounds": [
+      {
+        "mode": "budget",
+        "p": [10, 4, 7],
+        "ask": "Reserve o gasto de amanhã. Teste o pagamento à vista.",
+        "q": "Qual opção custa menos no total?",
+        "opts": ["Parcelas", "Empate", "À vista"],
+        "hint": "Compare o preço à vista com o que sobra depois de reservar.",
+        "proof": []
+      },
+      {
+        "mode": "budget",
+        "p": [10, 4, 7],
+        "ask": "Reserve o gasto de amanhã. Teste o pagamento à vista.",
+        "q": "Se pagar 7, quanto falta para guardar 4?",
+        "opts": ["Nada", "2 moedas", "1 moeda"],
+        "hint": "Compare o preço à vista com o que sobra depois de reservar.",
+        "proof": []
+      },
+      {
+        "mode": "budget",
+        "p": [11, 4, 7],
+        "ask": "Reserve o gasto de amanhã. Teste o pagamento à vista.",
+        "q": "A compra à vista cabe sem tocar na reserva?",
+        "opts": ["Sim", "Faltam 4", "Falta 1"],
+        "hint": "Compare o preço à vista com o que sobra depois de reservar.",
+        "proof": ["Usei o dinheiro de amanhã", "A reserva ficou inteira"]
+      }
+    ],
+    "story": [
+      "À vista custa 7. Duas parcelas de 4 dão 8.",
+      "É preciso guardar 4 para amanhã.",
+      "A carteira recebeu mais 1 moeda."
+    ],
+    "title": "A compra e o amanhã",
+    "dictionary": [
+      ["wallet", "À vista", "Você paga tudo de uma vez."],
+      ["calendar", "Parcelas", "Some os pagamentos de todos os meses."]
+    ],
+    "fact": "Compare o preço à vista com o que sobra depois de reservar. O pagamento à vista só é possível se couber no valor livre. Confira também as próximas parcelas.",
+    "intro": "À vista custa 7. Duas parcelas de 4 dão 8.",
+    "whyHint": "Aponte as quatro moedas de amanhã antes de pagar.",
+    "coach": "Se sobrar só 3 para amanhã, o que você mudaria?"
+  },
+  {
+    "id": 12,
+    "source": "O mesmo dinheiro compra a mesma coisa?",
+    "skill": "Relacionar aumento geral de preços e poder de compra, distinguindo preço isolado e índice.",
+    "icon": "basket",
+    "rounds": [
+      {
+        "mode": "power",
+        "p": [10, 2, 10, 5],
+        "ask": "Encha as duas sacolas com pães inteiros.",
+        "q": "Em qual dia cabem mais pães?",
+        "opts": ["Depois", "Empate", "Antes"],
+        "hint": "Compare a quantidade de pães que cabe na mesma carteira.",
+        "proof": []
+      },
+      {
+        "mode": "power",
+        "p": [10, 2, 10, 5],
+        "ask": "Encha as duas sacolas com pães inteiros.",
+        "q": "Quantos pães a menos agora?",
+        "opts": ["5", "3", "2"],
+        "hint": "Compare a quantidade de pães que cabe na mesma carteira.",
+        "proof": []
+      },
+      {
+        "mode": "power",
+        "p": [10, 2, 10, 2],
+        "ask": "Encha as duas sacolas com pães inteiros.",
+        "q": "Como ficaram as sacolas?",
+        "opts": ["Mais depois", "Mais antes", "Iguais"],
+        "hint": "Compare a quantidade de pães que cabe na mesma carteira.",
+        "proof": ["A carteira dobrou", "Preço e carteira são iguais"]
+      }
+    ],
+    "story": [
+      "Os mesmos 10 compram pão em dois dias.",
+      "O valor na carteira não mudou.",
+      "O pão voltou a custar 2."
+    ],
+    "title": "O que o dinheiro compra",
+    "dictionary": [
+      ["bread", "Um preço", "O valor de um pão."],
+      ["basket", "Inflação", "Alta geral de preços."]
+    ],
+    "fact": "Um pão mais caro reduz o que você consegue comprar com o mesmo dinheiro. Um preço sozinho não mostra a inflação de toda a cesta.",
+    "intro": "Os mesmos 10 compram pão em dois dias.",
+    "whyHint": "Veja o preço de cada pão e o dinheiro de cada dia.",
+    "coach": "O que acontece com a sacola quando o preço dobra?"
+  },
+  {
+    "id": 13,
+    "source": "A taxa de referência e o Copom",
+    "skill": "Reconhecer a Selic como referência de juros e distinguir de preços e produção.",
+    "icon": "dial",
+    "rounds": [
+      {
+        "mode": "match",
+        "p": [],
+        "ask": "Escolha uma placa e encaixe no desenho.",
+        "q": "",
+        "opts": [],
+        "hint": "Selic. Referência para os juros.",
+        "proof": []
+      },
+      {
+        "mode": "file",
+        "p": [],
+        "ask": "Abra as duas pistas e compare.",
+        "q": "As taxas do exemplo são iguais?",
+        "opts": ["Falta a taxa", "Iguais", "Diferentes"],
+        "hint": "Compare 8 com 12.",
+        "proof": [],
+        "cards": [
+          ["dial", "Referência", "Selic de 8% ao ano."],
+          ["paper", "Empréstimo", "Juros de 12% ao ano."]
+        ]
+      },
+      {
+        "mode": "proof",
+        "p": [],
+        "ask": "Investigue o novo caso com a lupa.",
+        "q": "Todos precisam cobrar a mesma taxa?",
+        "opts": ["Sempre mais", "Sempre 8%", "Não"],
+        "hint": "Lembre do primeiro contrato, que cobrava 12%.",
+        "proof": ["O primeiro cobrou 12%", "Todos copiam a Selic"],
+        "cards": [
+          ["dial", "Selic", "A referência ainda é 8%."],
+          ["shop", "Novo contrato", "A loja cobra 8% ao ano."]
+        ]
+      }
+    ],
+    "story": [
+      "Lia viu duas taxas diferentes. Para que serve cada uma?",
+      "A loja empresta dinheiro.",
+      "A loja fez um segundo contrato."
+    ],
+    "title": "A taxa da loja",
+    "terms": ["Selic", "Contrato"],
+    "labels": ["Referência para os juros", "Mostra a taxa combinada"],
+    "art": ["dial", "paper"],
+    "fact": "Selic. Referência para os juros. Contrato. Mostra a taxa combinada.",
+    "dictionary": [
+      ["dial", "Selic", "Referência para os juros."],
+      ["paper", "Contrato", "Mostra a taxa combinada."],
+      ["coin", "Juros", "Preço de usar dinheiro emprestado por um tempo."]
+    ],
+    "intro": "Lia viu duas taxas diferentes. Para que serve cada uma?",
+    "whyHint": "Compare o primeiro contrato com o novo. Quem escolheu a taxa da loja?",
+    "coach": "Como a loja poderia cobrar outra taxa se a Selic ficasse igual?",
+    "compare": [
+      ["Selic", "8% ao ano.", "Ainda 8% ao ano."],
+      ["Contrato", "12% ao ano.", "Agora 8% ao ano."]
+    ]
+  },
+  {
+    "id": 14,
+    "source": "Produção não conta toda a história",
+    "skill": "Explicar o que o PIB mede e reconhecer limites de interpretações sobre bem-estar e distribuição.",
+    "icon": "bread",
+    "rounds": [
+      {
+        "mode": "factory",
+        "p": [4, 2, 4, 3],
+        "ask": "Conte os pães e descubra o valor de cada fornada.",
+        "q": "A quantidade de pães aumentou?",
+        "opts": ["Diminuiu", "Aumentou", "Ficou igual"],
+        "hint": "Separe o número de pães do valor em moedas.",
+        "proof": []
+      },
+      {
+        "mode": "factory",
+        "p": [4, 2, 6, 2],
+        "ask": "Conte os pães e descubra o valor de cada fornada.",
+        "q": "O que fez o valor subir?",
+        "opts": ["Preço maior", "Mais pães", "Menos pães"],
+        "hint": "Separe o número de pães do valor em moedas.",
+        "proof": []
+      },
+      {
+        "mode": "factory",
+        "p": [4, 2, 5, 3],
+        "ask": "Conte os pães e descubra o valor de cada fornada.",
+        "q": "O que aumentou o valor produzido?",
+        "opts": ["Só a quantidade", "Preço e quantidade", "Só o preço"],
+        "hint": "Separe o número de pães do valor em moedas.",
+        "proof": ["Só contei as moedas", "Há mais pães e custam mais"]
+      }
+    ],
+    "story": [
+      "O valor da produção passou de 8 para 12.",
+      "Agora o preço de cada pão ficou em 2.",
+      "A padaria mudou o preço e a quantidade."
+    ],
+    "title": "Mais pães ou preço maior?",
+    "dictionary": [
+      ["bread", "Quantidade", "Quantos pães saíram do forno."],
+      [
+        "factory",
+        "PIB",
+        "Soma o valor dos bens e serviços finais produzidos em um lugar e período."
+      ]
+    ],
+    "fact": "Separe o número de pães do valor em moedas. Quantos pães saíram do forno. Soma o valor dos bens e serviços finais produzidos em um lugar e período.",
+    "intro": "O valor da produção passou de 8 para 12.",
+    "whyHint": "Conte os pães. Depois compare o preço de um pão em cada dia.",
+    "coach": "O valor pode subir sem que a padaria faça mais pães?"
+  },
+  {
+    "id": 15,
+    "source": "Guardar, investir e ter um objetivo",
+    "skill": "Distinguir aportes, rendimento e risco e relacionar objetivo, prazo e recurso disponível.",
+    "icon": "pig",
+    "rounds": [
+      {
+        "mode": "time",
+        "p": [2, 1, 4, 8, 10],
+        "ask": "Teste cada caixa na data do plano.",
+        "q": "Qual caixa abre a tempo?",
+        "opts": ["Só B", "Só A", "As duas"],
+        "hint": "Veja primeiro se pode retirar o dinheiro a tempo.",
+        "proof": []
+      },
+      {
+        "mode": "time",
+        "p": [5, 1, 4, 8, 10],
+        "ask": "Teste cada caixa na data do plano.",
+        "q": "Quais caixas abrem a tempo?",
+        "opts": ["Só A", "Só B", "As duas"],
+        "hint": "Veja primeiro se pode retirar o dinheiro a tempo.",
+        "proof": []
+      },
+      {
+        "mode": "time",
+        "p": [5, 1, 4, 7, 10],
+        "ask": "Teste cada caixa na data do plano.",
+        "q": "Qual caixa atende aos dois pedidos?",
+        "opts": ["Só A", "As duas", "Só B"],
+        "hint": "Veja primeiro se pode retirar o dinheiro a tempo.",
+        "proof": ["B abre a tempo e tem 10", "B abre primeiro"]
+      }
+    ],
+    "story": [
+      "Lia precisa de dinheiro no dia 2.",
+      "Léo pode esperar até o dia 5.",
+      "Léo precisa de 8 moedas até o dia 5."
+    ],
+    "title": "Dois planos e dois prazos",
+    "dictionary": [
+      ["calendar", "Prazo", "Quando vou precisar do dinheiro?"],
+      ["shield", "Risco", "O que pode dar errado?"]
+    ],
+    "fact": "Para cada objetivo, confira a data, o valor e o que pode dar errado. Um plano pode servir para uma data e falhar em outra.",
+    "intro": "Lia precisa de dinheiro no dia 2.",
+    "whyHint": "Teste as duas datas. Depois procure qual caixa tem pelo menos 8.",
+    "coach": "Qual caixa você usaria se o pagamento fosse amanhã?"
+  },
+  {
+    "id": 16,
+    "source": "Risco, retorno, prazo e liquidez",
+    "skill": "Distinguir riscos de crédito, mercado e liquidez e comparar opções segundo uma finalidade.",
+    "icon": "shield",
+    "rounds": [
+      {
+        "mode": "match",
+        "p": [],
+        "ask": "Escolha uma placa e encaixe no desenho.",
+        "q": "",
+        "opts": [],
+        "hint": "Crédito. Risco de não receber.",
+        "proof": []
+      },
+      {
+        "mode": "file",
+        "p": [],
+        "ask": "Abra as duas pistas e compare.",
+        "q": "Que risco apareceu na venda?",
+        "opts": ["Mercado", "Crédito", "Nenhum"],
+        "hint": "O preço mudou ou alguém deixou de pagar?",
+        "proof": [],
+        "cards": [
+          ["shield", "Proteção", "Pode cobrir falta de pagamento."],
+          ["graph", "Venda", "O preço caiu de 8 para 6."]
+        ]
+      },
+      {
+        "mode": "proof",
+        "p": [],
+        "ask": "Investigue o novo caso com a lupa.",
+        "q": "Que risco apareceu desta vez?",
+        "opts": ["Mercado", "Crédito", "Só atraso na loja"],
+        "hint": "Veja quem deixou de pagar.",
+        "proof": ["O emissor não pagou", "O preço caiu na venda"],
+        "cards": [
+          ["bank", "Emissor", "Não pagou o combinado."],
+          ["shield", "Escudo", "É preciso conferir as condições."]
+        ]
+      }
+    ],
+    "story": [
+      "Um investimento tem um escudo. Ele protege de tudo?",
+      "Lia quer vender um papel antes da data final.",
+      "Desta vez a data final chegou."
+    ],
+    "title": "O escudo e o preço",
+    "terms": ["Crédito", "Mercado"],
+    "labels": ["Risco de não receber", "Risco de queda do preço"],
+    "art": ["shield", "graph"],
+    "fact": "Crédito. Risco de não receber. Mercado. Risco de queda do preço.",
+    "dictionary": [
+      ["shield", "Crédito", "Risco de não receber."],
+      ["graph", "Mercado", "Risco de queda do preço."],
+      ["bank", "Emissor", "Quem se compromete a devolver o dinheiro do título."]
+    ],
+    "intro": "Um investimento tem um escudo. Ele protege de tudo?",
+    "whyHint": "Foi o preço que mudou ou alguém deixou de pagar?",
+    "coach": "O escudo garante o preço de venda antes da data final?",
+    "compare": [
+      ["Momento", "Venda antes do fim.", "Dia do vencimento."],
+      ["Problema", "O preço caiu.", "O emissor não pagou."]
+    ]
+  },
+  {
+    "id": 17,
+    "source": "O que fica combinado na renda fixa?",
+    "skill": "Reconhecer regras prefixadas, pós-fixadas e híbridas sem concluir risco zero.",
+    "icon": "calendar",
+    "rounds": [
+      {
+        "mode": "match",
+        "p": [],
+        "ask": "Escolha uma placa e encaixe no desenho.",
+        "q": "",
+        "opts": [],
+        "hint": "Vencimento. Data final combinada.",
+        "proof": []
+      },
+      {
+        "mode": "file",
+        "p": [],
+        "ask": "Abra as duas pistas e compare.",
+        "q": "Quanto chegou à carteira?",
+        "opts": ["7", "2", "9"],
+        "hint": "Procure o valor previsto no contrato.",
+        "proof": [],
+        "cards": [
+          ["calendar", "Contrato", "Prevê 9 no vencimento."],
+          ["wallet", "Pagamento", "O emissor pagou o combinado."]
+        ]
+      },
+      {
+        "mode": "proof",
+        "p": [],
+        "ask": "Investigue o novo caso com a lupa.",
+        "q": "Se aceitar hoje, quanto recebe?",
+        "opts": ["7", "9", "16"],
+        "hint": "Procure o preço que o comprador oferece hoje.",
+        "proof": ["O fim já chegou", "Vale a oferta de hoje"],
+        "cards": [
+          ["calendar", "No fim", "O contrato prevê 9."],
+          ["tag", "Hoje", "Um comprador oferece 7."]
+        ]
+      }
+    ],
+    "story": [
+      "Léo pode esperar até o fim ou vender hoje.",
+      "Um papel prefixado chega à data final.",
+      "Agora Lia precisa vender mais cedo."
+    ],
+    "title": "Vender antes da data",
+    "terms": ["Vencimento", "Venda antes"],
+    "labels": ["Data final combinada", "Usa o preço do dia"],
+    "art": ["calendar", "tag"],
+    "fact": "Vencimento. Data final combinada. Venda antes. Usa o preço do dia.",
+    "dictionary": [
+      ["calendar", "Vencimento", "Data final combinada."],
+      ["tag", "Venda antes", "Usa o preço do dia."],
+      ["paper", "Prefixado", "A taxa é combinada no início para quem fica até o vencimento."]
+    ],
+    "intro": "Léo pode esperar até o fim ou vender hoje.",
+    "whyHint": "Veja qual valor alguém oferece agora e qual era o da data final.",
+    "coach": "O que pode acontecer se você precisar vender antes do fim?",
+    "compare": [
+      ["Quando", "No vencimento.", "Antes da data final."],
+      ["Valor", "Pagamento de 9.", "Oferta de 7."]
+    ]
+  },
+  {
+    "id": 18,
+    "source": "CDI, IPCA e comparações de rendimento",
+    "skill": "Relacionar CDI e Selic a juros, e IPCA e IGP-M a inflação, com quadro de consulta.",
+    "icon": "dial",
+    "rounds": [
+      {
+        "mode": "match",
+        "p": [],
+        "ask": "Escolha uma placa e encaixe no desenho.",
+        "q": "",
+        "opts": [],
+        "hint": "CDI. Referência de juros.",
+        "proof": []
+      },
+      {
+        "mode": "file",
+        "p": [],
+        "ask": "Abra as duas pistas e compare.",
+        "q": "Os períodos são iguais?",
+        "opts": ["Diferentes", "Iguais", "Falta o ganho"],
+        "hint": "Um mês dura tanto quanto dois?",
+        "proof": [],
+        "cards": [
+          ["calendar", "Plano A", "Ganhou 3 em janeiro."],
+          ["calendar", "Plano B", "Ganhou 4 em dois meses."]
+        ]
+      },
+      {
+        "mode": "proof",
+        "p": [],
+        "ask": "Investigue o novo caso com a lupa.",
+        "q": "Qual ganhou mais em janeiro?",
+        "opts": ["Plano A", "Empate", "Plano B"],
+        "hint": "Compare apenas os ganhos do mesmo mês.",
+        "proof": ["2 é mais que 1 no mesmo mês", "A sigla decide o ganho"],
+        "cards": [
+          ["dial", "Plano A", "Com o CDI, ganhou 2 em janeiro."],
+          ["basket", "Plano B", "Com o IPCA, ganhou 1 em janeiro."]
+        ]
+      }
+    ],
+    "story": [
+      "O jornal trouxe duas siglas. O que cada uma acompanha?",
+      "Lia compara dois ganhos passados.",
+      "Os dois planos começaram com 10."
+    ],
+    "title": "A mesma janela de tempo",
+    "terms": ["CDI", "IPCA"],
+    "labels": ["Referência de juros", "Índice de preços"],
+    "art": ["dial", "basket"],
+    "fact": "CDI. Referência de juros. IPCA. Índice de preços.",
+    "dictionary": [
+      ["dial", "CDI", "Referência de juros."],
+      ["basket", "IPCA", "Índice de preços."]
+    ],
+    "intro": "O jornal trouxe duas siglas. O que cada uma acompanha?",
+    "whyHint": "Confira o início e o mês. Depois compare o que cada plano ganhou.",
+    "coach": "Por que seria difícil comparar um mês com dois?",
+    "compare": [
+      ["Plano A", "3 em janeiro.", "2 em janeiro."],
+      ["Plano B", "4 em dois meses.", "1 em janeiro."]
+    ]
+  },
+  {
+    "id": 19,
+    "source": "Poupar é uma ação; poupança é um produto",
+    "skill": "Distinguir o hábito de poupar da aplicação poupança e compreender sua regra de remuneração.",
+    "icon": "dial",
+    "rounds": [
+      {
+        "mode": "match",
+        "p": [],
+        "ask": "Escolha uma placa e encaixe no desenho.",
+        "q": "",
+        "opts": [],
+        "hint": "Meta da Selic. Ajuda a definir a regra.",
+        "proof": []
+      },
+      {
+        "mode": "file",
+        "p": [],
+        "ask": "Abra as duas pistas e compare.",
+        "q": "O adicional segue sempre a mesma regra?",
+        "opts": ["É sempre fixo", "Pode mudar", "Só depende da TR"],
+        "hint": "Compare as duas faixas. Não precisa calcular.",
+        "proof": [],
+        "cards": [
+          ["dial", "Acima de 8,5%", "Adicional fixo de 0,5% ao mês."],
+          ["pig", "Até 8,5%", "Adicional ligado à meta da Selic."]
+        ]
+      },
+      {
+        "mode": "proof",
+        "p": [],
+        "ask": "Investigue o novo caso com a lupa.",
+        "q": "Qual regra vale agora para um depósito novo?",
+        "opts": ["Fixa em 0,5%", "Sem rendimento", "Ligada à Selic"],
+        "hint": "Consulte a regra da faixa até 8,5% em Descoberta.",
+        "proof": ["O saldo mudou", "8% fica na faixa até 8,5%"],
+        "cards": [
+          ["dial", "Antes", "9% fica na faixa fixa."],
+          ["dial", "Agora", "Até 8,5%, a regra segue a Selic."]
+        ]
+      }
+    ],
+    "story": [
+      "Lia quer descobrir como a poupança rende.",
+      "Veja a parte adicional nos depósitos novos.",
+      "A meta passou de 9% para 8% ao ano."
+    ],
+    "title": "A regra da poupança",
+    "terms": ["Meta da Selic", "Poupança"],
+    "labels": ["Ajuda a definir a regra", "Tem regra de rendimento"],
+    "art": ["dial", "pig"],
+    "fact": "Para depósitos novos, acima de 8,5% ao ano o adicional é de 0,5% ao mês. Até 8,5%, usa 70% da meta anual da Selic, convertida para o mês. Soma-se a TR, a Taxa Referencial.",
+    "dictionary": [
+      ["dial", "Meta da Selic", "Ajuda a definir a regra."],
+      ["pig", "Poupança", "Tem regra de rendimento."],
+      ["graph", "Até 8,5% ao ano", "A parte adicional acompanha a meta da Selic."],
+      ["graph", "TR", "É a Taxa Referencial. Também entra no cálculo da poupança."]
+    ],
+    "intro": "Lia quer descobrir como a poupança rende.",
+    "whyHint": "Localize 8 e 9 em lados diferentes da marca de 8,5.",
+    "coach": "Se a meta voltar a 9%, qual regra você consultaria?",
+    "compare": [["Meta", "9% ao ano.", "8% ao ano."], ["Faixa", "Acima de 8,5%.", "Até 8,5%."]]
+  },
+  {
+    "id": 20,
+    "source": "Os títulos do Tesouro e seus objetivos",
+    "skill": "Reconhecer o empréstimo ao governo e a existência de objetivos e prazos diferentes.",
+    "icon": "treasury",
+    "rounds": [
+      {
+        "mode": "match",
+        "p": [],
+        "ask": "Escolha uma placa e encaixe no desenho.",
+        "q": "",
+        "opts": [],
+        "hint": "Tesouro. Recebe o empréstimo.",
+        "proof": []
+      },
+      {
+        "mode": "file",
+        "p": [],
+        "ask": "Abra as duas pistas e compare.",
+        "q": "Vale copiar os horários do Reserva?",
+        "opts": ["Copiar tudo", "Nunca resgatar", "Ver cada regra"],
+        "hint": "Compare as condições de resgate.",
+        "proof": [],
+        "cards": [
+          ["treasury", "Reserva", "Tem acesso em horários amplos."],
+          ["paper", "Outro título", "Tem horários próprios."]
+        ]
+      },
+      {
+        "mode": "proof",
+        "p": [],
+        "ask": "Investigue o novo caso com a lupa.",
+        "q": "Qual atende agora neste exemplo?",
+        "opts": ["Reserva", "Outro título", "Os dois"],
+        "hint": "Procure o serviço disponível neste momento.",
+        "proof": ["Os dois são do Tesouro", "O outro só libera amanhã"],
+        "cards": [
+          ["open", "Reserva", "O serviço está disponível agora."],
+          ["clock", "Outro título", "O pedido só é atendido amanhã."]
+        ]
+      }
+    ],
+    "story": [
+      "Léo vai emprestar ao governo. Quando pode retirar?",
+      "Léo consulta dois títulos do Tesouro.",
+      "Léo quer retirar à noite."
+    ],
+    "title": "Cada título, seu relógio",
+    "terms": ["Tesouro", "Resgate"],
+    "labels": ["Recebe o empréstimo", "Hora de retirar o valor"],
+    "art": ["treasury", "clock"],
+    "fact": "Tesouro. Recebe o empréstimo. Resgate. Hora de retirar o valor.",
+    "dictionary": [
+      ["treasury", "Tesouro", "Recebe o empréstimo."],
+      ["clock", "Resgate", "Hora de retirar o valor."],
+      ["paper", "Tesouro Reserva", "Um título com suas próprias condições de resgate."],
+      ["graph", "Tesouro Selic", "Segue a Selic e tem regras próprias de resgate."]
+    ],
+    "intro": "Léo vai emprestar ao governo. Quando pode retirar?",
+    "whyHint": "Aponte em qual cartão é possível retirar agora.",
+    "coach": "Como você saberia se dá para retirar o dinheiro hoje à noite?",
+    "compare": [
+      ["Reserva", "Tem horários amplos.", "Disponível agora."],
+      ["Outro título", "Tem horários próprios.", "Libera amanhã."]
+    ]
+  },
+  {
+    "id": 21,
+    "source": "Quem recebe o empréstimo?",
+    "skill": "Relacionar, com consulta, um título à instituição que recebeu o empréstimo.",
+    "icon": "bank",
+    "rounds": [
+      {
+        "mode": "match",
+        "p": [],
+        "ask": "Escolha uma placa e encaixe no desenho.",
+        "q": "",
+        "opts": [],
+        "hint": "CDB. Emitido por um banco.",
+        "proof": []
+      },
+      {
+        "mode": "file",
+        "p": [],
+        "ask": "Abra as duas pistas e compare.",
+        "q": "Qual pode ser o RDC?",
+        "opts": ["Os dois", "Papel B", "Papel A"],
+        "hint": "Procure a cooperativa de crédito.",
+        "proof": [],
+        "cards": [
+          ["bank", "Papel A", "O banco recebeu o dinheiro."],
+          ["people", "Papel B", "A cooperativa recebeu o dinheiro."]
+        ]
+      },
+      {
+        "mode": "proof",
+        "p": [],
+        "ask": "Investigue o novo caso com a lupa.",
+        "q": "Onde está o CDB?",
+        "opts": ["Papel A", "Nos dois", "Papel B"],
+        "hint": "Confira quem emitiu cada papel.",
+        "proof": ["A letra B é azul", "Quem emite o CDB é o banco"],
+        "cards": [
+          ["people", "Papel A", "Agora mostra a cooperativa."],
+          ["bank", "Papel B", "Agora mostra o banco."]
+        ]
+      }
+    ],
+    "story": [
+      "Dois papéis chegaram à vila. Quem recebeu o dinheiro?",
+      "Dois comprovantes perderam os nomes.",
+      "O aplicativo mudou a ordem dos papéis."
+    ],
+    "title": "A quem emprestei?",
+    "terms": ["CDB", "RDC"],
+    "labels": ["Emitido por um banco", "Emitido por cooperativa de crédito"],
+    "art": ["bank", "people"],
+    "fact": "CDB. Emitido por um banco. RDC. Emitido por cooperativa de crédito.",
+    "dictionary": [
+      ["bank", "CDB", "Emitido por um banco."],
+      ["people", "RDC", "Emitido por cooperativa de crédito."]
+    ],
+    "intro": "Dois papéis chegaram à vila. Quem recebeu o dinheiro?",
+    "whyHint": "Procure quem recebeu o depósito. A letra do cartão pode mudar.",
+    "coach": "Quem recebeu o dinheiro de cada depósito?",
+    "compare": [["Papel A", "Banco.", "Cooperativa."], ["Papel B", "Cooperativa.", "Banco."]]
+  },
+  {
+    "id": 22,
+    "source": "Proteção tem cobertura e limite",
+    "skill": "Reconhecer que a proteção depende de produto e condições, sem memorizar limites.",
+    "icon": "paper",
+    "rounds": [
+      {
+        "mode": "match",
+        "p": [],
+        "ask": "Escolha uma placa e encaixe no desenho.",
+        "q": "",
+        "opts": [],
+        "hint": "CDB. Pode ter proteção do FGC.",
+        "proof": []
+      },
+      {
+        "mode": "file",
+        "p": [],
+        "ask": "Abra as duas pistas e compare.",
+        "q": "Qual pode ter a garantia do FGC?",
+        "opts": ["Fundo", "Os dois", "CDB"],
+        "hint": "O escudo depende do produto e da instituição.",
+        "proof": [],
+        "cards": [
+          ["bank", "CDB", "Banco associado e depósito elegível."],
+          ["house", "Fundo", "Uma cota de fundo imobiliário."]
+        ]
+      },
+      {
+        "mode": "proof",
+        "p": [],
+        "ask": "Investigue o novo caso com a lupa.",
+        "q": "Qual tem a proteção do FGC?",
+        "opts": ["Nenhum", "Debênture", "Os dois"],
+        "hint": "Debêntures e cotas de fundo ficam fora dessa garantia.",
+        "proof": ["Estão na mesma corretora", "Fundo e debênture ficam de fora"],
+        "cards": [
+          ["factory", "Debênture", "É uma dívida de empresa."],
+          ["basket", "Fundo", "É uma cota de fundo."]
+        ]
+      }
+    ],
+    "story": [
+      "Lia procura a proteção do FGC na corretora.",
+      "Uma corretora vende os dois produtos.",
+      "O CDB saiu da vitrine."
+    ],
+    "title": "O que o escudo cobre?",
+    "terms": ["CDB", "Fundo"],
+    "labels": ["Pode ter proteção do FGC", "Cota sem proteção do FGC"],
+    "art": ["paper", "basket"],
+    "fact": "CDB. Pode ter proteção do FGC. Fundo. Cota sem proteção do FGC.",
+    "dictionary": [
+      ["paper", "CDB", "Pode ter proteção do FGC."],
+      ["basket", "Fundo", "Cota sem proteção do FGC."],
+      [
+        "shield",
+        "FGC",
+        "Fundo Garantidor de Créditos. Cobre alguns depósitos, dentro de limites e condições."
+      ],
+      ["factory", "Debênture", "É um empréstimo a uma empresa. Fica fora da garantia do FGC."]
+    ],
+    "intro": "Lia procura a proteção do FGC na corretora.",
+    "whyHint": "Procure o tipo de produto. A loja que vende é a mesma nos dois cartões.",
+    "coach": "Que informação você precisa além do nome da corretora?",
+    "compare": [
+      ["Produto A", "CDB de banco.", "Debênture."],
+      ["Produto B", "Cota de fundo.", "Outra cota de fundo."]
+    ]
+  },
+  {
+    "id": 23,
+    "source": "Emprestar e ser sócio são papéis diferentes",
+    "skill": "Reconhecer participação societária, oscilação, dividendos e retorno total sem prometer ganhos.",
+    "icon": "share",
+    "rounds": [
+      {
+        "mode": "path",
+        "p": [5, 4, 6],
+        "ask": "Abra os dois caminhos possíveis da ação.",
+        "q": "Em qual caminho o preço caiu?",
+        "opts": ["Caminho B", "Nos dois", "Caminho A"],
+        "hint": "Compare cada preço com o valor do começo.",
+        "proof": []
+      },
+      {
+        "mode": "path",
+        "p": [5, 6, 4],
+        "ask": "Abra os dois caminhos possíveis da ação.",
+        "q": "Em qual caminho se ganha 1 ao vender?",
+        "opts": ["Caminho B", "Nos dois", "Caminho A"],
+        "hint": "Tire do preço de venda as 5 moedas que a ação custou.",
+        "proof": []
+      },
+      {
+        "mode": "path",
+        "p": [5, 3, 7],
+        "ask": "Abra os dois caminhos possíveis da ação.",
+        "q": "O ganho está garantido?",
+        "opts": ["Sim, sempre", "Não", "Só por ser sócio"],
+        "hint": "Compare cada preço com o valor do começo.",
+        "proof": ["Só olhei o preço 7", "Um caminho termina em 3"]
+      }
+    ],
+    "story": [
+      "O cartão começou valendo 5.",
+      "Agora os caminhos trocaram de lugar.",
+      "A diferença entre os caminhos aumentou."
+    ],
+    "title": "O cartão de participação",
+    "dictionary": [
+      ["share", "Ação", "Uma parte da empresa."],
+      ["coin", "Dividendos", "Lucro que pode ser distribuído."],
+      ["people", "Sócio", "É dono de uma parte do negócio e pode ganhar ou perder."]
+    ],
+    "fact": "Compare cada preço com o valor do começo. Uma parte da empresa. Lucro que pode ser distribuído.",
+    "intro": "O cartão começou valendo 5.",
+    "whyHint": "Confira se os dois caminhos terminam acima do preço de compra.",
+    "coach": "O que muda se o preço final for igual ao da compra?"
+  },
+  {
+    "id": 24,
+    "source": "Bolsa, índices e diferentes fundos",
+    "skill": "Distinguir ambiente e indicador e reconhecer os exemplos com apoio de imagens.",
+    "icon": "house",
+    "rounds": [
+      {
+        "mode": "match",
+        "p": [],
+        "ask": "Escolha uma placa e encaixe no desenho.",
+        "q": "",
+        "opts": [],
+        "hint": "FII. Fundo ligado a imóveis.",
+        "proof": []
+      },
+      {
+        "mode": "file",
+        "p": [],
+        "ask": "Abra as duas pistas e compare.",
+        "q": "Qual combina com o Fiagro?",
+        "opts": ["Cesta A", "As duas", "Cesta B"],
+        "hint": "Procure o agronegócio.",
+        "proof": [],
+        "cards": [
+          ["house", "Cesta A", "Tem negócios de prédios."],
+          ["plant", "Cesta B", "Tem negócios do campo."]
+        ]
+      },
+      {
+        "mode": "proof",
+        "p": [],
+        "ask": "Investigue o novo caso com a lupa.",
+        "q": "Qual combina com o FII?",
+        "opts": ["Nenhuma", "Cesta A", "Cesta B"],
+        "hint": "Procure os imóveis urbanos.",
+        "proof": ["A cesta veio primeiro", "A cesta reúne imóveis"],
+        "cards": [
+          ["plant", "Cesta A", "Agora reúne negócios agrícolas."],
+          ["house", "Cesta B", "Agora reúne imóveis urbanos."]
+        ]
+      }
+    ],
+    "story": [
+      "Um fundo tem prédios e o outro tem plantações.",
+      "Duas cestas de investimentos chegaram.",
+      "A cesta do campo mudou de lugar."
+    ],
+    "title": "Prédio ou plantação?",
+    "terms": ["FII", "Fiagro"],
+    "labels": ["Fundo ligado a imóveis", "Fundo ligado ao agronegócio"],
+    "art": ["house", "plant"],
+    "fact": "FII. Fundo ligado a imóveis. Fiagro. Fundo ligado ao agronegócio.",
+    "dictionary": [
+      ["house", "FII", "Fundo ligado a imóveis."],
+      ["plant", "Fiagro", "Fundo ligado ao agronegócio."]
+    ],
+    "intro": "Um fundo tem prédios e o outro tem plantações.",
+    "whyHint": "Compare o que há dentro de cada fundo. Ignore a posição das cestas.",
+    "coach": "Como você reconheceria o fundo se as cestas trocassem de lugar?",
+    "compare": [
+      ["Cesta A", "Prédios.", "Agronegócio."],
+      ["Cesta B", "Agronegócio.", "Imóveis urbanos."]
+    ]
+  },
+  {
+    "id": 25,
+    "source": "Ofertas, pressão e proteção dos dados",
+    "skill": "Reconhecer custos ocultos, pressão comercial e pedidos de dados e comparar ofertas em simulação.",
+    "icon": "phone",
+    "rounds": [
+      {
+        "mode": "match",
+        "p": [],
+        "ask": "Escolha uma placa e encaixe no desenho.",
+        "q": "",
+        "opts": [],
+        "hint": "Alerta. Alguém pediu seu código.",
+        "proof": []
+      },
+      {
+        "mode": "file",
+        "p": [],
+        "ask": "Abra as duas pistas e compare.",
+        "q": "Qual é o próximo passo seguro?",
+        "opts": ["Pedir ajuda", "Enviar código", "Clicar no link"],
+        "hint": "Pare antes de responder. Mostre a mensagem a um adulto.",
+        "proof": [],
+        "cards": [
+          ["phone", "Promessa", "Você ganhou! Não conte a ninguém!"],
+          ["cross", "Pedido", "Envie seu código agora."]
+        ]
+      },
+      {
+        "mode": "proof",
+        "p": [],
+        "ask": "Investigue o novo caso com a lupa.",
+        "q": "O que fazer com o código?",
+        "opts": ["Enviar metade", "Não enviar", "Enviar rápido"],
+        "hint": "Uma foto pode ser copiada. Não compartilhe códigos.",
+        "proof": ["A foto pode ter sido copiada", "A foto prova quem é"],
+        "cards": [
+          ["people", "Foto", "Parece alguém da turma."],
+          ["shield", "Novo pedido", "Só quero seu código por um minuto."]
+        ]
+      }
+    ],
+    "story": [
+      "Chegou uma mensagem estranha. Como se proteger?",
+      "Lia recebeu uma mensagem de prêmio.",
+      "Agora a mensagem tem a foto de um amigo."
+    ],
+    "title": "O código secreto",
+    "terms": ["Alerta", "Proteção"],
+    "labels": ["Alguém pediu seu código", "Chamar um adulto de confiança"],
+    "art": ["phone", "shield"],
+    "fact": "Não responda nem abra links de mensagens suspeitas. Mostre a mensagem a um adulto de confiança e use os canais oficiais.",
+    "dictionary": [
+      ["phone", "Alerta", "Alguém pediu seu código."],
+      ["shield", "Proteção", "Chamar um adulto de confiança."]
+    ],
+    "intro": "Chegou uma mensagem estranha. Como se proteger?",
+    "whyHint": "Olhe o pedido da mensagem. Uma foto conhecida torna o pedido seguro?",
+    "coach": "A quem você mostraria a mensagem sem responder a ela?",
+    "compare": [
+      ["Mensagem", "Promessa de prêmio.", "Foto de um amigo."],
+      ["Pedido", "Envie seu código.", "Envie seu código."]
+    ]
+  },
+  {
+    "id": 26,
+    "source": "Como pensar e conferir suas respostas",
+    "skill": "Identificar o que se pede, selecionar dados, verificar alternativas e planejar a revisão da prova.",
+    "icon": "book",
+    "rounds": [
+      {
+        "mode": "match",
+        "p": [],
+        "ask": "Escolha uma placa e encaixe no desenho.",
+        "q": "",
+        "opts": [],
+        "hint": "Pergunta. Mostra o que descobrir.",
+        "proof": []
+      },
+      {
+        "mode": "file",
+        "p": [],
+        "ask": "Abra as duas pistas e compare.",
+        "q": "O que ajuda a resolver a nova conta?",
+        "opts": ["Copiar A", "Sempre usar B", "Refazer a conta"],
+        "hint": "Veja qual número mudou.",
+        "proof": [],
+        "cards": [
+          ["book", "Exemplo", "5 menos 2 dá 3. Letra A."],
+          ["pencil", "Nova conta", "5 menos 1 dá 4. Letra B."]
+        ]
+      },
+      {
+        "mode": "proof",
+        "p": [],
+        "ask": "Investigue o novo caso com a lupa.",
+        "q": "Qual letra indica 4 agora?",
+        "opts": ["A", "B", "Nenhuma"],
+        "hint": "Procure o valor na nova lista.",
+        "proof": ["B sempre vale 4", "A letra A agora vale 4"],
+        "cards": [
+          ["pencil", "Conta", "5 menos 1 dá 4."],
+          ["book", "Alternativas", "Agora A vale 4 e B vale 3."]
+        ]
+      }
+    ],
+    "story": [
+      "Léo quer saber se entendeu ou só decorou.",
+      "Léo decorou a letra da resposta.",
+      "A conta ficou igual. As letras mudaram."
+    ],
+    "title": "A resposta mudou?",
+    "terms": ["Pergunta", "Conferência"],
+    "labels": ["Mostra o que descobrir", "Testa a resposta"],
+    "art": ["book", "pencil"],
+    "fact": "Pergunta. Mostra o que descobrir. Conferência. Testa a resposta.",
+    "dictionary": [
+      ["book", "Pergunta", "Mostra o que descobrir."],
+      ["pencil", "Conferência", "Testa a resposta."]
+    ],
+    "intro": "Léo quer saber se entendeu ou só decorou.",
+    "whyHint": "Refaça a conta. Só depois procure a letra que tem esse valor.",
+    "coach": "Se as letras mudarem de lugar, como você confere a resposta?",
+    "compare": [
+      ["Conta", "5 menos 1 dá 4.", "A mesma conta."],
+      ["Onde está o 4?", "Na letra B.", "Na letra A."]
+    ]
+  },
+  {
+    "id": 27,
+    "source": "Instituições e supervisão",
+    "skill": "Distinguir funções e condições: Instituições e supervisão",
+    "icon": "bank",
+    "rounds": [
+      {
+        "mode": "match",
+        "p": [],
+        "ask": "Escolha uma placa e encaixe no desenho.",
+        "q": "",
+        "opts": [],
+        "hint": "Banco. Oferece contas e depósitos.",
+        "proof": []
+      },
+      {
+        "mode": "file",
+        "p": [],
+        "ask": "Abra as duas pistas e compare.",
+        "q": "Quem oferece a conta?",
+        "opts": ["Os dois", "Banco", "Banco Central"],
+        "hint": "Procure o atendimento ao cliente.",
+        "proof": [],
+        "cards": [
+          ["bank", "Atendimento", "O banco oferece a conta."],
+          ["shield", "Supervisão", "O Banco Central fiscaliza o banco."]
+        ]
+      },
+      {
+        "mode": "proof",
+        "p": [],
+        "ask": "Investigue o novo caso com a lupa.",
+        "q": "Quem supervisiona o banco?",
+        "opts": ["Cliente", "Loja", "Banco Central"],
+        "hint": "Procure quem verifica as regras.",
+        "proof": ["Ele vende o produto", "Ele fiscaliza o banco"],
+        "cards": [
+          ["bank", "Na agência", "O banco cuida dos depósitos."],
+          ["shield", "Na supervisão", "O Banco Central verifica regras."]
+        ]
+      }
+    ],
+    "story": [
+      "Um banco atende Lia. Quem confere se ele segue as regras?",
+      "Lia quer abrir uma conta com um adulto.",
+      "A turma quer saber quem fiscaliza o banco."
+    ],
+    "title": "Duas funções na vila",
+    "terms": ["Banco", "Banco Central"],
+    "labels": ["Oferece contas e depósitos", "Supervisiona os bancos"],
+    "art": ["bank", "shield"],
+    "fact": "Banco. Oferece contas e depósitos. Banco Central. Supervisiona os bancos.",
+    "dictionary": [
+      ["bank", "Banco", "Oferece contas e depósitos."],
+      ["shield", "Banco Central", "Supervisiona os bancos."]
+    ],
+    "intro": "Um banco atende Lia. Quem confere se ele segue as regras?",
+    "whyHint": "Aponte quem confere se o banco segue as regras.",
+    "coach": "Quem oferece a conta e quem verifica se o banco segue as regras?",
+    "compare": [
+      ["Pergunta", "Quem abre a conta?", "Quem fiscaliza?"],
+      ["Tarefa", "Atender o cliente.", "Conferir regras."]
+    ]
+  },
+  {
+    "id": 28,
+    "source": "A referência de uma regra",
+    "skill": "Distinguir funções e condições: A referência de uma regra",
+    "icon": "dial",
+    "rounds": [
+      {
+        "mode": "match",
+        "p": [],
+        "ask": "Escolha uma placa e encaixe no desenho.",
+        "q": "",
+        "opts": [],
+        "hint": "CDI. Serve de referência.",
+        "proof": []
+      },
+      {
+        "mode": "file",
+        "p": [],
+        "ask": "Abra as duas pistas e compare.",
+        "q": "Já sabemos o ganho exato?",
+        "opts": ["Zero", "Ainda não", "110% do dinheiro"],
+        "hint": "110% de quê? Descubra qual é a base.",
+        "proof": [],
+        "cards": [
+          ["paper", "Anúncio", "O papel paga 110% do CDI."],
+          ["calendar", "Calendário", "O CDI futuro é desconhecido."]
+        ]
+      },
+      {
+        "mode": "proof",
+        "p": [],
+        "ask": "Investigue o novo caso com a lupa.",
+        "q": "Quantas marcas a mais há em 110% do CDI?",
+        "opts": ["10", "11", "1"],
+        "hint": "Compare o final das duas réguas.",
+        "proof": ["A base é todo o saldo", "Há 11 em vez de 10"],
+        "cards": [
+          ["dial", "Referência", "100% do CDI vale 10 marcas."],
+          ["graph", "Regra", "110% do CDI vale 11 marcas."]
+        ]
+      }
+    ],
+    "story": [
+      "Um anúncio diz 110% do CDI. De onde vem esse número?",
+      "Lia lê um anúncio de rendimento.",
+      "Veja uma régua de brincadeira."
+    ],
+    "title": "Uma parte do CDI",
+    "terms": ["CDI", "110% do CDI"],
+    "labels": ["Serve de referência", "Usa o CDI como base"],
+    "art": ["dial", "paper"],
+    "fact": "CDI. Serve de referência. 110% do CDI. Usa o CDI como base.",
+    "dictionary": [
+      ["dial", "CDI", "Serve de referência."],
+      ["paper", "110% do CDI", "Usa o CDI como base."],
+      ["dial", "Base", "É a medida que usamos para comparar. Aqui é o CDI."]
+    ],
+    "intro": "Um anúncio diz 110% do CDI. De onde vem esse número?",
+    "whyHint": "Conte as marcas da régua inteira. Repare na marca que foi acrescentada.",
+    "coach": "Qual é a referência usada na régua?",
+    "compare": [
+      ["Referência", "CDI futuro desconhecido.", "10 marcas na régua."],
+      ["Regra", "110% do CDI.", "A mesma regra."]
+    ]
+  },
+  {
+    "id": 29,
+    "source": "Acesso e crédito do rendimento",
+    "skill": "Distinguir funções e condições: Acesso e crédito do rendimento",
+    "icon": "wallet",
+    "rounds": [
+      {
+        "mode": "ledger",
+        "p": [4, 2, 0],
+        "ask": "Registre o depósito e confira se houve ganho.",
+        "q": "Quanto veio de rendimento?",
+        "opts": ["0", "6", "2"],
+        "hint": "Confira a origem de cada entrada antes de chamar tudo de ganho.",
+        "proof": []
+      },
+      {
+        "mode": "ledger",
+        "p": [4, 2, 1],
+        "ask": "Registre cada movimento na ordem.",
+        "q": "Quanto veio do rendimento?",
+        "opts": ["3", "7", "1"],
+        "hint": "Confira a origem de cada entrada antes de chamar tudo de ganho.",
+        "proof": []
+      },
+      {
+        "mode": "ledger",
+        "p": [4, 3, 0],
+        "ask": "Registre cada movimento na ordem.",
+        "q": "Houve rendimento neste caso?",
+        "opts": ["Ganhou 1", "Ganhou 3", "Não houve"],
+        "hint": "Confira a origem de cada entrada antes de chamar tudo de ganho.",
+        "proof": ["O depósito explica tudo", "O saldo subiu"]
+      }
+    ],
+    "story": [
+      "Lia tinha 4 e fez um depósito de 2.",
+      "O extrato mostra também um rendimento.",
+      "O saldo chegou a 7 de outro jeito."
+    ],
+    "title": "Depósito ou rendimento?",
+    "dictionary": [
+      ["wallet", "Depósito", "Dinheiro que você colocou."],
+      ["plant", "Rendimento", "O que a aplicação ganhou."]
+    ],
+    "fact": "Confira a origem de cada entrada antes de chamar tudo de ganho. Dinheiro que você colocou. O que a aplicação ganhou.",
+    "intro": "Lia tinha 4 e fez um depósito de 2.",
+    "whyHint": "Mostre de onde vieram as três moedas que entraram.",
+    "coach": "Como o mesmo saldo pode ter duas histórias?"
+  },
+  {
+    "id": 30,
+    "source": "Selic, Prefixado e IPCA+",
+    "skill": "Distinguir funções e condições: Selic, Prefixado e IPCA+",
+    "icon": "basket",
+    "rounds": [
+      {
+        "mode": "match",
+        "p": [],
+        "ask": "Escolha uma placa e encaixe no desenho.",
+        "q": "",
+        "opts": [],
+        "hint": "IPCA. Mostra como variam os preços.",
+        "proof": []
+      },
+      {
+        "mode": "file",
+        "p": [],
+        "ask": "Abra as duas pistas e compare.",
+        "q": "Que título junta essas duas partes?",
+        "opts": ["IPCA+", "Só Selic", "Só prefixado"],
+        "hint": "Procure o sinal de mais no título.",
+        "proof": [],
+        "cards": [
+          ["basket", "Inflação", "Uma parte segue o IPCA."],
+          ["dial", "Outra parte", "Há uma taxa fixa combinada."]
+        ]
+      },
+      {
+        "mode": "proof",
+        "p": [],
+        "ask": "Investigue o novo caso com a lupa.",
+        "q": "O nome garante alta todo dia?",
+        "opts": ["Sempre sobe", "Pode cair", "É sempre 9"],
+        "hint": "Veja quanto ofereceram hoje e ontem.",
+        "proof": ["A taxa é fixa", "A oferta baixou"],
+        "cards": [
+          ["calendar", "Ontem", "A oferta de compra era 9."],
+          ["tag", "Hoje", "A oferta caiu para 8."]
+        ]
+      }
+    ],
+    "story": [
+      "O nome IPCA+ esconde uma soma. Quais são as partes?",
+      "Lia lê a regra de um título.",
+      "Lia tenta vender antes da data final."
+    ],
+    "title": "O preço do IPCA+",
+    "terms": ["IPCA", "IPCA+"],
+    "labels": ["Mostra como variam os preços", "Combina inflação e taxa fixa"],
+    "art": ["basket", "paper"],
+    "fact": "IPCA. Mostra como variam os preços. IPCA+. Combina inflação e taxa fixa.",
+    "dictionary": [
+      ["basket", "IPCA", "Mostra como variam os preços."],
+      ["paper", "IPCA+", "Combina inflação e taxa fixa."],
+      ["calendar", "Vencimento", "É a data de pagamento combinada no título."]
+    ],
+    "intro": "O nome IPCA+ esconde uma soma. Quais são as partes?",
+    "whyHint": "Compare o preço oferecido ontem com o de hoje, antes do vencimento.",
+    "coach": "Qual dado falta para saber quanto alguém pagaria amanhã?",
+    "compare": [["Momento", "Ontem.", "Hoje."], ["Oferta de compra", "9 moedas.", "8 moedas."]]
+  },
+  {
+    "id": 31,
+    "source": "Educa+ e RendA+",
+    "skill": "Distinguir funções e condições: Educa+ e RendA+",
+    "icon": "book",
+    "rounds": [
+      {
+        "mode": "match",
+        "p": [],
+        "ask": "Escolha uma placa e encaixe no desenho.",
+        "q": "",
+        "opts": [],
+        "hint": "Educa+. Pagamentos por 5 anos.",
+        "proof": []
+      },
+      {
+        "mode": "file",
+        "p": [],
+        "ask": "Abra as duas pistas e compare.",
+        "q": "Qual dura mais tempo?",
+        "opts": ["Mesma duração", "Plano A", "Plano B"],
+        "hint": "Compare o número de meses.",
+        "proof": [],
+        "cards": [
+          ["book", "Plano A", "60 pagamentos mensais."],
+          ["calendar", "Plano B", "240 pagamentos mensais."]
+        ]
+      },
+      {
+        "mode": "proof",
+        "p": [],
+        "ask": "Investigue o novo caso com a lupa.",
+        "q": "Quanto das 5 moedas foi ganho?",
+        "opts": ["3", "5", "2"],
+        "hint": "Separe o que voltou do que foi ganho.",
+        "proof": ["As 5 são juros para sempre", "3 das 5 já eram de Lia"],
+        "cards": [
+          ["wallet", "Valor de volta", "3 eram do dinheiro investido."],
+          ["plant", "Rendimento", "2 vieram do ganho."]
+        ]
+      }
+    ],
+    "story": [
+      "Lia encontrou dois calendários de pagamentos.",
+      "Dois calendários chegaram pelo correio.",
+      "Lia abre um pagamento de 5 moedas."
+    ],
+    "title": "Quanto dura a renda?",
+    "terms": ["Educa+", "RendA+"],
+    "labels": ["Pagamentos por 5 anos", "Pagamentos por 20 anos"],
+    "art": ["book", "calendar"],
+    "fact": "O Educa+ paga por 5 anos. O RendA+ paga por 20. As parcelas incluem devolução do valor aplicado e rendimentos.",
+    "dictionary": [
+      ["book", "Educa+", "Pagamentos por 5 anos."],
+      ["calendar", "RendA+", "Pagamentos por 20 anos."],
+      ["plant", "Rendimento", "Parte recebida além do que se investiu."]
+    ],
+    "intro": "Lia encontrou dois calendários de pagamentos.",
+    "whyHint": "Separe o dinheiro que já era de Lia da parte que ela ganhou.",
+    "coach": "Por que nem todo o pagamento é ganho?",
+    "compare": [
+      ["O que olhar", "O número de parcelas.", "Uma parcela de 5."],
+      ["O que separar", "Meses de cada plano.", "Valor de volta e ganho."]
+    ]
+  },
+  {
+    "id": 32,
+    "source": "Tesouro Reserva e condições próprias",
+    "skill": "Distinguir funções e condições: Tesouro Reserva e condições próprias",
+    "icon": "dial",
+    "rounds": [
+      {
+        "mode": "match",
+        "p": [],
+        "ask": "Escolha uma placa e encaixe no desenho.",
+        "q": "",
+        "opts": [],
+        "hint": "100% da Selic. Regra de rendimento.",
+        "proof": []
+      },
+      {
+        "mode": "file",
+        "p": [],
+        "ask": "Abra as duas pistas e compare.",
+        "q": "O que conferir para retirar agora?",
+        "opts": ["Cor da tela", "Serviço disponível", "Só a taxa"],
+        "hint": "Veja se há alguma pausa no serviço.",
+        "proof": [],
+        "cards": [
+          ["dial", "Rendimento", "Acompanha a Selic."],
+          ["clock", "Acesso", "Tem horários amplos."]
+        ]
+      },
+      {
+        "mode": "proof",
+        "p": [],
+        "ask": "Investigue o novo caso com a lupa.",
+        "q": "Como planejar a retirada?",
+        "opts": ["Somar a taxa", "Ignorar a pausa", "Conferir a volta"],
+        "hint": "Procure a mensagem sobre o serviço.",
+        "proof": ["A taxa aumentou", "O serviço está em pausa"],
+        "cards": [
+          ["graph", "Taxa", "Continua ligada à Selic."],
+          ["clock", "Aviso", "Serviço em manutenção agora."]
+        ]
+      }
+    ],
+    "story": [
+      "O anúncio promete acesso amplo. O que vale conferir?",
+      "Lia lê o anúncio do Tesouro Reserva.",
+      "Apareceu um aviso no aplicativo."
+    ],
+    "title": "A porta do Reserva",
+    "terms": ["100% da Selic", "Disponibilidade"],
+    "labels": ["Regra de rendimento", "Quando é possível retirar"],
+    "art": ["dial", "clock"],
+    "fact": "100% da Selic. Regra de rendimento. Disponibilidade. Quando é possível retirar.",
+    "dictionary": [
+      ["dial", "100% da Selic", "Regra de rendimento."],
+      ["clock", "Disponibilidade", "Quando é possível retirar."],
+      ["clock", "Manutenção", "Pausa do serviço para fazer ajustes."]
+    ],
+    "intro": "O anúncio promete acesso amplo. O que vale conferir?",
+    "whyHint": "A taxa diz quando o serviço volta a funcionar?",
+    "coach": "Onde você procuraria o horário da próxima retirada?",
+    "compare": [
+      ["Rendimento", "Ligado à Selic.", "Ainda ligado à Selic."],
+      ["Acesso", "Horários amplos.", "Pausa no serviço."]
+    ]
+  },
+  {
+    "id": 33,
+    "source": "LCI e LCA",
+    "skill": "Distinguir funções e condições: LCI e LCA",
+    "icon": "house",
+    "rounds": [
+      {
+        "mode": "match",
+        "p": [],
+        "ask": "Escolha uma placa e encaixe no desenho.",
+        "q": "",
+        "opts": [],
+        "hint": "LCI. Crédito imobiliário.",
+        "proof": []
+      },
+      {
+        "mode": "file",
+        "p": [],
+        "ask": "Abra as duas pistas e compare.",
+        "q": "Qual se liga ao campo?",
+        "opts": ["Nenhuma", "Carta A", "Carta B"],
+        "hint": "O A de LCA lembra agronegócio.",
+        "proof": [],
+        "cards": [["house", "Carta A", "LCI do banco A."], ["plant", "Carta B", "LCA do banco B."]]
+      },
+      {
+        "mode": "proof",
+        "p": [],
+        "ask": "Investigue o novo caso com a lupa.",
+        "q": "Qual atende ao prazo do exemplo?",
+        "opts": ["Banco A", "Ambos", "Banco B"],
+        "hint": "Compare os dias de liberação com o dia 8.",
+        "proof": ["6 vem antes de 8", "As duas têm a mesma sigla"],
+        "cards": [
+          ["calendar", "LCA do banco A", "Libera no dia 9."],
+          ["calendar", "LCA do banco B", "Libera no dia 6."]
+        ]
+      }
+    ],
+    "story": [
+      "Um papel fala de casas. O outro, de fazendas.",
+      "Lia procura o título ligado ao campo.",
+      "Lia precisa receber até o dia 8."
+    ],
+    "title": "Além do nome",
+    "terms": ["LCI", "LCA"],
+    "labels": ["Crédito imobiliário", "Crédito do agronegócio"],
+    "art": ["house", "plant"],
+    "fact": "LCI. Crédito imobiliário. LCA. Crédito do agronegócio.",
+    "dictionary": [
+      ["house", "LCI", "Crédito imobiliário."],
+      ["plant", "LCA", "Crédito do agronegócio."]
+    ],
+    "intro": "Um papel fala de casas. O outro, de fazendas.",
+    "whyHint": "Ponha o dedo no dia 8. Qual data de liberação vem antes?",
+    "coach": "E se o dinheiro fosse necessário no dia 5?",
+    "compare": [
+      ["O que olhar", "Setor da letra de crédito.", "Dia de liberação."],
+      ["Objetivo", "Encontrar o setor rural.", "Receber até o dia 8."]
+    ]
+  },
+  {
+    "id": 34,
+    "source": "RDC, RDB e mecanismos de proteção",
+    "skill": "Distinguir funções e condições: RDC, RDB e mecanismos de proteção",
+    "icon": "bank",
+    "rounds": [
+      {
+        "mode": "match",
+        "p": [],
+        "ask": "Escolha uma placa e encaixe no desenho.",
+        "q": "",
+        "opts": [],
+        "hint": "FGC. Pode proteger CDB de banco.",
+        "proof": []
+      },
+      {
+        "mode": "file",
+        "p": [],
+        "ask": "Abra as duas pistas e compare.",
+        "q": "Qual escudo consultar para o RDC?",
+        "opts": ["Qualquer um", "FGCoop", "FGC"],
+        "hint": "Procure o escudo da cooperativa.",
+        "proof": [],
+        "cards": [
+          ["bank", "Banco associado", "Emitiu um CDB elegível."],
+          ["people", "Cooperativa associada", "Emitiu um RDC elegível."]
+        ]
+      },
+      {
+        "mode": "proof",
+        "p": [],
+        "ask": "Investigue o novo caso com a lupa.",
+        "q": "Qual escudo consultar agora?",
+        "opts": ["FGC", "Os dois juntos", "FGCoop"],
+        "hint": "Releia o nome do fundo ligado ao banco.",
+        "proof": ["Todo depósito é igual", "O RDB é do banco"],
+        "cards": [
+          ["bank", "Emissor", "Banco associado ao FGC."],
+          ["paper", "Produto", "RDB elegível pelas regras."]
+        ]
+      }
+    ],
+    "story": [
+      "Os dois escudos têm nomes parecidos. Onde vai cada um?",
+      "Os dois depósitos atendem às regras.",
+      "Léo trocou o RDC por um RDB de banco."
+    ],
+    "title": "Dois escudos",
+    "terms": ["FGC", "FGCoop"],
+    "labels": ["Pode proteger CDB de banco", "Pode proteger RDC de cooperativa"],
+    "art": ["bank", "people"],
+    "fact": "FGC e FGCoop são fundos diferentes. Veja quem emitiu o depósito, se é associado, se o produto é elegível e quais são os limites.",
+    "dictionary": [
+      ["bank", "FGC", "Pode proteger CDB de banco."],
+      ["people", "FGCoop", "Pode proteger RDC de cooperativa."],
+      [
+        "paper",
+        "RDB",
+        "É um recibo de depósito bancário. Confira a instituição que recebeu o dinheiro."
+      ]
+    ],
+    "intro": "Os dois escudos têm nomes parecidos. Onde vai cada um?",
+    "whyHint": "Confira qual instituição emitiu o RDB e de qual fundo ela participa.",
+    "coach": "Por que é importante saber quem emitiu o papel?",
+    "compare": [["Produto", "RDC.", "RDB."], ["Emissor", "Cooperativa.", "Banco."]]
+  },
+  {
+    "id": 35,
+    "source": "Cobertura por produto e instituição",
+    "skill": "Distinguir funções e condições: Cobertura por produto e instituição",
+    "icon": "bank",
+    "rounds": [
+      {
+        "mode": "match",
+        "p": [],
+        "ask": "Escolha uma placa e encaixe no desenho.",
+        "q": "",
+        "opts": [],
+        "hint": "Instituição. Pode emitir um depósito.",
+        "proof": []
+      },
+      {
+        "mode": "file",
+        "p": [],
+        "ask": "Abra as duas pistas e compare.",
+        "q": "No FGC, quantos grupos aparecem?",
+        "opts": ["Um grupo", "Nenhum", "Dois grupos"],
+        "hint": "Procure o nome do grupo de cada banco.",
+        "proof": [],
+        "cards": [
+          ["bank", "Banco Sol", "Pertence ao grupo Vila."],
+          ["bank", "Banco Lua", "Também é do grupo Vila."]
+        ]
+      },
+      {
+        "mode": "proof",
+        "p": [],
+        "ask": "Investigue o novo caso com a lupa.",
+        "q": "Quantos grupos há agora?",
+        "opts": ["Três grupos", "Dois grupos", "Um grupo"],
+        "hint": "Compare Vila com Praia.",
+        "proof": ["Há dois nomes de banco", "Os grupos são diferentes"],
+        "cards": [
+          ["bank", "Banco Sol", "Pertence ao grupo Vila."],
+          ["bank", "Banco Mar", "Pertence ao grupo Praia."]
+        ]
+      }
+    ],
+    "story": [
+      "Dois bancos podem fazer parte da mesma família de empresas.",
+      "Dois depósitos elegíveis da mesma pessoa.",
+      "Lia substituiu o depósito do banco Lua."
+    ],
+    "title": "O limite do grupo",
+    "terms": ["Instituição", "Conglomerado"],
+    "labels": ["Pode emitir um depósito", "Grupo de instituições"],
+    "art": ["bank", "people"],
+    "fact": "Instituição. Pode emitir um depósito. Conglomerado. Grupo de instituições.",
+    "dictionary": [
+      ["bank", "Instituição", "Pode emitir um depósito."],
+      ["people", "Conglomerado", "Grupo de instituições."],
+      ["shield", "Limite", "É o máximo que uma proteção pode cobrir, conforme as regras."]
+    ],
+    "intro": "Dois bancos podem fazer parte da mesma família de empresas.",
+    "whyHint": "Conte os nomes dos grupos. Dois bancos podem pertencer ao mesmo grupo.",
+    "coach": "Se os bancos tiverem nomes diferentes, o que ainda falta conferir?",
+    "compare": [
+      ["Primeiro banco", "Grupo Vila.", "Grupo Vila."],
+      ["Segundo banco", "Grupo Vila.", "Grupo Praia."]
+    ]
+  },
+  {
+    "id": 36,
+    "source": "FII e Fiagro",
+    "skill": "Distinguir funções e condições: FII e Fiagro",
+    "icon": "house",
+    "rounds": [
+      {
+        "mode": "match",
+        "p": [],
+        "ask": "Escolha uma placa e encaixe no desenho.",
+        "q": "",
+        "opts": [],
+        "hint": "FII. Fundo imobiliário.",
+        "proof": []
+      },
+      {
+        "mode": "file",
+        "p": [],
+        "ask": "Abra as duas pistas e compare.",
+        "q": "Quanto vamos receber este mês?",
+        "opts": ["3 de novo", "Não sabemos", "Sempre zero"],
+        "hint": "O dado de um mês só conta aquele mês.",
+        "proof": [],
+        "cards": [
+          ["wallet", "Mês passado", "A carteira recebeu 3."],
+          ["calendar", "Este mês", "Ainda não há anúncio."]
+        ]
+      },
+      {
+        "mode": "proof",
+        "p": [],
+        "ask": "Investigue o novo caso com a lupa.",
+        "q": "O que ocorreu com o pagamento?",
+        "opts": ["Aumentou", "Ficou igual", "Diminuiu"],
+        "hint": "Compare as duas quantidades recebidas.",
+        "proof": ["O nome do fundo mudou", "1 é menor que 3"],
+        "cards": [
+          ["wallet", "Mês passado", "A carteira recebeu 3."],
+          ["wallet", "Este mês", "A carteira recebeu 1."]
+        ]
+      }
+    ],
+    "story": [
+      "A turma investiga pagamentos de dois tipos de fundo.",
+      "Um fundo distribuiu parte do resultado.",
+      "Agora chegou o aviso deste mês."
+    ],
+    "title": "Um mês de cada vez",
+    "terms": ["FII", "Fiagro"],
+    "labels": ["Fundo imobiliário", "Fundo do agronegócio"],
+    "art": ["house", "plant"],
+    "fact": "FII. Fundo imobiliário. Fiagro. Fundo do agronegócio.",
+    "dictionary": [
+      ["house", "FII", "Fundo imobiliário."],
+      ["plant", "Fiagro", "Fundo do agronegócio."]
+    ],
+    "intro": "A turma investiga pagamentos de dois tipos de fundo.",
+    "whyHint": "Mostre o que entrou em cada mês. Compare as duas quantidades.",
+    "coach": "Qual aviso você precisa esperar para conhecer o próximo pagamento?",
+    "compare": [
+      ["Mês passado", "Recebeu 3.", "Recebeu 3."],
+      ["Este mês", "Sem aviso.", "Recebeu 1."]
+    ]
+  },
+  {
+    "id": 37,
+    "source": "ETF, BDR e ativo representado",
+    "skill": "Distinguir funções e condições: ETF, BDR e ativo representado",
+    "icon": "graph",
+    "rounds": [
+      {
+        "mode": "match",
+        "p": [],
+        "ask": "Escolha uma placa e encaixe no desenho.",
+        "q": "",
+        "opts": [],
+        "hint": "ETF. Fundo que segue um índice.",
+        "proof": []
+      },
+      {
+        "mode": "file",
+        "p": [],
+        "ask": "Abra as duas pistas e compare.",
+        "q": "O que existe por trás é igual?",
+        "opts": ["Não há ativo", "É diferente", "É igual"],
+        "hint": "Compare ações com cotas de fundo.",
+        "proof": [],
+        "cards": [
+          ["factory", "Certificado A", "Representa ações de uma empresa."],
+          ["basket", "Certificado B", "Representa cotas de um fundo."]
+        ]
+      },
+      {
+        "mode": "proof",
+        "p": [],
+        "ask": "Investigue o novo caso com a lupa.",
+        "q": "Só a sigla prova que o risco é igual?",
+        "opts": ["Risco zero", "Prova que sim", "Faltam dados"],
+        "hint": "Olhe o que cada empresa faz.",
+        "proof": ["As letras são iguais", "As empresas são diferentes"],
+        "cards": [
+          ["factory", "Certificado A", "Ações de uma fábrica."],
+          ["shop", "Certificado B", "Ações de uma loja."]
+        ]
+      }
+    ],
+    "story": [
+      "Léo quer descobrir o que há por trás de cada sigla.",
+      "Dois BDRs têm a mesma sigla.",
+      "Agora os dois representam ações."
+    ],
+    "title": "Por trás do certificado",
+    "terms": ["ETF", "BDR"],
+    "labels": ["Fundo que segue um índice", "Representa um ativo do exterior"],
+    "art": ["graph", "globe"],
+    "fact": "ETF. Fundo que segue um índice. BDR. Representa um ativo do exterior.",
+    "dictionary": [
+      ["graph", "ETF", "Fundo que segue um índice."],
+      ["globe", "BDR", "Representa um ativo do exterior."],
+      ["globe", "Câmbio", "Quanto vale uma moeda de outro país em reais."]
+    ],
+    "intro": "Léo quer descobrir o que há por trás de cada sigla.",
+    "whyHint": "Compare a atividade das duas empresas. A sigla conta tudo sobre elas?",
+    "coach": "Que outra informação você pediria antes de comparar os riscos?",
+    "compare": [
+      ["BDR A", "Ações de empresa.", "Ações de uma fábrica."],
+      ["BDR B", "Cotas de fundo.", "Ações de uma loja."]
+    ]
+  },
+  {
+    "id": 38,
+    "source": "Preço, distribuição e resultado",
+    "skill": "Distinguir funções e condições: Preço, distribuição e resultado",
+    "icon": "share",
+    "rounds": [
+      {
+        "mode": "match",
+        "p": [],
+        "ask": "Escolha uma placa e encaixe no desenho.",
+        "q": "",
+        "opts": [],
+        "hint": "Preço. Valor da ação no dia.",
+        "proof": []
+      },
+      {
+        "mode": "file",
+        "p": [],
+        "ask": "Abra as duas pistas e compare.",
+        "q": "Podemos contar com mais 2 em junho?",
+        "opts": ["Ainda não", "Sim, sempre", "Sempre o dobro"],
+        "hint": "Procure um anúncio para junho.",
+        "proof": [],
+        "cards": [["wallet", "Maio", "Pagou 2 por ação."], ["calendar", "Junho", "Não há anúncio."]]
+      },
+      {
+        "mode": "proof",
+        "p": [],
+        "ask": "Investigue o novo caso com a lupa.",
+        "q": "Quanto Lia recebeu, juntando as duas entradas?",
+        "opts": ["2", "6", "4"],
+        "hint": "Junte a venda com o dividendo, sem contar a compra.",
+        "proof": ["Juntei 4 e 2", "Contei só a venda"],
+        "cards": [
+          ["tag", "Venda", "Recebeu 4 ao vender."],
+          ["wallet", "Dividendo", "Também recebeu 2."]
+        ]
+      }
+    ],
+    "story": [
+      "Uma ação pode trazer dinheiro de dois jeitos.",
+      "Uma empresa distribuiu lucro em maio.",
+      "Lia comprou por 5 e vendeu por 4."
+    ],
+    "title": "O pagamento se repete?",
+    "terms": ["Preço", "Dividendo"],
+    "labels": ["Valor da ação no dia", "Parte do lucro distribuída"],
+    "art": ["share", "wallet"],
+    "fact": "Preço. Valor da ação no dia. Dividendo. Parte do lucro distribuída.",
+    "dictionary": [
+      ["share", "Preço", "Valor da ação no dia."],
+      ["wallet", "Dividendo", "Parte do lucro distribuída."]
+    ],
+    "intro": "Uma ação pode trazer dinheiro de dois jeitos.",
+    "whyHint": "Mostre as duas entradas. O preço de compra é uma saída.",
+    "coach": "Quanto sobrou depois de descontar o custo da compra?",
+    "compare": [
+      ["O que olhar", "O próximo pagamento.", "O total recebido."],
+      ["O que sabemos", "Não há anúncio.", "Venda de 4 e dividendo de 2."]
+    ]
+  },
+  {
+    "id": 39,
+    "source": "O dinheiro tem um lugar",
+    "skill": "Uma peça usada sai do disponível; a mesma peça não pode financiar dois destinos.",
+    "icon": "wallet",
+    "rounds": [
+      {
+        "mode": "split",
+        "p": [8, 5, 2],
+        "ask": "Use a carteira para separar as moedas.",
+        "q": "Quantas moedas ficaram livres?",
+        "opts": ["2", "3", "1"],
+        "hint": "Cada moeda vai para um lugar só. Veja o que ficou livre.",
+        "proof": []
+      },
+      {
+        "mode": "split",
+        "p": [10, 6, 2],
+        "ask": "Use a carteira para separar as moedas.",
+        "q": "Quantas moedas ficaram livres?",
+        "opts": ["4", "8", "2"],
+        "hint": "Cada moeda vai para um lugar só. Veja o que ficou livre.",
+        "proof": []
+      },
+      {
+        "mode": "split",
+        "p": [10, 4, 4],
+        "ask": "Use a carteira para separar as moedas.",
+        "q": "Quantas ficam livres nos três planos possíveis?",
+        "opts": ["3", "1", "2"],
+        "hint": "Tente 3 e 5. Depois compare com 4 e 4. Veja o que ficou livre.",
+        "proof": ["Os grupos precisam ser iguais", "Os dois grupos somam 8"]
+      }
+    ],
+    "story": [
+      "Use 5 no almoço e guarde 2.",
+      "Use 6 no almoço e guarde 2.",
+      "Separe 8. Use pelo menos 3 em cada lugar."
+    ],
+    "title": "Dois destinos e uma sobra",
+    "dictionary": [
+      ["wallet", "Livre", "Pode ter outro destino."],
+      ["pig", "Reservado", "Já tem uma finalidade."]
+    ],
+    "fact": "Cada moeda vai para um lugar só. Veja o que ficou livre. Pode ter outro destino. Já tem uma finalidade.",
+    "intro": "Use 5 no almoço e guarde 2.",
+    "whyHint": "Some o almoço e a meta. O total separado mudou?",
+    "coach": "Quais outras divisões deixam a mesma sobra?"
+  },
+  {
+    "id": 40,
+    "source": "Dois caminhos para o saldo",
+    "skill": "Comparar o que entra: o mesmo grupo no azul e o grupo atualizado no verde.",
+    "icon": "graph",
+    "rounds": [
+      {
+        "mode": "grow",
+        "p": [2, 2, 2],
+        "ask": "Avance as duas trilhas ao mesmo tempo.",
+        "q": "Qual chega mais longe na segunda?",
+        "opts": ["Azul", "Empate", "Verde"],
+        "hint": "O azul recebe um grupo fixo. O verde dobra o grupo atual.",
+        "proof": []
+      },
+      {
+        "mode": "grow",
+        "p": [3, 2, 3],
+        "ask": "Avance as duas trilhas ao mesmo tempo.",
+        "q": "Onde termina a trilha azul?",
+        "opts": ["9", "12", "6"],
+        "hint": "O azul recebe um grupo fixo. O verde dobra o grupo atual.",
+        "proof": []
+      },
+      {
+        "mode": "grow",
+        "p": [4, 2, 3],
+        "ask": "Avance as duas trilhas ao mesmo tempo.",
+        "q": "As regras viraram iguais?",
+        "opts": ["Ficaram iguais", "Só no fim", "Continuam diferentes"],
+        "hint": "O azul ganhou 3. O verde ganhou a mesma quantidade na primeira vez?",
+        "proof": ["Os saltos são diferentes", "O começo é igual"]
+      }
+    ],
+    "story": [
+      "Comece com 2. A primeira parada é igual.",
+      "Comece com 3. O azul soma 3.",
+      "Agora as duas começam com 4."
+    ],
+    "title": "A corrida das fichas",
+    "dictionary": [
+      ["coin", "Azul", "Soma o mesmo grupo."],
+      ["plant", "Verde", "Dobra o grupo atualizado."]
+    ],
+    "fact": "O azul recebe um grupo fixo. O verde dobra o grupo atual. Soma o mesmo grupo. Dobra o grupo atualizado.",
+    "intro": "Comece com 2. A primeira parada é igual.",
+    "whyHint": "Compare o que entrou em cada salto. Olhe além da primeira parada.",
+    "coach": "As duas regras podem passar por um mesmo número e depois se afastar?"
+  },
+  {
+    "id": 41,
+    "source": "Dinheiro e preços em movimento",
+    "skill": "Crescimento nominal precisa ser comparado à mudança de preços.",
+    "icon": "bread",
+    "rounds": [
+      {
+        "mode": "power",
+        "p": [20, 2, 22, 3],
+        "ask": "Faça as duas compras com pães inteiros.",
+        "q": "Quando cabem mais pães?",
+        "opts": ["Antes", "Depois", "Empate"],
+        "hint": "Observe a quantidade de pães, inclusive quando sobra dinheiro.",
+        "proof": []
+      },
+      {
+        "mode": "power",
+        "p": [20, 2, 24, 2],
+        "ask": "Faça as duas compras com pães inteiros.",
+        "q": "Quantos pães a mais cabem?",
+        "opts": ["4", "12", "2"],
+        "hint": "Observe a quantidade de pães, inclusive quando sobra dinheiro.",
+        "proof": []
+      },
+      {
+        "mode": "power",
+        "p": [20, 2, 24, 3],
+        "ask": "Faça as duas compras com pães inteiros.",
+        "q": "Em comparação com 10 pães, quantos cabem agora?",
+        "opts": ["Igual", "2 a menos", "2 a mais"],
+        "hint": "Observe a quantidade de pães, inclusive quando sobra dinheiro.",
+        "proof": ["24 compram 8 pães de 3", "Só contei as moedas"]
+      }
+    ],
+    "story": [
+      "A carteira cresceu de 20 para 22.",
+      "Agora há 24 e o preço voltou a 2.",
+      "As 24 moedas ficaram. O preço subiu para 3."
+    ],
+    "title": "Mais dinheiro, mais pão?",
+    "dictionary": [
+      ["wallet", "Saldo", "Quantas moedas tenho?"],
+      ["bread", "Poder de compra", "Quantos pães consigo levar?"],
+      ["basket", "Poder de compra", "Quanto você consegue comprar com o dinheiro que tem."]
+    ],
+    "fact": "Observe a quantidade de pães, inclusive quando sobra dinheiro. Quantas moedas tenho? Quantos pães consigo levar?",
+    "intro": "A carteira cresceu de 20 para 22.",
+    "whyHint": "Aponte o preço de um pão antes e depois. Depois conte os pães.",
+    "coach": "Quanto o pão poderia custar para a carteira maior comprar mais?"
+  },
+  {
+    "id": 42,
+    "source": "O recurso chega a tempo?",
+    "skill": "Uma taxa maior não resolve uma data de acesso incompatível.",
+    "icon": "clock",
+    "rounds": [
+      {
+        "mode": "time",
+        "p": [2, 1, 4, 8, 10],
+        "ask": "Teste as caixas no dia da festa.",
+        "q": "Qual caixa abre a tempo?",
+        "opts": ["As duas", "Só A", "Só B"],
+        "hint": "Uma caixa com mais moedas pode abrir tarde demais.",
+        "proof": []
+      },
+      {
+        "mode": "time",
+        "p": [5, 1, 4, 8, 10],
+        "ask": "Teste as caixas no dia da festa.",
+        "q": "Quais caixas abrem a tempo?",
+        "opts": ["Só A", "As duas", "Só B"],
+        "hint": "Uma caixa com mais moedas pode abrir tarde demais.",
+        "proof": []
+      },
+      {
+        "mode": "time",
+        "p": [2, 1, 4, 7, 10],
+        "ask": "Teste as caixas no dia da festa.",
+        "q": "Qual caixa atende ao valor e à data?",
+        "opts": ["Só A", "Só B", "Nenhuma"],
+        "hint": "Uma caixa com mais moedas pode abrir tarde demais.",
+        "proof": ["Uma tem pouco e a outra atrasa", "B tem mais moedas"]
+      }
+    ],
+    "story": [
+      "A festa será no dia 2.",
+      "A festa passou para o dia 5.",
+      "A festa custa 8 e voltou ao dia 2."
+    ],
+    "title": "Abrir no dia certo",
+    "dictionary": [
+      ["calendar", "Prazo", "Abre até o dia da festa?"],
+      ["wallet", "Valor", "Tem moedas suficientes?"],
+      ["open", "Liquidez", "A facilidade de transformar um recurso em dinheiro disponível."]
+    ],
+    "fact": "Uma caixa com mais moedas pode abrir tarde demais. Abre até o dia da festa? Tem moedas suficientes?",
+    "intro": "A festa será no dia 2.",
+    "whyHint": "Confira primeiro as moedas da caixa A e depois o dia da caixa B.",
+    "coach": "Se a festa passasse para o dia 4, qual caixa serviria?"
+  },
+  {
+    "id": 43,
+    "source": "O preço que aparece e o total",
+    "skill": "Preço de etiqueta, preço unitário e gasto para a necessidade podem divergir.",
+    "icon": "apple",
+    "rounds": [
+      {
+        "mode": "pack",
+        "p": [1, 2, 6, 4],
+        "ask": "Adicione pacotes até atender ao pedido em cada banca.",
+        "q": "Qual banca gasta menos com entrega incluída?",
+        "opts": ["Banca B", "Empate", "Banca A"],
+        "hint": "Conte pacotes inteiros e some a entrega só uma vez.",
+        "proof": []
+      },
+      {
+        "mode": "pack",
+        "p": [3, 2, 6, 4],
+        "ask": "Adicione pacotes até atender ao pedido em cada banca.",
+        "q": "Quanto custam os dois pacotes de A com entrega?",
+        "opts": ["16", "14", "12"],
+        "hint": "Some 6 duas vezes e inclua uma só entrega de 2.",
+        "proof": []
+      },
+      {
+        "mode": "pack",
+        "p": [4, 2, 6, 4],
+        "ask": "Adicione pacotes até atender ao pedido em cada banca.",
+        "q": "Qual banca custa menos agora?",
+        "opts": ["Banca B", "Empate", "Banca A"],
+        "hint": "Conte pacotes inteiros e some a entrega só uma vez.",
+        "proof": ["Com frete, A dá 14 e B dá 16", "Esqueci a entrega"]
+      }
+    ],
+    "story": [
+      "Precisamos de uma maçã.",
+      "Agora precisamos de três maçãs.",
+      "Chegou mais uma criança. Precisamos de quatro."
+    ],
+    "title": "O pacote e a entrega",
+    "dictionary": [
+      ["basket", "Pacote", "Pode sobrar uma fruta."],
+      ["car", "Entrega", "Conte uma vez por pedido."]
+    ],
+    "fact": "Conte pacotes inteiros e some a entrega só uma vez. Pode sobrar uma fruta. Conte uma vez por pedido.",
+    "intro": "Precisamos de uma maçã.",
+    "whyHint": "Confira quantas maçãs já estão nos dois pacotes e some o frete uma vez.",
+    "coach": "Com que pedido a banca mais barata muda?"
+  },
+  {
+    "id": 44,
+    "source": "Emprestar ou participar?",
+    "skill": "Uma dívida e uma participação criam relações diferentes; resultado não é promessa.",
+    "icon": "paper",
+    "rounds": [
+      {
+        "mode": "path",
+        "p": [5, 4, 6],
+        "ask": "Teste dois preços para a mesma participação.",
+        "q": "Se vender por 4, o que acontece?",
+        "opts": ["Empata", "Perde 1", "Ganha 1"],
+        "hint": "Compare as duas possibilidades antes de fazer uma promessa.",
+        "proof": []
+      },
+      {
+        "mode": "path",
+        "p": [6, 3, 7],
+        "ask": "Teste dois preços para a mesma participação.",
+        "q": "Se vender por 7, o que acontece?",
+        "opts": ["Ganha 1", "Ganha 7", "Perde 3"],
+        "hint": "Compare as duas possibilidades antes de fazer uma promessa.",
+        "proof": []
+      },
+      {
+        "mode": "path",
+        "p": [6, 7, 3],
+        "ask": "Teste dois preços para a mesma participação.",
+        "q": "A alta em A promete ganho em B?",
+        "opts": ["Ganho certo", "Preço igual", "Não promete"],
+        "hint": "Compare as duas possibilidades antes de fazer uma promessa.",
+        "proof": ["Em B, paguei 6 e recebi 3", "A subiu uma vez"]
+      }
+    ],
+    "story": [
+      "Lia virou sócia. A ação custou 5.",
+      "Outra ação custou 6.",
+      "O caminho A subiu. Veja também o B."
+    ],
+    "title": "Dois finais possíveis",
+    "dictionary": [
+      ["paper", "Emprestar", "Quem toma o dinheiro deve pagar conforme o acordo."],
+      ["share", "Participar", "O sócio partilha os riscos do negócio."],
+      ["share", "Ação", "É uma pequena parte de uma empresa."]
+    ],
+    "fact": "Compare as duas possibilidades antes de fazer uma promessa. Quem toma o dinheiro deve pagar conforme o acordo. O sócio partilha os riscos do negócio.",
+    "intro": "Lia virou sócia. A ação custou 5.",
+    "whyHint": "Compare o preço de compra com o fim do caminho B.",
+    "coach": "Por que o ganho em um caminho não garante ganho no outro?"
+  }
+]

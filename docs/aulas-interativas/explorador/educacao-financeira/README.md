@@ -24,4 +24,12 @@ Para reproduzir a edição na raiz do repositório, execute `bun docs/aulas-inte
 
 O [manifesto intermediário da edição 3](nativo/educacao-financeira-explorador-intermediario-jogos-03.biblioteca.json) substitui as duas partes anteriores. Preserva as 44 chaves de origem, a ordem e os objetivos de aprendizagem. O mapa e o progresso são próprios deste nível. Cada missão tem três rodadas. Na terceira, a criança escolhe uma resposta e explica a decisão. Se acertar a resposta e errar a justificativa, pode rever apenas a explicação. Na feira, duas cestas atendem à missão. Na divisão entre o almoço e a meta, três planos são válidos.
 
-O gerador acima produz e confere as duas bibliotecas e as respectivas listas de falas, incluindo a [lista intermediária](vozes/vila-explorador-intermediario.elevenlabs.txt). As cenas e as demonstrações usam os arquivos `vila-intermediario.json` e `vila-intermediario-falas.json`. O avaliador confere as escolhas com `vila-intermediario-solucoes.json`. Para validar as duas edições, execute `bun test packages/core/tests/activity-games-vila.test.ts`.
+O gerador acima produz e confere as bibliotecas e as respectivas listas de falas, incluindo a [lista intermediária](vozes/vila-explorador-intermediario.elevenlabs.txt). As cenas e as demonstrações usam os arquivos `vila-intermediario.json` e `vila-intermediario-falas.json`. O avaliador confere as escolhas com `vila-intermediario-solucoes.json`. Para validar as edições, execute `bun test packages/core/tests/activity-games-vila.test.ts`.
+
+## Vila das Moedas · Biblioteca avançada
+
+O [manifesto avançado da edição 3](nativo/educacao-financeira-explorador-avancado-jogos-03.biblioteca.json) reúne as 44 chaves e os objetivos das duas partes anteriores. O percurso tem seis bairros e 132 rodadas. O gerador e o teste acima agora cobrem os três níveis.
+
+Em **Explorar** e **Comparar**, a criança manipula objetos, associa placas e compara duas situações. Em **E se mudar?**, ela pode testar outros valores em 18 missões, alterar o dia em duas, redistribuir moedas em uma e comparar pistas em 23. Ao voltar do teste, recupera a escolha anterior. Em “Dois destinos e uma sobra”, pode adotar o novo plano. A estrela da terceira rodada exige uma decisão e uma justificativa. Uma explicação incorreta permite rever só a justificativa.
+
+O Kids usa as cenas de `vila-avancado.json`, as demonstrações de `vila-avancado-falas.json` e a voz da plataforma. O [roteiro de falas](vozes/vila-explorador-avancado.elevenlabs.txt) apoia a produção de áudio. O gabarito fica em `vila-avancado-solucoes.json` para autoria e correção. O progresso é vinculado às tentativas da plataforma. O HTML independente não transfere estrelas.

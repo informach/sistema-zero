@@ -1,0 +1,87 @@
+{
+  "match": [
+    "Veja as placas e os dois desenhos.",
+    "Toque em uma placa. Ela fica azul.",
+    "Toque no desenho correspondente para encaixar a placa."
+  ],
+  "file": [
+    "Veja os dois cartões fechados.",
+    "O primeiro toque mostra uma pista.",
+    "O outro mostra a segunda pista. Compare."
+  ],
+  "proof": [
+    "Leve a lupa até um cartão ou toque nele.",
+    "A lupa revelou uma pista. Confira a outra.",
+    "Use as duas pistas para escolher e explicar."
+  ],
+  "ledger": [
+    "O saldo começa em 3.",
+    "Entraram 2 do depósito. O saldo chegou a 5.",
+    "O rendimento acrescentou 1. O saldo chegou a 6."
+  ],
+  "split": [
+    "Veja o que há na carteira.",
+    "Toque na carteira ou arraste uma moeda.",
+    "Uma moeda saiu da carteira e foi para o almoço."
+  ],
+  "goal": [
+    "O cofre já tem uma moeda.",
+    "Cada depósito vale duas moedas.",
+    "Entraram duas. Depois de uma semana, há três no cofre."
+  ],
+  "discount": [
+    "O preço começa em 6.",
+    "O desconto de 2 deixou o preço em 4.",
+    "O aumento de 1 levou o preço a 5."
+  ],
+  "grow": [
+    "Veja o valor de partida.",
+    "Avance uma rodada.",
+    "Avance mais uma e compare os saltos."
+  ],
+  "time": [
+    "O plano é para o dia 3.",
+    "A caixa A abre no dia 2. Está a tempo.",
+    "A caixa B abre no dia 5. É tarde para esse plano."
+  ],
+  "power": [
+    "Observe o dinheiro e o preço do pão.",
+    "O primeiro toque mostra a sacola de antes.",
+    "O segundo mostra a de agora."
+  ],
+  "path": [
+    "O preço começa no mesmo ponto.",
+    "Toque no caminho A para ver o novo preço.",
+    "Veja o outro caminho possível."
+  ],
+  "pack": [
+    "Monte o mesmo pedido nas duas bancas.",
+    "A banca A colocou duas maçãs de uma vez.",
+    "A banca B colocou uma. Ainda falta uma maçã."
+  ],
+  "notes": [
+    "Aqui há duas notas de 2. Toque em uma delas.",
+    "Uma nota entrou. A carteira já tem 2.",
+    "A outra entrou. Agora há 4. Faça o mesmo do outro lado."
+  ],
+  "kit": [
+    "Confira os preços do material.",
+    "Os itens separados entraram na conta.",
+    "Agora veja o preço do kit."
+  ],
+  "budget": [
+    "Comece pelo dinheiro que já tem destino.",
+    "A reserva de 2 deixou 5 livres.",
+    "A compra de 4 coube. Sobrou uma moeda."
+  ],
+  "halves": [
+    "Observe quantas fichas há em cada coleção.",
+    "Quatro fichas viraram dois grupos de duas.",
+    "Oito viraram dois grupos de quatro. Compare as metades."
+  ],
+  "factory": [
+    "Compare o número de pães e o preço.",
+    "O primeiro forno mostra o valor da fornada.",
+    "O outro também. Veja o que mudou."
+  ]
+}

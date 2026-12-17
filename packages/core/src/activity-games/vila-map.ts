@@ -1,3 +1,4 @@
+export { default as advancedDemos } from './vila-avancado-falas.json'
 export { default as intermediateDemos } from './vila-intermediario-falas.json'
 export const areas = [
   [
