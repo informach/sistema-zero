@@ -1128,6 +1128,7 @@ export function InventorDialogs({
           <label className="mld-inv-select">
             <span className="mld-fx-sub">{p.plano.dependeDe}</span>
             <select
+              name="dependeDe"
               value={kit.novaDepende}
               onChange={(event) => kit.setNovaDepende(event.target.value)}
             >
