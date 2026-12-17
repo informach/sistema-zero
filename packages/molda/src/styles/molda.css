@@ -4920,3 +4920,90 @@
   max-height: min(28rem, 60vh);
   overflow-y: auto;
 }
+
+/* Uma coluna mantém a mesa acessível quando os dois painéis não cabem
+   lado a lado. A barra de vistas rola sem tirar espaço da cena. */
+@media (max-width: 64rem), (max-height: 35rem) {
+  .mld-fx.mld-fx--explorador {
+    --mld-fx-hit: 3rem;
+    overflow-y: auto;
+  }
+  .mld-fx--explorador .mld-fx-bar {
+    height: auto;
+    flex-wrap: wrap;
+    padding: 0.5rem 0.75rem 0.75rem;
+    gap: 0.625rem;
+  }
+  .mld-fx--explorador .mld-fx-bar__title {
+    flex: 1 1 8rem;
+  }
+  .mld-fx--explorador .mld-fx-bar__name {
+    font-size: 1rem;
+  }
+  .mld-fx--explorador :is(.mld-fx-bar__divider, .mld-fx-bar__thumb, .mld-fx-bar__space) {
+    display: none;
+  }
+  .mld-fx--explorador :is(.mld-fx-help, .mld-fx-done) {
+    padding-inline: 0.625rem;
+    font-size: 1rem;
+  }
+  .mld-fx--explorador .mld-fx-body {
+    flex: none;
+    flex-direction: column;
+    min-height: min-content;
+  }
+  .mld-fx--explorador .mld-fx-rail {
+    flex-direction: row;
+    width: auto;
+    padding: 0.5rem 0.75rem 0.75rem;
+    overflow-x: auto;
+    overflow-y: hidden;
+  }
+  .mld-fx--explorador .mld-fx-inst {
+    width: 5rem;
+    min-height: 4rem;
+  }
+  .mld-fx--explorador .mld-fx-stage {
+    flex: none;
+  }
+  .mld-fx--explorador .mld-fx-olhar {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    padding: 0.625rem 0.75rem;
+    gap: 0.5rem;
+  }
+  .mld-fx--explorador .mld-fx-olhar > * {
+    flex: none;
+    white-space: nowrap;
+  }
+  .mld-fx--explorador .mld-fx-stage__canvas {
+    flex: none;
+    height: clamp(23rem, 55dvh, 36rem);
+  }
+  .mld-fx--explorador .mld-fx-zappy:not(.mld-fx-zappy--festa) {
+    bottom: 0.5rem;
+    left: 0.625rem;
+    right: 0.625rem;
+    max-width: none;
+  }
+  .mld-fx--explorador .mld-fx-tres {
+    width: min(25rem, calc(100% - 2rem));
+    box-sizing: border-box;
+    padding: 0.5rem;
+  }
+  .mld-fx--explorador .mld-fx-tres__item {
+    min-width: 0;
+    flex: 1;
+  }
+  .mld-fx--explorador .mld-fx-tres__img {
+    width: 100%;
+    height: auto;
+  }
+  .mld-fx--explorador .mld-fx-side {
+    width: 100%;
+    max-width: 34rem;
+    align-self: center;
+    overflow: visible;
+    padding: 1rem;
+  }
+}

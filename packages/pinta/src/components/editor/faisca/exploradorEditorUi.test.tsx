@@ -266,6 +266,7 @@ describe('o Escolher', () => {
     medirPalco()
     const poligono = palco().querySelector('polygon') as Element
     tocar(poligono, 20, 20)
+    expect(instrumento('Escolher').getAttribute('aria-pressed')).toBe('true')
     fireEvent.click(botao('Espelhar'))
     const pontos = palco().querySelector('polygon')?.getAttribute('points')
     expect(pontos).toBe('60,10 10,10 60,40')

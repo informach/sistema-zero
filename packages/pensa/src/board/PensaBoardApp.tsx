@@ -1178,7 +1178,7 @@ function BoardWorkspace({
 
 function download(document: PensaBoardDocument) {
   const url = URL.createObjectURL(
-      new Blob([JSON.stringify(document, null, 2)], { type: 'application/json' }),
+      new Blob([JSON.stringify(document)], { type: 'application/json' }),
     ),
     anchor = window.document.createElement('a')
   anchor.href = url

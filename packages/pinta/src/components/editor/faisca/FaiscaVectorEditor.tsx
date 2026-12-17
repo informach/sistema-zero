@@ -22,7 +22,7 @@
  * as Partes (`ExploradorPartes`) e os Quadros (`ExploradorQuadros`) quando o desenho é um
  * personagem. A Faísca não muda.
  */
-import { type JSX, type PointerEvent, useEffect, useRef, useState } from 'react'
+import { type JSX, type PointerEvent, useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { COPY } from '../../../core/copy'
 import { PINTA_LIMITS } from '../../../core/project'
 import {
@@ -607,8 +607,10 @@ export function FaiscaVectorEditor({
 
   // O traço do Lápis e a tinta do Balde vêm do estilo vigente do escopo: ao abrir, a cor e a
   // grossura da Faísca (o escopo nasce com o verde e o fio de 1 das outras faixas).
+  // O VectorEditorScope já nasce com brush. Prepare só a tinta antes da primeira pintura,
+  // sem recolocar o Lápis depois que a criança já escolheu outro instrumento.
   const armado = useRef(false)
-  useEffect(() => {
+  useLayoutEffect(() => {
     if (armado.current) return
     armado.current = true
     adoptStyle({
@@ -616,8 +618,7 @@ export function FaiscaVectorEditor({
       stroke: { color: FAISCA_START_COLOR, width: FAISCA_START_WIDTH },
       opacity: 1,
     })
-    setTool('brush')
-  }, [adoptStyle, setTool])
+  }, [adoptStyle])
 
   // Uma ferramenta do escopo que mudou por fora (um atalho de teclado): o trilho acompanha; uma
   // que a faixa não tem volta para a do instrumento escolhido.

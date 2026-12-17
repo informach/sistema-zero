@@ -6146,8 +6146,8 @@
  * O Pensa do Família (17/12/2026, canvas "Pensa do Família · proposta"): o quadro adulto, o plano
  * de jogo e "Meus planos". Só a conta adulta monta (`PensaAdultApp`). As cores leem os papéis do
  * Família (`--sz-familia-*`, que seguem o `data-sz-palette`), com a reserva do canvas para o
- * playground. ⚠️ O `.pz-ad` não rola: quem rola é a mesa e o corpo das telas (os menus do cartão
- * são absolutos no `.pz-ad` e as janelas são fixas).
+ * playground. A mesa e o corpo das telas têm rolagem própria. Se não couber a altura mínima da
+ * mesa, o quadro também rola para alcançar o rodapé.
  */
 .pensa-planner.pz-ad {
   --ad-navy: var(--sz-familia-dark, #012c73);
@@ -6572,10 +6572,13 @@
 }
 
 /* Corpo: a mesa e a lateral. */
+.pensa-planner.pz-ad:has(> .pz-ad-body) {
+  overflow-y: auto;
+}
 .pensa-planner .pz-ad-body {
   display: flex;
   flex: 1 1 auto;
-  min-height: 0;
+  min-height: 15rem;
 }
 .pensa-planner .pz-ad-desk {
   position: relative;
@@ -7787,6 +7790,14 @@
   }
 }
 @container (max-width: 640px) {
+  .pensa-planner .pz-ad-top-start .pz-ad-anchor {
+    position: static;
+  }
+  .pensa-planner .pz-ad-top-start .pz-ad-tools {
+    left: 12px;
+    top: 66px;
+    max-width: calc(100% - 24px);
+  }
   .pensa-planner .pz-ad-top,
   .pensa-planner .pz-ad-bar,
   .pensa-planner .pz-ad-foot,
