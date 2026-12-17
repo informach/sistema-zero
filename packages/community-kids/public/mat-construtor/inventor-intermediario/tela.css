@@ -1,0 +1,486 @@
+.notebook,
+.shelf,
+.stacks,
+.field {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+.notebook svg {
+  width: clamp(80px, 14vw, 153px);
+}
+.notebook > div,
+.ord {
+  display: grid;
+  gap: 10px;
+}
+.shelf > * {
+  width: 13%;
+  max-width: 60px;
+  border-radius: 10px;
+}
+.shelf span {
+  border: 2px dashed #bcc7db;
+  line-height: 3;
+}
+.shelf svg {
+  height: 60px;
+}
+.field,
+.boxitem,
+.beads {
+  padding: 6px;
+  background: #fff;
+  border: 1px solid #c3d3e2;
+  border-radius: 12px;
+  font-weight: 800;
+}
+.field input {
+  font: inherit;
+  color: inherit;
+  width: 6em;
+  padding: 6px;
+  border-radius: 8px;
+  border: 2px solid #95b8cf;
+}
+.stacks {
+  align-items: flex-end;
+}
+.stacks div {
+  display: grid;
+}
+.stacks button {
+  background: #189bae !important;
+  border: 2px solid white !important;
+  width: 40px;
+}
+.stacks button.on {
+  background: #fbb936 !important;
+}
+.tape {
+  margin: 9px auto;
+}
+.ord button {
+  text-align: left;
+}
+.beads {
+  display: inline-flex;
+  gap: 2px;
+}
+.term {
+  padding: 6px;
+  border-radius: 10px;
+  background: #dceefa;
+  font-weight: 900;
+}
+#board .lattice > * {
+  min-width: 0;
+  padding: 0;
+}
+#answer button {
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+@media (max-width: 600px) {
+  .notebook {
+    gap: 4px;
+  }
+  .notebook > div {
+    gap: 6px;
+  }
+  .shelf {
+    gap: 4px;
+  }
+  .notebook button {
+    padding: 5px !important;
+  }
+  .field {
+    flex-wrap: wrap;
+  }
+}
+.shelf {
+  width: 100%;
+}
+.shelf > * {
+  flex: 1;
+  min-width: 0;
+}
+.shelf span {
+  background: #f8f6ff;
+}
+.meter {
+  width: 95%;
+  height: 18px;
+  background: #e5e9f3;
+  border-radius: 10px;
+  overflow: hidden;
+  margin: 1px auto;
+}
+.meter span {
+  display: block;
+  height: 100%;
+  border-radius: 10px;
+}
+.readout {
+  display: inline-block;
+  font-size: clamp(15px, 1.4vw, 20px);
+  line-height: 1.25;
+}
+.readout b {
+  color: var(--berry);
+  background: white;
+  padding: 0 5px;
+  border-radius: 6px;
+}
+.frow {
+  width: 100%;
+  display: grid;
+  gap: 9px;
+}
+.frow + .frow {
+  padding-top: 8px;
+  border-top: 1px solid var(--edge);
+}
+.cluster {
+  display: grid;
+  grid-template-columns: repeat(var(--cols), 1fr);
+  gap: 2px;
+  padding: 3px;
+  border: 1px solid var(--edge);
+  border-radius: 6px;
+}
+.cluster i {
+  width: clamp(9px, 1.25vw, 18px);
+  aspect-ratio: 1;
+  background: var(--dot);
+  border-radius: 20%;
+}
+.prod {
+  width: 100%;
+  max-width: 390px;
+  display: grid;
+  grid-template-columns: minmax(32%, var(--x)) minmax(32%, var(--y));
+  grid-template-rows: minmax(31%, var(--h)) minmax(31%, var(--k));
+  height: clamp(145px, 25vh, 240px);
+  gap: 6px;
+}
+#board .prod button {
+  min-width: 0;
+  font-size: clamp(15px, 1.6vw, 24px);
+  padding: 3px;
+}
+#board .lattice[style="--n:9"] {
+  max-width: min(100%, 310px);
+  gap: 3px;
+}
+#board .lattice[style="--n:9"] button {
+  font-size: 13px;
+  min-height: 26px;
+  box-shadow: none;
+  border-radius: 7px;
+}
+#board .field {
+  gap: 5px;
+  padding: 4px;
+}
+#board .field input {
+  max-width: 5em;
+  font-size: 16px;
+}
+#board .tape {
+  width: 100%;
+  min-width: 45%;
+}
+.field:focus-within {
+  outline: 2px solid var(--berry);
+}
+@media (max-width: 740px) {
+  #board .frow .strip2 {
+    width: 100%;
+    max-width: 100%;
+  }
+  #board .frow .strip2 button {
+    min-height: 33px;
+  }
+  .frow {
+    gap: 5px;
+  }
+  #board .viz {
+    gap: 7px;
+  }
+  #board .viz > .flex {
+    margin: 1px 0;
+    gap: 6px;
+  }
+  #board .field input {
+    max-width: 4.5em;
+    padding: 4px;
+  }
+  #board .field {
+    font-size: 14px;
+  }
+  .readout {
+    font-size: 15px;
+  }
+  .meter {
+    height: 13px;
+  }
+  #board .lattice[style="--n:6"] {
+    max-width: 204px;
+  }
+  #board .viz:has(.cluster) {
+    font-size: 13px;
+  }
+}
+#board .measure {
+  display: block;
+  min-width: 46%;
+  height: auto;
+  justify-self: start;
+  text-align: left;
+}
+#board .measure .strip2 {
+  width: 100%;
+  max-width: none;
+  height: auto;
+  overflow: visible;
+}
+#board .measure .strip2 button {
+  min-height: 45px;
+  font-weight: 900;
+  font-size: 18px;
+  line-height: 1.1;
+  padding: 0;
+  display: grid;
+  place-items: center;
+}
+#board .measure button:after {
+  display: none;
+}
+#tray {
+  flex-wrap: wrap;
+  display: flex;
+  gap: 8px;
+  justify-content: center;
+}
+#tray .keep {
+  background: white;
+  color: var(--dark);
+  border: 2px solid var(--edge);
+  box-shadow: 0 4px var(--shadow);
+}
+#tray button {
+  font-size: 16px;
+}
+#board .beads {
+  padding: 4px;
+}
+#board .beads .bead {
+  width: 18px;
+  height: 18px;
+}
+@media (max-width: 740px) {
+  #board .measure .strip2 button {
+    min-height: 36px;
+  }
+  #board .measure .strip2 {
+    margin: 3px auto;
+  }
+  #tray button {
+    min-height: 36px;
+    font-size: 14px;
+    padding: 4px 8px;
+  }
+  #board .beads .bead {
+    width: 13px;
+    height: 13px;
+  }
+  #play article {
+    padding: 10px 11px;
+  }
+  #inside {
+    gap: 9px;
+  }
+  .side {
+    gap: 8px;
+  }
+  #board {
+    gap: 8px;
+  }
+  #board .viz {
+    padding: 9px;
+  }
+  #board .frow {
+    gap: 3px;
+  }
+  #board .formula {
+    font-size: 22px;
+  }
+  #board .viz:has(.lattice[style="--n:9"]) {
+    padding: 5px;
+  }
+  #board .lattice[style="--n:9"] {
+    max-width: 265px;
+  }
+}
+@media (max-width: 360px) {
+  #speech {
+    max-height: 32dvh;
+  }
+  #tray button {
+    font-size: 13px;
+    padding: 3px 6px;
+  }
+}
+.term {
+  color: #122956;
+  background: var(--ground);
+}
+#board .boxitem:not(:has(.flex)) {
+  font-size: 16px;
+  padding: 5px 8px;
+}
+#board .boxitem b {
+  color: var(--berry);
+  font-size: 19px;
+}
+#play.dense #board .viz {
+  gap: 5px;
+  padding-block: 7px;
+}
+#play.dense #board {
+  gap: 6px;
+}
+#play.dense #inside {
+  gap: 7px;
+}
+@media (max-width: 740px) {
+  #play.dense #tray button.keep {
+    display: none;
+  }
+  #play.dense .side {
+    gap: 6px;
+  }
+  #play.dense #board .cap {
+    font-size: 16px;
+  }
+  #play.dense #speech {
+    font-size: 16px;
+    padding: 6px 9px;
+  }
+  #play.dense #board .boxitem:not(:has(.flex)) {
+    padding: 3px 5px;
+    font-size: 13px;
+  }
+  #play.dense #board .boxitem b {
+    font-size: 15px;
+  }
+  #play.dense #board .model {
+    max-height: 14dvh;
+  }
+  #play.dense #board .flex {
+    gap: 5px;
+  }
+  #play.dense #board .bead {
+    width: 22px;
+    height: 22px;
+  }
+  #play.dense .shelf > * {
+    height: 38px;
+    line-height: 34px;
+  }
+  #play.dense .notebook > div {
+    gap: 4px;
+  }
+  #play.dense #answer button {
+    font-size: 17px;
+    min-height: 40px;
+  }
+  #play.dense #inside {
+    gap: 6px;
+  }
+  #play.dense #tray button {
+    min-height: 32px;
+  }
+  #play.dense article {
+    padding: 7px 9px;
+  }
+  #play.dense #board .lattice[style="--n:6"] {
+    max-width: 180px;
+  }
+  #play.dense #answer input {
+    padding: 7px;
+  }
+  #play.dense .ord {
+    gap: 6px;
+  }
+  #play.dense #board .ord button {
+    font-size: 15px;
+    padding: 4px 8px;
+  }
+}
+@media (max-width: 370px) {
+  #play.dense #speech {
+    font-size: 15px;
+  }
+  #play.dense #board {
+    font-size: 14px;
+  }
+  #play.dense #board .viz {
+    padding: 6px;
+    gap: 4px;
+  }
+  #play.dense #board .notebook button {
+    min-height: 34px;
+    font-size: 14px;
+  }
+  #play.dense #board .notebook svg {
+    width: 72px;
+  }
+  #play.dense #board .field {
+    font-size: 13px;
+  }
+  #play.dense .side {
+    gap: 5px;
+  }
+}
+#board .stacks button {
+  min-height: 26px;
+  height: clamp(26px, 4vh, 42px);
+  border-radius: 7px;
+  box-shadow: none;
+}
+#board .stacks button.on {
+  outline: 2px solid var(--dark);
+  outline-offset: -3px;
+}
+#board .measure b {
+  display: block;
+  line-height: 1.2;
+}
+#board:has(.layer) > .flex button {
+  font-size: 15px;
+  padding: 5px 9px;
+}
+@media (max-width: 740px) {
+  #board .stacks button {
+    height: 27px;
+    width: 38px;
+    min-height: 26px;
+  }
+  #board:has(.layer) > .flex button {
+    font-size: 14px;
+    padding: 4px 7px;
+  }
+  #board:has(.layer) .model {
+    max-height: 13dvh;
+  }
+}
+/* Glifos matemáticos fora das fontes incorporadas (π e ⅓). */
+#speech {
+  font-family: Baloo, serif;
+}
+#board button {
+  font-family: Nunito, serif;
+}

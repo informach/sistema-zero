@@ -3,18 +3,18 @@
   "kind": "library",
   "sourceNamespace": "sistemazero.matematica.olimpica",
   "key": "matematica-inventor-intermediario",
-  "contentVersion": 1,
+  "contentVersion": 2,
   "library": {
     "slug": "matematica-inventor-intermediario",
     "title": "Matemática · Inventor · Intermediário",
-    "description": "Composição editorial de matemática por faixa e dificuldade. Importar como rascunho e conferir identidades e vínculos na prévia.",
+    "description": "25 jogos em cinco áreas. Explore três rodadas, registre seus testes no diário e resolva o desafio final de cada jogo.",
     "curriculumFramework": null
   },
   "activities": [
     {
       "sourceNamespace": "sistemazero.matematica.olimpica",
       "key": "mo.inventor.algoritmos.intermediate.2",
-      "contentVersion": 1,
+      "contentVersion": 2,
       "content": {
         "title": "Intermediário · Desafio 90",
         "description": "Resolver, conferir e explicar uma relação de algoritmos.",
@@ -37,7 +37,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
+        "startingInstructions": "Mapa do Inventor — 12 · Máquinas inversas. Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -167,7 +167,7 @@
     {
       "sourceNamespace": "sistemazero.matematica.olimpica",
       "key": "mo.inventor.algoritmos.intermediate.3",
-      "contentVersion": 1,
+      "contentVersion": 2,
       "content": {
         "title": "Intermediário · Desafio 91",
         "description": "Resolver, conferir e explicar uma relação de algoritmos.",
@@ -190,7 +190,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
+        "startingInstructions": "Mapa do Inventor — 12 · Máquinas inversas. Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -320,7 +320,7 @@
     {
       "sourceNamespace": "sistemazero.matematica.olimpica",
       "key": "mo.inventor.algoritmos.intermediate.4",
-      "contentVersion": 1,
+      "contentVersion": 2,
       "content": {
         "title": "Intermediário · Desafio 92",
         "description": "Resolver, conferir e explicar uma relação de algoritmos.",
@@ -343,7 +343,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
+        "startingInstructions": "Mapa do Inventor — 12 · Máquinas inversas. Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -473,7 +473,7 @@
     {
       "sourceNamespace": "sistemazero.matematica.olimpica",
       "key": "mo.inventor.decimal.intermediate.1",
-      "contentVersion": 1,
+      "contentVersion": 2,
       "content": {
         "title": "Intermediário · Desafio 93",
         "description": "Resolver, conferir e explicar uma relação de decimal.",
@@ -496,7 +496,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
+        "startingInstructions": "Mapa do Inventor — 2 · Códigos sem repetição. Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -626,7 +626,7 @@
     {
       "sourceNamespace": "sistemazero.matematica.olimpica",
       "key": "mo.inventor.decimal.intermediate.2",
-      "contentVersion": 1,
+      "contentVersion": 2,
       "content": {
         "title": "Intermediário · Desafio 94",
         "description": "Resolver, conferir e explicar uma relação de decimal.",
@@ -649,7 +649,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
+        "startingInstructions": "Mapa do Inventor — 2 · Códigos sem repetição. Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -779,7 +779,7 @@
     {
       "sourceNamespace": "sistemazero.matematica.olimpica",
       "key": "mo.inventor.decimal.intermediate.3",
-      "contentVersion": 1,
+      "contentVersion": 2,
       "content": {
         "title": "Intermediário · Desafio 95",
         "description": "Resolver, conferir e explicar uma relação de decimal.",
@@ -802,7 +802,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
+        "startingInstructions": "Mapa do Inventor — 2 · Códigos sem repetição. Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -932,7 +932,7 @@
     {
       "sourceNamespace": "sistemazero.matematica.olimpica",
       "key": "mo.inventor.decimal.intermediate.4",
-      "contentVersion": 1,
+      "contentVersion": 2,
       "content": {
         "title": "Intermediário · Desafio 96",
         "description": "Resolver, conferir e explicar uma relação de decimal.",
@@ -955,7 +955,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
+        "startingInstructions": "Mapa do Inventor — 2 · Códigos sem repetição. Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -1085,7 +1085,7 @@
     {
       "sourceNamespace": "sistemazero.matematica.olimpica",
       "key": "mo.inventor.igualdade.intermediate.1",
-      "contentVersion": 1,
+      "contentVersion": 2,
       "content": {
         "title": "Intermediário · Desafio 97",
         "description": "Resolver, conferir e explicar uma relação de igualdade.",
@@ -1108,7 +1108,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
+        "startingInstructions": "Mapa do Inventor — 14 · Sinais e igualdades. Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -1238,7 +1238,7 @@
     {
       "sourceNamespace": "sistemazero.matematica.olimpica",
       "key": "mo.inventor.igualdade.intermediate.2",
-      "contentVersion": 1,
+      "contentVersion": 2,
       "content": {
         "title": "Intermediário · Desafio 98",
         "description": "Resolver, conferir e explicar uma relação de igualdade.",
@@ -1261,7 +1261,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
+        "startingInstructions": "Mapa do Inventor — 14 · Sinais e igualdades. Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -1391,7 +1391,7 @@
     {
       "sourceNamespace": "sistemazero.matematica.olimpica",
       "key": "mo.inventor.igualdade.intermediate.3",
-      "contentVersion": 1,
+      "contentVersion": 2,
       "content": {
         "title": "Intermediário · Desafio 99",
         "description": "Resolver, conferir e explicar uma relação de igualdade.",
@@ -1414,7 +1414,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
+        "startingInstructions": "Mapa do Inventor — 14 · Sinais e igualdades. Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -1544,7 +1544,7 @@
     {
       "sourceNamespace": "sistemazero.matematica.olimpica",
       "key": "mo.inventor.igualdade.intermediate.4",
-      "contentVersion": 1,
+      "contentVersion": 2,
       "content": {
         "title": "Intermediário · Desafio 100",
         "description": "Resolver, conferir e explicar uma relação de igualdade.",
@@ -1567,7 +1567,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
+        "startingInstructions": "Mapa do Inventor — 14 · Sinais e igualdades. Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -1697,7 +1697,7 @@
     {
       "sourceNamespace": "sistemazero.matematica.olimpica",
       "key": "mo.inventor.fila.intermediate.1",
-      "contentVersion": 1,
+      "contentVersion": 2,
       "content": {
         "title": "Intermediário · Desafio 101",
         "description": "Resolver, conferir e explicar uma relação de fila.",
@@ -1720,7 +1720,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
+        "startingInstructions": "Mapa do Inventor — 15 · Provas e exceções. Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -1850,7 +1850,7 @@
     {
       "sourceNamespace": "sistemazero.matematica.olimpica",
       "key": "mo.inventor.fila.intermediate.2",
-      "contentVersion": 1,
+      "contentVersion": 2,
       "content": {
         "title": "Intermediário · Desafio 102",
         "description": "Resolver, conferir e explicar uma relação de fila.",
@@ -1873,7 +1873,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
+        "startingInstructions": "Mapa do Inventor — 15 · Provas e exceções. Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -2003,7 +2003,7 @@
     {
       "sourceNamespace": "sistemazero.matematica.olimpica",
       "key": "mo.inventor.fila.intermediate.3",
-      "contentVersion": 1,
+      "contentVersion": 2,
       "content": {
         "title": "Intermediário · Desafio 103",
         "description": "Resolver, conferir e explicar uma relação de fila.",
@@ -2026,7 +2026,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
+        "startingInstructions": "Mapa do Inventor — 15 · Provas e exceções. Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -2156,7 +2156,7 @@
     {
       "sourceNamespace": "sistemazero.matematica.olimpica",
       "key": "mo.inventor.fila.intermediate.4",
-      "contentVersion": 1,
+      "contentVersion": 2,
       "content": {
         "title": "Intermediário · Desafio 104",
         "description": "Resolver, conferir e explicar uma relação de fila.",
@@ -2179,7 +2179,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
+        "startingInstructions": "Mapa do Inventor — 15 · Provas e exceções. Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -2309,7 +2309,7 @@
     {
       "sourceNamespace": "sistemazero.matematica.olimpica",
       "key": "mo.inventor.ciclo.intermediate.1",
-      "contentVersion": 1,
+      "contentVersion": 2,
       "content": {
         "title": "Intermediário · Desafio 105",
         "description": "Resolver, conferir e explicar uma relação de ciclo.",
@@ -2332,7 +2332,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
+        "startingInstructions": "Mapa do Inventor — 11 · Padrões e ciclos. Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -2464,7 +2464,7 @@
     {
       "sourceNamespace": "sistemazero.matematica.olimpica",
       "key": "mo.inventor.ciclo.intermediate.2",
-      "contentVersion": 1,
+      "contentVersion": 2,
       "content": {
         "title": "Intermediário · Desafio 106",
         "description": "Resolver, conferir e explicar uma relação de ciclo.",
@@ -2487,7 +2487,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
+        "startingInstructions": "Mapa do Inventor — 11 · Padrões e ciclos. Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -2619,7 +2619,7 @@
     {
       "sourceNamespace": "sistemazero.matematica.olimpica",
       "key": "mo.inventor.ciclo.intermediate.3",
-      "contentVersion": 1,
+      "contentVersion": 2,
       "content": {
         "title": "Intermediário · Desafio 107",
         "description": "Resolver, conferir e explicar uma relação de ciclo.",
@@ -2642,7 +2642,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
+        "startingInstructions": "Mapa do Inventor — 11 · Padrões e ciclos. Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -2774,7 +2774,7 @@
     {
       "sourceNamespace": "sistemazero.matematica.olimpica",
       "key": "mo.inventor.ciclo.intermediate.4",
-      "contentVersion": 1,
+      "contentVersion": 2,
       "content": {
         "title": "Intermediário · Desafio 108",
         "description": "Resolver, conferir e explicar uma relação de ciclo.",
@@ -2797,7 +2797,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
+        "startingInstructions": "Mapa do Inventor — 11 · Padrões e ciclos. Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -2929,7 +2929,7 @@
     {
       "sourceNamespace": "sistemazero.matematica.olimpica",
       "key": "mo.inventor.espacial.intermediate.1",
-      "contentVersion": 1,
+      "contentVersion": 2,
       "content": {
         "title": "Intermediário · Desafio 109",
         "description": "Resolver, conferir e explicar uma relação de espacial.",
@@ -2952,7 +2952,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
+        "startingInstructions": "Mapa do Inventor — 24 · Colunas e volumes. Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -3082,7 +3082,7 @@
     {
       "sourceNamespace": "sistemazero.matematica.olimpica",
       "key": "mo.inventor.espacial.intermediate.2",
-      "contentVersion": 1,
+      "contentVersion": 2,
       "content": {
         "title": "Intermediário · Desafio 110",
         "description": "Resolver, conferir e explicar uma relação de espacial.",
@@ -3105,7 +3105,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
+        "startingInstructions": "Mapa do Inventor — 24 · Colunas e volumes. Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -3235,7 +3235,7 @@
     {
       "sourceNamespace": "sistemazero.matematica.olimpica",
       "key": "mo.inventor.espacial.intermediate.3",
-      "contentVersion": 1,
+      "contentVersion": 2,
       "content": {
         "title": "Intermediário · Desafio 111",
         "description": "Resolver, conferir e explicar uma relação de espacial.",
@@ -3258,7 +3258,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
+        "startingInstructions": "Mapa do Inventor — 24 · Colunas e volumes. Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -3388,7 +3388,7 @@
     {
       "sourceNamespace": "sistemazero.matematica.olimpica",
       "key": "mo.inventor.espacial.intermediate.4",
-      "contentVersion": 1,
+      "contentVersion": 2,
       "content": {
         "title": "Intermediário · Desafio 112",
         "description": "Resolver, conferir e explicar uma relação de espacial.",
@@ -3411,7 +3411,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
+        "startingInstructions": "Mapa do Inventor — 24 · Colunas e volumes. Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -3541,7 +3541,7 @@
     {
       "sourceNamespace": "sistemazero.matematica.olimpica",
       "key": "mo.inventor.conjuntos.intermediate.1",
-      "contentVersion": 1,
+      "contentVersion": 2,
       "content": {
         "title": "Intermediário · Desafio 113",
         "description": "Resolver, conferir e explicar uma relação de conjuntos.",
@@ -3564,7 +3564,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
+        "startingInstructions": "Mapa do Inventor — 23 · Grupos e operações. Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -3694,7 +3694,7 @@
     {
       "sourceNamespace": "sistemazero.matematica.olimpica",
       "key": "mo.inventor.conjuntos.intermediate.2",
-      "contentVersion": 1,
+      "contentVersion": 2,
       "content": {
         "title": "Intermediário · Desafio 114",
         "description": "Resolver, conferir e explicar uma relação de conjuntos.",
@@ -3717,7 +3717,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
+        "startingInstructions": "Mapa do Inventor — 23 · Grupos e operações. Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -3847,7 +3847,7 @@
     {
       "sourceNamespace": "sistemazero.matematica.olimpica",
       "key": "mo.inventor.conjuntos.intermediate.3",
-      "contentVersion": 1,
+      "contentVersion": 2,
       "content": {
         "title": "Intermediário · Desafio 115",
         "description": "Resolver, conferir e explicar uma relação de conjuntos.",
@@ -3870,7 +3870,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
+        "startingInstructions": "Mapa do Inventor — 23 · Grupos e operações. Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -4000,7 +4000,7 @@
     {
       "sourceNamespace": "sistemazero.matematica.olimpica",
       "key": "mo.inventor.conjuntos.intermediate.4",
-      "contentVersion": 1,
+      "contentVersion": 2,
       "content": {
         "title": "Intermediário · Desafio 116",
         "description": "Resolver, conferir e explicar uma relação de conjuntos.",
@@ -4023,7 +4023,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
+        "startingInstructions": "Mapa do Inventor — 23 · Grupos e operações. Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -4153,7 +4153,7 @@
     {
       "sourceNamespace": "sistemazero.matematica.olimpica",
       "key": "mo.inventor.operacoes.intermediate.1",
-      "contentVersion": 1,
+      "contentVersion": 2,
       "content": {
         "title": "Intermediário · Desafio 117",
         "description": "Resolver, conferir e explicar uma relação de operacoes.",
@@ -4176,7 +4176,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
+        "startingInstructions": "Mapa do Inventor — 4 · Uma caixa a mais. Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -4306,7 +4306,7 @@
     {
       "sourceNamespace": "sistemazero.matematica.olimpica",
       "key": "mo.inventor.operacoes.intermediate.2",
-      "contentVersion": 1,
+      "contentVersion": 2,
       "content": {
         "title": "Intermediário · Desafio 118",
         "description": "Resolver, conferir e explicar uma relação de operacoes.",
@@ -4329,7 +4329,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
+        "startingInstructions": "Mapa do Inventor — 4 · Uma caixa a mais. Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -4459,7 +4459,7 @@
     {
       "sourceNamespace": "sistemazero.matematica.olimpica",
       "key": "mo.inventor.operacoes.intermediate.3",
-      "contentVersion": 1,
+      "contentVersion": 2,
       "content": {
         "title": "Intermediário · Desafio 119",
         "description": "Resolver, conferir e explicar uma relação de operacoes.",
@@ -4482,7 +4482,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
+        "startingInstructions": "Mapa do Inventor — 4 · Uma caixa a mais. Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -4612,7 +4612,7 @@
     {
       "sourceNamespace": "sistemazero.matematica.olimpica",
       "key": "mo.inventor.operacoes.intermediate.4",
-      "contentVersion": 1,
+      "contentVersion": 2,
       "content": {
         "title": "Intermediário · Desafio 120",
         "description": "Resolver, conferir e explicar uma relação de operacoes.",
@@ -4635,7 +4635,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
+        "startingInstructions": "Mapa do Inventor — 4 · Uma caixa a mais. Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -4765,7 +4765,7 @@
     {
       "sourceNamespace": "sistemazero.matematica.olimpica",
       "key": "mo.inventor.medidas-unidades.intermediate.1",
-      "contentVersion": 1,
+      "contentVersion": 2,
       "content": {
         "title": "Intermediário · Desafio 121",
         "description": "Resolver, conferir e explicar uma relação de medidas unidades.",
@@ -4788,7 +4788,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
+        "startingInstructions": "Mapa do Inventor — 20 · Distância e tempo. Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -4921,7 +4921,7 @@
     {
       "sourceNamespace": "sistemazero.matematica.olimpica",
       "key": "mo.inventor.medidas-unidades.intermediate.2",
-      "contentVersion": 1,
+      "contentVersion": 2,
       "content": {
         "title": "Intermediário · Desafio 122",
         "description": "Resolver, conferir e explicar uma relação de medidas unidades.",
@@ -4944,7 +4944,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
+        "startingInstructions": "Mapa do Inventor — 20 · Distância e tempo. Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -5077,7 +5077,7 @@
     {
       "sourceNamespace": "sistemazero.matematica.olimpica",
       "key": "mo.inventor.medidas-unidades.intermediate.3",
-      "contentVersion": 1,
+      "contentVersion": 2,
       "content": {
         "title": "Intermediário · Desafio 123",
         "description": "Resolver, conferir e explicar uma relação de medidas unidades.",
@@ -5100,7 +5100,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
+        "startingInstructions": "Mapa do Inventor — 20 · Distância e tempo. Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -5233,7 +5233,7 @@
     {
       "sourceNamespace": "sistemazero.matematica.olimpica",
       "key": "mo.inventor.medidas-unidades.intermediate.4",
-      "contentVersion": 1,
+      "contentVersion": 2,
       "content": {
         "title": "Intermediário · Desafio 124",
         "description": "Resolver, conferir e explicar uma relação de medidas unidades.",
@@ -5256,7 +5256,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
+        "startingInstructions": "Mapa do Inventor — 20 · Distância e tempo. Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,

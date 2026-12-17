@@ -2,129 +2,299 @@ import { expect, test } from 'bun:test'
 import { readFile } from 'node:fs/promises'
 import { resolve } from 'node:path'
 import type { ActivityCataloguePage, ActivityPlayerView } from '@sistemazero/core/activity-attempts'
+import { RecordActivityInteractionCommandSchema } from '@sistemazero/core/activity-attempts'
 import { evaluateActivityInteraction } from '@sistemazero/core/activity-interactions/evaluate'
-import { diagnoseActivityDraft } from '@sistemazero/core/activity-library'
+import { diagnoseActivityDraft, toLearnerActivityContent } from '@sistemazero/core/activity-library'
 import {
   materializeActivityManifestContent,
   parseActivityManifestJson,
 } from '@sistemazero/core/activity-manifests'
-import cases from '../src/components/kids/construtor/matematica/inventor.json'
+import basic from '../src/components/kids/construtor/matematica/inventor.json'
+import intermediate from '../src/components/kids/construtor/matematica/inventor-intermediario.json'
 import {
   answerState,
+  connect,
   constructorLevel,
   isConstructorLibrary,
   possibleConstructorLibrary,
 } from '../src/components/kids/construtor/matematica/tentativas'
+import { PLAYER_IDS, playerView } from './fixtures/activity-player-view'
 
 const docs = resolve(
   import.meta.dirname,
   '../../../docs/aulas-interativas/inventor/matematica-olimpica/bibliotecas',
 )
 const read = (path: string) => readFile(resolve(docs, path), 'utf8')
-test('as 163 atividades do Inventor Básico abrem o mapa somente com o catálogo completo', async () => {
-  const receipt = JSON.parse(await read('cadastro-staging.json')).libraries.find(
-    (l: { slug: string }) => l.slug === 'matematica-inventor-basico',
-  )
-  const titles = new Map(cases.map((c) => [c.id, c.atividade]))
-  const items = receipt.items.map(({ activityId }: { activityId: string }) => ({
-    activityId,
-    title: titles.get(activityId),
-  })) as ActivityCataloguePage['items']
-  expect(constructorLevel(items)).toBe('inventor')
-  expect(titles.size).toBe(163)
-  expect(new Set(titles.values()).size).toBe(163)
-  expect(possibleConstructorLibrary(items.slice(0, 20))).toBe(true)
-  expect(isConstructorLibrary(items.slice(0, 20))).toBe(false)
-  expect(isConstructorLibrary([...items].reverse())).toBe(true)
-  expect(isConstructorLibrary([...items.slice(1), items[1]!])).toBe(false)
-})
-test('25 jogos do Inventor Básico cobrem as 205 etapas publicadas e preservam o contrato nativo', async () => {
-  const map = JSON.parse(await read('mapa-basico.json'))
-  const receipt = JSON.parse(await read('cadastro-staging.json')).libraries.find(
-    (l: { slug: string }) => l.slug === map.biblioteca,
-  )
-  const ids = new Map<string, string>(
-    receipt.items.map((x: { key: string; activityId: string }) => [x.key, x.activityId]),
-  )
-  const links = new Map<number, { chave: string; etapa: number; transferencia: boolean }>()
-  expect(map.jogos.length).toBe(25)
-  for (const game of map.jogos) {
-    expect(game.rodadas.length).toBe(3)
-    for (const round of game.rodadas) {
-      expect(round.length).toBeGreaterThan(0)
-      for (const link of round) {
-        expect(links.has(link.caso)).toBe(false)
-        links.set(link.caso, link)
+for (const { level, name, slug, parts, cases, activities, stages, labs, pieces } of [
+  {
+    level: 'inventor',
+    name: 'Básico',
+    slug: 'basico',
+    parts: 5,
+    cases: basic,
+    activities: 163,
+    stages: 205,
+    labs: 14,
+    pieces: [[0, 1, 3, 4, 7], [2, 6, 8, 9, 10, 11], [5]],
+  },
+  {
+    level: 'inventor-intermediario',
+    name: 'Intermediário',
+    slug: 'intermediario',
+    parts: 7,
+    cases: intermediate,
+    activities: 216,
+    stages: 436,
+    labs: 47,
+    pieces: [[0, 1, 2, 3, 6], [4, 5, 7, 10, 11], [8], [9]],
+  },
+]) {
+  test(`as ${activities} atividades do Inventor ${name} abrem o mapa somente com o catálogo completo`, async () => {
+    const receipt = JSON.parse(await read('cadastro-staging.json')).libraries.find(
+      (l: { slug: string }) => l.slug === 'matematica-inventor-' + slug,
+    )
+    const titles = new Map(cases.map((c) => [c.id, c.atividade]))
+    const items = receipt.items.map(({ activityId }: { activityId: string }) => ({
+      activityId,
+      title: titles.get(activityId),
+    })) as ActivityCataloguePage['items']
+    expect(constructorLevel(items)).toBe(level)
+    expect(titles.size).toBe(activities)
+    expect(new Set(titles.values()).size).toBe(activities)
+    expect(possibleConstructorLibrary(items.slice(0, 20))).toBe(true)
+    expect(isConstructorLibrary(items.slice(0, 20))).toBe(false)
+    expect(isConstructorLibrary([...items].reverse())).toBe(true)
+    expect(isConstructorLibrary([...items.slice(1), items[1]!])).toBe(false)
+  })
+  test(`25 jogos do Inventor ${name} cobrem as ${stages} etapas publicadas e preservam o contrato nativo`, async () => {
+    const map = JSON.parse(await read('mapa-' + slug + '.json'))
+    const receipt = JSON.parse(await read('cadastro-staging.json')).libraries.find(
+      (l: { slug: string }) => l.slug === map.biblioteca,
+    )
+    const ids = new Map<string, string>(
+      receipt.items.map((x: { key: string; activityId: string }) => [x.key, x.activityId]),
+    )
+    const links = new Map<number, { chave: string; etapa: number; transferencia: boolean }>()
+    expect(map.jogos.length).toBe(25)
+    for (const game of map.jogos) {
+      expect(game.rodadas.length).toBe(3)
+      for (const round of game.rodadas) {
+        expect(round.length).toBeGreaterThan(0)
+        for (const link of round) {
+          expect(links.has(link.caso)).toBe(false)
+          links.set(link.caso, link)
+        }
       }
     }
-  }
-  let n = 0
-  for (let part = 1; part <= 5; part++) {
-    const lib = parseActivityManifestJson(
-      await read('importacao/matematica-inventor-basico-0' + part + '.json'),
-    )
-    if (lib.kind !== 'library') throw Error()
-    expect(lib.contentVersion).toBe(2)
-    for (const item of lib.activities) {
-      const draft = materializeActivityManifestContent(item.content, () => crypto.randomUUID())
-      expect(diagnoseActivityDraft(draft, { curriculumFramework: null }).issues).toEqual([])
-      const variant = item.content.variants[0]!
-      for (const [j, step] of variant.steps.entries()) {
-        if (step.workspace.kind !== 'interactive') throw Error()
-        const interaction = step.workspace.interaction
+    let n = 0
+    for (let part = 1; part <= parts; part++) {
+      const lib = parseActivityManifestJson(
+        await read('importacao/matematica-inventor-' + slug + '-0' + part + '.json'),
+      )
+      if (lib.kind !== 'library') throw Error()
+      expect(lib.contentVersion).toBe(2)
+      for (const item of lib.activities) {
+        const draft = materializeActivityManifestContent(item.content, () => crypto.randomUUID())
+        expect(diagnoseActivityDraft(draft, { curriculumFramework: null }).issues).toEqual([])
+        const variant = item.content.variants[0]!
+        for (const [j, step] of variant.steps.entries()) {
+          if (step.workspace.kind !== 'interactive') throw Error()
+          const interaction = step.workspace.interaction
 
-        const targets = [...links].filter(
-          ([, link]) => link.chave === item.key && link.etapa === j + 1,
-        )
-        expect(targets.length).toBe(interaction.kind === 'lab' ? 2 : 1)
-        for (const [index, link] of targets) {
-          n++
-          expect(cases[index]).toEqual({
-            id: ids.get(item.key)!,
-            atividade: item.content.title,
-            etapa: j,
-            tipo: interaction.kind,
-            transferencia: link.transferencia,
-          })
-          const view = {
-            activityTitle: item.content.title,
-            content: variant,
-          } as unknown as ActivityPlayerView
-          if (interaction.kind === 'pieces') {
-            const state = answerState(
-              view,
-              {
-                id: index,
-                answer: '',
-                helped: false,
-                pieces: [[0, 1, 3, 4, 7], [2, 6, 8, 9, 10, 11], [5]],
-              },
-              cases,
-            )
-            expect(evaluateActivityInteraction(interaction, state).result).toBe('passed')
-            expect(() =>
-              answerState(view, { id: index, answer: '', helped: false, pieces: [] }, cases),
-            ).toThrow()
-          }
-          if (interaction.kind === 'lab') {
-            const labState = (link.transferencia ? interaction.config.transfer : interaction.config)
-              .initialState
-            const state = answerState(
-              view,
-              { id: index, answer: '2', helped: false, pieces: [], labState },
-              cases,
-            )
-            if (state.kind !== 'lab') throw Error()
-            expect(state.toolState).toEqual(interaction.config.initialState)
-            expect(state.transferState).toEqual(interaction.config.transfer.initialState)
-            expect(state.transferAnswer).toBe(link.transferencia ? '2' : '')
-            expect(state.answer).toBe(link.transferencia ? '' : '2')
+          const targets = [...links].filter(
+            ([, link]) => link.chave === item.key && link.etapa === j + 1,
+          )
+          expect(targets.length).toBe(interaction.kind === 'lab' ? 2 : 1)
+          for (const [index, link] of targets) {
+            n++
+            expect(cases[index]).toEqual({
+              id: ids.get(item.key)!,
+              atividade: item.content.title,
+              etapa: j,
+              tipo: interaction.kind,
+              transferencia: link.transferencia,
+            })
+            const view = {
+              activityTitle: item.content.title,
+              content: { steps: variant.steps.map((s) => ({ ...s, id: s.key })) },
+            } as unknown as ActivityPlayerView
+            if (interaction.kind === 'pieces') {
+              const state = answerState(
+                view,
+                {
+                  id: index,
+                  answer: '',
+                  helped: false,
+                  pieces,
+                },
+                cases,
+              )
+              expect(evaluateActivityInteraction(interaction, state).result).toBe('passed')
+              expect(() =>
+                answerState(view, { id: index, answer: '', helped: false, pieces: [] }, cases),
+              ).toThrow()
+            }
+            if (interaction.kind === 'ordering') {
+              const ids =
+                interaction.solution.mode === 'precedence'
+                  ? ['understand', 'represent', 'solve', 'verify']
+                  : interaction.solution.order
+              const steps = interaction.config.steps
+              const state = answerState(
+                view,
+                {
+                  id: index,
+                  answer: JSON.stringify(ids.map((id) => steps.findIndex((s) => s.id === id))),
+                  pieces: [],
+                  helped: false,
+                },
+                cases,
+              )
+              expect(evaluateActivityInteraction(interaction, state).result).toBe('passed')
+            }
+            if (interaction.kind === 'lab') {
+              const labState = (
+                link.transferencia ? interaction.config.transfer : interaction.config
+              ).initialState
+              const state = answerState(
+                view,
+                { id: index, answer: '2', helped: false, pieces: [], labState },
+                cases,
+              )
+              if (state.kind !== 'lab') throw Error()
+              expect(state.toolState).toEqual(interaction.config.initialState)
+              expect(state.transferState).toEqual(interaction.config.transfer.initialState)
+              expect(state.transferAnswer).toBe(link.transferencia ? '2' : '')
+              expect(state.answer).toBe(link.transferencia ? '' : '2')
+              const other = targets.find(([, t]) => t.transferencia !== link.transferencia)
+              if (!other) throw Error()
+              const updated = answerState(
+                {
+                  ...view,
+                  interactions: [
+                    {
+                      stepId: step.key,
+                      state,
+                      result: 'saved',
+                      feedback: '',
+                      summary: '',
+                      withSupport: false,
+                      recordedAt: new Date().toISOString(),
+                    },
+                  ],
+                },
+                {
+                  id: other[0],
+                  answer: '3',
+                  helped: false,
+                  pieces: [],
+                  labState: (link.transferencia ? interaction.config : interaction.config.transfer)
+                    .initialState,
+                },
+                cases,
+              )
+              if (updated.kind !== 'lab') throw Error()
+              expect([updated.answer, updated.transferAnswer]).toEqual(
+                link.transferencia ? ['3', '2'] : ['2', '3'],
+              )
+            }
           }
         }
       }
     }
+    expect(n).toBe(stages)
+    expect(links.size).toBe(cases.length)
+    expect(cases.filter((c) => c.transferencia)).toHaveLength(labs)
+  })
+}
+
+test('Inventor Intermediário só salva uma montagem correta e mantém a transferência feita primeiro', async () => {
+  const lib = parseActivityManifestJson(
+    await read('importacao/matematica-inventor-intermediario-02.json'),
+  )
+  if (lib.kind !== 'library') throw Error()
+  const activity = lib.activities.find((a) => a.key === 'laboratorio.l12.arvore-de-escolhas')
+  if (!activity) throw Error()
+  const draft = materializeActivityManifestContent(activity.content, () => crypto.randomUUID())
+  const { content } = diagnoseActivityDraft(draft, { curriculumFramework: null })
+  if (!content?.variants[0]) throw Error()
+  const home = toLearnerActivityContent(content, content.variants[0].id)
+  if (!home) throw Error()
+  const ids = PLAYER_IDS
+  const titles = new Map(intermediate.map((c) => [c.id, c.atividade]))
+  const items = Array.from(titles, ([activityId, title]) => ({
+    activityId,
+    title,
+    revisionId: ids.revision,
+    variants: [{ id: home.variantId, title: home.variantTitle }],
+    number: 1,
+    levels: null,
+    publishedAt: new Date().toISOString(),
+  }))
+  const view = playerView({ content: home, activityTitle: home.title })
+  const before = globalThis.fetch
+  const saved: unknown[] = []
+  const calls = async (url: RequestInfo | URL, init?: RequestInit) => {
+    const path = String(url)
+    if (path.endsWith('/acesso/' + ids.library))
+      return Response.json({
+        libraryId: ids.library,
+        title: lib.library.title,
+        description: '',
+        libraryLicenseId: ids.license,
+      })
+    if (path.endsWith('/bibliotecas')) return Response.json({ attempts: [] })
+    if (path.endsWith('/tentativas')) return Response.json({ attempt: view.attempt })
+    if (path.endsWith('/' + ids.attempt)) return Response.json(view)
+    if (!path.endsWith('/interactions')) throw Error('Rota inesperada')
+    const command = RecordActivityInteractionCommandSchema.parse(JSON.parse(String(init?.body)))
+    expect(command.action).toBe('save')
+    saved.push(command.state)
+    return Response.json({
+      ...view,
+      attempt: { ...view.attempt, version: view.attempt.version + saved.length },
+      interactions: [
+        {
+          stepId: command.stepId,
+          state: command.state,
+          feedback: '',
+          summary: 'Lista',
+          withSupport: false,
+          recordedAt: new Date().toISOString(),
+          result: 'saved',
+        },
+      ],
+    })
   }
-  expect(n).toBe(205)
-  expect(links.size).toBe(cases.length)
-  expect(cases.filter((c) => c.transferencia)).toHaveLength(14)
+  try {
+    globalThis.fetch = Object.assign(calls, { preconnect: before.preconnect })
+    const session = await connect(ids.library, items, new AbortController().signal)
+    function pairs(id: number, n: number) {
+      const selected = Array.from({ length: n }, (_, i) =>
+        Array.from({ length: n + 1 }, (_, j) => [i + 1, j + 1].join(',')),
+      ).flat()
+      return {
+        id,
+        answer: String(selected.length),
+        labState: { selected },
+        pieces: [],
+        helped: false,
+      }
+    }
+    const transfer = pairs(10, 3)
+    expect((await session.submit({ ...transfer, answer: '11' })).passed).toBe(false)
+    expect((await session.submit({ ...transfer, labState: { selected: [] } })).passed).toBe(false)
+    expect(saved).toHaveLength(0)
+    expect((await session.submit(transfer)).passed).toBe(true)
+    expect((await session.submit(pairs(9, 2))).passed).toBe(true)
+    expect(saved).toHaveLength(2)
+    expect(saved[1]).toMatchObject({
+      answer: '6',
+      transferAnswer: '12',
+      toolState: pairs(9, 2).labState,
+      transferState: transfer.labState,
+    })
+  } finally {
+    globalThis.fetch = before
+  }
 })

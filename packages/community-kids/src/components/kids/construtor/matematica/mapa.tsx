@@ -5,7 +5,7 @@ import { useRouter } from 'next/navigation'
 import { type ReactNode, useEffect, useRef, useState } from 'react'
 import { KidsAccessUnavailable } from '@/components/kids/kids-access-unavailable'
 import { activityAttemptHref } from '@/lib/activity-return'
-import { gameDocument, levelNames } from './tela'
+import { gameDocument, isInventor, levelNames } from './tela'
 import { connect, constructorLevel } from './tentativas'
 
 export function ConstructorMap({
@@ -32,7 +32,7 @@ export function ConstructorMap({
     const channel = new MessageChannel()
     const host = frame.current
     const key =
-      (level === 'inventor' ? 'sz.matematica.inventor.v1:' : 'sz.matematica.construtor.v2:') +
+      (isInventor(level) ? 'sz.matematica.inventor.v1:' : 'sz.matematica.construtor.v2:') +
       subject +
       ':' +
       library
@@ -138,8 +138,8 @@ export function ConstructorMap({
         ref={frame}
         sandbox="allow-scripts"
         title={
-          level === 'inventor'
-            ? 'Matemática · Inventor · Básico'
+          isInventor(level)
+            ? 'Matemática · Inventor · ' + levelNames[level]
             : 'Matemática · Construtor · ' + levelNames[level]
         }
         className="block w-full border-0 h-[calc(100dvh-9.5rem)] md:h-dvh"
