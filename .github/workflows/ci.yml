@@ -921,7 +921,8 @@ jobs:
           POSTGRES_PASSWORD: postgres
           POSTGRES_DB: arquipelago_test
         ports:
-          - 55432:5432
+          # O Docker escolhe uma porta livre no executor deste job.
+          - 5432/tcp
         # Banco descartável: fsync em disco do runner variou além do hook de 5 s.
         # tmpfs mantém Postgres/migrations/transações e o timeout original; não é produção.
         options: >-
@@ -950,12 +951,12 @@ jobs:
         working-directory: packages/arquipelago-api
         run: bun test tests/db
         env:
-          TEST_DATABASE_URL: postgres://postgres:postgres@localhost:55432/arquipelago_test
+          TEST_DATABASE_URL: postgres://postgres:postgres@localhost:${{ job.services.postgres.ports[5432] }}/arquipelago_test
       - name: Cliente e recuperação com API e banco
         working-directory: packages/arquipelago
         run: bun test tests
         env:
-          ARQUIPELAGO_TEMPO_TEST_DATABASE_URL: postgres://postgres:postgres@localhost:55432/arquipelago_test
+          ARQUIPELAGO_TEMPO_TEST_DATABASE_URL: postgres://postgres:postgres@localhost:${{ job.services.postgres.ports[5432] }}/arquipelago_test
       - name: Tipos e build independente do jogo
         run: |
           bun run --cwd packages/arquipelago-contracts typecheck
