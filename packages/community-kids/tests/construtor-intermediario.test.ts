@@ -41,7 +41,7 @@ test('25 jogos do Intermediário cobrem as 397 etapas publicadas e preservam o c
   const receipt = JSON.parse(await read('cadastro-staging.json')).libraries.find(
     (l: { slug: string }) => l.slug === map.biblioteca,
   )
-  const ids = new Map(
+  const ids = new Map<string, string>(
     receipt.items.map((x: { key: string; activityId: string }) => [x.key, x.activityId]),
   )
   const links = new Map<number, { chave: string; etapa: number }>()
@@ -76,7 +76,7 @@ test('25 jogos do Intermediário cobrem as 397 etapas publicadas e preservam o c
           atividade: item.content.title,
           etapa: j,
           tipo: interaction.kind,
-          id: ids.get(item.key),
+          id: ids.get(item.key)!,
         })
         const view = {
           activityTitle: item.content.title,

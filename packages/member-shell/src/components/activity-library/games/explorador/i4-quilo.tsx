@@ -225,7 +225,7 @@ function BalancaGame({
   L.mesa.forEach((row, ri) => {
     const fila: number[] = row.filter((i) => i < pesos.length)
     const tw =
-      fila.reduce((a, i) => a + L.sz(pesos[i] ?? 100)[0], 0) +
+      fila.reduce<number>((a, i) => a + L.sz(pesos[i] ?? 100)[0], 0) +
       (fila.length - 1) * (L.mgap[ri] ?? 10)
     let x = L.px - tw / 2
     for (const i of fila) {

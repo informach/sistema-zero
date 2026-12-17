@@ -222,7 +222,7 @@ function Par({
               key={NOMES[k]}
               type="button"
               data-fg-drop={`casa-0-${k}`}
-              aria-label={`Casa das ${NOMES[k]}${v === null ? ', vazia' : `: ${cards[v]}`}`}
+              aria-label={`Casa das ${NOMES[k]}${v == null ? ', vazia' : `: ${cards[v]}`}`}
               disabled={disabled}
               onClick={() => tocarCasa(k)}
               className={cn('border-0 p-0', errado && 'fg-wrong')}
