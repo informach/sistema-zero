@@ -567,7 +567,7 @@ const PaymentPix = z.object({
     .nullish(),
 })
 const CanonicalPaymentLookup = PaymentWithOrigin.extend({
-  consumerId: z.literal('funnel'),
+  consumerId: z.enum(['gateway', 'funnel']),
   currency: z.literal('BRL'),
   amountInCents: z.string().regex(/^[1-9]\d{0,11}$/),
   status: z.enum(['PENDING', 'PAID', 'FAILED', 'EXPIRED', 'CANCELED', 'REFUNDED']),
@@ -579,13 +579,16 @@ function customer({ address, ...payer }: PayerData) {
   return { ...payer, address: complement ? { ...required, complement } : required }
 }
 
-export function gatewayPayments(gateway: GatewayClient): PaymentsPort {
+export function gatewayPayments(
+  gateway: GatewayClient,
+  expectedConsumer: 'gateway' | 'funnel',
+): PaymentsPort {
   return {
     async lookupPaidOneTime(idempotencyKey) {
       const result = await gateway.postSigned('/payments/lookup', { idempotencyKey })
       if (result.status === 404) return null
       const parsed = result.status === 200 ? CanonicalPaymentLookup.safeParse(result.body) : null
-      if (!parsed?.success)
+      if (!parsed?.success || parsed.data.consumerId !== expectedConsumer)
         throw new OrderDependencyUnavailableError(
           'payments',
           'Fonte do pagamento não pôde ser conferida.',

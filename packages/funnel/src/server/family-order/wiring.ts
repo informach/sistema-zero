@@ -71,7 +71,9 @@ export function familyOrderService(
     family: gatewayFamilyAuthority(gateway),
     libraries: gatewayLibraryDirectory(gateway),
     workshops: pendingWorkshopQuotes,
-    payments: gatewayPayments(gateway),
+    // /payments e /payments/lookup usam resign: o Payments registra o consumidor do
+    // API Gateway. 'funnel' identifica só a chamada de borda neste caminho.
+    payments: gatewayPayments(gateway, 'gateway'),
     credits: gatewayCredits(gateway),
     courseCredits: gatewayCourseCreditFacts(gateway),
     courseCreditAuthorizations: createCourseCreditAuthorizationStore(db),
