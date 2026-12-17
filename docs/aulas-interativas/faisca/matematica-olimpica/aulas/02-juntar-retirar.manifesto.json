@@ -13,40 +13,95 @@
       "plannedVideo": "Título: Veja uma possibilidade\n\nFala integral e direção visual no roteiro 02-juntar-retirar.roteiro.md, Parte 2."
     },
     {
-      "key": "verificacao",
+      "key": "faca-voce",
       "content": {
-        "kind": "quiz",
-        "passingScore": 100,
-        "questions": [
-          {
-            "id": "q1",
-            "prompt": "Há 5 peças. Chegam mais 2. Quantas ficam?",
-            "choices": [
-              {
-                "id": "a",
-                "label": "9.0"
-              },
-              {
-                "id": "b",
-                "label": "10.0"
-              },
-              {
-                "id": "c",
-                "label": "11.0"
-              },
-              {
-                "id": "d",
-                "label": "7.0"
-              },
-              {
-                "id": "e",
-                "label": "8.0"
+        "kind": "interactive",
+        "title": "Faça você",
+        "instructions": "Agora é a sua vez: faça como no vídeo e depois um caso novo.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "No vídeo: havia quatro pedras e chegaram duas. Agora são seis.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Quatro pedras no lago. Chegaram duas no carrinho. Leve as duas para o lago.",
+                "hints": [
+                  "Primeiro leve as pedras do carrinho para o lago. Depois conte todas.",
+                  "Conte todas as pedras do lago, uma por uma.",
+                  "Depois, duas pedras voltam para o carrinho."
+                ],
+                "config": {
+                  "mechanic": "aula_chegou",
+                  "momento": 1,
+                  "velhas": 4,
+                  "novas": 2,
+                  "saem": 2,
+                  "pergunta": "Quantas pedras agora?",
+                  "cartas": [2, 4, 6]
+                },
+                "solution": {
+                  "mechanic": "aula_chegou",
+                  "resposta": 6,
+                  "whys": [
+                    {
+                      "value": 2,
+                      "text": "Duas é o que chegou. Conte todas!"
+                    },
+                    {
+                      "value": 4,
+                      "text": "Faltou juntar as que chegaram."
+                    }
+                  ],
+                  "proximo": "Seis! Agora duas vão embora. Leve duas pedras para o carrinho.",
+                  "explanation": "Chegaram duas: seis. Saíram duas: voltamos a quatro."
+                }
               }
-            ],
-            "correctChoiceIds": ["d"],
-            "explanation": "5+2=7. Mostre as duas peças novas."
-          }
-        ]
+            },
+            {
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "No vídeo: primeiro mostre o que chegou. Depois conte todas.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Cinco pedras no lago. Chegaram mais duas. Leve para o lago.",
+                "hints": [
+                  "Junte as que chegaram. Depois conte todas as pedras do lago.",
+                  "Conte todas, uma por uma: as cinco e as duas."
+                ],
+                "config": {
+                  "mechanic": "aula_chegou",
+                  "momento": 2,
+                  "velhas": 5,
+                  "novas": 2,
+                  "pergunta": "Quantas pedras ficam no lago?",
+                  "cartas": [2, 5, 7]
+                },
+                "solution": {
+                  "mechanic": "aula_chegou",
+                  "resposta": 7,
+                  "whys": [
+                    {
+                      "value": 2,
+                      "text": "Duas é o que chegou. Conte todas!"
+                    },
+                    {
+                      "value": 5,
+                      "text": "Faltou juntar as duas que chegaram."
+                    }
+                  ],
+                  "explanation": "Cinco e mais duas que chegaram: sete. Aula feita!"
+                }
+              }
+            }
+          ]
+        }
       }
     }
   ],
@@ -80,18 +135,19 @@
       }
     },
     {
-      "key": "revisao",
-      "title": "Uma resposta para conferir",
-      "objective": "Aplicar a ideia num caso novo.",
-      "intent": "explanation",
-      "blockKeys": ["verificacao"],
+      "key": "faca-voce",
+      "title": "Faça você",
+      "objective": "Mostrar a relação por uma escolha, construção ou previsão.",
+      "intent": "application",
+      "blockKeys": ["faca-voce"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
       "completion": {
         "version": 1,
-        "blockIds": []
+        "blockIds": ["faca-voce"]
       }
     }
-  ]
+  ],
+  "retireBlockKeys": ["verificacao"]
 }

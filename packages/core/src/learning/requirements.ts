@@ -164,7 +164,9 @@ export function lessonCompletionRequirements(input: {
                 : content.activity.completion === 'targets'
                   ? 'Complete os alvos do jogo'
                   : 'Encontre todos os personagens no jogo'
-              : 'Termine o experimento',
+              : record(content.activity) && content.activity.type === 'faisca-game'
+                ? 'Faça você no jogo'
+                : 'Termine o experimento',
             Boolean(
               input.learningProgress?.blocks.some(
                 (p) =>

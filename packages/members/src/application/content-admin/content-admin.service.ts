@@ -718,6 +718,11 @@ export function assertBlockCoherent(
       throw new InvalidContentCommandError(
         `Este caso cita ${semNaCena.length === 1 ? 'um objetivo que não existe' : 'objetivos que não existem'} nesta cena: ${semNaCena.join(', ')}. Confira se a cena certa está escolhida e tire do caso.`,
       )
+    const atividade = content.activity as { type?: unknown } | undefined
+    if (atividade?.type === 'faisca-game')
+      throw new InvalidContentCommandError(
+        'Confira o jogo da Faísca: cada momento precisa de uma rodada válida, com a solução, e o bloco não leva pergunta anexa.',
+      )
     throw new InvalidContentCommandError(
       'Configure a atividade e sua verificação. Experimentos e HTML essenciais precisam de uma pergunta de verificação.',
     )

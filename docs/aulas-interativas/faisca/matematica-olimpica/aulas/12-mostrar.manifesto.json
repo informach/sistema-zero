@@ -11,6 +11,70 @@
     {
       "key": "video-12-exemplo",
       "plannedVideo": "Título: Veja uma possibilidade\n\nFala integral e direção visual no roteiro 12-mostrar.roteiro.md, Parte 2."
+    },
+    {
+      "key": "faca-voce",
+      "content": {
+        "kind": "interactive",
+        "title": "Faça você",
+        "instructions": "Agora é a sua vez: faça como no vídeo e depois um caso novo.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "No vídeo: para conferir, faça pares. Se nenhuma sobra, os grupos são iguais, mesmo com a fila comprida.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "A fila comprida tem mais? Faça pares para descobrir: toque uma de cima e uma de baixo.",
+                "hints": [
+                  "Toque numa peça de cima e numa de baixo. Uma linha liga o par.",
+                  "Se nenhuma sobrar, os dois grupos são iguais."
+                ],
+                "config": {
+                  "mechanic": "aula_pares",
+                  "momento": 1,
+                  "cima": 5,
+                  "baixo": 5
+                },
+                "solution": {
+                  "mechanic": "aula_pares",
+                  "explanation": "Nenhuma sobrou: são iguais, mesmo a fila sendo comprida."
+                }
+              }
+            },
+            {
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "No vídeo: monte dois grupos iguais de maneiras diferentes e mostre os pares para conferir.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Ponha peças nas duas bandejas: uma em fila, outra espalhada. Deixe as duas iguais e toque em Conferir.",
+                "hints": [
+                  "Ponha peças nas duas bandejas. Depois toque em Conferir: os pares vão conferir.",
+                  "Duas, três ou quatro em cada bandeja: o mesmo tanto nas duas."
+                ],
+                "config": {
+                  "mechanic": "aula_pares",
+                  "momento": 2,
+                  "monte": 8,
+                  "casas": 4,
+                  "minimo": 2
+                },
+                "solution": {
+                  "mechanic": "aula_pares",
+                  "explanation": "Nenhuma sobrou. São iguais!"
+                }
+              }
+            }
+          ]
+        }
+      }
     }
   ],
   "sections": [
@@ -40,6 +104,20 @@
       "completion": {
         "version": 1,
         "blockIds": ["video-12-exemplo"]
+      }
+    },
+    {
+      "key": "faca-voce",
+      "title": "Faça você",
+      "objective": "Mostrar a relação por uma escolha, construção ou previsão.",
+      "intent": "application",
+      "blockKeys": ["faca-voce"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["faca-voce"]
       }
     }
   ]

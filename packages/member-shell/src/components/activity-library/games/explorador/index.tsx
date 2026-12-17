@@ -8,6 +8,9 @@ import {
 import type { ReactNode } from 'react'
 import type { FaiscaRound } from '../faisca-av-kit'
 import type { FaiscaGameMode } from '../faisca-game-kit'
+import { A1_FIGURAS, A1_JOGOS } from './a1-jogos'
+import { A2_FIGURAS, A2_JOGOS } from './a2-jogos'
+import { A3_FIGURAS, A3_JOGOS } from './a3-jogos'
 import { I1_FIGURAS, I1_JOGOS } from './i1-jogos'
 import { I2_FIGURAS, I2_JOGOS } from './i2-jogos'
 import { I3_FIGURAS, I3_JOGOS } from './i3-jogos'
@@ -52,6 +55,9 @@ const JOGOS: ExploradorJogos = {
   ...V3_JOGOS,
   ...V4_JOGOS,
   ...V5_JOGOS,
+  ...A1_JOGOS,
+  ...A2_JOGOS,
+  ...A3_JOGOS,
 }
 const FIGURAS: ExploradorFiguras = {
   ...M1_FIGURAS,
@@ -69,6 +75,9 @@ const FIGURAS: ExploradorFiguras = {
   ...V3_FIGURAS,
   ...V4_FIGURAS,
   ...V5_FIGURAS,
+  ...A1_FIGURAS,
+  ...A2_FIGURAS,
+  ...A3_FIGURAS,
 }
 
 type AnyView = (props: Common & { config: FaiscaGameConfig; play: FaiscaGamePlay }) => ReactNode

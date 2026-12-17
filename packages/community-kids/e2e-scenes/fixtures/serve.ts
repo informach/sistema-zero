@@ -79,6 +79,14 @@ const mascotBundle = await Bun.build({
 if (!mascotBundle.success) throw new Error(mascotBundle.logs.join('\n'))
 const mascotScript = mascotBundle.outputs.find((output) => output.path.endsWith('.js'))
 if (!mascotScript) throw new Error('Bundle do mascote não foi gerado')
+const facaVoceBundle = await Bun.build({
+  entrypoints: [resolve(import.meta.dir, 'faca-voce-client.tsx')],
+  target: 'browser',
+  define: { 'process.env.NODE_ENV': JSON.stringify('production'), 'process.env': '{}' },
+})
+if (!facaVoceBundle.success) throw new Error(facaVoceBundle.logs.join('\n'))
+const facaVoceScript = facaVoceBundle.outputs.find((output) => output.path.endsWith('.js'))
+if (!facaVoceScript) throw new Error('Bundle do Faça você não foi gerado')
 const trailScript = trailBundle.outputs.find((output) => output.path.endsWith('.js'))
 if (!trailScript) throw new Error('Bundle da trilha não foi gerado')
 
@@ -148,12 +156,15 @@ Bun.serve({
     if (path === '/trail-animation.js') return new Response(trailScript)
     if (path === '/quiz-zappy.js') return new Response(quizScript)
     if (path === '/mascot-idle.js') return new Response(mascotScript)
+    if (path === '/faca-voce.js') return new Response(facaVoceScript)
     if (path === '/zappy/assista-ao-video-v1.mp3')
       return new Response(Bun.file(resolve(app, `public${path}`)))
     // Only owned content-addressed generated artwork is served by this local fixture.
     if (/^\/edisvg\/[a-zA-Z]+\.[a-f0-9]{12}\.(?:edi-animation\.json|webp)$/.test(path))
       return new Response(Bun.file(resolve(app, '../edisvg/assets', path.slice('/edisvg/'.length))))
     if (path === '/zappy/coin.webp') return new Response(Bun.file(resolve(app, `public${path}`)))
+    if (/^\/ilustra\/[a-z-]+\.webp$/.test(path))
+      return new Response(Bun.file(resolve(app, `public${path}`)))
     if (path === '/missing.edi-animation.json') return new Response(null, { status: 404 })
     if (request.method === 'POST' && path.endsWith('/learning-progress'))
       return echoProgress(request, path)
@@ -175,17 +186,19 @@ Bun.serve({
     const entrypoint =
       path === '/mascot-idle'
         ? '/mascot-idle.js'
-        : path === '/project-play-authoring'
-          ? '/project-play-authoring.js'
-          : path === '/project-play'
-            ? '/project-play.js'
-            : path === '/lesson-video'
-              ? '/lesson-video.js'
-              : path === '/trail-animation'
-                ? '/trail-animation.js'
-                : path === '/quiz-zappy'
-                  ? '/quiz-zappy.js'
-                  : '/client.js'
+        : path === '/faca-voce'
+          ? '/faca-voce.js'
+          : path === '/project-play-authoring'
+            ? '/project-play-authoring.js'
+            : path === '/project-play'
+              ? '/project-play.js'
+              : path === '/lesson-video'
+                ? '/lesson-video.js'
+                : path === '/trail-animation'
+                  ? '/trail-animation.js'
+                  : path === '/quiz-zappy'
+                    ? '/quiz-zappy.js'
+                    : '/client.js'
     const extraStyles =
       path === '/project-play-authoring'
         ? '<link rel="stylesheet" href="/project-play-authoring.css">'

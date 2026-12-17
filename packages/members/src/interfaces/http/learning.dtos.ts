@@ -714,6 +714,20 @@ export const InteractiveBlockSchema = t.Object({
         { minItems: 0, maxItems: 12 },
       ),
     }),
+    t.Object({
+      type: t.Literal('faisca-game'),
+      // Cada rodada é do motor da Faísca: o domínio (`isFaiscaGameActivity`) confere a rodada
+      // inteira com o schema do motor; a borda só garante a forma e preserva o resto.
+      momentos: t.Array(
+        t.Object({
+          key: t.String({ minLength: 1, maxLength: 40 }),
+          title: t.String({ minLength: 1, maxLength: 60 }),
+          rever: t.Optional(t.String({ minLength: 1, maxLength: 600 })),
+          interaction: t.Record(t.String(), t.Unknown()),
+        }),
+        { minItems: 1, maxItems: 3 },
+      ),
+    }),
   ]),
   checkpoint: t.Optional(
     t.Object({

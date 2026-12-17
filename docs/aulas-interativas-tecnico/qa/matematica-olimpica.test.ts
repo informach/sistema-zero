@@ -1,6 +1,6 @@
 import { expect, test } from 'bun:test'
 import { createHash, randomUUID } from 'node:crypto'
-import { readFileSync } from 'node:fs'
+import { readdirSync, readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { deriveCompletionPolicy } from '../../../packages/core/src/activity-attempts'
 import { ActivityPublicationContentSchema } from '../../../packages/core/src/activity-library/content'
@@ -8,6 +8,7 @@ import { toLearnerActivityContent } from '../../../packages/core/src/activity-li
 import { materializeActivityManifestContent } from '../../../packages/core/src/activity-manifests/conversion'
 import { parseActivityManifestJson } from '../../../packages/core/src/activity-manifests/schemas'
 import { isLearningManifest } from '../../../packages/core/src/learning'
+import { comFacaVoce } from '../../aulas-interativas/matematica-olimpica/producao/faca-voce-faisca'
 
 const root = resolve(import.meta.dir, '../../..')
 const common = resolve(root, 'docs/aulas-interativas/matematica-olimpica')
@@ -137,4 +138,18 @@ test('matemática: toda etapa publicada encontra atividades de sua própria faix
     }
   }
   expect(adapted).toBe(19)
+})
+
+test('faísca: cada aula tem o "Faça você" do catálogo e nenhuma pergunta de múltipla escolha', () => {
+  const dir = resolve(root, 'docs/aulas-interativas/faisca/matematica-olimpica/aulas')
+  const nomes = readdirSync(dir).filter((nome) => nome.endsWith('.manifesto.json'))
+  expect(nomes).toHaveLength(12)
+  for (const nome of nomes) {
+    const manifesto = read(resolve(dir, nome))
+    expect(comFacaVoce(manifesto, Number(nome.slice(0, 2)))).toEqual(manifesto)
+    expect(
+      manifesto.blocks.some((b: { content?: { kind?: string } }) => b.content?.kind === 'quiz'),
+    ).toBe(false)
+    expect(manifesto.sections.at(-1).key).toBe('faca-voce')
+  }
 })

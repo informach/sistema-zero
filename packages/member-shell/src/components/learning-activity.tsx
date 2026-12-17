@@ -10,9 +10,10 @@ import {
   projectPlayComplete,
 } from '@sistemazero/core/learning'
 import { Button } from '@sistemazero/ui/button'
-import { CheckCircle2, Gamepad2, Lightbulb } from 'lucide-react'
+import { CheckCircle2, Gamepad2, Hand, Lightbulb } from 'lucide-react'
 import { useEffect, useId, useRef, useState } from 'react'
 import type { LessonBlockView } from '../lib/types'
+import { FaiscaGameMomentos } from './faisca-game-lesson'
 import { useLearningExecution } from './learning-execution-context'
 import { LearningHtml } from './learning-html'
 import { useLessonCopy } from './lesson-copy-context'
@@ -267,6 +268,8 @@ function Activity({
     void checkRef.current()
   }, [gameComplete, result?.passed])
   const set = (value: LearningAnswers) => change(value)
+  /** O jogo da Faísca (seção "Faça você"): a rodada tem Zappy, dica e conferência próprios. */
+  const faisca = a.type === 'faisca-game'
   const header = (
     <div className="space-y-2">
       {/* ⚠️ O chip diz o que FAZER, não se a atividade é obrigatória: isso já tem linha
@@ -274,15 +277,16 @@ function Activity({
             "Atividade concluída"), e o texto antigo daqui era a segunda cópia dela. */}
       <p
         className="sz-lesson-chip inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-primary"
-        data-chip={a.type === 'project-play' ? 'project-play' : 'html'}
+        data-chip={a.type === 'project-play' ? 'project-play' : faisca ? 'faisca-game' : 'html'}
       >
-        <Gamepad2 size={14} aria-hidden />
-        Jogue
+        {faisca ? <Hand size={14} aria-hidden /> : <Gamepad2 size={14} aria-hidden />}
+        {faisca ? 'Faça você' : 'Jogue'}
       </p>
       <h3 id={`${id}-title`} className="sz-display font-semibold text-xl">
         {content.title}
       </h3>
       {a.type !== 'project-play' &&
+        !faisca &&
         (player?.renderInstruction ? (
           player.renderInstruction(content.instructions)
         ) : (
@@ -307,9 +311,20 @@ function Activity({
     else persistRef.current()
   }
   const body = (
-    <fieldset disabled={busy && !jogo} className="space-y-5">
+    <fieldset disabled={busy && !jogo && !faisca} className="min-w-0 space-y-5">
       {a.type === 'html' && (
         <LearningHtml html={a.html} title={content.title} answers={answers} onChange={set} />
+      )}
+      {a.type === 'faisca-game' && (
+        <FaiscaGameMomentos
+          activity={a}
+          answers={answers}
+          result={result}
+          busy={busy}
+          podeConferir={persistent || Boolean(previewContent)}
+          onAnswers={set}
+          onCheck={() => void check()}
+        />
       )}
       {content.checkpoint && (
         <fieldset disabled={busy} className="space-y-2 border-t border-border pt-5">
@@ -346,7 +361,7 @@ function Activity({
       ))}
       {/* Sem pista, o jogo pronto não tem botão nesta linha: uma linha vazia seria um vão fixo
           embaixo do jogo. */}
-      {(!jogo || content.hints.length > 0) && (
+      {!faisca && (!jogo || content.hints.length > 0) && (
         <div className="flex flex-wrap items-center justify-between gap-3">
           {content.hints.length > 0 && (
             <Button
@@ -368,7 +383,7 @@ function Activity({
           )}
         </div>
       )}
-      {result && (a.type !== 'project-play' || !result.passed) && (
+      {result && !faisca && (a.type !== 'project-play' || !result.passed) && (
         <div role="status" className="rounded-xl bg-primary/5 p-4 leading-relaxed">
           {result.passed && <CheckCircle2 className="mr-2 inline size-5 text-primary" />}
           {player?.renderInstruction

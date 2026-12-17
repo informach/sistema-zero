@@ -7,6 +7,7 @@ export type { ChangedGamePositionRule, CollectionMemoryRule } from './collection
 export * from './conheca'
 // O codificador do que o executor viu: o piloto do Estúdio ("Meus testes") o injeta pela fonte.
 export { createExecutionObservationCodec } from './execution-observation'
+export * from './faisca-game-activity'
 export * from './gallery-delivery'
 export * from './gallery-studio-source'
 export * from './game-causality'
@@ -43,6 +44,15 @@ import { STUDIO_PROJECT_FORMAT_VERSION } from '../studio/project-format'
 import { StudioPythonLearningLevelSchema } from '../studio/python-learning'
 import type { PintaArtSlot, StudioArtSlotImport } from './art-slots'
 import { type ConhecaBlock, conhecaBlockIssue } from './conheca'
+import {
+  evaluateFaiscaGameActivity,
+  type FaiscaGameActivity,
+  type FaiscaGameMomentoResult,
+  isFaiscaGameActivity,
+  isPublicFaiscaGameActivity,
+  type PublicFaiscaGameActivity,
+  publicFaiscaGameActivity,
+} from './faisca-game-activity'
 import { type GalleryDeliveryConfig, isGalleryDeliveryConfig } from './gallery-delivery'
 import { type MoldaLessonBlock, moldaLessonBlockIssue } from './molda-block'
 import { type PensaLessonBlock, pensaLessonBlockIssue } from './pensa-block'
@@ -184,8 +194,15 @@ export interface ProjectPlayActivity {
   targets: { id: string; label: string; x: number; y: number; width: number; height: number }[]
 }
 
-/** Uma experiência pronta ou uma interação em HTML personalizada. */
-export type LearningActivity = HtmlActivity | SceneActivity | ProjectPlayActivity
+/**
+ * Uma experiência pronta, uma interação em HTML personalizada, um projeto para brincar ou o jogo
+ * da Faísca (as rodadas do motor das bibliotecas, dentro da aula: `./faisca-game-activity`).
+ */
+export type LearningActivity =
+  | HtmlActivity
+  | SceneActivity
+  | ProjectPlayActivity
+  | FaiscaGameActivity
 export interface InteractiveBlock {
   kind: 'interactive'
   title: string
@@ -229,9 +246,14 @@ export function learningHints(block: Pick<InteractiveBlock, 'activity' | 'hints'
     return sceneHintsFor(atividade).map((h) => castText(h, atividade.cast))
   return block.hints
 }
-/** Nenhuma das quatro atividades carrega gabarito: o que precisa ficar no servidor é o
- *  `correctChoiceId` da pergunta anexa, tratado abaixo. */
-export type PublicLearningActivity = LearningActivity
+/** Cena, HTML e projeto não carregam gabarito: o que precisa ficar no servidor é o
+ *  `correctChoiceId` da pergunta anexa, tratado abaixo. O jogo da Faísca carrega (a solução de
+ *  cada rodada) e chega ao navegador sem ela. */
+export type PublicLearningActivity =
+  | HtmlActivity
+  | SceneActivity
+  | ProjectPlayActivity
+  | PublicFaiscaGameActivity
 /** A previsão que chega ao player sempre tem o contexto que abre a atividade. */
 export interface PublicLearningPrediction extends Omit<LearningPrediction, 'context'> {
   context: LearningPredictionContext
@@ -278,7 +300,10 @@ const PUBLIC_ACTIVITY_FIELDS: Record<string, readonly string[]> = {
   html: ['type', 'html'],
   'project-play': ['type', 'project', 'stage', 'targets', 'completion'],
 }
-function publicActivity(activity: LearningActivity): LearningActivity {
+function publicActivity(activity: LearningActivity): PublicLearningActivity {
+  // ⚠️⚠️ O jogo da Faísca tem gabarito DENTRO da atividade (a solução de cada rodada): a lista de
+  // permitidos dele é aninhada e mora junto do tipo.
+  if (activity.type === 'faisca-game') return publicFaiscaGameActivity(activity)
   const permitidos = PUBLIC_ACTIVITY_FIELDS[activity.type]
   if (!permitidos) throw new Error('Tipo de atividade interativa inválido.')
   const cru = activity as unknown as Record<string, unknown>
@@ -287,7 +312,7 @@ function publicActivity(activity: LearningActivity): LearningActivity {
   // ⚠️⚠️ A meta que a cena não tem não chega ao navegador (full review final de dados e deploy,
   // MÉDIO-3): um bloco do banco citando um id que não existe sumia da aula e travava a seção
   // obrigatória. Quem autora vê o erro no editor do admin; a criança não perde a aula por isso.
-  return sceneActivityForReading(saida) as unknown as LearningActivity
+  return sceneActivityForReading(saida) as unknown as PublicLearningActivity
 }
 
 /** Answer keys stay on the server, including for custom HTML activities. */
@@ -424,30 +449,33 @@ export function isPublicInteractiveBlock(value: unknown): value is PublicInterac
       !choices(prediction.choices))
   )
     return false
-  return isInteractiveBlock({
-    ...value,
-    // ⚠️⚠️ A LEITURA é tolerante com a meta desconhecida (`sceneActivityForReading`). Este guarda roda
-    // no NAVEGADOR, contra o catálogo DO NAVEGADOR: com o members à frente numa aba já aberta, uma meta
-    // nova derrubaria a atividade inteira. Quem consome lê as metas pelo `sceneTargets`/`sceneSetupGoals`.
-    activity: sceneActivityForReading(a),
-    // ⚠️⚠️ O `revealOn` é conferido na AUTORIA, nunca aqui (review do lote 2 do Raio-X). Este guarda
-    // roda no NAVEGADOR, contra o catálogo DO NAVEGADOR: com o members um deploy à frente (ou numa
-    // aba aberta antes do deploy), uma previsão apontando para uma meta nova derrubava a atividade
-    // INTEIRA em "precisa de uma configuração válida". Uma meta que o player não conhece só nunca
-    // cai, e o palpite volta na conclusão, que é o comportamento sem `revealOn`.
-    ...(record(prediction) && typeof prediction.revealOn === 'string'
-      ? { prediction: { ...prediction, revealOn: undefined } }
-      : {}),
-    ...(record(checkpoint) && choices(checkpoint.choices)
-      ? {
-          checkpoint: {
-            ...checkpoint,
-            correctChoiceId: checkpoint.choices[0]?.id,
-            explanation: 'server',
-          },
-        }
-      : {}),
-  })
+  return interactiveBlockCheck(
+    {
+      ...value,
+      // ⚠️⚠️ A LEITURA é tolerante com a meta desconhecida (`sceneActivityForReading`). Este guarda roda
+      // no NAVEGADOR, contra o catálogo DO NAVEGADOR: com o members à frente numa aba já aberta, uma meta
+      // nova derrubaria a atividade inteira. Quem consome lê as metas pelo `sceneTargets`/`sceneSetupGoals`.
+      activity: sceneActivityForReading(a),
+      // ⚠️⚠️ O `revealOn` é conferido na AUTORIA, nunca aqui (review do lote 2 do Raio-X). Este guarda
+      // roda no NAVEGADOR, contra o catálogo DO NAVEGADOR: com o members um deploy à frente (ou numa
+      // aba aberta antes do deploy), uma previsão apontando para uma meta nova derrubava a atividade
+      // INTEIRA em "precisa de uma configuração válida". Uma meta que o player não conhece só nunca
+      // cai, e o palpite volta na conclusão, que é o comportamento sem `revealOn`.
+      ...(record(prediction) && typeof prediction.revealOn === 'string'
+        ? { prediction: { ...prediction, revealOn: undefined } }
+        : {}),
+      ...(record(checkpoint) && choices(checkpoint.choices)
+        ? {
+            checkpoint: {
+              ...checkpoint,
+              correctChoiceId: checkpoint.choices[0]?.id,
+              explanation: 'server',
+            },
+          }
+        : {}),
+    },
+    true,
+  )
 }
 export type LearningValue = string | number | boolean | null | string[] | Record<string, number>
 export type LearningAnswers = Record<string, LearningValue>
@@ -458,6 +486,8 @@ export interface LearningResult {
   verifiedBy: 'server' | 'client'
   /** Exploration is evidence of manipulating a model, not a claim of conceptual mastery. */
   evidence?: 'exploration' | 'understanding'
+  /** Jogo da Faísca: a conferência do momento pedido (a fala e o que a tela destaca). */
+  momento?: FaiscaGameMomentoResult
 }
 export interface LearningBlockProgress {
   blockId: string
@@ -570,6 +600,14 @@ export function isLearningAnswers(value: unknown): value is LearningAnswers {
   )
 }
 export function isInteractiveBlock(value: unknown): value is InteractiveBlock {
+  return interactiveBlockCheck(value, false)
+}
+/**
+ * `publico`: o bloco como chega ao navegador (`isPublicInteractiveBlock`). Só muda o jogo da
+ * Faísca, que chega sem a solução das rodadas; nos outros tipos a projeção não tira nada que o
+ * guard confira.
+ */
+function interactiveBlockCheck(value: unknown, publico: boolean): boolean {
   if (
     !record(value) ||
     value.kind !== 'interactive' ||
@@ -722,6 +760,10 @@ export function isInteractiveBlock(value: unknown): value is InteractiveBlock {
         new Set(targets.map((target: { id: string }) => target.id)).size === targets.length
       )
     }
+    case 'faisca-game':
+      // A conferência é das rodadas, no servidor: pergunta anexa e palpite não cabem aqui.
+      if (value.checkpoint !== undefined || value.prediction !== undefined) return false
+      return publico ? isPublicFaiscaGameActivity(a) : isFaiscaGameActivity(a)
     default:
       return false
   }
@@ -776,6 +818,16 @@ export function evaluateLearning(
             ? 'Você encontrou todo mundo!'
             : 'Continue procurando os personagens escondidos.',
       verifiedBy: 'client',
+    }
+  }
+  if (a.type === 'faisca-game') {
+    const conferido = evaluateFaiscaGameActivity(a, answers)
+    return {
+      participated: conferido.participated,
+      passed: conferido.passed,
+      feedback: conferido.feedback,
+      verifiedBy: 'server',
+      momento: conferido.momento,
     }
   }
   if (a.type !== 'html')

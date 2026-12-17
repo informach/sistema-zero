@@ -11,6 +11,105 @@
     {
       "key": "video-10-exemplo",
       "plannedVideo": "Título: Veja uma possibilidade\n\nFala integral e direção visual no roteiro 10-pistas.roteiro.md, Parte 2."
+    },
+    {
+      "key": "faca-voce",
+      "content": {
+        "kind": "interactive",
+        "title": "Faça você",
+        "instructions": "Agora é a sua vez: faça como no vídeo e depois um caso novo.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "No vídeo: entre círculo, quadrado e triângulo, a pista tem três lados escolhe o triângulo.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "A pista diz: tem três lados. Toque na peça que combina.",
+                "hints": [
+                  "Toque na pista para ouvir. Depois conte os lados de cada peça.",
+                  "Passe o dedo pelos lados de cada peça: um, dois, três."
+                ],
+                "config": {
+                  "mechanic": "aula_pistas",
+                  "momento": 1,
+                  "pistas": ["tres_lados"],
+                  "pecas": [
+                    {
+                      "id": "circulo",
+                      "forma": "circulo"
+                    },
+                    {
+                      "id": "quadrado",
+                      "forma": "quadrado"
+                    },
+                    {
+                      "id": "triangulo",
+                      "forma": "triangulo"
+                    }
+                  ]
+                },
+                "solution": {
+                  "mechanic": "aula_pistas",
+                  "peca": "triangulo",
+                  "explanation": "Isso! Três lados: a pista escolhe o triângulo."
+                }
+              }
+            },
+            {
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "No vídeo: confira esta pista. Agora confira a outra. A peça precisa combinar com as duas.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Duas pistas: está dentro da caixa, e tem três lados. Toque na peça que combina com as duas.",
+                "hints": [
+                  "Confira uma pista. Agora confira a outra. A peça precisa combinar com as duas.",
+                  "Olhe só as peças dentro da caixa. Qual delas tem três lados?"
+                ],
+                "config": {
+                  "mechanic": "aula_pistas",
+                  "momento": 2,
+                  "pistas": ["dentro", "tres_lados"],
+                  "pecas": [
+                    {
+                      "id": "triangulo-dentro",
+                      "forma": "triangulo",
+                      "dentro": true
+                    },
+                    {
+                      "id": "quadrado-dentro",
+                      "forma": "quadrado",
+                      "dentro": true
+                    },
+                    {
+                      "id": "triangulo-fora",
+                      "forma": "triangulo",
+                      "dentro": false
+                    },
+                    {
+                      "id": "circulo-fora",
+                      "forma": "circulo",
+                      "dentro": false
+                    }
+                  ]
+                },
+                "solution": {
+                  "mechanic": "aula_pistas",
+                  "peca": "triangulo-dentro",
+                  "explanation": "Combinou com as duas pistas. Aula feita!"
+                }
+              }
+            }
+          ]
+        }
+      }
     }
   ],
   "sections": [
@@ -40,6 +139,20 @@
       "completion": {
         "version": 1,
         "blockIds": ["video-10-exemplo"]
+      }
+    },
+    {
+      "key": "faca-voce",
+      "title": "Faça você",
+      "objective": "Mostrar a relação por uma escolha, construção ou previsão.",
+      "intent": "application",
+      "blockKeys": ["faca-voce"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["faca-voce"]
       }
     }
   ]
