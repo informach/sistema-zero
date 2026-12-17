@@ -4,6 +4,7 @@ import {
   learnerTools,
   pintaAllowToolsFromTools,
 } from '@sistemazero/member-shell/lib/learner-tools'
+import { newDrawingSizeFromGamification } from '@sistemazero/member-shell/lib/pinta-paper-size'
 import { KidsBandLockedTool } from '@/components/kids/kids-band-locked-tool'
 import { KidsLockedPinta } from '@/components/kids/kids-locked-pinta'
 import { KidsPintaUnavailable } from '@/components/kids/kids-pinta-unavailable'
@@ -79,6 +80,8 @@ export default async function PintaPage() {
       creationSource={res.body?.creationSource}
       // O selo "Imagem" do Meu acervo do Construtor: a imagem baixada fica registrada na conta.
       recordImageExports
+      // A folha nova do tamanho que o responsável escolheu na aba Criações do Família (16/12/2026).
+      newDrawingSize={newDrawingSizeFromGamification(gam.body)}
     />
   )
 }

@@ -142,6 +142,31 @@ mock.module('@/server/guardian-management', () => ({
     })),
   },
   parentLessonDrawings: { GET: rota('drawings', (id) => ({ profileId: id, drawings: [] })) },
+  // A aba Criações (16/12/2026): a lista e os envios de cada ferramenta.
+  parentCreations: {
+    list: {
+      GET: async (request: Request, context: { params: Promise<{ id: string; tool: string }> }) => {
+        const { id, tool } = await context.params
+        chamadas.push({
+          fonte: `criacoes-${tool}`,
+          url: request.url,
+          sessao: request.headers.get('x-sz-session'),
+        })
+        return json(`criacoes-${tool}`, { profileId: id, tool, items: [] })
+      },
+    },
+    drops: {
+      GET: async (request: Request, context: { params: Promise<{ id: string; tool: string }> }) => {
+        const { id, tool } = await context.params
+        chamadas.push({
+          fonte: `envios-${tool}`,
+          url: request.url,
+          sessao: request.headers.get('x-sz-session'),
+        })
+        return json(`envios-${tool}`, { profileId: id, tool, drops: [], remaining: 10 })
+      },
+    },
+  },
   parentGames: {
     GET: rota('games', (id) => ({
       profileId: id,
@@ -321,7 +346,7 @@ test('a Semana: o cabeçalho e as leituras da aba, com a sessão do documento em
   expect(p.aba).toBe('semana')
   expect(p.onde).toBe('casa')
   expect(p.contaId).toBe(CONTA)
-  expect(p.abas).toEqual(['semana', 'limites', 'autorizacoes', 'perfil'])
+  expect(p.abas).toEqual(['semana', 'criacoes', 'limites', 'autorizacoes', 'perfil'])
   expect(p.crianca).toEqual({
     id: THEO,
     name: 'Theo',
@@ -544,13 +569,32 @@ test('Perfil: só o resumo; a falha dele não leva a página', async () => {
   expect((await pagina({ aba: 'perfil' })).perfil).toEqual({ painel: { state: 'falhou' } })
 })
 
+test('Criações: as duas listas, os envios e a folha; a falha de uma não leva a outra', async () => {
+  reset()
+  const p = await pagina({ aba: 'criacoes' })
+  expect(p.criacoes?.pinta).toEqual({
+    state: 'ok',
+    value: { profileId: THEO, tool: 'pinta', items: [] },
+  })
+  expect(p.criacoes?.envios?.molda.state).toBe('ok')
+  // Sem o campo nas chaves (members de antes), a folha é a média.
+  expect(p.criacoes?.folha).toEqual({ state: 'ok', value: 'media' })
+  expect(lidas()).toEqual(
+    expect.arrayContaining(['criacoes-pinta', 'criacoes-molda', 'envios-pinta', 'envios-molda']),
+  )
+  falhar.add('criacoes-molda')
+  const falhou = (await pagina({ aba: 'criacoes' })).criacoes
+  expect(falhou?.molda).toEqual({ state: 'falhou' })
+  expect(falhou?.pinta.state).toBe('ok')
+})
+
 test('quem acompanha (read_progress): Semana e Perfil, sem as leituras de quem decide', async () => {
   reset()
   guarda = guardaDoTheo('companion', ['read_progress', 'communicate'])
   const p = await pagina({ aba: 'limites' })
   // Aba fora do alcance cai na primeira permitida.
   expect(p.aba).toBe('semana')
-  expect(p.abas).toEqual(['semana', 'perfil'])
+  expect(p.abas).toEqual(['semana', 'criacoes', 'perfil'])
   expect(p.crianca.birthDate).toBeNull()
   expect(p.autorizacoesPendentes).toBeNull()
   expect(p.semana?.limite).toBeNull()

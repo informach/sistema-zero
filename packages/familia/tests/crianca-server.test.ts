@@ -21,7 +21,7 @@ test('as leituras da página da criança, só a aba aberta e cada uma em melhor 
     child.exited,
   ])
   if (code !== 0) throw new Error(`${output}\n${errors}`)
-  expect(output + errors).toContain('14 pass')
+  expect(output + errors).toContain('15 pass')
   expect(SAIDAS).toHaveLength(4)
   expect(code).toBe(0)
 }, 60_000)

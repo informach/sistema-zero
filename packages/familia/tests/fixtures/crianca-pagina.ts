@@ -443,5 +443,62 @@ export function paginaDoTheo({
           }
         : null,
     perfil: aberta === 'perfil' ? { painel: perms.semana ? lido(painelDoTheo()) : null } : null,
+    criacoes: aberta === 'criacoes' ? criacoesDoTheo(perms.decide) : null,
+  }
+}
+
+/** A aba Criações do Theo (16/12/2026): um desenho, um modelo e um arquivo esperando. */
+export function criacoesDoTheo(decide = true): CriancaPagina['criacoes'] {
+  return {
+    pinta: lido({
+      profileId: THEO,
+      tool: 'pinta',
+      items: [
+        {
+          id: 'gato-1',
+          name: 'gato',
+          kind: 'vector',
+          updatedAt: '2026-12-15T12:00:00.000Z',
+          bytes: 1200,
+          formatVersion: 1,
+          thumb: null,
+        },
+      ],
+    }),
+    molda: lido({
+      profileId: THEO,
+      tool: 'molda',
+      items: [
+        {
+          id: 'casa-1',
+          name: 'casa',
+          kind: 'model',
+          updatedAt: '2026-12-14T12:00:00.000Z',
+          bytes: 3400,
+          formatVersion: 1,
+          thumb: null,
+        },
+      ],
+    }),
+    envios: decide
+      ? {
+          pinta: lido({
+            profileId: THEO,
+            tool: 'pinta',
+            drops: [
+              {
+                id: '20000000-0000-4000-8000-000000000001',
+                tool: 'pinta',
+                fileName: 'nave.pinta.json',
+                sizeBytes: 2048,
+                createdAt: '2026-12-16T10:00:00.000Z',
+              },
+            ],
+            remaining: 9,
+          }),
+          molda: lido({ profileId: THEO, tool: 'molda', drops: [], remaining: 9 }),
+        }
+      : null,
+    folha: decide ? lido('media') : null,
   }
 }

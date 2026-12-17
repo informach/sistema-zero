@@ -16,7 +16,16 @@ import {
   ParentLessonNotesSchema,
 } from '@sistemazero/core/learning/lesson-learner-notes'
 import { PedidosMuralDoResponsavelSchema } from '@sistemazero/core/mural/pedidos'
-import { isParentDailyLimit, type ParentControls } from '@sistemazero/core/parent-controls'
+import {
+  isParentDailyLimit,
+  type ParentControls,
+  parentPintaPaperSize,
+} from '@sistemazero/core/parent-controls'
+import {
+  GuardianCreationDropsSchema,
+  GuardianCreationsSchema,
+  type GuardianCreationTool,
+} from '@sistemazero/core/parent-controls/guardian-creations'
 import { saoPauloDayKey } from '@sistemazero/core/time'
 import {
   LeituraDoLimiteDaFamiliaSchema,
@@ -40,6 +49,7 @@ import {
   abaPermitida,
   abasPermitidas,
   type ControlesDaCrianca,
+  type CriacoesDaCrianca,
   type CriancaInfo,
   type CriancaOrigem,
   type CriancaPagina,
@@ -61,6 +71,7 @@ import {
   familyConsentOverview,
   familyConsents,
   guardianManagement,
+  parentCreations,
   parentGames,
   parentLessonDrawings,
   parentLessonInvestigations,
@@ -372,6 +383,84 @@ async function lerLimites(
   return { controles, uso, aparelhos, arquipelago, irmaos }
 }
 
+/** Uma rota das criações (`/creations/<ferramenta>[/drops]`), com a ferramenta nos parâmetros. */
+async function lerCriacaoDaFerramenta(
+  request: Request,
+  handler: (
+    request: Request,
+    context: { params: Promise<{ id: string; tool: string }> },
+  ) => Promise<Response>,
+  id: string,
+  tool: GuardianCreationTool,
+  caminho: string,
+): Promise<unknown> {
+  const url = new URL(`/api/familia/children/${encodeURIComponent(id)}/${caminho}`, request.url)
+  const response = await Promise.resolve()
+    .then(() =>
+      handler(new Request(url, { headers: request.headers, signal: request.signal }), {
+        params: Promise.resolve({ id, tool }),
+      }),
+    )
+    .catch(() => null)
+  if (!response?.ok) return null
+  return response.json().catch(() => null)
+}
+
+/**
+ * A aba Criações (16/12/2026): as criações do Pinta e do Molda (quem acompanha) e, para quem decide
+ * pela criança, os arquivos que esperam por ela e o tamanho da folha nova do Pinta.
+ */
+async function lerCriacoes(
+  request: Request,
+  routes: Rotas,
+  id: string,
+  permissoes: CriancaPermissoes,
+): Promise<CriacoesDaCrianca> {
+  const lista = async (tool: GuardianCreationTool) => {
+    const parsed = GuardianCreationsSchema.safeParse(
+      await lerCriacaoDaFerramenta(
+        request,
+        parentCreations.list.GET,
+        id,
+        tool,
+        `creations/${tool}`,
+      ),
+    )
+    return parsed.success && same(parsed.data.profileId, id) ? lido(parsed.data) : FALHOU
+  }
+  const envios = async (tool: GuardianCreationTool) => {
+    const parsed = GuardianCreationDropsSchema.safeParse(
+      await lerCriacaoDaFerramenta(
+        request,
+        parentCreations.drops.GET,
+        id,
+        tool,
+        `creations/${tool}/drops`,
+      ),
+    )
+    return parsed.success && same(parsed.data.profileId, id) ? lido(parsed.data) : FALHOU
+  }
+  const decide = permissoes.decide
+  const [pinta, molda, enviosPinta, enviosMolda, controles] = await Promise.all([
+    lista('pinta'),
+    lista('molda'),
+    decide ? envios('pinta') : null,
+    decide ? envios('molda') : null,
+    decide ? lerControles(request, routes, id) : null,
+  ])
+  return {
+    pinta,
+    molda,
+    envios: enviosPinta && enviosMolda ? { pinta: enviosPinta, molda: enviosMolda } : null,
+    folha:
+      controles === null || controles.state === 'ausente'
+        ? null
+        : controles.state === 'ok'
+          ? lido(parentPintaPaperSize(controles.value.controls))
+          : FALHOU,
+  }
+}
+
 const OverviewRoute = (request: Request, context: { params: Promise<{ id: string }> }) =>
   familyConsentOverview.GET(request, context)
 
@@ -522,7 +611,7 @@ export async function readChildPage(
           birthDate: origem.profile.birthDate ?? null,
           pendente: origem.profile.admissionState === 'pending',
         }
-  const [semana, limites, autorizacoes, perfil] = await Promise.all([
+  const [semana, limites, autorizacoes, perfil, criacoes] = await Promise.all([
     aba === 'semana' && permissoes.semana
       ? lerSemana(request, routes, origem, profileId, permissoes)
       : null,
@@ -534,6 +623,9 @@ export async function readChildPage(
             (painel): PerfilDaCrianca => ({ painel }),
           )
         : Promise.resolve<PerfilDaCrianca>({ painel: null })
+      : null,
+    aba === 'criacoes' && permissoes.semana
+      ? lerCriacoes(request, routes, profileId, permissoes)
       : null,
   ])
   // Sem a leitura do selo, a faixa vem do resumo da Semana (quando ela foi lida).
@@ -565,6 +657,7 @@ export async function readChildPage(
       limites,
       autorizacoes,
       perfil,
+      criacoes,
     },
   }
 }

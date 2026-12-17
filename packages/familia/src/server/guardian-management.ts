@@ -1,6 +1,7 @@
 import 'server-only'
 import { createLogger } from '@sistemazero/core/logging'
 import { createFamilyProfileCreationRoutes } from '@sistemazero/member-shell/routes/family-profile-creation'
+import { createParentCreationsRoutes } from '@sistemazero/member-shell/routes/guardian-creations'
 import { createGuardianManagementRoutes } from '@sistemazero/member-shell/routes/guardian-management'
 import { createParentLessonDrawingsRoutes } from '@sistemazero/member-shell/routes/lesson-drawing'
 import { createParentAgeDeclarationRoutes } from '@sistemazero/member-shell/routes/parent-age-declaration'
@@ -86,6 +87,14 @@ export const parentLessonInvestigations = createParentLessonInvestigationsRoutes
 )
 /** Os desenhos que a criança fez como resposta na aula (Explorador), no mesmo cartão. */
 export const parentLessonDrawings = createParentLessonDrawingsRoutes(
+  shell.session,
+  shell.gateway.gatewayFetch,
+)
+/**
+ * A aba Criações (16/12/2026): as criações do Pinta e do Molda da criança, a baixa por link curto e
+ * os arquivos que o responsável manda para ela.
+ */
+export const parentCreations = createParentCreationsRoutes(
   shell.session,
   shell.gateway.gatewayFetch,
 )

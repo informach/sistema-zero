@@ -306,8 +306,15 @@ describe('useHostChrome — a nuvem da conta', () => {
 })
 
 describe('EMPTY_HOST_CHROME', () => {
-  it('é o contrato inteiro, com os quatro campos nulos (quem não embrulha não desenha nada)', () => {
-    expect(Object.keys(EMPTY_HOST_CHROME).sort()).toEqual(['account', 'back', 'menu', 'status'])
+  it('é o contrato inteiro, com os cinco campos nulos (quem não embrulha não desenha nada)', () => {
+    // `askHelp`: o "Me ajuda" da tela da Faísca no Pinta e no Molda (16/12/2026).
+    expect(Object.keys(EMPTY_HOST_CHROME).sort()).toEqual([
+      'account',
+      'askHelp',
+      'back',
+      'menu',
+      'status',
+    ])
     expect(Object.values(EMPTY_HOST_CHROME).every((value) => value === null)).toBe(true)
   })
 })

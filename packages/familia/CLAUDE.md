@@ -1,5 +1,28 @@
 # CLAUDE.md — @sistemazero/familia
 
+## Criações na página da criança (16/12/2026)
+
+Decisão da dona: baixar, trazer arquivo e o tamanho da folha saem da tela da criança e vêm para a
+aba **Criações** (`ChildTab` `criacoes`, rótulo "Criações", depois da Semana; ladrilho "Desenhos e
+modelos 3D"). A regra de 15/12 vale só para o Mural.
+- **Quem vê:** a aba com `read_progress`; "Trazer arquivo para a criança" e "Tamanho da folha nova"
+  com `manage_consents` (quem só acompanha lê a frase de quem decide).
+- **Leitura:** `server/crianca.ts` (`lerCriacoes`): a lista de cada ferramenta, os envios e as
+  chaves (a folha por `parentPintaPaperSize`; Members antigo = média), cada uma um `Read<T>`.
+- **Tela:** `components/familia/crianca/criacoes.tsx` (`CriacoesAba`). Pinta: "Baixar imagem" (o
+  `.pinta.json` baixado vira PNG no navegador pelo `convertTeamPintaArt` do member-shell, o mesmo
+  `exportLoadedAssetForStudio` do "Trazer da equipe") e "Baixar arquivo". Molda: "Baixar modelo 3D"
+  (`convertTeamMoldaArt`, com o armazenamento temporário `responsavel-<perfil>-equipe`) e "Baixar
+  arquivo". Envio por ferramenta (campo de arquivo com o `accept` da ferramenta), lista do que
+  espera com "Cancelar", e a `Escolha` (`@sistemazero/ui/band-controls`) da folha, gravada pelo
+  `PUT /api/familia/children/:id/controls`. Regras em `lib/criacoes.ts`.
+- **BFF:** `app/api/familia/children/[id]/creations/[tool]/` (GET), `.../[creationId]/download`,
+  `.../drops` (GET, POST) e `.../drops/[dropId]` (DELETE), atalhos de `parentCreations`
+  (`server/guardian-management.ts`). ⚠️ `.../drops` fica FORA do matcher do `proxy.ts`: o proxy só
+  bufferiza 10 MB e o arquivo vai até 64 MB; a rota confere a sessão e a origem.
+- Testes: `tests/criacoes-regras.test.ts`, o bloco "a aba Criações" de
+  `tests/crianca-pagina.test.tsx` e o caso Criações de `tests/fixtures/crianca-server.fixture.ts`.
+
 ## Mesa da família, lote 5: Comunidade, Conversa e Mural (16/12/2026)
 
 Pranchas `Comunidade`, `Conversa` e `Mural`. ⚠️ O que as seções antigas dizem do fórum adulto como

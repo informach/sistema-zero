@@ -13,7 +13,11 @@ import type {
   ParentLessonNotes,
 } from '@sistemazero/core/learning/lesson-learner-notes'
 import type { PedidosMuralDoResponsavel } from '@sistemazero/core/mural/pedidos'
-import type { ParentControls } from '@sistemazero/core/parent-controls'
+import type { ParentControls, PintaPaperSize } from '@sistemazero/core/parent-controls'
+import type {
+  GuardianCreationDrops,
+  GuardianCreations,
+} from '@sistemazero/core/parent-controls/guardian-creations'
 import type { ChildUsageView } from '@sistemazero/core/usage-time'
 import type { PermissoesDaFamilia } from '@sistemazero/member-shell/lib/arquipelago-contracts'
 import type { StudyGrantView } from '@sistemazero/member-shell/lib/study-access'
@@ -71,6 +75,8 @@ export function abasPermitidas(
 ): ChildTab[] {
   return [
     ...(permissoes.semana || temEscola ? ['semana' as const] : []),
+    // As criações (Pinta e Molda) com quem acompanha (`read_progress`), 16/12/2026.
+    ...(permissoes.semana ? ['criacoes' as const] : []),
     ...(permissoes.organiza || permissoes.decide ? ['limites' as const] : []),
     ...(permissoes.decide ? ['autorizacoes' as const] : []),
     'perfil',
@@ -204,6 +210,19 @@ export interface AutorizacoesDaCrianca {
   responsaveis: Read<OutroResponsavel[]> | null
 }
 
+/**
+ * A aba Criações (16/12/2026): as criações de cada ferramenta e, para quem decide pela criança
+ * (`manage_consents`), os arquivos que esperam por ela e o tamanho da folha nova do Pinta.
+ */
+export interface CriacoesDaCrianca {
+  pinta: Read<GuardianCreations>
+  molda: Read<GuardianCreations>
+  /** Os envios que esperam; `null` para quem não decide pela criança. */
+  envios: { pinta: Read<GuardianCreationDrops>; molda: Read<GuardianCreationDrops> } | null
+  /** O tamanho da folha nova; `null` para quem não decide (ou sem as chaves ainda). */
+  folha: Read<PintaPaperSize> | null
+}
+
 /** A aba Perfil. */
 export interface PerfilDaCrianca {
   /** O resumo, pela faixa (o porquê e a próxima); `null` sem a permissão de acompanhar. */
@@ -236,5 +255,6 @@ export interface CriancaPagina {
   semana: SemanaDaCrianca | null
   limites: LimitesDaCrianca | null
   autorizacoes: AutorizacoesDaCrianca | null
+  criacoes: CriacoesDaCrianca | null
   perfil: PerfilDaCrianca | null
 }
