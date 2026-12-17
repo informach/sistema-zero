@@ -11,6 +11,8 @@ import { Button } from '@sistemazero/ui/button'
 import { Puzzle } from 'lucide-react'
 import { useRouter } from 'next/navigation'
 import { type ReactNode, useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react'
+import { ehSimuladoDoExplorador } from '@/components/kids/explorador/simulado'
+import { SimuladoNaFicha } from '@/components/kids/explorador/simulado-tela'
 import { VilaSheet } from '@/components/kids/explorador/vila'
 import { vilaGame } from '@/components/kids/explorador/vila-progress'
 import { FaiscaVazio } from '@/components/kids/faisca/faisca-estados'
@@ -257,6 +259,42 @@ export function ActivitySheet(props: {
           message: error instanceof Error ? error.message : 'Não deu para começar agora.',
         })
     }
+  }
+
+  // O Simulado do Explorador: a ficha é a abertura do protótipo. Começar e Continuar abrem já na
+  // questão (`?rodada=1`); a prova entregue abre o resultado (uma tentativa só conta).
+  if (sheet.variants.length <= 1 && ehSimuladoDoExplorador(content)) {
+    const entregue = home.attempts.find(
+      (attempt) =>
+        attempt.activityId === sheet.activityId &&
+        !attempt.sharedSessionId &&
+        attempt.state === 'completed',
+    )
+    const acao = open
+      ? {
+          rotulo: 'Continuar',
+          onClick: () => router.push(activityAttemptHref(open.attemptId, origin, 0)),
+        }
+      : entregue
+        ? {
+            rotulo: 'Ver o resultado',
+            onClick: () => router.push(activityAttemptHref(entregue.attemptId, origin)),
+          }
+        : license && !sheet.withdrawn
+          ? {
+              rotulo: busy ? 'Abrindo…' : 'Começar',
+              onClick: () => void start(0),
+              disabled: busy || variantPending,
+            }
+          : null
+    return (
+      <SimuladoNaFicha
+        content={content}
+        acao={acao}
+        mensagem={message ?? (acao ? null : 'Este simulado não abre agora. Chame um adulto.')}
+        back={back.href}
+      />
+    )
   }
 
   // Os jogos da Faísca (Matemática · Faísca · Básico) têm abertura própria: o desenho da

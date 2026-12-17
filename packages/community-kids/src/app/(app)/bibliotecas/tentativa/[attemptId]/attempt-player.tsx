@@ -16,6 +16,8 @@ import { useCallback, useEffect, useMemo, useState } from 'react'
 import { KidsBackButton } from '@/components/kids/back-button'
 import { FinanceAttempt } from '@/components/kids/construtor/financeira'
 import { financeGame } from '@/components/kids/construtor/financeira-progress'
+import { ehSimuladoDoExplorador } from '@/components/kids/explorador/simulado'
+import { SimuladoNaTentativa } from '@/components/kids/explorador/simulado-tela'
 import { VilaAttempt } from '@/components/kids/explorador/vila'
 import { vilaGame } from '@/components/kids/explorador/vila-progress'
 import {
@@ -107,6 +109,24 @@ export function AttemptPlayer({
       game={game}
     />
   )
+  // O Simulado do Explorador: as seis telas do protótipo (abertura, questão, pausa, revisar,
+  // resultado e correção). `?rodada=1` vem da ficha, que já mostrou a abertura.
+  if (
+    ehSimuladoDoExplorador(view.content) &&
+    !view.attempt.sharedSessionId &&
+    !view.revisionWithdrawn &&
+    ['created', 'in_progress', 'paused', 'ready_for_review', 'completed'].includes(
+      view.attempt.state,
+    )
+  )
+    return (
+      <SimuladoNaTentativa
+        initial={view}
+        api={api}
+        back={activityBackTarget(view.attempt.libraryId, origin).href}
+        pularAbertura={level !== undefined}
+      />
+    )
   // Os jogos da Faísca: a tela de jogo na cor da ilha, com a barra, a gaveta do adulto e o fim.
   const mechanic = faiscaGameMechanic(view.content)
   const finance = financeGame(view.content)
