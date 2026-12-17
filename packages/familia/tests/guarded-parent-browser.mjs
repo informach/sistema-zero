@@ -54,15 +54,16 @@ await runFamiliaComponentBrowser(
         })
       }
     }
-    // A página da criança (Mesa da família, lote 3) chega lida do servidor: só a Semana e o
-    // Perfil, sem aparelhos, limites ou cadastro, e o navegador não pede nada da criança.
+    // A página da criança (Mesa da família, lote 3) chega lida do servidor: só a Semana, as
+    // Criações (16/12/2026, também com `read_progress`) e o Perfil, sem aparelhos, limites ou
+    // cadastro, e o navegador não pede nada da criança.
     await page.goto(`${origin}/minha-familia/crianca/${profileId}`)
     await page.getByRole('heading', { name: 'Lua', level: 1 }).waitFor()
     await page.getByRole('heading', { name: 'No total', exact: true }).waitFor()
     const abas = page.getByRole('navigation', { name: 'Partes da página de Lua' })
     assert.deepEqual(
       (await abas.getByRole('link').allTextContents()).map((texto) => texto.trim()),
-      ['Semana', 'Perfil'],
+      ['Semana', 'Criações', 'Perfil'],
     )
     assert.equal(await page.getByLabel('Nome completo da criança', { exact: true }).count(), 0)
     await capture('semana')

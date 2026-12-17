@@ -4,8 +4,8 @@ import { fileURLToPath, pathToFileURL } from 'node:url'
 import { runFamiliaComponentBrowser } from './fixtures/familia-component-browser.mjs'
 
 // A página da criança da Mesa da família (lote 3), com o CSS e as fontes reais, a 1440 e a 390 px:
-// as cinco abas (Semana, Limites, Autorizações, Criações e Perfil) e os três diálogos (entregar
-// o aparelho, o pedido do Mural e autorizar um aparelho). Confere o cabeçalho na cor da faixa, a
+// as cinco abas (Semana, Criações, Limites e aparelhos, Autorizações, Perfil) e os três diálogos
+// (entregar o aparelho, o pedido do Mural e autorizar um aparelho). Confere o cabeçalho na cor da faixa, a
 // aba aberta marcada, o número de autorizações esperando, que nada da aba fechada é lido no
 // navegador e a página sem rolagem para o lado a 390. As fotos ficam em
 // `.cache/familia-mesa/crianca/`, ao lado das fotos das pranchas abertas no mesmo navegador.
