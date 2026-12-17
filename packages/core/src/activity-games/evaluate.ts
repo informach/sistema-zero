@@ -1,7 +1,16 @@
 import { evaluateFaiscaAvancado } from './avancado-evaluate'
 import { cenaDecisao } from './cenas-decisoes'
-import { constructorMatch, constructorScene, intermediateGames } from './construtor-financas'
-import { orientarIntermediario, orientarNovaTentativa } from './construtor-retorno'
+import {
+  advancedGames,
+  constructorMatch,
+  constructorScene,
+  intermediateGames,
+} from './construtor-financas'
+import {
+  orientarAvancado,
+  orientarIntermediario,
+  orientarNovaTentativa,
+} from './construtor-retorno'
 import { evaluateFaiscaFinancas } from './financas-evaluate'
 import {
   type FaiscaCell,
@@ -112,9 +121,11 @@ export function evaluateFaiscaGame(
       .join(' · ')
     if (!constructorMatch(solution, play.values)) {
       return notYet(
-        config.tier
-          ? orientarIntermediario(scene.kind, scene.h, play, solution)
-          : orientarNovaTentativa(scene.kind, scene.h, play, solution),
+        config.tier === 'avancado'
+          ? orientarAvancado(config, play, solution)
+          : config.tier
+            ? orientarIntermediario(scene.kind, scene.h, play, solution)
+            : orientarNovaTentativa(scene.kind, scene.h, play, solution),
         summary,
       )
     }
@@ -134,10 +145,19 @@ export function evaluateFaiscaGame(
     }
     if (config.round === 3) {
       if (play.reason < 0)
-        return notYet('A montagem deu certo! Agora escolha a explicação.', summary, ['justificar'])
+        return notYet(
+          config.tier === 'avancado'
+            ? 'Você conferiu o caso. Agora, o que muda?'
+            : 'A montagem deu certo! Agora escolha a explicação.',
+          summary,
+          ['justificar'],
+        )
       if (play.reason !== solution.reason)
         return notYet(
-          config.tier ? (intermediateGames[config.game - 1]?.words[3] ?? scene.h) : solution.lesson,
+          config.tier
+            ? ((config.tier === 'avancado' ? advancedGames : intermediateGames)[config.game - 1]
+                ?.words[3] ?? scene.h)
+            : solution.lesson,
           summary,
           ['justificativa'],
         )

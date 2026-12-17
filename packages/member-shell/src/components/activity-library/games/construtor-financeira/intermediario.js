@@ -1,4 +1,4 @@
-const M = (x) =>
+export const M = (x) =>
   x
     .toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' })
     .replace(/,00$/, '')
@@ -263,6 +263,17 @@ export function readData(m, s) {
   const v = m.visual
   if (m.facts) return [...m.facts, ...m.ids.map((k) => m.rows[k][1] + '. ' + m.rows[k][2])]
   switch (m.kind) {
+    case 'pair':
+      return [...v.cards.map((row) => row[1] + '. ' + row[2]), ...v.rows]
+    case 'measure':
+      return v.labels.map((l, i) => l + '. ' + s[i] + '.')
+    case 'compare':
+      return v.rows.flatMap(([name, art, operation, answers]) => [
+        name + '. ' + operation,
+        ...answers.map(v.show),
+      ])
+    case 'review':
+      return v.items
     case 'inspect':
       return v.items.map((t, i) => (s[0] & (1 << i) ? t[1] + '. ' + t[2] : t[1]))
     case 'trade':
@@ -286,6 +297,7 @@ export function readData(m, s) {
     case 'weeks':
       return ['A meta é ' + M(v.a) + '.']
     case 'time':
+      if (m.speech?.length) return m.speech
       return [
         'O plano A libera na data ' + v.start[0] + '. O plano B libera na data ' + v.start[1] + '.',
       ]
@@ -330,6 +342,7 @@ export function readData(m, s) {
   }
 }
 export function intermediateBoard({
+  advanced = false,
   m,
   n,
   r,
@@ -475,7 +488,7 @@ export function intermediateBoard({
       break
     }
     case 'discount': {
-      h = `<div class="duo tagmove">${panel('tag', 'Antes', cash(a))}${panel('basket', 'Com aumento', x ? cash(b) : '—')}</div><div class="move">${btn('set:0:1', x ? '✓ Mais ' + cash(v.inc) : 'Aplicar aumento de 10%', bg(x), x ? 'disabled' : '')}</div>${x ? '<strong>Calcular 10% de desconto sobre…</strong><div class="move">' + set(1, 0, cash(a)) + set(1, 1, cash(b)) + '</div>' : ''}`
+      h = `<div class="duo tagmove">${panel('tag', 'Antes', cash(a))}${panel('basket', v.reverse ? 'Com desconto' : 'Com aumento', x ? cash(b) : '—')}</div><div class="move">${btn('set:0:1', x ? (v.reverse ? '✓ Menos ' : '✓ Mais ') + cash(v.inc) : v.reverse ? 'Aplicar desconto de 10%' : 'Aplicar aumento de 10%', bg(x), x ? 'disabled' : '')}</div>${x ? '<strong>Calcular 10% de ' + (v.reverse ? 'aumento' : 'desconto') + ' sobre…</strong><div class="move">' + set(1, 0, cash(a)) + set(1, 1, cash(b)) + '</div>' : ''}`
       c = '<div class="first">10% = 1 de 10 partes</div>'
       break
     }
@@ -524,7 +537,7 @@ export function intermediateBoard({
     }
     case 'time': {
       const span = Math.max(...v.start, v.day) + 1
-      h = `<div class="timelines"><strong>Prazo · ${v.unit} ${v.day}</strong>${v.start.map((d, i) => btn('flip:' + i, `<div><b>${i ? 'B' : 'A'} · ${v.unit} ${d}</b><small>${S[i] ? '✓ Marcado' : 'Marcar'}${n === 16 ? ' · ganho possível ' + cash([1, 4][i]) : ''}</small></div><div class="ruler"><i style="left:${(100 * d) / span}%"></i><b style="left:${(100 * v.day) / span}%"></b></div>`, bg(S[i]), pr(S[i]))).join('')}<small>Traço amarelo · prazo &nbsp; ✓ Faixa verde · acesso</small></div>`
+      h = `<div class="timelines"><strong>Prazo · ${v.unit} ${v.day}</strong>${v.start.map((d, i) => btn('flip:' + i, `<div><b>${i ? 'B' : 'A'} · ${v.unit} ${d}</b><small>${S[i] ? '✓ Marcado' : 'Marcar'}${(advanced ? n === 42 : n === 16) ? ' · ganho possível ' + cash([1, 4][i]) : ''}</small></div><div class="ruler"><i style="left:${(100 * d) / span}%"></i><b style="left:${(100 * v.day) / span}%"></b></div>`, bg(S[i]), pr(S[i]))).join('')}<small>Traço amarelo · prazo &nbsp; ✓ Faixa verde · acesso</small></div>`
       break
     }
     case 'date':
@@ -597,7 +610,7 @@ export function intermediateBoard({
       break
     case 'weeks':
       h = panel(
-        'bike',
+        v.art || 'bike',
         'Meta · ' + cash(a),
         strip(b + x * v.d, a) +
           '<b>' +
@@ -607,8 +620,9 @@ export function intermediateBoard({
       )
       break
     case 'split':
-      h = `<div class="loose">${v.total - x - y ? btn('selectCoin', tokens(v.total - x - y), 'freeMoney ' + bg(chosen === 9), title('Selecionar uma moeda') + pr(chosen === 9)) : ''}<strong>${v.total - x - y} ${v.total - x - y === 1 ? 'livre' : 'livres'}</strong></div><div class="duo">${['Lanche', 'Guardar'].map((l, i) => `<div class="boxy destination" data-zone="${i}">${btn('dropCoin:' + i, pic(i ? 'pig' : 'juice') + '<strong>' + l + '</strong>', 'put ' + (chosen === 9 ? 'target' : ''), title('Colocar uma moeda em ' + l) + (x + y >= v.total ? ' disabled' : ''))}${tokens(S[i])}${steps(i, S[i], l, 0, S[i] + v.total - x - y)}</div>`).join('')}</div>`
-      if (chosen === 9) sub = 'Escolha o lanche ou o cofrinho.'
+      h = `<div class="loose">${v.total - x - y ? btn('selectCoin', tokens(v.total - x - y), 'freeMoney ' + bg(chosen === 9), title('Selecionar uma moeda') + pr(chosen === 9)) : ''}<strong>${v.total - x - y} ${v.total - x - y === 1 ? 'livre' : 'livres'}</strong></div><div class="duo">${['Lanche', advanced ? 'Viagem' : 'Guardar'].map((l, i) => `<div class="boxy destination" data-zone="${i}">${btn('dropCoin:' + i, pic(i ? 'pig' : 'juice') + '<strong>' + l + '</strong>', 'put ' + (chosen === 9 ? 'target' : ''), title('Colocar uma moeda em ' + l) + (x + y >= v.total ? ' disabled' : ''))}${tokens(S[i])}${steps(i, S[i], l, 0, S[i] + v.total - x - y)}</div>`).join('')}</div>`
+      if (chosen === 9)
+        sub = advanced ? 'Escolha o lanche ou a viagem.' : 'Escolha o lanche ou o cofrinho.'
       break
     case 'bill':
       c =

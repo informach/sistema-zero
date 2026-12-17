@@ -1,5 +1,8 @@
 /** Autoria e importação apenas. O mapa público nunca importa as soluções. */
+
+import advancedSolutions from './construtor-avancado-gabarito.json'
 import {
+  advancedGames,
   constructorGames,
   constructorIssue,
   constructorSolution,
@@ -9,9 +12,9 @@ import solutions from './construtor-gabarito.json'
 import intermediateSolutions from './construtor-intermediario-gabarito.json'
 
 function catalogue(
-  games: typeof constructorGames | typeof intermediateGames,
+  games: typeof advancedGames | typeof constructorGames | typeof intermediateGames,
   answers: typeof solutions,
-  tier?: 'intermediario',
+  tier?: 'intermediario' | 'avancado',
 ) {
   return games.map((game, i) => {
     const source = answers[i]
@@ -37,6 +40,7 @@ function catalogue(
     }
   })
 }
+export const advancedCatalogue = catalogue(advancedGames, advancedSolutions, 'avancado')
 export const constructorCatalogue = catalogue(constructorGames, solutions)
 export const intermediateCatalogue = catalogue(
   intermediateGames,

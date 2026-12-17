@@ -1,5 +1,6 @@
 import type { ActivityPlayerView } from '@sistemazero/core/activity-attempts'
 import {
+  advancedGames,
   constructorGames,
   constructorTitle,
   type FinanceTier,
@@ -9,8 +10,9 @@ import type { LearnerActivityContent } from '@sistemazero/core/activity-library'
 import type { FinanceProgress } from '@sistemazero/member-shell/components/activity-library/games/construtor-financeira/screen'
 
 const titles = new Map<string, { game: number; tier: FinanceTier }>()
-for (const tier of ['basico', 'intermediario'] as const) {
-  const games = tier === 'basico' ? constructorGames : intermediateGames
+for (const tier of ['basico', 'intermediario', 'avancado'] as const) {
+  const games =
+    tier === 'avancado' ? advancedGames : tier === 'basico' ? constructorGames : intermediateGames
   games.forEach((g, i) => {
     titles.set(constructorTitle(g.title, tier), { game: i + 1, tier })
   })

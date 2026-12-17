@@ -14,6 +14,7 @@ import {
 import { FAISCA_BASICO_ACTIVITIES } from '@sistemazero/core/activity-games/catalog'
 import { FAISCA_AVANCADO_ACTIVITIES } from '@sistemazero/core/activity-games/catalog-avancado'
 import {
+  advancedCatalogue,
   constructorCatalogue,
   intermediateCatalogue,
 } from '@sistemazero/core/activity-games/catalog-construtor'
@@ -128,12 +129,12 @@ const ROUNDS = FAISCA_BASICO_ACTIVITIES.flatMap((activity) =>
 
 /** As rodadas da Educação financeira (chave `ef-jogo-rodada`): moedinhas, preços e escolhas. */
 
-const FINANCE_CATALOGUE = [...constructorCatalogue, ...intermediateCatalogue]
+const FINANCE_CATALOGUE = [...constructorCatalogue, ...intermediateCatalogue, ...advancedCatalogue]
 const CONSTRUCTOR_ROUNDS = FINANCE_CATALOGUE.flatMap((activity) =>
   activity.rounds.map((round, index) => ({
     key:
       'construtor-fin-' +
-      (round.config.tier ? 'intermediario-' : '') +
+      (round.config.tier ? round.config.tier + '-' : '') +
       activity.number +
       '-' +
       index,
@@ -385,7 +386,11 @@ export function ActivityFaiscaGameEditor({ id, value, disabled, onChange }: Prop
               key={game.key}
               label={
                 'Educação financeira · Construtor · ' +
-                (game.rounds[0]?.config.tier ? 'Intermediário' : 'Básico') +
+                (game.rounds[0]?.config.tier === 'avancado'
+                  ? 'Avançado'
+                  : game.rounds[0]?.config.tier
+                    ? 'Intermediário'
+                    : 'Básico') +
                 ' · ' +
                 game.title
               }
@@ -473,7 +478,7 @@ export function ActivityFaiscaGameEditor({ id, value, disabled, onChange }: Prop
           <code>
             {config.mechanic === 'fin_construtor'
               ? config.tier
-                ? 'core/src/activity-games/construtor-intermediario-cenas.json'
+                ? `core/src/activity-games/construtor-${config.tier}-cenas.json`
                 : 'core/src/activity-games/construtor-cenas.json'
               : config.mechanic === 'vila'
                 ? config.tier

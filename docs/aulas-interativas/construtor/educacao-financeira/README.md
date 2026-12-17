@@ -29,3 +29,11 @@ O [manifesto de jogos do Intermediário](nativo/educacao-financeira-construtor-i
 O mapa tem as abas Dia a dia e Investigações. O livro abre o caderno de palavras. Em Ver exemplo, Narrar acompanha as ações. As simulações da segunda estrela incluem Pix, oficina, divisão de renda, fração do CDI, calendário de renda, carteira de ações, troca de indicadores, cenários de inflação, horário de resgate, limite por grupo e aluguel. No jogo 42, as duas aplicações liberam até a quinta rodada e devem ser marcadas juntas.
 
 O gerador acima também produz o [lote de voz do Intermediário](vozes/construtor-intermediario.elevenlabs.txt). O serviço de narração da plataforma resolve os áudios. A lista de textos serve à produção de voz. Consulte as [instruções de homologação](../../educacao-financeira/_producao/REPRODUCAO.md#intermediário-do-construtor).
+
+## Biblioteca avançada do Construtor
+
+O [manifesto do Avançado](nativo/educacao-financeira-construtor-avancado-jogos-03.biblioteca.json) reúne as 44 atividades em 132 rodadas. As duas partes anteriores permanecem como fontes do gerador. A edição mantém o slug, as chaves, a ordem e os objetivos de aprendizagem. O catálogo aponta somente para a versão 3.
+
+Na primeira estrela, Montar, a criança representa uma situação financeira. Em Investigar, testa outras condições e compara resultados. Em Explicar, confere o caso, analisa uma mudança e justifica o que aconteceria. Em “Notas ou valor?”, por exemplo, pode trocar R$ 20 de três maneiras. Depois, precisa preservar R$ 35 com até quatro notas. Na última etapa, compara duas carteiras e prevê o efeito de receber uma nota de valor menor.
+
+O mapa mantém as abas Dia a dia e Investigações. A criança pode abrir o caderno de palavras e pausar ou avançar o exemplo sem perder a tentativa. O [lote de voz](vozes/construtor-avancado.elevenlabs.txt) contém os textos para narração. Consulte as [instruções para staging](../../educacao-financeira/_producao/REPRODUCAO.md#avançado-do-construtor).

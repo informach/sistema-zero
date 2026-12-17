@@ -2,11 +2,14 @@
 import { readFileSync, writeFileSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
 import {
+  advancedCatalogue,
   constructorCatalogue,
   intermediateCatalogue,
 } from '../../../../../packages/core/src/activity-games/catalog-construtor'
 import basicDemos from '../../../../../packages/core/src/activity-games/construtor-demonstracoes.json'
 import {
+  advancedDemos,
+  advancedGames,
   constructorGames,
   constructorTitle,
   intermediateDemos,
@@ -15,11 +18,16 @@ import {
 import { INTERACTIVE_CRITERION_RULE_REF } from '../../../../../packages/core/src/activity-library/criteria'
 import { ActivityManifestSchema } from '../../../../../packages/core/src/activity-manifests'
 
-for (const tier of ['basico', 'intermediario'] as const) {
-  const intermediate = tier === 'intermediario'
-  const games = intermediate ? intermediateCatalogue : constructorCatalogue
-  const scenes = intermediate ? intermediateGames : constructorGames
-  const demos = intermediate ? intermediateDemos : basicDemos
+for (const tier of ['basico', 'intermediario', 'avancado'] as const) {
+  const advanced = tier === 'avancado'
+  const intermediate = tier !== 'basico'
+  const games = advanced
+    ? advancedCatalogue
+    : intermediate
+      ? intermediateCatalogue
+      : constructorCatalogue
+  const scenes = advanced ? advancedGames : intermediate ? intermediateGames : constructorGames
+  const demos = advanced ? advancedDemos : intermediate ? intermediateDemos : basicDemos
   const slug = 'educacao-financeira-construtor-' + tier
   const path = (name: string) => fileURLToPath(new URL('../' + name, import.meta.url))
   const source = ['01', '02'].flatMap((part) => {
@@ -36,7 +44,7 @@ for (const tier of ['basico', 'intermediario'] as const) {
   const lines = new Set<string>()
   for (const line of Object.values(demos).flat()) lines.add(line)
   if (intermediate) {
-    for (const game of intermediateGames) {
+    for (const game of advanced ? advancedGames : intermediateGames) {
       for (const line of game.words) lines.add(line)
       for (const scene of game.rounds) {
         if ('lines' in scene && scene.lines) for (const l of scene.lines) lines.add(l)
@@ -45,8 +53,12 @@ for (const tier of ['basico', 'intermediario'] as const) {
     }
     for (const line of [
       'Escolha uma atividade no mapa. Cada uma tem três estrelas. Você pode começar por qualquer uma.',
-      'A montagem deu certo! Agora escolha a explicação.',
-      'Confira se a explicação combina com as duas pistas.',
+      advanced
+        ? 'Você conferiu o caso. Agora, o que muda?'
+        : 'A montagem deu certo! Agora escolha a explicação.',
+      advanced
+        ? 'Confira sua escolha com os dados do caso.'
+        : 'Confira se a explicação combina com as duas pistas.',
       'Escolha uma explicação antes de conferir.',
     ])
       lines.add(line)
@@ -129,11 +141,14 @@ for (const tier of ['basico', 'intermediario'] as const) {
               if ('visual' in scene && scene.visual)
                 for (const [k, values] of Object.entries(scene.visual)) {
                   if (['goods', 'items', 'facts'].includes(k) && Array.isArray(values))
-                    for (const row of values) if (typeof row[1] === 'string') lines.add(row[1])
+                    for (const row of values)
+                      if (Array.isArray(row) && typeof row[1] === 'string') lines.add(row[1])
                 }
               return {
                 key: keys[j],
-                title: ['Explorar', 'Comparar', 'Resolver'][j],
+                title: advanced
+                  ? ['Montar', 'Investigar', 'Explicar'][j]
+                  : ['Explorar', 'Comparar', 'Resolver'][j],
                 learnerDocument: null,
                 workspace: {
                   kind: 'interactive',
@@ -163,7 +178,9 @@ for (const tier of ['basico', 'intermediario'] as const) {
     contentVersion: 3,
     library: {
       slug,
-      title: 'Educação financeira • Construtor • ' + (intermediate ? 'Intermediário' : 'Básico'),
+      title:
+        'Educação financeira • Construtor • ' +
+        (advanced ? 'Avançado' : intermediate ? 'Intermediário' : 'Básico'),
       description:
         '44 atividades para planejar, comparar e explicar decisões. Três estrelas por atividade, com exemplos, pistas e novas tentativas.',
       curriculumFramework: null,
