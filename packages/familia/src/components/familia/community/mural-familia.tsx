@@ -7,6 +7,7 @@ import Link from 'next/link'
 import { type CSSProperties, type ReactNode, useState } from 'react'
 import { useFazerMinhaVersao } from '@/components/community/showcase-card'
 import { useChildTone } from '@/components/familia/child-tone'
+import { Vazio } from '@/components/familia/estados'
 import { cn } from '@/lib/cn'
 import {
   chaveDaPessoa,
@@ -90,10 +91,13 @@ export function MuralDaFamilia({
       </div>
       {items.length === 0 ? (
         temMais ? null : (
-          <p className="sz-card m-0 p-5">
-            Ainda não há jogos publicados pela sua família. Quando alguém publicar um jogo no Mural,
-            ele aparece aqui.
-          </p>
+          <Vazio
+            cartao
+            nivel="p"
+            icone={Gamepad2}
+            titulo="Ainda não há jogos publicados pela sua família."
+            texto="Quando alguém publicar um jogo no Mural, ele aparece aqui."
+          />
         )
       ) : (
         <ul className="m-0 grid list-none grid-cols-[repeat(auto-fill,minmax(min(13.9rem,100%),1fr))] gap-4.5 p-0">

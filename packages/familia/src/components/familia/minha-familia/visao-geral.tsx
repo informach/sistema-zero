@@ -15,6 +15,7 @@ import {
   RESPONSAVEIS_HREF,
 } from '@/app/(app)/minha-familia/parent-routes'
 import { BandLabel, ChildAvatar, ChildTone, useChildTone } from '@/components/familia/child-tone'
+import { FalhaParcial } from '@/components/familia/estados/falha-parcial'
 import { PrecisaDeVoce } from '@/components/familia/home/precisa-de-voce'
 import { KidsHandoffButton } from '@/components/familia/parents/kids-handoff-button'
 import { cn } from '@/lib/cn'
@@ -179,9 +180,10 @@ function ChipDaCrianca({ crianca }: { crianca: VisaoCrianca }) {
 
 function Tentar({ children }: { children: ReactNode }) {
   const router = useRouter()
+  // Com a frase, a falha da parte (prancha Estados); sem ela, só o botão (a frase já está na linha).
+  if (children) return <FalhaParcial texto={children} />
   return (
     <div className="flex flex-wrap items-center gap-3">
-      <p className="text-muted-foreground">{children}</p>
       <button
         type="button"
         className="sz-btn-outline min-h-11 px-4 text-[0.85rem] gap-2"
@@ -230,8 +232,7 @@ const TOM_DA_ETIQUETA = {
 
 function FraseDaSemana({ crianca }: { crianca: VisaoCrianca }) {
   if (!crianca.stats) return null
-  if (crianca.stats.state !== 'ok')
-    return <p className="text-muted-foreground">Não deu para ler a semana agora.</p>
+  if (crianca.stats.state !== 'ok') return <FalhaParcial parte="a semana" compacta />
   const frase = weekWithPractice(crianca.stats.value)
   return (
     <p>

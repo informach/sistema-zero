@@ -50,9 +50,15 @@ function messageFor(code: string): string {
 export function ConfirmIdentityForm({
   next,
   onConfirmed,
+  cancelar,
 }: {
   next: string
   onConfirmed?: () => void
+  /**
+   * "Agora não" logo abaixo de "Confirmar e continuar" (o diálogo e a página reserva do lote 7):
+   * quem chama dá o botão ou o link. Sem ele, nada muda (o bilhete e a junção).
+   */
+  cancelar?: React.ReactNode
 }) {
   const [mode, setMode] = useState<Mode>('password')
   const [password, setPassword] = useState('')
@@ -190,7 +196,8 @@ export function ConfirmIdentityForm({
   return (
     <form onSubmit={submit} noValidate className="flex flex-col gap-5">
       <LiveMessage message={live} />
-      <fieldset className="flex flex-wrap gap-2" disabled={loading || requesting}>
+      {/* As duas maneiras lado a lado, como a prancha `Confirmar` (Mesa da família, lote 7). */}
+      <fieldset className="sz-flat grid grid-cols-2 gap-1 p-1" disabled={loading || requesting}>
         <legend className="sr-only">Como você quer confirmar</legend>
         {(
           [
@@ -205,8 +212,8 @@ export function ConfirmIdentityForm({
             onClick={() => switchMode(value)}
             className={
               mode === value
-                ? 'sz-chip sz-chip-acao min-h-11 px-4'
-                : 'sz-chip min-h-11 px-4 hover:bg-(--acao-tint)'
+                ? 'min-h-11 rounded-[11px] bg-card px-2 font-extrabold text-[0.95rem] text-foreground leading-tight shadow-(--sombra-cartao)'
+                : 'min-h-11 rounded-[11px] px-2 font-extrabold text-[0.95rem] text-muted-foreground leading-tight hover:text-foreground'
             }
           >
             {label}
@@ -263,8 +270,13 @@ export function ConfirmIdentityForm({
         </>
       )}
 
-      {mode === 'password' || codeRequested ? (
-        <SubmitButton loading={loading}>Confirmar e continuar</SubmitButton>
+      {mode === 'password' || codeRequested || cancelar ? (
+        <div className="flex flex-col gap-2.5">
+          {mode === 'password' || codeRequested ? (
+            <SubmitButton loading={loading}>Confirmar e continuar</SubmitButton>
+          ) : null}
+          {cancelar}
+        </div>
       ) : null}
     </form>
   )

@@ -7,6 +7,7 @@ import { type ReactNode, useCallback, useEffect, useMemo, useState } from 'react
 import { PageBand, PageBody } from '@/components/community/page'
 import { ChildAvatar, ChildTone, useChildTone } from '@/components/familia/child-tone'
 import { NaoDeuParaLer } from '@/components/familia/crianca/partes'
+import { Vazio } from '@/components/familia/estados'
 import { cn } from '@/lib/cn'
 import { FAMILIA_ROUTES, recadoDaCriancaHref, recadoHref } from '@/lib/familia-routes'
 import { plainPreview } from '@/lib/plain-preview'
@@ -378,25 +379,28 @@ export function RecadosView({
                 ))}
               </ul>
             ) : visiveis.temMais || algumaFalha ? null : (
-              <div className="flex flex-col items-start gap-3 px-5 py-6">
-                <p className="m-0 font-bold">
-                  {filtrado ? 'Nenhum recado com este filtro.' : 'Nenhum recado ainda.'}
-                </p>
-                <p className="m-0 text-[0.9rem] text-muted-foreground">
-                  {filtrado
+              <Vazio
+                nivel="p"
+                icone={Mail}
+                className="px-5 py-6"
+                titulo={filtrado ? 'Nenhum recado com este filtro.' : 'Ainda não há recados.'}
+                texto={
+                  filtrado
                     ? 'Os recados das outras pessoas e dos outros assuntos continuam aqui.'
-                    : 'As respostas da equipe às dúvidas e às entregas da família aparecem aqui.'}
-                </p>
-                {filtrado ? (
-                  <button
-                    type="button"
-                    className="sz-btn-outline min-h-11"
-                    onClick={() => mudarFiltro({ de: null, assunto: null })}
-                  >
-                    Ver todos os recados
-                  </button>
-                ) : null}
-              </div>
+                    : 'As respostas da equipe às dúvidas e às entregas da família aparecem aqui.'
+                }
+                acao={
+                  filtrado
+                    ? {
+                        rotulo: 'Ver todos os recados',
+                        onClick: () => mudarFiltro({ de: null, assunto: null }),
+                      }
+                    : {
+                        rotulo: 'Mandar uma dúvida para a equipe',
+                        href: `${FAMILIA_ROUTES.ajuda}#falar`,
+                      }
+                }
+              />
             )}
             {visiveis.temMais ? (
               <div className="px-4 py-3.5">

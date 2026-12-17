@@ -203,12 +203,12 @@ await runFamiliaComponentBrowser(
         if (nome === 'criar-vazio') {
           await main.getByText('Nenhum plano ainda', { exact: true }).waitFor()
           await main.getByText('Nenhum jogo ainda', { exact: true }).waitFor()
-          await main.getByText('Nada criado ainda. Comece por uma das ferramentas acima.').waitFor()
+          await main.getByText('Nada criado ainda.').waitFor()
           assert.equal(await main.getByRole('heading', { name: 'Meus experimentos' }).count(), 0)
           await main.getByText('Quando alguém da família publicar um jogo no Mural').waitFor()
         }
         if (nome === 'criar-falha') {
-          await main.getByText('Não foi possível atualizar o acesso às ferramentas.').waitFor()
+          await main.getByText('Não deu para ler o acesso às ferramentas agora.').waitFor()
           // Falha nunca vira zero nem "nada criado".
           assert.equal((await main.getByText('Não deu para ler agora').count()) >= 7, true)
           assert.equal(await main.getByText(/^Nenhum /).count(), 0)

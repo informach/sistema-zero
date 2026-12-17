@@ -6,7 +6,7 @@ import Link from 'next/link'
 import { PublicTopBar } from '@/components/community/public-top-bar'
 import { BilheteFlow } from '@/components/familia/school/bilhete-flow'
 import { BilheteCodeKeeper } from '@/components/familia/school/bilhete-keeper'
-import { BilheteWho } from '@/components/familia/school/bilhete-top'
+import { BilheteTopo } from '@/components/familia/school/bilhete-top'
 import { loginWithNext } from '@/lib/login-next'
 import { profileAgeOn } from '@/lib/profile-age'
 import type { TicketProfileOption } from '@/lib/school-ticket'
@@ -97,13 +97,12 @@ export default async function BilhetePage() {
     ]
   }
   const name = getUserDisplayName(session.firstName, session.lastName, session.email)
+  // Mesa da família, lote 7 (prancha `Bilhete`): a barra marinho (`BilheteTopo`).
   return (
     <div className="min-h-dvh bg-background">
       <meta name="sz-session" content={parent.sessionId} />
-      <PublicTopBar href="/">
-        <BilheteWho name={name} />
-      </PublicTopBar>
-      <main className="sz-page py-8 md:py-10">
+      <BilheteTopo name={name} />
+      <main className="mx-auto w-full max-w-[70rem] px-4 pt-8 pb-16 sm:px-6 md:pt-11">
         <BilheteFlow parentName={name} profiles={profiles} />
       </main>
     </div>

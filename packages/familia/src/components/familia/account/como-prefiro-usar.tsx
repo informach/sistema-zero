@@ -9,12 +9,15 @@ import { z } from 'zod'
 export type PreferenciaDeUso = 'largeText' | 'listen' | 'captions' | 'reducedMotion' | 'voiceInput'
 export type PreferenciasDeUso = Partial<Record<PreferenciaDeUso, boolean>>
 
-const OPCOES: readonly {
+export interface OpcaoDeUso {
   key: PreferenciaDeUso
   titulo: string
   texto: string
   padrao: boolean
-}[] = [
+}
+
+/** As escolhas de Conta, na ordem da tela. As boas-vindas usam três delas (`opcoesDeUso`). */
+export const OPCOES_DE_USO: readonly OpcaoDeUso[] = [
   {
     key: 'largeText',
     titulo: 'Texto maior',
@@ -47,6 +50,11 @@ const OPCOES: readonly {
   },
 ]
 
+/** As opções pedidas, na ordem da Conta (uma fonte só para o nome e a frase de cada escolha). */
+export function opcoesDeUso(keys: readonly PreferenciaDeUso[]): OpcaoDeUso[] {
+  return OPCOES_DE_USO.filter((opcao) => keys.includes(opcao.key))
+}
+
 const Resposta = z.object({ platform: KidsPlatformPreferencesSchema.nullable().optional() })
 
 /** Aplica as escolhas no <html>: a letra maior e o menos movimento valem em todas as telas. */
@@ -67,6 +75,93 @@ export async function lerPreferenciasDeUso(viewerId: string): Promise<Preferenci
   if (!response?.ok) return null
   const parsed = Resposta.safeParse(await response.json().catch(() => null))
   return parsed.success ? (parsed.data.platform ?? {}) : null
+}
+
+/**
+ * Grava as escolhas na conta (`PUT /api/members/preferences`, o mesmo corpo da Conta: só as chaves
+ * que mudaram). `true` quando o servidor guardou.
+ */
+export async function gravarPreferenciasDeUso(
+  viewerId: string,
+  prefs: PreferenciasDeUso,
+): Promise<boolean> {
+  const response = await fetch('/api/members/preferences', {
+    method: 'PUT',
+    headers: { 'content-type': 'application/json', 'x-sz-viewer': viewerId },
+    body: JSON.stringify({ platform: { version: 1, ...prefs } }),
+  }).catch(() => null)
+  return Boolean(response?.ok)
+}
+
+/**
+ * Os interruptores de "Como prefiro usar", sem o cartão nem a gravação (Mesa da família, lote 7):
+ * a Conta os usa em lista (`lista`, com "Ligado"/"Desligado") e as boas-vindas em caixas
+ * (`caixas`, prancha `BoasVindas`). `valores` `null` = ainda lendo (os interruptores esperam).
+ */
+export function PreferenciasDeUsoCampos({
+  opcoes,
+  valores,
+  onChange,
+  disabled = false,
+  variante = 'lista',
+}: {
+  opcoes: readonly OpcaoDeUso[]
+  valores: PreferenciasDeUso | null
+  onChange: (key: PreferenciaDeUso, valor: boolean) => void
+  disabled?: boolean
+  variante?: 'lista' | 'caixas'
+}) {
+  const caixas = variante === 'caixas'
+  return (
+    <ul className={caixas ? 'm-0 flex list-none flex-col gap-3 p-0' : 'flex flex-col'}>
+      {opcoes.map(({ key, titulo: nome, texto, padrao }) => {
+        const ligado = valores ? (valores[key] ?? padrao) : padrao
+        return (
+          <li
+            key={key}
+            className={
+              caixas
+                ? 'grid grid-cols-[minmax(0,1fr)_auto] items-center gap-4 rounded-[14px] border border-border bg-card px-4 py-3'
+                : 'grid grid-cols-[minmax(0,1fr)_auto] items-center gap-4 border-border border-t py-3.5'
+            }
+          >
+            <span className="flex min-w-0 flex-col gap-0.5">
+              <strong>{nome}</strong>
+              <span
+                className={
+                  caixas ? 'text-muted-foreground text-xs' : 'text-[0.85rem] text-muted-foreground'
+                }
+              >
+                {texto}
+              </span>
+            </span>
+            <span className="flex items-center gap-2.5">
+              {caixas ? null : (
+                <span aria-hidden className="font-extrabold text-[0.85rem] text-muted-foreground">
+                  {ligado ? 'Ligado' : 'Desligado'}
+                </span>
+              )}
+              {/* O alvo de toque tem 44 px; o desenho do interruptor fica no meio. */}
+              <button
+                type="button"
+                role="switch"
+                aria-checked={ligado}
+                aria-label={nome}
+                disabled={disabled || valores === null}
+                onClick={() => onChange(key, !ligado)}
+                className="group relative grid min-h-11 min-w-11 shrink-0 place-items-center rounded-full disabled:cursor-not-allowed disabled:opacity-50"
+              >
+                <span
+                  aria-hidden
+                  className="sz-switch group-aria-checked:bg-(--ok) group-aria-checked:after:translate-x-[1rem]"
+                />
+              </button>
+            </span>
+          </li>
+        )
+      })}
+    </ul>
+  )
 }
 
 /**
@@ -99,12 +194,7 @@ export function ComoPrefiroUsar({ viewerId, readOnly }: { viewerId: string; read
     setPrefs(proximas)
     aplicarPreferenciasDeUso(proximas)
     setErro(false)
-    const response = await fetch('/api/members/preferences', {
-      method: 'PUT',
-      headers: { 'content-type': 'application/json', 'x-sz-viewer': viewerId },
-      body: JSON.stringify({ platform: { version: 1, [key]: valor } }),
-    }).catch(() => null)
-    if (!response?.ok) {
+    if (!(await gravarPreferenciasDeUso(viewerId, { [key]: valor }))) {
       setPrefs(anterior)
       if (anterior) aplicarPreferenciasDeUso(anterior)
       setErro(true)
@@ -124,42 +214,12 @@ export function ComoPrefiroUsar({ viewerId, readOnly }: { viewerId: string; read
         <p className="mb-1.5 text-[0.85rem] text-muted-foreground">
           Vale para todas as telas da Família, neste e nos outros aparelhos em que você entrar.
         </p>
-        <ul className="flex flex-col">
-          {OPCOES.map(({ key, titulo: nome, texto, padrao }) => {
-            const ligado = prefs ? (prefs[key] ?? padrao) : padrao
-            return (
-              <li
-                key={key}
-                className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-4 border-border border-t py-3.5"
-              >
-                <span className="flex min-w-0 flex-col gap-0.5">
-                  <strong>{nome}</strong>
-                  <span className="text-[0.85rem] text-muted-foreground">{texto}</span>
-                </span>
-                <span className="flex items-center gap-2.5">
-                  <span aria-hidden className="font-extrabold text-[0.85rem] text-muted-foreground">
-                    {ligado ? 'Ligado' : 'Desligado'}
-                  </span>
-                  {/* O alvo de toque tem 44 px; o desenho do interruptor fica no meio. */}
-                  <button
-                    type="button"
-                    role="switch"
-                    aria-checked={ligado}
-                    aria-label={nome}
-                    disabled={readOnly || prefs === null}
-                    onClick={() => trocar(key, !ligado)}
-                    className="group relative grid min-h-11 min-w-11 shrink-0 place-items-center rounded-full disabled:cursor-not-allowed disabled:opacity-50"
-                  >
-                    <span
-                      aria-hidden
-                      className="sz-switch group-aria-checked:bg-(--ok) group-aria-checked:after:translate-x-[1rem]"
-                    />
-                  </button>
-                </span>
-              </li>
-            )
-          })}
-        </ul>
+        <PreferenciasDeUsoCampos
+          opcoes={OPCOES_DE_USO}
+          valores={prefs}
+          onChange={(key, valor) => void trocar(key, valor)}
+          disabled={readOnly}
+        />
         {erro ? (
           <p role="alert" className="text-[0.85rem] text-destructive">
             Não deu para guardar agora. Tente de novo.

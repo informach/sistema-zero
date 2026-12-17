@@ -6,7 +6,6 @@ import type {
 } from '@sistemazero/core/commerce/family-order'
 import { FAMILY_PACKAGE_BOARD } from '@sistemazero/core/family-commerce'
 import { formatTelefone } from '@sistemazero/ui/phone'
-import Link from 'next/link'
 import {
   type FormEvent,
   useCallback,
@@ -16,8 +15,14 @@ import {
   useRef,
   useState,
 } from 'react'
+import {
+  ConfirmarLink,
+  useConfirmarQueEVoce,
+} from '@/components/familia/confirmar/confirmar-dialogo'
 import { apiSend } from '@/lib/api'
-import { CONFIRMAR_PARA_COMPRAS, erroDaExtra } from '@/lib/compras'
+import { erroDaExtra } from '@/lib/compras'
+import { confirmarHref } from '@/lib/confirmar'
+import { FAMILIA_ROUTES } from '@/lib/familia-routes'
 import {
   acceptancesOf,
   guaranteeText,
@@ -88,6 +93,9 @@ export function IncluirCriancaExtra({
   const [acceptedQuoteId, setAcceptedQuoteId] = useState<string | null>(null)
   const [sending, setSending] = useState(false)
   const [recusa, setRecusa] = useState<Recusa | null>(null)
+  // Mesa da família, lote 7: o "Confirme que é você" abre por cima; confirmado, a cotação que
+  // pediu é refeita (só lê) e o pedido volta ao botão de sempre (a mesma chave, se já foi enviado).
+  const confirmar = useConfirmarQueEVoce()
   const quoteSeq = useRef(0)
   const submitting = useRef(false)
   const active = useRef(true)
@@ -209,147 +217,160 @@ export function IncluirCriancaExtra({
   const aviso = recusa ?? (quoteState.kind === 'error' ? quoteState.recusa : null)
 
   return (
-    <form onSubmit={submit} noValidate className="flex flex-col gap-5 border-border border-t pt-5">
-      <div className="flex flex-wrap items-center justify-between gap-3">
-        <p className="font-bold" id={`${id}-quantas`}>
-          Quantas crianças a mais?
-        </p>
-        <div role="group" aria-labelledby={`${id}-quantas`} className="flex items-center gap-1.5">
-          <button
-            type="button"
-            aria-label="Menos uma"
-            className="sz-btn-outline min-h-11 w-11 px-0 text-[1.1rem]"
-            disabled={locked || sending || extras <= 1}
-            onClick={() => setExtras((n) => Math.max(1, n - 1))}
-          >
-            −
-          </button>
-          <output aria-live="polite" className="min-w-8 text-center font-black text-[1.2rem]">
-            {extras}
-          </output>
-          <button
-            type="button"
-            aria-label="Mais uma"
-            className="sz-btn-outline min-h-11 w-11 px-0 text-[1.1rem]"
-            disabled={locked || sending || extras >= maximo}
-            onClick={() => setExtras((n) => Math.min(maximo, n + 1))}
-          >
-            +
-          </button>
-        </div>
-      </div>
-
-      {quoteState.kind === 'loading' ? <p aria-live="polite">Calculando o valor…</p> : null}
-      {aviso ? (
-        <div role="alert" className="sz-flat flex flex-col items-start gap-3 p-4">
-          <p className="font-bold">{aviso.texto}</p>
-          {aviso.reauth ? (
-            <Link
-              prefetch={false}
-              href={CONFIRMAR_PARA_COMPRAS}
-              className="sz-btn-outline min-h-11"
-            >
-              Confirmar que sou eu
-            </Link>
-          ) : quoteState.kind === 'error' ? (
+    <>
+      <form
+        onSubmit={submit}
+        noValidate
+        className="flex flex-col gap-5 border-border border-t pt-5"
+      >
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <p className="font-bold" id={`${id}-quantas`}>
+            Quantas crianças a mais?
+          </p>
+          <div role="group" aria-labelledby={`${id}-quantas`} className="flex items-center gap-1.5">
             <button
               type="button"
-              className="sz-btn-outline min-h-11"
-              onClick={() => void loadQuote(extras)}
+              aria-label="Menos uma"
+              className="sz-btn-outline min-h-11 w-11 px-0 text-[1.1rem]"
+              disabled={locked || sending || extras <= 1}
+              onClick={() => setExtras((n) => Math.max(1, n - 1))}
             >
-              Tentar de novo
+              −
             </button>
-          ) : null}
-        </div>
-      ) : null}
-
-      {quote ? (
-        <>
-          <div className="sz-flat flex flex-col gap-2 p-4">
-            <ul className="flex flex-col gap-2">
-              {quote.components.map((component) => (
-                <li key={component.componentId} className="flex flex-wrap justify-between gap-2">
-                  <span className="min-w-0">
-                    {component.description}
-                    <span className="block text-[0.85rem] text-muted-foreground">
-                      {component.remainingDays === component.referenceDays
-                        ? `Até ${dia.format(new Date(component.endsAt))}`
-                        : `${component.remainingDays} de ${component.referenceDays} dias, até ${dia.format(new Date(component.endsAt))}`}
-                    </span>
-                  </span>
-                  <b>{money(component.netCents)}</b>
-                </li>
-              ))}
-            </ul>
-            <p className="flex justify-between gap-2 border-border border-t pt-2 font-black">
-              <span>Total hoje</span>
-              <span>{money(quote.totalCents)}</span>
-            </p>
-            <p className="text-[0.85rem] text-muted-foreground">
-              {quote.joinsMonthly && quote.monthlyCents
-                ? `Depois, cada criança extra soma ${money(quote.monthlyCents)} à mensalidade, até você retirar.`
-                : `A criança extra termina junto com o pacote, em ${dia.format(new Date(quote.base.endsAt))}.`}{' '}
-              {guaranteeText(quote) ?? ''}
-            </p>
+            <output aria-live="polite" className="min-w-8 text-center font-black text-[1.2rem]">
+              {extras}
+            </output>
+            <button
+              type="button"
+              aria-label="Mais uma"
+              className="sz-btn-outline min-h-11 w-11 px-0 text-[1.1rem]"
+              disabled={locked || sending || extras >= maximo}
+              onClick={() => setExtras((n) => Math.min(maximo, n + 1))}
+            >
+              +
+            </button>
           </div>
-          <PayerSection
-            id={`${id}-pagador`}
-            payer={payer}
-            issue={issue}
-            locked={locked || sending}
-            setField={setField}
-          />
-          <PaymentSection
-            id={`${id}-pagamento`}
-            methods={methods}
-            chosen={chosenMethod}
-            onChoose={setMethod}
-            locked={locked}
-            sending={sending}
-            card={efi.card}
-            setCard={efi.setCard}
-          />
-          <TermsAcceptance
-            label="Li e aceito os termos da criança extra"
-            documents={termsDocuments(quote)}
-            accepted={accepted}
-            locked={locked || sending}
-            onChange={(value) => setAcceptedQuoteId(value ? quote.quoteId : null)}
-          />
-          {message && !message.startsWith('Por segurança') ? (
-            <p role="alert" className="font-bold">
-              {message}
-            </p>
-          ) : null}
-          <div className="flex flex-wrap gap-2.5">
-            <button type="submit" className="sz-btn min-h-11" disabled={sending}>
-              {sending
-                ? 'Enviando…'
-                : locked
-                  ? 'Conferir o pedido'
-                  : `Incluir e pagar ${money(quote.totalCents)}`}
-            </button>
-            {locked ? (
+        </div>
+
+        {quoteState.kind === 'loading' ? <p aria-live="polite">Calculando o valor…</p> : null}
+        {aviso ? (
+          <div role="alert" className="sz-flat flex flex-col items-start gap-3 p-4">
+            <p className="font-bold">{aviso.texto}</p>
+            {aviso.reauth ? (
+              <ConfirmarLink
+                href={confirmarHref(FAMILIA_ROUTES.compras, 'incluir-extra')}
+                className="sz-btn-outline min-h-11"
+                onAbrir={() =>
+                  confirmar.pedir({ tipo: 'incluir-extra' }, () => {
+                    setRecusa(null)
+                    setMessage('')
+                    if (quoteState.kind === 'error' && quoteState.recusa.reauth)
+                      void loadQuote(extras)
+                  })
+                }
+              />
+            ) : quoteState.kind === 'error' ? (
               <button
                 type="button"
                 className="sz-btn-outline min-h-11"
-                disabled={sending}
-                onClick={restart}
+                onClick={() => void loadQuote(extras)}
               >
-                Mudar o pedido
+                Tentar de novo
               </button>
-            ) : (
-              <button type="button" className="sz-btn-quiet min-h-11" onClick={onClose}>
-                Agora não
-              </button>
-            )}
+            ) : null}
           </div>
-        </>
-      ) : quoteState.kind === 'error' ? (
-        <button type="button" className="sz-btn-quiet min-h-11 self-start" onClick={onClose}>
-          Agora não
-        </button>
-      ) : null}
-    </form>
+        ) : null}
+
+        {quote ? (
+          <>
+            <div className="sz-flat flex flex-col gap-2 p-4">
+              <ul className="flex flex-col gap-2">
+                {quote.components.map((component) => (
+                  <li key={component.componentId} className="flex flex-wrap justify-between gap-2">
+                    <span className="min-w-0">
+                      {component.description}
+                      <span className="block text-[0.85rem] text-muted-foreground">
+                        {component.remainingDays === component.referenceDays
+                          ? `Até ${dia.format(new Date(component.endsAt))}`
+                          : `${component.remainingDays} de ${component.referenceDays} dias, até ${dia.format(new Date(component.endsAt))}`}
+                      </span>
+                    </span>
+                    <b>{money(component.netCents)}</b>
+                  </li>
+                ))}
+              </ul>
+              <p className="flex justify-between gap-2 border-border border-t pt-2 font-black">
+                <span>Total hoje</span>
+                <span>{money(quote.totalCents)}</span>
+              </p>
+              <p className="text-[0.85rem] text-muted-foreground">
+                {quote.joinsMonthly && quote.monthlyCents
+                  ? `Depois, cada criança extra soma ${money(quote.monthlyCents)} à mensalidade, até você retirar.`
+                  : `A criança extra termina junto com o pacote, em ${dia.format(new Date(quote.base.endsAt))}.`}{' '}
+                {guaranteeText(quote) ?? ''}
+              </p>
+            </div>
+            <PayerSection
+              id={`${id}-pagador`}
+              payer={payer}
+              issue={issue}
+              locked={locked || sending}
+              setField={setField}
+            />
+            <PaymentSection
+              id={`${id}-pagamento`}
+              methods={methods}
+              chosen={chosenMethod}
+              onChoose={setMethod}
+              locked={locked}
+              sending={sending}
+              card={efi.card}
+              setCard={efi.setCard}
+            />
+            <TermsAcceptance
+              label="Li e aceito os termos da criança extra"
+              documents={termsDocuments(quote)}
+              accepted={accepted}
+              locked={locked || sending}
+              onChange={(value) => setAcceptedQuoteId(value ? quote.quoteId : null)}
+            />
+            {message && !message.startsWith('Por segurança') ? (
+              <p role="alert" className="font-bold">
+                {message}
+              </p>
+            ) : null}
+            <div className="flex flex-wrap gap-2.5">
+              <button type="submit" className="sz-btn min-h-11" disabled={sending}>
+                {sending
+                  ? 'Enviando…'
+                  : locked
+                    ? 'Conferir o pedido'
+                    : `Incluir e pagar ${money(quote.totalCents)}`}
+              </button>
+              {locked ? (
+                <button
+                  type="button"
+                  className="sz-btn-outline min-h-11"
+                  disabled={sending}
+                  onClick={restart}
+                >
+                  Mudar o pedido
+                </button>
+              ) : (
+                <button type="button" className="sz-btn-quiet min-h-11" onClick={onClose}>
+                  Agora não
+                </button>
+              )}
+            </div>
+          </>
+        ) : quoteState.kind === 'error' ? (
+          <button type="button" className="sz-btn-quiet min-h-11 self-start" onClick={onClose}>
+            Agora não
+          </button>
+        ) : null}
+      </form>
+      {/* Fora do <form>: o diálogo tem o formulário dele. */}
+      {confirmar.dialogo}
+    </>
   )
 }

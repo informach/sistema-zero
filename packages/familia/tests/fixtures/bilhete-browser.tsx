@@ -1,17 +1,14 @@
 import { createRoot } from 'react-dom/client'
-import { PublicTopBar } from '../../src/components/community/public-top-bar'
 import { BilheteFlow } from '../../src/components/familia/school/bilhete-flow'
-import { BilheteWho } from '../../src/components/familia/school/bilhete-top'
+import { BilheteTopo } from '../../src/components/familia/school/bilhete-top'
 import { SOFIA, THEO } from './school-family-data.mjs'
 
 /** F1 a F3: a página do bilhete como o `app/bilhete/page.tsx` monta (a moldura e o fluxo reais). */
 function Fixture() {
   return (
     <div className="min-h-dvh bg-background">
-      <PublicTopBar href="/">
-        <BilheteWho name="Mariana Costa" />
-      </PublicTopBar>
-      <main className="sz-page py-8 md:py-10">
+      <BilheteTopo name="Mariana Costa" />
+      <main className="mx-auto w-full max-w-[70rem] px-4 pt-8 pb-16 sm:px-6 md:pt-11">
         <BilheteFlow
           parentName="Mariana Costa"
           profiles={[

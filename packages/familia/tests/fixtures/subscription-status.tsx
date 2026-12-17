@@ -58,10 +58,13 @@ test('adulto distingue leitura indisponível, lista com pagamento incerto e atua
     host.remove()
   }
   await act(async () => root.render(<SubscriptionsSection />))
-  expect(host.querySelector('[role=alert]')?.textContent).toContain('Não foi possível consultar')
+  expect(host.querySelector('[role=alert]')?.textContent).toContain(
+    'Não deu para ler as suas assinaturas agora.',
+  )
   const refresh = () => {
     const button = [...host.querySelectorAll('button')].find(
-      (b) => b.textContent === 'Atualizar assinaturas',
+      // Na falha, o "Tentar de novo" da falha parcial (lote 7); com a lista, "Atualizar assinaturas".
+      (b) => b.textContent === 'Atualizar assinaturas' || b.textContent === 'Tentar de novo',
     )
     if (!button) throw new Error('Missing refresh action')
     return button

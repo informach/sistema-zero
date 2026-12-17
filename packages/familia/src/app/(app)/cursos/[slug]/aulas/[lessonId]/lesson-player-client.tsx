@@ -403,8 +403,8 @@ function ResumedLessonPlayer({
             aria-label="Suas anotações"
             className="sz-community-chrome sz-card mx-auto w-full max-w-[860px] p-5"
           >
-            {/* A raiz da aula é de 16 px: a frase e o botão sobem para 15 px. */}
-            <NaoDeuParaLer className="[&_button]:text-[0.9375rem] [&_p]:text-[0.9375rem]">
+            {/* A raiz da aula é de 16 px: a frase e o botão sobem para 15 px (a peça de falha usa span). */}
+            <NaoDeuParaLer className="[&_a]:text-[0.9375rem] [&_button]:text-[0.9375rem] [&_span]:text-[0.9375rem]">
               As suas anotações deste curso continuam guardadas.
             </NaoDeuParaLer>
           </section>

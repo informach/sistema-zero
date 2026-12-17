@@ -100,7 +100,9 @@ describe('ToolNotice por motivo', () => {
     expect(html).toContain(
       'Criar à vontade no Estúdio faz parte do pacote da família. Com a assinatura, ele volta a abrir na sua conta, com o que você já fez.',
     )
-    expect(html).toContain('Ver o pacote da família')
+    expect(html).toContain('>Ver o pacote<')
+    expect(html).toContain('Esta ferramenta faz parte do pacote da família')
+    expect(html).toMatch(/R\$\s297 por mês/)
   })
 
   test('plano sem a ferramenta na faixa: o pacote e o botão para o cadeado do pacote', () => {
@@ -125,7 +127,7 @@ describe('ToolNotice por motivo', () => {
     expect(html).toContain(
       'O Molda não está liberado para a faixa Realizador agora. Fale com a equipe se precisar dele.',
     )
-    expect(html).not.toContain('Ver o pacote da família')
+    expect(html).not.toContain('>Ver o pacote<')
   })
 
   test('sem blocos: os cursos dão os primeiros, com o atalho para os cursos', () => {
@@ -140,7 +142,7 @@ describe('ToolNotice por motivo', () => {
   test('sem motivo fica no recado genérico, sem botão de oferta', () => {
     const html = renderToStaticMarkup(<ToolNotice tool="molda" />)
     expect(html).toContain('Esta ferramenta ainda não está liberada para sua conta.')
-    expect(html).not.toContain('Ver o pacote da família')
+    expect(html).not.toContain('>Ver o pacote<')
     expect(html).toContain('href="/criar"')
   })
 
@@ -148,9 +150,9 @@ describe('ToolNotice por motivo', () => {
     const lock = toolLock('pinta', state({ access: {} }))
     const unavailable = renderToStaticMarkup(<ToolNotice tool="pinta" lock={lock} unavailable />)
     expect(unavailable).toContain('Não foi possível conferir seu acesso agora.')
-    expect(unavailable).not.toContain('Ver o pacote da família')
+    expect(unavailable).not.toContain('>Ver o pacote<')
     const readOnly = renderToStaticMarkup(<ToolNotice tool="pinta" lock={lock} readOnly />)
     expect(readOnly).toContain('modo de consulta')
-    expect(readOnly).not.toContain('Ver o pacote da família')
+    expect(readOnly).not.toContain('>Ver o pacote<')
   })
 })

@@ -10,6 +10,12 @@ import { type ReactNode, useEffect, useId, useRef, useState } from 'react'
 import { toast } from 'sonner'
 import { useBandNames } from '@/components/familia/band-names-provider'
 import { LinhaDaChave, NaoDeuParaLer } from '@/components/familia/crianca/partes'
+import {
+  Carregando,
+  FalhaParcial,
+  SalvoComDesfazer,
+  useSalvoComDesfazer,
+} from '@/components/familia/estados'
 import { SchoolZappyState } from '@/components/familia/school/school-agreements'
 import { schoolTurnsZappyOff, schoolZappyUnconfirmed } from '@/lib/child-school'
 import { cn } from '@/lib/cn'
@@ -56,7 +62,7 @@ export function ChildLimits({
   /** O cartão "No Arquipélago" (coluna da esquerda, no fim). */
   arquipelago?: ReactNode
 }) {
-  const chaves = useChaves(profileId, readUsage, inicial)
+  const chaves = useChaves(profileId, name, readUsage, inicial)
   const { leitura } = chaves
   return (
     <div className="flex flex-col gap-5">
@@ -80,17 +86,19 @@ export function ChildLimits({
                 Tempo e chaves
               </h2>
               {leitura.state === 'lendo' ? (
-                <p className="text-muted-foreground text-[0.85rem]" aria-busy="true">
-                  Abrindo os limites…
-                </p>
+                <Carregando forma="linhas" linhas={3} rotulo="Abrindo os limites…" />
               ) : leitura.state === 'ausente' ? (
                 <p className="text-muted-foreground text-[0.85rem]">
                   Os limites deste perfil ainda não estão disponíveis. Se precisar, fale com o
                   Atendimento em Ajuda.
                 </p>
               ) : (
-                <NaoDeuParaLer onRetry={chaves.lerDeNovo} retrying={chaves.relendo}>
-                  Não foi possível abrir os limites agora. Os limites salvos continuam valendo.
+                <NaoDeuParaLer
+                  parte="os limites"
+                  onRetry={chaves.lerDeNovo}
+                  retrying={chaves.relendo}
+                >
+                  Os limites salvos continuam valendo.
                 </NaoDeuParaLer>
               )}
             </section>
@@ -120,6 +128,7 @@ type Chaves = ReturnType<typeof useChaves>
 /** A leitura das chaves e do tempo de uso, a gravação de uma chave por vez e o "Desfazer". */
 function useChaves(
   profileId: string,
+  name: string,
   readUsage: boolean,
   inicial: { controles: LeituraDasChaves; uso: Read<ChildUsageView> | null } | undefined,
 ) {
@@ -131,8 +140,11 @@ function useChaves(
   )
   const [relendo, setRelendo] = useState(false)
   const [saving, setSaving] = useState<keyof ParentControls | null>(null)
-  /** O limite salvo por último e o de antes ("Limite salvo: 1 h 30 por dia." e "Desfazer"). */
-  const [salvo, setSalvo] = useState<{ agora: number | null; antes: number | null } | null>(null)
+  /**
+   * O "Salvo, com Desfazer" (prancha Estados): "Limite de Theo salvo: 1 h 30 por dia." e cada
+   * chave que mudou, com 8 s para desfazer pela mesma rota.
+   */
+  const aviso = useSalvoComDesfazer()
   const base = `/api/familia/children/${encodeURIComponent(profileId)}`
 
   async function lerChaves(): Promise<LeituraDasChaves> {
@@ -225,26 +237,44 @@ function useChaves(
     }
   }
 
+  // O "Desfazer" chega depois de outras gravações: chama sempre a gravação de agora (a leitura e a
+  // trava de uma gravação por vez atuais), não a do momento em que o aviso apareceu.
+  const salvarAgora = useRef(salvar)
+  salvarAgora.current = salvar
+
   async function salvarLimite(minutos: number | null) {
     if (leitura.state !== 'ok') return
     const antes = leitura.value.controls.dailyLimitMinutes
     if (antes === minutos) return
     if (await salvar({ dailyLimitMinutes: minutos }, 'dailyLimitMinutes'))
-      setSalvo({ agora: minutos, antes })
+      aviso.mostrar({
+        onde: 'tempo',
+        mensagem: `Limite de ${name} salvo: ${minutos === null ? 'sem limite por dia' : `${limiteRotulo(minutos)} por dia`}.`,
+        desfazer: () => salvarAgora.current({ dailyLimitMinutes: antes }, 'dailyLimitMinutes'),
+      })
   }
 
-  async function desfazer() {
-    if (!salvo) return
-    const { antes } = salvo
-    if (await salvar({ dailyLimitMinutes: antes }, 'dailyLimitMinutes')) setSalvo(null)
+  /** Uma chave que grava ao tocar, com o aviso no cartão dela (`onde`) e o Desfazer. */
+  async function mudarChave(
+    key: Exclude<keyof ParentControls, 'dailyLimitMinutes'>,
+    on: boolean,
+    mensagem: string,
+    onde: string,
+  ) {
+    if (await salvar({ [key]: on }, key))
+      aviso.mostrar({
+        onde,
+        mensagem,
+        desfazer: () => salvarAgora.current({ [key]: !on }, key),
+      })
   }
 
-  return { leitura, uso, relendo, saving, salvo, salvar, salvarLimite, desfazer, lerDeNovo }
+  return { leitura, uso, relendo, saving, aviso, salvar, salvarLimite, mudarChave, lerDeNovo }
 }
 
 /** "Tempo por dia" (prancha CriancaLimites): os botões do limite, "Outro", o aviso e o "salvo". */
 function TempoPorDia({ chaves, name }: { chaves: Chaves; name: string }) {
-  const { leitura, uso, saving, salvo } = chaves
+  const { leitura, uso, saving } = chaves
   const outroId = useId()
   const [outroAberto, setOutroAberto] = useState(false)
   if (leitura.state !== 'ok') return null
@@ -267,12 +297,18 @@ function TempoPorDia({ chaves, name }: { chaves: Chaves; name: string }) {
             {`Hoje ${formatUsageDuration(uso.value.todaySeconds)}`}
             {media ? ` · ${media}` : ''}
           </span>
-        ) : uso?.state === 'falhou' ? (
-          <span className="text-[0.85rem] text-muted-foreground">
-            Não deu para ler o tempo de hoje. O limite continua valendo.
-          </span>
         ) : null}
       </div>
+      {uso?.state === 'falhou' ? (
+        // Falha não é "sem limite" (prancha Estados): o limite salvo continua valendo.
+        <FalhaParcial
+          parte="o tempo de hoje"
+          onTentar={() => void chaves.lerDeNovo()}
+          tentando={chaves.relendo}
+        >
+          O limite continua valendo.
+        </FalhaParcial>
+      ) : null}
       <div role="group" aria-label="Limite por dia" className="flex flex-wrap gap-2">
         {LIMITE_BOTOES.map((minutos) => {
           const on = atual === minutos && !outroAberto
@@ -335,30 +371,21 @@ function TempoPorDia({ chaves, name }: { chaves: Chaves; name: string }) {
         }
         on={controls.limitWarning}
         disabled={ocupado}
-        onChange={(on) => void chaves.salvar({ limitWarning: on }, 'limitWarning')}
+        onChange={(on) =>
+          void chaves.mudarChave(
+            'limitWarning',
+            on,
+            on
+              ? `${name} recebe o aviso 5 minutos antes.`
+              : `${name} não recebe mais o aviso antes de o tempo acabar.`,
+            'tempo',
+          )
+        }
       />
       <p className="text-[0.85rem] text-muted-foreground">
         Quando o tempo acaba, o Kids salva o trabalho e fecha até o dia seguinte.
       </p>
-      {salvo ? (
-        <div
-          role="status"
-          className="flex flex-wrap items-center justify-between gap-3 rounded-[12px] bg-(--pen-tinta) px-4 py-2 text-(--pen-cartao)"
-        >
-          <span>
-            <b>Limite salvo:</b>{' '}
-            {salvo.agora === null ? 'sem limite por dia.' : `${limiteRotulo(salvo.agora)} por dia.`}
-          </span>
-          <button
-            type="button"
-            disabled={ocupado}
-            onClick={() => void chaves.desfazer()}
-            className="inline-flex min-h-11 items-center rounded-[12px] border-[1.5px] border-[color-mix(in_oklab,var(--pen-cartao)_45%,transparent)] px-4 font-extrabold disabled:opacity-60"
-          >
-            Desfazer
-          </button>
-        </div>
-      ) : null}
+      <SalvoComDesfazer controle={chaves.aviso} onde="tempo" />
     </section>
   )
 }
@@ -398,12 +425,24 @@ function ChavesDaCrianca({
       frase={controls[key] ? ligado : desligado}
       on={controls[key] === true}
       disabled={ocupado}
-      onChange={(on) => void chaves.salvar({ [key]: on }, key)}
+      onChange={(on) =>
+        void chaves.mudarChave(
+          key,
+          on,
+          `${titulo}: ${on ? 'ligado' : 'desligado'}.`,
+          CARTAO_DA_CHAVE[key] ?? 'limites-conversas',
+        )
+      }
     />
   )
   return (
     <>
-      <CartaoDasChaves id="limites-conversas" titulo="Conversas e participação" parte="comunidade">
+      <CartaoDasChaves
+        id="limites-conversas"
+        aviso={chaves.aviso}
+        titulo="Conversas e participação"
+        parte="comunidade"
+      >
         {chave(
           'aiChat',
           'Conversar com o Zappy',
@@ -449,7 +488,14 @@ function ChavesDaCrianca({
           }`}
           on={ranking}
           disabled={ocupado}
-          onChange={(on) => void chaves.salvar({ ranking: on }, 'ranking')}
+          onChange={(on) =>
+            void chaves.mudarChave(
+              'ranking',
+              on,
+              on ? `${name} aparece no ranking.` : `${name} não aparece mais no ranking.`,
+              'limites-conversas',
+            )
+          }
         />
         {chave(
           'clube',
@@ -459,7 +505,12 @@ function ChavesDaCrianca({
           `Desligado: ${name} não vê o Clube nem escreve nele. O que já escreveu continua lá.`,
         )}
       </CartaoDasChaves>
-      <CartaoDasChaves id="limites-oficinas" titulo="Oficinas ao vivo" parte="aprender">
+      <CartaoDasChaves
+        id="limites-oficinas"
+        aviso={chaves.aviso}
+        titulo="Oficinas ao vivo"
+        parte="aprender"
+      >
         {chave(
           'liveVoice',
           'Falar no microfone',
@@ -476,7 +527,7 @@ function ChavesDaCrianca({
           `Desligado: ${name} lê o chat da turma, mas não envia mensagens.`,
         )}
       </CartaoDasChaves>
-      <CartaoDasChaves id="limites-criar" titulo="Criar e jogar" parte="criar">
+      <CartaoDasChaves id="limites-criar" aviso={chaves.aviso} titulo="Criar e jogar" parte="criar">
         {chave(
           'recordedVoices',
           'Gravar a própria voz nos projetos',
@@ -508,17 +559,28 @@ function ChavesDaCrianca({
   )
 }
 
+/** O cartão de cada chave: o aviso "salvo, com Desfazer" aparece no cartão que mudou. */
+const CARTAO_DA_CHAVE: Partial<Record<keyof ParentControls, string>> = {
+  liveVoice: 'limites-oficinas',
+  liveChat: 'limites-oficinas',
+  recordedVoices: 'limites-criar',
+  multiplayerParticipate: 'limites-criar',
+  multiplayerHost: 'limites-criar',
+}
+
 const ICONE_DA_PARTE = { comunidade: MessageCircle, aprender: Video, criar: Sparkles } as const
 
 function CartaoDasChaves({
   id,
   titulo,
   parte,
+  aviso,
   children,
 }: {
   id: string
   titulo: string
   parte: keyof typeof ICONE_DA_PARTE
+  aviso: Chaves['aviso']
   children: ReactNode
 }) {
   const Icone = ICONE_DA_PARTE[parte]
@@ -536,6 +598,7 @@ function CartaoDasChaves({
         </h2>
       </div>
       {children}
+      <SalvoComDesfazer controle={aviso} onde={id} className="mb-3.5" />
     </section>
   )
 }

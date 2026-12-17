@@ -113,7 +113,7 @@ describe('a página do filho: os 18 anos e o arquivamento', () => {
     )
   })
 
-  test('arquivar com login antigo leva o código do servidor (o atalho "Entrar de novo")', async () => {
+  test('arquivar com login antigo leva o código do servidor (o atalho "Confirmar que é você")', async () => {
     globalThis.fetch = Object.assign(
       mock(async () =>
         Response.json({ error: { code: 'PARENT_REAUTH_REQUIRED' } }, { status: 403 }),

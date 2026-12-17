@@ -159,7 +159,7 @@ export function ForgotForm() {
       </Link>
 
       <AuthHeading
-        title="Esqueci minha senha"
+        title="Esqueci a senha"
         lead="Você cria uma senha nova em dois passos, com um código que chega no seu e-mail."
       />
 

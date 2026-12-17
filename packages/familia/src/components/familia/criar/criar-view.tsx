@@ -2,7 +2,7 @@ import { Laptop, Play, Plus, Sparkles } from 'lucide-react'
 import Link from 'next/link'
 import type { ReactNode } from 'react'
 import { PageBand, PageBody } from '@/components/community/page'
-import { TentarDeNovo } from '@/components/familia/home/inicio-ilhas'
+import { FalhaParcial } from '@/components/familia/estados/falha-parcial'
 import { type CriarDados, ferramentasQueFalharam, juntarRecentes, novaCriacao } from '@/lib/criar'
 import { FAMILIA_ROUTES } from '@/lib/familia-routes'
 import { Ferramentas } from './ferramentas'
@@ -57,15 +57,7 @@ export function CriarView({
         }
       />
       <PageBody className="gap-7 pt-7">
-        {dados.acessoFalhou ? (
-          <div
-            role="status"
-            className="sz-soft flex flex-wrap items-center justify-between gap-3 px-5 py-3.5"
-          >
-            <span className="font-bold">Não foi possível atualizar o acesso às ferramentas.</span>
-            <TentarDeNovo className="sz-btn-outline min-h-11 gap-2 px-4 text-[0.85rem]" />
-          </div>
-        ) : null}
+        {dados.acessoFalhou ? <FalhaParcial parte="o acesso às ferramentas" /> : null}
         <section aria-labelledby="ferramentas" className="flex flex-col gap-3.5">
           <h2 id="ferramentas" className="sz-h2">
             Ferramentas

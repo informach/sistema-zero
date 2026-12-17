@@ -14,11 +14,15 @@ import { useMySubscriptions } from '@sistemazero/member-shell/components/billing
 
 import { Button } from '@sistemazero/ui/button'
 import { Dialog } from '@sistemazero/ui/dialog'
-import { Skeleton } from '@sistemazero/ui/skeleton'
 import { Check, CreditCard, Pause, Receipt, ShieldCheck } from 'lucide-react'
 import Link from 'next/link'
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { toast } from 'sonner'
+import {
+  ConfirmarLink,
+  useConfirmarQueEVoce,
+} from '@/components/familia/confirmar/confirmar-dialogo'
+import { Carregando, FalhaParcial, Vazio } from '@/components/familia/estados'
 import { apiGet, apiSend } from '@/lib/api'
 import { cn } from '@/lib/cn'
 import {
@@ -193,6 +197,13 @@ export function SubscriptionsSection({
   const [pauseDays, setPauseDays] = useState<SubscriptionPauseReminderDays>(30)
   const [sendingPause, setSendingPause] = useState(false)
   const [aviso, setAviso] = useState<AvisoDaAcao | null>(null)
+  // Mesa da família, lote 7: o login recente abre o "Confirme que é você" por cima da tela;
+  // confirmado, o aviso sai e a pessoa pausa ou cancela de novo (nada se repete sozinho).
+  const confirmar = useConfirmarQueEVoce()
+  const pedirConfirmacao = () =>
+    confirmar.pedir({ tipo: 'mudar-assinatura' }, () =>
+      setAviso((atual) => (atual?.reauth ? null : atual)),
+    )
 
   const familia = leitura.kind === 'ok' ? leitura.view : null
   const assinaturas = assinaturasNaTela(familia, subs)
@@ -252,20 +263,14 @@ export function SubscriptionsSection({
   if (loading || leitura.kind === 'lendo') return <p role="status">Consultando assinaturas…</p>
   if (error && !familia)
     return (
-      <div role="alert" className="sz-card flex flex-col items-start gap-3 p-6">
-        <p>Não foi possível consultar suas assinaturas.</p>
-        <button type="button" className="sz-btn-outline min-h-11" onClick={() => void load()}>
-          Atualizar assinaturas
-        </button>
+      <div role="alert" className="sz-card p-6">
+        <FalhaParcial parte="as suas assinaturas" onTentar={() => void load()} />
       </div>
     )
   if (!destaque)
     return leitura.kind === 'falhou' ? (
-      <div role="alert" className="sz-card flex flex-col items-start gap-3 p-6">
-        <p>Não deu para ler a assinatura da família agora.</p>
-        <button type="button" className="sz-btn-outline min-h-11" onClick={() => void load()}>
-          Atualizar assinaturas
-        </button>
+      <div role="alert" className="sz-card p-6">
+        <FalhaParcial parte="a assinatura da família" onTentar={() => void load()} />
       </div>
     ) : null
   const comebackId = comebackSubscriptionId(subs)
@@ -389,11 +394,11 @@ export function SubscriptionsSection({
               </Acao>
             </div>
           ) : null}
-          {aviso ? <AvisoDeAcao aviso={aviso} /> : null}
+          {aviso ? <AvisoDeAcao aviso={aviso} onConfirmar={pedirConfirmacao} /> : null}
         </div>
       ) : aviso ? (
         <div className="p-6 md:px-7">
-          <AvisoDeAcao aviso={aviso} />
+          <AvisoDeAcao aviso={aviso} onConfirmar={pedirConfirmacao} />
         </div>
       ) : null}
 
@@ -566,6 +571,7 @@ export function SubscriptionsSection({
           </label>
         </Dialog>
       ) : null}
+      {confirmar.dialogo}
     </section>
   )
 }
@@ -595,7 +601,7 @@ function Acao({ texto, children }: { texto: string; children: React.ReactNode })
   )
 }
 
-function AvisoDeAcao({ aviso }: { aviso: AvisoDaAcao }) {
+function AvisoDeAcao({ aviso, onConfirmar }: { aviso: AvisoDaAcao; onConfirmar: () => void }) {
   return (
     <div
       role={aviso.ok ? 'status' : 'alert'}
@@ -603,9 +609,11 @@ function AvisoDeAcao({ aviso }: { aviso: AvisoDaAcao }) {
     >
       <p className="font-bold">{aviso.texto}</p>
       {aviso.reauth ? (
-        <Link prefetch={false} href={CONFIRMAR_PARA_COMPRAS} className="sz-btn-outline min-h-11">
-          Confirmar que sou eu
-        </Link>
+        <ConfirmarLink
+          href={CONFIRMAR_PARA_COMPRAS}
+          onAbrir={onConfirmar}
+          className="sz-btn-outline min-h-11"
+        />
       ) : null}
     </div>
   )
@@ -776,39 +784,22 @@ export function PurchasesClient({ familia = false }: { familia?: boolean } = {})
       {loading && !page ? (
         <PurchasesSkeleton />
       ) : failed && !page ? (
-        <div className="flex flex-col items-start gap-3">
-          <p role="status" className="text-muted-foreground">
-            Não deu para ler o histórico agora.
-          </p>
-          <button
-            type="button"
-            className="sz-btn-outline min-h-11"
-            onClick={() => void load(0, kind, familia)}
-          >
-            Tentar de novo
-          </button>
-        </div>
+        <FalhaParcial parte="o histórico" onTentar={() => void load(0, kind, familia)} />
       ) : items.length === 0 ? (
-        <div className="sz-flat flex flex-col items-center gap-3 px-6 py-10 text-center">
-          <Receipt className="size-10 text-muted-foreground" aria-hidden />
-          <div>
-            <p className="font-bold">
-              {kind ? 'Nenhuma compra deste tipo' : 'Nenhuma compra encontrada'}
-            </p>
-            <p className="mt-1 text-muted-foreground">
-              {daFamilia
-                ? 'As compras dos adultos da família aparecem aqui.'
-                : 'As compras feitas com o e-mail desta conta aparecem aqui.'}
-            </p>
-          </div>
-        </div>
+        <Vazio
+          icone={Receipt}
+          nivel="p"
+          className="sz-flat p-5"
+          titulo={kind ? 'Nenhuma compra deste tipo' : 'Nenhuma compra encontrada'}
+          texto={
+            daFamilia
+              ? 'As compras dos adultos da família aparecem aqui.'
+              : 'As compras feitas com o e-mail desta conta aparecem aqui.'
+          }
+        />
       ) : (
         <>
-          {failed ? (
-            <p role="status" className="text-muted-foreground">
-              Não deu para ler esta parte do histórico agora.
-            </p>
-          ) : null}
+          {failed ? <FalhaParcial parte="esta parte do histórico" tentar={false} /> : null}
           <div aria-busy={loading || undefined}>
             <div
               aria-hidden
@@ -979,23 +970,6 @@ function DetailRow({ label, value }: { label: string; value: React.ReactNode }) 
   )
 }
 
-// Chaves estáveis das linhas-fantasma da lista.
-const ROW_KEYS = ['r1', 'r2', 'r3', 'r4']
-
 function PurchasesSkeleton() {
-  return (
-    <div aria-busy="true" className="flex flex-col gap-4">
-      <span className="sr-only">Carregando…</span>
-      {ROW_KEYS.map((k) => (
-        <div key={k} className={cn('grid grid-cols-2 items-center gap-4 px-3', COLUMNS_CONTA)}>
-          <Skeleton className="h-5 w-20" />
-          <Skeleton className="h-5 w-48 max-w-full" />
-          <Skeleton className="hidden h-5 w-16 md:block" />
-          <Skeleton className="hidden h-6 w-16 rounded-full md:block" />
-          <Skeleton className="hidden h-5 w-20 md:block" />
-          <Skeleton className="hidden h-5 w-24 md:block" />
-        </div>
-      ))}
-    </div>
-  )
+  return <Carregando forma="tabela" linhas={4} rotulo="Carregando as compras…" />
 }

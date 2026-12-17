@@ -161,9 +161,9 @@ describe('regularização etária na área dos responsáveis', () => {
     conflict = false
     fireEvent.click(screen.getByRole('button', { name: 'Conferir novamente' }))
     await confirm()
-    const link = await screen.findByRole('link', { name: 'Entrar novamente como responsável' })
+    const link = await screen.findByRole('link', { name: 'Confirmar que é você' })
     expect(link.getAttribute('href')).toBe(
-      `/minha-familia/confirmar?next=${encodeURIComponent(`/minha-familia/crianca/${profileId}?aba=perfil`)}`,
+      `/minha-familia/confirmar?next=${encodeURIComponent(`/minha-familia/crianca/${profileId}?aba=perfil`)}&acao=declarar-idade`,
     )
   })
   test.each([

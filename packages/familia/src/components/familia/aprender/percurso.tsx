@@ -9,8 +9,9 @@ import { sessionFetch as fetch } from '@sistemazero/member-shell/lib/session-fet
 import { Check, Pause, Star } from 'lucide-react'
 import Link from 'next/link'
 import { useRouter } from 'next/navigation'
-import { type FormEvent, useId, useState } from 'react'
+import { type FormEvent, useId, useRef, useState } from 'react'
 import { NaoDeuParaLer } from '@/components/familia/crianca/partes'
+import { SalvoComDesfazer, useSalvoComDesfazer } from '@/components/familia/estados'
 import { SairDoRanking } from '@/components/familia/learn/sair-do-ranking'
 import { dataCurta, diaCivil, diaPorExtenso, quandoFoi } from '@/lib/aprender-datas'
 import {
@@ -365,8 +366,13 @@ function OndeParei({
     ? linhasOndeParei(lista, cursos.state === 'ok' ? cursos.value.emAndamento : [])
     : null
   const primeiraContinuar = linhas?.find((linha) => linha.tipo === 'onde_parei')?.chave
+  const salvo = useSalvoComDesfazer()
+  // O Desfazer chama a versão de agora, não a do momento do aviso.
+  const marcarAgora = useRef<typeof marcar>(async () => false)
+  marcarAgora.current = marcar
 
-  async function marcar(cursoSlug: string, feita: boolean) {
+  /** Marca ou desmarca a ideia; `desfazendo` grava a volta sem outro aviso. */
+  async function marcar(cursoSlug: string, feita: boolean, desfazendo = false): Promise<boolean> {
     setBusy(cursoSlug)
     setAviso(null)
     const response = await fetch(
@@ -387,10 +393,14 @@ function OndeParei({
             ? new Date().toISOString()
             : null
       setLista((atual) => (atual ? comIdeiaFeita(atual, cursoSlug, doneAt) : atual))
-      setAviso({
-        tom: 'ok',
-        texto: feita ? 'Ideia marcada como feita.' : 'Ideia de volta à lista.',
-      })
+      setBusy(null)
+      if (!desfazendo) {
+        salvo.mostrar({
+          mensagem: feita ? 'Ideia marcada como feita.' : 'Ideia de volta à lista.',
+          desfazer: () => marcarAgora.current(cursoSlug, !feita, true),
+        })
+      }
+      return true
     } else if (
       response?.status === 404 &&
       (body as { error?: { code?: string } } | null)?.error?.code === 'COURSE_IDEA_NOT_FOUND'
@@ -399,6 +409,7 @@ function OndeParei({
       setAviso({ tom: 'ok', texto: 'Esta ideia já tinha sido apagada na aula.' })
     } else setAviso({ tom: 'erro', texto: 'Não deu para guardar agora. Tente de novo.' })
     setBusy(null)
+    return false
   }
 
   return (
@@ -489,6 +500,7 @@ function OndeParei({
           ))}
         </ul>
       )}
+      <SalvoComDesfazer controle={salvo} />
       {aviso ? (
         <p
           role={aviso.tom === 'erro' ? 'alert' : 'status'}

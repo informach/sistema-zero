@@ -218,6 +218,48 @@ describe('painel de aparelhos na área dos pais', () => {
     expect((screen.getByRole('radio', { name: '7 dias' }) as HTMLInputElement).checked).toBe(true)
   })
 
+  test('mudar o nome tem Desfazer; encerrar oferece "Autorizar de novo" (Mesa, lote 7)', async () => {
+    const patches: Array<Record<string, unknown>> = []
+    install((path, body, method) => {
+      if (path.includes('/grants?')) return Response.json({ grants: [grant()] })
+      if (method === 'PATCH') {
+        patches.push(body)
+        return Response.json({ ok: true })
+      }
+      return Response.json({ ok: true })
+    })
+    await renderManager()
+    fireEvent.click(screen.getByRole('button', { name: /^Mais opções de / }))
+    fireEvent.click(screen.getByRole('menuitem', { name: 'Mudar nome' }))
+    fireEvent.change(screen.getByLabelText('Nome'), { target: { value: 'PC da sala' } })
+    fireEvent.click(screen.getByRole('button', { name: 'Salvar nome' }))
+    expect(await screen.findByText('Nome mudado para PC da sala.')).toBeTruthy()
+    fireEvent.click(screen.getByRole('button', { name: 'Desfazer' }))
+    await waitFor(() => expect(patches.length === 2).toBe(true))
+    expect(patches).toEqual([
+      { action: 'rename', label: 'PC da sala' },
+      { action: 'rename', label: 'Computador de casa' },
+    ])
+    await waitFor(() =>
+      expect(screen.queryByText('Nome mudado para PC da sala.') === null).toBe(true),
+    )
+    fireEvent.click(screen.getByRole('button', { name: /^Mais opções de / }))
+    fireEvent.click(screen.getByRole('menuitem', { name: 'Encerrar acesso' }))
+    fireEvent.click(
+      within(screen.getByRole('dialog', { name: 'Encerrar este acesso?' })).getByRole('button', {
+        name: 'Encerrar acesso',
+      }),
+    )
+    expect(await screen.findByText('Acesso encerrado: Computador de casa.')).toBeTruthy()
+    expect(patches[2]).toEqual({ action: 'revoke' })
+    // Não se desfaz no servidor: o aviso abre o código de novo, com o mesmo nome.
+    fireEvent.click(screen.getByRole('button', { name: 'Autorizar de novo' }))
+    expect(((await screen.findByLabelText('Nome do aparelho')) as HTMLInputElement).value).toBe(
+      'Computador de casa',
+    )
+    expect(patches.length).toBe(3)
+  })
+
   test('o código vem com o endereço do Kids e sai da tela quando a criança entra', async () => {
     // A página é do Família: o endereço mostrado é o do Kids (onde a criança digita), nunca o dela.
     const happy = (window as unknown as { happyDOM?: { setURL(url: string): void } }).happyDOM
@@ -252,13 +294,13 @@ describe('painel de aparelhos na área dos pais', () => {
       expect(await screen.findByText(/Ainda não\./)).toBeTruthy()
       joined = true
       fireEvent.click(screen.getByRole('button', { name: 'Pronto, já digitei' }))
-      expect(await screen.findByText(/Pronto! André já entrou em PC da sala/)).toBeTruthy()
+      expect(await screen.findByRole('heading', { name: 'Acesso preparado' })).toBeTruthy()
+      expect(screen.getByText(/PC da sala já pode abrir o Kids de André/)).toBeTruthy()
       expect(screen.queryByLabelText('Código para copiar')).toBeNull()
       expect(screen.getByText('Pronto', { selector: 'li' }).getAttribute('aria-current')).toBe(
         'step',
       )
-      const closers = screen.getAllByRole('button', { name: 'Fechar' })
-      fireEvent.click(closers[closers.length - 1] as HTMLElement)
+      fireEvent.click(screen.getByRole('button', { name: 'Voltar' }))
       expect(screen.queryByRole('dialog') === null).toBe(true)
       expect(screen.getByRole('cell', { name: /PC da sala/ })).toBeTruthy()
     } finally {
@@ -388,7 +430,7 @@ describe('o painel percebe a criança que voltou a um navegador já conhecido', 
     expect(await screen.findByLabelText('Código para copiar')).toBeTruthy()
     renewed = true
     fireEvent.click(screen.getByRole('button', { name: 'Pronto, já digitei' }))
-    expect(await screen.findByText(/Pronto! André já entrou em Computador de casa/)).toBeTruthy()
+    expect(await screen.findByText(/Computador de casa já pode abrir o Kids de André/)).toBeTruthy()
     expect(screen.queryByLabelText('Código para copiar')).toBeNull()
   })
 })
@@ -441,9 +483,13 @@ describe('aparelhos com a leitura do servidor (Mesa da família, lote 3)', () =>
     await renderManager()
     fireEvent.click(screen.getByRole('button', { name: 'Autorizar aparelho' }))
     fireEvent.click(screen.getByRole('button', { name: 'Gerar código' }))
-    const link = await screen.findByRole('link', { name: 'Entrar novamente como responsável' })
+    // Mesa da família, lote 7: o link é a reserva sem JS; o clique abre o diálogo no lugar.
+    const link = await screen.findByRole('link', { name: 'Confirmar que é você' })
     expect(link.getAttribute('href')).toBe(
-      `/minha-familia/confirmar?next=${encodeURIComponent(`/minha-familia/crianca/${profileId}?aba=limites`)}`,
+      `/minha-familia/confirmar?next=${encodeURIComponent(`/minha-familia/crianca/${profileId}?aba=limites`)}&acao=autorizar-aparelho`,
     )
+    fireEvent.click(link)
+    const confirmar = await screen.findByRole('dialog', { name: 'Confirme que é você' })
+    expect(confirmar.textContent?.includes('Você pediu: autorizar um aparelho para')).toBe(true)
   })
 })

@@ -159,7 +159,9 @@ test('a leitura que falhou diz que não deu para ler e oferece tentar de novo', 
   const theo = screen.getByRole('article', { name: 'Theo' })
   expect(within(theo).queryByRole('list', { name: 'Como está' }) === null).toBe(true)
   const botoes = screen.getAllByRole('button', { name: 'Tentar de novo' })
-  expect(botoes.length).toBe(3)
+  // As decisões, a semana do Theo (desde o lote 7, a falha da parte também oferece tentar de
+  // novo), os adultos e a vaga.
+  expect(botoes.length).toBe(4)
   fireEvent.click(botoes[0] as HTMLElement)
   expect(refreshes).toBe(1)
 })

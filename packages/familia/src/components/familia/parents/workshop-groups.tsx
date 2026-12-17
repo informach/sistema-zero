@@ -7,8 +7,13 @@ import { PARENT_LIVE_BASE } from '@sistemazero/member-shell/lib/live/parent-endp
 import { Button } from '@sistemazero/ui/button'
 import { useEffect, useState } from 'react'
 import { occurrenceText } from '@/components/familia/account/subscribe/workshop-purchase-client'
+import {
+  ConfirmarLink,
+  useConfirmarQueEVoce,
+} from '@/components/familia/confirmar/confirmar-dialogo'
 import { apiSend } from '@/lib/api'
-import { conviteDeOficinaHref } from '@/lib/familia-routes'
+import { confirmarHref } from '@/lib/confirmar'
+import { conviteDeOficinaHref, FAMILIA_ROUTES } from '@/lib/familia-routes'
 import { momentText } from '@/lib/family-subscribe'
 
 type Group = LiveGroupHoldView & {
@@ -21,7 +26,8 @@ type Group = LiveGroupHoldView & {
 }
 
 const WITHDRAW_PATH = '/api/familia/conta/oficinas/turma/desistir'
-const CONFIRM_PATH = '/minha-familia/confirmar?next=%2Fminha-familia%2Foficinas'
+// A página reserva do "Confirme que é você" (sem JavaScript); com ele, o diálogo abre no lugar.
+const CONFIRM_PATH = confirmarHref(FAMILIA_ROUTES.fazerJunto, 'turma-oficina')
 
 /** O recado depois de desistir, pelo estado da devolução. */
 export function withdrawalText(view: FamilyAccountWorkshopWithdrawView): string {
@@ -63,6 +69,7 @@ export function WorkshopGroups({ viewerId }: Readonly<{ viewerId: string }>) {
   const [withdrawing, setWithdrawing] = useState<string | null>(null)
   const [message, setMessage] = useState('')
   const [reauth, setReauth] = useState(false)
+  const confirmar = useConfirmarQueEVoce()
 
   // biome-ignore lint/correctness/useExhaustiveDependencies: Cada ação relê os lugares.
   useEffect(() => {
@@ -160,9 +167,16 @@ export function WorkshopGroups({ viewerId }: Readonly<{ viewerId: string }>) {
             {message}
           </p>
           {reauth ? (
-            <Button variant="outline" onClick={() => window.location.assign(CONFIRM_PATH)}>
-              Confirmar
-            </Button>
+            <ConfirmarLink
+              href={CONFIRM_PATH}
+              className="sz-btn-outline min-h-11 px-4"
+              onAbrir={() =>
+                confirmar.pedir({ tipo: 'turma-oficina' }, () => {
+                  setMessage('')
+                  setReauth(false)
+                })
+              }
+            />
           ) : null}
         </div>
       ) : null}
@@ -305,6 +319,7 @@ export function WorkshopGroups({ viewerId }: Readonly<{ viewerId: string }>) {
           ) : null}
         </article>
       ))}
+      {confirmar.dialogo}
     </section>
   )
 }

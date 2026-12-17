@@ -2,6 +2,7 @@
 
 import { Lock } from 'lucide-react'
 import Link from 'next/link'
+import { RecursoFechado } from '@/components/familia/estados/recurso-fechado'
 import { packageLockHref } from '@/lib/package-lock'
 import { CREATIVE_TOOLS, type CreativeToolKey, type ToolLock } from '@/lib/tool-lock'
 
@@ -66,32 +67,39 @@ export function ToolNotice({
           <h1 id="ferramenta-titulo" className="sz-h1">
             {name}
           </h1>
-          <p className="sz-lead m-0">
-            {unavailable
-              ? 'Não foi possível conferir seu acesso agora. Atualize a página para tentar novamente.'
-              : readOnly
-                ? 'A sessão de suporte está em modo de consulta. A edição livre está disponível na sessão do aluno.'
-                : lockedCopy(name, lock)}
-          </p>
-          <div className="flex flex-wrap gap-3">
-            {unavailable ? (
-              <button type="button" onClick={() => window.location.reload()} className="sz-btn">
-                Tentar novamente
-              </button>
-            ) : null}
-            {locked && lock?.reason === 'plan' ? (
-              <Link
-                href={packageLockHref({ kind: 'tool', tool })}
-                prefetch={false}
-                className="sz-btn"
-              >
-                Ver o pacote da família
-              </Link>
-            ) : null}
-            <Link href="/criar" prefetch={false} className="sz-btn-outline">
-              Voltar para Criar
-            </Link>
-          </div>
+          {locked && lock?.reason === 'plan' ? (
+            // Mesa da família, lote 7: o "recurso fechado" da prancha Estados (o pacote com o
+            // preço do Core, "Ver o pacote" e a volta). A página inteira do pacote segue em /pacote.
+            <RecursoFechado
+              nivel={2}
+              titulo="Esta ferramenta faz parte do pacote da família"
+              texto={lockedCopy(name, lock)}
+              pacoteHref={packageLockHref({ kind: 'tool', tool })}
+              voltarHref="/criar"
+              voltarRotulo="Voltar para Criar"
+              className="max-w-xl"
+            />
+          ) : (
+            <>
+              <p className="sz-lead m-0">
+                {unavailable
+                  ? 'Não foi possível conferir seu acesso agora. Atualize a página para tentar novamente.'
+                  : readOnly
+                    ? 'A sessão de suporte está em modo de consulta. A edição livre está disponível na sessão do aluno.'
+                    : lockedCopy(name, lock)}
+              </p>
+              <div className="flex flex-wrap gap-3">
+                {unavailable ? (
+                  <button type="button" onClick={() => window.location.reload()} className="sz-btn">
+                    Tentar novamente
+                  </button>
+                ) : null}
+                <Link href="/criar" prefetch={false} className="sz-btn-outline">
+                  Voltar para Criar
+                </Link>
+              </div>
+            </>
+          )}
           <Link href="/aprender" prefetch={false} className="sz-link">
             Ver os cursos
           </Link>

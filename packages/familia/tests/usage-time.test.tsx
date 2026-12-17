@@ -94,7 +94,8 @@ describe('aba Limites: tempo de uso', () => {
         : Response.json({ controls: DEFAULT_PARENT_CONTROLS }),
     )
     render(<ChildLimits profileId={PERFIL} name="Gabriel" />)
-    await screen.findByText(/Não deu para ler o tempo de hoje. O limite continua valendo./)
+    await screen.findByText('Não deu para ler o tempo de hoje agora.')
+    expect(screen.getByText('O limite continua valendo.')).toBeTruthy()
     expect(screen.getByRole('switch', { name: /conversar com o Zappy/ })).toBeTruthy()
   })
 })

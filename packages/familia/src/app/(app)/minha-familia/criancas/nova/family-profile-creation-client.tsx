@@ -17,8 +17,12 @@ import { ArrowRight, Check, Loader2, TabletSmartphone } from 'lucide-react'
 import Link from 'next/link'
 import { type ReactNode, useCallback, useEffect, useId, useRef, useState } from 'react'
 import { useBandNames } from '@/components/familia/band-names-provider'
+import { useConfirmarQueEVoce } from '@/components/familia/confirmar/confirmar-dialogo'
+import { SucessoCalmo } from '@/components/familia/estados'
 import { CabecalhoDaFamilia } from '@/components/familia/minha-familia/cabecalho'
 import { apiGet } from '@/lib/api'
+import { confirmarHref } from '@/lib/confirmar'
+import { FAMILIA_ROUTES } from '@/lib/familia-routes'
 import { PRECO_DA_CRIANCA_EXTRA } from '@/lib/minha-familia'
 import { PRIMARY_ACTION, SECONDARY_ACTION } from '../../_components/parent-actions'
 import { childHref, FAMILY_PLANS_HREF, PARENT_SUPPORT_HREF } from '../../parent-routes'
@@ -324,7 +328,9 @@ export function FamilyProfileWorkspace({
       passo2: useId(),
       passo3: useId(),
     },
-    loginHref = `/minha-familia/confirmar?next=${encodeURIComponent('/minha-familia/criancas/nova')}`
+    // Mesa da família, lote 7: o "Confirme que é você" abre por cima; o link é a reserva sem JS.
+    loginHref = confirmarHref(FAMILIA_ROUTES.novaCrianca, 'cadastrar-crianca'),
+    confirmar = useConfirmarQueEVoce()
 
   const prepared = recovered
   const load = useCallback(async (signal: AbortSignal) => {
@@ -407,6 +413,17 @@ export function FamilyProfileWorkspace({
     }
   }, [])
   const guidance = familyAdmissionGuidance(admission?.failureCode ?? null)
+  // Confirmado, relê o que falhou (só leituras; o cadastro em si a pessoa pede de novo).
+  const confirmarLeitura = () =>
+    confirmar.pedir({ tipo: 'cadastrar-crianca' }, () => {
+      if (prepared) setPollRetry((value) => value + 1)
+      else void load(new AbortController().signal)
+    })
+  const confirmarVagas = () =>
+    confirmar.pedir({ tipo: 'cadastrar-crianca' }, () => {
+      const familyId = prepared?.familyId ?? family?.familyId
+      if (familyId) void refreshSources(familyId)
+    })
   useEffect(() => {
     setSource('')
     if (!family || prepared) return
@@ -503,7 +520,7 @@ export function FamilyProfileWorkspace({
 
   return (
     <MolduraDaNovaCrianca>
-      <GuardianFeedback code={error} loginHref={loginHref} />
+      <GuardianFeedback code={error} loginHref={loginHref} onConfirmar={confirmarLeitura} />
       {loading ? (
         <p className="flex items-center gap-2 text-muted-foreground">
           <Loader2 className="size-4 animate-spin" aria-hidden /> Abrindo…
@@ -511,13 +528,35 @@ export function FamilyProfileWorkspace({
       ) : prepared ? (
         <div className="max-w-3xl">
           <CartaoDaNovaCrianca titulo={`Perfil de ${prepared.label}`}>
-            <p role="status" aria-live="polite" className="text-[1.0625rem]">
-              {admission?.state === 'needs_action'
-                ? guidance.message
-                : admission
-                  ? STATE_TEXT[admission.state]
-                  : STATE_TEXT.pending}
-            </p>
+            {admission?.state === 'admitted' ? (
+              // Mesa da família, lote 7: o perfil pronto é o "sucesso calmo" (o foco vai ao título).
+              <SucessoCalmo
+                cartao={false}
+                titulo="Perfil criado"
+                texto={`${prepared.label} já pode entrar no Kids. Os limites e os aparelhos ficam na página da criança.`}
+                acoes={
+                  <Link
+                    href={childHref(prepared.profileId)}
+                    prefetch={false}
+                    className={PRIMARY_ACTION}
+                    onClick={(event) => {
+                      event.preventDefault()
+                      onOpen(prepared)
+                    }}
+                  >
+                    Abrir a página da criança
+                  </Link>
+                }
+              />
+            ) : (
+              <p role="status" aria-live="polite" className="text-[1.0625rem]">
+                {admission?.state === 'needs_action'
+                  ? guidance.message
+                  : admission
+                    ? STATE_TEXT[admission.state]
+                    : STATE_TEXT.pending}
+              </p>
+            )}
             {error && admissionNeedsFollowUp(admission?.state) ? (
               <button
                 type="button"
@@ -537,7 +576,11 @@ export function FamilyProfileWorkspace({
                 >
                   {sourcesLoading ? 'Atualizando os acessos…' : 'Atualizar acessos disponíveis'}
                 </button>
-                <GuardianFeedback code={sourcesError} loginHref={loginHref} />
+                <GuardianFeedback
+                  code={sourcesError}
+                  loginHref={loginHref}
+                  onConfirmar={confirmarVagas}
+                />
                 <ul className="flex flex-col gap-2">
                   {sources.map((item) => (
                     <li key={sourceKey(item.source)}>
@@ -572,19 +615,6 @@ export function FamilyProfileWorkspace({
                 className={`${SECONDARY_ACTION} self-start`}
               >
                 Pedir ajuda à equipe
-              </Link>
-            ) : null}
-            {admission?.state === 'admitted' ? (
-              <Link
-                href={childHref(prepared.profileId)}
-                prefetch={false}
-                className={`${PRIMARY_ACTION} self-start`}
-                onClick={(event) => {
-                  event.preventDefault()
-                  onOpen(prepared)
-                }}
-              >
-                Abrir a página da criança
               </Link>
             ) : null}
             {admission?.state === 'cancelled' ? (
@@ -813,7 +843,11 @@ export function FamilyProfileWorkspace({
                     família.
                   </p>
                 </div>
-                <GuardianFeedback code={sourcesError} loginHref={loginHref} />
+                <GuardianFeedback
+                  code={sourcesError}
+                  loginHref={loginHref}
+                  onConfirmar={confirmarVagas}
+                />
                 {sources.length ? (
                   <fieldset className="flex flex-col gap-2">
                     <legend className="sr-only">Fonte de acesso</legend>
@@ -1004,6 +1038,7 @@ export function FamilyProfileWorkspace({
           <DepoisDisso apelido={chamado} />
         </div>
       )}
+      {confirmar.dialogo}
     </MolduraDaNovaCrianca>
   )
 }

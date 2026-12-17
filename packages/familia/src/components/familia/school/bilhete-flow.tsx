@@ -2,7 +2,7 @@
 
 import type { ProfileMergeView } from '@sistemazero/core/profile-merge'
 import { sessionFetch as fetch } from '@sistemazero/member-shell/lib/session-fetch'
-import { Check, Info } from 'lucide-react'
+import { Check, ChevronDown, Info } from 'lucide-react'
 import Link from 'next/link'
 import { useEffect, useRef, useState } from 'react'
 import { ConfirmIdentityForm } from '@/app/(app)/minha-familia/confirmar/confirm-form'
@@ -45,46 +45,76 @@ interface Done {
   profileName: string | null
 }
 
-const STEPS: { step: Step; label: string }[] = [
-  { step: 1, label: 'Bilhete' },
-  { step: 2, label: 'Perfil' },
-  { step: 3, label: 'Pronto' },
-]
+/** O código só com as letras e os números, em maiúsculas, até oito (o que o campo guarda). */
+function compactCode(value: string): string {
+  return value
+    .toUpperCase()
+    .replace(/[^A-Z0-9]/g, '')
+    .slice(0, 8)
+}
 
-/** O passo de agora no topo: número, nome e estado em texto (nunca só a cor). */
-export function TicketSteps({ current }: { current: Step }) {
+/** O código como está no papel ("T4HX-9RZ2") para o pedido; incompleto, vai como está. */
+function paperCode(value: string): string {
+  const compact = compactCode(value)
+  return compact.length === 8 ? `${compact.slice(0, 4)}-${compact.slice(4)}` : compact
+}
+
+/**
+ * O código em oito caixas (prancha `Bilhete`). As caixas são só desenho (`aria-hidden`): o campo
+ * de verdade fica por cima delas, transparente, e é ele que o teclado, o colar e o leitor de tela
+ * usam. Colar "T4HX-9RZ2" passaria do `maxLength` com o traço, então o colar é tratado aqui.
+ */
+function CodigoEmCaixas({
+  value,
+  onChange,
+  invalid,
+  describedBy,
+}: {
+  value: string
+  onChange: (code: string) => void
+  invalid: boolean
+  describedBy: string
+}) {
+  const [focado, setFocado] = useState(false)
+  const atual = Math.min(value.length, 7)
   return (
-    <ol className="m-0 flex list-none flex-wrap items-center gap-x-3 gap-y-2 p-0">
-      {STEPS.map((item, index) => {
-        const done = item.step < current
-        const now = item.step === current
-        return (
-          <li key={item.step} className="flex items-center gap-3">
-            {index > 0 ? (
-              <span aria-hidden="true" className="hidden h-0.5 w-8 bg-border sm:block" />
-            ) : null}
-            <span
-              className="flex items-center gap-2 font-bold text-sm"
-              aria-current={now ? 'step' : undefined}
-            >
-              <span
-                aria-hidden="true"
-                className={cn(
-                  'flex size-8 items-center justify-center rounded-full border-2 text-sm',
-                  done && 'border-(--pen-ok-texto) bg-(--sucesso-tint) text-(--pen-ok-texto)',
-                  now && 'border-primary bg-primary text-primary-foreground',
-                  !done && !now && 'border-border text-muted-foreground',
-                )}
-              >
-                {done ? <Check className="size-4" /> : item.step}
-              </span>
-              {item.label}
-              <span className="sr-only">{done ? ' (feito)' : now ? ' (agora)' : ''}</span>
-            </span>
-          </li>
-        )
-      })}
-    </ol>
+    <div className="relative max-w-[26rem]">
+      <div aria-hidden="true" className="grid grid-cols-8 gap-1.5 sm:gap-2">
+        {Array.from({ length: 8 }, (_, index) => (
+          <span
+            // biome-ignore lint/suspicious/noArrayIndexKey: as oito caixas são fixas.
+            key={index}
+            className={cn(
+              'grid h-14 place-items-center rounded-[12px] border-[1.5px] bg-card font-black text-[1.35rem]',
+              invalid ? 'border-destructive' : 'border-input',
+              focado && index === atual && 'outline-3 outline-ring outline-offset-1',
+            )}
+          >
+            {value[index] ?? ''}
+          </span>
+        ))}
+      </div>
+      <input
+        id="bilhete-codigo"
+        name="codigo"
+        value={value}
+        maxLength={8}
+        onChange={(event) => onChange(compactCode(event.target.value))}
+        onPaste={(event) => {
+          event.preventDefault()
+          onChange(compactCode(event.clipboardData.getData('text')))
+        }}
+        onFocus={() => setFocado(true)}
+        onBlur={() => setFocado(false)}
+        autoComplete="off"
+        autoCapitalize="characters"
+        autoCorrect="off"
+        spellCheck={false}
+        aria-invalid={invalid || undefined}
+        aria-describedby={describedBy}
+        className="absolute inset-0 size-full cursor-text opacity-0"
+      />
+    </div>
   )
 }
 
@@ -102,6 +132,13 @@ export function TicketSteps({ current }: { current: Step }) {
  * perder o que foi digitado. Revisão do lote F: os filhos que não deu para ler (`profiles: null`) são
  * um estado próprio, nunca uma lista vazia (sem "assumir o perfil da escola"); a sessão que acabou
  * leva ao login com a volta ao bilhete, e o código fica guardado só nesta aba.
+ *
+ * Mesa da família, lote 7 (prancha `Bilhete`): "Passo 1 de 2" com o código desenhado em oito
+ * caixas (UM campo de verdade por cima, `maxLength` 8, que aceita colar com ou sem o traço; o
+ * leitor de tela lê o campo como sempre), o painel verde "Com o primeiro acesso, você" e o passo 2
+ * já à vista, sem nada da criança, até o bilhete conferir. No passo 2, os perfis em dois cartões
+ * ("Usar o perfil de casa de <nome>", "Sugerido" quando só um tem o mesmo nascimento) e o "O que
+ * acontece" de antes, frase por frase, dentro de "Ver o que muda".
  */
 export function BilheteFlow({
   parentName,
@@ -143,7 +180,7 @@ export function BilheteFlow({
     } catch {
       // Sem armazenamento (aba privada, bloqueio): segue sem o código guardado.
     }
-    if (found) setCode(found)
+    if (found) setCode(compactCode(found))
   }, [])
 
   useEffect(() => {
@@ -182,7 +219,7 @@ export function BilheteFlow({
     setError('')
     setCodeError('')
     setBirthError('')
-    const compact = code.replace(/[\s-]/g, '')
+    const compact = compactCode(code)
     if (compact.length !== 8) setCodeError('Digite as oito letras e números do bilhete.')
     if (!birthIso) setBirthError('Digite a data como está no cadastro da escola: dia/mês/ano.')
     if (compact.length !== 8 || !birthIso) return
@@ -191,7 +228,7 @@ export function BilheteFlow({
       const res = await fetch('/api/familia/bilhete/conferir', {
         method: 'POST',
         headers: { 'content-type': 'application/json' },
-        body: JSON.stringify({ code, birthDate: birthIso }),
+        body: JSON.stringify({ code: paperCode(code), birthDate: birthIso }),
       })
       const body = (await res.json().catch(() => null)) as Record<string, unknown> | null
       if (!res.ok) {
@@ -257,7 +294,7 @@ export function BilheteFlow({
         method: 'POST',
         headers: { 'content-type': 'application/json' },
         body: JSON.stringify({
-          code,
+          code: paperCode(code),
           birthDate: birthIso,
           mode: linking ? 'link_existing' : 'take_provisional',
           ...(linking ? { profileId: chosen } : {}),
@@ -343,44 +380,47 @@ export function BilheteFlow({
   return (
     <div className="flex flex-col gap-6">
       <LiveMessage message={live} />
-      <TicketSteps current={step} />
       {step === 1 ? (
-        <div className="grid items-start gap-6 lg:grid-cols-[minmax(0,1fr)_24rem]">
-          <form onSubmit={check} noValidate className="flex min-w-0 flex-col gap-6">
-            <div className="flex flex-col gap-2">
-              <h1 className="sz-h1">Bilhete da escola</h1>
-              <p className="sz-lead">
-                Digite o código que veio no bilhete e a data de nascimento do aluno.
-              </p>
-            </div>
-            <div className="sz-card flex flex-col gap-5 p-5 sm:p-6">
+        <div className="flex flex-col gap-7">
+          <div className="flex flex-col gap-2.5">
+            <span className="sz-tag sz-tag-ok self-start">Sistema Zero Escola</span>
+            <h1 className="sz-h1">Bilhete da escola</h1>
+            <p className="sz-lead m-0">
+              A escola mandou um bilhete com um código. Com ele, você liga a escola da criança à sua
+              conta.
+            </p>
+          </div>
+          <div className="grid items-start gap-6 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)]">
+            <form
+              onSubmit={check}
+              noValidate
+              aria-labelledby="bilhete-passo-1"
+              className="sz-card flex min-w-0 flex-col gap-5 p-5 sm:p-6"
+            >
+              <div className="flex flex-wrap items-center gap-2.5">
+                <span className="sz-tag sz-tag-marinho">Passo 1 de 2</span>
+                <h2 id="bilhete-passo-1" className="sz-h3">
+                  O código do bilhete
+                </h2>
+              </div>
               {error ? <AuthAlert tone="error">{error}</AuthAlert> : null}
               <Field
                 id="bilhete-codigo"
-                label="Código do bilhete"
-                hint="Oito letras e números, como está no papel. Pode digitar sem o traço."
+                label="Código (8 letras e números)"
+                hint="Como está no papel. Pode colar o código inteiro, com ou sem o traço."
                 error={codeError || undefined}
               >
-                <input
-                  id="bilhete-codigo"
-                  name="codigo"
+                <CodigoEmCaixas
                   value={code}
-                  onChange={(event) => setCode(event.target.value.toUpperCase().slice(0, 12))}
-                  autoComplete="off"
-                  autoCapitalize="characters"
-                  spellCheck={false}
-                  aria-invalid={Boolean(codeError) || undefined}
-                  aria-describedby={`bilhete-codigo-dica${codeError ? ' bilhete-codigo-erro' : ''}`}
-                  className={cn(
-                    inputClass(Boolean(codeError)),
-                    'font-[family-name:var(--font-display)] text-2xl tracking-[0.08em]',
-                  )}
+                  onChange={setCode}
+                  invalid={Boolean(codeError)}
+                  describedBy={`bilhete-codigo-dica${codeError ? ' bilhete-codigo-erro' : ''}`}
                 />
               </Field>
               <Field
                 id="bilhete-nascimento"
-                label="Data de nascimento do aluno"
-                hint="A mesma que a escola tem no cadastro."
+                label="Data de nascimento da criança"
+                hint="Serve só para conferir que o bilhete é desta criança."
                 error={birthError || undefined}
               >
                 <input
@@ -393,71 +433,105 @@ export function BilheteFlow({
                   autoComplete="off"
                   aria-invalid={Boolean(birthError) || undefined}
                   aria-describedby={`bilhete-nascimento-dica${birthError ? ' bilhete-nascimento-erro' : ''}`}
-                  className={inputClass(Boolean(birthError))}
+                  className={cn(inputClass(Boolean(birthError)), 'sm:max-w-60')}
                 />
               </Field>
-              <p className="flex items-start gap-3 rounded-2xl bg-(--acao-tint) px-4 py-3 text-sm">
+              <p className="m-0 flex items-start gap-3 rounded-2xl bg-(--acao-tint) px-4 py-3 text-xs">
                 <Info className="mt-0.5 size-5 shrink-0 text-(--acao-texto)" aria-hidden="true" />O
-                nome do aluno só aparece depois que os dois conferem. Assim, um bilhete perdido não
-                mostra a criança a ninguém.
+                nome da criança só aparece depois que os dois conferem. Assim, um bilhete perdido
+                não mostra a criança a ninguém.
               </p>
-            </div>
-            <div className="flex flex-wrap items-center justify-between gap-4">
-              <p className="text-muted-foreground text-sm">
-                Perdeu o bilhete? Peça outro à secretaria da escola.
+              <div className="flex flex-wrap items-center gap-x-5 gap-y-3">
+                <button
+                  type="submit"
+                  disabled={busy}
+                  aria-busy={busy || undefined}
+                  className="sz-btn min-h-12 px-6 max-sm:w-full"
+                >
+                  Conferir o bilhete
+                </button>
+                <p className="m-0 text-muted-foreground text-xs">
+                  Perdeu o bilhete? Peça outro à secretaria da escola.
+                </p>
+              </div>
+            </form>
+            <aside
+              aria-labelledby="bilhete-com-o-acesso"
+              className="flex flex-col gap-3.5 rounded-[20px] bg-(--ok-suave) p-6"
+            >
+              <h2 id="bilhete-com-o-acesso" className="sz-h3 text-(--ok)">
+                Com o primeiro acesso, você
+              </h2>
+              <ul className="m-0 flex list-none flex-col gap-3 p-0">
+                {[
+                  'Vê as atividades da escola e como a criança está indo.',
+                  'Lê os recados da professora.',
+                  'Decide o que a escola pode saber do que a criança faz em casa.',
+                ].map((item) => (
+                  <li key={item} className="flex items-start gap-3">
+                    <span aria-hidden="true" className="sz-ico bg-(--ok) text-(--pen-cartao)">
+                      <Check />
+                    </span>
+                    <span className="pt-1">{item}</span>
+                  </li>
+                ))}
+              </ul>
+              <hr className="m-0 h-px border-0 bg-(--ok) opacity-25" />
+              <p className="m-0 text-xs">
+                O que é de casa fica com a família. A escola não vê as suas perguntas, os seus
+                cursos nem os limites que você define.
               </p>
-              <button
-                type="submit"
-                disabled={busy}
-                aria-busy={busy || undefined}
-                className="sz-btn min-h-12 px-6"
-              >
-                Continuar
-              </button>
+              <p className="m-0 text-xs">
+                O acesso da escola já está pago pela escola. Ninguém precisa comprar nada.
+              </p>
+            </aside>
+          </div>
+          <section
+            aria-labelledby="bilhete-passo-2-previa"
+            className="sz-card flex flex-col gap-2 p-5 opacity-90 sm:p-6"
+          >
+            <div className="flex flex-wrap items-center gap-x-2.5 gap-y-2">
+              <span className="sz-tag sz-tag-marinho">Passo 2 de 2</span>
+              <h2 id="bilhete-passo-2-previa" className="sz-h3">
+                Qual perfil a escola deve usar
+              </h2>
             </div>
-          </form>
-          <aside className="sz-palco flex flex-col gap-4 rounded-[1.4rem] p-6">
-            <span className="sz-chip sz-chip-novo self-start">Para a família</span>
-            <h2 className="sz-h2">Com o primeiro acesso, você</h2>
-            <ul className="m-0 flex list-none flex-col gap-3 p-0">
-              {[
-                'Vê as atividades da escola e como o seu filho está indo',
-                'Lê os recados da professora',
-                'Decide o que a escola pode saber do que ele faz em casa',
-              ].map((item) => (
-                <li key={item} className="flex items-start gap-2.5">
-                  <Check className="mt-0.5 size-5 shrink-0 text-(--cta)" aria-hidden="true" />
-                  {item}
-                </li>
-              ))}
-            </ul>
-            <hr className="sz-divider" />
-            <p className="text-sm opacity-90">
-              O acesso da escola já está pago pela escola. Ninguém precisa comprar nada.
+            <p className="m-0 text-muted-foreground text-xs">
+              Aparece depois de conferir o bilhete. Se a criança já tem um perfil em casa, você
+              escolhe qual fica. Nada se junta sozinho.
             </p>
-          </aside>
+          </section>
         </div>
       ) : null}
 
       {step === 2 && checked ? (
-        <div className="grid items-start gap-6 lg:grid-cols-[minmax(0,1fr)_24rem]">
-          <div className="flex min-w-0 flex-col gap-6">
-            <div className="flex flex-col gap-2">
-              <span className="sz-chip sz-chip-acao self-start">
-                {checked.institutionName} · {checked.className}
-              </span>
-              <h1 ref={headingRef} tabIndex={-1} className="sz-h1 outline-none">
-                Bilhete de {checked.name}
-              </h1>
-              <p className="sz-lead">
-                {profiles === null
-                  ? `Para escolher o perfil de ${student}, a página precisa dos perfis da sua família.`
-                  : profiles.length === 0
-                    ? `O perfil que a escola criou para ${student} passa a fazer parte da sua família.`
-                    : matches === 1
-                      ? `Na sua família já existe um perfil que pode ser o de ${student}. Qual deles a escola deve usar?`
-                      : `Se ${student} já tem um perfil na sua família, escolha qual a escola deve usar.`}
-              </p>
+        <div className="flex flex-col gap-7">
+          <div className="flex flex-col gap-2.5">
+            <span className="sz-tag sz-tag-ok self-start">
+              {checked.institutionName} · {checked.className}
+            </span>
+            <h1 ref={headingRef} tabIndex={-1} className="sz-h1 outline-none">
+              Bilhete de {checked.name}
+            </h1>
+            <p className="sz-lead m-0">
+              {profiles === null
+                ? `Para escolher o perfil de ${student}, a página precisa dos perfis da sua família.`
+                : profiles.length === 0
+                  ? `O perfil que a escola criou para ${student} passa a fazer parte da sua família.`
+                  : matches === 1
+                    ? `Na sua família já existe um perfil que pode ser o de ${student}. Qual deles a escola deve usar?`
+                    : `Se ${student} já tem um perfil na sua família, escolha qual a escola deve usar.`}
+            </p>
+          </div>
+          <section
+            aria-labelledby="bilhete-passo-2"
+            className="sz-card flex min-w-0 flex-col gap-5 p-5 sm:p-6"
+          >
+            <div className="flex flex-wrap items-center gap-2.5">
+              <span className="sz-tag sz-tag-marinho">Passo 2 de 2</span>
+              <h2 id="bilhete-passo-2" className="sz-h3">
+                Qual perfil a escola deve usar
+              </h2>
             </div>
             {merge ? (
               <ProfileMergeFlow
@@ -471,7 +545,7 @@ export function BilheteFlow({
                 onUseSchoolProfile={takeSchoolProfile}
               />
             ) : profiles === null ? (
-              <div className="sz-card flex flex-col items-start gap-4 p-5 sm:p-6">
+              <div className="flex flex-col items-start gap-4">
                 <AuthAlert tone="error">
                   Não deu para carregar os seus filhos agora. Tente de novo.
                 </AuthAlert>
@@ -480,8 +554,8 @@ export function BilheteFlow({
                 </button>
               </div>
             ) : reauth ? (
-              <div className="sz-card flex flex-col gap-4 p-5 sm:p-6">
-                <h2 className="sz-h3">Confirme que é você</h2>
+              <div className="flex flex-col gap-4">
+                <h3 className="sz-h3">Confirme que é você</h3>
                 <p className="text-muted-foreground text-sm">
                   O primeiro acesso mexe no perfil de uma criança. Por isso pedimos a sua senha ou
                   um código no seu e-mail. O que você escolheu continua aqui.
@@ -489,7 +563,7 @@ export function BilheteFlow({
                 <ConfirmIdentityForm next="/bilhete" onConfirmed={() => void redeem()} />
               </div>
             ) : (
-              <fieldset className="sz-card m-0 flex flex-col gap-3 p-5 sm:p-6">
+              <fieldset className="m-0 flex min-w-0 flex-col gap-4 border-0 p-0">
                 <legend className="sr-only">Qual perfil a escola deve usar</legend>
                 {error ? <AuthAlert tone="error">{error}</AuthAlert> : null}
                 {schoolHasWork ? (
@@ -510,37 +584,80 @@ export function BilheteFlow({
                     </button>
                   </div>
                 ) : null}
-                {options.map((option) => (
+                <div className="grid gap-4 md:grid-cols-2">
+                  {options.map((option) => (
+                    <ProfileRadio
+                      key={option.id}
+                      id={option.id}
+                      disabled={schoolHasWork}
+                      checked={choice === option.id}
+                      onChange={setChoice}
+                      title={`Usar o perfil de casa de ${option.nickname ?? option.name}`}
+                      sugerido={option.sameBirthDate && matches === 1}
+                      text={[
+                        option.nickname ? option.name : null,
+                        option.age !== null
+                          ? `${option.age} ${option.age === 1 ? 'ano' : 'anos'}`
+                          : null,
+                        `${student} continua com um perfil só: as atividades da escola entram nele, e o que faz em casa continua só da família.`,
+                      ]
+                        .filter(Boolean)
+                        .join(' · ')}
+                      initial={(option.nickname ?? option.name).slice(0, 1).toUpperCase()}
+                    />
+                  ))}
                   <ProfileRadio
-                    key={option.id}
-                    id={option.id}
-                    disabled={schoolHasWork}
-                    checked={choice === option.id}
+                    id="novo"
+                    checked={choice === 'novo'}
                     onChange={setChoice}
-                    title={`${option.nickname ?? option.name} · perfil ${option.sameBirthDate ? `de ${student} ` : ''}na família`}
-                    text={[
-                      option.nickname ? option.name : null,
-                      option.age !== null
-                        ? `${option.age} ${option.age === 1 ? 'ano' : 'anos'}`
-                        : null,
-                      `${student} continua com um perfil só: as atividades da escola entram nele, e o que faz em casa continua só da família.`,
-                    ]
-                      .filter(Boolean)
-                      .join(' · ')}
-                    initial={(option.nickname ?? option.name).slice(0, 1).toUpperCase()}
+                    title="Continuar com o perfil da escola"
+                    text={`O perfil que a escola criou passa a fazer parte da sua família, como mais um filho. Ele passa a contar entre os filhos da sua conta.`}
+                    initial="+"
                   />
-                ))}
-                <ProfileRadio
-                  id="novo"
-                  checked={choice === 'novo'}
-                  onChange={setChoice}
-                  title={
-                    profiles.length === 0 ? `Usar o perfil da escola` : `Nenhum destes é ${student}`
-                  }
-                  text={`O perfil que a escola criou passa a fazer parte da sua família, como mais um filho. Ele passa a contar entre os filhos da sua conta.`}
-                  initial="+"
-                />
+                </div>
               </fieldset>
+            )}
+            {profiles === null || merge ? null : (
+              <details className="group rounded-2xl border border-border">
+                <summary className="flex min-h-11 cursor-pointer list-none items-center gap-2 px-4 py-2.5 font-bold [&::-webkit-details-marker]:hidden">
+                  <ChevronDown
+                    aria-hidden="true"
+                    className="size-5 shrink-0 transition-transform group-open:rotate-180 motion-reduce:transition-none"
+                  />
+                  Ver o que muda
+                </summary>
+                <section aria-labelledby="o-que-acontece" className="flex flex-col gap-3 px-4 pb-4">
+                  <h3 id="o-que-acontece" className="sz-h4">
+                    O que acontece
+                  </h3>
+                  <ul className="m-0 flex list-none flex-col gap-2.5 p-0 text-xs">
+                    {(choice === 'novo'
+                      ? [
+                          `O perfil que a escola criou passa a ser da sua família, com o que ${student} já fez para a escola`,
+                          'Você fica responsável pelo perfil. A escola não passa a mandar nele',
+                          'Ele passa a contar entre os filhos da sua conta',
+                        ]
+                      : [
+                          `${student} fica com um perfil só, na escola e em casa`,
+                          // Lote M: a frase nova só com a junção ligada; desligada, a de antes.
+                          mergeAvailable
+                            ? `O perfil que a escola criou é arquivado. Se ${student} já fez atividades nele na escola, mostramos antes o que vem dele e você decide, sem perder nada`
+                            : `O perfil que a escola criou é arquivado. Se ${student} já fez atividades nele na escola, avisamos antes e você usa o perfil da escola, para não perder nada`,
+                          'Você continua responsável pelo perfil. A escola não passa a mandar nele',
+                          'Cursos, conquistas e projetos de casa continuam como estão',
+                        ]
+                    ).map((item) => (
+                      <li key={item} className="flex items-start gap-2.5">
+                        <Check
+                          className="mt-0.5 size-4 shrink-0 text-(--pen-ok-texto)"
+                          aria-hidden="true"
+                        />
+                        {item}
+                      </li>
+                    ))}
+                  </ul>
+                </section>
+              </details>
             )}
             <div className="flex flex-wrap items-center justify-between gap-3">
               <button
@@ -574,47 +691,12 @@ export function BilheteFlow({
                 </button>
               )}
             </div>
-          </div>
-          <aside className="flex flex-col gap-4">
-            {profiles === null ? null : (
-              <section aria-labelledby="o-que-acontece" className="sz-card flex flex-col gap-3 p-5">
-                <h2 id="o-que-acontece" className="sz-h3">
-                  O que acontece
-                </h2>
-                <ul className="m-0 flex list-none flex-col gap-2.5 p-0 text-sm">
-                  {(choice === 'novo'
-                    ? [
-                        `O perfil que a escola criou passa a ser da sua família, com o que ${student} já fez para a escola`,
-                        'Você fica responsável pelo perfil. A escola não passa a mandar nele',
-                        'Ele passa a contar entre os filhos da sua conta',
-                      ]
-                    : [
-                        `${student} fica com um perfil só, na escola e em casa`,
-                        // Lote M: a frase nova só com a junção ligada; desligada, a de antes.
-                        mergeAvailable
-                          ? `O perfil que a escola criou é arquivado. Se ${student} já fez atividades nele na escola, mostramos antes o que vem dele e você decide, sem perder nada`
-                          : `O perfil que a escola criou é arquivado. Se ${student} já fez atividades nele na escola, avisamos antes e você usa o perfil da escola, para não perder nada`,
-                        'Você continua responsável pelo perfil. A escola não passa a mandar nele',
-                        'Cursos, conquistas e projetos de casa continuam como estão',
-                      ]
-                  ).map((item) => (
-                    <li key={item} className="flex items-start gap-2.5">
-                      <Check
-                        className="mt-0.5 size-4 shrink-0 text-(--pen-ok-texto)"
-                        aria-hidden="true"
-                      />
-                      {item}
-                    </li>
-                  ))}
-                </ul>
-              </section>
-            )}
-            <p className="flex items-start gap-3 rounded-2xl bg-(--acao-tint) px-4 py-3 text-sm">
-              <Info className="mt-0.5 size-5 shrink-0 text-(--acao-texto)" aria-hidden="true" />
-              Tem outro filho com bilhete da escola? Você faz o dele em seguida, com o código que
-              veio no papel dele.
-            </p>
-          </aside>
+          </section>
+          <p className="m-0 flex items-start gap-3 rounded-2xl bg-(--acao-tint) px-4 py-3 text-xs">
+            <Info className="mt-0.5 size-5 shrink-0 text-(--acao-texto)" aria-hidden="true" />
+            Tem outra criança com bilhete da escola? Você faz o acesso dela em seguida, com o código
+            que veio no papel dela.
+          </p>
         </div>
       ) : null}
 
@@ -665,6 +747,7 @@ function ProfileRadio({
   title,
   text,
   initial,
+  sugerido = false,
   disabled = false,
 }: {
   id: string
@@ -673,14 +756,16 @@ function ProfileRadio({
   title: string
   text: string
   initial: string
+  /** Só um perfil da família tem o mesmo nascimento do aluno (prancha: "Sugerido"). */
+  sugerido?: boolean
   disabled?: boolean
 }) {
   return (
     <label
       className={cn(
-        'flex items-start gap-4 rounded-2xl border-2 p-4',
+        'flex min-w-0 items-start gap-4 rounded-2xl border-2 bg-card p-4',
         disabled ? 'cursor-not-allowed opacity-60' : 'cursor-pointer',
-        checked ? 'border-primary bg-(--acao-tint)' : 'border-border',
+        checked ? 'border-(--parte-conta)' : 'border-border',
       )}
     >
       <input
@@ -690,17 +775,20 @@ function ProfileRadio({
         checked={checked}
         disabled={disabled}
         onChange={() => onChange(id)}
-        className="mt-1 size-5 shrink-0 accent-(--primary)"
+        className="mt-1 size-5 shrink-0 accent-(--parte-conta)"
       />
       <span
         aria-hidden="true"
-        className="flex size-11 shrink-0 items-center justify-center rounded-full bg-muted font-extrabold"
+        className="flex size-11 shrink-0 items-center justify-center rounded-full bg-muted font-extrabold max-sm:hidden"
       >
         {initial}
       </span>
       <span className="min-w-0 flex-1">
-        <span className="block font-bold">{title}</span>
-        <span className="mt-1 block text-muted-foreground text-sm">{text}</span>
+        <span className="flex flex-wrap items-center gap-x-2.5 gap-y-1">
+          <span className="font-bold">{title}</span>
+          {sugerido ? <span className="sz-tag sz-tag-azul">Sugerido</span> : null}
+        </span>
+        <span className="mt-1 block text-muted-foreground text-xs">{text}</span>
       </span>
     </label>
   )

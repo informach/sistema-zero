@@ -194,6 +194,12 @@ describe('a tela do percurso', () => {
     expect(patch?.path).toBe('/api/members/courses/telas-em-casa/next-step/idea')
     expect(patch?.body).toEqual({ done: true })
     expect(screen.getByRole('button', { name: 'Desfazer: ideia de Telas em casa' })).toBeTruthy()
+    // O aviso de salvo tem o seu "Desfazer" (8 s), que grava a volta.
+    fireEvent.click(screen.getByRole('button', { name: 'Desfazer' }))
+    await waitFor(() =>
+      expect(calls.filter((call) => call.method === 'PATCH').length === 2).toBe(true),
+    )
+    expect(calls.filter((call) => call.method === 'PATCH')[1]?.body).toEqual({ done: false })
     // Ranking: desligado para quem nunca escolheu, e a tela diz por quê.
     const chave = await screen.findByRole('switch')
     await waitFor(() => expect(chave.getAttribute('aria-checked')).toBe('false'))

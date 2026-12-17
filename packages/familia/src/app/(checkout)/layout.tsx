@@ -1,8 +1,8 @@
-import { ImpersonationBanner } from '@sistemazero/member-shell/components/impersonation-banner'
 import { learnerIdentity } from '@sistemazero/member-shell/lib/learner-identity'
 import { parentSessionOf } from '@sistemazero/member-shell/lib/parent-session'
 import { redirect } from 'next/navigation'
 import { PreferenciasDeUsoNoHtml } from '@/components/familia/account/como-prefiro-usar'
+import { FaixaDaEquipe } from '@/components/familia/estados/faixa-da-equipe'
 import { FamilyLockListener } from '@/components/familia/parents/family-lock-listener'
 import { actorLabel } from '@/lib/act'
 import { isOwnAdultAccountSession } from '@/server/own-account'
@@ -28,11 +28,11 @@ export default async function CheckoutLayout({ children }: { children: React.Rea
   return (
     <div className="sz-app flex min-h-screen flex-col bg-background">
       {session.act ? (
-        <ImpersonationBanner
+        <FaixaDaEquipe
+          primeiroNome={session.firstName || null}
           studentName={`${session.firstName} ${session.lastName}`.trim() || session.email}
           actorName={actorLabel(session.act)}
           mode={session.act.mode}
-          readonlyNote="Nada muda na conta sem a pessoa."
         />
       ) : null}
       {parent ? <meta name="sz-session" content={parent.sessionId} /> : null}

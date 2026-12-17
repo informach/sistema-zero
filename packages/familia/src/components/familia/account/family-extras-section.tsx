@@ -9,6 +9,7 @@ import { Button } from '@sistemazero/ui/button'
 import { Dialog } from '@sistemazero/ui/dialog'
 import { useCallback, useEffect, useState } from 'react'
 import { toast } from 'sonner'
+import { useConfirmarQueEVoce } from '@/components/familia/confirmar/confirmar-dialogo'
 import { NaoDeuParaLer } from '@/components/familia/crianca/partes'
 import { apiGet, apiSend } from '@/lib/api'
 import { cn } from '@/lib/cn'
@@ -21,8 +22,6 @@ import {
 } from '@/lib/family-extras'
 import { EMPTY_PAYER, type PayerForm } from '@/lib/family-subscribe'
 import { IncluirCriancaExtra } from './compras/incluir-crianca-extra'
-
-const CONFIRM_PATH = '/minha-familia/confirmar?next=%2Fconta%2Fcompras'
 
 const TONE: Record<'ok' | 'aviso' | 'neutro', string> = {
   ok: 'sz-tag sz-tag-ok',
@@ -47,12 +46,18 @@ type Loaded =
  * renovação e mantém o período pago). Some quando a conta não cuida da cobrança ou não há extra.
  * Retirar mexe na cobrança: o servidor pede login recente e a tela leva ao "Confirme que é você".
  */
-export function FamilyExtrasSection({
-  viewerId,
-  podeIncluir = false,
-  initialPayer = EMPTY_PAYER,
-  pedidoInicial = null,
-}: {
+export function FamilyExtrasSection(props: SecaoDasExtrasProps) {
+  // O diálogo fica fora da seção: ela some sem extra e enquanto relê.
+  const confirmar = useConfirmarQueEVoce()
+  return (
+    <>
+      <SecaoDasExtras {...props} pedirConfirmacao={confirmar.pedir} />
+      {confirmar.dialogo}
+    </>
+  )
+}
+
+type SecaoDasExtrasProps = {
   viewerId: string
   /**
    * Mesa da família, lote 6: há assinatura da família vigente e esta conta paga. Com ele, a seção
@@ -62,6 +67,16 @@ export function FamilyExtrasSection({
   initialPayer?: PayerForm
   /** `?pedido=` de uma criança extra já pedida: a seção abre no andamento. */
   pedidoInicial?: string | null
+}
+
+function SecaoDasExtras({
+  viewerId,
+  podeIncluir = false,
+  initialPayer = EMPTY_PAYER,
+  pedidoInicial = null,
+  pedirConfirmacao,
+}: SecaoDasExtrasProps & {
+  pedirConfirmacao: ReturnType<typeof useConfirmarQueEVoce>['pedir']
 }) {
   const [state, setState] = useState<Loaded>({ kind: 'loading' })
   const [incluindo, setIncluindo] = useState(pedidoInicial !== null)
@@ -101,7 +116,11 @@ export function FamilyExtrasSection({
         error && typeof error === 'object' && 'message' in error ? String(error.message) : null
       if (code === 'PARENT_REAUTH_REQUIRED')
         toast.error(leaveErrorMessage(code, message), {
-          action: { label: 'Confirmar', onClick: () => window.location.assign(CONFIRM_PATH) },
+          // Mesa da família, lote 7: o "Confirme que é você" abre aqui mesmo; depois, pede de novo.
+          action: {
+            label: 'Confirmar que é você',
+            onClick: () => pedirConfirmacao({ tipo: 'retirar-extra' }),
+          },
         })
       else toast.error(leaveErrorMessage(code, message))
     } finally {

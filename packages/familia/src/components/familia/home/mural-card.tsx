@@ -1,4 +1,5 @@
 import Link from 'next/link'
+import { FalhaParcial } from '@/components/familia/estados/falha-parcial'
 import { FAMILIA_ROUTES } from '@/lib/familia-routes'
 import type { HomeData } from '@/lib/home-data'
 import { desdeDia } from '@/lib/inicio'
@@ -26,12 +27,11 @@ export function MuralCard({ mural, now }: { mural: NonNullable<HomeData['mural']
           <span className="text-[0.85rem] text-muted-foreground">
             Acesso fechado para esta conta
           </span>
-        ) : !lido ? (
-          <span className="sz-tag sz-tag-erro">Não deu para ler agora</span>
-        ) : lido.novos === 0 ? (
+        ) : !lido ? null : lido.novos === 0 ? (
           <span className="text-[0.85rem] text-muted-foreground">Nada novo</span>
         ) : null}
       </div>
+      {mural.state === 'falhou' ? <FalhaParcial parte="os jogos novos" compacta /> : null}
       {lido && lido.novos > 0 ? (
         <p className="text-[0.85rem]">
           <b>

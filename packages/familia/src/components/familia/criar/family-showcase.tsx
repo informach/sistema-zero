@@ -4,6 +4,7 @@ import type { ReactNode } from 'react'
 import { childHref } from '@/app/(app)/minha-familia/parent-routes'
 import { MuralDaFamilia, type RemixDaFamilia } from '@/components/familia/community/mural-familia'
 import { NaoDeuParaLer } from '@/components/familia/crianca/partes'
+import { FalhaParcial } from '@/components/familia/estados/falha-parcial'
 import { cn } from '@/lib/cn'
 import { FAMILIA_ROUTES } from '@/lib/familia-routes'
 import {
@@ -108,10 +109,7 @@ export function FamilyShowcase({
               Não consegui carregar agora. Os jogos da família voltam logo.
             </NaoDeuParaLer>
           ) : (
-            <p className="m-0 flex flex-wrap items-center gap-2">
-              <span className="sz-tag sz-tag-erro">Não deu para ler agora</span>
-              <span>Não consegui carregar agora.</span>
-            </p>
+            <FalhaParcial tentar={false}>Não consegui carregar agora.</FalhaParcial>
           )}
         </div>
         {rodape}

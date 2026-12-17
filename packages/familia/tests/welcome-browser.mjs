@@ -6,6 +6,7 @@ import { runFamiliaComponentBrowser } from './fixtures/familia-component-browser
 // conferido antes do envio com a mesma régua do Auth; a resposta "para quem é" é opcional e decide
 // o próximo passo. Transporte controlado: a gravação é do Auth (`tests/welcome.test.ts`).
 const posts = []
+const prefs = []
 
 await runFamiliaComponentBrowser(
   {
@@ -31,18 +32,26 @@ await runFamiliaComponentBrowser(
           )
         return send({ ok: true, next: '/minha-familia/criancas/nova' })
       }
+      // Lote 7: o passo 3 lê as preferências da conta e grava só o que mudou.
+      if (url.pathname === '/api/members/preferences') {
+        if (request.method === 'GET') return send({ platform: { version: 1 } })
+        let raw = ''
+        for await (const chunk of request) raw += chunk
+        prefs.push(JSON.parse(raw))
+        return send({ platform: { version: 1, ...JSON.parse(raw).platform } })
+      }
       return send({ error: { code: 'NOT_FOUND' } }, 404)
     },
   },
   async ({ page, origin, artifacts, assertFonts }) => {
     await page.setViewportSize({ width: 1280, height: 900 })
     await page.goto(`${origin}/boas-vindas`)
-    await page.getByRole('heading', { name: 'Boas-vindas, Mariana!' }).waitFor()
+    await page.getByRole('heading', { name: 'Boas-vindas!' }).waitFor()
     await assertFonts()
     await page.screenshot({ path: join(artifacts, 'boas-vindas-1280.png'), fullPage: true })
 
     // Sem apelido: o erro fica preso ao campo e nada vai ao servidor.
-    await page.getByRole('button', { name: 'Continuar' }).click()
+    await page.getByRole('button', { name: 'Começar' }).click()
     const nickname = page.getByLabel('Apelido público')
     assert.equal(await nickname.getAttribute('aria-invalid'), 'true')
     assert.equal(await nickname.evaluate((el) => el === document.activeElement), true)
@@ -50,12 +59,16 @@ await runFamiliaComponentBrowser(
 
     // Nome completo como apelido: a mesma frase do Auth aparece no campo, antes do envio.
     await nickname.fill('mariana costa')
-    await page.getByRole('button', { name: 'Continuar' }).click()
+    await page.getByRole('button', { name: 'Começar' }).click()
     await page.getByText('Escolha um apelido diferente do seu nome completo.').waitFor()
     assert.equal(posts.length, 0, 'a régua local já barra o nome completo')
 
     await nickname.fill('Lua Criadora')
     assert.equal(await nickname.getAttribute('aria-invalid'), null, 'o erro sai ao corrigir')
+    await page.getByText('Disponível. É assim que os outros adultos vão ver você.').waitFor()
+    // Lote 7, passo 3: "Texto maior" vale na hora (o <html> ganha a marca).
+    await page.getByRole('switch', { name: 'Texto maior' }).click()
+    assert.equal(await page.evaluate(() => document.documentElement.dataset.szTextoMaior), 'true')
     await page.getByText('Acompanhar uma criança', { exact: true }).click()
     assert.equal(
       await page.getByRole('checkbox', { name: /Acompanhar uma criança/ }).isChecked(),
@@ -72,8 +85,9 @@ await runFamiliaComponentBrowser(
 
     await Promise.all([
       page.waitForURL((url) => url.pathname === '/minha-familia/criancas/nova'),
-      page.getByRole('button', { name: 'Continuar' }).click(),
+      page.getByRole('button', { name: 'Começar' }).click(),
     ])
+    assert.deepEqual(prefs, [{ platform: { version: 1, largeText: true } }])
     assert.equal(posts.length, 1)
     const [sent] = posts
     assert.equal(sent.nickname, 'Lua Criadora')

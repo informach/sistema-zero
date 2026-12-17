@@ -117,8 +117,10 @@ describe('Compras: a assinatura da família', () => {
     const dialog = await screen.findByRole('dialog')
     expect(within(dialog).getByText(/Os adultos da família recebem o aviso\./)).toBeTruthy()
     fireEvent.click(within(dialog).getByRole('button', { name: 'Pausar' }))
-    const confirmar = await screen.findByRole('link', { name: 'Confirmar que sou eu' })
-    expect(confirmar.getAttribute('href')).toBe('/minha-familia/confirmar?next=%2Fconta%2Fcompras')
+    const confirmar = await screen.findByRole('link', { name: 'Confirmar que é você' })
+    expect(confirmar.getAttribute('href')).toBe(
+      '/minha-familia/confirmar?next=%2Fconta%2Fcompras&acao=mudar-assinatura',
+    )
     expect(calls.find((call) => call.method === 'POST')).toEqual({
       path: `/api/payments/my/family-subscriptions/${pacote.id}/pause`,
       method: 'POST',
@@ -185,8 +187,8 @@ describe('Compras: a assinatura da família', () => {
         Response.json({ error: { code: 'X' } }, { status: 503 }),
     })
     render(<SubscriptionsSection lerFamilia />)
-    expect(await screen.findByText('Não foi possível consultar suas assinaturas.')).toBeTruthy()
-    expect(screen.getByRole('button', { name: 'Atualizar assinaturas' })).toBeTruthy()
+    expect(await screen.findByText('Não deu para ler as suas assinaturas agora.')).toBeTruthy()
+    expect(screen.getByRole('button', { name: 'Tentar de novo' })).toBeTruthy()
   })
 })
 
@@ -308,7 +310,15 @@ describe('Compras: incluir uma criança extra', () => {
     })
     render(<FamilyExtrasSection viewerId={viewer} podeIncluir />)
     fireEvent.click(await screen.findByRole('button', { name: 'Incluir uma criança extra' }))
-    const link = await screen.findByRole('link', { name: 'Confirmar que sou eu' })
-    expect(link.getAttribute('href')).toBe('/minha-familia/confirmar?next=%2Fconta%2Fcompras')
+    const link = await screen.findByRole('link', { name: 'Confirmar que é você' })
+    expect(link.getAttribute('href')).toBe(
+      '/minha-familia/confirmar?next=%2Fconta%2Fcompras&acao=incluir-extra',
+    )
+    // Mesa da família, lote 7: o clique abre o "Confirme que é você" por cima da tela.
+    fireEvent.click(link)
+    const dialogo = await screen.findByRole('dialog', { name: 'Confirme que é você' })
+    expect(
+      dialogo.textContent?.includes('Você pediu: incluir uma criança extra na mensalidade.'),
+    ).toBe(true)
   })
 })

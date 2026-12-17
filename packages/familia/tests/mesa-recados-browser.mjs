@@ -231,7 +231,7 @@ await runFamiliaComponentBrowser(
           await cartao.getByRole('button', { name: 'Cancelar o pedido' }).waitFor()
           assert.equal(await lista.getByText('Preciso de ajuda · Sofia').count(), 2)
         }
-        if (nome === 'lista-vazia') await main.getByText('Nenhum recado ainda.').waitFor()
+        if (nome === 'lista-vazia') await main.getByText('Ainda não há recados.').waitFor()
         if (nome === 'lista-falha') {
           await main.getByText('As suas conversas com a equipe não vieram.').waitFor()
           await main.getByText('As conversas de Sofia não vieram.').waitFor()

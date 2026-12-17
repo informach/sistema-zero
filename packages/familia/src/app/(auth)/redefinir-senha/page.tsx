@@ -20,12 +20,12 @@ export default async function ResetPasswordPage({
         token ? (
           <AuthAside
             label="Os próximos passos"
-            kicker="Primeiro acesso"
-            title="Boas-vindas à comunidade"
+            kicker="Sistema Zero Família"
+            title="Boas-vindas ao Sistema Zero Família."
             lead="Em três passos você chega à sua primeira aula."
             items={[
               { title: 'Crie a senha', text: 'nesta página.' },
-              { title: 'Entre', text: 'com o e-mail da compra e a senha.' },
+              { title: 'Entre', text: 'com o seu e-mail e a senha.' },
               {
                 text: (
                   <>
