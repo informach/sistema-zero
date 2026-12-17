@@ -22,6 +22,11 @@ import { activityErrorMessage, activityRequest } from '@/lib/activity-library'
 
 type Question = ActivityAssessmentResultsRevision['questions'][number]
 
+const groupKey = (item: ActivityAssessmentResultsRevision) =>
+  item.variantNumber ? `${item.revisionNumber}.${item.variantNumber}` : String(item.revisionNumber)
+const groupName = (item: ActivityAssessmentResultsRevision) =>
+  `Revisão ${item.revisionNumber}${item.variantNumber ? ` · Variante ${item.variantNumber}` : ''}`
+
 const decimal = new Intl.NumberFormat('pt-BR', { maximumFractionDigits: 1 })
 
 /** "62%"; sem medição, "—". */
@@ -73,7 +78,7 @@ export function themeLabel(question: Pick<Question, 'theme' | 'lesson'>) {
 export function AssessmentResultsPanel({ activityId }: { activityId: string }) {
   const [results, setResults] = useState<ActivityAssessmentResults | null>(null)
   const [failure, setFailure] = useState<string | null>(null)
-  const [chosen, setChosen] = useState<number | null>(null)
+  const [chosen, setChosen] = useState<string | null>(null)
   const selectId = useId()
 
   useEffect(() => {
@@ -100,15 +105,15 @@ export function AssessmentResultsPanel({ activityId }: { activityId: string }) {
   }, [activityId])
 
   const revisions = results?.revisions ?? []
-  const revision = revisions.find((item) => item.revisionNumber === chosen) ?? revisions[0] ?? null
+  const revision = revisions.find((item) => groupKey(item) === chosen) ?? revisions[0] ?? null
 
   return (
     <Card>
       <CardHeader>
         <CardTitle>Resultado do simulado</CardTitle>
         <CardDescription>
-          Números somados de todas as entregas encerradas, sem identificar ninguém. O tempo vem do
-          aparelho da criança.
+          Até 2.000 entregas encerradas mais recentes por revisão, separadas por variante, sem
+          identificar ninguém. O tempo vem do aparelho da criança.
         </CardDescription>
       </CardHeader>
       <CardContent className="space-y-4 text-sm">
@@ -128,18 +133,18 @@ export function AssessmentResultsPanel({ activityId }: { activityId: string }) {
               <Field label="Revisão" htmlFor={selectId} className="max-w-xs">
                 <Select
                   id={selectId}
-                  value={String(revision.revisionNumber)}
-                  onChange={(event) => setChosen(Number(event.target.value))}
+                  value={groupKey(revision)}
+                  onChange={(event) => setChosen(event.target.value)}
                 >
-                  {revisions.map((item, index) => (
-                    <option key={item.revisionNumber} value={item.revisionNumber}>
-                      {`Revisão ${item.revisionNumber}${index === 0 ? ' (mais nova)' : ''}`}
+                  {revisions.map((item) => (
+                    <option key={groupKey(item)} value={groupKey(item)}>
+                      {`${groupName(item)}${item.revisionNumber === revisions[0]?.revisionNumber ? ' (mais nova)' : ''}`}
                     </option>
                   ))}
                 </Select>
               </Field>
             ) : (
-              <p className="text-muted-foreground">Revisão {revision.revisionNumber}</p>
+              <p className="text-muted-foreground">{groupName(revision)}</p>
             )}
             <dl className="grid gap-3 sm:grid-cols-3">
               <div>

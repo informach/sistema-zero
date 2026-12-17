@@ -40,6 +40,7 @@ const DeliveryRowSchema = z.object({
 
 /** As questões da variante na revisão fixada (imutável), na ordem das etapas interativas. */
 const TemplateRowSchema = z.object({
+  variantNumber: z.number().int().positive().nullable(),
   revisionId: z.string(),
   variantId: z.string(),
   steps: z.array(
@@ -134,6 +135,8 @@ export class DrizzleActivityAssessmentResultsRepository
         const templates = Array.from(
           await tx.execute<Record<string, unknown>>(sql`
             select r.id::text as "revisionId",chosen.v->>'id' as "variantId",
+              case when jsonb_array_length(r.content->'variants') > 1
+                then chosen.ord::integer end as "variantNumber",
               coalesce((select jsonb_agg(jsonb_build_object(
                 'stepId',t.step->>'id',
                 'title',coalesce(t.step->>'title',''),
@@ -154,7 +157,7 @@ export class DrizzleActivityAssessmentResultsRepository
               from jsonb_array_elements(chosen.v->'steps') with ordinality t(step,ord)
               where t.step->'workspace'->>'kind'='interactive'),'[]'::jsonb) as steps
             from members.activity_revisions r
-            cross join lateral jsonb_array_elements(r.content->'variants') chosen(v)
+            cross join lateral jsonb_array_elements(r.content->'variants') with ordinality chosen(v,ord)
             where r.activity_id=${activityId}::uuid
               and r.id in (${sql.join(
                 revisionIds.map((id) => sql`${id}::uuid`),
@@ -166,7 +169,7 @@ export class DrizzleActivityAssessmentResultsRepository
       { isolationLevel: 'repeatable read', accessMode: 'read only' },
     )
     const steps = new Map(
-      templates.map((row) => [`${row.revisionId}:${row.variantId}`, row.steps] as const),
+      templates.map((row) => [`${row.revisionId}:${row.variantId}`, row] as const),
     )
     return deliveries.flatMap((row) => {
       const template = steps.get(`${row.revisionId}:${row.variantId}`)
@@ -179,7 +182,8 @@ export class DrizzleActivityAssessmentResultsRepository
           revisionNumber: row.revisionNumber,
           state: row.state,
           mode: row.mode,
-          steps: assessmentStepFacts(template, responses),
+          ...(template.variantNumber === null ? {} : { variantNumber: template.variantNumber }),
+          steps: assessmentStepFacts(template.steps, responses),
         },
       ]
     })

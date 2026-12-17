@@ -123,7 +123,7 @@ test('mostra a revisão mais nova: entregas, média, trechos e a tabela por ques
     expect(text.includes('Trecho 1: cerca de 9 min')).toBe(true)
     expect(
       text.includes(
-        'Números somados de todas as entregas encerradas, sem identificar ninguém. O tempo vem do aparelho da criança.',
+        'Até 2.000 entregas encerradas mais recentes por revisão, separadas por variante, sem identificar ninguém. O tempo vem do aparelho da criança.',
       ),
     ).toBe(true)
     expect(rows(container)).toEqual([
@@ -139,6 +139,27 @@ test('mostra a revisão mais nova: entregas, média, trechos e a tabela por ques
       select.dispatchEvent(new Event('change', { bubbles: true }))
     })
     expect(rows(container)[0]?.[1]).toBe('Antiga')
+  } finally {
+    await cleanup()
+  }
+})
+
+test('permite escolher outra prova da mesma revisão sem misturar as questões', async () => {
+  const { container, cleanup } = await mount({
+    revisions: [
+      { ...revision(7, [question(1, { theme: 'Medidas' })]), variantNumber: 1 },
+      { ...revision(7, [question(1, { theme: 'Frações' })]), variantNumber: 2 },
+    ],
+  })
+  try {
+    const select = container.querySelector('select')!
+    expect(select.options[1]?.textContent).toContain('Revisão 7 · Variante 2')
+    expect(rows(container)[0]?.[1]).toBe('Medidas')
+    await act(async () => {
+      select.selectedIndex = 1
+      select.dispatchEvent(new Event('change', { bubbles: true }))
+    })
+    expect(rows(container)[0]?.[1]).toBe('Frações')
   } finally {
     await cleanup()
   }
