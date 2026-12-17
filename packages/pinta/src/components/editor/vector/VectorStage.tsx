@@ -43,7 +43,12 @@ import {
 } from '../../../vector/gradient'
 import { gridSpacingFor, snapPoint, snapValue } from '../../../vector/grid'
 import { clampGuidePos, type GuideAxis, type StageGuide } from '../../../vector/guides'
-import { hitMovableShapeAt, shapeHitAt } from '../../../vector/hitTest'
+import {
+  hitClosedShapeInteriorAt,
+  hitMovableShapeAt,
+  isClosedShape,
+  shapeHitAt,
+} from '../../../vector/hitTest'
 import {
   clearImageSampleCache,
   type ImageSample,
@@ -1071,11 +1076,18 @@ export function VectorStage({
         eraseAt(at)
         return
       }
-      const hit = hitMovableShapeAt(reachableShapes(), at, 6 / zoom)
+      // Nas faixas (17/12/2026) as formas nascem só com o contorno: tocar no MIOLO vazio de uma
+      // forma fechada também a alcança (depois do toque de sempre, que acha o que está dentro).
+      const hit =
+        hitMovableShapeAt(reachableShapes(), at, 6 / zoom) ??
+        (faiscaLayout ? hitClosedShapeInteriorAt(reachableShapes(), at) : null)
       if (!hit) return
       const color = typeof style.fill === 'string' ? style.fill : null
       // A figura (imagem importada) não tem tinta para trocar.
       if (!color || color === 'none' || hit.type === 'image') return
+      // Nas faixas, a forma fechada sem cor ganha o miolo (tocada no meio ou no fio); o traço do
+      // pincel e a linha seguem pintando o fio.
+      const encheMiolo = faiscaLayout && hit.fill === 'none' && isClosedShape(hit)
       commitShapes(
         currentShapes().map((shape) => {
           if (shape.id !== hit.id) return shape
@@ -1085,6 +1097,7 @@ export function VectorStage({
               ...shape,
               stroke: { ...(shape.stroke ?? { width: style.stroke?.width ?? 2 }), color },
             } as VectorShape
+          if (encheMiolo) return { ...shape, fill: color } as VectorShape
           // O traço do pincel e a linha não têm miolo: o Balde pinta o fio.
           return shape.fill === 'none' && shape.stroke
             ? { ...shape, stroke: { ...shape.stroke, color } }
@@ -1101,7 +1114,11 @@ export function VectorStage({
       // traço, de um círculo sem cor ou de uma polilinha abre o laço, e a
       // trancada nunca bloqueia a forma livre embaixo dela. Folga pequena (4px):
       // grande demais e o laço que começa PERTO de uma forma viraria mover.
-      const hit = hitMovableShapeAt(currentShapes(), at, 4 / zoom)
+      // Nas faixas, o miolo vazio de uma forma fechada também a escolhe (17/12/2026: as formas
+      // nascem só com o contorno); só quando nada foi tocado pela régua de sempre.
+      const hit =
+        hitMovableShapeAt(currentShapes(), at, 4 / zoom) ??
+        (faiscaLayout ? hitClosedShapeInteriorAt(currentShapes(), at) : null)
       if (hit) {
         startMoveGesture(hit, event, at)
         return

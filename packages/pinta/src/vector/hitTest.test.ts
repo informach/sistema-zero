@@ -1,6 +1,12 @@
 import { describe, expect, it } from 'bun:test'
 import { shapeBounds } from './geometry'
-import { hitMovableShapeAt, shapeHitAt } from './hitTest'
+import {
+  closedInteriorHitAt,
+  hitClosedShapeInteriorAt,
+  hitMovableShapeAt,
+  isClosedShape,
+  shapeHitAt,
+} from './hitTest'
 import type { Vec2, VectorShape } from './model'
 
 type Rect = Extract<VectorShape, { type: 'rect' }>
@@ -245,5 +251,78 @@ describe('hitMovableShapeAt: máscara geométrica', () => {
     expect(hitMovableShapeAt([content, source], { x: 50, y: 50 })?.id).toBe('rosto')
     expect(hitMovableShapeAt([content, source], { x: 10, y: 10 })).toBeNull()
     expect(hitMovableShapeAt([source], { x: 50, y: 50 })).toBe(source)
+  })
+})
+
+describe('o miolo das formas fechadas (as formas das faixas nascem só com o contorno)', () => {
+  const vazio = { fill: 'none', stroke: { color: '#000000', width: 4 } } as const
+  const quadrado = rect('q', [10, 10, 80, 80], vazio)
+  const bola = {
+    id: 'b',
+    type: 'ellipse',
+    cx: 50,
+    cy: 50,
+    rx: 40,
+    ry: 20,
+    ...BASE,
+    ...vazio,
+  } as VectorShape
+  const triangulo = {
+    id: 't',
+    type: 'polygon',
+    points: [
+      { x: 50, y: 0 },
+      { x: 100, y: 100 },
+      { x: 0, y: 100 },
+    ],
+    ...BASE,
+    ...vazio,
+  } as VectorShape
+  const coracao = stroke('c', 'M 10 10 L 90 10 L 90 90 L 10 90 Z')
+  const traco = stroke('s', 'M 10 10 L 90 10 L 90 90 L 10 90')
+
+  it('acerta o meio do quadrado, da elipse, do polígono e do caminho fechado vazios', () => {
+    expect(closedInteriorHitAt(quadrado, { x: 50, y: 50 })).toBe(true)
+    expect(closedInteriorHitAt(bola, { x: 50, y: 50 })).toBe(true)
+    expect(closedInteriorHitAt(triangulo, { x: 50, y: 70 })).toBe(true)
+    expect(closedInteriorHitAt(coracao, { x: 50, y: 50 })).toBe(true)
+  })
+
+  it('erra fora delas, inclusive dentro da caixa da elipse e do triângulo', () => {
+    expect(closedInteriorHitAt(quadrado, { x: 95, y: 50 })).toBe(false)
+    expect(closedInteriorHitAt(bola, { x: 12, y: 32 })).toBe(false)
+    expect(closedInteriorHitAt(triangulo, { x: 5, y: 10 })).toBe(false)
+  })
+
+  it('o traço aberto e a linha não têm miolo', () => {
+    expect(isClosedShape(traco)).toBe(false)
+    expect(closedInteriorHitAt(traco, { x: 50, y: 50 })).toBe(false)
+    const linha = {
+      id: 'l',
+      type: 'line',
+      x1: 0,
+      y1: 0,
+      x2: 100,
+      y2: 100,
+      ...BASE,
+      ...vazio,
+    } as VectorShape
+    expect(isClosedShape(linha)).toBe(false)
+    expect(closedInteriorHitAt(linha, { x: 50, y: 50 })).toBe(false)
+    expect(isClosedShape(coracao)).toBe(true)
+  })
+
+  it('a varredura pega a de cima e pula a escondida e a trancada', () => {
+    const dentro = rect('dentro', [30, 30, 40, 40], vazio)
+    expect(hitClosedShapeInteriorAt([quadrado, dentro], { x: 50, y: 50 })?.id).toBe('dentro')
+    expect(hitClosedShapeInteriorAt([quadrado, dentro], { x: 20, y: 20 })?.id).toBe('q')
+    expect(
+      hitClosedShapeInteriorAt([quadrado, { ...dentro, hidden: true }], { x: 50, y: 50 })?.id,
+    ).toBe('q')
+    expect(
+      hitClosedShapeInteriorAt([quadrado, { ...dentro, locked: true }], { x: 50, y: 50 })?.id,
+    ).toBe('q')
+    // O toque de sempre segue sem achar o miolo vazio (o editor comum não muda).
+    expect(hitMovableShapeAt([quadrado], { x: 50, y: 50 })).toBeNull()
   })
 })

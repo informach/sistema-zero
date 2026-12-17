@@ -17,13 +17,21 @@ describe('as formas e as peças da Faísca', () => {
       const shape = construirForma(forma, FOLHA, '#ff5a4e')
       // A gravação descarta forma malformada em silêncio: a forma precisa voltar IGUAL.
       expect(sanitizeVectorShape(structuredClone(shape))).toEqual(shape)
-      expect(shape.fill).toBe('#ff5a4e')
+      // Só o contorno, na cor pedida (17/12/2026): quem enche é o Balde.
+      expect(shape.fill).toBe('none')
+      expect(shape.stroke?.color).toBe('#ff5a4e')
       if (shape.type === 'path') expect(parsePathD(shape.d) !== null).toBe(true)
       const box = shapeBounds(shape)
       expect(box.x >= 0 && box.y >= 0).toBe(true)
       expect(box.x + box.width <= FOLHA.width && box.y + box.height <= FOLHA.height).toBe(true)
     })
   }
+
+  test('o quadrado nasce com os cantos retos', () => {
+    const shape = construirForma('quadrado', FOLHA, '#ff5a4e')
+    expect(shape.type === 'rect' ? shape.rx : -1).toBe(0)
+    expect(shape.type === 'rect' ? shape.corners : 'x').toBe(undefined)
+  })
 
   for (const peca of FAISCA_PECAS) {
     test(`a peça ${peca} passa pelo sanitize e nasce num grupo só`, () => {

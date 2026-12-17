@@ -61,6 +61,7 @@ import type { RGBAImage } from '../../import/quantize'
 import { retainedRecoveryHelpReport } from '../../state/recoveryHelpReport'
 import { isRegionalGalleryCard, type PintaGalleryEntry } from '../../state/regionGalleryIndex'
 import { usePintaApp, usePintaGallery } from '../appContext'
+import { FaiscaOuvir } from '../editor/faisca/FaiscaZappy'
 import { HostBackLink, HostCloudStatus, HostMenuButton, usePintaHostChrome } from '../hostChrome'
 import { Button } from '../ui/Button'
 import { Dialog } from '../ui/Dialog'
@@ -178,6 +179,9 @@ function suggestName(role: NewAssetRole, taken: ReadonlySet<string>): string {
   }
   return ''
 }
+
+/** O quadro do personagem do "Desenhar" da Faísca: o maior quadro vetorial (`VECTOR_SPRITE_SIZES`). */
+export const FAISCA_CHARACTER_SIZE = 128
 
 /** A folha nova do "Desenhar": o tamanho do responsável, se ele cabe no cenário vetorial. */
 const DEFAULT_NEW_DRAWING = { width: 480, height: 360 } as const
@@ -672,18 +676,27 @@ export function GalleryScreen(): JSX.Element {
     setCreateOpen(true)
   }
 
-  const startDrawing = async () => {
+  // Faísca (17/12/2026): o "Desenhar" pergunta antes se é personagem ou cenário. Antes tudo nascia
+  // cenário, e no Estúdio o desenho não aparecia em "Quem vai entrar?" (que só lista personagens).
+  const [drawWhatOpen, setDrawWhatOpen] = useState(false)
+  const startDrawing = async (what: 'personagem' | 'cenario') => {
+    setDrawWhatOpen(false)
     if (creating) return
     setCreating(true)
     if (selectionMode) exitSelection()
     const names = new Set(assets.map((asset) => asset.name))
-    let name = 'meu-desenho'
-    for (let number = 2; names.has(name); number += 1) name = `meu-desenho-${number}`
+    const base = what === 'personagem' ? 'meu-personagem' : 'meu-desenho'
+    let name = base
+    for (let number = 2; names.has(name); number += 1) name = `${base}-${number}`
     const { width, height } = newDrawingSizeOf(adapter.newDrawingSize)
     try {
       const asset = await gallery
         .getState()
-        .create({ kind: 'vector-background', name, width, height })
+        .create(
+          what === 'personagem'
+            ? { kind: 'vector-sprite', name, frameSize: FAISCA_CHARACTER_SIZE }
+            : { kind: 'vector-background', name, width, height },
+        )
       if (asset) openAsset(asset.id)
       else showToast(gallery.getState().mutateError ?? COPY.editor.saveError)
     } catch {
@@ -896,7 +909,7 @@ export function GalleryScreen(): JSX.Element {
                   tool="pinta"
                   visual={bandVisual}
                   disabled={creating}
-                  onStart={bandVisual === 'faisca' ? () => void startDrawing() : openCreate}
+                  onStart={bandVisual === 'faisca' ? () => setDrawWhatOpen(true) : openCreate}
                   zappy={!(ready && assets.length === 0)}
                   extra={
                     faisca ? (
@@ -1312,6 +1325,36 @@ export function GalleryScreen(): JSX.Element {
           />
         </Suspense>
       ) : null}
+
+      <Dialog
+        open={drawWhatOpen}
+        onClose={() => setDrawWhatOpen(false)}
+        title={COPY.faisca.drawWhat}
+      >
+        <div className="pin-faisca-desenhar">
+          <FaiscaOuvir texto={COPY.faisca.drawWhat} />
+          <div className="pin-faisca-desenhar__opcoes">
+            <button
+              type="button"
+              className="pin-faisca-desenhar__opcao"
+              disabled={creating}
+              onClick={() => void startDrawing('personagem')}
+            >
+              <PersonStanding aria-hidden="true" />
+              {COPY.faisca.drawCharacter}
+            </button>
+            <button
+              type="button"
+              className="pin-faisca-desenhar__opcao"
+              disabled={creating}
+              onClick={() => void startDrawing('cenario')}
+            >
+              <ImageIcon aria-hidden="true" />
+              {COPY.faisca.drawScene}
+            </button>
+          </div>
+        </div>
+      </Dialog>
 
       <Dialog
         open={fotoSemCredito !== null}

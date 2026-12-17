@@ -1498,6 +1498,11 @@ export const COPY = {
     saved: 'Guardado',
     undo: 'Desfazer',
     done: 'Pronto!',
+    // O "Desenhar" da galeria pergunta antes (17/12/2026): o personagem entra em "Quem vai
+    // entrar?" no Estúdio; o cenário, em "Qual cenário?".
+    drawWhat: 'O que você vai desenhar?',
+    drawCharacter: 'Personagem',
+    drawScene: 'Cenário',
     tools: 'Instrumentos',
     tool: {
       lapis: 'Lápis',

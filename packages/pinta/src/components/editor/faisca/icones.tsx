@@ -224,33 +224,49 @@ export function IconeMexer({ acao }: { acao: FaiscaMexerAcao }): JSX.Element {
   return <Linha>{MEXER[acao]}</Linha>
 }
 
-/** O ícone de uma forma pronta, na cor escolhida e com o contorno escuro (40 px). */
-export function IconeForma({ forma, cor }: { forma: FaiscaForma; cor: string }): JSX.Element {
-  const traco = {
-    fill: cor,
-    stroke: FAISCA_TINTA,
-    strokeWidth: 1.5,
-    strokeLinejoin: 'round' as const,
-  }
-  const desenho = ((): ReactNode => {
+/**
+ * O ícone de uma forma pronta (40 px), do jeito que ela vai nascer: só o contorno, na cor
+ * escolhida (a Faísca e o "Contorno" do Explorador), ou cheia na cor com o contorno escuro (a
+ * "Cheia" do Explorador). O contorno branco ganha um fio escuro por baixo, para não sumir na carta.
+ */
+export function IconeForma({
+  forma,
+  cor,
+  cheia = false,
+}: {
+  forma: FaiscaForma
+  cor: string
+  cheia?: boolean
+}): JSX.Element {
+  const branco = /^#f{3}(?:f{3})?$/i.test(cor)
+  const camadas: { fill: string; stroke: string; strokeWidth: number }[] = cheia
+    ? [{ fill: cor, stroke: FAISCA_TINTA, strokeWidth: 1.5 }]
+    : [
+        ...(branco ? [{ fill: 'none', stroke: FAISCA_TINTA, strokeWidth: 3.4 }] : []),
+        { fill: 'none', stroke: cor, strokeWidth: 2 },
+      ]
+  const desenho = (traco: (typeof camadas)[number]): ReactNode => {
+    const props = { ...traco, strokeLinejoin: 'round' as const }
     switch (forma) {
       case 'bola':
-        return <circle cx="12" cy="12" r="10" {...traco} />
+        return <circle cx="12" cy="12" r="10" {...props} />
       case 'quadrado':
-        return <rect x="2" y="2" width="20" height="20" rx="3" {...traco} />
+        return <rect x="2" y="2" width="20" height="20" {...props} />
       case 'triangulo':
-        return <path d="M12 2 22 21H2z" {...traco} />
+        return <path d="M12 2 22 21H2z" {...props} />
       case 'estrela':
-        return <polygon points={ESTRELA_24.map((p) => `${p.x},${p.y}`).join(' ')} {...traco} />
+        return <polygon points={ESTRELA_24.map((p) => `${p.x},${p.y}`).join(' ')} {...props} />
       case 'coracao':
-        return <path d={CORACAO_24} {...traco} />
+        return <path d={CORACAO_24} {...props} />
       case 'nuvem':
-        return <path d={NUVEM_24} {...traco} />
+        return <path d={NUVEM_24} {...props} />
     }
-  })()
+  }
   return (
     <svg width="40" height="40" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-      {desenho}
+      {camadas.map((traco) => (
+        <g key={traco.strokeWidth}>{desenho(traco)}</g>
+      ))}
     </svg>
   )
 }

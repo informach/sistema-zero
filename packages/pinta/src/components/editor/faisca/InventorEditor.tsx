@@ -244,7 +244,8 @@ function InventorTela({
   const [cor, setCor] = useState(FAISCA_START_COLOR)
   const [grossura, setGrossura] = useState(6)
   const [forma, setForma] = useState<Forma>('retangulo')
-  const [preenchimento, setPreenchimento] = useState<Preenchimento>('osDois')
+  // Começa no Contorno (17/12/2026): a forma nasce vazia e quem enche é o Balde.
+  const [preenchimento, setPreenchimento] = useState<Preenchimento>('contorno')
   const [balde, setBalde] = useState<'fundo' | 'contorno'>('fundo')
   const [ocupado, setOcupado] = useState(false)
   const [usando, setUsando] = useState(false)

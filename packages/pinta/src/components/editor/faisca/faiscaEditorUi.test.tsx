@@ -58,6 +58,30 @@ const trilho = () => within(screen.getByRole('navigation', { name: COPY.faisca.t
 const instrumento = (nome: string) => trilho().getByRole('button', { name: nome })
 const palco = () => screen.getByRole('img', { name: COPY.a11y.drawArea })
 const fala = () => document.querySelector('.pin-faisca-lado .pin-faisca-balao p')?.textContent
+
+/** happy-dom não faz layout: o palco ganha a medida do desenho (480 x 360, zoom 1). */
+function medirPalco(width = 480, height = 360): HTMLElement {
+  const svg = palco()
+  ;(svg as unknown as { getBoundingClientRect: () => DOMRect }).getBoundingClientRect = () =>
+    ({
+      left: 0,
+      top: 0,
+      width,
+      height,
+      right: width,
+      bottom: height,
+      x: 0,
+      y: 0,
+      toJSON: () => ({}),
+    }) as DOMRect
+  return svg
+}
+
+function tocarNoPalco(x: number, y: number): void {
+  const svg = medirPalco()
+  fireEvent.pointerDown(svg, { isPrimary: true, pointerId: 1, clientX: x, clientY: y })
+  fireEvent.pointerUp(svg, { isPrimary: true, pointerId: 1, clientX: x, clientY: y })
+}
 const desfazer = () => screen.getByRole('button', { name: COPY.faisca.undo }) as HTMLButtonElement
 
 function chromeCom(extra: Partial<PintaHostChrome>): PintaHostChrome {
@@ -199,7 +223,7 @@ describe('o trilho e as cartas', () => {
 })
 
 describe('formas, peças e o Mexer', () => {
-  test('uma forma entra no meio, na cor escolhida, com UM desfazer, e o trilho vai para o Mexer', async () => {
+  test('uma forma entra no meio, só o contorno na cor escolhida, com UM desfazer, e o trilho vai para o Mexer', async () => {
     await abrir()
     expect(desfazer().disabled).toBe(true)
     fireEvent.click(screen.getByRole('button', { name: 'Vermelho' }))
@@ -207,7 +231,8 @@ describe('formas, peças e o Mexer', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Bola' }))
     const bola = palco().querySelector('ellipse')
     expect(bola !== null).toBe(true)
-    expect(bola?.getAttribute('fill')?.toLowerCase()).toBe('#ff5a4e')
+    expect(bola?.getAttribute('fill')).toBe('none')
+    expect(bola?.getAttribute('stroke')?.toLowerCase()).toBe('#ff5a4e')
     expect(Number(bola?.getAttribute('cx'))).toBe(240)
     expect(Number(bola?.getAttribute('cy'))).toBe(180)
     expect(instrumento('Mexer').getAttribute('aria-pressed')).toBe('true')
@@ -287,6 +312,64 @@ describe('formas, peças e o Mexer', () => {
     expect(ordem()[0]).toBe('ellipse')
   })
 
+  test('o Quadrado nasce com os cantos retos', async () => {
+    await abrir()
+    fireEvent.click(instrumento('Formas'))
+    fireEvent.click(screen.getByRole('button', { name: 'Quadrado' }))
+    const quadrado = palco().querySelector('rect[data-shape-id]') ?? palco().querySelector('rect')
+    expect(quadrado !== null).toBe(true)
+    expect(quadrado?.getAttribute('rx') ?? '0').toBe('0')
+  })
+
+  test('o Balde enche o MIOLO vazio da forma, com UM desfazer; o Mexer a escolhe pelo miolo', async () => {
+    await abrir()
+    fireEvent.click(instrumento('Formas'))
+    fireEvent.click(screen.getByRole('button', { name: 'Bola' }))
+    const bola = () => palco().querySelector('ellipse')
+    expect(bola()?.getAttribute('fill')).toBe('none')
+    const rx = () => Number(bola()?.getAttribute('rx'))
+    const antes = rx()
+    // Tocar longe da bola: o Mexer solta a escolha, e o Maior não muda nada.
+    fireEvent.click(instrumento('Mexer'))
+    tocarNoPalco(20, 20)
+    fireEvent.click(screen.getByRole('button', { name: 'Maior' }))
+    expect(rx()).toBe(antes)
+    // Tocar no meio da bola vazia: o Mexer a escolhe, e o Maior a aumenta.
+    tocarNoPalco(240, 180)
+    fireEvent.click(screen.getByRole('button', { name: 'Maior' }))
+    expect(rx()).toBeCloseTo(antes * 1.2, 1)
+    fireEvent.click(instrumento('Balde'))
+    fireEvent.click(screen.getByRole('button', { name: 'Amarelo' }))
+    tocarNoPalco(240, 180)
+    expect(bola()?.getAttribute('fill')?.toLowerCase()).toBe('#ffc02e')
+    // Um Desfazer volta só o Balde: a bola continua lá, vazia (e do tamanho do Maior).
+    fireEvent.click(desfazer())
+    expect(bola()?.getAttribute('fill')).toBe('none')
+    expect(rx()).toBeCloseTo(antes * 1.2, 1)
+  })
+
+  test('o Balde num traço do Lápis continua pintando o traço', async () => {
+    await abrir()
+    fireEvent.click(instrumento('Lápis'))
+    const svg = medirPalco()
+    fireEvent.pointerDown(svg, { isPrimary: true, pointerId: 1, clientX: 100, clientY: 100 })
+    fireEvent.pointerMove(svg, { pointerId: 1, clientX: 200, clientY: 100 })
+    fireEvent.pointerMove(svg, { pointerId: 1, clientX: 200, clientY: 200 })
+    fireEvent.pointerMove(svg, { pointerId: 1, clientX: 100, clientY: 200 })
+    fireEvent.pointerUp(svg, { pointerId: 1, clientX: 100, clientY: 200 })
+    const traco = () => palco().querySelector('path')
+    expect(traco() !== null).toBe(true)
+    fireEvent.click(instrumento('Balde'))
+    fireEvent.click(screen.getByRole('button', { name: 'Vermelho' }))
+    // No meio do "U" aberto não há miolo: nada muda.
+    tocarNoPalco(150, 150)
+    expect(traco()?.getAttribute('fill')).toBe('none')
+    // Em cima do traço: pinta o traço.
+    tocarNoPalco(150, 100)
+    expect(traco()?.getAttribute('stroke')?.toLowerCase()).toBe('#ff5a4e')
+    expect(traco()?.getAttribute('fill')).toBe('none')
+  })
+
   test('a segunda forma igual não nasce exatamente em cima da primeira', async () => {
     await abrir()
     for (let i = 0; i < 2; i += 1) {
@@ -327,7 +410,8 @@ describe('as cores', () => {
     fireEvent.click(instrumento('Formas'))
     fireEvent.click(screen.getByRole('button', { name: 'Bola' }))
     fireEvent.click(cores.getByRole('button', { name: 'Verde' }))
-    expect(palco().querySelector('ellipse')?.getAttribute('fill')?.toLowerCase()).toBe('#2fbf71')
+    // A forma nasce só com o contorno: a cor do Mexer pinta o contorno.
+    expect(palco().querySelector('ellipse')?.getAttribute('stroke')?.toLowerCase()).toBe('#2fbf71')
   })
 })
 
@@ -459,6 +543,7 @@ describe('a galeria da Faísca', () => {
   test('o Desenhar usa o tamanho da folha do responsável', async () => {
     const persistence = await galeria({ newDrawingSize: { width: 960, height: 540 } })
     fireEvent.click(screen.getByRole('button', { name: 'Desenhar' }))
+    fireEvent.click(screen.getByRole('button', { name: COPY.faisca.drawScene }))
     await waitFor(() =>
       expect(screen.queryByRole('navigation', { name: COPY.faisca.tools }) !== null).toBe(true),
     )
@@ -468,9 +553,36 @@ describe('a galeria da Faísca', () => {
     )
   })
 
+  test('o Desenhar pergunta antes; Personagem cria um personagem de 128 x 128', async () => {
+    const persistence = await galeria({ newDrawingSize: { width: 960, height: 540 } })
+    fireEvent.click(screen.getByRole('button', { name: 'Desenhar' }))
+    expect(screen.getByRole('dialog', { name: COPY.faisca.drawWhat }) !== null).toBe(true)
+    fireEvent.click(screen.getByRole('button', { name: COPY.faisca.drawCharacter }))
+    await waitFor(() =>
+      expect(screen.queryByRole('navigation', { name: COPY.faisca.tools }) !== null).toBe(true),
+    )
+    const [novo] = await persistence.listAllAssets()
+    expect(novo?.kind).toBe('vector-sprite')
+    expect(novo?.name).toBe('meu-personagem')
+    expect(
+      novo?.kind === 'vector-sprite' && novo.frameWidth === 128 && novo.frameHeight === 128,
+    ).toBe(true)
+  })
+
+  test('fechar a pergunta não cria nada', async () => {
+    const persistence = await galeria({})
+    fireEvent.click(screen.getByRole('button', { name: 'Desenhar' }))
+    fireEvent.keyDown(document, { key: 'Escape' })
+    await waitFor(() =>
+      expect(screen.queryByRole('dialog', { name: COPY.faisca.drawWhat }) === null).toBe(true),
+    )
+    expect((await persistence.listAllAssets()).length).toBe(0)
+  })
+
   test('um tamanho fora dos limites cai no 480 x 360', async () => {
     const persistence = await galeria({ newDrawingSize: { width: 5, height: 99999 } })
     fireEvent.click(screen.getByRole('button', { name: 'Desenhar' }))
+    fireEvent.click(screen.getByRole('button', { name: COPY.faisca.drawScene }))
     await waitFor(() =>
       expect(screen.queryByRole('navigation', { name: COPY.faisca.tools }) !== null).toBe(true),
     )
