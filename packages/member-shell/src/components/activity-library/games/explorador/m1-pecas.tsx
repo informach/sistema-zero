@@ -116,7 +116,9 @@ export function Quadro({
   return (
     <div
       ref={caixa}
-      className={cn('relative max-w-full', className)}
+      // `overflow-hidden`: antes da primeira medida o desenho ainda tem a largura cheia; sem cortar,
+      // ele empurra a página e o palco trava a área do jogo pequena no celular.
+      className={cn('relative max-w-full overflow-hidden', className)}
       style={{ width: largura, minWidth: 0, flexShrink: 1, aspectRatio: `${largura} / ${altura}` }}
     >
       <div

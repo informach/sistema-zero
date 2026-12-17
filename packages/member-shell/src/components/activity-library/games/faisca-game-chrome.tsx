@@ -66,6 +66,7 @@ export function FaiscaGameBar({
   rounds,
   onSelect,
   disabled = false,
+  alvosGrandes = false,
 }: Readonly<{
   title: string
   stop: FaiscaGameChrome['stop']
@@ -77,6 +78,11 @@ export function FaiscaGameBar({
   rounds?: readonly Round[]
   onSelect?: (id: string) => void
   disabled?: boolean
+  /**
+   * Explorador: no celular, as estrelas das rodadas viram alvos de 56 px (a meta dos canvas do
+   * Explorador). Na rodada a parada some no celular, então a barra cabe até em 360 px.
+   */
+  alvosGrandes?: boolean
 }>) {
   const inGame = Boolean(rounds)
   return (
@@ -124,7 +130,10 @@ export function FaiscaGameBar({
                 {index ? (
                   <span
                     aria-hidden
-                    className="h-1.5 w-3 rounded-full min-[400px]:w-4 sm:h-2 sm:w-8 sm:max-lg:w-4"
+                    className={cn(
+                      'h-1.5 w-3 rounded-full min-[400px]:w-4 sm:h-2 sm:w-8 sm:max-lg:w-4',
+                      alvosGrandes && 'max-sm:w-2 min-[400px]:max-sm:w-3',
+                    )}
                     style={{ background: round.done || round.current ? ILHA : ILHA_LINHA }}
                   />
                 ) : null}
@@ -134,7 +143,10 @@ export function FaiscaGameBar({
                   aria-label={`Rodada ${index + 1}${round.done ? ', feita' : round.current ? ', agora' : ''}`}
                   disabled={disabled}
                   onClick={() => onSelect?.(round.id)}
-                  className="grid size-12 place-items-center rounded-full bg-white disabled:cursor-default sm:size-[3.75rem] sm:max-lg:size-12 sm:[@media(max-height:800px)]:size-12 aria-[current=step]:ring-4 aria-[current=step]:ring-[#ffc02e] sm:aria-[current=step]:ring-[5px]"
+                  className={cn(
+                    'grid size-12 place-items-center rounded-full bg-white disabled:cursor-default sm:size-[3.75rem] sm:max-lg:size-12 sm:[@media(max-height:800px)]:size-12 aria-[current=step]:ring-4 aria-[current=step]:ring-[#ffc02e] sm:aria-[current=step]:ring-[5px]',
+                    alvosGrandes && 'max-sm:size-14',
+                  )}
                   style={{ boxShadow: `0 5px 0 ${round.current ? '#b98100' : ILHA_LINHA}` }}
                 >
                   <Star

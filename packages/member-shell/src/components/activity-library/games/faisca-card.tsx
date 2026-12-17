@@ -26,12 +26,15 @@ export function FaiscaCardOptions({
   disabled,
   marks,
   onChoose,
+  alvoDoOuvir = null,
 }: Readonly<{
   config: FaiscaGameConfig
   choice: number | null
   disabled: boolean
   marks: ReadonlySet<string>
   onChoose: (index: number) => void
+  /** Explorador: o lado do Ouvir das alternativas, já desfazendo a escala do palco (56 px na tela). */
+  alvoDoOuvir?: number | null
 }>) {
   const card = config.card
   if (!card) return null
@@ -42,6 +45,7 @@ export function FaiscaCardOptions({
         <ZappyOuvirButton
           textos={[faiscaCardReading(card, eitherOf(config))]}
           rotulo="Ouvir as alternativas"
+          style={alvoDoOuvir ? { minHeight: alvoDoOuvir, minWidth: alvoDoOuvir } : undefined}
         />
       </div>
       <div className="grid grid-cols-3 gap-2 @min-[34rem]/cartao:grid-cols-5 sm:gap-3">
