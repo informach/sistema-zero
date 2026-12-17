@@ -213,6 +213,8 @@ export const ActivityAssessmentQuestionSchema = z
     activeSeconds: count.max(7_200).nullable(),
     /** Quantas vezes pediu a leitura; null em resposta de antes da medição. */
     readAloud: count.max(99).nullable(),
+    /** Marcou para revisar (a bandeirinha); null quando a prova não tem a marcação. */
+    flagged: z.boolean().nullable(),
   })
   .refine(
     (value) =>
@@ -259,6 +261,8 @@ export const ActivityAssessmentReportSchema = z
     /** Em quantas questões pediu a leitura e quantas vezes ao todo; null sem nenhuma medição. */
     readQuestions: count.nullable(),
     readAloudTotal: count.nullable(),
+    /** Quantas questões ficaram marcadas para revisar; null quando nenhuma resposta traz a marcação. */
+    markedQuestions: count.nullable(),
   })
   .refine(
     (value) =>
@@ -320,6 +324,10 @@ export interface ActivityAssessmentStepFact {
     /** Do `support` da última resposta (salva ou enviada); ausente em respostas antigas. */
     readonly readAloud?: number | null
     readonly activeSeconds?: number | null
+    /** A bandeirinha da última resposta. */
+    readonly flagged?: boolean | null
+    /** Numérica entregue em branco (`state.blank`). */
+    readonly blank?: boolean | null
   } | null
 }
 
@@ -341,6 +349,7 @@ function assessmentQuestion(fact: ActivityAssessmentStepFact, number: number) {
     points: canguruQuestionPoints(fact.problemFamilyKey),
     activeSeconds: measured(fact.response?.activeSeconds, 7_200),
     readAloud: measured(fact.response?.readAloud, 99),
+    flagged: typeof fact.response?.flagged === 'boolean' ? fact.response.flagged : null,
   }
   const response = fact.response?.submitted ? fact.response : null
   const blank = { ...base, outcome: 'blank', answer: null, errorHint: null } as const
@@ -367,14 +376,23 @@ function assessmentQuestion(fact: ActivityAssessmentStepFact, number: number) {
       errorHint: hint ? clip(hint, 2_000) : null,
     } as const
   }
-  if (!response) return { ...blank, correctLetter: null }
+  if (!response || response.blank) return { ...blank, correctLetter: null }
   const outcome =
     response.result === 'passed' ? 'correct' : response.result === 'recorded' ? 'recorded' : 'wrong'
   const hint = outcome === 'wrong' ? response.feedback.trim() : ''
   return {
     ...base,
     outcome,
-    answer: { letter: null, text: clip(response.summary.trim() || 'Resposta registrada.', 1_600) },
+    answer: {
+      letter: null,
+      text: clip(
+        response.summary
+          .trim()
+          .replace(/^Resposta registrada:\s*/u, '')
+          .replace(/\.$/u, '') || 'Resposta registrada.',
+        1_600,
+      ),
+    },
     correctLetter: null,
     errorHint: hint ? clip(hint, 2_000) : null,
   } as const
@@ -435,6 +453,9 @@ export function activityAssessmentReport(input: {
     }),
     readQuestions: reads.length ? reads.filter((value) => value > 0).length : null,
     readAloudTotal: reads.length ? reads.reduce((sum, value) => sum + value, 0) : null,
+    markedQuestions: questions.some((question) => question.flagged !== null)
+      ? questions.filter((question) => question.flagged === true).length
+      : null,
   })
 }
 
@@ -455,7 +476,8 @@ export const ActivityAssessmentResultsQuestionSchema = z.strictObject({
   choices: z.array(z.strictObject({ letter, text: z.string().min(1).max(1_600), count })).max(26),
   typicalError: z
     .strictObject({
-      letter,
+      /** A letra da errada mais marcada; null na questão de número (vale o texto). */
+      letter: letter.nullable(),
       text: z.string().min(1).max(1_600),
       rate,
       hint: z.string().min(1).max(2_000).nullable(),
@@ -536,11 +558,30 @@ export function activityAssessmentResultsRevision(input: {
       }
     })
     const correctLetter = first?.question.correctLetter ?? null
-    const wrong = choices
+    let wrong: { letter: string | null; text: string; count: number } | undefined = choices
       .filter((choice) => choice.letter !== correctLetter && choice.count > 0)
       .sort((a, b) => b.count - a.count || a.letter.localeCompare(b.letter))[0]
-    const wrongId = wrong ? options[wrong.letter.charCodeAt(0) - 65]?.id : undefined
-    const hint = wrongId ? (first?.fact.feedbackByChoiceId?.[wrongId] ?? '').trim() : ''
+    const wrongId = wrong?.letter ? options[wrong.letter.charCodeAt(0) - 65]?.id : undefined
+    let hint = wrongId ? (first?.fact.feedbackByChoiceId?.[wrongId] ?? '').trim() : ''
+    if (!options.length) {
+      // Questão de número: o erro típico é a resposta errada mais repetida, com o que ela indica.
+      const textos = new Map<string, { count: number; hint: string }>()
+      for (const entry of entries)
+        if (entry.question.outcome === 'wrong' && entry.question.answer) {
+          const atual = textos.get(entry.question.answer.text) ?? { count: 0, hint: '' }
+          textos.set(entry.question.answer.text, {
+            count: atual.count + 1,
+            hint: atual.hint || entry.question.errorHint || '',
+          })
+        }
+      const topo = [...textos.entries()].sort(
+        (a, b) => b[1].count - a[1].count || a[0].localeCompare(b[0]),
+      )[0]
+      if (topo) {
+        wrong = { letter: null, text: clip(topo[0], 1_600), count: topo[1].count }
+        hint = topo[1].hint.trim()
+      }
+    }
     const seconds = entries.flatMap((entry) =>
       entry.question.activeSeconds === null ? [] : [entry.question.activeSeconds],
     )

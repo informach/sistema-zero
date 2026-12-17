@@ -67,6 +67,7 @@ export function evaluateActivityInteraction(
   }
 
   if (definition.kind === 'numeric' && state.kind === 'numeric') {
+    if (state.blank) return result(false, 'Ficou em branco.', 'Ficou em branco.')
     const summary = state.answer.trim()
       ? `Resposta registrada: ${state.answer.trim()}.`
       : 'Ainda sem resposta numérica.'
@@ -240,7 +241,10 @@ export function isActivityInteractionAnswered(
       : state.answer !== ''
   if (definition.kind === 'choice' && state.kind === 'choice') return state.choiceId !== null
   if (definition.kind === 'numeric' && state.kind === 'numeric')
-    return readActivityNumericAnswer(definition.config, definition.solution, state.answer).valid
+    return (
+      state.blank === true ||
+      readActivityNumericAnswer(definition.config, definition.solution, state.answer).valid
+    )
   if (definition.kind === 'justification' && state.kind === 'justification')
     return state.answer.trim().length > 0
   return false

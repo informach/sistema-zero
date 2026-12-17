@@ -34,6 +34,11 @@ const DeliveryRowSchema = z.object({
       choiceId: nullableText,
       readAloud: nullableCount,
       activeSeconds: nullableCount,
+      flagged: z.boolean().nullable().optional(),
+      blank: z.boolean().nullable().optional(),
+      /** Só na questão de número: os algarismos digitados e a devolutiva do sistema (nunca texto livre). */
+      numericAnswer: nullableText.optional(),
+      numericFeedback: nullableText.optional(),
     }),
   ),
 })
@@ -121,7 +126,14 @@ export class DrizzleActivityAssessmentResultsRepository
                   'submitted',coalesce(l.interaction_payload->>'submitted','false')='true',
                   'choiceId',l.interaction_payload#>>'{state,choiceId}',
                   'readAloud',${supportCount('readAloud')},
-                  'activeSeconds',${supportCount('activeSeconds')}))
+                  'activeSeconds',${supportCount('activeSeconds')},
+                  'flagged',case when jsonb_typeof(l.interaction_payload#>'{support,flagged}')='boolean'
+                    then l.interaction_payload#>'{support,flagged}' end,
+                  'blank',coalesce(l.interaction_payload#>>'{state,blank}','false')='true',
+                  'numericAnswer',case when l.interaction_payload#>>'{state,kind}'='numeric'
+                    then left(l.interaction_payload#>>'{state,answer}',40) end,
+                  'numericFeedback',case when l.interaction_payload#>>'{state,kind}'='numeric'
+                    then left(l.interaction_payload->>'feedback',2000) end))
                 from (select distinct on (e.step_id) e.step_id,e.result,e.interaction_payload
                   from members.participation_evidence e
                   where e.attempt_id=p.id and e.actor_id=p.profile_id

@@ -56,11 +56,16 @@ export function questionTime(seconds: number | null) {
   return rest === 0 ? `${minutes} min` : `${minutes} min ${rest} s`
 }
 
-/** "C · 34% · Somou 4 e 3" (o porquê só quando a questão tem); sem erro marcado, "—". */
+/**
+ * "C · 34% · Somou 4 e 3" (o porquê só quando a questão tem); na questão de número, a resposta
+ * errada mais repetida no lugar da letra ("89 · 34% · …"); sem erro marcado, "—".
+ */
 export function typicalErrorLabel(question: Pick<Question, 'typicalError'>) {
   const error = question.typicalError
   if (!error) return '—'
-  return [error.letter, ratePercent(error.rate), error.hint].filter(Boolean).join(' · ')
+  return [error.letter ?? error.text, ratePercent(error.rate), error.hint]
+    .filter(Boolean)
+    .join(' · ')
 }
 
 /** "Soma · aula 03". */
