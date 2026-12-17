@@ -2,6 +2,7 @@
  * Unreleased model domain. Not accepted by the public reader/writer yet.
  * Geometry lives in node-local coordinates; atlas, mirrors and GPU buffers are derived.
  */
+import type { NamedVersion } from '@sistemazero/core/creations/named-versions'
 import type { PaintTextureDensity, TexelsPerUnit } from '../core/limits'
 import type {
   MoldaAssetBase,
@@ -163,7 +164,12 @@ export interface SceneMirror {
 }
 
 export interface MoldaSceneDocument extends MoldaAssetBase, MoldaPaletteFields {
-  formatVersion: 2
+  /**
+   * 2 = a cena de sempre. 3 = a cena com `versions` (Construtor, 17/12/2026): o leitor devolve 3 se,
+   * e só se, há versões; o gravador (`sceneToJson`) só escreve 3 com `CONSTRUTOR_FORMATO.grava`.
+   * ⚠️ Os resumos, o inventário e o armazenamento continuam marcando a GERAÇÃO com 2.
+   */
+  formatVersion: 2 | 3
   kind: 'model'
   settings: { texelsPerUnit: TexelsPerUnit; snap: MoldaSnap; mirrorX: boolean }
   nodes: ModelSceneNode[]
@@ -175,4 +181,31 @@ export interface MoldaSceneDocument extends MoldaAssetBase, MoldaPaletteFields {
   animations?: SceneAnimationClip[]
   /** Internal skin contract. Joints reuse scene nodes and the existing timeline. */
   skins?: SceneSkinBinding[]
+  /**
+   * Versões nomeadas do Construtor (proposta de 17/12/2026), dentro do documento. Formato novo:
+   * o leitor aceita a partir do `formatVersion` 3; só grava com `CONSTRUTOR_FORMATO.grava`.
+   */
+  versions?: MoldaSceneVersion[]
 }
+
+/**
+ * O retrato que uma versão guarda: a cena, sem as próprias versões. Leva a paleta e a grade junto
+ * (os materiais e as pinturas apontam para índices da paleta): cada retrato é conferido como um
+ * documento inteiro, e voltar a ele não depende da paleta de agora.
+ */
+export type MoldaSceneVersionSnapshot = Pick<
+  MoldaSceneDocument,
+  | 'settings'
+  | 'paletteId'
+  | 'customPalette'
+  | 'extraColors'
+  | 'nodes'
+  | 'geometries'
+  | 'materials'
+  | 'images'
+  | 'mirrors'
+  | 'animations'
+  | 'skins'
+>
+
+export type MoldaSceneVersion = NamedVersion<MoldaSceneVersionSnapshot>

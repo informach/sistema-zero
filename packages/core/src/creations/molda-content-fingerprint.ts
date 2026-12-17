@@ -24,15 +24,21 @@ function pixelsAreText(images: unknown): boolean {
 }
 
 /**
- * Impressão v1 do modelo 3D (sceneToJson, formato 2). Renomear, reabrir ou trocar a miniatura
- * preserva a impressão; mudar peça, pintura ou movimento exige novo envio. `null` fora do formato
- * 2 ou com pixels que não são texto (o documento em memória no lugar do `sceneToJson`).
+ * Impressão v1 do modelo 3D (sceneToJson, formato 2 ou 3). Renomear, reabrir ou trocar a miniatura
+ * preserva a impressão; mudar peça, pintura ou movimento exige novo envio. `null` fora dos
+ * formatos 2 e 3 ou com pixels que não são texto (o documento em memória no lugar do `sceneToJson`).
  * Módulo próprio: não acrescentar esta implementação ao barrel de criações consumido pelo Python.
+ *
+ * Formato 3 (Construtor, 17/12/2026) = o 2 com `versions` (versões nomeadas guardadas dentro do
+ * modelo). Decisão: as versões NÃO entram na impressão. Guardar ou apagar uma versão não muda o
+ * modelo que se vê; a impressão do 3 é a do mesmo modelo em 2 (o `formatVersion` conta como 2 e
+ * `versions` sai), e as impressões já guardadas continuam valendo. Voltar a uma versão muda as
+ * peças e, por isso, a impressão.
  */
 export async function moldaContentFingerprint(sceneJson: unknown): Promise<string | null> {
   if (
     !record(sceneJson) ||
-    sceneJson.formatVersion !== 2 ||
+    (sceneJson.formatVersion !== 2 && sceneJson.formatVersion !== 3) ||
     !pixelsAreText(sceneJson.images) ||
     typeof crypto === 'undefined' ||
     typeof crypto.subtle?.digest !== 'function' ||
@@ -41,7 +47,8 @@ export async function moldaContentFingerprint(sceneJson: unknown): Promise<strin
     return null
   const content: Record<string, unknown> = {}
   for (const [key, value] of Object.entries(sceneJson)) {
-    if (!MOLDA_IDENTITY_FIELDS.includes(key)) content[key] = value
+    if (MOLDA_IDENTITY_FIELDS.includes(key) || key === 'versions') continue
+    content[key] = key === 'formatVersion' ? 2 : value
   }
   return `v1:${await sha256Hex(canonicalJson({ v: 1, molda: content }))}`
 }

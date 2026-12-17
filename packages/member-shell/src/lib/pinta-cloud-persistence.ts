@@ -45,6 +45,12 @@
  * gravação que não é nossa = corte: não sobe. A versão da nuvem volta no mesmo id e a daqui
  * fica como `-copia` (`resolveLostFormat`). Baixar o carimbo por aqui (a criança apagou o último
  * objeto com forma) é gravação nossa e sobe normalmente.
+ *
+ * Construtor (17/12/2026): no passo B (`CONSTRUTOR_FORMATO.grava`) o personagem e o cenário
+ * vetoriais passam a declarar `PINTA_VECTOR_WRITE_FORMAT_VERSION` (`pintaWriteFormatVersion`), e
+ * esta memória passa a valer para eles sozinha (`hasFormat`): o carimbo `PINTA_VECTOR_SCHEMA` (1)
+ * marca camadas com nome ou versões, e uma cópia local que os perdeu numa aba antiga não sobe.
+ * No passo A eles continuam declarando 1 e ficam fora da memória, como sempre.
  */
 
 import {

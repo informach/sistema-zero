@@ -169,7 +169,7 @@ describe('atomic scene promotion', () => {
     const db = await nativeDatabase()
     try {
       const model = makeModel()
-      const future = { ...model, formatVersion: 3, animations: ['keep'] }
+      const future = { ...model, formatVersion: 4, animations: ['keep'] }
       await db.seed(`molda:record:${model.id}`, model)
       await db.seed(`${prefix}${model.id}`, future)
       const before = await db.dump()
@@ -190,7 +190,7 @@ describe('atomic scene promotion', () => {
     try {
       const model = makeModel()
       await db.seed(`molda:record:${model.id}`, model)
-      await db.seed(`${prefix}${model.id}`, { formatVersion: 3, keep: ['future'] })
+      await db.seed(`${prefix}${model.id}`, { formatVersion: 4, keep: ['future'] })
       const before = await db.dump()
       await expect(promoteLegacyScene(db.store, model.id, model.updatedAt)).rejects.toThrow(
         'Atualização incompleta',

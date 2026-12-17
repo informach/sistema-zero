@@ -101,7 +101,9 @@ function monolithic(ticket: NumberedCreationTicket) {
         ticket.metadata.formatVersion > PINTA_INVENTORY_READER_VERSION)) ||
     (ticket.tool === 'molda' &&
       ticket.metadata.formatVersion !== 1 &&
-      ticket.metadata.formatVersion !== 2)
+      ticket.metadata.formatVersion !== 2 &&
+      // 3 = a cena com as versões nomeadas do Construtor (`sceneToJson` no passo B).
+      ticket.metadata.formatVersion !== 3)
   )
     throw new NativeNumberedFileFormatError()
 }
@@ -367,15 +369,17 @@ async function documentMatches(text: string, ticket: NumberedCreationTicket) {
     const read = readSceneDocument(raw)
     if (read.status !== 'valid') invalid()
     const document = read.document
+    const canonical = sceneToJson(document)
     if (
-      canonicalJson(sceneToJson(document)) !== canonicalJson(raw) ||
+      canonical.formatVersion !== ticket.metadata.formatVersion ||
+      canonicalJson(canonical) !== canonicalJson(raw) ||
       document.id !== ticket.itemId ||
       document.kind !== ticket.metadata.kind ||
       document.name !== ticket.metadata.name ||
       new Date(document.updatedAt).toISOString() !== ticket.metadata.itemUpdatedAt
     )
       invalid()
-    return verifiedPedagogicalContent('molda', document, text, sceneToJson(document))
+    return verifiedPedagogicalContent('molda', document, text, canonical)
   }
 }
 /** Só lê os bytes do endereço aceito. O chamador confirma depois com nova fonte Auth atual. */

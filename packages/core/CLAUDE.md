@@ -1,5 +1,20 @@
 # CLAUDE.md — @sistemazero/core
 
+## Versões nomeadas e o formato do Construtor (17/12/2026, Pinta e Molda do Construtor)
+
+- `creations/named-versions.ts` (subpath `@sistemazero/core/creations/named-versions`, no barrel):
+  `NamedVersion<T>`, `appendNamedVersion(versions, version, limits, measure?)` (no fim; passou dos
+  tetos saem as mais antigas; uma sozinha grande demais = `null`), `restoreNamedVersion` (guarda o
+  agora como "Antes de voltar a …"; `options.measure` opcional), `CREATION_VERSION_LIMITS` (12, 60,
+  4 M chars) e o interruptor `CONSTRUTOR_FORMATO.grava` (objeto, para os testes ligarem os passos).
+  `measure` existe porque o Molda guarda pixels em `Uint8Array` (no arquivo, base64).
+- `creations/pinta-format.ts`: `PINTA_VECTOR_WRITE_FORMAT_VERSION = 2` e
+  `isPintaConstrutorVectorKind`. Personagem e cenário vetoriais declaram 2 só com `grava`
+  (passo B); no passo A, 1. O leitor (teto 6) já aceita 2. Detalhes no comentário da constante.
+- `creations/molda-content-fingerprint.ts`: aceita os formatos 2 e 3 e IGNORA `versions` (o 3 tem a
+  impressão do mesmo modelo em 2).
+- Testes: `src/creations/named-versions.test.ts` e `src/creations/pinta-format.test.ts`.
+
 ## O plano de jogo no quadro do Pensa (17/12/2026, Pensa do Família, lote A)
 
 `pensa/board-plan.ts` (exportado em `@sistemazero/core/pensa`):

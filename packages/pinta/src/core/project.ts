@@ -13,12 +13,18 @@ import {
   type PintaRegionCells,
   parsePintaRegionLayers,
 } from '@sistemazero/core/creations'
+import {
+  CREATION_VERSION_LIMITS,
+  NAMED_VERSION_ID_PATTERN,
+  type NamedVersion,
+  namedVersionsChars,
+} from '@sistemazero/core/creations/named-versions'
 import { PINTA_SOURCE_REF_PATTERN } from '@sistemazero/core/studio/pinta-source-ref'
 import type { AutomapBook } from '../tiles/automapping/book'
 import { cellTile, isValidCell } from '../tiles/cell'
 import { unpackCells } from '../tiles/cellCodec'
 import { sanitizeMaskReferences } from '../vector/mask'
-import { sanitizeVectorShape, type VectorShape } from '../vector/model'
+import { isSafeVectorId, sanitizeVectorShape, type VectorShape } from '../vector/model'
 import { retainedAssetBytes } from './assetMemory'
 import { normalizeHex } from './color'
 import { COPY } from './copy'
@@ -46,6 +52,8 @@ import {
   PINTA_PRECISE_SCHEMA,
   PINTA_RESOURCE_SCHEMA,
   PINTA_SCENE_SCHEMA,
+  PINTA_VECTOR_LAYER_LIMITS,
+  PINTA_VECTOR_SCHEMA,
   TILE_SIZES,
   uniqueAnimationName,
   VECTOR_TILE_SIZES,
@@ -71,6 +79,8 @@ export {
   PINTA_MAX_SCHEMA,
   PINTA_PRECISE_SCHEMA,
   PINTA_SCENE_SCHEMA,
+  PINTA_VECTOR_LAYER_LIMITS,
+  PINTA_VECTOR_SCHEMA,
   SPRITE_FRAME_SIZES,
   TILE_SIZES,
   uniqueAnimationName,
@@ -936,7 +946,14 @@ export function pintaAssetSchema(asset: PintaAsset): number {
   if (asset.kind === 'tilemap') return tilemapSchemaFor(asset) ?? 0
   if (asset.kind === 'tileset' || asset.kind === 'vector-tileset')
     return tilesetSchemaFor(asset) ?? 0
+  if (asset.kind === 'vector-sprite' || asset.kind === 'vector-background')
+    return vectorNeedsConstrutorFormat(asset) ? PINTA_VECTOR_SCHEMA : 0
   return 0
+}
+
+/** O personagem ou o cenário vetorial usa camadas com nome ou versões (o formato do Construtor)? */
+export function vectorNeedsConstrutorFormat(asset: VectorSpriteAsset | VectorBackgroundAsset) {
+  return Boolean(asset.vectorLayers?.length || asset.versions?.length)
 }
 
 /**
@@ -956,7 +973,13 @@ export function withPintaSchemaStamp<T extends PintaAsset>(asset: T): T {
     if (map === asset.map && asset.schema === schema) return asset
     return { ...asset, schema, map }
   }
-  if (asset.kind !== 'tilemap' && asset.kind !== 'tileset' && asset.kind !== 'vector-tileset')
+  if (
+    asset.kind !== 'tilemap' &&
+    asset.kind !== 'tileset' &&
+    asset.kind !== 'vector-tileset' &&
+    asset.kind !== 'vector-sprite' &&
+    asset.kind !== 'vector-background'
+  )
     return asset
   const needed = pintaAssetSchema(asset)
   if ((asset.schema ?? 0) === needed) return asset
@@ -1019,6 +1042,12 @@ export interface VectorSpriteAsset extends PintaAssetBase {
   frameHeight: number
   /** Sempre ≥1; a primeira nasce "parado". */
   animations: PintaVectorAnimation[]
+  /** `PINTA_VECTOR_SCHEMA` quando há `vectorLayers` ou `versions`; ausente sem eles. */
+  schema?: number
+  /** Camadas do Construtor (até 6), valendo para todos os quadros. Ver `PintaVectorLayer`. */
+  vectorLayers?: PintaVectorLayer[]
+  /** Versões nomeadas do Construtor, dentro do desenho. Ver `PintaVectorVersion`. */
+  versions?: PintaVectorVersion[]
 }
 
 /** O antigo kind `vector` ("Desenho livre") — migrado no sanitize. */
@@ -1028,7 +1057,37 @@ export interface VectorBackgroundAsset extends PintaAssetBase {
   height: number
   /** Ordem = z-order (fundo primeiro). */
   shapes: VectorShape[]
+  /** `PINTA_VECTOR_SCHEMA` quando há `vectorLayers` ou `versions`; ausente sem eles. */
+  schema?: number
+  /** Camadas do Construtor (até 6). Ver `PintaVectorLayer`. */
+  vectorLayers?: PintaVectorLayer[]
+  /** Versões nomeadas do Construtor, dentro do desenho. Ver `PintaVectorVersion`. */
+  versions?: PintaVectorVersion[]
 }
+
+/**
+ * Uma camada do Construtor (proposta "Pinta e Molda para o Construtor", 17/12/2026): o `id` é o
+ * `groupId` das formas que ela guarda (o mesmo em todos os quadros de todas as animações); o
+ * nome é o que a criança escreveu; `locked` trava as formas dela. A ORDEM da lista é a ordem das
+ * camadas, do fundo para a frente (como as formas). Formato novo: só grava com
+ * `CONSTRUTOR_FORMATO.grava` (`@sistemazero/core/creations/named-versions`).
+ */
+export interface PintaVectorLayer {
+  id: string
+  name: string
+  locked?: boolean
+}
+
+/** O retrato que uma versão guarda: o desenho sem as próprias versões. */
+export type PintaVectorVersionSnapshot =
+  | (Pick<VectorSpriteAsset, 'kind' | 'frameWidth' | 'frameHeight' | 'animations'> & {
+      vectorLayers?: PintaVectorLayer[]
+    })
+  | (Pick<VectorBackgroundAsset, 'kind' | 'width' | 'height' | 'shapes'> & {
+      vectorLayers?: PintaVectorLayer[]
+    })
+
+export type PintaVectorVersion = NamedVersion<PintaVectorVersionSnapshot>
 
 export interface VectorTilesetAsset extends PintaAssetBase {
   kind: 'vector-tileset'
@@ -1934,6 +1993,140 @@ function sanitizeVectorAnimation(raw: unknown): PintaVectorAnimation | null {
 }
 
 /**
+ * O carimbo do personagem/cenário vetorial é conhecido? Ausente ou até `PINTA_VECTOR_SCHEMA`.
+ * Maior = formato mais novo que este código: o sanitizador RECUSA (devolve `null`) em vez de
+ * reconstruir o desenho sem o que não conhece, como o mapa e o conjunto de peças.
+ */
+function knownVectorSchema(schema: unknown): boolean {
+  return (
+    schema === undefined ||
+    (typeof schema === 'number' &&
+      Number.isInteger(schema) &&
+      schema >= 0 &&
+      schema <= PINTA_VECTOR_SCHEMA)
+  )
+}
+
+/**
+ * As camadas com nome do Construtor. Entrada torta cai sozinha (id que não é id vetorial seguro,
+ * id repetido, nome vazio); o nome é aparado e cortado no teto; só as 6 primeiras válidas ficam.
+ * Camada cujo id nenhuma forma usa continua (a criança pode ter acabado de criá-la). Lista vazia =
+ * ausente, para o desenho sem camadas continuar byte a byte como era.
+ */
+function sanitizeVectorLayers(raw: unknown): PintaVectorLayer[] | undefined {
+  if (!Array.isArray(raw)) return undefined
+  const seen = new Set<string>()
+  const layers: PintaVectorLayer[] = []
+  for (const item of raw) {
+    if (layers.length >= PINTA_VECTOR_LAYER_LIMITS.maxLayers) break
+    if (!item || typeof item !== 'object' || Array.isArray(item)) continue
+    const l = item as Record<string, unknown>
+    if (!isSafeVectorId(l.id) || seen.has(l.id)) continue
+    const name =
+      typeof l.name === 'string'
+        ? l.name.trim().slice(0, PINTA_VECTOR_LAYER_LIMITS.maxNameChars)
+        : ''
+    if (!name) continue
+    seen.add(l.id)
+    layers.push({ id: l.id, name, ...(l.locked === true ? { locked: true } : {}) })
+  }
+  return layers.length ? layers : undefined
+}
+
+type VectorConstrutorKind = 'vector-sprite' | 'vector-background'
+
+/**
+ * O corpo do personagem ou do cenário vetorial (sem identidade nem versões): a MESMA régua para o
+ * desenho e para o retrato de cada versão. `null` = inválido.
+ */
+function sanitizeVectorBody(
+  record: Record<string, unknown>,
+  kind: VectorConstrutorKind,
+): PintaVectorVersionSnapshot | null {
+  const vectorLayers = sanitizeVectorLayers(record.vectorLayers)
+  const layers = vectorLayers ? { vectorLayers } : {}
+  if (kind === 'vector-background') {
+    if (!isFinitePositiveInt(record.width, 2048)) return null
+    if (!isFinitePositiveInt(record.height, 2048)) return null
+    const shapes = sanitizeVectorFrame(record.shapes)
+    if (shapes === null) return null
+    return { kind, width: record.width, height: record.height, shapes, ...layers }
+  }
+  if (!isFinitePositiveInt(record.frameWidth, PINTA_LIMITS.maxFrameSize)) return null
+  if (!isFinitePositiveInt(record.frameHeight, PINTA_LIMITS.maxFrameSize)) return null
+  if (!Array.isArray(record.animations)) return null
+  const animations = ensureUniqueAnimationIdentity(
+    record.animations
+      .slice(0, PINTA_LIMITS.maxAnimations)
+      .map((a) => sanitizeVectorAnimation(a))
+      .filter((a): a is PintaVectorAnimation => a !== null),
+  )
+  if (animations.length === 0) return null
+  return {
+    kind,
+    frameWidth: record.frameWidth,
+    frameHeight: record.frameHeight,
+    animations,
+    ...layers,
+  }
+}
+
+/**
+ * As versões nomeadas do Construtor. Cada retrato passa pela MESMA régua do desenho do tipo
+ * (`sanitizeVectorBody`); versão torta (id, nome, data, retrato de outro tipo ou inválido, id
+ * repetido) cai sozinha. Acima de `CREATION_VERSION_LIMITS` (quantidade ou tamanho somado) saem
+ * as mais antigas, como no `appendNamedVersion`. Lista vazia = ausente.
+ */
+function sanitizeVectorVersions(
+  raw: unknown,
+  kind: VectorConstrutorKind,
+): PintaVectorVersion[] | undefined {
+  if (!Array.isArray(raw)) return undefined
+  const seen = new Set<string>()
+  const versions: PintaVectorVersion[] = []
+  for (const item of raw) {
+    if (!item || typeof item !== 'object' || Array.isArray(item)) continue
+    const v = item as Record<string, unknown>
+    if (typeof v.id !== 'string' || !NAMED_VERSION_ID_PATTERN.test(v.id) || seen.has(v.id)) continue
+    const name =
+      typeof v.name === 'string' ? v.name.trim().slice(0, CREATION_VERSION_LIMITS.nameMax) : ''
+    if (!name) continue
+    if (typeof v.createdAt !== 'number' || !Number.isFinite(v.createdAt) || v.createdAt < 0)
+      continue
+    const rawSnapshot = v.snapshot
+    if (!rawSnapshot || typeof rawSnapshot !== 'object' || Array.isArray(rawSnapshot)) continue
+    if ((rawSnapshot as Record<string, unknown>).kind !== kind) continue
+    const snapshot = sanitizeVectorBody(rawSnapshot as Record<string, unknown>, kind)
+    if (!snapshot) continue
+    seen.add(v.id)
+    versions.push({ id: v.id, name, createdAt: v.createdAt, snapshot })
+  }
+  while (
+    versions.length > CREATION_VERSION_LIMITS.max ||
+    (versions.length > 0 && namedVersionsChars(versions) > CREATION_VERSION_LIMITS.maxChars)
+  )
+    versions.shift()
+  return versions.length ? versions : undefined
+}
+
+/** Personagem ou cenário vetorial vindo de fonte não confiável (ver `sanitizePintaAsset`). */
+function sanitizeConstrutorVector(
+  record: Record<string, unknown>,
+  base: PintaAssetBase,
+  kind: VectorConstrutorKind,
+): VectorSpriteAsset | VectorBackgroundAsset | null {
+  if (!knownVectorSchema(record.schema)) return null
+  const body = sanitizeVectorBody(record, kind)
+  if (!body) return null
+  const versions = sanitizeVectorVersions(record.versions, kind)
+  const asset = { ...base, ...body, ...(versions ? { versions } : {}) } as
+    | VectorSpriteAsset
+    | VectorBackgroundAsset
+  // O carimbo acompanha o conteúdo: entra com as camadas ou as versões e some sem elas.
+  return vectorNeedsConstrutorFormat(asset) ? { ...asset, schema: PINTA_VECTOR_SCHEMA } : asset
+}
+
+/**
  * Valida um asset vindo de fonte não confiável (IndexedDB de outra versão,
  * import). Retorna o asset normalizado ou `null` (descartar). Nunca lança.
  *
@@ -2154,39 +2347,12 @@ export function sanitizePintaAsset(raw: unknown): PintaAsset | null {
     }
     // `vector` é o kind ANTIGO (pré paridade vetorial): migra para
     // `vector-background` aqui, sem tocar nos dados.
+    // `vectorLayers`/`versions` e o carimbo: ver `sanitizeConstrutorVector`.
     case 'vector':
-    case 'vector-background': {
-      if (!isFinitePositiveInt(record.width, 2048)) return null
-      if (!isFinitePositiveInt(record.height, 2048)) return null
-      const shapes = sanitizeVectorFrame(record.shapes)
-      if (shapes === null) return null
-      return {
-        ...base,
-        kind: 'vector-background',
-        width: record.width,
-        height: record.height,
-        shapes,
-      }
-    }
-    case 'vector-sprite': {
-      if (!isFinitePositiveInt(record.frameWidth, PINTA_LIMITS.maxFrameSize)) return null
-      if (!isFinitePositiveInt(record.frameHeight, PINTA_LIMITS.maxFrameSize)) return null
-      if (!Array.isArray(record.animations)) return null
-      const animations = ensureUniqueAnimationIdentity(
-        record.animations
-          .slice(0, PINTA_LIMITS.maxAnimations)
-          .map((a) => sanitizeVectorAnimation(a))
-          .filter((a): a is PintaVectorAnimation => a !== null),
-      )
-      if (animations.length === 0) return null
-      return {
-        ...base,
-        kind: 'vector-sprite',
-        frameWidth: record.frameWidth,
-        frameHeight: record.frameHeight,
-        animations,
-      }
-    }
+    case 'vector-background':
+      return sanitizeConstrutorVector(record, base, 'vector-background')
+    case 'vector-sprite':
+      return sanitizeConstrutorVector(record, base, 'vector-sprite')
     case 'vector-tileset': {
       if (
         record.schema !== undefined &&

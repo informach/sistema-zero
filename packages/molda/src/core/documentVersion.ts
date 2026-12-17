@@ -16,8 +16,12 @@ export const MOLDA_V1_MAX_READ_VERSION = READABLE_VERSIONS[
  * versão do escritor. É o que o host pode aceitar da nuvem sem reconciliar às cegas um
  * documento que não entende, e por isso precisa ser implantado ANTES de qualquer
  * escritor da geração nova.
+ *
+ * Construtor (17/12/2026): 3 = a cena com versões nomeadas. Passo A do rollout: este número sobe
+ * (o leitor entende 3) e o gravador continua em 2; passo B: `CONSTRUTOR_FORMATO.grava` liga a
+ * gravação do 3 (`sceneToJson`). Rollback de B para A: A ainda lê tudo o que B gravou.
  */
-export const MOLDA_MAX_READ_VERSION = 2
+export const MOLDA_MAX_READ_VERSION = 3
 /** @deprecated Use the explicit read capability or write version at the boundary. */
 export const MOLDA_DOCUMENT_VERSION = MOLDA_DOCUMENT_WRITE_VERSION
 

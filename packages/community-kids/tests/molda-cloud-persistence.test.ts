@@ -6,6 +6,7 @@
  * é pulada e volta a descer ao fechar.
  */
 import { describe, expect, spyOn, test } from 'bun:test'
+import { CONSTRUTOR_FORMATO } from '@sistemazero/core/creations/named-versions'
 import type { MoldaAsset, MoldaAssetSummary } from '@sistemazero/molda/assets'
 import {
   assetFromJson,
@@ -19,6 +20,7 @@ import {
 import { readMoldaDocumentForId } from '../../molda/src/core/documentReader'
 import { sceneToJson } from '../../molda/src/scene/documentJson'
 import { migrateLegacyModel } from '../../molda/src/scene/migrateLegacy'
+import { saveSceneVersion } from '../../molda/src/scene/sceneVersions'
 import { guardedWrite, removeStoredDocuments } from '../../molda/src/state/guardedWrite'
 import { createMoldaSceneCloudSource } from '../../molda/src/state/sceneCloudSource'
 import { createScenePersistence } from '../../molda/src/state/scenePersistence'
@@ -1492,4 +1494,95 @@ test('a miniatura da geração seguinte passa pelo mesmo portão da v1', async (
   })
   expect((await uploads.get(promoted.id)?.produce())?.meta?.thumb).toBeNull()
   mirrored.dispose?.()
+})
+
+describe('Construtor: a cena com versões nomeadas (formato 3)', () => {
+  const comVersao = (name: string, now: number) => {
+    const original = createModelAsset({ name, now })
+    const document = saveSceneVersion(migrateLegacyModel(original).document, {
+      name: 'Primeira',
+      now: now + 1,
+      id: 'v1',
+    })
+    if (!document) throw new Error('não guardou a versão')
+    return { original, document }
+  }
+
+  test('desce inteira para o inventário da cena, com as versões', async () => {
+    const publicado = CONSTRUTOR_FORMATO.grava
+    CONSTRUTOR_FORMATO.grava = true
+    const db = await nativeDatabase()
+    let mirrored: MoldaPersistenceLike | undefined
+    try {
+      const { original, document } = comVersao('nave', 1000)
+      const json = JSON.stringify(sceneToJson(document))
+      expect(JSON.parse(json).formatVersion).toBe(3)
+      const local = storedLocal(db)
+      const { cloud } = fakeCloud(
+        new Map([
+          [original.id, { json, summary: summaryOf(original, { revision: 2, formatVersion: 3 }) }],
+        ]),
+      )
+      mirrored = createCloudMirroredMoldaPersistence({
+        local,
+        sceneSource: createMoldaSceneCloudSource(db.store),
+        cloud,
+        marks: createMemorySyncedMarks(),
+        viewerId: 'construtor-desce',
+      })
+      await loadSettled(mirrored, local)
+      expect(mirrored.getReadIssues?.()).toEqual([])
+      const saved = await createScenePersistence(db.store).read(original.id)
+      expect(saved.status).toBe('active')
+      if (saved.status === 'active') {
+        expect(saved.document.formatVersion).toBe(3)
+        expect(saved.document.versions?.map((version) => version.name)).toEqual(['Primeira'])
+      }
+      expect(await local.loadAll()).toEqual([])
+    } finally {
+      CONSTRUTOR_FORMATO.grava = publicado
+      mirrored?.dispose?.()
+      db.close()
+    }
+  })
+
+  test('sobe declarando 3 no passo B e 2 (sem as versões) no passo A', async () => {
+    const publicado = CONSTRUTOR_FORMATO.grava
+    const db = await nativeDatabase()
+    let mirrored: MoldaPersistenceLike | undefined
+    try {
+      const { original, document } = comVersao('carro', 2000)
+      await createScenePersistence(db.store).save(document, null)
+      const local = storedLocal(db)
+      const { cloud, uploads } = fakeCloud(new Map())
+      mirrored = createCloudMirroredMoldaPersistence({
+        local,
+        sceneSource: createMoldaSceneCloudSource(db.store),
+        cloud,
+        marks: createMemorySyncedMarks(),
+        viewerId: 'construtor-sobe',
+      })
+      await loadSettled(mirrored, local)
+      const upload = uploads.get(original.id)
+      if (!upload) throw new Error('a cena não foi enfileirada')
+      CONSTRUTOR_FORMATO.grava = true
+      const b = await upload.produce()
+      expect(b?.meta?.formatVersion).toBe(3)
+      expect(JSON.parse(b?.json ?? '{}').versions).toHaveLength(1)
+      CONSTRUTOR_FORMATO.grava = false
+      const a = await upload.produce()
+      expect(a?.meta?.formatVersion).toBe(2)
+      expect(JSON.parse(a?.json ?? '{}').versions).toBeUndefined()
+    } finally {
+      CONSTRUTOR_FORMATO.grava = publicado
+      mirrored?.dispose?.()
+      db.close()
+    }
+  })
+
+  test('um cliente que só lê 2 vê o 3 como formato mais novo e não baixa', async () => {
+    // O leitor do passo A lê 3; o de antes (teto 2) recusa: é o que o `formatVersionOf` protege.
+    const { MOLDA_MAX_READ_VERSION } = await import('@sistemazero/molda/assets')
+    expect(MOLDA_MAX_READ_VERSION).toBe(3)
+  })
 })

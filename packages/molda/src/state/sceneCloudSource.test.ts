@@ -67,7 +67,7 @@ test('JSON quebrado, id trocado ou formato que este cliente não lê nunca viram
     if (!uploaded) throw new Error('criação ausente')
     const alheio = JSON.stringify({ ...JSON.parse(uploaded.json), id: 'outra-criacao' })
     expect(await source.saveIfUnchanged(document.id, alheio, document.updatedAt)).toBe(false)
-    const futuro = JSON.stringify({ ...JSON.parse(uploaded.json), formatVersion: 3 })
+    const futuro = JSON.stringify({ ...JSON.parse(uploaded.json), formatVersion: 4 })
     expect(await source.saveIfUnchanged(document.id, futuro, document.updatedAt)).toBe(false)
     const after = await persistence.read(document.id)
     expect(after.status === 'active' && before.status === 'active').toBe(true)

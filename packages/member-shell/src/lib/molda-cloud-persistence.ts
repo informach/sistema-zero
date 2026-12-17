@@ -284,7 +284,10 @@ export function createCloudMirroredMoldaPersistence(options: {
           name: next.summary.name,
           kind: next.summary.kind,
           updatedAt: next.summary.updatedAt,
-          formatVersion: 2,
+          // 2, ou 3 quando o gravador da cena escreveu as versões do Construtor (passo B de
+          // `CONSTRUTOR_FORMATO`): a nuvem guarda a geração do JSON que sobe, e um cliente que só
+          // lê 2 não baixa nem sobe por cima de um 3.
+          formatVersion: formatVersionOf(next.json) ?? 2,
           // Pelo MESMO portão do v1 (prefixo `data:image/` + teto de caracteres da reserva):
           // hoje os dois números coincidem por duplicação, e no dia em que o orçamento de
           // miniatura do documento divergir do da reserva, toda subida v2 passaria a levar
@@ -310,7 +313,8 @@ export function createCloudMirroredMoldaPersistence(options: {
       const version = formatVersionOf(json)
       if (version === null) return null
       if (version > maxReadVersion) throw new MoldaUnsupportedVersionError(version)
-      if (version === 2) {
+      // A geração da cena: 2, ou 3 com as versões nomeadas do Construtor.
+      if (version >= 2) {
         const found = scene?.inspect(json)
         if (!found || found.id !== id) return null
         return {
@@ -318,7 +322,7 @@ export function createCloudMirroredMoldaPersistence(options: {
           name: found.name,
           kind: found.kind,
           updatedAt: found.updatedAt,
-          formatVersion: 2,
+          formatVersion: version,
           thumb: found.thumbDataUrl,
           json,
         }
@@ -340,7 +344,7 @@ export function createCloudMirroredMoldaPersistence(options: {
       name: string,
       expectedUpdatedAt: number | null,
     ): Promise<boolean> {
-      if (document.formatVersion === 2 || (await scene?.owns(document.id)))
+      if (document.formatVersion >= 2 || (await scene?.owns(document.id)))
         return (
           (await scene?.saveIfUnchanged(document.id, document.json, expectedUpdatedAt, name)) ??
           false
@@ -354,7 +358,7 @@ export function createCloudMirroredMoldaPersistence(options: {
     },
     /** Cópia de conflito: id novo, sempre na geração da criação copiada. */
     async copy(document: MirroredDocument, name: string): Promise<MirroredDocument | null> {
-      if (document.formatVersion === 2) {
+      if (document.formatVersion >= 2) {
         const copy = await scene?.saveCopy(document.json, name, now)
         return copy
           ? { ...document, id: copy.id, name: copy.name, updatedAt: copy.updatedAt }

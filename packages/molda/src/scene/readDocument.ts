@@ -1,5 +1,9 @@
 /** Unreleased v2 reader. Intentionally separate from the destructive v1 repair/snap path. */
 
+import {
+  CREATION_VERSION_LIMITS,
+  NAMED_VERSION_ID_PATTERN,
+} from '@sistemazero/core/creations/named-versions'
 import { isMoldaAssetId } from '../core/id'
 import { isPaintTextureDensity, isTexelsPerUnit, MOLDA_LIMITS } from '../core/limits'
 import { isSnap, type MoldaPaletteFields, type Vec3 } from '../core/model'
@@ -12,6 +16,8 @@ import { sceneBounds } from './bounds'
 import type {
   ModelSceneNode,
   MoldaSceneDocument,
+  MoldaSceneVersion,
+  MoldaSceneVersionSnapshot,
   SceneImage,
   SceneImageLayer,
   SceneMaterial,
@@ -26,6 +32,7 @@ import { readSceneAnimations } from './readAnimation'
 import { readSceneGeometry } from './readGeometry'
 import { readSceneSkins } from './readSkin'
 import * as v from './validation'
+import { sceneVersionsChars } from './versionSize'
 
 interface ReadBudget {
   vertices: number
@@ -323,17 +330,47 @@ export type SceneDocumentStructureRead<Image> =
   | { status: 'invalid'; path: string; message: string; raw: unknown }
 export type SceneDocumentRead = SceneDocumentStructureRead<SceneImage>
 
+/** As imagens com os pixels no próprio documento (`Uint8Array` ou base64). */
+function readInlineImages(rawImages: unknown, paletteSize: number): SceneImage[] {
+  const budget = { pixels: 0, layers: 0 }
+  return v
+    .list(rawImages, 'images', SCENE_LIMITS.images)
+    .map((raw, i) => readSceneImage(raw, `images[${i}]`, budget, paletteSize))
+}
+
+/** O documento inteiro que um retrato representa: a identidade do documento + o retrato. */
+function versionDocument(
+  document: MoldaSceneDocument,
+  snapshot: MoldaSceneVersionSnapshot,
+): MoldaSceneDocument {
+  const {
+    versions: _versions,
+    animations: _animations,
+    skins: _skins,
+    customPalette: _customPalette,
+    extraColors: _extraColors,
+    ...identity
+  } = document
+  return { ...identity, ...snapshot, formatVersion: 2 }
+}
+
 /** Internal/dev reader only; callers retain raw on failure. The public capability is still v1. */
 export function readSceneDocument(raw: unknown): SceneDocumentRead {
-  const read = readSceneDocumentStructure(raw, (rawImages, paletteSize) => {
-    const budget = { pixels: 0, layers: 0 }
-    return v
-      .list(rawImages, 'images', SCENE_LIMITS.images)
-      .map((raw, i) => readSceneImage(raw, `images[${i}]`, budget, paletteSize))
-  })
+  const read = readSceneDocumentStructure(raw, readInlineImages)
   if (read.status !== 'valid') return read
   try {
     sceneBounds(indexSceneDocument(read.document))
+    // Cada retrato passa pela MESMA conferência do documento (referências, limites, animação, pele).
+    for (const [i, version] of (read.document.versions ?? []).entries()) {
+      try {
+        sceneBounds(indexSceneDocument(versionDocument(read.document, version.snapshot)))
+      } catch (error) {
+        throw new v.SceneValidationError(
+          `versions[${i}].snapshot${error instanceof v.SceneValidationError ? `.${error.path}` : ''}`,
+          error instanceof Error ? error.message : 'Versão inválida.',
+        )
+      }
+    }
     return read
   } catch (error) {
     return {
@@ -357,8 +394,10 @@ export function readSceneDocumentStructure<Image>(
   try {
     const row = v.record(raw, '$')
     const version = v.number(row.formatVersion, 'formatVersion', 1, Number.MAX_SAFE_INTEGER, true)
-    if (version !== 2) return { status: 'unsupported', version, raw }
+    // 3 = a cena com as versões nomeadas do Construtor; `versions` só existe a partir dela.
+    if (version !== 2 && version !== 3) return { status: 'unsupported', version, raw }
     v.record(row, '$', [
+      ...(version === 3 ? ['versions'] : []),
       'id',
       'name',
       'createdAt',
@@ -434,6 +473,12 @@ export function readSceneDocumentStructure<Image>(
     }
     if (document.thumb !== undefined)
       v.requireScene(document.thumb.startsWith('data:image/'), 'thumb', 'Miniatura inválida.')
+    // O documento devolvido é 3 se, e só se, tem versões (um 3 sem versões volta como 2).
+    const versions = row.versions === undefined ? [] : readSceneVersions(row.versions, row)
+    if (versions.length) {
+      document.formatVersion = 3
+      document.versions = versions
+    }
     return { status: 'valid', document }
   } catch (error) {
     return {
@@ -443,4 +488,79 @@ export function readSceneDocumentStructure<Image>(
       message: error instanceof Error ? error.message : 'Documento inválido.',
     }
   }
+}
+
+const SNAPSHOT_KEYS = [
+  'paletteId',
+  'customPalette',
+  'extraColors',
+  'settings',
+  'nodes',
+  'geometries',
+  'materials',
+  'images',
+  'mirrors',
+  'animations',
+  'skins',
+] as const
+
+/**
+ * As versões nomeadas do Construtor (só no `formatVersion` 3). Estritas como o resto do leitor:
+ * acima de `CREATION_VERSION_LIMITS` (quantidade, nome ou tamanho somado), id repetido ou torto,
+ * campo desconhecido ou retrato inválido recusam o documento inteiro. O retrato é lido pelo MESMO
+ * leitor do documento (paleta, grade, peças, geometrias, materiais, imagens, espelhos, animações e
+ * pele), com a identidade do documento; os pixels dele ficam sempre no próprio arquivo.
+ */
+function readSceneVersions(raw: unknown, row: Record<string, unknown>): MoldaSceneVersion[] {
+  const seen = new Set<string>()
+  const versions = v.list(raw, 'versions', CREATION_VERSION_LIMITS.max).map((item, i) => {
+    const path = `versions[${i}]`
+    const entry = v.record(item, path, ['id', 'name', 'createdAt', 'snapshot'])
+    const id = v.text(entry.id, `${path}.id`, 64)
+    v.requireScene(
+      NAMED_VERSION_ID_PATTERN.test(id) && !seen.has(id),
+      `${path}.id`,
+      'Identificador de versão inválido.',
+    )
+    seen.add(id)
+    const name = v.text(entry.name, `${path}.name`, CREATION_VERSION_LIMITS.nameMax)
+    v.requireScene(name.trim().length > 0, `${path}.name`, 'Nome de versão vazio.')
+    const createdAt = v.number(entry.createdAt, `${path}.createdAt`, 0)
+    const snapshotRow = v.record(entry.snapshot, `${path}.snapshot`, SNAPSHOT_KEYS)
+    const read = readSceneDocumentStructure(
+      {
+        id: row.id,
+        name: row.name,
+        createdAt: row.createdAt,
+        updatedAt: row.updatedAt,
+        kind: 'model',
+        formatVersion: 2,
+        ...snapshotRow,
+      },
+      readInlineImages,
+    )
+    if (read.status !== 'valid')
+      throw new v.SceneValidationError(
+        `${path}.snapshot${read.status === 'invalid' ? `.${read.path}` : ''}`,
+        read.status === 'invalid' ? read.message : 'Versão inválida.',
+      )
+    const {
+      id: _id,
+      name: _name,
+      createdAt: _createdAt,
+      updatedAt: _updatedAt,
+      thumb: _thumb,
+      kind: _kind,
+      formatVersion: _formatVersion,
+      versions: _versions,
+      ...snapshot
+    } = read.document
+    return { id, name, createdAt, snapshot }
+  })
+  v.requireScene(
+    sceneVersionsChars(versions) <= CREATION_VERSION_LIMITS.maxChars,
+    'versions',
+    'As versões passaram do tamanho guardado.',
+  )
+  return versions
 }

@@ -1,3 +1,5 @@
+import { CONSTRUTOR_FORMATO } from './named-versions'
+
 /**
  * Versão de formato das criações do Pinta na nuvem (`creations.format_version`).
  *
@@ -12,6 +14,10 @@
  *
  * A versão declarada é função do TIPO, nunca do conteúdo: se dependesse do conteúdo, apagar a
  * única camada nova de um mapa faria o próprio cliente atual declarar menos e ser recusado.
+ *
+ * Construtor (17/12/2026): personagem e cenário vetoriais ganharam uma escada própria
+ * (`PINTA_VECTOR_WRITE_FORMAT_VERSION`), publicada em dois passos pelo interruptor
+ * `CONSTRUTOR_FORMATO.grava`. O passo A só lê; o passo B declara. Ver o comentário da constante.
  */
 
 /**
@@ -126,9 +132,48 @@ export function pintaInventoryFloorConfirmed(
   return Number.isInteger(confirmed) && confirmed >= required && confirmed <= reader
 }
 
+/**
+ * Personagem e cenário vetoriais com camadas com nome e versões do Construtor (proposta "Pinta e
+ * Molda para o Construtor", 17/12/2026). É OUTRA escada, só destes dois tipos: hoje eles não
+ * declaram nada (1) e um Pinta sem o leitor novo descarta `vectorLayers` e `versions` calado.
+ *
+ * Por que 2 (e não 7, acima do leitor de hoje): `PINTA_MAX_READ_FORMAT_VERSION` é um teto ÚNICO
+ * para todos os tipos, e subir para 7 abriria aos leitores comuns os mapas 7/8 do ateliê, que só o
+ * leitor do inventário entende. Com 2 o cliente antigo ainda LISTA o item, mas:
+ * - o corpo vem no envelope `.pinta.json` 10 (`VECTOR_LAYERS_VERSION` em `pinta/export/
+ *   projectJson.ts`), que ele recusa inteiro: não baixa, não cria cópia, não grava por cima;
+ * - a subida dele declara 1 e o servidor recusa (`CREATION_CLIENT_OUTDATED`): uma cópia local
+ *   cortada por uma aba antiga nunca sobe. A `PintaFormatMemory` do member-shell passa a valer
+ *   para estes tipos junto (ela liga quando o tipo declara mais que 1) e compara o carimbo
+ *   `schema` (1 com os campos novos, `PINTA_VECTOR_SCHEMA` do pacote).
+ *
+ * ROLLOUT EM DOIS PASSOS (o mesmo "leitor antes do gravador" do topo do arquivo), pelo interruptor
+ * `CONSTRUTOR_FORMATO.grava` (`./named-versions`):
+ * 1. Passo A (`grava: false`): o sanitizador do Pinta guarda `vectorLayers`/`versions`, o leitor do
+ *    envelope aceita o 10, e estes tipos continuam declarando 1. Nenhuma tela cria os campos.
+ * 2. Passo B (`grava: true`): estes tipos passam a declarar `PINTA_VECTOR_WRITE_FORMAT_VERSION` e a
+ *    tela do Construtor liga. Só depois de A verificado na staging (na produção, a mesma ordem).
+ * 3. Rollback de B volta para A, que lê tudo o que B gravou; os itens que B tocou ficam em 2 na
+ *    conta e as subidas de A (que declara 1) recebem 409 até B voltar: nada se perde na nuvem.
+ *
+ * A declaração continua função do TIPO (e do passo publicado), nunca do conteúdo: um desenho que
+ * perdeu a última camada nomeada continua declarando 2.
+ */
+export const PINTA_VECTOR_WRITE_FORMAT_VERSION = 2
+
+const CONSTRUTOR_VECTOR_KINDS: ReadonlySet<string> = new Set(['vector-sprite', 'vector-background'])
+
+/** Personagem ou cenário vetorial (os tipos com camadas e versões do Construtor)? */
+export function isPintaConstrutorVectorKind(kind: string): boolean {
+  return CONSTRUTOR_VECTOR_KINDS.has(kind)
+}
+
 /** A versão que um desenho deste tipo declara ao subir. */
 export function pintaWriteFormatVersion(kind: string): number {
-  return isPintaVersionedKind(kind) ? PINTA_MAP_WRITE_FORMAT_VERSION : 1
+  if (isPintaVersionedKind(kind)) return PINTA_MAP_WRITE_FORMAT_VERSION
+  if (CONSTRUTOR_FORMATO.grava && isPintaConstrutorVectorKind(kind))
+    return PINTA_VECTOR_WRITE_FORMAT_VERSION
+  return 1
 }
 
 /** Este código consegue ler um item que a nuvem lista com esta versão? Ausente = 1. */

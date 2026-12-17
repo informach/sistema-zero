@@ -128,7 +128,7 @@ test('versões futuras, campos desconhecidos e dados cortados não são normaliz
   })
   expect(
     await readPintaLessonDocument(
-      JSON.stringify({ ...envelope, gallery: { ...envelope.gallery, version: 10 } }),
+      JSON.stringify({ ...envelope, gallery: { ...envelope.gallery, version: 11 } }),
     ),
   ).toEqual({ ok: false, reason: 'unsupported' })
   for (const input of [

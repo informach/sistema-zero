@@ -117,12 +117,13 @@ describe('unreleased scene document reader', () => {
   test('ler a geração seguinte não autoriza o caminho v1 a escrevê-la nem a saneá-la', () => {
     const json = sceneToJson(fixture())
     // O cliente sabe abrir a v2, mas por ESTE leitor, não pelo v1 nem pelo sanitize.
-    expect(MOLDA_MAX_READ_VERSION).toBe(2)
+    // 3 = a cena com as versões nomeadas do Construtor (17/12/2026): este leitor também a abre.
+    expect(MOLDA_MAX_READ_VERSION).toBe(3)
     expect(MOLDA_DOCUMENT_WRITE_VERSION).toBe(1)
     expect(readMoldaDocument(json)).toEqual({ status: 'unsupported', version: 2, raw: json })
     expect(sanitizeMoldaAsset(json)).toBeNull()
-    const future = { ...json, formatVersion: 3, newAuthorialData: ['keep'] }
-    expect(readSceneDocument(future)).toEqual({ status: 'unsupported', version: 3, raw: future })
+    const future = { ...json, formatVersion: 4, newAuthorialData: ['keep'] }
+    expect(readSceneDocument(future)).toEqual({ status: 'unsupported', version: 4, raw: future })
   })
 
   test('unknown fields and malformed values retain the entire raw document for recovery', () => {

@@ -1,14 +1,22 @@
-import { expect, test } from 'bun:test'
+import { afterEach, expect, test } from 'bun:test'
+import { CONSTRUTOR_FORMATO } from './named-versions'
 import {
+  isPintaConstrutorVectorKind,
   isPintaVersionedKind,
   PINTA_MAP_WRITE_FORMAT_VERSION,
   PINTA_MAX_READ_FORMAT_VERSION,
+  PINTA_VECTOR_WRITE_FORMAT_VERSION,
   pintaCanReadFormatVersion,
   pintaCanWriteNativeSchema,
   pintaInventoryFloor,
   pintaInventoryFloorConfirmed,
   pintaWriteFormatVersion,
 } from './pinta-format'
+
+const publicado = CONSTRUTOR_FORMATO.grava
+afterEach(() => {
+  CONSTRUTOR_FORMATO.grava = publicado
+})
 
 test('o piso das dependências preserva formatos futuros e separa a capacidade de leitura da escrita do item', () => {
   for (const kind of ['tilemap', 'tileset', 'vector-tileset', 'map-set']) {
@@ -49,20 +57,47 @@ test('a versão declarada depende só do tipo do desenho', () => {
     expect(isPintaVersionedKind(kind)).toBe(true)
     expect(pintaWriteFormatVersion(kind)).toBe(PINTA_MAP_WRITE_FORMAT_VERSION)
   }
-  for (const kind of [
-    'sprite',
-    'background',
-    'vector-background',
-    'palette-library',
-    'deleted',
-    '',
-  ])
+  for (const grava of [false, true]) {
+    CONSTRUTOR_FORMATO.grava = grava
+    for (const kind of ['sprite', 'background', 'pixel-sprite', 'palette-library', 'deleted', ''])
+      expect(pintaWriteFormatVersion(kind)).toBe(1)
+  }
+})
+
+test('Construtor, passo A: o personagem e o cenário vetoriais continuam declarando 1', () => {
+  CONSTRUTOR_FORMATO.grava = false
+  for (const kind of ['vector-sprite', 'vector-background']) {
+    expect(isPintaConstrutorVectorKind(kind)).toBe(true)
+    expect(isPintaVersionedKind(kind)).toBe(false)
     expect(pintaWriteFormatVersion(kind)).toBe(1)
+  }
+  // O leitor do passo A já aceita o que o passo B vai declarar.
+  expect(pintaCanReadFormatVersion(PINTA_VECTOR_WRITE_FORMAT_VERSION)).toBe(true)
+})
+
+test('Construtor, passo B: só o personagem e o cenário vetoriais declaram a versão nova', () => {
+  CONSTRUTOR_FORMATO.grava = true
+  for (const kind of ['vector-sprite', 'vector-background'])
+    expect(pintaWriteFormatVersion(kind)).toBe(PINTA_VECTOR_WRITE_FORMAT_VERSION)
+  for (const kind of ['tilemap', 'tileset', 'vector-tileset', 'map-set'])
+    expect(pintaWriteFormatVersion(kind)).toBe(PINTA_MAP_WRITE_FORMAT_VERSION)
+  expect(isPintaConstrutorVectorKind('vector-tileset')).toBe(false)
+  // A cliente antiga declara 1 para estes tipos: o servidor a recusa sobre um item em 2.
+  expect(PINTA_VECTOR_WRITE_FORMAT_VERSION).toBeGreaterThan(1)
+  // O carimbo 1 dos campos novos cabe em qualquer declaração.
+  expect(pintaCanWriteNativeSchema(1, PINTA_VECTOR_WRITE_FORMAT_VERSION)).toBe(true)
+  expect(pintaCanWriteNativeSchema(1, 1)).toBe(true)
 })
 
 test('nunca se declara uma versão que este código não lê', () => {
   expect(PINTA_MAP_WRITE_FORMAT_VERSION).toBeLessThanOrEqual(PINTA_MAX_READ_FORMAT_VERSION)
   expect(PINTA_MAP_WRITE_FORMAT_VERSION).toBeGreaterThanOrEqual(1)
+  expect(PINTA_VECTOR_WRITE_FORMAT_VERSION).toBeLessThanOrEqual(PINTA_MAX_READ_FORMAT_VERSION)
+  for (const grava of [false, true]) {
+    CONSTRUTOR_FORMATO.grava = grava
+    for (const kind of ['vector-sprite', 'vector-background', 'tilemap', 'pixel-sprite'])
+      expect(pintaCanReadFormatVersion(pintaWriteFormatVersion(kind))).toBe(true)
+  }
 })
 
 test('a declaração atual protege documentos nativos 5 do cliente completo que declara 3', () => {
@@ -102,5 +137,7 @@ test('os números de hoje estão travados: mudar é seguir o procedimento do pin
     leitura: PINTA_MAX_READ_FORMAT_VERSION as number,
     escrita: PINTA_MAP_WRITE_FORMAT_VERSION as number,
   }).toEqual({ leitura: 6, escrita: 6 })
+  // Construtor: escada própria do personagem e do cenário vetoriais (passo B do rollout).
+  expect(PINTA_VECTOR_WRITE_FORMAT_VERSION as number).toBe(2)
   expect(pintaCanReadFormatVersion(PINTA_MAP_WRITE_FORMAT_VERSION)).toBe(true)
 })

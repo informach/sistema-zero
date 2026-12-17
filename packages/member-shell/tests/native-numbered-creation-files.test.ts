@@ -1,9 +1,10 @@
 /** Contratos privados sintéticos + armazenamento dublê + codecs reais. Não são provas Auth/R2 reais. */
-import { expect, mock, test } from 'bun:test'
+import { afterEach, expect, mock, test } from 'bun:test'
 import { createHash, randomUUID } from 'node:crypto'
 import { gzipSync } from 'node:zlib'
 import { canonicalJson, creationStorageKey } from '@sistemazero/core/creations'
 import { canonicalCreationObjectKey } from '@sistemazero/core/creations/canonical-object-retirement'
+import { CONSTRUTOR_FORMATO } from '@sistemazero/core/creations/named-versions'
 import {
   NumberedCreationRequestSchema,
   NumberedCreationTicketSchema,
@@ -11,6 +12,7 @@ import {
 import { createTextureAsset, assetToJson as moldaJson } from '@sistemazero/molda/assets'
 import { createLessonSceneDocument, sceneToJson } from '@sistemazero/molda/scene-document'
 import { createAsset, assetToJson as pintaJson } from '@sistemazero/pinta/assets'
+import { saveSceneVersion } from '../../molda/src/scene/sceneVersions'
 import type { SessionUser } from '../src/lib/types'
 
 mock.module('server-only', () => ({}))
@@ -63,7 +65,7 @@ function blob(
     cancelled: () => cancelled,
   }
 }
-function documentFixture(kind: 'pinta' | 'molda1' | 'molda2', itemId: string) {
+function documentFixture(kind: 'pinta' | 'molda1' | 'molda2' | 'molda3', itemId: string) {
   if (kind === 'pinta') {
     const asset = {
       ...createAsset({ kind: 'pixel-sprite', name: 'heroi', frameSize: 16 }),
@@ -82,19 +84,24 @@ function documentFixture(kind: 'pinta' | 'molda1' | 'molda2', itemId: string) {
       formatVersion: 1,
     }
   }
-  const scene = {
+  const plain = {
     ...createLessonSceneDocument({ start: { kind: 'empty' }, modelName: 'Casa', id: itemId }),
     createdAt: base,
     updatedAt: base,
   }
+  // molda3: a cena com uma versão nomeada do Construtor (o gravador só escreve 3 no passo B).
+  const scene =
+    kind === 'molda3' ? saveSceneVersion(plain, { name: 'Primeira', now: base, id: 'v1' }) : plain
+  if (!scene) throw new Error('não guardou a versão')
+  const json = sceneToJson(scene)
   return {
-    text: JSON.stringify(sceneToJson(scene)),
+    text: JSON.stringify(json),
     name: scene.name,
     documentKind: scene.kind,
-    formatVersion: 2,
+    formatVersion: json.formatVersion,
   }
 }
-function fixture(kind: 'pinta' | 'molda1' | 'molda2' = 'molda1', child = false) {
+function fixture(kind: 'pinta' | 'molda1' | 'molda2' | 'molda3' = 'molda1', child = false) {
   let now = base
   const id = randomUUID(),
     creator = randomUUID(),
@@ -267,11 +274,18 @@ function fixture(kind: 'pinta' | 'molda1' | 'molda2' = 'molda1', child = false) 
     },
   }
 }
+const gravaPublicado = CONSTRUTOR_FORMATO.grava
+afterEach(() => {
+  CONSTRUTOR_FORMATO.grava = gravaPublicado
+})
 test.each([
   'pinta',
   'molda1',
   'molda2',
+  'molda3',
 ] as const)('documento %s usa codec real e mantém hashes gzip/JSON distintos', async (kind) => {
+  // O passo B do rollout liga a gravação do formato 3; o `afterEach` volta ao publicado.
+  if (kind === 'molda3') CONSTRUTOR_FORMATO.grava = true
   const f = fixture(kind),
     intent = f.capture(),
     proof = await verifyNativeNumberedUpload({

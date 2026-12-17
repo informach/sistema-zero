@@ -100,8 +100,9 @@ export async function mutateSceneBlobStorage(
   )
   if (input) {
     const version = checkMoldaDocumentVersion(input)
-    // Public registry still reads v1; this isolated writer also understands native v2.
-    if (version.status === 'unsupported' && version.version > 2)
+    // Public registry still reads v1; this isolated writer also understands native v2 and the
+    // Construtor's v3 (v2 + named versions, `readSceneDocument`).
+    if (version.status === 'unsupported' && version.version > 3)
       throw new MoldaUnsupportedVersionError(version.version)
   }
   // prepare owns ALL input fields and pixels before its first await.

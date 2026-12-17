@@ -558,7 +558,7 @@ test('Molda keeps its native document codec; malformed or future document never 
     ...sceneToJson(
       createLessonSceneDocument({ id: BLOCK, start: { kind: 'empty' }, modelName: 'Casa' }),
     ),
-    formatVersion: 3,
+    formatVersion: 4,
   }
   for (const document of [null, future]) {
     const g = fixture('lesson-molda')

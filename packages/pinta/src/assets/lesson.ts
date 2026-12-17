@@ -54,7 +54,8 @@ export async function readPintaLessonDocument(json: string): Promise<PintaLesson
       gallery.version < 1
     )
       return refuse('invalid')
-    if (gallery.version > 9) return refuse('unsupported')
+    // 10 = personagem/cenário vetorial com camadas com nome ou versões (Construtor, 17/12/2026).
+    if (gallery.version > 10) return refuse('unsupported')
     // Reject duplicate IDs before a compatible importer can rename or coalesce them.
     const ids = new Set<string>()
     for (const item of gallery.assets) {
