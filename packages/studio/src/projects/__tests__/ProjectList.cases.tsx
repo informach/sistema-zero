@@ -1,5 +1,6 @@
 import { afterEach, describe, expect, it, mock } from 'bun:test'
 import { cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react'
+import { setStudioZappyVoice } from '../../core/deviceSpeech'
 import {
   PROJECT_META_KEY_PREFIX,
   projectMetaKey,
@@ -573,12 +574,20 @@ describe('ProjectList — a nova criação da Cena Viva (Faísca e Explorador, C
 
   it('Faísca: a pergunta é dita no próprio toque de "Novo projeto" (o iOS só libera a voz assim)', async () => {
     const spoken: string[] = []
+    const local: string[] = []
+    const unregister = setStudioZappyVoice({
+      ready: (text) => {
+        spoken.push(text)
+        return null
+      },
+      resolve: async () => null,
+    })
     const win = window as unknown as Record<string, unknown>
     const before = { synth: win.speechSynthesis, utterance: win.SpeechSynthesisUtterance }
     win.speechSynthesis = {
       cancel() {},
       getVoices: () => [],
-      speak: (utterance: { text: string }) => spoken.push(utterance.text),
+      speak: (utterance: { text: string }) => local.push(utterance.text),
     }
     win.SpeechSynthesisUtterance = class {
       lang = ''
@@ -601,7 +610,9 @@ describe('ProjectList — a nova criação da Cena Viva (Faísca e Explorador, C
       const dialog = await screen.findByRole('dialog', { name: question })
       fireEvent.click(within(dialog).getByRole('button', { name: 'Ouvir: Na mesa 3D' }))
       expect(spoken.at(-1)).toContain('Na mesa 3D. Os personagens ficam em pé')
+      expect(local).toEqual([])
     } finally {
+      unregister()
       // Sem voz antes (happy-dom): a chave sai, para o "Ouvir" não aparecer nos casos seguintes.
       if (before.synth === undefined) delete win.speechSynthesis
       else win.speechSynthesis = before.synth
