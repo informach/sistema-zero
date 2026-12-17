@@ -2,11 +2,14 @@ import {
   ACTIVITY_LEARNING_NOTICE,
   type ActivityAssessmentCandidatesQuery,
   ActivityAssessmentCandidatesSchema,
+  type ActivityAssessmentReport,
   type ActivityLearningQuery,
   ActivityLearningReportSchema,
   ActivitySkillObservationSchema,
+  activityAssessmentReport,
 } from '@sistemazero/core/activity-learning'
 import { sql } from 'drizzle-orm'
+import { z } from 'zod'
 import type { Database } from './db'
 
 type Tx = Parameters<Parameters<Database['transaction']>[0]>[0]
@@ -30,6 +33,35 @@ function scoped(profileId: string) {
 /** Family identities include the editorial namespace, never a household identity. */
 const familyKey = (namespace: ReturnType<typeof sql>, family: ReturnType<typeof sql>) =>
   sql`jsonb_build_array(${namespace},${family})::text`
+
+const nullableText = z.string().nullable()
+/** What the SQL below projects from the pinned revision and the child's own latest evidence. */
+const AssessmentReportRowSchema = z.object({
+  attemptId: z.string(),
+  startedAt: z.string(),
+  completedAt: z.string(),
+  steps: z.array(
+    z.object({
+      title: z.string(),
+      criterion: nullableText,
+      skillKey: nullableText,
+      problemFamilyKey: nullableText,
+      kind: z.string(),
+      choices: z.array(z.object({ id: z.string(), label: z.string() })).nullable(),
+      answerId: nullableText,
+      feedbackByChoiceId: z.record(z.string(), z.string()).nullable(),
+      response: z
+        .object({
+          result: z.string(),
+          submitted: z.boolean(),
+          choiceId: nullableText,
+          summary: z.string(),
+          feedback: z.string(),
+        })
+        .nullable(),
+    }),
+  ),
+})
 
 /** Read through the caller's existing learner/guardian transaction and authority deadline. */
 export class DrizzleActivityLearningRepository {
@@ -170,6 +202,73 @@ export class DrizzleActivityLearningRepository {
           history.length > 20 && last ? { before: last.startedAt, beforeId: last.attemptId } : null,
       },
     })
+  }
+
+  /**
+   * Per-question detail of the child's own COMPLETED assessments, with the pinned solution.
+   * Guardian-only: the learner route never calls this, and the SQL re-checks owner and state.
+   */
+  async assessmentReports(
+    tx: Tx,
+    budget: Budget,
+    profileId: string,
+    attemptIds: readonly string[],
+  ): Promise<Map<string, ActivityAssessmentReport>> {
+    const reports = new Map<string, ActivityAssessmentReport>()
+    if (!attemptIds.length) return reports
+    if (attemptIds.length > 20) throw new Error('O relatório cobre no máximo uma página.')
+    await budget()
+    const rows = await tx.execute<Record<string, unknown>>(sql`
+      select a.id::text as "attemptId",${instant(sql`a.started_at`)} as "startedAt",
+        ${instant(sql`a.completed_at`)} as "completedAt",
+        coalesce((select jsonb_agg(jsonb_build_object(
+          'title',coalesce(t.step->>'title',''),
+          'criterion',(select c->>'statement' from jsonb_array_elements(
+              case when jsonb_typeof(r.content->'criteria')='array' then r.content->'criteria' else '[]'::jsonb end) c
+            where c->>'id'=t.step->'criterionIds'->>0 limit 1),
+          'skillKey',t.step->'learning'->>'skillKey',
+          'problemFamilyKey',t.step->'learning'->>'problemFamilyKey',
+          'kind',coalesce(t.step->'workspace'->'interaction'->>'kind',''),
+          'choices',case when jsonb_typeof(t.step#>'{workspace,interaction,config,choices}')='array'
+            then (select jsonb_agg(jsonb_build_object('id',x.choice->>'id','label',x.choice->>'label') order by x.ord)
+              from jsonb_array_elements(t.step#>'{workspace,interaction,config,choices}') with ordinality x(choice,ord))
+            end,
+          'answerId',t.step#>>'{workspace,interaction,solution,answerId}',
+          'feedbackByChoiceId',case when jsonb_typeof(t.step#>'{workspace,interaction,solution,feedbackByChoiceId}')='object'
+            then t.step#>'{workspace,interaction,solution,feedbackByChoiceId}' end,
+          'response',(select jsonb_build_object('result',e.result,
+              'submitted',coalesce(e.interaction_payload->>'submitted','false')='true',
+              'choiceId',e.interaction_payload#>>'{state,choiceId}',
+              'summary',coalesce(e.interaction_payload->>'summary',''),
+              'feedback',coalesce(e.interaction_payload->>'feedback',''))
+            from members.participation_evidence e
+            where e.attempt_id=a.id and e.actor_id=${profileId}::uuid and e.step_id::text=t.step->>'id'
+              and e.kind='interactive_response' order by e.sequence desc limit 1)
+        ) order by t.ord)
+        from jsonb_array_elements(chosen.v->'steps') with ordinality t(step,ord)
+        where t.step->'workspace'->>'kind'='interactive'),'[]'::jsonb) as steps
+      from members.activity_attempts a
+      join members.activity_revisions r on r.id=a.revision_id
+      cross join lateral (select v from jsonb_array_elements(r.content->'variants') v
+        where v->>'id'=a.variant_id::text limit 1) chosen
+      where a.profile_id=${profileId}::uuid and a.state='completed' and a.completed_at is not null
+        and coalesce(chosen.v->'interactionPolicy'->>'mode','mastery')='assessment'
+        and a.id in (${sql.join(
+          attemptIds.map((id) => sql`${id}::uuid`),
+          sql`, `,
+        )})`)
+    for (const raw of rows) {
+      const row = AssessmentReportRowSchema.parse(raw)
+      reports.set(
+        row.attemptId,
+        activityAssessmentReport({
+          startedAt: row.startedAt,
+          completedAt: row.completedAt,
+          steps: row.steps,
+        }),
+      )
+    }
+    return reports
   }
 
   async candidates(

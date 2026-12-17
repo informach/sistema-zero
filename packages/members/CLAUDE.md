@@ -496,6 +496,17 @@ confirmar diretamente uma prova sintética não cobria a passagem que falhou em 
   conclusão e recompensa não são afirmação de domínio. V1/v2 mantêm seus requisitos de acerto.
 - `tests/db/activity-interactions.test.ts` prova a persistência e as projeções com PostgreSQL real,
   migrations oficiais, replay, CAS, autorização, retomada e imutabilidade após encerramento.
+- **Relatório do simulado para o adulto (17/12/2026, sem migration):** na rota do responsável
+  (`GET /members/parents/children/:profileId/activity-learning`), cada avaliação ENCERRADA da página
+  ganha `report` (`ActivityGuardianLearningReportSchema` do core): por questão, tema (do critério
+  "Questão N: <tema>."), aula (`explorador-aula-NN`), resposta, certa, "o que o erro indica"
+  (`feedbackByChoiceId` da escolhida, da revisão FIXADA) e, no geral, acertos, brancos, tempo
+  (início → encerramento), pontos do Canguru (`CANGURU_SCORING`, só quando toda questão tem
+  `:Npts`) e os jogos a treinar (paradas do Explorador Básico). `ActivityLearningService.guardian`
+  chama `assessmentReports` só com os ids encerrados e o SQL reconfere dono, estado e modo; a rota
+  da criança (`mine`) nunca chama e o contrato dela (`ActivityLearningReportSchema`) é estrito: um
+  `report` vazado reprova a leitura no BFF. Testes: `tests/unit/activity-learning-assessment-report`
+  (fakes) e o caso de avaliação em `tests/db/activity-learning.test.ts` (opt-in).
 
 
 ## Respostas interativas da Biblioteca (08/12/2026, migration 0311)

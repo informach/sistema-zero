@@ -1,7 +1,11 @@
 import type { ActivityPlayerView } from '@sistemazero/core/activity-attempts'
 import { ActivityPlayer } from '@sistemazero/member-shell/components/activity-library/activity-player'
 import { createActivityPlayerApi } from '@sistemazero/member-shell/components/activity-library/activity-player-api'
-import { type ReactNode, useEffect, useState } from 'react'
+import {
+  AberturaDoSimulado,
+  SimuladoDoExplorador,
+} from '@sistemazero/member-shell/components/activity-library/explorador-simulado/simulado-do-explorador'
+import { type CSSProperties, type ReactNode, useEffect, useState } from 'react'
 import { createRoot } from 'react-dom/client'
 import {
   FaiscaJogoAbertura,
@@ -125,8 +129,73 @@ function FaiscaTela({ tela }: { tela: string }) {
   )
 }
 
+const CORES_DO_SIMULADO = {
+  '--fg-ilha': '#1b5cf3',
+  '--fg-ilha-escura': '#1343b8',
+  '--fg-ilha-clara': '#dde7fb',
+  '--fg-ilha-linha': '#a9c0f0',
+} as CSSProperties
+const JOGOS_DO_EXPLORADOR = Object.fromEntries(
+  Array.from({ length: 18 }, (_, i) => [i + 1, `#jogo-${String(i + 1).padStart(2, '0')}`]),
+)
+
+/**
+ * O Simulado do Explorador (`?simulado=mirim-1-fase-1`): a tentativa em memória do servidor da
+ * prévia. `&entregue=1` abre no resultado; `&tela=ficha` mostra a ficha; `&pular=1` abre já na
+ * questão (como vindo da ficha). O "Treinar" vai a `#jogo-NN` e o "Sair" a `#saiu`.
+ */
+function SimuladoPreview() {
+  const params = new URLSearchParams(location.search)
+  const [view, setView] = useState<ActivityPlayerView | null>(null)
+  const [erro, setErro] = useState<string | null>(null)
+  useEffect(() => {
+    fetch(`/__preview/simulado${location.search}`)
+      .then(async (response) => {
+        if (!response.ok) throw new Error(await response.text())
+        return response.json()
+      })
+      .then(setView)
+      .catch((failure) => setErro(String(failure)))
+  }, [])
+  if (erro) return <p role="alert">{erro}</p>
+  if (!view) return <p>Preparando o simulado…</p>
+  const sair = () => {
+    location.hash = 'saiu'
+  }
+  return (
+    <FaiscaTelaDeJogo cores={CORES_DO_SIMULADO}>
+      {params.get('tela') === 'ficha' ? (
+        <AberturaDoSimulado
+          content={view.content}
+          acao={{
+            rotulo: 'Começar',
+            onClick: () => {
+              params.delete('tela')
+              params.set('pular', '1')
+              location.search = params.toString()
+            },
+          }}
+          onSair={sair}
+        />
+      ) : (
+        <SimuladoDoExplorador
+          initial={view}
+          api={api}
+          onSair={sair}
+          pularAbertura={params.has('pular')}
+          treinos={async () => JOGOS_DO_EXPLORADOR}
+          abrirTreino={(href) => {
+            location.hash = href
+          }}
+        />
+      )}
+    </FaiscaTelaDeJogo>
+  )
+}
+
 /** Ensaio local: usa o player e o CSS reais. Nenhuma chamada ao ambiente publicado. */
 function Preview() {
+  if (new URLSearchParams(location.search).has('simulado')) return <SimuladoPreview />
   const tela = new URLSearchParams(location.search).get('tela')
   if (tela === 'abertura' || tela === 'trilha') return <FaiscaTela tela={tela} />
   if (tela)

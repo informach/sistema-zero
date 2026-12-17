@@ -7,6 +7,7 @@ import {
   ActivityInteractionSupportSchema,
 } from '../activity-interactions'
 import {
+  ActivityAssessmentReviewSchema,
   type ActivityPublicationContent,
   ActivityToolSchema,
   LearnerActivityContentSchema,
@@ -714,6 +715,8 @@ export const ActivityPlayerViewSchema = z
     steps: z.array(AttemptStepProgressSchema).readonly(),
     checks: z.array(AttemptCheckViewSchema).readonly(),
     interactions: z.array(ActivityInteractionViewSchema).max(64).readonly().optional(),
+    /** Só em prova (modo avaliação) já encerrada: a certa e o caminho de cada questão. */
+    assessmentReview: ActivityAssessmentReviewSchema.optional(),
     missing: z.array(MissingRequirementSchema).readonly(),
     context: LearningContextSchema,
   })

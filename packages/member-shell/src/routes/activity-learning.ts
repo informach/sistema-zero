@@ -2,6 +2,7 @@ import 'server-only'
 import {
   ActivityAssessmentCandidatesQuerySchema,
   ActivityAssessmentCandidatesSchema,
+  ActivityGuardianLearningReportSchema,
   ActivityLearningQuerySchema,
   ActivityLearningReportSchema,
 } from '@sistemazero/core/activity-learning'
@@ -97,7 +98,8 @@ export function createActivityLearningRoutes(deps: {
         return read(
           request,
           `/members/parents/children/${profileId}/activity-learning`,
-          ActivityLearningReportSchema,
+          // Só o responsável lê o relatório por questão; a rota da criança segue estrita.
+          ActivityGuardianLearningReportSchema,
           ActivityLearningQuerySchema,
           true,
         )

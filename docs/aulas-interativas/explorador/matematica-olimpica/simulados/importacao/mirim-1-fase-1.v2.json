@@ -1,0 +1,1401 @@
+{
+  "schemaVersion": 1,
+  "kind": "library",
+  "sourceNamespace": "sistemazero.matematica.olimpica.avaliacoes",
+  "key": "avaliacao-mirim-1-fase-1",
+  "contentVersion": 2,
+  "library": {
+    "slug": "avaliacao-mirim-1-fase-1",
+    "title": "Avaliação reservada · Mirim 1 · 1ª fase",
+    "description": "Simulado autoral no formato da prova Mirim 1 · 1ª fase: 15 questões com figura, em 3 trechos com pausa, lidas pelo Zappy. Não é prova oficial nem tem nota de corte.",
+    "curriculumFramework": null
+  },
+  "activities": [
+    {
+      "sourceNamespace": "sistemazero.matematica.olimpica",
+      "key": "exam.mo.mirim-1-fase-1",
+      "contentVersion": 2,
+      "content": {
+        "title": "Simulado · Mirim 1 · 1ª fase",
+        "description": "Simulado autoral no formato da prova Mirim 1 · 1ª fase: 15 questões com figura, em 3 trechos com pausa, lidas pelo Zappy. Não é prova oficial nem tem nota de corte.",
+        "objectives": [
+          {
+            "key": "objetivo",
+            "observableResult": "Registrar as respostas do simulado e revisar as relações matemáticas depois do encerramento.",
+            "criterionKeys": [
+              "questao-01",
+              "questao-02",
+              "questao-03",
+              "questao-04",
+              "questao-05",
+              "questao-06",
+              "questao-07",
+              "questao-08",
+              "questao-09",
+              "questao-10",
+              "questao-11",
+              "questao-12",
+              "questao-13",
+              "questao-14",
+              "questao-15"
+            ]
+          }
+        ],
+        "criteria": [
+          {
+            "key": "questao-01",
+            "statement": "Questão 1: Centenas e o valor de cada casa.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "questao-02",
+            "statement": "Questão 2: O número que falta.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "questao-03",
+            "statement": "Questão 3: O colar que se repete.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "questao-04",
+            "statement": "Questão 4: Medir com a régua.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "questao-05",
+            "statement": "Questão 5: Ler o gráfico de desenhos.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "questao-06",
+            "statement": "Questão 6: Cubos pela vista de cima.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "questao-07",
+            "statement": "Questão 7: Girar um quarto de volta.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "questao-08",
+            "statement": "Questão 8: Combinar sem esquecer.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "questao-09",
+            "statement": "Questão 9: A balança em equilíbrio.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "questao-10",
+            "statement": "Questão 10: Caminhos na malha.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "questao-11",
+            "statement": "Questão 11: Quando os sinais tocam juntos.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "questao-12",
+            "statement": "Questão 12: Partes que se comparam.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "questao-13",
+            "statement": "Questão 13: Garantir no pior caso.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "questao-14",
+            "statement": "Questão 14: A fila contada pelos dois lados.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "questao-15",
+            "statement": "Questão 15: Dias da semana.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          }
+        ],
+        "skillsPracticed": ["planejar", "testar"],
+        "curricularReferences": [],
+        "startingInstructions": "São 15 questões, em 3 trechos com uma pausa entre eles. O Zappy lê cada questão. Dá para pular e voltar antes de entregar. A correção aparece depois de entregar. Não tem relógio: leva uns 45 minutos, com as pausas.",
+        "playtestProcedure": [],
+        "homeGuide": null,
+        "professionalGuide": null,
+        "homeGuidance": [
+          "Leia sem enfatizar a resposta. Peça que a pessoa mostre sua estratégia.",
+          "Depois da correção, proponha outro caso e registre o apoio utilizado."
+        ],
+        "professionalGuidance": [
+          "Conferir a relação matemática e as condições do enunciado.",
+          "Usar a rubrica para justificativas; quantidade de texto não determina correção.",
+          "Cada questão objetiva vale um ponto.",
+          "A conclusão registra a entrega, não uma nota de aprovação. A pontuação ponderada Canguru deve ser calculada pela regra acima após encerrar; o player nativo não soma esses pesos automaticamente."
+        ],
+        "variants": [
+          {
+            "key": "prova",
+            "title": "Mirim 1 · 1ª fase",
+            "modality": "interactive",
+            "interactionPolicy": {
+              "mode": "assessment"
+            },
+            "audience": "home",
+            "devices": ["desktop", "tablet", "phone"],
+            "format": "solve",
+            "authorialContribution": "Construir uma solução, registrar o raciocínio e conferir as condições.",
+            "requiredChanges": [],
+            "baseline": null,
+            "solution": null,
+            "estimatedMinutes": 45,
+            "prerequisites": [],
+            "supports": [
+              "Leitura compartilhada, desenhos, materiais e instruções curtas. Passar do objeto ao desenho e depois ao símbolo."
+            ],
+            "alternatives": [
+              "Responder por desenho ou fala com registro fiel por quem acompanha.",
+              "Usar botões e teclado quando o gesto motor não é o objetivo."
+            ],
+            "steps": [
+              {
+                "key": "questao-01",
+                "title": "Questão 1",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Um número tem 5 centenas, 4 dezenas e 2 unidades. Qual é esse número?",
+                    "hints": [],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "a",
+                          "label": "542"
+                        },
+                        {
+                          "id": "b",
+                          "label": "524"
+                        },
+                        {
+                          "id": "c",
+                          "label": "452"
+                        },
+                        {
+                          "id": "d",
+                          "label": "11"
+                        },
+                        {
+                          "id": "e",
+                          "label": "5042"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar esta questão em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "a",
+                      "feedbackByChoiceId": {
+                        "blank": "Ficou em branco.",
+                        "b": "Trocou dezenas e unidades: as 4 dezenas valem 40.",
+                        "c": "Trocou centenas e dezenas: são 5 centenas, 500.",
+                        "d": "Somou os algarismos. Cada um vale conforme a casa.",
+                        "e": "Tem um zero a mais: 500 + 40 + 2 dá 542."
+                      },
+                      "explanation": "Cinco quadrados de 100, quatro barras de 10 e dois pontos: 500 + 40 + 2 = 542."
+                    },
+                    "figure": {
+                      "kind": "explorador",
+                      "title": "Quadrados, barras e pontos",
+                      "description": "Cinco quadrados de 100, quatro barras de 10 e dois pontos de 1.",
+                      "desenho": "centenas",
+                      "valores": {
+                        "centenas": 5,
+                        "dezenas": 4,
+                        "unidades": 2
+                      }
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "explorador-aula-01",
+                  "problemFamilyKey": "simulado-explorador:mirim-1-fase-1",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "exam.mo.mirim-1-fase-1.v2.1"
+                },
+                "criterionKeys": ["questao-01"],
+                "assets": []
+              },
+              {
+                "key": "questao-02",
+                "title": "Questão 2",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Que número falta? 5 mais o número escondido dá 9.",
+                    "hints": [],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "a",
+                          "label": "14"
+                        },
+                        {
+                          "id": "b",
+                          "label": "9"
+                        },
+                        {
+                          "id": "c",
+                          "label": "4"
+                        },
+                        {
+                          "id": "d",
+                          "label": "3"
+                        },
+                        {
+                          "id": "e",
+                          "label": "5"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar esta questão em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "c",
+                      "feedbackByChoiceId": {
+                        "blank": "Ficou em branco.",
+                        "a": "Somou 5 e 9. A pergunta é quanto falta do 5 até o 9.",
+                        "b": "9 é o total, não o que falta.",
+                        "d": "Conte de novo: 6, 7, 8, 9. São 4.",
+                        "e": "5 + 5 = 10, passa do 9."
+                      },
+                      "explanation": "Do 5 até o 9: 6, 7, 8, 9. Faltam 4."
+                    },
+                    "figure": {
+                      "kind": "explorador",
+                      "title": "A conta com um número escondido",
+                      "description": "5 mais um quadrado com ponto de interrogação é igual a 9.",
+                      "desenho": "escondido",
+                      "valores": {
+                        "a": 5,
+                        "total": 9
+                      }
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "explorador-aula-15",
+                  "problemFamilyKey": "simulado-explorador:mirim-1-fase-1",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "exam.mo.mirim-1-fase-1.v2.2"
+                },
+                "criterionKeys": ["questao-02"],
+                "assets": []
+              },
+              {
+                "key": "questao-03",
+                "title": "Questão 3",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "As contas se repetem: estrela, lua, sol. Qual é a conta número 11?",
+                    "hints": [],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "a",
+                          "label": "estrela",
+                          "visual": {
+                            "kind": "forma",
+                            "shape": "estrela"
+                          }
+                        },
+                        {
+                          "id": "b",
+                          "label": "lua",
+                          "visual": {
+                            "kind": "forma",
+                            "shape": "lua"
+                          }
+                        },
+                        {
+                          "id": "c",
+                          "label": "sol",
+                          "visual": {
+                            "kind": "forma",
+                            "shape": "sol"
+                          }
+                        },
+                        {
+                          "id": "d",
+                          "label": "nuvem",
+                          "visual": {
+                            "kind": "forma",
+                            "shape": "nuvem"
+                          }
+                        },
+                        {
+                          "id": "e",
+                          "label": "coração",
+                          "visual": {
+                            "kind": "forma",
+                            "shape": "coracao"
+                          }
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar esta questão em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "b",
+                      "feedbackByChoiceId": {
+                        "blank": "Ficou em branco.",
+                        "a": "A 10ª é estrela. A 11ª vem logo depois.",
+                        "c": "O sol fecha o bloco: 3, 6, 9, 12.",
+                        "d": "Nuvem não está no colar.",
+                        "e": "Coração não está no colar."
+                      },
+                      "explanation": "De 3 em 3: as contas 3, 6 e 9 são sóis. A 10ª é estrela e a 11ª é lua."
+                    },
+                    "figure": {
+                      "kind": "explorador",
+                      "title": "O colar",
+                      "description": "Seis contas numeradas de 1 a 6: estrela, lua, sol, estrela, lua, sol. Depois, reticências e a pergunta: conta número 11.",
+                      "desenho": "colar",
+                      "valores": {
+                        "ordem": ["estrela", "lua", "sol"],
+                        "mostra": 6,
+                        "pergunta": 11
+                      }
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "explorador-aula-02",
+                  "problemFamilyKey": "simulado-explorador:mirim-1-fase-1",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "exam.mo.mirim-1-fase-1.v2.3"
+                },
+                "criterionKeys": ["questao-03"],
+                "assets": []
+              },
+              {
+                "key": "questao-04",
+                "title": "Questão 4",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "O lápis está em cima da régua. Quantos centímetros ele mede?",
+                    "hints": [],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "a",
+                          "label": "11"
+                        },
+                        {
+                          "id": "b",
+                          "label": "3"
+                        },
+                        {
+                          "id": "c",
+                          "label": "14"
+                        },
+                        {
+                          "id": "d",
+                          "label": "7"
+                        },
+                        {
+                          "id": "e",
+                          "label": "8"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar esta questão em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "e",
+                      "feedbackByChoiceId": {
+                        "blank": "Ficou em branco.",
+                        "a": "11 é onde o lápis termina. Ele começa no 3.",
+                        "b": "3 é onde o lápis começa.",
+                        "c": "Somou 3 e 11. Conte os espaços do 3 ao 11.",
+                        "d": "Faltou um espaço: do 3 ao 11 são 8."
+                      },
+                      "explanation": "O lápis começa no 3 e termina no 11. Do 3 ao 11 são 8 espaços: 8 centímetros."
+                    },
+                    "figure": {
+                      "kind": "explorador",
+                      "title": "O lápis na régua",
+                      "description": "Um lápis em cima de uma régua de 0 a 14 centímetros. A ponta de trás está no 3 e a ponta da frente está no 11.",
+                      "desenho": "regua",
+                      "valores": {
+                        "inicio": 3,
+                        "fim": 11,
+                        "ate": 14
+                      }
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "explorador-aula-05",
+                  "problemFamilyKey": "simulado-explorador:mirim-1-fase-1",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "exam.mo.mirim-1-fase-1.v2.4"
+                },
+                "criterionKeys": ["questao-04"],
+                "assets": []
+              },
+              {
+                "key": "questao-05",
+                "title": "Questão 5",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Cada desenho vale 2 votos. Quantos votos a banana teve a mais que a maçã?",
+                    "hints": [],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "a",
+                          "label": "2"
+                        },
+                        {
+                          "id": "b",
+                          "label": "4"
+                        },
+                        {
+                          "id": "c",
+                          "label": "8"
+                        },
+                        {
+                          "id": "d",
+                          "label": "10"
+                        },
+                        {
+                          "id": "e",
+                          "label": "6"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar esta questão em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "b",
+                      "feedbackByChoiceId": {
+                        "blank": "Ficou em branco.",
+                        "a": "2 é a diferença de desenhos. Cada desenho vale 2 votos.",
+                        "c": "Somou os desenhos. A pergunta é quantos a mais.",
+                        "d": "10 são os votos da banana.",
+                        "e": "6 são os votos da maçã."
+                      },
+                      "explanation": "A banana tem 2 desenhos a mais. Cada desenho vale 2 votos: 4 votos a mais."
+                    },
+                    "figure": {
+                      "kind": "explorador",
+                      "title": "O gráfico de desenhos",
+                      "description": "Cada desenho vale 2 votos. A maçã tem 3 desenhos e a banana tem 5.",
+                      "desenho": "pictograma",
+                      "valores": {
+                        "vale": 2,
+                        "linhas": ["maçã", "banana"],
+                        "quantos": [3, 5],
+                        "frutas": ["maca", "banana"]
+                      }
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "explorador-aula-08",
+                  "problemFamilyKey": "simulado-explorador:mirim-1-fase-1",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "exam.mo.mirim-1-fase-1.v2.5"
+                },
+                "criterionKeys": ["questao-05"],
+                "assets": []
+              },
+              {
+                "key": "questao-06",
+                "title": "Questão 6",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Na vista de cima, cada número diz quantos cubos há na torre. Quantos cubos tem a construção?",
+                    "hints": [],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "a",
+                          "label": "6"
+                        },
+                        {
+                          "id": "b",
+                          "label": "3"
+                        },
+                        {
+                          "id": "c",
+                          "label": "12"
+                        },
+                        {
+                          "id": "d",
+                          "label": "10"
+                        },
+                        {
+                          "id": "e",
+                          "label": "9"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar esta questão em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "d",
+                      "feedbackByChoiceId": {
+                        "blank": "Ficou em branco.",
+                        "a": "6 são as torres. Some os cubos de cada uma.",
+                        "b": "3 é a torre mais alta.",
+                        "c": "Conte de novo: 2 + 1 + 3 + 1 + 1 + 2.",
+                        "e": "Faltou uma torre de 1."
+                      },
+                      "explanation": "Some as torres: 2 + 1 + 3 + 1 + 1 + 2 = 10 cubos."
+                    },
+                    "figure": {
+                      "kind": "explorador",
+                      "title": "A vista de cima",
+                      "description": "Seis torres vistas de cima, em duas fileiras. Na fileira de trás: 2, 1 e 3 cubos. Na da frente: 1, 1 e 2 cubos.",
+                      "desenho": "vistas",
+                      "valores": {
+                        "torres": [[2, 1, 3], [1, 1, 2]]
+                      }
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "explorador-aula-03",
+                  "problemFamilyKey": "simulado-explorador:mirim-1-fase-1",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "exam.mo.mirim-1-fase-1.v2.6"
+                },
+                "criterionKeys": ["questao-06"],
+                "assets": []
+              },
+              {
+                "key": "questao-07",
+                "title": "Questão 7",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "A seta aponta para cima. A cada passo, ela gira um quarto de volta para a direita. Para onde ela aponta depois de 6 passos?",
+                    "hints": [],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "a",
+                          "label": "para cima",
+                          "visual": {
+                            "kind": "seta",
+                            "arrow": "cima"
+                          }
+                        },
+                        {
+                          "id": "b",
+                          "label": "para a direita",
+                          "visual": {
+                            "kind": "seta",
+                            "arrow": "direita"
+                          }
+                        },
+                        {
+                          "id": "c",
+                          "label": "para baixo",
+                          "visual": {
+                            "kind": "seta",
+                            "arrow": "baixo"
+                          }
+                        },
+                        {
+                          "id": "d",
+                          "label": "para a esquerda",
+                          "visual": {
+                            "kind": "seta",
+                            "arrow": "esquerda"
+                          }
+                        },
+                        {
+                          "id": "e",
+                          "label": "torta, na diagonal",
+                          "visual": {
+                            "kind": "seta",
+                            "arrow": "diagonal"
+                          }
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar esta questão em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "c",
+                      "feedbackByChoiceId": {
+                        "blank": "Ficou em branco.",
+                        "a": "Com 4 ou 8 passos ela volta para cima. São 6.",
+                        "b": "Essa é com 1 ou 5 passos.",
+                        "d": "Essa é com 3 ou 7 passos.",
+                        "e": "Um quarto de volta nunca deixa a seta torta."
+                      },
+                      "explanation": "4 passos são uma volta inteira. Faltam 2: direita, baixo."
+                    },
+                    "figure": {
+                      "kind": "explorador",
+                      "title": "A seta que gira",
+                      "description": "Uma seta apontando para cima e um desenho de um quarto de volta para a direita.",
+                      "desenho": "seta-gira",
+                      "valores": {
+                        "comeca": "cima"
+                      }
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "explorador-aula-06",
+                  "problemFamilyKey": "simulado-explorador:mirim-1-fase-1",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "exam.mo.mirim-1-fase-1.v2.7"
+                },
+                "criterionKeys": ["questao-07"],
+                "assets": []
+              },
+              {
+                "key": "questao-08",
+                "title": "Questão 8",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Há 4 sabores de sorvete e 2 tipos de casquinha. Quantos sorvetes diferentes dá para montar, com um sabor e uma casquinha?",
+                    "hints": [],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "a",
+                          "label": "8"
+                        },
+                        {
+                          "id": "b",
+                          "label": "6"
+                        },
+                        {
+                          "id": "c",
+                          "label": "4"
+                        },
+                        {
+                          "id": "d",
+                          "label": "2"
+                        },
+                        {
+                          "id": "e",
+                          "label": "16"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar esta questão em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "a",
+                      "feedbackByChoiceId": {
+                        "blank": "Ficou em branco.",
+                        "b": "Somou 4 e 2. Cada sabor vai com cada casquinha.",
+                        "c": "4 são só os sabores.",
+                        "d": "2 são só as casquinhas.",
+                        "e": "Seriam 16 com 4 casquinhas. São só 2."
+                      },
+                      "explanation": "Cada sabor vai com as 2 casquinhas: 2 + 2 + 2 + 2 = 8 sorvetes."
+                    },
+                    "figure": {
+                      "kind": "explorador",
+                      "title": "Sabores e casquinhas",
+                      "description": "Quatro bolas de sorvete de cores diferentes e duas casquinhas diferentes.",
+                      "desenho": "sorvete",
+                      "valores": {
+                        "sabores": 4,
+                        "casquinhas": 2
+                      }
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "explorador-aula-07",
+                  "problemFamilyKey": "simulado-explorador:mirim-1-fase-1",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "exam.mo.mirim-1-fase-1.v2.8"
+                },
+                "criterionKeys": ["questao-08"],
+                "assets": []
+              },
+              {
+                "key": "questao-09",
+                "title": "Questão 9",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Duas caixas iguais e 2 bolinhas pesam o mesmo que 8 bolinhas. Quantas bolinhas há em cada caixa?",
+                    "hints": [],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "a",
+                          "label": "4"
+                        },
+                        {
+                          "id": "b",
+                          "label": "6"
+                        },
+                        {
+                          "id": "c",
+                          "label": "2"
+                        },
+                        {
+                          "id": "d",
+                          "label": "5"
+                        },
+                        {
+                          "id": "e",
+                          "label": "3"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar esta questão em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "e",
+                      "feedbackByChoiceId": {
+                        "blank": "Ficou em branco.",
+                        "a": "Com 4 em cada caixa, seriam 10 de um lado.",
+                        "b": "6 é o que as duas caixas têm juntas.",
+                        "c": "Com 2 em cada caixa, seriam 6 de um lado.",
+                        "d": "Com 5 em cada caixa, seriam 12 de um lado."
+                      },
+                      "explanation": "Tire 2 bolinhas dos dois lados: as duas caixas pesam 6. Cada caixa tem 3."
+                    },
+                    "figure": {
+                      "kind": "explorador",
+                      "title": "A balança em equilíbrio",
+                      "description": "Numa balança equilibrada, de um lado há duas caixas com ponto de interrogação e 2 bolinhas; do outro, 8 bolinhas.",
+                      "desenho": "balanca",
+                      "valores": {
+                        "caixas": 2,
+                        "soltasEsq": 2,
+                        "direita": 8
+                      }
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "explorador-aula-09",
+                  "problemFamilyKey": "simulado-explorador:mirim-1-fase-1",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "exam.mo.mirim-1-fase-1.v2.9"
+                },
+                "criterionKeys": ["questao-09"],
+                "assets": []
+              },
+              {
+                "key": "questao-10",
+                "title": "Questão 10",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Da casa até a escola, andando só para a direita ou para cima, quantos caminhos diferentes existem?",
+                    "hints": [],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "a",
+                          "label": "4"
+                        },
+                        {
+                          "id": "b",
+                          "label": "9"
+                        },
+                        {
+                          "id": "c",
+                          "label": "3"
+                        },
+                        {
+                          "id": "d",
+                          "label": "6"
+                        },
+                        {
+                          "id": "e",
+                          "label": "5"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar esta questão em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "d",
+                      "feedbackByChoiceId": {
+                        "blank": "Ficou em branco.",
+                        "a": "4 são as quadras da malha.",
+                        "b": "9 são as esquinas.",
+                        "c": "Esses são só os que começam para a direita.",
+                        "e": "Faltou um. Conte pelas esquinas."
+                      },
+                      "explanation": "Conte pelas esquinas: cada uma soma a de baixo com a da esquerda. A escola fica com 6."
+                    },
+                    "figure": {
+                      "kind": "explorador",
+                      "title": "A malha das ruas",
+                      "description": "Uma malha de ruas com 2 quadras para a direita e 2 para cima. A casa fica embaixo, à esquerda, e a escola em cima, à direita.",
+                      "desenho": "caminhos",
+                      "valores": {
+                        "colunas": 2,
+                        "linhas": 2
+                      }
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "explorador-aula-10",
+                  "problemFamilyKey": "simulado-explorador:mirim-1-fase-1",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "exam.mo.mirim-1-fase-1.v2.10"
+                },
+                "criterionKeys": ["questao-10"],
+                "assets": []
+              },
+              {
+                "key": "questao-11",
+                "title": "Questão 11",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "O sino toca a cada 3 minutos e a buzina, a cada 6. Agora tocaram juntos. Nos próximos 12 minutos, quantas vezes vão tocar juntos de novo?",
+                    "hints": [],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "a",
+                          "label": "4"
+                        },
+                        {
+                          "id": "b",
+                          "label": "2"
+                        },
+                        {
+                          "id": "c",
+                          "label": "6"
+                        },
+                        {
+                          "id": "d",
+                          "label": "1"
+                        },
+                        {
+                          "id": "e",
+                          "label": "3"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar esta questão em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "b",
+                      "feedbackByChoiceId": {
+                        "blank": "Ficou em branco.",
+                        "a": "4 são os toques do sino.",
+                        "c": "6 é de quanto em quanto eles tocam juntos.",
+                        "d": "Faltou o minuto 12: ele também conta.",
+                        "e": "Contou o agora? A pergunta é depois dele."
+                      },
+                      "explanation": "A buzina toca no 6 e no 12, e o sino também. Tocam juntos 2 vezes."
+                    },
+                    "figure": {
+                      "kind": "explorador",
+                      "title": "A linha do tempo",
+                      "description": "Uma linha do tempo de 0 a 6 minutos: o sino toca no 0, no 3 e no 6; a buzina toca no 0 e no 6. Depois, reticências até o minuto 12, com um ponto de interrogação.",
+                      "desenho": "sinais",
+                      "valores": {
+                        "a": 3,
+                        "b": 6,
+                        "mostra": 6,
+                        "ate": 12
+                      }
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "explorador-aula-12",
+                  "problemFamilyKey": "simulado-explorador:mirim-1-fase-1",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "exam.mo.mirim-1-fase-1.v2.11"
+                },
+                "criterionKeys": ["questao-11"],
+                "assets": []
+              },
+              {
+                "key": "questao-12",
+                "title": "Questão 12",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Três caixas têm 12 peças juntas. A segunda tem o dobro da primeira. A terceira tem 2 a mais que a segunda. Quantas peças há na terceira?",
+                    "hints": [],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "a",
+                          "label": "4"
+                        },
+                        {
+                          "id": "b",
+                          "label": "2"
+                        },
+                        {
+                          "id": "c",
+                          "label": "6"
+                        },
+                        {
+                          "id": "d",
+                          "label": "8"
+                        },
+                        {
+                          "id": "e",
+                          "label": "5"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar esta questão em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "c",
+                      "feedbackByChoiceId": {
+                        "blank": "Ficou em branco.",
+                        "a": "4 é a segunda caixa.",
+                        "b": "2 é a primeira caixa.",
+                        "d": "Com 8 na terceira, o total passaria de 12.",
+                        "e": "Com 5 na terceira, a segunda teria 3. E 3 não é o dobro de nenhum número."
+                      },
+                      "explanation": "As barras: uma barra, duas barras e duas barras mais 2. Cinco barras e 2 são 12, então a barra vale 2. A terceira tem 4 + 2 = 6."
+                    },
+                    "figure": {
+                      "kind": "explorador",
+                      "title": "As barras das três caixas",
+                      "description": "A 1ª caixa é uma barra, a 2ª são duas barras e a 3ª são duas barras e mais 2. Juntas, dão 12.",
+                      "desenho": "caixas",
+                      "valores": {
+                        "linhas": [[1, 0], [2, 0], [2, 2]],
+                        "total": 12
+                      }
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "explorador-aula-04",
+                  "problemFamilyKey": "simulado-explorador:mirim-1-fase-1",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "exam.mo.mirim-1-fase-1.v2.12"
+                },
+                "criterionKeys": ["questao-12"],
+                "assets": []
+              },
+              {
+                "key": "questao-13",
+                "title": "Questão 13",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Na gaveta há meias azuis, vermelhas e verdes. Sem olhar, quantas meias você precisa tirar para ter certeza de pegar duas da mesma cor?",
+                    "hints": [],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "a",
+                          "label": "2"
+                        },
+                        {
+                          "id": "b",
+                          "label": "3"
+                        },
+                        {
+                          "id": "c",
+                          "label": "6"
+                        },
+                        {
+                          "id": "d",
+                          "label": "5"
+                        },
+                        {
+                          "id": "e",
+                          "label": "4"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar esta questão em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "e",
+                      "feedbackByChoiceId": {
+                        "blank": "Ficou em branco.",
+                        "a": "Com 2, podem sair de cores diferentes.",
+                        "b": "Com 3, pode sair uma de cada cor.",
+                        "c": "Com 6 dá certo, mas dá com menos.",
+                        "d": "Com 5 dá certo, mas dá com menos."
+                      },
+                      "explanation": "No pior caso sai uma de cada cor: 3 meias diferentes. A 4ª repete uma cor."
+                    },
+                    "figure": {
+                      "kind": "explorador",
+                      "title": "A gaveta de meias",
+                      "description": "Uma gaveta com meias azuis, vermelhas e verdes misturadas.",
+                      "desenho": "meias",
+                      "valores": {
+                        "cores": ["azul", "vermelha", "verde"],
+                        "quantas": 9,
+                        "legenda": "azuis, vermelhas e verdes"
+                      }
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "explorador-aula-13",
+                  "problemFamilyKey": "simulado-explorador:mirim-1-fase-1",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "exam.mo.mirim-1-fase-1.v2.13"
+                },
+                "criterionKeys": ["questao-13"],
+                "assets": []
+              },
+              {
+                "key": "questao-14",
+                "title": "Questão 14",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Na fila, a Debinha é a 4ª da frente e a 3ª de trás. Quantas crianças há na fila?",
+                    "hints": [],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "a",
+                          "label": "6"
+                        },
+                        {
+                          "id": "b",
+                          "label": "7"
+                        },
+                        {
+                          "id": "c",
+                          "label": "5"
+                        },
+                        {
+                          "id": "d",
+                          "label": "4"
+                        },
+                        {
+                          "id": "e",
+                          "label": "12"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar esta questão em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "a",
+                      "feedbackByChoiceId": {
+                        "blank": "Ficou em branco.",
+                        "b": "Somou 4 e 3: a Debinha foi contada duas vezes.",
+                        "c": "Faltou uma: antes dela há 3 e depois, 2.",
+                        "d": "4 é a posição dela, de frente.",
+                        "e": "Não é vezes: some e conte a Debinha uma vez só."
+                      },
+                      "explanation": "3 crianças antes dela, a Debinha e 2 depois: 3 + 1 + 2 = 6."
+                    },
+                    "figure": {
+                      "kind": "explorador",
+                      "title": "A fila",
+                      "description": "Uma fila com a primeira criança, reticências, a Debinha, reticências e a última criança. A Debinha é a 4ª da frente e a 3ª de trás.",
+                      "desenho": "fila",
+                      "valores": {
+                        "frente": 4,
+                        "tras": 3,
+                        "nome": "Debinha"
+                      }
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "explorador-aula-04",
+                  "problemFamilyKey": "simulado-explorador:mirim-1-fase-1",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "exam.mo.mirim-1-fase-1.v2.14"
+                },
+                "criterionKeys": ["questao-14"],
+                "assets": []
+              },
+              {
+                "key": "questao-15",
+                "title": "Questão 15",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Hoje é segunda-feira. Que dia da semana vai ser daqui a 10 dias?",
+                    "hints": [],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "a",
+                          "label": "quarta"
+                        },
+                        {
+                          "id": "b",
+                          "label": "sexta"
+                        },
+                        {
+                          "id": "c",
+                          "label": "sábado"
+                        },
+                        {
+                          "id": "d",
+                          "label": "quinta"
+                        },
+                        {
+                          "id": "e",
+                          "label": "segunda"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar esta questão em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "d",
+                      "feedbackByChoiceId": {
+                        "blank": "Ficou em branco.",
+                        "a": "Quarta é daqui a 9 dias. Faltou um.",
+                        "b": "Sexta é daqui a 11 dias. Passou um.",
+                        "c": "Sábado é daqui a 12 dias. Passou dois.",
+                        "e": "Segunda é daqui a 7 dias. Ainda faltam 3."
+                      },
+                      "explanation": "Daqui a 7 dias é segunda de novo. Mais 3 dias: terça, quarta, quinta."
+                    },
+                    "figure": {
+                      "kind": "explorador",
+                      "title": "A semana",
+                      "description": "Os dias da semana de segunda a domingo. Hoje é segunda. A pergunta: daqui a 10 dias.",
+                      "desenho": "calendario",
+                      "valores": {
+                        "hoje": "seg",
+                        "dias": 10
+                      }
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "explorador-aula-17",
+                  "problemFamilyKey": "simulado-explorador:mirim-1-fase-1",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "exam.mo.mirim-1-fase-1.v2.15"
+                },
+                "criterionKeys": ["questao-15"],
+                "assets": []
+              }
+            ]
+          }
+        ],
+        "record": {
+          "levels": {
+            "from": 2,
+            "to": 3
+          },
+          "suggestedAges": {
+            "from": 7,
+            "to": 8
+          },
+          "primaryArea": "ma-contagem-numeracao",
+          "secondaryAreas": [],
+          "ageBand": "explorador",
+          "learningArea": "matematica",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "explorador",
+              "topic": "Decimal",
+              "difficulty": {
+                "from": "basic",
+                "to": "advanced"
+              },
+              "status": "reviewed",
+              "rationale": "Simulado autoral com itens de demandas variadas; classificação editorial sem calibração com alunos.",
+              "objective": "Resolver e conferir a relação deste problema.",
+              "prerequisites": ["Retomar o conceito correspondente no curso."],
+              "supports": [
+                "Leitura compartilhada, desenhos, materiais e instruções curtas. Passar do objeto ao desenho e depois ao símbolo."
+              ],
+              "rubricVersion": 1
+            }
+          ]
+        },
+        "learning": {
+          "sourceNamespace": "sistemazero.matematica.olimpica",
+          "sourceKey": "exam.mo.mirim-1-fase-1",
+          "sourceKind": "assessment-bank",
+          "skillKeys": [
+            "explorador-aula-01",
+            "explorador-aula-02",
+            "explorador-aula-03",
+            "explorador-aula-04",
+            "explorador-aula-05",
+            "explorador-aula-06",
+            "explorador-aula-07",
+            "explorador-aula-08",
+            "explorador-aula-09",
+            "explorador-aula-10",
+            "explorador-aula-12",
+            "explorador-aula-13",
+            "explorador-aula-15",
+            "explorador-aula-17"
+          ],
+          "prerequisiteKeys": [],
+          "trackKeys": [],
+          "stage": "assessment",
+          "gradeRange": {
+            "from": 2,
+            "to": 3
+          }
+        }
+      }
+    }
+  ]
+}

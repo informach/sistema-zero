@@ -30,6 +30,12 @@ import {
 } from '@sistemazero/core/activity-library'
 import { materializeActivityManifestContent } from '@sistemazero/core/activity-manifests'
 import tailwind from '@tailwindcss/postcss'
+import {
+  manifestoDoSimulado,
+  simuladoPublicado,
+  type TentativaDoSimulado,
+  tentativaDoSimulado,
+} from '../../../member-shell/tests/support/simulado-falso'
 import { FONTE as baloo } from '../../../studio/src/official-extensions/gameUiFonts/baloo2'
 import { FONTE as nunito } from '../../../studio/src/official-extensions/gameUiFonts/nunito'
 import { playerView } from '../fixtures/activity-player-view'
@@ -167,6 +173,41 @@ function trilhaDoNivel(nivel: keyof typeof faiscaManifests) {
   })
 }
 let ultimoNivel: keyof typeof faiscaManifests = 'basico'
+// O Simulado do Explorador (`?simulado=mirim-1-fase-1`, também `mirim-1-fase-2` e
+// `adaptado-canguru-p` quando o `.v2.json` existir): a prova do manifesto, numa tentativa em
+// memória com as regras da prova (sem correção até entregar). `&entregue=1` já abre entregue;
+// `&tela=ficha` mostra a ficha (a abertura com Começar).
+const simulados = new Map<string, TentativaDoSimulado>()
+async function rotaDoSimulado(
+  tentativa: TentativaDoSimulado,
+  op: string | undefined,
+  request: Request,
+) {
+  try {
+    const body = request.method === 'POST' ? await request.json() : null
+    const id = tentativa.attemptId
+    const view =
+      op === undefined
+        ? await tentativa.api.get(id)
+        : op === 'interactions'
+          ? await tentativa.api.interact(id, RecordActivityInteractionCommandSchema.parse(body))
+          : op === 'complete'
+            ? await tentativa.api.complete(id, body.expectedVersion)
+            : op === 'pause'
+              ? await tentativa.api.pause(id, body.expectedVersion)
+              : op === 'resume'
+                ? await tentativa.api.resume(id, body.expectedVersion)
+                : null
+    if (!view) return new Response('Operação inexistente', { status: 404 })
+    return Response.json(view)
+  } catch (failure) {
+    const erro = failure as { status?: number; code?: string; message?: string }
+    return Response.json(
+      { error: { code: erro.code ?? 'UNAVAILABLE', message: erro.message ?? 'Falhou.' } },
+      { status: erro.status && erro.status >= 400 ? erro.status : 503 },
+    )
+  }
+}
 const fontCss =
   '@font-face{font-family:PreviewNunito;src:url(/nunito.woff2);font-weight:200 900;font-display:swap}@font-face{font-family:PreviewBaloo;src:url(/baloo.woff2);font-weight:400 800;font-display:swap}:root{--font-nunito:PreviewNunito;--font-baloo:PreviewBaloo}'
 
@@ -209,6 +250,25 @@ const server = Bun.serve({
         content: publication && variant ? toLearnerActivityContent(publication, variant.id) : null,
         items: trilhaDoNivel(nivel),
       })
+    }
+    if (path === '/__preview/simulado') {
+      const prova = url.searchParams.get('simulado') ?? 'mirim-1-fase-1'
+      if (!manifestoDoSimulado(prova)) return new Response('Prova inexistente', { status: 404 })
+      const publicacao = simuladoPublicado(prova)
+      const certas = (publicacao.variants[0]?.steps ?? []).map((step) =>
+        step.workspace.kind === 'interactive' && step.workspace.interaction.kind === 'choice'
+          ? step.workspace.interaction.solution.answerId
+          : 'a',
+      )
+      // Entregue: dois terços certos, uma errada a cada três e as últimas em branco.
+      const respostas = url.searchParams.has('entregue')
+        ? certas.map((certa, i) =>
+            i >= certas.length - 2 ? null : i % 3 === 1 ? (certa === 'a' ? 'b' : 'a') : certa,
+          )
+        : undefined
+      const tentativa = tentativaDoSimulado(publicacao, { respostas })
+      simulados.set(tentativa.attemptId, tentativa)
+      return Response.json(tentativa.view())
     }
     if (path === '/__preview/initial') {
       const jogo = url.searchParams.get('jogo')
@@ -257,6 +317,8 @@ const server = Bun.serve({
     }
     const route = /^\/__preview\/tentativas\/([^/]+)(?:\/([^/]+))?$/.exec(path)
     if (route) {
+      const simulado = simulados.get(route[1]!)
+      if (simulado) return rotaDoSimulado(simulado, route[2], request)
       const session = sessions.get(route[1]!)
       if (!session) return new Response('Tentativa inexistente', { status: 404 })
       if (route[2] === 'interactions') {

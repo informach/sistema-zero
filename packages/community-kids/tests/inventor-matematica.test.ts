@@ -10,6 +10,7 @@ import {
   parseActivityManifestJson,
 } from '@sistemazero/core/activity-manifests'
 import basic from '../src/components/kids/construtor/matematica/inventor.json'
+import advanced from '../src/components/kids/construtor/matematica/inventor-avancado.json'
 import intermediate from '../src/components/kids/construtor/matematica/inventor-intermediario.json'
 import {
   answerState,
@@ -47,6 +48,17 @@ for (const { level, name, slug, parts, cases, activities, stages, labs, pieces }
     stages: 436,
     labs: 47,
     pieces: [[0, 1, 2, 3, 6], [4, 5, 7, 10, 11], [8], [9]],
+  },
+  {
+    level: 'inventor-avancado',
+    name: 'Avançado',
+    slug: 'avancado',
+    parts: 4,
+    cases: advanced,
+    activities: 115,
+    stages: 288,
+    labs: 11,
+    pieces: [[0], [2, 5], [3], [1, 4, 6, 7, 9, 10], [8, 11]],
   },
 ]) {
   test(`as ${activities} atividades do Inventor ${name} abrem o mapa somente com o catálogo completo`, async () => {
@@ -208,12 +220,18 @@ for (const { level, name, slug, parts, cases, activities, stages, labs, pieces }
   })
 }
 
-test('Inventor Intermediário só salva uma montagem correta e mantém a transferência feita primeiro', async () => {
+async function withLab(
+  level: 'intermediario' | 'avancado',
+  key: string,
+  run: (session: Awaited<ReturnType<typeof connect>>, saved: unknown[]) => Promise<void>,
+) {
   const lib = parseActivityManifestJson(
-    await read('importacao/matematica-inventor-intermediario-02.json'),
+    await read(
+      'importacao/matematica-inventor-' + level + (level === 'avancado' ? '-01.json' : '-02.json'),
+    ),
   )
   if (lib.kind !== 'library') throw Error()
-  const activity = lib.activities.find((a) => a.key === 'laboratorio.l12.arvore-de-escolhas')
+  const activity = lib.activities.find((a) => a.key === key)
   if (!activity) throw Error()
   const draft = materializeActivityManifestContent(activity.content, () => crypto.randomUUID())
   const { content } = diagnoseActivityDraft(draft, { curriculumFramework: null })
@@ -221,7 +239,8 @@ test('Inventor Intermediário só salva uma montagem correta e mantém a transfe
   const home = toLearnerActivityContent(content, content.variants[0].id)
   if (!home) throw Error()
   const ids = PLAYER_IDS
-  const titles = new Map(intermediate.map((c) => [c.id, c.atividade]))
+  const cases = level === 'avancado' ? advanced : intermediate
+  const titles = new Map(cases.map((c) => [c.id, c.atividade]))
   const items = Array.from(titles, ([activityId, title]) => ({
     activityId,
     title,
@@ -269,6 +288,14 @@ test('Inventor Intermediário só salva uma montagem correta e mantém a transfe
   try {
     globalThis.fetch = Object.assign(calls, { preconnect: before.preconnect })
     const session = await connect(ids.library, items, new AbortController().signal)
+    await run(session, saved)
+  } finally {
+    globalThis.fetch = before
+  }
+}
+
+test('Inventor Intermediário só salva uma montagem correta e mantém a transferência feita primeiro', async () => {
+  await withLab('intermediario', 'laboratorio.l12.arvore-de-escolhas', async (session, saved) => {
     function pairs(id: number, n: number) {
       const selected = Array.from({ length: n }, (_, i) =>
         Array.from({ length: n + 1 }, (_, j) => [i + 1, j + 1].join(',')),
@@ -294,7 +321,47 @@ test('Inventor Intermediário só salva uma montagem correta e mantém a transfe
       toolState: pairs(9, 2).labState,
       transferState: transfer.labState,
     })
-  } finally {
-    globalThis.fetch = before
-  }
+  })
+})
+
+test('Inventor Avançado exige duas metades e registra uma explicação aberta sem atribuir nota', async () => {
+  await withLab('avancado', 'laboratorio.l02.argumentar-referencias', async (session, saved) => {
+    const first = { whole: 1, pieces: [1, 1, 2, 4], painted: [false, false, false, true] }
+    const input = {
+      id: 174,
+      answer: 'Expliquei em voz alta',
+      labState: { first },
+      pieces: [],
+      helped: false,
+    }
+    expect((await session.submit({ ...input, labState: {} })).passed).toBe(false)
+    expect((await session.submit({ ...input, answer: '  ' })).passed).toBe(false)
+    expect(saved).toHaveLength(0)
+    expect((await session.submit(input)).passed).toBe(true)
+    const next = {
+      whole: 1,
+      pieces: [1, 1, 1, 1, 2, 2],
+      painted: [true, true, true, true, false, false],
+    }
+    const answer = 'Metade de 1 metro mede 0,5 m e metade de 3 metros mede 1,5 m.'
+    expect(
+      (await session.submit({ ...input, id: 175, answer, labState: { first: next } })).passed,
+    ).toBe(true)
+    expect(saved[1]).toMatchObject({
+      answer: input.answer,
+      transferAnswer: answer,
+      toolState: { first },
+      transferState: { first: next },
+    })
+  })
+})
+
+test('Inventor Avançado confere a fórmula com o motor da sequência antes de salvar', async () => {
+  await withLab('avancado', 'laboratorio.l09.termo-geral', async (session, saved) => {
+    const input = { id: 154, answer: '2*n', labState: {}, pieces: [], helped: false }
+    expect((await session.submit({ ...input, answer: '2+n' })).passed).toBe(false)
+    expect(saved).toHaveLength(0)
+    expect((await session.submit(input)).passed).toBe(true)
+    expect(saved[0]).toMatchObject({ answer: '2*n', transferAnswer: '' })
+  })
 })

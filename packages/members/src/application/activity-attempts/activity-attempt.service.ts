@@ -41,7 +41,10 @@ import {
   evaluateActivityInteraction,
   isActivityInteractionAnswered,
 } from '@sistemazero/core/activity-interactions/evaluate'
-import { toLearnerActivityContent } from '@sistemazero/core/activity-library'
+import {
+  toActivityAssessmentReview,
+  toLearnerActivityContent,
+} from '@sistemazero/core/activity-library'
 import { ValidationError } from '@sistemazero/core/errors'
 import type { SectionObjectiveRule } from '@sistemazero/core/learning'
 import type { Logger } from '@sistemazero/core/logging'
@@ -1518,6 +1521,9 @@ export class ActivityAttemptService {
                 }))
               : interactions,
           }
+        : {}),
+      ...(attempt.policy.interactionMode === 'assessment' && attempt.state === 'completed'
+        ? { assessmentReview: toActivityAssessmentReview(pinned.content, attempt.variantId) }
         : {}),
       missing,
       context: {

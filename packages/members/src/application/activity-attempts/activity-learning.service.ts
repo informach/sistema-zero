@@ -1,5 +1,6 @@
 import {
   ActivityAssessmentCandidatesQuerySchema,
+  ActivityGuardianLearningReportSchema,
   ActivityLearningQuerySchema,
 } from '@sistemazero/core/activity-learning'
 import { ValidationError } from '@sistemazero/core/errors'
@@ -18,7 +19,10 @@ export class ActivityLearningService {
     private readonly deps: {
       attempts: Pick<ActivityAttemptService, 'learner' | 'readLicense'>
       repository: Pick<DrizzleActivityAttemptRepository, 'inLearnerRead' | 'inGuardianRead'>
-      learning: Pick<DrizzleActivityLearningRepository, 'report' | 'candidates'>
+      learning: Pick<
+        DrizzleActivityLearningRepository,
+        'report' | 'candidates' | 'assessmentReports'
+      >
       guardian: GuardianAuthorizationAuthority | undefined
       clock: () => Date
     },
@@ -49,9 +53,36 @@ export class ActivityLearningService {
         permission: 'read_progress',
       }),
     )
-    return this.deps.repository.inGuardianRead(current, profileId, (tx, budget) =>
-      this.deps.learning.report(tx, budget, profileId, query.data, this.deps.clock()),
-    )
+    return this.deps.repository.inGuardianRead(current, profileId, async (tx, budget) => {
+      const report = await this.deps.learning.report(
+        tx,
+        budget,
+        profileId,
+        query.data,
+        this.deps.clock(),
+      )
+      // O relatório por questão (com o gabarito fixado) é só do responsável e só da avaliação
+      // encerrada: a em andamento continua sem resultado e a rota da criança não passa por aqui.
+      const closed = report.assessments.items.filter(
+        (item) => item.state === 'completed' && item.completedAt !== null,
+      )
+      const details = await this.deps.learning.assessmentReports(
+        tx,
+        budget,
+        profileId,
+        closed.map((item) => item.attemptId),
+      )
+      return ActivityGuardianLearningReportSchema.parse({
+        ...report,
+        assessments: {
+          ...report.assessments,
+          items: report.assessments.items.map((item) => ({
+            ...item,
+            report: closed.includes(item) ? (details.get(item.attemptId) ?? null) : null,
+          })),
+        },
+      })
+    })
   }
 
   async candidates(input: ActivityLearnerInput, raw: unknown) {
