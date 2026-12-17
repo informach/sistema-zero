@@ -1,62 +1,51 @@
-begin read only;
-set local statement_timeout='15s';
-with games as (
- select t.id, t.showcase_idempotency_key, t.author_id, t.author_account_id, t.created_at, t.play_id, s.audience,
-   g.subject_id is not null or l.subject_id is not null as linked,
-   coalesce(g.subject_id,l.subject_id) as bound_id,
-   coalesce(g.creator_account_snapshot_id,l.creator_account_snapshot_id) as bound_account
- from hub.threads t
- join hub.channels c on c.id=t.channel_id
- join hub.spaces s on s.id=c.space_id and s.institution_id is null
- left join hub.general_content_subjects g on g.target_kind='thread' and g.target_id=t.id
- left join hub.learning_publication_subjects l on l.target_kind='thread' and l.target_id=t.id
- where t.is_showcase and t.status='visible' and t.play_id is not null
-), evidence as (
- select t.*,p.account_user_id, p.created_at as birth, u.id as adult, p.status as state, m.created_at as generation,
-   m.creator_account_snapshot_id as creator, m.deleted_at,
-   exists(select from members.subject_domain_origins x where x.subject_id=t.author_id and x.subject_kind='learner_profile'
-     and x.creator_account_snapshot_id=p.account_user_id and x.auth_created_at=p.created_at) as proof,
-   exists(select from members.subject_domain_origins x where x.subject_id=t.author_id and x.subject_kind='learner_profile') as domain_known,
-   exists(select from hub.showcase_deliveries d where d.thread_id=t.id) as delivery,
-   exists(select from hub.showcase_deliveries d where d.thread_id=t.id and d.user_id=t.author_id and d.account_id=p.account_user_id and d.audience=t.audience) as delivered,
-   exists(select from hub.studio_publication_events e where e.thread_id=t.id and e.event#>>'{payload,userId}'=t.author_id::text and e.event#>>'{payload,accountId}'=p.account_user_id::text) as event_matches,
-   exists(select from auth.family_identity_backfill_items x where x.profile_id=t.author_id and x.expected_account_user_id=p.account_user_id and x.state in ('preserved','already_canonical')) as backfilled,
-   exists(select from hub.profile_merge_receipts q where t.author_id in(q.source_profile_id,q.target_profile_id)) as merged,
-   exists(select from auth.users owner where owner.id=p.account_user_id) as owner_exists,
-   r.id=t.id as synthetic, r.account_id as receipt_account,
-   r.phase='finalized' and r.author_id=t.author_id and r.play_id=t.play_id and r.audience=t.audience
-     and r.idempotency_key=t.showcase_idempotency_key as consistent,
-   exists(select from auth.learner_removal_operations x where x.profile_id=t.author_id and x.cancelled_at is null) as removal,
-   exists(select from members.learner_profile_erasure_fences f where f.profile_id=t.author_id) as erased,
-   exists(select from hub.studio_publication_events e where e.thread_id=t.id) as event,
-   exists(select from auth.profile_admissions x where x.profile_id=t.author_id and x.account_user_id=p.account_user_id) as admission,
-
-   (select count(*) from hub.studio_publication_reservations r where r.thread_id=t.id) as reservations,
-   (select count(*) from hub.studio_publication_reservations r where r.thread_id=t.id
-     and r.play_id=t.play_id and r.author_id=t.author_id and r.audience=t.audience and r.phase='finalized'
-     and r.account_id::text=t.author_account_id) as exact
- from games t
- left join auth.profiles p on p.id=t.author_id
- left join members.canonical_learner_profiles m on m.profile_id=t.author_id
- left join hub.studio_publication_reservations r on r.thread_id=t.id
- left join auth.users u on u.id=t.author_id
+-- Somente a autoria no Hub. Não emite autorização de aula, matrícula nem comprovante de entrega.
+with pending as (
+  select t.id, t.author_id, t.author_account_id, t.play_id, t.created_at,
+    t.showcase_idempotency_key, s.audience
+  from hub.threads t
+  join hub.channels c on c.id=t.channel_id
+  join hub.spaces s on s.id=c.space_id and s.institution_id is null
+  where t.is_showcase and t.status='visible' and t.play_id is not null
+    and not exists (select from hub.general_content_subjects x where x.target_kind='thread' and x.target_id=t.id)
+    and not exists (select from hub.learning_publication_subjects x where x.target_kind='thread' and x.target_id=t.id)
+), candidates as (
+  select t.id, t.author_id, t.play_id, r.id as reservation_id, p.account_user_id as owner,
+    to_char(p.created_at at time zone 'UTC','YYYY-MM-DD"T"HH24:MI:SS.US"Z"') as birth
+  from pending t
+  join auth.profiles p on p.id=t.author_id and p.status='active' and p.created_at<=t.created_at
+  join auth.users u on u.id=p.account_user_id and u.status='active'
+  join members.canonical_learner_profiles m on m.profile_id=p.id
+    and m.creator_account_snapshot_id=u.id and m.deleted_at is null
+  join hub.studio_publication_reservations r on r.thread_id=t.id and r.phase='finalized'
+    and r.play_id=t.play_id and r.author_id=p.id and r.audience='kids'
+    and r.idempotency_key=t.showcase_idempotency_key
+    -- A migração 0020 só preserva a referência. A prova vem do perfil e da geração.
+    and (r.account_id=u.id or (r.account_id is null and r.id=t.id))
+  where t.author_account_id is null and t.audience='kids'
+    and not exists(select from auth.users x where x.id=p.id)
+    and not exists(select from hub.studio_publication_reservations x where x.thread_id=t.id and x.id<>r.id)
+    and exists(select from auth.family_identity_backfill_items x where x.profile_id=p.id
+      and x.expected_account_user_id=u.id and x.state in ('preserved','already_canonical'))
+    and not exists(select from auth.family_identity_backfill_items x where x.profile_id=p.id
+      and (x.expected_account_user_id<>u.id or x.state='needs_review'))
+    -- A criação em Members é a materialização. A geração é o instante de Auth com seis casas decimais.
+    and exists(select from members.subject_domain_origins o where o.subject_kind='learner_profile'
+      and o.subject_id=p.id and o.creator_account_snapshot_id=u.id and o.auth_created_at=p.created_at)
+    and not exists(select from members.subject_domain_origins o where o.subject_id=p.id
+      and (o.subject_kind<>'learner_profile' or o.creator_account_snapshot_id is distinct from u.id
+        or o.auth_created_at is distinct from p.created_at))
+    and not exists(select from hub.showcase_deliveries d where d.thread_id=t.id
+      and (d.user_id<>p.id or d.account_id is distinct from u.id or d.audience<>'kids'))
+    and not exists(select from hub.studio_publication_events e where e.thread_id=t.id
+      and ((e.event#>>'{payload,userId}') is distinct from p.id::text
+        or (e.event#>>'{payload,accountId}') is distinct from u.id::text))
+    and not exists(select from auth.learner_removal_operations x where x.profile_id=p.id and x.cancelled_at is null)
+    and not exists(select from members.learner_profile_erasure_fences f where f.profile_id=p.id)
+    and not exists(select from hub.learner_removal_peer_receipts x where x.profile_id=p.id)
+    and not exists(select from hub.account_deletion_fences f where f.account_id=u.id)
+    and not exists(select from hub.profile_merge_receipts q where p.id in(q.source_profile_id,q.target_profile_id))
+), batch as (
+  select count(*) as total, encode(sha256(convert_to(string_agg(
+    json_build_array(id,author_id,owner,birth,play_id,reservation_id)::text, ',' order by id), 'UTF8')),'hex') as digest
+  from candidates
 )
-select json_build_object(
- 'visible', count(*),
- 'delivery',count(*) filter(where delivery),
- 'matching_delivery',count(*) filter(where delivered),
- 'event_matches',count(*) filter(where event_matches),
- 'known_creator',count(*) filter(where creator=account_user_id),
- 'owner_exists',count(*) filter(where owner_exists),
- 'generation_proven',count(*) filter(where proof),
- 'backfilled',count(*) filter(where backfilled),
- 'merged',count(*) filter(where merged),
- 'confirmed',count(*) filter(where consistent and creator=account_user_id and birth<=created_at and (event_matches or delivered or receipt_account=account_user_id)),
- 'orphan_receipt',count(*) filter(where birth is null and receipt_account is not null),
- 'orphan_domain',count(*) filter(where birth is null and domain_known),
- 'orphan_event',count(*) filter(where birth is null and event),
- 'orphan_delivery',count(*) filter(where birth is null and delivery),
- 'orphan_profiles',count(distinct author_id) filter(where birth is null),
- 'orphan_reference_only', count(*) filter(where birth is null and synthetic)
-) from evidence where not linked;
-rollback;

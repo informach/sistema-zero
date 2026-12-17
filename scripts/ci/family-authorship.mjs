@@ -10,7 +10,13 @@ assert(
     process.env.GITHUB_REF,
   ),
 )
-const sql = await readFile(new URL('./family-authorship.sql', import.meta.url), 'utf8')
+const read = (name) => readFile(new URL(name, import.meta.url), 'utf8')
+const sql = [
+  "begin read only; set local statement_timeout='15s';",
+  await read('./family-authorship.sql'),
+  await read('./family-authorship-audit.sql'),
+  'rollback;',
+].join('\n')
 const ssh = prepareSsh(process.env)
 try {
   const cliEnv = { ...process.env, RAILWAY_API_TOKEN: process.env.RAILWAY_TOKEN }
@@ -46,9 +52,10 @@ try {
   const start = response.indexOf('{'),
     end = response.lastIndexOf('}')
   assert(start >= 0 && end > start, 'Resumo indisponível')
-  const totals = JSON.parse(response.slice(start, end + 1))
+  const { digest, ...totals } = JSON.parse(response.slice(start, end + 1))
   assert(Object.values(totals).every((v) => Number.isSafeInteger(v) && v >= 0))
-  console.log('MURAL_TOTALS', JSON.stringify(totals))
+  assert(digest === null || /^[a-f0-9]{64}$/.test(digest))
+  console.log('MURAL_TOTALS', JSON.stringify({ ...totals, digest }))
 } catch (error) {
   const code = error?.stderr?.toString().match(/(?:ERROR|FATAL):[^\n]*/)?.[0] ?? ''
   const reason = ['does not exist', 'permission denied', 'statement timeout', 'syntax error'].find(
