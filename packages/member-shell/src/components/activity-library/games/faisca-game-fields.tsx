@@ -21,6 +21,7 @@ import { CofrinhoGame, MercadoGame, MochilaGame, PotesGame } from './money-games
 import { PlanoGame } from './plano-game'
 import { CaminhoGame, EncaixeGame, MedirGame, MontagemGame } from './shape-games'
 import { PistasGame, SequenciaGame, SorteioGame } from './story-games'
+import { VilaScreen } from './vila/screen'
 import { RodaGame } from './week-wheel-game'
 
 /** Despacha a mecânica; a configuração e o estado sempre vêm do mesmo jogo. */
@@ -66,6 +67,21 @@ export function FaiscaGameFields({
     onDecide: (next: FaiscaGamePlay) => (onDecide ?? onChange)({ ...state, play: next }),
     round,
   }
+  if (config.mechanic === 'vila' && play.mechanic === 'vila')
+    return (
+      <VilaScreen
+        key={id}
+        screen="field"
+        game={config.game}
+        level={config.round - 1}
+        locked={common.disabled}
+        progress={{
+          won: [],
+          drafts: { [config.game + '-' + (config.round - 1)]: { play, touched: 0 } },
+        }}
+        onChange={(_, p) => common.onPlay(p)}
+      />
+    )
   const explorador = exploradorGame(config, play, common)
   if (explorador !== undefined)
     return (

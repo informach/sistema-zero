@@ -1,0 +1,310 @@
+'use client'
+import {
+  ActivityAttemptCardSchema,
+  type ActivityCatalogueCursor,
+  type ActivityCataloguePage,
+  ActivityCataloguePageSchema,
+  type ActivityPlayerView,
+} from '@sistemazero/core/activity-attempts'
+import type { VilaPlay } from '@sistemazero/core/activity-games/vila'
+import { areas } from '@sistemazero/core/activity-games/vila-map'
+import { useActivityMeasurement } from '@sistemazero/member-shell/components/activity-library/activity-player'
+import {
+  type ActivityPlayerApi,
+  createActivityPlayerApi,
+} from '@sistemazero/member-shell/components/activity-library/activity-player-api'
+import { cataloguePageQuery } from '@sistemazero/member-shell/components/activity-library/catalogue-page'
+import {
+  type VilaProgress,
+  VilaScreen,
+} from '@sistemazero/member-shell/components/activity-library/games/vila/screen'
+import { sessionFetch as fetch } from '@sistemazero/member-shell/lib/session-fetch'
+import { useRouter } from 'next/navigation'
+import { type ReactNode, useEffect, useRef, useState } from 'react'
+import { activityAttemptHref, activityBackTarget } from '@/lib/activity-return'
+import { vilaNumber, vilaProgress } from './vila-progress'
+
+const api = createActivityPlayerApi('/api/bibliotecas')
+type Item = ActivityCataloguePage['items'][number]
+const href = (library: string, item: Item) =>
+  `/bibliotecas/atividade/${item.activityId}?revisao=${item.revisionId}&biblioteca=${library}`
+const empty = (): VilaProgress => ({ won: [], drafts: {} })
+const loading = <p role="status">Abrindo a vila…</p>
+
+async function readMap(library: string, items: readonly Item[], signal: AbortSignal) {
+  const response = await fetch('/api/bibliotecas', { cache: 'no-store', signal })
+  if (!response.ok) throw Error()
+  const attempts = ActivityAttemptCardSchema.array().parse((await response.json()).attempts)
+  const progress = empty()
+  const done = new Set<string>()
+  const byId = new Map(items.map((i) => [i.activityId, vilaNumber(i.title)]))
+  let last = 0
+  // As revisões anteriores continuam no histórico, sem conceder estrelas da edição nova.
+  for (const attempt of attempts) {
+    const game = byId.get(attempt.activityId)
+    if (
+      attempt.libraryId !== library ||
+      attempt.sharedSessionId ||
+      !game ||
+      vilaNumber(attempt.activityTitle) !== game
+    )
+      continue
+    const time = Date.parse(attempt.updatedAt)
+    if (time > last) {
+      last = time
+      progress.area = areas.findIndex((area) => area[4].some((id) => id === game))
+    }
+    if (['completed', 'closed_pending_validation'].includes(attempt.state)) {
+      for (const level of [0, 1, 2]) done.add(game + '-' + level)
+    } else if (['in_progress', 'created', 'ready_for_review', 'paused'].includes(attempt.state)) {
+      if (signal.aborted) break
+      const view = await api.get(attempt.attemptId).catch(() => null)
+      if (!view) continue
+      const partial = vilaProgress(view)
+      for (const key of partial.won) done.add(key)
+      Object.assign(progress.drafts, partial.drafts)
+      if (!Object.keys(partial.drafts).length) {
+        const level = [0, 1, 2].find((n) => !partial.won.includes(game + '-' + n))
+        if (level !== undefined) progress.drafts[game + '-' + level] = { touched: time }
+      }
+    }
+  }
+  progress.won = [...done]
+  return progress
+}
+
+export function VilaMap({
+  library,
+  items,
+  extra,
+}: {
+  library: string
+  items: readonly Item[]
+  extra?: ReactNode
+}) {
+  const router = useRouter()
+  const [state, set] = useState<VilaProgress | null>(null)
+  const [warning, warn] = useState(false)
+  useEffect(() => {
+    const request = new AbortController()
+    void readMap(library, items, request.signal)
+      .then((progress) => {
+        if (!request.signal.aborted) set(progress)
+      })
+      .catch(() => {
+        if (!request.signal.aborted) {
+          warn(true)
+          set(empty())
+        }
+      })
+    return () => request.abort()
+  }, [library, items])
+  if (!state) return loading
+  return (
+    <VilaScreen
+      screen="map"
+      progress={state}
+      extra={extra}
+      message={
+        warning ? 'Não deu para mostrar as estrelas agora. Seu progresso continua guardado.' : null
+      }
+      exit={() => router.push('/bibliotecas')}
+      open={(game) => {
+        const item = items.find((i) => vilaNumber(i.title) === game)
+        if (item) router.push(href(library, item))
+      }}
+    />
+  )
+}
+
+export function VilaSheet({
+  game,
+  attempt,
+  locked,
+  pending,
+  back,
+  start,
+  message,
+}: {
+  game: number
+  attempt?: string
+  locked: boolean
+  pending: boolean
+  back: string
+  start: (level: number) => void
+  message: string | null
+}) {
+  const router = useRouter()
+  const [record, set] = useState<{ id: string; progress: VilaProgress } | null>(null)
+  useEffect(() => {
+    if (!attempt) return
+    let active = true
+    void api
+      .get(attempt)
+      .then((view) => {
+        if (active) set({ id: attempt, progress: vilaProgress(view) })
+      })
+      .catch(() => {
+        if (active) set({ id: attempt, progress: empty() })
+      })
+    return () => {
+      active = false
+    }
+  }, [attempt])
+  if (attempt && record?.id !== attempt) return loading
+  return (
+    <VilaScreen
+      screen="sheet"
+      game={game}
+      progress={attempt ? record?.progress : undefined}
+      exit={() => router.push(back)}
+      locked={locked}
+      pending={pending}
+      message={message}
+      start={start}
+    />
+  )
+}
+
+async function otherWins(libraryId: string, game: number) {
+  const response = await fetch('/api/bibliotecas', { cache: 'no-store' })
+  if (!response.ok) return []
+  return ActivityAttemptCardSchema.array()
+    .parse((await response.json()).attempts)
+    .flatMap((card) => {
+      const n = vilaNumber(card.activityTitle)
+      return n &&
+        n !== game &&
+        card.libraryId === libraryId &&
+        !card.sharedSessionId &&
+        card.state === 'completed'
+        ? [n]
+        : []
+    })
+}
+async function nextMission(library: string, game: number) {
+  let cursor: ActivityCatalogueCursor | null = null
+  do {
+    const response = await fetch(
+      `/api/bibliotecas/acervo/${library}?${cataloguePageQuery(cursor)}`,
+      { cache: 'no-store' },
+    )
+    if (!response.ok) throw Error('Não deu para abrir a próxima missão. Tente de novo.')
+    const page: ActivityCataloguePage = ActivityCataloguePageSchema.parse(await response.json())
+    const found = page.items.find((i) => vilaNumber(i.title) === game)
+    if (found) return href(library, found)
+    cursor = page.nextCursor
+  } while (cursor)
+  return activityBackTarget(library, undefined).href
+}
+
+export function VilaAttempt({
+  initial,
+  api,
+  game,
+  origin,
+  level,
+}: {
+  initial: ActivityPlayerView
+  api: ActivityPlayerApi
+  game: number
+  origin?: string
+  level?: number
+}) {
+  const router = useRouter()
+  const current = useRef(initial)
+  const hints = useRef(new Set<number>())
+  const operation = useRef({ key: '', id: '' })
+  const { id, libraryId } = initial.attempt
+  const [round, setRound] = useState(level ?? 0)
+  const [finished, finish] = useState(initial.attempt.state === 'completed')
+  useActivityMeasurement(api, id, initial.content.steps[round]?.id ?? '', finished)
+  const back = activityBackTarget(libraryId, origin).href
+  function operationId(key: string) {
+    if (key !== operation.current.key) operation.current = { key, id: crypto.randomUUID() }
+    return operation.current.id
+  }
+  async function record(n: number, play: VilaPlay, action: 'save' | 'submit') {
+    const stepId = initial.content.steps[n]?.id
+    if (!stepId) throw Error('Rodada indisponível.')
+    if (current.current.attempt.state === 'paused')
+      current.current = await api.resume(id, current.current.attempt.version)
+    const view = current.current
+    const previous = view.interactions?.find((i) => i.stepId === stepId)
+    const solutionHint = !!previous?.support?.solutionHint || hints.current.has(n)
+    const command = {
+      expectedVersion: view.attempt.version,
+      stepId,
+      action,
+      state: { kind: 'faisca_game' as const, play },
+      withSupport: solutionHint || !!previous?.withSupport,
+      support: {
+        access: previous?.support?.access ?? false,
+        solutionHint,
+        openedHints: solutionHint ? 1 : 0,
+      },
+    }
+    current.current = await api.interact(id, {
+      ...command,
+      operationId: operationId(JSON.stringify(command)),
+    })
+    const result = current.current.interactions?.find((i) => i.stepId === stepId)
+    return { passed: result?.result === 'passed', feedback: result?.feedback }
+  }
+  async function complete() {
+    const { attempt, missing } = current.current
+    if (
+      attempt.state !== 'completed' &&
+      !missing.length &&
+      current.current.steps.every((s) => s.done)
+    ) {
+      try {
+        current.current = await api.complete(id, attempt.version)
+      } catch (error) {
+        // O servidor pode ter fechado a tentativa antes da queda da conexão.
+        const restored = await api.get(id).catch(() => null)
+        if (restored?.attempt.state !== 'completed') throw error
+        current.current = restored
+      }
+      finish(true)
+    }
+  }
+  const progress = vilaProgress(initial, finished)
+  return (
+    <VilaScreen
+      screen="attempt"
+      game={game}
+      level={level}
+      noNext={!!origin}
+      completed={finished}
+      progress={progress}
+      onRound={setRound}
+      onHint={(n) => hints.current.add(n)}
+      save={async (n, play) => {
+        await record(n, play, 'save')
+      }}
+      submit={async (n, play) => {
+        const result = await record(n, play, 'submit')
+        if (result.passed) await complete()
+        if (current.current.attempt.state === 'completed') {
+          const completedGames = await otherWins(libraryId, game).catch(() => [])
+          return { ...result, completedGames }
+        }
+        return result
+      }}
+      restart={async () => {
+        await complete()
+        const next = await api.restart(id, current.current.attempt.version, operationId('restart'))
+        router.push(activityAttemptHref(next.attempt.id, origin))
+      }}
+      open={async (next) => router.push(await nextMission(libraryId, next))}
+      exit={async () => {
+        await complete()
+        const { state, version } = current.current.attempt
+        if (['created', 'in_progress', 'ready_for_review'].includes(state))
+          current.current = await api.pause(id, version)
+        router.push(back)
+      }}
+    />
+  )
+}

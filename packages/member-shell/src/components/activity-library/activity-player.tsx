@@ -138,7 +138,7 @@ function missingText(
  * Manda a cada 10 s, ao trocar de etapa, ao esconder a aba e ao sair (com `keepalive`); erro some
  * calado. Nada aqui muda a tela nem decide conclusão.
  */
-function useActivityMeasurement(
+export function useActivityMeasurement(
   api: ActivityPlayerApi,
   attemptId: string,
   stepId: string,
