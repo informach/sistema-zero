@@ -8,6 +8,7 @@ import {
 } from '@sistemazero/core/studio/unreleased-extensions'
 import { useCreatorPresentation } from '@sistemazero/ui/creator-presentation'
 import { CreatorPresentationControls } from '@sistemazero/ui/creator-presentation-controls'
+import { EditorFrameBar, EditorFrameHeader } from '@sistemazero/ui/editor-frame'
 import type { JSX } from 'react'
 import { lazy, Suspense, useContext, useEffect, useRef, useState } from 'react'
 import { useShallow } from 'zustand/react/shallow'
@@ -65,6 +66,7 @@ import { useStudioTheme } from '../../studio/theme'
 import { useStudioTutor } from '../../studio/tutor'
 import { projectHas3DMaterials } from '../assets/has3DConsumer'
 import { ExploradorVersoes } from './ExploradorVersoes'
+import { frameSaveState, useStudioFrame } from './frame/useStudioFrame'
 import { HostMenuButton } from './HostMenuButton'
 import { LoadingScreen } from './LoadingViews'
 import {
@@ -208,6 +210,8 @@ export function Topbar({ onExit, onPromoteToPro, canToggleTheme }: TopbarProps):
   const onCloudSync = useStudioCloudSync()
   // Botão do menu lateral + selo "Guardado na sua conta" do host (community-kids); null fora dele.
   const hostChrome = useStudioHostChrome()
+  // A moldura do Família (17/12/2026): só a conta adulta do Família manda; nunca na Faísca.
+  const frame = useStudioFrame()
   // "Trazer do Molda" — null quando o host não passa o adapter.
   // ⚠️ Em linha PRÓPRIA: dentro de um `||` o curto-circuito pularia a chamada
   // quando o lado esquerdo já fosse verdadeiro, e a ordem dos hooks mudaria de
@@ -413,7 +417,8 @@ export function Topbar({ onExit, onPromoteToPro, canToggleTheme }: TopbarProps):
 
   // Abaixo de `STUDIO_BAR_UNDO_MIN_PX` desfazer e refazer não cabem na barra: moram no "⋯".
   // Faísca: o Desfazer fica sempre à vista (a faixa não tem o menu ⋯).
-  const undoInMenu = width < STUDIO_BAR_UNDO_MIN_PX && !config.faisca
+  // Na moldura do Família a barra branca quebra linha: desfazer e refazer ficam sempre no fim dela.
+  const undoInMenu = width < STUDIO_BAR_UNDO_MIN_PX && !config.faisca && !frame
   if (undoRedo && undoInMenu) {
     for (const item of undoRedoMenuItems(undoRedo, t)) {
       behaviors[item.id] = {
@@ -593,129 +598,180 @@ export function Topbar({ onExit, onPromoteToPro, canToggleTheme }: TopbarProps):
   const hostStatus = hostChrome?.status ?? null
   const hostSealVisible = Boolean(hostStatus && hostStatus.tone !== 'ok')
 
+  // As peças da direita, iguais na barra de sempre e na barra branca da moldura (mesmo DOM).
+  const zappyButton =
+    tutor.config && !config.faisca ? (
+      <button
+        type="button"
+        aria-label={tutor.open ? 'Fechar Zappy' : 'Abrir Zappy'}
+        aria-expanded={tutor.open}
+        aria-controls="sz-zappy-panel"
+        onClick={() => tutor.setOpen(!tutor.open)}
+        title={zappyIconOnly ? 'Zappy' : undefined}
+        className={cn('sz-bar-pill sz-bar-pill--soft', zappyIconOnly && 'sz-bar-pill--icon')}
+      >
+        <IconSparkles />
+        {!zappyIconOnly ? <span>Zappy</span> : null}
+      </button>
+    ) : null
+  const moreMenu =
+    sections.length > 0 && !config.faisca ? (
+      <Menu
+        trigger={<IconMore size={18} />}
+        label={t('topbar.more')}
+        sections={sections}
+        triggerVariant="bar"
+      />
+    ) : null
+  const shareButton = share ? (
+    // Wrapper `group` recebe hover/foco MESMO com o botão inerte (botão
+    // `disabled` engole os eventos → a dica nunca aparecia, e nunca no toque).
+    <span className="group relative inline-flex">
+      <button
+        type="button"
+        onClick={() => {
+          if (!shareDisabledReason) setShowShare(true)
+        }}
+        // Não usar `disabled` nativo: bloqueia só a AÇÃO (guard no onClick) mas
+        // mantém o botão focável/tocável p/ revelar a bolha de dica.
+        aria-disabled={Boolean(shareDisabledReason)}
+        aria-label={
+          shareDisabledReason ?? t(sharePublished ? 'share.updateAction' : 'share.action')
+        }
+        className={cn(
+          'sz-bar-pill',
+          // O azul é do Rodar: o Compartilhar ganha o amarelo da alegria.
+          'sz-bar-pill--joy',
+          iconOnly && 'sz-bar-pill--icon',
+        )}
+      >
+        <IconShare />
+        {!iconOnly ? (
+          <span>{t(sharePublished ? 'share.updateAction' : 'share.action')}</span>
+        ) : null}
+      </button>
+      {shareDisabledReason ? (
+        // Bolha visível (não depende do `title` nativo): aparece no hover/foco/toque.
+        <span
+          role="tooltip"
+          className="pointer-events-none absolute right-0 top-full z-50 mt-1.5 w-56 rounded-lg border border-sz-border bg-sz-panel px-3 py-2 text-xs font-medium leading-snug text-sz-fg opacity-0 shadow-lg transition-opacity duration-150 group-hover:opacity-100 group-focus-within:opacity-100"
+        >
+          {shareDisabledReason}
+        </span>
+      ) : null}
+    </span>
+  ) : null
+  // O meio da barra de sempre (e o começo da barra branca da moldura): Rodar / Parar.
+  const showRunControls = config.preview && proLayoutTier(width) !== 'phone' && !cenaViva
+  const frameSave = frame
+    ? frameSaveState({
+        saveError,
+        isDirty,
+        saving,
+        hostStatus,
+        account: Boolean(hostChrome?.account),
+      })
+    : null
   return (
     <>
-      <header
-        className={cn('sz-bar', tight && 'sz-bar--tight', compactBar && 'sz-bar--compact')}
-        data-sz-cena-viva={cenaViva ? '' : undefined}
-      >
-        <div className="sz-bar__start">
-          {/* Esconder/mostrar o menu da comunidade (host): PRIMEIRO da barra, no canto mais
+      {frame ? (
+        // A moldura do Família (17/12/2026): o cabeçalho marinho com o que era da esquerda da
+        // barra (menu, voltar, nome, guardar, apoios, "Meus jogos") e a barra branca com os
+        // comandos, na mesma ordem. Os modos moram no rodapé (`frame/StudioFrameFooter`).
+        <>
+          <EditorFrameHeader
+            frame={frame}
+            back={hostChrome?.back ?? null}
+            menu={hostChrome?.menu ? <HostMenuButton menu={hostChrome.menu} /> : undefined}
+            title={projectName}
+            onRename={rename}
+            renameLabel="Nome do projeto"
+            save={frameSave}
+            status={
+              hostStatus && hostSealVisible ? (
+                <HostStatusSeal status={hostStatus} dot={compactBar} />
+              ) : null
+            }
+            onCollection={onExit ? () => void exitToProjects() : undefined}
+            prefs={<CreatorPresentationControls />}
+          />
+          <EditorFrameBar
+            label="Comandos do Estúdio"
+            end={undoRedo && !undoInMenu ? <UndoRedo state={undoRedo} /> : null}
+          >
+            {showRunControls ? <ProRunControls iconOnly={iconOnly} /> : null}
+            {zappyButton}
+            <ExploradorVersoes iconOnly={iconOnly} />
+            {moreMenu}
+            {shareButton}
+          </EditorFrameBar>
+        </>
+      ) : (
+        <header
+          className={cn('sz-bar', tight && 'sz-bar--tight', compactBar && 'sz-bar--compact')}
+          data-sz-cena-viva={cenaViva ? '' : undefined}
+        >
+          <div className="sz-bar__start">
+            {/* Esconder/mostrar o menu da comunidade (host): PRIMEIRO da barra, no canto mais
               perto do painel que ele controla, na receita compartilhada das ferramentas. */}
-          {hostChrome?.menu ? <HostMenuButton menu={hostChrome.menu} /> : null}
-          {/* Na Faísca os apoios moram na direita, entre o som e o desfazer (canvas "Cena Viva:
+            {hostChrome?.menu ? <HostMenuButton menu={hostChrome.menu} /> : null}
+            {/* Na Faísca os apoios moram na direita, entre o som e o desfazer (canvas "Cena Viva:
               blocos e palco redesenhados", 15/12/2026): a esquerda é só voltar, marca, nome e Salvo. */}
-          {config.faisca ? null : <CreatorPresentationControls />}
-          <BackBrand
-            onExit={onExit ? () => void exitToProjects() : undefined}
-            showName={showBrand}
-          />
-          {showBrand ? <span aria-hidden="true" className="sz-bar-divider" /> : null}
-          <ProjectNameField name={projectName} onRename={rename} iconOnly={compactBar} />
-          <SavePill
-            tone={saveTone}
-            label={saveStatusLabel}
-            error={saveError}
-            hint={hostStatus && !hostSealVisible ? hostStatus.text : null}
-            dot={compactBar}
-          />
-          {/* A nuvem do host só quando tem o que contar: a frase curta no largo, a bolinha
+            {config.faisca ? null : <CreatorPresentationControls />}
+            <BackBrand
+              onExit={onExit ? () => void exitToProjects() : undefined}
+              showName={showBrand}
+            />
+            {showBrand ? <span aria-hidden="true" className="sz-bar-divider" /> : null}
+            <ProjectNameField name={projectName} onRename={rename} iconOnly={compactBar} />
+            <SavePill
+              tone={saveTone}
+              label={saveStatusLabel}
+              error={saveError}
+              hint={hostStatus && !hostSealVisible ? hostStatus.text : null}
+              dot={compactBar}
+            />
+            {/* A nuvem do host só quando tem o que contar: a frase curta no largo, a bolinha
               abaixo dele. Em repouso a frase dela está na dica do "Salvo". */}
-          {hostStatus && hostSealVisible ? (
-            // Com Rodar / Parar e os modos na barra, a frase da nuvem só cabe a partir de 1600px;
-            // abaixo, a bolinha com a frase no nome acessível e na dica.
-            <HostStatusSeal status={hostStatus} dot={zappyIconOnly} />
-          ) : null}
-        </div>
+            {hostStatus && hostSealVisible ? (
+              // Com Rodar / Parar e os modos na barra, a frase da nuvem só cabe a partir de 1600px;
+              // abaixo, a bolinha com a frase no nome acessível e na dica.
+              <HostStatusSeal status={hostStatus} dot={zappyIconOnly} />
+            ) : null}
+          </div>
 
-        {/* O meio da barra é Rodar / Parar, no Pro e no clássico (redesenhos de 11/2026): o único
+          {/* O meio da barra é Rodar / Parar, no Pro e no clássico (redesenhos de 11/2026): o único
             lugar de onde o jogo é posto para rodar. Sem prévia (o host desligou) não há centro: a
             direita vai à ponta pelo `.sz-bar__start + .sz-bar__end`. No celular o Rodar é o botão
             flutuante e o par embaixo do palco. */}
-        {config.preview && proLayoutTier(width) !== 'phone' && !cenaViva ? (
-          <div className="sz-bar__center">
-            <ProRunControls iconOnly={iconOnly} />
-          </div>
-        ) : null}
+          {showRunControls ? (
+            <div className="sz-bar__center">
+              <ProRunControls iconOnly={iconOnly} />
+            </div>
+          ) : null}
 
-        <div className="sz-bar__end">
-          {/* Faísca: sem Ponte (só Blocos) e sem Zappy, que a faixa não tem; sem o menu ⋯. */}
-          {projectKind !== 'pro' && availableModes.length > 0 && !config.faisca ? (
-            <ModeSegment
-              modes={availableModes}
-              active={projectMode}
-              onSelect={setMode}
-              iconOnly={iconOnly}
-            />
-          ) : null}
-          {tutor.config && !config.faisca ? (
-            <button
-              type="button"
-              aria-label={tutor.open ? 'Fechar Zappy' : 'Abrir Zappy'}
-              aria-expanded={tutor.open}
-              aria-controls="sz-zappy-panel"
-              onClick={() => tutor.setOpen(!tutor.open)}
-              title={zappyIconOnly ? 'Zappy' : undefined}
-              className={cn('sz-bar-pill sz-bar-pill--soft', zappyIconOnly && 'sz-bar-pill--icon')}
-            >
-              <IconSparkles />
-              {!zappyIconOnly ? <span>Zappy</span> : null}
-            </button>
-          ) : null}
-          {/* Faísca: o som do jogo liga e desliga daqui (F10), quando o host não o fixou. */}
-          {config.faisca && execution.soundControl ? <SoundToggle /> : null}
-          {config.faisca ? <CreatorPresentationControls lado="fim" /> : null}
-          {undoRedo && !undoInMenu ? <UndoRedo state={undoRedo} /> : null}
-          {/* Explorador: as Versões do projeto na barra (só ele; o componente confere). */}
-          <ExploradorVersoes iconOnly={iconOnly} />
-          {sections.length > 0 && !config.faisca ? (
-            <Menu
-              trigger={<IconMore size={18} />}
-              label={t('topbar.more')}
-              sections={sections}
-              triggerVariant="bar"
-            />
-          ) : null}
-          {share ? (
-            // Wrapper `group` recebe hover/foco MESMO com o botão inerte (botão
-            // `disabled` engole os eventos → a dica nunca aparecia, e nunca no toque).
-            <span className="group relative inline-flex">
-              <button
-                type="button"
-                onClick={() => {
-                  if (!shareDisabledReason) setShowShare(true)
-                }}
-                // Não usar `disabled` nativo: bloqueia só a AÇÃO (guard no onClick) mas
-                // mantém o botão focável/tocável p/ revelar a bolha de dica.
-                aria-disabled={Boolean(shareDisabledReason)}
-                aria-label={
-                  shareDisabledReason ?? t(sharePublished ? 'share.updateAction' : 'share.action')
-                }
-                className={cn(
-                  'sz-bar-pill',
-                  // O azul é do Rodar: o Compartilhar ganha o amarelo da alegria.
-                  'sz-bar-pill--joy',
-                  iconOnly && 'sz-bar-pill--icon',
-                )}
-              >
-                <IconShare />
-                {!iconOnly ? (
-                  <span>{t(sharePublished ? 'share.updateAction' : 'share.action')}</span>
-                ) : null}
-              </button>
-              {shareDisabledReason ? (
-                // Bolha visível (não depende do `title` nativo): aparece no hover/foco/toque.
-                <span
-                  role="tooltip"
-                  className="pointer-events-none absolute right-0 top-full z-50 mt-1.5 w-56 rounded-lg border border-sz-border bg-sz-panel px-3 py-2 text-xs font-medium leading-snug text-sz-fg opacity-0 shadow-lg transition-opacity duration-150 group-hover:opacity-100 group-focus-within:opacity-100"
-                >
-                  {shareDisabledReason}
-                </span>
-              ) : null}
-            </span>
-          ) : null}
-        </div>
-      </header>
+          <div className="sz-bar__end">
+            {/* Faísca: sem Ponte (só Blocos) e sem Zappy, que a faixa não tem; sem o menu ⋯. */}
+            {projectKind !== 'pro' && availableModes.length > 0 && !config.faisca ? (
+              <ModeSegment
+                modes={availableModes}
+                active={projectMode}
+                onSelect={setMode}
+                iconOnly={iconOnly}
+              />
+            ) : null}
+            {zappyButton}
+            {/* Faísca: o som do jogo liga e desliga daqui (F10), quando o host não o fixou. */}
+            {config.faisca && execution.soundControl ? <SoundToggle /> : null}
+            {config.faisca ? <CreatorPresentationControls lado="fim" /> : null}
+            {undoRedo && !undoInMenu ? <UndoRedo state={undoRedo} /> : null}
+            {/* Explorador: as Versões do projeto na barra (só ele; o componente confere). */}
+            <ExploradorVersoes iconOnly={iconOnly} />
+            {moreMenu}
+            {shareButton}
+          </div>
+        </header>
+      )}
       <Modal
         open={Boolean(downloadNotice)}
         title={downloadNotice?.error ? t('topbar.downloadFailed') : t('topbar.downloadWarnings')}

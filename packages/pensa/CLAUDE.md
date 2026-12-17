@@ -47,11 +47,22 @@ conta adulta do Família muda; o Kids e os editores das aulas continuam com o `P
     leitor de tela (recorte, nunca `display: none`, senão o botão perde o nome).
   - Playground: `?familia=1` monta o `PensaAdultApp` sobre o servidor de quadros do localStorage
     (a lista dele devolve `plan` e `cards` como o Members).
-  - Fica para depois: "Abrir cópia de um quadro" na galeria; o botão de menu do host
-    (`chrome.menu`) no cabeçalho; o cartão rascunho que perde todo o texto some; a barra de
-    ferramentas anda pelas setas, mas cada botão ainda é um ponto do Tab.
+  - Cópias: "Abrir cópia de um quadro" na galeria lê um `.pensa.json` (até 2 MB, passa pelo
+    `PensaBoardDocumentSchema`; o resto vira recado) e o abre como quadro NOVO (`openExample`);
+    "Baixar uma cópia" fica em cada ladrilho (`state.read(id)`) e nas Preferências do quadro.
+  - O botão de menu do host (`chrome.menu`, `HostMenuButton`) entra antes do Voltar.
+  - **Moldura do Família (lote D):** `PensaHostChrome.frame` (o `EditorFrameInfo` do
+    `@sistemazero/ui/editor-frame`) dá a lista do seletor de ferramentas (`familiaTools(frame)`, com
+    `FAMILIA_TOOLS` de reserva), a navegação (`onNavigate` no clique simples), o nome da coleção
+    ("Meus planos") e o da ação do rodapé ("Montar plano de jogo"). O cabeçalho do Pensa já era o da
+    moldura; a fonte desses textos passou a ser o `lib/criar.ts` do Família.
+  - O cartão solto que perde todo o texto sai do documento, mas volta como o rascunho do
+    "+ Cartão" no mesmo lugar e com o cursor (`write`): reescrever não perde o foco.
+  - A barra de ferramentas é um ponto só do Tab (`rovingTabs`, `data-roving`, refeito a cada
+    render porque botões ligam e desligam); setas, Home e End andam nela.
   - Teste: `board/adulto/PensaAdultApp.test.tsx` (escrever sem nomear, nome pelo lápis, falha ao
-    guardar, só leitura, conflito, plano manual sem o cartão desmarcado, voltar sem criar) e
+    guardar, só leitura, conflito, plano manual sem o cartão desmarcado, voltar sem criar, abrir
+    e baixar cópia, arquivo errado, Tab da barra, menu do host, cartão que fica) e
     `board/adulto/model-b.test.ts`.
 
 ## Regras do produto

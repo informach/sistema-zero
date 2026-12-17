@@ -1,4 +1,5 @@
 import type { AgeBand } from '@sistemazero/core/age-bands'
+import type { EditorFrameInfo } from '@sistemazero/ui/editor-frame'
 import { diaPorExtenso, diasEntre, FUSO_PADRAO, quandoFoi } from '@/lib/aprender-datas'
 import type { Read } from '@/lib/home-data'
 import type { ToolLockReason } from '@/lib/tool-lock'
@@ -17,7 +18,7 @@ export interface Ferramenta {
   nome: string
   href: string
   descricao: string
-  /** O ladrilho do ícone (fixo: não segue a cor escolhida no perfil). */
+  /** O ladrilho do ícone e a cor de identidade na moldura do editor (fixa: não segue a cor do perfil). */
   cor: string
   /** A etiqueta da contagem: o fundo claro e a tinta escura da mesma cor (4,5:1). */
   tagFundo: string
@@ -26,6 +27,10 @@ export interface Ferramenta {
   unidade: readonly [singular: string, plural: string]
   /** "Nenhum plano ainda": a etiqueta sem nada criado. */
   nenhum: string
+  /** A coleção da ferramenta ("Meus desenhos"): o botão do cabeçalho do editor e o card de Criar. */
+  colecao: string
+  /** A ação principal do rodapé do editor ("Ver desenho") e o ícone dela. */
+  acao: { nome: string; icone: 'plano' | 'olho' | 'jogar' }
 }
 
 export const FERRAMENTAS: readonly Ferramenta[] = [
@@ -40,6 +45,8 @@ export const FERRAMENTAS: readonly Ferramenta[] = [
     tagTinta: '#8A4B00',
     unidade: ['plano', 'planos'],
     nenhum: 'Nenhum plano ainda',
+    colecao: 'Meus planos',
+    acao: { nome: 'Montar plano de jogo', icone: 'plano' },
   },
   {
     key: 'pinta',
@@ -51,6 +58,8 @@ export const FERRAMENTAS: readonly Ferramenta[] = [
     tagTinta: '#5A32B5',
     unidade: ['desenho', 'desenhos'],
     nenhum: 'Nenhum desenho ainda',
+    colecao: 'Meus desenhos',
+    acao: { nome: 'Ver desenho', icone: 'olho' },
   },
   {
     key: 'molda',
@@ -62,6 +71,8 @@ export const FERRAMENTAS: readonly Ferramenta[] = [
     tagTinta: '#0A5F67',
     unidade: ['modelo', 'modelos'],
     nenhum: 'Nenhum modelo ainda',
+    colecao: 'Meus modelos',
+    acao: { nome: 'Ver modelo', icone: 'olho' },
   },
   {
     key: 'estudio',
@@ -73,6 +84,8 @@ export const FERRAMENTAS: readonly Ferramenta[] = [
     tagTinta: '#1545BD',
     unidade: ['jogo', 'jogos'],
     nenhum: 'Nenhum jogo ainda',
+    colecao: 'Meus jogos',
+    acao: { nome: 'Testar jogo', icone: 'jogar' },
   },
 ]
 
@@ -269,4 +282,33 @@ export const JOGOS_NA_PREVIA = 4
 /** O selo do jogo: "Adulto · Mariana" ou "Criança · Sofia". */
 export function seloDoJogo(jogo: Pick<JogoDaFamilia, 'autor' | 'nome'>): string {
   return `${jogo.autor === 'adulto' ? 'Adulto' : 'Criança'} · ${jogo.nome}`
+}
+
+/**
+ * A moldura dos editores (lote D do Pensa do Família): a ferramenta aberta e as quatro, lidas
+ * daqui (nome, coleção e ação principal). A página da ferramenta passa ao cliente do member-shell,
+ * que veste o cabeçalho marinho, a barra branca e o rodapé (`@sistemazero/ui/editor-frame`).
+ */
+export function molduraDoEditor(
+  ferramenta: FerramentaDeCriar,
+): Omit<EditorFrameInfo, 'onNavigate'> {
+  return {
+    tool: ferramenta,
+    tools: FERRAMENTAS.map((item) => ({
+      key: item.key,
+      nome: item.nome,
+      descricao: DESCRICAO_CURTA[item.key],
+      href: item.href,
+      colecao: item.colecao,
+      acao: item.acao,
+    })),
+  }
+}
+
+/** A linha embaixo do nome no seletor "Ferramentas do Família". */
+const DESCRICAO_CURTA: Record<FerramentaDeCriar, string> = {
+  pensa: 'Ideias e planos',
+  pinta: 'Desenhos',
+  molda: 'Modelos 3D',
+  estudio: 'Jogos',
 }

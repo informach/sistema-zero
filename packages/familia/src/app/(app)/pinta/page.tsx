@@ -1,6 +1,7 @@
 import { PintaClient } from '@sistemazero/member-shell/components/creator/pinta-client'
 import { pintaAllowToolsFromTools } from '@sistemazero/member-shell/lib/learner-tools'
 import { ToolNotice } from '@/components/community/tool-notice'
+import { molduraDoEditor } from '@/lib/criar'
 import { toolLock } from '@/lib/tool-lock'
 import { getCreativeToolsState } from '@/server/creative-tools'
 export const dynamic = 'force-dynamic'
@@ -18,6 +19,7 @@ export default async function PintaPage() {
     return <ToolNotice tool="pinta" lock={toolLock('pinta', state)} />
   return (
     <PintaClient
+      frame={molduraDoEditor('pinta')}
       band={state.tools.band}
       key={state.session.id}
       audience="adult"

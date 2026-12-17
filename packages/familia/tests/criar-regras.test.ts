@@ -9,6 +9,7 @@ import {
   type ItemCriado,
   juntarRecentes,
   linhaDoExperimento,
+  molduraDoEditor,
   mudouEm,
   novaCriacao,
   RECENTES_POR_VEZ,
@@ -256,5 +257,26 @@ describe('o Tema do mês', () => {
 
   test('"Ver todos" leva ao Mural com o filtro do tema', () => {
     expect(MURAL_DO_TEMA_HREF).toBe('/comunidade/mural?desafio=1')
+  })
+})
+
+describe('molduraDoEditor: a moldura dos editores sai das mesmas ferramentas do Criar', () => {
+  test('as quatro ferramentas, na ordem do Criar, com coleção e ação de cada uma', () => {
+    const moldura = molduraDoEditor('molda')
+    expect(moldura.tool).toBe('molda')
+    expect(moldura.tools.map((item) => item.key)).toEqual(['pensa', 'pinta', 'molda', 'estudio'])
+    const porChave = Object.fromEntries(moldura.tools.map((item) => [item.key, item]))
+    expect(porChave.pensa?.acao).toEqual({ nome: 'Montar plano de jogo', icone: 'plano' })
+    expect(porChave.pinta?.acao).toEqual({ nome: 'Ver desenho', icone: 'olho' })
+    expect(porChave.molda?.acao).toEqual({ nome: 'Ver modelo', icone: 'olho' })
+    expect(porChave.estudio?.acao).toEqual({ nome: 'Testar jogo', icone: 'jogar' })
+    expect(porChave.pinta?.colecao).toBe('Meus desenhos')
+    expect(porChave.estudio?.colecao).toBe('Meus jogos')
+    for (const item of moldura.tools) expect(item.href.startsWith('/')).toBe(true)
+  })
+
+  test('só dados: nenhuma função vai da página do servidor para o cliente', () => {
+    const moldura = molduraDoEditor('pinta')
+    expect(JSON.parse(JSON.stringify(moldura))).toEqual(moldura)
   })
 })

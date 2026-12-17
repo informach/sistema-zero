@@ -9,6 +9,8 @@
  * obrigatórios com `| null`, para quem monta o objeto não esquecer nenhum em silêncio.
  */
 
+import type { EditorFrameInfo } from '@sistemazero/ui/editor-frame'
+
 export interface MoldaHostChromeMenu {
   /** Menu escondido = `aria-pressed` do botão. */
   hidden: boolean
@@ -63,4 +65,11 @@ export interface MoldaHostChrome {
   status: MoldaHostChromeStatus | null
   back: MoldaHostChromeBack | null
   account: MoldaHostChromeAccount | null
+  /**
+   * A moldura do Família (17/12/2026): só a conta adulta do Família manda. Presente, a oficina
+   * (e o editor clássico de céu e textura) veste o cabeçalho marinho, a barra branca e o rodapé
+   * de `@sistemazero/ui/editor-frame`; ausente ou `null`, a barra de sempre (Kids, aulas,
+   * playground). Opcional: hosts antigos não o mandam.
+   */
+  frame?: EditorFrameInfo | null
 }

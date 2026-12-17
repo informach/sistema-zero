@@ -1,5 +1,15 @@
 # CLAUDE.md — @sistemazero/member-shell
 
+## A moldura dos editores no Família (17/12/2026, Pensa do Família, lote D)
+
+`lib/host-chrome.ts`: `HostChrome.frame?: HostEditorFrame | null` (o `EditorFrameInfo` do
+`@sistemazero/ui/editor-frame`) e `HostEditorFrameData` (o mesmo sem o `onNavigate`, que vem da
+página do servidor). `useHostChrome({..., frame})` acrescenta `onNavigate` (`router.push`).
+`PintaClient`, `MoldaClient`, `StudioFullClient` e `PensaClient` recebem a prop `frame` (padrão
+`null`) e a repassam ao chrome; cada editor só desenha a moldura com `chrome.frame` (CLAUDE.md do
+pinta, molda, studio e pensa). Só o Família passa `frame` (`molduraDoEditor` de `lib/criar.ts`); o
+Kids, o Estúdio Pro e as aulas não passam e ficam como eram.
+
 ## O Pensa do Família no `PensaClient` (17/12/2026, Pensa do Família, lotes B e C)
 
 `components/creator/pensa-client.tsx`: com `audience === 'adult'` e fora do planejador antigo

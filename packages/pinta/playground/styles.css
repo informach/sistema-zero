@@ -10,6 +10,9 @@
 /* Chrome compartilhado das ferramentas (tokens --sz-tool-* + receitas do cabeçalho e do botão
    do menu): o kids importa; sem isto o `?host=1` do playground sairia sem estilo. */
 @import "../../ui/src/styles/tool-chrome.css";
+/* Os papéis do Família (`--sz-familia-*`), sob `data-sz-system="familia"`: só o `?familia=1` liga
+   o atributo. Sem as paletas da comunidade a moldura usa as reservas do desenho do canvas. */
+@import "../../ui/src/styles/system-familia.css";
 @import "../src/styles/pinta.css";
 
 @source "../src";

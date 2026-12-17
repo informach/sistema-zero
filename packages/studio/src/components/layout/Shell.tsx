@@ -23,6 +23,8 @@ import { ConvertLegacyPrompt } from './ConvertLegacyPrompt'
 import { SectionErrorFallback } from './ErrorViews'
 import { FaiscaTabletNotice } from './FaiscaTabletNotice'
 import { FirstStepsTour } from './FirstStepsTour'
+import { StudioFrameFooter } from './frame/StudioFrameFooter'
+import { useStudioFrame } from './frame/useStudioFrame'
 import { proLayoutTier } from './layoutBreakpoints'
 import { ModeArea } from './ModeArea'
 import { NarrowLayout } from './NarrowLayout'
@@ -68,6 +70,8 @@ export function Shell({
   // A fiação da janela dos materiais mora num lugar só (ver `useAssetsPanelWiring`).
   const assetsPanel = useAssetsPanelWiring()
   const config = useStudioConfig()
+  // A moldura do Família (17/12/2026): o rodapé com as vistas e "Testar jogo". `null` fora dela.
+  const frame = useStudioFrame()
   // O gravador das falas da Cena Viva (só com a autorização dos responsáveis).
   const speechRecorder = useUIStore((s) => s.speechRecorder)
   const recordedSpeech = useStudioRecordedSpeech()
@@ -103,6 +107,8 @@ export function Shell({
           data-creator-reduced-motion={presentation?.supports.reducedMotion || undefined}
           ref={rootRef}
           className="relative flex h-full flex-col bg-sz-bg text-sz-fg"
+          // Só com a moldura: no estreito o cabeçalho marinho quebra linha (`studio.css`).
+          data-sz-frame={frame ? (layout.isNarrow ? 'narrow' : 'wide') : undefined}
         >
           {/* Só monta o layout DEPOIS de medir a largura. `width` começa em 0 (que
             cai no branch wide); pintar o wide e trocar para o narrow no frame
@@ -182,6 +188,7 @@ export function Shell({
                   </PanelGroup>
                 </main>
               )}
+              {frame ? <StudioFrameFooter frame={frame} /> : null}
               {showExtensions && config.extensions && (
                 <ErrorBoundary
                   label="extensões"

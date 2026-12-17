@@ -28,6 +28,7 @@ import type { CreationsCloud } from '../../lib/creations-cloud'
 import { createStoredSyncedMarks } from '../../lib/creations-sync'
 import { creatorStorageNamespace } from '../../lib/creator-storage-namespace'
 import type { EmbeddedCreationControl } from '../../lib/embedded-creation-control'
+import type { HostEditorFrameData } from '../../lib/host-chrome'
 import { createMultiplayerOnlineAdapter } from '../../lib/multiplayer-online'
 import {
   loadPensaIdeaStory,
@@ -94,6 +95,7 @@ type View =
 export function StudioFullClient({
   viewerId,
   audience = 'kids',
+  frame = null,
   creationSource,
   challenge = null,
   tier,
@@ -120,6 +122,8 @@ export function StudioFullClient({
   /** Virada, lote V6: onde as criações moram, pela leitura de acesso da página (o servidor decide). */
   creationSource?: ServerCreationSource
   audience?: 'adult' | 'kids'
+  /** A moldura do Família (`familia/src/lib/criar.ts`); só a página adulta manda. */
+  frame?: HostEditorFrameData | null
   /**
    * DESAFIO do mês (game jam) — presente SÓ quando a criança possui Clube +
    * Estúdio (a página checa as refs): liga o checkbox "Participar do Desafio"
@@ -767,7 +771,7 @@ export function StudioFullClient({
   // O selo "Guardado na sua conta" fica na Topbar do editor e no cabeçalho da lista.
   // O menu lateral é controlado pela alça do shell Kids (`hostChrome.menu` é null).
   // UM provider cobre as duas raízes (lista e editor).
-  const { chrome: hostChrome, announcement } = useHostChrome({ cloud, syncing })
+  const { chrome: hostChrome, announcement } = useHostChrome({ cloud, syncing, frame })
 
   // O editor PREENCHE o espaço disponível: `flex-1` dentro do <main> do MainContainer
   // (no /estudio o main é `flex flex-col` de largura+altura totais). `min-h-[34rem]`

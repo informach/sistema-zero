@@ -15,6 +15,7 @@ import { usePlaygroundCreatorPresentation } from '../../ui/playground/creator-pr
  */
 
 import {
+  createPintaPersistence,
   PintaApp,
   type PintaHostChrome,
   PintaHostChromeProvider,
@@ -23,8 +24,11 @@ import {
   type PintaTaskSession,
   setPintaStorageNamespace,
 } from '@sistemazero/pinta'
+import type { EditorFrameInfo } from '@sistemazero/ui/editor-frame'
 import { type JSX, StrictMode, useEffect, useState } from 'react'
 import { createRoot } from 'react-dom/client'
+import { createVectorBackgroundAsset } from '../src/core/projectConfig'
+import { makeEllipse, makeRect, makeStar } from '../src/vector/shapes'
 import './styles.css'
 
 // Banco isolado para a homologação, sem misturar seus desenhos com o playground habitual.
@@ -82,6 +86,86 @@ function DemoHostChrome({ children }: { children: JSX.Element }): JSX.Element {
 }
 
 const hostDemo = new URLSearchParams(window.location.search).get('host') === '1'
+
+/**
+ * `?familia=1` (17/12/2026): a MOLDURA do Família, como a conta adulta a vê. Embrulha o app num
+ * chrome com `frame` (as quatro ferramentas de `familia/src/lib/criar.ts`), a seta "Voltar para
+ * Criar" (loga em vez de navegar), a conta ligada, e marca `data-sz-system="familia"` no `<html>`
+ * (os papéis `--sz-familia-*` do `system-familia.css`). Sem `?desenho=`, semeia o desenho
+ * `FAMILIA_DEMO_ID` (um cenário vetorial com três formas) e abre o EDITOR direto nele.
+ */
+const familiaDemo = new URLSearchParams(window.location.search).get('familia') === '1'
+const FAMILIA_DEMO_ID = '0f4a1e2c-5b7d-4c8e-9a10-f00d00000001'
+const FAMILIA_FRAME: EditorFrameInfo = {
+  tool: 'pinta',
+  tools: [
+    {
+      key: 'pensa',
+      nome: 'Pensa',
+      descricao: 'Ideias e planos',
+      href: '/pensa',
+      colecao: 'Meus planos',
+      acao: { nome: 'Montar plano de jogo', icone: 'plano' },
+    },
+    {
+      key: 'pinta',
+      nome: 'Pinta',
+      descricao: 'Desenhos',
+      href: '/pinta',
+      colecao: 'Meus desenhos',
+      acao: { nome: 'Ver desenho', icone: 'olho' },
+    },
+    {
+      key: 'molda',
+      nome: 'Molda',
+      descricao: 'Modelos 3D',
+      href: '/molda',
+      colecao: 'Meus modelos',
+      acao: { nome: 'Ver modelo', icone: 'olho' },
+    },
+    {
+      key: 'estudio',
+      nome: 'Estúdio',
+      descricao: 'Jogos',
+      href: '/estudio',
+      colecao: 'Meus jogos',
+      acao: { nome: 'Testar jogo', icone: 'jogar' },
+    },
+  ],
+  onNavigate: (href) => console.log('[playground] trocar de ferramenta →', href),
+}
+const FAMILIA_CHROME: PintaHostChrome = {
+  menu: null,
+  status: null,
+  back: {
+    label: 'Voltar para Criar',
+    href: '/criar',
+    onNavigate: () => console.log('[playground] voltar para Criar'),
+  },
+  account: DEMO_ACCOUNT,
+  frame: FAMILIA_FRAME,
+}
+
+/** O desenho de demonstração da moldura: semeado uma vez no banco do playground. */
+async function seedFamiliaDemo(): Promise<void> {
+  const persistence = createPintaPersistence()
+  if (await persistence.loadAssetById(FAMILIA_DEMO_ID)) return
+  const style = (fill: string) => ({
+    fill,
+    stroke: { color: '#1d2b53', width: 3 },
+    opacity: 1,
+  })
+  const asset = {
+    ...createVectorBackgroundAsset({ name: 'quarto-da-ana', width: 480, height: 360 }),
+    id: FAMILIA_DEMO_ID,
+    shapes: [
+      makeRect({ x: 0, y: 250 }, { x: 480, y: 360 }, style('#ffccaa'), 0),
+      makeEllipse({ x: 300, y: 40 }, { x: 400, y: 140 }, style('#ffec27')),
+      makeStar({ x: 80, y: 120 }, { x: 200, y: 240 }, 5, style('#ff77a8')),
+    ],
+  }
+  await persistence.persistAsset(asset)
+}
 
 /**
  * `?missao=1` monta uma missão de demonstração (o que o Kids recebe no handoff do
@@ -170,7 +254,9 @@ const DEMO_TASK: PintaTaskSession = {
 function PintaDemo() {
   const { presentation, controls } = usePlaygroundCreatorPresentation(
     'pinta',
-    AgeBandSchema.catch('faisca').parse(new URLSearchParams(location.search).get('faixa')),
+    AgeBandSchema.catch(familiaDemo ? 'realizador' : 'faisca').parse(
+      new URLSearchParams(location.search).get('faixa'),
+    ),
   )
   const [collapsed, setCollapsed] = useState(false)
   return (
@@ -221,10 +307,13 @@ function PintaDemo() {
               ) as PintaInitialCanvas,
             }
           : {}),
-        // Deep link do botão "Editar" do Estúdio: `?desenho=<id>`.
+        // Deep link do botão "Editar" do Estúdio: `?desenho=<id>`. Com `?familia=1` e sem ele,
+        // abre o desenho de demonstração da moldura.
         ...(new URLSearchParams(window.location.search).get('desenho')
           ? { initialAssetId: new URLSearchParams(window.location.search).get('desenho') ?? '' }
-          : {}),
+          : familiaDemo
+            ? { initialAssetId: FAMILIA_DEMO_ID }
+            : {}),
         onOpenStudio: () => console.log('[playground] onOpenStudio'),
         ...(taskDemo
           ? { taskSession: { ...DEMO_TASK, collapsed, onCollapsedChange: setCollapsed } }
@@ -236,10 +325,28 @@ function PintaDemo() {
 
 const app = <PintaDemo />
 
-createRoot(root).render(
-  <StrictMode>
-    <div style={{ height: '100%', display: 'flex', flexDirection: 'column' }}>
-      {hostDemo ? <DemoHostChrome>{app}</DemoHostChrome> : app}
-    </div>
-  </StrictMode>,
-)
+function mount(): void {
+  if (!root) return
+  createRoot(root).render(
+    <StrictMode>
+      <div style={{ height: '100%', display: 'flex', flexDirection: 'column' }}>
+        {familiaDemo ? (
+          <PintaHostChromeProvider value={FAMILIA_CHROME}>{app}</PintaHostChromeProvider>
+        ) : hostDemo ? (
+          <DemoHostChrome>{app}</DemoHostChrome>
+        ) : (
+          app
+        )}
+      </div>
+    </StrictMode>,
+  )
+}
+
+if (familiaDemo) {
+  document.documentElement.dataset.szSystem = 'familia'
+  seedFamiliaDemo()
+    .catch((error) => console.warn('[playground] desenho da moldura não semeado', error))
+    .finally(mount)
+} else {
+  mount()
+}
