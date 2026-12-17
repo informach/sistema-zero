@@ -1,7 +1,7 @@
 'use client'
 
 import { Check } from 'lucide-react'
-import { type ReactNode, useCallback, useEffect, useRef, useState } from 'react'
+import { type ReactNode, useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { cn } from '@/lib/cn'
 import { SALVO_DURACAO_MS } from '@/lib/estados'
 
@@ -31,11 +31,14 @@ export type NovoAvisoSalvo = Omit<AvisoSalvo, 'id'>
  */
 export function useSalvoComDesfazer(duracao = SALVO_DURACAO_MS) {
   const [aviso, setAviso] = useState<AvisoSalvo | null>(null)
-  const [pausado, setPausado] = useState(false)
+  const [comMouse, setComMouse] = useState(false)
+  const [comFoco, setComFoco] = useState(false)
+  const pausado = comMouse || comFoco
   const [desfazendo, setDesfazendo] = useState(false)
   const restante = useRef(duracao)
   const origem = useRef<HTMLElement | null>(null)
   const proximo = useRef(0)
+  const devolverFoco = useRef<HTMLElement | null>(null)
   /**
    * O último controle que recebeu o foco. O botão que grava fica desligado enquanto grava, e o
    * navegador tira o foco dele (vai ao `body`): quando o aviso aparece, o foco de agora já não diz
@@ -52,8 +55,10 @@ export function useSalvoComDesfazer(duracao = SALVO_DURACAO_MS) {
   }, [])
 
   const fechar = useCallback(() => {
+    proximo.current += 1
     setAviso(null)
-    setPausado(false)
+    setComMouse(false)
+    setComFoco(false)
     setDesfazendo(false)
   }, [])
 
@@ -86,6 +91,23 @@ export function useSalvoComDesfazer(duracao = SALVO_DURACAO_MS) {
     }
   }, [id, pausado, desfazendo])
 
+  // Depois de o React tirar o aviso, devolver o foco antes da pintura.
+  // Só aguardar outro quadro se o controle ainda estiver desabilitado.
+  useLayoutEffect(() => {
+    const alvo = devolverFoco.current
+    devolverFoco.current = null
+    if (!alvo || aviso) return
+    let frame = 0
+    let tentativas = 20
+    const focar = () => {
+      if (!alvo.isConnected) return
+      alvo.focus()
+      if (document.activeElement !== alvo && --tentativas > 0) frame = requestAnimationFrame(focar)
+    }
+    focar()
+    return () => cancelAnimationFrame(frame)
+  }, [aviso])
+
   const desfazer = useCallback(async () => {
     if (!aviso?.desfazer || desfazendo) return
     setDesfazendo(true)
@@ -95,15 +117,14 @@ export function useSalvoComDesfazer(duracao = SALVO_DURACAO_MS) {
     } catch {
       resultado = false
     }
+    // Uma gravação mais recente já pode ter seu próprio aviso na tela.
+    if (aviso.id !== proximo.current) return
     if (resultado === false) {
       setDesfazendo(false)
       return
     }
-    const voltar = origem.current
+    devolverFoco.current = origem.current
     fechar()
-    // O botão sumiu com o aviso: o foco volta para o controle que fez a mudança (que pode estar
-    // desligado mais alguns quadros, enquanto a tela sai do "gravando").
-    if (voltar) focarQuandoPuder(voltar)
   }, [aviso, desfazendo, fechar])
 
   return {
@@ -112,18 +133,9 @@ export function useSalvoComDesfazer(duracao = SALVO_DURACAO_MS) {
     mostrar,
     fechar,
     desfazer,
-    pausar: useCallback(() => setPausado(true), []),
-    retomar: useCallback(() => setPausado(false), []),
+    setComMouse,
+    setComFoco,
   }
-}
-
-/** Põe o foco no controle assim que ele aceitar (ligado e na tela), em até 20 quadros. */
-function focarQuandoPuder(el: HTMLElement, quadros = 20) {
-  requestAnimationFrame(() => {
-    if (!el.isConnected) return
-    el.focus()
-    if (document.activeElement !== el && quadros > 1) focarQuandoPuder(el, quadros - 1)
-  })
 }
 
 export type SalvoComDesfazerControle = ReturnType<typeof useSalvoComDesfazer>
@@ -149,11 +161,12 @@ export function SalvoComDesfazer({
     <div
       role="status"
       data-sz-salvo=""
-      onMouseEnter={controle.pausar}
-      onMouseLeave={controle.retomar}
-      onFocus={controle.pausar}
+      onMouseEnter={() => controle.setComMouse(true)}
+      onMouseLeave={() => controle.setComMouse(false)}
+      onFocus={() => controle.setComFoco(true)}
       onBlur={(event) => {
-        if (!event.currentTarget.contains(event.relatedTarget as Node | null)) controle.retomar()
+        if (!event.currentTarget.contains(event.relatedTarget as Node | null))
+          controle.setComFoco(false)
       }}
       className={cn(
         'flex min-w-0 flex-wrap items-center justify-between gap-x-3 gap-y-2 rounded-[14px] bg-(--parte-conta) py-2 pr-2 pl-4 text-(--pen-cartao) shadow-(--sombra-cartao)',

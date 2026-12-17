@@ -1,5 +1,7 @@
 import { PintaAccountSession } from '@sistemazero/member-shell/components/creator/pinta-account-session'
+import { VozDaAplicacao } from '@sistemazero/member-shell/components/voz-da-aplicacao'
 import { AcessoSchema } from '@sistemazero/member-shell/lib/arquipelago-contracts'
+import { getEnv } from '@sistemazero/member-shell/lib/env'
 import { learnerIdentity } from '@sistemazero/member-shell/lib/learner-identity'
 import { parentSessionOf } from '@sistemazero/member-shell/lib/parent-session'
 import { redirect } from 'next/navigation'
@@ -82,7 +84,9 @@ export default async function AppLayout({ children }: { children: React.ReactNod
           {/* "Como prefiro usar" (Realizador): a letra maior e o menos movimento da conta. */}
           {ownAccount ? <PreferenciasDeUsoNoHtml viewerId={session.id} /> : null}
           <PintaAccountSession audience="adult" session={session}>
-            {children}
+            <VozDaAplicacao ativa={ownAccount && Boolean(getEnv().ELEVENLABS_API_KEY)}>
+              {children}
+            </VozDaAplicacao>
           </PintaAccountSession>
         </CommunityFrame>
       </BandNamesProvider>

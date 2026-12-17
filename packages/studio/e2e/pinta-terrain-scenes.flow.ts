@@ -406,3 +406,16 @@ test('Começar: criar o bosque pronto e pintar materiais sem preparar regras', a
   await info.attach('modelo-bosque-ui', { body: await page.screenshot(), contentType: 'image/png' })
   await cdp.detach()
 })
+
+test('Faísca abre um modelo vetorial sem oferecer o mapa de terrenos', async ({ page }, info) => {
+  await page.goto(`/?faixa=faisca&namespace=vector-model-${info.project.name}-${Date.now()}`)
+  await page.getByRole('button', { name: 'Começar de um modelo', exact: true }).click()
+  const dialog = page.getByRole('dialog')
+  const sky = dialog.getByRole('button', { name: /Céu com sol/ })
+  await expect(sky).toBeVisible()
+  await expect(dialog.getByRole('button', { name: /Bosque com terrenos/ })).toHaveCount(0)
+  await sky.click()
+  await dialog.getByRole('textbox', { name: 'Qual o nome?', exact: true }).fill('meu-ceu')
+  await dialog.getByRole('button', { name: 'Começar a desenhar', exact: true }).click()
+  await expect(page.getByRole('navigation', { name: 'Instrumentos', exact: true })).toBeVisible()
+})

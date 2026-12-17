@@ -56,15 +56,29 @@ export function Inicio({
   playUrl: string | null
 }) {
   const greeting = saudacao(now, apelido)
-  const summary = homeSummary({
+  const resumo = {
     decisions: home.decisions.state === 'ok' ? home.decisions.value.count : null,
     children: home.children,
     course: { hasNextLesson: Boolean(home.next), courseCount: home.myCourses.length },
+  }
+  const summary = homeSummary(resumo)
+  // A legenda mantém os nomes. A narração pública só usa a posição do perfil.
+  const paraOuvir = homeSummary({
+    ...resumo,
+    children: home.children.map((crianca, i) => ({
+      ...crianca,
+      name: home.children.length === 1 ? 'A criança' : `A criança ${i + 1}`,
+    })),
   })
   const primeiro = home.temCrianca ? null : welcomePurposesLine(home.boasVindas)
   return (
     <>
-      <PageBand kicker={dataDoDia(now)} title={greeting} lead={summary} ouvir={[greeting, summary]}>
+      <PageBand
+        kicker={dataDoDia(now)}
+        title={greeting}
+        lead={summary}
+        ouvir={[saudacao(now, null), paraOuvir]}
+      >
         {primeiro ? (
           <p className="flex flex-wrap items-center gap-x-4 text-[0.85rem] text-muted-foreground">
             <span>Primeiro: {primeiro}</span>

@@ -55,7 +55,12 @@ export interface GuardianCreationDropRepository {
     max: number,
   ): Promise<GuardianCreationDropRow>
   /** Cancela um pendente do perfil; devolve a chave do arquivo, ou `null` se não estava pendente. */
-  cancel(profileId: string, dropId: string, at: Date): Promise<{ objectKey: string } | null>
+  cancel(
+    profileId: string,
+    tool: GuardianCreationTool,
+    dropId: string,
+    at: Date,
+  ): Promise<{ objectKey: string } | null>
   /** A criança na própria sessão: os pendentes de uma ferramenta. */
   pendingForChild(
     context: LearningStorageContext,

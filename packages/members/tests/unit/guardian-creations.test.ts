@@ -56,9 +56,13 @@ class InMemoryDrops implements GuardianCreationDropRepository {
     this.rows.push({ ...input, status: 'pending' })
     return input
   }
-  async cancel(profileId: string, dropId: string) {
+  async cancel(profileId: string, tool: GuardianCreationTool, dropId: string) {
     const row = this.rows.find(
-      (item) => item.id === dropId && item.profileId === profileId && item.status === 'pending',
+      (item) =>
+        item.id === dropId &&
+        item.profileId === profileId &&
+        item.tool === tool &&
+        item.status === 'pending',
     )
     if (!row) return null
     row.status = 'canceled'
@@ -224,6 +228,9 @@ describe('trazer arquivo para a criança (manage_consents)', () => {
     expect(lista.drops.map((drop) => drop.id)).toEqual([ENVIO])
     // Os dois pendentes contam no teto do perfil.
     expect(lista.remaining).toBe(GUARDIAN_CREATION_DROPS_PENDING_MAX - 2)
+    await expect(guardian.cancelDrop(actor, PERFIL, 'molda', ENVIO)).rejects.toMatchObject({
+      code: 'GUARDIAN_CREATION_DROP_NOT_FOUND',
+    })
     expect(await guardian.cancelDrop(actor, PERFIL, 'pinta', ENVIO)).toEqual({
       id: ENVIO,
       canceled: true,

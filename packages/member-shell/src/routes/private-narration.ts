@@ -4,6 +4,7 @@ import { createHash, randomUUID } from 'node:crypto'
 import {
   normalizarRoteiroDoZappy,
   ZAPPY_PRONUNCIATION_PROFILE_VERSION,
+  ZAPPY_VOZ_PADRAO,
 } from '@sistemazero/core/learning/scene'
 import { PensaNarratableRefSchema } from '@sistemazero/core/pensa'
 import { NextResponse } from 'next/server'
@@ -171,7 +172,7 @@ export function createPrivateNarrationRoutes({
         const text = normalizarRoteiroDoZappy(redact(original).text)
         if (!text || text.length > 4000)
           return fail(400, 'Esta fala ficou longa para ouvir de uma vez. O texto continua aqui.')
-        const voice = env.ELEVENLABS_VOICE_ID || 'uj19ZrP8mFHr1twXk7aq'
+        const voice = ZAPPY_VOZ_PADRAO
         const model = 'eleven_multilingual_v2'
         const id = createHash('sha256')
           .update(

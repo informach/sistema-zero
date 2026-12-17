@@ -152,12 +152,9 @@ export function PensaClient({
       // O "Ouvir" dos textos da tela da Faísca (perguntas do Zappy, nomes das figuras, a história):
       // a voz do Zappy (ElevenLabs) no texto da plataforma; o que a criança escreveu chega com
       // `textoLivre` e fica na voz do aparelho (nunca vira áudio público, proteção do menor).
-      renderPlatformListen:
-        audience === 'kids'
-          ? ({ textos, rotulo, textoLivre }) => (
-              <ZappyOuvirButton textos={textos} rotulo={rotulo} textoLivre={textoLivre ?? false} />
-            )
-          : undefined,
+      renderPlatformListen: ({ textos, rotulo, textoLivre }) => (
+        <ZappyOuvirButton textos={textos} rotulo={rotulo} textoLivre={textoLivre ?? false} />
+      ),
       renderVoiceInput:
         voiceEnabled && viewerId
           ? (input) => (

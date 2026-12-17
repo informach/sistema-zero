@@ -7,6 +7,7 @@ import { registerExtensionBlocks } from '../../blockly/blocks'
 import { assetPickerBuiltins } from '../../blockly/fields/assetPickerBuiltins'
 import { setBlockLocked } from '../../blockly/lockIcon'
 import { ensureBlocklyInitialized } from '../../blockly/setup'
+import { setStudioZappyVoice } from '../../core/deviceSpeech'
 import { trainingGameBlocks } from '../../official-extensions/training-game/blocks'
 import { AssemblerPanel } from './AssemblerPanel'
 
@@ -151,30 +152,24 @@ describe('montador por cartões', () => {
     }
   })
 
-  it('"Ouvir" fala em português quando o navegador tem voz', async () => {
-    const spoken: { text: string; lang: string }[] = []
-    class FakeUtterance {
-      lang = ''
-      rate = 1
-      constructor(public text: string) {}
-    }
-    const win = window as unknown as Record<string, unknown>
-    const previous = { synth: win.speechSynthesis, utterance: win.SpeechSynthesisUtterance }
-    win.speechSynthesis = {
-      cancel: () => {},
-      speak: (u: FakeUtterance) => spoken.push({ text: u.text, lang: u.lang }),
-    }
-    win.SpeechSynthesisUtterance = FakeUtterance
+  it('o Ouvir de uma figura pronta usa a voz do Zappy', async () => {
+    const roteiros: string[] = []
+    const retirar = setStudioZappyVoice({
+      ready: (texto) => {
+        roteiros.push(texto)
+        return null
+      },
+      resolve: async () => null,
+    })
     const workspace = guidedWorkspace()
     try {
       render(<AssemblerPanel workspace={workspace} strip />)
       const label = assetPickerBuiltins('jt-scene')[0]?.label ?? ''
       fireEvent.click(screen.getByRole('button', { name: `Ouvir: ${label}` }))
-      expect(spoken).toEqual([{ text: label, lang: 'pt-BR' }])
+      expect(roteiros).toEqual([label])
     } finally {
       workspace.dispose()
-      win.speechSynthesis = previous.synth
-      win.SpeechSynthesisUtterance = previous.utterance
+      retirar()
     }
   })
 

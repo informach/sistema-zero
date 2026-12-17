@@ -356,13 +356,9 @@ export function PintaClient({
       presentation,
       presentationControls,
       // O "Ouvir" da tela da Faísca: a voz do Zappy (ElevenLabs) nas frases fixas do editor.
-      ...(audience === 'kids'
-        ? {
-            renderPlatformListen: ({ textos, rotulo }) => (
-              <ZappyOuvirButton textos={textos} {...(rotulo ? { rotulo } : {})} />
-            ),
-          }
-        : {}),
+      renderPlatformListen: ({ textos, rotulo }) => (
+        <ZappyOuvirButton textos={textos} {...(rotulo ? { rotulo } : {})} />
+      ),
       ...(stableAllowTools ? { allowTools: stableAllowTools } : {}),
       ...(stableDrawingSize ? { newDrawingSize: stableDrawingSize } : {}),
       ...(guardianInbox ? { guardianInbox } : {}),
@@ -434,7 +430,6 @@ export function PintaClient({
     }
     // ⚠️ `theme` saiu do dep array: virou constante (sem tema escuro nesta plataforma).
   }, [
-    audience,
     stableAllowTools,
     stableDrawingSize,
     guardianInbox,

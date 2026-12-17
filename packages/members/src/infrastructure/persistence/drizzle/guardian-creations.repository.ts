@@ -237,7 +237,7 @@ export class DrizzleGuardianCreationDropRepository implements GuardianCreationDr
     )
   }
 
-  cancel(profileId: string, dropId: string, at: Date) {
+  cancel(profileId: string, tool: GuardianCreationTool, dropId: string, at: Date) {
     return withPrivateLearningStorage(() =>
       this.db.transaction(async (tx) => {
         await openLearnerProfile(tx, profileId)
@@ -248,6 +248,7 @@ export class DrizzleGuardianCreationDropRepository implements GuardianCreationDr
             and(
               eq(guardianCreationDrops.id, dropId),
               eq(guardianCreationDrops.profileId, profileId),
+              eq(guardianCreationDrops.tool, tool),
               eq(guardianCreationDrops.status, 'pending'),
             ),
           )

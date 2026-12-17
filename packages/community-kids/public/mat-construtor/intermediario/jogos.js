@@ -1845,19 +1845,17 @@ function result({ error, passed, feedback, lab }) {
   check.innerText = oral ? 'Comparar' : 'Conferir'
   if (error) return msg('Não consegui salvar. Confira a conexão e toque de novo.')
   if (!passed) return wrong(feedback)
+  if (lab) activeLabs.add(i)
   finish(why || feedback)
-  if (lab)
-    get('tray').insertAdjacentHTML(
-      'beforeend',
-      btn('Continuar no laboratório', "send({type:'lab',id:i})"),
-    )
-  fit()
 }
 
 window.addEventListener('message', (event) => {
   if (event.source !== parent || port || !event.ports[0]) return
   port = event.ports[0]
   const { progress, completed, stored } = event.data
+  narracao = event.data.narracao === true
+  get('audio').hidden = !narracao
+  for (const id of event.data.labs ?? []) activeLabs.add(id)
   canSave = stored
   if (progress?.cases && progress.last) book = progress
   for (const id of completed) book.cases[id] = { ...book.cases[id], complete: true }

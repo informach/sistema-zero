@@ -10,7 +10,7 @@ import { act, cleanup, fireEvent, render, screen, waitFor } from '@testing-libra
  * ⭐⭐ A voz do Zappy no "Ouvir" da PLATAFORMA (11/12/2026): o botão sem MP3 no dicionário pergunta
  * à rota `POST /api/voz-zappy/falas` e toca o que ela devolver. A régua que estes testes guardam é
  * a de `docs/voz-do-zappy.md`: a fala inteira numa voz só — o Zappy quando TODOS os trechos têm
- * MP3, o navegador quando não — e nunca metade em cada voz.
+ * MP3, a legenda quando falta algum — e nunca metade em cada voz.
  */
 
 /** O `<audio>` do hook: registra o que tocou e nunca toca de verdade (happy-dom não toca mídia). */
@@ -151,15 +151,15 @@ describe('o "Ouvir" da plataforma na voz do Zappy', () => {
     }
   })
 
-  test('a rota fora do ar: a fala inteira vai para a voz do navegador', async () => {
+  test('sem rota, a legenda permanece e não há troca de narrador', async () => {
     responder = () => Response.json({ error: { code: 'VOICE_UNAVAILABLE' } }, { status: 503 })
     const fetchMock = espiarRota()
     const aviso = spyOn(console, 'warn').mockImplementation(() => undefined)
     try {
       montar()
       fireEvent.click(await screen.findByRole('button', { name: 'Ouvir' }))
-      await waitFor(() => expect(sintese.falas.length > 0).toBe(true))
-      expect(sintese.falas.join(' ')).toBe(TEXTOS.join(' '))
+      await screen.findByRole('button', { name: /Voz indisponível/ })
+      expect(sintese.falas).toEqual([])
       expect(audio.falas()).toEqual([])
     } finally {
       fetchMock.mockRestore()
@@ -173,9 +173,41 @@ describe('o "Ouvir" da plataforma na voz do Zappy', () => {
     try {
       montar()
       fireEvent.click(await screen.findByRole('button', { name: 'Ouvir' }))
-      await waitFor(() => expect(sintese.falas.length > 0).toBe(true))
-      expect(sintese.falas.join(' ')).toBe(TEXTOS.join(' '))
+      await screen.findByRole('button', { name: /Voz indisponível/ })
+      expect(sintese.falas).toEqual([])
       expect(audio.falas()).toEqual([])
+    } finally {
+      fetchMock.mockRestore()
+    }
+  })
+
+  test('o MP3 da autoria com assinatura do Zappy toca sem consultar o servidor', async () => {
+    const fetchMock = espiarRota()
+    // Mesmo hash conferido em staging para voz, modelo e roteiro.
+    const audioUrl = 'https://media.test/aulas/voz/2d46f474625a1d53ef272599a89a611a.mp3'
+    try {
+      montar({ textos: ['Minhas criações'], audioUrl })
+      fireEvent.click(await screen.findByRole('button', { name: 'Ouvir' }))
+      await waitFor(() => expect(audio.falas()).toEqual([audioUrl]))
+      expect(pedidos).toHaveLength(0)
+      expect(sintese.falas).toHaveLength(0)
+    } finally {
+      fetchMock.mockRestore()
+    }
+  })
+
+  test('narração antiga não substitui o Zappy e os parágrafos longos cabem na rota', async () => {
+    const fetchMock = espiarRota()
+    const texto = 'Uma atividade de contagem. '.repeat(16).trim()
+    try {
+      montar({ textos: [texto], audioUrl: 'https://media.test/antiga.mp3' })
+      fireEvent.click(await screen.findByRole('button', { name: 'Ouvir' }))
+      await waitFor(() => expect(audio.falas()).toEqual([MP3(1)]))
+      const lote = (pedidos[0] as { textos: string[] }).textos
+      expect(lote.length).toBe(2)
+      expect(lote.join(' ')).toBe(texto)
+      expect(lote.every((t) => t.length <= 300)).toBe(true)
+      expect(sintese.falas).toEqual([])
     } finally {
       fetchMock.mockRestore()
     }
