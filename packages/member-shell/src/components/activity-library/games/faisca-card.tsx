@@ -197,13 +197,17 @@ function OptionDrawing({
       )
     }
     case 'folha': {
-      const columns = config.mechanic === 'espelho' ? config.columns * 2 : 6
-      const rows = config.mechanic === 'espelho' ? config.rows : 3
+      // Explorador Intermediário (dobrar): a folha 8 × 5 dobrada duas vezes (de pé e deitada), com o
+      // quadriculado, o papel creme e os cortes grandes na cor do acampamento, como no canvas.
+      const duasDobras = config.mechanic === 'dobrar'
+      const columns = config.mechanic === 'espelho' ? config.columns * 2 : duasDobras ? 8 : 6
+      const rows = config.mechanic === 'espelho' ? config.rows : duasDobras ? 5 : 3
       const size = 20
+      const dobra = duasDobras ? 'var(--fg-ilha, #6d3bf5)' : '#f472b6'
       return (
         <svg
           viewBox={`0 0 ${columns * size} ${rows * size}`}
-          className="h-20 w-auto max-w-full"
+          className={cn('w-auto max-w-full', duasDobras ? 'h-24' : 'h-20')}
           aria-hidden="true"
         >
           <rect
@@ -211,22 +215,56 @@ function OptionDrawing({
             y={1}
             width={columns * size - 2}
             height={rows * size - 2}
-            rx={6}
-            fill="#fdf2f8"
-            stroke="#f9a8d4"
+            rx={duasDobras ? 3 : 6}
+            fill={duasDobras ? '#fdf6e3' : '#fdf2f8'}
+            stroke={duasDobras ? '#d9b56a' : '#f9a8d4'}
             strokeWidth={2}
           />
+          {duasDobras ? (
+            <path
+              d={[
+                ...Array.from(
+                  { length: columns - 1 },
+                  (_, index) => `M${(index + 1) * size} 2V${rows * size - 2}`,
+                ),
+                ...Array.from(
+                  { length: rows - 1 },
+                  (_, index) => `M2 ${(index + 1) * size}H${columns * size - 2}`,
+                ),
+              ].join(' ')}
+              stroke="#ecd9a8"
+              strokeWidth={1}
+              fill="none"
+            />
+          ) : null}
           <line
             x1={(columns * size) / 2}
             y1={2}
             x2={(columns * size) / 2}
             y2={rows * size - 2}
-            stroke="#f472b6"
+            stroke={dobra}
             strokeDasharray="4 3"
             strokeWidth={1.5}
           />
+          {duasDobras ? (
+            <line
+              x1={2}
+              y1={(rows * size) / 2}
+              x2={columns * size - 2}
+              y2={(rows * size) / 2}
+              stroke={dobra}
+              strokeDasharray="4 3"
+              strokeWidth={1.5}
+            />
+          ) : null}
           {option.marks.map((mark) => (
-            <PaperMark key={`${mark.shape}@${mark.x},${mark.y}`} {...mark} size={size} />
+            <PaperMark
+              key={`${mark.shape}@${mark.x},${mark.y}`}
+              {...mark}
+              size={size}
+              raio={duasDobras ? 0.42 : undefined}
+              cor={duasDobras ? 'var(--fg-ilha-escura, #3a1a9e)' : undefined}
+            />
           ))}
         </svg>
       )
@@ -408,16 +446,26 @@ export function PaperMark({
   x,
   y,
   size,
-}: Readonly<{ shape: string; x: number; y: number; size: number }>) {
+  raio = 0.3,
+  cor = '#831843',
+}: Readonly<{
+  shape: string
+  x: number
+  y: number
+  size: number
+  /** O tamanho do corte, em fração da casa (o Explorador usa cortes maiores). */
+  raio?: number
+  cor?: string
+}>) {
   const cx = x * size + size / 2
   const cy = y * size + size / 2
-  const r = size * 0.3
-  if (shape === 'bola') return <circle cx={cx} cy={cy} r={r} fill="#831843" />
+  const r = size * raio
+  if (shape === 'bola') return <circle cx={cx} cy={cy} r={r} fill={cor} />
   const dir = shape === 'triangulo_direita' ? 1 : -1
   return (
     <polygon
       points={`${cx - dir * r},${cy - r} ${cx - dir * r},${cy + r} ${cx + dir * r},${cy}`}
-      fill="#831843"
+      fill={cor}
     />
   )
 }
