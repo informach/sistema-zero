@@ -370,7 +370,7 @@ function PratosGame({
         aria-live="polite"
         className={cn('flex items-center', marks.has('contador') && 'fg-wrong')}
         style={{
-          ...em(...L.cont),
+          ...em(L.cont[0], L.cont[1], L.cont[2], L.cont[3]),
           gap: 10,
           padding: '0 14px',
           borderRadius: 22,

@@ -277,7 +277,10 @@ export function Cartas4({
 type Bound = ReturnType<ReturnType<typeof useFaiscaDrag>['bind']>
 
 /** Mistura o `bind` do arraste com uma posição absoluta (o `bind` sozinho põe `relative`). */
-export function arrastavel(bound: Bound, style: CSSProperties): Bound & { style: CSSProperties } {
+export function arrastavel(
+  bound: Bound,
+  style: CSSProperties,
+): Omit<Bound, 'style'> & { style: CSSProperties } {
   return {
     ...bound,
     style: {

@@ -311,14 +311,14 @@ export function EsquinasGame({
       let n = ''
       let anim = false
       if (config.stage === 'objeto') {
-        const caminho = [[0, 0] as const]
+        const caminho: [number, number][] = [[0, 0]]
         {
           let a = 0
           let b = 0
           for (const passo of rotaVista) {
             if (passo === 'C') b++
             else a++
-            caminho.push([a, b] as const)
+            caminho.push([a, b])
           }
         }
         const na =
