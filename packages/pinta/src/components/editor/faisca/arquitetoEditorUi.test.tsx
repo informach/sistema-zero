@@ -21,7 +21,11 @@ import {
   test,
 } from 'bun:test'
 import type { ArquitetoWork } from '@sistemazero/core/creations/arquiteto-work'
-import { ARQUITETO_FORMATO, FAIXA_NA_AULA } from '@sistemazero/core/creations/named-versions'
+import {
+  ARQUITETO_FORMATO,
+  FAIXA_NA_AULA,
+  FAIXA_NO_PIXEL,
+} from '@sistemazero/core/creations/named-versions'
 import { creatorPedagogicalPresentation } from '@sistemazero/core/creator-tools'
 import { cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react'
 import { COPY } from '../../../core/copy'
@@ -49,6 +53,7 @@ setDefaultTimeout(20_000)
 const ARQUITETO = creatorPedagogicalPresentation('pinta', 'arquiteto')
 const gravaAntes = ARQUITETO_FORMATO.grava
 const naAulaAntes = FAIXA_NA_AULA.liga
+const noPixelAntes = FAIXA_NO_PIXEL.liga
 
 beforeAll(() => {
   ARQUITETO_FORMATO.grava = true
@@ -64,6 +69,7 @@ afterEach(() => {
   cleanup()
   ARQUITETO_FORMATO.grava = true
   FAIXA_NA_AULA.liga = naAulaAntes
+  FAIXA_NO_PIXEL.liga = noPixelAntes
 })
 
 const AMARELO = '#ffc02e'
@@ -172,6 +178,8 @@ describe('o portão do Arquiteto', () => {
 
   test('com o formato desligado (passo A) o Arquiteto segue no editor comum; o pixel também', async () => {
     ARQUITETO_FORMATO.grava = false
+    // O pixel da faixa tem a casca própria com `FAIXA_NO_PIXEL` (`pixel/faiscaPixelEditorUi`).
+    FAIXA_NO_PIXEL.liga = false
     const asset = cenario([])
     render(
       <PintaApp

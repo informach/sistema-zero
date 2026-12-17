@@ -21,7 +21,11 @@ import {
   spyOn,
   test,
 } from 'bun:test'
-import { FAIXA_NA_AULA, INVENTOR_FORMATO } from '@sistemazero/core/creations/named-versions'
+import {
+  FAIXA_NA_AULA,
+  FAIXA_NO_PIXEL,
+  INVENTOR_FORMATO,
+} from '@sistemazero/core/creations/named-versions'
 import { creatorPedagogicalPresentation } from '@sistemazero/core/creator-tools'
 import { cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react'
 import { COPY } from '../../../core/copy'
@@ -63,10 +67,12 @@ beforeEach(() => {
 })
 // A tela da faixa no bloco de aula (`FAIXA_NA_AULA`): cada teste liga o que precisa.
 const naAulaAntes = FAIXA_NA_AULA.liga
+const noPixelAntes = FAIXA_NO_PIXEL.liga
 afterEach(() => {
   cleanup()
   INVENTOR_FORMATO.grava = true
   FAIXA_NA_AULA.liga = naAulaAntes
+  FAIXA_NO_PIXEL.liga = noPixelAntes
 })
 
 function retangulo(x: number, grupo: string, id: string, w = 40): VectorShape {
@@ -186,6 +192,8 @@ describe('o portão do Inventor', () => {
 
   test('o pixel do Inventor e, com FAIXA_NA_AULA desligado, o bloco de aula seguem no editor comum', async () => {
     FAIXA_NA_AULA.liga = false
+    // O pixel da faixa tem a casca própria com `FAIXA_NO_PIXEL` (`pixel/faiscaPixelEditorUi`).
+    FAIXA_NO_PIXEL.liga = false
     const pixel = createPixelSpriteAsset({ name: 'pixel', frameSize: 32 })
     render(
       <PintaApp

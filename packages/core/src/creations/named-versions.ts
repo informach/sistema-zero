@@ -127,7 +127,7 @@ export const INVENTOR_FORMATO = { grava: true }
  * - Passo A (`grava: false`): os leitores entendem; nada grava e a tela do Arquiteto fica desligada.
  * - Passo B (`grava: true`): os gravadores e a tela do Arquiteto ligam.
  */
-export const ARQUITETO_FORMATO = { grava: false }
+export const ARQUITETO_FORMATO = { grava: true }
 
 /**
  * A tela da faixa também dentro do bloco de aula (decisão de 17/12/2026: os blocos de aula de todas
@@ -136,11 +136,11 @@ export const ARQUITETO_FORMATO = { grava: false }
  * Passo B (`liga: true`): Pinta e Molda abrem a tela da faixa no bloco, com as ferramentas que a
  * professora liberou, e o "Pronto!" da faixa envia o bloco.
  */
-export const FAIXA_NA_AULA = { liga: false }
+export const FAIXA_NA_AULA = { liga: true }
 
 /**
  * As telas de faixa do Pinta para desenho em PIXEL (personagem e cenário; mapas e peças seguem no
  * editor comum) e os campos de trabalho do Inventor e do Arquiteto também no pixel. Passo A
  * (`liga: false`): o pixel abre no editor comum e o leitor já aceita os campos. Passo B: ligam.
  */
-export const FAIXA_NO_PIXEL = { liga: false }
+export const FAIXA_NO_PIXEL = { liga: true }

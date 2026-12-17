@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, expect, test } from 'bun:test'
-import { INVENTOR_FORMATO } from '@sistemazero/core/creations/named-versions'
+import { FAIXA_NO_PIXEL, INVENTOR_FORMATO } from '@sistemazero/core/creations/named-versions'
 import { creatorPedagogicalPresentation } from '@sistemazero/core/creator-tools'
 import { CreatorPresentationProvider } from '@sistemazero/ui/creator-presentation'
 import { fireEvent, render, screen, waitFor, within } from '@testing-library/react'
@@ -16,12 +16,17 @@ beforeEach(clearIdbMock)
 
 // Os testes do vetor na caixa comum usam o Inventor do passo A (sem a tela própria dele); com o
 // passo B, o vetor do Inventor abre no editor da faixa (`inventorEditorUi.test.tsx`).
+// O pixel daqui é o do editor comum: com `FAIXA_NO_PIXEL` ele abre a casca da faixa
+// (`faisca/pixel/faiscaPixelEditorUi.test.tsx`).
 const inventorPublicado = INVENTOR_FORMATO.grava
+const noPixelPublicado = FAIXA_NO_PIXEL.liga
 beforeEach(() => {
   INVENTOR_FORMATO.grava = false
+  FAIXA_NO_PIXEL.liga = false
 })
 afterEach(() => {
   INVENTOR_FORMATO.grava = inventorPublicado
+  FAIXA_NO_PIXEL.liga = noPixelPublicado
 })
 
 test('mapa adapta a faixa automaticamente e conserva a expansão durante a edição', () => {
