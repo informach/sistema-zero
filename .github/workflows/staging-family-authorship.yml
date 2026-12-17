@@ -1,13 +1,13 @@
 name: Conferir autoria do Mural da família em staging
 on:
   push:
-    branches: [verify/staging-family-authorship-20261217, repair/staging-mural-20261217-690c1680]
+    branches: [verify/staging-family-authorship-20261217]
   workflow_dispatch:
 permissions:
   contents: read
 jobs:
   audit:
-    if: github.repository == 'informach/sistema-zero' && (github.ref == 'refs/heads/verify/staging-family-authorship-20261217' || github.ref == 'refs/heads/staging' || github.ref == 'refs/heads/repair/staging-mural-20261217-690c1680')
+    if: github.repository == 'informach/sistema-zero' && (github.ref == 'refs/heads/verify/staging-family-authorship-20261217' || github.ref == 'refs/heads/staging')
     runs-on: ubuntu-24.04
     timeout-minutes: 8
     steps:
@@ -20,16 +20,7 @@ jobs:
             scripts/release
           persist-credentials: false
       - uses: ./.github/actions/setup-railway
-      - name: Restaurar somente o lote conferido no staging
-        if: github.event_name == 'push' && github.event.created && github.ref == 'refs/heads/repair/staging-mural-20261217-690c1680' && github.run_attempt == '1'
-        env:
-          FIRST_PUSH: ${{ github.event.created }}
-          RAILWAY_TOKEN: ${{ secrets.RAILWAY_TOKEN }}
-          RAILWAY_SSH_PRIVATE_KEY: ${{ secrets.RAILWAY_SSH_PRIVATE_KEY }}
-          RAILWAY_SSH_KNOWN_HOSTS: ${{ secrets.RAILWAY_SSH_KNOWN_HOSTS }}
-        run: node scripts/ci/family-authorship.mjs --repair-reviewed-staging-batch
       - name: Conferir apenas totais de autoria em staging
-        if: always()
         env:
           RAILWAY_TOKEN: ${{ secrets.RAILWAY_TOKEN }}
           RAILWAY_SSH_PRIVATE_KEY: ${{ secrets.RAILWAY_SSH_PRIVATE_KEY }}
