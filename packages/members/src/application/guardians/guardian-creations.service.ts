@@ -211,10 +211,15 @@ export class GuardianCreationsService {
     toolInput: GuardianCreationTool,
     dropId: string,
   ) {
-    GuardianCreationToolSchema.parse(toolInput)
+    const tool = GuardianCreationToolSchema.parse(toolInput)
     const current = await this.authorize(actor, profileId, 'manage_consents')
     const perfil = current.authorization.profileId
-    const canceled = await this.deps.drops.cancel(perfil, dropId.toLowerCase(), this.deps.clock())
+    const canceled = await this.deps.drops.cancel(
+      perfil,
+      tool,
+      dropId.toLowerCase(),
+      this.deps.clock(),
+    )
     if (!canceled) throw new GuardianCreationDropNotFoundError()
     current.assertCurrent()
     return { id: dropId.toLowerCase(), canceled: true, key: canceled.objectKey }
