@@ -10,6 +10,7 @@ function fit() {
     const box = content.getBoundingClientRect()
     return box.height <= h + 1 && content.scrollWidth * z <= w + 1
   }
+  const top = panel.scrollTop
   panel.classList.remove('room')
   if (fits(1)) return
   let lo = 0.25,
@@ -22,6 +23,7 @@ function fit() {
   if (lo < 0.83) {
     content.style.zoom = 0.83
     panel.classList.add('room')
+    panel.scrollTop = top
   } else content.style.zoom = lo
 }
 new ResizeObserver(fit).observe(document.querySelector('article'))

@@ -231,18 +231,6 @@
 #speech {
   overscroll-behavior: contain;
 }
-article.room {
-  overflow: auto;
-  align-items: flex-start;
-  scrollbar-width: thin;
-  overscroll-behavior: contain;
-}
-article.room #inside {
-  height: auto;
-  min-height: min-content;
-  padding-block: 4px 12px;
-  flex-shrink: 0;
-}
 @media (max-width: 740px) {
   #board .cards {
     gap: 7px;

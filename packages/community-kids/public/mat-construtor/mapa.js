@@ -1424,6 +1424,7 @@ function enter(g = 0, r = 0, v = 0, testing = false, resume = false) {
     get('play').hidden = false
     get('back').focus({ preventScroll: true })
   }
+  document.querySelector('article').scrollTop = 0
   game = g
   round = r
   version = v
