@@ -3563,6 +3563,10 @@ function diary(end = false) {
   )
   if (end && (n.solved || n.tried != null)) judge(n.solved ? order(game) : n.tried)
 }
+// Em um onclick inline, id pertence ao botão. Aqui ele identifica o caso do mapa.
+function openLab() {
+  if (activeLabs.has(id)) send({ type: 'lab', id })
+}
 function draw() {
   options = D.o
   ready = ''
@@ -3652,10 +3656,7 @@ function draw() {
   get('play').classList.toggle('assembling', D.kind === 'pieces')
   get('tray').innerHTML = '<button class="purple" onclick="diary()">✎ Diário de testes</button>'
   if (D.lab && activeLabs.has(id))
-    get('tray').insertAdjacentHTML(
-      'beforeend',
-      btn('Continuar no laboratório', "send({type:'lab',id})"),
-    )
+    get('tray').insertAdjacentHTML('beforeend', btn('Continuar no laboratório', 'openLab()'))
   enhance()
   enrich()
   addReadouts()
