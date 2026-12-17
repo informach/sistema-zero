@@ -13,6 +13,11 @@ jobs:
     steps:
       - uses: actions/checkout@v5
         with:
+          sparse-checkout: |
+            .railway
+            .github/actions/setup-railway
+            scripts/ci
+            scripts/release
           persist-credentials: false
       - uses: ./.github/actions/setup-railway
       - name: Conferir apenas totais de autoria em staging
