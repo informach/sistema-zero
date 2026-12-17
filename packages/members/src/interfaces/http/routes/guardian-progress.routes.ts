@@ -1,14 +1,18 @@
 import { ValidationError } from '@sistemazero/core/errors'
 import { UnauthorizedError } from '@sistemazero/core/http'
 import { HubShowcaseCursorSchema } from '@sistemazero/core/hub-subject-report'
+import { GUARDIAN_CREATION_ITEM_ID_PATTERN } from '@sistemazero/core/parent-controls/guardian-creations'
 import { Elysia, t } from 'elysia'
 import type { GetGuardianCourseProgressService } from '../../../application/guardians/get-guardian-course-progress.service'
 import type { GetGuardianDashboardService } from '../../../application/guardians/get-guardian-dashboard.service'
 import type { GetGuardianGamesService } from '../../../application/guardians/get-guardian-games.service'
 import type { GetGuardianLessonNotesService } from '../../../application/guardians/get-guardian-lesson-notes.service'
+import type { GuardianCreationsService } from '../../../application/guardians/guardian-creations.service'
 import { ParentAuthorityUnavailableError } from '../../../domain/parent-controls/errors'
 import { assertInternalCaller } from '../auth'
 import { resolveParentActor } from '../parent-actor'
+
+const CreationToolParam = t.Union([t.Literal('pinta'), t.Literal('molda')])
 
 /** Reporting is independent of purchase, creator login and the child's Study session. */
 export function guardianProgressRoutes(deps: {
@@ -17,8 +21,20 @@ export function guardianProgressRoutes(deps: {
   games?: Pick<GetGuardianGamesService, 'execute'>
   /** "O que contou nas aulas": os registros recentes do que a criança escreveu ou falou na aula. */
   lessonNotes?: Pick<GetGuardianLessonNotesService, 'execute' | 'drawings' | 'investigations'>
+  /** As criações da criança na aba Criações do Família (16/12/2026). */
+  creations?: Pick<
+    GuardianCreationsService,
+    'list' | 'download' | 'drops' | 'createDrop' | 'cancelDrop'
+  >
   internalToken: string | undefined
 }) {
+  const creations = () => {
+    if (!deps.creations) throw new ParentAuthorityUnavailableError()
+    return deps.creations
+  }
+  const noQuery = (request: Request, message: string) => {
+    if (new URL(request.url).searchParams.size > 0) throw new ValidationError(message)
+  }
   return (
     new Elysia()
       .onRequest(({ set }) => {
@@ -94,6 +110,85 @@ export function guardianProgressRoutes(deps: {
         },
         {
           params: t.Object({ profileId: t.String({ format: 'uuid' }) }),
+          query: t.Object({}, { additionalProperties: false }),
+        },
+      )
+      // Criações na área do responsável (16/12/2026): a lista e a baixa com `read_progress`; o
+      // "Trazer arquivo para a criança" com `manage_consents`. A chave do arquivo vai só ao BFF.
+      .get(
+        '/members/parents/children/:profileId/creations/:tool',
+        ({ headers, params, request }) => {
+          const actor = resolveParentActor(headers)
+          noQuery(request, 'A consulta das criações não aceita filtros.')
+          return creations().list(actor, params.profileId, params.tool)
+        },
+        {
+          params: t.Object({ profileId: t.String({ format: 'uuid' }), tool: CreationToolParam }),
+          query: t.Object({}, { additionalProperties: false }),
+        },
+      )
+      .get(
+        '/members/parents/children/:profileId/creations/:tool/drops',
+        ({ headers, params, request }) => {
+          const actor = resolveParentActor(headers)
+          noQuery(request, 'A consulta dos envios não aceita filtros.')
+          return creations().drops(actor, params.profileId, params.tool)
+        },
+        {
+          params: t.Object({ profileId: t.String({ format: 'uuid' }), tool: CreationToolParam }),
+          query: t.Object({}, { additionalProperties: false }),
+        },
+      )
+      .post(
+        '/members/parents/children/:profileId/creations/:tool/drops',
+        ({ headers, params, body, request }) => {
+          const actor = resolveParentActor(headers)
+          noQuery(request, 'O envio não aceita filtros.')
+          return creations().createDrop(actor, params.profileId, params.tool, body)
+        },
+        {
+          params: t.Object({ profileId: t.String({ format: 'uuid' }), tool: CreationToolParam }),
+          query: t.Object({}, { additionalProperties: false }),
+          body: t.Object(
+            {
+              id: t.String({ format: 'uuid' }),
+              key: t.String({ minLength: 1, maxLength: 300 }),
+              fileName: t.String({ minLength: 1, maxLength: 120 }),
+              sizeBytes: t.Integer({ minimum: 1 }),
+            },
+            { additionalProperties: false },
+          ),
+        },
+      )
+      .delete(
+        '/members/parents/children/:profileId/creations/:tool/drops/:dropId',
+        ({ headers, params, request }) => {
+          const actor = resolveParentActor(headers)
+          noQuery(request, 'O cancelamento não aceita filtros.')
+          return creations().cancelDrop(actor, params.profileId, params.tool, params.dropId)
+        },
+        {
+          params: t.Object({
+            profileId: t.String({ format: 'uuid' }),
+            tool: CreationToolParam,
+            dropId: t.String({ format: 'uuid' }),
+          }),
+          query: t.Object({}, { additionalProperties: false }),
+        },
+      )
+      .get(
+        '/members/parents/children/:profileId/creations/:tool/:creationId/download',
+        ({ headers, params, request }) => {
+          const actor = resolveParentActor(headers)
+          noQuery(request, 'A baixa da criação não aceita filtros.')
+          return creations().download(actor, params.profileId, params.tool, params.creationId)
+        },
+        {
+          params: t.Object({
+            profileId: t.String({ format: 'uuid' }),
+            tool: CreationToolParam,
+            creationId: t.String({ pattern: GUARDIAN_CREATION_ITEM_ID_PATTERN }),
+          }),
           query: t.Object({}, { additionalProperties: false }),
         },
       )

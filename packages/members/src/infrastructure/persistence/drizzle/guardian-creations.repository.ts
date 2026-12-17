@@ -1,0 +1,316 @@
+import { PINTA_PALETTE_LIBRARY_ITEM_ID } from '@sistemazero/core/creations'
+import type { LearningStorageIdentity } from '@sistemazero/core/learning-identity'
+import type { GuardianCreationTool } from '@sistemazero/core/parent-controls/guardian-creations'
+import { and, asc, desc, eq, isNotNull, isNull, ne, sql } from 'drizzle-orm'
+import { ContentNotFoundError } from '../../../domain/course/course.errors'
+import {
+  CreationDropSoDaCriancaError,
+  GuardianCreationDropInvalidError,
+  GuardianCreationDropsFullError,
+} from '../../../domain/guardians/guardian-creations.errors'
+import type {
+  GuardianCreationDropRepository,
+  GuardianCreationDropRow,
+  GuardianCreationFile,
+  GuardianCreationRow,
+  GuardianCreationsReader,
+} from '../../../domain/ports/guardian-creations.port'
+import { canonicalLearnerProfiles } from './canonical-learner-profile.schema'
+import { subjectClosedSql } from './creation-history-import-skips'
+import { subjectCreationReadSelection } from './creation-source-gate'
+import { type CreationSqlStoreSelection, creationStoreSubject } from './creation-sql-store'
+import type { Database } from './db'
+import { hasLearnerProfileErasureFence } from './learner-profile-erasure-state'
+import { withLearningStorageRead, withLearningStorageWrite } from './learning-storage-context'
+import { withPrivateLearningStorage } from './private-learning-storage'
+import { guardianCreationDrops } from './schema'
+
+type Tx = Parameters<Parameters<Database['transaction']>[0]>[0]
+
+/** O prazo das leituras e gravações do responsável, como a janela das leituras do Auth. */
+const STATEMENT_MS = 2000
+
+/**
+ * O perfil da criança, para quem não tem a sessão dela (o responsável): cercado, excluído ou com as
+ * criações fechadas é recusado como "não encontrado" (o mesmo 404 da guarda recusada). Devolve a
+ * identidade do armazenamento (a conta criadora é só proveniência).
+ */
+async function openLearnerProfile(tx: Tx, profileId: string): Promise<LearningStorageIdentity> {
+  await tx.execute(sql`select set_config('statement_timeout', ${`${STATEMENT_MS}ms`}, true)`)
+  if (await hasLearnerProfileErasureFence(tx, profileId))
+    throw new ContentNotFoundError('Perfil não encontrado.')
+  const [profile] = await tx
+    .select({
+      deletedAt: canonicalLearnerProfiles.deletedAt,
+      creator: canonicalLearnerProfiles.creatorAccountSnapshotId,
+    })
+    .from(canonicalLearnerProfiles)
+    .where(eq(canonicalLearnerProfiles.profileId, profileId))
+    .limit(1)
+  if (profile?.deletedAt) throw new ContentNotFoundError('Perfil não encontrado.')
+  const creator = profile?.creator ?? null
+  const [closed] = await tx.execute<{ closed: boolean }>(
+    sql`select ${subjectClosedSql(
+      sql`'learner_profile'`,
+      sql`${profileId}::uuid`,
+      creator ? sql`${creator}::uuid` : sql`null::uuid`,
+    )} as closed`,
+  )
+  if (closed?.closed !== false) throw new ContentNotFoundError('Perfil não encontrado.')
+  // O perfil da escola (sem criador) tem a proveniência da instituição na identidade qualificada,
+  // que esta leitura não tem: a seleção da fonte só usa o tipo do sujeito (o filtro
+  // `subject_kind`) e o perfil, então a identidade mínima basta. Nada aqui monta chave canônica.
+  return {
+    kind: 'learner_profile',
+    profileId,
+    creatorAccountSnapshotId: creator,
+  } as LearningStorageIdentity
+}
+
+function whereAlive(
+  selection: CreationSqlStoreSelection,
+  profileId: string,
+  tool: GuardianCreationTool,
+) {
+  const c = selection.tables.creations
+  return and(
+    creationStoreSubject(selection, 'creations'),
+    eq(c.userId, profileId),
+    eq(c.audience, 'kids'),
+    eq(c.tool, tool),
+    isNull(c.deletedAt),
+    isNotNull(c.storageRef),
+    // A biblioteca de paletas do Pinta é um item especial da conta, não um desenho.
+    ne(c.itemId, PINTA_PALETTE_LIBRARY_ITEM_ID),
+    ne(c.kind, 'palette-library'),
+  )
+}
+
+/**
+ * As criações vivas da criança para o responsável (Criações na área do responsável, 16/12/2026).
+ * Lê pela MESMA régua da galeria da criança (`subjectCreationReadSelection`: o V1 em `legacy` e
+ * `frozen`, o canônico em `canonical`), numa transação só de leitura e REPEATABLE READ: a linha de
+ * controle da fonte e as linhas na mesma fotografia. Nunca grava (nem a limpeza que a leitura V1 da
+ * criança faria). Os desenhos do Pinta que viraram causais leem igual: a linha do inventário guarda
+ * em `storage_ref` o selo imutável do desenho inteiro.
+ */
+export class DrizzleGuardianCreationsReader implements GuardianCreationsReader {
+  constructor(private readonly db: Database) {}
+
+  private read<T>(
+    profileId: string,
+    work: (tx: Tx, selection: CreationSqlStoreSelection) => Promise<T>,
+  ) {
+    return withPrivateLearningStorage(() =>
+      this.db.transaction(
+        async (tx) => {
+          const identity = await openLearnerProfile(tx, profileId)
+          return work(tx, await subjectCreationReadSelection(tx, identity))
+        },
+        { isolationLevel: 'repeatable read', accessMode: 'read only' },
+      ),
+    )
+  }
+
+  list(profileId: string, tool: GuardianCreationTool, limit: number) {
+    return this.read(profileId, async (tx, selection): Promise<GuardianCreationRow[]> => {
+      const c = selection.tables.creations
+      return tx
+        .select({
+          itemId: c.itemId,
+          name: c.name,
+          kind: c.kind,
+          itemUpdatedAt: c.itemUpdatedAt,
+          bytes: c.bytes,
+          formatVersion: c.formatVersion,
+          thumb: c.thumb,
+        })
+        .from(c)
+        .where(whereAlive(selection, profileId, tool))
+        .orderBy(desc(c.itemUpdatedAt), desc(c.itemId))
+        .limit(limit)
+    })
+  }
+
+  item(profileId: string, tool: GuardianCreationTool, itemId: string) {
+    return this.read(profileId, async (tx, selection): Promise<GuardianCreationFile | null> => {
+      const c = selection.tables.creations
+      const [row] = await tx
+        .select({
+          itemId: c.itemId,
+          name: c.name,
+          kind: c.kind,
+          itemUpdatedAt: c.itemUpdatedAt,
+          bytes: c.bytes,
+          formatVersion: c.formatVersion,
+          thumb: c.thumb,
+          storageRef: c.storageRef,
+          partCount: sql<number>`jsonb_array_length(${c.parts})`,
+        })
+        .from(c)
+        .where(and(whereAlive(selection, profileId, tool), eq(c.itemId, itemId)))
+        .limit(1)
+      if (!row?.storageRef) return null
+      return { ...row, storageRef: row.storageRef, partCount: Number(row.partCount) }
+    })
+  }
+}
+
+const dropColumns = {
+  id: guardianCreationDrops.id,
+  profileId: guardianCreationDrops.profileId,
+  tool: guardianCreationDrops.tool,
+  objectKey: guardianCreationDrops.objectKey,
+  fileName: guardianCreationDrops.fileName,
+  sizeBytes: guardianCreationDrops.sizeBytes,
+  createdAt: guardianCreationDrops.createdAt,
+}
+
+/**
+ * Os envios do responsável para a criança (`guardian_creation_drops`). O lado do responsável lê e
+ * grava pela autorização do serviço (sem a sessão da criança), conferindo a cerca do perfil; o lado
+ * da criança passa pelo contexto qualificado da sessão dela (`withLearningStorage*`).
+ */
+export class DrizzleGuardianCreationDropRepository implements GuardianCreationDropRepository {
+  constructor(
+    private readonly db: Database,
+    private readonly clock: () => Date = () => new Date(),
+  ) {}
+
+  pending(profileId: string) {
+    return withPrivateLearningStorage(() =>
+      this.db.transaction(
+        async (tx) => {
+          await openLearnerProfile(tx, profileId)
+          return tx
+            .select(dropColumns)
+            .from(guardianCreationDrops)
+            .where(
+              and(
+                eq(guardianCreationDrops.profileId, profileId),
+                eq(guardianCreationDrops.status, 'pending'),
+              ),
+            )
+            .orderBy(asc(guardianCreationDrops.createdAt), asc(guardianCreationDrops.id))
+        },
+        { isolationLevel: 'repeatable read', accessMode: 'read only' },
+      ),
+    )
+  }
+
+  create(input: GuardianCreationDropRow & { createdBy: string }, max: number) {
+    return withPrivateLearningStorage(() =>
+      this.db.transaction(async (tx) => {
+        await openLearnerProfile(tx, input.profileId)
+        // Serializa os envios do perfil: a contagem e a gravação na mesma vez.
+        await tx.execute(
+          sql`select pg_advisory_xact_lock(hashtextextended(${`guardian-creation-drops:${input.profileId}`}, 0))`,
+        )
+        const [count] = await tx
+          .select({ n: sql<number>`count(*)::int` })
+          .from(guardianCreationDrops)
+          .where(
+            and(
+              eq(guardianCreationDrops.profileId, input.profileId),
+              eq(guardianCreationDrops.status, 'pending'),
+            ),
+          )
+        if ((count?.n ?? 0) >= max) throw new GuardianCreationDropsFullError(max)
+        const [row] = await tx
+          .insert(guardianCreationDrops)
+          .values({
+            id: input.id,
+            profileId: input.profileId,
+            tool: input.tool,
+            objectKey: input.objectKey,
+            fileName: input.fileName,
+            sizeBytes: input.sizeBytes,
+            status: 'pending',
+            createdBy: input.createdBy,
+            createdAt: input.createdAt,
+          })
+          .onConflictDoNothing({ target: guardianCreationDrops.id })
+          .returning(dropColumns)
+        if (!row) throw new GuardianCreationDropInvalidError('Este envio já foi registrado.')
+        return row
+      }),
+    )
+  }
+
+  cancel(profileId: string, dropId: string, at: Date) {
+    return withPrivateLearningStorage(() =>
+      this.db.transaction(async (tx) => {
+        await openLearnerProfile(tx, profileId)
+        const [row] = await tx
+          .update(guardianCreationDrops)
+          .set({ status: 'canceled', canceledAt: at })
+          .where(
+            and(
+              eq(guardianCreationDrops.id, dropId),
+              eq(guardianCreationDrops.profileId, profileId),
+              eq(guardianCreationDrops.status, 'pending'),
+            ),
+          )
+          .returning({ objectKey: guardianCreationDrops.objectKey })
+        return row ?? null
+      }),
+    )
+  }
+
+  pendingForChild(
+    context: Parameters<GuardianCreationDropRepository['pendingForChild']>[0],
+    tool: GuardianCreationTool,
+  ) {
+    return withLearningStorageRead(this.db, context, this.clock, async (tx, identity, budget) => {
+      if (identity.kind !== 'learner_profile') throw new CreationDropSoDaCriancaError()
+      await budget()
+      return tx
+        .select(dropColumns)
+        .from(guardianCreationDrops)
+        .where(
+          and(
+            eq(guardianCreationDrops.profileId, identity.profileId),
+            eq(guardianCreationDrops.tool, tool),
+            eq(guardianCreationDrops.status, 'pending'),
+          ),
+        )
+        .orderBy(asc(guardianCreationDrops.createdAt), asc(guardianCreationDrops.id))
+    })
+  }
+
+  ack(context: Parameters<GuardianCreationDropRepository['ack']>[0], dropId: string) {
+    return withLearningStorageWrite(
+      this.db,
+      context,
+      this.clock,
+      async (tx, identity, at, budget) => {
+        if (identity.kind !== 'learner_profile') throw new CreationDropSoDaCriancaError()
+        await budget()
+        const [row] = await tx
+          .update(guardianCreationDrops)
+          .set({ status: 'imported', importedAt: at })
+          .where(
+            and(
+              eq(guardianCreationDrops.id, dropId),
+              eq(guardianCreationDrops.profileId, identity.profileId),
+              eq(guardianCreationDrops.status, 'pending'),
+            ),
+          )
+          .returning({ objectKey: guardianCreationDrops.objectKey })
+        if (row) return { state: 'imported' as const, objectKey: row.objectKey }
+        await budget()
+        const [done] = await tx
+          .select({ status: guardianCreationDrops.status })
+          .from(guardianCreationDrops)
+          .where(
+            and(
+              eq(guardianCreationDrops.id, dropId),
+              eq(guardianCreationDrops.profileId, identity.profileId),
+            ),
+          )
+          .limit(1)
+        return done?.status === 'imported' ? { state: 'already' as const } : null
+      },
+    )
+  }
+}

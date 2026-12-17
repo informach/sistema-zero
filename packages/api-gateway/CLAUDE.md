@@ -1,5 +1,16 @@
 # @sistemazero/api-gateway — Guia do Agente
 
+## Criações na área do responsável (16/12/2026)
+
+Rotas novas (`gateway.config.ts`, JWT ativo, `membersInternalTransforms`, por principal):
+`members-guardian-creations` (GET `/members/parents/children/:profileId/creations/:tool`),
+`members-guardian-creation-download` (GET `…/:tool/:creationId/download`),
+`members-guardian-creation-drops-get|post` (`…/:tool/drops`, o POST com corpo pequeno: o arquivo
+nunca passa pela borda) e `members-guardian-creation-drop-delete` (`…/drops/:dropId`). A política
+Kids fecha `/members/parents/*` à criança. Lado da criança: `members-creation-drops-get` (GET
+`/members/creation-drops`) e `members-creation-drop-ack` (POST `…/:dropId/ack`); o suporte só lê,
+o crachá não alcança. Teste: `tests/unit/guardian-creations-routes.test.ts`.
+
 ## Criança extra depois de assinar (Mesa da família, lote 6, 16/12/2026)
 
 `family-account-routes.ts`: `extra-quote` (30 por minuto, 20 s) e `extra-order` (10 por minuto,

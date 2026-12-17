@@ -49,6 +49,7 @@ import {
   entitlements,
   galleryCopyAttempts,
   gamificationProfiles,
+  guardianCreationDrops,
   kidsJourneyEarned,
   kidsJourneyPreparationOwners,
   leagueMembership,
@@ -462,6 +463,16 @@ export class DrizzleUserDataPurgeRepository
       await tx
         .delete(lessonLearnerInvestigations)
         .where(inArray(lessonLearnerInvestigations.profileId, userIds))
+      // Os arquivos que o responsável mandou para a criança (a linha; o arquivo sai com
+      // `creations/<perfil>/`) e os que esta conta mandou como responsável.
+      await tx
+        .delete(guardianCreationDrops)
+        .where(
+          or(
+            inArray(guardianCreationDrops.profileId, userIds),
+            eq(guardianCreationDrops.createdBy, accountId),
+          ),
+        )
       // Quem baixou cada material (Saúde do curso, Lote 11 da melhoria do admin).
       await tx
         .delete(lessonMaterialDownloads)
