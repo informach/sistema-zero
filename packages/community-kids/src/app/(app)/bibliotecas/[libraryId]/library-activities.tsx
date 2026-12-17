@@ -13,6 +13,11 @@ import { Button } from '@sistemazero/ui/button'
 import { Library, Puzzle } from 'lucide-react'
 import Link from 'next/link'
 import { type ReactNode, useCallback, useEffect, useMemo } from 'react'
+import { ConstructorMap } from '@/components/kids/construtor/matematica/mapa'
+import {
+  isConstructorLibrary,
+  possibleConstructorLibrary,
+} from '@/components/kids/construtor/matematica/tentativas'
 import { VilaMap } from '@/components/kids/explorador/vila'
 import { vilaNumber } from '@/components/kids/explorador/vila-progress'
 import {
@@ -66,11 +71,16 @@ export function LibraryActivities({
   // A biblioteca dos jogos da Faísca vira uma trilha com ilhas; as outras seguem a lista.
   const trilha = useMemo(() => (items ? faiscaTrilhaDaBiblioteca(items) : null), [items])
   const vila = items?.length && items.every((i) => !!vilaNumber(i.title))
-  const pending = !!vila && catalog.page?.hasMore && !catalog.error
+  const construtor = items && possibleConstructorLibrary(items)
+  const pending = (!!vila || construtor) && catalog.page?.hasMore && !catalog.error
   useEffect(() => {
     if (pending && !catalog.loading) void catalog.more()
   }, [pending, catalog])
-  if (pending) return <p role="status">Abrindo a vila…</p>
+  if (pending) return <p role="status">{vila ? 'Abrindo a vila…' : 'Abrindo o mapa…'}</p>
+  if (items && !catalog.page?.hasMore && isConstructorLibrary(items))
+    return (
+      <ConstructorMap library={libraryId} subject={subjectKey} items={items} extra={avaliacoes} />
+    )
   if (
     vila &&
     items &&
