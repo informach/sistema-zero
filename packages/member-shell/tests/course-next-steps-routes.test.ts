@@ -191,7 +191,7 @@ test('apagar pelo Família preserva a string vazia entre as duas validações HT
     { audience: 'adult' },
   )
   const routes = createShellRoutes({ session: { getSession: async () => USER }, members } as never)
-  for (const extra of [{}, { kind: 'ideia' }]) {
+  for (const extra of [{}, { kind: 'ideia' }] as const) {
     const response = await routes.courseNextStep.PUT(
       new Request('https://familia.test/api', {
         method: 'PUT',
