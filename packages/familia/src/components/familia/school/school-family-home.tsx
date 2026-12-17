@@ -3,6 +3,7 @@ import { Check, X } from 'lucide-react'
 import Link from 'next/link'
 import { childHref } from '@/app/(app)/minha-familia/parent-routes'
 import { BandLabel, ChildAvatar, ChildTone } from '@/components/familia/child-tone'
+import { FalhaParcial } from '@/components/familia/estados/falha-parcial'
 import { activityState, firstName, mainEnrollment } from '@/lib/child-school'
 import { FAMILIA_ROUTES } from '@/lib/familia-routes'
 import type { SchoolHomeChild } from '@/lib/home-data'
@@ -121,9 +122,7 @@ function SchoolWeekCard({ item, now }: { item: SchoolHomeChild; now: Date }) {
             </span>
           </div>
         ) : item.recado.state === 'falhou' ? (
-          <p className="text-[0.85rem] text-muted-foreground">
-            Não deu para ler os recados da professora agora.
-          </p>
+          <FalhaParcial parte="os recados da professora" compacta />
         ) : null}
         <div className="flex flex-wrap items-center justify-between gap-x-3 text-[0.85rem]">
           <span className="text-muted-foreground">

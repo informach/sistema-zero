@@ -1,5 +1,6 @@
 import Link from 'next/link'
 import { NaoDeuParaLer } from '@/components/familia/crianca/partes'
+import { Vazio } from '@/components/familia/estados'
 import { type Experimento, linhaDoExperimento } from '@/lib/criar'
 import { FAMILIA_ROUTES } from '@/lib/familia-routes'
 import type { Read } from '@/lib/home-data'
@@ -40,10 +41,13 @@ export function MeusExperimentos({
       {experimentos.state !== 'ok' ? (
         <NaoDeuParaLer className="pt-1" />
       ) : experimentos.value.length === 0 ? (
-        <p className="m-0 border-border border-t pt-2.5 text-[0.9rem] text-muted-foreground">
-          Nenhum experimento ainda. Em Bibliotecas, abra uma atividade e escolha Experimentar como
-          adulto.
-        </p>
+        <Vazio
+          nivel="p"
+          className="border-border border-t pt-2.5"
+          titulo="Nenhum experimento ainda."
+          texto="Em Bibliotecas, abra uma atividade e escolha Experimentar como adulto."
+          acao={{ rotulo: 'Abrir as bibliotecas', href: FAMILIA_ROUTES.bibliotecas }}
+        />
       ) : (
         <ul className="m-0 flex list-none flex-col p-0">
           {experimentos.value.map((item) => (

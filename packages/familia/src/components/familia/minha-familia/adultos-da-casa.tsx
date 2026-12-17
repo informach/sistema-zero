@@ -18,8 +18,11 @@ import {
   guardianErrorCode,
 } from '@/app/(app)/minha-familia/responsaveis/guardian-ui'
 import { ChildAvatar } from '@/components/familia/child-tone'
+import { useConfirmarQueEVoce } from '@/components/familia/confirmar/confirmar-dialogo'
+import { FalhaParcial, SucessoCalmo } from '@/components/familia/estados'
 import { apiGet, apiSend } from '@/lib/api'
 import { cn } from '@/lib/cn'
+import { type AcaoDeConfirmar, confirmarHref as paginaDeConfirmar } from '@/lib/confirmar'
 import {
   comandoDoConvite,
   diaPorExtenso,
@@ -47,10 +50,20 @@ interface Adulto {
   linhas: LinhaDoAdulto[]
 }
 
-const confirmarHref = (profileId: string | null) =>
-  `/minha-familia/confirmar?next=${encodeURIComponent(
+/** A página reserva do "Confirme que é você" (sem JavaScript); com ele, o diálogo abre no lugar. */
+const confirmarHref = (profileId: string | null, acao?: AcaoDeConfirmar | null) =>
+  paginaDeConfirmar(
     profileId ? `${FAMILIA_ROUTES.responsaveis}?perfil=${profileId}` : FAMILIA_ROUTES.responsaveis,
-  )}`
+    acao,
+  )
+
+/** O erro de uma escrita: onde aparece, a criança e a ação (para o "Você pediu" do diálogo). */
+type ErroDaEscrita = {
+  code: string
+  perfil: string | null
+  onde: string
+  acao?: AcaoDeConfirmar | null
+}
 
 const ESTADO: Record<Guardian['state'], { texto: string; classe: string }> = {
   active: { texto: 'Com acesso', classe: 'sz-tag-ok' },
@@ -79,9 +92,19 @@ export function AdultosDaCasa({
     [erroLista, setErroLista] = useState<string | null>(null),
     [views, setViews] = useState<Views>({}),
     [working, setWorking] = useState(false),
-    [erro, setErro] = useState<{ code: string; perfil: string | null; onde: string } | null>(null),
+    [erro, setErro] = useState<ErroDaEscrita | null>(null),
     [aviso, setAviso] = useState<string | null>(null),
     vivo = useRef(true)
+  // Mesa da família, lote 7: o login recente abre o "Confirme que é você" por cima da tela.
+  const confirmar = useConfirmarQueEVoce()
+  const pedirConfirmacao = (alvo: ErroDaEscrita | null) =>
+    confirmar.pedir(
+      {
+        tipo: alvo?.acao ?? null,
+        crianca: perfis?.find((item) => item.profileId === alvo?.perfil)?.label ?? null,
+      },
+      () => setErro((atual) => (atual?.code === 'PARENT_REAUTH_REQUIRED' ? null : atual)),
+    )
   useEffect(() => {
     vivo.current = true
     return () => {
@@ -154,12 +177,21 @@ export function AdultosDaCasa({
     return (
       <Moldura>
         {erroLista ? (
-          <Falhou onRetry={() => void lerLista(null)} code={erroLista} />
+          <Falhou
+            onRetry={() => void lerLista(null)}
+            code={erroLista}
+            onConfirmar={() =>
+              confirmar.pedir({ tipo: null }, () => {
+                void lerLista(null)
+              })
+            }
+          />
         ) : (
           <p role="status" className="text-muted-foreground">
             Conferindo as crianças que você acompanha…
           </p>
         )}
+        {confirmar.dialogo}
       </Moldura>
     )
   if (!perfis.length)
@@ -179,6 +211,7 @@ export function AdultosDaCasa({
     onde: string,
     perfil: string | null,
     acao: () => Promise<void>,
+    pedido: AcaoDeConfirmar | null = null,
   ): Promise<boolean> {
     if (working) return false
     setWorking(true)
@@ -188,7 +221,7 @@ export function AdultosDaCasa({
       await acao()
       return true
     } catch (cause) {
-      if (vivo.current) setErro({ code: guardianErrorCode(cause), perfil, onde })
+      if (vivo.current) setErro({ code: guardianErrorCode(cause), perfil, onde, acao: pedido })
       return false
     } finally {
       if (vivo.current) setWorking(false)
@@ -203,7 +236,11 @@ export function AdultosDaCasa({
         </p>
       ) : null}
       {erro?.onde === 'pagina' ? (
-        <GuardianFeedback code={erro.code} loginHref={confirmarHref(erro.perfil)} />
+        <GuardianFeedback
+          code={erro.code}
+          loginHref={confirmarHref(erro.perfil, erro.acao)}
+          onConfirmar={() => pedirConfirmacao(erro)}
+        />
       ) : null}
       <div className="grid items-start gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,24rem)]">
         <div className="flex min-w-0 flex-col gap-5">
@@ -223,18 +260,11 @@ export function AdultosDaCasa({
             </section>
           ) : null}
           {falharam.length ? (
-            <section className="sz-card flex flex-wrap items-center gap-3 p-5">
-              <p className="min-w-0 flex-1 basis-56">
-                Não deu para ler agora quem cuida de{' '}
-                {juntarNomes(falharam.map((item) => item.label))}.
-              </p>
-              <button
-                type="button"
-                className="sz-btn-outline min-h-11 px-4 text-[0.85rem]"
-                onClick={() => void lerCriancas(falharam.map((item) => item.profileId))}
-              >
-                Tentar de novo
-              </button>
+            <section className="sz-card p-5">
+              <FalhaParcial
+                texto={`Não deu para ler agora quem cuida de ${juntarNomes(falharam.map((item) => item.label))}.`}
+                onTentar={() => void lerCriancas(falharam.map((item) => item.profileId))}
+              />
             </section>
           ) : null}
           {adultos.map((adulto) => (
@@ -243,6 +273,7 @@ export function AdultosDaCasa({
               adulto={adulto}
               working={working}
               erro={erro?.onde === adulto.userId ? erro : null}
+              onConfirmar={pedirConfirmacao}
               executar={executar}
               depois={async (mensagem, ids) => {
                 setAviso(mensagem)
@@ -295,6 +326,7 @@ export function AdultosDaCasa({
             initialProfileId={initialProfileId}
             working={working}
             erro={erro?.onde === 'convite' ? erro : null}
+            onConfirmar={pedirConfirmacao}
             executar={executar}
             depois={async (mensagem, ids) => {
               if (mensagem) setAviso(mensagem)
@@ -303,6 +335,7 @@ export function AdultosDaCasa({
           />
         ) : null}
       </div>
+      {confirmar.dialogo}
     </Moldura>
   )
 }
@@ -354,31 +387,43 @@ function Moldura({ children }: { children: React.ReactNode }) {
   )
 }
 
-function Falhou({ code, onRetry }: { code: string; onRetry: () => void }) {
+function Falhou({
+  code,
+  onRetry,
+  onConfirmar,
+}: {
+  code: string
+  onRetry: () => void
+  onConfirmar: () => void
+}) {
   return (
     <section className="sz-card flex flex-col gap-3 p-5">
-      <p>Não deu para ler agora.</p>
-      <GuardianFeedback code={code} loginHref={confirmarHref(null)} />
-      <button type="button" className="sz-btn-outline self-start" onClick={onRetry}>
-        Tentar de novo
-      </button>
+      <FalhaParcial onTentar={onRetry} />
+      <GuardianFeedback code={code} loginHref={confirmarHref(null)} onConfirmar={onConfirmar} />
     </section>
   )
 }
 
-type Executar = (onde: string, perfil: string | null, acao: () => Promise<void>) => Promise<boolean>
+type Executar = (
+  onde: string,
+  perfil: string | null,
+  acao: () => Promise<void>,
+  pedido?: AcaoDeConfirmar | null,
+) => Promise<boolean>
 
 function CartaoDoAdulto({
   adulto,
   working,
   erro,
+  onConfirmar,
   executar,
   depois,
   conflito,
 }: {
   adulto: Adulto
   working: boolean
-  erro: { code: string; perfil: string | null } | null
+  erro: ErroDaEscrita | null
+  onConfirmar: (erro: ErroDaEscrita | null) => void
   executar: Executar
   depois: (mensagem: string, ids: string[]) => Promise<void>
   conflito: (ids: string[]) => Promise<void>
@@ -414,51 +459,61 @@ function CartaoDoAdulto({
 
   async function salvar() {
     if (!mudadas.length || mudadas.some((linha) => !permissoesDe(linha).length)) return
-    const ok = await executar(adulto.userId, mudadas[0]?.profile.profileId ?? null, async () => {
-      for (const linha of mudadas) {
-        const chave = `permissoes:${linha.profile.profileId}:${linha.guardian.authorizationVersion}`
-        try {
-          await apiSend(
-            `/api/familia/children/${linha.profile.profileId}/guardians/${adulto.userId}`,
-            'PATCH',
-            {
-              permissions: permissoesDe(linha),
-              expectedVersion: linha.guardian.authorizationVersion,
-              requestId: idDe(chave),
-            },
-          )
-          pedidos.current.delete(chave)
-        } catch (cause) {
-          if (guardianErrorCode(cause) === 'GUARDIAN_VERSION_CONFLICT') {
-            setEdicao({})
-            await conflito(ids)
+    const ok = await executar(
+      adulto.userId,
+      mudadas[0]?.profile.profileId ?? null,
+      async () => {
+        for (const linha of mudadas) {
+          const chave = `permissoes:${linha.profile.profileId}:${linha.guardian.authorizationVersion}`
+          try {
+            await apiSend(
+              `/api/familia/children/${linha.profile.profileId}/guardians/${adulto.userId}`,
+              'PATCH',
+              {
+                permissions: permissoesDe(linha),
+                expectedVersion: linha.guardian.authorizationVersion,
+                requestId: idDe(chave),
+              },
+            )
+            pedidos.current.delete(chave)
+          } catch (cause) {
+            if (guardianErrorCode(cause) === 'GUARDIAN_VERSION_CONFLICT') {
+              setEdicao({})
+              await conflito(ids)
+            }
+            throw cause
           }
-          throw cause
         }
-      }
-    })
+      },
+      'mudar-permissoes',
+    )
     if (!ok) return
     setEdicao({})
     await depois(`O que ${adulto.label} pode fazer foi atualizado. O acesso continua.`, ids)
   }
 
   async function encerrar() {
-    const ok = await executar(adulto.userId, primeiro, async () => {
-      for (const linha of companheiro) {
-        const chave = `encerrar:${linha.profile.profileId}:${linha.guardian.authorizationVersion}`
-        try {
-          await apiSend(
-            `/api/familia/children/${linha.profile.profileId}/guardians/${adulto.userId}`,
-            'DELETE',
-            { expectedVersion: linha.guardian.authorizationVersion, requestId: idDe(chave) },
-          )
-          pedidos.current.delete(chave)
-        } catch (cause) {
-          if (guardianErrorCode(cause) === 'GUARDIAN_VERSION_CONFLICT') await conflito(ids)
-          throw cause
+    const ok = await executar(
+      adulto.userId,
+      primeiro,
+      async () => {
+        for (const linha of companheiro) {
+          const chave = `encerrar:${linha.profile.profileId}:${linha.guardian.authorizationVersion}`
+          try {
+            await apiSend(
+              `/api/familia/children/${linha.profile.profileId}/guardians/${adulto.userId}`,
+              'DELETE',
+              { expectedVersion: linha.guardian.authorizationVersion, requestId: idDe(chave) },
+            )
+            pedidos.current.delete(chave)
+          } catch (cause) {
+            if (guardianErrorCode(cause) === 'GUARDIAN_VERSION_CONFLICT') await conflito(ids)
+            throw cause
+          }
         }
-      }
-    })
+      },
+      'encerrar-acesso-adulto',
+    )
     if (!ok) return
     setConfirmando(false)
     await depois(
@@ -560,7 +615,11 @@ function CartaoDoAdulto({
         </p>
       ) : null}
       {erro && !confirmando ? (
-        <GuardianFeedback code={erro.code} loginHref={confirmarHref(erro.perfil)} />
+        <GuardianFeedback
+          code={erro.code}
+          loginHref={confirmarHref(erro.perfil, erro.acao)}
+          onConfirmar={() => onConfirmar(erro)}
+        />
       ) : null}
       {companheiro.length ? (
         <div className="flex flex-wrap items-center gap-3">
@@ -592,7 +651,11 @@ function CartaoDoAdulto({
             . O perfil, os trabalhos e o histórico das crianças continuam.
           </p>
           {erro ? (
-            <GuardianFeedback code={erro.code} loginHref={confirmarHref(erro.perfil)} />
+            <GuardianFeedback
+              code={erro.code}
+              loginHref={confirmarHref(erro.perfil, erro.acao)}
+              onConfirmar={() => onConfirmar(erro)}
+            />
           ) : null}
           <div className="flex flex-wrap gap-3">
             <button
@@ -624,6 +687,7 @@ function Convite({
   initialProfileId,
   working,
   erro,
+  onConfirmar,
   executar,
   depois,
 }: {
@@ -631,7 +695,8 @@ function Convite({
   views: Views
   initialProfileId: string | null
   working: boolean
-  erro: { code: string; perfil: string | null } | null
+  erro: ErroDaEscrita | null
+  onConfirmar: (erro: ErroDaEscrita | null) => void
   executar: Executar
   depois: (mensagem: string | null, ids: string[]) => Promise<void>
 }) {
@@ -690,19 +755,29 @@ function Convite({
       })
     const alvo = troca ? [troca.profileId] : criancas
     if (!command) {
-      await executar('convite', alvo[0] ?? null, async () => {
-        throw { code: 'VALIDATION_ERROR' }
-      })
+      await executar(
+        'convite',
+        alvo[0] ?? null,
+        async () => {
+          throw { code: 'VALIDATION_ERROR' }
+        },
+        'convidar-adulto',
+      )
       return
     }
     setPendente(command)
     setLink(null)
     setAviso(null)
     let entregue: string | null = null
-    const ok = await executar('convite', alvo[0] ?? null, async () => {
-      const result = await emitirConvite(command, apiSend)
-      entregue = result.delivery ? guardianInvitationLink(origem, result.delivery.token) : null
-    })
+    const ok = await executar(
+      'convite',
+      alvo[0] ?? null,
+      async () => {
+        const result = await emitirConvite(command, apiSend)
+        entregue = result.delivery ? guardianInvitationLink(origem, result.delivery.token) : null
+      },
+      'convidar-adulto',
+    )
     if (!ok) return
     if (entregue) {
       setLink(entregue)
@@ -717,12 +792,17 @@ function Convite({
 
   async function retirar(invitation: Invitation, profileId: string) {
     if (!retirando) return
-    const ok = await executar('convite', profileId, async () => {
-      await apiSend(`/api/familia/guardian-invitations/${invitation.id}/withdraw`, 'POST', {
-        expectedVersion: invitation.version,
-        requestId: retirando.requestId,
-      })
-    })
+    const ok = await executar(
+      'convite',
+      profileId,
+      async () => {
+        await apiSend(`/api/familia/guardian-invitations/${invitation.id}/withdraw`, 'POST', {
+          expectedVersion: invitation.version,
+          requestId: retirando.requestId,
+        })
+      },
+      'retirar-convite',
+    )
     if (!ok) return
     setRetirando(null)
     setLink(null)
@@ -757,7 +837,13 @@ function Convite({
             : 'Para o pai, a mãe ou quem cuida da criança de verdade, como uma avó ou um tio. Não é um convite para amigo, cliente ou aluno.'}
         </p>
       </div>
-      {erro ? <GuardianFeedback code={erro.code} loginHref={confirmarHref(erro.perfil)} /> : null}
+      {erro ? (
+        <GuardianFeedback
+          code={erro.code}
+          loginHref={confirmarHref(erro.perfil, erro.acao)}
+          onConfirmar={() => onConfirmar(erro)}
+        />
+      ) : null}
       {aviso ? (
         <p role="status" className="rounded-[14px] bg-(--atencao-suave) p-3 text-[0.9rem]">
           {aviso}
@@ -874,8 +960,12 @@ function Convite({
         </fieldset>
       </form>
       {link ? (
-        <div className="flex flex-col gap-2 rounded-[14px] border border-border border-dashed p-4">
-          <b>Seu convite está pronto</b>
+        <SucessoCalmo
+          cartao={false}
+          titulo="Seu convite está pronto"
+          texto="O link aparece só esta vez. Envie para a pessoa convidada: ela entra ou cria a conta com o email indicado."
+          className="rounded-[14px] border border-border border-dashed p-4"
+        >
           <label htmlFor={ids.link} className="font-bold text-[0.85rem]">
             Link privado do convite
           </label>
@@ -893,11 +983,7 @@ function Convite({
               {copiado ? 'Copiado' : 'Copiar link'}
             </button>
           </div>
-          <p className="text-[0.85rem] text-muted-foreground">
-            O link aparece só esta vez. Envie para a pessoa convidada: ela entra ou cria a conta com
-            o email indicado.
-          </p>
-        </div>
+        </SucessoCalmo>
       ) : null}
       <hr className="border-border" />
       <section aria-labelledby={`${ids.titulo}-convites`} className="flex flex-col gap-1">

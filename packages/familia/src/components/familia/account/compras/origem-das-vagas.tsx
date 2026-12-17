@@ -4,6 +4,7 @@ import { FamilyProfileAllocationPageSchema } from '@sistemazero/core/profile-adm
 import { FamilyProfileCreationDirectorySchema } from '@sistemazero/core/profile-admission/families'
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { ChildAvatar } from '@/components/familia/child-tone'
+import { FalhaParcial } from '@/components/familia/estados/falha-parcial'
 import { apiGet } from '@/lib/api'
 import { type CriancaDaFamilia, type VagaDaCrianca, vagasDaCrianca } from '@/lib/compras'
 
@@ -108,12 +109,7 @@ export function OrigemDasVagas({ criancas }: { criancas: readonly CriancaDaFamil
       </h2>
       {estado.kind === 'lendo' ? <p aria-live="polite">Lendo as vagas…</p> : null}
       {estado.kind === 'falhou' ? (
-        <div role="alert" className="flex flex-col items-start gap-3">
-          <p>Não deu para ler agora.</p>
-          <button type="button" className="sz-btn-outline min-h-11" onClick={() => void ler()}>
-            Tentar de novo
-          </button>
-        </div>
+        <FalhaParcial parte="as vagas" onTentar={() => void ler()} />
       ) : null}
       {estado.kind === 'ok' ? (
         <>

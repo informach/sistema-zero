@@ -9,12 +9,18 @@ import { useLearningRequestInstance } from '@sistemazero/member-shell/lib/learni
 import { Button } from '@sistemazero/ui/button'
 import { type ReactNode, useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { AuthAlert, LiveMessage } from '@/components/community/auth/auth-fields'
+import {
+  ConfirmarLink,
+  useConfirmarQueEVoce,
+} from '@/components/familia/confirmar/confirmar-dialogo'
 import { LearnerRemovalPanel } from '@/components/familia/removal/learner-removal-panel'
 import {
   parentLearnerRemovalClient,
   removalFailure,
 } from '@/components/familia/removal/removal-client'
 import { apiGet } from '@/lib/api'
+import { confirmarHref } from '@/lib/confirmar'
+import { FAMILIA_ROUTES } from '@/lib/familia-routes'
 
 const dateFormat = new Intl.DateTimeFormat('pt-BR', {
   day: 'numeric',
@@ -37,6 +43,7 @@ export function LearnerRemovalCard({ profileId, name }: { profileId: string; nam
       title={`Excluir o perfil de ${name}`}
       description={`Apaga os dados de ${name} na plataforma. Só o responsável principal pode pedir.`}
       warning={removalWarning(name)}
+      name={name}
     />
   )
 }
@@ -54,6 +61,10 @@ export function PendingRemovals({ vazio = null }: { vazio?: ReactNode } = {}) {
     [uncertain, setUncertain] = useState(false)
   const pending = useRef<AbortController | null>(null),
     ended = useRef(false)
+  // Mesa da família, lote 7: "Confirmar que é você" abre o diálogo; confirmado, relê a lista (a
+  // pessoa desiste de novo, nada se repete sozinho).
+  const confirmar = useConfirmarQueEVoce()
+  const [quem, setQuem] = useState<string | null>(null)
   const capture = useLearningRequestInstance('parent-pending-removals', () => {
     ended.current = true
     pending.current?.abort()
@@ -70,6 +81,7 @@ export function PendingRemovals({ vazio = null }: { vazio?: ReactNode } = {}) {
     pending.current = controller
     setBusy(true)
     setError(null)
+    setQuem(null)
     try {
       const page = LearnerRemovalListSchema.parse(
         await apiGet<unknown>('/api/familia/exclusoes', undefined, {
@@ -95,6 +107,7 @@ export function PendingRemovals({ vazio = null }: { vazio?: ReactNode } = {}) {
   }, [load])
   async function cancel(row: LearnerRemovalList['removals'][number]) {
     if (ended.current || pending.current || uncertain) return
+    setQuem(row.name)
     if (!learnerRemovalCancelable(row.removal, new Date())) {
       setError(removalFailure({ code: 'LEARNER_REMOVAL_CONFLICT' }))
       return
@@ -145,10 +158,19 @@ export function PendingRemovals({ vazio = null }: { vazio?: ReactNode } = {}) {
         <AuthAlert tone="error">
           {error.message}
           {error.reauthenticate ? (
-            <a className="underline" href="/minha-familia/confirmar?next=%2Fminha-familia">
+            <>
               {' '}
-              Confirmar meu acesso
-            </a>
+              <ConfirmarLink
+                className="underline"
+                href={confirmarHref(FAMILIA_ROUTES.minhaFamilia, 'desistir-exclusao')}
+                onAbrir={() =>
+                  confirmar.pedir(
+                    { tipo: quem === null ? null : 'desistir-exclusao', crianca: quem },
+                    () => void load(),
+                  )
+                }
+              />
+            </>
           ) : null}
         </AuthAlert>
       ) : null}
@@ -190,6 +212,7 @@ export function PendingRemovals({ vazio = null }: { vazio?: ReactNode } = {}) {
           ))}
         </ul>
       ) : null}
+      {confirmar.dialogo}
     </section>
   )
 }

@@ -244,8 +244,8 @@ export function PasswordSection({
         <h3 className="sz-h3">Criar senha</h3>
         <p className="text-[0.9rem] text-muted-foreground">
           A senha é opcional: você já entra pelo código enviado ao seu e-mail. Se quiser uma senha,
-          crie pelo mesmo código, em “Esqueci minha senha”. Depois disso, você sai de todos os
-          aparelhos e entra de novo.
+          crie pelo mesmo código, em “Esqueci a senha”. Depois disso, você sai de todos os aparelhos
+          e entra de novo.
         </p>
         {impersonating ? (
           <p className="text-[0.9rem] text-muted-foreground">

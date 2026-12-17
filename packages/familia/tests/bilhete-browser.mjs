@@ -60,23 +60,23 @@ await runFamiliaComponentBrowser(
     await page.getByRole('heading', { name: 'Bilhete da escola' }).waitFor()
     await assertFonts()
     await page.waitForFunction(
-      () => document.querySelector('#bilhete-codigo')?.value === 'T4HX-9RZ2',
+      () => document.querySelector('#bilhete-codigo')?.value === 'T4HX9RZ2',
     )
     assert.equal(new URL(page.url()).hash, '', 'o código sai do endereço')
-    await page.getByLabel('Data de nascimento do aluno').fill('14032016')
+    await page.getByLabel('Data de nascimento da criança').fill('14032016')
     await page.screenshot({ path: join(artifacts, 'f1-bilhete-1440.png'), fullPage: true })
 
     // Nascimento errado: a recusa em texto, sem mostrar a criança.
-    await page.getByLabel('Data de nascimento do aluno').fill('15032016')
-    await page.getByRole('button', { name: 'Continuar' }).click()
+    await page.getByLabel('Data de nascimento da criança').fill('15032016')
+    await page.getByRole('button', { name: 'Conferir o bilhete' }).click()
     await page
       .getByRole('alert')
       .getByText(/O código e a data de nascimento não conferem/)
       .waitFor()
     assert.equal(await page.getByText('Theo Almeida Costa').count(), 0)
 
-    await page.getByLabel('Data de nascimento do aluno').fill('14032016')
-    await page.getByRole('button', { name: 'Continuar' }).click()
+    await page.getByLabel('Data de nascimento da criança').fill('14032016')
+    await page.getByRole('button', { name: 'Conferir o bilhete' }).click()
     await page.getByRole('heading', { name: 'Bilhete de Theo Almeida Costa' }).waitFor()
     assert.equal(posts.at(-1).session, SESSION, 'o pedido leva a prova do documento')
     assert.equal(await page.getByRole('radio', { name: /Raio Azul/ }).isChecked(), true)

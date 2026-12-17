@@ -1,5 +1,143 @@
 # CLAUDE.md — @sistemazero/familia
 
+## Mesa da família, lote 7: estados e faixa da equipe (17/12/2026)
+
+Prancha `Estados`. ⚠️ O que as seções antigas dizem do "Não deu para ler agora" solto de cada parte
+(`crianca/partes.tsx` e os blocos do Início, de Recados, da Ajuda, da Conta e do Aprender), do
+"Limite salvo" do `child-limits.tsx`, do `StatusScreen` de 19/10 e das telas de 404/erro (o
+"Estúdio à noite" e a `PublicTopBar` nas telas de recado) é HISTÓRICO.
+
+- **Onde mora:** frases e regras puras em `lib/estados.ts` (`fraseDaFalha`, `estadoDaLeitura`:
+  leitura que falhou NUNCA cai em `vazio`; `limiteDoDia`: falha não é "sem limite"; `numeroLido`:
+  falha não é zero; `textoDoPacote` pelo `FAMILY_PACKAGE_BOARD_TEXT`; `fraseDoAcessoPreparado`;
+  `frasesDaFaixaDaEquipe`; `ateQuando`; `SALVO_DURACAO_MS` = 8 s). As peças em
+  `components/familia/estados/` (exportadas pelo `index.ts`): `Carregando`/`Bloco` (a forma da
+  parte pronta, `aria-busy` e o aviso `sr-only`, sem pulso com Menos movimento), `Vazio` (o que vai
+  aparecer ali e o próximo passo), `FalhaParcial` (no lugar da parte, com "Tentar de novo"),
+  `RecursoFechado` (o pacote com o preço real, "Ver o pacote" e a volta), `SalvoComDesfazer` +
+  `useSalvoComDesfazer` (8 s, pausa com foco ou mouse, o Desfazer regrava o valor anterior pela
+  mesma rota e devolve o foco ao controle), `SucessoCalmo` (foco no título) e `FaixaDaEquipe`.
+- **`FalhaParcial` sem roteador:** sem `onTentar`/`tentarHref`, o "Tentar de novo" faz
+  `router.refresh()`; o `useRouter` é lido por `import * as navegacao` com `try/catch`, e sem o
+  contexto do App Router (provas, fixtures com `next/navigation` falso sem `useRouter`) cai em
+  `window.location.reload()`. Não troque por import nomeado: o `mock.module` do Bun sem
+  `useRouter` quebra o import. Nos testes, o contêiner da falha é `[data-sz-falha]`.
+- **Onde já se aplica:** as falhas parciais de Início, Minha família, criança, Recados, Ajuda,
+  Conta, Compras e Aprender; os vazios das listas (Recados com "Mandar uma dúvida para a equipe",
+  Comunidade, Criar, Certificados, Oficinas); os `loading.tsx` de `(app)`, `conta` e do curso; o
+  Desfazer nos Limites (`child-limits`, `crianca/limites`), nas chaves (`partes`, `consent-card`),
+  no ranking (`sair-do-ranking`), no percurso, nos Adultos da casa e nos aparelhos; o sucesso calmo
+  no aparelho autorizado, no convite enviado e no perfil criado; o `RecursoFechado` no
+  `ToolNotice`. `not-found.tsx` ("Esta página saiu do mapa.") e `error.tsx` ("Esta página
+  tropeçou.") usam o `StatusScreen` novo (chão azul-claro, moldura marinha, estrela).
+- **Faixa da equipe:** `FaixaDaEquipe` nos layouts `(app)` e `(checkout)`, sobre o
+  `ImpersonationBanner skin="mesa"` do member-shell, com as frases para QUEM OLHA (a equipe):
+  "Você está vendo a área de <nome> só para olhar. Nada muda sem <nome>." e "Você pode fazer
+  mudanças agora, como <nome> autorizou." "até HH:MM" só com o fim da sessão (`fim`), que o `act`
+  ainda não traz. O Kids não usa o `skin` e ficou igual.
+- **Pendente:** os vazios do catálogo do Aprender e o carregar da aula seguem com o desenho de
+  antes; "Acesso preparado" sem "Abrir o Kids"; encerrar um aparelho oferece "Autorizar de novo"
+  (o serviço não tem desfazer).
+- **Provas:** `tests/estados.test.ts` (regras), `tests/estados-componentes.test.tsx` (relógio
+  falso, pausa com foco, regravação), `member-shell/tests/impersonation-banner-mesa.test.tsx` e
+  `tests/mesa-estados-browser.mjs` (fixture `tests/fixtures/mesa-estados-browser.tsx`: os padrões,
+  Menos movimento, a faixa nos dois modos, 404 e erro, a 1440 e 390 px; fotos em
+  `.cache/familia-mesa/estados/`).
+
+## Mesa da família, lote 7: Entrada (Login, Bloqueado, Boas-vindas, Convite e Bilhete) (17/12/2026)
+
+Pranchas `Login`, `BoasVindas`, `ConviteResponsavel` e `Bilhete`. ⚠️ O que as seções antigas dizem
+do Entrar ("Criar a conta" só quando há retorno, "Esqueci minha senha", "Código por e-mail"), das
+boas-vindas (a pergunta "Com quem você vai usar o Sistema Zero?", "Pular esta pergunta"), da entrada
+do convite no `AuthSplitShell`, do aceite com "Seu vínculo está confirmado" e do bilhete com os três
+passos (`TicketSteps`, que saiu) é HISTÓRICO.
+
+- **Telas sem servidor:** cada página confere a sessão e monta uma tela que a prova também monta:
+  `(auth)/login/login-tela.tsx` (`LoginTela`), `(auth)/bloqueado/bloqueado-tela.tsx`
+  (`BloqueadoTela`), `boas-vindas/boas-vindas-topo.tsx` (`BoasVindasTopo`) e `BilheteTopo`
+  (`components/familia/school/bilhete-top.tsx`, a barra marinho com "não sou eu" e "Voltar para a
+  Conta"). Página do Next não pode exportar outra coisa: tela nova vai num arquivo ao lado.
+- **Entrar:** "Bom ver você de novo", "Com senha | Com código por e-mail", "Esqueci a senha" e as três
+  linhas de ajuda (Primeiro acesso, "Veja a ajuda para entrar", "Criar a conta" SEMPRE, com
+  `signupHref(next)`), cada uma com alvo de 44 px. Envio, troca de modo, foco e código não mudaram.
+  As outras telas de entrada (criar a conta, esqueci, redefinir, ajuda para entrar) só ganharam o
+  sobretítulo e os títulos no mesmo tom. ⚠️ "Primeiro acesso" tem `aria-label` "Primeiro acesso com
+  código por e-mail": na prova, o modo é `{ name: 'Com código por e-mail', exact: true }`.
+- **Área fechada** (`/bloqueado`): o `AuthSplitShell` com a coluna "A área da família fica com os
+  adultos." e o sucesso calmo (cadeado, o que aconteceu, "Entrar de novo"). A regra é a de antes.
+- **Boas-vindas:** três passos numerados (`Passo`; com `grupo`, `role="group"`). O 3 é o
+  `PreferenciasDeUsoCampos variante="caixas"` de `account/como-prefiro-usar.tsx` (que agora exporta
+  `OPCOES_DE_USO`, `opcoesDeUso`, `gravarPreferenciasDeUso` e os campos; a Conta usa `variante="lista"`
+  e ficou igual): aplica na hora (`aplicarPreferenciasDeUso`) e, DEPOIS de gravar nome e apelido,
+  manda `PUT /api/members/preferences` só com as chaves tocadas (não apaga o que a Conta guardou);
+  a falha não segura a pessoa: avisa "Dá para ajustar depois, em Conta." por
+  `AVISO_DAS_PREFERENCIAS_MS` e segue. "Disponível." só confere a régua local do apelido (o Auth
+  não tem unicidade). A frase do próximo passo só com "Acompanhar uma criança" marcado e sem
+  retorno. O `server/welcome.ts` não mudou.
+- **Convite:** a entrada pública (`GuardianInvitationEntry`, página inteira com a barra marinho) não
+  mostra nome nenhum (a prévia exige a conta). O aceite tem o título "<primeiro nome> convidou você
+  para acompanhar Theo e Sofia", as crianças em pílulas (sem a faixa: fica o marinho), "O que você
+  vai poder fazer" (Pode, "Pode com Theo" quando vale só para algumas, "Fica com Mariana") e "Vale
+  até sexta, 18 de dezembro" (fuso de São Paulo). Regras puras em `lib/convite-aceite.ts`;
+  `components/familia/convite/o-que-continua-so-seu.tsx` serve aos dois. Leitura, confirmação e
+  aceite não mudaram; aceito, é o `SucessoCalmo` "Seu acesso está confirmado".
+- **Bilhete:** o código é UM campo (`#bilhete-codigo`, `maxLength` 8, sem o traço no estado) por
+  cima de oito caixas `aria-hidden`; o colar normaliza (o `maxLength` cortaria "T4HX-9RZ2"); o
+  pedido vai no formato do papel (`paperCode`). "Passo 1 de 2" com o painel verde (`--ok-suave`) e
+  o passo 2 à vista sem nada da criança; no passo 2, cartões "Usar o perfil de casa de <nome>" com
+  "Sugerido" (um só com o mesmo nascimento) e "Continuar com o perfil da escola", e o "O que
+  acontece" de antes, frase por frase, dentro de "Ver o que muda" (`<details>`). O bloco do
+  `ConfirmIdentityForm` e a junção não mudaram.
+- **Provas:** `tests/welcome.test.ts`, `tests/guardian-invitation-familia.test.tsx` (uma e duas
+  crianças), `tests/school-screens.test.tsx` (o colar e o sugerido), `tests/profile-merge-screens`,
+  `tests/bilhete-browser.mjs`, `tests/welcome-browser.mjs`, `e2e/login-layout.spec.ts` e
+  `tests/mesa-entrada-browser.mjs` (fixture `tests/fixtures/mesa-entrada-browser.tsx`, lista `CENAS`
+  com as cenas `CENAS_CONFIRMAR` do mesmo lote: Entrar nos dois modos, área fechada, boas-vindas com
+  e sem "Acompanhar", convite antes e depois de entrar com uma e duas crianças, bilhete nos dois
+  passos, a 1440 e 390 px, letra mínima, alvos de 44 px, sem rolagem lateral; `MESA_ENTRADA_SO=`
+  passa só um grupo; fotos ao lado das pranchas em `.cache/familia-mesa/entrada/`).
+
+## Mesa da família, lote 7: Confirmar como diálogo (17/12/2026)
+
+Prancha `Confirmar`. ⚠️ O que as seções antigas dizem do confirmar como página para onde a ação
+sensível LEVA (`/minha-familia/confirmar?next=`, "Confirmar que sou eu", "Entrar de novo" no
+`PARENT_REAUTH_REQUIRED`) é HISTÓRICO: hoje a confirmação abre por cima da tela e a página é só a
+reserva.
+
+- **Onde mora:** regras puras em `lib/confirmar.ts` (`ACOES_DE_CONFIRMAR`, a lista FECHADA das
+  ações com a frase de cada uma, com e sem o nome da criança; `readAcao` (fora da lista = `null` =
+  `PEDIDO_GERAL`); `confirmarHref(next, acao?)`; `safeConfirmNext`, que saiu de
+  `confirmar/confirm-next.ts` (ficou só o reexporte); `CONFIRMAR_TEXTOS`; `AGORA_NAO_CLASSE`). A
+  peça é `components/familia/confirmar/confirmar-dialogo.tsx`: `ConfirmarDialogo` (sobre o
+  `MesaDialogo`), `ConfirmarConteudo` (o miolo comum), `ConfirmarPagina` (a página reserva, também
+  montada pela prova), `ConfirmarLink` e o gancho `useConfirmarQueEVoce()` →
+  `{pedir({tipo, crianca?}, onConfirmado?), dialogo}`. `FAMILIA_ROUTES.confirmar` é o endereço.
+- **Como se usa:** quem recebe `PARENT_REAUTH_REQUIRED` mostra o aviso com `ConfirmarLink` (um
+  `<a href>` para a página reserva com `?next=` e `?acao=`; o clique comum faz `preventDefault` e
+  abre o diálogo; Ctrl/Cmd-clique abre a página em outra aba) e põe `{confirmar.dialogo}` em
+  qualquer lugar da árvore. O `GuardianFeedback` deste app (`responsaveis/guardian-ui.tsx`) faz isso
+  com `onConfirmar`; sem ela, cai no aviso compartilhado do member-shell (que não mudou). Os toasts
+  (crédito do curso, extras, ligar a fala, salvar o perfil) chamam `pedir` na ação do toast.
+- **O nome da criança vai só no diálogo**, nunca no endereço: a página reserva diz a ação sem a
+  criança (ou a frase geral). Frase sem artigo ("ao perfil de Theo"): o nome não diz o gênero.
+- **Depois de confirmar:** o diálogo fecha, o foco volta ao botão que pediu (se ele saiu da tela,
+  ao primeiro alvo do pedaço que ficou), aparece "Pronto, pode continuar." e roda `onConfirmado`.
+  Repetem sozinhas, pela MESMA chave: a exclusão do perfil e a desistência (mesmo `operationId`), a
+  declaração de idade (mesmo `requestId`) e as releituras (autorizações, recuperação e vagas da
+  nova criança, cotação da criança extra). O resto só limpa o aviso e devolve o botão.
+- **Armadilhas:** o diálogo vai por portal no `<body>` (quem chama pode estar dentro de um `<form>`
+  ou de outro diálogo; formulário dentro de formulário quebra). Constante usada pela página do
+  servidor mora em `lib/confirmar.ts`, não no módulo cliente. Nos testes de componente, o
+  `sessionFetch` precisa da `<meta name="sz-session">` e do `happyDOM.setURL` numa origem do app,
+  senão o pedido nem sai (aparece `NETWORK_ERROR`); senha errada responde 400 (o 401 é sessão).
+- **Provas:** `tests/confirmar.test.ts` (regras e endereços), `tests/confirmar-dialogo.test.tsx`
+  (abre, "Agora não" não chama nada, senha e código com fetch falso, foco), os testes de quem chama
+  (`study-device-manager`, `parent-age-regularization`, `child-consents`, `compras-familia`) e as
+  cenas `CENAS_CONFIRMAR` de `tests/fixtures/mesa-confirmar-cena.tsx` (o diálogo aberto sobre
+  Adultos da casa, com fetch falso, e a página reserva) para a prova das telas de entrada; fotos a
+  1440 e 390 px em `.cache/familia-mesa/entrada/confirmar-*.png`, ao lado de
+  `prancha-Confirmar.png`.
+
 ## Mesa da família, lote 6: Conta, Compras, Assinar e Pacote (16/12/2026)
 
 Pranchas `Conta`, `Compras`, `Assinar` e `Pacote`. ⚠️ O que as seções antigas dizem de Meu perfil
@@ -25,7 +163,8 @@ assinaturas com "Alterar cartão"/"Cancelar assinatura", do `/conta/assinar` den
   renovação pela rota da família (`rotaDaAssinatura`); trocar o cartão só quem paga
   (`canManageCard`). Sem família que veja a cobrança (`FAMILY_BILLING_SCOPE_REQUIRED`,
   `OWN_ACCOUNT_REQUIRED`, 404), as assinaturas da própria conta, como antes. `PARENT_REAUTH_REQUIRED`
-  vira o aviso com "Confirmar que sou eu" (`CONFIRMAR_PARA_COMPRAS`). "De onde vem a vaga"
+  vira o aviso com "Confirmar que sou eu" (`CONFIRMAR_PARA_COMPRAS`; HISTÓRICO desde o lote 7:
+  "Confirmar que é você" abre o diálogo, seção do alto). "De onde vem a vaga"
   (`origem-das-vagas.tsx`: diretório das famílias + `/vagas?profileId=`, `ORIGEM_DA_VAGA`; "Desde" é
   o `startsAt`, opcional), as crianças extras com "Incluir uma criança extra"
   (`incluir-crianca-extra.tsx`, sobre as rotas `extras/cotacao|pedido` e o `OrderProgress
@@ -280,6 +419,12 @@ abas `?aba=` do Aprender, a `EditorialTrackPage`, o `ProximoPasso` e a lista de 
   `learn/band-track-page.tsx` (`BandTrackPage`, `TrilhaQueFalhou`) e
   `components/familia/aprender/cursos/` (`aprender-blocos.tsx`, `curso-view.tsx` e `aula.tsx`).
   A busca do Aprender entra no `PageBand` pela prop nova `below`, dentro da caixa tingida.
+- **"Cursos para você" (17/12/2026, pedido da dona):** a capa ocupa o cartão inteiro
+  (`CapasDoAprender`): "N aulas" numa pílula no canto, o marcador num círculo claro por cima
+  (`SaveCourseButton variant="capa"`, irmão do link: botão dentro de link não vale), o título e
+  "com <quem apresenta>" sobre o escuro de baixo (o degradê só com a imagem; sem ela, o `::before`
+  do Tailwind sem `absolute` vira item do flex e empurra a pílula). 7:6 no computador, 16:10 no
+  celular. "Na sua lista" saiu da linha: o marcador cheio diz.
 - **Curso:** a dúvida vai por `POST .../course-help` (`{body, requestId}`; o mesmo `requestId` até
   dar certo) e termina em "Ver em Recados". A avaliação usa `CourseRatingFlow trigger="quiet"`.
   "Na minha lista" some quando a lista falhou.
@@ -581,8 +726,8 @@ o Pinta e o Molda. O player da aula passa a fonte da leitura da aula para
 
   Todas pela rota do member-shell `parent-learner-removal`.
 - **Regras:** quem decide é o Auth. Só o principal, com login recente (`PARENT_REAUTH_REQUIRED`
-  leva ao "Entrar de novo"). Há 7 dias para desistir, e depois tudo some. A chave
-  `LEARNER_REMOVAL_ENABLED` do Auth liga.
+  leva ao "Entrar de novo"; HISTÓRICO desde o lote 7: abre o diálogo e repete o pedido). Há 7
+  dias para desistir, e depois tudo some. A chave `LEARNER_REMOVAL_ENABLED` do Auth liga.
 ## Família com escola (Sistema Zero Escola, lote F, 05/12/2026)
 
 Telas F1 a F7 do canvas. Documento: `docs/implantacao/escola/README.md`, seção F.
@@ -590,7 +735,7 @@ Telas F1 a F7 do canvas. Documento: `docs/implantacao/escola/README.md`, seção
   da escola já tem atividades (o código passa no BFF, `server/school-ticket.ts`). O `BilheteFlow`
   explica e oferece "Usar o perfil da escola" (`take_provisional`); os perfis da família ficam
   desligados. Nenhuma frase promete que o trabalho fica guardado com a escola. Prova: `school-screens`.
-- **Bilhete (F1 a F3):** `/bilhete` (`app/bilhete/page.tsx`, fora do `(app)` e dos prefixos do
+- **Bilhete (F1 a F3; a tela é HISTÓRICA desde o lote 7 da Mesa, seção do alto):** `/bilhete` (`app/bilhete/page.tsx`, fora do `(app)` e dos prefixos do
   proxy). O QR traz o código depois de `#` (`/bilhete#codigo=…`), lido no navegador e tirado do
   endereço na hora (`lib/school-ticket.ts`). Sem sessão, a página pede para entrar e guarda o código
   só nesta aba (`sessionStorage`); o login volta ao bilhete (`/login?next=%2Fbilhete`,
@@ -728,6 +873,9 @@ Família em `member-shell/tests/studio-openrouter.test.ts`.
   quem tem um plano antigo vê e cancela a assinatura em Conta › Compras.
 
 ## Convite de outro responsável no Família (proposta Família #32, 05/12/2026)
+
+⚠️ As telas da entrada e do aceite são HISTÓRICAS (lote 7 da Mesa, seção do alto); o caminho do
+segredo, o retorno do login e o BFF continuam valendo.
 
 - **O link** (`guardianInvitationLink` do member-shell) agora aponta para a origem DESTE app: o
   painel de responsáveis (`guardian-management-panel.tsx`) usa `window.location.origin`, não mais a
@@ -939,7 +1087,7 @@ código de uso único".
   `/boas-vindas?next=…`. As boas-vindas mandam direto ao retorno quem já tem apelido (ou com o
   Auth fora, como o layout); quem não tem escolhe e o `returnTo` vence o destino da resposta.
 - **Criar a conta** (`(auth)/criar-conta`, pública, `noindex`; o login mostra "Ainda não tem
-  conta? Criar a conta" só quando há retorno): nome, sobrenome, e-mail e senha (a régua dos 10
+  conta? Criar a conta" só quando há retorno; ⚠️ HISTÓRICO: desde o lote 7 da Mesa, sempre): nome, sobrenome, e-mail e senha (a régua dos 10
   caracteres do Entrar). `POST /api/auth/criar-conta` (`server/account-signup.ts`, fábrica
   testável; composta em `account-signup-routes.ts`): suporte 403, sessão já aberta 409, corpo
   estrito (≤ 4 KiB) → `POST /auth/register` (o cadastro público do Auth, `source: 'familia'`) →
@@ -1012,7 +1160,7 @@ mensalidade, oferece "Retirar da mensalidade" com diálogo de confirmação.
   retirar exige `x-sz-viewer` da sessão atual (409 `SESSION_CHANGED`) e corpo estrito; a resposta
   do funil é conferida pelos contratos do Core (divergente = 503).
 - **Login recente:** o funil responde `PARENT_REAUTH_REQUIRED` depois de 15 min; o aviso leva a
-  `/minha-familia/confirmar?next=/conta/compras` (`safeConfirmNext` agora aceita `/minha-familia`
+  `/minha-familia/confirmar?next=/conta/compras` (HISTÓRICO: desde o lote 7 abre o diálogo) (`safeConfirmNext` agora aceita `/minha-familia`
   e `/conta`).
 - Testes: `tests/family-extras.test.ts` e `tests/family-extras-section.test.tsx`.
 - **Incluir uma criança extra depois de assinar (16/12/2026, Mesa da família, lote 6, sem tela):**
@@ -1040,7 +1188,8 @@ outro adulto confirmado (`otherAdult: false`) não há botão e a seção diz qu
   409 `SESSION_CHANGED`, corpo estrito `{sourcePaymentId}`); as respostas são conferidas por
   `FamilyAccountCourseCreditsViewSchema`. As recusas da regra (422/409 do funil) chegam com a
   frase do funil, que já é para a família, se for curta e sem cara de erro técnico.
-- Login recente: `PARENT_REAUTH_REQUIRED` leva a `/minha-familia/confirmar?next=/conta/compras`.
+- Login recente: `PARENT_REAUTH_REQUIRED` leva a `/minha-familia/confirmar?next=/conta/compras`
+  (HISTÓRICO: desde o lote 7 abre o diálogo, seção do alto).
 - Testes: `tests/family-course-credits.test.ts` e `tests/course-credits-section.test.tsx`.
 
 ## Pausa mensal em Conta › Compras (proposta Família, 04/12/2026)
@@ -1193,6 +1342,9 @@ para lá (mantém `?canal=`); outros espaços seguem em `/comunidade/[slug]`.
 
 ## Boas-vindas do adulto (proposta Família 1.8a, 04/12/2026)
 
+⚠️ A tela é HISTÓRICA (desde o lote 7 da Mesa são três passos; ver a seção do alto). A gravação,
+`server/welcome.ts` e quem chega lá continuam valendo.
+
 "Cada adulto usa sua conta, completa o nome do certificado e escolhe seu apelido público. A
 pergunta de boas-vindas organiza o Início sem obrigar a cadastrar criança."
 - **Tela:** `app/boas-vindas/` (fora do grupo `(app)`, protegida no `proxy.ts`): nome e sobrenome
@@ -1262,7 +1414,8 @@ porta o responsável é a do member-shell (`readParentSession`, seção de lá).
   `app/api/study/grants/**`. A guarda de cada criança é conferida no Auth; perfil de criança e sessão
   de suporte não passam no portão. As rotas de entrada da criança
   (`api/study/{device,enter,redeem,prepare,profile,session,leave}`) ficaram no Kids.
-- **Confirmar a identidade (step-up):** ação sensível que recebe `PARENT_REAUTH_REQUIRED` leva a
+- **Confirmar a identidade (step-up):** ⚠️ HISTÓRICO no que diz de "leva a" (desde o lote 7 é o
+  diálogo `useConfirmarQueEVoce`, seção do alto; a página ficou como reserva). Ação sensível que recebe `PARENT_REAUTH_REQUIRED` leva a
   `/minha-familia/confirmar?next=` (senha ou código por e-mail; `safeConfirmNext` só aceita caminho de
   `/minha-familia` ou `/conta`, nunca o próprio confirmar). Rotas `api/familia/confirmar` e `/codigo` (`server/session-step-up.ts`, factory
   `createSessionStepUpRoutes` do member-shell → `POST /auth/session/step-up[/request]`), que

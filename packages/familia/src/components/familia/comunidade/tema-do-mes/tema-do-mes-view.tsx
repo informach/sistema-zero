@@ -4,6 +4,7 @@ import type { ReactNode } from 'react'
 import { PageBody } from '@/components/community/page'
 import { CabecalhoComunidade } from '@/components/familia/comunidade-tabs'
 import { NaoDeuParaLer } from '@/components/familia/crianca/partes'
+import { Vazio } from '@/components/familia/estados'
 import { SairDoRanking } from '@/components/familia/learn/sair-do-ranking'
 import { FAMILIA_ROUTES } from '@/lib/familia-routes'
 import { packageLockHref } from '@/lib/package-lock'
@@ -84,9 +85,13 @@ function Prateleira({ prateleira }: { prateleira: PrateleiraDoTema }) {
           <NaoDeuParaLer>Os jogos do tema continuam no Mural.</NaoDeuParaLer>
         </div>
       ) : prateleira.value.jogos.length === 0 ? (
-        <p className="sz-card m-0 p-5 text-muted-foreground">
-          Ainda não há jogos no tema deste mês. Quando alguém publicar, ele aparece aqui.
-        </p>
+        <Vazio
+          cartao
+          nivel="p"
+          icone={Gamepad2}
+          titulo="Ainda não há jogos no tema deste mês."
+          texto="Quando alguém publicar, ele aparece aqui."
+        />
       ) : (
         <ul className="m-0 grid list-none gap-4 p-0 sm:grid-cols-3">
           {prateleira.value.jogos.map((jogo) => (

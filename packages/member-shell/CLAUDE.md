@@ -1,5 +1,14 @@
 # CLAUDE.md — @sistemazero/member-shell
 
+## A faixa da equipe na pele da Mesa (17/12/2026, Mesa da família, lote 7)
+
+`components/impersonation-banner.tsx` (`ImpersonationBanner`) ganhou props opcionais: `skin="mesa"`
+(o desenho da prancha `Estados`: tom de atenção no modo de olhar, de erro no de edição, botões de
+44 px), `readonlyText` e `writeText` (as frases no lugar das de sempre) e `until` ("até 15:42", só
+quando há o dado; sem ele, nada aparece). Sem `skin`, o desenho e as frases de antes: o Kids não
+mudou. O Família usa pela `FaixaDaEquipe` (ver o CLAUDE.md de lá). Teste:
+`tests/impersonation-banner-mesa.test.tsx`.
+
 ## A cobrança da família (16/12/2026, Mesa da família, lote 6)
 
 Cliente: `payments.listFamilySubscriptions()`, `pauseFamilySubscription(id, dias)`,

@@ -10,6 +10,7 @@ import { toast } from 'sonner'
 import { PageBody } from '@/components/community/page'
 import { BOTAO_DA_PARTE, CabecalhoComunidade } from '@/components/familia/comunidade-tabs'
 import { NaoDeuParaLer } from '@/components/familia/crianca/partes'
+import { Vazio } from '@/components/familia/estados'
 import { type ApiError, apiGet, apiSend } from '@/lib/api'
 import { cn } from '@/lib/cn'
 import {
@@ -342,15 +343,29 @@ function ListaDoCanal({
       </div>
 
       {!canal ? (
-        <p className="m-0 border-border border-t py-5 text-muted-foreground">
-          Nenhum canal aberto ainda.
-        </p>
+        <Vazio
+          nivel="p"
+          icone={MessageCircle}
+          className="border-border border-t py-5"
+          titulo="Nenhum canal aberto ainda."
+          texto="Quando a equipe abrir os canais, as conversas aparecem aqui."
+        />
       ) : pagina?.state !== 'ok' ? (
         <div className="border-border border-t py-5">
           <NaoDeuParaLer>As conversas deste canal voltam quando a leitura der certo.</NaoDeuParaLer>
         </div>
       ) : conversas.length === 0 ? (
-        <p className="m-0 border-border border-t py-5 text-muted-foreground">{VAZIO[filtro]}</p>
+        <Vazio
+          nivel="p"
+          icone={MessageCircle}
+          className="border-border border-t py-5"
+          titulo={VAZIO[filtro]}
+          texto={
+            filtro === 'recentes'
+              ? 'Quando alguém abrir uma conversa, ela aparece aqui.'
+              : 'As outras conversas do canal continuam em Recentes.'
+          }
+        />
       ) : (
         <>
           <div

@@ -14,6 +14,7 @@ import {
 } from '@/app/(app)/minha-familia/parent-routes'
 import { useBandNames } from '@/components/familia/band-names-provider'
 import { BandLabel, ChildAvatar, useChildTone } from '@/components/familia/child-tone'
+import { useConfirmarQueEVoce } from '@/components/familia/confirmar/confirmar-dialogo'
 import { KidsHandoffButton } from '@/components/familia/parents/kids-handoff-button'
 import type { CriancaPagina } from '@/lib/crianca-data'
 import { fraseDaProximaFaixa, proximaFaixaDaCrianca } from '@/lib/crianca-faixa'
@@ -34,7 +35,8 @@ import { SemanaAba } from './semana'
 export function CriancaPaginaView({ pagina }: { pagina: CriancaPagina }) {
   const { crianca } = pagina
   const tone = useChildTone(crianca.band)
-  useAvisoDoPerfil(crianca.id, crianca.name)
+  const confirmar = useConfirmarQueEVoce()
+  useAvisoDoPerfil(crianca.id, crianca.name, confirmar.pedir)
   return (
     <div style={tone} className="sz-page sz-crianca flex flex-col gap-5 pt-6 pb-16 md:pt-8">
       <nav
@@ -79,6 +81,7 @@ export function CriancaPaginaView({ pagina }: { pagina: CriancaPagina }) {
       {pagina.aba === 'limites' ? <LimitesAba pagina={pagina} /> : null}
       {pagina.aba === 'autorizacoes' ? <AutorizacoesAba pagina={pagina} /> : null}
       {pagina.aba === 'perfil' ? <PerfilAba pagina={pagina} /> : null}
+      {confirmar.dialogo}
     </div>
   )
 }
@@ -201,7 +204,11 @@ function RotuloDaAba({ aba }: { aba: ChildTab }) {
  * O recado que o cadastro deixou no endereço (`?aviso=`), lido uma vez e apagado: a fala que ficou
  * esperando um login recente ou que não gravou.
  */
-function useAvisoDoPerfil(id: string, name: string) {
+function useAvisoDoPerfil(
+  id: string,
+  name: string,
+  pedir: ReturnType<typeof useConfirmarQueEVoce>['pedir'],
+) {
   useEffect(() => {
     const url = new URL(window.location.href)
     const aviso = url.searchParams.get('aviso')
@@ -209,14 +216,17 @@ function useAvisoDoPerfil(id: string, name: string) {
     url.searchParams.delete('aviso')
     window.history.replaceState(window.history.state, '', url)
     if (aviso === 'fala-entrar') {
-      const next = encodeURIComponent(childEditHref(id))
+      // Mesa da família, lote 7: o "Confirme que é você" abre aqui; confirmado, vai a Editar perfil.
       toast.info(
-        `O perfil de ${name} foi criado, ainda sem a fala. Ligar a fala pede um login recente: entre de novo e ligue em Editar perfil.`,
+        `O perfil de ${name} foi criado, ainda sem a fala. Ligar a fala pede uma confirmação recente: confirme que é você e ligue em Editar perfil.`,
         {
           duration: 20_000,
           action: {
-            label: 'Entrar de novo',
-            onClick: () => window.location.assign(`/minha-familia/confirmar?next=${next}`),
+            label: 'Confirmar que é você',
+            onClick: () =>
+              pedir({ tipo: 'ligar-fala', crianca: name }, () =>
+                window.location.assign(childEditHref(id)),
+              ),
           },
         },
       )
@@ -225,5 +235,5 @@ function useAvisoDoPerfil(id: string, name: string) {
         'Não consegui guardar a escolha da fala agora. Confira na aba Perfil daqui a pouco.',
         { duration: 20_000 },
       )
-  }, [id, name])
+  }, [id, name, pedir])
 }

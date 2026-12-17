@@ -2,6 +2,7 @@ import Link from 'next/link'
 import type { ReactNode } from 'react'
 import { childHref } from '@/app/(app)/minha-familia/parent-routes'
 import { BandLabel, ChildAvatar, ChildTone } from '@/components/familia/child-tone'
+import { FalhaParcial } from '@/components/familia/estados/falha-parcial'
 import { KidsHandoffButton } from '@/components/familia/parents/kids-handoff-button'
 import { practicedThisWeek } from '@/lib/child-week'
 import { cn } from '@/lib/cn'
@@ -9,7 +10,7 @@ import { conversaDaCrianca } from '@/lib/conversa'
 import { bibliotecasDaCriancaHref, FAMILIA_ROUTES } from '@/lib/familia-routes'
 import type { HomeChild } from '@/lib/home-data'
 import { cursoDaCrianca, publicouFrase, tempoDaCrianca } from '@/lib/inicio'
-import { CriancasCarrossel, TentarDeNovo } from './inicio-ilhas'
+import { CriancasCarrossel } from './inicio-ilhas'
 
 const LINK = 'inline-flex min-h-11 items-center font-bold text-(--link) hover:text-(--link-hover)'
 
@@ -289,20 +290,13 @@ function Rodape({ child }: { child: HomeChild }) {
 function Falha({ name }: { name: string }) {
   return (
     <div className="flex flex-col items-start gap-2.5 rounded-[14px] bg-background p-5">
-      <span className="sz-tag sz-tag-erro">Não deu para ler agora</span>
-      <p className="text-[1rem]">
-        <b>A semana de {name} não carregou.</b>
-      </p>
-      <p className="text-[0.85rem] text-muted-foreground">
-        Isso não quer dizer que {name} não estudou. O que foi feito está guardado. Tente de novo em
-        alguns minutos.
-      </p>
-      <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
-        <TentarDeNovo className="sz-btn-outline" />
-        <Link href={FAMILIA_ROUTES.ajuda} prefetch={false} className={`${LINK} text-[0.85rem]`}>
-          Continua assim? Fale com a equipe
-        </Link>
-      </div>
+      <FalhaParcial className="w-full">
+        <b>A semana de {name} não carregou.</b> Isso não quer dizer que {name} não estudou. O que
+        foi feito está guardado.
+      </FalhaParcial>
+      <Link href={FAMILIA_ROUTES.ajuda} prefetch={false} className={`${LINK} text-[0.85rem]`}>
+        Continua assim? Fale com a equipe
+      </Link>
     </div>
   )
 }

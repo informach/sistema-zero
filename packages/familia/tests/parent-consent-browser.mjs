@@ -304,7 +304,7 @@ try {
   await page.getByText('Sua decisão: autorizei.', { exact: true }).waitFor()
   reauth = true
   await page.reload()
-  const login = page.getByRole('link', { name: 'Entrar novamente para decidir', exact: true })
+  const login = page.getByRole('link', { name: 'Confirmar que é você para decidir', exact: true })
   await login.waitFor()
   assert.equal(await allow.count(), 0)
   assert.equal(

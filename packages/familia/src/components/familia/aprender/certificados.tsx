@@ -14,6 +14,7 @@ import { SystemLogo } from '@sistemazero/ui/system-logo'
 import { Download, Link2, Star } from 'lucide-react'
 import { useRef, useState } from 'react'
 import { NaoDeuParaLer } from '@/components/familia/crianca/partes'
+import { Vazio } from '@/components/familia/estados'
 import {
   type CertificadoDaLista,
   type CertificadosDados,
@@ -24,6 +25,7 @@ import {
 } from '@/lib/aprender-certificados'
 import { type CursoEmAndamento, percentual } from '@/lib/aprender-percurso'
 import { cn } from '@/lib/cn'
+import { FAMILIA_ROUTES } from '@/lib/familia-routes'
 import type { Read } from '@/lib/home-data'
 
 /**
@@ -170,9 +172,13 @@ export function Certificados({ dados }: { dados: CertificadosDados }) {
               </p>
             ) : null}
             {certificados.length === 0 ? (
-              <p className="text-muted-foreground">
-                Nenhum certificado ainda. Cada curso concluído gera um certificado aqui.
-              </p>
+              <Vazio
+                nivel="p"
+                icone={Star}
+                titulo="Nenhum certificado ainda."
+                texto="Cada curso concluído gera um certificado aqui."
+                acao={{ rotulo: 'Ver os cursos', href: FAMILIA_ROUTES.aprender }}
+              />
             ) : (
               <ul className="m-0 flex list-none flex-col gap-3 p-0">
                 {certificados.map((certificado) => (

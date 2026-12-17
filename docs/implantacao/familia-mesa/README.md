@@ -12,7 +12,7 @@ O redesenho da área dos adultos (`packages/familia`), pela proposta aprovada no
 | 4 | Aprender | feito |
 | 5 | Criar e Comunidade | feito |
 | 6 | Recados, Conta e Ajuda | feito |
-| 7 | Entrada e estados | a fazer |
+| 7 | Entrada e estados | feito |
 
 ## Lote 1: moldura, tema e peças
 
@@ -381,3 +381,48 @@ Divergências das pranchas:
 4. Funil.
 5. Gateway.
 6. Família e Kids por último (o member-shell confere estrito).
+
+## Lote 7: entrada, Confirmar e estados
+
+Pranchas Login, BoasVindas, Confirmar, ConviteResponsavel, Bilhete e Estados. Não há prancha de
+celular: a 390 px valem as regras dos lotes 1 a 6. Nenhum serviço mudou. Detalhes em
+`packages/familia/CLAUDE.md`, seções "Mesa da família, lote 7".
+
+- **Entrada:** Entrar ("Criar a conta" sempre), área fechada, as outras telas de entrada no mesmo
+  tom, Boas-vindas em três passos (o terceiro grava "Como você prefere usar" em melhor esforço),
+  Convite (entrada pública sem nomes; a prévia completa só depois de entrar, decisão da dona) e
+  Bilhete em dois passos com o código em caixas.
+- **Confirmar:** um diálogo por cima da tela (`useConfirmarQueEVoce`) nas cerca de 20 telas que
+  recebem `PARENT_REAUTH_REQUIRED`; a página `/minha-familia/confirmar` fica como reserva, com o
+  mesmo desenho e a ação lida de uma lista fechada (`?acao=`).
+- **Estados:** carregar, vazio, falha parcial, recurso fechado, salvo com Desfazer (8 s), sucesso
+  calmo, 404 e erro, aplicados no app inteiro; a faixa da equipe (`ImpersonationBanner skin="mesa"`
+  do member-shell) com o texto para quem olha (decisão da dona).
+- **Provas:** `tests/mesa-entrada-browser.mjs` (com as cenas do Confirmar) e
+  `tests/mesa-estados-browser.mjs`, a 1440 e a 390 px, no laço da Mesa do CI; fotos em
+  `.cache/familia-mesa/{entrada,estados}/`.
+
+Divergências das pranchas:
+
+- **Faixa da equipe:** o tom de atenção (olhar) e o de erro (editar) no lugar do marinho, para não
+  confundir com a barra do topo; sem "até HH:MM", porque a sessão de suporte (`act`) ainda não traz
+  o fim.
+- **Confirmar:** o escudo ao lado do título; "ao perfil de Theo" sem artigo (o nome não diz o
+  gênero); as abas "Com a senha | Com código por e-mail" com `aria-pressed`; a página reserva não diz
+  o nome da criança (o nome nunca vai no endereço); o véu é mais claro que o da prancha.
+- **Convite:** as crianças em pílulas marinho (a prévia não traz a faixa); a página pública sem
+  nomes.
+- **Bilhete e Boas-vindas:** copy neutra de gênero; o verde do painel pelos tokens de estado;
+  "Disponível." confere só a régua local do apelido (o Auth não tem unicidade).
+- **Estados:** "Acesso preparado" sem "Abrir o Kids"; encerrar um aparelho oferece "Autorizar de
+  novo" (o serviço não tem desfazer); o `RecursoFechado` só no cadeado de ferramenta (o de curso já
+  era o `/pacote`); os vazios do catálogo do Aprender e o carregar da aula seguem com o desenho de
+  antes.
+
+- **Aprender, "Cursos para você" (pedido da dona, 17/12):** a capa ocupa o cartão inteiro, com o
+  marcador por cima, no lugar da capa com o pé branco da prancha Aprender.
+
+## Lote 7: deploy
+
+Só o Família e o member-shell mudaram (o Kids usa o mesmo `ImpersonationBanner` sem o `skin` novo):
+sobem juntos, sem ordem entre serviços.

@@ -10,6 +10,7 @@ import {
 import { Button } from '@sistemazero/ui/button'
 import { Dialog } from '@sistemazero/ui/dialog'
 import { toast } from 'sonner'
+import { confirmarHref } from '@/lib/confirmar'
 
 /** Os botões do diálogo em pílula de 44px (o ui desenha 32px com cantos de 8px). */
 export const DIALOG_ACTIONS =
@@ -22,7 +23,7 @@ const ARCHIVE_FAILED_MESSAGE = 'Não foi possível arquivar o perfil. Tente nova
  * perfil sai da conta, a vaga do plano volta (o limite conta só perfis ativos) e o progresso e os
  * projetos ficam guardados. Não existe caminho de desarquivar na plataforma, por isso a tela não
  * promete volta. A falha leva o código do servidor
- * (`PARENT_REAUTH_REQUIRED` vira o atalho "Entrar de novo" de `showProfileActionError`). Quem
+ * (`PARENT_REAUTH_REQUIRED` vira o atalho "Confirmar que é você" de `showProfileActionError`). Quem
  * chama leva a família de volta para `/pais`.
  */
 export async function archiveProfile(profileId: string): Promise<void> {
@@ -51,13 +52,15 @@ export async function archiveProfile(profileId: string): Promise<void> {
  * review de 10/10/2026): sem o atalho, o responsável lia o recado e ficava sem caminho. A
  * entrada dos responsáveis volta para a página onde ele estava.
  */
-export function showProfileActionError(error: unknown): void {
+export function showProfileActionError(error: unknown, confirmar?: () => void): void {
   if (error instanceof StudyRequestError && error.code === 'PARENT_REAUTH_REQUIRED') {
-    const next = encodeURIComponent(window.location.pathname)
-    toast.error('Por segurança, entre de novo para salvar essa mudança.', {
+    // Mesa da família, lote 7: com `confirmar` (o `useConfirmarQueEVoce` de quem chama), o
+    // "Confirme que é você" abre por cima da tela; sem ele, a página reserva.
+    const reserva = confirmarHref(window.location.pathname, 'mudar-perfil')
+    toast.error('Por segurança, confirme que é você para salvar essa mudança.', {
       action: {
-        label: 'Entrar de novo',
-        onClick: () => window.location.assign(`/minha-familia/confirmar?next=${next}`),
+        label: 'Confirmar que é você',
+        onClick: () => (confirmar ? confirmar() : window.location.assign(reserva)),
       },
     })
   } else toast.error(studyErrorMessage(error))

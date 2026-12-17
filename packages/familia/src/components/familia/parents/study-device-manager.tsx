@@ -17,15 +17,21 @@ import {
 import { Input } from '@sistemazero/ui/input'
 import { Field } from '@sistemazero/ui/label'
 import { Ban, Check, Info, Pencil, Plus, Tablet } from 'lucide-react'
-import Link from 'next/link'
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { z } from 'zod'
 import { OptionsMenu } from '@/app/(app)/minha-familia/_components/parent-ui'
 import { childHref } from '@/app/(app)/minha-familia/parent-routes'
 import { ChildAvatar, useChildTone } from '@/components/familia/child-tone'
+import {
+  ConfirmarLink,
+  useConfirmarQueEVoce,
+} from '@/components/familia/confirmar/confirmar-dialogo'
 import { NaoDeuParaLer } from '@/components/familia/crianca/partes'
+import { SalvoComDesfazer, SucessoCalmo, useSalvoComDesfazer } from '@/components/familia/estados'
 import { MesaDialogo } from '@/components/familia/mesa-dialogo'
 import { cn } from '@/lib/cn'
+import { type AcaoDeConfirmar, confirmarHref } from '@/lib/confirmar'
+import { fraseDoAcessoPreparado } from '@/lib/estados'
 import type { Read } from '@/lib/home-data'
 import {
   accessEndPreviewPhrase,
@@ -117,7 +123,9 @@ export function StudyDeviceManager({
   const [duration, setDuration] = useState<StudyDuration>(90)
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState('')
-  const [reauth, setReauth] = useState(false)
+  // A ação que pediu o login recente (o "Você pediu" do diálogo); `null` sem esse pedido.
+  const [reauth, setReauth] = useState<AcaoDeConfirmar | null>(null)
+  const confirmar = useConfirmarQueEVoce()
   const [code, setCode] = useState<CodeView | null>(null)
   const [codeExpired, setCodeExpired] = useState(false)
   const [checkedWithoutEntry, setCheckedWithoutEntry] = useState(false)
@@ -125,6 +133,10 @@ export function StudyDeviceManager({
   const [revoking, setRevoking] = useState<StudyGrantView | null>(null)
   const [renewing, setRenewing] = useState<StudyGrantView | null>(null)
   const [renaming, setRenaming] = useState<StudyGrantView | null>(null)
+  // Mesa da família, lote 7: o "salvo" com o Desfazer de 8 s. Encerrar o acesso não se desfaz no
+  // servidor (o acesso encerrado fica fechado): o aviso oferece "Autorizar de novo", que abre o
+  // código com o mesmo nome. Mudar o nome se desfaz de verdade; renovar só avisa.
+  const salvo = useSalvoComDesfazer()
   /**
    * Como estavam as autorizações quando o código foi gerado. A da criança é a que aparece OU
    * muda de prazo: reautorizar o mesmo perfil no mesmo navegador conserva o id no Auth.
@@ -205,10 +217,10 @@ export function StudyDeviceManager({
     const timer = window.setInterval(check, 1_000)
     return () => window.clearInterval(timer)
   }, [code])
-  async function run(action: () => Promise<void>) {
+  async function run(action: () => Promise<void>, pedido: AcaoDeConfirmar = 'mudar-aparelho') {
     setBusy(true)
     setError('')
-    setReauth(false)
+    setReauth(null)
     try {
       await action()
       return true
@@ -217,7 +229,9 @@ export function StudyDeviceManager({
       setRenewing(null)
       setRenaming(null)
       setError(studyErrorMessage(err))
-      setReauth(err instanceof StudyRequestError && err.code === 'PARENT_REAUTH_REQUIRED')
+      setReauth(
+        err instanceof StudyRequestError && err.code === 'PARENT_REAUTH_REQUIRED' ? pedido : null,
+      )
       return false
     } finally {
       setBusy(false)
@@ -245,12 +259,18 @@ export function StudyDeviceManager({
       }
       clearDraft()
       await load()
-    })
+    }, 'autorizar-aparelho')
   }
-  function change(grant: StudyGrantView, body: Record<string, unknown>, after: () => void) {
-    void run(async () => {
+  function change(
+    grant: StudyGrantView,
+    body: Record<string, unknown>,
+    after: () => void,
+    aviso?: Parameters<typeof salvo.mostrar>[0],
+  ) {
+    return run(async () => {
       await studyRequest(`/api/study/grants/${grant.id}`, body, 'PATCH')
       after()
+      if (aviso) salvo.mostrar(aviso)
       await load()
     })
   }
@@ -282,13 +302,18 @@ export function StudyDeviceManager({
     <div role="alert" className="rounded-[14px] bg-(--erro-suave) p-4 text-[0.9rem]">
       <p>{error}</p>
       {reauth ? (
-        <Link
-          href={`/minha-familia/confirmar?next=${encodeURIComponent(childHref(profileId, 'limites'))}`}
-          prefetch={false}
+        // Mesa da família, lote 7: o diálogo abre no lugar; o link fica como reserva sem JS.
+        // Confirmado, o aviso sai e a pessoa repete o pedido (o formulário continua como estava).
+        <ConfirmarLink
+          href={confirmarHref(childHref(profileId, 'limites'), reauth)}
+          onAbrir={() =>
+            confirmar.pedir({ tipo: reauth, crianca: name }, () => {
+              setError('')
+              setReauth(null)
+            })
+          }
           className="mt-1 inline-flex min-h-11 items-center font-bold underline"
-        >
-          Entrar novamente como responsável
-        </Link>
+        />
       ) : null}
     </div>
   ) : null
@@ -344,6 +369,7 @@ export function StudyDeviceManager({
           </p>
         ) : null}
         {joined && !adding ? <ChildJoinedNotice name={name} label={joined.label} /> : null}
+        <SalvoComDesfazer controle={salvo} />
         {grants?.length || (escola && grants !== null) ? (
           <table className="sz-tabela @max-2xl:block">
             <thead className="@max-2xl:sr-only">
@@ -521,7 +547,7 @@ export function StudyDeviceManager({
             </div>
           ) : (
             <button type="button" className="sz-btn" onClick={close}>
-              Fechar
+              Voltar
             </button>
           )
         }
@@ -613,7 +639,16 @@ export function StudyDeviceManager({
               ) : null}
             </>
           ) : joined ? (
-            <ChildJoinedNotice name={name} label={joined.label} />
+            <SucessoCalmo
+              cartao={false}
+              titulo="Acesso preparado"
+              texto={fraseDoAcessoPreparado({
+                aparelho: joined.label,
+                nome: name,
+                ate: joined.expiresAt,
+                continuo: joined.continuous,
+              })}
+            />
           ) : null}
           {step < 2 ? (
             <div className="sz-flat flex items-start gap-2.5 text-[0.85rem]">
@@ -633,7 +668,17 @@ export function StudyDeviceManager({
         busy={busy}
         onCancel={() => setRevoking(null)}
         onConfirm={() => {
-          if (revoking) change(revoking, { action: 'revoke' }, () => setRevoking(null))
+          if (revoking) {
+            const encerrado = revoking
+            void change(encerrado, { action: 'revoke' }, () => setRevoking(null), {
+              mensagem: `Acesso encerrado: ${encerrado.label}.`,
+              rotulo: 'Autorizar de novo',
+              desfazer: () => {
+                open(encerrado.label)
+                return true
+              },
+            })
+          }
         }}
       />
       <RenewAccessDialog
@@ -643,7 +688,10 @@ export function StudyDeviceManager({
         busy={busy}
         onCancel={() => setRenewing(null)}
         onConfirm={(durationDays) => {
-          if (renewing) change(renewing, { action: 'renew', durationDays }, () => setRenewing(null))
+          if (renewing)
+            void change(renewing, { action: 'renew', durationDays }, () => setRenewing(null), {
+              mensagem: `Prazo renovado: ${renewing.label}.`,
+            })
         }}
       />
       <RenameAccessDialog
@@ -652,10 +700,17 @@ export function StudyDeviceManager({
         busy={busy}
         onCancel={() => setRenaming(null)}
         onConfirm={(newLabel) => {
-          if (renaming)
-            change(renaming, { action: 'rename', label: newLabel }, () => setRenaming(null))
+          if (renaming) {
+            const antes = renaming
+            void change(antes, { action: 'rename', label: newLabel }, () => setRenaming(null), {
+              mensagem: `Nome mudado para ${newLabel}.`,
+              desfazer: () =>
+                change(antes, { action: 'rename', label: antes.label }, () => undefined),
+            })
+          }
         }}
       />
+      {confirmar.dialogo}
     </>
   )
 }

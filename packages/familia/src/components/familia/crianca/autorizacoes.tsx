@@ -148,6 +148,7 @@ export function AutorizacoesAba({ pagina }: { pagina: CriancaPagina }) {
             profileId={crianca.id}
             purpose={aberta.purpose}
             context={aberta.context}
+            crianca={crianca.name}
           />
         ) : null}
       </MesaDialogo>

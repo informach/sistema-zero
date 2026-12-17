@@ -1,5 +1,4 @@
 import { PintaAccountSession } from '@sistemazero/member-shell/components/creator/pinta-account-session'
-import { ImpersonationBanner } from '@sistemazero/member-shell/components/impersonation-banner'
 import { AcessoSchema } from '@sistemazero/member-shell/lib/arquipelago-contracts'
 import { learnerIdentity } from '@sistemazero/member-shell/lib/learner-identity'
 import { parentSessionOf } from '@sistemazero/member-shell/lib/parent-session'
@@ -8,6 +7,7 @@ import { CommunityFrame } from '@/components/community/community-frame'
 import { AdultGamificationProvider } from '@/components/community/gamification-provider'
 import { PreferenciasDeUsoNoHtml } from '@/components/familia/account/como-prefiro-usar'
 import { BandNamesProvider } from '@/components/familia/band-names-provider'
+import { FaixaDaEquipe } from '@/components/familia/estados/faixa-da-equipe'
 import { FamilyLockListener } from '@/components/familia/parents/family-lock-listener'
 import { actorLabel } from '@/lib/act'
 import { readFrameChildren } from '@/server/family-children'
@@ -65,11 +65,11 @@ export default async function AppLayout({ children }: { children: React.ReactNod
           nickname={identity?.nickname ?? null}
           banner={
             session.act ? (
-              <ImpersonationBanner
+              <FaixaDaEquipe
+                primeiroNome={session.firstName || null}
                 studentName={`${session.firstName} ${session.lastName}`.trim() || session.email}
                 actorName={actorLabel(session.act)}
                 mode={session.act.mode}
-                readonlyNote="Nada muda na conta sem a pessoa."
               />
             ) : null
           }

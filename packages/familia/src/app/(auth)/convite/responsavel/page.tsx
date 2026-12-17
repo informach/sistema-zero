@@ -1,4 +1,3 @@
-import { AuthSplitShell } from '@/components/community/auth-split-shell'
 import { GuardianInvitationEntry } from './guardian-invitation-entry'
 
 export const dynamic = 'force-dynamic'
@@ -10,9 +9,6 @@ export const metadata = { title: 'Convite para acompanhar', robots: { index: fal
  * confere a criança e as permissões antes de aceitar.
  */
 export default function GuardianInvitationEntryPage() {
-  return (
-    <AuthSplitShell>
-      <GuardianInvitationEntry />
-    </AuthSplitShell>
-  )
+  // Mesa da família, lote 7: a página inteira (a barra marinha e as duas colunas) é da entrada.
+  return <GuardianInvitationEntry />
 }

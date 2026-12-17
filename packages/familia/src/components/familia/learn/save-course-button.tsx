@@ -26,9 +26,10 @@ export function SaveCourseButton({
   /**
    * `marcador`: só o marcador, no pé da capa (Mesa da família, lote 4, prancha Aprender: "Salve um
    * curso pelo marcador do cartão"). Cheio quando o curso está na lista. `cabecalho`: o botão
-   * contornado do cabeçalho marinho do curso ("Na minha lista", prancha Curso). O padrão é a pílula.
+   * contornado do cabeçalho marinho do curso ("Na minha lista", prancha Curso). `capa`: o marcador
+   * num círculo claro, por cima do canto da capa ("Cursos para você"). O padrão é a pílula.
    */
-  variant?: 'pilula' | 'marcador' | 'cabecalho'
+  variant?: 'pilula' | 'marcador' | 'cabecalho' | 'capa'
 }) {
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState<string | null>(null)
@@ -81,7 +82,7 @@ export function SaveCourseButton({
         </span>
       </>
     )
-  if (variant === 'marcador')
+  if (variant === 'marcador' || variant === 'capa')
     return (
       <>
         <button
@@ -92,8 +93,10 @@ export function SaveCourseButton({
           disabled={busy}
           onClick={toggle}
           className={cn(
-            'inline-flex size-11 shrink-0 items-center justify-center rounded-full transition-colors hover:bg-muted focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-(--ring) disabled:opacity-80',
-            saved ? 'text-(--link)' : 'text-muted-foreground',
+            'inline-flex size-11 shrink-0 items-center justify-center rounded-full transition-colors focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-(--ring) disabled:opacity-80',
+            variant === 'capa'
+              ? 'bg-(--pen-cartao) text-(--topo) shadow-md hover:bg-(--chao-2)'
+              : cn('hover:bg-muted', saved ? 'text-(--link)' : 'text-muted-foreground'),
             className,
           )}
         >

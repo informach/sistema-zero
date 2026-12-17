@@ -13,7 +13,10 @@ import {
 import { Loader2 } from 'lucide-react'
 import Link from 'next/link'
 import { useCallback, useEffect, useRef, useState } from 'react'
+import { useConfirmarQueEVoce } from '@/components/familia/confirmar/confirmar-dialogo'
 import { apiGet, apiSend } from '@/lib/api'
+import { confirmarHref } from '@/lib/confirmar'
+import { FAMILIA_ROUTES } from '@/lib/familia-routes'
 import { SECONDARY_ACTION } from '../../_components/parent-actions'
 import { childHref, PARENT_SUPPORT_HREF } from '../../parent-routes'
 import { GuardianFeedback, guardianErrorCode } from '../../responsaveis/guardian-ui'
@@ -52,7 +55,9 @@ export function FamilyProfileCreationClient({ parentId }: { parentId: string }) 
     frozen = useRef<ProfileCommand | null>(null),
     active = useRef<AbortController | null>(null),
     busy = useRef(false)
-  const loginHref = `/minha-familia/confirmar?next=${encodeURIComponent('/minha-familia/criancas/nova')}`
+  // Mesa da família, lote 7: o "Confirme que é você" abre por cima; o link é a reserva sem JS.
+  const loginHref = confirmarHref(FAMILIA_ROUTES.novaCrianca, 'cadastrar-crianca')
+  const confirmar = useConfirmarQueEVoce()
   const journal = useCallback(
     () => profileRequestJournal(window.localStorage, parentId),
     [parentId],
@@ -236,7 +241,12 @@ export function FamilyProfileCreationClient({ parentId }: { parentId: string }) 
       : null
   return (
     <MolduraDaNovaCrianca lead="Vamos conferir se há um pedido anterior antes de começar.">
-      <GuardianFeedback code={view.kind === 'error' ? view.code : error} loginHref={loginHref} />
+      <GuardianFeedback
+        code={view.kind === 'error' ? view.code : error}
+        loginHref={loginHref}
+        // Confirmado, confere de novo os pedidos (só lê; o pedido guardado continua o mesmo).
+        onConfirmar={() => confirmar.pedir({ tipo: 'cadastrar-crianca' }, () => void run(recover))}
+      />
       {view.kind === 'loading' ? (
         <p role="status" className="flex items-center gap-2 text-muted-foreground">
           <Loader2 className="size-4 animate-spin" aria-hidden />
@@ -340,6 +350,7 @@ export function FamilyProfileCreationClient({ parentId }: { parentId: string }) 
           Pedir ajuda à equipe
         </Link>
       ) : null}
+      {confirmar.dialogo}
     </MolduraDaNovaCrianca>
   )
 }

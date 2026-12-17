@@ -183,7 +183,7 @@ describe('a lista única', () => {
         cursor: { adulto: null, criancas: {} },
       }),
     )
-    expect(screen.getByText('Nenhum recado ainda.')).toBeTruthy()
+    expect(screen.getByText('Ainda não há recados.')).toBeTruthy()
     expect(screen.queryByRole('group', { name: 'De quem' }) === null).toBe(true)
     expect(screen.queryByText(/^\d+ novos?$/) === null).toBe(true)
   })
@@ -248,7 +248,9 @@ describe('cada fonte falha sozinha', () => {
     expect(screen.getByText('As conversas de Sofia não vieram.')).toBeTruthy()
     expect(screen.getAllByText('Não deu para ler agora')).toHaveLength(2)
     expect(screen.queryByText(/^\d+ novos?$/) === null).toBe(true)
-    const sofia = screen.getByText('As conversas de Sofia não vieram.').parentElement as HTMLElement
+    const sofia = screen
+      .getByText('As conversas de Sofia não vieram.')
+      .closest('[data-sz-falha]') as HTMLElement
     await act(async () => {
       fireEvent.click(within(sofia).getByRole('button', { name: /Tentar de novo/ }))
     })
@@ -269,6 +271,6 @@ describe('cada fonte falha sozinha', () => {
       }),
     )
     expect(screen.getByText(/As crianças da família não vieram/)).toBeTruthy()
-    expect(screen.queryByText('Nenhum recado ainda.') === null).toBe(true)
+    expect(screen.queryByText('Ainda não há recados.') === null).toBe(true)
   })
 })

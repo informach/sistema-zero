@@ -5,13 +5,13 @@ import { Button } from '@sistemazero/ui/button'
 import { Dialog } from '@sistemazero/ui/dialog'
 import { useCallback, useEffect, useState } from 'react'
 import { toast } from 'sonner'
+import { useConfirmarQueEVoce } from '@/components/familia/confirmar/confirmar-dialogo'
 import { NaoDeuParaLer } from '@/components/familia/crianca/partes'
 import { apiGet, apiSend } from '@/lib/api'
 import { cn } from '@/lib/cn'
 import { courseCreditErrorMessage, courseCreditLine } from '@/lib/family-course-credits'
 
 const BASE = '/api/familia/conta/creditos-de-curso'
-const CONFIRM_PATH = '/minha-familia/confirmar?next=%2Fconta%2Fcompras'
 
 type Course = FamilyAccountCourseCreditsView['courses'][number]
 type Loaded =
@@ -26,6 +26,23 @@ type Loaded =
  * pede login recente e a tela leva ao "Confirme que é você".
  */
 export function CourseCreditsSection({ viewerId }: { viewerId: string }) {
+  // O diálogo fica fora da seção: ela some sem curso e enquanto relê.
+  const confirmar = useConfirmarQueEVoce()
+  return (
+    <>
+      <SecaoDosCreditos viewerId={viewerId} pedirConfirmacao={confirmar.pedir} />
+      {confirmar.dialogo}
+    </>
+  )
+}
+
+function SecaoDosCreditos({
+  viewerId,
+  pedirConfirmacao,
+}: {
+  viewerId: string
+  pedirConfirmacao: ReturnType<typeof useConfirmarQueEVoce>['pedir']
+}) {
   const [state, setState] = useState<Loaded>({ kind: 'loading' })
   const [confirming, setConfirming] = useState<Course | null>(null)
   const [sending, setSending] = useState<string | null>(null)
@@ -63,7 +80,11 @@ export function CourseCreditsSection({ viewerId }: { viewerId: string }) {
         error && typeof error === 'object' && 'message' in error ? String(error.message) : null
       if (code === 'PARENT_REAUTH_REQUIRED')
         toast.error(courseCreditErrorMessage(code, message), {
-          action: { label: 'Confirmar', onClick: () => window.location.assign(CONFIRM_PATH) },
+          // Mesa da família, lote 7: o "Confirme que é você" abre aqui mesmo; depois, pede de novo.
+          action: {
+            label: 'Confirmar que é você',
+            onClick: () => pedirConfirmacao({ tipo: 'credito-curso' }),
+          },
         })
       else toast.error(courseCreditErrorMessage(code, message))
       await load()

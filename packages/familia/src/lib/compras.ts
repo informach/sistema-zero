@@ -1,4 +1,5 @@
 import type { GrantSource } from '@sistemazero/core/access-rights'
+import { confirmarHref } from '@/lib/confirmar'
 import { FAMILIA_ROUTES } from '@/lib/familia-routes'
 import {
   type FamilySubscriptionItemView,
@@ -13,8 +14,11 @@ import {
  * e tipos: os Client Components importam daqui sem levar `server/*`.
  */
 
-/** Ação sensível que pediu login recente: o "Confirme que é você" volta para Compras. */
-export const CONFIRMAR_PARA_COMPRAS = `/minha-familia/confirmar?next=${encodeURIComponent(FAMILIA_ROUTES.compras)}`
+/**
+ * Ação sensível da assinatura que pediu login recente: a página reserva do "Confirme que é você"
+ * volta para Compras (com JavaScript, o diálogo abre no lugar; Mesa da família, lote 7).
+ */
+export const CONFIRMAR_PARA_COMPRAS = confirmarHref(FAMILIA_ROUTES.compras, 'mudar-assinatura')
 
 /** Quantas crianças a família usa, o teto do plano e os nomes (lidos no servidor). */
 export type CriancasNoPlano = {

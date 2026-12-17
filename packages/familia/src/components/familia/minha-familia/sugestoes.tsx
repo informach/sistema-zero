@@ -12,6 +12,7 @@ import {
 } from '@sistemazero/member-shell/components/activity-library/catalogue-page'
 import Link from 'next/link'
 import { useCallback, useEffect, useRef, useState } from 'react'
+import { FalhaParcial } from '@/components/familia/estados/falha-parcial'
 import { libraryFetch } from '@/components/familia/learn/libraries/library-fetch'
 import { suggestionDayLabel, suggestionProgressLabel } from '@/lib/activity-libraries'
 import { bibliotecasDaCriancaHref } from '@/lib/familia-routes'
@@ -129,16 +130,7 @@ function ListaDeSugestoes({
         </p>
       ) : null}
       {pagina.error ? (
-        <div className="flex flex-wrap items-center gap-3">
-          <p role="alert">Não deu para ler agora.</p>
-          <button
-            type="button"
-            className="sz-btn-outline min-h-11 px-4 text-[0.85rem]"
-            onClick={() => void pagina.reload()}
-          >
-            Tentar de novo
-          </button>
-        </div>
+        <FalhaParcial parte="as sugestões" onTentar={() => void pagina.reload()} />
       ) : sugestoes === null ? (
         <p role="status" className="text-muted-foreground">
           Lendo as sugestões…
