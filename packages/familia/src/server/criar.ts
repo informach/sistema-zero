@@ -67,12 +67,10 @@ type Sessao = Awaited<ReturnType<typeof getSession>>
 
 /** A lista comum é cercada quando o Pinta passa a sincronizar pela galeria causal. */
 async function lerPintaCausal(session: NonNullable<Sessao>): Promise<Read<ResumoDaFerramenta>> {
-  const [
-    base,
-    {
-      shell: { routes },
-    },
-  ] = await Promise.all([homeRequest(session), import('@/server/shell')])
+  const [base, routes] = await Promise.all([
+    homeRequest(session),
+    import('@/server/shell').then((module) => module.shell.routes),
+  ])
   const headers = new Headers(base.headers)
   headers.set('x-sz-viewer', session.id)
   headers.set('x-sz-viewer-audience', 'adult')
