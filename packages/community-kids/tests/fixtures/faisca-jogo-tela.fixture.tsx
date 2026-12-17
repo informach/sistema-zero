@@ -319,3 +319,72 @@ test('quem reabre uma partida pausada pode tentar retomar após indisponibilidad
   expect(resumes).toBe(2)
   expect(screen.getByRole('button', { name: 'Rodada 2, agora' })).toBeTruthy()
 })
+
+for (const status of [503, 409]) {
+  test(`Parar e guardar mantém a rodada aberta se o rascunho falhar (${status})`, async () => {
+    const drafts: unknown[] = []
+    const pauses: unknown[] = []
+    network(({ url, body }) => {
+      if (url.endsWith('/interactions')) {
+        drafts.push(body)
+        if (drafts.length === 1)
+          return Response.json({ error: { message: 'Não deu para salvar a jogada.' } }, { status })
+        const view = gameView(0)
+        return Response.json({
+          ...view,
+          attempt: { ...view.attempt, version: 4 },
+          interactions: [
+            {
+              stepId: stepId(0),
+              state: (body as { state: unknown }).state,
+              result: 'saved',
+              feedback: '',
+              summary: '',
+              withSupport: true,
+              recordedAt: '2027-02-01T13:05:00.000Z',
+            },
+          ],
+        })
+      }
+      if (url.endsWith('/pause')) {
+        pauses.push(body)
+        return Response.json(gameView(0, 'paused'))
+      }
+      return Response.json(gameView(0))
+    })
+    render(<AttemptPlayer attemptId={PLAYER_IDS.attempt} />)
+    fireEvent.click(await screen.findByRole('button', { name: 'Dica' }))
+    const stop = () => {
+      fireEvent.click(screen.getByRole('button', { name: 'Voltar ao mapa da trilha' }))
+      fireEvent.click(screen.getByRole('button', { name: 'Parar e guardar' }))
+    }
+    stop()
+    await waitFor(() => expect(drafts).toHaveLength(1))
+    expect(drafts[0]).toMatchObject({
+      action: 'save',
+      expectedVersion: 3,
+      stepId: stepId(0),
+      state: { kind: 'faisca_game' },
+      support: { openedHints: 1 },
+    })
+    expect(pauses).toHaveLength(0)
+    expect(pushes).toHaveLength(0)
+    await screen.findByText(
+      status === 409 ? /Esta atividade mudou em outra tela/ : /Não deu para salvar a jogada/,
+    )
+    stop()
+    if (status === 409) {
+      await waitFor(() =>
+        expect(Boolean(screen.queryByRole('dialog', { name: /Quer parar agora/ }))).toBe(false),
+      )
+      expect(drafts).toHaveLength(1)
+      expect(pauses).toHaveLength(0)
+      expect(pushes).toHaveLength(0)
+    } else {
+      await waitFor(() => expect(pushes).toHaveLength(1))
+      expect(drafts).toEqual([drafts[0], drafts[0]])
+      expect(pauses).toHaveLength(1)
+      expect(pauses[0]).toMatchObject({ expectedVersion: 4 })
+    }
+  })
+}

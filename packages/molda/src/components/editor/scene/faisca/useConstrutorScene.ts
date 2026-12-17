@@ -765,10 +765,11 @@ export function useConstrutorScene({
     if (image?.startsWith(prefix)) {
       try {
         const bytes = base64ToBytes(image.slice(prefix.length))
-        ok = triggerDownload(
-          new Blob([Uint8Array.from(bytes)], { type: 'image/png' }),
-          `${document.name}.png`,
-        )
+        if (bytes?.length)
+          ok = triggerDownload(
+            new Blob([Uint8Array.from(bytes)], { type: 'image/png' }),
+            `${document.name}.png`,
+          )
       } catch {
         ok = false
       }

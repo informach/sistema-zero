@@ -15,7 +15,7 @@ import { isActivityLabAnswered } from '@sistemazero/core/activity-labs'
 import { isActivityPiecesAnswered } from '@sistemazero/core/activity-pieces'
 import { Button } from '@sistemazero/ui/button'
 import { CheckCircle2, Lightbulb, Save } from 'lucide-react'
-import { lazy, Suspense, useEffect, useRef, useState } from 'react'
+import { lazy, type Ref, Suspense, useEffect, useImperativeHandle, useRef, useState } from 'react'
 import { ZappyStill } from '../lesson-ui/mascot'
 import { VoiceInputButton } from '../voice-input/voice-input-button'
 import { ZappyOuvirButton } from '../zappy-ouvir-button'
@@ -42,6 +42,7 @@ export function ActivityInteractiveWorkspace({
   onView,
   onBusy,
   onDirty,
+  saveOnExit,
   feedbackMode = 'immediate',
   comoConferiu,
   preencherJogo = false,
@@ -57,6 +58,7 @@ export function ActivityInteractiveWorkspace({
   onView: (view: ActivityPlayerView) => void
   onBusy: (busy: boolean) => void
   onDirty: (dirty: boolean) => void
+  saveOnExit?: Ref<() => Promise<ActivityPlayerView | undefined>>
   feedbackMode?: 'immediate' | 'after_finish'
   /**
    * "Como você conferiu?" com "Explicar falando" (proposta visual do Arquiteto): o campo opcional
@@ -184,6 +186,7 @@ export function ActivityInteractiveWorkspace({
     onBusy(true)
     setError(null)
     let ok = false
+    let confirmed: ActivityPlayerView | undefined
     try {
       const next = await api.interact(attemptId, {
         ...input,
@@ -199,6 +202,7 @@ export function ActivityInteractiveWorkspace({
       setHintCount(saved?.support?.openedHints ?? hintCount)
       // A criança mexeu enquanto conferia: o resultado é da jogada anterior e fica guardado.
       const stillThere = latest.current === current
+      if (stillThere) confirmed = next
       setDirty(!stillThere)
       onDirty(!stillThere)
       onView(next)
@@ -228,7 +232,11 @@ export function ActivityInteractiveWorkspace({
     const after = queued.current
     queued.current = null
     if (ok && after) await record('submit', after)
+    return confirmed
   }
+
+  // A saída usa o mesmo controle de versão, repetição e conflito do botão de guardar.
+  useImperativeHandle(saveOnExit, () => () => record('save'))
 
   async function reloadSaved() {
     if (inFlight.current) return
