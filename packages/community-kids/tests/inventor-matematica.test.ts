@@ -10,6 +10,7 @@ import {
   materializeActivityManifestContent,
   parseActivityManifestJson,
 } from '@sistemazero/core/activity-manifests'
+import architectAdvanced from '../src/components/kids/construtor/matematica/arquiteto-avancado.json'
 import architect from '../src/components/kids/construtor/matematica/arquiteto-basico.json'
 import architectIntermediate from '../src/components/kids/construtor/matematica/arquiteto-intermediario.json'
 import basic from '../src/components/kids/construtor/matematica/inventor.json'
@@ -89,8 +90,26 @@ for (const { level, name, slug, parts, cases, activities, stages, labs, pieces }
     labs: 41,
     pieces: [[5, 14, 17], [8], [7, 16], [9, 10, 11, 12, 15], [0, 1, 2, 3, 4, 6, 13]],
   },
+  {
+    level: 'arquiteto-avancado',
+    name: 'Avançado',
+    slug: 'avancado',
+    parts: 4,
+    cases: architectAdvanced,
+    activities: 138,
+    stages: 275,
+    labs: 31,
+    pieces: [
+      [6, 15],
+      [5, 14, 17],
+      [0, 1, 2, 4],
+      [3, 9, 12],
+      [7, 8, 13, 16],
+      [10, 11],
+    ],
+  },
 ]) {
-  const band = cases === architect || cases === architectIntermediate ? 'Arquiteto' : 'Inventor'
+  const band = level.startsWith('arquiteto-') ? 'Arquiteto' : 'Inventor'
   const readMap = (file: string) => read(band, file)
   test(`as ${activities} atividades do ${band} ${name} abrem o mapa somente com o catálogo completo`, async () => {
     const receipt = JSON.parse(await readMap('cadastro-staging.json')).libraries.find(
@@ -104,8 +123,8 @@ for (const { level, name, slug, parts, cases, activities, stages, labs, pieces }
     expect(constructorLevel(items)).toBe(level)
     expect(titles.size).toBe(activities)
     // As modalidades de restos e de triângulos compartilham títulos, mas têm IDs próprios.
-    if (cases === architectIntermediate) {
-      expect(new Set(titles.values()).size).toBe(236)
+    if (cases === architectIntermediate || cases === architectAdvanced) {
+      expect(new Set(titles.values()).size).toBe(cases === architectAdvanced ? 136 : 236)
       const first = items.find((item) => item.title === 'Grupos e relógio de restos')!
       const duplicate = items.find(
         (item) => item.title === first.title && item.activityId !== first.activityId,
@@ -264,21 +283,28 @@ for (const { level, name, slug, parts, cases, activities, stages, labs, pieces }
 }
 
 async function withLab(
-  level: 'intermediario' | 'avancado' | 'arquiteto-basico' | 'arquiteto-intermediario',
+  level:
+    | 'intermediario'
+    | 'avancado'
+    | 'arquiteto-basico'
+    | 'arquiteto-intermediario'
+    | 'arquiteto-avancado',
   key: string,
   run: (session: Awaited<ReturnType<typeof connect>>, saved: unknown[]) => Promise<void>,
 ) {
   const lib = parseActivityManifestJson(
-    level === 'arquiteto-intermediario'
-      ? await read('arquiteto', 'importacao/matematica-arquiteto-intermediario-02.json')
-      : level === 'arquiteto-basico'
-        ? await read('arquiteto', 'importacao/matematica-arquiteto-basico-01.json')
-        : await read(
-            'inventor',
-            'importacao/matematica-inventor-' +
-              level +
-              (level === 'avancado' ? '-01.json' : '-02.json'),
-          ),
+    level === 'arquiteto-avancado'
+      ? await read('arquiteto', 'importacao/matematica-arquiteto-avancado-01.json')
+      : level === 'arquiteto-intermediario'
+        ? await read('arquiteto', 'importacao/matematica-arquiteto-intermediario-02.json')
+        : level === 'arquiteto-basico'
+          ? await read('arquiteto', 'importacao/matematica-arquiteto-basico-01.json')
+          : await read(
+              'inventor',
+              'importacao/matematica-inventor-' +
+                level +
+                (level === 'avancado' ? '-01.json' : '-02.json'),
+            ),
   )
   if (lib.kind !== 'library') throw Error()
   const activity = lib.activities.find((a) => a.key === key)
@@ -290,13 +316,15 @@ async function withLab(
   if (!home) throw Error()
   const ids = PLAYER_IDS
   const cases =
-    level === 'arquiteto-intermediario'
-      ? architectIntermediate
-      : level === 'arquiteto-basico'
-        ? architect
-        : level === 'avancado'
-          ? advanced
-          : intermediate
+    level === 'arquiteto-avancado'
+      ? architectAdvanced
+      : level === 'arquiteto-intermediario'
+        ? architectIntermediate
+        : level === 'arquiteto-basico'
+          ? architect
+          : level === 'avancado'
+            ? advanced
+            : intermediate
   const titles = new Map(cases.map((c) => [c.id, c.atividade]))
   const items = Array.from(titles, ([activityId, title]) => ({
     activityId,
@@ -472,17 +500,59 @@ test('Arquiteto Intermediário preserva o percurso de transferência feito antes
     },
   )
 })
-test('Arquiteto Intermediário carrega a tela própria sem incluir gabaritos no catálogo do mapa', async () => {
-  const level = 'arquiteto-intermediario'
-  expect(mathBand(level)).toBe('Arquiteto')
-  expect(levelNames[level]).toBe('Intermediário')
-  const path = resolve(import.meta.dirname, '../public/mat-construtor', level)
-  const source = await readFile(resolve(path, 'mapa.js'), 'utf8')
-  expect(source).toContain('Matemática · Arquiteto · Intermediário')
-  expect(source).not.toContain('localStorage')
-  const map = JSON.parse(await read('arquiteto', 'mapa-intermediario.json'))
-  const snapshot = runInNewContext(
-    `${source}
+test('Arquiteto Avançado exige o registro nos casos abertos e conserva as duas justificativas', async () => {
+  await withLab('arquiteto-avancado', 'laboratorio.l06.criterios', async (session, saved) => {
+    const input = { id: 257, answer: '   ', labState: { scale: 3 }, pieces: [], helped: false }
+    expect((await session.submit(input)).passed).toBe(false)
+    expect(saved).toHaveLength(0)
+    expect((await session.submit({ ...input, answer: 'Todos os lados triplicaram.' })).passed).toBe(
+      true,
+    )
+    expect(
+      (
+        await session.submit({
+          ...input,
+          id: 256,
+          answer: 'Expliquei em voz alta',
+          labState: { scale: 2 },
+        })
+      ).passed,
+    ).toBe(true)
+    expect(saved[1]).toMatchObject({
+      toolState: { scale: 2 },
+      transferState: { scale: 3 },
+      answer: 'Expliquei em voz alta',
+      transferAnswer: 'Todos os lados triplicaram.',
+    })
+  })
+})
+test('Arquiteto Avançado não aceita uma previsão incorreta como autoavaliação', async () => {
+  await withLab(
+    'arquiteto-avancado',
+    'laboratorio.l05.coloracao-triminos',
+    async (session, saved) => {
+      const input = { id: 117, answer: '3', labState: { pieceTurn: 2 }, pieces: [], helped: false }
+      expect((await session.submit(input)).passed).toBe(false)
+      expect(saved).toHaveLength(0)
+      expect((await session.submit({ ...input, answer: '2' })).passed).toBe(true)
+      expect(saved[0]).toMatchObject({ transferAnswer: '2', transferState: { pieceTurn: 2 } })
+    },
+  )
+})
+for (const [level, name, cases] of [
+  ['arquiteto-intermediario', 'Intermediário', architectIntermediate],
+  ['arquiteto-avancado', 'Avançado', architectAdvanced],
+] as const) {
+  test(`Arquiteto ${name} carrega a tela própria sem incluir gabaritos no catálogo do mapa`, async () => {
+    expect(mathBand(level)).toBe('Arquiteto')
+    expect(levelNames[level]).toBe(name)
+    const path = resolve(import.meta.dirname, '../public/mat-construtor', level)
+    const source = await readFile(resolve(path, 'mapa.js'), 'utf8')
+    expect(source).toContain('Matemática · Arquiteto · ' + name)
+    expect(source).not.toContain('localStorage')
+    const map = JSON.parse(await read('arquiteto', `mapa-${level.slice('arquiteto-'.length)}.json`))
+    const snapshot = runInNewContext(
+      `${source}
     const sent = []
     port = {postMessage: message => sent.push(message.answer)}
     for (const [k,task] of data.entries()) {
@@ -495,35 +565,71 @@ test('Arquiteto Intermediário carrega a tela própria sem incluir gabaritos no 
     }
     JSON.stringify({data,games,sent})
     `,
-    { document: { getElementById: () => ({}) } },
-  )
-  const { data, games, sent } = JSON.parse(snapshot) as {
-    data: { kind: string; j: number; o: string[]; transfer?: boolean }[]
-    games: [string, number[], number[], number[], string][]
-    sent: string[]
-  }
-  expect(data.length).toBe(architectIntermediate.length)
-  for (const [i, task] of data.entries()) {
-    const item = architectIntermediate[i]!
-    expect([task.kind, task.j, !!task.transfer]).toEqual([
-      item.tipo,
-      item.etapa,
-      item.transferencia,
-    ])
-    for (const k of ['solution', 'a', 'answerId', 'rule', 'fb', 'launch'])
-      expect(Object.hasOwn(task, k)).toBe(false)
-  }
-  // Normalizar o sinal de menos em um rótulo impediria a identificação da alternativa.
-  const labels = data.filter((task) => task.kind === 'choice').flatMap((task) => task.o)
-  expect(labels.some((text) => text.includes('−'))).toBe(true)
-  expect(sent).toEqual(labels)
-  for (const [i, game] of games.entries()) {
-    const g = map.jogos[i]
-    expect(game[0]).toBe(g.titulo)
-    expect(game.slice(1, 4)).toEqual(
-      g.rodadas.map((r: { caso: number }[]) => r.map((link) => link.caso)),
+      { document: { getElementById: () => ({}) } },
     )
-    expect(game[4]).toBe(g.ponte)
+    const { data, games, sent } = JSON.parse(snapshot) as {
+      data: { kind: string; j: number; o: string[]; transfer?: boolean }[]
+      games: [string, number[], number[], number[], string][]
+      sent: string[]
+    }
+    expect(data.length).toBe(cases.length)
+    for (const [i, task] of data.entries()) {
+      const item = cases[i]!
+      expect([task.kind, task.j, !!task.transfer]).toEqual([
+        item.tipo,
+        item.etapa,
+        item.transferencia,
+      ])
+      for (const k of ['solution', 'a', 'answerId', 'rule', 'fb', 'launch'])
+        expect(Object.hasOwn(task, k)).toBe(false)
+    }
+    // Normalizar o sinal de menos em um rótulo impediria a identificação da alternativa.
+    const labels = data.filter((task) => task.kind === 'choice').flatMap((task) => task.o)
+    expect(labels.some((text) => text.includes('−'))).toBe(true)
+    expect(sent).toEqual(labels)
+    for (const [i, game] of games.entries()) {
+      const g = map.jogos[i]
+      expect(game[0]).toBe(g.titulo)
+      expect(game.slice(1, 4)).toEqual(
+        g.rodadas.map((r: { caso: number }[]) => r.map((link) => link.caso)),
+      )
+      expect(game[4]).toBe(g.ponte)
+    }
+    expect(games.length).toBe(25)
+  })
+}
+
+test('Arquiteto Avançado monta os 275 painéis com valores finitos, inclusive sem transferência', async () => {
+  const path = resolve(import.meta.dirname, '../public/mat-construtor/arquiteto-avancado')
+  const scripts = await Promise.all(
+    ['mapa.js', 'desenhos.js', 'jogos.js'].map((file) => readFile(resolve(path, file), 'utf8')),
+  )
+  const panels: string[] = runInNewContext(
+    `${scripts.join('\n;\n')}
+    const panels = []
+    for (game = 0; game < games.length; game++) {
+      for (id of games[game].slice(1, 4).flat()) {
+        D = data[id]
+        S = initialBoard(id, true)
+        ans = ''
+        options = D.o
+        panels.push(revisedTool())
+      }
+    }
+    panels`,
+    {
+      innerWidth: 1366,
+      structuredClone,
+      document: {
+        getElementById: () => ({ insertAdjacentHTML() {} }),
+        querySelector: () => ({ addEventListener() {} }),
+      },
+      window: { addEventListener() {} },
+    },
+  )
+  expect(panels).toHaveLength(275)
+  for (const panel of panels) {
+    expect(panel).toBeTruthy()
+    expect(panel).not.toMatch(/NaN|Infinity/)
   }
-  expect(games.length).toBe(25)
 })
