@@ -87,6 +87,7 @@ import { useToast } from '../ui/Toast'
 import { CoachMarks } from './CoachMarks'
 import { PintaEditorProvider, PintaToolCurationProvider, useEditor } from './editorContext'
 import { FaiscaVectorEditor } from './faisca/FaiscaVectorEditor'
+import type { FaixaDoEditor } from './faisca/faiscaEditor'
 import { LayerPanel } from './LayerPanel'
 import { MapSetEditor, RegionalSetEditor } from './MapSetEditor'
 import { PaletteBar } from './PaletteBar'
@@ -945,10 +946,14 @@ export function EditorScreen({
         showToast(result.error)
       })
   }
-  // O Pinta da Faísca (16/12/2026): o editor próprio da faixa para os desenhos VETORIAIS. O gate é
-  // a faixa exata, nunca `creatorBandLayout` (que inclui o Explorador, que fica como está).
+  // O Pinta da Faísca (16/12/2026) e do Explorador (17/12/2026): o editor próprio da faixa para
+  // os desenhos VETORIAIS. O gate é a faixa EXATA, nunca `creatorBandLayout` (que mistura as
+  // faixas para outros fins). No Explorador o bloco de aula segue no editor comum (a montagem
+  // simplificada de 16/12); a Faísca usa o editor da faixa também na aula.
+  const faixaDoEditor: FaixaDoEditor | null =
+    band === 'faisca' ? 'faisca' : band === 'explorador' && !lesson ? 'explorador' : null
   const faiscaVector =
-    band === 'faisca' &&
+    faixaDoEditor !== null &&
     editorContext !== null &&
     assetStyle(stores.editor.getState().asset.kind) === 'vector'
   const screen = (
@@ -962,7 +967,11 @@ export function EditorScreen({
       <div className="flex min-h-0 flex-1 flex-col">
         {faiscaVector ? (
           <VectorEditorScope>
-            <FaiscaVectorEditor onBack={lesson ? null : back} closing={closing} />
+            <FaiscaVectorEditor
+              onBack={lesson ? null : back}
+              closing={closing}
+              band={faixaDoEditor ?? 'faisca'}
+            />
           </VectorEditorScope>
         ) : (
           <EditorTopbar

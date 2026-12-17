@@ -3,6 +3,7 @@ import { creatorPedagogicalPresentation } from '@sistemazero/core/creator-tools'
 import { fireEvent, render, screen, waitFor, within } from '@testing-library/react'
 import { COPY } from '../../../core/copy'
 import { createVectorBackgroundAsset, createVectorSpriteAsset } from '../../../core/project'
+import { PintaLesson } from '../../../lesson/PintaLesson'
 import { createMemoryPersistence } from '../../../state/memoryPersistence'
 import { clearIdbMock } from '../../../testing/idbMock'
 import { DEFAULT_STYLE, makeRect } from '../../../vector/shapes'
@@ -47,12 +48,14 @@ test('na Faísca o vetor abre no editor da faixa: Lápis, Balde e Apagar no tril
 })
 
 test('fora da Faísca o trilho vetorial não ganha Borracha nem Balde', async () => {
+  // Desde 17/12/2026 o vetor do Explorador também abre no editor da faixa (com o Balde e o
+  // Apagar no trilho); a caixa comum fica com o Construtor em diante.
   const asset = createVectorSpriteAsset({ name: 'outra-faixa', frameSize: 32 })
   render(
     <PintaApp
       persistence={createMemoryPersistence([asset])}
       adapter={{
-        presentation: creatorPedagogicalPresentation('pinta', 'explorador'),
+        presentation: creatorPedagogicalPresentation('pinta', 'construtor'),
         initialAssetId: asset.id,
       }}
     />,
@@ -65,15 +68,14 @@ test('fora da Faísca o trilho vetorial não ganha Borracha nem Balde', async ()
   expect(toolbar.queryByRole('button', { name: COPY.tools.fill }) === null).toBe(true)
 })
 
-test('no Explorador a barra é a de toque e a prévia dos quadros é Ver mexer', async () => {
+// A montagem simplificada do Explorador (16/12/2026) segue valendo no BLOCO DE AULA: fora dele o
+// vetor do Explorador abre no editor da faixa (17/12/2026, `exploradorEditorUi.test.tsx`).
+test('na aula do Explorador a barra é a de toque e a prévia dos quadros é Ver mexer', async () => {
   const asset = createVectorSpriteAsset({ name: 'gato-pulando', frameSize: 32 })
   render(
-    <PintaApp
-      persistence={createMemoryPersistence([asset])}
-      adapter={{
-        presentation: creatorPedagogicalPresentation('pinta', 'explorador'),
-        initialAssetId: asset.id,
-      }}
+    <PintaLesson
+      initialAsset={asset}
+      presentation={creatorPedagogicalPresentation('pinta', 'explorador')}
     />,
   )
   await waitFor(() =>
@@ -97,15 +99,12 @@ function comUmaForma() {
   }
 }
 
-test('no Explorador as Partes só aparecem quando a criança as abre em Mais ferramentas', async () => {
+test('na aula do Explorador as Partes só aparecem quando a criança as abre em Mais ferramentas', async () => {
   const asset = comUmaForma()
   render(
-    <PintaApp
-      persistence={createMemoryPersistence([asset])}
-      adapter={{
-        presentation: creatorPedagogicalPresentation('pinta', 'explorador'),
-        initialAssetId: asset.id,
-      }}
+    <PintaLesson
+      initialAsset={asset}
+      presentation={creatorPedagogicalPresentation('pinta', 'explorador')}
     />,
   )
   await waitFor(() =>

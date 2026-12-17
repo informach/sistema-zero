@@ -3047,6 +3047,11 @@
 [data-molda-theme] .mld-ground-casas[hidden] {
   display: none;
 }
+/* As casas da mesa presa do Explorador (17/12/2026): as letras e os números do canvas. */
+[data-molda-theme] .mld-ground-casas[data-mesa] > span {
+  color: #46536e;
+  font-size: 1.25rem;
+}
 [data-molda-theme] .mld-timeline {
   --mld-timeline-label-width: 180px;
   overflow: visible;
@@ -4481,5 +4486,377 @@
     box-shadow:
       0 0 0 2px var(--mld-fx-line),
       0 var(--mld-fx-relief) 0 2px var(--mld-fx-step);
+  }
+}
+
+/*
+ * ⭐ O Molda do Explorador (17/12/2026, prancha 3 do canvas do Explorador, tablet 1280 × 800): a
+ * MESMA oficina da Faísca com o modificador `.mld-fx--explorador`. Régua da faixa: toque 58
+ * (grande 70), raio 18, trilho 120 (peça 96 × 78, ladrilho 40), coluna 300, barra 84. Paleta da
+ * plataforma; o teal do Molda (#0E7C86/#095A61) e a pílula do Explorador (#DDF1F2/#0B6B74).
+ */
+@layer components {
+  .mld-fx--explorador {
+    --mld-fx-hit: var(--fx-toque, 3.625rem);
+    --mld-fx-hit-big: var(--fx-toque-g, 4.375rem);
+    --mld-fx-radius: var(--fx-raio, 1.125rem);
+    --mld-fx-teal: #0e7c86;
+    --mld-fx-teal-step: #095a61;
+    --mld-fx-pill: #ddf1f2;
+  }
+  .mld-fx--explorador .mld-fx-bar {
+    height: 5.25rem;
+    gap: 0.875rem;
+    padding: 0 1.25rem;
+  }
+  .mld-fx--explorador .mld-fx-bar__thumb {
+    width: 3.25rem;
+    height: 3.25rem;
+    border-radius: 0.875rem;
+  }
+  .mld-fx--explorador .mld-fx-bar__thumb svg {
+    width: 2.25rem;
+    height: 2.25rem;
+  }
+  .mld-fx--explorador .mld-fx-bar__name {
+    font-size: 1.375rem;
+  }
+  .mld-fx--explorador .mld-fx-saved {
+    padding: 2px 0.625rem;
+    font-size: 0.875rem;
+  }
+  .mld-fx--explorador .mld-fx-bar__divider {
+    height: 2.75rem;
+  }
+  .mld-fx--explorador .mld-fx-ib svg {
+    width: 1.625rem;
+    height: 1.625rem;
+  }
+  .mld-fx--explorador .mld-fx-help {
+    padding: 0 1.25rem;
+    font-size: 1.1875rem;
+    box-shadow: 0 5px 0 #b98100;
+  }
+  .mld-fx--explorador .mld-fx-done {
+    padding: 0 1.375rem;
+    font-size: 1.25rem;
+    box-shadow: 0 5px 0 #005639;
+  }
+  .mld-fx--explorador .mld-fx-help svg,
+  .mld-fx--explorador .mld-fx-done svg {
+    width: 1.5rem;
+    height: 1.5rem;
+  }
+
+  /* O trilho: 120 px, sete peças de 96 × 78 com o ladrilho de 40. */
+  .mld-fx--explorador .mld-fx-rail {
+    width: 7.5rem;
+    gap: 0.5625rem;
+    padding: 0.875rem 0;
+  }
+  .mld-fx--explorador .mld-fx-inst {
+    width: 6rem;
+    min-height: 4.875rem;
+    gap: 3px;
+    border-radius: 1.25rem;
+    font-size: 0.9375rem;
+  }
+  .mld-fx--explorador .mld-fx-lad {
+    width: 2.5rem;
+    height: 2.5rem;
+    border-radius: 0.75rem;
+  }
+
+  /* O alto do palco: Mexer | Olhar, as vistas, o Girar a mesa e o "Ver de 3 jeitos". */
+  .mld-fx-olhar {
+    display: flex;
+    flex: none;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.875rem 1.125rem;
+  }
+  .mld-fx-olhar__space {
+    flex: 1 1 0%;
+  }
+  .mld-fx-seg,
+  .mld-fx-vistas,
+  .mld-fx-jeitos,
+  .mld-fx-pad {
+    min-width: 0;
+    margin: 0;
+    border: 0;
+  }
+  .mld-fx-vistas,
+  .mld-fx-jeitos,
+  .mld-fx-pad {
+    padding: 0;
+  }
+  .mld-fx-seg {
+    display: flex;
+    gap: 0.375rem;
+    padding: 0.3125rem;
+    border-radius: 1.375rem;
+    background: #fff;
+    box-shadow: 0 0 0 2px var(--mld-fx-line);
+  }
+  .mld-fx-pill {
+    display: inline-flex;
+    min-height: var(--mld-fx-hit);
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0 1rem;
+    border: 0;
+    border-radius: var(--mld-fx-radius);
+    background: #fff;
+    color: var(--mld-fx-ink);
+    font-size: 1rem;
+    font-weight: 900;
+  }
+  .mld-fx-seg .mld-fx-pill[aria-pressed="true"] {
+    background: var(--mld-fx-teal);
+    color: #fff;
+    box-shadow: 0 4px 0 var(--mld-fx-teal-step);
+  }
+  .mld-fx-vistas {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+  }
+  .mld-fx-pill--vista {
+    min-height: 3.25rem;
+    box-shadow:
+      0 0 0 2px var(--mld-fx-line),
+      0 4px 0 2px var(--mld-fx-step);
+  }
+  .mld-fx-pill--vista[aria-pressed="true"] {
+    background: var(--mld-fx-pill);
+    color: var(--mld-fx-teal-step);
+    box-shadow: 0 0 0 3px var(--mld-fx-teal);
+  }
+  .mld-fx-pill--tres[aria-pressed="true"] {
+    box-shadow:
+      0 0 0 2px var(--mld-fx-line),
+      0 4px 0 2px var(--mld-fx-step);
+  }
+  .mld-fx-ib--vista {
+    width: 3.25rem;
+    height: 3.25rem;
+  }
+
+  /* O palco do Explorador: o Zappy embaixo à esquerda, menor, com o Ouvir redondo. */
+  .mld-fx--explorador .mld-fx-zappy {
+    top: auto;
+    bottom: 1rem;
+    left: 1rem;
+    max-width: 32.5rem;
+    gap: 0.25rem;
+  }
+  .mld-fx--explorador .mld-fx-zappy__img {
+    width: 3.875rem;
+    height: 3.875rem;
+  }
+  .mld-fx--explorador .mld-fx-balao {
+    gap: 0.625rem;
+    padding: 0.625rem 0.625rem 0.625rem 1rem;
+    border-radius: 1.25rem;
+    box-shadow:
+      0 0 0 2px var(--mld-fx-line),
+      0 4px 0 2px var(--mld-fx-step);
+  }
+  .mld-fx--explorador .mld-fx-balao::before {
+    left: -11px;
+    width: 20px;
+    height: 20px;
+    margin-top: -10px;
+  }
+  .mld-fx--explorador .mld-fx-balao__fala {
+    font-size: 1rem;
+  }
+  .mld-fx--explorador .mld-fx-ouvir {
+    width: 2.875rem;
+    min-height: 2.875rem;
+    justify-content: center;
+    padding: 0;
+    border-radius: 50%;
+  }
+  .mld-fx--explorador .mld-fx-ouvir svg {
+    width: 1.25rem;
+    height: 1.25rem;
+  }
+  /* O Ouvir redondo do canvas: o nome continua para quem lê a tela. */
+  .mld-fx--explorador .mld-fx-ouvir__rotulo {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+  .mld-fx--explorador .mld-fx-aviso {
+    top: 1rem;
+    left: 1rem;
+  }
+
+  /* As casas da mesa presa (letras e números do canvas). */
+  .mld-fx--explorador .mld-ground-casas[data-mesa] > span {
+    color: #46536e;
+    font-size: 1.25rem;
+    text-shadow: none;
+  }
+
+  /* A carta do "Ver de 3 jeitos". */
+  .mld-fx-tres {
+    position: absolute;
+    top: 0.375rem;
+    right: 1rem;
+    display: flex;
+    gap: 0.625rem;
+    padding: 0.625rem 0.75rem;
+    border-radius: 1.25rem;
+    background: #fff;
+    box-shadow:
+      0 0 0 2px var(--mld-fx-line),
+      0 5px 0 2px var(--mld-fx-step);
+  }
+  .mld-fx-tres__item {
+    display: flex;
+    margin: 0;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.25rem;
+  }
+  .mld-fx-tres__img {
+    border-radius: 0.625rem;
+    background: #eff3f9;
+  }
+  .mld-fx-tres__nome {
+    font-size: 0.875rem;
+    font-weight: 900;
+  }
+
+  /* A coluna da peça: 300 px; no Olhar ela fica apagada. */
+  .mld-fx--explorador .mld-fx-side {
+    gap: 0.875rem;
+    padding: 1rem 1.125rem;
+  }
+  .mld-fx--explorador .mld-fx-side[data-locked] {
+    opacity: 0.45;
+  }
+  .mld-fx--explorador .mld-fx-side[data-locked] button:disabled {
+    opacity: 1;
+  }
+  .mld-fx--explorador .mld-fx-piece {
+    gap: 0.75rem;
+  }
+  .mld-fx--explorador .mld-fx-piece__tile {
+    width: 3.25rem;
+    height: 3.25rem;
+    border-radius: 1rem;
+  }
+  .mld-fx-piece__swatch--barra {
+    width: 2.125rem;
+    height: 0.875rem;
+    border-radius: 4px;
+    box-shadow: inset 0 -3px 0 rgb(0 0 0 / 0.18);
+  }
+  .mld-fx-piece__text {
+    display: flex;
+    min-width: 0;
+    flex-direction: column;
+    gap: 2px;
+  }
+  .mld-fx--explorador .mld-fx-piece__name {
+    font-size: 1.5rem;
+    line-height: 1;
+  }
+  .mld-fx-piece__onde {
+    margin: 0;
+    color: #46536e;
+    font-size: 0.875rem;
+    font-weight: 800;
+    line-height: 1.3;
+  }
+  .mld-fx-jeitos {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.5rem;
+  }
+  .mld-fx-jeito {
+    display: flex;
+    min-height: 4rem;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 3px;
+    border: 0;
+    border-radius: 1rem;
+    background: #fff;
+    color: var(--mld-fx-ink);
+    font-size: 0.875rem;
+    font-weight: 900;
+    box-shadow:
+      0 0 0 2px var(--mld-fx-line),
+      0 4px 0 2px var(--mld-fx-step);
+  }
+  .mld-fx-jeito[aria-pressed="true"] {
+    background: var(--mld-fx-pill);
+    color: var(--mld-fx-teal-step);
+    box-shadow:
+      0 0 0 3px var(--mld-fx-teal),
+      0 4px 0 3px var(--mld-fx-teal-step);
+  }
+  .mld-fx-jeito-area {
+    display: flex;
+    min-height: 12.25rem;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+  .mld-fx-pad {
+    display: grid;
+    grid-template-columns: repeat(3, var(--mld-fx-hit));
+    justify-content: center;
+    gap: 0.5rem;
+  }
+  .mld-fx-pad__casa {
+    display: grid;
+    place-items: center;
+    color: var(--mld-fx-teal);
+    font-family: var(--mld-fx-display);
+    font-size: 1.125rem;
+    font-weight: 800;
+  }
+  .mld-fx-grade2 {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.5rem;
+  }
+  .mld-fx--explorador .mld-fx-acao {
+    min-height: var(--mld-fx-hit);
+    flex-direction: row;
+    gap: 0.5rem;
+    border-radius: 1rem;
+    font-size: 0.9375rem;
+    box-shadow:
+      0 0 0 2px var(--mld-fx-line),
+      0 4px 0 2px var(--mld-fx-step);
+  }
+  .mld-fx--explorador .mld-fx-acao svg {
+    width: 1.25rem;
+    height: 1.25rem;
+  }
+  .mld-fx--explorador .mld-fx-cores {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 0.625rem;
+  }
+  .mld-fx--explorador .mld-fx-cor {
+    width: 3.375rem;
+    height: 3.375rem;
+  }
+  .mld-fx--explorador .mld-fx-cor[aria-pressed="true"] {
+    box-shadow:
+      0 0 0 4px #fff,
+      0 0 0 7px var(--mld-fx-ink);
   }
 }

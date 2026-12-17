@@ -14,6 +14,11 @@ import { type ReactNode, useEffect, useState } from 'react'
 // Processo isolado: somente as leituras remotas e os invólucros visuais do layout são substituídos.
 // O layout, a régua parental, o cartão e o transporte documental são os de produção.
 mock.module('server-only', () => ({}))
+// O layout consulta a disponibilidade da narração. A sessão aqui é simulada e
+// a prova do vínculo parental não precisa de credenciais externas.
+mock.module('@sistemazero/member-shell/lib/env', () => ({
+  getEnv: () => ({ ELEVENLABS_API_KEY: undefined }),
+}))
 const passthrough = ({ children }: { children: ReactNode }) => children
 mock.module('@/components/community/community-frame', () => ({ CommunityFrame: passthrough }))
 mock.module('@/components/community/gamification-provider', () => ({

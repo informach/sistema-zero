@@ -101,6 +101,9 @@ export function GalleryScreen({ onOpen }: { onOpen: (id: string) => void }): JSX
   const { adapter, gallery, persistence, scene } = useMoldaApp()
   const bandVisual = useCreatorGalleryBand()
   const faisca = bandVisual === 'faisca'
+  // Trazer e baixar arquivos é do responsável na Faísca e, desde 17/12/2026, no Explorador (a área
+  // do responsável). O `creatorBandVisual` devolve a própria faixa nessas duas.
+  const adultFiles = bandVisual === 'faisca' || bandVisual === 'explorador'
   // As 7 faixas (C3, 12/12/2026): do Arquiteto em diante um só começo (o "Criar novo" do
   // cabeçalho; sai o cartão "Nova criação" da grade), o portfólio do Visionário e a tabela do
   // Realizador. Sem faixa, a galeria de sempre.
@@ -617,8 +620,8 @@ export function GalleryScreen({ onOpen }: { onOpen: (id: string) => void }): JSX
                       {COPY.gallery.retry}
                     </button>
                     {/* O cartão lilás não aparece sem a galeria: o backup continua à mão (menos na
-                        Faísca, em que trazer arquivo é do responsável). */}
-                    {faisca ? null : restoreButton}
+                        Faísca e no Explorador, em que trazer arquivo é do responsável). */}
+                    {adultFiles ? null : restoreButton}
                   </div>
                 </div>
               ) : empty ? (
@@ -747,7 +750,7 @@ export function GalleryScreen({ onOpen }: { onOpen: (id: string) => void }): JSX
                     <p className="sz-tool-cta-card__text">{GALLERY_SHELL_COPY.savedHint}</p>
                   </div>
                   <div className="flex flex-wrap items-center gap-2.5">
-                    {!faisca && (assets.length > 0 || packing) ? (
+                    {!adultFiles && (assets.length > 0 || packing) ? (
                       <button
                         type="button"
                         className="sz-tool-pill sz-tool-pill--creme"
@@ -769,7 +772,7 @@ export function GalleryScreen({ onOpen }: { onOpen: (id: string) => void }): JSX
                           : COPY.gallery.downloadAll}
                       </button>
                     ) : null}
-                    {faisca ? null : restoreButton}
+                    {adultFiles ? null : restoreButton}
                   </div>
                 </div>
               </div>

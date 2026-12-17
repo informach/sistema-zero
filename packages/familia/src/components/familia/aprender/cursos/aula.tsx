@@ -68,7 +68,6 @@ export function BarraDaAula({
         {textosParaOuvir.length ? (
           <ZappyOuvirButton
             textos={textosParaOuvir}
-            textoLivre
             rotulo="Ouvir esta parte"
             className={cn(BOTAO_DA_BARRA, 'rounded-[0.75rem] hover:text-(--texto-claro)')}
           />

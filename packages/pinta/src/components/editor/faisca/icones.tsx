@@ -3,7 +3,7 @@
  * caixa de 24. Decorativos (`aria-hidden`): quem nomeia é o botão.
  */
 import type { JSX, ReactNode } from 'react'
-import type { FaiscaTool } from './faiscaEditor'
+import type { TrilhoTool } from './faiscaEditor'
 import {
   BOCA_24,
   CORACAO_24,
@@ -60,6 +60,15 @@ export function IconeDesfazer(): JSX.Element {
   )
 }
 
+export function IconeRefazer(): JSX.Element {
+  return (
+    <Linha size={32} width={2.6}>
+      <path d="m15 14 5-5-5-5" />
+      <path d="M20 9H9a5 5 0 0 0 0 10h3" />
+    </Linha>
+  )
+}
+
 export function IconeVisto(): JSX.Element {
   return (
     <Linha size={14} width={3}>
@@ -103,7 +112,7 @@ export function IconeOuvir(): JSX.Element {
   )
 }
 
-const INSTRUMENTO: Record<FaiscaTool, ReactNode> = {
+const INSTRUMENTO: Record<TrilhoTool, ReactNode> = {
   lapis: (
     <>
       <path d="M4 20l1-5L16 4a2.1 2.1 0 0 1 3 3L8 18z" />
@@ -132,6 +141,13 @@ const INSTRUMENTO: Record<FaiscaTool, ReactNode> = {
       <path d="M8.5 15a4 4 0 0 0 7 0" />
     </>
   ),
+  linha: (
+    <>
+      <path d="M5 19 19 5" />
+      <path d="M5 19h.01M19 5h.01" />
+    </>
+  ),
+  escolher: <path d="M5 3l14 7-6 2-2 6z" />,
   mexer: (
     <>
       <path d="M12 3v18M3 12h18" />
@@ -147,7 +163,7 @@ const INSTRUMENTO: Record<FaiscaTool, ReactNode> = {
   ),
 }
 
-export function IconeInstrumento({ tool }: { tool: FaiscaTool }): JSX.Element {
+export function IconeInstrumento({ tool }: { tool: TrilhoTool }): JSX.Element {
   return <Linha>{INSTRUMENTO[tool]}</Linha>
 }
 
@@ -170,6 +186,19 @@ const MEXER = {
     <>
       <rect x="4" y="4" width="11" height="11" rx="2" fill="currentColor" fillOpacity=".3" />
       <path d="M9 15v4a1 1 0 0 0 1 1h9a1 1 0 0 0 1-1v-9a1 1 0 0 0-1-1h-4" />
+    </>
+  ),
+  girar: (
+    <>
+      <path d="M20 12a8 8 0 1 1-2.3-5.6" />
+      <path d="M20 4v5h-5" />
+    </>
+  ),
+  espelhar: (
+    <>
+      <path d="M12 3v18" />
+      <path d="M8 7 3 12l5 5z" />
+      <path d="m16 7 5 5-5 5z" fill="currentColor" />
     </>
   ),
   tirar: (
@@ -287,6 +316,78 @@ export function IconePeca({ peca }: { peca: FaiscaPeca }): JSX.Element {
   return (
     <svg width="44" height="44" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
       {desenho}
+    </svg>
+  )
+}
+
+/** O olho das Partes: aberto (a parte aparece) ou riscado (escondida). */
+export function IconeOlho({ aberto }: { aberto: boolean }): JSX.Element {
+  return (
+    <Linha size={20}>
+      <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z" />
+      <circle cx="12" cy="12" r="3" />
+      {aberto ? null : <path d="M4 4l16 16" />}
+    </Linha>
+  )
+}
+
+/** O "+" da Nova parte e do Novo quadro. */
+export function IconeMais({ size = 18 }: { size?: number }): JSX.Element {
+  return (
+    <Linha size={size} width={2.6}>
+      <path d="M12 5v14M5 12h14" />
+    </Linha>
+  )
+}
+
+/** O rolo de filme da faixa dos Quadros. */
+export function IconeQuadros(): JSX.Element {
+  return (
+    <Linha size={26}>
+      <rect x="3" y="4" width="18" height="16" rx="2" />
+      <path d="M8 4v16M16 4v16" />
+    </Linha>
+  )
+}
+
+/** As duas folhas do Papel de seda (a de trás clarinha). */
+export function IconePapelDeSeda(): JSX.Element {
+  return (
+    <Linha size={22}>
+      <rect x="3" y="6" width="12" height="12" rx="2" strokeOpacity=".45" />
+      <rect x="9" y="6" width="12" height="12" rx="2" />
+    </Linha>
+  )
+}
+
+/** O play do Ver mexer e a pausa do Parar. */
+export function IconeTocar({ tocando }: { tocando: boolean }): JSX.Element {
+  return (
+    <svg
+      width="20"
+      height="20"
+      viewBox="0 0 24 24"
+      fill="currentColor"
+      aria-hidden="true"
+      focusable="false"
+    >
+      <path d={tocando ? 'M6 5h4v14H6z M14 5h4v14h-4z' : 'M7 4.5v15l12.5-7.5z'} />
+    </svg>
+  )
+}
+
+/** O botão Cheia/Contorno: a bolinha cheia na cor ou só o contorno. */
+export function IconeCheia({ cheia, cor }: { cheia: boolean; cor: string }): JSX.Element {
+  return (
+    <svg width="40" height="40" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+      <circle
+        cx="12"
+        cy="12"
+        r="8.5"
+        fill={cheia ? cor : '#FFFFFF'}
+        stroke={cheia ? FAISCA_TINTA : cor}
+        strokeWidth={cheia ? 2 : 3}
+      />
     </svg>
   )
 }

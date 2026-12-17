@@ -112,11 +112,12 @@ describe.skipIf(!accessRightsDatabaseUrl)(
         'molda',
         'pinta',
       ])
-      expect(await drops.cancel(perfil, primeiro.id, at(11))).toEqual({
+      expect(await drops.cancel(perfil, 'molda', primeiro.id, at(11))).toBeNull()
+      expect(await drops.cancel(perfil, 'pinta', primeiro.id, at(11))).toEqual({
         objectKey: primeiro.objectKey,
       })
-      expect(await drops.cancel(perfil, primeiro.id, at(12))).toBeNull()
-      expect(await drops.cancel(irmao, primeiro.id, at(12))).toBeNull()
+      expect(await drops.cancel(perfil, 'pinta', primeiro.id, at(12))).toBeNull()
+      expect(await drops.cancel(irmao, 'pinta', primeiro.id, at(12))).toBeNull()
       const [linha] = await db().execute<{ status: string; canceled: boolean }>(
         sql`select status, canceled_at is not null as canceled from members.guardian_creation_drops where id=${primeiro.id}::uuid`,
       )

@@ -220,6 +220,26 @@ export function occupiedBoundsOf(shapes: readonly VectorShape[]): Bounds[] {
   return result
 }
 
+/**
+ * As formas NOVAS (ids que `current` não tem) e SOLTAS ganham `groupId` (as Partes do Explorador:
+ * o que a criança desenha entra na parte escolhida). Uma cópia de um grupo continua no grupo novo
+ * dela. Devolve o MESMO array quando nada muda.
+ */
+export function groupNewShapes(
+  current: readonly VectorShape[],
+  next: VectorShape[],
+  groupId: string,
+): VectorShape[] {
+  const known = new Set(current.map((shape) => shape.id))
+  let changed = false
+  const grouped = next.map((shape) => {
+    if (known.has(shape.id) || shape.groupId) return shape
+    changed = true
+    return { ...shape, groupId }
+  })
+  return changed ? grouped : next
+}
+
 /** Expande ids para incluir TODOS os shapes dos mesmos grupos (seleção junta). */
 export function expandToGroups(shapes: readonly VectorShape[], ids: readonly string[]): string[] {
   const groups = new Set<string>()

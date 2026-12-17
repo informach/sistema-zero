@@ -1,8 +1,35 @@
-# A voz do Zappy nas aulas
+# Voz do Zappy no Kids e no Família
 
-As falas do Zappy e as instruções das cenas saem na voz dele, gravada no ElevenLabs, em vez da voz
-do sistema operacional da criança. Este é o guia operacional: como ligar, quanto custa, o que fazer
-quando algo não fala.
+## Regra vigente desde 17/12/2026
+
+A narração automática da plataforma, das bibliotecas e dos cursos usa a voz oficial
+do Zappy no ElevenLabs. Os vídeos mantêm o áudio original. O identificador da voz,
+o modelo e o formato são definidos em `packages/core/src/learning/scene/voz-sintese.ts`.
+Os serviços usam esse identificador mesmo se houver uma configuração de voz antiga.
+
+O Admin gera a narração na autoria. O player confere a assinatura dos arquivos
+antes de aproveitá-los. Quando falta uma fala ou o arquivo é de outra voz, o player
+pede o áudio atual a `POST /api/voz-zappy/falas`. O servidor consulta o R2 antes de
+sintetizar. Os trechos de textos longos respeitam o limite de 300 caracteres e
+seguem a ordem da leitura. Os limites de geração valem por perfil e por processo.
+Uma falha mantém o texto disponível. A narração automática não troca para a voz
+do navegador.
+
+Em staging, Admin, Kids e Família precisam de `ELEVENLABS_API_KEY` e acesso ao
+mesmo armazenamento de mídia. Use referência protegida para a chave. Para validar,
+confira a assinatura do áudio, a reprodução, a interrupção e uma segunda leitura
+sem nova geração. Uma sessão de suporte não pode gerar fala.
+
+A leitura de texto livre por iniciativa do usuário é uma função de acessibilidade
+separada. Os recados e os nomes escritos pelos usuários ficam fora da rota pública.
+O Início do Família usa uma saudação sem nomes para a narração. As narrações
+privadas do tutor continuam sujeitas à autorização e ao armazenamento privado.
+
+## Histórico de implementação até 16/12/2026
+
+Os registros abaixo documentam versões anteriores. As orientações antigas de
+substituir a voz pelo navegador ou trocar o narrador por variável de ambiente
+foram revogadas pela regra acima.
 
 Decidido em 17/09/2026; roteiro de pronúncia implementado em 18/09/2026; voz própria adotada em 08/10/2026.
 

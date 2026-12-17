@@ -343,7 +343,8 @@ test('I16 R1: dois jeitos diferentes de equilibrar o quilo', async () => {
   await game.tap('200 gramas na mesa', 2)
   await game.tap('100 gramas na mesa')
   await game.tap('Conferir a balança')
-  expect(game.state().play.mechanic === 'quilo' && game.state().play.achados).toEqual([
+  const final = game.state().play
+  expect(final.mechanic === 'quilo' && final.achados).toEqual([
     '500 + 500',
     '500 + 200 + 200 + 100',
   ])

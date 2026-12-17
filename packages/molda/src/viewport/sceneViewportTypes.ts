@@ -99,6 +99,9 @@ export interface SceneViewportPort {
    * A mesa da Faísca (16/12/2026): câmera ortográfica na diagonal presa numa das quatro paradas
    * (0 a 3, de 90 em 90 graus), sem girar, arrastar ou aproximar, enquadrando a mesa e a criação;
    * sem grade nem eixos, com a mesa e a bandeirinha. `null` volta à câmera de sempre.
+   * Com a mesa ligada, `setView('front' | 'right' | 'top')` olha a MESMA mesa reto, ainda presa
+   * (o Olhar do Explorador, 17/12/2026), e `setTurntableStop(parada)` volta para a diagonal. Com
+   * `setGroundLabels(true)`, as casas da mesa presa (letras e números) aparecem na diagonal e de cima.
    */
   setTurntableStop?(stop: SceneTurntableStop | null): void
   zoom?(factor: number): void

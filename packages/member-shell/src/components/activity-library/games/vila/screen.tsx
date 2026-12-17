@@ -1,8 +1,7 @@
 'use client'
 import { lazy, Suspense, useEffect, useRef } from 'react'
 import { registerLessonMedia, requestLessonMediaFocus } from '../../../../lib/lesson-media-focus'
-import { trechosDaFala, useSceneVoice } from '../../../use-scene-voice'
-import { resolverVozesDaPlataforma, useVozDoZappyNaPlataforma } from '../../../voz-zappy-plataforma'
+import { useNarracaoZappy } from '../../../use-narracao-zappy'
 import type { VilaOptions } from './contract'
 
 export type { VilaProgress } from './contract'
@@ -17,10 +16,9 @@ const Game = lazy(async () => {
   function Screen(options: Options) {
     const element = useRef<HTMLDivElement>(null)
     const dialog = useRef<HTMLDialogElement>(null)
-    const voice = useSceneVoice()
-    const platform = useVozDoZappyNaPlataforma()
-    const latest = useRef({ voice, platform, options })
-    latest.current = { voice, platform, options }
+    const voice = useNarracaoZappy()
+    const latest = useRef({ voice, options })
+    latest.current = { voice, options }
     const { screen, game, level, locked, tier } = options
     useEffect(() => {
       const host = element.current
@@ -32,31 +30,11 @@ const Game = lazy(async () => {
         document.body.style.overflow = 'hidden'
       }
       const owner = Symbol('vila')
-      let request: AbortController | null = null
-      function stop() {
-        request?.abort()
-        request = null
-        latest.current.voice.parar()
-      }
+      const stop = () => latest.current.voice.parar()
       const release = registerLessonMedia(owner, stop, { tipo: 'fala' })
       function speak(texts: string[]) {
-        stop()
         void requestLessonMediaFocus(owner)
-        const { voice, platform } = latest.current
-        if (!platform) {
-          voice.falar(texts)
-          return
-        }
-        const { roteiros } = trechosDaFala(texts, undefined)
-        voice.prepararAudio()
-        const controller = new AbortController()
-        request = controller
-        void resolverVozesDaPlataforma(roteiros, controller.signal).then((files) => {
-          if (controller.signal.aborted) return
-          request = null
-          if (files) voice.tocarArquivos(files)
-          else voice.falar(texts)
-        })
+        latest.current.voice.falar(texts)
       }
       const destroy = mountVila(host, {
         ...latest.current.options,
@@ -68,7 +46,7 @@ const Game = lazy(async () => {
         onChange: (l, p) => latest.current.options.onChange?.(l, p),
         speak,
         stop,
-        speaking: () => !!request || latest.current.voice.falando,
+        speaking: () => latest.current.voice.carregando || latest.current.voice.falando,
       })
       return () => {
         destroy()

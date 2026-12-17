@@ -10,6 +10,7 @@ import {
   parseActivityManifestJson,
 } from '@sistemazero/core/activity-manifests'
 import cases from '../src/components/kids/construtor/matematica/casos.json'
+import intermediate from '../src/components/kids/construtor/matematica/intermediario.json'
 import {
   answerState,
   connect,
@@ -169,6 +170,60 @@ test('a licença e a revisão vêm do catálogo. Um erro e um acerto usam a mesm
       origin: { kind: 'family_library', libraryLicenseId: ids.license },
     })
     expect(commands[2]).toMatchObject({ expectedVersion: 5, withSupport: true })
+  } finally {
+    globalThis.fetch = before
+  }
+})
+
+test('ao reabrir o mapa, só o laboratório individual ativo da biblioteca volta como atalho', async () => {
+  const ids = PLAYER_IDS
+  const item = {
+    activityId: ids.activity,
+    title: cases[20]!.atividade,
+  } as ActivityCataloguePage['items'][number]
+  const card = {
+    activityId: ids.activity,
+    activityTitle: item.title,
+    libraryId: ids.library,
+    attemptId: ids.attempt,
+    updatedAt: new Date().toISOString(),
+    sharedSessionId: null,
+    state: 'in_progress',
+  }
+  const before = globalThis.fetch
+  let attempts: unknown[] = [card]
+  const calls = async (url: RequestInfo | URL) =>
+    String(url).endsWith('/bibliotecas')
+      ? Response.json({ attempts })
+      : Response.json({
+          libraryId: ids.library,
+          title: 'Matemática',
+          description: '',
+          libraryLicenseId: ids.license,
+        })
+  try {
+    globalThis.fetch = Object.assign(calls, { preconnect: before.preconnect })
+    const load = () => connect(ids.library, [item], new AbortController().signal)
+    expect([...(await load()).labs]).toEqual([[20, ids.attempt]])
+    attempts = [
+      { ...card, state: 'completed' },
+      { ...card, sharedSessionId: ids.profile },
+      { ...card, libraryId: ids.activity },
+    ]
+    expect((await load()).labs.size).toBe(0)
+
+    // Há quatro laboratórios com título igual. Só o ID da tentativa pessoal vale.
+    const titles = new Map(intermediate.map((c) => [c.id, c.atividade]))
+    const items = Array.from(titles, ([activityId, title]) => ({
+      activityId,
+      title,
+    })) as ActivityCataloguePage['items']
+    for (const index of [284, 285, 286, 288]) {
+      const entry = intermediate[index]!
+      attempts = [{ ...card, activityTitle: entry.atividade, activityId: entry.id }]
+      const session = await connect(ids.library, items, new AbortController().signal)
+      expect([...session.labs]).toEqual([[index, ids.attempt]])
+    }
   } finally {
     globalThis.fetch = before
   }

@@ -7,7 +7,7 @@ import { type ReactNode, useCallback, useEffect, useMemo, useRef, useState } fro
 import { registerLessonMedia, requestLessonMediaFocus } from '../lib/lesson-media-focus'
 import { EVENTO_DO_SOM, sonsLigados } from '../lib/scene-sons'
 import type { DialogueBlock } from '../lib/types'
-import { useSceneVoice } from './use-scene-voice'
+import { useNarracaoZappy } from './use-narracao-zappy'
 import { useZappyFala, ZappyFalaProvider } from './zappy-fala-context'
 
 /** A fala de um balão que não vem diretamente do conteúdo `dialogue` da aula. */
@@ -70,14 +70,14 @@ export function DialogueBlockView({
    */
   falarSozinho?: boolean
 }) {
-  const voz = useSceneVoice()
+  const voz = useNarracaoZappy()
   /**
    * A cena já é dona da fala quando usa este balão para vestir sua instrução. Nesse caso o estado
    * vem de fora, no mesmo instante em que o botão "Ouvir" inicia ou para o MP3. O balão não pode
    * pôr um provider vazio por cima dele: o mascote veria "modo livre" e o Rive ficaria em loop.
    *
    * Nos blocos `dialogue` normais não há provider ancestral; eles continuam criando e entregando
-   * seu próprio estado, a partir do `useSceneVoice` deste componente.
+   * seu próprio estado, a partir do `useNarracaoZappy` deste componente.
    */
   const falaDaCena = useZappyFala()
   const textos = speech?.texts ?? [content.text]
@@ -109,9 +109,12 @@ export function DialogueBlockView({
    * que o kids injeta enxerga isto). ⚠️ A dependência é `temFala`, e não `fila`: o `filaDeVoz`
    * devolve um array NOVO a cada render e o contexto mudaria de identidade em todos eles.
    */
-  const temFala =
-    Boolean(speech?.audioUrl) || fila !== null || (speech?.fallbackToBrowser === true && voz.temVoz)
-  const falando = tocandoArquivo || voz.falando
+  const temFala = voz.hospedada
+    ? voz.temVoz
+    : Boolean(speech?.audioUrl) ||
+      fila !== null ||
+      (speech?.fallbackToBrowser === true && voz.temVoz)
+  const falando = tocandoArquivo || voz.falando || voz.carregando
   const falaPropria = useMemo(() => ({ podeFalar: temFala, falando }), [falando, temFala])
   const cairParaFala = useCallback(() => {
     if (!arquivoPedido.current || arquivoFalhou.current) return
@@ -125,7 +128,7 @@ export function DialogueBlockView({
   // já pausa as outras mídias antes de o som entrar.
   const tocar = () => {
     void requestLessonMediaFocus(owner.current)
-    if (speech?.audioUrl) {
+    if (!voz.hospedada && speech?.audioUrl) {
       arquivoFalhou.current = false
       arquivoPedido.current = true
       const arquivo = audio.current
@@ -137,7 +140,7 @@ export function DialogueBlockView({
       void arquivo.play().catch(cairParaFala)
       return
     }
-    voz.falar(textos, vozes, roteiros)
+    voz.falar(textos, vozes, roteiros, speech?.audioUrl)
   }
   const tocarAgora = useRef(tocar)
   tocarAgora.current = tocar
@@ -190,7 +193,7 @@ export function DialogueBlockView({
             {content.text}
           </p>
         )}
-        {speech?.audioUrl ? (
+        {!voz.hospedada && speech?.audioUrl ? (
           <audio
             ref={audio}
             src={speech.audioUrl}
@@ -211,6 +214,9 @@ export function DialogueBlockView({
               src={`data:text/vtt;charset=utf-8,${encodeURIComponent(`WEBVTT\n\n00:00:00.000 --> 24:00:00.000\n${speech.captionsText ?? content.text}`)}`}
             />
           </audio>
+        ) : null}
+        {voz.indisponivel ? (
+          <span role="status">A voz do Zappy está indisponível. Tente ouvir de novo.</span>
         ) : null}
         {temFala ? (
           <Button

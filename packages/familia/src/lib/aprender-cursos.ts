@@ -401,7 +401,7 @@ function textoDoBloco(content: unknown): string | null {
 
 /**
  * O que o "Ouvir" lê na parte aberta: o título da parte e os textos dela (o texto corrido e as
- * falas), limpos para a voz do navegador (`textoFalado`). Sem texto, lista vazia (o botão some).
+ * falas), limpos para a voz do Zappy (`textoFalado`). Sem texto, lista vazia (o botão some).
  */
 export function textosDaParte(
   lesson: Pick<LessonDetailView, 'blocks' | 'sections' | 'title'>,

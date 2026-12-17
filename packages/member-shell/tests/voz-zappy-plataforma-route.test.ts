@@ -173,7 +173,16 @@ test('a equipe ouve; o adulto comum e a sessão vazia não', async () => {
   const adulto: SessionUser = { ...equipe, role: 'student' }
   expect((await setup({ user: adulto }).pedir(['Oi!'])).status).toBe(403)
   expect((await setup({ user: null }).pedir(['Oi!'])).status).toBe(401)
-  expect((await setup({ audience: 'adult' }).pedir(['Oi!'])).status).toBe(404)
+  expect((await setup({ audience: 'adult' }).pedir(['Oi!'])).status).toBe(403)
+  expect((await setup({ audience: 'adult', user: adulto }).pedir(['Oi!'])).status).toBe(200)
+  expect(
+    (
+      await setup({
+        audience: 'adult',
+        user: { ...adulto, activeProfile: CRIANCA.activeProfile },
+      }).pedir(['Oi!'])
+    ).status,
+  ).toBe(403)
 })
 
 test('semNomeDaCrianca: tira o nome com a vírgula e devolve igual o texto sem nome', () => {

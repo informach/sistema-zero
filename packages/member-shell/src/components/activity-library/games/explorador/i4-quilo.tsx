@@ -223,7 +223,7 @@ function BalancaGame({
   // As posições dos pesos: na mesa (fileiras centradas) ou empilhados no prato da direita.
   const pos: Record<number, { x: number; y: number; w: number; h: number }> = {}
   L.mesa.forEach((row, ri) => {
-    const fila = row.filter((i) => i < pesos.length)
+    const fila: number[] = row.filter((i) => i < pesos.length)
     const tw =
       fila.reduce<number>((a, i) => a + L.sz(pesos[i] ?? 100)[0], 0) +
       (fila.length - 1) * (L.mgap[ri] ?? 10)

@@ -20,25 +20,28 @@ export function quietGuardianInbox(tool: GuardianCreationTool, viewerId: string)
 }
 
 /**
- * O que o host do Kids dá às ferramentas da Faísca (proposta "Pinta e Molda para a Faísca",
- * 16/12/2026): o "Me ajuda" da barra e a tela cheia enquanto o editor está aberto.
+ * O que o host do Kids dá às ferramentas da Faísca e do Explorador (propostas "Pinta e Molda para
+ * a Faísca", 16/12/2026, e "para o Explorador", 17/12/2026): o "Me ajuda" da barra e a tela cheia
+ * enquanto o editor está aberto. As duas faixas têm tela própria no Pinta e no Molda.
  *
  * A tela cheia é a MESMA marca da tela de jogo da Faísca (`html[data-faisca-tela-cheia]`, regra em
  * `community-kids/src/app/faisca.css`): o menu lateral, a barra de cima e a de abas do celular saem.
- * Só com a faixa Faísca e o editor aberto (a galeria segue com o menu).
+ * Só nessas faixas e com o editor aberto (a galeria segue com o menu).
  */
 export function useFaiscaToolHost(band: AgeBand | null | undefined, editorOpen: boolean) {
   const faisca = band === 'faisca'
+  const explorador = band === 'explorador'
+  const telaPropria = faisca || explorador
   useEffect(() => {
-    if (!faisca || !editorOpen) return
+    if (!telaPropria || !editorOpen) return
     const raiz = document.documentElement
     raiz.setAttribute('data-faisca-tela-cheia', '')
     return () => raiz.removeAttribute('data-faisca-tela-cheia')
-  }, [faisca, editorOpen])
-  const helpLabel = kidsPlatformPresentation(faisca ? 'faisca' : null).helpLabel
+  }, [telaPropria, editorOpen])
+  const helpLabel = kidsPlatformPresentation(telaPropria ? (band ?? null) : null).helpLabel
   const askHelp = useMemo(
-    () => (faisca ? { href: '/como-fazer', label: helpLabel } : null),
-    [faisca, helpLabel],
+    () => (telaPropria ? { href: '/como-fazer', label: helpLabel } : null),
+    [telaPropria, helpLabel],
   )
-  return { faisca, askHelp }
+  return { faisca, explorador, askHelp }
 }

@@ -11,7 +11,14 @@
  * - Coluna da direita: a peça, Maior/Menor/Girar/Copiar, Tirar e as nove cores.
  *
  * Usa o MESMO `useSceneWorkshop` da oficina de sempre (um `run` = um desfazer) e o mesmo palco
- * (`useSceneViewport`); só a casca é outra. O Explorador e as outras faixas não passam por aqui.
+ * (`useSceneViewport`); só a casca é outra.
+ *
+ * ⭐ O Explorador (17/12/2026, prancha 3 do canvas do Explorador) usa ESTA oficina com
+ * `band="explorador"`, nunca uma cópia: a régua menor (`.mld-fx--explorador`), sete peças (mais
+ * Rampa e Anel), Refazer na barra, o Mexer e Olhar no alto do palco (Mesa, Frente, Lado e Cima;
+ * no Olhar as peças ficam paradas), o "Ver de 3 jeitos", as casas da mesa e a coluna com
+ * Mover | Tamanho | Girar, Copiar, Tirar e oito cores. Cada ação continua sendo UM desfazer. As
+ * outras faixas não passam por aqui.
  */
 import {
   type JSX,
@@ -24,7 +31,11 @@ import {
 } from 'react'
 import { useStore } from 'zustand'
 import { COPY } from '../../../../core/copy'
-import { FAISCA_SCENE_COPY, type FaiscaPieceId } from '../../../../core/faiscaSceneCopy'
+import {
+  EXPLORADOR_SCENE_COPY,
+  FAISCA_SCENE_COPY,
+  type FaiscaPieceId,
+} from '../../../../core/faiscaSceneCopy'
 import { triggerDownload } from '../../../../export/download'
 import {
   exportLoadedSceneForStudio,
@@ -41,6 +52,7 @@ import {
   scaleSceneNodesOnBase,
   sceneSettleOffset,
   settleSceneNodes,
+  stretchSceneNodes,
 } from '../../../../scene/placement'
 import type { EditorStore } from '../../../../state/editorStore'
 import type { SceneRecoveryController } from '../../../../state/sceneRecoveryController'
@@ -61,11 +73,28 @@ import { SceneSaveProtection } from '../SceneSaveProtection'
 import { SceneStorageNotice } from '../SceneStorageNotice'
 import { adjustScene } from '../sceneAdjustment'
 import { useSceneWorkshop } from '../useSceneWorkshop'
+import {
+  ExploradorLookBar,
+  ExploradorPieceColumn,
+  ExploradorTresJeitos,
+} from './ExploradorSceneParts'
+import {
+  EXPLORADOR_THICK_STEP,
+  type ExploradorJeito,
+  type ExploradorView,
+  exploradorLengthAxis,
+  exploradorLonger,
+  exploradorOnde,
+  exploradorShorter,
+  exploradorThumbnails,
+} from './exploradorScene'
 import { FaiscaFesta } from './FaiscaFesta'
 import { FaiscaIcon, FaiscaPieceDrawing } from './FaiscaIcons'
 import { FaiscaSceneBar } from './FaiscaSceneBar'
 import { FaiscaSceneStage } from './FaiscaSceneStage'
 import {
+  EXPLORADOR_COLORS,
+  EXPLORADOR_PIECES,
   FAISCA_COLORS,
   FAISCA_PIECES,
   FAISCA_SCALE_STEP,
@@ -78,8 +107,13 @@ import {
 } from './faiscaScene'
 
 const copy = FAISCA_SCENE_COPY
+const xcopy = EXPLORADOR_SCENE_COPY
+
+/** As faixas desta oficina; a escolha é do `SceneWorkshopHost` pela faixa, nunca pelo layout. */
+export type FaiscaSceneBand = 'faisca' | 'explorador'
 
 export function FaiscaSceneWorkshop({
+  band = 'faisca',
   editor,
   storage,
   recovery,
@@ -90,6 +124,8 @@ export function FaiscaSceneWorkshop({
   canResyncToStudio,
   listen,
 }: {
+  /** `explorador` = a tela do Explorador (17/12/2026); sem ela, a da Faísca de sempre. */
+  band?: FaiscaSceneBand
   editor: EditorStore<MoldaSceneDocument>
   storage?: SceneStorageObserver
   recovery?: SceneRecoveryController
@@ -101,10 +137,19 @@ export function FaiscaSceneWorkshop({
   /** O "Ouvir" da plataforma (`MoldaHostAdapter.renderPlatformListen`). */
   listen?: MoldaPlatformListen
 }): JSX.Element {
+  const explorador = band === 'explorador'
+  const pieces = explorador ? EXPLORADOR_PIECES : FAISCA_PIECES
+  const colors = explorador ? EXPLORADOR_COLORS : FAISCA_COLORS
   const workshop = useSceneWorkshop(editor)
   const { document, selected, run, setTool, tool } = workshop
   const [stop, setStop] = useState<SceneTurntableStop>(0)
-  const [phrase, setPhrase] = useState<string>(copy.say.hint)
+  const [phrase, setPhrase] = useState<string>(explorador ? xcopy.say.hint : copy.say.hint)
+  // O Explorador: Mexer ou Olhar, de onde olhar, o jeito de mexer e a carta dos 3 jeitos.
+  const [looking, setLooking] = useState(false)
+  const [view, setView] = useState<ExploradorView>('mesa')
+  const [jeito, setJeito] = useState<ExploradorJeito>('mover')
+  const [three, setThree] = useState(false)
+  const locked = explorador && looking
   const [party, setParty] = useState<string | null | false>(false)
   const [doneBusy, setDoneBusy] = useState(false)
   const [viewport, setViewport] = useState<SceneViewportPort | null>(null)
@@ -125,13 +170,15 @@ export function FaiscaSceneWorkshop({
   }, [tool, setTool])
   // O arrasto na mesa também assenta: ao soltar, a última prévia ganha a subida ou descida até o
   // apoio (ou o chão) e só então vira o commit. Continua UM gesto e UM desfazer.
-  const live = useRef({ workshop, selected })
-  live.current = { workshop, selected }
+  const live = useRef({ workshop, selected, locked })
+  live.current = { workshop, selected, locked }
   const lastDelta = useRef<AffineMatrix | null>(null)
   const transform = useMemo<SceneTransformActions>(
     () => ({
       begin: (intent) => {
         lastDelta.current = null
+        // No Olhar do Explorador as peças ficam paradas: o arrasto nem começa.
+        if (live.current.locked) return false
         return live.current.workshop.transform.begin(intent)
       },
       preview: (delta) => {
@@ -156,17 +203,25 @@ export function FaiscaSceneWorkshop({
     [editor],
   )
   const primary = workshop.primary?.kind === 'mesh' ? workshop.primary : undefined
-  const piece: FaiscaPieceId | null = faiscaPieceOf(document, primary?.id)
-  const pieceColor = faiscaColorOf(document, primary?.id)
+  const piece: FaiscaPieceId | null = faiscaPieceOf(document, primary?.id, pieces)
+  const pieceColor = faiscaColorOf(document, primary?.id, colors)
   const pieceSwatch = faiscaSwatchOf(document, primary?.id)
   const chosen = selected.length > 0
+  const onde = useMemo(
+    () => (explorador && selected.length ? exploradorOnde(document, selected) : null),
+    [explorador, document, selected],
+  )
+  const thumbs = useMemo(
+    () => (explorador && three ? exploradorThumbnails(document) : null),
+    [explorador, three, document],
+  )
 
   const say = (next: MoldaSceneDocument | null, text: string) => {
     if (next) setPhrase(text)
   }
   const add = useCallback(
     (index: number) => {
-      const entry = FAISCA_PIECES[index]!
+      const entry = pieces[index]!
       run((source) => {
         const next = addScenePrimitiveStacked(source, entry.kind, entry.label, selected)
         return patchScenePieceAppearance(next, next.nodes.at(-1)!.id, {
@@ -174,48 +229,115 @@ export function FaiscaSceneWorkshop({
         })
       }, 'created')
     },
-    [run, selected],
+    [run, selected, pieces],
   )
+  // No Olhar do Explorador nada muda: as peças estão paradas.
+  const editable = chosen && !locked
   const move = (arrow: FaiscaArrow) => {
-    if (!chosen) return
+    if (!editable) return
     const delta = identityMatrix()
     const [x, y, z] = faiscaArrowDelta(stop, arrow)
     delta[12] = x
     delta[13] = y
     delta[14] = z
-    say(
-      // Levar e assentar no MESMO comando: fora do apoio ela desce, em cima de outra ela sobe.
-      run((source) => settleSceneNodes(transformSceneNodes(source, selected, delta), selected)),
-      arrow === 'back' ? copy.say.back : arrow === 'front' ? copy.say.front : copy.say.side,
+    const before = explorador ? exploradorOnde(editor.getState().content, selected) : null
+    // Levar e assentar no MESMO comando: fora do apoio ela desce, em cima de outra ela sobe.
+    const next = run((source) =>
+      settleSceneNodes(transformSceneNodes(source, selected, delta), selected),
     )
+    if (!explorador) {
+      say(
+        next,
+        arrow === 'back' ? copy.say.back : arrow === 'front' ? copy.say.front : copy.say.side,
+      )
+      return
+    }
+    const after = next ? exploradorOnde(next, selected) : null
+    if (after)
+      setPhrase(
+        xcopy.say.moved(
+          after.casas.de,
+          after.apoio,
+          before !== null && before.apoio.kind !== 'chao' && after.apoio.kind === 'chao',
+        ),
+      )
   }
   const turn = (direction: -1 | 1) => {
     workshop.cancelGesture()
     setStop((before) => ((before + direction + 4) % 4) as SceneTurntableStop)
-    setPhrase(copy.say.turned)
+    setPhrase(explorador ? xcopy.say.turned : copy.say.turned)
   }
   const scale = (factor: number) => {
-    if (!chosen) return
+    if (!editable) return
     say(
       run((source) => scaleSceneNodesOnBase(source, selected, factor)),
-      factor > 1 ? copy.say.bigger(piece) : copy.say.smaller(piece),
+      explorador
+        ? factor > 1
+          ? xcopy.say.bigger
+          : xcopy.say.smaller
+        : factor > 1
+          ? copy.say.bigger(piece)
+          : copy.say.smaller(piece),
+    )
+  }
+  /** O Tamanho do Explorador numa direção só: comprimento (no chão) ou grossura (a altura). */
+  const stretch = (kind: 'longer' | 'shorter' | 'thicker' | 'thinner') => {
+    if (!editable) return
+    const place = exploradorOnde(editor.getState().content, selected)
+    if (!place) return
+    const thick = kind === 'thicker' || kind === 'thinner'
+    const axis = thick ? 1 : exploradorLengthAxis(place.bounds)
+    const size = place.bounds.max[axis] - place.bounds.min[axis]
+    const length =
+      kind === 'longer'
+        ? exploradorLonger(size)
+        : kind === 'shorter'
+          ? exploradorShorter(size)
+          : kind === 'thicker'
+            ? size * EXPLORADOR_THICK_STEP
+            : size / EXPLORADOR_THICK_STEP
+    say(
+      // Esticar e assentar no mesmo comando: comprida por cima de outra peça, ela sobe nela.
+      run((source) =>
+        settleSceneNodes(stretchSceneNodes(source, selected, axis, length), selected),
+      ),
+      xcopy.say[kind](piece),
     )
   }
   const rotate = () => {
-    if (chosen) run((source) => adjustScene(source, selected, 'rotate', [0, 90, 0]))
+    if (editable) run((source) => adjustScene(source, selected, 'rotate', [0, 90, 0]))
+  }
+  /** Girar do Explorador: um quarto de volta em pé (Y) ou deitar/levantar (X), já assentada. */
+  const spin = (angles: [number, number, number], text: string) => {
+    if (!editable) return
+    say(
+      run((source) => settleSceneNodes(adjustScene(source, selected, 'rotate', angles), selected)),
+      text,
+    )
   }
   const duplicate = () => {
-    if (chosen) run((source) => duplicateSceneNodesSettled(source, selected), 'created')
+    if (!editable) return
+    const before = new Set(editor.getState().content.nodes.map((node) => node.id))
+    const next = run((source) => duplicateSceneNodesSettled(source, selected), 'created')
+    if (!explorador || !next) return
+    const created = next.nodes.filter(
+      (node) => !before.has(node.id) && (node.parentId === null || before.has(node.parentId)),
+    )
+    const where = exploradorOnde(
+      next,
+      created.map((node) => node.id),
+    )
+    if (where) setPhrase(xcopy.say.copied(where.casas.de, where.apoio))
   }
   const remove = () => {
-    if (chosen)
+    if (editable)
       say(
         run((source) => deleteSceneNodes(source, selected), 'clear'),
-        copy.say.hint,
+        explorador ? xcopy.say.removed : copy.say.hint,
       )
   }
   const paint = (hex: string) => {
-    if (!chosen) return
+    if (!editable) return
     say(
       run((source) =>
         selected.reduce(
@@ -228,13 +350,48 @@ export function FaiscaSceneWorkshop({
           source,
         ),
       ),
-      copy.say.painted(piece),
+      explorador ? xcopy.say.painted(piece) : copy.say.painted(piece),
     )
   }
   const undo = () => {
     if (!editor.getState().canUndo) return
     workshop.undo()
-    setPhrase(copy.say.undone)
+    setPhrase(explorador ? xcopy.say.undone : copy.say.undone)
+  }
+  const redo = () => {
+    if (!editor.getState().canRedo) return
+    workshop.redo()
+    setPhrase(xcopy.say.redone)
+  }
+  /** Mexer (`false`) volta para a mesa parada com as peças soltas; Olhar (`true`) as prende. */
+  const changeMode = (next: boolean) => {
+    if (next === looking) return
+    workshop.cancelGesture()
+    setLooking(next)
+    if (!next) setView('mesa')
+    setPhrase(next ? xcopy.say.toLook : xcopy.say.toMove)
+  }
+  const pickView = (next: ExploradorView) => {
+    workshop.cancelGesture()
+    setView(next)
+    setPhrase(xcopy.say.view)
+  }
+  const pickJeito = (next: ExploradorJeito) => {
+    setJeito(next)
+    setPhrase(
+      next === 'mover'
+        ? xcopy.say.move(piece)
+        : next === 'tamanho'
+          ? xcopy.say.size
+          : xcopy.say.turn,
+    )
+  }
+  /** Tocar numa peça (Explorador): o Zappy diz onde ela está, com a casa e o apoio. */
+  const pick = (id: string | null, additive: boolean) => {
+    workshop.select(id, additive)
+    if (!id || additive) return
+    const where = exploradorOnde(editor.getState().content, [id])
+    if (where) setPhrase(xcopy.say.where(where.piece, where.casas, where.apoio))
   }
   function backup() {
     try {
@@ -278,10 +435,18 @@ export function FaiscaSceneWorkshop({
   function onKeyDown(event: KeyboardEvent<HTMLElement>) {
     if (event.defaultPrevented || isMoldaDialogOpen() || party !== false) return
     if (isTypingTarget(event.target)) return
-    if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === 'z' && !event.shiftKey) {
+    const key = event.key.toLowerCase()
+    if ((event.ctrlKey || event.metaKey) && key === 'z' && !event.shiftKey) {
       event.preventDefault()
       undo()
-    } else if ((event.key === 'Delete' || event.key === 'Backspace') && chosen) {
+    } else if (
+      explorador &&
+      (event.ctrlKey || event.metaKey) &&
+      ((key === 'z' && event.shiftKey) || key === 'y')
+    ) {
+      event.preventDefault()
+      redo()
+    } else if ((event.key === 'Delete' || event.key === 'Backspace') && editable) {
       event.preventDefault()
       remove()
     }
@@ -291,9 +456,10 @@ export function FaiscaSceneWorkshop({
     <section
       aria-label={document.name}
       data-molda-theme={theme}
-      data-mld-faisca=""
+      data-mld-faisca={explorador ? undefined : ''}
+      data-mld-explorador={explorador ? '' : undefined}
       onKeyDown={onKeyDown}
-      className="mld-fx"
+      className={explorador ? 'mld-fx mld-fx--explorador' : 'mld-fx'}
     >
       <FaiscaSceneBar
         editor={editor}
@@ -304,6 +470,7 @@ export function FaiscaSceneWorkshop({
         cancelPreview={workshop.cancelGesture}
         requestTransition={workshop.requestTransition}
         onUndo={undo}
+        onRedo={explorador ? redo : undefined}
         onDone={() => void done()}
         doneBusy={doneBusy}
       />
@@ -311,10 +478,16 @@ export function FaiscaSceneWorkshop({
       {storage && <SceneStorageNotice observer={storage} />}
       <div className="mld-fx-body">
         <nav aria-label={copy.rail} className="mld-fx-rail">
-          {FAISCA_PIECES.map((entry, index) => (
-            <button key={entry.id} type="button" className="mld-fx-inst" onClick={() => add(index)}>
+          {pieces.map((entry, index) => (
+            <button
+              key={entry.id}
+              type="button"
+              className="mld-fx-inst"
+              disabled={locked}
+              onClick={() => add(index)}
+            >
               <span className="mld-fx-lad" style={{ background: entry.tile }}>
-                <FaiscaPieceDrawing piece={entry.id} />
+                <FaiscaPieceDrawing piece={entry.id} size={explorador ? 24 : 34} />
               </span>
               {entry.label}
             </button>
@@ -330,71 +503,124 @@ export function FaiscaSceneWorkshop({
           onViewport={setViewport}
           onTurn={turn}
           onMove={move}
+          {...(explorador
+            ? {
+                band,
+                view,
+                locked,
+                onSelect: pick,
+                label: xcopy.stage[view],
+                top: (
+                  <ExploradorLookBar
+                    looking={looking}
+                    view={view}
+                    three={three}
+                    onMode={changeMode}
+                    onView={pickView}
+                    onTurn={() => turn(1)}
+                    onThree={() => setThree((before) => !before)}
+                  />
+                ),
+                overlay: thumbs ? <ExploradorTresJeitos thumbs={thumbs} /> : null,
+              }
+            : {})}
         />
-        <aside aria-label={copy.piece.region} className="mld-fx-side">
-          <div className="mld-fx-piece">
-            <span className="mld-fx-piece__tile" aria-hidden="true">
-              <span
-                className="mld-fx-piece__swatch"
-                style={{ background: pieceSwatch ?? (primary ? '#C4D5EA' : 'transparent') }}
-              />
-            </span>
-            <h2 className="mld-fx-piece__name">
-              {primary ? copy.pieceTitle(piece) : copy.noPiece}
-            </h2>
-          </div>
-          <div className="mld-fx-actions">
-            <button
-              type="button"
-              className="mld-fx-acao"
-              disabled={!chosen}
-              onClick={() => scale(FAISCA_SCALE_STEP)}
-            >
-              <FaiscaIcon.bigger />
-              {copy.piece.bigger}
-            </button>
-            <button
-              type="button"
-              className="mld-fx-acao"
-              disabled={!chosen}
-              onClick={() => scale(1 / FAISCA_SCALE_STEP)}
-            >
-              <FaiscaIcon.smaller />
-              {copy.piece.smaller}
-            </button>
-            <button type="button" className="mld-fx-acao" disabled={!chosen} onClick={rotate}>
-              <FaiscaIcon.rotate />
-              {copy.piece.rotate}
-            </button>
-            <button type="button" className="mld-fx-acao" disabled={!chosen} onClick={duplicate}>
-              <FaiscaIcon.copy />
-              {copy.piece.copy}
-            </button>
-          </div>
-          <button
-            type="button"
-            className="mld-fx-acao mld-fx-acao--tirar"
-            disabled={!chosen}
-            onClick={remove}
-          >
-            <FaiscaIcon.remove />
-            {copy.piece.remove}
-          </button>
-          <fieldset aria-label={copy.colors} className="mld-fx-cores">
-            {FAISCA_COLORS.map((color) => (
+        {explorador ? (
+          <ExploradorPieceColumn
+            region={copy.piece.region}
+            title={primary ? copy.pieceTitle(piece) : copy.noPiece}
+            swatch={pieceSwatch ?? (primary ? '#C4D5EA' : null)}
+            onde={onde ? xcopy.onde(onde.casas, onde.apoio) : null}
+            casa={onde?.casas.de ?? null}
+            chosen={chosen}
+            locked={locked}
+            jeito={jeito}
+            colors={colors}
+            color={pieceColor}
+            colorsLabel={copy.colors}
+            actions={{
+              jeito: pickJeito,
+              move,
+              bigger: () => scale(FAISCA_SCALE_STEP),
+              smaller: () => scale(1 / FAISCA_SCALE_STEP),
+              longer: () => stretch('longer'),
+              shorter: () => stretch('shorter'),
+              thicker: () => stretch('thicker'),
+              thinner: () => stretch('thinner'),
+              turn: (direction) => spin([0, 90 * direction, 0], xcopy.say.quarter),
+              lay: () => spin([90, 0, 0], xcopy.say.laid),
+              stand: () => spin([-90, 0, 0], xcopy.say.stood),
+              copy: duplicate,
+              remove,
+              paint,
+            }}
+          />
+        ) : (
+          <aside aria-label={copy.piece.region} className="mld-fx-side">
+            <div className="mld-fx-piece">
+              <span className="mld-fx-piece__tile" aria-hidden="true">
+                <span
+                  className="mld-fx-piece__swatch"
+                  style={{ background: pieceSwatch ?? (primary ? '#C4D5EA' : 'transparent') }}
+                />
+              </span>
+              <h2 className="mld-fx-piece__name">
+                {primary ? copy.pieceTitle(piece) : copy.noPiece}
+              </h2>
+            </div>
+            <div className="mld-fx-actions">
               <button
-                key={color.hex}
                 type="button"
-                aria-label={color.name}
-                aria-pressed={pieceColor === color.hex}
+                className="mld-fx-acao"
                 disabled={!chosen}
-                className="mld-fx-cor"
-                style={{ background: color.hex }}
-                onClick={() => paint(color.hex)}
-              />
-            ))}
-          </fieldset>
-        </aside>
+                onClick={() => scale(FAISCA_SCALE_STEP)}
+              >
+                <FaiscaIcon.bigger />
+                {copy.piece.bigger}
+              </button>
+              <button
+                type="button"
+                className="mld-fx-acao"
+                disabled={!chosen}
+                onClick={() => scale(1 / FAISCA_SCALE_STEP)}
+              >
+                <FaiscaIcon.smaller />
+                {copy.piece.smaller}
+              </button>
+              <button type="button" className="mld-fx-acao" disabled={!chosen} onClick={rotate}>
+                <FaiscaIcon.rotate />
+                {copy.piece.rotate}
+              </button>
+              <button type="button" className="mld-fx-acao" disabled={!chosen} onClick={duplicate}>
+                <FaiscaIcon.copy />
+                {copy.piece.copy}
+              </button>
+            </div>
+            <button
+              type="button"
+              className="mld-fx-acao mld-fx-acao--tirar"
+              disabled={!chosen}
+              onClick={remove}
+            >
+              <FaiscaIcon.remove />
+              {copy.piece.remove}
+            </button>
+            <fieldset aria-label={copy.colors} className="mld-fx-cores">
+              {FAISCA_COLORS.map((color) => (
+                <button
+                  key={color.hex}
+                  type="button"
+                  aria-label={color.name}
+                  aria-pressed={pieceColor === color.hex}
+                  disabled={!chosen}
+                  className="mld-fx-cor"
+                  style={{ background: color.hex }}
+                  onClick={() => paint(color.hex)}
+                />
+              ))}
+            </fieldset>
+          </aside>
+        )}
       </div>
       {party !== false ? (
         <FaiscaFesta

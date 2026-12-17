@@ -193,3 +193,65 @@ test('arrastar a peça escolhida a leva pelo chão da mesa, de bloco em bloco, c
     f.close()
   }
 })
+
+test('Olhar do Explorador: Frente/Lado/Cima olham a mesma mesa presa, e a parada volta à diagonal', () => {
+  const f = setup()
+  try {
+    f.viewport.setGroundLabels(true)
+    f.viewport.setTurntableStop(0)
+    f.tick()
+    const named = (name: string) => f.scene!.getObjectByName(name)
+    const look = () => {
+      const direction = new Vector3()
+      f.camera!.getWorldDirection(direction)
+      return direction.negate()
+    }
+    const labels = () =>
+      [...f.canvas.parentElement!.querySelectorAll('.mld-ground-casas > span')].map(
+        (span) => span.textContent,
+      )
+    const casas = () => f.canvas.parentElement!.querySelector('.mld-ground-casas')!
+    // Na diagonal, as casas da mesa: letras A–E e números 1–5.
+    expect(casas().hasAttribute('data-mesa')).toBe(true)
+    expect(labels().sort()).toEqual(['1', '2', '3', '4', '5', 'A', 'B', 'C', 'D', 'E'])
+    for (const [view, direction] of [
+      ['front', [0, 0, 1]],
+      ['right', [1, 0, 0]],
+      ['top', [0, 1, 0]],
+    ] as const) {
+      f.viewport.setView(view)
+      f.tick()
+      expect(look().distanceTo(new Vector3(...direction))).toBeLessThan(1e-9)
+      // Ainda a mesa presa: a mesa à vista, sem grade e sem aproximar com a roda.
+      expect(named('molda-turntable-table')?.visible).toBe(true)
+      expect(named('molda-ground-grid')?.visible).toBe(false)
+      const zoom = f.camera!.zoom
+      f.canvas.dispatchEvent(
+        new WheelEvent('wheel', { deltaY: -400, bubbles: true, cancelable: true }),
+      )
+      f.tick()
+      expect(f.camera!.zoom).toBe(zoom)
+      // De frente e de lado o chão é uma linha: sem rótulos; de cima, as casas de novo.
+      expect(labels().length > 0).toBe(view === 'top')
+    }
+    // A MESMA parada devolve a diagonal.
+    f.viewport.setTurntableStop(0)
+    f.tick()
+    expect(look().distanceTo(new Vector3(...turntableDirection(0)))).toBeLessThan(1e-9)
+    expect(labels().length).toBe(10)
+  } finally {
+    f.close()
+  }
+})
+
+test('sem os rótulos pedidos (Faísca), a mesa presa não mostra casas', () => {
+  const f = setup()
+  try {
+    f.viewport.setGroundLabels(false)
+    f.viewport.setTurntableStop(0)
+    f.tick()
+    expect(f.canvas.parentElement!.querySelectorAll('.mld-ground-casas > span').length).toBe(0)
+  } finally {
+    f.close()
+  }
+})

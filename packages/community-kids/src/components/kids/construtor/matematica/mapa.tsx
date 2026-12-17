@@ -1,5 +1,6 @@
 'use client'
 import type { ActivityCataloguePage } from '@sistemazero/core/activity-attempts'
+import { useNarracaoZappy } from '@sistemazero/member-shell/components/use-narracao-zappy'
 import { useRouter } from 'next/navigation'
 import { type ReactNode, useEffect, useRef, useState } from 'react'
 import { KidsAccessUnavailable } from '@/components/kids/kids-access-unavailable'
@@ -20,6 +21,8 @@ export function ConstructorMap({
 }) {
   const middle = isIntermediate(items)
   const router = useRouter()
+  const { falar, parar, hospedada, temVoz } = useNarracaoZappy()
+  const narracao = hospedada && temVoz
   const frame = useRef<HTMLIFrameElement>(null)
   const [failure, fail] = useState(false)
   const [retry, reload] = useState(0)
@@ -44,9 +47,20 @@ export function ConstructorMap({
         stored = false
       }
       let busy = false
-      const labs = new Map<number, string>()
+      const labs = session.labs
       channel.port1.onmessage = async ({ data }) => {
         if (signal.aborted || !data) return
+        // Porta privada do documento local, apenas instruções e alternativas
+        // editoriais. O iframe nunca recebe credenciais ou a sessão da criança.
+        if (data.type === 'narrate') {
+          if (narracao && typeof data.text === 'string' && data.text.length <= 2000)
+            falar([data.text])
+          return
+        }
+        if (data.type === 'stopNarration') {
+          parar()
+          return
+        }
         if (data.type === 'save') {
           try {
             localStorage.setItem(key, JSON.stringify(data.book))
@@ -85,9 +99,11 @@ export function ConstructorMap({
       node.onload = () => {
         if (signal.aborted) return
         node.onload = null
-        node.contentWindow?.postMessage({ progress, stored, completed: session.completed }, '*', [
-          channel.port2,
-        ])
+        node.contentWindow?.postMessage(
+          { progress, stored, narracao, completed: session.completed, labs: [...labs.keys()] },
+          '*',
+          [channel.port2],
+        )
       }
       node.srcdoc = markup
     }
@@ -96,11 +112,12 @@ export function ConstructorMap({
     })
     return () => {
       controller.abort()
+      parar()
       host.onload = null
       channel.port1.close()
       channel.port2.close()
     }
-  }, [items, library, subject, retry, router, middle])
+  }, [items, library, subject, retry, router, middle, falar, parar, narracao])
   if (failure)
     return (
       <KidsAccessUnavailable

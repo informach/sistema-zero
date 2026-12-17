@@ -30,7 +30,7 @@ export function SchoolOnlyHome({
         kicker={dataDoDia(now)}
         title={title}
         lead={lead}
-        ouvir={[title, lead]}
+        ouvir={[queBomTeVer(null), only ? 'Olha como foi a semana da criança na escola.' : lead]}
         actions={<span className="sz-tag sz-tag-ok">Acesso pela escola</span>}
       />
       <PageBody className="gap-6 max-md:gap-4 max-md:pt-5">

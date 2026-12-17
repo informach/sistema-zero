@@ -54,7 +54,7 @@ function DeviceListen({ text }: { text: string }): JSX.Element | null {
       }}
     >
       <FaiscaIcon.speaker />
-      {FAISCA_SCENE_COPY.listen}
+      <span className="mld-fx-ouvir__rotulo">{FAISCA_SCENE_COPY.listen}</span>
     </button>
   )
 }

@@ -3,46 +3,33 @@ import type { JSX } from 'react'
 import { useCallback, useEffect, useId, useState } from 'react'
 import { type AssemblerEntry, assemblerEntries, setAssemblerValue } from '../../blockly/assembler'
 import { onBlockMetadataChange } from '../../blockly/authoring'
+import { speak, speechAvailable } from '../../core/deviceSpeech'
 
 /**
  * MONTADOR POR CARTÕES (atividade guiada): para cada campo que a professora marcou ("Mostrar no
  * montador"), cartões grandes para escolher sem arrastar bloco. Tocar no cartão muda o campo do
- * bloco ali do lado (mesmo travado), e o bloco muda na hora. Cada cartão tem "Ouvir" (voz do
- * navegador, em português) para quem ainda está aprendendo a ler.
+ * bloco ali do lado (mesmo travado), e o bloco muda na hora. Cada cartão tem "Ouvir" para quem ainda está aprendendo a ler.
  *
  * Fica ao lado da paleta (340 px) ou, na tela estreita, numa faixa acima dos blocos. Some quando
  * não há nada marcado.
  */
 
-function speechAvailable(): boolean {
-  return (
-    typeof window !== 'undefined' &&
-    !!window.speechSynthesis &&
-    typeof window.SpeechSynthesisUtterance === 'function'
-  )
-}
-
-function speak(text: string): void {
-  if (!speechAvailable() || !text.trim()) return
-  try {
-    window.speechSynthesis.cancel()
-    const utterance = new window.SpeechSynthesisUtterance(text)
-    utterance.lang = 'pt-BR'
-    utterance.rate = 0.95
-    window.speechSynthesis.speak(utterance)
-  } catch {
-    // Voz indisponível no aparelho: o cartão continua funcionando sem ela.
-  }
-}
-
-function ListenButton({ text, label }: { text: string; label: string }): JSX.Element | null {
+function ListenButton({
+  text,
+  label,
+  fixa = false,
+}: {
+  text: string
+  label: string
+  fixa?: boolean
+}): JSX.Element | null {
   if (!speechAvailable()) return null
   return (
     <button
       type="button"
       aria-label={label}
       title={label}
-      onClick={() => speak(text)}
+      onClick={() => speak(text, { fixa })}
       className="shrink-0 rounded-full border-2 border-sz-border bg-sz-bg px-2.5 py-1 font-semibold text-sz-fg text-xs hover:border-sz-accent focus-visible:outline-2 focus-visible:outline-sz-focus"
     >
       🔊 Ouvir
@@ -84,7 +71,11 @@ function ChoiceCards({ entry, strip, readOnly, onChoose }: CardProps): JSX.Eleme
               ) : null}
               <span>{option.label}</span>
             </button>
-            <ListenButton text={option.label} label={`Ouvir: ${option.label}`} />
+            <ListenButton
+              fixa={option.fixa === true}
+              text={option.label}
+              label={`Ouvir: ${option.label}`}
+            />
           </div>
         )
       })}
@@ -129,7 +120,7 @@ function NumberCard({ entry, readOnly, onChoose }: CardProps): JSX.Element {
       >
         +
       </button>
-      <ListenButton text={`${entry.title}: ${entry.value}`} label={`Ouvir: ${entry.title}`} />
+      <ListenButton fixa text={`${entry.title}: ${entry.value}`} label={`Ouvir: ${entry.title}`} />
     </div>
   )
 }
@@ -172,7 +163,7 @@ function AssemblerGroup(props: CardProps): JSX.Element {
         <h3 id={titleId} className="font-bold text-base text-sz-fg">
           {entry.title}
         </h3>
-        <ListenButton text={entry.title} label={`Ouvir: ${entry.title}`} />
+        <ListenButton fixa text={entry.title} label={`Ouvir: ${entry.title}`} />
       </div>
       {entry.kind === 'choice' ? (
         <ChoiceCards {...props} />

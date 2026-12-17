@@ -358,6 +358,81 @@ export function settleSceneNodes(
   return dy ? offset(document, ids, [0, dy, 0]) : document
 }
 
+/**
+ * Onde a escolha está pousada (o "Onde está" do Explorador, 17/12/2026): os limites de verdade
+ * (o telhado pela base real), se a base está no chão e quais peças visíveis estão logo embaixo,
+ * com o topo encostado na base dela e a pegada por baixo. `null` sem nada visível para medir.
+ */
+export function sceneRestingPlace(
+  document: MoldaSceneDocument,
+  ids: readonly string[],
+): { bounds: Bounds; ground: boolean; supports: string[] } | null {
+  const selected = sceneCommandSelection(document, ids)
+  const own = trueBounds(selected.index, selected.covered)
+  if (!own) return null
+  const flags = evaluateSceneNodeFlags(selected.index.scene)
+  const supports: string[] = []
+  for (const node of selected.index.scene.nodes.values()) {
+    if (node.kind !== 'mesh' || selected.covered.has(node.id) || flags.get(node.id)?.hidden)
+      continue
+    const other = trueBounds(selected.index, new Set([node.id]))
+    if (
+      other &&
+      Math.abs(other.max[1] - own.min[1]) < 1e-6 &&
+      other.min[0] < own.max[0] - SETTLE_EPSILON &&
+      other.max[0] > own.min[0] + SETTLE_EPSILON &&
+      other.min[2] < own.max[2] - SETTLE_EPSILON &&
+      other.max[2] > own.min[2] + SETTLE_EPSILON
+    )
+      supports.push(node.id)
+  }
+  return { bounds: own, ground: Math.abs(own.min[1]) < 1e-6, supports }
+}
+
+/**
+ * Os limites de verdade de cada peça visível (as miniaturas do "Ver de 3 jeitos" do Explorador):
+ * o mesmo `trueBounds` de pousar e assentar, peça por peça, na ordem do documento.
+ */
+export function scenePieceBounds(
+  document: MoldaSceneDocument,
+): Array<{ id: string; bounds: Bounds }> {
+  const index = indexSceneDocument(document)
+  const flags = evaluateSceneNodeFlags(index.scene)
+  const out: Array<{ id: string; bounds: Bounds }> = []
+  for (const node of document.nodes) {
+    if (node.kind !== 'mesh' || flags.get(node.id)?.hidden) continue
+    const bounds = trueBounds(index, new Set([node.id]))
+    if (bounds) out.push({ id: node.id, bounds })
+  }
+  return out
+}
+
+/**
+ * Esticar ou encolher a escolha numa direção só do mundo (o Tamanho do Explorador: mais comprida
+ * ou curta, mais grossa ou fina) até `length`, com a ponta MENOR parada. Na altura é a base (quem
+ * está num apoio continua encostado nele); no chão a peça cresce para +x ou +z, de casa em casa,
+ * como a prancha do canvas. Medida pelos limites de verdade (`trueBounds`).
+ */
+export function stretchSceneNodes(
+  document: MoldaSceneDocument,
+  ids: readonly string[],
+  axis: 0 | 1 | 2,
+  length: number,
+): MoldaSceneDocument {
+  requireScene(Number.isFinite(length) && length > 0, 'scale', 'Use um tamanho maior que zero.')
+  const selected = sceneCommandSelection(document, ids)
+  requireEditableScene(selected)
+  const bounds = trueBounds(selected.index, selected.covered)
+  requireScene(bounds, 'selection', 'Escolha uma peça.')
+  const size = bounds.max[axis] - bounds.min[axis]
+  requireScene(size > SETTLE_EPSILON, 'scale', 'Essa peça não tem tamanho nessa direção.')
+  const factor = length / size
+  const delta = identityMatrix()
+  delta[axis * 5] = factor
+  delta[12 + axis] = bounds.min[axis] * (1 - factor)
+  return transformSceneNodes(document, ids, delta)
+}
+
 /** O Copiar da Faísca: a cópia ao lado da original, já assentada onde caiu. */
 export function duplicateSceneNodesSettled(
   document: MoldaSceneDocument,

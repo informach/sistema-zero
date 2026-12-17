@@ -348,13 +348,9 @@ export function MoldaClient({
       presentation,
       presentationControls,
       // O "Ouvir" da tela da Faísca: a voz do Zappy (ElevenLabs) nas frases fixas da oficina.
-      ...(audience === 'kids'
-        ? {
-            renderPlatformListen: ({ textos, rotulo }) => (
-              <ZappyOuvirButton textos={textos} {...(rotulo ? { rotulo } : {})} />
-            ),
-          }
-        : {}),
+      renderPlatformListen: ({ textos, rotulo }) => (
+        <ZappyOuvirButton textos={textos} {...(rotulo ? { rotulo } : {})} />
+      ),
       ...(paletteLibrary ? { paletteLibrary } : {}),
       ...(guardianInbox ? { guardianInbox } : {}),
       studioOwned: studioAvailable,
@@ -406,7 +402,6 @@ export function MoldaClient({
     // ⚠️ `theme` saiu do dep array: ele virou constante quando o tema escuro deixou de existir
     // nesta plataforma (o hook que o calculava era código morto).
     [
-      audience,
       guardianInbox,
       studioAvailable,
       presentation,

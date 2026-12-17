@@ -341,5 +341,14 @@ export async function connect(library: string, items: readonly Item[], signal: A
     }
     return { passed, feedback: result?.feedback, lab: state.kind === 'lab' ? id : undefined }
   }
-  return { completed: [...completed], submit }
+  // A montagem local guarda o caso resolvido. Só o histórico desta sessão
+  // autoriza voltar a uma tentativa individual ainda aberta.
+  const labs = new Map<number, string>()
+  cases.forEach((c, index) => {
+    if (c.tipo !== 'lab') return
+    const item = catalog.get(keys[index] ?? '')
+    const id = item && opened.get(item.activityId)
+    if (id) labs.set(index, id)
+  })
+  return { completed: [...completed], labs, submit }
 }
