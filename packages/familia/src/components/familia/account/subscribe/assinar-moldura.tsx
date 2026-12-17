@@ -7,14 +7,14 @@ export function AssinarMoldura({ volta, children }: { volta: string; children: R
   return (
     <>
       <header className="border-b border-border bg-card">
-        <div className="flex w-full items-center justify-between gap-4 px-4 py-3 sm:px-10">
+        <div className="flex w-full flex-wrap items-center justify-between gap-x-4 gap-y-1 px-4 py-3 sm:px-10">
           <SystemLogo
             system="familia"
             surface="claro"
             priority
             className="w-[9rem] sm:w-[13.5rem]"
           />
-          <Link prefetch={false} href={volta} className="sz-btn-quiet min-h-11">
+          <Link prefetch={false} href={volta} className="sz-btn-quiet ml-auto min-h-11">
             <ArrowLeft aria-hidden className="size-4" />
             <span>Voltar sem assinar</span>
           </Link>
