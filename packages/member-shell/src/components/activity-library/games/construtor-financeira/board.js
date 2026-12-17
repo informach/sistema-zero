@@ -1,4 +1,6 @@
 import {
+  advancedDemos,
+  advancedGames,
   constructorDemos as basicDemos,
   constructorGames as basicGames,
   intermediateDemos,
@@ -6,6 +8,7 @@ import {
 } from '@sistemazero/core/activity-games/construtor-financas'
 import images from '../vila/art.json'
 import IC from '../vila/icons.json'
+import { advancedBoard, advancedModel, advancedStyles } from './avancado'
 import {
   extraArt,
   extraStyles,
@@ -155,9 +158,10 @@ function calculate(n, m, v, s) {
 
 /** @param {HTMLElement} element @param {import('./screen').FinanceHost} host */
 export function mountFinance(element, host) {
-  const intermediate = host.tier === 'intermediario'
-  const games = intermediate ? intermediateGames : basicGames
-  const demoLines = intermediate ? intermediateDemos : basicDemos
+  const advanced = host.tier === 'avancado'
+  const intermediate = advanced || host.tier === 'intermediario'
+  const games = advanced ? advancedGames : intermediate ? intermediateGames : basicGames
+  const demoLines = advanced ? advancedDemos : intermediate ? intermediateDemos : basicDemos
   const DATA = games.map((g) => [g.title, g.img])
   const scenes = games.map((g) => g.scenes)
   const life = new AbortController()
@@ -166,6 +170,7 @@ export function mountFinance(element, host) {
     '<style>' +
     styles +
     (intermediate ? extraStyles : '') +
+    (advanced ? advancedStyles : '') +
     '</style><div id="surface"><main id="trail" hidden></main><main id="play" hidden></main><dialog id="library"></dialog><div id="notice" role="status" hidden></div></div>'
   const frame = root.getElementById('surface')
   const field = host.screen === 'field'
@@ -248,7 +253,9 @@ export function mountFinance(element, host) {
   const $ = (id) => root.getElementById(id),
     ico = (k) => IC[k].replace('<svg', '<svg aria-hidden="true"'),
     pic = (k, cl = '') => `<img alt="" draggable="false" class="pic ${cl}" src="${ART[k]}">`
-  const band = 'Educação Financeira · Construtor · ' + (intermediate ? 'Intermediário' : 'Básico')
+  const band =
+    'Educação Financeira · Construtor · ' +
+    (advanced ? 'Avançado' : intermediate ? 'Intermediário' : 'Básico')
   const groups = [
     [1, 5, 'Dinheiro e escolhas'],
     [6, 5, 'Metas e cálculos'],
@@ -262,7 +269,7 @@ export function mountFinance(element, host) {
     [39, 6, 'Laboratórios'],
   ]
   const pages = ['Dia a dia', 'Investigações'],
-    levels = ['Explorar', 'Comparar', 'Resolver']
+    levels = advanced ? ['Montar', 'Investigar', 'Explicar'] : ['Explorar', 'Comparar', 'Resolver']
   const btn = (act, body, cls = '', other = '') =>
     `<button type="button" data-do="${act}" class="${cls}" ${other}>${body}</button>`
   const title = (t) => `title="${t}" aria-label="${t}"`,
@@ -394,7 +401,11 @@ export function mountFinance(element, host) {
     n = j
     tab = n > 22 ? 1 : 0
     r = i ?? resume(n)
-    m = intermediate ? intermediateModel(games[n - 1].rounds[r]) : model(n, r)
+    m = advanced
+      ? advancedModel(games[n - 1].rounds[r], n, r)
+      : intermediate
+        ? intermediateModel(games[n - 1].rounds[r])
+        : model(n, r)
     frame.dataset.theme = jump(n)
     $('trail').hidden = true
     $('play').hidden = false
@@ -413,7 +424,9 @@ export function mountFinance(element, host) {
         tone = 'ok'
       } else if (p.proving) {
         phase = 'why'
-        msg = 'A montagem deu certo! Agora escolha a explicação.'
+        msg = advanced
+          ? 'Você conferiu o caso. Agora, o que muda?'
+          : 'A montagem deu certo! Agora escolha a explicação.'
         tone = 'ok'
       }
     }
@@ -448,7 +461,7 @@ export function mountFinance(element, host) {
       .join('')}</div>`
   function bench() {
     if (intermediate)
-      return intermediateBoard({
+      return (advanced ? advancedBoard : intermediateBoard)({
         m,
         n,
         r,
@@ -696,7 +709,33 @@ export function mountFinance(element, host) {
   function reasons() {
     return m.proof
   }
+  function summary() {
+    return (
+      '<div class="recap"><div>' +
+      pic(DATA[n - 1][1]) +
+      '<b>Antes</b></div><p>' +
+      m.q +
+      '</p><div>' +
+      pic('graph') +
+      '<b>O que mudou?</b></div><p>' +
+      m.ask +
+      '</p></div>'
+    )
+  }
   function evidence() {
+    if (advanced) {
+      const facts = m.kind === 'review' ? m.visual.items.filter((_, i) => S[i]) : scenes[n - 1]
+      return (
+        '<div class="evidenceFile"><div>' +
+        pic(DATA[n - 1][1]) +
+        '<strong>O caso que você conferiu</strong></div><p>' +
+        m.q +
+        '</p>' +
+        facts.map((t) => '<b>' + ico('Check') + t + '</b>').join('') +
+        '</div>'
+      )
+    }
+
     const [a, cap, b, cap2] = scenes[n - 1]
     return `<div class="evidence">${[
       [a, cap],
@@ -719,19 +758,22 @@ export function mountFinance(element, host) {
  <div id="progress"><div class="stars">${range3.map((i) => (i ? '<i></i>' : '') + btn('level:' + i, ico('Star'), (won(n, i) ? 'won ' : '') + (i === r ? 'current' : ''), title('Estrela ' + (i + 1) + ' · ' + levels[i] + (won(n, i) ? ' · conquistada' : '')) + (i === r ? ' aria-current="step"' : ''))).join('')}</div></div>
  ${btn('adult', ico('Users'), '', title('Para a família') + ' id="adultButton"')}${btn('listen', ico('Volume2') + '<span>Ouvir</span>', '', title('Ouvir a atividade') + ' id="audio"')}</div>
  <div class="talk">${btn('prompt', pic(wonNow ? 'zwin' : tone === 'warn' ? 'zlook' : 'ztalk'), '', title('Ouvir a missão'))}<div id="speech" class="${tone}" aria-live="off"><span>${escapeText(text)}</span>${btn('voice', ico('Volume2'), '', title('Ouvir o Zappy') + ' id="readagain"')}</div></div>
- <article><div id="inside"><div id="work" data-phase="${phase}" ${!isWhy && (wonNow || demo) ? 'inert' : ''}>${isWhy ? evidence() : board}</div>
+ <article><div id="inside"><div id="work" data-phase="${phase}" ${!isWhy && (wonNow || demo) ? 'inert' : ''}>${isWhy ? evidence() : advanced && wonNow && r === 2 ? summary() : board}</div>
  <div class="side"><div class="meta">${demo ? 'Exemplo · ' + (stage + 1) + ' de 4' : wonNow ? '★ Estrela conquistada' : isWhy ? 'E se mudar?' : r + 1 + ' de 3 · ' + levels[r]}${!demo && !wonNow && !isWhy ? btn('demo', ico('Play') + ' Ver exemplo', 'example') : ''}</div>
  ${msg && phase === 'work' && m.kind !== 'link' ? '<div class="reminder">' + m.q + '</div>' : ''}
  ${
    demo
-     ? demoPanel() + '<div style="display:contents" inert>' + extra + '</div>'
+     ? demoPanel() +
+       (advanced ? '<div class="demoDetail" inert>' : '<div style="display:contents" inert>') +
+       extra +
+       '</div>'
      : isWhy
        ? `<h2>${m.ask || 'Como você explicaria o resultado?'}</h2><div class="choices">${reasons()
            .map((v, i) => btn('why:' + i, v, bg(reason === i), pr(reason === i)))
            .join('')}</div>`
        : wonNow
          ? `<h2>${Object.keys(book.done).length === 132 ? 'Mapa completo · 132 estrelas!' : count(n) === 3 ? 'Atividade completa!' : 'Você conseguiu!'}</h2><div>${escapeText(m.why || '')}</div>${['link', 'trade', 'race'].includes(m.kind) || (r === 2 && m.kind !== 'pay') ? '' : extra}${btn('map', ico('Map') + ' Voltar ao mapa', 'example')}`
-         : `<h2>${m.goal}</h2>${extra}${record && m.kind !== 'link' ? '<small class="previous">Última tentativa · ' + record + '</small>' : ''}`
+         : `<h2>${m.goal}</h2>${extra}${record && m.kind !== 'review' && m.kind !== 'link' ? '<small class="previous">Última tentativa · ' + record + '</small>' : ''}`
 }</div></div></article>
  <div class="bottom">${demo ? btn('endDemo', 'Minha vez ' + ico('ArrowRight'), 'primary', 'id="check"') : (intermediate ? btn('words', ico('BookOpen'), '', title('Caderno de palavras') + ' id="notebook"') : '') + btn('hint', ico('Lightbulb'), '', title('Dica') + ' id="bulb"') + btn('restart', ico('RotateCcw'), '', title('Recomeçar') + ' id="retry"') + (!wonNow ? btn('undo', ico('Undo2'), '', title(isWhy ? 'Rever montagem' : 'Desfazer') + (historyList.length || isWhy ? '' : ' disabled')) : '') + btn(wonNow ? 'next' : 'check', wonNow ? nextLabel() + ' ' + ico('ArrowRight') : ico('Check') + ' Conferir', 'primary ' + (wonNow ? 'passed' : ''), 'id="check"')}</div>`
     if (field) {
@@ -782,8 +824,23 @@ export function mountFinance(element, host) {
     tone = type
     paint()
     $('play').scrollTop = 0
-    if (phase === 'why' && type === 'ok')
+    if (phase === 'why' && type === 'ok') {
       root.querySelector('.choices button')?.focus({ preventScroll: true })
+      if (advanced && innerWidth < 741)
+        root.querySelector('.side')?.scrollIntoView({ block: 'nearest' })
+    }
+    if (advanced && phase === 'win' && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      root
+        .querySelector('.stars .current svg')
+        ?.animate(
+          [
+            { transform: 'scale(.7)' },
+            { transform: 'scale(1.4) rotate(15deg)' },
+            { transform: 'none' },
+          ],
+          { duration: 620, easing: 'ease-out' },
+        )
+    }
   }
 
   function check() {
@@ -916,6 +973,22 @@ export function mountFinance(element, host) {
     save()
     paint()
     if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      if (m.kind === 'measure' && a === 'inc') {
+        const card = $('work').querySelectorAll('.meters .boxy')[i]
+        const target = card.querySelectorAll('.exists,.picked')
+        if (j > 0)
+          target[target.length - 1]?.animate(
+            [
+              { transform: 'translateY(-32px) scale(.4)', opacity: 0.2 },
+              { transform: 'none', opacity: 1 },
+            ],
+            { duration: 360 },
+          )
+        else
+          card
+            .querySelector('strong:last-of-type')
+            ?.animate([{ transform: 'scale(1.2)' }, { transform: 'scale(1)' }], { duration: 260 })
+      }
       $('work')
         .querySelectorAll('.fill i')
         .forEach((el, t) => {
@@ -1052,7 +1125,7 @@ export function mountFinance(element, host) {
   })
   function adult() {
     $('library').innerHTML =
-      `<h2>Para a família</h2><strong>${n}. ${DATA[n - 1][0]}</strong><p>${m.h}</p><p><b>Para conversar</b><br>${games[n - 1].rounds[2].ask}</p><p>Peça à criança que mostre o que mudaria se tentasse outra opção. Depois, convide-a a explicar como conferiu o resultado.</p><p>As estrelas abrem três desafios. A lâmpada dá uma pista, a seta curva desfaz e o botão rosa recomeça o desafio. Ouvir lê a atividade em voz alta.</p><small>Simulação educativa com valores fictícios. </small>${btn('close', 'Voltar à atividade', 'primary')}`
+      `<h2>Para a família</h2><strong>${n}. ${DATA[n - 1][0]}</strong><p>${advanced ? games[n - 1].objective : m.h}</p><p><b>Para conversar</b><br>${games[n - 1].rounds[2].ask}</p><p>Peça à criança que mostre o que mudaria se tentasse outra opção. Depois, convide-a a explicar como conferiu o resultado.</p><p>As estrelas abrem três desafios. A lâmpada dá uma pista, a seta curva desfaz e o botão rosa recomeça o desafio. Ouvir lê a atividade em voz alta.</p><small>Simulação educativa com valores fictícios. </small>${btn('close', 'Voltar à atividade', 'primary')}`
     $('library').showModal()
   }
   function run(str) {
@@ -1121,9 +1194,9 @@ export function mountFinance(element, host) {
         )
       return say(
         phase === 'why'
-          ? [m.ask || 'Como você explicaria o resultado?', ...reasons()]
+          ? [...(advanced ? [m.q] : []), m.ask || 'Como você explicaria o resultado?', ...reasons()]
           : phase === 'win'
-            ? [m.success, m.why]
+            ? [advanced && r === 2 ? m.ask : m.success, m.why]
             : [
                 m.q,
                 m.goal,
@@ -1165,7 +1238,17 @@ export function mountFinance(element, host) {
       if (!field) save()
       const words = games[n - 1].words
       feedback(
-        intermediate && phase === 'why' ? (msg === words[3] ? words[2] : words[3]) : m.h,
+        advanced
+          ? phase === 'why'
+            ? words[3]
+            : msg === m.h
+              ? words[2]
+              : m.h
+          : intermediate && phase === 'why'
+            ? msg === words[3]
+              ? words[2]
+              : words[3]
+            : m.h,
         'hinting',
       )
       return
@@ -1197,7 +1280,11 @@ export function mountFinance(element, host) {
     }
     if (a === 'why') {
       reason = i
-      msg = intermediate ? 'Confira se a explicação combina com as duas pistas.' : ''
+      msg = advanced
+        ? 'Confira sua escolha com os dados do caso.'
+        : intermediate
+          ? 'Confira se a explicação combina com as duas pistas.'
+          : ''
       tone = ''
       save()
       paint()
@@ -1337,6 +1424,7 @@ export function mountFinance(element, host) {
     const act = m.example[stage],
       el = $('inside').querySelector('[data-do="' + act.join(':') + '"]')
     el?.classList.add('pointer')
+    if (advanced && innerWidth < 741) el?.scrollIntoView({ block: 'nearest' })
     if (!paused && !narrated)
       timer = setTimeout(
         () => {

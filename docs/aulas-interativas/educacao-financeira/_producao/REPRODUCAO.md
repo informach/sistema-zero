@@ -52,8 +52,14 @@ Depois do deploy de Members, Admin e Kids, selecione somente `docs/aulas-interat
 
 ### Intermediário do Construtor
 
-Execute as mesmas três verificações da seção anterior. O gerador confere ambos os níveis. O Intermediário usa a mecânica `fin_construtor` com `tier` igual a `intermediario`. A ausência de `tier` mantém as revisões do Básico compatíveis.
+Execute as mesmas três verificações da seção anterior. O gerador confere os três níveis. O Intermediário usa a mecânica `fin_construtor` com `tier` igual a `intermediario`. A ausência de `tier` mantém as revisões do Básico compatíveis.
 
 Depois de verificar os serviços de staging, use o operador autenticado e selecione apenas `docs/aulas-interativas/construtor/educacao-financeira/nativo/educacao-financeira-construtor-intermediario-jogos-03.biblioteca.json` na lista de atualização. Confira a prévia, o mesmo slug e as 44 chaves antes de aplicar. Resolva conflitos editoriais antes de publicar. Verifique títulos, chaves e revisões vigentes após a troca. Preserve as tentativas anteriores no histórico.
 
 No Kids, confira as duas abas do mapa, a devolução da bola, a retomada da tentativa, o caderno e o exemplo narrado. Na segunda estrela da atividade 14, valide as duas distribuições de renda. Na 36, teste cada uma das três salas vazias. Confira também a pista após uma justificativa incorreta e o reinício após a conclusão.
+
+### Avançado do Construtor
+
+Rode as três verificações indicadas em Básico do Construtor. O Avançado usa `fin_construtor` com `tier` igual a `avancado`. A segunda rodada do jogo 36 exige deixar uma sala ocupada. No jogo 39, a mesma rodada aceita três distribuições com uma moeda livre.
+
+Após o deploy de Members, Admin e Kids, selecione somente `docs/aulas-interativas/construtor/educacao-financeira/nativo/educacao-financeira-construtor-avancado-jogos-03.biblioteca.json` na lista de atualização. Com o operador autenticado, confira a prévia, as 44 origens e o slug preexistente. Resolva conflitos antes da publicação. Confira no Kids as duas abas, o total de 132 estrelas e a retomada. Verifique as 44 revisões vigentes e preserve o histórico das tentativas antigas.

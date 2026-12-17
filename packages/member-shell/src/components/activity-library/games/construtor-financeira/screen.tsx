@@ -96,7 +96,7 @@ const Screen = lazy(async () => {
         ref={dialog}
         aria-label={
           'Educação financeira · Construtor · ' +
-          (tier === 'intermediario' ? 'Intermediário' : 'Básico')
+          (tier === 'avancado' ? 'Avançado' : tier === 'intermediario' ? 'Intermediário' : 'Básico')
         }
         onCancel={(e) => e.preventDefault()}
         style={{
