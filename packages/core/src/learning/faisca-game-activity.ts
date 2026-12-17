@@ -1,10 +1,9 @@
 import type { ActivityFaiscaGameState } from '../activity-games'
-import {
-  type ActivityInteractionDefinition,
-  ActivityInteractionDefinitionSchema,
-  type LearnerActivityInteraction,
-  LearnerActivityInteractionSchema,
-  toLearnerActivityInteraction,
+// Só tipos: o schema do motor (e o catálogo dos jogos que ele puxa) não entra no núcleo das aulas,
+// que vai para todo cliente. A conferência completa de cada rodada fica em `./faisca-game-server`.
+import type {
+  ActivityInteractionDefinition,
+  LearnerActivityInteraction,
 } from '../activity-interactions/schemas'
 
 /**
@@ -73,25 +72,58 @@ function momentosBase(value: unknown): value is Record<string, unknown>[] {
   )
 }
 
-/** A atividade completa (autoria e servidor): cada rodada passa no schema do motor, com solução. */
+const PROMPT_MAX = 1_600
+const HINT_MAX = 500
+const HINTS_MAX = 4
+const LEARNER_FIELDS = [
+  'version',
+  'kind',
+  'prompt',
+  'hints',
+  'config',
+  'figure',
+  'representationTools',
+]
+
+/**
+ * A forma da rodada, sem o schema do motor: a régua completa (config e solução de cada mecânica)
+ * roda no servidor ao publicar (`isFaiscaGameActivityCompleta`) e de novo a cada conferência.
+ */
+function rodadaBase(value: unknown, comSolucao: boolean): value is Record<string, unknown> {
+  if (!record(value)) return false
+  const campos = comSolucao ? [...LEARNER_FIELDS, 'solution', 'provenance'] : LEARNER_FIELDS
+  if (Object.keys(value).some((campo) => !campos.includes(campo))) return false
+  const { prompt, hints } = value
+  return (
+    value.kind === 'faisca_game' &&
+    value.version === 1 &&
+    typeof prompt === 'string' &&
+    prompt.trim().length > 0 &&
+    prompt.length <= PROMPT_MAX &&
+    Array.isArray(hints) &&
+    hints.length <= HINTS_MAX &&
+    hints.every(
+      (hint) => typeof hint === 'string' && hint.trim().length > 0 && hint.length <= HINT_MAX,
+    ) &&
+    record(value.config) &&
+    (comSolucao ? record(value.solution) : value.solution === undefined)
+  )
+}
+
+/** A atividade completa (autoria e servidor): cada momento com a sua rodada, com solução. */
 export function isFaiscaGameActivity(value: unknown): value is FaiscaGameActivity {
   if (!record(value) || value.type !== 'faisca-game') return false
   if (Object.keys(value).some((campo) => campo !== 'type' && campo !== 'momentos')) return false
   if (!momentosBase(value.momentos)) return false
-  return value.momentos.every((momento) => {
-    const parsed = ActivityInteractionDefinitionSchema.safeParse(momento.interaction)
-    return parsed.success && parsed.data.kind === 'faisca_game'
-  })
+  return value.momentos.every((momento) => rodadaBase(momento.interaction, true))
 }
 
 /** A atividade como chega ao navegador: as rodadas sem a solução. */
 export function isPublicFaiscaGameActivity(value: unknown): value is PublicFaiscaGameActivity {
   if (!record(value) || value.type !== 'faisca-game') return false
+  if (Object.keys(value).some((campo) => campo !== 'type' && campo !== 'momentos')) return false
   if (!momentosBase(value.momentos)) return false
-  return value.momentos.every((momento) => {
-    const parsed = LearnerActivityInteractionSchema.safeParse(momento.interaction)
-    return parsed.success && parsed.data.kind === 'faisca_game'
-  })
+  return value.momentos.every((momento) => rodadaBase(momento.interaction, false))
 }
 
 /**
@@ -102,15 +134,21 @@ export function publicFaiscaGameActivity(activity: FaiscaGameActivity): PublicFa
   if (!isFaiscaGameActivity(activity)) throw new Error('Jogo da Faísca inválido.')
   return {
     type: 'faisca-game',
-    momentos: activity.momentos.map((momento) => ({
-      key: momento.key,
-      title: momento.title,
-      ...(momento.rever ? { rever: momento.rever } : {}),
-      interaction: toLearnerActivityInteraction(momento.interaction) as Extract<
-        LearnerActivityInteraction,
-        { kind: 'faisca_game' }
-      >,
-    })),
+    momentos: activity.momentos.map((momento) => {
+      const rodada = momento.interaction as unknown as Record<string, unknown>
+      const publica = Object.fromEntries(
+        LEARNER_FIELDS.filter((campo) => rodada[campo] !== undefined).map((campo) => [
+          campo,
+          rodada[campo],
+        ]),
+      )
+      return {
+        key: momento.key,
+        title: momento.title,
+        ...(momento.rever ? { rever: momento.rever } : {}),
+        interaction: publica as unknown as PublicFaiscaGameMomento['interaction'],
+      }
+    }),
   }
 }
 

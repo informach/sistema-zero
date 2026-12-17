@@ -10,7 +10,6 @@ import {
   learningHints,
   readVideoCoverage,
 } from '@sistemazero/core/learning'
-import { evaluateLearningNoServidor } from '@sistemazero/core/learning/servidor'
 import {
   applyExperimentSegment,
   type ExperimentSession,
@@ -24,6 +23,7 @@ import {
   type SceneStart,
   sceneStart,
 } from '@sistemazero/core/learning/scene'
+import { evaluateLearningNoServidor } from '@sistemazero/core/learning/servidor'
 import type { LessonBlock, LessonWithContent } from '../course/course'
 import { LessonNotFoundError } from '../course/course.errors'
 import { LearningConflictError } from './learning.errors'

@@ -1,7 +1,7 @@
-import type { ExploradorLogica } from './base'
 import { A1_CONFIGS, A1_LOGICA, A1_MECHANICS, A1_PLAYS, A1_SOLUTIONS } from './a1'
 import { A2_CONFIGS, A2_LOGICA, A2_MECHANICS, A2_PLAYS, A2_SOLUTIONS } from './a2'
 import { A3_CONFIGS, A3_LOGICA, A3_MECHANICS, A3_PLAYS, A3_SOLUTIONS } from './a3'
+import type { ExploradorLogica } from './base'
 import { I1_CONFIGS, I1_LOGICA, I1_MECHANICS, I1_PLAYS, I1_SOLUTIONS } from './i1'
 import { I2_CONFIGS, I2_LOGICA, I2_MECHANICS, I2_PLAYS, I2_SOLUTIONS } from './i2'
 import { I3_CONFIGS, I3_LOGICA, I3_MECHANICS, I3_PLAYS, I3_SOLUTIONS } from './i3'

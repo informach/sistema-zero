@@ -1,4 +1,5 @@
 import { ValidationError } from '@sistemazero/core/errors'
+import type { FaiscaGameMomento } from '@sistemazero/core/learning'
 import {
   EXECUTION_COMPARES,
   EXECUTION_GAME_FIELDS,
@@ -723,7 +724,9 @@ export const InteractiveBlockSchema = t.Object({
           key: t.String({ minLength: 1, maxLength: 40 }),
           title: t.String({ minLength: 1, maxLength: 60 }),
           rever: t.Optional(t.String({ minLength: 1, maxLength: 600 })),
-          interaction: t.Record(t.String(), t.Unknown()),
+          interaction: t.Unsafe<FaiscaGameMomento['interaction']>(
+            t.Record(t.String(), t.Unknown()),
+          ),
         }),
         { minItems: 1, maxItems: 3 },
       ),

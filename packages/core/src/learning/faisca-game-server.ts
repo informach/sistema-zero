@@ -1,5 +1,6 @@
 import { evaluateActivityInteraction } from '../activity-interactions/evaluate'
-import type { FaiscaRodadaEvaluator } from './faisca-game-activity'
+import { ActivityInteractionDefinitionSchema } from '../activity-interactions/schemas'
+import { type FaiscaRodadaEvaluator, isFaiscaGameActivity } from './faisca-game-activity'
 import { evaluateLearning, type InteractiveBlock, type LearningAnswers } from './index'
 
 /**
@@ -13,4 +14,16 @@ export const conferirRodadaDaFaisca: FaiscaRodadaEvaluator = (interaction, state
 /** O `evaluateLearning` com a conferência do jogo da Faísca ligada. */
 export function evaluateLearningNoServidor(block: InteractiveBlock, answers: LearningAnswers) {
   return evaluateLearning(block, answers, conferirRodadaDaFaisca)
+}
+
+/**
+ * A régua completa, para publicar: além da forma (`isFaiscaGameActivity`), cada rodada passa no
+ * schema do motor, com a configuração e a solução da sua mecânica.
+ */
+export function isFaiscaGameActivityCompleta(value: unknown): boolean {
+  if (!isFaiscaGameActivity(value)) return false
+  return value.momentos.every((momento) => {
+    const parsed = ActivityInteractionDefinitionSchema.safeParse(momento.interaction)
+    return parsed.success && parsed.data.kind === 'faisca_game'
+  })
 }

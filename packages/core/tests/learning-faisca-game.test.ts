@@ -12,7 +12,10 @@ import {
   lessonCompletionRequirements,
   publicInteractiveBlock,
 } from '../src/learning'
-import { evaluateLearningNoServidor as evaluateLearning } from '../src/learning/faisca-game-server'
+import {
+  evaluateLearningNoServidor as evaluateLearning,
+  isFaiscaGameActivityCompleta,
+} from '../src/learning/faisca-game-server'
 
 /** Duas rodadas do barquinho da biblioteca, como se fossem os dois momentos de uma aula. */
 function rodada(start: number, count: number, options: number[], answer: number) {
@@ -85,6 +88,19 @@ describe('jogo da Faísca dentro da aula', () => {
     const repetido = { ...activity, momentos: [activity.momentos[0], activity.momentos[0]] }
     expect(isInteractiveBlock({ ...block, activity: repetido })).toBe(false)
     expect(isInteractiveBlock({ ...block, activity: { ...activity, momentos: [] } })).toBe(false)
+  })
+
+  test('a régua completa do motor (só no servidor) recusa a rodada que só tem a forma certa', () => {
+    expect(isFaiscaGameActivityCompleta(activity)).toBe(true)
+    const configRuim = {
+      ...activity,
+      momentos: activity.momentos.map((m) => ({
+        ...m,
+        interaction: { ...m.interaction, config: { mechanic: 'nao-existe' } },
+      })),
+    }
+    expect(isInteractiveBlock({ ...block, activity: configRuim })).toBe(true)
+    expect(isFaiscaGameActivityCompleta(configRuim)).toBe(false)
   })
 
   test('a projeção pública tira a solução de cada rodada e continua válida no player', () => {
