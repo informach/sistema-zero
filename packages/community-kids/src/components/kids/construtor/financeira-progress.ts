@@ -3,13 +3,16 @@ import {
   advancedGames,
   constructorGames,
   constructorTitle,
-  type FinanceTier,
   intermediateGames,
 } from '@sistemazero/core/activity-games/construtor-financas'
+import { inventorGames, inventorTitle } from '@sistemazero/core/activity-games/inventor-financas'
 import type { LearnerActivityContent } from '@sistemazero/core/activity-library'
-import type { FinanceProgress } from '@sistemazero/member-shell/components/activity-library/games/construtor-financeira/screen'
+import type {
+  FinanceEdition,
+  FinanceProgress,
+} from '@sistemazero/member-shell/components/activity-library/games/construtor-financeira/screen'
 
-const titles = new Map<string, { game: number; tier: FinanceTier }>()
+const titles = new Map<string, { game: number; tier: FinanceEdition }>()
 for (const tier of ['basico', 'intermediario', 'avancado'] as const) {
   const games =
     tier === 'avancado' ? advancedGames : tier === 'basico' ? constructorGames : intermediateGames
@@ -17,6 +20,9 @@ for (const tier of ['basico', 'intermediario', 'avancado'] as const) {
     titles.set(constructorTitle(g.title, tier), { game: i + 1, tier })
   })
 }
+inventorGames.forEach((g, i) => {
+  titles.set(inventorTitle(g.title), { game: i + 1, tier: 'inventor' })
+})
 export const financeNumber = (title: string) => titles.get(title)?.game
 export const financeTier = (title: string) => titles.get(title)?.tier
 export function financeLibrary(items: readonly { title: string }[]) {
@@ -31,8 +37,9 @@ export function financeGame(content: LearnerActivityContent) {
     if (workspace.kind !== 'interactive' || workspace.interaction.kind !== 'faisca_game') return
     const c = workspace.interaction.config
     if (
-      c.mechanic !== 'fin_construtor' ||
-      (c.tier ?? 'basico') !== financeTier(content.title) ||
+      (c.mechanic !== 'fin_inventor' && c.mechanic !== 'fin_construtor') ||
+      (c.mechanic === 'fin_inventor' ? 'inventor' : (c.tier ?? 'basico')) !==
+        financeTier(content.title) ||
       c.game !== game ||
       c.round !== index + 1
     )
@@ -43,6 +50,8 @@ export function financeGame(content: LearnerActivityContent) {
 export const empty = (): FinanceProgress => ({ last: 1, rounds: {}, done: {}, draft: {} })
 export function financeProgress(view: ActivityPlayerView) {
   const game = financeGame(view.content)
+  const expected =
+    financeTier(view.content.title) === 'inventor' ? 'fin_inventor' : 'fin_construtor'
   const progress = empty()
   if (!game) return progress
   progress.last = game
@@ -53,11 +62,7 @@ export function financeProgress(view: ActivityPlayerView) {
     const done = view.steps.some((s) => s.stepId === step.id && s.done)
     if (done) progress.done[key] = 1
     const stored = interaction?.state
-    if (
-      interaction &&
-      stored?.kind === 'faisca_game' &&
-      stored.play.mechanic === 'fin_construtor'
-    ) {
+    if (interaction && stored?.kind === 'faisca_game' && stored.play.mechanic === expected) {
       progress.draft[key] = { play: stored.play, feedback: interaction.feedback }
       const at = Date.parse(interaction.recordedAt)
       if (!done && at > touched) {

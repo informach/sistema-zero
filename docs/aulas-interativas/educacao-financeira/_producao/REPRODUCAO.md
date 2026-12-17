@@ -63,3 +63,15 @@ No Kids, confira as duas abas do mapa, a devolução da bola, a retomada da tent
 Rode as três verificações indicadas em Básico do Construtor. O Avançado usa `fin_construtor` com `tier` igual a `avancado`. A segunda rodada do jogo 36 exige deixar uma sala ocupada. No jogo 39, a mesma rodada aceita três distribuições com uma moeda livre.
 
 Após o deploy de Members, Admin e Kids, selecione somente `docs/aulas-interativas/construtor/educacao-financeira/nativo/educacao-financeira-construtor-avancado-jogos-03.biblioteca.json` na lista de atualização. Com o operador autenticado, confira a prévia, as 44 origens e o slug preexistente. Resolva conflitos antes da publicação. Confira no Kids as duas abas, o total de 132 estrelas e a retomada. Verifique as 44 revisões vigentes e preserve o histórico das tentativas antigas.
+
+### Básico do Inventor
+
+O gerador confere as 46 chaves das partes 01 e 02 e mantém o slug. As fontes da versão anterior continuam no repositório para reprodução e histórico. O catálogo usa somente o manifesto de jogos da versão 3.
+
+```sh
+bun docs/aulas-interativas/inventor/educacao-financeira/bibliotecas/gerar-jogos.ts --check
+bun docs/aulas-interativas/educacao-financeira/_producao/verificar-nativo.ts
+bun test packages/core/tests/activity-games-inventor-financas.test.ts packages/community-kids/tests/inventor-financeira.test.ts
+```
+
+Depois do deploy de Members, Admin e Kids, selecione apenas `docs/aulas-interativas/inventor/educacao-financeira/nativo/educacao-financeira-inventor-basico-jogos-03.biblioteca.json` no fluxo autenticado de staging. Confira as 46 origens na prévia antes de atualizar e audite as revisões vigentes depois da publicação. No Kids, confira o mapa em duas abas, as 138 estrelas e a retomada após pausa. Teste a troca de motor no jogo 1 e compare as quedas de 9% e 10% no jogo 43. Os registros numéricos do caderno seguem a tentativa. A anotação livre é local à sessão da aba.

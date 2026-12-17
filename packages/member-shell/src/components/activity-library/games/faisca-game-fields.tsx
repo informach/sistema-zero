@@ -69,11 +69,14 @@ export function FaiscaGameFields({
     onDecide: (next: FaiscaGamePlay) => (onDecide ?? onChange)({ ...state, play: next }),
     round,
   }
-  if (config.mechanic === 'fin_construtor' && play.mechanic === 'fin_construtor')
+  if (
+    (config.mechanic === 'fin_construtor' && play.mechanic === 'fin_construtor') ||
+    (config.mechanic === 'fin_inventor' && play.mechanic === 'fin_inventor')
+  )
     return (
       <FinanceScreen
         key={id}
-        tier={config.tier}
+        tier={config.mechanic === 'fin_inventor' ? 'inventor' : config.tier}
         screen="field"
         game={config.game}
         level={config.round - 1}

@@ -23,6 +23,7 @@ import { EXPLORADOR_BASICO_ACTIVITIES } from '@sistemazero/core/activity-games/c
 import { EXPLORADOR_AVANCADO_ACTIVITIES } from '@sistemazero/core/activity-games/catalog-explorador-avancado'
 import { EXPLORADOR_INTERMEDIARIO_ACTIVITIES } from '@sistemazero/core/activity-games/catalog-explorador-intermediario'
 import { FAISCA_FINANCAS_BASICO_ACTIVITIES } from '@sistemazero/core/activity-games/catalog-financas'
+import { inventorCatalogue } from '@sistemazero/core/activity-games/catalog-inventor'
 import { PLANOS_FINANCEIROS } from '@sistemazero/core/activity-games/catalog-planejamento'
 import {
   VILA_JOGOS,
@@ -102,6 +103,7 @@ const MECHANIC_LABELS: Readonly<Record<FaiscaGameMechanic, string>> = {
   mercado: 'Mercadinho (pagar com moedinhas)',
   mochila: 'Mochila (preciso ou quero)',
   cofrinho: 'Cofrinho (guardar para depois)',
+  fin_inventor: 'Finanças do Inventor',
   fin_construtor: 'Finanças do Construtor',
   vila: 'Vila das Moedas',
   decisoes: 'Moedinhas e planos',
@@ -129,6 +131,14 @@ const ROUNDS = FAISCA_BASICO_ACTIVITIES.flatMap((activity) =>
 
 /** As rodadas da Educação financeira (chave `ef-jogo-rodada`): moedinhas, preços e escolhas. */
 
+const INVENTOR_ROUNDS = inventorCatalogue.flatMap((activity) =>
+  activity.rounds.map((round, index) => ({
+    key: 'inventor-fin-' + activity.number + '-' + index,
+    activity,
+    index,
+    round,
+  })),
+)
 const FINANCE_CATALOGUE = [...constructorCatalogue, ...intermediateCatalogue, ...advancedCatalogue]
 const CONSTRUCTOR_ROUNDS = FINANCE_CATALOGUE.flatMap((activity) =>
   activity.rounds.map((round, index) => ({
@@ -230,6 +240,7 @@ const MONEY_MECHANICS: readonly FaiscaGameMechanic[] = [
   'cofrinho',
   'potes',
   'fin_construtor',
+  'fin_inventor',
   'vila',
   'decisoes',
   'planejamento',
@@ -282,6 +293,7 @@ function fromRound(key: string): GameDefinition | null {
     ...EXPLORER_ROUNDS,
     ...MONEY_ROUNDS,
     ...CONSTRUCTOR_ROUNDS,
+    ...INVENTOR_ROUNDS,
     ...VILA_ROUNDS,
     ...EXPLORER_INTERMEDIATE_ROUNDS,
     ...EXPLORER_ADVANCED_ROUNDS,
@@ -381,6 +393,18 @@ export function ActivityFaiscaGameEditor({ id, value, disabled, onChange }: Prop
               ))}
             </optgroup>
           ))}
+          {inventorCatalogue.map((game) => (
+            <optgroup
+              key={game.key}
+              label={'Educação financeira · Inventor · Básico · ' + game.title}
+            >
+              {INVENTOR_ROUNDS.filter((o) => o.activity === game).map((o) => (
+                <option key={o.key} value={o.key}>
+                  Rodada {o.index + 1}
+                </option>
+              ))}
+            </optgroup>
+          ))}
           {FINANCE_CATALOGUE.map((game) => (
             <optgroup
               key={game.key}
@@ -476,21 +500,23 @@ export function ActivityFaiscaGameEditor({ id, value, disabled, onChange }: Prop
           pronta, porque o avaliador confere a partir deles. Para mudar, peça à equipe de conteúdo
           para mudar o catálogo em{' '}
           <code>
-            {config.mechanic === 'fin_construtor'
-              ? config.tier
-                ? `core/src/activity-games/construtor-${config.tier}-cenas.json`
-                : 'core/src/activity-games/construtor-cenas.json'
-              : config.mechanic === 'vila'
+            {config.mechanic === 'fin_inventor'
+              ? 'core/src/activity-games/inventor-cenas.json'
+              : config.mechanic === 'fin_construtor'
                 ? config.tier
-                  ? config.tier === 'avancado'
-                    ? 'core/src/activity-games/vila-avancado.json'
-                    : 'core/src/activity-games/vila-intermediario.json'
-                  : 'core/src/activity-games/vila-cenas.json'
-                : config.mechanic === 'decisoes'
-                  ? 'core/src/activity-games/catalog-decisoes.ts'
-                  : config.mechanic === 'planejamento'
-                    ? 'core/src/activity-games/catalog-planejamento.ts'
-                    : 'core/src/activity-games/catalog-financas.ts'}
+                  ? `core/src/activity-games/construtor-${config.tier}-cenas.json`
+                  : 'core/src/activity-games/construtor-cenas.json'
+                : config.mechanic === 'vila'
+                  ? config.tier
+                    ? config.tier === 'avancado'
+                      ? 'core/src/activity-games/vila-avancado.json'
+                      : 'core/src/activity-games/vila-intermediario.json'
+                    : 'core/src/activity-games/vila-cenas.json'
+                  : config.mechanic === 'decisoes'
+                    ? 'core/src/activity-games/catalog-decisoes.ts'
+                    : config.mechanic === 'planejamento'
+                      ? 'core/src/activity-games/catalog-planejamento.ts'
+                      : 'core/src/activity-games/catalog-financas.ts'}
           </code>
           .
         </p>

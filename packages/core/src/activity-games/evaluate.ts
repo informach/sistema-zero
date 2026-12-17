@@ -20,6 +20,8 @@ import {
   faiscaPointInStroke,
   faiscaSameShape,
 } from './geometry'
+import { inventorGames, inventorScene } from './inventor-financas'
+import { orientarInventor } from './inventor-retorno'
 import { prontoNoPlano, respostaDoPlano } from './planejamento'
 import {
   type ActivityFaiscaGameState,
@@ -105,6 +107,52 @@ export function evaluateFaiscaGame(
     )
   }
 
+  if (
+    config.mechanic === 'fin_inventor' &&
+    solution.mechanic === 'fin_inventor' &&
+    play.mechanic === 'fin_inventor'
+  ) {
+    const summary =
+      'Rodada ' +
+      config.round +
+      ' · Mesa ' +
+      play.values.join(', ') +
+      (play.reason >= 0 ? ' · Explicação ' + (play.reason + 1) : '')
+    if (
+      !solution.accepted.some(
+        (row) => row.length === play.values.length && row.every((x, i) => x === play.values[i]),
+      )
+    ) {
+      const kind = inventorScene(config).kind
+      const differs = (v: number, i: number) => v !== solution.accepted[0]?.[i]
+      const marks =
+        kind === 'compare'
+          ? play.values.flatMap((v, i) => (differs(v, i) ? ['quadro-' + i] : []))
+          : kind === 'link'
+            ? ['bilhete-' + play.values.findIndex(differs)]
+            : kind === 'inspect'
+              ? [0, 1].filter((i) => !((play.values[0] ?? 0) & (1 << i))).map((i) => 'quadro-' + i)
+              : []
+      return notYet(orientarInventor(config, play, solution), summary, marks)
+    }
+    if (config.round === 3) {
+      if (play.reason < 0)
+        return notYet('Dados conferidos. Qual conclusão combina com eles?', summary, ['justificar'])
+      if (play.reason !== solution.reason)
+        return notYet(
+          'Confira de novo. ' +
+            (inventorGames[config.game - 1]?.words[3] ?? inventorScene(config).h),
+          summary,
+          ['justificativa'],
+        )
+    }
+    return ok(
+      (config.round === 3 ? 'Você usou evidências para justificar sua decisão.' : done) +
+        '\n' +
+        solution.lesson,
+      summary,
+    )
+  }
   if (
     config.mechanic === 'fin_construtor' &&
     solution.mechanic === 'fin_construtor' &&
