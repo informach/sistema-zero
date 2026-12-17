@@ -5,8 +5,15 @@ import {
   isFaiscaGameAnswered,
   parseFaiscaGameState,
 } from '../src/activity-games'
-import { constructorCatalogue } from '../src/activity-games/catalog-construtor'
-import { constructorGames, constructorTitle } from '../src/activity-games/construtor-financas'
+import {
+  constructorCatalogue,
+  intermediateCatalogue,
+} from '../src/activity-games/catalog-construtor'
+import {
+  constructorGames,
+  constructorTitle,
+  intermediateGames,
+} from '../src/activity-games/construtor-financas'
 import { evaluateFaiscaGame } from '../src/activity-games/evaluate'
 import {
   ActivityInteractionDefinitionSchema,
@@ -17,105 +24,125 @@ import { materializeActivityManifestContent } from '../src/activity-manifests/co
 import { parseActivityManifestJson } from '../src/activity-manifests/schemas'
 
 const doc = resolve(import.meta.dirname, '../../../docs/aulas-interativas')
-const slug = 'educacao-financeira-construtor-basico'
-const path = 'construtor/educacao-financeira/nativo/' + slug
-async function read(part: string) {
-  const value = parseActivityManifestJson(
-    await Bun.file(resolve(doc, path + '-' + part + '.biblioteca.json')).text(),
-  )
-  if (value.kind !== 'library') throw Error('Esperava uma biblioteca.')
-  return value
-}
-test('Construtor · o catálogo substitui duas partes, preservando as 44 origens e os objetivos', async () => {
-  const lib = await read('jogos-03')
-  const old = [...(await read('parte-01')).activities, ...(await read('parte-02')).activities]
-  const catalog = await Bun.file(
-    resolve(doc, 'educacao-financeira/_producao/catalogo-nativo.json'),
-  ).json()
-  expect(catalog.libraries.find((l: { slug: string }) => l.slug === slug).files).toEqual([
-    'docs/aulas-interativas/' + path + '-jogos-03.biblioteca.json',
-  ])
-  expect(lib.key).toBe(slug)
-  expect(lib.activities).toHaveLength(44)
-  expect(lib.activities.map((a) => a.key)).toEqual(old.map((a) => a.key))
-  expect(new Set(lib.activities.map((a) => a.content.title)).size).toBe(44)
-  for (const [i, activity] of lib.activities.entries()) {
-    const prior = old[i],
-      game = constructorCatalogue[i]
-    if (!game || !prior) throw Error('Sem origem')
-    expect(activity.contentVersion).toBeGreaterThan(prior.contentVersion)
-    expect(activity.sourceNamespace).toBe(prior.sourceNamespace)
-    expect(activity.content.learning).toEqual(prior.content.learning)
-    expect(activity.content.title).toBe(constructorTitle(game.title))
-    expect(activity.content.objectives.map((o) => o.observableResult)).toEqual(
-      prior.content.objectives.map((o) => o.observableResult),
+for (const tier of ['basico', 'intermediario'] as const) {
+  const catalogue = tier === 'basico' ? constructorCatalogue : intermediateCatalogue
+  const slug = 'educacao-financeira-construtor-' + tier
+  const path = 'construtor/educacao-financeira/nativo/' + slug
+  async function read(part: string) {
+    const value = parseActivityManifestJson(
+      await Bun.file(resolve(doc, path + '-' + part + '.biblioteca.json')).text(),
     )
-    const content = materializeActivityManifestContent(activity.content, () => crypto.randomUUID())
-    expect(diagnoseActivityDraft(content, { curriculumFramework: null }).issues).toEqual([])
-    const steps = content.variants[0]?.steps ?? []
-    expect(steps).toHaveLength(3)
-    for (const [j, step] of steps.entries()) {
-      if (step.workspace?.kind !== 'interactive') throw Error('Rodada não jogável')
-      expect(step.workspace.interaction).toMatchObject({ kind: 'faisca_game', ...game.rounds[j] })
-    }
+    if (value.kind !== 'library') throw Error('Esperava uma biblioteca.')
+    return value
   }
-})
-test('Construtor · 132 rodadas, alternativas válidas e revisão da justificativa sem expor o gabarito', () => {
-  expect(JSON.stringify(constructorGames)).not.toMatch(/"(reason|accepted|solution|keys)":/)
-  let passed = 0
-  for (const game of constructorCatalogue)
-    for (const round of game.rounds) {
-      const { config, solution } = round
-      const interaction = ActivityInteractionDefinitionSchema.parse({
-        kind: 'faisca_game',
-        version: 1,
-        ...round,
-      })
-      expect(JSON.stringify(toLearnerActivityInteraction(interaction))).not.toMatch(
-        /"(accepted|solution|answer)":/,
-      )
-      const start = createFaiscaGameState(config)
-      expect(isFaiscaGameAnswered(config, start)).toBe(false)
-      expect(evaluateFaiscaGame(config, solution, start).result).toBe('not_yet')
-      const twice = config.game === 1 && config.round === 3
-      for (const values of solution.accepted) {
-        const first = twice ? solution.accepted.find((v) => v !== values) : undefined
-        const play = {
-          mechanic: config.mechanic,
-          values,
-          ...(first ? { first } : {}),
-          reason: solution.reason,
-          proving: config.round === 3,
+  test(
+    'Construtor · ' +
+      tier +
+      ' · o catálogo substitui duas partes, preservando as 44 origens e os objetivos',
+    async () => {
+      const lib = await read('jogos-03')
+      const old = [...(await read('parte-01')).activities, ...(await read('parte-02')).activities]
+      const catalog = await Bun.file(
+        resolve(doc, 'educacao-financeira/_producao/catalogo-nativo.json'),
+      ).json()
+      expect(catalog.libraries.find((l: { slug: string }) => l.slug === slug).files).toEqual([
+        'docs/aulas-interativas/' + path + '-jogos-03.biblioteca.json',
+      ])
+      expect(lib.key).toBe(slug)
+      expect(lib.activities).toHaveLength(44)
+      expect(lib.activities.map((a) => a.key)).toEqual(old.map((a) => a.key))
+      expect(new Set(lib.activities.map((a) => a.content.title)).size).toBe(44)
+      for (const [i, activity] of lib.activities.entries()) {
+        const prior = old[i],
+          game = catalogue[i]
+        if (!game || !prior) throw Error('Sem origem')
+        expect(activity.contentVersion).toBeGreaterThan(prior.contentVersion)
+        expect(activity.sourceNamespace).toBe(prior.sourceNamespace)
+        expect(activity.content.learning).toEqual(prior.content.learning)
+        expect(activity.content.title).toBe(constructorTitle(game.title, tier))
+        expect(activity.content.objectives.map((o) => o.observableResult)).toEqual(
+          prior.content.objectives.map((o) => o.observableResult),
+        )
+        const content = materializeActivityManifestContent(activity.content, () =>
+          crypto.randomUUID(),
+        )
+        expect(diagnoseActivityDraft(content, { curriculumFramework: null }).issues).toEqual([])
+        const steps = content.variants[0]?.steps ?? []
+        expect(steps).toHaveLength(3)
+        for (const [j, step] of steps.entries()) {
+          if (step.workspace?.kind !== 'interactive') throw Error('Rodada não jogável')
+          expect(step.workspace.interaction).toMatchObject({
+            kind: 'faisca_game',
+            ...game.rounds[j],
+          })
         }
-        const state = { ...start, play }
-        expect(isFaiscaGameAnswered(config, state)).toBe(true)
-        expect(evaluateFaiscaGame(config, solution, state).result).toBe('passed')
-        passed++
-        if (twice) {
-          expect(
-            evaluateFaiscaGame(config, solution, { ...start, play: { ...play, first: values } })
-              .result,
-          ).toBe('not_yet')
-          expect(() =>
-            parseFaiscaGameState(config, { ...start, play: { ...play, first: [1, 0, 0] } }),
-          ).toThrow()
-        }
-        if (config.round === 3) {
-          const submit = (reason: number) =>
-            evaluateFaiscaGame(config, solution, {
-              ...start,
-              play: { ...play, reason, proving: reason >= 0 },
-            })
-          expect(submit(-1).marks).toEqual(['justificar'])
-          expect(submit((solution.reason + 1) % 3).marks).toEqual(['justificativa'])
-        } else
-          expect(() =>
-            parseFaiscaGameState(config, { ...state, play: { ...play, proving: true } }),
-          ).toThrow()
-        expect(() =>
-          parseFaiscaGameState(config, { ...state, play: { ...play, values: [99] } }),
-        ).toThrow()
       }
-    }
-  expect(passed).toBe(160)
-})
+    },
+  )
+  test(
+    'Construtor · ' +
+      tier +
+      ' · 132 rodadas, alternativas válidas e revisão da justificativa sem expor o gabarito',
+    () => {
+      expect(JSON.stringify(tier === 'basico' ? constructorGames : intermediateGames)).not.toMatch(
+        /"(reason|accepted|solution|keys)":/,
+      )
+      let passed = 0
+      for (const game of catalogue)
+        for (const round of game.rounds) {
+          const { config, solution } = round
+          const interaction = ActivityInteractionDefinitionSchema.parse({
+            kind: 'faisca_game',
+            version: 1,
+            ...round,
+          })
+          expect(JSON.stringify(toLearnerActivityInteraction(interaction))).not.toMatch(
+            /"(accepted|solution|answer)":/,
+          )
+          const start = createFaiscaGameState(config)
+          expect(isFaiscaGameAnswered(config, start)).toBe(false)
+          expect(evaluateFaiscaGame(config, solution, start).result).toBe('not_yet')
+          const twice = !config.tier && config.game === 1 && config.round === 3
+          for (const values of solution.accepted) {
+            const first = twice ? solution.accepted.find((v) => v !== values) : undefined
+            const play = {
+              mechanic: config.mechanic,
+              values,
+              ...(first ? { first } : {}),
+              reason: solution.reason,
+              proving: config.round === 3,
+            }
+            const state = { ...start, play }
+            expect(isFaiscaGameAnswered(config, state)).toBe(true)
+            expect(evaluateFaiscaGame(config, solution, state).result).toBe('passed')
+            passed++
+            if (twice) {
+              expect(
+                evaluateFaiscaGame(config, solution, { ...start, play: { ...play, first: values } })
+                  .result,
+              ).toBe('not_yet')
+              expect(() =>
+                parseFaiscaGameState(config, { ...start, play: { ...play, first: [1, 0, 0] } }),
+              ).toThrow()
+            }
+            if (config.round === 3) {
+              const submit = (reason: number) =>
+                evaluateFaiscaGame(config, solution, {
+                  ...start,
+                  play: { ...play, reason, proving: reason >= 0 },
+                })
+              expect(submit(-1).marks).toEqual(['justificar'])
+              expect(submit((solution.reason + 1) % 3).marks).toEqual(['justificativa'])
+            } else
+              expect(() =>
+                parseFaiscaGameState(config, { ...state, play: { ...play, proving: true } }),
+              ).toThrow()
+            expect(() =>
+              parseFaiscaGameState(config, { ...state, play: { ...play, values: [99] } }),
+            ).toThrow()
+          }
+        }
+      expect(passed).toBe(tier === 'basico' ? 160 : 164)
+    },
+  )
+}

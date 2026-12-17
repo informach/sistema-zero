@@ -72,6 +72,7 @@ export function FaiscaGameFields({
     return (
       <FinanceScreen
         key={id}
+        tier={config.tier}
         screen="field"
         game={config.game}
         level={config.round - 1}

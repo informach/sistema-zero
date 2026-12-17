@@ -1,5 +1,8 @@
 'use client'
-import type { ConstructorPlay } from '@sistemazero/core/activity-games/construtor-financas'
+import type {
+  ConstructorPlay,
+  FinanceTier,
+} from '@sistemazero/core/activity-games/construtor-financas'
 import { lazy, type ReactNode, Suspense, useEffect, useRef } from 'react'
 import { registerLessonMedia, requestLessonMediaFocus } from '../../../../lib/lesson-media-focus'
 import { useNarracaoZappy } from '../../../use-narracao-zappy'
@@ -12,6 +15,7 @@ export type FinanceProgress = {
 }
 export type FinanceReply = { passed: boolean; feedback?: string | null; marks?: readonly string[] }
 type Options = {
+  tier?: FinanceTier
   screen: 'map' | 'attempt' | 'field'
   extra?: ReactNode
   warning?: boolean
@@ -39,7 +43,7 @@ const Screen = lazy(async () => {
     const latest = useRef({ options, voice })
     latest.current = { options, voice }
     const update = useRef<((speaking: boolean, failed: boolean) => void) | null>(null)
-    const { screen, game, level } = options
+    const { screen, game, level, tier } = options
     useEffect(() => {
       const host = node.current
       if (!host) return
@@ -55,6 +59,7 @@ const Screen = lazy(async () => {
       const board = mountFinance(host, {
         ...latest.current.options,
         screen,
+        tier,
         game,
         level,
         onChange: (p: ConstructorPlay) => latest.current.options.onChange?.(p),
@@ -74,7 +79,7 @@ const Screen = lazy(async () => {
           document.body.style.overflow = prior
         }
       }
-    }, [screen, game, level])
+    }, [screen, game, level, tier])
     useEffect(() => {
       update.current?.(voice.carregando || voice.falando, voice.indisponivel)
     }, [voice.carregando, voice.falando, voice.indisponivel])
@@ -89,7 +94,10 @@ const Screen = lazy(async () => {
     return (
       <dialog
         ref={dialog}
-        aria-label="Educação financeira · Construtor · Básico"
+        aria-label={
+          'Educação financeira · Construtor · ' +
+          (tier === 'intermediario' ? 'Intermediário' : 'Básico')
+        }
         onCancel={(e) => e.preventDefault()}
         style={{
           position: 'fixed',

@@ -22,7 +22,13 @@ import { sessionFetch as fetch } from '@sistemazero/member-shell/lib/session-fet
 import { useRouter } from 'next/navigation'
 import { type ReactNode, useEffect, useRef, useState } from 'react'
 import { activityAttemptHref, activityBackTarget } from '@/lib/activity-return'
-import { empty, financeGame, financeNumber, financeProgress } from './financeira-progress'
+import {
+  empty,
+  financeGame,
+  financeNumber,
+  financeProgress,
+  financeTier,
+} from './financeira-progress'
 
 const api = createActivityPlayerApi('/api/bibliotecas')
 type Item = ActivityCataloguePage['items'][number]
@@ -54,6 +60,7 @@ async function openGame(library: string, item: Item) {
     sheet.activityId !== item.activityId ||
     sheet.revisionId !== item.revisionId ||
     sheet.withdrawn ||
+    sheet.content.title !== item.title ||
     sheet.variants.length !== 1 ||
     financeGame(sheet.content) !== financeNumber(item.title)
   )
@@ -97,7 +104,8 @@ async function readMap(library: string, items: readonly Item[], signal: AbortSig
       attempt.libraryId !== library ||
       attempt.sharedSessionId ||
       !game ||
-      financeNumber(attempt.activityTitle) !== game
+      financeNumber(attempt.activityTitle) !== game ||
+      financeTier(attempt.activityTitle) !== financeTier(items[0]?.title ?? '')
     )
       continue
     const time = Date.parse(attempt.updatedAt)
@@ -154,6 +162,7 @@ export function FinanceMap({
   return (
     <FinanceScreen
       screen="map"
+      tier={financeTier(items[0]?.title ?? '')}
       progress={state}
       extra={extra}
       warning={warning}
@@ -165,7 +174,7 @@ export function FinanceMap({
     />
   )
 }
-async function nextMission(library: string, game: number) {
+async function nextMission(library: string, game: number, sourceTitle: string) {
   let cursor: ActivityCatalogueCursor | null = null
   do {
     const response = await fetch(
@@ -174,7 +183,9 @@ async function nextMission(library: string, game: number) {
     )
     if (!response.ok) throw Error('Não deu para abrir a próxima missão. Tente de novo.')
     const page: ActivityCataloguePage = ActivityCataloguePageSchema.parse(await response.json())
-    const found = page.items.find((i) => financeNumber(i.title) === game)
+    const found = page.items.find(
+      (i) => financeNumber(i.title) === game && financeTier(i.title) === financeTier(sourceTitle),
+    )
     if (found) return openGame(library, found)
     cursor = page.nextCursor
   } while (cursor)
@@ -265,6 +276,7 @@ export function FinanceAttempt({
   return (
     <FinanceScreen
       screen="attempt"
+      tier={financeTier(initial.content.title)}
       game={game}
       level={level}
       noNext={!!origin}
@@ -284,7 +296,7 @@ export function FinanceAttempt({
         const next = await api.restart(id, current.current.attempt.version, operationId('restart'))
         router.push(activityAttemptHref(next.attempt.id, origin))
       }}
-      open={async (next) => router.push(await nextMission(libraryId, next))}
+      open={async (next) => router.push(await nextMission(libraryId, next, initial.content.title))}
       exit={async () => {
         await complete()
         const { state, version } = current.current.attempt

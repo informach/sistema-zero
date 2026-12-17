@@ -13,7 +13,10 @@ import {
 } from '@sistemazero/core/activity-games'
 import { FAISCA_BASICO_ACTIVITIES } from '@sistemazero/core/activity-games/catalog'
 import { FAISCA_AVANCADO_ACTIVITIES } from '@sistemazero/core/activity-games/catalog-avancado'
-import { constructorCatalogue } from '@sistemazero/core/activity-games/catalog-construtor'
+import {
+  constructorCatalogue,
+  intermediateCatalogue,
+} from '@sistemazero/core/activity-games/catalog-construtor'
 import { DECISOES_FINANCEIRAS } from '@sistemazero/core/activity-games/catalog-decisoes'
 import { EXPLORADOR_BASICO_ACTIVITIES } from '@sistemazero/core/activity-games/catalog-explorador'
 import { EXPLORADOR_AVANCADO_ACTIVITIES } from '@sistemazero/core/activity-games/catalog-explorador-avancado'
@@ -125,9 +128,15 @@ const ROUNDS = FAISCA_BASICO_ACTIVITIES.flatMap((activity) =>
 
 /** As rodadas da Educação financeira (chave `ef-jogo-rodada`): moedinhas, preços e escolhas. */
 
-const CONSTRUCTOR_ROUNDS = constructorCatalogue.flatMap((activity) =>
+const FINANCE_CATALOGUE = [...constructorCatalogue, ...intermediateCatalogue]
+const CONSTRUCTOR_ROUNDS = FINANCE_CATALOGUE.flatMap((activity) =>
   activity.rounds.map((round, index) => ({
-    key: 'construtor-fin-' + activity.number + '-' + index,
+    key:
+      'construtor-fin-' +
+      (round.config.tier ? 'intermediario-' : '') +
+      activity.number +
+      '-' +
+      index,
     activity,
     index,
     round,
@@ -371,10 +380,15 @@ export function ActivityFaiscaGameEditor({ id, value, disabled, onChange }: Prop
               ))}
             </optgroup>
           ))}
-          {constructorCatalogue.map((game) => (
+          {FINANCE_CATALOGUE.map((game) => (
             <optgroup
               key={game.key}
-              label={'Educação financeira · Construtor · Básico · ' + game.title}
+              label={
+                'Educação financeira · Construtor · ' +
+                (game.rounds[0]?.config.tier ? 'Intermediário' : 'Básico') +
+                ' · ' +
+                game.title
+              }
             >
               {CONSTRUCTOR_ROUNDS.filter((o) => o.activity === game).map((o) => (
                 <option key={o.key} value={o.key}>
@@ -458,7 +472,9 @@ export function ActivityFaiscaGameEditor({ id, value, disabled, onChange }: Prop
           para mudar o catálogo em{' '}
           <code>
             {config.mechanic === 'fin_construtor'
-              ? 'core/src/activity-games/construtor-cenas.json'
+              ? config.tier
+                ? 'core/src/activity-games/construtor-intermediario-cenas.json'
+                : 'core/src/activity-games/construtor-cenas.json'
               : config.mechanic === 'vila'
                 ? config.tier
                   ? config.tier === 'avancado'

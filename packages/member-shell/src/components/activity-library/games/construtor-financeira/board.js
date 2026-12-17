@@ -1,16 +1,24 @@
 import {
-  constructorDemos as demoLines,
-  constructorGames as games,
+  constructorDemos as basicDemos,
+  constructorGames as basicGames,
+  intermediateDemos,
+  intermediateGames,
 } from '@sistemazero/core/activity-games/construtor-financas'
 import images from '../vila/art.json'
 import IC from '../vila/icons.json'
+import {
+  extraArt,
+  extraStyles,
+  intermediateBoard,
+  intermediateModel,
+  readData,
+} from './intermediario'
 import { styles } from './styles'
 
-const DATA = games.map((g) => [g.title, g.img])
-const scenes = games.map((g) => g.scenes)
 const ART = Object.fromEntries(
   Object.entries({
     ...images,
+    ...extraArt,
     backpack:
       '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" stroke="#0f1a33" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><rect x="45" y="7" width="30" height="31" rx="11" fill="none"/><rect x="9" y="62" width="102" height="39" rx="10" fill="#2399da"/><path d="M22 98V53C22 8 98 8 98 53V98Q98 111 86 111H34Q22 111 22 98Z" fill="#59bafe"/><path d="M32 55Q32 32 58 32" fill="none" stroke="#fff"/><rect x="32" y="65" width="56" height="36" rx="10" fill="#ffbc33"/><path d="M33 77H87M74 77V84"/><rect x="51" y="41" width="18" height="14" rx="3" fill="#fff"/></svg>',
   }).map(([k, v]) => [
@@ -24,7 +32,7 @@ const cash = (x) =>
   x.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' }).replace(/,00$/, '')
 const M = (x) => 'R$ ' + x
 function model(n, r) {
-  const s = games[n - 1].rounds[r],
+  const s = basicGames[n - 1].rounds[r],
     v = { ...s.visual }
   if (v.offers) v.cost = (i, x) => (x ? v.offers[i][1] * x + v.offers[i][2] : 0)
   return { ...s, visual: v, calc: (values) => calculate(n, s, v, values) }
@@ -147,11 +155,17 @@ function calculate(n, m, v, s) {
 
 /** @param {HTMLElement} element @param {import('./screen').FinanceHost} host */
 export function mountFinance(element, host) {
+  const intermediate = host.tier === 'intermediario'
+  const games = intermediate ? intermediateGames : basicGames
+  const demoLines = intermediate ? intermediateDemos : basicDemos
+  const DATA = games.map((g) => [g.title, g.img])
+  const scenes = games.map((g) => g.scenes)
   const life = new AbortController()
   const root = element.shadowRoot || element.attachShadow({ mode: 'open' })
   root.innerHTML =
     '<style>' +
     styles +
+    (intermediate ? extraStyles : '') +
     '</style><div id="surface"><main id="trail" hidden></main><main id="play" hidden></main><dialog id="library"></dialog><div id="notice" role="status" hidden></div></div>'
   const frame = root.getElementById('surface')
   const field = host.screen === 'field'
@@ -234,7 +248,7 @@ export function mountFinance(element, host) {
   const $ = (id) => root.getElementById(id),
     ico = (k) => IC[k].replace('<svg', '<svg aria-hidden="true"'),
     pic = (k, cl = '') => `<img alt="" draggable="false" class="pic ${cl}" src="${ART[k]}">`
-  const band = 'Educação Financeira · Construtor · Básico'
+  const band = 'Educação Financeira · Construtor · ' + (intermediate ? 'Intermediário' : 'Básico')
   const groups = [
     [1, 5, 'Dinheiro e escolhas'],
     [6, 5, 'Metas e cálculos'],
@@ -281,17 +295,38 @@ export function mountFinance(element, host) {
   let speaking = false
   function audioUI(on) {
     speaking = on
+    const reader = $('library').querySelector('[data-do="readWord"]')
+    if (reader) reader.innerHTML = ico(on ? 'Pause' : 'Volume2') + (on ? ' Parar' : ' Ouvir')
     for (const k of root.querySelectorAll('[data-do="listen"]')) {
       k.innerHTML = ico(on ? 'Pause' : 'Volume2') + '<span>' + (on ? 'Parar' : 'Ouvir') + '</span>'
       k.setAttribute('aria-label', on ? 'Parar narração' : 'Ouvir')
     }
   }
 
+  let afterVoice,
+    fallback,
+    started = false
   function silence() {
+    clearTimeout(fallback)
+    afterVoice = undefined
+    started = false
     host.stop()
     audioUI(false)
   }
-  function say(texts) {
+  function say(texts, complete) {
+    clearTimeout(fallback)
+    started = false
+    afterVoice = complete
+    if (complete)
+      fallback = setTimeout(
+        () => {
+          if (!started && afterVoice === complete) {
+            afterVoice = undefined
+            complete()
+          }
+        },
+        Math.max(4500, demoText().length * 85),
+      )
     audioUI(true)
     host.speak([texts].flat().filter(Boolean))
   }
@@ -359,7 +394,7 @@ export function mountFinance(element, host) {
     n = j
     tab = n > 22 ? 1 : 0
     r = i ?? resume(n)
-    m = model(n, r)
+    m = intermediate ? intermediateModel(games[n - 1].rounds[r]) : model(n, r)
     frame.dataset.theme = jump(n)
     $('trail').hidden = true
     $('play').hidden = false
@@ -412,6 +447,27 @@ export function mountFinance(element, host) {
       .map(() => pic(k))
       .join('')}</div>`
   function bench() {
+    if (intermediate)
+      return intermediateBoard({
+        m,
+        n,
+        r,
+        S,
+        chosen,
+        phase,
+        demo,
+        btn,
+        ico,
+        pic,
+        bg,
+        pr,
+        range,
+        title,
+        steps,
+        panel,
+        tokens,
+        strip,
+      })
     const [x, y, z] = S,
       v = m.visual || {},
       a = v.a,
@@ -668,16 +724,16 @@ export function mountFinance(element, host) {
  ${msg && phase === 'work' && m.kind !== 'link' ? '<div class="reminder">' + m.q + '</div>' : ''}
  ${
    demo
-     ? demoPanel() + extra
+     ? demoPanel() + '<div style="display:contents" inert>' + extra + '</div>'
      : isWhy
        ? `<h2>${m.ask || 'Como você explicaria o resultado?'}</h2><div class="choices">${reasons()
            .map((v, i) => btn('why:' + i, v, bg(reason === i), pr(reason === i)))
            .join('')}</div>`
        : wonNow
-         ? `<h2>${Object.keys(book.done).length === 132 ? 'Mapa completo · 132 estrelas!' : count(n) === 3 ? 'Atividade completa!' : 'Você conseguiu!'}</h2><div>${escapeText(m.why || '')}</div>${m.kind === 'link' || (r === 2 && m.kind !== 'pay') ? '' : extra}${btn('map', ico('Map') + ' Voltar ao mapa', 'example')}`
+         ? `<h2>${Object.keys(book.done).length === 132 ? 'Mapa completo · 132 estrelas!' : count(n) === 3 ? 'Atividade completa!' : 'Você conseguiu!'}</h2><div>${escapeText(m.why || '')}</div>${['link', 'trade', 'race'].includes(m.kind) || (r === 2 && m.kind !== 'pay') ? '' : extra}${btn('map', ico('Map') + ' Voltar ao mapa', 'example')}`
          : `<h2>${m.goal}</h2>${extra}${record && m.kind !== 'link' ? '<small class="previous">Última tentativa · ' + record + '</small>' : ''}`
 }</div></div></article>
- <div class="bottom">${demo ? btn('endDemo', 'Minha vez ' + ico('ArrowRight'), 'primary', 'id="check"') : btn('hint', ico('Lightbulb'), '', title('Dica') + ' id="bulb"') + btn('restart', ico('RotateCcw'), '', title('Recomeçar') + ' id="retry"') + (!wonNow ? btn('undo', ico('Undo2'), '', title(isWhy ? 'Rever montagem' : 'Desfazer') + (historyList.length || isWhy ? '' : ' disabled')) : '') + btn(wonNow ? 'next' : 'check', wonNow ? nextLabel() + ' ' + ico('ArrowRight') : ico('Check') + ' Conferir', 'primary ' + (wonNow ? 'passed' : ''), 'id="check"')}</div>`
+ <div class="bottom">${demo ? btn('endDemo', 'Minha vez ' + ico('ArrowRight'), 'primary', 'id="check"') : (intermediate ? btn('words', ico('BookOpen'), '', title('Caderno de palavras') + ' id="notebook"') : '') + btn('hint', ico('Lightbulb'), '', title('Dica') + ' id="bulb"') + btn('restart', ico('RotateCcw'), '', title('Recomeçar') + ' id="retry"') + (!wonNow ? btn('undo', ico('Undo2'), '', title(isWhy ? 'Rever montagem' : 'Desfazer') + (historyList.length || isWhy ? '' : ' disabled')) : '') + btn(wonNow ? 'next' : 'check', wonNow ? nextLabel() + ' ' + ico('ArrowRight') : ico('Check') + ' Conferir', 'primary ' + (wonNow ? 'passed' : ''), 'id="check"')}</div>`
     if (field) {
       $('back').hidden = true
       $('progress').hidden = true
@@ -736,7 +792,7 @@ export function mountFinance(element, host) {
       return feedback(
         'Falta o bilhete ' + (S.indexOf(-1) + 1) + '. Toque em uma ficha e depois nesse bilhete.',
       )
-    if (n === 1 && r === 2) {
+    if (!intermediate && n === 1 && r === 2) {
       const value = S[0] + 2 * S[1] + 5 * S[2]
       if (value !== 9) return feedback(m.calc(S))
       if (!first) {
@@ -786,6 +842,18 @@ export function mountFinance(element, host) {
   }
   function change([a, i, j]) {
     if (phase !== 'work') return
+    if (
+      m.kind === 'trade' &&
+      a === 'set' &&
+      i === 1 &&
+      j &&
+      m.visual.start + (S[0] === 2 ? m.visual.sale - 1 : S[0] * m.visual.sale) < m.visual.p
+    )
+      return feedback(
+        S[0]
+          ? 'Ainda falta R$ 1. Desfaça a venda e compare com a outra proposta.'
+          : 'O dinheiro ainda não é suficiente. Quem quer comprar a pipa?',
+      )
     if (a === 'pick') {
       chosen = chosen === i ? -1 : i
       msg = tone = ''
@@ -793,6 +861,12 @@ export function mountFinance(element, host) {
       return
     }
     const old = S.slice()
+    const movesFunds = ['village', 'payPix'].includes(m.kind) && a === 'inc'
+    const sourceIndex = Number(m.kind === 'payPix' ? j < 0 : j > 0)
+    const startPoint = movesFunds
+      ? root.querySelectorAll('.flowAccounts img')[sourceIndex].getBoundingClientRect()
+      : null
+    const oldWidths = Array.from($('work').querySelectorAll('.fill i'), (k) => k.style.width)
     const transfer = m.kind === 'pay' && a === 'inc'
     if (m.kind === 'split') chosen = -1
     const splitting = m.kind === 'split' && a === 'inc'
@@ -805,18 +879,34 @@ export function mountFinance(element, host) {
           ? root.querySelector('[data-do="pick:' + chosen + '"] img')
           : null
     const from = source?.getBoundingClientRect()
+    const returned = a === 'place' && chosen < 0 && S[i] >= 0 ? S[i] : -1
+    const fromTicket =
+      returned >= 0
+        ? root.querySelector('[data-do="place:' + i + '"] img')?.getBoundingClientRect()
+        : null
     if (a === 'place') {
       if (chosen < 0 && S[i] < 0) return feedback('Primeiro toque na ficha que quer colocar aqui.')
       if (chosen >= 0 && S.includes(chosen)) S[S.indexOf(chosen)] = S[i]
       S[i] = chosen
       chosen = -1
     }
-    if (a === 'inc') S[i] += j
+    if (a === 'inc') {
+      S[i] += j
+      if (m.kind === 'window') S[1] = -1
+    }
+    if (a === 'toggle') {
+      S[0] ^= 1 << i
+      S[1] |= 1 << i
+    }
+
     if (a === 'flip') {
       S[i] = +!S[i]
       if (m.kind === 'prices') S[3] = -1
     }
-    if (a === 'set') S[i] = j
+    if (a === 'set') {
+      S[i] = j
+      if (intermediate && m.kind === 'growth') S[1] |= 1 << j
+    }
     if (a === 'see') S[0] |= i
     if (S.join() !== old.join()) {
       historyList.push(old)
@@ -825,6 +915,89 @@ export function mountFinance(element, host) {
     msg = tone = ''
     save()
     paint()
+    if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      $('work')
+        .querySelectorAll('.fill i')
+        .forEach((el, t) => {
+          if (oldWidths[t] && el.style.width !== oldWidths[t])
+            el.animate([{ width: oldWidths[t] }, { width: el.style.width }], {
+              duration: 380,
+              easing: 'ease-out',
+            })
+        })
+      if (fromTicket) {
+        const to = root
+          .querySelector('[data-do="pick:' + returned + '"] img')
+          ?.getBoundingClientRect()
+        if (to) {
+          const flight = document.createElement('img')
+          flight.alt = ''
+          flight.src = ART[m.rows[returned][0]]
+          flight.className = 'flight'
+          flight.style.cssText =
+            'left:' +
+            fromTicket.x +
+            'px;top:' +
+            fromTicket.y +
+            'px;width:' +
+            fromTicket.width +
+            'px;height:' +
+            fromTicket.height +
+            'px'
+          frame.append(flight)
+          flight.animate(
+            [
+              { transform: 'none' },
+              {
+                transform:
+                  'translate(' +
+                  (to.x - fromTicket.x + (to.width - fromTicket.width) / 2) +
+                  'px,' +
+                  (to.y - fromTicket.y + (to.height - fromTicket.height) / 2) +
+                  'px) scale(' +
+                  to.width / fromTicket.width +
+                  ')',
+              },
+            ],
+            { duration: 430, easing: 'ease-in-out' },
+          ).onfinish = () => flight.remove()
+        }
+      }
+      if (movesFunds) {
+        const dest = root
+          .querySelectorAll('.flowAccounts img')
+          [1 - sourceIndex].getBoundingClientRect()
+        const coin = document.createElement('div')
+        coin.className = 'flyingAmount'
+        coin.innerHTML = pic('coin') + M(m.kind === 'payPix' ? 2 : 1)
+        coin.style.left = startPoint.left + startPoint.width / 2 - 39 + 'px'
+        coin.style.top = startPoint.top + startPoint.height / 2 + 'px'
+        frame.append(coin)
+        const dx = dest.left - startPoint.left
+        coin.animate(
+          [
+            { transform: 'translate(0,0)' },
+            { transform: 'translate(' + dx / 2 + 'px,-52px)' },
+            { transform: 'translate(' + dx + 'px,0)' },
+          ],
+          { duration: 550, easing: 'ease-in-out' },
+        ).onfinish = () => coin.remove()
+      }
+    }
+    if (
+      m.kind === 'trade' &&
+      a === 'set' &&
+      !matchMedia('(prefers-reduced-motion: reduce)').matches
+    ) {
+      const obj = $('mygoods').querySelector('img')
+      obj.animate(
+        [
+          { transform: 'translateX(' + (i ? 80 : -70) + 'px) scale(.74)', opacity: 0.3 },
+          { transform: 'none', opacity: 1 },
+        ],
+        { duration: 380, easing: 'ease-out' },
+      )
+    }
     if (from && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
       const dest = splitting
         ? root.querySelector(
@@ -866,6 +1039,17 @@ export function mountFinance(element, host) {
       ).onfinish = () => ghost.remove()
     }
   }
+  function words() {
+    const [word, definition, example] = games[n - 1].words
+    $('library').innerHTML =
+      `<div class="wordTitle">${pic(DATA[n - 1][1])}<div><small>Caderno de palavras</small><h2 id="word">${word}</h2></div></div><p>${definition}</p><div class="notepad">${example}</div><div class="wordActions">${btn('readWord', ico('Volume2') + ' Ouvir') + btn('close', 'Voltar', 'primary')}</div>`
+    $('library').setAttribute('aria-label', 'Caderno de palavras')
+    $('library').showModal()
+  }
+  listen($('library'), 'close', () => {
+    silence()
+    $('library').removeAttribute('aria-label')
+  })
   function adult() {
     $('library').innerHTML =
       `<h2>Para a família</h2><strong>${n}. ${DATA[n - 1][0]}</strong><p>${m.h}</p><p><b>Para conversar</b><br>${games[n - 1].rounds[2].ask}</p><p>Peça à criança que mostre o que mudaria se tentasse outra opção. Depois, convide-a a explicar como conferiu o resultado.</p><p>As estrelas abrem três desafios. A lâmpada dá uma pista, a seta curva desfaz e o botão rosa recomeça o desafio. Ouvir lê a atividade em voz alta.</p><small>Simulação educativa com valores fictícios. </small>${btn('close', 'Voltar à atividade', 'primary')}`
@@ -876,7 +1060,22 @@ export function mountFinance(element, host) {
     const [a, b, c] = str.split(':'),
       i = +b,
       j = +c
-    if (a === 'listen' && speaking) return silence()
+    if (intermediate && demo && (a === 'tell' || a === 'listen')) {
+      const turnOn = !narrated
+      silence()
+      narrated = turnOn
+      paused = !turnOn
+      paint()
+      showStep()
+      return
+    }
+    if (['listen', 'readWord'].includes(a) && speaking) return silence()
+    if (a === 'words') {
+      silence()
+      return words()
+    }
+    if (a === 'readWord') return say(games[n - 1].words.slice(0, 3))
+
     silence()
     if (a === 'map') return leave()
     if (a === 'page') {
@@ -913,7 +1112,7 @@ export function mountFinance(element, host) {
       paint()
       showStep()
       if (a === 'pauseDemo') return
-      if (a === 'voice' || a === 'listen') return say(demoText())
+      if (a === 'voice' || a === 'listen' || a === 'prompt') return say(demoText())
     }
     if (a === 'listen') {
       if (!$('trail').hidden)
@@ -928,9 +1127,13 @@ export function mountFinance(element, host) {
             : [
                 m.q,
                 m.goal,
-                ...(m.facts
-                  ? [...m.facts, ...m.ids.map((k) => m.rows[k][1] + '. ' + m.rows[k][2])]
-                  : (m.visual?.facts || m.visual?.items || m.visual?.goods || []).map((t) => t[1])),
+                ...(intermediate
+                  ? readData(m, S)
+                  : m.facts
+                    ? [...m.facts, ...m.ids.map((k) => m.rows[k][1] + '. ' + m.rows[k][2])]
+                    : (m.visual?.facts || m.visual?.items || m.visual?.goods || []).map(
+                        (t) => t[1],
+                      )),
               ],
       )
     }
@@ -938,8 +1141,11 @@ export function mountFinance(element, host) {
       return say(a === 'prompt' ? (phase === 'why' ? m.ask : m.q) : msg || m.q)
     if (a === 'endDemo') return endDemo(true)
     if (a === 'againDemo') {
+      const voice = narrated
       endDemo(false)
-      return startDemo()
+      startDemo()
+      if (voice) run('tell')
+      return
     }
     if (demo) return
     if (a === 'demo') return startDemo()
@@ -952,10 +1158,16 @@ export function mountFinance(element, host) {
         : n === 44 || host.noNext
           ? leave()
           : transact(() => host.open(n + 1))
+    if (a === 'barter')
+      return feedback('Leo não quer a pipa. Procure uma pessoa que queira comprá-la.')
     if (a === 'hint') {
       host.onHint?.(r)
       if (!field) save()
-      feedback(m.h, 'hinting')
+      const words = games[n - 1].words
+      feedback(
+        intermediate && phase === 'why' ? (msg === words[3] ? words[2] : words[3]) : m.h,
+        'hinting',
+      )
       return
     }
     if (a === 'restart') {
@@ -985,7 +1197,8 @@ export function mountFinance(element, host) {
     }
     if (a === 'why') {
       reason = i
-      msg = tone = ''
+      msg = intermediate ? 'Confira se a explicação combina com as duas pistas.' : ''
+      tone = ''
       save()
       paint()
       return
@@ -1004,8 +1217,9 @@ export function mountFinance(element, host) {
     if (b && !b.disabled) run(b.dataset.do)
   })
 
-  let paused = false
-  const demoText = () => demoLines[m.kind][stage]
+  let paused = false,
+    narrated = false
+  const demoText = () => (m.lines || demoLines[m.kind])[stage]
   function startDemo() {
     saved = {
       S,
@@ -1023,58 +1237,71 @@ export function mountFinance(element, host) {
     demo = true
     stage = 0
     paused = false
-    if (m.kind === 'pack' && n === 3)
-      m = {
-        ...m,
-        q: 'No exemplo, teste quanto custam dois produtos.',
-        example: [
-          ['flip', 2],
-          ['flip', 1],
-          ['flip', 2],
-        ],
-      }
-    if (m.kind === 'race')
-      m = { ...m, q: 'No exemplo, avance as duas contas e compare os ganhos.', init: [2] }
-    if (m.kind === 'date' && n === 29)
-      m = { ...m, q: 'No exemplo, acompanhe os dias depois do crédito.', init: [13] }
-    if (m.kind === 'audit')
-      m = {
-        ...m,
-        q: 'No exemplo, pratique marcar e desmarcar opções.',
-        visual: {
-          ...m.visual,
-          facts: [
-            ['book', 'Livro'],
-            ['pencil', 'Lápis'],
-            ['ball', 'Bola'],
-            ['kite', 'Pipa'],
+    narrated = false
+    if (intermediate) {
+      if (m.kind === 'trade')
+        m = { ...m, q: 'No exemplo, Lia vende a pipa, paga a bola e desfaz a compra.' }
+      if (m.kind === 'link')
+        m = {
+          ...m,
+          q: 'Um exemplo com o primeiro bilhete. ' + m.facts[0],
+          facts: [m.facts[0]],
+          init: [-1],
+        }
+    } else {
+      if (m.kind === 'pack' && n === 3)
+        m = {
+          ...m,
+          q: 'No exemplo, teste quanto custam dois produtos.',
+          example: [
+            ['flip', 2],
+            ['flip', 1],
+            ['flip', 2],
           ],
-        },
-      }
-    if (m.kind === 'pay')
-      m = {
-        ...m,
-        visual: { p: 6, a: 'bread', item: 'pão' },
-        q: 'No exemplo, o pão custa seis reais.',
-        calc: ([a, b, c]) => 'No caixa · ' + cash(a + 2 * b + 5 * c),
-      }
-    if (m.kind === 'link')
-      m = {
-        ...m,
-        q: 'Lia vai desenhar. Escolha o que ela precisa.',
-        ids: [1, 0],
-        rows: [
-          ['pencil', 'Lápis', 'Serve para escrever e desenhar.'],
-          ['ball', 'Bola', 'Serve para jogar.'],
-        ],
-        facts: ['Desenhar no papel.'],
-        init: [-1],
-        example: [
-          ['pick', 0],
-          ['place', 0],
-          ['place', 0],
-        ],
-      }
+        }
+      if (m.kind === 'race')
+        m = { ...m, q: 'No exemplo, avance as duas contas e compare os ganhos.', init: [2] }
+      if (m.kind === 'date' && n === 29)
+        m = { ...m, q: 'No exemplo, acompanhe os dias depois do crédito.', init: [13] }
+      if (m.kind === 'audit')
+        m = {
+          ...m,
+          q: 'No exemplo, pratique marcar e desmarcar opções.',
+          visual: {
+            ...m.visual,
+            facts: [
+              ['book', 'Livro'],
+              ['pencil', 'Lápis'],
+              ['ball', 'Bola'],
+              ['kite', 'Pipa'],
+            ],
+          },
+        }
+      if (m.kind === 'pay')
+        m = {
+          ...m,
+          visual: { p: 6, a: 'bread', item: 'pão' },
+          q: 'No exemplo, o pão custa seis reais.',
+          calc: ([a, b, c]) => 'No caixa · ' + cash(a + 2 * b + 5 * c),
+        }
+      if (m.kind === 'link')
+        m = {
+          ...m,
+          q: 'Lia vai desenhar. Escolha o que ela precisa.',
+          ids: [1, 0],
+          rows: [
+            ['pencil', 'Lápis', 'Serve para escrever e desenhar.'],
+            ['ball', 'Bola', 'Serve para jogar.'],
+          ],
+          facts: ['Desenhar no papel.'],
+          init: [-1],
+          example: [
+            ['pick', 0],
+            ['place', 0],
+            ['place', 0],
+          ],
+        }
+    }
     reset(false)
     paint()
     $('play').scrollTop = 0
@@ -1096,19 +1323,30 @@ export function mountFinance(element, host) {
   }
   function showStep() {
     clearTimeout(timer)
-    if (!demo || stage === 3) return
+    if (!demo) return
+    if (narrated && !paused) {
+      const step = stage
+      say(demoText(), () => {
+        if (!demo || paused || step !== stage || stage === 3) return
+        timer = setTimeout(() => {
+          if (demo && narrated && !paused && step === stage) jumpStep(stage + 1)
+        }, 850)
+      })
+    }
+    if (stage === 3) return
     const act = m.example[stage],
       el = $('inside').querySelector('[data-do="' + act.join(':') + '"]')
     el?.classList.add('pointer')
-    if (!paused)
+    if (!paused && !narrated)
       timer = setTimeout(
         () => {
           if (demo && !paused) jumpStep(stage + 1)
         },
-        stage === 0 ? 2600 : 3000,
+        Math.max(3300, demoText().length * 75),
       )
   }
   function endDemo(redraw) {
+    silence()
     clearTimeout(timer)
     demo = false
     ;({ S, first, phase, historyList, msg, tone, reason, record, chosen, m } = saved)
@@ -1119,6 +1357,13 @@ export function mountFinance(element, host) {
     }
   }
   function demoPanel() {
+    if (intermediate)
+      return `<div class="demoBox"><div class="demoHead"><div class="demoProgress">${range(4)
+        .map((k) => '<i class="' + (k <= stage ? 'done' : '') + '"></i>')
+        .join(
+          '',
+        )}</div>${btn('tell', ico('Volume2') + (narrated ? ' Com voz' : ' Narrar'), narrated ? 'narrating' : '', pr(narrated) + title(narrated ? 'Desligar narração do exemplo' : 'Ouvir o exemplo passo a passo'))}</div><h2>${demoText()}</h2><div class="move demoKeys">${btn('demoPrev', ico('ChevronLeft'), '', title('Passo anterior') + (!stage ? ' disabled' : ''))}${btn(stage === 3 ? 'againDemo' : 'pauseDemo', stage === 3 ? ico('RotateCcw') + ' Repetir' : paused ? ico('Play') + ' Seguir' : ico('Pause') + ' Pausar')}${btn('demoNext', ico('ChevronRight'), '', title('Próximo passo') + (stage === 3 ? ' disabled' : ''))}</div></div>`
+
     return `<div class="demoBox"><div class="demoProgress">${range(4)
       .map((k) => '<i class="' + (k <= stage ? 'done' : '') + '"></i>')
       .join(
@@ -1200,11 +1445,23 @@ export function mountFinance(element, host) {
   } else enter(host.game, host.level)
   return {
     audio(active, failed) {
+      if (active) {
+        started = true
+        clearTimeout(fallback)
+      }
+      if (!active && afterVoice && (started || failed)) {
+        const next = afterVoice
+        clearTimeout(fallback)
+        afterVoice = undefined
+        next()
+      }
       audioUI(active)
       if (failed) notice('A voz não está disponível agora. Você pode continuar lendo.')
     },
     destroy() {
       life.abort()
+      clearTimeout(fallback)
+      afterVoice = undefined
       clearTimeout(timer)
       clearTimeout(delay)
       if (dirty) void flush().catch(() => {})

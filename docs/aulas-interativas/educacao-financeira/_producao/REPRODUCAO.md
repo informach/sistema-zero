@@ -49,3 +49,11 @@ bun test packages/core/tests/activity-games-construtor-financas.test.ts
 ```
 
 Depois do deploy de Members, Admin e Kids, selecione somente `docs/aulas-interativas/construtor/educacao-financeira/nativo/educacao-financeira-construtor-basico-jogos-03.biblioteca.json` em `.cache/olitef/changed-manifests.txt`. No fluxo autenticado de staging, confira a prévia de atualização antes da publicação. Verifique as 44 revisões vigentes por título e chave, pois a contagem de atividades da edição anterior é a mesma. No Kids, teste a retomada do primeiro pagamento de R$ 9, a recusa de uma combinação repetida e a correção da explicação sem apagar os dois pagamentos. Confira também a aba Investigações e o acesso às avaliações.
+
+### Intermediário do Construtor
+
+Execute as mesmas três verificações da seção anterior. O gerador confere ambos os níveis. O Intermediário usa a mecânica `fin_construtor` com `tier` igual a `intermediario`. A ausência de `tier` mantém as revisões do Básico compatíveis.
+
+Depois de verificar os serviços de staging, use o operador autenticado e selecione apenas `docs/aulas-interativas/construtor/educacao-financeira/nativo/educacao-financeira-construtor-intermediario-jogos-03.biblioteca.json` na lista de atualização. Confira a prévia, o mesmo slug e as 44 chaves antes de aplicar. Resolva conflitos editoriais antes de publicar. Verifique títulos, chaves e revisões vigentes após a troca. Preserve as tentativas anteriores no histórico.
+
+No Kids, confira as duas abas do mapa, a devolução da bola, a retomada da tentativa, o caderno e o exemplo narrado. Na segunda estrela da atividade 14, valide as duas distribuições de renda. Na 36, teste cada uma das três salas vazias. Confira também a pista após uma justificativa incorreta e o reinício após a conclusão.

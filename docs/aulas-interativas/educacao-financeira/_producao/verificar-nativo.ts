@@ -30,6 +30,7 @@ let lessons = 0
 const checked = new Set<string>()
 const games = new Map([
   ['educacao-financeira-construtor-basico', 44],
+  ['educacao-financeira-construtor-intermediario', 44],
   ['educacao-financeira-explorador-basico', 44],
   ['educacao-financeira-explorador-intermediario', 44],
   ['educacao-financeira-explorador-avancado', 44],
@@ -93,7 +94,8 @@ for (const library of catalog.libraries) {
         if (definition.kind === 'faisca_game' && definition.config.mechanic === 'fin_construtor') {
           const { solution, config } = definition
           assert(solution.mechanic === 'fin_construtor')
-          const twice = config.game === 1 && config.round === 3
+          assert.equal(config.tier ?? 'basico', library.slug.split('-').at(-1))
+          const twice = !config.tier && config.game === 1 && config.round === 3
           for (const values of solution.accepted) {
             const first = twice ? solution.accepted.find((x) => x !== values) : undefined
             const play = {

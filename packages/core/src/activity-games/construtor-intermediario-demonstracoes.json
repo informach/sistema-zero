@@ -1,0 +1,164 @@
+{
+  "payPix": [
+    "Envie R$ 2 para a loja.",
+    "Compare os saldos. Envie mais R$ 2.",
+    "Use a seta de volta para devolver R$ 2.",
+    "O que saiu de uma conta entrou na outra."
+  ],
+  "bikePlan": [
+    "Escolha um adesivo.",
+    "Agora inclua a pintura.",
+    "Retire a pintura.",
+    "O saldo mudou, mas o pneu ainda está furado."
+  ],
+  "village": [
+    "Passe um real para a casa A.",
+    "Passe mais um e compare as barras.",
+    "Devolva um real para a casa B.",
+    "A soma das rendas ficou igual."
+  ],
+  "tenths": [
+    "Pinte o primeiro bloco.",
+    "Pinte outro e veja a porcentagem.",
+    "Retire um bloco.",
+    "Cada bloco é um décimo da faixa inteira."
+  ],
+  "payout": [
+    "Marque o primeiro ano.",
+    "Inclua mais 12 meses.",
+    "Retire o segundo ano.",
+    "Cada linha inteira representa 12 pagamentos."
+  ],
+  "fund": [
+    "Abra a primeira carteira.",
+    "Abra a segunda e veja as empresas.",
+    "Marque a ação para experimentar.",
+    "Compare as figuras de cada carteira com as do índice."
+  ],
+  "indexMix": [
+    "Aumente o CDI.",
+    "Agora aumente o IPCA.",
+    "Volte o IPCA ao início.",
+    "Observe quando o contrato mudou."
+  ],
+  "maturity": [
+    "Veja os valores no primeiro cenário.",
+    "Abra o segundo cenário.",
+    "Experimente marcar o primeiro título.",
+    "Compare os dois valores de cada coluna."
+  ],
+  "window": [
+    "Avance uma hora.",
+    "Avance de novo até a pausa.",
+    "Volte uma hora.",
+    "Veja se o serviço está aberto e confira o prazo."
+  ],
+  "limit": [
+    "Marque o primeiro depósito.",
+    "Marque o segundo e olhe o grupo.",
+    "Retire o primeiro.",
+    "Confira o grupo antes de somar os valores."
+  ],
+  "rent": [
+    "Desocupe uma sala.",
+    "Deixe mais uma vazia.",
+    "Alugue a primeira de novo.",
+    "O aluguel de uma sala voltou para a soma."
+  ],
+  "minimum": [
+    "Veja o saldo inicial.",
+    "Confira quanto ficou após a primeira mudança.",
+    "Agora toque no saldo final.",
+    "Compare as alturas para achar o menor saldo."
+  ],
+  "trade": [
+    "Toque na banca para vender a pipa.",
+    "O dinheiro entrou na carteira. Agora compre a bola.",
+    "A bola veio para Lia. Veja a devolução.",
+    "A bola voltou a Leo e o dinheiro voltou à carteira."
+  ],
+  "inspect": [
+    "Abra a primeira pista.",
+    "Abra a segunda para comparar.",
+    "Experimente marcar a primeira.",
+    "A marca mostra a escolha. Você pode mudar antes de conferir."
+  ],
+  "discount": [
+    "Aplique o aumento primeiro.",
+    "Experimente usar o preço antigo.",
+    "Teste o desconto sobre o novo preço.",
+    "O preço final mudou quando a base mudou."
+  ],
+  "date": [
+    "Avance um passo no tempo.",
+    "Avance mais um. Observe o que mudou.",
+    "Volte um passo.",
+    "Use o calendário para encontrar o momento pedido."
+  ],
+  "race": [
+    "Avance uma rodada nas duas contas.",
+    "Avance mais uma e veja a diferença.",
+    "Volte uma rodada.",
+    "Observe em qual conta o ganho passa a render."
+  ],
+  "shop": [
+    "Acrescente um pacote à loja A.",
+    "Agora veja a outra cesta.",
+    "Retire o pacote da loja B.",
+    "Compare as quantidades e os totais antes de marcar a loja."
+  ],
+  "split": [
+    "Uma peça para o lanche.",
+    "Outra para o cofrinho.",
+    "Devolva a do cofrinho.",
+    "Veja como mudou a quantidade livre."
+  ],
+  "result": [
+    "Abra o primeiro final.",
+    "Agora abra o segundo.",
+    "Teste um resultado abaixo de zero.",
+    "O sinal de menos mostra uma perda."
+  ],
+  "time": [
+    "Marque o plano A.",
+    "Marque também o plano B.",
+    "Desmarque o plano A.",
+    "Compare o início da faixa verde com o prazo em amarelo."
+  ],
+  "growth": [
+    "Teste uma base.",
+    "Veja como os juros mudam com outra base.",
+    "Compare o valor inicial e o saldo atualizado.",
+    "Confira qual regra vale nesta rodada."
+  ],
+  "ledger": [
+    "Marque um recibo.",
+    "Acrescente outro movimento.",
+    "Retire o primeiro recibo.",
+    "Veja como a conta mudou."
+  ],
+  "fraction": [
+    "Marque uma parte.",
+    "Junte mais uma parte igual.",
+    "Desmarque a primeira.",
+    "Observe quanto ficou marcado."
+  ],
+  "weeks": [
+    "Avance uma semana.",
+    "Mais uma semana de economia.",
+    "Volte uma semana.",
+    "Observe o valor guardado e a meta."
+  ],
+  "bill": [
+    "Inclua a primeira parcela.",
+    "Inclua outra parcela.",
+    "Retire uma parcela.",
+    "A entrada aparece só uma vez na conta."
+  ],
+  "power": [
+    "Acrescente um livro.",
+    "Veja o preço de dois.",
+    "Retire um livro.",
+    "Confira quanto ainda pode gastar."
+  ]
+}

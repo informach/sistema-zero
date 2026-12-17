@@ -14,7 +14,7 @@ import { Library, Puzzle } from 'lucide-react'
 import Link from 'next/link'
 import { type ReactNode, useCallback, useEffect, useMemo } from 'react'
 import { FinanceMap } from '@/components/kids/construtor/financeira'
-import { financeNumber } from '@/components/kids/construtor/financeira-progress'
+import { financeLibrary } from '@/components/kids/construtor/financeira-progress'
 import { ConstructorMap } from '@/components/kids/construtor/matematica/mapa'
 import {
   isConstructorLibrary,
@@ -74,7 +74,7 @@ export function LibraryActivities({
   const trilha = useMemo(() => (items ? faiscaTrilhaDaBiblioteca(items) : null), [items])
   const vila = items && vilaTier(items)
   const construtor = items && possibleConstructorLibrary(items)
-  const finance = items?.length && items.every((i) => financeNumber(i.title))
+  const finance = items && financeLibrary(items)
   const pending = (!!finance || !!vila || construtor) && catalog.page?.hasMore && !catalog.error
   useEffect(() => {
     if (pending && !catalog.loading) void catalog.more()
