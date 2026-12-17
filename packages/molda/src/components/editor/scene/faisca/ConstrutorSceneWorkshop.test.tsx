@@ -187,7 +187,7 @@ describe('Molda do Construtor: a tela da prancha 3', () => {
       })
       expect(began).toBe(false)
       // Girar a mesa só no Olhar da Mesa: de parada em parada, dando a volta.
-      for (const next of [1, 2, 3, 0]) {
+      for (const next of [1, 2, 3, 0] as const) {
         fireEvent.click(button(c.look.turn))
         await waitFor(() => expect(port.turntable.at(-1)).toBe(next))
       }
