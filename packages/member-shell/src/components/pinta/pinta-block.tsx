@@ -49,6 +49,7 @@ import {
 } from '../../lib/pinta-lesson-document'
 import { resolvePintaSeed } from '../../lib/pinta-seed'
 import type { PintaBlock, PintaStateView, PintaSubmissionResultView } from '../../lib/types'
+import { renderZappyPlatformListen } from '../creator/zappy-platform-listen'
 import { EsperaDaFaixa, NaoAbriuDaFaixa } from '../estados/estados-da-faixa'
 import { useLessonCopy } from '../lesson-copy-context'
 import {
@@ -363,9 +364,10 @@ export function PintaBlockView({
   useReportActivityExpanded(expanded)
 
   const deliveryRequest = useRef<{ key: string; id: string } | null>(null)
-  const submit = useCallback(async () => {
+  // `true` só quando enviou: o "Pronto!" da tela da faixa (`onFinish`) usa o mesmo caminho.
+  const submit = useCallback(async (): Promise<boolean> => {
     const handle = handleRef.current
-    if (!handle || !channel || !blockRevision || !player?.viewerId) return
+    if (!handle || !channel || !blockRevision || !player?.viewerId) return false
     setSubmitting(true)
     setError(null)
     try {
@@ -426,14 +428,27 @@ export function PintaBlockView({
       setMessage('')
       setMessageSpoken(false)
       player.refreshAfterStudio?.()
+      return true
     } catch (err) {
       setError(
         err instanceof Error ? err.message : 'Não consegui enviar o seu desenho. Tente de novo.',
       )
+      return false
     } finally {
       setSubmitting(false)
     }
   }, [lessonId, blockId, blockRevision, player, message, messageSpoken, channel])
+  // O "Pronto!" da tela da faixa na aula (`FAIXA_NA_AULA`): o MESMO envio do botão do bloco
+  // (impressão do conteúdo e "envio em dia" inclusos), sem a janela do recado. Estável (por ref)
+  // para não refazer o contexto do Pinta a cada letra do recado.
+  const submitRef = useRef(submit)
+  submitRef.current = submit
+  const aoTerminar = useCallback(() => submitRef.current(), [])
+  // A sessão alcança o envio do desenho (a mesma régua do botão "Enviar").
+  const podeEnviar =
+    content.purpose !== 'experiment' &&
+    !player?.deliveryUnavailable?.pinta &&
+    (!player?.submissionAllowedBlockIds || player.submissionAllowedBlockIds.includes(blockId))
 
   // Troca o desenho de agora com a "outra versão" guardada neste navegador.
   const doSwap = useCallback(async () => {
@@ -598,21 +613,18 @@ export function PintaBlockView({
           {expanded ? <Minimize2 className="size-4" /> : <Maximize2 className="size-4" />}
           {expanded ? 'Reduzir' : 'Expandir'}
         </Button>
-        {content.purpose !== 'experiment' &&
-          // C2: a sessão que não alcança o envio do desenho mostra o texto no rodapé (o tablet da
-          // escola envia desde o C2b, pelo BFF do crachá).
-          !player?.deliveryUnavailable?.pinta &&
-          (!player?.submissionAllowedBlockIds ||
-            player.submissionAllowedBlockIds.includes(blockId)) && (
-            <Button
-              size="sm"
-              onClick={() => setConfirmOpen(true)}
-              disabled={submitting || !ready || !channel || !blockRevision}
-            >
-              {submitting ? <Spinner /> : <Send className="size-4" />}
-              {submitted ? 'Enviar de novo' : pinta.enviar}
-            </Button>
-          )}
+        {/* C2: a sessão que não alcança o envio do desenho mostra o texto no rodapé (o tablet da
+            escola envia desde o C2b, pelo BFF do crachá). */}
+        {podeEnviar && (
+          <Button
+            size="sm"
+            onClick={() => setConfirmOpen(true)}
+            disabled={submitting || !ready || !channel || !blockRevision}
+          >
+            {submitting ? <Spinner /> : <Send className="size-4" />}
+            {submitted ? 'Enviar de novo' : pinta.enviar}
+          </Button>
+        )}
       </div>
 
       <div
@@ -655,6 +667,12 @@ export function PintaBlockView({
             onDocumentChange={subirRascunho}
             persistence={persistence}
             allowTools={content.allowTools}
+            // Sem envio possível (experimentar, sessão sem envio), o "Pronto!" só faz a festa.
+            {...(podeEnviar && channel && blockRevision ? { onFinish: aoTerminar } : {})}
+            // A voz do Zappy no Ouvir da tela da faixa: só no Kids.
+            {...(player?.creatorZappyVoice
+              ? { renderPlatformListen: renderZappyPlatformListen }
+              : {})}
           />
         ) : (
           <EsperaDaFaixa

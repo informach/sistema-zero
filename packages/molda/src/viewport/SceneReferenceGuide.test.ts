@@ -2,6 +2,7 @@ import { describe, expect, test } from 'bun:test'
 import type { Line, Mesh } from 'three'
 import {
   BONECO_COLOR,
+  FANTASMA_COLOR,
   FRENTE_COLOR,
   MEDIDA_COLOR,
   SceneReferenceGuide,
@@ -67,6 +68,43 @@ describe('o boneco e o Medir do Construtor no palco', () => {
     // A ponta vai para +x; os três cantos no topo da peça.
     expect(points.getX(0)).toBeGreaterThan(points.getX(1))
     for (let i = 0; i < 3; i++) expect(points.getY(i)).toBeCloseTo(2.02, 5)
+    guide.dispose()
+  })
+})
+
+describe('o referencial e o fantasma do Arquiteto no palco', () => {
+  test('eixos nas direções dadas a partir da peça, e o fantasma roxo tracejado', () => {
+    const guide = new SceneReferenceGuide()
+    guide.update({
+      boneco: null,
+      medida: null,
+      eixos: {
+        origin: [1, 2, 0],
+        size: 2,
+        dirs: [
+          [0, 0, -1],
+          [0, 1, 0],
+          [1, 0, 0],
+        ],
+      },
+      fantasma: { min: [-1, 0, -5], max: [1, 2, -3] },
+    })
+    expect(guide.root.visible).toBe(true)
+    const names = guide.root.children.map((child) => child.name)
+    expect(names).toContain('molda-fantasma-box')
+    const x = guide.root.getObjectByName('molda-eixo-x') as Line
+    const ponta = x.geometry.getAttribute('position')
+    // O X da peça girada ¼ de volta aponta para −Z do mundo.
+    expect([ponta.getX(1), ponta.getY(1), ponta.getZ(1)]).toEqual([1, 2, -2])
+    const fantasma = guide.root.getObjectByName('molda-fantasma-box') as unknown as {
+      material: { color: { getHex(): number } }
+    }
+    expect(fantasma.material.color.getHex()).toBe(FANTASMA_COLOR)
+    // Só o fantasma também acende o guia; sem nada, some.
+    guide.update({ boneco: null, medida: null, fantasma: { min: [0, 0, 0], max: [1, 1, 1] } })
+    expect(guide.root.visible).toBe(true)
+    guide.update({ boneco: null, medida: null })
+    expect(guide.root.visible).toBe(false)
     guide.dispose()
   })
 })

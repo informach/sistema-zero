@@ -15,6 +15,7 @@ import {
 } from './exploradorScene'
 import { FaiscaIcon } from './FaiscaIcons'
 import type { FaiscaArrow, FaiscaColor } from './faiscaScene'
+import { useMoldaFaixaPode } from './faixaNaAula'
 
 const copy = EXPLORADOR_SCENE_COPY
 
@@ -251,6 +252,9 @@ export function ExploradorPieceColumn({
   actions: ExploradorPieceActions
 }): JSX.Element {
   const off = !chosen || locked
+  // Na aula (`FAIXA_NA_AULA`), o que a professora não liberou SOME, como o trilho: Mover, Tamanho,
+  // Girar, Copiar e Tirar sem `model.pieces`; as cores sem cor liberada.
+  const aula = useMoldaFaixaPode()
   return (
     <aside aria-label={region} className="mld-fx-side" data-locked={locked || undefined}>
       <div className="mld-fx-piece">
@@ -265,133 +269,139 @@ export function ExploradorPieceColumn({
           {onde ? <p className="mld-fx-piece__onde">{onde}</p> : null}
         </div>
       </div>
-      <fieldset aria-label={copy.ways.group} className="mld-fx-jeitos">
-        {EXPLORADOR_JEITOS.map((entry) => {
-          const Icon = JEITO_ICON[entry]
-          return (
-            <button
-              key={entry}
-              type="button"
-              className="mld-fx-jeito"
-              aria-pressed={jeito === entry}
-              disabled={locked}
-              onClick={() => actions.jeito(entry)}
-            >
-              <Icon />
-              {JEITO_NAME[entry]}
-            </button>
-          )
-        })}
-      </fieldset>
-      <div className="mld-fx-jeito-area">
-        {jeito === 'mover' ? (
-          <fieldset aria-label={copy.move.group} className="mld-fx-pad">
-            <span />
-            <button
-              type="button"
-              className="mld-fx-ib"
-              aria-label={copy.move.back}
-              disabled={off}
-              onClick={() => actions.move('back')}
-            >
-              <FaiscaIcon.up />
-            </button>
-            <span />
-            <button
-              type="button"
-              className="mld-fx-ib"
-              aria-label={copy.move.left}
-              disabled={off}
-              onClick={() => actions.move('left')}
-            >
-              <FaiscaIcon.left />
-            </button>
-            <output className="mld-fx-pad__casa">{casa ?? ''}</output>
-            <button
-              type="button"
-              className="mld-fx-ib"
-              aria-label={copy.move.right}
-              disabled={off}
-              onClick={() => actions.move('right')}
-            >
-              <FaiscaIcon.right />
-            </button>
-            <span />
-            <button
-              type="button"
-              className="mld-fx-ib"
-              aria-label={copy.move.front}
-              disabled={off}
-              onClick={() => actions.move('front')}
-            >
-              <FaiscaIcon.down />
-            </button>
-            <span />
+      {aula.pecas ? (
+        <>
+          <fieldset aria-label={copy.ways.group} className="mld-fx-jeitos">
+            {EXPLORADOR_JEITOS.map((entry) => {
+              const Icon = JEITO_ICON[entry]
+              return (
+                <button
+                  key={entry}
+                  type="button"
+                  className="mld-fx-jeito"
+                  aria-pressed={jeito === entry}
+                  disabled={locked}
+                  onClick={() => actions.jeito(entry)}
+                >
+                  <Icon />
+                  {JEITO_NAME[entry]}
+                </button>
+              )
+            })}
           </fieldset>
-        ) : jeito === 'tamanho' ? (
+          <div className="mld-fx-jeito-area">
+            {jeito === 'mover' ? (
+              <fieldset aria-label={copy.move.group} className="mld-fx-pad">
+                <span />
+                <button
+                  type="button"
+                  className="mld-fx-ib"
+                  aria-label={copy.move.back}
+                  disabled={off}
+                  onClick={() => actions.move('back')}
+                >
+                  <FaiscaIcon.up />
+                </button>
+                <span />
+                <button
+                  type="button"
+                  className="mld-fx-ib"
+                  aria-label={copy.move.left}
+                  disabled={off}
+                  onClick={() => actions.move('left')}
+                >
+                  <FaiscaIcon.left />
+                </button>
+                <output className="mld-fx-pad__casa">{casa ?? ''}</output>
+                <button
+                  type="button"
+                  className="mld-fx-ib"
+                  aria-label={copy.move.right}
+                  disabled={off}
+                  onClick={() => actions.move('right')}
+                >
+                  <FaiscaIcon.right />
+                </button>
+                <span />
+                <button
+                  type="button"
+                  className="mld-fx-ib"
+                  aria-label={copy.move.front}
+                  disabled={off}
+                  onClick={() => actions.move('front')}
+                >
+                  <FaiscaIcon.down />
+                </button>
+                <span />
+              </fieldset>
+            ) : jeito === 'tamanho' ? (
+              <div className="mld-fx-grade2">
+                <Acao disabled={off} onClick={actions.bigger}>
+                  {copy.size.bigger}
+                </Acao>
+                <Acao disabled={off} onClick={actions.smaller}>
+                  {copy.size.smaller}
+                </Acao>
+                <Acao disabled={off} onClick={actions.longer}>
+                  {copy.size.longer}
+                </Acao>
+                <Acao disabled={off} onClick={actions.shorter}>
+                  {copy.size.shorter}
+                </Acao>
+                <Acao disabled={off} onClick={actions.thicker}>
+                  {copy.size.thicker}
+                </Acao>
+                <Acao disabled={off} onClick={actions.thinner}>
+                  {copy.size.thinner}
+                </Acao>
+              </div>
+            ) : (
+              <div className="mld-fx-grade2">
+                <Acao disabled={off} onClick={() => actions.turn(1)}>
+                  <FaiscaIcon.turnLeft />
+                  {copy.turn.here}
+                </Acao>
+                <Acao disabled={off} onClick={() => actions.turn(-1)}>
+                  <FaiscaIcon.turnRight />
+                  {copy.turn.there}
+                </Acao>
+                <Acao disabled={off} onClick={actions.lay}>
+                  {copy.turn.lay}
+                </Acao>
+                <Acao disabled={off} onClick={actions.stand}>
+                  {copy.turn.stand}
+                </Acao>
+              </div>
+            )}
+          </div>
           <div className="mld-fx-grade2">
-            <Acao disabled={off} onClick={actions.bigger}>
-              {copy.size.bigger}
+            <Acao disabled={off} onClick={actions.copy}>
+              <FaiscaIcon.copy />
+              {FAISCA_SCENE_COPY.piece.copy}
             </Acao>
-            <Acao disabled={off} onClick={actions.smaller}>
-              {copy.size.smaller}
-            </Acao>
-            <Acao disabled={off} onClick={actions.longer}>
-              {copy.size.longer}
-            </Acao>
-            <Acao disabled={off} onClick={actions.shorter}>
-              {copy.size.shorter}
-            </Acao>
-            <Acao disabled={off} onClick={actions.thicker}>
-              {copy.size.thicker}
-            </Acao>
-            <Acao disabled={off} onClick={actions.thinner}>
-              {copy.size.thinner}
+            <Acao disabled={off} onClick={actions.remove} className="mld-fx-acao--tirar">
+              <FaiscaIcon.remove />
+              {FAISCA_SCENE_COPY.piece.remove}
             </Acao>
           </div>
-        ) : (
-          <div className="mld-fx-grade2">
-            <Acao disabled={off} onClick={() => actions.turn(1)}>
-              <FaiscaIcon.turnLeft />
-              {copy.turn.here}
-            </Acao>
-            <Acao disabled={off} onClick={() => actions.turn(-1)}>
-              <FaiscaIcon.turnRight />
-              {copy.turn.there}
-            </Acao>
-            <Acao disabled={off} onClick={actions.lay}>
-              {copy.turn.lay}
-            </Acao>
-            <Acao disabled={off} onClick={actions.stand}>
-              {copy.turn.stand}
-            </Acao>
-          </div>
-        )}
-      </div>
-      <div className="mld-fx-grade2">
-        <Acao disabled={off} onClick={actions.copy}>
-          <FaiscaIcon.copy />
-          {FAISCA_SCENE_COPY.piece.copy}
-        </Acao>
-        <Acao disabled={off} onClick={actions.remove} className="mld-fx-acao--tirar">
-          <FaiscaIcon.remove />
-          {FAISCA_SCENE_COPY.piece.remove}
-        </Acao>
-      </div>
-      <fieldset aria-label={colorsLabel} className="mld-fx-cores">
-        {colors.map((entry) => (
-          <button
-            key={entry.hex}
-            type="button"
-            aria-label={entry.name}
-            aria-pressed={color === entry.hex}
-            disabled={off}
-            className="mld-fx-cor"
-            style={{ background: entry.hex }}
-            onClick={() => actions.paint(entry.hex)}
-          />
-        ))}
-      </fieldset>
+        </>
+      ) : null}
+      {aula.cor ? (
+        <fieldset aria-label={colorsLabel} className="mld-fx-cores">
+          {colors.map((entry) => (
+            <button
+              key={entry.hex}
+              type="button"
+              aria-label={entry.name}
+              aria-pressed={color === entry.hex}
+              disabled={off}
+              className="mld-fx-cor"
+              style={{ background: entry.hex }}
+              onClick={() => actions.paint(entry.hex)}
+            />
+          ))}
+        </fieldset>
+      ) : null}
     </aside>
   )
 }

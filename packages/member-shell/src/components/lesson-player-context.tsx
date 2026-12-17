@@ -52,6 +52,12 @@ export interface LessonPlayerContextValue {
   creatorPreferencesReadOnly?: boolean
   creatorBand?: import('@sistemazero/core/age-bands').AgeBand | null
   /**
+   * O "Ouvir" das telas de faixa nos blocos do Pinta e do Molda (`FAIXA_NA_AULA`, 17/12/2026) fala
+   * com a voz do Zappy da plataforma (`renderZappyPlatformListen`). Só o Kids liga; o Família e a
+   * Escola não passam, e a tela fica com a voz do aparelho.
+   */
+  creatorZappyVoice?: boolean
+  /**
    * O Inventor que respondeu "Já escrevi código" (proposta visual de 11/12/2026, prancha P2): o
    * Estúdio da aula abre na Ponte quando a parte permite. Ausente = abre no modo salvo.
    */

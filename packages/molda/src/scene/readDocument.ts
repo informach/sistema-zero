@@ -1,5 +1,9 @@
 /** Unreleased v2 reader. Intentionally separate from the destructive v1 repair/snap path. */
 
+import {
+  ARQUITETO_WORK_KEY,
+  sanitizeArquitetoWork,
+} from '@sistemazero/core/creations/arquiteto-work'
 import { INVENTOR_WORK_KEYS, sanitizeInventorWork } from '@sistemazero/core/creations/inventor-work'
 import {
   CREATION_VERSION_LIMITS,
@@ -406,12 +410,15 @@ export function readSceneDocumentStructure<Image>(
     // 3 = a cena com as versões nomeadas do Construtor; `versions` só existe a partir dela.
     // 4 = a de 3 com o trabalho do Inventor (plano, registro, créditos, conferências e a marca
     // `noContact` nas peças); esses campos só existem nela.
-    if (version !== 2 && version !== 3 && version !== 4)
+    // 5 = a de 4 com o trabalho do Arquiteto (`arquiteto`, 17/12/2026); o campo só existe nela.
+    if (version !== 2 && version !== 3 && version !== 4 && version !== 5)
       return { status: 'unsupported', version, raw }
-    const inventor = version === 4
+    const inventor = version >= 4
+    const arquiteto = version === 5
     v.record(row, '$', [
       ...(version >= 3 ? ['versions'] : []),
       ...(inventor ? INVENTOR_WORK_KEYS : []),
+      ...(arquiteto ? [ARQUITETO_WORK_KEY] : []),
       'id',
       'name',
       'createdAt',
@@ -505,6 +512,14 @@ export function readSceneDocumentStructure<Image>(
       )
         document.formatVersion = 4
     }
+    if (arquiteto) {
+      // O saneador do núcleo nunca lança; trabalho vazio ou torto some (o 5 volta como 4/3/2).
+      const work = sanitizeArquitetoWork(row[ARQUITETO_WORK_KEY])
+      if (work !== undefined) {
+        document.arquiteto = work
+        document.formatVersion = 5
+      }
+    }
     return { status: 'valid', document }
   } catch (error) {
     return {
@@ -588,6 +603,7 @@ function readSceneVersions(
       testLog: _testLog,
       credits: _credits,
       checks: _checks,
+      arquiteto: _arquiteto,
       ...snapshot
     } = read.document
     return { id, name, createdAt, snapshot }

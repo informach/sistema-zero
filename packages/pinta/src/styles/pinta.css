@@ -3851,3 +3851,762 @@
     width: auto;
   }
 }
+
+/* ── O PIXEL DE CADA FAIXA (17/12/2026, `FAIXA_NO_PIXEL`, plano §3) ─────────────────────────────
+   `faisca/pixel/FaiscaPixelEditor`: a casca do personagem e do cenário de pixel, da Faísca ao
+   Arquiteto. A raiz leva os modificadores das cascas de vetor (`.pin-faisca--explorador`,
+   `--construtor`, `--inventor`), então a régua (toque, raio, relevo, trilho, coluna) é a mesma da
+   faixa. Aqui só o que é do pixel: a folha com o `PixelCanvas`, os ajustes do trilho, a letra do
+   atalho, as listas (camadas, estados, plano), os cartões do Conferir, as prévias e o rodapé do
+   Zappy do Inventor e do Arquiteto. O Arquiteto (`.pin-pixel--arquiteto`): toque 44, raio 14. */
+[data-pinta-theme] .pin-pixel--arquiteto {
+  --pfx-toque: var(--fx-toque, 2.75rem);
+  --pfx-toque-g: var(--fx-toque-g, 3.25rem);
+  --pfx-raio: var(--fx-raio, 0.875rem);
+  --pfx-relevo: var(--fx-relevo, 3px);
+  --pfx-lista: 2.75rem;
+}
+[data-pinta-theme] .pin-pixel-linha {
+  position: relative;
+}
+[data-pinta-theme] .pin-pixel-folha {
+  position: relative;
+  display: flex;
+  min-width: 0;
+  min-height: 0;
+  flex: 1;
+}
+[data-pinta-theme] .pin-pixel-imagem {
+  display: block;
+  image-rendering: pixelated;
+}
+[data-pinta-theme] .pin-pixel-miniatura .pin-pixel-imagem,
+[data-pinta-theme] .pin-pixel-festa .pin-pixel-imagem,
+[data-pinta-theme] .pin-pixel-tocador__imagem {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+[data-pinta-theme] .pin-pixel-festa {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 4 / 3;
+  padding: 1rem;
+}
+[data-pinta-theme] .pin-pixel-tocador {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  display: grid;
+  place-items: center;
+  padding: 1rem;
+  border-radius: var(--pfx-raio);
+  background: rgb(255 255 255 / 0.94);
+}
+[data-pinta-theme] .pin-pixel-ajustes {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 0.5rem 0 0;
+  padding: 0.625rem 0 0;
+  border: 0;
+  border-top: 2px solid var(--pfx-linha);
+}
+[data-pinta-theme] .pin-pixel-ajuste {
+  min-height: var(--pfx-toque);
+  font-size: 0.875rem;
+}
+[data-pinta-theme] .pin-pixel-ajuste > svg {
+  width: 1.5rem;
+  height: 1.5rem;
+}
+[data-pinta-theme] .pin-pixel .pin-faisca-inst {
+  position: relative;
+}
+[data-pinta-theme] .pin-pixel-tecla {
+  position: absolute;
+  top: 4px;
+  right: 6px;
+  min-width: 1.25rem;
+  padding: 0 4px;
+  border-radius: 6px;
+  background: #eff3f9;
+  color: #46536e;
+  font-size: 0.75rem;
+  font-weight: 900;
+  line-height: 1.25rem;
+}
+[data-pinta-theme] .pin-pixel-carta {
+  flex-wrap: wrap;
+  align-items: center;
+  max-width: 100%;
+}
+[data-pinta-theme] .pin-pixel-dica {
+  max-width: 22rem;
+  margin: 0;
+}
+[data-pinta-theme] .pin-pixel-segmentos {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+[data-pinta-theme] .pin-pixel-ponto {
+  display: inline-block;
+  border-radius: 3px;
+  background: currentColor;
+}
+[data-pinta-theme] .pin-pixel-contagem {
+  color: #46536e;
+  font-size: 0.8125rem;
+  font-weight: 800;
+  letter-spacing: 0;
+  text-transform: none;
+}
+[data-pinta-theme] .pin-pixel-secao {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+[data-pinta-theme] .pin-pixel-lista {
+  display: flex;
+  flex-direction: column;
+  gap: 0.375rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+[data-pinta-theme] .pin-pixel-item {
+  display: flex;
+  align-items: center;
+  gap: 0.375rem;
+  padding: 4px;
+  border-radius: 0.875rem;
+  box-shadow: inset 0 0 0 2px #eff3f9;
+}
+[data-pinta-theme] .pin-pixel-item[data-ativa] {
+  background: #e5e0f7;
+  box-shadow: inset 0 0 0 2px #6d3bf5;
+}
+[data-pinta-theme] .pin-pixel-escolher,
+[data-pinta-theme] .pin-pixel-olho {
+  min-width: var(--pfx-lista, 2.75rem);
+  padding: 0;
+}
+[data-pinta-theme] .pin-pixel-bolinha {
+  width: 0.75rem;
+  height: 0.75rem;
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 2px currentColor;
+}
+[data-pinta-theme] .pin-pixel-escolher[aria-pressed="true"] .pin-pixel-bolinha {
+  background: currentColor;
+}
+[data-pinta-theme] .pin-pixel-parte {
+  width: 100%;
+  justify-content: space-between;
+}
+[data-pinta-theme] .pin-pixel-parte__nome {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+[data-pinta-theme] .pin-pixel-chip {
+  flex: none;
+  padding: 2px 10px;
+  border-radius: 999px;
+  background: #eff3f9;
+  color: #46536e;
+  font-size: 0.75rem;
+  font-weight: 900;
+}
+[data-pinta-theme] .pin-pixel-chip:is([data-estado="conferido"], [data-estado="feito"]) {
+  background: #dcf0e4;
+  color: #0b7a54;
+}
+[data-pinta-theme] .pin-pixel-chip:is([data-estado="mudou"], [data-estado="fazendo"]) {
+  background: #fff3d6;
+  color: #8a5a00;
+}
+[data-pinta-theme] .pin-pixel-cartao {
+  display: flex;
+  flex-direction: column;
+  gap: 0.375rem;
+  padding: 0.625rem;
+  border-radius: 0.75rem;
+  box-shadow: 0 0 0 2px var(--pfx-linha);
+}
+[data-pinta-theme] .pin-pixel-cartao[data-estado="conferido"] {
+  box-shadow: 0 0 0 2px #2fbf71;
+}
+[data-pinta-theme] .pin-pixel-cartao__titulo {
+  flex: 1;
+  font-size: 0.9375rem;
+}
+[data-pinta-theme] .pin-pixel-previa {
+  width: 100%;
+  max-height: 12rem;
+  object-fit: contain;
+  border-radius: 0.75rem;
+  box-shadow: 0 0 0 2px var(--pfx-linha);
+}
+[data-pinta-theme] .pin-pixel-campo {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+[data-pinta-theme] .pin-pixel-campo > input {
+  height: var(--pfx-lista, 2.75rem);
+  padding: 0 0.625rem;
+  border: 0;
+  border-radius: 0.75rem;
+  color: var(--pfx-tinta);
+  font-family: inherit;
+  font-size: 0.9375rem;
+  font-weight: 800;
+  box-shadow: inset 0 0 0 2px var(--pfx-degrau);
+}
+[data-pinta-theme] .pin-pixel-decisao {
+  display: flex;
+  flex-direction: column;
+  gap: 0.125rem;
+  padding: 0.5rem 0.625rem;
+  border-radius: 0.75rem;
+  background: #f4f7fb;
+  font-size: 0.875rem;
+}
+[data-pinta-theme] .pin-pixel-decisao > span {
+  color: #46536e;
+  font-weight: 700;
+}
+[data-pinta-theme] .pin-pixel-amostra {
+  width: var(--pfx-lista, 2.75rem);
+  height: var(--pfx-lista, 2.75rem);
+  flex: none;
+  border-radius: 0.75rem;
+  box-shadow: inset 0 0 0 2px rgb(15 26 51 / 0.14);
+}
+[data-pinta-theme] .pin-pixel-rodape {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 0.625rem;
+  min-height: 2.75rem;
+  padding: 0.25rem 0.875rem;
+  background: #fff;
+  box-shadow: 0 -2px 0 var(--pfx-linha);
+}
+[data-pinta-theme] .pin-pixel-rodape > img {
+  width: 2.5rem;
+  height: 2.5rem;
+  object-fit: contain;
+}
+[data-pinta-theme] .pin-pixel-rodape > p {
+  flex: 1;
+  margin: 0;
+  font-size: 0.9375rem;
+  font-weight: 800;
+}
+
+/* ── O PINTA DO ARQUITETO (17/12/2026, prancha 3 do canvas "Pinta e Molda para o Arquiteto") ─────
+   O `ArquitetoEditor` (montado pelo `FaiscaVectorEditor` com `band="arquiteto"`). A raiz leva os
+   modificadores do Explorador, do Construtor e do Inventor (as mesmas peças `.pin-construtor-*` e
+   `.pin-inventor-*`) e este, que afina a régua da prancha: toque 44, grande 52, raio 14 (os tokens
+   `--fx-*` da faixa mandam quando o host os põe), trilho de 13 ferramentas que rola por dentro.
+   Aqui só o que é do Arquiteto: o ponto verde da ferramenta nova, o estudo, as cores com nome, o
+   A | B, os contextos, os critérios, os estados e os painéis de decisões e referências. */
+[data-pinta-theme] .pin-faisca--arquiteto {
+  --pfx-toque: var(--fx-toque, 2.75rem);
+  --pfx-toque-g: var(--fx-toque-g, 3.25rem);
+  --pfx-raio: var(--fx-raio, 0.875rem);
+  --pfx-relevo: var(--fx-relevo, 3px);
+  --pfx-lista: 2.75rem;
+  --pin-arq-roxo: #6d3bf5;
+  --pin-arq-roxo-fundo: #e5e0f7;
+  --pin-arq-verde: #0b7a3e;
+  --pin-arq-fio: #d6deea;
+}
+[data-pinta-theme] .pin-faisca--arquiteto .pin-arquiteto-trilho {
+  overflow-y: auto;
+  scrollbar-width: none;
+}
+[data-pinta-theme] .pin-faisca--arquiteto .pin-arquiteto-trilho .pin-faisca-inst {
+  min-height: 2.75rem;
+}
+[data-pinta-theme] .pin-arquiteto-nova-ponto {
+  position: absolute;
+  top: 0.25rem;
+  left: 0.375rem;
+  width: 0.625rem;
+  height: 0.625rem;
+  border-radius: 999px;
+  background: var(--pin-arq-verde, #0b7a3e);
+  box-shadow: 0 0 0 2px #fff;
+}
+[data-pinta-theme] .pin-arquiteto-centro {
+  position: relative;
+}
+[data-pinta-theme] .pin-arquiteto-estudo {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.5rem 0.875rem;
+  border-radius: var(--pfx-raio);
+  background: #dcf0e4;
+  color: #005639;
+  font-weight: 800;
+}
+[data-pinta-theme] .pin-arquiteto-estudo > span {
+  flex: 1;
+}
+[data-pinta-theme] .pin-arquiteto-roxo {
+  background: var(--pin-arq-roxo, #6d3bf5);
+  color: #fff;
+  box-shadow: 0 3px 0 #4a1fc4;
+}
+[data-pinta-theme] .pin-arquiteto-roxo[aria-disabled="true"] {
+  background: #eff3f9;
+  color: #5b6883;
+  box-shadow: none;
+}
+[data-pinta-theme] .pin-arquiteto-verde {
+  background: var(--pin-arq-verde, #0b7a3e);
+  color: #fff;
+  box-shadow: 0 3px 0 #005639;
+}
+[data-pinta-theme] .pin-arquiteto-vazio {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  padding: 1.5rem;
+  text-align: center;
+}
+/* As cores do projeto (Desenhar). */
+[data-pinta-theme] .pin-arquiteto-cores {
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  gap: 0.375rem;
+  padding: 0.5rem 0.75rem;
+  border-radius: var(--pfx-raio);
+  background: #fff;
+  box-shadow: 0 0 0 1.5px var(--pin-arq-fio, #d6deea);
+}
+[data-pinta-theme] .pin-arquiteto-cores__linha {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+}
+[data-pinta-theme] .pin-arquiteto-cores__rotulo {
+  margin: 0;
+}
+[data-pinta-theme] .pin-arquiteto-cores__lista {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.375rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+[data-pinta-theme] .pin-arquiteto-cores__nota {
+  margin: 0;
+}
+[data-pinta-theme] .pin-arquiteto-cor {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  min-height: 2.75rem;
+  padding: 0 0.625rem 0 0.375rem;
+  border: 0;
+  border-radius: 999px;
+  background: #f4f7fb;
+  color: #0f1a33;
+  font-weight: 800;
+  cursor: pointer;
+}
+[data-pinta-theme] .pin-arquiteto-cor[aria-pressed="true"] {
+  background: #e2ebff;
+  box-shadow: 0 0 0 2px #1b5cf3;
+}
+[data-pinta-theme] .pin-arquiteto-cor__amostra {
+  display: inline-block;
+  width: 1.75rem;
+  height: 1.75rem;
+  flex: none;
+  border-radius: 999px;
+  box-shadow: inset 0 0 0 2px rgb(15 26 51 / 0.16);
+}
+[data-pinta-theme] .pin-arquiteto-cor__amostra--mini {
+  width: 1.125rem;
+  height: 1.125rem;
+}
+[data-pinta-theme] .pin-arquiteto-cores__form,
+[data-pinta-theme] .pin-arquiteto-cores__troca {
+  margin: 0;
+}
+/* Comparar: as duas alternativas lado a lado. */
+[data-pinta-theme] .pin-arquiteto-ab {
+  display: grid;
+  flex: 1;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem;
+  min-height: 0;
+  padding: 0.25rem;
+}
+[data-pinta-theme] .pin-arquiteto-alt {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  min-width: 0;
+  padding: 0.75rem;
+  border-radius: var(--pfx-raio);
+  background: #fff;
+  box-shadow: 0 0 0 1.5px var(--pin-arq-fio, #d6deea);
+}
+[data-pinta-theme] .pin-arquiteto-alt[data-escolhida] {
+  box-shadow: 0 0 0 2.5px var(--pin-arq-roxo, #6d3bf5);
+}
+[data-pinta-theme] .pin-arquiteto-alt__cabeca {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+[data-pinta-theme] .pin-arquiteto-alt__letra {
+  display: grid;
+  width: 2rem;
+  height: 2rem;
+  flex: none;
+  place-items: center;
+  border-radius: 0.625rem;
+  background: var(--pin-arq-roxo, #6d3bf5);
+  color: #fff;
+  font-weight: 900;
+}
+[data-pinta-theme] .pin-arquiteto-alt__letra[data-letra="B"] {
+  background: #c8246f;
+}
+[data-pinta-theme] .pin-arquiteto-alt__nome {
+  overflow: hidden;
+  min-width: 0;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+[data-pinta-theme] .pin-arquiteto-alt__svg {
+  display: block;
+  width: 100%;
+  min-height: 0;
+  flex: 1;
+  border-radius: 0.625rem;
+  background: #f4f7fb;
+}
+[data-pinta-theme] .pin-arquiteto-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+[data-pinta-theme] .pin-inventor-chip.pin-arquiteto-chip-roxo {
+  background: var(--pin-arq-roxo-fundo, #e5e0f7);
+  color: #4a1fc4;
+}
+[data-pinta-theme] .pin-arquiteto-julgar {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  padding: 0.375rem 0;
+}
+[data-pinta-theme] .pin-arquiteto-julgar__opcoes {
+  display: flex;
+  gap: 0.375rem;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+[data-pinta-theme] .pin-arquiteto-voto {
+  min-width: 2.75rem;
+  min-height: 2.75rem;
+  flex: 1;
+  border: 0;
+  border-radius: 0.75rem;
+  background: #fff;
+  color: #0f1a33;
+  font-weight: 900;
+  box-shadow: 0 0 0 1.5px var(--pin-arq-fio, #d6deea);
+  cursor: pointer;
+}
+[data-pinta-theme] .pin-arquiteto-voto[aria-pressed="true"] {
+  background: var(--pin-arq-roxo, #6d3bf5);
+  color: #fff;
+  box-shadow: 0 3px 0 #4a1fc4;
+}
+[data-pinta-theme] .pin-arquiteto-placar {
+  display: flex;
+  flex-direction: column;
+  gap: 0.375rem;
+  padding: 0.75rem;
+  border-radius: var(--pfx-raio);
+  background: #f4f7fb;
+}
+[data-pinta-theme] .pin-arquiteto-placar__texto {
+  margin: 0;
+  font-weight: 900;
+}
+/* Conferir: os contextos no palco. */
+[data-pinta-theme] .pin-arquiteto-contextos {
+  display: grid;
+  flex: 1;
+  grid-template-columns: repeat(auto-fill, minmax(12.5rem, 1fr));
+  align-content: start;
+  gap: 0.75rem;
+  min-height: 0;
+  margin: 0;
+  padding: 0.25rem;
+  overflow-y: auto;
+  list-style: none;
+}
+[data-pinta-theme] .pin-arquiteto-contexto {
+  display: flex;
+  flex-direction: column;
+  gap: 0.375rem;
+  padding: 0.625rem;
+  border-radius: var(--pfx-raio);
+  background: #fff;
+  box-shadow: 0 0 0 1.5px var(--pin-arq-fio, #d6deea);
+}
+[data-pinta-theme] .pin-arquiteto-contexto[data-selo="naoPassa"] {
+  box-shadow: 0 0 0 2px #c8246f;
+}
+[data-pinta-theme] .pin-arquiteto-contexto__cabeca {
+  display: flex;
+  align-items: center;
+  gap: 0.375rem;
+}
+[data-pinta-theme] .pin-arquiteto-contexto__svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 0.625rem;
+}
+[data-pinta-theme] .pin-arquiteto-contexto > p {
+  margin: 0;
+}
+[data-pinta-theme] .pin-arquiteto-pilulas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.375rem;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+[data-pinta-theme] .pin-arquiteto-pilula {
+  min-height: 2.75rem;
+  padding: 0 0.75rem;
+  border: 0;
+  border-radius: 999px;
+  background: #fff;
+  color: #0f1a33;
+  font-weight: 800;
+  box-shadow: 0 0 0 1.5px var(--pin-arq-fio, #d6deea);
+  cursor: pointer;
+}
+[data-pinta-theme] .pin-arquiteto-pilula[aria-pressed="true"] {
+  background: #e2ebff;
+  color: #1343b8;
+  box-shadow: 0 0 0 2px #1b5cf3;
+}
+[data-pinta-theme] .pin-arquiteto-criterio {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  padding: 0.625rem;
+  border-radius: 0.75rem;
+  background: #f4f7fb;
+}
+[data-pinta-theme] .pin-arquiteto-criterio > p {
+  margin: 0;
+}
+[data-pinta-theme] .pin-arquiteto-criterio__cabeca {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.375rem;
+}
+[data-pinta-theme] .pin-arquiteto-select {
+  width: 100%;
+  min-height: 2.75rem;
+  padding: 0 0.625rem;
+  border: 0;
+  border-radius: 0.75rem;
+  background: #fff;
+  color: #0f1a33;
+  font: inherit;
+  font-weight: 700;
+  box-shadow: 0 0 0 1.5px var(--pin-arq-fio, #d6deea);
+}
+/* Estados. */
+[data-pinta-theme] .pin-arquiteto-estados {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.375rem;
+}
+[data-pinta-theme] .pin-arquiteto-estado {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  min-height: 2.75rem;
+  padding: 0.375rem 0.75rem;
+  border: 0;
+  border-radius: 0.75rem;
+  background: #fff;
+  color: #0f1a33;
+  font-weight: 900;
+  box-shadow: 0 0 0 1.5px var(--pin-arq-fio, #d6deea);
+  cursor: pointer;
+}
+[data-pinta-theme] .pin-arquiteto-estado > span {
+  color: #46536e;
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+[data-pinta-theme] .pin-arquiteto-estado[aria-pressed="true"] {
+  background: var(--pin-arq-roxo-fundo, #e5e0f7);
+  box-shadow: 0 0 0 2px var(--pin-arq-roxo, #6d3bf5);
+}
+[data-pinta-theme] .pin-arquiteto-seta {
+  display: flex;
+  align-items: center;
+  gap: 0.375rem;
+  min-height: 2.75rem;
+  padding: 0 0.5rem;
+  border-radius: 0.75rem;
+  background: #f4f7fb;
+  font-weight: 800;
+}
+[data-pinta-theme] .pin-arquiteto-seta[data-ativa] {
+  box-shadow: 0 0 0 2px var(--pin-arq-roxo, #6d3bf5);
+}
+[data-pinta-theme] .pin-arquiteto-seta__quando {
+  color: #46536e;
+  font-weight: 700;
+}
+[data-pinta-theme] .pin-arquiteto-seta-form {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.375rem;
+}
+[data-pinta-theme] .pin-arquiteto-continuidade {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  padding: 0.75rem;
+  border-radius: var(--pfx-raio);
+  background: #dcf0e4;
+}
+[data-pinta-theme] .pin-arquiteto-continuidade[data-salto] {
+  background: #fff3c4;
+}
+[data-pinta-theme] .pin-arquiteto-continuidade > p {
+  margin: 0;
+}
+/* A carta da ferramenta nova. */
+[data-pinta-theme] .pin-arquiteto-nova {
+  position: absolute;
+  top: 3.75rem;
+  right: 0.75rem;
+  z-index: 4;
+  display: flex;
+  width: min(20rem, calc(100% - 1.5rem));
+  flex-direction: column;
+  gap: 0.25rem;
+  padding: 0.875rem;
+  border-radius: var(--pfx-raio);
+  background: #fff;
+  box-shadow:
+    0 0 0 2px var(--pin-arq-verde, #0b7a3e),
+    0 8px 24px rgb(15 26 51 / 0.18);
+}
+[data-pinta-theme] .pin-arquiteto-nova__cabeca {
+  display: flex;
+  align-items: center;
+}
+[data-pinta-theme] .pin-arquiteto-nova__titulo {
+  margin: 0;
+  font-size: 1.125rem;
+  font-weight: 900;
+}
+[data-pinta-theme] .pin-arquiteto-nova__texto {
+  margin: 0 0 0.25rem;
+}
+/* Painéis: decisões, pendências e referências. */
+[data-pinta-theme] .pin-arquiteto-form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding: 0.75rem;
+  border-radius: 0.75rem;
+  background: #f4f7fb;
+}
+[data-pinta-theme] .pin-arquiteto-campo {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  font-weight: 800;
+}
+[data-pinta-theme] .pin-arquiteto-decisao,
+[data-pinta-theme] .pin-arquiteto-referencia {
+  display: flex;
+  flex-direction: column;
+  gap: 0.125rem;
+  padding: 0.625rem;
+  border-radius: 0.75rem;
+  background: #f4f7fb;
+}
+[data-pinta-theme] .pin-arquiteto-pendencias {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.5rem;
+}
+[data-pinta-theme] .pin-arquiteto-pendencias__lado {
+  padding: 0.5rem;
+  border-radius: 0.75rem;
+  background: #dcf0e4;
+}
+[data-pinta-theme] .pin-arquiteto-pendencias__lado[data-lado="depois"] {
+  background: #eff3f9;
+}
+[data-pinta-theme] .pin-arquiteto-pendencia {
+  width: 100%;
+  min-height: 2.75rem;
+  padding: 0.25rem 0.5rem;
+  border: 0;
+  border-radius: 0.625rem;
+  background: #fff;
+  color: #0f1a33;
+  font-weight: 800;
+  text-align: left;
+  cursor: pointer;
+}
+[data-pinta-theme] .pin-inventor-chip[data-tipo="zappy"] {
+  background: var(--pin-arq-roxo-fundo, #e5e0f7);
+  color: #4a1fc4;
+}
+[data-pinta-theme] .pin-faisca--arquiteto :is(button, select, input, a):focus-visible {
+  outline: 3px solid #1b5cf3;
+  outline-offset: 2px;
+}
+@media (max-width: 64rem) {
+  [data-pinta-theme] .pin-arquiteto-ab {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

@@ -62,6 +62,7 @@ import {
 } from '../../../../scene/placement'
 import { restoreSceneVersion, saveSceneVersion } from '../../../../scene/sceneVersions'
 import type { EditorStore } from '../../../../state/editorStore'
+import type { SceneReferenceGuideState } from '../../../../viewport/SceneReferenceGuide'
 import type { SceneViewportPort } from '../../../../viewport/sceneViewportTypes'
 import { adjustScene } from '../sceneAdjustment'
 import { sceneCommand } from '../sceneCommandRegistry'
@@ -194,8 +195,14 @@ export function useInventorScene({
   pintaSketches,
   sendToGame,
   exportGlb = exportLoadedSceneForStudio,
+  guideOwner = false,
 }: {
   active: boolean
+  /**
+   * O Arquiteto (17/12/2026) usa este hook e desenha o guia do palco ele mesmo (`guia` + os eixos
+   * do referencial e o fantasma da previsão): com `true`, este hook não chama `setReferenceGuide`.
+   */
+  guideOwner?: boolean
   editor: EditorStore<MoldaSceneDocument>
   workshop: Workshop
   viewport: SceneViewportPort | null
@@ -343,9 +350,8 @@ export function useInventorScene({
     () => (apoios.sombra ? inventorSombras(document) : []),
     [apoios.sombra, document],
   )
-  useEffect(() => {
-    if (!active) return
-    viewport?.setReferenceGuide?.({
+  const guia = useMemo<SceneReferenceGuideState>(
+    () => ({
       boneco: null,
       medida: null,
       frente: null,
@@ -355,8 +361,13 @@ export function useInventorScene({
         ? { origin: inventorOrigemDosEixos(half), size: 3 * INVENTOR_BLOCK }
         : null,
       sombras,
-    })
-  }, [active, viewport, robo, modelo, half, tarefa, apoios.eixos, sombras])
+    }),
+    [robo, modelo, half, tarefa, apoios.eixos, sombras],
+  )
+  useEffect(() => {
+    if (!active || guideOwner) return
+    viewport?.setReferenceGuide?.(guia)
+  }, [active, guideOwner, viewport, guia])
 
   // Ver mexer para quando a peça, a tarefa ou o documento mudam.
   // biome-ignore lint/correctness/useExhaustiveDependencies: a troca de escolha e de tarefa para o movimento
@@ -1176,6 +1187,7 @@ export function useInventorScene({
   return {
     phrase,
     setPhrase,
+    guia,
     // estado
     tarefa,
     vista,

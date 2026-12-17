@@ -1,6 +1,6 @@
 /**
  * O formato 4 do documento da cena (Inventor, 17/12/2026): o leitor 4, o gravador que só escreve 4
- * com `INVENTOR_FORMATO.grava`, "sem campos = igual", a recusa do 5, a impressão do conteúdo e o
+ * com `INVENTOR_FORMATO.grava`, "sem campos = igual", a recusa do 6 (o 5 é do Arquiteto), a impressão do conteúdo e o
  * GLB com `extras.szSemContato`.
  */
 import { afterEach, describe, expect, test } from 'bun:test'
@@ -198,11 +198,11 @@ describe('leitor: formatVersion 4', () => {
     expect(readSceneDocument({ ...json, futuro: 1 })).toMatchObject({ status: 'invalid' })
   })
 
-  test('o 5 é recusado sem tocar em nada', () => {
+  test('o 6 é recusado sem tocar em nada (o 5 é o do Arquiteto)', () => {
     INVENTOR_FORMATO.grava = true
     const json = wire(inventado())
-    const future = { ...json, formatVersion: 5 }
-    expect(readSceneDocument(future)).toEqual({ status: 'unsupported', version: 5, raw: future })
+    const future = { ...json, formatVersion: 6 }
+    expect(readSceneDocument(future)).toEqual({ status: 'unsupported', version: 6, raw: future })
   })
 })
 

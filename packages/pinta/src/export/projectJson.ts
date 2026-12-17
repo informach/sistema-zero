@@ -21,9 +21,15 @@
  * camadas, mais de 6 camadas, plano, registro, créditos, conferências, versão com "por quê") e dos
  * créditos da foto trazida (`pixelNeedsInventorFormat`). O leitor do Construtor (até 10) recusa o
  * arquivo inteiro em vez de cortar os campos.
+ *
+ * A v12 (Arquiteto, 17/12/2026) é a do trabalho do Arquiteto no vetor e dos campos das telas de
+ * faixa no pixel (`assetNeedsArquitetoEnvelope`, `core/arquitetoFormat.ts`). O leitor do Inventor
+ * (até 11) recusa o arquivo inteiro. Só sai quando os gravadores ligam (o passo B): no passo A o
+ * `withPintaSchemaStamp` tira os campos antes, e o envelope acompanha o que sobrou.
  */
 
 import { tileLayerToWire } from '../assets/wire'
+import { assetNeedsArquitetoEnvelope, withPintaWriterGates } from '../core/arquitetoFormat'
 import { decodeBitmap, type EncodedBitmap, encodeBitmap } from '../core/bitmapCodec'
 import { JsonByteSizeCache } from '../core/jsonBytes'
 import { REGION_METADATA_BUDGET } from '../core/mapDocumentBoundary'
@@ -75,6 +81,17 @@ const VECTOR_LAYERS_VERSION = 10
  * passo A (`INVENTOR_FORMATO`); só sai quando um desenho tem os campos do Inventor.
  */
 const INVENTOR_VERSION = 11
+/**
+ * O trabalho do Arquiteto (vetor) e os campos das telas de faixa no pixel. O leitor aceita já no
+ * passo A (`ARQUITETO_FORMATO`, `FAIXA_NO_PIXEL`); só sai quando um desenho GRAVA esses campos.
+ */
+const ARQUITETO_VERSION = 12
+/**
+ * O maior envelope `.pinta.json` que este código lê (o teto do `READABLE_VERSIONS`). Quem tem
+ * leitor próprio do envelope (o bloco de aula, `assets/lesson.ts`) usa ESTE número: subiu o
+ * envelope, sobe junto.
+ */
+export const MAX_PINTA_BACKUP_ENVELOPE_VERSION = ARQUITETO_VERSION
 const READABLE_VERSIONS: ReadonlySet<unknown> = new Set([
   BASE_VERSION,
   OBJECTS_VERSION,
@@ -85,6 +102,7 @@ const READABLE_VERSIONS: ReadonlySet<unknown> = new Set([
   COLLISION_SCENE_VERSION,
   VECTOR_LAYERS_VERSION,
   INVENTOR_VERSION,
+  ARQUITETO_VERSION,
 ])
 export function canReadPintaBackupEnvelope(version: unknown): version is number {
   return READABLE_VERSIONS.has(version)
@@ -93,9 +111,9 @@ export function canReadPintaBackupEnvelope(version: unknown): version is number 
 const UTF8 = new TextEncoder()
 
 /**
- * ⚠️ As versões até 7 têm UM dígito e o cabeçalho mede os mesmos bytes que o da v1. A v10 tem um
- * byte a mais: o medidor incremental do backup soma `WIDE_HEADER_EXTRA_BYTES` quando algum
- * desenho pede a v10 (`assetNeedsV10`).
+ * ⚠️ As versões até 7 têm UM dígito e o cabeçalho mede os mesmos bytes que o da v1. A v10, a v11 e
+ * a v12 têm um byte a mais: o medidor incremental do backup soma `WIDE_HEADER_EXTRA_BYTES` quando
+ * algum desenho pede uma delas (`assetNeedsWideEnvelope`).
  */
 function jsonHeader(version: number): string {
   return [
@@ -230,7 +248,7 @@ export class GalleryBackupSizeCache {
     if (assets.length === 0) return EMPTY_JSON_BYTES
     let bytes = NON_EMPTY_FIXED_BYTES + ASSET_SEPARATOR_BYTES * (assets.length - 1)
     for (const asset of assets) bytes += this.#measure(asset, refreshIds.has(asset.id))
-    return bytes + (assets.some(assetNeedsV10) ? WIDE_HEADER_EXTRA_BYTES : 0)
+    return bytes + (assets.some(assetNeedsWideEnvelope) ? WIDE_HEADER_EXTRA_BYTES : 0)
   }
 
   invalidate(ids: Iterable<string>): void {
@@ -317,7 +335,7 @@ export class GalleryBackupSizeCache {
         id: asset.id,
         updatedAt: asset.updatedAt,
         bytes: utf8ByteLength(assetJsonFragment(asset)),
-        wide: assetNeedsV10(asset),
+        wide: assetNeedsWideEnvelope(asset),
       }
       this.#projections.set(asset, projection)
       this.#pending.set(asset.id, projection)
@@ -345,7 +363,7 @@ export class GalleryBackupSizeCache {
           : this.#measure(asset, true)
       this.#projections.delete(asset)
       this.#pending.delete(asset.id)
-      const wide = assetNeedsV10(asset)
+      const wide = assetNeedsWideEnvelope(asset)
       this.#assets.set(asset.id, { updatedAt: asset.updatedAt, bytes, wide })
       this.#inventory.set(asset.id, { updatedAt: asset.updatedAt, bytes, asset: null, wide })
     }
@@ -378,7 +396,7 @@ export class GalleryBackupSizeCache {
       updatedAt: asset.updatedAt,
       bytes: known,
       asset: known === null ? asset : null,
-      wide: assetNeedsV10(asset),
+      wide: assetNeedsWideEnvelope(asset),
     })
   }
 
@@ -398,7 +416,7 @@ export class GalleryBackupSizeCache {
     this.#assets.set(asset.id, {
       updatedAt: asset.updatedAt,
       bytes: fragmentBytes,
-      wide: assetNeedsV10(asset),
+      wide: assetNeedsWideEnvelope(asset),
     })
     return fragmentBytes
   }
@@ -563,6 +581,7 @@ export function assetNeedsV5(asset: PintaAsset): boolean {
  * o arquivo inteiro com recado, em vez de importar os mapas cortados.
  */
 export function envelopeVersionFor(assets: readonly PintaAsset[]): number {
+  if (assets.some(assetNeedsV12)) return ARQUITETO_VERSION
   if (assets.some(assetNeedsV11)) return INVENTOR_VERSION
   if (assets.some(assetNeedsV10)) return VECTOR_LAYERS_VERSION
   if (
@@ -604,6 +623,23 @@ export function assetNeedsV11(asset: PintaAsset): boolean {
   if (asset.kind === 'vector-sprite' || asset.kind === 'vector-background')
     return vectorNeedsInventorFormat(asset)
   return pixelNeedsInventorFormat(asset)
+}
+
+/**
+ * O desenho GRAVA algo do Arquiteto (vetor) ou das telas de faixa (pixel)? Só o envelope 12
+ * descreve. Decide pelo que os gravadores escrevem agora (`withPintaWriterGates`): no passo A os
+ * campos saem do arquivo e o envelope não sobe.
+ */
+export function assetNeedsV12(asset: PintaAsset): boolean {
+  return assetNeedsArquitetoEnvelope(withPintaWriterGates(asset))
+}
+
+/**
+ * O envelope deste desenho tem dois dígitos (10, 11 ou 12)? Só os testes do vetor e do pixel, que
+ * são baratos (o medidor chama isto para cada desenho da galeria na carga).
+ */
+function assetNeedsWideEnvelope(asset: PintaAsset): boolean {
+  return assetNeedsV12(asset) || assetNeedsV11(asset) || assetNeedsV10(asset)
 }
 
 /** O desenho usa algo que só o envelope v2 descreve (objetos, peças por camada)? */

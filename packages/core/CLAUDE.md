@@ -1,5 +1,39 @@
 # CLAUDE.md — @sistemazero/core
 
+## O trabalho do Arquiteto e os interruptores da faixa na aula e no pixel (17/12/2026)
+
+- `creations/arquiteto-work.ts` (só pelo subpath `@sistemazero/core/creations/arquiteto-work`, fora
+  do barril `creations`): o campo único `arquiteto` (`ARQUITETO_WORK_KEY`) no topo do asset do Pinta
+  e do documento do Molda, com critérios (estado, contexto do "Conferir", evidência e a impressão de
+  quando foram marcados), a comparação A|B (votos `A|B|E` por critério, `escolhida`), decisões,
+  pendências (mínima/depois), referências (`mim|reuso|ajuda|zappy`, "como informou"), cores com nome
+  (`#rrggbb`) e variações, e no Molda relações entre peças e previsões. Tetos em
+  `ARQUITETO_WORK_LIMITS`.
+- `sanitizeArquitetoWork(raw)` nunca lança (também com getter que lança) e devolve `undefined`
+  quando nada sobra. Regras: itens a mais saem, id inválido ou repetido derruba o item (fica o
+  primeiro), textos aparados e cortados; o enum que DEFINE o item (lado, tipo da referência, tipo da
+  relação) fora do vocabulário derruba o item, o estado do critério volta a `hipotese` (que nunca
+  guarda impressão) e o contexto vira `null`; decisão que cita critério inexistente fica com o
+  critério vazio, voto de critério inexistente sai; cor só `#rrggbb` (gravada em minúsculas);
+  variação só com cores que existem (sem nenhuma, sai) e `variacao` só com uma variação que existe;
+  relação só com duas peças distintas. Ids próprios no padrão do Inventor (1 a 40); versões e nós do
+  Molda até 64. ⚠️ `__proto__` nunca é id (viraria chave de `notas`/`cores`).
+  `withoutArquitetoWork(doc)` tira a chave (mesma referência quando não há).
+- `creator-tools/tool-names.ts` (subpath `@sistemazero/core/creator-tools/tool-names`): o nome e a
+  letra comuns de cada ferramenta (`{ nome, tecla }`) do Pinta vetor, do Pinta pixel e do Molda. A
+  faixa escolhe quais mostra; nunca renomeia nem troca a letra.
+- **Três interruptores** em `creations/named-versions.ts`, todos no passo A (`false`):
+  `ARQUITETO_FORMATO.grava` (com ele, o personagem e o cenário vetoriais declaram
+  `PINTA_ARQUITETO_VECTOR_WRITE_FORMAT_VERSION` = 4 à nuvem em `pintaWriteFormatVersion`, o Pinta
+  grava o envelope 12 e o Molda o `formatVersion` 5, e as telas do Arquiteto ligam),
+  `FAIXA_NA_AULA.liga` (os blocos de aula abrem a tela da faixa de quem estuda) e
+  `FAIXA_NO_PIXEL.liga` (as telas de faixa do Pinta em pixel e os campos de trabalho no pixel).
+  Passo A: só os leitores sobem (o teto de nuvem 6 já cobre o 4). Passo B: um commit que só troca
+  o interruptor, depois de A verificado na staging; na produção, primeiro o deploy com `false`. Os
+  testes ligam o objeto e restauram no `afterEach`.
+- Testes: `src/creations/arquiteto-work.test.ts`, o caso do Arquiteto em `pinta-format.test.ts`
+  (com os três interruptores do formato restaurados) e `src/creator-tools/tool-names.test.ts`.
+
 ## O trabalho do Inventor e o formato dele (17/12/2026, Pinta e Molda do Inventor)
 
 - `creations/inventor-work.ts` (só pelo subpath `@sistemazero/core/creations/inventor-work`, fora

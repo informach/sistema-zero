@@ -32,8 +32,12 @@ export function sceneHasInventorFormat(doc: MoldaSceneDocument): boolean {
   )
 }
 
-/** O `formatVersion` que o conteúdo pede: 4 (Inventor), 3 (versões) ou 2. */
-export function sceneFormatVersionFor(doc: MoldaSceneDocument): 2 | 3 | 4 {
+/**
+ * O `formatVersion` que o conteúdo pede: 5 (Arquiteto, `scene/arquitetoFormat.ts`), 4 (Inventor),
+ * 3 (versões) ou 2.
+ */
+export function sceneFormatVersionFor(doc: MoldaSceneDocument): 2 | 3 | 4 | 5 {
+  if (doc.arquiteto !== undefined) return 5
   if (sceneHasInventorFormat(doc)) return 4
   return doc.versions?.length ? 3 : 2
 }
@@ -62,7 +66,7 @@ export function withoutInventorFormat(doc: MoldaSceneDocument): MoldaSceneDocume
       ...version,
       snapshot: { ...version.snapshot, nodes: unmark(version.snapshot.nodes) },
     }))
-  return { ...copy, formatVersion: copy.versions?.length ? 3 : 2 }
+  return withSceneFormat(copy)
 }
 
 /** As peças (malhas) que a escolha cobre: as próprias e as de dentro dos grupos escolhidos. */

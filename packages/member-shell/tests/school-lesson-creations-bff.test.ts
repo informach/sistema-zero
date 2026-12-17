@@ -455,6 +455,65 @@ describe('BFF dos rascunhos da aula do tablet', () => {
     }
   })
 
+  test('confirmar: o Molda declarado de 2 a 5 passa (piso do passo publicado); 1 e 6 não', async () => {
+    // 17/12/2026: a página declara a geração do documento com o piso do passo publicado, então um
+    // modelo sem nada das faixas (JSON 2) pode vir declarado 3, 4 ou 5.
+    const file = await moldaFile()
+    const confirmar = async (formatVersion: number) => {
+      const request = { ...lessonRequest(file), formatVersion },
+        { ticket, ticketHash } = ticketFor(request),
+        h = harness({ objects: new Map([[key(1), file.gzip]]) })
+      let proof: Record<string, unknown> | undefined
+      h.answer((path, body) => {
+        if (path.endsWith('/intent'))
+          return { status: 200, body: { state: 'pending', ticket, ticketHash } }
+        proof = body.proof as Record<string, unknown>
+        return {
+          status: 200,
+          body: {
+            result: { ok: true, alreadyCommitted: false },
+            intent: {
+              state: 'committed',
+              ack: {
+                operationId: request.operationId,
+                ticketHash,
+                proofHash: objectHash(proof),
+                item: {
+                  tool: 'lesson-molda',
+                  itemId: BLOCK,
+                  name: 'peca',
+                  kind: 'model',
+                  itemUpdatedAt: request.itemUpdatedAt,
+                  revision: 1,
+                  formatVersion,
+                  bytes: request.bytes,
+                  thumb: null,
+                  syncedAt: new Date(NOW).toISOString(),
+                  contentFingerprint: request.contentFingerprint,
+                },
+              },
+            },
+          },
+        }
+      })
+      const response = await h.routes.schoolLessonDraftConfirm.POST(
+        req('/confirmar', { method: 'POST', body: JSON.stringify({ request }) }),
+        ctx(),
+      )
+      return { status: response.status, proof }
+    }
+    for (const formatVersion of [2, 3, 4, 5]) {
+      const result = await confirmar(formatVersion)
+      expect(result.status).toBe(200)
+      expect(result.proof?.verifiedFormatVersion).toBe(formatVersion)
+    }
+    for (const formatVersion of [1, 6]) {
+      const result = await confirmar(formatVersion)
+      expect(result.status).toBe(409)
+      expect(result.proof).toBeUndefined()
+    }
+  })
+
   test('confirmar de novo depois de uma resposta perdida devolve o mesmo ACK, sem ler arquivo', async () => {
     const file = await moldaFile(),
       request = lessonRequest(file),

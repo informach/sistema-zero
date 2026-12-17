@@ -1,5 +1,53 @@
 # CLAUDE.md — @sistemazero/member-shell
 
+## A tela da faixa nos blocos do Pinta e do Molda; hosts do Arquiteto (17/12/2026)
+
+- `pinta/pinta-block.tsx` e `molda/molda-block.tsx` passam ao `<PintaLesson>`/`<MoldaLesson>`
+  `onFinish` = o MESMO `submit` do botão "Enviar" (impressão do conteúdo e "envio em dia" inclusos,
+  sem a janela do recado), que agora devolve `true` só quando enviou (o erro continua no bloco).
+  Estável por ref. Só quando o bloco alcança o envio (não `experiment`, parte liberada; no Pinta,
+  sem `deliveryUnavailable` e com canal e revisão); sem ele o "Pronto!" da faixa só faz a festa.
+  As telas são do `pinta`/`molda` (`FAIXA_NA_AULA`, seção do topo dos CLAUDE.md de lá).
+- A voz do Zappy no Ouvir das telas: `renderPlatformListen = renderZappyPlatformListen`
+  (`creator/zappy-platform-listen.tsx`, o `ZappyOuvirButton`) só com
+  `LessonPlayerContextValue.creatorZappyVoice`, que só os players do Kids ligam (curso, escola e
+  oficina ao vivo). Família e Escola não passam. Nunca texto da criança.
+- Hosts: `useFaiscaToolHost` liga tela cheia e "Como fazer" do `arquiteto` com
+  `ARQUITETO_FORMATO.grava` (faixa pelo nome exato). O host do Inventor vale para Inventor E
+  Arquiteto: `inventorVoiceInput` (este pacote) e `inventorHostExtras`
+  (`community-kids/src/server/inventor-host.ts`: apelido nas duas faixas; a fala com o interruptor
+  de cada uma).
+- Testes: `tests/molda-block.test.ts` e `tests/pinta-block-faixa.test.ts` (fixtures de DOM num
+  processo próprio, o módulo do editor falso: `onFinish` envia pelo caminho do botão e devolve
+  `true`/`false`, sem `onFinish` sem envio, voz só com o player do Kids; o wrapper confere o número
+  de `pass`), `tests/faisca-tool-host.test.ts` (Arquiteto nas duas posições do interruptor) e, no
+  Kids, `community-kids/tests/inventor-host.test.ts`.
+
+## O rascunho do Molda da aula com a versão real (17/12/2026, Arquiteto)
+
+Até 16/12 o rascunho `lesson-molda` declarava sempre 2 e recusava baixar qualquer modelo acima de
+2: o modelo do Construtor (3) ou do Inventor (4) feito na aula não voltava.
+- `lib/lesson-draft-cloud.ts`: `LESSON_MOLDA_MAX_READ_VERSION` (5, CÓPIA de `MOLDA_MAX_READ_VERSION`,
+  literal para a fila dos rascunhos não carregar o Molda; `tests/lesson-molda-draft-version.test.ts`
+  reprova a divergência), `lessonMoldaWriteFormatVersion()` (o passo publicado: 5/4/3/2 pelos
+  interruptores `ARQUITETO_FORMATO`, `INVENTOR_FORMATO`, `CONSTRUTOR_FORMATO`) e
+  `lessonMoldaDeclaredFormatVersion(wire)` = a versão do JSON, nunca abaixo do passo.
+- ⚠️ Por que o piso do passo: a conta nunca rebaixa a versão de um item e recusa quem declara menos
+  (`CREATION_CLIENT_OUTDATED`), e o `sceneToJson` escreve pelo CONTEÚDO (sem versões volta a 2).
+  Declarar só a do JSON prenderia a criança que apagou a última versão (a regra de
+  `core/creations/pinta-format.ts`).
+- Leem até 5 e recusam o 6: `baixarModelo` (`components/molda/lesson-molda-draft.ts`, a declarada e
+  a do JSON), o `maxFormatVersion` da nuvem do Kids (`lesson-draft-transport.ts`) e a leitura do
+  tablet/casa (`school-lesson-draft-transport.ts`). A subida declara a do produtor.
+- Os conferidores do BFF aceitam de 2 até `MOLDA_MAX_READ_VERSION`, com o documento nunca acima
+  da declarada: `verifyMolda` (`server/school-lesson-creation-files.ts`, tablet, casa e canônico) e
+  o rascunho do adulto em `routes/creations.ts`. O envio numerado (`server/native-numbered-creation-files.ts`)
+  aceita o Molda 5. O members já guardava qualquer versão (o caso novo de
+  `members/tests/integration/lesson-drafts.test.ts` prova 3, 4 e 5 e a recusa de declarar menos).
+- Testes: `tests/lesson-molda-draft-version.test.ts`, `molda-lesson`, `school-lesson-draft-transport`,
+  `school-lesson-creations-bff`, `native-numbered-creation-files` e o fixture
+  `current-owned-lesson-creations`.
+
 ## O Simulado do Explorador: o player da prova (17/12/2026)
 
 - `components/activity-library/explorador-simulado/`: `simulado-do-explorador.tsx`

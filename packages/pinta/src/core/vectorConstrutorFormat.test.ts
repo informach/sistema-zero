@@ -17,6 +17,7 @@ import {
   createVectorBackgroundAsset,
   createVectorSpriteAsset,
   PINTA_VECTOR_INVENTOR_SCHEMA,
+  PINTA_VECTOR_MAX_SCHEMA,
   PINTA_VECTOR_SCHEMA,
   pintaAssetSchema,
   sanitizePintaAsset,
@@ -171,7 +172,7 @@ test('acima de 12 versões, saem as mais antigas', () => {
 
 test('carimbo mais novo do que este código conhece: recusa, não corta', () => {
   for (const asset of [cenario(), personagem()]) {
-    expect(roundTrip({ ...asset, schema: PINTA_VECTOR_INVENTOR_SCHEMA + 1 })).toBeNull()
+    expect(roundTrip({ ...asset, schema: PINTA_VECTOR_MAX_SCHEMA + 1 })).toBeNull()
     expect(roundTrip({ ...asset, schema: 99 })).toBeNull()
     expect(roundTrip({ ...asset, schema: 1.5 })).toBeNull()
     expect(roundTrip({ ...asset, schema: '1' })).toBeNull()
@@ -205,7 +206,7 @@ test('envelope 10: o arquivo com os campos novos sai e volta inteiro; o medidor 
   expect(back.warnings).toEqual([])
   expect(back.asset).toEqual({ ...asset, schema: PINTA_VECTOR_SCHEMA })
   // Um leitor que só conhece até 7 recusaria o arquivo inteiro (aqui, simulado pelo número).
-  expect(importPintaJson(text.replace('"version": 10', '"version": 12')).assets).toEqual([])
+  expect(importPintaJson(text.replace('"version": 10', '"version": 13')).assets).toEqual([])
 
   const galeria = [personagem(), asset]
   const json = galleryToPintaJson(galeria)

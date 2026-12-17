@@ -1151,3 +1151,228 @@ export const INVENTOR_SCENE_COPY = {
     frente: 'mais para a frente',
   },
 } as const
+
+// ---------------------------------------------------------------------------------------------
+// ⭐ O Molda do Arquiteto (17/12/2026, prancha 4 do canvas "Pinta e Molda para o Arquiteto")
+// A MESMA oficina (`FaiscaSceneWorkshop band="arquiteto"`) com as partes do Inventor e as do
+// Arquiteto. Frases do protótipo; sem travessão. Texto da criança (nomes de peças, decisões)
+// NUNCA vai para a voz da plataforma: as frases que o levam saem com `own`.
+// ---------------------------------------------------------------------------------------------
+
+export type ArquitetoTarefaId = 'montar' | 'prever' | 'relacoes' | 'pintar' | 'animar' | 'conferir'
+export type ArquitetoReferencialId = 'mundo' | 'peca' | 'vista'
+
+export const ARQUITETO_SCENE_COPY = {
+  stageLabel: (vista: string, name: string) => `${name}, vista ${vista}`,
+  tarefas: {
+    group: 'Tarefa',
+    montar: 'Montar',
+    prever: 'Prever',
+    relacoes: 'Relações',
+    pintar: 'Pintar',
+    animar: 'Animar',
+    conferir: 'Conferir',
+  },
+  coluna: {
+    montar: 'Peça e referencial',
+    prever: 'Prever uma sequência',
+    relacoes: 'Relações entre as peças',
+    pintar: 'Pintar',
+    animar: 'Animar',
+    conferir: 'Conferir no jogo',
+  },
+  dica: {
+    montar: 'Escolha uma peça e o referencial. Os eixos aparecem no palco.',
+    prever:
+      'Monte a sequência, marque a previsão e só então aplique. Errar a previsão também ensina.',
+    relacoes: 'As relações são conferidas a cada mudança. A quebrada sobe para o topo.',
+    pintar: 'Peça inteira ou só o topo, com as cores do projeto.',
+    animar: 'Escolha o ponto de giro antes das poses.',
+    conferir: 'Cada critério diz em qual vista ele aparece.',
+  },
+  referencial: {
+    rotulo: 'Referencial',
+    chip: {
+      mundo: 'Referencial: mundo',
+      peca: 'Referencial: da peça',
+      vista: 'Referencial: da vista',
+    },
+    nome: { mundo: 'Mundo', peca: 'Da peça', vista: 'Da vista' },
+    explica: {
+      mundo: 'X, Y e Z da mesa: o zero é o centro da mesa. Não mudam quando a peça gira.',
+      peca: 'Os eixos andam com a peça. Depois de girar ¼ de volta, o X dela aponta para outro lado.',
+      vista: 'Direita e cima da tela, e Z vindo para você. Mudam quando você troca de vista.',
+    },
+    dica: {
+      mundo: 'Eixos do mundo desenhados no palco.',
+      peca: 'Eixos da peça desenhados no palco.',
+      vista: 'Eixos da vista desenhados no palco.',
+    },
+  },
+  escolhida: 'Escolhida',
+  escolherOutra: 'Toque numa peça no palco para escolher outra.',
+  semPeca: 'Escolha uma peça no palco.',
+  /** No lugar do nome de uma peça que já saiu do modelo (relação velha). */
+  pecaSumiu: 'peça que saiu',
+  numeros: {
+    rotulo: 'Posição e giro, em blocos',
+    giro: 'Giro Y',
+    vista: ['Direita', 'Cima', 'Para você', 'Giro'] as const,
+    notaMundo:
+      'Com o zero no centro da mesa, o lado esquerdo tem X negativo e o de trás, Z negativo.',
+    notaPeca:
+      'No referencial da peça ela é sempre a origem dela mesma: o que muda é para onde os eixos apontam.',
+    notaVista: 'A vista não tem números fixos: só direções na tela.',
+  },
+  mover: {
+    rotulo: (ref: string) => `Mover meio bloco em ${ref}`,
+    eixo: (eixo: 'X' | 'Z', ref: 'mundo' | 'peca', sinal: 1 | -1) =>
+      `${sinal > 0 ? '+' : '−'}${eixo} ${ref === 'peca' ? 'da peça' : 'do mundo'}`,
+    feito: (nome: string, eixo: string) => `${nome} andou meio bloco em ${eixo}.`,
+  },
+  vistas: {
+    rotulo: 'O que esta vista não mostra',
+    perspectiva: ['O lado de trás: as costas das peças e o que fica atrás delas.'],
+    frente: ['A profundidade: peças em fundos diferentes parecem coladas.'],
+    lado: ['A largura: peças lado a lado parecem uma só.'],
+    cima: ['As alturas: tudo vira chão.'],
+    quatro: ['Cada vista pequena esconde uma coisa: compare as quatro.'],
+    escondida: (nome: string) => `${nome} fica escondida atrás de outra peça.`,
+    alturas: (a: string, b: string) =>
+      `${a} e ${b} estão em alturas diferentes, e daqui parecem iguais.`,
+    nota: 'Cada vista mostra uma coisa e esconde outra. Confira uma relação na vista que a mostra.',
+  },
+  guardia: {
+    botao: 'Guardiã ao lado',
+    titulo: 'Escolha a personagem do Pinta',
+    on: 'A Guardiã do Pinta ao lado, com 2 blocos: a referência de tamanho do jogo.',
+    off: 'Guardiã escondida. Ela não entra no modelo nem no .glb.',
+    falhou: 'Não deu para abrir esse desenho. Escolha outro.',
+    alt: 'A personagem do Pinta ao lado do modelo, com 2 blocos de altura',
+    semDesenho: 'Sem desenho do Pinta: a régua de 2 blocos fica ao lado.',
+  },
+  prever: {
+    rotulo: (nome: string) => `Sequência de transformações: ${nome}`,
+    explica: 'Monte a sequência, marque onde acha que a peça vai parar e só então aplique.',
+    girar: 'Girar ¼ de volta em Y',
+    moverEm: (ref: 'mundo' | 'peca') =>
+      `Mover 2 blocos em X ${ref === 'peca' ? 'da peça' : 'do mundo'}`,
+    refBotao: { mundo: 'Mundo', peca: 'Da peça' },
+    trocarOrdem: 'Trocar a ordem dos passos',
+    previsao: 'Minha previsão',
+    opcoesRotulo: 'Onde a peça vai parar',
+    opcoesNota: 'Vistos de cima: o ponto é onde a peça está agora, o retângulo é onde ela para.',
+    opcao: (letra: string) => `Previsão ${letra}`,
+    aplicar: 'Aplicar a sequência',
+    marqueAntes: 'Marque uma previsão antes',
+    desfazer: 'Desfazer para prever de novo',
+    registro: 'Registro das previsões',
+    semRegistro: 'Nenhuma previsão ainda.',
+    bateu: (p: string, r: string) => `Você previu ${p} e deu ${r}.`,
+    outra: (p: string, r: string) => `Você previu ${p}, deu ${r}.`,
+    /** O resultado fora das três opções (mover primeiro no X de uma peça já girada). */
+    nenhuma: 'outro lugar',
+    porque: {
+      peca: 'Depois de girar, o X da peça aponta para outro lado. Mover em X da peça leva a peça para lá. Experimente mover em X do mundo ou trocar a ordem.',
+      moverPrimeiro:
+        'Movendo primeiro, o X da peça ainda é o de antes do giro: a peça anda e só depois gira.',
+      mundo: 'Em X do mundo, a peça anda para a direita da mesa, não importa para onde aponta.',
+    },
+    registroTexto: (p: string, r: string, ordem: 'girar' | 'mover', ref: 'mundo' | 'peca') =>
+      `Previ ${p}, deu ${r}. ${ordem === 'girar' ? 'Girar, depois mover' : 'Mover, depois girar'} em X ${ref === 'peca' ? 'da peça' : 'do mundo'}.`,
+    say: {
+      ordem: 'Ordem trocada. Será que o resultado muda?',
+      ref: (ref: 'mundo' | 'peca') =>
+        `O passo de mover agora usa o X ${ref === 'peca' ? 'da peça' : 'do mundo'}. Refaça a previsão.`,
+      marcada: (letra: string) => `Previsão ${letra} marcada em roxo no palco. Agora aplique.`,
+      primeiro: 'Primeiro a previsão: onde a peça vai parar?',
+      bateu: 'A previsão bateu com o resultado.',
+      outra: 'O resultado foi outro. Compare a peça com o contorno roxo.',
+      desfeito: 'Desfeito. A peça voltou; a previsão continua marcada.',
+      fantasma: 'Isto é a sua previsão, não a peça.',
+      recusa: 'Assim a peça sairia da mesa. Escolha outra peça ou mude a sequência.',
+    },
+  },
+  relacoes: {
+    rotulo: 'Relações que o modelo precisa manter',
+    explica: 'Conferidas a cada mudança. Quando uma quebra, ela sobe para o topo.',
+    nova: 'Nova relação',
+    novaRotulo: 'Nova relação entre duas peças',
+    primeira: 'Primeira peça',
+    segunda: 'Segunda peça',
+    tipo: 'Tipo',
+    guardar: 'Guardar a relação',
+    cancelar: 'Cancelar',
+    tirar: (nome: string) => `Tirar a relação ${nome}`,
+    vazio: 'Nenhuma relação ainda. Escolha duas peças e o tipo.',
+    tipos: {
+      encostadas: 'encostadas',
+      alinhadas: 'alinhadas',
+      mesmaAltura: 'mesma altura',
+      espelhadas: 'espelhadas',
+      apoiada: 'apoiada',
+    },
+    nome: {
+      encostadas: (a: string, b: string) => `${a} encostada em ${b}`,
+      alinhadas: (a: string, b: string) => `${a} alinhada com ${b}`,
+      mesmaAltura: (a: string, b: string) => `${a} na mesma altura de ${b}`,
+      espelhadas: (a: string, b: string) => `${b} espelha ${a}`,
+      apoiada: (a: string, b: string) => `${a} em cima de ${b}`,
+    },
+    ok: 'Vale',
+    quebrada: 'Quebrou',
+    nota: {
+      sumiu: 'Uma das peças não está mais no modelo.',
+      encostadas: (ok: boolean, vao: string) =>
+        ok ? 'As duas se tocam numa face.' : `Há ${vao} de vão entre as duas.`,
+      alinhadas: (ok: boolean, eixo: string, dif: string) =>
+        ok ? `Os meios batem em ${eixo}.` : `Os meios estão a ${dif} um do outro.`,
+      mesmaAltura: (ok: boolean, a: string, b: string) =>
+        ok ? `As duas começam em Y = ${a}.` : `Uma começa em Y = ${a}, a outra em Y = ${b}.`,
+      espelhadas: (ok: boolean) =>
+        ok ? 'Uma é o reflexo da outra no X = 0.' : 'Uma não é o reflexo da outra no X = 0.',
+      apoiada: (ok: boolean) =>
+        ok ? 'A de cima está sobre a de baixo.' : 'A de cima saiu do apoio e está flutuando.',
+    },
+    conserto: {
+      encostadas: (b: string) => `Encostar ${b}`,
+      alinhadas: (b: string) => `Alinhar ${b}`,
+      mesmaAltura: (b: string) => `Pôr ${b} na mesma altura`,
+      espelhadas: (b: string) => `Espelhar ${b}`,
+      apoiada: (a: string) => `Pôr ${a} em cima`,
+    },
+    say: {
+      guardada: 'Relação guardada. Ela é conferida a cada mudança.',
+      tirada: 'Relação tirada.',
+      consertada: 'A relação voltou a valer.',
+      duas: 'Escolha duas peças diferentes.',
+      quebrou: (nome: string) => `A relação "${nome}" quebrou. Ela subiu para o topo.`,
+    },
+  },
+  pintar: {
+    cores: 'Cores do projeto, com nome',
+    nota: 'Trocar a cor de um nome muda todas as peças que usam essa cor.',
+    novaNome: 'Nome da cor',
+    nova: 'Guardar a cor da peça com um nome',
+    trocar: (nome: string) => `Trocar a cor ${nome}`,
+    semCores: 'Nenhuma cor com nome ainda. Pinte uma peça e guarde a cor com um nome.',
+    say: {
+      pintou: (cor: string) => `${cor}: a cor com esse nome na peça.`,
+      guardou: (cor: string) => `A cor ${cor} entrou nas cores do projeto.`,
+      trocou: (cor: string, n: number) => `${cor} mudou em ${n === 1 ? '1 peça' : `${n} peças`}.`,
+      semNome: 'Dê um nome para a cor.',
+    },
+  },
+  animar: {
+    pivo: 'Ponto de giro',
+    pivos: { meio: 'No meio', canto: 'Na dobradiça' },
+    pivoNota: {
+      meio: 'Girando pelo meio, a peça gira em volta do centro dela.',
+      canto: 'Pela dobradiça (o canto da esquerda), a peça abre como uma porta.',
+    },
+    say: {
+      meio: 'O ponto de giro foi para o meio da peça.',
+      canto: 'O ponto de giro foi para a dobradiça, no canto da esquerda.',
+    },
+  },
+} as const

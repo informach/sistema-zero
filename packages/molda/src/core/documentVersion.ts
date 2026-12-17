@@ -24,8 +24,11 @@ export const MOLDA_V1_MAX_READ_VERSION = READABLE_VERSIONS[
  * Inventor (17/12/2026): 4 = a cena com o plano, o registro, os créditos, as conferências e a
  * marca `noContact` das peças. Mesmo rollout: este número sobe no passo A e o gravador só escreve
  * 4 com `INVENTOR_FORMATO.grava` (passo B).
+ *
+ * Arquiteto (17/12/2026): 5 = a cena com o trabalho do Arquiteto (`arquiteto` no topo). Mesmo
+ * rollout: o leitor sobe no passo A e o gravador só escreve 5 com `ARQUITETO_FORMATO.grava`.
  */
-export const MOLDA_MAX_READ_VERSION = 4
+export const MOLDA_MAX_READ_VERSION = 5
 /** @deprecated Use the explicit read capability or write version at the boundary. */
 export const MOLDA_DOCUMENT_VERSION = MOLDA_DOCUMENT_WRITE_VERSION
 

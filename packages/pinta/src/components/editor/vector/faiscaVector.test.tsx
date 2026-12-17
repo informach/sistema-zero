@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, expect, test } from 'bun:test'
-import { INVENTOR_FORMATO } from '@sistemazero/core/creations/named-versions'
+import { FAIXA_NA_AULA, INVENTOR_FORMATO } from '@sistemazero/core/creations/named-versions'
 import { creatorPedagogicalPresentation } from '@sistemazero/core/creator-tools'
 import { fireEvent, render, screen, waitFor, within } from '@testing-library/react'
 import { COPY } from '../../../core/copy'
@@ -16,11 +16,16 @@ beforeEach(clearIdbMock)
 // Os testes do vetor na caixa comum usam o Inventor do passo A (sem a tela própria dele); com o
 // passo B, o vetor do Inventor abre no editor da faixa (`inventorEditorUi.test.tsx`).
 const inventorPublicado = INVENTOR_FORMATO.grava
+// A montagem simplificada do Explorador vale no bloco de aula só com `FAIXA_NA_AULA` desligado
+// (17/12/2026); ligado, a aula abre a tela da faixa (testado abaixo e em `exploradorEditorUi`).
+const naAulaPublicado = FAIXA_NA_AULA.liga
 beforeEach(() => {
   INVENTOR_FORMATO.grava = false
+  FAIXA_NA_AULA.liga = false
 })
 afterEach(() => {
   INVENTOR_FORMATO.grava = inventorPublicado
+  FAIXA_NA_AULA.liga = naAulaPublicado
 })
 
 test('Borracha e Balde do vetor são só da Faísca, com atalhos próprios', () => {
@@ -79,8 +84,9 @@ test('fora da Faísca o trilho vetorial não ganha Borracha nem Balde', async ()
   expect(toolbar.queryByRole('button', { name: COPY.tools.fill }) === null).toBe(true)
 })
 
-// A montagem simplificada do Explorador (16/12/2026) segue valendo no BLOCO DE AULA: fora dele o
-// vetor do Explorador abre no editor da faixa (17/12/2026, `exploradorEditorUi.test.tsx`).
+// A montagem simplificada do Explorador (16/12/2026) segue valendo no BLOCO DE AULA com
+// `FAIXA_NA_AULA` desligado: fora dele o vetor do Explorador abre no editor da faixa (17/12/2026,
+// `exploradorEditorUi.test.tsx`).
 test('na aula do Explorador a barra é a de toque e a prévia dos quadros é Ver mexer', async () => {
   const asset = createVectorSpriteAsset({ name: 'gato-pulando', frameSize: 32 })
   render(
@@ -100,6 +106,21 @@ test('na aula do Explorador a barra é a de toque e a prévia dos quadros é Ver
   expect(texto.includes('Ver mexer')).toBe(true)
   expect(texto.includes(COPY.animation.preview)).toBe(false)
   expect(texto.includes(COPY.layers.title)).toBe(false)
+})
+
+test('com FAIXA_NA_AULA ligado, a aula do Explorador abre a tela da faixa, sem a caixa comum', async () => {
+  FAIXA_NA_AULA.liga = true
+  render(
+    <PintaLesson
+      initialAsset={createVectorSpriteAsset({ name: 'gato-pulando', frameSize: 32 })}
+      presentation={creatorPedagogicalPresentation('pinta', 'explorador')}
+    />,
+  )
+  await waitFor(() =>
+    expect(screen.queryByRole('navigation', { name: COPY.faisca.tools }) !== null).toBe(true),
+  )
+  expect(screen.queryByRole('toolbar', { name: COPY.a11y.tools }) === null).toBe(true)
+  expect(document.querySelector('[data-pin-faixa="explorador"]') !== null).toBe(true)
 })
 
 /** Um cenário com uma forma: sem forma o painel das camadas não aparece em faixa nenhuma. */

@@ -1,8 +1,9 @@
 /**
  * O Pinta do Inventor (17/12/2026, prancha 2 do canvas "Pinta e Molda para o Inventor"): a tela
  * do personagem e do cenário VETORIAIS da faixa de 11 e 12 anos. O `FaiscaVectorEditor` a monta
- * com `band="inventor"`; o `EditorScreen` só escolhe a faixa com `INVENTOR_FORMATO.grava`, fora
- * da aula e só em `vector-sprite`/`vector-background`.
+ * com `band="inventor"`; o `EditorScreen` só escolhe a faixa com `INVENTOR_FORMATO.grava` e só em
+ * `vector-sprite`/`vector-background`; no bloco de aula, só com `FAIXA_NA_AULA.liga` (o modo aula
+ * desta tela: `useFaixaNaAula`, com o "Pronto!" que envia o bloco).
  *
  * De cima para baixo, como o protótipo:
  * - a barra: Voltar (o mesmo flush), miniatura, nome e "Guardado", Desfazer, Refazer, Plano,
@@ -46,7 +47,14 @@ import { ConstrutorQuadros } from './ConstrutorQuadros'
 import { camadasDoDesenho, type DesenhoComCamadas, temCamadas } from './camadas'
 import { ExploradorTocador } from './ExploradorQuadros'
 import { FAISCA_ZAPPY_SRC, FaiscaOuvir } from './FaiscaZappy'
-import { CONSTRUTOR_THICKNESS, FAISCA_COLORS, FAISCA_START_COLOR, paintShape } from './faiscaEditor'
+import {
+  CONSTRUTOR_THICKNESS,
+  FAISCA_COLORS,
+  FAISCA_START_COLOR,
+  instrumentoLiberado,
+  paintShape,
+} from './faiscaEditor'
+import { useFaixaNaAula } from './faixaNaAula'
 import { PainelAnimar } from './InventorAnimar'
 import type { AlvoDoInventor } from './InventorCamadas'
 import { estadosDasConferencias, PainelConferir, PreviaDaFase } from './InventorConferir'
@@ -64,6 +72,7 @@ import {
 import {
   IconeAjuda,
   IconeDesfazer,
+  IconeEstrelaCheia,
   IconeInstrumento,
   IconeRefazer,
   IconeVisto,
@@ -85,6 +94,7 @@ import {
   tamanhoEmTexto,
   temContornoClaro,
 } from './inventor'
+import { Festa, useProntoDaFaixa } from './ProntoDaFaixa'
 
 type Tarefa = 'desenhar' | 'animar' | 'conferir'
 type PainelDoInventor =
@@ -223,9 +233,24 @@ function InventorTela({
   const animationId = useSession((state) => state.animationId)
   const frameIndex = useSession((state) => state.frameIndex)
   const catalogo = usePintaGallery((state) => state.assets)
+  // A tela no bloco de aula (`FAIXA_NA_AULA`, 17/12/2026): o trilho e as formas só com o que a
+  // professora liberou, sem arquivos sem `podeExportar`, sem "Ajustar o quadro" sem
+  // `podeRedimensionar`, sem "Trazer de volta", "Usar no jogo" nem reenvio, e com o "Pronto!" que
+  // envia o bloco. Fora da aula nada muda.
+  const aula = useFaixaNaAula()
+  const { liberada } = aula
+  const ferramentas = useMemo(
+    () => INVENTOR_TOOLS.filter((info) => instrumentoLiberado('inventor', info, liberada)),
+    [liberada],
+  )
+  const { pronto, finishing, festa, fecharFesta } = useProntoDaFaixa()
 
   const [tarefa, setTarefa] = useState<Tarefa>('desenhar')
-  const [tool, setInventorTool] = useState<InventorTool>('escolher')
+  const [tool, setInventorTool] = useState<InventorTool>(() =>
+    ferramentas.some((info) => info.id === 'escolher')
+      ? 'escolher'
+      : (ferramentas[0]?.id ?? 'escolher'),
+  )
   const [painel, setPainel] = useState<PainelDoInventor | null>(null)
   const [dica, setDica] = useState<Dica>({ texto: COPY.inventor.dicaInicial, fixa: true })
   const [apoios, setApoios] = useState<ApoiosDoInventor>({
@@ -274,7 +299,8 @@ function InventorTela({
     animationId,
     frameIndex,
     gallery,
-    send: adapter.resyncToStudio,
+    // Na aula não há jogo para reenviar (o bloco é a entrega).
+    send: aula.naAula ? undefined : adapter.resyncToStudio,
     onFailure: (message) => showToast(message ?? COPY.editor.studioSyncFailed),
   })
 
@@ -306,9 +332,11 @@ function InventorTela({
       return
     }
     const next = inventorToolFor(vectorTool)
-    if (next) setInventorTool(next)
+    // Na aula, um atalho para uma ferramenta não liberada volta para a do instrumento.
+    if (next && ferramentas.some((item) => item.id === next) && liberada(vectorTool))
+      setInventorTool(next)
     else setTool(info.vectorTool)
-  }, [vectorTool, tool, setTool])
+  }, [vectorTool, tool, setTool, ferramentas, liberada])
 
   // Abre com a camada de cima escolhida e o papel de seda ligado no personagem.
   const abriu = useRef(false)
@@ -427,7 +455,12 @@ function InventorTela({
     setInventorTool(next)
     setTocando(false)
     if (next === 'formas') {
-      const tipo = FORMAS.find((item) => item.id === forma)?.tool ?? 'rect'
+      // Na aula, a forma de antes pode não estar liberada: vai para a primeira que está.
+      const atual = FORMAS.find((item) => item.id === forma)
+      const livre =
+        atual && liberada(atual.tool) ? atual : FORMAS.find((item) => liberada(item.tool))
+      if (livre && livre.id !== forma) setForma(livre.id)
+      const tipo = livre?.tool ?? atual?.tool ?? 'rect'
       if (tipo === 'polygon') setPolygonSides(3)
       setTool(tipo)
       setSelectedIds([])
@@ -789,7 +822,7 @@ function InventorTela({
         {tool === 'formas' ? (
           <>
             <fieldset className="pin-inventor-segmentos" aria-label={COPY.construtor.formas}>
-              {FORMAS.map((item) => (
+              {FORMAS.filter((item) => liberada(item.tool)).map((item) => (
                 <button
                   key={item.id}
                   type="button"
@@ -930,10 +963,23 @@ function InventorTela({
             {askHelp.label}
           </a>
         ) : null}
+        {aula.naAula ? (
+          // A prancha Aula: na aula, o fim da barra envia o bloco (o Conferir fica na tarefa).
+          <button
+            type="button"
+            className="pin-faisca-pronto"
+            disabled={finishing}
+            aria-busy={finishing}
+            onClick={pronto}
+          >
+            <IconeEstrelaCheia />
+            {COPY.faisca.done}
+          </button>
+        ) : null}
       </header>
       <div className="pin-faisca-linha">
         <nav aria-label={COPY.faisca.tools} className="pin-faisca-trilho">
-          {INVENTOR_TOOLS.map((info) => (
+          {ferramentas.map((info) => (
             <button
               key={info.id}
               type="button"
@@ -1119,8 +1165,8 @@ function InventorTela({
               usando={usando}
               onMarcar={(id, ligar) => void marcar(id, ligar)}
               onContornoClaro={contornoClaro}
-              onAjustar={ajustar}
-              onUsar={() => void usarNoJogo()}
+              {...(aula.podeRedimensionar ? { onAjustar: ajustar } : {})}
+              {...(aula.naAula ? {} : { onUsar: () => void usarNoJogo() })}
             />
           )}
         </aside>
@@ -1165,9 +1211,12 @@ function InventorTela({
             dimensao={C.dimensao(quadro.width, quadro.height)}
             agora={Date.now()}
             ocupado={ocupado}
-            onBaixar={() => void baixarEditavel()}
-            onImagem={() => void exportarImagem()}
-            onTrazer={(file) => void trazerDeVolta(file)}
+            // Na aula: sem arquivos sem exportar, e nunca o "Trazer de volta" (trocaria o
+            // desenho do bloco por outro).
+            {...(aula.podeExportar
+              ? { onBaixar: () => void baixarEditavel(), onImagem: () => void exportarImagem() }
+              : {})}
+            {...(aula.naAula ? {} : { onTrazer: (file: File) => void trazerDeVolta(file) })}
             onCommit={commit}
             onFala={fala}
             onFechar={() => setPainel(null)}
@@ -1183,7 +1232,9 @@ function InventorTela({
             onFechar={() => setPainel(null)}
           />
         ) : null}
-        {painel === 'atalhos' ? <PainelAtalhos onFechar={() => setPainel(null)} /> : null}
+        {painel === 'atalhos' ? (
+          <PainelAtalhos ferramentas={ferramentas} onFechar={() => setPainel(null)} />
+        ) : null}
         {painel === 'referencia' ? (
           <EscolherReferencia
             opcoes={opcoesDeReferencia}
@@ -1215,6 +1266,7 @@ function InventorTela({
           </button>
         ) : null}
       </footer>
+      {aula.naAula ? <Festa open={festa} onClose={fecharFesta} onGallery={null} /> : null}
     </div>
   )
 }

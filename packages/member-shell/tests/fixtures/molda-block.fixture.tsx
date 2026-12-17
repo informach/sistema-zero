@@ -410,6 +410,52 @@ test('experimentação não tem botão de enviar', async () => {
   const { container } = await montar({ content: conteudo({ purpose: 'experiment' }) })
   await esperar(() => oficina(container) !== null)
   expect(botao(container, KIDS_LESSON_COPY.molda.enviar) === undefined).toBe(true)
+  // Sem envio, o "Pronto!" da tela da faixa não envia (só faz a festa).
+  expect(props?.onFinish === undefined).toBe(true)
+})
+
+// A tela da faixa no bloco (`FAIXA_NA_AULA`, 17/12/2026): o "Pronto!" chama o `onFinish`.
+const terminar = () => (props?.onFinish as (() => Promise<boolean>) | undefined)?.()
+
+test('o "Pronto!" da tela da faixa envia pelo mesmo caminho do bloco e devolve true', async () => {
+  bancos.set(NS, modelo('pronta-pela-faixa'))
+  respostas[`POST ${ROTA}`] = () => Response.json({ submittedAt: '2026-12-17T12:00:00.000Z' })
+  const { container, refresh } = await montar({})
+  await esperar(() => oficina(container) !== null)
+  expect(typeof props?.onFinish).toBe('function')
+  let enviado: boolean | undefined
+  await act(async () => {
+    enviado = await terminar()
+  })
+  expect(enviado).toBe(true)
+  const post = pedidos.find((p) => p.method === 'POST')
+  const body = post?.body as { scene: Doc; fingerprint?: string }
+  expect(post?.url).toBe(ROTA)
+  expect(body.scene.name).toBe('pronta-pela-faixa')
+  expect(/^v1:[0-9a-f]{64}$/.test(body.fingerprint ?? '')).toBe(true)
+  await esperar(() => container.textContent?.includes('Modelo enviado!') === true)
+  expect(refresh).toHaveBeenCalledTimes(1)
+})
+
+test('o "Pronto!" que não envia devolve false e o bloco mostra o porquê', async () => {
+  flushResult = () => null
+  const { container } = await montar({})
+  await esperar(() => oficina(container) !== null)
+  let enviado: boolean | undefined
+  await act(async () => {
+    enviado = await terminar()
+  })
+  expect(enviado).toBe(false)
+  expect(pedidos.some((p) => p.method === 'POST')).toBe(false)
+  await esperar(() => container.textContent?.includes(KIDS_LESSON_COPY.molda.naoSalvou) === true)
+})
+
+test('a voz do Zappy só vai à tela da faixa quando o player do Kids liga', async () => {
+  const sem = await montar({})
+  await esperar(() => oficina(sem.container) !== null)
+  expect(props?.renderPlatformListen === undefined).toBe(true)
+  await sem.updatePlayer({ creatorZappyVoice: true })
+  await esperar(() => typeof props?.renderPlatformListen === 'function')
 })
 
 type AoConflitar = (

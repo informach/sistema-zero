@@ -1,5 +1,70 @@
 # CLAUDE.md — @sistemazero/molda
 
+## ⭐ O Molda do Arquiteto e a tela da faixa na aula (17/12/2026)
+
+Plano: `~/.claude/plans/cantinho-do-adulto-fica-quirky-peach.md` §5; prancha 4 do canvas "Pinta e
+Molda para o Arquiteto". O Arquiteto (13–14) é o Inventor com as partes dele por cima:
+`FaiscaSceneWorkshop band="arquiteto"` (raiz `.mld-fx--inventor.mld-fx--arquiteto` +
+`data-mld-arquiteto`). O `useInventorScene` segue dono da escolha, das vistas, do Montar/Pintar/
+Animar/Conferir, dos painéis e da frase (com `guideOwner: true` ele não chama `setReferenceGuide`
+e expõe `guia`). Partes só do Arquiteto: `faisca/useArquitetoScene.ts` (estado e ações),
+`faisca/ArquitetoSceneParts.tsx` (só desenha; reusa `InventorMontar/Pintar/Animar/Conferir/
+Escolhida/StageLayer`), `faisca/arquitetoScene.ts` (PURO, a única API das contas) e
+`ARQUITETO_SCENE_COPY` em `core/faiscaSceneCopy.ts`.
+
+- **Formato 5** (`scene/arquitetoFormat.ts`): o 4 + o campo `arquiteto` no topo (tipos, tetos e
+  saneador do núcleo, `@sistemazero/core/creations/arquiteto-work`). `MOLDA_MAX_READ_VERSION` = 5;
+  o leitor estrito só aceita o campo no 5. `patchSceneArquitetoWork(doc, parte)` passa tudo pelo
+  saneador (ids `^[A-Za-z0-9_-]{1,40}$`, datas ISO, tetos) e devolve o MESMO doc quando nada
+  muda; trabalho vazio tira o campo. O gravador só escreve 5 com `ARQUITETO_FORMATO.grava`
+  (passo A tira o campo); versões, impressão do conteúdo e GLB ignoram o trabalho.
+- **Gate:** `SceneWorkshopHost`: `band === 'arquiteto' && ARQUITETO_FORMATO.grava &&
+  INVENTOR_FORMATO.grava` (o Arquiteto grava o trabalho do Inventor por baixo).
+- **Tarefas** Montar | Prever | Relações | Pintar | Animar | Conferir. Prever e Relações usam o
+  palco do Montar do Inventor. Cada ação no modelo = UM `run` = um desfazer (o helper `muda` do
+  hook só conta como feito o `run` que mudou o documento).
+- **Referencial** mundo | da peça | da vista (chip no alto do palco). Números em blocos com o zero
+  no CENTRO da mesa e negativos (`arquitetoNumeros`, `arquitetoNumero`: vírgula e "−"); na peça é
+  sempre a origem (zeros); na vista não há número. Eixos desenhados pelo guia a partir do topo da
+  peça (`eixos.dirs`, `arquitetoEixosDirs`; giro lido da matriz de mundo, `arquitetoGiroGraus`);
+  `setTransformSpace` segue o referencial. Mover meio bloco em X/Z do mundo ou da peça
+  (`arquitetoMoverDelta` + `arquitetoTranslate`), recusa na borda da mesa.
+- **Prever:** sequência girar ¼ / mover 2 blocos em X (mundo ou da peça), ordem trocável; três
+  opções vistas de cima (`arquitetoOpcoes`/`arquitetoFantasma`); `arquitetoPrevisao` dá as caixas
+  e o resultado (`null` = fora das três: "outro lugar"). A previsão marcada vira o fantasma roxo
+  do guia (`fantasma`, #6D3BF5, só na tela: fora do toque, da foto e do .glb). Aplicar =
+  `arquitetoAplicaSequencia` (giro pelo MEIO da peça numa matriz só, não pelo pivô do Animar) +
+  registro em `previsoes` no MESMO `run`; fora da mesa recusa sem passo. "Desfazer para prever de
+  novo" = `arquitetoDesfazSequencia` num passo novo (o registro fica); a comparação some se a peça
+  sair de onde a sequência a deixou (Ctrl+Z, outra peça), então nunca anda duas vezes.
+- **Relações** (encostadas, alinhadas, mesma altura, espelhadas no X = 0, apoiada), guardadas em
+  `relacoes` e conferidas a cada mudança pelos limites de verdade (`arquitetoRelacoes`: as
+  quebradas primeiro; contador vermelho na tarefa; a que quebra avisa com frase `own`). O conserto
+  move UMA peça num `run`.
+- **Vistas:** cartão "O que esta vista não mostra" (`arquitetoNaoMostra`: a frase fixa + peça
+  escondida atrás de outra de frente/lado ou alturas que somem de cima; no máximo 4 linhas).
+- **Pintar:** cores do projeto com nome (`cores`): guardar a cor da peça com um nome
+  (`arquitetoHexDaPeca`), pintar por ela, trocar a cor de um nome muda todas as peças daquela cor
+  (`arquitetoPecasDaCor`) no MESMO `run`. **Animar:** ponto de giro No meio | Na dobradiça
+  (`setSceneAuthoringPivot`) + o Animar do Inventor. **Guardiã ao lado:** o desenho do Pinta
+  (`pintaSketches`) como imagem de tela + a régua de 2 blocos do guia (`robo`).
+- **Texto da criança** (nomes de peças, cores, relações) só na tela: frases com ele saem `own` e
+  nunca vão à voz da plataforma.
+- **Na aula** (`FAIXA_NA_AULA.liga`, provedor do `<MoldaLesson>`): o `useMoldaFaixaPode()` de
+  `faisca/faixaNaAula.tsx` decide; trancado SOME (nunca cadeado). Sem `model.pieces`: some o
+  trilho, o Prever, os jeitos (mover/girar/tamanho/espelho), o mover do referencial, o conserto e
+  o Delete; sem cor: Pintar; sem `animate.create`: Animar; sem `model.pivot`: o ponto de giro;
+  sem `files.export`: os downloads. "Pronto!" envia o bloco e mostra a festa; sem Voltar nem
+  "Trazer de volta". Desde 17/12/2026 o Explorador, o Construtor e o Inventor seguem a mesma
+  regra na coluna (antes os jeitos de mover/tamanho/girar ficavam com as peças trancadas).
+- **Ainda não feito:** poses 2 a 4 do Animar, as ferramentas novas da prancha (pivô livre, puxar,
+  malha, unir), Decisões/Alternativas/Pendências e o Conferir com critérios por vista (o Conferir
+  é o do Inventor).
+- **Testes:** `faisca/arquitetoScene.test.ts` (puro), `faisca/ArquitetoSceneWorkshop.test.tsx`
+  (gate ligado/desligado, tarefas, referencial, Prever, relações, um desfazer por ação, cores,
+  vistas, aula), `scene/arquitetoFormat.test.ts`, `viewport/SceneReferenceGuide.test.ts` (eixos
+  com `dirs` e fantasma) e os blocos de aula dos testes do Explorador, Construtor e Inventor.
+
 ## ⭐ O Molda do Inventor (17/12/2026, canvas "Pinta e Molda para o Inventor")
 
 Plano: `~/.claude/plans/cantinho-do-adulto-fica-quirky-peach.md` §0, §2 e §4. A MESMA oficina da
@@ -13,7 +78,7 @@ desfazer), `faisca/InventorSceneParts.tsx` (só desenha), `faisca/inventorScene.
   topo (tipos, tetos e saneadores do núcleo, `@sistemazero/core/creations/inventor-work`) e a marca
   `noContact?: true` no nó. O leitor estrito aceita esses campos SÓ no 4 (no 2/3 recusa; `noContact`
   só `true`), saneia pelo núcleo e devolve 4 se, e só se, há algum deles (também a marca nos
-  retratos das versões); sem eles o 4 volta como 3/2. `MOLDA_MAX_READ_VERSION` = 4; 5 é recusado.
+  retratos das versões); sem eles o 4 volta como 3/2. `MOLDA_MAX_READ_VERSION` = 4 (5 desde o Arquiteto, seção acima).
   O documento em memória carrega o formato que o conteúdo pede (`withSceneFormat`, usado pelos
   comandos `patchSceneInventorWork`/`setSceneNodesNoContact` e pelo `withVersions` das versões).
   O gravador (`sceneToJson`) só escreve 4 com `INVENTOR_FORMATO.grava` (passo B); no passo A tira
@@ -24,7 +89,7 @@ desfazer), `faisca/InventorSceneParts.tsx` (só desenha), `faisca/inventorScene.
   (`export/sceneGlbHierarchy.ts`). O GLTFLoader copia para `object.userData.szSemContato`. Sem
   nenhuma marca o GLB é byte a byte o de antes (conferido contra a hierarquia da HEAD).
 - **Gate:** `SceneWorkshopHost`: `exitable && band === 'inventor' && INVENTOR_FORMATO.grava`.
-  Passo A ou bloco de aula = oficina comum. Construtor, Explorador e Faísca não mudam.
+  Passo A = oficina comum; o bloco de aula abre esta tela com `FAIXA_NA_AULA.liga` (seção acima).
 - **Régua (CSS no fim do `molda.css`):** toque 50 (grande 58), ladrilho 36, raio 15, itens 44,
   barra 68, trilho 92, coluna 332, rodapé 44. Classes próprias `.mld-inv-*`.
 - **Barra:** Voltar, miniatura, nome e "Guardado", Desfazer/Refazer, Plano, Versões, Registro,

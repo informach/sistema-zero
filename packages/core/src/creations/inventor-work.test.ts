@@ -178,5 +178,5 @@ test('Molda 4: o trabalho do Inventor fica fora da impressão; a marca de contat
     nodes: [{ id: 'n1', shape: 'box', noContact: true }],
   })
   expect(semContato).not.toBe(base)
-  expect(await moldaContentFingerprint({ ...modelo, formatVersion: 5 })).toBeNull()
+  expect(await moldaContentFingerprint({ ...modelo, formatVersion: 6 })).toBeNull()
 })

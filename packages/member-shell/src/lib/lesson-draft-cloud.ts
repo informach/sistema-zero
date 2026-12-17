@@ -12,6 +12,11 @@
  * conta, porque é ao sair delas que o servidor compara o envio com o rascunho guardado. Nas outras,
  * a subida é tentativa (como sempre foi): a nuvem do rascunho nunca prende a criança.
  */
+import {
+  ARQUITETO_FORMATO,
+  CONSTRUTOR_FORMATO,
+  INVENTOR_FORMATO,
+} from '@sistemazero/core/creations/named-versions'
 
 /** O que a pílula do bloco mostra. */
 export type LessonDraftStatus = 'idle' | 'saving' | 'saved' | 'offline' | 'error' | 'unsupported'
@@ -33,10 +38,55 @@ export interface LessonDraftState {
 }
 
 /**
- * O documento do bloco de Molda é sempre o da geração 2 (`sceneToJson`, `formatVersion: 2`): é o
- * que esta página escreve e o mais novo que ela lê. Literal aqui para a fila não importar o Molda.
+ * A geração base do documento do bloco de Molda (`sceneToJson` sem nada das faixas escreve
+ * `formatVersion: 2`). É o piso do que a página declara; o que ela declara de fato é
+ * `lessonMoldaDeclaredFormatVersion`.
  */
 export const LESSON_MOLDA_FORMAT_VERSION = 2
+
+/**
+ * O mais novo que esta página LÊ no rascunho do Molda da aula: 3 = versões nomeadas (Construtor),
+ * 4 = trabalho do Inventor, 5 = trabalho do Arquiteto (17/12/2026). É CÓPIA de
+ * `MOLDA_MAX_READ_VERSION` (`@sistemazero/molda/assets`), literal para a fila dos rascunhos (que
+ * também serve o Estúdio e o Pinta) não carregar o Molda; `tests/lesson-molda-draft-version.test.ts`
+ * reprova quando os dois divergem. Antes era 2 nos dois sentidos, e um modelo do Construtor ou do
+ * Inventor feito na aula não baixava de volta.
+ */
+export const LESSON_MOLDA_MAX_READ_VERSION = 5
+
+/**
+ * A geração que o gravador de agora PODE escrever, pelos interruptores do rollout (o mesmo critério
+ * do `sceneToJson`): 5 com `ARQUITETO_FORMATO.grava`, 4 com o do Inventor, 3 com o do Construtor,
+ * senão 2. Função do PASSO publicado, nunca do conteúdo.
+ */
+export function lessonMoldaWriteFormatVersion(): number {
+  if (ARQUITETO_FORMATO.grava) return 5
+  if (INVENTOR_FORMATO.grava) return 4
+  if (CONSTRUTOR_FORMATO.grava) return 3
+  return LESSON_MOLDA_FORMAT_VERSION
+}
+
+/**
+ * A versão que a subida do rascunho do Molda declara à conta: a do JSON (`formatVersion` que o
+ * `sceneToJson` escreveu), nunca abaixo do passo publicado (`lessonMoldaWriteFormatVersion`).
+ *
+ * ⚠️ Por que o piso do passo: a conta nunca rebaixa a versão de um item e recusa quem declara menos
+ * do que ele já tem (`CREATION_CLIENT_OUTDATED`). O `sceneToJson` escreve conforme o CONTEÚDO (sem
+ * versões nomeadas volta a 2), então declarar só a do JSON faria a criança que apagou a última
+ * versão ser recusada para sempre pela própria página (a regra de `core/creations/pinta-format.ts`).
+ * Documento fora do que esta página lê (acima do teto ou torto) declara o passo: o leitor da
+ * página o recusa antes de chegar aqui.
+ */
+export function lessonMoldaDeclaredFormatVersion(wire: unknown): number {
+  const step = lessonMoldaWriteFormatVersion()
+  const value = (wire as { formatVersion?: unknown } | null)?.formatVersion
+  return typeof value === 'number' &&
+    Number.isSafeInteger(value) &&
+    value >= LESSON_MOLDA_FORMAT_VERSION &&
+    value <= LESSON_MOLDA_MAX_READ_VERSION
+    ? Math.max(value, step)
+    : step
+}
 
 /** O código da falha que só uma página nova resolve (o mesmo do servidor para o cliente antigo). */
 export const LESSON_DRAFT_OUTDATED = 'CREATION_CLIENT_OUTDATED'

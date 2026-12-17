@@ -88,6 +88,7 @@ export function FaiscaSceneBar({
   doneBusy,
   tools,
   finish,
+  doneAlso = false,
 }: {
   editor: EditorStore<MoldaSceneDocument>
   name: string
@@ -105,6 +106,11 @@ export function FaiscaSceneBar({
   tools?: ReactNode
   /** O que fica no lugar do "Pronto!" (o Conferir do Construtor). */
   finish?: ReactNode
+  /**
+   * O "Pronto!" também, depois do `finish` (a tela da faixa no bloco de aula, `FAIXA_NA_AULA`: o
+   * Construtor, o Inventor e o Arquiteto ganham o "Pronto!" que envia o bloco).
+   */
+  doneAlso?: boolean
 }): JSX.Element {
   const host = useMoldaHostChrome()
   const canUndo = useStore(editor, (state) => state.canUndo)
@@ -184,7 +190,8 @@ export function FaiscaSceneBar({
           {askHelp.label}
         </a>
       ) : null}
-      {finish ?? (
+      {finish ?? null}
+      {finish === undefined || doneAlso ? (
         <button
           type="button"
           className="mld-fx-done"
@@ -195,7 +202,7 @@ export function FaiscaSceneBar({
           <FaiscaIcon.star />
           {copy.done}
         </button>
-      )}
+      ) : null}
     </header>
   )
 }

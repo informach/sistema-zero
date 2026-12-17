@@ -196,6 +196,8 @@ function KidsLiveLessonPlayer({
     () => ({
       lessonId: lesson.id,
       creatorBand: lesson.creatorBand ?? null,
+      // O Ouvir das telas de faixa nos blocos do Pinta e do Molda: a voz do Zappy (só o Kids).
+      creatorZappyVoice: true,
       courseSlug: slot.lesson.courseSlug,
       showActivityRequirement: false,
       viewerWatermark,

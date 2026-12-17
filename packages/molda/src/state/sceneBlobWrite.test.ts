@@ -106,7 +106,7 @@ test('a future input retains the existing unsupported-version error contract bef
   const db = await nativeDatabase()
   try {
     const source = makeSceneAtlasDocument()
-    Object.assign(source, { formatVersion: 5 })
+    Object.assign(source, { formatVersion: 6 })
     let calls = 0
     const store: UseStore = (mode, callback) => {
       calls += 1

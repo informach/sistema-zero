@@ -1,0 +1,451 @@
+/**
+ * O pixel de cada faixa (`FAIXA_NO_PIXEL`, 17/12/2026, plano §3): o portão no `EditorScreen`
+ * (ligado e desligado, por faixa, com os formatos do Construtor/Inventor/Arquiteto), mapa e peças no
+ * editor comum, as ferramentas de cada faixa pelo dicionário comum, uma ação = um desfazer, o
+ * trabalho no documento (plano, conferências, Arquiteto) e o modo aula (curadoria e o "Pronto!"
+ * chamando o `onFinish` do `PintaLesson`).
+ *
+ * ⚠️ Dentro de `waitFor`, nunca um elemento num `expect` que pode falhar (o Bun formata o documento
+ * inteiro): compare com `null` e afirme o booleano.
+ */
+import { afterEach, beforeEach, describe, expect, mock, setDefaultTimeout, test } from 'bun:test'
+import {
+  ARQUITETO_FORMATO,
+  CONSTRUTOR_FORMATO,
+  FAIXA_NA_AULA,
+  FAIXA_NO_PIXEL,
+  INVENTOR_FORMATO,
+} from '@sistemazero/core/creations/named-versions'
+import { creatorPedagogicalPresentation } from '@sistemazero/core/creator-tools'
+import { PINTA_PIXEL_TOOL_NAMES } from '@sistemazero/core/creator-tools/tool-names'
+import { cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react'
+import { COPY } from '../../../../core/copy'
+import {
+  createPixelBackgroundAsset,
+  createPixelSpriteAsset,
+  createTilesetAsset,
+  PINTA_LIMITS,
+  type PintaAsset,
+  type PixelSpriteAsset,
+} from '../../../../core/project'
+import type { PintaHostAdapter } from '../../../../core/types'
+import { PintaLesson } from '../../../../lesson/PintaLesson'
+import { createMemoryPersistence } from '../../../../state/memoryPersistence'
+import { clearIdbMock } from '../../../../testing/idbMock'
+import { PintaApp } from '../../../PintaApp'
+import { PIXEL_FAIXA_COPY as P } from './pixelFaixaCopy'
+
+setDefaultTimeout(20_000)
+
+const FAIXAS = ['faisca', 'explorador', 'construtor', 'inventor', 'arquiteto'] as const
+type Faixa = (typeof FAIXAS)[number]
+const apresentacao = (band: Faixa) => creatorPedagogicalPresentation('pinta', band)
+
+const antes = {
+  pixel: FAIXA_NO_PIXEL.liga,
+  aula: FAIXA_NA_AULA.liga,
+  construtor: CONSTRUTOR_FORMATO.grava,
+  inventor: INVENTOR_FORMATO.grava,
+  arquiteto: ARQUITETO_FORMATO.grava,
+}
+
+beforeEach(() => {
+  clearIdbMock()
+  localStorage.clear()
+  FAIXA_NO_PIXEL.liga = true
+  FAIXA_NA_AULA.liga = false
+  CONSTRUTOR_FORMATO.grava = true
+  INVENTOR_FORMATO.grava = true
+  ARQUITETO_FORMATO.grava = true
+})
+afterEach(() => {
+  cleanup()
+  FAIXA_NO_PIXEL.liga = antes.pixel
+  FAIXA_NA_AULA.liga = antes.aula
+  CONSTRUTOR_FORMATO.grava = antes.construtor
+  INVENTOR_FORMATO.grava = antes.inventor
+  ARQUITETO_FORMATO.grava = antes.arquiteto
+})
+
+/** O desenho de cada edição (o `onChange` do host, depois do autosave). */
+let ultimo: PintaAsset | null = null
+
+function sprite(): PixelSpriteAsset {
+  return createPixelSpriteAsset({ name: 'heroi', frameSize: 16 })
+}
+
+function abrir(asset: PintaAsset, band: Faixa, adapter: Partial<PintaHostAdapter> = {}): void {
+  ultimo = null
+  render(
+    <PintaApp
+      persistence={createMemoryPersistence([asset])}
+      adapter={{
+        presentation: apresentacao(band),
+        initialAssetId: asset.id,
+        onChange: (next) => {
+          ultimo = next
+        },
+        ...adapter,
+      }}
+    />,
+  )
+}
+
+const casca = () => document.querySelector('[data-pin-pixel]')
+const esperarCasca = () => waitFor(() => expect(casca() !== null).toBe(true))
+const esperarComum = () =>
+  waitFor(() =>
+    expect(screen.queryByRole('toolbar', { name: COPY.a11y.tools }) !== null).toBe(true),
+  )
+const trilho = () => within(screen.getByRole('navigation', { name: P.ferramentas }))
+const nomesDoTrilho = () =>
+  trilho()
+    .getAllByRole('button')
+    .filter((b) => b.hasAttribute('aria-keyshortcuts'))
+    .map((b) => b.getAttribute('aria-keyshortcuts'))
+const botao = (nome: string) => screen.getByRole('button', { name: nome }) as HTMLButtonElement
+const nomeDe = (id: keyof typeof PINTA_PIXEL_TOOL_NAMES) => PINTA_PIXEL_TOOL_NAMES[id].nome
+
+describe('o portão', () => {
+  test.each(FAIXAS)('com FAIXA_NO_PIXEL ligado, o pixel da faixa %s abre a casca', async (band) => {
+    abrir(sprite(), band)
+    await esperarCasca()
+    expect(casca()?.getAttribute('data-pin-faixa')).toBe(band)
+    expect(screen.queryByRole('toolbar', { name: COPY.a11y.tools }) === null).toBe(true)
+    // O palco é o PixelCanvas de sempre.
+    expect(screen.queryByRole('img', { name: COPY.a11y.drawArea }) !== null).toBe(true)
+  })
+
+  test('o cenário de pixel também abre a casca', async () => {
+    abrir(createPixelBackgroundAsset({ name: 'ceu', width: 32, height: 24 }), 'construtor')
+    await esperarCasca()
+    // Cenário não tem quadros.
+    expect(screen.queryByRole('region', { name: P.quadros }) === null).toBe(true)
+  })
+
+  test('com FAIXA_NO_PIXEL desligado (passo A), tudo segue no editor comum', async () => {
+    FAIXA_NO_PIXEL.liga = false
+    abrir(sprite(), 'faisca')
+    await esperarComum()
+    expect(casca() === null).toBe(true)
+  })
+
+  test('sem o formato da faixa, Construtor, Inventor e Arquiteto seguem no comum', async () => {
+    CONSTRUTOR_FORMATO.grava = false
+    INVENTOR_FORMATO.grava = false
+    ARQUITETO_FORMATO.grava = false
+    for (const band of ['construtor', 'inventor', 'arquiteto'] as const) {
+      abrir(sprite(), band)
+      await esperarComum()
+      expect(casca() === null).toBe(true)
+      cleanup()
+    }
+    // Faísca e Explorador não dependem de formato.
+    abrir(sprite(), 'explorador')
+    await esperarCasca()
+  })
+
+  test('as peças (tileset) seguem no editor comum', async () => {
+    abrir(createTilesetAsset({ name: 'pecas', tileSize: 16 }), 'inventor')
+    await waitFor(() =>
+      expect(screen.queryByRole('toolbar', { name: COPY.a11y.tools }) !== null).toBe(true),
+    )
+    expect(casca() === null).toBe(true)
+  })
+})
+
+describe('as ferramentas de cada faixa', () => {
+  test('Faísca: Lápis, Apagar e Balde, 9 cores, grade e Pronto', async () => {
+    abrir(sprite(), 'faisca')
+    await esperarCasca()
+    expect(nomesDoTrilho()).toEqual(['P', 'E', 'G'])
+    expect(trilho().getByRole('button', { name: /Lápis/ }).getAttribute('aria-pressed')).toBe(
+      'true',
+    )
+    const cores = within(screen.getByRole('group', { name: P.cores })).getAllByRole('button')
+    expect(cores).toHaveLength(9)
+    expect(screen.queryByRole('button', { name: P.grade }) !== null).toBe(true)
+    expect(screen.queryByRole('button', { name: P.espelho }) === null).toBe(true)
+    expect(screen.queryByRole('button', { name: COPY.faisca.done }) !== null).toBe(true)
+    // Sem Refazer, sem quadros, sem camadas na Faísca.
+    expect(screen.queryByRole('button', { name: COPY.explorador.redo }) === null).toBe(true)
+    expect(screen.queryByRole('region', { name: P.quadros }) === null).toBe(true)
+    expect(screen.queryByRole('region', { name: P.camadas }) === null).toBe(true)
+  })
+
+  test('Explorador: + Linha, Retângulo, Círculo, Pegar cor, Espelho e quadros curtos', async () => {
+    abrir(sprite(), 'explorador')
+    await esperarCasca()
+    expect(nomesDoTrilho()).toEqual(['P', 'E', 'G', 'L', 'U', 'O', 'I'])
+    expect(screen.queryByRole('button', { name: P.espelho }) !== null).toBe(true)
+    const quadros = within(screen.getByRole('region', { name: P.quadros }))
+    expect(quadros.queryByRole('button', { name: P.verMexer }) !== null).toBe(true)
+    expect(quadros.queryByText(P.quadrosDe(1, 4)) !== null).toBe(true)
+    expect(quadros.queryByRole('button', { name: P.papelDeSeda }) === null).toBe(true)
+    // Ver mexer com um quadro só pede outro; com dois, toca.
+    fireEvent.click(quadros.getByRole('button', { name: P.novoQuadro }))
+    fireEvent.click(quadros.getByRole('button', { name: P.verMexer }))
+    await waitFor(() => expect(document.querySelector('[data-pin-tocando]') !== null).toBe(true))
+  })
+
+  test('Construtor: + Escolher, camadas com nome e o Plano', async () => {
+    abrir(sprite(), 'construtor')
+    await esperarCasca()
+    expect(nomesDoTrilho()).toEqual(['P', 'E', 'G', 'L', 'U', 'O', 'I', 'M'])
+    expect(screen.queryByRole('region', { name: P.camadas }) !== null).toBe(true)
+    expect(screen.queryByRole('button', { name: P.plano }) !== null).toBe(true)
+    expect(screen.queryByRole('button', { name: P.conferir }) === null).toBe(true)
+  })
+
+  test('Inventor: + Trocar cor, giros no Escolher, papel de seda e Conferir no jogo', async () => {
+    abrir(sprite(), 'inventor')
+    await esperarCasca()
+    expect(nomesDoTrilho()).toEqual(['P', 'E', 'G', 'L', 'U', 'O', 'I', 'M', 'R'])
+    fireEvent.click(trilho().getByRole('button', { name: new RegExp(nomeDe('select')) }))
+    const giros = within(screen.getByRole('group', { name: P.giros }))
+    expect(giros.getAllByRole('button').map((b) => b.textContent)).toEqual([
+      P.espelharLado,
+      P.espelharCima,
+      P.girar,
+    ])
+    const quadros = within(screen.getByRole('region', { name: P.quadros }))
+    expect(quadros.getByRole('button', { name: P.papelDeSeda }).getAttribute('aria-pressed')).toBe(
+      'true',
+    )
+    expect(quadros.queryByText(P.quadrosDe(1, 12)) !== null).toBe(true)
+    expect(screen.queryByRole('button', { name: P.contextos }) === null).toBe(true)
+  })
+
+  test('Arquiteto: + Contextos, Decisões, cores com nome e Estados', async () => {
+    abrir(sprite(), 'arquiteto')
+    await esperarCasca()
+    for (const nome of [P.plano, P.conferir, P.contextos, P.decisoes, P.apoios])
+      expect(screen.queryByRole('button', { name: nome }) !== null).toBe(true)
+    expect(screen.queryByRole('region', { name: P.coresComNome }) !== null).toBe(true)
+    expect(screen.queryByRole('region', { name: P.estados }) !== null).toBe(true)
+  })
+
+  test('as letras do dicionário trocam a ferramenta', async () => {
+    abrir(sprite(), 'explorador')
+    await esperarCasca()
+    fireEvent.keyDown(window, { key: 'l' })
+    await waitFor(() =>
+      expect(
+        trilho()
+          .getByRole('button', { name: new RegExp(nomeDe('line')) })
+          .getAttribute('aria-pressed'),
+      ).toBe('true'),
+    )
+    // A letra de uma ferramenta de outra faixa não faz nada (o Escolher é do Construtor).
+    fireEvent.keyDown(window, { key: 'm' })
+    expect(
+      trilho()
+        .getByRole('button', { name: new RegExp(nomeDe('line')) })
+        .getAttribute('aria-pressed'),
+    ).toBe('true')
+  })
+})
+
+describe('uma ação, um desfazer', () => {
+  test('Nova camada, renomear e esconder: cada uma é um Desfazer', async () => {
+    abrir(sprite(), 'construtor')
+    await esperarCasca()
+    const camadas = () => within(screen.getByRole('region', { name: P.camadas }))
+    expect(camadas().getAllByRole('textbox')).toHaveLength(1)
+    fireEvent.click(camadas().getByRole('button', { name: P.novaCamada }))
+    expect(camadas().getAllByRole('textbox')).toHaveLength(2)
+    const campo = camadas().getAllByRole('textbox')[0] as HTMLInputElement
+    fireEvent.change(campo, { target: { value: 'Capa' } })
+    fireEvent.blur(campo)
+    expect((camadas().getAllByRole('textbox')[0] as HTMLInputElement).value).toBe('Capa')
+    fireEvent.click(botao(COPY.faisca.undo))
+    expect((camadas().getAllByRole('textbox')[0] as HTMLInputElement).value).not.toBe('Capa')
+    expect(camadas().getAllByRole('textbox')).toHaveLength(2)
+    fireEvent.click(botao(COPY.faisca.undo))
+    expect(camadas().getAllByRole('textbox')).toHaveLength(1)
+  })
+
+  test('o teto das camadas é o do formato', async () => {
+    abrir(sprite(), 'construtor')
+    await esperarCasca()
+    const camadas = () => within(screen.getByRole('region', { name: P.camadas }))
+    for (let i = 1; i < PINTA_LIMITS.maxPixelLayers; i += 1)
+      fireEvent.click(camadas().getByRole('button', { name: P.novaCamada }))
+    expect(camadas().getAllByRole('textbox')).toHaveLength(PINTA_LIMITS.maxPixelLayers)
+    expect(camadas().queryByRole('button', { name: P.novaCamada }) === null).toBe(true)
+  })
+
+  test('Novo quadro e Espelhar são um Desfazer cada', async () => {
+    abrir(sprite(), 'inventor')
+    await esperarCasca()
+    const quadros = () => within(screen.getByRole('region', { name: P.quadros }))
+    fireEvent.click(quadros().getByRole('button', { name: P.novoQuadro }))
+    expect(quadros().getAllByRole('button', { name: /^Quadro / })).toHaveLength(2)
+    fireEvent.click(trilho().getByRole('button', { name: new RegExp(nomeDe('select')) }))
+    fireEvent.click(botao(P.espelharLado))
+    fireEvent.click(botao(COPY.faisca.undo))
+    expect(quadros().getAllByRole('button', { name: /^Quadro / })).toHaveLength(2)
+    fireEvent.click(botao(COPY.faisca.undo))
+    expect(quadros().getAllByRole('button', { name: /^Quadro / })).toHaveLength(1)
+  })
+})
+
+describe('o trabalho no documento', () => {
+  test('Plano: a parte entra no documento (plan) num commit', async () => {
+    abrir(sprite(), 'construtor')
+    await esperarCasca()
+    fireEvent.click(botao(P.plano))
+    const painel = within(screen.getByRole('dialog', { name: P.plano }))
+    fireEvent.change(painel.getByRole('textbox'), { target: { value: 'Cabeça' } })
+    fireEvent.click(painel.getByRole('button', { name: P.planoPor }))
+    const parte = painel.getByRole('button', {
+      name: P.planoParte('Cabeça', COPY.inventor.estadoDaParte.fazer),
+    })
+    fireEvent.click(parte)
+    await waitFor(() =>
+      expect((ultimo as PixelSpriteAsset | null)?.plan?.[0]?.state).toBe('fazendo'),
+    )
+    expect((ultimo as PixelSpriteAsset | null)?.plan?.[0]?.name).toBe('Cabeça')
+  })
+
+  test('Conferir no jogo: marcar guarda a impressão; mexer depois vira "Mudou depois"', async () => {
+    abrir(sprite(), 'inventor')
+    await esperarCasca()
+    fireEvent.click(botao(P.conferir))
+    const tamanho = () => within(screen.getByRole('region', { name: COPY.inventor.cartao.tamanho }))
+    await waitFor(() =>
+      expect(tamanho().queryByRole('button', { name: COPY.inventor.conferi }) !== null).toBe(true),
+    )
+    fireEvent.click(tamanho().getByRole('button', { name: COPY.inventor.conferi }))
+    await waitFor(() =>
+      expect(tamanho().queryByText(COPY.inventor.estado.conferido) !== null).toBe(true),
+    )
+    await waitFor(() =>
+      expect(typeof (ultimo as PixelSpriteAsset | null)?.checks?.tamanho).toBe('string'),
+    )
+    // Mexer no desenho (espelhar o quadro não muda um quadro vazio; um quadro novo muda).
+    fireEvent.click(
+      within(screen.getByRole('region', { name: P.quadros })).getByRole('button', {
+        name: P.novoQuadro,
+      }),
+    )
+    await waitFor(() =>
+      expect(tamanho().queryByText(COPY.inventor.estado.mudou) !== null).toBe(true),
+    )
+  })
+
+  test('Arquiteto: nome da cor, decisão e contextos com tritanopia nos Apoios', async () => {
+    abrir(sprite(), 'arquiteto')
+    await esperarCasca()
+    const cores = within(screen.getByRole('region', { name: P.coresComNome }))
+    fireEvent.change(cores.getByRole('textbox'), { target: { value: 'Capa' } })
+    fireEvent.click(cores.getByRole('button', { name: P.guardarNome }))
+    // A cor escolhida ganha o nome da criança na grade.
+    await waitFor(() =>
+      expect(
+        within(screen.getByRole('group', { name: P.cores })).queryByRole('button', {
+          name: 'Capa',
+        }) !== null,
+      ).toBe(true),
+    )
+    fireEvent.click(botao(P.decisoes))
+    const decisoes = within(screen.getByRole('dialog', { name: P.decisoes }))
+    fireEvent.change(decisoes.getByRole('textbox', { name: P.decidi }), {
+      target: { value: 'Capa azul' },
+    })
+    fireEvent.click(decisoes.getByRole('button', { name: P.guardarDecisao }))
+    await waitFor(() =>
+      expect((ultimo as PixelSpriteAsset | null)?.arquiteto?.decisoes?.[0]?.decidi).toBe(
+        'Capa azul',
+      ),
+    )
+    expect((ultimo as PixelSpriteAsset | null)?.arquiteto?.cores?.[0]?.nome).toBe('Capa')
+    // Contextos: deuteranopia e protanopia no palco; a tritanopia só pelos Apoios.
+    fireEvent.click(botao(P.contextos))
+    const contextos = () => within(screen.getByRole('dialog', { name: P.contextos }))
+    expect(contextos().queryByRole('button', { name: P.contexto.deuteranopia }) !== null).toBe(true)
+    expect(contextos().queryByRole('button', { name: P.contexto.protanopia }) !== null).toBe(true)
+    expect(contextos().queryByRole('button', { name: P.contexto.tritanopia }) === null).toBe(true)
+    fireEvent.click(contextos().getByRole('button', { name: P.contexto.deuteranopia }))
+    expect(contextos().queryByText(P.contextoComo.deuteranopia) !== null).toBe(true)
+    fireEvent.click(botao(P.apoios))
+    fireEvent.click(screen.getByRole('switch', { name: new RegExp(P.apoioTritanopia.nome) }))
+    fireEvent.click(botao(P.contextos))
+    expect(contextos().queryByRole('button', { name: P.contexto.tritanopia }) !== null).toBe(true)
+  })
+
+  test('Estados: um estado novo é uma animação com nome', async () => {
+    abrir(sprite(), 'arquiteto')
+    await esperarCasca()
+    const estados = () => within(screen.getByRole('region', { name: P.estados }))
+    fireEvent.click(estados().getByRole('button', { name: P.novoEstado }))
+    expect(estados().getAllByRole('textbox')).toHaveLength(2)
+    const campo = estados().getAllByRole('textbox')[1] as HTMLInputElement
+    fireEvent.change(campo, { target: { value: 'pular' } })
+    fireEvent.blur(campo)
+    await waitFor(() =>
+      expect(
+        (ultimo as PixelSpriteAsset | null)?.animations.map((animation) => animation.name),
+      ).toContain('pular'),
+    )
+  })
+})
+
+describe('na aula', () => {
+  test('com FAIXA_NA_AULA desligado, o bloco de pixel segue no editor comum', async () => {
+    render(<PintaLesson initialAsset={sprite()} presentation={apresentacao('faisca')} />)
+    await esperarComum()
+    expect(casca() === null).toBe(true)
+  })
+
+  test('com FAIXA_NA_AULA ligado: só o liberado, sem Voltar, e o Pronto envia com festa', async () => {
+    FAIXA_NA_AULA.liga = true
+    const onFinish = mock(async () => true)
+    render(
+      <PintaLesson
+        initialAsset={sprite()}
+        presentation={apresentacao('explorador')}
+        allowTools={['pencil', 'fill', 'line']}
+        onFinish={onFinish}
+      />,
+    )
+    await esperarCasca()
+    // Apagar, Retângulo, Círculo, Pegar cor, Espelho e Grade não foram liberados: somem.
+    expect(nomesDoTrilho()).toEqual(['P', 'G', 'L'])
+    expect(screen.queryByRole('button', { name: P.grade }) === null).toBe(true)
+    expect(screen.queryByRole('button', { name: P.espelho }) === null).toBe(true)
+    expect(screen.queryByRole('button', { name: COPY.faisca.back }) === null).toBe(true)
+    fireEvent.click(botao(COPY.faisca.done))
+    await waitFor(() => expect(onFinish.mock.calls.length).toBe(1))
+    await waitFor(() => expect(screen.queryByRole('dialog') !== null).toBe(true))
+    const festa = within(screen.getByRole('dialog'))
+    expect(festa.queryByText(P.festaAula) !== null).toBe(true)
+    expect(festa.queryByRole('button', { name: COPY.faisca.meusDesenhos }) === null).toBe(true)
+  })
+
+  test('na aula, o envio que não foi não faz festa', async () => {
+    FAIXA_NA_AULA.liga = true
+    const onFinish = mock(async () => false)
+    render(
+      <PintaLesson
+        initialAsset={sprite()}
+        presentation={apresentacao('faisca')}
+        onFinish={onFinish}
+      />,
+    )
+    await esperarCasca()
+    fireEvent.click(botao(COPY.faisca.done))
+    await waitFor(() => expect(onFinish.mock.calls.length).toBe(1))
+    await waitFor(() => expect(botao(COPY.faisca.done).disabled).toBe(false))
+    expect(screen.queryByRole('dialog') === null).toBe(true)
+  })
+
+  test('fora da aula, a festa tem "Meus desenhos"', async () => {
+    abrir(sprite(), 'faisca')
+    await esperarCasca()
+    fireEvent.click(botao(COPY.faisca.done))
+    await waitFor(() => expect(screen.queryByRole('dialog') !== null).toBe(true))
+    const festa = within(screen.getByRole('dialog'))
+    expect(festa.queryByRole('button', { name: COPY.faisca.meusDesenhos }) !== null).toBe(true)
+  })
+})

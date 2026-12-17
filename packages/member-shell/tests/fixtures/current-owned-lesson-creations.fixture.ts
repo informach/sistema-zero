@@ -572,6 +572,34 @@ test('Molda keeps its native document codec; malformed or future document never 
   }
 })
 
+test('Molda declarado de 2 a 5 confirma (piso do passo publicado); 6 ou abaixo do documento não (17/12/2026)', async () => {
+  for (const format of [2, 3, 4, 5]) {
+    const f = fixture('lesson-molda')
+    f.state.format = format
+    expect(
+      (await f.routes.creationsCommit.POST(f.request('POST', { revision: 2 }), f.context)).status,
+    ).toBe(200)
+  }
+  const acima = fixture('lesson-molda')
+  acima.state.format = MOLDA_MAX_READ_VERSION + 1
+  expect(
+    (await acima.routes.creationsCommit.POST(acima.request('POST', { revision: 2 }), acima.context))
+      .status,
+  ).toBe(409)
+  // O documento (JSON 3) declarado abaixo da geração dele: nunca confirma.
+  const abaixo = fixture('lesson-molda')
+  abaixo.state.document = { ...(abaixo.state.document as object), formatVersion: 3 }
+  abaixo.state.format = 2
+  expect(
+    (
+      await abaixo.routes.creationsCommit.POST(
+        abaixo.request('POST', { revision: 2 }),
+        abaixo.context,
+      )
+    ).status,
+  ).toBe(409)
+})
+
 test('uncertain or denied confirmation never releases bytes or reports saved', async () => {
   const f = fixture()
   f.state.beforeRead = async () => {

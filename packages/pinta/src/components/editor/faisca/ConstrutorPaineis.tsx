@@ -214,8 +214,10 @@ export function PainelVersoes({
   onGuardar: (nome: string) => boolean
   onComparar: (id: string) => void
   onVoltar: (id: string) => void
-  onFazerImagem: () => void
-  onBaixarArquivo: () => void
+  /** "Fazer imagem para mostrar". Sem ele (a aula sem exportar) o botão some. */
+  onFazerImagem?: () => void
+  /** "Baixar arquivo". Sem ele (a aula sem exportar) o botão some. */
+  onBaixarArquivo?: () => void
   onFechar: () => void
 }): JSX.Element {
   const [nome, setNome] = useState('')
@@ -280,31 +282,37 @@ export function PainelVersoes({
           {COPY.construtor.guardarVersao}
         </button>
       </div>
-      <div className="pin-construtor-divisa" aria-hidden="true" />
-      <div className="pin-construtor-saida">
-        <button
-          type="button"
-          className="pin-construtor-mini pin-construtor-mini--alto"
-          disabled={ocupado}
-          aria-busy={ocupado}
-          onClick={onFazerImagem}
-        >
-          {COPY.construtor.fazerImagem}
-        </button>
-        <span className="pin-construtor-dica">{COPY.construtor.imagemNota}</span>
-      </div>
-      <div className="pin-construtor-saida">
-        <button
-          type="button"
-          className="pin-construtor-mini pin-construtor-mini--alto"
-          disabled={ocupado}
-          aria-busy={ocupado}
-          onClick={onBaixarArquivo}
-        >
-          {COPY.construtor.baixarArquivo}
-        </button>
-        <span className="pin-construtor-dica">{COPY.construtor.arquivoNota}</span>
-      </div>
+      {onFazerImagem || onBaixarArquivo ? (
+        <div className="pin-construtor-divisa" aria-hidden="true" />
+      ) : null}
+      {onFazerImagem ? (
+        <div className="pin-construtor-saida">
+          <button
+            type="button"
+            className="pin-construtor-mini pin-construtor-mini--alto"
+            disabled={ocupado}
+            aria-busy={ocupado}
+            onClick={onFazerImagem}
+          >
+            {COPY.construtor.fazerImagem}
+          </button>
+          <span className="pin-construtor-dica">{COPY.construtor.imagemNota}</span>
+        </div>
+      ) : null}
+      {onBaixarArquivo ? (
+        <div className="pin-construtor-saida">
+          <button
+            type="button"
+            className="pin-construtor-mini pin-construtor-mini--alto"
+            disabled={ocupado}
+            aria-busy={ocupado}
+            onClick={onBaixarArquivo}
+          >
+            {COPY.construtor.baixarArquivo}
+          </button>
+          <span className="pin-construtor-dica">{COPY.construtor.arquivoNota}</span>
+        </div>
+      ) : null}
     </Painel>
   )
 }

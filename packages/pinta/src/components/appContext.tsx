@@ -25,6 +25,11 @@ export interface PintaLessonChrome {
   nativeDocument?: true
   /** O botão "Baixar" do topo (PNG/ZIP/SVG). Default do bloco: NÃO — o bloco tem o download dele. */
   allowExport: boolean
+  /**
+   * O envio do bloco (`FAIXA_NA_AULA`): o "Pronto!" da tela da faixa chama isto na aula. `true` =
+   * enviado (a tela mostra a festa); `false` = não foi (o bloco já mostrou o porquê).
+   */
+  onFinish?: () => Promise<boolean>
 }
 
 export interface PintaAppContextValue {

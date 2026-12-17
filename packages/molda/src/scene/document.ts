@@ -2,6 +2,7 @@
  * Unreleased model domain. Not accepted by the public reader/writer yet.
  * Geometry lives in node-local coordinates; atlas, mirrors and GPU buffers are derived.
  */
+import type { ArquitetoWork } from '@sistemazero/core/creations/arquiteto-work'
 import type { InventorWork } from '@sistemazero/core/creations/inventor-work'
 import type { NamedVersion } from '@sistemazero/core/creations/named-versions'
 import type { PaintTextureDensity, TexelsPerUnit } from '../core/limits'
@@ -177,9 +178,12 @@ export interface MoldaSceneDocument extends MoldaAssetBase, MoldaPaletteFields, 
    * 4 = a cena com o trabalho do Inventor (17/12/2026): `plan`, `testLog`, `credits` e `checks` no
    * topo e a marca `noContact` nas peças; o leitor devolve 4 se, e só se, há algum deles; o gravador
    * só escreve 4 com `INVENTOR_FORMATO.grava` (`scene/inventorFormat.ts`).
+   * 5 = a cena com o trabalho do Arquiteto (17/12/2026): o campo `arquiteto` no topo; o leitor
+   * devolve 5 se, e só se, há o campo; o gravador só escreve 5 com `ARQUITETO_FORMATO.grava`
+   * (`scene/arquitetoFormat.ts`). As versões nunca guardam o trabalho do Arquiteto.
    * ⚠️ Os resumos, o inventário e o armazenamento continuam marcando a GERAÇÃO com 2.
    */
-  formatVersion: 2 | 3 | 4
+  formatVersion: 2 | 3 | 4 | 5
   kind: 'model'
   settings: { texelsPerUnit: TexelsPerUnit; snap: MoldaSnap; mirrorX: boolean }
   nodes: ModelSceneNode[]
@@ -198,6 +202,12 @@ export interface MoldaSceneDocument extends MoldaAssetBase, MoldaPaletteFields, 
   versions?: MoldaSceneVersion[]
   // `plan`, `testLog`, `credits` e `checks` (o trabalho do Inventor, `InventorWork` do núcleo):
   // dentro do documento a partir do `formatVersion` 4, saneados pelo núcleo e fora da impressão.
+  /**
+   * O trabalho do Arquiteto (`ArquitetoWork` do núcleo: critérios, decisões, pendências,
+   * referências, cores com nome, relações e previsões), só no `formatVersion` 5. Saneado pelo
+   * núcleo, fora da impressão do conteúdo, do GLB e dos retratos das versões.
+   */
+  arquiteto?: ArquitetoWork
 }
 
 /**

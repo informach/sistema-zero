@@ -40,6 +40,7 @@ import { measureMoldaLessonGlb } from '../../lib/molda-lesson-glb'
 import { PendingLearningOperation } from '../../lib/pending-learning-operation'
 import { requestPersistentStorage } from '../../lib/persistent-storage'
 import type { MoldaBlock, MoldaStateView, MoldaSubmissionResultView } from '../../lib/types'
+import { renderZappyPlatformListen } from '../creator/zappy-platform-listen'
 import { EsperaDaFaixa, NaoAbriuDaFaixa } from '../estados/estados-da-faixa'
 import { useLessonCopy } from '../lesson-copy-context'
 import {
@@ -470,11 +471,12 @@ function MoldaBlockSession({
   useBodyScrollLock(expanded)
   useReportActivityExpanded(expanded)
 
-  const submit = useCallback(async () => {
+  // `true` só quando enviou: o "Pronto!" da tela da faixa (`onFinish`) usa o mesmo caminho.
+  const submit = useCallback(async (): Promise<boolean> => {
     const isCurrent = captureInstance()
-    if (!isCurrent()) return
+    if (!isCurrent()) return false
     const handle = handleRef.current
-    if (!handle) return
+    if (!handle) return false
     enviandoRef.current = true
     setSubmitting(true)
     setError(null)
@@ -492,7 +494,7 @@ function MoldaBlockSession({
               ? molda.naoVirouArquivo
               : molda.naoSalvou,
         )
-        return
+        return false
       }
       const fingerprint = await moldaContentFingerprint(prepared.scene)
       // O rascunho sobe junto, em tentativa: a entrega nunca depende da nuvem dele.
@@ -501,7 +503,7 @@ function MoldaBlockSession({
         await channel.flush(4000).catch(() => {})
       }
       const note = message.trim()
-      if (!isCurrent()) return
+      if (!isCurrent()) return false
       const command = pendingDelivery.current.capture(
         `${player?.viewerId}:${lessonId}:${blockId}`,
         {
@@ -518,7 +520,7 @@ function MoldaBlockSession({
         command,
         { 'x-sz-viewer': player?.viewerId ?? '' },
       )
-      if (!isCurrent()) return
+      if (!isCurrent()) return false
       pendingDelivery.current.confirmed(command.operationId)
       setSentFingerprint(fingerprint)
       setCurrentFingerprint(fingerprint)
@@ -528,8 +530,9 @@ function MoldaBlockSession({
       setMessage('')
       setMessageSpoken(false)
       player?.refreshAfterStudio?.()
+      return true
     } catch (err) {
-      if (!isCurrent()) return
+      if (!isCurrent()) return false
       const apiErr = err as ApiError
       setError(
         apiErr?.code === 'PAYLOAD_TOO_LARGE'
@@ -540,6 +543,7 @@ function MoldaBlockSession({
               : molda.recusado
             : molda.naoEnviou,
       )
+      return false
     } finally {
       if (isCurrent()) {
         enviandoRef.current = false
@@ -660,6 +664,12 @@ function MoldaBlockSession({
   const canSubmit =
     content.purpose !== 'experiment' &&
     (!player?.submissionAllowedBlockIds || player.submissionAllowedBlockIds.includes(blockId))
+  // O "Pronto!" da tela da faixa na aula (`FAIXA_NA_AULA`): o MESMO envio do botão do bloco
+  // (gravar, tetos, impressão e "envio em dia" inclusos), sem a janela do recado. Estável (por ref)
+  // para não refazer a oficina a cada letra do recado.
+  const submitRef = useRef(submit)
+  submitRef.current = submit
+  const aoTerminar = useCallback(() => submitRef.current(), [])
 
   return (
     <div
@@ -757,6 +767,12 @@ function MoldaBlockSession({
             {...(content.maxTriangles ? { maxTriangles: content.maxTriangles } : {})}
             onChange={() => subirRef.current()}
             onUnreadableDraft={setIlegivel}
+            // Sem envio (experimentar, parte sem envio), o "Pronto!" da faixa só faz a festa.
+            {...(canSubmit ? { onFinish: aoTerminar } : {})}
+            // A voz do Zappy no Ouvir da tela da faixa: só no Kids.
+            {...(player?.creatorZappyVoice
+              ? { renderPlatformListen: renderZappyPlatformListen }
+              : {})}
           />
         ) : (
           <EsperaDaFaixa

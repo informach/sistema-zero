@@ -19,6 +19,7 @@ import {
 } from '@sistemazero/core/creations/pinta-palette-writer'
 import { isStudioSealedStorageReader } from '@sistemazero/core/creations/studio-sealed-storage'
 import { awaitWithSignal } from '@sistemazero/core/http'
+import { MOLDA_MAX_READ_VERSION } from '@sistemazero/molda/assets'
 import { readSceneDocument } from '@sistemazero/molda/scene-document'
 import { isDocumentRecord, ProjectDocumentError } from '@sistemazero/studio/project-document'
 import { validateEditableStudioCreationSnapshot } from '@sistemazero/studio/project-validation'
@@ -726,7 +727,17 @@ export function createCreationsRoutes(deps: {
           byteSignal,
         )
         const read = readSceneDocument(document)
-        if (read.status !== 'valid' || prepared.formatVersion !== 2)
+        // 2 a 5 (17/12/2026): a página declara a geração do documento com o piso do passo
+        // publicado; o documento nunca é de uma geração acima da declarada.
+        const lida = (document as { formatVersion?: unknown } | null)?.formatVersion
+        if (
+          read.status !== 'valid' ||
+          !Number.isSafeInteger(prepared.formatVersion) ||
+          prepared.formatVersion < 2 ||
+          prepared.formatVersion > MOLDA_MAX_READ_VERSION ||
+          typeof lida !== 'number' ||
+          lida > prepared.formatVersion
+        )
           throw new CurrentOwnedLessonClientError(409, 'CREATION_DOCUMENT_INVALID')
       }
       const confirmation = {

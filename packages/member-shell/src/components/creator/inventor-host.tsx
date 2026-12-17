@@ -6,7 +6,9 @@ import { VoiceInputButton } from '../voice-input/voice-input-button'
 
 /**
  * O que o host do Kids dá à tela do Inventor no Pinta e no Molda (plano "Pinta e Molda do
- * Inventor", 17/12/2026), fora o "Como fazer" e a tela cheia (`useFaiscaToolHost`).
+ * Inventor", 17/12/2026), fora o "Como fazer" e a tela cheia (`useFaiscaToolHost`). Desde o plano
+ * "Arquiteto no Pinta e no Molda" (17/12/2026) vale igual para a tela do Arquiteto: quem decide a
+ * faixa é a página (`community-kids/src/server/inventor-host.ts`, Inventor e Arquiteto pelo nome).
  *
  * ⚠️ Registro, créditos e plano são texto da criança: ficam no arquivo e nunca vão à voz da
  * plataforma (`renderPlatformListen`). O "Falar" daqui só transcreve a fala dela para a caixa; o

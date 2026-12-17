@@ -23,6 +23,7 @@ import {
   withoutInventorWork,
 } from '@sistemazero/core/creations/inventor-work'
 import { pintaAssetToWire } from '../../../assets/wire'
+import { semTrabalhoDoArquiteto } from '../../../core/arquitetoFormat'
 import { resizeAsset } from '../../../core/assetResize'
 import { normalizeHex } from '../../../core/color'
 import { COPY } from '../../../core/copy'
@@ -315,12 +316,15 @@ function semCadeado(frame: readonly unknown[]): unknown[] {
 
 /**
  * O conteúdo que as conferências medem: o transporte do desenho (`pintaAssetToWire`) SEM o
- * trabalho do Inventor, sem as versões, sem os nomes e a ordem das camadas e dos grupos, sem o
+ * trabalho do Inventor e do Arquiteto, sem as versões, sem os nomes e a ordem das camadas e dos grupos, sem o
  * carimbo e sem o cadeado das formas. Marcar, renomear ou travar não muda o jogo; mexer no
  * desenho (formas, quadros, tamanho, o que aparece), sim.
  */
 export function conteudoParaConferir(asset: DesenhoComCamadas): Record<string, unknown> {
-  const wire = withoutInventorWork(pintaAssetToWire(asset) as Record<string, unknown>)
+  // O trabalho do Arquiteto (critérios, decisões, cores com nome…) também não é o desenho.
+  const wire = withoutInventorWork(
+    semTrabalhoDoArquiteto(pintaAssetToWire(asset) as Record<string, unknown>),
+  )
   const {
     versions: _versions,
     vectorLayers: _layers,

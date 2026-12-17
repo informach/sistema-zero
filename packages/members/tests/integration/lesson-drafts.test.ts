@@ -394,6 +394,50 @@ describe('o rascunho da fase guardado na conta', () => {
       })
     }
   })
+  test('rascunho do Molda do Construtor, do Inventor e do Arquiteto (3, 4 e 5) guarda e volta com a versão', async () => {
+    // 17/12/2026: a página da aula passou a declarar a versão do documento (com o piso do passo
+    // publicado). O members guarda qualquer geração; quem recusa o 6 é a página que lê.
+    const ctx = setup({ ferramenta: 'molda' })
+    const path = `/creations/lesson-molda/${ctx.projeto}`
+    let base = 0
+    for (const formatVersion of [3, 4, 5]) {
+      const reserva = await ctx.request(`${path}/upload`, 'POST', {
+        formatVersion,
+        name: 'nave',
+        kind: 'model',
+        bytes: 100,
+        itemUpdatedAt: '2026-10-10T12:00:00Z',
+        baseRevision: base,
+        fingerprint: impressao(String(formatVersion)),
+      })
+      expect(reserva.status).toBe(200)
+      const { revision } = (await reserva.json()) as { revision: number }
+      const commit = await ctx.request(`${path}/commit`, 'POST', {
+        revision,
+        verifiedPartHashes: [],
+        verifiedFormatVersion: formatVersion,
+      })
+      expect(commit.status).toBe(200)
+      base = revision
+      const lida = await ctx.request(`${path}/download`)
+      expect(lida.status).toBe(200)
+      expect(await lida.json()).toMatchObject({ summary: { formatVersion, revision } })
+    }
+    // Declarar menos do que o item tem é recusado: por isso a página nunca desce do passo.
+    const abaixo = await ctx.request(`${path}/upload`, 'POST', {
+      formatVersion: 2,
+      name: 'nave',
+      kind: 'model',
+      bytes: 100,
+      itemUpdatedAt: '2026-10-10T12:00:00Z',
+      baseRevision: base,
+    })
+    expect(abaixo.status).toBe(409)
+    expect(await abaixo.json()).toMatchObject({
+      error: { code: 'CREATION_CLIENT_OUTDATED' },
+      details: { requiredVersion: 5 },
+    })
+  })
   test('id de bloco inválido é 400 sem consultar o repositório', async () => {
     const ctx = setup()
     ctx.courses.findBlockLessonId = async () => {
