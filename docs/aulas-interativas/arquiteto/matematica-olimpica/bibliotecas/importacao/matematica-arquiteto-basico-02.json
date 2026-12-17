@@ -3,18 +3,18 @@
   "kind": "library",
   "sourceNamespace": "sistemazero.matematica.olimpica",
   "key": "matematica-arquiteto-basico",
-  "contentVersion": 1,
+  "contentVersion": 2,
   "library": {
     "slug": "matematica-arquiteto-basico",
     "title": "Matemática · Arquiteto · Básico",
-    "description": "Composição editorial de matemática por faixa e dificuldade. Importar como rascunho e conferir identidades e vínculos na prévia.",
+    "description": "25 jogos em cinco áreas. Explore três rodadas, registre seus testes no diário e resolva o desafio final de cada jogo.",
     "curriculumFramework": null
   },
   "activities": [
     {
       "sourceNamespace": "sistemazero.matematica.olimpica",
       "key": "mo.arquiteto.equacao.basic.3",
-      "contentVersion": 1,
+      "contentVersion": 2,
       "content": {
         "title": "Básico · Desafio 19",
         "description": "Resolver, conferir e explicar uma relação de equacao.",
@@ -37,7 +37,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
+        "startingInstructions": "Mapa do Arquiteto — 11 · Equações em teste. Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -167,7 +167,7 @@
     {
       "sourceNamespace": "sistemazero.matematica.olimpica",
       "key": "mo.arquiteto.equacao.basic.4",
-      "contentVersion": 1,
+      "contentVersion": 2,
       "content": {
         "title": "Básico · Desafio 20",
         "description": "Resolver, conferir e explicar uma relação de equacao.",
@@ -190,7 +190,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
+        "startingInstructions": "Mapa do Arquiteto — 11 · Equações em teste. Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -320,7 +320,7 @@
     {
       "sourceNamespace": "sistemazero.matematica.olimpica",
       "key": "mo.arquiteto.potencias.basic.1",
-      "contentVersion": 1,
+      "contentVersion": 2,
       "content": {
         "title": "Básico · Desafio 21",
         "description": "Resolver, conferir e explicar uma relação de potencias.",
@@ -343,7 +343,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
+        "startingInstructions": "Mapa do Arquiteto — 15 · Potências e termos. Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -473,7 +473,7 @@
     {
       "sourceNamespace": "sistemazero.matematica.olimpica",
       "key": "mo.arquiteto.potencias.basic.2",
-      "contentVersion": 1,
+      "contentVersion": 2,
       "content": {
         "title": "Básico · Desafio 22",
         "description": "Resolver, conferir e explicar uma relação de potencias.",
@@ -496,7 +496,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
+        "startingInstructions": "Mapa do Arquiteto — 15 · Potências e termos. Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -626,7 +626,7 @@
     {
       "sourceNamespace": "sistemazero.matematica.olimpica",
       "key": "mo.arquiteto.potencias.basic.3",
-      "contentVersion": 1,
+      "contentVersion": 2,
       "content": {
         "title": "Básico · Desafio 23",
         "description": "Resolver, conferir e explicar uma relação de potencias.",
@@ -649,7 +649,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
+        "startingInstructions": "Mapa do Arquiteto — 15 · Potências e termos. Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -779,7 +779,7 @@
     {
       "sourceNamespace": "sistemazero.matematica.olimpica",
       "key": "mo.arquiteto.potencias.basic.4",
-      "contentVersion": 1,
+      "contentVersion": 2,
       "content": {
         "title": "Básico · Desafio 24",
         "description": "Resolver, conferir e explicar uma relação de potencias.",
@@ -802,7 +802,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
+        "startingInstructions": "Mapa do Arquiteto — 15 · Potências e termos. Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -932,7 +932,7 @@
     {
       "sourceNamespace": "sistemazero.matematica.olimpica",
       "key": "mo.arquiteto.angulos.basic.1",
-      "contentVersion": 1,
+      "contentVersion": 2,
       "content": {
         "title": "Básico · Desafio 25",
         "description": "Resolver, conferir e explicar uma relação de angulos.",
@@ -955,7 +955,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
+        "startingInstructions": "Mapa do Arquiteto — 23 · Ângulos e cortes. Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -1124,7 +1124,7 @@
     {
       "sourceNamespace": "sistemazero.matematica.olimpica",
       "key": "mo.arquiteto.angulos.basic.2",
-      "contentVersion": 1,
+      "contentVersion": 2,
       "content": {
         "title": "Básico · Desafio 26",
         "description": "Resolver, conferir e explicar uma relação de angulos.",
@@ -1147,7 +1147,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
+        "startingInstructions": "Mapa do Arquiteto — 23 · Ângulos e cortes. Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -1316,7 +1316,7 @@
     {
       "sourceNamespace": "sistemazero.matematica.olimpica",
       "key": "mo.arquiteto.angulos.basic.3",
-      "contentVersion": 1,
+      "contentVersion": 2,
       "content": {
         "title": "Básico · Desafio 27",
         "description": "Resolver, conferir e explicar uma relação de angulos.",
@@ -1339,7 +1339,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
+        "startingInstructions": "Mapa do Arquiteto — 23 · Ângulos e cortes. Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -1508,7 +1508,7 @@
     {
       "sourceNamespace": "sistemazero.matematica.olimpica",
       "key": "mo.arquiteto.angulos.basic.4",
-      "contentVersion": 1,
+      "contentVersion": 2,
       "content": {
         "title": "Básico · Desafio 28",
         "description": "Resolver, conferir e explicar uma relação de angulos.",
@@ -1531,7 +1531,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
+        "startingInstructions": "Mapa do Arquiteto — 23 · Ângulos e cortes. Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -1700,7 +1700,7 @@
     {
       "sourceNamespace": "sistemazero.matematica.olimpica",
       "key": "mo.arquiteto.pitagoras.basic.1",
-      "contentVersion": 1,
+      "contentVersion": 2,
       "content": {
         "title": "Básico · Desafio 29",
         "description": "Resolver, conferir e explicar uma relação de pitagoras.",
@@ -1723,7 +1723,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
+        "startingInstructions": "Mapa do Arquiteto — 22 · Diagonais e lados. Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -1856,7 +1856,7 @@
     {
       "sourceNamespace": "sistemazero.matematica.olimpica",
       "key": "mo.arquiteto.pitagoras.basic.2",
-      "contentVersion": 1,
+      "contentVersion": 2,
       "content": {
         "title": "Básico · Desafio 30",
         "description": "Resolver, conferir e explicar uma relação de pitagoras.",
@@ -1879,7 +1879,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
+        "startingInstructions": "Mapa do Arquiteto — 22 · Diagonais e lados. Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -2012,7 +2012,7 @@
     {
       "sourceNamespace": "sistemazero.matematica.olimpica",
       "key": "mo.arquiteto.pitagoras.basic.3",
-      "contentVersion": 1,
+      "contentVersion": 2,
       "content": {
         "title": "Básico · Desafio 31",
         "description": "Resolver, conferir e explicar uma relação de pitagoras.",
@@ -2035,7 +2035,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
+        "startingInstructions": "Mapa do Arquiteto — 22 · Diagonais e lados. Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -2168,7 +2168,7 @@
     {
       "sourceNamespace": "sistemazero.matematica.olimpica",
       "key": "mo.arquiteto.pitagoras.basic.4",
-      "contentVersion": 1,
+      "contentVersion": 2,
       "content": {
         "title": "Básico · Desafio 32",
         "description": "Resolver, conferir e explicar uma relação de pitagoras.",
@@ -2191,7 +2191,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
+        "startingInstructions": "Mapa do Arquiteto — 22 · Diagonais e lados. Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -2324,7 +2324,7 @@
     {
       "sourceNamespace": "sistemazero.matematica.olimpica",
       "key": "mo.arquiteto.circulo.basic.1",
-      "contentVersion": 1,
+      "contentVersion": 2,
       "content": {
         "title": "Básico · Desafio 33",
         "description": "Resolver, conferir e explicar uma relação de circulo.",
@@ -2347,7 +2347,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
+        "startingInstructions": "Mapa do Arquiteto — 24 · Área em movimento. Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -2506,7 +2506,7 @@
     {
       "sourceNamespace": "sistemazero.matematica.olimpica",
       "key": "mo.arquiteto.circulo.basic.2",
-      "contentVersion": 1,
+      "contentVersion": 2,
       "content": {
         "title": "Básico · Desafio 34",
         "description": "Resolver, conferir e explicar uma relação de circulo.",
@@ -2529,7 +2529,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
+        "startingInstructions": "Mapa do Arquiteto — 24 · Área em movimento. Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -2688,7 +2688,7 @@
     {
       "sourceNamespace": "sistemazero.matematica.olimpica",
       "key": "mo.arquiteto.circulo.basic.3",
-      "contentVersion": 1,
+      "contentVersion": 2,
       "content": {
         "title": "Básico · Desafio 35",
         "description": "Resolver, conferir e explicar uma relação de circulo.",
@@ -2711,7 +2711,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
+        "startingInstructions": "Mapa do Arquiteto — 24 · Área em movimento. Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -2870,7 +2870,7 @@
     {
       "sourceNamespace": "sistemazero.matematica.olimpica",
       "key": "mo.arquiteto.circulo.basic.4",
-      "contentVersion": 1,
+      "contentVersion": 2,
       "content": {
         "title": "Básico · Desafio 36",
         "description": "Resolver, conferir e explicar uma relação de circulo.",
@@ -2893,7 +2893,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
+        "startingInstructions": "Mapa do Arquiteto — 24 · Área em movimento. Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -3052,7 +3052,7 @@
     {
       "sourceNamespace": "sistemazero.matematica.olimpica",
       "key": "mo.arquiteto.coordenadas.basic.1",
-      "contentVersion": 1,
+      "contentVersion": 2,
       "content": {
         "title": "Básico · Desafio 37",
         "description": "Resolver, conferir e explicar uma relação de coordenadas.",
@@ -3075,7 +3075,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
+        "startingInstructions": "Mapa do Arquiteto — 21 · Plano cartesiano. Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -3253,7 +3253,7 @@
     {
       "sourceNamespace": "sistemazero.matematica.olimpica",
       "key": "mo.arquiteto.coordenadas.basic.2",
-      "contentVersion": 1,
+      "contentVersion": 2,
       "content": {
         "title": "Básico · Desafio 38",
         "description": "Resolver, conferir e explicar uma relação de coordenadas.",
@@ -3276,7 +3276,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
+        "startingInstructions": "Mapa do Arquiteto — 21 · Plano cartesiano. Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -3454,7 +3454,7 @@
     {
       "sourceNamespace": "sistemazero.matematica.olimpica",
       "key": "mo.arquiteto.coordenadas.basic.3",
-      "contentVersion": 1,
+      "contentVersion": 2,
       "content": {
         "title": "Básico · Desafio 39",
         "description": "Resolver, conferir e explicar uma relação de coordenadas.",
@@ -3477,7 +3477,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
+        "startingInstructions": "Mapa do Arquiteto — 21 · Plano cartesiano. Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -3655,7 +3655,7 @@
     {
       "sourceNamespace": "sistemazero.matematica.olimpica",
       "key": "mo.arquiteto.coordenadas.basic.4",
-      "contentVersion": 1,
+      "contentVersion": 2,
       "content": {
         "title": "Básico · Desafio 40",
         "description": "Resolver, conferir e explicar uma relação de coordenadas.",
@@ -3678,7 +3678,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
+        "startingInstructions": "Mapa do Arquiteto — 21 · Plano cartesiano. Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -3856,7 +3856,7 @@
     {
       "sourceNamespace": "sistemazero.matematica.olimpica",
       "key": "mo.arquiteto.semelhanca.basic.1",
-      "contentVersion": 1,
+      "contentVersion": 2,
       "content": {
         "title": "Básico · Desafio 41",
         "description": "Resolver, conferir e explicar uma relação de semelhanca.",
@@ -3879,7 +3879,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
+        "startingInstructions": "Mapa do Arquiteto — 10 · Escalas de projeto. Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -4012,7 +4012,7 @@
     {
       "sourceNamespace": "sistemazero.matematica.olimpica",
       "key": "mo.arquiteto.semelhanca.basic.2",
-      "contentVersion": 1,
+      "contentVersion": 2,
       "content": {
         "title": "Básico · Desafio 42",
         "description": "Resolver, conferir e explicar uma relação de semelhanca.",
@@ -4035,7 +4035,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
+        "startingInstructions": "Mapa do Arquiteto — 10 · Escalas de projeto. Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -4168,7 +4168,7 @@
     {
       "sourceNamespace": "sistemazero.matematica.olimpica",
       "key": "mo.arquiteto.semelhanca.basic.3",
-      "contentVersion": 1,
+      "contentVersion": 2,
       "content": {
         "title": "Básico · Desafio 43",
         "description": "Resolver, conferir e explicar uma relação de semelhanca.",
@@ -4191,7 +4191,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
+        "startingInstructions": "Mapa do Arquiteto — 10 · Escalas de projeto. Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -4324,7 +4324,7 @@
     {
       "sourceNamespace": "sistemazero.matematica.olimpica",
       "key": "mo.arquiteto.semelhanca.basic.4",
-      "contentVersion": 1,
+      "contentVersion": 2,
       "content": {
         "title": "Básico · Desafio 44",
         "description": "Resolver, conferir e explicar uma relação de semelhanca.",
@@ -4347,7 +4347,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
+        "startingInstructions": "Mapa do Arquiteto — 10 · Escalas de projeto. Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -4480,7 +4480,7 @@
     {
       "sourceNamespace": "sistemazero.matematica.olimpica",
       "key": "mo.arquiteto.funcao.basic.1",
-      "contentVersion": 1,
+      "contentVersion": 2,
       "content": {
         "title": "Básico · Desafio 45",
         "description": "Resolver, conferir e explicar uma relação de funcao.",
@@ -4503,7 +4503,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
+        "startingInstructions": "Mapa do Arquiteto — 14 · Máquina de funções. Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -4633,7 +4633,7 @@
     {
       "sourceNamespace": "sistemazero.matematica.olimpica",
       "key": "mo.arquiteto.funcao.basic.2",
-      "contentVersion": 1,
+      "contentVersion": 2,
       "content": {
         "title": "Básico · Desafio 46",
         "description": "Resolver, conferir e explicar uma relação de funcao.",
@@ -4656,7 +4656,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
+        "startingInstructions": "Mapa do Arquiteto — 14 · Máquina de funções. Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -4786,7 +4786,7 @@
     {
       "sourceNamespace": "sistemazero.matematica.olimpica",
       "key": "mo.arquiteto.funcao.basic.3",
-      "contentVersion": 1,
+      "contentVersion": 2,
       "content": {
         "title": "Básico · Desafio 47",
         "description": "Resolver, conferir e explicar uma relação de funcao.",
@@ -4809,7 +4809,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
+        "startingInstructions": "Mapa do Arquiteto — 14 · Máquina de funções. Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -4939,7 +4939,7 @@
     {
       "sourceNamespace": "sistemazero.matematica.olimpica",
       "key": "mo.arquiteto.funcao.basic.4",
-      "contentVersion": 1,
+      "contentVersion": 2,
       "content": {
         "title": "Básico · Desafio 48",
         "description": "Resolver, conferir e explicar uma relação de funcao.",
@@ -4962,7 +4962,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
+        "startingInstructions": "Mapa do Arquiteto — 14 · Máquina de funções. Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -5092,7 +5092,7 @@
     {
       "sourceNamespace": "sistemazero.matematica.olimpica",
       "key": "mo.arquiteto.polinomio.basic.1",
-      "contentVersion": 1,
+      "contentVersion": 2,
       "content": {
         "title": "Básico · Desafio 49",
         "description": "Resolver, conferir e explicar uma relação de polinomio.",
@@ -5115,7 +5115,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
+        "startingInstructions": "Mapa do Arquiteto — 15 · Potências e termos. Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -5245,7 +5245,7 @@
     {
       "sourceNamespace": "sistemazero.matematica.olimpica",
       "key": "mo.arquiteto.polinomio.basic.2",
-      "contentVersion": 1,
+      "contentVersion": 2,
       "content": {
         "title": "Básico · Desafio 50",
         "description": "Resolver, conferir e explicar uma relação de polinomio.",
@@ -5268,7 +5268,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
+        "startingInstructions": "Mapa do Arquiteto — 15 · Potências e termos. Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -5398,7 +5398,7 @@
     {
       "sourceNamespace": "sistemazero.matematica.olimpica",
       "key": "mo.arquiteto.polinomio.basic.3",
-      "contentVersion": 1,
+      "contentVersion": 2,
       "content": {
         "title": "Básico · Desafio 51",
         "description": "Resolver, conferir e explicar uma relação de polinomio.",
@@ -5421,7 +5421,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
+        "startingInstructions": "Mapa do Arquiteto — 15 · Potências e termos. Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -5551,7 +5551,7 @@
     {
       "sourceNamespace": "sistemazero.matematica.olimpica",
       "key": "mo.arquiteto.polinomio.basic.4",
-      "contentVersion": 1,
+      "contentVersion": 2,
       "content": {
         "title": "Básico · Desafio 52",
         "description": "Resolver, conferir e explicar uma relação de polinomio.",
@@ -5574,7 +5574,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
+        "startingInstructions": "Mapa do Arquiteto — 15 · Potências e termos. Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -5704,7 +5704,7 @@
     {
       "sourceNamespace": "sistemazero.matematica.olimpica",
       "key": "mo.arquiteto.combinatoria.basic.1",
-      "contentVersion": 1,
+      "contentVersion": 2,
       "content": {
         "title": "Básico · Desafio 53",
         "description": "Resolver, conferir e explicar uma relação de combinatoria.",
@@ -5727,7 +5727,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
+        "startingInstructions": "Mapa do Arquiteto — 19 · Grupos e duplas. Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,

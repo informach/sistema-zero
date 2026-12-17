@@ -9,6 +9,7 @@ import {
   materializeActivityManifestContent,
   parseActivityManifestJson,
 } from '@sistemazero/core/activity-manifests'
+import architect from '../src/components/kids/construtor/matematica/arquiteto-basico.json'
 import basic from '../src/components/kids/construtor/matematica/inventor.json'
 import advanced from '../src/components/kids/construtor/matematica/inventor-avancado.json'
 import intermediate from '../src/components/kids/construtor/matematica/inventor-intermediario.json'
@@ -21,11 +22,9 @@ import {
 } from '../src/components/kids/construtor/matematica/tentativas'
 import { PLAYER_IDS, playerView } from './fixtures/activity-player-view'
 
-const docs = resolve(
-  import.meta.dirname,
-  '../../../docs/aulas-interativas/inventor/matematica-olimpica/bibliotecas',
-)
-const read = (path: string) => readFile(resolve(docs, path), 'utf8')
+const docs = resolve(import.meta.dirname, '../../../docs/aulas-interativas')
+const read = (band: string, path: string) =>
+  readFile(resolve(docs, band.toLowerCase(), 'matematica-olimpica/bibliotecas', path), 'utf8')
 for (const { level, name, slug, parts, cases, activities, stages, labs, pieces } of [
   {
     level: 'inventor',
@@ -60,10 +59,28 @@ for (const { level, name, slug, parts, cases, activities, stages, labs, pieces }
     labs: 11,
     pieces: [[0], [2, 5], [3], [1, 4, 6, 7, 9, 10], [8, 11]],
   },
+  {
+    level: 'arquiteto-basico',
+    name: 'Básico',
+    slug: 'basico',
+    parts: 6,
+    cases: architect,
+    activities: 179,
+    stages: 228,
+    labs: 12,
+    pieces: [
+      [5, 6, 7, 8],
+      [0, 3],
+      [1, 2, 4, 9, 10, 11, 14],
+      [12, 13, 15, 16, 17],
+    ],
+  },
 ]) {
-  test(`as ${activities} atividades do Inventor ${name} abrem o mapa somente com o catálogo completo`, async () => {
-    const receipt = JSON.parse(await read('cadastro-staging.json')).libraries.find(
-      (l: { slug: string }) => l.slug === 'matematica-inventor-' + slug,
+  const band = cases === architect ? 'Arquiteto' : 'Inventor'
+  const readMap = (file: string) => read(band, file)
+  test(`as ${activities} atividades do ${band} ${name} abrem o mapa somente com o catálogo completo`, async () => {
+    const receipt = JSON.parse(await readMap('cadastro-staging.json')).libraries.find(
+      (l: { slug: string }) => l.slug === 'matematica-' + band.toLowerCase() + '-' + slug,
     )
     const titles = new Map(cases.map((c) => [c.id, c.atividade]))
     const items = receipt.items.map(({ activityId }: { activityId: string }) => ({
@@ -78,9 +95,9 @@ for (const { level, name, slug, parts, cases, activities, stages, labs, pieces }
     expect(isConstructorLibrary([...items].reverse())).toBe(true)
     expect(isConstructorLibrary([...items.slice(1), items[1]!])).toBe(false)
   })
-  test(`25 jogos do Inventor ${name} cobrem as ${stages} etapas publicadas e preservam o contrato nativo`, async () => {
-    const map = JSON.parse(await read('mapa-' + slug + '.json'))
-    const receipt = JSON.parse(await read('cadastro-staging.json')).libraries.find(
+  test(`25 jogos do ${band} ${name} cobrem as ${stages} etapas publicadas e preservam o contrato nativo`, async () => {
+    const map = JSON.parse(await readMap('mapa-' + slug + '.json'))
+    const receipt = JSON.parse(await readMap('cadastro-staging.json')).libraries.find(
       (l: { slug: string }) => l.slug === map.biblioteca,
     )
     const ids = new Map<string, string>(
@@ -101,7 +118,9 @@ for (const { level, name, slug, parts, cases, activities, stages, labs, pieces }
     let n = 0
     for (let part = 1; part <= parts; part++) {
       const lib = parseActivityManifestJson(
-        await read('importacao/matematica-inventor-' + slug + '-0' + part + '.json'),
+        await readMap(
+          'importacao/matematica-' + band.toLowerCase() + '-' + slug + '-0' + part + '.json',
+        ),
       )
       if (lib.kind !== 'library') throw Error()
       expect(lib.contentVersion).toBe(2)
@@ -221,14 +240,19 @@ for (const { level, name, slug, parts, cases, activities, stages, labs, pieces }
 }
 
 async function withLab(
-  level: 'intermediario' | 'avancado',
+  level: 'intermediario' | 'avancado' | 'arquiteto-basico',
   key: string,
   run: (session: Awaited<ReturnType<typeof connect>>, saved: unknown[]) => Promise<void>,
 ) {
   const lib = parseActivityManifestJson(
-    await read(
-      'importacao/matematica-inventor-' + level + (level === 'avancado' ? '-01.json' : '-02.json'),
-    ),
+    level === 'arquiteto-basico'
+      ? await read('arquiteto', 'importacao/matematica-arquiteto-basico-01.json')
+      : await read(
+          'inventor',
+          'importacao/matematica-inventor-' +
+            level +
+            (level === 'avancado' ? '-01.json' : '-02.json'),
+        ),
   )
   if (lib.kind !== 'library') throw Error()
   const activity = lib.activities.find((a) => a.key === key)
@@ -239,7 +263,8 @@ async function withLab(
   const home = toLearnerActivityContent(content, content.variants[0].id)
   if (!home) throw Error()
   const ids = PLAYER_IDS
-  const cases = level === 'avancado' ? advanced : intermediate
+  const cases =
+    level === 'arquiteto-basico' ? architect : level === 'avancado' ? advanced : intermediate
   const titles = new Map(cases.map((c) => [c.id, c.atividade]))
   const items = Array.from(titles, ([activityId, title]) => ({
     activityId,
@@ -363,5 +388,28 @@ test('Inventor Avançado confere a fórmula com o motor da sequência antes de s
     expect(saved).toHaveLength(0)
     expect((await session.submit(input)).passed).toBe(true)
     expect(saved[0]).toMatchObject({ answer: '2*n', transferAnswer: '' })
+  })
+})
+
+test('Arquiteto Básico confere o ponto movido e preserva os dois casos do plano cartesiano', async () => {
+  await withLab('arquiteto-basico', 'laboratorio.l07.pontos-quadrantes', async (session, saved) => {
+    const input = {
+      id: 183,
+      answer: 'II',
+      labState: { start: { x: 2, y: -3 } },
+      pieces: [],
+      helped: false,
+    }
+    expect((await session.submit(input)).passed).toBe(false)
+    expect(saved).toHaveLength(0)
+    expect((await session.submit({ ...input, answer: 'IV' })).passed).toBe(true)
+    const transfer = { ...input, id: 184, labState: { start: { x: 0, y: 3 } }, answer: 'Eixo' }
+    expect((await session.submit(transfer)).passed).toBe(true)
+    expect(saved[1]).toMatchObject({
+      answer: 'IV',
+      toolState: input.labState,
+      transferAnswer: 'Eixo',
+      transferState: transfer.labState,
+    })
   })
 })
