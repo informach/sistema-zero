@@ -1,12 +1,12 @@
 'use client'
 
+import { filaDeVoz, type SceneVozes } from '@sistemazero/core/learning/voice'
 import {
   assinaturaDoCacheDaVozDoZappy,
   keyDaVozDoZappyPeloHash,
   ZAPPY_VOZ_MODELO,
   ZAPPY_VOZ_PADRAO,
-} from '@sistemazero/core/learning/scene'
-import { filaDeVoz, type SceneVozes } from '@sistemazero/core/learning/voice'
+} from '@sistemazero/core/learning/voice-synthesis'
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { trechosDaFala, useSceneVoice } from './use-scene-voice'
 import {
