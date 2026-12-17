@@ -14,6 +14,7 @@ export type FamilyShowcaseState =
   | { kind: 'ready'; view: FamilyShowcaseView }
   /** 403: a sessão não é a regular de um adulto (suporte, perfil). */
   | { kind: 'refused' }
+  | { kind: 'classification' }
   /** Hub ou Auth fora do ar, resposta fora do contrato, rede. */
   | { kind: 'unavailable' }
 
@@ -21,6 +22,18 @@ export function readFamilyShowcase(
   response: { status: number; body: unknown } | null,
 ): FamilyShowcaseState {
   if (!response) return { kind: 'unavailable' }
+  const { body } = response
+  if (
+    response.status === 409 &&
+    typeof body === 'object' &&
+    body !== null &&
+    'error' in body &&
+    typeof body.error === 'object' &&
+    body.error !== null &&
+    'code' in body.error &&
+    body.error.code === 'HUB_SUBJECT_CLASSIFICATION_REQUIRED'
+  )
+    return { kind: 'classification' }
   if (response.status === 403) return { kind: 'refused' }
   if (response.status !== 200) return { kind: 'unavailable' }
   const parsed = FamilyShowcaseViewSchema.safeParse(response.body)

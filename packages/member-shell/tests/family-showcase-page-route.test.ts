@@ -88,3 +88,22 @@ test('FAM90: query exata, signal e recusa de mudança do roster são preservados
   expect(response.status).toBe(409)
   expect(await response.json()).toEqual({ error: { code: 'FAMILY_SHOWCASE_CHANGED' } })
 })
+
+test('autoria pendente expõe somente o código público e não vaza detalhes', async () => {
+  for (const code of ['HUB_SUBJECT_CLASSIFICATION_REQUIRED', 'UNKNOWN']) {
+    const route = createFamilyShowcaseRoute({
+      session: { getSession: async () => user },
+      hub: {
+        familyShowcase: async () => ({
+          status: 409,
+          body: { error: { code, message: 'interno' }, details: {} },
+        }),
+      },
+    })
+    const response = await route.GET(request())
+    expect(response.status).toBe(409)
+    expect(await response.json()).toEqual({
+      error: { code: code === 'UNKNOWN' ? 'FAMILY_SHOWCASE_UNAVAILABLE' : code },
+    })
+  }
+})

@@ -13,6 +13,7 @@ import { type FormEvent, useId, useRef, useState } from 'react'
 import { NaoDeuParaLer } from '@/components/familia/crianca/partes'
 import { SalvoComDesfazer, useSalvoComDesfazer } from '@/components/familia/estados'
 import { SairDoRanking } from '@/components/familia/learn/sair-do-ranking'
+import { AVISO_RANKING_EQUIPE } from '@/lib/adult-scoreboard'
 import { dataCurta, diaCivil, diaPorExtenso, quandoFoi } from '@/lib/aprender-datas'
 import {
   type ConquistaDoPercurso,
@@ -574,7 +575,9 @@ function RankingELiga({
       titulo="Ranking e liga"
       acao={<span className="sz-tag">Opcional</span>}
     >
-      {ranking.state === 'ok' && ranking.value.foraDoPlano ? (
+      {ranking.state === 'ok' && ranking.value.equipe ? (
+        <p className="text-[0.9rem] text-muted-foreground">{AVISO_RANKING_EQUIPE}</p>
+      ) : ranking.state === 'ok' && ranking.value.foraDoPlano ? (
         <p className="text-[0.9rem] text-muted-foreground">
           Seu plano não inclui o ranking e a liga. Os seus cursos e conquistas continuam aqui.
         </p>

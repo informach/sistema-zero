@@ -175,6 +175,20 @@ function api(handler: (path: string, init?: RequestInit) => Response | undefined
 }
 
 describe('a tela do percurso', () => {
+  test('a equipe fica fora da competição e não recebe um controle de participação', () => {
+    render(
+      comRoteador(
+        <Percurso
+          dados={dados({ ranking: { state: 'ok', value: { equipe: true } } })}
+          viewerId={VIEWER}
+        />,
+      ),
+    )
+    expect(screen.getByText(/Contas da equipe não participam/)).toBeTruthy()
+    expect(screen.queryByText('Ver o ranking')).toBeNull()
+    expect(screen.queryByText(/Aparecer no ranking/)).toBeNull()
+    expect(screen.queryByText('Não deu para ler agora.')).toBeNull()
+  })
   test('a semana, a ideia marcada como feita e o ranking desligado de saída', async () => {
     const calls = api((path, init) =>
       path.endsWith('/next-step/idea') && init?.method === 'PATCH'

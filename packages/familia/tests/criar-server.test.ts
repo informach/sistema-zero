@@ -21,7 +21,7 @@ test('as leituras de Criar e do Tema do mês, cada uma em melhor esforço', asyn
     child.exited,
   ])
   if (code !== 0) throw new Error(`${output}\n${errors}`)
-  expect(output + errors).toContain('9 pass')
+  expect(output + errors).toContain('11 pass')
   expect(PARTES).toHaveLength(3)
   expect(code).toBe(0)
 }, 60_000)

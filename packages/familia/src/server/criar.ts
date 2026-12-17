@@ -2,6 +2,7 @@ import 'server-only'
 import { GuardianCataloguePageSchema } from '@sistemazero/core/activity-attempts'
 import { OwnedActivityDemoPageSchema } from '@sistemazero/core/activity-demos-list'
 import { CREATOR_SHOWCASE_SLUGS } from '@sistemazero/core/creations'
+import { PintaCausalGalleryPageSchema } from '@sistemazero/core/creations/pinta-causal'
 import { studyCoursesOf } from '@sistemazero/member-shell/lib/course-view'
 import { parentSessionOf } from '@sistemazero/member-shell/lib/parent-session'
 import { demoHref } from '@/lib/activity-libraries'
@@ -15,7 +16,6 @@ import {
   type FerramentaDeCriar,
   type ItemCriado,
   JOGOS_NA_PREVIA,
-  type JogoDaFamilia,
   type ResumoDaFerramenta,
 } from '@/lib/criar'
 import { estudioProjetoHref, FAMILIA_ROUTES, trilhaHref } from '@/lib/familia-routes'
@@ -63,33 +63,85 @@ const DA_CONTA: Record<Exclude<FerramentaDeCriar, 'pensa'>, FerramentaDaConta> =
   estudio: 'studio',
 }
 
+type Sessao = Awaited<ReturnType<typeof getSession>>
+
+/** A lista comum é cercada quando o Pinta passa a sincronizar pela galeria causal. */
+async function lerPintaCausal(session: NonNullable<Sessao>): Promise<Read<ResumoDaFerramenta>> {
+  const [
+    base,
+    {
+      shell: { routes },
+    },
+  ] = await Promise.all([homeRequest(session), import('@/server/shell')])
+  const headers = new Headers(base.headers)
+  headers.set('x-sz-viewer', session.id)
+  headers.set('x-sz-viewer-audience', 'adult')
+  const request = (path: string) => new Request(new URL(path, base.url), { headers })
+  let response = await routes.pintaCausalGallery.GET(request('/api/pinta/causal/gallery'))
+  // Só a própria fonte pode mandar reabrir a galeria pelo endereço canônico.
+  if (response.status === 409 && (await response.json())?.reason === 'source-canonical')
+    response = await routes.canonicalPintaCausalGallery.GET(
+      request('/api/criacoes/livres/pinta/causal/gallery'),
+    )
+  if (response.status !== 200) return FALHOU
+  const page = PintaCausalGalleryPageSchema.safeParse(await response.json())
+  if (!page.success) return FALHOU
+  const { entries, nextCursor } = page.data.gallery
+  const itens: ItemCriado[] = entries.slice(0, 24).map((item) => ({
+    ferramenta: 'pinta',
+    id: item.itemId,
+    nome: item.name,
+    mudouEm: item.itemUpdatedAt,
+    href: FERRAMENTA.pinta.href,
+  }))
+  return lido({ total: itens.length, mais: entries.length > itens.length || !!nextCursor, itens })
+}
+
 /**
  * O que a conta guardou no Pinta, no Molda ou no Estúdio: a primeira página (24), sem as lápides.
  * Com mais páginas, a contagem vira "mais de N".
  */
-function lerCriacoes(key: Exclude<FerramentaDeCriar, 'pensa'>): Promise<Read<ResumoDaFerramenta>> {
-  return ler(
-    () => shell.members.listCreationsReadonly(DA_CONTA[key]),
-    (reply) => {
-      if (reply.status !== 200 || !reply.body || !Array.isArray(reply.body.items)) return FALHOU
-      const itens: ItemCriado[] = reply.body.items
-        .flatMap((item) =>
-          'name' in item && !item.deletedAt
-            ? [
-                {
-                  ferramenta: key,
-                  id: item.itemId,
-                  nome: item.name,
-                  mudouEm: item.itemUpdatedAt,
-                  href: key === 'estudio' ? estudioProjetoHref(item.itemId) : FERRAMENTA[key].href,
-                },
-              ]
-            : [],
-        )
-        .sort((a, b) => b.mudouEm.localeCompare(a.mudouEm))
-      return lido({ total: itens.length, mais: Boolean(reply.body.nextCursor), itens })
-    },
-  )
+async function lerCriacoes(
+  key: Exclude<FerramentaDeCriar, 'pensa'>,
+  session: Sessao = null,
+): Promise<Read<ResumoDaFerramenta>> {
+  try {
+    const reply = await shell.members.listCreationsReadonly(DA_CONTA[key])
+    if (key === 'pinta' && session && reply.status === 409) {
+      const body: unknown = reply.body
+      if (
+        body &&
+        typeof body === 'object' &&
+        'error' in body &&
+        body.error &&
+        typeof body.error === 'object' &&
+        'code' in body.error &&
+        body.error.code === 'PINTA_CAUSAL_CONFLICT' &&
+        'message' in body.error &&
+        body.error.message === 'protocol-required'
+      )
+        return await lerPintaCausal(session)
+    }
+    if (reply.status !== 200 || !reply.body || !Array.isArray(reply.body.items)) return FALHOU
+    const itens: ItemCriado[] = reply.body.items
+      .flatMap((item) =>
+        'name' in item && !item.deletedAt
+          ? [
+              {
+                ferramenta: key,
+                id: item.itemId,
+                nome: item.name,
+                mudouEm: item.itemUpdatedAt,
+                href: key === 'estudio' ? estudioProjetoHref(item.itemId) : FERRAMENTA[key].href,
+              },
+            ]
+          : [],
+      )
+      .sort((a, b) => b.mudouEm.localeCompare(a.mudouEm))
+    return lido({ total: itens.length, mais: Boolean(reply.body.nextCursor), itens })
+  } catch {
+    return FALHOU
+  }
 }
 
 /** Os planos ativos do Pensa (a leitura somente leitura do member-shell; `null` = falhou). */
@@ -182,9 +234,10 @@ async function lerExperimentos(
  * A prévia do Mural da família: os jogos já publicados pelos adultos da família e pelas crianças
  * (o Hub pergunta ao Auth quem é da família). Só a sessão regular do adulto lê; o resto, `null`.
  */
-async function lerMuralDaFamilia(criancas: readonly FrameChild[]): Promise<Read<JogoDaFamilia[]>> {
+async function lerMuralDaFamilia(criancas: readonly FrameChild[]): Promise<CriarDados['mural']> {
   const response = await shell.hub.familyShowcaseReadonly().catch(() => null)
   const state = readFamilyShowcase(response)
+  if (state.kind === 'classification') return { state: 'classificacao' }
   if (state.kind !== 'ready') return FALHOU
   const kidsBase = kidsBaseUrl()?.toString() ?? null
   const faixas = new Map(criancas.map((child) => [child.id.toLowerCase(), child.band]))
@@ -228,7 +281,7 @@ export async function readCriar(): Promise<CriarRead> {
       lerTrilhaDeJogos(),
       readFrameChildren(session).catch(() => null),
       lerPlanos(),
-      lerCriacoes('pinta'),
+      lerCriacoes('pinta', session),
       lerCriacoes('molda'),
       lerCriacoes('estudio'),
       lerPublicados(),

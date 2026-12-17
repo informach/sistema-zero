@@ -3,10 +3,9 @@ import Link from 'next/link'
 import type { ReactNode } from 'react'
 import { ChildTone } from '@/components/familia/child-tone'
 import { NaoDeuParaLer } from '@/components/familia/crianca/partes'
-import { FAMILY_MURAL_HREF } from '@/components/familia/criar/family-showcase'
+import { AvisoAutoriaMural, FAMILY_MURAL_HREF } from '@/components/familia/criar/family-showcase'
 import { cn } from '@/lib/cn'
-import { type JogoDaFamilia, seloDoJogo } from '@/lib/criar'
-import type { Read } from '@/lib/home-data'
+import { type CriarDados, type JogoDaFamilia, seloDoJogo } from '@/lib/criar'
 
 /** O cartão de um jogo: a capa (ou o ladrilho tingido), o título e o selo Adulto/Criança. */
 function CartaoDoJogo({ jogo }: { jogo: JogoDaFamilia }) {
@@ -71,7 +70,7 @@ function CartaoDoJogo({ jogo }: { jogo: JogoDaFamilia }) {
  * O Mural da família em Criar (prancha Criar): os 4 jogos mais novos que os adultos e as crianças
  * da casa publicaram, com o selo Adulto/Criança (a criança na cor da faixa) e "Abrir o Mural".
  */
-export function MuralDaFamilia({ jogos }: { jogos: Read<JogoDaFamilia[]> }) {
+export function MuralDaFamilia({ jogos }: { jogos: NonNullable<CriarDados['mural']> }) {
   return (
     <section aria-labelledby="mural-da-familia" className="flex flex-col gap-3.5">
       <div className="flex flex-wrap items-end justify-between gap-2.5">
@@ -91,7 +90,9 @@ export function MuralDaFamilia({ jogos }: { jogos: Read<JogoDaFamilia[]> }) {
           Abrir o Mural
         </Link>
       </div>
-      {jogos.state !== 'ok' ? (
+      {jogos.state === 'classificacao' ? (
+        <AvisoAutoriaMural />
+      ) : jogos.state !== 'ok' ? (
         <div className="sz-card p-5">
           <NaoDeuParaLer>Os jogos continuam publicados no Mural.</NaoDeuParaLer>
         </div>

@@ -118,6 +118,12 @@ const cartao = (nome: string) => {
 }
 
 describe('Criar', () => {
+  test('autoria em conferência direciona à ajuda sem mostrar publicações', () => {
+    render(<CriarView dados={dados({ mural: { state: 'classificacao' } })} agora={AGORA} />)
+    expect(screen.getByText(/confirmar a autoria/)).toBeTruthy()
+    expect(screen.getByRole('link', { name: 'Pedir ajuda' }).getAttribute('href')).toBe('/ajuda')
+    expect(screen.queryByText('Adulto · Mariana')).toBeNull()
+  })
   test('cabeçalho, quatro ferramentas com a contagem e o último, Recentes e o Mural', () => {
     render(<CriarView dados={dados()} agora={AGORA} />)
     expect(screen.getByRole('heading', { level: 1 }).textContent).toBe('Criar')
@@ -255,6 +261,11 @@ async function montar(tela: Parameters<typeof render>[0]) {
 }
 
 describe('o Tema do mês', () => {
+  test('a equipe vê o tema sem convite para o ranking', async () => {
+    await montar(<TemaDoMesView tema={{ kind: 'ok', dados: tema() }} viewerId="u1" equipe />)
+    expect(screen.getByText(/Contas da equipe não participam/)).toBeTruthy()
+    expect(screen.queryByRole('link', { name: 'Ver o ranking sem participar' })).toBeNull()
+  })
   test('o convite, os passos verdadeiros, a prateleira e o ranking opcional', async () => {
     await montar(
       <TemaDoMesView tema={{ kind: 'ok', dados: tema() }} viewerId="u1" readOnly={false} />,

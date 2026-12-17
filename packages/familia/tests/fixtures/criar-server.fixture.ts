@@ -114,10 +114,59 @@ const criacao = (
   deletedAt,
 })
 
+const galeria = (request: Request, canonical = false) => {
+  pedidos.push({
+    fonte: 'galeria',
+    detalhe: [request.headers.get('x-sz-viewer'), request.headers.get('x-sz-session'), canonical],
+  })
+  if (falha('nova-fonte') && !canonical)
+    return Response.json({ reason: 'source-canonical' }, { status: 409 })
+  if (falha('galeria')) return Response.json({ gallery: { entries: [] } })
+  return Response.json({
+    gallery: {
+      epoch: '1',
+      requiredFormat: 1,
+      nextCursor: null,
+      entries: [
+        {
+          itemId: 'tela',
+          name: 'Um desenho',
+          kind: 'drawing',
+          revision: 1,
+          formatVersion: 1,
+          layoutRevision: null,
+          sha256: null,
+          bytes: 15,
+          itemUpdatedAt: '2026-12-15T17:20:00Z',
+          coverage: 'unknown',
+          thumb: null,
+        },
+      ],
+    },
+  })
+}
+mock.module('@/server/shell', () => ({
+  shell: {
+    routes: {
+      pintaCausalGallery: { GET: (req: Request) => galeria(req) },
+      canonicalPintaCausalGallery: { GET: (req: Request) => galeria(req, true) },
+    },
+  },
+}))
 mock.module('@/server/shell-context', () => ({
   shell: {
     members: {
       listCreationsReadonly: async (tool: string) => {
+        if (tool === 'pinta' && falha('protocolo'))
+          return {
+            status: 409,
+            body: {
+              error: {
+                code: 'PINTA_CAUSAL_CONFLICT',
+                message: falha('conflito') ? 'epoch-changed' : 'protocol-required',
+              },
+            },
+          }
         if (tool === 'pinta')
           return ok('pinta', {
             items: [
@@ -180,7 +229,9 @@ mock.module('@/server/shell-context', () => ({
       myShowcaseStatsReadonly: async () => ok('publicados', { published: 1 }),
       getSpaceReadonly: async () => ({ status: 200, body: { canInteract: true } }),
       familyShowcaseReadonly: async () =>
-        ok('mural', { items: [], hasMore: false, nextCursor: null }),
+        falha('autoria')
+          ? { status: 409, body: { error: { code: 'HUB_SUBJECT_CLASSIFICATION_REQUIRED' } } }
+          : ok('mural', { items: [], hasMore: false, nextCursor: null }),
       listThreads: async (channelId: string, query: unknown) => {
         pedidos.push({ fonte: 'listThreads', detalhe: { channelId, query } })
         return ok('prateleira', { items: threads, nextCursor: null, challengeTotal: 9 })
@@ -203,6 +254,28 @@ beforeEach(() => {
 })
 
 describe('readCriar', () => {
+  test('a galeria causal respeita a sessão e só muda de fonte por indicação do servidor', async () => {
+    falhar.add('protocolo')
+    falhar.add('nova-fonte')
+    const { dados } = await readCriar()
+    expect(dados.resumos.pinta).toMatchObject({
+      state: 'ok',
+      value: { mais: false, total: 1, itens: [{ id: 'tela', nome: 'Um desenho' }] },
+    })
+    expect(pedidos.filter((p) => p.fonte === 'galeria').map((p) => p.detalhe)).toEqual([
+      [MARIANA, 's1', false],
+      [MARIANA, 's1', true],
+    ])
+    falhar.add('galeria')
+    expect((await readCriar()).dados.resumos.pinta.state).toBe('falhou')
+  })
+  test('outro conflito do Pinta não abre a galeria e autoria pendente não é mural vazio', async () => {
+    for (const caso of ['autoria', 'conflito', 'protocolo']) falhar.add(caso)
+    const { dados } = await readCriar()
+    expect(dados.mural).toEqual({ state: 'classificacao' })
+    expect(dados.resumos.pinta.state).toBe('falhou')
+    expect(pedidos.some((p) => p.fonte === 'galeria')).toBe(false)
+  })
   test('conta sem as lápides, "mais de N" com a página seguinte e o Pensa só com os ativos', async () => {
     const { dados, aquecerEstudio } = await readCriar()
     const pinta = dados.resumos.pinta

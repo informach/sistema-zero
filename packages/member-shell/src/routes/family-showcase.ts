@@ -40,17 +40,21 @@ export function createFamilyShowcaseRoute(deps: {
         const response = await deps.hub.familyShowcase(query.data, request.signal)
         request.signal.throwIfAborted()
         if (response.status !== 200) {
-          const changed =
+          const conflict =
             response.status === 409 &&
             typeof response.body === 'object' &&
             response.body !== null &&
             'error' in response.body &&
             typeof response.body.error === 'object' &&
             response.body.error !== null &&
-            'code' in response.body.error &&
-            response.body.error.code === 'FAMILY_SHOWCASE_CHANGED'
+            'code' in response.body.error
+              ? response.body.error.code
+              : null
           return failure(
-            changed ? 'FAMILY_SHOWCASE_CHANGED' : 'FAMILY_SHOWCASE_UNAVAILABLE',
+            conflict === 'FAMILY_SHOWCASE_CHANGED' ||
+              conflict === 'HUB_SUBJECT_CLASSIFICATION_REQUIRED'
+              ? conflict
+              : 'FAMILY_SHOWCASE_UNAVAILABLE',
             [400, 401, 403, 409].includes(response.status) ? response.status : 503,
           )
         }

@@ -11,3 +11,6 @@ export function readAdultScoreboard<T extends { audience?: string }>(
   if (result.state === 'not-in-plan') return result
   return { state: 'unavailable' }
 }
+
+export const AVISO_RANKING_EQUIPE =
+  'Contas da equipe não participam do ranking nem da liga. Seus cursos e conquistas continuam disponíveis.'

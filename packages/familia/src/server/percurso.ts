@@ -22,6 +22,7 @@ import {
 import { FALHOU, lido, type Read } from '@/lib/home-data'
 import { readFrameChildren } from '@/server/family-children'
 import { homeRequest } from '@/server/home'
+import { isTeamAccount } from '@/server/own-account'
 import { getSession } from '@/server/session'
 import { shell } from '@/server/shell-context'
 
@@ -81,8 +82,9 @@ async function cursosParaResponsaveis(): Promise<MyCourseView[] | null> {
 export async function readPercurso(): Promise<PreviaOuDados<PercursoDados>> {
   const meus = await colecao()
   if (!Array.isArray(meus)) return meus
+  const sessao = getSession().catch(() => null)
   const [session, gamification, paraResponsaveis, anotacoes, ranking] = await Promise.all([
-    getSession().catch(() => null),
+    sessao,
     shell.members.getGamificationReadonly().catch(() => null),
     cursosParaResponsaveis(),
     ler(
@@ -92,7 +94,9 @@ export async function readPercurso(): Promise<PreviaOuDados<PercursoDados>> {
         return parsed.success ? lido(parsed.data.nextSteps) : FALHOU
       },
     ),
-    shell.members.getRankingReadonly({ limit: 1 }).catch(() => null),
+    sessao.then((user) =>
+      isTeamAccount(user) ? null : shell.members.getRankingReadonly({ limit: 1 }).catch(() => null),
+    ),
   ])
   const gami = ok200(gamification)
   const streak = gami?.streak
@@ -121,8 +125,9 @@ export async function readPercurso(): Promise<PreviaOuDados<PercursoDados>> {
       anotacoes,
       conquistas:
         gami && Array.isArray(gami.badges) ? lido(conquistasDoPercurso(gami.badges)) : FALHOU,
-      ranking:
-        board.state === 'ok'
+      ranking: isTeamAccount(session)
+        ? lido({ equipe: true as const })
+        : board.state === 'ok'
           ? lido({ foraDoPlano: false, xpDoMes: board.data.me?.xp ?? null })
           : board.state === 'not-in-plan'
             ? lido({ foraDoPlano: true, xpDoMes: null })
