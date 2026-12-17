@@ -71,6 +71,53 @@
   }
 }
 
+/* No cartão da expedição, em tela baixa, os dois comandos dividem a primeira
+   linha. A reserva acompanha a escala calculada para o Ouvir. Assim a figura
+   e as cinco alternativas não encolhem para caber sob duas linhas de botões. */
+@media (max-width: 389px) and (max-height: 700px) {
+  .fg-cartao[data-fg-expedicao] {
+    position: relative;
+    gap: 8px;
+  }
+
+  .fg-cartao[data-fg-expedicao] > :where(div:first-child) > span {
+    position: absolute;
+    clip-path: inset(50%);
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+  }
+
+  .fg-cartao[data-fg-expedicao] > div:first-child button {
+    max-width: calc(100% - var(--fg-ouvir, 60px) - 12px);
+    white-space: normal;
+    line-height: 1.1;
+    padding: 0 5px;
+    font-size: 1.4rem;
+  }
+
+  .fg-cartao[data-fg-expedicao] > div:first-child button svg,
+  .fg-cartao[data-fg-expedicao] .sz-zappy-ouvir span {
+    display: none;
+  }
+
+  .fg-cartao[data-fg-expedicao] > fieldset > div:first-of-type {
+    position: absolute;
+    top: 0;
+    right: 0;
+  }
+
+  .fg-cartao[data-fg-expedicao] .sz-zappy-ouvir {
+    min-width: 60px;
+    padding-inline: 0;
+  }
+
+  .fg-cartao[data-fg-expedicao] .sz-zappy-ouvir svg {
+    width: 2rem;
+    height: 2rem;
+  }
+}
+
 /* Rodapé: Anterior, Preciso de ajuda e Próxima. */
 [data-sz-faixa]
   .sz-lesson-sections
