@@ -400,8 +400,10 @@ describe.skipIf(!accessRightsDatabaseUrl)(
       const view = ActivityPlayerViewSchema.parse(submitted.body)
       expect(view.interactions?.[0]).toMatchObject({ result: 'pending', feedback: '', summary: '' })
       expect(view.interactions?.[0]).not.toHaveProperty('review')
+      expect(view).not.toHaveProperty('assessmentReview')
       const resumed = await get(f.kid, view)
       expect(resumed.interactions?.[0]?.result).toBe('pending')
+      expect(resumed).not.toHaveProperty('assessmentReview')
       const evidence = await rows(view)
       expect(evidence[0]?.result).toBe('not_yet')
       const done = await complete(f.kid, view)
@@ -409,6 +411,7 @@ describe.skipIf(!accessRightsDatabaseUrl)(
       const completed = ActivityPlayerViewSchema.parse(done.body)
       expect(completed.interactions?.[0]?.result).toBe('not_yet')
       expect(completed.interactions?.[0]?.feedback.length).toBeGreaterThan(0)
+      expect(Array.isArray(completed.assessmentReview)).toBe(true)
       expect((await action(f.kid, completed, command(completed))).body.error?.code).toBe(
         'ATTEMPT_CLOSED',
       )

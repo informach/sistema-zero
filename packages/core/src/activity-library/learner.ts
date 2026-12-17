@@ -155,3 +155,48 @@ export function toLearnerActivityContent(
     ),
   })
 }
+
+/**
+ * A correção de uma prova JÁ ENCERRADA: por passo de escolha, a alternativa certa, o caminho
+ * ("como pensar") e a chave do assunto do passo. Só pode ser chamada para uma tentativa de
+ * avaliação completa; antes disso o gabarito não sai do servidor.
+ */
+export const ActivityAssessmentReviewSchema = z
+  .array(
+    z
+      .strictObject({
+        stepId: IdentityUuidSchema,
+        answerId: z.string().regex(/^[a-z][a-z0-9_-]{0,59}$/),
+        explanation: z.string().trim().min(1).max(4_000),
+        skillKey: z.string().trim().min(1).max(120).nullable(),
+      })
+      .readonly(),
+  )
+  .max(64)
+  .readonly()
+export type ActivityAssessmentReview = z.infer<typeof ActivityAssessmentReviewSchema>
+
+export function toActivityAssessmentReview(
+  input: unknown,
+  variantId: string,
+): ActivityAssessmentReview {
+  const content = ActivityPublicationContentSchema.parse(input),
+    selectedId = IdentityUuidSchema.parse(variantId)
+  const selected = content.variants.find((item) => item.id === selectedId)
+  if (selected?.interactionPolicy?.mode !== 'assessment') return []
+  return ActivityAssessmentReviewSchema.parse(
+    selected.steps.flatMap((item) => {
+      if (item.workspace.kind !== 'interactive') return []
+      const interaction = item.workspace.interaction
+      if (interaction.kind !== 'choice') return []
+      return [
+        {
+          stepId: item.id,
+          answerId: interaction.solution.answerId,
+          explanation: interaction.solution.explanation,
+          skillKey: item.learning?.skillKey ?? null,
+        },
+      ]
+    }),
+  )
+}

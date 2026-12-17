@@ -43,6 +43,7 @@ import {
   ActivityNumericSolutionSchema,
 } from './question-schemas'
 
+export * from './explorador-figuras'
 export * from './figures'
 export * from './question-schemas'
 
