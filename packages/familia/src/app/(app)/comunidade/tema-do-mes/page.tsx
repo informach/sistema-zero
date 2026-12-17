@@ -1,6 +1,7 @@
 import { isReadonlyImpersonation } from '@sistemazero/member-shell/lib/act'
 import { TemaDoMesView } from '@/components/familia/comunidade/tema-do-mes/tema-do-mes-view'
 import { readTemaDoMes } from '@/server/criar'
+import { isTeamAccount } from '@/server/own-account'
 import { getSession } from '@/server/session'
 
 export const dynamic = 'force-dynamic'
@@ -16,6 +17,7 @@ export default async function TemaDoMesPage() {
   return (
     <TemaDoMesView
       tema={tema}
+      equipe={isTeamAccount(session)}
       viewerId={session?.id ?? ''}
       readOnly={Boolean(session && isReadonlyImpersonation(session))}
     />

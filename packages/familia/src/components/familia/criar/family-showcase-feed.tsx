@@ -9,7 +9,7 @@ import { sessionFetch } from '@sistemazero/member-shell/lib/session-fetch'
 import { Button } from '@sistemazero/ui/button'
 import { type ReactNode, useCallback, useLayoutEffect, useRef, useState } from 'react'
 import type { RemixDaFamilia } from '@/components/familia/community/mural-familia'
-import type { FamilyShowcaseState } from '@/lib/family-showcase'
+import { type FamilyShowcaseState, readFamilyShowcase } from '@/lib/family-showcase'
 import type { FrameChild } from '@/lib/frame-child'
 import { FamilyShowcase } from './family-showcase'
 
@@ -123,7 +123,9 @@ function CurrentFeed({
       const body: unknown = await response.json()
       if (!current()) return
       if (response.status === 409) {
-        setState({ kind: 'unavailable' })
+        const conflict = readFamilyShowcase({ status: response.status, body })
+        setState(conflict)
+        if (conflict.kind === 'classification') return
         const changed =
           typeof body === 'object' &&
           body !== null &&

@@ -91,6 +91,7 @@ export function FamilyShowcase({
   /** O "Tentar de novo" da falha; o feed do navegador tem o próprio e passa `false`. */
   tentar?: boolean
 }) {
+  if (state.kind === 'classification') return <AvisoAutoriaMural />
   if (state.kind === 'refused')
     return (
       <p role="status" className="sz-card m-0 p-5">
@@ -240,5 +241,16 @@ function CartaoDoAdulto({ jogo }: { jogo: HubThreadView }) {
         </p>
       </div>
     </article>
+  )
+}
+
+export function AvisoAutoriaMural() {
+  return (
+    <p role="status" className="sz-card m-0 p-5">
+      Para mostrar os jogos da família, precisamos confirmar a autoria de publicações antigas.{' '}
+      <Link className="sz-link" href="/ajuda" prefetch={false}>
+        Pedir ajuda
+      </Link>
+    </p>
   )
 }

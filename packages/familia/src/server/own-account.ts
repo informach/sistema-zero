@@ -1,4 +1,5 @@
 import 'server-only'
+import { isTeamRole } from '@sistemazero/core/identity'
 import { NextResponse } from 'next/server'
 import { getSession } from '@/server/session'
 
@@ -45,4 +46,8 @@ export function isOwnAdultAccountSession(
   user: { id: string; act?: unknown; kids?: unknown; activeProfile?: unknown } | null | undefined,
 ): boolean {
   return Boolean(user && !user.act && !user.kids && !user.activeProfile)
+}
+
+export function isTeamAccount(user: Awaited<ReturnType<typeof getSession>>): boolean {
+  return isOwnAdultAccountSession(user) && isTeamRole(user?.role)
 }

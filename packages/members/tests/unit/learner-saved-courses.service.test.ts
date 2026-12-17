@@ -94,7 +94,7 @@ describe('LearnerSavedCoursesService', () => {
     ])
   })
 
-  test('prévia da equipe e conta da equipe em sessão regular: 403 antes de qualquer gravação', async () => {
+  test('prévia da equipe e conta da equipe sem o app atestado: 403 antes de qualquer gravação', async () => {
     const staff = setup()
     const course = seedSampleCourse(staff.courses, 'curso')
     await expect(staff.service.save(request(true), course.slug)).rejects.toBeInstanceOf(
@@ -110,6 +110,20 @@ describe('LearnerSavedCoursesService', () => {
     ])
       await expect(run()).rejects.toBeInstanceOf(ForbiddenError)
     expect(team.saved.rows).toHaveLength(0)
+  })
+
+  test('equipe usa a própria lista no Família, mas não na prévia administrativa', async () => {
+    const ctx = setup({ role: 'admin' })
+    const course = seedSampleCourse(ctx.courses, 'curso')
+    const own = request()
+    own.actor.session = { app: 'familia', subjectKind: 'adult_account', schoolStaff: false }
+    own.actor.regularSessionId = randomUUID()
+    await ctx.service.save(own, course.slug)
+    expect((await ctx.service.list(own)).courses.map((c) => c.courseSlug)).toEqual(['curso'])
+    await expect(
+      ctx.service.remove({ ...own, actor: { ...own.actor, contentPreview: true } }, course.slug),
+    ).rejects.toBeInstanceOf(ForbiddenError)
+    expect(await ctx.service.remove(own, course.slug)).toEqual({ saved: false })
   })
 
   test('lista corta em SAVED_COURSES_LIMIT e omite os invisíveis antes do corte', async () => {
