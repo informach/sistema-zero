@@ -751,7 +751,12 @@ function lab(i) {
     function cmd(l, k) {
       const block =
         k >= 0 && (Math.abs(x + [0, 1, 0, -1][k]) > 5 || Math.abs(y + [1, 0, -1, 0][k]) > 3)
-      return btn(l, 'edit({commands:[...S.commands,' + k + ']})', false, block ? 'disabled' : '')
+      return btn(
+        l,
+        'edit({commands:[...S.commands,' + k + ']})',
+        false,
+        block || s.commands.length >= 60 ? 'disabled' : '',
+      )
     }
     return panel(
       turn

@@ -80,7 +80,7 @@ test('25 jogos do Inventor Básico cobrem as 205 etapas publicadas e preservam o
         for (const [index, link] of targets) {
           n++
           expect(cases[index]).toEqual({
-            id: ids.get(item.key),
+            id: ids.get(item.key)!,
             atividade: item.content.title,
             etapa: j,
             tipo: interaction.kind,

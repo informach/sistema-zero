@@ -3582,7 +3582,7 @@ function draw() {
       esc(D.kind === 'justification' ? 'Revisão registrada' : ans || 'Montagem conferida') +
       '</strong>'
     : D.kind === 'justification'
-      ? '<textarea id="written" placeholder="Minha ideia…" aria-label="Minha explicação" oninput="ans=this.value;save()">' +
+      ? '<textarea id="written" maxlength="4000" placeholder="Minha ideia…" aria-label="Minha explicação" oninput="ans=this.value;save()">' +
         esc(ans) +
         '</textarea>' +
         (review ? '<p>Exemplo possível · ' + D.e + '</p>' : '')
@@ -3601,7 +3601,7 @@ function draw() {
             .join('')
         : D.kind === 'pieces'
           ? ''
-          : '<input id="num" autocomplete="off" inputmode="text" placeholder="Número ou fração" aria-label="Resposta" value="' +
+          : '<input id="num" maxlength="160" autocomplete="off" inputmode="text" placeholder="Número ou fração" aria-label="Resposta" value="' +
             esc(ans) +
             '" oninput="ans=this.value;save()" onkeydown="if(event.key===\'Enter\')verify()">'
   get('tray').innerHTML = '<button class="purple" onclick="diary()">✎ Diário de testes</button>'
