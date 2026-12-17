@@ -2,6 +2,7 @@
 
 import {
   EXPLORADOR_ARROWS,
+  EXPLORADOR_BOOT_DIRECTIONS,
   EXPLORADOR_SHAPES,
   FAISCA_BEAD_COLORS,
   FAISCA_CARD_LETTERS,
@@ -130,6 +131,8 @@ const CARD_KIND_LABELS: Record<FaiscaCardOption['kind'], string> = {
   vista: 'Vista de cima (malha 3 × 3)',
   forma: 'Forma (Explorador)',
   seta: 'Seta (Explorador)',
+  caixa: 'Caixa de cubinhos (Explorador)',
+  bota: 'Bota girada (Explorador)',
 }
 
 // ── Modelos das brincadeiras novas (a primeira rodada de cada jogo do Intermediário) ──────
@@ -1758,8 +1761,10 @@ export function cardKindsFor(config: FaiscaGameConfig): FaiscaCardOption['kind']
   const kinds: FaiscaCardOption['kind'][] = ['numero']
   if (config.mechanic === 'planejamento') kinds.push('compra')
   // O Explorador confere as próprias alternativas (formas, setas, dias e peças, além de números; no
-  // Intermediário também as figuras de casas, nas vistas, e a folha dobrada duas vezes).
-  if (isExploradorGame(config)) return [...kinds, 'forma', 'seta', 'dia', 'peca', 'figura', 'folha']
+  // Intermediário também as figuras de casas, nas vistas, e a folha dobrada duas vezes; no Avançado,
+  // as caixas de cubinhos e a bota girada).
+  if (isExploradorGame(config))
+    return [...kinds, 'forma', 'seta', 'dia', 'peca', 'figura', 'folha', 'caixa', 'bota']
   if (config.mechanic === 'caminho') kinds.push('casa')
   if (config.mechanic === 'espelho' && config.mode === 'dobra') kinds.push('folha')
   if (config.mechanic === 'montagem') kinds.push('peca')
@@ -1822,6 +1827,14 @@ function newOption(
       return { kind, shape: EXPLORADOR_SHAPES[index % EXPLORADOR_SHAPES.length] ?? 'bola' }
     case 'seta':
       return { kind, arrow: EXPLORADOR_ARROWS[index % EXPLORADOR_ARROWS.length] ?? 'cima' }
+    case 'caixa':
+      return { kind, w: 2, d: 2, h: 1 + (index % 3) }
+    case 'bota':
+      return {
+        kind,
+        aponta: EXPLORADOR_BOOT_DIRECTIONS[index % EXPLORADOR_BOOT_DIRECTIONS.length] ?? 'direita',
+        espelhada: index % 2 === 1,
+      }
   }
 }
 
@@ -1916,6 +1929,51 @@ function CardOptionFields({
             options={EXPLORADOR_ARROWS.map((arrow) => [arrow, arrow] as const)}
             onChange={(arrow) => onChange({ ...option, arrow })}
           />
+        ) : null}
+        {option.kind === 'caixa' ? (
+          <>
+            <IntField
+              id={`${id}-w`}
+              label="Largura"
+              value={option.w}
+              min={1}
+              max={4}
+              onChange={(w) => onChange({ ...option, w })}
+            />
+            <IntField
+              id={`${id}-d`}
+              label="Fundo"
+              value={option.d}
+              min={1}
+              max={4}
+              onChange={(d) => onChange({ ...option, d })}
+            />
+            <IntField
+              id={`${id}-h`}
+              label="Altura"
+              value={option.h}
+              min={1}
+              max={4}
+              onChange={(h) => onChange({ ...option, h })}
+            />
+          </>
+        ) : null}
+        {option.kind === 'bota' ? (
+          <>
+            <Pick
+              id={`${id}-aponta`}
+              label="Bico para"
+              value={option.aponta}
+              options={EXPLORADOR_BOOT_DIRECTIONS.map((aponta) => [aponta, aponta] as const)}
+              onChange={(aponta) => onChange({ ...option, aponta })}
+            />
+            <Check
+              id={`${id}-espelhada`}
+              label="Espelhada"
+              checked={option.espelhada}
+              onChange={(espelhada) => onChange({ ...option, espelhada })}
+            />
+          </>
         ) : null}
         {option.kind === 'peca' ? (
           <Pick

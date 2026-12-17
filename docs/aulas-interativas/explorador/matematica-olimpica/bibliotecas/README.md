@@ -54,3 +54,53 @@ O arquivo é gerado, não deve ser editado à mão. A fonte é o catálogo `pack
 As 98 atividades da versão 1 saem da composição. Elas não são apagadas, e tentativas e direitos continuam. Os arquivos `matematica-explorador-intermediario-01.json` a `-03.json` ficam como histórico, e o cadastro em staging lê só o 04. A oficina de peças continua avulsa. Com `versaoDoConteudo` 2, a biblioteca fica protegida nos scripts de produção, como o Básico.
 
 Importar e publicar continua sendo a etapa editorial no Admin: importar o manifesto, conferir a prévia, usar "Testar" em cada rodada e publicar.
+
+## Avançado · versão 2: 18 jogos (17/12/2026)
+
+A biblioteca `matematica-explorador-avancado` passa a ter 18 jogos de 3 rodadas, um por aula do curso “Detetives dos números e das formas”. Usa o mesmo tipo de interação `faisca_game` do Básico e do Intermediário, com 18 brincadeiras próprias. A proposta está no Canvas “Matemática · Explorador · Avançado — proposta interativa”. O manifesto é `importacao/matematica-explorador-avancado-03.json` (`contentVersion: 2`).
+
+A regra do nível é **a ideia vale sempre**. Cada rodada marca um passo:
+
+- **prova**: mostrar que não falta nenhum, ou que não existe um menor;
+- **contraexemplo**: derrubar com um caso uma frase geral do Dedé ou da Debinha;
+- **vale sempre**: prever um caso longe sem montar tudo;
+- **inventar**: criar um caso que cumpre a regra.
+
+Em 22 das 54 rodadas, a explicação que hoje se escreve vira **escolher o porquê** entre três cartões lidos pelo Zappy.
+
+- As rodadas seguem o molde do Básico: a 1 é o objeto, a 2 é o desenho e a 3 é o **cartão de desafio** A–E com “Testar no brinquedo”.
+- Nas rodadas de **contraexemplo**, a placa traz uma frase geral e os botões “Vale sempre” e “Não vale”:
+  - “Vale sempre” recebe o porquê do engano;
+  - “Não vale” libera o material para montar o caso que derruba a frase;
+  - o veredito e o caso ficam na jogada.
+- No **porquê**:
+  - os três textos ficam na configuração, que é pública;
+  - qual é o certo e a fala de cada cartão ficam na solução, que é privada;
+  - a escolha fica na jogada;
+  - o avaliador pede o porquê depois do acerto principal (marca `porque`) e devolve a fala do cartão errado.
+- O cartão ganhou dois tipos de alternativa: `caixa` (as peças que enchem uma caixa de cubinhos) e `bota` (a bota depois de girar e espelhar).
+- **Celular em pé desde o começo**, como no Intermediário.
+
+O conteúdo das 49 atividades da versão 1 continua, como rodadas conferidas com material, e o que hoje passa da faixa volta com apoio:
+
+- média e mediana viram “nivelar as torres” e “a do meio”;
+- a conta `3x − 5 = x + 5` vira barras;
+- C(6,2) vira a regra das esquinas;
+- o giro de 90° vira um quarto de volta;
+- a negação de “todo” vira achar um caso.
+
+A tabela “Nada se perde” do Canvas mostra onde cada atividade reaparece.
+
+O arquivo é gerado e não deve ser editado à mão:
+
+- **Catálogo (fonte):** `packages/core/src/activity-games/catalog-explorador-avancado.ts`, que junta os cinco acampamentos (`catalog-explorador-v1.ts` a `-v5.ts`).
+- **Mecânicas:** `activity-games/explorador/v1.ts` a `v5.ts`. As peças comuns, a placa com rótulos e o porquê ficam em `explorador/base.ts`.
+- **Trilha, aberturas e orientações da equipe:** `explorador-avancado.ts`, `explorador-paginas.ts` e `manifests.ts`.
+
+- Gerar: `bun docs/aulas-interativas/explorador/matematica-olimpica/bibliotecas/gerar-explorador-avancado.ts`. O gerador também grava as identidades da biblioteca em `composicao.json`.
+- Conferir: o mesmo comando com `--check`.
+- Falas fixas do Zappy para gravar: `../vozes/jogos-explorador-avancado.elevenlabs.txt`. Além do formato do Básico, traz a pergunta, os três cartões e a fala de cada um nas rodadas com porquê.
+
+As 49 atividades da versão 1 saem da composição, mas não são apagadas: tentativas e direitos continuam. Os arquivos `matematica-explorador-avancado-01.json` e `-02.json` ficam como histórico, e o cadastro em staging lê só o 03. Com `versaoDoConteudo` 2, a biblioteca fica protegida nos scripts de produção.
+
+Importar e publicar continua sendo a etapa editorial no Admin: importar o manifesto, conferir a prévia, usar "Testar" em cada rodada e publicar.

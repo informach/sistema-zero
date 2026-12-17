@@ -85,6 +85,12 @@ export function faiscaCardOptionLabel(
       return SHAPE_NAMES[option.shape]
     case 'seta':
       return ARROW_NAMES[option.arrow]
+    case 'caixa': {
+      const total = option.w * option.d * option.h
+      return `caixa de ${NUMBERS[total] ?? total} cubinhos`
+    }
+    case 'bota':
+      return `bico ${ARROW_NAMES[option.aponta]}${option.espelhada ? ', espelhada' : ''}`
   }
 }
 

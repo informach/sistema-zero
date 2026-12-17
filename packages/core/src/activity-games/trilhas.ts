@@ -1,5 +1,6 @@
 import { FAISCA_AVANCADO_ISLANDS, FAISCA_AVANCADO_STOPS } from './avancado'
 import { FAISCA_BASICO_ISLANDS, FAISCA_BASICO_STOPS } from './basico'
+import { EXPLORADOR_AVANCADO_ISLANDS, EXPLORADOR_AVANCADO_STOPS } from './explorador-avancado'
 import { EXPLORADOR_BASICO_ISLANDS, EXPLORADOR_BASICO_STOPS } from './explorador-basico'
 import {
   EXPLORADOR_INTERMEDIARIO_ISLANDS,
@@ -78,5 +79,11 @@ export const FAISCA_TRAILS: readonly FaiscaTrail[] = [
     level: 'intermediario',
     islands: EXPLORADOR_INTERMEDIARIO_ISLANDS,
     stops: EXPLORADOR_INTERMEDIARIO_STOPS,
+  },
+  {
+    perfil: 'explorador',
+    level: 'avancado',
+    islands: EXPLORADOR_AVANCADO_ISLANDS,
+    stops: EXPLORADOR_AVANCADO_STOPS,
   },
 ]

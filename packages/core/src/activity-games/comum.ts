@@ -31,6 +31,8 @@ export const FAISCA_HOUSE_ITEMS = [
 export const EXPLORADOR_SHAPES = ['estrela', 'bola', 'quadrado', 'triangulo', 'coracao'] as const
 /** Explorador: as direções da seta (a diagonal é a alternativa “torta” do cartão). */
 export const EXPLORADOR_ARROWS = ['cima', 'direita', 'baixo', 'esquerda', 'diagonal'] as const
+/** Explorador Avançado: para onde aponta o bico da bota (o giro de um quarto de volta). */
+export const EXPLORADOR_BOOT_DIRECTIONS = ['cima', 'direita', 'baixo', 'esquerda'] as const
 
 const id = z.string().regex(/^[a-z][a-z0-9_-]{0,39}$/)
 const int = (min: number, max: number) => z.number().int().min(min).max(max)
@@ -90,6 +92,19 @@ const cardOption = z.discriminatedUnion('kind', [
   z.strictObject({ kind: z.literal('forma'), shape: z.enum(EXPLORADOR_SHAPES) }).readonly(),
   /** Explorador: para onde a seta aponta depois de girar. */
   z.strictObject({ kind: z.literal('seta'), arrow: z.enum(EXPLORADOR_ARROWS) }).readonly(),
+  /** Explorador Avançado: uma caixa de cubinhos, largura × fundo × altura (as peças que enchem). */
+  z.strictObject({ kind: z.literal('caixa'), w: int(1, 4), d: int(1, 4), h: int(1, 4) }).readonly(),
+  /**
+   * Explorador Avançado: a bota depois de girar e espelhar. `aponta` é para onde vai o bico;
+   * `espelhada` diz se ela passou pelo espelho em pé (o calcanhar troca de lado).
+   */
+  z
+    .strictObject({
+      kind: z.literal('bota'),
+      aponta: z.enum(EXPLORADOR_BOOT_DIRECTIONS),
+      espelhada: z.boolean(),
+    })
+    .readonly(),
 ])
 export type FaiscaCardOption = z.infer<typeof cardOption>
 /**

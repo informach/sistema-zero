@@ -127,7 +127,9 @@ export function falaDoMapa(paradas: readonly FaiscaParada[], situacoes: readonly
     if (nenhuma && parada.number === paradas[0]?.number)
       return parada.level === 'intermediario'
         ? `Segunda expedição! Agora cada parada junta duas pistas. Comece pela ${parada.number}.`
-        : `Bem-vindo à expedição! Cada parada é um jogo de três rodadas. Comece pela ${parada.number}.`
+        : parada.level === 'avancado'
+          ? `Terceira expedição! Agora cada pista vale sempre: prove, derrube e invente. Comece pela ${parada.number}.`
+          : `Bem-vindo à expedição! Cada parada é um jogo de três rodadas. Comece pela ${parada.number}.`
     return `Toque numa parada para jogar. O Dedé está na ${parada.number}!`
   }
   const onde = `Eu estou ${nomeDaParada(parada)}!`
