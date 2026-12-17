@@ -1,5 +1,15 @@
-import { VILA_INTERMEDIARIO, VILA_MISSOES, vilaSteps } from '@sistemazero/core/activity-games/vila'
-import { areas as districts, intermediateDemos } from '@sistemazero/core/activity-games/vila-map'
+import {
+  VILA_AVANCADO,
+  VILA_INTERMEDIARIO,
+  VILA_MISSOES,
+  vilaSteps,
+} from '@sistemazero/core/activity-games/vila'
+import {
+  advancedDemos,
+  areas as districts,
+  intermediateDemos,
+} from '@sistemazero/core/activity-games/vila-map'
+import { advancedStyles } from './advanced-styles'
 import figures from './art.json'
 import I from './icons.json'
 import { intermediateStyles } from './intermediate-styles'
@@ -27,21 +37,40 @@ export const vilaOrder = order
  */
 export function mountVila(element, host) {
   const scope = element.shadowRoot ?? element.attachShadow({ mode: 'open' })
-  const middle = host.tier === 'intermediario'
-  const D = middle ? VILA_INTERMEDIARIO : VILA_MISSOES
-  const roundNames = ['Experimentar', 'O que mudou?', middle ? 'Explicar' : 'Desafio']
-  const areas = middle
+  const advanced = host.tier === 'avancado'
+  const guided = advanced || host.tier === 'intermediario'
+  const D = advanced
+    ? VILA_AVANCADO.map((game) => ({
+        ...game,
+        rounds: game.rounds.map((scene) => (scene.notes ? { ...scene, p: scene.notes } : scene)),
+      }))
+    : guided
+      ? VILA_INTERMEDIARIO
+      : VILA_MISSOES
+  const roundNames = advanced
+    ? ['Explorar', 'Comparar', 'E se mudar?']
+    : ['Experimentar', 'O que mudou?', guided ? 'Explicar' : 'Desafio']
+  const areas = guided
     ? districts.map((d, i) =>
         d.map((x, j) =>
           j === 5
-            ? [
-                'O que muda se a feira aceitar uma troca?',
-                'Quanto guardar para realizar o plano?',
-                'Vamos comparar o começo com o fim?',
-                'O dinheiro chega quando você precisa?',
-                'Descubra o que pode mudar o resultado.',
-                'Qual pista ajuda a tomar uma decisão?',
-              ][i]
+            ? advanced
+              ? [
+                  'Mais notas na carteira sempre valem mais?',
+                  'O que muda se a meta ficar mais cara?',
+                  'Teste duas regras e compare os caminhos.',
+                  'O que precisa acontecer até a data do plano?',
+                  'O que pode mudar de um mês para o outro?',
+                  'Qual pista faria você mudar de ideia?',
+                ][i]
+              : [
+                  'O que muda se a feira aceitar uma troca?',
+                  'Quanto guardar para realizar o plano?',
+                  'Vamos comparar o começo com o fim?',
+                  'O dinheiro chega quando você precisa?',
+                  'Descubra o que pode mudar o resultado.',
+                  'Qual pista ajuda a tomar uma decisão?',
+                ][i]
             : x,
         ),
       )
@@ -51,7 +80,8 @@ export function mountVila(element, host) {
   scope.innerHTML =
     '<style>' +
     styles +
-    (middle ? intermediateStyles : '') +
+    (guided ? intermediateStyles : '') +
+    (advanced ? advancedStyles : '') +
     '</style><div role="alert" id="alert"></div><main id="app"></main><slot></slot><dialog id="modal"></dialog><div id="sr" class="sr" aria-live="polite"></div>'
   const $ = (s) => scope.querySelector(s),
     root = $('#app'),
@@ -168,7 +198,7 @@ export function mountVila(element, host) {
     )
   }
   function header() {
-    return `<header>${view === 'map' ? `${button('map', I.ArrowLeft, 'white back', 'Voltar às bibliotecas')}<div class="brand">${art('coin', 58)}<div><h1>Vila das Moedas</h1><small>Educação Financeira · Explorador · Nível ${middle ? 'intermediário' : 'básico'}</small></div></div><div class="spacer"></div>${meter()}` : `${button('map', I.ArrowLeft, 'white back', 'Voltar ao mapa')}<div class="brand gamebrand"><span>${art(g.icon, 46)}</span><div><h1>${g.title}</h1><small>Explorador · Nível ${middle ? 'intermediário' : 'básico'}</small></div></div><nav aria-label="Rodadas">${list(3, (i) => button('round:' + i, passed(id, i) ? star : i + 1, (i === level ? 'here ' : '') + (passed(id, i) ? 'done' : ''), 'Rodada ' + (i + 1) + ' · ' + roundNames[i], i === level ? 'aria-current="step"' : ''))}</nav>`}${controls()}</header>`
+    return `<header>${view === 'map' ? `${button('map', I.ArrowLeft, 'white back', 'Voltar às bibliotecas')}<div class="brand">${art('coin', 58)}<div><h1>Vila das Moedas</h1><small>Educação Financeira · Explorador · Nível ${advanced ? 'avançado' : guided ? 'intermediário' : 'básico'}</small></div></div><div class="spacer"></div>${meter()}` : `${button('map', I.ArrowLeft, 'white back', 'Voltar ao mapa')}<div class="brand gamebrand"><span>${art(g.icon, 46)}</span><div><h1>${g.title}</h1><small>Explorador · Nível ${advanced ? 'avançado' : guided ? 'intermediário' : 'básico'}</small></div></div><nav aria-label="Rodadas">${list(3, (i) => button('round:' + i, passed(id, i) ? star : i + 1, (i === level ? 'here ' : '') + (passed(id, i) ? 'done' : ''), 'Rodada ' + (i + 1) + ' · ' + roundNames[i], i === level ? 'aria-current="step"' : ''))}</nav>`}${controls()}</header>`
   }
   function guide(t, pose = 'ztalk') {
     return `<div class="guide">${art(pose, 83, 'Zappy')}<div class="bubble" role="status">${t}</div></div>`
@@ -196,7 +226,7 @@ export function mountVila(element, host) {
           ? innerHeight >= 920
             ? 4
             : 3
-          : middle || innerWidth >= 601
+          : guided || innerWidth >= 601
             ? 3
             : 10,
       pages = Math.ceil(z[4].length / per)
@@ -350,8 +380,9 @@ export function mountVila(element, host) {
     'Procure a sobra no primeiro cartão.',
     'Agora observe o gasto.',
   ]
-  const demoTexts = middle ? intermediateDemos : basicDemos
+  const demoTexts = advanced ? advancedDemos : guided ? intermediateDemos : basicDemos
   function caseArt(n, k, i) {
+    if (advanced) return null
     const icons = {
       2: ['phone shield', 'paper shield'],
       3: ['lia leo', 'bike bike'],
@@ -379,7 +410,121 @@ export function mountVila(element, host) {
     }
     return icons[n]?.[k - 1]?.split(' ')[i]
   }
+  function advancedPicture(n, k, i) {
+    const [, t, d] = r.cards[i]
+    const day = (a) => row(art('calendar', 35), flag('Dia ' + a, 'blue'))
+    const marker = (label, b = 'blue') => flag(label, b)
+    const call = {
+      2: [
+        ['CDB', 'Selic'],
+        ['Oferta nova', 'Mesma meta'],
+      ],
+      13: [
+        ['8%', '12%'],
+        ['8%', '8%'],
+      ],
+      16: [
+        ['Crédito', '8 → 6'],
+        ['Sem pagamento', 'Ver regras'],
+      ],
+      17: [
+        ['9 no fim', '9 no fim'],
+        ['9 no fim', '7 hoje'],
+      ],
+      18: [
+        ['1 mês', '2 meses'],
+        ['Janeiro · +2', 'Janeiro · +1'],
+      ],
+      19: [
+        ['Acima', 'Até 8,5%'],
+        ['9%', '8%'],
+      ],
+      20: [
+        ['Horários amplos', 'Outra regra'],
+        ['Agora', 'Amanhã'],
+      ],
+      21: [
+        ['Banco', 'Cooperativa'],
+        ['Cooperativa', 'Banco'],
+      ],
+      22: [
+        ['CDB', 'Cota'],
+        ['Empresa', 'Cota'],
+      ],
+      24: [
+        ['Imóveis', 'Campo'],
+        ['Campo', 'Imóveis'],
+      ],
+      25: [
+        ['Segredo', 'Código'],
+        ['Foto', 'Código'],
+      ],
+      26: [
+        ['A · 3', 'B · 4'],
+        ['5 − 1', 'A · 4   B · 3'],
+      ],
+      27: [
+        ['Atende', 'Fiscaliza'],
+        ['Depósitos', 'Regras'],
+      ],
+      28: [
+        ['110% do CDI', 'Futuro · ?'],
+        ['100%', '110%'],
+      ],
+      30: [
+        ['IPCA', 'Taxa fixa'],
+        ['9', '8'],
+      ],
+      31: [
+        ['5 anos', '20 anos'],
+        ['Voltou', 'Ganho'],
+      ],
+      32: [
+        ['Selic', 'Horários'],
+        ['Selic', 'Pausa'],
+      ],
+      33: [
+        ['LCI', 'LCA'],
+        ['9', '6'],
+      ],
+      34: [
+        ['CDB', 'RDC'],
+        ['Banco', 'RDB'],
+      ],
+      35: [
+        ['Vila', 'Vila'],
+        ['Vila', 'Praia'],
+      ],
+      36: [
+        ['3', '?'],
+        ['3', '1'],
+      ],
+      37: [
+        ['Ações', 'Fundo'],
+        ['Fábrica', 'Loja'],
+      ],
+      38: [
+        ['2', '?'],
+        ['4', '2'],
+      ],
+    }
+    if (n === 28 && k === 2)
+      return row(
+        marker(i ? '110%' : '100%'),
+        '<span class="ruler">' +
+          list(10 + i, (j) => '<i class="' + (j === 10 ? 'added' : '') + '"></i>') +
+          '</span>',
+      )
+    if (n === 31 && k === 1) return row(list(i ? 4 : 1, () => marker('5 anos')))
+    if (n === 33 && k === 2) return day(i ? 6 : 9)
+    if (n === 31 && k === 2) return chips(i ? 2 : 3)
+    if ([36, 38].includes(n) && d.match(/\d/)) return chips(Number(d.match(/\d/)[0]))
+    if (n === 25) return row(art('shield', 35), marker(call[n][k - 1][i], 'warn'))
+    return marker(call[n]?.[k - 1]?.[i] || t)
+  }
+
   function casePicture(n, k, i) {
+    if (advanced) return advancedPicture(n, k, i)
     const group = (name, num) => row(list(num, () => art(name, 31)))
     const day = (d) => row(art('calendar', 32), flag('Dia ' + d, 'blue'))
     if (n === 2 && k === 2) return flag(i ? 'Furto' : 'Pix', i ? 'blue' : '')
@@ -467,21 +612,38 @@ export function mountVila(element, host) {
   ]
   function rehearsal() {
     const orig = r
-    const values = {
-      ledger: id === 26 ? [4, 1, 2] : [6, -2, 3],
-      freight: [4, 1, 5, 0],
-      goal: [1, 7, 2],
-      half: [6],
-      discount: level === 2 ? [4, -2, 1] : [6, -2, 1],
-      parts: [5, 3, 2],
-      grow: [1, 3, 1],
-      power: [8, 2, 8, 4],
-      time: [3, 2, 5, 5, 7],
-      path: [4, 6, 3],
-      offer: [2, 1, 1, 2, 6],
-      income: [4, 3, 1],
-      pack: [2, 1],
-    }
+    const values = advanced
+      ? {
+          notes: [[2, 2], [5]],
+          budget: [7, 2, 4],
+          kit: [3, 2, 4],
+          factory: [2, 2, 3, 2],
+          halves: [4, 8],
+          ledger: [3, 2, 1],
+          split: [8, 4, 4],
+          goal: [1, 7, 2],
+          discount: [6, -2, 1],
+          grow: [1, 2, 1],
+          power: [8, 2, 8, 4],
+          time: [3, 2, 5, 8, 9],
+          path: [4, 6, 3],
+          pack: [2, 1, 6, 4],
+        }
+      : {
+          ledger: id === 26 ? [4, 1, 2] : [6, -2, 3],
+          freight: [4, 1, 5, 0],
+          goal: [1, 7, 2],
+          half: [6],
+          discount: level === 2 ? [4, -2, 1] : [6, -2, 1],
+          parts: [5, 3, 2],
+          grow: [1, 3, 1],
+          power: [8, 2, 8, 4],
+          time: [3, 2, 5, 5, 7],
+          path: [4, 6, 3],
+          offer: [2, 1, 1, 2, 6],
+          income: [4, 3, 1],
+          pack: [2, 1],
+        }
     const drill = drills[area]
     const practice = {
       terms: drill.map((x) => x[1]),
@@ -509,6 +671,8 @@ export function mountVila(element, host) {
     } else if (['half', 'goal', 'split'].includes(m)) {
       if (demo === 1) a = 3
       if (demo === 2) operate(w, 0)
+    } else if (m === 'notes') {
+      w.a = demo
     } else if (m === 'bag') {
       if (demo === 1) operate(w, 0)
     } else if (demo) {
@@ -523,6 +687,7 @@ export function mountVila(element, host) {
         ? ['select', 'act:0']
         : ['act:0', 'act:' + (['parts', 'discount', 'ledger', 'grow', 'bag'].includes(m) ? 0 : 1)]
     if (m === 'proof') aim[1] = 'act:1'
+    if (m === 'notes') aim[1] = 'act:0'
     const scene = table(w, true, a, practice)
     const board =
       demo === 2
@@ -533,12 +698,13 @@ export function mountVila(element, host) {
   }
 
   function demoType() {
-    if (middle)
+    if (advanced) return r.mode
+    if (guided)
       return r.mode === 'trade' && level === 1 ? 'direct' : id === 26 ? 'interest' : r.mode
     return r.mode === 'read' && level === 2 ? 'rebuild' : r.mode
   }
   function preview() {
-    if (middle) return rehearsal()
+    if (guided) return rehearsal()
     let w = fresh(),
       m = demoType(),
       a = -1
@@ -584,7 +750,7 @@ export function mountVila(element, host) {
     return Math.ceil(r.p[0] / (i ? 1 : 2))
   }
   function size() {
-    return vilaSteps(r)
+    return r.mode === 'notes' ? r.p[0].length + r.p[1].length : vilaSteps(r)
   }
   function ready(w) {
     const [x, y, z] = r.p
@@ -592,7 +758,7 @@ export function mountVila(element, host) {
     if (r.mode === 'change') return w.a + 2 * w.b === x - y
     if (level === 2 && r.mode === 'bag') return w.a + w.b + w.c === 2 && spent(w) <= x - 2
     if (level === 2 && r.mode === 'split')
-      return w.a + w.b === (middle ? 8 : 7) && Math.min(w.a, w.b) >= 3
+      return w.a + w.b === (guided ? 8 : 7) && Math.min(w.a, w.b) >= 3
     if (r.mode === 'bag') return w.a + w.b * 2 + w.c * 4 === y
     if (r.mode === 'split') return w.a === y && w.b === z
     if (r.mode === 'half') return w.a === x / 2
@@ -603,11 +769,18 @@ export function mountVila(element, host) {
     const k = 'abc'[i],
       m = r.mode,
       [a, b, c] = r.p
+    if (m === 'notes') {
+      if (w[k] >= r.p[i].length) return 'Já somou este lado. Confira o outro.'
+      w[k]++
+      return
+    }
+    if (m === 'budget' && i && !w.a) return 'Separe primeiro o que já tem destino.'
+
     if (m === 'bag') {
       w[k] = 1 - w[k]
       return
     }
-    if ((middle ? ['offer', 'trade'] : ['cash', 'income']).includes(m) && i && !w.a)
+    if ((guided ? ['offer', 'trade'] : ['cash', 'income']).includes(m) && i && !w.a)
       return 'Comece pela primeira etapa.'
     if (m === 'change') {
       if (w.a + 2 * w.b >= a - b)
@@ -616,7 +789,7 @@ export function mountVila(element, host) {
           : 'O troco passou do valor. Retire uma moeda.'
     } else if (m === 'split') {
       if (level === 2) {
-        if (w.a + w.b >= a || (middle ? w[k] >= 5 : !w.practice && w[k] >= 4))
+        if (w.a + w.b >= a || (guided ? w[k] >= 5 : !w.practice && w[k] >= 4))
           return 'Escolha o outro destino ou devolva uma moeda.'
       } else if (w.a + w.b >= a || w[k] >= (i ? c : b) + 1)
         return 'Tire uma moeda para mudar de lugar.'
@@ -627,7 +800,7 @@ export function mountVila(element, host) {
     } else if (['goal', 'parts', 'grow', 'discount', 'pix', 'ledger'].includes(m)) {
       if (w.a >= size()) return 'Você chegou ao fim desta sequência.'
     } else if (w[k]) {
-      if (middle) return 'Teste o outro lado para comparar.'
+      if (guided) return 'Teste o outro lado para comparar.'
       if (w.a && w.b) return 'Você já conferiu os dois lados.'
       return m === 'cash'
         ? 'A venda já entrou. Agora pague os copos.'
@@ -639,7 +812,7 @@ export function mountVila(element, host) {
   }
 
   function bagTip(w) {
-    if (middle && !w.a && !w.b && !w.c) return 'Comece com um item para a cesta.'
+    if (guided && !w.a && !w.b && !w.c) return 'Comece com um item para a cesta.'
     if (level !== 2) return 'Confira o pedido. Toque para devolver.'
     if (w.a + w.b + w.c > 2) return 'Separe só dois itens. Devolva um deles.'
     if (w.a + w.b + w.c < 2) return 'Escolha mais um item para o lanche.'
@@ -649,7 +822,8 @@ export function mountVila(element, host) {
     return safe(celebration)
   }
   function clue() {
-    if (middle) return middleHint()
+    if (advanced) return advancedHint()
+    if (guided) return guidedHint()
     if (r.mode === 'bag' && level === 2 && !ready(v)) return bagTip(v)
     if (r.mode === 'split' && level === 2 && !ready(v))
       return v.a + v.b > 7
@@ -661,7 +835,9 @@ export function mountVila(element, host) {
     return r.hint
   }
   function feedback() {
-    if (middle) return middleFeedback()
+    if (advanced)
+      return pair() ? 'Troque as placas de lugar e confira as duas pistas.' : advancedHint()
+    if (guided) return guidedFeedback()
     if (pair())
       return r.mode === 'match'
         ? 'Atenção às pistas. Troque as duas placas de lugar.'
@@ -684,10 +860,16 @@ export function mountVila(element, host) {
           : 'Mais duas moedas de entrega.'
   }
   function hidePrediction() {
-    if (middle) return ['proof', 'bag', 'path', 'offer'].includes(r.mode)
+    if (guided) return ['proof', 'bag', 'path', 'offer'].includes(r.mode)
     return ['file', 'offer', 'read', 'path', 'bag'].includes(r.mode)
   }
-  function middleHint() {
+  function advancedHint() {
+    if (v.prove) return g.whyHint
+    if (v.practice && r.cards) return ready(v) ? g.whyHint : 'Abra a outra comparação.'
+    if (r.mode === 'notes' && !ready(v)) return 'Toque nas notas que ainda estão fora da carteira.'
+    if (r.mode === 'budget' && v.a && v.b && r.p[0] - r.p[1] < r.p[2])
+      return 'O dinheiro não saiu. Falta uma moeda.'
+    if (r.mode === 'budget' && !v.a) return 'Primeiro separe a reserva.'
     if (r.mode === 'split' && level < 2 && (v.a > r.p[1] || v.b > r.p[2]))
       return 'Separe apenas as moedas pedidas. Retire uma do grupo que passou da marca.'
     if (r.mode === 'pack' && !ready(v))
@@ -701,7 +883,22 @@ export function mountVila(element, host) {
       return 'Os potes precisam ficar iguais. Devolva uma ficha.'
     return r.hint
   }
-  function middleFeedback() {
+
+  function guidedHint() {
+    if (r.mode === 'split' && level < 2 && (v.a > r.p[1] || v.b > r.p[2]))
+      return 'Separe apenas as moedas pedidas. Retire uma do grupo que passou da marca.'
+    if (r.mode === 'pack' && !ready(v))
+      return 'Confira o pedido. Complete a banca que ainda tem poucas maçãs.'
+    if (r.mode === 'bag') return ready(v) ? 'Some só os dois preços da cesta.' : bagTip(v)
+    if (r.mode === 'split' && level === 2 && !ready(v))
+      return v.a + v.b > 8
+        ? 'Use só oito moedas. Devolva uma à carteira.'
+        : 'Distribua oito moedas, com pelo menos três em cada lugar.'
+    if (r.mode === 'half' && v.a > size())
+      return 'Os potes precisam ficar iguais. Devolva uma ficha.'
+    return r.hint
+  }
+  function guidedFeedback() {
     if (pair()) return 'Troque as placas de lugar e confira as duas pistas.'
     if (v.prove) return r.mode === 'bag' ? 'Quanto você precisa guardar para voltar?' : r.hint
     return clue()
@@ -718,7 +915,267 @@ export function mountVila(element, host) {
       'As duas caixas servem.',
     ][+yes[0] + 2 * yes[1]]
   }
+  const labs = {
+    1: ['Notas de 2', [3, 4, 5, 6], 0, 'Quantas notas de 2 valem uma de 10?'],
+    3: ['Preço do lápis', [1, 2, 3], 1, 'Mude o preço do lápis. Quando o kit compensa?'],
+    4: ['Na carteira', [9, 10, 11], 0, 'Com quanto dinheiro a compra cabe sem mexer na reserva?'],
+    5: ['Pedido', [1, 2, 3, 4], 0, 'Mude o pedido. Qual banca fica mais barata?'],
+    6: ['Meta', [6, 10, 14], 1, 'Mude a meta. Quantas semanas serão necessárias?'],
+    7: ['Fichas de Léo', [6, 12, 18, 24], 1, 'Mude o total de Léo. Como muda a metade?'],
+    8: ['Aumento', [1, 2, 4], 2, 'Quanto o preço precisa subir para voltar ao início?'],
+    9: ['Ganho por vez', [1, 2, 3], 2, 'Mude o tamanho do salto. Onde termina o grupo?'],
+    10: ['Começo', [1, 2, 3], 0, 'Mude o começo. O que acontece com o grupo verde?'],
+    11: ['Na carteira', [10, 11, 12], 0, 'Quanto é preciso ter para pagar hoje e guardar 4?'],
+    12: ['Preço depois', [1, 2, 5], 3, 'Mude o preço. Quantos pães cabem nos mesmos 10?'],
+    14: ['Preço depois', [1, 2, 3], 3, 'Mude só o preço. O número de pães mudou?'],
+    23: ['Preço em B', [3, 5, 7], 2, 'Mude o preço de venda em B. Há ganho ou perda?'],
+    29: ['Depósito', [1, 2, 3], 1, 'Mude o depósito. Apareceu algum rendimento?'],
+    40: ['Começo', [2, 3, 4], 0, 'Mude o começo. As duas regras ficaram iguais?'],
+    41: ['Preço depois', [2, 3, 4], 3, 'Quando a carteira maior compra menos pães?'],
+    43: ['Pedido', [1, 2, 3, 4], 0, 'Mude o pedido e observe o gasto com a entrega.'],
+    44: ['Preço em B', [3, 6, 7], 2, 'Mude o preço em B. O resultado em A também muda?'],
+  }
+  function experiment(n) {
+    const [, options, at] = labs[id]
+    const original = g.rounds[2],
+      p = original.p.slice()
+    const value = n ?? (id === 1 ? original.p[0].length : p[at])
+    if (!options.includes(value)) return
+    p[at] = id === 1 ? Array(value).fill(2) : value
+    r = { ...original, p }
+    v = fresh()
+    v.practice = true
+    v.lab = value
+    if (r.mode === 'notes') {
+      v.a = p[0].length
+      v.b = p[1].length
+    } else if (r.mode === 'pack') {
+      v.a = limit(0)
+      v.b = limit(1)
+    } else if (['goal', 'grow', 'discount', 'ledger'].includes(r.mode)) {
+      v.a = size()
+    } else v.a = v.b = 1
+  }
+  function labControls() {
+    const [label, options] = labs[id]
+    return (
+      '<div class="response compare whenLab">' +
+      row(
+        small(label),
+        options
+          .map((n) =>
+            button(
+              'tune:' + n,
+              n,
+              v.lab === n ? 'blueBtn' : 'white',
+              label + ' ' + n,
+              'aria-pressed="' + (n === v.lab) + '"',
+            ),
+          )
+          .join(''),
+      ) +
+      button('trial', I.ArrowLeft + 'Voltar ao desafio', 'yellow') +
+      '</div>'
+    )
+  }
+  function summary() {
+    const [x, y, z, k] = r.p
+    const cards = (a, b) => [String(a), String(b)]
+    switch (r.mode) {
+      case 'notes':
+        return cards(
+          x.reduce((s, n) => s + n, 0),
+          y[0],
+        )
+      case 'kit':
+        return cards(x + y, z)
+      case 'budget':
+        return ['Saldo de ' + (x - y) + '.', String(z)]
+      case 'pack':
+        return cards(Math.ceil(x / 2) * z + y, k * x)
+      case 'goal':
+        return cards(size(), y)
+      case 'halves':
+        return cards(x / 2, y / 2)
+      case 'discount':
+      case 'ledger':
+        return ['Total de ' + (x + y + z) + '.']
+      case 'grow':
+        return id === 9 ? [String(x + y * z)] : cards(x + y * z, x * 2 ** y)
+      case 'power':
+        return cards(Math.floor(x / y), Math.floor(z / k))
+      case 'factory':
+        return cards(x * y, z * k)
+      case 'path':
+        return cards(y, z)
+      default:
+        return []
+    }
+  }
+  function labReading() {
+    const names = {
+      notes: ['Antes', 'Depois'],
+      budget: ['Livres', 'Preço'],
+      pack: ['Banca A', 'Banca B'],
+      kit: ['Separados', 'Kit'],
+      goal: ['Semanas', 'Meta'],
+      halves: ['Lia', 'Léo'],
+      power: ['Antes', 'Depois'],
+      factory: ['Antes', 'Depois'],
+      grow: ['Azul', 'Verde'],
+      path: ['Caminho A', 'Caminho B'],
+    }
+    return summary().flatMap((x, i) => [names[r.mode]?.[i], x])
+  }
+  function details(old) {
+    const i = old.a === v.a ? 1 : 0
+    const [x, y, z, k] = r.p
+    switch (r.mode) {
+      case 'notes':
+        return 'Total de ' + r.p[i].slice(0, val(v, i)).reduce((s, n) => s + n, 0) + '.'
+      case 'budget':
+        return 'A reserva está separada. Agora teste a compra.'
+      case 'split':
+        return x - v.a - v.b + ' na carteira.'
+      case 'goal':
+        return 'Total de ' + (x + v.a * z) + '.'
+      case 'ledger':
+      case 'discount':
+        return 'Saldo de ' + total(v) + '.'
+      case 'kit':
+        return 'Total de ' + (i ? z : x + y) + '.'
+      case 'pack':
+        return 'Total de ' + (i ? v.b * k : v.a ? v.a * z + y : 0) + '.'
+      case 'halves':
+        return 'Aqui as duas partes têm o mesmo tamanho.'
+      case 'factory':
+        return 'Total de ' + (i ? z * k : x * y) + '.'
+      default:
+        return ''
+    }
+  }
+
+  const bill = (n) => '<span class="banknote money' + n + '"><b>' + n + '</b></span>'
+  function ledgerCompare(w) {
+    const days = id === 30 ? ['Ontem', 'Hoje'] : ['Caso 2', 'Caso 3']
+    const cards = g.compare
+      .map(([label, then, now], i) => {
+        const open = val(w, i) > 0
+        return button(
+          'act:' + i,
+          row(art(g.rounds[2].cards[i][0], 49), '<b>' + label + '</b>') +
+            '<span class="evolves"><span>' +
+            small(days[0]) +
+            '<strong>' +
+            then +
+            '</strong></span>' +
+            arrow +
+            '<span class="' +
+            (open ? 'reveal' : 'coverNew') +
+            '">' +
+            small(days[1]) +
+            '<strong>' +
+            (open ? now : I.Eye + ' Ver') +
+            '</strong></span></span>',
+          'tile changing ' + (open ? 'lit' : ''),
+          '',
+          'aria-expanded="' + !!open + '" data-n="' + i + '"',
+        )
+      })
+      .join('')
+    return (
+      '<div class="table prior"><div class="topline">' +
+      row(art(g.icon, 46), '<b>O que mudou?</b>', flag(w.a + w.b + ' de 2', 'blue')) +
+      button('undo', I.Undo2 + 'Desfazer', 'soft miniBtn', '', w.history.length ? '' : 'disabled') +
+      '</div><div class="bench">' +
+      cards +
+      '</div><div class="response compare">' +
+      small(ready(w) ? 'Compare as duas pistas.' : 'Toque para ver o que mudou.') +
+      button('trial', I.ArrowLeft + 'Voltar ao desafio', 'yellow') +
+      '</div></div>'
+    )
+  }
+  function labCompare() {
+    const base = g.rounds[2].p
+    const result = (p) => {
+      const [a, b, c, d] = p
+      switch (r.mode) {
+        case 'notes':
+          return a.reduce((s, n) => s + n, 0) + ' e ' + b[0]
+        case 'kit':
+          return a + b === c ? 'Empate' : a + b < c ? 'Separados' : 'Kit'
+        case 'budget':
+          return a - b < c
+            ? 'Falta ' + (c - a + b)
+            : a - b === c
+              ? 'Cabe certinho'
+              : 'Sobra ' + (a - b - c)
+        case 'pack': {
+          const A = Math.ceil(a / 2) * c + b,
+            B = a * d
+          return A === B ? 'Empate' : A < B ? 'Banca A' : 'Banca B'
+        }
+        case 'goal':
+          return (b - a) / c + ' ' + (b - a === c ? 'semana' : 'semanas')
+        case 'halves':
+          return 'Léo · ' + b / 2
+        case 'discount':
+          return 'Preço · ' + (a + b + c)
+        case 'ledger':
+          return 'Saldo · ' + (a + b + c)
+        case 'grow':
+          return id === 9 ? 'Fim · ' + (a + b * c) : 'Verde · ' + a * 2 ** b
+        case 'factory':
+          return 'Valor · ' + c * d
+        case 'power':
+          return Math.floor(c / d) + ' pães'
+        case 'path':
+          return c < a ? 'Perda de ' + (a - c) : c > a ? 'Ganho de ' + (c - a) : 'Mesmo preço'
+      }
+    }
+    const at = labs[id][2],
+      n = id === 1 ? base[0].length : base[at]
+    return (
+      '<div class="labRecap" aria-live="polite">' +
+      flag('Com ' + n + ' → ' + result(base), 'blue') +
+      (n === v.lab ? '' : arrow + flag('Com ' + v.lab + ' → ' + result(r.p))) +
+      '</div>'
+    )
+  }
+  function visualHint() {
+    const help = panel ? '#modal ' : '.playing '
+    const selector = v.prove
+      ? '.evidence .choice'
+      : pair()
+        ? '.plate:not(.dim)'
+        : v.lab
+          ? '.whenLab button'
+          : ready(v)
+            ? '.bench .tile,.bench .growth,.bench .entry'
+            : '.tile:not(.lit):not(:disabled)'
+    if (matchMedia('(prefers-reduced-motion:reduce)').matches) return
+    scope.querySelectorAll(help + selector.split(',').join(',' + help)).forEach((el) => {
+      el.animate(
+        [
+          { outline: '3px solid transparent' },
+          { outline: '4px solid #f19600' },
+          { outline: '3px solid transparent' },
+        ],
+        { duration: 1300, iterations: 2 },
+      )
+    })
+  }
+  function cancelFlights() {
+    scope.querySelectorAll('.traveller').forEach((el) => {
+      el.getAnimations().forEach((a) => {
+        a.cancel()
+      })
+      el.remove()
+    })
+  }
+
   function comparePlans() {
+    if (v.lab) return labControls()
     if (r.mode === 'time')
       return (
         '<div class="response compare whenLab">' +
@@ -809,7 +1266,7 @@ export function mountVila(element, host) {
   }
 
   function comparison() {
-    if (middle) return comparePlans()
+    if (guided) return comparePlans()
     const summarize = (w) => {
       const [x, y] = r.p
       switch (r.mode) {
@@ -870,7 +1327,8 @@ export function mountVila(element, host) {
     )
   }
 
-  function middleTable(w, tutorial = false, sel = selected, practice = null) {
+  function guidedTable(w, tutorial = false, sel = selected, practice = null) {
+    if (!tutorial && w.practice && r.cards && advanced) return ledgerCompare(w)
     const { mode: m, p } = r,
       [origin, y, z, l] = p,
       x = m === 'time' && w.practice ? w.day : origin,
@@ -949,6 +1407,148 @@ export function mountVila(element, host) {
       head = flag('Placas da vila', 'blue') + small('Toque ou arraste')
       out = col(row(plate(0), plate(1)), row(dest(+reverse), dest(+!reverse)))
       task = sel >= 0 ? 'Agora escolha o destino.' : 'Escolha uma placa e toque no lugar.'
+    } else if (m === 'notes') {
+      const counted = (i) => p[i].slice(0, val(w, i)).reduce((s, k) => s + k, 0)
+      head =
+        row(face('wallet', 48), capt('Valor das notas')) + flag(a + b + ' de ' + size(), 'blue')
+      out = two((i) => {
+        const n = val(w, i),
+          t = i ? 'Depois' : 'Antes',
+          done = n === p[i].length
+        const cash =
+          '<div class="cash">' +
+          p[i]
+            .map(
+              (k, j) =>
+                '<span class="billspace ' +
+                (j < n ? 'empty' : '') +
+                '">' +
+                (j < n ? I.Check : bill(k)) +
+                '</span>',
+            )
+            .join('') +
+          '</div>'
+        const total = counted(i)
+        const pocket =
+          '<div class="billdrop" data-drop="bill' +
+          i +
+          '">' +
+          row(
+            '<span class="pocket">' +
+              list(n, (j) => '<span style="--j:' + j + '">' + bill(p[i][j]) + '</span>') +
+              face('wallet', 62) +
+              '</span>',
+            badge(total),
+          ) +
+          '</div>'
+        const desc = t + '. Notas de ' + p[i].join(', ') + '. Total na carteira ' + total + '.'
+        return col(
+          tile(
+            i,
+            capt(t) +
+              cash +
+              flag(
+                done ? I.Check + 'Tudo na carteira' : I.Plus + ' Somar nota',
+                done ? '' : 'blue',
+              ),
+            'wide bills ' + lit(done),
+            'data-drag="note' + i + '"' + (done ? ' disabled' : ''),
+            desc,
+          ),
+          pocket,
+        )
+      })
+      task = u ? '' : 'Toque em uma nota ou arraste até a carteira.'
+    } else if (m === 'kit') {
+      head =
+        row(face('book', 50), capt(y ? 'Livro e lápis' : 'Só o livro')) +
+        flag('Lista de Lia', 'blue')
+      out = two((i) => {
+        const n = val(w, i)
+        return tile(
+          i,
+          '<div class="awning"></div>' +
+            capt(i ? 'Kit com brinde' : y ? 'Separados' : 'Só livro') +
+            row(
+              face('book', 60),
+              i ? '' : badge(x),
+              i || y ? face('pencil', 52) : '',
+              i ? badge(z) : y ? badge(y) : '',
+            ) +
+            (n ? row(small('Total'), badge(i ? z : x + y)) : flag('Ver total', 'blue')),
+          'stall ' + lit(n),
+        )
+      })
+    } else if (m === 'halves') {
+      head = row(face('jar', 48), capt('50% = metade')) + small('Dividir em dois grupos iguais')
+      out = two((i) => {
+        const n = p[i],
+          open = val(w, i)
+        const group = (k) => '<div class="marbles">' + list(k, () => '<i></i>') + '</div>'
+        return tile(
+          i,
+          row(face(i ? 'leo' : 'lia', 54), capt(i ? 'Léo' : 'Lia'), flag(n + ' fichas', 'blue')) +
+            (open
+              ? row(...[0, 1].map(() => col(group(n / 2), flag(n / 2))))
+              : col(group(n), flag('Dividir', 'blue'))),
+          'wide ' + lit(open),
+        )
+      })
+    } else if (m === 'factory') {
+      head = row(face('factory', 52), capt('Padaria da vila')) + small('Valor da produção')
+      out = two((i) => {
+        const n = p[2 * i],
+          price = p[2 * i + 1],
+          open = val(w, i)
+        return tile(
+          i,
+          capt(i ? 'Depois' : 'Antes') +
+            row(list(n, () => face('bread', 40))) +
+            row(small('Cada pão'), badge(price)) +
+            (open ? row(capt('Total'), badge(n * price)) : flag('Descobrir valor', 'blue')),
+          'wide ' + lit(open),
+        )
+      })
+    } else if (m === 'budget') {
+      const balance = x - y * a,
+        after = balance - z * b,
+        free = after < 0 ? balance : after
+      head = coins('wallet', 'Livres', free, x) + flag('Início · ' + x, 'blue')
+      const fee = id === 11 ? 'À vista' : 'Compra'
+      out = two((i) => {
+        const done = val(w, i),
+          ok = done && after >= 0
+        return tile(
+          i,
+          face(i ? 'basket' : 'pig', 73) +
+            capt(i ? fee : 'Reserva') +
+            badge(i ? z : y) +
+            (done
+              ? flag(i ? (ok ? 'Pago!' : 'Falta ' + -after) : 'Separei', i && !ok ? 'warn' : '')
+              : flag(i ? 'Testar compra' : 'Separar', 'blue')),
+          'wide ' + lit(done),
+          drop(i),
+        )
+      })
+      if (a && b && after < 0) task = 'Faltou dinheiro.'
+    } else if (advanced && m === 'ledger') {
+      const balance = total(w)
+      head = coins('wallet', 'Saldo', balance) + flag('Começo · ' + x, 'blue')
+      out = col(
+        row(
+          two((i) => {
+            const delta = p[i + 1],
+              done = i < a
+            return `<div class="entry ${done ? 'posted' : ''}" data-entry="${i}">${row(face(i ? 'plant' : 'wallet', 54), capt(i ? 'Rendimento' : 'Depósito'))}${row(flag((delta < 0 ? '− ' : '+ ') + Math.abs(delta), delta < 0 ? 'warn' : ''), done ? I.Check : small('Passo ' + (i + 1)))}${done ? capt('Saldo ' + (x + y + (i ? z : 0))) : small('A registrar')}</div>`
+          }),
+        ),
+        tile(
+          0,
+          (u ? 'Movimentos registrados' : a ? 'Ver rendimento' : 'Fazer depósito') + arrow,
+          'horizontal',
+          u ? 'disabled' : '',
+        ),
+      )
     } else if (m === 'trade') {
       const has = (a && x) || b
       const wish = x ? 'bread' : 'juice'
@@ -1218,12 +1818,12 @@ export function mountVila(element, host) {
       head = row(
         small('Pedido'),
         list(x, () => face('apple', 36)),
-        flag('Entrega uma vez', 'blue'),
+        flag(advanced && !y ? 'Sem frete' : 'Entrega uma vez', 'blue'),
       )
       out = two((i) => {
         const n = val(w, i),
           q = i ? 1 : 2,
-          cost = i ? 4 : 6,
+          cost = advanced ? (i ? l : z) : i ? 4 : 6,
           fee = !i ? y : 0,
           total = n * cost + (n ? fee : 0)
         return col(
@@ -1236,7 +1836,7 @@ export function mountVila(element, host) {
                 badge(cost),
               ) +
               row(
-                small('Entrega + ' + fee),
+                small(advanced && !fee ? 'Sem frete' : 'Entrega + ' + fee),
                 flag(n * q + (n * q === 1 ? ' maçã' : ' maçãs'), 'blue'),
               ) +
               (n
@@ -1262,7 +1862,7 @@ export function mountVila(element, host) {
           list(
             size(),
             (i) =>
-              `<div class="slip ${i < a ? 'used' : ''}">${face(parts ? 'calendar' : 'tag', 60)}${small(parts ? 'Mês ' + (i + 1) : level === 2 ? (i ? 'Sobe 50%' : 'Cai 50%') : 'Etiqueta ' + (i + 1))}${capt(parts ? z + ' moedas' : (p[i + 1] > 0 ? '+' : '') + p[i + 1])}${i < a ? I.Check : ''}</div>`,
+              `<div class="slip ${i < a ? 'used' : ''}">${face(parts ? 'calendar' : 'tag', 60)}${small(parts ? 'Mês ' + (i + 1) : advanced ? (i ? 'Aumento' : 'Desconto') : level === 2 ? (i ? 'Sobe 50%' : 'Cai 50%') : 'Etiqueta ' + (i + 1))}${capt(parts ? z + ' moedas' : (p[i + 1] > 0 ? '+' : '') + p[i + 1])}${i < a ? I.Check : ''}</div>`,
           ),
         ),
         tile(
@@ -1304,7 +1904,7 @@ export function mountVila(element, host) {
     } else if (m === 'time') {
       head = row(
         face('flag', 48),
-        capt((id === 16 ? 'Conserto' : 'Festa') + ' no dia ' + x),
+        capt((advanced && id === 15 ? 'Plano' : id === 16 ? 'Conserto' : 'Festa') + ' no dia ' + x),
         flag(
           level === 2 ? (id === 16 ? 'Preciso de 6' : 'Preciso de 8') : 'Verifique o prazo',
           'gold',
@@ -1366,7 +1966,9 @@ export function mountVila(element, host) {
             (val(w, i)
               ? col(
                   row(chips(p[i + 1]), badge(p[i + 1])),
-                  flag(p[i + 1] > x ? 'Subiu' : 'Caiu', p[i + 1] > x ? '' : 'warn'),
+                  p[i + 1] === x
+                    ? flag('Igual', 'blue')
+                    : flag(p[i + 1] > x ? 'Subiu' : 'Caiu', p[i + 1] > x ? '' : 'warn'),
                 )
               : flag('Descobrir', 'blue')),
           'wide ' + lit(val(w, i)),
@@ -1390,7 +1992,11 @@ export function mountVila(element, host) {
     if (!tutorial && w.practice && m === 'time') head += flag('Desafio · dia ' + r.p[0], 'blue')
     else if (!tutorial && w.prove)
       head += '<span class="stepnote proofnote">' + I.Lightbulb + r.q + '</span>'
+    else if (!tutorial && w.lab) head += labCompare()
+    else if (advanced && !tutorial && !w.practice && !pair() && m !== 'time')
+      head += '<span class="stepnote">' + I.Lightbulb + g.story[level] + '</span>'
     else if (
+      !advanced &&
       !tutorial &&
       [
         'file',
@@ -1417,11 +2023,11 @@ export function mountVila(element, host) {
       '',
       w.history.length && !tutorial ? '' : 'disabled',
     )
-    return `<div class="table ${m} ${tutorial ? 'demotable' : ''}" data-frame="${demo}" data-example="${demoType()}"><div class="topline">${head}${tutorial ? '' : undo}</div><div class="bench">${out}</div>${tutorial ? '' : response(task)}</div>`
+    return `<div class="table ${m} ${w.lab ? 'freeLab' : ''} ${tutorial ? 'demotable' : ''}" data-frame="${demo}" data-example="${demoType()}"><div class="topline">${head}${tutorial || w.lab ? '' : undo}</div><div class="bench">${out}</div>${tutorial ? '' : response(task)}</div>`
   }
 
   function table(w, tutorial = false, sel = selected, practice = null) {
-    if (middle) return middleTable(w, tutorial, sel, practice)
+    if (guided) return guidedTable(w, tutorial, sel, practice)
     const { mode: m, p } = r,
       [x, y, z] = p,
       { a, b } = w,
@@ -1905,7 +2511,7 @@ export function mountVila(element, host) {
         .map((o, i) =>
           button(
             (v.predict ? 'guess:' : 'answer:') + i,
-            (level === 2 && (!middle || !r.opts.some((o) => /(^| )[AB]( |$)/.test(o)))
+            (level === 2 && (!guided || !r.opts.some((o) => /(^| )[AB]( |$)/.test(o)))
               ? '<i class="ab">' + 'ABCDE'[i] + '</i>'
               : '') + o,
             'choice ' +
@@ -1915,7 +2521,7 @@ export function mountVila(element, host) {
           ),
         )
         .join('')
-      return `<div class="response ${v.predict ? 'prediction' : ''}">${opt}${v.predict ? button('predict', 'Experimentar' + arrow, 'blueBtn') : level === 2 ? button('trial', middle && ['bag', 'split'].includes(r.mode) ? 'Comparar planos' : middle && r.mode === 'time' ? 'Mudar o dia' : 'Testar de novo', 'soft') : ''}</div>`
+      return `<div class="response ${v.predict ? 'prediction' : ''}">${opt}${v.predict ? button('predict', 'Experimentar' + arrow, 'blueBtn') : level === 2 ? button('trial', guided && ['bag', 'split'].includes(r.mode) ? 'Comparar planos' : guided && r.mode === 'time' ? 'Mudar o dia' : advanced ? (labs[id] ? 'Mudar valor' : 'Comparar pistas') : 'Testar de novo', 'soft') : ''}</div>`
     }
     const progress = pair()
       ? v.links.filter((i) => i >= 0).length
@@ -1927,11 +2533,16 @@ export function mountVila(element, host) {
     return `<div class="response">${pair() ? flag(progress + ' de 2', 'blue') : row(list(size(), (i) => '<i class="tick ' + (i < progress ? 'ok' : '') + '">' + (i < progress ? I.Check : i + 1) + '</i>'))}${task && !wasWrong ? small(task) : ''}${level === 2 && !v.history.length && !hidePrediction() ? button('predict', I.Lightbulb + (v.idea >= 0 ? 'Ideia · ' + r.opts[v.idea] : 'Quero prever'), 'yellow') : level === 2 && v.idea >= 0 ? flag('Minha ideia · ' + r.opts[v.idea], 'blue') : ''}</div>`
   }
   function ask() {
+    if (v.lab) return labs[id][3]
+    if (advanced && v.practice && r.cards)
+      return ready(v)
+        ? 'Reveja as pistas e volte à sua escolha.'
+        : 'Abra as duas comparações. O que mudou?'
     return v.practice && r.mode === 'time'
       ? 'Mude o dia do pagamento. Qual caixa serve agora?'
       : v.prove
         ? 'Qual pista explica sua resposta?'
-        : middle &&
+        : guided &&
             v.practice &&
             ready(v) &&
             ['bag', 'split'].includes(r.mode) &&
@@ -1947,7 +2558,7 @@ export function mountVila(element, host) {
     const possible = v.prove ? v.why >= 0 : pair() ? ready(v) : ready(v) && v.answer >= 0
     return `<section class="playing ${wasWrong ? 'wrong' : ''} ${v.predict ? 'predicting' : ''}">${guide(notice || ask(), notice ? 'zlook' : 'ztalk')}<div class="card toy">${table(v)}</div>
  <div class="tools">${notice ? button('ask', I.Volume2 + 'Missão', 'soft') : `<span class="tip">${I.MousePointerClick} ${v.practice ? 'Experimente sem perder a escolha.' : v.prove ? 'Mostre por quê.' : v.predict ? 'O palpite não vale ponto.' : ready(v) && v.idea >= 0 ? 'Sua ideia era ' + r.opts[v.idea] + '. E agora?' : pair() ? 'Toque ou arraste.' : ready(v) ? 'Escolha e confira.' : 'Toque nas figuras para testar.'}</span>`}
- ${button('fact', I.BookOpen + 'Descoberta', 'white')}${button('hint', I.Lightbulb + 'Pista', 'white')}${button('reset', I.RotateCcw + 'Reiniciar', 'white')}${button('help', I.Play + 'Ver como', 'white')}${v.practice || v.predict ? '' : button('check', I.Check + (middle && level === 2 && !v.prove ? 'Explicar' : 'Pronto!'), 'blueBtn primary', 'Conferir', possible ? '' : 'disabled')}</div></section>`
+ ${button('fact', I.BookOpen + 'Descoberta', 'white')}${button('hint', I.Lightbulb + 'Pista', 'white')}${button('reset', I.RotateCcw + 'Reiniciar', 'white')}${button('help', I.Play + 'Ver como', 'white')}${v.practice || v.predict ? '' : button('check', I.Check + (guided && level === 2 && !v.prove ? (advanced ? 'Conferir' : 'Explicar') : 'Pronto!'), 'blueBtn primary', 'Conferir', possible ? '' : 'disabled')}</div></section>`
   }
   function proofRow() {
     return (
@@ -1968,7 +2579,7 @@ export function mountVila(element, host) {
       '</div>'
     )
   }
-  function middleReceipt() {
+  function guidedReceipt() {
     if (pair())
       return row(
         ...g.terms.map((t, i) => col(art(g.art[i], 55), '<b>' + t + '</b>', small(g.labels[i]))),
@@ -1983,6 +2594,36 @@ export function mountVila(element, host) {
       )
     let pic = ''
     switch (r.mode) {
+      case 'notes':
+        pic = row(
+          ...r.p.map((p, i) =>
+            block(
+              'wallet',
+              i ? 'Depois' : 'Antes',
+              p.reduce((s, n) => s + n, 0),
+            ),
+          ),
+        )
+        break
+      case 'budget':
+        pic = row(
+          block('pig', 'Reserva', y),
+          block('wallet', 'Valor livre', x - y),
+          block('basket', 'Preço', z),
+        )
+        break
+      case 'kit':
+        pic = row(block('book', y ? 'Separados' : 'Livro', x + y), block('pencil', 'Kit', z))
+        break
+      case 'halves':
+        pic = row(
+          block('lia', 'Metade de ' + x, x / 2, 'ficha'),
+          block('leo', 'Metade de ' + y, y / 2, 'ficha'),
+        )
+        break
+      case 'factory':
+        pic = row(block('bread', x + ' pães', x * y), block('bread', z + ' pães', z * r.p[3]))
+        break
       case 'trade':
         pic = row(
           col(art('bread', 52), flag(level ? 'Pão aceito' : 'Pão recusado', level ? '' : 'warn')),
@@ -2044,8 +2685,8 @@ export function mountVila(element, host) {
         break
       case 'pack':
         pic = row(
-          block('apple', 'Banca A', Math.ceil(x / 2) * 6 + y),
-          block('apple', 'Banca B', x * 4),
+          block('apple', 'Banca A', Math.ceil(x / 2) * (advanced ? z : 6) + y),
+          block('apple', 'Banca B', x * (advanced ? r.p[3] : 4)),
         )
         break
       case 'power':
@@ -2093,7 +2734,7 @@ export function mountVila(element, host) {
   }
 
   function receipt() {
-    if (middle) return middleReceipt()
+    if (guided) return guidedReceipt()
     const [x, y, z, l] = r.p
     const block = (icon, t, num) =>
       col(art(icon, 43), small(t), typeof num === 'number' ? badge(num) : '<b>' + num + '</b>')
@@ -2289,7 +2930,7 @@ export function mountVila(element, host) {
       (field ? '' : header()) +
       (view === 'map' ? map() : view === 'intro' ? intro() : view === 'play' ? play() : win())
     if (field) {
-      if (!middle || level !== 2 || v.prove) root.querySelector('[data-a=check]')?.remove()
+      if (!guided || level !== 2 || v.prove) root.querySelector('[data-a=check]')?.remove()
       root.querySelector('[data-a=hint]')?.remove()
     }
     if (host.locked)
@@ -2300,9 +2941,15 @@ export function mountVila(element, host) {
       root.querySelectorAll('nav button').forEach((el) => {
         el.disabled = true
       })
-    if (view === 'play' && (v.predict || v.prove)) {
-      root.querySelector('.bench').inert = true
-      root.querySelector('[data-a=undo]').disabled = true
+    if (view === 'play' && (v.prove || v.predict || v.lab)) {
+      if (advanced)
+        root.querySelectorAll('.bench button').forEach((el) => {
+          el.disabled = true
+          el.style.opacity = 1
+        })
+      else root.querySelector('.bench').inert = true
+      const undo = root.querySelector('[data-a=undo]')
+      if (undo) undo.disabled = true
     }
     if (!top && focus)
       root.querySelector('[data-a="' + focus + '"]')?.focus({ preventScroll: true })
@@ -2353,10 +3000,17 @@ export function mountVila(element, host) {
               : notice || ask()
     let text = view === 'intro' && running && !panel && !force ? [t, demoTexts[demoType()][0]] : [t]
     if (view === 'play' && !panel && !notice) {
-      if (middle) {
+      if (guided) {
         if (force && !v.prove && !v.predict && !v.practice && g.story[level] !== t)
           text.unshift(g.story[level])
-        if (v.practice && r.mode === 'time') text.push(dayResult(v))
+        if (v.lab) {
+          if (force) text.push(...labReading())
+        } else if (advanced && v.practice && r.cards) {
+          if (force)
+            g.compare.forEach((c, i) => {
+              text.push(...c.slice(0, val(v, i) ? 3 : 2))
+            })
+        } else if (v.practice && r.mode === 'time') text.push(dayResult(v))
         else if (v.prove) text.push(...r.proof)
         else if (pair() && force)
           text.push(...g.terms, ...(v.flip ? [...g.labels].reverse() : g.labels))
@@ -2434,6 +3088,8 @@ export function mountVila(element, host) {
       }, delay)
   }
   function frame(n, auto = false) {
+    const last = demo
+    cancelFlights()
     demo = n
     running = auto && demo < 2
     const screen = (panel === 'demo' ? modal : root).querySelector('.tutorial')
@@ -2460,7 +3116,13 @@ export function mountVila(element, host) {
         { duration: 650, easing: 'ease-in-out' },
       )
     }
-    illustrate(next)
+    if (!advanced || n > last) illustrate(next)
+    else if (n < last && r.mode === 'notes' && n === last - 1)
+      fly(
+        next.querySelector('[data-drop=bill0] .pocket'),
+        next.querySelector('.billspace:nth-child(' + last + ')'),
+        bill(2),
+      )
     say(demoTexts[demoType()][demo])
     schedule()
   }
@@ -2491,7 +3153,7 @@ export function mountVila(element, host) {
     )
     animation.onfinish = () => token.remove()
   }
-  function middleMove(old, scope = root) {
+  function guidedMove(old, scope = root) {
     const get = (x) => scope.querySelector('.table ' + x)
     if (pair()) {
       const i = [0, 1].find((i) => v.links[i] >= 0 && old.links[i] !== v.links[i])
@@ -2505,6 +3167,12 @@ export function mountVila(element, host) {
     }
     const i = v.a === old.a ? 1 : 0
     const delta = val(v, i) - val(old, i)
+    if (r.mode === 'notes')
+      return fly(
+        get('[data-n="' + i + '"] .billspace:nth-child(' + val(v, i) + ')'),
+        get('[data-drop="bill' + i + '"] .pocket'),
+        bill(r.p[i][val(v, i) - 1]),
+      )
     if (r.mode === 'pack' && delta < 0) {
       const target = get('[data-n="' + i + '"]')
       return fly(
@@ -2525,6 +3193,26 @@ export function mountVila(element, host) {
   }
   function showMove(scope, i) {
     const get = (s) => scope.querySelector('.table ' + s)
+    if (r.mode === 'notes')
+      fly(
+        get('[data-n="0"] .billspace:nth-child(' + (i + 1) + ')'),
+        get('[data-drop=bill0] .pocket'),
+        bill(2),
+      )
+    if (r.mode === 'budget' && i && scope.querySelector('.flag.warn')) {
+      if (!matchMedia('(prefers-reduced-motion:reduce)').matches)
+        get('[data-n="1"]').animate(
+          [
+            { transform: 'translateX(0)' },
+            { transform: 'translateX(-8px)' },
+            { transform: 'translateX(6px)' },
+            { transform: 'none' },
+          ],
+          { duration: 440 },
+        )
+    } else if (r.mode === 'budget')
+      fly(get('.topline .amount'), get('[data-n="' + i + '"]'), art('coin', 43))
+
     if (['parts', 'discount'].includes(r.mode)) {
       const box =
         scope.querySelector('.bench .slip.used:last-of-type') ||
@@ -2572,13 +3260,14 @@ export function mountVila(element, host) {
     if (r.mode === 'ledger') {
       const a = get('[data-entry="' + i + '"]'),
         b = get('.topline .amount')
-      if (r.p[i + 1] > 0) fly(a, b, art('coin', 44))
-      else fly(b, a, art('coin', 44))
+      const value = scope === root || !advanced ? r.p[i + 1] : [2, 1][i]
+      if (value > 0) fly(a, b, art('coin', 44) + (value === 1 ? '' : '<b>× ' + value + '</b>'))
+      else if (value < 0) fly(b, a, art('coin', 44))
     }
     if (['income', 'offer'].includes(r.mode))
       fly(get('[data-n="' + i + '"]'), get('.topline .amount'), art('coin', 45))
   }
-  function middleIllustrate(screen) {
+  function guidedIllustrate(screen) {
     const get = (s) => screen.querySelector(s)
     if (demo === 2 && pair())
       fly(get('[data-a="pick:0"]'), get('.filled'), '<b>' + drills[area][0][1] + '</b>')
@@ -2592,7 +3281,7 @@ export function mountVila(element, host) {
   }
 
   function animateMove(old, scope = root) {
-    if (middle) return middleMove(old, scope)
+    if (guided) return guidedMove(old, scope)
     const get = (x) => scope.querySelector('.table ' + x)
     if (pair()) {
       const i = [0, 1].find((i) => v.links[i] >= 0 && old.links[i] !== v.links[i])
@@ -2625,7 +3314,7 @@ export function mountVila(element, host) {
     }
   }
   function illustrate(screen) {
-    if (middle) return middleIllustrate(screen)
+    if (guided) return guidedIllustrate(screen)
     const get = (s) => screen.querySelector(s)
     if (demo === 2 && pair()) fly(get('[data-a="pick:0"]'), get('.filled'), '<b>Cesta</b>')
     if (demo === 2 && ['split', 'pix', 'half', 'goal'].includes(r.mode))
@@ -2660,9 +3349,11 @@ export function mountVila(element, host) {
     remember()
     render()
     animateMove(copy)
-    if (middle) {
+    if (guided) {
       if (v.practice && ready(v) && ['bag', 'split'].includes(r.mode) && oldAsk !== ask())
         return announce(ask())
+      if (advanced && !ready(v) && !v.practice && details(copy)) return announce(details(copy))
+      if (advanced && r.cards && v.practice) return say(g.compare[v.a !== copy.a ? 0 : 1])
       if (r.mode === 'trade' && v.a && !v.b)
         announce(
           level
@@ -2704,6 +3395,7 @@ export function mountVila(element, host) {
     else if (r.mode === 'bag' && !ready(v) && v.a + v.b + v.c > 0) announce(bagTip(v))
   }
   function clearModal() {
+    cancelFlights()
     clearTimeout(timer)
     stop()
     panel = ''
@@ -2713,8 +3405,8 @@ export function mountVila(element, host) {
   }
   const helpText =
     () => `<h2>Para o adulto</h2><p>Explorador · 7 a 8 anos. São 44 missões em seis bairros. As moedas das histórias são de brincadeira. As estrelas mostram o que foi concluído.</p>
- ${view !== 'map' ? `<div class="note"><b>${g.source}</b><p>${g.skill}</p><p>${r.hint}</p></div>` : ''}
- <h3>Como acompanhar</h3><p>Peça à criança que mostre o que mudou. Se precisar, use as setas de “Ver como”. Quando aparecer “Quero prever”, convide a criança a comparar o palpite com o resultado. Nos casos com informações escondidas, deixe que investigue primeiro. ${middle ? 'Na terceira rodada, escolha uma resposta e uma pista para explicar. ' : ''}Um palpite diferente do resultado não tira estrelas.</p>
+ ${view !== 'map' ? `<div class="note"><b>${g.source}</b><p>${g.skill}</p>${advanced ? `<h3>Converse sobre a decisão</h3><p>${g.coach}</p>${button('coach', I.Volume2 + 'Ouvir a pergunta', 'white')}` : `<p>${r.hint}</p>`}</div>` : ''}
+ <h3>Como acompanhar</h3><p>Peça à criança que mostre o que mudou. Se precisar, use as setas de “Ver como”. Quando aparecer “Quero prever”, convide a criança a comparar o palpite com o resultado. Nos casos com informações escondidas, deixe que investigue primeiro. ${guided ? 'Na terceira rodada, escolha uma resposta e uma pista para explicar. ' : ''}${advanced ? 'Em “Mudar valor”, teste outros preços, quantidades ou saldos. Em “Comparar pistas”, revele dois casos lado a lado. ' : ''}Um palpite diferente do resultado não tira estrelas.</p>
  <h3>Termos novos</h3><p>Leia os cartões junto com a criança. Ela pode consultar o modelo e ouvir as pistas. Não é necessário decorar as siglas. Taxas e crescimentos são exemplos simplificados, sem recomendação de investimento.</p>
  <h3>Progresso</h3><p>As estrelas acompanham as rodadas conferidas pelo Sistema Zero. Ao sair pela seta, a tentativa fica guardada.</p>`
   function pop(name) {
@@ -2731,7 +3423,7 @@ export function mountVila(element, host) {
     }
     const content =
       name === 'fact'
-        ? `<h2>${g.title}</h2><div class="note">${middle ? '<div class="vocab">' + g.dictionary.map(([icon, label, desc], i) => button('vocab:' + i, art(icon, 50) + '<b>' + label + '</b><span>' + desc + '</span>' + I.Volume2, 'term', 'Ouvir ' + label + ', ' + desc, 'aria-pressed="false"')).join('') + '</div>' : row(art(g.icon, 92), art('zlook', 98))}<p>${g.fact}</p></div>${button('readFact', I.Volume2 + 'Ouvir', 'yellow')}`
+        ? `<h2>${g.title}</h2><div class="note">${guided ? '<div class="vocab">' + g.dictionary.map(([icon, label, desc], i) => button('vocab:' + i, art(icon, 50) + '<b>' + label + '</b><span>' + desc + '</span>' + I.Volume2, 'term', 'Ouvir ' + label + ', ' + desc, 'aria-pressed="false"')).join('') + '</div>' : row(art(g.icon, 92), art('zlook', 98))}<p>${g.fact}</p></div>${button('readFact', I.Volume2 + 'Ouvir', 'yellow')}`
         : name === 'adult'
           ? helpText()
           : name === 'demo'
@@ -2740,7 +3432,7 @@ export function mountVila(element, host) {
               ? `<h2>Todas as missões</h2><p>${prefs.won.length} de 132 estrelas</p><input type="search" id="filter" aria-label="Buscar missão" placeholder="Buscar missão ou assunto">${filters()}<div id="results">${results('')}</div>`
               : ''
     modal.className = name
-    modal.innerHTML = `<div class="pophead">${middle && name === 'demo' ? button('hear', I.Volume2 + 'Ouvir o passo', 'yellow') : ''}${button('close', I.X + (name === 'demo' ? 'Voltar ao jogo' : 'Fechar'), 'soft')}</div>${content}`
+    modal.innerHTML = `<div class="pophead">${guided && name === 'demo' ? button('hear', I.Volume2 + 'Ouvir o passo', 'yellow') : ''}${button('close', I.X + (name === 'demo' ? 'Voltar ao jogo' : 'Fechar'), 'soft')}</div>${content}`
     modal.setAttribute('aria-label', modal.querySelector('h2')?.textContent || 'Ajuda')
     if (!modal.open) modal.showModal()
     else modal.querySelector('button')?.focus()
@@ -2879,6 +3571,7 @@ export function mountVila(element, host) {
       return say(g.dictionary[i].slice(1), true)
     }
 
+    if (cmd === 'coach') return say(g.coach, true)
     if (cmd === 'readFact') return say(g.fact, true)
     if (['adult', 'all', 'fact'].includes(cmd)) return pop(cmd)
     if (cmd === 'close') {
@@ -2898,7 +3591,7 @@ export function mountVila(element, host) {
     if (cmd === 'page') {
       pageNo += i
       render()
-      if (middle && innerWidth <= 600)
+      if (guided && innerWidth <= 600)
         $('#side').scrollIntoView({ block: 'nearest', behavior: 'instant' })
       if (!scope.activeElement)
         root.querySelector('.missions button')?.focus({ preventScroll: true })
@@ -2969,12 +3662,15 @@ export function mountVila(element, host) {
       host.onHint?.(level)
       changed()
       notify(
-        v.practice && r.mode === 'time'
-          ? 'Observe se a caixa abre a tempo e se as moedas bastam.'
-          : v.prove
-            ? feedback()
-            : clue(),
+        v.lab
+          ? labs[id][3]
+          : v.practice && r.mode === 'time'
+            ? 'Observe se a caixa abre a tempo e se as moedas bastam.'
+            : v.prove
+              ? feedback()
+              : clue(),
       )
+      if (advanced) return visualHint()
       const target =
         $('.table .choice')?.parentNode ||
         (pair()
@@ -2995,10 +3691,11 @@ export function mountVila(element, host) {
       return
     }
     if (cmd === 'reset') {
-      if (v.practice) {
+      if (v.lab) experiment()
+      else if (v.practice) {
         v = fresh()
         v.practice = true
-        if (middle && r.mode === 'time') {
+        if (guided && r.mode === 'time') {
           v.day = r.p[0]
           v.a = v.b = 1
         }
@@ -3043,16 +3740,28 @@ export function mountVila(element, host) {
       return announce(dayResult(v))
     }
 
+    if (cmd === 'tune' && v.lab) {
+      experiment(i)
+      notice = ''
+      wasWrong = false
+      render()
+      say(labReading())
+      return
+    }
     if (cmd === 'trial') {
-      if (!v.practice) {
+      if (!v.practice && advanced && labs[id]) {
+        snapshot = v
+        experiment()
+      } else if (!v.practice) {
         snapshot = v
         v = fresh()
         v.practice = true
-        if (middle && r.mode === 'time') {
+        if (guided && r.mode === 'time') {
           v.day = r.p[0]
           v.a = v.b = 1
         }
       } else {
+        if (advanced) r = g.rounds[level]
         v = snapshot
         snapshot = null
       }
@@ -3091,6 +3800,8 @@ export function mountVila(element, host) {
     }
     if (cmd === 'undo') {
       const last = v.history.pop()
+      if (!last) return
+      const side = v.a === last.a ? 1 : 0
       if (last) Object.assign(v, last)
       v.answer = -1
       selected = -1
@@ -3098,6 +3809,15 @@ export function mountVila(element, host) {
       wasWrong = false
       remember()
       render()
+      if (r.mode === 'notes') {
+        fly(
+          $('[data-drop="bill' + side + '"] .pocket'),
+          $('[data-n="' + side + '"] .billspace:nth-child(' + (val(v, side) + 1) + ')'),
+          bill(r.p[side][val(v, side)]),
+        )
+        return announce('A nota voltou para fora da carteira.')
+      }
+
       return readAloud()
     }
     if (cmd === 'select' && r.mode === 'proof') {
@@ -3122,12 +3842,13 @@ export function mountVila(element, host) {
       else say('Agora escolha o destino.')
       return
     }
+    if (v.lab && ['act', 'remove'].includes(cmd)) return
     if (cmd === 'act') {
       if (r.mode === 'time' && v.practice) return announce(dayResult(v))
       if (r.cards && val(v, i)) {
         selected = -1
         render()
-        return say(r.cards[i].slice(1))
+        return say(advanced && v.practice ? g.compare[i] : r.cards[i].slice(1))
       }
 
       if (pair()) {
@@ -3150,7 +3871,7 @@ export function mountVila(element, host) {
         if (v[k]) v[k]--
       })
     if (cmd === 'check' && !v.predict && !v.practice) {
-      if (middle && level === 2 && !v.prove) {
+      if (guided && level === 2 && !v.prove) {
         v.prove = true
         v.why = -1
         notice = ''
@@ -3169,7 +3890,7 @@ export function mountVila(element, host) {
     dirty = false
     if (!reply.passed) {
       prefs.won = prefs.won.filter((star) => star !== key())
-      if (middle && v.prove && !reply.retryReason) {
+      if (guided && v.prove && !reply.retryReason) {
         v.prove = false
         v.why = -1
         remember()
@@ -3203,7 +3924,8 @@ export function mountVila(element, host) {
     if (e.button !== 0 || !e.isPrimary) return
     suppress = false
     const el = e.target.closest('[data-drag]')
-    if (!el || busy || host.locked || view !== 'play' || panel || v.predict || v.prove) return
+    if (!el || busy || host.locked || view !== 'play' || panel || v.predict || v.prove || v.lab)
+      return
     el.setPointerCapture(e.pointerId)
     drag = { el, x: e.clientX, y: e.clientY }
   })
@@ -3217,6 +3939,11 @@ export function mountVila(element, host) {
       ghost.tabIndex = -1
       if (drag.el.dataset.drag === 'source' && ['split', 'half', 'goal'].includes(r.mode))
         ghost.innerHTML = art('coin', 48) + (r.mode === 'goal' ? '<b>× ' + r.p[2] + '</b>' : '')
+      if (drag.el.dataset.drag.startsWith('note')) {
+        const side = Number(drag.el.dataset.drag.slice(-1))
+        ghost.innerHTML = bill(r.p[side][val(v, side)])
+        ghost.classList.add('noteGhost')
+      }
       scope.append(ghost)
       drag.ghost = ghost
     }
@@ -3232,6 +3959,7 @@ export function mountVila(element, host) {
     }
   })
   function canDrop(src, dest) {
+    if (src.startsWith('note')) return dest === 'bill' + src.slice(-1)
     return (
       (src === 'money' && dest === 'pay') ||
       (src === 'bid' && dest === 'leo') ||
@@ -3253,6 +3981,10 @@ export function mountVila(element, host) {
     if (e.type === 'pointercancel') return
     const dest = scope.elementFromPoint(e.clientX, e.clientY)?.closest('[data-drop]')?.dataset.drop,
       src = d.el.dataset.drag
+    if (src.startsWith('note') && dest?.startsWith('bill') && root.contains(d.el) && !panel)
+      return canDrop(src, dest)
+        ? action(d.el.dataset.a)
+        : notify('Essa nota pertence à outra carteira.', true)
     if (!dest || !canDrop(src, dest) || !root.contains(d.el) || panel) return
     if ((src === 'money' && dest === 'pay') || (src === 'bid' && dest === 'leo'))
       action(d.el.dataset.a)

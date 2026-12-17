@@ -35,3 +35,5 @@ A [Vila das Moedas](../../explorador/educacao-financeira/README.md) usa um manif
 ## Limites de evidência
 
 As contagens de passos não equivalem a questões independentes. Conferência de cálculo e renderização não comprova aprendizagem, nem promete acerto integral em prova futura. O registro remoto e o teste de interface são evidências distintas da validade dos arquivos. Os Anos Iniciais mantêm explicitada a diferença entre a estrutura oficial confirmada e o detalhamento adaptado.
+
+No Explorador avançado, o arquivo vigente é [educacao-financeira-explorador-avancado-jogos-03.biblioteca.json](../../explorador/educacao-financeira/nativo/educacao-financeira-explorador-avancado-jogos-03.biblioteca.json). Selecione somente esse caminho para atualizar o nível. As partes 01 e 02 permanecem como fontes históricas do gerador. Confira as 44 chaves antes de importar, resolva divergências editoriais e verifique as revisões ativas após a publicação. No Kids, confira a soma das notas, o retorno de “Mudar valor”, os três planos válidos e a comparação de pistas sobre o pedido de código.

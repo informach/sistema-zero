@@ -18,7 +18,11 @@ import { EXPLORADOR_BASICO_ACTIVITIES } from '@sistemazero/core/activity-games/c
 import { EXPLORADOR_INTERMEDIARIO_ACTIVITIES } from '@sistemazero/core/activity-games/catalog-explorador-intermediario'
 import { FAISCA_FINANCAS_BASICO_ACTIVITIES } from '@sistemazero/core/activity-games/catalog-financas'
 import { PLANOS_FINANCEIROS } from '@sistemazero/core/activity-games/catalog-planejamento'
-import { VILA_JOGOS, VILA_JOGOS_INTERMEDIARIO } from '@sistemazero/core/activity-games/catalog-vila'
+import {
+  VILA_JOGOS,
+  VILA_JOGOS_AVANCADO,
+  VILA_JOGOS_INTERMEDIARIO,
+} from '@sistemazero/core/activity-games/catalog-vila'
 import { evaluateFaiscaGame } from '@sistemazero/core/activity-games/evaluate'
 import {
   ACTIVITY_INTERACTION_VERSION,
@@ -116,7 +120,7 @@ const ROUNDS = FAISCA_BASICO_ACTIVITIES.flatMap((activity) =>
   })),
 )
 /** As rodadas da Educação financeira (chave `ef-jogo-rodada`): moedinhas, preços e escolhas. */
-const VILA_CATALOGUE = [...VILA_JOGOS, ...VILA_JOGOS_INTERMEDIARIO]
+const VILA_CATALOGUE = [...VILA_JOGOS, ...VILA_JOGOS_INTERMEDIARIO, ...VILA_JOGOS_AVANCADO]
 const VILA_ROUNDS = VILA_CATALOGUE.flatMap((activity) =>
   activity.rounds.map((round, index) => ({
     key: 'vila-' + (round.config.tier ?? 'basico') + '-' + activity.number + '-' + index,
@@ -348,7 +352,11 @@ export function ActivityFaiscaGameEditor({ id, value, disabled, onChange }: Prop
               key={game.key}
               label={
                 'Educação financeira · Explorador · ' +
-                (game.rounds[0]?.config.tier ? 'Intermediário' : 'Básico') +
+                (game.rounds[0]?.config.tier === 'avancado'
+                  ? 'Avançado'
+                  : game.rounds[0]?.config.tier
+                    ? 'Intermediário'
+                    : 'Básico') +
                 ' · ' +
                 game.title
               }
@@ -403,7 +411,9 @@ export function ActivityFaiscaGameEditor({ id, value, disabled, onChange }: Prop
           <code>
             {config.mechanic === 'vila'
               ? config.tier
-                ? 'core/src/activity-games/vila-intermediario.json'
+                ? config.tier === 'avancado'
+                  ? 'core/src/activity-games/vila-avancado.json'
+                  : 'core/src/activity-games/vila-intermediario.json'
                 : 'core/src/activity-games/vila-cenas.json'
               : config.mechanic === 'decisoes'
                 ? 'core/src/activity-games/catalog-decisoes.ts'
