@@ -4,7 +4,7 @@ import { fileURLToPath, pathToFileURL } from 'node:url'
 import { runFamiliaComponentBrowser } from './fixtures/familia-component-browser.mjs'
 
 // A página da criança da Mesa da família (lote 3), com o CSS e as fontes reais, a 1440 e a 390 px:
-// as quatro abas (Semana, Limites e aparelhos, Autorizações, Perfil) e os três diálogos (entregar
+// as cinco abas (Semana, Limites, Autorizações, Criações e Perfil) e os três diálogos (entregar
 // o aparelho, o pedido do Mural e autorizar um aparelho). Confere o cabeçalho na cor da faixa, a
 // aba aberta marcada, o número de autorizações esperando, que nada da aba fechada é lido no
 // navegador e a página sem rolagem para o lado a 390. As fotos ficam em
@@ -149,7 +149,7 @@ await runFamiliaComponentBrowser(
         }
         await cabecalhoNaCorDaFaixa(page, onde)
         const abas = page.getByRole('navigation', { name: 'Partes da página de Theo' })
-        assert.equal(await abas.getByRole('link').count(), 4, `${onde}: quatro abas`)
+        assert.equal(await abas.getByRole('link').count(), 5, `${onde}: cinco abas`)
         // O número da aba Autorizações, com o texto para o leitor de tela.
         await abas.getByRole('link', { name: /Autorizações 1 esperando sua decisão/ }).waitFor()
         return abas
@@ -258,6 +258,27 @@ await runFamiliaComponentBrowser(
       await page.getByText('Aguardando sua decisão').first().waitFor()
       await page.getByText('Rafael').first().waitFor()
       await foto('autorizacoes', onde)
+
+      // Criações.
+      onde = `criações a ${largura}`
+      abas = await abrir('?aba=criacoes', onde)
+      assert.equal(
+        await abas.getByRole('link', { name: 'Criações' }).getAttribute('aria-current'),
+        'page',
+      )
+      for (const nome of [
+        'Desenhos do Pinta',
+        'Criações do Molda',
+        'Trazer arquivo para a criança',
+        'Tamanho da folha nova',
+      ])
+        await page.getByRole('heading', { name: nome }).waitFor()
+      assert.equal(await page.locator('input[type=file]').count(), 2)
+      assert.deepEqual(
+        pedidos.filter((p) => p.includes(`/children/${THEO}/`)),
+        [],
+      )
+      await foto('criacoes', onde)
 
       // Perfil.
       onde = `perfil a ${largura}`
