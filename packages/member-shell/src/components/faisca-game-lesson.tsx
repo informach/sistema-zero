@@ -173,7 +173,7 @@ export function FaiscaGameMomentos({
         >
           <span>
             <strong className="mr-2">No vídeo:</strong>
-            {momento.rever}
+            {momento.rever.replace(/^\s*No vídeo:\s*/i, '')}
           </span>
           <ZappyOuvirButton textos={[momento.rever]} compacto />
         </div>
