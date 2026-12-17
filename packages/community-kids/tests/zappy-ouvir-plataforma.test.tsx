@@ -10,7 +10,7 @@ import { act, cleanup, fireEvent, render, screen, waitFor } from '@testing-libra
  * ⭐⭐ A voz do Zappy no "Ouvir" da PLATAFORMA (11/12/2026): o botão sem MP3 no dicionário pergunta
  * à rota `POST /api/voz-zappy/falas` e toca o que ela devolver. A régua que estes testes guardam é
  * a de `docs/voz-do-zappy.md`: a fala inteira numa voz só — o Zappy quando TODOS os trechos têm
- * MP3, o navegador quando não — e nunca metade em cada voz.
+ * MP3, a legenda quando falta algum — e nunca metade em cada voz.
  */
 
 /** O `<audio>` do hook: registra o que tocou e nunca toca de verdade (happy-dom não toca mídia). */

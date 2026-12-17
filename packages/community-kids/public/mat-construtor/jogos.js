@@ -1794,6 +1794,8 @@ window.addEventListener('message', (event) => {
   if (event.source !== parent || port || !event.ports[0]) return
   port = event.ports[0]
   const { progress, completed, stored } = event.data
+  narracao = event.data.narracao === true
+  get('audio').hidden = !narracao
   canSave = stored
   for (const id of event.data.labs ?? []) activeLabs.add(id)
   if (progress?.cases && progress.last) Object.assign(book, progress)

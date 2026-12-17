@@ -346,7 +346,7 @@ export async function connect(library: string, items: readonly Item[], signal: A
   const labs = new Map<number, string>()
   cases.forEach((c, index) => {
     if (c.tipo !== 'lab') return
-    const item = byTitle.get(c.atividade)
+    const item = catalog.get(keys[index] ?? '')
     const id = item && opened.get(item.activityId)
     if (id) labs.set(index, id)
   })

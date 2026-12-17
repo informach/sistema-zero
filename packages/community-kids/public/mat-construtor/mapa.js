@@ -1358,6 +1358,7 @@ const games = [
 const get = (k) => document.getElementById(k)
 const activeLabs = new Set()
 const book = { cases: {}, last: {}, recent: null }
+let narracao = false
 let canSave = true,
   port
 function send(message) {
@@ -1416,7 +1417,7 @@ function initial() {
   return b
 }
 function enter(g = 0, r = 0, v = 0, testing = false, resume = false) {
-  window.speechSynthesis?.cancel()
+  if (narracao) send({ type: 'stopNarration' })
   if (!get('trail').hidden) {
     mapY = get('trail').scrollTop
     get('trail').hidden = true
@@ -1513,19 +1514,17 @@ const islands = [
 ]
 let mapY = 0
 function readMap() {
-  if (!window.speechSynthesis) return
-  speechSynthesis.cancel()
-  const u = new SpeechSynthesisUtterance(
-    'Matemática. Construtor. Básico. ' +
+  if (!narracao) return
+  send({
+    type: 'narrate',
+    text:
+      'Matemática. Construtor. Básico. ' +
       get('goMap').innerText +
       '. Ou escolha uma das vinte e cinco atividades.',
-  )
-  u.lang = 'pt-BR'
-  u.rate = 0.92
-  speechSynthesis.speak(u)
+  })
 }
 function menu() {
-  window.speechSynthesis?.cancel()
+  if (narracao) send({ type: 'stopNarration' })
   if (library.open) library.close()
   const home = get('trail'),
     recent = book.recent?.[0]
@@ -1541,7 +1540,7 @@ function menu() {
   home.innerHTML = `<div class="mapTop"><div><strong>Matemática · Construtor · Básico</strong><h1>Mapa de atividades</h1></div>
  <button id="goMap" onclick="resumeGame(${focus})"><img src="${pics[next < 0 ? 2 : 1]}" alt=""><span>${next < 0 ? '75 estrelas!' : action + ' · ' + (focus + 1)}<br><b>${games[focus][0]}</b></span>➜</button>
  <div class="score" aria-label="${total} de 75 estrelas"><span>★</span> ${total} / 75</div>
- <button class="mapAudio" onclick="readMap()" aria-label="Ouvir" ${window.speechSynthesis ? '' : 'hidden'}>${get('audio').innerHTML}</button></div>
+ <button class="mapAudio" onclick="readMap()" aria-label="Ouvir" ${narracao ? '' : 'hidden'}>${get('audio').innerHTML}</button></div>
  <div class="isles">${islands
    .map(
      (
@@ -1569,7 +1568,7 @@ function downloadLink() {
   return ''
 }
 function adult() {
-  window.speechSynthesis?.cancel()
+  if (narracao) send({ type: 'stopNarration' })
   const [title, a, b, c] = games[game]
   const count = [...a, ...b, ...c].filter(complete).length
   library.className = 'adult'
@@ -1648,30 +1647,22 @@ function repeatQ() {
   bulb.setAttribute('aria-pressed', 'false')
 }
 function speak(brief = false) {
-  if (!window.speechSynthesis)
-    return msg('A leitura em voz alta não está disponível neste navegador.')
-  speechSynthesis.cancel()
+  if (!narracao) return
   const words = [normal, hint, feedback].filter((el) => !el.hidden).map((el) => el.innerText)
   if (!brief && !won)
     words.push(
       instruction.innerText,
       ...Array.from(answer.children, (b) => b.innerText.replace(/\n/g, ' ')),
     )
-  const u = new SpeechSynthesisUtterance(
-    words
+  send({
+    type: 'narrate',
+    text: words
       .join('. ')
       .replace(/×/g, ' vezes ')
       .replace(/□/g, ' espaço em branco ')
       .replace(/÷/g, ' dividido por ')
       .replace(/¼/g, ' um quarto '),
-  )
-  u.lang = 'pt-BR'
-  u.rate = 0.92
-  u.onerror = (e) => {
-    if (!['canceled', 'interrupted'].includes(e.error))
-      msg('O navegador não encontrou uma voz disponível.')
-  }
-  speechSynthesis.speak(u)
+  })
 }
 function selectAnswer(j) {
   if (cardMode) choice = j

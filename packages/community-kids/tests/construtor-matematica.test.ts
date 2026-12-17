@@ -10,6 +10,7 @@ import {
   parseActivityManifestJson,
 } from '@sistemazero/core/activity-manifests'
 import cases from '../src/components/kids/construtor/matematica/casos.json'
+import intermediate from '../src/components/kids/construtor/matematica/intermediario.json'
 import {
   answerState,
   connect,
@@ -210,6 +211,19 @@ test('ao reabrir o mapa, só o laboratório individual ativo da biblioteca volta
       { ...card, libraryId: ids.activity },
     ]
     expect((await load()).labs.size).toBe(0)
+
+    // Há quatro laboratórios com título igual. Só o ID da tentativa pessoal vale.
+    const titles = new Map(intermediate.map((c) => [c.id, c.atividade]))
+    const items = Array.from(titles, ([activityId, title]) => ({
+      activityId,
+      title,
+    })) as ActivityCataloguePage['items']
+    for (const index of [284, 285, 286, 288]) {
+      const entry = intermediate[index]!
+      attempts = [{ ...card, activityTitle: entry.atividade, activityId: entry.id }]
+      const session = await connect(ids.library, items, new AbortController().signal)
+      expect([...session.labs]).toEqual([[index, ids.attempt]])
+    }
   } finally {
     globalThis.fetch = before
   }
