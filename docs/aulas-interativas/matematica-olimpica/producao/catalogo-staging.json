@@ -828,11 +828,9 @@
       "profile": "explorador",
       "kind": "bibliotecas",
       "files": [
-        "docs/aulas-interativas/explorador/matematica-olimpica/bibliotecas/importacao/matematica-explorador-intermediario-01.json",
-        "docs/aulas-interativas/explorador/matematica-olimpica/bibliotecas/importacao/matematica-explorador-intermediario-02.json",
-        "docs/aulas-interativas/explorador/matematica-olimpica/bibliotecas/importacao/matematica-explorador-intermediario-03.json"
+        "docs/aulas-interativas/explorador/matematica-olimpica/bibliotecas/importacao/matematica-explorador-intermediario-04.json"
       ],
-      "items": 98
+      "items": 18
     },
     {
       "slug": "avaliacao-canguru-p-explorador",

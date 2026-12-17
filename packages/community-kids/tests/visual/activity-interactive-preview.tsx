@@ -25,11 +25,13 @@ const FINANCAS_AVANCADO = '9d000000-0000-4000-8000-000000000006'
 const FINANCAS_INTERMEDIARIO = '9d000000-0000-4000-8000-000000000005'
 const AVANCADO = '9d000000-0000-4000-8000-000000000003'
 const EXPLORADOR = '9d000000-0000-4000-8000-000000000004'
+const EXPLORADOR_INTERMEDIARIO = '9d000000-0000-4000-8000-000000000007'
 
 /**
  * A abertura de um jogo (`?tela=abertura&jogo=N`) e a página do mapa da biblioteca
  * (`?tela=trilha[&nivel=intermediario|avancado][&feitas=N]`): N paradas feitas e a seguinte com 1 rodada.
- * O Explorador Básico: `&perfil=explorador` (sem `feitas`, a expedição começa do zero, como no canvas).
+ * O Explorador: `&perfil=explorador` (Básico) ou `&perfil=explorador&nivel=intermediario` (sem
+ * `feitas`, a expedição começa do zero, como nos canvas).
  */
 function FaiscaTela({ tela }: { tela: string }) {
   const [data, setData] = useState<{
@@ -50,7 +52,9 @@ function FaiscaTela({ tela }: { tela: string }) {
     const quantas = Number(params.get('feitas') ?? (explorador ? 0 : 2))
     const nivel = params.get('nivel')
     const libraryId = explorador
-      ? EXPLORADOR
+      ? nivel === 'intermediario'
+        ? EXPLORADOR_INTERMEDIARIO
+        : EXPLORADOR
       : nivel === 'financas-basico'
         ? FINANCAS_BASICO
         : nivel === 'financas-avancado'
@@ -88,6 +92,10 @@ function FaiscaTela({ tela }: { tela: string }) {
             {
               libraryId: FINANCAS_INTERMEDIARIO,
               title: 'Educação financeira · Faísca · Intermediário',
+            },
+            {
+              libraryId: EXPLORADOR_INTERMEDIARIO,
+              title: 'Matemática · Explorador · Intermediário',
             },
           ],
           attempts: feitas,

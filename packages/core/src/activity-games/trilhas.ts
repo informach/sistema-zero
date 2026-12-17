@@ -1,6 +1,10 @@
 import { FAISCA_AVANCADO_ISLANDS, FAISCA_AVANCADO_STOPS } from './avancado'
 import { FAISCA_BASICO_ISLANDS, FAISCA_BASICO_STOPS } from './basico'
 import { EXPLORADOR_BASICO_ISLANDS, EXPLORADOR_BASICO_STOPS } from './explorador-basico'
+import {
+  EXPLORADOR_INTERMEDIARIO_ISLANDS,
+  EXPLORADOR_INTERMEDIARIO_STOPS,
+} from './explorador-intermediario'
 import { FAISCA_FINANCAS_BASICO_ISLANDS, FAISCA_FINANCAS_BASICO_STOPS } from './financas'
 import { PARADAS_AVANCADAS } from './financas-avancado'
 import { PARADAS_FINANCEIRAS } from './financas-intermediario'
@@ -68,5 +72,11 @@ export const FAISCA_TRAILS: readonly FaiscaTrail[] = [
     level: 'financas-avancado',
     islands: FAISCA_FINANCAS_BASICO_ISLANDS,
     stops: PARADAS_AVANCADAS,
+  },
+  {
+    perfil: 'explorador',
+    level: 'intermediario',
+    islands: EXPLORADOR_INTERMEDIARIO_ISLANDS,
+    stops: EXPLORADOR_INTERMEDIARIO_STOPS,
   },
 ]

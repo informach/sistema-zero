@@ -450,7 +450,8 @@ abas `?aba=` do Aprender, a `EditorialTrackPage`, o `ProximoPasso` e a lista de 
   (`SaveCourseButton variant="capa"`, irmão do link: botão dentro de link não vale), o título e
   "com <quem apresenta>" sobre o escuro de baixo (o degradê só com a imagem; sem ela, o `::before`
   do Tailwind sem `absolute` vira item do flex e empurra a pílula). 7:6 no computador, 16:10 no
-  celular. "Na sua lista" saiu da linha: o marcador cheio diz.
+  celular. "Na sua lista" saiu da linha: o marcador cheio diz. O desenho mora na `CapaCheia`
+  (`components/familia/capa-cheia.tsx`), que as capas do Início também usam.
 - **Curso:** a dúvida vai por `POST .../course-help` (`{body, requestId}`; o mesmo `requestId` até
   dar certo) e termina em "Ver em Recados". A avaliação usa `CourseRatingFlow trigger="quiet"`.
   "Na minha lista" some quando a lista falhou.
@@ -579,6 +580,12 @@ Pranchas `Inicio*` em `docs/propostas/familia-mesa-2026-12-15/telas/`; registro 
   viram itens flex): embrulhe o texto num `<span>`. `sr-only` (absoluto) dentro de um item de faixa
   com `overflow-x:auto` escapa e abre rolagem lateral se nenhum ancestral dentro da faixa for
   `relative`. Itens de grade com faixa que rola precisam de `min-w-0`.
+- **Capas de curso (17/12/2026, pedido da dona):** "Para você", "Escolha o seu próximo curso" e
+  "Minha lista" usam a `CapaCheia` (`components/familia/capa-cheia.tsx`), a mesma do "Cursos para
+  você" do Aprender: a ilustração no cartão inteiro, "N aulas" na pílula, o título embaixo e o
+  marcador da lista por cima (`home/marcador-da-capa.tsx`, a ilha cliente com o
+  `SaveCourseButton variant="capa"`; por isso `CapaDeCurso` tem `courseSlug`). "Na sua lista" e
+  "Salvo na sua lista" escritos saíram: o marcador cheio diz. A faixa que rola no celular continua.
 - **Prova de navegador:** `tests/mesa-inicio-browser.mjs` (fixture
   `tests/fixtures/mesa-inicio-browser.tsx`, CSS e fontes reais) passa as nove variações a 1440 e
   390 px e fotografa cada uma ao lado da prancha em `.cache/familia-mesa/inicio/`. A de só escola do

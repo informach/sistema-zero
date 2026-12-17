@@ -1,4 +1,9 @@
 import type { ExploradorLogica } from './base'
+import { I1_CONFIGS, I1_LOGICA, I1_MECHANICS, I1_PLAYS, I1_SOLUTIONS } from './i1'
+import { I2_CONFIGS, I2_LOGICA, I2_MECHANICS, I2_PLAYS, I2_SOLUTIONS } from './i2'
+import { I3_CONFIGS, I3_LOGICA, I3_MECHANICS, I3_PLAYS, I3_SOLUTIONS } from './i3'
+import { I4_CONFIGS, I4_LOGICA, I4_MECHANICS, I4_PLAYS, I4_SOLUTIONS } from './i4'
+import { I5_CONFIGS, I5_LOGICA, I5_MECHANICS, I5_PLAYS, I5_SOLUTIONS } from './i5'
 import { M1_CONFIGS, M1_LOGICA, M1_MECHANICS, M1_PLAYS, M1_SOLUTIONS } from './m1'
 import { M2_CONFIGS, M2_LOGICA, M2_MECHANICS, M2_PLAYS, M2_SOLUTIONS } from './m2'
 import { M3_CONFIGS, M3_LOGICA, M3_MECHANICS, M3_PLAYS, M3_SOLUTIONS } from './m3'
@@ -6,7 +11,7 @@ import { M4_CONFIGS, M4_LOGICA, M4_MECHANICS, M4_PLAYS, M4_SOLUTIONS } from './m
 import { M5_CONFIGS, M5_LOGICA, M5_MECHANICS, M5_PLAYS, M5_SOLUTIONS } from './m5'
 
 /**
- * As mecânicas do Explorador, juntas. `../schemas` espalha estas listas nas uniões do motor;
+ * As mecânicas do Explorador (Básico `m1…m5`, Intermediário `i1…i5`), juntas. `../schemas` espalha estas listas nas uniões do motor;
  * `../evaluate`, `../decides` e as funções de estado chamam a lógica por nome.
  */
 export const EXPLORADOR_MECHANICS = [
@@ -15,6 +20,11 @@ export const EXPLORADOR_MECHANICS = [
   ...M3_MECHANICS,
   ...M4_MECHANICS,
   ...M5_MECHANICS,
+  ...I1_MECHANICS,
+  ...I2_MECHANICS,
+  ...I3_MECHANICS,
+  ...I4_MECHANICS,
+  ...I5_MECHANICS,
 ] as const
 export type ExploradorMechanic = (typeof EXPLORADOR_MECHANICS)[number]
 
@@ -24,6 +34,11 @@ export const EXPLORADOR_CONFIGS = [
   ...M3_CONFIGS,
   ...M4_CONFIGS,
   ...M5_CONFIGS,
+  ...I1_CONFIGS,
+  ...I2_CONFIGS,
+  ...I3_CONFIGS,
+  ...I4_CONFIGS,
+  ...I5_CONFIGS,
 ] as const
 export const EXPLORADOR_PLAYS = [
   ...M1_PLAYS,
@@ -31,6 +46,11 @@ export const EXPLORADOR_PLAYS = [
   ...M3_PLAYS,
   ...M4_PLAYS,
   ...M5_PLAYS,
+  ...I1_PLAYS,
+  ...I2_PLAYS,
+  ...I3_PLAYS,
+  ...I4_PLAYS,
+  ...I5_PLAYS,
 ] as const
 export const EXPLORADOR_SOLUTIONS = [
   ...M1_SOLUTIONS,
@@ -38,12 +58,28 @@ export const EXPLORADOR_SOLUTIONS = [
   ...M3_SOLUTIONS,
   ...M4_SOLUTIONS,
   ...M5_SOLUTIONS,
+  ...I1_SOLUTIONS,
+  ...I2_SOLUTIONS,
+  ...I3_SOLUTIONS,
+  ...I4_SOLUTIONS,
+  ...I5_SOLUTIONS,
 ] as const
 
 /** A lógica de cada mecânica, pelo nome (tipada larga: quem chama já separou a mecânica). */
 export const EXPLORADOR_LOGICA: Readonly<
   Record<ExploradorMechanic, ExploradorLogica<unknown, unknown, unknown>>
-> = { ...M1_LOGICA, ...M2_LOGICA, ...M3_LOGICA, ...M4_LOGICA, ...M5_LOGICA }
+> = {
+  ...M1_LOGICA,
+  ...M2_LOGICA,
+  ...M3_LOGICA,
+  ...M4_LOGICA,
+  ...M5_LOGICA,
+  ...I1_LOGICA,
+  ...I2_LOGICA,
+  ...I3_LOGICA,
+  ...I4_LOGICA,
+  ...I5_LOGICA,
+}
 
 export function isExploradorMechanic(mechanic: string): mechanic is ExploradorMechanic {
   return NOMES.includes(mechanic)

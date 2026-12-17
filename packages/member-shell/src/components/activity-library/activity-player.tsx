@@ -6,6 +6,7 @@ import {
   type ActivityStage,
   PARTICIPATION_STATEMENT_MAX,
 } from '@sistemazero/core/activity-attempts'
+import { isExploradorGame } from '@sistemazero/core/activity-games'
 import {
   ACTIVITY_FORMAT_LABELS,
   ACTIVITY_REFLECTION_STATEMENT_MAX,
@@ -380,6 +381,15 @@ export function ActivityPlayer({
       (item) =>
         item.workspace.kind === 'interactive' && item.workspace.interaction.kind === 'faisca_game',
     )
+  /** Jogos do Explorador: no celular, os alvos da barra ficam com 56 px (os canvas do Explorador). */
+  const explorador =
+    gameMode &&
+    view.content.steps.every(
+      (item) =>
+        item.workspace.kind === 'interactive' &&
+        item.workspace.interaction.kind === 'faisca_game' &&
+        isExploradorGame(item.workspace.interaction.config),
+    )
   const rounds = phases.flatMap((group) => group.steps).sort((a, b) => a.index - b.index)
   const currentRound = rounds.find((entry) => entry.item.id === current)
   const nextRound = rounds.find((entry) => !entry.done && entry.item.id !== current)
@@ -496,6 +506,7 @@ export function ActivityPlayer({
             }))}
             onSelect={setCurrent}
             disabled={busy || interactionDirty}
+            alvosGrandes={explorador}
           />
         </>
       ) : (

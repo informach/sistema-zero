@@ -12,6 +12,7 @@ import {
 import { FAISCA_BASICO_ACTIVITIES, type FaiscaCatalogActivity } from './catalog'
 import { FAISCA_AVANCADO_ACTIVITIES } from './catalog-avancado'
 import { EXPLORADOR_BASICO_ACTIVITIES } from './catalog-explorador'
+import { EXPLORADOR_INTERMEDIARIO_ACTIVITIES } from './catalog-explorador-intermediario'
 import { FAISCA_INTERMEDIARIO_ACTIVITIES } from './catalog-intermediario'
 import { faiscaPagina } from './paginas'
 
@@ -674,6 +675,142 @@ export function createExploradorBasicoManifest(): ActivityManifest {
     },
     activities: EXPLORADOR_BASICO_ACTIVITIES.map((activity) =>
       faiscaActivityEntry(activity, EXPLORADOR_BASICO),
+    ),
+  })
+}
+
+/**
+ * Orientação da equipe do Explorador · Intermediário (canvas “Matemática · Explorador ·
+ * Intermediário”): as rodadas com o passo a mais de cada uma, o objetivo olímpico e o que observar.
+ */
+const TEAM_EXPLORADOR_INTERMEDIARIO: Record<number, readonly [string, string, string]> = {
+  1: [
+    'Duas ideias: troca de 10 por 1, em dois níveis + valor posicional com centenas. R1 objeto (2 etapas): Guarda 1 caixa, 12 envelopes e 23 soltas do jeito da fábrica: duas trocas em cascata, depois escolhe 243. R2 desenho (conferir): O Dedé diz que 245 + 38 = 273. Ela junta no quadro C D U, troca 13 pontos por 1 barra e 3, e acha 283. R3 cartão (2 etapas): Com 0, 5 e 6, o maior número de três algarismos → 650.',
+    'Objetivo olímpico: Valor posicional com troca escondida (Mirim 1); maior número com zero.',
+    'Observe: Fecha os envelopes antes da caixa? Concorda com o Dedé sem conferir? Onde põe o zero no cartão?',
+  ],
+  2: [
+    'Duas ideias: bloco que se repete + contar de 3 em 3. R1 objeto (2 etapas): Engata blocos de 3 até a bandeira do vagão 20 e conta as estrelas → 7. R2 desenho (conferir): O Dedé diz que o sapo (vai 10, volta 2) chega ao 40 em 4 jogadas. Ela joga e vê 32. R3 cartão (2 etapas): Estrela, bola, quadrado: em qual vagão há um quadrado? 22, 23, 21, 20, 25 → 21.',
+    'Objetivo olímpico: Posição numa sequência que se repete (resto zero = último do bloco).',
+    'Observe: Engata blocos inteiros ou vagão por vagão? Lembra do vagão que sobra depois do último bloco?',
+  ],
+  3: [
+    'Duas ideias: vista de frente e de cima + contar cubos por colunas. R1 objeto (2 jeitos): Monta pela planta duas construções diferentes com a mesma vista de frente (2, 3, 1). R2 desenho (conferir): A Debinha contou 15 cubos nas torres de 5, 6 e 7. Ela separa as torres e acha 18. R3 cartão (2 etapas): Da planta com números para a vista de frente: a mais alta de cada coluna.',
+    'Objetivo olímpico: Vistas de construções com cubos (Canguru P).',
+    'Observe: Entende que a fileira de trás pode se esconder? Conta os cubos que não aparecem?',
+  ],
+  4: [
+    'Duas ideias: posição pelos dois lados + o que fica entre; a mais + juntos; partes iguais + resto. R1 objeto (2 etapas): Fila de 15: Dedé é o 3º da esquerda, Debinha a 4ª da direita. Quantos entre eles? → 8. R2 desenho (2 etapas): Lia tem 35, Téo tem 12 a mais. Monta a barra do Téo (47) e depois junta → 82. R3 cartão (2 etapas): Três caixas iguais e mais 5 balas somam 26 → 7 em cada.',
+    'Objetivo olímpico: Fila contada pelos dois lados; barras com partes iguais.',
+    'Observe: Resolve a primeira etapa e para? Conta o Dedé ou a Debinha como “entre”?',
+  ],
+  5: [
+    'Duas ideias: juntar medidas + completar até 1 metro; troco = completar até a nota. R1 objeto (2 etapas): Encaixa duas fitas (45 e 38 cm) no metro: juntas 83, faltam 17 para 1 metro. R2 desenho (conferir): Lanche de 37 pago com 50; o Dedé deu 23 de troco. Ela completa com moedas na reta → 13. R3 cartão (2 etapas): 3 metros e 335 centímetros: quanto uma tem a mais? → 35.',
+    'Objetivo olímpico: Comparar medidas em unidades diferentes; troco por complemento.',
+    'Observe: Troca 3 metros por 300 centímetros antes de comparar? Completa o troco pelo 40?',
+  ],
+  6: [
+    'Duas ideias: a direita de quem anda + repetição contada (ciclo de 4 quartos). R1 objeto (conferir): Conserta o programa da Debinha: a virada estava para a esquerda do robô. R2 desenho (2 etapas): Quantas vezes repetir o degrau para chegar à bandeira? → 4. R3 cartão (2 etapas): A seta gira um quarto de volta a cada passo. Depois de 15 passos? → esquerda.',
+    'Objetivo olímpico: Rotação repetida (resto na divisão por 4); direita de quem anda.',
+    'Observe: Segue o robô com o dedo? Tira as voltas inteiras (4, 8, 12) antes de contar o resto?',
+  ],
+  7: [
+    'Duas ideias: combinar + a ordem importa; três escolhas em árvore; par proibido. R1 objeto (todos): Com as cartas 1, 4 e 7, forma todos os números de dois algarismos → 6. R2 desenho (todos): Árvore de pão, recheio e suco: completa os galhos → 12 lanches. R3 cartão (2 etapas): 5 adesivos e 3 molduras, um par proibido → 14.',
+    'Objetivo olímpico: Contagem com tabela ou árvore, com uma restrição.',
+    'Observe: Organiza pela carta da frente? Soma (2 + 3 + 2) em vez de combinar?',
+  ],
+  8: [
+    'Duas ideias: classificar por dois critérios + comparar totais; ordenar + achar o do meio. R1 objeto (2 etapas): Põe 14 fichas na tabela turma × fruta; soma as duas turmas: banana ganha por 2. R2 desenho (2 etapas): Põe as plantas de 12, 5 e 7 cm em ordem; a do meio mede 7. R3 cartão (2 etapas): Turma de 30: quantas meninas escolheram jogo? 30 − 25 → 5.',
+    'Objetivo olímpico: Tabela de dupla entrada com casa escondida; valor central.',
+    'Observe: Compara só uma turma? Pega “a do meio” antes de pôr em ordem?',
+  ],
+  9: [
+    'Duas ideias: troca em cadeia + tirar o mesmo dos dois lados. R1 objeto (2 etapas): Abacaxi = 2 maçãs, maçã = 3 morangos: equilibra abacaxi e maçã com 9 morangos. R2 desenho (2 etapas): 2 sacos + 5 = 1 saco + 12: tira um saco e 5 cubos de cada lado → 7. R3 cartão (2 etapas): Bola = 2 cubos, estrela = bola + cubo: 2 estrelas → 6 cubos.',
+    'Objetivo olímpico: Balança com troca encadeada; igualdade com incógnita dos dois lados.',
+    'Observe: Tira de um lado só? Faz a segunda troca (maçã → morangos)?',
+  ],
+  10: [
+    'Duas ideias: caminhos mais curtos + somar os que chegam em cada esquina. R1 objeto (todos): Acha todos os 6 caminhos curtos numa malha 2 × 2, sem repetir. R2 desenho (2 etapas): Escreve em cada esquina a soma das duas que chegam → 10 na malha 3 × 2. R3 cartão (2 etapas): 4 para a direita e 2 para cima → 15 caminhos.',
+    'Objetivo olímpico: Contagem de caminhos na malha (somas nas esquinas).',
+    'Observe: Organiza os caminhos (os que sobem primeiro)? Soma as duas esquinas que chegam?',
+  ],
+  11: [
+    'Duas ideias: dobra (espelho) + duas dobras; retângulo + o pedaço que saiu. R1 objeto (2 etapas): Fura o papel dobrado em quatro para chegar ao modelo aberto (o furo na dobra vira um só). R2 desenho (conferir): A Debinha diz que 8 × 5 sem um pedaço 3 × 2 deixa 40. Ela conta as fileiras e tira → 34. R3 cartão (2 etapas): Folha dobrada duas vezes com um triângulo: como fica aberta?',
+    'Objetivo olímpico: Papel dobrado e furado (Canguru P); área por recorte.',
+    'Observe: Lembra que cada furo atravessa todas as camadas? Conta fileiras de 8 ou de 1 em 1?',
+  ],
+  12: [
+    'Duas ideias: figura que cresce + posição longe pela regra; duas sequências; o caminho de volta. R1 objeto (2 etapas): Casinhas de palitos (4, 7, 10…): quantos palitos para 10 casinhas? → 31. R2 desenho (2 etapas): Trem azul (10, +2 por dia) e verde (4, +5): no dia 2 ficam iguais. R3 cartão (2 etapas): 1, 3, 5 quadradinhos: qual figura tem 19? → a 10.',
+    'Objetivo olímpico: Padrão de palitos compartilhados; posição × quantidade.',
+    'Observe: Usa a tabela ou constrói tudo? Confunde o número da figura com a quantidade?',
+  ],
+  13: [
+    'Duas ideias: pior caso + pedir mais de uma (duas azuis; quatro numa caixa). R1 objeto (2 etapas): 4 vermelhas, 3 azuis, 2 verdes: certeza de DUAS azuis → 8. R2 desenho (2 etapas): Espalha bolas em 3 caixas sem nenhuma chegar a 4; a 10ª garante. R3 cartão (2 etapas): 5 caixas: quantas bolas garantem uma com pelo menos 4? → 16.',
+    'Objetivo olímpico: Princípio das gavetas generalizado.',
+    'Observe: Confunde “pode vir” com “é certo”? Espalha igual nas caixas?',
+  ],
+  14: [
+    'Duas ideias: símbolo com valor fixo + soma e diferença juntas; a regra “todo” e o que ela não garante. R1 objeto (2 etapas): Estrela + lua = 12 e a estrela tem 4 a mais: reparte os cubos → 8 e 4. R2 desenho (conferir): “Todo triangular é listrado.” Separa os cartões e confere a Debinha: listrado pode ser círculo. R3 cartão (2 etapas): ▲ + ▲ + ▲ = 300 e ▲ + ● = 140 → ● vale 40.',
+    'Objetivo olímpico: Sistemas de símbolos; recíproca de uma regra.',
+    'Observe: Testa as duas pistas ao mesmo tempo? Acha que “todo triângulo é listrado” quer dizer “todo listrado é triângulo”?',
+  ],
+  15: [
+    'Duas ideias: grupos iguais + repartir com resto; arranjo + comparar. R1 objeto (2 etapas): 3 caixas de 8 e mais 5: 29 bolinhos em pratos de 6 → 4 pratos cheios. R2 desenho (2 etapas): 6 fileiras de 8 cadeiras para 50 crianças: faltam 2. R3 cartão (2 etapas): 3 turmas de 25, vans de 10 → 8 vans.',
+    'Objetivo olímpico: Divisão com resto em duas etapas (“no mínimo”).',
+    'Observe: Conta tudo antes de repartir? Esquece a última van, com 5?',
+  ],
+  16: [
+    'Duas ideias: unidade padrão (1 kg = 1000 g; 1 L = 1000 mL) + compor e completar. R1 objeto (2 jeitos): Equilibra o pacote de 1 kg com pesos de dois jeitos diferentes. R2 desenho (2 etapas): A sacola aguenta 1 kg e tem 650 g: empilha pesinhos até 1000 → 350. R3 cartão (2 etapas): Garrafa de 1 litro, copos de 250 mL → 4 copos.',
+    'Objetivo olímpico: Mudança de unidade com complemento.',
+    'Observe: Sabe que 1 kg são 1000 g? Completa até 700 antes de ir a 1000?',
+  ],
+  17: [
+    'Duas ideias: calendário + o mês que vira; relógio + atravessar a hora. R1 objeto (2 etapas): Do dia 26 de abril, 10 dias depois: abril acaba no 30 → 6 de maio. R2 desenho (2 etapas): Começa às 9h45 e dura 85 minutos: 15 até as 10h, mais 70 → 11h10. R3 cartão (2 etapas): Das 8h35 às 10h10: quantos minutos? → 95.',
+    'Objetivo olímpico: Intervalo de tempo que atravessa a hora; calendário com virada de mês.',
+    'Observe: Faz conta de número comum com horas (1010 − 835 = 175)? Para na hora cheia?',
+  ],
+  18: [
+    'Duas ideias: maior número + uma condição; área fixa + menor contorno; maior e menor + a diferença. R1 objeto (2 etapas): Com 3, 8 e 5, o maior número PAR → 538 (e a lista mostra que não há outro). R2 desenho (todos): Acha todos os retângulos de 12 quadradinhos e o de menor contorno → 3 × 4 (14). R3 cartão (2 etapas): Cartas 5, 0, 2, 7: maior menos menor → 752 − 205 = 547.',
+    'Objetivo olímpico: Extremos com condição; achar todos para garantir o melhor.',
+    'Observe: Lembra da condição “par” depois de achar o maior? Põe zero na frente do menor?',
+  ],
+}
+
+const EXPLORADOR_INTERMEDIARIO: Level = {
+  perfil: EXPLORADOR_BASICO.perfil,
+  difficulty: 'intermediate',
+  team: TEAM_EXPLORADOR_INTERMEDIARIO,
+  rationale:
+    'Cada jogo junta duas ideias numa mesma situação e pede um passo a mais: resolver em duas etapas, achar todos ou dois jeitos, ou conferir a resposta do Dedé ou da Debinha. Números até 999 e cada etapa visível no material. A rodada 1 mexe nas peças, a 2 mostra o mesmo problema desenhado e a 3 é o cartão de desafio com cinco alternativas, no formato das olimpíadas.',
+  prerequisites: (activity) => {
+    const basico = EXPLORADOR_BASICO_ACTIVITIES.find((item) => item.number === activity.number)
+    return basico
+      ? [`O jogo do Básico da mesma aula: “${basico.title}”.`]
+      : ['A aula do curso “Detetives dos números e das formas”.']
+  },
+  supports:
+    'Voz do Zappy, frases curtas, números em algarismos (sem teclado), cartão com cinco alternativas lidas em voz alta, brinquedo para testar, alternativa por toque para todo arraste e telas próprias para o celular em pé.',
+}
+
+export const EXPLORADOR_INTERMEDIARIO_LIBRARY_KEY = 'matematica-explorador-intermediario'
+export const EXPLORADOR_INTERMEDIARIO_CONTENT_VERSION = 2
+
+export function createExploradorIntermediarioManifest(): ActivityManifest {
+  return ActivityManifestSchema.parse({
+    schemaVersion: 1,
+    kind: 'library',
+    sourceNamespace: FAISCA_BASICO_NAMESPACE,
+    key: EXPLORADOR_INTERMEDIARIO_LIBRARY_KEY,
+    contentVersion: EXPLORADOR_INTERMEDIARIO_CONTENT_VERSION,
+    library: {
+      slug: EXPLORADOR_INTERMEDIARIO_LIBRARY_KEY,
+      title: 'Matemática · Explorador · Intermediário',
+      description:
+        '18 jogos para 7 e 8 anos, um por aula do curso “Detetives dos números e das formas”, com três rodadas cada. Cada jogo junta duas ideias e pede um passo a mais: duas etapas, achar todos, dois jeitos ou conferir a resposta do Dedé. Centenas, sequências, vistas, problemas de dois passos, metro e troco, giros, combinações, tabelas, balança, caminhos, dobras, padrões, certeza, pistas, grupos, quilo, calendário e relógio, e o melhor possível. O jogo confere sozinho, com a voz do Zappy e sem teclado.',
+      curriculumFramework: null,
+    },
+    activities: EXPLORADOR_INTERMEDIARIO_ACTIVITIES.map((activity) =>
+      faiscaActivityEntry(activity, EXPLORADOR_INTERMEDIARIO),
     ),
   })
 }

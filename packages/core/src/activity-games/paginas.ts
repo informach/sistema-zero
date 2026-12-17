@@ -1,4 +1,4 @@
-import { EXPLORADOR_BASICO_PAGINAS } from './explorador-paginas'
+import { EXPLORADOR_BASICO_PAGINAS, EXPLORADOR_INTERMEDIARIO_PAGINAS } from './explorador-paginas'
 import { PAGINAS_AVANCADAS } from './financas-avancado'
 import { PAGINAS_FINANCEIRAS } from './financas-intermediario'
 /**
@@ -668,15 +668,18 @@ export const FAISCA_PAGINAS: Readonly<
 }
 
 /**
- * A página de uma parada da trilha, ou `null` fora da trilha. O Explorador (por enquanto só o
- * Básico) tem as suas páginas em `explorador-paginas.ts`.
+ * A página de uma parada da trilha, ou `null` fora da trilha. O Explorador (Básico e
+ * Intermediário) tem as suas páginas em `explorador-paginas.ts`.
  */
 export function faiscaPagina(
   level: FaiscaPaginaNivel,
   stop: number,
   perfil: 'faisca' | 'explorador' = 'faisca',
 ): FaiscaPagina | null {
-  if (perfil === 'explorador')
-    return level === 'basico' ? (EXPLORADOR_BASICO_PAGINAS[stop] ?? null) : null
+  if (perfil === 'explorador') {
+    if (level === 'basico') return EXPLORADOR_BASICO_PAGINAS[stop] ?? null
+    if (level === 'intermediario') return EXPLORADOR_INTERMEDIARIO_PAGINAS[stop] ?? null
+    return null
+  }
   return FAISCA_PAGINAS[level][stop] ?? null
 }
