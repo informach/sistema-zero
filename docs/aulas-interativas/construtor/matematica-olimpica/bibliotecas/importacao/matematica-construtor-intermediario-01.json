@@ -3,11 +3,11 @@
   "kind": "library",
   "sourceNamespace": "sistemazero.matematica.olimpica",
   "key": "matematica-construtor-intermediario",
-  "contentVersion": 1,
+  "contentVersion": 2,
   "library": {
     "slug": "matematica-construtor-intermediario",
     "title": "Matemática · Construtor · Intermediário",
-    "description": "Composição editorial de matemática por faixa e dificuldade. Importar como rascunho e conferir identidades e vínculos na prévia.",
+    "description": "25 jogos em cinco ilhas. Em cada jogo, explore três rodadas e compare estratégias. Volte ao mapa para acompanhar suas estrelas.",
     "curriculumFramework": null
   },
   "activities": [

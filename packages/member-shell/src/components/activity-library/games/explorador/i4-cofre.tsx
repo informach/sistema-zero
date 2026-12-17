@@ -595,7 +595,7 @@ function RegraGame({
       <div
         className="flex items-center"
         style={{
-          ...em(...L.regra),
+          ...em(L.regra[0], L.regra[1], L.regra[2], L.regra[3]),
           gap: 12,
           padding: '0 14px',
           borderRadius: 20,

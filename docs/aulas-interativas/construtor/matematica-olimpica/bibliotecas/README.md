@@ -17,3 +17,15 @@ A apresentação entra quando o catálogo completo corresponde aos títulos da c
 O recibo em cadastro-staging.json documenta a publicação anterior. Um deploy do Kids já aplica o mapa sobre essa publicação. A importação de novos textos editoriais no Admin tem prévia e publicação próprias.
 
 Para conferir a correspondência, execute `bun test tests/construtor-matematica.test.ts` em `packages/community-kids`.
+
+## Mapa do Intermediário · edição 2
+
+O [mapa do Intermediário](mapa-intermediario.json) distribui as 397 etapas das 162 atividades em cinco ilhas, com 25 jogos de três rodadas. A criança ganha uma estrela ao resolver um caso da rodada e pode abrir a lista de casos para continuar praticando. O mapa tem 75 estrelas.
+
+O campo `caso` começa em zero. O campo `etapa` começa em um e aponta para a primeira variante da atividade indicada por `chave`. A tela usa os identificadores estáveis de atividade do recibo de publicação para distinguir inclusive os quatro laboratórios intitulados “Posições, regras e termos”. A revisão e a licença vêm do catálogo da criança.
+
+Os cinco manifestos de importação mantêm os vínculos e as revisões compartilhadas. O mapa funciona sobre o catálogo publicado. Os textos editoriais da edição 2 seguem o fluxo de prévia e publicação do Admin. O recibo histórico permanece inalterado.
+
+A plataforma confere as respostas fechadas e as montagens. Nas explicações orais e experiências em casa, o registro é uma autoavaliação. Nos laboratórios, a estrela representa a investigação do mapa. **Continuar no laboratório** abre a tentativa para reflexão e transferência. A estrela não conclui essas etapas pelo estudante.
+
+Para validar os dois mapas, execute `bun test tests/construtor-matematica.test.ts tests/construtor-intermediario.test.ts` em `packages/community-kids`.

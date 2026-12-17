@@ -5,7 +5,7 @@ import { type ReactNode, useEffect, useRef, useState } from 'react'
 import { KidsAccessUnavailable } from '@/components/kids/kids-access-unavailable'
 import { activityAttemptHref } from '@/lib/activity-return'
 import { gameDocument } from './tela'
-import { connect } from './tentativas'
+import { connect, isIntermediate } from './tentativas'
 
 export function ConstructorMap({
   library,
@@ -18,6 +18,7 @@ export function ConstructorMap({
   items: ActivityCataloguePage['items']
   extra?: ReactNode
 }) {
+  const middle = isIntermediate(items)
   const router = useRouter()
   const frame = useRef<HTMLIFrameElement>(null)
   const [failure, fail] = useState(false)
@@ -31,7 +32,7 @@ export function ConstructorMap({
     if (!host) return
     async function run(node: HTMLIFrameElement) {
       const [markup, session] = await Promise.all([
-        gameDocument(signal),
+        gameDocument(signal, middle),
         connect(library, items, signal),
       ])
       if (signal.aborted) return
@@ -99,7 +100,7 @@ export function ConstructorMap({
       channel.port1.close()
       channel.port2.close()
     }
-  }, [items, library, subject, retry, router])
+  }, [items, library, subject, retry, router, middle])
   if (failure)
     return (
       <KidsAccessUnavailable
@@ -115,7 +116,9 @@ export function ConstructorMap({
       <iframe
         ref={frame}
         sandbox="allow-scripts"
-        title="Matemática · Construtor · Básico"
+        title={
+          middle ? 'Matemática · Construtor · Intermediário' : 'Matemática · Construtor · Básico'
+        }
         className="block w-full border-0 h-[calc(100dvh-9.5rem)] md:h-dvh"
       />
       {extra}

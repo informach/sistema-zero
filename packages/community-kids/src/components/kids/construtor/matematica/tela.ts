@@ -1,6 +1,6 @@
 // O sandbox tem origem opaca. O documento pai carrega os recursos locais para
 // respeitar Cross-Origin-Resource-Policy: same-site sem liberar allow-same-origin.
-export async function gameDocument(signal: AbortSignal) {
+export async function gameDocument(signal: AbortSignal, middle = false) {
   async function get(path: string) {
     const response = await fetch(path, { signal })
     if (!response.ok || response.redirected) throw new Error('Recurso indisponível.')
@@ -18,16 +18,18 @@ export async function gameDocument(signal: AbortSignal) {
       reader.readAsDataURL(file)
     })
   }
-  const [html, css, map, draw, play, images] = await Promise.all([
+  const prefix = middle ? 'intermediario/' : ''
+  const [html, css, extra, map, draw, play, images] = await Promise.all([
     asset('tela.html'),
     asset('tela.css'),
-    asset('mapa.js'),
-    asset('desenhos.js'),
-    asset('jogos.js'),
+    middle ? asset(prefix + 'tela.css') : '',
+    asset(prefix + 'mapa.js'),
+    asset(prefix + 'desenhos.js'),
+    asset(prefix + 'jogos.js'),
     Promise.all(['thinking', 'speaking', 'celebrating'].map(mascot)),
   ])
   const code = [`const pics=${JSON.stringify(images)};`, map, draw, play].join('\n;\n')
-  return html
-    .replace('<!-- ESTILOS -->', () => `<style>${css}</style>`)
+  return (middle ? html.replaceAll('Básico', 'Intermediário') : html)
+    .replace('<!-- ESTILOS -->', () => `<style>${css}${extra}</style>`)
     .replace('<!-- JOGOS -->', () => `<script>${code}</script>`)
 }
