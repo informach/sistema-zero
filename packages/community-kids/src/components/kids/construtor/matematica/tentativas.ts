@@ -85,6 +85,10 @@ export function constructorLevel(items: readonly Item[]) {
   }
   return 'basico'
 }
+/** O título é de uma atividade do Básico do Construtor (o "Treinar" do simulado lê o acervo). */
+export function isConstructorBasicTitle(title: string) {
+  return titles.has(title)
+}
 export function isConstructorLibrary(items: readonly Item[]) {
   return (
     constructorLevel(items) !== 'basico' ||

@@ -1152,7 +1152,7 @@ export function FaiscaJogoFim({
 }
 
 /** Enquanto a tela de jogo está aberta, o menu do Kids sai (a tela é o jogo). */
-function useTelaCheia() {
+export function useTelaCheia() {
   useEffect(() => {
     const raiz = document.documentElement
     raiz.setAttribute('data-faisca-tela-cheia', '')

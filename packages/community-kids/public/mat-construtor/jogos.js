@@ -1802,4 +1802,7 @@ window.addEventListener('message', (event) => {
   for (const id of completed) book.cases[id] = { ...book.cases[id], complete: true }
   port.onmessage = (event) => result(event.data)
   menu()
+  // O "Treinar: jogo NN" da correção do simulado abre direto no jogo.
+  const pedido = event.data.jogo
+  if (Number.isInteger(pedido) && pedido >= 1 && pedido <= games.length) resumeGame(pedido - 1)
 })

@@ -1,21 +1,44 @@
 # CLAUDE.md — @sistemazero/community-kids
 
-## O Simulado do Explorador no Kids (17/12/2026)
+## O Simulado do Explorador e o do Construtor no Kids (17/12/2026)
 
 - `components/kids/explorador/simulado.ts`: `ehSimuladoDoExplorador(content)` = faixa
   `explorador`, modo `assessment` e todos os passos de escolha. Ramos em `attempt-player.tsx`
   (`SimuladoNaTentativa`, nas mesmas condições da Vila) e em `activity-sheet.tsx` (`SimuladoNaFicha`:
   a ficha é a abertura; Começar e Continuar vão com `?rodada=1`, que abre já na questão; prova
   entregue mostra "Ver o resultado"). A tela é a `FaiscaTelaDeJogo` (sem o menu) no azul do canvas.
+- `components/kids/construtor/simulado.ts`: `ehSimuladoDoConstrutor(content)` = faixa
+  `construtor`, modo `assessment` e todos os passos de escolha ou de número. Ramos logo depois dos
+  do Explorador, nas mesmas condições: `SimuladoDoConstrutorNaTentativa` e
+  `SimuladoDoConstrutorNaFicha` (`construtor/simulado-tela.tsx`), o mesmo player com
+  `faixa="construtor"` numa tela cheia própria (sem o menu, `useTelaCheia` exportado da
+  `faisca-jogos`; a casca desenha o chão `#e9eef6` e a barra de borda a borda). As provas v1 de hoje
+  (só escolha, sem figura) também casam com o detector e abrem na casca nova.
 - `lib/simulado-treino.ts`: `jogosDoExploradorBasico()` lê `/api/bibliotecas` e acha a biblioteca
   cujo acervo é SÓ de paradas do Explorador Básico (pelo título, como o mapa; as que dizem
   "Explorador" no nome primeiro) e devolve `aula → /bibliotecas/atividade/<id>?revisao=…&biblioteca=…`
-  (a ficha do jogo). Falha ou nada achado: o "Treinar" some.
+  (a ficha do jogo). `jogosDoConstrutorBasico()` acha a biblioteca que o mapa do Construtor
+  reconhece como o Básico (acervo inteiro, até 10 páginas; `isConstructorLibrary` e
+  `constructorLevel === 'basico'`; desiste na primeira página com título de fora, pelo
+  `isConstructorBasicTitle`; "Construtor" no nome primeiro; o reconhecimento é importado sob
+  demanda) e devolve `aula → /bibliotecas/<biblioteca>?jogo=NN`. Falha ou nada achado: o
+  "Treinar" some.
+- **`?jogo=NN` no mapa do Básico do Construtor**: a página da biblioteca lê o parâmetro
+  (`jogoPedido`, de `construtor/matematica/tela.ts`: 1–25, o resto é nada) e passa por
+  `LibraryActivities` ao `ConstructorMap`, que manda `jogo` na mensagem inicial ao iframe só no
+  nível `basico`; `public/mat-construtor/jogos.js` (o da raiz, o do Básico) chama
+  `resumeGame(jogo - 1)` depois do `menu()`. Os outros níveis ignoram.
 - Prévia: `bun tests/visual/serve-activity-interactive-preview.ts` e `/?simulado=mirim-1-fase-1`
   (`&entregue=1`, `&tela=ficha`, `&pular=1`; aceita `mirim-1-fase-2` e `adaptado-canguru-p` quando o
-  `.v2.json` existir).
-- Testes: `tests/explorador-simulado.test.ts` (detector e busca) e `tests/simulado-explorador-tela.test.tsx`
-  (tentativa e ficha, processo isolado).
+  `.v2.json` existir). Construtor: `/?simulado=construtor/mirim-2-fase-1` (e
+  `construtor/mirim-2-fase-2`, `construtor/canguru-p`, `construtor/adaptado-canguru-e`, lidos de
+  `docs/aulas-interativas/construtor/matematica-olimpica/simulados/importacao/<prova>.v2.json`
+  quando existir) e `construtor/exemplo` (a prova pequena dos testes, com escolha e número).
+- Testes: `tests/explorador-simulado.test.ts` (detector e busca), `tests/simulado-explorador-tela.test.tsx`
+  (tentativa e ficha, processo isolado), `tests/construtor-simulado.test.ts` (detector, `jogoPedido`,
+  a busca do Básico do Construtor, o `jogos.js` abrindo o jogo pedido) e
+  `tests/simulado-construtor-tela.test.tsx` + `fixtures/simulado-construtor.fixture.tsx` (tentativa,
+  Treinar levando ao mapa no jogo, ficha; processo isolado).
 
 ## Os estados da Faísca, parte 2 (16/12/2026)
 

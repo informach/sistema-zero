@@ -9,6 +9,18 @@ export const levelNames = {
   'inventor-avancado': 'Avançado',
   avancado: 'Avançado',
 } as const
+/** Os 25 jogos do mapa do Básico do Construtor. */
+const JOGOS_DO_BASICO = 25
+/**
+ * O jogo pedido pelo endereço da biblioteca (`?jogo=NN`, o "Treinar: jogo NN" da correção do
+ * simulado do Construtor): de 1 a 25; qualquer outra coisa é nada (o mapa abre como sempre).
+ */
+export function jogoPedido(valor: string | string[] | null | undefined): number | null {
+  const texto = Array.isArray(valor) ? valor[0] : valor
+  if (!texto || !/^\d{1,2}$/.test(texto)) return null
+  const jogo = Number(texto)
+  return jogo >= 1 && jogo <= JOGOS_DO_BASICO ? jogo : null
+}
 export function mathBand(level: keyof typeof levelNames) {
   if (level.startsWith('arquiteto-')) return 'Arquiteto'
   return level.startsWith('inventor') ? 'Inventor' : 'Construtor'

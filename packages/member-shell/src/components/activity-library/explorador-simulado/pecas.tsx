@@ -146,6 +146,34 @@ function Pontos({ pontos, retrato }: Readonly<{ pontos: readonly Ponto[]; retrat
   )
 }
 
+/**
+ * O Ouvir que conta as leituras pedidas. O botão é compartilhado: a contagem fica num invólucro
+ * sem caixa, na fase de captura (antes do clique mudar o botão), e só conta quando o toque começa
+ * uma leitura (nem o "Parar" nem o que chega carregando).
+ */
+export function OuvirQueConta({
+  onOuvir,
+  children,
+}: Readonly<{ onOuvir?: () => void; children: ReactNode }>) {
+  return (
+    <span
+      className="contents"
+      onClickCapture={(event) => {
+        const botao = (event.target as Element | null)?.closest?.('button')
+        if (!onOuvir || !botao || botao.disabled) return
+        if (
+          botao.getAttribute('aria-busy') === 'true' ||
+          botao.getAttribute('aria-label') === 'Parar'
+        )
+          return
+        onOuvir()
+      }}
+    >
+      {children}
+    </span>
+  )
+}
+
 /** A barra de cima: sair, a prova, as bolinhas de progresso e o Ouvir (amarelo). */
 export function BarraDoSimulado({
   retrato,
@@ -190,25 +218,10 @@ export function BarraDoSimulado({
       <SetaDeSair />
     </button>
   )
-  // O botão é compartilhado: a contagem fica num invólucro sem caixa, na fase de captura (antes
-  // do clique mudar o botão), e só conta quando o toque começa uma leitura.
   const botaoOuvir = (
-    <span
-      key={ouvirChave}
-      className="contents"
-      onClickCapture={(event) => {
-        const botao = (event.target as Element | null)?.closest?.('button')
-        if (!onOuvir || !botao || botao.disabled) return
-        if (
-          botao.getAttribute('aria-busy') === 'true' ||
-          botao.getAttribute('aria-label') === 'Parar'
-        )
-          return
-        onOuvir()
-      }}
-    >
+    <OuvirQueConta key={ouvirChave} onOuvir={onOuvir}>
       <ZappyOuvirButton textos={ouvir} className={FAISCA_OUVIR_BARRA} />
-    </span>
+    </OuvirQueConta>
   )
   if (retrato)
     return (

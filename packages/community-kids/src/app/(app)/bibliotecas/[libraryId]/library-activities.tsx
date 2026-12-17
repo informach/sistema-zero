@@ -47,11 +47,14 @@ export function LibraryActivities({
   libraryId,
   subjectKey,
   avaliacoes,
+  jogo = null,
 }: {
   libraryId: string
   subjectKey: string
   /** As avaliações da biblioteca: embaixo do mapa ou antes da lista. */
   avaliacoes?: ReactNode
+  /** O mapa do Básico do Construtor abre direto neste jogo (`?jogo=NN`, o Treinar do simulado). */
+  jogo?: number | null
 }) {
   const load = useCallback(
     async (cursor: ActivityCatalogueCursor | null, signal: AbortSignal) => {
@@ -97,7 +100,13 @@ export function LibraryActivities({
     )
   if (items && !catalog.page?.hasMore && isConstructorLibrary(items))
     return (
-      <ConstructorMap library={libraryId} subject={subjectKey} items={items} extra={avaliacoes} />
+      <ConstructorMap
+        library={libraryId}
+        subject={subjectKey}
+        items={items}
+        extra={avaliacoes}
+        jogo={jogo}
+      />
     )
   if (
     vila &&
