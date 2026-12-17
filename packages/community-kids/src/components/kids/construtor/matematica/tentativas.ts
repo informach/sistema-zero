@@ -9,6 +9,7 @@ import { poseDasCelulas } from '@sistemazero/core/activity-pieces/montagem'
 import { createActivityPlayerApi } from '@sistemazero/member-shell/components/activity-library/activity-player-api'
 import { sessionFetch as fetch } from '@sistemazero/member-shell/lib/session-fetch'
 import architect from './arquiteto-basico.json'
+import architectIntermediate from './arquiteto-intermediario.json'
 import advanced from './avancado.json'
 import basic from './casos.json'
 import intermediate from './intermediario.json'
@@ -32,6 +33,7 @@ const api = createActivityPlayerApi('/api/bibliotecas')
 const titles = new Set(basic.map((c) => c.atividade))
 const catalogues = {
   'arquiteto-basico': architect,
+  'arquiteto-intermediario': architectIntermediate,
   'inventor-avancado': inventorAdvanced,
   'inventor-intermediario': inventorIntermediate,
   inventor,
@@ -39,11 +41,18 @@ const catalogues = {
   avancado: advanced,
 }
 function transferCatalogue(cases: typeof basic) {
-  for (const catalogue of [architect, inventor, inventorIntermediate, inventorAdvanced]) {
+  for (const catalogue of [
+    architect,
+    architectIntermediate,
+    inventor,
+    inventorIntermediate,
+    inventorAdvanced,
+  ]) {
     if (cases === catalogue) return catalogue
   }
 }
 const levels = {
+  'arquiteto-intermediario': new Map(architectIntermediate.map((c) => [c.id, c.atividade])),
   'arquiteto-basico': new Map(architect.map((c) => [c.id, c.atividade])),
   'inventor-avancado': new Map(inventorAdvanced.map((c) => [c.id, c.atividade])),
   'inventor-intermediario': new Map(inventorIntermediate.map((c) => [c.id, c.atividade])),
@@ -54,6 +63,7 @@ const levels = {
 export function constructorLevel(items: readonly Item[]) {
   for (const level of [
     'arquiteto-basico',
+    'arquiteto-intermediario',
     'inventor-avancado',
     'inventor-intermediario',
     'inventor',
@@ -397,7 +407,10 @@ export async function connect(library: string, items: readonly Item[], signal: A
     const state = answerState(view, input, cases)
     let labFeedback: string | undefined
     if (
-      (cases === architect || cases === inventorIntermediate || cases === inventorAdvanced) &&
+      (cases === architect ||
+        cases === architectIntermediate ||
+        cases === inventorIntermediate ||
+        cases === inventorAdvanced) &&
       interaction.kind === 'lab' &&
       state.kind === 'lab'
     ) {
