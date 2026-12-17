@@ -249,11 +249,22 @@ describe('SalvoComDesfazer', () => {
         }}
       />,
     )
-    fireEvent.click(screen.getByRole('button', { name: 'Mudar' }))
+    const origem = screen.getByRole('button', { name: 'Mudar' })
+    origem.focus()
+    fireEvent.click(origem)
     const desfazer = await screen.findByRole('button', { name: 'Desfazer' })
-    await act(async () => {
-      fireEvent.click(desfazer)
-    })
+    // O botão volta a aceitar foco no mesmo commit, mesmo sem o próximo frame.
+    const frame = globalThis.requestAnimationFrame
+    try {
+      globalThis.requestAnimationFrame = () => 0
+      await act(async () => {
+        desfazer.focus()
+        fireEvent.click(desfazer)
+      })
+      expect(document.activeElement === origem).toBe(true)
+    } finally {
+      globalThis.requestAnimationFrame = frame
+    }
     expect(gravados).toEqual([true, false])
     expect(screen.queryByRole('status') === null).toBe(true)
   })

@@ -1,7 +1,7 @@
 'use client'
 
 import { Check } from 'lucide-react'
-import { type ReactNode, useCallback, useEffect, useRef, useState } from 'react'
+import { type ReactNode, useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { cn } from '@/lib/cn'
 import { SALVO_DURACAO_MS } from '@/lib/estados'
 
@@ -38,6 +38,7 @@ export function useSalvoComDesfazer(duracao = SALVO_DURACAO_MS) {
   const restante = useRef(duracao)
   const origem = useRef<HTMLElement | null>(null)
   const proximo = useRef(0)
+  const devolverFoco = useRef<HTMLElement | null>(null)
   /**
    * O último controle que recebeu o foco. O botão que grava fica desligado enquanto grava, e o
    * navegador tira o foco dele (vai ao `body`): quando o aviso aparece, o foco de agora já não diz
@@ -90,6 +91,23 @@ export function useSalvoComDesfazer(duracao = SALVO_DURACAO_MS) {
     }
   }, [id, pausado, desfazendo])
 
+  // Depois de o React tirar o aviso, devolver o foco antes da pintura.
+  // Só aguardar outro quadro se o controle ainda estiver desabilitado.
+  useLayoutEffect(() => {
+    const alvo = devolverFoco.current
+    devolverFoco.current = null
+    if (!alvo || aviso) return
+    let frame = 0
+    let tentativas = 20
+    const focar = () => {
+      if (!alvo.isConnected) return
+      alvo.focus()
+      if (document.activeElement !== alvo && --tentativas > 0) frame = requestAnimationFrame(focar)
+    }
+    focar()
+    return () => cancelAnimationFrame(frame)
+  }, [aviso])
+
   const desfazer = useCallback(async () => {
     if (!aviso?.desfazer || desfazendo) return
     setDesfazendo(true)
@@ -105,11 +123,8 @@ export function useSalvoComDesfazer(duracao = SALVO_DURACAO_MS) {
       setDesfazendo(false)
       return
     }
-    const voltar = origem.current
+    devolverFoco.current = origem.current
     fechar()
-    // O botão sumiu com o aviso: o foco volta para o controle que fez a mudança (que pode estar
-    // desligado mais alguns quadros, enquanto a tela sai do "gravando").
-    if (voltar) focarQuandoPuder(voltar)
   }, [aviso, desfazendo, fechar])
 
   return {
@@ -121,15 +136,6 @@ export function useSalvoComDesfazer(duracao = SALVO_DURACAO_MS) {
     setComMouse,
     setComFoco,
   }
-}
-
-/** Põe o foco no controle assim que ele aceitar (ligado e na tela), em até 20 quadros. */
-function focarQuandoPuder(el: HTMLElement, quadros = 20) {
-  requestAnimationFrame(() => {
-    if (!el.isConnected) return
-    el.focus()
-    if (document.activeElement !== el && quadros > 1) focarQuandoPuder(el, quadros - 1)
-  })
 }
 
 export type SalvoComDesfazerControle = ReturnType<typeof useSalvoComDesfazer>
