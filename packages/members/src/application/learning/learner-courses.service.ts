@@ -1,4 +1,4 @@
-import type { CourseLearner } from '@sistemazero/core/course/learner'
+import { type CourseLearner, isParentsCourse } from '@sistemazero/core/course/learner'
 import { isTeamRole } from '@sistemazero/core/identity'
 import { LearningStorageContextSchema } from '@sistemazero/core/learning-identity'
 import { type CourseAudience, isCourseAccessible } from '../../domain/course/course'
@@ -159,7 +159,7 @@ export class LearnerCoursesService {
     if (!commercialExempt && !selection.master && !selection.bySlug.size && !profileLicense)
       return { viewMode: 'study', courses: [] }
     const candidates =
-      commercialExempt || selection.master || profileLicense
+      commercialExempt || selection.master || (profileLicense && !recorded?.supplemental)
         ? await this.deps.courses.listPublishedCourses(audience, learner)
         : await this.deps.courses.findAccessibleCoursesBySlugs(
             [...selection.bySlug.keys()],
@@ -181,7 +181,10 @@ export class LearnerCoursesService {
         (course) =>
           course.modality === 'recorded' &&
           isCourseAccessible(course.status) &&
-          (!profileLicense || profileLicense(course) !== null) &&
+          (!recorded?.supplemental || !isParentsCourse(course)) &&
+          (!profileLicense ||
+            (recorded?.supplemental && entitlementFor(course)) ||
+            profileLicense(course) !== null) &&
           !(reading.converted && course.origin === 'journey_copy') &&
           (course.audience === audience ||
             (sharedForAdult(course) && (commercialExempt || entitlementFor(course) !== null))),
@@ -218,7 +221,7 @@ export class LearnerCoursesService {
     for (const course of courses) {
       const state = facts.courses.get(course.id),
         entitlement = entitlementFor(course),
-        license = profileLicense?.(course)
+        license = entitlement && recorded?.supplemental ? null : profileLicense?.(course)
       if (
         !state ||
         state.course.version !== course.version ||

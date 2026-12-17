@@ -396,3 +396,129 @@ test('lote FC1: o perfil precisa estar admitido na conta criadora atestada (sem 
     KidsJourneyUnavailableError,
   )
 })
+
+function manualFixture() {
+  const f = fixture()
+  f.deps.entitlements.findActiveForCourse = async () => null
+  f.deps.entitlements.listActiveByUser = async () => []
+  const source = { kind: 'manual' as const, id: randomUUID(), version: 1 }
+  const evidence: GrantEvidence = {
+    grant: {
+      id: randomUUID(),
+      beneficiary: { kind: 'profile', profileId: f.profileId },
+      source,
+      resource: { kind: 'course', courseId: f.course.id },
+      actions: ['read', 'execute'],
+      startsAt: new Date(f.base - 1000).toISOString(),
+      endsAt: new Date(f.base + 60_000).toISOString(),
+      status: 'active',
+      policyVersion: 'manual-v1',
+    },
+    allocation: null,
+    source: { ...source, state: 'confirmed' },
+  }
+  let rows = [evidence]
+  const rights = { evidence: async () => rows, recordDecision: async () => {} }
+  f.deps.positive = {
+    rights,
+    inventory: { profileEvidence: async () => rows },
+    decisions: new AccessDecisionService({
+      rights,
+      identity: {
+        scope: async () => ({
+          profileId: f.profileId,
+          admission: 'ready',
+          actorAllowed: true,
+          authorizationVersion: 3,
+          validUntil: new Date(f.base + 1000).toISOString(),
+        }),
+      },
+      policy: {
+        policy: async () => ({
+          state: 'available',
+          actions: ['read', 'edit'],
+          validUntil: new Date(f.base + 1000).toISOString(),
+        }),
+      },
+      clock: f.deps.clock,
+      id: randomUUID,
+      logger: silentLogger,
+    }),
+  }
+  return {
+    ...f,
+    evidence,
+    replace: (next: GrantEvidence[]) => {
+      rows = next
+    },
+  }
+}
+
+test('família antiga: a cortesia individual abre só o curso concedido, sem criar matrícula na conta', async () => {
+  const f = manualFixture()
+  const access = await f.service().read(f.context, f.course)
+  expect(access.entitlement).toBeNull()
+  expect(access.license?.period.endsAt).toBe(f.evidence.grant.endsAt)
+  expect(access.license?.decision.sourceGrantIds).toEqual([f.evidence.grant.id])
+  const collection = await f.service().collection(f.context)
+  expect(collection.profileLicense?.(f.course)).toBeTruthy()
+  expect(collection.active).toHaveLength(0)
+  await collection.verify([])
+  f.replace([])
+  await expect(collection.verify([])).rejects.toBeInstanceOf(LearningIdentityUnavailableError)
+  await expect(f.service().read(f.context, f.course)).rejects.toBeInstanceOf(AccessDeniedError)
+})
+
+test('família antiga: nem o catálogo ou a Jornada, nem outro beneficiário ou uma licença vencida liberam o curso', async () => {
+  const f = manualFixture()
+  f.course.origin = 'shared_journey'
+  const { grant } = f.evidence
+  for (const change of [
+    { resource: { kind: 'digital_catalog', audience: 'family' } },
+    { resource: { kind: 'journey', audience: 'kids' } },
+    { resource: { kind: 'course', courseId: randomUUID() } },
+    { beneficiary: { kind: 'profile', profileId: randomUUID() } },
+    { endsAt: new Date(f.base).toISOString() },
+    { status: 'revoked' },
+  ] satisfies Partial<GrantEvidence['grant']>[]) {
+    f.replace([{ ...f.evidence, grant: { ...grant, ...change } }])
+    await expect(f.service().read(f.context, f.course)).rejects.toBeInstanceOf(AccessDeniedError)
+    const listing = await f.service().collection(f.context)
+    expect(Boolean(listing.profileLicense?.(f.course))).toBe(false)
+  }
+  f.replace([f.evidence])
+  // Editar não está na licença. Executar não está na política vigente.
+  for (const action of ['edit', 'execute'] as const)
+    await expect(f.service().read(f.context, f.course, action)).rejects.toBeInstanceOf(
+      AccessDeniedError,
+    )
+})
+
+test('a fonte manual controla o vencimento mesmo com catálogo ou compra sobreposta', async () => {
+  const f = manualFixture()
+  const { grant } = f.evidence
+  const source = { ...grant.source, kind: 'purchase' as const, id: randomUUID() }
+  const purchase: GrantEvidence = {
+    ...f.evidence,
+    grant: { ...grant, source, id: randomUUID(), endsAt: null },
+    source: { ...source, state: 'confirmed' },
+  }
+  const catalog: GrantEvidence = {
+    ...purchase,
+    grant: {
+      ...purchase.grant,
+      id: randomUUID(),
+      resource: { kind: 'digital_catalog', audience: 'family' },
+    },
+  }
+  f.replace([purchase, catalog, f.evidence])
+  const license = (await f.service().read(f.context, f.course)).license
+  expect(license?.period.endsAt).toBe(grant.endsAt)
+  expect(license?.decision.sourceGrantIds).toEqual([grant.id])
+  f.replace([
+    purchase,
+    catalog,
+    { ...f.evidence, source: { ...f.evidence.source, state: 'revoked' } },
+  ])
+  await expect(f.service().read(f.context, f.course)).rejects.toBeInstanceOf(AccessDeniedError)
+})

@@ -7,6 +7,7 @@ import {
   type AccessSelection,
   AccessSelectionSchema,
   type CurrentAccessFacts,
+  manualProfileCourses,
 } from '../../domain/access-rights/access-facts'
 import type { AccessRightsRepository } from '../../domain/ports/access-rights-repository.port'
 import type {
@@ -38,6 +39,7 @@ export class AccessDecisionService {
   async decide(
     actorInput: VerifiedActor,
     selectionInput: AccessSelection,
+    restriction?: 'manual_course',
   ): Promise<AccessDecision> {
     const actor = VerifiedActorSchema.parse(actorInput)
     const selection = AccessSelectionSchema.parse(selectionInput)
@@ -81,7 +83,11 @@ export class AccessDecisionService {
       ) {
         try {
           window.current()
-          facts.grants = await this.deps.rights.evidence(selection)
+          const evidence = await this.deps.rights.evidence(selection)
+          facts.grants =
+            restriction === 'manual_course'
+              ? manualProfileCourses(evidence, selection.profileId)
+              : evidence
           window.current()
         } catch (error) {
           facts.grants = null
