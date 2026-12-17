@@ -33,7 +33,9 @@ import { recordPintaImageExport } from '../../lib/pinta-image-export'
 import { pintaRecoveryHelpFor } from '../../lib/pinta-recovery-help'
 import { PINTA_WORKSHOP_CAPABILITIES } from '../../lib/pinta-workshop-capabilities'
 import { NaoAbriuDaFaixa } from '../estados/estados-da-faixa'
+import { ZappyOuvirButton } from '../zappy-ouvir-button'
 import { EMBEDDED_APP_FRAME, EmbeddedAppLoadingBody } from './embedded-app-loading'
+import { quietGuardianInbox, useFaiscaToolHost } from './faisca-tool-host'
 import { useFocusMode } from './focus-mode'
 import { PensaMissionBlocked } from './pensa-mission-blocked'
 import { usePintaAccount } from './pinta-account-scope'
@@ -88,6 +90,7 @@ export function PintaClient({
   initialCanvas,
   allowTools,
   recordImageExports = false,
+  newDrawingSize,
 }: {
   viewerId: string | null
   audience?: 'adult' | 'kids'
@@ -109,12 +112,30 @@ export function PintaClient({
    * (`POST /api/pinta/exportacoes`, só o formato e a data). Só o Kids liga; best-effort.
    */
   recordImageExports?: boolean
+  /**
+   * O tamanho da folha nova que o responsável escolheu na aba "Criações" do Família
+   * (`newDrawingSizeFromGamification`). Ausente = o tamanho de sempre (480 × 360).
+   */
+  newDrawingSize?: { width: number; height: number }
 }) {
   // O servidor manda uma lista nova a cada render: pelo CONTEÚDO, o adapter só muda quando muda.
   const allowToolsKey = allowTools ? JSON.stringify(allowTools) : null
   const stableAllowTools = useMemo<readonly string[] | undefined>(
     () => (allowToolsKey ? (JSON.parse(allowToolsKey) as string[]) : undefined),
     [allowToolsKey],
+  )
+  const drawingWidth = newDrawingSize?.width
+  const drawingHeight = newDrawingSize?.height
+  const stableDrawingSize = useMemo(
+    () =>
+      drawingWidth && drawingHeight ? { width: drawingWidth, height: drawingHeight } : undefined,
+    [drawingWidth, drawingHeight],
+  )
+  // Os arquivos que o responsável mandou pela aba "Criações" do Família: a galeria importa como
+  // dona e confirma. Só a criança na própria sessão (o BFF recusa o resto).
+  const guardianInbox = useMemo(
+    () => (audience === 'kids' && viewerId ? quietGuardianInbox('pinta', viewerId) : undefined),
+    [audience, viewerId],
   )
   // A conta do Pinta (fila causal e paletas negociadas) vale para todo aluno desde 23/11/2026, sem
   // flag: o escopo vem do servidor (`PintaAccountSession`) e cobre também o Pinta do Arquipélago.
@@ -165,6 +186,16 @@ export function PintaClient({
   const syncing = persistence !== null && syncingSession === persistence
   const router = useRouter()
   const { setWorkspaceActive } = useFocusMode()
+  // A tela da Faísca: o "Me ajuda" na barra e, com o editor aberto, sem o menu do Kids.
+  const [workspaceOpen, setWorkspaceOpen] = useState(false)
+  const { askHelp } = useFaiscaToolHost(presentation?.band, workspaceOpen)
+  const onWorkspaceChange = useCallback(
+    (active: boolean) => {
+      setWorkspaceActive(active)
+      setWorkspaceOpen(active)
+    },
+    [setWorkspaceActive],
+  )
   // O Pinta SEGUE a plataforma (hoje só claro) — sem toggle próprio.
   // ⚠️ O tema escuro não existe nesta plataforma desde 11/09/2026: este valor era uma
   // CONSTANTE calculada por um hook. Trocar por literal é apagar código morto, não mudar
@@ -324,7 +355,17 @@ export function PintaClient({
       theme,
       presentation,
       presentationControls,
+      // O "Ouvir" da tela da Faísca: a voz do Zappy (ElevenLabs) nas frases fixas do editor.
+      ...(audience === 'kids'
+        ? {
+            renderPlatformListen: ({ textos, rotulo }) => (
+              <ZappyOuvirButton textos={textos} {...(rotulo ? { rotulo } : {})} />
+            ),
+          }
+        : {}),
       ...(stableAllowTools ? { allowTools: stableAllowTools } : {}),
+      ...(stableDrawingSize ? { newDrawingSize: stableDrawingSize } : {}),
+      ...(guardianInbox ? { guardianInbox } : {}),
       studioOwned: canSendDrawing,
       // "Abrir o Estúdio" (link no sucesso da ponte).
       onOpenStudio: () =>
@@ -393,7 +434,10 @@ export function PintaClient({
     }
     // ⚠️ `theme` saiu do dep array: virou constante (sem tema escuro nesta plataforma).
   }, [
+    audience,
     stableAllowTools,
+    stableDrawingSize,
+    guardianInbox,
     presentation,
     presentationControls,
     studioAvailable,
@@ -410,7 +454,7 @@ export function PintaClient({
 
   // O selo "Guardado na sua conta" fica na barra do Pinta. O menu lateral pertence
   // à alça do shell Kids; `hostChrome.menu` é null para não duplicar o botão.
-  const { chrome: hostChrome, announcement } = useHostChrome({ cloud, syncing })
+  const { chrome: hostChrome, announcement } = useHostChrome({ cloud, syncing, askHelp })
   // O "Preciso de ajuda" do aviso de recuperação da galeria: o canal de recados do aluno, ligado
   // só com a conta do Pinta dele (o aviso só existe com a nuvem da conta).
   const help = useMemo(() => pintaRecoveryHelpFor(account), [account])
@@ -481,7 +525,7 @@ export function PintaClient({
                 {...(onCompletionControlChange
                   ? { onCompletionControlChange: registrarControle }
                   : {})}
-                onWorkspaceChange={setWorkspaceActive}
+                onWorkspaceChange={onWorkspaceChange}
                 {...(persistence ? { persistence } : {})}
               />
             </mod.PintaHostChromeProvider>

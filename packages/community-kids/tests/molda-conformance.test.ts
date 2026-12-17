@@ -155,7 +155,7 @@ describe('os espelhos fora do members', () => {
     expect(client).toContain('createCloudMirroredMoldaPersistence(')
     // O selo mora na barra do Molda (lote 6b): o host só manda os DADOS pelo Provider do
     // próprio pacote, e a região viva fica do lado de fora, sempre montada.
-    expect(client).toContain('useHostChrome({ cloud, syncing })')
+    expect(client).toContain('useHostChrome({ cloud, syncing, askHelp })')
     expect(client).toContain('<mod.MoldaHostChromeProvider value={hostChrome}>')
     expect(client).toContain('<HostChromeAnnouncer text={announcement} />')
     expect(client).not.toContain('CloudSaveBadge')

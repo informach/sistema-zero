@@ -86,7 +86,7 @@ export function HostBackLink({ back }: { back: PintaHostChromeBack }): JSX.Eleme
   )
 }
 
-function isPlainClick(event: MouseEvent): boolean {
+export function isPlainClick(event: MouseEvent): boolean {
   return (
     event.button === 0 &&
     !event.defaultPrevented &&

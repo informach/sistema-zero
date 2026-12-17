@@ -23,7 +23,10 @@ test('Borracha e Balde do vetor são só da Faísca, com atalhos próprios', () 
   expect(new Set(atalhos).size).toBe(atalhos.length)
 })
 
-test('na Faísca o trilho mostra Selecionar, Borracha e Balde e a coluna é a paleta', async () => {
+test('na Faísca o vetor abre no editor da faixa: Lápis, Balde e Apagar no trilho', async () => {
+  // Desde 16/12/2026 o desenho vetorial da Faísca abre no `FaiscaVectorEditor` (o trilho de seis
+  // instrumentos do canvas); a caixa de ferramentas e a barra da seleção ficam para as outras
+  // faixas. Os testes do editor novo moram em `editor/faisca/faiscaEditorUi.test.tsx`.
   const asset = createVectorSpriteAsset({ name: 'minha-casa', frameSize: 32 })
   render(
     <PintaApp
@@ -35,16 +38,12 @@ test('na Faísca o trilho mostra Selecionar, Borracha e Balde e a coluna é a pa
     />,
   )
   await waitFor(() =>
-    expect(screen.queryByRole('toolbar', { name: COPY.a11y.tools }) !== null).toBe(true),
+    expect(screen.queryByRole('navigation', { name: COPY.faisca.tools }) !== null).toBe(true),
   )
-  const toolbar = within(screen.getByRole('toolbar', { name: COPY.a11y.tools }))
-  for (const name of [COPY.vector.select, COPY.tools.eraser, COPY.tools.fill, COPY.tools.rect])
-    expect(toolbar.queryByRole('button', { name }) !== null).toBe(true)
-  expect(toolbar.queryByRole('button', { name: COPY.tools.line }) === null).toBe(true)
-  // Sem forma escolhida, a barra da Faísca explica o que fazer.
-  expect(
-    screen.queryByText('Toque numa forma para mudar o tamanho, girar ou copiar.') !== null,
-  ).toBe(true)
+  const trilho = within(screen.getByRole('navigation', { name: COPY.faisca.tools }))
+  for (const name of ['Lápis', 'Balde', 'Apagar', 'Mexer'])
+    expect(trilho.queryByRole('button', { name }) !== null).toBe(true)
+  expect(screen.queryByRole('toolbar', { name: COPY.a11y.tools }) === null).toBe(true)
 })
 
 test('fora da Faísca o trilho vetorial não ganha Borracha nem Balde', async () => {

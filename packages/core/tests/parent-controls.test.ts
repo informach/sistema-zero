@@ -3,10 +3,13 @@ import {
   applyParentControlsPatch,
   DEFAULT_PARENT_CONTROLS,
   isParentDailyLimit,
+  PINTA_PAPER_SIZES,
   parentAllowsRecordedVoices,
+  parentPintaPaperSize,
   parentRankingShown,
   parentShowsStreak,
   parseParentControlsPatch,
+  pintaPaperSizePixels,
 } from '../src/parent-controls'
 
 describe('chaves dos pais', () => {
@@ -28,6 +31,8 @@ describe('chaves dos pais', () => {
       recordedVoices: false,
       multiplayerParticipate: false,
       multiplayerHost: false,
+      // Criações na área do responsável (16/12/2026): a folha nova do Pinta é a média de sempre.
+      pintaPaperSize: 'media',
     })
     expect(Object.isFrozen(DEFAULT_PARENT_CONTROLS)).toBe(true)
   })
@@ -103,5 +108,30 @@ describe('o ranking pela faixa (trilhas por faixa, G1)', () => {
     expect(parentRankingShown({ ranking: false }, 'inventor')).toBe(false)
     expect(parseParentControlsPatch({ ranking: null })).toEqual({ ranking: null })
     expect(parseParentControlsPatch({ ranking: 'sim' })).toBeNull()
+  })
+})
+
+describe('o tamanho da folha nova do Pinta (Criações, 16/12/2026)', () => {
+  test('três tamanhos; a média é a folha de sempre e a grande é a outra folha pronta do Pinta', () => {
+    expect(PINTA_PAPER_SIZES).toEqual(['pequena', 'media', 'grande'])
+    expect(pintaPaperSizePixels('pequena')).toEqual({ width: 320, height: 240 })
+    expect(pintaPaperSizePixels('media')).toEqual({ width: 480, height: 360 })
+    expect(pintaPaperSizePixels('grande')).toEqual({ width: 960, height: 540 })
+    // Tamanho ausente ou fora da régua vale a média.
+    expect(pintaPaperSizePixels(undefined)).toEqual({ width: 480, height: 360 })
+    expect(pintaPaperSizePixels('enorme' as never)).toEqual({ width: 480, height: 360 })
+  })
+
+  test('o pedido aceita só os três nomes; members antigo (sem o campo) lê a média', () => {
+    expect(parseParentControlsPatch({ pintaPaperSize: 'grande' })).toEqual({
+      pintaPaperSize: 'grande',
+    })
+    for (const ruim of ['enorme', 'Média', null, 480]) {
+      expect(parseParentControlsPatch({ pintaPaperSize: ruim })).toBeNull()
+    }
+    expect(parentPintaPaperSize({ pintaPaperSize: 'pequena' })).toBe('pequena')
+    expect(parentPintaPaperSize({})).toBe('media')
+    expect(parentPintaPaperSize({ pintaPaperSize: 'xx' })).toBe('media')
+    expect(parentPintaPaperSize(null)).toBe('media')
   })
 })

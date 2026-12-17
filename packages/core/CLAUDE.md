@@ -10,6 +10,22 @@ responde. Teste: `tests/family-commerce-authority.test.ts`.
 Revisão de segurança: o pedido aceita `regularSessionId?` (uuid) e o resultado `session?:
 {authenticatedAt: inteiro >= 0} | null` (estrito; só vem quando a sessão foi pedida).
 
+## Criações na área do responsável e a folha do Pinta (16/12/2026)
+
+- `parent-controls`: `pintaPaperSize?` em `ParentControls` (opcional: Members antigo não manda),
+  `PINTA_PAPER_SIZES` (`pequena|media|grande`), `DEFAULT_PINTA_PAPER_SIZE` (`media`, no
+  `DEFAULT_PARENT_CONTROLS`), `PINTA_PAPER_SIZE_PIXELS` (320 × 240, 480 × 360, 960 × 540),
+  `PINTA_PAPER_SIZE_LABELS`, `isPintaPaperSize`, `pintaPaperSizePixels(size)` e
+  `parentPintaPaperSize(controls)` (ausente ou fora da régua = média). O patch aceita o campo.
+- Subpath novo `@sistemazero/core/parent-controls/guardian-creations` (com zod, fora do índice do
+  `parent-controls`, que o navegador importa sem zod): ferramentas (`pinta|molda`), a lista e a
+  baixa (`GuardianCreationsSchema`, `GuardianCreationDownloadStoredSchema` com a chave só até o BFF,
+  `GuardianCreationDownloadSchema` com o link), os envios (`GuardianCreationDrop*Schema`,
+  `CreationDrops*Schema`, `CreationDropAckSchema`), os tetos (`GUARDIAN_CREATION_DROP_MAX_BYTES`,
+  `GUARDIAN_CREATION_DROPS_PENDING_MAX` = 10), as extensões, `guardianCreationDropKey`,
+  `isGuardianCreationDropKey` e `guardianCreationDropFileName`.
+- Testes: `tests/parent-controls.test.ts` e `tests/guardian-creations.test.ts`.
+
 ## Criança extra depois de assinar (16/12/2026, Mesa da família, lote 6)
 
 `commerce/family-order.ts`: `FamilyAccountExtraQuoteRequestSchema` (`{extras: 1..3}`),

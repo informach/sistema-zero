@@ -1,0 +1,72 @@
+import { expect, test } from 'bun:test'
+import config from '../../gateway.config'
+import { kidsMayAccess } from '../../src/application/auth/kids-access-policy'
+import { routeConfigSchema } from '../../src/infrastructure/config/gateway-config.schema'
+import { RouteRegistry } from '../../src/infrastructure/routing/route-registry'
+
+// Criações na área do responsável (16/12/2026): o responsável lista, baixa e manda arquivos pela
+// sessão dele; a criança lê os arquivos que esperam e confirma; o crachá da escola não alcança nada.
+
+const registry = new RouteRegistry(config.routes.map((route) => routeConfigSchema.parse(route)))
+const ID = '11111111-1111-4111-8111-111111111111'
+const DROP = '22222222-2222-4222-8222-222222222222'
+const BASE = `/members/parents/children/${ID}/creations`
+type Claim = Parameters<typeof kidsMayAccess>[0]
+const student = { kind: 'student' } as Claim
+const support = { kind: 'support' } as Claim
+const school = { kind: 'school' } as Claim
+const reference = registry.resolve(
+  'GET',
+  `/members/parents/children/${ID}/lesson-drawings`,
+  'v1',
+)?.route
+
+test('as rotas do responsável: JWT ativo, token interno, corpo pequeno só no envio', () => {
+  for (const [method, path, id] of [
+    ['GET', `${BASE}/pinta`, 'members-guardian-creations'],
+    ['GET', `${BASE}/molda/casa-1/download`, 'members-guardian-creation-download'],
+    ['GET', `${BASE}/pinta/drops`, 'members-guardian-creation-drops-get'],
+    ['POST', `${BASE}/pinta/drops`, 'members-guardian-creation-drops-post'],
+    ['DELETE', `${BASE}/pinta/drops/${DROP}`, 'members-guardian-creation-drop-delete'],
+  ] as const) {
+    const route = registry.resolve(method, path, 'v1')?.route
+    expect([method, path, route?.id]).toEqual([method, path, id])
+    expect(route).toMatchObject({
+      service: 'members',
+      auth: { required: true, strategies: ['jwt'] },
+      authorize: { statuses: ['active'] },
+      rateLimit: { by: 'principal' },
+    })
+    expect(route?.authorize?.roles).toBeUndefined()
+    expect(route?.transforms).toEqual(reference?.transforms)
+  }
+  expect(
+    registry.resolve('POST', `${BASE}/pinta/drops`, 'v1')?.route.maxBodyBytes,
+  ).toBeLessThanOrEqual(64 * 1024)
+  expect(registry.resolve('PUT', `${BASE}/pinta`, 'v1')).toBeUndefined()
+  expect(registry.resolve('DELETE', `${BASE}/pinta/casa`, 'v1')).toBeUndefined()
+})
+
+test('a criança, o suporte e o crachá nunca alcançam as rotas do responsável', () => {
+  for (const [path, method] of [
+    [`${BASE}/pinta`, 'GET'],
+    [`${BASE}/pinta/x/download`, 'GET'],
+    [`${BASE}/pinta/drops`, 'POST'],
+    [`${BASE}/pinta/drops/${DROP}`, 'DELETE'],
+  ] as const)
+    for (const claim of [student, support, school])
+      expect(kidsMayAccess(claim, path, method, ID)).toBe(false)
+})
+
+test('o lado da criança: a criança lê e confirma; o suporte só lê; o crachá nada', () => {
+  const list = '/members/creation-drops'
+  const ack = `/members/creation-drops/${DROP}/ack`
+  expect(registry.resolve('GET', list, 'v1')?.route.id).toBe('members-creation-drops-get')
+  expect(registry.resolve('POST', ack, 'v1')?.route.id).toBe('members-creation-drop-ack')
+  expect(registry.resolve('GET', list, 'v1')?.route.transforms).toEqual(reference?.transforms)
+  expect(kidsMayAccess(student, list, 'GET', ID)).toBe(true)
+  expect(kidsMayAccess(student, ack, 'POST', ID)).toBe(true)
+  expect(kidsMayAccess(support, ack, 'POST', ID)).toBe(false)
+  expect(kidsMayAccess(school, list, 'GET', ID)).toBe(false)
+  expect(kidsMayAccess(school, ack, 'POST', ID)).toBe(false)
+})

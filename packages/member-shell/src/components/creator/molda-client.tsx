@@ -31,7 +31,9 @@ import {
 } from '../../lib/molda-cloud-persistence'
 import { createCloudMirroredPintaPersistence } from '../../lib/pinta-cloud-persistence'
 import { NaoAbriuDaFaixa } from '../estados/estados-da-faixa'
+import { ZappyOuvirButton } from '../zappy-ouvir-button'
 import { EMBEDDED_APP_FRAME, EmbeddedAppLoadingBody } from './embedded-app-loading'
+import { quietGuardianInbox, useFaiscaToolHost } from './faisca-tool-host'
 import { useFocusMode } from './focus-mode'
 import { type MoldaGuidePersistence, MoldaMissionGuide } from './molda-mission-guide'
 import { PensaMissionBlocked } from './pensa-mission-blocked'
@@ -132,6 +134,22 @@ export function MoldaClient({
   const loadRevision = useRef(0)
   const router = useRouter()
   const { setWorkspaceActive } = useFocusMode()
+  // A tela da Faísca: o "Me ajuda" na barra e, com a oficina aberta, sem o menu do Kids.
+  const [workspaceOpen, setWorkspaceOpen] = useState(false)
+  const { askHelp } = useFaiscaToolHost(presentation?.band, workspaceOpen)
+  // Os arquivos que o responsável mandou pela aba "Criações" do Família: a galeria importa como
+  // dona e confirma. Só a criança na própria sessão (o BFF recusa o resto).
+  const guardianInbox = useMemo(
+    () => (audience === 'kids' && viewerId ? quietGuardianInbox('molda', viewerId) : undefined),
+    [audience, viewerId],
+  )
+  const onWorkspaceChange = useCallback(
+    (active: boolean) => {
+      setWorkspaceActive(active)
+      setWorkspaceOpen(active)
+    },
+    [setWorkspaceActive],
+  )
   // O Molda SEGUE a plataforma (hoje só claro) — sem toggle próprio.
   // ⚠️ O tema escuro não existe nesta plataforma desde 11/09/2026: este valor era uma
   // CONSTANTE calculada por um hook. Trocar por literal é apagar código morto, não mudar
@@ -329,7 +347,16 @@ export function MoldaClient({
       theme,
       presentation,
       presentationControls,
+      // O "Ouvir" da tela da Faísca: a voz do Zappy (ElevenLabs) nas frases fixas da oficina.
+      ...(audience === 'kids'
+        ? {
+            renderPlatformListen: ({ textos, rotulo }) => (
+              <ZappyOuvirButton textos={textos} {...(rotulo ? { rotulo } : {})} />
+            ),
+          }
+        : {}),
       ...(paletteLibrary ? { paletteLibrary } : {}),
+      ...(guardianInbox ? { guardianInbox } : {}),
       studioOwned: studioAvailable,
       onOpenStudio: () => router.push('/estudio'),
       ...(cenariosAvailable ? { onOpenCenarios: () => router.push('/molda/cenarios') } : {}),
@@ -379,6 +406,8 @@ export function MoldaClient({
     // ⚠️ `theme` saiu do dep array: ele virou constante quando o tema escuro deixou de existir
     // nesta plataforma (o hook que o calculava era código morto).
     [
+      audience,
+      guardianInbox,
       studioAvailable,
       presentation,
       presentationControls,
@@ -394,7 +423,7 @@ export function MoldaClient({
 
   // O selo "Guardado na sua conta", a seta da galeria e o sinal da conta ficam na
   // barra do Molda. O menu lateral é da alça do shell Kids (`hostChrome.menu` é null).
-  const { chrome: hostChrome, announcement } = useHostChrome({ cloud, syncing })
+  const { chrome: hostChrome, announcement } = useHostChrome({ cloud, syncing, askHelp })
 
   return (
     // ⚠️ A moldura é COMPARTILHADA com o `loading.tsx` da rota (ver
@@ -480,7 +509,7 @@ export function MoldaClient({
                   onCompletionControlChange={registerControl}
                   key={openRequest.revision}
                   adapter={adapter}
-                  onWorkspaceChange={setWorkspaceActive}
+                  onWorkspaceChange={onWorkspaceChange}
                   {...(persistence ? { persistence } : {})}
                 />
               </mod.MoldaHostChromeProvider>

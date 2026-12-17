@@ -27,7 +27,7 @@ describe('endereços dos cursos para pais e das abas do filho', () => {
   })
 
   test('a aba do filho: as quatro da Mesa, os nomes antigos e o padrão', () => {
-    expect(CHILD_TABS).toEqual(['semana', 'limites', 'autorizacoes', 'perfil'])
+    expect(CHILD_TABS).toEqual(['semana', 'criacoes', 'limites', 'autorizacoes', 'perfil'])
     expect(childTabOf('limites')).toBe('limites')
     // Os nomes de antes do lote 3 continuam abrindo no lugar certo.
     expect(childTabOf('jogo')).toBe('limites')

@@ -1,3 +1,4 @@
+import { useCreatorPresentation } from '@sistemazero/ui/creator-presentation'
 import { CreatorPresentationControls } from '@sistemazero/ui/creator-presentation-controls'
 import { SaveBadge } from './EditorSaveBadge'
 /**
@@ -85,6 +86,7 @@ import { PanelLook } from '../ui/Panel'
 import { useToast } from '../ui/Toast'
 import { CoachMarks } from './CoachMarks'
 import { PintaEditorProvider, PintaToolCurationProvider, useEditor } from './editorContext'
+import { FaiscaVectorEditor } from './faisca/FaiscaVectorEditor'
 import { LayerPanel } from './LayerPanel'
 import { MapSetEditor, RegionalSetEditor } from './MapSetEditor'
 import { PaletteBar } from './PaletteBar'
@@ -708,6 +710,7 @@ export function EditorScreen({
   } = usePintaApp()
   const catalog = usePintaGallery((state) => state.assets)
   const { showToast } = useToast()
+  const band = useCreatorPresentation()?.band
   const [stores] = useState(() => {
     const asset = gallery.getState().assets.find((a) => a.id === assetId)
     if (!asset) return null
@@ -927,6 +930,27 @@ export function EditorScreen({
         gallery: catalog.filter(isPintaMemoryAsset),
       }
     : null
+  const back = (): void => {
+    if (closing) return
+    setClosing(true)
+    void stores.editor
+      .getState()
+      .flush()
+      .then((result) => {
+        if (result.ok) {
+          closeEditor()
+          return
+        }
+        setClosing(false)
+        showToast(result.error)
+      })
+  }
+  // O Pinta da Faísca (16/12/2026): o editor próprio da faixa para os desenhos VETORIAIS. O gate é
+  // a faixa exata, nunca `creatorBandLayout` (que inclui o Explorador, que fica como está).
+  const faiscaVector =
+    band === 'faisca' &&
+    editorContext !== null &&
+    assetStyle(stores.editor.getState().asset.kind) === 'vector'
   const screen = (
     <>
       <AssetOpenMarker editor={stores.editor} />
@@ -936,27 +960,19 @@ export function EditorScreen({
         <AssetChangeReporter onChange={adapter.onChange} />
       ) : null}
       <div className="flex min-h-0 flex-1 flex-col">
-        <EditorTopbar
-          editor={stores.editor}
-          session={stores.session}
-          closing={closing}
-          onBack={() => {
-            if (closing) return
-            setClosing(true)
-            void stores.editor
-              .getState()
-              .flush()
-              .then((result) => {
-                if (result.ok) {
-                  closeEditor()
-                  return
-                }
-                setClosing(false)
-                showToast(result.error)
-              })
-          }}
-        />
-        {stores.projected ? (
+        {faiscaVector ? (
+          <VectorEditorScope>
+            <FaiscaVectorEditor onBack={lesson ? null : back} closing={closing} />
+          </VectorEditorScope>
+        ) : (
+          <EditorTopbar
+            editor={stores.editor}
+            session={stores.session}
+            closing={closing}
+            onBack={back}
+          />
+        )}
+        {faiscaVector ? null : stores.projected ? (
           <ProjectedMapWorkspace
             editor={stores.editor}
             catalog={catalog}

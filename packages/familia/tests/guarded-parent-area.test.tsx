@@ -93,6 +93,8 @@ describe('percurso parental por guarda', () => {
     ).toContain('Cursos concluídos3')
     expect(abas()).toEqual([
       ['Semana', true],
+      // As criações (16/12/2026) também são de quem acompanha (`read_progress`).
+      ['Criações', false],
       ['Perfil', false],
     ])
     expect(screen.queryByLabelText('Nome completo da criança') === null).toBe(true)

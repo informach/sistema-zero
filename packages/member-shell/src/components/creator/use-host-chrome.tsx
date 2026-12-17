@@ -8,6 +8,7 @@ import type {
   HostChrome,
   HostChromeAccount,
   HostChromeBack,
+  HostChromeHelp,
   HostChromeStatus,
 } from '../../lib/host-chrome'
 
@@ -51,10 +52,13 @@ export function useHostChrome({
   cloud,
   syncing = false,
   resolveBack = backToCreation,
+  askHelp = null,
 }: {
   cloud: CreationsCloud | null
   syncing?: boolean
   resolveBack?: (pathname: string) => BackDestination
+  /** O "Me ajuda" da barra (só a tela da Faísca pede). Passe um objeto estável ou `null`. */
+  askHelp?: { href: string; label: string } | null
 }): { chrome: HostChrome; announcement: string } {
   const state = useCloudSyncState(cloud)
   const router = useRouter()
@@ -87,9 +91,18 @@ export function useHostChrome({
     () => (accountOn ? { label: CLOUD_ACCOUNT_COPY.label } : null),
     [accountOn],
   )
+  const helpHref = askHelp?.href ?? null
+  const helpLabel = askHelp?.label ?? null
+  const help = useMemo<HostChromeHelp | null>(
+    () =>
+      helpHref && helpLabel
+        ? { label: helpLabel, href: helpHref, onNavigate: () => router.push(helpHref) }
+        : null,
+    [helpHref, helpLabel, router],
+  )
   const chrome = useMemo<HostChrome>(
-    () => ({ menu: null, status, back, account }),
-    [status, back, account],
+    () => ({ menu: null, status, back, account, askHelp: help }),
+    [status, back, account, help],
   )
   return { chrome, announcement: view?.announce ? view.text : '' }
 }

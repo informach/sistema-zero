@@ -5,7 +5,12 @@
  * `@sistemazero/molda/studio-library`.
  */
 export * from './assets/index'
-export type { MoldaHostAdapter, MoldaInitialModel } from './components/appContext'
+export type {
+  MoldaGuardianInbox,
+  MoldaHostAdapter,
+  MoldaInitialModel,
+  MoldaPlatformListen,
+} from './components/appContext'
 export type { MoldaCompletionControl } from './components/completionControl'
 export { MoldaHostChromeProvider, useMoldaHostChrome } from './components/hostChrome'
 export type { MoldaAppProps } from './components/MoldaApp'
@@ -15,6 +20,7 @@ export { COPY } from './core/copy'
 export type {
   MoldaHostChrome,
   MoldaHostChromeAccount,
+  MoldaHostChromeAskHelp,
   MoldaHostChromeBack,
   MoldaHostChromeMenu,
   MoldaHostChromeStatus,

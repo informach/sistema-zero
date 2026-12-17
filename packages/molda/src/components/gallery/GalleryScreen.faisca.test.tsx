@@ -1,0 +1,110 @@
+import { beforeEach, expect, test } from 'bun:test'
+import { creatorPedagogicalPresentation } from '@sistemazero/core/creator-tools'
+import { render, screen, waitFor, within } from '@testing-library/react'
+import { COPY } from '../../core/copy'
+import { FAISCA_SCENE_COPY } from '../../core/faiscaSceneCopy'
+import { galleryToJsonText } from '../../export/projectJson'
+import { createMemoryPersistence } from '../../state/memoryPersistence'
+import { resetMoldaPersistenceForTests } from '../../state/persistence'
+import { makeModel } from '../../testing/fixtures'
+import type { MoldaGuardianInbox } from '../appContext'
+import { MoldaApp } from '../MoldaApp'
+
+beforeEach(() => {
+  resetMoldaPersistenceForTests()
+})
+
+function creations(grid: HTMLElement): HTMLElement[] {
+  return within(grid)
+    .queryAllByRole('listitem')
+    .filter((item) => !item.hasAttribute('data-mld-new-card'))
+}
+
+test('Faísca: a galeria não tem "Importar projeto" nem "Baixar tudo" (é do responsável)', async () => {
+  render(
+    <MoldaApp
+      persistence={createMemoryPersistence([makeModel()])}
+      adapter={{ presentation: creatorPedagogicalPresentation('molda', 'faisca') }}
+    />,
+  )
+  const grid = await screen.findByRole('list', { name: COPY.a11y.galleryGrid })
+  await waitFor(() => expect(creations(grid)).toHaveLength(1))
+  expect(screen.queryByRole('button', { name: COPY.gallery.importJson }) === null).toBe(true)
+  expect(screen.queryByRole('button', { name: COPY.gallery.downloadAll }) === null).toBe(true)
+})
+
+test('Explorador: os dois continuam como antes', async () => {
+  render(
+    <MoldaApp
+      persistence={createMemoryPersistence([makeModel()])}
+      adapter={{ presentation: creatorPedagogicalPresentation('molda', 'explorador') }}
+    />,
+  )
+  const grid = await screen.findByRole('list', { name: COPY.a11y.galleryGrid })
+  await waitFor(() => expect(creations(grid)).toHaveLength(1))
+  expect(screen.getByRole('button', { name: COPY.gallery.importJson }) !== null).toBe(true)
+  expect(screen.getByRole('button', { name: COPY.gallery.downloadAll }) !== null).toBe(true)
+})
+
+for (const band of ['faisca', 'construtor'] as const) {
+  test(`${band}: o envio do responsável entra pelo importador, é confirmado e avisa uma vez`, async () => {
+    const acks: string[] = []
+    const persistence = createMemoryPersistence([])
+    const inbox: MoldaGuardianInbox = {
+      list: async () => [
+        {
+          id: 'envio-1',
+          name: 'galeria.molda.json',
+          file: new Blob([galleryToJsonText([makeModel()])], { type: 'application/json' }),
+        },
+        {
+          id: 'envio-2',
+          name: 'torto.molda.json',
+          file: new Blob(['{ isto não é json'], { type: 'application/json' }),
+        },
+      ],
+      ack: async (id) => {
+        acks.push(id)
+      },
+    }
+    render(
+      <MoldaApp
+        persistence={persistence}
+        adapter={{
+          presentation: creatorPedagogicalPresentation('molda', band),
+          guardianInbox: inbox,
+        }}
+      />,
+    )
+    await screen.findByText(FAISCA_SCENE_COPY.inbox)
+    await waitFor(() => expect(persistence.snapshot().some((a) => a.name === 'nave')).toBe(true))
+    // Só o que entrou é confirmado; o arquivo torto fica para a próxima abertura.
+    expect(acks).toEqual(['envio-1'])
+    expect(screen.getAllByText(FAISCA_SCENE_COPY.inbox)).toHaveLength(1)
+  })
+}
+
+test('sem nada que entre, nada é confirmado e não há aviso', async () => {
+  const acks: string[] = []
+  let lists = 0
+  render(
+    <MoldaApp
+      persistence={createMemoryPersistence([])}
+      adapter={{
+        guardianInbox: {
+          list: async () => {
+            lists++
+            return [{ id: 'x', name: 'x.json', file: new Blob(['nada']) }]
+          },
+          ack: async (id) => {
+            acks.push(id)
+          },
+        },
+      }}
+    />,
+  )
+  await waitFor(() => expect(lists).toBeGreaterThan(0))
+  await Bun.sleep(20)
+  expect(acks).toEqual([])
+  expect(screen.queryByText(FAISCA_SCENE_COPY.inbox) === null).toBe(true)
+})

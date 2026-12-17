@@ -81,6 +81,7 @@ import {
 } from '../ui/icons'
 import { useToast } from '../ui/Toast'
 import { AssetCard } from './AssetCard'
+import { customSizeSpecFor } from './customSize'
 import { TiledImportButton } from './TiledImportButton'
 import { useGallerySelection } from './useGallerySelection'
 
@@ -175,6 +176,20 @@ function suggestName(role: NewAssetRole, taken: ReadonlySet<string>): string {
   return ''
 }
 
+/** A folha nova do "Desenhar": o tamanho do responsável, se ele cabe no cenário vetorial. */
+const DEFAULT_NEW_DRAWING = { width: 480, height: 360 } as const
+export function newDrawingSizeOf(size: { width: number; height: number } | undefined): {
+  width: number
+  height: number
+} {
+  const spec = customSizeSpecFor('vector-background')
+  if (!size || !spec) return DEFAULT_NEW_DRAWING
+  const ok = (value: number) => Number.isInteger(value) && value >= spec.min && value <= spec.max
+  return ok(size.width) && ok(size.height)
+    ? { width: size.width, height: size.height }
+    : DEFAULT_NEW_DRAWING
+}
+
 export function GalleryScreen(): JSX.Element {
   // A tela inicial por faixa (11/12/2026): Faísca em blocos grandes, Explorador com a frase e o
   // "Novo desenho", Construtor na tabela de projetos. `null` = a galeria de sempre.
@@ -185,7 +200,8 @@ export function GalleryScreen(): JSX.Element {
   const look = useCreatorGalleryLook()
   const cardLayout = creatorGalleryLayout(look)
   const [order, setOrder] = useState<CreatorGalleryOrder>('recentes')
-  const { gallery, persistence, openAsset, takeInitialIntent, initialIntentVersion } = usePintaApp()
+  const { adapter, gallery, persistence, openAsset, takeInitialIntent, initialIntentVersion } =
+    usePintaApp()
   const hostChrome = usePintaHostChrome()
   const { showToast } = useToast()
   const recoveryNotice = usePintaGallery((state) => state.recoveryNotice)
@@ -492,6 +508,18 @@ export function GalleryScreen(): JSX.Element {
     if (restoring) return
     setRestoring(true)
     try {
+      showToast((await importBackupFile(file)).message)
+    } finally {
+      setRestoring(false)
+    }
+  }
+
+  /**
+   * O caminho ÚNICO de trazer um arquivo do Pinta (`.zip` ou `.pinta.json`) para a galeria: o
+   * "Trazer de volta" e os desenhos que o responsável manda (`adapter.guardianInbox`).
+   */
+  async function importBackupFile(file: File): Promise<{ added: number; message: string }> {
+    try {
       const read = await readPintaBackupFile(file)
       if (!read.ok) {
         const messages: Record<PintaBackupReadFailure, string> = {
@@ -501,38 +529,78 @@ export function GalleryScreen(): JSX.Element {
           'duplicate-backup': COPY.gallery.restoreZipDuplicate,
           'read-error': COPY.gallery.restoreError,
         }
-        showToast(messages[read.reason])
-        return
+        return { added: 0, message: messages[read.reason] }
       }
       const { assets: restored, warnings } = persistence.workshopReader
         ? await (await import('../../export/workshopDocument')).readPintaWorkshopBackup(read.text)
         : importPintaJson(read.text)
-      if (restored.length === 0) {
-        showToast(warnings[0] ?? COPY.gallery.restoreError)
-        return
-      }
+      if (restored.length === 0)
+        return { added: 0, message: warnings[0] ?? COPY.gallery.restoreError }
       const bundledMap = isTilemapBundle(restored)
       const { added, skipped } = await gallery
         .getState()
         .importAssets(restored, { atomic: bundledMap })
-      if (added === 0) {
-        showToast(gallery.getState().mutateError ?? COPY.gallery.restoreError)
-        return
-      }
+      if (added === 0)
+        return { added: 0, message: gallery.getState().mutateError ?? COPY.gallery.restoreError }
       const suffix = skipped > 0 || warnings.length > 0 ? COPY.gallery.restorePartial : ''
-      showToast(
-        (bundledMap && added === restored.length
-          ? COPY.gallery.restoredMapBundle
-          : added === 1
-            ? COPY.gallery.restoredOne
-            : COPY.gallery.restoredMany(added)) + suffix,
-      )
+      return {
+        added,
+        message:
+          (bundledMap && added === restored.length
+            ? COPY.gallery.restoredMapBundle
+            : added === 1
+              ? COPY.gallery.restoredOne
+              : COPY.gallery.restoredMany(added)) + suffix,
+      }
     } catch {
-      showToast(COPY.gallery.restoreError)
-    } finally {
-      setRestoring(false)
+      return { added: 0, message: COPY.gallery.restoreError }
     }
   }
+  const importBackupFileRef = useRef(importBackupFile)
+  importBackupFileRef.current = importBackupFile
+
+  // Os desenhos que o responsável mandou (16/12/2026): ao abrir a galeria, em qualquer faixa,
+  // cada arquivo entra pelo MESMO caminho do "Trazer de volta" e só depois é confirmado ao host.
+  // Falha não confirma (o arquivo volta na próxima vez) e não assusta a criança: fica no console.
+  const guardianInbox = adapter.guardianInbox
+  const inboxStarted = useRef(false)
+  useEffect(() => {
+    if (!guardianInbox || !loaded || inboxStarted.current) return
+    inboxStarted.current = true
+    let vivo = true
+    void (async () => {
+      let chegaram = 0
+      try {
+        const itens = await guardianInbox.list()
+        for (const item of itens) {
+          if (!vivo) return
+          try {
+            // Os bytes, não o Blob, viram o File: assim o nome (que diz se é .zip) vale sempre.
+            const file =
+              item.file instanceof File
+                ? item.file
+                : new File([await item.file.arrayBuffer()], item.name, { type: item.file.type })
+            const { added, message } = await importBackupFileRef.current(file)
+            if (added === 0) {
+              console.warn('[pinta] desenho do responsável não entrou', item.id, message)
+              continue
+            }
+            await guardianInbox.ack(item.id)
+            chegaram += 1
+          } catch (error) {
+            console.warn('[pinta] desenho do responsável não entrou', item.id, error)
+          }
+        }
+      } catch (error) {
+        console.warn('[pinta] não consegui ler os desenhos do responsável', error)
+      }
+      if (vivo && chegaram > 0)
+        showToast(chegaram === 1 ? COPY.faisca.inboxOne : COPY.faisca.inboxMany(chegaram))
+    })()
+    return () => {
+      vivo = false
+    }
+  }, [guardianInbox, loaded, showToast])
 
   // A pílula do cabeçalho diz o que acontece AGORA (o selo do host) ou, em repouso, que a nuvem
   // da conta está ligada: a imagem-modelo mostra "Guardado na sua conta" sem nada acontecendo.
@@ -585,10 +653,11 @@ export function GalleryScreen(): JSX.Element {
     const names = new Set(assets.map((asset) => asset.name))
     let name = 'meu-desenho'
     for (let number = 2; names.has(name); number += 1) name = `meu-desenho-${number}`
+    const { width, height } = newDrawingSizeOf(adapter.newDrawingSize)
     try {
       const asset = await gallery
         .getState()
-        .create({ kind: 'vector-background', name, width: 480, height: 360 })
+        .create({ kind: 'vector-background', name, width, height })
       if (asset) openAsset(asset.id)
       else showToast(gallery.getState().mutateError ?? COPY.editor.saveError)
     } catch {
@@ -772,8 +841,8 @@ export function GalleryScreen(): JSX.Element {
                       event.target.value = ''
                     }}
                   />
-                  {/* Na Faísca o "Trazer foto" mora na linha do Zappy, ao lado dos blocos de
-                      começar (a imagem-modelo de 14/12/2026). */}
+                  {/* Na Faísca não há "Trazer foto" (16/12/2026): trazer arquivo é coisa do
+                      responsável, na área dele (aba "Criações" no Família). */}
                   {faisca ? null : (
                     <Button variant="pill" onClick={openPhoto}>
                       <ImageIcon aria-hidden="true" />
@@ -815,14 +884,6 @@ export function GalleryScreen(): JSX.Element {
                         >
                           <Sparkles aria-hidden="true" />
                           {COPY.gallery.startFromTemplate}
-                        </button>
-                        <button
-                          type="button"
-                          className="sz-tool-band-start sz-tool-band-start--faisca sz-tool-band-start--branco"
-                          onClick={openPhoto}
-                        >
-                          <ImageIcon aria-hidden="true" />
-                          {COPY.gallery.importImage}
                         </button>
                       </>
                     ) : null
@@ -920,17 +981,20 @@ export function GalleryScreen(): JSX.Element {
                     <Button variant="pillPrimary" onClick={() => void gallery.getState().load()}>
                       {COPY.gallery.retry}
                     </Button>
-                    {/* O cartão lilás não aparece sem a galeria: o backup continua à mão. */}
-                    <Button
-                      variant="pillSoft"
-                      disabled={restoring}
-                      aria-busy={restoring}
-                      onClick={openRestore}
-                    >
-                      <Upload aria-hidden="true" />
-                      {restoring ? COPY.gallery.restoring : COPY.gallery.restore}
-                    </Button>
-                    {!selectionMode ? <TiledImportButton /> : null}
+                    {/* O cartão lilás não aparece sem a galeria: o backup continua à mão (fora
+                        da Faísca, onde trazer arquivo é do responsável). */}
+                    {faisca ? null : (
+                      <Button
+                        variant="pillSoft"
+                        disabled={restoring}
+                        aria-busy={restoring}
+                        onClick={openRestore}
+                      >
+                        <Upload aria-hidden="true" />
+                        {restoring ? COPY.gallery.restoring : COPY.gallery.restore}
+                      </Button>
+                    )}
+                    {!selectionMode && !faisca ? <TiledImportButton /> : null}
                   </div>
                 </div>
               ) : null}
@@ -1002,39 +1066,45 @@ export function GalleryScreen(): JSX.Element {
                     <h2 id={savedTitleId} className="sz-tool-cta-card__title">
                       {savedText}
                     </h2>
-                    <p className="sz-tool-cta-card__text">{COPY.gallery.savedHint}</p>
+                    <p className="sz-tool-cta-card__text">
+                      {faisca ? COPY.gallery.savedHintFaisca : COPY.gallery.savedHint}
+                    </p>
                   </div>
-                  <div className="flex flex-wrap items-center gap-2.5">
-                    {assets.length > 0 && !selectionMode ? (
-                      <Button variant="pillSoft" onClick={enterSelection}>
-                        <SquareCheckBig aria-hidden="true" />
-                        {COPY.gallery.select}
-                      </Button>
-                    ) : null}
-                    {/* Some no modo seleção: ele deslizaria para a posição do "Selecionar" que
+                  {/* Na Faísca (16/12/2026) o cartão só diz onde os desenhos estão: escolher,
+                      baixar e trazer arquivo moram na área do responsável. */}
+                  {faisca ? null : (
+                    <div className="flex flex-wrap items-center gap-2.5">
+                      {assets.length > 0 && !selectionMode ? (
+                        <Button variant="pillSoft" onClick={enterSelection}>
+                          <SquareCheckBig aria-hidden="true" />
+                          {COPY.gallery.select}
+                        </Button>
+                      ) : null}
+                      {/* Some no modo seleção: ele deslizaria para a posição do "Selecionar" que
                         acabou de desmontar (mesmo ícone) e baixaria a galeria INTEIRA ignorando
                         a marcação. A barra do modo é o comando dele. */}
-                    {assets.length > 0 && !selectionMode ? (
+                      {assets.length > 0 && !selectionMode ? (
+                        <Button
+                          variant="pillSoft"
+                          disabled={zipping}
+                          onClick={() => void handleDownloadAll()}
+                        >
+                          <Download aria-hidden="true" />
+                          {COPY.gallery.downloadAll}
+                        </Button>
+                      ) : null}
                       <Button
                         variant="pillSoft"
-                        disabled={zipping}
-                        onClick={() => void handleDownloadAll()}
+                        disabled={restoring}
+                        aria-busy={restoring}
+                        onClick={openRestore}
                       >
-                        <Download aria-hidden="true" />
-                        {COPY.gallery.downloadAll}
+                        <Upload aria-hidden="true" />
+                        {restoring ? COPY.gallery.restoring : COPY.gallery.restore}
                       </Button>
-                    ) : null}
-                    <Button
-                      variant="pillSoft"
-                      disabled={restoring}
-                      aria-busy={restoring}
-                      onClick={openRestore}
-                    >
-                      <Upload aria-hidden="true" />
-                      {restoring ? COPY.gallery.restoring : COPY.gallery.restore}
-                    </Button>
-                    {!selectionMode ? <TiledImportButton /> : null}
-                  </div>
+                      {!selectionMode ? <TiledImportButton /> : null}
+                    </div>
+                  )}
                 </div>
               </div>
             </section>
@@ -1091,6 +1161,7 @@ export function GalleryScreen(): JSX.Element {
         key={`${createOpen}-${onlyTemplates}`}
         open={createOpen}
         onlyTemplates={onlyTemplates}
+        templateStyle={faisca ? 'vector' : null}
         tilesets={tilesets}
         takenNames={takenNames}
         nativeWriterVersion={persistence.nativeWriterVersion}

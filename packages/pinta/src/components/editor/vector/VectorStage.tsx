@@ -236,6 +236,9 @@ type Gesture =
       base: PintaAsset
     }
   | { kind: 'pan'; pointerId: number; startClient: Vec2; startScroll: Vec2 }
+  // A Borracha da Faísca: passar o dedo apaga cada forma tocada no caminho. As formas saem sem
+  // desfazer a cada passo e o solto fecha UMA entrada de desfazer sobre a `base`.
+  | { kind: 'erase'; pointerId: number; base: PintaAsset }
   // Mover uma GUIA (só com a Selecionar): posição de partida + delta em px de TELA, como
   // mover forma. Sem undo: guia não é edição do desenho (vive na sessão).
   | {
@@ -312,8 +315,19 @@ const HANDLES: Array<{ id: ResizeHandleId; fx: number; fy: number }> = [
   { id: 'w', fx: 0, fy: 0.5 },
 ]
 
-export function VectorStage(): JSX.Element {
-  const [paper, setPaper] = useState<VectorPaper>('transparent')
+export function VectorStage({
+  layout = 'default',
+}: {
+  /**
+   * `faisca` (16/12/2026, o editor da Faísca): sem réguas, sem a escolha do fundo (a folha é
+   * sempre branca), sem a barra flutuante da seleção (a carta do Mexer é quem muda) e o desenho
+   * sempre inteiro à vista, ao abrir e quando a tela muda de tamanho.
+   */
+  layout?: 'default' | 'faisca'
+} = {}): JSX.Element {
+  const faiscaLayout = layout === 'faisca'
+  const [paperChoice, setPaper] = useState<VectorPaper>('transparent')
+  const paper: VectorPaper = faiscaLayout ? 'white' : paperChoice
   const { editor, session } = useEditorStores()
   const { showToast } = useToast()
   const {
@@ -365,6 +379,7 @@ export function VectorStage(): JSX.Element {
     endMaskEdit,
     releaseMaskSelected,
     centerSelectionPivot,
+    zoomToFit,
   } = useVectorEditor()
   const animationId = useSession((state) => state.animationId)
   const frameIndex = useSession((state) => state.frameIndex)
@@ -373,7 +388,7 @@ export function VectorStage(): JSX.Element {
   const showRulers = useSession((state) => state.showRulers)
   // Na Faísca o palco não mostra réguas (proposta visual de 11/12/2026): números de posição
   // não são do repertório da faixa. Elas continuam valendo nas outras faixas.
-  const faisca = useCreatorPresentation()?.band === 'faisca'
+  const faisca = useCreatorPresentation()?.band === 'faisca' || faiscaLayout
   const guides = useSession((state) => state.guides)
   const showGuides = useSession((state) => state.showGuides)
   const guidesLocked = useSession((state) => state.guidesLocked)
@@ -498,6 +513,20 @@ export function VectorStage(): JSX.Element {
   useLayoutEffect(() => {
     if (!maskEditId && gestureRef.current?.kind === 'move') endGestureRef.current()
   }, [maskEditId])
+
+  // Faísca: o desenho inteiro à vista ao abrir e sempre que o palco muda de tamanho (girar o
+  // tablet, abrir a barra do navegador). Sem `ResizeObserver` (happy-dom), só ao abrir.
+  const zoomToFitRef = useRef(zoomToFit)
+  zoomToFitRef.current = zoomToFit
+  useLayoutEffect(() => {
+    if (!faiscaLayout) return
+    zoomToFitRef.current()
+    const stage = stageRef.current
+    if (!stage || typeof ResizeObserver === 'undefined') return
+    const observer = new ResizeObserver(() => zoomToFitRef.current())
+    observer.observe(stage)
+    return () => observer.disconnect()
+  }, [faiscaLayout, stageRef])
 
   // Trocar de ferramenta descarta os pontos pendentes da Caneta.
   // biome-ignore lint/correctness/useExhaustiveDependencies: a dep é o GATILHO (trocou de ferramenta), não leitura
@@ -944,6 +973,18 @@ export function VectorStage(): JSX.Element {
     return toolToastFor(sample)
   }
 
+  /** A Borracha: tira a forma de cima sob o ponto, sem desfazer próprio (o gesto fecha um). */
+  function eraseAt(at: Vec2): void {
+    const reach = Math.max(6 / zoom, (style.stroke?.width ?? 0) / 2)
+    const hit = hitMovableShapeAt(currentShapes(), at, reach)
+    if (!hit) return
+    commitShapes(
+      currentShapes().filter((shape) => shape.id !== hit.id),
+      false,
+    )
+    setSelectedIds((current) => current.filter((id) => id !== hit.id))
+  }
+
   function handleCanvasPointerDown(event: PointerEvent<SVGSVGElement>): void {
     if (gradientAdjustShapeId) return
     if (!event.isPrimary || gestureStillActive()) return
@@ -992,13 +1033,16 @@ export function VectorStage(): JSX.Element {
       // Borracha e Balde do vetor agem na forma TOCADA (a de cima, com a folga do toque). A forma
       // trancada ou escondida não é alcançada (`hitMovableShapeAt`), e o `commitShapes` é o
       // mesmo das outras mudanças: um passo de desfazer por toque.
-      const hit = hitMovableShapeAt(currentShapes(), at, 6 / zoom)
-      if (!hit) return
       if (tool === 'eraser') {
-        commitShapes(currentShapes().filter((shape) => shape.id !== hit.id))
-        setSelectedIds(selectedIds.filter((id) => id !== hit.id))
+        // Passar o dedo apaga (16/12/2026, "Passe o dedo para apagar."): o gesto abre aqui e
+        // cada forma tocada no caminho sai; o solto fecha UM desfazer. A grossura escolhida é o
+        // alcance da borracha.
+        beginGesture({ kind: 'erase', pointerId: event.pointerId, base: editor.getState().asset })
+        eraseAt(at)
         return
       }
+      const hit = hitMovableShapeAt(currentShapes(), at, 6 / zoom)
+      if (!hit) return
       const color = typeof style.fill === 'string' ? style.fill : null
       // A figura (imagem importada) não tem tinta para trocar.
       if (!color || color === 'none' || hit.type === 'image') return
@@ -1458,6 +1502,11 @@ export function VectorStage(): JSX.Element {
 
     const at = svgPoint(event)
 
+    if (gesture.kind === 'erase') {
+      eraseAt(at)
+      return
+    }
+
     if (gesture.kind === 'marquee') {
       setMarquee({
         x: Math.min(gesture.start.x, at.x),
@@ -1880,7 +1929,7 @@ export function VectorStage(): JSX.Element {
 
   return (
     <div className="pin-stage relative flex min-h-0 min-w-0 flex-1 flex-col">
-      <VectorPaperPicker value={paper} onChange={setPaper} />
+      {faiscaLayout ? null : <VectorPaperPicker value={paper} onChange={setPaper} />}
       {/* As réguas (em cima e à esquerda) embrulham a CÉLULA do palco: as barras flutuantes
           abaixo são absolutas em relação a ela, então nascem abaixo da régua de cima. Na tela
           estreita não há régua: cada px vertical conta e a tira de 24 px é pouco para o dedo. */}
@@ -1974,6 +2023,7 @@ export function VectorStage(): JSX.Element {
         {tool !== 'reshape' &&
         selected.length > 0 &&
         !wide &&
+        !faiscaLayout &&
         !colorPick &&
         !gradientAdjustShapeId &&
         !maskEditId ? (

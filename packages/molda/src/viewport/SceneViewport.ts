@@ -83,6 +83,7 @@ import { SceneSelectionOutline } from './SceneSelectionOutline'
 import { SceneSkinWeightOverlay, type SceneSkinWeightTarget } from './SceneSkinWeightOverlay'
 import { SceneSupportOverlay } from './SceneSupportOverlay'
 import { SceneTransformGizmo } from './SceneTransformGizmo'
+import { SceneTurntableTable } from './SceneTurntableTable'
 import { SceneComponentPicker } from './sceneComponentPicking'
 import { SceneCutPicker } from './sceneCutPicking'
 import { pickSceneKnifePoint } from './sceneKnifePicking'
@@ -102,7 +103,7 @@ import type {
   SceneViewportPort,
 } from './sceneViewportTypes'
 import type { CameraView } from './types'
-import { ViewportCamera } from './viewportCamera'
+import { type SceneTurntableStop, turntableTable, ViewportCamera } from './viewportCamera'
 import { createViewportOrbit } from './viewportNavigation'
 import { workshopLights } from './workshopLights'
 
@@ -130,6 +131,11 @@ export class SceneViewport implements SceneViewportPort {
   private readonly poseGuide = new SceneSupportOverlay(4)
   private readonly previewGuide = new ScenePreviewGuide()
   private readonly moldeGuide = new SceneMoldeGuide()
+  /** A mesa presa da Faísca: `null` = a câmera de sempre. */
+  private turntable: SceneTurntableStop | null = null
+  private readonly turntableTable = new SceneTurntableTable()
+  private turntableFrame: string | null = null
+  private gridWanted = true
   private guideAnnotation: SceneGuideAnnotation | null = null
   private groundLabels: SceneGroundLabels | null = null
   private groundLabelsWanted = false
@@ -226,6 +232,7 @@ export class SceneViewport implements SceneViewportPort {
         this.brushCursor.root,
         this.ground.root,
         this.moldeGuide.root,
+        this.turntableTable.root,
         this.outline.root,
         this.pivot,
         ...this.lights,
@@ -694,7 +701,11 @@ export class SceneViewport implements SceneViewportPort {
     this.updateEditingEnabled()
     this.updateVisibility(supports, weights)
     if (first) this.frame()
-    else {
+    else if (this.turntable !== null) {
+      // A mesa só reenquadra quando cresce, e nunca no meio de um arrasto (o plano do gesto
+      // depende da câmera de quando ele começou).
+      if (!this.bodyMoving) this.applyTurntable(false)
+    } else {
       if (this.rig.keepBoundsInDepth(this.bounds(false)) && this.orbit)
         this.orbit.maxDistance = Math.max(
           this.orbit.maxDistance,
@@ -872,6 +883,12 @@ export class SceneViewport implements SceneViewportPort {
       this.onCameraChange,
     )
     orbit.enableDamping = !this.reducedMotion && this.paintMode !== 'paint'
+    if (this.turntable !== null) {
+      // Mesa presa: nada de girar, arrastar a vista ou aproximar com o dedo ou a roda.
+      orbit.enableRotate = false
+      orbit.enablePan = false
+      orbit.enableZoom = false
+    }
     return orbit
   }
 
@@ -945,7 +962,8 @@ export class SceneViewport implements SceneViewportPort {
       this.selected.length === 1
         ? this.index?.scene.worldMatrices.get(this.selected[0] ?? '')
         : undefined
-    this.pivot.visible = Boolean(world && bounds)
+    // Na mesa da Faísca não há eixos nem alças: só o contorno da peça escolhida.
+    this.pivot.visible = Boolean(world && bounds) && this.turntable === null
     const selectedNode =
       this.selected.length === 1 ? this.index?.scene.nodes.get(this.selected[0]!) : null
     const localBounds =
@@ -1162,6 +1180,7 @@ export class SceneViewport implements SceneViewportPort {
       [
         this.ground.root,
         this.moldeGuide.root,
+        this.turntableTable.root,
         this.outline.root,
         this.pivot,
         this.faces.root,
@@ -1177,8 +1196,56 @@ export class SceneViewport implements SceneViewportPort {
     )
   }
 
+  /**
+   * A mesa da Faísca (16/12/2026): a câmera fica na diagonal, presa em uma das quatro paradas
+   * (0, 90, 180 e 270 graus em volta da mesa), sem girar, arrastar ou aproximar, sempre
+   * enquadrando a mesa com a criação. A grade e os eixos saem; entram a mesa e a bandeirinha.
+   * `null` devolve a câmera de sempre.
+   */
+  setTurntableStop(stop: SceneTurntableStop | null): void {
+    if (this.disposed || stop === this.turntable) return
+    this.cancelGesture()
+    const leaving = stop === null
+    this.turntable = stop
+    if (leaving) {
+      this.turntableFrame = null
+      this.turntableTable.update(null)
+      this.ground.grid.visible = this.gridWanted
+      this.groundLabels?.setEnabled(this.gridWanted && this.groundLabelsWanted)
+      this.orbit?.dispose()
+      this.orbit = this.contextLost ? null : this.makeOrbit()
+      this.updateEditingEnabled()
+      this.updateVisibility()
+      return
+    }
+    this.ground.grid.visible = false
+    this.groundLabels?.setEnabled(false)
+    this.applyTurntable(true)
+    this.updateEditingEnabled()
+    this.updateVisibility()
+  }
+
+  private applyTurntable(force: boolean): void {
+    if (this.turntable === null) return
+    const table = turntableTable(this.bounds(false))
+    const key = JSON.stringify([this.turntable, table.bounds])
+    if (!force && key === this.turntableFrame) return
+    this.turntableFrame = key
+    this.turntableTable.update(table.half)
+    this.orbit?.dispose()
+    this.rig.setTurntableStop(this.turntable, table.bounds)
+    this.gizmo?.setCamera(this.rig.camera)
+    this.orbit = this.contextLost ? null : this.makeOrbit()
+    this.request()
+  }
+
   frame(selectionOnly = false): void {
     if (this.disposed) return
+    if (this.turntable !== null) {
+      this.cancelGesture()
+      this.applyTurntable(true)
+      return
+    }
     this.cancelGesture()
     this.rig.frame(this.bounds(selectionOnly) ?? this.bounds(false))
     this.orbit?.update()
@@ -1283,6 +1350,9 @@ export class SceneViewport implements SceneViewportPort {
   }
 
   setGridVisible(visible: boolean): void {
+    this.gridWanted = visible
+    // Na mesa da Faísca a grade fica escondida; a escolha vale ao sair dela.
+    if (this.turntable !== null) return
     if (this.disposed || visible === this.ground.grid.visible) return
     this.ground.grid.visible = visible
     // Sem a grade não há casas para dar nome: os rótulos somem junto.
@@ -1411,7 +1481,8 @@ export class SceneViewport implements SceneViewportPort {
     const enabled = !this.contextLost && !this.pose
     this.body?.setEnabled(!this.contextLost && (!this.pose || this.animationEditing))
     this.gizmo?.setEnabled(
-      !this.contextLost &&
+      this.turntable === null &&
+        !this.contextLost &&
         (!this.pose || this.animationEditing) &&
         !this.painting &&
         !this.skinPaintEnabled,
@@ -1898,6 +1969,7 @@ export class SceneViewport implements SceneViewportPort {
     this.poseGuide.dispose()
     this.previewGuide.dispose()
     this.moldeGuide.dispose()
+    this.turntableTable.dispose()
     this.pivotHandles?.dispose()
     this.weightPoints.dispose()
     this.brushCursor.dispose()

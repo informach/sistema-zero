@@ -21,6 +21,26 @@ não monta as rotas novas. Teste: `tests/family-billing-routes.test.ts`.
   `payerFirstName` vêm `null` quando quem paga não é mais adulto da família: a tela não pode ler
   `card.last4` sem conferir.
 
+## Criações na área do responsável (16/12/2026)
+
+`routes/guardian-creations.ts` (subpath `./routes/guardian-creations`):
+- `createParentCreationsRoutes(session, gateway, storage?, newId?)` → `{ list: {GET}, download:
+  {GET}, drops: {GET, POST}, drop: {DELETE} }` (params `{id, tool[, creationId|dropId]}`), para o
+  Família. Lista e envios pelo `createParentReportRoute`; a baixa troca a chave por link curto
+  (`application/gzip`, 10 min). O POST recebe o ARQUIVO no corpo (`application/octet-stream`, nome
+  em `x-sz-file-name`), confere sessão do documento, mesma origem, nome (extensões da ferramenta),
+  tamanho (teto do core) e o começo do arquivo (`guardianCreationFileLooksRight`: `{` ou `PK`),
+  lê os envios (a permissão e o espaço) ANTES de guardar, guarda na pasta do perfil e registra; o
+  Members recusou = o arquivo é apagado. O DELETE apaga o arquivo depois de cancelar.
+- `createCreationDropsRoutes({session, gateway, storage?})` → `{ list: {GET ?tool=}, ack: {POST} }`
+  para o Kids (`x-sz-viewer` igual ao perfil; o suporte só lê). Links `application/octet-stream`.
+- Cliente: `lib/guardian-creation-inbox.ts` (`createGuardianInbox(tool, {viewerId, fetcher?,
+  download?, basePath?})` → `{ list(): Promise<{id, name, file: Blob}[]>, ack(id) }`, sobre
+  `/api/criacoes/envios`). O arquivo que não baixou fica esperando.
+- `lib/pinta-paper-size.ts`: `newDrawingSizeFromGamification(body)` (`{width, height}`) e
+  `pintaPaperSizeFromGamification(body)`, do `parentControls` do `/gamification/me`.
+- Teste: `tests/guardian-creations-routes.test.ts`.
+
 ## Cancelar o recado já entregue (16/12/2026, Mesa da família, lote 6)
 
 `createGuardianHelpRoutes` ganhou `withdraw.POST` (params `{id, threadId}`): sessão gravável do

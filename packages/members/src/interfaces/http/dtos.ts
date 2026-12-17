@@ -589,6 +589,10 @@ export const ParentControlsBody = t.Object(
     /** Multiplayer (Etapa 5.2): entrar em salas de outras pessoas e abrir salas dos próprios jogos. */
     multiplayerParticipate: t.Optional(t.Boolean()),
     multiplayerHost: t.Optional(t.Boolean()),
+    /** Criações na área do responsável (16/12/2026): o tamanho da folha nova do Pinta. */
+    pintaPaperSize: t.Optional(
+      t.Union([t.Literal('pequena'), t.Literal('media'), t.Literal('grande')]),
+    ),
   },
   { additionalProperties: false, minProperties: 1 },
 )

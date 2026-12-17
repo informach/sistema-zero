@@ -19,6 +19,7 @@ import type { CriancaPagina } from '@/lib/crianca-data'
 import { fraseDaProximaFaixa, proximaFaixaDaCrianca } from '@/lib/crianca-faixa'
 import { fraseDoRestante, restanteHoje } from '@/lib/crianca-tempo'
 import { AutorizacoesAba } from './autorizacoes'
+import { CriacoesAba } from './criacoes'
 import { LimitesAba } from './limites'
 import { PerfilAba } from './perfil'
 import { SemanaAba } from './semana'
@@ -26,7 +27,7 @@ import { SemanaAba } from './semana'
 /**
  * A página da criança (Mesa da família, lote 3, 16/12/2026; pranchas CriancaSemana,
  * CriancaLimites, CriancaAutorizacoes, CriancaPerfil e a parte da criança de FamiliaCelular): o
- * caminho "Minha família / X", o cabeçalho na cor da faixa com "Abrir o Kids de X", as quatro abas
+ * caminho "Minha família / X", o cabeçalho na cor da faixa com "Abrir o Kids de X", as abas
  * sublinhadas e a aba aberta. Tudo vem pronto do servidor (`server/crianca.ts`); trocar de aba é
  * navegar (o servidor lê só a aba aberta). Quem acompanha sem todas as permissões vê as mesmas
  * abas, sem as que a guarda não alcança.
@@ -76,6 +77,7 @@ export function CriancaPaginaView({ pagina }: { pagina: CriancaPagina }) {
       ) : null}
       <Abas pagina={pagina} />
       {pagina.aba === 'semana' ? <SemanaAba pagina={pagina} /> : null}
+      {pagina.aba === 'criacoes' ? <CriacoesAba pagina={pagina} /> : null}
       {pagina.aba === 'limites' ? <LimitesAba pagina={pagina} /> : null}
       {pagina.aba === 'autorizacoes' ? <AutorizacoesAba pagina={pagina} /> : null}
       {pagina.aba === 'perfil' ? <PerfilAba pagina={pagina} /> : null}

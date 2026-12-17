@@ -74,6 +74,7 @@ describe('o cabeçalho e as abas', () => {
     expect(screen.getByText(/Passa para a faixa Construtor/)).toBeTruthy()
     expect(abas()).toEqual([
       { texto: 'Semana', href: `/minha-familia/crianca/${THEO}`, atual: true },
+      { texto: 'Criações', href: `/minha-familia/crianca/${THEO}?aba=criacoes`, atual: false },
       {
         texto: 'LimitesLimites e aparelhos',
         href: `/minha-familia/crianca/${THEO}?aba=limites`,
@@ -96,7 +97,7 @@ describe('o cabeçalho e as abas', () => {
         pagina={paginaDoTheo({ guarda: guardaDoTheo('companion', ['read_progress']) })}
       />,
     )
-    expect(abas().map((aba) => aba.texto)).toEqual(['Semana', 'Perfil'])
+    expect(abas().map((aba) => aba.texto)).toEqual(['Semana', 'Criações', 'Perfil'])
     expect(screen.getByText(/Você acompanha como responsável/)).toBeTruthy()
     // Sem decidir: nem os pedidos do Mural nem o limite do dia.
     expect(screen.queryByText('Pedidos do Mural') === null).toBe(true)
@@ -414,5 +415,52 @@ describe('a aba Perfil', () => {
     expect(screen.getByRole('heading', { name: 'Seu acompanhamento' })).toBeTruthy()
     expect(screen.queryByRole('link', { name: /Ver as vagas/ }) === null).toBe(true)
     expect(screen.queryByText(/Quer só parar por um tempo/) === null).toBe(true)
+  })
+})
+
+describe('a aba Criações (16/12/2026)', () => {
+  test('as criações do Pinta e do Molda, os envios esperando e o tamanho da folha', async () => {
+    const chamadas = install((chamada) =>
+      chamada.method === 'PUT'
+        ? Response.json({ controls: { pintaPaperSize: 'grande' } })
+        : chamada.method === 'DELETE'
+          ? Response.json({ id: '20000000-0000-4000-8000-000000000001', canceled: true })
+          : Response.json({}),
+    )
+    render(<CriancaPaginaView pagina={paginaDoTheo({ aba: 'criacoes' })} />)
+    expect(screen.getByRole('heading', { name: 'Desenhos do Pinta' })).toBeTruthy()
+    expect(screen.getByRole('heading', { name: 'Criações do Molda' })).toBeTruthy()
+    expect(screen.getByRole('button', { name: 'Baixar imagem' })).toBeTruthy()
+    expect(screen.getByRole('button', { name: 'Baixar modelo 3D' })).toBeTruthy()
+    expect(screen.getAllByRole('button', { name: 'Baixar arquivo' })).toHaveLength(2)
+    expect(screen.getByRole('heading', { name: 'Trazer arquivo para a criança' })).toBeTruthy()
+    expect(screen.getByText('nave.pinta.json')).toBeTruthy()
+    // Cancelar o envio que espera.
+    fireEvent.click(screen.getByRole('button', { name: /Cancelar o envio de nave.pinta.json/ }))
+    await waitFor(() => expect(screen.queryByText('nave.pinta.json') === null).toBe(true))
+    // O tamanho da folha grava pelas chaves dos pais.
+    fireEvent.click(screen.getByRole('button', { name: /Grande/ }))
+    await waitFor(() => expect(chamadas.some((chamada) => chamada.method === 'PUT')).toBe(true))
+    const put = chamadas.find((chamada) => chamada.method === 'PUT')
+    expect(put?.url).toBe(`/api/familia/children/${THEO}/controls`)
+    expect(put?.body).toEqual({ pintaPaperSize: 'grande' })
+  })
+
+  test('quem só acompanha baixa, mas não manda arquivo nem muda a folha', () => {
+    install()
+    render(
+      <CriancaPaginaView
+        pagina={paginaDoTheo({
+          aba: 'criacoes',
+          guarda: guardaDoTheo('companion', ['read_progress']),
+        })}
+      />,
+    )
+    expect(screen.getByRole('button', { name: 'Baixar imagem' })).toBeTruthy()
+    expect(screen.queryByRole('heading', { name: 'Trazer arquivo para a criança' }) === null).toBe(
+      true,
+    )
+    expect(screen.queryByRole('heading', { name: 'Tamanho da folha nova' }) === null).toBe(true)
+    expect(screen.getByText(/ficam com quem decide pela criança/)).toBeTruthy()
   })
 })
