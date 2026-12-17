@@ -319,7 +319,10 @@ export default async function AppLayout({ children }: { children: React.ReactNod
                     <PlatformFrame>
                       <KidsLessonCopy>
                         <PintaAccountSession audience="kids" session={session}>
-                          <VozDaAplicacao ativa={vozDoZappy}>
+                          <VozDaAplicacao
+                            fallbackNavegador={process.env.RAILWAY_ENVIRONMENT_NAME === 'staging'}
+                            ativa={vozDoZappy}
+                          >
                             {/* Os estados de espera e de falha no jeito da faixa (16/12/2026). */}
                             <EstadosDaFaixaKids>{children}</EstadosDaFaixaKids>
                           </VozDaAplicacao>

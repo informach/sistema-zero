@@ -6,6 +6,7 @@ import { trechosDaFala } from '../use-scene-voice'
 import {
   dividirRoteiros,
   resolverVozesDaPlataforma,
+  useFallbackNavegador,
   useVozDoZappyNaPlataforma,
   vozesJaResolvidas,
 } from '../voz-zappy-plataforma'
@@ -43,9 +44,10 @@ export const vozDoZappyParaOEstudio: StudioZappyVoice = {
 
 export function VozDoZappyNoEstudio(): null {
   const ativa = useVozDoZappyNaPlataforma()
+  const fallbackToBrowser = useFallbackNavegador()
   useEffect(() => {
     if (!ativa) return
-    return setStudioZappyVoice(vozDoZappyParaOEstudio)
-  }, [ativa])
+    return setStudioZappyVoice({ ...vozDoZappyParaOEstudio, fallbackToBrowser })
+  }, [ativa, fallbackToBrowser])
   return null
 }

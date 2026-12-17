@@ -62,6 +62,7 @@ const CONCORRENCIA = 3
 const PRAZO_DA_SINTESE_MS = 20_000
 
 export type VozPlataformaLimites = {
+  pausaSinteseAte?: number
   perfil: InMemoryRateLimiter
   global: InMemoryRateLimiter
   /** A mesma key sendo gerada em outro pedido: espera aquela em vez de pagar de novo. */
@@ -245,6 +246,12 @@ export function createVozZappyPlataformaRoutes({
               urls.set(key, await emAndamento)
               return
             }
+            // Uma recusa do provedor não deve consumir a cota de cada criança da réplica.
+            // Os arquivos prontos e os pedidos em andamento continuam acessíveis acima.
+            if ((box.pausaSinteseAte ?? 0) > Date.now()) {
+              urls.set(key, null)
+              return
+            }
             // ⚠️ `check` CONSOME: do mais estreito para o mais largo, e só para a fala NOVA. A
             // recusa do perfil não gasta a cota global de todas as crianças.
             if (!box.perfil.check(user.id).allowed || !box.global.check('all').allowed) {
@@ -260,6 +267,13 @@ export function createVozZappyPlataformaRoutes({
                 return url
               } catch (erro) {
                 falhas += 1
+                if (
+                  process.env.RAILWAY_ENVIRONMENT_NAME === 'staging' &&
+                  erro instanceof Error &&
+                  erro.message === 'VOICE_PROVIDER_401'
+                ) {
+                  box.pausaSinteseAte = Date.now() + 60_000
+                }
                 // O nome do erro e o motivo nosso; nunca o texto, a chave nem o corpo do provedor.
                 console.error('[voz-zappy-plataforma] fala não gerada', {
                   name: erro instanceof Error ? erro.name : typeof erro,
