@@ -3,7 +3,7 @@
  * Um por `<MoldaApp>` (nada global: dois apps na mesma página não se veem).
  */
 import type { CreatorPedagogicalPresentation } from '@sistemazero/core/creator-tools'
-import { createContext, useContext } from 'react'
+import { createContext, type ReactNode, useContext } from 'react'
 import { useStore } from 'zustand'
 import type { MoldaStarterBox } from '../core/model'
 import type { MoldaToolAccess } from '../core/toolFamilies'
@@ -28,7 +28,32 @@ export interface MoldaPaletteLibraryPort {
   subscribe(listener: () => void): () => void
 }
 
+/**
+ * As criações que o RESPONSÁVEL mandou para a criança (16/12/2026, a aba "Criações" do Família).
+ * A galeria lê os pendentes ao abrir, importa cada arquivo pelo MESMO caminho do "Importar
+ * projeto" (a criança grava como dona) e confirma com `ack`; o que falha não é confirmado e volta
+ * na próxima abertura.
+ */
+export interface MoldaGuardianInbox {
+  list: () => Promise<Array<{ id: string; name: string; file: Blob }>>
+  ack: (id: string) => Promise<void>
+}
+
+/** O "Ouvir" da plataforma (a voz do Zappy no Kids); o mesmo formato do Pensa. */
+export type MoldaPlatformListen = (props: {
+  textos: readonly string[]
+  rotulo?: string
+}) => ReactNode
+
 export interface MoldaHostAdapter {
+  /**
+   * O "Ouvir" da Faísca (16/12/2026): as frases fixas do Zappy saem na voz da plataforma. Só
+   * texto escrito pelo Molda (conjunto fechado), nunca o da criança. Ausente: o Molda mostra um
+   * "Ouvir" com a voz do aparelho.
+   */
+  renderPlatformListen?: MoldaPlatformListen
+  /** Criações enviadas pelo responsável; ausente = nada a receber. */
+  guardianInbox?: MoldaGuardianInbox
   presentation?: CreatorPedagogicalPresentation
   presentationControls?: import('@sistemazero/ui/creator-presentation').CreatorPresentationController
   /** "Minhas paletas" compartilhada com o Pinta pelo mesmo perfil. */

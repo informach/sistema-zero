@@ -1,3 +1,4 @@
+import { useCreatorPresentation } from '@sistemazero/ui/creator-presentation'
 import type { UseStore } from 'idb-keyval'
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import { COPY } from '../../../core/copy'
@@ -9,9 +10,11 @@ import { openSceneWorkshop } from '../../../state/openSceneWorkshop'
 import type { SceneEditorStore } from '../../../state/sceneEditorStore'
 import { createScenePersistence } from '../../../state/scenePersistence'
 import type { SceneViewportFactory } from '../../../viewport/sceneViewportTypes'
+import { useOptionalMoldaApp } from '../../appContext'
 import type { MoldaCompletionControl } from '../../completionControl'
 import { Button } from '../../ui/Button'
 import type { ResyncToStudio } from '../useStudioResync'
+import { FaiscaSceneWorkshop } from './faisca/FaiscaSceneWorkshop'
 import type { SceneExitMode } from './SceneExitControl'
 import type { RestoreSceneProject } from './SceneProjectRestore'
 import { SceneStart } from './SceneStart'
@@ -47,6 +50,11 @@ export function SceneWorkshopHost({
   /** O editor do documento aberto (`null` ao fechar). É assim que o bloco de aula lê e salva. */
   onEditorChange?: (editor: SceneEditorStore | null) => void
 }) {
+  // A Faísca (16/12/2026) tem a oficina dela; o gate é a FAIXA, nunca o `creatorBandLayout` (que
+  // inclui o Explorador). O bloco de aula (`exitable === false`) segue na oficina de sempre: as
+  // conferências da aula contam com as ferramentas dela.
+  const faisca = useCreatorPresentation()?.band === 'faisca' && exitable
+  const listen = useOptionalMoldaApp()?.adapter.renderPlatformListen
   const scope = useMemo(
     () => ({ store, persistence: createScenePersistence(store), active: false }),
     [store],
@@ -174,6 +182,18 @@ export function SceneWorkshopHost({
           onOpen={choose}
           onRestore={restore}
           viewportFactory={viewportFactory}
+        />
+      ) : current && faisca ? (
+        <FaiscaSceneWorkshop
+          key={current.id}
+          editor={current.editor}
+          storage={current.editor.storage}
+          recovery={current.editor.recovery}
+          viewportFactory={viewportFactory}
+          theme={theme}
+          onExit={leave}
+          listen={listen}
+          {...(resyncToStudio ? { resyncToStudio, canResyncToStudio } : {})}
         />
       ) : current ? (
         <SceneWorkshop

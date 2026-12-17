@@ -74,6 +74,67 @@ export function framingBounds(
   return modelBounds({ parts: selected.length > 0 ? selected : visible })
 }
 
+/**
+ * A mesa da Faísca (16/12/2026): a câmera fica presa em quatro paradas, a mesma diagonal de cima
+ * girada de 90 em 90 graus em volta do alvo. Nada de câmera livre, eixos ou números.
+ */
+export type SceneTurntableStop = 0 | 1 | 2 | 3
+export const SCENE_TURNTABLE_STOPS: readonly SceneTurntableStop[] = [0, 1, 2, 3]
+
+function yaw(vector: Vec3Tuple, stop: SceneTurntableStop): Vec3Tuple {
+  // Exato nos quartos de volta: cos/sin de 90° em ponto flutuante deixariam restos de 1e-16.
+  const cos = [1, 0, -1, 0][stop]!
+  const sin = [0, 1, 0, -1][stop]!
+  const [x, y, z] = vector
+  return [x * cos + z * sin, y, -x * sin + z * cos].map((value) => value || 0) as Vec3Tuple
+}
+type Vec3Tuple = [number, number, number]
+
+/** De onde a câmera olha (do alvo para a câmera, unitário). Parada 0: a diagonal da oficina. */
+export function turntableDirection(stop: SceneTurntableStop): Vec3Tuple {
+  const unit = 1 / Math.sqrt(3)
+  return yaw([unit, unit, unit], stop)
+}
+
+/**
+ * As setas da Faísca andam pela mesa a partir de quem olha: `right` é o eixo do chão que vai para
+ * a direita da tela e `away` o que vai para o fundo. Na diagonal os dois eixos do chão empatam;
+ * a regra fixa (X para a direita e −Z para o fundo na parada 0, girados com a câmera) faz a seta
+ * da direita andar para a direita na tela e a de trás subir na tela em todas as paradas.
+ */
+export function turntableGroundAxes(stop: SceneTurntableStop): {
+  right: Vec3Tuple
+  away: Vec3Tuple
+} {
+  return { right: yaw([1, 0, 0], stop), away: yaw([0, 0, -1], stop) }
+}
+
+/**
+ * A mesa da Faísca: um tampo quadrado de casas de 2 (o tamanho do bloco), com as linhas nos
+ * ímpares para o bloco do centro caber numa casa. Começa com 5 casas de lado e cresce de casa em
+ * casa quando a criação passa da borda. `bounds` é o que a câmera enquadra: a mesa inteira e a
+ * criação em pé nela.
+ */
+export function turntableTable(creation: Bounds | null): { half: number; bounds: Bounds } {
+  const reach = creation
+    ? Math.max(
+        Math.abs(creation.min[0]),
+        Math.abs(creation.max[0]),
+        Math.abs(creation.min[2]),
+        Math.abs(creation.max[2]),
+      )
+    : 0
+  const finite = Number.isFinite(reach) ? reach : 0
+  const half = 5 + 2 * Math.max(0, Math.ceil((finite + 1 - 5) / 2))
+  return {
+    half,
+    bounds: {
+      min: [-half, Math.min(0, creation?.min[1] ?? 0), -half],
+      max: [half, Math.max(2, creation?.max[1] ?? 0), half],
+    },
+  }
+}
+
 /** Camera math without a renderer, DOM, listeners, or document mutation. */
 export class ViewportCamera {
   readonly perspective = new PerspectiveCamera(45, 1, 0.1, 500)
@@ -120,6 +181,13 @@ export class ViewportCamera {
     const direction = view === 'free' ? freeDirection : new Vector3(...VIEW_DIRECTIONS[view])
     this.applyFrame(view, bounds, direction, true)
     this.freeDirection.copy(freeDirection)
+  }
+
+  /** Uma parada da mesa: ortográfica na diagonal, enquadrando `bounds` (a mesa e a criação). */
+  setTurntableStop(stop: SceneTurntableStop, bounds: Bounds | null): void {
+    const direction = new Vector3(...turntableDirection(stop))
+    this.applyFrame('free', bounds, direction, true)
+    this.freeDirection.copy(direction)
   }
 
   frame(bounds: Bounds | null): void {

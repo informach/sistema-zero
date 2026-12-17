@@ -33,6 +33,7 @@ import type { ChangeEvent, JSX } from 'react'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { type MoldaAssetSummary, unlistedReadIssues } from '../../core/assetSummary'
 import { COPY } from '../../core/copy'
+import { FAISCA_SCENE_COPY } from '../../core/faiscaSceneCopy'
 import {
   EMPTY_GALLERY_FILTERS,
   filterGalleryAssets,
@@ -214,61 +215,108 @@ export function GalleryScreen({ onOpen }: { onOpen: (id: string) => void }): JSX
     if (!file || restoring) return
     setRestoring(true)
     try {
+      const result = await restoreBackupFile(file)
+      showToast(result.message)
+    } finally {
+      setRestoring(false)
+    }
+  }
+
+  /**
+   * O caminho do "Importar projeto", sem tela: lê o `.zip` ou o `.molda.json` e grava as
+   * criações como da criança. `ok` só quando tudo entrou (é o que deixa confirmar o envio do
+   * responsável). Nunca lança.
+   */
+  async function restoreBackupFile(file: File): Promise<{ ok: boolean; message: string }> {
+    try {
       const read = await readMoldaBackupFile(file)
-      if (!read.ok) {
-        showToast(RESTORE_MESSAGES[read.reason])
-        return
-      }
+      if (!read.ok) return { ok: false, message: RESTORE_MESSAGES[read.reason] }
       const bundle = await readMoldaBackupProjects(file)
-      if (!bundle.ok) {
-        showToast(RESTORE_MESSAGES[bundle.reason])
-        return
-      }
+      if (!bundle.ok) return { ok: false, message: RESTORE_MESSAGES[bundle.reason] }
       const raw = read.source === 'json' ? JSON.parse(read.text) : null
       const native = raw?.kind === 'model' && raw.formatVersion >= 2
       const parsed = native ? null : importMoldaJson(read.text)
       const texts = bundle.projects.slice()
       if (!parsed && read.source === 'json') texts.push(read.text)
-      if (!parsed && !texts.length) {
-        showToast(COPY.gallery.importFailed)
-        return
-      }
+      if (!parsed && !texts.length) return { ok: false, message: COPY.gallery.importFailed }
       // Validate all project entries before the first write, including unknown future versions.
       const projects: Array<{ name: string; json: string }> = []
       for (const json of texts) {
         const project = readSceneDocument(JSON.parse(json))
-        if (project.status !== 'valid') {
-          showToast(COPY.gallery.importFailed)
-          return
-        }
+        if (project.status !== 'valid') return { ok: false, message: COPY.gallery.importFailed }
         projects.push({ name: project.document.name, json })
       }
       const total = (parsed?.assets.length ?? 0) + projects.length
-      if (!total) {
-        showToast(COPY.gallery.importedNone)
-        return
-      }
+      if (!total) return { ok: false, message: COPY.gallery.importedNone }
       let imported = 0
       const previous = await gallery.getState().importAssets(parsed?.assets ?? [])
       imported += previous.imported
-      if (previous.reason) {
-        showToast(
-          previous.reason === 'storage-budget' ? COPY.gallery.storageBudget : COPY.toast.saveFailed,
-        )
-        return
-      }
+      if (previous.reason)
+        return {
+          ok: false,
+          message:
+            previous.reason === 'storage-budget'
+              ? COPY.gallery.storageBudget
+              : COPY.toast.saveFailed,
+        }
       const next = projects.length
         ? await gallery.getState().importProjects(projects)
         : { imported: 0 }
       imported += next.imported
-      if (next.reason || parsed?.skipped) showToast(COPY.gallery.importedPartial(imported))
-      else showToast(COPY.gallery.imported(imported))
+      if (next.reason || parsed?.skipped)
+        return { ok: false, message: COPY.gallery.importedPartial(imported) }
+      return { ok: true, message: COPY.gallery.imported(imported) }
     } catch {
-      showToast(COPY.gallery.importFailed)
-    } finally {
-      setRestoring(false)
+      return { ok: false, message: COPY.gallery.importFailed }
     }
   }
+
+  // As criações que o responsável mandou (16/12/2026, a aba "Criações" do Família): ao abrir a
+  // galeria, em qualquer faixa, cada arquivo entra pelo MESMO caminho do "Importar projeto" e só
+  // então é confirmado; o que falha fica para a próxima vez. Um aviso só, mesmo com vários.
+  // O adapter pode mudar de identidade a cada render do host: a leitura é uma por montagem, e um
+  // envio que já entrou nesta montagem nunca é importado de novo (nem antes do `ack` chegar).
+  const inboxRef = useRef(adapter.guardianInbox)
+  inboxRef.current = adapter.guardianInbox
+  const hasInbox = adapter.guardianInbox !== undefined
+  const inboxDone = useRef(new Set<string>())
+  const restoreRef = useRef(restoreBackupFile)
+  restoreRef.current = restoreBackupFile
+  useEffect(() => {
+    const inbox = inboxRef.current
+    if (!hasInbox || !inbox) return
+    let cancelled = false
+    void (async () => {
+      let received = 0
+      try {
+        const pending = await inbox.list()
+        for (const entry of pending) {
+          if (cancelled) return
+          if (inboxDone.current.has(entry.id)) continue
+          inboxDone.current.add(entry.id)
+          const file = new File([entry.file], entry.name, { type: entry.file.type })
+          const result = await restoreRef.current(file)
+          if (!result.ok) {
+            // Não entrou: fica pendente para a próxima abertura.
+            inboxDone.current.delete(entry.id)
+            continue
+          }
+          try {
+            await inbox.ack(entry.id)
+          } catch {
+            // Sem a confirmação o arquivo volta na próxima abertura; a criação já entrou.
+          }
+          received++
+        }
+      } catch {
+        return
+      }
+      if (received && !cancelled) showToast(FAISCA_SCENE_COPY.inbox)
+    })()
+    return () => {
+      cancelled = true
+    }
+  }, [hasInbox, showToast])
 
   async function duplicate(asset: MoldaAssetSummary): Promise<void> {
     const copy = await gallery.getState().duplicate(asset.id)
@@ -568,8 +616,9 @@ export function GalleryScreen({ onOpen }: { onOpen: (id: string) => void }): JSX
                     >
                       {COPY.gallery.retry}
                     </button>
-                    {/* O cartão lilás não aparece sem a galeria: o backup continua à mão. */}
-                    {restoreButton}
+                    {/* O cartão lilás não aparece sem a galeria: o backup continua à mão (menos na
+                        Faísca, em que trazer arquivo é do responsável). */}
+                    {faisca ? null : restoreButton}
                   </div>
                 </div>
               ) : empty ? (
@@ -698,7 +747,7 @@ export function GalleryScreen({ onOpen }: { onOpen: (id: string) => void }): JSX
                     <p className="sz-tool-cta-card__text">{GALLERY_SHELL_COPY.savedHint}</p>
                   </div>
                   <div className="flex flex-wrap items-center gap-2.5">
-                    {assets.length > 0 || packing ? (
+                    {!faisca && (assets.length > 0 || packing) ? (
                       <button
                         type="button"
                         className="sz-tool-pill sz-tool-pill--creme"
@@ -720,7 +769,7 @@ export function GalleryScreen({ onOpen }: { onOpen: (id: string) => void }): JSX
                           : COPY.gallery.downloadAll}
                       </button>
                     ) : null}
-                    {restoreButton}
+                    {faisca ? null : restoreButton}
                   </div>
                 </div>
               </div>

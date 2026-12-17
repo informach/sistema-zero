@@ -15,6 +15,7 @@ import type { ScenePreviewGuideState } from './ScenePreviewGuide'
 import type { SceneSkinWeightTarget } from './SceneSkinWeightOverlay'
 import type { SceneDrawIssue } from './sceneRenderResource'
 import type { CameraView } from './types'
+import type { SceneTurntableStop } from './viewportCamera'
 
 export interface SceneGuideInput {
   rig?: {
@@ -94,6 +95,12 @@ export interface SceneViewportPort {
   /** Ferramenta Puxar: as alças de mover puxam e se chamam pelo rótulo dado; `null` desliga. */
   setPullTool?(label: string | null): void
   frame(selectionOnly?: boolean): void
+  /**
+   * A mesa da Faísca (16/12/2026): câmera ortográfica na diagonal presa numa das quatro paradas
+   * (0 a 3, de 90 em 90 graus), sem girar, arrastar ou aproximar, enquadrando a mesa e a criação;
+   * sem grade nem eixos, com a mesa e a bandeirinha. `null` volta à câmera de sempre.
+   */
+  setTurntableStop?(stop: SceneTurntableStop | null): void
   zoom?(factor: number): void
   ensureVisible?(ids: readonly string[]): void
   setTransformTool(tool: SceneTransformTool): void

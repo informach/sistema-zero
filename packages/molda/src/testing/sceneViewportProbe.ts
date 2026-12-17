@@ -1,5 +1,6 @@
 import type { MoldaSceneDocument } from '../scene/document'
 import type { SceneViewportCallbacks, SceneViewportFactory } from '../viewport/sceneViewportTypes'
+import type { SceneTurntableStop } from '../viewport/viewportCamera'
 
 /** Complete non-GPU port. Integration tests observe document/lifecycle output, not pixels. */
 export function sceneViewportProbe() {
@@ -7,9 +8,21 @@ export function sceneViewportProbe() {
     callbacks: SceneViewportCallbacks
     document: MoldaSceneDocument | null
     disposed: number
+    /** Cada parada pedida pela mesa da Faísca, em ordem. */
+    turntable: Array<SceneTurntableStop | null>
+    /** O último passo de mover pedido (`setMovementStep`). */
+    movementStep: number | null
+    transformTool: string | null
   }> = []
   const factory: SceneViewportFactory = (_canvas, callbacks) => {
-    const state: (typeof ports)[number] = { callbacks, document: null, disposed: 0 }
+    const state: (typeof ports)[number] = {
+      callbacks,
+      document: null,
+      disposed: 0,
+      turntable: [],
+      movementStep: null,
+      transformTool: null,
+    }
     ports.push(state)
     return {
       setDocument: (document) => {
@@ -20,7 +33,15 @@ export function sceneViewportProbe() {
       setIsolation: () => {},
       setView: () => {},
       frame: () => {},
-      setTransformTool: () => {},
+      setTurntableStop: (stop) => {
+        state.turntable.push(stop)
+      },
+      setMovementStep: (step) => {
+        state.movementStep = step
+      },
+      setTransformTool: (tool) => {
+        state.transformTool = tool
+      },
       setAreaTool: () => {},
       setComponentSelection: () => {},
       setPaintTarget: () => {},

@@ -83,7 +83,7 @@ export function HostBackLink({ back }: { back: MoldaHostChromeBack }): JSX.Eleme
   )
 }
 
-function isPlainClick(event: MouseEvent): boolean {
+export function isPlainClick(event: MouseEvent): boolean {
   return (
     event.button === 0 &&
     !event.defaultPrevented &&
