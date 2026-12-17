@@ -100,6 +100,9 @@ export function activityLibraryGatewayRoutes(transforms: Route['transforms']): R
     ['revisions', 'GET', 'library-activities/:activityId/revisions', team, 120, 0],
     // Medição agregada do Jogo de Treino (sem perfil): só leitura da equipe.
     ['measurements', 'GET', 'library-activities/:activityId/measurements', team, 120, 0],
+    // Resultado agregado do simulado (sem perfil nem tentativa): só leitura da equipe. Lê até
+    // 50 revisões × 2000 entregas, então o limite é menor que o das outras leituras.
+    ['assessment-results', 'GET', 'library-activities/:activityId/assessment-results', team, 30, 0],
     ['withdraw', 'POST', 'activity-revisions/:revisionId/withdraw', admin, 20, 8_192],
   ]
   const internal = (id: string, path: string, consumer: string): Route => ({

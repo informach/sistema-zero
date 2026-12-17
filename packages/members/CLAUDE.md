@@ -505,7 +505,9 @@ confirmar diretamente uma prova sintética não cobria a passagem que falhou em 
   `:Npts`) e os jogos a treinar (paradas do Explorador Básico). `ActivityLearningService.guardian`
   chama `assessmentReports` só com os ids encerrados e o SQL reconfere dono, estado e modo; a rota
   da criança (`mine`) nunca chama e o contrato dela (`ActivityLearningReportSchema`) é estrito: um
-  `report` vazado reprova a leitura no BFF. Testes: `tests/unit/activity-learning-assessment-report`
+  `report` vazado reprova a leitura no BFF. O tempo e as leituras por questão saem do
+  `support.activeSeconds`/`readAloud` da ÚLTIMA resposta da etapa (salva ou enviada; o merge do
+  servidor guarda o maior), null quando ela não tem. Testes: `tests/unit/activity-learning-assessment-report`
   (fakes) e o caso de avaliação em `tests/db/activity-learning.test.ts` (opt-in).
 
 
@@ -2830,6 +2832,25 @@ measurements.ts` (`measurementCounters`) e `DrizzleActivityMeasurementRepository
   a exclusão de conta não muda.
 - Testes: `tests/unit/activity-measurements.test.ts` e `tests/db/activity-measurements.test.ts`
   (`ACCESS_RIGHTS_TEST_DATABASE_URL`, rodado num Postgres 16 local em 05/12/2026).
+
+### Resultado agregado do simulado (17/12/2026, sem migration)
+
+`GET /members/admin/library-activities/:activityId/assessment-results` (equipe, mesma guarda da
+medição: `activityLibraryActor(headers, 'read')`), `ActivityAssessmentResultsService`
+(`application/activity-attempts/activity-assessment-results.service.ts`, composto no
+`activity-player.composition.ts`) e `DrizzleActivityAssessmentResultsRepository`. Lê as tentativas
+`state = 'completed'` cuja variante é `interactionPolicy.mode = 'assessment'`, nas 50 revisões mais
+novas com entrega e, em cada uma, as 2000 mais recentes por `completed_at`
+(`ASSESSMENT_RESULTS_MAX_*` no port); de cada entrega, só a última `interactive_response` de cada
+etapa (resultado, enviada, escolha e `support.readAloud`/`activeSeconds`; o texto livre não é lido).
+As questões vêm uma vez por (revisão, variante) da revisão fixada e viram o mesmo
+`ActivityAssessmentStepFact` do relatório da família (helper puro
+`domain/activity-attempts/assessment-step-facts.ts`); o Core agrega por revisão
+(`activityAssessmentResultsRevision`) e a resposta é `ActivityAssessmentResultsSchema` (sem perfil
+nem tentativa). ⚠️ O recorte SQL das questões está duplicado do `assessmentReports`: mudou lá,
+mude aqui. ⚠️ Sem índice em `activity_attempts(activity_id)`: a leitura varre as tentativas (painel
+da equipe, prazo de 10 s, transação só leitura). Testes: `tests/unit/activity-assessment-results.test.ts`
+e `tests/db/activity-assessment-results.test.ts` (opt-in).
 
 ### Correção coordenada da medição (05/12)
 

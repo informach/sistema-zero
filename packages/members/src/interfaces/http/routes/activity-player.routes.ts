@@ -2,6 +2,7 @@ import { ValidationError } from '@sistemazero/core/errors'
 import { UnauthorizedError } from '@sistemazero/core/http'
 import { SESSION_EXPIRATION_HEADER } from '@sistemazero/core/security'
 import { Elysia, t } from 'elysia'
+import type { ActivityAssessmentResultsService } from '../../../application/activity-attempts/activity-assessment-results.service'
 import type {
   ActivityAttemptService,
   ActivityLearnerInput,
@@ -19,6 +20,8 @@ export interface ActivityPlayerRoutesDeps {
   attempts: ActivityAttemptService
   /** Medição agregada do Jogo de Treino (sem perfil): a criança grava, a equipe lê. */
   measurements: ActivityMeasurementService
+  /** Resultado agregado do simulado (sem perfil nem tentativa): só a equipe lê. */
+  assessmentResults: Pick<ActivityAssessmentResultsService, 'report'>
   /** Ficha da atividade (P1-10), com a decisão de acesso por pedido. */
   reader: Pick<ActivityLearnerService, 'read'>
   journeys: JourneyExecutionService
@@ -214,6 +217,14 @@ export function activityPlayerRoutes(deps: ActivityPlayerRoutesDeps) {
         ({ headers, params }) => {
           activityLibraryActor(headers, 'read')
           return deps.measurements.report(params.activityId)
+        },
+        { params: t.Object({ activityId: Uuid }) },
+      )
+      .get(
+        '/members/admin/library-activities/:activityId/assessment-results',
+        ({ headers, params }) => {
+          activityLibraryActor(headers, 'read')
+          return deps.assessmentResults.report(params.activityId)
         },
         { params: t.Object({ activityId: Uuid }) },
       )

@@ -42,3 +42,31 @@ test('a medição agregada do Jogo de Treino é só leitura da equipe', () => {
     kidsMayAccess({ kind: 'student', sessionId: id, deviceId: id, grantId: id }, path, 'GET', id),
   ).toBe(false)
 })
+
+test('o resultado agregado do simulado é só leitura da equipe, com o mesmo RBAC da medição', () => {
+  const registry = new RouteRegistry(
+    activityLibraryGatewayRoutes(undefined).map((route) => routeConfigSchema.parse(route)),
+  )
+  const id = crypto.randomUUID(),
+    path = `/members/admin/library-activities/${id}/assessment-results`
+  const route = registry.resolve('GET', path, 'v1')?.route
+  const measurements = registry.resolve(
+    'GET',
+    `/members/admin/library-activities/${id}/measurements`,
+    'v1',
+  )?.route
+  expect(route?.id).toBe('members-admin-activity-libraries-assessment-results')
+  expect(route?.service).toBe('members')
+  expect(route?.auth).toMatchObject({ required: true, strategies: ['jwt'] })
+  expect(route?.authorize).toEqual({
+    roles: ['superadmin', 'admin', 'staff'],
+    statuses: ['active'],
+  })
+  expect(route?.authorize).toEqual(measurements?.authorize)
+  expect(route?.audit).toBeUndefined()
+  expect(route?.rateLimit).toMatchObject({ max: 30, by: 'principal' })
+  expect(registry.resolve('POST', path, 'v1')).toBeUndefined()
+  expect(
+    kidsMayAccess({ kind: 'student', sessionId: id, deviceId: id, grantId: id }, path, 'GET', id),
+  ).toBe(false)
+})

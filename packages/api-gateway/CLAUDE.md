@@ -510,6 +510,10 @@ e `retries: 0`; o Admin repete o mesmo `operationId` quando falta a resposta. A 
 `GET activity-libraries/:libraryId/manifest` e `GET library-activities/:activityId/manifest`
 é da equipe, sem escrita. Nenhuma dessas rotas é acessível pelo Kids.
 
+Leituras agregadas da equipe (sem perfil): `GET library-activities/:activityId/measurements`
+(120/min) e `GET library-activities/:activityId/assessment-results` (resultado do simulado, 30/min
+por principal, leitura mais pesada). Teste: `tests/unit/activity-authoring-pagination-route.test.ts`.
+
 ## Histórico de aprendizagem (P1-02 A1+A2 etapa 1, 02/12/2026)
 
 learning-history-routes.ts: ids members-admin-learning-history-* (NÃO usar o prefixo
