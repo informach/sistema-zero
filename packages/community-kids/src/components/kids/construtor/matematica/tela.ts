@@ -1,6 +1,7 @@
 export const levelNames = {
   basico: 'Básico',
   intermediario: 'Intermediário',
+  inventor: 'Básico',
   avancado: 'Avançado',
 } as const
 // O sandbox tem origem opaca. O documento pai carrega os recursos locais para
@@ -35,6 +36,11 @@ export async function gameDocument(signal: AbortSignal, level: keyof typeof leve
   ])
   const code = [`const pics=${JSON.stringify(images)};`, map, draw, play].join('\n;\n')
   return html
+    .replaceAll('Construtor', level === 'inventor' ? 'Inventor' : 'Construtor')
+    .replace(
+      'data-band="construtor"',
+      level === 'inventor' ? 'data-band="inventor"' : 'data-band="construtor"',
+    )
     .replaceAll('Básico', levelNames[level])
     .replace('<!-- ESTILOS -->', () => `<style>${css}${extra}</style>`)
     .replace('<!-- JOGOS -->', () => `<script>${code}</script>`)

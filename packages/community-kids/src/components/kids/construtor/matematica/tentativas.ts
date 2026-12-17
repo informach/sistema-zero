@@ -5,11 +5,13 @@ import {
   LearnerLibraryAccessSchema,
   type RecordActivityInteractionCommand,
 } from '@sistemazero/core/activity-attempts'
+import { poseDasCelulas } from '@sistemazero/core/activity-pieces/montagem'
 import { createActivityPlayerApi } from '@sistemazero/member-shell/components/activity-library/activity-player-api'
 import { sessionFetch as fetch } from '@sistemazero/member-shell/lib/session-fetch'
 import advanced from './avancado.json'
 import basic from './casos.json'
 import intermediate from './intermediario.json'
+import inventor from './inventor.json'
 
 type Item = ActivityCataloguePage['items'][number]
 type View = ActivityPlayerView
@@ -19,17 +21,19 @@ type Answer = {
   answer: string
   helped: boolean
   pieces: number[][]
+  labState?: Record<string, unknown>
   model?: { n: number; m: number; k: number; a: number[]; stack: number[] }
 }
 const active = new Set(['created', 'in_progress', 'paused', 'ready_for_review'])
 const api = createActivityPlayerApi('/api/bibliotecas')
 const titles = new Set(basic.map((c) => c.atividade))
 const levels = {
+  inventor: new Map(inventor.map((c) => [c.id, c.atividade])),
   intermediario: new Map(intermediate.map((c) => [c.id, c.atividade])),
   avancado: new Map(advanced.map((c) => [c.id, c.atividade])),
 }
 export function constructorLevel(items: readonly Item[]) {
-  for (const level of ['avancado', 'intermediario'] as const) {
+  for (const level of ['inventor', 'avancado', 'intermediario'] as const) {
     const index = levels[level]
     if (
       items.length === index.size &&
@@ -109,6 +113,30 @@ export function answerState(view: View, input: Answer, cases = basic): State {
     case 'justification':
       return { kind: 'justification', answer }
     case 'pieces': {
+      if (cases === inventor) {
+        const { challenge } = interaction.config
+        if (challenge.tipo !== 'malha-espaco') throw Error()
+        const poses = Object.fromEntries(
+          challenge.pecas.map((piece, j) => {
+            const cells = pieces[j]
+            if (
+              !cells ||
+              cells.length !== piece.celulas.length ||
+              cells.some((k) => !Number.isInteger(k) || k < 0 || k >= 12)
+            )
+              throw Error()
+            return [
+              piece.id,
+              poseDasCelulas(
+                piece,
+                cells.map((k) => [k % 3, Math.floor(k / 3) % 2, Math.floor(k / 6)] as const),
+                false,
+              ),
+            ]
+          }),
+        )
+        return { kind: 'pieces', arrangement: { tipo: 'malha', poses } }
+      }
       const poses = Object.fromEntries(
         (cases === advanced
           ? ['p1', 'p2', 'p3', 'p4', 'p5']
@@ -138,6 +166,29 @@ export function answerState(view: View, input: Answer, cases = basic): State {
       const labAnswer =
         cases === intermediate && input.id === 283 ? String(Number(answer) / 100) : answer
       const saved = prior?.state.kind === 'lab' ? prior.state : null
+      if (cases === inventor) {
+        const transfer = inventor[input.id]?.transferencia
+        const initial = transfer ? config.transfer.initialState : config.initialState
+        if (!input.labState) throw Error()
+        const updated = { ...initial }
+        for (const key of Object.keys(initial)) {
+          if (Object.hasOwn(input.labState, key)) updated[key] = input.labState[key]
+        }
+        const value = config.launch.mode === 'pares-e-restos' ? answer.toLowerCase() : answer
+        return {
+          kind: 'lab',
+          stage: transfer ? 'transfer' : 'investigate',
+          toolState: transfer ? (saved?.toolState ?? config.initialState) : updated,
+          transferState: transfer
+            ? updated
+            : (saved?.transferState ?? config.transfer.initialState),
+          answer: transfer ? (saved?.answer ?? '') : value,
+          transferAnswer: transfer ? value : (saved?.transferAnswer ?? ''),
+          prediction: saved?.prediction ?? '',
+          observation: saved?.observation ?? '',
+          explanation: saved?.explanation ?? '',
+        }
+      }
       if (saved && cases === basic) return { ...saved, answer }
       if (saved && (saved.observation || saved.explanation || saved.transferAnswer)) return saved
       const toolState = { ...config.initialState }
@@ -220,7 +271,14 @@ export function answerState(view: View, input: Answer, cases = basic): State {
 }
 export async function connect(library: string, items: readonly Item[], signal: AbortSignal) {
   const level = constructorLevel(items)
-  const indexed = level === 'avancado' ? advanced : level === 'intermediario' ? intermediate : null
+  const indexed =
+    level === 'inventor'
+      ? inventor
+      : level === 'avancado'
+        ? advanced
+        : level === 'intermediario'
+          ? intermediate
+          : null
   const cases = indexed ?? basic
   const keys = indexed ? indexed.map((c) => c.id) : basic.map((c) => c.atividade)
   const [access, history] = await Promise.all([
@@ -312,6 +370,18 @@ export async function connect(library: string, items: readonly Item[], signal: A
     const { id: stepId, prior } = stepOf(view, input.id, cases)
     const state = answerState(view, input, cases)
     if (signal.aborted) throw Error()
+    if (
+      cases === inventor &&
+      prior?.result === 'passed' &&
+      state.kind === 'numeric' &&
+      prior.state.kind === 'numeric'
+    ) {
+      const value = (a: string) => {
+        const [n, d = '1'] = a.replace(',', '.').split('/')
+        return Number(n) / Number(d)
+      }
+      return { passed: value(state.answer) === value(prior.state.answer), feedback: prior.feedback }
+    }
     if (
       prior?.result === 'passed' &&
       state.kind === 'ordering' &&
