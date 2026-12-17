@@ -1,5 +1,22 @@
 # CLAUDE.md — @sistemazero/community-kids
 
+## O Simulado do Explorador no Kids (17/12/2026)
+
+- `components/kids/explorador/simulado.ts`: `ehSimuladoDoExplorador(content)` = faixa
+  `explorador`, modo `assessment` e todos os passos de escolha. Ramos em `attempt-player.tsx`
+  (`SimuladoNaTentativa`, nas mesmas condições da Vila) e em `activity-sheet.tsx` (`SimuladoNaFicha`:
+  a ficha é a abertura; Começar e Continuar vão com `?rodada=1`, que abre já na questão; prova
+  entregue mostra "Ver o resultado"). A tela é a `FaiscaTelaDeJogo` (sem o menu) no azul do canvas.
+- `lib/simulado-treino.ts`: `jogosDoExploradorBasico()` lê `/api/bibliotecas` e acha a biblioteca
+  cujo acervo é SÓ de paradas do Explorador Básico (pelo título, como o mapa; as que dizem
+  "Explorador" no nome primeiro) e devolve `aula → /bibliotecas/atividade/<id>?revisao=…&biblioteca=…`
+  (a ficha do jogo). Falha ou nada achado: o "Treinar" some.
+- Prévia: `bun tests/visual/serve-activity-interactive-preview.ts` e `/?simulado=mirim-1-fase-1`
+  (`&entregue=1`, `&tela=ficha`, `&pular=1`; aceita `mirim-1-fase-2` e `adaptado-canguru-p` quando o
+  `.v2.json` existir).
+- Testes: `tests/explorador-simulado.test.ts` (detector e busca) e `tests/simulado-explorador-tela.test.tsx`
+  (tentativa e ficha, processo isolado).
+
 ## Os estados da Faísca, parte 2 (16/12/2026)
 
 Canvas "Estados da Faísca, parte 2: o que ficou para depois" (artifact 1sR1FXtdXRfF9J5FXZQVXv).

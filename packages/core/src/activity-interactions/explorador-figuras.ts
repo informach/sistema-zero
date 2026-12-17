@@ -1,0 +1,45 @@
+import { z } from 'zod'
+import { EXPLORADOR_DESENHOS_CANGURU } from './explorador-desenhos-canguru'
+import { EXPLORADOR_DESENHOS_FASE1 } from './explorador-desenhos-fase1'
+import { EXPLORADOR_DESENHOS_FASE2 } from './explorador-desenhos-fase2'
+
+/**
+ * A figura das provas do Explorador: um desenho de uma lista fechada, feito em código pelo
+ * player (como os jogos), com parâmetros pequenos. As primitivas genéricas (círculo, retângulo,
+ * polígono, linha e texto) não desenham contas, setas que giram ou meias na gaveta.
+ *
+ * Os valores são públicos: nunca levam a resposta, só o que o enunciado já diz.
+ */
+export const EXPLORADOR_DESENHOS = [
+  ...EXPLORADOR_DESENHOS_FASE1,
+  ...EXPLORADOR_DESENHOS_FASE2,
+  ...EXPLORADOR_DESENHOS_CANGURU,
+] as readonly string[]
+
+export type ExploradorDesenho = (typeof EXPLORADOR_DESENHOS)[number]
+
+const valorCurto = z.union([
+  z.number().int().min(-999).max(999),
+  z.string().trim().min(1).max(40),
+  z.boolean(),
+])
+const valor = z.union([
+  valorCurto,
+  z
+    .array(z.union([z.number().int().min(-999).max(999), z.string().trim().min(1).max(40)]))
+    .max(40)
+    .readonly(),
+  z
+    .array(z.array(z.number().int().min(-999).max(999)).max(12).readonly())
+    .max(12)
+    .readonly(),
+])
+
+export const ExploradorFigureValuesSchema = z
+  .record(z.string().regex(/^[a-z][a-zA-Z0-9]{0,23}$/), valor)
+  .refine((values) => Object.keys(values).length <= 16, 'Use até 16 valores no desenho.')
+  .readonly()
+
+export const exploradorDesenhoSchema = z
+  .string()
+  .refine((desenho) => EXPLORADOR_DESENHOS.includes(desenho), 'Desenho do Explorador desconhecido.')

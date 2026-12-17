@@ -134,6 +134,7 @@ export function ActivityFigureEditor({
           onChange={(event) => {
             const kind = event.target.value
             if (kind === 'illustration' && value?.kind === 'illustration') return
+            if (kind === 'explorador' && value?.kind === 'explorador') return
             onChange(kind === 'graph' || kind === 'nets' ? newFigure(kind) : undefined)
           }}
         >
@@ -142,6 +143,9 @@ export function ActivityFigureEditor({
           <option value="nets">Arranjos de quadrados</option>
           {value?.kind === 'illustration' ? (
             <option value="illustration">Ilustração matemática importada</option>
+          ) : null}
+          {value?.kind === 'explorador' ? (
+            <option value="explorador">Desenho da prova do Explorador</option>
           ) : null}
         </Select>
       </Field>
@@ -164,7 +168,12 @@ export function ActivityFigureEditor({
               onChange={(event) => onChange({ ...value, description: event.target.value })}
             />
           </Field>
-          {value.kind === 'illustration' ? (
+          {value.kind === 'explorador' ? (
+            <p className="text-sm leading-relaxed text-muted-foreground">
+              Desenho “{value.desenho}” das provas do Explorador, feito pelo player. Edite o título
+              e a descrição aqui; o desenho e os valores são preservados ao salvar e exportar.
+            </p>
+          ) : value.kind === 'illustration' ? (
             <p className="text-sm leading-relaxed text-muted-foreground">
               O desenho matemático usa formas e rótulos, com descrição acessível. Edite o título e a
               descrição aqui; a geometria é preservada ao salvar e exportar.

@@ -1,4 +1,5 @@
 import { z } from 'zod'
+import { ExploradorFigureValuesSchema, exploradorDesenhoSchema } from './explorador-figuras'
 
 const label = z.string().trim().min(1).max(160)
 const axis = z
@@ -146,6 +147,15 @@ export const ActivityInteractionFigureSchema = z
             'Use nomes diferentes para os arranjos.',
           )
           .readonly(),
+      })
+      .readonly(),
+    /** Desenho das provas do Explorador, feito em código pelo player (`explorador-figuras.ts`). */
+    z
+      .strictObject({
+        ...common,
+        kind: z.literal('explorador'),
+        desenho: exploradorDesenhoSchema,
+        valores: ExploradorFigureValuesSchema,
       })
       .readonly(),
   ])

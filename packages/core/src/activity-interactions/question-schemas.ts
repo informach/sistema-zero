@@ -9,10 +9,40 @@ const explanation = z.string().trim().min(1).max(ACTIVITY_INTERACTION_FEEDBACK_M
 const safeNumber = z.number().finite().min(-Number.MAX_SAFE_INTEGER).max(Number.MAX_SAFE_INTEGER)
 const answerLabel = z.string().trim().min(1).max(160)
 
+/** Formas do cartão de desafio e as três que o colar da prova usa. */
+export const ACTIVITY_CHOICE_SHAPES = [
+  'estrela',
+  'bola',
+  'quadrado',
+  'triangulo',
+  'coracao',
+  'lua',
+  'sol',
+  'nuvem',
+] as const
+export const ACTIVITY_CHOICE_ARROWS = ['cima', 'direita', 'baixo', 'esquerda', 'diagonal'] as const
+
+export const ActivityChoiceVisualSchema = z
+  .discriminatedUnion('kind', [
+    z.strictObject({ kind: z.literal('forma'), shape: z.enum(ACTIVITY_CHOICE_SHAPES) }).readonly(),
+    z.strictObject({ kind: z.literal('seta'), arrow: z.enum(ACTIVITY_CHOICE_ARROWS) }).readonly(),
+  ])
+  .readonly()
+export type ActivityChoiceVisual = z.infer<typeof ActivityChoiceVisualSchema>
+
 export const ActivityChoiceConfigSchema = z
   .strictObject({
     choices: z
-      .array(z.strictObject({ id: key, label: z.string().trim().min(1).max(1_600) }).readonly())
+      .array(
+        z
+          .strictObject({
+            id: key,
+            label: z.string().trim().min(1).max(1_600),
+            /** Desenho da alternativa (provas do Explorador); o label continua sendo o que se lê. */
+            visual: ActivityChoiceVisualSchema.optional(),
+          })
+          .readonly(),
+      )
       .min(2)
       .max(6)
       .refine(

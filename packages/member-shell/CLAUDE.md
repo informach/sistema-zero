@@ -1,5 +1,33 @@
 # CLAUDE.md — @sistemazero/member-shell
 
+## O Simulado do Explorador: o player da prova (17/12/2026)
+
+- `components/activity-library/explorador-simulado/`: `simulado-do-explorador.tsx`
+  (`SimuladoDoExplorador`, o estado e o servidor; `AberturaDoSimulado`, a ficha), `telas.tsx` (as
+  seis telas do canvas: abertura, questão, pausa, as questões, resultado e correção), `pecas.tsx`
+  (barra, bolinhas, botão com degrau, alternativa, Zappy com balão) e `modelo.tsx` (puro:
+  `lerSimulado`, `dividirEmTrechos`, `corrigir`, `valeTreinar`). `modelo` é `.tsx` por causa do
+  export `./components/*`. Os desenhos (`figuras/`) são de outro lote.
+- Trechos vêm do número de questões: três iguais quando divide por 3 (15 → 5, 24 → 8); senão três
+  quase iguais; até 5, um só. Retrato pelo `useRetrato` (palco < 640 px).
+- Servidor: cada toque salva (`save`, fila em série, 409 relê e tenta uma vez); Entregar envia
+  `submit` de cada questão (a escolha ou `blank`; pula o que já foi entregue igual, então "Tentar de
+  novo" não reenvia) e depois `complete`; sem `assessmentReview` na resposta, relê. Acerto =
+  escolha === `answerId` do review; o porquê é o `feedback` da resposta encerrada. Sair espera a
+  fila e pausa.
+- "Pular" é só do aparelho: puladas e a última questão ficam em `localStorage`
+  (`sz-simulado-explorador:<tentativa>`), para voltar na mesma questão; sem isso (outro aparelho),
+  pulada = sem resposta e abre na primeira sem resposta. `pularAbertura` (a ficha já mostrou a
+  abertura) nunca mostra a abertura de novo.
+- Ouvir da barra (`ZappyOuvirButton`, voz da plataforma com recurso ao aparelho): a questão lê
+  `[enunciado, "A, 542. B, 524. …"]`, o mesmo texto de `vozes/simulados-explorador.elevenlabs.txt`
+  sem as marcações; as outras telas leem o que está nelas. Nada de texto escrito pela criança.
+- "Treinar: jogo NN": o host passa `treinos()` (lido uma vez no resultado) e `abrirTreino`; sem a
+  aula no mapa, o botão some.
+- Testes: `tests/explorador-simulado.test.ts` (wrapper) + `tests/fixtures/explorador-simulado-dom.fixture.tsx`
+  (só toques, DOM isolado) sobre `tests/support/simulado-falso.ts` (a tentativa em memória com as
+  regras da prova; a prévia do Kids usa o mesmo).
+
 ## A moldura dos editores no Família (17/12/2026, Pensa do Família, lote D)
 
 `lib/host-chrome.ts`: `HostChrome.frame?: HostEditorFrame | null` (o `EditorFrameInfo` do

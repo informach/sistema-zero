@@ -1,0 +1,35 @@
+import type { ActivityInteractionFigure } from '@sistemazero/core/activity-interactions'
+import { DESENHOS_CANGURU } from './canguru'
+import { DESENHOS_FASE1 } from './fase1'
+import { DESENHOS_FASE2 } from './fase2'
+
+export { AlternativaDesenho } from './formas'
+
+export const DESENHOS_DO_EXPLORADOR = { ...DESENHOS_FASE1, ...DESENHOS_FASE2, ...DESENHOS_CANGURU }
+
+type FiguraDoExplorador = Extract<ActivityInteractionFigure, { kind: 'explorador' }>
+
+/** A figura da questão (520 × 300), descrita em texto para quem não vê o desenho. */
+export function ExploradorFigura({
+  figure,
+  className,
+}: Readonly<{ figure: FiguraDoExplorador; className?: string }>) {
+  const Desenho = DESENHOS_DO_EXPLORADOR[figure.desenho]
+  return (
+    <svg
+      viewBox="0 0 520 300"
+      role="img"
+      aria-label={figure.description}
+      className={className}
+      style={{ display: 'block', width: '100%', height: '100%' }}
+    >
+      {Desenho ? (
+        <Desenho v={figure.valores} />
+      ) : (
+        <text x={260} y={150} textAnchor="middle" fontSize={22} fill="#46536e">
+          {figure.title}
+        </text>
+      )}
+    </svg>
+  )
+}
