@@ -1,6 +1,9 @@
 import { expect, mock, test } from 'bun:test'
 import { randomUUID } from 'node:crypto'
-import { ACTIVITY_LEARNING_NOTICE } from '@sistemazero/core/activity-learning'
+import {
+  ACTIVITY_LEARNING_NOTICE,
+  activityAssessmentReport,
+} from '@sistemazero/core/activity-learning'
 import type { SessionUser } from '../src/lib/types'
 
 mock.module('server-only', () => ({}))
@@ -172,4 +175,68 @@ test('avaliação de outra biblioteca não cruza o contrato da consulta autoriza
     }),
   })
   expect((await routes.candidates.GET(request(`?libraryId=${libraryId}`))).status).toBe(503)
+})
+
+test('o relatório por questão passa só na rota do responsável; na da criança reprova a leitura', async () => {
+  const report = activityAssessmentReport({
+    startedAt: '2026-12-17T13:00:00Z',
+    completedAt: '2026-12-17T13:41:00Z',
+    steps: [
+      {
+        title: 'Questão 1',
+        criterion: 'Questão 1: Centenas e o valor de cada casa.',
+        skillKey: 'explorador-aula-01',
+        problemFamilyKey: 'simulado-explorador:mirim-1-fase-1',
+        kind: 'choice',
+        choices: [
+          { id: 'a', label: '542' },
+          { id: 'b', label: '524' },
+        ],
+        answerId: 'a',
+        feedbackByChoiceId: { b: 'Trocou dezenas e unidades.' },
+        response: { result: 'not_yet', submitted: true, choiceId: 'b', summary: '', feedback: '' },
+      },
+    ],
+  })
+  const closed = {
+    attemptId: randomUUID(),
+    activityId: randomUUID(),
+    revisionId: randomUUID(),
+    revisionNumber: 1,
+    libraryId: randomUUID(),
+    title: 'Simulado · Mirim 1 · 1ª fase',
+    mode: 'exam',
+    state: 'completed',
+    startedAt: '2026-12-17T13:00:00Z',
+    completedAt: '2026-12-17T13:41:00Z',
+    novelty: 'fresh',
+    items: 1,
+    submittedItems: 1,
+    correctItems: 0,
+    recordedExplanations: 0,
+    withSupport: false,
+    withAccessSupport: false,
+    openedHints: 0,
+    report,
+  }
+  const body = { ...empty, assessments: { items: [closed], next: null } }
+  const gateway = async () => ({ status: 200, body })
+  const guardian = createActivityLearningRoutes({
+    session: { getSession: async () => parent },
+    gateway,
+  })
+  const ok = await guardian.guardian.GET(request('', parent), {
+    params: Promise.resolve({ profileId: randomUUID() }),
+  })
+  expect(ok.status).toBe(200)
+  expect((await ok.json()).assessments.items[0].report.questions[0].errorHint).toBe(
+    'Trocou dezenas e unidades.',
+  )
+  const learner = createActivityLearningRoutes({
+    session: { getSession: async () => student },
+    gateway,
+  })
+  const leaked = await learner.mine.GET(request())
+  expect(leaked.status).toBe(503)
+  expect(await leaked.text()).not.toContain('Trocou dezenas')
 })
