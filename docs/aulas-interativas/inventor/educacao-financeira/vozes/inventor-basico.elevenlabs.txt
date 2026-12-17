@@ -1564,7 +1564,7 @@
 
 [warm, curious voice] Pacotes de A
 
-[warm, curious voice] 750 g − 75 g de perda
+[warm, curious voice] Em A, 750 g − 75 g de perda. Em B, frete único de R$ 8.
 
 [warm, curious voice] Total · R$ 0
 
@@ -1634,6 +1634,8 @@
 
 [warm, curious voice] Quatro notas de R$ 10 e uma de R$ 5 preservam os R$ 45.
 
+[warm, curious voice] O número de notas diminuiu, mas o valor total ficou igual.
+
 [warm, curious voice] Na feira, o ingresso custa R$ 12. Uma oficina custa R$ 8. O grupo tem R$ 25.
 
 [warm, curious voice] Resolva os dois quadros. Depois, confira a conclusão.
@@ -1656,7 +1658,7 @@
 
 [warm, curious voice] Você relacionou os três registros ao caso.
 
-[warm, curious voice] Procure uma saída igual à entrada. Sem tarifa, a soma continua em R$ 80.
+[warm, curious voice] A instituição mantém a conta. O Pix é o meio usado para transferir o dinheiro.
 
 [warm, curious voice] Há R$ 30 na conta. O pedido custa R$ 18. A conta da loja começa zerada.
 
@@ -1665,6 +1667,8 @@
 [warm, curious voice] Cada toque envia ou devolve R$ 2.
 
 [warm, curious voice] O saldo da loja subiu R$ 18 e o seu caiu para R$ 12.
+
+[warm, curious voice] Sem tarifa, o que sai de uma conta entra na outra. R$ 12 + R$ 18 = R$ 30.
 
 [warm, curious voice] Uma conta tem R$ 90 e a outra R$ 10. A primeira envia R$ 25 para a segunda, sem tarifa.
 
@@ -1694,6 +1698,8 @@
 
 [warm, curious voice] Você encontrou a alternativa que combina com as pistas.
 
+[warm, curious voice] Com a câmera funcionando, protegê-la da chuva atende à necessidade do projeto.
+
 [warm, curious voice] Um grupo tem R$ 45 para gravar. Já tem câmera, mas falta um cabo de R$ 30. A loja oferece uma capa de R$ 20.
 
 [warm, curious voice] O grupo pode gravar e guardar os R$ 45.
@@ -1711,6 +1717,8 @@
 [warm, curious voice] Confira o mês indicado em cada registro.
 
 [warm, curious voice] O saldo de março é positivo em R$ 120.
+
+[warm, curious voice] Compare as entradas e as saídas de março. A despesa de abril pertence ao mês seguinte.
 
 [warm, curious voice] O clube vendeu R$ 270 em ingressos. Separe também R$ 60 para o próximo evento.
 
@@ -1738,9 +1746,13 @@
 
 [warm, curious voice] O pacote custa R$ 12. Três avulsos custam R$ 15.
 
+[warm, curious voice] Compare o preço das três unidades com o do pacote.
+
 [warm, curious voice] A oficina precisa de 5 cadernos. Onde o pedido completo custa menos?
 
 [warm, curious voice] Na loja B, os cinco cadernos saem por R$ 25. A cobra R$ 32.
+
+[warm, curious voice] Para comparar lojas, inclua a entrega e conte os pacotes inteiros necessários.
 
 [warm, curious voice] Um pacote de quatro canetas custa R$ 14. A unidade custa R$ 4. Você precisa de três.
 
@@ -1760,7 +1772,11 @@
 
 [warm, curious voice] Foram seis depósitos. O aumento veio dos aportes.
 
+[warm, curious voice] Faltavam R$ 240. Seis semanas de R$ 40 completam a meta.
+
 [warm, curious voice] Para a feira, a meta é R$ 300. Já há R$ 90. Entram R$ 35 por semana.
+
+[warm, curious voice] Faltavam R$ 210. Mesmo guardando menos por semana, a equipe também chega à meta em seis semanas.
 
 [warm, curious voice] O clube precisa de R$ 240 e já tem R$ 60. Vai separar R$ 30 por semana, sem juros.
 
@@ -1780,9 +1796,13 @@
 
 [warm, curious voice] Metade é 50%, ou 40 figurinhas.
 
+[warm, curious voice] Metade de uma coleção é uma de duas partes iguais.
+
 [warm, curious voice] Separe 0,75 de uma coleção de 120 figurinhas para a feira.
 
 [warm, curious voice] 0,75 equivale a 75%. Foram separadas 90 figurinhas.
+
+[warm, curious voice] Três quartos da coleção são três grupos de 30 figurinhas.
 
 [warm, curious voice] Uma turma usou 25% de 80 fichas e outra, 50% de 60.
 
@@ -1802,9 +1822,13 @@
 
 [warm, curious voice] A nova base levou o preço a R$ 99.
 
+[warm, curious voice] O aumento foi de R$ 10. O desconto sobre R$ 110 foi de R$ 11.
+
 [warm, curious voice] O preço de R$ 100 cai 10% e depois sobe 10%. Volta a R$ 100?
 
 [warm, curious voice] Aplique o desconto. Escolha a base do aumento.
+
+[warm, curious voice] O desconto foi de R$ 10. O aumento sobre R$ 90 foi de R$ 9.
 
 [warm, curious voice] Um tênis de R$ 150 recebeu 20% de desconto. Depois aumentou 10% sobre o novo preço.
 
@@ -1892,9 +1916,13 @@
 
 [warm, curious voice] A mesma verba compra seis livros.
 
+[warm, curious voice] Com o mesmo dinheiro, agora cabem seis livros em vez de nove.
+
 [warm, curious voice] Antes, R$ 90 compravam 9 livros. Hoje há R$ 105 e cada livro custa R$ 15.
 
 [warm, curious voice] Mesmo com mais dinheiro, só cabem sete livros.
+
+[warm, curious voice] O dinheiro aumentou, mas o preço subiu mais. Agora cabem sete livros.
 
 [warm, curious voice] A cesta custava R$ 50 e agora custa R$ 60. A verba de R$ 300 ficou igual.
 
@@ -1910,9 +1938,11 @@
 
 [warm, curious voice] Selic. Taxa básica de juros.
 
-[warm, curious voice] A taxa de referência influencia o crédito. Verifique também contrato, prazo e risco.
+[warm, curious voice] A meta Selic, a taxa DI e o IPCA descrevem aspectos diferentes da economia.
 
 [warm, curious voice] O Copom baixou a meta da Selic. Qual manchete evita prometer um resultado automático?
+
+[warm, curious voice] A taxa de referência influencia o crédito. Verifique também contrato, prazo e risco.
 
 [warm, curious voice] A meta da Selic caiu. Um banco manteve a taxa de um empréstimo. O IPCA do mês foi positivo.
 
@@ -1931,6 +1961,8 @@
 [warm, curious voice] Considere bens e serviços finais produzidos na vila.
 
 [warm, curious voice] A produção final somou R$ 380 no mês.
+
+[warm, curious voice] O preço do pão já inclui a farinha. Somá-la de novo contaria uma parte duas vezes.
 
 [warm, curious voice] A produção final da vila cresceu 8% em reais. Não há dados de quantidade, preços nem distribuição.
 
@@ -1954,11 +1986,13 @@
 
 [warm, curious voice] Aporte. Dinheiro acrescentado.
 
-[warm, curious voice] A data do pagamento vem antes da comparação de ganhos.
+[warm, curious voice] O saldo inicial, os aportes da equipe e os juros recebidos têm origens diferentes.
 
 [warm, curious voice] A feira acontece em 15 dias. Para outro projeto, o dinheiro só será usado em dois meses.
 
 [warm, curious voice] Decida qual opção atende melhor a cada pedido.
+
+[warm, curious voice] A data do pagamento vem antes da comparação de ganhos.
 
 [warm, curious voice] O prazo mudou a escolha mesmo com as mesmas ofertas.
 
@@ -1976,9 +2010,13 @@
 
 [warm, curious voice] Liquidez. Dificuldade de acesso.
 
-[warm, curious voice] Separe o preço de venda do cumprimento do contrato.
+[warm, curious voice] O risco pode vir de quem paga, do preço de venda ou da dificuldade de conseguir o dinheiro a tempo.
 
 [warm, curious voice] O emissor pagará como combinado. Lia precisa vender o título hoje e o preço caiu. Qual risco se realizou?
+
+[warm, curious voice] Separe o preço de venda do cumprimento do contrato.
+
+[warm, curious voice] Mesmo que o emissor cumpra o contrato, o preço de venda antecipada pode cair.
 
 [warm, curious voice] O saldo é R$ 500. Hoje é dia 10. A conta vence dia 12 e o resgate só chega dia 15.
 
@@ -2017,6 +2055,8 @@
 [warm, curious voice] O percentual incide na referência. Em contratos reais, confira a forma de acumular a taxa.
 
 [warm, curious voice] Uma oferta paga 110% do CDI. No modelo, o CDI do período foi 10%. Qual leitura faz sentido?
+
+[warm, curious voice] 110% de 10% equivalem a 11% no modelo simplificado.
 
 [warm, curious voice] O IPCA do período foi 4% e o IGP-M, 6%. Um contrato reajusta R$ 100 pelo IPCA.
 
@@ -2108,6 +2148,8 @@
 
 [warm, curious voice] A acionista participa do resultado. Quem emprestou é credor.
 
+[warm, curious voice] O acionista tem uma participação na empresa. O credor tem um valor a receber conforme o contrato.
+
 [warm, curious voice] A ação custou R$ 60. Compare dois preços possíveis de venda.
 
 [warm, curious voice] Abra os dois finais. Ajuste o ganho ou a perda do final A.
@@ -2150,9 +2192,11 @@
 
 [warm, curious voice] Urgência. Prazo que pressiona.
 
-[warm, curious voice] Desconfie da pressa. Nunca envie o código recebido para outra pessoa.
+[warm, curious voice] Confira o preço após o teste. A pressa e o pedido de um código são sinais de alerta.
 
 [warm, curious voice] Chegou um pedido de confirmação por link. Qual caminho preserva seus dados?
+
+[warm, curious voice] Desconfie da pressa. Nunca envie o código recebido para outra pessoa.
 
 [warm, curious voice] Uma oferta anuncia R$ 12, mais R$ 8 de frete e renovação de R$ 12 no mês seguinte. Um link pede um código.
 
@@ -2172,9 +2216,13 @@
 
 [warm, curious voice] O material custou R$ 44.
 
+[warm, curious voice] O cupom vale para outra compra. O frete ficou de fora porque a pergunta era só sobre o material.
+
 [warm, curious voice] Qual o custo total de hoje com entrega?
 
 [warm, curious voice] Com frete a conta chega a R$ 52.
+
+[warm, curious voice] Some R$ 44 de material e R$ 8 de entrega. O cupom só vale na próxima visita.
 
 [warm, curious voice] Dois livros custam R$ 24 cada. A entrega é R$ 7. Há R$ 80 na carteira.
 
@@ -2190,9 +2238,11 @@
 
 [warm, curious voice] CVM. Valores mobiliários.
 
-[warm, curious voice] Confira se a previdência é aberta ou fechada antes de indicar o supervisor.
+[warm, curious voice] O tipo de instituição e de serviço indica qual órgão supervisiona cada caso.
 
 [warm, curious voice] Um fundo de pensão de empregados é uma entidade fechada de previdência complementar. Quem o supervisiona?
+
+[warm, curious voice] Confira se a previdência é aberta ou fechada antes de indicar o supervisor.
 
 [warm, curious voice] Um jornal pede informações sobre banco, ação e seguro privado.
 
@@ -2229,6 +2279,8 @@
 [warm, curious voice] Poder sacar hoje e completar o ciclo de remuneração são condições diferentes.
 
 [warm, curious voice] A pessoa sacou todo o depósito no dia 25 de abril. Como fica aquele ciclo?
+
+[warm, curious voice] Com o saque total antes do aniversário, o depósito não completa o ciclo de rendimento.
 
 [warm, curious voice] Uma pessoa deposita R$ 200 no dia 8 de junho e saca tudo em 7 de julho. A conta não tem outros depósitos.
 
@@ -2271,6 +2323,8 @@
 [warm, curious voice] Multiplique os anos por 12 para conferir o total.
 
 [warm, curious voice] Cinco anos formam 60 pagamentos mensais.
+
+[warm, curious voice] Cada ano tem 12 pagamentos. Multiplique 5 por 12 para achar a duração da renda em meses.
 
 [warm, curious voice] Dois títulos iniciam a fase de renda hoje, com pagamentos mensais.
 
@@ -2374,6 +2428,8 @@
 
 [warm, curious voice] A renda caiu R$ 10 neste cenário.
 
+[warm, curious voice] Uma sala vazia reduz a renda do imóvel. A distribuição de um fundo pode variar.
+
 [warm, curious voice] Um fundo tem ativos imobiliários. Outro investe nas cadeias do agro. Ambos fizeram uma distribuição em maio.
 
 [warm, curious voice] O aluguel que aquele imóvel gerava para o fundo.
@@ -2391,6 +2447,8 @@
 [warm, curious voice] Leia qual índice o fundo segue. Um BDR, por sua vez, representa outro ativo.
 
 [warm, curious voice] Um ETF acompanha um índice de títulos públicos. O que a sigla permite concluir?
+
+[warm, curious voice] A sigla ETF indica o tipo de fundo. O índice acompanhado informa a exposição da carteira.
 
 [warm, curious voice] Uma tela mostra um ETF de títulos públicos e um BDR de empresa estrangeira.
 
@@ -2464,6 +2522,8 @@
 
 [warm, curious voice] Esses dois itens consomem R$ 580 no mês.
 
+[warm, curious voice] São R$ 480 para quatro semanas e R$ 100 para a parte mensal da despesa anual.
+
 [warm, curious voice] Receita de R$ 1.800. Gastos fixos de R$ 600, quatro semanas de R$ 120, reserva anual de R$ 100 no mês, lazer de R$ 150 e imprevisto de R$ 50.
 
 [warm, curious voice] Separe R$ 125 para a meta e confira o saldo.
@@ -2471,6 +2531,8 @@
 [warm, curious voice] A cada R$ 25 separados, o valor livre cai R$ 25.
 
 [warm, curious voice] Depois do aporte, sobram R$ 295.
+
+[warm, curious voice] Dos R$ 420 livres, R$ 125 vão para a meta. O restante pode atender a outras necessidades.
 
 [warm, curious voice] O objetivo é R$ 1.800. Já há R$ 200. Faltam dez meses e o plano separa R$ 125 por mês, sem juros.
 
@@ -2488,6 +2550,8 @@
 
 [warm, curious voice] Os juros somaram R$ 202,50. O total é R$ 1.702,50.
 
+[warm, curious voice] Cada mês acrescenta R$ 22,50. Em nove meses são R$ 202,50 de juros.
+
 [warm, curious voice] Compare R$ 1.500 a 1,5% ao mês nos dois regimes, sem aportes.
 
 [warm, curious voice] Avance até o terceiro mês. Marque a base dos juros compostos desse mês.
@@ -2495,6 +2559,8 @@
 [warm, curious voice] Volte ao mês 2. Que saldo passa a render no mês 3?
 
 [warm, curious voice] O terceiro ganho usa o saldo de R$ 1.545,34 no visor, arredondado aos centavos.
+
+[warm, curious voice] Nos juros simples, a base continua em R$ 1.500. Nos compostos, os ganhos anteriores também rendem.
 
 [warm, curious voice] R$ 1.500 rendem 1,5% ao mês durante 9 meses, sem aportes. No regime simples, qual é o resultado?
 
@@ -2514,6 +2580,8 @@
 
 [warm, curious voice] A custa R$ 600. B custa R$ 900.
 
+[warm, curious voice] Quatro décimos de R$ 1.500 são R$ 600. Os outros seis décimos ficam com B.
+
 [warm, curious voice] Na cesta de R$ 1.500, A custa R$ 600 e sobe 15%. B custa R$ 900.
 
 [warm, curious voice] Ajuste a queda de B até recuperar o custo inicial da cesta.
@@ -2521,6 +2589,8 @@
 [warm, curious voice] Cada ponto percentual em B retira R$ 9. Compare com a alta de A.
 
 [warm, curious voice] A alta e a queda se compensam. A variação da cesta é 0%.
+
+[warm, curious voice] A sobe R$ 90. Uma queda de 10% em B retira os mesmos R$ 90 do custo da cesta.
 
 [warm, curious voice] A cesta de R$ 1.500 tem 40% no grupo A e 60% no B. A sobe 15% e B cai 10%. As quantidades são as mesmas.
 
@@ -2562,6 +2632,8 @@
 
 [warm, curious voice] Um quilo contém quatro partes e custa R$ 20.
 
+[warm, curious voice] Divida R$ 15 por 0,75 kg para comparar o preço de um quilo.
+
 [warm, curious voice] A custa R$ 15 por 750 g e perde 10%. B custa R$ 16 por 1 kg e perde 20%. A meta é 2,2 kg úteis.
 
 [warm, curious voice] Compre o menor número de pacotes de A para atingir a meta. Frete único de R$ 4.
@@ -2569,6 +2641,8 @@
 [warm, curious voice] Cada pacote fornece 675 g úteis. Compare com 2.200 g.
 
 [warm, curious voice] A exige 4 pacotes e R$ 64. Em B, 3 pacotes e R$ 8 de frete custariam R$ 56.
+
+[warm, curious voice] Compare o peso aproveitável dos pacotes inteiros e acrescente o frete uma só vez por pedido.
 
 [warm, curious voice] A vende 750 g por R$ 15. B vende 1 kg por R$ 16. Compare o preço por quilo antes de frete e perdas.
 
@@ -2587,6 +2661,8 @@
 [warm, curious voice] A empresa busca recursos por dívida ou participação. Separe os papéis antes de investigar a garantia.
 
 [warm, curious voice] Procure qual contrato cria uma dívida.
+
+[warm, curious voice] Na dívida, há compromisso de pagamento. Na participação, o investidor compartilha os resultados da empresa.
 
 [warm, curious voice] Dois emissores projetam 9% ao ano. Uma oferta informa cobertura limitada. A outra só informa a taxa.
 

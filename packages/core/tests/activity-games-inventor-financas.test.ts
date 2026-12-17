@@ -132,3 +132,11 @@ test('Uma previsão em texto livre não faz parte da resposta. A cesta precisa p
     parseFaiscaGameState(config, { ...state, play: { ...play, text: 'previsão' } }),
   ).toThrow()
 })
+
+test('Pix · a soma se conserva em cada cenário, sem reutilizar o saldo do caderno', () => {
+  const game = inventorGames[1]
+  const rounds = catalogue[1]?.rounds
+  expect(game?.rounds[2]?.h).toContain('R$ 100')
+  expect(rounds?.[1]?.solution.lesson).toContain('R$ 12 + R$ 18 = R$ 30')
+  expect(rounds?.[2]?.solution.lesson).toContain('R$ 98')
+})
