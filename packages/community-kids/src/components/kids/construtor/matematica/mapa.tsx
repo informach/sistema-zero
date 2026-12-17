@@ -43,7 +43,7 @@ export function ConstructorMap({
         stored = false
       }
       let busy = false
-      const labs = new Map<number, string>()
+      const labs = session.labs
       channel.port1.onmessage = async ({ data }) => {
         if (signal.aborted || !data) return
         if (data.type === 'save') {
@@ -84,9 +84,11 @@ export function ConstructorMap({
       node.onload = () => {
         if (signal.aborted) return
         node.onload = null
-        node.contentWindow?.postMessage({ progress, stored, completed: session.completed }, '*', [
-          channel.port2,
-        ])
+        node.contentWindow?.postMessage(
+          { progress, stored, completed: session.completed, labs: [...labs.keys()] },
+          '*',
+          [channel.port2],
+        )
       }
       node.srcdoc = markup
     }

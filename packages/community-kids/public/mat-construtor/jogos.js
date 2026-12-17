@@ -1795,6 +1795,7 @@ window.addEventListener('message', (event) => {
   port = event.ports[0]
   const { progress, completed, stored } = event.data
   canSave = stored
+  for (const id of event.data.labs ?? []) activeLabs.add(id)
   if (progress?.cases && progress.last) Object.assign(book, progress)
   for (const id of completed) book.cases[id] = { ...book.cases[id], complete: true }
   port.onmessage = (event) => result(event.data)

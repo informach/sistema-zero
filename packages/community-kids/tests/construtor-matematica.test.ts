@@ -173,3 +173,44 @@ test('a licença e a revisão vêm do catálogo. Um erro e um acerto usam a mesm
     globalThis.fetch = before
   }
 })
+
+test('ao reabrir o mapa, só o laboratório individual ativo da biblioteca volta como atalho', async () => {
+  const ids = PLAYER_IDS
+  const item = {
+    activityId: ids.activity,
+    title: cases[20]!.atividade,
+  } as ActivityCataloguePage['items'][number]
+  const card = {
+    activityId: ids.activity,
+    activityTitle: item.title,
+    libraryId: ids.library,
+    attemptId: ids.attempt,
+    updatedAt: new Date().toISOString(),
+    sharedSessionId: null,
+    state: 'in_progress',
+  }
+  const before = globalThis.fetch
+  let attempts: unknown[] = [card]
+  const calls = async (url: RequestInfo | URL) =>
+    String(url).endsWith('/bibliotecas')
+      ? Response.json({ attempts })
+      : Response.json({
+          libraryId: ids.library,
+          title: 'Matemática',
+          description: '',
+          libraryLicenseId: ids.license,
+        })
+  try {
+    globalThis.fetch = Object.assign(calls, { preconnect: before.preconnect })
+    const load = () => connect(ids.library, [item], new AbortController().signal)
+    expect([...(await load()).labs]).toEqual([[20, ids.attempt]])
+    attempts = [
+      { ...card, state: 'completed' },
+      { ...card, sharedSessionId: ids.profile },
+      { ...card, libraryId: ids.activity },
+    ]
+    expect((await load()).labs.size).toBe(0)
+  } finally {
+    globalThis.fetch = before
+  }
+})

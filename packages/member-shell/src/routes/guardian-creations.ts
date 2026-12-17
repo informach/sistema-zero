@@ -14,6 +14,7 @@ import {
   GuardianCreationToolSchema,
   guardianCreationDropFileName,
   guardianCreationDropKey,
+  isGuardianCreationDropKey,
 } from '@sistemazero/core/parent-controls/guardian-creations'
 import { NextResponse } from 'next/server'
 import { isReadonlyImpersonation } from '../lib/act'
@@ -267,7 +268,12 @@ export function createParentCreationsRoutes(
     }
     if (before.status !== 200) return upstreamFailure(before)
     const current = GuardianCreationDropsSchema.safeParse(before.body)
-    if (!current.success || current.data.profileId !== target.profileId) return unavailable()
+    if (
+      !current.success ||
+      current.data.profileId !== target.profileId ||
+      current.data.tool !== target.tool
+    )
+      return unavailable()
     if (current.data.remaining < 1)
       return upstreamFailure({
         status: 409,
@@ -291,12 +297,24 @@ export function createParentCreationsRoutes(
       timeoutMs: 10_000,
     }).catch(() => null)
     const saved = result?.status === 200 ? GuardianCreationDropSchema.safeParse(result.body) : null
-    if (!saved?.success || saved.data.id !== id) {
-      // O Members não registrou: o arquivo não fica solto na pasta da criança.
-      await storage.remove(key).catch(() => {})
-      return result && result.status !== 200 ? upstreamFailure(result) : unavailable()
+    if (saved?.success && saved.data.id === id && saved.data.tool === target.tool)
+      return response(saved.data)
+    // Um timeout pode acontecer depois do commit. Confira a fila antes de apagar o
+    // objeto, sem repetir o POST e sem depender do sinal já abortado do navegador.
+    if (!result || result.status >= 500 || result.status === 200 || result.status === 408) {
+      const check = await gateway(dropsPath(target), { timeoutMs: 10_000 }).catch(() => null)
+      const list = check?.status === 200 ? GuardianCreationDropsSchema.safeParse(check.body) : null
+      if (
+        !list?.success ||
+        list.data.profileId !== target.profileId ||
+        list.data.tool !== target.tool
+      )
+        return unavailable()
+      const found = list.data.drops.find((drop) => drop.id === id)
+      if (found) return found.tool === target.tool ? response(found) : unavailable()
     }
-    return response(saved.data)
+    await storage.remove(key).catch(() => {})
+    return result && result.status !== 200 ? upstreamFailure(result) : unavailable()
   }
 
   const drop = {
@@ -322,7 +340,19 @@ export function createParentCreationsRoutes(
       }
       if (result.status !== 200) return upstreamFailure(result)
       const parsed = GuardianCreationDropCanceledSchema.safeParse(result.body)
-      if (!parsed.success || parsed.data.id !== dropId.data.toLowerCase()) return unavailable()
+      if (
+        !parsed.success ||
+        parsed.data.id !== dropId.data.toLowerCase() ||
+        !parsed.data.canceled ||
+        (parsed.data.key !== null &&
+          !isGuardianCreationDropKey(
+            parsed.data.key,
+            target.profileId,
+            target.tool,
+            parsed.data.id,
+          ))
+      )
+        return unavailable()
       if (parsed.data.key)
         await storage.remove(parsed.data.key).catch(() => {
           // O arquivo fica na pasta do perfil, que a exclusão varre; o cancelamento valeu.
@@ -391,7 +421,15 @@ export function createCreationDropsRoutes({
         if (!result) return fail(502, 'UPSTREAM_ERROR', 'Não foi possível ler os arquivos agora.')
         if (result.status !== 200) return upstream(result)
         const parsed = CreationDropsStoredSchema.safeParse(result.body)
-        if (!parsed.success || parsed.data.tool !== tool.data)
+        if (
+          !parsed.success ||
+          parsed.data.tool !== tool.data ||
+          parsed.data.drops.some(
+            (drop) =>
+              drop.tool !== tool.data ||
+              !isGuardianCreationDropKey(drop.key, user.id, tool.data, drop.id),
+          )
+        )
           return fail(502, 'UPSTREAM_ERROR', 'A leitura dos arquivos não foi confirmada.')
         try {
           return NextResponse.json(
@@ -429,7 +467,14 @@ export function createCreationDropsRoutes({
         if (!result) return fail(502, 'UPSTREAM_ERROR', 'Não foi possível confirmar agora.')
         if (result.status !== 200) return upstream(result)
         const parsed = CreationDropAckSchema.safeParse(result.body)
-        if (!parsed.success || parsed.data.id !== id)
+        if (
+          !parsed.success ||
+          parsed.data.id !== id ||
+          !parsed.data.imported ||
+          (parsed.data.key !== null &&
+            !isGuardianCreationDropKey(parsed.data.key, user.id, 'pinta', id) &&
+            !isGuardianCreationDropKey(parsed.data.key, user.id, 'molda', id))
+        )
           return fail(502, 'UPSTREAM_ERROR', 'A confirmação não foi registrada.')
         if (parsed.data.key)
           await storage.remove(parsed.data.key).catch(() => {

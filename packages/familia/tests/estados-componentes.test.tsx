@@ -183,6 +183,48 @@ describe('SalvoComDesfazer', () => {
     expect(screen.queryByRole('status') === null).toBe(true)
   })
 
+  test.each([
+    'mouse',
+    'foco',
+  ])('o prazo só volta quando saem o mouse e o foco, primeiro %s', (primeiro) => {
+    jest.useFakeTimers()
+    render(<AvisoAoMontar desfazer={() => true} />)
+    const faixa = screen.getByRole('status')
+    const botao = screen.getByRole('button', { name: 'Desfazer' })
+    fireEvent.mouseEnter(faixa)
+    fireEvent.focus(botao)
+    const mouse = () => fireEvent.mouseLeave(faixa)
+    const foco = () => fireEvent.blur(botao, { relatedTarget: document.body })
+    if (primeiro === 'mouse') mouse()
+    else foco()
+    act(() => jest.advanceTimersByTime(9_000))
+    expect(screen.queryByRole('status')).not.toBeNull()
+    if (primeiro === 'mouse') foco()
+    else mouse()
+    act(() => jest.advanceTimersByTime(8_000))
+    expect(screen.queryByRole('status')).toBeNull()
+  })
+
+  test('a resposta atrasada de Desfazer não fecha o aviso seguinte', async () => {
+    let concluir!: (ok: boolean) => void
+    const pendente = new Promise<boolean>((resolve) => {
+      concluir = resolve
+    })
+    render(<Interruptor gravar={(valor) => valor || pendente} />)
+    const mudar = screen.getByRole('button', { name: 'Mudar' })
+    await act(async () => {
+      fireEvent.click(mudar)
+    })
+    fireEvent.click(screen.getByRole('button', { name: 'Desfazer' }))
+    await act(async () => {
+      fireEvent.click(mudar)
+    })
+    await act(async () => {
+      concluir(true)
+    })
+    expect(screen.queryByRole('status')).not.toBeNull()
+  })
+
   test('o mouse em cima também pausa', () => {
     jest.useFakeTimers()
     render(<AvisoAoMontar />)

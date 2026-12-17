@@ -160,6 +160,59 @@ describe('o responsável: lista, baixa, manda e cancela', () => {
     expect(log.at(-1)).toBe(`remove ${dropKey}`)
   })
 
+  test('perder a resposta após o registro não apaga o arquivo pendente', async () => {
+    const { log, store } = storage()
+    const drop = {
+      id: dropId,
+      tool: 'pinta',
+      fileName: 'a.json',
+      sizeBytes: 2,
+      createdAt: '2026-12-16T12:00:00.000Z',
+    }
+    let registered = false
+    const routes = createParentCreationsRoutes(
+      session,
+      async (_, opts) => {
+        if (opts.method === 'POST') {
+          registered = true
+          throw new Error('resposta perdida')
+        }
+        return {
+          status: 200,
+          body: { profileId, tool: 'pinta', drops: registered ? [drop] : [], remaining: 9 },
+        }
+      },
+      store,
+      () => dropId,
+    )
+    const result = await routes.drops.POST(
+      req('/creations/pinta/drops', {
+        method: 'POST',
+        body: '{}',
+        headers: { 'x-sz-file-name': 'a.json' },
+      }),
+      params({ tool: 'pinta' }),
+    )
+    expect(log).toEqual([`put ${dropKey} 2`])
+    expect(result.status).toBe(200)
+    expect(await result.json()).toEqual(drop)
+  })
+
+  test('uma chave divergente não apaga um envio da outra ferramenta', async () => {
+    const { log, store } = storage()
+    const routes = createParentCreationsRoutes(
+      session,
+      async () => ({ status: 200, body: { id: dropId, canceled: true, key: dropKey } }),
+      store,
+    )
+    const result = await routes.drop.DELETE(
+      req(`/creations/molda/drops/${dropId}`, { method: 'DELETE' }),
+      params({ tool: 'molda', dropId }),
+    )
+    expect(log).toEqual([])
+    expect(result.ok).toBe(false)
+  })
+
   test('outra origem não manda; cancelar apaga o arquivo', async () => {
     const { log, store } = storage()
     const routes = createParentCreationsRoutes(
@@ -209,6 +262,43 @@ describe('a criança: recebe os arquivos e confirma', () => {
       ...init,
       headers: { 'x-sz-viewer': profileId, ...(init.headers ?? {}) },
     })
+
+  test('um envio de outro perfil não gera link nem exclusão', async () => {
+    const { log, store } = storage()
+    const key = dropKey.replace(profileId, sid)
+    const routes = createCreationDropsRoutes({
+      session: { getSession: async () => child },
+      storage: store,
+      gateway: {
+        gatewayFetch: async (path) => ({
+          status: 200,
+          body: path.endsWith('/ack')
+            ? { id: dropId, imported: true, key }
+            : {
+                tool: 'pinta',
+                drops: [
+                  {
+                    id: dropId,
+                    tool: 'pinta',
+                    fileName: 'gato.pinta.json',
+                    sizeBytes: 9,
+                    createdAt: '2026-12-16T12:00:00.000Z',
+                    key,
+                  },
+                ],
+              },
+        }),
+      },
+    })
+    const list = await routes.list.GET(kids('/api/criacoes/envios?tool=pinta'))
+    const ack = await routes.ack.POST(
+      kids(`/api/criacoes/envios/${dropId}/ack`, { method: 'POST' }),
+      { params: Promise.resolve({ dropId }) },
+    )
+    expect(list.status).toBe(502)
+    expect(ack.status).toBe(502)
+    expect(log).toEqual([])
+  })
 
   test('a lista troca as chaves por links; a confirmação apaga o arquivo', async () => {
     const { log, store } = storage()
