@@ -3,12 +3,13 @@ export const levelNames = {
   intermediario: 'Intermediário',
   inventor: 'Básico',
   'arquiteto-basico': 'Básico',
+  'arquiteto-intermediario': 'Intermediário',
   'inventor-intermediario': 'Intermediário',
   'inventor-avancado': 'Avançado',
   avancado: 'Avançado',
 } as const
 export function mathBand(level: keyof typeof levelNames) {
-  if (level === 'arquiteto-basico') return 'Arquiteto'
+  if (level.startsWith('arquiteto-')) return 'Arquiteto'
   return level.startsWith('inventor') ? 'Inventor' : 'Construtor'
 }
 // O sandbox tem origem opaca. O documento pai carrega os recursos locais para
