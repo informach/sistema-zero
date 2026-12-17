@@ -29,3 +29,17 @@ Os cinco manifestos de importação mantêm os vínculos e as revisões comparti
 A plataforma confere as respostas fechadas e as montagens. Nas explicações orais e experiências em casa, o registro é uma autoavaliação. Nos laboratórios, a estrela representa a investigação do mapa. **Continuar no laboratório** abre a tentativa para reflexão e transferência. A estrela não conclui essas etapas pelo estudante.
 
 Para validar os dois mapas, execute `bun test tests/construtor-matematica.test.ts tests/construtor-intermediario.test.ts` em `packages/community-kids`.
+
+## Mapa do Avançado · edição 2
+
+O [mapa do Avançado](mapa-avancado.json) distribui as 143 etapas de 77 atividades em cinco ilhas. Cada jogo tem três rodadas. Resolver um caso da rodada rende uma estrela. Os outros casos permanecem disponíveis para praticar. O total é de 75 estrelas.
+
+Cada entrada associa a chave de uma atividade dos três manifestos de importação à etapa da primeira variante, contada a partir de 1. O campo `caso` começa em zero. O Kids reconhece o catálogo completo pelos identificadores de atividade do recibo de publicação e pelos títulos. A revisão e a licença vêm da sessão da criança.
+
+As atividades de investigação em casa têm três etapas. **Continuar projeto** leva à etapa seguinte com a montagem anterior. O navegador guarda as montagens por criança e biblioteca. Nas 84 justificativas, a criança compara sua estratégia com um exemplo ou critério e pode voltar à montagem. A tentativa registra a autoavaliação e dados do que foi montado, sem atribuir uma nota automática à explicação oral.
+
+Os três laboratórios preservam a região da malha, o percurso ou a conclusão sobre os dados. **Continuar no laboratório** leva à reflexão e à transferência. A estrela do mapa registra a investigação e mantém essas etapas abertas.
+
+Os vínculos compartilhados e o recibo de staging permanecem inalterados. O mapa atende o catálogo já publicado. Os textos editoriais da edição 2 seguem o fluxo de prévia e publicação do Admin.
+
+Para conferir a cobertura, execute `bun test tests/construtor-avancado.test.ts` em `packages/community-kids`.

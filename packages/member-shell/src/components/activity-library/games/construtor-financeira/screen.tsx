@@ -1,0 +1,120 @@
+'use client'
+import type { ConstructorPlay } from '@sistemazero/core/activity-games/construtor-financas'
+import { lazy, type ReactNode, Suspense, useEffect, useRef } from 'react'
+import { registerLessonMedia, requestLessonMediaFocus } from '../../../../lib/lesson-media-focus'
+import { useNarracaoZappy } from '../../../use-narracao-zappy'
+
+export type FinanceProgress = {
+  done: Record<string, number>
+  draft: Record<string, { play: ConstructorPlay; feedback?: string | null }>
+  last: number
+  rounds: Record<number, number>
+}
+export type FinanceReply = { passed: boolean; feedback?: string | null; marks?: readonly string[] }
+type Options = {
+  screen: 'map' | 'attempt' | 'field'
+  extra?: ReactNode
+  warning?: boolean
+  game?: number
+  level?: number
+  locked?: boolean
+  progress: FinanceProgress
+  noNext?: boolean
+  open?: (game: number) => Promise<void> | void
+  exit?: () => Promise<void> | void
+  restart?: () => Promise<void>
+  onChange?: (play: ConstructorPlay) => void
+  onRound?: (level: number) => void
+  onHint?: (level: number) => void
+  save?: (level: number, play: ConstructorPlay) => Promise<void>
+  submit?: (level: number, play: ConstructorPlay) => Promise<FinanceReply>
+}
+export type FinanceHost = Options & { speak: (texts: string[]) => void; stop: () => void }
+const Screen = lazy(async () => {
+  const { mountFinance } = await import('./board.js')
+  function Mounted(options: Options) {
+    const node = useRef<HTMLDivElement>(null)
+    const dialog = useRef<HTMLDialogElement>(null)
+    const voice = useNarracaoZappy()
+    const latest = useRef({ options, voice })
+    latest.current = { options, voice }
+    const update = useRef<((speaking: boolean, failed: boolean) => void) | null>(null)
+    const { screen, game, level } = options
+    useEffect(() => {
+      const host = node.current
+      if (!host) return
+      const modal = dialog.current
+      const prior = document.body.style.overflow
+      if (modal) {
+        modal.showModal()
+        document.body.style.overflow = 'hidden'
+      }
+      const owner = Symbol('financas-construtor')
+      const stop = () => latest.current.voice.parar()
+      const cleanup = registerLessonMedia(owner, stop, { tipo: 'fala' })
+      const board = mountFinance(host, {
+        ...latest.current.options,
+        screen,
+        game,
+        level,
+        onChange: (p: ConstructorPlay) => latest.current.options.onChange?.(p),
+        speak: (texts: string[]) => {
+          void requestLessonMediaFocus(owner)
+          latest.current.voice.falar(texts)
+        },
+        stop,
+      })
+      update.current = board.audio
+      return () => {
+        update.current = null
+        board.destroy()
+        cleanup()
+        if (modal) {
+          modal.close()
+          document.body.style.overflow = prior
+        }
+      }
+    }, [screen, game, level])
+    useEffect(() => {
+      update.current?.(voice.carregando || voice.falando, voice.indisponivel)
+    }, [voice.carregando, voice.falando, voice.indisponivel])
+    const body = (
+      <div
+        ref={node}
+        inert={options.locked}
+        style={{ height: screen === 'field' ? 'min(780px,90dvh)' : '100%', width: '100%' }}
+      />
+    )
+    if (screen === 'field') return body
+    return (
+      <dialog
+        ref={dialog}
+        aria-label="Educação financeira · Construtor · Básico"
+        onCancel={(e) => e.preventDefault()}
+        style={{
+          position: 'fixed',
+          inset: 0,
+          width: '100%',
+          height: '100%',
+          maxWidth: '100%',
+          maxHeight: '100%',
+          padding: 0,
+          border: 0,
+          margin: 0,
+          background: '#edf3ff',
+        }}
+      >
+        {body}
+        {options.extra}
+      </dialog>
+    )
+  }
+  return { default: Mounted }
+})
+export function FinanceScreen(props: Options) {
+  return (
+    <Suspense fallback={<p role="status">Abrindo a atividade…</p>}>
+      <Screen {...props} />
+    </Suspense>
+  )
+}

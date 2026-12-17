@@ -37,3 +37,15 @@ A [Vila das Moedas](../../explorador/educacao-financeira/README.md) usa um manif
 As contagens de passos não equivalem a questões independentes. Conferência de cálculo e renderização não comprova aprendizagem, nem promete acerto integral em prova futura. O registro remoto e o teste de interface são evidências distintas da validade dos arquivos. Os Anos Iniciais mantêm explicitada a diferença entre a estrutura oficial confirmada e o detalhamento adaptado.
 
 No Explorador avançado, o arquivo vigente é [educacao-financeira-explorador-avancado-jogos-03.biblioteca.json](../../explorador/educacao-financeira/nativo/educacao-financeira-explorador-avancado-jogos-03.biblioteca.json). Selecione somente esse caminho para atualizar o nível. As partes 01 e 02 permanecem como fontes históricas do gerador. Confira as 44 chaves antes de importar, resolva divergências editoriais e verifique as revisões ativas após a publicação. No Kids, confira a soma das notas, o retorno de “Mudar valor”, os três planos válidos e a comparação de pistas sobre o pedido de código.
+
+### Básico do Construtor
+
+A [biblioteca](../../construtor/educacao-financeira/README.md#biblioteca-básica-do-construtor) usa o mesmo slug e 44 chaves, com 132 rodadas de domínio. Rode na raiz do repositório
+
+```sh
+bun docs/aulas-interativas/construtor/educacao-financeira/bibliotecas/gerar-jogos.ts --check
+bun docs/aulas-interativas/educacao-financeira/_producao/verificar-nativo.ts
+bun test packages/core/tests/activity-games-construtor-financas.test.ts
+```
+
+Depois do deploy de Members, Admin e Kids, selecione somente `docs/aulas-interativas/construtor/educacao-financeira/nativo/educacao-financeira-construtor-basico-jogos-03.biblioteca.json` em `.cache/olitef/changed-manifests.txt`. No fluxo autenticado de staging, confira a prévia de atualização antes da publicação. Verifique as 44 revisões vigentes por título e chave, pois a contagem de atividades da edição anterior é a mesma. No Kids, teste a retomada do primeiro pagamento de R$ 9, a recusa de uma combinação repetida e a correção da explicação sem apagar os dois pagamentos. Confira também a aba Investigações e o acesso às avaliações.
