@@ -9,7 +9,14 @@ import {
   isExploradorGame,
 } from '@sistemazero/core/activity-games'
 import { ArrowLeft, Check, Lightbulb, RotateCcw, Star, ToyBrick } from 'lucide-react'
-import { type RefObject, useEffect, useLayoutEffect, useRef, useState } from 'react'
+import {
+  type CSSProperties,
+  type RefObject,
+  useEffect,
+  useLayoutEffect,
+  useRef,
+  useState,
+} from 'react'
 import { cn } from '../../../lib/cn'
 import { ZappyStill } from '../../lesson-ui/mascot'
 import { ZappyOuvirButton } from '../../zappy-ouvir-button'
@@ -333,7 +340,13 @@ function GameStage({
           >
             <FaiscaEscala.Provider value={area?.escala ?? 1}>
               {card ? (
-                <div className="fg-cartao flex flex-col gap-4">
+                <div
+                  className="fg-cartao flex flex-col gap-4"
+                  data-fg-expedicao={explorador && !toy ? '' : undefined}
+                  style={
+                    alvoReal ? ({ '--fg-ouvir': `${alvoReal}px` } as CSSProperties) : undefined
+                  }
+                >
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     <span className="rounded-full bg-violet-100 px-4 py-1 text-base font-black text-violet-700">
                       {toy ? 'Brinquedo do cartão' : 'Cartão de desafio'}
