@@ -9,9 +9,14 @@ import { M2_CONFIGS, M2_LOGICA, M2_MECHANICS, M2_PLAYS, M2_SOLUTIONS } from './m
 import { M3_CONFIGS, M3_LOGICA, M3_MECHANICS, M3_PLAYS, M3_SOLUTIONS } from './m3'
 import { M4_CONFIGS, M4_LOGICA, M4_MECHANICS, M4_PLAYS, M4_SOLUTIONS } from './m4'
 import { M5_CONFIGS, M5_LOGICA, M5_MECHANICS, M5_PLAYS, M5_SOLUTIONS } from './m5'
+import { V1_CONFIGS, V1_LOGICA, V1_MECHANICS, V1_PLAYS, V1_SOLUTIONS } from './v1'
+import { V2_CONFIGS, V2_LOGICA, V2_MECHANICS, V2_PLAYS, V2_SOLUTIONS } from './v2'
+import { V3_CONFIGS, V3_LOGICA, V3_MECHANICS, V3_PLAYS, V3_SOLUTIONS } from './v3'
+import { V4_CONFIGS, V4_LOGICA, V4_MECHANICS, V4_PLAYS, V4_SOLUTIONS } from './v4'
+import { V5_CONFIGS, V5_LOGICA, V5_MECHANICS, V5_PLAYS, V5_SOLUTIONS } from './v5'
 
 /**
- * As mecânicas do Explorador (Básico `m1…m5`, Intermediário `i1…i5`), juntas. `../schemas` espalha estas listas nas uniões do motor;
+ * As mecânicas do Explorador (Básico `m1…m5`, Intermediário `i1…i5`, Avançado `v1…v5`), juntas. `../schemas` espalha estas listas nas uniões do motor;
  * `../evaluate`, `../decides` e as funções de estado chamam a lógica por nome.
  */
 export const EXPLORADOR_MECHANICS = [
@@ -25,6 +30,11 @@ export const EXPLORADOR_MECHANICS = [
   ...I3_MECHANICS,
   ...I4_MECHANICS,
   ...I5_MECHANICS,
+  ...V1_MECHANICS,
+  ...V2_MECHANICS,
+  ...V3_MECHANICS,
+  ...V4_MECHANICS,
+  ...V5_MECHANICS,
 ] as const
 export type ExploradorMechanic = (typeof EXPLORADOR_MECHANICS)[number]
 
@@ -39,6 +49,11 @@ export const EXPLORADOR_CONFIGS = [
   ...I3_CONFIGS,
   ...I4_CONFIGS,
   ...I5_CONFIGS,
+  ...V1_CONFIGS,
+  ...V2_CONFIGS,
+  ...V3_CONFIGS,
+  ...V4_CONFIGS,
+  ...V5_CONFIGS,
 ] as const
 export const EXPLORADOR_PLAYS = [
   ...M1_PLAYS,
@@ -51,6 +66,11 @@ export const EXPLORADOR_PLAYS = [
   ...I3_PLAYS,
   ...I4_PLAYS,
   ...I5_PLAYS,
+  ...V1_PLAYS,
+  ...V2_PLAYS,
+  ...V3_PLAYS,
+  ...V4_PLAYS,
+  ...V5_PLAYS,
 ] as const
 export const EXPLORADOR_SOLUTIONS = [
   ...M1_SOLUTIONS,
@@ -63,6 +83,11 @@ export const EXPLORADOR_SOLUTIONS = [
   ...I3_SOLUTIONS,
   ...I4_SOLUTIONS,
   ...I5_SOLUTIONS,
+  ...V1_SOLUTIONS,
+  ...V2_SOLUTIONS,
+  ...V3_SOLUTIONS,
+  ...V4_SOLUTIONS,
+  ...V5_SOLUTIONS,
 ] as const
 
 /** A lógica de cada mecânica, pelo nome (tipada larga: quem chama já separou a mecânica). */
@@ -79,6 +104,11 @@ export const EXPLORADOR_LOGICA: Readonly<
   ...I3_LOGICA,
   ...I4_LOGICA,
   ...I5_LOGICA,
+  ...V1_LOGICA,
+  ...V2_LOGICA,
+  ...V3_LOGICA,
+  ...V4_LOGICA,
+  ...V5_LOGICA,
 }
 
 export function isExploradorMechanic(mechanic: string): mechanic is ExploradorMechanic {

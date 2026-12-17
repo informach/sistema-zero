@@ -16,6 +16,7 @@ import { FAISCA_AVANCADO_ACTIVITIES } from '@sistemazero/core/activity-games/cat
 import { constructorCatalogue } from '@sistemazero/core/activity-games/catalog-construtor'
 import { DECISOES_FINANCEIRAS } from '@sistemazero/core/activity-games/catalog-decisoes'
 import { EXPLORADOR_BASICO_ACTIVITIES } from '@sistemazero/core/activity-games/catalog-explorador'
+import { EXPLORADOR_AVANCADO_ACTIVITIES } from '@sistemazero/core/activity-games/catalog-explorador-avancado'
 import { EXPLORADOR_INTERMEDIARIO_ACTIVITIES } from '@sistemazero/core/activity-games/catalog-explorador-intermediario'
 import { FAISCA_FINANCAS_BASICO_ACTIVITIES } from '@sistemazero/core/activity-games/catalog-financas'
 import { PLANOS_FINANCEIROS } from '@sistemazero/core/activity-games/catalog-planejamento'
@@ -182,6 +183,14 @@ const EXPLORER_INTERMEDIATE_ROUNDS = EXPLORADOR_INTERMEDIARIO_ACTIVITIES.flatMap
     round,
   })),
 )
+const EXPLORER_ADVANCED_ROUNDS = EXPLORADOR_AVANCADO_ACTIVITIES.flatMap((activity) =>
+  activity.rounds.map((round, index) => ({
+    key: `exa-${activity.number}-${index + 1}`,
+    activity,
+    index,
+    round,
+  })),
+)
 
 /**
  * As brincadeiras do Avançado com desenho próprio (malhas, figuras, moldes) e os modos novos das
@@ -265,6 +274,7 @@ function fromRound(key: string): GameDefinition | null {
     ...CONSTRUCTOR_ROUNDS,
     ...VILA_ROUNDS,
     ...EXPLORER_INTERMEDIATE_ROUNDS,
+    ...EXPLORER_ADVANCED_ROUNDS,
   ].find((item) => item.key === key)
   if (!found) return null
   return structuredClone({
@@ -406,6 +416,18 @@ export function ActivityFaiscaGameEditor({ id, value, disabled, onChange }: Prop
                   </option>
                 ),
               )}
+            </optgroup>
+          ))}
+          {EXPLORADOR_AVANCADO_ACTIVITIES.map((activity) => (
+            <optgroup
+              key={`exa-${activity.number}`}
+              label={`Explorador Avançado ${activity.number}. ${activity.title}`}
+            >
+              {EXPLORER_ADVANCED_ROUNDS.filter((item) => item.activity === activity).map((item) => (
+                <option key={item.key} value={item.key}>
+                  Rodada {item.index + 1}
+                </option>
+              ))}
             </optgroup>
           ))}
           <optgroup label="Brincadeiras novas do Intermediário (modelo)">

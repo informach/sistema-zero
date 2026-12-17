@@ -530,7 +530,8 @@ test('jogo do Explorador: as rodadas prontas do catálogo carregam, valem e o ca
     ].filter(
       (grupo) =>
         grupo.label.startsWith('Explorador ') &&
-        !grupo.label.startsWith('Explorador Intermediário'),
+        !grupo.label.startsWith('Explorador Intermediário') &&
+        !grupo.label.startsWith('Explorador Avançado'),
     )
     expect(grupos.map((grupo) => grupo.label)).toEqual(
       EXPLORADOR_BASICO_ACTIVITIES.map(
@@ -560,6 +561,8 @@ test('jogo do Explorador: as rodadas prontas do catálogo carregam, valem e o ca
           'peca',
           'figura',
           'folha',
+          'caixa',
+          'bota',
         ])
         rodadas++
       }
@@ -595,6 +598,44 @@ test('jogo do Explorador Intermediário: as 54 rodadas prontas do catálogo carr
     for (const activity of EXPLORADOR_INTERMEDIARIO_ACTIVITIES)
       for (const [index, round] of activity.rounds.entries()) {
         await editor.change('interaction-faisca-round', `exi-${activity.number}-${index + 1}`)
+        const value = editor.value()
+        expect(value).toMatchObject({
+          kind: 'faisca_game',
+          prompt: round.prompt,
+          config: round.config,
+          solution: round.solution,
+        })
+        expect(faiscaValid(value)).toBe(true)
+        expect(editor.container.textContent).toContain('Brincadeira do Explorador')
+        rodadas++
+      }
+    expect(rodadas).toBe(54)
+  } finally {
+    await editor.close()
+  }
+})
+
+test('jogo do Explorador Avançado: as 54 rodadas prontas do catálogo carregam e valem', async () => {
+  const { EXPLORADOR_AVANCADO_ACTIVITIES } = await import(
+    '@sistemazero/core/activity-games/catalog-explorador-avancado'
+  )
+  const editor = await mount(template('explicar-caminho'))
+  try {
+    await editor.change('interaction-kind', 'faisca_game')
+    const grupos = [
+      ...editor.container.querySelectorAll<HTMLOptGroupElement>(
+        '#interaction-faisca-round optgroup',
+      ),
+    ].filter((grupo) => grupo.label.startsWith('Explorador Avançado'))
+    expect(grupos.map((grupo) => grupo.label)).toEqual(
+      EXPLORADOR_AVANCADO_ACTIVITIES.map(
+        (activity) => `Explorador Avançado ${activity.number}. ${activity.title}`,
+      ),
+    )
+    let rodadas = 0
+    for (const activity of EXPLORADOR_AVANCADO_ACTIVITIES)
+      for (const [index, round] of activity.rounds.entries()) {
+        await editor.change('interaction-faisca-round', `exa-${activity.number}-${index + 1}`)
         const value = editor.value()
         expect(value).toMatchObject({
           kind: 'faisca_game',

@@ -14,6 +14,7 @@ import {
   card,
   cardSolution,
   EXPLORADOR_ARROWS,
+  EXPLORADOR_BOOT_DIRECTIONS,
   EXPLORADOR_SHAPES,
   FAISCA_BEAD_COLORS,
   FAISCA_HOUSE_ITEMS,
@@ -69,9 +70,11 @@ import { emptyVilaPlay, vilaBoard, vilaConfig, vilaPlay, vilaSolution } from './
 
 export type ExploradorShape = (typeof EXPLORADOR_SHAPES)[number]
 export type ExploradorArrow = (typeof EXPLORADOR_ARROWS)[number]
+export type ExploradorBootDirection = (typeof EXPLORADOR_BOOT_DIRECTIONS)[number]
 
 export {
   EXPLORADOR_ARROWS,
+  EXPLORADOR_BOOT_DIRECTIONS,
   EXPLORADOR_MECHANIC_LABELS,
   EXPLORADOR_MECHANICS,
   EXPLORADOR_SHAPES,
@@ -2378,8 +2381,13 @@ function faiscaCardOptionsIssue(config: z.infer<typeof faiscaGameConfigUnion>): 
       if (option.value > 20) return 'Na Faísca, as cartas vão até 20.'
       continue
     }
-    if (option.kind === 'forma' || option.kind === 'seta')
-      return 'Formas e setas só nos jogos do Explorador.'
+    if (
+      option.kind === 'forma' ||
+      option.kind === 'seta' ||
+      option.kind === 'caixa' ||
+      option.kind === 'bota'
+    )
+      return 'Formas, setas, caixas e botas só nos jogos do Explorador.'
     if (option.kind === 'casa') {
       if (config.mechanic !== 'caminho') return 'Casas da malha só no caminho.'
       if (option.x >= config.columns || option.y >= config.rows)

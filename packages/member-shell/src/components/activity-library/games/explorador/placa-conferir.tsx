@@ -18,6 +18,9 @@ const FOTO: Readonly<Record<QuemConfere, { src: string; nome: string; diz: strin
  *
  * Uso: `{aberta ? <PlacaConferir placa={config.placa} disabled={disabled} onResponder={(v) => …} /> : null}`.
  * Em telas estreitas (o retrato do celular), os botões vão para a linha de baixo, cada um com metade.
+ *
+ * Avançado: a placa traz uma frase GERAL e os rótulos próprios (`placa.sim` / `placa.nao`: “Vale
+ * sempre” / “Não vale”). “Vale sempre” responde `certo`; “Não vale”, `errado`.
  */
 export function PlacaConferir({
   placa,
@@ -25,7 +28,7 @@ export function PlacaConferir({
   disabled,
   className,
 }: Readonly<{
-  placa: Readonly<{ quem: QuemConfere; texto: string }>
+  placa: Readonly<{ quem: QuemConfere; texto: string; sim?: string; nao?: string }>
   onResponder: (veredito: 'certo' | 'errado') => void
   disabled?: boolean
   className?: string
@@ -67,7 +70,7 @@ export function PlacaConferir({
           onClick={() => onResponder('certo')}
           className="sz-display min-h-14 flex-1 rounded-[1.25rem] bg-white px-4 text-xl text-slate-900 shadow-[0_0_0_3px_#d6deea,0_5px_0_3px_#b9c6d9] transition active:translate-y-1 disabled:opacity-50 sm:min-h-16"
         >
-          Está certo
+          {placa.sim ?? 'Está certo'}
         </button>
         <button
           type="button"
@@ -75,7 +78,7 @@ export function PlacaConferir({
           onClick={() => onResponder('errado')}
           className="sz-display min-h-14 flex-1 rounded-[1.25rem] bg-[var(--fg-ilha,#1b5cf3)] px-4 text-xl text-white shadow-[0_5px_0_var(--fg-ilha-escura,#1343b8)] transition active:translate-y-1 disabled:opacity-50 sm:min-h-16"
         >
-          Não está
+          {placa.nao ?? 'Não está'}
         </button>
       </div>
     </div>

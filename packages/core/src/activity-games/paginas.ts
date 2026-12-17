@@ -1,4 +1,8 @@
-import { EXPLORADOR_BASICO_PAGINAS, EXPLORADOR_INTERMEDIARIO_PAGINAS } from './explorador-paginas'
+import {
+  EXPLORADOR_AVANCADO_PAGINAS,
+  EXPLORADOR_BASICO_PAGINAS,
+  EXPLORADOR_INTERMEDIARIO_PAGINAS,
+} from './explorador-paginas'
 import { PAGINAS_AVANCADAS } from './financas-avancado'
 import { PAGINAS_FINANCEIRAS } from './financas-intermediario'
 /**
@@ -679,6 +683,7 @@ export function faiscaPagina(
   if (perfil === 'explorador') {
     if (level === 'basico') return EXPLORADOR_BASICO_PAGINAS[stop] ?? null
     if (level === 'intermediario') return EXPLORADOR_INTERMEDIARIO_PAGINAS[stop] ?? null
+    if (level === 'avancado') return EXPLORADOR_AVANCADO_PAGINAS[stop] ?? null
     return null
   }
   return FAISCA_PAGINAS[level][stop] ?? null

@@ -19,6 +19,11 @@ import { M3_FIGURAS, M3_JOGOS } from './m3-jogos'
 import { M4_FIGURAS, M4_JOGOS } from './m4-jogos'
 import { M5_FIGURAS, M5_JOGOS } from './m5-jogos'
 import type { ExploradorFiguras, ExploradorJogos } from './tipos'
+import { V1_FIGURAS, V1_JOGOS } from './v1-jogos'
+import { V2_FIGURAS, V2_JOGOS } from './v2-jogos'
+import { V3_FIGURAS, V3_JOGOS } from './v3-jogos'
+import { V4_FIGURAS, V4_JOGOS } from './v4-jogos'
+import { V5_FIGURAS, V5_JOGOS } from './v5-jogos'
 
 type Common = Readonly<{
   id: string
@@ -42,6 +47,11 @@ const JOGOS: ExploradorJogos = {
   ...I3_JOGOS,
   ...I4_JOGOS,
   ...I5_JOGOS,
+  ...V1_JOGOS,
+  ...V2_JOGOS,
+  ...V3_JOGOS,
+  ...V4_JOGOS,
+  ...V5_JOGOS,
 }
 const FIGURAS: ExploradorFiguras = {
   ...M1_FIGURAS,
@@ -54,13 +64,18 @@ const FIGURAS: ExploradorFiguras = {
   ...I3_FIGURAS,
   ...I4_FIGURAS,
   ...I5_FIGURAS,
+  ...V1_FIGURAS,
+  ...V2_FIGURAS,
+  ...V3_FIGURAS,
+  ...V4_FIGURAS,
+  ...V5_FIGURAS,
 }
 
 type AnyView = (props: Common & { config: FaiscaGameConfig; play: FaiscaGamePlay }) => ReactNode
 
 /**
  * Despacho do Explorador: cada acampamento registra os seus jogos (`mN-jogos.tsx` no Básico,
- * `iN-jogos.tsx` no Intermediário). Fora do
+ * `iN-jogos.tsx` no Intermediário, `vN-jogos.tsx` no Avançado). Fora do
  * Explorador devolve `undefined` e a Faísca segue como sempre.
  */
 export function exploradorGame(
