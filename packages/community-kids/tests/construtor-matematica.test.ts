@@ -1,0 +1,175 @@
+import { expect, test } from 'bun:test'
+import { readFile } from 'node:fs/promises'
+import { resolve } from 'node:path'
+import type { ActivityCataloguePage, ActivityPlayerView } from '@sistemazero/core/activity-attempts'
+import { RecordActivityInteractionCommandSchema } from '@sistemazero/core/activity-attempts'
+import { evaluateActivityInteraction } from '@sistemazero/core/activity-interactions/evaluate'
+import { diagnoseActivityDraft, toLearnerActivityContent } from '@sistemazero/core/activity-library'
+import {
+  materializeActivityManifestContent,
+  parseActivityManifestJson,
+} from '@sistemazero/core/activity-manifests'
+import cases from '../src/components/kids/construtor/matematica/casos.json'
+import {
+  answerState,
+  connect,
+  isConstructorLibrary,
+  possibleConstructorLibrary,
+} from '../src/components/kids/construtor/matematica/tentativas'
+import { PLAYER_IDS, playerView } from './fixtures/activity-player-view'
+
+const docs = resolve(
+  import.meta.dirname,
+  '../../../docs/aulas-interativas/construtor/matematica-olimpica/bibliotecas',
+)
+test('Matemática do Construtor só troca a lista pelo mapa quando os 120 títulos estão presentes', () => {
+  const items = Array.from(new Set(cases.map((c) => c.atividade)), (title) => ({
+    title,
+    ageBand: 'construtor',
+  })) as ActivityCataloguePage['items']
+  expect(items.length).toBe(120)
+  expect(possibleConstructorLibrary(items.slice(0, 20))).toBe(true)
+  expect(isConstructorLibrary(items.slice(0, 20))).toBe(false)
+  expect(isConstructorLibrary([...items].reverse())).toBe(true)
+  expect(isConstructorLibrary([...items.slice(1), items[1]!])).toBe(false)
+})
+test('os 25 jogos cobrem as 137 etapas uma vez e a montagem é conferida pelo avaliador nativo', async () => {
+  const map = JSON.parse(await readFile(resolve(docs, 'mapa-basico.json'), 'utf8'))
+  expect(map.jogos).toHaveLength(25)
+  const links = new Map<number, { chave: string; etapa: number }>()
+  for (const game of map.jogos) {
+    expect(game.rodadas).toHaveLength(3)
+    for (const round of game.rodadas) {
+      expect(round.length).toBeGreaterThan(0)
+      for (const item of round) {
+        expect(links.has(item.caso)).toBe(false)
+        links.set(item.caso, item)
+      }
+    }
+  }
+  let n = 0
+  for (let index = 1; index <= 4; index++) {
+    const lib = parseActivityManifestJson(
+      await readFile(
+        resolve(docs, 'importacao/matematica-construtor-basico-0' + index + '.json'),
+        'utf8',
+      ),
+    )
+    if (lib.kind !== 'library') throw Error()
+    expect(lib.contentVersion).toBe(2)
+    for (const activity of lib.activities) {
+      const draft = materializeActivityManifestContent(activity.content, () => crypto.randomUUID())
+      expect(diagnoseActivityDraft(draft, { curriculumFramework: null }).issues).toEqual([])
+      const variant = activity.content.variants[0]
+      if (!variant) throw Error()
+      for (const [j, step] of variant.steps.entries()) {
+        if (step.workspace.kind !== 'interactive') throw Error()
+        expect(links.get(n)?.chave).toBe(activity.key)
+        expect(links.get(n)?.etapa).toBe(j + 1)
+        expect(cases[n]).toEqual({
+          atividade: activity.content.title,
+          etapa: j,
+          tipo: step.workspace.interaction.kind,
+        })
+        if (n === 135 || n === 0 || n === 1) {
+          const view = {
+            activityTitle: activity.content.title,
+            content: variant,
+          } as unknown as ActivityPlayerView
+          const state = answerState(view, {
+            id: n,
+            answer: n === 0 ? '12' : 'Contar de 5 em 5: 5, 10, 15, 20',
+            pieces: [[0, 1, 3, 4, 10], [9], [2, 5, 6, 7, 8, 11]],
+            helped: false,
+          })
+          expect(evaluateActivityInteraction(step.workspace.interaction, state).result).toBe(
+            'passed',
+          )
+        }
+        n++
+      }
+    }
+  }
+  expect(n).toBe(137)
+  expect(links.size).toBe(n)
+})
+
+test('a licença e a revisão vêm do catálogo. Um erro e um acerto usam a mesma tentativa', async () => {
+  const lib = parseActivityManifestJson(
+    await readFile(resolve(docs, 'importacao/matematica-construtor-basico-01.json'), 'utf8'),
+  )
+  if (lib.kind !== 'library' || !lib.activities[0]) throw Error()
+  const draft = materializeActivityManifestContent(lib.activities[0].content, () =>
+    crypto.randomUUID(),
+  )
+  const { content } = diagnoseActivityDraft(draft, { curriculumFramework: null })
+  if (!content?.variants[0]) throw Error()
+  const home = toLearnerActivityContent(content, content.variants[0].id)
+  if (!home) throw Error()
+  const ids = PLAYER_IDS
+  const item = {
+    activityId: ids.activity,
+    revisionId: ids.revision,
+    variants: [{ id: home.variantId, title: home.variantTitle }],
+    title: home.title,
+    number: 1,
+    levels: null,
+    publishedAt: new Date().toISOString(),
+  }
+  const before = globalThis.fetch
+  const commands: unknown[] = []
+  const view = playerView({ content: home, activityTitle: home.title })
+  const calls = async (url: RequestInfo | URL, init?: RequestInit) => {
+    const path = String(url)
+    if (path.endsWith('/acesso/' + ids.library))
+      return Response.json({
+        libraryId: ids.library,
+        title: 'Matemática · Construtor · Básico',
+        description: '',
+        libraryLicenseId: ids.license,
+      })
+    if (path.endsWith('/bibliotecas')) return Response.json({ attempts: [] })
+    if (path.endsWith('/tentativas')) {
+      commands.push(JSON.parse(String(init?.body)))
+      return Response.json({ attempt: view.attempt })
+    }
+    if (path.endsWith('/' + ids.attempt)) return Response.json(view)
+    if (!path.endsWith('/interactions')) throw Error('Rota inesperada')
+    const command = RecordActivityInteractionCommandSchema.parse(JSON.parse(String(init?.body)))
+    commands.push(command)
+    return Response.json({
+      ...view,
+      attempt: { ...view.attempt, version: view.attempt.version + commands.length },
+      interactions: [
+        {
+          stepId: command.stepId,
+          state: command.state,
+          feedback: 'Confira',
+          summary: 'Contagem',
+          withSupport: command.withSupport,
+          recordedAt: new Date().toISOString(),
+          result:
+            command.state.kind === 'numeric' && command.state.answer === '12'
+              ? 'passed'
+              : 'not_yet',
+        },
+      ],
+    })
+  }
+  try {
+    globalThis.fetch = Object.assign(calls, { preconnect: before.preconnect })
+    const api = await connect(ids.library, [item], new AbortController().signal)
+    const answer = { id: 0, answer: '6', pieces: [], helped: true }
+    expect((await api.submit(answer)).passed).toBe(false)
+    expect((await api.submit({ ...answer, answer: '12' })).passed).toBe(true)
+    expect(commands).toHaveLength(3)
+    expect(commands[0]).toMatchObject({
+      revisionId: ids.revision,
+      variantId: home.variantId,
+      origin: { kind: 'family_library', libraryLicenseId: ids.license },
+    })
+    expect(commands[2]).toMatchObject({ expectedVersion: 5, withSupport: true })
+  } finally {
+    globalThis.fetch = before
+  }
+})

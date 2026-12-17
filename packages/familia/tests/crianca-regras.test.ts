@@ -56,7 +56,7 @@ import { autorizacoesDoTheo, guardaDoTheo, THEO } from './fixtures/crianca-pagin
 
 describe('os endereços da página da criança', () => {
   test('quatro abas; os nomes de antes caem no lugar novo', () => {
-    expect(CHILD_TABS).toEqual(['semana', 'limites', 'autorizacoes', 'perfil'])
+    expect(CHILD_TABS).toEqual(['semana', 'criacoes', 'limites', 'autorizacoes', 'perfil'])
     expect(childHref(THEO)).toBe(`/minha-familia/crianca/${THEO}`)
     expect(childHref(THEO, 'aparelhos')).toBe(`/minha-familia/crianca/${THEO}?aba=limites`)
     expect(childHref(THEO, 'autorizacoes')).toBe(`/minha-familia/crianca/${THEO}?aba=autorizacoes`)
@@ -85,6 +85,7 @@ describe('quem vê o quê', () => {
   test('o perfil de antes tem todas as abas; a guarda nova, as das permissões', () => {
     expect(abasPermitidas(TODAS_AS_PERMISSOES, false)).toEqual([
       'semana',
+      'criacoes',
       'limites',
       'autorizacoes',
       'perfil',
@@ -96,7 +97,7 @@ describe('quem vê o quê', () => {
       decide: false,
       principal: false,
     })
-    expect(abasPermitidas(acompanha, false)).toEqual(['semana', 'perfil'])
+    expect(abasPermitidas(acompanha, false)).toEqual(['semana', 'criacoes', 'perfil'])
     const organiza = permissoesDaGuarda(guardaDoTheo('companion', ['organize_activities']))
     expect(abasPermitidas(organiza, false)).toEqual(['limites', 'perfil'])
     // A escola abre a Semana (pela escola) a quem não acompanha em casa.

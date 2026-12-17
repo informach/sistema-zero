@@ -28,6 +28,8 @@ let closedChecks = 0
 let lessons = 0
 const checked = new Set<string>()
 const games = new Map([
+  ['educacao-financeira-explorador-basico', 44],
+  ['educacao-financeira-explorador-intermediario', 44],
   ['educacao-financeira-faisca-basico', 9],
   ['educacao-financeira-faisca-intermediario', 17],
   ['educacao-financeira-faisca-avancado', 17],
@@ -37,7 +39,7 @@ for (const [slug, count] of games) {
   assert.equal(matches.length, 1, slug)
   assert.equal(matches[0]?.activities, count, slug)
   assert.deepEqual(matches[0]?.files, [
-    `docs/aulas-interativas/faisca/educacao-financeira/nativo/${slug}-jogos-03.biblioteca.json`,
+    `docs/aulas-interativas/${slug.split('-')[2]}/educacao-financeira/nativo/${slug}-jogos-03.biblioteca.json`,
   ])
 }
 for (const library of catalog.libraries) {
@@ -85,7 +87,27 @@ for (const library of catalog.libraries) {
         const definition = step.workspace.interaction
         const publicData = toLearnerActivityInteraction(definition)
         assert(!Object.hasOwn(publicData, 'solution'))
-        if (definition.kind === 'choice') {
+        if (definition.kind === 'faisca_game' && definition.config.mechanic === 'vila') {
+          assert(definition.solution.mechanic === 'vila')
+          for (const play of definition.solution.accepted) {
+            const wrong =
+              play.answer < 0
+                ? { ...play, links: [1, 0] }
+                : { ...play, answer: play.answer === 0 ? 1 : 0 }
+            assert.equal(
+              evaluateActivityInteraction(definition, { kind: 'faisca_game', play }).result,
+              'passed',
+            )
+            assert.equal(
+              evaluateActivityInteraction(definition, {
+                kind: 'faisca_game',
+                play: wrong as typeof play,
+              }).result,
+              'not_yet',
+            )
+            closedChecks += 2
+          }
+        } else if (definition.kind === 'choice') {
           for (const option of definition.config.choices) {
             const result = evaluateActivityInteraction(definition, {
               kind: 'choice',

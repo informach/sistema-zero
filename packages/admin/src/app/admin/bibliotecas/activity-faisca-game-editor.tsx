@@ -17,6 +17,7 @@ import { DECISOES_FINANCEIRAS } from '@sistemazero/core/activity-games/catalog-d
 import { EXPLORADOR_BASICO_ACTIVITIES } from '@sistemazero/core/activity-games/catalog-explorador'
 import { FAISCA_FINANCAS_BASICO_ACTIVITIES } from '@sistemazero/core/activity-games/catalog-financas'
 import { PLANOS_FINANCEIROS } from '@sistemazero/core/activity-games/catalog-planejamento'
+import { VILA_JOGOS, VILA_JOGOS_INTERMEDIARIO } from '@sistemazero/core/activity-games/catalog-vila'
 import { evaluateFaiscaGame } from '@sistemazero/core/activity-games/evaluate'
 import {
   ACTIVITY_INTERACTION_VERSION,
@@ -90,6 +91,7 @@ const MECHANIC_LABELS: Readonly<Record<FaiscaGameMechanic, string>> = {
   mercado: 'Mercadinho (pagar com moedinhas)',
   mochila: 'Mochila (preciso ou quero)',
   cofrinho: 'Cofrinho (guardar para depois)',
+  vila: 'Vila das Moedas',
   decisoes: 'Moedinhas e planos',
   planejamento: 'Moedinhas e escolhas',
   potes: 'Potes (cada moedinha num lugar)',
@@ -113,6 +115,15 @@ const ROUNDS = FAISCA_BASICO_ACTIVITIES.flatMap((activity) =>
   })),
 )
 /** As rodadas da Educação financeira (chave `ef-jogo-rodada`): moedinhas, preços e escolhas. */
+const VILA_CATALOGUE = [...VILA_JOGOS, ...VILA_JOGOS_INTERMEDIARIO]
+const VILA_ROUNDS = VILA_CATALOGUE.flatMap((activity) =>
+  activity.rounds.map((round, index) => ({
+    key: 'vila-' + (round.config.tier ?? 'basico') + '-' + activity.number + '-' + index,
+    activity,
+    index,
+    round,
+  })),
+)
 const MONEY_ROUNDS = [
   ...FAISCA_FINANCAS_BASICO_ACTIVITIES,
   ...PLANOS_FINANCEIROS,
@@ -172,6 +183,7 @@ const MONEY_MECHANICS: readonly FaiscaGameMechanic[] = [
   'mochila',
   'cofrinho',
   'potes',
+  'vila',
   'decisoes',
   'planejamento',
 ]
@@ -217,9 +229,13 @@ function fromRound(key: string): GameDefinition | null {
       solution: model.solution,
     }) as GameDefinition
   }
-  const found = [...ROUNDS, ...ADVANCED_ROUNDS, ...EXPLORER_ROUNDS, ...MONEY_ROUNDS].find(
-    (item) => item.key === key,
-  )
+  const found = [
+    ...ROUNDS,
+    ...ADVANCED_ROUNDS,
+    ...EXPLORER_ROUNDS,
+    ...MONEY_ROUNDS,
+    ...VILA_ROUNDS,
+  ].find((item) => item.key === key)
   if (!found) return null
   return structuredClone({
     version: ACTIVITY_INTERACTION_VERSION,
@@ -315,6 +331,23 @@ export function ActivityFaiscaGameEditor({ id, value, disabled, onChange }: Prop
               ))}
             </optgroup>
           ))}
+          {VILA_CATALOGUE.map((game) => (
+            <optgroup
+              key={game.key}
+              label={
+                'Educação financeira · Explorador · ' +
+                (game.rounds[0]?.config.tier ? 'Intermediário' : 'Básico') +
+                ' · ' +
+                game.title
+              }
+            >
+              {VILA_ROUNDS.filter((o) => o.activity === game).map((o) => (
+                <option key={o.key} value={o.key}>
+                  Rodada {o.index + 1}
+                </option>
+              ))}
+            </optgroup>
+          ))}
           <optgroup label="Brincadeiras novas do Intermediário (modelo)">
             {NEW_MECHANICS.map((mechanic) => (
               <option key={mechanic} value={`novo-${mechanic}`}>
@@ -341,11 +374,15 @@ export function ActivityFaiscaGameEditor({ id, value, disabled, onChange }: Prop
           pronta, porque o avaliador confere a partir deles. Para mudar, peça à equipe de conteúdo
           para mudar o catálogo em{' '}
           <code>
-            {config.mechanic === 'decisoes'
-              ? 'core/src/activity-games/catalog-decisoes.ts'
-              : config.mechanic === 'planejamento'
-                ? 'core/src/activity-games/catalog-planejamento.ts'
-                : 'core/src/activity-games/catalog-financas.ts'}
+            {config.mechanic === 'vila'
+              ? config.tier
+                ? 'core/src/activity-games/vila-intermediario.json'
+                : 'core/src/activity-games/vila-cenas.json'
+              : config.mechanic === 'decisoes'
+                ? 'core/src/activity-games/catalog-decisoes.ts'
+                : config.mechanic === 'planejamento'
+                  ? 'core/src/activity-games/catalog-planejamento.ts'
+                  : 'core/src/activity-games/catalog-financas.ts'}
           </code>
           .
         </p>

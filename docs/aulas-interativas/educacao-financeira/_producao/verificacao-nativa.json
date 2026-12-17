@@ -2,10 +2,10 @@
   "courses": 9,
   "lessonPlacements": 127,
   "libraries": 34,
-  "manifests": 52,
+  "manifests": 50,
   "activities": 956,
-  "steps": 1913,
-  "closedChecks": 3286,
+  "steps": 2001,
+  "closedChecks": 3477,
   "errors": [],
   "limits": [
     "Não valida compreensão com estudantes.",

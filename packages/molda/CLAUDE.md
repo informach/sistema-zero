@@ -1,5 +1,88 @@
 # CLAUDE.md — @sistemazero/molda
 
+## ⭐ O Molda da Faísca (16/12/2026, prancha 3 do canvas)
+
+Plano: `~/.claude/plans/cantinho-do-adulto-fica-quirky-peach.md` §3. Oficina própria para 5–6 anos
+em `components/editor/scene/faisca/` (`FaiscaSceneWorkshop` + `FaiscaSceneBar`, `FaiscaSceneStage`,
+`FaiscaZappy`, `FaiscaFesta`, `FaiscaIcons`, `faiscaScene.ts`), copy em `core/faiscaSceneCopy.ts`
+(o `copy.ts` tem várias frentes). Medidas, cores e textos são os do canvas (1280 × 800); CSS
+`.mld-fx-*` no fim do `molda.css`, com a régua da faixa (`--fx-toque`, `--fx-toque-g`,
+`--fx-raio`, `--fx-relevo`) e os valores do canvas de reserva.
+
+- **Gate:** o `SceneWorkshopHost` escolhe a oficina da Faísca com
+  `useCreatorPresentation()?.band === 'faisca' && exitable`. NUNCA `creatorBandLayout` (inclui o
+  Explorador, que fica igual). O bloco de aula (`exitable === false`) segue na oficina de sempre.
+  O `SceneWorkshop` montado direto (os testes de apresentação) não mudou.
+- **Mesmo motor:** `useSceneWorkshop(editor)` (um `run` = um desfazer) e `useSceneViewport`; só a
+  casca é outra. A ferramenta fica sempre em `move`: tocar escolhe, arrastar a escolhida a leva.
+- **Barra:** Voltar (`SceneExitControl` ganhou `label`/`className`), miniatura, nome (h1, alvo do
+  foco do host) e o "Guardado" menta (`saveState`), Desfazer, divisória, Apoios (o `ApoiosMenu` da
+  ui direto, com a mesma regra de gravação do `CreatorPresentationControls`: o componente da ui
+  desenharia também o "Ouvir orientação", um segundo Ouvir), "Me ajuda" (`hostChrome.askHelp`,
+  some sem ele; clique simples → `onNavigate`) e "Pronto!". Saíram Trazer 3D, Salvar e exportar,
+  Refazer, abas, vistas, Enquadrar, peças/grupos, pintar e animar.
+- **Trilho:** Bloco, Bola, Tubo, Cone e Telhado. `addScenePrimitiveStacked(doc, kind, name,
+  selectedIds)` (`scene/placement.ts`, puro): pousa em cima da escolhida (centrada nos limites
+  dela, base no topo) ou, sem escolha, no chão na casa livre mais perto do centro; nada flutua. A
+  peça nasce com a cor do trilho (uma das nove) no MESMO comando e já escolhida (`'created'`).
+- **Telhado** = `cone` com `tessellation.around = 4`, base esticada a √2 em X/Z e o nó girado 45° em
+  Y (`SCENE_ROOF`): pirâmide com a base 2 × 2 do bloco. Sem primitiva nova, sem mudar o arquivo. ⚠️
+  O `sceneBounds` (o `from/to` girado) dá ±2 em X/Z; pousar e assentar usam `trueBounds`
+  (`placement.ts`), que mede o cone de quatro lados pelos pontos no mundo (a base real, ±1): o bloco
+  ao lado encosta no telhado, sem vão.
+- **Nada flutua (assentar):** `settleSceneNodes`/`sceneSettleOffset` (puros) põem a escolha em cima
+  da peça mais alta sob a pegada nova ou no chão; empurrada para dentro de outra, ela sobe. Olham
+  de baixo para cima e só contam o que encostaria na coluna da peça (a cabeça em cima do corpo não
+  puxa o corpo para cima). Seta = `settleSceneNodes(transformSceneNodes(...))` num `run`; Copiar =
+  `duplicateSceneNodesSettled` (a cópia ao lado, assentada); arrastar = a oficina embrulha o
+  `workshop.transform`: no `end(true)` soma a subida/descida à última prévia antes do commit. Tudo
+  segue UM desfazer.
+- **Blocos:** `SCENE_STACK_STEP = 2` (o tamanho da forma nova). A mesa tem casas de 2 com as linhas
+  nos ímpares (o bloco do centro cabe numa casa), as setas andam uma casa e o arrasto encaixa nela
+  (`setMovementStep(2)`; o encaixe é da base-centro da peça).
+- **Mesa presa** (`SceneViewport.setTurntableStop(0|1|2|3|null)`, opcional na porta):
+  `ViewportCamera.setTurntableStop` = ortográfica na diagonal (1,1,1) girada de 90 em 90° em Y
+  (`turntableDirection`, exato nos quartos). Na mesa: `makeOrbit` desliga girar, arrastar a vista e
+  zoom; o gizmo e o `AxesHelper` do pivô somem; a grade e as casas do chão somem; entra
+  `SceneTurntableTable` (tampo #C4D5EA, bordas, linhas brancas e a bandeirinha laranja no canto
+  +x,+z). A mesa é ajudante de tela: fora do picking (só `resource.root`), da foto (`photograph`)
+  e do GLB. `turntableTable(bounds)` = meia-largura ímpar ≥ 5 que cresce com a criação, e o
+  enquadramento (mesa + criação) só muda quando ela cresce, nunca no meio de um arrasto.
+- **Arrastar na mesa:** o gesto de corpo que já existia (`SceneBodyMove`, plano do chão na vista
+  livre) com o `workshop.transform` embrulhado (prévia ao vivo, assenta e faz UM commit ao soltar).
+  Sem alças.
+- **Setas:** `turntableGroundAxes(stop)` = direita +X e trás −Z na parada 0, girados com a câmera
+  (na diagonal os dois eixos empatam; a regra fixa faz a seta da direita andar para a direita na
+  tela e a de trás subir). `faiscaArrowDelta` → `transformSceneNodes`.
+- **Coluna:** a peça (ladrilho #DDF1F2 com a cor dela e o nome em Baloo), Maior/Menor
+  (`scaleSceneNodesOnBase`, ×1,25/÷1,25 em volta do meio da base), Girar (`adjustScene` 90° em Y),
+  Copiar (`duplicateSceneNodesSettled`), Tirar e as nove cores (`patchScenePieceAppearance` com
+  `rgba` sRGB 0–1; `aria-pressed` pela cor exata).
+- **Frases do Zappy** (conjunto fechado, artigo por peça): "Toque numa peça para mudar.", "É o mesmo
+  modelo, de outro lado!", "A bola ficou maior!"/"menor!", "Foi para o lado!", "Foi para trás!",
+  "Veio para a frente!", "Pintou o bloco!", "Voltou como era." e a da festa. Outra forma = "a
+  peça". Erros de comando aparecem num aviso à parte, nunca no balão.
+- **"Pronto!":** `flush()` e a festa (foto pela `captureImage` na parada atual, ou a miniatura;
+  "Continuar" e "Minhas criações" = `onExit('saved')`).
+- **Adapter e chrome (dados):** `MoldaHostAdapter.renderPlatformListen?({textos, rotulo})` (a voz do
+  Zappy; sem ele, um Ouvir com a voz do aparelho), `MoldaHostAdapter.guardianInbox?: {list, ack}`
+  e `MoldaHostChrome.askHelp?: {href, label, onNavigate?} | null`. O Zappy é `/zappy/happy.webp`.
+- **Galeria:** na Faísca saem "Importar projeto" e "Baixar tudo". Em qualquer faixa, com
+  `guardianInbox`, cada envio entra pelo MESMO caminho do "Importar projeto"
+  (`restoreBackupFile`, que agora devolve `{ok, message}`), só o que entrou recebe `ack` e há um
+  aviso só: "Chegou uma criação do seu responsável.". Uma montagem nunca importa o mesmo id duas
+  vezes.
+- **Testes:** `scene/placementStacked.test.ts` (em cima de bloco/bola/cone/telhado, chão livre,
+  nada flutua, telhado com a base real, base no lugar, e o assentar: cópia de peça empilhada, seta
+  para fora do apoio desce, seta para dentro de outra sobe, torre, corpo sob a própria cabeça), `viewport/turntable.test.ts` (paradas, setas, mesa e
+  bandeirinha), `viewport/SceneViewport.turntable.test.ts` (palco real com renderer falso: diagonal,
+  sem grade/eixos, roda parada, arrasto no chão em casas de 2 com um commit),
+  `faisca/FaiscaSceneWorkshop.test.tsx` (barra, "Me ajuda", trilho com um desfazer, paradas pela
+  porta do probe, setas relativas, ações, cores, Ouvir, festa, seta/Copiar/arrasto assentados num
+  desfazer e o gate Faísca × Explorador) e
+  `gallery/GalleryScreen.faisca.test.tsx`. O `sceneViewportProbe` registra `turntable`,
+  `movementStep` e `transformTool`.
+
 ## Virada, lote V6 (07/12/2026)
 
 A nuvem das criações desta ferramenta vem da fábrica `creationsCloudFor` do member-shell

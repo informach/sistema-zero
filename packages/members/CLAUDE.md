@@ -1,5 +1,42 @@
 # CLAUDE.md — @sistemazero/members
 
+## Criações na área do responsável (16/12/2026, migration 0337)
+
+Decisão da dona: o responsável vê e baixa as criações do Pinta e do Molda da criança, publicadas ou
+não (a regra "nenhum adulto lê antes de publicar" vale só para o Mural), e manda arquivos para ela
+sem gravar nas criações dela.
+- **Leitura** (`GuardianCreationsService`, `application/guardians/guardian-creations.service.ts`;
+  `read_progress` pelo `authorizeGuardianAction` + `captureGuardianActionWindow`):
+  `GET /members/parents/children/:profileId/creations/:tool` (`pinta|molda`, até 60, das mais novas;
+  id, nome, tipo, data, bytes, formato, miniatura só quando é data URL de imagem) e
+  `GET …/creations/:tool/:creationId/download` (só a CHAVE do blob, que o BFF troca por link curto;
+  criação em partes = 409 `GUARDIAN_CREATION_UNSUPPORTED`). Leitor
+  `DrizzleGuardianCreationsReader` (`guardian-creations.repository.ts`): transação REPEATABLE READ
+  só de leitura, perfil cercado (`learner_profile_erasure_fences`), com `deleted_at` canônico ou
+  com as criações fechadas (`subjectClosedSql`) = 404, e a fonte pela régua viva
+  (`subjectCreationReadSelection`: V1 em `legacy`/`frozen`, canônico em `canonical`). Lê direto a
+  tabela das criações (vivas, confirmadas, `audience='kids'`, sem a biblioteca de paletas): nunca
+  passa pelo `CreationSqlStore` (o Pinta causal recusaria a leitura individual) e nunca grava. O
+  `storage_ref` do Pinta causal é o selo do desenho inteiro (gzip do `.pinta.json`).
+- **Envios** (`guardian_creation_drops`, 0337 gerada): id, perfil, ferramenta, `object_key` (CHECK:
+  `creations/<perfil>/envios-do-responsavel/<ferramenta>/<id>`, `guardianCreationDropKey` do core),
+  nome (1..120), tamanho (Pinta ≤ 32 MB, Molda ≤ 64 MB), `pending|imported|canceled`, `created_by`
+  (o responsável), datas. Rotas do responsável (`manage_consents`, a permissão das chaves dos pais):
+  `GET|POST …/creations/:tool/drops` (a lista com `remaining`; o POST registra DEPOIS de o BFF
+  guardar o arquivo, chave conferida, até `GUARDIAN_CREATION_DROPS_PENDING_MAX` = 10 pendentes por
+  perfil sob trava, 409 `GUARDIAN_CREATION_DROPS_FULL`) e `DELETE …/drops/:dropId` (devolve a chave
+  para o BFF apagar). Lado da criança (`creation-drops.routes.ts`, `CreationDropsService`; só o
+  perfil na própria sessão, como as exportações, com `createLearningStorageRequest`):
+  `GET /members/creation-drops?tool=` (com as chaves, para o BFF assinar) e
+  `POST /members/creation-drops/:dropId/ack` (a primeira devolve a chave, a repetida `key: null`).
+- **Dado da criança:** sai na exclusão do perfil (regra `members-learner-v13`; o arquivo com a pasta
+  `creations/<perfil>/`) e na purga (por perfil e por `created_by` da conta purgada); na junção fica
+  em S (o arquivo está na pasta dele).
+- **Folha do Pinta:** `parent_controls.pinta_paper_size` (`pequena|media|grande`, padrão `media`,
+  CHECK), no GET/PUT das chaves e no `/gamification/me` (`parentControls`).
+- Testes: `tests/unit/guardian-creations.test.ts`, `tests/integration/guardian-creations-routes.test.ts`,
+  `tests/db/guardian-creations.test.ts` (opt-in) e as coberturas de exclusão e junção.
+
 ## Recados: cancelar o pedido entregue, prévia, aula e vagas (16/12/2026, Mesa da família, lote 6, sem migration)
 
 - **Cancelar o pedido já entregue:** `POST /members/parents/children/:profileId/conversations/

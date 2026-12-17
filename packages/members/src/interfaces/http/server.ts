@@ -92,6 +92,7 @@ import {
   coursePublicationRoutes,
 } from './routes/course-publication.routes'
 import { creationCleanupRoutes } from './routes/creation-cleanup.routes'
+import { creationDropsRoutes } from './routes/creation-drops.routes'
 import { creationExportsRoutes } from './routes/creation-exports.routes'
 import {
   CREATION_CUT_ADMIN_APPLY_BODY_BYTES,
@@ -200,6 +201,8 @@ export interface HttpDeps {
   muralPedidos?: Parameters<typeof muralPedidosRoutes>[0]
   /** As imagens exportadas das criações (o Meu acervo do Construtor, 11/12/2026). */
   creationExports?: Parameters<typeof creationExportsRoutes>[0]
+  /** "Trazer arquivo para a criança" (Criações, 16/12/2026): o lado da criança. */
+  creationDrops?: Parameters<typeof creationDropsRoutes>[0]
   /** P1-03: direitos positivos (S2S, equipe e responsável). */
   accessRightsInternal?: Parameters<typeof accessRightsInternalRoutes>[0]
   /** Etapa 5.1 do Multiplayer: quem pode hospedar, pela regra do editor (S2S, token próprio). */
@@ -590,6 +593,11 @@ export function createServer(deps: HttpDeps) {
   app.use(
     creationExportsRoutes(
       deps.creationExports ?? { service: undefined, internalToken: deps.members.internalToken },
+    ),
+  )
+  app.use(
+    creationDropsRoutes(
+      deps.creationDrops ?? { service: undefined, internalToken: deps.members.internalToken },
     ),
   )
   app.use(

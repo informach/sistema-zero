@@ -212,6 +212,9 @@ describe('galeria: a tela inicial por faixa', () => {
     expect(screen.getAllByRole('button', { name: 'Desenhar' })).toHaveLength(1)
     expect(screen.queryByRole('button', { name: COPY.gallery.create })).toBeNull()
     expect(screen.getByText('Vamos desenhar?')).toBeTruthy()
+    // O cartão de baixo só fala do guardar: trazer arquivo mora na área do responsável.
+    expect(screen.getByText(COPY.gallery.savedHintFaisca)).toBeTruthy()
+    expect(screen.queryByText(COPY.gallery.savedHint)).toBeNull()
     // O bloco grande, sem o cartão "Criar novo" na grade.
     const abrir = screen.getByRole('button', { name: /Abrir nave/ })
     expect(abrir.closest('.sz-tool-block') !== null).toBe(true)

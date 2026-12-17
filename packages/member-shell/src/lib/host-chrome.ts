@@ -64,11 +64,27 @@ export interface HostChromeAccount {
   label: string
 }
 
+/**
+ * O "Me ajuda" da barra das ferramentas da Faísca (proposta "Pinta e Molda para a Faísca",
+ * 16/12/2026): o botão amarelo que leva à ajuda do Kids (`/como-fazer`). Só existe quando o
+ * host pede (a tela da Faísca); as outras faixas seguem sem ele. Dado, nunca `ReactNode`: a
+ * ferramenta desenha o botão no idioma dela.
+ */
+export interface HostChromeHelp {
+  /** O texto do botão ("Me ajuda"). */
+  label: string
+  /** O destino de verdade do `<a>`. */
+  href: string
+  /** Clique simples: a navegação do host, sem recarregar a página. */
+  onNavigate: () => void
+}
+
 export interface HostChrome {
   menu: HostChromeMenu | null
   status: HostChromeStatus | null
   back: HostChromeBack | null
   account: HostChromeAccount | null
+  askHelp: HostChromeHelp | null
 }
 
 /** O que uma ferramenta lê quando o host não embrulhou nada (playground, aula, adulto). */
@@ -77,4 +93,5 @@ export const EMPTY_HOST_CHROME: HostChrome = {
   status: null,
   back: null,
   account: null,
+  askHelp: null,
 }

@@ -54,10 +54,10 @@ import {
   jogadaDoPlano,
   movimentoInvalido,
   movimentoVazio,
-  pecaDoPlano,
   prontoNoPlano,
   regraDoPlano,
 } from './planejamento'
+import { emptyVilaPlay, vilaBoard, vilaConfig, vilaPlay, vilaSolution } from './vila'
 
 export type ExploradorShape = (typeof EXPLORADOR_SHAPES)[number]
 export type ExploradorArrow = (typeof EXPLORADOR_ARROWS)[number]
@@ -120,6 +120,7 @@ export const FAISCA_GAME_MECHANICS = [
   'mochila',
   'cofrinho',
   'potes',
+  'vila',
   'decisoes',
   'planejamento',
 ] as const
@@ -1211,7 +1212,7 @@ function configIssues(config: z.infer<typeof faiscaGameConfigUnion>): [string[],
     }
     return null
   }
-  if (config.mechanic === 'decisoes') return null
+  if (config.mechanic === 'decisoes' || config.mechanic === 'vila') return null
   if (isFaiscaFinConfig(config)) return faiscaFinConfigIssue(config)
   return avancadoIssues(config)
 }
@@ -1345,6 +1346,7 @@ const faiscaGameConfigUnion = z.discriminatedUnion('mechanic', [
   fotos,
   moldes,
   ...EXPLORADOR_CONFIGS,
+  vilaConfig,
   z
     .strictObject({
       mechanic: z.literal('planejamento'),
@@ -1607,6 +1609,7 @@ export const FaiscaGameSolutionSchema = z
         card: z.never().optional(),
       })
       .readonly(),
+    vilaSolution,
     ...FAISCA_FIN_SOLUTIONS,
   ])
   .readonly()
@@ -1887,6 +1890,7 @@ export const FaiscaGamePlaySchema = z.discriminatedUnion('mechanic', [
     })
     .readonly(),
   ...EXPLORADOR_PLAYS,
+  vilaPlay,
   jogadaDecisao,
   jogadaDoPlano,
   ...FAISCA_FIN_PLAYS,
@@ -2543,6 +2547,11 @@ export function faiscaGameSolutionIssue(
   }
   if (isExploradorGame(config))
     return exploradorLogica(config).solutionIssue?.(config, solution) ?? null
+  if (config.mechanic === 'vila' && solution.mechanic === 'vila') {
+    return solution.accepted.every((p) => p.idea === -1 && vilaBoard(config, p).ready)
+      ? null
+      : 'Confira as jogadas da Vila das Moedas.'
+  }
   if (config.mechanic === 'decisoes' && solution.mechanic === 'decisoes') {
     const { options } = cenaDecisao(config)
     return solution.accepted.some((i) => !options[i]) || solution.accepted.length === options.length
@@ -2909,6 +2918,8 @@ export function createFaiscaGameState(config: FaiscaGameConfig): ActivityFaiscaG
       case 'cofrinho':
       case 'potes':
         return createFaiscaFinPlay(config)
+      case 'vila':
+        return emptyVilaPlay()
       case 'decisoes':
         return { mechanic: 'decisoes', moves: [], answer: null, prediction: null }
       case 'planejamento':
@@ -3168,6 +3179,8 @@ export function parseFaiscaGameState(
     )
       fail('Foto desconhecida.')
   }
+  if (config.mechanic === 'vila' && play.mechanic === 'vila' && !vilaBoard(config, play).valid)
+    fail('Jogada fora dos limites da vila.')
   if (
     config.mechanic === 'decisoes' &&
     play.mechanic === 'decisoes' &&
@@ -3356,6 +3369,8 @@ export function isFaiscaGameAnswered(config: FaiscaGameConfig, raw: unknown): bo
     case 'cofrinho':
     case 'potes':
       return faiscaFinAnswered(play)
+    case 'vila':
+      return config.mechanic === 'vila' && vilaBoard(config, play).ready
     case 'decisoes':
       return (
         config.mechanic === 'decisoes' &&

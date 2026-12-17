@@ -209,6 +209,13 @@ import {
   type PedidoMuralEstado,
 } from '@sistemazero/core/mural/pedidos'
 import type { Palette } from '@sistemazero/core/palette'
+import { PINTA_PAPER_SIZES, type PintaPaperSize } from '@sistemazero/core/parent-controls'
+import {
+  GUARDIAN_CREATION_DROP_FILE_NAME_MAX,
+  GUARDIAN_CREATION_DROP_MAX_BYTES,
+  GUARDIAN_CREATION_TOOLS,
+  type GuardianCreationTool,
+} from '@sistemazero/core/parent-controls/guardian-creations'
 import type { PensaOperationStep, PensaOperationView } from '@sistemazero/core/pensa'
 import type { ScholarshipRenewal, ScholarshipScope } from '@sistemazero/core/scholarships'
 import { SOCIOEMOTIONAL_SKILLS, type SocioemotionalSkill } from '@sistemazero/core/socioemotional'
@@ -475,6 +482,11 @@ export const parentControls = members.table(
     multiplayerParticipate: boolean('multiplayer_participate').notNull().default(false),
     /** Multiplayer (Etapa 5.2): abrir salas com os próprios jogos. Desligada por padrão. */
     multiplayerHost: boolean('multiplayer_host').notNull().default(false),
+    /**
+     * Criações na área do responsável (16/12/2026): o tamanho da folha nova do Pinta da criança
+     * (`pequena|media|grande`, `PINTA_PAPER_SIZES` do core). A média é a folha de sempre.
+     */
+    pintaPaperSize: text('pinta_paper_size').$type<PintaPaperSize>().notNull().default('media'),
     /** Quem gravou por último: a conta do responsável (ou quem fez o suporte). */
     updatedBy: uuid('updated_by').notNull(),
     updatedAt: timestamp('updated_at', { withTimezone: true }).notNull(),
@@ -484,6 +496,10 @@ export const parentControls = members.table(
     check(
       'parent_controls_daily_limit_check',
       sql`${table.dailyLimitMinutes} is null or (${table.dailyLimitMinutes} between 15 and 720 and ${table.dailyLimitMinutes} % 15 = 0)`,
+    ),
+    check(
+      'parent_controls_pinta_paper_size_check',
+      sql`${table.pintaPaperSize} in (${sqlList(PINTA_PAPER_SIZES)})`,
     ),
   ],
 )
@@ -8916,6 +8932,64 @@ export const creationExports = members.table(
     index('creation_exports_recent_idx').on(t.profileId, t.tool, t.exportedAt),
     check('creation_exports_tool_check', sql`${t.tool} in (${sqlList(EXPORTACAO_FERRAMENTAS)})`),
     check('creation_exports_format_check', sql`${t.format} in (${sqlList(EXPORTACAO_FORMATOS)})`),
+  ],
+)
+
+/**
+ * "Trazer arquivo para a criança" (Criações na área do responsável, 16/12/2026): o responsável manda
+ * um arquivo do Pinta ou do Molda para a criança sem gravar nas criações dela. O BFF do Família
+ * guarda o arquivo no bucket privado, na pasta do perfil
+ * (`creations/<perfil>/envios-do-responsavel/<ferramenta>/<id>`), e esta linha registra o envio
+ * (`pending`). A criança, ao abrir a ferramenta, recebe os pendentes; o host importa pelo importador
+ * da própria ferramenta (gravando como dona) e confirma (`imported`). O responsável pode cancelar
+ * (`canceled`). O BFF apaga o arquivo ao confirmar ou cancelar. Até
+ * `GUARDIAN_CREATION_DROPS_PENDING_MAX` pendentes por perfil. É dado da criança: sai na exclusão do
+ * perfil (o arquivo com a pasta `creations/<perfil>/`) e na purga da conta, e fica no perfil da
+ * escola na junção (o arquivo está na pasta dele) — `learner-removal-coverage.ts` e
+ * `members-merge-plan.ts`.
+ */
+export const guardianCreationDrops = members.table(
+  'guardian_creation_drops',
+  {
+    id: uuid('id').primaryKey(),
+    profileId: uuid('profile_id').notNull(),
+    tool: text('tool').$type<GuardianCreationTool>().notNull(),
+    objectKey: text('object_key').notNull(),
+    fileName: text('file_name').notNull(),
+    sizeBytes: integer('size_bytes').notNull(),
+    status: text('status').$type<'pending' | 'imported' | 'canceled'>().notNull(),
+    /** O responsável que enviou (a conta da sessão parental). */
+    createdBy: uuid('created_by').notNull(),
+    createdAt: timestamp('created_at', { withTimezone: true }).notNull(),
+    importedAt: timestamp('imported_at', { withTimezone: true }),
+    canceledAt: timestamp('canceled_at', { withTimezone: true }),
+  },
+  (t) => [
+    index('guardian_creation_drops_pending_idx').on(t.profileId, t.status, t.createdAt),
+    check(
+      'guardian_creation_drops_tool_check',
+      sql`${t.tool} in (${sqlList(GUARDIAN_CREATION_TOOLS)})`,
+    ),
+    check(
+      'guardian_creation_drops_status_check',
+      sql`${t.status} in ('pending', 'imported', 'canceled')`,
+    ),
+    check(
+      'guardian_creation_drops_object_check',
+      sql`${t.objectKey} = ('creations/' || ${t.profileId}::text || '/envios-do-responsavel/' || ${t.tool} || '/' || ${t.id}::text)`,
+    ),
+    check(
+      'guardian_creation_drops_file_name_check',
+      sql`char_length(${t.fileName}) between 1 and ${sql.raw(String(GUARDIAN_CREATION_DROP_FILE_NAME_MAX))}`,
+    ),
+    check(
+      'guardian_creation_drops_size_check',
+      sql`${t.sizeBytes} >= 1 and ((${t.tool} = 'pinta' and ${t.sizeBytes} <= ${sql.raw(String(GUARDIAN_CREATION_DROP_MAX_BYTES.pinta))}) or (${t.tool} = 'molda' and ${t.sizeBytes} <= ${sql.raw(String(GUARDIAN_CREATION_DROP_MAX_BYTES.molda))}))`,
+    ),
+    check(
+      'guardian_creation_drops_closed_check',
+      sql`(${t.status} = 'imported') = (${t.importedAt} is not null) and (${t.status} = 'canceled') = (${t.canceledAt} is not null)`,
+    ),
   ],
 )
 

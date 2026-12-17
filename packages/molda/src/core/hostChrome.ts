@@ -48,7 +48,17 @@ export interface MoldaHostChromeAccount {
   label: string
 }
 
+/** O "Me ajuda" da Faísca (16/12/2026): o link para a página de ajuda do host. Só DADOS. */
+export interface MoldaHostChromeAskHelp {
+  href: string
+  label: string
+  /** Clique simples: a navegação do host, sem recarregar (Ctrl/Cmd/do meio ficam com o navegador). */
+  onNavigate?: () => void
+}
+
 export interface MoldaHostChrome {
+  /** Opcional (16/12/2026): hosts antigos não o mandam; ausente ou `null` = sem "Me ajuda". */
+  askHelp?: MoldaHostChromeAskHelp | null
   menu: MoldaHostChromeMenu | null
   status: MoldaHostChromeStatus | null
   back: MoldaHostChromeBack | null

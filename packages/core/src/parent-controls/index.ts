@@ -50,6 +50,62 @@ export interface ParentControls {
    * desligar fecha as salas das criações dela.
    */
   readonly multiplayerHost: boolean
+  /**
+   * O tamanho da folha nova do Pinta (Criações na área do responsável, 16/12/2026): o adulto escolhe
+   * na aba Criações do Família e o Pinta da criança começa os desenhos novos nesse tamanho. Opcional
+   * no tipo: o members de antes não manda o campo, e quem lê usa `parentPintaPaperSize` (padrão
+   * `media`, a folha de 480 por 360 de sempre).
+   */
+  readonly pintaPaperSize?: PintaPaperSize
+}
+
+/** Os três tamanhos da folha nova do Pinta que o responsável escolhe. */
+export const PINTA_PAPER_SIZES = ['pequena', 'media', 'grande'] as const
+export type PintaPaperSize = (typeof PINTA_PAPER_SIZES)[number]
+export const DEFAULT_PINTA_PAPER_SIZE: PintaPaperSize = 'media'
+
+/**
+ * As medidas de cada tamanho, em pixels. `media` é a folha vetorial de sempre (480 por 360) e
+ * `grande` é a outra folha pronta do Pinta (960 por 540, `VECTOR_SIZES`); `pequena` é a metade da
+ * área da média, na mesma proporção.
+ */
+export const PINTA_PAPER_SIZE_PIXELS: Readonly<
+  Record<PintaPaperSize, Readonly<{ width: number; height: number }>>
+> = Object.freeze({
+  pequena: Object.freeze({ width: 320, height: 240 }),
+  media: Object.freeze({ width: 480, height: 360 }),
+  grande: Object.freeze({ width: 960, height: 540 }),
+})
+
+/** Os rótulos que a tela do responsável mostra. */
+export const PINTA_PAPER_SIZE_LABELS: Readonly<Record<PintaPaperSize, string>> = Object.freeze({
+  pequena: 'Pequena',
+  media: 'Média',
+  grande: 'Grande',
+})
+
+export function isPintaPaperSize(value: unknown): value is PintaPaperSize {
+  return typeof value === 'string' && (PINTA_PAPER_SIZES as readonly string[]).includes(value)
+}
+
+/** As medidas da folha; tamanho desconhecido (ou ausente) vale a média. */
+export function pintaPaperSizePixels(size: PintaPaperSize | null | undefined): {
+  width: number
+  height: number
+} {
+  const pixels = PINTA_PAPER_SIZE_PIXELS[isPintaPaperSize(size) ? size : DEFAULT_PINTA_PAPER_SIZE]
+  return { width: pixels.width, height: pixels.height }
+}
+
+/**
+ * O tamanho que vale para a criança, a partir das chaves (ou do corpo que as traz). Members antigo
+ * (sem o campo), a equipe e valor fora da régua ficam na média.
+ */
+export function parentPintaPaperSize(
+  controls: { readonly pintaPaperSize?: unknown } | null | undefined,
+): PintaPaperSize {
+  const value = controls?.pintaPaperSize
+  return isPintaPaperSize(value) ? value : DEFAULT_PINTA_PAPER_SIZE
 }
 
 export type ParentControlsPatch = Partial<ParentControls>
@@ -67,6 +123,7 @@ export const DEFAULT_PARENT_CONTROLS: ParentControls = Object.freeze({
   recordedVoices: false,
   multiplayerParticipate: false,
   multiplayerHost: false,
+  pintaPaperSize: DEFAULT_PINTA_PAPER_SIZE,
 })
 
 /** Faixa do limite por dia, em minutos (de 15 em 15). */
@@ -125,6 +182,9 @@ export function parseParentControlsPatch(input: unknown): ParentControlsPatch | 
     } else if (key === 'dailyLimitMinutes') {
       if (!isParentDailyLimit(value)) return null
       patch.dailyLimitMinutes = value
+    } else if (key === 'pintaPaperSize') {
+      if (!isPintaPaperSize(value)) return null
+      patch.pintaPaperSize = value
     } else {
       return null
     }

@@ -89,7 +89,10 @@ revisão (Auth, `consents/overview`); as permissões do Arquipélago por crianç
 0032); o convite de responsável para até 10 crianças num link só, a data de aceite e quem sugeriu
 cada atividade (Auth 0063, members). "Jogar antes de decidir" ficou fora por decisão da pessoa:
 o jogo só existe para tocar depois de publicado e nenhum adulto lê as criações da criança antes
-disso. ⚠️ Ordem de deploy: os campos novos são opcionais no core, mas o member-shell antigo
+disso. **Mudou em 16/12/2026:** essa regra vale só para o Mural (o pedido continua sem "Jogar
+antes de decidir"). O responsável agora vê e baixa os desenhos do Pinta e as criações do Molda da
+criança, publicados ou não, na aba Criações da página da criança (seção "Criações na área do
+responsável", abaixo). ⚠️ Ordem de deploy: os campos novos são opcionais no core, mas o member-shell antigo
 valida estrito; o Família e o Kids sobem junto ou antes do Auth e do Members.
 
 ## Lote 3: Minha família (visão geral, Adultos da casa, Adicionar uma criança, Fazer junto)
@@ -381,6 +384,30 @@ Divergências das pranchas:
 4. Funil.
 5. Gateway.
 6. Família e Kids por último (o member-shell confere estrito).
+
+## Criações na área do responsável (16/12/2026)
+
+Decisão da dona: o que é do adulto nas ferramentas de desenho da criança (baixar, trazer arquivo,
+tamanho da folha, exportar) sai da tela da criança e vai para uma aba **Criações** na página da
+criança no Família. A regra de 15/12 ("nenhum adulto lê as criações da criança antes de publicar")
+passa a valer **só para o Mural**.
+
+- **Quem vê o quê:** a aba existe para quem acompanha (`read_progress`): lista e baixa os desenhos
+  do Pinta e as criações do Molda (imagem PNG, modelo 3D ou o arquivo da ferramenta). Trazer um
+  arquivo para a criança e o tamanho da folha nova do Pinta ficam com quem decide
+  (`manage_consents`, a permissão das chaves dos pais).
+- **Leitura:** o Members lê pela mesma fonte viva da galeria da criança
+  (`subjectCreationReadSelection`, numa transação só de leitura); o arquivo sai por link curto
+  (10 min) do bucket privado.
+- **Trazer arquivo:** o adulto nunca grava nas criações da criança. O arquivo fica na pasta do
+  perfil (`creations/<perfil>/envios-do-responsavel/`) e um envio pendente espera
+  (`guardian_creation_drops`, members 0337, até 10 por perfil; Pinta até 32 MB, Molda até 64 MB).
+  Quando a criança abre a ferramenta, o host importa pelo importador da própria ferramenta (como
+  dona) e confirma; o arquivo é apagado. O adulto pode cancelar enquanto espera.
+- **Tamanho da folha:** `pintaPaperSize` nas chaves dos pais (Pequena 320 × 240, Média 480 × 360,
+  a de sempre, e Grande 960 × 540, a outra folha pronta do Pinta).
+- ⚠️ **Ordem de deploy:** Members (migration 0337) e a borda antes do Família e do Kids. O campo
+  novo das chaves é opcional: o Família lê a média quando o Members antigo não manda.
 
 ## Lote 7: entrada, Confirmar e estados
 

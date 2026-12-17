@@ -16,6 +16,8 @@ export function SceneExitControl({
   onExit,
   beforeExit,
   requestTransition = (action) => action(),
+  label,
+  className = 'sz-tool-back',
 }: {
   editor: EditorStore<MoldaSceneDocument>
   cancelPreview(): void
@@ -23,6 +25,9 @@ export function SceneExitControl({
   onExit(mode: SceneExitMode): void
   beforeExit?(): Promise<boolean>
   requestTransition?(action: () => void): void
+  /** O nome da seta (padrão "Meus projetos"); a Faísca diz "Voltar para Minhas criações". */
+  label?: string
+  className?: string
 }) {
   const copy = COPY.scene.exit
   const trigger = useRef<HTMLButtonElement>(null)
@@ -95,8 +100,8 @@ export function SceneExitControl({
       <button
         ref={trigger}
         type="button"
-        title={copy.open}
-        className="sz-tool-back"
+        title={label ?? copy.open}
+        className={className}
         onClick={() => {
           requestTransition(() => {
             void saveAndLeave()
@@ -104,7 +109,7 @@ export function SceneExitControl({
         }}
       >
         <ArrowLeft aria-hidden="true" />
-        <span className="sr-only">{copy.open}</span>
+        <span className="sr-only">{label ?? copy.open}</span>
       </button>
       <Dialog open={current.open} title={copy.title} onClose={close} returnFocusTo={trigger}>
         <p className="text-sm text-mld-text-soft">{copy.hint}</p>

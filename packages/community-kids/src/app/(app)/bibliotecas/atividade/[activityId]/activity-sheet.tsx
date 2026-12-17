@@ -11,6 +11,8 @@ import { Button } from '@sistemazero/ui/button'
 import { Puzzle } from 'lucide-react'
 import { useRouter } from 'next/navigation'
 import { type ReactNode, useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react'
+import { VilaSheet } from '@/components/kids/explorador/vila'
+import { vilaGame } from '@/components/kids/explorador/vila-progress'
 import { FaiscaVazio } from '@/components/kids/faisca/faisca-estados'
 import {
   FaiscaJogoAbertura,
@@ -214,7 +216,7 @@ export function ActivitySheet(props: {
   const content = sheet.content
   const variantPending = variantId !== null && content.variantId !== variantId
 
-  async function start() {
+  async function start(level?: number) {
     if (!license || variantPending || !current.current.mounted || current.current.scope !== scope)
       return
     const epoch = ++current.current.epoch,
@@ -246,7 +248,7 @@ export function ActivitySheet(props: {
       if (!isCurrent()) return
       if (!response.ok || !body?.attempt)
         throw new Error(body?.error?.message ?? 'Não deu para começar agora.')
-      router.push(activityAttemptHref(body.attempt.id, origin))
+      router.push(activityAttemptHref(body.attempt.id, origin, level))
     } catch (error) {
       if (isCurrent())
         setMutation({
@@ -260,7 +262,28 @@ export function ActivitySheet(props: {
   // Os jogos da Faísca (Matemática · Faísca · Básico) têm abertura própria: o desenho da
   // brincadeira, as rodadas e o "Vamos!" no lugar da ficha escrita.
   const mechanic = sheet.variants.length > 1 ? null : faiscaGameMechanic(content)
-  if (mechanic)
+  const game = mechanic === 'vila' ? vilaGame(content) : undefined
+  if (game)
+    return (
+      <VilaSheet
+        game={game.game}
+        tier={game.tier}
+        attempt={open?.attemptId}
+        back={back.href}
+        pending={busy}
+        locked={variantPending || (!open && (!license || sheet.withdrawn))}
+        message={
+          message ??
+          (!open && (!license || sheet.withdrawn)
+            ? 'Esta missão não está disponível agora. Volte ao mapa.'
+            : null)
+        }
+        start={(level) =>
+          open ? router.push(activityAttemptHref(open.attemptId, origin, level)) : void start(level)
+        }
+      />
+    )
+  if (mechanic && mechanic !== 'vila')
     return (
       <FaiscaTelaDeJogo cores={faiscaJogoNaTrilha(content.title, mechanic).cores}>
         <FaiscaJogoAbertura
@@ -353,7 +376,7 @@ export function ActivitySheet(props: {
               Continuar de onde parei
             </Button>
           ) : license && !sheet.withdrawn ? (
-            <Button disabled={busy || variantPending} onClick={start}>
+            <Button disabled={busy || variantPending} onClick={() => void start()}>
               Começar
             </Button>
           ) : faisca && !sheet.withdrawn ? (

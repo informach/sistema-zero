@@ -163,6 +163,7 @@ export interface Ladrilho {
 
 const TITULOS: Readonly<Record<ChildTab, string>> = {
   semana: 'Semana',
+  criacoes: 'Criações',
   limites: 'Limites e aparelhos',
   autorizacoes: 'Autorizações',
   perfil: 'Perfil',
@@ -181,6 +182,7 @@ export function ladrilhosDaCrianca(
   ).length
   const apoio: Record<ChildTab, string> = {
     semana: 'O que fez e contou',
+    criacoes: 'Desenhos e modelos 3D',
     limites: 'Tempo, aparelhos, conversas',
     autorizacoes:
       decisoes.state !== 'ok'

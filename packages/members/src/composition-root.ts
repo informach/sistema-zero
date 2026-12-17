@@ -45,6 +45,7 @@ import {
 } from './application/course-publication/course-promotion.service'
 import { CoursePublicationService } from './application/course-publication/course-publication.service'
 import { CoursePublicationWorker } from './application/course-publication/course-publication.worker'
+import { CreationDropsService } from './application/creations/creation-drops.service'
 import { CreationExportsService } from './application/creations/creation-exports.service'
 import {
   CommitCreationUploadService,
@@ -90,6 +91,7 @@ import { GetGuardianCourseProgressService } from './application/guardians/get-gu
 import { GetGuardianDashboardService } from './application/guardians/get-guardian-dashboard.service'
 import { GetGuardianGamesService } from './application/guardians/get-guardian-games.service'
 import { GetGuardianLessonNotesService } from './application/guardians/get-guardian-lesson-notes.service'
+import { GuardianCreationsService } from './application/guardians/guardian-creations.service'
 import { PedidosMuralDoResponsavelService } from './application/guardians/pedidos-mural-do-responsavel.service'
 import { HelpService } from './application/help/help.service'
 import { IssueCertificateService } from './application/issue-certificate/issue-certificate.service'
@@ -283,6 +285,10 @@ import { DrizzleFamilyProfileSourcesReader } from './infrastructure/persistence/
 import { DrizzleFreeToolAccessReader } from './infrastructure/persistence/drizzle/free-tool-access.reader'
 import { DrizzleGamificationRepository } from './infrastructure/persistence/drizzle/gamification.repository'
 import { DrizzleGuardianCourseProgressReader } from './infrastructure/persistence/drizzle/guardian-course-progress.reader'
+import {
+  DrizzleGuardianCreationDropRepository,
+  DrizzleGuardianCreationsReader,
+} from './infrastructure/persistence/drizzle/guardian-creations.repository'
 import { DrizzleGuardianDashboardReader } from './infrastructure/persistence/drizzle/guardian-dashboard.reader'
 import {
   DrizzleHelpCollectionRepository,
@@ -1210,6 +1216,14 @@ export async function createApplication(env: Env): Promise<Application> {
   const pedidosMural = new DrizzlePedidoMuralRepository(db)
   // O Meu acervo do Construtor (11/12/2026): as imagens que a criança baixou do Pinta.
   const creationExports = new DrizzleCreationExportRepository(db, clock)
+  // Criações na área do responsável (16/12/2026): a lista e a baixa pela fonte viva, e os envios.
+  const guardianCreationDrops = new DrizzleGuardianCreationDropRepository(db, clock)
+  const guardianCreations = new GuardianCreationsService({
+    authority: guardianAuthority,
+    creations: new DrizzleGuardianCreationsReader(db),
+    drops: guardianCreationDrops,
+    clock,
+  })
   // Trilhas por faixa (T6b e U2): as trilhas de quem está na sessão e as do filho no resumo dos pais.
   const learnerTracks = new LearnerTracksService({
     actors: createCurrentLearningActorHttpGateway({
@@ -2114,6 +2128,7 @@ export async function createApplication(env: Env): Promise<Application> {
       dashboard: guardianDashboard,
       games: guardianGames,
       lessonNotes: guardianLessonNotes,
+      creations: guardianCreations,
       internalToken: env.INTERNAL_API_TOKEN,
     },
     muralPedidos: {
@@ -2128,6 +2143,12 @@ export async function createApplication(env: Env): Promise<Application> {
     },
     creationExports: {
       service: new CreationExportsService({ exportacoes: creationExports }),
+      learner,
+      clock,
+      internalToken: env.INTERNAL_API_TOKEN,
+    },
+    creationDrops: {
+      service: new CreationDropsService({ drops: guardianCreationDrops }),
       learner,
       clock,
       internalToken: env.INTERNAL_API_TOKEN,

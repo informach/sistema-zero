@@ -19,7 +19,12 @@ import {
  * jogos de montar e arrumar têm o botão Conferir. Público e sem a solução: diz só QUANDO conferir.
  */
 export function faiscaGameHasCheckButton(config: FaiscaGameConfig): boolean {
-  if (config.mechanic === 'planejamento' || config.mechanic === 'decisoes') return true
+  if (
+    config.mechanic === 'vila' ||
+    config.mechanic === 'planejamento' ||
+    config.mechanic === 'decisoes'
+  )
+    return true
   if (config.card) return false
   if (isExploradorGame(config)) return exploradorLogica(config).hasCheckButton(config)
   // Criar e achar todos têm os seus botões (Guardar e Achei todos).

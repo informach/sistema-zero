@@ -15,8 +15,15 @@ export function activityBackTarget(libraryId: string, from: string | undefined):
     : { href: `/bibliotecas/${encodeURIComponent(libraryId)}`, label: 'Atividades' }
 }
 
-export function activityAttemptHref(attemptId: string, from: string | undefined): string {
+export function activityAttemptHref(
+  attemptId: string,
+  from: string | undefined,
+  level?: number,
+): string {
   const origin = activityOrigin(from)
   const path = `/bibliotecas/tentativa/${encodeURIComponent(attemptId)}`
-  return origin ? `${path}?${new URLSearchParams({ de: origin })}` : path
+  const query = new URLSearchParams()
+  if (origin) query.set('de', origin)
+  if (level !== undefined) query.set('rodada', String(level + 1))
+  return query.size ? `${path}?${query}` : path
 }

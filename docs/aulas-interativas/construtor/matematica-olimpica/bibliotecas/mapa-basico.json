@@ -1,0 +1,991 @@
+{
+  "biblioteca": "matematica-construtor-basico",
+  "versao": 2,
+  "jogos": [
+    {
+      "numero": 1,
+      "titulo": "A caixa dos pares",
+      "rodadas": [
+        [
+          {
+            "chave": "contagem-inicial-1",
+            "etapa": 1,
+            "caso": 0
+          },
+          {
+            "chave": "contagem-inicial-1",
+            "etapa": 2,
+            "caso": 1
+          },
+          {
+            "chave": "contagem-inicial-1",
+            "etapa": 4,
+            "caso": 3
+          },
+          {
+            "chave": "contagem-inicial-1",
+            "etapa": 6,
+            "caso": 5
+          }
+        ],
+        [
+          {
+            "chave": "contagem-inicial-1",
+            "etapa": 3,
+            "caso": 2
+          },
+          {
+            "chave": "contagem-inicial-1",
+            "etapa": 8,
+            "caso": 7
+          },
+          {
+            "chave": "contagem-inicial-recuperacao-1",
+            "etapa": 1,
+            "caso": 8
+          }
+        ],
+        [
+          {
+            "chave": "contagem-inicial-1",
+            "etapa": 5,
+            "caso": 4
+          },
+          {
+            "chave": "contagem-inicial-recuperacao-2",
+            "etapa": 1,
+            "caso": 11
+          }
+        ]
+      ]
+    },
+    {
+      "numero": 2,
+      "titulo": "A corrida dos ponteiros",
+      "rodadas": [
+        [
+          {
+            "chave": "mo.construtor.relogio.basic.1",
+            "etapa": 1,
+            "caso": 49
+          }
+        ],
+        [
+          {
+            "chave": "mo.construtor.relogio.basic.2",
+            "etapa": 1,
+            "caso": 50
+          }
+        ],
+        [
+          {
+            "chave": "mo.construtor.relogio.basic.3",
+            "etapa": 1,
+            "caso": 51
+          },
+          {
+            "chave": "mo.construtor.relogio.basic.4",
+            "etapa": 1,
+            "caso": 52
+          }
+        ]
+      ]
+    },
+    {
+      "numero": 3,
+      "titulo": "A pista dos saltos",
+      "rodadas": [
+        [
+          {
+            "chave": "laboratorio.l01.pulos-na-reta",
+            "etapa": 1,
+            "caso": 23
+          },
+          {
+            "chave": "mo.construtor.ciclo.basic.1",
+            "etapa": 1,
+            "caso": 41
+          }
+        ],
+        [
+          {
+            "chave": "mo.construtor.ciclo.basic.2",
+            "etapa": 1,
+            "caso": 42
+          }
+        ],
+        [
+          {
+            "chave": "mo.construtor.ciclo.basic.3",
+            "etapa": 1,
+            "caso": 43
+          },
+          {
+            "chave": "mo.construtor.ciclo.basic.4",
+            "etapa": 1,
+            "caso": 44
+          }
+        ]
+      ]
+    },
+    {
+      "numero": 4,
+      "titulo": "A fita em seis partes",
+      "rodadas": [
+        [
+          {
+            "chave": "mo.construtor.fracoes.basic.1",
+            "etapa": 1,
+            "caso": 57
+          }
+        ],
+        [
+          {
+            "chave": "mo.construtor.fracoes.basic.2",
+            "etapa": 1,
+            "caso": 58
+          }
+        ],
+        [
+          {
+            "chave": "mo.construtor.fracoes.basic.3",
+            "etapa": 1,
+            "caso": 59
+          },
+          {
+            "chave": "mo.construtor.fracoes.basic.4",
+            "etapa": 1,
+            "caso": 60
+          }
+        ]
+      ]
+    },
+    {
+      "numero": 5,
+      "titulo": "Os pratos do mercado",
+      "rodadas": [
+        [
+          {
+            "chave": "laboratorio.l08.comparar-pratos",
+            "etapa": 1,
+            "caso": 30
+          },
+          {
+            "chave": "laboratorio.l08.ordenar-pesos",
+            "etapa": 1,
+            "caso": 31
+          }
+        ],
+        [
+          {
+            "chave": "mo.construtor.igualdade.basic.1",
+            "etapa": 1,
+            "caso": 37
+          },
+          {
+            "chave": "mo.construtor.igualdade.basic.2",
+            "etapa": 1,
+            "caso": 38
+          }
+        ],
+        [
+          {
+            "chave": "mo.construtor.igualdade.basic.3",
+            "etapa": 1,
+            "caso": 39
+          },
+          {
+            "chave": "mo.construtor.igualdade.basic.4",
+            "etapa": 1,
+            "caso": 40
+          }
+        ]
+      ]
+    },
+    {
+      "numero": 6,
+      "titulo": "O bloco escondido",
+      "rodadas": [
+        [
+          {
+            "chave": "mo.construtor.cubos.basic.1",
+            "etapa": 1,
+            "caso": 77
+          },
+          {
+            "chave": "mo.construtor.oficina-pecas.basic",
+            "etapa": 1,
+            "caso": 134
+          }
+        ],
+        [
+          {
+            "chave": "mo.construtor.cubos.basic.2",
+            "etapa": 1,
+            "caso": 78
+          },
+          {
+            "chave": "mo.construtor.oficina-pecas.basic",
+            "etapa": 2,
+            "caso": 135
+          }
+        ],
+        [
+          {
+            "chave": "mo.construtor.cubos.basic.3",
+            "etapa": 1,
+            "caso": 79
+          },
+          {
+            "chave": "mo.construtor.cubos.basic.4",
+            "etapa": 1,
+            "caso": 80
+          }
+        ]
+      ]
+    },
+    {
+      "numero": 7,
+      "titulo": "Gira e confere",
+      "rodadas": [
+        [
+          {
+            "chave": "laboratorio.l06.girar-ou-refletir",
+            "etapa": 1,
+            "caso": 28
+          }
+        ],
+        [
+          {
+            "chave": "mo.construtor.oficina-pecas.basic",
+            "etapa": 3,
+            "caso": 136
+          }
+        ],
+        [
+          {
+            "chave": "mo.construtor.transformacoes.basic.1",
+            "etapa": 1,
+            "caso": 81
+          }
+        ]
+      ]
+    },
+    {
+      "numero": 8,
+      "titulo": "O chão e a cerca",
+      "rodadas": [
+        [
+          {
+            "chave": "laboratorio.l05.montar-com-pecas",
+            "etapa": 1,
+            "caso": 27
+          },
+          {
+            "chave": "mo.construtor.area.basic.1",
+            "etapa": 1,
+            "caso": 73
+          },
+          {
+            "chave": "mo.construtor.area.basic.2",
+            "etapa": 1,
+            "caso": 74
+          },
+          {
+            "chave": "mo.construtor.area.basic.3",
+            "etapa": 1,
+            "caso": 75
+          },
+          {
+            "chave": "mo.construtor.area.basic.4",
+            "etapa": 1,
+            "caso": 76
+          }
+        ],
+        [
+          {
+            "chave": "mo.construtor.perimetro.basic.1",
+            "etapa": 1,
+            "caso": 69
+          },
+          {
+            "chave": "mo.construtor.perimetro.basic.2",
+            "etapa": 1,
+            "caso": 70
+          }
+        ],
+        [
+          {
+            "chave": "mo.construtor.perimetro.basic.3",
+            "etapa": 1,
+            "caso": 71
+          },
+          {
+            "chave": "mo.construtor.perimetro.basic.4",
+            "etapa": 1,
+            "caso": 72
+          }
+        ]
+      ]
+    },
+    {
+      "numero": 9,
+      "titulo": "A fábrica de combinações",
+      "rodadas": [
+        [
+          {
+            "chave": "contagem-inicial-recuperacao-1",
+            "etapa": 3,
+            "caso": 10
+          },
+          {
+            "chave": "contagem-inicial-recuperacao-2",
+            "etapa": 3,
+            "caso": 13
+          }
+        ],
+        [
+          {
+            "chave": "mo.construtor.contagem.basic.1",
+            "etapa": 1,
+            "caso": 86
+          },
+          {
+            "chave": "mo.construtor.contagem.basic.2",
+            "etapa": 1,
+            "caso": 87
+          }
+        ],
+        [
+          {
+            "chave": "mo.construtor.contagem.basic.3",
+            "etapa": 1,
+            "caso": 88
+          },
+          {
+            "chave": "mo.construtor.contagem.basic.4",
+            "etapa": 1,
+            "caso": 89
+          }
+        ]
+      ]
+    },
+    {
+      "numero": 10,
+      "titulo": "A trilha das setas",
+      "rodadas": [
+        [
+          {
+            "chave": "laboratorio.l07.posicoes",
+            "etapa": 1,
+            "caso": 29
+          }
+        ],
+        [
+          {
+            "chave": "mo.construtor.caminhos.basic.1",
+            "etapa": 1,
+            "caso": 90
+          }
+        ],
+        [
+          {
+            "chave": "mo.construtor.caminhos.basic.2",
+            "etapa": 1,
+            "caso": 91
+          },
+          {
+            "chave": "mo.construtor.caminhos.basic.3",
+            "etapa": 1,
+            "caso": 92
+          }
+        ]
+      ]
+    },
+    {
+      "numero": 11,
+      "titulo": "A mesa de pesquisa",
+      "rodadas": [
+        [
+          {
+            "chave": "laboratorio.l14.linha-coluna",
+            "etapa": 1,
+            "caso": 32
+          },
+          {
+            "chave": "tabelas-recuperacao-1",
+            "etapa": 1,
+            "caso": 14
+          },
+          {
+            "chave": "tabelas-recuperacao-2",
+            "etapa": 1,
+            "caso": 17
+          }
+        ],
+        [
+          {
+            "chave": "tabelas-recuperacao-1",
+            "etapa": 2,
+            "caso": 15
+          },
+          {
+            "chave": "tabelas-recuperacao-1",
+            "etapa": 3,
+            "caso": 16
+          },
+          {
+            "chave": "tabelas-recuperacao-2",
+            "etapa": 2,
+            "caso": 18
+          },
+          {
+            "chave": "tabelas-recuperacao-2",
+            "etapa": 3,
+            "caso": 19
+          },
+          {
+            "chave": "mo.construtor.dados.basic.1",
+            "etapa": 1,
+            "caso": 94
+          },
+          {
+            "chave": "mo.construtor.dados.basic.2",
+            "etapa": 1,
+            "caso": 95
+          }
+        ],
+        [
+          {
+            "chave": "mo.construtor.dados.basic.3",
+            "etapa": 1,
+            "caso": 96
+          },
+          {
+            "chave": "mo.construtor.dados.basic.4",
+            "etapa": 1,
+            "caso": 97
+          }
+        ]
+      ]
+    },
+    {
+      "numero": 12,
+      "titulo": "As pistas da fila",
+      "rodadas": [
+        [
+          {
+            "chave": "contagem-inicial-1",
+            "etapa": 7,
+            "caso": 6
+          },
+          {
+            "chave": "mo.construtor.fila.basic.1",
+            "etapa": 1,
+            "caso": 45
+          }
+        ],
+        [
+          {
+            "chave": "mo.construtor.fila.basic.2",
+            "etapa": 1,
+            "caso": 46
+          },
+          {
+            "chave": "mo.construtor.fila.basic.3",
+            "etapa": 1,
+            "caso": 47
+          },
+          {
+            "chave": "mo.construtor.fila.basic.4",
+            "etapa": 1,
+            "caso": 48
+          }
+        ],
+        [
+          {
+            "chave": "mo.construtor.logica.basic.1",
+            "etapa": 1,
+            "caso": 93
+          }
+        ]
+      ]
+    },
+    {
+      "numero": 13,
+      "titulo": "Quatro partes do todo",
+      "rodadas": [
+        [
+          {
+            "chave": "mo.construtor.porcentagem.basic.1",
+            "etapa": 1,
+            "caso": 61
+          }
+        ],
+        [
+          {
+            "chave": "mo.construtor.porcentagem.basic.2",
+            "etapa": 1,
+            "caso": 62
+          }
+        ],
+        [
+          {
+            "chave": "mo.construtor.porcentagem.basic.3",
+            "etapa": 1,
+            "caso": 63
+          },
+          {
+            "chave": "mo.construtor.porcentagem.basic.4",
+            "etapa": 1,
+            "caso": 64
+          }
+        ]
+      ]
+    },
+    {
+      "numero": 14,
+      "titulo": "O mosaico de duas cores",
+      "rodadas": [
+        [
+          {
+            "chave": "mo.construtor.proporcao.basic.1",
+            "etapa": 1,
+            "caso": 65
+          }
+        ],
+        [
+          {
+            "chave": "mo.construtor.proporcao.basic.2",
+            "etapa": 1,
+            "caso": 66
+          }
+        ],
+        [
+          {
+            "chave": "mo.construtor.proporcao.basic.3",
+            "etapa": 1,
+            "caso": 67
+          },
+          {
+            "chave": "mo.construtor.proporcao.basic.4",
+            "etapa": 1,
+            "caso": 68
+          }
+        ]
+      ]
+    },
+    {
+      "numero": 15,
+      "titulo": "A última peça",
+      "rodadas": [
+        [
+          {
+            "chave": "mo.construtor.gavetas.basic.1",
+            "etapa": 1,
+            "caso": 130
+          }
+        ],
+        [
+          {
+            "chave": "mo.construtor.gavetas.basic.2",
+            "etapa": 1,
+            "caso": 131
+          }
+        ],
+        [
+          {
+            "chave": "mo.construtor.gavetas.basic.3",
+            "etapa": 1,
+            "caso": 132
+          },
+          {
+            "chave": "mo.construtor.gavetas.basic.4",
+            "etapa": 1,
+            "caso": 133
+          }
+        ]
+      ]
+    },
+    {
+      "numero": 16,
+      "titulo": "Os dois clubes",
+      "rodadas": [
+        [
+          {
+            "chave": "mo.construtor.conjuntos.basic.1",
+            "etapa": 1,
+            "caso": 82
+          }
+        ],
+        [
+          {
+            "chave": "mo.construtor.conjuntos.basic.2",
+            "etapa": 1,
+            "caso": 83
+          }
+        ],
+        [
+          {
+            "chave": "mo.construtor.conjuntos.basic.3",
+            "etapa": 1,
+            "caso": 84
+          },
+          {
+            "chave": "mo.construtor.conjuntos.basic.4",
+            "etapa": 1,
+            "caso": 85
+          }
+        ]
+      ]
+    },
+    {
+      "numero": 17,
+      "titulo": "O cofre das centenas",
+      "rodadas": [
+        [
+          {
+            "chave": "mo.construtor.decimal.basic.1",
+            "etapa": 1,
+            "caso": 33
+          }
+        ],
+        [
+          {
+            "chave": "mo.construtor.decimal.basic.2",
+            "etapa": 1,
+            "caso": 34
+          }
+        ],
+        [
+          {
+            "chave": "mo.construtor.decimal.basic.3",
+            "etapa": 1,
+            "caso": 35
+          },
+          {
+            "chave": "mo.construtor.decimal.basic.4",
+            "etapa": 1,
+            "caso": 36
+          }
+        ]
+      ]
+    },
+    {
+      "numero": 18,
+      "titulo": "A encomenda das caixas",
+      "rodadas": [
+        [
+          {
+            "chave": "mo.construtor.operacoes.basic.1",
+            "etapa": 1,
+            "caso": 98
+          },
+          {
+            "chave": "mo.construtor.operacoes.basic.2",
+            "etapa": 1,
+            "caso": 99
+          }
+        ],
+        [
+          {
+            "chave": "contagem-inicial-recuperacao-1",
+            "etapa": 2,
+            "caso": 9
+          },
+          {
+            "chave": "contagem-inicial-recuperacao-2",
+            "etapa": 2,
+            "caso": 12
+          }
+        ],
+        [
+          {
+            "chave": "mo.construtor.operacoes.basic.3",
+            "etapa": 1,
+            "caso": 100
+          },
+          {
+            "chave": "mo.construtor.operacoes.basic.4",
+            "etapa": 1,
+            "caso": 101
+          }
+        ]
+      ]
+    },
+    {
+      "numero": 19,
+      "titulo": "A central de trocas",
+      "rodadas": [
+        [
+          {
+            "chave": "mo.construtor.trocas-posicionais.basic.1",
+            "etapa": 1,
+            "caso": 102
+          }
+        ],
+        [
+          {
+            "chave": "mo.construtor.trocas-posicionais.basic.2",
+            "etapa": 1,
+            "caso": 103
+          }
+        ],
+        [
+          {
+            "chave": "mo.construtor.trocas-posicionais.basic.3",
+            "etapa": 1,
+            "caso": 104
+          },
+          {
+            "chave": "mo.construtor.trocas-posicionais.basic.4",
+            "etapa": 1,
+            "caso": 105
+          }
+        ]
+      ]
+    },
+    {
+      "numero": 20,
+      "titulo": "O painel de produtos",
+      "rodadas": [
+        [
+          {
+            "chave": "mo.construtor.multiplicar-decompor.basic.1",
+            "etapa": 1,
+            "caso": 106
+          }
+        ],
+        [
+          {
+            "chave": "mo.construtor.multiplicar-decompor.basic.2",
+            "etapa": 1,
+            "caso": 107
+          }
+        ],
+        [
+          {
+            "chave": "mo.construtor.multiplicar-decompor.basic.3",
+            "etapa": 1,
+            "caso": 108
+          },
+          {
+            "chave": "mo.construtor.multiplicar-decompor.basic.4",
+            "etapa": 1,
+            "caso": 109
+          }
+        ]
+      ]
+    },
+    {
+      "numero": 21,
+      "titulo": "Lotes e sobras",
+      "rodadas": [
+        [
+          {
+            "chave": "laboratorio.l01.agrupar-e-contar",
+            "etapa": 1,
+            "caso": 20
+          },
+          {
+            "chave": "laboratorio.l01.partilha",
+            "etapa": 1,
+            "caso": 21
+          },
+          {
+            "chave": "laboratorio.l01.problemas-de-contagem",
+            "etapa": 1,
+            "caso": 22
+          },
+          {
+            "chave": "laboratorio.l01.repartir-com-sobras",
+            "etapa": 1,
+            "caso": 24
+          }
+        ],
+        [
+          {
+            "chave": "mo.construtor.divisao-euclidiana.basic.1",
+            "etapa": 1,
+            "caso": 110
+          },
+          {
+            "chave": "mo.construtor.divisao-euclidiana.basic.2",
+            "etapa": 1,
+            "caso": 111
+          }
+        ],
+        [
+          {
+            "chave": "mo.construtor.divisao-euclidiana.basic.3",
+            "etapa": 1,
+            "caso": 112
+          },
+          {
+            "chave": "mo.construtor.divisao-euclidiana.basic.4",
+            "etapa": 1,
+            "caso": 113
+          }
+        ]
+      ]
+    },
+    {
+      "numero": 22,
+      "titulo": "A régua que perdeu o zero",
+      "rodadas": [
+        [
+          {
+            "chave": "laboratorio.l04.escolher-unidade",
+            "etapa": 1,
+            "caso": 25
+          },
+          {
+            "chave": "laboratorio.l04.massas-capacidades",
+            "etapa": 1,
+            "caso": 26
+          },
+          {
+            "chave": "mo.construtor.regua.basic.1",
+            "etapa": 1,
+            "caso": 53
+          },
+          {
+            "chave": "mo.construtor.regua.basic.2",
+            "etapa": 1,
+            "caso": 54
+          }
+        ],
+        [
+          {
+            "chave": "mo.construtor.regua.basic.3",
+            "etapa": 1,
+            "caso": 55
+          },
+          {
+            "chave": "mo.construtor.regua.basic.4",
+            "etapa": 1,
+            "caso": 56
+          },
+          {
+            "chave": "mo.construtor.medidas-unidades.basic.1",
+            "etapa": 1,
+            "caso": 114
+          },
+          {
+            "chave": "mo.construtor.medidas-unidades.basic.2",
+            "etapa": 1,
+            "caso": 115
+          }
+        ],
+        [
+          {
+            "chave": "mo.construtor.medidas-unidades.basic.3",
+            "etapa": 1,
+            "caso": 116
+          },
+          {
+            "chave": "mo.construtor.medidas-unidades.basic.4",
+            "etapa": 1,
+            "caso": 117
+          }
+        ]
+      ]
+    },
+    {
+      "numero": 23,
+      "titulo": "De segunda a segunda",
+      "rodadas": [
+        [
+          {
+            "chave": "mo.construtor.calendario.basic.1",
+            "etapa": 1,
+            "caso": 118
+          }
+        ],
+        [
+          {
+            "chave": "mo.construtor.calendario.basic.2",
+            "etapa": 1,
+            "caso": 119
+          }
+        ],
+        [
+          {
+            "chave": "mo.construtor.calendario.basic.3",
+            "etapa": 1,
+            "caso": 120
+          },
+          {
+            "chave": "mo.construtor.calendario.basic.4",
+            "etapa": 1,
+            "caso": 121
+          }
+        ]
+      ]
+    },
+    {
+      "numero": 24,
+      "titulo": "A maior senha",
+      "rodadas": [
+        [
+          {
+            "chave": "mo.construtor.extremos.basic.1",
+            "etapa": 1,
+            "caso": 122
+          }
+        ],
+        [
+          {
+            "chave": "mo.construtor.extremos.basic.2",
+            "etapa": 1,
+            "caso": 123
+          }
+        ],
+        [
+          {
+            "chave": "mo.construtor.extremos.basic.3",
+            "etapa": 1,
+            "caso": 124
+          },
+          {
+            "chave": "mo.construtor.extremos.basic.4",
+            "etapa": 1,
+            "caso": 125
+          }
+        ]
+      ]
+    },
+    {
+      "numero": 25,
+      "titulo": "O leque de triângulos",
+      "rodadas": [
+        [
+          {
+            "chave": "mo.construtor.poligonos.basic.1",
+            "etapa": 1,
+            "caso": 126
+          }
+        ],
+        [
+          {
+            "chave": "mo.construtor.poligonos.basic.2",
+            "etapa": 1,
+            "caso": 127
+          }
+        ],
+        [
+          {
+            "chave": "mo.construtor.poligonos.basic.3",
+            "etapa": 1,
+            "caso": 128
+          },
+          {
+            "chave": "mo.construtor.poligonos.basic.4",
+            "etapa": 1,
+            "caso": 129
+          }
+        ]
+      ]
+    }
+  ]
+}

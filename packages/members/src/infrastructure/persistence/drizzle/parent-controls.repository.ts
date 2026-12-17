@@ -27,6 +27,7 @@ function toControls(row: Row): ParentControls {
     recordedVoices: row.recordedVoices,
     multiplayerParticipate: row.multiplayerParticipate,
     multiplayerHost: row.multiplayerHost,
+    pintaPaperSize: row.pintaPaperSize,
   }
 }
 

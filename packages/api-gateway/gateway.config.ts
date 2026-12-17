@@ -3423,6 +3423,61 @@ const config: GatewayConfigInput = {
       transforms: membersInternalTransforms,
       rateLimit: { max: 120, windowMs: 60_000, by: 'principal' },
     },
+    // Criações na área do responsável (16/12/2026): a aba Criações do Família lista e baixa as
+    // criações do Pinta e do Molda da criança (`read_progress`) e manda um arquivo para ela
+    // (`manage_consents`). Só a sessão do responsável: a política Kids fecha `/members/parents/*` à
+    // criança. O arquivo nunca passa pela borda (o BFF guarda no bucket; aqui vai só a chave).
+    {
+      id: 'members-guardian-creations',
+      methods: ['GET'],
+      pathPattern: '/members/parents/children/:profileId/creations/:tool',
+      service: 'members',
+      auth: { required: true, mode: 'any', strategies: ['jwt'] },
+      authorize: { statuses: ['active'] },
+      transforms: membersInternalTransforms,
+      rateLimit: { max: 120, windowMs: 60_000, by: 'principal' },
+    },
+    {
+      id: 'members-guardian-creation-download',
+      methods: ['GET'],
+      pathPattern: '/members/parents/children/:profileId/creations/:tool/:creationId/download',
+      service: 'members',
+      auth: { required: true, mode: 'any', strategies: ['jwt'] },
+      authorize: { statuses: ['active'] },
+      transforms: membersInternalTransforms,
+      rateLimit: { max: 120, windowMs: 60_000, by: 'principal' },
+    },
+    {
+      id: 'members-guardian-creation-drops-get',
+      methods: ['GET'],
+      pathPattern: '/members/parents/children/:profileId/creations/:tool/drops',
+      service: 'members',
+      auth: { required: true, mode: 'any', strategies: ['jwt'] },
+      authorize: { statuses: ['active'] },
+      transforms: membersInternalTransforms,
+      rateLimit: { max: 120, windowMs: 60_000, by: 'principal' },
+    },
+    {
+      id: 'members-guardian-creation-drops-post',
+      methods: ['POST'],
+      pathPattern: '/members/parents/children/:profileId/creations/:tool/drops',
+      service: 'members',
+      auth: { required: true, mode: 'any', strategies: ['jwt'] },
+      authorize: { statuses: ['active'] },
+      transforms: membersInternalTransforms,
+      rateLimit: { max: 20, windowMs: 60_000, by: 'principal' },
+      maxBodyBytes: SMALL_JSON_BODY_BYTES,
+    },
+    {
+      id: 'members-guardian-creation-drop-delete',
+      methods: ['DELETE'],
+      pathPattern: '/members/parents/children/:profileId/creations/:tool/drops/:dropId',
+      service: 'members',
+      auth: { required: true, mode: 'any', strategies: ['jwt'] },
+      authorize: { statuses: ['active'] },
+      transforms: membersInternalTransforms,
+      rateLimit: { max: 30, windowMs: 60_000, by: 'principal' },
+    },
     // O diário de testes do Inventor no acompanhamento (11/12/2026): só a sessão do responsável (a
     // política Kids fecha `/members/parents/*` à criança; o Members confere `read_progress`).
     {
@@ -4047,6 +4102,30 @@ const config: GatewayConfigInput = {
     // A imagem que a criança baixou do Pinta (o Meu acervo do Construtor, 11/12/2026): o Pinta
     // registra o formato e a data, e o acervo lê numa consulta só. A política Kids já deixa a criança
     // em `/members/*` (o crachá da escola não alcança); o Members aceita só o perfil da criança.
+    // "Trazer arquivo para a criança" (Criações, 16/12/2026), o lado da criança: o host do Pinta e do
+    // Molda lê os arquivos que o responsável mandou e confirma o que importou. A política Kids deixa
+    // a criança em `/members/*`; o Members aceita só o perfil da criança na própria sessão.
+    {
+      id: 'members-creation-drops-get',
+      methods: ['GET'],
+      pathPattern: '/members/creation-drops',
+      service: 'members',
+      auth: { required: true, mode: 'any', strategies: ['jwt'] },
+      authorize: { statuses: ['active'] },
+      transforms: membersInternalTransforms,
+      rateLimit: { max: 60, windowMs: 60_000, by: 'principal' },
+    },
+    {
+      id: 'members-creation-drop-ack',
+      methods: ['POST'],
+      pathPattern: '/members/creation-drops/:dropId/ack',
+      service: 'members',
+      auth: { required: true, mode: 'any', strategies: ['jwt'] },
+      authorize: { statuses: ['active'] },
+      transforms: membersInternalTransforms,
+      rateLimit: { max: 60, windowMs: 60_000, by: 'principal' },
+      maxBodyBytes: SMALL_JSON_BODY_BYTES,
+    },
     {
       id: 'members-creation-exports-get',
       methods: ['GET'],

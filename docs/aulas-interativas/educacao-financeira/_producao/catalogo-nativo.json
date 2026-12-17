@@ -2333,8 +2333,7 @@
       "slug": "educacao-financeira-explorador-basico",
       "activities": 44,
       "files": [
-        "docs/aulas-interativas/explorador/educacao-financeira/nativo/educacao-financeira-explorador-basico-parte-01.biblioteca.json",
-        "docs/aulas-interativas/explorador/educacao-financeira/nativo/educacao-financeira-explorador-basico-parte-02.biblioteca.json"
+        "docs/aulas-interativas/explorador/educacao-financeira/nativo/educacao-financeira-explorador-basico-jogos-03.biblioteca.json"
       ]
     },
     {
@@ -2343,8 +2342,7 @@
       "slug": "educacao-financeira-explorador-intermediario",
       "activities": 44,
       "files": [
-        "docs/aulas-interativas/explorador/educacao-financeira/nativo/educacao-financeira-explorador-intermediario-parte-01.biblioteca.json",
-        "docs/aulas-interativas/explorador/educacao-financeira/nativo/educacao-financeira-explorador-intermediario-parte-02.biblioteca.json"
+        "docs/aulas-interativas/explorador/educacao-financeira/nativo/educacao-financeira-explorador-intermediario-jogos-03.biblioteca.json"
       ]
     },
     {

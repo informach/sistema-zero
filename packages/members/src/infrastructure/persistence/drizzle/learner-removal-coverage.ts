@@ -120,6 +120,10 @@ export const MEMBERS_LEARNER_COVERAGE: Record<string, LearnerRemovalCoverage> = 
   lesson_learner_drawings: deleted,
   // O diário de testes do Inventor (o caso, a hipótese e o resultado de cada teste, 11/12/2026).
   lesson_learner_investigations: deleted,
+  // Os arquivos que o responsável mandou para a criança (Criações, 16/12/2026): a linha sai aqui;
+  // o arquivo está em `creations/<perfil>/envios-do-responsavel/`, retirado com a pasta pelo
+  // apagamento das criações. `created_by` é a conta do responsável, guardada só como autoria.
+  guardian_creation_drops: deleted,
 
   // As criações: `eraseCanonicalSubjectCreationsOn` (virada, peça 1, members 0289/0290), na mesma
   // transação, nos dois armazenamentos. Com a fonte pausada, a operação volta sem recibo e o Auth

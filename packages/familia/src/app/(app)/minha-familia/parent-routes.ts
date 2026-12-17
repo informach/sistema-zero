@@ -37,12 +37,20 @@ export const RECADOS_DAS_CRIANCAS_HREF = FAMILIA_ROUTES.recados
  * quatro, no lugar das sete de antes. Sem `aba`, abre na Semana. A Escola virou o filtro "Em casa |
  * Na escola" da Semana (`?onde=escola`); Aparelhos e o Arquipélago ("No jogo") moram em Limites.
  */
-export type ChildTab = 'semana' | 'limites' | 'autorizacoes' | 'perfil'
-export const CHILD_TABS: readonly ChildTab[] = ['semana', 'limites', 'autorizacoes', 'perfil']
+export type ChildTab = 'semana' | 'criacoes' | 'limites' | 'autorizacoes' | 'perfil'
+export const CHILD_TABS: readonly ChildTab[] = [
+  'semana',
+  'criacoes',
+  'limites',
+  'autorizacoes',
+  'perfil',
+]
 
 /** Os rótulos das abas, os da prancha. */
 export const CHILD_TAB_LABELS: Readonly<Record<ChildTab, string>> = {
   semana: 'Semana',
+  // Criações na área do responsável (16/12/2026): os desenhos do Pinta e as criações do Molda.
+  criacoes: 'Criações',
   limites: 'Limites e aparelhos',
   autorizacoes: 'Autorizações',
   perfil: 'Perfil',

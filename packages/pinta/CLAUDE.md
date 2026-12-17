@@ -1,5 +1,72 @@
 # CLAUDE.md — @sistemazero/pinta
 
+## O Pinta da Faísca (16/12/2026, prancha 2 do canvas aprovado)
+
+Plano: `~/.claude/plans/cantinho-do-adulto-fica-quirky-peach.md` (§2). O desenho VETORIAL da Faísca
+abre no `FaiscaVectorEditor` (`components/editor/faisca/`). O `EditorScreen` o escolhe com
+`presentation.band === 'faisca'` e o asset vetorial (nem regional nem projetado). ⚠️ Nunca
+`creatorBandLayout`: ele inclui o Explorador, que fica como era. Pixel e mapa seguem no editor comum.
+
+- **Por baixo é o mesmo editor**: `VectorEditorScope` + `VectorStage layout="faisca"`. O palco fica
+  sem réguas, sem o `VectorPaperPicker` (folha branca), sem a barra flutuante da seleção e com
+  `zoomToFit()` ao montar e no `ResizeObserver`. Mesmo documento, mesmo desfazer, mesmo autosave.
+- **Barra** (96 px): Voltar (o mesmo flush do `EditorTopbar`; some numa aula), miniatura, nome e
+  "Guardado", Desfazer, Apoios (`FaiscaApoios`: o `ApoiosMenu` da ui com a régua de gravar do
+  `CreatorPresentationControls`, sem o Ouvir), "Me ajuda" (só com `hostChrome.askHelp`) e "Pronto!".
+  Saíram Tamanho, nuvem, atalhos, Baixar, Usar no Estúdio e Refazer.
+- **Trilho**: Lápis `brush`, Balde `fill`, Formas, Peças, Mexer `select`, Apagar `eraser`
+  (`faiscaEditor.ts`). Formas e Peças também ligam `select`. Uma ferramenta trocada por fora (atalho)
+  move o trilho (`faiscaToolFor`) ou volta para a do instrumento.
+- **Cartas** (faixa fixa de 118 px): grossura 3/8/16 (abre no médio 8), formas e peças
+  (`pecas.ts`), Mexer (Maior/Menor com `FAISCA_SCALE_STEP`, Copiar, Na frente/Atrás = `moveOrder(±1)`,
+  Tirar). Forma e peça nascem no meio (um terço do lado menor), num commit só, escolhidas, e o trilho
+  vai para o Mexer. A segunda igual nasce deslocada (`offsetInsideDoc`). Peça de várias partes nasce
+  num grupo.
+- ⚠️ **`pecas.ts`**: desenhadas na caixa de 24 do ícone e só com M/L/C/Z absolutos. Um `a` ou um
+  relativo seria ignorado por `parsePathD`, e mover ou redimensionar deixaria a peça para trás.
+  `makePath` nasce sem preenchimento (é o pincel): coração, nuvem e boca reacendem o `fill`.
+- **Cores**: as 12 do canvas. A cor e a grossura moram no editor da Faísca e são re-armadas no estilo
+  do escopo (`adoptStyle`) ao voltar para Lápis, Balde ou Apagar. Assim o estilo da forma escolhida
+  no Mexer não vaza para o próximo traço. No Mexer, a cor pinta a seleção pela régua do Balde
+  (`paintShape`).
+- **Borracha**: passar o dedo apaga. O gesto `erase` do `VectorStage` tira cada forma tocada sem
+  desfazer próprio e o solto fecha um desfazer. O alcance é a grossura escolhida.
+- **Frases** (`COPY.faisca.fala`, fixas, sem texto da criança): o balão do Zappy (`/zappy/happy.webp`)
+  as mostra com o Ouvir. "Pronto!" faz `flush()` e abre a festa (`Dialog`): a criação grande, a
+  frase da festa, "Continuar" e "Meus desenhos" (o mesmo caminho do Voltar).
+- **Galeria da Faísca**: sem Trazer foto, Trazer de volta, Trazer mapa, Baixar tudo e Selecionar
+  (nem no erro de leitura). "Começar de um modelo" só mostra modelos vetoriais
+  (`templateStyle` → `TemplatePicker style`).
+
+**Contrato novo** (`core/types.ts`, exportado no index):
+- `PintaHostAdapter.renderPlatformListen?({ textos, rotulo? })`: o Ouvir do host (voz do Zappy). Sem
+  ele, a pílula lê com a voz do aparelho e some onde o aparelho não fala. O tipo usa
+  `import('react').ReactNode` inline, porque `types.ts` é alcançável do barril puro `/assets`.
+- `PintaHostAdapter.newDrawingSize?: {width, height}`: a folha nova do "Desenhar"
+  (`newDrawingSizeOf` em `GalleryScreen`). Fora de 16 a 2048 inteiros (os limites do cenário vetorial
+  em `customSizeSpecFor`), ou ausente, fica 480 x 360.
+- `PintaHostAdapter.guardianInbox?: { list(), ack(id) }` (`PintaGuardianInbox`): ao carregar a
+  galeria, em qualquer faixa, cada arquivo entra por `importBackupFile`, o mesmo caminho do "Trazer de
+  volta". `ack` só depois de entrar. Falha não confirma, só vai para o `console.warn`. Depois vem um
+  aviso: `COPY.faisca.inboxOne` ou `inboxMany`. ⚠️ O Blob vira `File` pelos BYTES
+  (`arrayBuffer`): no happy-dom, `new File([blob])` grava "[object Blob]".
+- `PintaHostChrome.askHelp?: { href, label, onNavigate? }` (`PintaHostChromeAskHelp`): só dados. O
+  clique simples chama `onNavigate`; com modificador, quem navega é o navegador (`isPlainClick`, agora
+  exportado de `hostChrome.tsx`).
+
+CSS: as receitas `.pin-faisca*` no fim do `pinta.css`. Elas usam `--fx-toque`, `--fx-raio` e
+`--fx-relevo`, com os números do canvas como reserva. As cartas e as cores são `<fieldset>` (o lint
+pede o elemento semântico), por isso a moldura do navegador é zerada.
+
+Testes:
+- `editor/faisca/faiscaEditorUi.test.tsx`: a barra, Me ajuda, as cartas, as frases, formas e peças
+  com um desfazer, o Mexer, as cores, o `renderPlatformListen`, a festa, a galeria, o tamanho da
+  folha, o `guardianInbox`, e Explorador e pixel sem mudança.
+- `editor/faisca/pecas.test.ts`: cada forma e peça volta igual do sanitize; os caminhos passam no
+  `parsePathD`.
+- Ajustados: `vector/faiscaVector.test.tsx` e `pedagogicalPresentationUi.test.tsx`. Neles o vetor da
+  Faísca não tem mais caixa nem "Mais ferramentas", e o vetor desse teste passou para o Explorador.
+
 ## Os números do cartão do Estúdio (16/12/2026)
 
 `listGalleryForStudio` (`export/studioLibrary.ts`) devolve, opcionais, `frames`/`width`/`height`

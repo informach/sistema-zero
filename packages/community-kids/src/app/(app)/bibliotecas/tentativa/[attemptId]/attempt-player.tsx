@@ -14,6 +14,8 @@ import { EsperaDaFaixa } from '@sistemazero/member-shell/components/estados/esta
 import { useRouter } from 'next/navigation'
 import { useCallback, useEffect, useMemo, useState } from 'react'
 import { KidsBackButton } from '@/components/kids/back-button'
+import { VilaAttempt } from '@/components/kids/explorador/vila'
+import { vilaGame } from '@/components/kids/explorador/vila-progress'
 import {
   FaiscaTelaDeJogo,
   faiscaGameMechanic,
@@ -29,10 +31,12 @@ import { resolveCourseBack } from '@/lib/course-return'
 /** Player da tentativa no Kids, sobre o BFF `/api/bibliotecas`. */
 export function AttemptPlayer({
   attemptId,
+  level,
   from,
   viewerId = null,
 }: {
   attemptId: string
+  level?: number
   from?: string
   viewerId?: string | null
 }) {
@@ -103,7 +107,26 @@ export function AttemptPlayer({
   )
   // Os jogos da Faísca: a tela de jogo na cor da ilha, com a barra, a gaveta do adulto e o fim.
   const mechanic = faiscaGameMechanic(view.content)
-  if (mechanic) {
+  const game = mechanic === 'vila' ? vilaGame(view.content) : undefined
+  if (
+    game &&
+    !view.attempt.sharedSessionId &&
+    !view.revisionWithdrawn &&
+    ['created', 'in_progress', 'paused', 'ready_for_review', 'completed'].includes(
+      view.attempt.state,
+    )
+  )
+    return (
+      <VilaAttempt
+        initial={view}
+        api={api}
+        game={game.game}
+        tier={game.tier}
+        origin={origin}
+        level={level}
+      />
+    )
+  if (mechanic && mechanic !== 'vila') {
     const libraryBack = activityBackTarget(view.attempt.libraryId, origin)
     const back = origin ? libraryBack : { ...libraryBack, label: 'Voltar ao mapa da trilha' }
     const tela = faiscaTelaDoJogo(view, mechanic, {

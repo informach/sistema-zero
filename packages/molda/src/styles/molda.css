@@ -3966,3 +3966,520 @@
     height: 42px;
   }
 }
+
+/*
+ * ⭐ O Molda da Faísca (16/12/2026, prancha 3 do canvas aprovado, tablet 1280 × 800). As medidas e
+ * cores são as do canvas; a régua da faixa (`--fx-toque` 68, `--fx-toque-g` 84, `--fx-raio` 22,
+ * `--fx-relevo` 5) vence quando o host a põe no documento. Tema claro só: é o desenho da prancha.
+ */
+@layer components {
+  .mld-fx {
+    --mld-fx-ink: #0f1a33;
+    --mld-fx-line: #d6deea;
+    --mld-fx-step: #b9c6d9;
+    --mld-fx-hit: var(--fx-toque, 4.25rem);
+    --mld-fx-hit-big: var(--fx-toque-g, 5.25rem);
+    --mld-fx-radius: var(--fx-raio, 1.375rem);
+    --mld-fx-relief: var(--fx-relevo, 5px);
+    --mld-fx-display:
+      var(--font-baloo, sz-none), "Baloo 2", "Nunito", ui-rounded, system-ui, sans-serif;
+    position: relative;
+    display: flex;
+    flex: 1 1 0%;
+    min-height: 0;
+    flex-direction: column;
+    overflow: hidden;
+    background: #e9eef6;
+    color: var(--mld-fx-ink);
+    font-family: var(--font-nunito, sz-none), "Nunito", ui-rounded, system-ui, sans-serif;
+  }
+  .mld-fx button {
+    font-family: inherit;
+    cursor: pointer;
+  }
+  .mld-fx button:disabled {
+    cursor: default;
+    opacity: 0.45;
+  }
+  .mld-fx :focus-visible {
+    outline: 3px solid #1b5cf3;
+    outline-offset: 3px;
+  }
+
+  /* A barra: 96 px, branca, fio de 2 px. */
+  .mld-fx-bar {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    height: 6rem;
+    flex: none;
+    align-items: center;
+    gap: 1rem;
+    padding: 0 1.5rem;
+    background: #fff;
+    box-shadow: 0 2px 0 var(--mld-fx-line);
+  }
+  .mld-fx-bar__thumb {
+    display: grid;
+    width: 3.75rem;
+    height: 3.75rem;
+    flex: none;
+    place-items: center;
+    border-radius: 1rem;
+    background: #ddf1f2;
+    box-shadow: 0 0 0 2px var(--mld-fx-line);
+  }
+  .mld-fx-bar__title {
+    display: flex;
+    min-width: 0;
+    flex-direction: column;
+    gap: 0.25rem;
+  }
+  .mld-fx-bar__name {
+    margin: 0;
+    overflow: hidden;
+    font-family: var(--mld-fx-display);
+    font-size: 1.625rem;
+    font-weight: 800;
+    line-height: 1;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .mld-fx-bar__name:focus {
+    outline: none;
+  }
+  .mld-fx-saved {
+    display: inline-flex;
+    align-self: flex-start;
+    align-items: center;
+    gap: 0.375rem;
+    padding: 3px 0.75rem;
+    border-radius: 999px;
+    background: #dcf0e4;
+    color: #0b7a54;
+    font-size: 0.9375rem;
+    font-weight: 800;
+  }
+  .mld-fx-saved[data-state="saving"] {
+    background: #eef2f8;
+    color: #4a5878;
+  }
+  .mld-fx-saved[data-state="error"] {
+    background: #fde7e5;
+    color: #b42318;
+  }
+  .mld-fx-bar__space {
+    flex: 1 1 0%;
+  }
+  .mld-fx-bar__divider {
+    width: 2px;
+    height: 3.25rem;
+    margin: 0 0.25rem;
+    background: var(--mld-fx-line);
+  }
+
+  /* O botão quadrado de 68 px com o fio de 2 px e o degrau de 5 px. */
+  .mld-fx-ib,
+  .mld-fx-apoios .sz-tool-btn-menu {
+    display: inline-grid;
+    width: var(--mld-fx-hit);
+    height: var(--mld-fx-hit);
+    flex: none;
+    place-items: center;
+    padding: 0;
+    border: 0;
+    border-radius: var(--mld-fx-radius);
+    background: #fff;
+    color: var(--mld-fx-ink);
+    box-shadow:
+      0 0 0 2px var(--mld-fx-line),
+      0 var(--mld-fx-relief) 0 2px var(--mld-fx-step);
+  }
+  .mld-fx-apoios .sz-tool-btn-menu svg {
+    width: 1.875rem;
+    height: 1.875rem;
+  }
+  .mld-fx-ib:active:not(:disabled),
+  .mld-fx-acao:active:not(:disabled),
+  .mld-fx-inst:active {
+    transform: translateY(3px);
+  }
+  .mld-fx-ib--mesa {
+    background: #0e7c86;
+    color: #fff;
+    box-shadow: 0 var(--mld-fx-relief) 0 #095a61;
+  }
+  .mld-fx-help,
+  .mld-fx-done {
+    display: inline-flex;
+    min-height: var(--mld-fx-hit);
+    align-items: center;
+    gap: 0.625rem;
+    border: 0;
+    border-radius: var(--mld-fx-radius);
+    font-weight: 900;
+    text-decoration: none;
+  }
+  .mld-fx-help {
+    padding: 0 1.5rem;
+    background: #ffc02e;
+    color: var(--mld-fx-ink);
+    font-size: 1.375rem;
+    box-shadow: 0 6px 0 #b98100;
+  }
+  .mld-fx-done {
+    padding: 0 1.75rem;
+    background: #0b7a54;
+    color: #fff;
+    font-size: 1.5rem;
+    box-shadow: 0 6px 0 #005639;
+  }
+
+  .mld-fx-body {
+    display: flex;
+    min-height: 0;
+    flex: 1 1 0%;
+  }
+
+  /* O trilho: 132 px, cinco peças de 108 × 100 com o ladrilho de 52. */
+  .mld-fx-rail {
+    display: flex;
+    width: 8.25rem;
+    flex: none;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.75rem;
+    overflow-y: auto;
+    padding: 1rem 0;
+    background: #fff;
+    box-shadow: 2px 0 0 var(--mld-fx-line);
+  }
+  .mld-fx-inst {
+    display: flex;
+    width: 6.75rem;
+    min-height: 6.25rem;
+    flex: none;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.375rem;
+    border: 0;
+    border-radius: 1.5rem;
+    background: #fff;
+    color: var(--mld-fx-ink);
+    font-size: 1.0625rem;
+    font-weight: 900;
+    box-shadow:
+      0 0 0 2px var(--mld-fx-line),
+      0 var(--mld-fx-relief) 0 2px var(--mld-fx-step);
+  }
+  .mld-fx-lad {
+    display: grid;
+    width: 3.25rem;
+    height: 3.25rem;
+    place-items: center;
+    border-radius: 1rem;
+    box-shadow: inset 0 -4px 0 rgb(0 0 0 / 0.18);
+  }
+
+  /* O palco: fundo #E3EBF5, o 3D por baixo, o Zappy no alto e as cartas embaixo. */
+  .mld-fx-stage {
+    position: relative;
+    display: flex;
+    min-width: 0;
+    flex: 1 1 0%;
+    flex-direction: column;
+    background: #e3ebf5;
+  }
+  .mld-fx-stage__canvas {
+    position: relative;
+    min-height: 0;
+    flex: 1 1 0%;
+  }
+  .mld-fx-stage__status {
+    position: absolute;
+    inset: auto 1rem 1rem;
+    margin: 0;
+    text-align: center;
+    font-weight: 700;
+    color: #4a5878;
+  }
+  .mld-fx-zappy {
+    position: absolute;
+    top: 1.25rem;
+    left: 1.375rem;
+    display: flex;
+    max-width: 35rem;
+    align-items: center;
+    gap: 0.5rem;
+    pointer-events: none;
+  }
+  .mld-fx-zappy > * {
+    pointer-events: auto;
+  }
+  .mld-fx-zappy__img {
+    display: block;
+    width: 6rem;
+    height: 6rem;
+    flex: none;
+    object-fit: contain;
+  }
+  .mld-fx-balao {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 0.875rem;
+    padding: 0.875rem 0.875rem 0.875rem 1.375rem;
+    border-radius: 1.625rem;
+    background: #fff;
+    box-shadow:
+      0 0 0 2px var(--mld-fx-line),
+      0 var(--mld-fx-relief) 0 2px var(--mld-fx-step);
+  }
+  .mld-fx-balao::before {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: -13px;
+    width: 24px;
+    height: 24px;
+    margin-top: -12px;
+    background: #fff;
+    transform: rotate(45deg);
+    box-shadow: -2px 2px 0 0 var(--mld-fx-line);
+  }
+  .mld-fx-balao__fala {
+    position: relative;
+    margin: 0;
+    font-size: 1.375rem;
+    font-weight: 800;
+    line-height: 1.3;
+  }
+  .mld-fx-ouvir {
+    display: inline-flex;
+    min-height: 3.5rem;
+    flex: none;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0 1.375rem;
+    border: 0;
+    border-radius: 999px;
+    background: #fff;
+    color: #1b5cf3;
+    font-size: 1.25rem;
+    font-weight: 800;
+    box-shadow:
+      0 0 0 2px var(--mld-fx-line),
+      0 4px 0 2px var(--mld-fx-step);
+  }
+  .mld-fx-aviso {
+    position: absolute;
+    top: 8.5rem;
+    left: 1.375rem;
+    max-width: 30rem;
+    margin: 0;
+    padding: 0.75rem 1rem;
+    border-radius: 1rem;
+    background: #fff;
+    color: #b42318;
+    font-weight: 800;
+    box-shadow: 0 0 0 2px var(--mld-fx-line);
+  }
+  .mld-fx-cards {
+    position: relative;
+    display: flex;
+    flex: none;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 1.25rem;
+    padding: 0 1rem 1.375rem;
+  }
+  .mld-fx-carta {
+    min-width: 0;
+    margin: 0;
+    border: 0;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.875rem 1rem;
+    border-radius: 1.375rem;
+    background: #fff;
+    box-shadow:
+      0 0 0 2px var(--mld-fx-line),
+      0 var(--mld-fx-relief) 0 2px var(--mld-fx-step);
+  }
+  .mld-fx-pontos {
+    display: flex;
+    gap: 0.625rem;
+    padding: 0 0.25rem;
+  }
+  .mld-fx-ponto {
+    display: block;
+    width: 1rem;
+    height: 1rem;
+    border-radius: 50%;
+    background: var(--mld-fx-line);
+  }
+  .mld-fx-ponto[data-on] {
+    background: #0e7c86;
+  }
+
+  /* A coluna da direita: 300 px. */
+  .mld-fx-side {
+    display: flex;
+    width: 18.75rem;
+    flex: none;
+    flex-direction: column;
+    gap: 1.125rem;
+    overflow-y: auto;
+    padding: 1.375rem;
+    box-sizing: border-box;
+    background: #fff;
+    box-shadow: -2px 0 0 var(--mld-fx-line);
+  }
+  .mld-fx-piece {
+    display: flex;
+    align-items: center;
+    gap: 0.875rem;
+  }
+  .mld-fx-piece__tile {
+    display: grid;
+    width: var(--mld-fx-hit);
+    height: var(--mld-fx-hit);
+    flex: none;
+    place-items: center;
+    border-radius: 1.25rem;
+    background: #ddf1f2;
+  }
+  .mld-fx-piece__swatch {
+    display: block;
+    width: 2.5rem;
+    height: 2.5rem;
+    border-radius: 50%;
+    box-shadow:
+      inset 0 -4px 0 rgb(0 0 0 / 0.18),
+      0 0 0 2px rgb(15 26 51 / 0.12);
+  }
+  .mld-fx-piece__name {
+    margin: 0;
+    font-family: var(--mld-fx-display);
+    font-size: 1.875rem;
+    font-weight: 800;
+  }
+  .mld-fx-actions {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.75rem;
+  }
+  .mld-fx-acao {
+    display: flex;
+    min-height: var(--mld-fx-hit-big);
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.25rem;
+    border: 0;
+    border-radius: var(--mld-fx-radius);
+    background: #fff;
+    color: var(--mld-fx-ink);
+    font-size: 1.125rem;
+    font-weight: 900;
+    box-shadow:
+      0 0 0 2px var(--mld-fx-line),
+      0 var(--mld-fx-relief) 0 2px var(--mld-fx-step);
+  }
+  .mld-fx-acao--tirar {
+    min-height: var(--mld-fx-hit);
+    flex-direction: row;
+    gap: 0.625rem;
+    color: #cf3f36;
+  }
+  .mld-fx-cores {
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    justify-items: center;
+    gap: 0.75rem;
+  }
+  .mld-fx-cor {
+    width: var(--mld-fx-hit);
+    height: var(--mld-fx-hit);
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    box-shadow: inset 0 0 0 3px rgb(15 26 51 / 0.14);
+  }
+  .mld-fx-cor[aria-pressed="true"] {
+    box-shadow:
+      0 0 0 4px #fff,
+      0 0 0 8px var(--mld-fx-ink);
+  }
+
+  /* A festa do "Pronto!". */
+  .mld-fx-festa {
+    position: absolute;
+    inset: 0;
+    z-index: 40;
+    display: grid;
+    place-items: center;
+    padding: 1.5rem;
+    background: rgb(15 26 51 / 0.45);
+  }
+  .mld-fx-festa__card {
+    display: flex;
+    width: min(40rem, 100%);
+    max-height: 100%;
+    flex-direction: column;
+    align-items: center;
+    gap: 1.25rem;
+    overflow-y: auto;
+    padding: 1.75rem;
+    border-radius: 2rem;
+    background: #fff;
+    box-shadow: 0 0 0 2px var(--mld-fx-line);
+  }
+  .mld-fx-festa__picture {
+    display: grid;
+    width: min(28rem, 100%);
+    aspect-ratio: 4 / 3;
+    place-items: center;
+    border-radius: 1.5rem;
+    background: #e3ebf5;
+    overflow: hidden;
+  }
+  .mld-fx-festa__picture img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
+  .mld-fx-festa__model svg {
+    width: 8rem;
+    height: 8rem;
+  }
+  .mld-fx-zappy--festa {
+    position: static;
+    max-width: none;
+  }
+  .mld-fx-festa__actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 1rem;
+  }
+  .mld-fx-festa__keep {
+    min-height: var(--mld-fx-hit);
+    padding: 0 1.75rem;
+    border: 0;
+    border-radius: var(--mld-fx-radius);
+    background: #fff;
+    color: var(--mld-fx-ink);
+    font-size: 1.375rem;
+    font-weight: 900;
+    box-shadow:
+      0 0 0 2px var(--mld-fx-line),
+      0 var(--mld-fx-relief) 0 2px var(--mld-fx-step);
+  }
+}

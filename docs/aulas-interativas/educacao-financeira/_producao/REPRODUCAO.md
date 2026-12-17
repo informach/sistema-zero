@@ -28,6 +28,10 @@ Após publicar os nove jogos e retirar as revisões anteriores, refaça a leitur
 
 A auditoria também compara os títulos das revisões vigentes do Básico, do Intermediário e do Avançado com os manifestos de jogos. O resumo individual mostra o título do rascunho, que pode mudar antes da publicação. Para testar a conferência nesta pasta, rode `python3 -m unittest test_contagem_publicacao`.
 
+### Básico do Explorador
+
+A [Vila das Moedas](../../explorador/educacao-financeira/README.md) usa um manifesto por nível no catálogo. O básico usa `educacao-financeira-explorador-basico-jogos-03.biblioteca.json` e o intermediário usa `educacao-financeira-explorador-intermediario-jogos-03.biblioteca.json`. Para atualizar somente um nível, selecione o caminho correspondente do catálogo em `changed-manifests.txt`. Confira a prévia das 44 atualizações e as 132 rodadas antes de publicar. Na auditoria, compare os 44 títulos vigentes com os do manifesto. A contagem sozinha é igual à da edição anterior. No Kids, confira a entrada pelo mapa e a retomada de uma rodada pausada. No intermediário, confira também se a terceira rodada permite rever a justificativa sem perder a escolha correta.
+
 ## Limites de evidência
 
 As contagens de passos não equivalem a questões independentes. Conferência de cálculo e renderização não comprova aprendizagem, nem promete acerto integral em prova futura. O registro remoto e o teste de interface são evidências distintas da validade dos arquivos. Os Anos Iniciais mantêm explicitada a diferença entre a estrutura oficial confirmada e o detalhamento adaptado.

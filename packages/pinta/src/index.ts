@@ -19,10 +19,13 @@ export type { PintaProjectRef } from './core/project'
 export { PINTA_TOOL_PRESETS, type PintaToolPreset } from './core/toolCuration'
 export type {
   PintaExportedAsset,
+  PintaGuardianInbox,
+  PintaGuardianInboxItem,
   PintaGuideRect,
   PintaHostAdapter,
   PintaHostChrome,
   PintaHostChromeAccount,
+  PintaHostChromeAskHelp,
   PintaHostChromeBack,
   PintaHostChromeHelp,
   PintaHostChromeMenu,

@@ -113,7 +113,7 @@ export function OrigemDasVagas({ criancas }: { criancas: readonly CriancaDaFamil
       ) : null}
       {estado.kind === 'ok' ? (
         <>
-          <table className="sz-tabela">
+          <table className="sz-tabela max-sm:[&_td]:px-1 max-sm:[&_th]:px-1">
             <thead>
               <tr>
                 <th scope="col">Criança</th>
@@ -131,9 +131,14 @@ export function OrigemDasVagas({ criancas }: { criancas: readonly CriancaDaFamil
                       {/* A mesma criança em cada linha dela: com vaga da família e da escola, a
                       segunda linha diz de quem é e que é a segunda vaga. */}
                       <span className="flex items-center gap-2.5">
-                        <ChildAvatar name={linha.nome} band={null} size="sm" />
+                        <ChildAvatar
+                          name={linha.nome}
+                          band={null}
+                          size="sm"
+                          className="max-sm:hidden"
+                        />
                         <span className="flex min-w-0 flex-col">
-                          <b className="break-words">{linha.nome}</b>
+                          <b className="wrap-anywhere">{linha.nome}</b>
                           {index > 0 ? (
                             <span className="text-[0.85rem] text-muted-foreground">
                               {index + 1}ª vaga

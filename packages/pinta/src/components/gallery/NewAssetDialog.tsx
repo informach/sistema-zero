@@ -291,6 +291,7 @@ export function NewAssetDialog({
   onCreateRegionMap,
   nativeWriterVersion = 0,
   onlyTemplates = false,
+  templateStyle = null,
 }: {
   open: boolean
   /** Tilesets existentes de QUALQUER estilo (habilitam o Mapa + seletor). */
@@ -324,6 +325,8 @@ export function NewAssetDialog({
    * direto na escolha do modelo, sem o passo técnico de pixel/vetor; voltar dali fecha.
    */
   onlyTemplates?: boolean
+  /** Só os modelos deste estilo (a Faísca, 16/12/2026: só vetor, o editor da faixa). */
+  templateStyle?: PintaAssetStyle | null
 }): JSX.Element | null {
   const [step, setStep] = useState<Step>(onlyTemplates ? 'template' : 'style')
   const [style, setStyle] = useState<PintaAssetStyle>(initialStyle)
@@ -480,6 +483,7 @@ export function NewAssetDialog({
       {step === 'template' ? (
         <TemplatePicker
           role={initialRole}
+          style={templateStyle}
           onPick={(template) => {
             setTemplateId(template.id)
             setName(firstFreeName(template.suggestedName, takenNames))
