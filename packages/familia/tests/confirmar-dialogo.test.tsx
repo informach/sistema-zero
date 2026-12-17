@@ -117,7 +117,7 @@ describe('ConfirmarDialogo', () => {
     await waitFor(() => expect(screen.queryByRole('dialog') === null).toBe(true))
     expect(confirmado).toBe(0)
     expect(calls).toHaveLength(0)
-    expect(document.activeElement === gatilho).toBe(true)
+    await waitFor(() => expect(document.activeElement === gatilho).toBe(true))
   })
 
   test('o X também fecha sem chamar nada', async () => {
@@ -143,7 +143,7 @@ describe('ConfirmarDialogo', () => {
     expect(calls).toEqual([
       { path: '/api/familia/confirmar', body: { password: 'senha-sintetica' } },
     ])
-    expect(document.activeElement === gatilho).toBe(true)
+    await waitFor(() => expect(document.activeElement === gatilho).toBe(true))
   })
 
   test('com código por e-mail: pede o código, confirma e chama onConfirmado', async () => {

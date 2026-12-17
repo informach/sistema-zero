@@ -1,6 +1,8 @@
 import {
   type ActivityCatalogueCursor,
+  type ActivityCataloguePage,
   ActivityCataloguePageSchema,
+  type LearnerLibraryPage,
   LearnerLibraryPageSchema,
 } from '@sistemazero/core/activity-attempts'
 import { cataloguePageQuery } from '@sistemazero/member-shell/components/activity-library/catalogue-page'
@@ -33,8 +35,10 @@ export async function jogosDoExploradorBasico(
   const bibliotecas: { libraryId: string; title: string }[] = []
   let cursor: ActivityCatalogueCursor | null = null
   for (let n = 0; n < PAGINAS_DE_BIBLIOTECAS; n++) {
-    const body = await pagina(buscar, `/api/bibliotecas?${cataloguePageQuery(cursor)}`, (b) =>
-      LearnerLibraryPageSchema.parse((b as { libraries?: unknown }).libraries),
+    const body: LearnerLibraryPage = await pagina(
+      buscar,
+      `/api/bibliotecas?${cataloguePageQuery(cursor)}`,
+      (b) => LearnerLibraryPageSchema.parse((b as { libraries?: unknown }).libraries),
     )
     bibliotecas.push(...body.items)
     cursor = body.nextCursor
@@ -49,7 +53,7 @@ export async function jogosDoExploradorBasico(
     let acervo: ActivityCatalogueCursor | null = null
     let daTrilha = true
     for (let n = 0; n < PAGINAS_DO_ACERVO && daTrilha; n++) {
-      const body = await pagina(
+      const body: ActivityCataloguePage | null = await pagina(
         buscar,
         `/api/bibliotecas/acervo/${biblioteca.libraryId}?${cataloguePageQuery(acervo)}`,
         (b) => ActivityCataloguePageSchema.parse(b),
