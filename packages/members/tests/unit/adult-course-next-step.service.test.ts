@@ -79,12 +79,15 @@ class MemorySteps implements AdultCourseNextStepRepository {
   }
 }
 
-function setup(kind: 'adult_account' | 'learner_profile' = 'adult_account') {
+function setup(
+  kind: 'adult_account' | 'learner_profile' = 'adult_account',
+  role: 'customer' | 'admin' = 'customer',
+) {
   const clockRef = { now: new Date('2026-12-12T12:00:00.000Z') }
   const clock = () => clockRef.now
   const courses = new InMemoryCourseRepository()
   const steps = new MemorySteps(clock)
-  const source = freeToolActorFixture({ clock, kind })
+  const source = freeToolActorFixture({ clock, kind, role })
   const actor = source.actor
   if (actor.kind !== 'adult_account' && actor.kind !== 'learner_profile')
     throw new Error('Fixture inesperada.')
@@ -162,6 +165,27 @@ describe('o próximo passo do adulto num curso', () => {
       ).rejects.toBeInstanceOf(LessonNotFoundError)
       expect(steps.rows.size).toBe(0)
     }
+  })
+
+  test('equipe anota apenas na própria sessão do Família', async () => {
+    const { service, request, courses } = setup('adult_account', 'admin')
+    const course = seedSampleCourse(courses, 'curso')
+    const own = request()
+    await expect(service.list(own)).rejects.toBeInstanceOf(ForbiddenError)
+    own.actor.session = { app: 'familia', subjectKind: 'adult_account', schoolStaff: false }
+    await service.put(own, course.slug, {
+      text: 'Rever o exercício',
+      lessonId: null,
+      spoken: false,
+    })
+    expect((await service.get(own, course.slug)).nextStep?.text).toBe('Rever o exercício')
+    expect((await service.list(own)).nextSteps).toHaveLength(1)
+    await expect(
+      service.list({ ...own, actor: { ...own.actor, contentPreview: true } }),
+    ).rejects.toBeInstanceOf(ForbiddenError)
+    await expect(
+      service.list({ ...own, actor: { ...own.actor, accountId: crypto.randomUUID() } }),
+    ).rejects.toThrow()
   })
 
   test('o perfil da criança e a prévia da equipe não anotam', async () => {

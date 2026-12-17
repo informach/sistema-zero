@@ -37,16 +37,18 @@ export class LearnerSavedCoursesService {
   ) {}
 
   private async subject(request: LearningCourseRequest) {
-    if (request.actor.privileged)
+    if (request.actor.privileged || request.actor.contentPreview)
       throw new ForbiddenError('A prévia da equipe não tem lista de aluno.')
     const own = await this.deps.own.resolve(request)
     if (
       own.context.kind === 'adult_account' &&
       own.sessionKind === 'regular' &&
       own.role &&
-      isTeamRole(own.role)
+      isTeamRole(own.role) &&
+      (request.actor.session?.app !== 'familia' ||
+        request.actor.session.subjectKind !== 'adult_account')
     )
-      throw new ForbiddenError('Atualize sua sessão para abrir a prévia da equipe.')
+      throw new ForbiddenError('Entre com sua própria conta no Família.')
     const viewer: SavedCourseViewer = { kind: own.context.kind }
     return { own, viewer }
   }
