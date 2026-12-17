@@ -25,7 +25,12 @@ import { createSceneAnimationPreset } from '../../../../scene/animationPresets'
 import { sceneAppearanceUsage } from '../../../../scene/appearanceUsage'
 import { allocateSceneId, finishSceneCommand } from '../../../../scene/commandContext'
 import { transformSceneNodes } from '../../../../scene/commands'
-import type { MoldaSceneDocument, SceneGeometry, SceneMaterial } from '../../../../scene/document'
+import type {
+  MoldaSceneDocument,
+  SceneGeometry,
+  SceneMaterial,
+  SceneUvTransform,
+} from '../../../../scene/document'
 import { indexSceneDocument } from '../../../../scene/documentIndex'
 import { evaluateSceneNodeFlags } from '../../../../scene/evaluate'
 import { identityMatrix } from '../../../../scene/matrix'
