@@ -312,7 +312,10 @@ export function TelaPausa({
     <>
       <h1 style={titulo(retrato, 46, 30)}>{texto}</h1>
       <span style={{ ...BALOO, fontSize: retrato ? 20 : 26, color: T.noite }}>{feitas}</span>
-      <ul className="m-0 flex list-none justify-center p-0" style={{ gap: retrato ? 8 : 12 }}>
+      <ul
+        className="m-0 flex max-w-full list-none flex-wrap justify-center p-0"
+        style={{ gap: retrato ? 8 : 12 }}
+      >
         {Array.from({ length: trechos }, (_, t) => {
           const feito = t <= feitosAte
           return (
