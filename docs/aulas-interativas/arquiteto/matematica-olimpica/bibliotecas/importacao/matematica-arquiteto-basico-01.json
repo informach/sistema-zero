@@ -3,11 +3,11 @@
   "kind": "library",
   "sourceNamespace": "sistemazero.matematica.olimpica",
   "key": "matematica-arquiteto-basico",
-  "contentVersion": 1,
+  "contentVersion": 2,
   "library": {
     "slug": "matematica-arquiteto-basico",
     "title": "Matemática · Arquiteto · Básico",
-    "description": "Composição editorial de matemática por faixa e dificuldade. Importar como rascunho e conferir identidades e vínculos na prévia.",
+    "description": "25 jogos em cinco áreas. Explore três rodadas, registre seus testes no diário e resolva o desafio final de cada jogo.",
     "curriculumFramework": null
   },
   "activities": [
@@ -10204,7 +10204,7 @@
     {
       "sourceNamespace": "sistemazero.matematica.olimpica",
       "key": "mo.arquiteto.divisibilidade.basic.1",
-      "contentVersion": 1,
+      "contentVersion": 2,
       "content": {
         "title": "Básico · Desafio 01",
         "description": "Resolver, conferir e explicar uma relação de divisibilidade.",
@@ -10227,7 +10227,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
+        "startingInstructions": "Mapa do Arquiteto — 5 · Restos e divisores. Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -10357,7 +10357,7 @@
     {
       "sourceNamespace": "sistemazero.matematica.olimpica",
       "key": "mo.arquiteto.divisibilidade.basic.2",
-      "contentVersion": 1,
+      "contentVersion": 2,
       "content": {
         "title": "Básico · Desafio 02",
         "description": "Resolver, conferir e explicar uma relação de divisibilidade.",
@@ -10380,7 +10380,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
+        "startingInstructions": "Mapa do Arquiteto — 5 · Restos e divisores. Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -10510,7 +10510,7 @@
     {
       "sourceNamespace": "sistemazero.matematica.olimpica",
       "key": "mo.arquiteto.divisibilidade.basic.3",
-      "contentVersion": 1,
+      "contentVersion": 2,
       "content": {
         "title": "Básico · Desafio 03",
         "description": "Resolver, conferir e explicar uma relação de divisibilidade.",
@@ -10533,7 +10533,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
+        "startingInstructions": "Mapa do Arquiteto — 5 · Restos e divisores. Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -10663,7 +10663,7 @@
     {
       "sourceNamespace": "sistemazero.matematica.olimpica",
       "key": "mo.arquiteto.divisibilidade.basic.4",
-      "contentVersion": 1,
+      "contentVersion": 2,
       "content": {
         "title": "Básico · Desafio 04",
         "description": "Resolver, conferir e explicar uma relação de divisibilidade.",
@@ -10686,7 +10686,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
+        "startingInstructions": "Mapa do Arquiteto — 5 · Restos e divisores. Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -10816,7 +10816,7 @@
     {
       "sourceNamespace": "sistemazero.matematica.olimpica",
       "key": "mo.arquiteto.mdc.basic.1",
-      "contentVersion": 1,
+      "contentVersion": 2,
       "content": {
         "title": "Básico · Desafio 05",
         "description": "Resolver, conferir e explicar uma relação de mdc.",
@@ -10839,7 +10839,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
+        "startingInstructions": "Mapa do Arquiteto — 5 · Restos e divisores. Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -10969,7 +10969,7 @@
     {
       "sourceNamespace": "sistemazero.matematica.olimpica",
       "key": "mo.arquiteto.mdc.basic.2",
-      "contentVersion": 1,
+      "contentVersion": 2,
       "content": {
         "title": "Básico · Desafio 06",
         "description": "Resolver, conferir e explicar uma relação de mdc.",
@@ -10992,7 +10992,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
+        "startingInstructions": "Mapa do Arquiteto — 5 · Restos e divisores. Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -11122,7 +11122,7 @@
     {
       "sourceNamespace": "sistemazero.matematica.olimpica",
       "key": "mo.arquiteto.mdc.basic.3",
-      "contentVersion": 1,
+      "contentVersion": 2,
       "content": {
         "title": "Básico · Desafio 07",
         "description": "Resolver, conferir e explicar uma relação de mdc.",
@@ -11145,7 +11145,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
+        "startingInstructions": "Mapa do Arquiteto — 5 · Restos e divisores. Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -11275,7 +11275,7 @@
     {
       "sourceNamespace": "sistemazero.matematica.olimpica",
       "key": "mo.arquiteto.mdc.basic.4",
-      "contentVersion": 1,
+      "contentVersion": 2,
       "content": {
         "title": "Básico · Desafio 08",
         "description": "Resolver, conferir e explicar uma relação de mdc.",
@@ -11298,7 +11298,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
+        "startingInstructions": "Mapa do Arquiteto — 5 · Restos e divisores. Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -11428,7 +11428,7 @@
     {
       "sourceNamespace": "sistemazero.matematica.olimpica",
       "key": "mo.arquiteto.paridade.basic.1",
-      "contentVersion": 1,
+      "contentVersion": 2,
       "content": {
         "title": "Básico · Desafio 09",
         "description": "Resolver, conferir e explicar uma relação de paridade.",
@@ -11451,7 +11451,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
+        "startingInstructions": "Mapa do Arquiteto — 16 · Paridade e lógica. Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -11581,7 +11581,7 @@
     {
       "sourceNamespace": "sistemazero.matematica.olimpica",
       "key": "mo.arquiteto.paridade.basic.2",
-      "contentVersion": 1,
+      "contentVersion": 2,
       "content": {
         "title": "Básico · Desafio 10",
         "description": "Resolver, conferir e explicar uma relação de paridade.",
@@ -11604,7 +11604,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
+        "startingInstructions": "Mapa do Arquiteto — 16 · Paridade e lógica. Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -11734,7 +11734,7 @@
     {
       "sourceNamespace": "sistemazero.matematica.olimpica",
       "key": "mo.arquiteto.paridade.basic.3",
-      "contentVersion": 1,
+      "contentVersion": 2,
       "content": {
         "title": "Básico · Desafio 11",
         "description": "Resolver, conferir e explicar uma relação de paridade.",
@@ -11757,7 +11757,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
+        "startingInstructions": "Mapa do Arquiteto — 16 · Paridade e lógica. Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -11887,7 +11887,7 @@
     {
       "sourceNamespace": "sistemazero.matematica.olimpica",
       "key": "mo.arquiteto.paridade.basic.4",
-      "contentVersion": 1,
+      "contentVersion": 2,
       "content": {
         "title": "Básico · Desafio 12",
         "description": "Resolver, conferir e explicar uma relação de paridade.",
@@ -11910,7 +11910,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
+        "startingInstructions": "Mapa do Arquiteto — 16 · Paridade e lógica. Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -12040,7 +12040,7 @@
     {
       "sourceNamespace": "sistemazero.matematica.olimpica",
       "key": "mo.arquiteto.gavetas.basic.1",
-      "contentVersion": 1,
+      "contentVersion": 2,
       "content": {
         "title": "Básico · Desafio 13",
         "description": "Resolver, conferir e explicar uma relação de gavetas.",
@@ -12063,7 +12063,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
+        "startingInstructions": "Mapa do Arquiteto — 17 · Lugares e caixas. Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -12193,7 +12193,7 @@
     {
       "sourceNamespace": "sistemazero.matematica.olimpica",
       "key": "mo.arquiteto.gavetas.basic.2",
-      "contentVersion": 1,
+      "contentVersion": 2,
       "content": {
         "title": "Básico · Desafio 14",
         "description": "Resolver, conferir e explicar uma relação de gavetas.",
@@ -12216,7 +12216,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
+        "startingInstructions": "Mapa do Arquiteto — 17 · Lugares e caixas. Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -12346,7 +12346,7 @@
     {
       "sourceNamespace": "sistemazero.matematica.olimpica",
       "key": "mo.arquiteto.gavetas.basic.3",
-      "contentVersion": 1,
+      "contentVersion": 2,
       "content": {
         "title": "Básico · Desafio 15",
         "description": "Resolver, conferir e explicar uma relação de gavetas.",
@@ -12369,7 +12369,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
+        "startingInstructions": "Mapa do Arquiteto — 17 · Lugares e caixas. Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -12499,7 +12499,7 @@
     {
       "sourceNamespace": "sistemazero.matematica.olimpica",
       "key": "mo.arquiteto.gavetas.basic.4",
-      "contentVersion": 1,
+      "contentVersion": 2,
       "content": {
         "title": "Básico · Desafio 16",
         "description": "Resolver, conferir e explicar uma relação de gavetas.",
@@ -12522,7 +12522,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
+        "startingInstructions": "Mapa do Arquiteto — 17 · Lugares e caixas. Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -12652,7 +12652,7 @@
     {
       "sourceNamespace": "sistemazero.matematica.olimpica",
       "key": "mo.arquiteto.equacao.basic.1",
-      "contentVersion": 1,
+      "contentVersion": 2,
       "content": {
         "title": "Básico · Desafio 17",
         "description": "Resolver, conferir e explicar uma relação de equacao.",
@@ -12675,7 +12675,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
+        "startingInstructions": "Mapa do Arquiteto — 11 · Equações em teste. Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -12805,7 +12805,7 @@
     {
       "sourceNamespace": "sistemazero.matematica.olimpica",
       "key": "mo.arquiteto.equacao.basic.2",
-      "contentVersion": 1,
+      "contentVersion": 2,
       "content": {
         "title": "Básico · Desafio 18",
         "description": "Resolver, conferir e explicar uma relação de equacao.",
@@ -12828,7 +12828,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
+        "startingInstructions": "Mapa do Arquiteto — 11 · Equações em teste. Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,

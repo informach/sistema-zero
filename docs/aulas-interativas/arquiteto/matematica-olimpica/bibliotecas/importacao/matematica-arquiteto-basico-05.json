@@ -3,18 +3,18 @@
   "kind": "library",
   "sourceNamespace": "sistemazero.matematica.olimpica",
   "key": "matematica-arquiteto-basico",
-  "contentVersion": 1,
+  "contentVersion": 2,
   "library": {
     "slug": "matematica-arquiteto-basico",
     "title": "Matemática · Arquiteto · Básico",
-    "description": "Composição editorial de matemática por faixa e dificuldade. Importar como rascunho e conferir identidades e vínculos na prévia.",
+    "description": "25 jogos em cinco áreas. Explore três rodadas, registre seus testes no diário e resolva o desafio final de cada jogo.",
     "curriculumFramework": null
   },
   "activities": [
     {
       "sourceNamespace": "sistemazero.matematica.olimpica",
       "key": "mo.arquiteto.area.basic.3",
-      "contentVersion": 1,
+      "contentVersion": 2,
       "content": {
         "title": "Básico · Desafio 124",
         "description": "Resolver, conferir e explicar uma relação de area.",
@@ -37,7 +37,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
+        "startingInstructions": "Mapa do Arquiteto — 24 · Área em movimento. Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -320,7 +320,7 @@
     {
       "sourceNamespace": "sistemazero.matematica.olimpica",
       "key": "mo.arquiteto.area.basic.4",
-      "contentVersion": 1,
+      "contentVersion": 2,
       "content": {
         "title": "Básico · Desafio 125",
         "description": "Resolver, conferir e explicar uma relação de area.",
@@ -343,7 +343,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
+        "startingInstructions": "Mapa do Arquiteto — 24 · Área em movimento. Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -578,7 +578,7 @@
     {
       "sourceNamespace": "sistemazero.matematica.olimpica",
       "key": "mo.arquiteto.cubos.basic.1",
-      "contentVersion": 1,
+      "contentVersion": 2,
       "content": {
         "title": "Básico · Desafio 126",
         "description": "Resolver, conferir e explicar uma relação de cubos.",
@@ -601,7 +601,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
+        "startingInstructions": "Mapa do Arquiteto — 25 · Oficina de sólidos. Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -779,7 +779,7 @@
     {
       "sourceNamespace": "sistemazero.matematica.olimpica",
       "key": "mo.arquiteto.cubos.basic.2",
-      "contentVersion": 1,
+      "contentVersion": 2,
       "content": {
         "title": "Básico · Desafio 127",
         "description": "Resolver, conferir e explicar uma relação de cubos.",
@@ -802,7 +802,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
+        "startingInstructions": "Mapa do Arquiteto — 25 · Oficina de sólidos. Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -980,7 +980,7 @@
     {
       "sourceNamespace": "sistemazero.matematica.olimpica",
       "key": "mo.arquiteto.cubos.basic.3",
-      "contentVersion": 1,
+      "contentVersion": 2,
       "content": {
         "title": "Básico · Desafio 128",
         "description": "Resolver, conferir e explicar uma relação de cubos.",
@@ -1003,7 +1003,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
+        "startingInstructions": "Mapa do Arquiteto — 25 · Oficina de sólidos. Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -1181,7 +1181,7 @@
     {
       "sourceNamespace": "sistemazero.matematica.olimpica",
       "key": "mo.arquiteto.cubos.basic.4",
-      "contentVersion": 1,
+      "contentVersion": 2,
       "content": {
         "title": "Básico · Desafio 129",
         "description": "Resolver, conferir e explicar uma relação de cubos.",
@@ -1204,7 +1204,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
+        "startingInstructions": "Mapa do Arquiteto — 25 · Oficina de sólidos. Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -1382,7 +1382,7 @@
     {
       "sourceNamespace": "sistemazero.matematica.olimpica",
       "key": "mo.arquiteto.conjuntos.basic.1",
-      "contentVersion": 1,
+      "contentVersion": 2,
       "content": {
         "title": "Básico · Desafio 130",
         "description": "Resolver, conferir e explicar uma relação de conjuntos.",
@@ -1405,7 +1405,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
+        "startingInstructions": "Mapa do Arquiteto — 19 · Grupos e duplas. Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -1535,7 +1535,7 @@
     {
       "sourceNamespace": "sistemazero.matematica.olimpica",
       "key": "mo.arquiteto.conjuntos.basic.2",
-      "contentVersion": 1,
+      "contentVersion": 2,
       "content": {
         "title": "Básico · Desafio 131",
         "description": "Resolver, conferir e explicar uma relação de conjuntos.",
@@ -1558,7 +1558,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
+        "startingInstructions": "Mapa do Arquiteto — 19 · Grupos e duplas. Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -1688,7 +1688,7 @@
     {
       "sourceNamespace": "sistemazero.matematica.olimpica",
       "key": "mo.arquiteto.conjuntos.basic.3",
-      "contentVersion": 1,
+      "contentVersion": 2,
       "content": {
         "title": "Básico · Desafio 132",
         "description": "Resolver, conferir e explicar uma relação de conjuntos.",
@@ -1711,7 +1711,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
+        "startingInstructions": "Mapa do Arquiteto — 19 · Grupos e duplas. Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -1841,7 +1841,7 @@
     {
       "sourceNamespace": "sistemazero.matematica.olimpica",
       "key": "mo.arquiteto.conjuntos.basic.4",
-      "contentVersion": 1,
+      "contentVersion": 2,
       "content": {
         "title": "Básico · Desafio 133",
         "description": "Resolver, conferir e explicar uma relação de conjuntos.",
@@ -1864,7 +1864,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
+        "startingInstructions": "Mapa do Arquiteto — 19 · Grupos e duplas. Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -1994,7 +1994,7 @@
     {
       "sourceNamespace": "sistemazero.matematica.olimpica",
       "key": "mo.arquiteto.operacoes.basic.1",
-      "contentVersion": 1,
+      "contentVersion": 2,
       "content": {
         "title": "Básico · Desafio 134",
         "description": "Resolver, conferir e explicar uma relação de operacoes.",
@@ -2017,7 +2017,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
+        "startingInstructions": "Mapa do Arquiteto — 3 · Produtos em partes. Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -2147,7 +2147,7 @@
     {
       "sourceNamespace": "sistemazero.matematica.olimpica",
       "key": "mo.arquiteto.operacoes.basic.2",
-      "contentVersion": 1,
+      "contentVersion": 2,
       "content": {
         "title": "Básico · Desafio 135",
         "description": "Resolver, conferir e explicar uma relação de operacoes.",
@@ -2170,7 +2170,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
+        "startingInstructions": "Mapa do Arquiteto — 3 · Produtos em partes. Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -2300,7 +2300,7 @@
     {
       "sourceNamespace": "sistemazero.matematica.olimpica",
       "key": "mo.arquiteto.operacoes.basic.3",
-      "contentVersion": 1,
+      "contentVersion": 2,
       "content": {
         "title": "Básico · Desafio 136",
         "description": "Resolver, conferir e explicar uma relação de operacoes.",
@@ -2323,7 +2323,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
+        "startingInstructions": "Mapa do Arquiteto — 3 · Produtos em partes. Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -2453,7 +2453,7 @@
     {
       "sourceNamespace": "sistemazero.matematica.olimpica",
       "key": "mo.arquiteto.operacoes.basic.4",
-      "contentVersion": 1,
+      "contentVersion": 2,
       "content": {
         "title": "Básico · Desafio 137",
         "description": "Resolver, conferir e explicar uma relação de operacoes.",
@@ -2476,7 +2476,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
+        "startingInstructions": "Mapa do Arquiteto — 3 · Produtos em partes. Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -2606,7 +2606,7 @@
     {
       "sourceNamespace": "sistemazero.matematica.olimpica",
       "key": "mo.arquiteto.medidas-unidades.basic.1",
-      "contentVersion": 1,
+      "contentVersion": 2,
       "content": {
         "title": "Básico · Desafio 138",
         "description": "Resolver, conferir e explicar uma relação de medidas unidades.",
@@ -2629,7 +2629,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
+        "startingInstructions": "Mapa do Arquiteto — 6 · Medidas e cortes. Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -2762,7 +2762,7 @@
     {
       "sourceNamespace": "sistemazero.matematica.olimpica",
       "key": "mo.arquiteto.medidas-unidades.basic.2",
-      "contentVersion": 1,
+      "contentVersion": 2,
       "content": {
         "title": "Básico · Desafio 139",
         "description": "Resolver, conferir e explicar uma relação de medidas unidades.",
@@ -2785,7 +2785,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
+        "startingInstructions": "Mapa do Arquiteto — 6 · Medidas e cortes. Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -2918,7 +2918,7 @@
     {
       "sourceNamespace": "sistemazero.matematica.olimpica",
       "key": "mo.arquiteto.medidas-unidades.basic.3",
-      "contentVersion": 1,
+      "contentVersion": 2,
       "content": {
         "title": "Básico · Desafio 140",
         "description": "Resolver, conferir e explicar uma relação de medidas unidades.",
@@ -2941,7 +2941,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
+        "startingInstructions": "Mapa do Arquiteto — 6 · Medidas e cortes. Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -3074,7 +3074,7 @@
     {
       "sourceNamespace": "sistemazero.matematica.olimpica",
       "key": "mo.arquiteto.medidas-unidades.basic.4",
-      "contentVersion": 1,
+      "contentVersion": 2,
       "content": {
         "title": "Básico · Desafio 141",
         "description": "Resolver, conferir e explicar uma relação de medidas unidades.",
@@ -3097,7 +3097,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
+        "startingInstructions": "Mapa do Arquiteto — 6 · Medidas e cortes. Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -3230,7 +3230,7 @@
     {
       "sourceNamespace": "sistemazero.matematica.olimpica",
       "key": "mo.arquiteto.calendario.basic.1",
-      "contentVersion": 1,
+      "contentVersion": 2,
       "content": {
         "title": "Básico · Desafio 142",
         "description": "Resolver, conferir e explicar uma relação de calendario.",
@@ -3253,7 +3253,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
+        "startingInstructions": "Mapa do Arquiteto — 13 · Passos e ciclos. Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -3383,7 +3383,7 @@
     {
       "sourceNamespace": "sistemazero.matematica.olimpica",
       "key": "mo.arquiteto.calendario.basic.2",
-      "contentVersion": 1,
+      "contentVersion": 2,
       "content": {
         "title": "Básico · Desafio 143",
         "description": "Resolver, conferir e explicar uma relação de calendario.",
@@ -3406,7 +3406,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
+        "startingInstructions": "Mapa do Arquiteto — 13 · Passos e ciclos. Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -3536,7 +3536,7 @@
     {
       "sourceNamespace": "sistemazero.matematica.olimpica",
       "key": "mo.arquiteto.calendario.basic.3",
-      "contentVersion": 1,
+      "contentVersion": 2,
       "content": {
         "title": "Básico · Desafio 144",
         "description": "Resolver, conferir e explicar uma relação de calendario.",
@@ -3559,7 +3559,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
+        "startingInstructions": "Mapa do Arquiteto — 13 · Passos e ciclos. Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -3689,7 +3689,7 @@
     {
       "sourceNamespace": "sistemazero.matematica.olimpica",
       "key": "mo.arquiteto.calendario.basic.4",
-      "contentVersion": 1,
+      "contentVersion": 2,
       "content": {
         "title": "Básico · Desafio 145",
         "description": "Resolver, conferir e explicar uma relação de calendario.",
@@ -3712,7 +3712,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
+        "startingInstructions": "Mapa do Arquiteto — 13 · Passos e ciclos. Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -3842,7 +3842,7 @@
     {
       "sourceNamespace": "sistemazero.matematica.olimpica",
       "key": "mo.arquiteto.extremos.basic.1",
-      "contentVersion": 1,
+      "contentVersion": 2,
       "content": {
         "title": "Básico · Desafio 146",
         "description": "Resolver, conferir e explicar uma relação de extremos.",
@@ -3865,7 +3865,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
+        "startingInstructions": "Mapa do Arquiteto — 1 · Casas e ordens. Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -3995,7 +3995,7 @@
     {
       "sourceNamespace": "sistemazero.matematica.olimpica",
       "key": "mo.arquiteto.extremos.basic.2",
-      "contentVersion": 1,
+      "contentVersion": 2,
       "content": {
         "title": "Básico · Desafio 147",
         "description": "Resolver, conferir e explicar uma relação de extremos.",
@@ -4018,7 +4018,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
+        "startingInstructions": "Mapa do Arquiteto — 1 · Casas e ordens. Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -4148,7 +4148,7 @@
     {
       "sourceNamespace": "sistemazero.matematica.olimpica",
       "key": "mo.arquiteto.extremos.basic.3",
-      "contentVersion": 1,
+      "contentVersion": 2,
       "content": {
         "title": "Básico · Desafio 148",
         "description": "Resolver, conferir e explicar uma relação de extremos.",
@@ -4171,7 +4171,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
+        "startingInstructions": "Mapa do Arquiteto — 1 · Casas e ordens. Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -4301,7 +4301,7 @@
     {
       "sourceNamespace": "sistemazero.matematica.olimpica",
       "key": "mo.arquiteto.extremos.basic.4",
-      "contentVersion": 1,
+      "contentVersion": 2,
       "content": {
         "title": "Básico · Desafio 149",
         "description": "Resolver, conferir e explicar uma relação de extremos.",
@@ -4324,7 +4324,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
+        "startingInstructions": "Mapa do Arquiteto — 1 · Casas e ordens. Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -4454,7 +4454,7 @@
     {
       "sourceNamespace": "sistemazero.matematica.olimpica",
       "key": "mo.arquiteto.trocas-posicionais.basic.1",
-      "contentVersion": 1,
+      "contentVersion": 2,
       "content": {
         "title": "Básico · Desafio 150",
         "description": "Resolver, conferir e explicar uma relação de trocas posicionais.",
@@ -4477,7 +4477,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
+        "startingInstructions": "Mapa do Arquiteto — 2 · Trocas na soma. Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -4607,7 +4607,7 @@
     {
       "sourceNamespace": "sistemazero.matematica.olimpica",
       "key": "mo.arquiteto.trocas-posicionais.basic.2",
-      "contentVersion": 1,
+      "contentVersion": 2,
       "content": {
         "title": "Básico · Desafio 151",
         "description": "Resolver, conferir e explicar uma relação de trocas posicionais.",
@@ -4630,7 +4630,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
+        "startingInstructions": "Mapa do Arquiteto — 2 · Trocas na soma. Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -4760,7 +4760,7 @@
     {
       "sourceNamespace": "sistemazero.matematica.olimpica",
       "key": "mo.arquiteto.trocas-posicionais.basic.3",
-      "contentVersion": 1,
+      "contentVersion": 2,
       "content": {
         "title": "Básico · Desafio 152",
         "description": "Resolver, conferir e explicar uma relação de trocas posicionais.",
@@ -4783,7 +4783,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
+        "startingInstructions": "Mapa do Arquiteto — 2 · Trocas na soma. Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -4913,7 +4913,7 @@
     {
       "sourceNamespace": "sistemazero.matematica.olimpica",
       "key": "mo.arquiteto.trocas-posicionais.basic.4",
-      "contentVersion": 1,
+      "contentVersion": 2,
       "content": {
         "title": "Básico · Desafio 153",
         "description": "Resolver, conferir e explicar uma relação de trocas posicionais.",
@@ -4936,7 +4936,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
+        "startingInstructions": "Mapa do Arquiteto — 2 · Trocas na soma. Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -5066,7 +5066,7 @@
     {
       "sourceNamespace": "sistemazero.matematica.olimpica",
       "key": "mo.arquiteto.multiplicar-decompor.basic.1",
-      "contentVersion": 1,
+      "contentVersion": 2,
       "content": {
         "title": "Básico · Desafio 154",
         "description": "Resolver, conferir e explicar uma relação de multiplicar decompor.",
@@ -5089,7 +5089,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
+        "startingInstructions": "Mapa do Arquiteto — 3 · Produtos em partes. Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -5219,7 +5219,7 @@
     {
       "sourceNamespace": "sistemazero.matematica.olimpica",
       "key": "mo.arquiteto.multiplicar-decompor.basic.2",
-      "contentVersion": 1,
+      "contentVersion": 2,
       "content": {
         "title": "Básico · Desafio 155",
         "description": "Resolver, conferir e explicar uma relação de multiplicar decompor.",
@@ -5242,7 +5242,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
+        "startingInstructions": "Mapa do Arquiteto — 3 · Produtos em partes. Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -5372,7 +5372,7 @@
     {
       "sourceNamespace": "sistemazero.matematica.olimpica",
       "key": "mo.arquiteto.multiplicar-decompor.basic.3",
-      "contentVersion": 1,
+      "contentVersion": 2,
       "content": {
         "title": "Básico · Desafio 156",
         "description": "Resolver, conferir e explicar uma relação de multiplicar decompor.",
@@ -5395,7 +5395,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
+        "startingInstructions": "Mapa do Arquiteto — 3 · Produtos em partes. Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -5525,7 +5525,7 @@
     {
       "sourceNamespace": "sistemazero.matematica.olimpica",
       "key": "mo.arquiteto.multiplicar-decompor.basic.4",
-      "contentVersion": 1,
+      "contentVersion": 2,
       "content": {
         "title": "Básico · Desafio 157",
         "description": "Resolver, conferir e explicar uma relação de multiplicar decompor.",
@@ -5548,7 +5548,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
+        "startingInstructions": "Mapa do Arquiteto — 3 · Produtos em partes. Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -5678,7 +5678,7 @@
     {
       "sourceNamespace": "sistemazero.matematica.olimpica",
       "key": "mo.arquiteto.divisao-euclidiana.basic.1",
-      "contentVersion": 1,
+      "contentVersion": 2,
       "content": {
         "title": "Básico · Desafio 158",
         "description": "Resolver, conferir e explicar uma relação de divisao euclidiana.",
@@ -5701,7 +5701,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
+        "startingInstructions": "Mapa do Arquiteto — 4 · Divisão na prática. Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,

@@ -5,7 +5,7 @@ import { useRouter } from 'next/navigation'
 import { type ReactNode, useEffect, useRef, useState } from 'react'
 import { KidsAccessUnavailable } from '@/components/kids/kids-access-unavailable'
 import { activityAttemptHref } from '@/lib/activity-return'
-import { gameDocument, isInventor, levelNames } from './tela'
+import { gameDocument, levelNames, mathBand } from './tela'
 import { connect, constructorLevel } from './tentativas'
 
 export function ConstructorMap({
@@ -20,6 +20,7 @@ export function ConstructorMap({
   extra?: ReactNode
 }) {
   const level = constructorLevel(items)
+  const band = mathBand(level)
   const router = useRouter()
   const { falar, parar, hospedada, temVoz } = useNarracaoZappy()
   const narracao = hospedada && temVoz
@@ -32,7 +33,9 @@ export function ConstructorMap({
     const channel = new MessageChannel()
     const host = frame.current
     const key =
-      (isInventor(level) ? 'sz.matematica.inventor.v1:' : 'sz.matematica.construtor.v2:') +
+      (band === 'Construtor'
+        ? 'sz.matematica.construtor.v2:'
+        : `sz.matematica.${band.toLowerCase()}.v1:`) +
       subject +
       ':' +
       library
@@ -121,7 +124,7 @@ export function ConstructorMap({
       channel.port1.close()
       channel.port2.close()
     }
-  }, [items, library, subject, retry, router, level, falar, parar, narracao])
+  }, [items, library, subject, retry, router, level, band, falar, parar, narracao])
   if (failure)
     return (
       <KidsAccessUnavailable
@@ -137,11 +140,7 @@ export function ConstructorMap({
       <iframe
         ref={frame}
         sandbox="allow-scripts"
-        title={
-          isInventor(level)
-            ? 'Matemática · Inventor · ' + levelNames[level]
-            : 'Matemática · Construtor · ' + levelNames[level]
-        }
+        title={`Matemática · ${band} · ${levelNames[level]}`}
         className="block w-full border-0 h-[calc(100dvh-9.5rem)] md:h-dvh"
       />
       {extra}

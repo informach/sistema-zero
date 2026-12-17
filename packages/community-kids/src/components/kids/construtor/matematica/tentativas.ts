@@ -8,6 +8,7 @@ import {
 import { poseDasCelulas } from '@sistemazero/core/activity-pieces/montagem'
 import { createActivityPlayerApi } from '@sistemazero/member-shell/components/activity-library/activity-player-api'
 import { sessionFetch as fetch } from '@sistemazero/member-shell/lib/session-fetch'
+import architect from './arquiteto-basico.json'
 import advanced from './avancado.json'
 import basic from './casos.json'
 import intermediate from './intermediario.json'
@@ -30,18 +31,20 @@ const active = new Set(['created', 'in_progress', 'paused', 'ready_for_review'])
 const api = createActivityPlayerApi('/api/bibliotecas')
 const titles = new Set(basic.map((c) => c.atividade))
 const catalogues = {
+  'arquiteto-basico': architect,
   'inventor-avancado': inventorAdvanced,
   'inventor-intermediario': inventorIntermediate,
   inventor,
   intermediario: intermediate,
   avancado: advanced,
 }
-function inventorCatalogue(cases: typeof basic) {
-  for (const catalogue of [inventor, inventorIntermediate, inventorAdvanced]) {
+function transferCatalogue(cases: typeof basic) {
+  for (const catalogue of [architect, inventor, inventorIntermediate, inventorAdvanced]) {
     if (cases === catalogue) return catalogue
   }
 }
 const levels = {
+  'arquiteto-basico': new Map(architect.map((c) => [c.id, c.atividade])),
   'inventor-avancado': new Map(inventorAdvanced.map((c) => [c.id, c.atividade])),
   'inventor-intermediario': new Map(inventorIntermediate.map((c) => [c.id, c.atividade])),
   inventor: new Map(inventor.map((c) => [c.id, c.atividade])),
@@ -50,6 +53,7 @@ const levels = {
 }
 export function constructorLevel(items: readonly Item[]) {
   for (const level of [
+    'arquiteto-basico',
     'inventor-avancado',
     'inventor-intermediario',
     'inventor',
@@ -135,23 +139,29 @@ export function answerState(view: View, input: Answer, cases = basic): State {
     case 'justification':
       return { kind: 'justification', answer }
     case 'pieces': {
-      if (inventorCatalogue(cases)) {
+      if (transferCatalogue(cases)) {
         const { challenge } = interaction.config
         if (challenge.tipo !== 'malha-espaco') throw Error()
+        // O tabuleiro numera as casas por coluna, depois por linha e por camada.
+        const width = 1 + Math.max(...challenge.alvo.map(([x]) => x))
+        const rows = 1 + Math.max(...challenge.alvo.map(([, y]) => y))
+        const layer = width * rows
         const poses = Object.fromEntries(
           challenge.pecas.map((piece, j) => {
             const cells = pieces[j]
             if (
               !cells ||
               cells.length !== piece.celulas.length ||
-              cells.some((k) => !Number.isInteger(k) || k < 0 || k >= 12)
+              cells.some((k) => !Number.isInteger(k) || k < 0 || k >= challenge.alvo.length)
             )
               throw Error()
             return [
               piece.id,
               poseDasCelulas(
                 piece,
-                cells.map((k) => [k % 3, Math.floor(k / 3) % 2, Math.floor(k / 6)] as const),
+                cells.map(
+                  (k) => [k % width, Math.floor(k / width) % rows, Math.floor(k / layer)] as const,
+                ),
                 false,
               ),
             ]
@@ -188,7 +198,7 @@ export function answerState(view: View, input: Answer, cases = basic): State {
       const labAnswer =
         cases === intermediate && input.id === 283 ? String(Number(answer) / 100) : answer
       const saved = prior?.state.kind === 'lab' ? prior.state : null
-      const catalogue = inventorCatalogue(cases)
+      const catalogue = transferCatalogue(cases)
       if (catalogue) {
         const transfer = catalogue[input.id]?.transferencia
         const initial = transfer ? config.transfer.initialState : config.initialState
@@ -387,7 +397,7 @@ export async function connect(library: string, items: readonly Item[], signal: A
     const state = answerState(view, input, cases)
     let labFeedback: string | undefined
     if (
-      (cases === inventorIntermediate || cases === inventorAdvanced) &&
+      (cases === architect || cases === inventorIntermediate || cases === inventorAdvanced) &&
       interaction.kind === 'lab' &&
       state.kind === 'lab'
     ) {
@@ -434,7 +444,7 @@ export async function connect(library: string, items: readonly Item[], signal: A
     }
     if (signal.aborted) throw Error()
     if (
-      inventorCatalogue(cases) &&
+      transferCatalogue(cases) &&
       prior?.result === 'passed' &&
       state.kind === 'numeric' &&
       prior.state.kind === 'numeric'
