@@ -50,10 +50,12 @@ export function SceneWorkshopHost({
   /** O editor do documento aberto (`null` ao fechar). É assim que o bloco de aula lê e salva. */
   onEditorChange?: (editor: SceneEditorStore | null) => void
 }) {
-  // A Faísca (16/12/2026) tem a oficina dela; o gate é a FAIXA, nunca o `creatorBandLayout` (que
-  // inclui o Explorador). O bloco de aula (`exitable === false`) segue na oficina de sempre: as
-  // conferências da aula contam com as ferramentas dela.
-  const faisca = useCreatorPresentation()?.band === 'faisca' && exitable
+  // A Faísca (16/12/2026) tem a oficina dela, e o Explorador (17/12/2026) a mesma oficina com
+  // `band="explorador"` (substitui no Explorador a montagem simplificada de 16/12). O gate é a
+  // FAIXA, comparada uma a uma, nunca o `creatorBandLayout`. O bloco de aula (`exitable === false`)
+  // segue na oficina de sempre: as conferências da aula contam com as ferramentas dela.
+  const band = useCreatorPresentation()?.band
+  const faisca = exitable && (band === 'faisca' || band === 'explorador') ? band : null
   const listen = useOptionalMoldaApp()?.adapter.renderPlatformListen
   const scope = useMemo(
     () => ({ store, persistence: createScenePersistence(store), active: false }),
@@ -186,6 +188,7 @@ export function SceneWorkshopHost({
       ) : current && faisca ? (
         <FaiscaSceneWorkshop
           key={current.id}
+          band={faisca}
           editor={current.editor}
           storage={current.editor.storage}
           recovery={current.editor.recovery}

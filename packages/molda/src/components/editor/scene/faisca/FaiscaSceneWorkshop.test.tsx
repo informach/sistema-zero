@@ -419,12 +419,17 @@ describe('Molda da Faísca: a oficina da prancha 3', () => {
 })
 
 describe('Molda da Faísca: quem escolhe a oficina é a faixa', () => {
-  for (const [band, faisca] of [
-    ['faisca', true],
-    ['explorador', false],
+  // O Explorador (17/12/2026) usa a mesma oficina com `band="explorador"`; o bloco de aula
+  // (`exitable={false}`) segue na oficina de sempre nas duas faixas, e as outras faixas também.
+  for (const [band, exitable, screenName] of [
+    ['faisca', true, 'faisca'],
+    ['explorador', true, 'explorador'],
+    ['faisca', false, 'comum'],
+    ['explorador', false, 'comum'],
+    ['construtor', true, 'comum'],
   ] as const) {
-    test(`${band}: ${faisca ? 'a oficina da Faísca' : 'a oficina de sempre'}`, async () => {
-      const db = await nativeDatabase({ name: `faisca-host-${band}` })
+    test(`${band}${exitable ? '' : ' no bloco de aula'}: oficina ${screenName}`, async () => {
+      const db = await nativeDatabase({ name: `faisca-host-${band}-${exitable}` })
       const probe = sceneViewportProbe()
       const source = createSceneProject({ kind: 'empty', name: 'Cena' })
       await createScenePersistence(db.store).save(source, null)
@@ -434,14 +439,20 @@ describe('Molda da Faísca: quem escolhe a oficina é a faixa', () => {
             store={db.store}
             initialId={source.id}
             viewportFactory={probe.factory}
+            exitable={exitable}
           />
         </CreatorPresentationProvider>,
       )
       try {
         await screen.findByRole('heading', { level: 1, name: source.name })
-        expect(document.querySelector('[data-mld-faisca]') !== null).toBe(faisca)
-        expect(screen.queryByRole('navigation', { name: copy.rail }) !== null).toBe(faisca)
-        expect(screen.queryByText('Salvar e exportar') !== null).toBe(!faisca)
+        expect(document.querySelector('[data-mld-faisca]') !== null).toBe(screenName === 'faisca')
+        expect(document.querySelector('[data-mld-explorador]') !== null).toBe(
+          screenName === 'explorador',
+        )
+        expect(screen.queryByRole('navigation', { name: copy.rail }) !== null).toBe(
+          screenName !== 'comum',
+        )
+        expect(screen.queryByText('Salvar e exportar') !== null).toBe(screenName === 'comum')
         // O JSON do documento não muda de formato: a Faísca grava o mesmo arquivo.
         expect(sceneToJson(source).formatVersion).toBe(2)
       } finally {

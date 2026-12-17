@@ -11,7 +11,7 @@ em `components/editor/scene/faisca/` (`FaiscaSceneWorkshop` + `FaiscaSceneBar`, 
 
 - **Gate:** o `SceneWorkshopHost` escolhe a oficina da Faísca com
   `useCreatorPresentation()?.band === 'faisca' && exitable`. NUNCA `creatorBandLayout` (inclui o
-  Explorador, que fica igual). O bloco de aula (`exitable === false`) segue na oficina de sempre.
+  Explorador, que desde 17/12/2026 usa esta oficina com `band="explorador"`, seção abaixo). O bloco de aula (`exitable === false`) segue na oficina de sempre.
   O `SceneWorkshop` montado direto (os testes de apresentação) não mudou.
 - **Mesmo motor:** `useSceneWorkshop(editor)` (um `run` = um desfazer) e `useSceneViewport`; só a
   casca é outra. A ferramenta fica sempre em `move`: tocar escolhe, arrastar a escolhida a leva.
@@ -82,6 +82,64 @@ em `components/editor/scene/faisca/` (`FaiscaSceneWorkshop` + `FaiscaSceneBar`, 
   desfazer e o gate Faísca × Explorador) e
   `gallery/GalleryScreen.faisca.test.tsx`. O `sceneViewportProbe` registra `turntable`,
   `movementStep` e `transformTool`.
+
+## ⭐ O Molda do Explorador (17/12/2026, prancha 3 do canvas do Explorador)
+
+Plano: `~/.claude/plans/cantinho-do-adulto-fica-quirky-peach.md` §2. É a MESMA oficina da Faísca
+parametrizada: `FaiscaSceneWorkshop band="explorador"` (nunca uma terceira cópia). A Faísca não
+mudou (o `band` padrão é `faisca`). Partes só do Explorador: `faisca/ExploradorSceneParts.tsx`
+(Mexer/Olhar, carta dos 3 jeitos, coluna da peça), `faisca/exploradorScene.ts` (puro) e
+`EXPLORADOR_SCENE_COPY` em `core/faiscaSceneCopy.ts`.
+
+- **Gate:** `SceneWorkshopHost` compara a faixa uma a uma: `exitable && (band === 'faisca' ||
+  band === 'explorador')`. No Explorador a tela nova SUBSTITUI a montagem simplificada de 16/12
+  (d90500a318); o bloco de aula (`exitable === false`) segue na oficina comum (com a de 16/12).
+  NUNCA `creatorBandLayout`. Raiz: `.mld-fx.mld-fx--explorador` + `data-mld-explorador`.
+- **Régua (CSS, `.mld-fx--explorador` no fim do `molda.css`):** toque 58 (grande 70), raio 18,
+  barra 84, trilho 120 (peça 96 × 78, ladrilho 40), coluna 300; os tokens `--fx-toque/-g/-raio` do
+  host vencem (são os mesmos do Explorador). Paleta da plataforma, teal do Molda #0E7C86/#095A61.
+- **Barra:** a da Faísca com o Refazer (`onRedo`; Ctrl+Shift+Z/Ctrl+Y).
+- **Trilho:** as 5 da Faísca + Rampa (`wedge`) e Anel (`torus`), pelo `addScenePrimitiveStacked`
+  (o arquivo já conhecia as duas formas). `faiscaPieceOf(doc, id, pieces)` só nomeia as peças da
+  faixa: na Faísca a rampa e o anel continuam "a peça". Peças nascem com cor do trilho (o cone
+  segue rosa, fora das 8).
+- **Mexer | Olhar** (alto do palco): Olhar mostra Mesa, Frente, Lado, Cima (+ Girar a mesa só na
+  Mesa). Mesa = `setTurntableStop(parada)`; Frente/Lado/Cima = `setView('front'|'right'|'top')`
+  COM a mesa presa ligada: o `SceneViewport` guarda `turntableView`, o `applyTurntable` enquadra a
+  vista reta da mesma mesa e o `makeOrbit` continua travado; `setTurntableStop` na MESMA parada
+  volta para a diagonal (antes era no-op). No Olhar as peças ficam paradas: o palco ignora o
+  toque, `transform.begin` devolve `false`, a seleção some do contorno, trilho e coluna
+  desligados (coluna com opacidade .45). Mexer volta para a Mesa parada. Sem órbita livre.
+- **Casas da mesa presa:** `casasDaMesa.ts` → `casaDaMesaPresa`/`nomeDaCasaPresa`/
+  `casasDaPecaNaMesaPresa` (casas de 2 de `turntableTable(...).half`; LETRA pela coluna x, A em −x,
+  NÚMERO pela fileira z, 1 em −z, como o tabuleiro do canvas). ⚠️ É outra grade da `nomeDaCasa`
+  (casas de 1, letra por z, do Construtor e da oficina comum). Na tela: `setGroundLabels(true)`
+  com a mesa ligada desenha `turntableCasaLabels` (`SceneGroundLabels.setTable`, `data-mesa`):
+  na diagonal letras na borda +z e números na −x (presos à mesa, giram com ela); de cima letras no
+  alto e números à esquerda; de frente/de lado nada. A Faísca pede `false`: nada muda.
+- **"Onde está":** `exploradorOnde(doc, ids)` = casas + peça + apoio pelo `sceneRestingPlace`
+  (`placement.ts`: limites de verdade, base no chão, peças logo embaixo). Cabeçalho "Na casa B3,
+  no chão" / "Nas casas A3 a C3, em cima dos blocos"; tocar numa peça faz o Zappy dizer "O bloco
+  está na casa C3, no chão.".
+- **Coluna (Mover | Tamanho | Girar):** Mover = setas de uma casa (`faiscaArrowDelta(stop)`,
+  relativas à vista como na Faísca) + a casa no meio, `settleSceneNodes` no MESMO comando; frase
+  "Foi para a casa B3, em cima do bloco." / "... e desceu até o chão.". Tamanho = Maior/Menor
+  (`scaleSceneNodesOnBase` ×1,25) e `stretchSceneNodes(doc, ids, eixo, comprimento)` (ponta menor
+  parada): comprida/curta no eixo do chão mais longo (x no empate), uma casa por vez
+  (`exploradorLonger/Shorter`); grossa/fina na altura ×1,25. Girar = ¼ para cá/lá (Y ±90) e
+  Deitar/Levantar (X ±90), assentados. Copiar (`duplicateSceneNodesSettled`, frase com a casa),
+  Tirar e 8 cores. Cada ação = UM `run` = um desfazer.
+- **Ver de 3 jeitos:** `exploradorThumbnails(doc)` (puro, sem GPU) desenha frente (x, y), lado
+  (a vista `right`: −z para a direita) e cima (x, z para baixo) pelos limites de verdade de cada
+  peça (`scenePieceBounds`); bola = elipse, resto = retângulo; ordem de pintor por vista.
+- **Galeria:** no Explorador também saem "Importar projeto" e "Baixar tudo" (`adultFiles`).
+- **Testes:** `faisca/ExploradorSceneWorkshop.test.tsx` (barra/trilho, Mexer/Olhar travando,
+  vistas no probe, 3 jeitos, Mover assentando, Tamanho, Girar, cópia/cores, um desfazer cada),
+  `faisca/exploradorScene.test.ts` (casas, onde está, passos, miniaturas, frases), o gate em
+  `FaiscaSceneWorkshop.test.tsx` (inclui o bloco de aula do Explorador na oficina comum),
+  `viewport/SceneViewport.turntable.test.ts` e `SceneGroundLabels.test.ts` (vistas retas na mesa
+  presa e as casas), `gallery/GalleryScreen.faisca.test.tsx`. O `sceneViewportProbe` registra
+  também `views` e `groundLabels`.
 
 ## Virada, lote V6 (07/12/2026)
 

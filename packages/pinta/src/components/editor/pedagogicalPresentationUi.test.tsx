@@ -34,11 +34,11 @@ test('mapa adapta a faixa automaticamente e conserva a expansão durante a ediç
   expect(screen.getByLabelText('Opções do mapa').textContent).toBe('advanced')
 })
 
-// O vetor da Faísca abre no editor próprio da faixa (16/12/2026), sem "Mais ferramentas": o
-// vetor segue coberto pelo Explorador, que mantém a caixa de sempre.
+// O vetor da Faísca (16/12/2026) e o do Explorador (17/12/2026) abrem no editor próprio da
+// faixa, sem "Mais ferramentas": o vetor segue coberto pelo Construtor, que mantém a caixa.
 for (const [kind, band] of [
   ['pixel', 'faisca'],
-  ['vector', 'explorador'],
+  ['vector', 'construtor'],
 ] as const) {
   test(`${kind}: descobrir e recolher preserva o instrumento escolhido e o documento`, async () => {
     const asset =

@@ -40,25 +40,40 @@ test('Faísca com o editor aberto tira o menu do Kids e devolve ao fechar', () =
   expect(marcado()).toBe(false)
 })
 
-test('a galeria da Faísca e as outras faixas seguem com o menu', () => {
+test('o Explorador com o editor aberto também fica em tela cheia', () => {
+  const tela = montar('explorador', true)
+  expect(marcado()).toBe(true)
+  tela.trocar('explorador', false)
+  expect(marcado()).toBe(false)
+  tela.desmontar()
+  expect(marcado()).toBe(false)
+})
+
+test('a galeria e as outras faixas seguem com o menu', () => {
   const galeria = montar('faisca', false)
   expect(marcado()).toBe(false)
   galeria.desmontar()
-  const explorador = montar('explorador', true)
+  const galeriaExplorador = montar('explorador', false)
   expect(marcado()).toBe(false)
-  explorador.desmontar()
+  galeriaExplorador.desmontar()
+  const construtor = montar('construtor', true)
+  expect(marcado()).toBe(false)
+  construtor.desmontar()
   const semFaixa = montar(null, true)
   expect(marcado()).toBe(false)
   semFaixa.desmontar()
 })
 
-test('o "Me ajuda" só existe na Faísca e leva à ajuda do Kids', () => {
+test('o "Me ajuda" existe na Faísca e no Explorador e leva à ajuda do Kids', () => {
   const faisca = montar('faisca', false)
   expect(faisca.vistos.at(-1)?.askHelp).toEqual({ href: '/como-fazer', label: 'Me ajuda' })
   const primeiro = faisca.vistos.at(-1)?.askHelp
   faisca.trocar('faisca', true)
   expect(faisca.vistos.at(-1)?.askHelp === primeiro).toBe(true)
   faisca.desmontar()
+  const explorador = montar('explorador', true)
+  expect(explorador.vistos.at(-1)?.askHelp).toEqual({ href: '/como-fazer', label: 'Me ajuda' })
+  explorador.desmontar()
   const construtor = montar('construtor', true)
   expect(construtor.vistos.at(-1)?.askHelp).toBeNull()
   construtor.desmontar()

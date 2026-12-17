@@ -188,6 +188,16 @@ autorizações (`upstreamError`: 404 "Estas autorizações não estão disponív
   "Parar", "Carregando…") fica `sr-only`, então o nome acessível não muda e os testes que acham o
   botão por `{ name: 'Ouvir' }` seguem valendo. Usado no Início da Faísca (canvas de 15/12/2026).
 
+## Pinta e Molda com tela própria: Faísca e Explorador (16–17/12/2026)
+
+- `components/creator/faisca-tool-host.ts`: `useFaiscaToolHost(band, editorOpen)` dá o "Me ajuda"
+  da barra (`askHelp`, rótulo de `kidsPlatformPresentation`) e a tela cheia
+  (`html[data-faisca-tela-cheia]`, regra no `faisca.css` do Kids) com o editor aberto. Vale para
+  `faisca` e `explorador` (comparação explícita da faixa; a galeria segue com o menu).
+  `quietGuardianInbox` é a caixa dos arquivos do responsável (aba "Criações" do Família), para
+  todas as faixas.
+- As telas em si moram no `pinta` e no `molda` (seções "Faísca" e "Explorador" dos CLAUDE.md de lá).
+
 ## Pensa Faísca → Estúdio: "Fazer no Estúdio" (15/12/2026)
 
 - `lib/pensa-idea.ts`: `pensaIdeaStudioPath(boardId)` (`/estudio?projeto=ideia-<hex>&ideia=<quadro>`),

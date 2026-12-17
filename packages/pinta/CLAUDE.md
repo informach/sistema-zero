@@ -1,11 +1,65 @@
 # CLAUDE.md — @sistemazero/pinta
 
+## O Pinta do Explorador (17/12/2026, prancha 2 do canvas do Explorador)
+
+Plano: `~/.claude/plans/cantinho-do-adulto-fica-quirky-peach.md` (§1). O vetor do Explorador
+(7–8) abre no MESMO `FaiscaVectorEditor`, com `band="explorador"` (nunca uma terceira cópia). O
+`EditorScreen` escolhe a faixa EXATA (`faixaDoEditor`): `faisca` sempre, `explorador` só fora da
+aula (`!lesson`). ⚠️ O bloco de aula do Explorador segue no editor comum (a montagem simplificada
+de 16/12, testada pelo `PintaLesson` em `faiscaVector.test.tsx`). Nunca `creatorBandLayout`.
+
+- **Régua**: `.pin-faisca--explorador` no fim do `pinta.css` (toque 58, raio 18, relevo 5 pelos
+  `--fx-*` da faixa; trilho 120, instrumento 96 x 78, ladrilho 40, carta numa faixa de 100, coluna
+  280, rótulos 13–15 px em `.pin-faisca-rotulo`). A Faísca não muda.
+- **Barra**: a da Faísca mais **Refazer** (`redo`/`canRedo`).
+- **Trilho** (`EXPLORADOR_TOOLS`, `exploradorToolFor`): Lápis `brush`, Linha `line`, Formas,
+  Balde `fill`, Escolher `select`, Apagar `eraser`. Sem Peças. `toolsDaFaixa`/`trilhoToolFor`
+  escolhem pela faixa; `TrilhoTool` é a união dos dois trilhos.
+- **Cartas** (`CartaDoExplorador`): grossura 4/8/16 com rótulo (Lápis, Linha, Apagar); Formas =
+  Quadrado, Bola, Triângulo, Estrela, Coração + Cheia/Contorno (a forma escolhida entra ONDE a
+  criança toca: `onPointerDownCapture` na `.pin-faisca-folha` pega o toque antes do palco, centra
+  a forma no dedo, um commit, e o trilho vai para o Escolher); Escolher = Copiar, Maior, Menor,
+  **Girar (90° por toque, `rotateShapesAround` no pivô da seleção)**, Espelhar (`flipSelected('h')`),
+  Na frente, Atrás, Tirar, todos com rótulo.
+- ⭐ **Partes sem formato novo** (`partes.ts`, `ExploradorPartes.tsx`): o vetor NÃO tem camadas
+  (o painel Camadas é uma linha por forma). A parte é o GRUPO `parte-<ceu|chao|personagem|coisa|
+  detalhe>`: viaja no arquivo, tocar numa forma escolhe a parte inteira, e o olho é o `hidden`
+  (some de todo export, como a camada escondida do pixel; mostrar TIRA a chave). Até 4, nomes
+  prontos (sem digitar). A parte escolhida recebe as formas NOVAS pelo
+  `VectorEditorScope.setNewShapesGroupId` → `groupNewShapes` no `commitShapes` (mesmo commit, sem
+  desfazer a mais; formas que já têm grupo, como a cópia de outra parte, ficam no grupo delas).
+  Uma cópia de parte nasce num grupo novo (fora das Partes), então "Tirar" tira só a cópia.
+- **Quadros** (`ExploradorQuadros.tsx`): só no `vector-sprite`. Até 4; "Novo quadro" =
+  `duplicateFrame` do quadro de agora. "Papel de seda" = o `onion` da sessão (nasce ligado), a 28%
+  no palco da faixa (`VectorStage` com `layout="faisca"`, `data-pin-onion`), nunca no documento.
+  "Ver mexer" = `ExploradorTocador` por cima da folha com o `useAnimationPlayer`; com "menos
+  movimento" (apoio `supports.reducedMotion` ou `prefers-reduced-motion`) cada toque mostra o
+  quadro seguinte.
+- **Coluna**: as 12 cores (com a legenda "Cores"), as Partes e o Zappy compacto
+  (`FaiscaZappyFala compacto`: 54 px, o Ouvir redondo do aparelho ou o `renderPlatformListen`).
+- **Frases**: `COPY.explorador` (as do canvas; o "gato" do exemplo virou "o primeiro desenho").
+  Uma ação, parte ou quadro põe um `recado` por cima da frase do instrumento; trocar de
+  instrumento volta para a dele. A Faísca nunca usa o `recado`.
+- **Galeria do Explorador**: `semArquivos` (Faísca ou Explorador) tira Trazer foto, Trazer de
+  volta, Trazer mapa, Baixar tudo e Selecionar. O `guardianInbox` vale em toda faixa.
+- ⚠️ **Gerado**: o `export/phaser/regionPlayer.generated.ts` embute o `COPY` inteiro; mexer no
+  `copy.ts` pede `bun packages/pinta/scripts/generate-region-phaser.ts` com o Bun do CI (1.3.11)
+  ou o `check:region-phaser` reprova.
+
+Testes: `editor/faisca/exploradorEditorUi.test.tsx` (barra e Refazer, trilho, cartas, frases,
+Linha, forma no toque e Contorno, Girar 90°, Espelhar, Partes com limite/nomes/olho/grupo,
+Quadros com limite/papel de seda/Ver mexer/menos movimento, Faísca sem mudança, aula do
+Explorador no editor comum, galeria, `partes.ts`). Ajustados: `faiscaEditorUi.test.tsx` (o
+Explorador agora abre aqui), `faiscaVector.test.tsx` (a montagem de 16/12 testada na aula; a caixa
+sem Borracha/Balde no Construtor) e `pedagogicalPresentationUi.test.tsx` (o vetor no Construtor).
+
 ## O Pinta da Faísca (16/12/2026, prancha 2 do canvas aprovado)
 
 Plano: `~/.claude/plans/cantinho-do-adulto-fica-quirky-peach.md` (§2). O desenho VETORIAL da Faísca
 abre no `FaiscaVectorEditor` (`components/editor/faisca/`). O `EditorScreen` o escolhe com
 `presentation.band === 'faisca'` e o asset vetorial (nem regional nem projetado). ⚠️ Nunca
-`creatorBandLayout`: ele inclui o Explorador, que fica como era. Pixel e mapa seguem no editor comum.
+`creatorBandLayout`: ele inclui o Explorador, que desde 17/12 tem a seção própria acima (o mesmo
+editor com `band="explorador"`). Pixel e mapa seguem no editor comum.
 
 - **Por baixo é o mesmo editor**: `VectorEditorScope` + `VectorStage layout="faisca"`. O palco fica
   sem réguas, sem o `VectorPaperPicker` (folha branca), sem a barra flutuante da seleção e com

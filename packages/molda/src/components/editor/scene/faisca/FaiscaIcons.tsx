@@ -131,6 +131,50 @@ export const FaiscaIcon = {
       <path d="M9 7V4h6v3" />
     </Line>
   ),
+  // O Explorador (17/12/2026, canvas do Explorador): Refazer, Mexer, Olhar, Ver de 3 jeitos e
+  // os desenhos dos três jeitos de mexer.
+  redo: () => (
+    <Line size={32} width={2.6}>
+      <path d="m15 14 5-5-5-5" />
+      <path d="M20 9H9a5 5 0 0 0 0 10h3" />
+    </Line>
+  ),
+  hand: () => (
+    <Line size={22} width={2.4}>
+      <path d="M9 11V5a2 2 0 0 1 4 0v6" />
+      <path d="M13 10a2 2 0 0 1 4 0v2" />
+      <path d="M17 11a2 2 0 0 1 4 0v3a7 7 0 0 1-7 7h-2a7 7 0 0 1-6-3.4L3.5 14a2 2 0 0 1 3.3-2.2L9 14" />
+    </Line>
+  ),
+  eye: () => (
+    <Line size={22} width={2.4}>
+      <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z" />
+      <circle cx="12" cy="12" r="3" />
+    </Line>
+  ),
+  three: () => (
+    <Line size={22} width={2.4}>
+      <rect x="2" y="7" width="6" height="10" rx="1.5" />
+      <rect x="9" y="7" width="6" height="10" rx="1.5" />
+      <rect x="16" y="7" width="6" height="10" rx="1.5" />
+    </Line>
+  ),
+  moveWay: () => (
+    <Line size={22} width={2.4}>
+      <path d="M12 3v18M3 12h18M9 6l3-3 3 3M9 18l3 3 3-3M6 9l-3 3 3 3M18 9l3 3-3 3" />
+    </Line>
+  ),
+  sizeWay: () => (
+    <Line size={22} width={2.4}>
+      <path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7" />
+    </Line>
+  ),
+  turnWay: () => (
+    <Line size={22} width={2.4}>
+      <path d="M20 12a8 8 0 1 1-2.3-5.6" />
+      <path d="M20 4v5h-5" />
+    </Line>
+  ),
   /** O cubo com a bolinha amarela da miniatura da barra. */
   model: () => (
     <svg width="40" height="40" viewBox="0 0 24 24" aria-hidden="true">
@@ -142,9 +186,15 @@ export const FaiscaIcon = {
   ),
 }
 
-/** O desenho do ladrilho de cada peça do trilho (34 px, cheio). */
-export function FaiscaPieceDrawing({ piece }: { piece: FaiscaPieceId }): JSX.Element {
-  const common = { width: 34, height: 34, viewBox: '0 0 24 24' } as const
+/** O desenho do ladrilho de cada peça do trilho (34 px na Faísca, 24 no Explorador; cheio). */
+export function FaiscaPieceDrawing({
+  piece,
+  size = 34,
+}: {
+  piece: FaiscaPieceId
+  size?: number
+}): JSX.Element {
+  const common = { width: size, height: size, viewBox: '0 0 24 24' } as const
   switch (piece) {
     case 'bloco':
       return (
@@ -180,6 +230,22 @@ export function FaiscaPieceDrawing({ piece }: { piece: FaiscaPieceId }): JSX.Ele
         <svg {...common} aria-hidden="true">
           <path d="M2 18 8 6l6 12z" fill="#0F1A33" fillOpacity=".85" />
           <path d="M8 6h9l6 12h-9z" fill="#0F1A33" fillOpacity=".45" />
+        </svg>
+      )
+    case 'rampa':
+      return (
+        <svg {...common} aria-hidden="true">
+          <path d="M3 19h18V7z" fill="#fff" />
+        </svg>
+      )
+    case 'anel':
+      return (
+        <svg {...common} aria-hidden="true">
+          <path
+            d="M12 4a8 8 0 1 0 0 16 8 8 0 1 0 0-16z M12 9a3 3 0 1 1 0 6 3 3 0 1 1 0-6z"
+            fill="#fff"
+            fillRule="evenodd"
+          />
         </svg>
       )
   }

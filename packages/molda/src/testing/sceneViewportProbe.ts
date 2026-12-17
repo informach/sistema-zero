@@ -1,5 +1,6 @@
 import type { MoldaSceneDocument } from '../scene/document'
 import type { SceneViewportCallbacks, SceneViewportFactory } from '../viewport/sceneViewportTypes'
+import type { CameraView } from '../viewport/types'
 import type { SceneTurntableStop } from '../viewport/viewportCamera'
 
 /** Complete non-GPU port. Integration tests observe document/lifecycle output, not pixels. */
@@ -13,6 +14,10 @@ export function sceneViewportProbe() {
     /** O último passo de mover pedido (`setMovementStep`). */
     movementStep: number | null
     transformTool: string | null
+    /** Cada vista pedida (`setView`), em ordem: o Olhar do Explorador. */
+    views: CameraView[]
+    /** O último pedido das casas da mesa (`setGroundLabels`); `null` = nunca pedido. */
+    groundLabels: boolean | null
   }> = []
   const factory: SceneViewportFactory = (_canvas, callbacks) => {
     const state: (typeof ports)[number] = {
@@ -22,6 +27,8 @@ export function sceneViewportProbe() {
       turntable: [],
       movementStep: null,
       transformTool: null,
+      views: [],
+      groundLabels: null,
     }
     ports.push(state)
     return {
@@ -31,7 +38,12 @@ export function sceneViewportProbe() {
       },
       setSelection: () => {},
       setIsolation: () => {},
-      setView: () => {},
+      setView: (view) => {
+        state.views.push(view)
+      },
+      setGroundLabels: (visible) => {
+        state.groundLabels = visible
+      },
       frame: () => {},
       setTurntableStop: (stop) => {
         state.turntable.push(stop)

@@ -1668,3 +1668,431 @@
     grid-template-columns: repeat(6, minmax(0, 1fr));
   }
 }
+
+/* ── O PINTA DO EXPLORADOR (17/12/2026, prancha 2 do canvas do Explorador) ──────────────────────
+   O mesmo `FaiscaVectorEditor` com `band="explorador"` e este modificador. A régua do canvas a
+   1280 x 800: barra de 84 px; botões de 58 (raio 18, degrau de 5); trilho de 120 com
+   instrumentos de 96 x 78 e ladrilho de 40; a carta numa faixa de 100 px; coluna de 280 com as
+   12 cores de 58, as Partes e o Zappy compacto; a faixa dos Quadros embaixo da folha. Os tokens
+   da faixa (`--fx-toque`, `--fx-raio`, `--fx-relevo`, postos pelo host no <html> com
+   `data-band="explorador"`) mandam; fora dele valem os números do canvas. */
+[data-pinta-theme] .pin-faisca--explorador {
+  --pfx-toque: var(--fx-toque, 3.625rem);
+  --pfx-raio: var(--fx-raio, 1.125rem);
+  --pfx-relevo: var(--fx-relevo, 5px);
+  --pfx-rotulo: #46536e;
+}
+[data-pinta-theme] .pin-faisca--explorador .pin-faisca-barra {
+  gap: 0.875rem;
+  min-height: 5.25rem;
+  padding: 0 1.25rem;
+}
+[data-pinta-theme] .pin-faisca--explorador .pin-faisca-miniatura {
+  width: 3.25rem;
+  height: 3.25rem;
+  border-radius: 0.875rem;
+}
+[data-pinta-theme] .pin-faisca--explorador .pin-faisca-nome__texto {
+  font-size: 1.375rem;
+}
+[data-pinta-theme] .pin-faisca--explorador .pin-faisca-selo {
+  padding: 2px 10px;
+  font-size: 0.875rem;
+}
+[data-pinta-theme] .pin-faisca--explorador .pin-faisca-ib > svg {
+  max-width: 1.75rem;
+  max-height: 1.75rem;
+}
+[data-pinta-theme] .pin-faisca--explorador .pin-faisca-divisoria {
+  height: 2.75rem;
+  margin: 0 0.125rem;
+}
+[data-pinta-theme] .pin-faisca--explorador .pin-faisca-ajuda {
+  gap: 0.5rem;
+  padding: 0 1.25rem;
+  font-size: 1.1875rem;
+  box-shadow: 0 var(--pfx-relevo) 0 #b98100;
+}
+[data-pinta-theme] .pin-faisca--explorador .pin-faisca-pronto {
+  gap: 0.5rem;
+  padding: 0 1.375rem;
+  font-size: 1.25rem;
+  box-shadow: 0 var(--pfx-relevo) 0 #005639;
+}
+[data-pinta-theme] .pin-faisca--explorador :is(.pin-faisca-ajuda, .pin-faisca-pronto) > svg {
+  width: 1.5rem;
+  height: 1.5rem;
+}
+
+/* O trilho de 120 px. */
+[data-pinta-theme] .pin-faisca--explorador .pin-faisca-trilho {
+  gap: 0.5625rem;
+  width: 7.5rem;
+  padding: 0.875rem 0;
+}
+[data-pinta-theme] .pin-faisca--explorador .pin-faisca-inst {
+  gap: 0.25rem;
+  width: 6rem;
+  min-height: 4.875rem;
+  border-radius: 1.25rem;
+  font-size: 0.9375rem;
+}
+[data-pinta-theme] .pin-faisca--explorador .pin-faisca-lad {
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 0.8125rem;
+}
+[data-pinta-theme] .pin-faisca--explorador .pin-faisca-lad > svg {
+  width: 1.5rem;
+  height: 1.5rem;
+}
+
+/* O centro: a carta (faixa de 100 px), a folha e os Quadros. */
+[data-pinta-theme] .pin-faisca--explorador .pin-faisca-centro {
+  gap: 0.75rem;
+  padding: 0.875rem 1.25rem 0.875rem;
+}
+[data-pinta-theme] .pin-faisca--explorador .pin-faisca-opcoes {
+  height: 6.25rem;
+}
+[data-pinta-theme] .pin-faisca--explorador .pin-faisca-carta {
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.625rem 0.875rem;
+  border-radius: 1.25rem;
+}
+[data-pinta-theme] .pin-faisca--explorador .pin-faisca-carta--mexer {
+  gap: 0.625rem;
+  padding: 0.5rem 0.875rem 0.375rem;
+}
+[data-pinta-theme] .pin-faisca--explorador .pin-faisca-carta .pin-faisca-divisoria {
+  height: 2.875rem;
+}
+[data-pinta-theme] .pin-faisca--explorador .pin-faisca-ctx {
+  gap: 0.3125rem;
+  font-size: 0.875rem;
+}
+[data-pinta-theme] .pin-faisca--explorador .pin-faisca-ctx .pin-faisca-ib > svg {
+  max-width: 1.875rem;
+  max-height: 1.875rem;
+}
+/* O rótulo das seções (Grossura, Cores, Partes): pequeno, em caixa alta. */
+[data-pinta-theme] .pin-faisca-rotulo {
+  margin: 0;
+  padding: 0;
+  color: var(--pfx-rotulo, #46536e);
+  font-size: 0.8125rem;
+  font-weight: 900;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+[data-pinta-theme] .pin-faisca--explorador .pin-paper {
+  border-radius: 1.125rem;
+}
+/* A folha: o palco e, por cima, o "Ver mexer" tocando. */
+[data-pinta-theme] .pin-faisca-folha {
+  position: relative;
+  display: flex;
+  min-height: 0;
+  flex: 1;
+  flex-direction: column;
+}
+[data-pinta-theme] .pin-faisca-tocador {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  display: grid;
+  place-items: center;
+  padding: 0.5rem;
+  background: var(--pfx-fundo);
+}
+[data-pinta-theme] .pin-faisca-tocador__svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: 1.125rem;
+  background: #fff;
+  box-shadow:
+    0 0 0 2px var(--pfx-linha),
+    0 10px 30px rgb(15 26 51 / 0.1);
+}
+
+/* A faixa dos Quadros (só no personagem). */
+[data-pinta-theme] .pin-faisca-quadros {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.625rem 0.875rem;
+  overflow-x: auto;
+  border-radius: 1.25rem;
+  background: #fff;
+  box-shadow: var(--pfx-botao);
+}
+[data-pinta-theme] .pin-faisca-quadros__titulo {
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  width: 3.625rem;
+  color: var(--pfx-rotulo, #46536e);
+  font-size: 0.8125rem;
+  font-weight: 900;
+}
+[data-pinta-theme] .pin-faisca-quadros__titulo > svg {
+  color: #6d3bf5;
+}
+[data-pinta-theme] .pin-faisca-quadro {
+  position: relative;
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 5.5rem;
+  height: 3.4375rem;
+  padding: 0;
+  overflow: hidden;
+  border: 0;
+  border-radius: 0.75rem;
+  background: #fff;
+  line-height: 0;
+  box-shadow: 0 0 0 2px var(--pfx-linha);
+}
+[data-pinta-theme] .pin-faisca-quadro[aria-pressed="true"] {
+  box-shadow:
+    0 0 0 3px #6d3bf5,
+    0 4px 0 3px #4a1fc4;
+}
+[data-pinta-theme] .pin-faisca-quadro__svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+[data-pinta-theme] .pin-faisca-quadro__numero {
+  position: absolute;
+  top: 4px;
+  left: 4px;
+  min-width: 1.25rem;
+  height: 1.25rem;
+  border-radius: 0.625rem;
+  background: #fff;
+  color: var(--pfx-tinta);
+  font-size: 0.75rem;
+  font-weight: 900;
+  line-height: 1.25rem;
+  text-align: center;
+  box-shadow: 0 0 0 1.5px var(--pfx-linha);
+}
+[data-pinta-theme] .pin-faisca-quadro--novo {
+  border: 3px dashed var(--pfx-degrau);
+  background: transparent;
+  color: var(--pfx-rotulo, #46536e);
+  box-shadow: none;
+}
+[data-pinta-theme] .pin-faisca-seda {
+  display: inline-flex;
+  flex: none;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  padding: 0.375rem 0.625rem;
+  border: 0;
+  border-radius: 0.875rem;
+  background: #fff;
+  color: var(--pfx-rotulo, #46536e);
+  font-size: 0.8125rem;
+  font-weight: 900;
+  box-shadow: 0 0 0 2px var(--pfx-linha);
+}
+[data-pinta-theme] .pin-faisca-seda[aria-pressed="true"] {
+  background: #e5e0f7;
+  color: #4a1fc4;
+}
+[data-pinta-theme] .pin-faisca-mexer {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: var(--pfx-toque);
+  padding: 0 1.125rem;
+  border: 0;
+  border-radius: var(--pfx-raio);
+  background: #1b5cf3;
+  color: #fff;
+  font-size: 1.125rem;
+  font-weight: 900;
+  box-shadow: 0 var(--pfx-relevo) 0 #1343b8;
+}
+
+/* A coluna de 280: as cores, as Partes e o Zappy compacto. */
+[data-pinta-theme] .pin-faisca--explorador .pin-faisca-lado {
+  gap: 0.875rem;
+  width: 17.5rem;
+  padding: 1.125rem 1.25rem;
+}
+[data-pinta-theme] .pin-faisca--explorador .pin-faisca-cores > legend {
+  margin-bottom: 0.5rem;
+}
+[data-pinta-theme] .pin-faisca-partes {
+  display: flex;
+  flex-direction: column;
+  gap: 0.375rem;
+}
+[data-pinta-theme] .pin-faisca-partes > .pin-faisca-rotulo {
+  margin-top: 0.25rem;
+  margin-bottom: 0.125rem;
+}
+[data-pinta-theme] .pin-faisca-partes__lista {
+  display: flex;
+  flex-direction: column;
+  gap: 0.375rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+[data-pinta-theme] .pin-faisca-parte {
+  display: flex;
+  align-items: center;
+  gap: 0.375rem;
+  padding: 4px 6px 4px 4px;
+  border-radius: 0.875rem;
+  background: #fff;
+  box-shadow: inset 0 0 0 2px #eff3f9;
+}
+[data-pinta-theme] .pin-faisca-parte[data-ativa] {
+  background: #e5e0f7;
+  box-shadow: inset 0 0 0 2px #6d3bf5;
+}
+[data-pinta-theme] .pin-faisca-parte__nome {
+  display: flex;
+  min-width: 0;
+  min-height: 2.75rem;
+  flex: 1;
+  align-items: center;
+  gap: 0.625rem;
+  padding: 0 0.5rem;
+  border: 0;
+  border-radius: 0.625rem;
+  background: transparent;
+  color: var(--pfx-tinta);
+  font-size: 1rem;
+  text-align: left;
+}
+[data-pinta-theme] .pin-faisca-figura {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 1.375rem;
+  height: 1.375rem;
+  border-radius: 7px;
+  box-shadow: inset 0 0 0 1.5px rgb(15 26 51 / 0.18);
+}
+[data-pinta-theme] .pin-faisca-parte__olho {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.375rem;
+  padding: 0;
+  border: 0;
+  border-radius: 0.75rem;
+  background: #fff;
+  color: var(--pfx-tinta);
+  box-shadow: 0 0 0 1.5px var(--pfx-linha);
+}
+[data-pinta-theme] .pin-faisca-parte__olho[aria-pressed="false"] {
+  color: var(--pfx-degrau);
+}
+[data-pinta-theme] .pin-faisca-nova-parte {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.375rem;
+  min-height: 2.75rem;
+  border: 3px dashed var(--pfx-degrau);
+  border-radius: 0.875rem;
+  background: transparent;
+  color: var(--pfx-rotulo, #46536e);
+  font-size: 0.9375rem;
+  font-weight: 900;
+}
+[data-pinta-theme] .pin-faisca-nomes {
+  display: flex;
+  min-width: 0;
+  flex-wrap: wrap;
+  gap: 0.375rem;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+[data-pinta-theme] .pin-faisca-nome-parte {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  min-height: 2.75rem;
+  padding: 0 0.75rem 0 0.375rem;
+  border: 0;
+  border-radius: 999px;
+  background: #fff;
+  color: var(--pfx-tinta);
+  font-size: 0.9375rem;
+  font-weight: 800;
+  box-shadow: 0 0 0 2px var(--pfx-linha);
+}
+[data-pinta-theme] .pin-faisca-zappy--compacto {
+  flex-direction: row;
+  align-items: center;
+  gap: 0.25rem;
+}
+[data-pinta-theme] .pin-faisca-zappy--compacto > img {
+  flex: none;
+  width: 3.375rem;
+  height: 3.375rem;
+}
+[data-pinta-theme] .pin-faisca-zappy--compacto .pin-faisca-balao {
+  flex: 1;
+  flex-direction: row;
+  align-items: center;
+  align-self: auto;
+  gap: 0.625rem;
+  padding: 0.625rem 0.625rem 0.625rem 1rem;
+  border-radius: 1.25rem;
+  box-shadow:
+    0 0 0 2px var(--pfx-linha),
+    0 4px 0 2px var(--pfx-degrau);
+}
+[data-pinta-theme] .pin-faisca-zappy--compacto .pin-faisca-balao::before {
+  top: 50%;
+  left: -11px;
+  width: 20px;
+  height: 20px;
+  margin-top: -10px;
+  box-shadow: -2px 2px 0 0 var(--pfx-linha);
+}
+[data-pinta-theme] .pin-faisca-zappy--compacto .pin-faisca-balao > p {
+  flex: 1;
+  font-size: 0.9375rem;
+}
+[data-pinta-theme] .pin-faisca-ouvir--redondo {
+  display: inline-grid;
+  flex: none;
+  place-items: center;
+  width: 2.875rem;
+  min-height: 2.875rem;
+  height: 2.875rem;
+  padding: 0;
+  border-radius: 50%;
+}
+[data-pinta-theme] .pin-faisca-ouvir--redondo > svg {
+  width: 1.25rem;
+  height: 1.25rem;
+}
+
+@media (max-width: 64rem) {
+  [data-pinta-theme] .pin-faisca--explorador .pin-faisca-lado {
+    width: 14rem;
+  }
+  [data-pinta-theme] .pin-faisca--explorador .pin-faisca-opcoes {
+    min-height: 6.25rem;
+  }
+}

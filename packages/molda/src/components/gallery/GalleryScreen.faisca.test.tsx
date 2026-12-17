@@ -33,11 +33,24 @@ test('Faísca: a galeria não tem "Importar projeto" nem "Baixar tudo" (é do re
   expect(screen.queryByRole('button', { name: COPY.gallery.downloadAll }) === null).toBe(true)
 })
 
-test('Explorador: os dois continuam como antes', async () => {
+test('Explorador (17/12/2026): também sem "Importar projeto" e "Baixar tudo"', async () => {
   render(
     <MoldaApp
       persistence={createMemoryPersistence([makeModel()])}
       adapter={{ presentation: creatorPedagogicalPresentation('molda', 'explorador') }}
+    />,
+  )
+  const grid = await screen.findByRole('list', { name: COPY.a11y.galleryGrid })
+  await waitFor(() => expect(creations(grid)).toHaveLength(1))
+  expect(screen.queryByRole('button', { name: COPY.gallery.importJson }) === null).toBe(true)
+  expect(screen.queryByRole('button', { name: COPY.gallery.downloadAll }) === null).toBe(true)
+})
+
+test('Construtor: os dois continuam como antes', async () => {
+  render(
+    <MoldaApp
+      persistence={createMemoryPersistence([makeModel()])}
+      adapter={{ presentation: creatorPedagogicalPresentation('molda', 'construtor') }}
     />,
   )
   const grid = await screen.findByRole('list', { name: COPY.a11y.galleryGrid })

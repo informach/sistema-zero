@@ -195,6 +195,10 @@ export function GalleryScreen(): JSX.Element {
   // "Novo desenho", Construtor na tabela de projetos. `null` = a galeria de sempre.
   const bandVisual = useCreatorGalleryBand()
   const faisca = bandVisual === 'faisca'
+  // Faísca (16/12/2026) e Explorador (17/12/2026): trazer e baixar arquivo moram na área do
+  // responsável (aba "Criações" no Família). Sem Trazer foto, Trazer de volta, Trazer mapa,
+  // Baixar tudo e Selecionar. A caixa do responsável (`guardianInbox`) vale em toda faixa.
+  const semArquivos = faisca || bandVisual === 'explorador'
   // As 7 faixas (C3, 12/12/2026): do Arquiteto em diante um só começo (o "Criar novo" do
   // cabeçalho), o portfólio do Visionário e a tabela do Realizador. Sem faixa, a de sempre.
   const look = useCreatorGalleryLook()
@@ -841,9 +845,9 @@ export function GalleryScreen(): JSX.Element {
                       event.target.value = ''
                     }}
                   />
-                  {/* Na Faísca não há "Trazer foto" (16/12/2026): trazer arquivo é coisa do
+                  {/* Na Faísca e no Explorador não há "Trazer foto": trazer arquivo é coisa do
                       responsável, na área dele (aba "Criações" no Família). */}
-                  {faisca ? null : (
+                  {semArquivos ? null : (
                     <Button variant="pill" onClick={openPhoto}>
                       <ImageIcon aria-hidden="true" />
                       {COPY.gallery.importImage}
@@ -983,7 +987,7 @@ export function GalleryScreen(): JSX.Element {
                     </Button>
                     {/* O cartão lilás não aparece sem a galeria: o backup continua à mão (fora
                         da Faísca, onde trazer arquivo é do responsável). */}
-                    {faisca ? null : (
+                    {semArquivos ? null : (
                       <Button
                         variant="pillSoft"
                         disabled={restoring}
@@ -994,7 +998,7 @@ export function GalleryScreen(): JSX.Element {
                         {restoring ? COPY.gallery.restoring : COPY.gallery.restore}
                       </Button>
                     )}
-                    {!selectionMode && !faisca ? <TiledImportButton /> : null}
+                    {!selectionMode && !semArquivos ? <TiledImportButton /> : null}
                   </div>
                 </div>
               ) : null}
@@ -1067,12 +1071,12 @@ export function GalleryScreen(): JSX.Element {
                       {savedText}
                     </h2>
                     <p className="sz-tool-cta-card__text">
-                      {faisca ? COPY.gallery.savedHintFaisca : COPY.gallery.savedHint}
+                      {semArquivos ? COPY.gallery.savedHintFaisca : COPY.gallery.savedHint}
                     </p>
                   </div>
                   {/* Na Faísca (16/12/2026) o cartão só diz onde os desenhos estão: escolher,
                       baixar e trazer arquivo moram na área do responsável. */}
-                  {faisca ? null : (
+                  {semArquivos ? null : (
                     <div className="flex flex-wrap items-center gap-2.5">
                       {assets.length > 0 && !selectionMode ? (
                         <Button variant="pillSoft" onClick={enterSelection}>
