@@ -2,12 +2,25 @@ import type { ActivityPlayerView } from '@sistemazero/core/activity-attempts'
 import {
   constructorGames,
   constructorTitle,
+  type FinanceTier,
+  intermediateGames,
 } from '@sistemazero/core/activity-games/construtor-financas'
 import type { LearnerActivityContent } from '@sistemazero/core/activity-library'
 import type { FinanceProgress } from '@sistemazero/member-shell/components/activity-library/games/construtor-financeira/screen'
 
-const titles = new Map(constructorGames.map((g, i) => [constructorTitle(g.title), i + 1]))
-export const financeNumber = (title: string) => titles.get(title)
+const titles = new Map<string, { game: number; tier: FinanceTier }>()
+for (const tier of ['basico', 'intermediario'] as const) {
+  const games = tier === 'basico' ? constructorGames : intermediateGames
+  games.forEach((g, i) => {
+    titles.set(constructorTitle(g.title, tier), { game: i + 1, tier })
+  })
+}
+export const financeNumber = (title: string) => titles.get(title)?.game
+export const financeTier = (title: string) => titles.get(title)?.tier
+export function financeLibrary(items: readonly { title: string }[]) {
+  const tier = financeTier(items[0]?.title ?? '')
+  return tier && items.every((i) => financeTier(i.title) === tier) ? tier : undefined
+}
 export function financeGame(content: LearnerActivityContent) {
   if (content.interactionPolicy?.mode !== 'mastery' || content.steps.length !== 3) return
   const game = financeNumber(content.title)
@@ -15,7 +28,13 @@ export function financeGame(content: LearnerActivityContent) {
   for (const [index, { workspace }] of content.steps.entries()) {
     if (workspace.kind !== 'interactive' || workspace.interaction.kind !== 'faisca_game') return
     const c = workspace.interaction.config
-    if (c.mechanic !== 'fin_construtor' || c.game !== game || c.round !== index + 1) return
+    if (
+      c.mechanic !== 'fin_construtor' ||
+      (c.tier ?? 'basico') !== financeTier(content.title) ||
+      c.game !== game ||
+      c.round !== index + 1
+    )
+      return
   }
   return game
 }

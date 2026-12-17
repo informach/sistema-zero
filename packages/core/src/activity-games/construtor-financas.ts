@@ -1,14 +1,22 @@
 export { default as constructorDemos } from './construtor-demonstracoes.json'
 
 import { z } from 'zod'
+import intermediateData from './construtor-intermediario-cenas.json'
+
+export { default as intermediateDemos } from './construtor-intermediario-demonstracoes.json'
+
 import data from './construtor-cenas.json'
 
 export const constructorGames = data
-export const constructorTitle = (title: string) => title + ' · Finanças do Construtor'
+export const intermediateGames = intermediateData
+export type FinanceTier = 'basico' | 'intermediario'
+export const constructorTitle = (title: string, tier: FinanceTier = 'basico') =>
+  title + ' · Finanças do Construtor' + (tier === 'intermediario' ? ' · Intermediário' : '')
 const mechanic = z.literal('fin_construtor')
 export const constructorConfig = z
   .strictObject({
     mechanic,
+    tier: z.literal('intermediario').optional(),
     game: z.number().int().min(1).max(data.length),
     round: z.number().int().min(1).max(3),
     card: z.never().optional(),
@@ -40,7 +48,7 @@ export const constructorSolution = z
   .readonly()
 export type ConstructorSolution = z.infer<typeof constructorSolution>
 export function constructorScene(c: ConstructorConfig) {
-  const scene = data[c.game - 1]?.rounds[c.round - 1]
+  const scene = (c.tier ? intermediateData : data)[c.game - 1]?.rounds[c.round - 1]
   if (!scene) throw Error('Rodada desconhecida.')
   return scene
 }
@@ -53,7 +61,7 @@ export const initialConstructorPlay = (c: ConstructorConfig): ConstructorPlay =>
 export function constructorBoard(c: ConstructorConfig, p: ConstructorPlay) {
   const scene = constructorScene(c)
   const { values: v, first, reason, proving } = p
-  const twice = c.game === 1 && c.round === 3
+  const twice = !c.tier && c.game === 1 && c.round === 3
   const inside = (a: readonly number[]) =>
     a.length === scene.bounds.length &&
     scene.bounds.every(([lo = 0, hi = 0], i) => (a[i] ?? -99) >= lo && (a[i] ?? 99) <= hi)
@@ -68,6 +76,30 @@ export function constructorBoard(c: ConstructorConfig, p: ConstructorPlay) {
   if (scene.kind === 'split' && 'visual' in scene && scene.visual && 'total' in scene.visual)
     valid = valid && (v[0] ?? 0) + (v[1] ?? 0) <= scene.visual.total
   if (scene.kind === 'link') valid = valid && new Set(selected).size === selected.length
+  if (c.tier) {
+    const [x = 0, y = 0] = v
+    switch (scene.kind) {
+      case 'trade':
+        valid &&= !y || x === 1 || (x === 2 && c.round === 3)
+        break
+      case 'inspect':
+      case 'fund':
+      case 'maturity':
+        valid &&= y === -1 || (x & (1 << y)) !== 0
+        break
+      case 'discount':
+        valid &&= x === 1 || y === -1
+        break
+      case 'window':
+        valid &&= y === -1 || x === y
+        break
+      case 'growth':
+        valid &&= x === -1 ? y === 0 : (y & (1 << x)) !== 0
+        break
+      case 'indexMix':
+        valid &&= (x & y) === x
+    }
+  }
   return { valid, ready: valid && (!twice || !!first) && v.some((x, i) => x !== scene.init[i]) }
 }
 export function constructorMatch(s: ConstructorSolution, v: readonly number[]) {
@@ -77,13 +109,13 @@ export function constructorIssue(c: ConstructorConfig, s: ConstructorSolution) {
   if ((c.round === 3) !== s.reason >= 0) return 'Confira a justificativa da terceira estrela.'
   if (new Set(s.accepted.map((a) => a.join())).size !== s.accepted.length)
     return 'Combinações repetidas.'
-  if (c.game === 1 && c.round === 3 && s.accepted.length < 2)
+  if (!c.tier && c.game === 1 && c.round === 3 && s.accepted.length < 2)
     return 'Inclua dois pagamentos diferentes.'
   for (const v of s.accepted) {
     const p = {
       ...initialConstructorPlay(c),
       values: v,
-      ...(c.game === 1 && c.round === 3 ? { first: v } : {}),
+      ...(!c.tier && c.game === 1 && c.round === 3 ? { first: v } : {}),
     }
     if (!constructorBoard(c, p).ready) return 'Confira os limites da rodada.'
   }
