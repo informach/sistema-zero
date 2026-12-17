@@ -8,6 +8,7 @@ import {
 import { poseDasCelulas } from '@sistemazero/core/activity-pieces/montagem'
 import { createActivityPlayerApi } from '@sistemazero/member-shell/components/activity-library/activity-player-api'
 import { sessionFetch as fetch } from '@sistemazero/member-shell/lib/session-fetch'
+import architectAdvanced from './arquiteto-avancado.json'
 import architect from './arquiteto-basico.json'
 import architectIntermediate from './arquiteto-intermediario.json'
 import advanced from './avancado.json'
@@ -32,6 +33,7 @@ const active = new Set(['created', 'in_progress', 'paused', 'ready_for_review'])
 const api = createActivityPlayerApi('/api/bibliotecas')
 const titles = new Set(basic.map((c) => c.atividade))
 const catalogues = {
+  'arquiteto-avancado': architectAdvanced,
   'arquiteto-basico': architect,
   'arquiteto-intermediario': architectIntermediate,
   'inventor-avancado': inventorAdvanced,
@@ -44,6 +46,7 @@ function transferCatalogue(cases: typeof basic) {
   for (const catalogue of [
     architect,
     architectIntermediate,
+    architectAdvanced,
     inventor,
     inventorIntermediate,
     inventorAdvanced,
@@ -52,6 +55,7 @@ function transferCatalogue(cases: typeof basic) {
   }
 }
 const levels = {
+  'arquiteto-avancado': new Map(architectAdvanced.map((c) => [c.id, c.atividade])),
   'arquiteto-intermediario': new Map(architectIntermediate.map((c) => [c.id, c.atividade])),
   'arquiteto-basico': new Map(architect.map((c) => [c.id, c.atividade])),
   'inventor-avancado': new Map(inventorAdvanced.map((c) => [c.id, c.atividade])),
@@ -62,6 +66,7 @@ const levels = {
 }
 export function constructorLevel(items: readonly Item[]) {
   for (const level of [
+    'arquiteto-avancado',
     'arquiteto-basico',
     'arquiteto-intermediario',
     'inventor-avancado',
@@ -409,6 +414,7 @@ export async function connect(library: string, items: readonly Item[], signal: A
     if (
       (cases === architect ||
         cases === architectIntermediate ||
+        cases === architectAdvanced ||
         cases === inventorIntermediate ||
         cases === inventorAdvanced) &&
       interaction.kind === 'lab' &&
@@ -452,6 +458,9 @@ export async function connect(library: string, items: readonly Item[], signal: A
           !(transfer ? state.transferAnswer : state.answer).trim()
         )
           return { passed: false }
+      } else if (cases === architectAdvanced && result.correct === null) {
+        // Nos laboratórios abertos, registrar a autoavaliação não valida a prova.
+        if (!(transfer ? state.transferAnswer : state.answer).trim()) return { passed: false }
       } else if (result.correct !== true) return { passed: false }
       labFeedback = result.message || result.summary
     }

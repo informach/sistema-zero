@@ -1,0 +1,1927 @@
+[
+  {
+    "id": "d07541f2-347b-50f3-88e9-6c6c76b67be0",
+    "atividade": "Arranjos e ordem",
+    "etapa": 0,
+    "tipo": "numeric",
+    "transferencia": false
+  },
+  {
+    "id": "d07541f2-347b-50f3-88e9-6c6c76b67be0",
+    "atividade": "Arranjos e ordem",
+    "etapa": 1,
+    "tipo": "choice",
+    "transferencia": false
+  },
+  {
+    "id": "d07541f2-347b-50f3-88e9-6c6c76b67be0",
+    "atividade": "Arranjos e ordem",
+    "etapa": 2,
+    "tipo": "numeric",
+    "transferencia": false
+  },
+  {
+    "id": "d07541f2-347b-50f3-88e9-6c6c76b67be0",
+    "atividade": "Arranjos e ordem",
+    "etapa": 3,
+    "tipo": "choice",
+    "transferencia": false
+  },
+  {
+    "id": "fb6b4546-4b6e-5d79-8803-c4e36363b558",
+    "atividade": "Avançado · Desafio 56",
+    "etapa": 0,
+    "tipo": "justification",
+    "transferencia": false
+  },
+  {
+    "id": "d07541f2-347b-50f3-88e9-6c6c76b67be0",
+    "atividade": "Arranjos e ordem",
+    "etapa": 4,
+    "tipo": "numeric",
+    "transferencia": false
+  },
+  {
+    "id": "21dc4267-2df7-5481-a06d-d9b1aef5fb1f",
+    "atividade": "Duas pessoas precisam ficar juntas",
+    "etapa": 0,
+    "tipo": "lab",
+    "transferencia": false
+  },
+  {
+    "id": "21dc4267-2df7-5481-a06d-d9b1aef5fb1f",
+    "atividade": "Duas pessoas precisam ficar juntas",
+    "etapa": 0,
+    "tipo": "lab",
+    "transferencia": true
+  },
+  {
+    "id": "d07541f2-347b-50f3-88e9-6c6c76b67be0",
+    "atividade": "Arranjos e ordem",
+    "etapa": 7,
+    "tipo": "choice",
+    "transferencia": false
+  },
+  {
+    "id": "7216e476-ca7a-53c6-b401-ea68e72338b2",
+    "atividade": "Contagem para argumentar",
+    "etapa": 3,
+    "tipo": "numeric",
+    "transferencia": false
+  },
+  {
+    "id": "a83693a7-7e46-547c-ae93-97b74b7f4b6a",
+    "atividade": "Girar a mesa não cria outra ordem",
+    "etapa": 0,
+    "tipo": "lab",
+    "transferencia": false
+  },
+  {
+    "id": "a83693a7-7e46-547c-ae93-97b74b7f4b6a",
+    "atividade": "Girar a mesa não cria outra ordem",
+    "etapa": 0,
+    "tipo": "lab",
+    "transferencia": true
+  },
+  {
+    "id": "d07541f2-347b-50f3-88e9-6c6c76b67be0",
+    "atividade": "Arranjos e ordem",
+    "etapa": 6,
+    "tipo": "numeric",
+    "transferencia": false
+  },
+  {
+    "id": "d07541f2-347b-50f3-88e9-6c6c76b67be0",
+    "atividade": "Arranjos e ordem",
+    "etapa": 8,
+    "tipo": "ordering",
+    "transferencia": false
+  },
+  {
+    "id": "173e3eff-58fa-5017-8538-b8b6ed8eb249",
+    "atividade": "Avançado · Desafio 49",
+    "etapa": 0,
+    "tipo": "justification",
+    "transferencia": false
+  },
+  {
+    "id": "da99f51e-bcba-57f9-9527-eb1caa86c0e4",
+    "atividade": "Avançado · Desafio 50",
+    "etapa": 0,
+    "tipo": "justification",
+    "transferencia": false
+  },
+  {
+    "id": "f1df629e-d3f0-509f-9988-c99ca91cced7",
+    "atividade": "Avançado · Desafio 51",
+    "etapa": 0,
+    "tipo": "justification",
+    "transferencia": false
+  },
+  {
+    "id": "ed2a1b11-af2a-5a67-919d-1ac029b1730e",
+    "atividade": "Avançado · Desafio 48",
+    "etapa": 0,
+    "tipo": "justification",
+    "transferencia": false
+  },
+  {
+    "id": "d07541f2-347b-50f3-88e9-6c6c76b67be0",
+    "atividade": "Arranjos e ordem",
+    "etapa": 5,
+    "tipo": "choice",
+    "transferencia": false
+  },
+  {
+    "id": "7216e476-ca7a-53c6-b401-ea68e72338b2",
+    "atividade": "Contagem para argumentar",
+    "etapa": 2,
+    "tipo": "choice",
+    "transferencia": false
+  },
+  {
+    "id": "7216e476-ca7a-53c6-b401-ea68e72338b2",
+    "atividade": "Contagem para argumentar",
+    "etapa": 4,
+    "tipo": "choice",
+    "transferencia": false
+  },
+  {
+    "id": "6a01601e-fbf2-55c9-82f8-acfa5e16e4f1",
+    "atividade": "Números com condições nos algarismos",
+    "etapa": 0,
+    "tipo": "lab",
+    "transferencia": false
+  },
+  {
+    "id": "6a01601e-fbf2-55c9-82f8-acfa5e16e4f1",
+    "atividade": "Números com condições nos algarismos",
+    "etapa": 0,
+    "tipo": "lab",
+    "transferencia": true
+  },
+  {
+    "id": "d98cf16b-6fca-5821-b012-ac40480ef970",
+    "atividade": "Senhas, repetição e complementar",
+    "etapa": 0,
+    "tipo": "lab",
+    "transferencia": false
+  },
+  {
+    "id": "d98cf16b-6fca-5821-b012-ac40480ef970",
+    "atividade": "Senhas, repetição e complementar",
+    "etapa": 0,
+    "tipo": "lab",
+    "transferencia": true
+  },
+  {
+    "id": "e0f4a8de-e73b-5c52-accc-09cfb975f7a6",
+    "atividade": "Quantas roupas diferentes eu tenho?",
+    "etapa": 0,
+    "tipo": "justification",
+    "transferencia": false
+  },
+  {
+    "id": "e0f4a8de-e73b-5c52-accc-09cfb975f7a6",
+    "atividade": "Quantas roupas diferentes eu tenho?",
+    "etapa": 1,
+    "tipo": "justification",
+    "transferencia": false
+  },
+  {
+    "id": "e0f4a8de-e73b-5c52-accc-09cfb975f7a6",
+    "atividade": "Quantas roupas diferentes eu tenho?",
+    "etapa": 2,
+    "tipo": "justification",
+    "transferencia": false
+  },
+  {
+    "id": "0d56aaa0-7da7-506f-b09c-af72f7a10ed6",
+    "atividade": "Avançado · Desafio 66",
+    "etapa": 0,
+    "tipo": "justification",
+    "transferencia": false
+  },
+  {
+    "id": "48d83bb6-1fe2-544e-8f69-f186c1b93683",
+    "atividade": "Avançado · Desafio 67",
+    "etapa": 0,
+    "tipo": "justification",
+    "transferencia": false
+  },
+  {
+    "id": "b9a2a67e-3d0d-5345-9be1-ae29c4b19405",
+    "atividade": "Avançado · Desafio 68",
+    "etapa": 0,
+    "tipo": "justification",
+    "transferencia": false
+  },
+  {
+    "id": "26e3f1be-c132-5b10-a5a6-68bc5202d472",
+    "atividade": "Avançado · Desafio 65",
+    "etapa": 0,
+    "tipo": "justification",
+    "transferencia": false
+  },
+  {
+    "id": "d07541f2-347b-50f3-88e9-6c6c76b67be0",
+    "atividade": "Arranjos e ordem",
+    "etapa": 9,
+    "tipo": "justification",
+    "transferencia": false
+  },
+  {
+    "id": "8a1b241c-8045-52c5-9e36-eccecff5942d",
+    "atividade": "Avançado · Desafio 33",
+    "etapa": 0,
+    "tipo": "justification",
+    "transferencia": false
+  },
+  {
+    "id": "482c2177-6517-514d-8cf7-47a474680546",
+    "atividade": "Avançado · Desafio 34",
+    "etapa": 0,
+    "tipo": "justification",
+    "transferencia": false
+  },
+  {
+    "id": "bef5c572-c3a1-54ff-bca3-0601b2bb94c0",
+    "atividade": "Avançado · Desafio 35",
+    "etapa": 0,
+    "tipo": "justification",
+    "transferencia": false
+  },
+  {
+    "id": "a19507b5-c9ec-5528-9d5e-e2785a3f491b",
+    "atividade": "Avançado · Desafio 32",
+    "etapa": 0,
+    "tipo": "justification",
+    "transferencia": false
+  },
+  {
+    "id": "7216e476-ca7a-53c6-b401-ea68e72338b2",
+    "atividade": "Contagem para argumentar",
+    "etapa": 5,
+    "tipo": "numeric",
+    "transferencia": false
+  },
+  {
+    "id": "7216e476-ca7a-53c6-b401-ea68e72338b2",
+    "atividade": "Contagem para argumentar",
+    "etapa": 0,
+    "tipo": "choice",
+    "transferencia": false
+  },
+  {
+    "id": "bafdf60c-404f-5f71-bece-f412cf1809a8",
+    "atividade": "Avançado · Desafio 70",
+    "etapa": 0,
+    "tipo": "justification",
+    "transferencia": false
+  },
+  {
+    "id": "97a91925-6937-5c90-a746-f1b347533565",
+    "atividade": "Avançado · Desafio 71",
+    "etapa": 0,
+    "tipo": "justification",
+    "transferencia": false
+  },
+  {
+    "id": "6b75ca4e-ddfd-53ba-8ee3-dc71d2b36760",
+    "atividade": "Avançado · Desafio 69",
+    "etapa": 0,
+    "tipo": "justification",
+    "transferencia": false
+  },
+  {
+    "id": "2d295924-761d-5d30-a6c1-664ef9809dcc",
+    "atividade": "Caminhos com passos obrigatórios",
+    "etapa": 0,
+    "tipo": "lab",
+    "transferencia": false
+  },
+  {
+    "id": "2d295924-761d-5d30-a6c1-664ef9809dcc",
+    "atividade": "Caminhos com passos obrigatórios",
+    "etapa": 0,
+    "tipo": "lab",
+    "transferencia": true
+  },
+  {
+    "id": "64177761-20b1-5f94-b351-561e66c10905",
+    "atividade": "Sobreposição entre conjuntos",
+    "etapa": 0,
+    "tipo": "lab",
+    "transferencia": false
+  },
+  {
+    "id": "64177761-20b1-5f94-b351-561e66c10905",
+    "atividade": "Sobreposição entre conjuntos",
+    "etapa": 0,
+    "tipo": "lab",
+    "transferencia": true
+  },
+  {
+    "id": "7216e476-ca7a-53c6-b401-ea68e72338b2",
+    "atividade": "Contagem para argumentar",
+    "etapa": 1,
+    "tipo": "numeric",
+    "transferencia": false
+  },
+  {
+    "id": "7216e476-ca7a-53c6-b401-ea68e72338b2",
+    "atividade": "Contagem para argumentar",
+    "etapa": 8,
+    "tipo": "ordering",
+    "transferencia": false
+  },
+  {
+    "id": "7216e476-ca7a-53c6-b401-ea68e72338b2",
+    "atividade": "Contagem para argumentar",
+    "etapa": 9,
+    "tipo": "justification",
+    "transferencia": false
+  },
+  {
+    "id": "5aa9a893-1e1c-54b9-a4fc-28af6b191b14",
+    "atividade": "Avançado · Desafio 77",
+    "etapa": 0,
+    "tipo": "justification",
+    "transferencia": false
+  },
+  {
+    "id": "4fcc8bf6-dc58-5c14-8d94-b62718436894",
+    "atividade": "Avançado · Desafio 78",
+    "etapa": 0,
+    "tipo": "justification",
+    "transferencia": false
+  },
+  {
+    "id": "bb01cfcd-27ed-581d-82e7-5841f9878524",
+    "atividade": "Avançado · Desafio 79",
+    "etapa": 0,
+    "tipo": "justification",
+    "transferencia": false
+  },
+  {
+    "id": "23d79b20-783e-5052-8ec0-1a03cd4816eb",
+    "atividade": "Avançado · Desafio 76",
+    "etapa": 0,
+    "tipo": "justification",
+    "transferencia": false
+  },
+  {
+    "id": "7216e476-ca7a-53c6-b401-ea68e72338b2",
+    "atividade": "Contagem para argumentar",
+    "etapa": 7,
+    "tipo": "choice",
+    "transferencia": false
+  },
+  {
+    "id": "2e5da438-4f97-5a33-9ff1-feb39dc76a54",
+    "atividade": "A média e a garantia",
+    "etapa": 0,
+    "tipo": "lab",
+    "transferencia": false
+  },
+  {
+    "id": "2e5da438-4f97-5a33-9ff1-feb39dc76a54",
+    "atividade": "A média e a garantia",
+    "etapa": 0,
+    "tipo": "lab",
+    "transferencia": true
+  },
+  {
+    "id": "cbea2cf8-b664-52ce-8576-82d3829d07fb",
+    "atividade": "Invariantes para provar",
+    "etapa": 7,
+    "tipo": "choice",
+    "transferencia": false
+  },
+  {
+    "id": "f25ec148-9a6d-5feb-b9ba-d9c589080169",
+    "atividade": "Avançado · Desafio 10",
+    "etapa": 0,
+    "tipo": "justification",
+    "transferencia": false
+  },
+  {
+    "id": "f408bd5f-da0c-59fd-b992-9fa5b5401562",
+    "atividade": "Avançado · Desafio 08",
+    "etapa": 0,
+    "tipo": "justification",
+    "transferencia": false
+  },
+  {
+    "id": "87910614-3798-5b66-8223-3b2524660244",
+    "atividade": "Avançado · Desafio 09",
+    "etapa": 0,
+    "tipo": "justification",
+    "transferencia": false
+  },
+  {
+    "id": "2cee4e07-7bae-5d79-9761-3c67334ed224",
+    "atividade": "Avançado · Desafio 07",
+    "etapa": 0,
+    "tipo": "justification",
+    "transferencia": false
+  },
+  {
+    "id": "ec92a6a4-5985-5944-8e16-a6e05e944625",
+    "atividade": "Avançado · Desafio 36",
+    "etapa": 0,
+    "tipo": "justification",
+    "transferencia": false
+  },
+  {
+    "id": "9e5a63f7-6051-5a8a-bff2-c4a06022aeab",
+    "atividade": "Avançado · Desafio 40",
+    "etapa": 0,
+    "tipo": "justification",
+    "transferencia": false
+  },
+  {
+    "id": "a347997c-a4ae-5209-91a6-d61097df5e09",
+    "atividade": "Avançado · Desafio 41",
+    "etapa": 0,
+    "tipo": "justification",
+    "transferencia": false
+  },
+  {
+    "id": "83790992-d31f-5b42-aeae-31f533866afe",
+    "atividade": "Avançado · Desafio 42",
+    "etapa": 0,
+    "tipo": "justification",
+    "transferencia": false
+  },
+  {
+    "id": "05d6a30b-18aa-5294-863b-92a27b81a78f",
+    "atividade": "Avançado · Desafio 39",
+    "etapa": 0,
+    "tipo": "justification",
+    "transferencia": false
+  },
+  {
+    "id": "26d7f04c-d4ef-52f1-9035-cf1dc905d582",
+    "atividade": "Contar de dois jeitos",
+    "etapa": 0,
+    "tipo": "numeric",
+    "transferencia": false
+  },
+  {
+    "id": "26d7f04c-d4ef-52f1-9035-cf1dc905d582",
+    "atividade": "Contar de dois jeitos",
+    "etapa": 1,
+    "tipo": "choice",
+    "transferencia": false
+  },
+  {
+    "id": "26d7f04c-d4ef-52f1-9035-cf1dc905d582",
+    "atividade": "Contar de dois jeitos",
+    "etapa": 2,
+    "tipo": "numeric",
+    "transferencia": false
+  },
+  {
+    "id": "26d7f04c-d4ef-52f1-9035-cf1dc905d582",
+    "atividade": "Contar de dois jeitos",
+    "etapa": 3,
+    "tipo": "choice",
+    "transferencia": false
+  },
+  {
+    "id": "26d7f04c-d4ef-52f1-9035-cf1dc905d582",
+    "atividade": "Contar de dois jeitos",
+    "etapa": 4,
+    "tipo": "numeric",
+    "transferencia": false
+  },
+  {
+    "id": "26d7f04c-d4ef-52f1-9035-cf1dc905d582",
+    "atividade": "Contar de dois jeitos",
+    "etapa": 5,
+    "tipo": "choice",
+    "transferencia": false
+  },
+  {
+    "id": "26d7f04c-d4ef-52f1-9035-cf1dc905d582",
+    "atividade": "Contar de dois jeitos",
+    "etapa": 6,
+    "tipo": "numeric",
+    "transferencia": false
+  },
+  {
+    "id": "26d7f04c-d4ef-52f1-9035-cf1dc905d582",
+    "atividade": "Contar de dois jeitos",
+    "etapa": 7,
+    "tipo": "choice",
+    "transferencia": false
+  },
+  {
+    "id": "26d7f04c-d4ef-52f1-9035-cf1dc905d582",
+    "atividade": "Contar de dois jeitos",
+    "etapa": 8,
+    "tipo": "ordering",
+    "transferencia": false
+  },
+  {
+    "id": "26d7f04c-d4ef-52f1-9035-cf1dc905d582",
+    "atividade": "Contar de dois jeitos",
+    "etapa": 9,
+    "tipo": "justification",
+    "transferencia": false
+  },
+  {
+    "id": "8e0a0d84-55d7-5e59-b590-ddd1be8a2ded",
+    "atividade": "Avançado · Desafio 46",
+    "etapa": 0,
+    "tipo": "justification",
+    "transferencia": false
+  },
+  {
+    "id": "f54ef41e-3779-56c6-a4bb-58d8c9454f7c",
+    "atividade": "Lógica para argumentar",
+    "etapa": 0,
+    "tipo": "choice",
+    "transferencia": false
+  },
+  {
+    "id": "f54ef41e-3779-56c6-a4bb-58d8c9454f7c",
+    "atividade": "Lógica para argumentar",
+    "etapa": 1,
+    "tipo": "choice",
+    "transferencia": false
+  },
+  {
+    "id": "f54ef41e-3779-56c6-a4bb-58d8c9454f7c",
+    "atividade": "Lógica para argumentar",
+    "etapa": 3,
+    "tipo": "numeric",
+    "transferencia": false
+  },
+  {
+    "id": "f54ef41e-3779-56c6-a4bb-58d8c9454f7c",
+    "atividade": "Lógica para argumentar",
+    "etapa": 6,
+    "tipo": "numeric",
+    "transferencia": false
+  },
+  {
+    "id": "c00966da-8fdb-5dbc-a018-302886afbd31",
+    "atividade": "Muitos exemplos ainda não são prova",
+    "etapa": 0,
+    "tipo": "lab",
+    "transferencia": false
+  },
+  {
+    "id": "c00966da-8fdb-5dbc-a018-302886afbd31",
+    "atividade": "Muitos exemplos ainda não são prova",
+    "etapa": 0,
+    "tipo": "lab",
+    "transferencia": true
+  },
+  {
+    "id": "b4a85140-4002-5346-a594-63e72abfba3f",
+    "atividade": "Um caso que derruba o “todo”",
+    "etapa": 0,
+    "tipo": "lab",
+    "transferencia": false
+  },
+  {
+    "id": "b4a85140-4002-5346-a594-63e72abfba3f",
+    "atividade": "Um caso que derruba o “todo”",
+    "etapa": 0,
+    "tipo": "lab",
+    "transferencia": true
+  },
+  {
+    "id": "60628f56-2f28-55c3-ac8e-f395d1bf946e",
+    "atividade": "Escolha um caso extremo",
+    "etapa": 0,
+    "tipo": "lab",
+    "transferencia": false
+  },
+  {
+    "id": "60628f56-2f28-55c3-ac8e-f395d1bf946e",
+    "atividade": "Escolha um caso extremo",
+    "etapa": 0,
+    "tipo": "lab",
+    "transferencia": true
+  },
+  {
+    "id": "9c05e960-c80c-5e41-ba67-993c97a0878e",
+    "atividade": "Uma prova sobre inteiros",
+    "etapa": 0,
+    "tipo": "lab",
+    "transferencia": false
+  },
+  {
+    "id": "9c05e960-c80c-5e41-ba67-993c97a0878e",
+    "atividade": "Uma prova sobre inteiros",
+    "etapa": 0,
+    "tipo": "lab",
+    "transferencia": true
+  },
+  {
+    "id": "4cc5334c-dab4-5778-b42d-fdf6001159c9",
+    "atividade": "Avançado · Desafio 01",
+    "etapa": 0,
+    "tipo": "justification",
+    "transferencia": false
+  },
+  {
+    "id": "f54ef41e-3779-56c6-a4bb-58d8c9454f7c",
+    "atividade": "Lógica para argumentar",
+    "etapa": 2,
+    "tipo": "choice",
+    "transferencia": false
+  },
+  {
+    "id": "f54ef41e-3779-56c6-a4bb-58d8c9454f7c",
+    "atividade": "Lógica para argumentar",
+    "etapa": 4,
+    "tipo": "choice",
+    "transferencia": false
+  },
+  {
+    "id": "f54ef41e-3779-56c6-a4bb-58d8c9454f7c",
+    "atividade": "Lógica para argumentar",
+    "etapa": 5,
+    "tipo": "choice",
+    "transferencia": false
+  },
+  {
+    "id": "f54ef41e-3779-56c6-a4bb-58d8c9454f7c",
+    "atividade": "Lógica para argumentar",
+    "etapa": 7,
+    "tipo": "choice",
+    "transferencia": false
+  },
+  {
+    "id": "ac5e6b2c-08ac-53d4-8f29-2babc5a1c3c7",
+    "atividade": "Avançado · Desafio 38",
+    "etapa": 0,
+    "tipo": "justification",
+    "transferencia": false
+  },
+  {
+    "id": "d59e74f2-7eac-567b-9977-d7c8c4ef7505",
+    "atividade": "Negar dois quantificadores",
+    "etapa": 0,
+    "tipo": "lab",
+    "transferencia": false
+  },
+  {
+    "id": "d59e74f2-7eac-567b-9977-d7c8c4ef7505",
+    "atividade": "Negar dois quantificadores",
+    "etapa": 0,
+    "tipo": "lab",
+    "transferencia": true
+  },
+  {
+    "id": "5e5f3f02-6bdf-59e3-a576-9b171cbca0af",
+    "atividade": "Duas setas em sequência",
+    "etapa": 0,
+    "tipo": "lab",
+    "transferencia": false
+  },
+  {
+    "id": "5e5f3f02-6bdf-59e3-a576-9b171cbca0af",
+    "atividade": "Duas setas em sequência",
+    "etapa": 0,
+    "tipo": "lab",
+    "transferencia": true
+  },
+  {
+    "id": "a15b9675-b33a-59b9-bc67-595637e797cb",
+    "atividade": "Recíproca e contrapositiva",
+    "etapa": 0,
+    "tipo": "lab",
+    "transferencia": false
+  },
+  {
+    "id": "a15b9675-b33a-59b9-bc67-595637e797cb",
+    "atividade": "Recíproca e contrapositiva",
+    "etapa": 0,
+    "tipo": "lab",
+    "transferencia": true
+  },
+  {
+    "id": "f54ef41e-3779-56c6-a4bb-58d8c9454f7c",
+    "atividade": "Lógica para argumentar",
+    "etapa": 8,
+    "tipo": "ordering",
+    "transferencia": false
+  },
+  {
+    "id": "f54ef41e-3779-56c6-a4bb-58d8c9454f7c",
+    "atividade": "Lógica para argumentar",
+    "etapa": 9,
+    "tipo": "justification",
+    "transferencia": false
+  },
+  {
+    "id": "3e73e2ac-aa05-5388-8d57-26797fb984bc",
+    "atividade": "O enigma que só tem uma saída",
+    "etapa": 0,
+    "tipo": "justification",
+    "transferencia": false
+  },
+  {
+    "id": "3e73e2ac-aa05-5388-8d57-26797fb984bc",
+    "atividade": "O enigma que só tem uma saída",
+    "etapa": 1,
+    "tipo": "justification",
+    "transferencia": false
+  },
+  {
+    "id": "3e73e2ac-aa05-5388-8d57-26797fb984bc",
+    "atividade": "O enigma que só tem uma saída",
+    "etapa": 2,
+    "tipo": "justification",
+    "transferencia": false
+  },
+  {
+    "id": "cbea2cf8-b664-52ce-8576-82d3829d07fb",
+    "atividade": "Invariantes para provar",
+    "etapa": 0,
+    "tipo": "choice",
+    "transferencia": false
+  },
+  {
+    "id": "64fda57f-1be5-5b8a-a47d-bb61d7942a62",
+    "atividade": "Trocar dois sinais pelo seu produto",
+    "etapa": 0,
+    "tipo": "lab",
+    "transferencia": false
+  },
+  {
+    "id": "64fda57f-1be5-5b8a-a47d-bb61d7942a62",
+    "atividade": "Trocar dois sinais pelo seu produto",
+    "etapa": 0,
+    "tipo": "lab",
+    "transferencia": true
+  },
+  {
+    "id": "5a326900-368a-5523-a2af-3877d4a672b6",
+    "atividade": "Duas bolas entram, uma volta",
+    "etapa": 0,
+    "tipo": "lab",
+    "transferencia": false
+  },
+  {
+    "id": "5a326900-368a-5523-a2af-3877d4a672b6",
+    "atividade": "Duas bolas entram, uma volta",
+    "etapa": 0,
+    "tipo": "lab",
+    "transferencia": true
+  },
+  {
+    "id": "6d60f5fd-1319-5c54-bc33-5dcf21b64675",
+    "atividade": "Virar exatamente dois copos",
+    "etapa": 0,
+    "tipo": "lab",
+    "transferencia": false
+  },
+  {
+    "id": "6d60f5fd-1319-5c54-bc33-5dcf21b64675",
+    "atividade": "Virar exatamente dois copos",
+    "etapa": 0,
+    "tipo": "lab",
+    "transferencia": true
+  },
+  {
+    "id": "cbea2cf8-b664-52ce-8576-82d3829d07fb",
+    "atividade": "Invariantes para provar",
+    "etapa": 3,
+    "tipo": "numeric",
+    "transferencia": false
+  },
+  {
+    "id": "cbea2cf8-b664-52ce-8576-82d3829d07fb",
+    "atividade": "Invariantes para provar",
+    "etapa": 4,
+    "tipo": "choice",
+    "transferencia": false
+  },
+  {
+    "id": "16c443b2-4415-50f3-9f6f-74dfc83c5bf6",
+    "atividade": "Avançado · Desafio 06",
+    "etapa": 0,
+    "tipo": "justification",
+    "transferencia": false
+  },
+  {
+    "id": "cc687460-0740-5a8f-8086-aa42da5f2cef",
+    "atividade": "Três casas em forma de L",
+    "etapa": 0,
+    "tipo": "lab",
+    "transferencia": false
+  },
+  {
+    "id": "cc687460-0740-5a8f-8086-aa42da5f2cef",
+    "atividade": "Três casas em forma de L",
+    "etapa": 0,
+    "tipo": "lab",
+    "transferencia": true
+  },
+  {
+    "id": "2d0a84f8-6884-5a18-b202-5bd5b503b74d",
+    "atividade": "Uma propriedade que não muda",
+    "etapa": 0,
+    "tipo": "lab",
+    "transferencia": false
+  },
+  {
+    "id": "2d0a84f8-6884-5a18-b202-5bd5b503b74d",
+    "atividade": "Uma propriedade que não muda",
+    "etapa": 0,
+    "tipo": "lab",
+    "transferencia": true
+  },
+  {
+    "id": "cbea2cf8-b664-52ce-8576-82d3829d07fb",
+    "atividade": "Invariantes para provar",
+    "etapa": 6,
+    "tipo": "choice",
+    "transferencia": false
+  },
+  {
+    "id": "ec972ec8-116e-5130-89c6-0b1bd0f04623",
+    "atividade": "Apagar dois e escrever a soma",
+    "etapa": 0,
+    "tipo": "lab",
+    "transferencia": false
+  },
+  {
+    "id": "ec972ec8-116e-5130-89c6-0b1bd0f04623",
+    "atividade": "Apagar dois e escrever a soma",
+    "etapa": 0,
+    "tipo": "lab",
+    "transferencia": true
+  },
+  {
+    "id": "5106e8e7-81bd-5ad9-8b03-4e67ceef9aad",
+    "atividade": "Avançado · Desafio 37",
+    "etapa": 0,
+    "tipo": "justification",
+    "transferencia": false
+  },
+  {
+    "id": "cbea2cf8-b664-52ce-8576-82d3829d07fb",
+    "atividade": "Invariantes para provar",
+    "etapa": 2,
+    "tipo": "choice",
+    "transferencia": false
+  },
+  {
+    "id": "e2fe238c-e0b6-5cea-9bdb-9d09092c8618",
+    "atividade": "Dois números viram sua diferença",
+    "etapa": 0,
+    "tipo": "lab",
+    "transferencia": false
+  },
+  {
+    "id": "e2fe238c-e0b6-5cea-9bdb-9d09092c8618",
+    "atividade": "Dois números viram sua diferença",
+    "etapa": 0,
+    "tipo": "lab",
+    "transferencia": true
+  },
+  {
+    "id": "cbea2cf8-b664-52ce-8576-82d3829d07fb",
+    "atividade": "Invariantes para provar",
+    "etapa": 5,
+    "tipo": "numeric",
+    "transferencia": false
+  },
+  {
+    "id": "cbea2cf8-b664-52ce-8576-82d3829d07fb",
+    "atividade": "Invariantes para provar",
+    "etapa": 9,
+    "tipo": "justification",
+    "transferencia": false
+  },
+  {
+    "id": "d5b45afe-d27a-5d3a-849c-8f0db25d2a49",
+    "atividade": "Encontros que trocam as duas cores",
+    "etapa": 0,
+    "tipo": "lab",
+    "transferencia": false
+  },
+  {
+    "id": "d5b45afe-d27a-5d3a-849c-8f0db25d2a49",
+    "atividade": "Encontros que trocam as duas cores",
+    "etapa": 0,
+    "tipo": "lab",
+    "transferencia": true
+  },
+  {
+    "id": "cbea2cf8-b664-52ce-8576-82d3829d07fb",
+    "atividade": "Invariantes para provar",
+    "etapa": 1,
+    "tipo": "numeric",
+    "transferencia": false
+  },
+  {
+    "id": "cbea2cf8-b664-52ce-8576-82d3829d07fb",
+    "atividade": "Invariantes para provar",
+    "etapa": 8,
+    "tipo": "ordering",
+    "transferencia": false
+  },
+  {
+    "id": "dac7c47d-9513-59f9-ad0e-4e1255e4a66c",
+    "atividade": "Avançado · Desafio 61",
+    "etapa": 0,
+    "tipo": "justification",
+    "transferencia": false
+  },
+  {
+    "id": "e8ecd0b3-7c5f-59f0-b231-d2b1c927208d",
+    "atividade": "Avançado · Desafio 62",
+    "etapa": 0,
+    "tipo": "justification",
+    "transferencia": false
+  },
+  {
+    "id": "f784a185-bf9b-583d-8e6c-879871277bca",
+    "atividade": "Avançado · Desafio 63",
+    "etapa": 0,
+    "tipo": "justification",
+    "transferencia": false
+  },
+  {
+    "id": "f6d7b9d9-baaf-5cdd-bdd6-77784be3bcb1",
+    "atividade": "Avançado · Desafio 64",
+    "etapa": 0,
+    "tipo": "justification",
+    "transferencia": false
+  },
+  {
+    "id": "a468ffaa-311e-5bd5-8494-b14c6a115a1a",
+    "atividade": "Grupos e relógio de restos",
+    "etapa": 0,
+    "tipo": "lab",
+    "transferencia": false
+  },
+  {
+    "id": "a468ffaa-311e-5bd5-8494-b14c6a115a1a",
+    "atividade": "Grupos e relógio de restos",
+    "etapa": 0,
+    "tipo": "lab",
+    "transferencia": true
+  },
+  {
+    "id": "2ce45da0-f16d-5dbe-bdb8-3d8d799ef33b",
+    "atividade": "O resto que o processo conserva",
+    "etapa": 0,
+    "tipo": "lab",
+    "transferencia": false
+  },
+  {
+    "id": "2ce45da0-f16d-5dbe-bdb8-3d8d799ef33b",
+    "atividade": "O resto que o processo conserva",
+    "etapa": 0,
+    "tipo": "lab",
+    "transferencia": true
+  },
+  {
+    "id": "508fd14c-ec40-5e83-8cb8-36277dc5692e",
+    "atividade": "Grupos e relógio de restos",
+    "etapa": 0,
+    "tipo": "lab",
+    "transferencia": false
+  },
+  {
+    "id": "508fd14c-ec40-5e83-8cb8-36277dc5692e",
+    "atividade": "Grupos e relógio de restos",
+    "etapa": 0,
+    "tipo": "lab",
+    "transferencia": true
+  },
+  {
+    "id": "579eeb21-6f76-53e5-b0fc-1f9c81a8ae06",
+    "atividade": "O resto que o processo conserva",
+    "etapa": 0,
+    "tipo": "lab",
+    "transferencia": false
+  },
+  {
+    "id": "579eeb21-6f76-53e5-b0fc-1f9c81a8ae06",
+    "atividade": "O resto que o processo conserva",
+    "etapa": 0,
+    "tipo": "lab",
+    "transferencia": true
+  },
+  {
+    "id": "b9d25410-2421-5d9e-b6ff-3d4ce56fec81",
+    "atividade": "Avançado · Desafio 80",
+    "etapa": 0,
+    "tipo": "justification",
+    "transferencia": false
+  },
+  {
+    "id": "a16607ab-78b2-5876-ae09-f67505e476ec",
+    "atividade": "Avançado · Desafio 81",
+    "etapa": 0,
+    "tipo": "justification",
+    "transferencia": false
+  },
+  {
+    "id": "0aedf830-d5e3-5494-970d-2bcb1bc4302c",
+    "atividade": "Avançado · Desafio 82",
+    "etapa": 0,
+    "tipo": "justification",
+    "transferencia": false
+  },
+  {
+    "id": "17873261-139f-5f2d-8c0b-8a662c5244a9",
+    "atividade": "Avançado · Desafio 83",
+    "etapa": 0,
+    "tipo": "justification",
+    "transferencia": false
+  },
+  {
+    "id": "c4b80cc4-0230-5925-ae8e-0c44b0e40ed8",
+    "atividade": "Avançado · Desafio 89",
+    "etapa": 0,
+    "tipo": "justification",
+    "transferencia": false
+  },
+  {
+    "id": "7216e476-ca7a-53c6-b401-ea68e72338b2",
+    "atividade": "Contagem para argumentar",
+    "etapa": 6,
+    "tipo": "choice",
+    "transferencia": false
+  },
+  {
+    "id": "13f5616a-ab71-5a8a-8b3b-620ed1939839",
+    "atividade": "Avançado · Desafio 03",
+    "etapa": 0,
+    "tipo": "justification",
+    "transferencia": false
+  },
+  {
+    "id": "03672aee-1c06-553a-bb85-ad7c006652ef",
+    "atividade": "Avançado · Desafio 04",
+    "etapa": 0,
+    "tipo": "justification",
+    "transferencia": false
+  },
+  {
+    "id": "7d8e3c2b-1d48-508a-8f1e-bf31827b966f",
+    "atividade": "Avançado · Desafio 05",
+    "etapa": 0,
+    "tipo": "justification",
+    "transferencia": false
+  },
+  {
+    "id": "6a0c23c9-7718-5c34-b662-e98a45332746",
+    "atividade": "Avançado · Desafio 02",
+    "etapa": 0,
+    "tipo": "justification",
+    "transferencia": false
+  },
+  {
+    "id": "1dc4a4cb-abf4-559c-ad07-88d737dc1ed6",
+    "atividade": "Avançado · Desafio 45",
+    "etapa": 0,
+    "tipo": "justification",
+    "transferencia": false
+  },
+  {
+    "id": "d4f68eda-aaa7-5da2-b472-536a9b6ff578",
+    "atividade": "Avançado · Desafio 84",
+    "etapa": 0,
+    "tipo": "justification",
+    "transferencia": false
+  },
+  {
+    "id": "31c82799-1fc0-5863-9cb1-32bec24d5098",
+    "atividade": "Avançado · Desafio 85",
+    "etapa": 0,
+    "tipo": "justification",
+    "transferencia": false
+  },
+  {
+    "id": "b6737393-f0f0-5e79-8c74-fe134e5ec031",
+    "atividade": "Avançado · Desafio 87",
+    "etapa": 0,
+    "tipo": "justification",
+    "transferencia": false
+  },
+  {
+    "id": "10122d82-f14e-531c-9256-d515ddb483a5",
+    "atividade": "Avançado · Desafio 88",
+    "etapa": 0,
+    "tipo": "justification",
+    "transferencia": false
+  },
+  {
+    "id": "ed85215d-e860-53d3-a1f0-7367f8573ae8",
+    "atividade": "Avançado · Desafio 53",
+    "etapa": 0,
+    "tipo": "justification",
+    "transferencia": false
+  },
+  {
+    "id": "902174ac-fe63-58b6-994c-0a84625c68e7",
+    "atividade": "Avançado · Desafio 54",
+    "etapa": 0,
+    "tipo": "justification",
+    "transferencia": false
+  },
+  {
+    "id": "ce4a175d-1f69-57f9-8f3f-140a50740a35",
+    "atividade": "Avançado · Desafio 55",
+    "etapa": 0,
+    "tipo": "justification",
+    "transferencia": false
+  },
+  {
+    "id": "68c492dc-1c3e-5b46-9e83-b58ce7b0ff53",
+    "atividade": "Avançado · Desafio 52",
+    "etapa": 0,
+    "tipo": "justification",
+    "transferencia": false
+  },
+  {
+    "id": "81df7d0d-89e9-5885-a381-2a0c38461551",
+    "atividade": "Equações que argumentam",
+    "etapa": 1,
+    "tipo": "choice",
+    "transferencia": false
+  },
+  {
+    "id": "81df7d0d-89e9-5885-a381-2a0c38461551",
+    "atividade": "Equações que argumentam",
+    "etapa": 3,
+    "tipo": "choice",
+    "transferencia": false
+  },
+  {
+    "id": "31f2b4f4-356f-51c2-aff6-c8681de5fb8a",
+    "atividade": "Avançado · Desafio 58",
+    "etapa": 0,
+    "tipo": "justification",
+    "transferencia": false
+  },
+  {
+    "id": "a9052dba-78ca-5422-bd8b-4081197d92c8",
+    "atividade": "Avançado · Desafio 59",
+    "etapa": 0,
+    "tipo": "justification",
+    "transferencia": false
+  },
+  {
+    "id": "f08104e4-7459-53e9-88ae-9bff720779df",
+    "atividade": "Avançado · Desafio 60",
+    "etapa": 0,
+    "tipo": "justification",
+    "transferencia": false
+  },
+  {
+    "id": "31bced3f-f224-58f0-9863-3e56f994430d",
+    "atividade": "Avançado · Desafio 57",
+    "etapa": 0,
+    "tipo": "justification",
+    "transferencia": false
+  },
+  {
+    "id": "81df7d0d-89e9-5885-a381-2a0c38461551",
+    "atividade": "Equações que argumentam",
+    "etapa": 0,
+    "tipo": "numeric",
+    "transferencia": false
+  },
+  {
+    "id": "81df7d0d-89e9-5885-a381-2a0c38461551",
+    "atividade": "Equações que argumentam",
+    "etapa": 2,
+    "tipo": "numeric",
+    "transferencia": false
+  },
+  {
+    "id": "81df7d0d-89e9-5885-a381-2a0c38461551",
+    "atividade": "Equações que argumentam",
+    "etapa": 4,
+    "tipo": "numeric",
+    "transferencia": false
+  },
+  {
+    "id": "81df7d0d-89e9-5885-a381-2a0c38461551",
+    "atividade": "Equações que argumentam",
+    "etapa": 5,
+    "tipo": "choice",
+    "transferencia": false
+  },
+  {
+    "id": "81df7d0d-89e9-5885-a381-2a0c38461551",
+    "atividade": "Equações que argumentam",
+    "etapa": 6,
+    "tipo": "numeric",
+    "transferencia": false
+  },
+  {
+    "id": "81df7d0d-89e9-5885-a381-2a0c38461551",
+    "atividade": "Equações que argumentam",
+    "etapa": 7,
+    "tipo": "choice",
+    "transferencia": false
+  },
+  {
+    "id": "bd780c42-3ca5-5651-bf29-3180dbc9ead5",
+    "atividade": "Monte um modelo e confira",
+    "etapa": 0,
+    "tipo": "lab",
+    "transferencia": false
+  },
+  {
+    "id": "bd780c42-3ca5-5651-bf29-3180dbc9ead5",
+    "atividade": "Monte um modelo e confira",
+    "etapa": 0,
+    "tipo": "lab",
+    "transferencia": true
+  },
+  {
+    "id": "a9af1bf2-6ada-586f-a5e5-14c56f5a2c4e",
+    "atividade": "O preço de cada viagem",
+    "etapa": 0,
+    "tipo": "lab",
+    "transferencia": false
+  },
+  {
+    "id": "a9af1bf2-6ada-586f-a5e5-14c56f5a2c4e",
+    "atividade": "O preço de cada viagem",
+    "etapa": 0,
+    "tipo": "lab",
+    "transferencia": true
+  },
+  {
+    "id": "81df7d0d-89e9-5885-a381-2a0c38461551",
+    "atividade": "Equações que argumentam",
+    "etapa": 8,
+    "tipo": "ordering",
+    "transferencia": false
+  },
+  {
+    "id": "81df7d0d-89e9-5885-a381-2a0c38461551",
+    "atividade": "Equações que argumentam",
+    "etapa": 9,
+    "tipo": "justification",
+    "transferencia": false
+  },
+  {
+    "id": "48fc43b5-b183-56f4-a0fc-cbe2e82fc6a2",
+    "atividade": "Avançado · Desafio 44",
+    "etapa": 0,
+    "tipo": "justification",
+    "transferencia": false
+  },
+  {
+    "id": "59477551-6653-5ae5-905d-65253b72780e",
+    "atividade": "O truque do número pensado",
+    "etapa": 0,
+    "tipo": "justification",
+    "transferencia": false
+  },
+  {
+    "id": "59477551-6653-5ae5-905d-65253b72780e",
+    "atividade": "O truque do número pensado",
+    "etapa": 1,
+    "tipo": "justification",
+    "transferencia": false
+  },
+  {
+    "id": "59477551-6653-5ae5-905d-65253b72780e",
+    "atividade": "O truque do número pensado",
+    "etapa": 2,
+    "tipo": "justification",
+    "transferencia": false
+  },
+  {
+    "id": "7e95b57d-6f9d-5937-9733-d0414863c4cd",
+    "atividade": "Avançado · Desafio 12",
+    "etapa": 0,
+    "tipo": "justification",
+    "transferencia": false
+  },
+  {
+    "id": "4afeac18-9c43-5eda-9fb5-28fa9b76de22",
+    "atividade": "Avançado · Desafio 13",
+    "etapa": 0,
+    "tipo": "justification",
+    "transferencia": false
+  },
+  {
+    "id": "f2f4a0e4-8a2b-561d-b63d-c44b141fe7e8",
+    "atividade": "Avançado · Desafio 14",
+    "etapa": 0,
+    "tipo": "justification",
+    "transferencia": false
+  },
+  {
+    "id": "16a82660-e5c3-5a83-95c5-09b6c3b001cd",
+    "atividade": "Avançado · Desafio 11",
+    "etapa": 0,
+    "tipo": "justification",
+    "transferencia": false
+  },
+  {
+    "id": "4da0435e-124e-5d42-ac58-d7d75d5878b4",
+    "atividade": "Avançado · Desafio 16",
+    "etapa": 0,
+    "tipo": "justification",
+    "transferencia": false
+  },
+  {
+    "id": "be5f8c2f-01f4-5b7e-a1bd-890068fd116a",
+    "atividade": "Avançado · Desafio 17",
+    "etapa": 0,
+    "tipo": "justification",
+    "transferencia": false
+  },
+  {
+    "id": "77b0846c-d341-58dd-be3c-17198a16eedd",
+    "atividade": "Avançado · Desafio 18",
+    "etapa": 0,
+    "tipo": "justification",
+    "transferencia": false
+  },
+  {
+    "id": "a0f635ad-a6bf-510b-bee9-a74ace827d16",
+    "atividade": "Avançado · Desafio 15",
+    "etapa": 0,
+    "tipo": "justification",
+    "transferencia": false
+  },
+  {
+    "id": "35481da1-62af-5b53-99b8-76bb2f8bf3c9",
+    "atividade": "Avançado · Desafio 20",
+    "etapa": 0,
+    "tipo": "justification",
+    "transferencia": false
+  },
+  {
+    "id": "fc64cec4-0742-5c54-8b77-1b79ea012c2d",
+    "atividade": "Avançado · Desafio 25",
+    "etapa": 0,
+    "tipo": "justification",
+    "transferencia": false
+  },
+  {
+    "id": "2a1fe6bf-5dfd-5f9d-b0ed-e0c5e235aa00",
+    "atividade": "Avançado · Desafio 26",
+    "etapa": 0,
+    "tipo": "justification",
+    "transferencia": false
+  },
+  {
+    "id": "5fa4e9d8-000d-5eec-811a-7b6129594101",
+    "atividade": "Avançado · Desafio 27",
+    "etapa": 0,
+    "tipo": "justification",
+    "transferencia": false
+  },
+  {
+    "id": "0dcffc36-ff22-59f3-9ff3-1c22c41fbf9b",
+    "atividade": "Avançado · Desafio 24",
+    "etapa": 0,
+    "tipo": "justification",
+    "transferencia": false
+  },
+  {
+    "id": "24cbe9db-7260-5e05-b79a-62e0ae21eae9",
+    "atividade": "Avançado · Desafio 29",
+    "etapa": 0,
+    "tipo": "justification",
+    "transferencia": false
+  },
+  {
+    "id": "6f4c1414-6e4c-5caa-aa2d-2dd3544a1e1c",
+    "atividade": "Avançado · Desafio 30",
+    "etapa": 0,
+    "tipo": "justification",
+    "transferencia": false
+  },
+  {
+    "id": "c020cf7d-34ff-5560-aca1-55721697a5e6",
+    "atividade": "Avançado · Desafio 31",
+    "etapa": 0,
+    "tipo": "justification",
+    "transferencia": false
+  },
+  {
+    "id": "909bc67d-dad6-51ef-9e6f-821cc905960d",
+    "atividade": "Avançado · Desafio 28",
+    "etapa": 0,
+    "tipo": "justification",
+    "transferencia": false
+  },
+  {
+    "id": "aa114499-8b5d-52a1-9a5c-6a36cf889da3",
+    "atividade": "Avançado · Desafio 86",
+    "etapa": 0,
+    "tipo": "justification",
+    "transferencia": false
+  },
+  {
+    "id": "fdd9464d-a267-5f69-8493-2d9d6f58740e",
+    "atividade": "Proporções encadeadas",
+    "etapa": 0,
+    "tipo": "choice",
+    "transferencia": false
+  },
+  {
+    "id": "fdd9464d-a267-5f69-8493-2d9d6f58740e",
+    "atividade": "Proporções encadeadas",
+    "etapa": 1,
+    "tipo": "numeric",
+    "transferencia": false
+  },
+  {
+    "id": "fdd9464d-a267-5f69-8493-2d9d6f58740e",
+    "atividade": "Proporções encadeadas",
+    "etapa": 2,
+    "tipo": "choice",
+    "transferencia": false
+  },
+  {
+    "id": "fdd9464d-a267-5f69-8493-2d9d6f58740e",
+    "atividade": "Proporções encadeadas",
+    "etapa": 4,
+    "tipo": "choice",
+    "transferencia": false
+  },
+  {
+    "id": "fdd9464d-a267-5f69-8493-2d9d6f58740e",
+    "atividade": "Proporções encadeadas",
+    "etapa": 5,
+    "tipo": "numeric",
+    "transferencia": false
+  },
+  {
+    "id": "fdd9464d-a267-5f69-8493-2d9d6f58740e",
+    "atividade": "Proporções encadeadas",
+    "etapa": 6,
+    "tipo": "choice",
+    "transferencia": false
+  },
+  {
+    "id": "fdd9464d-a267-5f69-8493-2d9d6f58740e",
+    "atividade": "Proporções encadeadas",
+    "etapa": 7,
+    "tipo": "choice",
+    "transferencia": false
+  },
+  {
+    "id": "fdd9464d-a267-5f69-8493-2d9d6f58740e",
+    "atividade": "Proporções encadeadas",
+    "etapa": 8,
+    "tipo": "ordering",
+    "transferencia": false
+  },
+  {
+    "id": "fdd9464d-a267-5f69-8493-2d9d6f58740e",
+    "atividade": "Proporções encadeadas",
+    "etapa": 9,
+    "tipo": "justification",
+    "transferencia": false
+  },
+  {
+    "id": "795d824c-b77e-5751-a80b-87a9e8343199",
+    "atividade": "A receita que não cabe na panela",
+    "etapa": 0,
+    "tipo": "justification",
+    "transferencia": false
+  },
+  {
+    "id": "795d824c-b77e-5751-a80b-87a9e8343199",
+    "atividade": "A receita que não cabe na panela",
+    "etapa": 1,
+    "tipo": "justification",
+    "transferencia": false
+  },
+  {
+    "id": "795d824c-b77e-5751-a80b-87a9e8343199",
+    "atividade": "A receita que não cabe na panela",
+    "etapa": 2,
+    "tipo": "justification",
+    "transferencia": false
+  },
+  {
+    "id": "1aba096a-aee6-50f0-8982-26ef07984e26",
+    "atividade": "Avançado · Desafio 72",
+    "etapa": 0,
+    "tipo": "justification",
+    "transferencia": false
+  },
+  {
+    "id": "35f806f5-eebf-50cc-8e2c-a9970c1a344e",
+    "atividade": "O menor percentual pode não ganhar",
+    "etapa": 0,
+    "tipo": "lab",
+    "transferencia": false
+  },
+  {
+    "id": "35f806f5-eebf-50cc-8e2c-a9970c1a344e",
+    "atividade": "O menor percentual pode não ganhar",
+    "etapa": 0,
+    "tipo": "lab",
+    "transferencia": true
+  },
+  {
+    "id": "a77ad9a4-c6c1-552e-ba99-7fbaf6b2faf5",
+    "atividade": "A promoção que promete demais",
+    "etapa": 0,
+    "tipo": "justification",
+    "transferencia": false
+  },
+  {
+    "id": "a77ad9a4-c6c1-552e-ba99-7fbaf6b2faf5",
+    "atividade": "A promoção que promete demais",
+    "etapa": 1,
+    "tipo": "justification",
+    "transferencia": false
+  },
+  {
+    "id": "a77ad9a4-c6c1-552e-ba99-7fbaf6b2faf5",
+    "atividade": "A promoção que promete demais",
+    "etapa": 2,
+    "tipo": "justification",
+    "transferencia": false
+  },
+  {
+    "id": "fb5bee7f-6a58-57f8-837a-006bdf676b95",
+    "atividade": "Coordenadas para argumentar",
+    "etapa": 0,
+    "tipo": "choice",
+    "transferencia": false
+  },
+  {
+    "id": "fb5bee7f-6a58-57f8-837a-006bdf676b95",
+    "atividade": "Coordenadas para argumentar",
+    "etapa": 1,
+    "tipo": "numeric",
+    "transferencia": false
+  },
+  {
+    "id": "fb5bee7f-6a58-57f8-837a-006bdf676b95",
+    "atividade": "Coordenadas para argumentar",
+    "etapa": 2,
+    "tipo": "choice",
+    "transferencia": false
+  },
+  {
+    "id": "fb5bee7f-6a58-57f8-837a-006bdf676b95",
+    "atividade": "Coordenadas para argumentar",
+    "etapa": 3,
+    "tipo": "numeric",
+    "transferencia": false
+  },
+  {
+    "id": "fb5bee7f-6a58-57f8-837a-006bdf676b95",
+    "atividade": "Coordenadas para argumentar",
+    "etapa": 4,
+    "tipo": "choice",
+    "transferencia": false
+  },
+  {
+    "id": "fb5bee7f-6a58-57f8-837a-006bdf676b95",
+    "atividade": "Coordenadas para argumentar",
+    "etapa": 5,
+    "tipo": "numeric",
+    "transferencia": false
+  },
+  {
+    "id": "fb5bee7f-6a58-57f8-837a-006bdf676b95",
+    "atividade": "Coordenadas para argumentar",
+    "etapa": 6,
+    "tipo": "choice",
+    "transferencia": false
+  },
+  {
+    "id": "fb5bee7f-6a58-57f8-837a-006bdf676b95",
+    "atividade": "Coordenadas para argumentar",
+    "etapa": 7,
+    "tipo": "choice",
+    "transferencia": false
+  },
+  {
+    "id": "fb5bee7f-6a58-57f8-837a-006bdf676b95",
+    "atividade": "Coordenadas para argumentar",
+    "etapa": 8,
+    "tipo": "ordering",
+    "transferencia": false
+  },
+  {
+    "id": "fb5bee7f-6a58-57f8-837a-006bdf676b95",
+    "atividade": "Coordenadas para argumentar",
+    "etapa": 9,
+    "tipo": "justification",
+    "transferencia": false
+  },
+  {
+    "id": "9f511bc1-097c-5f3f-b27c-ec36e2c2aca6",
+    "atividade": "Avançado · Desafio 22",
+    "etapa": 0,
+    "tipo": "justification",
+    "transferencia": false
+  },
+  {
+    "id": "2e2d2958-7239-54e4-9ba4-9e5359757ece",
+    "atividade": "O mapa do tesouro em coordenadas",
+    "etapa": 0,
+    "tipo": "justification",
+    "transferencia": false
+  },
+  {
+    "id": "2e2d2958-7239-54e4-9ba4-9e5359757ece",
+    "atividade": "O mapa do tesouro em coordenadas",
+    "etapa": 1,
+    "tipo": "justification",
+    "transferencia": false
+  },
+  {
+    "id": "2e2d2958-7239-54e4-9ba4-9e5359757ece",
+    "atividade": "O mapa do tesouro em coordenadas",
+    "etapa": 2,
+    "tipo": "justification",
+    "transferencia": false
+  },
+  {
+    "id": "fdd9464d-a267-5f69-8493-2d9d6f58740e",
+    "atividade": "Proporções encadeadas",
+    "etapa": 3,
+    "tipo": "numeric",
+    "transferencia": false
+  },
+  {
+    "id": "eb6d189e-ff2c-5323-b0f5-3af8eadfe734",
+    "atividade": "Semelhança para argumentar",
+    "etapa": 2,
+    "tipo": "choice",
+    "transferencia": false
+  },
+  {
+    "id": "eb6d189e-ff2c-5323-b0f5-3af8eadfe734",
+    "atividade": "Semelhança para argumentar",
+    "etapa": 4,
+    "tipo": "choice",
+    "transferencia": false
+  },
+  {
+    "id": "eb6d189e-ff2c-5323-b0f5-3af8eadfe734",
+    "atividade": "Semelhança para argumentar",
+    "etapa": 5,
+    "tipo": "numeric",
+    "transferencia": false
+  },
+  {
+    "id": "c3630e10-fb08-5e01-be63-75ad72b4d93a",
+    "atividade": "Triângulos que se repetem",
+    "etapa": 2,
+    "tipo": "numeric",
+    "transferencia": false
+  },
+  {
+    "id": "c3630e10-fb08-5e01-be63-75ad72b4d93a",
+    "atividade": "Triângulos que se repetem",
+    "etapa": 4,
+    "tipo": "numeric",
+    "transferencia": false
+  },
+  {
+    "id": "c3630e10-fb08-5e01-be63-75ad72b4d93a",
+    "atividade": "Triângulos que se repetem",
+    "etapa": 6,
+    "tipo": "numeric",
+    "transferencia": false
+  },
+  {
+    "id": "eb6d189e-ff2c-5323-b0f5-3af8eadfe734",
+    "atividade": "Semelhança para argumentar",
+    "etapa": 9,
+    "tipo": "justification",
+    "transferencia": false
+  },
+  {
+    "id": "b9df8905-ac6d-5b1d-a1fd-df1d6e6102de",
+    "atividade": "Medir o que não dá para alcançar",
+    "etapa": 0,
+    "tipo": "justification",
+    "transferencia": false
+  },
+  {
+    "id": "b9df8905-ac6d-5b1d-a1fd-df1d6e6102de",
+    "atividade": "Medir o que não dá para alcançar",
+    "etapa": 1,
+    "tipo": "justification",
+    "transferencia": false
+  },
+  {
+    "id": "b9df8905-ac6d-5b1d-a1fd-df1d6e6102de",
+    "atividade": "Medir o que não dá para alcançar",
+    "etapa": 2,
+    "tipo": "justification",
+    "transferencia": false
+  },
+  {
+    "id": "c3630e10-fb08-5e01-be63-75ad72b4d93a",
+    "atividade": "Triângulos que se repetem",
+    "etapa": 0,
+    "tipo": "numeric",
+    "transferencia": false
+  },
+  {
+    "id": "c3630e10-fb08-5e01-be63-75ad72b4d93a",
+    "atividade": "Triângulos que se repetem",
+    "etapa": 1,
+    "tipo": "choice",
+    "transferencia": false
+  },
+  {
+    "id": "c3630e10-fb08-5e01-be63-75ad72b4d93a",
+    "atividade": "Triângulos que se repetem",
+    "etapa": 3,
+    "tipo": "choice",
+    "transferencia": false
+  },
+  {
+    "id": "c3630e10-fb08-5e01-be63-75ad72b4d93a",
+    "atividade": "Triângulos que se repetem",
+    "etapa": 5,
+    "tipo": "choice",
+    "transferencia": false
+  },
+  {
+    "id": "c3630e10-fb08-5e01-be63-75ad72b4d93a",
+    "atividade": "Triângulos que se repetem",
+    "etapa": 7,
+    "tipo": "choice",
+    "transferencia": false
+  },
+  {
+    "id": "c3630e10-fb08-5e01-be63-75ad72b4d93a",
+    "atividade": "Triângulos que se repetem",
+    "etapa": 8,
+    "tipo": "ordering",
+    "transferencia": false
+  },
+  {
+    "id": "5e9f8b22-445b-5555-aa05-8da8e8c573b6",
+    "atividade": "Avançado · Desafio 19",
+    "etapa": 0,
+    "tipo": "justification",
+    "transferencia": false
+  },
+  {
+    "id": "eb6d189e-ff2c-5323-b0f5-3af8eadfe734",
+    "atividade": "Semelhança para argumentar",
+    "etapa": 1,
+    "tipo": "numeric",
+    "transferencia": false
+  },
+  {
+    "id": "c3630e10-fb08-5e01-be63-75ad72b4d93a",
+    "atividade": "Triângulos que se repetem",
+    "etapa": 9,
+    "tipo": "justification",
+    "transferencia": false
+  },
+  {
+    "id": "923ff5c1-37e4-5d82-884e-0fc027517d8c",
+    "atividade": "O que garante a semelhança?",
+    "etapa": 0,
+    "tipo": "lab",
+    "transferencia": false
+  },
+  {
+    "id": "923ff5c1-37e4-5d82-884e-0fc027517d8c",
+    "atividade": "O que garante a semelhança?",
+    "etapa": 0,
+    "tipo": "lab",
+    "transferencia": true
+  },
+  {
+    "id": "eb6d189e-ff2c-5323-b0f5-3af8eadfe734",
+    "atividade": "Semelhança para argumentar",
+    "etapa": 0,
+    "tipo": "choice",
+    "transferencia": false
+  },
+  {
+    "id": "eb6d189e-ff2c-5323-b0f5-3af8eadfe734",
+    "atividade": "Semelhança para argumentar",
+    "etapa": 7,
+    "tipo": "choice",
+    "transferencia": false
+  },
+  {
+    "id": "eb6d189e-ff2c-5323-b0f5-3af8eadfe734",
+    "atividade": "Semelhança para argumentar",
+    "etapa": 8,
+    "tipo": "ordering",
+    "transferencia": false
+  },
+  {
+    "id": "3b3f9497-2389-5d5f-9b46-473d6f40b0ae",
+    "atividade": "Avançado · Desafio 47",
+    "etapa": 0,
+    "tipo": "justification",
+    "transferencia": false
+  },
+  {
+    "id": "1152653b-212d-583d-a54e-9e3afb2d7444",
+    "atividade": "Avançado · Desafio 74",
+    "etapa": 0,
+    "tipo": "justification",
+    "transferencia": false
+  },
+  {
+    "id": "cc5f4ce6-eaab-55f0-9094-51cbe5e45941",
+    "atividade": "Avançado · Desafio 73",
+    "etapa": 0,
+    "tipo": "justification",
+    "transferencia": false
+  },
+  {
+    "id": "328c04ad-ffa3-5b6a-a21a-54952bc07460",
+    "atividade": "Avançado · Desafio 23",
+    "etapa": 0,
+    "tipo": "justification",
+    "transferencia": false
+  },
+  {
+    "id": "eb6d189e-ff2c-5323-b0f5-3af8eadfe734",
+    "atividade": "Semelhança para argumentar",
+    "etapa": 3,
+    "tipo": "numeric",
+    "transferencia": false
+  },
+  {
+    "id": "fff39964-60a5-5a92-93ba-670595efb633",
+    "atividade": "Avançado · Desafio 21",
+    "etapa": 0,
+    "tipo": "justification",
+    "transferencia": false
+  },
+  {
+    "id": "eb6d189e-ff2c-5323-b0f5-3af8eadfe734",
+    "atividade": "Semelhança para argumentar",
+    "etapa": 6,
+    "tipo": "choice",
+    "transferencia": false
+  },
+  {
+    "id": "d938455e-4092-5464-bb10-daa57a7d3290",
+    "atividade": "Avançado · Desafio 43",
+    "etapa": 0,
+    "tipo": "justification",
+    "transferencia": false
+  },
+  {
+    "id": "cf63565f-f328-5d99-8b0a-8c5f710a2c90",
+    "atividade": "Cortar paralelamente à base",
+    "etapa": 0,
+    "tipo": "lab",
+    "transferencia": false
+  },
+  {
+    "id": "cf63565f-f328-5d99-8b0a-8c5f710a2c90",
+    "atividade": "Cortar paralelamente à base",
+    "etapa": 0,
+    "tipo": "lab",
+    "transferencia": true
+  },
+  {
+    "id": "16922a08-aa95-5557-848e-5d153dff643f",
+    "atividade": "Avançado · Desafio 75",
+    "etapa": 0,
+    "tipo": "justification",
+    "transferencia": false
+  },
+  {
+    "id": "dddb00d8-4dff-5ec0-b980-b7a7d9a35a12",
+    "atividade": "Oficina de peças · Avançado",
+    "etapa": 0,
+    "tipo": "numeric",
+    "transferencia": false
+  },
+  {
+    "id": "dddb00d8-4dff-5ec0-b980-b7a7d9a35a12",
+    "atividade": "Oficina de peças · Avançado",
+    "etapa": 1,
+    "tipo": "pieces",
+    "transferencia": false
+  },
+  {
+    "id": "dddb00d8-4dff-5ec0-b980-b7a7d9a35a12",
+    "atividade": "Oficina de peças · Avançado",
+    "etapa": 2,
+    "tipo": "justification",
+    "transferencia": false
+  }
+]

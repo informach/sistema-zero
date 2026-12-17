@@ -21,3 +21,11 @@ Os sete manifestos `importacao/matematica-arquiteto-intermediario-01.json` a `-0
 O arquivo `mapa-intermediario.json` organiza 523 etapas e 41 casos de transferência em 564 telas, distribuídas entre 25 jogos com três rodadas e um desafio final por jogo. A etapa começa em 1 no manifesto e o caso começa em 0 no mapa. Os dois casos de cada laboratório apontam para a mesma etapa e são distinguidos por `transferencia`.
 
 A opção Continuar abre a próxima etapa pendente. O diário guarda as duas últimas tentativas e a estratégia escolhida no navegador, por aluno e biblioteca. As 23 justificativas permitem explicação oral ou escrita e autoavaliação. As duas montagens de cada laboratório permanecem na mesma tentativa. A opção Continuar no laboratório abre a reflexão. A oficina espacial usa cinco peças para preencher duas camadas de 3 × 3.
+
+## Avançado · Mapa do Arquiteto
+
+Os quatro manifestos `importacao/matematica-arquiteto-avancado-01.json` a `-04.json` compõem a versão editorial 2. As instruções das 90 atividades autorais indicam o jogo correspondente. As 17 atividades do acervo e os 31 laboratórios compartilhados conservam chaves, versões e conteúdos de origem. Confira a prévia das quatro partes antes de uma nova importação. O Kids reconhece o catálogo completo pelos 138 IDs e respectivos títulos de `cadastro-staging.json`.
+
+O arquivo `mapa-avancado.json` distribui 244 etapas e 31 casos de transferência em 275 telas. Cada um dos 25 jogos tem três rodadas e um desafio final em que o aluno escolhe uma solução e defende a estratégia. A etapa começa em 1 e o caso começa em 0. O campo `transferencia` distingue as duas montagens de um laboratório na mesma etapa e tentativa.
+
+Continuar abre a próxima etapa pendente. O diário guarda as últimas duas tentativas no navegador, por aluno e biblioteca. As justificativas e os laboratórios abertos permitem uma explicação oral ou escrita com autoavaliação. Registrar a explicação não atesta sua correção matemática. A opção Continuar no laboratório dá acesso à reflexão. Na oficina espacial, o aluno gira e encaixa seis peças em duas camadas de 3 × 3.
