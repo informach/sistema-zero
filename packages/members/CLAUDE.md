@@ -1,5 +1,13 @@
 # CLAUDE.md — @sistemazero/members
 
+## A lista do Pensa com o plano e os cartões (17/12/2026, Pensa do Família, lote A, sem migration)
+
+`DrizzlePensaBoardRepository.list` lê do JSON do documento `plan` (resumido por
+`pensaBoardPlanSummary` do core: missões de agora feitas, total e a próxima; `null` sem plano) e
+`cards` (`jsonb_array_length` dos nós). Sem coluna nova: o plano mora no documento. Meus planos do
+Família lê daqui "Plano: 2 de 6 missões" e "N cartões". Teste: caso "Pensa do Família" de
+`tests/db/pensa-board.repository.test.ts` (opt-in).
+
 ## Criações na área do responsável (16/12/2026, migration 0337)
 
 Decisão da dona: o responsável vê e baixa as criações do Pinta e do Molda da criança, publicadas ou

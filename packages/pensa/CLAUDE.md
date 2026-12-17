@@ -2,6 +2,20 @@
 
 Biblioteca React de planejamento de jogos para crianças. O propósito é definir o jogo completo escolhido, organizá-lo em missões funcionais e facilitar a retomada do projeto. A especificação vigente é [2026-10-16-pensa-reestruturacao-spec.md](../../docs/plans/2026-10-16-pensa-reestruturacao-spec.md); os lotes estão no [plano de implementação](../../docs/superpowers/plans/2026-10-16-pensa-reestruturacao.md).
 
+## O quadro do Pensa do Família (17/12/2026, em construção por lotes)
+
+Canvas "Pensa do Família · proposta" (https://claude.ai/artifact/PpDtmtNf68vjEs42yn9FBu). Só a
+conta adulta do Família muda; o Kids e os editores das aulas continuam com o `PensaBoardApp`.
+- `board/adulto/model.ts` (lote A): funções puras sobre o documento de sempre. Os tipos de cartão
+  (`ADULT_CARD_KINDS`: ícone, nome, cor, pergunta), `adultCardKind` (o `slot` manda; Decisão e
+  Dúvida pelo `role`), `writeQuestion`/`writeNode` (escrever cria o cartão da pergunta; apagar o
+  texto tira o cartão que não tem ligação, etiqueta, imagem, referência nem grupo),
+  `adultStarterBoard` (vazio, "Minha ideia": as perguntas são só da tela até ganharem texto),
+  `suggestedTitle`, `planCandidates`, `manualMissions` (uma missão por cartão), `addAnnotation`
+  ("Como foi?"), `isPreChangeBoard` e o exemplo `adultExampleBoard` ("Corrida até o mar").
+  Duplicar um cartão de pergunta vira Anotação (uma pergunta, um cartão).
+- Teste: `board/adulto/model.test.ts`.
+
 ## Regras do produto
 
 - Missões mostram objetivo, regras e como conferir. Nunca transforme o plano em tutorial de blocos, linhas de código ou checklist de implementação.

@@ -1,5 +1,22 @@
 # CLAUDE.md — @sistemazero/core
 
+## O plano de jogo no quadro do Pensa (17/12/2026, Pensa do Família, lote A)
+
+`pensa/board-plan.ts` (exportado em `@sistemazero/core/pensa`):
+- `PENSA_BOARD_SLOTS` (`ideia`, `personagem`, `desafio`, `vencer`, `cenario`, `movimento`, `erro`,
+  `anotacao`): a pergunta que um cartão responde. O nó ganhou `slot?` (só `text` e `image`); cada
+  lugar aparece uma vez por quadro, menos `anotacao` (`PENSA_BOARD_UNIQUE_SLOTS`). Decisão e Dúvida
+  seguem no `role` de sempre. Ids de lugar nunca mudam (os quadros guardam).
+- `PensaBoardPlanSchema` (`plan?` no documento): o plano mora DENTRO do quadro (CAS e versões de
+  sempre). Missões `{id, text, from, later, doneAt}`; `later` = "Fica para depois" e não conta.
+- `pensaBoardPlanSummary(plano)` (`{done, total, next}` ou `null` com o plano torto): o resumo que
+  o Members põe na lista (`plan`, junto de `cards`, a contagem de cartões; os dois opcionais).
+- `PensaBoardMissionsRequestSchema` / `PensaBoardMissionsSuggestionSchema`: o pedido e a resposta
+  da sugestão automática (BFF `POST /api/pensa/boards/:id/missions`).
+- ⚠️ O nó e o documento são estritos: o Members precisa do core novo antes do Família gravar
+  `slot` ou `plan` (a staging sobe tudo junto). Quadro de antes, sem os campos, continua valendo.
+- Teste: `src/pensa/board-plan.test.ts`.
+
 ## `billing_view_scope` na autoridade da família (16/12/2026, Mesa da família, lote 6)
 
 `FamilyCommerceAuthorityRequestSchema` aceita `{op: 'billing_view_scope', accountId, familyId?}` e

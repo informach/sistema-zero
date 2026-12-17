@@ -1,4 +1,10 @@
 import { z } from 'zod'
+import {
+  PENSA_BOARD_SLOTS,
+  PENSA_BOARD_UNIQUE_SLOTS,
+  PensaBoardPlanSchema,
+  PensaBoardPlanSummarySchema,
+} from './board-plan'
 import { PENSA_FAISCA_SLOTS } from './faisca'
 
 /** O id de uma figura da arte pronta (`sapo`, `lagoa`) no resumo da Faísca. */
@@ -35,8 +41,15 @@ export const PensaBoardNodeSchema = z
      * aberto. Só faz sentido no registro do tipo Dúvida (`question`).
      */
     resolved: z.boolean().optional(),
+    /**
+     * A pergunta que o cartão responde no Pensa do Família (17/12/2026). Opcional: ausente = um
+     * cartão de sempre. Só em texto e imagem.
+     */
+    slot: z.enum(PENSA_BOARD_SLOTS).optional(),
   })
   .superRefine((node, ctx) => {
+    if (node.slot && node.kind !== 'text' && node.kind !== 'image')
+      ctx.addIssue({ code: 'custom', message: 'Só texto e imagem respondem a uma pergunta.' })
     if ((node.kind === 'image') !== (node.image !== null))
       ctx.addIssue({ code: 'custom', message: 'Imagem inválida.' })
     if (node.kind === 'drawing' && !node.strokes.length)
@@ -56,8 +69,15 @@ export const PensaBoardDocumentSchema = z
         z.strictObject({ id: z.uuid(), from: z.uuid(), to: z.uuid(), label: z.string().max(120) }),
       )
       .max(200),
+    /** O plano de jogo do Pensa do Família (17/12/2026). Opcional: o quadro sem plano não tem. */
+    plan: PensaBoardPlanSchema.optional(),
   })
   .superRefine((doc, ctx) => {
+    const slots = doc.nodes.flatMap((node) =>
+      node.slot && PENSA_BOARD_UNIQUE_SLOTS.includes(node.slot) ? [node.slot] : [],
+    )
+    if (new Set(slots).size !== slots.length)
+      ctx.addIssue({ code: 'custom', message: 'Cada pergunta tem um cartão só.' })
     const ids = new Set(doc.nodes.map((node) => node.id))
     const groups = new Set(doc.nodes.filter((node) => node.kind === 'group').map((node) => node.id))
     if (
@@ -116,6 +136,10 @@ export const PensaBoardListSchema = z
         })
         .nullable()
         .optional(),
+      /** O resumo do plano do Família (`pensaBoardPlanSummary`); `null` = quadro sem plano. */
+      plan: PensaBoardPlanSummarySchema.nullable().optional(),
+      /** Quantos cartões o quadro tem. Opcional: o Members de antes não manda. */
+      cards: z.number().int().nonnegative().optional(),
     }),
   )
   .max(100)

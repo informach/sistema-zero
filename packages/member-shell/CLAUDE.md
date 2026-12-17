@@ -1,5 +1,16 @@
 # CLAUDE.md — @sistemazero/member-shell
 
+## Sugestão de missões do quadro do Pensa (17/12/2026, Pensa do Família, lote A)
+
+`routes/pensa-board.ts`: `POST /api/pensa/boards/:id/missions` (`PensaBoardMissionsRequestSchema`).
+Confere pelo `help-context` do Members (dono, revisão guardada, faixa, permissão; pelo primeiro
+cartão), relê o quadro guardado e recusa outra revisão (409), manda ao modelo só os TEXTOS dos
+cartões escolhidos (redigidos, com chaves `c1..cN` no lugar dos ids; imagens, ligações e etiquetas
+ficam no quadro), consome `pensa-board` e devolve `PensaBoardMissionsSuggestion` com os ids de
+volta. Todo erro leva `creditsUsed`: `false` antes do consumo (inclusive sem créditos, 429
+`CREDITS_UNAVAILABLE`), `true` quando o provedor falhou depois dele. Teste:
+`tests/pensa-board.test.ts`.
+
 ## A faixa da equipe na pele da Mesa (17/12/2026, Mesa da família, lote 7)
 
 `components/impersonation-banner.tsx` (`ImpersonationBanner`) ganhou props opcionais: `skin="mesa"`

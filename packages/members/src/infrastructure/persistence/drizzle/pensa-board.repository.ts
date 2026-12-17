@@ -6,6 +6,7 @@ import {
   PensaBoardSaveSchema,
   type PensaBoardView,
   type PensaOpenQuestion,
+  pensaBoardPlanSummary,
   pensaBoardThumb,
   pensaFaiscaSummary,
   pensaOpenQuestions,
@@ -63,13 +64,21 @@ export class DrizzlePensaBoardRepository implements PensaBoardRepository {
             updatedAt: pensaBoards.updatedAt,
             thumb: pensaBoards.thumb,
             faisca: pensaBoards.faisca,
+            // O plano do Família e a contagem dos cartões (17/12/2026): lidos do documento, sem
+            // coluna nova. O resumo sai da régua do core.
+            plan: sql<unknown>`${pensaBoards.document}->'plan'`,
+            cards: sql<number>`coalesce(jsonb_array_length(${pensaBoards.document}->'nodes'), 0)::int`,
           })
           .from(pensaBoards)
           .where(and(scope(context), isNull(pensaBoards.deletedAt)))
           .orderBy(desc(pensaBoards.updatedAt))
           .limit(100)
         context.assertCurrent()
-        return rows.map((row) => ({ ...row, updatedAt: row.updatedAt.toISOString() }))
+        return rows.map(({ plan, ...row }) => ({
+          ...row,
+          updatedAt: row.updatedAt.toISOString(),
+          plan: pensaBoardPlanSummary(plan),
+        }))
       },
     )
   }

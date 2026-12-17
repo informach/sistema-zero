@@ -1,4 +1,5 @@
 export * from './board'
+export * from './board-plan'
 export * from './board-thumb'
 export * from './capabilities'
 export * from './changes'

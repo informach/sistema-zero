@@ -1,5 +1,6 @@
 import type {
   PensaBoardHistory,
+  PensaBoardPlanSummary,
   PensaBoardSave,
   PensaBoardSaveResult,
   PensaBoardView,
@@ -19,6 +20,10 @@ export interface PensaBoardRepository {
       thumb: string | null
       /** O resumo do quadro da Faísca (lugares e figuras); `null` fora dela ou no salvo antes. */
       faisca: PensaFaiscaSummary | null
+      /** O resumo do plano do Família (17/12/2026); `null` = quadro sem plano. */
+      plan?: PensaBoardPlanSummary | null
+      /** Quantos cartões o quadro tem. */
+      cards?: number
     }>
   >
   get(context: LearningCreationContext, id: string): Promise<PensaBoardView>
