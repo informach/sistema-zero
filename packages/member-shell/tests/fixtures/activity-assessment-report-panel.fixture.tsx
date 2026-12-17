@@ -5,6 +5,7 @@ import { EXPLORADOR_BASICO_STOPS } from '@sistemazero/core/activity-games/explor
 import {
   ACTIVITY_LEARNING_NOTICE,
   type ActivityAssessmentStepFact,
+  ASSESSMENT_TIMING_NOTE,
   activityAssessmentReport,
   EXPLORADOR_SIMULADO_REPORT_NOTE,
 } from '@sistemazero/core/activity-learning'
@@ -31,6 +32,7 @@ const step = (
   lesson: number,
   choiceId: string,
   family = 'simulado-explorador:mirim-1-fase-1',
+  measure: { activeSeconds: number; readAloud: number } | null = null,
 ): ActivityAssessmentStepFact => ({
   title: `Questão ${number}`,
   criterion: `Questão ${number}: Tema da questão ${number}.`,
@@ -46,6 +48,7 @@ const step = (
     choiceId,
     summary: '',
     feedback: '',
+    ...(measure ?? {}),
   },
 })
 const item = (title: string, state: 'completed' | 'in_progress', report: unknown) => ({
@@ -74,7 +77,15 @@ test('o simulado encerrado ganha "Ver o relatório" com números, tabela, jogos 
   const mirim = activityAssessmentReport({
     startedAt: '2026-12-17T13:00:00Z',
     completedAt: '2026-12-17T13:41:00Z',
-    steps: [step(1, 1, 'a'), step(2, 8, 'b'), step(3, 9, 'blank')],
+    // 6 questões, 3 trechos de 2; a 5 é de antes da medição (o trecho 3 fica sem tempo).
+    steps: [
+      step(1, 1, 'a', undefined, { activeSeconds: 40, readAloud: 0 }),
+      step(2, 8, 'b', undefined, { activeSeconds: 130, readAloud: 2 }),
+      step(3, 9, 'blank', undefined, { activeSeconds: 25, readAloud: 1 }),
+      step(4, 1, 'a', undefined, { activeSeconds: 600, readAloud: 0 }),
+      step(5, 1, 'a'),
+      step(6, 1, 'a', undefined, { activeSeconds: 61, readAloud: 3 }),
+    ],
   })
   const canguru = activityAssessmentReport({
     startedAt: '2026-12-17T13:00:00Z',
@@ -125,7 +136,7 @@ test('o simulado encerrado ganha "Ver o relatório" com números, tabela, jogos 
       node.querySelector('summary')?.textContent?.includes('Ver o relatório'),
     )
     const text = first?.textContent ?? ''
-    expect(text.includes('1 de 3')).toBe(true)
+    expect(text.includes('4 de 6')).toBe(true)
     expect(text.includes('41 min')).toBe(true)
     expect(text.includes('Tema da questão 2')).toBe(true)
     expect(text.includes('aula 08')).toBe(true)
@@ -144,11 +155,33 @@ test('o simulado encerrado ganha "Ver o relatório" com números, tabela, jogos 
     expect(text.includes(`Jogo 01 · ${firstStop.title}`)).toBe(false)
     expect(text.includes(EXPLORADOR_SIMULADO_REPORT_NOTE)).toBe(true)
     expect(text.includes('regra do Canguru')).toBe(false)
+    // O tempo por trecho (minutos arredondados), as leituras e as colunas da tabela.
+    expect(text.includes('Tempo por trecho')).toBe(true)
+    expect(text.includes('Trecho 1: cerca de 3 min')).toBe(true)
+    expect(text.includes('Trecho 2: cerca de 10 min')).toBe(true)
+    expect(text.includes('Trecho 3: –sem medição')).toBe(true)
+    expect(text.includes('Pediu a leitura em 3 das 6.')).toBe(true)
+    expect(text.includes(ASSESSMENT_TIMING_NOTE)).toBe(true)
+    const rows = [...(first?.querySelectorAll('tbody tr') ?? [])].map((row) =>
+      [...row.querySelectorAll('td')].slice(-2).map((cell) => cell.textContent),
+    )
+    expect(rows).toEqual([
+      ['40 s', '0não pediu a leitura'],
+      ['cerca de 2 min', '🔊 2pediu a leitura 2 vezes'],
+      ['25 s', '🔊 1pediu a leitura 1 vez'],
+      ['cerca de 10 min', '0não pediu a leitura'],
+      ['–sem medição', '–sem medição'],
+      ['cerca de 1 min', '🔊 3pediu a leitura 3 vezes'],
+    ])
     const other = second?.textContent ?? ''
     // 24 + 3 − 1,25 + 0 = 25,75 de 24 + 12 = 36.
     expect(other.includes('Pontos pela regra do Canguru')).toBe(true)
     expect(other.includes('25,75 de 36')).toBe(true)
     expect(other.includes('1 h 05 min')).toBe(true)
+    // Prova de antes da medição: sem o quadro do tempo e sem as colunas.
+    expect(other.includes('Tempo por trecho')).toBe(false)
+    expect(other.includes('Ouviu')).toBe(false)
+    expect(other.includes('Pediu a leitura')).toBe(false)
   } finally {
     await act(async () => root.unmount())
     container.remove()

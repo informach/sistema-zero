@@ -162,7 +162,13 @@ describe.skipIf(!accessRightsDatabaseUrl)(
       expect((await candidates(f.kid, f.library.id)).items[0]?.novelty).toBe('practice')
       view = await respond(f.kid, view, {
         state: incorrect,
-        support: { access: true, solutionHint: false, openedHints: 0 },
+        support: {
+          access: true,
+          solutionHint: false,
+          openedHints: 0,
+          readAloud: 2,
+          activeSeconds: 47,
+        },
       })
       const pending = await report(f.kid)
       expect(pending.skills[0]).toMatchObject({
@@ -208,6 +214,13 @@ describe.skipIf(!accessRightsDatabaseUrl)(
         answer: { letter: null, text: 'Testar → Planejar → Criar' },
       })
       expect(detail?.questions[0]?.errorHint).not.toBeNull()
+      // O tempo e as leituras vêm do apoio da última resposta da etapa.
+      expect(detail?.questions[0]).toMatchObject({ activeSeconds: 47, readAloud: 2 })
+      expect(detail).toMatchObject({
+        sections: [{ number: 1, from: 1, to: 1, activeSeconds: 47 }],
+        readQuestions: 1,
+        readAloudTotal: 2,
+      })
       expect(finished.skills[0]).toMatchObject({
         completedAttempts: 1,
         assessmentItems: 1,

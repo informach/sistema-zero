@@ -6,10 +6,11 @@
   (`SimuladoDoExplorador`, o estado e o servidor; `AberturaDoSimulado`, a ficha), `telas.tsx` (as
   seis telas do canvas: abertura, questão, pausa, as questões, resultado e correção), `pecas.tsx`
   (barra, bolinhas, botão com degrau, alternativa, Zappy com balão) e `modelo.tsx` (puro:
-  `lerSimulado`, `dividirEmTrechos`, `corrigir`, `valeTreinar`). `modelo` é `.tsx` por causa do
+  `lerSimulado`, `trechosDaProva`, `corrigir`, `valeTreinar`, `medidorDoSimulado`). `modelo` é `.tsx` por causa do
   export `./components/*`. Os desenhos (`figuras/`) são de outro lote.
-- Trechos vêm do número de questões: três iguais quando divide por 3 (15 → 5, 24 → 8); senão três
-  quase iguais; até 5, um só. Retrato pelo `useRetrato` (palco < 640 px).
+- Trechos vêm do número de questões pela régua do core (`assessmentSections`, a mesma do relatório
+  e do Admin; `trechosDaProva` só passa para índices 0-based): três iguais quando divide por 3
+  (15 → 5, 24 → 8); senão três quase iguais; até 5, um só. Retrato pelo `useRetrato` (palco < 640 px).
 - Servidor: cada toque salva (`save`, fila em série, 409 relê e tenta uma vez); Entregar envia
   `submit` de cada questão (a escolha ou `blank`; pula o que já foi entregue igual, então "Tentar de
   novo" não reenvia) e depois `complete`; sem `assessmentReview` na resposta, relê. Acerto =
@@ -19,6 +20,14 @@
   (`sz-simulado-explorador:<tentativa>`), para voltar na mesma questão; sem isso (outro aparelho),
   pulada = sem resposta e abre na primeira sem resposta. `pularAbertura` (a ficha já mostrou a
   abertura) nunca mostra a abertura de novo.
+- Medição (17/12/2026): `medidorDoSimulado` conta o tempo de cada questão só com a TELA DA QUESTÃO
+  aberta e `visibilityState === 'visible'` (pausa, as questões, resultado e correção não contam;
+  cada trecho seguido vale até 10 min) e as leituras (toque no Ouvir da questão que COMEÇA a leitura,
+  pelo `onClickCapture` do invólucro em `BarraDoSimulado`; o "Parar" não conta). Os acumulados vão
+  em `support.readAloud`/`activeSeconds` de todo `save`/`submit` (inclusive o `blank`), ficam no
+  `localStorage` com as puladas (`ms`, `leituras`) e partem do maior entre o aparelho e o `support`
+  que o servidor devolveu. A repetição por queda de rede reusa o `operationId` E o `support`
+  congelado no primeiro envio (a chave é o comando sem o apoio). Relógio injetável: prop `relogio`.
 - Ouvir da barra (`ZappyOuvirButton`, voz da plataforma com recurso ao aparelho): a questão lê
   `[enunciado, "A, 542. B, 524. …"]`, o mesmo texto de `vozes/simulados-explorador.elevenlabs.txt`
   sem as marcações; as outras telas leem o que está nelas. Nada de texto escrito pela criança.
