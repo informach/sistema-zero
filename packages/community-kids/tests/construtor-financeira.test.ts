@@ -14,7 +14,7 @@ import {
 
 test('Finanças do Construtor · mapa reconhece os três níveis e rejeita misturas de títulos e rodadas', async () => {
   const titles: { title: string }[] = []
-  for (const tier of ['basico', 'intermediario', 'avancado']) {
+  for (const tier of ['basico', 'intermediario', 'avancado'] as const) {
     const file = resolve(
       import.meta.dirname,
       '../../../docs/aulas-interativas/construtor/educacao-financeira/nativo/educacao-financeira-construtor-' +
@@ -30,6 +30,7 @@ test('Finanças do Construtor · mapa reconhece os três níveis e rejeita mistu
       const variant = c.variants[0]
       if (!variant) throw Error('Sem variante')
       const content = toLearnerActivityContent(c, variant.id)
+      if (!content) throw Error('Atividade sem conteúdo para a criança')
       expect(financeTier(content.title)).toBe(tier)
       expect(financeNumber(content.title)).toBe(i + 1)
       expect(financeGame(content)).toBe(i + 1)
