@@ -214,6 +214,11 @@ autorizações (`upstreamError`: 404 "Estas autorizações não estão disponív
   `quietGuardianInbox` é a caixa dos arquivos do responsável (aba "Criações" do Família), para
   todas as faixas.
 - As telas em si moram no `pinta` e no `molda` (seções "Faísca" e "Explorador" dos CLAUDE.md de lá).
+- Construtor (17/12/2026): o `useFaiscaToolHost` liga a tela cheia e o "Como fazer" só com
+  `CONSTRUTOR_FORMATO.grava` (`@sistemazero/core/creations/named-versions`, o passo B do rollout do
+  formato novo); no passo A o Construtor segue no editor comum, com o menu. O Inventor nunca.
+  `pinta-client` e `molda-client` passam `planParts` (as partes que a missão do Pensa pediu à
+  ferramenta: `assetSlots` dos tipos dela) para o Plano da tela do Construtor.
 
 ## Pensa Faísca → Estúdio: "Fazer no Estúdio" (15/12/2026)
 

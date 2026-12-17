@@ -7,6 +7,7 @@ Object.assign(globalThis, { IS_REACT_ACT_ENVIRONMENT: true })
 const { act } = await import('react')
 const { createRoot } = await import('react-dom/client')
 const { useFaiscaToolHost } = await import('../../src/components/creator/faisca-tool-host')
+const { CONSTRUTOR_FORMATO } = await import('@sistemazero/core/creations/named-versions')
 
 type Visto = ReturnType<typeof useFaiscaToolHost>
 
@@ -49,6 +50,24 @@ test('o Explorador com o editor aberto também fica em tela cheia', () => {
   expect(marcado()).toBe(false)
 })
 
+test('o Construtor só tem tela cheia com o formato novo ligado (passo B)', () => {
+  const antes = CONSTRUTOR_FORMATO.grava
+  try {
+    CONSTRUTOR_FORMATO.grava = true
+    const ligado = montar('construtor', true)
+    expect(marcado()).toBe(true)
+    expect(ligado.vistos.at(-1)?.askHelp).toEqual({ href: '/como-fazer', label: 'Como fazer' })
+    ligado.desmontar()
+    CONSTRUTOR_FORMATO.grava = false
+    const desligado = montar('construtor', true)
+    expect(marcado()).toBe(false)
+    expect(desligado.vistos.at(-1)?.askHelp).toBeNull()
+    desligado.desmontar()
+  } finally {
+    CONSTRUTOR_FORMATO.grava = antes
+  }
+})
+
 test('a galeria e as outras faixas seguem com o menu', () => {
   const galeria = montar('faisca', false)
   expect(marcado()).toBe(false)
@@ -56,9 +75,9 @@ test('a galeria e as outras faixas seguem com o menu', () => {
   const galeriaExplorador = montar('explorador', false)
   expect(marcado()).toBe(false)
   galeriaExplorador.desmontar()
-  const construtor = montar('construtor', true)
+  const inventor = montar('inventor', true)
   expect(marcado()).toBe(false)
-  construtor.desmontar()
+  inventor.desmontar()
   const semFaixa = montar(null, true)
   expect(marcado()).toBe(false)
   semFaixa.desmontar()
@@ -74,7 +93,7 @@ test('o "Me ajuda" existe na Faísca e no Explorador e leva à ajuda do Kids', (
   const explorador = montar('explorador', true)
   expect(explorador.vistos.at(-1)?.askHelp).toEqual({ href: '/como-fazer', label: 'Me ajuda' })
   explorador.desmontar()
-  const construtor = montar('construtor', true)
-  expect(construtor.vistos.at(-1)?.askHelp).toBeNull()
-  construtor.desmontar()
+  const inventor = montar('inventor', true)
+  expect(inventor.vistos.at(-1)?.askHelp).toBeNull()
+  inventor.desmontar()
 })

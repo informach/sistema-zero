@@ -355,6 +355,9 @@ export function PintaClient({
           }
         : undefined
     const taskSession = missionSession
+    const planParts = (missionSession?.assetSlots ?? [])
+      .filter((item) => ['sprite', 'background', 'tileset', 'tilemap'].includes(item.kind))
+      .map((item) => ({ id: item.id, name: item.name }))
     return {
       theme,
       presentation,
@@ -366,6 +369,9 @@ export function PintaClient({
       ...(stableAllowTools ? { allowTools: stableAllowTools } : {}),
       ...(stableDrawingSize ? { newDrawingSize: stableDrawingSize } : {}),
       ...(guardianInbox ? { guardianInbox } : {}),
+      // O Plano do Construtor (proposta de 17/12/2026): as partes de arte que a missão do Pensa
+      // pediu ao Pinta. Fora de uma missão, a criança cria a lista na própria tela.
+      ...(planParts.length ? { planParts } : {}),
       studioOwned: canSendDrawing,
       // "Abrir o Estúdio" (link no sucesso da ponte).
       onOpenStudio: () =>

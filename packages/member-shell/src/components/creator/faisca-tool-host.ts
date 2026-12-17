@@ -1,6 +1,7 @@
 'use client'
 
 import type { AgeBand } from '@sistemazero/core/age-bands'
+import { CONSTRUTOR_FORMATO } from '@sistemazero/core/creations/named-versions'
 import { kidsPlatformPresentation } from '@sistemazero/core/kids-platform'
 import type { GuardianCreationTool } from '@sistemazero/core/parent-controls/guardian-creations'
 import { useEffect, useMemo } from 'react'
@@ -20,8 +21,8 @@ export function quietGuardianInbox(tool: GuardianCreationTool, viewerId: string)
 }
 
 /**
- * O que o host do Kids dá às ferramentas da Faísca e do Explorador (propostas "Pinta e Molda para
- * a Faísca", 16/12/2026, e "para o Explorador", 17/12/2026): o "Me ajuda" da barra e a tela cheia
+ * O que o host do Kids dá às ferramentas da Faísca, do Explorador e do Construtor (propostas "Pinta
+ * e Molda para a Faísca", 16/12/2026, "para o Explorador" e "para o Construtor", 17/12/2026): o "Me ajuda" da barra e a tela cheia
  * enquanto o editor está aberto. As duas faixas têm tela própria no Pinta e no Molda.
  *
  * A tela cheia é a MESMA marca da tela de jogo da Faísca (`html[data-faisca-tela-cheia]`, regra em
@@ -31,7 +32,10 @@ export function quietGuardianInbox(tool: GuardianCreationTool, viewerId: string)
 export function useFaiscaToolHost(band: AgeBand | null | undefined, editorOpen: boolean) {
   const faisca = band === 'faisca'
   const explorador = band === 'explorador'
-  const telaPropria = faisca || explorador
+  // O Construtor (proposta de 17/12/2026) só tem tela própria com o formato novo ligado
+  // (`CONSTRUTOR_FORMATO.grava`, o passo B do rollout); antes disso segue no editor comum, com o menu.
+  const construtor = band === 'construtor' && CONSTRUTOR_FORMATO.grava
+  const telaPropria = faisca || explorador || construtor
   useEffect(() => {
     if (!telaPropria || !editorOpen) return
     const raiz = document.documentElement
@@ -43,5 +47,5 @@ export function useFaiscaToolHost(band: AgeBand | null | undefined, editorOpen: 
     () => (telaPropria ? { href: '/como-fazer', label: helpLabel } : null),
     [telaPropria, helpLabel],
   )
-  return { faisca, explorador, askHelp }
+  return { faisca, explorador, construtor, askHelp }
 }
