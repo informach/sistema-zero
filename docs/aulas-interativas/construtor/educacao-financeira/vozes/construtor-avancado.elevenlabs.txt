@@ -1,0 +1,2601 @@
+[warm, playful voice] Desocupe uma sala.
+
+[warm, playful voice] Deixe mais uma vazia.
+
+[warm, playful voice] Alugue a primeira de novo.
+
+[warm, playful voice] O aluguel de uma sala voltou para a soma.
+
+[warm, playful voice] Abra a primeira pista.
+
+[warm, playful voice] Abra a segunda para comparar.
+
+[warm, playful voice] Experimente marcar a primeira.
+
+[warm, playful voice] A marca mostra a escolha. Você pode mudar antes de conferir.
+
+[warm, playful voice] Aplique o aumento primeiro.
+
+[warm, playful voice] Experimente usar o preço antigo.
+
+[warm, playful voice] Teste o desconto sobre o novo preço.
+
+[warm, playful voice] O preço final mudou quando a base mudou.
+
+[warm, playful voice] Avance uma rodada nas duas contas.
+
+[warm, playful voice] Avance mais uma e veja a diferença.
+
+[warm, playful voice] Volte uma rodada.
+
+[warm, playful voice] Observe em qual conta o ganho passa a render.
+
+[warm, playful voice] Acrescente um pacote à loja A.
+
+[warm, playful voice] Agora veja a outra cesta.
+
+[warm, playful voice] Retire o pacote da loja B.
+
+[warm, playful voice] Compare as quantidades e os totais antes de marcar a loja.
+
+[warm, playful voice] Uma peça para o lanche.
+
+[warm, playful voice] Outra para o cofrinho.
+
+[warm, playful voice] Devolva a do cofrinho.
+
+[warm, playful voice] Veja como mudou a quantidade livre.
+
+[warm, playful voice] Abra o primeiro final.
+
+[warm, playful voice] Agora abra o segundo.
+
+[warm, playful voice] Teste um resultado abaixo de zero.
+
+[warm, playful voice] O sinal de menos mostra uma perda.
+
+[warm, playful voice] Marque o plano A.
+
+[warm, playful voice] Marque também o plano B.
+
+[warm, playful voice] Desmarque o plano A.
+
+[warm, playful voice] Compare o início da faixa verde com o prazo em amarelo.
+
+[warm, playful voice] Teste uma base.
+
+[warm, playful voice] Veja como os juros mudam com outra base.
+
+[warm, playful voice] Compare o valor inicial e o saldo atualizado.
+
+[warm, playful voice] Confira qual regra vale nesta rodada.
+
+[warm, playful voice] Marque um recibo.
+
+[warm, playful voice] Acrescente outro movimento.
+
+[warm, playful voice] Retire o primeiro recibo.
+
+[warm, playful voice] Veja como a conta mudou.
+
+[warm, playful voice] Avance uma semana.
+
+[warm, playful voice] Mais uma semana de economia.
+
+[warm, playful voice] Volte uma semana.
+
+[warm, playful voice] Observe o valor guardado e a meta.
+
+[warm, playful voice] Acrescente um livro.
+
+[warm, playful voice] Veja o preço de dois.
+
+[warm, playful voice] Retire um livro.
+
+[warm, playful voice] Confira quanto ainda pode gastar.
+
+[warm, playful voice] Valor das notas
+
+[warm, playful voice] O valor da carteira é a soma do que está escrito nas notas.
+
+[warm, playful voice] Uma nota de dez equivale a duas de cinco.
+
+[warm, playful voice] Some as quatro notas. Só depois compare com a nota de R$ 20.
+
+[warm, playful voice] Vou colocar uma nota de cinco reais.
+
+[warm, playful voice] Agora tenho cinco reais. Vou acrescentar uma nota de dez.
+
+[warm, playful voice] Duas notas, quinze reais. Vou retirar a de cinco.
+
+[warm, playful voice] Ficou uma nota de dez reais. O total acompanha as notas.
+
+[warm, playful voice] Notas de R$ 5. 0.
+
+[warm, playful voice] Notas de R$ 5. 1.
+
+[warm, playful voice] Notas de R$ 5. 2.
+
+[warm, playful voice] Notas de R$ 5. 3.
+
+[warm, playful voice] Notas de R$ 5. 4.
+
+[warm, playful voice] Notas de R$ 5. 5.
+
+[warm, playful voice] Notas de R$ 5. 6.
+
+[warm, playful voice] Notas de R$ 5. 7.
+
+[warm, playful voice] Notas de R$ 10. 0.
+
+[warm, playful voice] Notas de R$ 10. 1.
+
+[warm, playful voice] Notas de R$ 10. 2.
+
+[warm, playful voice] Notas de R$ 10. 3.
+
+[warm, playful voice] Notas de R$ 10. 4.
+
+[warm, playful voice] Vou testar um valor no primeiro quadro.
+
+[warm, playful voice] Agora a barra mostra o valor escolhido. Vou completar o outro lado.
+
+[warm, playful voice] Com os dois números dá para comparar. Posso trocar o primeiro.
+
+[warm, playful voice] A barra e a conta mudaram. Agora teste seus próprios cálculos.
+
+[warm, playful voice] Antes. 4 × R$ 5
+
+[warm, playful voice] R$ 25
+
+[warm, playful voice] R$ 20
+
+[warm, playful voice] R$ 15
+
+[warm, playful voice] Depois. 1 × R$ 20
+
+[warm, playful voice] R$ 5
+
+[warm, playful voice] R$ 10
+
+[warm, playful voice] Copom e CDB
+
+[warm, playful voice] O Copom é o comitê do Banco Central que define a meta da taxa básica de juros. CDB é um depósito a prazo em banco.
+
+[warm, playful voice] Um banco pode mudar o que oferece em um CDB sem mudar a meta da Selic.
+
+[warm, playful voice] Quem pode mudar a meta? Separe a decisão do banco da decisão do Copom.
+
+[warm, playful voice] Leia o bilhete. Enviou R$ 25 da conta.
+
+[warm, playful voice] Escolhi esta ficha. Pix. Vou colocá-la no bilhete.
+
+[warm, playful voice] A ficha entrou. Agora veja como retirá-la.
+
+[warm, playful voice] A ficha voltou ao lugar. Agora é sua vez.
+
+[warm, playful voice] Registro A
+
+[warm, playful voice] Registro B
+
+[warm, playful voice] Registro A. CDB de 90% para 95% do CDI. Meta sem mudança.
+
+[warm, playful voice] Registro B. O novo CDB obrigou o Copom a subir a meta.
+
+[warm, playful voice] Vamos montar um relatório com duas frases.
+
+[warm, playful voice] O primeiro toque incluiu uma frase.
+
+[warm, playful voice] Já há duas. Ainda podemos trocar uma delas.
+
+[warm, playful voice] Toquei de novo e retirei uma frase. Agora escolha as que fazem sentido.
+
+[warm, playful voice] O banco oferece o CDB.
+
+[warm, playful voice] O Copom decide a meta da Selic.
+
+[warm, playful voice] O banco pode mudar a meta nacional.
+
+[warm, playful voice] Necessidade e desejo
+
+[warm, playful voice] Uma necessidade depende do que a pessoa precisa fazer e das opções que tem.
+
+[warm, playful voice] A mesma bicicleta pode levar alguém à escola ou servir para passear.
+
+[warm, playful voice] Some o preço do estojo e o do chaveiro avulso. Compare a soma com R$ 30.
+
+[warm, playful voice] Leia o bilhete. O lápis acabou antes da prova.
+
+[warm, playful voice] Escolhi esta ficha. Essencial. Vou colocá-la no bilhete.
+
+[warm, playful voice] Veja os dois cartões e a primeira linha.
+
+[warm, playful voice] Marquei uma opção na primeira linha.
+
+[warm, playful voice] Na outra linha também posso testar uma opção.
+
+[warm, playful voice] Troquei a primeira escolha. Cada linha tem seu próprio pedido.
+
+[warm, playful voice] Avulsos. R$ 10 por lápis
+
+[warm, playful voice] Pacote. 4 por R$ 34
+
+[warm, playful voice] Pedido de 3 lápis
+
+[warm, playful voice] Pedido de 4 lápis
+
+[warm, playful voice] Sem brinde. 1 estojo
+
+[warm, playful voice] R$ 24
+
+[warm, playful voice] R$ 30
+
+[warm, playful voice] R$ 6
+
+[warm, playful voice] Com brinde. R$ 24 + R$ 6
+
+[warm, playful voice] R$ 36
+
+[warm, playful voice] Dinheiro comprometido
+
+[warm, playful voice] É a parte do saldo que já foi reservada para pagar algo.
+
+[warm, playful voice] Com R$ 30 e uma conta de R$ 12, sobram R$ 18 livres.
+
+[warm, playful voice] Some primeiro o dinheiro novo. Depois tire a conta e a compra.
+
+[warm, playful voice] Carteira. Mais R$ 100.
+
+[warm, playful voice] Conta. Menos R$ 50.
+
+[warm, playful voice] Compra. Menos R$ 55.
+
+[warm, playful voice] Carteira. Mais R$ 120.
+
+[warm, playful voice] Presente futuro. Mais R$ 15.
+
+[warm, playful voice] Conta reservada. Menos R$ 60.
+
+[warm, playful voice] Disponível. R$ 120 − R$ 60
+
+[warm, playful voice] R$ 60
+
+[warm, playful voice] R$ 120
+
+[warm, playful voice] R$ 80
+
+[warm, playful voice] Falta para o tênis. R$ 70 − livre
+
+[warm, playful voice] R$ 50
+
+[warm, playful voice] Preço por unidade
+
+[warm, playful voice] É o valor de cada item. Divida o preço do pacote pelo número de itens.
+
+[warm, playful voice] Duas garrafas por R$ 10 custam R$ 5 cada. Se só precisa de uma, compare o gasto no caixa.
+
+[warm, playful voice] Calcule dois avulsos de R$ 40 e compare o total com o preço do par.
+
+[warm, playful voice] Loja A. 2 por R$ 69. Entrega grátis.
+
+[warm, playful voice] Loja B. 1 por R$ 35. Entrega grátis.
+
+[warm, playful voice] Loja A. 2 por R$ 79. Entrega grátis.
+
+[warm, playful voice] Loja B. 1 por R$ 40. Entrega grátis.
+
+[warm, playful voice] Aporte
+
+[warm, playful voice] É o dinheiro que a pessoa coloca no plano. Uma meta diz quanto ela quer juntar.
+
+[warm, playful voice] Com R$ 30 guardados, mais um aporte de R$ 5 leva o total a R$ 35.
+
+[warm, playful voice] Some quatro depósitos de R$ 20 e o último de R$ 10 ao valor inicial.
+
+[warm, playful voice] A meta é R$ 120.
+
+[warm, playful voice] A meta é R$ 135.
+
+[warm, playful voice] Porcentagem
+
+[warm, playful voice] É uma parte de um total. Metade pode ser escrita como 50%, 0,5 ou uma de duas partes iguais.
+
+[warm, playful voice] A metade de 10 vale 5. A metade de 20 vale 10.
+
+[warm, playful voice] Divida 240 por quatro e compare o resultado com metade de 120.
+
+[warm, playful voice] Use o sinal de mais no primeiro quadro.
+
+[warm, playful voice] O primeiro valor mudou. Agora mexa no segundo.
+
+[warm, playful voice] Veja o resultado com as duas mudanças.
+
+[warm, playful voice] Desfiz só a primeira. Você pode ajustar os dois valores.
+
+[warm, playful voice] Caixa de 80. 0.
+
+[warm, playful voice] Caixa de 80. 1.
+
+[warm, playful voice] Caixa de 80. 2.
+
+[warm, playful voice] Caixa de 80. 3.
+
+[warm, playful voice] Caixa de 80. 4.
+
+[warm, playful voice] Caixa de 160. 0.
+
+[warm, playful voice] Caixa de 160. 1.
+
+[warm, playful voice] Caixa de 160. 2.
+
+[warm, playful voice] Caixa de 160. 3.
+
+[warm, playful voice] Caixa de 160. 4.
+
+[warm, playful voice] Caixa de 120. 0.
+
+[warm, playful voice] Caixa de 120. 1.
+
+[warm, playful voice] Caixa de 120. 2.
+
+[warm, playful voice] Caixa de 120. 3.
+
+[warm, playful voice] Caixa de 120. 4.
+
+[warm, playful voice] Caixa de 240. 0.
+
+[warm, playful voice] Caixa de 240. 1.
+
+[warm, playful voice] Caixa de 240. 2.
+
+[warm, playful voice] Caixa de 240. 3.
+
+[warm, playful voice] Caixa de 240. 4.
+
+[warm, playful voice] Caixa menor. 120 ÷ 2
+
+[warm, playful voice] 60 peças
+
+[warm, playful voice] 30 peças
+
+[warm, playful voice] 120 peças
+
+[warm, playful voice] Caixa maior. 240 ÷ 2
+
+[warm, playful voice] 240 peças
+
+[warm, playful voice] Base de cálculo
+
+[warm, playful voice] É o valor usado para calcular a porcentagem.
+
+[warm, playful voice] 10% de R$ 50 são R$ 5. Se o preço mudar para R$ 60, os mesmos 10% passam a valer R$ 6.
+
+[warm, playful voice] Retire R$ 20 do preço de R$ 220. Agora o desconto tem valor fixo.
+
+[warm, playful voice] Primeiro, o desconto.
+
+[warm, playful voice] O preço caiu. Vou testar o aumento sobre o preço antigo.
+
+[warm, playful voice] E se eu usar o preço que está na etiqueta agora?
+
+[warm, playful voice] A base muda o aumento em reais. Confira os dois resultados.
+
+[warm, playful voice] Primeiro. 10% de R$ 200
+
+[warm, playful voice] R$ 22
+
+[warm, playful voice] Depois. 10% de R$ 220
+
+[warm, playful voice] R$ 2
+
+[warm, playful voice] Capital e juros
+
+[warm, playful voice] Capital é o dinheiro do início. Juros são o valor que se ganha ou se paga pelo uso do dinheiro.
+
+[warm, playful voice] Nos juros simples, a taxa de cada rodada é aplicada sobre o capital inicial.
+
+[warm, playful voice] O ganho de cada período continua igual. Some mais um ao saldo de R$ 120.
+
+[warm, playful voice] Começamos com R$ 200. Após uma rodada, temos R$ 220.
+
+[warm, playful voice] Começamos com R$ 400. Após uma rodada, temos R$ 420.
+
+[warm, playful voice] Primeiro ganho. R$ 110 − R$ 100
+
+[warm, playful voice] R$ 11
+
+[warm, playful voice] Segundo ganho. R$ 120 − R$ 110
+
+[warm, playful voice] Juros compostos
+
+[warm, playful voice] Quando os juros ficam na conta, eles também podem render na próxima rodada.
+
+[warm, playful voice] Com R$ 50 no início e R$ 5 de ganho, a nova base é R$ 55 se tudo ficar na conta.
+
+[warm, playful voice] Se o primeiro ganho sair, quanto do dinheiro inicial permanece?
+
+[warm, playful voice] R$ 21
+
+[warm, playful voice] Segundo ganho. R$ 121 − R$ 110
+
+[warm, playful voice] Parcela
+
+[warm, playful voice] É cada pagamento de uma compra dividida. Uma parte pode pagar juros e outra reduzir a dívida. Essa redução é a amortização.
+
+[warm, playful voice] Uma entrada é paga uma vez, antes das parcelas.
+
+[warm, playful voice] Reserve a conta e olhe o dinheiro que fica livre para todos os pagamentos.
+
+[warm, playful voice] Saldo. Mais R$ 90.
+
+[warm, playful voice] À vista. Menos R$ 75.
+
+[warm, playful voice] Parcela. Menos R$ 30.
+
+[warm, playful voice] 1ª parcela. Menos R$ 30.
+
+[warm, playful voice] Livre hoje. R$ 90 − R$ 50
+
+[warm, playful voice] R$ 40
+
+[warm, playful voice] R$ 90
+
+[warm, playful voice] Em parcelas. 3 × R$ 30
+
+[warm, playful voice] R$ 75
+
+[warm, playful voice] Inflação
+
+[warm, playful voice] É um aumento geral de preços ao longo do tempo. O poder de compra mostra o que se consegue levar com o dinheiro.
+
+[warm, playful voice] Se um livro fica mais caro, o mesmo dinheiro pode comprar menos livros.
+
+[warm, playful voice] Faça grupos de três fichas. Confira se as que sobram pagam mais um suco.
+
+[warm, playful voice] Antes. 10 fichas ÷ 5
+
+[warm, playful voice] 2 fichas
+
+[warm, playful voice] 5 fichas
+
+[warm, playful voice] 1 ficha
+
+[warm, playful voice] Hoje. 10 fichas ÷ 2
+
+[warm, playful voice] 8 fichas
+
+[warm, playful voice] Selic
+
+[warm, playful voice] É a taxa básica de juros do Brasil. O Copom, um grupo do Banco Central, decide a meta da Selic.
+
+[warm, playful voice] Os juros influenciam o crédito. Para acompanhar os preços, podemos olhar o IPCA.
+
+[warm, playful voice] Empréstimos podem ter custos diferentes mesmo com a mesma taxa de referência.
+
+[warm, playful voice] Leia o bilhete. Mudou o custo da cesta de famílias.
+
+[warm, playful voice] Escolhi esta ficha. IPCA. Vou colocá-la no bilhete.
+
+[warm, playful voice] Registro A. A meta caiu 2 pontos percentuais.
+
+[warm, playful voice] Registro B. Agora todo banco empresta a 10% ao ano.
+
+[warm, playful voice] A Selic serve de referência.
+
+[warm, playful voice] Custos e risco podem mudar a oferta.
+
+[warm, playful voice] Os dois números precisam ser iguais.
+
+[warm, playful voice] Produção e PIB
+
+[warm, playful voice] O PIB mede o valor dos bens e serviços finais produzidos em um território durante um período.
+
+[warm, playful voice] Um preço maior pode elevar o total vendido sem mudar a quantidade.
+
+[warm, playful voice] Multiplique oito por quatro. Compare tanto os reais quanto os pães.
+
+[warm, playful voice] Pães. 0.
+
+[warm, playful voice] Pães. 1.
+
+[warm, playful voice] Pães. 2.
+
+[warm, playful voice] Pães. 3.
+
+[warm, playful voice] Pães. 4.
+
+[warm, playful voice] Pães. 5.
+
+[warm, playful voice] Pães. 6.
+
+[warm, playful voice] Pães. 7.
+
+[warm, playful voice] Pães. 8.
+
+[warm, playful voice] Pães. 9.
+
+[warm, playful voice] Pães. 10.
+
+[warm, playful voice] Preço por pão. 0.
+
+[warm, playful voice] Preço por pão. 1.
+
+[warm, playful voice] Preço por pão. 2.
+
+[warm, playful voice] Preço por pão. 3.
+
+[warm, playful voice] Preço por pão. 4.
+
+[warm, playful voice] Preço por pão. 5.
+
+[warm, playful voice] Antes. 10 × R$ 2
+
+[warm, playful voice] R$ 12
+
+[warm, playful voice] Hoje. 10 × R$ 3
+
+[warm, playful voice] R$ 13
+
+[warm, playful voice] Prazo e liquidez
+
+[warm, playful voice] O prazo indica quando você pretende usar o dinheiro. A liquidez mostra a facilidade de transformá-lo em dinheiro disponível.
+
+[warm, playful voice] Se o passeio é amanhã, um resgate só na próxima semana chega tarde.
+
+[warm, playful voice] As duas pessoas precisam do dinheiro antes do fim do bloqueio.
+
+[warm, playful voice] Leia o bilhete. Resgate só na sexta.
+
+[warm, playful voice] Escolhi esta ficha. Acesso. Vou colocá-la no bilhete.
+
+[warm, playful voice] Plano Sol. Dia 3 · R$ 41
+
+[warm, playful voice] Plano Lua. Dia 7 · R$ 43
+
+[warm, playful voice] Passeio no dia 5
+
+[warm, playful voice] Passeio no dia 9
+
+[warm, playful voice] O plano não atende Lia.
+
+[warm, playful voice] Bia ainda deve conferir o risco.
+
+[warm, playful voice] O maior ganho serve para as duas.
+
+[warm, playful voice] Crédito e mercado
+
+[warm, playful voice] Risco de crédito é a possibilidade de quem deve não pagar. Risco de mercado inclui mudanças de preço.
+
+[warm, playful voice] Uma garantia de crédito não impede a queda do preço de venda.
+
+[warm, playful voice] Confira se faltou pagamento ou se a oferta de compra diminuiu.
+
+[warm, playful voice] Leia o bilhete. O emissor não pagou.
+
+[warm, playful voice] Escolhi esta ficha. Crédito. Vou colocá-la no bilhete.
+
+[warm, playful voice] Registro A. Qual foi a oferta de mercado no dia da venda.
+
+[warm, playful voice] Registro B. Qual fundo devolve toda queda de preço.
+
+[warm, playful voice] A proteção sempre cobre a queda.
+
+[warm, playful voice] A proteção tem condições.
+
+[warm, playful voice] Vender cedo pode causar perda.
+
+[warm, playful voice] Renda fixa
+
+[warm, playful voice] A regra do rendimento é combinada no começo. O valor final pode depender de um indicador que ainda vai mudar.
+
+[warm, playful voice] Receber 100% de uma taxa é acompanhar a taxa inteira. Há riscos mesmo com uma regra conhecida.
+
+[warm, playful voice] A data do contrato mudou ou apenas o valor oferecido para vender hoje?
+
+[warm, playful voice] Leia o bilhete. Taxa de 8% ao ano.
+
+[warm, playful voice] Escolhi esta ficha. Prefixado. Vou colocá-la no bilhete.
+
+[warm, playful voice] Oferta Sol. Venda por R$ 96
+
+[warm, playful voice] Oferta Lua. Venda por R$ 103
+
+[warm, playful voice] Ganho de R$ 3
+
+[warm, playful voice] Perda de R$ 4
+
+[warm, playful voice] Venda hoje. Oferta atual
+
+[warm, playful voice] R$ 100
+
+[warm, playful voice] R$ 96
+
+[warm, playful voice] R$ 110
+
+[warm, playful voice] No vencimento. Combinado
+
+[warm, playful voice] CDI e IPCA
+
+[warm, playful voice] A taxa do CDI acompanha operações de curtíssimo prazo entre bancos. O IPCA mede a mudança de preços de uma cesta de consumo.
+
+[warm, playful voice] Uma parte do CDI é uma parte da taxa. Já o IPCA acompanha o custo de produtos e serviços.
+
+[warm, playful voice] Compare o que cada aplicação rendeu no mesmo prazo. A pergunta é sobre o passado.
+
+[warm, playful voice] Leia o bilhete. De janeiro a junho.
+
+[warm, playful voice] Escolhi esta ficha. Período. Vou colocá-la no bilhete.
+
+[warm, playful voice] Registro A. R$ 6 em maio sobre R$ 100.
+
+[warm, playful voice] Registro B. R$ 7 no ano sobre R$ 200.
+
+[warm, playful voice] O maior número sempre vence.
+
+[warm, playful voice] Os períodos são diferentes.
+
+[warm, playful voice] Precisamos de dados do mesmo intervalo.
+
+[warm, playful voice] Regra da poupança
+
+[warm, playful voice] Nos depósitos novos de poupança, a regra inclui a Taxa Referencial, ou TR, e uma parcela adicional ligada à meta da Selic.
+
+[warm, playful voice] Confira a data do depósito e a regra válida para ele.
+
+[warm, playful voice] Uma regra pode valer só para depósitos feitos a partir de determinada data.
+
+[warm, playful voice] Leia o bilhete. Lia tirou R$ 8 para usar.
+
+[warm, playful voice] Escolhi esta ficha. Saque. Vou colocá-la no bilhete.
+
+[warm, playful voice] Faixa A. Até 8,5% ao ano
+
+[warm, playful voice] Faixa B. Acima de 8,5%
+
+[warm, playful voice] Meta de 9%
+
+[warm, playful voice] Meta de 8,5%
+
+[warm, playful voice] A meta pode mudar de faixa.
+
+[warm, playful voice] A parte adicional nunca muda de regra.
+
+[warm, playful voice] Convém consultar a regra em vigor.
+
+[warm, playful voice] Título público
+
+[warm, playful voice] Quem compra um título do Tesouro empresta dinheiro ao governo federal. O título diz como e quando o dinheiro será pago.
+
+[warm, playful voice] Alguns títulos fazem pagamentos mensais a partir de uma data combinada.
+
+[warm, playful voice] Procure a data de uso e descubra quando cada título libera o dinheiro.
+
+[warm, playful voice] Leia o bilhete. Quer preservar o poder de compra até o fim.
+
+[warm, playful voice] Escolhi esta ficha. IPCA+. Vou colocá-la no bilhete.
+
+[warm, playful voice] Registro A. O símbolo do Tesouro na capa.
+
+[warm, playful voice] Registro B. Regras de resgate de cada título.
+
+[warm, playful voice] O acesso depende do produto.
+
+[warm, playful voice] É preciso ler os horários de cada um.
+
+[warm, playful voice] Ser do Tesouro torna os horários iguais.
+
+[warm, playful voice] Emissor
+
+[warm, playful voice] É quem emite o papel e assume o compromisso nele descrito.
+
+[warm, playful voice] Um banco pode emitir um CDB e uma cooperativa de crédito pode emitir um RDC.
+
+[warm, playful voice] O aplicativo é a vitrine. Veja o nome de quem emite cada produto.
+
+[warm, playful voice] Leia o bilhete. Emissão de banco comercial.
+
+[warm, playful voice] Escolhi esta ficha. CDB. Vou colocá-la no bilhete.
+
+[warm, playful voice] Banco Sol. Emite CDB
+
+[warm, playful voice] Cooperativa Lua. Emite RDC
+
+[warm, playful voice] Recibo de RDC
+
+[warm, playful voice] Comprovante de CDB
+
+[warm, playful voice] O banco emite esse CDB.
+
+[warm, playful voice] Lia compra ações nos dois casos.
+
+[warm, playful voice] A cooperativa recebe o depósito no RDC.
+
+[warm, playful voice] Garantia do FGC
+
+[warm, playful voice] O Fundo Garantidor de Créditos protege alguns depósitos e investimentos de instituições associadas, dentro de condições e limites.
+
+[warm, playful voice] Dois aplicativos podem vender títulos do mesmo banco. O aplicativo é o canal de compra.
+
+[warm, playful voice] Procure o tipo de investimento e a instituição que o emitiu.
+
+[warm, playful voice] Leia o bilhete. Depósito bancário dentro do limite.
+
+[warm, playful voice] Escolhi esta ficha. CDB elegível. Vou colocá-la no bilhete.
+
+[warm, playful voice] Registro A. Cota de fundo vendida por banco associado.
+
+[warm, playful voice] Registro B. CDB elegível de banco associado.
+
+[warm, playful voice] O CDB pode ter cobertura dentro do limite.
+
+[warm, playful voice] Fundo e debênture não ganham FGC pelo aplicativo.
+
+[warm, playful voice] A corretora garante os três pelo FGC.
+
+[warm, playful voice] Dividendos
+
+[warm, playful voice] São parte dos ganhos que uma empresa pode repartir com os sócios. Essa distribuição pode variar.
+
+[warm, playful voice] Para ver o resultado, compare venda e compra, some o que recebeu e retire os custos pedidos.
+
+[warm, playful voice] Some R$ 41 e R$ 6. Compare a soma com os R$ 50 da compra.
+
+[warm, playful voice] Distribuição de R$ 6. Custos de R$ 0.
+
+[warm, playful voice] Venda no final A por R$ 41.
+
+[warm, playful voice] Venda no final B por R$ 54.
+
+[warm, playful voice] Distribuição de R$ 6. Custos de R$ 2.
+
+[warm, playful voice] Venda no final A por R$ 48.
+
+[warm, playful voice] Venda no final B por R$ 52.
+
+[warm, playful voice] O ganho total foi exatamente R$ 6.
+
+[warm, playful voice] Houve um pagamento de R$ 6.
+
+[warm, playful voice] Faltam dados para calcular o resultado.
+
+[warm, playful voice] FII e Fiagro
+
+[warm, playful voice] O FII investe no setor imobiliário. O Fiagro investe em ativos ligados ao agronegócio.
+
+[warm, playful voice] Compare as carteiras e consulte o regulamento antes de tirar conclusões.
+
+[warm, playful voice] A bolsa é o lugar da negociação. Confira se os investimentos dos fundos mudaram.
+
+[warm, playful voice] Leia o bilhete. Acompanha uma cesta de ações.
+
+[warm, playful voice] Escolhi esta ficha. ETF. Vou colocá-la no bilhete.
+
+[warm, playful voice] Carteira Sol. Crédito para safras
+
+[warm, playful voice] Carteira Lua. Imóveis urbanos
+
+[warm, playful voice] Pesquisa sobre FII
+
+[warm, playful voice] Pesquisa sobre Fiagro
+
+[warm, playful voice] FII é uma pista para o primeiro.
+
+[warm, playful voice] Fiagro é uma pista para o segundo.
+
+[warm, playful voice] Os dois prometem renda fixa mensal.
+
+[warm, playful voice] Proteção de dados
+
+[warm, playful voice] Golpes podem imitar um contato conhecido. Peça ajuda a um adulto e nunca compartilhe senhas ou códigos.
+
+[warm, playful voice] Confira o pedido por outro canal conhecido, com ajuda.
+
+[warm, playful voice] Se a conta do amigo foi usada por outra pessoa, que outro caminho é seguro?
+
+[warm, playful voice] Leia o bilhete. “Envie seu código de acesso.”
+
+[warm, playful voice] Escolhi esta ficha. Dado privado. Vou colocá-la no bilhete.
+
+[warm, playful voice] Registro A. Abrir o link para testar sem avisar ninguém.
+
+[warm, playful voice] Registro B. Parar e ligar com um adulto para o número já conhecido.
+
+[warm, playful voice] Leia o bilhete. Ao receber a mensagem.
+
+[warm, playful voice] Escolhi esta ficha. Parar. Vou colocá-la no bilhete.
+
+[warm, playful voice] Testar a regra
+
+[warm, playful voice] Troque um dado, preveja o que deve acontecer e refaça a conta.
+
+[warm, playful voice] Se dois cadernos iguais custam R$ 14 ao todo, quatro custam R$ 28 quando não há desconto.
+
+[warm, playful voice] Imagine duas peças de R$ 3 cada. Quanto custam duas de R$ 6?
+
+[warm, playful voice] Livro A. Mais R$ 20.
+
+[warm, playful voice] Saldo. Mais R$ 60.
+
+[warm, playful voice] Livro B. Mais R$ 30.
+
+[warm, playful voice] Frete. Mais R$ 5.
+
+[warm, playful voice] Leia o bilhete. Criar um novo exemplo.
+
+[warm, playful voice] Escolhi esta ficha. Alterar. Vou colocá-la no bilhete.
+
+[warm, playful voice] Supervisão
+
+[warm, playful voice] Supervisionar é acompanhar se as regras estão sendo cumpridas. A CVM cuida do mercado de valores mobiliários, como ações.
+
+[warm, playful voice] O Banco Central supervisiona bancos. A Susep cuida de seguros e a Previc acompanha planos fechados de previdência.
+
+[warm, playful voice] A loja pode mudar sem trocar o emissor ou a autoridade que supervisiona.
+
+[warm, playful voice] Leia o bilhete. Fiscaliza um banco comercial.
+
+[warm, playful voice] Escolhi esta ficha. Banco Central. Vou colocá-la no bilhete.
+
+[warm, playful voice] CVM. Mercado de ações
+
+[warm, playful voice] Susep. Setor de seguros
+
+[warm, playful voice] Seguro de carro
+
+[warm, playful voice] Oferta de ações
+
+[warm, playful voice] A supervisão promete lucro.
+
+[warm, playful voice] O banco oferece o produto.
+
+[warm, playful voice] O Banco Central supervisiona bancos.
+
+[warm, playful voice] Percentual do CDI
+
+[warm, playful voice] O CDI serve de referência. Cem por cento do CDI é uma vez essa referência.
+
+[warm, playful voice] Um décimo a mais corresponde a dez por cento da referência.
+
+[warm, playful voice] Os dez pontos eram uma hipótese. Já sabemos a taxa real do período futuro?
+
+[warm, playful voice] CDI inteiro. 0.
+
+[warm, playful voice] CDI inteiro. 1.
+
+[warm, playful voice] CDI inteiro. 2.
+
+[warm, playful voice] CDI inteiro. 3.
+
+[warm, playful voice] CDI inteiro. 4.
+
+[warm, playful voice] CDI inteiro. 5.
+
+[warm, playful voice] CDI inteiro. 6.
+
+[warm, playful voice] CDI inteiro. 7.
+
+[warm, playful voice] CDI inteiro. 8.
+
+[warm, playful voice] CDI inteiro. 9.
+
+[warm, playful voice] CDI inteiro. 10.
+
+[warm, playful voice] Parte extra. 0.
+
+[warm, playful voice] Parte extra. 1.
+
+[warm, playful voice] Parte extra. 2.
+
+[warm, playful voice] Parte extra. 3.
+
+[warm, playful voice] Parte extra. 4.
+
+[warm, playful voice] Parte extra. 5.
+
+[warm, playful voice] Referência. 100% de 10
+
+[warm, playful voice] 10 pontos
+
+[warm, playful voice] 1 ponto
+
+[warm, playful voice] 100 pontos
+
+[warm, playful voice] Parte extra. 10% de 10
+
+[warm, playful voice] 11 pontos
+
+[warm, playful voice] Depósito e rendimento
+
+[warm, playful voice] Um depósito aumenta o saldo com dinheiro que a pessoa acrescentou. Rendimento é o ganho da aplicação.
+
+[warm, playful voice] Se entram dez reais de depósito, o saldo aumenta dez sem nenhum ganho.
+
+[warm, playful voice] Do saldo final, retire o saldo inicial e o depósito da pessoa.
+
+[warm, playful voice] Início. Mais R$ 60.
+
+[warm, playful voice] Depósito. Mais R$ 20.
+
+[warm, playful voice] Amanhã. Mais R$ 10.
+
+[warm, playful voice] Juros. Mais R$ 3.
+
+[warm, playful voice] Final. Mais R$ 85.
+
+[warm, playful voice] Início. Menos R$ 60.
+
+[warm, playful voice] Depósito. Menos R$ 20.
+
+[warm, playful voice] Repor saque. Mais R$ 5.
+
+[warm, playful voice] Aumento. R$ 80 − R$ 60
+
+[warm, playful voice] Rendimento. Aumento − depósito
+
+[warm, playful voice] R$ 0
+
+[warm, playful voice] Vencimento
+
+[warm, playful voice] É a data combinada para o pagamento final de um título. Um prefixado tem taxa definida no início.
+
+[warm, playful voice] Antes do vencimento, o preço de venda depende do mercado naquele momento.
+
+[warm, playful voice] O preço de hoje pode mudar até amanhã. Qual dado falta consultar?
+
+[warm, playful voice] Leia o bilhete. Soma uma taxa real à inflação.
+
+[warm, playful voice] Oferta A. Receber R$ 107
+
+[warm, playful voice] Oferta B. Receber R$ 94
+
+[warm, playful voice] Venda com perda
+
+[warm, playful voice] Venda com ganho
+
+[warm, playful voice] O preço pode oscilar antes do fim.
+
+[warm, playful voice] O nome garante alta todos os dias.
+
+[warm, playful voice] A regra combina inflação e taxa fixa.
+
+[warm, playful voice] Devolução do capital
+
+[warm, playful voice] Educa+ e RendA+ preveem pagamentos mensais por cinco e vinte anos, respectivamente. As parcelas incluem parte do capital.
+
+[warm, playful voice] Ao receber uma parcela, confira quanto é devolução e quanto é rendimento.
+
+[warm, playful voice] Tire dos R$ 40 a parte de R$ 35 que já pertencia à pessoa.
+
+[warm, playful voice] Devolução. Mais R$ 32.
+
+[warm, playful voice] Ganho. Mais R$ 8.
+
+[warm, playful voice] Outro mês. Mais R$ 40.
+
+[warm, playful voice] Pagamento. Mais R$ 50.
+
+[warm, playful voice] Capital. Menos R$ 38.
+
+[warm, playful voice] Outro mês. Mais R$ 8.
+
+[warm, playful voice] Devolução. Parte que já era sua
+
+[warm, playful voice] R$ 32
+
+[warm, playful voice] R$ 8
+
+[warm, playful voice] Ganho. Pagamento − devolução
+
+[warm, playful voice] Resgate
+
+[warm, playful voice] É a retirada de dinheiro de uma aplicação. A disponibilidade depende das regras do produto e do horário.
+
+[warm, playful voice] O Tesouro Reserva e o Tesouro Selic podem ter condições de acesso diferentes.
+
+[warm, playful voice] Marque o horário da pausa e veja quando o dinheiro precisa estar pronto.
+
+[warm, playful voice] Leia o bilhete. Deixou o dinheiro pronto antes.
+
+[warm, playful voice] Escolhi esta ficha. Planejamento. Vou colocá-la no bilhete.
+
+[warm, playful voice] Manhã. Resgate às 12h
+
+[warm, playful voice] Tarde. Resgate às 16h
+
+[warm, playful voice] Conta às 14h
+
+[warm, playful voice] Conta às 17h
+
+[warm, playful voice] O anúncio garante acesso em qualquer segundo.
+
+[warm, playful voice] A taxa descreve a remuneração.
+
+[warm, playful voice] Confira se há pausa de manutenção.
+
+[warm, playful voice] LCI e LCA
+
+[warm, playful voice] A Letra de Crédito Imobiliário se liga ao setor de imóveis. A Letra de Crédito do Agronegócio se liga à produção rural.
+
+[warm, playful voice] O banco emite o título. Quem compra tem direito a receber conforme a regra combinada.
+
+[warm, playful voice] Confira em cada documento quem emite, quanto paga e quando devolve.
+
+[warm, playful voice] Leia o bilhete. Ligada ao financiamento de casas.
+
+[warm, playful voice] Escolhi esta ficha. LCI. Vou colocá-la no bilhete.
+
+[warm, playful voice] LCI Sol. R$ 105 no dia 45
+
+[warm, playful voice] LCI Lua. R$ 110 no dia 90
+
+[warm, playful voice] Usar no dia 60
+
+[warm, playful voice] Usar no dia 95
+
+[warm, playful voice] Verifique o emissor e o prazo.
+
+[warm, playful voice] Confira como o valor rende.
+
+[warm, playful voice] A letra torna o comprador dono do terreno.
+
+[warm, playful voice] RDC e RDB
+
+[warm, playful voice] O RDC é um recibo de depósito em cooperativa. O RDB é um recibo de depósito bancário.
+
+[warm, playful voice] O FGCoop protege depósitos elegíveis em cooperativas associadas. Para bancos associados, confira o FGC.
+
+[warm, playful voice] O emissor agora é um banco associado. Qual fundo se liga a esse tipo de banco?
+
+[warm, playful voice] Leia o bilhete. Depósito na cooperativa.
+
+[warm, playful voice] Escolhi esta ficha. RDC. Vou colocá-la no bilhete.
+
+[warm, playful voice] FGCoop. Cooperativas
+
+[warm, playful voice] FGC. Bancos associados
+
+[warm, playful voice] RDB de banco
+
+[warm, playful voice] RDC de cooperativa
+
+[warm, playful voice] Basta trocar as siglas.
+
+[warm, playful voice] O FGCoop está ligado a cooperativas.
+
+[warm, playful voice] Há regras de elegibilidade em cada fundo.
+
+[warm, playful voice] Limite por grupo
+
+[warm, playful voice] Na garantia ordinária do FGC, contam juntos os valores elegíveis de uma pessoa em uma instituição ou conglomerado. Há limites e outras condições.
+
+[warm, playful voice] O teto de dez blocos é inventado para este jogo. Dois aplicativos não criam dois limites.
+
+[warm, playful voice] Some seis e quatro. Compare o resultado com o teto de dez.
+
+[warm, playful voice] Saldo A. 0.
+
+[warm, playful voice] Saldo A. 1.
+
+[warm, playful voice] Saldo A. 2.
+
+[warm, playful voice] Saldo A. 3.
+
+[warm, playful voice] Saldo A. 4.
+
+[warm, playful voice] Saldo A. 5.
+
+[warm, playful voice] Saldo A. 6.
+
+[warm, playful voice] Saldo B. 0.
+
+[warm, playful voice] Saldo B. 1.
+
+[warm, playful voice] Saldo B. 2.
+
+[warm, playful voice] Saldo B. 3.
+
+[warm, playful voice] Saldo B. 4.
+
+[warm, playful voice] Saldo B. 5.
+
+[warm, playful voice] Mesmo grupo. 6 + 5
+
+[warm, playful voice] 11 blocos
+
+[warm, playful voice] 6 blocos
+
+[warm, playful voice] 10 blocos
+
+[warm, playful voice] Acima do teto. Total − 10
+
+[warm, playful voice] 1 bloco
+
+[warm, playful voice] 0 blocos
+
+[warm, playful voice] 5 blocos
+
+[warm, playful voice] Um fundo reúne recursos de várias pessoas. Cada uma tem uma parte chamada cota. Um FII investe no setor imobiliário.
+
+[warm, playful voice] Um Fiagro investe no agronegócio. O regulamento de cada fundo diz o que ele pode comprar.
+
+[warm, playful voice] Se a sala ficar vazia, quem vai pagar o aluguel dela?
+
+[warm, playful voice] Leia o bilhete. Diz como distribuir resultados.
+
+[warm, playful voice] Escolhi esta ficha. Regulamento. Vou colocá-la no bilhete.
+
+[warm, playful voice] Junho já garante R$ 5.
+
+[warm, playful voice] Maio já é conhecido.
+
+[warm, playful voice] O pagamento seguinte pode mudar.
+
+[warm, playful voice] ETF e BDR
+
+[warm, playful voice] Um ETF busca seguir um índice. O BDR é um certificado negociado no Brasil que representa outro ativo, como uma ação estrangeira.
+
+[warm, playful voice] Para entender o risco, descubra o que existe por trás da cota ou do certificado.
+
+[warm, playful voice] Uma quantia em dólar pode corresponder a diferentes valores em reais.
+
+[warm, playful voice] Leia o bilhete. O preço do dólar mudou.
+
+[warm, playful voice] Escolhi esta ficha. Câmbio. Vou colocá-la no bilhete.
+
+[warm, playful voice] Registro A. Conferir os ativos representados e as moedas.
+
+[warm, playful voice] Registro B. Olhar apenas se os dois nomes têm três letras.
+
+[warm, playful voice] Descubra qual ativo ele representa.
+
+[warm, playful voice] A sigla revela todos os riscos.
+
+[warm, playful voice] Investigue os riscos e o câmbio.
+
+[warm, playful voice] Resultado total
+
+[warm, playful voice] Combine o que recebeu com a mudança do preço. Desconte eventuais custos da operação.
+
+[warm, playful voice] Se o preço cai R$ 7 e há distribuição de R$ 3, ainda faltam R$ 4 para recuperar o valor inicial.
+
+[warm, playful voice] Compare a queda de seis reais com o pagamento de quatro reais.
+
+[warm, playful voice] Distribuição de R$ 4. Custos de R$ 0.
+
+[warm, playful voice] Venda no final A por R$ 44.
+
+[warm, playful voice] Distribuição de R$ 4. Custos de R$ 2.
+
+[warm, playful voice] Venda no final A por R$ 43.
+
+[warm, playful voice] Venda no final B por R$ 55.
+
+[warm, playful voice] O pagamento de abril é um dado passado.
+
+[warm, playful voice] A distribuição de maio pode mudar.
+
+[warm, playful voice] Maio terá os mesmos R$ 4 com certeza.
+
+[warm, playful voice] Dinheiro livre
+
+[warm, playful voice] É a parte que ainda está disponível depois de separar os gastos e o valor que se quer guardar.
+
+[warm, playful voice] Uma moeda no cofrinho só pode pagar o lanche se sair do cofrinho.
+
+[warm, playful voice] Some cinco e oito. Compare o total com as doze moedas disponíveis.
+
+[warm, playful voice] Dois tipos de juros
+
+[warm, playful voice] Nos juros simples, a base continua sendo o capital inicial. Nos compostos, o ganho que ficou na conta também rende.
+
+[warm, playful voice] Se a taxa e o início são iguais, o primeiro ganho é igual nos dois caminhos.
+
+[warm, playful voice] No início da terceira rodada, use o saldo composto do final da segunda.
+
+[warm, playful voice] Simples. R$ 110 + 10% de 100
+
+[warm, playful voice] R$ 121
+
+[warm, playful voice] Compostos. R$ 110 + 10% de 110
+
+[warm, playful voice] R$ 111
+
+[warm, playful voice] Poder de compra
+
+[warm, playful voice] É a quantidade de produtos que se consegue comprar com o dinheiro disponível.
+
+[warm, playful voice] Se o saldo dobra e o preço de cada item triplica, o dinheiro compra menos itens.
+
+[warm, playful voice] Quantos grupos de dois reais cabem em vinte e quatro reais?
+
+[warm, playful voice] Antes. R$ 20 ÷ R$ 2
+
+[warm, playful voice] 8 frutas
+
+[warm, playful voice] 10 frutas
+
+[warm, playful voice] 12 frutas
+
+[warm, playful voice] Hoje. R$ 24 ÷ R$ 3
+
+[warm, playful voice] Prazo de acesso
+
+[warm, playful voice] O dinheiro precisa estar disponível na hora de pagar. Um ganho maior não muda a data de liberação.
+
+[warm, playful voice] Se o resgate só chegar amanhã, ele não paga uma conta que vence hoje.
+
+[warm, playful voice] Compare o dia quatro e o dia sete com o novo limite do dia oito.
+
+[warm, playful voice] O plano A libera no dia quatro. O plano B libera no dia sete e rende mais.
+
+[warm, playful voice] É quanto custa cada item do pacote. Divida o preço do pacote pela quantidade de itens.
+
+[warm, playful voice] Se só vendem pares e você precisa de três itens, será preciso levar quatro. Confira também o frete.
+
+[warm, playful voice] Quantos pares formam quatro maçãs? Compare com quatro avulsas.
+
+[warm, playful voice] Loja A. 2 por R$ 8. Entrega de R$ 1.
+
+[warm, playful voice] Loja B. 1 por R$ 5. Entrega grátis.
+
+[warm, playful voice] Loja A. 2 por R$ 8. Entrega grátis.
+
+[warm, playful voice] Sócio e credor
+
+[warm, playful voice] Quem empresta é credor. Quem tem uma ação é sócio e participa dos riscos da empresa.
+
+[warm, playful voice] Um sócio pode ver a ação perder valor. O credor corre o risco de não receber.
+
+[warm, playful voice] Pense em dois riscos diferentes. O preço da ação pode mudar e a empresa pode atrasar a dívida.
+
+[warm, playful voice] Leia o bilhete. Lançou papéis para captar dinheiro.
+
+[warm, playful voice] Escolhi esta ficha. Emissor. Vou colocá-la no bilhete.
+
+[warm, playful voice] Lia. Sócia da empresa
+
+[warm, playful voice] João. Credor da empresa
+
+[warm, playful voice] Recebe pela venda da ação
+
+[warm, playful voice] Cobra a dívida no prazo
+
+[warm, playful voice] Ana tem um acordo de pagamento.
+
+[warm, playful voice] Rui recebe sempre um valor fixo.
+
+[warm, playful voice] Rui participa dos resultados.
+
+[warm, playful voice] Escolha uma atividade no mapa. Cada uma tem três estrelas. Você pode começar por qualquer uma.
+
+[warm, playful voice] Você conferiu o caso. Agora, o que muda?
+
+[warm, playful voice] Confira sua escolha com os dados do caso.
+
+[warm, playful voice] Escolha uma explicação antes de conferir.
+
+[warm, playful voice] Troque uma nota de R$ 20 por notas menores. O total precisa continuar igual.
+
+[warm, playful voice] Monte outra carteira. Você pode combinar os dois tipos de nota.
+
+[warm, playful voice] Conte quanto vale cada nota. Duas de R$ 5 valem uma de R$ 10.
+
+[warm, playful voice] O número de notas mudou. A carteira ainda vale R$ 20.
+
+[warm, playful voice] Troque sete notas de R$ 5 por até quatro notas. Mantenha o valor.
+
+[warm, playful voice] Use notas de R$ 5 e de R$ 10. Procure uma troca com poucas notas.
+
+[warm, playful voice] Três notas de R$ 10 e uma de R$ 5 valem os mesmos R$ 35.
+
+[warm, playful voice] Lia trocou quatro notas de R$ 5 por uma de R$ 20. Confira o recibo.
+
+[warm, playful voice] Monte os dois totais para verificar a troca.
+
+[warm, playful voice] Compare os valores de cada carteira.
+
+[warm, playful voice] Você usou as pistas para explicar sua decisão.
+
+[warm, playful voice] Faltariam R$ 10 para completar a troca.
+
+[warm, playful voice] E se Lia recebesse apenas uma nota de R$ 10?
+
+[warm, playful voice] Ela ganharia R$ 10.
+
+[warm, playful voice] O valor continuaria igual.
+
+[warm, playful voice] O banco lançou um CDB. Separe o que cabe ao banco, ao Copom e ao Pix.
+
+[warm, playful voice] Arraste ou toque na ficha e no bilhete. Use as três fichas.
+
+[warm, playful voice] Descubra quem faz a oferta e quem decide a meta nacional.
+
+[warm, playful voice] Você ligou cada ficha à situação certa.
+
+[warm, playful voice] Enviou R$ 25 da conta.
+
+[warm, playful voice] Vende um papel de renda fixa.
+
+[warm, playful voice] Votou a meta nacional.
+
+[warm, playful voice] Banco. Oferece um CDB.
+
+[warm, playful voice] Copom. Decide a meta da Selic.
+
+[warm, playful voice] Pix. Transfere dinheiro.
+
+[warm, playful voice] O Copom manteve a meta da Selic. O banco alterou o CDB. Que registro pode estar certo?
+
+[warm, playful voice] Abra as duas pistas e escolha a que atende ao pedido.
+
+[warm, playful voice] Quem define a oferta não decide a meta nacional.
+
+[warm, playful voice] Um banco anuncia um CDB e diz que escolhe a meta da Selic. Revise o anúncio.
+
+[warm, playful voice] Marque as duas frases que combinam com o caso. Depois, teste uma mudança.
+
+[warm, playful voice] A nova oferta não prova que a meta mudou.
+
+[warm, playful voice] Se o banco mudar a oferta, o que sabemos sobre a meta da Selic?
+
+[warm, playful voice] A meta sobe junto com a oferta.
+
+[warm, playful voice] A meta passa a valer só nesse banco.
+
+[warm, playful voice] A turma vai comprar material. Separe o que faz falta, o extra e a propaganda.
+
+[warm, playful voice] Compare o preço do conjunto com o preço de tudo que Ana vai usar.
+
+[warm, playful voice] O lápis acabou antes da prova.
+
+[warm, playful voice] Um chaveiro para enfeitar o estojo.
+
+[warm, playful voice] “Só hoje, você merece!”
+
+[warm, playful voice] Essencial. Permite realizar a tarefa.
+
+[warm, playful voice] Extra. Pode ficar para depois.
+
+[warm, playful voice] Anúncio. Tenta convencer.
+
+[warm, playful voice] Um lápis custa R$ 10. Há um pacote fechado de quatro por R$ 34. Gaste o mínimo em cada pedido.
+
+[warm, playful voice] Compare os cartões. Para cada linha, escolha a opção que atende ao pedido.
+
+[warm, playful voice] Três avulsos custam R$ 30. Refaça a conta para quatro.
+
+[warm, playful voice] Você conferiu as duas condições. Três avulsos custam R$ 30. Refaça a conta para quatro.
+
+[warm, playful voice] O estojo custa R$ 24 ou R$ 30 com um chaveiro que Ana não usa.
+
+[warm, playful voice] Reconstrua os dois preços da vitrine.
+
+[warm, playful voice] O preço do conjunto inclui o chaveiro.
+
+[warm, playful voice] O conjunto economiza R$ 3.
+
+[warm, playful voice] Se Ana precisar também do chaveiro e ele custar R$ 9 à parte, o que muda?
+
+[warm, playful voice] Ainda compensa pagar R$ 33.
+
+[warm, playful voice] O conjunto agora custa R$ 24.
+
+[warm, playful voice] Hoje há R$ 100. Uma conta de R$ 50 já está combinada. Cabe uma compra de R$ 55?
+
+[warm, playful voice] Teste se dá para pagar tudo. Deixe a conta de amanhã no cálculo.
+
+[warm, playful voice] O dinheiro prometido para a conta também precisa sair da carteira.
+
+[warm, playful voice] Faltam R$ 5. A conta reservada limita a compra.
+
+[warm, playful voice] O tênis custa R$ 70. Antes de comprar, descubra quanto está livre.
+
+[warm, playful voice] Monte o saldo de hoje. A conta de amanhã já está reservada.
+
+[warm, playful voice] Inclua o que está na carteira e desconte a reserva. O presente ainda não chegou.
+
+[warm, playful voice] Há R$ 60 livres. Faltam R$ 10 para o tênis.
+
+[warm, playful voice] Rui tem R$ 120. A conta de R$ 60 vence amanhã. O tênis custa R$ 70.
+
+[warm, playful voice] Calcule o dinheiro livre. Complete a diferença para o tênis.
+
+[warm, playful voice] Retire do total o que vai para a conta.
+
+[warm, playful voice] Sobram R$ 5.
+
+[warm, playful voice] Se Rui receber mais R$ 15, quanto sobra após pagar a conta e o tênis?
+
+[warm, playful voice] Ainda faltam R$ 10.
+
+[warm, playful voice] Sobram R$ 15.
+
+[warm, playful voice] Você precisa de 1 livro. Qual loja sai mais barata com a entrega?
+
+[warm, playful voice] Monte a menor cesta suficiente em cada loja e escolha a mais barata.
+
+[warm, playful voice] Pacotes são fechados. Some a entrega só uma vez por loja.
+
+[warm, playful voice] A loja B custa R$ 34 a menos. Você comparou as duas compras completas.
+
+[warm, playful voice] Você precisa de 2 livros. Qual loja sai mais barata com a entrega?
+
+[warm, playful voice] A loja A custa R$ 1 a menos. Você comparou as duas compras completas.
+
+[warm, playful voice] A vende dois cadernos por R$ 79. B vende um por R$ 40. Só precisamos de um.
+
+[warm, playful voice] Monte o menor pedido suficiente de cada loja. Escolha onde gastar menos.
+
+[warm, playful voice] Multiplique o valor por unidade e confira quanto vai pagar no caixa.
+
+[warm, playful voice] O par economiza R$ 1.
+
+[warm, playful voice] Se a turma precisar de dois cadernos, qual compra custa menos?
+
+[warm, playful voice] Dois avulsos economizam R$ 1.
+
+[warm, playful voice] Os totais são iguais.
+
+[warm, playful voice] A meta subiu para R$ 120. Há R$ 20. Guarde R$ 20 por semana, sem juros. Quando a meta será atingida?
+
+[warm, playful voice] Pare na primeira semana em que o dinheiro for suficiente.
+
+[warm, playful voice] O valor inicial já está no cofrinho. Se faltar um pouco, é necessária outra semana.
+
+[warm, playful voice] Em 5 semanas há R$ 120. A meta foi alcançada.
+
+[warm, playful voice] A meta subiu para R$ 135. Há R$ 20. Guarde R$ 25 por semana, sem juros. Quando a meta será atingida?
+
+[warm, playful voice] Em 5 semanas há R$ 145. A sobra é de R$ 10.
+
+[warm, playful voice] A bola subiu de R$ 100 para R$ 120. Já há R$ 20. Cada semana traz R$ 20.
+
+[warm, playful voice] Pare na primeira semana em que já dá para comprar a bola.
+
+[warm, playful voice] Desconte o que já está guardado. Conte os depósitos que faltam.
+
+[warm, playful voice] Faltam R$ 10 ao fim da quinta semana.
+
+[warm, playful voice] Se a última semana render apenas R$ 10, o que acontece?
+
+[warm, playful voice] A meta é atingida antes.
+
+[warm, playful voice] Os R$ 20 iniciais somem.
+
+[warm, playful voice] Separe metade de cada coleção. Qual metade tem mais peças?
+
+[warm, playful voice] Use dois quartos de cada caixa. Compare os números obtidos.
+
+[warm, playful voice] Cada quarto de 80 tem 20. Cada quarto de 160 tem 40.
+
+[warm, playful voice] Há 40 peças de um lado e 80 do outro.
+
+[warm, playful voice] Separe metade de 120 e um quarto de 240. As quantidades coincidem?
+
+[warm, playful voice] Cada toque marca um quarto da caixa.
+
+[warm, playful voice] Metade são dois quartos. O tamanho de um quarto depende do total.
+
+[warm, playful voice] A metade de 120 e um quarto de 240 valem 60.
+
+[warm, playful voice] Duas caixas têm 120 e 240 peças. Vamos doar metade de cada uma.
+
+[warm, playful voice] Divida as duas coleções ao meio. Compare as partes.
+
+[warm, playful voice] Cada metade precisa caber duas vezes na caixa.
+
+[warm, playful voice] Cada caixa doará 60 peças.
+
+[warm, playful voice] E se a segunda caixa doar só um quarto das 240 peças?
+
+[warm, playful voice] A primeira doará 30 peças.
+
+[warm, playful voice] A segunda doará 120 peças.
+
+[warm, playful voice] Um produto de R$ 200 sobe 10% e depois recebe 10% de desconto. Quanto fica?
+
+[warm, playful voice] Aplique o aumento. Escolha a base para o desconto.
+
+[warm, playful voice] Dez por cento é um décimo. O desconto acompanha o preço que está na etiqueta naquele momento.
+
+[warm, playful voice] O preço passou a R$ 220. O desconto de R$ 22 levou o total a R$ 198.
+
+[warm, playful voice] R$ 200 com desconto de 10%. Depois a loja aumenta 10%. O preço volta ao início?
+
+[warm, playful voice] Aplique o desconto. Escolha a base do aumento e observe o total.
+
+[warm, playful voice] O aumento usa o preço que já recebeu o desconto.
+
+[warm, playful voice] O preço caiu para R$ 180. Depois subiu R$ 18 e ficou em R$ 198.
+
+[warm, playful voice] A mochila de R$ 200 subiu 10%. Depois veio um desconto de 10%.
+
+[warm, playful voice] Descubra o aumento e o desconto em reais, nessa ordem.
+
+[warm, playful voice] Para achar dez por cento, divida o preço por dez.
+
+[warm, playful voice] O preço voltaria a R$ 200.
+
+[warm, playful voice] E se a loja descontasse exatamente R$ 20 dos R$ 220?
+
+[warm, playful voice] O preço seria R$ 198.
+
+[warm, playful voice] O preço subiria para R$ 240.
+
+[warm, playful voice] Juros simples de 10% por rodada. Qual valor gera o segundo ganho?
+
+[warm, playful voice] Toque na base de cálculo e observe o segundo ganho.
+
+[warm, playful voice] Em juros simples, use o capital do início em todas as rodadas.
+
+[warm, playful voice] A base é R$ 200. Após duas rodadas há R$ 240.
+
+[warm, playful voice] Juros simples de 5% por rodada. Qual valor gera o segundo ganho?
+
+[warm, playful voice] Compare o saldo com o início. Teste duas bases e deixe a correta.
+
+[warm, playful voice] A base é R$ 400. Após duas rodadas há R$ 440.
+
+[warm, playful voice] O saldo passou de R$ 100 a R$ 110 e depois a R$ 120. A taxa é 10% por rodada.
+
+[warm, playful voice] Reconstitua os dois ganhos. Veja se são iguais.
+
+[warm, playful voice] Em cada etapa tire o saldo anterior do novo saldo.
+
+[warm, playful voice] R$ 130, pois entram mais R$ 10.
+
+[warm, playful voice] Mantendo juros simples, quanto haverá na terceira rodada?
+
+[warm, playful voice] R$ 132, pois a base mudou.
+
+[warm, playful voice] R$ 121, pois entra só R$ 1.
+
+[warm, playful voice] Juros compostos de 10% por rodada. Qual valor gera o segundo ganho?
+
+[warm, playful voice] O primeiro ganho ficou na conta. Em juros compostos ele também rende.
+
+[warm, playful voice] A base é R$ 220. Após duas rodadas há R$ 242.
+
+[warm, playful voice] Juros compostos de 5% por rodada. Qual valor gera o segundo ganho?
+
+[warm, playful voice] A base é R$ 420. Após duas rodadas há R$ 441.
+
+[warm, playful voice] R$ 100 viraram R$ 110 e depois R$ 121. A taxa é 10% por rodada.
+
+[warm, playful voice] Ache os dois ganhos e compare os valores.
+
+[warm, playful voice] O segundo período começou com R$ 110.
+
+[warm, playful voice] R$ 100 voltam a render.
+
+[warm, playful voice] Se o primeiro ganho sair antes da segunda rodada, qual será a nova base?
+
+[warm, playful voice] R$ 121 rendem desde o começo.
+
+[warm, playful voice] R$ 110 ainda rendem.
+
+[warm, playful voice] A bike custa R$ 75 à vista. Há R$ 90 e uma conta de R$ 50 amanhã.
+
+[warm, playful voice] Teste a compra à vista com a conta reservada. Não inclua a parcela.
+
+[warm, playful voice] Use só uma forma de pagar a bicicleta.
+
+[warm, playful voice] Faltam R$ 35. O preço menor ainda pode ameaçar a conta.
+
+[warm, playful voice] A bike custa R$ 75 ou três parcelas de R$ 30. A primeira vence hoje.
+
+[warm, playful voice] Teste pagar em parcelas. Proteja também o dinheiro da conta.
+
+[warm, playful voice] Use o saldo, reserve a conta e tire uma parcela. As outras duas ainda vão vencer.
+
+[warm, playful voice] Restam R$ 10 hoje, mas ainda haverá R$ 60 para pagar.
+
+[warm, playful voice] Há R$ 90 e uma conta de R$ 50 amanhã. A bike custa R$ 75 ou 3 vezes de R$ 30.
+
+[warm, playful voice] Compare o valor livre e o total das parcelas.
+
+[warm, playful voice] O valor que fica após a conta é menor que o preço à vista.
+
+[warm, playful voice] Separar os R$ 50 e adiar a bike.
+
+[warm, playful voice] Sem novas entradas, se a compra puder esperar, qual plano protege a conta?
+
+[warm, playful voice] Pagar R$ 75 agora.
+
+[warm, playful voice] Gastar os R$ 90 em parcelas.
+
+[warm, playful voice] Antes, R$ 10 compravam 5 livros. Agora há R$ 10 e cada livro custa R$ 5. Quantos cabem?
+
+[warm, playful voice] Coloque o máximo de livros sem passar do saldo. Compare as duas cestas.
+
+[warm, playful voice] Use livros inteiros. Veja se a sobra paga mais um livro.
+
+[warm, playful voice] Agora cabem 2 livros. São 3 a menos.
+
+[warm, playful voice] Antes, R$ 10 compravam 5 livros. Agora há R$ 12 e cada livro custa R$ 4. Quantos cabem?
+
+[warm, playful voice] Agora cabem 3 livros. São 2 a menos.
+
+[warm, playful voice] Dez fichas compravam cinco sucos. Hoje compram só dois iguais.
+
+[warm, playful voice] Descubra quantas fichas custava cada suco e quanto custa agora.
+
+[warm, playful voice] Divida as fichas pela quantidade de sucos.
+
+[warm, playful voice] Três sucos e sobra uma ficha.
+
+[warm, playful voice] Se o suco passar a custar 3 fichas, o que dá para comprar com 10?
+
+[warm, playful voice] Quatro sucos e nada sobra.
+
+[warm, playful voice] Dois sucos e nada sobra.
+
+[warm, playful voice] O jornal misturou preços e juros. Recoloque as manchetes nas seções certas.
+
+[warm, playful voice] Uma referência influencia a oferta sem determinar todos os custos.
+
+[warm, playful voice] Mudou o custo da cesta de famílias.
+
+[warm, playful voice] O comitê definiu a referência.
+
+[warm, playful voice] A loja empresta com juros.
+
+[warm, playful voice] Meta Selic. Decisão do Copom.
+
+[warm, playful voice] Crédito. Dinheiro emprestado.
+
+[warm, playful voice] IPCA. Variação de preços.
+
+[warm, playful voice] Uma taxa caiu de 12% para 10% ao ano. Qual manchete respeita o que sabemos?
+
+[warm, playful voice] A meta influencia os juros. Cada oferta tem custos próprios.
+
+[warm, playful voice] Na simulação, a meta da Selic é 10% ao ano. Um empréstimo cobra 16% ao ano.
+
+[warm, playful voice] Conferir as condições e os custos de cada um.
+
+[warm, playful voice] Se a meta cair, o que fazer antes de comparar dois empréstimos?
+
+[warm, playful voice] Presumir que todos ficaram iguais.
+
+[warm, playful voice] Usar a nova meta como preço final.
+
+[warm, playful voice] A padaria vendia 10 pães a R$ 2. Agora vendeu a mesma quantidade por R$ 30.
+
+[warm, playful voice] Monte o novo dia. Ajuste a quantidade e o preço de um pão.
+
+[warm, playful voice] A quantidade não mudou. Qual preço vezes dez dá trinta?
+
+[warm, playful voice] O preço maior explica o aumento em reais.
+
+[warm, playful voice] Antes eram 10 pães a R$ 2. Faça R$ 30 com menos pães e preço de até R$ 5.
+
+[warm, playful voice] Encontre uma combinação e compare com os R$ 20 de antes.
+
+[warm, playful voice] Multiplique quantidade pelo preço. Tente dividir 30 em grupos de 5.
+
+[warm, playful voice] O valor pode crescer mesmo com menos pães.
+
+[warm, playful voice] A padaria vendia 10 pães a R$ 2. Agora vende 10 a R$ 3.
+
+[warm, playful voice] Reconstrua o dinheiro das vendas de cada dia.
+
+[warm, playful voice] Multiplique o número de pães pelo preço de cada um.
+
+[warm, playful voice] Menos pães e mais reais.
+
+[warm, playful voice] Se vender 8 a R$ 4, como fica em relação aos 10 a R$ 3?
+
+[warm, playful voice] Mais pães e menos reais.
+
+[warm, playful voice] A mesma quantidade.
+
+[warm, playful voice] O passeio está marcado. Descubra o que é meta, prazo de acesso e risco.
+
+[warm, playful voice] Marque no calendário a data de cada objetivo e o fim do bloqueio.
+
+[warm, playful voice] Resgate só na sexta.
+
+[warm, playful voice] O valor pode cair.
+
+[warm, playful voice] Comprar o material escolar.
+
+[warm, playful voice] Acesso. Quando dá para usar.
+
+[warm, playful voice] Risco. O que pode dar errado.
+
+[warm, playful voice] Objetivo. Para que vai servir.
+
+[warm, playful voice] A família vai guardar R$ 40. Procure o maior ganho que chega a tempo, com riscos iguais.
+
+[warm, playful voice] Primeiro elimine os planos que atrasam. Depois compare os valores.
+
+[warm, playful voice] Você conferiu as duas condições. Primeiro elimine os planos que atrasam. Depois compare os valores.
+
+[warm, playful voice] Lia precisa do dinheiro amanhã. Bia só daqui a um ano. Um plano trava por 90 dias.
+
+[warm, playful voice] O bloqueio de 90 dias atrapalha as duas.
+
+[warm, playful voice] Se Bia também precisar do dinheiro amanhã, o que muda?
+
+[warm, playful voice] A taxa maior libera o resgate.
+
+[warm, playful voice] O prazo deixa de importar.
+
+[warm, playful voice] Um investimento pode dar errado de formas diferentes. Ligue cada exemplo ao seu risco.
+
+[warm, playful voice] A proteção de crédito trata de quem deve pagar. E se o preço mudar?
+
+[warm, playful voice] O emissor não pagou.
+
+[warm, playful voice] A oferta caiu antes do fim.
+
+[warm, playful voice] Saque em dois dias.
+
+[warm, playful voice] Crédito. Risco de não receber.
+
+[warm, playful voice] Preço. Valor de venda.
+
+[warm, playful voice] Liquidez. Facilidade de resgate.
+
+[warm, playful voice] Um papel com cobertura contra falta de pagamento foi vendido por R$ 8 a menos. O que conferir?
+
+[warm, playful voice] Queda de preço e falta de pagamento são riscos diferentes.
+
+[warm, playful voice] Um papel tem proteção contra falha de pagamento do emissor. Seu preço de venda caiu.
+
+[warm, playful voice] O preço de mercado mudou.
+
+[warm, playful voice] Se o emissor pagou em dia, mas alguém vendeu barato, o que aconteceu?
+
+[warm, playful voice] Toda perda será devolvida.
+
+[warm, playful voice] O emissor deixou de pagar.
+
+[warm, playful voice] Leia as etiquetas de rendimento. O que está combinado em cada uma?
+
+[warm, playful voice] Confira a diferença entre vender agora e esperar até o fim.
+
+[warm, playful voice] Taxa de 8% ao ano.
+
+[warm, playful voice] Rende 90% do CDI.
+
+[warm, playful voice] IPCA mais 3% ao ano.
+
+[warm, playful voice] Prefixado. Taxa definida antes.
+
+[warm, playful voice] Pós-fixado. Segue uma referência.
+
+[warm, playful voice] Híbrido. Combina duas partes.
+
+[warm, playful voice] O papel custou R$ 100. Se vender antes do fim, qual oferta dá o resultado pedido?
+
+[warm, playful voice] Compare cada preço de venda com os R$ 100 pagos no começo.
+
+[warm, playful voice] Você conferiu as duas condições. Compare cada preço de venda com os R$ 100 pagos no começo.
+
+[warm, playful voice] Um título promete R$ 110 no vencimento. Hoje a oferta de compra é R$ 96.
+
+[warm, playful voice] Separe o preço de venda do valor contratado.
+
+[warm, playful voice] A data da oferta é diferente do fim do contrato.
+
+[warm, playful voice] Muda a oferta de venda antecipada.
+
+[warm, playful voice] Se a oferta de hoje subir para R$ 103, o que muda?
+
+[warm, playful voice] O contrato passa a pagar R$ 103 no fim.
+
+[warm, playful voice] O preço não pode mais cair.
+
+[warm, playful voice] A turma vai comparar aplicações. Descubra o que cada dado mede.
+
+[warm, playful voice] Compare o mesmo período e o mesmo valor inicial.
+
+[warm, playful voice] De janeiro a junho.
+
+[warm, playful voice] A regra paga 95% dessa taxa.
+
+[warm, playful voice] Acompanha a inflação das famílias.
+
+[warm, playful voice] CDI. Referência entre bancos.
+
+[warm, playful voice] IPCA. Índice de preços.
+
+[warm, playful voice] Período. Intervalo da conta.
+
+[warm, playful voice] O fundo A ganhou R$ 5 em maio sobre R$ 100. Qual dado permite comparar o ganho bruto de B?
+
+[warm, playful voice] Mantenha o período e o valor inicial iguais para comparar os ganhos em reais.
+
+[warm, playful voice] Um anúncio mostra o ganho de um mês. Outro mostra o de um ano.
+
+[warm, playful voice] O segundo rendeu R$ 2 a mais antes dos custos.
+
+[warm, playful voice] Com prazo e valor inicial iguais, um rendeu R$ 6 e outro R$ 8 antes de custos. E agora?
+
+[warm, playful voice] O primeiro sempre renderá mais.
+
+[warm, playful voice] O segundo garante o mesmo ganho no futuro.
+
+[warm, playful voice] Veja o que aconteceu na poupança. Ligue os movimentos e a data de crédito.
+
+[warm, playful voice] Procure a faixa da Selic e a data do depósito na regra da poupança.
+
+[warm, playful voice] Lia tirou R$ 8 para usar.
+
+[warm, playful voice] Dia em que entra o rendimento.
+
+[warm, playful voice] Lia acrescentou R$ 20.
+
+[warm, playful voice] Aniversário. Data de crédito.
+
+[warm, playful voice] Depósito. Dinheiro colocado.
+
+[warm, playful voice] Saque. Retirada do saldo.
+
+[warm, playful voice] Nesta simulação de poupança nova, a regra muda acima de 8,5% de meta Selic.
+
+[warm, playful voice] A palavra “até” inclui o próprio limite.
+
+[warm, playful voice] Você conferiu as duas condições. A palavra “até” inclui o próprio limite.
+
+[warm, playful voice] Na poupança nova, o rendimento usa a TR e uma parte ligada à meta Selic.
+
+[warm, playful voice] Confira também a data do depósito.
+
+[warm, playful voice] E se um depósito seguir uma regra antiga?
+
+[warm, playful voice] A data só muda a cor do extrato.
+
+[warm, playful voice] Toda poupança funciona igual.
+
+[warm, playful voice] A família está estudando títulos públicos. Relacione cada regra ao título.
+
+[warm, playful voice] Leia a regra de acesso do título exato que está no cartaz.
+
+[warm, playful voice] Quer preservar o poder de compra até o fim.
+
+[warm, playful voice] 60 pagamentos mensais.
+
+[warm, playful voice] 240 pagamentos mensais.
+
+[warm, playful voice] Educa+. Renda por 5 anos.
+
+[warm, playful voice] RendA+. Renda por 20 anos.
+
+[warm, playful voice] IPCA+. Inflação e taxa fixa.
+
+[warm, playful voice] Um cartaz promete a todo título os horários do Tesouro Reserva. Qual fonte ajuda a corrigir?
+
+[warm, playful voice] Mesmo emissor não significa mesmo acesso.
+
+[warm, playful voice] Um cartaz promete o mesmo acesso do Tesouro Reserva a todo título público.
+
+[warm, playful voice] O prazo e as regras de resgate.
+
+[warm, playful voice] Se mudar o título, o que vale conferir de novo?
+
+[warm, playful voice] Apenas a cor do aplicativo.
+
+[warm, playful voice] Somente o nome do comprador.
+
+[warm, playful voice] Lia encontrou três comprovantes. Em qual deles ela virou sócia?
+
+[warm, playful voice] Procure o nome da instituição que recebeu o depósito.
+
+[warm, playful voice] Emissão de banco comercial.
+
+[warm, playful voice] Recibo da cooperativa.
+
+[warm, playful voice] Virou sócia de uma fábrica.
+
+[warm, playful voice] CDB. Depósito em banco.
+
+[warm, playful voice] RDC. Depósito cooperativo.
+
+[warm, playful voice] Ação. Parte de uma empresa.
+
+[warm, playful voice] Dois depósitos estão no mesmo aplicativo. Relacione cada recibo ao emissor.
+
+[warm, playful voice] O aplicativo mostra os dois, mas cada recibo identifica quem recebeu o dinheiro.
+
+[warm, playful voice] Você conferiu as duas condições. O aplicativo mostra os dois, mas cada recibo identifica quem recebeu o dinheiro.
+
+[warm, playful voice] Lia vê um CDB de um banco e um RDC de uma cooperativa.
+
+[warm, playful voice] O banco emite o CDB e a cooperativa emite o RDC.
+
+[warm, playful voice] Se o mesmo aplicativo mostrar os dois produtos, quem emite cada um?
+
+[warm, playful voice] O aplicativo vira o emissor de tudo.
+
+[warm, playful voice] Os produtos viram ações.
+
+[warm, playful voice] Um aplicativo oferece três produtos. Identifique cada um antes de investigar a proteção.
+
+[warm, playful voice] Verifique o tipo de produto e o emissor, além do aplicativo.
+
+[warm, playful voice] Depósito bancário dentro do limite.
+
+[warm, playful voice] Comprou cotas de uma carteira.
+
+[warm, playful voice] Emprestou direto à fábrica.
+
+[warm, playful voice] CDB elegível. Tem regras de cobertura.
+
+[warm, playful voice] Fundo. Reúne investidores.
+
+[warm, playful voice] Debênture. Dívida empresarial.
+
+[warm, playful voice] No mesmo aplicativo há duas ofertas. Qual pode ter cobertura ordinária do FGC?
+
+[warm, playful voice] A cobertura depende também do produto.
+
+[warm, playful voice] Uma corretora mostra um CDB elegível ao FGC, um fundo e uma debênture.
+
+[warm, playful voice] Produto, emissor e limites.
+
+[warm, playful voice] Se a oferta passar para outra loja, o que olhar?
+
+[warm, playful voice] A quantidade de anúncios.
+
+[warm, playful voice] Só a nova marca.
+
+[warm, playful voice] A ação custou R$ 50. Abra os dois finais e calcule o resultado bruto do final A.
+
+[warm, playful voice] Use + para ganho e − para perda. Inclua a distribuição recebida.
+
+[warm, playful voice] Junte venda e distribuição. Desconte o preço de compra e os custos indicados.
+
+[warm, playful voice] No final A, houve perda de R$ 3. O outro final também era possível.
+
+[warm, playful voice] A ação custou R$ 50. Abra os dois finais e calcule o resultado líquido do final B.
+
+[warm, playful voice] No final B, houve ganho de R$ 6. O outro final também era possível.
+
+[warm, playful voice] Uma ação distribuiu R$ 6. Ninguém informou o preço de compra nem de venda.
+
+[warm, playful voice] Some o que recebeu e compare com o que pagou.
+
+[warm, playful voice] Perda de R$ 3.
+
+[warm, playful voice] Compra por R$ 50 e venda por R$ 41, sem custos. Com os R$ 6, qual é o resultado?
+
+[warm, playful voice] Ganho de R$ 6.
+
+[warm, playful voice] Ganho de R$ 3.
+
+[warm, playful voice] Três fundos mudaram de pasta. Use as carteiras para organizar o arquivo.
+
+[warm, playful voice] Olhe os bens e créditos da carteira de cada fundo.
+
+[warm, playful voice] Acompanha uma cesta de ações.
+
+[warm, playful voice] Tem cotas ligadas a galpões.
+
+[warm, playful voice] Investe em crédito do campo.
+
+[warm, playful voice] FII. Imóveis e papéis do setor.
+
+[warm, playful voice] Fiagro. Cadeia do agronegócio.
+
+[warm, playful voice] ETF. Busca seguir um índice.
+
+[warm, playful voice] Dois fundos usam a mesma cor na capa. Examine o que cada um tem na carteira.
+
+[warm, playful voice] Investigue o setor dos ativos que compõem cada fundo.
+
+[warm, playful voice] Você conferiu as duas condições. Investigue o setor dos ativos que compõem cada fundo.
+
+[warm, playful voice] Um fundo investe em imóveis. Outro investe em negócios do campo.
+
+[warm, playful voice] Ainda é preciso comparar as carteiras.
+
+[warm, playful voice] E se os dois forem negociados na bolsa?
+
+[warm, playful voice] Passam a investir nas mesmas coisas.
+
+[warm, playful voice] A bolsa garante o pagamento.
+
+[warm, playful voice] Uma mensagem promete um prêmio. Identifique as três estratégias usadas no golpe.
+
+[warm, playful voice] Se alguém exige segredo ou código, pare e peça ajuda.
+
+[warm, playful voice] “Envie seu código de acesso.”
+
+[warm, playful voice] “Responda em um minuto!”
+
+[warm, playful voice] “Não conte para ninguém!”
+
+[warm, playful voice] Pressão. Exige pressa.
+
+[warm, playful voice] Segredo. Tenta isolar.
+
+[warm, playful voice] Dado privado. Precisa de proteção.
+
+[warm, playful voice] Um colega parece pedir ajuda pelo celular. É urgente e há um link. Qual plano é seguro?
+
+[warm, playful voice] Use um canal conhecido fora da conversa suspeita.
+
+[warm, playful voice] Uma mensagem promete prêmio certo e pede um código em segredo.
+
+[warm, playful voice] Organize as três ações, da primeira à última.
+
+[warm, playful voice] Fale com ele por outro canal conhecido.
+
+[warm, playful voice] Se aparecer a foto de um amigo, como conferir?
+
+[warm, playful voice] Abra o link para reconhecer a foto.
+
+[warm, playful voice] Responda com a senha.
+
+[warm, playful voice] Ao receber a mensagem.
+
+[warm, playful voice] Antes de investigar.
+
+[warm, playful voice] Com ajuda, checar o pedido.
+
+[warm, playful voice] Parar. Não responder nem abrir o link.
+
+[warm, playful voice] Pedir ajuda. Chamar um adulto de confiança.
+
+[warm, playful voice] Conferir. Com o adulto, usar outro canal.
+
+[warm, playful voice] O pedido tem dois livros e uma entrega. Quanto a loja cobrará ao todo?
+
+[warm, playful voice] Marque os valores cobrados pela loja.
+
+[warm, playful voice] O dinheiro na carteira indica seu limite e não é parte do preço.
+
+[warm, playful voice] O total com a entrega é R$ 55.
+
+[warm, playful voice] Agora a pergunta mudou. Quanto se gastou só com os livros?
+
+[warm, playful voice] Escolha só os valores que respondem à nova pergunta.
+
+[warm, playful voice] O saldo não é gasto. O frete não faz parte do preço dos livros.
+
+[warm, playful voice] Os livros custam R$ 50. Confira sempre o que a pergunta pede.
+
+[warm, playful voice] Ivo já fez um exemplo com R$ 20. Ajude a conferir se ele entendeu.
+
+[warm, playful voice] Altere um número e repita a regra para ver se ela funciona.
+
+[warm, playful voice] O gasto dobra.
+
+[warm, playful voice] Se o preço dobrar e a quantidade ficar igual, o que muda?
+
+[warm, playful voice] O gasto não muda.
+
+[warm, playful voice] A quantidade também dobra.
+
+[warm, playful voice] Criar um novo exemplo.
+
+[warm, playful voice] Testar o cálculo.
+
+[warm, playful voice] Revisar a solução.
+
+[warm, playful voice] Alterar. Escolher outro valor.
+
+[warm, playful voice] Resolver. Usar a regra com o novo valor.
+
+[warm, playful voice] Conferir. Comparar e explicar o resultado.
+
+[warm, playful voice] O atendimento recebeu três casos. Descubra quem supervisiona cada atividade.
+
+[warm, playful voice] Quem fiscaliza o serviço não é quem vende o produto.
+
+[warm, playful voice] Fiscaliza um banco comercial.
+
+[warm, playful voice] Acompanha uma oferta de ações.
+
+[warm, playful voice] Fiscaliza uma seguradora.
+
+[warm, playful voice] Banco Central. Supervisiona bancos.
+
+[warm, playful voice] CVM. Mercado de valores mobiliários.
+
+[warm, playful voice] Susep. Supervisiona seguros.
+
+[warm, playful voice] Chegaram duas consultas. Para onde vai cada uma?
+
+[warm, playful voice] A atividade supervisionada é a pista. Quem fiscaliza não é o vendedor.
+
+[warm, playful voice] Você conferiu as duas condições. A atividade supervisionada é a pista. Quem fiscaliza não é o vendedor.
+
+[warm, playful voice] Um banco anuncia uma aplicação e cita o Banco Central.
+
+[warm, playful voice] Quem emite e quem supervisiona essa atividade.
+
+[warm, playful voice] Se outra instituição vender o produto, o que conferir?
+
+[warm, playful voice] Só a comissão do vendedor.
+
+[warm, playful voice] Se o anúncio usa letras grandes.
+
+[warm, playful voice] O CDI do jogo vale 10 pontos. Monte 120% dessa referência.
+
+[warm, playful voice] Monte 100% no primeiro quadro e os 20% restantes no segundo.
+
+[warm, playful voice] Cada bloco vale um décimo da referência.
+
+[warm, playful voice] 120% de 10 são 12 pontos, e não 120 pontos.
+
+[warm, playful voice] O CDI do jogo vale 20 pontos. Mostre 110% dessa referência.
+
+[warm, playful voice] Separe a referência inteira e mais um décimo.
+
+[warm, playful voice] Dez blocos são o total. O bloco extra vale dois pontos.
+
+[warm, playful voice] Os 110% da referência valem 22 pontos.
+
+[warm, playful voice] Uma oferta paga 110% do CDI. Teste um CDI de 10 pontos antes de prever o futuro.
+
+[warm, playful voice] Teste a oferta com CDI de 10 pontos. Separe o todo e a parte extra.
+
+[warm, playful voice] Cada 10% corresponde a um décimo da referência.
+
+[warm, playful voice] Não. Ainda falta o CDI do período.
+
+[warm, playful voice] Fora do jogo, dá para prever o ganho só com o anúncio?
+
+[warm, playful voice] Sim. Sempre serão 11 pontos.
+
+[warm, playful voice] Sim. O ganho será de 110% do dinheiro.
+
+[warm, playful voice] O saldo começou em R$ 60. Entraram R$ 20 e R$ 3 de juros. Quanto ficou na conta?
+
+[warm, playful voice] Monte o extrato de hoje. O depósito de amanhã fica fora.
+
+[warm, playful voice] Some o saldo inicial e as duas entradas de hoje.
+
+[warm, playful voice] Dos R$ 83, só R$ 3 são juros.
+
+[warm, playful voice] O extrato fechou em R$ 85. Começou com R$ 60, entrou um depósito de R$ 20 e houve saque de R$ 5.
+
+[warm, playful voice] Isole o rendimento. O valor retirado precisa voltar ao cálculo.
+
+[warm, playful voice] O saque diminuiu o saldo. Para isolar o ganho, some esse valor de volta.
+
+[warm, playful voice] O rendimento foi de R$ 10.
+
+[warm, playful voice] O extrato começou em R$ 60 e terminou em R$ 80. Houve um depósito de R$ 20.
+
+[warm, playful voice] Calcule o aumento e retire a parte que veio do depósito.
+
+[warm, playful voice] A diferença entre os saldos inclui o que a pessoa colocou.
+
+[warm, playful voice] R$ 3 além do depósito.
+
+[warm, playful voice] Sem outros movimentos, se o saldo final fosse R$ 83, quanto teria rendido?
+
+[warm, playful voice] R$ 23 de rendimento.
+
+[warm, playful voice] R$ 20 de rendimento.
+
+[warm, playful voice] A turma achou três títulos do Tesouro. Confira qual regra acompanha cada um.
+
+[warm, playful voice] Veja se a venda acontece antes ou na data do vencimento.
+
+[warm, playful voice] Soma uma taxa real à inflação.
+
+[warm, playful voice] Combina 9% ao ano até o fim.
+
+[warm, playful voice] Acompanha a taxa básica.
+
+[warm, playful voice] Prefixado. Taxa definida no início.
+
+[warm, playful voice] Tesouro Selic. Ligado à Selic.
+
+[warm, playful voice] IPCA+. Tem parte ligada aos preços.
+
+[warm, playful voice] Um IPCA+ custou R$ 100. Hoje há duas ofertas para vender antes do vencimento.
+
+[warm, playful voice] A regra do vencimento não fixa o preço de uma venda antecipada.
+
+[warm, playful voice] Você conferiu as duas condições. A regra do vencimento não fixa o preço de uma venda antecipada.
+
+[warm, playful voice] Um Tesouro IPCA+ tem regra para o vencimento. Hoje a oferta de venda caiu.
+
+[warm, playful voice] É preciso conferir o preço disponível amanhã.
+
+[warm, playful voice] E se o plano exigir vender amanhã?
+
+[warm, playful voice] Vale sempre o preço do vencimento.
+
+[warm, playful voice] O título muda para Tesouro Selic.
+
+[warm, playful voice] O Educa+ paga mensalmente por cinco anos. O que forma o pagamento deste mês?
+
+[warm, playful voice] Some a devolução e o rendimento atuais.
+
+[warm, playful voice] A parcela mistura uma parte do investimento e uma parte de ganho.
+
+[warm, playful voice] Entraram R$ 40, mas só R$ 8 são rendimento.
+
+[warm, playful voice] O pagamento mensal de R$ 50 devolve R$ 38 do capital. Quanto é rendimento?
+
+[warm, playful voice] Parta do pagamento e retire a parte que já pertencia à pessoa.
+
+[warm, playful voice] O capital devolvido não é ganho novo.
+
+[warm, playful voice] R$ 12 vieram do rendimento.
+
+[warm, playful voice] Um pagamento de R$ 40 contém R$ 32 do dinheiro investido e R$ 8 de rendimento.
+
+[warm, playful voice] Separe o dinheiro devolvido do rendimento.
+
+[warm, playful voice] Confira quais partes somam exatamente o pagamento.
+
+[warm, playful voice] R$ 5.
+
+[warm, playful voice] Se, dos mesmos R$ 40, R$ 35 forem devolução, qual será o ganho?
+
+[warm, playful voice] R$ 40.
+
+[warm, playful voice] R$ 35.
+
+[warm, playful voice] Uma oferta promete acesso amplo. Separe a taxa, o horário e o plano de uso.
+
+[warm, playful voice] O percentual descreve rendimento. Onde está o horário de acesso?
+
+[warm, playful voice] Deixou o dinheiro pronto antes.
+
+[warm, playful voice] O anúncio cita 100% da Selic.
+
+[warm, playful voice] Há intervalo de manutenção.
+
+[warm, playful voice] Remuneração. Regra do ganho.
+
+[warm, playful voice] Acesso. Quando fica disponível.
+
+[warm, playful voice] Planejamento. Prevê uma alternativa.
+
+[warm, playful voice] Há manutenção das 13h até as 15h. Use a última opção disponível antes de cada conta.
+
+[warm, playful voice] Use o horário mais perto do pagamento que ainda chega a tempo.
+
+[warm, playful voice] Você conferiu as duas condições. Use o horário mais perto do pagamento que ainda chega a tempo.
+
+[warm, playful voice] O anúncio do Tesouro Reserva cita 100% da Selic e acesso amplo.
+
+[warm, playful voice] Planejar o acesso antes da pausa.
+
+[warm, playful voice] Se houver manutenção no horário de pagar, qual é o cuidado?
+
+[warm, playful voice] Contar com a taxa para liberar o sistema.
+
+[warm, playful voice] Esperar que a conta mude de data.
+
+[warm, playful voice] Uma letra de crédito é a mesma coisa que comprar o bem? Organize os documentos.
+
+[warm, playful voice] Veja se o comprador recebe uma propriedade ou um direito de crédito.
+
+[warm, playful voice] Ligada ao financiamento de casas.
+
+[warm, playful voice] Ligada ao crédito para a safra.
+
+[warm, playful voice] A família comprou o terreno.
+
+[warm, playful voice] LCI. Crédito imobiliário.
+
+[warm, playful voice] LCA. Crédito do agronegócio.
+
+[warm, playful voice] Propriedade. Posse do bem.
+
+[warm, playful voice] Duas LCIs sem resgate antecipado. Escolha o maior valor que chegue até a data de uso.
+
+[warm, playful voice] Um valor maior pode chegar tarde. Compare as duas datas primeiro.
+
+[warm, playful voice] Você conferiu as duas condições. Um valor maior pode chegar tarde. Compare as duas datas primeiro.
+
+[warm, playful voice] Uma LCI menciona imóveis e uma LCA menciona o campo.
+
+[warm, playful voice] O emissor, a taxa e o prazo.
+
+[warm, playful voice] Se duas LCIs tiverem o mesmo nome, o que ainda pode variar?
+
+[warm, playful voice] O significado da sigla LCI.
+
+[warm, playful voice] As duas sempre têm a mesma taxa.
+
+[warm, playful voice] Uma cooperativa e um banco enviaram recibos. Confira as duas siglas e o fundo.
+
+[warm, playful voice] Confira a instituição que emitiu o produto e as condições do fundo.
+
+[warm, playful voice] Depósito na cooperativa.
+
+[warm, playful voice] Recibo emitido pelo banco.
+
+[warm, playful voice] Consulta a garantia cooperativa.
+
+[warm, playful voice] RDC. Recibo cooperativo.
+
+[warm, playful voice] RDB. Recibo de depósito bancário.
+
+[warm, playful voice] FGCoop. Fundo das cooperativas.
+
+[warm, playful voice] Os emissores são associados aos respectivos fundos. Onde conferir cada depósito elegível?
+
+[warm, playful voice] Compare o tipo de instituição e as regras de cobertura.
+
+[warm, playful voice] Você conferiu as duas condições. Compare o tipo de instituição e as regras de cobertura.
+
+[warm, playful voice] Um folheto trata FGC e FGCoop como se fossem o mesmo fundo.
+
+[warm, playful voice] O FGC e seus limites.
+
+[warm, playful voice] Se um banco associado emitir um RDB elegível, qual fundo consultar?
+
+[warm, playful voice] Os dois pagam juntos automaticamente.
+
+[warm, playful voice] Sempre o FGCoop.
+
+[warm, playful voice] O grupo Sol tem 6 blocos pelo aplicativo A e 5 por B. Lance os dois saldos.
+
+[warm, playful voice] Compare a soma com o teto fictício de 10 blocos.
+
+[warm, playful voice] Dois aplicativos podem vender produtos do mesmo grupo.
+
+[warm, playful voice] Onze blocos no mesmo grupo passam do teto por um.
+
+[warm, playful voice] O mesmo grupo tem 6 blocos em A e 5 em B. Mostre o que cabe no teto fictício de 10.
+
+[warm, playful voice] Mantenha os 6 de A e complete o teto com B.
+
+[warm, playful voice] A e B pertencem ao mesmo grupo. Use um só limite.
+
+[warm, playful voice] Um dos 11 blocos ficou fora do teto.
+
+[warm, playful voice] A mesma pessoa tem dois CDBs elegíveis do mesmo grupo. O teto do jogo é 10 blocos. Há 6 e 5.
+
+[warm, playful voice] Some os dois saldos e indique quantos blocos passam do limite.
+
+[warm, playful voice] O teto do exemplo vale para o grupo inteiro.
+
+[warm, playful voice] A soma passa a caber no teto do jogo.
+
+[warm, playful voice] Se o segundo saldo cair para 4 blocos, o que muda?
+
+[warm, playful voice] Ainda sobram 5 blocos acima do teto.
+
+[warm, playful voice] O teto dobra.
+
+[warm, playful voice] Dois fundos divulgaram resultados. Encontre a carteira e as regras de cada um.
+
+[warm, playful voice] Confira qual mês já terminou e qual pagamento ainda é incerto.
+
+[warm, playful voice] Diz como distribuir resultados.
+
+[warm, playful voice] Recebe aluguel de galpões.
+
+[warm, playful voice] Carteira ligada a produtores rurais.
+
+[warm, playful voice] FII. Setor imobiliário.
+
+[warm, playful voice] Fiagro. Agronegócio.
+
+[warm, playful voice] Regulamento. Regras do fundo.
+
+[warm, playful voice] Um fundo imobiliário recebe R$ 10 por sala alugada. Deixe duas vazias. O que muda?
+
+[warm, playful voice] Toque nas salas para desocupar ou alugar. Compare com os R$ 30 do início.
+
+[warm, playful voice] Conte só as salas ocupadas. O prédio continua no fundo mesmo se uma sala ficar vazia.
+
+[warm, playful voice] Apenas uma sala rende R$ 10. A renda caiu R$ 20.
+
+[warm, playful voice] Um FII distribuiu R$ 5 por cota em maio. Não há notícia de junho.
+
+[warm, playful voice] Pode receber menos aluguel.
+
+[warm, playful voice] Se o fundo tiver imóveis vazios, o que pode acontecer?
+
+[warm, playful voice] O aluguel fica garantido pela bolsa.
+
+[warm, playful voice] O fundo vira um Fiagro.
+
+[warm, playful voice] O aplicativo mostra investimentos e moedas. Descubra o que cada item representa.
+
+[warm, playful voice] Veja o que o certificado representa e em qual moeda o ativo é negociado.
+
+[warm, playful voice] O preço do dólar mudou.
+
+[warm, playful voice] Busca repetir um índice local.
+
+[warm, playful voice] Representa uma ação do exterior.
+
+[warm, playful voice] ETF. Fundo que segue índice.
+
+[warm, playful voice] BDR. Certificado representativo.
+
+[warm, playful voice] Câmbio. Troca entre moedas.
+
+[warm, playful voice] Dois BDRs têm o mesmo preço. O que permite comparar os riscos?
+
+[warm, playful voice] O certificado representa outro ativo. Descubra qual.
+
+[warm, playful voice] Um BDR representa um ativo do exterior. A sigla aparece no aplicativo.
+
+[warm, playful voice] O valor em reais pode variar.
+
+[warm, playful voice] Se o ativo mantiver o preço em dólar, mas o dólar mudar, o que pode acontecer?
+
+[warm, playful voice] O certificado vira uma moeda.
+
+[warm, playful voice] O valor em reais fica sempre igual.
+
+[warm, playful voice] No final A, houve perda de R$ 2. O outro final também era possível.
+
+[warm, playful voice] No final B, houve ganho de R$ 7. O outro final também era possível.
+
+[warm, playful voice] Uma empresa distribuiu R$ 4 por ação em abril. Maio ainda não terminou.
+
+[warm, playful voice] Considere a mudança do preço junto com o pagamento recebido.
+
+[warm, playful voice] Perda de R$ 2.
+
+[warm, playful voice] Se a ação cair R$ 6 e distribuir R$ 4, qual o resultado sem custos?
+
+[warm, playful voice] Ganho de R$ 4.
+
+[warm, playful voice] Perda de R$ 6.
+
+[warm, playful voice] Use 5 moedas no lanche e guarde 6. Quantas das 12 continuam livres?
+
+[warm, playful voice] Arraste as moedas ou use + e −. Veja o que sobra.
+
+[warm, playful voice] Cada moeda só pode ocupar um lugar. Devolva uma antes de usá-la em outro destino.
+
+[warm, playful voice] Você distribuiu 11 moedas e ficaram 1 livres.
+
+[warm, playful voice] Há 12 moedas. O lanche precisa de pelo menos 4 e a viagem de pelo menos 5.
+
+[warm, playful voice] Distribua o dinheiro e deixe uma moeda livre. Há mais de uma solução.
+
+[warm, playful voice] Depois dos dois mínimos, escolha para onde vão as duas moedas extras.
+
+[warm, playful voice] Você cumpriu as duas metas. Também pode experimentar outra divisão.
+
+[warm, playful voice] Há 12 moedas. O lanche usa 5 e a viagem pede 6.
+
+[warm, playful voice] Separe as moedas nos dois destinos. Deixe o que sobrar livre.
+
+[warm, playful voice] Some os dois destinos. Nenhuma moeda pode ser contada duas vezes.
+
+[warm, playful voice] Uma moeda.
+
+[warm, playful voice] Se a viagem passar a pedir 8 e o lanche continuar em 5, o que falta?
+
+[warm, playful voice] Três moedas.
+
+[warm, playful voice] Nada.
+
+[warm, playful voice] As contas começam com R$ 200 a 10% por rodada. Que valor rende na 2ª rodada dos juros compostos?
+
+[warm, playful voice] Avance até a 2ª rodada. Marque o valor que gerou o último ganho.
+
+[warm, playful voice] Nos juros compostos, veja o saldo logo antes da rodada. Nos simples, a base fica igual.
+
+[warm, playful voice] A base foi R$ 220. Os juros anteriores também renderam.
+
+[warm, playful voice] As contas começam com R$ 100 a 10% por rodada. Que valor rende na 3ª rodada dos juros compostos?
+
+[warm, playful voice] Avance até a 3ª rodada. Marque o valor que gerou o último ganho.
+
+[warm, playful voice] A base foi R$ 121. Os juros anteriores também renderam.
+
+[warm, playful voice] As duas contas começam em R$ 100 a 10% por rodada. Não há saques.
+
+[warm, playful voice] Calcule os saldos depois de duas rodadas.
+
+[warm, playful voice] Nos juros compostos, os juros da primeira rodada também rendem.
+
+[warm, playful voice] R$ 121, com os dois ganhos.
+
+[warm, playful voice] Em qual saldo os juros compostos se apoiam no início da terceira rodada?
+
+[warm, playful voice] R$ 120, com dois ganhos iguais.
+
+[warm, playful voice] R$ 100, só o valor inicial.
+
+[warm, playful voice] Antes, R$ 20 compravam 10 livros. Agora há R$ 24 e cada livro custa R$ 3. Quantos cabem?
+
+[warm, playful voice] Agora cabem 8 livros. São 2 a menos.
+
+[warm, playful voice] Antes, R$ 20 compravam 10 livros. Agora há R$ 24 e cada livro custa R$ 2. Quantos cabem?
+
+[warm, playful voice] Agora cabem 12 livros. São 2 a mais.
+
+[warm, playful voice] Antes havia R$ 20 e a fruta custava R$ 2. Hoje há R$ 24 e a fruta custa R$ 3.
+
+[warm, playful voice] Descubra quantas frutas cabem em cada compra.
+
+[warm, playful voice] Divida o dinheiro de cada dia pelo preço daquele dia.
+
+[warm, playful voice] 12 frutas.
+
+[warm, playful voice] Se o preço voltar a R$ 2 com R$ 24 no bolso, quantas cabem?
+
+[warm, playful voice] 8 frutas.
+
+[warm, playful voice] 10 frutas.
+
+[warm, playful voice] O dinheiro é para o dia 5. Marque todos os planos que chegam a tempo.
+
+[warm, playful voice] Marque cada plano que libera até o prazo. Pode haver duas respostas.
+
+[warm, playful voice] Compare cada liberação com o prazo. Um ganho maior não antecipa o acesso.
+
+[warm, playful voice] O plano A libera a tempo. O outro só libera após o prazo.
+
+[warm, playful voice] O dinheiro é para o dia 8. Marque todos os planos que chegam a tempo.
+
+[warm, playful voice] Desta vez os dois planos chegam a tempo. O prazo mudou a decisão.
+
+[warm, playful voice] O pagamento é no dia 5. A libera no dia 4 e B no dia 7, com ganho maior.
+
+[warm, playful voice] Marque todos os planos que chegam a tempo.
+
+[warm, playful voice] Desenhe a data do pagamento e compare as duas liberações.
+
+[warm, playful voice] Os dois chegam antes do prazo.
+
+[warm, playful voice] Se o pagamento mudar para o dia 8, qual plano chega a tempo?
+
+[warm, playful voice] Só B, porque rende mais.
+
+[warm, playful voice] Nenhum.
+
+[warm, playful voice] Você precisa de 3 maçãs. Qual loja sai mais barata com a entrega?
+
+[warm, playful voice] A loja B custa R$ 2 a menos. Você comparou as duas compras completas.
+
+[warm, playful voice] Você precisa de 4 maçãs. Qual loja sai mais barata com a entrega?
+
+[warm, playful voice] A loja A custa R$ 3 a menos. Você comparou as duas compras completas.
+
+[warm, playful voice] Precisamos de 3 maçãs. A vende pares a R$ 8. B vende avulsas a R$ 5.
+
+[warm, playful voice] Pacotes fechados obrigam a levar quantas maçãs para atender ao pedido?
+
+[warm, playful voice] Dois pares em A por R$ 16.
+
+[warm, playful voice] Se o pedido mudar para 4, em uma única loja, qual gasto é menor?
+
+[warm, playful voice] Três em B por R$ 15.
+
+[warm, playful voice] Quatro em B por R$ 20.
+
+[warm, playful voice] Uma empresa procura dinheiro para crescer. Qual é o papel de cada participante?
+
+[warm, playful voice] Confira quem assinou um empréstimo e quem comprou parte da empresa.
+
+[warm, playful voice] Lançou papéis para captar dinheiro.
+
+[warm, playful voice] Emprestou por contrato.
+
+[warm, playful voice] Comprou ações da fábrica.
+
+[warm, playful voice] Credor. Tem um valor a receber.
+
+[warm, playful voice] Sócio. Tem parte da empresa.
+
+[warm, playful voice] Emissor. Levanta recursos.
+
+[warm, playful voice] Lia comprou uma ação por R$ 50. João emprestou R$ 50 e tem R$ 53 a receber, se tudo for pago.
+
+[warm, playful voice] O credor segue o contrato. A sócia vende ao preço do mercado.
+
+[warm, playful voice] Você conferiu as duas condições. O credor segue o contrato. A sócia vende ao preço do mercado.
+
+[warm, playful voice] Ana emprestou à empresa. Rui comprou uma ação da mesma empresa.
+
+[warm, playful voice] A ação pode cair e o empréstimo pode atrasar.
+
+[warm, playful voice] Se a empresa tiver prejuízo, o que pode acontecer?
+
+[warm, playful voice] O prejuízo vira lucro garantido.
+
+[warm, playful voice] Ana se torna sócia automaticamente.

@@ -6,10 +6,12 @@ import {
   parseFaiscaGameState,
 } from '../src/activity-games'
 import {
+  advancedCatalogue,
   constructorCatalogue,
   intermediateCatalogue,
 } from '../src/activity-games/catalog-construtor'
 import {
+  advancedGames,
   constructorGames,
   constructorTitle,
   intermediateGames,
@@ -24,8 +26,13 @@ import { materializeActivityManifestContent } from '../src/activity-manifests/co
 import { parseActivityManifestJson } from '../src/activity-manifests/schemas'
 
 const doc = resolve(import.meta.dirname, '../../../docs/aulas-interativas')
-for (const tier of ['basico', 'intermediario'] as const) {
-  const catalogue = tier === 'basico' ? constructorCatalogue : intermediateCatalogue
+for (const tier of ['basico', 'intermediario', 'avancado'] as const) {
+  const catalogue =
+    tier === 'avancado'
+      ? advancedCatalogue
+      : tier === 'basico'
+        ? constructorCatalogue
+        : intermediateCatalogue
   const slug = 'educacao-financeira-construtor-' + tier
   const path = 'construtor/educacao-financeira/nativo/' + slug
   async function read(part: string) {
@@ -84,9 +91,15 @@ for (const tier of ['basico', 'intermediario'] as const) {
       tier +
       ' · 132 rodadas, alternativas válidas e revisão da justificativa sem expor o gabarito',
     () => {
-      expect(JSON.stringify(tier === 'basico' ? constructorGames : intermediateGames)).not.toMatch(
-        /"(reason|accepted|solution|keys)":/,
-      )
+      expect(
+        JSON.stringify(
+          tier === 'avancado'
+            ? advancedGames
+            : tier === 'basico'
+              ? constructorGames
+              : intermediateGames,
+        ),
+      ).not.toMatch(/"(reason|accepted|solution|keys)":/)
       let passed = 0
       for (const game of catalogue)
         for (const round of game.rounds) {
@@ -142,7 +155,44 @@ for (const tier of ['basico', 'intermediario'] as const) {
             ).toThrow()
           }
         }
-      expect(passed).toBe(tier === 'basico' ? 160 : 164)
+      expect(passed).toBe(tier === 'basico' ? 160 : tier === 'avancado' ? 148 : 164)
     },
   )
 }
+
+test('Avançado · restrições e alternativas da carteira, salas ocupadas e divisão da reserva', () => {
+  function check(game: number, round: number, values: number[]) {
+    const activity = advancedCatalogue[game - 1]?.rounds[round - 1]
+    if (!activity) throw Error('Rodada ausente')
+    const { config, solution } = activity
+    return evaluateFaiscaGame(config, solution, {
+      kind: 'faisca_game',
+      play: { mechanic: config.mechanic, values, reason: -1, proving: false },
+    })
+  }
+  for (const v of [
+    [0, 2],
+    [2, 1],
+    [4, 0],
+  ])
+    expect(check(1, 1, v).result).toBe('passed')
+  expect(check(1, 2, [7, 0]).feedback).toContain('valor está certo')
+  expect(check(1, 2, [1, 3]).result).toBe('passed')
+  expect(check(36, 2, [1, 1, 0, 2]).result).toBe('not_yet')
+  for (const v of [
+    [0, 1, 0, 2],
+    [1, 0, 0, 2],
+    [0, 0, 1, 2],
+  ])
+    expect(check(36, 2, v).result).toBe('passed')
+  for (const v of [
+    [4, 7],
+    [5, 6],
+    [6, 5],
+  ])
+    expect(check(39, 2, v).result).toBe('passed')
+  expect(check(39, 2, [4, 8]).feedback).toContain('Devolva')
+  expect(check(39, 2, [3, 8]).result).toBe('not_yet')
+  expect(() => check(39, 2, [6, 7])).toThrow()
+  expect(check(8, 2, [1, 0]).feedback).toContain('preço atualizado')
+})

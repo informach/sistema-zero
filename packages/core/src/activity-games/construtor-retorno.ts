@@ -1,4 +1,5 @@
 import type { ConstructorPlay, ConstructorSolution } from './construtor-financas'
+import { advancedGames, type ConstructorConfig } from './construtor-financas'
 
 // Chamado somente no avaliador, depois de conferir todas as combinações aceitas.
 export function orientarNovaTentativa(
@@ -181,4 +182,143 @@ export function orientarIntermediario(
     default:
       return orientarNovaTentativa(kind, hint, play, solution)
   }
+}
+
+export function orientarAvancado(
+  config: ConstructorConfig,
+  play: ConstructorPlay,
+  solution: ConstructorSolution,
+) {
+  const { game, round } = config
+  const scene = advancedGames[game - 1]?.rounds[round - 1]
+  if (!scene) throw Error('Rodada desconhecida.')
+  const { kind, h, visual } = scene
+  const v = play.values
+  const [x = 0, y = 0] = v
+  const target = solution.accepted[0] ?? []
+  const [a = 0, b = 0] = target
+  const i = v.findIndex((value, index) => value !== target[index])
+  switch (kind) {
+    case 'measure':
+      if (game === 1) {
+        const total = 5 * x + 10 * y,
+          goal = round === 1 ? 20 : 35
+        return total === goal
+          ? 'O valor está certo. Troque duas notas de R$ 5 por uma de R$ 10.'
+          : total > goal
+            ? 'O total passou do valor inicial. Retire uma nota.'
+            : `A carteira ainda vale menos que R$ ${goal}. Acrescente uma nota.`
+      }
+      if (game === 7 && visual && 'labels' in visual)
+        return 'Confira a fração na ' + visual.labels?.[i]?.toLowerCase() + '.'
+      return game === 14 && round === 2 && x >= 10 ? 'Use menos de dez pães.' : h
+    case 'compare':
+      if (x < 0 && y < 0) return 'Escolha um valor em cada quadro.'
+      if (v.includes(-1))
+        return x < 0 ? 'Complete o primeiro quadro.' : 'Complete o segundo quadro.'
+      return (x === a ? 'Confira o segundo quadro. ' : 'Confira o primeiro quadro. ') + h
+    case 'pair':
+      return v.includes(-1)
+        ? 'Ainda falta escolher em uma linha.'
+        : (x === a ? 'Reveja a segunda linha. ' : 'Reveja a primeira linha. ') + h
+    case 'review':
+      return v.filter(Boolean).length === 2
+        ? h
+        : 'O relatório precisa de duas frases. Toque para incluir ou retirar.'
+    case 'link': {
+      if (round === 3) return `Reveja a etapa ${i + 1}. ${h}`
+      const card = v[i] ?? -1
+      if (card < 0) return `Falta preencher o bilhete ${i + 1}.`
+      const row = 'rows' in scene ? scene.rows?.[card] : undefined
+      return `Reveja o bilhete ${i + 1}. ` + (row ? row[1] + '. ' + row[2] : h)
+    }
+    case 'ledger': {
+      const item = v.findIndex((value, index) => value && !target[index])
+      return item >= 0 && visual && 'arr' in visual
+        ? `Revise o item “${visual.arr?.[item]?.[1]}”. Ele entra nesta conta?`
+        : h
+    }
+    case 'rent':
+      return v.slice(0, 3).filter(Boolean).length !== 1
+        ? 'Deixe apenas uma sala alugada e as outras vazias.'
+        : 'Compare os aluguéis de agora com R$ 30.'
+    case 'discount':
+      if (round === 2)
+        return !x
+          ? 'Comece pelo desconto.'
+          : y < 0
+            ? 'Qual preço aparece depois do desconto?'
+            : 'Agora o produto custa menos. Use o preço atualizado.'
+      break
+    case 'split':
+      if (round === 2)
+        return x < 4
+          ? 'O lanche precisa de ao menos quatro.'
+          : y < 5
+            ? 'Falta completar a reserva da viagem.'
+            : x + y < 11
+              ? 'Separe mais uma sem gastar a última moeda.'
+              : 'Devolva uma moeda.'
+      if (round === 3)
+        return x !== a ? 'Reveja a quantidade do lanche.' : 'Reveja a reserva da viagem.'
+      return x !== a
+        ? x > a
+          ? 'Devolva uma moeda do lanche.'
+          : 'Falta dinheiro para o lanche.'
+        : y > b
+          ? 'Você guardou além da meta.'
+          : 'Ainda falta dinheiro na meta.'
+    case 'result':
+      if (x === 3)
+        return (
+          (y < b ? 'Aumente' : 'Diminua') +
+          ' o resultado. Confira o preço do final ' +
+          (round === 2 ? 'B' : 'A') +
+          ' e a distribuição.'
+        )
+      return 'Abra os dois finais antes de concluir.'
+    case 'time':
+      if (round === 3)
+        return y
+          ? 'O plano B tem ganho maior, mas compare a data com o limite.'
+          : 'Observe a data de liberação do plano A.'
+      break
+    case 'shop':
+      if (i === 0 || i === 1)
+        return (
+          'Na loja ' +
+          (i ? 'B' : 'A') +
+          ((v[i] ?? 0) > (target[i] ?? 0) ? ' dá para tirar um pacote.' : ' ainda falta produto.')
+        )
+      if (round === 3)
+        return v[2] === -1
+          ? 'Escolha a loja com o menor total.'
+          : 'Compare os gastos no caixa, incluindo os itens que sobraram.'
+      return v[2] === -1
+        ? 'As cestas estão prontas. Agora escolha uma loja.'
+        : 'Compare os totais com a entrega. A outra loja custa menos.'
+    case 'power':
+      return x < a
+        ? 'Ainda cabe mais um livro. Veja o preço atual.'
+        : 'O preço passa do saldo. Retire um livro.'
+    case 'inspect':
+      return x < 3
+        ? 'Abra as duas pistas para poder comparar.'
+        : y < 0
+          ? 'Escolha uma das duas pistas.'
+          : h
+    case 'weeks':
+      if (x < a && visual && 'd' in visual)
+        return `Faltam R$ ${visual.a - visual.b - x * visual.d}. Avance uma semana.`
+      return 'A meta já foi atingida antes. Volte uma semana.'
+    case 'growth':
+      if (round === 2 && [1, 2, 4].filter((bit) => y & bit).length < 2)
+        return 'Experimente outra base antes de decidir.'
+      if (visual && 'gain' in visual && visual.opts?.[x] === visual.gain)
+        return 'Você escolheu apenas o primeiro ganho. Procure o valor que rende.'
+      return game === 10
+        ? 'O dinheiro que rendeu também entra no saldo.'
+        : 'Confira a regra simples. O valor de referência fica igual.'
+  }
+  return orientarIntermediario(kind, h, play, solution)
 }

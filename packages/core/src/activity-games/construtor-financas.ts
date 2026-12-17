@@ -1,6 +1,11 @@
 export { default as constructorDemos } from './construtor-demonstracoes.json'
 
 import { z } from 'zod'
+import advancedData from './construtor-avancado-cenas.json'
+
+export { default as advancedDemos } from './construtor-avancado-demonstracoes.json'
+export const advancedGames = advancedData
+
 import intermediateData from './construtor-intermediario-cenas.json'
 
 export { default as intermediateDemos } from './construtor-intermediario-demonstracoes.json'
@@ -9,14 +14,16 @@ import data from './construtor-cenas.json'
 
 export const constructorGames = data
 export const intermediateGames = intermediateData
-export type FinanceTier = 'basico' | 'intermediario'
+export type FinanceTier = 'basico' | 'intermediario' | 'avancado'
 export const constructorTitle = (title: string, tier: FinanceTier = 'basico') =>
-  title + ' · Finanças do Construtor' + (tier === 'intermediario' ? ' · Intermediário' : '')
+  title +
+  ' · Finanças do Construtor' +
+  (tier === 'avancado' ? ' · Avançado' : tier === 'intermediario' ? ' · Intermediário' : '')
 const mechanic = z.literal('fin_construtor')
 export const constructorConfig = z
   .strictObject({
     mechanic,
-    tier: z.literal('intermediario').optional(),
+    tier: z.enum(['intermediario', 'avancado']).optional(),
     game: z.number().int().min(1).max(data.length),
     round: z.number().int().min(1).max(3),
     card: z.never().optional(),
@@ -48,7 +55,9 @@ export const constructorSolution = z
   .readonly()
 export type ConstructorSolution = z.infer<typeof constructorSolution>
 export function constructorScene(c: ConstructorConfig) {
-  const scene = (c.tier ? intermediateData : data)[c.game - 1]?.rounds[c.round - 1]
+  const scene = (c.tier === 'avancado' ? advancedData : c.tier ? intermediateData : data)[
+    c.game - 1
+  ]?.rounds[c.round - 1]
   if (!scene) throw Error('Rodada desconhecida.')
   return scene
 }
