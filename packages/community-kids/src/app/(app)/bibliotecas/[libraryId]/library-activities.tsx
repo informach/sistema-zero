@@ -12,7 +12,9 @@ import {
 import { Button } from '@sistemazero/ui/button'
 import { Library, Puzzle } from 'lucide-react'
 import Link from 'next/link'
-import { type ReactNode, useCallback, useMemo } from 'react'
+import { type ReactNode, useCallback, useEffect, useMemo } from 'react'
+import { VilaMap } from '@/components/kids/explorador/vila'
+import { vilaNumber } from '@/components/kids/explorador/vila-progress'
 import {
   FAISCA_ATIVIDADES_ABRINDO,
   FAISCA_ATIVIDADES_NAO_VIERAM,
@@ -63,6 +65,20 @@ export function LibraryActivities({
   const items = catalog.page?.items
   // A biblioteca dos jogos da Faísca vira uma trilha com ilhas; as outras seguem a lista.
   const trilha = useMemo(() => (items ? faiscaTrilhaDaBiblioteca(items) : null), [items])
+  const vila = items?.length && items.every((i) => !!vilaNumber(i.title))
+  const pending = !!vila && catalog.page?.hasMore && !catalog.error
+  useEffect(() => {
+    if (pending && !catalog.loading) void catalog.more()
+  }, [pending, catalog])
+  if (pending) return <p role="status">Abrindo a vila…</p>
+  if (
+    vila &&
+    items &&
+    !catalog.page?.hasMore &&
+    items.length === 44 &&
+    new Set(items.map((i) => i.title)).size === 44
+  )
+    return <VilaMap library={libraryId} items={items} extra={avaliacoes} />
   if (trilha)
     return (
       <FaiscaBibliotecaMapa

@@ -165,6 +165,10 @@ export const FAISCA_GAME_MECHANIC_GUIDE: Readonly<
     skill: 'Guardar para depois',
     home: 'Guardar um pouco de cada vez ajuda a comprar algo maior. Contem juntos quantos dias faltam no cofrinho.',
   },
+  vila: {
+    skill: 'Comparar escolhas e conferir valores',
+    home: 'Usem moedas de brincadeira e mostrem o que mudou.',
+  },
   decisoes: {
     skill: 'Prever e conferir uma escolha',
     home: 'Usem fichas para mostrar o que mudou depois da escolha.',

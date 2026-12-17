@@ -43,6 +43,7 @@ import {
   faiscaPicturePlural,
   faiscaWeekDayName,
 } from './speech'
+import { vilaBoard, vilaMatch, vilaScene } from './vila'
 
 /**
  * Conferência dos jogos da Faísca, só no servidor e sobre a revisão fixada. A devolutiva é curta,
@@ -93,6 +94,37 @@ export function evaluateFaiscaGame(
     )
   }
 
+  if (config.mechanic === 'vila' && solution.mechanic === 'vila' && play.mechanic === 'vila') {
+    const scene = vilaScene(config)
+    if (!vilaBoard(config, play).ready) return notYet(scene.ask, 'Rodada incompleta')
+    const summary = [
+      play.idea >= 0 ? 'Palpite ' + scene.opts[play.idea] : '',
+      play.answer >= 0
+        ? 'Escolha ' + scene.opts[play.answer]
+        : 'Associações ' + play.links.join(', '),
+      'Mesa ' + [play.a, play.b, play.c].join(', '),
+    ]
+      .filter(Boolean)
+      .join(' · ')
+    if (!solution.accepted.some((p) => vilaMatch(p, play))) return notYet(solution.hint, summary)
+    if (scene.mode === 'bag' && config.round === 3)
+      return ok(
+        play.c
+          ? 'O suco e o bolo custaram seis. Sobraram duas moedas para a volta.'
+          : 'A maçã e o suco custaram cinco. Sobraram três moedas para a volta.',
+        summary,
+      )
+    if (scene.mode === 'split' && config.round === 3)
+      return ok(`Você usou ${play.a} no almoço e ${play.b} na meta. Sobraram cinco.`, summary)
+    if (scene.mode === 'change')
+      return ok(
+        play.b
+          ? 'Uma moeda de dois e uma de um formam três de troco.'
+          : 'Troco conferido! Três moedas de um valem três.',
+        summary,
+      )
+    return ok(done, summary)
+  }
   // Explorador: cada mecânica confere a sua jogada.
   if (isExploradorGame(config))
     return exploradorLogica(config).evaluate(config, solution, play, state)

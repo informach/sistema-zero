@@ -168,6 +168,7 @@ export const MECANICA_ICONE: Readonly<Record<FaiscaGameMechanic, LucideIcon>> = 
   mochila: Backpack,
   cofrinho: PiggyBank,
   potes: Coins,
+  vila: Coins,
   decisoes: Coins,
   planejamento: Coins,
 }
