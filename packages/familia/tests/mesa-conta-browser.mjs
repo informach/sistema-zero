@@ -526,8 +526,8 @@ await runFamiliaComponentBrowser(
           await main.getByRole('checkbox', { name: /Li e aceito/ }).waitFor()
         }
         if (nome === 'compras-falha') {
-          await main.getByText('Não foi possível consultar suas assinaturas.').waitFor()
-          await main.getByRole('button', { name: 'Atualizar assinaturas' }).waitFor()
+          await main.getByText('Não deu para ler as suas assinaturas agora.').waitFor()
+          await main.getByRole('button', { name: 'Tentar de novo' }).first().waitFor()
           await main.getByText('Não deu para ler o histórico agora.').waitFor()
           await main.getByRole('heading', { name: 'Crédito de curso' }).waitFor()
           // As vagas que não vieram não viram "Sem vaga agora".

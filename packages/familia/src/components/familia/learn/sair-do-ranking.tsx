@@ -5,8 +5,9 @@ import {
   LeagueVisibilitySchema,
 } from '@sistemazero/core/kids-platform'
 import { sessionFetch as fetch } from '@sistemazero/member-shell/lib/session-fetch'
-import { useCallback, useEffect, useId, useState } from 'react'
+import { useCallback, useEffect, useId, useRef, useState } from 'react'
 import { z } from 'zod'
+import { FalhaParcial, SalvoComDesfazer, useSalvoComDesfazer } from '@/components/familia/estados'
 import { cn } from '@/lib/cn'
 
 const Resposta = z.object({
@@ -62,6 +63,10 @@ export function SairDoRanking({
   const [escolha, setEscolha] = useState<Escolha | null>(null)
   const [estado, setEstado] = useState<'lendo' | 'pronto' | 'falhou'>('lendo')
   const [erro, setErro] = useState(false)
+  const aviso = useSalvoComDesfazer()
+  // O Desfazer chama a versão de agora (a escolha atual), não a do momento do aviso.
+  const trocarAgora = useRef<typeof trocar>(async () => false)
+  trocarAgora.current = trocar
   const ler = useCallback(
     (vivo: () => boolean) => {
       setEstado('lendo')
@@ -81,8 +86,9 @@ export function SairDoRanking({
     }
   }, [ler])
 
-  async function trocar() {
-    if (!escolha) return
+  /** Grava a escolha; `desfazendo` grava a volta sem outro aviso. */
+  async function trocar(desfazendo = false): Promise<boolean> {
+    if (!escolha) return false
     const anterior = escolha
     const proximo = { aparece: !escolha.aparece, escolheu: true }
     setEscolha(proximo)
@@ -95,7 +101,17 @@ export function SairDoRanking({
     if (!response?.ok) {
       setEscolha(anterior)
       setErro(true)
+      return false
     }
+    if (!desfazendo) {
+      aviso.mostrar({
+        mensagem: proximo.aparece
+          ? 'Você aparece no ranking e na liga.'
+          : 'Você não aparece mais no ranking.',
+        desfazer: () => trocarAgora.current(true),
+      })
+    }
+    return true
   }
 
   const titulo =
@@ -118,17 +134,16 @@ export function SairDoRanking({
             ? 'Lendo a sua escolha…'
             : escolha
               ? fraseDoRanking(escolha)
-              : 'Não deu para ler a sua escolha agora.'}
+              : 'A escolha de antes continua valendo.'}
         </span>
       </div>
       {estado === 'falhou' ? (
-        <button
-          type="button"
-          className="sz-btn-outline sz-btn-sm min-h-11 text-[0.85rem]"
-          onClick={() => ler(() => true)}
-        >
-          Tentar de novo
-        </button>
+        <FalhaParcial
+          parte="a sua escolha"
+          compacta
+          onTentar={() => ler(() => true)}
+          className="w-full"
+        />
       ) : (
         <button
           type="button"
@@ -147,6 +162,7 @@ export function SairDoRanking({
           />
         </button>
       )}
+      <SalvoComDesfazer controle={aviso} className="w-full" />
       {erro ? (
         <p role="alert" className="w-full text-[0.85rem] text-destructive">
           Não deu para guardar agora. Tente de novo.

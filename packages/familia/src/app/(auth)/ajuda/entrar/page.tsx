@@ -70,7 +70,7 @@ export default async function EntryHelpPage() {
             </p>
             <ol>
               <li>
-                Em Entrar, toque em <strong>Com código no e-mail</strong>.
+                Em Entrar, toque em <strong>Com código por e-mail</strong>.
               </li>
               <li>
                 Digite o e-mail da compra e toque em <strong>Enviar código</strong>.
@@ -80,7 +80,7 @@ export default async function EntryHelpPage() {
             <p>
               Prefere ter uma senha? Use o botão da mensagem de boas-vindas ou{' '}
               <Link href="/esqueci-senha" className="sz-link">
-                Esqueci minha senha
+                Esqueci a senha
               </Link>{' '}
               e escolha uma com 10 caracteres ou mais.
             </p>
@@ -91,10 +91,10 @@ export default async function EntryHelpPage() {
               olhando o e-mail que você usou na compra.
             </p>
             <p>
-              Ela não é obrigatória: entre com <strong>Com código no e-mail</strong>. Para criar a
+              Ela não é obrigatória: entre com <strong>Com código por e-mail</strong>. Para criar a
               primeira senha, use{' '}
               <Link href="/esqueci-senha" className="sz-link">
-                Esqueci minha senha
+                Esqueci a senha
               </Link>
               .
             </p>
@@ -104,7 +104,7 @@ export default async function EntryHelpPage() {
               Cada link funciona uma vez e por um tempo limitado. Você pode entrar com o código no
               e-mail, sem senha. Se quiser criar a senha, peça um código em{' '}
               <Link href="/esqueci-senha" className="sz-link">
-                Esqueci minha senha
+                Esqueci a senha
               </Link>
               .
             </p>
@@ -122,7 +122,7 @@ export default async function EntryHelpPage() {
           <Answer title="Esqueci a senha">
             <ol>
               <li>
-                Em Entrar, toque em <strong>Esqueci minha senha</strong>.
+                Em Entrar, toque em <strong>Esqueci a senha</strong>.
               </li>
               <li>
                 Digite o e-mail da compra e toque em <strong>Enviar código</strong>.
@@ -142,7 +142,7 @@ export default async function EntryHelpPage() {
           </Answer>
           <Answer title="Dá para entrar sem digitar a senha?">
             <p>
-              Dá. Em Entrar, toque em <strong>Com código no e-mail</strong> e use o código de 6
+              Dá. Em Entrar, toque em <strong>Com código por e-mail</strong> e use o código de 6
               números. Vale também para quem nunca criou uma senha.
             </p>
           </Answer>
@@ -152,7 +152,7 @@ export default async function EntryHelpPage() {
               <strong>Mostrar</strong> para ver o que foi digitado. Se continuar, crie uma senha
               nova em{' '}
               <Link href="/esqueci-senha" className="sz-link">
-                Esqueci minha senha
+                Esqueci a senha
               </Link>
               .
             </p>

@@ -219,7 +219,7 @@ export function TranscricaoDaParte({
         <div className="sz-card p-5">
           <NaoDeuParaLer
             onRetry={ler}
-            className="[&_button]:text-[0.9375rem] [&_p]:text-[0.9375rem]"
+            className="[&_a]:text-[0.9375rem] [&_button]:text-[0.9375rem] [&_span]:text-[0.9375rem]"
           >
             A transcrição desta parte não abriu.
           </NaoDeuParaLer>

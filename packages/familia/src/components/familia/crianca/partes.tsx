@@ -1,8 +1,7 @@
 'use client'
 
-import { RotateCw } from 'lucide-react'
 import type { ReactNode } from 'react'
-import { TentarDeNovo } from '@/components/familia/home/inicio-ilhas'
+import { FalhaParcial } from '@/components/familia/estados/falha-parcial'
 import { cn } from '@/lib/cn'
 import type { TomDaEtiqueta } from '@/lib/crianca-autorizacoes'
 
@@ -10,12 +9,17 @@ import type { TomDaEtiqueta } from '@/lib/crianca-autorizacoes'
  * Peças pequenas da página da criança (Mesa da família, lote 3), repetidas pelas abas.
  */
 
-/** "Não deu para ler agora": a leitura que falhou nunca vira zero nem "nada aqui". */
+/**
+ * "Não deu para ler agora": a leitura que falhou nunca vira zero nem "nada aqui". Desde o lote 7
+ * (prancha `Estados`) é a `FalhaParcial` de `components/familia/estados/`, a fonte do padrão; o
+ * nome fica para as telas dos lotes 3 a 6.
+ */
 export function NaoDeuParaLer({
   children,
   className,
   onRetry,
   retrying = false,
+  parte,
 }: {
   /** A frase de apoio ("Os limites continuam valendo."). */
   children?: ReactNode
@@ -23,26 +27,13 @@ export function NaoDeuParaLer({
   /** Lê de novo só a parte (sem ele, a página inteira é lida de novo). */
   onRetry?: () => void
   retrying?: boolean
+  /** A parte que falhou ("o tempo de uso" → "Não deu para ler o tempo de uso agora."). */
+  parte?: string
 }) {
   return (
-    <div className={cn('flex flex-col items-start gap-2.5', className)}>
-      <span className="sz-tag sz-tag-erro">Não deu para ler agora</span>
-      {children ? <p className="text-[0.85rem] text-muted-foreground">{children}</p> : null}
-      {onRetry ? (
-        <button
-          type="button"
-          className="sz-btn-outline sz-btn-sm min-h-11 text-[0.85rem] gap-2"
-          disabled={retrying}
-          aria-busy={retrying || undefined}
-          onClick={onRetry}
-        >
-          <RotateCw aria-hidden />
-          {retrying ? 'Lendo de novo…' : 'Tentar de novo'}
-        </button>
-      ) : (
-        <TentarDeNovo className="sz-btn-outline sz-btn-sm min-h-11 text-[0.85rem] gap-2" />
-      )}
-    </div>
+    <FalhaParcial parte={parte} onTentar={onRetry} tentando={retrying} className={className}>
+      {children}
+    </FalhaParcial>
   )
 }
 

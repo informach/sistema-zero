@@ -1,5 +1,6 @@
 import Link from 'next/link'
 import { PageBand, PageBody } from '@/components/community/page'
+import { FalhaParcial } from '@/components/familia/estados/falha-parcial'
 import { ChildWeekSection } from '@/components/familia/home/child-week'
 import { ComunidadeCard } from '@/components/familia/home/comunidade-card'
 import { ContinueCard } from '@/components/familia/home/continue-card'
@@ -271,9 +272,7 @@ function MinhaLista({ home }: { home: HomeData }) {
           faixa
         />
       ) : (
-        <p className="text-[0.85rem] text-muted-foreground">
-          Não deu para ler a sua lista agora. Tente de novo daqui a pouco.
-        </p>
+        <FalhaParcial parte="a sua lista" />
       )}
     </section>
   )

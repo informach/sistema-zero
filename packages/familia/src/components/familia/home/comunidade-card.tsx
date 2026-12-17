@@ -1,4 +1,5 @@
 import Link from 'next/link'
+import { FalhaParcial } from '@/components/familia/estados/falha-parcial'
 import { comunidadeCanalHref, FAMILIA_ROUTES } from '@/lib/familia-routes'
 import type { HomeData } from '@/lib/home-data'
 import { desdeDia } from '@/lib/inicio'
@@ -31,12 +32,11 @@ export function ComunidadeCard({
           <span className="text-[0.85rem] text-muted-foreground">
             Acesso fechado para esta conta
           </span>
-        ) : community.state !== 'ok' ? (
-          <span className="sz-tag sz-tag-erro">Não deu para ler agora</span>
-        ) : canal ? null : (
+        ) : community.state !== 'ok' ? null : canal ? null : (
           <span className="text-[0.85rem] text-muted-foreground">Nada novo</span>
         )}
       </div>
+      {community.state === 'falhou' ? <FalhaParcial parte="as conversas novas" compacta /> : null}
       {canal ? (
         <>
           <p className="text-[0.85rem]">

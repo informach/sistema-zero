@@ -123,12 +123,12 @@ export function LearnCatalog({ data }: { data: AprenderData }) {
       <PageBody className="gap-8">
         {data.catalogo === 'falhou' ? (
           <section role="status" className="sz-card p-5">
-            <NaoDeuParaLer>Não deu para ler o catálogo de cursos agora.</NaoDeuParaLer>
+            <NaoDeuParaLer parte="o catálogo de cursos" />
           </section>
         ) : null}
         {data.paraResponsaveis === 'falhou' ? (
           <section role="status" className="sz-card p-5">
-            <NaoDeuParaLer>Não deu para ler os cursos para responsáveis agora.</NaoDeuParaLer>
+            <NaoDeuParaLer parte="os cursos para responsáveis" />
           </section>
         ) : null}
         {vazio ? (

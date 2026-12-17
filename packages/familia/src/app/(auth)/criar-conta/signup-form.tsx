@@ -75,7 +75,7 @@ export function SignupForm({ next }: { next: string | null }) {
   return (
     <div className="flex flex-col gap-6">
       <AuthHeading
-        kicker="CONTA NOVA"
+        kicker="Conta nova"
         title="Criar a sua conta"
         lead="Use um e-mail seu: é por ele que você entra e recebe os recados da compra."
       />

@@ -97,17 +97,17 @@ describe('o bilhete (F1 a F3)', () => {
         ]}
       />,
     )
-    const code = screen.getByLabelText('Código do bilhete') as HTMLInputElement
-    await waitFor(() => expect(code.value).toBe('T4HX-9RZ2'))
+    const code = screen.getByLabelText('Código (8 letras e números)') as HTMLInputElement
+    await waitFor(() => expect(code.value).toBe('T4HX9RZ2'))
     // O código sai do endereço na hora.
     expect(window.location.hash).toBe('')
-    fireEvent.change(screen.getByLabelText('Data de nascimento do aluno'), {
+    fireEvent.change(screen.getByLabelText('Data de nascimento da criança'), {
       target: { value: '14032016' },
     })
-    expect((screen.getByLabelText('Data de nascimento do aluno') as HTMLInputElement).value).toBe(
+    expect((screen.getByLabelText('Data de nascimento da criança') as HTMLInputElement).value).toBe(
       '14/03/2016',
     )
-    fireEvent.click(screen.getByRole('button', { name: 'Continuar' }))
+    fireEvent.click(screen.getByRole('button', { name: 'Conferir o bilhete' }))
     await screen.findByRole('heading', { name: 'Bilhete de Theo Almeida Costa' })
     expect(sent[0]).toEqual({
       key: 'POST /api/familia/bilhete/conferir',
@@ -147,16 +147,16 @@ describe('o bilhete (F1 a F3)', () => {
       Response.json({ error: { code: 'SCHOOL_TICKET_LOCKED' } }, { status: 409 }),
     )
     render(<BilheteFlow parentName="Mariana" profiles={[]} />)
-    const code = screen.getByLabelText('Código do bilhete') as HTMLInputElement
-    await waitFor(() => expect(code.value).toBe('K7QM-4P2X'))
+    const code = screen.getByLabelText('Código (8 letras e números)') as HTMLInputElement
+    await waitFor(() => expect(code.value).toBe('K7QM4P2X'))
     expect(sessionStorage.getItem(TICKET_STORAGE_KEY)).toBeNull()
-    fireEvent.click(screen.getByRole('button', { name: 'Continuar' }))
+    fireEvent.click(screen.getByRole('button', { name: 'Conferir o bilhete' }))
     expect(await screen.findByText(/Digite a data como está no cadastro/)).toBeTruthy()
     expect(sent).toHaveLength(0)
-    fireEvent.change(screen.getByLabelText('Data de nascimento do aluno'), {
+    fireEvent.change(screen.getByLabelText('Data de nascimento da criança'), {
       target: { value: '14/03/2016' },
     })
-    fireEvent.click(screen.getByRole('button', { name: 'Continuar' }))
+    fireEvent.click(screen.getByRole('button', { name: 'Conferir o bilhete' }))
     const alert = await screen.findByRole('alert')
     expect(alert.textContent).toContain('travado depois de muitas tentativas')
   })
@@ -172,11 +172,13 @@ describe('o bilhete: revisão do lote F', () => {
   const theo = { id: child, name: 'Theo', nickname: 'Raio Azul', age: 10, birthDate: '2016-03-14' }
 
   async function conferir(code = 'T4HX-9RZ2') {
-    fireEvent.change(screen.getByLabelText('Código do bilhete'), { target: { value: code } })
-    fireEvent.change(screen.getByLabelText('Data de nascimento do aluno'), {
+    fireEvent.change(screen.getByLabelText('Código (8 letras e números)'), {
+      target: { value: code },
+    })
+    fireEvent.change(screen.getByLabelText('Data de nascimento da criança'), {
       target: { value: '14/03/2016' },
     })
-    fireEvent.click(screen.getByRole('button', { name: 'Continuar' }))
+    fireEvent.click(screen.getByRole('button', { name: 'Conferir o bilhete' }))
   }
 
   test('os filhos que não deu para ler são um estado próprio: tentar de novo, nunca o perfil da escola', async () => {
@@ -500,5 +502,58 @@ describe('o Início da família só com a escola (F7, prancha InicioEscola)', ()
     render(<SchoolFamilySection now={now} items={[{ ...base, recado: lido(null) }]} />)
     expect(screen.queryByText('Recado da professora') === null).toBe(true)
     expect(screen.queryByText(/Não deu para ler/) === null).toBe(true)
+  })
+})
+
+describe('o bilhete na Mesa da família (lote 7)', () => {
+  test('o código é um campo só, de oito, que aceita colar com o traço e desenha as caixas', async () => {
+    render(<BilheteFlow parentName="Mariana" profiles={[]} />)
+    const code = screen.getByLabelText('Código (8 letras e números)') as HTMLInputElement
+    expect(code.maxLength).toBe(8)
+    expect(code.getAttribute('autocomplete')).toBe('off')
+    fireEvent.paste(code, { clipboardData: { getData: () => ' k7qm-4p2x ' } })
+    await waitFor(() => expect(code.value).toBe('K7QM4P2X'))
+    // As caixas são só desenho: o leitor de tela lê o campo.
+    const caixas = code.previousElementSibling
+    expect(caixas?.getAttribute('aria-hidden')).toBe('true')
+    expect(caixas?.textContent).toBe('K7QM4P2X')
+    expect(screen.getByText('Passo 1 de 2')).toBeTruthy()
+    expect(screen.getByText('Passo 2 de 2')).toBeTruthy()
+    expect(screen.getByRole('heading', { name: 'Com o primeiro acesso, você' })).toBeTruthy()
+  })
+
+  test('o perfil com o mesmo nascimento vem como sugerido e "Ver o que muda" guarda o que acontece', async () => {
+    on('POST', '/api/familia/bilhete/conferir', () =>
+      Response.json({
+        status: 'ok',
+        student: {
+          name: 'Theo Almeida Costa',
+          className: '5º ano B',
+          institutionName: 'Escola Ipê',
+        },
+        expiresAt: '2027-04-02T15:00:00.000Z',
+      }),
+    )
+    render(
+      <BilheteFlow
+        parentName="Mariana"
+        profiles={[
+          { id: child, name: 'Theo', nickname: 'Raio Azul', age: 10, birthDate: '2016-03-14' },
+        ]}
+      />,
+    )
+    fireEvent.change(screen.getByLabelText('Código (8 letras e números)'), {
+      target: { value: 'T4HX-9RZ2' },
+    })
+    fireEvent.change(screen.getByLabelText('Data de nascimento da criança'), {
+      target: { value: '14/03/2016' },
+    })
+    fireEvent.click(screen.getByRole('button', { name: 'Conferir o bilhete' }))
+    await screen.findByRole('heading', { name: 'Bilhete de Theo Almeida Costa' })
+    expect(screen.getByRole('radio', { name: /Usar o perfil de casa de Raio Azul/ })).toBeTruthy()
+    expect(screen.getByText('Sugerido')).toBeTruthy()
+    expect(screen.getByRole('radio', { name: /Continuar com o perfil da escola/ })).toBeTruthy()
+    expect(screen.getByText('Ver o que muda').closest('details')).toBeTruthy()
+    expect(screen.getByRole('heading', { name: 'O que acontece', hidden: true })).toBeTruthy()
   })
 })

@@ -29,7 +29,7 @@ const SERVER_MESSAGES: Record<string, ReactNode> = {
   INVALID_CREDENTIALS: (
     <>
       <strong>E-mail ou senha incorretos.</strong> Confira as letras maiúsculas e tente de novo, ou
-      use “Esqueci minha senha”.
+      use “Esqueci a senha”.
     </>
   ),
   INVALID_OTP: (
@@ -46,7 +46,7 @@ const SERVER_MESSAGES: Record<string, ReactNode> = {
   PASSWORD_NOT_SET: (
     <>
       <strong>Você ainda não criou a sua senha.</strong> Contas da equipe precisam de senha: use
-      “Esqueci minha senha” para criar a sua pelo código do e-mail.
+      “Esqueci a senha” para criar a sua pelo código do e-mail.
     </>
   ),
   TOO_MANY_ATTEMPTS: 'Muitas tentativas seguidas. Espere um minuto e tente de novo.',
@@ -198,10 +198,12 @@ export function LoginForm({
     <div className="flex flex-col gap-4 sm:gap-5">
       <div className="flex flex-col gap-1.5">
         <h1 className="sz-h1-sm text-[clamp(1.3rem,7vw,1.45rem)] sm:text-[1.7rem]">
-          {codeSent ? 'Confira seu e-mail' : 'Bom ver você de novo!'}
+          {codeSent ? 'Confira seu e-mail' : 'Bom ver você de novo'}
         </h1>
         {!codeSent ? (
-          <p className="text-[0.95rem] text-muted-foreground">Use o e-mail da sua compra.</p>
+          <p className="text-[0.95rem] text-muted-foreground">
+            Entre com o seu e-mail. Cada adulto tem a própria conta.
+          </p>
         ) : null}
       </div>
 
@@ -222,7 +224,7 @@ export function LoginForm({
         </ModeButton>
         <ModeButton pressed={mode === 'otp'} disabled={loading} onClick={() => switchMode('otp')}>
           <Mail aria-hidden="true" className="hidden size-4 shrink-0 sm:block" />
-          Código por e-mail
+          Com código por e-mail
         </ModeButton>
       </div>
 
@@ -255,9 +257,9 @@ export function LoginForm({
             action={
               <Link
                 href="/esqueci-senha"
-                className="sz-link -my-1.5 inline-flex min-h-9 items-center text-xs"
+                className="sz-link -my-3 inline-flex min-h-11 items-center text-xs"
               >
-                Esqueci minha senha
+                Esqueci a senha
               </Link>
             }
           >
@@ -340,15 +342,17 @@ export function LoginForm({
         </form>
       )}
 
-      <div className="flex flex-col gap-1 border-border border-t pt-3 text-muted-foreground text-xs sm:text-[0.9rem]">
+      {/* As três linhas de ajuda à vista (prancha `Login`), com alvos de 44 px. "Criar a conta"
+          aparece sempre: o `/criar-conta` funciona sem `next` (lote 7). */}
+      <div className="flex flex-col border-border border-t pt-2 text-muted-foreground text-xs sm:text-[0.9rem]">
         {mode === 'password' ? (
-          <p className="flex flex-wrap items-center justify-between gap-x-2">
+          <p className="m-0 flex flex-wrap items-center gap-x-1.5">
             Comprou agora?
             <button
               type="button"
               disabled={loading}
               aria-label="Primeiro acesso com código por e-mail"
-              className="sz-link min-h-8"
+              className="sz-link min-h-11"
               onClick={() => {
                 focusAfter.current = 'email'
                 switchMode('otp')
@@ -358,20 +362,18 @@ export function LoginForm({
             </button>
           </p>
         ) : null}
-        <p className="flex flex-wrap items-center justify-between gap-x-2">
+        <p className="m-0 flex flex-wrap items-center gap-x-1.5">
           Não consegue entrar?
-          <Link href="/ajuda/entrar" className="sz-link inline-flex min-h-8 items-center">
-            Ver ajuda
+          <Link href="/ajuda/entrar" className="sz-link inline-flex min-h-11 items-center">
+            Veja a ajuda para entrar
           </Link>
         </p>
-        {next ? (
-          <p className="flex flex-wrap items-center justify-between gap-x-2">
-            Ainda não tem conta?
-            <Link href={signupHref(next)} className="sz-link inline-flex min-h-8 items-center">
-              Criar a conta
-            </Link>
-          </p>
-        ) : null}
+        <p className="m-0 flex flex-wrap items-center gap-x-1.5">
+          Ainda não tem conta?
+          <Link href={signupHref(next)} className="sz-link inline-flex min-h-11 items-center">
+            Criar a conta
+          </Link>
+        </p>
       </div>
       <LiveMessage message={announcement} />
     </div>

@@ -26,6 +26,8 @@ export const FAMILIA_ROUTES = {
   // Oficinas, duplas e sugestões de biblioteca numa tela só (Mesa da família, lote 3, 16/12/2026).
   fazerJunto: '/minha-familia/fazer-junto',
   novaCrianca: '/minha-familia/criancas/nova',
+  // "Confirme que é você" como página reserva do diálogo (Mesa da família, lote 7, 17/12/2026).
+  confirmar: '/minha-familia/confirmar',
   conta: '/conta',
   compras: '/conta/compras',
   // Assinar o pacote, fora da moldura (Mesa da família, lote 6: grupo de rotas `(checkout)`).

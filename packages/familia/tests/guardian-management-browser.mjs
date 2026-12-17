@@ -219,7 +219,8 @@ await runFamiliaComponentBrowser(
     await page.reload()
     await carlos.getByRole('button', { name: 'Encerrar o acesso de Carlos', exact: true }).click()
     await carlos.getByRole('button', { name: 'Encerrar o acesso', exact: true }).click()
-    const login = carlos.getByRole('link', { name: 'Entrar como responsável', exact: true })
+    // Mesa da família, lote 7: o link é a reserva sem JS; o clique abre o diálogo no lugar.
+    const login = carlos.getByRole('link', { name: 'Confirmar que é você', exact: true })
     await login.waitFor()
     const loginUrl = new URL(await login.getAttribute('href'), origin)
     assert.equal(loginUrl.pathname, '/minha-familia/confirmar')
@@ -227,6 +228,12 @@ await runFamiliaComponentBrowser(
       loginUrl.searchParams.get('next'),
       `/minha-familia/responsaveis?perfil=${profileId}`,
     )
+    assert.equal(loginUrl.searchParams.get('acao'), 'encerrar-acesso-adulto')
+    await login.click()
+    const dialogo = page.getByRole('dialog', { name: 'Confirme que é você' })
+    await dialogo.waitFor()
+    await dialogo.getByRole('button', { name: 'Agora não', exact: true }).click()
+    await dialogo.waitFor({ state: 'detached' })
     assert.equal(guardians[1].state, 'active')
     assert.equal(
       urls.some((url) => url.includes(activeToken)),

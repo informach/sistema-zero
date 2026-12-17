@@ -3,7 +3,7 @@
 import Link from 'next/link'
 import { useState } from 'react'
 import { NaoDeuParaLer } from '@/components/familia/crianca/partes'
-import { TentarDeNovo } from '@/components/familia/home/inicio-ilhas'
+import { FalhaParcial, Vazio } from '@/components/familia/estados'
 import {
   FERRAMENTA,
   FERRAMENTAS,
@@ -73,11 +73,14 @@ export function Recentes({
           O que você criou no {FERRAMENTA[filtro as FerramentaDeCriar].nome} continua guardado.
         </NaoDeuParaLer>
       ) : linhas.length === 0 ? (
-        <p className="m-0 py-3 text-muted-foreground">
-          {filtro === 'todas'
-            ? 'Nada criado ainda. Comece por uma das ferramentas acima.'
-            : `Nada no ${FERRAMENTA[filtro].nome} ainda.`}
-        </p>
+        <Vazio
+          nivel="p"
+          className="py-3"
+          titulo={
+            filtro === 'todas' ? 'Nada criado ainda.' : `Nada no ${FERRAMENTA[filtro].nome} ainda.`
+          }
+          texto="Comece por uma das ferramentas acima. O que você criar aparece aqui."
+        />
       ) : (
         <table className="sz-tabela">
           <thead>
@@ -136,13 +139,9 @@ export function Recentes({
         </table>
       )}
       {!todasFalharam && falharam.length && !filtroFalhou && filtro === 'todas' ? (
-        <div className="flex flex-wrap items-center gap-x-3 gap-y-2 pt-1">
-          <span className="sz-tag sz-tag-erro">Não deu para ler agora</span>
-          <span className="text-[0.85rem] text-muted-foreground">
-            Falta o que você criou no {falharam.map((key) => FERRAMENTA[key].nome).join(', no ')}.
-          </span>
-          <TentarDeNovo className="sz-btn-outline min-h-11 gap-2 px-4 text-[0.85rem]" />
-        </div>
+        <FalhaParcial className="mt-1">
+          Falta o que você criou no {falharam.map((key) => FERRAMENTA[key].nome).join(', no ')}.
+        </FalhaParcial>
       ) : null}
     </section>
   )

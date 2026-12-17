@@ -1,5 +1,6 @@
 import Link from 'next/link'
 import { CONTEXT_LABELS } from '@/components/community/home/recados-card'
+import { FalhaParcial } from '@/components/familia/estados/falha-parcial'
 import { FAMILIA_ROUTES, recadoHref } from '@/lib/familia-routes'
 import type { HomeData } from '@/lib/home-data'
 import { naDia } from '@/lib/inicio'
@@ -28,9 +29,7 @@ export function RecadosCard({ recados, now }: { recados: HomeData['recados']; no
         <h3 id="recados-inicio" className="sz-h3">
           Recados
         </h3>
-        {threads === null ? (
-          <span className="sz-tag sz-tag-erro">Não deu para ler agora</span>
-        ) : unread && unread > 0 ? (
+        {threads === null ? null : unread && unread > 0 ? (
           <span className="sz-tag sz-tag-estrela">
             {unread} {unread === 1 ? 'novo' : 'novos'}
           </span>
@@ -38,6 +37,7 @@ export function RecadosCard({ recados, now }: { recados: HomeData['recados']; no
           <span className="text-[0.85rem] text-muted-foreground">Nada novo</span>
         ) : null}
       </div>
+      {threads === null ? <FalhaParcial parte="os recados" compacta /> : null}
       {novo ? (
         <Link
           href={recadoHref(novo.id)}

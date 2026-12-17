@@ -137,10 +137,10 @@ describe('autorizações da criança', () => {
             purpose: body.purpose,
             context: body.context,
             decision: body.decision,
-            sequence: 1,
+            sequence: body.expectedSequence + 1,
             guardianAuthorizationVersion: 3,
             authorityDecisionRef: '55555555-5555-4555-8555-555555555555',
-            replacesDecisionId: null,
+            replacesDecisionId: body.replacesDecisionId,
             policyId: POLICY,
             policyVersion: '2026-12-01',
             textVersion: '2026-12-01',
@@ -180,7 +180,7 @@ describe('autorizações da criança', () => {
     expect((authorize as HTMLButtonElement).disabled).toBe(true)
     fireEvent.click(screen.getByRole('checkbox'))
     fireEvent.click(authorize)
-    await screen.findByText('Sua decisão foi registrada.')
+    await screen.findByText('Autorizado: Conversa com o Zappy.')
     const post = calls.find((call) => call.init?.method === 'POST')
     expect(post?.url).toBe(`/api/familia/children/${PERFIL}/consents`)
     const body = JSON.parse(String(post?.init?.body))
@@ -194,6 +194,20 @@ describe('autorizações da criança', () => {
       policyId: POLICY,
     })
     await screen.findByRole('button', { name: 'Retirar meu aceite' })
+    // O Desfazer de 8 s registra a retirada do aceite (outra decisão; o registro fica).
+    fireEvent.click(screen.getByRole('button', { name: 'Desfazer' }))
+    await waitFor(() =>
+      expect(calls.filter((call) => call.init?.method === 'POST').length === 2).toBe(true),
+    )
+    const desfeito = JSON.parse(
+      String(calls.filter((call) => call.init?.method === 'POST')[1]?.init?.body),
+    )
+    expect(desfeito).toMatchObject({
+      decision: 'withdraw',
+      expectedSequence: 1,
+      replacesDecisionId: '44444444-4444-4444-8444-444444444444',
+      policyId: POLICY,
+    })
   })
 
   test('sem texto publicado não há botão de decidir', async () => {
@@ -230,7 +244,7 @@ describe('autorizações da criança', () => {
   test('login antigo pede para entrar de novo antes de aceitar', async () => {
     serve(() => Response.json(review({ reauthenticationRequired: true, canAllow: false })))
     card('conversational_ai')
-    const link = await screen.findByRole('link', { name: 'Entrar novamente para decidir' })
+    const link = await screen.findByRole('link', { name: 'Confirmar que é você para decidir' })
     expect(link.getAttribute('href')?.startsWith('/minha-familia/confirmar?next=')).toBe(true)
     expect(screen.queryByRole('button', { name: 'Autorizar esta versão' }) === null).toBe(true)
   })

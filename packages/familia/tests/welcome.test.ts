@@ -1,5 +1,8 @@
-import { describe, expect, mock, test } from 'bun:test'
+import { afterEach, beforeEach, describe, expect, mock, test } from 'bun:test'
 import type { SessionUser } from '@sistemazero/member-shell/lib/types'
+import { fireEvent, render, screen, waitFor } from '@testing-library/react'
+import { createElement } from 'react'
+import { WelcomeClient } from '../src/app/boas-vindas/welcome-client'
 import { createWelcomeRoute, welcomeDestination } from '../src/server/welcome'
 
 /**
@@ -198,5 +201,126 @@ describe('boas-vindas do adulto', () => {
     expect(welcomeDestination('child_later')).toBe('/')
     expect(welcomeDestination(null)).toBe('/')
     expect(welcomeDestination('me_and_child_now')).toBe('/minha-familia/criancas/nova')
+  })
+})
+
+/**
+ * Mesa da família, lote 7 (prancha `BoasVindas`): o passo 3, "Como você prefere usar". O nome e o
+ * apelido gravam primeiro; depois vão só as preferências mexidas (`PUT /api/members/preferences`,
+ * o mesmo corpo da Conta), aplicadas na hora. A falha não prende: a tela avisa que dá para ajustar
+ * em Conta e segue para o mesmo destino.
+ */
+describe('boas-vindas: o passo 3', () => {
+  const originalFetch = globalThis.fetch
+  const originalAssign = window.location.assign
+  let assigned: string[] = []
+  let calls: { method: string; path: string; body: unknown; viewer: string | null }[] = []
+
+  function install(preferences: () => Response) {
+    globalThis.fetch = Object.assign(
+      mock(async (input: RequestInfo | URL, init?: RequestInit) => {
+        const path = String(input)
+        const method = init?.method ?? 'GET'
+        calls.push({
+          method,
+          path,
+          body: typeof init?.body === 'string' ? JSON.parse(init.body) : null,
+          viewer: new Headers(init?.headers).get('x-sz-viewer'),
+        })
+        if (path === '/api/familia/boas-vindas')
+          return Response.json({ ok: true, next: '/minha-familia/criancas/nova' })
+        if (path === '/api/members/preferences' && method === 'GET')
+          return Response.json({ platform: { version: 1, captions: true } })
+        return preferences()
+      }),
+      { preconnect: originalFetch.preconnect },
+    )
+  }
+
+  beforeEach(() => {
+    assigned = []
+    calls = []
+    window.location.assign = ((url: string | URL) => {
+      assigned.push(String(url))
+    }) as typeof window.location.assign
+  })
+  afterEach(() => {
+    globalThis.fetch = originalFetch
+    window.location.assign = originalAssign
+    delete document.documentElement.dataset.szTextoMaior
+  })
+
+  function renderWelcome() {
+    return render(
+      createElement(WelcomeClient, {
+        viewerId: userId,
+        firstName: 'Mariana',
+        lastName: 'Costa',
+        identity: { nickname: null, welcomeAudience: null, nicknameModerated: false, version: 0 },
+        esperaDoAviso: 10,
+      }),
+    )
+  }
+
+  test('os três passos à vista; a preferência mexida vale na hora e grava depois do nome', async () => {
+    install(() => Response.json({ platform: { version: 1, largeText: true } }))
+    renderWelcome()
+    expect(screen.getByRole('heading', { name: /Como você se chama/ })).toBeTruthy()
+    expect(screen.getByRole('heading', { name: /O que você quer fazer por aqui\?/ })).toBeTruthy()
+    expect(screen.getByRole('heading', { name: /Como você prefere usar/ })).toBeTruthy()
+    // A leitura da conta chega: "Legendas nos vídeos" já vem ligada.
+    await waitFor(() =>
+      expect(
+        screen.getByRole('switch', { name: 'Legendas nos vídeos' }).getAttribute('aria-checked'),
+      ).toBe('true'),
+    )
+    fireEvent.click(screen.getByRole('switch', { name: 'Texto maior' }))
+    expect(document.documentElement.dataset.szTextoMaior).toBe('true')
+    fireEvent.change(screen.getByLabelText('Apelido público'), {
+      target: { value: 'Lua Criadora' },
+    })
+    expect(screen.getByText('Disponível. É assim que os outros adultos vão ver você.')).toBeTruthy()
+    fireEvent.click(screen.getByText('Acompanhar uma criança'))
+    expect(screen.getByText(/o próximo passo é cadastrar o perfil dela/)).toBeTruthy()
+    fireEvent.click(screen.getByRole('button', { name: 'Começar' }))
+    await waitFor(() => expect(assigned).toEqual(['/minha-familia/criancas/nova']))
+    const writes = calls.filter((call) => call.method !== 'GET')
+    expect(writes.map((call) => `${call.method} ${call.path}`)).toEqual([
+      'POST /api/familia/boas-vindas',
+      'PUT /api/members/preferences',
+    ])
+    // Só o que mudou aqui vai: as legendas lidas da conta não são regravadas.
+    expect(writes[1]?.body).toEqual({ platform: { version: 1, largeText: true } })
+    expect(writes[1]?.viewer).toBe(userId)
+  })
+
+  test('a falha das preferências não prende: avisa que dá para ajustar em Conta e segue', async () => {
+    install(() => Response.json({ error: { code: 'UNAVAILABLE' } }, { status: 503 }))
+    renderWelcome()
+    await waitFor(() =>
+      expect(
+        (screen.getByRole('switch', { name: 'Menos movimento' }) as HTMLButtonElement).disabled,
+      ).toBe(false),
+    )
+    fireEvent.click(screen.getByRole('switch', { name: 'Menos movimento' }))
+    fireEvent.change(screen.getByLabelText('Apelido público'), {
+      target: { value: 'Lua Criadora' },
+    })
+    fireEvent.click(screen.getByRole('button', { name: 'Começar' }))
+    await screen.findByText(/Dá para ajustar depois, em Conta/)
+    await waitFor(() => expect(assigned).toEqual(['/minha-familia/criancas/nova']))
+  })
+
+  test('sem mexer nas preferências, nada vai além do nome e do apelido', async () => {
+    install(() => Response.json({ platform: { version: 1 } }))
+    renderWelcome()
+    fireEvent.change(screen.getByLabelText('Apelido público'), {
+      target: { value: 'Lua Criadora' },
+    })
+    fireEvent.click(screen.getByRole('button', { name: 'Começar' }))
+    await waitFor(() => expect(assigned).toHaveLength(1))
+    expect(calls.filter((call) => call.method === 'PUT')).toHaveLength(0)
+    // Sem "Acompanhar", a frase do próximo passo não aparece.
+    expect(screen.queryByText(/o próximo passo é cadastrar o perfil dela/) === null).toBe(true)
   })
 })

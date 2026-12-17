@@ -3,9 +3,10 @@
 import type { PermissoesDaFamilia } from '@sistemazero/member-shell/lib/arquipelago-contracts'
 import { sessionFetch } from '@sistemazero/member-shell/lib/session-fetch'
 import Link from 'next/link'
-import { useState } from 'react'
+import { useRef, useState } from 'react'
 import { ChildLimits } from '@/app/(app)/minha-familia/_components/child-limits'
 import { familyHref } from '@/app/(app)/minha-familia/parent-routes'
+import { SalvoComDesfazer, useSalvoComDesfazer } from '@/components/familia/estados'
 import { StudyDeviceManager } from '@/components/familia/parents/study-device-manager'
 import type { ArquipelagoDaCrianca, CriancaPagina, LimitesDaCrianca } from '@/lib/crianca-data'
 import { limiteRotulo } from '@/lib/crianca-tempo'
@@ -98,9 +99,18 @@ function NoArquipelago({
   const [salvando, setSalvando] = useState(false)
   const [erro, setErro] = useState('')
   const porCrianca = leitura.state === 'ok' && leitura.value.porCrianca
+  const aviso = useSalvoComDesfazer()
+  // O Desfazer chama a versão de agora (as permissões e a trava atuais), não a do aviso.
+  const mudarAgora = useRef<typeof mudar>(async () => false)
+  mudarAgora.current = mudar
 
-  async function mudar(chave: keyof PermissoesDaFamilia, ligada: boolean) {
-    if (!permissoes || salvando) return
+  /** Grava uma chave; com `mensagem`, mostra o "salvo" com o Desfazer (que grava o valor de antes). */
+  async function mudar(
+    chave: keyof PermissoesDaFamilia,
+    ligada: boolean,
+    mensagem?: string,
+  ): Promise<boolean> {
+    if (!permissoes || salvando) return false
     const antes = permissoes
     const novas = { ...permissoes, [chave]: ligada }
     setPermissoes(novas)
@@ -116,9 +126,17 @@ function NoArquipelago({
     } catch {
       setPermissoes(antes)
       setErro('Não deu para salvar agora. A escolha de antes continua valendo.')
-    } finally {
       setSalvando(false)
+      return false
     }
+    setSalvando(false)
+    if (mensagem) {
+      aviso.mostrar({
+        mensagem,
+        desfazer: () => mudarAgora.current(chave, !ligada),
+      })
+    }
+    return true
   }
 
   const irmao = irmaos.length === 1 ? irmaos[0] : null
@@ -166,7 +184,13 @@ function NoArquipelago({
               }
               on={permissoes.visitasDeIrmaos}
               disabled={salvando}
-              onChange={(on) => void mudar('visitasDeIrmaos', on)}
+              onChange={(on) =>
+                void mudar(
+                  'visitasDeIrmaos',
+                  on,
+                  `${irmao ? `Visitas de ${irmao}` : 'Visitas dos irmãos'}: ${on ? 'ligado' : 'desligado'}.`,
+                )
+              }
             />
           ) : null}
           <LinhaDaChave
@@ -179,7 +203,13 @@ function NoArquipelago({
             }
             on={permissoes.visitasDeOutrasCriancas}
             disabled={salvando}
-            onChange={(on) => void mudar('visitasDeOutrasCriancas', on)}
+            onChange={(on) =>
+              void mudar(
+                'visitasDeOutrasCriancas',
+                on,
+                `Visitas de outras crianças: ${on ? 'ligado' : 'desligado'}.`,
+              )
+            }
           />
           <LinhaDaChave
             titulo="Fotos no Clube"
@@ -190,13 +220,16 @@ function NoArquipelago({
             }
             on={permissoes.fotosNoClube}
             disabled={salvando}
-            onChange={(on) => void mudar('fotosNoClube', on)}
+            onChange={(on) =>
+              void mudar('fotosNoClube', on, `Fotos no Clube: ${on ? 'ligado' : 'desligado'}.`)
+            }
           />
           {porCrianca ? null : (
             <p className="border-border border-t pt-3 text-[0.85rem] text-muted-foreground">
               Por enquanto, estas escolhas valem para todas as crianças da família.
             </p>
           )}
+          <SalvoComDesfazer controle={aviso} className="mt-2" />
           {erro ? (
             <p role="alert" className="font-bold text-(--erro) text-[0.9rem]">
               {erro}

@@ -2,6 +2,7 @@ import { CalendarDays, Check } from 'lucide-react'
 import Link from 'next/link'
 import { childHref } from '@/app/(app)/minha-familia/parent-routes'
 import { ChildTone } from '@/components/familia/child-tone'
+import { FalhaParcial } from '@/components/familia/estados/falha-parcial'
 import { cn } from '@/lib/cn'
 import { FAMILIA_ROUTES } from '@/lib/familia-routes'
 import type { ProximoDia } from '@/lib/inicio'
@@ -91,9 +92,7 @@ export function ProximosDias({
           ))}
         </ul>
       ) : agendaFalhou ? (
-        <p className="py-2 text-[0.85rem] text-muted-foreground">
-          Não deu para ler a agenda agora.
-        </p>
+        <FalhaParcial parte="a agenda" compacta className="my-2" />
       ) : semDecisoes ? null : (
         <p className="py-2 text-[0.85rem] text-muted-foreground">
           Nada marcado para os próximos 7 dias.

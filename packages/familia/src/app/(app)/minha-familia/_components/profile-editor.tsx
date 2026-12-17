@@ -10,6 +10,7 @@ import { ArrowLeft } from 'lucide-react'
 import Link from 'next/link'
 import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { toast } from 'sonner'
+import { useConfirmarQueEVoce } from '@/components/familia/confirmar/confirmar-dialogo'
 import {
   ProfileForm,
   type ProfileFormValues,
@@ -94,6 +95,7 @@ function ProfileEditorForTarget({
   // Mesmo pedido canônico (versões + mudanças) repete o mesmo requestId: retry após rede perdida.
   const canonicalRequest = useRef<{ key: string; id: string } | null>(null)
   const [busy, setBusy] = useState(false)
+  const confirmar = useConfirmarQueEVoce()
   // Edição: a leitura canônica decide o editor. `undefined` = conferindo; `null` = perfil antigo.
   const [canonical, setCanonical] = useState<ParentProfileDetails | null | undefined>(
     profile || guardedProfile ? undefined : null,
@@ -140,8 +142,11 @@ function ProfileEditorForTarget({
       await action()
     } catch (error) {
       if (!current.current) return
-      // O login recente que arquivar, o nascimento, o perfil público e a fala pedem tem atalho.
-      showProfileActionError(error)
+      // O login recente que arquivar, o nascimento, o perfil público e a fala pedem tem atalho:
+      // o "Confirme que é você" por cima da tela; confirmado, a pessoa salva de novo.
+      showProfileActionError(error, () =>
+        confirmar.pedir({ tipo: 'mudar-perfil', crianca: profileLabel ?? null }),
+      )
       setBusy(false)
     }
   }
@@ -333,7 +338,13 @@ function ProfileEditorForTarget({
       />
     </>
   )
-  if (embedded) return form
+  if (embedded)
+    return (
+      <>
+        {form}
+        {confirmar.dialogo}
+      </>
+    )
   return (
     <ParentShell active="familia" activeChildId={profileId} parentName={parentName}>
       <Link
@@ -343,6 +354,7 @@ function ProfileEditorForTarget({
         <ArrowLeft className="size-4" aria-hidden="true" /> {profileLabel ?? 'Família'}
       </Link>
       {form}
+      {confirmar.dialogo}
     </ParentShell>
   )
 }

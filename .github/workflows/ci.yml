@@ -1277,7 +1277,7 @@ jobs:
         run: node packages/familia/tests/pairs-browser.mjs
       - name: Mesa da família, as telas comparadas às pranchas (Família)
         run: |
-          for prova in moldura inicio familia crianca cursos aprender criar comunidade recados ajuda conta; do
+          for prova in moldura inicio familia crianca cursos aprender criar comunidade recados ajuda conta entrada estados; do
             node "packages/familia/tests/mesa-${prova}-browser.mjs"
           done
       - name: Telas da gestão do app Escola (A2, G1 a G12)

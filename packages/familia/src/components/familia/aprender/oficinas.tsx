@@ -4,6 +4,7 @@ import type { LiveCatalogView } from '@sistemazero/core/live'
 import { Check, Users, Video } from 'lucide-react'
 import Link from 'next/link'
 import { NaoDeuParaLer } from '@/components/familia/crianca/partes'
+import { Vazio } from '@/components/familia/estados'
 import {
   agendaDoAdulto,
   apoioDoEncontro,
@@ -51,15 +52,16 @@ export function Oficinas({
       {proximo ? (
         <ProximoEncontro encontro={proximo} />
       ) : (
-        <section aria-labelledby="oficinas-vazio" className="sz-card flex flex-col gap-1.5 p-5">
-          <h2 id="oficinas-vazio" className="sz-h3">
-            Nenhum encontro marcado agora
-          </h2>
-          <p className="text-muted-foreground">
-            Você não tem encontro marcado agora. Quando houver turma aberta para você, ela aparece
-            aqui.
-          </p>
-        </section>
+        <Vazio
+          cartao
+          nivel={2}
+          icone={Video}
+          titulo="Nenhum encontro marcado agora"
+          texto="Quando houver turma aberta para você, ela aparece aqui. As oficinas das crianças ficam em Fazer junto."
+          acao={
+            temCrianca ? { rotulo: 'Ir para Fazer junto', href: FAMILIA_ROUTES.fazerJunto } : null
+          }
+        />
       )}
       {depois.length ? (
         <Tabela id="oficinas-depois" titulo="Depois deste" encontros={depois} presenca={false} />

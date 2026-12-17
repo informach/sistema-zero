@@ -48,56 +48,60 @@ export function Ferramentas({
               aria-labelledby={id}
               className="sz-card flex min-w-0 flex-1 flex-col gap-3 p-5 max-md:p-4"
             >
-              <div className="flex flex-wrap items-start justify-between gap-3">
-                <span
-                  aria-hidden
-                  className={cn(
-                    'grid size-12 shrink-0 place-items-center rounded-[14px] text-white',
-                    estado.kind === 'fechada' && 'saturate-[0.35]',
-                  )}
-                  style={{ backgroundColor: ferramenta.cor }}
-                >
-                  <Icone className="size-6" />
-                </span>
-                {resumo.state === 'ok' ? (
-                  <span
-                    className="sz-tag whitespace-nowrap"
-                    style={{ backgroundColor: ferramenta.tagFundo, color: ferramenta.tagTinta }}
-                  >
-                    {etiquetaDaFerramenta(ferramenta.key, resumo.value)}
-                  </span>
-                ) : null}
-              </div>
+              <span
+                aria-hidden
+                className={cn(
+                  'grid size-12 shrink-0 place-items-center rounded-[14px] text-white',
+                  estado.kind === 'fechada' && 'saturate-[0.35]',
+                )}
+                style={{ backgroundColor: ferramenta.cor }}
+              >
+                <Icone className="size-6" />
+              </span>
               <div className="flex flex-col gap-1">
                 <h3 id={id} className="sz-h3">
                   {ferramenta.nome}
                 </h3>
                 <p className="m-0 text-[0.85rem] text-muted-foreground">{ferramenta.descricao}</p>
               </div>
-              {estado.kind === 'fechada' ? (
-                <p className="m-0 flex items-start gap-1.5 font-bold text-(--aviso-texto) text-[0.85rem]">
-                  <Lock aria-hidden className="mt-0.5 size-[0.95rem] shrink-0" />
-                  {MOTIVO_DO_CADEADO[estado.motivo]}
-                </p>
-              ) : estado.kind === 'consultando' ? (
-                <p className="m-0 text-[0.85rem] text-muted-foreground">Acesso em consulta.</p>
-              ) : null}
-              {resumo.state !== 'ok' ? (
-                <NaoDeuParaLer>
-                  O que você criou no {ferramenta.nome} continua guardado.
-                </NaoDeuParaLer>
-              ) : ultimo ? (
-                <p className="m-0 font-bold text-[0.85rem] text-muted-foreground [overflow-wrap:anywhere]">
-                  {ultimo}
-                </p>
-              ) : null}
-              <Link
-                href={ferramenta.href}
-                prefetch={false}
-                className="sz-btn-outline mt-auto min-h-11 self-start px-4 text-[0.85rem]"
-              >
-                Abrir o {ferramenta.nome}
-              </Link>
+              {/* O pé no fundo do cartão: a etiqueta e o botão alinhados nos quatro cartões (o que varia
+                  de um cartão para outro, o cadeado e o último item, fica acima da etiqueta). */}
+              <div className="mt-auto flex flex-col items-start gap-3 pt-1">
+                {estado.kind === 'fechada' ? (
+                  <p className="m-0 flex items-start gap-1.5 font-bold text-(--aviso-texto) text-[0.85rem]">
+                    <Lock aria-hidden className="mt-0.5 size-[0.95rem] shrink-0" />
+                    {MOTIVO_DO_CADEADO[estado.motivo]}
+                  </p>
+                ) : estado.kind === 'consultando' ? (
+                  <p className="m-0 text-[0.85rem] text-muted-foreground">Acesso em consulta.</p>
+                ) : null}
+                {resumo.state !== 'ok' ? (
+                  <NaoDeuParaLer className="self-stretch">
+                    O que você criou no {ferramenta.nome} continua guardado.
+                  </NaoDeuParaLer>
+                ) : (
+                  <>
+                    {ultimo ? (
+                      <p className="m-0 font-bold text-[0.85rem] text-muted-foreground [overflow-wrap:anywhere]">
+                        {ultimo}
+                      </p>
+                    ) : null}
+                    <span
+                      className="sz-tag max-w-full [overflow-wrap:anywhere]"
+                      style={{ backgroundColor: ferramenta.tagFundo, color: ferramenta.tagTinta }}
+                    >
+                      {etiquetaDaFerramenta(ferramenta.key, resumo.value)}
+                    </span>
+                  </>
+                )}
+                <Link
+                  href={ferramenta.href}
+                  prefetch={false}
+                  className="sz-btn-outline min-h-11 px-4 text-[0.85rem]"
+                >
+                  Abrir o {ferramenta.nome}
+                </Link>
+              </div>
             </article>
           </li>
         )

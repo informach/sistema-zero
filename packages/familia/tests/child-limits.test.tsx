@@ -204,7 +204,7 @@ describe('aba Limites', () => {
   test('sem conseguir ler, diz que não abriu (não finge uma chave)', async () => {
     serve(() => Response.json({ error: { code: 'X' } }, { status: 503 }))
     render(<ChildLimits profileId={PERFIL} name="Gabriel" />)
-    await screen.findByText(/Não foi possível abrir os limites agora/)
+    await screen.findByText('Não deu para ler os limites agora.')
     expect(screen.queryByRole('switch') === null).toBe(true)
   })
 })
@@ -255,7 +255,9 @@ describe('aba Limites: o tempo por dia', () => {
     )
     fireEvent.click(screen.getByRole('button', { name: '1 h 30' }))
     const salvo = await screen.findByRole('status')
-    await waitFor(() => expect(salvo.textContent).toContain('Limite salvo: 1 h 30 por dia.'))
+    await waitFor(() =>
+      expect(salvo.textContent).toContain('Limite de Gabriel salvo: 1 h 30 por dia.'),
+    )
     expect(screen.getByRole('button', { name: '1 h 30' }).getAttribute('aria-pressed')).toBe('true')
     fireEvent.click(screen.getByRole('button', { name: 'Desfazer' }))
     await waitFor(() =>
@@ -326,7 +328,7 @@ describe('aba Limites: o tempo por dia', () => {
         inicial={{ controles: { state: 'falhou' }, uso: null }}
       />,
     )
-    expect(screen.getByText('Não deu para ler agora')).toBeTruthy()
+    expect(screen.getByText('Não deu para ler os limites agora.')).toBeTruthy()
     fireEvent.click(screen.getByRole('button', { name: 'Tentar de novo' }))
     await screen.findByRole('switch', { name: /conversar com o Zappy/ })
     expect(calls.map((call) => call.url)).toEqual([`/api/familia/children/${PERFIL}/controls`])

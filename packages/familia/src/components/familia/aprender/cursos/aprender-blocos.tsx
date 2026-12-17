@@ -6,6 +6,7 @@ import type { ReactNode } from 'react'
 import type { PartTone } from '@/components/community/page'
 import { useBandNames } from '@/components/familia/band-names-provider'
 import { NaoDeuParaLer } from '@/components/familia/crianca/partes'
+import { FalhaParcial } from '@/components/familia/estados/falha-parcial'
 import { SaveCourseButton } from '@/components/familia/learn/save-course-button'
 import {
   andamentoDaTrilha,
@@ -100,10 +101,7 @@ function NotaDoCurso({
   agora: Date
   largo: boolean
 }) {
-  if (item.nota.state !== 'ok')
-    return (
-      <p className="text-[0.85rem] text-muted-foreground">Não deu para ler a sua anotação agora.</p>
-    )
+  if (item.nota.state !== 'ok') return <FalhaParcial parte="a sua anotação" compacta />
   const nota = item.nota.value
   if (!nota)
     return (
@@ -356,39 +354,48 @@ export function CapasDoAprender({
         {cursos.map((course) => {
           const total = aulasDoCurso(course)
           const salvo = salvos.has(course.courseId)
-          const linha =
-            [
-              course.presenterName ? `com ${course.presenterName}` : null,
-              salvo ? 'Na sua lista' : null,
-            ]
-              .filter(Boolean)
-              .join(' · ') || null
           return (
-            <li key={course.courseId} className="sz-card flex min-w-0 flex-col gap-1.5 p-2.5">
+            <li key={course.courseId} className="relative flex min-w-0">
               <Link
                 href={cursoHref(course.courseSlug)}
                 prefetch={false}
                 className={cn(
-                  'sz-capa min-h-[7.8rem] text-(--pen-cartao) no-underline',
+                  'sz-capa aspect-[7/6] min-h-[11rem] w-full max-sm:aspect-[16/10] max-sm:min-h-[10rem] justify-between rounded-[18px] p-4 text-(--pen-cartao) no-underline shadow-sm transition-transform hover:-translate-y-0.5 motion-reduce:transition-none motion-reduce:hover:translate-y-0',
+                  // Com a capa, o escuro só embaixo (o título), e a ilustração inteira em cima.
+                  course.coverImageUrl &&
+                    'before:bg-[linear-gradient(to_top,color-mix(in_oklab,var(--topo)_94%,transparent)_0%,color-mix(in_oklab,var(--topo)_60%,transparent)_38%,transparent_72%)]',
                   `sz-parte-${tons.get(course.courseId) ?? 'conta'}`,
                 )}
               >
                 {course.coverImageUrl ? (
                   <img src={course.coverImageUrl} alt="" loading="lazy" />
                 ) : null}
-                {total ? <span className="sz-kicker">{aulasRotulo(total)}</span> : <span />}
-                <h3 className="sz-h3 [overflow-wrap:anywhere]">{course.title}</h3>
+                {total ? (
+                  <span className="self-start rounded-full bg-[color-mix(in_oklab,var(--topo)_62%,transparent)] px-3 py-1 font-extrabold text-[0.85rem] text-(--pen-cartao) uppercase tracking-wide">
+                    {aulasRotulo(total)}
+                  </span>
+                ) : (
+                  <span />
+                )}
+                <span className="flex flex-col gap-1 pr-1">
+                  <h3 className="sz-h3 [overflow-wrap:anywhere] [text-shadow:0_1px_2px_color-mix(in_oklab,var(--topo)_60%,transparent)]">
+                    {course.title}
+                  </h3>
+                  {course.presenterName ? (
+                    <span className="text-[0.85rem] text-(--texto-claro-2)">
+                      com {course.presenterName}
+                    </span>
+                  ) : null}
+                </span>
               </Link>
-              <div className="flex items-center justify-between gap-2 pl-1.5">
-                <span className="min-w-0 text-[0.85rem] text-muted-foreground">{linha}</span>
-                <SaveCourseButton
-                  variant="marcador"
-                  courseSlug={course.courseSlug}
-                  courseTitle={course.title}
-                  saved={salvo}
-                  onChange={(next) => onSavedChange(course.courseId, next)}
-                />
-              </div>
+              <SaveCourseButton
+                variant="capa"
+                className="absolute top-3 right-3"
+                courseSlug={course.courseSlug}
+                courseTitle={course.title}
+                saved={salvo}
+                onChange={(next) => onSavedChange(course.courseId, next)}
+              />
             </li>
           )
         })}

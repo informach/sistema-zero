@@ -95,7 +95,7 @@ export function ResetForm({ token }: { token: string }) {
   return (
     <div className="flex flex-col gap-6">
       <AuthHeading
-        kicker="PRIMEIRO ACESSO"
+        kicker="Primeiro acesso"
         title="Criar a sua senha"
         lead="Com ela, você entra na sua área de aluno usando o e-mail da compra."
       />
@@ -234,7 +234,7 @@ export function InvalidLink({
               href="/esqueci-senha"
               className="sz-btn-outline min-h-[3rem] flex-1 basis-[12rem]"
             >
-              Esqueci minha senha
+              Esqueci a senha
             </Link>
           </div>
         ) : (
