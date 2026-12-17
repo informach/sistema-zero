@@ -54,13 +54,19 @@ export class AdultCourseNextStepService {
   ) {}
 
   private async owner(request: LearningCourseRequest) {
-    if (request.actor.privileged)
+    if (request.actor.privileged || request.actor.contentPreview)
       throw new ForbiddenError('A prévia da equipe não tem próximo passo.')
     const own = await this.deps.own.resolve(request)
     if (own.context.kind !== 'adult_account')
       throw new ForbiddenError('O próximo passo é da conta adulta.')
-    if (own.sessionKind === 'regular' && own.role && isTeamRole(own.role))
-      throw new ForbiddenError('Atualize sua sessão para abrir a prévia da equipe.')
+    if (
+      own.sessionKind === 'regular' &&
+      own.role &&
+      isTeamRole(own.role) &&
+      (request.actor.session?.app !== 'familia' ||
+        request.actor.session.subjectKind !== 'adult_account')
+    )
+      throw new ForbiddenError('Entre com sua própria conta no Família.')
     return own
   }
 
