@@ -1,0 +1,1215 @@
+import {
+  constructorDemos as demoLines,
+  constructorGames as games,
+} from '@sistemazero/core/activity-games/construtor-financas'
+import images from '../vila/art.json'
+import IC from '../vila/icons.json'
+import { styles } from './styles'
+
+const DATA = games.map((g) => [g.title, g.img])
+const scenes = games.map((g) => g.scenes)
+const ART = Object.fromEntries(
+  Object.entries({
+    ...images,
+    backpack:
+      '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" stroke="#0f1a33" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><rect x="45" y="7" width="30" height="31" rx="11" fill="none"/><rect x="9" y="62" width="102" height="39" rx="10" fill="#2399da"/><path d="M22 98V53C22 8 98 8 98 53V98Q98 111 86 111H34Q22 111 22 98Z" fill="#59bafe"/><path d="M32 55Q32 32 58 32" fill="none" stroke="#fff"/><rect x="32" y="65" width="56" height="36" rx="10" fill="#ffbc33"/><path d="M33 77H87M74 77V84"/><rect x="51" y="41" width="18" height="14" rx="3" fill="#fff"/></svg>',
+  }).map(([k, v]) => [
+    k,
+    v.startsWith('data:') ? v : 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(v),
+  ]),
+)
+const escapeText = (s) =>
+  String(s).replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;')
+const cash = (x) =>
+  x.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' }).replace(/,00$/, '')
+const M = (x) => 'R$ ' + x
+function model(n, r) {
+  const s = games[n - 1].rounds[r],
+    v = { ...s.visual }
+  if (v.offers) v.cost = (i, x) => (x ? v.offers[i][1] * x + v.offers[i][2] : 0)
+  return { ...s, visual: v, calc: (values) => calculate(n, s, v, values) }
+}
+function calculate(n, m, v, s) {
+  const [x, y, z] = s,
+    { a, b } = v
+  switch (m.kind) {
+    case 'pack': {
+      const sum = v.items.reduce((t, item, i) => t + (s[i] ? item[2] : 0), 0)
+      return n === 3
+        ? 'Na mochila · ' +
+            cash(sum) +
+            '   ' +
+            (sum <= 8 ? 'Sobra ' : 'Falta ') +
+            cash(Math.abs(8 - sum))
+        : 'Produção selecionada · ' + cash(sum)
+    }
+    case 'prices':
+      return (
+        'Antes · R$ 12     Agora · ' + cash(v.goods.reduce((a, t, i) => a + t[s[i] ? 3 : 2], 0))
+      )
+    case 'plans':
+      return y < 0
+        ? 'Pagamento até o dia ' + v.deadline
+        : v.rows[y][0] + ' · dia ' + v.rows[y][1] + '     Prazo · dia ' + v.deadline
+    case 'rate':
+      return x * 10 + '% da referência · cerca de ' + x + '%'
+    case 'race':
+      return 'Diferença · ' + cash(100 * 1.1 ** x - 100 - 10 * x)
+    case 'audit':
+      return s.filter(Boolean).length + ' de ' + (n === 22 ? 3 : 2) + ' escolhas'
+    case 'date':
+      return v.age
+        ? 'Tempo decorrido · ' + x + (x === 1 ? ' ano' : ' anos')
+        : 'Dia ' +
+            x +
+            ' · ' +
+            (x < 12 ? 'Ciclo em andamento' : x === 12 ? 'Crédito do mês' : 'Crédito já realizado')
+    case 'pay': {
+      const paid = x + 2 * y + 5 * z
+      return (
+        M(paid) +
+        ' no caixa · ' +
+        (v.p === paid
+          ? 'Preço exato'
+          : v.p > paid
+            ? 'Falta pagar ' + M(v.p - paid)
+            : 'Passou ' + M(paid - v.p))
+      )
+    }
+    case 'pix':
+      return M(a - x) + ' + ' + M(b + x) + ' = ' + M(a + b)
+    case 'ledger': {
+      const vals = v.arr.filter((_, i) => s[i]).map((t) => t[0])
+      if (!vals.length) return 'Nenhum recibo marcado'
+      if (n === 26 && v.arr.length < 4 && vals.every((x) => x < 0))
+        return (
+          'Saídas · ' + vals.map((x) => -x).join(' + ') + ' = ' + M(-vals.reduce((t, x) => t + x))
+        )
+      return (
+        vals.map((x, i) => (x < 0 ? '− ' + -x : (i ? '+ ' : '') + x)).join(' ') +
+        ' = ' +
+        M(vals.reduce((t, x) => t + x))
+      )
+    }
+    case 'shop':
+      return 'A · ' + M(v.cost(0, x)) + '     B · ' + M(v.cost(1, y))
+    case 'weeks':
+      return M(b) + ' + ' + x + ' × ' + M(v.d) + ' = ' + M(b + x * v.d)
+    case 'split':
+      return (
+        v.total +
+        ' − ' +
+        x +
+        ' − ' +
+        y +
+        ' = ' +
+        (v.total - x - y) +
+        (v.total - x - y === 1 ? ' livre' : ' livres')
+      )
+    case 'fraction': {
+      const sum = s.filter(Boolean).length * v.t
+      return (
+        'Marcado · ' +
+        M(sum) +
+        '   ' +
+        (v.up ? 'Novo preço · ' + M(a + sum) : 'Restante · ' + M(a - sum))
+      )
+    }
+    case 'growth':
+      return x < 0
+        ? 'Qual valor entra no cálculo?'
+        : v.tax + '% de ' + M(m.opts[x]) + ' = ' + cash((m.opts[x] * v.tax) / 100)
+    case 'bill':
+      return M(v.c) + ' + ' + x + ' × ' + M(b) + ' = ' + M(v.c + x * b)
+    case 'result':
+      return y === 0 ? 'Sem ganho nem perda' : (y > 0 ? 'Ganho de ' : 'Perda de ') + M(Math.abs(y))
+    case 'power':
+      return (
+        x +
+        ' × ' +
+        M(b) +
+        ' = ' +
+        M(x * b) +
+        ' · ' +
+        (a >= x * b ? 'Sobra ' + M(a - x * b) : 'Falta ' + M(x * b - a))
+      )
+    case 'time':
+      return x < 0
+        ? 'Pagamento até o dia ' + v.day
+        : 'Liberação no dia ' +
+            v.start[x] +
+            ' · ' +
+            (v.start[x] <= v.day ? 'A tempo' : 'Após o prazo')
+    default:
+      return ''
+  }
+}
+
+/** @param {HTMLElement} element @param {import('./screen').FinanceHost} host */
+export function mountFinance(element, host) {
+  const life = new AbortController()
+  const root = element.shadowRoot || element.attachShadow({ mode: 'open' })
+  root.innerHTML =
+    '<style>' +
+    styles +
+    '</style><div id="surface"><main id="trail" hidden></main><main id="play" hidden></main><dialog id="library"></dialog><div id="notice" role="status" hidden></div></div>'
+  const frame = root.getElementById('surface')
+  const field = host.screen === 'field'
+  if (field) frame.classList.add('field')
+  const book = structuredClone(host.progress)
+  const scrolls = [0, 0]
+  const listen = (target, event, handler) =>
+    target.addEventListener(event, handler, { signal: life.signal })
+  const notice = (t) => {
+    root.getElementById('notice').hidden = !t
+    root.getElementById('notice').textContent = t
+  }
+  let busy = false,
+    dirty = false,
+    delay,
+    queue = Promise.resolve()
+  function makePlay() {
+    return {
+      mechanic: 'fin_construtor',
+      values: [...S],
+      ...(first ? { first: [...first] } : {}),
+      proving: phase === 'why',
+      reason,
+    }
+  }
+  function save() {
+    if (demo || phase === 'win') return
+    const play = makePlay()
+    book.draft[key()] = { play }
+    if (field) {
+      host.onChange(play)
+      return
+    }
+    dirty = true
+    clearTimeout(delay)
+    delay = setTimeout(
+      () => flush().catch(() => notice('Não foi possível salvar. Tente de novo antes de sair.')),
+      900,
+    )
+  }
+  async function flush() {
+    clearTimeout(delay)
+    if (!dirty) return queue
+    dirty = false
+    const i = r,
+      play = book.draft[key()].play
+    queue = queue
+      .catch(() => {})
+      .then(() => host.save(i, play))
+      .catch((e) => {
+        if (r === i) dirty = true
+        throw e
+      })
+    return queue
+  }
+  async function transact(fn) {
+    if (busy) return
+    busy = true
+    frame.inert = true
+    notice('')
+    try {
+      await fn()
+    } catch {
+      if (!life.signal.aborted)
+        notice('A conexão falhou. Sua montagem continua aqui. Tente novamente.')
+    } finally {
+      busy = false
+      frame.inert = false
+    }
+  }
+  function leave() {
+    if (field) return
+    if (demo) endDemo(false)
+    return transact(async () => {
+      await flush()
+      await host.exit()
+    })
+  }
+
+  const $ = (id) => root.getElementById(id),
+    ico = (k) => IC[k].replace('<svg', '<svg aria-hidden="true"'),
+    pic = (k, cl = '') => `<img alt="" draggable="false" class="pic ${cl}" src="${ART[k]}">`
+  const band = 'Educação Financeira · Construtor · Básico'
+  const groups = [
+    [1, 5, 'Dinheiro e escolhas'],
+    [6, 5, 'Metas e cálculos'],
+    [11, 4, 'Preços e economia'],
+    [15, 4, 'Poupar e investir'],
+    [19, 4, 'Dinheiro e proteção'],
+    [23, 4, 'Escolhas conscientes'],
+    [27, 4, 'Regras e prazos'],
+    [31, 4, 'Planos para o futuro'],
+    [35, 4, 'Fundos e resultados'],
+    [39, 6, 'Laboratórios'],
+  ]
+  const pages = ['Dia a dia', 'Investigações'],
+    levels = ['Explorar', 'Comparar', 'Resolver']
+  const btn = (act, body, cls = '', other = '') =>
+    `<button type="button" data-do="${act}" class="${cls}" ${other}>${body}</button>`
+  const title = (t) => `title="${t}" aria-label="${t}"`,
+    range = (k) => Array.from({ length: k }, (_, i) => i),
+    range3 = range(3)
+  function resume(j) {
+    const k = book.rounds?.[j]
+    return range3.includes(k) && book.draft[j + '-' + k] ? k : (range3.find((q) => !won(j, q)) ?? 0)
+  }
+  let n = book.last,
+    r = 0,
+    m,
+    S,
+    tab = n > 22 ? 1 : 0,
+    chosen = -1,
+    historyList = [],
+    phase = '',
+    msg = '',
+    tone = '',
+    first = null,
+    reason = -1,
+    demo = false,
+    saved,
+    timer,
+    record = '',
+    stage = 0
+  const key = () => n + '-' + r,
+    won = (j, i) => !!book.done[j + '-' + i],
+    count = (j) => range3.filter((i) => won(j, i)).length
+  let speaking = false
+  function audioUI(on) {
+    speaking = on
+    for (const k of root.querySelectorAll('[data-do="listen"]')) {
+      k.innerHTML = ico(on ? 'Pause' : 'Volume2') + '<span>' + (on ? 'Parar' : 'Ouvir') + '</span>'
+      k.setAttribute('aria-label', on ? 'Parar narração' : 'Ouvir')
+    }
+  }
+
+  function silence() {
+    host.stop()
+    audioUI(false)
+  }
+  function say(texts) {
+    audioUI(true)
+    host.speak([texts].flat().filter(Boolean))
+  }
+  const jump = (j) => groups.findIndex(([a, c]) => j >= a && j < a + c) % 5
+  function menu(t = tab) {
+    const returning = !$('play').hidden
+    if (!returning) scrolls[tab] = $('trail').scrollTop
+    silence()
+    if (demo) endDemo(false)
+    tab = t
+    frame.dataset.theme = 0
+    $('play').hidden = true
+    $('trail').hidden = false
+    const focus =
+        (book.last > 22 ? 1 : 0) === t && count(book.last) < 3
+          ? book.last
+          : range(22)
+              .map((i) => t * 22 + 1 + i)
+              .find((j) => count(j) < 3) || t * 22 + 1,
+      total = Object.keys(book.done).length,
+      ix = resume(focus)
+    $('trail').innerHTML =
+      `<div class="mapTop">${btn('map', ico('ArrowLeft'), 'exitMap', title('Voltar às bibliotecas'))}<div><strong>${band}</strong><h1>Mapa de atividades</h1></div>
+ ${btn('enter:' + focus, pic('ztalk') + '<span>' + (count(focus) === 3 ? 'Rever' : book.draft[focus + '-' + ix] || count(focus) ? 'Continuar' : 'Começar') + ' · ' + focus + '<br><b>' + DATA[focus - 1][0] + '</b></span>' + ico('ArrowRight'), '', 'id="goMap"')}
+ <div class="score" aria-label="${total} de 132 estrelas"><span>★</span> ${total} / 132</div>
+ ${btn('listen', ico('Volume2') + '<span>Ouvir</span>', 'mapAudio', title('Ouvir o mapa'))}</div>
+ <div class="tabs">${pages.map((label, i) => btn('page:' + i, ico(i ? 'Search' : 'Home') + label + ' <small>' + (i ? '23 a 44' : '1 a 22') + '</small>', tab === i ? 'primary' : '', `aria-pressed="${i === tab}"`)).join('')}</div>
+ <div class="isles">${groups
+   .slice(tab * 5, tab * 5 + 5)
+   .map(
+     (
+       [a, c, label],
+       k,
+     ) => `<section data-theme="${k}"><h2>${label}</h2><div class="route" style="--len:${c}">
+ <svg class="road" preserveAspectRatio="none" viewBox="0 0 ${20 * c} 100" aria-hidden="true"><path d="M10 56 Q20 20 30 40 T50 56 T70 40 T90 56 T110 40" fill="none" stroke="var(--edge)" stroke-width="5" stroke-linecap="round" stroke-dasharray="4 11" vector-effect="non-scaling-stroke"/></svg>
+ ${range(c)
+   .map((i) => {
+     const j = a + i,
+       [label, icon] = DATA[j - 1]
+     return btn(
+       'enter:' + j,
+       `<span class="disc">${pic(icon)}<b>${j}</b><span class="mapStars">${range3.map((l) => '<i class="' + (won(j, l) ? 'earned' : '') + '">★</i>').join('')}</span></span><span>${label}</span>`,
+       'stop',
+       `aria-label="${j}. ${label}. ${count(j)} de 3 estrelas" ${j === focus ? 'aria-current="step"' : ''}`,
+     )
+   })
+   .join('')}</div></section>`,
+   )
+   .join('')}</div>`
+    $('trail').scrollTop = scrolls[t]
+    if (returning) {
+      const cur = $('trail').querySelector('.stop[data-do="enter:' + n + '"]')
+      cur?.focus({ preventScroll: true })
+      cur?.scrollIntoView({ block: 'nearest' })
+    } else if (root.activeElement !== frame)
+      $('trail')
+        .querySelector('[data-do="page:' + t + '"]')
+        ?.focus({ preventScroll: true })
+  }
+  function enter(j, i) {
+    if (!$('trail').hidden) scrolls[tab] = $('trail').scrollTop
+    silence()
+    clearTimeout(timer)
+    demo = false
+    n = j
+    tab = n > 22 ? 1 : 0
+    r = i ?? resume(n)
+    m = model(n, r)
+    frame.dataset.theme = jump(n)
+    $('trail').hidden = true
+    $('play').hidden = false
+    reset(false)
+    const prev = book.draft[key()]
+
+    if (prev) {
+      const p = prev.play
+      S = [...p.values]
+      first = p.first ? [...p.first] : null
+      reason = p.reason
+      if (won(n, r)) {
+        phase = 'win'
+        ;[m.success, m.why] = String(prev.feedback || 'Estrela conquistada!').split('\n')
+        msg = m.success
+        tone = 'ok'
+      } else if (p.proving) {
+        phase = 'why'
+        msg = 'A montagem deu certo! Agora escolha a explicação.'
+        tone = 'ok'
+      }
+    }
+    host.onRound?.(r)
+    paint()
+    $('play').scrollTop = 0
+    if (!field) $('back').focus({ preventScroll: true })
+  }
+  function reset(draw = true) {
+    chosen = reason = -1
+    phase = 'work'
+    msg = tone = record = ''
+    historyList = []
+    S = m.init.slice()
+    first = null
+    if (draw) {
+      save()
+      paint()
+    }
+  }
+  const bg = (flag) => (flag ? 'active' : ''),
+    pr = (flag) => ` aria-pressed="${!!flag}"`
+  const money = (v, i) => `<span class="cash c${i}">${v}</span>`
+  const panel = (img, t, f = '') => `<div class="boxy">${pic(img)}<strong>${t}</strong>${f}</div>`
+  const steps = (i, v, label, min, max, sub = '') =>
+    `<div class="stepper">${btn('inc:' + i + ':-1', ico('Minus'), '', title('Diminuir ' + label) + (v <= min ? ' disabled' : ''))}<b>${sub || v}</b>${btn('inc:' + i + ':1', ico('Plus'), '', title('Aumentar ' + label) + (v >= max ? ' disabled' : ''))}</div>`
+  const strip = (x, t) =>
+    `<div class="fill" aria-hidden="true"><i style="width:${Math.min(100, (100 * x) / t)}%"></i></div>`
+  const tokens = (i, k = 'coin') =>
+    `<div class="tokens">${range(i)
+      .map(() => pic(k))
+      .join('')}</div>`
+  function bench() {
+    const [x, y, z] = S,
+      v = m.visual || {},
+      a = v.a,
+      b = v.b
+    let h = '',
+      sub = m.calc ? m.calc(S) : '',
+      c = ''
+    const set = (i, v, l) => btn('set:' + i + ':' + v, l, bg(S[i] === v), pr(S[i] === v))
+    switch (m.kind) {
+      case 'pack':
+      case 'audit': {
+        const list = v.items || v.facts
+        h = `<div class="pickGrid">${list.map(([art, label, val], i) => btn('flip:' + i, pic(art) + '<span>' + label + (val === undefined ? '' : '<strong>' + cash(val) + '</strong>') + '</span>' + ico(S[i] ? 'CircleCheck' : 'Plus'), 'tagChoice ' + bg(S[i]), pr(S[i]))).join('')}</div>`
+        h += `<div class="bag">${pic(m.kind === 'audit' ? 'shield' : n === 3 ? 'backpack' : 'factory')}<span>${m.kind === 'audit' ? 'Marcados' : n === 3 ? 'Mochila' : 'PIB da vila'}</span>${list.map(([art], i) => (S[i] ? pic(art) : '<i></i>')).join('')}</div>`
+        break
+      }
+      case 'plans':
+        h = `<div class="duo">${v.rows.map(([name, day, gain], i) => `<div class="boxy ${y === i ? 'chosen' : ''}">${pic(i ? 'clock' : 'calendar')}<strong>${name}</strong>${x & (1 << i) ? '<b>Libera no dia ' + day + '</b><small>Ganho possível · ' + cash(gain) + '</small>' + set(1, i, y === i ? '✓ Escolhido' : 'Escolher') : btn('see:' + (1 << i), ico('BookOpen') + ' Abrir', '', title('Abrir ' + name))}</div>`).join('')}</div>`
+        c = '<small>Simulação com datas e ganhos fictícios.</small>'
+        break
+      case 'prices':
+        h = `<div class="priceTable"><span>Produto</span><span>Antes</span><span>Hoje</span>${v.goods.map(([art, name, old, now], i) => `<span>${pic(art)}${name}</span><span>${cash(old)}</span>${btn('flip:' + i, S[i] ? cash(now) + ' ' + (now > old ? '↑' : '↓') : 'Trocar', bg(S[i]), pr(S[i]) + title(name + ' · ' + (S[i] ? cash(now) : 'Ver novo preço')))}`).join('')}</div>`
+        c =
+          '<div class="move">' +
+          ['Caiu', 'Subiu', 'Ficou igual'].map((l, i) => set(3, i, l)).join('') +
+          '</div>'
+        break
+      case 'date':
+        if (v.age)
+          h = `<div class="calendarBox">${[5, 20]
+            .map(
+              (span, i) =>
+                `<div class="age"><b>${i ? 'RendA+' : 'Educa+'}</b>${span - Math.min(span, x)} ${span - x === 1 ? 'ano restante' : 'anos restantes'}</div><div class="ticks">${range(
+                  20,
+                )
+                  .map(
+                    (k) =>
+                      `<i class="${k >= span ? 'void' : k < x ? 'spent' : 'free'}">${k >= span ? '' : k < x ? '✓' : ''}</i>`,
+                  )
+                  .join('')}</div>`,
+            )
+            .join('')}<small>Cada quadrinho representa um ano.</small></div>`
+        else
+          h = `<div class="calendarBox"><div class="calTitle">${pic('calendar')}<strong>Depósito do mês passado<br>Aniversário · dia 12</strong></div><div class="dateStrip">${range(
+            6,
+          )
+            .map(
+              (k) =>
+                `<i class="${10 + k === x ? 'now' : ''}">${10 + k}${k === 2 ? pic('coin') : ''}</i>`,
+            )
+            .join(
+              '',
+            )}</div><b>${x < 12 ? 'Rendimento a caminho' : '✓ Rendimento na conta'}</b></div>`
+        h += steps(
+          0,
+          x,
+          v.age ? 'anos' : 'dia',
+          v.lo,
+          v.max,
+          v.age ? x + (x === 1 ? ' ano' : ' anos') : 'Dia ' + x,
+        )
+        break
+      case 'rate':
+        h = `<div class="calendarBox">${pic('dial')}<strong>CDI do exemplo · 10%</strong><div class="ticks ten">${range(
+          10,
+        )
+          .map((i) => `<i class="${i < x ? 'spent' : 'free'}">${i < x ? '✓' : ''}</i>`)
+          .join('')}</div>${steps(0, x, 'blocos', 0, 10, x + ' de 10')}</div>`
+        break
+      case 'race':
+        h = `<div class="race">${['Simples', 'Compostos']
+          .map((t, i) => {
+            const sum = i ? 100 * 1.1 ** x : 100 + 10 * x
+            return `<div>${pic(i ? 'plant' : 'coin')}<div><strong>${t}</strong><b>${cash(sum)}</b>${strip(sum - 100, 48)}<small>Ganho · ${cash(sum - 100)}</small></div></div>`
+          })
+          .join('')}</div>${steps(0, x, 'rodadas', 1, 4, 'Rodada ' + x)}`
+        c = '<small>As barras comparam só os ganhos.</small>'
+        break
+
+      case 'link':
+        h = `<div class="cards">${m.ids
+          .map((i) => {
+            const [art, label, desc] = m.rows[i],
+              used = S.indexOf(i)
+            return btn(
+              'pick:' + i,
+              pic(art) +
+                '<strong>' +
+                label +
+                '</strong><span>' +
+                desc +
+                '</span>' +
+                (used >= 0 ? '<b>Bilhete ' + (used + 1) + '</b>' : ''),
+              'pick ' + bg(chosen === i) + (used >= 0 ? ' used' : ''),
+              pr(chosen === i),
+            )
+          })
+          .join('')}</div>`
+        sub =
+          chosen >= 0
+            ? m.rows[chosen][1] + ' · Toque em um bilhete.'
+            : S.filter((i) => i >= 0).length + ' de ' + S.length + ' bilhetes preenchidos'
+        c = `<div class="tickets">${m.facts.map((text, i) => btn('place:' + i, `<b>${i + 1}</b><span>${text}<strong>${S[i] < 0 ? 'Encaixe aqui' : m.rows[S[i]][1] + ' ×'}</strong></span>${S[i] >= 0 ? pic(m.rows[S[i]][0]) : ico('ArrowDown')}`, S[i] >= 0 ? 'placed' : '')).join('')}</div>`
+        break
+      case 'pay': {
+        h = `<div class="store"><div class="awning"></div><div class="stand">${pic(v.a)}<span>${v.item}<strong>${r === 2 && !demo ? 'R$ 11 ou ' : ''}R$ ${v.p}</strong></span></div>
+ <div class="till" data-drop="pay"><strong>Caixa</strong><div>${
+   S.map((num, i) =>
+     range(num)
+       .map(() =>
+         btn(
+           'inc:' + i + ':-1',
+           money(m.labels[i], i),
+           'piece',
+           title('Devolver ' + cash(m.labels[i])),
+         ),
+       )
+       .join(''),
+   ).join('') || '<span>Coloque o dinheiro aqui</span>'
+}</div></div></div>
+ <div class="purse">${pic('wallet')}${m.labels.map((p, i) => btn('inc:' + i + ':1', money(p, i), 'walletButton', title('Pagar ' + cash(p)) + (S[0] + 2 * S[1] + 5 * S[2] + p > 12 ? ' disabled' : ''))).join('')}</div>`
+        c =
+          '<div class="first">Carteira · ' +
+          cash(12 - S[0] - 2 * S[1] - 5 * S[2]) +
+          ' disponíveis</div>'
+        if (first)
+          c +=
+            '<div class="first">Primeiro pagamento' +
+            first.map((v, i) => (v ? ' · ' + v + ' × R$ ' + m.labels[i] : '')).join('') +
+            '</div>'
+        break
+      }
+      case 'pix':
+        h = `<div class="duo">${panel('lia', 'Lia · ' + cash(a - x), strip(a - x, a + b))}${panel('leo', 'Leo · ' + cash(b + x), strip(b + x, a + b))}</div>
+ <div class="move">${btn('inc:0:-1', ico('ArrowLeft') + ' Devolver', '', !x ? 'disabled' : '')}${btn('inc:0:1', 'Enviar R$ 1 ' + ico('ArrowRight'), 'primary', x === a ? 'disabled' : '')}</div>`
+        c = '<div class="first">Pix de Lia para Leo · ' + cash(x) + '</div>'
+        break
+      case 'ledger':
+        h = `<div class="receipts">${v.arr.map(([val, name, img], i) => btn('flip:' + i, pic(img) + '<span>' + name + '<strong>' + (val < 0 ? '−' : '+') + ' R$ ' + Math.abs(val) + '</strong></span>' + (S[i] ? ico('CircleCheck') : ico('Plus')), bg(S[i]), pr(S[i]))).join('')}</div>`
+        break
+      case 'shop':
+        h = `<div class="duo">${v.offers.map(([u, p, f], i) => `<div class="boxy ${z === i ? 'chosen' : ''}"><strong>Loja ${i ? 'B' : 'A'}</strong>${tokens(u, v.fruit)}<b>${u} por R$ ${p}</b><small>${cash(p / u)} por unidade</small><small>Entrega · R$ ${f}</small>${steps(i, S[i], 'pacotes de ' + (i ? 'B' : 'A'), 0, 7, S[i] + ' pac.')}<b>${u * S[i]} un. · R$ ${v.cost(i, S[i])}</b>${set(2, i, z === i ? '✓ Minha loja' : 'Escolher ' + (i ? 'B' : 'A'))}</div>`).join('')}</div>`
+        break
+      case 'weeks':
+        h = panel(
+          'bike',
+          'Meta · ' + cash(a),
+          strip(b + x * v.d, a) +
+            '<b>' +
+            cash(b + x * v.d) +
+            ' no cofrinho</b>' +
+            steps(0, x, 'semanas', 0, 8, x + ' sem.'),
+        )
+        break
+      case 'split':
+        h = `<div class="loose">${v.total - x - y ? btn('selectCoin', tokens(v.total - x - y), 'freeMoney ' + bg(chosen === 9), title('Selecionar uma moeda') + pr(chosen === 9)) : ''}<strong>${v.total - x - y} ${v.total - x - y === 1 ? 'livre' : 'livres'}</strong></div><div class="duo">${['Lanche', 'Guardar'].map((l, i) => `<div class="boxy destination" data-zone="${i}">${btn('dropCoin:' + i, pic(i ? 'pig' : 'juice') + '<strong>' + l + '</strong>', 'put ' + (chosen === 9 ? 'target' : ''), title('Colocar uma moeda em ' + l) + (x + y >= v.total ? ' disabled' : ''))}${tokens(S[i])}${steps(i, S[i], l, 0, S[i] + v.total - x - y)}</div>`).join('')}</div>`
+        if (chosen === 9) sub = 'Escolha o lanche ou o cofrinho.'
+        break
+      case 'fraction':
+        h = `<div class="boxy"><strong>Todo · R$ ${a}</strong><div class="parts">${S.map((v, i) => btn('flip:' + i, (n === 7 ? tokens(m.visual.t) : '<b class=fracTag>' + 100 / m.visual.d + '%</b>') + 'R$ ' + m.visual.t, bg(v), pr(v))).join('')}</div><b>${S.filter(Boolean).length} de ${v.d} partes · ${(S.filter(Boolean).length * 100) / v.d}%</b></div>`
+        break
+      case 'growth':
+        h = `<div class="duo">${panel('plant', 'Início', cash(a))}${panel('jar', 'Após ' + (v.period - 1) + (v.period === 2 ? ' rodada' : ' rodadas'), cash(v.prev))}</div><div class="move">${m.opts.map((p, i) => set(0, i, cash(p))).join('')}</div>`
+        c = `<div class="first">1ª rodada · ${cash(a)} + ${cash(v.gain)} = ${cash(a + v.gain)}</div>`
+        break
+      case 'bill':
+        c =
+          '<div class="first">À vista · ' +
+          cash(v.p) +
+          '<br>Com ' +
+          x +
+          (x === 1 ? ' parcela' : ' parcelas') +
+          ' · ' +
+          cash(v.c + x * b) +
+          '</div>'
+        h = panel(
+          'calendar',
+          'Entrada · ' + cash(v.c),
+          `<div class="months">${range(Math.max(5, x))
+            .map((i) => `<b class="${i < x ? 'checked' : ''}">${i < x ? cash(b) : '—'}</b>`)
+            .join('')}</div>` + steps(0, x, 'parcelas', 0, 6, x + ' parcelas'),
+        )
+        break
+      case 'result':
+        h = `<div class="duo">${[v.low, v.high].map((p, i) => btn('see:' + (1 << i), pic(i ? 'plant' : 'graph') + '<strong>Final ' + (i ? 'B' : 'A') + '</strong><span>' + (x & (1 << i) ? 'Venda · ' + cash(p) : 'Ver preço') + '</span>', 'boxy ' + (x & (1 << i) ? 'chosen' : ''))).join('')}</div>${steps(1, y, 'resultado', -12, 12, y === 0 ? 'R$ 0' : (y > 0 ? 'Ganho ' : 'Perda ') + cash(Math.abs(y)))}`
+        c =
+          '<div class="first">Distribuição · ' +
+          cash(v.div) +
+          '<br>Custos · ' +
+          cash(v.fee) +
+          '</div>' +
+          (x === 3 ? '<small>Venda − compra + distribuição − custos</small>' : '')
+        break
+      case 'power':
+        h = panel(
+          'basket',
+          x + (x === 1 ? ' livro' : ' livros'),
+          tokens(x, 'book') + steps(0, x, 'livros', 0, 15) + strip(x * b, a),
+        )
+        break
+      case 'time':
+        h = `<div class="times"><strong>Prazo · dia ${v.day}</strong>${v.start
+          .map((p, i) =>
+            set(
+              0,
+              i,
+              `<b>${i ? 'B' : 'A'} · dia ${p}</b>${range(5)
+                .map(
+                  (k) =>
+                    `<i class="${k + 1 >= p ? 'free' : ''} ${k + 1 === v.day ? 'due' : ''}">${k + 1}</i>`,
+                )
+                .join('')}`,
+            ),
+          )
+          .join('')}<small>Verde · disponível &nbsp; 🟡 · prazo</small></div>`
+        break
+    }
+    if (m.kind === 'link' && phase !== 'work')
+      sub = m.facts
+        .map(
+          (t, i) => '<span class="summaryPair">' + t + ' <b>→ ' + m.rows[S[i]][1] + '</b></span>',
+        )
+        .join('')
+    return [h + '<div class="sumline">' + sub + '</div>', c]
+  }
+  function reasons() {
+    return m.proof
+  }
+  function evidence() {
+    const [a, cap, b, cap2] = scenes[n - 1]
+    return `<div class="evidence">${[
+      [a, cap],
+      [b, cap2],
+    ]
+      .map(([k, label]) => `<div>${pic(k)}<b>${label}</b></div>`)
+      .join('')}</div>`
+  }
+  function paint() {
+    const [board, extra] = bench(),
+      [name] = DATA[n - 1],
+      wonNow = phase === 'win',
+      isWhy = phase === 'why',
+      text = demo ? (innerWidth < 741 ? demoText() : m.q) : msg || m.q
+    const active = root.activeElement?.dataset.do,
+      scroll = $('play').scrollTop
+    $('play').innerHTML = `<div class="top">
+ ${btn('map', ico('ArrowLeft'), '', title('Voltar ao mapa') + ' id="back"')}
+ <div class="identity"><span id="no">${n}</span><div class="labels"><span class="libraryName">${band}</span><h1>${name}</h1></div></div>
+ <div id="progress"><div class="stars">${range3.map((i) => (i ? '<i></i>' : '') + btn('level:' + i, ico('Star'), (won(n, i) ? 'won ' : '') + (i === r ? 'current' : ''), title('Estrela ' + (i + 1) + ' · ' + levels[i] + (won(n, i) ? ' · conquistada' : '')) + (i === r ? ' aria-current="step"' : ''))).join('')}</div></div>
+ ${btn('adult', ico('Users'), '', title('Para a família') + ' id="adultButton"')}${btn('listen', ico('Volume2') + '<span>Ouvir</span>', '', title('Ouvir a atividade') + ' id="audio"')}</div>
+ <div class="talk">${btn('prompt', pic(wonNow ? 'zwin' : tone === 'warn' ? 'zlook' : 'ztalk'), '', title('Ouvir a missão'))}<div id="speech" class="${tone}" aria-live="off"><span>${escapeText(text)}</span>${btn('voice', ico('Volume2'), '', title('Ouvir o Zappy') + ' id="readagain"')}</div></div>
+ <article><div id="inside"><div id="work" data-phase="${phase}" ${!isWhy && (wonNow || demo) ? 'inert' : ''}>${isWhy ? evidence() : board}</div>
+ <div class="side"><div class="meta">${demo ? 'Exemplo · ' + (stage + 1) + ' de 4' : wonNow ? '★ Estrela conquistada' : isWhy ? 'E se mudar?' : r + 1 + ' de 3 · ' + levels[r]}${!demo && !wonNow && !isWhy ? btn('demo', ico('Play') + ' Ver exemplo', 'example') : ''}</div>
+ ${msg && phase === 'work' && m.kind !== 'link' ? '<div class="reminder">' + m.q + '</div>' : ''}
+ ${
+   demo
+     ? demoPanel() + extra
+     : isWhy
+       ? `<h2>${m.ask || 'Como você explicaria o resultado?'}</h2><div class="choices">${reasons()
+           .map((v, i) => btn('why:' + i, v, bg(reason === i), pr(reason === i)))
+           .join('')}</div>`
+       : wonNow
+         ? `<h2>${Object.keys(book.done).length === 132 ? 'Mapa completo · 132 estrelas!' : count(n) === 3 ? 'Atividade completa!' : 'Você conseguiu!'}</h2><div>${escapeText(m.why || '')}</div>${m.kind === 'link' || (r === 2 && m.kind !== 'pay') ? '' : extra}${btn('map', ico('Map') + ' Voltar ao mapa', 'example')}`
+         : `<h2>${m.goal}</h2>${extra}${record && m.kind !== 'link' ? '<small class="previous">Última tentativa · ' + record + '</small>' : ''}`
+}</div></div></article>
+ <div class="bottom">${demo ? btn('endDemo', 'Minha vez ' + ico('ArrowRight'), 'primary', 'id="check"') : btn('hint', ico('Lightbulb'), '', title('Dica') + ' id="bulb"') + btn('restart', ico('RotateCcw'), '', title('Recomeçar') + ' id="retry"') + (!wonNow ? btn('undo', ico('Undo2'), '', title(isWhy ? 'Rever montagem' : 'Desfazer') + (historyList.length || isWhy ? '' : ' disabled')) : '') + btn(wonNow ? 'next' : 'check', wonNow ? nextLabel() + ' ' + ico('ArrowRight') : ico('Check') + ' Conferir', 'primary ' + (wonNow ? 'passed' : ''), 'id="check"')}</div>`
+    if (field) {
+      $('back').hidden = true
+      $('progress').hidden = true
+      $('check').hidden = !demo && (r !== 2 || isWhy)
+      if (!demo && r === 2 && !isWhy) $('check').textContent = 'Explicar'
+    }
+    if (wonNow) $('bulb').hidden = true
+    if (wonNow && count(n) < 3) $('retry').hidden = true
+    $('play').scrollTop = scroll
+    if (active) {
+      const find = (k) => $('play').querySelector('[data-do="' + k + '"]:not(:disabled)')
+      const counterpart = active.startsWith('inc:')
+        ? active.split(':').slice(0, 2).join(':') + ':' + -Number(active.split(':')[2])
+        : null
+      const next =
+        active === 'demo'
+          ? 'pauseDemo'
+          : active === 'check' && wonNow
+            ? 'next'
+            : active === 'pauseDemo' && stage === 3
+              ? 'againDemo'
+              : 'check'
+      const el = find(active) || find(counterpart) || find(next)
+      if (el && !el.closest('[inert]')) el.focus({ preventScroll: true })
+    }
+    $('announce').textContent =
+      (msg || m.q) +
+      ' ' +
+      (phase === 'work' && !demo
+        ? $('work').querySelector('.sumline')?.innerText || ''
+        : phase === 'why'
+          ? m.ask
+          : '')
+  }
+  function nextLabel() {
+    return Object.keys(book.done).length === 132
+      ? 'Ver mapa'
+      : count(n) < 3
+        ? 'Próxima estrela'
+        : n === 44 || host.noNext
+          ? 'Voltar'
+          : 'Próxima atividade'
+  }
+  function feedback(t, type = 'warn') {
+    msg = t
+    tone = type
+    paint()
+    $('play').scrollTop = 0
+    if (phase === 'why' && type === 'ok')
+      root.querySelector('.choices button')?.focus({ preventScroll: true })
+  }
+
+  function check() {
+    if (phase === 'why' && reason < 0) return feedback('Escolha uma explicação antes de conferir.')
+    if (m.kind === 'link' && S.includes(-1))
+      return feedback(
+        'Falta o bilhete ' + (S.indexOf(-1) + 1) + '. Toque em uma ficha e depois nesse bilhete.',
+      )
+    if (n === 1 && r === 2) {
+      const value = S[0] + 2 * S[1] + 5 * S[2]
+      if (value !== 9) return feedback(m.calc(S))
+      if (!first) {
+        first = S.slice()
+        S = m.init.slice()
+        historyList = []
+        save()
+        return feedback('Primeiro pagamento certo. Agora use outra combinação de peças.', 'ok')
+      }
+      if (first.join() === S.join())
+        return feedback(
+          'As peças são as mesmas. Troque uma nota por moedas ou junte moedas em uma nota.',
+        )
+    }
+    if (field) {
+      phase = 'why'
+      save()
+      return paint()
+    }
+    if (S.every((v, i) => m.init[i] === v)) return feedback(m.goal)
+    return transact(async () => {
+      clearTimeout(delay)
+      await queue.catch(() => {})
+      const play = makePlay()
+      const reply = await host.submit(r, play)
+      if (life.signal.aborted) return
+      dirty = false
+      if (reply.passed) {
+        book.done[key()] = 1
+        book.draft[key()] = { play, feedback: reply.feedback }
+        phase = 'win'
+        ;[m.success, m.why] = String(reply.feedback || 'Estrela conquistada!').split('\n')
+        return feedback(m.success, 'ok')
+      }
+      if (reply.marks?.includes('justificar')) {
+        phase = 'why'
+        save()
+        return feedback(reply.feedback, 'ok')
+      }
+      if (!reply.marks?.includes('justificativa')) {
+        phase = 'work'
+        reason = -1
+        record = m.calc(S)
+      }
+      feedback(reply.feedback || m.h)
+    })
+  }
+  function change([a, i, j]) {
+    if (phase !== 'work') return
+    if (a === 'pick') {
+      chosen = chosen === i ? -1 : i
+      msg = tone = ''
+      paint()
+      return
+    }
+    const old = S.slice()
+    const transfer = m.kind === 'pay' && a === 'inc'
+    if (m.kind === 'split') chosen = -1
+    const splitting = m.kind === 'split' && a === 'inc'
+    const zone = j === 1 ? '.freeMoney .pic' : '[data-zone="' + i + '"] .tokens .pic'
+    const source = splitting
+      ? root.querySelector(zone)
+      : transfer
+        ? root.querySelector('[data-do="inc:' + i + ':' + j + '"] .cash')
+        : a === 'place' && chosen >= 0
+          ? root.querySelector('[data-do="pick:' + chosen + '"] img')
+          : null
+    const from = source?.getBoundingClientRect()
+    if (a === 'place') {
+      if (chosen < 0 && S[i] < 0) return feedback('Primeiro toque na ficha que quer colocar aqui.')
+      if (chosen >= 0 && S.includes(chosen)) S[S.indexOf(chosen)] = S[i]
+      S[i] = chosen
+      chosen = -1
+    }
+    if (a === 'inc') S[i] += j
+    if (a === 'flip') {
+      S[i] = +!S[i]
+      if (m.kind === 'prices') S[3] = -1
+    }
+    if (a === 'set') S[i] = j
+    if (a === 'see') S[0] |= i
+    if (S.join() !== old.join()) {
+      historyList.push(old)
+      if (historyList.length > 50) historyList.shift()
+    }
+    msg = tone = ''
+    save()
+    paint()
+    if (from && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      const dest = splitting
+        ? root.querySelector(
+            j === 1 ? '[data-zone="' + i + '"] .tokens .pic:last-child' : '.freeMoney .pic',
+          )
+        : transfer
+          ? root.querySelector('[data-do="inc:' + i + ':' + -j + '"] .cash')
+          : root.querySelector('[data-do="place:' + i + '"] img')
+      if (!dest) return
+      const to = dest.getBoundingClientRect(),
+        ghost = source.cloneNode(true)
+      ghost.classList.add('flight')
+      ghost.style.cssText =
+        'left:' +
+        from.x +
+        'px;top:' +
+        from.y +
+        'px;width:' +
+        from.width +
+        'px;height:' +
+        from.height +
+        'px'
+      frame.append(ghost)
+      ghost.animate(
+        [
+          { transform: 'translate(0,0)' },
+          {
+            transform:
+              'translate(' +
+              (to.x - from.x) +
+              'px,' +
+              (to.y - from.y) +
+              'px) scale(' +
+              to.width / from.width +
+              ')',
+          },
+        ],
+        { duration: 380, easing: 'ease-in-out' },
+      ).onfinish = () => ghost.remove()
+    }
+  }
+  function adult() {
+    $('library').innerHTML =
+      `<h2>Para a família</h2><strong>${n}. ${DATA[n - 1][0]}</strong><p>${m.h}</p><p><b>Para conversar</b><br>${games[n - 1].rounds[2].ask}</p><p>Peça à criança que mostre o que mudaria se tentasse outra opção. Depois, convide-a a explicar como conferiu o resultado.</p><p>As estrelas abrem três desafios. A lâmpada dá uma pista, a seta curva desfaz e o botão rosa recomeça o desafio. Ouvir lê a atividade em voz alta.</p><small>Simulação educativa com valores fictícios. </small>${btn('close', 'Voltar à atividade', 'primary')}`
+    $('library').showModal()
+  }
+  function run(str) {
+    if (busy) return
+    const [a, b, c] = str.split(':'),
+      i = +b,
+      j = +c
+    if (a === 'listen' && speaking) return silence()
+    silence()
+    if (a === 'map') return leave()
+    if (a === 'page') {
+      menu(i)
+      return $('trail')
+        .querySelector('[data-do="page:' + i + '"]')
+        .focus({ preventScroll: true })
+    }
+    if (a === 'enter') return transact(() => host.open(i))
+    if (a === 'level') {
+      if (demo) endDemo(true)
+      if (i === r || field) return
+      return transact(async () => {
+        await flush()
+        enter(n, i)
+      })
+    }
+    if (a === 'adult') {
+      if (demo) {
+        paused = true
+        paint()
+        showStep()
+      }
+      return adult()
+    }
+    if (a === 'close') return $('library').close()
+    if (
+      demo &&
+      ['listen', 'voice', 'prompt', 'adult', 'pauseDemo', 'demoPrev', 'demoNext'].includes(a)
+    ) {
+      paused = a === 'pauseDemo' ? !paused : true
+      if (a === 'demoPrev' || a === 'demoNext')
+        return jumpStep(Math.min(3, Math.max(0, stage + (a === 'demoPrev' ? -1 : 1))))
+      paint()
+      showStep()
+      if (a === 'pauseDemo') return
+      if (a === 'voice' || a === 'listen') return say(demoText())
+    }
+    if (a === 'listen') {
+      if (!$('trail').hidden)
+        return say(
+          'Escolha uma atividade no mapa. Cada uma tem três estrelas. Você pode começar por qualquer uma.',
+        )
+      return say(
+        phase === 'why'
+          ? [m.ask || 'Como você explicaria o resultado?', ...reasons()]
+          : phase === 'win'
+            ? [m.success, m.why]
+            : [
+                m.q,
+                m.goal,
+                ...(m.facts
+                  ? [...m.facts, ...m.ids.map((k) => m.rows[k][1] + '. ' + m.rows[k][2])]
+                  : (m.visual?.facts || m.visual?.items || m.visual?.goods || []).map((t) => t[1])),
+              ],
+      )
+    }
+    if (a === 'voice' || a === 'prompt')
+      return say(a === 'prompt' ? (phase === 'why' ? m.ask : m.q) : msg || m.q)
+    if (a === 'endDemo') return endDemo(true)
+    if (a === 'againDemo') {
+      endDemo(false)
+      return startDemo()
+    }
+    if (demo) return
+    if (a === 'demo') return startDemo()
+    if (a === 'next')
+      return count(n) < 3
+        ? enter(
+            n,
+            range3.find((l) => !won(n, l)),
+          )
+        : n === 44 || host.noNext
+          ? leave()
+          : transact(() => host.open(n + 1))
+    if (a === 'hint') {
+      host.onHint?.(r)
+      if (!field) save()
+      feedback(m.h, 'hinting')
+      return
+    }
+    if (a === 'restart') {
+      if (phase === 'win') return transact(() => host.restart())
+      reset()
+      $('play').scrollTop = 0
+      return
+    }
+    if (a === 'undo') {
+      if (phase === 'why') {
+        phase = 'work'
+        reason = -1
+      } else if (historyList.length) S = historyList.pop()
+      chosen = -1
+      msg = tone = ''
+      save()
+      paint()
+      return
+    }
+    if (a === 'selectCoin') return change(['pick', 9])
+    if (a === 'dropCoin') {
+      if (S[0] + S[1] < m.visual.total) {
+        chosen = -1
+        change(['inc', i, 1])
+      }
+      return
+    }
+    if (a === 'why') {
+      reason = i
+      msg = tone = ''
+      save()
+      paint()
+      return
+    }
+    if (a === 'check') return check()
+    change([a, i, j])
+  }
+  const live = document.createElement('div')
+  live.id = 'announce'
+  live.className = 'screenOnly'
+  live.setAttribute('aria-live', 'polite')
+  live.setAttribute('aria-atomic', 'true')
+  frame.append(live)
+  listen(root, 'click', (e) => {
+    const b = e.target.closest('button[data-do]')
+    if (b && !b.disabled) run(b.dataset.do)
+  })
+
+  let paused = false
+  const demoText = () => demoLines[m.kind][stage]
+  function startDemo() {
+    saved = {
+      S,
+      first,
+      phase,
+      historyList,
+      msg,
+      tone,
+      reason,
+      record,
+      chosen,
+      m,
+      scroll: $('play').scrollTop,
+    }
+    demo = true
+    stage = 0
+    paused = false
+    if (m.kind === 'pack' && n === 3)
+      m = {
+        ...m,
+        q: 'No exemplo, teste quanto custam dois produtos.',
+        example: [
+          ['flip', 2],
+          ['flip', 1],
+          ['flip', 2],
+        ],
+      }
+    if (m.kind === 'race')
+      m = { ...m, q: 'No exemplo, avance as duas contas e compare os ganhos.', init: [2] }
+    if (m.kind === 'date' && n === 29)
+      m = { ...m, q: 'No exemplo, acompanhe os dias depois do crédito.', init: [13] }
+    if (m.kind === 'audit')
+      m = {
+        ...m,
+        q: 'No exemplo, pratique marcar e desmarcar opções.',
+        visual: {
+          ...m.visual,
+          facts: [
+            ['book', 'Livro'],
+            ['pencil', 'Lápis'],
+            ['ball', 'Bola'],
+            ['kite', 'Pipa'],
+          ],
+        },
+      }
+    if (m.kind === 'pay')
+      m = {
+        ...m,
+        visual: { p: 6, a: 'bread', item: 'pão' },
+        q: 'No exemplo, o pão custa seis reais.',
+        calc: ([a, b, c]) => 'No caixa · ' + cash(a + 2 * b + 5 * c),
+      }
+    if (m.kind === 'link')
+      m = {
+        ...m,
+        q: 'Lia vai desenhar. Escolha o que ela precisa.',
+        ids: [1, 0],
+        rows: [
+          ['pencil', 'Lápis', 'Serve para escrever e desenhar.'],
+          ['ball', 'Bola', 'Serve para jogar.'],
+        ],
+        facts: ['Desenhar no papel.'],
+        init: [-1],
+        example: [
+          ['pick', 0],
+          ['place', 0],
+          ['place', 0],
+        ],
+      }
+    reset(false)
+    paint()
+    $('play').scrollTop = 0
+    showStep()
+  }
+  function jumpStep(i) {
+    clearTimeout(timer)
+    if (i === stage + 1) {
+      const act = m.example[stage]
+      stage++
+      change(act)
+    } else {
+      reset(false)
+      stage = 0
+      while (stage < i) change(m.example[stage++])
+      paint()
+    }
+    showStep()
+  }
+  function showStep() {
+    clearTimeout(timer)
+    if (!demo || stage === 3) return
+    const act = m.example[stage],
+      el = $('inside').querySelector('[data-do="' + act.join(':') + '"]')
+    el?.classList.add('pointer')
+    if (!paused)
+      timer = setTimeout(
+        () => {
+          if (demo && !paused) jumpStep(stage + 1)
+        },
+        stage === 0 ? 2600 : 3000,
+      )
+  }
+  function endDemo(redraw) {
+    clearTimeout(timer)
+    demo = false
+    ;({ S, first, phase, historyList, msg, tone, reason, record, chosen, m } = saved)
+    if (redraw) {
+      paint()
+      $('play').scrollTop = saved.scroll
+      $('play').querySelector('[data-do="demo"]')?.focus({ preventScroll: true })
+    }
+  }
+  function demoPanel() {
+    return `<div class="demoBox"><div class="demoProgress">${range(4)
+      .map((k) => '<i class="' + (k <= stage ? 'done' : '') + '"></i>')
+      .join(
+        '',
+      )}</div><h2>${demoText()}</h2><div class="move demoKeys">${btn('demoPrev', ico('ChevronLeft'), '', title('Passo anterior') + (!stage ? ' disabled' : ''))}${btn(stage === 3 ? 'againDemo' : 'pauseDemo', stage === 3 ? ico('RotateCcw') + ' Repetir' : paused ? ico('Play') + ' Seguir' : ico('Pause') + ' Pausar')}${btn('demoNext', ico('ChevronRight'), '', title('Próximo passo') + (stage === 3 ? ' disabled' : ''))}</div></div>`
+  }
+  listen(document, 'visibilitychange', () => {
+    if (document.hidden) {
+      silence()
+      if (demo) {
+        paused = true
+        paint()
+        showStep()
+      }
+    }
+  })
+
+  let drag = null
+  listen(root, 'pointerdown', (e) => {
+    const el = e.target.closest('.pick,.walletButton,.freeMoney')
+    if (!el || demo || phase !== 'work' || el.disabled || drag || !e.isPrimary) return
+    drag = { el, x: e.clientX, y: e.clientY, id: e.pointerId }
+  })
+  listen(root, 'pointermove', (e) => {
+    if (!drag || e.pointerId !== drag.id) return
+    if (!drag.ghost && Math.hypot(e.clientX - drag.x, e.clientY - drag.y) < 9) return
+    if (!drag.ghost) {
+      const g = document.createElement('div')
+      drag.ghost = g
+      g.className = 'ghost'
+      g.setAttribute('aria-hidden', 'true')
+      g.innerHTML = (drag.el.querySelector('.pic') || drag.el.firstElementChild).outerHTML
+      frame.append(g)
+    }
+    drag.ghost.style.left = e.clientX + 'px'
+    drag.ghost.style.top = e.clientY + 'px'
+  })
+  listen(root, 'pointerup', (e) => {
+    if (!drag || e.pointerId !== drag.id) return
+    const d = drag
+    drag = null
+    if (!d.ghost) return
+    d.ghost.remove()
+    if (!d.el.isConnected) return
+    const target = root.elementFromPoint(e.clientX, e.clientY)
+    if (d.el.classList.contains('freeMoney') && target?.closest('[data-zone]'))
+      run('dropCoin:' + target.closest('[data-zone]').dataset.zone)
+    else if (d.el.classList.contains('pick') && target?.closest('[data-do^="place:"]')) {
+      chosen = +d.el.dataset.do.split(':')[1]
+      run(target.closest('button').dataset.do)
+    } else if (d.el.classList.contains('walletButton') && target?.closest('.till'))
+      run(d.el.dataset.do)
+    else {
+      const prevent = (e) => {
+        e.stopImmediatePropagation()
+        e.preventDefault()
+      }
+      d.el.addEventListener('click', prevent, { once: true, capture: true })
+      setTimeout(() => d.el.removeEventListener('click', prevent, true), 250)
+    }
+  })
+  listen(window, 'blur', () => {
+    drag?.ghost?.remove()
+    drag = null
+  })
+  listen(root, 'pointercancel', () => {
+    drag?.ghost?.remove()
+    drag = null
+  })
+  listen(root, 'keydown', (e) => {
+    if (e.key === 'Escape' && !$('library').open && !$('play').hidden)
+      demo ? endDemo(true) : leave()
+  })
+
+  if (host.screen === 'map') {
+    menu()
+    if (host.warning)
+      notice('Não foi possível carregar todas as estrelas. Seu progresso continua salvo.')
+  } else enter(host.game, host.level)
+  return {
+    audio(active, failed) {
+      audioUI(active)
+      if (failed) notice('A voz não está disponível agora. Você pode continuar lendo.')
+    },
+    destroy() {
+      life.abort()
+      clearTimeout(timer)
+      clearTimeout(delay)
+      if (dirty) void flush().catch(() => {})
+      host.stop()
+      root.replaceChildren()
+    },
+  }
+}
