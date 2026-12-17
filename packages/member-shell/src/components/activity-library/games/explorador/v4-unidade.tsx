@@ -252,9 +252,7 @@ function FitaR1({
       : { y: k === 'fita' ? 72 : k === 'p' ? 148 : 232, h: k === 'fita' ? 56 : 64 }
   const caixa = (k: 'fita' | 'p' | 'g', inicio: number, tam: number) => {
     const f = faixa(k)
-    return f.x !== undefined
-      ? em(f.x, o + inicio * u, f.w, tam * u)
-      : em(o + inicio * u, f.y, tam * u, f.h)
+    return 'x' in f ? em(f.x, o + inicio * u, f.w, tam * u) : em(o + inicio * u, f.y, tam * u, f.h)
   }
   const verP = e1 ? medP : play.resposta === unidadeLonge(config)
   const verG = e1 ? medG : true
