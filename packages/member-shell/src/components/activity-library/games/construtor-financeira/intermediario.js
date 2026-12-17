@@ -246,6 +246,7 @@ export const extraStyles = `.swapline,.offerline,.pocket,.swapline>div,.timeline
  .labCards button{padding:10px 3px;font-size:15px!important}.labCards button img.pic{height:55px}.hours{gap:4px}.hours span{font-size:15px}.hours small{font-size:11px}.hours .current{outline-width:3px}.tableSim{padding:9px 6px;font-size:15px}.indexList img.pic{width:min(9vw,55px);height:44px}.monthsGrid .blocks{gap:2px}.monthsGrid .blocks i{font-size:11px;height:20px;border-radius:4px}.transfers button{font-size:15px!important;padding:7px;gap:2px}.transfers svg{width:18px}.funds .boxy{min-height:190px}.blocks i{height:48px}
  #play .bottom{gap:7px}#play .bottom button:not(#check){width:44px;min-width:0;height:46px}#play .bottom #check{padding-inline:5px}#play .bottom #check.passed{font-size:16px}
 }
+@media(max-width:420px){.offerline button{flex-direction:column;min-width:0;padding-inline:2px}.offerline img.pic{width:28px;height:28px}}
 @media(max-width:370px){#play .bottom #check svg{display:none}#play .bottom button:not(#check){width:40px}.hours small{font-size:10px}.tableSim{font-size:14px}.blocks i{height:38px}.transfers button{font-size:13px!important}.labCards button{font-size:14px!important}}
 @media(max-height:790px){.calendarBox:has(.monthsGrid){gap:8px}.monthsGrid .blocks i{height:22px}.flowAccounts .boxy .pic{height:70px}}
 @media(prefers-reduced-motion:no-preference){.monthsGrid i.on,.blocks .on,.labCards .active .pic,.tableSim button.active+span,.indexList img{animation:pop .26s ease-out}}
