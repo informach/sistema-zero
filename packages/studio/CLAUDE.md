@@ -1,5 +1,27 @@
 # @sistemazero/studio
 
+## Tirar um cenário do palco da Cena Viva (17/12/2026)
+
+Pedido dela: só dava para tirar personagem. Decisão: qualquer cenário (pronto ou trazido do Pinta)
+sai da fileira Cenários, com Desfazer; o desenho continua nos materiais do jogo.
+- **Dado**: `CenaStageData.fora?` / `CenaStage.fora?` (`stage.ts`): nomes válidos, sem repetir,
+  nunca o `inicio`, teto `CENA_MAX_HIDDEN_SCENES`; a chave some vazia. Viaja no esquema da IR
+  (`ir.ts`) e no código (`fora: ["…"]`, só com a lista; o leitor da Ponte a aceita como chave
+  opcional, e lista vazia/repetida/com o começo deixa a cena como código avançado). O motor não lê.
+  Projetos sem a lista geram o MESMO código.
+- **Pedidos** (só da fila `uiStore.cenaArrumacao`, nunca do iframe): `tirarCenario {cena, inicio?}`
+  (o do começo só sai com outro no lugar; `hideCenaScene`) e `porCenario {cena}` (volta já como o
+  do começo; `showCenaScene`). Escolher como começo um tirado (`inicio`, inclusive pela gaveta do
+  Pinta) também o devolve. Gravados com `{undoable: true}`: um Desfazer.
+- **Tela** (`CenaArrumacao.tsx`, `.sz-cena-scene*`): o cenário do começo tem a lixeira no canto
+  ("Tirar o cenário <nome>"), só para quem edita e só com outro à vista. O + dos Cenários, com algum
+  tirado, abre a bandeja "Qual cenário" (os tirados e o Trazer do Pinta); sem tirados, o de antes.
+- **Menu de cenário dos blocos** (`blocks.ts`): esconde os tirados, menos o valor do próprio bloco
+  (`ActorPickerContext.current`, passado pelo `FieldActorPicker`; sem ele o valor fora da lista
+  viraria "quem?").
+- Testes: `CenaArrumacao.test.tsx` ("tirar um cenário"), `__tests__/arrumacao.test.ts` (pedidos e
+  Desfazer), `__tests__/codec.test.ts` (Ponte com `fora`) e `__tests__/sceneAssets.test.ts`.
+
 ## Contato só no corpo: a caixa de contato dos modelos 3D (17/12/2026)
 
 Plano "Pinta e Molda do Inventor", seção 3. O Molda do Inventor marca peças sem contato (a

@@ -231,6 +231,66 @@ describe('blocos → IR → código → IR', () => {
   })
 })
 
+describe('Ponte: os cenários tirados da fileira (`fora`, 17/12/2026)', () => {
+  test('blocos → código → blocos preserva a lista; sem ela, o código é o de antes', () => {
+    const workspace = editorWorkspace()
+    const reopened = editorWorkspace()
+    const plain = editorWorkspace()
+    try {
+      const data = {
+        palco: '2d',
+        inicio: 'pronta:praia',
+        casas: [{ quem: 'pronta:gato', coluna: 5, linha: 0 }],
+      }
+      setExtensionWorkspaceData(workspace, CENA_STAGE_DATA_KEY, {
+        ...data,
+        fora: ['pronta:noite', 'pronta:lagoa'],
+      })
+      stack(workspace, 'sz_frame_cv_comecar', { QUEM: 'pronta:gato' })
+      const code = compileStatements([sceneOf(workspace)], 0)
+      expect(code).toContain('fora: ["pronta:noite", "pronta:lagoa"],')
+      const back = parseJS(code)
+      expect(JSON.stringify(back)).not.toContain('rawJS')
+      expect(compileStatements(back, 0)).toBe(code)
+      const ir = SZIRV2Schema.parse(
+        normalizeSZIR({ html: [], css: [], js: back, extensions: [{ extensionId: 'cena-viva' }] }),
+      )
+      Blockly.serialization.workspaces.load(buildWorkspaceStateFromIR(ir), reopened)
+      const saved = Blockly.serialization.workspaces.save(reopened) as Record<string, unknown>
+      expect((saved[CENA_STAGE_DATA_KEY] as { fora?: string[] }).fora).toEqual([
+        'pronta:noite',
+        'pronta:lagoa',
+      ])
+
+      setExtensionWorkspaceData(plain, CENA_STAGE_DATA_KEY, data)
+      stack(plain, 'sz_frame_cv_comecar', { QUEM: 'pronta:gato' })
+      expect(compileStatements([sceneOf(plain)], 0)).not.toContain('fora')
+    } finally {
+      workspace.dispose()
+      reopened.dispose()
+      plain.dispose()
+    }
+  })
+
+  test('uma lista torta deixa a cena como código avançado', () => {
+    const scene = (fora: string) =>
+      JSON.stringify(
+        parseJS(
+          `SZCenaViva.cena({ palco: "2d", inicio: "pronta:praia", fora: ${fora}, elenco: [], roteiros: [] });`,
+        ),
+      )
+    expect(scene('["pronta:noite"]')).toContain('"cv:scene"')
+    for (const fora of [
+      '[]',
+      '["pronta:praia"]',
+      '["pronta:noite", "pronta:noite"]',
+      '[x]',
+      '"pronta:noite"',
+    ])
+      expect(scene(fora), fora).not.toContain('"cv:scene"')
+  })
+})
+
 describe('Ponte: quem entrou sozinho no palco (`auto`)', () => {
   /** O gato foi posto pela criança na casa (5, 0); o peixe só é citado pelo "ir até". */
   function sceneWithChosenAndAuto(workspace: Blockly.Workspace) {

@@ -10,7 +10,14 @@ import { CENA_STAGE_DATA_KEY } from '../areas'
 import { cenaActorUsage, cenaStageOf } from '../arrumacao'
 import { cenaVivaBlocks } from '../blocks'
 import { CENA_MAX_CAST, firstFreeCenaCell } from '../stage'
-import { placeCenaActor, readCenaArrumacaoRequest, removeCenaActor } from '../stageRequests'
+import {
+  applyCenaStageRequest,
+  hideCenaScene,
+  placeCenaActor,
+  readCenaArrumacaoRequest,
+  removeCenaActor,
+  showCenaScene,
+} from '../stageRequests'
 import {
   applyCenaArrumacaoToWorkspace,
   applyCenaStageRequestToWorkspace,
@@ -185,6 +192,89 @@ describe('pôr e tirar personagem (painel do Estúdio)', () => {
       expect(extensionWorkspaceData(readOnly, CENA_STAGE_DATA_KEY)).toBeUndefined()
     } finally {
       readOnly.dispose()
+    }
+  })
+})
+
+describe('tirar e pôr cenário (painel do Estúdio, 17/12/2026)', () => {
+  test('o pedido só aceita um cenário válido, e o novo começo diferente dele', () => {
+    expect(readCenaArrumacaoRequest({ acao: 'tirarCenario', cena: 'pronta:noite' })).toEqual({
+      acao: 'tirarCenario',
+      cena: 'pronta:noite',
+    })
+    expect(
+      readCenaArrumacaoRequest({
+        acao: 'tirarCenario',
+        cena: 'pronta:praia',
+        inicio: 'pronta:noite',
+      }),
+    ).toEqual({ acao: 'tirarCenario', cena: 'pronta:praia', inicio: 'pronta:noite' })
+    expect(
+      readCenaArrumacaoRequest({
+        acao: 'tirarCenario',
+        cena: 'pronta:praia',
+        inicio: 'pronta:praia',
+      }),
+    ).toBeNull()
+    expect(readCenaArrumacaoRequest({ acao: 'tirarCenario', cena: '<b>' })).toBeNull()
+    expect(readCenaArrumacaoRequest({ acao: 'porCenario', cena: 'pronta:noite' })).toEqual({
+      acao: 'porCenario',
+      cena: 'pronta:noite',
+    })
+  })
+
+  test('tirar: o cenário vai para o fora; o do começo só sai com outro no lugar', () => {
+    expect(hideCenaScene(STAGE, 'pronta:noite').fora).toEqual(['pronta:noite'])
+    // Sem substituto, o do começo fica.
+    expect(hideCenaScene(STAGE, 'pronta:praia').inicio).toBe('pronta:praia')
+    expect(hideCenaScene(STAGE, 'pronta:praia').fora).toBeUndefined()
+    const trocado = hideCenaScene(STAGE, 'pronta:praia', 'pronta:lagoa')
+    expect(trocado.inicio).toBe('pronta:lagoa')
+    expect(trocado.fora).toEqual(['pronta:praia'])
+    // O novo começo não pode ser um tirado.
+    const comNoite = hideCenaScene(STAGE, 'pronta:noite')
+    expect(hideCenaScene(comNoite, 'pronta:praia', 'pronta:noite')).toEqual(comNoite)
+  })
+
+  test('pôr de volta e escolher como começo tiram do fora', () => {
+    const fora = hideCenaScene(STAGE, 'pronta:noite')
+    const volta = showCenaScene(fora, 'pronta:noite')
+    expect(volta.inicio).toBe('pronta:noite')
+    expect(volta.fora).toBeUndefined()
+    const inicio = applyCenaStageRequest(fora, { acao: 'inicio', cena: 'pronta:noite' })
+    expect(inicio.inicio).toBe('pronta:noite')
+    expect(inicio.fora).toBeUndefined()
+  })
+
+  test('no workspace: tirar o cenário do começo é um gesto; um Desfazer volta', async () => {
+    const workspace = new Blockly.Workspace()
+    try {
+      Blockly.Events.disable()
+      setExtensionWorkspaceData(workspace, CENA_STAGE_DATA_KEY, STAGE)
+      Blockly.Events.enable()
+      await tick()
+      workspace.clearUndo()
+      applyCenaArrumacaoToWorkspace(workspace, {
+        acao: 'tirarCenario',
+        cena: 'pronta:praia',
+        inicio: 'pronta:floresta',
+      })
+      await tick()
+      const depois = extensionWorkspaceData(workspace, CENA_STAGE_DATA_KEY) as {
+        inicio: string
+        fora?: string[]
+      }
+      expect(depois.inicio).toBe('pronta:floresta')
+      expect(depois.fora).toEqual(['pronta:praia'])
+      workspace.undo(false)
+      await tick()
+      expect(extensionWorkspaceData(workspace, CENA_STAGE_DATA_KEY)).toEqual(STAGE)
+      applyCenaArrumacaoToWorkspace(workspace, { acao: 'porCenario', cena: 'pronta:praia' })
+      await tick()
+      // Já estava à vista e era o começo: nada muda, nada entra no desfazer.
+      expect(extensionWorkspaceData(workspace, CENA_STAGE_DATA_KEY)).toEqual(STAGE)
+    } finally {
+      workspace.dispose()
     }
   })
 })

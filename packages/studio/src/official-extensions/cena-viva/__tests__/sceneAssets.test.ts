@@ -1,8 +1,18 @@
-import { describe, expect, it } from 'bun:test'
+import { beforeAll, describe, expect, it } from 'bun:test'
+import * as Blockly from 'blockly/core'
+import { registerExtensionBlocks } from '../../../blockly/blocks'
+import { setExtensionWorkspaceData } from '../../../blockly/extensionWorkspaceData'
 import { actorPickerOptions } from '../../../blockly/fields/actorPickerSources'
+import { ensureBlocklyInitialized } from '../../../blockly/setup'
 import type { ProjectAsset } from '../../../core/projectAssets'
+import { CENA_STAGE_DATA_KEY } from '../areas'
 import { isCenaSceneAsset } from '../assetPicture'
-import { CENA_ACTOR_SOURCE, CENA_SCENE_SOURCE } from '../blocks'
+import { CENA_ACTOR_SOURCE, CENA_SCENE_SOURCE, cenaVivaBlocks } from '../blocks'
+
+beforeAll(() => {
+  ensureBlocklyInitialized()
+  registerExtensionBlocks(cenaVivaBlocks)
+})
 
 const PNG = 'data:image/png;base64,AAAA'
 const image = (name: string, extra: Partial<ProjectAsset> = {}): ProjectAsset => ({
@@ -48,5 +58,32 @@ describe('cenários do projeto nos menus dos blocos', () => {
     expect(actors).toContain('heroi')
     expect(actors).not.toContain('castelo')
     expect(actors).not.toContain('mapa')
+  })
+})
+
+/** O cenário tirado da fileira do palco (17/12/2026) sai do menu dos blocos, menos onde já está. */
+describe('cenários tirados da fileira', () => {
+  it('somem do menu de cenário; o bloco que já usa um deles o mantém', () => {
+    const workspace = new Blockly.Workspace()
+    try {
+      setExtensionWorkspaceData(workspace, CENA_STAGE_DATA_KEY, {
+        palco: '2d',
+        inicio: 'pronta:praia',
+        casas: [],
+        fora: ['pronta:noite', 'castelo'],
+      })
+      const assets = [image('castelo', { background: true }), image('lua', { background: true })]
+      const menu = (current?: string) =>
+        actorPickerOptions(CENA_SCENE_SOURCE, {
+          workspace,
+          assets,
+          ...(current ? { current } : {}),
+        }).map((option) => option.value)
+      expect(menu()).toEqual(['pronta:praia', 'pronta:floresta', 'pronta:lagoa', 'lua'])
+      expect(menu('pronta:noite')).toContain('pronta:noite')
+      expect(menu('pronta:noite')).not.toContain('castelo')
+    } finally {
+      workspace.dispose()
+    }
   })
 })

@@ -108,6 +108,8 @@ export function CenaArrumacao(): JSX.Element | null {
   const [, setThumbTick] = useState(0)
   useEffect(() => miniaturasDosModelos.aoFicarPronta(() => setThumbTick((tick) => tick + 1)), [])
   const [trayOpen, setTrayOpen] = useState(false)
+  // O + dos Cenários com algum cenário tirado (17/12/2026): a bandeja dos tirados e o trazer.
+  const [sceneTrayOpen, setSceneTrayOpen] = useState(false)
   const [asking, setAsking] = useState<string | null>(null)
   // O + dos Cenários: os cenários de antes de abrir o Pinta. O que aparecer de novo vira o cenário
   // do começo; fechar a janela sem trazer nada desiste (`opened`: a janela já abriu uma vez).
@@ -170,6 +172,11 @@ export function CenaArrumacao(): JSX.Element | null {
   const jeito = config.faisca ? 'faisca' : config.explorador ? 'explorador' : null
   const comGaveta = jeito !== null && (table ? molda !== null : pinta !== null)
   const chosenFigure = chosen ? figureOf(chosen, assets) : null
+  // Os cenários tirados da fileira (17/12/2026) saem dela e voltam pela bandeja do +.
+  const fora = stage.fora ?? []
+  const scenes = sceneFigures(assets)
+  const visibleScenes = scenes.filter((figure) => !fora.includes(figure.value))
+  const hiddenScenes = scenes.filter((figure) => fora.includes(figure.value))
 
   const pushStage = (request: unknown) =>
     ui.setState((state) => ({
@@ -220,7 +227,24 @@ export function CenaArrumacao(): JSX.Element | null {
         : { showAssets: true, assetsTab: 'images', libraryImportPending: 'pinta' },
     )
   }
+  /** Tira o cenário da fileira; o do começo passa ao primeiro que sobrou. Nunca o último. */
+  const removeScene = (figure: Figure) => {
+    const next = visibleScenes.find((other) => other.value !== figure.value)
+    if (readOnly || !next) return
+    say(`${figure.label} saiu dos cenários. Para voltar, toque em Desfazer.`, figure.value)
+    pushArrumacao({
+      acao: 'tirarCenario',
+      cena: figure.value,
+      ...(figure.value === stage.inicio ? { inicio: next.value } : {}),
+    })
+  }
+  const restoreScene = (figure: Figure) => {
+    setSceneTrayOpen(false)
+    say(figure.label, figure.value)
+    pushArrumacao({ acao: 'porCenario', cena: figure.value })
+  }
   const bringScene = () => {
+    setSceneTrayOpen(false)
     if (comGaveta) {
       setGaveta('cenarios')
       return
@@ -264,6 +288,7 @@ export function CenaArrumacao(): JSX.Element | null {
                 disabled={full}
                 onClick={() => {
                   say(trayOpen ? 'Fechar' : 'Quem vai entrar?')
+                  setSceneTrayOpen(false)
                   setTrayOpen((open) => !open)
                 }}
               >
@@ -303,34 +328,82 @@ export function CenaArrumacao(): JSX.Element | null {
           <div className="sz-cena-row sz-cena-row--cenas">
             <RowHead label="Cenários" />
             <div className="sz-cena-row__items">
-              {sceneFigures(assets).map((figure) => (
-                <Thumb
-                  key={figure.value}
-                  figure={figure}
-                  pressed={figure.value === stage.inicio}
-                  words={words}
-                  wide
-                  disabled={readOnly}
-                  onPress={() => {
-                    say(figure.label, figure.value)
-                    if (figure.value !== stage.inicio)
-                      pushStage({ acao: 'inicio', cena: figure.value })
-                  }}
-                />
+              {visibleScenes.map((figure) => (
+                <span key={figure.value} className="sz-cena-scene">
+                  <Thumb
+                    figure={figure}
+                    pressed={figure.value === stage.inicio}
+                    words={words}
+                    wide
+                    disabled={readOnly}
+                    onPress={() => {
+                      say(figure.label, figure.value)
+                      if (figure.value !== stage.inicio)
+                        pushStage({ acao: 'inicio', cena: figure.value })
+                    }}
+                  />
+                  {!readOnly && figure.value === stage.inicio && visibleScenes.length > 1 ? (
+                    <button
+                      type="button"
+                      className="sz-cena-scene__out"
+                      aria-label={`Tirar o cenário ${figure.label}`}
+                      data-sz-cena-tirar-cenario={figure.value}
+                      onClick={() => removeScene(figure)}
+                    >
+                      <TrashIcon />
+                    </button>
+                  ) : null}
+                </span>
               ))}
               {!readOnly ? (
                 <button
                   type="button"
-                  className="sz-cena-thumb sz-cena-thumb--add sz-cena-thumb--wide"
+                  className={cn(
+                    'sz-cena-thumb sz-cena-thumb--add sz-cena-thumb--wide',
+                    sceneTrayOpen && 'is-open',
+                  )}
                   aria-label="Trazer um cenário"
+                  {...(hiddenScenes.length > 0 ? { 'aria-expanded': sceneTrayOpen } : {})}
                   data-sz-cena-trazer-cenario=""
-                  onClick={bringScene}
+                  onClick={() => {
+                    if (hiddenScenes.length === 0) {
+                      bringScene()
+                      return
+                    }
+                    say(sceneTrayOpen ? 'Fechar' : 'Qual cenário?')
+                    setTrayOpen(false)
+                    setSceneTrayOpen((open) => !open)
+                  }}
                 >
                   <PlusIcon />
                 </button>
               ) : null}
             </div>
           </div>
+        ) : null}
+        {!table && sceneTrayOpen && !readOnly && hiddenScenes.length > 0 ? (
+          <fieldset className="sz-cena-tray" aria-label="Qual cenário">
+            {hiddenScenes.map((figure) => (
+              <Thumb
+                key={figure.value}
+                figure={figure}
+                words={words}
+                wide
+                onPress={() => restoreScene(figure)}
+              />
+            ))}
+            <button
+              type="button"
+              className="sz-cena-thumb sz-cena-thumb--bring sz-cena-thumb--wide"
+              aria-label={comGaveta ? 'Trazer do Pinta' : 'Trazer um cenário do Pinta'}
+              onClick={bringScene}
+            >
+              <span aria-hidden="true" className="text-3xl">
+                🎨
+              </span>
+              {words ? <span className="sz-cena-thumb__word">Pinta</span> : null}
+            </button>
+          </fieldset>
         ) : null}
       </div>
       {chosenFigure ? (

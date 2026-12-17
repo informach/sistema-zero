@@ -148,9 +148,11 @@ export class FieldActorPicker extends Blockly.FieldDropdown {
     const own = this.getSourceBlock()?.workspace as unknown as ActorWorkspace | undefined
     // Na paleta, o bloco mora no workspace da gaveta: a fonte lê o do projeto (o principal).
     const workspace = own?.targetWorkspace ?? own
+    const current = this.incoming ?? this.getValue()
     return actorPickerOptions(this.actorSource, {
       workspace,
       assets: workspace?.__szAssets?.() ?? [],
+      ...(typeof current === 'string' ? { current } : {}),
     })
   }
 

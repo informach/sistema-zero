@@ -58,10 +58,20 @@ function usesTableStage(workspace: unknown): boolean {
   const data = extensionWorkspaceData(workspace, CENA_STAGE_DATA_KEY)
   return Boolean(data && typeof data === 'object' && (data as { palco?: unknown }).palco === '3d')
 }
-registerActorPickerSource(CENA_SCENE_SOURCE, ({ assets }) => [
-  ...readyOptions('scene'),
-  ...assets.filter(isCenaSceneAsset).map(assetOption),
-])
+/** Os cenários tirados da fileira do palco (17/12/2026), lidos dos dados do palco no workspace. */
+function hiddenScenes(workspace: unknown): readonly string[] {
+  if (typeof workspace !== 'object' || workspace === null) return []
+  const data = extensionWorkspaceData(workspace, CENA_STAGE_DATA_KEY)
+  const fora = data && typeof data === 'object' ? (data as { fora?: unknown }).fora : undefined
+  return Array.isArray(fora) ? fora.filter((item): item is string => typeof item === 'string') : []
+}
+/** Os cenários: os prontos e os do projeto, menos os tirados da fileira (o do bloco fica). */
+registerActorPickerSource(CENA_SCENE_SOURCE, ({ assets, workspace, current }) => {
+  const fora = hiddenScenes(workspace)
+  return [...readyOptions('scene'), ...assets.filter(isCenaSceneAsset).map(assetOption)].filter(
+    (option) => option.value === current || !fora.includes(option.value),
+  )
+})
 /** O valor da opção "gravar uma fala" (uma ação: nunca fica gravado no bloco). */
 export const CENA_RECORD_NEW_VALUE = 'fala-nova'
 

@@ -92,7 +92,8 @@ export function applyCenaStageRequest(raw: unknown, request: CenaStageRequest): 
     case 'escolhido':
       return onStage(request.quem) ? { ...data, escolhido: request.quem } : data
     case 'inicio':
-      return { ...data, inicio: request.cena }
+      // Escolher como começo um cenário tirado o devolve à fileira (o `fora` nunca tem o começo).
+      return normalizeCenaStageData({ ...data, inicio: request.cena })
     default:
       return data
   }
@@ -131,13 +132,50 @@ export function readCenaRunningLines(
 export type CenaArrumacaoRequest =
   | { acao: 'colocar'; quem: string }
   | { acao: 'tirar'; quem: string }
+  /**
+   * Tira o cenário da fileira (17/12/2026). Tirando o do começo, `inicio` diz qual passa a ser
+   * (o painel escolhe o primeiro que sobrou à vista); sem ele, o do começo não sai.
+   */
+  | { acao: 'tirarCenario'; cena: string; inicio?: string }
+  /** Devolve um cenário tirado à fileira, já como o do começo (como o + faz com um novo). */
+  | { acao: 'porCenario'; cena: string }
 
 export function readCenaArrumacaoRequest(value: unknown): CenaArrumacaoRequest | null {
   if (!value || typeof value !== 'object') return null
   const data = value as Record<string, unknown>
   if ((data.acao === 'colocar' || data.acao === 'tirar') && isCenaName(data.quem))
     return { acao: data.acao, quem: data.quem }
+  if (data.acao === 'porCenario' && isCenaName(data.cena))
+    return { acao: 'porCenario', cena: data.cena }
+  if (data.acao === 'tirarCenario' && isCenaName(data.cena)) {
+    if (data.inicio === undefined) return { acao: 'tirarCenario', cena: data.cena }
+    return isCenaName(data.inicio) && data.inicio !== data.cena
+      ? { acao: 'tirarCenario', cena: data.cena, inicio: data.inicio }
+      : null
+  }
   return null
+}
+
+/**
+ * Tira o cenário da fileira. O do começo só sai com outro para o seu lugar (`inicio`), que não
+ * pode ser um tirado. Já tirado, ou o do começo sem substituto: nada muda.
+ */
+export function hideCenaScene(raw: unknown, cena: string, inicio?: string): CenaStageData {
+  const data = normalizeCenaStageData(raw)
+  const fora = data.fora ?? []
+  if (fora.includes(cena)) return data
+  if (data.inicio === cena && (!inicio || inicio === cena || fora.includes(inicio))) return data
+  return normalizeCenaStageData({
+    ...data,
+    inicio: data.inicio === cena ? inicio : data.inicio,
+    fora: [...fora, cena],
+  })
+}
+
+/** Devolve o cenário tirado à fileira, como o cenário do começo. */
+export function showCenaScene(raw: unknown, cena: string): CenaStageData {
+  const data = normalizeCenaStageData(raw)
+  return normalizeCenaStageData({ ...data, inicio: cena })
 }
 
 /**

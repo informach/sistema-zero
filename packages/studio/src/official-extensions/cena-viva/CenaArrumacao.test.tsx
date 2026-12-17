@@ -34,15 +34,17 @@ function palco({
   cena = true,
   observer = false,
   faisca = true,
+  stage = {},
 }: {
   cena?: boolean
   observer?: boolean
   faisca?: boolean
+  stage?: Record<string, unknown>
 } = {}) {
   const stores = createStudioStores({ persistence: 'none' })
   const project = {
     ...createEmptyProject(ID, 'Meu palco'),
-    blocksState: BLOCKS,
+    blocksState: { ...BLOCKS, szCenaViva: { ...BLOCKS.szCenaViva, ...stage } },
     installedExtensions: cena ? [{ id: 'cena-viva', version: '0.2.0' }] : [],
   }
   stores.project.setState({
@@ -236,5 +238,49 @@ describe('a arrumação da Cena Viva no Estúdio (L2)', () => {
     palco({ faisca: true })
     const gato2 = await screen.findByRole('button', { name: 'gato' })
     expect(gato2.querySelector('.sz-cena-thumb__word') === null).toBe(true)
+  })
+
+  describe('tirar um cenário (17/12/2026)', () => {
+    it('só o cenário do começo tem a lixeira; tirar passa o começo ao primeiro que sobrou', async () => {
+      const stores = palco()
+      const lixeira = await screen.findByRole('button', { name: 'Tirar o cenário praia' })
+      expect(screen.queryByRole('button', { name: 'Tirar o cenário floresta' }) === null).toBe(true)
+      fireEvent.click(lixeira)
+      expect(stores.ui.getState().cenaArrumacao).toEqual([
+        {
+          projectId: ID,
+          request: { acao: 'tirarCenario', cena: 'pronta:praia', inicio: 'pronta:floresta' },
+        },
+      ])
+    })
+
+    it('o tirado sai da fileira e o + abre a bandeja que o devolve', async () => {
+      const stores = palco({ stage: { fora: ['pronta:noite'] } })
+      await screen.findByRole('button', { name: 'Tirar o cenário praia' })
+      const fileira = document.querySelector('.sz-cena-row--cenas') as HTMLElement
+      expect(fileira.querySelector('[aria-label="noite"]') === null).toBe(true)
+      expect(fileira.querySelector('[aria-label="floresta"]') !== null).toBe(true)
+      const mais = screen.getByRole('button', { name: 'Trazer um cenário' })
+      expect(mais.getAttribute('aria-expanded')).toBe('false')
+      fireEvent.click(mais)
+      const bandeja = screen.getByRole('group', { name: 'Qual cenário' })
+      fireEvent.click(bandeja.querySelector('[aria-label="noite"]') as Element)
+      expect(stores.ui.getState().cenaArrumacao).toEqual([
+        { projectId: ID, request: { acao: 'porCenario', cena: 'pronta:noite' } },
+      ])
+      expect(screen.queryByRole('group', { name: 'Qual cenário' }) === null).toBe(true)
+    })
+
+    it('o último cenário à vista não tem lixeira', async () => {
+      palco({ stage: { fora: ['pronta:floresta', 'pronta:noite', 'pronta:lagoa'] } })
+      await screen.findByRole('button', { name: 'praia' })
+      expect(screen.queryByRole('button', { name: 'Tirar o cenário praia' }) === null).toBe(true)
+    })
+
+    it('quem só assiste não tira cenário', async () => {
+      palco({ observer: true })
+      await screen.findByRole('button', { name: 'praia' })
+      expect(screen.queryByRole('button', { name: 'Tirar o cenário praia' }) === null).toBe(true)
+    })
   })
 })

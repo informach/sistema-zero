@@ -8,7 +8,13 @@ import {
   cenaHatArgParts,
   isCenaName,
 } from './catalog'
-import { CENA_COLUMNS, CENA_MAX_CAST, CENA_ROWS, type CenaStage } from './stage'
+import {
+  CENA_COLUMNS,
+  CENA_MAX_CAST,
+  CENA_MAX_HIDDEN_SCENES,
+  CENA_ROWS,
+  type CenaStage,
+} from './stage'
 
 /**
  * IR da Cena Viva em UM membro da união `JSStatement` (`CenaStatement`, dois tipos): a cena
@@ -117,6 +123,8 @@ export function cenaStatementSchemas(statement: z.ZodType<JSStatement>) {
     palco: z.enum(['2d', '3d']),
     inicio: name,
     escolhido: name.optional(),
+    // Os cenários tirados da fileira (17/12/2026): sem isto no esquema, o `z.object` os apagava.
+    fora: z.array(name).max(CENA_MAX_HIDDEN_SCENES).optional(),
     elenco: z
       .array(member)
       .max(CENA_MAX_CAST)
