@@ -19,7 +19,10 @@
 - `INVENTOR_FORMATO = { grava: false }` (`named-versions.ts`): o passo A. Com `grava`, o personagem e
   o cenário vetoriais declaram `PINTA_INVENTOR_VECTOR_WRITE_FORMAT_VERSION` (3) à nuvem
   (`pintaWriteFormatVersion`), o Molda grava o `formatVersion` 4 e as telas do Inventor ligam. O
-  passo B é um commit que só troca para `true`, depois de A verificado.
+  passo B é um commit que só troca para `true`, depois de A verificado. Na staging os dois passos
+  subiram juntos em 17/12/2026 (como o Construtor); na produção, primeiro o deploy com `false`,
+  depois o commit que só troca para `true`. Os testes que medem o Construtor sozinho desligam o
+  `grava` do Inventor e restauram depois.
 - Testes: `src/creations/inventor-work.test.ts` e o caso do Inventor em `pinta-format.test.ts`.
 
 ## Versões nomeadas e o formato do Construtor (17/12/2026, Pinta e Molda do Construtor)

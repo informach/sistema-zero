@@ -1,4 +1,4 @@
-import { afterEach, expect, test } from 'bun:test'
+import { afterEach, beforeEach, expect, test } from 'bun:test'
 import { CONSTRUTOR_FORMATO, INVENTOR_FORMATO } from './named-versions'
 import {
   isPintaConstrutorVectorKind,
@@ -15,8 +15,14 @@ import {
 } from './pinta-format'
 
 const publicado = CONSTRUTOR_FORMATO.grava
+const inventorPublicado = INVENTOR_FORMATO.grava
+// Os casos do Construtor medem o formato dele sozinho: o do Inventor fica no passo A.
+beforeEach(() => {
+  INVENTOR_FORMATO.grava = false
+})
 afterEach(() => {
   CONSTRUTOR_FORMATO.grava = publicado
+  INVENTOR_FORMATO.grava = inventorPublicado
 })
 
 test('o piso das dependências preserva formatos futuros e separa a capacidade de leitura da escrita do item', () => {

@@ -1,4 +1,5 @@
-import { beforeEach, expect, test } from 'bun:test'
+import { afterEach, beforeEach, expect, test } from 'bun:test'
+import { INVENTOR_FORMATO } from '@sistemazero/core/creations/named-versions'
 import { creatorPedagogicalPresentation } from '@sistemazero/core/creator-tools'
 import { CreatorPresentationProvider } from '@sistemazero/ui/creator-presentation'
 import { fireEvent, render, screen, waitFor, within } from '@testing-library/react'
@@ -12,6 +13,16 @@ import type { MapLevel } from './mapTools/mapLevels'
 import { MapLevelSelect } from './TilemapPanels'
 
 beforeEach(clearIdbMock)
+
+// Os testes do vetor na caixa comum usam o Inventor do passo A (sem a tela própria dele); com o
+// passo B, o vetor do Inventor abre no editor da faixa (`inventorEditorUi.test.tsx`).
+const inventorPublicado = INVENTOR_FORMATO.grava
+beforeEach(() => {
+  INVENTOR_FORMATO.grava = false
+})
+afterEach(() => {
+  INVENTOR_FORMATO.grava = inventorPublicado
+})
 
 test('mapa adapta a faixa automaticamente e conserva a expansão durante a edição', () => {
   function MapOptions({ band }: { band: 'faisca' | 'inventor' }) {

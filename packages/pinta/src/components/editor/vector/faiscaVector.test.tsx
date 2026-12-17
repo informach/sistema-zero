@@ -1,4 +1,5 @@
-import { beforeEach, expect, test } from 'bun:test'
+import { afterEach, beforeEach, expect, test } from 'bun:test'
+import { INVENTOR_FORMATO } from '@sistemazero/core/creations/named-versions'
 import { creatorPedagogicalPresentation } from '@sistemazero/core/creator-tools'
 import { fireEvent, render, screen, waitFor, within } from '@testing-library/react'
 import { COPY } from '../../../core/copy'
@@ -11,6 +12,16 @@ import { PintaApp } from '../../PintaApp'
 import { TOOLS, vectorToolsForBand } from './vectorTools'
 
 beforeEach(clearIdbMock)
+
+// Os testes do vetor na caixa comum usam o Inventor do passo A (sem a tela própria dele); com o
+// passo B, o vetor do Inventor abre no editor da faixa (`inventorEditorUi.test.tsx`).
+const inventorPublicado = INVENTOR_FORMATO.grava
+beforeEach(() => {
+  INVENTOR_FORMATO.grava = false
+})
+afterEach(() => {
+  INVENTOR_FORMATO.grava = inventorPublicado
+})
 
 test('Borracha e Balde do vetor são só da Faísca, com atalhos próprios', () => {
   const faisca = vectorToolsForBand(true).map((tool) => tool.id)

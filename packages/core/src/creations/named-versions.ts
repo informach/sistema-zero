@@ -116,4 +116,4 @@ export const CONSTRUTOR_FORMATO = { grava: true }
  *
  * Objeto pelo mesmo motivo do `CONSTRUTOR_FORMATO`: os testes ligam o passo B.
  */
-export const INVENTOR_FORMATO = { grava: false }
+export const INVENTOR_FORMATO = { grava: true }
