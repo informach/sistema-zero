@@ -231,6 +231,7 @@ export function ActivityPlayer({
   const [withSupport, setWithSupport] = useState(false)
   const [reflection, setReflection] = useState('')
   const [chosenStatements, setChosenStatements] = useState<readonly string[]>([])
+  const saveOnExit = useRef<() => Promise<ActivityPlayerView | undefined>>(null)
   const [interactionDirty, setInteractionDirty] = useState(false)
   const [versionConflict, setVersionConflict] = useState(false)
   const [reloadKey, setReloadKey] = useState(0)
@@ -457,8 +458,15 @@ export function ActivityPlayer({
       : view.content.startingInstructions
   async function leave(chrome: FaiscaGameChrome) {
     if (busy) return
-    const shouldPause = open && attempt.state !== 'paused' && !interactionDirty
-    const result = shouldPause ? await run(() => api.pause(attempt.id, attempt.version)) : view
+    // Uma jogada parcial só existe no aparelho. A pausa precisa da versão devolvida pelo salvamento.
+    const saved = interactionDirty ? await saveOnExit.current?.() : view
+    if (!saved) {
+      setPanel(null)
+      return
+    }
+    const { id, version, state } = saved.attempt
+    const shouldPause = OPEN.includes(state) && state !== 'paused'
+    const result = shouldPause ? await run(() => api.pause(id, version)) : saved
     setPanel(null)
     if (result) chrome.onExit()
   }
@@ -737,6 +745,7 @@ export function ActivityPlayer({
               onView={setView}
               onBusy={setBusy}
               onDirty={setInteractionDirty}
+              saveOnExit={faisca ? saveOnExit : undefined}
               comoConferiu={comoConferiu}
               preencherJogo={Boolean(faisca)}
             />
