@@ -40,9 +40,9 @@ const user = {
   avatarUrl: null,
 } as never
 
-// Mesma tarde da prancha de Início. Entre 21h e meia-noite em São Paulo, o dia
-// UTC já virou e o relógio real fazia a criação de ontem cair no dia de hoje.
-const AGORA = new Date('2026-12-15T17:30:00.000Z')
+// Mesma referência de criar-pagina.test.tsx. Entre 0h e 3h UTC, São Paulo ainda está
+// no dia anterior e usar o relógio da máquina deslocava o exemplo de "ontem".
+const AGORA = new Date('2026-12-15T18:00:00.000Z')
 /** `dias` atrás, às `hora`:`minuto` de São Paulo. */
 const atras = (dias: number, hora = 14, minuto = 20) => {
   const at = new Date(AGORA.getTime() - dias * 86_400_000)
