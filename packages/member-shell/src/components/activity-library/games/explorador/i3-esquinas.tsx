@@ -311,7 +311,7 @@ export function EsquinasGame({
       let n = ''
       let anim = false
       if (config.stage === 'objeto') {
-        const caminho = [[0, 0] as const]
+        const caminho: (readonly [number, number])[] = [[0, 0]]
         {
           let a = 0
           let b = 0

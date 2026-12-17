@@ -225,7 +225,7 @@ function BalancaGame({
   L.mesa.forEach((row, ri) => {
     const fila = row.filter((i) => i < pesos.length)
     const tw =
-      fila.reduce((a, i) => a + L.sz(pesos[i] ?? 100)[0], 0) +
+      fila.reduce<number>((a, i) => a + L.sz(pesos[i] ?? 100)[0], 0) +
       (fila.length - 1) * (L.mgap[ri] ?? 10)
     let x = L.px - tw / 2
     for (const i of fila) {
@@ -803,7 +803,7 @@ function MedidorGame({
       <div
         className={cn('flex items-center justify-center', retrato && 'flex-col')}
         style={{
-          ...em(...L.cont),
+          ...em(L.cont[0], L.cont[1], L.cont[2], L.cont[3]),
           gap: retrato ? 0 : 14,
           borderRadius: retrato ? 20 : 24,
           background: '#fff',
