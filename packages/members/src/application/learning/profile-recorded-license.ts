@@ -1,6 +1,6 @@
 import type { AccessAction, AccessDecision, ResourceRef } from '@sistemazero/core/access-rights'
 import type { AccountSessionLearningStorageContext } from '@sistemazero/core/learning-identity'
-import type { GrantEvidence } from '../../domain/access-rights/access-facts'
+import { type GrantEvidence, manualProfileCourses } from '../../domain/access-rights/access-facts'
 import type { Course } from '../../domain/course/course'
 import { AccessDeniedError } from '../../domain/entitlement/entitlement.errors'
 import { learningCoursePeriod } from '../../domain/learning/learning-course-period'
@@ -22,15 +22,18 @@ export async function readProfileRecordedLicense(
   course: Course,
   action: AccessAction,
   assertCurrent: () => number,
+  restriction?: 'manual_course',
 ) {
   if (!authority) throw new LearningIdentityUnavailableError()
   const resources: ResourceRef[] = [{ kind: 'course', courseId: course.id }]
-  if (course.origin === 'shared_journey') resources.push({ kind: 'journey', audience: 'kids' })
+  if (!restriction && course.origin === 'shared_journey')
+    resources.push({ kind: 'journey', audience: 'kids' })
   for (const resource of resources) {
     const selection = { profileId: context.scope.identity.profileId, resource, action }
     const decision: AccessDecision = await authority.decisions.decide(
       context.scope.verifiedActor,
       selection,
+      restriction,
     )
     assertCurrent()
     if (decision.status === 'temporarily_unavailable') throw new LearningIdentityUnavailableError()
@@ -41,7 +44,9 @@ export async function readProfileRecordedLicense(
     }
     if (decision.authorizationVersion !== context.scope.authorizationVersion)
       throw new LearningIdentityUnavailableError()
-    const evidence = await authority.rights.evidence(selection)
+    const all = await authority.rights.evidence(selection)
+    const evidence =
+      restriction === 'manual_course' ? manualProfileCourses(all, selection.profileId) : all
     const period = learningCoursePeriod(selection, decision, evidence, new Date(assertCurrent()))
     const coverage = profileCourseCoverage(
       selection.profileId,
@@ -51,7 +56,12 @@ export async function readProfileRecordedLicense(
       action,
     )
     if (!coverage) throw new LearningIdentityUnavailableError()
-    return { resource, decision, period, independent: coverage.independent }
+    return {
+      resource,
+      decision,
+      period,
+      independent: restriction === 'manual_course' || coverage.independent,
+    }
   }
   throw new AccessDeniedError()
 }

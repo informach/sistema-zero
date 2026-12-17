@@ -54,6 +54,19 @@ export const GrantEvidenceSchema = z
   .readonly()
 export type GrantEvidence = z.infer<typeof GrantEvidenceSchema>
 
+/** Complemento explícito da conta antiga. Vigência, ação e revogação continuam em licenseCoverage. */
+export function manualProfileCourses(evidence: readonly GrantEvidence[], profileId: string) {
+  return evidence.filter(
+    ({ grant, allocation }) =>
+      grant.source.kind === 'manual' &&
+      grant.resource.kind === 'course' &&
+      grant.beneficiary.kind === 'profile' &&
+      grant.beneficiary.profileId === profileId &&
+      grant.endsAt !== null &&
+      allocation === null,
+  )
+}
+
 export const AccessPolicyFactsSchema = z
   .strictObject({
     state: z.literal('available'),
