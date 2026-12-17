@@ -4,13 +4,17 @@ import type { AgeBand } from '@sistemazero/core/age-bands'
 import type { CreatorPresentationSupports } from '@sistemazero/core/creator-tools'
 import type { ApoiosDeUso } from '@sistemazero/core/kids-platform'
 import { Square, Volume2 } from 'lucide-react'
-import { useEffect, useRef, useState } from 'react'
+import { createContext, type ReactNode, useContext, useEffect, useRef, useState } from 'react'
 import { ApoiosMenu } from './apoios-menu'
 import {
   type CreatorPresentationController,
   useCreatorPresentation,
   useCreatorPresentationController,
 } from './creator-presentation'
+
+/** O host oferece a leitura da orientação editorial, sem acesso a dados do projeto. */
+const Narration = createContext<((help: string) => ReactNode) | null>(null)
+export const CreatorNarrationProvider = Narration.Provider
 
 /**
  * O menu "Apoios" dentro das ferramentas (12/12/2026): o mesmo `ApoiosMenu` das páginas, com o
@@ -56,6 +60,7 @@ function Controls({
   help: string
   band: AgeBand | null
 }) {
+  const narrate = useContext(Narration)
   const [audioAvailable, setAudioAvailable] = useState(false),
     [speaking, setSpeaking] = useState(false),
     [audioError, setAudioError] = useState('')
@@ -142,7 +147,9 @@ function Controls({
     />
   )
   const ouvir =
-    supports.narration && audioAvailable ? (
+    supports.narration && narrate ? (
+      narrate(help)
+    ) : supports.narration && audioAvailable ? (
       <button
         type="button"
         className="sz-tool-btn-menu"

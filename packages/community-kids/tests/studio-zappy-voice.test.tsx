@@ -111,12 +111,12 @@ describe('a voz do Zappy no Estúdio', () => {
     }
   })
 
-  test('sem o provedor (Família, Escola) e depois de desmontar, tudo fica no aparelho', async () => {
+  test('sem o provedor e depois de desmontar, a fala fixa não troca de voz', async () => {
     const fetchMock = espiarRota()
     try {
       const fora = render(<VozDoZappyNoEstudio />)
       speak('Quando começar.', { fixa: true })
-      expect(falados).toEqual(['Quando começar.'])
+      expect(falados).toEqual([])
       fora.unmount()
 
       const dentro = render(
@@ -128,7 +128,7 @@ describe('a voz do Zappy no Estúdio', () => {
       speak('Pular.', { fixa: true })
       await new Promise((resolve) => setTimeout(resolve, 10))
       expect(pedidos).toEqual([])
-      expect(falados).toEqual(['Quando começar.', 'Pular.'])
+      expect(falados).toEqual([])
     } finally {
       fetchMock.mockRestore()
     }

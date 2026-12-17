@@ -17,6 +17,8 @@ export const ASSEMBLER_DATA_KEY = 'szAssembler'
 export type AssemblerFieldKind = 'choice' | 'number' | 'text'
 
 export interface AssemblerOption {
+  /** Só rótulos estáticos podem entrar na narração pública. */
+  fixa?: boolean
   value: string
   label: string
   /** Miniatura (arte pronta), como endereço de imagem. */
@@ -138,6 +140,7 @@ function entryFor(block: Blockly.Block, field: Blockly.Field): AssemblerEntry | 
       options: assetPickerBuiltins(field.getBuiltinsKey()).map((art) => ({
         value: art.value,
         label: art.label,
+        fixa: true,
         thumb: builtinDataUrl(art.svg),
       })),
     }
@@ -148,7 +151,11 @@ function entryFor(block: Blockly.Block, field: Blockly.Field): AssemblerEntry | 
       options: field
         .getOptions(false)
         .filter((option): option is Blockly.MenuOption => Array.isArray(option))
-        .map((option) => ({ value: String(option[1]), label: optionLabel(option) })),
+        .map((option) => ({
+          value: String(option[1]),
+          label: optionLabel(option),
+          fixa: !field.isOptionListDynamic(),
+        })),
     }
   }
   if (field instanceof Blockly.FieldNumber) {

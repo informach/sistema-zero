@@ -1,5 +1,10 @@
 'use client'
 
+import { useNarracaoZappy } from '@sistemazero/member-shell/components/use-narracao-zappy'
+import {
+  registerLessonMedia,
+  requestLessonMediaFocus,
+} from '@sistemazero/member-shell/lib/lesson-media-focus'
 import { Volume2 } from 'lucide-react'
 import Link from 'next/link'
 import { type ReactNode, useEffect, useRef } from 'react'
@@ -8,30 +13,6 @@ import { corDa, type FaiscaParte } from '../faisca/faisca-parts'
 
 /** Quanto o dedo fica parado na porta para o Zappy dizer o nome dela. */
 export const SEGURAR_PARA_OUVIR_MS = 550
-
-/**
- * Diz o texto com a voz do aparelho (pt-BR, um pouco mais devagar, voz local de preferência), a
- * mesma regra do "segurar para ouvir" do Estúdio. Sem voz no aparelho, não faz nada.
- */
-export function falarNoAparelho(texto: string): boolean {
-  try {
-    const synth = typeof window !== 'undefined' ? window.speechSynthesis : undefined
-    if (!synth || typeof window.SpeechSynthesisUtterance !== 'function') return false
-    const vozes = synth.getVoices()
-    const pt = vozes.filter((v) => v.lang?.toLowerCase().startsWith('pt'))
-    if (vozes.length > 0 && pt.length === 0) return false
-    synth.cancel()
-    const fala = new window.SpeechSynthesisUtterance(texto)
-    fala.lang = 'pt-BR'
-    fala.rate = 0.95
-    const voz = pt.find((v) => v.localService) ?? pt[0]
-    if (voz) fala.voice = voz
-    synth.speak(fala)
-    return true
-  } catch {
-    return false
-  }
-}
 
 /**
  * Uma das três portas do Início da Faísca (Aprender, Criar, Meu espaço), redesenho de 15/12/2026.
@@ -52,6 +33,9 @@ export function FaiscaPorta({
 }) {
   const relogio = useRef<number | null>(null)
   const falou = useRef(false)
+  const voz = useNarracaoZappy()
+  const dono = useRef(Symbol('porta'))
+  useEffect(() => registerLessonMedia(dono.current, voz.parar, { tipo: 'fala' }), [voz.parar])
   const parar = () => {
     if (relogio.current !== null) window.clearTimeout(relogio.current)
     relogio.current = null
@@ -78,7 +62,10 @@ export function FaiscaPorta({
         parar()
         relogio.current = window.setTimeout(() => {
           relogio.current = null
-          falou.current = falarNoAparelho(titulo)
+          if (!voz.temVoz) return
+          falou.current = true
+          void requestLessonMediaFocus(dono.current)
+          voz.falar([titulo])
         }, SEGURAR_PARA_OUVIR_MS)
       }}
       onPointerUp={parar}

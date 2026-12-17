@@ -3,11 +3,7 @@
  * o painel de arrumação da Cena Viva e o "Ouvir" da nova criação. Módulo puro (sem Blockly nem
  * React), para a lista de projetos não carregar o editor.
  *
- * ⭐ Duas vozes (16/12/2026, "as vozes têm que ser no Zappy do ElevenLabs"):
- * - a do ZAPPY, quando o host registra o encaixe (`setStudioZappyVoice`; no Kids, o member-shell
- *   liga a rota `POST /api/voz-zappy/falas`, que gera o MP3 no ElevenLabs e o guarda no R2 público);
- * - a do APARELHO (`speechSynthesis`), em todo o resto: sem encaixe (Família, Escola, tablet,
- *   playground), com a rota fora do ar, com o `play()` recusado ou com a fala marcada livre.
+ * A fala automática é do Zappy. Sem arquivo ou em falha, preserva o texto.
  *
  * ⚠️⚠️ Proteção do menor: só a fala FIXA do código (`speak(texto, { fixa: true })`) vai ao Zappy.
  * Uma fala que cita um nome que a criança escreveu (o nome de um desenho, de um som) fica INTEIRA
@@ -19,10 +15,10 @@
 export interface StudioZappyVoice {
   /**
    * Os MP3 da fala inteira, se já se sabe: as URLs na ordem; `null` quando a fala não tem voz do
-   * Zappy (vai para o aparelho); `undefined` quando falta perguntar.
+   * Zappy; `undefined` quando falta perguntar.
    */
   ready(text: string): readonly string[] | null | undefined
-  /** Pergunta as URLs da fala inteira; `null` = vai para o aparelho. */
+  /** Pergunta as URLs da fala inteira; `null` = indisponível. */
   resolve(text: string, signal: AbortSignal): Promise<readonly string[] | null>
 }
 
@@ -34,7 +30,7 @@ export interface SpeakOptions {
   fixa?: boolean
 }
 
-/** Quanto a fala espera a rota antes de ir para a voz do aparelho. */
+/** Quanto a fala espera a rota antes de cancelar. */
 export const ZAPPY_VOICE_WAIT_MS = 4000
 
 /** Dois quadros de silêncio, para destravar o `Audio` no gesto (iOS), como o `use-scene-voice`. */
@@ -195,26 +191,20 @@ export function primeSpeech(): void {
       },
     )
   } catch {
-    /* sem áudio: a fala cai na voz do aparelho */
+    /* sem áudio: mantém a legenda */
   }
 }
 
 /** Toca os MP3 em sequência; qualquer falha antes do primeiro som vai para o aparelho. */
-function playFiles(urls: readonly string[], text: string, turn: number): void {
+function playFiles(urls: readonly string[], turn: number): void {
   const s = state()
   const el = audioElement()
-  if (!el || !urls.length) {
-    speakOnDevice(text)
-    return
-  }
+  if (!el || !urls.length) return
   let index = 0
-  let started = false
   const fallback = () => {
     if (s.turn !== turn) return
     el.onended = null
     el.onerror = null
-    // Já tocou um trecho: não repete a fala no aparelho (seria metade em cada voz, e duas vezes).
-    if (!started) speakOnDevice(text)
   }
   const next = () => {
     if (s.turn !== turn) return
@@ -230,13 +220,11 @@ function playFiles(urls: readonly string[], text: string, turn: number): void {
       if (played && typeof played.then === 'function') {
         played.then(
           () => {
-            started = true
             s.unlocked = true
           },
           () => fallback(),
         )
       } else {
-        started = true
         s.unlocked = true
       }
     } catch {
@@ -249,7 +237,7 @@ function playFiles(urls: readonly string[], text: string, turn: number): void {
 }
 
 /**
- * Diz o texto. Com `fixa` e a voz do Zappy registrada, na voz do Zappy; senão, na do aparelho.
+ * Com `fixa`, só o Zappy. O leitor local fica reservado ao texto pessoal.
  * Uma fala nova cancela a anterior.
  */
 export function speak(text: string, options: SpeakOptions = {}): void {
@@ -258,7 +246,7 @@ export function speak(text: string, options: SpeakOptions = {}): void {
   const s = state()
   const voice = options.fixa === true ? currentVoice() : null
   if (!voice) {
-    speakOnDevice(text)
+    if (!options.fixa) speakOnDevice(text)
     return
   }
   const turn = s.turn
@@ -268,12 +256,9 @@ export function speak(text: string, options: SpeakOptions = {}): void {
   } catch {
     known = null
   }
-  if (known === null) {
-    speakOnDevice(text)
-    return
-  }
+  if (known === null) return
   if (known) {
-    playFiles(known, text, turn)
+    playFiles(known, turn)
     return
   }
   const controller = new AbortController()
@@ -292,7 +277,6 @@ export function speak(text: string, options: SpeakOptions = {}): void {
       if (s.turn !== turn) return
       const timedOut = controller.signal.aborted
       if (s.pending === controller) s.pending = null
-      if (urls?.length && !timedOut) playFiles(urls, text, turn)
-      else speakOnDevice(text)
+      if (urls?.length && !timedOut) playFiles(urls, turn)
     })
 }

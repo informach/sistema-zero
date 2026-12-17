@@ -90,9 +90,9 @@ function voice(answer: (text: string) => Promise<readonly string[] | null>, know
   return { v, asked }
 }
 
-test('sem a voz do Zappy registrada, a fala fixa sai no aparelho, como sempre', () => {
+test('sem a voz do Zappy registrada, a fala fixa não é narrada pelo aparelho', () => {
   speak('Quando começar.', { fixa: true })
-  expect(spoken()).toEqual(['Quando começar.'])
+  expect(spoken()).toEqual([])
   expect(audios).toHaveLength(0)
 })
 
@@ -128,18 +128,18 @@ test('⚠️ a fala livre (com o nome que a criança escreveu) nunca vai à voz 
   expect(spoken()).toEqual(['meu-gatinho entrou na cena', 'meu-gatinho entrou na cena'])
 })
 
-test('sem voz para a fala (null), a rota falhando ou o play recusado: a fala INTEIRA vai ao aparelho', async () => {
+test('sem voz para a fala (null), a rota falhando ou o play recusado: não muda para outra voz', async () => {
   setStudioZappyVoice(voice(async () => null).v)
   speak('Um', { fixa: true })
   await tick()
-  expect(spoken()).toEqual(['Um'])
+  expect(spoken()).toEqual([])
 
   resetStudioSpeechForTests()
   said = []
   setStudioZappyVoice(voice(async () => Promise.reject(new Error('503'))).v)
   speak('Dois', { fixa: true })
   await tick()
-  expect(spoken()).toEqual(['Dois'])
+  expect(spoken()).toEqual([])
 
   resetStudioSpeechForTests()
   said = []
@@ -148,17 +148,17 @@ test('sem voz para a fala (null), a rota falhando ou o play recusado: a fala INT
   speak('Três', { fixa: true })
   await tick()
   await tick()
-  expect(spoken()).toEqual(['Três'])
+  expect(spoken()).toEqual([])
 
   resetStudioSpeechForTests()
   said = []
   refusePlay = false
   setStudioZappyVoice(voice(async () => null, new Map([['Quatro', null]])).v)
   speak('Quatro', { fixa: true })
-  expect(spoken()).toEqual(['Quatro'])
+  expect(spoken()).toEqual([])
 })
 
-test('a rota que demora passa do prazo e a fala vai ao aparelho', async () => {
+test('a rota que demora passa do prazo sem mudar de voz', async () => {
   let signal: AbortSignal | undefined
   const v: StudioZappyVoice = {
     ready: () => undefined,
@@ -187,7 +187,7 @@ test('a rota que demora passa do prazo e a fala vai ao aparelho', async () => {
   expect(waited).toBe(ZAPPY_VOICE_WAIT_MS)
   expect(signal?.aborted).toBe(true)
   expect(played).toEqual([])
-  expect(spoken()).toEqual(['Devagar'])
+  expect(spoken()).toEqual([])
 })
 
 test('uma fala nova cancela a velha: a resposta atrasada não toca por cima', async () => {
@@ -224,7 +224,7 @@ test('dois registros: tirar um não desliga a voz do outro', () => {
   offFirst()
   offFirst()
   speak('Oi', { fixa: true })
-  expect(spoken()).toEqual(['Oi'])
+  expect(spoken()).toEqual([])
 })
 
 test('destravar no gesto: só com a voz do Zappy, e só até o primeiro som', async () => {

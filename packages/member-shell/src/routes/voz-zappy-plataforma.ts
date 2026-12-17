@@ -26,14 +26,8 @@ import {
 import { r2CreateObject, r2PublicObjectExists, r2PublicUrl } from '../server/r2'
 import { redactZappySensitiveText } from '../server/zappy-safety'
 
-/**
- * `POST /api/voz-zappy/falas` (11/12/2026): a voz do Zappy no "Ouvir" da PLATAFORMA do Kids.
- *
- * Os textos da plataforma (o título da trilha, a fala da Faísca, o cabeçalho de uma página) não
- * passam pela autoria do admin e não têm MP3 no dicionário. Até aqui o "Ouvir" deles lia na voz do
- * navegador. Agora o botão pede a esta rota `{ textos }` e recebe `{ audios }`, a URL pública do MP3
- * de cada texto ou `null`; com algum `null` (ou com a rota fora), a fala INTEIRA vai para a voz do
- * navegador, como sempre. Desenho completo em `docs/voz-do-zappy.md`, "A voz do Zappy na plataforma".
+/** A plataforma compartilha os MP3 da autoria. A resposta só contém a voz oficial do Zappy.
+ * Sem um trecho, o cliente mantém a legenda e permite tentar de novo.
  *
  * ⭐⭐ CUSTO: o MP3 vai para o bucket PÚBLICO com a MESMA key da autoria (`aulas/voz/<hash>.mp3`, o
  * hash de voz + modelo + versão do perfil de pronúncia + roteiro, pelas funções do core
@@ -50,9 +44,7 @@ import { redactZappySensitiveText } from '../server/zappy-safety'
  * O botão que lê texto livre (o que a criança falou, os recados) não chama esta rota (`textoLivre`
  * no `ZappyOuvirButton`); o filtro acima é a segunda barreira, não a primeira.
  *
- * Só a sessão Kids de PERFIL de criança (ou a equipe numa sessão própria): o suporte em leitura
- * (`act`, `kids.support`) e o crachá da escola recebem 403. Sem `ELEVENLABS_API_KEY`, 503 e o
- * botão segue na voz do navegador.
+ * A sessão adulta deve ser própria. Suporte e crachá escolar recebem 403. Sem chave, 503.
  */
 
 /** Por perfil, por dia: falas NOVAS (geradas agora). O que já existe no R2 não conta. */
@@ -142,10 +134,11 @@ const responder = (status: number, body: unknown) =>
 const falhar = (status: number, message: string) =>
   responder(status, { error: { code: 'VOICE_UNAVAILABLE', message } })
 
-/** Criança no perfil dela, ou a equipe na própria sessão. Nunca o suporte nem o crachá. */
-function podeOuvir(user: SessionUser): boolean {
+/** No Família, a própria conta. No Kids, criança no perfil dela ou equipe. Nunca o suporte nem o crachá. */
+function podeOuvir(user: SessionUser, audience: 'adult' | 'kids'): boolean {
   if (user.status !== 'active') return false
   if (user.act || isReadonlyImpersonation(user)) return false
+  if (audience === 'adult') return !user.kids && !user.activeProfile
   if (user.kids) return user.kids.kind === 'student' && Boolean(user.activeProfile)
   return isPrivilegedRole(user.role)
 }
@@ -200,20 +193,19 @@ export function createVozZappyPlataformaRoutes({
   return {
     vozZappyFalas: {
       async POST(req: Request) {
-        // Só o Kids: o Família e o Escola não montam esta rota e não ligam a voz da plataforma.
-        if (audience !== 'kids') return falhar(404, 'Não encontrado.')
         const user = await session.getSession()
         if (!user) return falhar(401, 'Sessão expirada.')
-        if (!podeOuvir(user)) return falhar(403, 'A voz do Zappy não está disponível nesta sessão.')
+        if (!podeOuvir(user, audience))
+          return falhar(403, 'A voz do Zappy não está disponível nesta sessão.')
         const env = getEnv()
         if (!env.ELEVENLABS_API_KEY)
-          return falhar(503, 'A voz do Zappy está descansando. Você pode continuar ouvindo assim.')
+          return falhar(503, 'A voz do Zappy está descansando. Tente ouvir de novo em instantes.')
         const parsed = Corpo.safeParse(await req.json().catch(() => null))
         if (!parsed.success) return falhar(400, 'Escolha o que o Zappy vai falar.')
 
         const cfg = {
           apiKey: env.ELEVENLABS_API_KEY,
-          voiceId: env.ELEVENLABS_VOICE_ID || ZAPPY_VOZ_PADRAO,
+          voiceId: ZAPPY_VOZ_PADRAO,
         }
         const nomes = nomesDaSessao(user)
         const roteiros = parsed.data.textos.map((texto) => roteiroLimpo(texto, nomes))
@@ -289,7 +281,7 @@ export function createVozZappyPlataformaRoutes({
           console.error('[voz-zappy-plataforma] armazenamento indisponível', {
             name: erro instanceof Error ? erro.name : typeof erro,
           })
-          return falhar(503, 'A voz do Zappy está descansando. Você pode continuar ouvindo assim.')
+          return falhar(503, 'A voz do Zappy está descansando. Tente ouvir de novo em instantes.')
         }
         if (geradas || recusadas || falhas)
           console.info('[voz-zappy-plataforma] pedido', {

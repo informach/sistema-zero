@@ -190,7 +190,7 @@ export function composeShell(context: ShellContext) {
     ...createCertificateRoutes({ members, session }),
     ...createPensaRoutes({ members, session, audience: cfg.audience }),
     ...createPrivateNarrationRoutes({ members, session, audience: cfg.audience }),
-    // A voz do Zappy no Ouvir da plataforma (11/12/2026): só o Kids expõe a rota (fora dele, 404).
+    // A voz do Zappy no Ouvir da plataforma (11/12/2026): Kids e Família, na própria sessão.
     ...createVozZappyPlataformaRoutes({ session, audience: cfg.audience }),
     ...createCreationsRoutes({
       members,
