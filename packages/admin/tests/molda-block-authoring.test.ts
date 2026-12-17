@@ -312,16 +312,16 @@ describe('entrega do bloco de Molda', () => {
     expect(isMoldaSceneLike({ kind: 'pixel-sprite' })).toBe(false)
     expect(isMoldaSceneLike({ kind: 'blocks', files: {} })).toBe(false)
     // Qualquer versão numérica é do Molda: a futura não pode abrir como projeto do Estúdio.
-    expect(isMoldaSceneLike({ kind: 'model', formatVersion: 3 })).toBe(true)
+    expect(isMoldaSceneLike({ kind: 'model', formatVersion: 4 })).toBe(true)
     expect(isMoldaSceneLike({ kind: 'model', formatVersion: '2' })).toBe(false)
     expect(isMoldaSceneLike({ kind: 'model' })).toBe(false)
   })
 
   test('um modelo de outra versão do Molda diz isso, e o arquivo continua baixável', () => {
-    const future = { kind: 'model', formatVersion: 3, name: 'nave-futura' }
+    const future = { kind: 'model', formatVersion: 4, name: 'nave-futura' }
     expect(readMoldaSubmission(future)).toEqual({
       status: 'invalid',
-      message: 'Este modelo é de outra versão do Molda (3) e não dá para resumir aqui.',
+      message: 'Este modelo é de outra versão do Molda (4) e não dá para resumir aqui.',
     })
     expect(prepareMoldaDownload(future)?.filename).toBe('nave-futura.molda.json')
   })

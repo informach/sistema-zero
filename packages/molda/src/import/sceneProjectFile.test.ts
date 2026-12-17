@@ -1,6 +1,7 @@
 import { expect, test } from 'bun:test'
 import { sceneToJson } from '../scene/documentJson'
 import { readSceneDocument } from '../scene/readDocument'
+import { saveSceneVersion } from '../scene/sceneVersions'
 import { bindSceneSkin } from '../scene/skinBinding'
 import { makeSceneGlbFixture } from '../testing/sceneGlbFixture'
 import { makeSceneSkinFixture } from '../testing/sceneSkin'
@@ -51,9 +52,20 @@ test('native backup preserves editable layers, flipbook, geometry, hierarchy, an
   expect(externalThumb.thumb).toBe('data:image/svg+xml,external-derived-preview')
 })
 
+test('o arquivo do Construtor preserva as versões nomeadas ao ser reaberto', () => {
+  const source = makeSceneGlbFixture(1, 1, 2, 2)
+  const saved = saveSceneVersion(source, { name: 'Primeira', id: 'v1', now: source.updatedAt + 1 })
+  if (!saved) throw new Error('Não guardou a versão')
+  const wire = sceneToJson(saved)
+  expect(wire.formatVersion).toBe(3)
+  const reopened = readSceneProjectFile(encode(wire))
+  expect(reopened.formatVersion).toBe(3)
+  expect(reopened.versions).toEqual(saved.versions)
+})
+
 test('native file refuses damaged/future/legacy/non-UTF8 content, unknown fields, shared memory and oversized input without repair', () => {
   const source = sceneToJson(makeSceneGlbFixture(1, 1, 2, 2))
-  for (const version of [1, 3, 999]) {
+  for (const version of [1, 4, 999]) {
     expect(() => readSceneProjectFile(encode({ ...source, formatVersion: version }))).toThrow(
       expect.objectContaining({ reason: 'version' }),
     )
