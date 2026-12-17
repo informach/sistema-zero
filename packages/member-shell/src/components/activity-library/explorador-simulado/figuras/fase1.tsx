@@ -174,9 +174,9 @@ function Colar({ v }: Readonly<{ v: Valores }>) {
         …
       </Txt>
       <rect
-        x={140}
+        x={116}
         y={196}
-        width={240}
+        width={288}
         height={92}
         rx={18}
         fill="#fff"
@@ -365,11 +365,11 @@ function Vistas({ v }: Readonly<{ v: Valores }>) {
           )
         }),
       )}
-      <Txt x={260} y={272} size={22} fill={CINZA}>
+      <Txt x={276} y={286} size={22} fill={CINZA} anchor="start">
         frente
       </Txt>
       <path
-        d="M206 284 H314 M300 276 L314 284 L300 292"
+        d="M260 296 V252 M250 262 L260 252 L270 262"
         stroke={CINZA}
         strokeWidth={3.5}
         fill="none"

@@ -837,7 +837,7 @@
       "profile": "explorador",
       "kind": "simulados",
       "files": [
-        "docs/aulas-interativas/explorador/matematica-olimpica/simulados/importacao/adaptado-canguru-p.json"
+        "docs/aulas-interativas/explorador/matematica-olimpica/simulados/importacao/adaptado-canguru-p.v2.json"
       ],
       "items": 1
     },
@@ -847,7 +847,7 @@
       "profile": "explorador",
       "kind": "simulados",
       "files": [
-        "docs/aulas-interativas/explorador/matematica-olimpica/simulados/importacao/mirim-1-fase-1.json"
+        "docs/aulas-interativas/explorador/matematica-olimpica/simulados/importacao/mirim-1-fase-1.v2.json"
       ],
       "items": 1
     },
@@ -857,7 +857,7 @@
       "profile": "explorador",
       "kind": "simulados",
       "files": [
-        "docs/aulas-interativas/explorador/matematica-olimpica/simulados/importacao/mirim-1-fase-2.json"
+        "docs/aulas-interativas/explorador/matematica-olimpica/simulados/importacao/mirim-1-fase-2.v2.json"
       ],
       "items": 1
     },

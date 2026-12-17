@@ -18,6 +18,8 @@ def prepare():
     courses = []
     libraries = {}
     exams = {}
+    # Bibliotecas com composição v2 própria da faixa (não são copiadas de outra faixa).
+    proprias = set()
     for course in read(COMMON / 'catalogo-cursos.json'):
         folder = ROOT / course['pasta']
         documents = {p.name.replace('.manifesto.json', ''): p for p in folder.rglob('*.manifesto.json')}
@@ -57,6 +59,7 @@ def prepare():
                         continue
                     if manifest['contentVersion'] != current['versaoDoConteudo']:
                         raise ValueError(f'Versão da biblioteca diverge: {slug}')
+                    proprias.add(slug)
                 group = libraries.setdefault(slug, {'slug': slug, 'title': manifest['library']['title'], 'profile': course['band'], 'kind': kind, 'files': [], 'items': 0})
                 group['files'].append(relative(file))
                 group['items'] += len(manifest['activities'])
@@ -74,7 +77,11 @@ def prepare():
                 items.append({'kind': 'library', 'slug': slug})
             for exam in read(ROOT / course['folder'] / 'simulados/percursos.json'):
                 slug = exams[exam['atividadeNativa']]
-                if libraries[slug]['profile'] != profile:
+                if libraries[slug]['profile'] != profile and f'{slug}-{profile}' in proprias:
+                    # A faixa já tem a sua edição v2 da prova (ex.: o Canguru P do Explorador,
+                    # com questões próprias): usa a composição dela em vez de copiar a original.
+                    slug = f'{slug}-{profile}'
+                elif libraries[slug]['profile'] != profile:
                     # A etapa de biblioteca filtra a faixa do aluno. A mesma prova precisa de
                     # uma edição própria para cada público, com a origem das questões mantida.
                     original = libraries[slug]
