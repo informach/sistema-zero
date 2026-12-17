@@ -1613,7 +1613,12 @@ export function createMembersClient(
       slug: string,
       body: PutCourseNextStepBody,
     ): Promise<GatewayResponse<CourseNextStepResponse>> {
-      return gw.gatewayFetch(`/members/courses/${enc(slug)}/next-step`, { method: 'PUT', body })
+      // A primeira validação converte texto vazio em null. No HTTP, o Members espera a
+      // string vazia e valida novamente antes de remover a anotação.
+      return gw.gatewayFetch(`/members/courses/${enc(slug)}/next-step`, {
+        method: 'PUT',
+        body: { ...body, text: body.text ?? '' },
+      })
     },
     /**
      * Onde parei e ideia para casa (Mesa da família, lote 4): as anotações da conta adulta em todos

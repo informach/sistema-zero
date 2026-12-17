@@ -1,4 +1,5 @@
 import { expect, mock, test } from 'bun:test'
+import { PutCourseNextStepBodySchema } from '@sistemazero/core/learning-identity'
 import type { CallOpts, GatewayResponse } from '../src/server/gateway'
 
 // `server-only` lança fora do React Server; neutraliza para testar os handlers.
@@ -177,4 +178,35 @@ test('rotas: corpo inválido é 400 e o suporte somente-leitura não marca (403 
     (await readonly.courseIdeaDone.PATCH(patch({ done: true }), params('curso-a'))).status,
   ).toBe(403)
   expect(writes).toBe(0)
+})
+
+test('apagar pelo Família preserva a string vazia entre as duas validações HTTP', async () => {
+  const bodies: unknown[] = []
+  const send = async <T>(_path: string, options?: CallOpts): Promise<GatewayResponse<T>> => {
+    bodies.push(options?.body)
+    return { status: 200, body: { nextStep: null } as T }
+  }
+  const members = createMembersClient(
+    { gatewayFetch: send, gatewayFetchReadonly: send, gatewayFetchHmac: send },
+    { audience: 'adult' },
+  )
+  const routes = createShellRoutes({ session: { getSession: async () => USER }, members } as never)
+  for (const extra of [{}, { kind: 'ideia' }] as const) {
+    const response = await routes.courseNextStep.PUT(
+      new Request('https://familia.test/api', {
+        method: 'PUT',
+        body: JSON.stringify({ text: '   ', lessonId: null, ...extra }),
+      }),
+      params('curso-a'),
+    )
+    expect(response.status).toBe(200)
+    const sent = bodies.at(-1)
+    expect(sent).toEqual({ text: '', lessonId: null, spoken: false, ...extra })
+    expect(PutCourseNextStepBodySchema.parse(sent)).toEqual({
+      text: null,
+      lessonId: null,
+      spoken: false,
+      ...extra,
+    })
+  }
 })
