@@ -12,6 +12,7 @@ import advanced from './avancado.json'
 import basic from './casos.json'
 import intermediate from './intermediario.json'
 import inventor from './inventor.json'
+import inventorAdvanced from './inventor-avancado.json'
 import inventorIntermediate from './inventor-intermediario.json'
 
 type Item = ActivityCataloguePage['items'][number]
@@ -28,7 +29,20 @@ type Answer = {
 const active = new Set(['created', 'in_progress', 'paused', 'ready_for_review'])
 const api = createActivityPlayerApi('/api/bibliotecas')
 const titles = new Set(basic.map((c) => c.atividade))
+const catalogues = {
+  'inventor-avancado': inventorAdvanced,
+  'inventor-intermediario': inventorIntermediate,
+  inventor,
+  intermediario: intermediate,
+  avancado: advanced,
+}
+function inventorCatalogue(cases: typeof basic) {
+  for (const catalogue of [inventor, inventorIntermediate, inventorAdvanced]) {
+    if (cases === catalogue) return catalogue
+  }
+}
 const levels = {
+  'inventor-avancado': new Map(inventorAdvanced.map((c) => [c.id, c.atividade])),
   'inventor-intermediario': new Map(inventorIntermediate.map((c) => [c.id, c.atividade])),
   inventor: new Map(inventor.map((c) => [c.id, c.atividade])),
   intermediario: new Map(intermediate.map((c) => [c.id, c.atividade])),
@@ -36,6 +50,7 @@ const levels = {
 }
 export function constructorLevel(items: readonly Item[]) {
   for (const level of [
+    'inventor-avancado',
     'inventor-intermediario',
     'inventor',
     'avancado',
@@ -120,7 +135,7 @@ export function answerState(view: View, input: Answer, cases = basic): State {
     case 'justification':
       return { kind: 'justification', answer }
     case 'pieces': {
-      if (cases === inventor || cases === inventorIntermediate) {
+      if (inventorCatalogue(cases)) {
         const { challenge } = interaction.config
         if (challenge.tipo !== 'malha-espaco') throw Error()
         const poses = Object.fromEntries(
@@ -173,11 +188,9 @@ export function answerState(view: View, input: Answer, cases = basic): State {
       const labAnswer =
         cases === intermediate && input.id === 283 ? String(Number(answer) / 100) : answer
       const saved = prior?.state.kind === 'lab' ? prior.state : null
-      if (cases === inventor || cases === inventorIntermediate) {
-        const transfer =
-          cases === inventor
-            ? inventor[input.id]?.transferencia
-            : inventorIntermediate[input.id]?.transferencia
+      const catalogue = inventorCatalogue(cases)
+      if (catalogue) {
+        const transfer = catalogue[input.id]?.transferencia
         const initial = transfer ? config.transfer.initialState : config.initialState
         if (!input.labState) throw Error()
         const updated = { ...initial }
@@ -281,16 +294,7 @@ export function answerState(view: View, input: Answer, cases = basic): State {
 }
 export async function connect(library: string, items: readonly Item[], signal: AbortSignal) {
   const level = constructorLevel(items)
-  const indexed =
-    level === 'inventor-intermediario'
-      ? inventorIntermediate
-      : level === 'inventor'
-        ? inventor
-        : level === 'avancado'
-          ? advanced
-          : level === 'intermediario'
-            ? intermediate
-            : null
+  const indexed = level === 'basico' ? null : catalogues[level]
   const cases = indexed ?? basic
   const keys = indexed ? indexed.map((c) => c.id) : basic.map((c) => c.atividade)
   const [access, history] = await Promise.all([
@@ -382,7 +386,11 @@ export async function connect(library: string, items: readonly Item[], signal: A
     const { id: stepId, prior, interaction } = stepOf(view, input.id, cases)
     const state = answerState(view, input, cases)
     let labFeedback: string | undefined
-    if (cases === inventorIntermediate && interaction.kind === 'lab' && state.kind === 'lab') {
+    if (
+      (cases === inventorIntermediate || cases === inventorAdvanced) &&
+      interaction.kind === 'lab' &&
+      state.kind === 'lab'
+    ) {
       // Salvar uma montagem não equivale a acertar. Avalie o caso em curso,
       // inclusive quando a criança começa pela estrela da transferência.
       const { getActivityLabEngine } = await import(
@@ -395,18 +403,44 @@ export async function connect(library: string, items: readonly Item[], signal: A
         transfer ? state.transferState : state.toolState,
         transfer ? state.transferAnswer : state.answer,
       )
-      if (result.correct !== true) return { passed: false }
+      if (
+        cases === inventorAdvanced &&
+        launch.family === 'L02' &&
+        launch.mode === 'argumentar-referencias'
+      ) {
+        // O motor deixa a justificativa em aberto. Só conferimos as duas metades e
+        // a presença do registro da criança, sem classificar a explicação.
+        const { fractionsSchema } = await import(
+          '@sistemazero/core/activity-labs/engine/elementary/fractions'
+        )
+        const { first, second } = fractionsSchema.parse(
+          transfer ? state.transferState : state.toolState,
+        )
+        const halves = [first, second].every(
+          ({ pieces, painted }) =>
+            pieces.reduce(
+              (balance, weight, index) => balance + (painted[index] ? weight : -weight),
+              0,
+            ) === 0,
+        )
+        if (
+          !halves ||
+          first.whole === second.whole ||
+          !(transfer ? state.transferAnswer : state.answer).trim()
+        )
+          return { passed: false }
+      } else if (result.correct !== true) return { passed: false }
       labFeedback = result.message || result.summary
     }
     if (signal.aborted) throw Error()
     if (
-      (cases === inventor || cases === inventorIntermediate) &&
+      inventorCatalogue(cases) &&
       prior?.result === 'passed' &&
       state.kind === 'numeric' &&
       prior.state.kind === 'numeric'
     ) {
       const value = (a: string) => {
-        const [n, d = '1'] = a.replace(',', '.').split('/')
+        const [n, d = '1'] = a.replace('−', '-').replace(',', '.').split('/')
         return Number(n) / Number(d)
       }
       return { passed: value(state.answer) === value(prior.state.answer), feedback: prior.feedback }
@@ -424,7 +458,10 @@ export async function connect(library: string, items: readonly Item[], signal: A
             (((cases === intermediate && [58, 102].includes(input.id)) ||
               (cases === inventorIntermediate && input.id === 296)) &&
               j < 2 &&
-              old.slice(0, 2).includes(v)),
+              old.slice(0, 2).includes(v)) ||
+            // No jogo Pares inevitáveis, verificação e resolução dependem
+            // da representação, mas não uma da outra.
+            (cases === inventorAdvanced && input.id === 50 && j >= 2 && old.slice(2).includes(v)),
         )
       )
         return { passed: false }
