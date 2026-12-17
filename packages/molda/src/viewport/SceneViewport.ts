@@ -135,6 +135,11 @@ export class SceneViewport implements SceneViewportPort {
   private turntable: SceneTurntableStop | null = null
   private readonly turntableTable = new SceneTurntableTable()
   private turntableFrame: string | null = null
+  /**
+   * O Explorador (17/12/2026) olha a MESMA mesa presa também de frente, de lado e de cima
+   * (`setView` com a mesa ligada): `null` = a diagonal da parada.
+   */
+  private turntableView: Exclude<CameraView, 'free'> | null = null
   private gridWanted = true
   private guideAnnotation: SceneGuideAnnotation | null = null
   private groundLabels: SceneGroundLabels | null = null
@@ -1142,6 +1147,14 @@ export class SceneViewport implements SceneViewportPort {
 
   setView(view: CameraView): void {
     if (this.disposed) return
+    if (this.turntable !== null) {
+      // Na mesa presa a vista reta continua presa (sem girar, arrastar ou aproximar), com a mesa
+      // e as casas dela; `setTurntableStop` volta para a diagonal.
+      this.cancelGesture()
+      this.turntableView = view === 'free' ? null : view
+      this.applyTurntable(true)
+      return
+    }
     this.cancelGesture()
     this.orbit?.dispose()
     this.rig.setView(view, this.bounds(false))
@@ -1203,13 +1216,15 @@ export class SceneViewport implements SceneViewportPort {
    * `null` devolve a câmera de sempre.
    */
   setTurntableStop(stop: SceneTurntableStop | null): void {
-    if (this.disposed || stop === this.turntable) return
+    if (this.disposed || (stop === this.turntable && this.turntableView === null)) return
     this.cancelGesture()
     const leaving = stop === null
     this.turntable = stop
+    this.turntableView = null
     if (leaving) {
       this.turntableFrame = null
       this.turntableTable.update(null)
+      this.groundLabels?.setTable(null)
       this.ground.grid.visible = this.gridWanted
       this.groundLabels?.setEnabled(this.gridWanted && this.groundLabelsWanted)
       this.orbit?.dispose()
@@ -1219,7 +1234,8 @@ export class SceneViewport implements SceneViewportPort {
       return
     }
     this.ground.grid.visible = false
-    this.groundLabels?.setEnabled(false)
+    // As casas do chão de sempre somem; com os rótulos pedidos (Explorador), entram as da mesa.
+    this.groundLabels?.setEnabled(this.groundLabelsWanted)
     this.applyTurntable(true)
     this.updateEditingEnabled()
     this.updateVisibility()
@@ -1228,12 +1244,14 @@ export class SceneViewport implements SceneViewportPort {
   private applyTurntable(force: boolean): void {
     if (this.turntable === null) return
     const table = turntableTable(this.bounds(false))
-    const key = JSON.stringify([this.turntable, table.bounds])
+    const key = JSON.stringify([this.turntable, this.turntableView, table.bounds])
     if (!force && key === this.turntableFrame) return
     this.turntableFrame = key
     this.turntableTable.update(table.half)
+    this.groundLabels?.setTable({ half: table.half, view: this.turntableView ?? 'mesa' })
     this.orbit?.dispose()
-    this.rig.setTurntableStop(this.turntable, table.bounds)
+    if (this.turntableView) this.rig.setView(this.turntableView, table.bounds)
+    else this.rig.setTurntableStop(this.turntable, table.bounds)
     this.gizmo?.setCamera(this.rig.camera)
     this.orbit = this.contextLost ? null : this.makeOrbit()
     this.request()
@@ -1363,7 +1381,8 @@ export class SceneViewport implements SceneViewportPort {
   setGroundLabels(visible: boolean): void {
     if (this.disposed) return
     this.groundLabelsWanted = visible
-    this.groundLabels?.setEnabled(visible && this.ground.grid.visible)
+    // Na mesa presa a grade fica escondida, mas a mesa tem as casas dela.
+    this.groundLabels?.setEnabled(visible && (this.turntable !== null || this.ground.grid.visible))
     this.request()
   }
 

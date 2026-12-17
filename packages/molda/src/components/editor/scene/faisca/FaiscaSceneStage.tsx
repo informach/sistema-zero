@@ -3,8 +3,13 @@
  * paradas, com o Zappy no alto à esquerda e as duas cartas embaixo (girar a mesa e levar a
  * peça). Tocar escolhe; arrastar a peça escolhida a leva pela mesa de casa em casa (o gesto do
  * corpo do palco com o passo de um bloco: prévia ao vivo e UM desfazer ao soltar).
+ *
+ * O Explorador (17/12/2026) usa o mesmo palco com as casas da mesa (`setGroundLabels`), o Mexer e
+ * Olhar no alto (`top`) e as vistas: Mesa = a parada (`setTurntableStop`), Frente/Lado/Cima =
+ * `setView` com a mesa ainda presa. No Olhar (`locked`) as peças não são tocadas nem arrastadas
+ * e o contorno da escolhida some. Sem as cartas de baixo: girar fica no Olhar e levar, na coluna.
  */
-import { type JSX, useEffect } from 'react'
+import { type JSX, type ReactNode, useEffect } from 'react'
 import { COPY } from '../../../../core/copy'
 import { FAISCA_SCENE_COPY } from '../../../../core/faiscaSceneCopy'
 import { SCENE_STACK_STEP } from '../../../../scene/placement'
@@ -17,6 +22,7 @@ import { SCENE_TURNTABLE_STOPS, type SceneTurntableStop } from '../../../../view
 import type { MoldaPlatformListen } from '../../../appContext'
 import { useSceneViewport } from '../useSceneViewport'
 import type { useSceneWorkshop } from '../useSceneWorkshop'
+import type { ExploradorView } from './exploradorScene'
 import { FaiscaIcon } from './FaiscaIcons'
 import { FaiscaZappy } from './FaiscaZappy'
 import type { FaiscaArrow } from './faiscaScene'
@@ -33,6 +39,13 @@ export function FaiscaSceneStage({
   onViewport,
   onTurn,
   onMove,
+  band = 'faisca',
+  view = 'mesa',
+  locked = false,
+  onSelect,
+  label,
+  top,
+  overlay,
 }: {
   workshop: ReturnType<typeof useSceneWorkshop>
   /** As ações do arrasto na mesa (as da oficina, com o assentar ao soltar). */
@@ -44,13 +57,31 @@ export function FaiscaSceneStage({
   onViewport(viewport: SceneViewportPort | null): void
   onTurn(direction: -1 | 1): void
   onMove(arrow: FaiscaArrow): void
+  band?: 'faisca' | 'explorador'
+  /** De onde olhar (Explorador); a Faísca fica sempre na mesa. */
+  view?: ExploradorView
+  /** Olhar do Explorador: tocar e arrastar não mexem nas peças. */
+  locked?: boolean
+  /** Quem escolhe a peça tocada (padrão: a oficina). */
+  onSelect?: (id: string | null, additive: boolean) => void
+  /** O nome do palco para quem lê a tela (padrão: o da Faísca). */
+  label?: string
+  /** O que fica no alto do palco (o Mexer e Olhar do Explorador). */
+  top?: ReactNode
+  /** O que fica por cima do 3D (a carta do "Ver de 3 jeitos"). */
+  overlay?: ReactNode
 }): JSX.Element {
+  const explorador = band === 'explorador'
   const chosen = workshop.selected.length > 0
-  const view = useSceneViewport({
+  const stage = useSceneViewport({
     document: workshop.document,
-    selection: workshop.selected,
+    selection: locked ? [] : workshop.selected,
     isolation: null,
-    select: (id, additive) => workshop.select(id, additive),
+    select: (id, additive) => {
+      if (locked) return
+      if (onSelect) onSelect(id, additive)
+      else workshop.select(id, additive)
+    },
     factory,
     transform,
     tool: 'move',
@@ -62,107 +93,118 @@ export function FaiscaSceneStage({
     flipbook: workshop.flipbook,
     onThumb: (thumb) => workshop.editor.getState().setThumb(thumb),
   })
-  const { viewport } = view
+  const { viewport } = stage
   useEffect(() => {
     onViewport(viewport)
     return () => onViewport(null)
   }, [viewport, onViewport])
   useEffect(() => {
-    viewport?.setGroundLabels?.(false)
+    // As casas da mesa (letras e números) só no Explorador.
+    viewport?.setGroundLabels?.(explorador)
     viewport?.setMovementStep?.(SCENE_STACK_STEP)
-  }, [viewport])
+  }, [viewport, explorador])
   useEffect(() => {
-    viewport?.setTurntableStop?.(stop)
-  }, [viewport, stop])
+    // A parada liga a mesa presa; a vista reta olha a mesma mesa (a ordem importa: primeiro a mesa).
+    if (view === 'mesa') viewport?.setTurntableStop?.(stop)
+    else viewport?.setView(view)
+  }, [viewport, stop, view])
+  const zappy = <FaiscaZappy text={phrase} listen={listen} />
+  const aviso = workshop.message ? (
+    <p role="alert" className="mld-fx-aviso">
+      {workshop.message}
+    </p>
+  ) : null
   return (
     <div className="mld-fx-stage">
+      {top}
       <div className="mld-fx-stage__canvas">
         <canvas
-          ref={view.canvas}
-          aria-label={copy.stage}
+          ref={stage.canvas}
+          aria-label={label ?? copy.stage}
           tabIndex={0}
           className="absolute inset-0 size-full touch-none"
         />
-        {!view.viewport && !view.error && (
+        {!stage.viewport && !stage.error && (
           <p role="status" className="mld-fx-stage__status">
             {COPY.scene.loading3d}
           </p>
         )}
-        {(view.error || view.lost) && (
+        {(stage.error || stage.lost) && (
           <p role="alert" className="mld-fx-stage__status">
-            {view.error ?? COPY.scene.lost3d}
+            {stage.error ?? COPY.scene.lost3d}
           </p>
         )}
+        {explorador ? overlay : null}
+        {explorador ? zappy : null}
+        {explorador ? aviso : null}
       </div>
-      <FaiscaZappy text={phrase} listen={listen} />
-      {workshop.message ? (
-        <p role="alert" className="mld-fx-aviso">
-          {workshop.message}
-        </p>
-      ) : null}
-      <div className="mld-fx-cards">
-        <div className="mld-fx-carta">
-          <button
-            type="button"
-            className="mld-fx-ib mld-fx-ib--mesa"
-            aria-label={copy.turn.left}
-            onClick={() => onTurn(-1)}
-          >
-            <FaiscaIcon.turnLeft />
-          </button>
-          <span role="img" aria-label={copy.turn.stops[stop]} className="mld-fx-pontos">
-            {SCENE_TURNTABLE_STOPS.map((entry) => (
-              <span key={entry} data-on={entry === stop || undefined} className="mld-fx-ponto" />
-            ))}
-          </span>
-          <button
-            type="button"
-            className="mld-fx-ib mld-fx-ib--mesa"
-            aria-label={copy.turn.right}
-            onClick={() => onTurn(1)}
-          >
-            <FaiscaIcon.turnRight />
-          </button>
+      {explorador ? null : zappy}
+      {explorador ? null : aviso}
+      {explorador ? null : (
+        <div className="mld-fx-cards">
+          <div className="mld-fx-carta">
+            <button
+              type="button"
+              className="mld-fx-ib mld-fx-ib--mesa"
+              aria-label={copy.turn.left}
+              onClick={() => onTurn(-1)}
+            >
+              <FaiscaIcon.turnLeft />
+            </button>
+            <span role="img" aria-label={copy.turn.stops[stop]} className="mld-fx-pontos">
+              {SCENE_TURNTABLE_STOPS.map((entry) => (
+                <span key={entry} data-on={entry === stop || undefined} className="mld-fx-ponto" />
+              ))}
+            </span>
+            <button
+              type="button"
+              className="mld-fx-ib mld-fx-ib--mesa"
+              aria-label={copy.turn.right}
+              onClick={() => onTurn(1)}
+            >
+              <FaiscaIcon.turnRight />
+            </button>
+          </div>
+          <fieldset aria-label={copy.move.group} className="mld-fx-carta">
+            <button
+              type="button"
+              className="mld-fx-ib"
+              aria-label={copy.move.left}
+              disabled={!chosen}
+              onClick={() => onMove('left')}
+            >
+              <FaiscaIcon.left />
+            </button>
+            <button
+              type="button"
+              className="mld-fx-ib"
+              aria-label={copy.move.back}
+              disabled={!chosen}
+              onClick={() => onMove('back')}
+            >
+              <FaiscaIcon.up />
+            </button>
+            <button
+              type="button"
+              className="mld-fx-ib"
+              aria-label={copy.move.front}
+              disabled={!chosen}
+              onClick={() => onMove('front')}
+            >
+              <FaiscaIcon.down />
+            </button>
+            <button
+              type="button"
+              className="mld-fx-ib"
+              aria-label={copy.move.right}
+              disabled={!chosen}
+              onClick={() => onMove('right')}
+            >
+              <FaiscaIcon.right />
+            </button>
+          </fieldset>
         </div>
-        <fieldset aria-label={copy.move.group} className="mld-fx-carta">
-          <button
-            type="button"
-            className="mld-fx-ib"
-            aria-label={copy.move.left}
-            disabled={!chosen}
-            onClick={() => onMove('left')}
-          >
-            <FaiscaIcon.left />
-          </button>
-          <button
-            type="button"
-            className="mld-fx-ib"
-            aria-label={copy.move.back}
-            disabled={!chosen}
-            onClick={() => onMove('back')}
-          >
-            <FaiscaIcon.up />
-          </button>
-          <button
-            type="button"
-            className="mld-fx-ib"
-            aria-label={copy.move.front}
-            disabled={!chosen}
-            onClick={() => onMove('front')}
-          >
-            <FaiscaIcon.down />
-          </button>
-          <button
-            type="button"
-            className="mld-fx-ib"
-            aria-label={copy.move.right}
-            disabled={!chosen}
-            onClick={() => onMove('right')}
-          >
-            <FaiscaIcon.right />
-          </button>
-        </fieldset>
-      </div>
+      )}
     </div>
   )
 }

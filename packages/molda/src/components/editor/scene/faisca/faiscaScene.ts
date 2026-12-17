@@ -1,6 +1,7 @@
 /**
  * Os dados da oficina da Faísca (16/12/2026, prancha 3 do canvas): as cinco peças do trilho, as
- * nove cores e as contas que não dependem de tela (a peça de um nó, o passo das setas). Puro.
+ * nove cores e as contas que não dependem de tela (a peça de um nó, o passo das setas). Puro. O
+ * Explorador (17/12/2026) usa a mesma oficina com sete peças (mais Rampa e Anel) e oito cores.
  */
 import type { FaiscaPieceId } from '../../../../core/faiscaSceneCopy'
 import { scenePaletteSwatches } from '../../../../core/sanitize'
@@ -61,14 +62,35 @@ export const FAISCA_PIECES: readonly FaiscaPiece[] = [
   },
 ]
 
+/** As oito cores da coluna do Explorador, na ordem do canvas (quatro colunas). */
+export const EXPLORADOR_COLORS: readonly FaiscaColor[] = [
+  { name: 'Verde-água', hex: '#2FB8C2' },
+  { name: 'Azul', hex: '#1B5CF3' },
+  { name: 'Vermelho', hex: '#FF5A4E' },
+  { name: 'Amarelo', hex: '#FFC02E' },
+  { name: 'Verde', hex: '#2FBF71' },
+  { name: 'Roxo', hex: '#6D3BF5' },
+  { name: 'Marrom', hex: '#8B5A3C' },
+  { name: 'Branco', hex: '#FFFFFF' },
+]
+
+/**
+ * O trilho do Explorador: as cinco da Faísca e mais a Rampa (`wedge`) e o Anel (`torus`), que o
+ * arquivo já conhece (nada muda no formato). O ladrilho é o do canvas do Explorador.
+ */
+export const EXPLORADOR_PIECES: readonly FaiscaPiece[] = [
+  ...FAISCA_PIECES,
+  { id: 'rampa', label: 'Rampa', kind: 'wedge', tile: '#0E7C86', ink: '#FFFFFF', color: '#2FB8C2' },
+  { id: 'anel', label: 'Anel', kind: 'torus', tile: '#6D3BF5', ink: '#FFFFFF', color: '#6D3BF5' },
+]
+
 /** `#rrggbb` → a cor `rgba` do material (sRGB de 0 a 1, opaca). */
 export function faiscaRgba(hex: string): [number, number, number, number] {
   const value = Number.parseInt(hex.slice(1), 16)
   return [((value >> 16) & 0xff) / 255, ((value >> 8) & 0xff) / 255, (value & 0xff) / 255, 1]
 }
 
-/** Qual das cinco peças um nó é (pela forma); outra forma qualquer = `null` ("a peça"). */
-export function faiscaPieceOf(
+function pieceByShape(
   document: MoldaSceneDocument,
   nodeId: string | undefined,
 ): FaiscaPieceId | null {
@@ -81,13 +103,29 @@ export function faiscaPieceOf(
   if (geometry.kind === 'cylinder') return 'tubo'
   if (geometry.kind === 'cone')
     return geometry.tessellation?.around === SCENE_ROOF.around ? 'telhado' : 'cone'
+  if (geometry.kind === 'wedge') return 'rampa'
+  if (geometry.kind === 'torus') return 'anel'
   return null
 }
 
-/** A cor da peça quando ela é uma das nove (`null` com paleta, imagem ou outra cor). */
+/**
+ * Qual das peças do trilho (`pieces`; as cinco da Faísca por padrão) um nó é, pela forma; outra
+ * forma qualquer = `null` ("a peça"). Na Faísca a rampa e o anel continuam "a peça".
+ */
+export function faiscaPieceOf(
+  document: MoldaSceneDocument,
+  nodeId: string | undefined,
+  pieces: readonly FaiscaPiece[] = FAISCA_PIECES,
+): FaiscaPieceId | null {
+  const piece = pieceByShape(document, nodeId)
+  return piece && pieces.some((entry) => entry.id === piece) ? piece : null
+}
+
+/** A cor da peça quando ela é uma das cores da coluna (`null` com paleta ou outra cor). */
 export function faiscaColorOf(
   document: MoldaSceneDocument,
   nodeId: string | undefined,
+  colors: readonly FaiscaColor[] = FAISCA_COLORS,
 ): string | null {
   const node = document.nodes.find((entry) => entry.id === nodeId)
   if (node?.kind !== 'mesh') return null
@@ -95,7 +133,7 @@ export function faiscaColorOf(
   if (material?.baseColor.kind !== 'rgba') return null
   const value = material.baseColor.value
   return (
-    FAISCA_COLORS.find(({ hex }) =>
+    colors.find(({ hex }) =>
       faiscaRgba(hex).every((channel, i) => Math.abs(channel - value[i]!) < 1e-6),
     )?.hex ?? null
   )

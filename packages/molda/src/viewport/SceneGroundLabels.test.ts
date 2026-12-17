@@ -1,6 +1,6 @@
 import { describe, expect, test } from 'bun:test'
 import { OrthographicCamera, Vector3 } from 'three'
-import { groundCasaLabels } from './SceneGroundLabels'
+import { groundCasaLabels, turntableCasaLabels } from './SceneGroundLabels'
 
 function camera(direction: [number, number, number], target = new Vector3(0, 0, 0), half = 6) {
   const view = new OrthographicCamera(-half, half, half, -half, 0.1, 500)
@@ -50,5 +50,39 @@ describe('as casas nas bordas do chão', () => {
 
   test('sem tamanho de tela não desenha nada', () => {
     expect(groundCasaLabels(camera([1, 1, 1]), new Vector3(), 0, 0)).toEqual([])
+  })
+})
+
+describe('as casas da mesa presa do Explorador', () => {
+  test('na diagonal: letras na borda +z e números na borda −x, presos à mesa', () => {
+    const labels = turntableCasaLabels(camera([1, 1, 1], new Vector3(), 9), 5, 'mesa', 800, 600)
+    const letras = labels.filter((label) => /^[A-E]$/.test(label.text))
+    const numeros = labels.filter((label) => /^[1-5]$/.test(label.text))
+    expect(letras.map((label) => label.text)).toEqual(['A', 'B', 'C', 'D', 'E'])
+    expect(numeros.map((label) => label.text)).toEqual(['1', '2', '3', '4', '5'])
+    // Da parada 0 as duas bordas ficam do lado esquerdo da mesa, a das letras embaixo.
+    expect(Math.min(...letras.map((label) => label.y))).toBeGreaterThan(
+      Math.min(...numeros.map((label) => label.y)),
+    )
+    for (const label of labels) expect(label.x < 400).toBe(true)
+  })
+
+  test('de cima: letras no alto, números à esquerda; de frente e de lado, nada', () => {
+    const top = camera([0, 1, 0], new Vector3(), 9)
+    top.up.set(0, 0, -1)
+    top.lookAt(0, 0, 0)
+    top.updateMatrixWorld(true)
+    const labels = turntableCasaLabels(top, 5, 'top', 600, 600)
+    const letras = labels.filter((label) => /^[A-E]$/.test(label.text))
+    const numeros = labels.filter((label) => /^[1-5]$/.test(label.text))
+    expect(letras).toHaveLength(5)
+    expect(numeros).toHaveLength(5)
+    expect(Math.max(...letras.map((label) => label.y))).toBeLessThan(300)
+    expect(Math.max(...numeros.map((label) => label.x))).toBeLessThan(300)
+    expect(letras.map((label) => label.x)).toEqual(
+      [...letras.map((label) => label.x)].sort((a, b) => a - b),
+    )
+    expect(turntableCasaLabels(top, 5, 'front', 600, 600)).toEqual([])
+    expect(turntableCasaLabels(top, 5, 'right', 600, 600)).toEqual([])
   })
 })

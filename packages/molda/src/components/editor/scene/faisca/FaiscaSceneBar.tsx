@@ -2,7 +2,8 @@
  * A barra da oficina da Faísca (16/12/2026, prancha 3): 96 px, branca, com o fio de 2 px.
  * Voltar, a miniatura e o nome com o "Guardado" em pílula menta, espaço, Desfazer, a divisória,
  * Apoios, "Me ajuda" (só quando o host manda o link) e "Pronto!". Saíram o Trazer 3D, o Salvar e
- * exportar, o Refazer e as abas: o que é do adulto mora na área do responsável.
+ * exportar, o Refazer e as abas: o que é do adulto mora na área do responsável. O Explorador
+ * (17/12/2026) usa a mesma barra com o Refazer de volta, ao lado do Desfazer (`onRedo`).
  */
 import type { ApoiosDeUso } from '@sistemazero/core/kids-platform'
 import { ApoiosMenu } from '@sistemazero/ui/apoios-menu'
@@ -12,7 +13,7 @@ import {
 } from '@sistemazero/ui/creator-presentation'
 import type { JSX } from 'react'
 import { useStore } from 'zustand'
-import { FAISCA_SCENE_COPY } from '../../../../core/faiscaSceneCopy'
+import { EXPLORADOR_SCENE_COPY, FAISCA_SCENE_COPY } from '../../../../core/faiscaSceneCopy'
 import type { MoldaSceneDocument } from '../../../../scene/document'
 import type { EditorStore } from '../../../../state/editorStore'
 import { isPlainClick, useMoldaHostChrome } from '../../../hostChrome'
@@ -80,6 +81,7 @@ export function FaiscaSceneBar({
   cancelPreview,
   requestTransition,
   onUndo,
+  onRedo,
   onDone,
   doneBusy,
 }: {
@@ -91,11 +93,14 @@ export function FaiscaSceneBar({
   cancelPreview(): void
   requestTransition?(action: () => void): void
   onUndo(): void
+  /** O Refazer do Explorador; sem ele (Faísca), o botão não aparece. */
+  onRedo?: () => void
   onDone(): void
   doneBusy: boolean
 }): JSX.Element {
   const host = useMoldaHostChrome()
   const canUndo = useStore(editor, (state) => state.canUndo)
+  const canRedo = useStore(editor, (state) => state.canRedo)
   const saveState = useStore(editor, (state) => state.saveState)
   const saveError = useStore(editor, (state) => state.saveError)
   const state = saveError ? 'error' : saveState === 'saved' ? 'saved' : 'saving'
@@ -143,6 +148,18 @@ export function FaiscaSceneBar({
       >
         <FaiscaIcon.undo />
       </button>
+      {onRedo ? (
+        <button
+          type="button"
+          className="mld-fx-ib"
+          aria-label={EXPLORADOR_SCENE_COPY.redo}
+          title={EXPLORADOR_SCENE_COPY.redo}
+          disabled={!canRedo}
+          onClick={onRedo}
+        >
+          <FaiscaIcon.redo />
+        </button>
+      ) : null}
       <span className="mld-fx-bar__divider" aria-hidden="true" />
       <FaiscaApoios />
       {askHelp ? (
