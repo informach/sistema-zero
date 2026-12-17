@@ -569,15 +569,16 @@ function RankingELiga({
   viewerId: string | null
   readOnly: boolean
 }) {
+  const dados = ranking.state === 'ok' ? ranking.value : null
   return (
     <Cartao
       id="percurso-ranking"
       titulo="Ranking e liga"
-      acao={<span className="sz-tag">Opcional</span>}
+      acao={dados?.equipe ? null : <span className="sz-tag">Opcional</span>}
     >
-      {ranking.state === 'ok' && ranking.value.equipe ? (
+      {dados?.equipe ? (
         <p className="text-[0.9rem] text-muted-foreground">{AVISO_RANKING_EQUIPE}</p>
-      ) : ranking.state === 'ok' && ranking.value.foraDoPlano ? (
+      ) : dados?.foraDoPlano ? (
         <p className="text-[0.9rem] text-muted-foreground">
           Seu plano não inclui o ranking e a liga. Os seus cursos e conquistas continuam aqui.
         </p>
@@ -590,9 +591,9 @@ function RankingELiga({
           {viewerId ? (
             <SairDoRanking viewerId={viewerId} variante="linha" readOnly={readOnly} />
           ) : null}
-          {ranking.state === 'ok' ? (
+          {dados ? (
             <p className="text-[0.9rem] text-muted-foreground">
-              {fraseDoXp(ranking.value.xpDoMes)}{' '}
+              {fraseDoXp(dados.xpDoMes)}{' '}
               <Link
                 href="/ranking"
                 prefetch={false}
