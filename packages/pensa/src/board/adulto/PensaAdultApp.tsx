@@ -161,7 +161,7 @@ function plainClick(event: MouseEvent) {
 
 /** "Baixar uma cópia": o quadro como `.pensa.json`, o arquivo que "Abrir cópia" lê. */
 function downloadBoard(document: PensaBoardDocument) {
-  const blob = new Blob([JSON.stringify(document, null, 2)], { type: 'application/json' })
+  const blob = new Blob([JSON.stringify(document)], { type: 'application/json' })
   const url = URL.createObjectURL(blob)
   const anchor = window.document.createElement('a')
   const name =
@@ -429,7 +429,12 @@ function AdultWorkspace({
       8,
       Math.min((box?.width ?? 0) - width - 8, rect.right - (box?.left ?? 0) - width),
     )
-    setMenu({ card, left, top: rect.bottom - (box?.top ?? 0) + 4, anchor })
+    setMenu({
+      card,
+      left,
+      top: rect.bottom - (box?.top ?? 0) + (root.current?.scrollTop ?? 0) + 4,
+      anchor,
+    })
     setSelectedKey(card.key)
   }
 

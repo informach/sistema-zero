@@ -269,7 +269,24 @@ describe('Pensa do Família: cópias, teclado e o menu do host', () => {
   })
 
   test('"Baixar uma cópia deste quadro" nas Preferências baixa o documento', async () => {
-    const { transport } = server({ boards: [exemploGuardado()] })
+    // Um desenho válido de muitos pontos supera o limite de leitura se o JSON for indentado.
+    const stored = exemploGuardado()
+    stored.document.nodes.push({
+      id: crypto.randomUUID(),
+      kind: 'drawing',
+      x: 0,
+      y: 0,
+      text: '',
+      image: null,
+      groupId: null,
+      labels: [],
+      reference: null,
+      role: 'idea',
+      strokes: Array.from({ length: 20 }, () =>
+        Array.from({ length: 2000 }, (_, i) => ({ x: i % 400, y: i % 300 })),
+      ),
+    })
+    const { transport } = server({ boards: [stored] })
     const blobs: Blob[] = []
     const create = URL.createObjectURL
     const revoke = URL.revokeObjectURL
@@ -284,8 +301,10 @@ describe('Pensa do Família: cópias, teclado e o menu do host', () => {
       fireEvent.click(screen.getByRole('button', { name: 'Preferências' }))
       fireEvent.click(screen.getByRole('menuitem', { name: 'Baixar uma cópia deste quadro' }))
       expect(blobs.length).toBe(1)
+      expect((blobs[0] as Blob).size).toBeLessThanOrEqual(2_100_000)
       const saved = JSON.parse(await (blobs[0] as Blob).text()) as PensaBoardDocument
       expect(saved.title).toBe(adultExampleBoard().title)
+      expect(saved.nodes.at(-1)?.strokes[19]?.length).toBe(2000)
     } finally {
       URL.createObjectURL = create
       URL.revokeObjectURL = revoke
