@@ -343,6 +343,9 @@ await runFamiliaComponentBrowser(
             await aviso.waitFor({ state: 'detached' })
             assert.deepEqual(gravacoes.at(-1), { dailyLimitMinutes: null })
             assert.equal(await semLimite.getAttribute('aria-pressed'), 'true')
+            // O aviso pode sair do DOM um quadro antes de o botão ser reabilitado.
+            // Aguarda o próprio controle receber o foco, sem movê-lo pelo teste.
+            await umaHora.and(page.locator(':focus')).waitFor({ timeout: 2_000 })
             assert.equal(
               await page.evaluate(() => document.activeElement?.textContent?.trim()),
               '1 h',
