@@ -139,7 +139,7 @@
                       "accepted": [[1, 4]],
                       "reason": -1,
                       "explanation": "Quatro notas de R$ 10 e uma de R$ 5 preservam os R$ 45.",
-                      "lesson": "Em reais, dá para comparar peças diferentes e conferir quanto sobra para o próximo passo."
+                      "lesson": "O número de notas diminuiu, mas o valor total ficou igual."
                     }
                   }
                 },
@@ -321,7 +321,7 @@
                       "accepted": [[0, 1, 2]],
                       "reason": -1,
                       "explanation": "Você relacionou os três registros ao caso.",
-                      "lesson": "Procure uma saída igual à entrada. Sem tarifa, a soma continua em R$ 80."
+                      "lesson": "A instituição mantém a conta. O Pix é o meio usado para transferir o dinheiro."
                     }
                   }
                 },
@@ -352,7 +352,7 @@
                       "accepted": [[9]],
                       "reason": -1,
                       "explanation": "O saldo da loja subiu R$ 18 e o seu caiu para R$ 12.",
-                      "lesson": "Procure uma saída igual à entrada. Sem tarifa, a soma continua em R$ 80."
+                      "lesson": "Sem tarifa, o que sai de uma conta entra na outra. R$ 12 + R$ 18 = R$ 30."
                     }
                   }
                 },
@@ -565,7 +565,7 @@
                       "accepted": [[3, 1]],
                       "reason": -1,
                       "explanation": "Você encontrou a alternativa que combina com as pistas.",
-                      "lesson": "Use a finalidade do projeto para decidir o que vem primeiro."
+                      "lesson": "Com a câmera funcionando, protegê-la da chuva atende à necessidade do projeto."
                     }
                   }
                 },
@@ -745,7 +745,7 @@
                       "accepted": [[1, 1, 0, 1]],
                       "reason": -1,
                       "explanation": "O saldo de março é positivo em R$ 120.",
-                      "lesson": "Separe o resultado do período do dinheiro já comprometido."
+                      "lesson": "Compare as entradas e as saídas de março. A despesa de abril pertence ao mês seguinte."
                     }
                   }
                 },
@@ -956,7 +956,7 @@
                       "accepted": [[1, 3, 0]],
                       "reason": -1,
                       "explanation": "O pacote custa R$ 12. Três avulsos custam R$ 15.",
-                      "lesson": "Compare o gasto para atender ao pedido, mesmo que sobrem unidades."
+                      "lesson": "Compare o preço das três unidades com o do pacote."
                     }
                   }
                 },
@@ -987,7 +987,7 @@
                       "accepted": [[2, 5, 1]],
                       "reason": -1,
                       "explanation": "Na loja B, os cinco cadernos saem por R$ 25. A cobra R$ 32.",
-                      "lesson": "Compare o gasto para atender ao pedido, mesmo que sobrem unidades."
+                      "lesson": "Para comparar lojas, inclua a entrega e conte os pacotes inteiros necessários."
                     }
                   }
                 },
@@ -1165,7 +1165,7 @@
                       "accepted": [[6]],
                       "reason": -1,
                       "explanation": "Foram seis depósitos. O aumento veio dos aportes.",
-                      "lesson": "Primeiro retire da meta o que já foi guardado."
+                      "lesson": "Faltavam R$ 240. Seis semanas de R$ 40 completam a meta."
                     }
                   }
                 },
@@ -1196,7 +1196,7 @@
                       "accepted": [[6]],
                       "reason": -1,
                       "explanation": "Foram seis depósitos. O aumento veio dos aportes.",
-                      "lesson": "Primeiro retire da meta o que já foi guardado."
+                      "lesson": "Faltavam R$ 210. Mesmo guardando menos por semana, a equipe também chega à meta em seis semanas."
                     }
                   }
                 },
@@ -1383,7 +1383,7 @@
                       ],
                       "reason": -1,
                       "explanation": "Metade é 50%, ou 40 figurinhas.",
-                      "lesson": "A fração depende do total de cada turma."
+                      "lesson": "Metade de uma coleção é uma de duas partes iguais."
                     }
                   }
                 },
@@ -1414,7 +1414,7 @@
                       "accepted": [[0, 1, 1, 1], [1, 0, 1, 1], [1, 1, 0, 1], [1, 1, 1, 0]],
                       "reason": -1,
                       "explanation": "0,75 equivale a 75%. Foram separadas 90 figurinhas.",
-                      "lesson": "A fração depende do total de cada turma."
+                      "lesson": "Três quartos da coleção são três grupos de 30 figurinhas."
                     }
                   }
                 },
@@ -1594,7 +1594,7 @@
                       "accepted": [[1, 1]],
                       "reason": -1,
                       "explanation": "A nova base levou o preço a R$ 99.",
-                      "lesson": "O segundo percentual usa o preço já alterado."
+                      "lesson": "O aumento foi de R$ 10. O desconto sobre R$ 110 foi de R$ 11."
                     }
                   }
                 },
@@ -1625,7 +1625,7 @@
                       "accepted": [[1, 1]],
                       "reason": -1,
                       "explanation": "A nova base levou o preço a R$ 99.",
-                      "lesson": "O segundo percentual usa o preço já alterado."
+                      "lesson": "O desconto foi de R$ 10. O aumento sobre R$ 90 foi de R$ 9."
                     }
                   }
                 },
@@ -2440,7 +2440,7 @@
                       "accepted": [[6]],
                       "reason": -1,
                       "explanation": "A mesma verba compra seis livros.",
-                      "lesson": "Compare quantas cestas inteiras cabem no mesmo valor."
+                      "lesson": "Com o mesmo dinheiro, agora cabem seis livros em vez de nove."
                     }
                   }
                 },
@@ -2471,7 +2471,7 @@
                       "accepted": [[7]],
                       "reason": -1,
                       "explanation": "Mesmo com mais dinheiro, só cabem sete livros.",
-                      "lesson": "Compare quantas cestas inteiras cabem no mesmo valor."
+                      "lesson": "O dinheiro aumentou, mas o preço subiu mais. Agora cabem sete livros."
                     }
                   }
                 },
@@ -2651,7 +2651,7 @@
                       "accepted": [[0, 1, 2]],
                       "reason": -1,
                       "explanation": "Você relacionou os três registros ao caso.",
-                      "lesson": "A taxa de referência influencia o crédito. Verifique também contrato, prazo e risco."
+                      "lesson": "A meta Selic, a taxa DI e o IPCA descrevem aspectos diferentes da economia."
                     }
                   }
                 },
@@ -2866,7 +2866,7 @@
                       "accepted": [[0, 1, 1]],
                       "reason": -1,
                       "explanation": "A produção final somou R$ 380 no mês.",
-                      "lesson": "Separe o efeito do preço do efeito da quantidade."
+                      "lesson": "O preço do pão já inclui a farinha. Somá-la de novo contaria uma parte duas vezes."
                     }
                   }
                 },
@@ -3077,7 +3077,7 @@
                       "accepted": [[2, 1, 0]],
                       "reason": -1,
                       "explanation": "Você relacionou os três registros ao caso.",
-                      "lesson": "A data do pagamento vem antes da comparação de ganhos."
+                      "lesson": "O saldo inicial, os aportes da equipe e os juros recebidos têm origens diferentes."
                     }
                   }
                 },
@@ -3288,7 +3288,7 @@
                       "accepted": [[1, 0, 2]],
                       "reason": -1,
                       "explanation": "Você relacionou os três registros ao caso.",
-                      "lesson": "Separe o preço de venda do cumprimento do contrato."
+                      "lesson": "O risco pode vir de quem paga, do preço de venda ou da dificuldade de conseguir o dinheiro a tempo."
                     }
                   }
                 },
@@ -3319,7 +3319,7 @@
                       "accepted": [[3, 0]],
                       "reason": -1,
                       "explanation": "Você encontrou a alternativa que combina com as pistas.",
-                      "lesson": "Separe o preço de venda do cumprimento do contrato."
+                      "lesson": "Mesmo que o emissor cumpra o contrato, o preço de venda antecipada pode cair."
                     }
                   }
                 },
@@ -3747,7 +3747,7 @@
                       "accepted": [[3, 0]],
                       "reason": -1,
                       "explanation": "Você encontrou a alternativa que combina com as pistas.",
-                      "lesson": "O percentual incide na referência. Em contratos reais, confira a forma de acumular a taxa."
+                      "lesson": "110% de 10% equivalem a 11% no modelo simplificado."
                     }
                   }
                 },
@@ -4779,7 +4779,7 @@
                       "accepted": [[0, 1]],
                       "reason": -1,
                       "explanation": "A acionista participa do resultado. Quem emprestou é credor.",
-                      "lesson": "Some a venda à distribuição e desconte a compra."
+                      "lesson": "O acionista tem uma participação na empresa. O credor tem um valor a receber conforme o contrato."
                     }
                   }
                 },
@@ -5205,7 +5205,7 @@
                       "accepted": [[2, 0, 1]],
                       "reason": -1,
                       "explanation": "Você relacionou os três registros ao caso.",
-                      "lesson": "Desconfie da pressa. Nunca envie o código recebido para outra pessoa."
+                      "lesson": "Confira o preço após o teste. A pressa e o pedido de um código são sinais de alerta."
                     }
                   }
                 },
@@ -5420,7 +5420,7 @@
                       "accepted": [[1, 1, 0, 0]],
                       "reason": -1,
                       "explanation": "O material custou R$ 44.",
-                      "lesson": "Leia a pergunta primeiro. Confira somando troco e pedido."
+                      "lesson": "O cupom vale para outra compra. O frete ficou de fora porque a pergunta era só sobre o material."
                     }
                   }
                 },
@@ -5451,7 +5451,7 @@
                       "accepted": [[1, 1, 1, 0]],
                       "reason": -1,
                       "explanation": "Com frete a conta chega a R$ 52.",
-                      "lesson": "Leia a pergunta primeiro. Confira somando troco e pedido."
+                      "lesson": "Some R$ 44 de material e R$ 8 de entrega. O cupom só vale na próxima visita."
                     }
                   }
                 },
@@ -5631,7 +5631,7 @@
                       "accepted": [[1, 0, 2]],
                       "reason": -1,
                       "explanation": "Você relacionou os três registros ao caso.",
-                      "lesson": "Confira se a previdência é aberta ou fechada antes de indicar o supervisor."
+                      "lesson": "O tipo de instituição e de serviço indica qual órgão supervisiona cada caso."
                     }
                   }
                 },
@@ -6086,7 +6086,7 @@
                       "accepted": [[3, 0]],
                       "reason": -1,
                       "explanation": "Você encontrou a alternativa que combina com as pistas.",
-                      "lesson": "Poder sacar hoje e completar o ciclo de remuneração são condições diferentes."
+                      "lesson": "Com o saque total antes do aniversário, o depósito não completa o ciclo de rendimento."
                     }
                   }
                 },
@@ -6506,7 +6506,7 @@
                       "accepted": [[5]],
                       "reason": -1,
                       "explanation": "Cinco anos formam 60 pagamentos mensais.",
-                      "lesson": "A duração dos pagamentos começa na data de conversão, após a acumulação."
+                      "lesson": "Cada ano tem 12 pagamentos. Multiplique 5 por 12 para achar a duração da renda em meses."
                     }
                   }
                 },
@@ -7563,7 +7563,7 @@
                       "accepted": [[0, 1, 1, 2], [1, 0, 1, 2], [1, 1, 0, 2]],
                       "reason": -1,
                       "explanation": "A renda caiu R$ 10 neste cenário.",
-                      "lesson": "A política e os ativos distinguem os fundos. O último rendimento não garante o próximo."
+                      "lesson": "Uma sala vazia reduz a renda do imóvel. A distribuição de um fundo pode variar."
                     }
                   }
                 },
@@ -7776,7 +7776,7 @@
                       "accepted": [[3, 0]],
                       "reason": -1,
                       "explanation": "Você encontrou a alternativa que combina com as pistas.",
-                      "lesson": "Leia qual índice o fundo segue. Um BDR, por sua vez, representa outro ativo."
+                      "lesson": "A sigla ETF indica o tipo de fundo. O índice acompanhado informa a exposição da carteira."
                     }
                   }
                 },
@@ -8593,7 +8593,7 @@
                       "accepted": [[1, 0, 1, 0]],
                       "reason": -1,
                       "explanation": "Esses dois itens consomem R$ 580 no mês.",
-                      "lesson": "Divida a parte que ainda falta pelos meses disponíveis."
+                      "lesson": "São R$ 480 para quatro semanas e R$ 100 para a parte mensal da despesa anual."
                     }
                   }
                 },
@@ -8624,7 +8624,7 @@
                       "accepted": [[5]],
                       "reason": -1,
                       "explanation": "Depois do aporte, sobram R$ 295.",
-                      "lesson": "Divida a parte que ainda falta pelos meses disponíveis."
+                      "lesson": "Dos R$ 420 livres, R$ 125 vão para a meta. O restante pode atender a outras necessidades."
                     }
                   }
                 },
@@ -8806,7 +8806,7 @@
                       "accepted": [[9]],
                       "reason": -1,
                       "explanation": "Os juros somaram R$ 202,50. O total é R$ 1.702,50.",
-                      "lesson": "Converta a taxa em 0,015 e use o capital inicial nos nove períodos."
+                      "lesson": "Cada mês acrescenta R$ 22,50. Em nove meses são R$ 202,50 de juros."
                     }
                   }
                 },
@@ -8837,7 +8837,7 @@
                       "accepted": [[3, 1]],
                       "reason": -1,
                       "explanation": "O terceiro ganho usa o saldo de R$ 1.545,34 no visor, arredondado aos centavos.",
-                      "lesson": "Converta a taxa em 0,015 e use o capital inicial nos nove períodos."
+                      "lesson": "Nos juros simples, a base continua em R$ 1.500. Nos compostos, os ganhos anteriores também rendem."
                     }
                   }
                 },
@@ -9017,7 +9017,7 @@
                       "accepted": [[4]],
                       "reason": -1,
                       "explanation": "A custa R$ 600. B custa R$ 900.",
-                      "lesson": "Calcule cada variação sobre sua parte da cesta antes de combinar os sinais."
+                      "lesson": "Quatro décimos de R$ 1.500 são R$ 600. Os outros seis décimos ficam com B."
                     }
                   }
                 },
@@ -9048,7 +9048,7 @@
                       "accepted": [[10]],
                       "reason": -1,
                       "explanation": "A alta e a queda se compensam. A variação da cesta é 0%.",
-                      "lesson": "Calcule cada variação sobre sua parte da cesta antes de combinar os sinais."
+                      "lesson": "A sobe R$ 90. Uma queda de 10% em B retira os mesmos R$ 90 do custo da cesta."
                     }
                   }
                 },
@@ -9437,7 +9437,7 @@
                       "accepted": [[4]],
                       "reason": -1,
                       "explanation": "Um quilo contém quatro partes e custa R$ 20.",
-                      "lesson": "Converta gramas em quilos antes de dividir o preço."
+                      "lesson": "Divida R$ 15 por 0,75 kg para comparar o preço de um quilo."
                     }
                   }
                 },
@@ -9468,7 +9468,7 @@
                       "accepted": [[4]],
                       "reason": -1,
                       "explanation": "A exige 4 pacotes e R$ 64. Em B, 3 pacotes e R$ 8 de frete custariam R$ 56.",
-                      "lesson": "Converta gramas em quilos antes de dividir o preço."
+                      "lesson": "Compare o peso aproveitável dos pacotes inteiros e acrescente o frete uma só vez por pedido."
                     }
                   }
                 },
@@ -9679,7 +9679,7 @@
                       "accepted": [[1, 1, 0]],
                       "reason": -1,
                       "explanation": "Você separou os fatos da suposição.",
-                      "lesson": "Compare o responsável e as condições da garantia. A projeção sozinha é insuficiente."
+                      "lesson": "Na dívida, há compromisso de pagamento. Na participação, o investidor compartilha os resultados da empresa."
                     }
                   }
                 },

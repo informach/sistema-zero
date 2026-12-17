@@ -4421,7 +4421,7 @@
         "bounds": [[0, 6]],
         "visual": {
           "label": "Pacotes de A",
-          "rule": "750 g − 75 g de perda",
+          "rule": "Em A, 750 g − 75 g de perda. Em B, frete único de R$ 8.",
           "lo": 0,
           "hi": 6,
           "art": "tag",
@@ -4442,7 +4442,11 @@
           "Vou voltar só um passo e comparar.",
           "A entrada e o resultado mudaram juntos. Agora teste sua previsão."
         ],
-        "speech": ["Pacotes de A", "750 g − 75 g de perda", "Total · R$ 0"]
+        "speech": [
+          "Pacotes de A",
+          "Em A, 750 g − 75 g de perda. Em B, frete único de R$ 8.",
+          "Total · R$ 0"
+        ]
       },
       {
         "kind": "compare",
