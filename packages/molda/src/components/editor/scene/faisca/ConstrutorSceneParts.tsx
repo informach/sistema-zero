@@ -634,6 +634,7 @@ function PiecePanel({ kit, looking }: { kit: ConstrutorScene; looking: boolean }
                 <span className="sr-only">{copy.side.nameLabel}</span>
                 <input
                   type="text"
+                  name="pieceName"
                   value={kit.draft}
                   maxLength={18}
                   // biome-ignore lint/a11y/noAutofocus: o nome da peça nova pede o teclado na hora
@@ -1057,6 +1058,7 @@ export function ConstrutorDialogs({
               <span className="sr-only">{copy.plan.newLabel}</span>
               <input
                 type="text"
+                name="planItem"
                 value={kit.parteNova}
                 maxLength={60}
                 placeholder={copy.plan.empty}
@@ -1112,6 +1114,7 @@ export function ConstrutorDialogs({
             <span className="sr-only">{copy.versions.nameLabel}</span>
             <input
               type="text"
+              name="versionName"
               value={kit.versionName}
               maxLength={CREATION_VERSION_LIMITS.nameMax}
               onChange={(event) => kit.setVersionName(event.target.value)}
