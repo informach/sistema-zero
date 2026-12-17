@@ -225,12 +225,18 @@ test('Olhar do Explorador: Frente/Lado/Cima olham a mesma mesa presa, e a parada
       // Ainda a mesa presa: a mesa à vista, sem grade e sem aproximar com a roda.
       expect(named('molda-turntable-table')?.visible).toBe(true)
       expect(named('molda-ground-grid')?.visible).toBe(false)
-      const zoom = f.camera!.zoom
+      const lerZoom = () => {
+        const camera = f.camera
+        if (!(camera instanceof OrthographicCamera))
+          throw new Error('Esperava a câmera ortográfica da mesa.')
+        return camera.zoom
+      }
+      const zoom = lerZoom()
       f.canvas.dispatchEvent(
         new WheelEvent('wheel', { deltaY: -400, bubbles: true, cancelable: true }),
       )
       f.tick()
-      expect(f.camera!.zoom).toBe(zoom)
+      expect(lerZoom()).toBe(zoom)
       // De frente e de lado o chão é uma linha: sem rótulos; de cima, as casas de novo.
       expect(labels().length > 0).toBe(view === 'top')
     }
