@@ -14,9 +14,17 @@ const orientacao = (help: string) => (
   />
 )
 
-export function VozDaAplicacao({ ativa, children }: { ativa: boolean; children: ReactNode }) {
+export function VozDaAplicacao({
+  ativa,
+  children,
+  fallbackNavegador = false,
+}: {
+  ativa: boolean
+  children: ReactNode
+  fallbackNavegador?: boolean
+}) {
   return (
-    <VozDoZappyNaPlataforma ativa={ativa}>
+    <VozDoZappyNaPlataforma ativa={ativa} fallbackNavegador={fallbackNavegador}>
       <CreatorNarrationProvider value={orientacao}>{children}</CreatorNarrationProvider>
     </VozDoZappyNaPlataforma>
   )

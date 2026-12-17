@@ -13,6 +13,8 @@
 
 /** O que o host oferece para a voz do Zappy. */
 export interface StudioZappyVoice {
+  /** Só o host autoriza a leitura local quando não houver a fila completa. */
+  fallbackToBrowser?: boolean
   /**
    * Os MP3 da fala inteira, se já se sabe: as URLs na ordem; `null` quando a fala não tem voz do
    * Zappy; `undefined` quando falta perguntar.
@@ -237,7 +239,7 @@ function playFiles(urls: readonly string[], turn: number): void {
 }
 
 /**
- * Com `fixa`, só o Zappy. O leitor local fica reservado ao texto pessoal.
+ * Uma fala fixa precisa de um host ativo, inclusive para a contingência local.
  * Uma fala nova cancela a anterior.
  */
 export function speak(text: string, options: SpeakOptions = {}): void {
@@ -256,7 +258,13 @@ export function speak(text: string, options: SpeakOptions = {}): void {
   } catch {
     known = null
   }
-  if (known === null) return
+  const unavailable = () => {
+    if (voice.fallbackToBrowser && currentVoice() === voice && s.turn === turn) speakOnDevice(text)
+  }
+  if (known === null) {
+    unavailable()
+    return
+  }
   if (known) {
     playFiles(known, turn)
     return
@@ -278,5 +286,6 @@ export function speak(text: string, options: SpeakOptions = {}): void {
       const timedOut = controller.signal.aborted
       if (s.pending === controller) s.pending = null
       if (urls?.length && !timedOut) playFiles(urls, turn)
+      else unavailable()
     })
 }

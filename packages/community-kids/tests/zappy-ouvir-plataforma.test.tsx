@@ -237,3 +237,54 @@ describe('o "Ouvir" da plataforma na voz do Zappy', () => {
     }
   })
 })
+
+test('contingência lê a fila inteira em português, e a próxima tentativa volta ao Zappy', async () => {
+  const fetchMock = espiarRota()
+  try {
+    responder = () => Response.json({ audios: [MP3(1), null] })
+    render(
+      <VozDoZappyNaPlataforma ativa fallbackNavegador>
+        <ZappyOuvirButton textos={TEXTOS} />
+      </VozDoZappyNaPlataforma>,
+    )
+    fireEvent.click(await screen.findByRole('button', { name: 'Ouvir' }))
+    await waitFor(() => expect(sintese.falas.join(' ')).toBe(TEXTOS.join(' ')))
+    expect(audio.falas()).toEqual([])
+    fireEvent.click(screen.getByRole('button', { name: 'Parar' }))
+    responder = () => Response.json({ audios: [MP3(2)] })
+    fireEvent.click(screen.getByRole('button', { name: 'Ouvir' }))
+    await waitFor(() => expect(audio.falas()).toEqual([MP3(1)]))
+    act(() => audio.terminar())
+    expect(audio.falas()).toEqual([MP3(1), MP3(2)])
+    expect(pedidos).toHaveLength(2)
+    expect(sintese.falas.join(' ')).toBe(TEXTOS.join(' '))
+  } finally {
+    fetchMock.mockRestore()
+  }
+})
+
+test('cancelar durante a espera não dispara a contingência e o suporte continua sem narração', async () => {
+  const fetchMock = espiarRota()
+  try {
+    responder = () => Response.json({ audios: [null, null] })
+    const view = render(
+      <VozDoZappyNaPlataforma ativa fallbackNavegador>
+        <ZappyOuvirButton textos={TEXTOS} />
+      </VozDoZappyNaPlataforma>,
+    )
+    fireEvent.click(await screen.findByRole('button', { name: 'Ouvir' }))
+    fireEvent.click(screen.getByRole('button', { name: 'Carregando…' }))
+    await act(async () => {
+      await Promise.resolve()
+    })
+    expect(sintese.falas).toEqual([])
+    view.rerender(
+      <VozDoZappyNaPlataforma ativa={false} fallbackNavegador>
+        <ZappyOuvirButton textos={TEXTOS} />
+      </VozDoZappyNaPlataforma>,
+    )
+    expect(screen.queryByRole('button')).toBeNull()
+  } finally {
+    fetchMock.mockRestore()
+  }
+})

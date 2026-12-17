@@ -12,6 +12,7 @@ import { trechosDaFala, useSceneVoice } from './use-scene-voice'
 import {
   dividirRoteiros,
   resolverVozesDaPlataforma,
+  useFallbackNavegador,
   usePoliticaDeVoz,
   vozesJaResolvidas,
 } from './voz-zappy-plataforma'
@@ -53,6 +54,7 @@ async function arquivosDaAutoria(
 export function useNarracaoZappy(textoLivre = false) {
   const voz = useSceneVoice()
   const politica = usePoliticaDeVoz()
+  const fallbackNavegador = useFallbackNavegador()
   const hospedada = politica !== null && !textoLivre
   const [carregando, setCarregando] = useState(false)
   const [indisponivel, setIndisponivel] = useState(false)
@@ -65,7 +67,10 @@ export function useNarracaoZappy(textoLivre = false) {
     setIndisponivel(false)
     pararVoz()
   }, [pararVoz])
-  useEffect(() => () => pedido.current?.abort(), [])
+  useEffect(() => {
+    if (politica === false && !textoLivre) parar()
+    return () => pedido.current?.abort()
+  }, [politica, textoLivre, parar])
   const falar = useCallback(
     (
       textos: readonly string[],
@@ -79,15 +84,17 @@ export function useNarracaoZappy(textoLivre = false) {
         return
       }
       if (!politica) return
+      // Só antes de começar, sem dicionário antigo e sem misturar narradores.
+      const semFila = () => {
+        if (fallbackNavegador && voz.temVoz) falarLocal(textos)
+        else setIndisponivel(true)
+      }
       const efetivos = trechosDaFala(textos, roteiros).roteiros
       const partes = dividirRoteiros(efetivos)
       const arquivos = audioUrl ? [audioUrl] : filaDeVoz(efetivos, vozes)
       const prontas = vozesJaResolvidas(partes)
       if (prontas) return tocarArquivos(prontas)
-      if (prontas === null && !arquivos) {
-        setIndisponivel(true)
-        return
-      }
+      if (prontas === null && !arquivos) return semFila()
       prepararAudio()
       const controle = new AbortController()
       pedido.current = controle
@@ -102,10 +109,19 @@ export function useNarracaoZappy(textoLivre = false) {
         pedido.current = null
         setCarregando(false)
         if (urls) tocarArquivos(urls)
-        else setIndisponivel(true)
+        else semFila()
       })
     },
-    [parar, hospedada, politica, falarLocal, prepararAudio, tocarArquivos],
+    [
+      parar,
+      hospedada,
+      politica,
+      falarLocal,
+      prepararAudio,
+      tocarArquivos,
+      fallbackNavegador,
+      voz.temVoz,
+    ],
   )
   return {
     ...voz,

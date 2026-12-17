@@ -10,19 +10,31 @@ import {
 /** Fora dos hosts (prévia isolada), não há rota de voz. Dentro deles, false
  * desliga a narração sem trocar o narrador por uma voz do sistema. */
 const VozDaPlataformaContext = createContext<boolean | null>(null)
+const FallbackNavegador = createContext(false)
+export function useFallbackNavegador() {
+  return useContext(FallbackNavegador)
+}
 export function usePoliticaDeVoz() {
   return useContext(VozDaPlataformaContext)
 }
 
 export function VozDoZappyNaPlataforma({
   ativa,
+  fallbackNavegador = false,
   children,
 }: {
   /** O layout decide pela sessão: perfil de criança (ou equipe), nunca o suporte em leitura. */
+  fallbackNavegador?: boolean
   ativa: boolean
   children: ReactNode
 }) {
-  return <VozDaPlataformaContext.Provider value={ativa}>{children}</VozDaPlataformaContext.Provider>
+  return (
+    <VozDaPlataformaContext.Provider value={ativa}>
+      <FallbackNavegador.Provider value={ativa && fallbackNavegador}>
+        {children}
+      </FallbackNavegador.Provider>
+    </VozDaPlataformaContext.Provider>
+  )
 }
 
 export function useVozDoZappyNaPlataforma(): boolean {

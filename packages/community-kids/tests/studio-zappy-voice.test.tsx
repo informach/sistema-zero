@@ -61,12 +61,12 @@ afterEach(() => {
   janela.SpeechSynthesisUtterance = original.utterance
 })
 
-function espiarRota() {
+function espiarRota(mp3: string | null = MP3) {
   return spyOn(globalThis, 'fetch').mockImplementation(
     Object.assign(
       async (url: unknown, init?: RequestInit) => {
         pedidos.push({ url: String(url), corpo: JSON.parse(String(init?.body)) })
-        return Response.json({ audios: [MP3] })
+        return Response.json({ audios: [mp3] })
       },
       { preconnect: globalThis.fetch.preconnect },
     ),
@@ -133,4 +133,21 @@ describe('a voz do Zappy no Estúdio', () => {
       fetchMock.mockRestore()
     }
   })
+})
+
+test('com contingência o Estúdio lê a instrução fixa no aparelho quando falta o MP3', async () => {
+  const rota = espiarRota(null)
+  try {
+    render(
+      <VozDoZappyNaPlataforma ativa fallbackNavegador>
+        <VozDoZappyNoEstudio />
+      </VozDoZappyNaPlataforma>,
+    )
+    speak('Andar, para a direita.', { fixa: true })
+    await waitFor(() => expect(falados).toEqual(['Andar, para a direita.']))
+    expect(tocados).toEqual([])
+    expect(pedidos).toHaveLength(1)
+  } finally {
+    rota.mockRestore()
+  }
 })

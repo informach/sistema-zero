@@ -84,7 +84,10 @@ export default async function AppLayout({ children }: { children: React.ReactNod
           {/* "Como prefiro usar" (Realizador): a letra maior e o menos movimento da conta. */}
           {ownAccount ? <PreferenciasDeUsoNoHtml viewerId={session.id} /> : null}
           <PintaAccountSession audience="adult" session={session}>
-            <VozDaAplicacao ativa={ownAccount && Boolean(getEnv().ELEVENLABS_API_KEY)}>
+            <VozDaAplicacao
+              fallbackNavegador={process.env.RAILWAY_ENVIRONMENT_NAME === 'staging'}
+              ativa={ownAccount && Boolean(getEnv().ELEVENLABS_API_KEY)}
+            >
               {children}
             </VozDaAplicacao>
           </PintaAccountSession>
