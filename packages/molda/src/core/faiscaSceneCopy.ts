@@ -644,3 +644,511 @@ export const CONSTRUTOR_SCENE_COPY = {
       `Faltam ${faltam} de ${total}. Qual você resolve agora?`,
   },
 } as const
+
+/*
+ * ⭐ O Molda do Inventor (17/12/2026, prancha 3 do canvas "Pinta e Molda para o Inventor", 11 e 12
+ * anos). As frases do protótipo aprovado, com os nomes que a criança deu às peças (artigo pelo
+ * nome, `artigoDoNome`). Frase com texto da criança nunca vai para a voz da plataforma: quem
+ * decide é a oficina (`phrase.own`). Medidas em blocos (1 bloco = 1 casa = 2 unidades da grade),
+ * de meio em meio.
+ */
+
+export type InventorTarefaId = 'montar' | 'pintar' | 'animar' | 'conferir'
+export type InventorVistaId = 'perspectiva' | 'frente' | 'lado' | 'cima' | 'quatro'
+export type InventorCameraId = 'lado' | 'cima' | 'perspectiva'
+export type InventorJeitoId = 'mover' | 'girar' | 'tamanho' | 'espelho'
+export type InventorMovimentoId = 'nenhum' | 'girar' | 'balancar' | 'pular'
+export type InventorApoioId = 'eixos' | 'graus' | 'casas' | 'sombra' | 'atalhos' | 'menosMov'
+export type InventorPainelId = 'plano' | 'versoes' | 'registro' | 'arquivo' | 'apoios'
+export type InventorCheckCopyId = 'tamanho' | 'visivel' | 'contato'
+
+/** "1 bloco", "1½ blocos": o tamanho com a palavra. */
+const blocos = (n: number) => blocosPalavra(n)
+/** "a, b e c". */
+export function listaComE(itens: readonly string[]): string {
+  if (itens.length < 2) return itens.join('')
+  return `${itens.slice(0, -1).join(', ')} e ${itens.at(-1)}`
+}
+
+export const INVENTOR_SCENE_COPY = {
+  say: {
+    hint: 'Escolha uma peça e mude uma coisa por vez. Compare com o robô ao lado.',
+    tarefa: {
+      montar: 'Montar: escolha uma peça e mude uma coisa por vez.',
+      pintar: 'Pintar: uma cor por peça, ou só no topo.',
+      animar: 'Animar: um movimento simples por peça, que se repete.',
+      conferir: 'Conferir no jogo: o tamanho, o que a câmera mostra e onde o jogo encosta.',
+    },
+    vista: {
+      perspectiva: 'Perspectiva. Mudar a vista não mexe em nenhuma peça.',
+      frente: 'Vista de frente. Mudar a vista não mexe em nenhuma peça.',
+      lado: 'Vista de lado. Mudar a vista não mexe em nenhuma peça.',
+      cima: 'Vista de cima. Mudar a vista não mexe em nenhuma peça.',
+      quatro: 'As quatro vistas juntas: escolha uma peça e veja onde ela está em cada uma.',
+    },
+    camera: (nome: string) =>
+      `Câmera do jogo: ${nome.toLowerCase()}. A caixa de contato não muda com a câmera.`,
+    roboOn: 'O robô do jogo fica ao lado, como régua: 1 casa de largura e 2 blocos de altura.',
+    roboOff: 'O robô saiu da mesa.',
+    esbocoOn: 'O esboço do Pinta fica atrás da vista de frente. Compare as medidas com ele.',
+    esbocoOutra: 'O esboço aparece na vista de Frente. Troque a vista embaixo do palco.',
+    esbocoOff: 'O esboço saiu.',
+    esbocoEscolha: 'Escolha um desenho do Pinta para pôr atrás da vista de frente.',
+    esbocoFalhou: 'Não deu para abrir esse desenho do Pinta.',
+    chosen: (nome: string) => `Escolhida: ${nome}. Mude uma coisa por vez.`,
+    chosenGroup: (grupo: string, nomes: readonly string[]) =>
+      `Grupo ${grupo}: ${listaComE(nomes)}.`,
+    noPiece: 'Escolha uma peça primeiro: toque nela na mesa ou em Partes.',
+    added: (nome: string, casas: string) =>
+      `${nome} entrou ${casas}. Dê um nome que diga a função dela.`,
+    locked: (nome: string) => `A peça ${nome} está travada. Destrave em Partes para mudar.`,
+    lockedGroup: (nome: string) => `O grupo ${nome} está travado. Destrave em Partes para mudar.`,
+    jeito: {
+      mover: 'Cada toque anda meio bloco. A vista não muda: só a peça sai do lugar.',
+      girar:
+        'Girar muda a peça. Para olhar de outro lado sem mexer em nada, troque a vista embaixo do palco.',
+      tamanho: 'Cada medida muda sozinha, de meio em meio bloco. Compare com o robô para conferir.',
+      tamanhoProporcao: 'Com a proporção mantida, as três medidas mudam juntas, na mesma conta.',
+      espelho:
+        'Com o espelho de montagem, o que você faz num braço ou numa hélice aparece igual do outro lado.',
+    },
+    moved: (nome: string, como: string) => `${ONome(nome)} ${como}.`,
+    mirrored: ' O espelho fez o mesmo do outro lado.',
+    floor: 'Já está no chão: não dá para descer mais.',
+    edge: 'Ali já é a borda da mesa.',
+    sized: (adj: string) => `A peça ficou ${adj}.`,
+    proportion: 'As três medidas mudaram juntas: a proporção ficou igual.',
+    sizeMin: 'Meio bloco é o menor tamanho.',
+    sizeMax: 'Não cresce mais: passaria da mesa.',
+    sizeTurned:
+      'A peça está girada ⅛. Gire de volta para mudar uma medida só, ou mantenha a proporção.',
+    proportionOn: 'Agora as três medidas mudam juntas.',
+    proportionOff: 'Agora cada medida muda sozinha.',
+    mirrorOn: 'Espelho de montagem ligado: braços e hélices mudam juntos, um de cada lado.',
+    mirrorOff: 'O espelho de montagem desligou: cada lado muda sozinho.',
+    hidden: (nome: string) => `A peça ${nome} sumiu da mesa. Ela continua no modelo.`,
+    shown: (nome: string) => `A peça ${nome} voltou.`,
+    lockedNow: (nome: string) => `A peça ${nome} ficou travada.`,
+    unlocked: (nome: string) => `A peça ${nome} pode mudar de novo.`,
+    groupLockedNow: (nome: string) => `O grupo ${nome} ficou travado.`,
+    groupUnlocked: (nome: string) => `O grupo ${nome} pode mudar de novo.`,
+    grouped: (nome: string, grupo: string) => `A peça ${nome} entrou no grupo ${grupo}.`,
+    ungrouped: (nome: string) => `A peça ${nome} saiu do grupo.`,
+    renamed: (nome: string) => `Agora se chama ${nome}. O nome diz a função da peça?`,
+    removed: (nome: string) => `Tirei ${oNome(nome)}. O Desfazer traz de volta.`,
+    painted: (alvo: string, cor: string) => `Pintou ${alvo} de ${cor}.`,
+    noTop: 'Essa forma não tem um topo separado: pintei a peça inteira.',
+    finish: (nome: string, acabamento: string) => `${nome}: ${acabamento.toLowerCase()}.`,
+    motion: (nome: string, movimento: string) =>
+      `${nome}: ${movimento.toLowerCase()}. Toque em Ver mexer.`,
+    motionNone: (nome: string) => `${nome}: parada.`,
+    motionLocked: 'Essa peça está travada: destrave para dar um movimento.',
+    noMotion: 'Escolha uma peça com movimento para ver mexer.',
+    checked: (titulo: string) => `${titulo}: conferido. Agora é algo que você viu.`,
+    unchecked: 'Desmarcado.',
+    checkWait: 'Espere um instante: estou medindo o modelo de agora.',
+    contactOff: (nome: string) =>
+      `${nome} ficou fora do contato. No jogo, só o resto do modelo encosta.`,
+    contactOn: (nome: string) => `${nome} voltou para o contato.`,
+    usarBloqueado: (faltam: readonly string[]) => `Falta conferir: ${listaComE(faltam)}.`,
+    usarFeito: (camera: string) => `O modelo foi para o jogo, com a câmera ${camera}.`,
+    usarGuardado: 'Guardado. No Estúdio, traga o modelo pelo "Trazer do Molda".',
+    usarFalhou: 'Não deu para guardar agora. Tente de novo.',
+    undone: 'Voltou como era.',
+    redone: 'Fez de novo.',
+    plan: {
+      state: (parte: string, estado: string) => `${parte}: ${estado.toLowerCase()}.`,
+      waits: (dependencia: string) =>
+        `Esta parte espera ${dependencia}. Dá para começar, mas confira essa parte antes de terminar.`,
+      empty: 'Escreva a parte e como você vai saber que ficou pronta.',
+      added: 'Parte nova. Ela depende da última; troque se não for assim.',
+    },
+    version: {
+      noName: 'Dê um nome que diga o que esta versão tem de diferente.',
+      saved: (nome: string) => `Versão "${nome}" guardada.`,
+      tooBig: 'Essa versão ficou grande demais para guardar dentro do projeto.',
+      back: (nome: string) =>
+        `Voltou a ${nome}. O que estava antes ficou guardado como "Antes de voltar a ${nome}".`,
+      failed: 'Não deu para voltar a essa versão.',
+      compare: (nome: string, vista: string) =>
+        `Comparando ${nome}, ${vista}. Marque os critérios nas duas.`,
+    },
+    test: {
+      empty: 'Escreva o que você acha que vai acontecer. Pode começar com "Acho que".',
+      saved: 'Hipótese guardada. Teste e volte para marcar o que viu.',
+      starter: 'Pode mudar as palavras antes de guardar.',
+      heard: 'Ouvi assim. Confira o texto antes de guardar: ele fica do jeito que você falou.',
+      closed: 'Registrado. O que você viu fica junto da hipótese.',
+    },
+    credit: {
+      empty: (dica: string) => `Escreva ${dica.toLowerCase()}.`,
+      saved: 'Crédito guardado. Fica no arquivo e vai com o modelo para o Estúdio.',
+    },
+    file: {
+      json: (arquivo: string) =>
+        `${arquivo} foi para Downloads. Ele abre de novo aqui, com tudo editável.`,
+      glb: (arquivo: string) => `${arquivo} foi para Downloads: é o modelo que o jogo usa.`,
+      glbFailed: 'Não deu para fazer o modelo para o jogo agora.',
+      restored: (nome: string) => `"${nome}" voltou como uma criação nova em Minhas criações.`,
+      restoreFailed: 'Esse arquivo não abriu. Confira se é um .molda.json.',
+    },
+  },
+  rail: 'Peças para pôr na mesa',
+  railTitle: 'Peças',
+  railAdd: (nome: string) => `Pôr ${nome.toLowerCase()} na mesa`,
+  bar: {
+    plan: 'Plano',
+    versions: 'Versões',
+    log: 'Registro',
+    file: 'Arquivo',
+    supports: 'Apoios',
+  },
+  tarefas: {
+    group: 'Tarefa',
+    montar: 'Montar',
+    pintar: 'Pintar',
+    animar: 'Animar',
+    conferir: 'Conferir no jogo',
+  },
+  stage: {
+    esboco: 'Esboço',
+    esbocoTitle: 'Esboço do Pinta atrás da vista de frente',
+    esbocoLista: 'Desenhos do Pinta',
+    esbocoVazio: 'Ainda não há desenhos no Pinta.',
+    robo: 'Robô ao lado',
+    roboTitle: 'O robô do jogo como régua de tamanho',
+    label: (vista: string, nome: string) => `Vista ${vista.toLowerCase()} de ${nome}`,
+    comEsboco: ' · com o esboço do Pinta',
+    quadro: { perspectiva: 'Perspectiva', frente: 'Frente', lado: 'Lado', cima: 'Cima' },
+  },
+  vistas: {
+    rotulo: 'Vista',
+    nota: 'Mudar a vista não muda a peça.',
+    perspectiva: 'Perspectiva',
+    frente: 'Frente',
+    lado: 'Lado',
+    cima: 'Cima',
+    quatro: '4 vistas',
+  },
+  cameras: {
+    rotulo: 'Câmera do jogo',
+    nota: 'A câmera não muda o contato.',
+    lado: 'De lado',
+    cima: 'De cima',
+    perspectiva: 'Perspectiva',
+    palco: { lado: 'de lado', cima: 'de cima', perspectiva: 'em perspectiva' },
+  },
+  side: {
+    painel: {
+      montar: 'Painel de montar',
+      pintar: 'Painel de pintar',
+      animar: 'Painel de animar',
+      conferir: 'Painel de conferir no jogo',
+    },
+    escolhida: 'Escolhida',
+    nenhuma: 'Nenhuma peça escolhida',
+    grupo: (nome: string) => `grupo ${nome}`,
+    rename: 'Mudar o nome da peça',
+    renameLabel: 'Nome da peça',
+    renameOk: 'Pronto',
+    onde: (casas: string, altura: number) =>
+      `${casas}, ${altura < 0.01 ? 'no chão' : `a ${blocos(altura)} do chão`}`,
+    eixos: (x: string, y: string, z: string) => ` · x ${x} y ${y} z ${z}`,
+    relacao: (outra: string, partes: readonly string[]) =>
+      `Em relação ${artigoDoNome(outra) === 'a' ? 'à' : 'ao'} ${noMeio(outra)}: ${partes.join(', ')}.`,
+    jeitos: 'Mexer na peça',
+    jeito: { mover: 'Mover', girar: 'Girar', tamanho: 'Tamanho', espelho: 'Espelho' },
+    mover: {
+      esquerda: '← Esquerda',
+      direita: 'Direita →',
+      tras: '↑ Para trás',
+      frente: '↓ Para a frente',
+      subir: 'Subir',
+      descer: 'Descer',
+    },
+    girar: {
+      menos: (fracao: string) => `↺ ${fracao}`,
+      mais: (fracao: string) => `↻ ${fracao}`,
+      rotulo: (sentido: 'menos' | 'mais', fracao: string) =>
+        `Girar ${fracao} para a ${sentido === 'menos' ? 'esquerda' : 'direita'}`,
+    },
+    medidas: { largura: 'Largura', altura: 'Altura', fundo: 'Fundo' },
+    menor: (medida: string) => `${medida} menor`,
+    maior: (medida: string) => `${medida} maior`,
+    proporcao: 'Manter a proporção',
+    espelho: 'Espelho de montagem',
+    par: (nome: string) => `Par: ${nome}.`,
+    semPar: 'Esta peça não tem par do outro lado.',
+    comparar: 'Comparar a mudança',
+    agora: (medidas: string, casas: string, giro: string) =>
+      `Agora: ${medidas}, ${casas}, ${giro}. Mude algo e compare aqui.`,
+    roboMede: ' O robô tem 1 × 2 × 1.',
+    antesAgora: (
+      antes: string,
+      casasAntes: string,
+      agora: string,
+      casasAgora: string,
+      mudou: readonly string[],
+      igual: readonly string[],
+    ) =>
+      `Antes: ${antes}, ${casasAntes}. Agora: ${agora}, ${casasAgora}. ${
+        mudou.length
+          ? `Mudou: ${listaComE(mudou)}. Ficou igual: ${listaComE(igual)}.`
+          : 'Voltou a ficar como era.'
+      }`,
+    aspectos: {
+      lugar: 'o lugar',
+      tamanho: 'o tamanho',
+      proporcao: 'a proporção',
+      direcao: 'a direção',
+    },
+    afeta: (velhas: number) =>
+      `Isso também muda: o tamanho e o contato no jogo.${
+        velhas
+          ? ` ${velhas} ${velhas === 1 ? 'conferência ficou' : 'conferências ficaram'} para conferir de novo.`
+          : ''
+      }`,
+    irConferir: 'Conferir no jogo',
+    partes: 'Partes',
+    grupoLinha: (nome: string, n: number) => `${nome} (${n})`,
+    olho: (escondida: boolean, nome: string) => `${escondida ? 'Mostrar' : 'Esconder'} ${nome}`,
+    olhoGrupo: (escondido: boolean, nome: string) =>
+      `${escondido ? 'Mostrar' : 'Esconder'} o grupo ${nome}`,
+    cadeado: (travada: boolean, nome: string) => `${travada ? 'Destravar' : 'Travar'} ${nome}`,
+    cadeadoGrupo: (travado: boolean, nome: string) =>
+      `${travado ? 'Destravar' : 'Travar'} o grupo ${nome}`,
+    novoGrupo: 'Novo grupo com esta peça',
+    porNoGrupo: (grupo: string) => `Pôr no grupo ${grupo}`,
+    tirarDoGrupo: 'Tirar do grupo',
+    tirar: 'Tirar a peça',
+    pintarAlvo: 'Onde pintar',
+    pintarPeca: 'A peça inteira',
+    pintarTopo: 'Só o topo',
+    cores: 'Cores',
+    coresProjeto: 'Cores do projeto',
+    coresProjetoNota: '· as mesmas do Pinta',
+    acabamento: 'Acabamento',
+    fosco: 'Fosco',
+    brilho: 'Com brilho',
+    pintarNota:
+      'Uma cor por peça ou só no topo. Texturas e pintura pixel a pixel ficam para depois.',
+    movimentoPara: (nome: string) => `Um movimento para ${nome}`,
+    movimentos: { nenhum: 'Parada', girar: 'Girar', balancar: 'Balançar', pular: 'Pular' },
+    velocidade: 'Velocidade',
+    devagar: 'Mais devagar',
+    rapido: 'Mais rápido',
+    voltas: (n: string, um: boolean) => `${n} ${um ? 'volta' : 'voltas'} por segundo`,
+    vezes: (n: string, um: boolean) => `${n} ${um ? 'vez' : 'vezes'} por segundo`,
+    verMexer: 'Ver mexer',
+    parar: 'Parar',
+    umPasso: 'Um passo',
+    oQueMexe: 'O que mexe neste modelo',
+    mexeLinha: (nome: string, movimento: string, vel: string) =>
+      `${nome}: ${movimento.toLowerCase()}, ${vel} por segundo`,
+    nadaMexe: 'Nada mexe ainda.',
+    animarNota:
+      'Cada peça tem um movimento simples, que se repete. Ossos e passos de personagem ficam para depois.',
+  },
+  conferir: {
+    titulo: 'Conferir no jogo',
+    nota: 'A câmera do jogo e a caixa de contato são coisas separadas. Confira uma de cada vez.',
+    titulos: { tamanho: 'Tamanho', visivel: 'O que a câmera mostra', contato: 'Contato' },
+    estados: { hipotese: 'Hipótese', conferido: 'Conferido', mudou: 'Mudou depois' },
+    botao: { hipotese: 'Conferi', conferido: 'Conferido ✓', mudou: 'Conferir de novo' },
+    hipotese: (texto: string) => `Sua hipótese: ${texto}`,
+    tamanho: (l: string, a: string, f: string, vezes: string) =>
+      `De ponta a ponta, o modelo tem ${l} de largura, ${a} de altura e ${f} de fundo. O robô tem 1 × 2 × 1: o modelo fica ${vezes} vezes mais largo que ele.`,
+    tamanhoVazio: 'Ponha uma peça na mesa para medir.',
+    mostra: (camera: string, vistas: number, total: number, escondidas: readonly string[]) =>
+      `${capital(camera)}, aparecem ${vistas} de ${total} ${total === 1 ? 'peça' : 'peças'}.${
+        escondidas.length
+          ? ` Fica escondida: ${listaComE(escondidas)}.`
+          : ' Nenhuma fica escondida.'
+      }`,
+    contatoInteiro: (largura: string) =>
+      `A caixa de contato vai de ponta a ponta: ${largura} de largura. O modelo encosta por qualquer peça.`,
+    contatoCorpo: (largura: string, fora: readonly string[]) =>
+      `Contato só no corpo: sem ${listaComE(fora)}, a caixa tem ${largura} de largura.`,
+    contatoAcao: (nome: string) => `${nome} fora do contato`,
+    contatoEscolha: 'Escolha uma peça para tirar do contato',
+    contatoTitulo: 'Contato só no corpo',
+    peso: (kb: number, cabe: boolean) =>
+      `O modelo para o jogo tem cerca de ${kb} KB: ${cabe ? 'cabe no jogo.' : 'grande demais para o jogo.'}`,
+    pesoMedindo: 'Medindo o peso do modelo para o jogo…',
+    pesoFalhou: 'Não deu para medir o peso agora.',
+    usar: 'Usar no jogo',
+    faltam: { tamanho: 'o tamanho', visivel: 'o que a câmera mostra', contato: 'o contato' },
+  },
+  panels: {
+    close: 'Fechar',
+    plano: {
+      titulo: 'Plano',
+      resumo: (feitas: number, total: number) => `${feitas} de ${total} partes feitas`,
+      nota: 'As partes vieram da missão do Pensa. Cada uma diz do que depende e como você confere que ficou pronta.',
+      notaPropria:
+        'Escreva as partes do modelo. Cada uma diz do que depende e como você confere que ficou pronta.',
+      estados: { fazer: 'Fazer', fazendo: 'Fazendo', feito: 'Feito' },
+      avancar: (nome: string, estado: string) => `${nome}: ${estado}. Avançar`,
+      espera: (nome: string) => `Espera: ${nome}`,
+      depende: (nome: string) => `Depende de: ${nome} ✓`,
+      comoConfiro: (texto: string) => `Como confiro: ${texto || 'escreva como vai conferir'}`,
+      estimei: (n: number) => `Estimei ${n} ${n === 1 ? 'aula' : 'aulas'}`,
+      levou: (n: number, m: number) =>
+        `Estimei ${n} ${n === 1 ? 'aula' : 'aulas'}, levou ${m} ${m === 1 ? 'aula' : 'aulas'}.`,
+      menos: 'Estimar menos aulas',
+      mais: 'Estimar mais aulas',
+      nova: 'Nova parte',
+      como: 'Como confiro',
+      dependeDe: 'Depende de',
+      nenhuma: 'Nenhuma',
+      por: 'Pôr no plano',
+    },
+    versoes: {
+      titulo: 'Versões',
+      conta: (n: number, max: number) => `${n} de ${max}`,
+      agora: 'Agora',
+      semGuardar: 'sem guardar',
+      comparar: 'Comparar',
+      compararLabel: (nome: string) => `Comparar ${nome}`,
+      voltar: 'Voltar a esta',
+      voltarLabel: (nome: string) => `Voltar à versão ${nome}`,
+      deQualLado: 'Comparar de qual lado',
+      lados: { frente: 'De frente', cima: 'De cima' },
+      ladoFrase: { frente: 'de frente', cima: 'de cima' },
+      criterios: { jogo: 'Cabe no jogo', ideia: 'Parece com a ideia' },
+      criteriosNota: 'Marque os critérios nas duas: assim a escolha fica explicada.',
+      nome: 'Nome da versão',
+      porque: 'O que mudou e por quê (se quiser)',
+      guardar: 'Guardar versão',
+      hoje: (hora: string) => `hoje, ${hora}`,
+      desenho: (nome: string, lado: string) => `${nome}, ${lado}`,
+    },
+    registro: {
+      titulo: 'Registro de testes',
+      nota: 'Hipótese é o que você acha que vai acontecer. Conferido é o que você testou e viu.',
+      estados: {
+        aberta: 'Hipótese',
+        confirmou: 'Conferido: confirmou',
+        naoConfirmou: 'Conferido: não confirmou',
+      },
+      ligada: (conferencia: string) => `Ligada a: ${conferencia}, em Conferir no jogo`,
+      viu: (texto: string) => `O que vi: ${texto}`,
+      confirmou: 'Testei: confirmou',
+      naoConfirmou: 'Testei: não confirmou',
+      viuConfirmou: 'Testei e aconteceu o que eu achava.',
+      viuNao: 'Testei e não foi assim. Vale outra hipótese.',
+      comecos: 'Começar de uma ideia',
+      nova: 'Nova hipótese',
+      placeholder: 'Acho que…',
+      falar: 'Falar a hipótese',
+      guardar: 'Guardar',
+      hoje: 'hoje',
+      ontem: 'ontem',
+      inicios: {
+        montar: [
+          ['Acho que, de cima, uma peça esconde outra.', 'visivel'],
+          ['Acho que o modelo passa da mesa.', null],
+        ],
+        pintar: [
+          ['Acho que o topo claro aparece melhor de cima.', 'visivel'],
+          ['Acho que as cores combinam com o desenho do Pinta.', null],
+        ],
+        animar: [
+          ['Acho que 2 voltas por segundo parece rápido demais.', null],
+          ['Acho que, mexendo, uma peça encosta na outra.', null],
+        ],
+        conferir: [
+          ['Acho que o modelo fica grande demais perto do robô.', 'tamanho'],
+          ['Acho que o jogo encosta nas pontas do modelo.', 'contato'],
+        ],
+      } as Record<InventorTarefaId, ReadonlyArray<readonly [string, InventorCheckCopyId | null]>>,
+    },
+    arquivo: {
+      titulo: 'Arquivo e créditos',
+      ficha: {
+        arquivo: 'Arquivo',
+        formato: 'Formato',
+        tamanho: 'Tamanho',
+        mudou: 'Mudou',
+        autoria: 'Autoria',
+      },
+      formato: 'Molda editável: peças, grupos e versões',
+      autoria: (apelido: string) => `${apelido} (o seu apelido)`,
+      autoriaSem: 'Você',
+      baixar: 'Baixar o editável',
+      glb: 'Modelo para o jogo',
+      glbNota:
+        'O .glb é o que o jogo usa. A versão editável continua aqui, com peças, grupos e versões.',
+      trazer: 'Trazer de volta um arquivo seu',
+      trazerNota: 'Um .molda.json que você baixou antes volta como uma criação nova.',
+      creditos: 'Créditos e referências',
+      tipoGrupo: 'Tipo do crédito',
+      tipos: { mim: 'Feito por mim', reuso: 'Reutilizado', ajuda: 'Ajuda recebida' },
+      dicas: { mim: 'O que você fez', reuso: 'De onde veio', ajuda: 'Quem ajudou e como' },
+      creditoLabel: 'De onde veio ou quem ajudou',
+      guardar: 'Guardar',
+      semCreditos: 'Ainda não há créditos.',
+    },
+    apoios: {
+      titulo: 'Apoios',
+      itens: {
+        eixos: [
+          'Eixos e números',
+          'x, y e z contados a partir do canto da casa A1. Nunca dá número negativo.',
+        ],
+        graus: ['Giros em graus', '90° e 45° no lugar de ¼ e ⅛.'],
+        casas: ['Casas na mesa', 'Letras e números nas bordas da mesa.'],
+        sombra: ['Sombra no chão', 'Mostra onde fica a peça que está no alto.'],
+        atalhos: ['Atalhos na tela', 'As letras no rodapé.'],
+        menosMov: ['Menos movimento', 'Ver mexer anda um passo por toque.'],
+      } as Record<InventorApoioId, readonly [string, string]>,
+      plataforma: 'Apoios de uso',
+    },
+  },
+  footer: {
+    zappy: 'Zappy',
+    ouvir: 'Ouvir a dica',
+    atalhos: { mover: 'mover', girar: 'girar', tamanho: 'tamanho', vistas: 'vistas' },
+  },
+  giro: {
+    sem: 'sem giro',
+    graus: (g: number) => `girada ${g}°`,
+    fracao: {
+      45: 'girada ⅛',
+      90: 'girada ¼',
+      135: 'girada ⅜',
+      180: 'girada meia volta',
+      225: 'girada ⅝',
+      270: 'girada ¾',
+      315: 'girada ⅞',
+    } as Record<number, string>,
+  },
+  mover: {
+    esquerda: 'foi para a esquerda',
+    direita: 'foi para a direita',
+    tras: 'foi para trás',
+    frente: 'veio para a frente',
+    subir: 'subiu meio bloco',
+    descer: 'desceu meio bloco',
+  },
+  girou: (fracao: string, sentido: 'menos' | 'mais') =>
+    `girou ${fracao} para a ${sentido === 'menos' ? 'esquerda' : 'direita'}`,
+  medidaAdj: {
+    largura: ['mais larga', 'mais estreita'],
+    altura: ['mais alta', 'mais baixa'],
+    fundo: ['mais funda', 'mais rasa'],
+  } as const,
+  relacao: {
+    mesmaAltura: 'na mesma altura',
+    emCima: 'em cima',
+    embaixo: 'embaixo',
+    maisAlta: 'mais alta',
+    maisBaixa: 'mais baixa',
+    centrada: 'centrada',
+    lado: (esquerda: boolean, casas: string) =>
+      `${esquerda ? 'à esquerda' : 'à direita'}, a ${casas} de distância`,
+    mesmoFundo: 'no mesmo fundo',
+    tras: 'mais para trás',
+    frente: 'mais para a frente',
+  },
+} as const

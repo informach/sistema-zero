@@ -16,6 +16,11 @@
  * sanitizador antigo e perderiam os campos calados). O medidor do backup soma o dígito a mais.
  * Como o corpo de cada desenho na nuvem é este envelope com um asset (`assetToJson`), a v10 também
  * impede uma aba antiga de baixar o desenho e cortá-lo.
+ *
+ * A v11 (Inventor, 17/12/2026) é a do formato do Inventor (`vectorNeedsInventorFormat`: grupos de
+ * camadas, mais de 6 camadas, plano, registro, créditos, conferências, versão com "por quê") e dos
+ * créditos da foto trazida (`pixelNeedsInventorFormat`). O leitor do Construtor (até 10) recusa o
+ * arquivo inteiro em vez de cortar os campos.
  */
 
 import { tileLayerToWire } from '../assets/wire'
@@ -25,6 +30,7 @@ import { REGION_METADATA_BUDGET } from '../core/mapDocumentBoundary'
 import {
   isTileLayer,
   type PintaAsset,
+  pixelNeedsInventorFormat,
   sanitizePintaAsset,
   tilemapNeedsV2,
   tilemapNeedsV3,
@@ -34,6 +40,7 @@ import {
   tilemapNeedsV7,
   tilesetNeedsV4,
   vectorNeedsConstrutorFormat,
+  vectorNeedsInventorFormat,
   withPintaSchemaStamp,
 } from '../core/project'
 import { PINTA_MAX_SCHEMA, PINTA_RESOURCE_LIMITS } from '../core/projectConfig'
@@ -63,6 +70,11 @@ const COLLISION_SCENE_VERSION = 7
  * passo A do rollout (`CONSTRUTOR_FORMATO`); só sai quando um desenho tem os campos novos.
  */
 const VECTOR_LAYERS_VERSION = 10
+/**
+ * O formato do Inventor (grupos, plano, registro, créditos, conferências). O leitor aceita já no
+ * passo A (`INVENTOR_FORMATO`); só sai quando um desenho tem os campos do Inventor.
+ */
+const INVENTOR_VERSION = 11
 const READABLE_VERSIONS: ReadonlySet<unknown> = new Set([
   BASE_VERSION,
   OBJECTS_VERSION,
@@ -72,6 +84,7 @@ const READABLE_VERSIONS: ReadonlySet<unknown> = new Set([
   RESOURCE_SCENE_VERSION,
   COLLISION_SCENE_VERSION,
   VECTOR_LAYERS_VERSION,
+  INVENTOR_VERSION,
 ])
 export function canReadPintaBackupEnvelope(version: unknown): version is number {
   return READABLE_VERSIONS.has(version)
@@ -550,6 +563,7 @@ export function assetNeedsV5(asset: PintaAsset): boolean {
  * o arquivo inteiro com recado, em vez de importar os mapas cortados.
  */
 export function envelopeVersionFor(assets: readonly PintaAsset[]): number {
+  if (assets.some(assetNeedsV11)) return INVENTOR_VERSION
   if (assets.some(assetNeedsV10)) return VECTOR_LAYERS_VERSION
   if (
     assets.some((asset) =>
@@ -583,6 +597,13 @@ export function assetNeedsV10(asset: PintaAsset): boolean {
     (asset.kind === 'vector-sprite' || asset.kind === 'vector-background') &&
     vectorNeedsConstrutorFormat(asset)
   )
+}
+
+/** O desenho usa algo do formato do Inventor? Só o envelope 11 descreve. */
+export function assetNeedsV11(asset: PintaAsset): boolean {
+  if (asset.kind === 'vector-sprite' || asset.kind === 'vector-background')
+    return vectorNeedsInventorFormat(asset)
+  return pixelNeedsInventorFormat(asset)
 }
 
 /** O desenho usa algo que só o envelope v2 descreve (objetos, peças por camada)? */

@@ -267,6 +267,26 @@ export interface PintaHostAdapter {
    * Fazendo, Feito, guardado neste aparelho); sem elas, a criança escreve a própria lista.
    */
   planParts?: readonly { id: string; name: string }[]
+  /**
+   * O botão "Falar" do Registro do Inventor (17/12/2026): o host desenha o botão de voz (o Falar
+   * do Kids) e entrega o texto transcrito em `onTexto`; o texto vai para o campo, a criança confere
+   * e guarda. Ausente = sem o botão. O tipo vem por `import('react')` inline, como o
+   * `renderPlatformListen`.
+   */
+  renderVoiceInput?: (props: PintaVoiceInputProps) => import('react').ReactNode
+  /**
+   * O apelido PÚBLICO da criança, para a autoria no Arquivo do Inventor (nunca o nome). Ausente ou
+   * `null` = a ficha diz que ainda não há apelido.
+   */
+  authorNickname?: string | null
+}
+
+/** O que o Pinta passa ao botão "Falar" do host (`PintaHostAdapter.renderVoiceInput`). */
+export interface PintaVoiceInputProps {
+  /** O rótulo do botão ("Falar a hipótese"). */
+  rotulo: string
+  /** O texto transcrito: vai para o campo; a criança confere e guarda. */
+  onTexto: (texto: string) => void
 }
 
 /** Um arquivo que o responsável mandou (`.pinta.json` ou `.zip` do Pinta). */

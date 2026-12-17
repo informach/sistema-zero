@@ -12,6 +12,7 @@ import { PintaClient } from '@/components/kids/pinta-client'
 import { ToolRouteRecado } from '@/components/kids/tool-route-recado'
 import { canOpenPensaStudioTask } from '@/lib/pensa-capabilities'
 import { toolInBand, toolOpensAtBand } from '@/lib/tool-opens-at'
+import { inventorHostExtras } from '@/server/inventor-host'
 import {
   checkPintaAccessReadonly,
   getGamificationReadonly,
@@ -68,9 +69,13 @@ export default async function PintaPage() {
     tools,
     unlocks: unlocksRes,
   })
+  // A tela do Inventor: o "Falar" do Registro e a autoria pelo apelido (só na faixa Inventor).
+  const inventor = await inventorHostExtras(tools.band, session)
   return (
     <PintaClient
       band={tools.band}
+      voiceInputEnabled={inventor.voiceInputEnabled}
+      authorNickname={inventor.authorNickname}
       viewerId={session?.id ?? null}
       studioAvailable={studioAvailable}
       narrationEnabled={Boolean(getEnv().ELEVENLABS_API_KEY)}

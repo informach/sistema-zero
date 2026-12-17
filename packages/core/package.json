@@ -128,6 +128,7 @@
     "./course/module-animation": "./src/course/module-animation.ts",
     "./creations": "./src/creations/index.ts",
     "./creations/named-versions": "./src/creations/named-versions.ts",
+    "./creations/inventor-work": "./src/creations/inventor-work.ts",
     "./creations/numbered-intent": "./src/creations/numbered-intent.ts",
     "./creations/lesson-creation-intent": "./src/creations/lesson-creation-intent.ts",
     "./creations/current-owned-lesson": "./src/creations/current-owned-lesson.ts",

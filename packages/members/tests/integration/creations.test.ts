@@ -580,6 +580,39 @@ describe('criações guardadas na conta — HTTP', () => {
     expect((await listOf(ctx, 'molda'))[0].formatVersion).toBe(2)
   })
 
+  test('Inventor (17/12/2026): o vetor do Pinta em 3 e a cena do Molda em 4 entram; quem declara menos recebe a recusa de sempre', async () => {
+    const ctx = buildWithTools()
+    grantLifetime(ctx.entitlements, { userId: ACCOUNT, courseRef: 'molda' })
+    const vetor = await saveItem(ctx, 'pinta', 'heroi-vetor', {
+      kind: 'vector-sprite',
+      formatVersion: 3,
+    })
+    expect(vetor.item.formatVersion).toBe(3)
+    // O cliente do Construtor (declara 2 no vetor) não sobe por cima do desenho do Inventor.
+    const construtor = await reserve(ctx, 'pinta', 'heroi-vetor', {
+      kind: 'vector-sprite',
+      formatVersion: 2,
+      baseRevision: vetor.item.revision,
+    })
+    expect(construtor.status).toBe(409)
+    expect(await json(construtor)).toMatchObject({
+      error: { code: 'CREATION_CLIENT_OUTDATED' },
+      details: { requiredVersion: 3 },
+    })
+    const cena = await saveItem(ctx, 'molda', 'robo', { kind: 'model', formatVersion: 4 })
+    expect(cena.item.formatVersion).toBe(4)
+    const antiga = await reserve(ctx, 'molda', 'robo', {
+      kind: 'model',
+      formatVersion: 3,
+      baseRevision: cena.item.revision,
+    })
+    expect(antiga.status).toBe(409)
+    expect(await json(antiga)).toMatchObject({
+      error: { code: 'CREATION_CLIENT_OUTDATED' },
+      details: { requiredVersion: 4 },
+    })
+  })
+
   test('reserva nova invalida upload antigo sem permitir que ele volte por cima', async () => {
     const ctx = buildWithTools()
     const old = await json(await reserve(ctx, 'studio', 'concorrente'))

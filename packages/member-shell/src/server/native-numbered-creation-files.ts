@@ -103,7 +103,10 @@ function monolithic(ticket: NumberedCreationTicket) {
       ticket.metadata.formatVersion !== 1 &&
       ticket.metadata.formatVersion !== 2 &&
       // 3 = a cena com as versões nomeadas do Construtor (`sceneToJson` no passo B).
-      ticket.metadata.formatVersion !== 3)
+      ticket.metadata.formatVersion !== 3 &&
+      // 4 = a cena com o plano, o registro, os créditos e a marca `noContact` do Inventor
+      // (`INVENTOR_FORMATO`): o leitor aceita antes de o gravador escrever (passo A).
+      ticket.metadata.formatVersion !== 4)
   )
     throw new NativeNumberedFileFormatError()
 }

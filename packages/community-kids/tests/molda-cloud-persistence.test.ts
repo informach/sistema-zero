@@ -1580,9 +1580,10 @@ describe('Construtor: a cena com versões nomeadas (formato 3)', () => {
     }
   })
 
-  test('um cliente que só lê 2 vê o 3 como formato mais novo e não baixa', async () => {
-    // O leitor do passo A lê 3; o de antes (teto 2) recusa: é o que o `formatVersionOf` protege.
+  test('um cliente que só lê 3 vê o 4 como formato mais novo e não baixa', async () => {
+    // O leitor do passo A do Inventor lê 4 (o Construtor gravou 3); o de antes (teto 3) recusa: é o
+    // que o `formatVersionOf` protege.
     const { MOLDA_MAX_READ_VERSION } = await import('@sistemazero/molda/assets')
-    expect(MOLDA_MAX_READ_VERSION).toBe(3)
+    expect(MOLDA_MAX_READ_VERSION).toBe(4)
   })
 })

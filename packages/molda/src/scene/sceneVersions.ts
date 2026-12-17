@@ -18,6 +18,7 @@ import {
   restoreNamedVersion,
 } from '@sistemazero/core/creations/named-versions'
 import type { MoldaSceneDocument, MoldaSceneVersion, MoldaSceneVersionSnapshot } from './document'
+import { withSceneFormat } from './inventorFormat'
 import { sceneVersionsChars } from './versionSize'
 
 /** O retrato da cena de agora, sem as versões. Cópia funda (pixels incluídos). */
@@ -38,10 +39,12 @@ export function snapshotScene(doc: MoldaSceneDocument): MoldaSceneVersionSnapsho
   return structuredClone(snapshot)
 }
 
-/** O documento com a lista nova: 3 com versões, 2 sem nenhuma. */
+/** O documento com a lista nova: 3 com versões, 2 sem nenhuma (4 com trabalho do Inventor). */
 function withVersions(doc: MoldaSceneDocument, versions: MoldaSceneVersion[]): MoldaSceneDocument {
   const { versions: _old, ...rest } = doc
-  return versions.length ? { ...rest, formatVersion: 3, versions } : { ...rest, formatVersion: 2 }
+  return withSceneFormat(
+    versions.length ? { ...rest, formatVersion: 3, versions } : { ...rest, formatVersion: 2 },
+  )
 }
 
 /**

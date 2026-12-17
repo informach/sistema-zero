@@ -7,7 +7,9 @@ Object.assign(globalThis, { IS_REACT_ACT_ENVIRONMENT: true })
 const { act } = await import('react')
 const { createRoot } = await import('react-dom/client')
 const { useFaiscaToolHost } = await import('../../src/components/creator/faisca-tool-host')
-const { CONSTRUTOR_FORMATO } = await import('@sistemazero/core/creations/named-versions')
+const { CONSTRUTOR_FORMATO, INVENTOR_FORMATO } = await import(
+  '@sistemazero/core/creations/named-versions'
+)
 
 type Visto = ReturnType<typeof useFaiscaToolHost>
 
@@ -65,6 +67,28 @@ test('o Construtor só tem tela cheia com o formato novo ligado (passo B)', () =
     desligado.desmontar()
   } finally {
     CONSTRUTOR_FORMATO.grava = antes
+  }
+})
+
+test('o Inventor só tem tela cheia e "Como fazer" com o formato dele ligado (passo B)', () => {
+  const antes = INVENTOR_FORMATO.grava
+  try {
+    INVENTOR_FORMATO.grava = true
+    const ligado = montar('inventor', true)
+    expect(marcado()).toBe(true)
+    expect(ligado.vistos.at(-1)?.inventor).toBe(true)
+    expect(ligado.vistos.at(-1)?.askHelp).toEqual({ href: '/como-fazer', label: 'Como fazer' })
+    ligado.trocar('inventor', false)
+    expect(marcado()).toBe(false)
+    ligado.desmontar()
+    INVENTOR_FORMATO.grava = false
+    const desligado = montar('inventor', true)
+    expect(marcado()).toBe(false)
+    expect(desligado.vistos.at(-1)?.inventor).toBe(false)
+    expect(desligado.vistos.at(-1)?.askHelp).toBeNull()
+    desligado.desmontar()
+  } finally {
+    INVENTOR_FORMATO.grava = antes
   }
 })
 

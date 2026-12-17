@@ -25,6 +25,8 @@ export function sceneViewportProbe() {
     referenceGuide: SceneReferenceGuideState | null
     /** Cada foto pedida (`captureImage`): tamanho e ângulo. */
     captures: Array<{ size: number; angle: number }>
+    /** Cada pedido das "4 vistas" do Inventor (`setQuadView`), em ordem. */
+    quadView: boolean[]
   }> = []
   const factory: SceneViewportFactory = (_canvas, callbacks) => {
     const state: (typeof ports)[number] = {
@@ -39,6 +41,7 @@ export function sceneViewportProbe() {
       frames: [],
       referenceGuide: null,
       captures: [],
+      quadView: [],
     }
     ports.push(state)
     return {
@@ -59,6 +62,9 @@ export function sceneViewportProbe() {
       },
       setTurntableStop: (stop) => {
         state.turntable.push(stop)
+      },
+      setQuadView: (on) => {
+        state.quadView.push(on)
       },
       setMovementStep: (step) => {
         state.movementStep = step

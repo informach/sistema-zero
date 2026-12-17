@@ -46,6 +46,8 @@ export interface CamadaVista {
   semNome: boolean
   /** Já está em `vectorLayers` (senão é um grupo que o desenho trouxe). */
   guardada: boolean
+  /** Inventor (17/12/2026): o grupo de camadas a que ela pertence (só quando há). */
+  groupId?: string
 }
 
 const NOME_AUTOMATICO = /^Camada \d+$/
@@ -131,17 +133,24 @@ export function camadasDoDesenho(asset: DesenhoComCamadas): CamadaVista[] {
       hidden: formas.length > 0 && formas.every((shape) => shape.hidden === true),
       semNome: nomeEhAutomatico(layer.name),
       guardada: layer.guardada,
+      ...(layer.groupId ? { groupId: layer.groupId } : {}),
     }
   })
 }
 
 /** A lista que vai para o arquivo, a partir das linhas do painel. */
-function paraGravar(linhas: readonly CamadaVista[]): PintaVectorLayer[] {
-  return linhas.map(({ id, name, locked }) => (locked ? { id, name, locked: true } : { id, name }))
+export function paraGravar(linhas: readonly CamadaVista[]): PintaVectorLayer[] {
+  return linhas.map(({ id, name, locked, groupId }) => ({
+    id,
+    name,
+    ...(locked ? { locked: true } : {}),
+    ...(groupId ? { groupId } : {}),
+  }))
 }
 
 export type AcaoNasCamadas =
-  | { tipo: 'nova'; id: string; nome?: string }
+  /** `grupo` (Inventor): a camada nova já nasce no grupo. */
+  | { tipo: 'nova'; id: string; nome?: string; grupo?: string }
   | { tipo: 'nome'; id: string; nome: string }
   | { tipo: 'olho'; id: string }
   | { tipo: 'cadeado'; id: string }
@@ -214,14 +223,19 @@ export function ordenarQuadro(frame: VectorFrame, ordem: readonly string[]): Vec
 /**
  * Aplica uma ação nas camadas, em todos os quadros, num desenho novo (um commit). Devolve o MESMO
  * desenho quando a ação não se aplica: camada que não existe, nome vazio ou igual, sétima camada,
- * subir a de cima, tirar a travada ou a única.
+ * subir a de cima, tirar a travada ou a única. `max` é o teto da tela (6 no Construtor, 12 no
+ * Inventor).
  */
-export function acaoNasCamadas<A extends DesenhoComCamadas>(asset: A, acao: AcaoNasCamadas): A {
+export function acaoNasCamadas<A extends DesenhoComCamadas>(
+  asset: A,
+  acao: AcaoNasCamadas,
+  max: number = CAMADAS_MAX,
+): A {
   const linhas = camadasDoDesenho(asset)
   const index = linhas.findIndex((linha) => linha.id === acao.id)
 
   if (acao.tipo === 'nova') {
-    if (index !== -1 || linhas.length >= CAMADAS_MAX) return asset
+    if (index !== -1 || linhas.length >= max) return asset
     const nome = (acao.nome ?? '').trim().slice(0, NOME_CAMADA_MAX)
     const nova: CamadaVista = {
       id: acao.id,
@@ -230,6 +244,7 @@ export function acaoNasCamadas<A extends DesenhoComCamadas>(asset: A, acao: Acao
       hidden: false,
       semNome: !nome,
       guardada: true,
+      ...(acao.grupo ? { groupId: acao.grupo } : {}),
     }
     // A nova entra em cima de todas (na frente), como no canvas.
     return { ...asset, vectorLayers: paraGravar([...linhas, nova]) }

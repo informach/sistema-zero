@@ -129,8 +129,31 @@ export const PINTA_MAX_SCHEMA = PINTA_COLLISION_SCHEMA
  */
 export const PINTA_VECTOR_SCHEMA = 1
 
-/** Os tetos das camadas com nome do Construtor. */
-export const PINTA_VECTOR_LAYER_LIMITS = { maxLayers: 6, maxNameChars: 40 } as const
+/**
+ * Carimbo do Inventor (17/12/2026, proposta "Pinta e Molda para o Inventor") na MESMA escada do
+ * vetor: o desenho com qualquer campo do Inventor (grupos de camadas, camada num grupo, mais de 6
+ * camadas, plano, registro, créditos, conferências ou versão com "por quê") grava 2; o que só tem
+ * campos do Construtor continua gravando 1. O leitor do Construtor (que conhece até 1) recusa o 2
+ * inteiro, em vez de cortar os campos. Só grava com `INVENTOR_FORMATO.grava` (a tela do Inventor
+ * só existe com ele).
+ */
+export const PINTA_VECTOR_INVENTOR_SCHEMA = 2
+
+/** O maior carimbo do personagem/cenário vetorial que este código sabe ler. */
+export const PINTA_VECTOR_MAX_SCHEMA = PINTA_VECTOR_INVENTOR_SCHEMA
+
+/**
+ * Os tetos das camadas com nome e dos grupos. O LEITOR aceita até 12 camadas (o Inventor); a tela
+ * do Construtor continua oferecendo 6 (`CAMADAS_MAX` em `components/editor/faisca/camadas.ts`), e
+ * mais de 6 já é formato do Inventor (`construtorLayers`). Grupos (Inventor): até 8, nome até 40.
+ */
+export const PINTA_VECTOR_LAYER_LIMITS = {
+  maxLayers: 12,
+  maxNameChars: 40,
+  construtorLayers: 6,
+  maxGroups: 8,
+  maxGroupNameChars: 40,
+} as const
 
 export function uniqueAnimationName(desired: string, takenNames: Iterable<string>): string {
   const taken = new Set(takenNames)

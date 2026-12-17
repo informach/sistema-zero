@@ -38,6 +38,7 @@ import { ZappyOuvirButton } from '../zappy-ouvir-button'
 import { EMBEDDED_APP_FRAME, EmbeddedAppLoadingBody } from './embedded-app-loading'
 import { quietGuardianInbox, useFaiscaToolHost } from './faisca-tool-host'
 import { useFocusMode } from './focus-mode'
+import { inventorVoiceInput } from './inventor-host'
 import { PensaMissionBlocked } from './pensa-mission-blocked'
 import { usePintaAccount } from './pinta-account-scope'
 import { savePintaStudioBundle } from './save-pinta-studio-bundle'
@@ -93,6 +94,8 @@ export function PintaClient({
   allowTools,
   recordImageExports = false,
   newDrawingSize,
+  voiceInputEnabled = false,
+  authorNickname = null,
 }: {
   viewerId: string | null
   audience?: 'adult' | 'kids'
@@ -121,6 +124,13 @@ export function PintaClient({
    * (`newDrawingSizeFromGamification`). Ausente = o tamanho de sempre (480 × 360).
    */
   newDrawingSize?: { width: number; height: number }
+  /**
+   * O "Falar" do Registro da tela do Inventor: a página do Kids liga com a mesma régua dos outros
+   * usos (a fala ligada pelos pais no próprio perfil, fora da sessão de suporte). Padrão desligado.
+   */
+  voiceInputEnabled?: boolean
+  /** O apelido público da sessão de perfil (autoria no Arquivo do Inventor); nunca o nome completo. */
+  authorNickname?: string | null
 }) {
   // O servidor manda uma lista nova a cada render: pelo CONTEÚDO, o adapter só muda quando muda.
   const allowToolsKey = allowTools ? JSON.stringify(allowTools) : null
@@ -333,6 +343,17 @@ export function PintaClient({
     outline,
   })
 
+  // O Registro do Inventor: texto da criança, transcrito pela fala de sempre, nunca pela voz da
+  // plataforma. Só no Kids.
+  const renderVoiceInput = useMemo(
+    () =>
+      inventorVoiceInput(
+        viewerId,
+        audience === 'kids' && voiceInputEnabled,
+        'Pinta: registro do meu desenho',
+      ),
+    [viewerId, audience, voiceInputEnabled],
+  )
   const adapter = useMemo<PintaHostAdapter>(() => {
     const proProjectId = handoff?.studioAuthoring === 'code' ? handoff.studioProjectId : undefined
     const canSendDrawing = studioAvailable || Boolean(proProjectId)
@@ -372,6 +393,9 @@ export function PintaClient({
       // O Plano do Construtor (proposta de 17/12/2026): as partes de arte que a missão do Pensa
       // pediu ao Pinta. Fora de uma missão, a criança cria a lista na própria tela.
       ...(planParts.length ? { planParts } : {}),
+      // A tela do Inventor (17/12/2026): o "Falar" do Registro e a autoria pelo apelido.
+      ...(renderVoiceInput ? { renderVoiceInput } : {}),
+      ...(authorNickname ? { authorNickname } : {}),
       studioOwned: canSendDrawing,
       // "Abrir o Estúdio" (link no sucesso da ponte).
       onOpenStudio: () =>
@@ -455,6 +479,8 @@ export function PintaClient({
     gameOwner,
     navigate,
     recordImageExports,
+    renderVoiceInput,
+    authorNickname,
   ])
 
   // O selo "Guardado na sua conta" fica na barra do Pinta. O menu lateral pertence

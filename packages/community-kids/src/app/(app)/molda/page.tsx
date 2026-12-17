@@ -11,6 +11,7 @@ import { MoldaClient } from '@/components/kids/molda-client'
 import { ToolRouteRecado } from '@/components/kids/tool-route-recado'
 import { canOpenPensaStudioTask } from '@/lib/pensa-capabilities'
 import { toolInBand, toolOpensAtBand } from '@/lib/tool-opens-at'
+import { inventorHostExtras } from '@/server/inventor-host'
 import {
   checkCenariosAccessReadonly,
   checkMoldaAccessReadonly,
@@ -73,9 +74,13 @@ export default async function MoldaPage() {
     unlocks: unlocksRes,
   })
   const toolAccess = moldaToolAccessFromTools(tools)
+  // A tela do Inventor: o "Falar" do Registro e a autoria pelo apelido (só na faixa Inventor).
+  const inventor = await inventorHostExtras(tools.band, session)
   return (
     <MoldaClient
       band={tools.band}
+      voiceInputEnabled={inventor.voiceInputEnabled}
+      authorNickname={inventor.authorNickname}
       key={session?.id ?? 'local'}
       viewerId={session?.id ?? null}
       studioAvailable={studioAvailable}

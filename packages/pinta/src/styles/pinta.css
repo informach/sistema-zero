@@ -3019,3 +3019,772 @@
     width: auto;
   }
 }
+
+/* ── O PINTA DO INVENTOR (17/12/2026, prancha 2 do canvas "Pinta e Molda para o Inventor") ───────
+   O `InventorEditor` (montado pelo `FaiscaVectorEditor` com `band="inventor"`). A raiz leva os
+   modificadores do Explorador e do Construtor (as mesmas peças `.pin-construtor-*`) e este, que
+   afina a régua do protótipo a 1280 x 800: toque 50, grande 58, ladrilho 36, raio 15 (os tokens
+   `--fx-*` da faixa mandam quando o host os põe), itens de lista de 44, trilho de 92, coluna de
+   332 e o rodapé de 44 com a dica. Só a paleta da plataforma. */
+[data-pinta-theme] .pin-faisca--inventor {
+  --pfx-toque: var(--fx-toque, 3.125rem);
+  --pfx-toque-g: var(--fx-toque-g, 3.625rem);
+  --pfx-ladrilho: var(--fx-ladrilho, 2.25rem);
+  --pfx-raio: var(--fx-raio, 0.9375rem);
+  --pfx-relevo: var(--fx-relevo, 4px);
+  --pfx-lista: 2.75rem;
+}
+[data-pinta-theme] .pin-faisca--inventor .pin-faisca-barra {
+  gap: 0.625rem;
+  min-height: 4.25rem;
+  padding: 0 0.875rem;
+}
+[data-pinta-theme] .pin-faisca--inventor .pin-faisca-ib {
+  width: var(--pfx-toque);
+  height: var(--pfx-toque);
+  border-radius: var(--pfx-raio);
+}
+[data-pinta-theme] .pin-faisca--inventor .pin-faisca-miniatura {
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: 0.75rem;
+}
+[data-pinta-theme] .pin-faisca--inventor .pin-faisca-nome__texto {
+  font-size: 1.25rem;
+}
+[data-pinta-theme] .pin-faisca--inventor .pin-construtor-pilula {
+  min-height: 2.875rem;
+  padding: 0 0.75rem;
+  font-size: 0.9375rem;
+}
+[data-pinta-theme] .pin-faisca--inventor .pin-faisca-ajuda {
+  min-height: 2.875rem;
+  padding: 0 0.75rem;
+  border-radius: var(--pfx-raio);
+  background: #fff;
+  color: #1343b8;
+  font-size: 0.9375rem;
+  box-shadow: var(--pfx-botao);
+}
+[data-pinta-theme] .pin-faisca--inventor .pin-faisca-trilho {
+  gap: 0.375rem;
+  width: 5.75rem;
+  padding: 0.625rem 0;
+}
+[data-pinta-theme] .pin-faisca--inventor .pin-faisca-inst {
+  position: relative;
+  gap: 0.1875rem;
+  width: 4.625rem;
+  min-height: 4rem;
+  border-radius: var(--pfx-raio);
+  font-size: 0.75rem;
+}
+[data-pinta-theme] .pin-faisca--inventor .pin-faisca-lad {
+  width: var(--pfx-ladrilho);
+  height: var(--pfx-ladrilho);
+  border-radius: 0.6875rem;
+}
+[data-pinta-theme] .pin-faisca--inventor .pin-faisca-lad > svg {
+  width: 1.25rem;
+  height: 1.25rem;
+}
+[data-pinta-theme] .pin-inventor-tecla {
+  display: inline-grid;
+  min-width: 1.25rem;
+  height: 1.25rem;
+  place-items: center;
+  padding: 0 0.25rem;
+  border-radius: 0.375rem;
+  background: #eff3f9;
+  color: #46536e;
+  font-family: inherit;
+  font-size: 0.6875rem;
+  font-weight: 900;
+  box-shadow: inset 0 0 0 1.5px var(--pfx-linha);
+}
+[data-pinta-theme] .pin-inventor-tecla--canto {
+  position: absolute;
+  top: 0.25rem;
+  right: 0.25rem;
+}
+
+/* O centro: as tarefas e a barra do palco, a carta da ferramenta, a folha ou a fase. */
+[data-pinta-theme] .pin-faisca--inventor .pin-inventor-centro {
+  gap: 0.625rem;
+  padding: 0 0 0.625rem;
+}
+[data-pinta-theme] .pin-inventor-palco-barra {
+  display: flex;
+  min-height: 3.625rem;
+  flex: none;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.375rem 0.875rem;
+  background: #f4f7fb;
+  box-shadow: 0 2px 0 var(--pfx-linha);
+}
+[data-pinta-theme] :is(.pin-inventor-tarefas, .pin-inventor-segmentos) {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 0.25rem;
+  margin: 0;
+  padding: 0.25rem;
+  border: 0;
+  border-radius: var(--pfx-raio);
+  background: #fff;
+  box-shadow: 0 0 0 2px var(--pfx-linha);
+}
+[data-pinta-theme] .pin-inventor-segmentos {
+  background: #eff3f9;
+  box-shadow: none;
+}
+[data-pinta-theme] :is(.pin-inventor-tarefa, .pin-inventor-segmento) {
+  display: inline-flex;
+  min-height: var(--pfx-lista);
+  flex: 1 1 auto;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4375rem;
+  padding: 0 0.875rem;
+  border: 0;
+  border-radius: 0.75rem;
+  background: transparent;
+  color: #46536e;
+  font-size: 0.9375rem;
+  font-weight: 900;
+}
+[data-pinta-theme] .pin-inventor-tarefa[aria-pressed="true"] {
+  background: #6d3bf5;
+  color: #fff;
+}
+[data-pinta-theme] .pin-inventor-segmento[aria-pressed="true"] {
+  background: #fff;
+  color: #4a1fc4;
+  box-shadow: 0 0 0 3px #6d3bf5;
+}
+[data-pinta-theme] .pin-inventor-chip {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: 0.3125rem;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: #eff3f9;
+  color: #46536e;
+  font-size: 0.75rem;
+  font-weight: 900;
+  font-variant-numeric: tabular-nums;
+}
+[data-pinta-theme] .pin-inventor-dimensao {
+  padding: 8px 12px;
+  background: #fff;
+  box-shadow: 0 0 0 2px var(--pfx-linha);
+}
+[data-pinta-theme] .pin-inventor-chip:is([data-estado="hipotese"], [data-estado="aberta"]) {
+  background: #fff3c4;
+  color: #8a6100;
+}
+[data-pinta-theme]
+  .pin-inventor-chip:is([data-estado="conferido"], [data-estado="confirmou"], [data-tipo="mim"]) {
+  background: #dcf0e4;
+  color: #005639;
+}
+[data-pinta-theme] .pin-inventor-chip:is([data-estado="mudou"], [data-estado="naoConfirmou"]) {
+  background: #fbe3ee;
+  color: #8e1650;
+}
+[data-pinta-theme] .pin-inventor-chip[data-tipo="reuso"] {
+  background: #e2ebff;
+  color: #1343b8;
+}
+[data-pinta-theme] .pin-inventor-chip[data-tipo="ajuda"] {
+  background: #fff3c4;
+  color: #8a6100;
+}
+[data-pinta-theme] .pin-inventor-carta {
+  display: flex;
+  flex: none;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 0 0.875rem;
+}
+[data-pinta-theme] .pin-inventor-cores {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+[data-pinta-theme] .pin-inventor-cor {
+  width: var(--pfx-lista);
+  height: var(--pfx-lista);
+  border: 0;
+  border-radius: 0.75rem;
+  box-shadow: inset 0 0 0 2px rgb(15 26 51 / 0.14);
+}
+[data-pinta-theme] .pin-inventor-cor[aria-pressed="true"] {
+  box-shadow:
+    inset 0 0 0 2px rgb(15 26 51 / 0.14),
+    0 0 0 3px #6d3bf5;
+}
+[data-pinta-theme] :is(.pin-inventor-folha, .pin-inventor-fase) {
+  margin: 0 0.875rem;
+}
+[data-pinta-theme] .pin-inventor-fase {
+  display: grid;
+  min-height: 0;
+  flex: 1;
+  place-items: center;
+}
+[data-pinta-theme] .pin-inventor-previa {
+  display: block;
+  width: 100%;
+  max-height: 100%;
+  border-radius: 0.875rem;
+  box-shadow: 0 0 0 2px var(--pfx-linha);
+}
+[data-pinta-theme] .pin-inventor-referencia {
+  position: absolute;
+  top: 0.75rem;
+  left: 0.75rem;
+  z-index: 2;
+  display: flex;
+  width: 11.125rem;
+  flex-direction: column;
+  gap: 0.375rem;
+  padding: 0.625rem;
+  border-radius: 1rem;
+  background: #fff;
+  box-shadow:
+    0 0 0 2px var(--pfx-linha),
+    0 4px 0 2px var(--pfx-degrau);
+}
+[data-pinta-theme] .pin-inventor-referencia__imagem {
+  overflow: hidden;
+  border-radius: 0.625rem;
+}
+
+/* A coluna da tarefa (332 px). */
+[data-pinta-theme] .pin-faisca--inventor .pin-inventor-lado {
+  gap: 0.75rem;
+  width: 20.75rem;
+  padding: 0.875rem;
+}
+[data-pinta-theme] .pin-inventor-bloco {
+  display: flex;
+  flex-direction: column;
+  gap: 0.375rem;
+}
+[data-pinta-theme] .pin-inventor-escolhido {
+  font-family: "Baloo 2", var(--font-display, ui-rounded), sans-serif;
+  font-size: 1.1875rem;
+  font-weight: 800;
+  line-height: 1.15;
+}
+[data-pinta-theme] .pin-inventor-jeitos {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.25rem;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+[data-pinta-theme] .pin-inventor-jeito {
+  min-height: var(--pfx-lista);
+  border: 0;
+  border-radius: 0.75rem;
+  background: #fff;
+  color: var(--pfx-tinta);
+  font-size: 0.8125rem;
+  font-weight: 900;
+  box-shadow: var(--pfx-botao);
+}
+[data-pinta-theme] .pin-inventor-jeito[aria-pressed="true"] {
+  background: #e5e0f7;
+  color: #4a1fc4;
+  box-shadow: 0 0 0 3px #6d3bf5;
+}
+[data-pinta-theme] .pin-inventor-acoes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.375rem;
+}
+[data-pinta-theme] .pin-inventor-acoes > .pin-construtor-mini {
+  flex: 1 1 4rem;
+}
+[data-pinta-theme] :is(.pin-inventor-proporcao, .pin-inventor-criterio) {
+  justify-content: flex-start;
+}
+[data-pinta-theme] .pin-inventor-caixinha {
+  display: grid;
+  width: 1.25rem;
+  height: 1.25rem;
+  place-items: center;
+  border-radius: 0.375rem;
+  background: var(--pfx-linha);
+  color: #fff;
+  font-size: 0.8125rem;
+}
+[data-pinta-theme] :is([aria-checked="true"], [aria-pressed="true"]) > .pin-inventor-caixinha {
+  background: #6d3bf5;
+}
+[data-pinta-theme] .pin-inventor-comparar {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding: 0.625rem;
+  border-radius: 0.875rem;
+  background: #f4f1fe;
+}
+[data-pinta-theme] .pin-inventor-comparar > .pin-faisca-rotulo {
+  color: #4a1fc4;
+}
+[data-pinta-theme] .pin-inventor-comparar__texto {
+  font-size: 0.8125rem;
+  font-weight: 800;
+  line-height: 1.4;
+}
+[data-pinta-theme] .pin-inventor-minis {
+  display: flex;
+  gap: 0.5rem;
+}
+[data-pinta-theme] .pin-inventor-mini {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.125rem;
+  padding: 0.25rem;
+  border-radius: 0.625rem;
+  background: #fff;
+  color: #46536e;
+  font-size: 0.75rem;
+  font-weight: 900;
+  box-shadow: 0 0 0 2px #e5e0f7;
+}
+[data-pinta-theme] .pin-inventor-mini > svg {
+  width: 100%;
+  height: 4rem;
+}
+[data-pinta-theme] .pin-inventor-afeta {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.375rem;
+  padding-top: 0.5rem;
+  border-top: 2px solid #e5e0f7;
+  color: #8e1650;
+  font-size: 0.8125rem;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+/* Camadas e grupos: itens de 44. */
+[data-pinta-theme] .pin-inventor-camadas {
+  display: flex;
+  flex-direction: column;
+  gap: 0.375rem;
+}
+[data-pinta-theme] .pin-inventor-camadas__titulo {
+  flex: 1;
+}
+[data-pinta-theme] .pin-inventor-camadas__acoes {
+  flex-wrap: wrap;
+}
+[data-pinta-theme] .pin-inventor-camadas__lista {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+[data-pinta-theme] .pin-inventor-grupo {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+[data-pinta-theme] .pin-inventor-camada {
+  display: flex;
+  min-height: var(--pfx-lista);
+  align-items: center;
+  gap: 0.25rem;
+  border-radius: 0.75rem;
+  background: #f4f7fb;
+}
+[data-pinta-theme] .pin-inventor-camada[data-recuo] {
+  margin-left: 1.875rem;
+  background: #fff;
+}
+[data-pinta-theme] .pin-inventor-camada[data-ativa] {
+  background: #e5e0f7;
+  box-shadow: 0 0 0 3px #6d3bf5;
+}
+[data-pinta-theme] .pin-inventor-camada__seta {
+  width: 2rem;
+  height: var(--pfx-lista);
+  flex: none;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: #46536e;
+  font-weight: 900;
+}
+[data-pinta-theme] .pin-inventor-camada__nome {
+  display: flex;
+  min-width: 0;
+  min-height: var(--pfx-lista);
+  flex: 1;
+  align-items: center;
+  gap: 0.375rem;
+  padding: 0 0.375rem;
+  border: 0;
+  background: transparent;
+  color: var(--pfx-tinta);
+  font-size: 0.9375rem;
+  font-weight: 800;
+  text-align: left;
+}
+[data-pinta-theme] .pin-inventor-camada__nome--grupo,
+[data-pinta-theme] .pin-inventor-camada__nome[aria-pressed="true"] {
+  font-weight: 900;
+}
+[data-pinta-theme] .pin-inventor-camada__nome[aria-pressed="true"] {
+  color: #4a1fc4;
+}
+[data-pinta-theme] .pin-inventor-camada__cor {
+  width: 0.875rem;
+  height: 0.875rem;
+  flex: none;
+  border-radius: 0.25rem;
+}
+[data-pinta-theme] .pin-inventor-camada__texto {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+[data-pinta-theme] .pin-inventor-camada__icone {
+  display: grid;
+  width: var(--pfx-lista);
+  height: var(--pfx-lista);
+  flex: none;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: #46536e;
+}
+[data-pinta-theme] .pin-inventor-camada__icone[aria-pressed="true"] {
+  color: #c8246f;
+}
+[data-pinta-theme] .pin-inventor-camada__icone[data-travada] {
+  color: #b55a00;
+}
+[data-pinta-theme] .pin-inventor-camada__campo {
+  display: flex;
+  min-width: 0;
+  flex: 1;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+/* Animar e Conferir. */
+[data-pinta-theme] .pin-inventor-quadrado {
+  width: var(--pfx-lista);
+  padding: 0;
+  font-size: 1.125rem;
+}
+[data-pinta-theme] .pin-inventor-ritmo {
+  flex: 1;
+  font-family: "Baloo 2", var(--font-display, ui-rounded), sans-serif;
+  font-size: 1.375rem;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+}
+[data-pinta-theme] .pin-inventor-quebra {
+  flex-wrap: wrap;
+}
+[data-pinta-theme] .pin-inventor-tocar {
+  flex: 1;
+  background: #6d3bf5;
+  box-shadow: 0 var(--pfx-relevo) 0 #4a1fc4;
+}
+[data-pinta-theme] .pin-inventor-volta {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.5rem;
+  color: #0b7a54;
+  font-size: 0.875rem;
+  font-weight: 800;
+}
+[data-pinta-theme] .pin-inventor-volta[data-volta="nao"] {
+  color: #b55a00;
+}
+[data-pinta-theme] .pin-inventor-volta[data-volta="pose"] {
+  color: #46536e;
+}
+[data-pinta-theme] .pin-inventor-cartao {
+  display: flex;
+  flex-direction: column;
+  gap: 0.375rem;
+  padding: 0.625rem;
+  border-radius: 0.875rem;
+  background: #fff;
+  box-shadow: 0 0 0 2px var(--pfx-linha);
+}
+[data-pinta-theme] .pin-inventor-cartao[data-estado="conferido"] {
+  background: #eaf7ef;
+  box-shadow: 0 0 0 2px #2fbf71;
+}
+[data-pinta-theme] .pin-inventor-cartao[data-estado="mudou"] {
+  background: #fdf3f7;
+  box-shadow: 0 0 0 2px #c8246f;
+}
+[data-pinta-theme] .pin-inventor-cartao__titulo {
+  flex: 1;
+  font-family: "Baloo 2", var(--font-display, ui-rounded), sans-serif;
+  font-size: 1.0625rem;
+}
+[data-pinta-theme] .pin-inventor-cartao__hipotese {
+  color: #8a6100;
+  font-size: 0.8125rem;
+  font-style: italic;
+  font-weight: 800;
+}
+[data-pinta-theme] .pin-inventor-cartao__texto {
+  font-size: 0.8125rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.4;
+}
+[data-pinta-theme] .pin-inventor-conferi {
+  color: #005639;
+}
+[data-pinta-theme] .pin-inventor-usar[aria-disabled="true"] {
+  background: #eff3f9;
+  color: #74829f;
+  box-shadow: 0 0 0 2px var(--pfx-linha);
+}
+
+/* Os painéis da barra (o `Painel` do Construtor, à esquerda da coluna de 332). */
+[data-pinta-theme] .pin-faisca--inventor .pin-construtor-painel--direita {
+  right: 21.5rem;
+  width: min(28.75rem, calc(100% - 23rem));
+}
+[data-pinta-theme] .pin-inventor-lista {
+  display: flex;
+  flex-direction: column;
+  gap: 0.375rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+[data-pinta-theme]
+  :is(.pin-inventor-parte, .pin-inventor-teste, .pin-inventor-versao, .pin-inventor-credito) {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  padding: 0.5rem 0.625rem;
+  border-radius: 0.75rem;
+  background: #f4f7fb;
+}
+[data-pinta-theme] :is(.pin-inventor-versao, .pin-inventor-credito) {
+  flex-direction: row;
+  align-items: center;
+  gap: 0.375rem;
+}
+[data-pinta-theme] .pin-inventor-parte__nome {
+  flex: 1;
+  font-size: 0.9375rem;
+}
+[data-pinta-theme] .pin-inventor-estado {
+  min-width: 5.5rem;
+}
+[data-pinta-theme] .pin-inventor-estado[data-estado="fazendo"] {
+  background: #fff3c4;
+  color: #8a6100;
+}
+[data-pinta-theme] .pin-inventor-estado[data-estado="feito"] {
+  background: #dcf0e4;
+  color: #005639;
+}
+[data-pinta-theme] .pin-inventor-depende {
+  min-height: 2.75rem;
+  align-self: flex-start;
+  padding: 0 0.375rem;
+  border: 0;
+  border-radius: 0.625rem;
+  background: transparent;
+  color: #46536e;
+  font-size: 0.75rem;
+  font-weight: 800;
+  text-align: left;
+}
+[data-pinta-theme] .pin-inventor-depende[data-espera] {
+  color: #8e1650;
+}
+[data-pinta-theme] .pin-inventor-como {
+  align-items: center;
+  gap: 0.375rem;
+}
+[data-pinta-theme] .pin-inventor-como__rotulo,
+[data-pinta-theme] .pin-inventor-estimativa {
+  flex: none;
+  color: #46536e;
+  font-size: 0.75rem;
+  font-weight: 800;
+}
+[data-pinta-theme] .pin-inventor-estimativa {
+  flex: 1;
+  font-variant-numeric: tabular-nums;
+}
+[data-pinta-theme] .pin-inventor-versao__texto {
+  display: flex;
+  min-width: 0;
+  flex: 1;
+  flex-direction: column;
+  font-size: 0.9375rem;
+}
+[data-pinta-theme] .pin-inventor-versao__texto > span {
+  color: #46536e;
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+[data-pinta-theme] .pin-inventor-versao__texto > .pin-inventor-versao__porque {
+  color: var(--pfx-tinta);
+  font-weight: 800;
+}
+[data-pinta-theme] .pin-inventor-lado-a-lado {
+  display: flex;
+  gap: 0.5rem;
+}
+[data-pinta-theme] .pin-inventor-comparada {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 0.375rem;
+  padding: 0.5rem;
+  border-radius: 0.75rem;
+  background: #f4f1fe;
+  font-size: 0.875rem;
+}
+[data-pinta-theme] .pin-inventor-comparada__svg {
+  width: 100%;
+  height: 7.5rem;
+  border-radius: 0.5rem;
+  background: #fff;
+}
+[data-pinta-theme] .pin-inventor-teste__texto {
+  font-size: 0.875rem;
+  font-weight: 800;
+  line-height: 1.4;
+}
+[data-pinta-theme] .pin-inventor-inicios {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+[data-pinta-theme] .pin-inventor-inicio {
+  justify-content: flex-start;
+  font-weight: 800;
+  text-align: left;
+}
+[data-pinta-theme] .pin-inventor-ficha {
+  display: grid;
+  gap: 0.375rem;
+  margin: 0;
+  font-size: 0.875rem;
+}
+[data-pinta-theme] .pin-inventor-ficha__linha {
+  display: grid;
+  grid-template-columns: 6.875rem 1fr;
+  gap: 0.625rem;
+}
+[data-pinta-theme] .pin-inventor-ficha dt {
+  color: #46536e;
+  font-weight: 900;
+}
+[data-pinta-theme] .pin-inventor-ficha dd {
+  margin: 0;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+[data-pinta-theme] .pin-inventor-arquivo {
+  justify-content: flex-start;
+  cursor: pointer;
+}
+[data-pinta-theme] .pin-inventor-arquivo > span {
+  color: #46536e;
+  font-weight: 700;
+}
+[data-pinta-theme] .pin-inventor-referencias {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.5rem;
+}
+[data-pinta-theme] .pin-inventor-referencia-opcao {
+  display: flex;
+  min-height: var(--pfx-lista);
+  flex-direction: column;
+  gap: 0.25rem;
+  padding: 0.375rem;
+  border: 0;
+  border-radius: 0.75rem;
+  background: #f4f7fb;
+  color: var(--pfx-tinta);
+  font-size: 0.75rem;
+  font-weight: 800;
+}
+
+/* O rodapé: a dica do Zappy, o Ouvir e "? todos os atalhos". */
+[data-pinta-theme] .pin-inventor-rodape {
+  display: flex;
+  min-height: 2.75rem;
+  flex: none;
+  align-items: center;
+  gap: 0.625rem;
+  padding: 0 0.875rem;
+  background: #fff;
+  box-shadow: 0 -2px 0 var(--pfx-linha);
+}
+[data-pinta-theme] .pin-inventor-rodape > img {
+  display: block;
+  flex: none;
+  object-fit: contain;
+}
+[data-pinta-theme] .pin-inventor-dica {
+  min-width: 0;
+  flex: 1;
+  overflow: hidden;
+  font-size: 0.875rem;
+  font-weight: 800;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+[data-pinta-theme] .pin-inventor-atalhos {
+  display: inline-flex;
+  min-height: var(--pfx-lista);
+  align-items: center;
+  gap: 0.3125rem;
+  padding: 0 0.5rem;
+  border: 0;
+  background: transparent;
+  color: #46536e;
+  font-size: 0.8125rem;
+  font-weight: 800;
+}
+
+@media (max-width: 64rem), (max-height: 35rem) {
+  [data-pinta-theme] .pin-faisca--inventor .pin-inventor-lado {
+    width: 100%;
+  }
+  [data-pinta-theme] .pin-faisca--inventor .pin-construtor-painel--direita {
+    right: 0.75rem;
+    left: 0.75rem;
+    width: auto;
+  }
+}

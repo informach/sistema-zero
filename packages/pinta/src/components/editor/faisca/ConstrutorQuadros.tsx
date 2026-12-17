@@ -67,12 +67,21 @@ export function ConstrutorQuadros({
   onTocando,
   onFala,
   opcoesDeMuda,
+  max = CONSTRUTOR_QUADROS_MAX,
+  soQuadros = false,
 }: {
   tocando: boolean
   onTocando: (tocando: boolean) => void
   onFala: (texto: string) => void
   /** As escolhas do "O que muda" (as camadas do desenho, o lugar, o tamanho, a pose). */
   opcoesDeMuda: readonly string[]
+  /** O teto de quadros da faixa (8 no Construtor, 12 no Inventor). */
+  max?: number
+  /**
+   * Inventor (17/12/2026): só a animação e os quadros. O "O que muda", o Papel de seda, a
+   * Velocidade e o Ver mexer moram no painel do Animar dele, com o ritmo em números.
+   */
+  soQuadros?: boolean
 }): JSX.Element | null {
   const { editor, session } = useEditorStores()
   const desenho = useEditor((state) => state.asset)
@@ -104,20 +113,28 @@ export function ConstrutorQuadros({
   function escolherQuadro(index: number): void {
     onTocando(false)
     session.getState().selectFrame(index)
-    onFala(COPY.construtor.falaQuadro(index + 1))
+    onFala(
+      soQuadros
+        ? COPY.inventor.quadroEscolhido(index + 1, total)
+        : COPY.construtor.falaQuadro(index + 1),
+    )
   }
 
   function novoQuadro(): void {
     if (!animation) return
-    if (total >= CONSTRUTOR_QUADROS_MAX) {
-      onFala(COPY.construtor.quadrosCheios)
+    if (total >= max) {
+      onFala(soQuadros ? COPY.inventor.quadrosCheios : COPY.construtor.quadrosCheios)
       return
     }
     onTocando(false)
     // O quadro novo copia o ÚLTIMO e entra no fim.
     if (!commit(duplicateFrame(asset, animation.id, total - 1))) return
     session.getState().selectFrame(total)
-    onFala(COPY.construtor.falaNovoQuadro(total + 1, muda))
+    onFala(
+      soQuadros
+        ? COPY.inventor.quadroNovo(total + 1)
+        : COPY.construtor.falaNovoQuadro(total + 1, muda),
+    )
   }
 
   function trocarMuda(): void {
@@ -199,9 +216,11 @@ export function ConstrutorQuadros({
           <IconeQuadros />
           <span className="pin-construtor-quadros__nome">{animation.name}</span>
         </button>
-        <button type="button" className="pin-construtor-muda" onClick={trocarMuda}>
-          {COPY.construtor.oQueMuda} <b>{muda}</b>
-        </button>
+        {soQuadros ? null : (
+          <button type="button" className="pin-construtor-muda" onClick={trocarMuda}>
+            {COPY.construtor.oQueMuda} <b>{muda}</b>
+          </button>
+        )}
       </div>
       {listaAberta ? (
         <fieldset className="pin-construtor-animacoes" aria-label={COPY.construtor.animacoes}>
@@ -262,7 +281,7 @@ export function ConstrutorQuadros({
             </span>
           </button>
         ))}
-        {total < CONSTRUTOR_QUADROS_MAX ? (
+        {total < max ? (
           <button
             type="button"
             className="pin-faisca-quadro pin-faisca-quadro--novo"
@@ -273,29 +292,33 @@ export function ConstrutorQuadros({
           </button>
         ) : null}
       </div>
-      <span className="pin-faisca-espaco" />
-      <button
-        type="button"
-        className="pin-faisca-seda"
-        aria-pressed={onion}
-        onClick={() => session.getState().toggleOnion()}
-      >
-        <IconePapelDeSeda />
-        {COPY.construtor.papelDeSeda}
-      </button>
-      <button
-        type="button"
-        className="pin-faisca-seda pin-construtor-vel"
-        aria-label={COPY.construtor.velocidadeAria(vel.nome)}
-        onClick={trocarVelocidade}
-      >
-        <span className="pin-construtor-vel__nome">{vel.nome}</span>
-        {COPY.construtor.velocidade}
-      </button>
-      <button type="button" className="pin-faisca-mexer" onClick={verMexer}>
-        <IconeTocar tocando={tocando} />
-        {tocando ? COPY.construtor.parar : COPY.construtor.verMexer}
-      </button>
+      {soQuadros ? null : (
+        <>
+          <span className="pin-faisca-espaco" />
+          <button
+            type="button"
+            className="pin-faisca-seda"
+            aria-pressed={onion}
+            onClick={() => session.getState().toggleOnion()}
+          >
+            <IconePapelDeSeda />
+            {COPY.construtor.papelDeSeda}
+          </button>
+          <button
+            type="button"
+            className="pin-faisca-seda pin-construtor-vel"
+            aria-label={COPY.construtor.velocidadeAria(vel.nome)}
+            onClick={trocarVelocidade}
+          >
+            <span className="pin-construtor-vel__nome">{vel.nome}</span>
+            {COPY.construtor.velocidade}
+          </button>
+          <button type="button" className="pin-faisca-mexer" onClick={verMexer}>
+            <IconeTocar tocando={tocando} />
+            {tocando ? COPY.construtor.parar : COPY.construtor.verMexer}
+          </button>
+        </>
+      )}
     </section>
   )
 }

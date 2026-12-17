@@ -1,5 +1,6 @@
 /** Unreleased v2 reader. Intentionally separate from the destructive v1 repair/snap path. */
 
+import { INVENTOR_WORK_KEYS, sanitizeInventorWork } from '@sistemazero/core/creations/inventor-work'
 import {
   CREATION_VERSION_LIMITS,
   NAMED_VERSION_ID_PATTERN,
@@ -67,7 +68,8 @@ function transform(raw: unknown, path: string): SceneTransform {
   return result
 }
 
-function node(raw: unknown, path: string): ModelSceneNode {
+/** `inventor`: o `formatVersion` 4, o único que conhece a marca `noContact` (só `true`). */
+function node(raw: unknown, path: string, inventor: boolean): ModelSceneNode {
   const kind = v.choice(v.record(raw, path).kind, ['mesh', 'group', 'locator'], `${path}.kind`)
   const row = v.record(raw, path, [
     'id',
@@ -79,8 +81,14 @@ function node(raw: unknown, path: string): ModelSceneNode {
     'locked',
     'pivot',
     'pivotAxis',
+    ...(inventor ? ['noContact'] : []),
     ...(kind === 'mesh' ? ['geometryId', 'materialId'] : ['bendLimit']),
   ])
+  v.requireScene(
+    row.noContact === undefined || row.noContact === true,
+    `${path}.noContact`,
+    'Marca de contato inválida.',
+  )
   const base = {
     id: v.id(row.id, `${path}.id`),
     name: v.text(row.name, `${path}.name`),
@@ -92,6 +100,7 @@ function node(raw: unknown, path: string): ModelSceneNode {
     ...(row.pivotAxis === undefined
       ? {}
       : { pivotAxis: v.tuple(row.pivotAxis, 3, `${path}.pivotAxis`) as Vec3 }),
+    ...(row.noContact === true ? { noContact: true as const } : {}),
   }
   if (base.pivotAxis)
     v.requireScene(
@@ -395,9 +404,14 @@ export function readSceneDocumentStructure<Image>(
     const row = v.record(raw, '$')
     const version = v.number(row.formatVersion, 'formatVersion', 1, Number.MAX_SAFE_INTEGER, true)
     // 3 = a cena com as versões nomeadas do Construtor; `versions` só existe a partir dela.
-    if (version !== 2 && version !== 3) return { status: 'unsupported', version, raw }
+    // 4 = a de 3 com o trabalho do Inventor (plano, registro, créditos, conferências e a marca
+    // `noContact` nas peças); esses campos só existem nela.
+    if (version !== 2 && version !== 3 && version !== 4)
+      return { status: 'unsupported', version, raw }
+    const inventor = version === 4
     v.record(row, '$', [
-      ...(version === 3 ? ['versions'] : []),
+      ...(version >= 3 ? ['versions'] : []),
+      ...(inventor ? INVENTOR_WORK_KEYS : []),
       'id',
       'name',
       'createdAt',
@@ -449,7 +463,7 @@ export function readSceneDocumentStructure<Image>(
       },
       nodes: v
         .list(row.nodes, 'nodes', SCENE_LIMITS.nodes)
-        .map((raw, i) => node(raw, `nodes[${i}]`)),
+        .map((raw, i) => node(raw, `nodes[${i}]`, inventor)),
       geometries: v
         .list(row.geometries, 'geometries', SCENE_LIMITS.geometries)
         .map((raw, i) => readSceneGeometry(raw, `geometries[${i}]`, budget)),
@@ -473,11 +487,23 @@ export function readSceneDocumentStructure<Image>(
     }
     if (document.thumb !== undefined)
       v.requireScene(document.thumb.startsWith('data:image/'), 'thumb', 'Miniatura inválida.')
-    // O documento devolvido é 3 se, e só se, tem versões (um 3 sem versões volta como 2).
-    const versions = row.versions === undefined ? [] : readSceneVersions(row.versions, row)
+    // O documento devolvido é 3 se, e só se, tem versões (um 3 sem versões volta como 2), e 4 se,
+    // e só se, tem trabalho do Inventor (um 4 sem ele volta como 3 ou 2).
+    const versions =
+      row.versions === undefined ? [] : readSceneVersions(row.versions, row, inventor)
     if (versions.length) {
       document.formatVersion = 3
       document.versions = versions
+    }
+    if (inventor) {
+      // Os saneadores do núcleo nunca lançam: o que não serve sai, o resto fica.
+      Object.assign(document, sanitizeInventorWork(row))
+      if (
+        INVENTOR_WORK_KEYS.some((key) => document[key] !== undefined) ||
+        document.nodes.some((entry) => entry.noContact) ||
+        versions.some((entry) => entry.snapshot.nodes.some((item) => item.noContact))
+      )
+        document.formatVersion = 4
     }
     return { status: 'valid', document }
   } catch (error) {
@@ -511,7 +537,11 @@ const SNAPSHOT_KEYS = [
  * leitor do documento (paleta, grade, peças, geometrias, materiais, imagens, espelhos, animações e
  * pele), com a identidade do documento; os pixels dele ficam sempre no próprio arquivo.
  */
-function readSceneVersions(raw: unknown, row: Record<string, unknown>): MoldaSceneVersion[] {
+function readSceneVersions(
+  raw: unknown,
+  row: Record<string, unknown>,
+  inventor: boolean,
+): MoldaSceneVersion[] {
   const seen = new Set<string>()
   const versions = v.list(raw, 'versions', CREATION_VERSION_LIMITS.max).map((item, i) => {
     const path = `versions[${i}]`
@@ -534,7 +564,8 @@ function readSceneVersions(raw: unknown, row: Record<string, unknown>): MoldaSce
         createdAt: row.createdAt,
         updatedAt: row.updatedAt,
         kind: 'model',
-        formatVersion: 2,
+        // No 4 o retrato pode levar a marca `noContact` das peças (guardado antes de desmarcar).
+        formatVersion: inventor ? 4 : 2,
         ...snapshotRow,
       },
       readInlineImages,
@@ -553,6 +584,10 @@ function readSceneVersions(raw: unknown, row: Record<string, unknown>): MoldaSce
       kind: _kind,
       formatVersion: _formatVersion,
       versions: _versions,
+      plan: _plan,
+      testLog: _testLog,
+      credits: _credits,
+      checks: _checks,
       ...snapshot
     } = read.document
     return { id, name, createdAt, snapshot }

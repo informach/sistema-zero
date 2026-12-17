@@ -36,6 +36,7 @@ export type {
   PintaRecoveryHelpReport,
   PintaSendResult,
   PintaTaskSession,
+  PintaVoiceInputProps,
 } from './core/types'
 export { holdPintaEditorLock, withClosedPintaEditors } from './state/causalEditorLocks'
 export type { PintaEditorWriteContext } from './state/editorStore'

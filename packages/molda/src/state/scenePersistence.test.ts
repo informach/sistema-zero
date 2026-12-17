@@ -314,7 +314,7 @@ describe('internal scene persistence', () => {
       const persistence = createScenePersistence(db.store)
       const source = fixture()
       await persistence.save(source, null)
-      const future = { ...fixture('future'), formatVersion: 4, extra: new Uint8Array(10_000) }
+      const future = { ...fixture('future'), formatVersion: 5, extra: new Uint8Array(10_000) }
       await db.seed('molda:scene:future', future)
       await db.seed('molda:scene-summary:future', { formatVersion: 3, bytes: 0 })
       const before = await db.dump()
@@ -345,7 +345,7 @@ describe('internal scene persistence', () => {
       const persistence = createScenePersistence(db.store)
       await persistence.save(source, null)
       if (kind === 'document')
-        await db.seed(`molda:scene:${source.id}`, { ...source, formatVersion: 4 })
+        await db.seed(`molda:scene:${source.id}`, { ...source, formatVersion: 5 })
       else if (kind === 'summary')
         await db.seed(`molda:scene-summary:${source.id}`, { formatVersion: 3 })
       else {

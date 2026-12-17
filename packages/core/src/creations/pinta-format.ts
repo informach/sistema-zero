@@ -1,4 +1,4 @@
-import { CONSTRUTOR_FORMATO } from './named-versions'
+import { CONSTRUTOR_FORMATO, INVENTOR_FORMATO } from './named-versions'
 
 /**
  * Versão de formato das criações do Pinta na nuvem (`creations.format_version`).
@@ -161,6 +161,16 @@ export function pintaInventoryFloorConfirmed(
  */
 export const PINTA_VECTOR_WRITE_FORMAT_VERSION = 2
 
+/**
+ * Inventor (17/12/2026): personagem e cenário vetoriais com campos do Inventor (grupos de camadas,
+ * plano, registro, créditos, conferências; carimbo `schema` 2 do vetor). Mesma razão do 2 acima:
+ * fica abaixo do teto ÚNICO de leitura, e o cliente do Construtor (que lê até o envelope 10 e o
+ * carimbo 1) recusa o envelope novo inteiro e recebe 409 ao subir com 2. Publicado em dois passos
+ * pelo `INVENTOR_FORMATO.grava`; com ele ligado, ESTES TIPOS declaram 3 (função do tipo, nunca do
+ * conteúdo, como o 2).
+ */
+export const PINTA_INVENTOR_VECTOR_WRITE_FORMAT_VERSION = 3
+
 const CONSTRUTOR_VECTOR_KINDS: ReadonlySet<string> = new Set(['vector-sprite', 'vector-background'])
 
 /** Personagem ou cenário vetorial (os tipos com camadas e versões do Construtor)? */
@@ -171,6 +181,8 @@ export function isPintaConstrutorVectorKind(kind: string): boolean {
 /** A versão que um desenho deste tipo declara ao subir. */
 export function pintaWriteFormatVersion(kind: string): number {
   if (isPintaVersionedKind(kind)) return PINTA_MAP_WRITE_FORMAT_VERSION
+  if (INVENTOR_FORMATO.grava && isPintaConstrutorVectorKind(kind))
+    return PINTA_INVENTOR_VECTOR_WRITE_FORMAT_VERSION
   if (CONSTRUTOR_FORMATO.grava && isPintaConstrutorVectorKind(kind))
     return PINTA_VECTOR_WRITE_FORMAT_VERSION
   return 1

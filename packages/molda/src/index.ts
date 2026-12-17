@@ -9,7 +9,9 @@ export type {
   MoldaGuardianInbox,
   MoldaHostAdapter,
   MoldaInitialModel,
+  MoldaPintaSketches,
   MoldaPlatformListen,
+  MoldaVoiceInput,
 } from './components/appContext'
 export type { MoldaCompletionControl } from './components/completionControl'
 export { MoldaHostChromeProvider, useMoldaHostChrome } from './components/hostChrome'

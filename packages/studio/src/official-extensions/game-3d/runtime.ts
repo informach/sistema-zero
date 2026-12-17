@@ -1393,7 +1393,7 @@ const gameThreeDRuntimeBase = `import * as THREE from 'three';
   // as folhas do coqueiro, as pedrinhas do pé).
   var _solidBox = null;
   function solidParts(o, out) {
-    if (o.userData && o.userData.szSemCaixa) return;
+    if (outOfBox(o)) return;
     var g = isModelReserve(o) ? null : o.geometry;
     if (g) {
       if (g.boundingBox === null) g.computeBoundingBox();
@@ -3592,7 +3592,7 @@ const gameThreeDRuntimeBase = `import * as THREE from 'three';
     var known = _noBoxByRoot.get(root);
     if (known === undefined) {
       known = false;
-      root.traverse(function (n) { if (n.userData && n.userData.szSemCaixa) known = true; });
+      root.traverse(function (n) { if (outOfBox(n)) known = true; });
       _noBoxByRoot.set(root, known);
     }
     return known;
@@ -3606,8 +3606,14 @@ const gameThreeDRuntimeBase = `import * as THREE from 'three';
     var s = o && o.userData && o.userData.sz;
     return !!(s && s.modelRoot);
   }
+  // Fora da caixa: a peça de efeito (szSemCaixa) e a peça sem contato que o Molda do Inventor
+  // marca (szSemContato: a bandeira, a antena), no toque, no sólido e no chão.
+  function outOfBox(o) {
+    var u = o.userData;
+    return !!(u && (u.szSemCaixa || u.szSemContato));
+  }
   function expandWithoutEffects(box, o) {
-    if (o.userData && o.userData.szSemCaixa) return;
+    if (outOfBox(o)) return;
     o.updateWorldMatrix(false, false);
     var g = isModelReserve(o) ? null : o.geometry;
     if (g) {
