@@ -1,5 +1,6 @@
 import { expect, test } from 'bun:test'
 import {
+  EXPLORADOR_AVANCADO_STOPS,
   EXPLORADOR_BASICO_STOPS,
   EXPLORADOR_INTERMEDIARIO_STOPS,
   FAISCA_TRAILS,
@@ -50,7 +51,8 @@ for (const { nivel, paradas } of TRILHAS) {
 }
 
 // O mapa da expedição (Explorador · Básico): as paradas vêm da trilha do catálogo.
-// O Intermediário usa o mesmo mapa; no celular, uma fileira por acampamento (canvas do Intermediário).
+// O Intermediário e o Avançado usam o mesmo mapa; no celular, uma fileira por acampamento
+// (canvas do Intermediário).
 const acampamentos = EXPLORADOR_BASICO_STOPS.map((stop) => stop.island as Acampamento)
 for (const [level, largura] of [
   ['basico', 360],
@@ -59,6 +61,9 @@ for (const [level, largura] of [
   ['intermediario', 360],
   ['intermediario', 820],
   ['intermediario', 1440],
+  ['avancado', 360],
+  ['avancado', 820],
+  ['avancado', 1440],
 ] as const) {
   test(`expedição ${level} de ${largura}px: todas as paradas, rótulos e o Dedé cabem no mapa`, () => {
     const mapa = desenhoDaExpedicao(largura, acampamentos, level)
@@ -140,4 +145,19 @@ test('expedição Intermediário no celular: uma fileira por acampamento e parad
   for (const deUma of fileiras.values()) expect(deUma.size).toBe(1)
   // E o Básico continua com 2 paradas por fileira no celular.
   expect(new Set(desenhoDaExpedicao(360, acampamentos).paradas.map((p) => p.y)).size).toBe(9)
+})
+
+test('expedição Avançado: a terceira expedição, uma fileira por acampamento no celular', async () => {
+  const { rotuloDaExpedicao, CURSO_DO_EXPLORADOR } = await import(
+    '../src/components/kids/faisca/faisca-mapa-dados'
+  )
+  expect(rotuloDaExpedicao('avancado')).toBe('Matemática · Avançado · a terceira expedição')
+  expect(CURSO_DO_EXPLORADOR.avancado).toBe('Detetives dos números e das formas')
+  const doAvancado = EXPLORADOR_AVANCADO_STOPS.map((stop) => stop.island as Acampamento)
+  const mapa = desenhoDaExpedicao(360, doAvancado, 'avancado')
+  expect(mapa.parada).toBe(56)
+  expect(new Set(mapa.paradas.map((parada) => parada.y)).size).toBe(5)
+  expect(
+    FAISCA_TRAILS.some((trail) => trail.perfil === 'explorador' && trail.level === 'avancado'),
+  ).toBe(true)
 })

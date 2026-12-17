@@ -210,3 +210,26 @@ test('rodadas do Explorador Intermediário: as do catálogo passam no avaliador 
     expect([round.config.mechanic, issues]).toEqual([round.config.mechanic, []])
   }
 })
+
+test('rodadas do Explorador Avançado: as do catálogo passam no avaliador do activity-interactions-v10', async () => {
+  const { EXPLORADOR_AVANCADO_ACTIVITIES } = await import(
+    '@sistemazero/core/activity-games/catalog-explorador-avancado'
+  )
+  const { isExploradorGame } = await import('@sistemazero/core/activity-games')
+  const rounds = EXPLORADOR_AVANCADO_ACTIVITIES.flatMap((activity) => activity.rounds)
+  expect(rounds).toHaveLength(54)
+  for (const round of rounds) {
+    expect(isExploradorGame(round.config)).toBe(true)
+    const issues = activityInteractionAuthoringIssues(
+      content({
+        version: 1,
+        kind: 'faisca_game',
+        prompt: round.prompt,
+        hints: round.hints,
+        config: round.config,
+        solution: round.solution,
+      } as never),
+    )
+    expect([round.config.mechanic, issues]).toEqual([round.config.mechanic, []])
+  }
+})

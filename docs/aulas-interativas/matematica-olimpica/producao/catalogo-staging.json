@@ -807,10 +807,9 @@
       "profile": "explorador",
       "kind": "bibliotecas",
       "files": [
-        "docs/aulas-interativas/explorador/matematica-olimpica/bibliotecas/importacao/matematica-explorador-avancado-01.json",
-        "docs/aulas-interativas/explorador/matematica-olimpica/bibliotecas/importacao/matematica-explorador-avancado-02.json"
+        "docs/aulas-interativas/explorador/matematica-olimpica/bibliotecas/importacao/matematica-explorador-avancado-03.json"
       ],
-      "items": 49
+      "items": 18
     },
     {
       "slug": "matematica-explorador-basico",
