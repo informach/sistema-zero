@@ -25,6 +25,7 @@ import {
 import type { CreationsCloud } from '../../lib/creations-cloud'
 import { creatorStorageNamespace } from '../../lib/creator-storage-namespace'
 import type { EmbeddedCreationControl } from '../../lib/embedded-creation-control'
+import type { HostEditorFrameData } from '../../lib/host-chrome'
 import {
   createCloudMirroredMoldaPersistence,
   type MoldaPersistenceLike,
@@ -68,6 +69,7 @@ const MOLDA_CLOUD_IDLE_MS = 5_000
 export function MoldaClient({
   viewerId,
   audience = 'kids',
+  frame = null,
   band,
   creationSource,
   studioAvailable,
@@ -81,6 +83,8 @@ export function MoldaClient({
   /** Virada, lote V6: onde as criações moram, pela leitura de acesso da página (o servidor decide). */
   creationSource?: ServerCreationSource
   audience?: 'adult' | 'kids'
+  /** A moldura do Família (`familia/src/lib/criar.ts`); só a página adulta manda. */
+  frame?: HostEditorFrameData | null
   band?: AgeBand | null
   studioAvailable: boolean
   /** A oficina de cenários abre para esta pessoa (o members decide): a galeria ganha o atalho. */
@@ -418,7 +422,7 @@ export function MoldaClient({
 
   // O selo "Guardado na sua conta", a seta da galeria e o sinal da conta ficam na
   // barra do Molda. O menu lateral é da alça do shell Kids (`hostChrome.menu` é null).
-  const { chrome: hostChrome, announcement } = useHostChrome({ cloud, syncing, askHelp })
+  const { chrome: hostChrome, announcement } = useHostChrome({ cloud, syncing, askHelp, frame })
 
   return (
     // ⚠️ A moldura é COMPARTILHADA com o `loading.tsx` da rota (ver

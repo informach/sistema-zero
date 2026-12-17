@@ -1,4 +1,5 @@
 import type { CreatorPedagogicalPresentation } from '@sistemazero/core/creator-tools'
+import type { EditorFrameInfo } from '@sistemazero/ui/editor-frame'
 /**
  * Contrato público entre o <PintaApp> e o HOST (community-kids). O Pinta não
  * conhece o Estúdio nem faz rede: capabilities entram por callbacks opcionais
@@ -360,6 +361,13 @@ export interface PintaHostChrome {
    * (`/como-fazer` no kids). Ausente ou `null`, o botão não aparece.
    */
   askHelp?: PintaHostChromeAskHelp | null
+  /**
+   * A moldura do Família (17/12/2026): as quatro ferramentas com nome, coleção e ação principal
+   * (a fonte única é `familia/src/lib/criar.ts`). Com ela, o editor comum veste o cabeçalho
+   * marinho, a barra branca e o rodapé de `@sistemazero/ui/editor-frame`. Só a conta adulta do
+   * Família manda; ausente ou `null` (Kids, aulas, playground), a barra de sempre.
+   */
+  frame?: EditorFrameInfo | null
 }
 
 export interface PintaHostChromeAskHelp {

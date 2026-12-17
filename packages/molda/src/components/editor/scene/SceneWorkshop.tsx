@@ -1,8 +1,10 @@
 import { creatorBandLayout } from '@sistemazero/core/creator-tools'
 import { useCreatorPresentation } from '@sistemazero/ui/creator-presentation'
+import { EditorFrameFooter } from '@sistemazero/ui/editor-frame'
 import { type CSSProperties, useId, useMemo, useRef, useState, useSyncExternalStore } from 'react'
 import { useStore } from 'zustand'
 import { COPY } from '../../../core/copy'
+import { FAMILIA_FRAME_COPY } from '../../../core/familiaFrameCopy'
 import { NATIVE_IMPORT_COPY } from '../../../core/nativeImportCopy'
 import { SCENE_SHELL_COPY } from '../../../core/sceneShellCopy'
 import { triggerDownload } from '../../../export/download'
@@ -33,6 +35,7 @@ import type { EditorStore } from '../../../state/editorStore'
 import type { SceneRecoveryController } from '../../../state/sceneRecoveryController'
 import type { SceneStorageObserver } from '../../../state/sceneStorageObserver'
 import type { SceneViewportFactory, SceneViewportPort } from '../../../viewport/sceneViewportTypes'
+import { useMoldaHostChrome } from '../../hostChrome'
 import { RequiresTool, useMoldaToolAccess } from '../../toolAccess'
 import { Button } from '../../ui/Button'
 import { Dialog, isMoldaDialogOpen } from '../../ui/Dialog'
@@ -115,6 +118,10 @@ export function SceneWorkshop({
   const band = useCreatorPresentation()?.band
   const faisca = band === 'faisca'
   const workshop = useSceneWorkshop(editor)
+  // A moldura do Família (17/12/2026): só na oficina que tem para onde sair (o bloco de aula,
+  // sem `onExit`, segue com a barra dele mesmo que um host mande a moldura).
+  const hostFrame = useMoldaHostChrome()?.frame ?? null
+  const frame = onExit ? hostFrame : null
   const sheetView = useScenePaintSheetView()
   const sheetOpen = workshop.area === 'sheet' || workshop.area === 'uv'
   const sheetStyle: CSSProperties & { '--mld-sheet-width': string } = {
@@ -436,6 +443,21 @@ export function SceneWorkshop({
       open(true)
     })
   }
+  /**
+   * "Ver modelo" (a ação principal da moldura do Família): o modelo inteiro, limpo. Liga o
+   * "Olhar" que o palco já tem (sem alças nem ferramenta de editar; o mesmo estado do botão da
+   * vista), mostra todas as peças e enquadra o modelo todo, como o "Enquadrar". Não muda nada da
+   * criação: escolha, desfazer e arquivo ficam como estavam. O mesmo botão volta a editar (como
+   * o Esc ou uma ferramenta, que já desligavam o "Olhar").
+   */
+  function showModel() {
+    // O mesmo que o "Olhar" do palco faz antes de ligar (solta o pincel de forças e o gesto).
+    workshop.skinPaint.cancel()
+    exportViewport?.cancelGesture()
+    workshop.setIsolation(null)
+    workshop.setLooking(true)
+    exportViewport?.frame(false)
+  }
   // Slots estáveis para ferramentas, câmera e instrução contextual.
   const slots: SceneCanvasSlots = {
     ...(mode === 'paint' ? {} : { tools: toolsSlot, areaTools: areaToolsSlot }),
@@ -687,6 +709,7 @@ export function SceneWorkshop({
       className="mld-workshop flex min-h-0 flex-1 flex-col overflow-hidden bg-mld-bg text-mld-text"
     >
       <SceneWorkshopBar
+        frame={frame}
         requestTransition={workshop.requestTransition}
         help={<SceneFirstSteps key={document.id} compact inline context={mode} />}
         editor={editor}
@@ -901,10 +924,13 @@ export function SceneWorkshop({
                       Ver todas as peças
                     </button>
                   )}
-                  <div className="mld-float ml-auto">
-                    <div ref={setViewSlot} className="contents" />
-                    <div ref={setTogglesSlot} className="contents" />
-                  </div>
+                  {/* Na moldura do Família a vista mora no rodapé (o palco continua dono). */}
+                  {!frame && (
+                    <div className="mld-float ml-auto">
+                      <div ref={setViewSlot} className="contents" />
+                      <div ref={setTogglesSlot} className="contents" />
+                    </div>
+                  )}
                 </div>
                 <SceneCanvas
                   measurementStep={workshop.measurementStep}
@@ -1309,6 +1335,22 @@ export function SceneWorkshop({
           </WorkspaceInspector>
         </div>
       </div>
+      {frame && (
+        <EditorFrameFooter
+          frame={frame}
+          onAction={workshop.looking ? () => workshop.setLooking(false) : showModel}
+          actionLabel={workshop.looking ? FAMILIA_FRAME_COPY.backToEditing : undefined}
+          actionIcon={workshop.looking ? 'pencil' : undefined}
+          actionDisabled={!exportViewport}
+        >
+          {/* As vistas de sempre (Olhar, Vista, grade, raio-X, Enquadrar e os ajustes do palco),
+              pelos MESMOS portais: o palco segue dono do estado delas. */}
+          <fieldset aria-label={COPY.editor.model.viewControls} className="mld-frame-view">
+            <div ref={setViewSlot} className="contents" />
+            <div ref={setTogglesSlot} className="contents" />
+          </fieldset>
+        </EditorFrameFooter>
+      )}
       <Dialog
         open={exportOpen}
         title={copy.glbExport.title}

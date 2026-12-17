@@ -24,6 +24,7 @@ import {
 import type { CreationsCloud } from '../../lib/creations-cloud'
 import { creatorStorageNamespace } from '../../lib/creator-storage-namespace'
 import type { EmbeddedCreationControl } from '../../lib/embedded-creation-control'
+import type { HostEditorFrameData } from '../../lib/host-chrome'
 import { navigatePensaMission } from '../../lib/pensa-next-mission'
 import {
   createCloudMirroredPintaPersistence,
@@ -82,6 +83,7 @@ type PintaResyncResult =
 export function PintaClient({
   viewerId,
   audience = 'kids',
+  frame = null,
   band,
   creationSource,
   studioAvailable,
@@ -94,6 +96,8 @@ export function PintaClient({
 }: {
   viewerId: string | null
   audience?: 'adult' | 'kids'
+  /** A moldura do Família (`familia/src/lib/criar.ts`); só a página adulta manda. */
+  frame?: HostEditorFrameData | null
   band?: AgeBand | null
   /** Virada, lote V6: onde as criações moram, pela leitura de acesso da página (o servidor decide). */
   creationSource?: ServerCreationSource
@@ -449,7 +453,7 @@ export function PintaClient({
 
   // O selo "Guardado na sua conta" fica na barra do Pinta. O menu lateral pertence
   // à alça do shell Kids; `hostChrome.menu` é null para não duplicar o botão.
-  const { chrome: hostChrome, announcement } = useHostChrome({ cloud, syncing, askHelp })
+  const { chrome: hostChrome, announcement } = useHostChrome({ cloud, syncing, askHelp, frame })
   // O "Preciso de ajuda" do aviso de recuperação da galeria: o canal de recados do aluno, ligado
   // só com a conta do Pinta dele (o aviso só existe com a nuvem da conta).
   const help = useMemo(() => pintaRecoveryHelpFor(account), [account])

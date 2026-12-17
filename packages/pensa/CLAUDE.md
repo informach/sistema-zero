@@ -51,6 +51,11 @@ conta adulta do Família muda; o Kids e os editores das aulas continuam com o `P
     `PensaBoardDocumentSchema`; o resto vira recado) e o abre como quadro NOVO (`openExample`);
     "Baixar uma cópia" fica em cada ladrilho (`state.read(id)`) e nas Preferências do quadro.
   - O botão de menu do host (`chrome.menu`, `HostMenuButton`) entra antes do Voltar.
+  - **Moldura do Família (lote D):** `PensaHostChrome.frame` (o `EditorFrameInfo` do
+    `@sistemazero/ui/editor-frame`) dá a lista do seletor de ferramentas (`familiaTools(frame)`, com
+    `FAMILIA_TOOLS` de reserva), a navegação (`onNavigate` no clique simples), o nome da coleção
+    ("Meus planos") e o da ação do rodapé ("Montar plano de jogo"). O cabeçalho do Pensa já era o da
+    moldura; a fonte desses textos passou a ser o `lib/criar.ts` do Família.
   - O cartão solto que perde todo o texto sai do documento, mas volta como o rascunho do
     "+ Cartão" no mesmo lugar e com o cursor (`write`): reescrever não perde o foco.
   - A barra de ferramentas é um ponto só do Tab (`rovingTabs`, `data-roving`, refeito a cada

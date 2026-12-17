@@ -16,6 +16,7 @@ import { lazy, Suspense, useEffect, useMemo, useState } from 'react'
 import { usePlaygroundCreatorPresentation } from '../../ui/playground/creator-presentation'
 import type { EditableStudioProject as Project } from '../src/core/editableProject'
 import { studioEssentialPackage } from '../src/core/essentialPackages'
+import { DemoFamiliaChrome, ensureFamiliaDemoProject, FAMILIA_DEMO } from './familiaFrameDemo'
 import { DemoHostChrome, HOST_DEMO } from './hostChromeDemo'
 import {
   E2E_AUTOSAVE_MS,
@@ -345,8 +346,9 @@ function EditorScreen({
   useEffect(() => {
     let cancelled = false
     setState({ status: 'loading' })
-    adapter
-      .load(projectId)
+    // `?familia=1`: o projeto de demonstração da moldura nasce na primeira visita.
+    ensureFamiliaDemoProject(adapter, projectId)
+      .then(() => adapter.load(projectId))
       .then((project) => {
         if (cancelled) return
         setState(project ? { status: 'ready', project } : { status: 'not-found' })
@@ -617,7 +619,14 @@ export function App({ demoMission }: { demoMission: string | null }): JSX.Elemen
     )
   // `?host=1` liga o chrome de HOST de mentira (ver hostChromeDemo.tsx): UM Provider cobre
   // lista e editor, como o kids faz.
-  const comHost = HOST_DEMO ? <DemoHostChrome>{screen}</DemoHostChrome> : screen
+  // `?familia=1` liga a moldura do Família (ver familiaFrameDemo.tsx), com o chrome do host dela.
+  const comHost = FAMILIA_DEMO ? (
+    <DemoFamiliaChrome>{screen}</DemoFamiliaChrome>
+  ) : HOST_DEMO ? (
+    <DemoHostChrome>{screen}</DemoHostChrome>
+  ) : (
+    screen
+  )
   return MODAL_DEMO && view.name === 'editor' ? (
     <DemoModalDialog>{comHost}</DemoModalDialog>
   ) : (

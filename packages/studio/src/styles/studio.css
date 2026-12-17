@@ -4405,3 +4405,55 @@
     }
   }
 }
+
+/*
+ * A MOLDURA DO FAMÍLIA no Estúdio (17/12/2026). O cabeçalho marinho, a barra branca e o rodapé
+ * são as `.sz-ed-*` de `@sistemazero/ui/tool-chrome.css` (o Família importa); aqui só o que é do
+ * Estúdio: as peças da barra de sempre (`.sz-bar-pill`, `.sz-bar-icon-btn`, `.sz-bar-modes`) leem
+ * as variáveis `--sz-bar-*`, que a `.sz-bar` define e a moldura não tem. Dentro da moldura elas
+ * vêm dos papéis da moldura (`--sz-ed-*`), com alvos de 44px. Só existe com `frame` no chrome.
+ */
+@layer components {
+  .sz-ed-bar,
+  .sz-ed-foot {
+    --sz-bar-hit: var(--sz-ed-hit, 2.75rem);
+    --sz-bar-quiet: var(--sz-ed-paper, var(--color-sz-panel-soft));
+    --sz-bar-cta: var(--sz-ed-action, var(--color-sz-accent));
+    --sz-bar-on-cta: var(--sz-ed-on-action, var(--color-sz-bg));
+  }
+  .sz-ed-bar :is(.sz-bar-mode, .sz-bar-icon-btn, .sz-bar-pill),
+  .sz-ed-foot :is(.sz-bar-mode, .sz-bar-icon-btn, .sz-bar-pill) {
+    touch-action: manipulation;
+  }
+  .sz-ed-bar .sz-bar-icon-btn,
+  .sz-ed-bar .sz-bar-pill:not(.sz-bar-pill--primary, .sz-bar-pill--joy, .sz-bar-pill--soft) {
+    color: var(--sz-ed-ink, var(--color-sz-fg));
+  }
+  .sz-ed-bar .sz-bar-pill--stop:not(:disabled) {
+    color: var(--color-sz-error);
+  }
+  .sz-ed-foot .sz-bar-mode {
+    min-width: var(--sz-bar-hit);
+    min-height: var(--sz-bar-hit);
+    color: var(--sz-ed-ink, var(--color-sz-fg));
+  }
+  .sz-ed-foot .sz-bar-mode[aria-pressed="true"] {
+    color: var(--sz-bar-on-cta);
+  }
+  /* O Estúdio estreito (pela largura dele, não da janela): o cabeçalho quebra linha em vez de
+     cortar; o título leva a linha dele e o resto vai para a de baixo. A 320px cabe. */
+  [data-sz-frame="narrow"] > .sz-ed-top {
+    flex-wrap: wrap;
+    row-gap: 0.5rem;
+  }
+  /* A base do título (o `flex: 1 1 0` do celular) o deixava encolher até sumir: com uma base
+     de verdade ele cede a linha e o resto desce, em vez de virar só o lápis. */
+  [data-sz-frame="narrow"] > .sz-ed-top .sz-ed-title {
+    flex: 1 1 8rem;
+    max-width: 100%;
+  }
+  [data-sz-frame="narrow"] > .sz-ed-top .sz-ed-r {
+    flex-wrap: wrap;
+    justify-content: flex-end;
+  }
+}

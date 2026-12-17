@@ -23,6 +23,7 @@ export function useDialogFocus({
   busy,
   onClose,
   returnFocusTo,
+  initialFocus,
 }: {
   open: boolean
   cardRef: RefObject<HTMLElement | null>
@@ -35,6 +36,11 @@ export function useDialogFocus({
    * serve de âncora porque clicar num botão nem sempre o foca.
    */
   returnFocusTo?: RefObject<HTMLElement | null>
+  /**
+   * Onde o foco entra ao abrir, no lugar do card (a janela que abre para escrever, como o
+   * "Mudar o nome" do quadro adulto). Sem ele, o card, como sempre.
+   */
+  initialFocus?: RefObject<HTMLElement | null>
 }): void {
   // Em refs porque o `keydown` é registrado UMA vez: sem isso o Esc fecharia com o
   // `busy`/`onClose` da primeira renderização. Atualizar no commit, antes de receber teclas:
@@ -86,12 +92,12 @@ export function useDialogFocus({
     }
 
     document.addEventListener('keydown', handleKeyDown)
-    card.focus()
+    ;(initialFocus?.current ?? card).focus()
     return () => {
       document.removeEventListener('keydown', handleKeyDown)
       const back = returnFocusTo?.current
       if (back?.isConnected) back.focus()
       else if (previous?.isConnected && previous !== document.body) previous.focus()
     }
-  }, [open, cardRef, returnFocusTo])
+  }, [open, cardRef, returnFocusTo, initialFocus])
 }

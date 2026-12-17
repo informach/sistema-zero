@@ -14,6 +14,7 @@ import {
 import { useRouter } from 'next/navigation'
 import { useCallback, useEffect, useMemo, useState } from 'react'
 import { creatorStorageNamespace } from '../../lib/creator-storage-namespace'
+import type { HostEditorFrameData } from '../../lib/host-chrome'
 import { pensaIdeaStudioPath } from '../../lib/pensa-idea'
 import { navigatePensaMission, pensaMissionPath } from '../../lib/pensa-next-mission'
 import { createPensaPintaDrawings } from '../../lib/pensa-pinta-drawings'
@@ -29,6 +30,7 @@ type PensaModule = typeof import('@sistemazero/pensa')
 
 export function PensaClient({
   audience = 'kids',
+  frame = null,
   initialProjectId = null,
   initialHelpMissionId = null,
   viewerId,
@@ -44,6 +46,8 @@ export function PensaClient({
   pintaDrawings = false,
 }: {
   audience?: 'kids' | 'adult'
+  /** A moldura do Família (`familia/src/lib/criar.ts`); só a página adulta manda. */
+  frame?: HostEditorFrameData | null
   initialProjectId?: string | null
   initialHelpMissionId?: string | null
   viewerId?: string
@@ -81,7 +85,7 @@ export function PensaClient({
   const [loadError, setLoadError] = useState(false)
   const router = useRouter()
   const { setWorkspaceActive } = useFocusMode()
-  const { chrome } = useHostChrome({ cloud: null })
+  const { chrome } = useHostChrome({ cloud: null, frame })
   const load = useCallback(async () => {
     setLoadError(false)
     try {

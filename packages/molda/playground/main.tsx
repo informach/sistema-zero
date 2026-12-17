@@ -9,6 +9,12 @@
  * Criar" da galeria (loga no console em vez de navegar), a conta ligada e o selo da nuvem
  * percorrendo os estados a cada 4 s, começando pelo REPOUSO. `?tema=escuro` monta no tema
  * escuro. Sem os parâmetros nada muda.
+ *
+ * `?familia=1` (17/12/2026) veste a moldura do Família: o chrome do host leva `frame` com as
+ * quatro ferramentas (a mesma fonte de `familia/src/lib/criar.ts`), a seta "Voltar para Criar" e
+ * a conta ligada, e o `<html>` ganha `data-sz-system="familia"`. `&modelo=1` abre direto a
+ * oficina num modelo de demonstração ("casa-da-familia", o modelo pronto da casa, criado na
+ * primeira vez).
  */
 
 import { AgeBandSchema } from '@sistemazero/core/age-bands'
@@ -22,9 +28,11 @@ import {
   type MoldaPersistence,
   setMoldaStorageNamespace,
 } from '@sistemazero/molda'
+import type { EditorFrameInfo } from '@sistemazero/ui/editor-frame'
 import { type JSX, StrictMode, useEffect, useState } from 'react'
 import { createRoot } from 'react-dom/client'
 import { usePlaygroundCreatorPresentation } from '../../ui/playground/creator-presentation'
+import { findTemplate } from '../src/templates/catalog'
 import type { SkyPreviewLike } from '../src/viewport/SkyPreview'
 import type { TexturePreviewLike } from '../src/viewport/TexturePreview'
 import type { MoldaViewportLike } from '../src/viewport/types'
@@ -87,6 +95,59 @@ function DemoHostChrome({ children }: { children: JSX.Element }): JSX.Element {
   return <MoldaHostChromeProvider value={chrome}>{children}</MoldaHostChromeProvider>
 }
 
+// A moldura do Família: dados estáveis fora do componente, como os do host de verdade.
+const FAMILIA_FRAME: EditorFrameInfo = {
+  tool: 'molda',
+  tools: [
+    {
+      key: 'pensa',
+      nome: 'Pensa',
+      descricao: 'Ideias e planos',
+      href: '/pensa',
+      colecao: 'Meus planos',
+      acao: { nome: 'Montar plano de jogo', icone: 'plano' },
+    },
+    {
+      key: 'pinta',
+      nome: 'Pinta',
+      descricao: 'Desenhos',
+      href: '/pinta',
+      colecao: 'Meus desenhos',
+      acao: { nome: 'Ver desenho', icone: 'olho' },
+    },
+    {
+      key: 'molda',
+      nome: 'Molda',
+      descricao: 'Modelos 3D',
+      href: '/molda',
+      colecao: 'Meus modelos',
+      acao: { nome: 'Ver modelo', icone: 'olho' },
+    },
+    {
+      key: 'estudio',
+      nome: 'Estúdio',
+      descricao: 'Jogos',
+      href: '/estudio',
+      colecao: 'Meus jogos',
+      acao: { nome: 'Testar jogo', icone: 'jogar' },
+    },
+  ],
+  onNavigate: (href) => console.log('[playground] ir para', href),
+}
+const FAMILIA_CHROME: MoldaHostChrome = {
+  menu: null,
+  status: null,
+  back: {
+    label: 'Voltar para Criar',
+    href: '/criar',
+    onNavigate: () => console.log('[playground] voltar para Criar'),
+  },
+  account: DEMO_ACCOUNT,
+  frame: FAMILIA_FRAME,
+}
+
+const familiaDemo = params.get('familia') === '1'
+if (familiaDemo) document.documentElement.dataset.szSystem = 'familia'
 const hostDemo = params.get('host') === '1'
 const theme = params.get('tema') === 'escuro' ? 'dark' : 'light'
 
@@ -211,7 +272,24 @@ async function installPreviewTracking(): Promise<void> {
   })
 }
 
-function MoldaDemo() {
+/** `?familia=1&modelo=1`: o modelo de demonstração (a casa pronta), criado só na primeira vez. */
+async function familiaModelId(): Promise<string | null> {
+  if (!familiaDemo || params.get('modelo') !== '1') return null
+  const name = 'casa-da-familia'
+  const existing = (await tracked.loadAll()).find(
+    (asset) => asset.kind === 'model' && asset.name === name,
+  )
+  if (existing) return existing.id
+  const template = findTemplate('casa')
+  if (!template) return null
+  const stamp = Date.now()
+  const asset = { ...template.build(), name, createdAt: stamp, updatedAt: stamp }
+  await tracked.save(asset)
+  return asset.id
+}
+
+function MoldaDemo({ openId }: { openId: string | null }) {
+  const openTarget = openId ?? initialAssetId
   const { presentation, controls } = usePlaygroundCreatorPresentation(
     'molda',
     AgeBandSchema.catch('faisca').parse(params.get('faixa')),
@@ -230,7 +308,7 @@ function MoldaDemo() {
         studioOwned: true,
         onOpenStudio: () => console.log('[playground] onOpenStudio'),
         // Deep link de teste: `?criacao=<id>` abre direto uma criação.
-        ...(initialAssetId ? { initialAssetId } : {}),
+        ...(openTarget ? { initialAssetId: openTarget } : {}),
         // Molde do Arquipélago: `?caixa=<JSON>` com o `MoldaInitialModel` que o host manda.
         ...(params.get('caixa')
           ? { initialModel: JSON.parse(params.get('caixa') ?? '{}') as MoldaInitialModel }
@@ -240,14 +318,19 @@ function MoldaDemo() {
     />
   )
 }
-const app = <MoldaDemo />
-
-void installPreviewTracking().then(() =>
+void Promise.all([installPreviewTracking(), familiaModelId()]).then(([, openId]) => {
+  const app = <MoldaDemo openId={openId} />
   createRoot(root).render(
     <StrictMode>
       <div style={{ height: '100%', display: 'flex', flexDirection: 'column' }}>
-        {hostDemo ? <DemoHostChrome>{app}</DemoHostChrome> : app}
+        {familiaDemo ? (
+          <MoldaHostChromeProvider value={FAMILIA_CHROME}>{app}</MoldaHostChromeProvider>
+        ) : hostDemo ? (
+          <DemoHostChrome>{app}</DemoHostChrome>
+        ) : (
+          app
+        )}
       </div>
     </StrictMode>,
-  ),
-)
+  )
+})

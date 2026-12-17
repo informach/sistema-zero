@@ -1,5 +1,44 @@
 # @sistemazero/studio
 
+## A moldura do Família (17/12/2026)
+
+Lote D do Pensa do Família (canvas "Pensa do Família · proposta", prancha "Um padrão, quatro
+editores"). O desenho é compartilhado: `@sistemazero/ui/editor-frame` (`EditorFrameHeader`,
+`EditorFrameBar`, `EditorFrameFooter`) e as `.sz-ed-*` do `tool-chrome.css`.
+- **Quando**: `StudioHostChrome.frame?: EditorFrameInfo | null` (`studio/host-chrome.ts`, espelho
+  do `HostChrome.frame` do member-shell). Só a conta adulta do Família manda (`/estudio` →
+  `StudioFullClient` → `useHostChrome`). `components/layout/frame/useStudioFrame.ts` devolve o
+  `frame`, menos na Faísca (barra própria, `null`). Sem `frame` a `Topbar` e o `Shell` são os de
+  sempre, com o mesmo DOM (o Zappy, o ⋯ e o Compartilhar viraram variáveis usadas nos dois ramos).
+- **Cabeçalho marinho** (no lugar da `.sz-bar`): menu do host, `back` do chrome ("Voltar para
+  Criar"), o seletor das quatro ferramentas, o título = nome do projeto com o lápis (o `rename` da
+  store, o mesmo do `ProjectNameField`), o guardar em palavras (`frameSaveState`: "Guardado na
+  conta", "Guardando…", "Alteração ainda não guardada", "Não deu para guardar", "Guardado neste
+  aparelho"; nunca "Salvo", por causa do `smoke.spec.ts`), o `HostStatusSeal` só com a nuvem fora
+  do `ok`, "Meus jogos" (= `exitToProjects`, o antigo `BackBrand`) e os Apoios
+  (`CreatorPresentationControls`).
+- **Barra branca** (`EditorFrameBar`, "Comandos do Estúdio"): Rodar/Parar (`ProRunControls`, com
+  os `data-live-target`, nas mesmas condições do meio da barra), Zappy, Versões, ⋯ e Compartilhar;
+  Desfazer e Refazer no `end`, sempre (a barra quebra linha, então nunca vão para o ⋯).
+- **Rodapé** (`frame/StudioFrameFooter.tsx`, montado pelo `Shell` depois do corpo, nos três
+  layouts): à esquerda o segmentado Blocos/Ponte/Código (sai da barra); à direita "Testar jogo",
+  que chama o MESMO `proRun` do Rodar (`actions.run()` + `revealStage()`). É sempre "Testar jogo":
+  rodando, testa de novo do começo (a prévia clássica roda sozinha; um "Parar o teste" ficaria
+  quase sempre no lugar do nome da ação); o Parar é o da barra. Desligado, o motivo vem pelo
+  `actionHint` da ui (escrito ao lado e no `aria-describedby`; `frameActionReason`: prévia
+  desligada pelo host, navegador sem suporte, jogo ainda abrindo). Sem `data-live-target`.
+- CSS do Estúdio (`studio.css`, bloco final): as peças `.sz-bar-*` leem `--sz-bar-*`, que só a
+  `.sz-bar` define; na moldura elas vêm das `--sz-ed-*` (44px). No Estúdio estreito
+  (`data-sz-frame="narrow"` na raiz do `Shell`) o cabeçalho quebra linha e o título tem base de
+  8rem: a 320px o nome aparece numa segunda linha e nada corta (conferido no navegador).
+- Playground: `?familia=1` (`playground/familiaFrameDemo.tsx`) põe o chrome do Família com as
+  quatro ferramentas e `data-sz-system="familia"` no `<html>`; `/editor/familia-demo?familia=1`
+  cria e abre um projeto de demonstração. Sem a paleta do Família (que mudaria o kids do
+  playground), as cores são as reservas do `tool-chrome.css`, que são as do canvas.
+- Teste: `components/layout/frame/StudioFrame.test.tsx` (cabeçalho, renomear, "Meus jogos",
+  Desfazer/Refazer no fim, modos no rodapé, "Testar jogo" parado e rodando, motivo do desligado ligado ao botão,
+  Faísca e a `.sz-bar` sem moldura, as frases do guardar).
+
 ## As janelas "Trazer do Pinta / do Molda" do Construtor ao Realizador (16/12/2026)
 
 Canvas "Trazer do Pinta e do Molda: janelas por faixa" (https://claude.ai/artifact/LC9tYiiNKHAUJqiUxtA1Kq),

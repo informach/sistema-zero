@@ -4860,3 +4860,63 @@
       0 0 0 7px var(--mld-fx-ink);
   }
 }
+
+/*
+ * A moldura do Família (17/12/2026): o cabeçalho marinho, a barra branca e o rodapé são da ui
+ * (`.sz-ed-*` em `tool-chrome.css`, `@sistemazero/ui/editor-frame`); aqui só o encaixe no Molda.
+ * Só existe com `hostChrome.frame` (a conta adulta do Família). SEM camada de propósito: o menu
+ * da vista no rodapé precisa vencer as utilitárias `top-full`/`mt-2`/`left-0` do `SceneCanvas`
+ * (elas abrem para BAIXO, para fora da tela, quando o grupo mora no pé).
+ */
+[data-molda-theme] .sz-ed-bar,
+[data-molda-theme] .sz-ed-foot {
+  /* Alvos de 44px na barra e no rodapé (abas, ícones, pílulas e menus). */
+  --sz-tool-hit: 2.75rem;
+}
+/* As pílulas só de ícone (Olhar, grade, raio-X, Enquadrar) também ficam com 44px de largura. */
+[data-molda-theme] .sz-ed-bar .sz-tool-pill,
+[data-molda-theme] .sz-ed-foot .sz-tool-pill,
+[data-molda-theme] .sz-ed-foot summary {
+  min-width: 2.75rem;
+}
+/* As abas Modelar, Pintar e Animar na barra: na janela estreita ou com a letra ampliada o trilho
+   quebra em duas linhas em vez de levar a última aba para fora da tela. */
+[data-molda-theme] .sz-ed-bar .mld-seg {
+  flex: 0 1 auto;
+  flex-wrap: wrap;
+  max-width: 100%;
+  border-radius: calc(var(--sz-tool-hit) / 2 + 0.25rem);
+}
+/* Os menus da barra (Salvar e exportar) descem por cima do palco; o seletor do cabeçalho (z 30)
+   segue por cima da barra. */
+.mld-workshop > .sz-ed-bar {
+  position: relative;
+  z-index: 29;
+}
+/* O selo da nuvem que pede atenção é a pílula clara da barra: no marinho ela ganha o fundo do
+   cartão para o texto continuar legível. */
+.mld-frame-status {
+  display: inline-flex;
+  border-radius: 9999px;
+  background: var(--sz-ed-card);
+}
+.mld-frame-view {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  min-width: 0;
+  min-inline-size: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+.mld-frame-view .mld-drop {
+  top: auto;
+  right: auto;
+  bottom: calc(100% + 0.5rem);
+  left: 0;
+  margin-top: 0;
+  max-height: min(28rem, 60vh);
+  overflow-y: auto;
+}

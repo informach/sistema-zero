@@ -25,6 +25,7 @@ import {
   CompareDialog,
   DEFAULT_PREFS,
   DrawDialog,
+  familiaTools,
   OrganizePanel,
   type OrganizeTab,
   PrefsMenu,
@@ -559,6 +560,8 @@ function AdultWorkspace({
   const selectedNodeId = cards.find((card) => card.key === selectedKey)?.node?.id ?? null
   const preChange = !preChangeClosed && isPreChangeBoard(doc)
   const back = chrome?.back ?? null
+  // A coleção e a ação principal saem da fonte única do Família quando o host manda a moldura.
+  const frameTool = chrome?.frame?.tools.find((tool) => tool.key === 'pensa') ?? null
 
   const rootClass = `pensa-planner pensa-theme-light pz-ad${prefs.largeText ? ' is-large-text' : ''}${prefs.lessMotion ? ' is-less-motion' : ''}`
 
@@ -662,6 +665,8 @@ function AdultWorkspace({
             {popup === 'tools' ? (
               <ToolMenu
                 current="pensa"
+                tools={familiaTools(chrome?.frame)}
+                onNavigate={chrome?.frame?.onNavigate}
                 anchor={toolButton}
                 onClose={(focus) => {
                   setPopup(null)
@@ -713,7 +718,7 @@ function AdultWorkspace({
           ) : null}
           <button type="button" className="pz-ad-util" onClick={() => setScreen('gallery')}>
             <AdIcon name="checks" size={18} />
-            <span>Meus planos</span>
+            <span>{frameTool?.colecao ?? 'Meus planos'}</span>
           </button>
           <div className="pz-ad-anchor">
             <button
@@ -1061,7 +1066,7 @@ function AdultWorkspace({
               onClick={() => setScreen('flow')}
             >
               <AdIcon name="flag" size={20} />
-              Montar plano de jogo
+              {frameTool?.acao.nome ?? 'Montar plano de jogo'}
             </button>
           )}
         </div>

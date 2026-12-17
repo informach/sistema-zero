@@ -18,6 +18,8 @@ export function sceneViewportProbe() {
     views: CameraView[]
     /** O último pedido das casas da mesa (`setGroundLabels`); `null` = nunca pedido. */
     groundLabels: boolean | null
+    /** Cada enquadramento pedido (`frame(selectionOnly)`), em ordem. */
+    frames: Array<boolean | undefined>
   }> = []
   const factory: SceneViewportFactory = (_canvas, callbacks) => {
     const state: (typeof ports)[number] = {
@@ -29,6 +31,7 @@ export function sceneViewportProbe() {
       transformTool: null,
       views: [],
       groundLabels: null,
+      frames: [],
     }
     ports.push(state)
     return {
@@ -44,7 +47,9 @@ export function sceneViewportProbe() {
       setGroundLabels: (visible) => {
         state.groundLabels = visible
       },
-      frame: () => {},
+      frame: (selectionOnly) => {
+        state.frames.push(selectionOnly)
+      },
       setTurntableStop: (stop) => {
         state.turntable.push(stop)
       },

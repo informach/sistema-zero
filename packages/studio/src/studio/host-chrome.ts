@@ -1,3 +1,4 @@
+import type { EditorFrameInfo } from '@sistemazero/ui/editor-frame'
 import { createContext, useContext } from 'react'
 
 /**
@@ -58,6 +59,13 @@ export interface StudioHostChrome {
   status: StudioHostChromeStatus | null
   back: StudioHostChromeBack | null
   account: StudioHostChromeAccount | null
+  /**
+   * A moldura do Família (17/12/2026): só a conta adulta do Família manda. Com ela o editor troca
+   * a barra de sempre pelo cabeçalho marinho, a barra branca e o rodapé de
+   * `@sistemazero/ui/editor-frame` (ver `components/layout/frame/`). O Kids, as aulas e o admin
+   * nunca mandam, e nada muda para eles. Só tipo importado: o desenho mora no Shell e na Topbar.
+   */
+  frame?: EditorFrameInfo | null
 }
 
 const StudioHostChromeContext = createContext<StudioHostChrome | null>(null)

@@ -473,6 +473,16 @@
   min-width: var(--pin-hit);
   min-height: var(--pin-hit);
 }
+/* A moldura do Família (17/12/2026, `EditorFrame.tsx`): na barra branca e no rodapé os comandos
+   medem 44px no mouse e no toque (a régua do Família). O zoom ganha o fio, porque o rodapé é
+   branco como ele. */
+[data-pinta-theme] :is(.sz-ed-bar, .sz-ed-foot) :is(.pin-icon-btn, .pin-bar-btn) {
+  min-width: 2.75rem;
+  min-height: 2.75rem;
+}
+[data-pinta-theme] .sz-ed-foot .pin-zoom {
+  border: 1px solid var(--color-pin-border);
+}
 /* O quieto de fundo claro (as ferramentas da caixa, as ações dos quadros, os botões da prévia). */
 [data-pinta-theme] .pin-icon-btn--quiet:not(.pin-tool-active) {
   background-color: var(--pin-stage);

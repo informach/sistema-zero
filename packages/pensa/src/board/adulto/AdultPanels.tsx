@@ -1,4 +1,5 @@
 import type { PensaBoardDocument, PensaBoardNode } from '@sistemazero/core/pensa'
+import type { EditorFrameInfo, EditorFrameToolKey } from '@sistemazero/ui/editor-frame'
 import {
   type KeyboardEvent,
   type PointerEvent,
@@ -79,6 +80,7 @@ export function AdDialog({
   children,
   wide = false,
   returnFocusTo,
+  initialFocus,
   className,
 }: {
   title: string
@@ -87,11 +89,13 @@ export function AdDialog({
   children: ReactNode
   wide?: boolean
   returnFocusTo?: RefObject<HTMLElement | null>
+  /** O campo que recebe o foco ao abrir (sem ele, a própria janela). */
+  initialFocus?: RefObject<HTMLElement | null>
   className?: string
 }) {
   const card = useRef<HTMLDivElement>(null)
   const titleId = useId()
-  useDialogFocus({ open: true, cardRef: card, busy, onClose, returnFocusTo })
+  useDialogFocus({ open: true, cardRef: card, busy, onClose, returnFocusTo, initialFocus })
   return (
     <div className="pz-ad-veil">
       <div
@@ -726,22 +730,48 @@ export function DrawDialog({
   )
 }
 
-export const FAMILIA_TOOLS = [
-  { id: 'pensa', name: 'Pensa', href: '/pensa', icon: 'bulb', note: 'Ideias e planos' },
-  { id: 'pinta', name: 'Pinta', href: '/pinta', icon: 'palette', note: 'Desenhos' },
-  { id: 'molda', name: 'Molda', href: '/molda', icon: 'cube', note: 'Modelos 3D' },
-  { id: 'estudio', name: 'Estúdio', href: '/estudio', icon: 'pad', note: 'Jogos' },
-] as const
+/** A reserva do seletor sem o host (playground, testes); no Família vem do `chrome.frame`. */
+export const FAMILIA_TOOLS: readonly FamiliaTool[] = [
+  { id: 'pensa', name: 'Pensa', href: '/pensa', note: 'Ideias e planos' },
+  { id: 'pinta', name: 'Pinta', href: '/pinta', note: 'Desenhos' },
+  { id: 'molda', name: 'Molda', href: '/molda', note: 'Modelos 3D' },
+  { id: 'estudio', name: 'Estúdio', href: '/estudio', note: 'Jogos' },
+]
+
+export interface FamiliaTool {
+  id: EditorFrameToolKey
+  name: string
+  href: string
+  note: string
+}
+
+const TOOL_ICON = { pensa: 'bulb', pinta: 'palette', molda: 'cube', estudio: 'pad' } as const
+
+/** As ferramentas do seletor: as do host (fonte única do Família) ou a reserva. */
+export function familiaTools(frame: EditorFrameInfo | null | undefined): readonly FamiliaTool[] {
+  if (!frame?.tools.length) return FAMILIA_TOOLS
+  return frame.tools.map((tool) => ({
+    id: tool.key,
+    name: tool.nome,
+    href: tool.href,
+    note: tool.descricao,
+  }))
+}
 
 /** O seletor das quatro ferramentas (o nome da ferramenta no cabeçalho). */
 export function ToolMenu({
   current,
   onClose,
   anchor,
+  tools = FAMILIA_TOOLS,
+  onNavigate,
 }: {
-  current: (typeof FAMILIA_TOOLS)[number]['id']
+  current: EditorFrameToolKey
   onClose(focus: boolean): void
   anchor: RefObject<HTMLElement | null>
+  tools?: readonly FamiliaTool[]
+  /** Clique simples num item: a navegação do host, sem recarregar. */
+  onNavigate?: (href: string) => void
 }) {
   const menu = useRef<HTMLDivElement>(null)
   useEffect(() => {
@@ -757,7 +787,7 @@ export function ToolMenu({
       onKeyDown={(event) => menuKeys(event, onClose)}
     >
       <span className="pz-ad-kicker">Ferramentas do Família</span>
-      {FAMILIA_TOOLS.map((tool) => (
+      {tools.map((tool) => (
         <a
           key={tool.id}
           role="menuitem"
@@ -768,11 +798,23 @@ export function ToolMenu({
             if (tool.id === current) {
               event.preventDefault()
               onClose(true)
+              return
+            }
+            const plain =
+              event.button === 0 &&
+              !event.metaKey &&
+              !event.ctrlKey &&
+              !event.shiftKey &&
+              !event.altKey
+            if (onNavigate && plain) {
+              event.preventDefault()
+              onClose(false)
+              onNavigate(tool.href)
             }
           }}
         >
           <span className="pz-ad-tile" data-tool={tool.id}>
-            <AdIcon name={tool.icon} size={20} />
+            <AdIcon name={TOOL_ICON[tool.id]} size={20} />
           </span>
           <span className="pz-ad-tools-name">
             <b>{tool.name}</b>
@@ -870,9 +912,10 @@ export function RenameDialog({
   onClose(): void
 }) {
   const [value, setValue] = useState(title)
+  const field = useRef<HTMLInputElement>(null)
   const clean = value.trim()
   return (
-    <AdDialog title="Mudar o nome" onClose={onClose}>
+    <AdDialog title="Mudar o nome" onClose={onClose} initialFocus={field}>
       <form
         className="pz-ad-side-body"
         onSubmit={(event) => {
@@ -884,10 +927,9 @@ export function RenameDialog({
         <label className="pz-ad-field">
           <span>Nome do quadro</span>
           <input
+            ref={field}
             value={value}
             maxLength={120}
-            // biome-ignore lint/a11y/noAutofocus: a janela abre para escrever o nome.
-            autoFocus
             onChange={(event) => setValue(event.target.value)}
           />
         </label>

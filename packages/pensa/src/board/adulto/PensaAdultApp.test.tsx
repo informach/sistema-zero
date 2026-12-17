@@ -137,6 +137,8 @@ describe('Pensa do Família: o quadro', () => {
     fireEvent.change(ideia(), { target: { value: 'Um gato que salta telhados' } })
     await wait(() => expect(puts.length > 0).toBe(true))
     fireEvent.click(screen.getByRole('button', { name: 'Mudar o nome' }))
+    // A janela abre com o foco no campo do nome (a moldura do Família, lote D).
+    expect(document.activeElement === screen.getByLabelText('Nome do quadro')).toBe(true)
     fireEvent.change(screen.getByLabelText('Nome do quadro'), { target: { value: 'Telhados' } })
     fireEvent.click(screen.getByRole('button', { name: 'Guardar o nome' }))
     await wait(() => expect(puts.at(-1)?.document.title).toBe('Telhados'))

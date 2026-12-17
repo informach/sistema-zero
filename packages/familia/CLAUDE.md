@@ -1,5 +1,16 @@
 # CLAUDE.md — @sistemazero/familia
 
+## A moldura dos editores (17/12/2026, Pensa do Família, lote D)
+
+`lib/criar.ts` é a fonte única do nome, da cor, da coleção (`colecao`: Meus planos, Meus desenhos,
+Meus modelos, Meus jogos) e da ação principal (`acao`: "Montar plano de jogo", "Ver desenho", "Ver
+modelo", "Testar jogo") de cada ferramenta. Os cartões do Criar e a moldura leem daqui:
+`molduraDoEditor(ferramenta)` monta os dados do `EditorFrameInfo` (`@sistemazero/ui/editor-frame`)
+com as quatro ferramentas e a descrição curta de cada uma. As páginas `(app)/{pensa,pinta,molda,
+estudio}/page.tsx` passam `frame={molduraDoEditor('<ferramenta>')}` ao client do member-shell. A cor
+da moldura vem dos papéis `--sz-familia-*` (marinho, linha, ação) que o `system-familia.css` já
+declara: o `globals.css` não precisou de token novo. Detalhes no CLAUDE.md do ui.
+
 ## Mesa da família, lote 7: estados e faixa da equipe (17/12/2026)
 
 Prancha `Estados`. ⚠️ O que as seções antigas dizem do "Não deu para ler agora" solto de cada parte

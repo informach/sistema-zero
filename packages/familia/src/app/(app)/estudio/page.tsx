@@ -1,6 +1,7 @@
 import { StudioFullClient } from '@sistemazero/member-shell/components/creator/studio-full-client'
 import { studioExampleFilesBase } from '@sistemazero/member-shell/server/studio-example-files'
 import { ToolNotice } from '@/components/community/tool-notice'
+import { molduraDoEditor } from '@/lib/criar'
 import { toolLock } from '@/lib/tool-lock'
 import { getCreativeToolsState } from '@/server/creative-tools'
 import { getAdultCreatorServices } from '@/server/creator-services'
@@ -30,6 +31,7 @@ export default async function StudioPage({
   const services = await getAdultCreatorServices()
   return (
     <StudioFullClient
+      frame={molduraDoEditor('estudio')}
       key={state.session.id}
       audience="adult"
       creationSource={state.creationSource}

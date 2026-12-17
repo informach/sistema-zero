@@ -1,5 +1,42 @@
 # CLAUDE.md — @sistemazero/molda
 
+## A moldura do Família (17/12/2026)
+
+A peça é da ui (`@sistemazero/ui/editor-frame`: `EditorFrameHeader`/`Bar`/`Footer`, CSS `.sz-ed-*`
+no fim do `tool-chrome.css`); o dado chega em `MoldaHostChrome.frame?: EditorFrameInfo | null`
+(`core/hostChrome.ts`). Só a conta adulta do Família manda; sem `frame` o DOM é o de sempre.
+
+- **Onde:** a oficina (`SceneWorkshop` → `SceneWorkshopBar` com `frame`), só quando há `onExit`
+  (o bloco de aula ignora a moldura), e o `EditorTopBar` (céu e textura, que o adulto abre pela
+  galeria; sem rodapé). A Faísca e o Explorador têm a oficina deles e não leem a moldura.
+- **Cabeçalho marinho:** `HostMenuButton` (se houver menu), `back` do chrome ("Voltar para
+  Criar"), o seletor das quatro ferramentas, o nome com o lápis (`applySceneProjectName`, a MESMA
+  regra do `SceneProjectName`; recado de erro num `role="alert"` na barra; sem lápis com
+  `SceneProjectNameLock`), o estado de guardar em palavras (`moldaFrameSave` em
+  `components/editor/familiaFrame.tsx`: salvo + conta + nuvem quieta = "Guardado na conta",
+  nuvem subindo = "Guardando…", sem conta ou nuvem com aviso/erro = "Guardado neste aparelho",
+  dirty e pose por marcar = "Alteração ainda não guardada", erro = "Não deu para guardar"), o
+  `HostCloudStatus` só em aviso/erro (`.mld-frame-status`, fundo do cartão para ler no marinho),
+  "Meus modelos" (`useSceneExit`, o mesmo fluxo da seta: salvar, conferir, `beforeExit`, `onExit`;
+  o `SceneExitControl` virou o botão + esse hook) e os Apoios (`CreatorPresentationControls
+  lado="fim"`). Um `h1` `sr-only` segue como alvo do foco do host.
+- **Barra branca:** abas, Primeiros passos, Trazer 3D, Salvar e exportar (com o "Salvar" que
+  morava no menu do selo, primeiro item) e Desfazer/Refazer no `end`. Mesmos atalhos.
+- **Rodapé:** os lugares `view`/`toggles` do palco (`setViewSlot`/`setTogglesSlot`) saem do
+  `.mld-float` do palco e moram no `.mld-frame-view` do rodapé, pelos MESMOS portais (o palco
+  segue dono do estado). Os menus deles abrem para CIMA por regra SEM camada no fim do `molda.css`
+  (vence `top-full`/`mt-2`). Ação principal "Ver modelo" = o "Olhar" que já existia (sem alças nem
+  ferramenta de editar) + "Ver todas as peças" + `viewport.frame(false)` (o "Enquadrar" do modelo
+  todo); não mexe na escolha, no desfazer nem no arquivo. Com o Olhar ligado o botão diz "Voltar
+  a editar". Barra e rodapé com alvos de 44px (`--sz-tool-hit: 2.75rem`).
+- **Playground:** `?familia=1` (chrome com `frame` das quatro ferramentas, voltar e conta;
+  `data-sz-system="familia"` no `<html>`; `system-familia.css` importado depois do tool-chrome) e
+  `&modelo=1` abre direto a oficina na "casa-da-familia" (o modelo pronto da casa, criado na 1ª vez).
+- **Teste:** `scene/SceneWorkshop.familiaFrame.test.tsx` (cabeçalho com Molda e o nome, lápis,
+  "Meus modelos" sai, Desfazer/Refazer no fim, "Ver modelo" liga o Olhar e enquadra, sem frame a
+  barra de sempre, bloco de aula ignora, céu com a moldura). O `sceneViewportProbe` registra
+  `frames`.
+
 ## ⭐ O Molda da Faísca (16/12/2026, prancha 3 do canvas)
 
 Plano: `~/.claude/plans/cantinho-do-adulto-fica-quirky-peach.md` §3. Oficina própria para 5–6 anos

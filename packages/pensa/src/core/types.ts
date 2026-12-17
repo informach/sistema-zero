@@ -3,6 +3,7 @@ import type {
   PensaFaiscaStory,
   PensaNarratableRef,
 } from '@sistemazero/core/pensa'
+import type { EditorFrameInfo } from '@sistemazero/ui/editor-frame'
 import type { ReactNode } from 'react'
 
 export interface PensaTransport {
@@ -124,4 +125,10 @@ export interface PensaHostChromeBack {
 export interface PensaHostChrome {
   menu: PensaHostChromeMenu | null
   back: PensaHostChromeBack | null
+  /**
+   * A moldura do Família (lote D do Pensa do Família): as quatro ferramentas com nome, coleção e
+   * ação, da fonte única `familia/src/lib/criar.ts`. O quadro adulto lê o seletor daqui; sem ela
+   * (playground, testes) cai no `FAMILIA_TOOLS`.
+   */
+  frame?: EditorFrameInfo | null
 }

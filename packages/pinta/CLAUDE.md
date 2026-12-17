@@ -1,5 +1,47 @@
 # CLAUDE.md — @sistemazero/pinta
 
+## A moldura do Família (17/12/2026)
+
+A conta adulta do Família manda `frame` no chrome (`PintaHostChrome.frame?: EditorFrameInfo |
+null`, tipo de `@sistemazero/ui/editor-frame`; a fonte única é `familia/src/lib/criar.ts`). Com ele,
+o editor COMUM veste as peças compartilhadas `EditorFrameHeader`/`EditorFrameBar`/`EditorFrameFooter`
+(CSS `.sz-ed-*` no `tool-chrome.css`). Sem ele (Kids, aulas, playground), DOM e comportamento de
+sempre. `useEditorFrame()` (`components/editor/EditorFrame.tsx`) devolve `null` numa aula mesmo que
+o host mande; o `FaiscaVectorEditor` (Faísca/Explorador) nunca lê a moldura.
+
+- **Cabeçalho marinho** (montado no `EditorTopbar`): `menu` = `HostMenuButton`; `back` = o
+  `chrome.back` ("Voltar para Criar"); título = o nome do desenho, com o lápis ligado ao MESMO
+  `gallery.rename` do "Renomear" da galeria (depois de um `flush`; o nome volta ao editor por um
+  `commit`, então a autogravação não traz o nome antigo e o Ctrl+Z desfaz a troca; sem lápis no
+  cenário regional e no mapa projetado, que gravam pela autoridade de revisões); `save` =
+  `frameSaveOf` (erro "Não deu para guardar", gravando "Guardando…", pendente "Alteração ainda não
+  guardada"; gravado: nuvem subindo "Guardando…", nuvem com aviso ou sem conta "Guardado neste
+  aparelho", senão "Guardado na conta"); `status` = a região viva de antes (`FrameSaveAnnouncer`,
+  `sr-only`) + o `HostCloudStatus` só com tom warn/danger; "Meus desenhos" = o Voltar de sempre
+  (`onBack`, o flush e a galeria); `prefs` = `CreatorPresentationControls`.
+- **Barra branca**: os comandos de sempre, na mesma ordem (tamanho, o aviso do reenvio, atalhos,
+  Baixar, Jogar meu mapa, Usar no Estúdio); Desfazer e Refazer no `end`. Saíram dela o Voltar, o
+  menu, os Apoios, o ícone do papel com o nome e o `SaveBadge`. Os diálogos (tamanho, baixar,
+  atalhos) são os mesmos.
+- **Rodapé** (`FramedEditorFooter`): à esquerda o zoom, só quando o corpo é o `EditorBody`
+  (pixel e vetor; `FRAME_ZOOM_KINDS`): o `EditorFooter` deixa de pôr o zoom na faixa azul (a faixa
+  fica com os quadros ou as peças; o cenário fica sem faixa). Os mapas (tilemap, regional, projetado,
+  conjunto) guardam o zoom na faixa deles, junto das medidas. À direita a ação principal "Ver
+  desenho": não havia prévia grande, então abre um `Dialog` do Pinta (foco, Esc, trap) com o
+  `AssetThumb` do desenho aberto e "Fechar".
+- ⚠️ As frases moram em `FRAME_COPY` (`EditorFrame.tsx`), não no `COPY`: o
+  `regionPlayer.generated.ts` embute o `COPY` inteiro.
+- CSS: `pinta.css` só garante 44px aos `.pin-icon-btn`/`.pin-bar-btn` dentro de `.sz-ed-bar`/
+  `.sz-ed-foot` e o fio da `.pin-zoom` no rodapé branco.
+- Playground: `?familia=1` embrulha o app no chrome com `frame` (as quatro ferramentas), a seta para
+  Criar, a conta ligada e `data-sz-system="familia"` no `<html>` (o `styles.css` importa o
+  `system-familia.css` depois do `tool-chrome.css`); sem `?desenho=`, semeia o cenário vetorial
+  `quarto-da-ana` e abre o editor direto nele.
+- Testes: `components/editor/editorFrameUi.test.tsx` (Pinta e o nome no cabeçalho, comandos na
+  barra com Desfazer/Refazer no fim, zoom no rodapé, "Meus desenhos" volta à galeria, "Ver desenho"
+  abre e fecha, o lápis renomeia e grava, os estados de guardar, sem moldura a `.pin-bar`) e
+  `lesson/pintaLessonFrame.test.tsx` (a aula ignora a moldura).
+
 ## O Pinta do Explorador (17/12/2026, prancha 2 do canvas do Explorador)
 
 Plano: `~/.claude/plans/cantinho-do-adulto-fica-quirky-peach.md` (§1). O vetor do Explorador

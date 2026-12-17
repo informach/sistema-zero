@@ -1,6 +1,7 @@
 import { MoldaClient } from '@sistemazero/member-shell/components/creator/molda-client'
 import { moldaToolAccessFromTools } from '@sistemazero/member-shell/lib/learner-tools'
 import { ToolNotice } from '@/components/community/tool-notice'
+import { molduraDoEditor } from '@/lib/criar'
 import { toolLock } from '@/lib/tool-lock'
 import { getCreativeToolsState } from '@/server/creative-tools'
 import { shell } from '@/server/shell-context'
@@ -23,6 +24,7 @@ export default async function MoldaPage() {
     return <ToolNotice tool="molda" lock={toolLock('molda', state)} />
   return (
     <MoldaClient
+      frame={molduraDoEditor('molda')}
       band={state.tools.band}
       key={state.session.id}
       audience="adult"
