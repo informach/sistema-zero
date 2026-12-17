@@ -2096,3 +2096,85 @@
     min-height: 6.25rem;
   }
 }
+
+/* No retrato e nas janelas baixas, o papel conserva uma área de desenho.
+   Cores e Partes ficam abaixo dele na mesma rolagem. */
+@media (max-width: 64rem), (max-height: 35rem) {
+  [data-pinta-theme] .pin-faisca--explorador {
+    --pfx-toque: 3rem;
+    overflow-y: auto;
+  }
+  [data-pinta-theme] .pin-faisca--explorador .pin-faisca-barra {
+    flex-wrap: wrap;
+    height: auto;
+    min-height: 0;
+    padding: 0.5rem 0.75rem 0.75rem;
+    gap: 0.625rem;
+  }
+  [data-pinta-theme] .pin-faisca--explorador .pin-faisca-nome {
+    flex: 1 1 8rem;
+  }
+  [data-pinta-theme] .pin-faisca--explorador .pin-faisca-nome__texto {
+    font-size: 1rem;
+  }
+  [data-pinta-theme]
+    .pin-faisca--explorador
+    :is(.pin-faisca-divisoria, .pin-faisca-espaco, .pin-faisca-miniatura) {
+    display: none;
+  }
+  [data-pinta-theme] .pin-faisca--explorador :is(.pin-faisca-ajuda, .pin-faisca-pronto) {
+    padding-inline: 0.625rem;
+    font-size: 1rem;
+  }
+  [data-pinta-theme] .pin-faisca--explorador .pin-faisca-linha {
+    flex: none;
+    flex-direction: column;
+    min-height: min-content;
+  }
+  [data-pinta-theme] .pin-faisca--explorador .pin-faisca-trilho {
+    flex-direction: row;
+    width: auto;
+    padding: 0.5rem 0.75rem 0.75rem;
+    overflow-x: auto;
+    overflow-y: hidden;
+  }
+  [data-pinta-theme] .pin-faisca--explorador .pin-faisca-inst {
+    min-height: 4rem;
+    width: 5rem;
+  }
+  [data-pinta-theme] .pin-faisca--explorador .pin-faisca-centro {
+    flex: none;
+    padding: 0.5rem;
+    gap: 0.5rem;
+  }
+  [data-pinta-theme] .pin-faisca--explorador .pin-faisca-opcoes {
+    height: auto;
+    min-height: 0;
+    padding: 0.25rem 0.25rem 0.5rem;
+    justify-content: safe center;
+    overflow-x: auto;
+  }
+  [data-pinta-theme] .pin-faisca--explorador .pin-faisca-carta {
+    flex: none;
+    min-width: max-content;
+    padding: 0.5rem;
+  }
+  [data-pinta-theme] .pin-faisca--explorador .pin-faisca-folha {
+    flex: none;
+    height: clamp(15rem, 44dvh, 35rem);
+  }
+  [data-pinta-theme] .pin-faisca--explorador .pin-faisca-lado {
+    width: 100%;
+    flex-direction: column;
+    padding: 1rem;
+    overflow: visible;
+  }
+  [data-pinta-theme] .pin-faisca--explorador .pin-faisca-cores {
+    grid-template-columns: repeat(auto-fit, minmax(3.5rem, 1fr));
+    gap: 1rem;
+  }
+  [data-pinta-theme] .pin-faisca--explorador .pin-faisca-cor {
+    width: 3rem;
+    height: 3rem;
+  }
+}

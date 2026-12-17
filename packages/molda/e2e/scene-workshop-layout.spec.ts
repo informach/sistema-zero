@@ -347,3 +347,25 @@ test('o painel direito mantém peças acima do conteúdo de cada modo', async ({
   await expect(page.getByRole('tabpanel', { name: 'Peças' })).toBeVisible()
   await expect(page.getByRole('tabpanel', { name: 'Pose' })).toBeHidden()
 })
+
+test('a mesa do Explorador mantém as vistas e os ajustes acessíveis em retrato', async ({
+  page,
+}) => {
+  await page.goto('/?faixa=explorador&nivel=explorer')
+  await page.getByRole('button', { name: 'Novo modelo', exact: true }).click()
+  await page.getByRole('button', { name: 'Criar modelo', exact: true }).click()
+  await page.getByRole('button', { name: 'Rampa', exact: true }).click()
+  await page.getByRole('button', { name: 'Ver de 3 jeitos', exact: true }).click()
+  await checkEverySize(page, 'Explorador')
+  await page.setViewportSize({ width: 320, height: 568 })
+  const mesa = page.locator('.mld-fx-stage__canvas canvas').first()
+  await expect(mesa).toBeVisible()
+  expect((await mesa.boundingBox())?.width ?? 0).toBeGreaterThan(250)
+  const vistas = page.locator('.mld-fx-tres')
+  await expect(vistas).toBeVisible()
+  expect(await vistas.evaluate((el) => el.scrollWidth - el.clientWidth)).toBeLessThanOrEqual(1)
+  await page.getByRole('button', { name: 'Tamanho', exact: true }).click()
+  await page.getByRole('button', { name: 'Girar', exact: true }).click()
+  await page.getByRole('button', { name: 'Anel', exact: true }).click()
+  await expect(page.locator('.mld-fx-piece__name')).toHaveText('Anel')
+})
