@@ -1,19 +1,23 @@
 import { z } from 'zod'
+import advanced from './vila-avancado.json'
 import games from './vila-cenas.json'
 import intermediate from './vila-intermediario.json'
 
 /** Dados imutáveis da edição 3. Somente a cena pública viaja com o player. */
 export const VILA_MISSOES = games
 export const VILA_INTERMEDIARIO = intermediate
-export type VilaTier = 'basico' | 'intermediario'
+export const VILA_AVANCADO = advanced
+export type VilaTier = 'basico' | 'intermediario' | 'avancado'
 export const vilaTitle = (title: string, tier: VilaTier = 'basico') =>
-  tier === 'intermediario'
-    ? `${title} · Vila das Moedas · Intermediário`
-    : `${title} · Vila das Moedas`
+  tier === 'avancado'
+    ? `${title} · Vila das Moedas · Avançado`
+    : tier === 'intermediario'
+      ? `${title} · Vila das Moedas · Intermediário`
+      : `${title} · Vila das Moedas`
 export const vilaConfig = z
   .strictObject({
     mechanic: z.literal('vila'),
-    tier: z.literal('intermediario').optional(),
+    tier: z.enum(['intermediario', 'avancado']).optional(),
     game: z.number().int().min(1).max(games.length),
     round: z.number().int().min(1).max(3),
     card: z.never().optional(),
@@ -21,7 +25,8 @@ export const vilaConfig = z
   .readonly()
 export type VilaConfig = z.infer<typeof vilaConfig>
 export function vilaScene(c: VilaConfig) {
-  const catalogue = c.tier === 'intermediario' ? intermediate : games
+  const catalogue =
+    c.tier === 'avancado' ? advanced : c.tier === 'intermediario' ? intermediate : games
   const scene = catalogue[c.game - 1]?.rounds[c.round - 1]
   if (!scene) throw new Error('Missão desconhecida.')
   return scene
@@ -76,6 +81,8 @@ export function vilaSteps(scene: ReturnType<typeof vilaScene>) {
   switch (scene.mode) {
     case 'bag':
       return y === 3 || y === 0 ? 2 : 1
+    case 'notes':
+      return x + y
     case 'change':
       return x - y
     case 'split':
@@ -113,7 +120,8 @@ export function vilaBoard(config: VilaConfig, play: VilaPlay) {
   const [x = 0, y = 0, z = 0] = p
   const third = config.round === 3
   const middle = config.tier === 'intermediario'
-  const explain = middle && third
+  const advancedTier = config.tier === 'avancado'
+  const explain = (middle || advancedTier) && third
   const pair = mode === 'match' || mode === 'stamp'
   const steps = vilaSteps(scene)
   let valid =
@@ -135,12 +143,17 @@ export function vilaBoard(config: VilaConfig, play: VilaPlay) {
         ? a + b + c === 2 && a * z + b * (p[3] ?? 0) + c * (p[4] ?? 0) <= x - 2
         : a + 2 * b === y
       break
+    case 'notes':
+      valid = valid && a <= x && b <= y
+      ready = a === x && b === y
+      break
     case 'change':
       valid = valid && a <= 3 && a + 2 * b <= 4
       ready = a + 2 * b === steps
       break
     case 'split':
-      valid = valid && a + b <= x && a <= (third ? (middle ? 5 : 4) : y + 1) && b <= z + 1
+      valid =
+        valid && a + b <= x && a <= (third ? (middle || advancedTier ? 5 : 4) : y + 1) && b <= z + 1
       ready = third ? a + b === steps && a >= 3 && b >= 3 : a === y && b === z
       break
     case 'pack':
@@ -162,7 +175,10 @@ export function vilaBoard(config: VilaConfig, play: VilaPlay) {
         valid &&
         a <= 1 &&
         b <= 1 &&
-        (!(middle ? ['trade', 'offer'] : ['cash', 'income']).includes(mode) || b <= a)
+        (!(advancedTier ? ['budget'] : middle ? ['trade', 'offer'] : ['cash', 'income']).includes(
+          mode,
+        ) ||
+          b <= a)
       ready = a + b === 2
   }
   valid = valid && (answer === -1 || ready)

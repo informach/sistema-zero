@@ -7,11 +7,13 @@ import {
 } from '../src/activity-games'
 import {
   VILA_JOGOS as basicGames,
+  VILA_JOGOS_AVANCADO,
   VILA_JOGOS_INTERMEDIARIO,
 } from '../src/activity-games/catalog-vila'
 import { evaluateFaiscaGame } from '../src/activity-games/evaluate'
 import {
   VILA_MISSOES as basicMissions,
+  VILA_AVANCADO,
   VILA_INTERMEDIARIO,
   vilaScene,
   vilaTitle,
@@ -26,10 +28,11 @@ import { materializeActivityManifestContent } from '../src/activity-manifests/co
 import { parseActivityManifestJson } from '../src/activity-manifests/schemas'
 
 const doc = resolve(import.meta.dirname, '../../../docs/aulas-interativas')
-for (const tier of ['basico', 'intermediario'] as const) {
+for (const tier of ['basico', 'intermediario', 'avancado'] as const) {
+  const advanced = tier === 'avancado'
   const middle = tier === 'intermediario'
-  const VILA_JOGOS = middle ? VILA_JOGOS_INTERMEDIARIO : basicGames
-  const VILA_MISSOES = middle ? VILA_INTERMEDIARIO : basicMissions
+  const VILA_JOGOS = advanced ? VILA_JOGOS_AVANCADO : middle ? VILA_JOGOS_INTERMEDIARIO : basicGames
+  const VILA_MISSOES = advanced ? VILA_AVANCADO : middle ? VILA_INTERMEDIARIO : basicMissions
   const slug = 'educacao-financeira-explorador-' + tier
   const path = 'explorador/educacao-financeira/nativo/' + slug
   const read = async (part: string) => {
@@ -105,7 +108,7 @@ for (const tier of ['basico', 'intermediario'] as const) {
             const state = { ...start, play }
             expect(isFaiscaGameAnswered(config, state)).toBe(true)
             expect(evaluateFaiscaGame(config, solution, state).result).toBe('passed')
-            if (middle && config.round === 3) {
+            if ((middle || advanced) && config.round === 3) {
               const { why, ...choice } = play
               expect(why).toBeDefined()
               const draft = { ...start, play: { ...choice, proving: true } }
@@ -147,7 +150,33 @@ for (const tier of ['basico', 'intermediario'] as const) {
             count++
           }
         }
-      expect(count).toBe(135)
+      expect(count).toBe(advanced ? 134 : 135)
     },
   )
 }
+
+test('avançado · notas, reserva e comparação entre os casos da segunda e da terceira rodada', () => {
+  const config = { mechanic: 'vila', tier: 'avancado', game: 1, round: 3 } as const
+  const state = createFaiscaGameState(config)
+  if (state.play.mechanic !== 'vila') throw new Error('Esperava um tabuleiro da Vila.')
+  const play = { ...state.play, a: 4, b: 1 }
+  expect(parseFaiscaGameState(config, { ...state, play }).play).toEqual(play)
+  expect(() => parseFaiscaGameState(config, { ...state, play: { ...play, a: 6, b: 0 } })).toThrow()
+  expect(() => parseFaiscaGameState(config, { ...state, play: { ...play, answer: 0 } })).toThrow()
+  expect(() =>
+    parseFaiscaGameState({ ...config, game: 4 }, { ...state, play: { ...play, a: 0, b: 1 } }),
+  ).toThrow()
+  const plans = VILA_JOGOS_AVANCADO[38]?.rounds[2]?.solution.accepted
+  expect(plans?.map((p) => [p.a, p.b]).sort()).toEqual([
+    [3, 5],
+    [4, 4],
+    [5, 3],
+  ])
+  const cases = VILA_AVANCADO.filter((g) => g.compare)
+  expect(cases).toHaveLength(23)
+  for (const game of cases) {
+    expect(game.compare).toHaveLength(2)
+    expect(game.compare?.every((card) => card.length === 3 && card.every(Boolean))).toBe(true)
+  }
+  expect(new Set(VILA_AVANCADO.map((game) => game.whyHint)).size).toBe(44)
+})

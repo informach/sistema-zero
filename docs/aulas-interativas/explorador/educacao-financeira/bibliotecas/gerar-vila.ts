@@ -4,22 +4,28 @@ import { readFileSync, writeFileSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
 import {
   VILA_JOGOS,
+  VILA_JOGOS_AVANCADO,
   VILA_JOGOS_INTERMEDIARIO,
 } from '../../../../../packages/core/src/activity-games/catalog-vila'
 import {
+  VILA_AVANCADO,
   VILA_INTERMEDIARIO,
   VILA_MISSOES,
   vilaTitle,
 } from '../../../../../packages/core/src/activity-games/vila'
-import { intermediateDemos } from '../../../../../packages/core/src/activity-games/vila-map'
+import {
+  advancedDemos,
+  intermediateDemos,
+} from '../../../../../packages/core/src/activity-games/vila-map'
 import { INTERACTIVE_CRITERION_RULE_REF } from '../../../../../packages/core/src/activity-library/criteria'
 import { ActivityManifestSchema } from '../../../../../packages/core/src/activity-manifests'
 
-for (const tier of ['basico', 'intermediario'] as const) {
+for (const tier of ['basico', 'intermediario', 'avancado'] as const) {
+  const advanced = tier === 'avancado'
   const middle = tier === 'intermediario'
   const slug = 'educacao-financeira-explorador-' + tier
-  const games = middle ? VILA_JOGOS_INTERMEDIARIO : VILA_JOGOS
-  const scenes = middle ? VILA_INTERMEDIARIO : VILA_MISSOES
+  const games = advanced ? VILA_JOGOS_AVANCADO : middle ? VILA_JOGOS_INTERMEDIARIO : VILA_JOGOS
+  const scenes = advanced ? VILA_AVANCADO : middle ? VILA_INTERMEDIARIO : VILA_MISSOES
   const path = (name: string) => fileURLToPath(new URL('../' + name, import.meta.url))
   const source = ['01', '02'].flatMap((part) => {
     const manifest = ActivityManifestSchema.parse(
@@ -33,6 +39,7 @@ for (const tier of ['basico', 'intermediario'] as const) {
     throw new Error('Faltam missões na vila.')
   const ns = 'informach.educacao-financeira'
   const lines = new Set<string>()
+  if (advanced) for (const text of Object.values(advancedDemos).flat()) lines.add(text)
   if (middle) for (const text of Object.values(intermediateDemos).flat()) lines.add(text)
   const activities = games.map(({ key, title, rounds }, i) => {
     const old = source[i],
@@ -45,6 +52,9 @@ for (const tier of ['basico', 'intermediario'] as const) {
     for (const s of [
       ...game.story,
       game.fact,
+      ...('coach' in game
+        ? [game.intro, game.coach, game.whyHint, ...(game.compare?.flat() ?? [])]
+        : []),
       ...('cards' in game ? (game.cards ?? []) : []).flatMap((card) => card.slice(1)),
       ...(game.terms ?? []),
       ...(game.labels ?? []),
@@ -71,7 +81,9 @@ for (const tier of ['basico', 'intermediario'] as const) {
         })),
         homeGuidance: [
           game.fact,
-          'Mostre uma escolha e peça à criança que a mude e confira o resultado.',
+          'coach' in game
+            ? game.coach
+            : 'Mostre uma escolha e peça à criança que a mude e confira o resultado.',
         ],
         professionalGuidance: [
           game.skill,
@@ -102,7 +114,9 @@ for (const tier of ['basico', 'intermediario'] as const) {
                 if (s) lines.add(s)
               return {
                 key: keys[j],
-                title: ['Experimentar', 'O que mudou?', middle ? 'Explicar' : 'Desafio'][j],
+                title: advanced
+                  ? ['Explorar', 'Comparar', 'E se mudar?'][j]
+                  : ['Experimentar', 'O que mudou?', middle ? 'Explicar' : 'Desafio'][j],
                 learnerDocument: null,
                 workspace: {
                   kind: 'interactive',
@@ -132,10 +146,14 @@ for (const tier of ['basico', 'intermediario'] as const) {
     contentVersion: 3,
     library: {
       slug,
-      title: 'Educação financeira • Explorador • ' + (middle ? 'Intermediário' : 'Básico'),
-      description: middle
-        ? 'Vila das Moedas. 44 missões para comparar planos, prever consequências e explicar escolhas em três rodadas.'
-        : 'Vila das Moedas. 44 missões em seis bairros para experimentar, comparar e planejar. Três rodadas em cada missão.',
+      title:
+        'Educação financeira • Explorador • ' +
+        (advanced ? 'Avançado' : middle ? 'Intermediário' : 'Básico'),
+      description: advanced
+        ? 'Vila das Moedas. 44 missões para explorar, comparar e explicar como uma mudança afeta uma decisão financeira.'
+        : middle
+          ? 'Vila das Moedas. 44 missões para comparar planos, prever consequências e explicar escolhas em três rodadas.'
+          : 'Vila das Moedas. 44 missões em seis bairros para experimentar, comparar e planejar. Três rodadas em cada missão.',
       curriculumFramework: null,
     },
     activities,

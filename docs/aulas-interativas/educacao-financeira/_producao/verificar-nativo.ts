@@ -30,6 +30,7 @@ const checked = new Set<string>()
 const games = new Map([
   ['educacao-financeira-explorador-basico', 44],
   ['educacao-financeira-explorador-intermediario', 44],
+  ['educacao-financeira-explorador-avancado', 44],
   ['educacao-financeira-faisca-basico', 9],
   ['educacao-financeira-faisca-intermediario', 17],
   ['educacao-financeira-faisca-avancado', 17],

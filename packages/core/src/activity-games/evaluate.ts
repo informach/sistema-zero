@@ -43,7 +43,7 @@ import {
   faiscaPicturePlural,
   faiscaWeekDayName,
 } from './speech'
-import { vilaBoard, vilaMatch, vilaScene } from './vila'
+import { VILA_AVANCADO, vilaBoard, vilaMatch, vilaScene } from './vila'
 
 /**
  * Conferência dos jogos da Faísca, só no servidor e sobre a revisão fixada. A devolutiva é curta,
@@ -112,9 +112,13 @@ export function evaluateFaiscaGame(
         play.why !== undefined &&
         solution.accepted.some((p) => vilaMatch(p, { ...play, why: p.why }))
       )
-        return notYet('A resposta está certa. Compare as duas explicações.', summary, [
-          'justificativa',
-        ])
+        return notYet(
+          config.tier === 'avancado'
+            ? 'Resposta certa. ' + VILA_AVANCADO[config.game - 1]?.whyHint
+            : 'A resposta está certa. Compare as duas explicações.',
+          summary,
+          ['justificativa'],
+        )
       return notYet(solution.hint, summary)
     }
     if (scene.mode === 'bag' && config.round === 3)
@@ -124,7 +128,7 @@ export function evaluateFaiscaGame(
           : 'A maçã e o suco custaram cinco. Sobraram três moedas para a volta.',
         summary,
       )
-    if (scene.mode === 'split' && config.round === 3 && config.tier === 'intermediario')
+    if (scene.mode === 'split' && config.round === 3 && config.tier !== undefined)
       return ok(`Você usou ${play.a} no almoço e ${play.b} na meta. Sobraram duas moedas.`, summary)
     if (scene.mode === 'split' && config.round === 3)
       return ok(`Você usou ${play.a} no almoço e ${play.b} na meta. Sobraram cinco.`, summary)

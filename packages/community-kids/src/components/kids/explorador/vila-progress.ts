@@ -1,5 +1,6 @@
 import type { ActivityPlayerView } from '@sistemazero/core/activity-attempts'
 import {
+  VILA_AVANCADO,
   VILA_INTERMEDIARIO,
   VILA_MISSOES,
   type VilaTier,
@@ -11,6 +12,9 @@ import type { VilaProgress } from '@sistemazero/member-shell/components/activity
 const titles = new Map<string, { game: number; tier: VilaTier }>([
   ...VILA_MISSOES.map(
     (g) => [vilaTitle(g.title), { game: g.id, tier: 'basico' as const }] as const,
+  ),
+  ...VILA_AVANCADO.map(
+    (g) => [vilaTitle(g.title, 'avancado'), { game: g.id, tier: 'avancado' as const }] as const,
   ),
   ...VILA_INTERMEDIARIO.map(
     (g) =>
