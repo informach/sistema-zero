@@ -17,7 +17,7 @@ import { DECISOES_FINANCEIRAS } from '@sistemazero/core/activity-games/catalog-d
 import { EXPLORADOR_BASICO_ACTIVITIES } from '@sistemazero/core/activity-games/catalog-explorador'
 import { FAISCA_FINANCAS_BASICO_ACTIVITIES } from '@sistemazero/core/activity-games/catalog-financas'
 import { PLANOS_FINANCEIROS } from '@sistemazero/core/activity-games/catalog-planejamento'
-import { VILA_JOGOS } from '@sistemazero/core/activity-games/catalog-vila'
+import { VILA_JOGOS, VILA_JOGOS_INTERMEDIARIO } from '@sistemazero/core/activity-games/catalog-vila'
 import { evaluateFaiscaGame } from '@sistemazero/core/activity-games/evaluate'
 import {
   ACTIVITY_INTERACTION_VERSION,
@@ -115,9 +115,10 @@ const ROUNDS = FAISCA_BASICO_ACTIVITIES.flatMap((activity) =>
   })),
 )
 /** As rodadas da Educação financeira (chave `ef-jogo-rodada`): moedinhas, preços e escolhas. */
-const VILA_ROUNDS = VILA_JOGOS.flatMap((activity) =>
+const VILA_CATALOGUE = [...VILA_JOGOS, ...VILA_JOGOS_INTERMEDIARIO]
+const VILA_ROUNDS = VILA_CATALOGUE.flatMap((activity) =>
   activity.rounds.map((round, index) => ({
-    key: 'vila-' + activity.number + '-' + index,
+    key: 'vila-' + (round.config.tier ?? 'basico') + '-' + activity.number + '-' + index,
     activity,
     index,
     round,
@@ -330,8 +331,16 @@ export function ActivityFaiscaGameEditor({ id, value, disabled, onChange }: Prop
               ))}
             </optgroup>
           ))}
-          {VILA_JOGOS.map((game) => (
-            <optgroup key={game.key} label={'Educação financeira · Explorador · ' + game.title}>
+          {VILA_CATALOGUE.map((game) => (
+            <optgroup
+              key={game.key}
+              label={
+                'Educação financeira · Explorador · ' +
+                (game.rounds[0]?.config.tier ? 'Intermediário' : 'Básico') +
+                ' · ' +
+                game.title
+              }
+            >
               {VILA_ROUNDS.filter((o) => o.activity === game).map((o) => (
                 <option key={o.key} value={o.key}>
                   Rodada {o.index + 1}
@@ -366,7 +375,9 @@ export function ActivityFaiscaGameEditor({ id, value, disabled, onChange }: Prop
           para mudar o catálogo em{' '}
           <code>
             {config.mechanic === 'vila'
-              ? 'core/src/activity-games/vila-cenas.json'
+              ? config.tier
+                ? 'core/src/activity-games/vila-intermediario.json'
+                : 'core/src/activity-games/vila-cenas.json'
               : config.mechanic === 'decisoes'
                 ? 'core/src/activity-games/catalog-decisoes.ts'
                 : config.mechanic === 'planejamento'

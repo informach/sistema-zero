@@ -21,7 +21,7 @@ const Game = lazy(async () => {
     const platform = useVozDoZappyNaPlataforma()
     const latest = useRef({ voice, platform, options })
     latest.current = { voice, platform, options }
-    const { screen, game, level, locked } = options
+    const { screen, game, level, locked, tier } = options
     useEffect(() => {
       const host = element.current
       if (!host) return
@@ -61,6 +61,7 @@ const Game = lazy(async () => {
       const destroy = mountVila(host, {
         ...latest.current.options,
         screen,
+        tier,
         game,
         level,
         locked,
@@ -77,7 +78,7 @@ const Game = lazy(async () => {
           document.body.style.overflow = overflow
         }
       }
-    }, [screen, game, level, locked])
+    }, [screen, game, level, locked, tier])
     const content = (
       <div
         ref={element}

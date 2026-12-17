@@ -6,7 +6,7 @@ import {
   ActivityCataloguePageSchema,
   type ActivityPlayerView,
 } from '@sistemazero/core/activity-attempts'
-import type { VilaPlay } from '@sistemazero/core/activity-games/vila'
+import type { VilaPlay, VilaTier } from '@sistemazero/core/activity-games/vila'
 import { areas } from '@sistemazero/core/activity-games/vila-map'
 import { useActivityMeasurement } from '@sistemazero/member-shell/components/activity-library/activity-player'
 import {
@@ -75,10 +75,12 @@ async function readMap(library: string, items: readonly Item[], signal: AbortSig
 
 export function VilaMap({
   library,
+  tier,
   items,
   extra,
 }: {
   library: string
+  tier: VilaTier
   items: readonly Item[]
   extra?: ReactNode
 }) {
@@ -103,6 +105,7 @@ export function VilaMap({
   return (
     <VilaScreen
       screen="map"
+      tier={tier}
       progress={state}
       extra={extra}
       message={
@@ -119,6 +122,7 @@ export function VilaMap({
 
 export function VilaSheet({
   game,
+  tier,
   attempt,
   locked,
   pending,
@@ -127,6 +131,7 @@ export function VilaSheet({
   message,
 }: {
   game: number
+  tier: VilaTier
   attempt?: string
   locked: boolean
   pending: boolean
@@ -156,6 +161,7 @@ export function VilaSheet({
     <VilaScreen
       screen="sheet"
       game={game}
+      tier={tier}
       progress={attempt ? record?.progress : undefined}
       exit={() => router.push(back)}
       locked={locked}
@@ -202,12 +208,14 @@ export function VilaAttempt({
   initial,
   api,
   game,
+  tier,
   origin,
   level,
 }: {
   initial: ActivityPlayerView
   api: ActivityPlayerApi
   game: number
+  tier: VilaTier
   origin?: string
   level?: number
 }) {
@@ -249,7 +257,11 @@ export function VilaAttempt({
       operationId: operationId(JSON.stringify(command)),
     })
     const result = current.current.interactions?.find((i) => i.stepId === stepId)
-    return { passed: result?.result === 'passed', feedback: result?.feedback }
+    return {
+      passed: result?.result === 'passed',
+      feedback: result?.feedback,
+      retryReason: result?.marks?.includes('justificativa'),
+    }
   }
   async function complete() {
     const { attempt, missing } = current.current
@@ -274,6 +286,7 @@ export function VilaAttempt({
     <VilaScreen
       screen="attempt"
       game={game}
+      tier={tier}
       level={level}
       noNext={!!origin}
       completed={finished}

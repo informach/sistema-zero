@@ -1,12 +1,18 @@
-import type { VilaPlay } from '@sistemazero/core/activity-games/vila'
+import type { VilaPlay, VilaTier } from '@sistemazero/core/activity-games/vila'
 export type VilaProgress = {
   won: string[]
   drafts: Record<string, { touched: number; play?: VilaPlay }>
   area?: number
 }
-export type VilaReply = { passed: boolean; completedGames?: number[]; feedback?: string | null }
+export type VilaReply = {
+  passed: boolean
+  retryReason?: boolean
+  completedGames?: number[]
+  feedback?: string | null
+}
 export type VilaOptions = {
   screen: 'map' | 'sheet' | 'attempt' | 'field'
+  tier?: VilaTier
   game?: number
   level?: number
   progress?: VilaProgress

@@ -102,11 +102,21 @@ export function evaluateFaiscaGame(
       play.answer >= 0
         ? 'Escolha ' + scene.opts[play.answer]
         : 'Associações ' + play.links.join(', '),
+      'proof' in scene && play.why !== undefined ? 'Justificativa ' + scene.proof[play.why] : '',
       'Mesa ' + [play.a, play.b, play.c].join(', '),
     ]
       .filter(Boolean)
       .join(' · ')
-    if (!solution.accepted.some((p) => vilaMatch(p, play))) return notYet(solution.hint, summary)
+    if (!solution.accepted.some((p) => vilaMatch(p, play))) {
+      if (
+        play.why !== undefined &&
+        solution.accepted.some((p) => vilaMatch(p, { ...play, why: p.why }))
+      )
+        return notYet('A resposta está certa. Compare as duas explicações.', summary, [
+          'justificativa',
+        ])
+      return notYet(solution.hint, summary)
+    }
     if (scene.mode === 'bag' && config.round === 3)
       return ok(
         play.c
@@ -114,6 +124,8 @@ export function evaluateFaiscaGame(
           : 'A maçã e o suco custaram cinco. Sobraram três moedas para a volta.',
         summary,
       )
+    if (scene.mode === 'split' && config.round === 3 && config.tier === 'intermediario')
+      return ok(`Você usou ${play.a} no almoço e ${play.b} na meta. Sobraram duas moedas.`, summary)
     if (scene.mode === 'split' && config.round === 3)
       return ok(`Você usou ${play.a} no almoço e ${play.b} na meta. Sobraram cinco.`, summary)
     if (scene.mode === 'change')

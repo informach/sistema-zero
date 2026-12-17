@@ -19,7 +19,7 @@ import {
   possibleConstructorLibrary,
 } from '@/components/kids/construtor/matematica/tentativas'
 import { VilaMap } from '@/components/kids/explorador/vila'
-import { vilaNumber } from '@/components/kids/explorador/vila-progress'
+import { vilaTier } from '@/components/kids/explorador/vila-progress'
 import {
   FAISCA_ATIVIDADES_ABRINDO,
   FAISCA_ATIVIDADES_NAO_VIERAM,
@@ -70,7 +70,7 @@ export function LibraryActivities({
   const items = catalog.page?.items
   // A biblioteca dos jogos da Faísca vira uma trilha com ilhas; as outras seguem a lista.
   const trilha = useMemo(() => (items ? faiscaTrilhaDaBiblioteca(items) : null), [items])
-  const vila = items?.length && items.every((i) => !!vilaNumber(i.title))
+  const vila = items && vilaTier(items)
   const construtor = items && possibleConstructorLibrary(items)
   const pending = (!!vila || construtor) && catalog.page?.hasMore && !catalog.error
   useEffect(() => {
@@ -88,7 +88,7 @@ export function LibraryActivities({
     items.length === 44 &&
     new Set(items.map((i) => i.title)).size === 44
   )
-    return <VilaMap library={libraryId} items={items} extra={avaliacoes} />
+    return <VilaMap tier={vila} library={libraryId} items={items} extra={avaliacoes} />
   if (trilha)
     return (
       <FaiscaBibliotecaMapa

@@ -1,3 +1,4 @@
+export { default as intermediateDemos } from './vila-intermediario-falas.json'
 export const areas = [
   [
     'Feira da vila',

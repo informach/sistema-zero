@@ -1,12 +1,19 @@
 import { z } from 'zod'
 import games from './vila-cenas.json'
+import intermediate from './vila-intermediario.json'
 
 /** Dados imutáveis da edição 3. Somente a cena pública viaja com o player. */
 export const VILA_MISSOES = games
-export const vilaTitle = (title: string) => `${title} · Vila das Moedas`
+export const VILA_INTERMEDIARIO = intermediate
+export type VilaTier = 'basico' | 'intermediario'
+export const vilaTitle = (title: string, tier: VilaTier = 'basico') =>
+  tier === 'intermediario'
+    ? `${title} · Vila das Moedas · Intermediário`
+    : `${title} · Vila das Moedas`
 export const vilaConfig = z
   .strictObject({
     mechanic: z.literal('vila'),
+    tier: z.literal('intermediario').optional(),
     game: z.number().int().min(1).max(games.length),
     round: z.number().int().min(1).max(3),
     card: z.never().optional(),
@@ -14,7 +21,8 @@ export const vilaConfig = z
   .readonly()
 export type VilaConfig = z.infer<typeof vilaConfig>
 export function vilaScene(c: VilaConfig) {
-  const scene = games[c.game - 1]?.rounds[c.round - 1]
+  const catalogue = c.tier === 'intermediario' ? intermediate : games
+  const scene = catalogue[c.game - 1]?.rounds[c.round - 1]
   if (!scene) throw new Error('Missão desconhecida.')
   return scene
 }
@@ -30,6 +38,8 @@ export const vilaPlay = z
     links: z.tuple([slot, slot]).readonly(),
     answer: option,
     idea: option,
+    why: z.number().int().min(0).max(1).optional(),
+    proving: z.boolean().optional(),
   })
   .readonly()
 export type VilaPlay = z.infer<typeof vilaPlay>
@@ -57,6 +67,7 @@ export function vilaMatch(p: VilaPlay, q: VilaPlay) {
     p.b === q.b &&
     p.c === q.c &&
     p.answer === q.answer &&
+    p.why === q.why &&
     p.links.every((n, i) => n === q.links[i])
   )
 }
@@ -64,7 +75,7 @@ export function vilaSteps(scene: ReturnType<typeof vilaScene>) {
   const [x = 0, y = 0, z = 0] = scene.p
   switch (scene.mode) {
     case 'bag':
-      return y === 3 ? 2 : 1
+      return y === 3 || y === 0 ? 2 : 1
     case 'change':
       return x - y
     case 'split':
@@ -78,6 +89,7 @@ export function vilaSteps(scene: ReturnType<typeof vilaScene>) {
     case 'parts':
     case 'grow':
       return y
+    case 'ledger':
     case 'discount':
       return scene.p.length - 1
     case 'pack':
@@ -100,12 +112,16 @@ export function vilaBoard(config: VilaConfig, play: VilaPlay) {
   const { mode, p, opts } = scene
   const [x = 0, y = 0, z = 0] = p
   const third = config.round === 3
+  const middle = config.tier === 'intermediario'
+  const explain = middle && third
   const pair = mode === 'match' || mode === 'stamp'
   const steps = vilaSteps(scene)
   let valid =
+    (play.why === undefined || (explain && answer >= 0)) &&
+    (play.proving === undefined || (play.proving && explain && answer >= 0)) &&
     answer < opts.length &&
     idea < opts.length &&
-    (idea === -1 || (third && !['bag', 'offer', 'file', 'read', 'path'].includes(mode)))
+    (idea === -1 || (third && !['bag', 'offer', 'file', 'proof', 'read', 'path'].includes(mode)))
   if (pair) {
     valid = valid && a + b + c === 0 && answer === -1 && (left < 0 || left !== right)
     return { valid, ready: valid && left >= 0 && right >= 0 }
@@ -124,13 +140,14 @@ export function vilaBoard(config: VilaConfig, play: VilaPlay) {
       ready = a + 2 * b === steps
       break
     case 'split':
-      valid = valid && a + b <= x && a <= (third ? 4 : y + 1) && b <= z + 1
+      valid = valid && a + b <= x && a <= (third ? (middle ? 5 : 4) : y + 1) && b <= z + 1
       ready = third ? a + b === steps && a >= 3 && b >= 3 : a === y && b === z
       break
     case 'pack':
       valid = valid && a <= Math.ceil(x / 2) && b <= x
       ready = a + b === steps
       break
+    case 'ledger':
     case 'half':
     case 'pix':
     case 'parts':
@@ -141,9 +158,13 @@ export function vilaBoard(config: VilaConfig, play: VilaPlay) {
       ready = a === steps
       break
     default:
-      valid = valid && a <= 1 && b <= 1 && (!['cash', 'income'].includes(mode) || b <= a)
+      valid =
+        valid &&
+        a <= 1 &&
+        b <= 1 &&
+        (!(middle ? ['trade', 'offer'] : ['cash', 'income']).includes(mode) || b <= a)
       ready = a + b === 2
   }
   valid = valid && (answer === -1 || ready)
-  return { valid, ready: valid && ready && answer !== -1 }
+  return { valid, ready: valid && ready && answer !== -1 && (!explain || play.why !== undefined) }
 }
