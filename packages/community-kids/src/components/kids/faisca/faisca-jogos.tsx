@@ -240,6 +240,25 @@ export const MECANICA_ICONE: Readonly<Record<FaiscaGameMechanic, LucideIcon>> = 
   aula_pistas: Search,
   aula_sacola: ShoppingBag,
   aula_pares: Users,
+  // As do "Faça você" das aulas do curso do Explorador.
+  aula_exp_casas: ArrowUp10,
+  aula_exp_saltos: TrendingUp,
+  aula_exp_vistas: View,
+  aula_exp_barras: Columns2,
+  aula_exp_regua: Ruler,
+  aula_exp_direita: Signpost,
+  aula_exp_tabela: Table2,
+  aula_exp_grafico: ChartColumn,
+  aula_exp_balanca: Scale,
+  aula_exp_caminhos: Route,
+  aula_exp_area: Grid3x3,
+  aula_exp_crescer: Blocks,
+  aula_exp_caixas: Package,
+  aula_exp_codigo: KeyRound,
+  aula_exp_guardar: PackageOpen,
+  aula_exp_unidade: Weight,
+  aula_exp_tempo: CalendarClock,
+  aula_exp_retangulos: Frame,
 }
 
 /** A mecânica, quando TODAS as etapas da variante são rodadas de jogo da Faísca; senão `null`. */

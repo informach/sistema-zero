@@ -13,40 +13,80 @@
       "plannedVideo": "Título: Um exemplo para conferir\n\nFala integral e direção visual no roteiro 14-codigos.roteiro.md, Parte 2."
     },
     {
-      "key": "verificacao",
+      "key": "faca-voce",
       "content": {
-        "kind": "quiz",
-        "passingScore": 100,
-        "questions": [
-          {
-            "id": "q1",
-            "prompt": "Duas peças iguais e mais 6 unidades somam 16. Quanto vale cada peça?",
-            "choices": [
-              {
-                "id": "a",
-                "label": "9.0"
-              },
-              {
-                "id": "b",
-                "label": "5.0"
-              },
-              {
-                "id": "c",
-                "label": "6.0"
-              },
-              {
-                "id": "d",
-                "label": "7.0"
-              },
-              {
-                "id": "e",
-                "label": "8.0"
+        "kind": "interactive",
+        "title": "Faça você",
+        "instructions": "Agora é a sua vez: faça como no vídeo e depois um caso novo.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "No vídeo: duas peças e mais 6 dão 16. Retire 6: sobram 10. Divida por duas peças: 5.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "As duas peças são iguais. Tire 6 cubinhos dos dois lados, um de cada vez.",
+                "hints": [
+                  "Toque num cubinho de um lado e depois num do outro. A balança fica reta.",
+                  "Depois reparta o que sobrou nas duas peças."
+                ],
+                "config": {
+                  "mechanic": "aula_exp_codigo",
+                  "momento": 1,
+                  "soltas": 6,
+                  "total": 16,
+                  "cartas": [4, 5, 10]
+                },
+                "solution": {
+                  "mechanic": "aula_exp_codigo",
+                  "cada": 5,
+                  "whys": [
+                    {
+                      "value": 10,
+                      "text": "10 é para as duas peças. Reparta o 10 nas duas."
+                    },
+                    {
+                      "value": 4,
+                      "text": "Duas peças de 4 dão 8, não 10."
+                    }
+                  ],
+                  "explanation": "Isso! Cada peça vale 5: 5 mais 5 dá 10, e mais 6 dá 16."
+                }
               }
-            ],
-            "correctChoiceIds": ["b"],
-            "explanation": "Retire 6: sobram 10; divida por duas peças: 5."
-          }
-        ]
+            },
+            {
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "No vídeo: estrela mais estrela vale 14, cada estrela 7. Estrela mais lua vale 11: a lua vale 4.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Cada símbolo esconde um número. Leve um cartão para a estrela.",
+                "hints": [
+                  "Na pista 1 só há estrelas: duas iguais que dão 12.",
+                  "Um símbolo vale o mesmo nas duas pistas. Depois, a lua."
+                ],
+                "config": {
+                  "mechanic": "aula_exp_codigo",
+                  "momento": 2,
+                  "pistas": [12, 10],
+                  "fichas": [4, 5, 6, 7]
+                },
+                "solution": {
+                  "mechanic": "aula_exp_codigo",
+                  "estrela": 6,
+                  "lua": 4,
+                  "explanation": "A estrela vale 6 e a lua vale 4. O mesmo valor nas duas pistas."
+                }
+              }
+            }
+          ]
+        }
       }
     }
   ],
@@ -80,18 +120,19 @@
       }
     },
     {
-      "key": "revisao",
-      "title": "Uma resposta para conferir",
-      "objective": "Aplicar a ideia num caso novo.",
-      "intent": "explanation",
-      "blockKeys": ["verificacao"],
+      "key": "faca-voce",
+      "title": "Faça você",
+      "objective": "Aplicar e justificar a relação apresentada no complemento.",
+      "intent": "application",
+      "blockKeys": ["faca-voce"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
       "completion": {
         "version": 1,
-        "blockIds": []
+        "blockIds": ["faca-voce"]
       }
     }
-  ]
+  ],
+  "retireBlockKeys": ["verificacao"]
 }

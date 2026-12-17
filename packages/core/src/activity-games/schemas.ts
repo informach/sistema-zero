@@ -41,6 +41,7 @@ import {
   EXPLORADOR_SOLUTIONS,
   type ExploradorLogica,
   type ExploradorMechanic,
+  isAulaExploradorMechanic,
   isAulaFaiscaMechanic,
   isExploradorMechanic,
 } from './explorador'
@@ -85,6 +86,7 @@ export {
   FAISCA_PAPER_SHAPES,
   type FaiscaCard,
   type FaiscaCardOption,
+  isAulaExploradorMechanic,
   isAulaFaiscaMechanic,
   isExploradorMechanic,
 }

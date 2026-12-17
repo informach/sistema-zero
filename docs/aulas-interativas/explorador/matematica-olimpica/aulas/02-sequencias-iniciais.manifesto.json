@@ -29,6 +29,97 @@
       "plannedVideo": "Título: Achar o que falta\n\nFala integral e direção visual no roteiro 02-sequencias-iniciais.roteiro.md, Parte 6."
     },
     {
+      "key": "faca-voce",
+      "content": {
+        "kind": "interactive",
+        "title": "Faça você",
+        "instructions": "Agora é a sua vez: faça como no vídeo e depois um caso novo.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "No vídeo: começa em 5 e aumenta de 3 em 3. Três saltos: 5 mais 3 vezes 3 é 14.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "O sapo está no 5. Toque em +3 ou arraste o sapo para onde ele chega.",
+                "hints": [
+                  "Toque em +3. O sapo pula três casas de cada vez.",
+                  "Do 1º ao 4º termo são 3 saltos: conte os arcos."
+                ],
+                "config": {
+                  "mechanic": "aula_exp_saltos",
+                  "momento": 1,
+                  "inicio": 5,
+                  "salto": 3,
+                  "termos": 4,
+                  "ate": 20,
+                  "cartas": [12, 14, 17]
+                },
+                "solution": {
+                  "mechanic": "aula_exp_saltos",
+                  "termo": 14,
+                  "whys": [
+                    {
+                      "value": 17,
+                      "text": "Do 1º ao 4º termo são 3 saltos, não 4."
+                    },
+                    {
+                      "value": 12,
+                      "text": "Conte os saltos no desenho."
+                    }
+                  ],
+                  "proximo": "Chegou no 14. Qual é o quarto termo?",
+                  "explanation": "Isso! 5, 8, 11, 14. Três saltos de 3: o quarto termo é 14."
+                }
+              }
+            },
+            {
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "No vídeo: olhe a parte que recomeça. Eu marco cada grupo para acompanhar a regra.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Estrela, círculo, quadrado... Toque no bloco que se repete.",
+                "hints": [
+                  "Toque nas três primeiras figuras: estrela, círculo, quadrado.",
+                  "Olhe onde fica o quadrado: 3, 6, 9. O 30 também é de 3 em 3."
+                ],
+                "config": {
+                  "mechanic": "aula_exp_saltos",
+                  "momento": 2,
+                  "bloco": ["estrela", "circulo", "quadrado"],
+                  "mostra": 9,
+                  "posicao": 30
+                },
+                "solution": {
+                  "mechanic": "aula_exp_saltos",
+                  "figura": "quadrado",
+                  "porques": [
+                    {
+                      "figura": "estrela",
+                      "text": "Estrela começa o bloco. O 30 fecha o 10º bloco."
+                    },
+                    {
+                      "figura": "circulo",
+                      "text": "Círculo fica no meio do bloco."
+                    }
+                  ],
+                  "proximo": "Os quadrados estão nas posições 3, 6 e 9: elas fecham cada bloco.",
+                  "explanation": "Quadrado! O 30 fecha um bloco, como o 3, o 6 e o 9."
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
       "key": "video-2-conferir",
       "plannedVideo": "Título: Uma escolha sua\n\nFala integral e direção visual no roteiro 02-sequencias-iniciais.roteiro.md, Parte 7."
     }
@@ -116,6 +207,20 @@
       "completion": {
         "version": 1,
         "blockIds": ["video-2-ideia-5"]
+      }
+    },
+    {
+      "key": "faca-voce",
+      "title": "Faça você",
+      "objective": "Explicar e aplicar blocos repetidos e sequências que crescem, conferindo condições e resultado.",
+      "intent": "application",
+      "blockKeys": ["faca-voce"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["faca-voce"]
       }
     },
     {

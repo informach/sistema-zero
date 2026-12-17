@@ -29,45 +29,99 @@
       "plannedVideo": "Título: Balanças com números\n\nFala integral e direção visual no roteiro 09-balancas.roteiro.md, Parte 6."
     },
     {
-      "key": "video-9-conferir",
-      "plannedVideo": "Título: Uma escolha sua\n\nFala integral e direção visual no roteiro 09-balancas.roteiro.md, Parte 7."
+      "key": "faca-voce",
+      "content": {
+        "kind": "interactive",
+        "title": "Faça você",
+        "instructions": "Agora é a sua vez: faça como no vídeo e depois um caso novo.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "No vídeo: duas peças grandes podem valer seis pequenas. Cada grande vale três pequenas.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "A balança está igual. Descubra quanto vale um grande. Tire peças sem deixar a balança torta.",
+                "hints": [
+                  "Tire um grande. Depois tire pequenas do outro lado até a balança ficar reta.",
+                  "Conte as pequenas que equilibram o grande."
+                ],
+                "config": {
+                  "mechanic": "aula_exp_balanca",
+                  "momento": 1,
+                  "incognita": "grande",
+                  "quantas": 2,
+                  "soltas": 0,
+                  "direita": 6,
+                  "cartas": [2, 3, 6]
+                },
+                "solution": {
+                  "mechanic": "aula_exp_balanca",
+                  "resposta": 3,
+                  "whys": [
+                    {
+                      "value": 6,
+                      "text": "6 era para os dois grandes. Agora só tem um."
+                    },
+                    {
+                      "value": 2,
+                      "text": "Conte as pequenas que equilibram o grande."
+                    }
+                  ],
+                  "explanation": "Isso! Um grande equilibra três pequenas: vale 3."
+                }
+              }
+            },
+            {
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "No vídeo: se eu retiro uma peça igual de cada lado, eles continuam iguais.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Duas caixas iguais e 4 pequenas pesam o mesmo que 12 pequenas. Tire o mesmo dos dois lados.",
+                "hints": [
+                  "Tire uma pequena de um lado e uma do outro, até sobrar só as caixas.",
+                  "Reparta as pequenas que sobraram entre as duas caixas."
+                ],
+                "config": {
+                  "mechanic": "aula_exp_balanca",
+                  "momento": 2,
+                  "incognita": "caixa",
+                  "quantas": 2,
+                  "soltas": 4,
+                  "direita": 12,
+                  "cartas": [4, 6, 8]
+                },
+                "solution": {
+                  "mechanic": "aula_exp_balanca",
+                  "resposta": 4,
+                  "whys": [
+                    {
+                      "value": 8,
+                      "text": "8 é para as duas caixas juntas."
+                    },
+                    {
+                      "value": 6,
+                      "text": "Duas caixas de 6 dariam 12, não 8."
+                    }
+                  ],
+                  "explanation": "Isso! 2 caixas valem 8: cada caixa vale 4."
+                }
+              }
+            }
+          ]
+        }
+      }
     },
     {
-      "key": "verificacao",
-      "content": {
-        "kind": "quiz",
-        "passingScore": 100,
-        "questions": [
-          {
-            "id": "q1",
-            "prompt": "Duas peças iguais e mais 4 unidades somam 12. Quanto vale cada peça?",
-            "choices": [
-              {
-                "id": "a",
-                "label": "8.0"
-              },
-              {
-                "id": "b",
-                "label": "4.0"
-              },
-              {
-                "id": "c",
-                "label": "5.0"
-              },
-              {
-                "id": "d",
-                "label": "6.0"
-              },
-              {
-                "id": "e",
-                "label": "7.0"
-              }
-            ],
-            "correctChoiceIds": ["b"],
-            "explanation": "Retire 4: sobram 8; divida por duas peças: 4."
-          }
-        ]
-      }
+      "key": "video-9-conferir",
+      "plannedVideo": "Título: Uma escolha sua\n\nFala integral e direção visual no roteiro 09-balancas.roteiro.md, Parte 7."
     }
   ],
   "sections": [
@@ -156,6 +210,20 @@
       }
     },
     {
+      "key": "faca-voce",
+      "title": "Faça você",
+      "objective": "Explicar e aplicar igualdades que se mantêm, conferindo condições e resultado.",
+      "intent": "application",
+      "blockKeys": ["faca-voce"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["faca-voce"]
+      }
+    },
+    {
       "key": "conferir",
       "title": "Uma escolha sua",
       "objective": "Explicar e aplicar igualdades que se mantêm, conferindo condições e resultado.",
@@ -168,20 +236,7 @@
         "version": 1,
         "blockIds": ["video-9-conferir"]
       }
-    },
-    {
-      "key": "revisao",
-      "title": "Uma resposta para conferir",
-      "objective": "Aplicar a ideia num caso novo.",
-      "intent": "explanation",
-      "blockKeys": ["verificacao"],
-      "workspaceKey": null,
-      "externalTool": null,
-      "pendingMedia": [],
-      "completion": {
-        "version": 1,
-        "blockIds": []
-      }
     }
-  ]
+  ],
+  "retireBlockKeys": ["verificacao"]
 }

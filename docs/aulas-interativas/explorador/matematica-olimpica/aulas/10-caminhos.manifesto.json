@@ -29,45 +29,90 @@
       "plannedVideo": "Título: Escolher o caminho\n\nFala integral e direção visual no roteiro 10-caminhos.roteiro.md, Parte 6."
     },
     {
-      "key": "video-10-conferir",
-      "plannedVideo": "Título: Uma escolha sua\n\nFala integral e direção visual no roteiro 10-caminhos.roteiro.md, Parte 7."
+      "key": "faca-voce",
+      "content": {
+        "kind": "interactive",
+        "title": "Faça você",
+        "instructions": "Agora é a sua vez: faça como no vídeo e depois um caso novo.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "No vídeo: 2 passos para a direita e 2 para cima. 2 mais 2 é igual a 4.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Leve o lápis até a estrela. Só vale para a direita ou para cima.",
+                "hints": [
+                  "Toque no ponto ao lado: para a direita ou para cima.",
+                  "Cada risco entre dois pontos é um passo."
+                ],
+                "config": {
+                  "mechanic": "aula_exp_caminhos",
+                  "momento": 1,
+                  "direita": 2,
+                  "cima": 2,
+                  "meta": 2,
+                  "cartas": [3, 4, 5]
+                },
+                "solution": {
+                  "mechanic": "aula_exp_caminhos",
+                  "passos": 4,
+                  "whys": [
+                    {
+                      "value": 3,
+                      "text": "Faltou um. Cada risco é um passo: conte os números do caminho.",
+                      "marca": "numeros"
+                    },
+                    {
+                      "value": 5,
+                      "text": "5 são os pontos. Conte os riscos entre eles: cada risco é um passo.",
+                      "marca": "numeros"
+                    }
+                  ],
+                  "proximo": "Isso, 4 passos! Agora faça outro caminho, com curvas.",
+                  "repetido": "Esse caminho você já fez. Faça outro, com curvas.",
+                  "explanation": "Com curvas ou sem, são 4 passos: 2 para a direita e 2 para cima."
+                }
+              }
+            },
+            {
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "No vídeo: um caminho curto pode ter curvas. Marque os caminhos já testados.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Ache TODOS os caminhos até a estrela. Cada um vai para a galeria.",
+                "hints": [
+                  "Comece pelos caminhos que sobem primeiro. Depois os que sobem no meio.",
+                  "Cada caminho tem 2 passos para a direita e 2 para cima."
+                ],
+                "config": {
+                  "mechanic": "aula_exp_caminhos",
+                  "momento": 2,
+                  "direita": 2,
+                  "cima": 2,
+                  "meta": 6
+                },
+                "solution": {
+                  "mechanic": "aula_exp_caminhos",
+                  "repetido": "Esse caminho já está guardado. Faça um diferente.",
+                  "explanation": "Seis caminhos diferentes, todos com 4 passos."
+                }
+              }
+            }
+          ]
+        }
+      }
     },
     {
-      "key": "verificacao",
-      "content": {
-        "kind": "quiz",
-        "passingScore": 100,
-        "questions": [
-          {
-            "id": "q1",
-            "prompt": "Numa malha sem obstáculos, quantos caminhos usam exatamente 4 passos para a direita e 2 para cima, em qualquer ordem?",
-            "choices": [
-              {
-                "id": "a",
-                "label": "15.0"
-              },
-              {
-                "id": "b",
-                "label": "16.0"
-              },
-              {
-                "id": "c",
-                "label": "17.0"
-              },
-              {
-                "id": "d",
-                "label": "18.0"
-              },
-              {
-                "id": "e",
-                "label": "19.0"
-              }
-            ],
-            "correctChoiceIds": ["a"],
-            "explanation": "Escolha as 2 posições dos passos para cima entre 6: C(6,2)=15."
-          }
-        ]
-      }
+      "key": "video-10-conferir",
+      "plannedVideo": "Título: Uma escolha sua\n\nFala integral e direção visual no roteiro 10-caminhos.roteiro.md, Parte 7."
     }
   ],
   "sections": [
@@ -156,6 +201,20 @@
       }
     },
     {
+      "key": "faca-voce",
+      "title": "Faça você",
+      "objective": "Explicar e aplicar caminhos possíveis, curtos e permitidos, conferindo condições e resultado.",
+      "intent": "application",
+      "blockKeys": ["faca-voce"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["faca-voce"]
+      }
+    },
+    {
       "key": "conferir",
       "title": "Uma escolha sua",
       "objective": "Explicar e aplicar caminhos possíveis, curtos e permitidos, conferindo condições e resultado.",
@@ -168,20 +227,7 @@
         "version": 1,
         "blockIds": ["video-10-conferir"]
       }
-    },
-    {
-      "key": "revisao",
-      "title": "Uma resposta para conferir",
-      "objective": "Aplicar a ideia num caso novo.",
-      "intent": "explanation",
-      "blockKeys": ["verificacao"],
-      "workspaceKey": null,
-      "externalTool": null,
-      "pendingMedia": [],
-      "completion": {
-        "version": 1,
-        "blockIds": []
-      }
     }
-  ]
+  ],
+  "retireBlockKeys": ["verificacao"]
 }
