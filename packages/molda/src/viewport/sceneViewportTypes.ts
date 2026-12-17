@@ -12,6 +12,7 @@ import type { SceneSkinPaintPreview } from '../state/sceneSkinPaintGesture'
 import type { CapturedPaintActions } from './CapturedPaintInput'
 import type { SceneAreaTool } from './SceneAreaSelection'
 import type { ScenePreviewGuideState } from './ScenePreviewGuide'
+import type { SceneReferenceGuideState } from './SceneReferenceGuide'
 import type { SceneSkinWeightTarget } from './SceneSkinWeightOverlay'
 import type { SceneDrawIssue } from './sceneRenderResource'
 import type { CameraView } from './types'
@@ -84,6 +85,11 @@ export interface SceneViewportPort {
   setGroundLabels?(visible: boolean): void
   /** O molde do host (28/10/2026): a caixa e a frente rosa, só na tela. */
   setMoldeGuide?(guide: { min: Vec3; max: Vec3 } | null): void
+  /**
+   * O boneco de comparar e a linha do Medir do Construtor (17/12/2026): só na tela, fora do
+   * toque, das fotos e da exportação; nunca no documento.
+   */
+  setReferenceGuide?(guide: SceneReferenceGuideState | null): void
   /** Raio-X: peças semitransparentes só na oficina; o material guardado não muda. */
   setXray?(on: boolean): void
   setMovementStep?(step: number | null): void

@@ -1,4 +1,5 @@
 import { beforeEach, expect, test } from 'bun:test'
+import { CONSTRUTOR_FORMATO } from '@sistemazero/core/creations/named-versions'
 import { creatorPedagogicalPresentation } from '@sistemazero/core/creator-tools'
 import { render, screen, waitFor, within } from '@testing-library/react'
 import { COPY } from '../../core/copy'
@@ -46,17 +47,42 @@ test('Explorador (17/12/2026): também sem "Importar projeto" e "Baixar tudo"', 
   expect(screen.queryByRole('button', { name: COPY.gallery.downloadAll }) === null).toBe(true)
 })
 
-test('Construtor: os dois continuam como antes', async () => {
-  render(
-    <MoldaApp
-      persistence={createMemoryPersistence([makeModel()])}
-      adapter={{ presentation: creatorPedagogicalPresentation('molda', 'construtor') }}
-    />,
-  )
-  const grid = await screen.findByRole('list', { name: COPY.a11y.galleryGrid })
-  await waitFor(() => expect(creations(grid)).toHaveLength(1))
-  expect(screen.getByRole('button', { name: COPY.gallery.importJson }) !== null).toBe(true)
-  expect(screen.getByRole('button', { name: COPY.gallery.downloadAll }) !== null).toBe(true)
+test('Construtor (17/12/2026): sai só o "Importar projeto"; o "Baixar tudo" fica', async () => {
+  const grava = CONSTRUTOR_FORMATO.grava
+  CONSTRUTOR_FORMATO.grava = true
+  try {
+    render(
+      <MoldaApp
+        persistence={createMemoryPersistence([makeModel()])}
+        adapter={{ presentation: creatorPedagogicalPresentation('molda', 'construtor') }}
+      />,
+    )
+    const grid = await screen.findByRole('list', { name: COPY.a11y.galleryGrid })
+    await waitFor(() => expect(creations(grid)).toHaveLength(1))
+    expect(screen.queryByRole('button', { name: COPY.gallery.importJson }) === null).toBe(true)
+    expect(screen.getByRole('button', { name: COPY.gallery.downloadAll }) !== null).toBe(true)
+  } finally {
+    CONSTRUTOR_FORMATO.grava = grava
+  }
+})
+
+test('Construtor no passo A do formato: os dois continuam como antes', async () => {
+  const grava = CONSTRUTOR_FORMATO.grava
+  CONSTRUTOR_FORMATO.grava = false
+  try {
+    render(
+      <MoldaApp
+        persistence={createMemoryPersistence([makeModel()])}
+        adapter={{ presentation: creatorPedagogicalPresentation('molda', 'construtor') }}
+      />,
+    )
+    const grid = await screen.findByRole('list', { name: COPY.a11y.galleryGrid })
+    await waitFor(() => expect(creations(grid)).toHaveLength(1))
+    expect(screen.getByRole('button', { name: COPY.gallery.importJson }) !== null).toBe(true)
+    expect(screen.getByRole('button', { name: COPY.gallery.downloadAll }) !== null).toBe(true)
+  } finally {
+    CONSTRUTOR_FORMATO.grava = grava
+  }
 })
 
 for (const band of ['faisca', 'construtor'] as const) {

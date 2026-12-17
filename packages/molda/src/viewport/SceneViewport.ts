@@ -79,6 +79,7 @@ import { SceneGuideAnnotation } from './SceneGuideAnnotation'
 import { SceneMoldeGuide, type SceneMoldeGuideState } from './SceneMoldeGuide'
 import { ScenePaintInput } from './ScenePaintInput'
 import { ScenePreviewGuide, type ScenePreviewGuideState } from './ScenePreviewGuide'
+import { SceneReferenceGuide, type SceneReferenceGuideState } from './SceneReferenceGuide'
 import { SceneSelectionOutline } from './SceneSelectionOutline'
 import { SceneSkinWeightOverlay, type SceneSkinWeightTarget } from './SceneSkinWeightOverlay'
 import { SceneSupportOverlay } from './SceneSupportOverlay'
@@ -131,6 +132,8 @@ export class SceneViewport implements SceneViewportPort {
   private readonly poseGuide = new SceneSupportOverlay(4)
   private readonly previewGuide = new ScenePreviewGuide()
   private readonly moldeGuide = new SceneMoldeGuide()
+  /** O boneco e o Medir do Construtor: ajudantes de tela, fora do toque e da foto. */
+  private readonly referenceGuide = new SceneReferenceGuide()
   /** A mesa presa da Faísca: `null` = a câmera de sempre. */
   private turntable: SceneTurntableStop | null = null
   private readonly turntableTable = new SceneTurntableTable()
@@ -237,6 +240,7 @@ export class SceneViewport implements SceneViewportPort {
         this.brushCursor.root,
         this.ground.root,
         this.moldeGuide.root,
+        this.referenceGuide.root,
         this.turntableTable.root,
         this.outline.root,
         this.pivot,
@@ -1193,6 +1197,7 @@ export class SceneViewport implements SceneViewportPort {
       [
         this.ground.root,
         this.moldeGuide.root,
+        this.referenceGuide.root,
         this.turntableTable.root,
         this.outline.root,
         this.pivot,
@@ -1364,6 +1369,13 @@ export class SceneViewport implements SceneViewportPort {
   setMoldeGuide(guide: SceneMoldeGuideState | null): void {
     if (this.disposed) return
     this.moldeGuide.update(guide)
+    this.request()
+  }
+
+  /** O boneco e a linha do Medir do Construtor: ajudantes de tela, fora do toque e da foto. */
+  setReferenceGuide(guide: SceneReferenceGuideState | null): void {
+    if (this.disposed) return
+    this.referenceGuide.update(guide)
     this.request()
   }
 
@@ -1988,6 +2000,7 @@ export class SceneViewport implements SceneViewportPort {
     this.poseGuide.dispose()
     this.previewGuide.dispose()
     this.moldeGuide.dispose()
+    this.referenceGuide.dispose()
     this.turntableTable.dispose()
     this.pivotHandles?.dispose()
     this.weightPoints.dispose()

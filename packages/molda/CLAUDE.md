@@ -178,6 +178,79 @@ mudou (o `band` padrão é `faisca`). Partes só do Explorador: `faisca/Explorad
   presa e as casas), `gallery/GalleryScreen.faisca.test.tsx`. O `sceneViewportProbe` registra
   também `views` e `groundLabels`.
 
+## ⭐ O Molda do Construtor (17/12/2026, prancha 3 do canvas do Construtor)
+
+Plano: `~/.claude/plans/cantinho-do-adulto-fica-quirky-peach.md` §3. A MESMA oficina da Faísca e do
+Explorador: `FaiscaSceneWorkshop band="construtor"` (raiz `.mld-fx.mld-fx--explorador.mld-fx--construtor`
++ `data-mld-construtor`; herda o desenho do Explorador). Sem Pintar nem Animar (ficam para o
+Inventor, que NÃO muda). Partes só do Construtor: `faisca/useConstrutorScene.ts` (estado e ações,
+cada ação = UM `run` = um desfazer), `faisca/ConstrutorSceneParts.tsx` (só desenha),
+`faisca/construtorScene.ts` (puro) e `CONSTRUTOR_SCENE_COPY` em `core/faiscaSceneCopy.ts`.
+
+- **Gate:** `SceneWorkshopHost`: `exitable && band === 'construtor' && CONSTRUTOR_FORMATO.grava`
+  (`@sistemazero/core/creations/named-versions`, o passo B do formato: as versões moram no
+  documento). Passo A ou bloco de aula = oficina comum. Testes ligam/restauram o `grava`.
+- **Régua (CSS no fim do `molda.css`):** toque 52, itens de lista 44 (`--mld-fx-item`), raio 16,
+  degrau 4, barra 76, trilho 104, coluna 332. Os tokens `--fx-*` do host vencem.
+- **Barra:** a da Faísca com `tools` (Plano, Versões, Apoios) e `finish` (Conferir no lugar do
+  "Pronto!"); Desfazer/Refazer; "Como fazer" = `hostChrome.askHelp`.
+- **Mesa:** as casas da mesa presa (`casasDaMesaPresa`, letra pela coluna x, número pela fileira
+  z), alturas em blocos (`SCENE_STACK_STEP`). ⚠️ A mesa CRESCE uma volta quando uma peça encosta
+  na borda (`turntableTable`, a mesma do Explorador): os nomes das casas mudam junto (tocar "A1" na
+  mesa de 5 diz "B2" na de 7). O mapa do Mover e as frases usam sempre a mesa de agora.
+- **Mexer | Olhar e vistas:** as vistas (Mesa, Frente, Lado, Cima) valem nos dois modos; Mesa =
+  `setTurntableStop(parada)`, Frente/Lado/Cima = `setView` com a mesa presa (a lógica do
+  Explorador). Olhar trava as peças (`transform.begin` = false, a coluna `inert`, o trilho explica
+  com `aria-disabled`) e a mesa continua PRESA, com as casas: "Girar a mesa" (Olhar + Mesa) anda
+  de parada em parada (0 a 3). ⚠️ NUNCA `setTurntableStop(null)` no Construtor (o giro livre tirava
+  a mesa e as casas; decisão de 17/12/2026). Mexer volta para a parada 0. O palco no Construtor
+  sempre embrulha o canvas em `.mld-fx-stage__duas` (ligar as "2 vistas" não remonta o WebGL).
+- **2 vistas:** `ConstrutorMapa2D` ao lado do 3D, ao vivo (`construtorDesenho`, pelos limites de
+  verdade): de Cima com as casas; com o 3D de Cima, de Frente com a altura em blocos.
+- **Peças:** sete no trilho (`CONSTRUTOR_PIECES`, cores do canvas), nome de fábrica "Bloco 1"
+  (`nomeDaPecaNova`) e o campo do nome já aberto (`renameSceneNode`). Tocar escolhe; "Só o pilar"
+  ou "O grupo X" quando a peça está num grupo (a oficina escolhe o GRUPO e a peça fica lembrada).
+  Grupo: "Começar um grupo" (`groupSceneNodes`), "Pôr no grupo X" (`reparentSceneNodes`, o primeiro
+  grupo de cima), "Tirar do grupo" (grupo vazio sai no mesmo comando).
+- **Jeitos:** Mover = mapa de botões de 44 (`construtorMoverDelta`: o canto de menor coordenada
+  vai para a casa, preso na mesa, e `settleSceneNodes`); Tamanho = por lado em meios blocos
+  (`stretchSceneNodes`, ponta menor parada; recusa abaixo de meio bloco, acima da mesa e com a peça
+  virada ⅛) e Tudo ×2/÷2 (`scaleSceneNodesOnBase` + volta para dentro da mesa; ÷2 recusa o que
+  fica menor que meio bloco, ×2 o que passa da mesa); Girar = ¼ e ⅛ em Y (`adjustScene`), reta de
+  novo = encaixe do canto na linha de casa (`construtorAlinhada`, o telhado nasce com 45°), Deitar/
+  Levantar (X ±90, como o Explorador) e a setinha da frente; Cor = 8 cores.
+- **Prever** (Apoios, ligado ao abrir): antes de ¼/⅛ ("quais casas vai ocupar", das casas de antes
+  e de depois, calculadas aplicando o comando no documento atual) e antes do ×2 ("cabe na mesa?").
+  Puro: `construtorPrevisaoGiro/Dobro` e `construtorRespostaDaPrevisao`. A pergunta sai quando a
+  escolha (pelos ids), o modo ou o jeito mudam.
+- **Boneco, Medir e setinha:** `SceneViewport.setReferenceGuide` (`viewport/SceneReferenceGuide.ts`,
+  opcional na porta): o boneco (2 blocos numa casa, `construtorBoneco`: sobe no que está dentro da
+  casa; no chão, "passa raspando"/"com folga" pela peça logo acima), a linha do Medir
+  (`construtorMedida`, casas vazias em x/z) e a setinha amarela da frente (`construtorFrente`, só no
+  Girar). Fora do toque (não está no `resource.root`), da foto (`photograph`) e do GLB; NUNCA no
+  documento. O boneco é escolhido ao ligar (e pela linha dele em Partes) e anda pelo mesmo mapa.
+- **Partes:** grupos, nomes, olho (`hidden`) e cadeado (`locked`) por `setSceneNodeFlag`; peça
+  travada recusa com frase (`construtorTravada`, também por grupo travado).
+- **Plano:** `MoldaHostAdapter.planParts` (as partes da missão do Pensa; o member-shell manda) ou a
+  lista que a criança escreve; Fazer/Fazendo/Feito em `localStorage` `sz:molda:plano:<id>`.
+- **Versões:** `scene/sceneVersions.ts` (`saveSceneVersion`/`restoreSceneVersion`, do formato) num
+  `run` cada; "N de 12"; passou de 12, sai a mais antiga (regra do núcleo). Na mesma carta, "Fazer
+  imagem para mostrar" (`captureImage` → PNG baixado) e "Baixar arquivo" (o `.molda.json` do
+  `backup`). Trazer arquivo continua do responsável.
+- **Conferir** (`construtorConferir`, automático): nada flutuando (`sceneRestingPlace`), olhou de
+  Frente/Lado/Cima, nenhum nome de fábrica (`nomeDeFabrica`), comparou com o boneco (ligou nesta
+  sessão) e versão guardada hoje.
+- **Frases:** dizem o nome que a criança deu, com o artigo pelo nome (`artigoDoNome`: listas e o
+  fim da palavra). Frase com texto da criança (`phrase.own`) NUNCA vai para a voz da plataforma
+  (`renderPlatformListen`): o Zappy usa a voz do aparelho nela.
+- **Galeria:** com o passo B, no Construtor sai só o "Importar projeto"; o "Baixar tudo" fica.
+- **Testes:** `faisca/ConstrutorSceneWorkshop.test.tsx` (gate, barra sem Pintar/Animar, nome,
+  Olhar com a mesa presa nas paradas + travas, vistas, mapa e crescimento da mesa, tamanho e ×2 com Prever, giros e
+  encaixe, grupo/olho/cadeado, boneco/Medir no probe, 2 vistas, versões e imagem, Plano, Conferir,
+  Ouvir), `faisca/construtorScene.test.ts` (puro), `viewport/SceneReferenceGuide.test.ts` e
+  `gallery/GalleryScreen.faisca.test.tsx`. O `sceneViewportProbe` registra `referenceGuide` e
+  `captures`.
+
 ## Virada, lote V6 (07/12/2026)
 
 A nuvem das criações desta ferramenta vem da fábrica `creationsCloudFor` do member-shell

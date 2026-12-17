@@ -1,3 +1,4 @@
+import { CONSTRUTOR_FORMATO } from '@sistemazero/core/creations/named-versions'
 import {
   CreatorGalleryBandIntro,
   CreatorGalleryEmpty,
@@ -11,6 +12,7 @@ import {
   useCreatorGalleryLook,
 } from '@sistemazero/ui/creator-gallery-band'
 import { CreatorGalleryOrderChoice } from '@sistemazero/ui/creator-gallery-order'
+import { useCreatorPresentation } from '@sistemazero/ui/creator-presentation'
 import { CreatorPresentationControls } from '@sistemazero/ui/creator-presentation-controls'
 /**
  * A galeria "Minhas criações 3D": cabeçalho com as ações, busca + filtro de
@@ -104,6 +106,10 @@ export function GalleryScreen({ onOpen }: { onOpen: (id: string) => void }): JSX
   // Trazer e baixar arquivos é do responsável na Faísca e, desde 17/12/2026, no Explorador (a área
   // do responsável). O `creatorBandVisual` devolve a própria faixa nessas duas.
   const adultFiles = bandVisual === 'faisca' || bandVisual === 'explorador'
+  // No Construtor (17/12/2026, com a tela nova: `CONSTRUTOR_FORMATO.grava`) só o "Importar
+  // projeto" sai: trazer arquivo de fora é do responsável; baixar continua com a criança.
+  const presentationBand = useCreatorPresentation()?.band
+  const adultImport = adultFiles || (presentationBand === 'construtor' && CONSTRUTOR_FORMATO.grava)
   // As 7 faixas (C3, 12/12/2026): do Arquiteto em diante um só começo (o "Criar novo" do
   // cabeçalho; sai o cartão "Nova criação" da grade), o portfólio do Visionário e a tabela do
   // Realizador. Sem faixa, a galeria de sempre.
@@ -621,7 +627,7 @@ export function GalleryScreen({ onOpen }: { onOpen: (id: string) => void }): JSX
                     </button>
                     {/* O cartão lilás não aparece sem a galeria: o backup continua à mão (menos na
                         Faísca e no Explorador, em que trazer arquivo é do responsável). */}
-                    {adultFiles ? null : restoreButton}
+                    {adultImport ? null : restoreButton}
                   </div>
                 </div>
               ) : empty ? (
@@ -772,7 +778,7 @@ export function GalleryScreen({ onOpen }: { onOpen: (id: string) => void }): JSX
                           : COPY.gallery.downloadAll}
                       </button>
                     ) : null}
-                    {adultFiles ? null : restoreButton}
+                    {adultImport ? null : restoreButton}
                   </div>
                 </div>
               </div>

@@ -1,4 +1,5 @@
 import type { MoldaSceneDocument } from '../scene/document'
+import type { SceneReferenceGuideState } from '../viewport/SceneReferenceGuide'
 import type { SceneViewportCallbacks, SceneViewportFactory } from '../viewport/sceneViewportTypes'
 import type { CameraView } from '../viewport/types'
 import type { SceneTurntableStop } from '../viewport/viewportCamera'
@@ -20,6 +21,10 @@ export function sceneViewportProbe() {
     groundLabels: boolean | null
     /** Cada enquadramento pedido (`frame(selectionOnly)`), em ordem. */
     frames: Array<boolean | undefined>
+    /** O último boneco/Medir pedido (`setReferenceGuide`); `null` = nada. */
+    referenceGuide: SceneReferenceGuideState | null
+    /** Cada foto pedida (`captureImage`): tamanho e ângulo. */
+    captures: Array<{ size: number; angle: number }>
   }> = []
   const factory: SceneViewportFactory = (_canvas, callbacks) => {
     const state: (typeof ports)[number] = {
@@ -32,6 +37,8 @@ export function sceneViewportProbe() {
       views: [],
       groundLabels: null,
       frames: [],
+      referenceGuide: null,
+      captures: [],
     }
     ports.push(state)
     return {
@@ -70,6 +77,13 @@ export function sceneViewportProbe() {
       setSkinPaintEnabled: () => {},
       setSkinPaintPreview: () => {},
       cancelGesture: () => {},
+      setReferenceGuide: (guide) => {
+        state.referenceGuide = guide
+      },
+      captureImage: (size, angle) => {
+        state.captures.push({ size, angle })
+        return 'data:image/png;base64,iVBORw0KGgo='
+      },
       renderThumb: () => null,
       dispose: () => {
         state.disposed++

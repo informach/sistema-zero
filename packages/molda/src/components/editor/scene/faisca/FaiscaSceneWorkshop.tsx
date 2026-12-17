@@ -19,7 +19,15 @@
  * no Olhar as peças ficam paradas), o "Ver de 3 jeitos", as casas da mesa e a coluna com
  * Mover | Tamanho | Girar, Copiar, Tirar e oito cores. Cada ação continua sendo UM desfazer. As
  * outras faixas não passam por aqui.
+ *
+ * ⭐ O Construtor (17/12/2026, prancha 3 do canvas do Construtor) também usa ESTA oficina, com
+ * `band="construtor"` (`.mld-fx--explorador.mld-fx--construtor`): a casca e o palco são os
+ * mesmos; a barra troca os Apoios por Plano, Versões e Apoios e o "Pronto!" pelo Conferir, e o
+ * resto (a coluna com Peça escolhida e Partes, os quatro jeitos, o boneco, o Medir, o Prever) mora
+ * no `useConstrutorScene` e no `ConstrutorSceneParts`. Sem Pintar nem Animar.
  */
+
+import { useCreatorPresentationController } from '@sistemazero/ui/creator-presentation'
 import {
   type JSX,
   type KeyboardEvent,
@@ -32,6 +40,7 @@ import {
 import { useStore } from 'zustand'
 import { COPY } from '../../../../core/copy'
 import {
+  CONSTRUTOR_SCENE_COPY,
   EXPLORADOR_SCENE_COPY,
   FAISCA_SCENE_COPY,
   type FaiscaPieceId,
@@ -63,7 +72,7 @@ import type {
   SceneViewportPort,
 } from '../../../../viewport/sceneViewportTypes'
 import { type SceneTurntableStop, turntableDirection } from '../../../../viewport/viewportCamera'
-import type { MoldaPlatformListen } from '../../../appContext'
+import { type MoldaPlatformListen, useOptionalMoldaApp } from '../../../appContext'
 import { Button } from '../../../ui/Button'
 import { isMoldaDialogOpen } from '../../../ui/Dialog'
 import { isTypingTarget } from '../../../ui/interaction'
@@ -73,6 +82,16 @@ import { SceneSaveProtection } from '../SceneSaveProtection'
 import { SceneStorageNotice } from '../SceneStorageNotice'
 import { adjustScene } from '../sceneAdjustment'
 import { useSceneWorkshop } from '../useSceneWorkshop'
+import {
+  ConstrutorBarCheck,
+  ConstrutorBarTools,
+  ConstrutorDialogs,
+  ConstrutorLookBar,
+  ConstrutorMapa2D,
+  ConstrutorSide,
+  ConstrutorStageLayer,
+} from './ConstrutorSceneParts'
+import { CONSTRUTOR_PIECES } from './construtorScene'
 import {
   ExploradorLookBar,
   ExploradorPieceColumn,
@@ -90,7 +109,7 @@ import {
 } from './exploradorScene'
 import { FaiscaFesta } from './FaiscaFesta'
 import { FaiscaIcon, FaiscaPieceDrawing } from './FaiscaIcons'
-import { FaiscaSceneBar } from './FaiscaSceneBar'
+import { FaiscaApoios, FaiscaSceneBar } from './FaiscaSceneBar'
 import { FaiscaSceneStage } from './FaiscaSceneStage'
 import {
   EXPLORADOR_COLORS,
@@ -105,12 +124,13 @@ import {
   faiscaRgba,
   faiscaSwatchOf,
 } from './faiscaScene'
+import { useConstrutorScene } from './useConstrutorScene'
 
 const copy = FAISCA_SCENE_COPY
 const xcopy = EXPLORADOR_SCENE_COPY
 
 /** As faixas desta oficina; a escolha é do `SceneWorkshopHost` pela faixa, nunca pelo layout. */
-export type FaiscaSceneBand = 'faisca' | 'explorador'
+export type FaiscaSceneBand = 'faisca' | 'explorador' | 'construtor'
 
 export function FaiscaSceneWorkshop({
   band = 'faisca',
@@ -124,7 +144,10 @@ export function FaiscaSceneWorkshop({
   canResyncToStudio,
   listen,
 }: {
-  /** `explorador` = a tela do Explorador (17/12/2026); sem ela, a da Faísca de sempre. */
+  /**
+   * `explorador` = a tela do Explorador e `construtor` = a do Construtor (17/12/2026); sem ela, a
+   * da Faísca de sempre.
+   */
   band?: FaiscaSceneBand
   editor: EditorStore<MoldaSceneDocument>
   storage?: SceneStorageObserver
@@ -137,8 +160,9 @@ export function FaiscaSceneWorkshop({
   /** O "Ouvir" da plataforma (`MoldaHostAdapter.renderPlatformListen`). */
   listen?: MoldaPlatformListen
 }): JSX.Element {
+  const construtor = band === 'construtor'
   const explorador = band === 'explorador'
-  const pieces = explorador ? EXPLORADOR_PIECES : FAISCA_PIECES
+  const pieces = construtor ? CONSTRUTOR_PIECES : explorador ? EXPLORADOR_PIECES : FAISCA_PIECES
   const colors = explorador ? EXPLORADOR_COLORS : FAISCA_COLORS
   const workshop = useSceneWorkshop(editor)
   const { document, selected, run, setTool, tool } = workshop
@@ -149,11 +173,14 @@ export function FaiscaSceneWorkshop({
   const [view, setView] = useState<ExploradorView>('mesa')
   const [jeito, setJeito] = useState<ExploradorJeito>('mover')
   const [three, setThree] = useState(false)
-  const locked = explorador && looking
+  const locked = (explorador || construtor) && looking
   const [party, setParty] = useState<string | null | false>(false)
   const [doneBusy, setDoneBusy] = useState(false)
   const [viewport, setViewport] = useState<SceneViewportPort | null>(null)
   const savedAsset = useStore(editor, (state) => state.savedAsset)
+  const planParts = useOptionalMoldaApp()?.adapter.planParts
+  // Os apoios de uso da plataforma moram na carta Apoios do Construtor (quando o host os dá).
+  const platformSupports = useCreatorPresentationController() !== null
   const setWorkshopMessage = workshop.setMessage
   const studioSync = useStudioResync({
     savedAsset,
@@ -202,6 +229,19 @@ export function FaiscaSceneWorkshop({
     }),
     [editor],
   )
+  const kit = useConstrutorScene({
+    active: construtor,
+    editor,
+    workshop,
+    viewport,
+    stop,
+    setStop,
+    looking,
+    setLooking,
+    setView,
+    backup,
+    ...(planParts ? { planParts } : {}),
+  })
   const primary = workshop.primary?.kind === 'mesh' ? workshop.primary : undefined
   const piece: FaiscaPieceId | null = faiscaPieceOf(document, primary?.id, pieces)
   const pieceColor = faiscaColorOf(document, primary?.id, colors)
@@ -438,17 +478,20 @@ export function FaiscaSceneWorkshop({
     const key = event.key.toLowerCase()
     if ((event.ctrlKey || event.metaKey) && key === 'z' && !event.shiftKey) {
       event.preventDefault()
-      undo()
+      if (construtor) kit.undo()
+      else undo()
     } else if (
-      explorador &&
+      (explorador || construtor) &&
       (event.ctrlKey || event.metaKey) &&
       ((key === 'z' && event.shiftKey) || key === 'y')
     ) {
       event.preventDefault()
-      redo()
+      if (construtor) kit.redo()
+      else redo()
     } else if ((event.key === 'Delete' || event.key === 'Backspace') && editable) {
       event.preventDefault()
-      remove()
+      if (construtor) kit.remove()
+      else remove()
     }
   }
 
@@ -456,10 +499,17 @@ export function FaiscaSceneWorkshop({
     <section
       aria-label={document.name}
       data-molda-theme={theme}
-      data-mld-faisca={explorador ? undefined : ''}
+      data-mld-faisca={explorador || construtor ? undefined : ''}
       data-mld-explorador={explorador ? '' : undefined}
+      data-mld-construtor={construtor ? '' : undefined}
       onKeyDown={onKeyDown}
-      className={explorador ? 'mld-fx mld-fx--explorador' : 'mld-fx'}
+      className={
+        construtor
+          ? 'mld-fx mld-fx--explorador mld-fx--construtor'
+          : explorador
+            ? 'mld-fx mld-fx--explorador'
+            : 'mld-fx'
+      }
     >
       <FaiscaSceneBar
         editor={editor}
@@ -469,10 +519,16 @@ export function FaiscaSceneWorkshop({
         backup={backup}
         cancelPreview={workshop.cancelGesture}
         requestTransition={workshop.requestTransition}
-        onUndo={undo}
-        onRedo={explorador ? redo : undefined}
+        onUndo={construtor ? kit.undo : undo}
+        onRedo={construtor ? kit.redo : explorador ? redo : undefined}
         onDone={() => void done()}
         doneBusy={doneBusy}
+        {...(construtor
+          ? {
+              tools: <ConstrutorBarTools kit={kit} />,
+              finish: <ConstrutorBarCheck kit={kit} />,
+            }
+          : {})}
       />
       <SceneSaveProtection editor={editor} recovery={recovery} backup={backup} />
       {storage && <SceneStorageNotice observer={storage} />}
@@ -483,11 +539,13 @@ export function FaiscaSceneWorkshop({
               key={entry.id}
               type="button"
               className="mld-fx-inst"
-              disabled={locked}
-              onClick={() => add(index)}
+              // No Olhar do Construtor o toque explica por que nada entra (aria-disabled).
+              disabled={locked && !construtor}
+              aria-disabled={(construtor && locked) || undefined}
+              onClick={() => (construtor ? kit.add(index) : add(index))}
             >
               <span className="mld-fx-lad" style={{ background: entry.tile }}>
-                <FaiscaPieceDrawing piece={entry.id} size={explorador ? 24 : 34} />
+                <FaiscaPieceDrawing piece={entry.id} size={explorador || construtor ? 24 : 34} />
               </span>
               {entry.label}
             </button>
@@ -498,11 +556,31 @@ export function FaiscaSceneWorkshop({
           transform={transform}
           factory={viewportFactory}
           stop={stop}
-          phrase={phrase}
-          listen={listen}
+          phrase={construtor ? kit.phrase.text : phrase}
+          // Frase com o nome que a criança deu não vai para a voz da plataforma.
+          listen={construtor && kit.phrase.own ? undefined : listen}
           onViewport={setViewport}
           onTurn={turn}
           onMove={move}
+          {...(construtor
+            ? {
+                band,
+                view,
+                locked,
+                onSelect: kit.pick,
+                label: CONSTRUTOR_SCENE_COPY.stage[view],
+                top: <ConstrutorLookBar kit={kit} looking={looking} view={view} />,
+                overlay: <ConstrutorStageLayer kit={kit} looking={looking} />,
+                beside: kit.dois ? (
+                  <ConstrutorMapa2D
+                    kit={kit}
+                    document={document}
+                    vista={view === 'top' ? 'front' : 'top'}
+                    looking={looking}
+                  />
+                ) : null,
+              }
+            : {})}
           {...(explorador
             ? {
                 band,
@@ -525,7 +603,9 @@ export function FaiscaSceneWorkshop({
               }
             : {})}
         />
-        {explorador ? (
+        {construtor ? (
+          <ConstrutorSide kit={kit} looking={looking} document={document} />
+        ) : explorador ? (
           <ExploradorPieceColumn
             region={copy.piece.region}
             title={primary ? copy.pieceTitle(piece) : copy.noPiece}
@@ -622,6 +702,13 @@ export function FaiscaSceneWorkshop({
           </aside>
         )}
       </div>
+      {construtor ? (
+        <ConstrutorDialogs
+          kit={kit}
+          name={document.name}
+          platformSupports={platformSupports ? <FaiscaApoios /> : null}
+        />
+      ) : null}
       {party !== false ? (
         <FaiscaFesta
           picture={party}
