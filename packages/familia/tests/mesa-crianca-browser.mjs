@@ -259,6 +259,27 @@ await runFamiliaComponentBrowser(
       await page.getByText('Rafael').first().waitFor()
       await foto('autorizacoes', onde)
 
+      // Criações.
+      onde = `criações a ${largura}`
+      abas = await abrir('?aba=criacoes', onde)
+      assert.equal(
+        await abas.getByRole('link', { name: 'Criações' }).getAttribute('aria-current'),
+        'page',
+      )
+      for (const nome of [
+        'Desenhos do Pinta',
+        'Criações do Molda',
+        'Trazer arquivo para a criança',
+        'Tamanho da folha nova',
+      ])
+        await page.getByRole('heading', { name: nome }).waitFor()
+      assert.equal(await page.locator('input[type=file]').count(), 2)
+      assert.deepEqual(
+        pedidos.filter((p) => p.includes(`/children/${THEO}/`)),
+        [],
+      )
+      await foto('criacoes', onde)
+
       // Perfil.
       onde = `perfil a ${largura}`
       abas = await abrir('?aba=perfil', onde)

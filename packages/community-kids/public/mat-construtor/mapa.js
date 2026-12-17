@@ -1356,6 +1356,7 @@ const games = [
   ],
 ]
 const get = (k) => document.getElementById(k)
+const activeLabs = new Set()
 const book = { cases: {}, last: {}, recent: null }
 let canSave = true,
   port
@@ -1728,6 +1729,11 @@ function finish(detail) {
           'enter(game,round,' + (pending < 0 ? (version + 1) % ids.length : pending) + ')',
         )
       : ''
+  if (activeLabs.has(i))
+    get('tray').insertAdjacentHTML(
+      'beforeend',
+      btn('Continuar no laboratório', "send({type:'lab',id:i})"),
+    )
   fit()
 }
 // Calcula o que foi construído a partir das peças da criança.
@@ -1775,12 +1781,8 @@ function result({ error, passed, feedback, lab }) {
   check.innerText = 'Conferir'
   if (error) return msg('Não consegui salvar. Confira a conexão e toque em Conferir de novo.')
   if (!passed) return wrongAnswer(feedback)
+  if (lab) activeLabs.add(i)
   finish(feedback)
-  if (lab)
-    get('tray').insertAdjacentHTML(
-      'beforeend',
-      btn('Continuar no laboratório', "send({type:'lab',id:i})"),
-    )
 }
 
 function explainCard(val) {

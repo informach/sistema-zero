@@ -31,7 +31,9 @@ export type NovoAvisoSalvo = Omit<AvisoSalvo, 'id'>
  */
 export function useSalvoComDesfazer(duracao = SALVO_DURACAO_MS) {
   const [aviso, setAviso] = useState<AvisoSalvo | null>(null)
-  const [pausado, setPausado] = useState(false)
+  const [comMouse, setComMouse] = useState(false)
+  const [comFoco, setComFoco] = useState(false)
+  const pausado = comMouse || comFoco
   const [desfazendo, setDesfazendo] = useState(false)
   const restante = useRef(duracao)
   const origem = useRef<HTMLElement | null>(null)
@@ -52,8 +54,10 @@ export function useSalvoComDesfazer(duracao = SALVO_DURACAO_MS) {
   }, [])
 
   const fechar = useCallback(() => {
+    proximo.current += 1
     setAviso(null)
-    setPausado(false)
+    setComMouse(false)
+    setComFoco(false)
     setDesfazendo(false)
   }, [])
 
@@ -95,6 +99,8 @@ export function useSalvoComDesfazer(duracao = SALVO_DURACAO_MS) {
     } catch {
       resultado = false
     }
+    // Uma gravação mais recente já pode ter seu próprio aviso na tela.
+    if (aviso.id !== proximo.current) return
     if (resultado === false) {
       setDesfazendo(false)
       return
@@ -112,8 +118,8 @@ export function useSalvoComDesfazer(duracao = SALVO_DURACAO_MS) {
     mostrar,
     fechar,
     desfazer,
-    pausar: useCallback(() => setPausado(true), []),
-    retomar: useCallback(() => setPausado(false), []),
+    setComMouse,
+    setComFoco,
   }
 }
 
@@ -149,11 +155,12 @@ export function SalvoComDesfazer({
     <div
       role="status"
       data-sz-salvo=""
-      onMouseEnter={controle.pausar}
-      onMouseLeave={controle.retomar}
-      onFocus={controle.pausar}
+      onMouseEnter={() => controle.setComMouse(true)}
+      onMouseLeave={() => controle.setComMouse(false)}
+      onFocus={() => controle.setComFoco(true)}
       onBlur={(event) => {
-        if (!event.currentTarget.contains(event.relatedTarget as Node | null)) controle.retomar()
+        if (!event.currentTarget.contains(event.relatedTarget as Node | null))
+          controle.setComFoco(false)
       }}
       className={cn(
         'flex min-w-0 flex-wrap items-center justify-between gap-x-3 gap-y-2 rounded-[14px] bg-(--parte-conta) py-2 pr-2 pl-4 text-(--pen-cartao) shadow-(--sombra-cartao)',
