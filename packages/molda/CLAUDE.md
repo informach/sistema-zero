@@ -29,8 +29,8 @@ desfazer), `faisca/InventorSceneParts.tsx` (só desenha), `faisca/inventorScene.
   barra 68, trilho 92, coluna 332, rodapé 44. Classes próprias `.mld-inv-*`.
 - **Barra:** Voltar, miniatura, nome e "Guardado", Desfazer/Refazer, Plano, Versões, Registro,
   Arquivo, Apoios e "Como fazer" (`hostChrome.askHelp`); sem "Pronto!" (`finish={false}`).
-  **Rodapé:** o Zappy com a dica (`role="status"`); o Ouvir usa a voz da plataforma só em frase
-  fixa (`phrase.own` = texto da criança vai para a voz do aparelho) e os atalhos REAIS lidos do
+  **Rodapé:** o Zappy com a dica (`role="status"`); quando a dica contém texto da criança
+  (`phrase.own`), o Zappy lê a orientação da tarefa. Os atalhos REAIS são lidos do
   `sceneCommandRegistry` (G mover, R girar, S tamanho → trocam o jeito no Montar) e 1 a 5 (vistas).
 - **Tarefas** Montar | Pintar | Animar | Conferir no jogo trocam a coluna. Barra do palco:
   "Esboço" (só com `MoldaHostAdapter.pintaSketches`: escolhe um desenho e mostra o PNG atrás da

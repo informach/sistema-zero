@@ -1128,6 +1128,7 @@ export function InventorDialogs({
           <label className="mld-inv-select">
             <span className="mld-fx-sub">{p.plano.dependeDe}</span>
             <select
+              name="dependeDe"
               value={kit.novaDepende}
               onChange={(event) => kit.setNovaDepende(event.target.value)}
             >
@@ -1547,8 +1548,11 @@ export function InventorFooter({
       <p role="status" aria-live="polite" className="mld-inv-rodape__dica">
         {kit.phrase.text}
       </p>
-      {/* Frase com texto da criança não vai para a voz da plataforma: fica a do aparelho. */}
-      <FaiscaListen text={kit.phrase.text} listen={kit.phrase.own ? undefined : listen} />
+      {/* Os nomes escolhidos pela criança ficam só na tela. */}
+      <FaiscaListen
+        text={kit.phrase.own ? copy.say.tarefa[kit.tarefa] : kit.phrase.text}
+        listen={listen}
+      />
       {kit.apoios.atalhos ? (
         <span className="mld-inv-atalhos">
           <span className="mld-inv-tecla">{inventorTecla('tool.move').toUpperCase()}</span>

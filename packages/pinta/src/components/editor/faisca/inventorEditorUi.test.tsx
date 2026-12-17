@@ -619,3 +619,20 @@ describe('a galeria do Inventor', () => {
     expect(screen.queryByRole('button', { name: COPY.gallery.restore }) !== null).toBe(true)
   })
 })
+
+test('a dica com nome de camada mostra o nome só na tela e o Zappy orienta a tarefa', async () => {
+  const falas: string[] = []
+  await abrir(robo(), {
+    renderPlatformListen: ({ textos }) => {
+      falas.push(...textos)
+      return null
+    },
+  })
+  const jeitos = within(screen.getByRole('group', { name: I.transformar }))
+  fireEvent.click(jeitos.getByRole('button', { name: I.jeito.mover }))
+  falas.length = 0
+  fireEvent.click(botao(I.acao.direita))
+  expect(dica()).toContain('Braço')
+  expect(falas.at(-1)).toBe(I.tarefaFala.desenhar)
+  expect(falas.join(' ')).not.toContain('Braço')
+})

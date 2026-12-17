@@ -785,9 +785,8 @@ export const INVENTOR_SCENE_COPY = {
       saved: 'Crédito guardado. Fica no arquivo e vai com o modelo para o Estúdio.',
     },
     file: {
-      json: (arquivo: string) =>
-        `${arquivo} foi para Downloads. Ele abre de novo aqui, com tudo editável.`,
-      glb: (arquivo: string) => `${arquivo} foi para Downloads: é o modelo que o jogo usa.`,
+      json: 'O arquivo editável foi para Downloads. Você pode abrir de novo aqui.',
+      glb: 'O modelo para o jogo foi para Downloads.',
       glbFailed: 'Não deu para fazer o modelo para o jogo agora.',
       restored: (nome: string) => `"${nome}" voltou como uma criação nova em Minhas criações.`,
       restoreFailed: 'Esse arquivo não abriu. Confira se é um .molda.json.',

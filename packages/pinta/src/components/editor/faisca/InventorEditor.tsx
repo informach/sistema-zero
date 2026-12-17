@@ -45,7 +45,7 @@ import { Traco } from './ConstrutorEscolher'
 import { ConstrutorQuadros } from './ConstrutorQuadros'
 import { camadasDoDesenho, type DesenhoComCamadas, temCamadas } from './camadas'
 import { ExploradorTocador } from './ExploradorQuadros'
-import { FAISCA_ZAPPY_SRC, FaiscaOuvir, OuvirAparelho } from './FaiscaZappy'
+import { FAISCA_ZAPPY_SRC, FaiscaOuvir } from './FaiscaZappy'
 import { CONSTRUTOR_THICKNESS, FAISCA_COLORS, FAISCA_START_COLOR, paintShape } from './faiscaEditor'
 import { PainelAnimar } from './InventorAnimar'
 import type { AlvoDoInventor } from './InventorCamadas'
@@ -1202,11 +1202,8 @@ function InventorTela({
         <p role="status" className="pin-inventor-dica">
           {dica.texto}
         </p>
-        {dica.fixa ? (
-          <FaiscaOuvir texto={dica.texto} compacto />
-        ) : (
-          <OuvirAparelho texto={dica.texto} compacto />
-        )}
+        {/* Os nomes escolhidos pela criança ficam só na tela. */}
+        <FaiscaOuvir texto={dica.fixa ? dica.texto : C.tarefaFala[tarefa]} compacto />
         {apoios.atalhos ? (
           <button
             type="button"

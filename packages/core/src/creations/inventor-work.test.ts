@@ -69,6 +69,7 @@ describe('plano', () => {
         { id: 'b', name: 'B', state: 'fazer', dependsOn: 'a' },
         { id: 'c', name: 'C', state: 'feito', dependsOn: 'a' },
       ]) ?? []
+    if (!plan[1] || !plan[2]) throw new Error('Esperava as três partes do plano')
     expect(inventorPartWaitsFor(plan, plan[1])?.id).toBe('a')
     expect(inventorPartWaitsFor(plan, plan[2])).toBeNull()
     expect(nextInventorPartState('fazer')).toBe('fazendo')
@@ -147,9 +148,15 @@ test('o documento sem trabalho do Inventor fica igual; com ele, só os campos pr
   expect(Object.keys(work)).toEqual(['plan'])
   expect(hasInventorWork({ plan: [] })).toBe(true)
   expect(hasInventorWork({ versions: [] })).toBe(false)
-  expect(withoutInventorWork({ a: 1, plan: [], testLog: [], credits: [], checks: {} })).toEqual({
+  const documento: Record<string, unknown> = {
     a: 1,
-  })
+    plan: [],
+    testLog: [],
+    credits: [],
+    checks: {},
+  }
+  expect(withoutInventorWork(documento)).toEqual({ a: 1 })
+  expect(documento).toHaveProperty('plan')
 })
 
 test('Molda 4: o trabalho do Inventor fica fora da impressão; a marca de contato, dentro', async () => {

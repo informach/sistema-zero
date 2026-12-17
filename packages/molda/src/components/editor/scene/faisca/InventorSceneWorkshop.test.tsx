@@ -4,7 +4,7 @@
  * com proporção, pintar, animar, contato só no corpo (`noContact`), conferências que mudam depois
  * e os painéis (Plano, Registro com o Falar, Arquivo com o apelido, Versões).
  */
-import { afterEach, beforeEach, describe, expect, test } from 'bun:test'
+import { afterEach, beforeEach, describe, expect, spyOn, test } from 'bun:test'
 import { CONSTRUTOR_FORMATO, INVENTOR_FORMATO } from '@sistemazero/core/creations/named-versions'
 import { creatorPedagogicalPresentation } from '@sistemazero/core/creator-tools'
 import { CreatorPresentationProvider } from '@sistemazero/ui/creator-presentation'
@@ -20,7 +20,11 @@ import { createDocumentEditorStore, type EditorStore } from '../../../../state/e
 import { createScenePersistence } from '../../../../state/scenePersistence'
 import { nativeDatabase } from '../../../../testing/nativeDatabase'
 import { sceneViewportProbe } from '../../../../testing/sceneViewportProbe'
-import { type MoldaAppContextValue, MoldaAppProvider } from '../../../appContext'
+import {
+  type MoldaAppContextValue,
+  MoldaAppProvider,
+  type MoldaPlatformListen,
+} from '../../../appContext'
 import { SceneWorkshopHost } from '../SceneWorkshopHost'
 import { FaiscaSceneWorkshop } from './FaiscaSceneWorkshop'
 import { inventorBounds, inventorMedidas } from './inventorScene'
@@ -93,6 +97,7 @@ function mount(adapter: Record<string, unknown> = {}) {
           editor={editor}
           viewportFactory={probe.factory}
           exportGlb={glbFalso as never}
+          listen={adapter.renderPlatformListen as MoldaPlatformListen | undefined}
         />
       </CreatorPresentationProvider>
     </MoldaAppProvider>,
@@ -580,4 +585,54 @@ describe('Molda do Inventor: os painéis', () => {
       f.close()
     }
   })
+})
+
+test('ao escolher uma peça o Zappy orienta a tarefa sem falar o nome da peça', async () => {
+  const falas: string[] = []
+  const f = mount({
+    renderPlatformListen: ({ textos }: { textos: readonly string[] }) => {
+      falas.push(...textos)
+      return null
+    },
+  })
+  try {
+    await waitFor(() => expect(f.probe.ports.length).toBe(1))
+    falas.length = 0
+    escolher(f, 'braço esquerdo')
+    expect(dica()).toContain('braço esquerdo')
+    expect(falas.at(-1)).toBe(c.say.tarefa.montar)
+    expect(falas.join(' ')).not.toContain('braço esquerdo')
+  } finally {
+    f.close()
+  }
+})
+
+test('downloads usam o nome exibido no Arquivo sem enviá-lo à narração', async () => {
+  const falas: string[] = [],
+    arquivos: string[] = []
+  const f = mount({
+    renderPlatformListen: ({ textos }: { textos: readonly string[] }) => {
+      falas.push(...textos)
+      return null
+    },
+  })
+  const click = spyOn(HTMLAnchorElement.prototype, 'click').mockImplementation(function (
+    this: HTMLAnchorElement,
+  ) {
+    arquivos.push(this.download)
+  })
+  try {
+    await waitFor(() => expect(f.probe.ports.length).toBe(1))
+    fireEvent.click(button(c.bar.file))
+    const painel = within(screen.getByRole('dialog', { name: c.panels.arquivo.titulo }))
+    for (const nome of [c.panels.arquivo.baixar, c.panels.arquivo.glb]) {
+      fireEvent.click(painel.getByText(nome, { exact: false, selector: 'button' }))
+    }
+    await waitFor(() => expect(arquivos.length).toBe(2))
+    expect(falas.join(' ')).not.toContain('drone-patrulha')
+    expect(arquivos).toEqual(['drone-patrulha.molda.json', 'drone-patrulha.glb'])
+  } finally {
+    click.mockRestore()
+    f.close()
+  }
 })

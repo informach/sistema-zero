@@ -75,8 +75,8 @@ mapas, peças e aula seguem no comum. Faixa EXATA, nunca `creatorBandLayout`.
   `inventorPartWaitsFor`), Versões (o "por quê", duas lado a lado, critérios só da tela), Registro
   (`renderVoiceInput` do host), Arquivo (autoria pelo `authorNickname`, créditos, `.pinta.json`, PNG
   e o "Trazer de volta" da galeria), Apoios, atalhos ("?") e a Referência (só de vista).
-- **Rodapé**: a dica com o Ouvir. Frase com texto da criança vai com `fixa: false` e usa só a voz do
-  aparelho (`OuvirAparelho`); só as fixas chegam ao `renderPlatformListen`.
+- **Rodapé**: a dica com o Ouvir. Quando a dica tem texto da criança (`fixa: false`), o Zappy
+  lê a orientação da tarefa. Só as frases da plataforma chegam ao `renderPlatformListen`.
 - **Contrato novo** (`core/types.ts`, exportado): `PintaHostAdapter.renderVoiceInput?(props:
   PintaVoiceInputProps)` e `authorNickname?: string | null`.
 - **Frases**: `COPY.inventor`. ⚠️ Gerado: `regionPlayer.generated.ts` regenerado (só entrou o bloco).

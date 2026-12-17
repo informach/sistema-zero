@@ -17,6 +17,7 @@ import {
 } from '@sistemazero/core/creations/pinta-lesson-storage'
 import { canonicalHmacMessage, verifyHmacSignature } from '@sistemazero/core/security'
 import { STUDIO_PROJECT_FORMAT_VERSION } from '@sistemazero/core/studio/project-format'
+import { MOLDA_MAX_READ_VERSION } from '@sistemazero/molda/assets'
 import { createLessonSceneDocument, sceneToJson } from '@sistemazero/molda/scene-document'
 import { createAsset } from '@sistemazero/pinta/assets'
 import {
@@ -558,7 +559,7 @@ test('Molda keeps its native document codec; malformed or future document never 
     ...sceneToJson(
       createLessonSceneDocument({ id: BLOCK, start: { kind: 'empty' }, modelName: 'Casa' }),
     ),
-    formatVersion: 4,
+    formatVersion: MOLDA_MAX_READ_VERSION + 1,
   }
   for (const document of [null, future]) {
     const g = fixture('lesson-molda')
