@@ -191,7 +191,7 @@ export function toActivityAssessmentReview(
   const selected = content.variants.find((item) => item.id === selectedId)
   if (selected?.interactionPolicy?.mode !== 'assessment') return []
   return ActivityAssessmentReviewSchema.parse(
-    selected.steps.flatMap((item) => {
+    selected.steps.flatMap<ActivityAssessmentReview[number]>((item) => {
       if (item.workspace.kind !== 'interactive') return []
       const interaction = item.workspace.interaction
       const skillKey = item.learning?.skillKey ?? null

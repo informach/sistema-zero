@@ -213,7 +213,7 @@ export function comTrabalhoNoPixel<A extends PixelLayeredAsset, K extends ChaveD
   valor: ValorDoTrabalho[K] | undefined,
 ): A {
   if (!FAIXA_NO_PIXEL.liga) return asset
-  const { [chave]: _antigo, ...resto } = asset as A & Record<string, unknown>
+  const { [chave]: _antigo, ...resto } = asset
   return (vazio(valor) ? resto : { ...resto, [chave]: valor }) as A
 }
 

@@ -14,7 +14,7 @@ type Rgb = [number, number, number]
 function hexParaRgb(hex: string): Rgb | null {
   const m = /^#?([0-9a-f]{6})$/i.exec(hex.trim())
   if (!m) return null
-  const n = Number.parseInt(m[1], 16)
+  const n = Number.parseInt(m[1]!, 16)
   return [(n >> 16) & 255, (n >> 8) & 255, n & 255]
 }
 
@@ -42,7 +42,7 @@ function deLinear(v: number): number {
 export function luminancia(hex: string): number {
   const rgb = hexParaRgb(hex)
   if (!rgb) return 0
-  const [r, g, b] = rgb.map(linear)
+  const [r, g, b] = rgb.map(linear) as Rgb
   return 0.2126 * r + 0.7152 * g + 0.0722 * b
 }
 
@@ -88,7 +88,7 @@ export type Daltonismo = keyof typeof MATRIZES
 export function comoDaltonismo(hex: string, tipo: Daltonismo): string {
   const rgb = hexParaRgb(hex)
   if (!rgb) return hex
-  const c = rgb.map(linear)
+  const c = rgb.map(linear) as Rgb
   const m = MATRIZES[tipo]
   return rgbParaHex(
     m.map((linha) => deLinear(linha[0] * c[0] + linha[1] * c[1] + linha[2] * c[2])) as Rgb,
