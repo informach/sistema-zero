@@ -13,6 +13,8 @@ import {
 import { EsperaDaFaixa } from '@sistemazero/member-shell/components/estados/estados-da-faixa'
 import { useRouter } from 'next/navigation'
 import { useCallback, useEffect, useMemo, useState } from 'react'
+import { ehSimuladoDoArquiteto } from '@/components/kids/arquiteto/simulado'
+import { SimuladoDoArquitetoNaTentativa } from '@/components/kids/arquiteto/simulado-tela'
 import { KidsBackButton } from '@/components/kids/back-button'
 import { FinanceAttempt } from '@/components/kids/construtor/financeira'
 import { financeGame } from '@/components/kids/construtor/financeira-progress'
@@ -48,7 +50,7 @@ export function AttemptPlayer({
   level?: number
   from?: string
   viewerId?: string | null
-  /** Os pais permitem gravar a voz (o "Falar" do item c do simulado do Inventor). */
+  /** Os pais permitem gravar a voz (o "Falar" do item c do simulado do Inventor e do Arquiteto). */
   gravarFala?: boolean
 }) {
   const router = useRouter()
@@ -149,6 +151,19 @@ export function AttemptPlayer({
   if (simuladoAberto && ehSimuladoDoInventor(view.content))
     return (
       <SimuladoDoInventorNaTentativa
+        initial={view}
+        api={api}
+        back={activityBackTarget(view.attempt.libraryId, origin).href}
+        pularAbertura={level !== undefined}
+        viewerId={viewerId}
+        gravarFala={gravarFala}
+      />
+    )
+  // O Simulado do Arquiteto: a casca do Arquiteto (o plano da prova, riscar, "Conferi por", duas
+  // voltas e o item c em três partes), nas mesmas condições.
+  if (simuladoAberto && ehSimuladoDoArquiteto(view.content))
+    return (
+      <SimuladoDoArquitetoNaTentativa
         initial={view}
         api={api}
         back={activityBackTarget(view.attempt.libraryId, origin).href}
