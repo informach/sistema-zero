@@ -78,6 +78,17 @@ function serviceWith(rows: readonly ActivityAssessmentDelivery[]) {
 }
 
 describe('assessmentStepFacts', () => {
+  test('preserva a nota zero e a distingue de uma autoavaliação ausente', () => {
+    const facts = assessmentStepFacts(
+      [template(1), template(2)],
+      new Map([
+        ['step-1', answer('b', { selfGrade: 0 })],
+        ['step-2', answer('b')],
+      ]),
+    )
+    expect(facts.map((fact) => fact.response?.selfGrade)).toEqual([0, null])
+  })
+
   test('junta a questão fixada com a última resposta, sem texto livre, e leva o apoio', () => {
     const facts = assessmentStepFacts(
       [template(1), template(2)],
@@ -94,6 +105,7 @@ describe('assessmentStepFacts', () => {
       flagged: null,
       checked: null,
       clockShown: null,
+      selfGrade: null,
       blank: null,
     })
     expect(facts[0]).not.toHaveProperty('stepId')
