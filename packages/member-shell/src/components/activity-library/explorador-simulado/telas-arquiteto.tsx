@@ -1562,10 +1562,10 @@ export function TelaCorrecaoDosItensDoArquiteto({
         }}
       >
         <span style={{ display: 'block', fontSize: 12, fontWeight: 900, color: C.cinza }}>
-          VOCÊ SE DEU
+          {nota === null ? 'SUA NOTA' : 'VOCÊ SE DEU'}
         </span>
         <b data-sua-nota="" style={{ fontFamily: FONTE_BALOO, fontSize: 24 }}>
-          {nota === null ? '—' : String(nota)}
+          {nota === null ? 'Pendente' : String(nota)}
         </b>
       </div>
       <span style={cinza(retrato, 13, 13)}>
