@@ -1329,7 +1329,7 @@
           }
         ]
       ],
-      "ponte": "Uma chapa hexagonal convexa será dividida em triângulos por cortes a partir do mesmo vértice. Quantos triângulos se formam?"
+      "ponte": "Escolha um vértice de uma chapa hexagonal convexa. Corte a chapa ao longo de todas as diagonais que partem desse vértice. Quantos triângulos se formam?"
     },
     {
       "numero": 22,
