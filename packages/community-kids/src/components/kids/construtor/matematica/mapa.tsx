@@ -84,8 +84,11 @@ export function ConstructorMap({
         if (data.type === 'exportDiary' && (band === 'Visionário' || band === 'Realizador')) {
           if (
             typeof data.text !== 'string' ||
-            // O Intermediário do Realizador exporta também o histórico de testes do jogo.
-            data.text.length > (level === 'realizador-intermediario' ? 2_000_000 : 20_000) ||
+            // Os dois níveis com histórico de testes permitem exportar o diário completo.
+            data.text.length >
+              (level === 'realizador-intermediario' || level === 'realizador-avancado'
+                ? 2_000_000
+                : 20_000) ||
             !Number.isInteger(data.game) ||
             data.game < 1 ||
             data.game > (level === 'visionario-intermediario' ? 35 : 25)
