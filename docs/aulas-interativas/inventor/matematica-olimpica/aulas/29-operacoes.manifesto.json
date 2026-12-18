@@ -13,40 +13,178 @@
       "plannedVideo": "Título: Um exemplo para conferir\n\nFala integral e direção visual no roteiro 29-operacoes.roteiro.md, Parte 2."
     },
     {
-      "key": "verificacao",
+      "key": "faca-voce",
       "content": {
-        "kind": "quiz",
-        "passingScore": 100,
-        "questions": [
-          {
-            "id": "q1",
-            "prompt": "Guarde 31 peças em caixas que comportam no máximo 5. Qual é a menor quantidade de caixas para guardar todas?",
-            "choices": [
-              {
-                "id": "a",
-                "label": "11.0"
-              },
-              {
-                "id": "b",
-                "label": "7.0"
-              },
-              {
-                "id": "c",
-                "label": "8.0"
-              },
-              {
-                "id": "d",
-                "label": "9.0"
-              },
-              {
-                "id": "e",
-                "label": "10.0"
+        "kind": "interactive",
+        "title": "Faça você",
+        "instructions": "Agora é a sua vez: faça como no vídeo e depois um caso novo.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "No vídeo: 31 peças, caixas de 5. 6 caixas guardam 30, mas sobra uma: é preciso a caixa 7.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Guarde as 31 peças. Cabem 5 em cada caixa. Toque numa caixa para encher.",
+                "hints": [
+                  "Toque numa caixa vazia: ela enche com 5. A sobra também precisa de caixa."
+                ],
+                "config": {
+                  "mechanic": "aula_con_guardar",
+                  "momento": 1,
+                  "pecas": 31,
+                  "cabe": 5,
+                  "caixas": 8,
+                  "lacunas": [1, 1],
+                  "plano": ["Encher caixas", "Ver a sobra", "Contar caixas"],
+                  "tema": "#3f3fb5",
+                  "previsao": {
+                    "pergunta": "31 peças em caixas de 5: bastam 6 caixas?",
+                    "opcoes": ["Bastam", "Precisa mais"]
+                  },
+                  "porque": {
+                    "pergunta": "Por que 7 caixas?",
+                    "itens": [
+                      "31 ÷ 5 dá 6, então 6 caixas.",
+                      "6 caixas guardam 30; a peça que sobra também precisa de caixa.",
+                      "Porque 5 + 2 = 7."
+                    ]
+                  }
+                },
+                "solution": {
+                  "mechanic": "aula_con_guardar",
+                  "registro": [
+                    {
+                      "certo": 1,
+                      "erros": [
+                        {
+                          "valor": 0,
+                          "fala": "Olhe o montinho: ainda tem peça fora das caixas."
+                        },
+                        {
+                          "valor": 30,
+                          "fala": "30 já estão nas caixas. Quantas ficaram fora?"
+                        },
+                        {
+                          "valor": 6,
+                          "fala": "6 são as caixas cheias. Quantas peças ficaram fora?"
+                        },
+                        {
+                          "valor": 5,
+                          "fala": "5 cabem numa caixa. Quantas ficaram fora?"
+                        }
+                      ],
+                      "outro": "Conte as peças que ficaram no montinho."
+                    },
+                    {
+                      "certo": 7,
+                      "erros": [
+                        {
+                          "valor": 6,
+                          "fala": "A peça que sobrou também precisa de caixa."
+                        },
+                        {
+                          "valor": 8,
+                          "fala": "A 8ª ficou vazia."
+                        },
+                        {
+                          "valor": 31,
+                          "fala": "31 são as peças, não as caixas."
+                        }
+                      ],
+                      "outro": "Conte as caixas que têm peças."
+                    }
+                  ],
+                  "explanation": "Isso! 6 caixas guardam 30. A peça que sobrou precisa da caixa 7.",
+                  "previsao": 1,
+                  "porque": {
+                    "certo": 1,
+                    "falas": [
+                      "6 caixas deixam 1 peça fora.",
+                      "Isso! 6 caixas guardam 30. A peça que sobrou precisa da caixa 7.",
+                      "Esse 2 não vem do problema."
+                    ]
+                  }
+                }
               }
-            ],
-            "correctChoiceIds": ["b"],
-            "explanation": "6 caixas guardam 30, mas sobra uma peça. É necessária a caixa 7."
-          }
-        ]
+            },
+            {
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "No vídeo: 6 caixas guardavam 30 e sobrava uma peça. A sobra também precisou de caixa.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Agora são 47 peças e cabem 6 em cada caixa. Guarde todas.",
+                "hints": ["Encha caixas até não caber mais uma cheia. E as peças que sobram?"],
+                "config": {
+                  "mechanic": "aula_con_guardar",
+                  "momento": 2,
+                  "pecas": 47,
+                  "cabe": 6,
+                  "caixas": 9,
+                  "lacunas": [1],
+                  "plano": ["Encher caixas", "Ver a sobra", "Contar caixas"],
+                  "tema": "#3f3fb5",
+                  "previsao": {
+                    "pergunta": "47 em caixas de 6: vai sobrar peça depois das caixas cheias?",
+                    "opcoes": ["Sobra", "Fica certinho"]
+                  },
+                  "porque": {
+                    "pergunta": "Por que 8, e não 7?",
+                    "itens": [
+                      "7 caixas guardam 42; as 5 peças que sobram pedem a 8ª.",
+                      "Porque sobram 5 caixas.",
+                      "Porque 6 + 2 = 8."
+                    ]
+                  }
+                },
+                "solution": {
+                  "mechanic": "aula_con_guardar",
+                  "registro": [
+                    {
+                      "certo": 8,
+                      "erros": [
+                        {
+                          "valor": 7,
+                          "fala": "Sobraram 5 peças fora. Elas também precisam de caixa."
+                        },
+                        {
+                          "valor": 5,
+                          "fala": "5 são as peças que sobram, não as caixas."
+                        },
+                        {
+                          "valor": 9,
+                          "fala": "A 9ª ficaria vazia."
+                        },
+                        {
+                          "valor": 47,
+                          "fala": "47 são as peças, não as caixas."
+                        }
+                      ],
+                      "outro": "Conte as caixas cheias. E as peças que sobram?"
+                    }
+                  ],
+                  "explanation": "Isso! 7 caixas guardam 42. As 5 que sobram precisam da caixa 8.",
+                  "previsao": 0,
+                  "porque": {
+                    "certo": 0,
+                    "falas": [
+                      "Isso! 7 caixas guardam 42. As 5 que sobram precisam da caixa 8.",
+                      "5 são as peças que sobram, não as caixas.",
+                      "Esse 2 não vem do problema: veja as peças fora."
+                    ]
+                  }
+                }
+              }
+            }
+          ]
+        }
       }
     }
   ],
@@ -80,18 +218,19 @@
       }
     },
     {
-      "key": "revisao",
-      "title": "Uma resposta para conferir",
-      "objective": "Aplicar a ideia num caso novo.",
-      "intent": "explanation",
-      "blockKeys": ["verificacao"],
+      "key": "faca-voce",
+      "title": "Faça você",
+      "objective": "Aplicar e justificar a relação apresentada no complemento.",
+      "intent": "application",
+      "blockKeys": ["faca-voce"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
       "completion": {
         "version": 1,
-        "blockIds": []
+        "blockIds": ["faca-voce"]
       }
     }
-  ]
+  ],
+  "retireBlockKeys": ["verificacao"]
 }

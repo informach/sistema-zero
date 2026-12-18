@@ -11,6 +11,7 @@ import { isLearningManifest } from '../../../packages/core/src/learning'
 import { comFacaVoceConstrutor } from '../../aulas-interativas/matematica-olimpica/producao/faca-voce-construtor'
 import { comFacaVoceExplorador } from '../../aulas-interativas/matematica-olimpica/producao/faca-voce-explorador'
 import { comFacaVoce } from '../../aulas-interativas/matematica-olimpica/producao/faca-voce-faisca'
+import { comFacaVoceInventor } from '../../aulas-interativas/matematica-olimpica/producao/faca-voce-inventor'
 
 const root = resolve(import.meta.dir, '../../..')
 const common = resolve(root, 'docs/aulas-interativas/matematica-olimpica')
@@ -234,6 +235,24 @@ test('construtor: cada aula tem o "Faça você" do catálogo, no lugar certo, e 
     const chaves = manifesto.sections.map((s: { key: string }) => s.key)
     // Aulas 1–15: antes do vídeo 7 (o erro comum, que fecha a aula). Aulas 16–25: depois do vídeo 2.
     if (numero <= 15) expect(chaves.slice(-2)).toEqual(['faca-voce', 'conferir'])
+    else expect(chaves).toEqual(['ideia', 'aplicar', 'faca-voce'])
+  }
+})
+
+test('inventor: cada aula tem o "Faça você" do catálogo, no lugar certo, e nenhuma pergunta de múltipla escolha', () => {
+  const dir = resolve(root, 'docs/aulas-interativas/inventor/matematica-olimpica/aulas')
+  const nomes = readdirSync(dir).filter((nome) => nome.endsWith('.manifesto.json'))
+  expect(nomes).toHaveLength(32)
+  for (const nome of nomes) {
+    const numero = Number(nome.slice(0, 2))
+    const manifesto = read(resolve(dir, nome))
+    expect(comFacaVoceInventor(manifesto, numero)).toEqual(manifesto)
+    expect(
+      manifesto.blocks.some((b: { content?: { kind?: string } }) => b.content?.kind === 'quiz'),
+    ).toBe(false)
+    const chaves = manifesto.sections.map((s: { key: string }) => s.key)
+    // Aulas 1–18: antes do vídeo 7 (o erro comum, que fecha a aula). Aulas 19–32: depois do vídeo 2.
+    if (numero <= 18) expect(chaves.slice(-2)).toEqual(['faca-voce', 'conferir'])
     else expect(chaves).toEqual(['ideia', 'aplicar', 'faca-voce'])
   }
 })

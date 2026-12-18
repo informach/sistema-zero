@@ -13,40 +13,170 @@
       "plannedVideo": "Título: Um exemplo para conferir\n\nFala integral e direção visual no roteiro 31-calendario.roteiro.md, Parte 2."
     },
     {
-      "key": "verificacao",
+      "key": "faca-voce",
       "content": {
-        "kind": "quiz",
-        "passingScore": 100,
-        "questions": [
-          {
-            "id": "q1",
-            "prompt": "Um evento começa às 9h45 e dura 90 minutos. Em quantos minutos passa das 10h?",
-            "choices": [
-              {
-                "id": "a",
-                "label": "76.0"
-              },
-              {
-                "id": "b",
-                "label": "77.0"
-              },
-              {
-                "id": "c",
-                "label": "78.0"
-              },
-              {
-                "id": "d",
-                "label": "79.0"
-              },
-              {
-                "id": "e",
-                "label": "75.0"
+        "kind": "interactive",
+        "title": "Faça você",
+        "instructions": "Agora é a sua vez: faça como no vídeo e depois um caso novo.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "No vídeo: começa às 9h45 e dura 90 minutos. Faltam 15 para as dez. 90 menos 15: 75.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "O evento começa às 9h45 e dura 90 minutos. Em quantos minutos passa das 10h? Ande até as 10h.",
+                "hints": ["Ande até a linha das 10h.", "Quanto andou até ela?"],
+                "config": {
+                  "mechanic": "aula_con_tempo",
+                  "momento": 1,
+                  "inicio": 585,
+                  "passo": 15,
+                  "blocos": 6,
+                  "marco": 600,
+                  "nome": "evento",
+                  "lacunas": [
+                    {
+                      "caixas": 2,
+                      "max": 2
+                    },
+                    {
+                      "caixas": 2,
+                      "max": 2
+                    }
+                  ],
+                  "plano": ["Até as 10h", "O que passa das 10h"],
+                  "tema": "#3f3fb5",
+                  "previsao": {
+                    "pergunta": "O evento passa das 10h por mais ou menos de 1 hora?",
+                    "opcoes": ["Mais de 1 hora", "Menos"]
+                  },
+                  "porque": {
+                    "pergunta": "Por que 75?",
+                    "itens": [
+                      "Dos 90 minutos, 15 ficam antes das 10h: 90 − 15.",
+                      "Porque 9h45 + 90 = 10h75.",
+                      "Porque 90 − 45 = 45."
+                    ]
+                  }
+                },
+                "solution": {
+                  "mechanic": "aula_con_tempo",
+                  "registro": [
+                    {
+                      "certo": 15,
+                      "erros": [
+                        {
+                          "valor": 45,
+                          "fala": "45 é o minuto do começo. Conte de 9h45 até 10h."
+                        }
+                      ],
+                      "outro": "Conte os minutos do pedaço amarelo, até a linha das 10h."
+                    },
+                    {
+                      "certo": 75,
+                      "erros": [
+                        {
+                          "valor": 90,
+                          "fala": "90 é o evento todo."
+                        },
+                        {
+                          "valor": 15,
+                          "fala": "15 é antes das 10h."
+                        }
+                      ],
+                      "outro": "Conte só os pedaços depois da linha das 10h."
+                    }
+                  ],
+                  "explanation": "Isso! 15 minutos até as 10h. Depois das 10h: 90 − 15 = 75 minutos.",
+                  "previsao": 0,
+                  "porque": {
+                    "certo": 0,
+                    "falas": [
+                      "Isso! 15 minutos até as 10h. Depois das 10h: 90 − 15 = 75 minutos.",
+                      "Uma hora tem 60 minutos: não existe 10h75.",
+                      "45 são os minutos depois das 9h. Antes das 10h faltam 15."
+                    ]
+                  }
+                }
               }
-            ],
-            "correctChoiceIds": ["e"],
-            "explanation": "Faltam 15 minutos para as dez. Restam 90−15=75 minutos."
-          }
-        ]
+            },
+            {
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "No vídeo: faltam 15 minutos para as dez. Depois, 90 menos 15.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "O filme começa às 14h50 e dura 100 minutos. Em quantos minutos passa das 15h?",
+                "hints": ["Primeiro até as 15h.", "Depois conte o que passa das 15h."],
+                "config": {
+                  "mechanic": "aula_con_tempo",
+                  "momento": 2,
+                  "inicio": 890,
+                  "passo": 10,
+                  "blocos": 10,
+                  "marco": 900,
+                  "nome": "filme",
+                  "lacunas": [
+                    {
+                      "caixas": 2,
+                      "max": 3
+                    }
+                  ],
+                  "plano": ["Até as 15h", "O que passa das 15h"],
+                  "tema": "#3f3fb5",
+                  "previsao": {
+                    "pergunta": "O filme passa das 15h por mais de 1 hora?",
+                    "opcoes": ["Mais", "Menos"]
+                  },
+                  "porque": {
+                    "pergunta": "Por que 90?",
+                    "itens": [
+                      "Porque 100 − 50 = 50.",
+                      "10 minutos ficam antes das 15h: 100 − 10.",
+                      "Porque o filme dura 100."
+                    ]
+                  }
+                },
+                "solution": {
+                  "mechanic": "aula_con_tempo",
+                  "registro": [
+                    {
+                      "certo": 90,
+                      "erros": [
+                        {
+                          "valor": 100,
+                          "fala": "100 é o filme todo."
+                        },
+                        {
+                          "valor": 10,
+                          "fala": "10 é antes das 15h."
+                        }
+                      ],
+                      "outro": "Conte só os pedaços depois da linha das 15h."
+                    }
+                  ],
+                  "explanation": "Isso! 10 minutos até as 15h. Depois: 100 − 10 = 90 minutos.",
+                  "previsao": 0,
+                  "porque": {
+                    "certo": 1,
+                    "falas": [
+                      "50 são os minutos do relógio às 14h50. Antes das 15h faltam 10.",
+                      "Isso! 10 minutos até as 15h. Depois: 100 − 10 = 90 minutos.",
+                      "100 é o filme todo; a pergunta é o que passa das 15h."
+                    ]
+                  }
+                }
+              }
+            }
+          ]
+        }
       }
     }
   ],
@@ -80,18 +210,19 @@
       }
     },
     {
-      "key": "revisao",
-      "title": "Uma resposta para conferir",
-      "objective": "Aplicar a ideia num caso novo.",
-      "intent": "explanation",
-      "blockKeys": ["verificacao"],
+      "key": "faca-voce",
+      "title": "Faça você",
+      "objective": "Aplicar e justificar a relação apresentada no complemento.",
+      "intent": "application",
+      "blockKeys": ["faca-voce"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
       "completion": {
         "version": 1,
-        "blockIds": []
+        "blockIds": ["faca-voce"]
       }
     }
-  ]
+  ],
+  "retireBlockKeys": ["verificacao"]
 }

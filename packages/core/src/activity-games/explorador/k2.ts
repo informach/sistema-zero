@@ -495,10 +495,11 @@ const giros = defineExplorador(
  * tirar, tirar diminui), `contorno` (a borda fica vermelha: contou o contorno). `diminui` (solução)
  * é a fala de qualquer sobra maior que a área toda.
  *
- * Ponto de extensão (o Inventor vai pedir o contorno, o perímetro): uma conta nova entra em
- * `AREA_CONTAS`, com o seu número certo em `areaCerto`, o seu passo em `AREA_ETAPA` e as suas
- * marcas em `areaMarca`; um campo opcional na config, desligado por padrão, a acrescenta à lista
- * em `areaContas`. O resto (a ordem das lacunas, a conferência, os passos) já percorre a lista.
+ * O contorno do Inventor (I12, “Área e contorno”): com `contorno: true` (desligado por padrão: o
+ * Construtor não o usa), a borda da figura fica pintada e um contador mostra o contorno, antes e
+ * depois de tirar o pedaço (`areaContorno`; tirar um canto não muda o contorno, a borda só muda de
+ * lugar). Não é uma lacuna: a criança não digita o contorno, só o vê; o registro continua o mesmo.
+ * O número do contorno digitado como área acende a borda (`contorno`), como no Construtor.
  */
 export const AREA_CONTAS = ['total', 'sobra'] as const
 export type AreaConta = (typeof AREA_CONTAS)[number]
@@ -515,6 +516,8 @@ const areaConfig = z
     /** O que cada lacuna do registro pergunta, na ordem (a `sobra` fecha). */
     contas: z.array(z.enum(AREA_CONTAS)).min(1).max(4).refine(xunique).readonly(),
     registro: algarismos,
+    /** Inventor: a borda pintada e o contador do contorno (desligado por padrão). */
+    contorno: z.literal(true).optional(),
     card: card.optional(),
     ...KIT_CONFIG,
   })
@@ -542,7 +545,7 @@ const areaSolution = z
   .readonly()
 type AreaConfig = z.infer<typeof areaConfig>
 
-/** As lacunas do registro, na ordem (aqui entra a conta opcional do Inventor, quando houver). */
+/** As lacunas do registro, na ordem. */
 export const areaContas = (config: Pick<AreaConfig, 'contas'>): readonly AreaConta[] =>
   config.contas
 /** A área do retângulo todo, a do pedaço, a que sobra e o contorno do retângulo. */
@@ -550,6 +553,48 @@ export function areaMedidas(config: Pick<AreaConfig, 'colunas' | 'linhas' | 'ped
   const total = config.colunas * config.linhas
   const pedaco = config.pedaco.w * config.pedaco.h
   return { total, pedaco, sobra: total - pedaco, contorno: 2 * (config.colunas + config.linhas) }
+}
+/** O quadradinho (coluna, linha) é do pedaço. */
+const noPedaco = (pedaco: AreaConfig['pedaco'], c: number, l: number) =>
+  c >= pedaco.x && c < pedaco.x + pedaco.w && l >= pedaco.y && l < pedaco.y + pedaco.h
+/**
+ * Os lados de quadradinho da borda da figura, cada um de (x1, y1) a (x2, y2) em quadradinhos: o
+ * retângulo todo ou, depois de tirar, o que sobra (a borda contorna o buraco). Quantos são = o
+ * contorno; a tela os desenha.
+ */
+export function areaBorda(
+  config: Pick<AreaConfig, 'colunas' | 'linhas' | 'pedaco'>,
+  tirou: boolean,
+): readonly (readonly [number, number, number, number])[] {
+  const dentro = (c: number, l: number) =>
+    c >= 0 &&
+    l >= 0 &&
+    c < config.colunas &&
+    l < config.linhas &&
+    !(tirou && noPedaco(config.pedaco, c, l))
+  const lados: (readonly [number, number, number, number])[] = []
+  for (let l = 0; l < config.linhas; l++)
+    for (let c = 0; c < config.colunas; c++) {
+      if (!dentro(c, l)) continue
+      if (!dentro(c, l - 1)) lados.push([c, l, c + 1, l])
+      if (!dentro(c, l + 1)) lados.push([c, l + 1, c + 1, l + 1])
+      if (!dentro(c - 1, l)) lados.push([c, l, c, l + 1])
+      if (!dentro(c + 1, l)) lados.push([c + 1, l, c + 1, l + 1])
+    }
+  return lados
+}
+/** O contorno da figura, antes ou depois de tirar o pedaço (o do Inventor, `contorno: true`). */
+export const areaContorno = (
+  config: Pick<AreaConfig, 'colunas' | 'linhas' | 'pedaco'>,
+  tirou: boolean,
+) => areaBorda(config, tirou).length
+/** A fala de quando o pedaço sai e falta o que sobra (com o contorno, ela o mostra). */
+export function areaFalaTirou(config: AreaConfig): string {
+  const { total, pedaco, contorno } = areaMedidas(config)
+  if (!config.contorno || !areaContas(config).includes('total'))
+    return 'O pedaço saiu. Quantos quadradinhos sobram?'
+  const depois = areaContorno(config, true)
+  return `O pedaço saiu. Olhe o contorno: ${depois === contorno ? 'ainda' : 'agora'} ${depois}. E a área: ${total} − ${pedaco} dá quanto?`
 }
 /** O número certo de cada conta. */
 function areaCerto(config: AreaConfig, conta: AreaConta): number {
@@ -562,7 +607,8 @@ const AREA_ETAPA: Readonly<Record<AreaConta, number>> = { total: 1, sobra: 3 }
 function areaMarca(config: AreaConfig, conta: AreaConta, valor: number | null | undefined) {
   if (conta === 'total' || valor == null) return 'linhas'
   const { total, contorno } = areaMedidas(config)
-  if (valor === contorno) return 'contorno'
+  if (valor === contorno || (config.contorno && valor === areaContorno(config, true)))
+    return 'contorno'
   if (valor >= total) return 'buraco'
   return areaContas(config).includes('total') ? 'buraco' : 'linhas'
 }
@@ -653,7 +699,7 @@ const area = defineExplorador(
           jogo = xnotYet(
             conta === 'total'
               ? `Quantos quadradinhos tem o retângulo todo, de ${config.linhas} por ${config.colunas}?`
-              : 'O pedaço saiu. Quantos quadradinhos sobram?',
+              : areaFalaTirou(config),
             texto,
             [etapa],
           )

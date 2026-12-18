@@ -32,6 +32,7 @@ import { FiguraPlano } from '@sistemazero/member-shell/components/activity-libra
 import { ZappyStill } from '@sistemazero/member-shell/components/lesson-ui/mascot'
 import { ZappyOuvirButton } from '@sistemazero/member-shell/components/zappy-ouvir-button'
 import {
+  Anchor,
   ArrowLeft,
   ArrowLeftRight,
   ArrowRight,
@@ -49,12 +50,16 @@ import {
   CalendarRange,
   Camera,
   ChartBar,
+  ChartBarBig,
   ChartColumn,
   ChartNoAxesColumn,
   ChartPie,
   Clock3,
+  Clock4,
+  Cog,
   Coins,
   Columns2,
+  Dice5,
   Divide,
   EyeOff,
   Factory,
@@ -63,6 +68,7 @@ import {
   Frame,
   Gem,
   GlassWater,
+  Grid2x2,
   Grid3x3,
   Group,
   Hand,
@@ -109,10 +115,12 @@ import {
   TrainFront,
   TramFront,
   TrendingUp,
+  Triangle,
   Trophy,
   Users,
   Vault,
   View,
+  Vote,
   Waypoints,
   Weight,
 } from 'lucide-react'
@@ -297,6 +305,16 @@ export const MECANICA_ICONE: Readonly<Record<FaiscaGameMechanic, LucideIcon>> = 
   aula_con_tempo: CalendarClock,
   aula_con_retangulos: Frame,
   aula_con_diagonais: Hexagon,
+  aula_inv_restos: Clock4,
+  aula_inv_paridade: Dice5,
+  aula_inv_sinais: Footprints,
+  aula_inv_barras: ChartBarBig,
+  aula_inv_malha: Grid2x2,
+  aula_inv_piramide: Triangle,
+  aula_inv_urna: Vote,
+  aula_inv_invariante: Anchor,
+  aula_inv_magico: LayoutGrid,
+  aula_inv_maquina: Cog,
 }
 
 /** A mecânica, quando TODAS as etapas da variante são rodadas de jogo da Faísca; senão `null`. */

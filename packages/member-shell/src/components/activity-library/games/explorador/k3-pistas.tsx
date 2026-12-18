@@ -36,6 +36,8 @@ import { useX3Arrasto } from './x3-comum'
  *
  * Momento 2: a fábrica (forma × pintura, “Fazer cartão”) e a tabela de tentativas com ✓ ou ✗ e o
  * porquê de cada cartão, que fica visível. Com um contraexemplo, “Precisa ser triângulo?” Sim / Não.
+ * Com a resposta por razão do Inventor (`respostaPorRazao`, aula 17), não há Sim / Não: o
+ * contraexemplo fecha o brinquedo e a resposta vem pelos cartões do “Por quê?” do kit.
  */
 
 type Props = ExploradorGameProps<'aula_con_pistas'>
@@ -642,7 +644,7 @@ function Momento2({
     decide({ ...base, cartoes: [...play.cartoes, { forma, pintura }] })
   }
   function responder(resposta: 'sim' | 'nao') {
-    if (parado || !temContra) return
+    if (parado || !temContra || config.respostaPorRazao) return
     decide({ ...base, resposta })
   }
 
@@ -797,7 +799,7 @@ function Momento2({
         Fazer cartão
       </button>
 
-      {temContra ? (
+      {temContra && !config.respostaPorRazao ? (
         <div
           className="flex items-center"
           style={{
