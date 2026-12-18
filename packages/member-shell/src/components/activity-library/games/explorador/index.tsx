@@ -16,6 +16,11 @@ import { I2_FIGURAS, I2_JOGOS } from './i2-jogos'
 import { I3_FIGURAS, I3_JOGOS } from './i3-jogos'
 import { I4_FIGURAS, I4_JOGOS } from './i4-jogos'
 import { I5_FIGURAS, I5_JOGOS } from './i5-jogos'
+import { K1_FIGURAS, K1_JOGOS } from './k1-jogos'
+import { K2_FIGURAS, K2_JOGOS } from './k2-jogos'
+import { K3_FIGURAS, K3_JOGOS } from './k3-jogos'
+import { K4_FIGURAS, K4_JOGOS } from './k4-jogos'
+import { K5_FIGURAS, K5_JOGOS } from './k5-jogos'
 import { M1_FIGURAS, M1_JOGOS } from './m1-jogos'
 import { M2_FIGURAS, M2_JOGOS } from './m2-jogos'
 import { M3_FIGURAS, M3_JOGOS } from './m3-jogos'
@@ -66,6 +71,11 @@ const JOGOS: ExploradorJogos = {
   ...X2_JOGOS,
   ...X3_JOGOS,
   ...X4_JOGOS,
+  ...K1_JOGOS,
+  ...K2_JOGOS,
+  ...K3_JOGOS,
+  ...K4_JOGOS,
+  ...K5_JOGOS,
 }
 const FIGURAS: ExploradorFiguras = {
   ...M1_FIGURAS,
@@ -90,6 +100,11 @@ const FIGURAS: ExploradorFiguras = {
   ...X2_FIGURAS,
   ...X3_FIGURAS,
   ...X4_FIGURAS,
+  ...K1_FIGURAS,
+  ...K2_FIGURAS,
+  ...K3_FIGURAS,
+  ...K4_FIGURAS,
+  ...K5_FIGURAS,
 }
 
 type AnyView = (props: Common & { config: FaiscaGameConfig; play: FaiscaGamePlay }) => ReactNode

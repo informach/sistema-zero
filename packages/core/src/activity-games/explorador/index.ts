@@ -7,6 +7,11 @@ import { I2_CONFIGS, I2_LOGICA, I2_MECHANICS, I2_PLAYS, I2_SOLUTIONS } from './i
 import { I3_CONFIGS, I3_LOGICA, I3_MECHANICS, I3_PLAYS, I3_SOLUTIONS } from './i3'
 import { I4_CONFIGS, I4_LOGICA, I4_MECHANICS, I4_PLAYS, I4_SOLUTIONS } from './i4'
 import { I5_CONFIGS, I5_LOGICA, I5_MECHANICS, I5_PLAYS, I5_SOLUTIONS } from './i5'
+import { K1_CONFIGS, K1_LOGICA, K1_MECHANICS, K1_PLAYS, K1_SOLUTIONS } from './k1'
+import { K2_CONFIGS, K2_LOGICA, K2_MECHANICS, K2_PLAYS, K2_SOLUTIONS } from './k2'
+import { K3_CONFIGS, K3_LOGICA, K3_MECHANICS, K3_PLAYS, K3_SOLUTIONS } from './k3'
+import { K4_CONFIGS, K4_LOGICA, K4_MECHANICS, K4_PLAYS, K4_SOLUTIONS } from './k4'
+import { K5_CONFIGS, K5_LOGICA, K5_MECHANICS, K5_PLAYS, K5_SOLUTIONS } from './k5'
 import { M1_CONFIGS, M1_LOGICA, M1_MECHANICS, M1_PLAYS, M1_SOLUTIONS } from './m1'
 import { M2_CONFIGS, M2_LOGICA, M2_MECHANICS, M2_PLAYS, M2_SOLUTIONS } from './m2'
 import { M3_CONFIGS, M3_LOGICA, M3_MECHANICS, M3_PLAYS, M3_SOLUTIONS } from './m3'
@@ -23,7 +28,7 @@ import { X3_CONFIGS, X3_LOGICA, X3_MECHANICS, X3_PLAYS, X3_SOLUTIONS } from './x
 import { X4_CONFIGS, X4_LOGICA, X4_MECHANICS, X4_PLAYS, X4_SOLUTIONS } from './x4'
 
 /**
- * As mecânicas do Explorador (Básico `m1…m5`, Intermediário `i1…i5`, Avançado `v1…v5`) as experiências das aulas da Faísca (`a1…a3`) e as das aulas do Explorador (`x1…x4`), juntas. `../schemas` espalha estas listas nas uniões do motor;
+ * As mecânicas do Explorador (Básico `m1…m5`, Intermediário `i1…i5`, Avançado `v1…v5`) as experiências das aulas da Faísca (`a1…a3`) as das aulas do Explorador (`x1…x4`) e as das aulas do Construtor (`k1…k5`), juntas. `../schemas` espalha estas listas nas uniões do motor;
  * `../evaluate`, `../decides` e as funções de estado chamam a lógica por nome.
  */
 export const EXPLORADOR_MECHANICS = [
@@ -49,6 +54,11 @@ export const EXPLORADOR_MECHANICS = [
   ...X2_MECHANICS,
   ...X3_MECHANICS,
   ...X4_MECHANICS,
+  ...K1_MECHANICS,
+  ...K2_MECHANICS,
+  ...K3_MECHANICS,
+  ...K4_MECHANICS,
+  ...K5_MECHANICS,
 ] as const
 export type ExploradorMechanic = (typeof EXPLORADOR_MECHANICS)[number]
 
@@ -75,6 +85,11 @@ export const EXPLORADOR_CONFIGS = [
   ...X2_CONFIGS,
   ...X3_CONFIGS,
   ...X4_CONFIGS,
+  ...K1_CONFIGS,
+  ...K2_CONFIGS,
+  ...K3_CONFIGS,
+  ...K4_CONFIGS,
+  ...K5_CONFIGS,
 ] as const
 export const EXPLORADOR_PLAYS = [
   ...M1_PLAYS,
@@ -99,6 +114,11 @@ export const EXPLORADOR_PLAYS = [
   ...X2_PLAYS,
   ...X3_PLAYS,
   ...X4_PLAYS,
+  ...K1_PLAYS,
+  ...K2_PLAYS,
+  ...K3_PLAYS,
+  ...K4_PLAYS,
+  ...K5_PLAYS,
 ] as const
 export const EXPLORADOR_SOLUTIONS = [
   ...M1_SOLUTIONS,
@@ -123,6 +143,11 @@ export const EXPLORADOR_SOLUTIONS = [
   ...X2_SOLUTIONS,
   ...X3_SOLUTIONS,
   ...X4_SOLUTIONS,
+  ...K1_SOLUTIONS,
+  ...K2_SOLUTIONS,
+  ...K3_SOLUTIONS,
+  ...K4_SOLUTIONS,
+  ...K5_SOLUTIONS,
 ] as const
 
 /** A lógica de cada mecânica, pelo nome (tipada larga: quem chama já separou a mecânica). */
@@ -151,6 +176,11 @@ export const EXPLORADOR_LOGICA: Readonly<
   ...X2_LOGICA,
   ...X3_LOGICA,
   ...X4_LOGICA,
+  ...K1_LOGICA,
+  ...K2_LOGICA,
+  ...K3_LOGICA,
+  ...K4_LOGICA,
+  ...K5_LOGICA,
 }
 
 export function isExploradorMechanic(mechanic: string): mechanic is ExploradorMechanic {
@@ -177,7 +207,19 @@ export function isAulaFaiscaMechanic(mechanic: string): boolean {
   return mechanic.startsWith('aula_') && !isAulaExploradorMechanic(mechanic)
 }
 
-/** As mecânicas das experiências das aulas do Explorador (`x1…x4`): algarismos, como na biblioteca. */
+/**
+ * As mecânicas das experiências das aulas do Explorador (`x1…x4`), do Construtor (`k1…k5`) e do
+ * Inventor: algarismos, como na biblioteca.
+ */
 export function isAulaExploradorMechanic(mechanic: string): boolean {
-  return mechanic.startsWith('aula_exp_')
+  return (
+    mechanic.startsWith('aula_exp_') ||
+    mechanic.startsWith('aula_con_') ||
+    mechanic.startsWith('aula_inv_')
+  )
+}
+
+/** As mecânicas das experiências das aulas do Construtor (`k1…k5`). */
+export function isAulaConstrutorMechanic(mechanic: string): boolean {
+  return mechanic.startsWith('aula_con_')
 }
