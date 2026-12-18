@@ -2297,7 +2297,7 @@
           }
         ]
       ],
-      "ponte": "Sem saber os horários escolhidos, quantas reservas garantem que ao menos três caiam no mesmo dos cinco turnos?"
+      "ponte": "Qual é o menor número de reservas que garante pelo menos três no mesmo turno, seja qual for a distribuição entre os cinco turnos?"
     },
     {
       "numero": 18,
@@ -2775,7 +2775,7 @@
           }
         ]
       ],
-      "ponte": "Três equipes identificadas dividem quatro sensores idênticos. Uma equipe pode ficar sem sensor. Quantas distribuições existem?"
+      "ponte": "Três equipes identificadas dividem quatro sensores idênticos. É permitido que uma ou duas equipes não recebam sensores. Quantas distribuições existem?"
     },
     {
       "numero": 22,
@@ -3144,7 +3144,7 @@
           }
         ]
       ],
-      "ponte": "Uma trilha liga (−2, 1) a (4, 9). Quanto se economiza seguindo em linha reta em vez de percorrer os dois eixos?"
+      "ponte": "Uma trilha liga (−2, 1) a (4, 9). Quanto se economiza em linha reta, comparando com o caminho que vai primeiro na horizontal até (4, 1) e depois na vertical?"
     },
     {
       "numero": 25,

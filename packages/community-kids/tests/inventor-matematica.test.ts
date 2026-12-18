@@ -728,3 +728,27 @@ for (const [level, name, total] of [
     }
   })
 }
+
+test('Visionário Intermediário mantém uma decisão e três argumentos distintos em cada missão da dupla', async () => {
+  const source = await readFile(
+    resolve(import.meta.dirname, '../public/mat-construtor/visionario-intermediario/mapa.js'),
+    'utf8',
+  )
+  const missions = runInNewContext(
+    `${source}
+    games.map((g, i) => [g[4], bridges[i], reasons[i]])`,
+    { document: { getElementById: () => ({}) } },
+  ) as [string, [string, string, string, string], string[]][]
+  expect(missions).toHaveLength(35)
+  for (const [prompt, [question, correct, other, explanation], reasons] of missions) {
+    expect(question).toBe(prompt)
+    expect(correct).not.toBe(other)
+    expect(reasons[0]).toBe(explanation)
+    expect(reasons).toHaveLength(3)
+    expect(new Set(reasons).size).toBe(3)
+    expect(reasons.every((reason) => reason.trim().length > 0)).toBe(true)
+  }
+  expect(missions[16]?.[0]).toContain('menor número')
+  expect(missions[20]?.[0]).toContain('uma ou duas equipes')
+  expect(missions[23]?.[0]).toContain('até (4, 1)')
+})
