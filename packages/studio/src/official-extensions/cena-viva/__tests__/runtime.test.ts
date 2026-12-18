@@ -192,6 +192,24 @@ describe('motor da Cena Viva', () => {
     expect(cenaVivaRuntime.includes('THREE.')).toBe(false)
   })
 
+  test('altura na mesa é independente do chão e Voltar também pousa', () => {
+    const code = scene(
+      script(
+        'comecar',
+        'pronta:gato',
+        '',
+        'eu.andar("subir", 2); eu.andar("cima", 1); eu.andar("descer", 1); eu.voltar();',
+      ),
+    )
+    const api = boot(code.replace('"2d"', '"3d"'))
+    advance(360)
+    expect(api.estado().personagens[0]).toMatchObject({ altura: 2, linha: 2, coluna: 1 })
+    advance(720)
+    expect(api.estado().personagens[0]).toMatchObject({ altura: 1, linha: 1, coluna: 1 })
+    advance(1500)
+    expect(api.estado().personagens[0]).toMatchObject({ altura: 0, linha: 2, coluna: 1 })
+  })
+
   test('começa sozinho e anda casa a casa, um passo de cada vez', () => {
     const api = boot(
       scene(script('comecar', 'pronta:gato', '', 'eu.andar("direita", 3); eu.andar("cima", 1);')),

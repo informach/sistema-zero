@@ -697,6 +697,26 @@ describe('Cena Viva: observações concretas no HUD compartilhado', () => {
       expect(h.api.estado().condicao).toBeNull()
     })
 
+  for (const kind of ['2d', '3d'] as const)
+    test(`${kind}: Faísca vê só o placar, e o Se continua funcionando`, () => {
+      const h = harness(
+        [
+          on('tocar', (eu) => {
+            eu.iniciarEstrelas(2)
+            eu.se('estrelas-2', () => eu.cara('feliz'))
+          }),
+        ],
+        kind,
+      )
+      Object.assign(h.win, { __szCenaVivaJeito: 'faisca' })
+      attachHud(h, kind)
+      h.api.tocar(CAT)
+      h.advance(1800)
+      expect(face(h.api)).toBe('feliz')
+      expect(document.querySelector('[aria-label="Placar: 2 de 3 estrelas"]') !== null).toBe(true)
+      expect(document.querySelector('[data-sz-cena-observation]') === null).toBe(true)
+    })
+
   test('limite mostra aviso no palco, e reiniciar o limpa', () => {
     const h = harness([on('comecar', (eu) => eu.repetirAte('luz-apagada', () => {}))])
     attachHud(h, '2d')

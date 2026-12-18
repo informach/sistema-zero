@@ -64,7 +64,7 @@ function Lembrete(): JSX.Element {
       ].join(' ')}
     >
       <p className="m-0 font-black text-sm">Uma mudança, um teste</p>
-      <p role="status" className="m-0 min-w-0 flex-1 font-bold text-sm text-sz-fg-soft">
+      <p role="status" className="m-0 min-w-0 flex-[1_1_14rem] font-bold text-sm text-sz-fg-soft">
         {frase}
       </p>
       {speechAvailable() ? (

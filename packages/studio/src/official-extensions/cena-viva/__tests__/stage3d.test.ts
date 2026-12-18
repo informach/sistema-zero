@@ -133,6 +133,17 @@ function pointer(type: string, at: { clientX: number; clientY: number }, target:
 }
 
 describe('mesa 3D da Cena Viva', () => {
+  test('Subir afasta o ator do chão em Y e conserva X e Z', async () => {
+    boot(SOURCE.replace('eu.andar("direita", 2)', 'eu.andar("subir", 2)'))
+    await wait(1150)
+    const scene = drawn?.scene as REAL_THREE.Scene
+    const gato = scene.children.find((o) => o.userData.szActor === 'pronta:gato')!
+    const base = center(1, 2)
+    expect(gato.position.x).toBeCloseTo(base.x)
+    expect(gato.position.z).toBeCloseTo(base.z)
+    expect(gato.position.y).toBeGreaterThan(0.5)
+  })
+
   test('Ao tocar → Sumir tira o grupo do desenho 3D até Aparecer, sem deslocá-lo', async () => {
     boot(
       SOURCE.replace('quando: "comecar"', 'quando: "tocar"').replace(

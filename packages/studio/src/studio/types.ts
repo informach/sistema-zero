@@ -245,7 +245,7 @@ export interface StudioCommonProps {
    * antes de saber o id (o desenho de um jogo de exemplo): o host só a leva ao Pinta, em vez
    * de abrir outra (o Safari do iPad bloqueia `window.open` depois de um `await`).
    */
-  onEditDrawing?: (drawingId: string, tab?: Window | null) => void
+  onEditDrawing?: (drawingId: string, tab?: Window | null, pose?: boolean) => void
   /**
    * Callback OPCIONAL "editar esta criação no Molda": quando presente, os modelos,
    * céus e texturas trazidos do Molda ganham o botão "Editar" na janela dos materiais.

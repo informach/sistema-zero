@@ -1049,7 +1049,15 @@ function EditorDasFaixas({
   // O reenvio ao Estúdio depois de salvar (todas as faixas): a tela da faixa não monta o
   // `EditorTopbar`, que é onde ele morava; sem isto um desenho da Faísca ou do Explorador já
   // levado a um jogo não chegava ao jogo depois de mudar.
+  const voltarParaCena =
+    asset.kind === 'vector-sprite' &&
+    !aula.naAula &&
+    adapter.poseDrawingId === asset.id &&
+    (band === 'faisca' || explorador)
+  const reenviar = useRef<(() => Promise<boolean>) | null>(null)
+  const enviando = useRef(false)
   useStudioResync({
+    sendNow: voltarParaCena ? reenviar : undefined,
     asset: savedAsset,
     animationId,
     frameIndex,
@@ -1674,7 +1682,13 @@ function EditorDasFaixas({
   const fala =
     levar && selected.length > 0
       ? COPY.faisca.destino
-      : (recado ?? falaDoInstrumento(band, tool, camadaEscolhida?.name ?? null))
+      : (recado ??
+        (voltarParaCena
+          ? explorador
+            ? 'Toque em Novo quadro e mude um detalhe.'
+            : 'Toque em Fazer outra pose e mude um detalhe.'
+          : null) ??
+        falaDoInstrumento(band, tool, camadaEscolhida?.name ?? null))
   const faixaClasse = explorador
     ? ' pin-faisca--explorador'
     : construtor
@@ -1817,8 +1831,13 @@ function EditorDasFaixas({
               onFala={setRecado}
               opcoesDeMuda={opcoesDeMuda}
             />
-          ) : explorador ? (
-            <ExploradorQuadros tocando={tocando} onTocando={setTocando} onFala={setRecado} />
+          ) : explorador || (band === 'faisca' && !aula.naAula) ? (
+            <ExploradorQuadros
+              poses={band === 'faisca'}
+              tocando={tocando}
+              onTocando={setTocando}
+              onFala={setRecado}
+            />
           ) : null}
         </div>
         <aside className="pin-faisca-lado">
@@ -1926,9 +1945,27 @@ function EditorDasFaixas({
       </div>
       <Festa
         open={festa}
+        onReturn={
+          voltarParaCena
+            ? async () => {
+                if (enviando.current) return
+                enviando.current = true
+                try {
+                  if (await reenviar.current?.()) {
+                    window.close()
+                    showToast('Volte à aba da Cena Viva.')
+                  } else {
+                    showToast('O desenho está guardado. Tente voltar à Cena Viva de novo.')
+                  }
+                } finally {
+                  enviando.current = false
+                }
+              }
+            : undefined
+        }
         onClose={fecharFesta}
         onGallery={
-          onBack && !aula.naAula
+          onBack && !aula.naAula && !voltarParaCena
             ? () => {
                 fecharFesta()
                 onBack()

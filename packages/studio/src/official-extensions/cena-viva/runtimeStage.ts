@@ -65,18 +65,18 @@ export const cenaStageShellSource = `
 
   var P = null;
 
-  /** O quadro 2 de um desenho do Pinta com dois quadros (folha), ou o próprio desenho. */
+  /** O quadro escolhido na folha do Pinta. Se a folha mudou, o primeiro. */
   function frameRect(name, frame, img) {
     var meta = META[name] && META[name].sprite;
     if (!meta || !img || !meta.frameW || !meta.frameH) return null;
     var cols = Math.max(1, Math.floor(img.naturalWidth / meta.frameW));
     var rows = Math.max(1, Math.floor(img.naturalHeight / meta.frameH));
     // Uma folha de um quadro só não tem desenho 2: fica o desenho 1.
-    var index = frame === 2 && cols * rows >= 2 ? 1 : 0;
+    var index = frame >= 1 && frame <= cols * rows ? frame - 1 : 0;
     return { second: cols * rows >= 2, sx: (index % cols) * meta.frameW, sy: Math.floor(index / cols) * meta.frameH, sw: meta.frameW, sh: meta.frameH };
   }
   function poseTilt(a, rect) {
-    return window.__szCenaVivaJeito === 'faisca' && a.frame === 2 && !READY2[a.quem] && !(rect && rect.second) ? /*__SZ_POSE_TILT__*/ 0 : 0;
+    return window.__szCenaVivaJeito === 'faisca' && a.frame === 2 && !READY2[a.quem] && !rect ? /*__SZ_POSE_TILT__*/ 0 : 0;
   }
 
   function isName(v) { return typeof v === 'string' && /^(pronta:)?[a-z0-9][a-z0-9-]{0,47}$/.test(v); }
@@ -107,7 +107,7 @@ export const cenaStageShellSource = `
     var e = ease(k);
     var hop = 0;
     if (a.jumpDur > 0) hop = Math.sin(Math.min(1, (t - a.jump0) / a.jumpDur) * Math.PI);
-    return { col: a.fromCol + (a.col - a.fromCol) * e, row: a.fromRow + (a.row - a.fromRow) * e, hop: hop };
+    return { col: a.fromCol + (a.col - a.fromCol) * e, row: a.fromRow + (a.row - a.fromRow) * e, hop: hop, level: a.fromLevel + (a.level - a.fromLevel) * e };
   }
   /** Quem está na casa (inteira), menos o próprio. */
   function occupant(col, row, except) {
@@ -236,7 +236,7 @@ export const cenaStageShellSource = `
     P.actors = {};
     P.order = [];
     (info.actors || []).forEach(function (a) {
-      P.actors[a.quem] = { quem: a.quem, col: a.col, row: a.row, startCol: a.col, startRow: a.row, fromCol: a.col, fromRow: a.row, t0: 0, dur: 0, jump0: 0, jumpDur: 0, visible: true, size: 1, face: '', frame: 1, flip: false };
+      P.actors[a.quem] = { quem: a.quem, col: a.col, row: a.row, startCol: a.col, startRow: a.row, fromCol: a.col, fromRow: a.row, level: 0, fromLevel: 0, t0: 0, dur: 0, jump0: 0, jumpDur: 0, visible: true, size: 1, face: '', frame: 1, flip: false };
       P.order.push(a.quem);
     });
     P.escolhido = isName(info.escolhido) && P.actors[info.escolhido] ? info.escolhido : (P.order[0] || '');
@@ -342,7 +342,7 @@ export const cenaStageShellSource = `
     P.order.forEach(function (name) {
       var a = P.actors[name];
       a.col = a.fromCol = a.startCol;
-      a.row = a.fromRow = a.startRow;
+      a.row = a.fromRow = a.startRow; a.level = a.fromLevel = 0;
       a.dur = 0; a.jumpDur = 0; a.visible = true; a.size = 1; a.face = ''; a.frame = 1; a.flip = false; a.trail = [];
     });
     P.agindo = null;
@@ -364,7 +364,7 @@ export const cenaStageShellSource = `
       if (P.starNumber) P.starNumber.textContent = String(count);
       if (up) flyStar();
     }
-    if (typeof initial === 'number') {
+    if (typeof initial === 'number' && window.__szCenaVivaJeito !== 'faisca') {
       var chip = observation('initial', 'Começou com');
       if (P.initialCount !== initial) {
         P.initialCount = initial;
@@ -419,7 +419,7 @@ export const cenaStageShellSource = `
     P.observations.style.display = 'none';
   }
   function showCondition(condition, result) {
-    if (!P || (P.lastCondition === condition && P.lastResult === result)) return 0;
+    if (!P || window.__szCenaVivaJeito === 'faisca' || (P.lastCondition === condition && P.lastResult === result)) return 0;
     var light = condition === 'luz-acesa' || condition === 'luz-apagada';
     var count = light ? 0 : Number(condition.slice(9));
     var picture = light ? STATE_ICONS[condition] : STATE_ICONS.counts[count];
@@ -540,12 +540,12 @@ export const cenaStageShellSource = `
   var stage = {
     mount: mount,
     render: function () { return 0; },
-    move: function (name, col, row, ms) {
+    move: function (name, col, row, ms, level) {
       var a = P && P.actors[name];
       if (!a) return 0;
       var t = now(), at = actorCell(a, t);
       a.fromCol = at.col;
-      a.fromRow = at.row;
+      a.fromRow = at.row; a.fromLevel = at.level; a.level = level || 0;
       // O rastro (F6, só com o Estúdio guiando): as últimas casas por onde passou.
       if (P.guia && (col !== a.col || row !== a.row)) (a.trail = (a.trail || []).slice(-5)).push({ col: a.col, row: a.row });
       a.col = col; a.row = row; a.t0 = t; a.dur = ms;

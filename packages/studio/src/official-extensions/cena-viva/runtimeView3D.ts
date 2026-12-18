@@ -320,6 +320,9 @@ export const cenaView3DSource = `
     it = V.items[a.quem] = { root: new THREE.Group(), sprite: null, frame: 0, model: null, face: null, faceKey: '' };
     it.root.userData.szActor = a.quem;
     V.scene.add(it.root);
+    it.shadow = new THREE.Mesh(new THREE.CircleGeometry(0.28, 24), new THREE.MeshBasicMaterial({ color: 0x342d50, transparent: true, opacity: 0.35, depthWrite: false }));
+    it.shadow.rotation.x = -Math.PI / 2;
+    V.scene.add(it.shadow);
     if (isModel(a.quem)) {
       // Um cubo no lugar enquanto a peça chega (e se ela não chegar), como a miniatura da fileira.
       it.reserve = new THREE.Mesh(new THREE.BoxGeometry(0.7, 0.7, 0.7), new THREE.MeshLambertMaterial({ color: 0x9b7bff, transparent: true, opacity: 0.6 }));
@@ -445,7 +448,8 @@ export const cenaView3DSource = `
   function viewDraw(t) {
     if (!V.renderer || V.disposed) return;
     paintScene();
-    var dark = !P.light;
+    // Reserva espaço acima da mesa quando alguém voa. Mantém a borda de baixo fixa.
+    var dark = !P.light, extra = 0;
     P.order.forEach(function (name) {
       var a = P.actors[name], it = item(a);
       // Sem arrasto, null não esconde o grupo: o Three.js exige visible === false.
@@ -457,8 +461,11 @@ export const cenaView3DSource = `
       }
       if (!pos) {
         var at = actorCell(a, t), c = cellCenter(at.col, at.row);
-        pos = { x: c.x + shake(a, t) * 0.02, z: c.z, y: at.hop * 0.9 };
+        pos = { x: c.x + shake(a, t) * 0.02, z: c.z, y: at.level * 0.32 + at.hop * 0.9 };
       }
+      if (a.visible && !dragging) extra = Math.max(extra, at.level * 0.32 * 0.87);
+      it.shadow.visible = a.visible && !dragging && pos.y > 0.01;
+      if (it.shadow.visible) it.shadow.position.set(pos.x, 0.014, pos.z);
       it.root.position.set(pos.x, pos.y, pos.z);
       it.root.scale.setScalar((a.size || 1) * (dragging ? 1.15 : 1));
       it.root.visible = a.visible || P.parado || dragging;
@@ -487,6 +494,12 @@ export const cenaView3DSource = `
       }
     });
     V.lastT = t;
+    if (V.camera.top !== 2.45 + extra) {
+      V.camera.top = 2.45 + extra;
+      V.camera.right = (4.9 + extra) * W / H / 2;
+      V.camera.left = -V.camera.right;
+      V.camera.updateProjectionMatrix();
+    }
     var chosen = P.parado && !P.drag && P.actors[P.escolhido];
     V.ring.visible = !!chosen;
     if (chosen) {
@@ -579,7 +592,7 @@ export const cenaView3DSource = `
     var cell = viewCellAt(e);
     if (!cell) return null;
     var who = occupant(cell.col, cell.row, null);
-    return who && (who.visible || P.parado) ? who.quem : null;
+    return who && !who.level && (who.visible || P.parado) ? who.quem : null;
   }
   function viewCellAt(point) {
     var f = floorPoint(point);
