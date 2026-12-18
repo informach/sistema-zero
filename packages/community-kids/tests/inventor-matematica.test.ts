@@ -818,6 +818,7 @@ for (const [level, name, cases] of [
 }
 
 for (const [level, name, total] of [
+  ['inventor-intermediario', 'Inventor Intermediário', 436],
   ['arquiteto-avancado', 'Arquiteto Avançado', 275],
   ['visionario-avancado', 'Visionário Avançado', 307],
   ['visionario-intermediario', 'Visionário Intermediário', 609],
@@ -839,14 +840,14 @@ for (const [level, name, total] of [
     for (game = 0; game < games.length; game++) {
       for (id of games[game].slice(1, 4).flat()) {
         D = data[id]
-        S = initialBoard(id, true)
+        S = typeof initialBoard === 'function' ? initialBoard(id, true) : structuredClone(D.lab || {})
         ans = ''
         options = D.o
         if (typeof desk === 'function') {
           panels.push(desk())
           const hints = guidance()
           if (!hints[0] || !hints[1] || hints[0]===hints[1] || hints.join('').includes('undefined')) throw Error('Dicas inválidas na tela '+id)
-        } else panels.push(revisedTool())
+        } else panels.push(typeof revisedTool === 'function' ? revisedTool() : tool())
       }
     }
     panels`,
@@ -864,8 +865,7 @@ for (const [level, name, total] of [
     for (const panel of panels) {
       expect(panel).toBeTruthy()
       expect(panel).not.toMatch(/NaN|Infinity/)
-      if (level.startsWith('visionario-') || level.startsWith('realizador-'))
-        expect(panel).not.toContain('undefined')
+      if (level !== 'arquiteto-avancado') expect(panel).not.toContain('undefined')
     }
   })
 }
