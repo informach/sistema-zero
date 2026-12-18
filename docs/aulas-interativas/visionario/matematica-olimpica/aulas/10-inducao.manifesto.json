@@ -29,6 +29,177 @@
       "plannedVideo": "Título: Generalizar com cuidado\n\nFala integral e direção visual no roteiro 10-inducao.roteiro.md, Parte 6."
     },
     {
+      "key": "faca-voce",
+      "content": {
+        "kind": "interactive",
+        "title": "Faça você",
+        "instructions": "Agora é a sua vez: faça como no vídeo e depois um caso novo.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "No vídeo: a soma dos 7 primeiros ímpares é 7² = 49.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Monte o quadrado por camadas. Cada camada é um ímpar: toque nela e no quadrado.",
+                "hints": ["A camada nova abraça o quadrado: um braço de cada lado e o canto."],
+                "config": {
+                  "mechanic": "aula_vis_inducao",
+                  "momento": 1,
+                  "cartoes": [5, 1, 11, 3, 13, 7, 9],
+                  "plano": ["Camada nova em L", "Até o lado 7", "Somar tudo"],
+                  "tema": "#0b7a3e",
+                  "previsao": {
+                    "pergunta": "Somando os 7 primeiros ímpares, o total passa de 40?",
+                    "opcoes": ["Passa de 40", "Não passa"]
+                  },
+                  "fronteira": {
+                    "afirmacao": "Se vale para n = 1 até 5, então vale para todo n.",
+                    "casos": [
+                      "1 + 3 + … com n = 6",
+                      "Regiões no círculo, n = 6",
+                      "n² = 2n, já em n = 1"
+                    ],
+                    "pergunta": "O que faz \"vale nos primeiros\" virar \"vale para todo n\"?",
+                    "condicoes": [
+                      "Provar a base e o passo: se vale para k, vale para k + 1.",
+                      "Testar mais casos, até n = 5.",
+                      "Os primeiros valores formarem um padrão claro."
+                    ]
+                  }
+                },
+                "solution": {
+                  "mechanic": "aula_vis_inducao",
+                  "total": 49,
+                  "registro": [
+                    {
+                      "certo": 49,
+                      "erros": [
+                        {
+                          "valor": 14,
+                          "fala": "14 = 7 + 7 só conta dois lados. O quadrado tem 7 linhas de 7."
+                        },
+                        {
+                          "valor": 13,
+                          "fala": "13 é só a última camada. Some todas, ou conte o quadrado."
+                        },
+                        {
+                          "valor": 36,
+                          "fala": "36 é o quadrado 6 × 6: falta a camada 13."
+                        },
+                        {
+                          "valor": 64,
+                          "fala": "64 é 8 × 8, mas o quadrado tem lado 7."
+                        }
+                      ],
+                      "outro": "Conte os quadradinhos do quadrado: são 7 linhas iguais."
+                    }
+                  ],
+                  "explanation": "Isso! 1 + 3 + 5 + 7 + 9 + 11 + 13 = 49 = 7².",
+                  "previsao": 0,
+                  "fronteira": {
+                    "caso": 1,
+                    "falasCasos": [
+                      "Dá 36 = 6²: o padrão segue. Este caso só confirma.",
+                      "Dobram até n = 5: 1, 2, 4, 8, 16. Com 6 pontos, 31, não 32. A afirmação cai!",
+                      "Em n = 1: 1 ≠ 2. Não vale nem no começo: nem testa a afirmação."
+                    ],
+                    "certa": 0,
+                    "falas": [
+                      "Isso! 1 + 3 + 5 + 7 + 9 + 11 + 13 = 49 = 7².",
+                      "As regiões passaram até n = 5 e falharam em n = 6.",
+                      "1, 2, 4, 8, 16 é um padrão claro e falha em n = 6."
+                    ]
+                  }
+                }
+              }
+            },
+            {
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "No vídeo: o termo novo é 2k + 1, e k² + 2k + 1 = (k + 1)².",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "O quadrado antigo tem lado k = 4. Qual camada leva ao lado k + 1?",
+                "hints": ["Conte a camada nova: dois braços de k e o canto."],
+                "config": {
+                  "mechanic": "aula_vis_inducao",
+                  "momento": 2,
+                  "k": 4,
+                  "plano": ["Camada nova", "Fechar o quadrado", "Conferir com k = 4"],
+                  "tema": "#0b7a3e",
+                  "previsao": {
+                    "pergunta": "Do quadrado 4 × 4 para o 5 × 5, quantos quadradinhos entram?",
+                    "opcoes": ["8", "9", "5"]
+                  },
+                  "fronteira": {
+                    "afirmacao": "Se o passo de k para k + 1 funciona, a fórmula vale.",
+                    "casos": [
+                      "Soma dos ímpares = n² + 1",
+                      "Soma dos ímpares = n²",
+                      "Só conferir n = 1: 1 = 1²"
+                    ],
+                    "pergunta": "Para a indução provar a fórmula, o que mais é preciso?",
+                    "condicoes": [
+                      "Conferir o passo com k = 4 no desenho.",
+                      "Partir de (k + 1)² e voltar até k².",
+                      "A base: a fórmula vale no primeiro caso, n = 1."
+                    ]
+                  }
+                },
+                "solution": {
+                  "mechanic": "aula_vis_inducao",
+                  "total": 25,
+                  "registro": [
+                    {
+                      "certo": 25,
+                      "erros": [
+                        {
+                          "valor": 81,
+                          "fala": "81 é (2k + 1)² = 9 × 9, não o quadrado novo."
+                        },
+                        {
+                          "valor": 17,
+                          "fala": "17 = 16 + 1: a camada nova tem 9 quadradinhos, não 1."
+                        },
+                        {
+                          "valor": 24,
+                          "fala": "16 + 8 esquece o canto: a camada tem 9."
+                        }
+                      ],
+                      "outro": "Some os 16 da parte antiga com os 9 da camada nova."
+                    }
+                  ],
+                  "explanation": "k² + 2k + 1 = (k + 1)². Com k = 4: 16 + 9 = 25 = 5².",
+                  "previsao": 1,
+                  "fronteira": {
+                    "caso": 0,
+                    "falasCasos": [
+                      "O passo fecha: k² + 1 + 2k + 1 = (k + 1)² + 1. Mas em n = 1, 1 ≠ 2. A afirmação cai!",
+                      "Aqui há o passo e a base, 1 = 1². Este caso só confirma.",
+                      "Aqui só há a base, sem o passo: nem testa a afirmação."
+                    ],
+                    "certa": 2,
+                    "falas": [
+                      "Com k = 4, o passo de n² + 1 também fecha, e a fórmula é falsa.",
+                      "Partir do que se quer provar é usar a conclusão como premissa.",
+                      "k² + 2k + 1 = (k + 1)². Com k = 4: 16 + 9 = 25 = 5²."
+                    ]
+                  }
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
       "key": "video-10-conferir",
       "plannedVideo": "Título: Uma escolha sua\n\nFala integral e direção visual no roteiro 10-inducao.roteiro.md, Parte 7."
     }
@@ -116,6 +287,20 @@
       "completion": {
         "version": 1,
         "blockIds": ["video-10-ideia-5"]
+      }
+    },
+    {
+      "key": "faca-voce",
+      "title": "Faça você",
+      "objective": "Explicar e aplicar passar de exemplos para uma prova, conferindo condições e resultado.",
+      "intent": "application",
+      "blockKeys": ["faca-voce"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["faca-voce"]
       }
     },
     {

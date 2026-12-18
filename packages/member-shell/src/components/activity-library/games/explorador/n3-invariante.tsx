@@ -2,9 +2,9 @@
 
 import {
   INV_MONTE_MAX,
-  invCertos,
   invHistorico,
   invParidade,
+  invRegistroCertos,
   invTexto,
 } from '@sistemazero/core/activity-games/explorador/n3'
 import { useState } from 'react'
@@ -29,7 +29,9 @@ import type { ExploradorGameProps } from './tipos'
  * pinta (“ímpar” só aparece agora), as peças se juntam em pares com a sobra amarela e abre o
  * registro “5 em pares: 2 pares e sobra ☐” e “a sobra ☐ fica”. Dois montes, a e b, e o botão
  * “passa 1 de b para a”; o registro “3 + 9 = ☐☐” (com ele certo, o histórico mostra a soma de cada
- * dupla) e “5 + 8 = ☐☐”. Tirar 2 de 1 e passar de b vazio tremem, com o porquê.
+ * dupla) e “5 + 8 = ☐☐”. Tirar 2 de 1 e passar de b vazio tremem, com o porquê. Com
+ * `sobraNoDesenho` (opcional; a V23 do Visionário), a 1ª linha fica só no desenho (“2 pares e a
+ * sobra”) e o registro é só “a sobra ☐ fica”, a lacuna 0 da jogada.
  */
 
 const BANDEIRA = (cor: string) => (
@@ -105,9 +107,13 @@ export function InvarianteGame({
   const [alvoA = 0, alvoB = 0] = config.alvo
   const total = config.jogadas
   const pintou = play.jogadas.length >= total
-  const certos = invCertos(config)
-  const okA = play.registro[0] === certos[0]
-  const okB = play.registro[1] === certos[1]
+  const certos = invRegistroCertos(config)
+  /** A sobra já está no desenho: a única lacuna (a 0 da jogada) é a da sobra que fica. */
+  const desenho = Boolean(config.sobraNoDesenho)
+  /** O índice, na jogada, da lacuna da 2ª linha (“a sobra ☐ fica”, ou a soma do alvo). */
+  const iB = desenho ? 0 : 1
+  const okA = desenho || play.registro[0] === certos[0]
+  const okB = play.registro[iB] === certos[iB]
   const passo = !pintou ? 0 : !okA ? 1 : !okB ? 2 : 3
   const [treme, setTreme] = useState<number | null>(null)
   const timers = useTemporizadores()
@@ -122,7 +128,7 @@ export function InvarianteGame({
       })
     },
   })
-  const pedida = parado || !pintou ? null : !okA ? 0 : !okB ? 1 : null
+  const pedida = parado || !pintou ? null : !okA ? 0 : !okB ? iB : null
   useLacunaAberta(teclado, pedida, pedida === null ? 0 : (config.lacunas[pedida] ?? 1))
 
   function tremer(k: number) {
@@ -202,7 +208,7 @@ export function InvarianteGame({
       max={config.lacunas[i] ?? 1}
       valor={play.registro[i]}
       errada={marks.has(`lacuna-${i}`)}
-      certa={(i === 0 ? okA : okB) || disabled}
+      certa={(i === iB ? okB : okA) || disabled}
       tema={tema}
       disabled={parado || pedida !== i}
       rotulo={rotulo}
@@ -517,13 +523,13 @@ export function InvarianteGame({
               <EmPares n={config.montes[0] ?? 0} tema={tema} />
             </LinhaN3>
             <LinhaN3 tamanho={26} style={{ marginTop: 4 }}>
-              {Math.floor((config.montes[0] ?? 0) / 2)} pares e sobra
-              {lacuna(0, 'Lacuna da sobra')}
+              {Math.floor((config.montes[0] ?? 0) / 2)} pares e {desenho ? 'a sobra' : 'sobra'}
+              {desenho ? null : lacuna(0, 'Lacuna da sobra')}
             </LinhaN3>
             <div style={{ height: 2, background: tema.light, margin: '12px 0 10px' }} />
             <LinhaN3 tamanho={22}>+2 ou −2 mexe em pares:</LinhaN3>
             <LinhaN3 tamanho={26} style={{ marginTop: 4 }}>
-              a sobra {lacuna(1, 'Lacuna da sobra que fica')} fica
+              a sobra {lacuna(iB, 'Lacuna da sobra que fica')} fica
             </LinhaN3>
           </>
         ) : (

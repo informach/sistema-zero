@@ -2,13 +2,17 @@ import { describe, expect, test } from 'bun:test'
 import { isAulaExploradorMechanic, isAulaFaiscaMechanic } from '../src/activity-games/explorador'
 import { xok } from '../src/activity-games/explorador/base'
 import {
+  K_FRONTEIRA_PEDIDO,
   K_LACUNA_OUTRO,
   K_REVISAO_PEDIDO,
   kAvalia,
   kConfereRegistro,
   kDigitou,
+  kEscolheuFronteira,
   kEscolheuPorque,
   kEscolheuRevisao,
+  kfronteira,
+  kfronteiraSolucao,
   kitIssue,
   kitJogadaInicial,
   kitPlayIssue,
@@ -203,6 +207,103 @@ describe('kit: a revisão do Arquiteto', () => {
     expect(kAvalia(config, solution, { ...play, revisaoLinha: 1 }, jogoNao)).toBe(jogoNao)
     expect(kEscolheuRevisao(play, { ...play, revisaoLinha: 2 })).toBe(true)
     expect(kEscolheuPorque(play, { ...play, revisaoCorrecao: 0 })).toBe(true)
+    expect(kEscolheuPorque(play, play)).toBe(false)
+  })
+})
+
+describe('kit: a fronteira do Visionário', () => {
+  const fronteira = kfronteira.parse({
+    afirmacao: 'Para formar o maior número, o zero sempre vai na unidade.',
+    casos: ['2, 5 e 8', '0, 3 e 7', '0, 0 e 4'],
+    pergunta: 'Para a afirmação valer, o que precisa estar nos dados?',
+    condicoes: [
+      'Os cartões não podem ter o 7.',
+      'Há um só zero entre os 3 cartões.',
+      'Os cartões chegam em ordem.',
+    ],
+  })
+  const fronteiraSolucao = kfronteiraSolucao.parse({
+    caso: 2,
+    falasCasos: [
+      'Sem zero, este caso nem testa a afirmação.',
+      '730: o zero vai na unidade. Este caso só confirma.',
+      '400: um zero vai na dezena. A afirmação cai!',
+    ],
+    certa: 1,
+    falas: [
+      'Com 0, 0 e 4 não tem 7, e mesmo assim cai.',
+      'Isso! Com um só zero, ela vale.',
+      'A ordem de chegada não muda o maior número.',
+    ],
+  })
+  const config = { previsao, fronteira }
+  const solution = { previsao: 0, fronteira: fronteiraSolucao }
+
+  test('jogada inicial e erros editoriais', () => {
+    expect(kitJogadaInicial(config)).toEqual({
+      previsao: null,
+      fronteiraCaso: null,
+      fronteiraCondicao: null,
+    })
+    expect(kitIssue(config, solution)).toBeNull()
+    expect(kitIssue(config, { previsao: 0 })).not.toBeNull()
+    expect(kitIssue({ ...config, porque }, { ...solution, porque: porqueSolucao })).not.toBeNull()
+    expect(kitIssue({ previsao }, { previsao: 0 })).not.toBeNull()
+    expect(kitPlayIssue({}, { fronteiraCaso: 0 })).not.toBeNull()
+    expect(kitPlayIssue(config, { previsao: 0, fronteiraCaso: 2, fronteiraCondicao: 1 })).toBeNull()
+    expect(() => kfronteira.parse({ ...fronteira, casos: ['a', 'a', 'b'] })).toThrow()
+  })
+
+  test('pede o caso, fala dos que não testam, pede a condição e passa com a certa', () => {
+    const base = { previsao: 1, fronteiraCaso: null, fronteiraCondicao: null }
+    const pede = kAvalia(config, solution, base, jogoOk)
+    expect(pede.result).toBe('not_yet')
+    expect(pede.feedback).toBe(K_FRONTEIRA_PEDIDO)
+    expect(pede.marks).toEqual(['fronteira', 'previsao-diferente'])
+    const confirma = kAvalia(config, solution, { ...base, fronteiraCaso: 1 }, jogoOk)
+    expect(confirma.feedback).toBe('730: o zero vai na unidade. Este caso só confirma.')
+    expect(confirma.marks).toEqual(['fronteira', 'fronteira-caso-1', 'previsao-diferente'])
+    const achou = kAvalia(config, solution, { ...base, fronteiraCaso: 2 }, jogoOk)
+    expect(achou.feedback).toBe('400: um zero vai na dezena. A afirmação cai!')
+    expect(achou.marks).toEqual(['fronteira', 'fronteira-condicao', 'previsao-diferente'])
+    const errada = kAvalia(
+      config,
+      solution,
+      { ...base, fronteiraCaso: 2, fronteiraCondicao: 0 },
+      jogoOk,
+    )
+    expect(errada.feedback).toBe('Com 0, 0 e 4 não tem 7, e mesmo assim cai.')
+    expect(errada.marks).toEqual([
+      'fronteira',
+      'fronteira-condicao',
+      'fronteira-condicao-0',
+      'previsao-diferente',
+    ])
+    const ok = kAvalia(
+      config,
+      solution,
+      { ...base, fronteiraCaso: 2, fronteiraCondicao: 1 },
+      jogoOk,
+    )
+    expect(ok.result).toBe('passed')
+    expect(ok.feedback).toBe('Isso! Com um só zero, ela vale.')
+  })
+
+  test('o pedido da config, a previsão antes, o brinquedo errado antes e a decisão na hora', () => {
+    const comPedido = { ...config, fronteira: { ...fronteira, pedido: 'Isso vale sempre?' } }
+    const play = { previsao: 0, fronteiraCaso: null, fronteiraCondicao: null }
+    expect(kAvalia(comPedido, solution, play, jogoOk).feedback).toBe('Isso vale sempre?')
+    expect(kAvalia(comPedido, solution, play, jogoOk).marks).toEqual([
+      'fronteira',
+      'previsao-certa',
+    ])
+    expect(kAvalia(config, solution, { ...play, previsao: null }, jogoOk).marks).toEqual([
+      'previsao',
+    ])
+    const jogoNao = { ...jogoOk, result: 'not_yet' as const, feedback: 'Ainda não.' }
+    expect(kAvalia(config, solution, { ...play, fronteiraCaso: 2 }, jogoNao)).toBe(jogoNao)
+    expect(kEscolheuFronteira(play, { ...play, fronteiraCaso: 1 })).toBe(true)
+    expect(kEscolheuPorque(play, { ...play, fronteiraCondicao: 0 })).toBe(true)
     expect(kEscolheuPorque(play, play)).toBe(false)
   })
 })

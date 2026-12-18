@@ -29,45 +29,186 @@
       "plannedVideo": "Título: Contar com estratégia\n\nFala integral e direção visual no roteiro 11-combinacoes.roteiro.md, Parte 6."
     },
     {
-      "key": "video-11-conferir",
-      "plannedVideo": "Título: Uma escolha sua\n\nFala integral e direção visual no roteiro 11-combinacoes.roteiro.md, Parte 7."
+      "key": "faca-voce",
+      "content": {
+        "kind": "interactive",
+        "title": "Faça você",
+        "instructions": "Agora é a sua vez: faça como no vídeo e depois um caso novo.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "No vídeo: 2 objetos e 2 separadores. Escolher 2 posições em 4: total 6.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Ponha os 2 separadores na fila: toque num separador e depois numa posição.",
+                "hints": ["Ponha os 2 separadores. Cada fila diferente é uma distribuição."],
+                "config": {
+                  "mechanic": "aula_arq_separadores",
+                  "momento": 1,
+                  "objetos": 2,
+                  "plano": ["Pôr os separadores", "Listar todas", "Contar sem listar"],
+                  "tema": "#0b7a3e",
+                  "previsao": {
+                    "pergunta": "2 objetos iguais em 3 caixas. Quantas distribuições?",
+                    "opcoes": ["Menos de 9", "9", "Mais de 9"]
+                  },
+                  "fronteira": {
+                    "afirmacao": "Distribuir n objetos em 3 caixas dá sempre 3ⁿ maneiras.",
+                    "casos": [
+                      "1 objeto, 3 caixas",
+                      "2 bolas de cores diferentes",
+                      "2 bolas iguais"
+                    ],
+                    "pergunta": "Para a afirmação valer, o que precisa ser verdade?",
+                    "condicoes": [
+                      "Pode haver caixa vazia.",
+                      "Os objetos são todos diferentes entre si.",
+                      "Há menos objetos que caixas."
+                    ]
+                  }
+                },
+                "solution": {
+                  "mechanic": "aula_arq_separadores",
+                  "filas": 6,
+                  "registro": [
+                    {
+                      "certo": 6,
+                      "erros": [
+                        {
+                          "valor": 12,
+                          "fala": "4 × 3 = 12 conta cada fila 2 vezes: os separadores são iguais. Divida por 2."
+                        },
+                        {
+                          "valor": 9,
+                          "fala": "3 × 3 = 9 trata os 2 objetos como diferentes. Confira na lista."
+                        }
+                      ],
+                      "outro": "Faça 4 × 3 e divida por 2. Confira com a lista."
+                    }
+                  ],
+                  "explanation": "Isso! 2 separadores em 4 posições: 4 × 3 ÷ 2 = 6 filas.",
+                  "previsao": 0,
+                  "fronteira": {
+                    "caso": 2,
+                    "falasCasos": [
+                      "1 objeto: 3 maneiras, e 3¹ = 3. Igual ou diferente, tanto faz. Só confirma.",
+                      "Cada bola escolhe a caixa: 3 × 3 = 9 = 3². Este caso só confirma.",
+                      "2 bolas iguais: são as 6 filas da lista, não 9. A afirmação cai!"
+                    ],
+                    "certa": 1,
+                    "falas": [
+                      "Com 2 bolas iguais a caixa vazia vale, e mesmo assim são 6, não 9.",
+                      "Isso! 2 separadores em 4 posições: 4 × 3 ÷ 2 = 6 filas.",
+                      "2 bolas iguais em 3 caixas: menos objetos, e são 6, não 9."
+                    ]
+                  }
+                }
+              }
+            },
+            {
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "No vídeo: 3 objetos, 2 separadores, 2 posições em 5: total 10.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Agora 4 objetos e 6 posições. Monte uma fila com os 2 separadores.",
+                "hints": ["Cada fila é uma escolha de 2 posições em 6 para os separadores."],
+                "config": {
+                  "mechanic": "aula_arq_separadores",
+                  "momento": 2,
+                  "objetos": 4,
+                  "plano": ["Pôr os separadores", "Contar as filas"],
+                  "tema": "#0b7a3e",
+                  "previsao": {
+                    "pergunta": "De 2 para 4 objetos. As distribuições...",
+                    "opcoes": ["Dobram", "Mais que dobram", "Menos que dobram"]
+                  },
+                  "fronteira": {
+                    "afirmacao": "4 objetos iguais em 3 caixas dão sempre 15 distribuições.",
+                    "casos": ["Nenhuma caixa vazia", "Caixa vazia vale", "5 objetos iguais"],
+                    "pergunta": "Quando as 15 distribuições valem de verdade?",
+                    "condicoes": [
+                      "Quando os objetos são iguais.",
+                      "Quando as caixas têm nome.",
+                      "Quando qualquer caixa pode ficar vazia."
+                    ]
+                  }
+                },
+                "solution": {
+                  "mechanic": "aula_arq_separadores",
+                  "filas": 15,
+                  "registro": [
+                    {
+                      "certo": 15,
+                      "erros": [
+                        {
+                          "valor": 30,
+                          "fala": "6 × 5 = 30 conta cada fila 2 vezes: trocar os separadores dá a mesma fila."
+                        },
+                        {
+                          "valor": 81,
+                          "fala": "3 × 3 × 3 × 3 trata os objetos como diferentes. Aqui eles são iguais."
+                        },
+                        {
+                          "valor": 3,
+                          "fala": "Caixa vazia vale: a fila 4, 0, 0 também conta. 3 é sem caixa vazia."
+                        },
+                        {
+                          "valor": 6,
+                          "fala": "6 era com 2 objetos, em 4 posições. Agora são 6 posições."
+                        },
+                        {
+                          "valor": 10,
+                          "fala": "10 seria com 3 objetos, em 5 posições. Agora são 6 posições."
+                        },
+                        {
+                          "valor": 36,
+                          "fala": "6 × 6 deixa os 2 separadores na mesma posição. Não pode."
+                        }
+                      ],
+                      "outro": "São 6 posições. Escolha 2 para os separadores: 6 × 5, e divida por 2."
+                    }
+                  ],
+                  "realce": [
+                    {
+                      "lacuna": 0,
+                      "valor": 3,
+                      "marca": "vazia"
+                    }
+                  ],
+                  "explanation": "15 filas: 2 separadores em 6 posições, 6 × 5 ÷ 2 = 15.",
+                  "previsao": 1,
+                  "fronteira": {
+                    "caso": 0,
+                    "falasCasos": [
+                      "Com 1 em cada caixa, sobra 1 objeto: só 3 filas, não 15. A afirmação cai!",
+                      "Caixa vazia vale: 6 posições, escolha 2, 15 filas. Este caso só confirma.",
+                      "Com 5 objetos o problema é outro: nem testa a afirmação sobre 4."
+                    ],
+                    "certa": 2,
+                    "falas": [
+                      "Sem caixa vazia os objetos seguem iguais, e são só 3 filas.",
+                      "Sem caixa vazia as caixas seguem com nome, e são só 3 filas.",
+                      "15 filas: 2 separadores em 6 posições, 6 × 5 ÷ 2 = 15."
+                    ]
+                  }
+                }
+              }
+            }
+          ]
+        }
+      }
     },
     {
-      "key": "verificacao",
-      "content": {
-        "kind": "quiz",
-        "passingScore": 100,
-        "questions": [
-          {
-            "id": "q1",
-            "prompt": "Distribua 4 objetos idênticos entre três caixas identificadas, permitindo caixas vazias. Quantas distribuições existem?",
-            "choices": [
-              {
-                "id": "a",
-                "label": "16.0"
-              },
-              {
-                "id": "b",
-                "label": "17.0"
-              },
-              {
-                "id": "c",
-                "label": "18.0"
-              },
-              {
-                "id": "d",
-                "label": "19.0"
-              },
-              {
-                "id": "e",
-                "label": "15.0"
-              }
-            ],
-            "correctChoiceIds": ["e"],
-            "explanation": "Objetos e dois separadores: escolher duas posições em 6, total 15."
-          }
-        ]
-      }
+      "key": "video-11-conferir",
+      "plannedVideo": "Título: Uma escolha sua\n\nFala integral e direção visual no roteiro 11-combinacoes.roteiro.md, Parte 7."
     }
   ],
   "sections": [
@@ -156,6 +297,20 @@
       }
     },
     {
+      "key": "faca-voce",
+      "title": "Faça você",
+      "objective": "Explicar e aplicar ordem, repetição e restrições, conferindo condições e resultado.",
+      "intent": "application",
+      "blockKeys": ["faca-voce"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["faca-voce"]
+      }
+    },
+    {
       "key": "conferir",
       "title": "Uma escolha sua",
       "objective": "Explicar e aplicar ordem, repetição e restrições, conferindo condições e resultado.",
@@ -168,20 +323,7 @@
         "version": 1,
         "blockIds": ["video-11-conferir"]
       }
-    },
-    {
-      "key": "revisao",
-      "title": "Uma resposta para conferir",
-      "objective": "Aplicar a ideia num caso novo.",
-      "intent": "explanation",
-      "blockKeys": ["verificacao"],
-      "workspaceKey": null,
-      "externalTool": null,
-      "pendingMedia": [],
-      "completion": {
-        "version": 1,
-        "blockIds": []
-      }
     }
-  ]
+  ],
+  "retireBlockKeys": ["verificacao"]
 }

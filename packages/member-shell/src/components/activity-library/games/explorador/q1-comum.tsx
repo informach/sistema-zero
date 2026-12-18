@@ -19,14 +19,19 @@ export const Q1_CINZA = '#9aa6bb'
 export const corQ1 = (ligado: boolean) => (ligado ? COR.tinta : Q1_CINZA)
 
 /**
- * O momento já acertou o brinquedo: o servidor pediu a revisão (ou uma linha já foi tocada), ou a
- * rodada passou (`passou`).
+ * O momento já acertou o brinquedo: o servidor pediu a revisão ou a fronteira do Visionário (ou uma
+ * linha ou um caso já foi tocado), ou a rodada passou (`passou`).
  */
 export const acertouQ1 = (
   marks: ReadonlySet<string>,
-  play: Readonly<{ revisaoLinha?: number | null }>,
+  play: Readonly<{ revisaoLinha?: number | null; fronteiraCaso?: number | null }>,
   passou: boolean,
-) => passou || marks.has('revisao') || play.revisaoLinha != null
+) =>
+  passou ||
+  marks.has('revisao') ||
+  play.revisaoLinha != null ||
+  marks.has('fronteira') ||
+  play.fronteiraCaso != null
 
 /**
  * A primeira lacuna que ainda não está confirmada (vazia, ou com o número que o servidor marcou

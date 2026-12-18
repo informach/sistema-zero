@@ -29,45 +29,173 @@
       "plannedVideo": "Título: Funções para modelar\n\nFala integral e direção visual no roteiro 07-funcoes.roteiro.md, Parte 6."
     },
     {
-      "key": "video-7-conferir",
-      "plannedVideo": "Título: Uma escolha sua\n\nFala integral e direção visual no roteiro 07-funcoes.roteiro.md, Parte 7."
+      "key": "faca-voce",
+      "content": {
+        "kind": "interactive",
+        "title": "Faça você",
+        "instructions": "Agora é a sua vez: faça como no vídeo e depois um caso novo.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "No vídeo: 2x + 2 = x + 7 dá x = 5. As duas saídas valem 12.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Em x = 0, f dá 2 e g dá 7. Avance x, um passo por vez.",
+                "hints": ["Avance x e compare as duas saídas de cada coluna."],
+                "config": {
+                  "mechanic": "aula_arq_regras",
+                  "momento": 1,
+                  "fMais": 2,
+                  "gMais": 7,
+                  "plano": ["Avançar x", "Achar o empate", "Pela regra"],
+                  "tema": "#1b5cf3",
+                  "previsao": {
+                    "pergunta": "f começa em 2 e g em 7. A saída de f vai alcançar a de g?",
+                    "opcoes": ["Vai alcançar", "Nunca alcança"]
+                  },
+                  "fronteira": {
+                    "afirmacao": "Duas regras afins sempre têm a mesma saída em algum x.",
+                    "casos": ["2x + 2 e x + 7", "2x + 2 e 2x + 7", "2x + 2 e 2x + 2"],
+                    "pergunta": "Quando duas regras afins se encontram de verdade?",
+                    "condicoes": [
+                      "Quando os números que multiplicam x são diferentes.",
+                      "Quando os números somados são diferentes.",
+                      "Quando uma começa abaixo da outra."
+                    ]
+                  }
+                },
+                "solution": {
+                  "mechanic": "aula_arq_regras",
+                  "entrada": 5,
+                  "saida": 12,
+                  "registro": [
+                    {
+                      "certo": 7,
+                      "erros": [
+                        {
+                          "valor": 12,
+                          "fala": "12 é a saída. Aqui é o lado direito sem o x: x + 7 menos x."
+                        },
+                        {
+                          "valor": 14,
+                          "fala": "Tire x dos dois lados, não some."
+                        }
+                      ],
+                      "outro": "Do lado direito, x + 7 menos x: o que sobra?"
+                    },
+                    {
+                      "certo": 5,
+                      "erros": [
+                        {
+                          "valor": 12,
+                          "fala": "12 é a saída. A pergunta pede a entrada x."
+                        },
+                        {
+                          "valor": 9,
+                          "fala": "Tire 2, não some: 7 menos 2."
+                        }
+                      ],
+                      "outro": "x + 2 = 7: que x mais 2 dá 7?"
+                    }
+                  ],
+                  "explanation": "Isso! x = 5: as duas regras dão 12. A resposta é a entrada.",
+                  "previsao": 0,
+                  "fronteira": {
+                    "caso": 1,
+                    "falasCasos": [
+                      "Em x = 5, as duas dão 12. Este caso só confirma.",
+                      "A distância fica sempre 5: as saídas nunca se igualam. A afirmação cai!",
+                      "É a mesma regra: empata em todo x. Este caso também só confirma."
+                    ],
+                    "certa": 0,
+                    "falas": [
+                      "Isso! x = 5: as duas regras dão 12. A resposta é a entrada.",
+                      "2 e 7 são diferentes, e 2x + 2 e 2x + 7 nunca se encontram.",
+                      "2x + 2 começa abaixo de 2x + 7 e nunca a alcança."
+                    ]
+                  }
+                }
+              }
+            },
+            {
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "No vídeo: f(x) = 2x + 3 e g(x) = x + 9 empatam em x = 6.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Agora f(x) = 2x + 4 e g(x) = x + 8. Avance x e ache o empate.",
+                "hints": ["f sobe 2 por passo e g sobe 1: a distância cai 1 a cada passo."],
+                "config": {
+                  "mechanic": "aula_arq_regras",
+                  "momento": 2,
+                  "fMais": 4,
+                  "gMais": 8,
+                  "plano": ["Avançar x", "Achar o empate", "Responder x"],
+                  "tema": "#1b5cf3",
+                  "previsao": {
+                    "pergunta": "Agora 2x + 4 e x + 8. O empate vem antes de x = 5?",
+                    "opcoes": ["Antes", "Em x = 5", "Depois"]
+                  },
+                  "fronteira": {
+                    "afirmacao": "g(x) = x + 8 fica acima de f(x) = 2x + 4 para todo x.",
+                    "casos": ["x = 2", "x = −1", "x = 6"],
+                    "pergunta": "Para que valores de x a afirmação vale?",
+                    "condicoes": ["Para x positivo.", "Para x menor que 4.", "Para x inteiro."]
+                  }
+                },
+                "solution": {
+                  "mechanic": "aula_arq_regras",
+                  "entrada": 4,
+                  "saida": 12,
+                  "registro": [
+                    {
+                      "certo": 4,
+                      "erros": [
+                        {
+                          "valor": 12,
+                          "fala": "12 é a saída das duas regras. A pergunta pede a entrada x."
+                        },
+                        {
+                          "valor": 8,
+                          "fala": "8 é a saída de g em x = 0. Leia o x da coluna do empate."
+                        }
+                      ],
+                      "outro": "Leia o x da coluna onde f e g dão o mesmo."
+                    }
+                  ],
+                  "explanation": "x = 4: as duas regras dão 12. O 12 é a saída; a resposta é a entrada.",
+                  "previsao": 0,
+                  "fronteira": {
+                    "caso": 2,
+                    "falasCasos": [
+                      "Em x = 2, f dá 8 e g dá 10: g acima. Este caso só confirma.",
+                      "Em x = −1, f dá 2 e g dá 7: g acima de novo. Também só confirma.",
+                      "Em x = 6, f dá 16 e g dá 14: f passou de g. A afirmação cai!"
+                    ],
+                    "certa": 1,
+                    "falas": [
+                      "6 é positivo, e f(6) = 16 passa de g(6) = 14.",
+                      "x = 4: as duas regras dão 12. O 12 é a saída; a resposta é a entrada.",
+                      "6 é inteiro, e f(6) = 16 passa de g(6) = 14."
+                    ]
+                  }
+                }
+              }
+            }
+          ]
+        }
+      }
     },
     {
-      "key": "verificacao",
-      "content": {
-        "kind": "quiz",
-        "passingScore": 100,
-        "questions": [
-          {
-            "id": "q1",
-            "prompt": "As regras f(x)=2x+4 e g(x)=x+8 têm a mesma saída para qual x?",
-            "choices": [
-              {
-                "id": "a",
-                "label": "6.0"
-              },
-              {
-                "id": "b",
-                "label": "7.0"
-              },
-              {
-                "id": "c",
-                "label": "8.0"
-              },
-              {
-                "id": "d",
-                "label": "4.0"
-              },
-              {
-                "id": "e",
-                "label": "5.0"
-              }
-            ],
-            "correctChoiceIds": ["d"],
-            "explanation": "2x+4=x+8; x=4."
-          }
-        ]
-      }
+      "key": "video-7-conferir",
+      "plannedVideo": "Título: Uma escolha sua\n\nFala integral e direção visual no roteiro 07-funcoes.roteiro.md, Parte 7."
     }
   ],
   "sections": [
@@ -156,6 +284,20 @@
       }
     },
     {
+      "key": "faca-voce",
+      "title": "Faça você",
+      "objective": "Explicar e aplicar ligar tabelas, expressões e gráficos, conferindo condições e resultado.",
+      "intent": "application",
+      "blockKeys": ["faca-voce"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["faca-voce"]
+      }
+    },
+    {
       "key": "conferir",
       "title": "Uma escolha sua",
       "objective": "Explicar e aplicar ligar tabelas, expressões e gráficos, conferindo condições e resultado.",
@@ -168,20 +310,7 @@
         "version": 1,
         "blockIds": ["video-7-conferir"]
       }
-    },
-    {
-      "key": "revisao",
-      "title": "Uma resposta para conferir",
-      "objective": "Aplicar a ideia num caso novo.",
-      "intent": "explanation",
-      "blockKeys": ["verificacao"],
-      "workspaceKey": null,
-      "externalTool": null,
-      "pendingMedia": [],
-      "completion": {
-        "version": 1,
-        "blockIds": []
-      }
     }
-  ]
+  ],
+  "retireBlockKeys": ["verificacao"]
 }

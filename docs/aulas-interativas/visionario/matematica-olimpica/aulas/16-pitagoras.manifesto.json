@@ -29,45 +29,169 @@
       "plannedVideo": "Título: Pitágoras para argumentar\n\nFala integral e direção visual no roteiro 16-pitagoras.roteiro.md, Parte 6."
     },
     {
-      "key": "video-16-conferir",
-      "plannedVideo": "Título: Uma escolha sua\n\nFala integral e direção visual no roteiro 16-pitagoras.roteiro.md, Parte 7."
+      "key": "faca-voce",
+      "content": {
+        "kind": "interactive",
+        "title": "Faça você",
+        "instructions": "Agora é a sua vez: faça como no vídeo e depois um caso novo.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "No vídeo: lado 10 e diagonal 26. 676 − 100 = 576; o outro lado é 24.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Um retângulo tem lado 10 e diagonal 26. Qual é o outro lado? Toque primeiro na hipotenusa.",
+                "hints": ["A hipotenusa fica de frente para o ângulo reto: é a diagonal."],
+                "config": {
+                  "mechanic": "aula_arq_pitagoras",
+                  "momento": 1,
+                  "lado": 10,
+                  "diagonal": 26,
+                  "plano": ["Achar a hipotenusa", "Tirar os quadrados", "O outro lado"],
+                  "tema": "#7036a7",
+                  "previsao": {
+                    "pergunta": "O outro lado vai dar mais ou menos que 26 − 10 = 16?",
+                    "opcoes": ["Mais que 16", "Exatamente 16", "Menos que 16"]
+                  },
+                  "fronteira": {
+                    "afirmacao": "Em todo triângulo, a² + b² = c² (c é o maior lado).",
+                    "casos": ["Retângulo 10 × 24", "Lados 1, 2 e 5", "Lados 5, 5 e 5"],
+                    "pergunta": "Para a afirmação valer, o que o triângulo precisa ter?",
+                    "condicoes": [
+                      "Um ângulo reto, com c de frente para ele.",
+                      "Lados inteiros.",
+                      "Dois lados iguais."
+                    ]
+                  }
+                },
+                "solution": {
+                  "mechanic": "aula_arq_pitagoras",
+                  "outroLado": 24,
+                  "registro": [
+                    {
+                      "certo": 576,
+                      "erros": [
+                        {
+                          "valor": 16,
+                          "fala": "Isso tira os lados. Aqui são os quadrados: 676 − 100."
+                        },
+                        {
+                          "valor": 776,
+                          "fala": "Você somou. A hipotenusa tem o quadrado maior: tire 100 de 676."
+                        }
+                      ],
+                      "outro": "Confira a conta: 676 − 100."
+                    },
+                    {
+                      "certo": 24,
+                      "erros": [
+                        {
+                          "valor": 16,
+                          "fala": "16 = 26 − 10 tira os lados. 16 × 16 = 256, não 576."
+                        }
+                      ]
+                    }
+                  ],
+                  "explanation": "Isso! O outro lado é 24: 24 × 24 = 576 = 676 − 100.",
+                  "previsao": 0,
+                  "fronteira": {
+                    "caso": 2,
+                    "falasCasos": [
+                      "Diagonal 26: 100 + 576 = 676 = 26². Este caso só confirma.",
+                      "Com 1, 2 e 5 nem dá triângulo: 1 + 2 é menos que 5. Nem testa.",
+                      "25 + 25 = 50, não 25: sem ângulo reto não vale. A afirmação cai!"
+                    ],
+                    "certa": 0,
+                    "falas": [
+                      "Isso! O outro lado é 24: 24 × 24 = 576 = 676 − 100.",
+                      "5, 5 e 5 são inteiros, e 25 + 25 = 50, não 25.",
+                      "5, 5 e 5 tem lados iguais, e 25 + 25 = 50, não 25."
+                    ]
+                  }
+                }
+              }
+            },
+            {
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "No vídeo: lado 15 e diagonal 39. 1521 − 225 = 1296; o outro lado é 36.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Agora lado 20 e diagonal 52. Toque na hipotenusa.",
+                "hints": ["Tire os quadrados, não os lados: 2704 − 400."],
+                "config": {
+                  "mechanic": "aula_arq_pitagoras",
+                  "momento": 2,
+                  "lado": 20,
+                  "diagonal": 52,
+                  "plano": ["Achar a hipotenusa", "O outro lado"],
+                  "tema": "#7036a7",
+                  "previsao": {
+                    "pergunta": "Agora lado 20 e diagonal 52: o dobro de 10 e 26. O outro lado também dobra?",
+                    "opcoes": ["Dobra", "Não dobra"]
+                  },
+                  "fronteira": {
+                    "afirmacao": "No triângulo retângulo, o lado que falta é √(maior² − menor²).",
+                    "casos": ["Lado 20, diagonal 52", "Catetos 15 e 20", "Lados 6, 8 e 10"],
+                    "pergunta": "Quando tirar os quadrados acha o lado que falta?",
+                    "condicoes": [
+                      "Quando os lados dados são inteiros.",
+                      "Quando o maior lado dado é a hipotenusa.",
+                      "Quando o lado que falta é o maior."
+                    ]
+                  }
+                },
+                "solution": {
+                  "mechanic": "aula_arq_pitagoras",
+                  "outroLado": 48,
+                  "registro": [
+                    {
+                      "certo": 48,
+                      "erros": [
+                        {
+                          "valor": 32,
+                          "fala": "52 − 20 = 32 tira os lados. 32 × 32 = 1024, e o quadrado do outro lado é 2704 − 400."
+                        },
+                        {
+                          "valor": 72,
+                          "fala": "52 + 20 soma os lados. Um cateto é menor que a hipotenusa 52."
+                        }
+                      ]
+                    }
+                  ],
+                  "explanation": "O outro lado é 48: 2704 − 400 = 2304 = 48 × 48.",
+                  "previsao": 0,
+                  "fronteira": {
+                    "caso": 1,
+                    "falasCasos": [
+                      "√(2704 − 400) = √2304 = 48. Este caso só confirma.",
+                      "Tirando dá √175, mas a hipotenusa é √(225 + 400) = 25. A afirmação cai!",
+                      "Aqui nenhum lado falta: nem testa a afirmação."
+                    ],
+                    "certa": 1,
+                    "falas": [
+                      "15 e 20 são inteiros, e tirar dá √175, não 25.",
+                      "O outro lado é 48: 2704 − 400 = 2304 = 48 × 48.",
+                      "Se falta o maior, a hipotenusa, os quadrados se somam: 225 + 400."
+                    ]
+                  }
+                }
+              }
+            }
+          ]
+        }
+      }
     },
     {
-      "key": "verificacao",
-      "content": {
-        "kind": "quiz",
-        "passingScore": 100,
-        "questions": [
-          {
-            "id": "q1",
-            "prompt": "Um retângulo tem um lado 20 e diagonal 52. Qual é o outro lado?",
-            "choices": [
-              {
-                "id": "a",
-                "label": "49.0"
-              },
-              {
-                "id": "b",
-                "label": "50.0"
-              },
-              {
-                "id": "c",
-                "label": "51.0"
-              },
-              {
-                "id": "d",
-                "label": "52.0"
-              },
-              {
-                "id": "e",
-                "label": "48.0"
-              }
-            ],
-            "correctChoiceIds": ["e"],
-            "explanation": "Outro lado²=(52)²−(20)²=2304; lado=48."
-          }
-        ]
-      }
+      "key": "video-16-conferir",
+      "plannedVideo": "Título: Uma escolha sua\n\nFala integral e direção visual no roteiro 16-pitagoras.roteiro.md, Parte 7."
     }
   ],
   "sections": [
@@ -156,6 +280,20 @@
       }
     },
     {
+      "key": "faca-voce",
+      "title": "Faça você",
+      "objective": "Explicar e aplicar distâncias com triângulos retângulos, conferindo condições e resultado.",
+      "intent": "application",
+      "blockKeys": ["faca-voce"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["faca-voce"]
+      }
+    },
+    {
       "key": "conferir",
       "title": "Uma escolha sua",
       "objective": "Explicar e aplicar distâncias com triângulos retângulos, conferindo condições e resultado.",
@@ -168,20 +306,7 @@
         "version": 1,
         "blockIds": ["video-16-conferir"]
       }
-    },
-    {
-      "key": "revisao",
-      "title": "Uma resposta para conferir",
-      "objective": "Aplicar a ideia num caso novo.",
-      "intent": "explanation",
-      "blockKeys": ["verificacao"],
-      "workspaceKey": null,
-      "externalTool": null,
-      "pendingMedia": [],
-      "completion": {
-        "version": 1,
-        "blockIds": []
-      }
     }
-  ]
+  ],
+  "retireBlockKeys": ["verificacao"]
 }

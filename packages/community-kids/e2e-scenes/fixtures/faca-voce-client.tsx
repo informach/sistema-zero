@@ -3,6 +3,7 @@ import { AULAS_CONSTRUTOR } from '@sistemazero/core/activity-games/aulas-constru
 import { AULAS_EXPLORADOR } from '@sistemazero/core/activity-games/aulas-explorador'
 import { AULAS_FAISCA, MOMENTOS_FAISCA } from '@sistemazero/core/activity-games/aulas-faisca'
 import { AULAS_INVENTOR } from '@sistemazero/core/activity-games/aulas-inventor'
+import { AULAS_VISIONARIO } from '@sistemazero/core/activity-games/aulas-visionario'
 import {
   type InteractiveBlock,
   type LearningAnswers,
@@ -22,7 +23,8 @@ import { createRoot } from 'react-dom/client'
  * O "Faça você" de uma aula do curso de matemática, com o player e o CSS reais do Kids e a
  * conferência do core no lugar do servidor. Sem login, backend nem dados de alunos. Faísca:
  * `?aula=1…12`; Explorador: `?curso=explorador&aula=1…18`; Construtor: `?curso=construtor&aula=1…25`;
- * Inventor: `?curso=inventor&aula=1…32`; Arquiteto: `?curso=arquiteto&aula=1…38`.
+ * Inventor: `?curso=inventor&aula=1…32`; Arquiteto: `?curso=arquiteto&aula=1…38`;
+ * Visionário: `?curso=visionario&aula=1…42`.
  */
 const params = new URLSearchParams(location.search)
 const aula = Number(params.get('aula') ?? '1')
@@ -32,10 +34,15 @@ const CURSOS = {
   construtor: AULAS_CONSTRUTOR,
   inventor: AULAS_INVENTOR,
   arquiteto: AULAS_ARQUITETO,
+  visionario: AULAS_VISIONARIO,
 } as const
 const curso = params.get('curso')
 const faixa: keyof typeof CURSOS =
-  curso === 'explorador' || curso === 'construtor' || curso === 'inventor' || curso === 'arquiteto'
+  curso === 'explorador' ||
+  curso === 'construtor' ||
+  curso === 'inventor' ||
+  curso === 'arquiteto' ||
+  curso === 'visionario'
     ? curso
     : 'faisca'
 const momentos = CURSOS[faixa][aula]

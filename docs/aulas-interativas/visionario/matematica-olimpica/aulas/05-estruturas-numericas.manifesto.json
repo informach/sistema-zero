@@ -29,45 +29,212 @@
       "plannedVideo": "Título: Provar com inteiros\n\nFala integral e direção visual no roteiro 05-estruturas-numericas.roteiro.md, Parte 6."
     },
     {
-      "key": "video-5-conferir",
-      "plannedVideo": "Título: Uma escolha sua\n\nFala integral e direção visual no roteiro 05-estruturas-numericas.roteiro.md, Parte 7."
+      "key": "faca-voce",
+      "content": {
+        "kind": "interactive",
+        "title": "Faça você",
+        "instructions": "Agora é a sua vez: faça como no vídeo e depois um caso novo.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "No vídeo: MMC(12, 18) = 36. Os sinais voltam a coincidir aos 36 s.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "O sino A toca a cada 12 s e o apito B a cada 18 s. Toque em +12 s para marcar A.",
+                "hints": ["Marque os toques de A e de B. Onde as duas trilhas tocam juntas?"],
+                "config": {
+                  "mechanic": "aula_inv_sinais",
+                  "momento": 1,
+                  "a": 12,
+                  "b": 18,
+                  "ate": 72,
+                  "marca": 6,
+                  "brilho": true,
+                  "multiplos": true,
+                  "plano": ["Toques de A", "Toques de B", "O primeiro encontro"],
+                  "tema": "#1b5cf3",
+                  "previsao": {
+                    "pergunta": "Os sinais voltam a tocar juntos antes de 1 minuto?",
+                    "opcoes": ["Antes", "Depois"]
+                  },
+                  "fronteira": {
+                    "afirmacao": "Sinais de a e b segundos se reencontram primeiro em a × b.",
+                    "casos": ["4 e 9 s", "Um sinal só, de 12 s", "6 e 8 s"],
+                    "pergunta": "Quando o 1º encontro é mesmo em a × b?",
+                    "condicoes": [
+                      "Quando a é menor que b.",
+                      "Quando a e b são pares.",
+                      "Quando o único divisor comum de a e b é 1."
+                    ]
+                  }
+                },
+                "solution": {
+                  "mechanic": "aula_inv_sinais",
+                  "encontro": 36,
+                  "registro": [
+                    {
+                      "certo": 36,
+                      "erros": [
+                        {
+                          "valor": 48,
+                          "fala": "48 vem depois. Qual vem logo depois de 24?"
+                        }
+                      ],
+                      "outro": "A toca a cada 12 s: some 12 ao 24."
+                    },
+                    {
+                      "certo": 36,
+                      "erros": [
+                        {
+                          "valor": 216,
+                          "fala": "12 × 18 também é um encontro, mas não o primeiro."
+                        },
+                        {
+                          "valor": 6,
+                          "fala": "6 divide os dois. A pergunta é quando tocam juntos."
+                        },
+                        {
+                          "valor": 30,
+                          "fala": "Somar não dá o encontro: 30 não é múltiplo de 12."
+                        }
+                      ],
+                      "outro": "Procure a primeira marca que brilha nas duas trilhas."
+                    }
+                  ],
+                  "toques": {
+                    "ambos": "{n} também é encontro, mas antes já tocaram juntos.",
+                    "soA": "Aos {n} s só um sinal toca.",
+                    "soB": "Aos {n} s só um sinal toca."
+                  },
+                  "realce": [
+                    {
+                      "lacuna": 0,
+                      "valor": 48,
+                      "marca": "trilha-a"
+                    },
+                    {
+                      "lacuna": 0,
+                      "marca": "trilha-a"
+                    }
+                  ],
+                  "explanation": "Isso! 36 está nas duas listas: o primeiro encontro é aos 36 s.",
+                  "previsao": 0,
+                  "fronteira": {
+                    "caso": 2,
+                    "falasCasos": [
+                      "4 e 9: o 1º encontro é aos 36 s, e 36 = 4 × 9. Este caso só confirma.",
+                      "Com um sinal só, não há encontro: nem testa a afirmação.",
+                      "6 e 8: tocam juntos aos 24 s, antes de 6 × 8 = 48. A afirmação cai!"
+                    ],
+                    "certa": 2,
+                    "falas": [
+                      "6 é menor que 8, e o encontro vem aos 24, não aos 48.",
+                      "6 e 8 são pares, e o encontro vem aos 24, antes de 48.",
+                      "Isso! 36 está nas duas listas: o primeiro encontro é aos 36 s."
+                    ]
+                  }
+                }
+              }
+            },
+            {
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "No vídeo: liste os múltiplos de cada um e ache o primeiro comum.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Agora 16 s e 24 s, sem o registro do meio. Marque os toques de A.",
+                "hints": ["Marque as duas trilhas e procure o primeiro número que está nas duas."],
+                "config": {
+                  "mechanic": "aula_inv_sinais",
+                  "momento": 2,
+                  "a": 16,
+                  "b": 24,
+                  "ate": 96,
+                  "marca": 8,
+                  "brilho": false,
+                  "multiplos": false,
+                  "plano": ["Toques de A", "Toques de B", "O primeiro encontro"],
+                  "tema": "#1b5cf3",
+                  "previsao": {
+                    "pergunta": "16 e 24. Vão coincidir antes de 16 × 24 segundos?",
+                    "opcoes": ["Antes", "Só em 16 × 24"]
+                  },
+                  "fronteira": {
+                    "afirmacao": "O 1º encontro é sempre no tempo do sinal mais lento.",
+                    "casos": ["10 e 15 s", "8 e 24 s", "Dois sinais de 24 s"],
+                    "pergunta": "Quando o encontro é no tempo do mais lento?",
+                    "condicoes": [
+                      "Quando o tempo maior é múltiplo do menor.",
+                      "Quando os dois tempos são múltiplos de 5.",
+                      "Quando o mais lento passa de 12 s."
+                    ]
+                  }
+                },
+                "solution": {
+                  "mechanic": "aula_inv_sinais",
+                  "encontro": 48,
+                  "registro": [
+                    {
+                      "certo": 48,
+                      "erros": [
+                        {
+                          "valor": 384,
+                          "fala": "Também é encontro, mas antes já tocaram juntos."
+                        },
+                        {
+                          "valor": 8,
+                          "fala": "Aos 8 s nenhum sinal toca."
+                        },
+                        {
+                          "valor": 24,
+                          "fala": "A toca aos 16, 32, 48: não toca aos 24."
+                        },
+                        {
+                          "valor": 40,
+                          "fala": "Somar não dá o encontro: A não toca aos 40."
+                        }
+                      ],
+                      "outro": "Compare as marcas: quando as duas trilhas tocam?"
+                    }
+                  ],
+                  "toques": {
+                    "ambos": "Também é encontro, mas antes já tocaram juntos.",
+                    "soA": "A toca aos {n}, mas B não: B toca aos 24, 48, 72.",
+                    "soB": "B toca aos {n}, mas A não: A toca aos 16, 32, 48."
+                  },
+                  "explanation": "48 s! É o primeiro número que está nas duas listas.",
+                  "previsao": 0,
+                  "fronteira": {
+                    "caso": 0,
+                    "falasCasos": [
+                      "10 e 15: A toca aos 10, 20, 30. O encontro é aos 30, não aos 15. A afirmação cai!",
+                      "8 e 24: A toca aos 8, 16, 24. Encontram-se aos 24. Só confirma.",
+                      "Sinais iguais tocam sempre juntos: aos 24 s. Também só confirma."
+                    ],
+                    "certa": 0,
+                    "falas": [
+                      "48 s! É o primeiro número que está nas duas listas.",
+                      "10 e 15 são múltiplos de 5, e o encontro é aos 30, não aos 15.",
+                      "15 passa de 12, e o 1º encontro é aos 30, não aos 15."
+                    ]
+                  }
+                }
+              }
+            }
+          ]
+        }
+      }
     },
     {
-      "key": "verificacao",
-      "content": {
-        "kind": "quiz",
-        "passingScore": 100,
-        "questions": [
-          {
-            "id": "q1",
-            "prompt": "Dois sinais repetem a cada 16 e 24 segundos. Tocam juntos agora. Daqui a quantos segundos voltam a coincidir?",
-            "choices": [
-              {
-                "id": "a",
-                "label": "48.0"
-              },
-              {
-                "id": "b",
-                "label": "49.0"
-              },
-              {
-                "id": "c",
-                "label": "50.0"
-              },
-              {
-                "id": "d",
-                "label": "51.0"
-              },
-              {
-                "id": "e",
-                "label": "52.0"
-              }
-            ],
-            "correctChoiceIds": ["a"],
-            "explanation": "MMC(16,24)=48."
-          }
-        ]
-      }
+      "key": "video-5-conferir",
+      "plannedVideo": "Título: Uma escolha sua\n\nFala integral e direção visual no roteiro 05-estruturas-numericas.roteiro.md, Parte 7."
     }
   ],
   "sections": [
@@ -156,6 +323,20 @@
       }
     },
     {
+      "key": "faca-voce",
+      "title": "Faça você",
+      "objective": "Explicar e aplicar fatores, primos, representações e relações, conferindo condições e resultado.",
+      "intent": "application",
+      "blockKeys": ["faca-voce"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["faca-voce"]
+      }
+    },
+    {
       "key": "conferir",
       "title": "Uma escolha sua",
       "objective": "Explicar e aplicar fatores, primos, representações e relações, conferindo condições e resultado.",
@@ -168,20 +349,7 @@
         "version": 1,
         "blockIds": ["video-5-conferir"]
       }
-    },
-    {
-      "key": "revisao",
-      "title": "Uma resposta para conferir",
-      "objective": "Aplicar a ideia num caso novo.",
-      "intent": "explanation",
-      "blockKeys": ["verificacao"],
-      "workspaceKey": null,
-      "externalTool": null,
-      "pendingMedia": [],
-      "completion": {
-        "version": 1,
-        "blockIds": []
-      }
     }
-  ]
+  ],
+  "retireBlockKeys": ["verificacao"]
 }
