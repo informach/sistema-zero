@@ -267,6 +267,23 @@ try {
     throw new Error('Ver a viagem precisa ficar visível com pelo menos 44px em 320 × 568')
   if (await pequeno.evaluate(() => document.documentElement.scrollHeight > innerHeight + 1))
     throw new Error('A rodada do ônibus rola em 320 × 568')
+  // O palco pode caber na janela e ainda cortar as cores e as contas nas laterais.
+  await pequeno.setViewportSize({ width: 320, height: 640 })
+  await pequeno.goto(`${base}/?jogo=4&nivel=avancado&rodada=2`, { waitUntil: 'networkidle' })
+  const contas = pequeno.getByRole('group', { name: 'O bloco do colar' }).getByRole('button')
+  const cores = pequeno.getByRole('group', { name: 'Cores', exact: true }).getByRole('button')
+  await contas.first().waitFor()
+  await cores.first().waitFor()
+  for (const botao of [...(await contas.all()), ...(await cores.all())]) {
+    const visivel = await botao.evaluate((el) => {
+      const r = el.getBoundingClientRect()
+      return [r.left + 1, r.right - 1].every((x) =>
+        el.contains(document.elementFromPoint(x, r.top + r.height / 2)),
+      )
+    })
+    if (!visivel) throw new Error('O bloco do colar ou as cores estão cortados em 320 × 640')
+  }
+  await pequeno.setViewportSize({ width: 320, height: 568 })
   // A grade da formiga oscilava entre duas alturas com a redução de movimento.
   // Verifica vários quadros seguidos: uma única leitura podia pegar o que coube.
   for (const jogo of FAISCA_AVANCADO_ACTIVITIES) {
