@@ -29,45 +29,131 @@
       "plannedVideo": "Título: Perguntas para a tabela\n\nFala integral e direção visual no roteiro 11-tabelas.roteiro.md, Parte 6."
     },
     {
-      "key": "video-11-conferir",
-      "plannedVideo": "Título: Uma escolha sua\n\nFala integral e direção visual no roteiro 11-tabelas.roteiro.md, Parte 7."
+      "key": "faca-voce",
+      "content": {
+        "kind": "interactive",
+        "title": "Faça você",
+        "instructions": "Agora é a sua vez: faça como no vídeo e depois um caso novo.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "No vídeo: as medidas são 2, 4 e 9. Em ordem, a mediana é a central.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "As medidas são 9, 2 e 4. Ponha as barras em ordem: a menor à esquerda.",
+                "hints": [
+                  "A menor vai à esquerda e a maior à direita.",
+                  "Toque numa barra e depois no lugar dela."
+                ],
+                "config": {
+                  "mechanic": "aula_con_mediana",
+                  "momento": 1,
+                  "medidas": [9, 2, 4],
+                  "lacunas": ["ordem", "mediana"],
+                  "plano": ["Pôr em ordem", "Achar a do meio"],
+                  "tema": "#6637ca"
+                },
+                "solution": {
+                  "mechanic": "aula_con_mediana",
+                  "registro": [
+                    {
+                      "certo": 4,
+                      "outro": "Olhe as barras em ordem: qual fica entre o 2 e o 9?"
+                    },
+                    {
+                      "certo": 4,
+                      "erros": [
+                        {
+                          "valor": 5,
+                          "fala": "5 é a média, a conta dividida. A mediana é a do meio, em ordem."
+                        },
+                        {
+                          "valor": 2,
+                          "fala": "Essa é uma ponta. A mediana fica no meio."
+                        },
+                        {
+                          "valor": 9,
+                          "fala": "Essa é uma ponta. A mediana fica no meio."
+                        }
+                      ],
+                      "outro": "A mediana é uma das medidas: a do meio, com a fila em ordem."
+                    }
+                  ],
+                  "falas": [
+                    "As medidas são 9, 2 e 4. Ponha as barras em ordem: a menor à esquerda.",
+                    "Em ordem! Complete o registro: 2, quanto, 9?",
+                    "Isso: 2, 4, 9. E qual é a do meio?"
+                  ],
+                  "maior": "Essa é maior que a do lado. Ela vai mais para a direita.",
+                  "menor": "Essa é menor que a do lado. Ela vai mais para a esquerda.",
+                  "explanation": "Isso! Em ordem, 2, 4, 9. A mediana é 4, a do meio."
+                }
+              }
+            },
+            {
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "No vídeo: ponha os valores em ordem; a mediana é o valor central.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Agora 11, 4 e 6. Qual é a mediana? Ponha em ordem e digite.",
+                "hints": [
+                  "Ponha em ordem antes de achar o meio.",
+                  "A mediana é a do meio, com a fila em ordem."
+                ],
+                "config": {
+                  "mechanic": "aula_con_mediana",
+                  "momento": 2,
+                  "medidas": [11, 4, 6],
+                  "lacunas": ["mediana"],
+                  "plano": ["Pôr em ordem", "Achar a do meio"],
+                  "tema": "#6637ca"
+                },
+                "solution": {
+                  "mechanic": "aula_con_mediana",
+                  "registro": [
+                    {
+                      "certo": 6,
+                      "erros": [
+                        {
+                          "valor": 7,
+                          "fala": "7 é a média, a conta dividida. A mediana é a do meio, em ordem."
+                        },
+                        {
+                          "valor": 4,
+                          "fala": "Essa é uma ponta. A mediana fica no meio."
+                        },
+                        {
+                          "valor": 11,
+                          "fala": "Essa é uma ponta. A mediana fica no meio."
+                        }
+                      ],
+                      "outro": "A mediana é uma das medidas: a do meio, com a fila em ordem."
+                    }
+                  ],
+                  "falas": [
+                    "Agora 11, 4 e 6. Qual é a mediana? Ponha em ordem e digite.",
+                    "Em ordem! Qual é a mediana? Use o teclado."
+                  ],
+                  "desordem": "{n} está no meio da fila de antes. Primeiro ponha em ordem.",
+                  "explanation": "Isso! Em ordem, 4, 6, 11. A mediana é 6."
+                }
+              }
+            }
+          ]
+        }
+      }
     },
     {
-      "key": "verificacao",
-      "content": {
-        "kind": "quiz",
-        "passingScore": 100,
-        "questions": [
-          {
-            "id": "q1",
-            "prompt": "As medidas são 4, 6 e 11. Qual é a mediana?",
-            "choices": [
-              {
-                "id": "a",
-                "label": "7.0"
-              },
-              {
-                "id": "b",
-                "label": "8.0"
-              },
-              {
-                "id": "c",
-                "label": "9.0"
-              },
-              {
-                "id": "d",
-                "label": "10.0"
-              },
-              {
-                "id": "e",
-                "label": "6.0"
-              }
-            ],
-            "correctChoiceIds": ["e"],
-            "explanation": "Os valores estão em ordem; a mediana é o central."
-          }
-        ]
-      }
+      "key": "video-11-conferir",
+      "plannedVideo": "Título: Uma escolha sua\n\nFala integral e direção visual no roteiro 11-tabelas.roteiro.md, Parte 7."
     }
   ],
   "sections": [
@@ -156,6 +242,20 @@
       }
     },
     {
+      "key": "faca-voce",
+      "title": "Faça você",
+      "objective": "Explicar e aplicar ler dados antes de calcular, conferindo condições e resultado.",
+      "intent": "application",
+      "blockKeys": ["faca-voce"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["faca-voce"]
+      }
+    },
+    {
       "key": "conferir",
       "title": "Uma escolha sua",
       "objective": "Explicar e aplicar ler dados antes de calcular, conferindo condições e resultado.",
@@ -168,20 +268,7 @@
         "version": 1,
         "blockIds": ["video-11-conferir"]
       }
-    },
-    {
-      "key": "revisao",
-      "title": "Uma resposta para conferir",
-      "objective": "Aplicar a ideia num caso novo.",
-      "intent": "explanation",
-      "blockKeys": ["verificacao"],
-      "workspaceKey": null,
-      "externalTool": null,
-      "pendingMedia": [],
-      "completion": {
-        "version": 1,
-        "blockIds": []
-      }
     }
-  ]
+  ],
+  "retireBlockKeys": ["verificacao"]
 }

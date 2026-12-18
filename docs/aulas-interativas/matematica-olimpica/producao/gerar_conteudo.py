@@ -145,10 +145,10 @@ def export_course(c):
         script.extend(['## Verificação formativa\n',lesson['verificacao']['prompt'],'\n**Referência para quem acompanha:** '+lesson['verificacao']['solution'],'\n## Experiência ou aplicação breve\n',lesson['experiencia'],'\n**Critério:** previsão anterior, ação observada, explicação e novo caso. Apoio de acesso e pista matemática são registrados separadamente.\n'])
         # Quiz fechado somente quando há resposta verificável; as justificativas permanecem revisão humana.
         q=lesson['verificacao']
-        # Faísca e Explorador: sem pergunta de múltipla escolha (as alternativas saíam "5.0", "541.0").
-        # A verificação vira o momento 2 do jogo "Faça você", posto depois deste script por
-        # faca-voce-faisca.ts e faca-voce-explorador.ts.
-        if q['kind']=='numeric' and c['band'] not in ['faisca','explorador']:
+        # Faísca, Explorador e Construtor: sem pergunta de múltipla escolha (as alternativas saíam
+        # "5.0", "541.0"). A verificação vira o momento 2 do jogo "Faça você", posto depois deste
+        # script por faca-voce-faisca.ts, faca-voce-explorador.ts e faca-voce-construtor.ts.
+        if q['kind']=='numeric' and c['band'] not in ['faisca','explorador','construtor']:
             value=q['value'];vals=[value,value+1,value+2,value+3,value+4]
             shift=number%5;vals=vals[shift:]+vals[:shift]
             quiz=dict(kind='quiz',passingScore=100,questions=[dict(id='q1',prompt=q['prompt'],choices=[dict(id=chr(97+k),label=str(round(v,9))) for k,v in enumerate(vals)],correctChoiceIds=[chr(97+vals.index(value))],explanation=q['solution'])])

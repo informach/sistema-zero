@@ -29,45 +29,130 @@
       "plannedVideo": "Título: Medidas em representações\n\nFala integral e direção visual no roteiro 08-medidas.roteiro.md, Parte 6."
     },
     {
-      "key": "video-8-conferir",
-      "plannedVideo": "Título: Uma escolha sua\n\nFala integral e direção visual no roteiro 08-medidas.roteiro.md, Parte 7."
+      "key": "faca-voce",
+      "content": {
+        "kind": "interactive",
+        "title": "Faça você",
+        "instructions": "Agora é a sua vez: faça como no vídeo e depois um caso novo.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "No vídeo: de um retângulo 5 por 7, tira-se um 3 por 2. Área total, menos o pedaço.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Quantos quadradinhos tem o retângulo todo, de 5 por 7? Complete o registro.",
+                "hints": ["Conte uma linha: 7. Quantas linhas de 7 há?"],
+                "config": {
+                  "mechanic": "aula_con_area",
+                  "momento": 1,
+                  "colunas": 7,
+                  "linhas": 5,
+                  "pedaco": {
+                    "x": 4,
+                    "y": 0,
+                    "w": 3,
+                    "h": 2
+                  },
+                  "contas": ["total", "sobra"],
+                  "registro": [2, 2],
+                  "plano": ["Área toda", "Tirar o pedaço", "O que sobra"],
+                  "tema": "#0b7a54"
+                },
+                "solution": {
+                  "mechanic": "aula_con_area",
+                  "lacunas": [
+                    {
+                      "certo": 35,
+                      "erros": [
+                        {
+                          "valor": 12,
+                          "fala": "5 mais 7 não conta os quadradinhos. São 5 linhas de 7."
+                        }
+                      ],
+                      "outro": "Conte: são 5 linhas, cada uma com 7 quadradinhos."
+                    },
+                    {
+                      "certo": 29,
+                      "erros": [
+                        {
+                          "valor": 35,
+                          "fala": "35 era antes de tirar."
+                        }
+                      ],
+                      "outro": "Confira: 35 menos os 6 quadradinhos do pedaço."
+                    }
+                  ],
+                  "proximos": ["Isso, 35! Agora tire o pedaço: arraste para fora ou toque nele."],
+                  "diminui": "Tirar diminui. O pedaço saiu do retângulo.",
+                  "explanation": "Isso! A área toda é 35. Tirando 6, sobram 29 quadradinhos."
+                }
+              }
+            },
+            {
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "No vídeo: área total, menos a área do pedaço que saiu.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Agora 7 por 6, tirando um pedaço de 3 por 2. Tire o pedaço e diga quanto sobra.",
+                "hints": ["Primeiro a área toda, depois tire o pedaço."],
+                "config": {
+                  "mechanic": "aula_con_area",
+                  "momento": 2,
+                  "colunas": 7,
+                  "linhas": 6,
+                  "pedaco": {
+                    "x": 4,
+                    "y": 0,
+                    "w": 3,
+                    "h": 2
+                  },
+                  "contas": ["sobra"],
+                  "registro": [2],
+                  "plano": ["Área toda", "Tirar o pedaço", "O que sobra"],
+                  "tema": "#0b7a54"
+                },
+                "solution": {
+                  "mechanic": "aula_con_area",
+                  "lacunas": [
+                    {
+                      "certo": 36,
+                      "erros": [
+                        {
+                          "valor": 42,
+                          "fala": "42 era antes de tirar."
+                        },
+                        {
+                          "valor": 26,
+                          "fala": "26 é o contorno. A área conta os quadradinhos."
+                        },
+                        {
+                          "valor": 48,
+                          "fala": "Tirar diminui."
+                        }
+                      ],
+                      "outro": "Confira: a área toda, 6 linhas de 7, menos o pedaço."
+                    }
+                  ],
+                  "diminui": "Tirar diminui.",
+                  "explanation": "Isso! 42 menos 6: sobram 36 quadradinhos."
+                }
+              }
+            }
+          ]
+        }
+      }
     },
     {
-      "key": "verificacao",
-      "content": {
-        "kind": "quiz",
-        "passingScore": 100,
-        "questions": [
-          {
-            "id": "q1",
-            "prompt": "De um retângulo 7 por 6, retira-se um retângulo 3 por 2, sem sobreposição adicional. Qual área sobra?",
-            "choices": [
-              {
-                "id": "a",
-                "label": "39.0"
-              },
-              {
-                "id": "b",
-                "label": "40.0"
-              },
-              {
-                "id": "c",
-                "label": "36.0"
-              },
-              {
-                "id": "d",
-                "label": "37.0"
-              },
-              {
-                "id": "e",
-                "label": "38.0"
-              }
-            ],
-            "correctChoiceIds": ["c"],
-            "explanation": "Área total 42, menos 6: 36."
-          }
-        ]
-      }
+      "key": "video-8-conferir",
+      "plannedVideo": "Título: Uma escolha sua\n\nFala integral e direção visual no roteiro 08-medidas.roteiro.md, Parte 7."
     }
   ],
   "sections": [
@@ -156,6 +241,20 @@
       }
     },
     {
+      "key": "faca-voce",
+      "title": "Faça você",
+      "objective": "Explicar e aplicar área e perímetro são perguntas diferentes, conferindo condições e resultado.",
+      "intent": "application",
+      "blockKeys": ["faca-voce"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["faca-voce"]
+      }
+    },
+    {
       "key": "conferir",
       "title": "Uma escolha sua",
       "objective": "Explicar e aplicar área e perímetro são perguntas diferentes, conferindo condições e resultado.",
@@ -168,20 +267,7 @@
         "version": 1,
         "blockIds": ["video-8-conferir"]
       }
-    },
-    {
-      "key": "revisao",
-      "title": "Uma resposta para conferir",
-      "objective": "Aplicar a ideia num caso novo.",
-      "intent": "explanation",
-      "blockKeys": ["verificacao"],
-      "workspaceKey": null,
-      "externalTool": null,
-      "pendingMedia": [],
-      "completion": {
-        "version": 1,
-        "blockIds": []
-      }
     }
-  ]
+  ],
+  "retireBlockKeys": ["verificacao"]
 }

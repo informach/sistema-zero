@@ -29,45 +29,116 @@
       "plannedVideo": "Título: Mover sem mudar\n\nFala integral e direção visual no roteiro 06-composicao-de-figuras.roteiro.md, Parte 6."
     },
     {
-      "key": "video-6-conferir",
-      "plannedVideo": "Título: Uma escolha sua\n\nFala integral e direção visual no roteiro 06-composicao-de-figuras.roteiro.md, Parte 7."
+      "key": "faca-voce",
+      "content": {
+        "kind": "interactive",
+        "title": "Faça você",
+        "instructions": "Agora é a sua vez: faça como no vídeo e depois um caso novo.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "No vídeo: um bloco de 6, por 2, por 2. São duas camadas com 12 cubos: 24.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Um bloco de 6, por 2, por 2. Quantos cubinhos tem uma camada? Use as vistas.",
+                "hints": ["Toque em \"de cima\" para ver uma camada. Depois veja de frente."],
+                "config": {
+                  "mechanic": "aula_con_montar",
+                  "momento": 1,
+                  "bloco": [6, 2, 2],
+                  "registro": [2, 2],
+                  "plano": ["Uma camada", "Quantas camadas", "O bloco todo"],
+                  "tema": "#0b7a54"
+                },
+                "solution": {
+                  "mechanic": "aula_con_montar",
+                  "lacunas": [
+                    {
+                      "certo": 12,
+                      "erros": [
+                        {
+                          "valor": 24,
+                          "fala": "Isso é o bloco todo. Uma camada é o que se vê de cima."
+                        },
+                        {
+                          "valor": 8,
+                          "fala": "6 + 2 soma os lados. Conte os quadradinhos de cima."
+                        }
+                      ],
+                      "outro": "Veja de cima e conte os quadradinhos."
+                    },
+                    {
+                      "certo": 24,
+                      "erros": [
+                        {
+                          "valor": 12,
+                          "fala": "Essa é uma camada só. Olhe de frente: são duas."
+                        },
+                        {
+                          "valor": 16,
+                          "fala": "Você contou só as faces que aparecem. Tem cubinho escondido."
+                        },
+                        {
+                          "valor": 20,
+                          "fala": "Você contou só as faces que aparecem. Tem cubinho escondido."
+                        }
+                      ],
+                      "outro": "Junte as duas camadas de 12."
+                    }
+                  ],
+                  "proximos": ["Isso! Uma camada tem 12. Quantas camadas há? Veja de frente."],
+                  "explanation": "Isso! Duas camadas de 12: o bloco tem 24 cubinhos."
+                }
+              }
+            },
+            {
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "No vídeo: 4 vezes 6 é igual a 24 quadradinhos; 24 dividido por 2 é igual a 12 peças.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Cubra o tabuleiro 4 por 6 com dominós. Toque numa casa para pôr uma peça.",
+                "hints": ["Toque numa casa para pôr um dominó. Use girar para pôr em pé."],
+                "config": {
+                  "mechanic": "aula_con_montar",
+                  "momento": 2,
+                  "tabuleiro": [4, 6],
+                  "registro": [2],
+                  "plano": ["Cobrir sem buraco", "Contar os dominós"],
+                  "tema": "#0b7a54"
+                },
+                "solution": {
+                  "mechanic": "aula_con_montar",
+                  "lacunas": [
+                    {
+                      "certo": 12,
+                      "erros": [
+                        {
+                          "valor": 24,
+                          "fala": "24 são os quadradinhos. Cada dominó cobre 2."
+                        }
+                      ],
+                      "outro": "Conte as peças no tabuleiro, uma por uma."
+                    }
+                  ],
+                  "explanation": "12 dominós cobrem os 24 quadradinhos. Girar não muda o tamanho da peça."
+                }
+              }
+            }
+          ]
+        }
+      }
     },
     {
-      "key": "verificacao",
-      "content": {
-        "kind": "quiz",
-        "passingScore": 100,
-        "questions": [
-          {
-            "id": "q1",
-            "prompt": "De um retângulo 7 por 6, retira-se um retângulo 3 por 2, sem sobreposição adicional. Qual área sobra?",
-            "choices": [
-              {
-                "id": "a",
-                "label": "37.0"
-              },
-              {
-                "id": "b",
-                "label": "38.0"
-              },
-              {
-                "id": "c",
-                "label": "39.0"
-              },
-              {
-                "id": "d",
-                "label": "40.0"
-              },
-              {
-                "id": "e",
-                "label": "36.0"
-              }
-            ],
-            "correctChoiceIds": ["e"],
-            "explanation": "Área total 42, menos 6: 36."
-          }
-        ]
-      }
+      "key": "video-6-conferir",
+      "plannedVideo": "Título: Uma escolha sua\n\nFala integral e direção visual no roteiro 06-composicao-de-figuras.roteiro.md, Parte 7."
     }
   ],
   "sections": [
@@ -156,6 +227,20 @@
       }
     },
     {
+      "key": "faca-voce",
+      "title": "Faça você",
+      "objective": "Explicar e aplicar compor sem perder a geometria, conferindo condições e resultado.",
+      "intent": "application",
+      "blockKeys": ["faca-voce"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["faca-voce"]
+      }
+    },
+    {
       "key": "conferir",
       "title": "Uma escolha sua",
       "objective": "Explicar e aplicar compor sem perder a geometria, conferindo condições e resultado.",
@@ -168,20 +253,7 @@
         "version": 1,
         "blockIds": ["video-6-conferir"]
       }
-    },
-    {
-      "key": "revisao",
-      "title": "Uma resposta para conferir",
-      "objective": "Aplicar a ideia num caso novo.",
-      "intent": "explanation",
-      "blockKeys": ["verificacao"],
-      "workspaceKey": null,
-      "externalTool": null,
-      "pendingMedia": [],
-      "completion": {
-        "version": 1,
-        "blockIds": []
-      }
     }
-  ]
+  ],
+  "retireBlockKeys": ["verificacao"]
 }
