@@ -34,6 +34,7 @@ import {
   VerifyAttemptCommandSchema,
 } from '@sistemazero/core/activity-attempts'
 import {
+  examAnswerKeyBelongsTo,
   mergeActivityInteractionSupport,
   parseActivityInteractionState,
 } from '@sistemazero/core/activity-interactions'
@@ -1201,11 +1202,22 @@ export class ActivityAttemptService {
     }
     // Em prática, uma tentativa incorreta já vale como participação. Pular não pode valer.
     if (
-      state.kind === 'numeric' &&
+      (state.kind === 'numeric' || state.kind === 'justification') &&
       state.blank &&
       (attempt.policy.interactionMode !== 'assessment' || command.action !== 'submit')
     )
       throw new ValidationError('Só é possível deixar uma questão em branco ao entregar a prova.')
+    // O desenho e a fala da resposta explicada: só na prova e só a chave da própria criança,
+    // desta tentativa e deste passo (o arquivo foi guardado pelo BFF na pasta do perfil).
+    if (state.kind === 'justification' && (state.drawing || state.voice)) {
+      const owner = { profileId: learner.profileId, attemptId: attempt.id, stepId: command.stepId }
+      if (
+        attempt.policy.interactionMode !== 'assessment' ||
+        (state.drawing && !examAnswerKeyBelongsTo(state.drawing.key, 'drawing', owner)) ||
+        (state.voice && !examAnswerKeyBelongsTo(state.voice.key, 'voice', owner))
+      )
+        throw new ValidationError('O desenho ou a fala não pertencem a esta resposta.')
+    }
     const answered = isActivityInteractionAnswered(step.workspace.interaction, state)
     if ((command.support?.openedHints ?? 0) > step.workspace.interaction.hints.length)
       throw new ValidationError('A quantidade de pistas não corresponde a esta atividade.')

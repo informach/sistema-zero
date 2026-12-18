@@ -1,0 +1,179 @@
+[warm, playful voice] Ana comeu ⅔ de uma barra de 12 quadradinhos. Beto comeu ¾ de outra barra igual. Quantos quadradinhos Beto comeu a mais que Ana?
+
+[warm, clear voice] Na figura: Duas barras iguais de 12 quadradinhos. A de cima está dividida em 3 partes iguais, a de baixo em 4.
+
+[warm, clear voice, reading options slowly] A, 8. B, 9. C, 1. D, 17. E, 3.
+
+[warm, playful voice] Uma camiseta custa 80 reais. Na promoção, ela tem 15% de desconto. Quanto custa a camiseta na promoção?
+
+[warm, clear voice] Na figura: Etiqueta: camiseta, 80 reais, com 15% de desconto.
+
+[warm, clear voice, reading options slowly] A, 68. B, 65. C, 12. D, 92. E, 72.
+
+[warm, playful voice] De manhã o termômetro marcava −3 °C. À tarde a temperatura subiu 8 graus e, à noite, caiu 6 graus. Que temperatura marcava à noite?
+
+[warm, clear voice] Na figura: Termômetro de −10 a 10 graus, marcando −3 de manhã.
+
+[warm, clear voice, reading options slowly] A, 5 °C. B, −5 °C. C, 17 °C. D, −1 °C. E, 2 °C.
+
+[warm, playful voice] Três cantos de um retângulo estão em A = (1, 1), B = (6, 1) e C = (6, 4). Onde fica o quarto canto, D?
+
+[warm, clear voice] Na figura: Malha com os pontos A em (1, 1), B em (6, 1) e C em (6, 4).
+
+[warm, clear voice, reading options slowly] A, (4, 1). B, (1, 4). C, (6, 6). D, (4, 6). E, (1, 6).
+
+[warm, playful voice] A 1ª figura tem 3 bolinhas, a 2ª tem 5 e a 3ª tem 7. Seguindo o padrão, qual figura terá 41 bolinhas?
+
+[warm, clear voice] Na figura: Três figuras de bolinhas em forma de L, com 3, 5 e 7 bolinhas.
+
+[warm, clear voice, reading options slowly] A, a 21ª. B, a 19ª. C, a 40ª. D, a 14ª. E, a 20ª.
+
+[warm, playful voice] Num mapa, 2 cm valem 5 km. A trilha mede 7 cm no mapa. Quantos quilômetros a trilha tem de verdade?
+
+[warm, clear voice] Na figura: Mapa com uma trilha de 7 centímetros e a escala: 2 centímetros valem 5 quilômetros.
+
+[warm, clear voice, reading options slowly] A, 35. B, 17,5. C, 14. D, 12. E, 15.
+
+[warm, playful voice] Hoje é segunda-feira. Que dia da semana será daqui a 100 dias?
+
+[warm, clear voice] Na figura: Os 7 dias da semana numa roda, com segunda-feira marcada como hoje.
+
+[warm, clear voice, reading options slowly] A, segunda-feira. B, terça-feira. C, quinta-feira. D, sábado. E, quarta-feira.
+
+[warm, playful voice] Num triângulo, um ângulo é reto e outro mede o dobro do terceiro. Quanto mede o maior dos dois ângulos que não são retos?
+
+[warm, clear voice] Na figura: Triângulo com um ângulo reto. Um dos outros ângulos é o dobro do terceiro.
+
+[warm, clear voice, reading options slowly] A, 60°. B, 30°. C, 45°. D, 90°. E, 120°.
+
+[warm, playful voice] Lia tirou 6, 8, 7 e 9 nas quatro primeiras provas. Que nota ela precisa na 5ª prova para a média das cinco ser 8?
+
+[warm, clear voice] Na figura: Gráfico de colunas com as notas 6, 8, 7 e 9, a quinta nota em branco e uma linha na média 8.
+
+[warm, clear voice, reading options slowly] A, 8. B, 7,5. C, 9. D, 10. E, 40.
+
+[warm, playful voice] Na malha, cada quadradinho tem 1 cm². Qual é a área do triângulo azul?
+
+[warm, clear voice] Na figura: Malha de quadradinhos de 1 centímetro quadrado. O triângulo tem base de 6 quadradinhos e altura de 4, com o topo a 2 quadradinhos da ponta esquerda.
+
+[warm, clear voice, reading options slowly] A, 24 cm². B, 8 cm². C, 12 cm². D, 16 cm². E, 10 cm².
+
+[warm, playful voice] Duas maçãs pesam o mesmo que três laranjas. Uma maçã e uma laranja juntas pesam 250 g. Quanto pesa uma maçã?
+
+[warm, clear voice] Na figura: Balança 1: duas maçãs equilibram três laranjas. Balança 2: uma maçã e uma laranja equilibram 250 gramas.
+
+[warm, clear voice, reading options slowly] A, 100 g. B, 125 g. C, 250 g. D, 150 g. E, 200 g.
+
+[warm, playful voice] Há 2 pães, 3 recheios e 4 sucos. Um lanche leva um de cada, mas pão integral não combina com atum. Quantos lanches diferentes dá para montar?
+
+[warm, clear voice] Na figura: Pães francês e integral; recheios queijo, frango e atum; sucos uva, laranja, caju e manga. Integral e atum estão riscados juntos.
+
+[warm, clear voice, reading options slowly] A, 24. B, 20. C, 9. D, 23. E, 18.
+
+[warm, playful voice] Numa urna há 3 bolas azuis e 5 vermelhas. Quantas bolas azuis é preciso acrescentar para a chance de sair azul ficar igual à de sair vermelha?
+
+[warm, clear voice] Na figura: Urna com 3 bolas azuis e 5 vermelhas.
+
+[warm, clear voice, reading options slowly] A, 2. B, 5. C, 1. D, 8. E, 4.
+
+[warm, playful voice] Quantos alunos, no mínimo, garantem que pelo menos 3 deles nasceram no mesmo dia da semana?
+
+[warm, clear voice] Na figura: Sete caixas, uma para cada dia da semana, ainda vazias.
+
+[warm, clear voice, reading options slowly] A, 14. B, 21. C, 8. D, 3. E, 15.
+
+[warm, playful voice] Há 25 cartas, todas com a face para cima. Em cada jogada, você vira exatamente 2 cartas, quaisquer. Depois de várias jogadas, quantas podem estar com a face para cima?
+
+[warm, clear voice] Na figura: Fileira de cartas com a face para cima e algumas viradas; em cada jogada viram-se 2.
+
+[warm, clear voice, reading options slowly] A, 0. B, 10. C, 13. D, 24. E, 12.
+
+[warm, playful voice] Quantos números de 1 a 100 deixam resto 2 quando divididos por 7?
+
+[warm, clear voice] Na figura: Os números 2, 9, 16, 23 e 30, de 7 em 7, e depois reticências.
+
+[warm, clear voice, reading options slowly] A, 15. B, 14. C, 16. D, 7. E, 13.
+
+[warm, playful voice] Sobre quem quebrou o vaso, Ana diz: “Foi a Bia”. Bia diz: “Foi o Caio”. Caio diz: “Não fui eu”. Só uma fala é mentira. Quem quebrou?
+
+[warm, clear voice] Na figura: Ana diz: foi a Bia. Bia diz: foi o Caio. Caio diz: não fui eu.
+
+[warm, clear voice, reading options slowly] A, Ana. B, Caio. C, Bia. D, Ana ou Caio. E, Não dá para saber.
+
+[warm, playful voice] A figura mostra a vista de frente e a vista de cima de uma montagem de cubos iguais. No máximo, quantos cubos a montagem pode ter?
+
+[warm, clear voice] Na figura: Vista de frente: três colunas com 2, 1 e 3 cubos. Vista de cima: 3 colunas e 2 fileiras, todas ocupadas.
+
+[warm, clear voice, reading options slowly] A, 9. B, 6. C, 18. D, 12. E, 10.
+
+[warm, playful voice] Quantos números de três algarismos têm a soma dos algarismos igual a 5?
+
+[warm, clear voice] Na figura: Três casas vazias para os algarismos, com a soma igual a 5.
+
+[warm, clear voice, reading options slowly] A, 6. B, 15. C, 5. D, 21. E, 12.
+
+[warm, playful voice] Bia tem 24 metros de cerca para um canteiro retangular. Cada lado mede um número inteiro de metros. Qual é a maior área que o canteiro pode ter?
+
+[warm, clear voice] Na figura: Canteiro retangular cercado, com 24 metros de cerca.
+
+[warm, clear voice, reading options slowly] A, 35 m². B, 32 m². C, 144 m². D, 24 m². E, 36 m².
+
+[warm, playful voice] A Bia tem 120 figurinhas. Primeiro, ela dá um terço delas à irmã. Depois, dá um quarto das que sobraram a um amigo.
+
+[warm, clear voice] Na figura: Uma barra inteira com a legenda 120 figurinhas. Embaixo, dois cartões em ordem: primeiro, um terço para a irmã; depois, um quarto do que sobrou para o amigo.
+
+[warm, clear voice] Item a. Quantas figurinhas sobram depois da primeira doação?
+
+[warm, clear voice] Item b. Quantas figurinhas sobram depois das duas doações?
+
+[warm, clear voice] Item c. Com qualquer quantidade que dê para dividir assim, sobra a metade da coleção. Explique por quê, com palavras ou barras.
+
+[warm, playful voice] Mesas quadradas são juntadas em fila. Cada mesa tem uma cadeira em cima e uma embaixo, e há uma cadeira em cada ponta da fila.
+
+[warm, clear voice] Na figura: À esquerda, uma mesa sozinha com 4 cadeiras: uma em cima, uma embaixo e uma em cada lado. À direita, três mesas juntas em fila, com 3 cadeiras em cima, 3 embaixo e uma em cada ponta: 8 cadeiras.
+
+[warm, clear voice] Item a. Quantas cadeiras tem uma fila de 4 mesas?
+
+[warm, clear voice] Item b. Quantas mesas tem a fila com 40 cadeiras?
+
+[warm, clear voice] Item c. Alguma fila acomoda exatamente 35 pessoas, sem sobrar cadeira? Explique como você sabe.
+
+[warm, playful voice] Os números de 1 a 9 vão nas nove casas de um quadrado 3 × 3, um em cada casa. Cada linha, cada coluna e cada diagonal tem a mesma soma.
+
+[warm, clear voice] Na figura: Um quadrado 3 × 3 com quatro números colocados: 8 no canto de cima à esquerda, 6 no canto de cima à direita, 7 no meio da coluna da direita e 4 no canto de baixo à esquerda. A casa do meio da linha de baixo tem um ponto de interrogação.
+
+[warm, clear voice] Item a. Qual é a soma de cada linha?
+
+[warm, clear voice] Item b. Qual número vai no meio da linha de baixo?
+
+[warm, clear voice] Item c. Explique por que o centro tem que ser 5, em qualquer quadrado assim.
+
+[warm, playful voice] Um código usa só as letras A, B e C, que podem se repetir, mas nunca lado a lado: ABA vale, AAB não vale.
+
+[warm, clear voice] Na figura: Três peças com as letras A, B e C. Embaixo, dois exemplos: o código ABA, marcado como válido, e o código AAB, marcado como não válido, porque tem duas letras A lado a lado.
+
+[warm, clear voice] Item a. Quantos códigos de 2 letras existem?
+
+[warm, clear voice] Item b. Quantos códigos de 3 letras existem? Organize numa árvore.
+
+[warm, clear voice] Item c. Explique, com palavras, por que cada letra a mais dobra a quantidade de códigos.
+
+[warm, playful voice] Um tabuleiro 4 × 4 é pintado como o de xadrez. Tiram-se os dois cantos opostos, ambos claros: de cima à esquerda e de baixo à direita. Um dominó cobre duas casas vizinhas.
+
+[warm, clear voice] Na figura: Um tabuleiro 4 × 4 com casas claras e escuras alternadas, como o de xadrez. Os cantos de cima à esquerda e de baixo à direita, ambos claros, foram tirados. Ao lado, um dominó cobrindo duas casas vizinhas.
+
+[warm, clear voice] Item a. Quantas casas claras sobraram?
+
+[warm, clear voice] Item b. Colocando 6 dominós sem sobrepor, quantas casas escuras ficam descobertas?
+
+[warm, clear voice] Item c. Explique por que os dominós nunca cobrem tudo o que sobrou.
+
+[warm, playful voice] Um retângulo de papel quadriculado tem 10 quadradinhos de comprimento e 8 de altura. De cada um dos quatro cantos, recorta-se um pedaço de 2 quadradinhos de comprimento e 1 de altura.
+
+[warm, clear voice] Na figura: Um retângulo quadriculado de 10 quadradinhos de comprimento e 8 de altura. Em cada canto, um pedaço de 2 quadradinhos deitados, lado a lado, aparece tracejado: é o que foi recortado.
+
+[warm, clear voice] Item a. Qual era a área do retângulo antes dos recortes?
+
+[warm, clear voice] Item b. Quantos quadradinhos sobram depois dos quatro recortes?
+
+[warm, clear voice] Item c. O contorno ficou maior, menor ou igual ao do retângulo? Explique.

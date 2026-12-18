@@ -129,19 +129,24 @@ export interface ActivityAssessmentSection {
   readonly to: number
 }
 
+/** No máximo quatro trechos por prova. */
+export const ASSESSMENT_MAX_SECTIONS = 4
+
 /**
  * Os trechos da prova, régua única do player, do relatório e do Admin: até 5 questões, um trecho
- * só; senão três, iguais quando o total divide por 3 (15 → 5, 24 → 8) e quase iguais quando não.
+ * só; 20 questões (a 1ª fase da OBMEP, 2h30) em quatro trechos de 5; senão três, iguais quando o
+ * total divide por 3 (15 → 5, 24 → 8) e quase iguais quando não.
  */
 export function assessmentSections(total: number): readonly ActivityAssessmentSection[] {
   const n = Math.max(0, Math.floor(total))
   if (n === 0) return []
   if (n <= 5) return [{ number: 1, from: 1, to: n }]
-  const base = Math.floor(n / 3),
-    rest = n % 3
+  const parts = n === 20 ? 4 : 3
+  const base = Math.floor(n / parts),
+    rest = n % parts
   const sections: ActivityAssessmentSection[] = []
   let from = 1
-  for (let i = 0; i < 3; i++) {
+  for (let i = 0; i < parts; i++) {
     const size = base + (i < rest ? 1 : 0)
     sections.push({ number: i + 1, from, to: from + size - 1 })
     from += size
@@ -175,6 +180,45 @@ export function canguruScore(
     else if (question.outcome === 'wrong') points -= value * CANGURU_SCORING.wrongPenalty
   }
   return { base: CANGURU_SCORING.base, points, maximum }
+}
+
+/**
+ * A 2ª fase da OBMEP do Inventor: cada questão vem em três passos seguidos, com a família
+ * `…:qN:a`, `…:qN:b` e `…:qN:c`. Os itens a e b valem 4 e 6 pontos e se corrigem na hora; o c
+ * vale até 10, pela nota do responsável (10, 6, 2 ou 0).
+ */
+export const OBMEP_ITEM_POINTS = { a: 4, b: 6, c: 10 } as const
+export const OBMEP_ITEM_GRADES: readonly number[] = [10, 6, 2, 0]
+
+export function obmepItemOf(
+  problemFamilyKey: string | null | undefined,
+): { question: number; item: 'a' | 'b' | 'c' } | null {
+  const found = /:q(\d{1,2}):([abc])$/.exec(problemFamilyKey ?? '')
+  return found ? { question: Number(found[1]), item: found[2] as 'a' | 'b' | 'c' } : null
+}
+
+export function obmepSecondPhaseScore(
+  steps: readonly {
+    problemFamilyKey: string | null
+    outcome: ActivityAssessmentQuestionOutcome
+    grade: number | null
+  }[],
+): { points: number; maximum: number; pendingItems: number } | null {
+  const items = steps.map((step) => ({ ...step, item: obmepItemOf(step.problemFamilyKey) }))
+  if (!items.length || items.some((step) => step.item === null)) return null
+  let points = 0,
+    maximum = 0,
+    pendingItems = 0
+  for (const step of items) {
+    const item = step.item?.item ?? 'a'
+    maximum += OBMEP_ITEM_POINTS[item]
+    if (item === 'c') {
+      if (step.outcome === 'blank') continue
+      if (step.grade === null) pendingItems++
+      else points += step.grade
+    } else if (step.outcome === 'correct') points += OBMEP_ITEM_POINTS[item]
+  }
+  return { points, maximum, pendingItems }
 }
 
 /** `explorador-aula-NN` é a aula NN do curso, a parada NN do Explorador Básico. */
@@ -213,8 +257,15 @@ export const ActivityAssessmentQuestionSchema = z
     activeSeconds: count.max(7_200).nullable(),
     /** Quantas vezes pediu a leitura; null em resposta de antes da medição. */
     readAloud: count.max(99).nullable(),
-    /** Marcou para revisar (a bandeirinha); null quando a prova não tem a marcação. */
+    /** Marcou para revisar (a bandeirinha; no Inventor, "vou verificar"); null quando a prova não
+     * tem a marcação. */
     flagged: z.boolean().nullable(),
+    /** Disse que conferiu ("conferi", Inventor); null quando a prova não tem a marcação. */
+    checked: z.boolean().nullable(),
+    /** O relógio esteve à vista nesta questão (Inventor); null quando a prova não mede. */
+    clockShown: z.boolean().nullable(),
+    /** A nota do responsável na questão explicada (2ª fase da OBMEP: 10, 6, 2 ou 0); null sem nota. */
+    grade: z.number().int().min(0).max(10).nullable(),
   })
   .refine(
     (value) =>
@@ -257,12 +308,28 @@ export const ActivityAssessmentReportSchema = z
           activeSeconds: count.nullable(),
         }),
       )
-      .max(3),
+      .max(ASSESSMENT_MAX_SECTIONS),
     /** Em quantas questões pediu a leitura e quantas vezes ao todo; null sem nenhuma medição. */
     readQuestions: count.nullable(),
     readAloudTotal: count.nullable(),
     /** Quantas questões ficaram marcadas para revisar; null quando nenhuma resposta traz a marcação. */
     markedQuestions: count.nullable(),
+    /** Das marcadas para revisar ("vou verificar"), quantas estavam certas; null sem a marcação. */
+    markedCorrect: count.nullable(),
+    /** Quantas a criança disse ter conferido, e quantas destas estavam certas (Inventor). */
+    checkedQuestions: count.nullable(),
+    checkedCorrect: count.nullable(),
+    /** Em quantas questões o relógio esteve à vista; null quando a prova não mede. */
+    clockShownQuestions: count.nullable(),
+    /** A 2ª fase da OBMEP: itens a e b corrigidos na hora, c pela nota do responsável. */
+    obmep: z
+      .strictObject({
+        points: count,
+        maximum: z.number().int().positive(),
+        /** Itens c ainda sem a nota do responsável. */
+        pendingItems: count,
+      })
+      .nullable(),
   })
   .refine(
     (value) =>
@@ -324,11 +391,17 @@ export interface ActivityAssessmentStepFact {
     /** Do `support` da última resposta (salva ou enviada); ausente em respostas antigas. */
     readonly readAloud?: number | null
     readonly activeSeconds?: number | null
-    /** A bandeirinha da última resposta. */
+    /** A bandeirinha ("vou verificar") da última resposta. */
     readonly flagged?: boolean | null
+    /** O "conferi" da última resposta (Inventor). */
+    readonly checked?: boolean | null
+    /** O relógio esteve à vista (Inventor). */
+    readonly clockShown?: boolean | null
     /** Numérica entregue em branco (`state.blank`). */
     readonly blank?: boolean | null
   } | null
+  /** A nota do responsável na questão explicada (0, 2, 6 ou 10); ausente sem nota. */
+  readonly grade?: number | null
 }
 
 const measured = (value: number | null | undefined, max: number) =>
@@ -350,6 +423,10 @@ function assessmentQuestion(fact: ActivityAssessmentStepFact, number: number) {
     activeSeconds: measured(fact.response?.activeSeconds, 7_200),
     readAloud: measured(fact.response?.readAloud, 99),
     flagged: typeof fact.response?.flagged === 'boolean' ? fact.response.flagged : null,
+    checked: typeof fact.response?.checked === 'boolean' ? fact.response.checked : null,
+    clockShown: typeof fact.response?.clockShown === 'boolean' ? fact.response.clockShown : null,
+    grade:
+      typeof fact.grade === 'number' && OBMEP_ITEM_GRADES.includes(fact.grade) ? fact.grade : null,
   }
   const response = fact.response?.submitted ? fact.response : null
   const blank = { ...base, outcome: 'blank', answer: null, errorHint: null } as const
@@ -456,6 +533,27 @@ export function activityAssessmentReport(input: {
     markedQuestions: questions.some((question) => question.flagged !== null)
       ? questions.filter((question) => question.flagged === true).length
       : null,
+    markedCorrect: questions.some((question) => question.flagged !== null)
+      ? questions.filter((question) => question.flagged === true && question.outcome === 'correct')
+          .length
+      : null,
+    checkedQuestions: questions.some((question) => question.checked !== null)
+      ? questions.filter((question) => question.checked === true).length
+      : null,
+    checkedCorrect: questions.some((question) => question.checked !== null)
+      ? questions.filter((question) => question.checked === true && question.outcome === 'correct')
+          .length
+      : null,
+    clockShownQuestions: questions.some((question) => question.clockShown !== null)
+      ? questions.filter((question) => question.clockShown === true).length
+      : null,
+    obmep: obmepSecondPhaseScore(
+      questions.map((question, index) => ({
+        problemFamilyKey: input.steps[index]?.problemFamilyKey ?? null,
+        outcome: question.outcome,
+        grade: question.grade,
+      })),
+    ),
   })
 }
 
@@ -502,7 +600,7 @@ export const ActivityAssessmentResultsRevisionSchema = z.strictObject({
         averageActiveSeconds: z.number().min(0).nullable(),
       }),
     )
-    .max(3),
+    .max(ASSESSMENT_MAX_SECTIONS),
   questions: z.array(ActivityAssessmentResultsQuestionSchema).max(200),
 })
 export const ActivityAssessmentResultsSchema = z.strictObject({

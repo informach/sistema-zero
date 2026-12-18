@@ -230,7 +230,7 @@ export type Correcao = Readonly<{
   aula: number | null
 }>
 
-const AULA = /^(?:explorador|construtor)-aula-(\d{1,2})$/
+const AULA = /^(?:explorador|construtor|inventor)-aula-(\d{1,2})$/
 export function aulaDaHabilidade(skillKey: string | null | undefined): number | null {
   const match = skillKey ? AULA.exec(skillKey) : null
   const aula = match ? Number(match[1]) : Number.NaN

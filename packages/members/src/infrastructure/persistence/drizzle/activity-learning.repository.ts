@@ -62,6 +62,9 @@ const AssessmentReportRowSchema = z.object({
           activeSeconds: z.number().nullable(),
           /** A bandeirinha (`support.flagged`) e a numérica em branco (`state.blank`). */
           flagged: z.boolean().nullable(),
+          /** O "conferi" (`support.checked`) e o relógio à vista (`support.clockShown`), do Inventor. */
+          checked: z.boolean().nullable().optional(),
+          clockShown: z.boolean().nullable().optional(),
           blank: z.boolean().nullable(),
         })
         .nullable(),
@@ -253,6 +256,10 @@ export class DrizzleActivityLearningRepository {
                 then e.interaction_payload#>'{support,activeSeconds}' end,
               'flagged',case when jsonb_typeof(e.interaction_payload#>'{support,flagged}')='boolean'
                 then e.interaction_payload#>'{support,flagged}' end,
+              'checked',case when jsonb_typeof(e.interaction_payload#>'{support,checked}')='boolean'
+                then e.interaction_payload#>'{support,checked}' end,
+              'clockShown',case when jsonb_typeof(e.interaction_payload#>'{support,clockShown}')='boolean'
+                then e.interaction_payload#>'{support,clockShown}' end,
               'blank',coalesce(e.interaction_payload#>>'{state,blank}','false')='true')
             from members.participation_evidence e
             where e.attempt_id=a.id and e.actor_id=${profileId}::uuid and e.step_id::text=t.step->>'id'

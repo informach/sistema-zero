@@ -14,6 +14,8 @@ import {
   canguruQuestionPoints,
   canguruScore,
   exploradorLessonOf,
+  obmepItemOf,
+  obmepSecondPhaseScore,
 } from '../src/activity-learning'
 
 const choices = [
@@ -84,8 +86,14 @@ test('por questão: tema do critério, aula, letra, texto, certa e o que o erro 
     activeSeconds: null,
     readAloud: null,
     flagged: null,
+    checked: null,
+    clockShown: null,
+    grade: null,
   })
   expect(report.markedQuestions).toBeNull()
+  expect(report.checkedQuestions).toBeNull()
+  expect(report.clockShownQuestions).toBeNull()
+  expect(report.obmep).toBeNull()
   expect(report.sections).toEqual([{ number: 1, from: 1, to: 4, activeSeconds: null }])
   expect(report.readQuestions).toBeNull()
   expect(report.questions[1]).toMatchObject({
@@ -412,4 +420,136 @@ test('agregado da numérica: o erro típico é a resposta errada mais repetida',
     rate: 2 / 4,
     hint: 'Somou em vez de tirar as 17.',
   })
+})
+
+test('régua: 20 questões (1ª fase da OBMEP) em quatro trechos de 5; os outros totais seguem iguais', () => {
+  expect(assessmentSections(20).map((t) => [t.from, t.to])).toEqual([
+    [1, 5],
+    [6, 10],
+    [11, 15],
+    [16, 20],
+  ])
+  expect(assessmentSections(18)).toHaveLength(3)
+  expect(assessmentSections(30).map((t) => t.to - t.from + 1)).toEqual([10, 10, 10])
+  const report = activityAssessmentReport({
+    startedAt: '2026-12-18T13:00:00.000Z',
+    completedAt: '2026-12-18T15:00:00.000Z',
+    steps: Array.from({ length: 20 }, (_, i) =>
+      step(i + 1, 'a', {
+        skillKey: `inventor-aula-${String(i + 1).padStart(2, '0')}`,
+        problemFamilyKey: 'simulado-inventor:obmep-1-fase-1',
+      }),
+    ),
+  })
+  expect(report.sections).toHaveLength(4)
+})
+
+test('Inventor: "conferi", "vou verificar" e o relógio à vista no relatório', () => {
+  const inventor = (n: number, choiceId: string, support: Record<string, unknown>) =>
+    step(n, choiceId, {
+      skillKey: `inventor-aula-${String(n).padStart(2, '0')}`,
+      problemFamilyKey: 'simulado-inventor:obmep-1-fase-1',
+      response: {
+        result: choiceId === 'a' ? 'passed' : 'not_yet',
+        submitted: true,
+        choiceId,
+        summary: `Alternativa registrada: ${choiceId}`,
+        feedback: '',
+        ...support,
+      },
+    })
+  const report = activityAssessmentReport({
+    startedAt: '2026-12-18T13:00:00.000Z',
+    completedAt: '2026-12-18T13:30:00.000Z',
+    steps: [
+      inventor(1, 'a', { checked: true, flagged: false, clockShown: true }),
+      inventor(2, 'b', { checked: true, flagged: false, clockShown: false }),
+      inventor(3, 'a', { checked: false, flagged: true }),
+      inventor(4, 'c', { checked: false, flagged: true }),
+    ],
+  })
+  expect(report.questions.map((q) => q.checked)).toEqual([true, true, false, false])
+  expect(report.questions[0]?.lesson).toBeNull()
+  expect(report).toMatchObject({
+    checkedQuestions: 2,
+    checkedCorrect: 1,
+    markedQuestions: 2,
+    markedCorrect: 1,
+    clockShownQuestions: 1,
+    obmep: null,
+  })
+})
+
+const item = (
+  question: number,
+  letra: 'a' | 'b' | 'c',
+  result: 'passed' | 'not_yet' | 'recorded' | null,
+  grade?: number,
+): ActivityAssessmentStepFact => ({
+  title: `Questão ${question} · item ${letra}`,
+  criterion: `Questão ${question}: Mesas e cadeiras (item ${letra}).`,
+  skillKey: 'inventor-aula-09',
+  problemFamilyKey: `simulado-inventor:obmep-1-fase-2:q${question}:${letra}`,
+  kind: letra === 'c' ? 'justification' : 'numeric',
+  choices: null,
+  answerId: null,
+  feedbackByChoiceId: null,
+  response:
+    result === null
+      ? {
+          result: 'not_yet',
+          submitted: true,
+          choiceId: null,
+          summary: '',
+          feedback: 'Ficou em branco.',
+          blank: true,
+        }
+      : {
+          result,
+          submitted: true,
+          choiceId: null,
+          summary: 'Resposta registrada: 10.',
+          feedback: '',
+        },
+  ...(grade === undefined ? {} : { grade }),
+})
+
+test('2ª fase da OBMEP: a e b na hora, c pela nota do responsável', () => {
+  expect(obmepItemOf('simulado-inventor:obmep-1-fase-2:q2:c')).toEqual({ question: 2, item: 'c' })
+  expect(obmepItemOf('simulado-inventor:obmep-1-fase-1')).toBeNull()
+  const report = activityAssessmentReport({
+    startedAt: '2026-12-18T13:00:00.000Z',
+    completedAt: '2026-12-18T15:00:00.000Z',
+    steps: [
+      item(1, 'a', 'passed'),
+      item(1, 'b', 'not_yet'),
+      item(1, 'c', 'recorded', 6),
+      item(2, 'a', 'passed'),
+      item(2, 'b', 'passed'),
+      item(2, 'c', 'recorded'),
+    ],
+  })
+  expect(report.questions.map((q) => q.outcome)).toEqual([
+    'correct',
+    'wrong',
+    'recorded',
+    'correct',
+    'correct',
+    'recorded',
+  ])
+  expect(report.questions[2]?.grade).toBe(6)
+  expect(report.obmep).toEqual({ points: 4 + 6 + 4 + 6, maximum: 40, pendingItems: 1 })
+  // Uma nota fora dos níveis (10, 6, 2, 0) não entra.
+  expect(
+    activityAssessmentReport({
+      startedAt: '2026-12-18T13:00:00.000Z',
+      completedAt: '2026-12-18T15:00:00.000Z',
+      steps: [item(1, 'a', null), item(1, 'b', null), item(1, 'c', 'recorded', 7)],
+    }).obmep,
+  ).toEqual({ points: 0, maximum: 20, pendingItems: 1 })
+  expect(
+    obmepSecondPhaseScore([
+      { problemFamilyKey: 'simulado-inventor:obmep-1-fase-2:q1:c', outcome: 'blank', grade: null },
+    ]),
+  ).toEqual({ points: 0, maximum: 10, pendingItems: 0 })
 })

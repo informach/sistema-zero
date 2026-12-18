@@ -22,6 +22,7 @@ import {
   parseActivityPiecesArrangement,
   parseActivityPiecesState,
 } from '../activity-pieces/schemas'
+import { ExamDrawingRefSchema, ExamVoiceRefSchema } from './explained-answer'
 import { ActivityInteractionFigureSchema } from './figures'
 import {
   ACTIVITY_GRID_COMMANDS,
@@ -633,6 +634,11 @@ export const ActivityInteractionStateSchema = z
       .strictObject({
         kind: z.literal('justification'),
         answer: z.string().max(ACTIVITY_JUSTIFICATION_ANSWER_MAX),
+        /** Prova (item c da 2ª fase do Inventor): o desenho e a fala, só a chave e as medidas. */
+        drawing: ExamDrawingRefSchema.optional(),
+        voice: ExamVoiceRefSchema.optional(),
+        /** Prova: o item ficou em branco (pulado e entregue assim). Conta como respondido. */
+        blank: z.literal(true).optional(),
       })
       .readonly(),
   ])
@@ -746,6 +752,12 @@ export function parseActivityInteractionState(
   )
     throw new Error('A justificativa ultrapassa o limite desta atividade.')
   if (state.kind === 'numeric' && state.blank && state.answer !== '')
+    throw new Error('Uma questão em branco não pode ter uma resposta.')
+  if (
+    state.kind === 'justification' &&
+    state.blank &&
+    (state.answer.trim() !== '' || state.drawing || state.voice)
+  )
     throw new Error('Uma questão em branco não pode ter uma resposta.')
   if (definition.kind === 'lab') return parseActivityLabState(definition.config, state)
   if (definition.kind === 'pieces') return parseActivityPiecesState(definition.config, state)

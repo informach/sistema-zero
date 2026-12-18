@@ -16,7 +16,11 @@ import {
 } from '../src/activity-library'
 import { interactiveFixture } from './support/activity-interactive-fixture'
 import { first } from './support/activity-library-fixture'
-import { questionChoice, questionNumeric } from './support/activity-question-fixtures'
+import {
+  questionChoice,
+  questionJustification,
+  questionNumeric,
+} from './support/activity-question-fixtures'
 
 const figura = (change: Record<string, unknown> = {}) => ({
   kind: 'explorador',
@@ -123,6 +127,38 @@ describe('correção da prova encerrada', () => {
         skillKey: 'explorador-aula-03',
       },
     ])
+  })
+  test('a questão explicada traz o caminho, um jeito de resolver e a rubrica', () => {
+    const content = interactiveFixture()
+    const variant = first(content.variants)
+    const parsed = ActivityPublicationContentSchema.parse({
+      ...content,
+      variants: [
+        {
+          ...variant,
+          interactionPolicy: { mode: 'assessment' },
+          steps: variant.steps.map((step, index) =>
+            index === 0
+              ? {
+                  ...step,
+                  workspace: {
+                    kind: 'interactive',
+                    interaction: { ...questionJustification, hints: [] },
+                  },
+                }
+              : step,
+          ),
+        },
+      ],
+    })
+    const chosen = first(parsed.variants)
+    expect(toActivityAssessmentReview(parsed, chosen.id)[0]).toMatchObject({
+      stepId: first(chosen.steps).id,
+      answerId: null,
+      explanation: questionJustification.solution.explanation,
+      sampleResponse: questionJustification.solution.sampleResponse,
+      rubric: questionJustification.solution.rubric,
+    })
   })
   test('fora do modo avaliação não devolve gabarito', () => {
     const content = comEscolha('practice')
@@ -255,4 +291,22 @@ describe('prova do Construtor: número em branco, correção da numérica e a ba
       ).support?.flagged,
     ).toBe(true)
   })
+})
+
+test('Inventor: "conferi" vale o mais novo; o relógio à vista, uma vez ligado, fica', () => {
+  const comApoio = (support: Record<string, unknown>) => ({
+    withSupport: false,
+    support: { access: false, solutionHint: false, openedHints: 0, ...support },
+  })
+  const ligado = mergeActivityInteractionSupport(
+    comApoio({ checked: false, clockShown: false }),
+    comApoio({ checked: true, clockShown: true }),
+  )
+  expect(ligado.support).toMatchObject({ checked: false, clockShown: true })
+  const sem = mergeActivityInteractionSupport(comApoio({}), comApoio({ checked: true }))
+  expect(sem.support?.checked).toBe(true)
+  expect(sem.support?.clockShown).toBeUndefined()
+  expect(mergeActivityInteractionSupport(comApoio({}), comApoio({})).support).not.toHaveProperty(
+    'checked',
+  )
 })

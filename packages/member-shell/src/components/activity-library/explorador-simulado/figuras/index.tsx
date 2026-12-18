@@ -6,6 +6,10 @@ import { DESENHOS_CONSTRUTOR_FASE1 } from './construtor-fase1'
 import { DESENHOS_CONSTRUTOR_FASE2 } from './construtor-fase2'
 import { DESENHOS_FASE1 } from './fase1'
 import { DESENHOS_FASE2 } from './fase2'
+import { DESENHOS_INVENTOR_CANGURU_B } from './inventor-canguru-b'
+import { DESENHOS_INVENTOR_CANGURU_E } from './inventor-canguru-e'
+import { DESENHOS_INVENTOR_FASE1 } from './inventor-fase1'
+import { DESENHOS_INVENTOR_FASE2 } from './inventor-fase2'
 
 export { AlternativaDesenho } from './formas'
 
@@ -17,6 +21,10 @@ export const DESENHOS_DO_EXPLORADOR = {
   ...DESENHOS_CONSTRUTOR_FASE2,
   ...DESENHOS_CONSTRUTOR_CANGURU_P,
   ...DESENHOS_CONSTRUTOR_CANGURU_E,
+  ...DESENHOS_INVENTOR_FASE1,
+  ...DESENHOS_INVENTOR_FASE2,
+  ...DESENHOS_INVENTOR_CANGURU_E,
+  ...DESENHOS_INVENTOR_CANGURU_B,
 }
 
 type FiguraDoExplorador = Extract<ActivityInteractionFigure, { kind: 'explorador' }>
