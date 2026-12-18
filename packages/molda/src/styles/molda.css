@@ -6885,3 +6885,219 @@
     overflow-x: auto;
   }
 }
+
+/*
+ * ⭐ Molda do Arquiteto, rodada 2 (18/12/2026, prancha 4): escala pela finalidade, ferramentas
+ * novas (Pivô, Puxar, Malha, Unir) com a carta "nova nesta faixa", poses 2 a 4, critérios por
+ * vista e o painel "Decisões e pendências" (Alternativas lado a lado). Alvos de 44 px (o item da
+ * régua do Inventor), foco visível herdado dos `.mld-fx-*`.
+ */
+@layer components {
+  .mld-arq-seg4 {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 0.25rem;
+  }
+  .mld-arq-lados {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.25rem;
+  }
+  .mld-arq-seg4 .mld-fx-pill,
+  .mld-arq-lados .mld-fx-pill {
+    justify-content: center;
+    min-height: var(--mld-fx-item, 2.75rem);
+    padding: 0 0.375rem;
+    font-size: 0.8125rem;
+  }
+  .mld-arq-escala__frase {
+    margin: 0;
+    padding: 0.5rem 0.625rem;
+    border-radius: 0.75rem;
+    background: #fff3c4;
+    color: #7a5200;
+    font-size: 0.8125rem;
+    font-weight: 900;
+    line-height: 1.4;
+  }
+  .mld-arq-escala__frase[data-ok] {
+    background: #dcf0e4;
+    color: #005639;
+  }
+  .mld-arq-ferramentas {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.375rem;
+    margin: 0;
+    padding: 0;
+    border: 0;
+  }
+  .mld-arq-ferramenta {
+    flex-direction: column;
+    justify-content: center;
+    min-height: var(--mld-fx-item, 2.75rem);
+    gap: 0.125rem;
+  }
+  .mld-arq-ferramenta[aria-pressed="true"] {
+    box-shadow: 0 0 0 2px #0e7c86;
+    color: #095a61;
+  }
+  .mld-arq-selo {
+    color: #0b7a3e;
+    font-size: 0.6875rem;
+    font-weight: 900;
+  }
+  .mld-arq-novidade {
+    display: flex;
+    flex-direction: column;
+    gap: 0.375rem;
+    padding: 0.625rem;
+    border-radius: 0.875rem;
+    background: #eaf7ef;
+    box-shadow: 0 0 0 2px #2fbf71;
+  }
+  .mld-arq-novidade__titulo {
+    font-family: var(--mld-fx-display);
+    font-size: 1rem;
+  }
+  .mld-arq-poses {
+    display: flex;
+    flex-direction: column;
+    gap: 0.375rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .mld-arq-pose {
+    display: flex;
+    align-items: center;
+    gap: 0.375rem;
+    padding: 0.25rem;
+    border-radius: 0.75rem;
+  }
+  .mld-arq-pose[data-escolhida] {
+    background: #e7f4f5;
+    box-shadow: 0 0 0 2px #0e7c86;
+  }
+  .mld-arq-pose__ver {
+    width: var(--mld-fx-item, 2.75rem);
+    flex: none;
+    justify-content: center;
+  }
+  .mld-arq-pose__nome {
+    min-width: 0;
+    min-height: var(--mld-fx-item, 2.75rem);
+    flex: 1 1 0%;
+    padding: 0 0.5rem;
+    border: 0;
+    border-radius: 0.625rem;
+    background: #fff;
+    box-shadow: 0 0 0 1.5px #d6deea;
+    color: #0f1a33;
+    font: inherit;
+    font-size: 0.875rem;
+    font-weight: 800;
+  }
+  .mld-arq-pose__nome:focus-visible {
+    outline: 3px solid #1b5cf3;
+    outline-offset: 1px;
+  }
+  .mld-arq-mudaram {
+    margin: 0;
+    color: #8e1650;
+    font-size: 0.8125rem;
+    font-weight: 900;
+  }
+  .mld-arq-criterio[data-estado="naoPassou"] {
+    background: #fde7e5;
+    box-shadow: 0 0 0 2px #f0a39c;
+  }
+  .mld-inv-chip[data-estado="naoPassou"] {
+    background: #fde7e5;
+    color: #a3261f;
+  }
+  .mld-arq-painel {
+    width: 30rem;
+    max-height: calc(100% - 6rem);
+    overflow-y: auto;
+  }
+  .mld-arq-decisoes,
+  .mld-arq-votos {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+  .mld-arq-decisao {
+    display: flex;
+    flex-direction: column;
+    gap: 0.125rem;
+    padding: 0.5rem 0.625rem;
+    border-radius: 0.75rem;
+    background: #f4f7fb;
+    font-size: 0.8125rem;
+    line-height: 1.4;
+  }
+  .mld-arq-pendencias {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.5rem;
+  }
+  .mld-arq-pendencias__lado {
+    display: flex;
+    flex-direction: column;
+    gap: 0.375rem;
+    padding: 0.5rem;
+    border-radius: 0.75rem;
+    background: #f4f7fb;
+  }
+  .mld-arq-pendencias__lado[data-lado="minima"] {
+    background: #e7f4f5;
+  }
+  .mld-arq-pendencia {
+    display: flex;
+    gap: 0.25rem;
+  }
+  .mld-arq-pendencia__texto {
+    min-width: 0;
+    flex: 1 1 0%;
+    justify-content: flex-start;
+    text-align: left;
+  }
+  .mld-arq-campo--cresce {
+    min-width: 0;
+    flex: 1 1 0%;
+  }
+  .mld-arq-lado-a-lado {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.5rem;
+  }
+  .mld-arq-alternativa {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    margin: 0;
+    padding: 0.375rem;
+    border-radius: 0.75rem;
+    background: #f4f7fb;
+    color: #46536e;
+    font-size: 0.75rem;
+    font-weight: 900;
+    text-align: center;
+  }
+  .mld-arq-voto {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+  }
+  .mld-arq-voto__nome {
+    font-size: 0.8125rem;
+    font-weight: 900;
+  }
+}
+
+@media (max-width: 64rem), (max-height: 35rem) {
+  .mld-arq-painel {
+    max-height: calc(100% - 5rem);
+  }
+}

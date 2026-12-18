@@ -24,6 +24,7 @@
  * de descer subiria de novo).
  */
 
+import { moldaDeclaredFormatVersion } from '@sistemazero/core/creations/molda-format'
 import type {
   MoldaAsset,
   MoldaAssetSummary,
@@ -271,6 +272,23 @@ export function createCloudMirroredMoldaPersistence(options: {
   }
 
   /**
+   * A versão que uma cena (geração 2 em diante) declara à nuvem: a do JSON (o `sceneToJson` escreve
+   * pelo CONTEÚDO: 2 sem nada das faixas, 3 com versões nomeadas, 4 com o Inventor, 5 com o
+   * Arquiteto), nunca abaixo do passo publicado (`moldaDeclaredFormatVersion`, o mesmo piso do
+   * rascunho da aula).
+   *
+   * ⚠️ Por que o piso: a conta nunca rebaixa a versão de um item e recusa quem declara menos
+   * (`CREATION_CLIENT_OUTDATED`). Declarar só a do JSON prendia no "atualize a página" a criança
+   * que apagou a última versão guardada (o JSON volta a 2 e o item na conta segue em 3/4/5).
+   * JSON acima do que este espelho lê declara a dele: a declarada nunca fica abaixo do documento.
+   */
+  function sceneFormatVersion(json: string): number {
+    const version = formatVersionOf(json)
+    if (version !== null && version > MOLDA_MAX_READ_VERSION) return version
+    return moldaDeclaredFormatVersion(version, MOLDA_MAX_READ_VERSION)
+  }
+
+  /**
    * O único ponto de despacho por geração. Tudo o que o espelho faz com uma criação passa
    * por aqui: quem lê, grava, copia e apaga é a persistência dona daquele documento.
    */
@@ -284,10 +302,9 @@ export function createCloudMirroredMoldaPersistence(options: {
           name: next.summary.name,
           kind: next.summary.kind,
           updatedAt: next.summary.updatedAt,
-          // 2, ou 3 quando o gravador da cena escreveu as versões do Construtor (passo B de
-          // `CONSTRUTOR_FORMATO`): a nuvem guarda a geração do JSON que sobe, e um cliente que só
-          // lê 2 não baixa nem sobe por cima de um 3.
-          formatVersion: formatVersionOf(next.json) ?? 2,
+          // A declarada (18/12/2026): a geração do JSON, nunca abaixo do passo publicado
+          // (`sceneFormatVersion`). Um cliente que só lê 4 não baixa nem sobe por cima de um 5.
+          formatVersion: sceneFormatVersion(next.json),
           // Pelo MESMO portão do v1 (prefixo `data:image/` + teto de caracteres da reserva):
           // hoje os dois números coincidem por duplicação, e no dia em que o orçamento de
           // miniatura do documento divergir do da reserva, toda subida v2 passaria a levar
@@ -313,7 +330,7 @@ export function createCloudMirroredMoldaPersistence(options: {
       const version = formatVersionOf(json)
       if (version === null) return null
       if (version > maxReadVersion) throw new MoldaUnsupportedVersionError(version)
-      // A geração da cena: 2, ou 3 com as versões nomeadas do Construtor.
+      // A geração da cena (2 a 5, pelo conteúdo do JSON); o que sobe de novo passa pelo `read`.
       if (version >= 2) {
         const found = scene?.inspect(json)
         if (!found || found.id !== id) return null

@@ -1,5 +1,15 @@
 # CLAUDE.md — @sistemazero/core
 
+## A versão que o Molda declara à conta (18/12/2026)
+
+`creations/molda-format.ts` (subpath `@sistemazero/core/creations/molda-format`, fora do barril):
+`MOLDA_SCENE_FORMAT_VERSION` (2), `moldaWriteFormatFloor()` (5/4/3/2 pelos interruptores
+`ARQUITETO_FORMATO`, `INVENTOR_FORMATO`, `CONSTRUTOR_FORMATO`: o passo publicado, nunca o conteúdo)
+e `moldaDeclaredFormatVersion(versaoDoJson, tetoDeLeitura)` (a do JSON, nunca abaixo do piso; torto
+ou acima do teto = o piso). A régua única do rascunho da aula e da criação livre do member-shell:
+a conta nunca rebaixa um item e o `sceneToJson` escreve pelo conteúdo, então declarar só a do JSON
+prendia quem apagou a última versão. Teste: `src/creations/molda-format.test.ts`.
+
 ## O trabalho do Arquiteto e os interruptores da faixa na aula e no pixel (17/12/2026)
 
 - `creations/arquiteto-work.ts` (só pelo subpath `@sistemazero/core/creations/arquiteto-work`, fora

@@ -13,10 +13,10 @@
  * a subida é tentativa (como sempre foi): a nuvem do rascunho nunca prende a criança.
  */
 import {
-  ARQUITETO_FORMATO,
-  CONSTRUTOR_FORMATO,
-  INVENTOR_FORMATO,
-} from '@sistemazero/core/creations/named-versions'
+  MOLDA_SCENE_FORMAT_VERSION,
+  moldaDeclaredFormatVersion,
+  moldaWriteFormatFloor,
+} from '@sistemazero/core/creations/molda-format'
 
 /** O que a pílula do bloco mostra. */
 export type LessonDraftStatus = 'idle' | 'saving' | 'saved' | 'offline' | 'error' | 'unsupported'
@@ -42,7 +42,7 @@ export interface LessonDraftState {
  * `formatVersion: 2`). É o piso do que a página declara; o que ela declara de fato é
  * `lessonMoldaDeclaredFormatVersion`.
  */
-export const LESSON_MOLDA_FORMAT_VERSION = 2
+export const LESSON_MOLDA_FORMAT_VERSION = MOLDA_SCENE_FORMAT_VERSION
 
 /**
  * O mais novo que esta página LÊ no rascunho do Molda da aula: 3 = versões nomeadas (Construtor),
@@ -55,20 +55,17 @@ export const LESSON_MOLDA_FORMAT_VERSION = 2
 export const LESSON_MOLDA_MAX_READ_VERSION = 5
 
 /**
- * A geração que o gravador de agora PODE escrever, pelos interruptores do rollout (o mesmo critério
- * do `sceneToJson`): 5 com `ARQUITETO_FORMATO.grava`, 4 com o do Inventor, 3 com o do Construtor,
- * senão 2. Função do PASSO publicado, nunca do conteúdo.
+ * A geração que o gravador de agora PODE escrever, pelos interruptores do rollout. Desde 18/12/2026
+ * é o piso comum do Molda (`moldaWriteFormatFloor`, `@sistemazero/core/creations/molda-format`),
+ * o mesmo da criação livre (`lib/molda-cloud-persistence.ts`); o nome antigo fica para a aula.
  */
 export function lessonMoldaWriteFormatVersion(): number {
-  if (ARQUITETO_FORMATO.grava) return 5
-  if (INVENTOR_FORMATO.grava) return 4
-  if (CONSTRUTOR_FORMATO.grava) return 3
-  return LESSON_MOLDA_FORMAT_VERSION
+  return moldaWriteFormatFloor()
 }
 
 /**
  * A versão que a subida do rascunho do Molda declara à conta: a do JSON (`formatVersion` que o
- * `sceneToJson` escreveu), nunca abaixo do passo publicado (`lessonMoldaWriteFormatVersion`).
+ * `sceneToJson` escreveu), nunca abaixo do passo publicado (`moldaDeclaredFormatVersion`).
  *
  * ⚠️ Por que o piso do passo: a conta nunca rebaixa a versão de um item e recusa quem declara menos
  * do que ele já tem (`CREATION_CLIENT_OUTDATED`). O `sceneToJson` escreve conforme o CONTEÚDO (sem
@@ -78,14 +75,10 @@ export function lessonMoldaWriteFormatVersion(): number {
  * página o recusa antes de chegar aqui.
  */
 export function lessonMoldaDeclaredFormatVersion(wire: unknown): number {
-  const step = lessonMoldaWriteFormatVersion()
-  const value = (wire as { formatVersion?: unknown } | null)?.formatVersion
-  return typeof value === 'number' &&
-    Number.isSafeInteger(value) &&
-    value >= LESSON_MOLDA_FORMAT_VERSION &&
-    value <= LESSON_MOLDA_MAX_READ_VERSION
-    ? Math.max(value, step)
-    : step
+  return moldaDeclaredFormatVersion(
+    (wire as { formatVersion?: unknown } | null)?.formatVersion,
+    LESSON_MOLDA_MAX_READ_VERSION,
+  )
 }
 
 /** O código da falha que só uma página nova resolve (o mesmo do servidor para o cliente antigo). */

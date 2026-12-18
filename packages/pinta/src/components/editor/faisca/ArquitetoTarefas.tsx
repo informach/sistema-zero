@@ -12,6 +12,7 @@ import {
   ARQUITETO_WORK_LIMITS,
   type ArquitetoContexto,
   type ArquitetoNota,
+  type ArquitetoSeta,
   type ArquitetoWork,
 } from '@sistemazero/core/creations/arquiteto-work'
 import { type JSX, useState } from 'react'
@@ -29,17 +30,17 @@ import {
   estadoDoCriterio,
   type FerramentaNova,
   formasNoContexto,
-  gravarSetas,
   lerContexto,
-  lerSetas,
   limpar,
   novaCorComNome,
+  novaSeta,
   novaVariacao,
   type Placar,
-  SETAS_MAX,
+  quadroParaSuavizar,
   type SeloDoContexto,
-  type SetaDeEstado,
   saltosDaAnimacao,
+  setasValidas,
+  suavizarQuadro,
   trabalhoDe,
   trocarCorComNome,
 } from './arquiteto'
@@ -632,6 +633,7 @@ export function ColunaConferir({
   onAlternar,
   onMarcar,
   onNovo,
+  usar,
 }: {
   work: ArquitetoWork
   /** Os contextos que a tela oferece (a tritanopia só com o apoio). */
@@ -642,6 +644,11 @@ export function ColunaConferir({
   /** `true` = passou (olhado), `false` = não passou, `null` = a medida do contexto decide. */
   onMarcar: (criterioId: string, passou: boolean | null) => void
   onNovo: (nome: string, contexto: ArquitetoContexto | null) => boolean
+  /**
+   * "Usar no jogo" no fim da coluna (o do Inventor). Ausente na aula (o bloco é a entrega).
+   * `liberado` = todos os critérios conferidos; desligado, o toque diz o que falta.
+   */
+  usar?: { liberado: boolean; usando: boolean; onUsar: () => void }
 }): JSX.Element {
   const [nome, setNome] = useState('')
   const [contexto, setContexto] = useState<ArquitetoContexto | ''>('')
@@ -782,6 +789,20 @@ export function ColunaConferir({
           </button>
         </div>
       </div>
+      {usar ? (
+        <div className="pin-inventor-bloco">
+          <p className="pin-construtor-dica">{C.usarNota}</p>
+          <button
+            type="button"
+            className="pin-construtor-botao pin-construtor-botao--verde pin-inventor-usar"
+            aria-disabled={!usar.liberado || usar.usando}
+            aria-busy={usar.usando}
+            onClick={usar.onUsar}
+          >
+            {C.usarNoJogo}
+          </button>
+        </div>
+      ) : null}
     </>
   )
 }
@@ -790,26 +811,34 @@ export function ColunaConferir({
 
 export function ColunaEstados({
   asset,
+  setas,
+  onSetas,
   onCommit,
   onFala,
 }: {
   asset: VectorSpriteAsset
+  /**
+   * As setas que a tela mostra: as do documento (`arquiteto.setas`) ou, num desenho antigo, as
+   * deste aparelho que ainda vão para o documento no primeiro commit.
+   */
+  setas: readonly ArquitetoSeta[]
+  /** Grava a lista inteira de setas no documento: UM commit (um desfazer). */
+  onSetas: (setas: readonly ArquitetoSeta[]) => boolean
   onCommit: Commit
   onFala: Fala
 }): JSX.Element {
   const { session } = useEditorStores()
   const animationId = useSession((state) => state.animationId)
   const [nome, setNome] = useState('')
-  const [setas, setSetas] = useState<SetaDeEstado[]>(() => lerSetas(asset.id))
   const [de, setDe] = useState('')
   const [para, setPara] = useState('')
   const [quando, setQuando] = useState('')
   const ativa = asset.animations.find((item) => item.id === animationId) ?? asset.animations[0]
-  const saltos = ativa
-    ? saltosDaAnimacao(ativa.frames, Math.min(asset.frameWidth, asset.frameHeight))
-    : []
+  const lado = Math.min(asset.frameWidth, asset.frameHeight)
+  const saltos = ativa ? saltosDaAnimacao(ativa.frames, lado) : []
   const nomeDe = (id: string) => asset.animations.find((item) => item.id === id)?.name ?? null
-  const validas = setas.filter((seta) => nomeDe(seta.de) && nomeDe(seta.para))
+  // Seta cuja animação sumiu some (da tela agora; do documento no próximo commit das setas).
+  const validas = setasValidas(setas, asset.animations)
 
   function novoEstado(): void {
     const limpo = limpar(nome, 40)
@@ -831,26 +860,42 @@ export function ColunaEstados({
   }
 
   function guardarSeta(): void {
-    const limpo = limpar(quando, 40)
-    if (!de || !para || de === para || !limpo || validas.length >= SETAS_MAX) {
+    const lista = novaSeta(validas, { de, para, quando: limpar(quando, 40) }, asset.animations)
+    if (!lista) {
       onFala(C.setaSemQuando, true)
       return
     }
-    const lista = [...validas, { de, para, quando: limpo }]
-    setSetas(lista)
-    gravarSetas(asset.id, lista)
+    if (!onSetas(lista)) return
     setQuando('')
     onFala(C.setaGuardada, true)
   }
 
-  function tirarSeta(indice: number): void {
-    const lista = validas.filter((_, i) => i !== indice)
-    setSetas(lista)
-    gravarSetas(asset.id, lista)
+  function tirarSeta(id: string): void {
+    if (onSetas(validas.filter((seta) => seta.id !== id))) onFala(C.setaTirada, true)
   }
 
   const primeiroSalto = saltos[0] ?? null
   const total = ativa?.frames.length ?? 0
+  const aSuavizar = quadroParaSuavizar(saltos, total)
+
+  /** "Suavizar o quadro N": a parte que salta vai para o meio do caminho. Um commit. */
+  function suavizar(): void {
+    if (!ativa || aSuavizar === null) return
+    const frames = suavizarQuadro(ativa.frames, aSuavizar, lado)
+    if (!frames) {
+      onFala(C.nadaASuavizar, true)
+      return
+    }
+    const next: VectorSpriteAsset = {
+      ...asset,
+      animations: asset.animations.map((item) =>
+        item.id === ativa.id ? { ...item, frames } : item,
+      ),
+    }
+    if (!onCommit(next)) return
+    session.getState().selectFrame(aSuavizar)
+    onFala(C.suavizado(aSuavizar + 1, saltosDaAnimacao(frames, lado).length === 0), true)
+  }
   return (
     <>
       <div className="pin-inventor-bloco">
@@ -896,9 +941,9 @@ export function ColunaEstados({
         <p className="pin-faisca-rotulo">{C.setas}</p>
         {validas.length === 0 ? <p className="pin-construtor-dica">{C.semSetas}</p> : null}
         <ul className="pin-inventor-lista" aria-label={C.setas}>
-          {validas.map((seta, indice) => (
+          {validas.map((seta) => (
             <li
-              key={`${seta.de}-${seta.para}-${seta.quando}`}
+              key={seta.id}
               className="pin-arquiteto-seta"
               data-ativa={seta.de === ativa?.id || seta.para === ativa?.id ? '' : undefined}
             >
@@ -911,7 +956,7 @@ export function ColunaEstados({
                 type="button"
                 className="pin-construtor-mini"
                 aria-label={C.tirarSeta}
-                onClick={() => tirarSeta(indice)}
+                onClick={() => tirarSeta(seta.id)}
               >
                 ×
               </button>
@@ -982,13 +1027,20 @@ export function ColunaEstados({
           </p>
           <p className="pin-construtor-dica">{C.ritmo(ativa.fps)}</p>
           {primeiroSalto !== null ? (
-            <button
-              type="button"
-              className="pin-construtor-mini"
-              onClick={() => session.getState().selectFrame((primeiroSalto + 1) % total)}
-            >
-              {C.irAoSalto(((primeiroSalto + 1) % total) + 1)}
-            </button>
+            <div className="pin-construtor-linha pin-inventor-quebra">
+              {aSuavizar !== null ? (
+                <button type="button" className="pin-construtor-mini" onClick={suavizar}>
+                  {C.suavizar(aSuavizar + 1)}
+                </button>
+              ) : null}
+              <button
+                type="button"
+                className="pin-construtor-mini"
+                onClick={() => session.getState().selectFrame((primeiroSalto + 1) % total)}
+              >
+                {C.irAoSalto(((primeiroSalto + 1) % total) + 1)}
+              </button>
+            </div>
           ) : null}
         </div>
       ) : null}

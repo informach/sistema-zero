@@ -36,8 +36,7 @@ só `vector-sprite`/`vector-background`. Desligado = editor comum. Faixa EXATA.
   deuteranopia, protanopia, silhueta, de longe; tritanopia só pelo apoio; o selo e a nota de cada
   um por `lerContexto`, contraste WCAG; critérios Hipótese/Conferido/Mudou depois/Não passou por
   `conferirCriterio`: o contexto precisa estar ligado, o medido decide sozinho, a impressão é a do
-  Inventor); Estados (as animações com nome, setas neste aparelho `sz:pinta:arquiteto:setas:<id>`,
-  a continuidade por `saltosDaAnimacao`).
+  Inventor); Estados (as animações com nome, as setas e a continuidade por `saltosDaAnimacao`).
 - **Painéis** (`ArquitetoPaineis.tsx`): Decisões (diário: decidi, critério, o que vi, ainda não
   sei; "Outro critério" cria a hipótese no mesmo commit; pendências mínima/depois e as partes do
   plano), Versões (`PainelVersoes` do Inventor com "Fazer uma alternativa"), Arquivo (referências
@@ -48,12 +47,32 @@ só `vector-sprite`/`vector-background`. Desligado = editor comum. Faixa EXATA.
 - **Rodapé**: dica com `fixa`; o Ouvir lê a frase da tarefa quando a dica tem texto da criança.
   Frases em `arquitetoCopy.ts` (fora do `COPY`). CSS no bloco "O PINTA DO ARQUITETO" do fim do
   `pinta.css`.
-- ⚠️ Fora: "Usar no jogo", Falar (voz) nas decisões, "Suavizar o quadro" dos Estados, setas no
-  documento (o formato não tem lugar).
+- **Pendências da rodada 2 (18/12/2026)**:
+  - "Usar no jogo" no fim do Conferir (fora da aula), o caminho do Inventor (flush, impressão de
+    agora, `buildStudioMapBundle` + `sendToStudio` com `projectRef`; sem ele, `semJogo`). A prancha
+    não diz quando libera; decisão: `prontoParaOJogo` = pelo menos um critério e TODOS "Conferido"
+    com a impressão de agora (o "Não passou" segura e diz o nome com `fixa: false`; "Hipótese" e
+    "Mudou depois" contam como falta).
+  - Falar nas Decisões: o `renderVoiceInput` do host ao lado de Guardar (ausente = some); o texto
+    ouvido vai para o ÚLTIMO campo tocado (de início "Decidi"), nunca para a voz.
+  - "Suavizar o quadro N" (prancha 3) na Continuidade: `quadroParaSuavizar` escolhe o quadro fora
+    do lugar (o que salta dos dois lados; senão o depois do primeiro salto); `suavizarQuadro` leva
+    só as partes que saltam (mesmas chaves dos saltos) ao meio do caminho entre o anterior e o
+    seguinte, um commit. Com 2 quadros não aparece (o meio seria o outro quadro).
+  - Setas no DOCUMENTO (`arquiteto.setas`, `ArquitetoSeta` do núcleo, teto 24, carimbo 3/envelope
+    12): `novaSeta`/`setasValidas`/`comSetas`, cada mudança um commit; seta cuja animação sumiu some
+    da tela e do documento no próximo commit das setas (desfazer o estado apagado a traz de volta).
+    Migração da chave antiga `sz:pinta:arquiteto:setas:<id>`: ao abrir sem setas no documento, a
+    tela mostra as do aparelho e as leva no PRIMEIRO commit (o `commit` da tela as junta no mesmo
+    passo; um commit fora da tela, como um traço, as junta por `replace` num microtask, sem entrada
+    nova de desfazer). A chave sai quando o documento com elas fica salvo (`!dirty`). ⚠️ Desfazer
+    esse primeiro commit tira as setas junto (refazer devolve).
+  - Critério com contexto de vista do Molda (`frente`...) é de olhar no Pinta (não pede "ligar").
 
 Testes: `faisca/arquitetoEditorUi.test.tsx` (portão, trilho, carta nova, tarefas, Misturar e
-Degradê, Comparar, Estados, contextos com contraste e tritanopia, critérios, cores com nome num
-desfazer, Decisões, Arquivo, aula), `faisca/arquiteto.test.ts` (puros) e
+Degradê, Comparar, Estados com Suavizar, setas no documento e a migração do aparelho, contextos com
+contraste e tritanopia, critérios, Usar no jogo, cores com nome num desfazer, Decisões com o Falar,
+Arquivo, aula), `faisca/arquiteto.test.ts` (puros) e
 `core/vectorArquitetoFormat.test.ts` (formato).
 
 ## O pixel de cada faixa (17/12/2026)
@@ -75,26 +94,56 @@ Pinta em pixel por padrão, e o bloco usa a tela da faixa de quem estuda.
   (grossura 2), Apagar, Balde, 9 cores, Grade; Explorador + Linha, Retângulo, Círculo, Pegar cor,
   Espelho, Cheia, grossura e até 4 quadros com Ver mexer; Construtor + Escolher, Camadas com nome
   (teto do formato, `PINTA_LIMITS.maxPixelLayers`, sem subir), 8 quadros e Plano; Inventor + Trocar
-  cor, Espelhar/Girar o QUADRO (`withActiveCels`, recusa com camada trancada), 12 quadros com papel
-  de seda (nasce ligado) e Conferir no jogo; Arquiteto + Contextos (dia, noite, sem cor,
-  deuteranopia, protanopia, silhueta; tritanopia pelo painel Apoios dele), cores com nome, Decisões e
-  Estados (as animações com nome). Zappy na coluna até o Construtor, no rodapé no Inventor/Arquiteto.
+  cor, Espelhar/Girar (o pedaço escolhido; sem pedaço, o QUADRO por `withActiveCels`, recusa com
+  camada trancada), 12 quadros com papel de seda (nasce ligado) e Conferir no jogo; Arquiteto +
+  Contextos (dia, noite, ícone 32, sem cor, deuteranopia, protanopia, silhueta, de longe;
+  tritanopia pelo painel Apoios dele) com critérios, Comparar, cores com nome, Decisões, Estados,
+  Arquivo e "Usar no jogo". Zappy na coluna até o Construtor, no rodapé no Inventor/Arquiteto.
 - **Trabalho no documento**: `plan`, `checks` e `arquiteto` do pixel só por `comTrabalhoNoPixel`, que
   devolve o MESMO asset com `FAIXA_NO_PIXEL` desligado. A impressão das conferências
   (`impressaoDoPixel`) é o wire sem trabalho do Inventor/Arquiteto e sem nome/cadeado das camadas.
   ⚠️ Quem lê/grava esses campos no arquivo (saneador, envelope 12) é a frente do formato; sem o
   saneador eles não voltam de uma recarga.
 - **Aula** (`useFaixaNaAula`): ferramenta e ajuste não liberados somem; sem Voltar; sem o reenvio
-  ao Estúdio (`useStudioResync` sem `send`); a casca não tem exportar nem redimensionar; "Pronto!"
+  ao Estúdio (`useStudioResync` sem `send`) nem "Usar no jogo"; o Arquivo do Arquiteto só com
+  `podeExportar`; a casca não redimensiona; "Pronto!"
   é o `useProntoDaFaixa` (grava, `aoTerminar`, festa só com `true`, sem "Meus desenhos" e com a
   frase de enviado). A festa é a MESMA `Festa` das cascas de vetor (`ProntoDaFaixa.tsx`), que
   ganhou `obra?`/`obraClassName?`/`fala?` (sem `obra`, o quadro do `VectorEditorScope`).
-- ⚠️ Fora do escopo: girar SÓ o pedaço escolhido (o `PixelCanvas` só espelha o pedaço; girar vale
-  para o quadro), critérios/comparações do Arquiteto, "Usar no jogo", Baixar e "Ajustar o quadro"
-  no pixel. Frases em `pixel/pixelFaixaCopy.ts` (nunca no `COPY`: o player regional o embute).
+- **Girar e espelhar o pedaço (18/12/2026)**: `PixelCanvas` ganhou props OPCIONAIS (o editor comum
+  não passa nada e não muda): `control` (ref com `flip(eixo)`/`rotate()`, devolvem `ok | nada |
+  travada | naoCabe`) e `onSelectionChange`. O giro é `rotateFloatingInside` (`pixel/selection.ts`):
+  um quarto de volta em volta do centro, troca largura e altura, preso dentro do quadro, `null`
+  quando girado não cabe. O pedaço fica levantado (flutuante, como o espelhar da barra) e assenta
+  num commit só ao sair do Escolher/tocar fora. Na casca, com pedaço os giros dizem "o pedaço"
+  (`P.girosPedaco`) e o Girar vale mesmo no personagem não quadrado; sem pedaço, o quadro como
+  antes. ⚠️ O `fieldset` dos giros leva `data-pin-mantem-selecao` (`PIXEL_KEEP_SELECTION_ATTR`): sem
+  ele o `pointerdown` de "tocar fora" carimbava a seleção antes do clique e o Girar girava o quadro.
+- **Arquiteto: critérios, Comparar, Arquivo, Usar no jogo (18/12/2026)** (`pixel/contasDoArquiteto.ts`
+  puro, `PixelArquiteto.tsx`, `PixelComparar.tsx`): critérios no painel Contextos (Hipótese,
+  Conferido, Mudou depois, Não passou pelos `estadoDoCriterio`/`novoCriterio`/`marcarCriterio` do
+  vetor; `conferirCriterioNoPixel` é a régua do `conferirCriterio` com a leitura nos pixels,
+  `lerContextoDoPixel`; o "ligado" é o contexto escolhido no painel; as vistas do Molda viram
+  critério de olhar; impressão `impressaoDoPixel`). Comparar: "Fazer uma alternativa" abre
+  `arquiteto.comparacao` no documento e guarda a A ⚠️ NESTE APARELHO
+  (`sz:pinta:pixel:alternativa:<assetId>`, só a última, e na memória da aba): o pixel não tem
+  versões no formato. Em outro aparelho a A não aparece e "Ficar com a A" fica desligado. "Ficar
+  com" (`ficarComNoPixel`/`comArteDe`: a arte da A com a identidade e o trabalho de agora) escreve
+  a decisão, num commit. Arquivo (pílula só com `podeExportar`): `.pinta.json` por
+  `workshopAssetBundleToJson` e o PNG do quadro achatado (`bitmapToPngDataUrl`). "Usar no jogo" no
+  Conferir no jogo, só fora da aula com `projectRef` + `sendToStudio`, pede as três conferências
+  (flush + `buildStudioMapBundle` + `sendToStudio`, como o Inventor). As falas destes passos nunca
+  levam o nome do critério nem do desenho (o Ouvir do rodapé as lê).
+- ⚠️ Fora do escopo: "Ajustar o quadro" no pixel; "Usar no jogo" do Inventor no pixel (só o
+  Arquiteto tem); "Testar as duas no jogo" e o "caso em que a escolhida perde" do Comparar do
+  vetor; os contextos ligados ao mesmo tempo (no pixel, um por vez). Frases em
+  `pixel/pixelFaixaCopy.ts` (nunca no `COPY`: o player regional o embute).
 - Testes: `faisca/pixel/faiscaPixelEditorUi.test.tsx` (portão por faixa e formato, tileset no
   comum, ferramentas e letras por faixa, um Desfazer por ação, teto das camadas, Plano, Conferir com
-  "Mudou depois", Arquiteto, Estados, aula com curadoria e `onFinish`) e `pixel/pixelFaixa.test.ts`.
+  "Mudou depois", Arquiteto, Estados, aula com curadoria e `onFinish`; pedaço girado e espelhado
+  num Desfazer, critérios, Comparar com "Ficar com a A", Arquivo e "Usar no jogo"),
+  `pixel/pixelFaixa.test.ts` (com as contas do Arquiteto) e `pixel/selection.test.ts`
+  (`rotateFloatingInside`).
 
 ## A tela da faixa no bloco de aula (17/12/2026)
 

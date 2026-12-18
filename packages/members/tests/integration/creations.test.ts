@@ -613,6 +613,46 @@ describe('criações guardadas na conta — HTTP', () => {
     })
   })
 
+  test('Molda livre (18/12/2026): o JSON voltou a 2, a página declara o passo publicado e a subida entra', async () => {
+    // A criança apagou o trabalho do Inventor: o `sceneToJson` escreve 2, mas a página declara o
+    // piso do passo publicado (`moldaDeclaredFormatVersion`, 4 ou 5). A conta não vê o JSON: o
+    // que ela confere é a declarada, que nunca fica abaixo da do item.
+    const ctx = buildWithTools()
+    grantLifetime(ctx.entitlements, { userId: ACCOUNT, courseRef: 'molda' })
+    const cena = await saveItem(ctx, 'molda', 'castelo', { kind: 'model', formatVersion: 4 })
+    // Declarar só a do JSON (2) prendia a criança no "atualize a página".
+    const soJson = await reserve(ctx, 'molda', 'castelo', {
+      kind: 'model',
+      formatVersion: 2,
+      baseRevision: cena.item.revision,
+    })
+    expect(soJson.status).toBe(409)
+    expect(await json(soJson)).toMatchObject({ error: { code: 'CREATION_CLIENT_OUTDATED' } })
+    const piso = await saveItem(ctx, 'molda', 'castelo', {
+      kind: 'model',
+      formatVersion: 4,
+      baseRevision: cena.item.revision,
+    })
+    expect(piso.item).toMatchObject({ formatVersion: 4, revision: cena.item.revision + 1 })
+    // Com o Arquiteto publicado o piso é 5: a conta sobe o item, e quem só lê 4 não volta por cima.
+    const arquiteto = await saveItem(ctx, 'molda', 'castelo', {
+      kind: 'model',
+      formatVersion: 5,
+      baseRevision: piso.item.revision,
+    })
+    expect(arquiteto.item.formatVersion).toBe(5)
+    const leitor4 = await reserve(ctx, 'molda', 'castelo', {
+      kind: 'model',
+      formatVersion: 4,
+      baseRevision: arquiteto.item.revision,
+    })
+    expect(leitor4.status).toBe(409)
+    expect(await json(leitor4)).toMatchObject({
+      error: { code: 'CREATION_CLIENT_OUTDATED' },
+      details: { requiredVersion: 5 },
+    })
+  })
+
   test('reserva nova invalida upload antigo sem permitir que ele volte por cima', async () => {
     const ctx = buildWithTools()
     const old = await json(await reserve(ctx, 'studio', 'concorrente'))

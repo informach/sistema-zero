@@ -22,7 +22,11 @@
  * (critérios, comparação, decisões, pendências, referências, cores com nome) mora no documento
  * (`arquiteto`, carimbo 3; `core/arquitetoFormat.ts`).
  */
-import type { ArquitetoContexto, ArquitetoNota } from '@sistemazero/core/creations/arquiteto-work'
+import type {
+  ArquitetoContexto,
+  ArquitetoNota,
+  ArquitetoSeta,
+} from '@sistemazero/core/creations/arquiteto-work'
 import { type JSX, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import { activeShapesOf } from '../../../core/assetEdit'
 import { COPY } from '../../../core/copy'
@@ -33,6 +37,7 @@ import { readPintaBackupFile } from '../../../export/backupFile'
 import { triggerDownload } from '../../../export/download'
 import { dataUrlToBlob } from '../../../export/png'
 import { importPintaJson } from '../../../export/projectJson'
+import { buildStudioMapBundle } from '../../../export/studioMapBundle'
 import type { PathfinderOp } from '../../../vector/pathfinder'
 import { VectorFrameSvg } from '../../../vector/VectorFrameSvg'
 import { usePintaApp } from '../../appContext'
@@ -62,10 +67,12 @@ import {
   ARQUITETO_TOOLS,
   type ArquitetoTool,
   abrirEstudo,
+  apagarSetasDoAparelho,
   arquitetoLiberada,
   arquitetoToolFor,
   CONTEXTOS_DO_PALCO,
   comArquiteto,
+  comSetas,
   conferirCriterio,
   criteriosQueMudaram,
   type FerramentaNova,
@@ -73,10 +80,13 @@ import {
   ficarCom,
   gravarUsadas,
   lerUsadas,
+  levarSetasDoAparelho,
   marcarCriterio,
   novoCriterio,
   placarDaComparacao,
+  prontoParaOJogo,
   sairDoEstudo,
+  setasDoAparelho,
   trabalhoDe,
   votar,
 } from './arquiteto'
@@ -317,6 +327,23 @@ function ArquitetoTela({
   const camadas = camadasDoDesenho(asset)
   const [camadaAtiva, setCamadaAtiva] = useState<string | null>(() => camadas.at(-1)?.id ?? null)
   const [alvo, setAlvo] = useState<AlvoDoInventor>('camada')
+  const [usando, setUsando] = useState(false)
+
+  // As setas dos Estados moram no documento (`arquiteto.setas`). Um personagem antigo pode ter
+  // setas só neste aparelho (a chave de antes de 18/12/2026) e nenhuma no documento: a tela as
+  // mostra e as leva ao documento no PRIMEIRO commit da criança (nunca grava sozinha ao abrir);
+  // depois que o documento com elas foi salvo, a chave do aparelho é apagada.
+  const [abertura] = useState(() => {
+    const inicial = editor.getState().asset
+    if (inicial.kind !== 'vector-sprite') return { pendentes: null, chaveVelha: false }
+    if ((trabalhoDe(inicial).setas?.length ?? 0) > 0) return { pendentes: null, chaveVelha: true }
+    const doAparelho = setasDoAparelho(inicial.id)
+    return { pendentes: doAparelho.length ? doAparelho : null, chaveVelha: false }
+  })
+  const setasPendentes = useRef<ArquitetoSeta[] | null>(abertura.pendentes)
+  const [setasLevadas, setSetasLevadas] = useState(abertura.chaveVelha)
+  const dirty = useEditor((state) => state.dirty)
+  const saveState = useEditor((state) => state.saveState)
 
   function fala(texto: string, fixa: boolean): void {
     setDica({ texto, fixa })
@@ -433,6 +460,33 @@ function ArquitetoTela({
     setCor(corPega)
   }, [tool, corPega])
 
+  // Um commit que não passa pela tela (um traço no palco, Degradê, Misturar) também leva as setas
+  // antigas: no microtask seguinte, sem entrada nova de desfazer (o mesmo passo do traço).
+  useEffect(
+    () =>
+      editor.subscribe((state, antes) => {
+        if (!setasPendentes.current || state.asset === antes.asset || !state.canUndo) return
+        queueMicrotask(() => {
+          const pendentes = setasPendentes.current
+          if (!pendentes) return
+          setasPendentes.current = null
+          const atual = editor.getState().asset
+          if (temCamadas(atual)) {
+            const levado = levarSetasDoAparelho(atual, pendentes)
+            if (levado !== atual) editor.getState().replace(levado)
+          }
+          setSetasLevadas(true)
+        })
+      }),
+    [editor],
+  )
+
+  // As setas já estão no documento salvo: a chave antiga do aparelho sai.
+  const idDoDesenho = asset.id
+  useEffect(() => {
+    if (setasLevadas && !dirty && saveState === 'saved') apagarSetasDoAparelho(idDoDesenho)
+  }, [setasLevadas, dirty, saveState, idDoDesenho])
+
   // A impressão do conteúdo de agora (o que os critérios conferidos comparam). Ignora o trabalho
   // do Arquiteto: marcar um critério ou escrever uma decisão não muda o desenho.
   useEffect(() => {
@@ -470,7 +524,26 @@ function ArquitetoTela({
 
   function commit(next: DesenhoComCamadas): boolean {
     if (next === editor.getState().asset) return false
-    return editor.getState().commit(next)
+    // O primeiro commit leva as setas antigas do aparelho junto (o mesmo desfazer).
+    const pendentes = setasPendentes.current
+    setasPendentes.current = null
+    const ok = editor.getState().commit(pendentes ? levarSetasDoAparelho(next, pendentes) : next)
+    if (!pendentes) return ok
+    if (ok) setSetasLevadas(true)
+    else setasPendentes.current = pendentes
+    return ok
+  }
+
+  /** A lista inteira de setas no documento: um commit (as do aparelho já estão nela). */
+  function gravarSetas(setas: readonly ArquitetoSeta[]): boolean {
+    const atual = editor.getState().asset
+    if (!temCamadas(atual)) return false
+    const pendentes = setasPendentes.current
+    setasPendentes.current = null
+    const ok = commit(comSetas(atual, setas))
+    if (ok && pendentes) setSetasLevadas(true)
+    else if (!ok) setasPendentes.current = pendentes
+    return ok
   }
 
   function armarTraco(color: string, width: number): void {
@@ -761,6 +834,54 @@ function ArquitetoTela({
     if (!commit(comArquiteto(asset, novo.work))) return false
     fala(A.criterioGuardado, true)
     return true
+  }
+
+  // ── Usar no jogo (o do Inventor, com os critérios do Arquiteto) ─────────
+  async function usarNoJogo(): Promise<void> {
+    if (usando) return
+    const atual = editor.getState().asset
+    if (!temCamadas(atual)) return
+    const agora = await impressaoParaConferir(atual)
+    const pronto = prontoParaOJogo(trabalhoDe(atual), agora)
+    if (!pronto.pronto) {
+      if (pronto.motivo === 'naoPassou')
+        // Os nomes dos critérios são da criança: a frase não vai à voz.
+        fala(A.usarNaoPassou(pronto.nomes.join(', ')), false)
+      else if (pronto.motivo === 'faltam') fala(A.usarFaltam(pronto.quantos), true)
+      else fala(A.usarSemCriterios, true)
+      return
+    }
+    if (!adapter.sendToStudio || !atual.projectRef) {
+      fala(COPY.inventor.semJogo, true)
+      return
+    }
+    setUsando(true)
+    try {
+      const flushed = await editor.getState().flush()
+      if (!flushed.ok) {
+        showToast(flushed.error)
+        return
+      }
+      const payload = await buildStudioMapBundle(
+        editor.getState().asset,
+        gallery.getState().assets,
+        { animationId, frameIndex },
+      )
+      if (!payload) {
+        showToast(COPY.sendToStudio.error)
+        return
+      }
+      const result = await adapter.sendToStudio(payload)
+      if (!result.ok) {
+        showToast(result.error ?? COPY.sendToStudio.error)
+        return
+      }
+      fala(COPY.inventor.foiParaOJogo, true)
+    } catch {
+      showToast(COPY.sendToStudio.error)
+    } finally {
+      setUsando(false)
+    }
   }
 
   // ── Versões ──────────────────────────────────────────────────────────────
@@ -1329,9 +1450,25 @@ function ArquitetoTela({
               onAlternar={alternarContexto}
               onMarcar={(id, pedido) => void marcar(id, pedido)}
               onNovo={criterioNovo}
+              // Na aula, o bloco é a entrega: sem "Usar no jogo".
+              {...(aula.naAula
+                ? {}
+                : {
+                    usar: {
+                      liberado: prontoParaOJogo(work, impressao).pronto,
+                      usando,
+                      onUsar: () => void usarNoJogo(),
+                    },
+                  })}
             />
           ) : asset.kind === 'vector-sprite' ? (
-            <ColunaEstados asset={asset} onCommit={commit} onFala={fala} />
+            <ColunaEstados
+              asset={asset}
+              setas={work.setas?.length ? work.setas : (setasPendentes.current ?? [])}
+              onSetas={gravarSetas}
+              onCommit={commit}
+              onFala={fala}
+            />
           ) : (
             <p className="pin-construtor-dica">{A.cenarioSemEstados}</p>
           )}
@@ -1341,6 +1478,7 @@ function ArquitetoTela({
             asset={asset}
             partesDoPlano={partesDoPlano}
             agora={Date.now()}
+            renderVoiceInput={adapter.renderVoiceInput}
             onCommit={commit}
             onFala={fala}
             onFechar={() => setPainel(null)}

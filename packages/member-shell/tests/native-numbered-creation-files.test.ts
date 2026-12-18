@@ -129,6 +129,8 @@ function documentFixture(
 function fixture(
   kind: 'pinta' | 'molda1' | 'molda2' | 'molda3' | 'molda4' | 'molda5' = 'molda1',
   child = false,
+  /** A versão declarada, quando difere da do JSON (o piso do passo publicado). */
+  declared?: number,
 ) {
   let now = base
   const id = randomUUID(),
@@ -176,7 +178,7 @@ function fixture(
     document = documentFixture(kind, itemId),
     text = document.text,
     gzip = gzipSync(text),
-    formatVersion = document.formatVersion,
+    formatVersion = declared ?? document.formatVersion,
     name = document.name,
     documentKind = document.documentKind,
     request = NumberedCreationRequestSchema.parse({
@@ -812,4 +814,35 @@ test('abort cancela stream; indisponibilidade não expõe cause, chave privada o
   expect(error).toBeInstanceOf(NativeNumberedFileUnavailableError)
   expect(error).not.toHaveProperty('cause')
   expect(error instanceof Error ? error.message : '').not.toContain('confidencial')
+})
+// 18/12/2026: a criação livre do Molda declara a geração do JSON com o piso do passo publicado
+// (`moldaDeclaredFormatVersion`). A criança que apagou a última versão manda um JSON 2 para um item
+// que a conta já tem em 4: a declarada 4 passa; o JSON acima da declarada continua recusado.
+test('Molda livre: declarada acima do JSON passa; JSON acima da declarada é recusado', async () => {
+  for (const declared of [3, 4, 5]) {
+    const f = fixture('molda2', false, declared)
+    expect(JSON.parse(f.text).formatVersion).toBe(2)
+    const proof = await verifyNativeNumberedUpload({
+      intent: f.capture(),
+      signal: new AbortController().signal,
+      open: async () => blob(f.gzip),
+    })
+    expect(proof.verifiedFormatVersion).toBe(declared)
+  }
+  ARQUITETO_FORMATO.grava = true
+  const acima = fixture('molda5', false, 4)
+  expect(JSON.parse(acima.text).formatVersion).toBe(5)
+  expect(
+    await failed(() =>
+      verifyNativeNumberedUpload({
+        intent: acima.capture(),
+        signal: new AbortController().signal,
+        open: async () => blob(acima.gzip),
+      }),
+    ),
+  ).toBeInstanceOf(NativeNumberedFileInvalidError)
+  // Acima do que o Molda lê, nem a intenção é aceita.
+  expect(await failed(async () => fixture('molda2', false, 6).capture())).toBeInstanceOf(
+    NativeNumberedFileFormatError,
+  )
 })

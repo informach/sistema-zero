@@ -7,20 +7,52 @@
  *
  * Unidades: 1 bloco = 2 unidades (`SCENE_STACK_STEP`); os números da tela são em blocos.
  */
-import type { ArquitetoCor, ArquitetoRelacao } from '@sistemazero/core/creations/arquiteto-work'
+import {
+  ARQUITETO_VISTAS,
+  type ArquitetoCor,
+  type ArquitetoCriterio,
+  type ArquitetoRelacao,
+  type ArquitetoWork,
+} from '@sistemazero/core/creations/arquiteto-work'
 import {
   ARQUITETO_SCENE_COPY,
   type ArquitetoReferencialId,
   type ArquitetoTarefaId,
   type InventorVistaId,
 } from '../../../../core/faiscaSceneCopy'
+import { newId } from '../../../../core/id'
 import type { Vec3 } from '../../../../core/model'
 import type { Bounds } from '../../../../model/transform'
-import { transformSceneNodes } from '../../../../scene/commands'
-import type { MoldaSceneDocument } from '../../../../scene/document'
+import type { SceneAnimationClip, SceneAnimationTrack } from '../../../../scene/animation'
+import {
+  allocateSceneId,
+  finishSceneCommand,
+  requireEditableScene,
+  sceneCommandSelection,
+} from '../../../../scene/commandContext'
+import {
+  convertSceneNodesToMesh,
+  editSceneMesh,
+  transformSceneNodes,
+} from '../../../../scene/commands'
+import type { MoldaSceneDocument, SceneMeshGeometry } from '../../../../scene/document'
 import { indexSceneDocument } from '../../../../scene/documentIndex'
-import { identityMatrix } from '../../../../scene/matrix'
+import {
+  type AffineMatrix,
+  affineInverse,
+  identityMatrix,
+  type Quaternion,
+  quaternionFromEulerXYZ,
+  transformDirection,
+} from '../../../../scene/matrix'
+import { extrudeMeshFaces } from '../../../../scene/meshExtrude'
+import { sceneGeometryMesh } from '../../../../scene/parametricGeometry'
+import { sceneLocalBounds, sceneNodePivot } from '../../../../scene/pivot'
 import { SCENE_STACK_STEP, scenePieceBounds, sceneRestingPlace } from '../../../../scene/placement'
+import { readSceneAnimationClip } from '../../../../scene/readAnimation'
+import { rigidSceneAnimationClip } from '../../../../scene/rigidEmptyAnimations'
+import { triangulateFace } from '../../../../scene/triangulate'
+import { requireScene } from '../../../../scene/validation'
 import { faiscaSwatchOf } from './faiscaScene'
 
 const copy = ARQUITETO_SCENE_COPY
@@ -595,4 +627,523 @@ export function arquitetoNovoId(prefixo: string, existentes: readonly { id: stri
     const id = `${prefixo}${i}`
     if (!usados.has(id)) return id
   }
+}
+
+// ================================================================================================
+// Rodada 2 (18/12/2026): poses, ferramentas novas, escala pela finalidade, critérios por vista,
+// decisões, pendências e alternativas. Tudo PURO.
+// ================================================================================================
+
+// ----- Animar: poses (2 a 4) -----
+
+/** Uma pose da peça: o giro em Y (graus, de ⅛ em ⅛) e quanto ela sobe (blocos, de meio em meio). */
+export interface ArquitetoPose {
+  nome: string
+  giro: number
+  altura: number
+}
+
+export const ARQUITETO_POSES_MIN = 2
+export const ARQUITETO_POSES_MAX = 4
+/** O começo do nome do clipe das poses (os nomes das poses vêm depois, separados por " | "). */
+export const ARQUITETO_POSES_PREFIXO = 'Poses: '
+/** Segundos por volta (da primeira pose até ela de novo), como a velocidade do Inventor. */
+export const ARQUITETO_POSES_SEGUNDOS = [1, 2, 3, 4] as const
+const CLIP_NOME_MAX = 48
+
+const giroLimpo = (graus: number) => {
+  const passo = Math.round(graus / 45) * 45
+  const norm = ((passo % 360) + 360) % 360
+  return norm > 180 ? norm - 360 : norm
+}
+const alturaLimpa = (blocos: number) => Math.round(blocos * 2) / 2
+
+/** O nome do clipe com os nomes das poses (cortados para caber em 48 letras). */
+export function arquitetoNomeDasPoses(nomes: readonly string[]): string {
+  const limpos = nomes.map((nome, i) => {
+    const t = nome.replace(/\|/g, '/').replace(/\s+/g, ' ').trim()
+    return t || copy.poses.padrao(i + 1)
+  })
+  const sobra = CLIP_NOME_MAX - ARQUITETO_POSES_PREFIXO.length - 3 * (limpos.length - 1)
+  const cada = Math.max(1, Math.floor(sobra / Math.max(1, limpos.length)))
+  return `${ARQUITETO_POSES_PREFIXO}${limpos.map((t) => t.slice(0, cada).trim() || '·').join(' | ')}`
+}
+
+const quatMul = (a: readonly number[], b: readonly number[]): Quaternion => {
+  const [ax, ay, az, aw] = a as [number, number, number, number]
+  const [bx, by, bz, bw] = b as [number, number, number, number]
+  return [
+    aw * bx + ax * bw + ay * bz - az * by,
+    aw * by - ax * bz + ay * bw + az * bx,
+    aw * bz + ax * by - ay * bx + az * bw,
+    aw * bw - ax * bx - ay * by - az * bz,
+  ]
+}
+
+/** O clipe das poses da peça: o nome começa por "Poses: " e só mexe nela (giro e posição). */
+export function arquitetoClipeDasPoses(
+  doc: MoldaSceneDocument,
+  id: string,
+): SceneAnimationClip | null {
+  return (
+    (doc.animations ?? []).find(
+      (clip) =>
+        clip.name.startsWith(ARQUITETO_POSES_PREFIXO) &&
+        clip.tracks.length === 2 &&
+        clip.tracks.every((track) => track.nodeId === id) &&
+        clip.tracks.some((track) => track.channel === 'rotation') &&
+        clip.tracks.some((track) => track.channel === 'translation'),
+    ) ?? null
+  )
+}
+
+/**
+ * As poses guardadas da peça (`null` sem o clipe). O clipe pode estar no espaço da peça
+ * (`local-delta`) ou no absoluto (`local`, peça com giro/posição em TRS): as duas leituras dão o
+ * giro e a subida RELATIVOS ao lugar de descanso.
+ */
+export function arquitetoPoses(
+  doc: MoldaSceneDocument,
+  id: string,
+): { clipId: string; poses: ArquitetoPose[]; segundos: number } | null {
+  const clip = arquitetoClipeDasPoses(doc, id)
+  if (!clip) return null
+  const nomes = clip.name.slice(ARQUITETO_POSES_PREFIXO.length).split(' | ')
+  const rot = clip.tracks.find((track) => track.channel === 'rotation')!
+  const mov = clip.tracks.find((track) => track.channel === 'translation')!
+  const n = nomes.length
+  if (n < ARQUITETO_POSES_MIN || n > ARQUITETO_POSES_MAX) return null
+  if (rot.keys.length < n || mov.keys.length < n) return null
+  const node = doc.nodes.find((entry) => entry.id === id)
+  const rest = clip.space === 'local' && node?.transform.kind === 'trs' ? node.transform : null
+  const poses = nomes.map((nome, i): ArquitetoPose => {
+    let q = rot.keys[i]!.value as readonly number[]
+    let dy = (mov.keys[i]!.value as Vec3)[1]
+    if (rest) {
+      const r = rest.rotation
+      q = quatMul([-r[0], -r[1], -r[2], r[3]], q)
+      dy = (dy - rest.translation[1]) / (rest.scale[1] || 1)
+    }
+    const graus = (2 * Math.atan2(q[1]!, q[3]!) * 180) / Math.PI
+    return { nome, giro: giroLimpo(graus), altura: alturaLimpa(dy / ARQUITETO_BLOCK) }
+  })
+  return { clipId: clip.id, poses, segundos: clip.duration }
+}
+
+/** O instante (segundos) em que a pose `i` aparece no clipe de `n` poses. */
+export function arquitetoTempoDaPose(i: number, n: number, segundos: number): number {
+  return (segundos * i) / Math.max(1, n)
+}
+
+/**
+ * Grava as poses como um clipe do documento (um só por peça, trocado no lugar): a pose 1, a 2... e a
+ * 1 de novo no fim (uma volta), com o meio feito pelo Molda (`smooth`). O giro é em volta do ponto
+ * de giro da peça (o pivô). Recusa (lança) peça travada.
+ */
+export function arquitetoComPoses(
+  doc: MoldaSceneDocument,
+  id: string,
+  poses: readonly ArquitetoPose[],
+  segundos: number,
+  nextId: () => string = newId,
+): MoldaSceneDocument {
+  const selected = sceneCommandSelection(doc, [id])
+  requireEditableScene(selected)
+  requireScene(
+    poses.length >= ARQUITETO_POSES_MIN && poses.length <= ARQUITETO_POSES_MAX,
+    'poses',
+    copy.poses.say.quantas,
+  )
+  const n = poses.length
+  const tempo = (i: number) => (i === n ? segundos : arquitetoTempoDaPose(i, n, segundos))
+  const seq = [...poses, poses[0]!]
+  const rotation: SceneAnimationTrack = {
+    nodeId: id,
+    channel: 'rotation',
+    keys: seq.map((pose, i) => ({
+      time: tempo(i),
+      value: quaternionFromEulerXYZ([0, giroLimpo(pose.giro), 0]),
+      interpolation: 'smooth' as const,
+    })),
+  }
+  const translation: SceneAnimationTrack = {
+    nodeId: id,
+    channel: 'translation',
+    keys: seq.map((pose, i) => ({
+      time: tempo(i),
+      value: [0, alturaLimpa(pose.altura) * ARQUITETO_BLOCK, 0] as Vec3,
+      interpolation: 'smooth' as const,
+    })),
+  }
+  const antigo = arquitetoClipeDasPoses(doc, id)
+  const clip = rigidSceneAnimationClip(
+    doc,
+    readSceneAnimationClip({
+      id: antigo?.id ?? allocateSceneId(doc, nextId)(),
+      name: arquitetoNomeDasPoses(poses.map((pose) => pose.nome)),
+      duration: segundos,
+      fps: 24,
+      loop: true,
+      space: 'local-delta',
+      tracks: [rotation, translation],
+    }),
+  )
+  const animations = antigo
+    ? (doc.animations ?? []).map((entry) => (entry.id === antigo.id ? clip : entry))
+    : [...(doc.animations ?? []), clip]
+  if (antigo && JSON.stringify(antigo) === JSON.stringify(clip)) return doc
+  return finishSceneCommand({ ...doc, animations })
+}
+
+/** Tira o clipe das poses da peça (o mesmo documento quando não há). */
+export function arquitetoSemPoses(doc: MoldaSceneDocument, id: string): MoldaSceneDocument {
+  const clip = arquitetoClipeDasPoses(doc, id)
+  if (!clip) return doc
+  requireEditableScene(sceneCommandSelection(doc, [id]))
+  return finishSceneCommand({
+    ...doc,
+    animations: (doc.animations ?? []).filter((entry) => entry.id !== clip.id),
+  })
+}
+
+// ----- Ferramentas novas: pivô livre, puxar, malha e unir -----
+
+export type ArquitetoFerramentaId = 'pivo' | 'puxar' | 'malha' | 'unir'
+export const ARQUITETO_FERRAMENTAS: readonly ArquitetoFerramentaId[] = [
+  'pivo',
+  'puxar',
+  'malha',
+  'unir',
+]
+export type ArquitetoLado = 'cima' | 'frente' | 'tras' | 'esquerda' | 'direita' | 'baixo'
+export const ARQUITETO_LADOS: readonly ArquitetoLado[] = [
+  'cima',
+  'frente',
+  'tras',
+  'esquerda',
+  'direita',
+  'baixo',
+]
+const LADO_DIR: Record<ArquitetoLado, Vec3> = {
+  cima: [0, 1, 0],
+  baixo: [0, -1, 0],
+  frente: [0, 0, 1],
+  tras: [0, 0, -1],
+  direita: [1, 0, 0],
+  esquerda: [-1, 0, 0],
+}
+export type ArquitetoEixo = 0 | 1 | 2
+
+const comprimento = (v: Vec3) => Math.hypot(v[0], v[1], v[2])
+
+function mundoDa(doc: MoldaSceneDocument, id: string): AffineMatrix {
+  const world = indexSceneDocument(doc).scene.worldMatrices.get(id)
+  requireScene(world, 'node', copy.semPeca)
+  return world as AffineMatrix
+}
+
+/** O ponto de giro da peça agora, em blocos, a partir do meio dela (nos eixos da peça). */
+export function arquitetoPivoNumeros(doc: MoldaSceneDocument, id: string): Vec3 | null {
+  const node = doc.nodes.find((entry) => entry.id === id)
+  if (node?.kind !== 'mesh') return null
+  try {
+    const local = sceneLocalBounds(doc, id)
+    if (!local) return null
+    const world = mundoDa(doc, id)
+    const pivo = sceneNodePivot(node)
+    return [0, 1, 2].map((axis) => {
+      const escala = comprimento([world[axis * 4]!, world[axis * 4 + 1]!, world[axis * 4 + 2]!])
+      return alturaLimpa(((pivo[axis]! - local.center[axis]!) * escala) / ARQUITETO_BLOCK)
+    }) as Vec3
+  } catch {
+    return null
+  }
+}
+
+/**
+ * O pivô livre: o ponto de giro anda meio bloco num eixo da PEÇA. Não sai mais de meio bloco para
+ * fora da peça (`null` = recusa). Devolve o ponto novo (coordenadas da peça).
+ */
+export function arquitetoPivoMovido(
+  doc: MoldaSceneDocument,
+  id: string,
+  eixo: ArquitetoEixo,
+  sinal: 1 | -1,
+): Vec3 | null {
+  const node = doc.nodes.find((entry) => entry.id === id)
+  if (node?.kind !== 'mesh') return null
+  const local = sceneLocalBounds(doc, id)
+  if (!local) return null
+  const world = mundoDa(doc, id)
+  const escala = comprimento([world[eixo * 4]!, world[eixo * 4 + 1]!, world[eixo * 4 + 2]!]) || 1
+  const passo = ARQUITETO_STEP / escala
+  const ponto = [...sceneNodePivot(node)] as Vec3
+  ponto[eixo] = ponto[eixo]! + sinal * passo
+  if (
+    ponto[eixo]! < local.min[eixo]! - passo - EPS ||
+    ponto[eixo]! > local.max[eixo]! + passo + EPS
+  )
+    return null
+  ponto[eixo] = Math.round(ponto[eixo]! * 1e6) / 1e6
+  return ponto
+}
+
+/** A normal de uma face da malha (Newell), na peça. */
+function normalDaFace(mesh: SceneMeshGeometry, faceId: string): Vec3 {
+  const pts = mesh.faces[faceId]!.corners.map((corner) => mesh.vertices[corner.vertexId]!)
+  const n: Vec3 = [0, 0, 0]
+  for (let i = 0; i < pts.length; i++) {
+    const a = pts[i]!
+    const b = pts[(i + 1) % pts.length]!
+    n[0] += (a[1] - b[1]) * (a[2] + b[2])
+    n[1] += (a[2] - b[2]) * (a[0] + b[0])
+    n[2] += (a[0] - b[0]) * (a[1] + b[1])
+  }
+  const len = comprimento(n) || 1
+  return [n[0] / len, n[1] / len, n[2] / len]
+}
+
+/** A malha da peça (convertida da forma pronta quando preciso). */
+function malhaDa(doc: MoldaSceneDocument, id: string): SceneMeshGeometry {
+  const node = doc.nodes.find((entry) => entry.id === id)
+  requireScene(node?.kind === 'mesh', 'node', copy.semPeca)
+  const geometry = doc.geometries.find((entry) => entry.id === node.geometryId)
+  requireScene(geometry, 'geometry', copy.semPeca)
+  return sceneGeometryMesh(geometry)
+}
+
+/** As faces da peça viradas para um lado do MUNDO (as que olham para lá, com folga de ~25°). */
+export function arquitetoFacesDoLado(
+  doc: MoldaSceneDocument,
+  id: string,
+  lado: ArquitetoLado,
+): string[] {
+  const mesh = malhaDa(doc, id)
+  const world = mundoDa(doc, id)
+  const alvo = LADO_DIR[lado]
+  return Object.keys(mesh.faces).filter((faceId) => {
+    const w = transformDirection(world, normalDaFace(mesh, faceId))
+    const len = comprimento(w) || 1
+    return (w[0] * alvo[0] + w[1] * alvo[1] + w[2] * alvo[2]) / len > 0.9
+  })
+}
+
+/** A forma pronta vira malha (o mesmo documento quando já é). */
+function comoMalha(doc: MoldaSceneDocument, id: string, nextId: () => string) {
+  const node = doc.nodes.find((entry) => entry.id === id)
+  const geometry =
+    node?.kind === 'mesh' ? doc.geometries.find((entry) => entry.id === node.geometryId) : null
+  return geometry && geometry.kind !== 'mesh' ? convertSceneNodesToMesh(doc, [id], nextId) : doc
+}
+
+/**
+ * Puxar (a versão da faixa): a face do lado escolhido sai meio bloco para fora e faz volume novo.
+ * A forma pronta vira malha no MESMO comando. Lança (recusa) sem face daquele lado.
+ */
+export function arquitetoPuxar(
+  doc: MoldaSceneDocument,
+  id: string,
+  lado: ArquitetoLado,
+  nextId: () => string = newId,
+): MoldaSceneDocument {
+  const malha = comoMalha(doc, id, nextId)
+  const faces = arquitetoFacesDoLado(malha, id, lado)
+  requireScene(faces.length, 'faces', copy.ferramentas.say.semFace)
+  const world = mundoDa(malha, id)
+  const mesh = malhaDa(malha, id)
+  const escala = comprimento(transformDirection(world, normalDaFace(mesh, faces[0]!))) || 1
+  return editSceneMesh(
+    malha,
+    id,
+    (source) => extrudeMeshFaces(source, faces, ARQUITETO_STEP / escala, nextId),
+    nextId,
+  )
+}
+
+/**
+ * Malha (a versão da faixa): os pontos da face do lado escolhido andam meio bloco num eixo do MUNDO
+ * (um telhado torto de propósito). Recusa (lança) se alguma face ficar sem jeito de virar triângulos.
+ */
+export function arquitetoMexerFace(
+  doc: MoldaSceneDocument,
+  id: string,
+  lado: ArquitetoLado,
+  eixo: ArquitetoEixo,
+  sinal: 1 | -1,
+  nextId: () => string = newId,
+): MoldaSceneDocument {
+  const malha = comoMalha(doc, id, nextId)
+  const faces = arquitetoFacesDoLado(malha, id, lado)
+  requireScene(faces.length, 'faces', copy.ferramentas.say.semFace)
+  const inversa = affineInverse(mundoDa(malha, id))
+  requireScene(inversa, 'node', copy.ferramentas.say.torta)
+  const mundo: Vec3 = [0, 0, 0]
+  mundo[eixo] = sinal * ARQUITETO_STEP
+  const d = transformDirection(inversa, mundo)
+  return editSceneMesh(
+    malha,
+    id,
+    (source) => {
+      const pontos = new Set(
+        faces.flatMap((faceId) => source.faces[faceId]?.corners.map((c) => c.vertexId) ?? []),
+      )
+      const vertices = { ...source.vertices }
+      for (const v of pontos) {
+        const p = vertices[v]!
+        vertices[v] = [p[0] + d[0], p[1] + d[1], p[2] + d[2]]
+      }
+      const next = { ...source, vertices }
+      for (const face of Object.values(next.faces))
+        requireScene(
+          triangulateFace(face.corners.map((c) => next.vertices[c.vertexId]!)).status === 'ok',
+          'faces',
+          copy.ferramentas.say.torta,
+        )
+      return next
+    },
+    nextId,
+  )
+}
+
+// ----- Escala pela finalidade -----
+
+export type ArquitetoFinalidade = 'porta' | 'mesa' | 'banco' | 'personagem'
+export const ARQUITETO_FINALIDADES: readonly ArquitetoFinalidade[] = [
+  'porta',
+  'mesa',
+  'banco',
+  'personagem',
+]
+/** A Guardiã do Pinta: 2 blocos de altura, 1 de largura (a régua do guia). */
+export const ARQUITETO_GUARDIA = { altura: 2, largura: 1 } as const
+
+const mdc = (a: number, b: number): number => (b ? mdc(b, a % b) : a)
+
+/** "3 : 2" (em meios blocos reduzidos; "1,5 : 1" quando sobra meio). */
+export function arquitetoProporcao(altura: number, largura: number): string {
+  const a = Math.round(altura * 2)
+  const l = Math.round(largura * 2)
+  if (a <= 0 || l <= 0) return '·'
+  // Os meios blocos reduzidos pelo maior divisor: 3 por 2 blocos = 3 : 2; 1,5 por 1 = 3 : 2.
+  const g = mdc(a, l)
+  const x = a / g
+  const y = l / g
+  return `${arquitetoNumero(x)} : ${arquitetoNumero(y)}`
+}
+
+/**
+ * A medida da escolha (ou do modelo) comparada com a Guardiã para a finalidade: as medidas em blocos,
+ * a proporção e se cabe (`ok`) com a frase.
+ */
+export function arquitetoEscala(
+  bounds: Bounds,
+  finalidade: ArquitetoFinalidade,
+): { altura: number; largura: number; proporcao: string; ok: boolean; frase: string } {
+  const e = copy.escala
+  const altura = alturaLimpa((bounds.max[1] - bounds.min[1]) / ARQUITETO_BLOCK)
+  const largura = alturaLimpa(
+    Math.max(bounds.max[0] - bounds.min[0], bounds.max[2] - bounds.min[2]) / ARQUITETO_BLOCK,
+  )
+  const proporcao = arquitetoProporcao(altura, largura)
+  const g = ARQUITETO_GUARDIA
+  let ok = true
+  let frase: string
+  if (finalidade === 'porta') {
+    const folga = altura - g.altura
+    if (largura < g.largura) {
+      ok = false
+      frase = e.porta.estreita
+    } else if (folga < 0) {
+      ok = false
+      frase = e.porta.naoPassa(arquitetoNumero(-folga))
+    } else if (folga === 0) {
+      ok = false
+      frase = e.porta.raspando
+    } else frase = e.porta.folga(arquitetoNumero(folga))
+  } else if (finalidade === 'mesa') {
+    ok = altura >= 0.5 && altura <= 1.5
+    frase = altura < 0.5 ? e.mesa.baixa : altura > 1.5 ? e.mesa.alta : e.mesa.boa
+  } else if (finalidade === 'banco') {
+    ok = altura >= 0.5 && altura <= 1
+    frase = altura < 0.5 ? e.banco.baixo : altura > 1 ? e.banco.alto : e.banco.bom
+  } else {
+    const vezes = altura / g.altura
+    ok = vezes >= 0.5 && vezes <= 2
+    frase =
+      vezes === 1
+        ? e.personagem.igual
+        : vezes > 1
+          ? e.personagem.maior(arquitetoNumero(Math.round(vezes * 10) / 10))
+          : e.personagem.menor(arquitetoNumero(Math.round(vezes * 10) / 10))
+  }
+  return { altura, largura, proporcao, ok, frase }
+}
+
+// ----- Conferir por vista: critérios -----
+
+export type ArquitetoVista = (typeof ARQUITETO_VISTAS)[number]
+/** O estado do critério na tela (o "Mudou depois" sai da impressão, como no Inventor). */
+export type ArquitetoCriterioNaTela = 'hipotese' | 'conferido' | 'mudou' | 'naoPassou'
+
+export function arquitetoEstadoDoCriterio(
+  criterio: ArquitetoCriterio,
+  impressao: string | null,
+): ArquitetoCriterioNaTela {
+  if (criterio.estado === 'hipotese') return 'hipotese'
+  if (criterio.estado === 'naoPassou') return 'naoPassou'
+  return impressao !== null && criterio.impressao === impressao ? 'conferido' : 'mudou'
+}
+
+/** A vista do Molda guardada no critério (`null` = sem vista: confere em qualquer uma). */
+export function arquitetoVistaDoCriterio(criterio: ArquitetoCriterio): ArquitetoVista | null {
+  return (ARQUITETO_VISTAS as readonly string[]).includes(criterio.contexto ?? '')
+    ? (criterio.contexto as ArquitetoVista)
+    : null
+}
+
+/** A vista que o palco mostra agora (as 4 vistas não contam como uma vista só). */
+export function arquitetoVistaAberta(view: string, quad: boolean): ArquitetoVista | null {
+  if (quad) return null
+  return view === 'front'
+    ? 'frente'
+    : view === 'right'
+      ? 'lado'
+      : view === 'top'
+        ? 'cima'
+        : view === 'mesa'
+          ? 'perspectiva'
+          : null
+}
+
+// ----- Decisões, pendências e alternativas -----
+
+/** A versão "B" de uma comparação é o modelo de agora. */
+export const ARQUITETO_AGORA = 'agora'
+
+export function arquitetoPlacar(work: ArquitetoWork | undefined): {
+  a: number
+  b: number
+  e: number
+  faltam: number
+  vencedora: 'A' | 'B' | null
+} {
+  const notas = work?.comparacao?.notas ?? {}
+  const placar = { a: 0, b: 0, e: 0, faltam: 0 }
+  for (const criterio of work?.criterios ?? []) {
+    const nota = notas[criterio.id]
+    if (nota === 'A') placar.a++
+    else if (nota === 'B') placar.b++
+    else if (nota === 'E') placar.e++
+    else placar.faltam++
+  }
+  return { ...placar, vencedora: placar.a === placar.b ? null : placar.a > placar.b ? 'A' : 'B' }
+}
+
+/** O critério que pesou para a letra escolhida (o primeiro com o voto nela), ou vazio. */
+export function arquitetoCriterioDaEscolha(
+  work: ArquitetoWork | undefined,
+  letra: 'A' | 'B',
+): string {
+  const notas = work?.comparacao?.notas ?? {}
+  return (work?.criterios ?? []).find((criterio) => notas[criterio.id] === letra)?.id ?? ''
 }

@@ -17,6 +17,7 @@ import {
 } from '@sistemazero/core/creations/arquiteto-work'
 import { type JSX, useState } from 'react'
 import { COPY } from '../../../core/copy'
+import type { PintaHostAdapter } from '../../../core/types'
 import {
   type ArquitetoToolInfo,
   comArquiteto,
@@ -44,12 +45,16 @@ export interface ApoiosDoArquiteto extends ApoiosDoInventor {
 
 const OUTRO = '__outro__'
 
+/** Os campos de texto da decisão que o "Falar" preenche (o último tocado; de início, "Decidi"). */
+type CampoDaDecisao = 'decidi' | 'outro' | 'vi' | 'aindaNao'
+
 // ── Decisões e pendências ───────────────────────────────────────────────────
 
 export function PainelDecisoes({
   asset,
   partesDoPlano,
   agora,
+  renderVoiceInput,
   onCommit,
   onFala,
   onFechar,
@@ -58,6 +63,11 @@ export function PainelDecisoes({
   /** As partes do plano (o do documento ou as da missão) que podem virar pendências. */
   partesDoPlano: readonly { name: string }[]
   agora: number
+  /**
+   * O botão "Falar" do host (o mesmo do Registro do Inventor); ausente, sem o botão. O texto
+   * ouvido é da criança: vai para o campo, nunca para a voz da plataforma.
+   */
+  renderVoiceInput: PintaHostAdapter['renderVoiceInput']
   onCommit: Commit
   onFala: Fala
   onFechar: () => void
@@ -73,6 +83,7 @@ export function PainelDecisoes({
   const [vi, setVi] = useState('')
   const [aindaNao, setAindaNao] = useState('')
   const [pendencia, setPendencia] = useState('')
+  const [campo, setCampo] = useState<CampoDaDecisao>('decidi')
   const nomeDoCriterio = (id: string) => criterios.find((item) => item.id === id)?.nome ?? ''
 
   function gravar(next: ArquitetoWork): boolean {
@@ -113,6 +124,21 @@ export function PainelDecisoes({
     setCriterio(criterioId)
     setAberto(false)
     onFala(C.decisaoGuardada, true)
+  }
+
+  /** O texto ouvido vai para o último campo tocado; a criança confere e guarda. */
+  function ouvir(falado: string): void {
+    const limpo = falado.trim()
+    if (!limpo) return
+    const alvo = campo === 'outro' && criterio !== OUTRO ? 'decidi' : campo
+    if (alvo === 'outro') setOutro(limpo.slice(0, ARQUITETO_WORK_LIMITS.nome))
+    else {
+      const texto = limpo.slice(0, ARQUITETO_WORK_LIMITS.texto)
+      if (alvo === 'decidi') setDecidi(texto)
+      else if (alvo === 'vi') setVi(texto)
+      else setAindaNao(texto)
+    }
+    onFala(COPY.inventor.ouviAssim, true)
   }
 
   function guardarPendencia(): void {
@@ -159,6 +185,7 @@ export function PainelDecisoes({
               value={decidi}
               maxLength={ARQUITETO_WORK_LIMITS.texto}
               placeholder={C.decidiDica}
+              onFocus={() => setCampo('decidi')}
               onChange={(event) => setDecidi(event.target.value)}
             />
           </label>
@@ -185,6 +212,7 @@ export function PainelDecisoes({
                 value={outro}
                 maxLength={ARQUITETO_WORK_LIMITS.nome}
                 placeholder={C.outroCriterioDica}
+                onFocus={() => setCampo('outro')}
                 onChange={(event) => setOutro(event.target.value)}
               />
             </label>
@@ -196,6 +224,7 @@ export function PainelDecisoes({
               value={vi}
               maxLength={ARQUITETO_WORK_LIMITS.texto}
               placeholder={C.oQueEuViDica}
+              onFocus={() => setCampo('vi')}
               onChange={(event) => setVi(event.target.value)}
             />
           </label>
@@ -206,12 +235,16 @@ export function PainelDecisoes({
               value={aindaNao}
               maxLength={ARQUITETO_WORK_LIMITS.texto}
               placeholder={C.aindaNaoSeiDica}
+              onFocus={() => setCampo('aindaNao')}
               onChange={(event) => setAindaNao(event.target.value)}
             />
           </label>
-          <button type="button" className="pin-construtor-botao" onClick={guardarDecisao}>
-            {C.guardar}
-          </button>
+          <div className="pin-construtor-linha">
+            <button type="button" className="pin-construtor-botao" onClick={guardarDecisao}>
+              {C.guardar}
+            </button>
+            {renderVoiceInput ? renderVoiceInput({ rotulo: C.falarDecisao, onTexto: ouvir }) : null}
+          </div>
         </div>
       ) : null}
       {decisoes.length === 0 ? (

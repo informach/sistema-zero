@@ -4,8 +4,9 @@
  *
  * - **Vetor** (`vector-sprite`/`vector-background`): o trabalho do Arquiteto mora num campo só,
  *   `arquiteto` (`@sistemazero/core/creations/arquiteto-work`: critérios, comparação, decisões,
- *   pendências, referências, cores com nome e variações). Com ele o desenho leva o carimbo
- *   `PINTA_VECTOR_ARQUITETO_SCHEMA` (3); o leitor do Inventor (até 2) recusa o desenho inteiro.
+ *   pendências, referências, cores com nome, variações e, desde 18/12/2026, as setas dos
+ *   Estados). Com ele o desenho leva o carimbo `PINTA_VECTOR_ARQUITETO_SCHEMA` (3); o leitor do
+ *   Inventor (até 2) recusa o desenho inteiro.
  * - **Pixel** (`pixel-sprite`/`pixel-background`, as telas de faixa em pixel): o trabalho do
  *   Inventor (`plan`, `testLog`, `checks`; os `credits` já eram lidos) e o do Arquiteto. O pixel não
  *   tem carimbo: a proteção é o envelope e a ordem A→B do rollout.

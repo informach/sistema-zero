@@ -4,9 +4,19 @@
  * `FAIXA_NO_PIXEL.liga`).
  */
 import { afterEach, describe, expect, test } from 'bun:test'
+import type {
+  ArquitetoContexto,
+  ArquitetoCriterio,
+} from '@sistemazero/core/creations/arquiteto-work'
 import { FAIXA_NO_PIXEL } from '@sistemazero/core/creations/named-versions'
 import { PINTA_PIXEL_TOOL_NAMES } from '@sistemazero/core/creator-tools/tool-names'
 import { createPixelSpriteAsset, PINTA_LIMITS } from '../../../../core/project'
+import {
+  comArteDe,
+  conferirCriterioNoPixel,
+  contextosDoPixel,
+  lerContextoDoPixel,
+} from './contasDoArquiteto'
 import {
   ajustesDoPixel,
   comDecisao,
@@ -139,5 +149,59 @@ describe('o trabalho no documento', () => {
       criterio: '',
       em: new Date(0).toISOString(),
     })
+  })
+})
+
+describe('as contas do Arquiteto no pixel (contasDoArquiteto)', () => {
+  const criterio = (contexto: ArquitetoContexto | null): ArquitetoCriterio => ({
+    id: 'k1',
+    nome: 'teste',
+    contexto,
+    estado: 'hipotese',
+    evidencia: '',
+    impressao: null,
+  })
+  const cores = ['', '#0f1a33', '#ffffff']
+  const quadro = { width: 2, height: 1, data: new Uint8Array([1, 1]) }
+
+  test('ícone 32 e de longe estão nos contextos; a tritanopia só com o apoio', () => {
+    expect(contextosDoPixel(false)).toContain('icone')
+    expect(contextosDoPixel(false)).toContain('longe')
+    expect(contextosDoPixel(false)).not.toContain('tritanopia')
+    expect(contextosDoPixel(true)).toContain('tritanopia')
+  })
+
+  test('o contexto do critério precisa estar ligado; o medido decide', () => {
+    expect(conferirCriterioNoPixel(criterio('noite'), quadro, cores, ['dia'], null).tipo).toBe(
+      'ligar',
+    )
+    const noite = conferirCriterioNoPixel(criterio('noite'), quadro, cores, ['noite'], null)
+    // Azul-marinho no céu da noite some: a medida diz que não passou.
+    expect(noite.tipo === 'marcar' && noite.passou).toBe(false)
+    expect(lerContextoDoPixel('icone', quadro, cores).selo).toBe('olhar')
+  })
+
+  test('as vistas do Molda viram critério de olhar (nunca ficam presas)', () => {
+    const frente = conferirCriterioNoPixel(criterio('frente'), quadro, cores, [], null)
+    expect(frente.tipo).toBe('marcar')
+    expect(frente.tipo === 'marcar' && frente.passou).toBe(true)
+    const naoPassou = conferirCriterioNoPixel(criterio('lado'), quadro, cores, [], false)
+    expect(naoPassou.tipo === 'marcar' && naoPassou.passou).toBe(false)
+  })
+
+  test('comArteDe traz a arte da A e mantém a identidade e o trabalho de agora', () => {
+    FAIXA_NO_PIXEL.liga = true
+    const a = createPixelSpriteAsset({ name: 'a', frameSize: 8 })
+    const agora = comDecisao(
+      { ...createPixelSpriteAsset({ name: 'agora', frameSize: 16 }) },
+      { decidi: 'Capa', vi: '', aberto: '' },
+      0,
+    )
+    if (!agora) throw new Error('decisão esperada')
+    const volta = comArteDe(agora, a)
+    expect(volta?.id).toBe(agora.id)
+    expect(volta?.name).toBe('agora')
+    expect(volta?.frameWidth).toBe(8)
+    expect(volta?.arquiteto?.decisoes?.[0]?.decidi).toBe('Capa')
   })
 })

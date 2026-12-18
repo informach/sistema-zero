@@ -57,6 +57,7 @@ import { construtorTravada, coveredMeshes } from './construtorScene'
 import { faiscaRgba } from './faiscaScene'
 import type { MoldaFaixaPode } from './faixaNaAula'
 import { INVENTOR_BLOCK, inventorRobo } from './inventorScene'
+import { useArquitetoTrabalho } from './useArquitetoTrabalho'
 import type { InventorScene } from './useInventorScene'
 
 const copy = ARQUITETO_SCENE_COPY
@@ -547,6 +548,52 @@ export function useArquitetoScene({
 
   const cobertas = pieceId ? [pieceId] : coveredMeshes(document, workshop.selected)
 
+  // ----- Escolher duas peças no palco para a relação (rodada 2) -----
+  /**
+   * O toque no palco: no Relações, Shift + toque soma a peça e duas peças escolhidas abrem a nova
+   * relação com elas; com o formulário aberto, tocar em outra peça (o segundo toque, no tablet) a
+   * põe como a segunda. Fora disso, o toque do Inventor.
+   */
+  const pick = (id: string | null, additive: boolean) => {
+    const node = id ? nodes.get(id) : undefined
+    if (active && tarefa === 'relacoes' && id && node?.kind === 'mesh') {
+      if (novaRelacao && !additive && novaRelacao.a && id !== novaRelacao.a) {
+        workshop.select(novaRelacao.a, false)
+        workshop.select(id, true)
+        setNovaRelacao({ ...novaRelacao, b: id })
+        inv.setPhrase(copy.relacoesShift.say.segunda)
+        return
+      }
+      if (additive) {
+        const antes = workshop.selected
+        const depois = antes.includes(id) ? antes.filter((x) => x !== id) : [...antes, id]
+        inv.pick(id, true)
+        const pecas = depois.filter((x) => nodes.get(x)?.kind === 'mesh')
+        if (pecas.length >= 2) {
+          setNovaRelacao({
+            a: pecas.at(-2)!,
+            b: pecas.at(-1)!,
+            tipo: novaRelacao?.tipo ?? 'encostadas',
+          })
+          inv.setPhrase(copy.relacoesShift.say.duas)
+        }
+        return
+      }
+    }
+    inv.pick(id, additive)
+  }
+
+  const mais = useArquitetoTrabalho({
+    active,
+    editor,
+    workshop,
+    inv,
+    tarefa,
+    pieceId,
+    bounds,
+    travada,
+  })
+
   return {
     tarefa,
     ref,
@@ -599,6 +646,10 @@ export function useArquitetoScene({
     chooseGuardia,
     closeGuardiaLista: () => setGuardiaLista(null),
     nomeDe,
+    pick,
+    planoTemPartes: inv.plano.length > 0,
+    /** A rodada 2: poses, ferramentas novas, escala, critérios e o painel de decisões. */
+    mais,
   }
 }
 
