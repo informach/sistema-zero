@@ -280,7 +280,7 @@ export const ARQUITETO_COPY = {
     { nome: 'Lê-se no tamanho de ícone', contexto: 'icone' },
     { nome: 'As partes se distinguem sem cor', contexto: 'semcor' },
     { nome: 'Reconhece-se só pela silhueta', contexto: 'silhueta' },
-  ] satisfies ReadonlyArray<{ nome: string; contexto: ArquitetoContexto }>,
+  ] as const satisfies ReadonlyArray<{ nome: string; contexto: ArquitetoContexto }>,
   // Estados.
   mapaDosEstados: 'Mapa dos estados',
   estadoInfo: (quadros: number, fps: number) =>

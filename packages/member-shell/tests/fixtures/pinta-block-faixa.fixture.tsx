@@ -126,10 +126,12 @@ beforeEach(() => {
 })
 
 let cleanup: (() => Promise<void>) | undefined
-afterEach(async () => {
+async function desmontar() {
   await cleanup?.()
   cleanup = undefined
-})
+  props = null
+}
+afterEach(desmontar)
 
 async function esperar(cond: () => boolean, ms = 3000) {
   const fim = Date.now() + ms
@@ -218,9 +220,7 @@ test('a recusa do servidor também devolve false', async () => {
 test('sem envio (experimentar ou sessão sem envio) o "Pronto!" não envia', async () => {
   await montar({ content: { purpose: 'experiment' } })
   expect(props?.onFinish === undefined).toBe(true)
-  await cleanup?.()
-  cleanup = undefined
-  props = null
+  await desmontar()
   await montar({ player: { deliveryUnavailable: { pinta: 'Envie pelo tablet da escola.' } } })
   expect(props?.onFinish === undefined).toBe(true)
 })
@@ -228,9 +228,7 @@ test('sem envio (experimentar ou sessão sem envio) o "Pronto!" não envia', asy
 test('a voz do Zappy só vai à tela da faixa quando o player do Kids liga', async () => {
   await montar()
   expect(props?.renderPlatformListen === undefined).toBe(true)
-  await cleanup?.()
-  cleanup = undefined
-  props = null
+  await desmontar()
   await montar({ player: { creatorZappyVoice: true } })
   expect(typeof props?.renderPlatformListen).toBe('function')
 })

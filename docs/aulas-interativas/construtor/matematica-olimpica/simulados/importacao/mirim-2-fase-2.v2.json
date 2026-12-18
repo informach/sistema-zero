@@ -271,7 +271,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Estas são a vista de frente e a vista de lado de uma construção de cubos. Qual é o menor número de cubos que ela pode ter?",
+                    "prompt": "Veja as torres de frente e de lado. Elas começam no chão, sem espaços entre os cubos. Qual é o menor número de cubos possível?",
                     "hints": [],
                     "kind": "numeric",
                     "config": {
@@ -330,7 +330,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "O cartão mostra 1986 com algarismos de relógio digital. A Lia gira o cartão meia volta. Que número ela lê?",
+                    "prompt": "O cartão mostra 1986 com algarismos de relógio digital. A Lia gira o cartão meia volta. O traço do 1 continua valendo 1. Que número ela lê?",
                     "hints": [],
                     "kind": "numeric",
                     "config": {

@@ -13,6 +13,11 @@ import architect from './arquiteto-basico.json'
 import architectIntermediate from './arquiteto-intermediario.json'
 import advanced from './avancado.json'
 import basic from './casos.json'
+import {
+  isConstructorBasicLibrary,
+  isConstructorBasicTitle,
+  TOTAL_TITULOS_BASICOS,
+} from './catalogo-basico'
 import intermediate from './intermediario.json'
 import inventor from './inventor.json'
 import inventorAdvanced from './inventor-avancado.json'
@@ -32,7 +37,6 @@ type Answer = {
 }
 const active = new Set(['created', 'in_progress', 'paused', 'ready_for_review'])
 const api = createActivityPlayerApi('/api/bibliotecas')
-const titles = new Set(basic.map((c) => c.atividade))
 const catalogues = {
   'visionario-basico': visionary,
   'arquiteto-avancado': architectAdvanced,
@@ -57,30 +61,13 @@ function transferCatalogue(cases: typeof basic) {
     if (cases === catalogue) return catalogue
   }
 }
-const levels = {
-  'visionario-basico': new Map(visionary.map((c) => [c.id, c.atividade])),
-  'arquiteto-avancado': new Map(architectAdvanced.map((c) => [c.id, c.atividade])),
-  'arquiteto-intermediario': new Map(architectIntermediate.map((c) => [c.id, c.atividade])),
-  'arquiteto-basico': new Map(architect.map((c) => [c.id, c.atividade])),
-  'inventor-avancado': new Map(inventorAdvanced.map((c) => [c.id, c.atividade])),
-  'inventor-intermediario': new Map(inventorIntermediate.map((c) => [c.id, c.atividade])),
-  inventor: new Map(inventor.map((c) => [c.id, c.atividade])),
-  intermediario: new Map(intermediate.map((c) => [c.id, c.atividade])),
-  avancado: new Map(advanced.map((c) => [c.id, c.atividade])),
-}
+// A ordem de registro também define a ordem de reconhecimento. Indexe cada acervo uma vez.
+const levels = (Object.keys(catalogues) as (keyof typeof catalogues)[]).map((level) => ({
+  level,
+  index: new Map(catalogues[level].map((c) => [c.id, c.atividade] as const)),
+}))
 export function constructorLevel(items: readonly Item[]) {
-  for (const level of [
-    'visionario-basico',
-    'arquiteto-avancado',
-    'arquiteto-basico',
-    'arquiteto-intermediario',
-    'inventor-avancado',
-    'inventor-intermediario',
-    'inventor',
-    'avancado',
-    'intermediario',
-  ] as const) {
-    const index = levels[level]
+  for (const { level, index } of levels) {
     if (
       items.length === index.size &&
       new Set(items.map((item) => item.activityId)).size === index.size &&
@@ -90,29 +77,20 @@ export function constructorLevel(items: readonly Item[]) {
   }
   return 'basico'
 }
-/** O título é de uma atividade do Básico do Construtor (o "Treinar" do simulado lê o acervo). */
-export function isConstructorBasicTitle(title: string) {
-  return titles.has(title)
-}
 export function isConstructorLibrary(items: readonly Item[]) {
-  return (
-    constructorLevel(items) !== 'basico' ||
-    (items.length === titles.size &&
-      new Set(items.map((item) => item.title)).size === titles.size &&
-      items.every((item) => titles.has(item.title)))
-  )
+  return constructorLevel(items) !== 'basico' || isConstructorBasicLibrary(items)
 }
 export function possibleConstructorLibrary(items: readonly Item[]) {
   return (
     (!!items.length &&
-      Object.values(levels).some(
-        (index) =>
+      levels.some(
+        ({ index }) =>
           items.length < index.size &&
           items.every((item) => index.get(item.activityId) === item.title),
       )) ||
     (!!items.length &&
-      items.length < titles.size &&
-      items.every((i) => titles.has(i.title)) &&
+      items.length < TOTAL_TITULOS_BASICOS &&
+      items.every((i) => isConstructorBasicTitle(i.title)) &&
       items.some(
         (i) => i.ageBand === 'construtor' || i.title === 'Contar sem esquecer e sem repetir',
       ))
@@ -122,7 +100,7 @@ function stepOf(view: View, n: number, cases = basic) {
   const c = cases[n]
   if (!c || view.activityTitle !== c.atividade) throw Error()
   const step = view.content.steps[c.etapa]
-  if (!step || step.workspace.kind !== 'interactive' || step.workspace.interaction.kind !== c.tipo)
+  if (step?.workspace.kind !== 'interactive' || step.workspace.interaction.kind !== c.tipo)
     throw Error()
   return {
     id: step.id,
@@ -332,7 +310,7 @@ export async function connect(library: string, items: readonly Item[], signal: A
   const cases = indexed ?? basic
   const keys = indexed ? indexed.map((c) => c.id) : basic.map((c) => c.atividade)
   const [access, history] = await Promise.all([
-    fetch('/api/bibliotecas/acesso/' + library, { cache: 'no-store', signal }),
+    fetch(`/api/bibliotecas/acesso/${library}`, { cache: 'no-store', signal }),
     fetch('/api/bibliotecas', { cache: 'no-store', signal }),
   ])
   if (!access.ok || !history.ok) throw Error()

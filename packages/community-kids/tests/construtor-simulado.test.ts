@@ -46,6 +46,31 @@ test('o detector reconhece a prova do Construtor em modo avaliação, de escolha
   }
 })
 
+test('avaliações sem opção de pular ou com formatos fora do teclado usam o player geral', () => {
+  const avaliacao = structuredClone(content)
+  const opcoes = avaliacao.steps.find(
+    (s) => s.workspace.kind === 'interactive' && s.workspace.interaction.kind === 'choice',
+  )?.workspace
+  const numero = avaliacao.steps.find(
+    (s) => s.workspace.kind === 'interactive' && s.workspace.interaction.kind === 'numeric',
+  )?.workspace
+  if (
+    opcoes?.kind !== 'interactive' ||
+    opcoes.interaction.kind !== 'choice' ||
+    numero?.kind !== 'interactive' ||
+    numero.interaction.kind !== 'numeric'
+  )
+    throw new Error('Faltam questões da prova.')
+  const config = opcoes.interaction.config
+  const choices = config.choices
+  Object.assign(config, { choices: choices.filter((c) => c.id !== 'blank') })
+  expect(ehSimuladoDoConstrutor(avaliacao)).toBe(false)
+  Object.assign(config, { choices })
+  expect(ehSimuladoDoConstrutor(avaliacao)).toBe(true)
+  Object.assign(numero.interaction.config, { acceptedForms: ['integer', 'decimal'] })
+  expect(ehSimuladoDoConstrutor(avaliacao)).toBe(false)
+})
+
 test('o jogo pedido pelo endereço do mapa vai de 1 a 25', () => {
   expect(jogoPedido('18')).toBe(18)
   expect(jogoPedido(['7', '9'])).toBe(7)

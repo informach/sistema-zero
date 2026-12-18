@@ -467,6 +467,7 @@ function Relacoes({
           <label className="mld-arq-campo">
             {r.primeira}
             <select
+              name="relacao-origem"
               value={nova.a}
               onChange={(event) => arq.setNovaRelacao({ ...nova, a: event.target.value })}
             >
@@ -480,6 +481,7 @@ function Relacoes({
           <label className="mld-arq-campo">
             {r.tipo}
             <select
+              name="relacao-tipo"
               value={nova.tipo}
               onChange={(event) =>
                 arq.setNovaRelacao({
@@ -498,6 +500,7 @@ function Relacoes({
           <label className="mld-arq-campo">
             {r.segunda}
             <select
+              name="relacao-destino"
               value={nova.b}
               onChange={(event) => arq.setNovaRelacao({ ...nova, b: event.target.value })}
             >
@@ -549,6 +552,7 @@ function CoresComNome({ arq }: { arq: ArquitetoScene }): JSX.Element {
                 {cor.nome}
               </button>
               <input
+                name={`cor-${cor.id}`}
                 type="color"
                 aria-label={c.trocar(cor.nome)}
                 defaultValue={cor.cor}
@@ -573,6 +577,7 @@ function CoresComNome({ arq }: { arq: ArquitetoScene }): JSX.Element {
         <label className="mld-arq-campo">
           {c.novaNome}
           <input
+            name="nome-cor"
             type="text"
             value={arq.corNome}
             maxLength={60}
@@ -838,6 +843,7 @@ function Poses({ arq }: { arq: ArquitetoScene }): JSX.Element {
                   {i + 1}
                 </button>
                 <input
+                  name={`pose-${i}`}
                   type="text"
                   aria-label={p.nome(i + 1)}
                   defaultValue={pose.nome}
@@ -976,6 +982,7 @@ function Criterios({ arq }: { arq: ArquitetoScene }): JSX.Element {
               <label className="mld-arq-campo">
                 {k.vi}
                 <input
+                  name={`evidencia-${criterio.id}`}
                   type="text"
                   value={m.evidencias[criterio.id] ?? criterio.evidencia}
                   maxLength={ARQUITETO_WORK_LIMITS.texto}
@@ -1025,6 +1032,7 @@ function Criterios({ arq }: { arq: ArquitetoScene }): JSX.Element {
           <label className="mld-arq-campo">
             {k.nome}
             <input
+              name="criterio-nome"
               type="text"
               value={novo.nome}
               maxLength={ARQUITETO_WORK_LIMITS.nome}
@@ -1035,6 +1043,7 @@ function Criterios({ arq }: { arq: ArquitetoScene }): JSX.Element {
           <label className="mld-arq-campo">
             {k.vista}
             <select
+              name="criterio-vista"
               value={novo.vista}
               onChange={(event) =>
                 m.setNovoCriterio({

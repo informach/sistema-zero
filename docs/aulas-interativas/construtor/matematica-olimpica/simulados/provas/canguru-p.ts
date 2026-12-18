@@ -174,7 +174,7 @@ export const CANGURU_P: ProvaDoConstrutor = {
       aula: 7,
       pontos: 3,
       enunciado:
-        'O desenho vai ser completado para ficar simétrico pela linha tracejada. Quantos quadradinhos estarão pintados ao todo?',
+        'Pinte só os quadradinhos que faltam para espelhar o desenho na linha tracejada. Quantos ficarão pintados ao todo?',
       figura: {
         desenho: 'cop-espelho',
         titulo: 'O desenho e o eixo de simetria',
@@ -357,7 +357,7 @@ export const CANGURU_P: ProvaDoConstrutor = {
       aula: 13,
       pontos: 4,
       enunciado:
-        'O muro tem 40 tijolos. A turma pintou 25% dos tijolos de azul e 10% de vermelho. Quantos tijolos ficaram sem pintar?',
+        'O muro tem 40 tijolos. A turma pintou 25% dos tijolos de azul e 10% de vermelho. Cada tijolo recebeu no máximo uma cor. Quantos tijolos ficaram sem pintar?',
       figura: {
         desenho: 'cop-muro',
         titulo: 'O muro de 40 tijolos',
@@ -619,7 +619,7 @@ export const CANGURU_P: ProvaDoConstrutor = {
       aula: 9,
       pontos: 5,
       enunciado:
-        'A Debinha gira as duas roletas e soma os números em que elas param. Qual é a chance de a soma dar 4?',
+        'Em cada roleta, as partes têm a mesma chance de sair. A Debinha gira as duas e soma os números. Qual é a chance de a soma dar 4?',
       figura: {
         desenho: 'cop-roletas',
         titulo: 'As duas roletas',

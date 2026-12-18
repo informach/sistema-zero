@@ -1199,6 +1199,13 @@ export class ActivityAttemptService {
     } catch {
       throw new ValidationError('Resposta inválida para esta atividade.')
     }
+    // Em prática, uma tentativa incorreta já vale como participação. Pular não pode valer.
+    if (
+      state.kind === 'numeric' &&
+      state.blank &&
+      (attempt.policy.interactionMode !== 'assessment' || command.action !== 'submit')
+    )
+      throw new ValidationError('Só é possível deixar uma questão em branco ao entregar a prova.')
     const answered = isActivityInteractionAnswered(step.workspace.interaction, state)
     if ((command.support?.openedHints ?? 0) > step.workspace.interaction.hints.length)
       throw new ValidationError('A quantidade de pistas não corresponde a esta atividade.')

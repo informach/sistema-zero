@@ -103,7 +103,8 @@ export function lerSimulado(content: LearnerActivityContent): Simulado | null {
     }
     if (interaction.kind === 'numeric') {
       // O teclado da tela só escreve inteiros.
-      if (!interaction.config.acceptedForms.includes('integer')) return null
+      const formas = interaction.config.acceptedForms
+      if (formas.length !== 1 || formas[0] !== 'integer') return null
       questoes.push({
         ...base,
         tipo: 'numero',
@@ -122,6 +123,13 @@ export function lerSimulado(content: LearnerActivityContent): Simulado | null {
         ...(choice.visual ? { visual: choice.visual } : {}),
       }))
     if (alternativas.length < 2) return null
+    // A entrega de uma questão pulada usa a alternativa reservada. Outras avaliações
+    // continuam no player geral, sem prometer cinco opções nem enviar um ID inválido.
+    if (
+      content.ageBand === 'construtor' &&
+      (alternativas.length !== 5 || interaction.config.choices.length !== 6)
+    )
+      return null
     questoes.push({ ...base, tipo: 'escolha', alternativas, unidade: null })
   }
   return {

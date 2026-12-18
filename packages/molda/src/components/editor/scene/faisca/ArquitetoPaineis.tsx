@@ -100,6 +100,7 @@ export function ArquitetoDecisoes({
             <label className="mld-arq-campo">
               {d.decidi}
               <input
+                name="decisao"
                 type="text"
                 value={m.decidi}
                 maxLength={ARQUITETO_WORK_LIMITS.texto}
@@ -110,6 +111,7 @@ export function ArquitetoDecisoes({
             <label className="mld-arq-campo">
               {d.criterio}
               <select
+                name="decisao-criterio"
                 value={m.criterioDaDecisao}
                 onChange={(event) => m.setCriterioDaDecisao(event.target.value)}
               >
@@ -126,6 +128,7 @@ export function ArquitetoDecisoes({
               <label className="mld-arq-campo">
                 {d.outro}
                 <input
+                  name="decisao-outro-criterio"
                   type="text"
                   value={m.outroCriterio}
                   maxLength={ARQUITETO_WORK_LIMITS.nome}
@@ -137,6 +140,7 @@ export function ArquitetoDecisoes({
             <label className="mld-arq-campo">
               {d.vi}
               <input
+                name="decisao-evidencia"
                 type="text"
                 value={m.viDecisao}
                 maxLength={ARQUITETO_WORK_LIMITS.texto}
@@ -147,6 +151,7 @@ export function ArquitetoDecisoes({
             <label className="mld-arq-campo">
               {d.aberto}
               <input
+                name="decisao-aberto"
                 type="text"
                 value={m.ainda}
                 maxLength={ARQUITETO_WORK_LIMITS.texto}
@@ -237,6 +242,7 @@ export function ArquitetoDecisoes({
           <label className="mld-arq-campo mld-arq-campo--cresce">
             <span className="sr-only">{copy.pendencias.nova}</span>
             <input
+              name="nova-pendencia"
               type="text"
               value={m.pendencia}
               maxLength={ARQUITETO_WORK_LIMITS.texto}

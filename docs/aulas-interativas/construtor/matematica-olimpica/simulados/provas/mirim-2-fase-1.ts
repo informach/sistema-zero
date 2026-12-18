@@ -26,7 +26,7 @@ export const MIRIM_2_FASE_1: ProvaDoConstrutor = {
       alternativas: ['31205', '3125', '4205', '4250', '3205'],
       certa: 2,
       porques: {
-        0: 'Escreveu cada casa um ao lado do outro. 12 centenas trocam: 10 viram um milhar.',
+        0: 'Você juntou os números sem fazer a troca. Dez das 12 centenas formam um milhar.',
         1: 'Esqueceu o zero das dezenas e a troca das centenas.',
         3: 'Trocou dezenas e unidades: as 5 fichas estão na unidade.',
         4: 'Faltou a troca: 12 centenas são 1 milhar e 2 centenas.',
@@ -344,7 +344,7 @@ export const MIRIM_2_FASE_1: ProvaDoConstrutor = {
       tema: 'Saber que não existe melhor',
       aula: 24,
       enunciado:
-        'Com as cartas 1, 2, 3 e 4, cada uma uma vez, forme dois números de dois algarismos. Qual é a maior soma possível?',
+        'Use as cartas 1, 2, 3 e 4 sem repetir nenhuma. Forme dois números de dois algarismos. Qual é a maior soma possível?',
       figura: {
         desenho: 'co-cartas-soma',
         titulo: 'As cartas e a soma',

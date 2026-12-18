@@ -1112,20 +1112,12 @@ export function EditorScreen({
   // casca da faixa (`faisca/pixel/FaiscaPixelEditor`); mapas e peças seguem no editor comum. Faixa
   // EXATA; Construtor, Inventor e Arquiteto também pedem o formato da faixa ligado (como no vetor),
   // e a aula só com `FAIXA_NA_AULA.liga` (`naAulaVale`, em toda faixa). Desligado, tudo como antes.
-  const faixaNoPixel: FaixaDoEditor | null =
+  const faixaNoPixel =
     FAIXA_NO_PIXEL.liga &&
     naAulaVale &&
     editorContext !== null &&
     (faixaAsset.kind === 'pixel-sprite' || faixaAsset.kind === 'pixel-background')
-      ? band === 'faisca' || band === 'explorador'
-        ? band
-        : band === 'construtor' && CONSTRUTOR_FORMATO.grava
-          ? 'construtor'
-          : band === 'inventor' && INVENTOR_FORMATO.grava
-            ? 'inventor'
-            : band === 'arquiteto' && ARQUITETO_FORMATO.grava
-              ? 'arquiteto'
-              : null
+      ? faixaDoEditor
       : null
   // A moldura do Família veste o editor comum (nunca a faixa da Faísca/Explorador nem a aula). O
   // zoom vai para o rodapé dela só quando o corpo é o editor de desenho (`EditorBody`, pixel e

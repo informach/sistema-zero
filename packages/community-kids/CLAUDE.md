@@ -18,8 +18,8 @@
   cujo acervo é SÓ de paradas do Explorador Básico (pelo título, como o mapa; as que dizem
   "Explorador" no nome primeiro) e devolve `aula → /bibliotecas/atividade/<id>?revisao=…&biblioteca=…`
   (a ficha do jogo). `jogosDoConstrutorBasico()` acha a biblioteca que o mapa do Construtor
-  reconhece como o Básico (acervo inteiro, até 10 páginas; `isConstructorLibrary` e
-  `constructorLevel === 'basico'`; desiste na primeira página com título de fora, pelo
+  reconhece como o Básico (acervo inteiro, até 10 páginas; `isConstructorBasicLibrary`;
+  desiste na primeira página com título de fora, pelo
   `isConstructorBasicTitle`; "Construtor" no nome primeiro; o reconhecimento é importado sob
   demanda) e devolve `aula → /bibliotecas/<biblioteca>?jogo=NN`. Falha ou nada achado: o
   "Treinar" some.

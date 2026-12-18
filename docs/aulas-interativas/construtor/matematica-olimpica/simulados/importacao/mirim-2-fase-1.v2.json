@@ -247,7 +247,7 @@
                       "answerId": "c",
                       "feedbackByChoiceId": {
                         "blank": "Ficou em branco.",
-                        "a": "Escreveu cada casa um ao lado do outro. 12 centenas trocam: 10 viram um milhar.",
+                        "a": "Você juntou os números sem fazer a troca. Dez das 12 centenas formam um milhar.",
                         "b": "Esqueceu o zero das dezenas e a troca das centenas.",
                         "d": "Trocou dezenas e unidades: as 5 fichas estão na unidade.",
                         "e": "Faltou a troca: 12 centenas são 1 milhar e 2 centenas."
@@ -1236,7 +1236,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "Com as cartas 1, 2, 3 e 4, cada uma uma vez, forme dois números de dois algarismos. Qual é a maior soma possível?",
+                    "prompt": "Use as cartas 1, 2, 3 e 4 sem repetir nenhuma. Forme dois números de dois algarismos. Qual é a maior soma possível?",
                     "hints": [],
                     "kind": "choice",
                     "config": {

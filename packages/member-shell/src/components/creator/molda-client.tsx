@@ -33,7 +33,6 @@ import {
 } from '../../lib/molda-cloud-persistence'
 import { createCloudMirroredPintaPersistence } from '../../lib/pinta-cloud-persistence'
 import { NaoAbriuDaFaixa } from '../estados/estados-da-faixa'
-import { ZappyOuvirButton } from '../zappy-ouvir-button'
 import { EMBEDDED_APP_FRAME, EmbeddedAppLoadingBody } from './embedded-app-loading'
 import { quietGuardianInbox, useFaiscaToolHost } from './faisca-tool-host'
 import { useFocusMode } from './focus-mode'
@@ -49,6 +48,7 @@ import {
   usePensaMissionOutline,
   usePensaMissionSession,
 } from './use-pensa-mission-session'
+import { renderZappyPlatformListen } from './zappy-platform-listen'
 
 // O pacote é client-only (zustand/WebGL/IndexedDB); carregamos DENTRO de um
 // effect (igual ao pinta-client) e o server renderiza só o placeholder.
@@ -385,9 +385,7 @@ export function MoldaClient({
       presentation,
       presentationControls,
       // O "Ouvir" da tela da Faísca: a voz do Zappy (ElevenLabs) nas frases fixas da oficina.
-      renderPlatformListen: ({ textos, rotulo }) => (
-        <ZappyOuvirButton textos={textos} {...(rotulo ? { rotulo } : {})} />
-      ),
+      renderPlatformListen: renderZappyPlatformListen,
       ...(paletteLibrary ? { paletteLibrary } : {}),
       ...(guardianInbox ? { guardianInbox } : {}),
       // O Plano do Construtor (proposta de 17/12/2026): os modelos que a missão do Pensa pediu ao

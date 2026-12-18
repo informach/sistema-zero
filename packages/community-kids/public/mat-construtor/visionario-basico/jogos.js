@@ -1300,7 +1300,7 @@ function guidance() {
       'A escrita 3x indica uma multiplicação. Compare a barra da entrada escolhida com as duas seguintes.',
     ],
     funcao: [
-      'Localize a entrada pedida entre as barras do gráfico.',
+      `Compare 2x + ${b} com 3x. As duas expressões dão o mesmo resultado para toda entrada? Teste também x = 0.`,
       'Substitua x por ' + c + '. Multiplique por 2 antes de somar ' + b + '.',
     ],
     equacao: [
@@ -1360,7 +1360,7 @@ function guidance() {
       'Some os quadrados dos catetos. Tire a raiz quadrada para obter o comprimento da hipotenusa.',
     ],
     trigonometria: [
-      'Identifique o lado oposto ao ângulo pedido e calcule a hipotenusa.',
+      `Os catetos medem ${a} e ${b}. Calcule a hipotenusa. O que acontece com o seno se todos os lados dobrarem?`,
       'Divida o cateto oposto pela hipotenusa. Você pode escrever a divisão como fração.',
     ],
     espacial: [
