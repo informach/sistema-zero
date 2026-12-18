@@ -1,3 +1,5 @@
+import type { AgeBand } from '../age-bands'
+
 /**
  * Versões nomeadas DENTRO de uma criação (proposta "Pinta e Molda para o Construtor", 17/12/2026),
  * com a mesma regra das versões de blocos do Estúdio (`../studio/block-versions.ts`):
@@ -144,3 +146,24 @@ export const FAIXA_NA_AULA = { liga: true }
  * (`liga: false`): o pixel abre no editor comum e o leitor já aceita os campos. Passo B: ligam.
  */
 export const FAIXA_NO_PIXEL = { liga: true }
+
+/**
+ * A faixa escolhe a tela do Pinta e do Molda, nunca o formato de leitura do arquivo.
+ * O Arquiteto também edita plano e registro do Inventor. Sem um dos gravadores,
+ * fica no editor comum. Cada ferramenta ainda restringe a tela por tipo e aula.
+ */
+export function creationEditorBand(band: AgeBand | null | undefined) {
+  switch (band) {
+    case 'faisca':
+    case 'explorador':
+      return band
+    case 'construtor':
+      return CONSTRUTOR_FORMATO.grava ? band : null
+    case 'inventor':
+      return INVENTOR_FORMATO.grava ? band : null
+    case 'arquiteto':
+      return ARQUITETO_FORMATO.grava && INVENTOR_FORMATO.grava ? band : null
+    default:
+      return null
+  }
+}

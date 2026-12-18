@@ -23,17 +23,7 @@
 
 import type { InventorCheckId } from '@sistemazero/core/creations/inventor-work'
 import { type JSX, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
-import { activeShapesOf } from '../../../core/assetEdit'
 import { COPY } from '../../../core/copy'
-import { newId } from '../../../core/id'
-import { restoreVectorVersion, saveVectorVersion } from '../../../core/vectorVersions'
-import { assetToJson, isTilemapBundle } from '../../../export/assetJson'
-import { readPintaBackupFile } from '../../../export/backupFile'
-import { triggerDownload } from '../../../export/download'
-import { dataUrlToBlob } from '../../../export/png'
-import { importPintaJson } from '../../../export/projectJson'
-import { buildStudioMapBundle } from '../../../export/studioMapBundle'
-import { VectorFrameSvg } from '../../../vector/VectorFrameSvg'
 import { usePintaApp, usePintaGallery } from '../../appContext'
 import { AssetThumb } from '../../gallery/AssetCard'
 import { isPlainClick, usePintaHostChrome } from '../../hostChrome'
@@ -42,6 +32,7 @@ import { useEditor, useEditorStores, useSession } from '../editorContext'
 import { useStudioResync } from '../useStudioResync'
 import { useVectorEditor } from '../vector/VectorEditorScope'
 import { VectorStage } from '../vector/VectorStage'
+import { FORMAS, type Forma, Miniatura, type Preenchimento, SeloGuardado } from './BarraVetorial'
 import { Traco } from './ConstrutorEscolher'
 import { ConstrutorQuadros } from './ConstrutorQuadros'
 import { camadasDoDesenho, type DesenhoComCamadas, temCamadas } from './camadas'
@@ -75,7 +66,6 @@ import {
   IconeEstrelaCheia,
   IconeInstrumento,
   IconeRefazer,
-  IconeVisto,
   IconeVoltar,
 } from './icones'
 import {
@@ -90,11 +80,11 @@ import {
   marcarConferencia,
   planoDoInventor,
   quadroSegueDesenho,
-  tamanhoDoQuadro,
-  tamanhoEmTexto,
   temContornoClaro,
 } from './inventor'
 import { Festa, useProntoDaFaixa } from './ProntoDaFaixa'
+import { useArquivoVetorial } from './useArquivoVetorial'
+import { useCamadasVetoriais } from './useCamadasVetoriais'
 
 type Tarefa = 'desenhar' | 'animar' | 'conferir'
 type PainelDoInventor =
@@ -111,19 +101,6 @@ interface Dica {
   texto: string
   fixa: boolean
 }
-
-const FORMAS = [
-  { id: 'retangulo', tool: 'rect', d: 'M3 6h18v12H3z' },
-  { id: 'circulo', tool: 'ellipse', d: 'M3 12a9 9 0 1 0 18 0a9 9 0 1 0-18 0z' },
-  { id: 'triangulo', tool: 'polygon', d: 'M12 3 21 20H3z' },
-  {
-    id: 'estrela',
-    tool: 'star',
-    d: 'm12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z',
-  },
-] as const
-type Forma = (typeof FORMAS)[number]['id']
-type Preenchimento = 'cheia' | 'contorno' | 'osDois'
 
 const TAREFAS: ReadonlyArray<{ id: Tarefa; d: string }> = [
   { id: 'desenhar', d: 'M4 20l1-5L16 4a2.1 2.1 0 0 1 3 3L8 18z' },
@@ -151,45 +128,6 @@ const BOTOES_DA_BARRA: ReadonlyArray<{
 const MAO =
   'M8 13V5.5a1.5 1.5 0 0 1 3 0V12 M11 11V4.5a1.5 1.5 0 0 1 3 0V12 M14 11.5V6a1.5 1.5 0 0 1 3 0v8a6 6 0 0 1-6 6h-1a6 6 0 0 1-5-2.7L3.6 14a1.6 1.6 0 0 1 2.6-1.8L8 14'
 
-function Miniatura(): JSX.Element {
-  const { doc } = useVectorEditor()
-  return (
-    <span className="pin-faisca-miniatura" aria-hidden="true">
-      <span style={{ width: '100%', height: '100%' }}>
-        <VectorFrameSvg
-          width={doc.width}
-          height={doc.height}
-          shapes={doc.shapes}
-          className="block size-full"
-        />
-      </span>
-    </span>
-  )
-}
-
-function SeloGuardado(): JSX.Element {
-  const saveState = useEditor((state) => state.saveState)
-  const saveError = useEditor((state) => state.saveError)
-  const tone = saveState === 'saved' ? 'ok' : saveState === 'error' ? 'erro' : 'calmo'
-  const label =
-    saveState === 'saved'
-      ? COPY.faisca.saved
-      : saveState === 'error'
-        ? (saveError ?? COPY.editor.saveError)
-        : COPY.editor.saving
-  return (
-    <span
-      role="status"
-      aria-live="polite"
-      aria-atomic="true"
-      className={`pin-faisca-selo pin-faisca-selo--${tone}`}
-    >
-      {tone === 'ok' ? <IconeVisto /> : null}
-      {label}
-    </span>
-  )
-}
-
 export function InventorEditor({
   onBack,
   closing,
@@ -209,21 +147,18 @@ function InventorTela({
   onBack: (() => void) | null
   closing: boolean
 }): JSX.Element {
-  const { editor, session } = useEditorStores()
-  const { adapter, gallery, persistence } = usePintaApp()
+  const { editor } = useEditorStores()
+  const { adapter, gallery } = usePintaApp()
   const { showToast } = useToast()
   const askHelp = usePintaHostChrome()?.askHelp ?? null
   const {
     doc,
     tool: vectorTool,
     setTool,
-    style,
     selected,
-    selectedIds,
     setSelectedIds,
     adoptStyle,
     updateSelected,
-    setNewShapesGroupId,
     setPolygonSides,
   } = useVectorEditor()
   const asset = useEditor((state) => state.asset) as DesenhoComCamadas
@@ -272,12 +207,13 @@ function InventorTela({
   // Começa no Contorno (17/12/2026): a forma nasce vazia e quem enche é o Balde.
   const [preenchimento, setPreenchimento] = useState<Preenchimento>('contorno')
   const [balde, setBalde] = useState<'fundo' | 'contorno'>('fundo')
-  const [ocupado, setOcupado] = useState(false)
-  const [usando, setUsando] = useState(false)
   const [impressao, setImpressao] = useState<string | null>(null)
-  const camadas = camadasDoDesenho(asset)
-  const [camadaAtiva, setCamadaAtiva] = useState<string | null>(() => camadas.at(-1)?.id ?? null)
-  const [alvo, setAlvo] = useState<AlvoDoInventor>('camada')
+  const { camadaAtiva, setCamadaAtiva, alvo, setAlvo } = useCamadasVetoriais(
+    asset,
+    tool,
+    setDica,
+    setCor,
+  )
 
   function fala(texto: string, fixa: boolean): void {
     setDica({ texto, fixa })
@@ -337,63 +273,6 @@ function InventorTela({
       setInventorTool(next)
     else setTool(info.vectorTool)
   }, [vectorTool, tool, setTool, ferramentas, liberada])
-
-  // Abre com a camada de cima escolhida e o papel de seda ligado no personagem.
-  const abriu = useRef(false)
-  useEffect(() => {
-    if (abriu.current || vectorTool !== 'select') return
-    abriu.current = true
-    if (camadaAtiva && selectedIds.length === 0)
-      setSelectedIds(
-        doc.shapes
-          .filter((shape) => shape.groupId === camadaAtiva && shape.hidden !== true)
-          .map((shape) => shape.id),
-      )
-    if (asset.kind === 'vector-sprite' && !session.getState().onion)
-      session.getState().toggleOnion()
-  }, [vectorTool, camadaAtiva, selectedIds.length, setSelectedIds, doc.shapes, asset.kind, session])
-
-  // As formas novas nascem na camada escolhida.
-  useEffect(() => {
-    setNewShapesGroupId(camadaAtiva)
-    return () => setNewShapesGroupId(null)
-  }, [camadaAtiva, setNewShapesGroupId])
-
-  // A camada escolhida sumiu (desfazer, voltar a uma versão): escolhe a de cima.
-  const idsDasCamadas = camadas.map((camada) => camada.id).join(',')
-  useEffect(() => {
-    const ids = idsDasCamadas ? idsDasCamadas.split(',') : []
-    if (camadaAtiva !== null && ids.includes(camadaAtiva)) return
-    setCamadaAtiva(ids.at(-1) ?? null)
-  }, [idsDasCamadas, camadaAtiva])
-
-  // Um toque numa parte da folha (o Escolher do palco) escolhe a camada dela.
-  const selecaoChave = selectedIds.join(',')
-  useEffect(() => {
-    if (tool !== 'escolher' || !selecaoChave) return
-    const ids = new Set(selecaoChave.split(','))
-    const grupos = new Set(
-      doc.shapes.filter((shape) => ids.has(shape.id)).map((shape) => shape.groupId ?? ''),
-    )
-    if (grupos.size !== 1) return
-    const [grupo] = [...grupos]
-    if (!grupo || grupo === camadaAtiva) return
-    const camada = camadasDoDesenho(asset).find((item) => item.id === grupo)
-    if (!camada) return
-    setCamadaAtiva(grupo)
-    setAlvo('camada')
-    setDica({ texto: COPY.inventor.camadaEscolhida(camada.name, null), fixa: false })
-  }, [selecaoChave, tool, doc.shapes, camadaAtiva, asset])
-
-  // Pegar cor: a cor que o conta-gotas pegou vira a cor da tela.
-  const corPega =
-    typeof style.fill === 'string' && style.fill !== 'none'
-      ? style.fill
-      : (style.stroke?.color ?? null)
-  useEffect(() => {
-    if (tool !== 'pegar' || !corPega) return
-    setCor(corPega)
-  }, [tool, corPega])
 
   // A impressão do conteúdo de agora (o que as conferências comparam).
   useEffect(() => {
@@ -573,11 +452,7 @@ function InventorTela({
     if (commit(ajustarQuadroAoDesenho(asset))) fala(COPY.inventor.ajustou, true)
   }
 
-  async function usarNoJogo(): Promise<void> {
-    if (usando) return
-    const atual = editor.getState().asset
-    if (!temCamadas(atual)) return
-    const agora = await impressaoParaConferir(atual)
+  function conferirParaOJogo(atual: DesenhoComCamadas, agora: string | null): boolean {
     const faltam = estadosDasConferencias(atual, agora).filter(
       (item) => item.estado !== 'conferido',
     )
@@ -589,175 +464,30 @@ function InventorTela({
         ),
         true,
       )
-      return
-    }
-    if (!adapter.sendToStudio || !atual.projectRef) {
-      fala(COPY.inventor.semJogo, true)
-      return
-    }
-    setUsando(true)
-    try {
-      const flushed = await editor.getState().flush()
-      if (!flushed.ok) {
-        showToast(flushed.error)
-        return
-      }
-      const payload = await buildStudioMapBundle(
-        editor.getState().asset,
-        gallery.getState().assets,
-        { animationId, frameIndex },
-      )
-      if (!payload) {
-        showToast(COPY.sendToStudio.error)
-        return
-      }
-      const result = await adapter.sendToStudio(payload)
-      if (!result.ok) {
-        showToast(result.error ?? COPY.sendToStudio.error)
-        return
-      }
-      fala(COPY.inventor.foiParaOJogo, true)
-    } catch {
-      showToast(COPY.sendToStudio.error)
-    } finally {
-      setUsando(false)
-    }
-  }
-
-  // ── Versões ───────────────────────────────────────────────────────────────
-  function guardarVersao(nome: string, porque: string): boolean {
-    const limpo = nome.trim()
-    if (!limpo) {
-      fala(COPY.inventor.versaoSemNome, true)
       return false
     }
-    const atual = editor.getState().asset
-    if (!temCamadas(atual)) return false
-    const next = saveVectorVersion(atual, {
-      name: limpo,
-      now: Date.now(),
-      id: newId(),
-      why: porque,
-    })
-    if (!next) {
-      fala(COPY.inventor.versaoGrande, true)
-      return false
-    }
-    if (!editor.getState().commit(next)) return false
-    fala(COPY.inventor.versaoGuardada(limpo), false)
     return true
   }
 
-  function voltarAVersao(id: string): void {
-    const atual = editor.getState().asset
-    if (!temCamadas(atual)) return
-    const nome = atual.versions?.find((versao) => versao.id === id)?.name ?? ''
-    const next = restoreVectorVersion(atual, id, { now: Date.now(), newId: newId() })
-    if (!next || !editor.getState().commit(next)) {
-      fala(COPY.inventor.naoVoltou, true)
-      return
-    }
-    setSelectedIds([])
-    session.getState().selectFrame(0)
-    setPainel(null)
-    fala(COPY.inventor.voltou(nome), false)
-  }
-
-  // ── Arquivo ───────────────────────────────────────────────────────────────
-  const tamanhoDoArquivo = useMemo(() => {
-    if (painel !== 'arquivo') return ''
-    try {
-      return tamanhoEmTexto(new TextEncoder().encode(assetToJson(asset)).byteLength)
-    } catch {
-      return ''
-    }
-  }, [painel, asset])
-  const quadro = tamanhoDoQuadro(asset)
-
-  async function baixarEditavel(): Promise<void> {
-    if (ocupado) return
-    setOcupado(true)
-    try {
-      const atual = editor.getState().asset
-      const { workshopAssetBundleToJson } = await import('../../../export/workshopDocument')
-      const result = await workshopAssetBundleToJson(atual, gallery.getState().assets)
-      if (!result.ok) {
-        showToast(COPY.exportDialog.editableFailed)
-        return
-      }
-      triggerDownload(
-        new Blob([result.json], { type: 'application/json' }),
-        `${atual.name}.pinta.json`,
-      )
-      fala(COPY.inventor.baixado(atual.name), false)
-    } catch {
-      showToast(COPY.exportDialog.editableFailed)
-    } finally {
-      setOcupado(false)
-    }
-  }
-
-  async function exportarImagem(): Promise<void> {
-    if (ocupado) return
-    setOcupado(true)
-    try {
-      const atual = editor.getState().asset
-      const ativo = activeShapesOf(atual, { animationId, frameIndex })
-      const { vectorPngDataUrl } = await import('../../../vector/rasterize')
-      const dataUrl = ativo ? await vectorPngDataUrl(ativo) : null
-      const blob = dataUrl ? dataUrlToBlob(dataUrl) : null
-      if (!blob) {
-        showToast(COPY.toast.downloadError)
-        return
-      }
-      triggerDownload(blob, `${atual.name}.png`)
-      try {
-        adapter.onImageExported?.({ id: atual.id, name: atual.name }, 'png')
-      } catch {
-        // O registro na conta é um extra: a imagem já foi baixada.
-      }
-      fala(
-        COPY.inventor.imagemFeita(atual.name, COPY.inventor.dimensao(quadro.width, quadro.height)),
-        false,
-      )
-    } catch {
-      showToast(COPY.toast.downloadError)
-    } finally {
-      setOcupado(false)
-    }
-  }
-
-  /** "Trazer de volta um arquivo seu": o MESMO caminho do "Trazer de volta" da galeria. */
-  async function trazerDeVolta(file: File): Promise<void> {
-    try {
-      const read = await readPintaBackupFile(file)
-      if (!read.ok) {
-        showToast(COPY.gallery.restoreError)
-        return
-      }
-      const { assets: restored, warnings } = persistence.workshopReader
-        ? await (await import('../../../export/workshopDocument')).readPintaWorkshopBackup(
-            read.text,
-          )
-        : importPintaJson(read.text)
-      if (restored.length === 0) {
-        showToast(warnings[0] ?? COPY.gallery.restoreError)
-        return
-      }
-      const { added } = await gallery
-        .getState()
-        .importAssets(restored, { atomic: isTilemapBundle(restored) })
-      showToast(
-        added === 0
-          ? (gallery.getState().mutateError ?? COPY.gallery.restoreError)
-          : added === 1
-            ? COPY.gallery.restoredOne
-            : COPY.gallery.restoredMany(added),
-      )
-    } catch {
-      showToast(COPY.gallery.restoreError)
-    }
-  }
+  // ── Versões ───────────────────────────────────────────────────────────────
+  const {
+    usando,
+    usarNoJogo,
+    guardarVersao,
+    voltarAVersao,
+    tamanhoDoArquivo,
+    quadro,
+    baixarEditavel,
+    exportarImagem,
+    trazerDeVolta,
+    ocupado,
+  } = useArquivoVetorial(
+    asset,
+    painel === 'arquivo',
+    fala,
+    () => setPainel(null),
+    conferirParaOJogo,
+  )
 
   // ── Referência ────────────────────────────────────────────────────────────
   const opcoesDeReferencia = catalogo.filter((item) => item.id !== asset.id)

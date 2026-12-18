@@ -14,9 +14,11 @@ import {
 import { MOLDA_MAX_READ_VERSION } from '../core/documentVersion'
 import { createPart } from '../core/model'
 import { encodeSceneGlb } from '../export/sceneGlb'
+import { createScenePersistence } from '../state/scenePersistence'
 import { hydrateSceneStorage, prepareSceneStorage } from '../state/sceneStorageDocument'
 import { makeModel } from '../testing/fixtures'
 import { readGlb } from '../testing/glbRead'
+import { nativeDatabase } from '../testing/nativeDatabase'
 import {
   patchSceneArquitetoWork,
   sceneFormatVersionWithoutArquiteto,
@@ -117,6 +119,31 @@ describe('leitor: formatVersion 5', () => {
     expect(json.formatVersion).toBe(5)
     expect(json.arquiteto.relacoes).toHaveLength(1)
     expect(readSceneDocument(json)).toEqual({ status: 'valid', document: source })
+  })
+
+  test('o mesmo projeto passa pelos formatos 2, 3, 4 e 5 e reabre no editor comum', async () => {
+    CONSTRUTOR_FORMATO.grava = INVENTOR_FORMATO.grava = ARQUITETO_FORMATO.grava = true
+    const db = await nativeDatabase()
+    try {
+      const base = fixture()
+      const saved = saveSceneVersion(base, { name: 'Primeira', now: 5, id: 'v1' })!
+      const inventor = patchSceneInventorWork(saved, {
+        credits: [{ id: 'c1', kind: 'mim', text: 'Feito por mim.' }],
+      })
+      const arquiteto = patchSceneArquitetoWork(inventor, work(inventor))
+      let rev: number | null = null
+      for (const doc of [base, saved, inventor, arquiteto, { ...arquiteto, name: 'Reaberto' }]) {
+        const result = await createScenePersistence(db.store).save(doc, rev)
+        if (result.status !== 'saved') throw Error('A cena não foi guardada')
+        rev = result.revision
+        const read = await createScenePersistence(db.store).read(base.id)
+        if (read.status !== 'active') throw Error('A cena não reabriu')
+        expect(read.document).toEqual(doc)
+      }
+      expect((await createScenePersistence(db.store).listSummaries()).summaries).toHaveLength(1)
+    } finally {
+      db.close()
+    }
   })
 
   test('ida e volta pelo armazenamento do aparelho', async () => {

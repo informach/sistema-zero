@@ -105,11 +105,14 @@ export function NodeEditor({
       if (reference && new URL(reference).protocol !== 'https:') throw Error()
       const patch = {
         text,
-        labels: labels
-          .split(',')
-          .map((x) => x.trim())
-          .filter(Boolean)
-          .slice(0, 8),
+        labels:
+          labels === nodeLabels
+            ? node.labels
+            : labels
+                .split(',')
+                .map((x) => x.trim())
+                .filter(Boolean)
+                .slice(0, 8),
         reference: reference || null,
         role,
       }

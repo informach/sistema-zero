@@ -16,16 +16,19 @@
  * Quadro que não cabe nisso (um lugar com duas coisas, um nó fora dos lugares) abre no quadro
  * livre de sempre: nada do que a criança fez some.
  */
-import { CENA_READY_ART, cenaReadyArtById } from '@sistemazero/core/cena-art'
+
+import { CENA_READY_ART, cenaReadyArtById, svgDataUrl } from '@sistemazero/core/cena-art'
+import { CENA_ICONS } from '@sistemazero/core/cena-art/icons'
 import {
   faiscaAction,
   faiscaFigureArticle,
+  PENSA_FAISCA_SLOTS,
   type PensaBoardDocument,
   type PensaBoardNode,
   pensaBoardNode,
 } from '@sistemazero/core/pensa'
 
-export const FAISCA_SLOT_IDS = ['quem', 'onde', 'primeiro', 'depois', 'final'] as const
+export const FAISCA_SLOT_IDS = PENSA_FAISCA_SLOTS
 export type FaiscaSlotId = (typeof FAISCA_SLOT_IDS)[number]
 export type FaiscaSlotKind = 'char' | 'place' | 'step'
 
@@ -208,7 +211,55 @@ function labelValue(node: PensaBoardNode, prefix: string): string | null {
   return label ? label.slice(prefix.length) : null
 }
 
+// Depois de mudar de faixa, o quadro pode ter mais de uma ideia no mesmo
+// lugar. Só o catálogo fornece imagens, nunca uma URL escrita numa etiqueta.
+export function freeBoardArt(doc: PensaBoardDocument) {
+  const art = new Map<string, { name: string; url: string; label: string }>()
+  const groups = new Set(
+    doc.nodes
+      .filter(
+        (n) =>
+          n.kind === 'group' && FAISCA_SLOT_IDS.some((id) => n.labels.includes(SLOT_LABEL(id))),
+      )
+      .map((n) => n.id),
+  )
+  for (const node of doc.nodes) {
+    if (node.kind !== 'text' || !node.groupId || !groups.has(node.groupId)) continue
+    const figure = faiscaFigure(labelValue(node, FIGURE_PREFIX))
+    if (figure) {
+      art.set(node.id, {
+        name: figure.name,
+        url: svgDataUrl(figure.svg),
+        label: FIGURE_PREFIX + figure.id,
+      })
+      continue
+    }
+    const action = faiscaAction(labelValue(node, ACTION_PREFIX))
+    if (action)
+      art.set(node.id, {
+        name: action.label,
+        url: CENA_ICONS[action.icon],
+        label: ACTION_PREFIX + action.id,
+      })
+  }
+  return art
+}
+
+// O quadro livre pode ter sido editado em outra faixa. Trocar uma figura recria o nó,
+// portanto só abrimos a tela simplificada quando ela entende tudo o que foi salvo.
+function hasFreeContent(node: PensaBoardNode): boolean {
+  return (
+    node.role !== 'idea' ||
+    node.reference !== null ||
+    node.resolved !== undefined ||
+    node.slot !== undefined ||
+    node.text.length > FAISCA_CAPTION_MAX
+  )
+}
+
 function itemOf(node: PensaBoardNode): FaiscaItem | null {
+  if (node.labels.length > 1) return null
+  if (node.kind === 'drawing' && node.labels.length) return null
   if (node.kind === 'drawing')
     return {
       nodeId: node.id,
@@ -233,6 +284,7 @@ function itemOf(node: PensaBoardNode): FaiscaItem | null {
   if (node.kind !== 'text') return null
   const figure = labelValue(node, FIGURE_PREFIX)
   const action = labelValue(node, ACTION_PREFIX)
+  if (node.labels.length && !figure && !action) return null
   if (figure && !faiscaFigure(figure)) return null
   if (action && !faiscaAction(action)) return null
   return { nodeId: node.id, figure, action, strokes: null, image: null, caption: node.text }
@@ -242,12 +294,19 @@ function itemOf(node: PensaBoardNode): FaiscaItem | null {
  * Os cinco lugares do quadro, ou `null` quando o quadro não cabe neles (abre no quadro livre).
  */
 export function faiscaSlots(doc: PensaBoardDocument): FaiscaBoardView | null {
+  if (doc.plan || doc.links.length || doc.nodes.some(hasFreeContent)) return null
   const groups = {} as Record<FaiscaSlotId, string>
   for (const slot of FAISCA_SLOTS) {
     const found = doc.nodes.filter(
       (node) => node.kind === 'group' && node.labels.includes(SLOT_LABEL(slot.id)),
     )
-    if (found.length !== 1 || !found[0]) return null
+    if (
+      found.length !== 1 ||
+      !found[0] ||
+      found[0].labels.length !== 1 ||
+      found[0].text !== slot.label
+    )
+      return null
     groups[slot.id] = found[0].id
   }
   const slotOfGroup = new Map(FAISCA_SLOTS.map((slot) => [groups[slot.id], slot.id]))
@@ -296,7 +355,7 @@ const OLD_STEPS = ['Primeiro', 'Depois', 'No final']
  * Só em memória: grava quando a criança mudar algo.
  */
 export function upgradeFaiscaBoard(doc: PensaBoardDocument): PensaBoardDocument {
-  if (faiscaSlots(doc)) return doc
+  if (doc.plan || doc.nodes.some((node) => hasFreeContent(node) || node.labels.length)) return doc
   const groups = doc.nodes.filter((node) => node.kind === 'group')
   const byText = (text: string) => groups.filter((node) => node.text === text)
   const [quem] = byText('Quem?')
@@ -306,18 +365,29 @@ export function upgradeFaiscaBoard(doc: PensaBoardDocument): PensaBoardDocument 
   const children = (id: string) => doc.nodes.filter((node) => node.groupId === id)
   const steps = children(acontece.id)
   if (
-    steps.length !== 3 ||
-    !steps.every(
-      (node) => node.kind === 'text' && OLD_STEPS.includes(node.text) && !node.labels.length,
-    )
+    steps.length !== OLD_STEPS.length ||
+    steps.some((node, i) => node.kind !== 'text' || node.text !== OLD_STEPS[i])
+  )
+    return doc
+  // Há modelos antigos sem setas e com as duas setas em sequência. Uma ligação
+  // editada, mesmo entre os passos originais, faz parte da criação da criança.
+  if (
+    doc.links.length &&
+    (doc.links.length !== steps.length - 1 ||
+      steps
+        .slice(1)
+        .some(
+          (step, i) =>
+            !doc.links.some(
+              (link) => link.from === steps[i]?.id && link.to === step.id && link.label === '',
+            ),
+        ))
   )
     return doc
   const keep = [...children(quem.id), ...children(onde.id)]
   const loose = doc.nodes.filter((node) => node.kind !== 'group' && !node.groupId)
   if (loose.length || children(quem.id).length > 1 || children(onde.id).length > 1) return doc
   if (keep.some((node) => node.kind !== 'text' && node.kind !== 'drawing')) return doc
-  const stepIds = new Set(steps.map((node) => node.id))
-  if (doc.links.some((link) => !stepIds.has(link.from) || !stepIds.has(link.to))) return doc
   let next = faiscaEmptyBoard(doc.title)
   const view = faiscaSlots(next)
   if (!view) return doc

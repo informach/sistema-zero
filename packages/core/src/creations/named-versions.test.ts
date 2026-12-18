@@ -1,8 +1,12 @@
 import { expect, test } from 'bun:test'
 import {
+  ARQUITETO_FORMATO,
   antesDeVoltarA,
   appendNamedVersion,
+  CONSTRUTOR_FORMATO,
   CREATION_VERSION_LIMITS,
+  creationEditorBand,
+  INVENTOR_FORMATO,
   type NamedVersion,
   namedVersionsChars,
   restoreNamedVersion,
@@ -91,4 +95,28 @@ test('quem guarda pode medir do seu jeito (o Molda conta os pixels como base64)'
     measure: porQuantidade,
   })
   expect(volta?.versions.map((item) => item.id)).toEqual(['a', 'c'])
+})
+
+test('Pinta e Molda só abrem as telas que conseguem gravar o trabalho da faixa', () => {
+  const flags = [CONSTRUTOR_FORMATO, INVENTOR_FORMATO, ARQUITETO_FORMATO]
+  const saved = flags.map((flag) => flag.grava)
+  try {
+    for (let mask = 0; mask < 8; mask++) {
+      flags.forEach((flag, i) => {
+        flag.grava = Boolean(mask & (1 << i))
+      })
+      expect(creationEditorBand('faisca')).toBe('faisca')
+      expect(creationEditorBand('explorador')).toBe('explorador')
+      expect(creationEditorBand('construtor')).toBe(mask & 1 ? 'construtor' : null)
+      expect(creationEditorBand('inventor')).toBe(mask & 2 ? 'inventor' : null)
+      expect(creationEditorBand('arquiteto')).toBe((mask & 6) === 6 ? 'arquiteto' : null)
+      for (const band of ['visionario', 'realizador', null, undefined] as const) {
+        expect(creationEditorBand(band)).toBeNull()
+      }
+    }
+  } finally {
+    flags.forEach((flag, i) => {
+      flag.grava = saved[i]!
+    })
+  }
 })

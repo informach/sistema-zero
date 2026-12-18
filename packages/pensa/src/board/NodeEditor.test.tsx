@@ -5,7 +5,7 @@ import { NodeEditor } from './NodeEditor'
 
 afterEach(cleanup)
 test('confirmação do quadro não apaga texto ainda não aplicado', () => {
-  const node = pensaBoardNode('text'),
+  const node = { ...pensaBoardNode('text'), labels: ['decisão, etapa 1'] },
     doc = { ...emptyPensaBoard(), nodes: [node] },
     drafts: boolean[] = [],
     patches: Partial<PensaBoardNode>[] = []
@@ -46,6 +46,7 @@ test('confirmação do quadro não apaga texto ainda não aplicado', () => {
     expect(button?.disabled).toBe(true)
   }
   fireEvent.click(view.getByRole('button', { name: 'Aplicar' }))
+  expect(patches.at(-1)?.labels).toEqual(['decisão, etapa 1'])
   expect(patches[0]?.text).toBe('Minha floresta')
 })
 

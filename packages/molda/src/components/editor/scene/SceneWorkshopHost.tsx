@@ -1,9 +1,4 @@
-import {
-  ARQUITETO_FORMATO,
-  CONSTRUTOR_FORMATO,
-  FAIXA_NA_AULA,
-  INVENTOR_FORMATO,
-} from '@sistemazero/core/creations/named-versions'
+import { creationEditorBand, FAIXA_NA_AULA } from '@sistemazero/core/creations/named-versions'
 import { useCreatorPresentation } from '@sistemazero/ui/creator-presentation'
 import type { UseStore } from 'idb-keyval'
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
@@ -57,31 +52,12 @@ export function SceneWorkshopHost({
   /** O editor do documento aberto (`null` ao fechar). É assim que o bloco de aula lê e salva. */
   onEditorChange?: (editor: SceneEditorStore | null) => void
 }) {
-  // A Faísca (16/12/2026) tem a oficina dela, e o Explorador (17/12/2026) a mesma oficina com
-  // `band="explorador"` (substitui no Explorador a montagem simplificada de 16/12). O gate é a
-  // FAIXA, comparada uma a uma, nunca o `creatorBandLayout`. O bloco de aula (`exitable === false`)
-  // segue na oficina de sempre: as conferências da aula contam com as ferramentas dela. O
-  // Construtor (17/12/2026) também, atrás do passo B do formato (`CONSTRUTOR_FORMATO.grava`: as
-  // versões moram no documento); com ele desligado, o Construtor segue na oficina de sempre. O
-  // Inventor (17/12/2026) idem, atrás do passo B do formato 4 (`INVENTOR_FORMATO.grava`: plano,
-  // registro, créditos, conferências e a marca `noContact` moram no documento).
-  // Desde 17/12/2026 o bloco de aula também abre a tela da faixa (`FAIXA_NA_AULA.liga`, passo B):
-  // o `<MoldaLesson>` põe o `MoldaFaixaNaAulaProvider` (o bloco só olhando não põe e segue na
-  // oficina comum). O Arquiteto (13–14) entra atrás do `ARQUITETO_FORMATO.grava`.
+  // A aula interativa fornece o contexto da faixa. Na visualização sem edição,
+  // mantemos a oficina comum, mesmo com a experiência por faixa habilitada.
   const band = useCreatorPresentation()?.band
   const aula = useMoldaFaixaNaAulaValue()
   const telaDaFaixa = exitable || (FAIXA_NA_AULA.liga && aula.naAula)
-  const faisca =
-    telaDaFaixa &&
-    (band === 'faisca' ||
-      band === 'explorador' ||
-      (band === 'construtor' && CONSTRUTOR_FORMATO.grava) ||
-      (band === 'inventor' && INVENTOR_FORMATO.grava) ||
-      // O Arquiteto usa o trabalho do Inventor (plano, registro, conferências) por baixo: só abre
-      // com os dois gravadores ligados, para nada do que ele faz se perder no arquivo.
-      (band === 'arquiteto' && ARQUITETO_FORMATO.grava && INVENTOR_FORMATO.grava))
-      ? band
-      : null
+  const faixa = telaDaFaixa ? creationEditorBand(band) : null
   const listen = useOptionalMoldaApp()?.adapter.renderPlatformListen ?? aula.listen
   const scope = useMemo(
     () => ({ store, persistence: createScenePersistence(store), active: false }),
@@ -211,10 +187,10 @@ export function SceneWorkshopHost({
           onRestore={restore}
           viewportFactory={viewportFactory}
         />
-      ) : current && faisca ? (
+      ) : current && faixa ? (
         <FaiscaSceneWorkshop
           key={current.id}
-          band={faisca}
+          band={faixa}
           editor={current.editor}
           storage={current.editor.storage}
           recovery={current.editor.recovery}
@@ -223,7 +199,7 @@ export function SceneWorkshopHost({
           // No bloco de aula não há saída: o bloco mora na aula (sem Voltar nem "Minhas criações").
           onExit={exitable ? leave : undefined}
           listen={listen}
-          {...((faisca === 'inventor' || faisca === 'arquiteto') && exitable
+          {...((faixa === 'inventor' || faixa === 'arquiteto') && exitable
             ? { onRestore: restore }
             : {})}
           {...(resyncToStudio ? { resyncToStudio, canResyncToStudio } : {})}
