@@ -12,6 +12,7 @@
     "./lesson": "./src/lesson/index.ts",
     "./workshop-reader": "./src/assets/workshopReader.ts",
     "./studio-library": "./src/export/studioLibrary.ts",
+    "./png-text": "./src/export/pngText.ts",
     "./styles.css": "./src/styles/pinta.css",
     "./assets/lesson": "./src/assets/lesson.ts",
     "./quadro": "./src/quadro/index.ts"
