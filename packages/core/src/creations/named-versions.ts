@@ -1,4 +1,4 @@
-import type { AgeBand } from '../age-bands'
+import type { AgeBand } from '../age-bands/vocabulary'
 
 /**
  * Versões nomeadas DENTRO de uma criação (proposta "Pinta e Molda para o Construtor", 17/12/2026),
