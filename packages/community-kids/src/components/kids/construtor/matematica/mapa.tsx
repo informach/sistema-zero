@@ -80,13 +80,13 @@ export function ConstructorMap({
           return
         }
         // O diário sai como texto local. O iframe continua sem permissão de download.
-        if (data.type === 'exportDiary' && level === 'visionario-basico') {
+        if (data.type === 'exportDiary' && band === 'Visionário') {
           if (
             typeof data.text !== 'string' ||
             data.text.length > 20000 ||
             !Number.isInteger(data.game) ||
             data.game < 1 ||
-            data.game > 25
+            data.game > (level === 'visionario-intermediario' ? 35 : 25)
           )
             return
           const link = document.createElement('a')
