@@ -3,6 +3,7 @@ import advanced from './arquiteto-avancado-cenas.json'
 import data from './arquiteto-cenas.json'
 import intermediate from './arquiteto-intermediario-cenas.json'
 import vision from './visionario-cenas.json'
+import visionMid from './visionario-intermediario-cenas.json'
 
 // Evita propagar a união de todos os cenários JSON pelos consumidores do jogo.
 type ArquitetoActivity = {
@@ -35,9 +36,11 @@ type ArquitetoActivity = {
     forecast?: string[]
   }[]
 }
-// O Básico do Visionário usa as mesmas regras de montagem, com cenas e correção próprias.
+// O Visionário usa as mesmas regras de montagem, com cenas e correção próprias.
+export const visionarioIntermediateGames: ArquitetoActivity[] = visionMid
 export const visionarioGames: ArquitetoActivity[] = vision
-export const visionarioTitle = (title: string) => title + ' · Finanças do Visionário · Básico'
+export const visionarioTitle = (title: string, tier?: 'intermediario') =>
+  title + ' · Finanças do Visionário · ' + (tier ? 'Intermediário' : 'Básico')
 export const arquitetoGames: ArquitetoActivity[] = data
 export const arquitetoIntermediateGames: ArquitetoActivity[] = intermediate
 export const arquitetoAdvancedGames: ArquitetoActivity[] = advanced
@@ -47,7 +50,9 @@ export const arquitetoTitle = (title: string, tier?: ArquitetoConfig['tier']) =>
   (tier === 'avancado' ? 'Avançado' : tier ? 'Intermediário' : 'Básico')
 export const arquitetoCollection = (c: FinanceConfig) =>
   c.mechanic === 'fin_visionario'
-    ? visionarioGames
+    ? c.tier
+      ? visionarioIntermediateGames
+      : visionarioGames
     : c.tier === 'avancado'
       ? arquitetoAdvancedGames
       : c.tier
@@ -100,7 +105,7 @@ export const visionarioConfig = arquitetoConfig
   .extend({
     mechanic: visionMechanic,
     game: z.number().int().min(1).max(vision.length),
-    tier: z.never().optional(),
+    tier: z.literal('intermediario').optional(),
   })
   .readonly()
 export const visionarioPlay = arquitetoPlay.unwrap().extend({ mechanic: visionMechanic }).readonly()

@@ -5,6 +5,7 @@ import {
   arquitetoIntermediateGames,
   arquitetoTitle,
   visionarioGames,
+  visionarioIntermediateGames,
   visionarioTitle,
 } from '@sistemazero/core/activity-games/arquiteto-financas'
 import {
@@ -54,6 +55,12 @@ arquitetoIntermediateGames.forEach((g, i) => {
     tier: 'arquiteto-intermediario',
   })
 })
+visionarioIntermediateGames.forEach((g, i) => {
+  titles.set(visionarioTitle(g.title, 'intermediario'), {
+    game: i + 1,
+    tier: 'visionario-intermediario',
+  })
+})
 visionarioGames.forEach((g, i) => {
   titles.set(visionarioTitle(g.title), { game: i + 1, tier: 'visionario' })
 })
@@ -81,7 +88,9 @@ export function financeGame(content: LearnerActivityContent) {
         c.mechanic !== 'fin_inventor' &&
         c.mechanic !== 'fin_construtor') ||
       (c.mechanic === 'fin_visionario'
-        ? 'visionario'
+        ? c.tier
+          ? 'visionario-intermediario'
+          : 'visionario'
         : c.mechanic === 'fin_arquiteto'
           ? c.tier
             ? `arquiteto-${c.tier}`
@@ -101,14 +110,13 @@ export function financeGame(content: LearnerActivityContent) {
 export const empty = (): FinanceProgress => ({ last: 1, rounds: {}, done: {}, draft: {} })
 export function financeProgress(view: ActivityPlayerView) {
   const game = financeGame(view.content)
-  const expected =
-    financeTier(view.content.title) === 'visionario'
-      ? 'fin_visionario'
-      : financeTier(view.content.title)?.startsWith('arquiteto')
-        ? 'fin_arquiteto'
-        : financeTier(view.content.title)?.startsWith('inventor')
-          ? 'fin_inventor'
-          : 'fin_construtor'
+  const expected = financeTier(view.content.title)?.startsWith('visionario')
+    ? 'fin_visionario'
+    : financeTier(view.content.title)?.startsWith('arquiteto')
+      ? 'fin_arquiteto'
+      : financeTier(view.content.title)?.startsWith('inventor')
+        ? 'fin_inventor'
+        : 'fin_construtor'
   const progress = empty()
   if (!game) return progress
   progress.last = game

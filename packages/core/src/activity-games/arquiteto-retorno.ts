@@ -13,7 +13,7 @@ export function orientarArquiteto(c: FinanceConfig, p: FinanceMove, s: FinanceAn
     second = c.round === 2
   if (c.tier && scene.kind === 'review') {
     const count = v.filter(Boolean).length
-    if (count === 2 && c.tier === 'avancado')
+    if (count === 2 && (c.tier === 'avancado' || c.mechanic === 'fin_visionario'))
       return (
         'Reveja a frase ' +
         String.fromCharCode(65 + (s.accepted[0]?.indexOf(0) ?? 0)) +
@@ -115,6 +115,22 @@ export function orientarArquiteto(c: FinanceConfig, p: FinanceMove, s: FinanceAn
     )
   }
   if (c.tier) {
+    if (c.mechanic === 'fin_visionario') {
+      if (c.game === 46)
+        return v[0] !== a
+          ? 'A liberação vem do contrato. Marque o mês em que o dinheiro entra na conta.'
+          : 'A liberação confere. Agora marque o vencimento, mesmo que falte dinheiro nessa data.'
+      if (c.game === 8 && v[0] === v[1] && v[0] !== a)
+        return 'Confira os dois percentuais anunciados. O desconto se aplica ao preço que já subiu.'
+      if (c.game === 5 && v[0] !== a)
+        return 'Use o frete informado pela loja A, mesmo que os preços já tenham empatado.'
+      if (c.game === 42 && v[0] !== a)
+        return 'Confira o CDB pelo seu valor total. O teto só entra depois de somar os créditos elegíveis.'
+      if (c.game === 44 && v[0] === a)
+        return 'A taxa confere. Conte os meses completos, começando no mês zero.'
+      if (c.game === 25 && v[0] !== a)
+        return 'Comece pelo crescimento bruto do saldo. Compare o que sobrou com o novo preço da cesta.'
+    }
     switch (c.game) {
       case 1: {
         const cash = (second ? 6 : 0) + 18 * x + 6 * y

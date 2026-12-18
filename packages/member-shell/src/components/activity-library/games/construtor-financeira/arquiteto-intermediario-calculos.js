@@ -1,17 +1,19 @@
 const percent = (x, y) => num(100 * (x / y - 1)) + '%'
+const roundedVI = (x) =>
+  (Math.sign(x) * Math.round((Math.abs(x) + Number.EPSILON * Math.max(1, Math.abs(x)) * 4) * 100)) /
+  100
 export const M = (x) =>
-  (Math.abs(x) < 0.005 ? 0 : x)
+  roundedVI(x)
     .toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' })
     .replace(/,00$/, '')
     .replace(/\u00a0/g, ' ')
-export const num = (x) =>
-  (Math.abs(x) < 0.005 ? 0 : x).toLocaleString('pt-BR', { maximumFractionDigits: 2 })
+export const num = (x) => roundedVI(x).toLocaleString('pt-BR', { maximumFractionDigits: 2 })
 export const pct = (x) => num(x) + '%'
 export const mil = (x) => (x ? M(x) + ' mil' : M(0))
 const diff = (x) =>
   Math.abs(x) < 0.001 ? 'Valor exato' : (x < 0 ? 'Faltam ' : 'Sobram ') + M(Math.abs(x))
 const interest = (p, i, x) => [p * (1 + i * x), p * (1 + i) ** x]
-function calculate(n, r, x, y) {
+function calculate(n, r, x, y, vision = false) {
   const two = (a, b) => (r ? b : a)
   const data = (out, caption, name, a, label, b, fmt = M, extra = []) => [
     out,
@@ -48,7 +50,7 @@ function calculate(n, r, x, y) {
       )
     }
     case 4: {
-      const init = two(520, 540)
+      const init = vision ? two(1020, 1040) : two(520, 540)
       return data(
         'Saldo · ' + M(init + y - x),
         M(init) + ' − ' + M(x) + ' + ' + M(y),
@@ -321,7 +323,7 @@ function calculate(n, r, x, y) {
   }
 }
 
-export function model(scene, n, r, simulate = calculate) {
+export function model(scene, n, r, simulate = calculate, vision = false) {
   const v = scene.visual
   if (scene.kind === 'pair')
     return {
@@ -340,7 +342,7 @@ export function model(scene, n, r, simulate = calculate) {
   if (scene.kind === 'link') return { ...scene }
   const controls = v.controls.map((c) => ({ ...c, show: (x) => c.labels[c.values.indexOf(x)] }))
   const values = (s) => s.map((j, i) => controls[i].values[j])
-  const read = (s) => simulate(n, r, ...values(s))
+  const read = (s) => (vision ? calculate(n, r, ...values(s), true) : simulate(n, r, ...values(s)))
   const advanced = simulate !== calculate
   const comparison = n === 44
   const advancedSeries = (x, j) =>

@@ -10,6 +10,7 @@ import { useNarracaoZappy } from '../../../use-narracao-zappy'
 
 export type FinanceEdition =
   | FinanceTier
+  | 'visionario-intermediario'
   | 'visionario'
   | 'arquiteto-avancado'
   | 'arquiteto-intermediario'
@@ -113,26 +114,28 @@ const Screen = lazy(async () => {
       <dialog
         ref={dialog}
         aria-label={
-          tier === 'visionario'
-            ? 'Educação financeira · Visionário · Básico'
-            : tier === 'arquiteto-avancado'
-              ? 'Educação financeira · Arquiteto · Avançado'
-              : tier === 'arquiteto-intermediario'
-                ? 'Educação financeira · Arquiteto · Intermediário'
-                : tier === 'arquiteto'
-                  ? 'Educação financeira · Arquiteto · Básico'
-                  : tier === 'inventor-avancado'
-                    ? 'Educação financeira · Inventor · Avançado'
-                    : tier === 'inventor-intermediario'
-                      ? 'Educação financeira · Inventor · Intermediário'
-                      : tier === 'inventor'
-                        ? 'Educação financeira · Inventor · Básico'
-                        : 'Educação financeira · Construtor · ' +
-                          (tier === 'avancado'
-                            ? 'Avançado'
-                            : tier === 'intermediario'
-                              ? 'Intermediário'
-                              : 'Básico')
+          tier === 'visionario-intermediario'
+            ? 'Educação financeira · Visionário · Intermediário'
+            : tier === 'visionario'
+              ? 'Educação financeira · Visionário · Básico'
+              : tier === 'arquiteto-avancado'
+                ? 'Educação financeira · Arquiteto · Avançado'
+                : tier === 'arquiteto-intermediario'
+                  ? 'Educação financeira · Arquiteto · Intermediário'
+                  : tier === 'arquiteto'
+                    ? 'Educação financeira · Arquiteto · Básico'
+                    : tier === 'inventor-avancado'
+                      ? 'Educação financeira · Inventor · Avançado'
+                      : tier === 'inventor-intermediario'
+                        ? 'Educação financeira · Inventor · Intermediário'
+                        : tier === 'inventor'
+                          ? 'Educação financeira · Inventor · Básico'
+                          : 'Educação financeira · Construtor · ' +
+                            (tier === 'avancado'
+                              ? 'Avançado'
+                              : tier === 'intermediario'
+                                ? 'Intermediário'
+                                : 'Básico')
         }
         onCancel={(e) => e.preventDefault()}
         style={{
