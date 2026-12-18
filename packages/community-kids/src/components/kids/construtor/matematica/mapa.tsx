@@ -79,6 +79,25 @@ export function ConstructorMap({
           }
           return
         }
+        // O diário sai como texto local. O iframe continua sem permissão de download.
+        if (data.type === 'exportDiary' && level === 'visionario-basico') {
+          if (
+            typeof data.text !== 'string' ||
+            data.text.length > 20000 ||
+            !Number.isInteger(data.game) ||
+            data.game < 1 ||
+            data.game > 25
+          )
+            return
+          const link = document.createElement('a')
+          link.href = URL.createObjectURL(
+            new Blob([data.text], { type: 'text/plain;charset=utf-8' }),
+          )
+          link.download = `Visionario-${data.game}-registro.txt`
+          link.click()
+          setTimeout(() => URL.revokeObjectURL(link.href), 2000)
+          return
+        }
         if (data.type === 'lab') {
           const id = labs.get(data.id)
           if (id) router.push(activityAttemptHref(id, undefined))

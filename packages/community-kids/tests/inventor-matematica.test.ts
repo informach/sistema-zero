@@ -24,6 +24,7 @@ import {
   isConstructorLibrary,
   possibleConstructorLibrary,
 } from '../src/components/kids/construtor/matematica/tentativas'
+import visionary from '../src/components/kids/construtor/matematica/visionario-basico.json'
 import { PLAYER_IDS, playerView } from './fixtures/activity-player-view'
 
 const docs = resolve(import.meta.dirname, '../../../docs/aulas-interativas')
@@ -91,6 +92,22 @@ for (const { level, name, slug, parts, cases, activities, stages, labs, pieces }
     pieces: [[5, 14, 17], [8], [7, 16], [9, 10, 11, 12, 15], [0, 1, 2, 3, 4, 6, 13]],
   },
   {
+    level: 'visionario-basico',
+    name: 'Básico',
+    slug: 'basico',
+    parts: 6,
+    cases: visionary,
+    activities: 194,
+    stages: 244,
+    labs: 9,
+    pieces: [
+      [2, 5, 11, 20, 23, 26],
+      [0, 3, 6, 9, 12, 13, 14, 17],
+      [1, 4, 7, 8, 15, 16],
+      [10, 18, 19, 21, 22, 24, 25],
+    ],
+  },
+  {
     level: 'arquiteto-avancado',
     name: 'Avançado',
     slug: 'avancado',
@@ -109,11 +126,16 @@ for (const { level, name, slug, parts, cases, activities, stages, labs, pieces }
     ],
   },
 ]) {
-  const band = level.startsWith('arquiteto-') ? 'Arquiteto' : 'Inventor'
-  const readMap = (file: string) => read(band, file)
+  const band = level.startsWith('visionario-')
+    ? 'Visionário'
+    : level.startsWith('arquiteto-')
+      ? 'Arquiteto'
+      : 'Inventor'
+  const folder = level.split('-')[0]!
+  const readMap = (file: string) => read(folder, file)
   test(`as ${activities} atividades do ${band} ${name} abrem o mapa somente com o catálogo completo`, async () => {
     const receipt = JSON.parse(await readMap('cadastro-staging.json')).libraries.find(
-      (l: { slug: string }) => l.slug === 'matematica-' + band.toLowerCase() + '-' + slug,
+      (l: { slug: string }) => l.slug === 'matematica-' + folder + '-' + slug,
     )
     const titles = new Map(cases.map((c) => [c.id, c.atividade]))
     const items = receipt.items.map(({ activityId }: { activityId: string }) => ({
@@ -161,9 +183,7 @@ for (const { level, name, slug, parts, cases, activities, stages, labs, pieces }
     let n = 0
     for (let part = 1; part <= parts; part++) {
       const lib = parseActivityManifestJson(
-        await readMap(
-          'importacao/matematica-' + band.toLowerCase() + '-' + slug + '-0' + part + '.json',
-        ),
+        await readMap('importacao/matematica-' + folder + '-' + slug + '-0' + part + '.json'),
       )
       if (lib.kind !== 'library') throw Error()
       expect(lib.contentVersion).toBe(2)
@@ -288,23 +308,23 @@ async function withLab(
     | 'avancado'
     | 'arquiteto-basico'
     | 'arquiteto-intermediario'
-    | 'arquiteto-avancado',
+    | 'arquiteto-avancado'
+    | 'visionario-basico',
   key: string,
   run: (session: Awaited<ReturnType<typeof connect>>, saved: unknown[]) => Promise<void>,
 ) {
+  const [band, slug, part, cases] = (
+    {
+      'visionario-basico': ['visionario', 'basico', '01', visionary],
+      'arquiteto-avancado': ['arquiteto', 'avancado', '01', architectAdvanced],
+      'arquiteto-intermediario': ['arquiteto', 'intermediario', '02', architectIntermediate],
+      'arquiteto-basico': ['arquiteto', 'basico', '01', architect],
+      avancado: ['inventor', 'avancado', '01', advanced],
+      intermediario: ['inventor', 'intermediario', '02', intermediate],
+    } as const
+  )[level]
   const lib = parseActivityManifestJson(
-    level === 'arquiteto-avancado'
-      ? await read('arquiteto', 'importacao/matematica-arquiteto-avancado-01.json')
-      : level === 'arquiteto-intermediario'
-        ? await read('arquiteto', 'importacao/matematica-arquiteto-intermediario-02.json')
-        : level === 'arquiteto-basico'
-          ? await read('arquiteto', 'importacao/matematica-arquiteto-basico-01.json')
-          : await read(
-              'inventor',
-              'importacao/matematica-inventor-' +
-                level +
-                (level === 'avancado' ? '-01.json' : '-02.json'),
-            ),
+    await read(band, `importacao/matematica-${band}-${slug}-${part}.json`),
   )
   if (lib.kind !== 'library') throw Error()
   const activity = lib.activities.find((a) => a.key === key)
@@ -315,16 +335,6 @@ async function withLab(
   const home = toLearnerActivityContent(content, content.variants[0].id)
   if (!home) throw Error()
   const ids = PLAYER_IDS
-  const cases =
-    level === 'arquiteto-avancado'
-      ? architectAdvanced
-      : level === 'arquiteto-intermediario'
-        ? architectIntermediate
-        : level === 'arquiteto-basico'
-          ? architect
-          : level === 'avancado'
-            ? advanced
-            : intermediate
   const titles = new Map(cases.map((c) => [c.id, c.atividade]))
   const items = Array.from(titles, ([activityId, title]) => ({
     activityId,
@@ -539,18 +549,41 @@ test('Arquiteto Avançado não aceita uma previsão incorreta como autoavaliaç�
     },
   )
 })
+test('Visionário Básico distingue conjunção e disjunção no mesmo laboratório', async () => {
+  await withLab(
+    'visionario-basico',
+    'laboratorio.l15.conectivos-basicos',
+    async (session, saved) => {
+      const state = { kind: 'truth', p: true, q: false, r: false }
+      const attempt = { id: 93, answer: 'Verdadeiro', labState: state, pieces: [], helped: false }
+      expect((await session.submit(attempt)).passed).toBe(false)
+      expect(saved).toHaveLength(0)
+      expect((await session.submit({ ...attempt, answer: 'Falso' })).passed).toBe(true)
+      expect((await session.submit({ ...attempt, id: 94 })).passed).toBe(true)
+      expect(saved[1]).toMatchObject({
+        answer: 'Falso',
+        transferAnswer: 'Verdadeiro',
+        toolState: state,
+        transferState: state,
+      })
+    },
+  )
+})
 for (const [level, name, cases] of [
+  ['visionario-basico', 'Básico', visionary],
   ['arquiteto-intermediario', 'Intermediário', architectIntermediate],
   ['arquiteto-avancado', 'Avançado', architectAdvanced],
 ] as const) {
-  test(`Arquiteto ${name} carrega a tela própria sem incluir gabaritos no catálogo do mapa`, async () => {
-    expect(mathBand(level)).toBe('Arquiteto')
+  const [folder, slug] = level.split('-')
+  const band = folder === 'visionario' ? 'Visionário' : 'Arquiteto'
+  test(`${band} ${name} carrega a tela própria sem incluir gabaritos no catálogo do mapa`, async () => {
+    expect(mathBand(level)).toBe(band)
     expect(levelNames[level]).toBe(name)
     const path = resolve(import.meta.dirname, '../public/mat-construtor', level)
     const source = await readFile(resolve(path, 'mapa.js'), 'utf8')
-    expect(source).toContain('Matemática · Arquiteto · ' + name)
+    expect(source).toContain('Matemática · ' + band + ' · ' + name)
     expect(source).not.toContain('localStorage')
-    const map = JSON.parse(await read('arquiteto', `mapa-${level.slice('arquiteto-'.length)}.json`))
+    const map = JSON.parse(await read(folder!, `mapa-${slug}.json`))
     const snapshot = runInNewContext(
       `${source}
     const sent = []
@@ -599,13 +632,17 @@ for (const [level, name, cases] of [
   })
 }
 
-test('Arquiteto Avançado monta os 275 painéis com valores finitos, inclusive sem transferência', async () => {
-  const path = resolve(import.meta.dirname, '../public/mat-construtor/arquiteto-avancado')
-  const scripts = await Promise.all(
-    ['mapa.js', 'desenhos.js', 'jogos.js'].map((file) => readFile(resolve(path, file), 'utf8')),
-  )
-  const panels: string[] = runInNewContext(
-    `${scripts.join('\n;\n')}
+for (const [level, name, total] of [
+  ['arquiteto-avancado', 'Arquiteto Avançado', 275],
+  ['visionario-basico', 'Visionário Básico', 244],
+] as const) {
+  test(`${name} monta os ${total} painéis com valores finitos, inclusive sem transferência`, async () => {
+    const path = resolve(import.meta.dirname, '../public/mat-construtor', level)
+    const scripts = await Promise.all(
+      ['mapa.js', 'desenhos.js', 'jogos.js'].map((file) => readFile(resolve(path, file), 'utf8')),
+    )
+    const panels: string[] = runInNewContext(
+      `${scripts.join('\n;\n')}
     const panels = []
     for (game = 0; game < games.length; game++) {
       for (id of games[game].slice(1, 4).flat()) {
@@ -613,23 +650,29 @@ test('Arquiteto Avançado monta os 275 painéis com valores finitos, inclusive s
         S = initialBoard(id, true)
         ans = ''
         options = D.o
-        panels.push(revisedTool())
+        if (typeof desk === 'function') {
+          panels.push(desk())
+          const hints = guidance()
+          if (!hints[0] || !hints[1] || hints[0]===hints[1] || hints.join('').includes('undefined')) throw Error('Dicas inválidas na tela '+id)
+        } else panels.push(revisedTool())
       }
     }
     panels`,
-    {
-      innerWidth: 1366,
-      structuredClone,
-      document: {
-        getElementById: () => ({ insertAdjacentHTML() {} }),
-        querySelector: () => ({ addEventListener() {} }),
+      {
+        innerWidth: 1366,
+        structuredClone,
+        document: {
+          getElementById: () => ({ insertAdjacentHTML() {} }),
+          querySelector: () => ({ addEventListener() {} }),
+        },
+        window: { addEventListener() {} },
       },
-      window: { addEventListener() {} },
-    },
-  )
-  expect(panels).toHaveLength(275)
-  for (const panel of panels) {
-    expect(panel).toBeTruthy()
-    expect(panel).not.toMatch(/NaN|Infinity/)
-  }
-})
+    )
+    expect(panels).toHaveLength(total)
+    for (const panel of panels) {
+      expect(panel).toBeTruthy()
+      expect(panel).not.toMatch(/NaN|Infinity/)
+      if (level === 'visionario-basico') expect(panel).not.toContain('undefined')
+    }
+  })
+}
