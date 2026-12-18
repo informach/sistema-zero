@@ -3,18 +3,18 @@
   "kind": "library",
   "sourceNamespace": "sistemazero.matematica.olimpica",
   "key": "matematica-realizador-avancado",
-  "contentVersion": 1,
+  "contentVersion": 2,
   "library": {
     "slug": "matematica-realizador-avancado",
     "title": "Matemática · Realizador · Avançado",
-    "description": "Composição editorial de matemática por faixa e dificuldade. Importar como rascunho e conferir identidades e vínculos na prévia.",
+    "description": "25 jogos em cinco áreas. Teste hipóteses, compare estratégias e justifique suas conclusões em três rodadas por jogo e um desafio final.",
     "curriculumFramework": null
   },
   "activities": [
     {
       "sourceNamespace": "sistemazero.matematica.olimpica",
       "key": "mo.realizador.repeticao-combinatoria.advanced.1",
-      "contentVersion": 1,
+      "contentVersion": 2,
       "content": {
         "title": "Avançado · Desafio 106",
         "description": "Resolver, conferir e explicar uma relação de repeticao combinatoria.",
@@ -37,7 +37,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
+        "startingInstructions": "Mapa do Realizador — 11 · Códigos e escolhas. Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -167,7 +167,7 @@
     {
       "sourceNamespace": "sistemazero.matematica.olimpica",
       "key": "mo.realizador.radicais.advanced.1",
-      "contentVersion": 1,
+      "contentVersion": 2,
       "content": {
         "title": "Avançado · Desafio 107",
         "description": "Resolver, conferir e explicar uma relação de radicais.",
@@ -190,7 +190,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
+        "startingInstructions": "Mapa do Realizador — 17 · Raízes e sinais. Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -320,7 +320,7 @@
     {
       "sourceNamespace": "sistemazero.matematica.olimpica",
       "key": "mo.realizador.oficina-pecas.advanced",
-      "contentVersion": 1,
+      "contentVersion": 2,
       "content": {
         "title": "Oficina de peças · Avançado",
         "description": "Prever, construir uma montagem própria, conferir em vistas diferentes e transferir para um caso novo.",
@@ -359,7 +359,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
+        "startingInstructions": "Mapa do Realizador — 25 · Oficina 3D. Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,

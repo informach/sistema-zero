@@ -2,6 +2,7 @@ import { Gamepad2, ShieldCheck } from 'lucide-react'
 import Link from 'next/link'
 import type { ReactNode } from 'react'
 import { childHref } from '@/app/(app)/minha-familia/parent-routes'
+import { TeamGameByline } from '@/components/community/team-game-byline'
 import { MuralDaFamilia, type RemixDaFamilia } from '@/components/familia/community/mural-familia'
 import { NaoDeuParaLer } from '@/components/familia/crianca/partes'
 import { FalhaParcial } from '@/components/familia/estados/falha-parcial'
@@ -237,7 +238,13 @@ function CartaoDoAdulto({ jogo }: { jogo: HubThreadView }) {
           )}
         </h3>
         <p className="m-0 text-[0.85rem] text-muted-foreground">
-          {detalhe ? `${autor} · ${detalhe}` : autor}
+          {jogo.isTeamGame ? (
+            <TeamGameByline detail={detalhe} />
+          ) : detalhe ? (
+            `${autor} · ${detalhe}`
+          ) : (
+            autor
+          )}
         </p>
       </div>
     </article>

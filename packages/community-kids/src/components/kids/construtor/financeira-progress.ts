@@ -1,5 +1,9 @@
 import type { ActivityPlayerView } from '@sistemazero/core/activity-attempts'
-import { arquitetoGames, arquitetoTitle } from '@sistemazero/core/activity-games/arquiteto-financas'
+import {
+  arquitetoGames,
+  arquitetoIntermediateGames,
+  arquitetoTitle,
+} from '@sistemazero/core/activity-games/arquiteto-financas'
 import {
   advancedGames,
   constructorGames,
@@ -38,6 +42,12 @@ inventorIntermediateGames.forEach((g, i) => {
 inventorAdvancedGames.forEach((g, i) => {
   titles.set(inventorTitle(g.title, 'avancado'), { game: i + 1, tier: 'inventor-avancado' })
 })
+arquitetoIntermediateGames.forEach((g, i) => {
+  titles.set(arquitetoTitle(g.title, 'intermediario'), {
+    game: i + 1,
+    tier: 'arquiteto-intermediario',
+  })
+})
 arquitetoGames.forEach((g, i) => {
   titles.set(arquitetoTitle(g.title), { game: i + 1, tier: 'arquiteto' })
 })
@@ -61,7 +71,9 @@ export function financeGame(content: LearnerActivityContent) {
         c.mechanic !== 'fin_inventor' &&
         c.mechanic !== 'fin_construtor') ||
       (c.mechanic === 'fin_arquiteto'
-        ? 'arquiteto'
+        ? c.tier
+          ? 'arquiteto-intermediario'
+          : 'arquiteto'
         : c.mechanic === 'fin_inventor'
           ? c.tier
             ? `inventor-${c.tier}`
@@ -77,12 +89,11 @@ export function financeGame(content: LearnerActivityContent) {
 export const empty = (): FinanceProgress => ({ last: 1, rounds: {}, done: {}, draft: {} })
 export function financeProgress(view: ActivityPlayerView) {
   const game = financeGame(view.content)
-  const expected =
-    financeTier(view.content.title) === 'arquiteto'
-      ? 'fin_arquiteto'
-      : financeTier(view.content.title)?.startsWith('inventor')
-        ? 'fin_inventor'
-        : 'fin_construtor'
+  const expected = financeTier(view.content.title)?.startsWith('arquiteto')
+    ? 'fin_arquiteto'
+    : financeTier(view.content.title)?.startsWith('inventor')
+      ? 'fin_inventor'
+      : 'fin_construtor'
   const progress = empty()
   if (!game) return progress
   progress.last = game

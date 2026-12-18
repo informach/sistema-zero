@@ -11,6 +11,13 @@ export function orientarArquiteto(c: ArquitetoConfig, p: ArquitetoPlay, s: Arqui
     v = p.values,
     [a = 0, b = 0] = s.accepted[0] ?? [],
     second = c.round === 2
+  if (c.tier && scene.kind === 'review') {
+    const count = v.filter(Boolean).length
+    if (count === 2) return scene.h
+    return count === 3
+      ? 'Você marcou as três. Retire a frase que não se sustenta.'
+      : 'Marque duas frases que combinem com o caso.'
+  }
   if (scene.kind === 'review')
     return v.filter(Boolean).length === 2
       ? 'Reveja a frase ' +
@@ -31,6 +38,46 @@ export function orientarArquiteto(c: ArquitetoConfig, p: ArquitetoPlay, s: Arqui
         : 'Volte à primeira linha. ' + cards[a]?.[2] + '.'
   }
   const [x = 0, y = 0] = v.map((j, i) => scene.visual.controls?.[i]?.values[j] ?? 0)
+  if (c.tier) {
+    switch (c.game) {
+      case 1: {
+        const cash = (second ? 6 : 0) + 18 * x + 6 * y
+        if (second && x + y > 3) return 'Foram mais de três vendas. Um jogo vale três gibis.'
+        if (cash < (second ? 36 : 30)) return 'O caixa ainda não cobre o livro. Venda mais um item.'
+        return second
+          ? 'O livro cabe. Ainda falta completar a reserva.'
+          : 'O caixa passou do preço. Retire um item e confira a diferença.'
+      }
+      case 6:
+        if (v[0] === a)
+          return (v[1] ?? 0) < b
+            ? 'A meta ainda não foi atingida. Avance uma rodada.'
+            : 'A meta já tinha sido alcançada. Volte uma rodada.'
+        break
+      case 43:
+        return v[0] !== a
+          ? 'Confira o prazo da meta antes de ajustar o aporte.'
+          : (v[1] ?? 0) < b
+            ? 'Falta dinheiro. Aumente o valor por mês.'
+            : 'A meta já cabe com um aporte menor. Reduza um passo.'
+      case 47:
+        return x < 3
+          ? 'Ainda faltam gramas. Acrescente um pacote inteiro.'
+          : x > 3
+            ? 'Há pelo menos um pacote inteiro a mais. Retire um.'
+            : 'Observe o frete do pedido. Ele é cobrado só uma vez.'
+    }
+    const i = v[0] !== a ? 0 : 1
+    const prefix =
+      v[1 - i] === (i ? a : b) ? 'Um dado já confere. ' : 'Confira os dados da missão. '
+    return (
+      prefix +
+      ((v[i] ?? 0) < (i ? b : a) ? 'Aumente' : 'Reduza') +
+      ' o valor de “' +
+      scene.visual.controls?.[i]?.label +
+      '”.'
+    )
+  }
   switch (c.game) {
     case 1:
       return 15 * x + 30 * y > (second ? 100 : 90)

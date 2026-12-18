@@ -24,7 +24,10 @@ export type ContentStatus = 'pending' | 'visible' | 'hidden' | 'deleted' | 'reje
  * na borda) — por isso NUNCA vira fronteira de segurança.
  */
 export type ThreadStudioMeta =
-  import('@sistemazero/core/studio/public-metadata').StudioPublicProjectMetadata
+  import('@sistemazero/core/studio/public-metadata').StudioPublicProjectMetadata & {
+    /** Gravado exclusivamente pelo Hub após consultar a identidade atual. Nunca vem do DTO. */
+    teamGame?: true
+  }
 
 /**
  * A autoria do projeto publicado no Mural (proposta visual do Arquiteto, 11/12/2026, pranchas G4,

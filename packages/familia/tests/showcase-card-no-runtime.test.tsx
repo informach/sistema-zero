@@ -160,3 +160,13 @@ test('o card do jogo atualizado mostra o selo "Atualizado" com a data; o novo n�
   )
   expect(fresh).not.toContain('Atualizado')
 })
+
+test('selo oficial e link de jogo sem conversa entre os públicos', () => {
+  const item = { ...thread(3), isTeamGame: true as const, gameOnly: true as const }
+  const html = renderToStaticMarkup(
+    <ShowcaseCard viewerId="viewer" capability={null} thread={item} onOpen={() => {}} />,
+  )
+  expect(html).toContain('Equipe Sistema Zero')
+  expect(html).toContain(`/jogar/${item.playId}`)
+  expect(html).not.toContain('Comentários e reações')
+})

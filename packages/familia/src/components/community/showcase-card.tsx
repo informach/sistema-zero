@@ -1,6 +1,12 @@
 'use client'
 
 import { importCreatorRemix } from '@sistemazero/member-shell/lib/import-creator-remix'
+import {
+  REMIX_ART_NOTICE,
+  REMIX_ART_UNAVAILABLE,
+  remixArtChanged,
+  remixSnapshotUrl,
+} from '@sistemazero/member-shell/lib/remix-snapshot'
 import { sessionFetch } from '@sistemazero/member-shell/lib/session-fetch'
 import { showcaseUpdatedLabel } from '@sistemazero/member-shell/lib/showcase-updated'
 import {
@@ -14,6 +20,7 @@ import Link from 'next/link'
 import { useRouter } from 'next/navigation'
 import { useLayoutEffect, useRef, useState } from 'react'
 import { toast } from 'sonner'
+import { TeamGameByline } from '@/components/community/team-game-byline'
 import { BOTAO_DA_PARTE } from '@/components/familia/comunidade-tabs'
 import { cn } from '@/lib/cn'
 import { capaDoJogo } from '@/lib/family-showcase'
@@ -43,6 +50,7 @@ export function ShowcaseCard({
     viewerId,
     capability,
   })
+  const plays = `${thread.playsCount ?? 0} ${thread.playsCount === 1 ? 'jogada' : 'jogadas'}`
   const author = thread.authorDisplayName || 'Criador'
   const challengeMonth = thread.challengeKey ? challengeMonthName(thread.challengeKey) : null
   // O selo vem do `studioMeta` do post (posts antigos não têm: o clique ainda confere no snapshot).
@@ -90,9 +98,9 @@ export function ShowcaseCard({
             ) : null}
           </div>
         ) : null}
-        <h2 className="sz-h3">{thread.title}</h2>
+        <h2 className="sz-h3 wrap-anywhere">{thread.title}</h2>
         <div className="flex items-center gap-3">
-          {thread.authorAvatarUrl ? (
+          {!thread.isTeamGame && thread.authorAvatarUrl ? (
             <PersonFace
               name={author}
               photoUrl={thread.authorAvatarUrl}
@@ -100,20 +108,24 @@ export function ShowcaseCard({
             />
           ) : null}
           <p className="flex min-w-0 flex-col text-[0.85rem] text-muted-foreground">
-            <span>
-              {thread.authorProfileId ? (
-                <Link
-                  href={`/criador/${thread.authorProfileId}`}
-                  prefetch={false}
-                  className="sz-link"
-                >
-                  {author}
-                </Link>
-              ) : (
-                author
-              )}{' '}
-              · {thread.playsCount ?? 0} {thread.playsCount === 1 ? 'jogada' : 'jogadas'}
-            </span>
+            {thread.isTeamGame ? (
+              <TeamGameByline detail={plays} />
+            ) : (
+              <span>
+                {thread.authorProfileId ? (
+                  <Link
+                    href={`/criador/${thread.authorProfileId}`}
+                    prefetch={false}
+                    className="sz-link"
+                  >
+                    {author}
+                  </Link>
+                ) : (
+                  author
+                )}{' '}
+                · {plays}
+              </span>
+            )}
           </p>
         </div>
         {thread.body ? (
@@ -153,18 +165,20 @@ export function ShowcaseCard({
                 {busy ? 'Criando versão...' : 'Fazer minha versão'}
               </button>
             ) : null}
-            <button
-              type="button"
-              onClick={onOpen}
-              aria-label="Comentários e reações"
-              title="Comentários e reações"
-              className={cn(
-                'sz-iconbtn size-11 shrink-0',
-                !(capability && thread.playId) && 'ml-auto',
-              )}
-            >
-              <MessageCircle aria-hidden />
-            </button>
+            {!thread.gameOnly ? (
+              <button
+                type="button"
+                onClick={onOpen}
+                aria-label="Comentários e reações"
+                title="Comentários e reações"
+                className={cn(
+                  'sz-iconbtn size-11 shrink-0',
+                  !(capability && thread.playId) && 'ml-auto',
+                )}
+              >
+                <MessageCircle aria-hidden />
+              </button>
+            ) : null}
           </div>
           {locked ? (
             <p id={lockNoteId} className="text-[0.85rem] text-muted-foreground">
@@ -219,11 +233,16 @@ export function useFazerMinhaVersao({
     pending.current = controller
     setBusy(true)
     try {
-      const response = await sessionFetch(`/api/studio/play/${encodeURIComponent(playId)}`, {
+      const response = await sessionFetch(remixSnapshotUrl(playId), {
         signal,
         cache: 'no-store',
       })
+      if (response.status === 422) {
+        toast.info(REMIX_ART_UNAVAILABLE)
+        return
+      }
       if (!response.ok) throw new Error('Jogo indisponível')
+      const substituted = remixArtChanged(response)
       let snapshot: unknown = await response.json()
       signal.throwIfAborted()
       const requirement = remixRequirementFromSnapshot(snapshot)
@@ -279,7 +298,7 @@ export function useFazerMinhaVersao({
         headers: { 'content-type': 'application/json' },
         body: JSON.stringify({ playId: playId }),
       }).catch(() => {})
-      toast.success('Sua versão foi criada.')
+      toast.success(substituted ? REMIX_ART_NOTICE : 'Sua versão foi criada.')
       router.push(`/estudio?projeto=${encodeURIComponent(projectId)}`)
     } catch {
       if (!signal.aborted) toast.error('Não foi possível criar sua versão. Tente novamente.')

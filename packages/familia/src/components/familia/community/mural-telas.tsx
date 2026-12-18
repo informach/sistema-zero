@@ -1,4 +1,5 @@
 import { CREATOR_SHOWCASE_SLUGS } from '@sistemazero/core/creations'
+import { type MuralOrigin, muralOrigins } from '@sistemazero/member-shell/components/mural-origin'
 import type { StudioRemixCapability } from '@sistemazero/member-shell/lib/studio-tier'
 import { Plus, Trophy } from 'lucide-react'
 import Link from 'next/link'
@@ -17,7 +18,7 @@ import { SpaceViewClient } from './space-view-client'
  */
 
 const LEAD =
-  'Jogos publicados por adultos da comunidade e pela sua família. Jogue, comente e faça a sua versão no Estúdio.'
+  'Jogos da comunidade, da equipe e da sua família. Jogue, comente e faça a sua versão no Estúdio.'
 
 /** O cabeçalho com "Publicar um jogo meu" (pelo Compartilhar do Estúdio; sem ele, o Criar explica). */
 export function CabecalhoDoMural({
@@ -76,24 +77,33 @@ function VerOTema() {
  */
 export function MuralDosAdultos({
   viewerId,
+  origin = 'all',
   sort,
   challenge,
   challengeKey,
   capability,
 }: {
   viewerId: string
+  origin?: MuralOrigin
   sort: 'recent' | 'plays'
   challenge: { key: string; title: string } | null
   challengeKey: string | null
   capability: StudioRemixCapability | null
 }) {
+  function gamesHref(next: MuralOrigin, order: string, theme: boolean) {
+    const query = new URLSearchParams()
+    if (order === 'plays') query.set('ordem', 'plays')
+    if (theme) query.set('desafio', '1')
+    if (next !== 'all') query.set('autoria', next)
+    return query.size ? `${FAMILIA_ROUTES.mural}?${query}` : FAMILIA_ROUTES.mural
+  }
   return (
     <PageBody className="gap-6 pt-7">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <MuralAudienceSwitch current="adultos" />
         <nav aria-label="Filtros do Mural" className="flex flex-wrap items-center gap-2">
           <Link
-            href={FAMILIA_ROUTES.mural}
+            href={gamesHref(origin, 'recent', false)}
             prefetch={false}
             scroll={false}
             aria-current={!challengeKey && sort === 'recent' ? 'page' : undefined}
@@ -102,7 +112,7 @@ export function MuralDosAdultos({
             Novidades
           </Link>
           <Link
-            href={`${FAMILIA_ROUTES.mural}?ordem=plays`}
+            href={gamesHref(origin, 'plays', false)}
             prefetch={false}
             scroll={false}
             aria-current={!challengeKey && sort === 'plays' ? 'page' : undefined}
@@ -112,7 +122,7 @@ export function MuralDosAdultos({
           </Link>
           {challenge ? (
             <Link
-              href={`${FAMILIA_ROUTES.mural}?desafio=1`}
+              href={gamesHref(origin, 'recent', true)}
               prefetch={false}
               scroll={false}
               aria-current={challengeKey ? 'page' : undefined}
@@ -125,9 +135,26 @@ export function MuralDosAdultos({
           <VerOTema />
         </nav>
       </div>
+      <nav aria-label="Autoria dos jogos" className="flex flex-wrap items-center gap-2">
+        <span className="mr-1 text-[0.85rem] font-semibold text-muted-foreground max-sm:sr-only">
+          Quem criou
+        </span>
+        {muralOrigins.map(({ value, label }) => (
+          <Link
+            key={value}
+            prefetch={false}
+            scroll={false}
+            className="sz-filtro min-h-11 text-[0.85rem] max-sm:px-3"
+            aria-current={origin === value ? 'page' : undefined}
+            href={gamesHref(value, sort, Boolean(challengeKey))}
+          >
+            {label}
+          </Link>
+        ))}
+      </nav>
       <SpaceViewClient
-        key={`${viewerId}:${sort}:${challengeKey ?? 'all'}`}
-        showcaseFilter={{ sort, challengeKey }}
+        key={`${viewerId}:${origin}:${sort}:${challengeKey ?? 'all'}`}
+        showcaseFilter={{ sort, challengeKey, ...(origin !== 'all' ? { origin } : {}) }}
         slug={CREATOR_SHOWCASE_SLUGS.adult}
         viewerId={viewerId}
         showcase

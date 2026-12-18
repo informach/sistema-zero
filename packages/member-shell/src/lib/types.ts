@@ -2144,6 +2144,10 @@ export interface HubThreadView {
   playsCount?: number
   /** Desafio mensal (`m:YYYY-MM`) — a UI mostra o selo/prateleira do mês. */
   challengeKey?: string | null
+  /** Jogo com autoria da equipe verificada pelo Hub. */
+  isTeamGame?: true
+  /** Só jogar e criar versão. A conversa pertence a outro público. */
+  gameOnly?: true
   /**
    * Metadado do projeto publicado ({pro, extensions[]}, snapshot no publish) — alimenta
    * o selo "remix a partir do nível X" no card do Mural. ESTRUTURAL (sobrevive à redação

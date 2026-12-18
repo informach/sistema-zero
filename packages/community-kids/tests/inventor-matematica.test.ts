@@ -16,6 +16,7 @@ import architectIntermediate from '../src/components/kids/construtor/matematica/
 import basic from '../src/components/kids/construtor/matematica/inventor.json'
 import advanced from '../src/components/kids/construtor/matematica/inventor-avancado.json'
 import intermediate from '../src/components/kids/construtor/matematica/inventor-intermediario.json'
+import realizadorAdvanced from '../src/components/kids/construtor/matematica/realizador-avancado.json'
 import realizador from '../src/components/kids/construtor/matematica/realizador-basico.json'
 import realizadorIntermediate from '../src/components/kids/construtor/matematica/realizador-intermediario.json'
 import {
@@ -48,6 +49,17 @@ function expectedBand(folder: string) {
 }
 
 for (const { level, name, slug, parts, cases, activities, stages, labs, pieces } of [
+  {
+    level: 'realizador-avancado',
+    name: 'Avançado',
+    slug: 'avancado',
+    parts: 4,
+    cases: realizadorAdvanced,
+    activities: 108,
+    stages: 110,
+    labs: 0,
+    pieces: [[4, 9, 10, 12, 13, 14], [2, 11], [5, 8], [1], [7, 15, 16, 17], [0, 3, 6]],
+  },
   {
     level: 'realizador-intermediario',
     name: 'Intermediário',
@@ -742,6 +754,7 @@ for (const [level, name, cases] of [
   ['visionario-basico', 'Básico', visionary],
   ['realizador-basico', 'Básico', realizador],
   ['realizador-intermediario', 'Intermediário', realizadorIntermediate],
+  ['realizador-avancado', 'Avançado', realizadorAdvanced],
   ['arquiteto-intermediario', 'Intermediário', architectIntermediate],
   ['arquiteto-avancado', 'Avançado', architectAdvanced],
 ] as const) {
@@ -811,6 +824,7 @@ for (const [level, name, total] of [
   ['visionario-basico', 'Visionário Básico', 244],
   ['realizador-basico', 'Realizador Básico', 200],
   ['realizador-intermediario', 'Realizador Intermediário', 194],
+  ['realizador-avancado', 'Realizador Avançado', 110],
 ] as const) {
   test(`${name} monta os ${total} painéis com valores finitos, inclusive sem transferência`, async () => {
     const path = resolve(import.meta.dirname, '../public/mat-construtor', level)
@@ -897,6 +911,7 @@ for (const [level, label, count] of [
 for (const [slug, level, cases, answer, fields] of [
   ['basico', 'Básico', realizador, '562', 4],
   ['intermediario', 'Intermediário', realizadorIntermediate, '650', 5],
+  ['avancado', 'Avançado', realizadorAdvanced, 'Expliquei em voz alta', 5],
 ] as const) {
   test(`Realizador ${level} preserva os enunciados, oferece 55 exemplos e separa a conferência da resposta do desafio final`, async () => {
     const path = resolve(import.meta.dirname, `../public/mat-construtor/realizador-${slug}`)
@@ -911,6 +926,10 @@ for (const [slug, level, cases, answer, fields] of [
     id=0
     D=data[id]
     S={}
+    if(D.kind==='justification'){
+      review=true
+      S.reviewed=[0]
+    }
     options=D.o
     ans='${answer}'
     ready=''
@@ -955,15 +974,18 @@ for (const [slug, level, cases, answer, fields] of [
     if (slug === 'basico') {
       expect(bridges[20]?.[0]).toContain('todas as diagonais')
       expect(bridges[20]?.[1]).toBe(String(6 - 2))
-    } else {
+    } else if (slug === 'intermediario') {
       expect(bridges[20]?.[1]).toBe('1.440°')
+    } else {
+      expect(bridges[20]?.[1]).toBe('72 cm²')
     }
     for (const [g, bridge] of bridges.entries()) {
       expect(bridge[1]).not.toBe(bridge[2])
       expect(reasons[g]?.[0]).toBe(bridge[3])
       expect(new Set(reasons[g]).size).toBe(3)
     }
-    for (let part = 1; part <= 6; part++) {
+    const parts = slug === 'avancado' ? 4 : 6
+    for (let part = 1; part <= parts; part++) {
       const manifest = parseActivityManifestJson(
         await read('realizador', `importacao/matematica-realizador-${slug}-0${part}.json`),
       )
@@ -980,3 +1002,50 @@ for (const [slug, level, cases, answer, fields] of [
     }
   })
 }
+
+test('Realizador Avançado verifica o painel da explicação e os encaixes da oficina sem impor uma montagem única', async () => {
+  const path = resolve(import.meta.dirname, '../public/mat-construtor/realizador-avancado')
+  const scripts = await Promise.all(
+    ['mapa.js', 'desenhos.js', 'jogos.js'].map((name) => readFile(resolve(path, name), 'utf8')),
+  )
+  const snapshot = runInNewContext(
+    `${scripts.join('\n;\n')}
+    const layout = [6,4,2,6,1,3,6,5,3,1,1,2,1,1,1,5,5,5]
+    const blocked = [1,1,1,1,1,1,...Array(12).fill(0)]
+    const observations = data.filter(item=>item.kind==='justification').map(item=>{
+      D=item
+      S={touched:true}
+      return feedbackA()
+    })
+    JSON.stringify({
+      observations,
+      messages:finalFeedback,
+      fits:[
+        canFinish(layout),
+        canFinish([...layout.slice(0,9).reverse(),...layout.slice(9).reverse()]),
+        canFinish(blocked),
+        canFinish(blocked,1),
+      ],
+    })`,
+    {
+      document: {
+        getElementById: () => ({ insertAdjacentHTML() {} }),
+        querySelector: () => ({ addEventListener() {} }),
+      },
+      window: { addEventListener() {} },
+    },
+  )
+  const { observations, messages, fits } = JSON.parse(snapshot) as {
+    observations: string[]
+    messages: string[][]
+    fits: boolean[]
+  }
+  expect(fits).toEqual([true, true, false, true])
+  expect(messages).toHaveLength(25)
+  for (const pair of messages) expect(new Set(pair).size).toBe(2)
+  expect(observations).toHaveLength(108)
+  for (const message of observations) {
+    expect(message).toBeTruthy()
+    expect(message).not.toMatch(/NaN|undefined|Infinity/)
+  }
+})

@@ -21,3 +21,11 @@ Os seis manifestos de `importacao/matematica-realizador-intermediario-01.json` a
 O arquivo `mapa-intermediario.json` organiza 194 etapas em 25 jogos de três rodadas. O campo `etapa` começa em 1 e o campo `caso` começa em 0. A Oficina 3D reúne a previsão, o encaixe de quatro peças em duas camadas e a explicação sobre vistas da construção. Cada `ponte` corresponde à situação prática do desafio final.
 
 A plataforma registra as respostas das atividades. As explicações passam por autoavaliação e podem ser revistas por uma pessoa. Não há gravação de voz. Os 55 temas oferecem exemplos resolvidos. O diário compara os dois testes mais recentes, conserva o histórico e permite exportar o registro em texto. Rascunhos, diário e desafios finais ficam no navegador, separados por perfil e biblioteca.
+
+## Avançado · Mapa do Realizador
+
+Os quatro manifestos de `importacao/matematica-realizador-avancado-01.json` a `-04.json` passam à versão editorial 2. As 108 atividades preservam as chaves, os títulos, os enunciados, os critérios e as soluções. As instruções iniciais indicam o jogo correspondente. O Kids reconhece o catálogo completo pelos pares de ID e título de `cadastro-staging.json`, em qualquer ordem. O cadastro registra a conferência anterior. A publicação no banco é uma operação separada, com prévia das quatro partes.
+
+O arquivo `mapa-avancado.json` distribui 110 etapas entre 25 jogos de três rodadas. O campo `etapa` começa em 1 e o campo `caso` começa em 0. Cada `ponte` apresenta a aplicação prática do desafio final. A Oficina 3D reúne a contagem, o encaixe das seis peças no bloco de 3 × 3 × 2 e a explicação sobre projeções em uma única atividade.
+
+As 108 justificativas usam os critérios de autoavaliação de cada etapa. A plataforma registra o texto ou a indicação de que a explicação foi oral, sem gravar áudio. As orientações sobre os testes ajudam a revisar o raciocínio e a justificativa continua disponível para revisão humana. O diário, os rascunhos e a conclusão dos desafios finais ficam no navegador, separados por perfil e biblioteca.
