@@ -6,7 +6,7 @@
  * assíncrona mantém um erro inesperado visível, fora dos catch genéricos dos efeitos.
  * Esta explicação fica fora da string para não aumentar o runtime distribuído.
  */
-const beforeEffects = (mute: string) => `  // ---- Áudio (Web Audio, sem assets) ----
+const beforeEffects = `  // ---- Áudio (Web Audio, sem assets) ----
   var audioCtx = null;
   var _activeAudioSources = new Set();
   var _audioSuspendedForPause = false;
@@ -43,7 +43,7 @@ const beforeEffects = (mute: string) => `  // ---- Áudio (Web Audio, sem assets
   // em vez de gerar warning e deixar o contexto suspenso.
   var audioGestureSeen = false;
   function ensureAudio() {
-    if (_paused${mute}) return null;
+    if (_paused/*__SZ_HOST_MUTE__*/) return null;
     if (audioCtx) return audioCtx;
     if (!audioGestureSeen) return null;
     try {
@@ -58,7 +58,7 @@ const beforeEffects = (mute: string) => `  // ---- Áudio (Web Audio, sem assets
   }
   function _resumeCtx() {
     var ctx = audioCtx;
-    if (_paused${mute} || !ctx) return false;
+    if (_paused/*__SZ_HOST_MUTE__*/ || !ctx) return false;
     if (ctx.state !== 'suspended' || typeof ctx.resume !== 'function') return true;
     try {
       Promise.resolve(ctx.resume()).catch(_audioFailed);
@@ -156,9 +156,7 @@ const beforeCases = `  /**
   function playFx(name) {
     switch (name) {
 `
-const sharedCases = (
-  mute: string,
-) => `      case 'coin': _fxSeq('square', [[988, 0, 0.08], [1319, 0.07, 0.14]], 0.08); return;
+const sharedCases = `      case 'coin': _fxSeq('square', [[988, 0, 0.08], [1319, 0.07, 0.14]], 0.08); return;
       case 'gem': _fxSeq('triangle', [[1047, 0, 0.09], [1568, 0.08, 0.16]], 0.09); return;
       case 'heal': _fxSeq('sine', [[660, 0, 0.12], [880, 0.1, 0.2]], 0.1); return;
       case 'powerup': _fxBeep('square', 300, 1200, 0.35, 'exp', 0.09); return;
@@ -273,7 +271,7 @@ const sharedCases = (
     var shouldResumeContext = _audioSuspendedForPause;
     _audioSuspendedForPause = false;
     var generation = ++_audioResumeGeneration;
-    if (!shouldResumeContext${mute} || !ctx || typeof ctx.resume !== 'function') {
+    if (!shouldResumeContext/*__SZ_HOST_MUTE__*/ || !ctx || typeof ctx.resume !== 'function') {
       _resumeMusic();
       return;
     }
@@ -490,7 +488,8 @@ export function composeGameTwoDAudioRuntime(
 ) {
   // Não enfileirar efeitos durante o silêncio nem destravar um contexto suspenso pelo host.
   const mute = options?.respectHostMute ? ' || window.__szAudioMuted' : ''
-  return beforeEffects(mute) + setup + beforeCases + cases + sharedCases(mute)
+  const withMute = (source: string) => source.replaceAll('/*__SZ_HOST_MUTE__*/', () => mute)
+  return withMute(beforeEffects) + setup + beforeCases + cases + withMute(sharedCases)
 }
 
 export const gameTwoDAudioRuntime = composeGameTwoDAudioRuntime()
