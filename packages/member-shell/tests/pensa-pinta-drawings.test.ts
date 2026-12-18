@@ -1,5 +1,6 @@
 import { describe, expect, test } from 'bun:test'
 import {
+  characterPlacement,
   createPensaPintaDrawings,
   PENSA_BOARD_IMAGE_MAX_CHARS,
   PENSA_PINTA_IMAGE_MAX_SIDE,
@@ -120,5 +121,40 @@ describe('"Meus desenhos" do quadro da Faísca no host', () => {
     expect(pensaPintaImageSize(128, 64, 256)).toEqual({ width: 256, height: 128 })
     expect(pensaPintaImageSize(30, 120, 256)).toEqual({ width: 64, height: 256 })
     expect(pensaPintaImageSize(0, 0, 256)).toEqual({ width: 256, height: 256 })
+  })
+})
+
+describe('o personagem do Pinta nas poses do Faísca', () => {
+  test('centraliza sem cortar marcas separadas, inclusive semitransparentes', () => {
+    const data = new Uint8ClampedArray(10 * 10 * 4)
+    data[(1 * 10 + 4) * 4 + 3] = 1
+    data[(5 * 10 + 6) * 4 + 3] = 255
+    const fit = characterPlacement({ width: 10, height: 10, data })
+    expect(fit?.width).toBe(18)
+    expect(fit?.height).toBe(18)
+    expect(fit?.x).toBeCloseTo(-4.9)
+    expect(fit?.y).toBeCloseTo(-1.3)
+  })
+
+  test('preserva a tela vazia e um desenho de margem a margem', () => {
+    const data = new Uint8ClampedArray(10 * 10 * 4)
+    expect(characterPlacement({ width: 10, height: 10, data })).toBeNull()
+    data.fill(255)
+    expect(characterPlacement({ width: 10, height: 10, data })).toBeNull()
+  })
+
+  test('a mesma arte pode ser personagem ou cenário', async () => {
+    const uses: unknown[] = []
+    const drawings = createPensaPintaDrawings('perfil-1', {
+      listGallery: async () => gallery(),
+      rasterize: async (_thumb, _side, _signal, use) => {
+        uses.push(use)
+        return WEBP
+      },
+    })
+    const signal = new AbortController().signal
+    await drawings.image('sol', signal, 'character')
+    await drawings.image('sol', signal, 'scene')
+    expect(uses).toEqual(['character', 'scene'])
   })
 })

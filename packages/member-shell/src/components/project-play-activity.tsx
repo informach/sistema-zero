@@ -105,6 +105,17 @@ export function ProjectPlayActivityView({
     [activity.stage.width, activity.stage.height],
   )
 
+  const recordParticipation = useCallback(() => {
+    if (
+      activity.completion !== 'participation' ||
+      projectPlayComplete(activity, current.current.answers)
+    )
+      return
+    const next = { ...current.current.answers, participated: true }
+    current.current.answers = next
+    current.current.onChange(next)
+  }, [activity])
+
   useEffect(() => {
     const receive = (event: MessageEvent<unknown>) => {
       if (!iframe.current?.contentWindow || event.source !== iframe.current.contentWindow) return
@@ -114,14 +125,7 @@ export function ProjectPlayActivityView({
         return
       }
       if (activity.completion === 'participation') {
-        if (
-          event.data.type !== 'sz:game-interaction' ||
-          projectPlayComplete(activity, current.current.answers)
-        )
-          return
-        const next = { ...current.current.answers, participated: true }
-        current.current.answers = next
-        current.current.onChange(next)
+        if (event.data.type === 'sz:game-interaction') recordParticipation()
         return
       }
       if (event.data.type === 'sz:g2d:ready') {
@@ -148,7 +152,7 @@ export function ProjectPlayActivityView({
     }
     window.addEventListener('message', receive)
     return () => window.removeEventListener('message', receive)
-  }, [activity, sendPointer, round])
+  }, [activity, sendPointer, round, recordParticipation])
 
   useReportActivityExpanded(expanded)
   useEffect(() => {
@@ -249,6 +253,7 @@ export function ProjectPlayActivityView({
           {faisca && touch && uses3DArrows && ready && !failed && (
             <VirtualGamepad
               directionBar
+              onTrustedPress={recordParticipation}
               onInput={(input) =>
                 iframe.current?.contentWindow?.postMessage({ type: 'sz:gamepad', ...input }, '*')
               }

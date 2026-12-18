@@ -109,7 +109,7 @@ export interface PensaPintaDrawing {
 
 export interface PensaPintaDrawings {
   list(signal: AbortSignal): Promise<readonly PensaPintaDrawing[]>
-  image(id: string, signal: AbortSignal): Promise<string>
+  image(id: string, signal: AbortSignal, use?: 'character' | 'scene'): Promise<string>
 }
 
 export interface PensaHostChromeMenu {
