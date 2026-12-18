@@ -22,7 +22,12 @@ import {
   parseActivityPiecesArrangement,
   parseActivityPiecesState,
 } from '../activity-pieces/schemas'
-import { ExamDrawingRefSchema, ExamVoiceRefSchema } from './explained-answer'
+import {
+  ACTIVITY_JUSTIFICATION_PART_MAX,
+  ExamDrawingRefSchema,
+  ExamVoiceRefSchema,
+  justificationPartsAnswer,
+} from './explained-answer'
 import { ActivityInteractionFigureSchema } from './figures'
 import {
   ACTIVITY_GRID_COMMANDS,
@@ -639,6 +644,18 @@ export const ActivityInteractionStateSchema = z
         voice: ExamVoiceRefSchema.optional(),
         /** Prova: o item ficou em branco (pulado e entregue assim). Conta como respondido. */
         blank: z.literal(true).optional(),
+        /** Arquiteto: o argumento em três partes (o que vou mostrar, por quê, como conferi). A
+         * `answer` é a junção delas, para o relatório e o avaliador. */
+        parts: z
+          .strictObject({
+            claim: z.string().max(ACTIVITY_JUSTIFICATION_PART_MAX),
+            reason: z.string().max(ACTIVITY_JUSTIFICATION_PART_MAX),
+            check: z.string().max(ACTIVITY_JUSTIFICATION_PART_MAX),
+          })
+          .readonly()
+          .optional(),
+        /** Arquiteto: a nota que a criança se dá depois de revisar com os critérios. */
+        selfGrade: z.union([z.literal(10), z.literal(6), z.literal(2), z.literal(0)]).optional(),
       })
       .readonly(),
   ])
@@ -756,9 +773,19 @@ export function parseActivityInteractionState(
   if (
     state.kind === 'justification' &&
     state.blank &&
-    (state.answer.trim() !== '' || state.drawing || state.voice)
+    (state.answer.trim() !== '' ||
+      state.drawing ||
+      state.voice ||
+      state.selfGrade !== undefined ||
+      (state.parts && Object.values(state.parts).some((part) => part.trim() !== '')))
   )
     throw new Error('Uma questão em branco não pode ter uma resposta.')
+  if (
+    state.kind === 'justification' &&
+    state.parts &&
+    state.answer !== justificationPartsAnswer(state.parts)
+  )
+    throw new Error('A resposta precisa juntar as três partes do argumento.')
   if (definition.kind === 'lab') return parseActivityLabState(definition.config, state)
   if (definition.kind === 'pieces') return parseActivityPiecesState(definition.config, state)
   if (definition.kind === 'faisca_game') return parseFaiscaGameState(definition.config, state)

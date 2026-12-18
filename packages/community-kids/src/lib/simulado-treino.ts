@@ -193,3 +193,59 @@ export async function jogosDoInventorBasico(
   }
   return {}
 }
+
+/** O acervo do Básico do Arquiteto tem 179 atividades (9 páginas de 20); folga para mudanças. */
+const PAGINAS_DO_ARQUITETO = 12
+/** Os 25 jogos do mapa do Básico do Arquiteto. */
+const JOGOS_DO_ARQUITETO = 25
+
+/**
+ * Os jogos do Básico do Arquiteto que a criança alcança, por JOGO (`jogo → mapa aberto no jogo`),
+ * para o "Treinar: jogo NN" da correção do simulado do Arquiteto (a casca leva a aula da questão
+ * ao jogo pela tabela `JOGO_DA_AULA_DO_ARQUITETO` do core). A biblioteca é a que o mapa reconhece
+ * como o Básico do Arquiteto (o nível `arquiteto-basico`: o acervo inteiro com os ids e os títulos
+ * do catálogo `arquiteto-basico.json`), e o endereço é o da biblioteca com `?jogo=NN`. Nada achado
+ * (sem a biblioteca, rede caída) = `{}`: o botão some.
+ */
+export async function jogosDoArquitetoBasico(
+  buscar: Buscar = sessionFetch,
+): Promise<Readonly<Record<number, string>>> {
+  // Só o reconhecimento do acervo, carregado sob demanda.
+  const { isArchitectBasicItem, isArchitectBasicLibrary } = await import(
+    '@/components/kids/construtor/matematica/catalogo-arquiteto'
+  )
+  const bibliotecas = await bibliotecasDaCrianca(buscar)
+  // As que dizem "Arquiteto" no nome primeiro: costuma bastar uma biblioteca.
+  bibliotecas.sort(
+    (a, b) => Number(/arquiteto/i.test(b.title)) - Number(/arquiteto/i.test(a.title)),
+  )
+  for (const biblioteca of bibliotecas) {
+    const itens: ActivityCataloguePage['items'] = []
+    let acervo: ActivityCatalogueCursor | null = null
+    let completo = false
+    for (let n = 0; n < PAGINAS_DO_ARQUITETO; n++) {
+      const body: ActivityCataloguePage | null = await pagina(
+        buscar,
+        `/api/bibliotecas/acervo/${biblioteca.libraryId}?${cataloguePageQuery(acervo)}`,
+        (b) => ActivityCataloguePageSchema.parse(b),
+      ).catch(() => null)
+      if (!body) break
+      itens.push(...body.items)
+      acervo = body.nextCursor
+      if (!acervo) {
+        completo = true
+        break
+      }
+      // Já não é o acervo do Básico do Arquiteto: nem lê o resto.
+      if (!body.items.every(isArchitectBasicItem)) break
+    }
+    if (completo && isArchitectBasicLibrary(itens))
+      return Object.fromEntries(
+        Array.from({ length: JOGOS_DO_ARQUITETO }, (_, i) => [
+          i + 1,
+          `/bibliotecas/${biblioteca.libraryId}?jogo=${i + 1}`,
+        ]),
+      )
+  }
+  return {}
+}

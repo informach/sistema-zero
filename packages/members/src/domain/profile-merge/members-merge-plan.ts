@@ -231,6 +231,13 @@ export const MEMBERS_MERGE_ATTEMPT_DEPENDENTS: readonly MergeAttemptDependent[] 
     key: ['attempt_id', 'step_id'],
     follows: 'attempt',
   },
+  // O plano da prova do Arquiteto (18/12/2026) vai com a tentativa; a chave é a tentativa.
+  {
+    table: 'activity_assessment_plans',
+    owner: 'profile',
+    key: ['attempt_id'],
+    follows: 'attempt',
+  },
 ]
 
 /** Uma tabela que fica em S, só contada; `count` soma várias numa contagem só do recibo. */

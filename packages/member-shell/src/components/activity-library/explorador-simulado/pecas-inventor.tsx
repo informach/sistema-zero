@@ -187,10 +187,13 @@ export function BarraDoInventor({
   onOuvir,
   onSair,
   saindo,
+  faixa = 'Simulado do Inventor',
 }: Readonly<{
   retrato: boolean
   titulo: string
   estados: readonly EstadoDaUnidade[]
+  /** O nome em cima da prova (o Arquiteto usa a mesma barra). */
+  faixa?: string
   /** As questões que começam um trecho (o espaço entre os segmentos). */
   inicios: ReadonlySet<number>
   contador: string | null
@@ -313,7 +316,7 @@ export function BarraDoInventor({
             color: C.cinza,
           }}
         >
-          Simulado do Inventor
+          {faixa}
         </span>
         <b style={{ fontSize: 18 }}>{titulo}</b>
       </div>
@@ -360,12 +363,15 @@ export function PlanoDoInventor({
   encerrada,
   fala,
   onAbrir,
+  legendaConferi = 'conferi',
 }: Readonly<{
   trechos: readonly TrechoDoPlano[]
   estados: readonly EstadoDaUnidade[]
   encerrada: boolean
   fala: string
   onAbrir?: (unidade: number) => void
+  /** O nome do visto verde na legenda ("conferida" no Arquiteto). */
+  legendaConferi?: string
 }>) {
   return (
     <aside
@@ -485,7 +491,7 @@ export function PlanoDoInventor({
               cor={{ background: C.sobre, boxShadow: `inset 0 0 0 2px ${C.acao}` }}
               texto="respondida"
             />
-            <Legenda cor={{ background: C.verde }} redonda texto="conferi" />
+            <Legenda cor={{ background: C.verde }} redonda texto={legendaConferi} />
             <Legenda cor={{ background: C.sol }} redonda texto="vou verificar" />
             <Legenda
               cor={{ background: '#fff', boxShadow: `inset 0 0 0 2px ${C.linha}` }}

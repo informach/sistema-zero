@@ -2,6 +2,7 @@ import { ValidationError } from '@sistemazero/core/errors'
 import { UnauthorizedError } from '@sistemazero/core/http'
 import { SESSION_EXPIRATION_HEADER } from '@sistemazero/core/security'
 import { Elysia, t } from 'elysia'
+import type { ActivityAssessmentPlanService } from '../../../application/activity-attempts/activity-assessment-plan.service'
 import type { ActivityAssessmentResultsService } from '../../../application/activity-attempts/activity-assessment-results.service'
 import type {
   ActivityAttemptService,
@@ -20,6 +21,8 @@ export interface ActivityPlayerRoutesDeps {
   attempts: ActivityAttemptService
   /** Medição agregada do Jogo de Treino (sem perfil): a criança grava, a equipe lê. */
   measurements: ActivityMeasurementService
+  /** O plano da prova do Arquiteto (estratégia, meta e mostrar o processo): a criança grava. */
+  assessmentPlans?: Pick<ActivityAssessmentPlanService, 'read' | 'write'>
   /** Resultado agregado do simulado (sem perfil nem tentativa): só a equipe lê. */
   assessmentResults: Pick<ActivityAssessmentResultsService, 'report'>
   /** Ficha da atividade (P1-10), com a decisão de acesso por pedido. */
@@ -160,6 +163,9 @@ export function activityPlayerRoutes(deps: ActivityPlayerRoutesDeps) {
               return deps.attempts.complete(input, params.attemptId, body)
             case 'measurements':
               return deps.measurements.record(input, params.attemptId, body)
+            case 'assessment-plan':
+              if (!deps.assessmentPlans) throw new ValidationError('Ação desconhecida.')
+              return deps.assessmentPlans.write(input, params.attemptId, body)
             default:
               throw new ValidationError('Ação desconhecida.')
           }
@@ -177,10 +183,19 @@ export function activityPlayerRoutes(deps: ActivityPlayerRoutesDeps) {
               t.Literal('interactions'),
               t.Literal('complete'),
               t.Literal('measurements'),
+              t.Literal('assessment-plan'),
             ]),
           }),
           body: Body,
         },
+      )
+      .get(
+        '/members/activity-attempts/:attemptId/assessment-plan',
+        ({ headers, params }) => {
+          if (!deps.assessmentPlans) throw new ValidationError('Ação desconhecida.')
+          return deps.assessmentPlans.read(learner(headers), params.attemptId)
+        },
+        { params: t.Object({ attemptId: Uuid }) },
       )
       .get(
         '/members/activity-attempts/:attemptId/projects/:stepId',

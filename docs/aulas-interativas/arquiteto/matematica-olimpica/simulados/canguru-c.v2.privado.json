@@ -1,0 +1,310 @@
+{
+  "id": "canguru-c",
+  "titulo": "Canguru C",
+  "band": "arquiteto",
+  "versao": 2,
+  "questoes": 30,
+  "pausas": [10, 20],
+  "items": [
+    {
+      "numero": 1,
+      "tema": "Notação científica",
+      "aula": 23,
+      "jogo": 15,
+      "prompt": "Uma bactéria mede 2 × 10⁻⁶ m de comprimento. Quantas bactérias, enfileiradas uma depois da outra, cobrem 1 mm?",
+      "correctChoice": "C",
+      "answer": "500",
+      "points": 3
+    },
+    {
+      "numero": 2,
+      "tema": "Raízes quadradas",
+      "aula": 23,
+      "jogo": 15,
+      "prompt": "Dois quadrados, de áreas 50 cm² e 18 cm², estão lado a lado, com as bases na mesma reta. Quanto mede a base da figura toda?",
+      "correctChoice": "A",
+      "answer": "8√2 cm",
+      "points": 3
+    },
+    {
+      "numero": 3,
+      "tema": "Porcentagens sucessivas",
+      "aula": 11,
+      "jogo": 7,
+      "prompt": "Uma loja dá 30% de desconto numa jaqueta. No caixa, ainda tira mais 10% do novo preço. Qual foi o desconto total sobre o preço inicial?",
+      "correctChoice": "E",
+      "answer": "37%",
+      "points": 3
+    },
+    {
+      "numero": 4,
+      "tema": "Escala e área",
+      "aula": 15,
+      "jogo": 10,
+      "prompt": "Num mapa na escala 1 : 50 000, um parque ocupa 6 cm². Qual é a área real do parque?",
+      "correctChoice": "B",
+      "answer": "1,5 km²",
+      "points": 3
+    },
+    {
+      "numero": 5,
+      "tema": "Ângulo inscrito na circunferência",
+      "aula": 31,
+      "jogo": 23,
+      "prompt": "A, B e C estão numa circunferência de centro O. O ângulo AOB mede 110°, e C está no arco maior. Quanto mede o ângulo ACB?",
+      "correctChoice": "D",
+      "answer": "55°",
+      "points": 3
+    },
+    {
+      "numero": 6,
+      "tema": "Ponto médio",
+      "aula": 14,
+      "jogo": 21,
+      "prompt": "No plano cartesiano, M = (2, −1) é o ponto médio do segmento AB, e A = (−3, 4). Quais são as coordenadas de B?",
+      "correctChoice": "A",
+      "answer": "(7, −6)",
+      "points": 3
+    },
+    {
+      "numero": 7,
+      "tema": "Mediana",
+      "aula": 25,
+      "jogo": 20,
+      "prompt": "O gráfico mostra quantos gols um time fez em cada um dos seus 10 jogos do campeonato. Qual é a mediana dos gols por jogo?",
+      "correctChoice": "C",
+      "answer": "1,5",
+      "points": 3
+    },
+    {
+      "numero": 8,
+      "tema": "Máximo divisor comum",
+      "aula": 7,
+      "jogo": 5,
+      "prompt": "Uma marceneira quer cortar uma tábua de 84 cm e outra de 126 cm em pedaços iguais, o maior possível, sem sobra. Quanto mede cada pedaço?",
+      "correctChoice": "E",
+      "answer": "42 cm",
+      "points": 3
+    },
+    {
+      "numero": 9,
+      "tema": "Equação com frações",
+      "aula": 9,
+      "jogo": 11,
+      "prompt": "Lia gastou 1/3 da mesada num livro e 1/4 do que sobrou num lanche. Ficou com 30 reais. Qual era a mesada?",
+      "correctChoice": "B",
+      "answer": "R$ 60",
+      "points": 3
+    },
+    {
+      "numero": 10,
+      "tema": "Densidade",
+      "aula": 33,
+      "jogo": 6,
+      "prompt": "Um bloco de madeira de 20 cm × 10 cm × 5 cm tem massa de 0,6 kg. Qual é a densidade da madeira, em g/cm³?",
+      "correctChoice": "D",
+      "answer": "0,6 g/cm³",
+      "points": 3
+    },
+    {
+      "numero": 11,
+      "tema": "Produtos notáveis pela figura",
+      "aula": 37,
+      "jogo": 3,
+      "prompt": "Um quadrado de lado x + 4 foi dividido em quatro partes, como na figura. Qual expressão dá a área do quadrado inteiro?",
+      "correctChoice": "B",
+      "answer": "x² + 8x + 16",
+      "points": 4
+    },
+    {
+      "numero": 12,
+      "tema": "Equação do 2º grau",
+      "aula": 9,
+      "jogo": 11,
+      "prompt": "Um terreno retangular tem 105 m² de área, e o comprimento tem 8 m a mais que a largura. Quanto mede a largura?",
+      "correctChoice": "D",
+      "answer": "7 m",
+      "points": 4
+    },
+    {
+      "numero": 13,
+      "tema": "Semelhança de triângulos",
+      "aula": 15,
+      "jogo": 10,
+      "prompt": "No triângulo ABC, DE é paralelo a BC (D em AB, E em AC). AD = 4 cm, DB = 6 cm e DE = 6 cm. Quanto mede BC?",
+      "correctChoice": "A",
+      "answer": "15 cm",
+      "points": 4
+    },
+    {
+      "numero": 14,
+      "tema": "Teorema de Pitágoras",
+      "aula": 16,
+      "jogo": 22,
+      "prompt": "Uma caixa tem fundo de 3 cm por 4 cm e altura de 12 cm. Qual é o comprimento do maior palito reto que cabe dentro dela, fechada?",
+      "correctChoice": "E",
+      "answer": "13 cm",
+      "points": 4
+    },
+    {
+      "numero": 15,
+      "tema": "Probabilidade sem reposição",
+      "aula": 20,
+      "jogo": 20,
+      "prompt": "Cinco cartões, numerados de 1 a 5, estão virados para baixo. Sorteiam-se dois, sem devolver. Qual é a chance de a soma dos dois ser par?",
+      "correctChoice": "C",
+      "answer": "2/5",
+      "points": 4
+    },
+    {
+      "numero": 16,
+      "tema": "Contagem por casos",
+      "aula": 4,
+      "jogo": 18,
+      "prompt": "Na malha, anda-se só para a direita ou para cima, pelas linhas, de A até B, sem passar pelo ponto fechado X. Quantos caminhos há?",
+      "correctChoice": "D",
+      "answer": "11",
+      "points": 4
+    },
+    {
+      "numero": 17,
+      "tema": "Função afim",
+      "aula": 13,
+      "jogo": 14,
+      "prompt": "Uma corrida de 4 km custa R$ 22, e uma de 10 km, R$ 40. O preço é uma taxa fixa mais um tanto por km. Quanto custam 15 km?",
+      "correctChoice": "B",
+      "answer": "R$ 55",
+      "points": 4
+    },
+    {
+      "numero": 18,
+      "tema": "Sequência recursiva",
+      "aula": 3,
+      "jogo": 13,
+      "prompt": "Uma sequência começa com 5 e 8. Cada termo seguinte é o anterior menos o que vem antes dele: 5, 8, 3, … Qual é o 100º termo?",
+      "correctChoice": "A",
+      "answer": "−5",
+      "points": 4
+    },
+    {
+      "numero": 19,
+      "tema": "Área de coroa circular",
+      "aula": 17,
+      "jogo": 24,
+      "prompt": "Um disco de 10 cm de diâmetro tem um furo redondo de 6 cm de diâmetro bem no meio. Qual é a área da parte que sobrou?",
+      "correctChoice": "C",
+      "answer": "16π cm²",
+      "points": 4
+    },
+    {
+      "numero": 20,
+      "tema": "Sistema de equações",
+      "aula": 28,
+      "jogo": 12,
+      "prompt": "Na cantina, 2 sucos e 3 pastéis custam R$ 35. Já 3 sucos e 2 pastéis custam R$ 30. Quanto custa um pastel?",
+      "correctChoice": "E",
+      "answer": "R$ 9",
+      "points": 4
+    },
+    {
+      "numero": 21,
+      "tema": "Pior caso com duas condições",
+      "aula": 5,
+      "jogo": 17,
+      "prompt": "Um saco tem 9 balas de morango, 6 de uva e 4 de limão. Sem olhar, quantas é preciso tirar para garantir 2 de uva e 2 de limão?",
+      "correctChoice": "E",
+      "answer": "17",
+      "points": 5
+    },
+    {
+      "numero": 22,
+      "tema": "Dedução em cadeia",
+      "aula": 21,
+      "jogo": 16,
+      "prompt": "Cinco amigos correram. Gil chegou logo depois de Eva; Hana, logo antes de Fábio; Davi chegou antes de Hana, em 3º ou 4º. Quem chegou em 2º?",
+      "correctChoice": "C",
+      "answer": "Gil",
+      "points": 5
+    },
+    {
+      "numero": 23,
+      "tema": "Mínimo pelo quadrado completo",
+      "aula": 35,
+      "jogo": 14,
+      "prompt": "Qual é o menor valor que a expressão x² − 30x + 227 pode ter, para x real?",
+      "correctChoice": "B",
+      "answer": "2",
+      "points": 5
+    },
+    {
+      "numero": 24,
+      "tema": "Planificação do cubo",
+      "aula": 18,
+      "jogo": 25,
+      "prompt": "A planificação da figura é dobrada para formar um cubo. Qual destes pares de números fica em faces opostas?",
+      "correctChoice": "D",
+      "answer": "3 e 6",
+      "points": 5
+    },
+    {
+      "numero": 25,
+      "tema": "Dízimas periódicas e frações",
+      "aula": 26,
+      "jogo": 6,
+      "prompt": "Qual é o menor número inteiro positivo que, multiplicado pela dízima 0,2777…, dá um número inteiro?",
+      "correctChoice": "A",
+      "answer": "18",
+      "points": 5
+    },
+    {
+      "numero": 26,
+      "tema": "Contagem com simetria",
+      "aula": 19,
+      "jogo": 19,
+      "prompt": "Cada casa de um quadrado 2 × 2 é pintada de preto ou de branco. Desenhos que ficam iguais girando o quadrado contam como um só. Quantos desenhos diferentes há?",
+      "correctChoice": "C",
+      "answer": "6",
+      "points": 5
+    },
+    {
+      "numero": 27,
+      "tema": "Quadrado mágico",
+      "aula": 30,
+      "jogo": 12,
+      "prompt": "Num quadrado mágico 3 × 3, linhas, colunas e diagonais têm a mesma soma. Três cantos têm 13, 7 e 9, como na figura. Qual número vai no quarto canto?",
+      "correctChoice": "E",
+      "answer": "3",
+      "points": 5
+    },
+    {
+      "numero": 28,
+      "tema": "Paridade",
+      "aula": 8,
+      "jogo": 16,
+      "prompt": "Os números de 1 a 9 são escritos em volta de um círculo, em alguma ordem. Somam-se cada dois vizinhos, dando 9 somas. Quantas delas podem ser ímpares, no máximo?",
+      "correctChoice": "D",
+      "answer": "8",
+      "points": 5
+    },
+    {
+      "numero": 29,
+      "tema": "Gráficos enganosos",
+      "aula": 25,
+      "jogo": 20,
+      "prompt": "No gráfico, a barra de março parece o triplo da de janeiro. As vendas foram 200 em janeiro e 220 em março. Em quantos por cento março superou janeiro?",
+      "correctChoice": "A",
+      "answer": "10%",
+      "points": 5
+    },
+    {
+      "numero": 30,
+      "tema": "Contraexemplo",
+      "aula": 21,
+      "jogo": 16,
+      "prompt": "Rui diz: “Se a soma dos algarismos de um número é múltipla de 6, o número é múltiplo de 6.” Qual destes números mostra que Rui está errado?",
+      "correctChoice": "B",
+      "answer": "15",
+      "points": 5
+    }
+  ]
+}

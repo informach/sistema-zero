@@ -22,7 +22,7 @@ export default async function TentativaPage({
   if (!UUID.test(attemptId)) notFound()
   const { de, rodada } = await searchParams
   const origin = activityOrigin(de)
-  // O "Falar" do item c do simulado do Inventor: a chave "Falas gravadas" dos pais, a mesma régua do
+  // O "Falar" do item c do simulado do Inventor e do Arquiteto: a chave "Falas gravadas" dos pais, a mesma régua do
   // Estúdio. A leitura é a do layout (a mesma requisição, em cache).
   const gamification = await getGamificationReadonly({ withRanking: true }).catch(() => null)
   const gravarFala = studioRecordedSpeechAllowed(

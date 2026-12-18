@@ -1,7 +1,10 @@
 'use client'
 
 import type { ActivityPlayerView } from '@sistemazero/core/activity-attempts'
-import type { ActivityInteractionSupport } from '@sistemazero/core/activity-interactions'
+import type {
+  ActivityCheckMethod,
+  ActivityInteractionSupport,
+} from '@sistemazero/core/activity-interactions'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { type ActivityPlayerApi, ActivityRequestError } from '../activity-player-api'
 import {
@@ -20,15 +23,18 @@ import {
   marcadasGuardadas,
   medidorDoSimulado,
   mesmoEstado,
+  metodosGuardados,
   provaEncerrada,
   type Questao,
   relogioGuardado,
+  riscadasGuardadas,
   type Simulado,
   trechoQueTerminaEm,
 } from './modelo'
 
 /**
- * O estado e o servidor do simulado, comuns às cascas do Explorador, do Construtor e do Inventor:
+ * O estado e o servidor do simulado, comuns às cascas do Explorador, do Construtor, do Inventor e
+ * do Arquiteto:
  * as telas, a questão, as respostas (escolha, número ou explicação), as puladas, as marcadas (a
  * bandeirinha do Construtor, o "vou verificar" do Inventor), o "conferi" e o relógio à vista (só o
  * Inventor), as pausas, a medição, a fila do `save`, a entrega e a correção. A casca só desenha e
@@ -46,12 +52,17 @@ import {
  *   `support.checked` e "vou verificar" em `support.flagged`, exclusivos e só com resposta; mudar
  *   uma resposta conferida tira o "conferi". Com `comRelogio`, a questão que esteve na tela com o
  *   relógio à vista leva `support.clockShown: true`; a escolha de mostrar fica no aparelho.
+ * - No Arquiteto, o "conferi" leva o método (`comMetodo`: `support.checkMethod` junto de
+ *   `checked: true`), cada questão de escolha leva a lista inteira das riscadas (`comRiscar`:
+ *   `support.struck`) e, com `duasVoltas`, o fim da primeira volta com pendentes (sem resposta ou
+ *   para verificar) abre a tela `volta`; a segunda volta passa só pelas pendentes, na ordem. A
+ *   volta e o tempo de cada trecho no fim da primeira volta ficam no aparelho.
  * - O aparelho mede, por questão, o tempo com a tela da questão aberta e a página visível (cada
  *   trecho seguido vale até 10 min) e quantas vezes ela pediu a leitura; os acumulados vão no
  *   `support` de cada `save`/`submit` e ficam no `localStorage` junto das puladas.
  */
 
-export type FaixaDoSimulado = 'explorador' | 'construtor' | 'inventor'
+export type FaixaDoSimulado = 'explorador' | 'construtor' | 'inventor' | 'arquiteto'
 /** O que a criança diz da resposta (Inventor): já conferiu ou é uma hipótese a verificar. */
 export type Confianca = 'conferi' | 'verificar'
 export type SimuladoApi = Pick<
@@ -61,7 +72,7 @@ export type SimuladoApi = Pick<
 /** `aula → endereço do jogo da mesma aula` (o host acha a biblioteca do Básico da faixa). */
 export type TreinosDoSimulado = Readonly<Record<number, string>>
 
-export type Tela = 'inicio' | 'questao' | 'pausa' | 'revisar' | 'resultado' | 'correcao'
+export type Tela = 'inicio' | 'questao' | 'pausa' | 'revisar' | 'volta' | 'resultado' | 'correcao'
 const ABERTAS = new Set(['created', 'in_progress', 'paused', 'ready_for_review'])
 
 /** O que o Zappy diz em cada momento (cada casca tem o seu jeito). */
@@ -93,6 +104,13 @@ export type FalasDoSimulado = Readonly<{
   tirouConferi?: string
   /** Inventor: mostrou ou escondeu o tempo. */
   tempo?: (ligado: boolean) => string
+  /** Arquiteto: escolheu como conferiu (o nome do método) ou tirou a marca (null). */
+  metodo?: (nome: ActivityCheckMethod | null) => string
+  /** Arquiteto: riscou (ou desfez o risco de) uma alternativa. */
+  riscou?: (letra: string, riscada: boolean) => string
+  /** Arquiteto: fim da primeira volta com pendentes, e o fim da segunda volta. */
+  primeiraVolta?: string
+  fimDaSegundaVolta?: string
 }>
 
 export type PropsDoSimulado = Readonly<{
@@ -115,7 +133,16 @@ export type PropsDoSimulado = Readonly<{
  * A questão, as puladas, o acumulado de cada questão (milissegundos na tela e leituras) e, no
  * Inventor, se o tempo está à vista.
  */
-type Guardado = { q: number; puladas: number[]; tempo?: boolean } & Partial<MedidasDoSimulado>
+type Guardado = {
+  q: number
+  puladas: number[]
+  tempo?: boolean
+  /** Arquiteto: a segunda volta começou. */
+  volta?: 2
+  /** Arquiteto: o tempo de cada trecho (ms) no fim da primeira volta; null = ainda não acabou. */
+  trechos?: (number | null)[]
+} & Partial<MedidasDoSimulado>
+type NoAparelho = Pick<Guardado, 'q' | 'puladas' | 'tempo' | 'volta' | 'trechos'>
 const chaveDoAparelho = (faixa: FaixaDoSimulado, attemptId: string) =>
   `sz-simulado-${faixa}:${attemptId}`
 const numeros = (valor: unknown) =>
@@ -133,6 +160,14 @@ function lerDoAparelho(chave: string): Guardado | null {
       q: valor.q,
       puladas: valor.puladas.filter((n) => typeof n === 'number'),
       ...(valor.tempo === true ? { tempo: true } : {}),
+      ...(valor.volta === 2 ? { volta: 2 as const } : {}),
+      ...(Array.isArray(valor.trechos)
+        ? {
+            trechos: valor.trechos.map((n) =>
+              typeof n === 'number' && Number.isFinite(n) && n >= 0 ? n : null,
+            ),
+          }
+        : {}),
       ...(ms ? { ms } : {}),
       ...(leituras ? { leituras } : {}),
     }
@@ -160,11 +195,7 @@ function medidasDePartida(
 }
 const agoraDoAparelho = () => globalThis.performance?.now() ?? Date.now()
 /** Grava a questão e as puladas de agora com o acumulado do medidor (fecha a conta até aqui). */
-function guardarMedidas(
-  chave: string,
-  base: Pick<Guardado, 'q' | 'puladas' | 'tempo'> | null,
-  medidor: MedidorDoSimulado,
-) {
+function guardarMedidas(chave: string, base: NoAparelho | null, medidor: MedidorDoSimulado) {
   if (base) guardarNoAparelho(chave, { ...base, ...medidor.medidas() })
 }
 function guardarNoAparelho(chave: string, valor: Guardado | null) {
@@ -241,6 +272,9 @@ export function useSimulado({
   comBandeira,
   comConferi = false,
   comRelogio = false,
+  comMetodo = false,
+  comRiscar = false,
+  duasVoltas,
 }: PropsDoSimulado &
   Readonly<{
     simulado: Simulado
@@ -252,6 +286,12 @@ export function useSimulado({
     comConferi?: boolean
     /** Inventor: o relógio escondido que a criança pode mostrar (`support.clockShown`). */
     comRelogio?: boolean
+    /** Arquiteto: o "conferi" diz como (`support.checkMethod`); pede `comConferi`. */
+    comMetodo?: boolean
+    /** Arquiteto: riscar alternativas (`support.struck`, a lista inteira). */
+    comRiscar?: boolean
+    /** Arquiteto: a estratégia de agora é a de duas voltas? (lida a cada fim de volta). */
+    duasVoltas?: () => boolean
   }>) {
   const attemptId = initial.attempt.id
   const chave = chaveDoAparelho(faixa, attemptId)
@@ -274,6 +314,22 @@ export function useSimulado({
     comConferi ? conferidasGuardadas(simulado, initial) : simulado.questoes.map(() => false),
   )
   const conferidasRef = useRef(conferidas)
+  const [metodos, setMetodos] = useState(() =>
+    comMetodo ? metodosGuardados(simulado, initial) : simulado.questoes.map(() => null),
+  )
+  const metodosRef = useRef<(ActivityCheckMethod | null)[]>(metodos)
+  const [riscadas, setRiscadas] = useState(() =>
+    comRiscar ? riscadasGuardadas(simulado, initial) : simulado.questoes.map(() => []),
+  )
+  const riscadasRef = useRef<string[][]>(riscadas)
+  const [volta, setVolta] = useState<1 | 2>(() =>
+    !provaEncerrada(initial) && lerDoAparelho(chave)?.volta === 2 ? 2 : 1,
+  )
+  /** O tempo de cada trecho no fim da primeira volta (ms), para a pausa e o resultado. */
+  const [tempoDosTrechos, setTempoDosTrechos] = useState<(number | null)[]>(() => {
+    const guardados = provaEncerrada(initial) ? undefined : lerDoAparelho(chave)?.trechos
+    return simulado.trechos.map((_, t) => guardados?.[t] ?? null)
+  })
   const [explicacoes, setExplicacoes] = useState(() => explicacoesGuardadas(simulado, initial))
   const explicacoesRef = useRef(explicacoes)
   const [tempoAVista, setTempoAVista] = useState(
@@ -309,7 +365,7 @@ export function useSimulado({
     ),
   )
   /** A questão e as puladas como foram gravadas por último (null antes da primeira questão). */
-  const noAparelho = useRef<Pick<Guardado, 'q' | 'puladas' | 'tempo'> | null>(null)
+  const noAparelho = useRef<NoAparelho | null>(null)
   const pediuTreinos = useRef(false)
   const montado = useRef(true)
 
@@ -323,9 +379,15 @@ export function useSimulado({
   // A questão, as puladas e o acumulado ficam no aparelho para voltar outro dia no mesmo lugar.
   useEffect(() => {
     if (encerrada || tela === 'inicio') return
-    noAparelho.current = { q, puladas: [...puladas], ...(tempoAVista ? { tempo: true } : {}) }
+    noAparelho.current = {
+      q,
+      puladas: [...puladas],
+      ...(tempoAVista ? { tempo: true } : {}),
+      ...(volta === 2 ? { volta: 2 as const } : {}),
+      ...(tempoDosTrechos.some((n) => n !== null) ? { trechos: [...tempoDosTrechos] } : {}),
+    }
     guardarMedidas(chave, noAparelho.current, medidor)
-  }, [chave, encerrada, tela, q, puladas, medidor, tempoAVista])
+  }, [chave, encerrada, tela, q, puladas, medidor, tempoAVista, volta, tempoDosTrechos])
 
   // O tempo da questão: só com a TELA DA QUESTÃO aberta e a página visível. Pausa, as questões,
   // resultado e correção não contam; esconder a página fecha a conta (e grava o acumulado).
@@ -371,11 +433,18 @@ export function useSimulado({
   )
 
   // ── Servidor ──
-  /** As marcas de agora (bandeirinha, "conferi", relógio visto), só as que a casca guarda. */
+  const riscaEm = (index: number) => comRiscar && simulado.questoes[index]?.tipo === 'escolha'
+  /**
+   * As marcas de agora (bandeirinha, "conferi", relógio visto; no Arquiteto, o método e as
+   * riscadas), só as que a casca guarda.
+   */
   function marcasDe(index: number) {
+    const metodo = comMetodo ? metodosRef.current[index] : null
     return {
       ...(comBandeira ? { flagged: marcadasRef.current[index] === true } : {}),
       ...(comConferi ? { checked: conferidasRef.current[index] === true } : {}),
+      ...(metodo ? { checkMethod: metodo } : {}),
+      ...(riscaEm(index) ? { struck: [...(riscadasRef.current[index] ?? [])] } : {}),
       ...(comRelogio ? { clockShown: relogioVisto.current[index] === true } : {}),
     }
   }
@@ -386,9 +455,17 @@ export function useSimulado({
   }
   /** As marcas que o servidor tem são as de agora? (sem marcas, sempre). */
   function bandeiraEmDia(index: number, support: ActivityInteractionSupport | undefined) {
+    const metodo = metodosRef.current[index] ?? null
+    const riscadasAqui = riscadasRef.current[index] ?? []
+    const noServidor = support?.struck ?? []
     return (
       (!comBandeira || (support?.flagged ?? false) === (marcadasRef.current[index] === true)) &&
       (!comConferi || (support?.checked ?? false) === (conferidasRef.current[index] === true)) &&
+      // O servidor não apaga o método (vale o mais novo): sem método, basta o "conferi" desligado.
+      (!comMetodo || metodo === null || support?.checkMethod === metodo) &&
+      (!riscaEm(index) ||
+        (noServidor.length === riscadasAqui.length &&
+          riscadasAqui.every((id) => noServidor.includes(id)))) &&
       (!comRelogio || !relogioVisto.current[index] || support?.clockShown === true)
     )
   }
@@ -543,13 +620,28 @@ export function useSimulado({
     setConfirmar(false)
     setFala(falas.questao(i))
   }
-  /** Muda as marcas de uma questão (o "conferi" e a bandeirinha/"vou verificar"). */
-  function mudarMarcas(index: number, marcas: { conferi?: boolean; verificar?: boolean }) {
+  /**
+   * Muda as marcas de uma questão (o "conferi" e a bandeirinha/"vou verificar"). No Arquiteto, o
+   * "conferi" é o método: desligar o "conferi" tira o método; ligar pede o método.
+   */
+  function mudarMarcas(
+    index: number,
+    marcas: { conferi?: boolean; verificar?: boolean; metodo?: ActivityCheckMethod },
+  ) {
     if (marcas.conferi !== undefined && conferidasRef.current[index] !== marcas.conferi) {
       const proximas = [...conferidasRef.current]
       proximas[index] = marcas.conferi
       conferidasRef.current = proximas
       setConferidas(proximas)
+    }
+    if (comMetodo) {
+      const metodo = marcas.conferi === false ? null : (marcas.metodo ?? undefined)
+      if (metodo !== undefined && metodosRef.current[index] !== metodo) {
+        const proximos = [...metodosRef.current]
+        proximos[index] = metodo
+        metodosRef.current = proximos
+        setMetodos(proximos)
+      }
     }
     if (marcas.verificar !== undefined && marcadasRef.current[index] !== marcas.verificar) {
       const proximas = [...marcadasRef.current]
@@ -637,6 +729,62 @@ export function useSimulado({
     if (falas.confianca) setFala(falas.confianca(ligar ? marca : null))
     guardar(q)
   }
+  /**
+   * Como conferiu a questão aberta (Arquiteto): só com resposta; tocar no método escolhido tira a
+   * marca; escolher um método tira o "vou verificar".
+   */
+  function marcarMetodo(metodo: ActivityCheckMethod) {
+    if (!respRef.current[q]) {
+      if (falas.semResposta) setFala(falas.semResposta)
+      return
+    }
+    const ligar = metodosRef.current[q] !== metodo
+    mudarMarcas(q, ligar ? { conferi: true, verificar: false, metodo } : { conferi: false })
+    if (falas.metodo) setFala(falas.metodo(ligar ? metodo : null))
+    guardar(q)
+  }
+  /** Risca ou desfaz o risco de uma alternativa da questão aberta (Arquiteto); nunca some. */
+  function riscar(choiceId: string) {
+    const lista = riscadasRef.current[q] ?? []
+    const riscada = !lista.includes(choiceId)
+    const proximas = [...riscadasRef.current]
+    proximas[q] = riscada ? [...lista, choiceId] : lista.filter((id) => id !== choiceId)
+    riscadasRef.current = proximas
+    setRiscadas(proximas)
+    const letra = simulado.questoes[q]?.alternativas.find((a) => a.id === choiceId)?.letra ?? ''
+    if (falas.riscou) setFala(falas.riscou(letra, riscada))
+    guardar(q)
+  }
+  /** As pendentes da segunda volta: sem resposta (inclusive as puladas) ou para verificar. */
+  function pendentes(): number[] {
+    return simulado.questoes.flatMap((_, i) =>
+      !respRef.current[i] || marcadasRef.current[i] ? [i] : [],
+    )
+  }
+  /** A segunda volta (Arquiteto): só as pendentes, na ordem da prova. */
+  function segundaVolta() {
+    setVolta(2)
+    const primeira = pendentes()[0]
+    if (primeira === undefined) {
+      setTela('revisar')
+      setConfirmar(false)
+      setFala(falas.fimDaSegundaVolta ?? falas.todas(total))
+      return
+    }
+    irQuestao(primeira)
+  }
+  /** Guarda o tempo do trecho que termina nesta questão, na primeira volta (uma vez). */
+  function fecharTrecho(index: number) {
+    if (!duasVoltas || volta !== 1) return
+    const t = simulado.trechos.findIndex((trecho) => trecho.fim === index)
+    if (t < 0 || tempoDosTrechos[t] !== null) return
+    const trecho = simulado.trechos[t] as { inicio: number; fim: number }
+    const ms = medidor.medidas().ms
+    let soma = 0
+    for (let i = trecho.inicio; i <= trecho.fim; i++) soma += ms[i] ?? 0
+    setTempoDosTrechos((antes) => antes.map((n, k) => (k === t ? Math.round(soma) : n)))
+  }
+
   /** Mostra ou esconde o tempo (Inventor); a escolha fica no aparelho. */
   function alternarTempo() {
     const ligar = !tempoAVista
@@ -652,6 +800,16 @@ export function useSimulado({
       )
     return medidor.medidas().ms.reduce((s, n) => s + n, 0)
   }
+  /** O tempo de cada questão na tela, em ms (depois de entregar, o que o servidor guardou). */
+  function tempoDasQuestoesMs(): number[] {
+    if (encerrada)
+      return simulado.questoes.map(
+        (questao) =>
+          (encerrada.interactions?.find((i) => i.stepId === questao.stepId)?.support
+            ?.activeSeconds ?? 0) * 1000,
+      )
+    return [...medidor.medidas().ms]
+  }
   /** Liga e desliga a bandeirinha da questão aberta (vai ao servidor com a resposta de agora). */
   function marcar() {
     const proximas = [...marcadasRef.current]
@@ -662,7 +820,26 @@ export function useSimulado({
     guardar(q)
   }
   function avancar(falaExtra?: string) {
+    if (volta === 2) {
+      const proxima = pendentes().find((i) => i > q)
+      if (proxima !== undefined) {
+        irQuestao(proxima)
+        if (falaExtra) setFala(falaExtra)
+        return
+      }
+      setTela('revisar')
+      setConfirmar(false)
+      setFala(falas.fimDaSegundaVolta ?? falas.todas(total))
+      return
+    }
+    fecharTrecho(q)
     if (q >= ultima) {
+      if (duasVoltas?.() && pendentes().length) {
+        setTela('volta')
+        setConfirmar(false)
+        setFala(falas.primeiraVolta ?? falas.todas(total))
+        return
+      }
       setTela('revisar')
       setConfirmar(false)
       setFala(falaExtra ?? falas.todas(total))
@@ -730,6 +907,10 @@ export function useSimulado({
     resp,
     marcadas,
     conferidas,
+    metodos,
+    riscadas,
+    volta,
+    tempoDosTrechos,
     explicacoes,
     tempoAVista,
     /** O relógio esteve à vista com alguma questão na tela (o resultado mostra o tempo). */
@@ -755,8 +936,13 @@ export function useSimulado({
     explicar,
     naFila,
     marcarConfianca,
+    marcarMetodo,
+    riscar,
+    pendentes,
+    segundaVolta,
     alternarTempo,
     tempoDeProvaMs,
+    tempoDasQuestoesMs,
     marcar,
     avancar,
     pular,

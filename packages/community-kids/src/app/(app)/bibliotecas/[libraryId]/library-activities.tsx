@@ -53,7 +53,7 @@ export function LibraryActivities({
   subjectKey: string
   /** As avaliações da biblioteca: embaixo do mapa ou antes da lista. */
   avaliacoes?: ReactNode
-  /** O mapa do Básico do Construtor e do Inventor abre direto neste jogo (`?jogo=NN`, o Treinar do simulado). */
+  /** O mapa do Básico do Construtor, do Inventor e do Arquiteto abre direto neste jogo (`?jogo=NN`, o Treinar do simulado). */
   jogo?: number | null
 }) {
   const load = useCallback(

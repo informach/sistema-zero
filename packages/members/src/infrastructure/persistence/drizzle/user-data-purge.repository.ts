@@ -26,6 +26,7 @@ import { lockPensaAccount, releasePensaReservation } from './pensa-reservations'
 import {
   accountDeletionFences,
   activityAssessmentGrades,
+  activityAssessmentPlans,
   activityGuardianDemoRevisions,
   activityGuardianDemos,
   adultCourseHomeIdeas,
@@ -484,6 +485,10 @@ export class DrizzleUserDataPurgeRepository
             eq(activityAssessmentGrades.gradedBy, accountId),
           ),
         )
+      // O plano da prova do Arquiteto das crianças da conta (a FK também o levaria com a tentativa).
+      await tx
+        .delete(activityAssessmentPlans)
+        .where(inArray(activityAssessmentPlans.profileId, userIds))
       // Quem baixou cada material (Saúde do curso, Lote 11 da melhoria do admin).
       await tx
         .delete(lessonMaterialDownloads)

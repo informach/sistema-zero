@@ -1,0 +1,54 @@
+[
+  {
+    "id": "avaliacao-obmep-2-fase-1",
+    "faixa": "arquiteto",
+    "versaoDoConteudo": 2,
+    "arquivos": ["obmep-2-fase-1.v2.json"],
+    "substitui": ["obmep-2-fase-1.json"],
+    "atividades": [
+      {
+        "namespace": "sistemazero.matematica.olimpica",
+        "key": "exam.mo.obmep-2-fase-1"
+      }
+    ]
+  },
+  {
+    "id": "avaliacao-obmep-2-fase-2",
+    "faixa": "arquiteto",
+    "versaoDoConteudo": 2,
+    "arquivos": ["obmep-2-fase-2.v2.json"],
+    "substitui": ["obmep-2-fase-2.json"],
+    "atividades": [
+      {
+        "namespace": "sistemazero.matematica.olimpica",
+        "key": "exam.mo.obmep-2-fase-2"
+      }
+    ]
+  },
+  {
+    "id": "avaliacao-canguru-b",
+    "faixa": "arquiteto",
+    "versaoDoConteudo": 2,
+    "arquivos": ["canguru-b.v2.json"],
+    "substitui": ["canguru-b.json"],
+    "atividades": [
+      {
+        "namespace": "sistemazero.matematica.olimpica",
+        "key": "exam.mo.canguru-b"
+      }
+    ]
+  },
+  {
+    "id": "avaliacao-canguru-c",
+    "faixa": "arquiteto",
+    "versaoDoConteudo": 2,
+    "arquivos": ["canguru-c.v2.json"],
+    "substitui": ["canguru-c.json"],
+    "atividades": [
+      {
+        "namespace": "sistemazero.matematica.olimpica",
+        "key": "exam.mo.canguru-c"
+      }
+    ]
+  }
+]

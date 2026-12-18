@@ -1,5 +1,12 @@
 import { z } from 'zod'
 import {
+  type ActivityAlternatePath,
+  ActivityAlternatePathSchema,
+  type ActivityComparison,
+  ActivityComparisonSchema,
+  ActivityErrorKindSchema,
+  type ActivityVariation,
+  ActivityVariationSchema,
   LearnerActivityInteractionSchema,
   toLearnerActivityInteraction,
 } from '../activity-interactions'
@@ -178,6 +185,32 @@ export const ActivityAssessmentReviewSchema = z
         /** A questão explicada (justificativa): um jeito de resolver e a rubrica do adulto. */
         sampleResponse: z.string().trim().min(1).max(4_000).optional(),
         rubric: z.array(z.string().trim().min(1).max(1_600)).min(1).max(6).readonly().optional(),
+        /** Arquiteto: o porquê de cada errada (para "Por que as outras não") e o tipo do engano. */
+        feedbackByChoiceId: z
+          .record(z.string().regex(/^[a-z][a-z0-9_-]{0,59}$/), z.string().trim().min(1).max(4_000))
+          .readonly()
+          .optional(),
+        errorKindByChoiceId: z
+          .record(z.string().regex(/^[a-z][a-z0-9_-]{0,59}$/), ActivityErrorKindSchema)
+          .readonly()
+          .optional(),
+        /** Arquiteto: os erros típicos da questão de número, com o tipo do engano. */
+        misreads: z
+          .array(
+            z
+              .strictObject({
+                value: z.number().finite(),
+                feedback: z.string().trim().min(1).max(4_000),
+                kind: ActivityErrorKindSchema.optional(),
+              })
+              .readonly(),
+          )
+          .max(6)
+          .readonly()
+          .optional(),
+        alternatePath: ActivityAlternatePathSchema.optional(),
+        variation: ActivityVariationSchema.optional(),
+        comparison: ActivityComparisonSchema.optional(),
       })
       .readonly(),
   )
@@ -198,6 +231,15 @@ export function toActivityAssessmentReview(
       if (item.workspace.kind !== 'interactive') return []
       const interaction = item.workspace.interaction
       const skillKey = item.learning?.skillKey ?? null
+      const extras = (solution: {
+        alternatePath?: ActivityAlternatePath
+        variation?: ActivityVariation
+        comparison?: ActivityComparison
+      }) => ({
+        ...(solution.alternatePath ? { alternatePath: solution.alternatePath } : {}),
+        ...(solution.variation ? { variation: solution.variation } : {}),
+        ...(solution.comparison ? { comparison: solution.comparison } : {}),
+      })
       if (interaction.kind === 'choice')
         return [
           {
@@ -205,6 +247,13 @@ export function toActivityAssessmentReview(
             answerId: interaction.solution.answerId,
             explanation: interaction.solution.explanation,
             skillKey,
+            ...(interaction.solution.errorKindByChoiceId
+              ? {
+                  feedbackByChoiceId: interaction.solution.feedbackByChoiceId,
+                  errorKindByChoiceId: interaction.solution.errorKindByChoiceId,
+                }
+              : {}),
+            ...extras(interaction.solution),
           },
         ]
       if (interaction.kind === 'numeric') {
@@ -219,6 +268,10 @@ export function toActivityAssessmentReview(
             answerText: unit ? `${value} ${unit}` : value,
             explanation: interaction.solution.explanation,
             skillKey,
+            ...(interaction.solution.misreads.some((misread) => misread.kind)
+              ? { misreads: interaction.solution.misreads }
+              : {}),
+            ...extras(interaction.solution),
           },
         ]
       }
@@ -233,6 +286,7 @@ export function toActivityAssessmentReview(
               ? { sampleResponse: interaction.solution.sampleResponse }
               : {}),
             rubric: interaction.solution.rubric,
+            ...extras(interaction.solution),
           },
         ]
       return []

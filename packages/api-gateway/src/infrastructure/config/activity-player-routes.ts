@@ -77,6 +77,13 @@ export function activityPlayerGatewayRoutes(transforms: Route['transforms']): Ro
     read('members-activity-attempts-list', '/members/activity-attempts'),
     write('members-activity-attempts-start', '/members/activity-attempts', 20, COMMAND_BYTES),
     read('members-activity-attempt', '/members/activity-attempts/:attemptId', 240),
+    // O plano da prova do Arquiteto (a estratégia, a meta e mostrar o processo ao responsável). A
+    // gravação vai pela ação `assessment-plan` da rota de ações; a leitura, aqui (o suporte lê).
+    read(
+      'members-activity-attempt-assessment-plan',
+      '/members/activity-attempts/:attemptId/assessment-plan',
+      120,
+    ),
     write(
       'members-activity-attempt-interactions',
       '/members/activity-attempts/:attemptId/interactions',

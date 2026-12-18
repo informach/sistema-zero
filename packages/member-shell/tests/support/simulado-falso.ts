@@ -22,7 +22,7 @@ import { materializeActivityManifestContent } from '@sistemazero/core/activity-m
 import { ActivityRequestError } from '../../src/components/activity-library/activity-player-api'
 
 /**
- * O simulado (Explorador, Construtor e Inventor) em memória, com as regras do Members para a prova (modo avaliação):
+ * O simulado (Explorador, Construtor, Inventor e Arquiteto) em memória, com as regras do Members para a prova (modo avaliação):
  * salvar não tem resultado; entregar fica "pendente" sem retorno; encerrar exige todas
  * entregues e só então devolve o resultado, o porquê e o `assessmentReview`. Serve ao teste de
  * DOM do player e à prévia local do Kids (nada sai da máquina).
@@ -60,6 +60,18 @@ export const PROVAS_DO_INVENTOR = [
   'inventor/adaptado-canguru-b',
 ] as const
 
+const PASTA_DO_ARQUITETO = resolve(
+  import.meta.dir,
+  '../../../../docs/aulas-interativas/arquiteto/matematica-olimpica/simulados/importacao',
+)
+/** As provas do Arquiteto, com o prefixo da faixa (`arquiteto/obmep-2-fase-1`). */
+export const PROVAS_DO_ARQUITETO = [
+  'arquiteto/obmep-2-fase-1',
+  'arquiteto/obmep-2-fase-2',
+  'arquiteto/canguru-b',
+  'arquiteto/canguru-c',
+] as const
+
 /**
  * O caminho do manifesto da versão 2 da prova (`importacao/<prova>.v2.json`), se existir. As do
  * Construtor vêm com o prefixo `construtor/`.
@@ -67,13 +79,21 @@ export const PROVAS_DO_INVENTOR = [
 export function manifestoDoSimulado(prova: string): string | null {
   const construtor = (PROVAS_DO_CONSTRUTOR as readonly string[]).includes(prova)
   const inventor = (PROVAS_DO_INVENTOR as readonly string[]).includes(prova)
-  if (!construtor && !inventor && !(PROVAS_DO_SIMULADO as readonly string[]).includes(prova))
+  const arquiteto = (PROVAS_DO_ARQUITETO as readonly string[]).includes(prova)
+  if (
+    !construtor &&
+    !inventor &&
+    !arquiteto &&
+    !(PROVAS_DO_SIMULADO as readonly string[]).includes(prova)
+  )
     return null
   const caminho = construtor
     ? resolve(PASTA_DO_CONSTRUTOR, `${prova.slice('construtor/'.length)}.v2.json`)
     : inventor
       ? resolve(PASTA_DO_INVENTOR, `${prova.slice('inventor/'.length)}.v2.json`)
-      : resolve(PASTA, `${prova}.v2.json`)
+      : arquiteto
+        ? resolve(PASTA_DO_ARQUITETO, `${prova.slice('arquiteto/'.length)}.v2.json`)
+        : resolve(PASTA, `${prova}.v2.json`)
   return existsSync(caminho) ? caminho : null
 }
 
@@ -370,6 +390,123 @@ export function simuladoDoInventorDeTeste(): ActivityPublicationContent {
   )
 }
 
+const TIPOS_DE_ENGANO = ['question', 'relation', 'cases', 'test'] as const
+
+/**
+ * Uma prova pequena do Arquiteto para os testes e a prévia (`arquiteto/exemplo`), enquanto as
+ * provas v2 do Arquiteto não existem: a mesma forma da do Inventor (nove passos em três trechos de
+ * três; a questão 4 em itens), na faixa Arquiteto e com o que a correção do Arquiteto traz: o tipo
+ * do engano de cada errada (e dos erros típicos do número), o segundo caminho, o "E se…?" e, no
+ * item c, as duas respostas para comparar. A questão 3 não tem o segundo caminho (a correção usa o
+ * "Em símbolos" da explicação, se houver). `titulo` troca o nome da prova (o Canguru desconta).
+ */
+export function simuladoDoArquitetoDeTeste(
+  opcoes: Readonly<{ titulo?: string }> = {},
+): ActivityPublicationContent {
+  const base = simuladoDoInventorDeTeste()
+  const variante = base.variants[0]
+  if (!variante) throw new Error('Prova sem variante.')
+  const outro = (n: number) => ({
+    label: n === 1 ? 'em símbolos' : 'pelo pior caso',
+    text: `O segundo caminho da questão ${n}.`,
+  })
+  const eSe = (n: number) => ({
+    prompt: `E se o número da questão ${n} dobrasse?`,
+    answer: `A resposta da questão ${n} também dobra.`,
+  })
+  const steps = variante.steps.map((step, i) => {
+    if (step.workspace.kind !== 'interactive') return step
+    const interaction = step.workspace.interaction
+    const n = i + 1
+    const doArquiteto =
+      interaction.kind === 'choice'
+        ? {
+            ...interaction,
+            solution: {
+              ...interaction.solution,
+              errorKindByChoiceId: Object.fromEntries(
+                ['a', 'b', 'c', 'd', 'e']
+                  .filter((id) => id !== interaction.solution.answerId)
+                  .map((id, k) => [id, TIPOS_DE_ENGANO[k % 4]]),
+              ),
+              ...(n === 3 ? {} : { alternatePath: outro(n) }),
+              variation: eSe(n),
+            },
+          }
+        : interaction.kind === 'numeric'
+          ? {
+              ...interaction,
+              solution: {
+                ...interaction.solution,
+                misreads: interaction.solution.misreads.map((m) => ({ ...m, kind: 'cases' })),
+                ...(step.title === 'Questão 2'
+                  ? { alternatePath: outro(n), variation: eSe(n) }
+                  : {}),
+              },
+            }
+          : interaction.kind === 'justification'
+            ? {
+                ...interaction,
+                solution: {
+                  ...interaction.solution,
+                  alternatePath: {
+                    label: 'em símbolos',
+                    text: 'n mesas têm 2 × n + 2 cadeiras: sempre par.',
+                  },
+                  variation: {
+                    prompt: 'E se cada mesa tivesse 3 cadeiras?',
+                    answer: 'Aí 35 pode dar: 3 × 11 + 2 = 35.',
+                  },
+                  comparison: {
+                    answers: [
+                      'Não. Fiz a lista: 34, 36, 38. O 35 ficou de fora.',
+                      'Não. Cada mesa põe 2 cadeiras e as pontas mais 2: sempre par. Conferi: 4 mesas, 10.',
+                    ],
+                    better: 1,
+                    why: 'A 2 cumpre os três critérios: responde, diz por que vale sempre e confere com um caso.',
+                  },
+                },
+              }
+            : interaction
+    return {
+      ...step,
+      workspace: { kind: 'interactive' as const, interaction: doArquiteto },
+      learning: step.learning
+        ? {
+            ...step.learning,
+            skillKey: step.learning.skillKey?.replace('inventor-aula-', 'arquiteto-aula-') ?? null,
+            problemFamilyKey: 'simulado-arquiteto:teste',
+          }
+        : step.learning,
+    }
+  })
+  const record = base.record
+    ? {
+        ...base.record,
+        ageBand: 'arquiteto' as const,
+        levels: { from: 8, to: 9 },
+        suggestedAges: { from: 13, to: 14 },
+        pedagogicalClassifications: base.record.pedagogicalClassifications?.map((c) => ({
+          ...c,
+          ageBand: 'arquiteto' as const,
+        })),
+      }
+    : base.record
+  return ActivityPublicationContentSchema.parse({
+    ...base,
+    record,
+    learning: base.learning
+      ? {
+          ...base.learning,
+          skillKeys: base.learning.skillKeys?.map((k) =>
+            k.replace('inventor-aula-', 'arquiteto-aula-'),
+          ),
+        }
+      : base.learning,
+    variants: [{ ...variante, title: opcoes.titulo ?? 'OBMEP 2 · teste', steps }],
+  })
+}
+
 type Resposta = {
   state: Extract<
     RecordActivityInteractionCommand['state'],
@@ -391,6 +528,9 @@ export type Chamada = Readonly<{
   /** A explicada: as chaves do desenho e da fala. */
   drawing?: string
   voice?: string
+  /** A explicada do Arquiteto: as três partes e a nota que a criança se deu. */
+  parts?: Readonly<{ claim: string; reason: string; check: string }>
+  selfGrade?: number
   operationId?: string
   support?: ActivityInteractionSupport
 }>
@@ -574,6 +714,12 @@ export function tentativaDoSimulado(
           : {}),
         ...(command.state.kind === 'justification' && command.state.voice
           ? { voice: command.state.voice.key }
+          : {}),
+        ...(command.state.kind === 'justification' && command.state.parts
+          ? { parts: command.state.parts }
+          : {}),
+        ...(command.state.kind === 'justification' && command.state.selfGrade !== undefined
+          ? { selfGrade: command.state.selfGrade }
           : {}),
         operationId: command.operationId,
         ...(command.support ? { support: command.support } : {}),

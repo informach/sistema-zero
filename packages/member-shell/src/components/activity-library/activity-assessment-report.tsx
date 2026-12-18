@@ -1,12 +1,13 @@
 'use client'
 
 import {
+  ACTIVITY_CHECK_METHOD_LABELS,
+  ACTIVITY_ERROR_KIND_LABELS,
   type ActivityAssessmentExplained,
   ActivityAssessmentGradeSchema,
   type ActivityAssessmentQuestion,
   type ActivityAssessmentReport,
   ASSESSMENT_TIMING_NOTE,
-  CANGURU_SCORING,
   EXPLORADOR_SIMULADO_REPORT_NOTE,
   OBMEP_ITEM_GRADES,
 } from '@sistemazero/core/activity-learning'
@@ -257,6 +258,12 @@ function ExplainedAnswer({
           </ul>
         </div>
       ) : null}
+      {typeof explained.selfGrade === 'number' ? (
+        <p className="text-sm">
+          A nota que se deu, depois de revisar com os critérios:{' '}
+          <strong>{explained.selfGrade}</strong>. Onde vocês discordarem, vale conversar.
+        </p>
+      ) : null}
       {explained.gradable && grading ? (
         <GradeButtons explained={explained} grade={question.grade} grading={grading} />
       ) : question.grade !== null ? (
@@ -284,7 +291,10 @@ export function ActivityAssessmentReportView({
   const explained = report.questions.flatMap((question) =>
     question.explained ? [{ question, explained: question.explained }] : [],
   )
-  const inventor = report.checkedQuestions !== null || report.clockShownQuestions !== null
+  const arquiteto = report.processShared !== undefined && report.processShared !== null
+  const processo = arquiteto && report.processShared === true
+  const inventor =
+    !arquiteto && (report.checkedQuestions !== null || report.clockShownQuestions !== null)
   // Prova feita antes da medição: sem o quadro do tempo nem as colunas (seriam só traços).
   const measured =
     report.readQuestions !== null ||
@@ -313,7 +323,7 @@ export function ActivityAssessmentReportView({
               {decimal(report.canguru.points)} de {decimal(report.canguru.maximum)}
             </dd>
             <dd className="text-sm text-muted-foreground">
-              Começa com {CANGURU_SCORING.base} pontos. A questão certa soma os pontos dela (3, 4 ou
+              Começa com {report.canguru.base} pontos. A questão certa soma os pontos dela (3, 4 ou
               5), cada erro tira um quarto desses pontos e a questão em branco não soma nem tira.
             </dd>
           </div>
@@ -359,6 +369,61 @@ export function ActivityAssessmentReportView({
           ) : null}
         </section>
       ) : null}
+      {arquiteto ? (
+        <section aria-label="O plano e a prova" className="flex flex-col gap-1">
+          <h5 className="font-semibold">O plano e a prova</h5>
+          {report.plan ? (
+            <p className="text-sm">
+              {report.plan.strategy === 'two_passes'
+                ? 'Fez em duas voltas: primeiro as que sabia, depois as que ficaram'
+                : 'Fez na ordem, uma de cada vez'}
+              , com a meta de {report.plan.goalMinutes} min por trecho.
+            </p>
+          ) : null}
+          {report.errorKinds?.length ? (
+            <>
+              <p className="text-sm">O que os enganos indicam:</p>
+              <ul className="list-disc pl-5 text-sm">
+                {report.errorKinds.map((entry) => (
+                  <li key={entry.kind}>
+                    {ACTIVITY_ERROR_KIND_LABELS[entry.kind]}: {entry.questions}
+                  </li>
+                ))}
+              </ul>
+            </>
+          ) : report.errorKinds ? (
+            <p className="text-sm">Nenhum engano nas questões respondidas.</p>
+          ) : null}
+          {processo ? (
+            <>
+              {report.checkMethods?.map((entry) => (
+                <p key={entry.method} className="text-sm">
+                  {ACTIVITY_CHECK_METHOD_LABELS[entry.method]} em {entry.questions}: acertou{' '}
+                  {entry.correct}.
+                </p>
+              ))}
+              {report.markedQuestions !== null ? (
+                <p className="text-sm">
+                  Ficou de verificar {report.markedQuestions}: acertou {report.markedCorrect ?? 0}{' '}
+                  delas.
+                </p>
+              ) : null}
+              {typeof report.struckCorrectQuestions === 'number' ? (
+                <p className="text-sm">
+                  {report.struckCorrectQuestions === 0
+                    ? 'Não riscou a alternativa certa em nenhuma questão.'
+                    : `Riscou a alternativa certa em ${report.struckCorrectQuestions}: vale rever o critério que usou para descartar.`}
+                </p>
+              ) : null}
+            </>
+          ) : (
+            <p className="text-sm text-muted-foreground">
+              Como conferiu cada resposta e o que riscou ficam com a pessoa, até ela escolher
+              mostrar.
+            </p>
+          )}
+        </section>
+      ) : null}
       {measured ? (
         <section aria-label="Tempo por trecho" className="flex flex-col gap-1">
           <h5 className="font-semibold">Tempo por trecho</h5>
@@ -372,6 +437,7 @@ export function ActivityAssessmentReportView({
                 ) : (
                   aboutDuration(section.activeSeconds)
                 )}
+                {report.plan ? ` (meta ${report.plan.goalMinutes} min)` : ''}
               </span>
             ))}
           </p>
@@ -413,6 +479,11 @@ export function ActivityAssessmentReportView({
               <th scope="col" className="p-2">
                 O erro indica
               </th>
+              {processo ? (
+                <th scope="col" className="p-2">
+                  Conferiu por
+                </th>
+              ) : null}
               {measured ? (
                 <>
                   <th scope="col" className="p-2">
@@ -439,7 +510,7 @@ export function ActivityAssessmentReportView({
                       · aula {two(question.lesson)}
                     </span>
                   ) : null}
-                  {question.flagged ? (
+                  {question.flagged && !arquiteto ? (
                     <span className="text-muted-foreground"> · marcada para revisar</span>
                   ) : null}
                 </td>
@@ -453,7 +524,26 @@ export function ActivityAssessmentReportView({
                 <td className="p-2">
                   <Mark question={question} />
                 </td>
-                <td className="p-2 text-muted-foreground">{question.errorHint ?? ''}</td>
+                <td className="p-2 text-muted-foreground">
+                  {question.errorKind ? (
+                    <strong className="text-foreground">
+                      {ACTIVITY_ERROR_KIND_LABELS[question.errorKind]}.{' '}
+                    </strong>
+                  ) : null}
+                  {question.errorHint ?? ''}
+                </td>
+                {processo ? (
+                  <td className="p-2">
+                    {question.checkMethod
+                      ? ACTIVITY_CHECK_METHOD_LABELS[question.checkMethod]
+                      : question.flagged
+                        ? 'ficou de verificar'
+                        : ''}
+                    {question.struckCorrect ? (
+                      <span className="block text-xs text-muted-foreground">riscou a certa</span>
+                    ) : null}
+                  </td>
+                ) : null}
                 {measured ? (
                   <>
                     <td className="whitespace-nowrap p-2">
@@ -506,9 +596,9 @@ export function ActivityAssessmentReportView({
               </p>
               <ul className="flex flex-col gap-2">
                 {report.practice.map((item) => (
-                  <li key={item.lesson} className="text-sm">
+                  <li key={item.game ?? item.lesson} className="text-sm">
                     <strong>
-                      Jogo {two(item.lesson)} · {item.title}
+                      Jogo {two(item.game ?? item.lesson)} · {item.title}
                       {item.skill ? ` (${lowerFirst(item.skill)})` : ''}:
                     </strong>{' '}
                     {item.home}
