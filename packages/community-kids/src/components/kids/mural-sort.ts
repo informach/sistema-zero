@@ -3,14 +3,14 @@ import type { HubThreadSort } from '@/lib/types'
 
 /**
  * Os filtros do Mural (telas-modelo de 11/09/2026), cada um uma ORDEM de verdade no
- * hub: "Todos os jogos" é a de sempre (fixados primeiro, depois atividade), "Mais
- * jogados" ordena pelas jogadas do link público e "Novidades" pela publicação. O
- * "Da minha turma" da imagem ficou de fora: não existe turma no sistema.
+ * hub: "Atividade" é a de sempre (fixados primeiro, depois atividade), "Mais
+ * jogados" ordena pelas jogadas do link público e "Novidades" pela publicação. A
+ * autoria é um filtro separado, aplicável em qualquer uma das três ordens.
  */
 export type MuralSort = 'activity' | HubThreadSort | 'turma'
 
 export const MURAL_SORTS: readonly { value: MuralSort; label: string }[] = [
-  { value: 'activity', label: 'Todos os jogos' },
+  { value: 'activity', label: 'Atividade' },
   { value: 'plays', label: 'Mais jogados' },
   { value: 'recent', label: 'Novidades' },
 ]
@@ -28,7 +28,7 @@ export function sortQuery(sort: MuralSort, join: '?' | '&'): string {
 
 /**
  * Os filtros do Mural no Arquiteto com turma (prancha C1): "Minha turma" primeiro (a tela começa
- * nela) e "Toda a faixa" no lugar de "Todos os jogos". Sem turma, os de sempre.
+ * nela) e "Toda a faixa" no lugar de "Atividade". Sem turma, os de sempre.
  */
 export function muralSortsFor(turma: boolean): readonly { value: MuralSort; label: string }[] {
   if (!turma) return MURAL_SORTS

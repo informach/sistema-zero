@@ -13,7 +13,7 @@ describe('filtros do Mural', () => {
   })
 
   test('são exatamente os três filtros de verdade, na ordem da tela-modelo', () => {
-    expect(MURAL_SORTS.map((s) => s.label)).toEqual(['Todos os jogos', 'Mais jogados', 'Novidades'])
+    expect(MURAL_SORTS.map((s) => s.label)).toEqual(['Atividade', 'Mais jogados', 'Novidades'])
   })
 
   test('no Construtor a lista pede junto o primeiro comentário de cada post', () => {
