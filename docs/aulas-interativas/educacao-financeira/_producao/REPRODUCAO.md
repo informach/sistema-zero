@@ -81,3 +81,9 @@ Depois do deploy de Members, Admin e Kids, selecione apenas `docs/aulas-interati
 O mesmo gerador do Básico também verifica o Intermediário. Execute os comandos acima e os testes de `activity-games-inventor-intermediario.test.ts`. As partes 01 e 02 continuam como fontes históricas. O catálogo seleciona apenas `docs/aulas-interativas/inventor/educacao-financeira/nativo/educacao-financeira-inventor-intermediario-jogos-03.biblioteca.json` para essa biblioteca.
 
 Em staging, confira o mesmo slug, as 46 chaves e as 138 rodadas na prévia do Admin antes da atualização autenticada. Depois da publicação, audite as 46 revisões vigentes. Teste as duas ofertas na feira, a decisão de segurança na segunda estrela da atividade 25 e a tabela mensal nas atividades 42 e 43. O palpite opcional nunca vale pontos. Somente as escolhas estruturadas vão para a tentativa. A anotação livre permanece na aba.
+
+### Avançado do Inventor
+
+O gerador do Inventor também reconstrói o Avançado. As partes 01 e 02 preservam as fontes das 46 atividades. O catálogo utiliza somente o manifesto de jogos 03. Confira as três estrelas por atividade, o caderno e o avaliador com os comandos de geração e verificação acima e com `bun test packages/core/tests/activity-games-inventor-avancado.test.ts packages/community-kids/tests/inventor-financeira.test.ts`.
+
+Após o deploy em staging, selecione apenas `docs/aulas-interativas/inventor/educacao-financeira/nativo/educacao-financeira-inventor-avancado-jogos-03.biblioteca.json` para a prévia autenticada. Antes da publicação, compare o slug e as 46 chaves com a versão anterior. Depois, audite as revisões vigentes. No Kids, teste a cotação e o contrato na segunda estrela da atividade 30. Na 41, com R$ 570 antes do lazer, R$ 150 para lazer e R$ 160 para a meta, confira a sobra de R$ 260 na tela e na tabela. Compare com um depósito de R$ 420. Verifique a retomada, a narração e o acesso às avaliações.

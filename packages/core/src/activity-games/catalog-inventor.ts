@@ -1,17 +1,14 @@
 /** Só autoria e importação. Não exportar pelo módulo público dos jogos. */
-import {
-  inventorGames,
-  inventorIntermediateGames,
-  inventorIssue,
-  inventorSolution,
-} from './inventor-financas'
+
+import topKeys from './inventor-avancado-gabarito.json'
+import { inventorCollection, inventorIssue, inventorSolution } from './inventor-financas'
 import keys from './inventor-gabarito.json'
 import midKeys from './inventor-intermediario-gabarito.json'
 
-function catalogue(tier?: 'intermediario') {
-  const games = tier ? inventorIntermediateGames : inventorGames
+function catalogue(tier?: 'intermediario' | 'avancado') {
+  const games = inventorCollection(tier)
   return games.map((game, i) => {
-    const source = (tier ? midKeys : keys)[i]
+    const source = (tier === 'avancado' ? topKeys : tier ? midKeys : keys)[i]
     if (source?.rounds.length !== 3 || game.rounds.length !== 3)
       throw Error('Atividade incompleta.')
     return {
@@ -36,4 +33,5 @@ function catalogue(tier?: 'intermediario') {
   })
 }
 export const inventorCatalogue = catalogue()
+export const inventorAdvancedCatalogue = catalogue('avancado')
 export const inventorIntermediateCatalogue = catalogue('intermediario')

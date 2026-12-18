@@ -6,6 +6,7 @@ import {
   intermediateGames,
 } from '@sistemazero/core/activity-games/construtor-financas'
 import {
+  inventorAdvancedGames,
   inventorGames,
   inventorIntermediateGames,
   inventorTitle,
@@ -33,6 +34,9 @@ inventorIntermediateGames.forEach((g, i) => {
     tier: 'inventor-intermediario',
   })
 })
+inventorAdvancedGames.forEach((g, i) => {
+  titles.set(inventorTitle(g.title, 'avancado'), { game: i + 1, tier: 'inventor-avancado' })
+})
 export const financeNumber = (title: string) => titles.get(title)?.game
 export const financeTier = (title: string) => titles.get(title)?.tier
 export function financeLibrary(items: readonly { title: string }[]) {
@@ -50,7 +54,7 @@ export function financeGame(content: LearnerActivityContent) {
       (c.mechanic !== 'fin_inventor' && c.mechanic !== 'fin_construtor') ||
       (c.mechanic === 'fin_inventor'
         ? c.tier
-          ? 'inventor-intermediario'
+          ? `inventor-${c.tier}`
           : 'inventor'
         : (c.tier ?? 'basico')) !== financeTier(content.title) ||
       c.game !== game ||

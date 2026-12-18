@@ -1,0 +1,1428 @@
+[
+  {
+    "key": "olitef-inventor-avancado-autoral-dinheiro",
+    "source": "Para que existe dinheiro?",
+    "rounds": [
+      {
+        "mechanic": "fin_inventor",
+        "tier": "avancado",
+        "accepted": [[0, 2], [2, 1], [4, 0]],
+        "reason": -1,
+        "explanation": "O valor depende da soma. Dá para trocar a quantidade de notas sem perder dinheiro.",
+        "lesson": "O valor de uma carteira é a soma das notas e moedas que estão nela. Uma nota maior pode valer várias notas menores."
+      },
+      {
+        "mechanic": "fin_inventor",
+        "tier": "avancado",
+        "accepted": [[2, 2]],
+        "reason": 0,
+        "explanation": "O valor depende da soma. Dá para trocar a quantidade de notas sem perder dinheiro.",
+        "lesson": "Divida o valor da troca pelo valor de cada nota.",
+        "prediction": "Não"
+      },
+      {
+        "mechanic": "fin_inventor",
+        "tier": "avancado",
+        "accepted": [[1, 1, 0]],
+        "reason": 1,
+        "explanation": "Você usou evidências para justificar sua decisão.",
+        "lesson": "Perderia R$ 5. Some os valores de cada carteira. O número de notas sozinho engana."
+      }
+    ]
+  },
+  {
+    "key": "olitef-inventor-avancado-autoral-pagamentos",
+    "source": "Dinheiro, conta, Pix e instituições",
+    "rounds": [
+      {
+        "mechanic": "fin_inventor",
+        "tier": "avancado",
+        "accepted": [[0, 1, 2]],
+        "reason": -1,
+        "explanation": "As três pistas têm explicação.",
+        "lesson": "Separe a regra do produto da decisão de política monetária."
+      },
+      {
+        "mechanic": "fin_inventor",
+        "tier": "avancado",
+        "accepted": [[0, 1]],
+        "reason": 2,
+        "explanation": "Você diferenciou os dois casos.",
+        "lesson": "O banco define condições da oferta e deve informá-las ao cliente.",
+        "prediction": "Não"
+      },
+      {
+        "mechanic": "fin_inventor",
+        "tier": "avancado",
+        "accepted": [[1, 0, 1]],
+        "reason": 0,
+        "explanation": "Você usou evidências para justificar sua decisão.",
+        "lesson": "A oferta mudou. A meta pode ser a mesma. Separe a regra do produto da decisão de política monetária."
+      }
+    ]
+  },
+  {
+    "key": "olitef-inventor-avancado-autoral-necessidades",
+    "source": "O que importa nesta escolha?",
+    "rounds": [
+      {
+        "mechanic": "fin_inventor",
+        "tier": "avancado",
+        "accepted": [[1, 0]],
+        "reason": -1,
+        "explanation": "O valor do extra depende do uso que ele terá.",
+        "lesson": "Custo de oportunidade é o que deixamos de fazer ao escolher uma alternativa. Um extra hoje pode adiar uma meta."
+      },
+      {
+        "mechanic": "fin_inventor",
+        "tier": "avancado",
+        "accepted": [[2, 0]],
+        "reason": 1,
+        "explanation": "O valor do extra depende do uso que ele terá.",
+        "lesson": "Some o novo preço do estojo aos R$ 36 do kit.",
+        "prediction": "Não"
+      },
+      {
+        "mechanic": "fin_inventor",
+        "tier": "avancado",
+        "accepted": [[1, 0, 1]],
+        "reason": 2,
+        "explanation": "Você usou evidências para justificar sua decisão.",
+        "lesson": "O conjunto de R$ 44. Compare o custo de atender à necessidade inteira."
+      }
+    ]
+  },
+  {
+    "key": "olitef-inventor-avancado-autoral-orcamento",
+    "source": "Entradas, saídas e saldo",
+    "rounds": [
+      {
+        "mechanic": "fin_inventor",
+        "tier": "avancado",
+        "accepted": [[3]],
+        "reason": -1,
+        "explanation": "A reserva tinha destino. Só o saldo livre podia pagar o novo pedido.",
+        "lesson": "Saldo disponível é a parte que continua livre depois de separar o dinheiro dos compromissos assumidos."
+      },
+      {
+        "mechanic": "fin_inventor",
+        "tier": "avancado",
+        "accepted": [[1]],
+        "reason": 0,
+        "explanation": "A reserva tinha destino. Só o saldo livre podia pagar o novo pedido.",
+        "lesson": "Some o frete ao preço antes de comparar com o saldo livre.",
+        "prediction": "Não"
+      },
+      {
+        "mechanic": "fin_inventor",
+        "tier": "avancado",
+        "accepted": [[0, 1, 1]],
+        "reason": 1,
+        "explanation": "Você usou evidências para justificar sua decisão.",
+        "lesson": "R$ 5. Desconte os compromissos antes de assumir outro."
+      }
+    ]
+  },
+  {
+    "key": "olitef-inventor-avancado-autoral-precos",
+    "source": "Comparar o que realmente se compra",
+    "rounds": [
+      {
+        "mechanic": "fin_inventor",
+        "tier": "avancado",
+        "accepted": [[1, 0]],
+        "reason": -1,
+        "explanation": "O preço por unidade ajuda quando todas as unidades terão uso.",
+        "lesson": "Preço unitário é o custo de uma unidade. Para achar esse valor, divida o preço do pacote pela quantidade."
+      },
+      {
+        "mechanic": "fin_inventor",
+        "tier": "avancado",
+        "accepted": [[0, 1]],
+        "reason": 2,
+        "explanation": "O preço por unidade ajuda quando todas as unidades terão uso.",
+        "lesson": "Inclua o frete no valor do par antes de comparar.",
+        "prediction": "Sim"
+      },
+      {
+        "mechanic": "fin_inventor",
+        "tier": "avancado",
+        "accepted": [[1, 1, 0]],
+        "reason": 0,
+        "explanation": "Você usou evidências para justificar sua decisão.",
+        "lesson": "R$ 1. Compare o preço por unidade e o desembolso para a quantidade útil."
+      }
+    ]
+  },
+  {
+    "key": "olitef-inventor-avancado-autoral-metas",
+    "source": "Quanto falta e em quanto tempo?",
+    "rounds": [
+      {
+        "mechanic": "fin_inventor",
+        "tier": "avancado",
+        "accepted": [[5, 1]],
+        "reason": -1,
+        "explanation": "Aumentar o depósito encurta o prazo. Veja se ele cabe no orçamento.",
+        "lesson": "Aporte é o dinheiro acrescentado à meta. O prazo possível depende do que falta guardar e do tamanho de cada aporte."
+      },
+      {
+        "mechanic": "fin_inventor",
+        "tier": "avancado",
+        "accepted": [[4, 2]],
+        "reason": 1,
+        "explanation": "Aumentar o depósito encurta o prazo. Veja se ele cabe no orçamento.",
+        "lesson": "Retire da meta o que já existe e divida o restante por três.",
+        "prediction": "Não"
+      },
+      {
+        "mechanic": "fin_inventor",
+        "tier": "avancado",
+        "accepted": [[1, 1, 0]],
+        "reason": 2,
+        "explanation": "Você usou evidências para justificar sua decisão.",
+        "lesson": "Guardar R$ 25 por semana. Divida o que falta pelo número de depósitos possíveis."
+      }
+    ]
+  },
+  {
+    "key": "olitef-inventor-avancado-autoral-porcentagem",
+    "source": "Uma parte de qual total?",
+    "rounds": [
+      {
+        "mechanic": "fin_inventor",
+        "tier": "avancado",
+        "accepted": [[2, 2]],
+        "reason": -1,
+        "explanation": "Com uma coleção duas vezes maior, metade do percentual separa o mesmo número de peças.",
+        "lesson": "Porcentagem significa uma parte em cada cem. A quantidade correspondente depende do total usado como base."
+      },
+      {
+        "mechanic": "fin_inventor",
+        "tier": "avancado",
+        "accepted": [[2, 1]],
+        "reason": 0,
+        "explanation": "Com uma coleção duas vezes maior, metade do percentual separa o mesmo número de peças.",
+        "lesson": "Compare os totais que servem de base.",
+        "prediction": "Sim"
+      },
+      {
+        "mechanic": "fin_inventor",
+        "tier": "avancado",
+        "accepted": [[1, 0, 1]],
+        "reason": 1,
+        "explanation": "Você usou evidências para justificar sua decisão.",
+        "lesson": "Um quarto. Uma mesma porcentagem pode representar quantidades diferentes."
+      }
+    ]
+  },
+  {
+    "key": "olitef-inventor-avancado-autoral-descontos",
+    "source": "Desconto, aumento e nova base",
+    "rounds": [
+      {
+        "mechanic": "fin_inventor",
+        "tier": "avancado",
+        "accepted": [[4, 4]],
+        "reason": -1,
+        "explanation": "O desconto usa uma base maior. Compare os valores em reais de cada mudança.",
+        "lesson": "A base é o valor sobre o qual aplicamos a taxa. Depois de um reajuste, a próxima taxa pode usar outro valor."
+      },
+      {
+        "mechanic": "fin_inventor",
+        "tier": "avancado",
+        "accepted": [[5, 4]],
+        "reason": 2,
+        "explanation": "O desconto usa uma base maior. Compare os valores em reais de cada mudança.",
+        "lesson": "Calcule quanto vale 1% de cada preço.",
+        "prediction": "Não"
+      },
+      {
+        "mechanic": "fin_inventor",
+        "tier": "avancado",
+        "accepted": [[0, 1, 1]],
+        "reason": 0,
+        "explanation": "Você usou evidências para justificar sua decisão.",
+        "lesson": "R$ 100. O segundo percentual usa o preço já reajustado."
+      }
+    ]
+  },
+  {
+    "key": "olitef-inventor-avancado-autoral-juros-simples",
+    "source": "O valor inicial como referência",
+    "rounds": [
+      {
+        "mechanic": "fin_inventor",
+        "tier": "avancado",
+        "accepted": [[2, 2]],
+        "reason": -1,
+        "explanation": "Cada ganho usa a mesma base inicial.",
+        "lesson": "Capital é o valor inicial. Montante é o valor acumulado. Nos juros simples, a quantia de juros por período fica constante."
+      },
+      {
+        "mechanic": "fin_inventor",
+        "tier": "avancado",
+        "accepted": [[7, 3]],
+        "reason": 1,
+        "explanation": "Cada ganho usa a mesma base inicial.",
+        "lesson": "O quinto ganho ainda usa os R$ 200 iniciais.",
+        "prediction": "Não"
+      },
+      {
+        "mechanic": "fin_inventor",
+        "tier": "avancado",
+        "accepted": [[0, 1, 1]],
+        "reason": 2,
+        "explanation": "Você usou evidências para justificar sua decisão.",
+        "lesson": "R$ 140. Em juros simples cada ganho usa o capital inicial."
+      }
+    ]
+  },
+  {
+    "key": "olitef-inventor-avancado-autoral-juros-compostos",
+    "source": "Quando os juros entram na base",
+    "rounds": [
+      {
+        "mechanic": "fin_inventor",
+        "tier": "avancado",
+        "accepted": [[2, 2]],
+        "reason": -1,
+        "explanation": "O último ganho usa o saldo que já inclui os juros anteriores.",
+        "lesson": "Nos juros compostos, cada novo período usa o montante do período anterior, incluindo os juros que já entraram."
+      },
+      {
+        "mechanic": "fin_inventor",
+        "tier": "avancado",
+        "accepted": [[7, 3]],
+        "reason": 0,
+        "explanation": "O último ganho usa o saldo que já inclui os juros anteriores.",
+        "lesson": "Compare 10% do saldo anterior com o ganho do mês.",
+        "prediction": "Sim"
+      },
+      {
+        "mechanic": "fin_inventor",
+        "tier": "avancado",
+        "accepted": [[1, 1, 0]],
+        "reason": 1,
+        "explanation": "Você usou evidências para justificar sua decisão.",
+        "lesson": "O total cai para R$ 130. Nos compostos o ganho anterior passa a fazer parte da base."
+      }
+    ]
+  },
+  {
+    "key": "olitef-inventor-avancado-autoral-credito",
+    "source": "Uma parcela faz parte de um compromisso",
+    "rounds": [
+      {
+        "mechanic": "fin_inventor",
+        "tier": "avancado",
+        "accepted": [[3]],
+        "reason": -1,
+        "explanation": "Confira o saldo em cada data. Um pagamento futuro pode chegar tarde demais.",
+        "lesson": "Parcela é uma parte do pagamento. O vencimento é o último dia para pagar aquela parte sem atraso."
+      },
+      {
+        "mechanic": "fin_inventor",
+        "tier": "avancado",
+        "accepted": [[2]],
+        "reason": 2,
+        "explanation": "Confira o saldo em cada data. Um pagamento futuro pode chegar tarde demais.",
+        "lesson": "Compare o saldo disponível no dia do pagamento.",
+        "prediction": "Não"
+      },
+      {
+        "mechanic": "fin_inventor",
+        "tier": "avancado",
+        "accepted": [[1, 0, 1]],
+        "reason": 0,
+        "explanation": "Você usou evidências para justificar sua decisão.",
+        "lesson": "Adiar a compra. Confira o total e as datas de todos os pagamentos."
+      }
+    ]
+  },
+  {
+    "key": "olitef-inventor-avancado-autoral-inflacao",
+    "source": "O mesmo dinheiro compra a mesma coisa?",
+    "rounds": [
+      {
+        "mechanic": "fin_inventor",
+        "tier": "avancado",
+        "accepted": [[2, 1]],
+        "reason": -1,
+        "explanation": "Divida o saldo final pelo preço da cesta e compare com uma cesta inicial.",
+        "lesson": "Ganho real é a variação do poder de compra. Divida o fator de crescimento do saldo pelo fator de aumento dos preços."
+      },
+      {
+        "mechanic": "fin_inventor",
+        "tier": "avancado",
+        "accepted": [[2, 2]],
+        "reason": 1,
+        "explanation": "Divida o saldo final pelo preço da cesta e compare com uma cesta inicial.",
+        "lesson": "Divida o saldo pelo preço da cesta nos dois momentos.",
+        "prediction": "Não"
+      },
+      {
+        "mechanic": "fin_inventor",
+        "tier": "avancado",
+        "accepted": [[1, 0, 1]],
+        "reason": 2,
+        "explanation": "Você usou evidências para justificar sua decisão.",
+        "lesson": "Zero. Compare quantas cestas cabiam antes e depois. Divida 110 por 105 antes de arredondar."
+      }
+    ]
+  },
+  {
+    "key": "olitef-inventor-avancado-autoral-selic",
+    "source": "A taxa de referência e o Copom",
+    "rounds": [
+      {
+        "mechanic": "fin_inventor",
+        "tier": "avancado",
+        "accepted": [[0, 1, 2]],
+        "reason": -1,
+        "explanation": "As três pistas têm explicação.",
+        "lesson": "A Selic é referência. Preço e risco do crédito também importam."
+      },
+      {
+        "mechanic": "fin_inventor",
+        "tier": "avancado",
+        "accepted": [[1, 0]],
+        "reason": 0,
+        "explanation": "Você diferenciou os dois casos.",
+        "lesson": "Subtraia as duas taxas expressas no mesmo período.",
+        "prediction": "Não"
+      },
+      {
+        "mechanic": "fin_inventor",
+        "tier": "avancado",
+        "accepted": [[0, 1, 1]],
+        "reason": 1,
+        "explanation": "Você usou evidências para justificar sua decisão.",
+        "lesson": "A nova taxa do empréstimo é incerta. A Selic é referência. Preço e risco do crédito também importam."
+      }
+    ]
+  },
+  {
+    "key": "olitef-inventor-avancado-autoral-pib",
+    "source": "Produção não conta toda a história",
+    "rounds": [
+      {
+        "mechanic": "fin_inventor",
+        "tier": "avancado",
+        "accepted": [[10, 2]],
+        "reason": -1,
+        "explanation": "O valor pode mudar por causa dos preços, das quantidades ou dos dois.",
+        "lesson": "O valor da produção reúne preço e quantidade. Ao estudar o PIB, é preciso separar as mudanças de preços das mudanças no volume produzido."
+      },
+      {
+        "mechanic": "fin_inventor",
+        "tier": "avancado",
+        "accepted": [[12, 1]],
+        "reason": 2,
+        "explanation": "O valor pode mudar por causa dos preços, das quantidades ou dos dois.",
+        "lesson": "Confira qual dado continuou igual.",
+        "prediction": "Sim"
+      },
+      {
+        "mechanic": "fin_inventor",
+        "tier": "avancado",
+        "accepted": [[1, 1, 0]],
+        "reason": 0,
+        "explanation": "Você usou evidências para justificar sua decisão.",
+        "lesson": "A quantidade subiria 20%. Separe as mudanças de preço das mudanças de quantidade."
+      }
+    ]
+  },
+  {
+    "key": "olitef-inventor-avancado-autoral-poupar",
+    "source": "Guardar, investir e ter um objetivo",
+    "rounds": [
+      {
+        "mechanic": "fin_inventor",
+        "tier": "avancado",
+        "accepted": [[0, 1, 2]],
+        "reason": -1,
+        "explanation": "As três pistas têm explicação.",
+        "lesson": "A meta orienta quais prazos e riscos são aceitáveis."
+      },
+      {
+        "mechanic": "fin_inventor",
+        "tier": "avancado",
+        "accepted": [[1, 0]],
+        "reason": 1,
+        "explanation": "Você diferenciou os dois casos.",
+        "lesson": "Confira a data e o valor ao mesmo tempo.",
+        "prediction": "Não"
+      },
+      {
+        "mechanic": "fin_inventor",
+        "tier": "avancado",
+        "accepted": [[1, 1, 0]],
+        "reason": 2,
+        "explanation": "Você usou evidências para justificar sua decisão.",
+        "lesson": "Se o dinheiro fica disponível a tempo. A meta orienta quais prazos e riscos são aceitáveis."
+      }
+    ]
+  },
+  {
+    "key": "olitef-inventor-avancado-autoral-risco",
+    "source": "Risco, retorno, prazo e liquidez",
+    "rounds": [
+      {
+        "mechanic": "fin_inventor",
+        "tier": "avancado",
+        "accepted": [[0, 1, 2]],
+        "reason": -1,
+        "explanation": "As três pistas têm explicação.",
+        "lesson": "Perder na venda e sofrer falta de pagamento são riscos diferentes."
+      },
+      {
+        "mechanic": "fin_inventor",
+        "tier": "avancado",
+        "accepted": [[1, 0]],
+        "reason": 0,
+        "explanation": "Você diferenciou os dois casos.",
+        "lesson": "Pense no que impede a conversão em dinheiro hoje.",
+        "prediction": "Não"
+      },
+      {
+        "mechanic": "fin_inventor",
+        "tier": "avancado",
+        "accepted": [[1, 0, 1]],
+        "reason": 1,
+        "explanation": "Você usou evidências para justificar sua decisão.",
+        "lesson": "Elegibilidade e limites da cobertura. Perder na venda e sofrer falta de pagamento são riscos diferentes."
+      }
+    ]
+  },
+  {
+    "key": "olitef-inventor-avancado-autoral-renda-fixa",
+    "source": "O que fica combinado na renda fixa?",
+    "rounds": [
+      {
+        "mechanic": "fin_inventor",
+        "tier": "avancado",
+        "accepted": [[0, 1, 2]],
+        "reason": -1,
+        "explanation": "As três pistas têm explicação.",
+        "lesson": "A taxa contratada até o vencimento não fixa o preço de saída antecipada."
+      },
+      {
+        "mechanic": "fin_inventor",
+        "tier": "avancado",
+        "accepted": [[0, 1]],
+        "reason": 2,
+        "explanation": "Você diferenciou os dois casos.",
+        "lesson": "Compare o valor de saída com o de entrada.",
+        "prediction": "Não"
+      },
+      {
+        "mechanic": "fin_inventor",
+        "tier": "avancado",
+        "accepted": [[0, 1, 1]],
+        "reason": 0,
+        "explanation": "Você usou evidências para justificar sua decisão.",
+        "lesson": "O preço de venda hoje. A taxa contratada até o vencimento não fixa o preço de saída antecipada."
+      }
+    ]
+  },
+  {
+    "key": "olitef-inventor-avancado-autoral-indexadores",
+    "source": "CDI, IPCA e comparações de rendimento",
+    "rounds": [
+      {
+        "mechanic": "fin_inventor",
+        "tier": "avancado",
+        "accepted": [[4, 2]],
+        "reason": -1,
+        "explanation": "Esta é uma simulação de um período. A regra é conhecida, mas o CDI futuro pode mudar.",
+        "lesson": "CDI é uma referência ligada a negócios entre bancos. IPCA acompanha preços ao consumidor. Uma taxa pode depender de um desses indicadores."
+      },
+      {
+        "mechanic": "fin_inventor",
+        "tier": "avancado",
+        "accepted": [[3, 2]],
+        "reason": 1,
+        "explanation": "Esta é uma simulação de um período. A regra é conhecida, mas o CDI futuro pode mudar.",
+        "lesson": "A proporção é conhecida. O próximo CDI ainda não.",
+        "prediction": "Sim"
+      },
+      {
+        "mechanic": "fin_inventor",
+        "tier": "avancado",
+        "accepted": [[0, 1, 1]],
+        "reason": 2,
+        "explanation": "Você usou evidências para justificar sua decisão.",
+        "lesson": "8%. Uma proporção conhecida pode depender de uma referência que ainda vai variar."
+      }
+    ]
+  },
+  {
+    "key": "olitef-inventor-avancado-autoral-poupanca",
+    "source": "Poupar é uma ação; poupança é um produto",
+    "rounds": [
+      {
+        "mechanic": "fin_inventor",
+        "tier": "avancado",
+        "accepted": [[0, 1, 2]],
+        "reason": -1,
+        "explanation": "As três pistas têm explicação.",
+        "lesson": "Nos depósitos novos, até 8,5% ao ano inclusive, vale 70% da meta anual mensalizada, além da TR."
+      },
+      {
+        "mechanic": "fin_inventor",
+        "tier": "avancado",
+        "accepted": [[1, 0]],
+        "reason": 0,
+        "explanation": "Você diferenciou os dois casos.",
+        "lesson": "Calcule 70% da taxa de 8% antes de convertê-la para o mês.",
+        "prediction": "Sim"
+      },
+      {
+        "mechanic": "fin_inventor",
+        "tier": "avancado",
+        "accepted": [[1, 1, 0]],
+        "reason": 1,
+        "explanation": "Você usou evidências para justificar sua decisão.",
+        "lesson": "70% da meta anual, convertidos para o mês. Nos depósitos novos, até 8,5% ao ano inclusive, vale 70% da meta anual mensalizada, além da TR."
+      }
+    ]
+  },
+  {
+    "key": "olitef-inventor-avancado-autoral-titulos-publicos",
+    "source": "Os títulos do Tesouro e seus objetivos",
+    "rounds": [
+      {
+        "mechanic": "fin_inventor",
+        "tier": "avancado",
+        "accepted": [[0, 1, 2]],
+        "reason": -1,
+        "explanation": "As três pistas têm explicação.",
+        "lesson": "Confira se o fluxo de recebimentos atende ao objetivo."
+      },
+      {
+        "mechanic": "fin_inventor",
+        "tier": "avancado",
+        "accepted": [[0, 1]],
+        "reason": 2,
+        "explanation": "Você diferenciou os dois casos.",
+        "lesson": "Cada ano inteiro tem doze pagamentos mensais.",
+        "prediction": "Não"
+      },
+      {
+        "mechanic": "fin_inventor",
+        "tier": "avancado",
+        "accepted": [[1, 0, 1]],
+        "reason": 0,
+        "explanation": "Você usou evidências para justificar sua decisão.",
+        "lesson": "Datas e duração dos pagamentos. Confira se o fluxo de recebimentos atende ao objetivo."
+      }
+    ]
+  },
+  {
+    "key": "olitef-inventor-avancado-autoral-cdb",
+    "source": "Quem recebe o empréstimo?",
+    "rounds": [
+      {
+        "mechanic": "fin_inventor",
+        "tier": "avancado",
+        "accepted": [[0, 1, 2]],
+        "reason": -1,
+        "explanation": "As três pistas têm explicação.",
+        "lesson": "Diferencie o emissor da instituição que distribui o produto."
+      },
+      {
+        "mechanic": "fin_inventor",
+        "tier": "avancado",
+        "accepted": [[1, 0]],
+        "reason": 1,
+        "explanation": "Você diferenciou os dois casos.",
+        "lesson": "Consulte a instituição que assumiu a dívida.",
+        "prediction": "Não"
+      },
+      {
+        "mechanic": "fin_inventor",
+        "tier": "avancado",
+        "accepted": [[1, 0, 1]],
+        "reason": 2,
+        "explanation": "Você usou evidências para justificar sua decisão.",
+        "lesson": "O banco emissor. Diferencie o emissor da instituição que distribui o produto."
+      }
+    ]
+  },
+  {
+    "key": "olitef-inventor-avancado-autoral-garantias",
+    "source": "Proteção tem cobertura e limite",
+    "rounds": [
+      {
+        "mechanic": "fin_inventor",
+        "tier": "avancado",
+        "accepted": [[5, 1]],
+        "reason": -1,
+        "explanation": "Produtos do mesmo grupo compartilham o limite. Neste caso, o teto global não restringe.",
+        "lesson": "Um conglomerado reúne instituições de um mesmo grupo. O Fundo Garantidor de Créditos aplica limites aos créditos elegíveis de cada titular."
+      },
+      {
+        "mechanic": "fin_inventor",
+        "tier": "avancado",
+        "accepted": [[7, 0]],
+        "reason": 0,
+        "explanation": "Produtos do mesmo grupo compartilham o limite. Neste caso, o teto global não restringe.",
+        "lesson": "Refaça o agrupamento pelo conglomerado.",
+        "prediction": "Não"
+      },
+      {
+        "mechanic": "fin_inventor",
+        "tier": "avancado",
+        "accepted": [[0, 1, 1]],
+        "reason": 1,
+        "explanation": "Você usou evidências para justificar sua decisão.",
+        "lesson": "R$ 300 mil. Agrupe créditos por titular e conglomerado antes de aplicar os limites."
+      }
+    ]
+  },
+  {
+    "key": "olitef-inventor-avancado-autoral-acoes",
+    "source": "Emprestar e ser sócio são papéis diferentes",
+    "rounds": [
+      {
+        "mechanic": "fin_inventor",
+        "tier": "avancado",
+        "accepted": [[2, 6]],
+        "reason": -1,
+        "explanation": "Uma distribuição isolada não informa o resultado total nem promete um pagamento futuro.",
+        "lesson": "A ação representa parte de uma empresa. O acionista pode receber distribuições. Quem empresta tem o direito de receber segundo o contrato."
+      },
+      {
+        "mechanic": "fin_inventor",
+        "tier": "avancado",
+        "accepted": [[6, 6]],
+        "reason": 2,
+        "explanation": "Uma distribuição isolada não informa o resultado total nem promete um pagamento futuro.",
+        "lesson": "Compare a venda isolada com a compra.",
+        "prediction": "Sim"
+      },
+      {
+        "mechanic": "fin_inventor",
+        "tier": "avancado",
+        "accepted": [[1, 1, 0]],
+        "reason": 0,
+        "explanation": "Você usou evidências para justificar sua decisão.",
+        "lesson": "Perda de R$ 4. Junte venda e distribuição, depois retire o custo de compra."
+      }
+    ]
+  },
+  {
+    "key": "olitef-inventor-avancado-autoral-bolsa",
+    "source": "Bolsa, índices e diferentes fundos",
+    "rounds": [
+      {
+        "mechanic": "fin_inventor",
+        "tier": "avancado",
+        "accepted": [[0, 1, 2]],
+        "reason": -1,
+        "explanation": "As três pistas têm explicação.",
+        "lesson": "Investigue o que está dentro de cada fundo."
+      },
+      {
+        "mechanic": "fin_inventor",
+        "tier": "avancado",
+        "accepted": [[1, 0]],
+        "reason": 1,
+        "explanation": "Você diferenciou os dois casos.",
+        "lesson": "Associe a notícia ao ativo que produz a receita.",
+        "prediction": "Não"
+      },
+      {
+        "mechanic": "fin_inventor",
+        "tier": "avancado",
+        "accepted": [[1, 1, 0]],
+        "reason": 2,
+        "explanation": "Você usou evidências para justificar sua decisão.",
+        "lesson": "Ativos, riscos e custos. Investigue o que está dentro de cada fundo."
+      }
+    ]
+  },
+  {
+    "key": "olitef-inventor-avancado-autoral-digital",
+    "source": "Ofertas, pressão e proteção dos dados",
+    "rounds": [
+      {
+        "mechanic": "fin_inventor",
+        "tier": "avancado",
+        "accepted": [[0, 1, 2]],
+        "reason": -1,
+        "explanation": "As três pistas têm explicação.",
+        "lesson": "Mantenha o código em segredo e procure um adulto de confiança."
+      },
+      {
+        "mechanic": "fin_inventor",
+        "tier": "avancado",
+        "accepted": [[1, 0]],
+        "reason": 0,
+        "explanation": "Você diferenciou os dois casos.",
+        "lesson": "Proteja também os dados de outras pessoas.",
+        "prediction": "Não"
+      },
+      {
+        "mechanic": "fin_inventor",
+        "tier": "avancado",
+        "accepted": [[1, 0, 1]],
+        "reason": 1,
+        "explanation": "Você usou evidências para justificar sua decisão.",
+        "lesson": "Parar e conferir por um canal oficial independente. Mantenha o código em segredo e procure um adulto de confiança."
+      }
+    ]
+  },
+  {
+    "key": "olitef-inventor-avancado-autoral-prova",
+    "source": "Como pensar e conferir suas respostas",
+    "rounds": [
+      {
+        "mechanic": "fin_inventor",
+        "tier": "avancado",
+        "accepted": [[0, 1, 2]],
+        "reason": -1,
+        "explanation": "As três pistas têm explicação.",
+        "lesson": "Troque um dado e explique o que a regra mantém."
+      },
+      {
+        "mechanic": "fin_inventor",
+        "tier": "avancado",
+        "accepted": [[0, 1]],
+        "reason": 2,
+        "explanation": "Você diferenciou os dois casos.",
+        "lesson": "Compare 10% de cada preço.",
+        "prediction": "Não"
+      },
+      {
+        "mechanic": "fin_inventor",
+        "tier": "avancado",
+        "accepted": [[0, 1, 1]],
+        "reason": 0,
+        "explanation": "Você usou evidências para justificar sua decisão.",
+        "lesson": "Calcular R$ 8 de desconto e explicar a base. Troque um dado e explique o que a regra mantém."
+      }
+    ]
+  },
+  {
+    "key": "olitef-inventor-avancado-autoral-distincao-01",
+    "source": "Instituições e supervisão",
+    "rounds": [
+      {
+        "mechanic": "fin_inventor",
+        "tier": "avancado",
+        "accepted": [[0, 1, 2]],
+        "reason": -1,
+        "explanation": "As três pistas têm explicação.",
+        "lesson": "Identifique quem oferece, quem supervisiona e o que cada um faz."
+      },
+      {
+        "mechanic": "fin_inventor",
+        "tier": "avancado",
+        "accepted": [[1, 0]],
+        "reason": 1,
+        "explanation": "Você diferenciou os dois casos.",
+        "lesson": "Confira o papel de quem fiscaliza.",
+        "prediction": "Não"
+      },
+      {
+        "mechanic": "fin_inventor",
+        "tier": "avancado",
+        "accepted": [[0, 1, 1]],
+        "reason": 2,
+        "explanation": "Você usou evidências para justificar sua decisão.",
+        "lesson": "Supervisionar não é garantir lucro. Identifique quem oferece, quem supervisiona e o que cada um faz."
+      }
+    ]
+  },
+  {
+    "key": "olitef-inventor-avancado-autoral-distincao-02",
+    "source": "A referência de uma regra",
+    "rounds": [
+      {
+        "mechanic": "fin_inventor",
+        "tier": "avancado",
+        "accepted": [[4, 3]],
+        "reason": -1,
+        "explanation": "Esta é uma simulação de um período. A regra é conhecida, mas o CDI futuro pode mudar.",
+        "lesson": "Neste modelo de um período, 110% de uma taxa significa multiplicar a taxa por 1,10. O CDI real é acumulado conforme as regras do contrato."
+      },
+      {
+        "mechanic": "fin_inventor",
+        "tier": "avancado",
+        "accepted": [[1, 3]],
+        "reason": 0,
+        "explanation": "Esta é uma simulação de um período. A regra é conhecida, mas o CDI futuro pode mudar.",
+        "lesson": "Multiplique a referência por 0,90.",
+        "prediction": "Sim"
+      },
+      {
+        "mechanic": "fin_inventor",
+        "tier": "avancado",
+        "accepted": [[1, 1, 0]],
+        "reason": 1,
+        "explanation": "Você usou evidências para justificar sua decisão.",
+        "lesson": "5,5%. Multiplique a referência por 1,10. A regra não é uma promessa de ganho sobre o capital."
+      }
+    ]
+  },
+  {
+    "key": "olitef-inventor-avancado-autoral-distincao-03",
+    "source": "Acesso e crédito do rendimento",
+    "rounds": [
+      {
+        "mechanic": "fin_inventor",
+        "tier": "avancado",
+        "accepted": [[6, 1]],
+        "reason": -1,
+        "explanation": "O saldo pode crescer mesmo quando o rendimento é zero.",
+        "lesson": "O aporte vem de quem deposita. O rendimento vem da aplicação. Um saque retira dinheiro da conta."
+      },
+      {
+        "mechanic": "fin_inventor",
+        "tier": "avancado",
+        "accepted": [[7, 0]],
+        "reason": 2,
+        "explanation": "O saldo pode crescer mesmo quando o rendimento é zero.",
+        "lesson": "Desconte o novo dinheiro do aumento observado.",
+        "prediction": "Sim"
+      },
+      {
+        "mechanic": "fin_inventor",
+        "tier": "avancado",
+        "accepted": [[1, 0, 1]],
+        "reason": 0,
+        "explanation": "Você usou evidências para justificar sua decisão.",
+        "lesson": "Zero. Separe o dinheiro que entrou do que a aplicação gerou."
+      }
+    ]
+  },
+  {
+    "key": "olitef-inventor-avancado-autoral-distincao-04",
+    "source": "Selic, Prefixado e IPCA+",
+    "rounds": [
+      {
+        "mechanic": "fin_inventor",
+        "tier": "avancado",
+        "accepted": [[0, 1, 2]],
+        "reason": -1,
+        "explanation": "As três pistas têm explicação.",
+        "lesson": "Diferencie a regra até o vencimento da cotação de mercado."
+      },
+      {
+        "mechanic": "fin_inventor",
+        "tier": "avancado",
+        "accepted": [[0, 1]],
+        "reason": 1,
+        "explanation": "Você diferenciou os dois casos.",
+        "lesson": "A nova oferta melhorou, mas compare com o que foi pago.",
+        "prediction": "Não"
+      },
+      {
+        "mechanic": "fin_inventor",
+        "tier": "avancado",
+        "accepted": [[1, 0, 1]],
+        "reason": 2,
+        "explanation": "Você usou evidências para justificar sua decisão.",
+        "lesson": "Ganho de R$ 2. Diferencie a regra até o vencimento da cotação de mercado."
+      }
+    ]
+  },
+  {
+    "key": "olitef-inventor-avancado-autoral-distincao-05",
+    "source": "Educa+ e RendA+",
+    "rounds": [
+      {
+        "mechanic": "fin_inventor",
+        "tier": "avancado",
+        "accepted": [[1, 3]],
+        "reason": -1,
+        "explanation": "Renda mensal pode incluir parte do próprio dinheiro. Os pagamentos têm fim.",
+        "lesson": "Amortização é a devolução de parte do capital. O Tesouro Educa+ prevê 60 pagamentos mensais e o RendA+ prevê 240, após a fase de acumulação."
+      },
+      {
+        "mechanic": "fin_inventor",
+        "tier": "avancado",
+        "accepted": [[5, 3]],
+        "reason": 0,
+        "explanation": "Renda mensal pode incluir parte do próprio dinheiro. Os pagamentos têm fim.",
+        "lesson": "Multiplique a parcela de capital por 24.",
+        "prediction": "Não"
+      },
+      {
+        "mechanic": "fin_inventor",
+        "tier": "avancado",
+        "accepted": [[0, 1, 1]],
+        "reason": 1,
+        "explanation": "Você usou evidências para justificar sua decisão.",
+        "lesson": "36. Cada prestação pode reunir devolução de capital e rendimento."
+      }
+    ]
+  },
+  {
+    "key": "olitef-inventor-avancado-autoral-distincao-06",
+    "source": "Tesouro Reserva e condições próprias",
+    "rounds": [
+      {
+        "mechanic": "fin_inventor",
+        "tier": "avancado",
+        "accepted": [[0, 1, 2]],
+        "reason": -1,
+        "explanation": "As três pistas têm explicação.",
+        "lesson": "Confirme as condições atuais na fonte oficial antes de contar com o recurso."
+      },
+      {
+        "mechanic": "fin_inventor",
+        "tier": "avancado",
+        "accepted": [[0, 1]],
+        "reason": 2,
+        "explanation": "Você diferenciou os dois casos.",
+        "lesson": "Diferencie pedir o resgate e receber o dinheiro.",
+        "prediction": "Não"
+      },
+      {
+        "mechanic": "fin_inventor",
+        "tier": "avancado",
+        "accepted": [[1, 1, 0]],
+        "reason": 0,
+        "explanation": "Você usou evidências para justificar sua decisão.",
+        "lesson": "Condições de resgate e crédito nessa data. Confirme as condições atuais na fonte oficial antes de contar com o recurso."
+      }
+    ]
+  },
+  {
+    "key": "olitef-inventor-avancado-autoral-distincao-07",
+    "source": "LCI e LCA",
+    "rounds": [
+      {
+        "mechanic": "fin_inventor",
+        "tier": "avancado",
+        "accepted": [[0, 1, 2]],
+        "reason": -1,
+        "explanation": "As três pistas têm explicação.",
+        "lesson": "Saiba a partir de quando pode pedir o dinheiro e quando ele chega."
+      },
+      {
+        "mechanic": "fin_inventor",
+        "tier": "avancado",
+        "accepted": [[1, 0]],
+        "reason": 1,
+        "explanation": "Você diferenciou os dois casos.",
+        "lesson": "Compare cada data de liberação com o dia 70.",
+        "prediction": "Não"
+      },
+      {
+        "mechanic": "fin_inventor",
+        "tier": "avancado",
+        "accepted": [[1, 1, 0]],
+        "reason": 2,
+        "explanation": "Você usou evidências para justificar sua decisão.",
+        "lesson": "Carência e prazo para receber. Saiba a partir de quando pode pedir o dinheiro e quando ele chega."
+      }
+    ]
+  },
+  {
+    "key": "olitef-inventor-avancado-autoral-distincao-08",
+    "source": "RDC, RDB e mecanismos de proteção",
+    "rounds": [
+      {
+        "mechanic": "fin_inventor",
+        "tier": "avancado",
+        "accepted": [[0, 1, 2]],
+        "reason": -1,
+        "explanation": "As três pistas têm explicação.",
+        "lesson": "Confira o produto, a instituição e as regras do mecanismo correspondente."
+      },
+      {
+        "mechanic": "fin_inventor",
+        "tier": "avancado",
+        "accepted": [[1, 0]],
+        "reason": 0,
+        "explanation": "Você diferenciou os dois casos.",
+        "lesson": "A elegibilidade depende também do produto.",
+        "prediction": "Não"
+      },
+      {
+        "mechanic": "fin_inventor",
+        "tier": "avancado",
+        "accepted": [[1, 0, 1]],
+        "reason": 1,
+        "explanation": "Você usou evidências para justificar sua decisão.",
+        "lesson": "Reconhecer que ações não têm essas garantias. Confira o produto, a instituição e as regras do mecanismo correspondente."
+      }
+    ]
+  },
+  {
+    "key": "olitef-inventor-avancado-autoral-distincao-09",
+    "source": "Cobertura por produto e instituição",
+    "rounds": [
+      {
+        "mechanic": "fin_inventor",
+        "tier": "avancado",
+        "accepted": [[5, 1]],
+        "reason": -1,
+        "explanation": "Produtos do mesmo grupo compartilham o limite. Neste caso, o teto global não restringe.",
+        "lesson": "Crédito elegível é o que atende às regras de cobertura. Verifique o produto e a instituição antes de aplicar os limites."
+      },
+      {
+        "mechanic": "fin_inventor",
+        "tier": "avancado",
+        "accepted": [[7, 0]],
+        "reason": 2,
+        "explanation": "Produtos do mesmo grupo compartilham o limite. Neste caso, o teto global não restringe.",
+        "lesson": "É o conglomerado que distingue os limites no caso.",
+        "prediction": "Não"
+      },
+      {
+        "mechanic": "fin_inventor",
+        "tier": "avancado",
+        "accepted": [[0, 1, 1]],
+        "reason": 0,
+        "explanation": "Você usou evidências para justificar sua decisão.",
+        "lesson": "O agrupamento por emissor e grupo. Marcas comerciais diferentes podem compartilhar um mesmo limite."
+      }
+    ]
+  },
+  {
+    "key": "olitef-inventor-avancado-autoral-distincao-10",
+    "source": "FII e Fiagro",
+    "rounds": [
+      {
+        "mechanic": "fin_inventor",
+        "tier": "avancado",
+        "accepted": [[0, 1, 2]],
+        "reason": -1,
+        "explanation": "As três pistas têm explicação.",
+        "lesson": "Distinguir histórico e previsão evita transformar um pagamento em promessa."
+      },
+      {
+        "mechanic": "fin_inventor",
+        "tier": "avancado",
+        "accepted": [[1, 0]],
+        "reason": 1,
+        "explanation": "Você diferenciou os dois casos.",
+        "lesson": "Some os dois pagamentos por cota e multiplique pela quantidade.",
+        "prediction": "Não"
+      },
+      {
+        "mechanic": "fin_inventor",
+        "tier": "avancado",
+        "accepted": [[0, 1, 1]],
+        "reason": 2,
+        "explanation": "Você usou evidências para justificar sua decisão.",
+        "lesson": "Os dois meses pagaram valores diferentes. Distinguir histórico e previsão evita transformar um pagamento em promessa."
+      }
+    ]
+  },
+  {
+    "key": "olitef-inventor-avancado-autoral-distincao-11",
+    "source": "ETF, BDR e ativo representado",
+    "rounds": [
+      {
+        "mechanic": "fin_inventor",
+        "tier": "avancado",
+        "accepted": [[0, 1, 2]],
+        "reason": -1,
+        "explanation": "As três pistas têm explicação.",
+        "lesson": "Investigue o ativo representado e também a moeda de referência."
+      },
+      {
+        "mechanic": "fin_inventor",
+        "tier": "avancado",
+        "accepted": [[1, 0]],
+        "reason": 0,
+        "explanation": "Você diferenciou os dois casos.",
+        "lesson": "Converta os dez dólares em cada data.",
+        "prediction": "Sim"
+      },
+      {
+        "mechanic": "fin_inventor",
+        "tier": "avancado",
+        "accepted": [[1, 1, 0]],
+        "reason": 1,
+        "explanation": "Você usou evidências para justificar sua decisão.",
+        "lesson": "Cai. Investigue o ativo representado e também a moeda de referência."
+      }
+    ]
+  },
+  {
+    "key": "olitef-inventor-avancado-autoral-distincao-12",
+    "source": "Preço, distribuição e resultado",
+    "rounds": [
+      {
+        "mechanic": "fin_inventor",
+        "tier": "avancado",
+        "accepted": [[2, 3]],
+        "reason": -1,
+        "explanation": "Uma distribuição isolada não informa o resultado total nem promete um pagamento futuro.",
+        "lesson": "Para comparar o resultado, use o preço inicial, o preço final e as distribuições do mesmo período. Aqui não há taxas nem impostos."
+      },
+      {
+        "mechanic": "fin_inventor",
+        "tier": "avancado",
+        "accepted": [[12, 0]],
+        "reason": 2,
+        "explanation": "Uma distribuição isolada não informa o resultado total nem promete um pagamento futuro.",
+        "lesson": "O que já ocorreu não determina uma distribuição futura.",
+        "prediction": "Não"
+      },
+      {
+        "mechanic": "fin_inventor",
+        "tier": "avancado",
+        "accepted": [[1, 0, 1]],
+        "reason": 0,
+        "explanation": "Você usou evidências para justificar sua decisão.",
+        "lesson": "Ganho de R$ 2. Observe mudança de preço e distribuição no mesmo intervalo."
+      }
+    ]
+  },
+  {
+    "key": "olitef-inventor-avancado-regra-poupanca",
+    "source": "Poupança: cenário, referência e período",
+    "rounds": [
+      {
+        "mechanic": "fin_inventor",
+        "tier": "avancado",
+        "accepted": [[12]],
+        "reason": -1,
+        "explanation": "5,6% ao ano equivalem a cerca de 0,46% ao mês. Compare também as condições e a TR.",
+        "lesson": "Uma taxa equivalente produz o mesmo saldo no mesmo prazo. Na capitalização mensal, cada ganho também participa da base do mês seguinte."
+      },
+      {
+        "mechanic": "fin_inventor",
+        "tier": "avancado",
+        "accepted": [[3]],
+        "reason": 1,
+        "explanation": "5,6% ao ano equivalem a cerca de 0,46% ao mês. Compare também as condições e a TR.",
+        "lesson": "O exercício isolou apenas uma parte da remuneração.",
+        "prediction": "Sim"
+      },
+      {
+        "mechanic": "fin_inventor",
+        "tier": "avancado",
+        "accepted": [[1, 0, 1]],
+        "reason": 2,
+        "explanation": "Você usou evidências para justificar sua decisão.",
+        "lesson": "A, cerca de 6,17%. Iguale os períodos e depois confira a TR e as demais condições."
+      }
+    ]
+  },
+  {
+    "key": "olitef-inventor-avancado-regra-fgc",
+    "source": "FGC: somar créditos e considerar os limites",
+    "rounds": [
+      {
+        "mechanic": "fin_inventor",
+        "tier": "avancado",
+        "accepted": [[2]],
+        "reason": -1,
+        "explanation": "Vale o menor limite aplicável. Aqui as outras condições foram atendidas.",
+        "lesson": "No exercício do FGC, há um limite ordinário de R$ 250 mil e um teto global de R$ 1 milhão na janela de quatro anos considerada."
+      },
+      {
+        "mechanic": "fin_inventor",
+        "tier": "avancado",
+        "accepted": [[4]],
+        "reason": 0,
+        "explanation": "Vale o menor limite aplicável. Aqui as outras condições foram atendidas.",
+        "lesson": "Compare o novo crédito com os R$ 200 mil ainda disponíveis.",
+        "prediction": "Não"
+      },
+      {
+        "mechanic": "fin_inventor",
+        "tier": "avancado",
+        "accepted": [[0, 1, 1]],
+        "reason": 1,
+        "explanation": "Você usou evidências para justificar sua decisão.",
+        "lesson": "Caberiam R$ 200 mil. Compare o limite ordinário com o espaço restante no teto global."
+      }
+    ]
+  },
+  {
+    "key": "olitef-inventor-avancado-experiencia-orcamento",
+    "source": "O dinheiro tem um lugar",
+    "rounds": [
+      {
+        "mechanic": "fin_inventor",
+        "tier": "avancado",
+        "accepted": [[1, 3], [2, 3], [3, 3], [4, 3], [5, 3], [6, 3]],
+        "reason": -1,
+        "explanation": "Há várias soluções. Guardar mais dá folga na meta, mas reduz o dinheiro livre do mês.",
+        "lesson": "Uma despesa anual pode ser planejada separando uma parte por mês. No orçamento deste jogo, use quatro semanas por mês."
+      },
+      {
+        "mechanic": "fin_inventor",
+        "tier": "avancado",
+        "accepted": [[3, 3], [4, 3], [5, 3], [6, 3], [7, 3], [8, 3], [9, 3]],
+        "reason": 2,
+        "explanation": "Há várias soluções. Guardar mais dá folga na meta, mas reduz o dinheiro livre do mês.",
+        "lesson": "Cada real separado para a meta deixa de estar livre naquele mês.",
+        "prediction": "Não"
+      },
+      {
+        "mechanic": "fin_inventor",
+        "tier": "avancado",
+        "accepted": [[1, 1, 0]],
+        "reason": 0,
+        "explanation": "Você usou evidências para justificar sua decisão.",
+        "lesson": "Reduzir extras em R$ 20 por mês e guardar a diferença. Compare o que se ganha e do que se abre mão ao mudar o plano."
+      }
+    ]
+  },
+  {
+    "key": "olitef-inventor-avancado-experiencia-juros",
+    "source": "Dois caminhos para o saldo",
+    "rounds": [
+      {
+        "mechanic": "fin_inventor",
+        "tier": "avancado",
+        "accepted": [[6]],
+        "reason": 0,
+        "explanation": "Nos simples o acréscimo é fixo. Nos compostos a curva se afasta porque o saldo inteiro rende.",
+        "lesson": "Compare os saldos na mesma data. O capital inicial é igual."
+      },
+      {
+        "mechanic": "fin_inventor",
+        "tier": "avancado",
+        "accepted": [[9]],
+        "reason": 1,
+        "explanation": "Nos simples o acréscimo é fixo. Nos compostos a curva se afasta porque o saldo inteiro rende.",
+        "lesson": "Na tabela, compare a base usada no início de cada mês.",
+        "prediction": "Sim"
+      },
+      {
+        "mechanic": "fin_inventor",
+        "tier": "avancado",
+        "accepted": [[1, 1, 0]],
+        "reason": 2,
+        "explanation": "Você usou evidências para justificar sua decisão.",
+        "lesson": "Zero. A base inicial é a mesma. Só depois do primeiro período os juros acumulados mudam a base."
+      }
+    ]
+  },
+  {
+    "key": "olitef-inventor-avancado-experiencia-cesta",
+    "source": "Dinheiro e preços em movimento",
+    "rounds": [
+      {
+        "mechanic": "fin_inventor",
+        "tier": "avancado",
+        "accepted": [[6]],
+        "reason": 2,
+        "explanation": "Cada grupo afeta a cesta de acordo com sua parte no gasto inicial.",
+        "lesson": "Calcule a variação líquida em reais e divida pelos R$ 1.000 iniciais."
+      },
+      {
+        "mechanic": "fin_inventor",
+        "tier": "avancado",
+        "accepted": [[4]],
+        "reason": 0,
+        "explanation": "Cada grupo afeta a cesta de acordo com sua parte no gasto inicial.",
+        "lesson": "Calcule as mudanças em reais usando o peso de cada grupo.",
+        "prediction": "Sim"
+      },
+      {
+        "mechanic": "fin_inventor",
+        "tier": "avancado",
+        "accepted": [[1, 0, 1]],
+        "reason": 1,
+        "explanation": "Você usou evidências para justificar sua decisão.",
+        "lesson": "2%. Pese cada variação pela participação inicial no custo da cesta."
+      }
+    ]
+  },
+  {
+    "key": "olitef-inventor-avancado-experiencia-liquidez",
+    "source": "O recurso chega a tempo?",
+    "rounds": [
+      {
+        "mechanic": "fin_inventor",
+        "tier": "avancado",
+        "accepted": [[6, 1]],
+        "reason": 1,
+        "explanation": "Compare o saldo líquido e o mês de acesso. Também é preciso conhecer os riscos do produto.",
+        "lesson": "Compare o saldo líquido e o mês de acesso. Também é preciso conhecer os riscos do produto."
+      },
+      {
+        "mechanic": "fin_inventor",
+        "tier": "avancado",
+        "accepted": [[9, 1]],
+        "reason": 2,
+        "explanation": "Compare o saldo líquido e o mês de acesso. Também é preciso conhecer os riscos do produto.",
+        "lesson": "Compare o saldo líquido e o mês de acesso. Também é preciso conhecer os riscos do produto.",
+        "prediction": "Sim"
+      },
+      {
+        "mechanic": "fin_inventor",
+        "tier": "avancado",
+        "accepted": [[0, 1, 1]],
+        "reason": 0,
+        "explanation": "Você usou evidências para justificar sua decisão.",
+        "lesson": "B, com R$ 110. Relacione valor líquido, data de crédito e risco à necessidade."
+      }
+    ]
+  },
+  {
+    "key": "olitef-inventor-avancado-experiencia-ofertas",
+    "source": "O preço que aparece e o total",
+    "rounds": [
+      {
+        "mechanic": "fin_inventor",
+        "tier": "avancado",
+        "accepted": [[3, 2]],
+        "reason": 0,
+        "explanation": "A perde 10% e B perde 20%. O gasto inclui pacotes inteiros e o frete de cada pedido.",
+        "lesson": "A perde 10% e B perde 20%. O gasto inclui pacotes inteiros e o frete de cada pedido."
+      },
+      {
+        "mechanic": "fin_inventor",
+        "tier": "avancado",
+        "accepted": [[4, 3]],
+        "reason": 1,
+        "explanation": "A perde 10% e B perde 20%. O gasto inclui pacotes inteiros e o frete de cada pedido.",
+        "lesson": "A perde 10% e B perde 20%. O gasto inclui pacotes inteiros e o frete de cada pedido.",
+        "prediction": "Não"
+      },
+      {
+        "mechanic": "fin_inventor",
+        "tier": "avancado",
+        "accepted": [[0, 1, 1]],
+        "reason": 2,
+        "explanation": "Você usou evidências para justificar sua decisão.",
+        "lesson": "R$ 42. Arredonde os pacotes para cima e some o frete uma vez por pedido."
+      }
+    ]
+  },
+  {
+    "key": "olitef-inventor-avancado-experiencia-contratos",
+    "source": "Emprestar ou participar?",
+    "rounds": [
+      {
+        "mechanic": "fin_inventor",
+        "tier": "avancado",
+        "accepted": [[2, 1]],
+        "reason": 2,
+        "explanation": "Multiplique os dois fatores de variação. Somar as taxas não acompanha a mudança de base.",
+        "lesson": "Compare o saldo depois da alta com o valor final."
+      },
+      {
+        "mechanic": "fin_inventor",
+        "tier": "avancado",
+        "accepted": [[3, 2]],
+        "reason": 0,
+        "explanation": "Multiplique os dois fatores de variação. Somar as taxas não acompanha a mudança de base.",
+        "lesson": "Compare o valor em reais da queda com 10% de R$ 1.500.",
+        "prediction": "Não"
+      },
+      {
+        "mechanic": "fin_inventor",
+        "tier": "avancado",
+        "accepted": [[1, 1, 0]],
+        "reason": 1,
+        "explanation": "Você usou evidências para justificar sua decisão.",
+        "lesson": "25%. A recuperação usa a base que restou depois da queda."
+      }
+    ]
+  }
+]
