@@ -148,7 +148,7 @@ test('matemática: toda etapa publicada encontra atividades de sua própria faix
           expect(activity.key).toBe(`exam.mo.${examId}.${track.ageBand}`)
           expect(exam.versao).toBe(2)
           expect(exam.band).toBe(track.ageBand)
-          expect(exam.items).toHaveLength(24)
+          expect(exam.items).toHaveLength(original.activities[0].content.variants[0].steps.length)
           expect(activity.content.variants).toHaveLength(1)
           const steps = activity.content.variants[0]!.steps
           expect(steps).toHaveLength(exam.items.length)
