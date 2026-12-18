@@ -531,7 +531,8 @@ export function PainelAtalhosDoArquiteto({
   ferramentas,
   onFechar,
 }: {
-  ferramentas: readonly ArquitetoToolInfo[]
+  /** As ferramentas do trilho (o Visionário passa as dele: só a letra e o nome contam). */
+  ferramentas: ReadonlyArray<Pick<ArquitetoToolInfo, 'tecla' | 'label'>>
   onFechar: () => void
 }): JSX.Element {
   const I = COPY.inventor

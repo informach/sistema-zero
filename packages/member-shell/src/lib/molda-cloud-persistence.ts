@@ -274,7 +274,7 @@ export function createCloudMirroredMoldaPersistence(options: {
   /**
    * A versão que uma cena (geração 2 em diante) declara à nuvem: a do JSON (o `sceneToJson` escreve
    * pelo CONTEÚDO: 2 sem nada das faixas, 3 com versões nomeadas, 4 com o Inventor, 5 com o
-   * Arquiteto), nunca abaixo do passo publicado (`moldaDeclaredFormatVersion`, o mesmo piso do
+   * Arquiteto, 6 com o Visionário), nunca abaixo do passo publicado (`moldaDeclaredFormatVersion`, o mesmo piso do
    * rascunho da aula).
    *
    * ⚠️ Por que o piso: a conta nunca rebaixa a versão de um item e recusa quem declara menos
@@ -330,7 +330,7 @@ export function createCloudMirroredMoldaPersistence(options: {
       const version = formatVersionOf(json)
       if (version === null) return null
       if (version > maxReadVersion) throw new MoldaUnsupportedVersionError(version)
-      // A geração da cena (2 a 5, pelo conteúdo do JSON); o que sobe de novo passa pelo `read`.
+      // A geração da cena (2 a 6, pelo conteúdo do JSON); o que sobe de novo passa pelo `read`.
       if (version >= 2) {
         const found = scene?.inspect(json)
         if (!found || found.id !== id) return null

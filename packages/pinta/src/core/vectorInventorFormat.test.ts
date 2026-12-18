@@ -116,9 +116,9 @@ test('ida e volta: os campos do Inventor sobrevivem ao structuredClone e ao enve
     const back = assetFromJson(text)
     expect(back.warnings).toEqual([])
     expect(back.asset).toEqual({ ...asset, schema: PINTA_VECTOR_INVENTOR_SCHEMA })
-    // O leitor do Construtor (até 10) recusaria o arquivo inteiro; aqui, um número além do 12
-    // (o 12 é o do Arquiteto, 17/12/2026).
-    expect(importPintaJson(text.replace('"version": 11', '"version": 13')).assets).toEqual([])
+    // O leitor do Construtor (até 10) recusaria o arquivo inteiro; aqui, um número além do 13
+    // (o 12 é o do Arquiteto, 17/12/2026; o 13, o do Visionário, 18/12/2026).
+    expect(importPintaJson(text.replace('"version": 11', '"version": 14')).assets).toEqual([])
   }
 })
 
@@ -147,11 +147,12 @@ test('cada campo do Inventor sozinho já pede o carimbo 2', () => {
   }
 })
 
-test('carimbo 4 ou mais (mais novo que o Arquiteto): recusa, não corta', () => {
+test('carimbo 5 ou mais (mais novo que o Visionário): recusa, não corta', () => {
   for (const asset of [inventor(personagem()), inventor(cenario()), personagem()]) {
-    // O 3 é o do Arquiteto (17/12/2026): conhecido, ver `vectorArquitetoFormat.test.ts`.
-    expect(roundTrip({ ...asset, schema: PINTA_VECTOR_INVENTOR_SCHEMA + 2 })).toBeNull()
-    expect(roundTrip({ ...asset, schema: 4 })).toBeNull()
+    // O 3 é o do Arquiteto (17/12/2026) e o 4 o do Visionário (18/12/2026): conhecidos, ver
+    // `vectorArquitetoFormat.test.ts` e `vectorVisionarioFormat.test.ts`.
+    expect(roundTrip({ ...asset, schema: PINTA_VECTOR_INVENTOR_SCHEMA + 3 })).toBeNull()
+    expect(roundTrip({ ...asset, schema: 5 })).toBeNull()
     expect(roundTrip({ ...asset, schema: 2.5 })).toBeNull()
   }
   // O 2 é conhecido: sem os campos, o carimbo some (acompanha o conteúdo).

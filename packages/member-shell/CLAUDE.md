@@ -1,5 +1,24 @@
 # CLAUDE.md — @sistemazero/member-shell
 
+## A Proposta da parte e o Visionário nos blocos (18/12/2026)
+
+Plano "Pinta e Molda do Visionário", seção 5.
+- **Proposta da parte:** `pinta-block.tsx` e `molda-block.tsx` passam `lessonBrief` ao
+  `<PintaLesson>`/`<MoldaLesson>`: `lessonBriefView(<título da parte>, content.brief)` (core
+  `learning/lesson-brief`), memorizado. O título vem do `useLessonSection()` (o mesmo contexto que a
+  cena usa); sem parte em volta, o objetivo é vazio. `brief` torto ou ausente vira só o objetivo.
+  `PintaBlock.brief?` em `lib/types.ts` (o Molda já tem pelo tipo do core). Só a tela do Visionário
+  mostra a Proposta; as outras faixas ignoram a prop.
+- **Host:** `useFaiscaToolHost` ganhou `visionario` (`band === 'visionario' && VISIONARIO_FORMATO.grava`,
+  faixa pelo nome exato), no `telaPropria` (tela cheia e "Como fazer") e devolvido. Devolve também
+  `askGuidance` (`{href: '/recados', label: 'Pedir orientação à equipe'}`, só com o Visionário
+  ligado); `useHostChrome({askGuidance})` monta o mesmo dado do `askHelp` e o põe no chrome só
+  quando existe (`HostChrome.askGuidance?`). Só o `pinta-client` passa (o painel Apoios do Pinta;
+  `PintaHostChrome.askGuidance?` do pacote). ⚠️ O `/recados` é do Kids: outro host que ligar o
+  Visionário precisa da rota dele.
+- Testes: os casos novos em `tests/fixtures/pinta-block-faixa.fixture.tsx` (6),
+  `tests/fixtures/molda-block.fixture.tsx` (34) e `tests/fixtures/faisca-tool-host.fixture.tsx` (8).
+
 ## A versão que o Molda LIVRE declara: a do JSON, nunca abaixo do passo (18/12/2026)
 
 O risco: a conta nunca rebaixa a versão de um item e recusa quem declara menos

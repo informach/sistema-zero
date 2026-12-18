@@ -80,7 +80,11 @@ import { SceneGuideAnnotation } from './SceneGuideAnnotation'
 import { SceneMoldeGuide, type SceneMoldeGuideState } from './SceneMoldeGuide'
 import { ScenePaintInput } from './ScenePaintInput'
 import { ScenePreviewGuide, type ScenePreviewGuideState } from './ScenePreviewGuide'
-import { SceneReferenceGuide, type SceneReferenceGuideState } from './SceneReferenceGuide'
+import {
+  SceneCotaLabels,
+  SceneReferenceGuide,
+  type SceneReferenceGuideState,
+} from './SceneReferenceGuide'
 import { SceneSelectionOutline } from './SceneSelectionOutline'
 import { SceneSkinWeightOverlay, type SceneSkinWeightTarget } from './SceneSkinWeightOverlay'
 import { SceneSupportOverlay } from './SceneSupportOverlay'
@@ -154,6 +158,8 @@ export class SceneViewport implements SceneViewportPort {
   private gridWanted = true
   private guideAnnotation: SceneGuideAnnotation | null = null
   private groundLabels: SceneGroundLabels | null = null
+  /** Os rótulos das cotas do Visionário (HTML por cima do canvas, fora das fotos). */
+  private cotaLabels: SceneCotaLabels | null = null
   private groundLabelsWanted = false
   private readonly weightPoints = new SceneSkinWeightOverlay()
   private readonly brushCursor = new SceneBrushCursor()
@@ -310,6 +316,7 @@ export class SceneViewport implements SceneViewportPort {
       }
       this.guideAnnotation = new SceneGuideAnnotation(canvas)
       this.groundLabels = new SceneGroundLabels(canvas)
+      this.cotaLabels = new SceneCotaLabels(canvas)
       this.pivotHandles = new SceneAxisHandles(
         canvas,
         () => this.rig.camera,
@@ -382,6 +389,7 @@ export class SceneViewport implements SceneViewportPort {
         }
         this.guideAnnotation?.draw(this.rig.camera, this.previewGuide.ghostLabelPoints)
         if (!this.quad) this.groundLabels?.draw(this.rig.camera, this.rig.target)
+        this.cotaLabels?.draw(this.rig.camera, this.referenceGuide.cotaLabels(), !this.quad)
         this.paint?.draw()
         if (this.quad) this.renderQuad()
         else this.renderer.render(this.scene, this.rig.camera)
@@ -1451,6 +1459,26 @@ export class SceneViewport implements SceneViewportPort {
     quad.render(width, height, typeof performance === 'undefined' ? Date.now() : performance.now())
   }
 
+  /**
+   * A "Cônica" do Visionário (18/12/2026): a diagonal (da mesa presa ou da vista livre) com a câmera
+   * em perspectiva, na mesma direção, enquadrando a mesa e o modelo. O padrão segue ortográfico; as
+   * vistas retas não mudam. O toque, a foto e as camadas leem `rig.camera`, então seguem a ativa.
+   */
+  setProjection(projection: 'perspective' | 'orthographic'): void {
+    if (this.disposed || projection === this.rig.freeProjection) return
+    this.cancelGesture()
+    this.rig.setFreeProjection(projection)
+    if (this.turntable !== null) {
+      this.applyTurntable(true)
+      return
+    }
+    this.rig.setView(this.rig.view, this.bounds(false))
+    this.gizmo?.setCamera(this.rig.camera)
+    this.orbit?.dispose()
+    this.orbit = this.contextLost ? null : this.makeOrbit()
+    this.request()
+  }
+
   setXray(on: boolean): void {
     if (this.disposed) return
     this.resource.setXray(on)
@@ -2039,6 +2067,7 @@ export class SceneViewport implements SceneViewportPort {
     this.gizmo?.dispose()
     this.guideAnnotation?.dispose()
     this.groundLabels?.dispose()
+    this.cotaLabels?.dispose()
     this.area?.dispose()
     this.paint?.dispose()
     this.body?.dispose()

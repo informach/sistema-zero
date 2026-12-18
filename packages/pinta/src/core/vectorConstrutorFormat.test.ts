@@ -206,7 +206,7 @@ test('envelope 10: o arquivo com os campos novos sai e volta inteiro; o medidor 
   expect(back.warnings).toEqual([])
   expect(back.asset).toEqual({ ...asset, schema: PINTA_VECTOR_SCHEMA })
   // Um leitor que só conhece até 7 recusaria o arquivo inteiro (aqui, simulado pelo número).
-  expect(importPintaJson(text.replace('"version": 10', '"version": 13')).assets).toEqual([])
+  expect(importPintaJson(text.replace('"version": 10', '"version": 14')).assets).toEqual([])
 
   const galeria = [personagem(), asset]
   const json = galleryToPintaJson(galeria)

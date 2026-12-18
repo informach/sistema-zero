@@ -823,6 +823,8 @@ export interface PintaBlock {
   chain?: string
   /** A vaga de arte que o desenho preenche (o jogo de um bloco de Estúdio o importa). */
   artSlot?: import('@sistemazero/core/learning').PintaArtSlot
+  /** A Proposta da parte (Visionário, 18/12/2026): público, critérios e teste com pessoas. */
+  brief?: import('@sistemazero/core/learning').LessonBrief
 }
 
 /**

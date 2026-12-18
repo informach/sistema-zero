@@ -18,7 +18,7 @@ test('o host do Inventor vale para o Inventor e o Arquiteto', async () => {
       new Response(child.stderr).text(),
     ])
     expect(code, stdout + stderr).toBe(0)
-    expect(stdout + stderr).toMatch(/\b2 pass\b/)
+    expect(stdout + stderr).toMatch(/\b3 pass\b/)
   } finally {
     clearTimeout(deadline)
     if (child.exitCode === null) child.kill()

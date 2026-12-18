@@ -20,6 +20,7 @@ import {
 } from '@sistemazero/core/creations/arquiteto-work'
 import type { MoldaSceneDocument } from './document'
 import { sceneFormatVersionFor, withSceneFormat } from './inventorFormat'
+import { withoutVisionarioFormat } from './visionarioFormat'
 
 /** O documento tem trabalho do Arquiteto? */
 export function sceneHasArquitetoFormat(doc: MoldaSceneDocument): boolean {
@@ -33,9 +34,12 @@ export function withoutArquitetoFormat(doc: MoldaSceneDocument): MoldaSceneDocum
   return withSceneFormat(rest as MoldaSceneDocument)
 }
 
-/** O `formatVersion` do documento sem o trabalho do Arquiteto (o que o GLB carimba, como antes). */
+/**
+ * O `formatVersion` do documento sem o trabalho do Arquiteto e sem o do Visionário (o que o GLB
+ * carimba, como antes: nenhum dos dois muda o modelo).
+ */
 export function sceneFormatVersionWithoutArquiteto(doc: MoldaSceneDocument): 2 | 3 | 4 {
-  return sceneFormatVersionFor(withoutArquitetoFormat(doc)) as 2 | 3 | 4
+  return sceneFormatVersionFor(withoutArquitetoFormat(withoutVisionarioFormat(doc))) as 2 | 3 | 4
 }
 
 /**

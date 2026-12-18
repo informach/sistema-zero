@@ -1,6 +1,7 @@
 import {
   BoxGeometry,
   BufferGeometry,
+  type Camera,
   DoubleSide,
   Float32BufferAttribute,
   Group,
@@ -12,6 +13,7 @@ import {
   MeshBasicMaterial,
   MeshStandardMaterial,
   SphereGeometry,
+  Vector3,
 } from 'three'
 import type { Vec3 } from '../core/model'
 
@@ -51,6 +53,23 @@ export interface SceneReferenceGuideState {
   fantasma?: { min: Vec3; max: Vec3 } | null
   /** As sombras no chão das peças que estão no alto (a pegada de cada uma, em y = 0). */
   sombras?: ReadonlyArray<{ min: Vec3; max: Vec3 }> | null
+  /**
+   * O pivô à vista do Visionário (18/12/2026): o ponto vermelho em volta do qual a peça escolhida
+   * gira, por cima de tudo. Ausente ou `null` = sem ponto.
+   */
+  pivo?: Vec3 | null
+  /**
+   * As cotas do Visionário (18/12/2026): uma linha com duas pontas e o rótulo em metros (o rótulo
+   * mora na camada em HTML, `SceneCotaLabels`). Ausente ou vazio = sem cotas.
+   */
+  cotas?: ReadonlyArray<SceneCota> | null
+}
+
+/** Uma cota: de um ponto a outro, com o rótulo já escrito ("2,40 m"). */
+export interface SceneCota {
+  from: Vec3
+  to: Vec3
+  rotulo: string
 }
 
 /** O cinza do boneco e o magenta da medida, os do canvas. */
@@ -63,6 +82,9 @@ export const ROBO_VISOR_COLOR = 0x6e9bff
 export const CONTATO_COLOR = 0xffc02e
 export const EIXO_COLORS = [0xcf3f36, 0x0b7a54, 0x1b5cf3] as const
 export const FANTASMA_COLOR = 0x6d3bf5
+/** A cor do Visionário (#A3271F) nas cotas e o vermelho do pivô à vista. */
+export const COTA_COLOR = 0xa3271f
+export const PIVO_COLOR = 0xcf3f36
 
 /** Uma caixa tracejada por cima de tudo (a de contato do Inventor e o fantasma do Arquiteto). */
 function dashedBox(box3: { min: Vec3; max: Vec3 }, color: number, name: string): LineSegments {
@@ -124,11 +146,21 @@ export class SceneReferenceGuide {
     this.root.visible = false
   }
 
+  private labels: ReadonlyArray<{ at: Vec3; text: string }> = []
+
   update(state: SceneReferenceGuideState | null): void {
     const next = key(state)
     if (next === this.current) return
     this.current = next
     this.clear()
+    this.labels = (state?.cotas ?? []).map((cota) => ({
+      at: [
+        (cota.from[0] + cota.to[0]) / 2,
+        (cota.from[1] + cota.to[1]) / 2,
+        (cota.from[2] + cota.to[2]) / 2,
+      ] as Vec3,
+      text: cota.rotulo,
+    }))
     const visible =
       !!state &&
       (state.boneco !== null ||
@@ -138,7 +170,9 @@ export class SceneReferenceGuide {
         !!state.contato ||
         !!state.eixos ||
         !!state.fantasma ||
-        !!state.sombras?.length)
+        !!state.sombras?.length ||
+        !!state.pivo ||
+        !!state.cotas?.length)
     this.root.visible = visible
     if (!state || !visible) return
     if (state.boneco) {
@@ -209,6 +243,51 @@ export class SceneReferenceGuide {
       this.root.add(arrow)
     }
     this.addInventor(state)
+    this.addVisionario(state)
+  }
+
+  /** As cotas e o pivô à vista do Visionário: por cima de tudo, fora do toque e da foto. */
+  private addVisionario(state: SceneReferenceGuideState): void {
+    if (state.pivo) {
+      const ponto = new Mesh(
+        new SphereGeometry(0.22, 16, 12),
+        new MeshBasicMaterial({ color: PIVO_COLOR, depthTest: false }),
+      )
+      ponto.position.set(...state.pivo)
+      ponto.renderOrder = 14
+      ponto.name = 'molda-pivo-ponto'
+      this.root.add(ponto)
+    }
+    for (const [i, cota] of (state.cotas ?? []).entries()) {
+      const { from, to } = cota
+      const d: Vec3 = [to[0] - from[0], to[1] - from[1], to[2] - from[2]]
+      // As duas pontas: um traço curto em pé (ou deitado, na cota de altura) em cada extremo.
+      const tick: Vec3 =
+        Math.abs(d[1]) > Math.abs(d[0]) + Math.abs(d[2]) ? [0.25, 0, 0] : [0, 0.25, 0]
+      const pontas = [from, to].flatMap((p) => [
+        p[0] - tick[0],
+        p[1] - tick[1],
+        p[2] - tick[2],
+        p[0] + tick[0],
+        p[1] + tick[1],
+        p[2] + tick[2],
+      ])
+      const line = new LineSegments(
+        new BufferGeometry().setAttribute(
+          'position',
+          new Float32BufferAttribute([...from, ...to, ...pontas], 3),
+        ),
+        new LineBasicMaterial({ color: COTA_COLOR, depthTest: false }),
+      )
+      line.renderOrder = 13
+      line.name = `molda-cota-${i}`
+      this.root.add(line)
+    }
+  }
+
+  /** Os rótulos das cotas (o meio de cada linha e o texto), para a camada em HTML. */
+  cotaLabels(): ReadonlyArray<{ at: Vec3; text: string }> {
+    return this.labels
   }
 
   /** O robô, a caixa de contato e os eixos do Inventor. */
@@ -292,6 +371,64 @@ export class SceneReferenceGuide {
 
   dispose(): void {
     this.clear()
+    this.labels = []
     this.current = key(null)
+  }
+}
+
+/** Onde cada rótulo de cota cai na tela, em px do canvas (fora da tela ou atrás da câmera: fora). */
+export function cotaLabelPositions(
+  camera: Camera,
+  labels: ReadonlyArray<{ at: Vec3; text: string }>,
+  width: number,
+  height: number,
+): Array<{ text: string; x: number; y: number }> {
+  if (!width || !height) return []
+  camera.updateMatrixWorld()
+  const point = new Vector3()
+  const out: Array<{ text: string; x: number; y: number }> = []
+  for (const label of labels) {
+    point.set(...label.at).project(camera)
+    if (Math.abs(point.z) > 1) continue
+    const x = ((point.x + 1) * width) / 2
+    const y = ((1 - point.y) * height) / 2
+    if (x < 0 || y < 0 || x > width || y > height) continue
+    out.push({ text: label.text, x, y })
+  }
+  return out
+}
+
+/**
+ * Os rótulos das cotas em HTML por cima do canvas, desenhados no MESMO quadro do render (como as
+ * casas da mesa, `SceneGroundLabels`): nunca entram na foto, no `renderThumb` nem no .glb, e são
+ * `aria-hidden` (quem lê as cotas em voz alta é a coluna).
+ */
+export class SceneCotaLabels {
+  private readonly element: HTMLDivElement
+  constructor(private readonly canvas: HTMLCanvasElement) {
+    this.element = canvas.ownerDocument.createElement('div')
+    this.element.className = 'mld-cotas'
+    this.element.setAttribute('aria-hidden', 'true')
+    this.element.hidden = true
+    canvas.parentElement?.append(this.element)
+  }
+  draw(camera: Camera, labels: ReadonlyArray<{ at: Vec3; text: string }>, visible = true) {
+    const placed = visible
+      ? cotaLabelPositions(camera, labels, this.canvas.clientWidth, this.canvas.clientHeight)
+      : []
+    this.element.hidden = placed.length === 0
+    while (this.element.children.length > placed.length) this.element.lastElementChild?.remove()
+    while (this.element.children.length < placed.length)
+      this.element.append(this.canvas.ownerDocument.createElement('span'))
+    placed.forEach((label, i) => {
+      const span = this.element.children.item(i)
+      if (!(span instanceof HTMLElement)) return
+      if (span.textContent !== label.text) span.textContent = label.text
+      span.style.left = `${label.x}px`
+      span.style.top = `${label.y}px`
+    })
+  }
+  dispose() {
+    this.element.remove()
   }
 }

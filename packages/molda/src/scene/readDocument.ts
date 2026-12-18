@@ -9,6 +9,10 @@ import {
   CREATION_VERSION_LIMITS,
   NAMED_VERSION_ID_PATTERN,
 } from '@sistemazero/core/creations/named-versions'
+import {
+  sanitizeVisionarioWork,
+  VISIONARIO_WORK_KEY,
+} from '@sistemazero/core/creations/visionario-work'
 import { isMoldaAssetId } from '../core/id'
 import { isPaintTextureDensity, isTexelsPerUnit, MOLDA_LIMITS } from '../core/limits'
 import { isSnap, type MoldaPaletteFields, type Vec3 } from '../core/model'
@@ -410,15 +414,19 @@ export function readSceneDocumentStructure<Image>(
     // 3 = a cena com as versões nomeadas do Construtor; `versions` só existe a partir dela.
     // 4 = a de 3 com o trabalho do Inventor (plano, registro, créditos, conferências e a marca
     // `noContact` nas peças); esses campos só existem nela.
-    // 5 = a de 4 com o trabalho do Arquiteto (`arquiteto`, 17/12/2026); o campo só existe nela.
-    if (version !== 2 && version !== 3 && version !== 4 && version !== 5)
+    // 5 = a de 4 com o trabalho do Arquiteto (`arquiteto`, 17/12/2026); o campo só existe a partir
+    // dela. 6 = a de 5 com o trabalho do Visionário (`visionario`, 18/12/2026); o campo só existe
+    // nela.
+    if (version !== 2 && version !== 3 && version !== 4 && version !== 5 && version !== 6)
       return { status: 'unsupported', version, raw }
     const inventor = version >= 4
-    const arquiteto = version === 5
+    const arquiteto = version >= 5
+    const visionario = version === 6
     v.record(row, '$', [
       ...(version >= 3 ? ['versions'] : []),
       ...(inventor ? INVENTOR_WORK_KEYS : []),
       ...(arquiteto ? [ARQUITETO_WORK_KEY] : []),
+      ...(visionario ? [VISIONARIO_WORK_KEY] : []),
       'id',
       'name',
       'createdAt',
@@ -520,6 +528,14 @@ export function readSceneDocumentStructure<Image>(
         document.formatVersion = 5
       }
     }
+    if (visionario) {
+      // O saneador do núcleo nunca lança; trabalho vazio ou torto some (o 6 volta como 5/4/3/2).
+      const work = sanitizeVisionarioWork(row[VISIONARIO_WORK_KEY])
+      if (work !== undefined) {
+        document.visionario = work
+        document.formatVersion = 6
+      }
+    }
     return { status: 'valid', document }
   } catch (error) {
     return {
@@ -604,6 +620,7 @@ function readSceneVersions(
       credits: _credits,
       checks: _checks,
       arquiteto: _arquiteto,
+      visionario: _visionario,
       ...snapshot
     } = read.document
     return { id, name, createdAt, snapshot }

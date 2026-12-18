@@ -196,8 +196,14 @@ function compacto(work: ArquitetoWork): ArquitetoWork {
   return out as ArquitetoWork
 }
 
-/** O desenho com o trabalho novo (sem o campo quando nada sobra). */
-export function comArquiteto<A extends DesenhoComCamadas>(asset: A, work: ArquitetoWork): A {
+/**
+ * O desenho com o trabalho novo (sem o campo quando nada sobra). Só lê e troca o campo `arquiteto`:
+ * vale para o vetor e para o pixel do Visionário (18/12/2026), que usa as mesmas contas.
+ */
+export function comArquiteto<A extends { arquiteto?: ArquitetoWork }>(
+  asset: A,
+  work: ArquitetoWork,
+): A {
   const limpo = compacto(work)
   const { arquiteto: _antes, ...resto } = asset
   return (Object.keys(limpo).length ? { ...resto, arquiteto: limpo } : resto) as A

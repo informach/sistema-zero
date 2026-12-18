@@ -7,9 +7,8 @@ Object.assign(globalThis, { IS_REACT_ACT_ENVIRONMENT: true })
 const { act } = await import('react')
 const { createRoot } = await import('react-dom/client')
 const { useFaiscaToolHost } = await import('../../src/components/creator/faisca-tool-host')
-const { ARQUITETO_FORMATO, CONSTRUTOR_FORMATO, INVENTOR_FORMATO } = await import(
-  '@sistemazero/core/creations/named-versions'
-)
+const { ARQUITETO_FORMATO, CONSTRUTOR_FORMATO, INVENTOR_FORMATO, VISIONARIO_FORMATO } =
+  await import('@sistemazero/core/creations/named-versions')
 
 type Visto = ReturnType<typeof useFaiscaToolHost>
 
@@ -114,6 +113,40 @@ test('o Arquiteto só tem tela cheia e "Como fazer" com o formato dele ligado (p
   }
 })
 
+test('o Visionário: tela cheia, "Como fazer" e "Pedir orientação à equipe" só com o formato dele', () => {
+  const antes = VISIONARIO_FORMATO.grava
+  try {
+    VISIONARIO_FORMATO.grava = true
+    const ligado = montar('visionario', true)
+    expect(marcado()).toBe(true)
+    expect(ligado.vistos.at(-1)?.visionario).toBe(true)
+    expect(ligado.vistos.at(-1)?.askHelp?.href).toBe('/como-fazer')
+    expect(ligado.vistos.at(-1)?.askGuidance).toEqual({
+      href: '/recados',
+      label: 'Pedir orientação à equipe',
+    })
+    const primeira = ligado.vistos.at(-1)?.askGuidance
+    ligado.trocar('visionario', false)
+    expect(marcado()).toBe(false)
+    expect(ligado.vistos.at(-1)?.askGuidance === primeira).toBe(true)
+    ligado.desmontar()
+    VISIONARIO_FORMATO.grava = false
+    const desligado = montar('visionario', true)
+    expect(marcado()).toBe(false)
+    expect(desligado.vistos.at(-1)?.visionario).toBe(false)
+    expect(desligado.vistos.at(-1)?.askHelp).toBeNull()
+    expect(desligado.vistos.at(-1)?.askGuidance).toBeNull()
+    desligado.desmontar()
+    // As outras faixas nunca pedem orientação pela barra.
+    VISIONARIO_FORMATO.grava = true
+    const arquiteto = montar('arquiteto', true)
+    expect(arquiteto.vistos.at(-1)?.askGuidance).toBeNull()
+    arquiteto.desmontar()
+  } finally {
+    VISIONARIO_FORMATO.grava = antes
+  }
+})
+
 test('a galeria e as outras faixas seguem com o menu', () => {
   const galeria = montar('faisca', false)
   expect(marcado()).toBe(false)
@@ -121,9 +154,9 @@ test('a galeria e as outras faixas seguem com o menu', () => {
   const galeriaExplorador = montar('explorador', false)
   expect(marcado()).toBe(false)
   galeriaExplorador.desmontar()
-  const visionario = montar('visionario', true)
+  const realizador = montar('realizador', true)
   expect(marcado()).toBe(false)
-  visionario.desmontar()
+  realizador.desmontar()
   const semFaixa = montar(null, true)
   expect(marcado()).toBe(false)
   semFaixa.desmontar()
@@ -139,7 +172,7 @@ test('o "Me ajuda" existe na Faísca e no Explorador e leva à ajuda do Kids', (
   const explorador = montar('explorador', true)
   expect(explorador.vistos.at(-1)?.askHelp).toEqual({ href: '/como-fazer', label: 'Me ajuda' })
   explorador.desmontar()
-  const visionario = montar('visionario', true)
-  expect(visionario.vistos.at(-1)?.askHelp).toBeNull()
-  visionario.desmontar()
+  const realizador = montar('realizador', true)
+  expect(realizador.vistos.at(-1)?.askHelp).toBeNull()
+  realizador.desmontar()
 })

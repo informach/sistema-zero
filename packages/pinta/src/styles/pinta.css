@@ -3858,13 +3858,44 @@
    `--construtor`, `--inventor`), então a régua (toque, raio, relevo, trilho, coluna) é a mesma da
    faixa. Aqui só o que é do pixel: a folha com o `PixelCanvas`, os ajustes do trilho, a letra do
    atalho, as listas (camadas, estados, plano), os cartões do Conferir, as prévias e o rodapé do
-   Zappy do Inventor e do Arquiteto. O Arquiteto (`.pin-pixel--arquiteto`): toque 44, raio 14. */
+   Zappy do Inventor e do Arquiteto. O Arquiteto (`.pin-pixel--arquiteto`): toque 44, raio 14; o
+   Visionário (`.pin-pixel--visionario`): toque 44, raio 12. */
 [data-pinta-theme] .pin-pixel--arquiteto {
   --pfx-toque: var(--fx-toque, 2.75rem);
   --pfx-toque-g: var(--fx-toque-g, 3.25rem);
   --pfx-raio: var(--fx-raio, 0.875rem);
   --pfx-relevo: var(--fx-relevo, 3px);
   --pfx-lista: 2.75rem;
+}
+/* O Visionário no pixel (`.pin-pixel--visionario`, 18/12/2026; a raiz leva também o
+   `.pin-pixel--arquiteto`, e este vem depois): a régua da prancha do Visionário, toque 44, raio 12,
+   contorno 1, degrau 2, ladrilho 28, no chão azulado da plataforma. */
+[data-pinta-theme] .pin-pixel--visionario {
+  --pfx-toque: var(--fx-toque, 2.75rem);
+  --pfx-toque-g: var(--fx-toque-g, 2.75rem);
+  --pfx-raio: var(--fx-raio, 0.75rem);
+  --pfx-relevo: var(--fx-relevo, 2px);
+  --pfx-lista: 2.75rem;
+  --pin-vis-faixa: #a3271f;
+  --pin-vis-chao: #f4f6fb;
+  --pin-vis-fio: #dce2ee;
+  --pin-vis-degrau: #c3ccdd;
+  background: var(--pin-vis-chao);
+}
+[data-pinta-theme] .pin-pixel--visionario .pin-faisca-lad {
+  width: 1.75rem;
+  height: 1.75rem;
+  border-radius: 0.5rem;
+}
+[data-pinta-theme] .pin-pixel--visionario :is(.pin-construtor-mini, .pin-construtor-pilula) {
+  min-height: 2.75rem;
+  border-radius: 0.75rem;
+  box-shadow:
+    0 0 0 1px var(--pin-vis-fio),
+    0 2px 0 1px var(--pin-vis-degrau);
+}
+[data-pinta-theme] .pin-pixel--visionario .pin-construtor-mini[aria-disabled="true"] {
+  opacity: 0.6;
 }
 [data-pinta-theme] .pin-pixel-linha {
   position: relative;
@@ -3886,6 +3917,11 @@
   width: 100%;
   height: 100%;
   object-fit: contain;
+}
+/* A tela para mostrar do pixel: o quadro no tamanho do jogo, sem suavizar. */
+[data-pinta-theme] .pin-pixel--visionario .pin-visionario-mostrar__desenho .pin-pixel-imagem {
+  width: 100%;
+  height: 100%;
 }
 [data-pinta-theme] .pin-pixel-festa {
   display: grid;
@@ -4686,4 +4722,289 @@
   [data-pinta-theme] .pin-arquiteto-ab {
     grid-template-columns: minmax(0, 1fr);
   }
+}
+
+/* ── O PINTA DO VISIONÁRIO (18/12/2026, prancha 3 do canvas "Pinta e Molda para o Visionário") ──
+   O `VisionarioEditor` (montado pelo `FaiscaVectorEditor` com `band="visionario"`). A raiz leva os
+   modificadores do Explorador, do Construtor, do Inventor e do Arquiteto (as mesmas peças) e este,
+   que afina a régua da prancha: toque 44, raio 12, contorno 1, degrau 2, ladrilho 28, o chão
+   azulado da plataforma. A cor da faixa (#A3271F) só nos marcadores "nova nesta faixa". */
+[data-pinta-theme] .pin-faisca--visionario {
+  --pfx-toque: var(--fx-toque, 2.75rem);
+  --pfx-toque-g: var(--fx-toque-g, 2.75rem);
+  --pfx-raio: var(--fx-raio, 0.75rem);
+  --pfx-relevo: var(--fx-relevo, 2px);
+  --pfx-lista: 2.75rem;
+  --pin-vis-faixa: #a3271f;
+  --pin-vis-chao: #f4f6fb;
+  --pin-vis-fio: #dce2ee;
+  --pin-vis-degrau: #c3ccdd;
+  background: var(--pin-vis-chao);
+}
+[data-pinta-theme] .pin-faisca--visionario .pin-faisca-lad {
+  width: 1.75rem;
+  height: 1.75rem;
+  border-radius: 0.5rem;
+}
+[data-pinta-theme] .pin-faisca--visionario :is(.pin-construtor-mini, .pin-construtor-pilula) {
+  min-height: 2.75rem;
+  border-radius: 0.75rem;
+  box-shadow:
+    0 0 0 1px var(--pin-vis-fio),
+    0 2px 0 1px var(--pin-vis-degrau);
+}
+[data-pinta-theme] .pin-faisca--visionario .pin-construtor-mini[aria-disabled="true"] {
+  opacity: 0.6;
+}
+/* O trilho em grupos. */
+[data-pinta-theme] .pin-visionario-grupo {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  margin: 0;
+  padding: 0 0 0.375rem;
+  border: 0;
+  border-bottom: 1px solid var(--pin-vis-fio, #dce2ee);
+}
+[data-pinta-theme] .pin-visionario-grupo:last-child {
+  border-bottom: 0;
+}
+[data-pinta-theme] .pin-visionario-grupo__nome {
+  margin: 0.25rem 0 0;
+  color: #4a5470;
+  font-size: 0.6875rem;
+  font-weight: 900;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+[data-pinta-theme] .pin-visionario-nova {
+  position: absolute;
+  top: 0.25rem;
+  left: 0.25rem;
+  display: inline-block;
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 999px;
+  background: var(--pin-vis-faixa, #a3271f);
+}
+[data-pinta-theme] .pin-visionario-alinhar {
+  position: relative;
+}
+[data-pinta-theme] .pin-visionario-alinhar .pin-visionario-nova {
+  position: static;
+}
+[data-pinta-theme] .pin-visionario-projeto {
+  overflow: hidden;
+  max-width: 22rem;
+  color: #4a5470;
+  font-size: 0.8125rem;
+  font-weight: 700;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+/* Desenhar: a fase e a composição. */
+[data-pinta-theme] .pin-visionario-cartao {
+  display: flex;
+  flex-direction: column;
+  gap: 0.375rem;
+  padding: 0.75rem;
+  border-radius: 0.75rem;
+  background: #eef1f8;
+}
+[data-pinta-theme] .pin-visionario-cartao[data-fase="arte"] {
+  background: #dcf0e4;
+}
+[data-pinta-theme] .pin-visionario-cartao > p {
+  margin: 0;
+}
+[data-pinta-theme] .pin-visionario-lista {
+  margin: 0;
+  padding-left: 1.125rem;
+  font-weight: 800;
+}
+[data-pinta-theme] .pin-visionario-grade {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.375rem;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+[data-pinta-theme] .pin-visionario-passo {
+  align-items: center;
+}
+[data-pinta-theme] .pin-visionario-passo__valor {
+  min-width: 2rem;
+  font-weight: 900;
+  text-align: center;
+}
+/* Testar: as abas, a tela para mostrar, as pessoas e o custo. */
+[data-pinta-theme] .pin-visionario-subs {
+  flex: none;
+}
+[data-pinta-theme] .pin-visionario-mostrar {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 0.5rem;
+  min-height: 0;
+  padding: 0.75rem;
+  border-radius: 0.75rem;
+  background: #fff;
+  box-shadow:
+    0 0 0 1px var(--pin-vis-fio, #dce2ee),
+    0 2px 0 1px var(--pin-vis-degrau, #c3ccdd);
+}
+[data-pinta-theme] .pin-visionario-mostrar > p {
+  margin: 0;
+}
+[data-pinta-theme] .pin-visionario-mostrar__tela {
+  display: grid;
+  flex: 1;
+  min-height: 10rem;
+  place-items: center;
+  border-radius: 0.75rem;
+  background: #1b2540;
+}
+[data-pinta-theme] .pin-visionario-mostrar__desenho {
+  max-width: 100%;
+  max-height: 100%;
+}
+[data-pinta-theme] .pin-visionario-mostrar__desenho > svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+[data-pinta-theme] .pin-visionario-mostrar[data-anima] .pin-visionario-mostrar__desenho {
+  animation: pin-visionario-aparece 160ms ease-out;
+}
+[data-pinta-theme] .pin-visionario-mostrar__escondido {
+  margin: 0;
+  color: #fff;
+  font-size: 1.125rem;
+  font-weight: 900;
+}
+@keyframes pin-visionario-aparece {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-pinta-theme] .pin-visionario-mostrar[data-anima] .pin-visionario-mostrar__desenho {
+    animation: none;
+  }
+}
+[data-pinta-theme] .pin-visionario-confirma {
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+  min-height: 2.75rem;
+  font-weight: 800;
+  cursor: pointer;
+}
+[data-pinta-theme] .pin-visionario-confirma > input {
+  width: 1.375rem;
+  height: 1.375rem;
+  flex: none;
+  accent-color: #1b5cf3;
+}
+[data-pinta-theme] .pin-visionario-azul {
+  background: #1b5cf3;
+  color: #fff;
+  box-shadow: 0 2px 0 #1343b8;
+}
+[data-pinta-theme] .pin-visionario-azul[aria-disabled="true"] {
+  background: #eef1f8;
+  color: #4a5470;
+  box-shadow: none;
+}
+[data-pinta-theme] .pin-visionario-pergunta {
+  margin: 0;
+  padding: 0.625rem 0.75rem;
+  border-radius: 0.75rem;
+  background: #fff;
+  font-weight: 800;
+  box-shadow: 0 0 0 1px var(--pin-vis-fio, #dce2ee);
+}
+[data-pinta-theme] .pin-visionario-aviso[data-induz] {
+  color: #a3261f;
+  font-weight: 800;
+}
+[data-pinta-theme] .pin-visionario-registro,
+[data-pinta-theme] .pin-visionario-criterio,
+[data-pinta-theme] .pin-visionario-marco {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  padding: 0.625rem;
+  border-radius: 0.75rem;
+  background: #eef1f8;
+}
+[data-pinta-theme] .pin-visionario-registro[data-bate="nao"] {
+  box-shadow: inset 3px 0 0 #f0a39c;
+}
+[data-pinta-theme] .pin-visionario-numeros {
+  margin: 0;
+}
+[data-pinta-theme] .pin-visionario-numeros dd {
+  font-weight: 900;
+}
+[data-pinta-theme] .pin-visionario-numero {
+  max-width: 5rem;
+}
+[data-pinta-theme] .pin-visionario-estudo {
+  margin: 0;
+  padding: 0.625rem 0.75rem;
+  border-radius: 0.75rem;
+  background: #fff3c4;
+  color: #7a5200;
+  font-weight: 800;
+}
+/* Painéis: proposta, entrega e apoios. */
+[data-pinta-theme] .pin-visionario-da-aula {
+  display: flex;
+  flex-direction: column;
+  gap: 0.375rem;
+  padding: 0.75rem;
+  border-radius: 0.75rem;
+  background: #e2ebff;
+}
+[data-pinta-theme] .pin-visionario-credito fieldset {
+  flex-wrap: wrap;
+}
+[data-pinta-theme] .pin-visionario-arquivos {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+[data-pinta-theme] .pin-visionario-mural {
+  font-weight: 800;
+}
+[data-pinta-theme] .pin-visionario-estudo-botao {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.125rem;
+}
+[data-pinta-theme] .pin-visionario-estudo-botao > span {
+  color: #4a5470;
+  font-weight: 700;
+}
+[data-pinta-theme] .pin-visionario-orientacao {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 2.75rem;
+  text-decoration: none;
+}
+/* O rodapé: a linha de estado e o Zappy só quando pedido. */
+[data-pinta-theme] .pin-visionario-rodape .pin-visionario-dica {
+  flex: none;
+}
+[data-pinta-theme] .pin-faisca--visionario :is(button, select, input, a):focus-visible {
+  outline: 3px solid #1b5cf3;
+  outline-offset: 2px;
 }

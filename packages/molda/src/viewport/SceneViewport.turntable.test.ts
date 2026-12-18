@@ -1,5 +1,12 @@
 import { afterEach, beforeEach, expect, test } from 'bun:test'
-import { AxesHelper, type Camera, OrthographicCamera, type Scene, Vector3 } from 'three'
+import {
+  AxesHelper,
+  type Camera,
+  OrthographicCamera,
+  PerspectiveCamera,
+  type Scene,
+  Vector3,
+} from 'three'
 import { createModelAsset } from '../core/model'
 import { sceneBounds } from '../scene/bounds'
 import { indexSceneDocument } from '../scene/documentIndex'
@@ -257,6 +264,55 @@ test('sem os rótulos pedidos (Faísca), a mesa presa não mostra casas', () => 
     f.viewport.setTurntableStop(0)
     f.tick()
     expect(f.canvas.parentElement!.querySelectorAll('.mld-ground-casas > span').length).toBe(0)
+  } finally {
+    f.close()
+  }
+})
+
+test('a Cônica do Visionário: a mesa presa em perspectiva na mesma diagonal, e o toque segue a câmera', () => {
+  const f = setup()
+  try {
+    const id = f.source.nodes[0]!.id
+    f.viewport.setTurntableStop(0)
+    f.tick()
+    // O padrão segue ortográfico (as outras faixas não pedem nada).
+    expect(f.camera).toBeInstanceOf(OrthographicCamera)
+    f.viewport.setProjection('perspective')
+    f.tick()
+    const camera = f.camera as PerspectiveCamera
+    expect(camera).toBeInstanceOf(PerspectiveCamera)
+    const look = new Vector3()
+    camera.getWorldDirection(look)
+    expect(look.negate().distanceTo(new Vector3(...turntableDirection(0)))).toBeLessThan(1e-9)
+    // O enquadramento cabe a mesa e o modelo: a caixa inteira cai dentro da imagem.
+    const box = sceneBounds(indexSceneDocument(f.source), { includeHidden: false })!
+    for (const x of [box.min[0], box.max[0]])
+      for (const y of [box.min[1], box.max[1]])
+        for (const z of [box.min[2], box.max[2]]) {
+          const p = new Vector3(x, y, z).project(camera)
+          expect(Math.abs(p.x) <= 1 && Math.abs(p.y) <= 1).toBe(true)
+        }
+    // Tocar no meio da caixa, projetado pela câmera em perspectiva, escolhe a peça.
+    const meio = new Vector3(
+      (box.min[0] + box.max[0]) / 2,
+      (box.min[1] + box.max[1]) / 2,
+      (box.min[2] + box.max[2]) / 2,
+    ).project(camera)
+    const x = ((meio.x + 1) / 2) * 320
+    const y = ((1 - meio.y) / 2) * 180
+    f.pointer('pointerdown', 7, x, y, 1)
+    f.pointer('pointerup', 7, x, y)
+    expect(f.picks.at(-1)).toBe(id)
+    // As vistas retas seguem ortográficas; voltar à diagonal devolve a perspectiva pedida.
+    f.viewport.setView('front')
+    f.tick()
+    expect(f.camera).toBeInstanceOf(OrthographicCamera)
+    f.viewport.setTurntableStop(0)
+    f.tick()
+    expect(f.camera).toBeInstanceOf(PerspectiveCamera)
+    f.viewport.setProjection('orthographic')
+    f.tick()
+    expect(f.camera).toBeInstanceOf(OrthographicCamera)
   } finally {
     f.close()
   }

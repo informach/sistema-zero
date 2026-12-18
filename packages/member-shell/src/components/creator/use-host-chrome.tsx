@@ -55,6 +55,7 @@ export function useHostChrome({
   syncing = false,
   resolveBack = backToCreation,
   askHelp = null,
+  askGuidance = null,
   frame = null,
 }: {
   cloud: CreationsCloud | null
@@ -62,6 +63,8 @@ export function useHostChrome({
   resolveBack?: (pathname: string) => BackDestination
   /** O "Me ajuda" da barra (só a tela da Faísca pede). Passe um objeto estável ou `null`. */
   askHelp?: { href: string; label: string } | null
+  /** O "Pedir orientação à equipe" do Visionário no Pinta. Objeto estável ou `null`. */
+  askGuidance?: { href: string; label: string } | null
   /** A moldura do Família (só a página adulta manda). Objeto estável da página ou `null`. */
   frame?: HostEditorFrameData | null
 }): { chrome: HostChrome; announcement: string } {
@@ -105,13 +108,31 @@ export function useHostChrome({
         : null,
     [helpHref, helpLabel, router],
   )
+  const guidanceHref = askGuidance?.href ?? null
+  const guidanceLabel = askGuidance?.label ?? null
+  const guidance = useMemo<HostChromeHelp | null>(
+    () =>
+      guidanceHref && guidanceLabel
+        ? { label: guidanceLabel, href: guidanceHref, onNavigate: () => router.push(guidanceHref) }
+        : null,
+    [guidanceHref, guidanceLabel, router],
+  )
   const frameInfo = useMemo<HostEditorFrame | null>(
     () => (frame ? { ...frame, onNavigate: (href: string) => router.push(href) } : null),
     [frame, router],
   )
   const chrome = useMemo<HostChrome>(
-    () => ({ menu: null, status, back, account, askHelp: help, frame: frameInfo }),
-    [status, back, account, help, frameInfo],
+    () => ({
+      menu: null,
+      status,
+      back,
+      account,
+      askHelp: help,
+      // Só com o botão: sem ele, o objeto fica como antes (a chave nem aparece).
+      ...(guidance ? { askGuidance: guidance } : {}),
+      frame: frameInfo,
+    }),
+    [status, back, account, help, guidance, frameInfo],
   )
   return { chrome, announcement: view?.announce ? view.text : '' }
 }

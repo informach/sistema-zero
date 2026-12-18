@@ -30,6 +30,7 @@ import {
   CENA_VIVA_PREVISAO_PERSONAGENS,
   CONHECA_TEMAS,
   JEITO_PREDICTION_SCENE_IDS,
+  LESSON_BRIEF_LIMITS,
   MATERIALS_TEXT_MAX_CHARS,
   MAX_STUDIO_ART_SLOTS,
   MOLDA_LESSON_MAX_TRIANGLES,
@@ -1351,6 +1352,26 @@ const ArtSlotNameSchema = t.String({
   maxLength: ART_SLOT_NAME_MAX_CHARS,
   pattern: ART_SLOT_NAME_PATTERN.source,
 })
+/**
+ * A Proposta da parte (Visionário, 18/12/2026; `LessonBrief` em `core/src/learning/lesson-brief.ts`)
+ * nos blocos do Pinta e do Molda. Estrita aqui; a régua inteira (aparado, sem repetir, `pedirTeste`
+ * só `true`) é o `lessonBriefIssue` do core, no `assertBlockCoherent`. ⚠️ Sem declarar, o `normalize`
+ * do Elysia APAGARIA o campo em silêncio. O members com este esquema sobe antes de o Admin gravar.
+ */
+const LessonBriefSchema = t.Object(
+  {
+    publico: t.Optional(t.String({ minLength: 1, maxLength: LESSON_BRIEF_LIMITS.publico })),
+    criterios: t.Optional(
+      t.Array(t.String({ minLength: 1, maxLength: LESSON_BRIEF_LIMITS.criterio }), {
+        minItems: 1,
+        maxItems: LESSON_BRIEF_LIMITS.criterios,
+      }),
+    ),
+    pedirTeste: t.Optional(t.Literal(true)),
+  },
+  { additionalProperties: false },
+)
+
 /** Bloco Estúdio: editor pré-configurado embutido na aula (ver domain/course/lesson-block.ts). */
 const StudioBlockSchema = t.Object({
   // Retain only so legacy writers reject explicitly instead of silently stripping the field.
@@ -1431,6 +1452,8 @@ const PintaBlockSchema = t.Object({
   artSlot: t.Optional(
     t.Object({ name: ArtSlotNameSchema, replaces: t.Optional(ArtSlotNameSchema) }),
   ),
+  /** A Proposta da parte (Visionário): ver `LessonBriefSchema`. */
+  brief: t.Optional(LessonBriefSchema),
 })
 
 /**
@@ -1460,6 +1483,8 @@ const MoldaBlockSchema = t.Object({
   maxTriangles: t.Optional(t.Integer({ minimum: 1, maximum: MOLDA_LESSON_MAX_TRIANGLES })),
   /** A vaga de arte que o modelo 3D preenche (só o nome: entra nos materiais do jogo). */
   artSlot: t.Optional(t.Object({ name: ArtSlotNameSchema })),
+  /** A Proposta da parte (Visionário): ver `LessonBriefSchema`. */
+  brief: t.Optional(LessonBriefSchema),
 })
 
 /**

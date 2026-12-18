@@ -1,4 +1,9 @@
-import { ARQUITETO_FORMATO, CONSTRUTOR_FORMATO, INVENTOR_FORMATO } from './named-versions'
+import {
+  ARQUITETO_FORMATO,
+  CONSTRUTOR_FORMATO,
+  INVENTOR_FORMATO,
+  VISIONARIO_FORMATO,
+} from './named-versions'
 
 /**
  * A versão que o Molda DECLARA à conta (`creations.format_version`), na criação livre e no
@@ -22,10 +27,12 @@ export const MOLDA_SCENE_FORMAT_VERSION = 2
 
 /**
  * O piso da declarada: a geração que o gravador de agora PODE escrever, pelos interruptores do
- * rollout (o mesmo critério do `sceneToJson`). 5 com `ARQUITETO_FORMATO.grava`, 4 com o do
+ * rollout (o mesmo critério do `sceneToJson`). 6 com `VISIONARIO_FORMATO.grava`, 5 com o do
+ * Arquiteto, 4 com o do
  * Inventor, 3 com o do Construtor, senão 2. Função do passo publicado, nunca do conteúdo.
  */
 export function moldaWriteFormatFloor(): number {
+  if (VISIONARIO_FORMATO.grava) return 6
   if (ARQUITETO_FORMATO.grava) return 5
   if (INVENTOR_FORMATO.grava) return 4
   if (CONSTRUTOR_FORMATO.grava) return 3

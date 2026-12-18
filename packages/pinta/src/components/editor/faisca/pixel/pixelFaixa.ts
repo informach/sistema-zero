@@ -2,7 +2,8 @@
  * O desenho em PIXEL de cada faixa (`FAIXA_NO_PIXEL`, 17/12/2026, plano §3): os dados e as contas da
  * casca `FaiscaPixelEditor`, sem React. Que ferramentas cada faixa mostra (com o nome e a letra do
  * dicionário comum), quantos quadros, que cores, e o trabalho que a faixa grava no documento de pixel
- * (plano, conferências do "Conferir no jogo" e o trabalho do Arquiteto).
+ * (plano, conferências do "Conferir no jogo" e o trabalho do Arquiteto), e as contas do Visionário
+ * (custo medido e as cinzas do protótipo).
  *
  * ⭐ A faixa é comparada pelo NOME exato (nunca `creatorBandLayout`). Cada faixa leva o que a de
  * baixo tem e acrescenta (`faixaChega`).
@@ -24,6 +25,7 @@ import {
   withoutInventorWork,
 } from '@sistemazero/core/creations/inventor-work'
 import { FAIXA_NO_PIXEL } from '@sistemazero/core/creations/named-versions'
+import { withoutVisionarioWork } from '@sistemazero/core/creations/visionario-work'
 import {
   PINTA_PIXEL_TOOL_NAMES,
   type PintaPixelToolNameId,
@@ -34,6 +36,7 @@ import { newId } from '../../../../core/id'
 import { TRANSPARENT_INDEX } from '../../../../core/palette'
 import type { PintaBitmap, PixelLayeredAsset } from '../../../../core/project'
 import { PINTA_LIMITS } from '../../../../core/projectConfig'
+import { assetToJson } from '../../../../export/assetJson'
 import { flattenCels } from '../../../../pixel/layers'
 import { paintedBounds, type SelectionRect } from '../../../../pixel/selection'
 import type { FaixaDoEditor } from '../faiscaEditor'
@@ -46,6 +49,7 @@ const ORDEM: readonly FaixaDoPixel[] = [
   'construtor',
   'inventor',
   'arquiteto',
+  'visionario',
 ]
 
 /** A faixa `band` já tem o que começa na faixa `desde`? (cada degrau leva o de baixo) */
@@ -56,7 +60,7 @@ export function faixaChega(band: FaixaDoPixel, desde: FaixaDoPixel): boolean {
 /**
  * As ferramentas de cada faixa, na ordem do trilho (plano §3). Faísca: Lápis (grosso), Apagar e
  * Balde. Explorador: + Linha, Retângulo, Círculo e Pegar cor. Construtor: + Escolher (e mover).
- * Inventor e Arquiteto: + Trocar cor.
+ * Inventor, Arquiteto e Visionário: + Trocar cor (o Visionário acrescenta painéis, não ferramentas).
  */
 export const PIXEL_TOOLS_DA_FAIXA: Readonly<Record<FaixaDoPixel, readonly PintaPixelToolNameId[]>> =
   {
@@ -75,6 +79,17 @@ export const PIXEL_TOOLS_DA_FAIXA: Readonly<Record<FaixaDoPixel, readonly PintaP
       'recolor',
     ],
     arquiteto: [
+      'pencil',
+      'eraser',
+      'fill',
+      'line',
+      'rect',
+      'ellipse',
+      'picker',
+      'select',
+      'recolor',
+    ],
+    visionario: [
       'pencil',
       'eraser',
       'fill',
@@ -132,6 +147,7 @@ export function quadrosMaxDoPixel(band: FaixaDoPixel): number {
     construtor: 8,
     inventor: 12,
     arquiteto: 12,
+    visionario: 12,
   }
   return Math.min(porFaixa[band], PINTA_LIMITS.maxFramesPerAnimation)
 }
@@ -228,8 +244,9 @@ export function comTrabalhoNoPixel<A extends PixelLayeredAsset, K extends ChaveD
  * mexer nos pixels, nos quadros, no tamanho ou no que aparece, sim.
  */
 export function conteudoDoPixelParaConferir(asset: PixelLayeredAsset): Record<string, unknown> {
-  const wire = withoutArquitetoWork(
-    withoutInventorWork(pintaAssetToWire(asset) as Record<string, unknown>),
+  // O trabalho do Visionário (Proposta, testes, licenças…) também não é o desenho.
+  const wire = withoutVisionarioWork(
+    withoutArquitetoWork(withoutInventorWork(pintaAssetToWire(asset) as Record<string, unknown>)),
   ) as Record<string, unknown>
   const camadas = Array.isArray(wire.layers)
     ? (wire.layers as Array<{ id?: unknown; visible?: unknown }>).map((layer) => ({
@@ -348,4 +365,96 @@ export function comArquiteto<A extends PixelLayeredAsset>(
     else proximo[chave] = valor
   }
   return comTrabalhoNoPixel(asset, 'arquiteto', proximo as ArquitetoWork)
+}
+
+// ── O trabalho do Visionário (18/12/2026) ───────────────────────────────────
+
+/** Os quadros achatados do desenho: todos os quadros de todas as animações, ou o cenário. */
+function quadrosAchatados(asset: PixelLayeredAsset): PintaBitmap[] {
+  const frames =
+    asset.kind === 'pixel-sprite'
+      ? asset.animations.flatMap((animation) => animation.frames)
+      : [asset.cels]
+  const out: PintaBitmap[] = []
+  for (const cels of frames) {
+    const bitmap = flattenCels(cels, asset.layers)
+    if (bitmap) out.push(bitmap)
+  }
+  return out
+}
+
+export interface CustoDoPixel {
+  /** Quadradinhos pintados, somados em todos os quadros (as camadas visíveis achatadas). */
+  pintados: number
+  /** Cores da paleta que aparecem em algum quadro. */
+  cores: number
+  /** Quadros do desenho (o cenário conta 1). */
+  quadros: number
+}
+
+/** O custo do desenho de pixel: o que o arquivo carrega, medido (nunca votado). */
+export function custoDoPixel(asset: PixelLayeredAsset): CustoDoPixel {
+  const quadros =
+    asset.kind === 'pixel-sprite'
+      ? asset.animations.reduce((total, animation) => total + animation.frames.length, 0)
+      : 1
+  let pintados = 0
+  const usadas = new Set<number>()
+  for (const bitmap of quadrosAchatados(asset)) {
+    for (const value of bitmap.data) {
+      if (value === TRANSPARENT_INDEX) continue
+      pintados += 1
+      usadas.add(value)
+    }
+  }
+  return { pintados, cores: usadas.size, quadros }
+}
+
+/** O peso do `.pinta.json` deste desenho, em bytes (`null` se não deu para medir). */
+export function pesoDoPixel(asset: PixelLayeredAsset): number | null {
+  try {
+    return new TextEncoder().encode(assetToJson(asset)).byteLength
+  } catch {
+    return null
+  }
+}
+
+/** Quanto a cor se afasta do cinza (0 = cinza puro). */
+function croma(hex: string): number {
+  const valor = /^#([0-9a-f]{6})$/i.exec(hex)?.[1]
+  if (!valor) return Number.POSITIVE_INFINITY
+  const r = Number.parseInt(valor.slice(0, 2), 16)
+  const g = Number.parseInt(valor.slice(2, 4), 16)
+  const b = Number.parseInt(valor.slice(4, 6), 16)
+  return Math.max(r, g, b) - Math.min(r, g, b)
+}
+
+/** A luz da cor (para pôr as cinzas do claro ao escuro). */
+function luz(hex: string): number {
+  const valor = /^#([0-9a-f]{6})$/i.exec(hex)?.[1]
+  if (!valor) return 0
+  const r = Number.parseInt(valor.slice(0, 2), 16)
+  const g = Number.parseInt(valor.slice(2, 4), 16)
+  const b = Number.parseInt(valor.slice(4, 6), 16)
+  return 0.2126 * r + 0.7152 * g + 0.0722 * b
+}
+
+/** Quantas cinzas o protótipo mostra. */
+export const CINZAS_DO_PROTOTIPO = 4
+
+/**
+ * As cinzas do protótipo no pixel: o desenho é indexado na paleta (não dá para pintar uma cor de
+ * fora), então são as 4 cores DA PALETA mais perto do cinza, do claro ao escuro. Índices de paleta.
+ */
+export function cinzasDaPaleta(colors: readonly string[]): number[] {
+  const indices: number[] = []
+  colors.forEach((hex, index) => {
+    if (index !== TRANSPARENT_INDEX && hex) indices.push(index)
+  })
+  return indices
+    .map((index, ordem) => ({ index, ordem, hex: colors[index] ?? '' }))
+    .sort((a, b) => croma(a.hex) - croma(b.hex) || a.ordem - b.ordem)
+    .slice(0, CINZAS_DO_PROTOTIPO)
+    .sort((a, b) => luz(b.hex) - luz(a.hex))
+    .map((item) => item.index)
 }

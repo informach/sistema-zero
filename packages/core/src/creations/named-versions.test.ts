@@ -10,6 +10,7 @@ import {
   type NamedVersion,
   namedVersionsChars,
   restoreNamedVersion,
+  VISIONARIO_FORMATO,
 } from './named-versions'
 
 const versao = (id: string, snapshot = id, name = id): NamedVersion<string> => ({
@@ -98,10 +99,10 @@ test('quem guarda pode medir do seu jeito (o Molda conta os pixels como base64)'
 })
 
 test('Pinta e Molda só abrem as telas que conseguem gravar o trabalho da faixa', () => {
-  const flags = [CONSTRUTOR_FORMATO, INVENTOR_FORMATO, ARQUITETO_FORMATO]
+  const flags = [CONSTRUTOR_FORMATO, INVENTOR_FORMATO, ARQUITETO_FORMATO, VISIONARIO_FORMATO]
   const saved = flags.map((flag) => flag.grava)
   try {
-    for (let mask = 0; mask < 8; mask++) {
+    for (let mask = 0; mask < 16; mask++) {
       flags.forEach((flag, i) => {
         flag.grava = Boolean(mask & (1 << i))
       })
@@ -110,7 +111,9 @@ test('Pinta e Molda só abrem as telas que conseguem gravar o trabalho da faixa'
       expect(creationEditorBand('construtor')).toBe(mask & 1 ? 'construtor' : null)
       expect(creationEditorBand('inventor')).toBe(mask & 2 ? 'inventor' : null)
       expect(creationEditorBand('arquiteto')).toBe((mask & 6) === 6 ? 'arquiteto' : null)
-      for (const band of ['visionario', 'realizador', null, undefined] as const) {
+      // O Visionário grava também o trabalho do Arquiteto e o do Inventor por baixo.
+      expect(creationEditorBand('visionario')).toBe((mask & 14) === 14 ? 'visionario' : null)
+      for (const band of ['realizador', null, undefined] as const) {
         expect(creationEditorBand(band)).toBeNull()
       }
     }

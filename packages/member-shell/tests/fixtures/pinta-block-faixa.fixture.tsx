@@ -69,6 +69,7 @@ mock.module('@sistemazero/pinta/assets/lesson', () => ({
 
 const { LessonCopyProvider } = await import('../../src/components/lesson-copy-context')
 const { LessonPlayerProvider } = await import('../../src/components/lesson-player-context')
+const { LessonSectionProvider } = await import('../../src/components/lesson-section-context')
 const { PintaBlockView } = await import('../../src/components/pinta/pinta-block')
 const { KIDS_LESSON_COPY } = await import('../../src/lib/lesson-copy-kids')
 
@@ -144,7 +145,12 @@ async function esperar(cond: () => boolean, ms = 3000) {
 }
 
 async function montar(
-  options: { content?: Record<string, unknown>; player?: Record<string, unknown> } = {},
+  options: {
+    content?: Record<string, unknown>
+    player?: Record<string, unknown>
+    /** O título da parte em volta (o objetivo da Proposta do Visionário). */
+    secao?: string
+  } = {},
 ) {
   const refresh = mock(() => {})
   const container = document.createElement('div')
@@ -163,12 +169,16 @@ async function montar(
     root.render(
       <LessonCopyProvider value={KIDS_LESSON_COPY}>
         <LessonPlayerProvider value={player as never}>
-          <PintaBlockView
-            blockId={BLOCO}
-            blockRevision="rev-1"
-            content={{ kind: 'pinta', initialAsset: null, ...options.content } as never}
-            pintaState={null}
-          />
+          <LessonSectionProvider
+            value={options.secao ? { titulo: options.secao, temDialogo: false } : null}
+          >
+            <PintaBlockView
+              blockId={BLOCO}
+              blockRevision="rev-1"
+              content={{ kind: 'pinta', initialAsset: null, ...options.content } as never}
+              pintaState={null}
+            />
+          </LessonSectionProvider>
         </LessonPlayerProvider>
       </LessonCopyProvider>,
     )
@@ -231,4 +241,28 @@ test('a voz do Zappy só vai à tela da faixa quando o player do Kids liga', asy
   await desmontar()
   await montar({ player: { creatorZappyVoice: true } })
   expect(typeof props?.renderPlatformListen).toBe('function')
+})
+
+test('a Proposta da parte chega ao <PintaLesson>: o título da parte e o brief do bloco', async () => {
+  await montar({
+    secao: '  Desenhe o herói da turma ',
+    content: {
+      brief: { publico: 'a turma do 6º ano', criterios: ['Lê de longe'], pedirTeste: true },
+    },
+  })
+  expect(props?.lessonBrief).toEqual({
+    objetivo: 'Desenhe o herói da turma',
+    publico: 'a turma do 6º ano',
+    criterios: ['Lê de longe'],
+    pedirTeste: true,
+  })
+  await desmontar()
+  // Sem parte em volta e sem brief (ou com um torto): só o objetivo vazio.
+  await montar({ content: { brief: { pedirTeste: false } } })
+  expect(props?.lessonBrief).toEqual({
+    objetivo: '',
+    publico: '',
+    criterios: [],
+    pedirTeste: false,
+  })
 })

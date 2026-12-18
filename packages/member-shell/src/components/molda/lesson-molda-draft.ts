@@ -86,7 +86,7 @@ const versao = (raw: unknown): number | null => {
 
 /**
  * A cópia da conta, baixada e conferida: até o teto de leitura do Molda (3 do Construtor, 4 do
- * Inventor, 5 do Arquiteto) volta; acima dele é página desatualizada. Vale a versão declarada à
+ * Inventor, 5 do Arquiteto, 6 do Visionário) volta; acima dele é página desatualizada. Vale a versão declarada à
  * conta e a do próprio JSON.
  */
 async function baixarModelo(remote: LessonDraftRemote): Promise<unknown> {

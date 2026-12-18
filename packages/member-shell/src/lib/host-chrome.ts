@@ -98,6 +98,11 @@ export interface HostChrome {
   back: HostChromeBack | null
   account: HostChromeAccount | null
   askHelp: HostChromeHelp | null
+  /**
+   * "Pedir orientação à equipe" do painel Apoios do Visionário (18/12/2026, só o Pinta). Ausente ou
+   * `null`, o botão não aparece.
+   */
+  askGuidance?: HostChromeHelp | null
   /** A moldura do Família; ausente ou `null` = a barra de sempre (Kids, aulas, playground). */
   frame?: HostEditorFrame | null
 }
