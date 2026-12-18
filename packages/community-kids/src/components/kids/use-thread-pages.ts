@@ -9,6 +9,21 @@ import { listaQuery, type MuralSort } from './mural-sort'
 
 const enc = encodeURIComponent
 
+/** A turma filtra autores da oficina. Ao escolher a equipe, voltamos à ordem da faixa. */
+export function useMuralFilters(turma = false) {
+  const [origin, setOrigin] = useState<MuralOrigin>('all')
+  const [sort, setSort] = useState<MuralSort>(turma ? 'turma' : 'activity')
+  function onOriginChange(next: MuralOrigin) {
+    if (next === 'team' && sort === 'turma') setSort('activity')
+    setOrigin(next)
+  }
+  function onSortChange(next: MuralSort) {
+    if (next === 'turma') setOrigin('all')
+    setSort(next)
+  }
+  return { origin, sort, onOriginChange, onSortChange }
+}
+
 /**
  * A lista de tópicos de um canal (o Clube e o Mural) e as páginas dela, por cursor.
  *
