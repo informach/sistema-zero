@@ -1,10 +1,14 @@
 import { z } from 'zod'
 import { EXPLORADOR_DESENHOS_CANGURU } from './explorador-desenhos-canguru'
+import { CONSTRUTOR_DESENHOS_CANGURU_E } from './explorador-desenhos-construtor-canguru-e'
+import { CONSTRUTOR_DESENHOS_CANGURU_P } from './explorador-desenhos-construtor-canguru-p'
+import { CONSTRUTOR_DESENHOS_FASE1 } from './explorador-desenhos-construtor-fase1'
+import { CONSTRUTOR_DESENHOS_FASE2 } from './explorador-desenhos-construtor-fase2'
 import { EXPLORADOR_DESENHOS_FASE1 } from './explorador-desenhos-fase1'
 import { EXPLORADOR_DESENHOS_FASE2 } from './explorador-desenhos-fase2'
 
 /**
- * A figura das provas do Explorador: um desenho de uma lista fechada, feito em código pelo
+ * A figura das provas do Explorador e do Construtor: um desenho de uma lista fechada, feito em código pelo
  * player (como os jogos), com parâmetros pequenos. As primitivas genéricas (círculo, retângulo,
  * polígono, linha e texto) não desenham contas, setas que giram ou meias na gaveta.
  *
@@ -14,6 +18,10 @@ export const EXPLORADOR_DESENHOS = [
   ...EXPLORADOR_DESENHOS_FASE1,
   ...EXPLORADOR_DESENHOS_FASE2,
   ...EXPLORADOR_DESENHOS_CANGURU,
+  ...CONSTRUTOR_DESENHOS_FASE1,
+  ...CONSTRUTOR_DESENHOS_FASE2,
+  ...CONSTRUTOR_DESENHOS_CANGURU_P,
+  ...CONSTRUTOR_DESENHOS_CANGURU_E,
 ] as readonly string[]
 
 export type ExploradorDesenho = (typeof EXPLORADOR_DESENHOS)[number]

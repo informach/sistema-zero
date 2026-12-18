@@ -906,7 +906,7 @@
       "profile": "construtor",
       "kind": "simulados",
       "files": [
-        "docs/aulas-interativas/construtor/matematica-olimpica/simulados/importacao/adaptado-canguru-e.json"
+        "docs/aulas-interativas/construtor/matematica-olimpica/simulados/importacao/adaptado-canguru-e.v2.json"
       ],
       "items": 1
     },
@@ -916,7 +916,7 @@
       "profile": "construtor",
       "kind": "simulados",
       "files": [
-        "docs/aulas-interativas/construtor/matematica-olimpica/simulados/importacao/canguru-p.json"
+        "docs/aulas-interativas/construtor/matematica-olimpica/simulados/importacao/canguru-p.v2.json"
       ],
       "items": 1
     },
@@ -926,7 +926,7 @@
       "profile": "construtor",
       "kind": "simulados",
       "files": [
-        "docs/aulas-interativas/construtor/matematica-olimpica/simulados/importacao/mirim-2-fase-1.json"
+        "docs/aulas-interativas/construtor/matematica-olimpica/simulados/importacao/mirim-2-fase-1.v2.json"
       ],
       "items": 1
     },
@@ -936,7 +936,7 @@
       "profile": "construtor",
       "kind": "simulados",
       "files": [
-        "docs/aulas-interativas/construtor/matematica-olimpica/simulados/importacao/mirim-2-fase-2.json"
+        "docs/aulas-interativas/construtor/matematica-olimpica/simulados/importacao/mirim-2-fase-2.v2.json"
       ],
       "items": 1
     },

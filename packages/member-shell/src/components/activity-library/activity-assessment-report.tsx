@@ -141,6 +141,15 @@ export function ActivityAssessmentReportView({ report }: { report: ActivityAsses
               Pediu a leitura em {report.readQuestions} das {report.total}.
             </p>
           ) : null}
+          {report.markedQuestions !== null ? (
+            <p className="text-sm">
+              {report.markedQuestions === 0
+                ? 'Não deixou nenhuma questão marcada para revisar.'
+                : report.markedQuestions === 1
+                  ? 'Deixou 1 questão marcada para revisar.'
+                  : `Deixou ${report.markedQuestions} questões marcadas para revisar.`}
+            </p>
+          ) : null}
           <p className="text-sm text-muted-foreground">{ASSESSMENT_TIMING_NOTE}</p>
         </section>
       ) : null}
@@ -190,6 +199,9 @@ export function ActivityAssessmentReportView({ report }: { report: ActivityAsses
                       {' '}
                       · aula {two(question.lesson)}
                     </span>
+                  ) : null}
+                  {question.flagged ? (
+                    <span className="text-muted-foreground"> · marcada para revisar</span>
                   ) : null}
                 </td>
                 <td className="p-2">

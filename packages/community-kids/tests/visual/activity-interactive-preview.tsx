@@ -138,11 +138,16 @@ const CORES_DO_SIMULADO = {
 const JOGOS_DO_EXPLORADOR = Object.fromEntries(
   Array.from({ length: 18 }, (_, i) => [i + 1, `#jogo-${String(i + 1).padStart(2, '0')}`]),
 )
+const JOGOS_DO_CONSTRUTOR = Object.fromEntries(
+  Array.from({ length: 25 }, (_, i) => [i + 1, `#jogo-${String(i + 1).padStart(2, '0')}`]),
+)
 
 /**
- * O Simulado do Explorador (`?simulado=mirim-1-fase-1`): a tentativa em memória do servidor da
- * prévia. `&entregue=1` abre no resultado; `&tela=ficha` mostra a ficha; `&pular=1` abre já na
- * questão (como vindo da ficha). O "Treinar" vai a `#jogo-NN` e o "Sair" a `#saiu`.
+ * O Simulado do Explorador (`?simulado=mirim-1-fase-1`) e o do Construtor
+ * (`?simulado=construtor/mirim-2-fase-1`, `construtor/exemplo`, …, na casca do Construtor): a
+ * tentativa em memória do servidor da prévia. `&entregue=1` abre no resultado; `&tela=ficha`
+ * mostra a ficha; `&pular=1` abre já na questão (como vindo da ficha). O "Treinar" vai a
+ * `#jogo-NN` e o "Sair" a `#saiu`.
  */
 function SimuladoPreview() {
   const params = new URLSearchParams(location.search)
@@ -162,35 +167,43 @@ function SimuladoPreview() {
   const sair = () => {
     location.hash = 'saiu'
   }
-  return (
-    <FaiscaTelaDeJogo cores={CORES_DO_SIMULADO}>
-      {params.get('tela') === 'ficha' ? (
-        <AberturaDoSimulado
-          content={view.content}
-          acao={{
-            rotulo: 'Começar',
-            onClick: () => {
-              params.delete('tela')
-              params.set('pular', '1')
-              location.search = params.toString()
-            },
-          }}
-          onSair={sair}
-        />
-      ) : (
-        <SimuladoDoExplorador
-          initial={view}
-          api={api}
-          onSair={sair}
-          pularAbertura={params.has('pular')}
-          treinos={async () => JOGOS_DO_EXPLORADOR}
-          abrirTreino={(href) => {
-            location.hash = href
-          }}
-        />
-      )}
-    </FaiscaTelaDeJogo>
-  )
+  const faixa = params.get('simulado')?.startsWith('construtor/') ? 'construtor' : 'explorador'
+  const tela =
+    params.get('tela') === 'ficha' ? (
+      <AberturaDoSimulado
+        faixa={faixa}
+        content={view.content}
+        acao={{
+          rotulo: 'Começar',
+          onClick: () => {
+            params.delete('tela')
+            params.set('pular', '1')
+            location.search = params.toString()
+          },
+        }}
+        onSair={sair}
+      />
+    ) : (
+      <SimuladoDoExplorador
+        faixa={faixa}
+        initial={view}
+        api={api}
+        onSair={sair}
+        pularAbertura={params.has('pular')}
+        treinos={async () => (faixa === 'construtor' ? JOGOS_DO_CONSTRUTOR : JOGOS_DO_EXPLORADOR)}
+        abrirTreino={(href) => {
+          location.hash = href
+        }}
+      />
+    )
+  // O Construtor desenha o chão e a barra de borda a borda (como a tela do Kids).
+  if (faixa === 'construtor')
+    return (
+      <div className="flex min-h-dvh w-full" style={{ background: '#e9eef6' }}>
+        {tela}
+      </div>
+    )
+  return <FaiscaTelaDeJogo cores={CORES_DO_SIMULADO}>{tela}</FaiscaTelaDeJogo>
 }
 
 /** Ensaio local: usa o player e o CSS reais. Nenhuma chamada ao ambiente publicado. */

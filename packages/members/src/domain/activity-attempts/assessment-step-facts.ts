@@ -27,6 +27,11 @@ export interface ActivityAssessmentLatestResponse {
   /** De `support` da última resposta; ausente em respostas de antes da medição. */
   readonly readAloud?: number | null
   readonly activeSeconds?: number | null
+  readonly flagged?: boolean | null
+  readonly blank?: boolean | null
+  /** Questão de número: o que foi digitado e a devolutiva do sistema. */
+  readonly numericAnswer?: string | null
+  readonly numericFeedback?: string | null
 }
 
 /**
@@ -50,10 +55,16 @@ export function assessmentStepFacts(
             result: response.result,
             submitted: response.submitted,
             choiceId: response.choiceId,
-            summary: response.summary ?? '',
-            feedback: response.feedback ?? '',
+            summary:
+              response.summary ??
+              (response.numericAnswer?.trim()
+                ? `Resposta registrada: ${response.numericAnswer.trim()}.`
+                : ''),
+            feedback: response.feedback ?? response.numericFeedback ?? '',
             readAloud: response.readAloud ?? null,
             activeSeconds: response.activeSeconds ?? null,
+            flagged: response.flagged ?? null,
+            blank: response.blank ?? null,
           }
         : null,
     }

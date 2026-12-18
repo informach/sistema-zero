@@ -32,6 +32,7 @@ import { materializeActivityManifestContent } from '@sistemazero/core/activity-m
 import tailwind from '@tailwindcss/postcss'
 import {
   manifestoDoSimulado,
+  simuladoDoConstrutorDeTeste,
   simuladoPublicado,
   type TentativaDoSimulado,
   tentativaDoSimulado,
@@ -174,9 +175,12 @@ function trilhaDoNivel(nivel: keyof typeof faiscaManifests) {
 }
 let ultimoNivel: keyof typeof faiscaManifests = 'basico'
 // O Simulado do Explorador (`?simulado=mirim-1-fase-1`, também `mirim-1-fase-2` e
-// `adaptado-canguru-p` quando o `.v2.json` existir): a prova do manifesto, numa tentativa em
-// memória com as regras da prova (sem correção até entregar). `&entregue=1` já abre entregue;
-// `&tela=ficha` mostra a ficha (a abertura com Começar).
+// `adaptado-canguru-p` quando o `.v2.json` existir) e o do Construtor
+// (`?simulado=construtor/mirim-2-fase-1`, `construtor/mirim-2-fase-2`, `construtor/canguru-p` e
+// `construtor/adaptado-canguru-e` quando o `.v2.json` existir; `construtor/exemplo` é a prova
+// pequena dos testes, com escolha e número): a prova do manifesto, numa tentativa em memória com
+// as regras da prova (sem correção até entregar). `&entregue=1` já abre entregue; `&tela=ficha`
+// mostra a ficha (a abertura com Começar).
 const simulados = new Map<string, TentativaDoSimulado>()
 async function rotaDoSimulado(
   tentativa: TentativaDoSimulado,
@@ -253,17 +257,27 @@ const server = Bun.serve({
     }
     if (path === '/__preview/simulado') {
       const prova = url.searchParams.get('simulado') ?? 'mirim-1-fase-1'
-      if (!manifestoDoSimulado(prova)) return new Response('Prova inexistente', { status: 404 })
-      const publicacao = simuladoPublicado(prova)
-      const certas = (publicacao.variants[0]?.steps ?? []).map((step) =>
-        step.workspace.kind === 'interactive' && step.workspace.interaction.kind === 'choice'
-          ? step.workspace.interaction.solution.answerId
-          : 'a',
-      )
+      const exemplo = prova === 'construtor/exemplo'
+      if (!exemplo && !manifestoDoSimulado(prova))
+        return new Response('Prova inexistente', { status: 404 })
+      const publicacao = exemplo ? simuladoDoConstrutorDeTeste() : simuladoPublicado(prova)
+      // A certa e uma errada de cada questão (a alternativa, ou o número na de número).
+      const gabarito = (publicacao.variants[0]?.steps ?? []).map((step) => {
+        const interacao = step.workspace.kind === 'interactive' ? step.workspace.interaction : null
+        if (interacao?.kind === 'numeric') {
+          const certa = String(interacao.solution.value)
+          return {
+            certa,
+            errada: String(interacao.solution.misreads[0]?.value ?? interacao.solution.value + 1),
+          }
+        }
+        const certa = interacao?.kind === 'choice' ? interacao.solution.answerId : 'a'
+        return { certa, errada: certa === 'a' ? 'b' : 'a' }
+      })
       // Entregue: dois terços certos, uma errada a cada três e as últimas em branco.
       const respostas = url.searchParams.has('entregue')
-        ? certas.map((certa, i) =>
-            i >= certas.length - 2 ? null : i % 3 === 1 ? (certa === 'a' ? 'b' : 'a') : certa,
+        ? gabarito.map(({ certa, errada }, i) =>
+            i >= gabarito.length - 2 ? null : i % 3 === 1 ? errada : certa,
           )
         : undefined
       const tentativa = tentativaDoSimulado(publicacao, { respostas })

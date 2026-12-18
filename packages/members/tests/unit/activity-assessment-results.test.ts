@@ -91,6 +91,8 @@ describe('assessmentStepFacts', () => {
       feedback: '',
       readAloud: 2,
       activeSeconds: 75,
+      flagged: null,
+      blank: null,
     })
     expect(facts[0]).not.toHaveProperty('stepId')
     expect(facts[1]?.response).toBeNull()
@@ -249,5 +251,31 @@ describe('GET /members/admin/library-activities/:activityId/assessment-results',
     expect((await get(team('admin', { 'x-auth-impersonator-id': randomUUID() }))).status).toBe(403)
     expect((await get(team('admin', { 'x-internal-token': 'outro' }))).status).toBe(401)
     expect(asked).toEqual([])
+  })
+})
+
+test('assessmentStepFacts: a numérica leva o número digitado, a devolutiva, o branco e a bandeirinha', () => {
+  const facts = assessmentStepFacts(
+    [template(1)],
+    new Map([
+      [
+        'step-1',
+        {
+          result: 'not_yet',
+          submitted: true,
+          choiceId: null,
+          numericAnswer: '89',
+          numericFeedback: 'Somou em vez de tirar.',
+          flagged: true,
+          blank: false,
+        },
+      ],
+    ]),
+  )
+  expect(facts[0]?.response).toMatchObject({
+    summary: 'Resposta registrada: 89.',
+    feedback: 'Somou em vez de tirar.',
+    flagged: true,
+    blank: false,
   })
 })

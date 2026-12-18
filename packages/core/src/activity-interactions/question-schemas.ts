@@ -156,6 +156,8 @@ export const ActivityInteractionSupportSchema = z
     readAloud: z.number().int().min(0).max(ACTIVITY_READ_ALOUD_MAX).optional(),
     /** Segundos com a questão na tela e a página visível (acumulado no aparelho; não é prova). */
     activeSeconds: z.number().int().min(0).max(ACTIVITY_ACTIVE_SECONDS_MAX).optional(),
+    /** Marcada para revisar (a bandeirinha da prova); liga e desliga, vale a mais nova. */
+    flagged: z.boolean().optional(),
   })
   .readonly()
 export type ActivityInteractionSupport = z.infer<typeof ActivityInteractionSupportSchema>
@@ -187,6 +189,11 @@ export function mergeActivityInteractionSupport(
           ),
           ...maior('readAloud'),
           ...maior('activeSeconds'),
+          ...(typeof current.support?.flagged === 'boolean'
+            ? { flagged: current.support.flagged }
+            : typeof previous?.support?.flagged === 'boolean'
+              ? { flagged: previous.support.flagged }
+              : {}),
         }
       : undefined
   return {

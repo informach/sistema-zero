@@ -83,7 +83,9 @@ test('por questão: tema do critério, aula, letra, texto, certa e o que o erro 
     points: null,
     activeSeconds: null,
     readAloud: null,
+    flagged: null,
   })
+  expect(report.markedQuestions).toBeNull()
   expect(report.sections).toEqual([{ number: 1, from: 1, to: 4, activeSeconds: null }])
   expect(report.readQuestions).toBeNull()
   expect(report.questions[1]).toMatchObject({
@@ -159,7 +161,7 @@ test('outros tipos de questão usam o resumo e a devolutiva registrados pelo ava
   })
   expect(report.questions.map((item) => item.outcome)).toEqual(['wrong', 'correct', 'recorded'])
   expect(report.questions[0]).toMatchObject({
-    answer: { letter: null, text: 'Resposta registrada: 12.' },
+    answer: { letter: null, text: '12' },
     errorHint: 'Somou em vez de completar.',
     correctLetter: null,
   })
@@ -338,4 +340,76 @@ test('agregado da revisão: acerto, branco, erro típico, tempo médio e leitura
   expect(revision.questions[0]?.averageActiveSeconds).toBe(40)
   expect(revision.questions[0]?.readRate).toBeCloseTo(2 / 3)
   expect(JSON.stringify(revision)).not.toMatch(/profile|attempt|[0-9a-f]{8}-[0-9a-f]{4}-/)
+})
+
+const numerica = (
+  number: number,
+  answer: string | null,
+  extra: Record<string, unknown> = {},
+): ActivityAssessmentStepFact => ({
+  title: `Questão ${number}`,
+  criterion: `Questão ${number}: Tema ${number}.`,
+  skillKey: `construtor-aula-${String(number).padStart(2, '0')}`,
+  problemFamilyKey: 'simulado-construtor:mirim-2-fase-2',
+  kind: 'numeric',
+  choices: null,
+  answerId: null,
+  feedbackByChoiceId: null,
+  response:
+    answer === null
+      ? {
+          result: 'not_yet',
+          submitted: true,
+          choiceId: null,
+          summary: 'Ficou em branco.',
+          feedback: 'Ficou em branco.',
+          blank: true,
+          ...extra,
+        }
+      : {
+          result: answer === '55' ? 'passed' : 'not_yet',
+          submitted: true,
+          choiceId: null,
+          summary: `Resposta registrada: ${answer}.`,
+          feedback: answer === '89' ? 'Somou em vez de tirar as 17.' : 'Confira a conta.',
+          ...extra,
+        },
+})
+
+test('numérica: em branco, certa, errada e a bandeirinha no relatório', () => {
+  const report = activityAssessmentReport({
+    startedAt: '2026-12-17T13:00:00.000Z',
+    completedAt: '2026-12-17T13:20:00.000Z',
+    steps: [
+      numerica(1, '55', { flagged: true }),
+      numerica(2, '89', { flagged: false }),
+      numerica(3, null),
+    ],
+  })
+  expect(report.questions.map((q) => q.outcome)).toEqual(['correct', 'wrong', 'blank'])
+  expect(report.questions[1]?.errorHint).toBe('Somou em vez de tirar as 17.')
+  expect(report.questions[0]?.flagged).toBe(true)
+  expect(report.markedQuestions).toBe(1)
+})
+
+test('agregado da numérica: o erro típico é a resposta errada mais repetida', () => {
+  const revision = activityAssessmentResultsRevision({
+    revisionNumber: 1,
+    attempts: [
+      { steps: [numerica(1, '89')] },
+      { steps: [numerica(1, '89')] },
+      { steps: [numerica(1, '55')] },
+      { steps: [numerica(1, null)] },
+    ],
+  })
+  const q = revision.questions[0]
+  expect(q?.correctRate).toBe(1 / 4)
+  expect(q?.blankRate).toBe(1 / 4)
+  expect(q?.choices).toEqual([])
+  expect(q?.typicalError).toEqual({
+    letter: null,
+    text: '89',
+    rate: 2 / 4,
+    hint: 'Somou em vez de tirar as 17.',
+  })
 })

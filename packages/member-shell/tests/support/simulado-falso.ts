@@ -22,7 +22,7 @@ import { materializeActivityManifestContent } from '@sistemazero/core/activity-m
 import { ActivityRequestError } from '../../src/components/activity-library/activity-player-api'
 
 /**
- * O Simulado do Explorador em memória, com as regras do Members para a prova (modo avaliação):
+ * O simulado (Explorador e Construtor) em memória, com as regras do Members para a prova (modo avaliação):
  * salvar não tem resultado; entregar fica "pendente" sem retorno; encerrar exige todas
  * entregues e só então devolve o resultado, o porquê e o `assessmentReview`. Serve ao teste de
  * DOM do player e à prévia local do Kids (nada sai da máquina).
@@ -32,16 +32,33 @@ const PASTA = resolve(
   import.meta.dir,
   '../../../../docs/aulas-interativas/explorador/matematica-olimpica/simulados/importacao',
 )
+const PASTA_DO_CONSTRUTOR = resolve(
+  import.meta.dir,
+  '../../../../docs/aulas-interativas/construtor/matematica-olimpica/simulados/importacao',
+)
 export const PROVAS_DO_SIMULADO = [
   'mirim-1-fase-1',
   'mirim-1-fase-2',
   'adaptado-canguru-p',
 ] as const
+/** As provas do Construtor, com o prefixo da faixa (`construtor/mirim-2-fase-1`). */
+export const PROVAS_DO_CONSTRUTOR = [
+  'construtor/mirim-2-fase-1',
+  'construtor/mirim-2-fase-2',
+  'construtor/canguru-p',
+  'construtor/adaptado-canguru-e',
+] as const
 
-/** O caminho do manifesto da versão 2 da prova (`importacao/<prova>.v2.json`), se existir. */
+/**
+ * O caminho do manifesto da versão 2 da prova (`importacao/<prova>.v2.json`), se existir. As do
+ * Construtor vêm com o prefixo `construtor/`.
+ */
 export function manifestoDoSimulado(prova: string): string | null {
-  if (!(PROVAS_DO_SIMULADO as readonly string[]).includes(prova)) return null
-  const caminho = resolve(PASTA, `${prova}.v2.json`)
+  const construtor = (PROVAS_DO_CONSTRUTOR as readonly string[]).includes(prova)
+  if (!construtor && !(PROVAS_DO_SIMULADO as readonly string[]).includes(prova)) return null
+  const caminho = construtor
+    ? resolve(PASTA_DO_CONSTRUTOR, `${prova.slice('construtor/'.length)}.v2.json`)
+    : resolve(PASTA, `${prova}.v2.json`)
   return existsSync(caminho) ? caminho : null
 }
 
@@ -59,8 +76,126 @@ export function simuladoPublicado(prova = 'mirim-1-fase-1'): ActivityPublication
   )
 }
 
+/**
+ * Uma prova pequena do Construtor para os testes (enquanto as provas v2 não existem): seis
+ * questões em três trechos de duas, quatro de escolha e duas de número (a 2 sem unidade, resposta
+ * 55; a 5 em "cm", resposta 12), com figura e as aulas do Construtor. Sai do manifesto de hoje
+ * (`importacao/mirim-2-fase-1.json`), só trocando as questões.
+ */
+export function simuladoDoConstrutorDeTeste(): ActivityPublicationContent {
+  const manifesto = JSON.parse(
+    readFileSync(resolve(PASTA_DO_CONSTRUTOR, 'mirim-2-fase-1.json'), 'utf8'),
+  ) as {
+    activities: [
+      {
+        content: {
+          criteria: Record<string, unknown>[]
+          objectives: Record<string, unknown>[]
+          learning: Record<string, unknown>
+          variants: [{ steps: Record<string, unknown>[] } & Record<string, unknown>]
+        } & Record<string, unknown>
+      },
+    ]
+  }
+  const content = manifesto.activities[0].content
+  const variante = content.variants[0]
+  const figura = {
+    kind: 'explorador',
+    title: 'Quadrados, barras e pontos',
+    description: 'Cinco quadrados de 100, quatro barras de 10 e dois pontos de 1.',
+    desenho: 'centenas',
+    valores: { centenas: 5, dezenas: 4, unidades: 2 },
+  }
+  const questoes = [
+    { tema: 'O número escondido', aula: 17 },
+    {
+      tema: 'Escolher a operação e conferir',
+      aula: 18,
+      numero: {
+        prompt:
+          'A Bia tem 3 caixas com 24 figurinhas em cada uma. Ela deu 17 para o irmão. Com quantas ficou?',
+        value: 55,
+        misreads: [{ value: 89, feedback: 'Somou as 17 em vez de tirar.' }],
+        explanation: 'Três caixas de 24 dão 72 figurinhas; tirando 17, ficam 55.',
+      },
+    },
+    { tema: 'Contorno e superfície', aula: 8 },
+    { tema: 'Grupos com interseção', aula: 16 },
+    {
+      tema: 'A unidade de medida importa',
+      aula: 22,
+      numero: {
+        prompt: 'A régua começa no 3 e o lápis vai até o 15. Quantos centímetros tem o lápis?',
+        value: 12,
+        unit: 'cm',
+        misreads: [{ value: 15, feedback: 'Leu o fim da régua sem descontar o começo.' }],
+        explanation: 'Do 3 ao 15 são 12 centímetros: conte os espaços, não as marcas.',
+      },
+    },
+    { tema: 'Contar sem repetir', aula: 1 },
+  ]
+  const chave = (i: number) => `questao-${String(i + 1).padStart(2, '0')}`
+  const steps = questoes.map((q, i) => {
+    const base = variante.steps[i] as {
+      workspace: { interaction: Record<string, unknown> }
+      learning: Record<string, unknown>
+    } & Record<string, unknown>
+    const interaction = q.numero
+      ? {
+          version: 1,
+          prompt: q.numero.prompt,
+          hints: [],
+          kind: 'numeric',
+          config: {
+            answerLabel: 'Resposta',
+            acceptedForms: ['integer'],
+            ...(q.numero.unit ? { unit: { symbol: q.numero.unit } } : {}),
+          },
+          solution: {
+            value: q.numero.value,
+            tolerance: 0,
+            misreads: q.numero.misreads,
+            explanation: q.numero.explanation,
+          },
+          figure: figura,
+        }
+      : { ...base.workspace.interaction, hints: [], figure: figura }
+    return {
+      ...base,
+      key: chave(i),
+      criterionKeys: [chave(i)],
+      workspace: { kind: 'interactive', interaction },
+      learning: {
+        ...base.learning,
+        skillKey: `construtor-aula-${String(q.aula).padStart(2, '0')}`,
+      },
+    }
+  })
+  const criterio = content.criteria[0] ?? {}
+  const modificado = {
+    ...content,
+    criteria: questoes.map((q, i) => ({
+      ...criterio,
+      key: chave(i),
+      statement: `Questão ${i + 1}: ${q.tema}.`,
+    })),
+    objectives: content.objectives.map((o) => ({
+      ...o,
+      criterionKeys: questoes.map((_, i) => chave(i)),
+    })),
+    learning: {
+      ...content.learning,
+      skillKeys: [...new Set(steps.map((s) => s.learning.skillKey as string))].sort(),
+    },
+    variants: [{ ...variante, estimatedMinutes: 60, steps }],
+  }
+  return ActivityPublicationContentSchema.parse(
+    materializeActivityManifestContent(modificado as never, () => randomUUID()),
+  )
+}
+
 type Resposta = {
-  state: Extract<RecordActivityInteractionCommand['state'], { kind: 'choice' }>
+  state: Extract<RecordActivityInteractionCommand['state'], { kind: 'choice' | 'numeric' }>
   submitted: boolean
   recordedAt: string
   withSupport: boolean
@@ -71,6 +206,9 @@ export type Chamada = Readonly<{
   action?: 'save' | 'submit'
   stepId?: string
   choiceId?: string | null
+  /** O número digitado (questão de número) e o branco dela. */
+  answer?: string
+  blank?: boolean
   operationId?: string
   support?: ActivityInteractionSupport
 }>
@@ -85,8 +223,9 @@ const IDS = {
 } as const
 
 /**
- * Uma tentativa da prova. `respostas` (opcional) já entrega e encerra com essas escolhas (a
- * prévia do resultado). `falhar` derruba a próxima chamada desse método uma vez (rede caída).
+ * Uma tentativa da prova. `respostas` (opcional) já entrega e encerra com essas respostas (a
+ * escolha, ou o número na questão de número; `null` = em branco), para a prévia do resultado.
+ * `falhar` derruba a próxima chamada desse método uma vez (rede caída).
  */
 export function tentativaDoSimulado(
   publicacao: ActivityPublicationContent,
@@ -212,7 +351,12 @@ export function tentativaDoSimulado(
   if (opcoes.respostas) {
     for (const [i, step] of content.steps.entries())
       respostas.set(step.id, {
-        state: { kind: 'choice', choiceId: opcoes.respostas[i] ?? 'blank' },
+        state:
+          definicoes.get(step.id)?.kind === 'numeric'
+            ? opcoes.respostas[i]
+              ? { kind: 'numeric', answer: opcoes.respostas[i] as string }
+              : { kind: 'numeric', answer: '', blank: true }
+            : { kind: 'choice', choiceId: opcoes.respostas[i] ?? 'blank' },
         submitted: true,
         recordedAt: relogio(),
         withSupport: false,
@@ -233,6 +377,12 @@ export function tentativaDoSimulado(
         action: command.action,
         stepId: command.stepId,
         choiceId: command.state.kind === 'choice' ? command.state.choiceId : undefined,
+        ...(command.state.kind === 'numeric'
+          ? {
+              answer: command.state.answer,
+              ...(command.state.blank ? { blank: true } : {}),
+            }
+          : {}),
         operationId: command.operationId,
         ...(command.support ? { support: command.support } : {}),
       })
@@ -247,13 +397,19 @@ export function tentativaDoSimulado(
       conferir('interact', command.expectedVersion)
       if (state === 'completed' || state === 'paused')
         throw new ActivityRequestError(409, 'ATTEMPT_NOT_OPEN', 'A tentativa não está aberta.')
-      if (command.state.kind !== 'choice' || !definicoes.has(command.stepId))
+      const definicao = definicoes.get(command.stepId)
+      if (
+        !definicao ||
+        (command.state.kind !== 'choice' && command.state.kind !== 'numeric') ||
+        command.state.kind !== definicao.kind
+      )
         throw new ActivityRequestError(400, 'INVALID', 'Resposta inválida.')
+      const estado = command.state
       // O apoio junta com o anterior como o Members faz (o aparelho manda o acumulado: fica o maior).
       const anterior = respostas.get(command.stepId)
       const apoio = mergeActivityInteractionSupport(command, anterior)
       respostas.set(command.stepId, {
-        state: command.state,
+        state: estado,
         submitted: command.action === 'submit',
         recordedAt: relogio(),
         withSupport: apoio.withSupport,

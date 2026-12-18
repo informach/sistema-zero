@@ -11,6 +11,8 @@ import { Button } from '@sistemazero/ui/button'
 import { Puzzle } from 'lucide-react'
 import { useRouter } from 'next/navigation'
 import { type ReactNode, useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react'
+import { ehSimuladoDoConstrutor } from '@/components/kids/construtor/simulado'
+import { SimuladoDoConstrutorNaFicha } from '@/components/kids/construtor/simulado-tela'
 import { ehSimuladoDoExplorador } from '@/components/kids/explorador/simulado'
 import { SimuladoNaFicha } from '@/components/kids/explorador/simulado-tela'
 import { VilaSheet } from '@/components/kids/explorador/vila'
@@ -261,9 +263,11 @@ export function ActivitySheet(props: {
     }
   }
 
-  // O Simulado do Explorador: a ficha é a abertura do protótipo. Começar e Continuar abrem já na
-  // questão (`?rodada=1`); a prova entregue abre o resultado (uma tentativa só conta).
-  if (sheet.variants.length <= 1 && ehSimuladoDoExplorador(content)) {
+  // O Simulado do Explorador (e o do Construtor, na casca dele): a ficha é a abertura do
+  // protótipo. Começar e Continuar abrem já na questão (`?rodada=1`); a prova entregue abre o
+  // resultado (uma tentativa só conta).
+  const simuladoDoConstrutor = sheet.variants.length <= 1 && ehSimuladoDoConstrutor(content)
+  if (sheet.variants.length <= 1 && (ehSimuladoDoExplorador(content) || simuladoDoConstrutor)) {
     const entregue = home.attempts.find(
       (attempt) =>
         attempt.activityId === sheet.activityId &&
@@ -287,13 +291,16 @@ export function ActivitySheet(props: {
               disabled: busy || variantPending,
             }
           : null
-    return (
-      <SimuladoNaFicha
+    const mensagem = message ?? (acao ? null : 'Este simulado não abre agora. Chame um adulto.')
+    return simuladoDoConstrutor ? (
+      <SimuladoDoConstrutorNaFicha
         content={content}
         acao={acao}
-        mensagem={message ?? (acao ? null : 'Este simulado não abre agora. Chame um adulto.')}
+        mensagem={mensagem}
         back={back.href}
       />
+    ) : (
+      <SimuladoNaFicha content={content} acao={acao} mensagem={mensagem} back={back.href} />
     )
   }
 

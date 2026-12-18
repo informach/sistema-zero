@@ -60,6 +60,9 @@ const AssessmentReportRowSchema = z.object({
           /** From the latest response's `support` (saved or submitted); null before measuring. */
           readAloud: z.number().nullable(),
           activeSeconds: z.number().nullable(),
+          /** A bandeirinha (`support.flagged`) e a numérica em branco (`state.blank`). */
+          flagged: z.boolean().nullable(),
+          blank: z.boolean().nullable(),
         })
         .nullable(),
     }),
@@ -247,7 +250,10 @@ export class DrizzleActivityLearningRepository {
               'readAloud',case when jsonb_typeof(e.interaction_payload#>'{support,readAloud}')='number'
                 then e.interaction_payload#>'{support,readAloud}' end,
               'activeSeconds',case when jsonb_typeof(e.interaction_payload#>'{support,activeSeconds}')='number'
-                then e.interaction_payload#>'{support,activeSeconds}' end)
+                then e.interaction_payload#>'{support,activeSeconds}' end,
+              'flagged',case when jsonb_typeof(e.interaction_payload#>'{support,flagged}')='boolean'
+                then e.interaction_payload#>'{support,flagged}' end,
+              'blank',coalesce(e.interaction_payload#>>'{state,blank}','false')='true')
             from members.participation_evidence e
             where e.attempt_id=a.id and e.actor_id=${profileId}::uuid and e.step_id::text=t.step->>'id'
               and e.kind='interactive_response' order by e.sequence desc limit 1)

@@ -13,11 +13,14 @@ export function ConstructorMap({
   subject,
   items,
   extra,
+  jogo = null,
 }: {
   library: string
   subject: string
   items: ActivityCataloguePage['items']
   extra?: ReactNode
+  /** Abrir direto neste jogo do Básico (1–25), vindo do "Treinar" do simulado. */
+  jogo?: number | null
 }) {
   const level = constructorLevel(items)
   const band = mathBand(level)
@@ -107,7 +110,15 @@ export function ConstructorMap({
         if (signal.aborted) return
         node.onload = null
         node.contentWindow?.postMessage(
-          { progress, stored, narracao, completed: session.completed, labs: [...labs.keys()] },
+          {
+            progress,
+            stored,
+            narracao,
+            completed: session.completed,
+            labs: [...labs.keys()],
+            // Só o mapa do Básico sabe abrir um jogo pelo número (jogos.js da raiz).
+            ...(jogo !== null && level === 'basico' ? { jogo } : {}),
+          },
           '*',
           [channel.port2],
         )
@@ -124,7 +135,7 @@ export function ConstructorMap({
       channel.port1.close()
       channel.port2.close()
     }
-  }, [items, library, subject, retry, router, level, band, falar, parar, narracao])
+  }, [items, library, subject, retry, router, level, band, falar, parar, narracao, jogo])
   if (failure)
     return (
       <KidsAccessUnavailable

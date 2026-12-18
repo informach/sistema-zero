@@ -48,42 +48,88 @@ Até 16/12 o rascunho `lesson-molda` declarava sempre 2 e recusava baixar qualqu
   `school-lesson-creations-bff`, `native-numbered-creation-files` e o fixture
   `current-owned-lesson-creations`.
 
-## O Simulado do Explorador: o player da prova (17/12/2026)
+## O player de prova (o simulado): Explorador e Construtor (17/12/2026)
 
 - `components/activity-library/explorador-simulado/`: `simulado-do-explorador.tsx`
-  (`SimuladoDoExplorador`, o estado e o servidor; `AberturaDoSimulado`, a ficha), `telas.tsx` (as
-  seis telas do canvas: abertura, questão, pausa, as questões, resultado e correção), `pecas.tsx`
-  (barra, bolinhas, botão com degrau, alternativa, Zappy com balão) e `modelo.tsx` (puro:
-  `lerSimulado`, `trechosDaProva`, `corrigir`, `valeTreinar`, `medidorDoSimulado`). `modelo` é `.tsx` por causa do
-  export `./components/*`. Os desenhos (`figuras/`) são de outro lote.
+  (`SimuladoDoExplorador({faixa?})`, que escolhe a casca, a casca do Explorador e
+  `AberturaDoSimulado({faixa?})`, a ficha), `estado.tsx` (`useSimulado`: o estado, a fila do
+  servidor, a medição, a entrega e a correção, comuns às duas cascas; cada casca passa as falas do
+  Zappy e se guarda a bandeirinha), `telas.tsx`/`pecas.tsx` (a casca do Explorador: as seis telas
+  do canvas, barra, bolinhas, botão com degrau, alternativa, Zappy com balão; `OuvirQueConta`, o
+  invólucro que conta as leituras pedidas, serve às duas), `simulado-do-construtor.tsx`
+  (`PlayerDoConstrutor`, `AberturaDoConstrutor`), `telas-construtor.tsx`/`pecas-construtor.tsx`
+  (a casca do Construtor), `modelo.tsx` (puro: `lerSimulado`, `trechosDaProva`, `corrigir`,
+  `valeTreinar`, `medidorDoSimulado`, `estadoDaResposta`, `mesmoEstado`, `marcadasGuardadas`) e
+  `modelo-construtor.tsx` (puro: os 25 títulos do Básico do Construtor, o "Vale treinar", o aviso
+  de entrega, o teclado). `modelo*` são `.tsx` por causa do export `./components/*`. Os desenhos
+  (`figuras/`) são de outro lote.
+- A faixa: `explorador` (padrão; só questão de escolha: com uma de número, "Este simulado não
+  abriu") e `construtor`. `lerSimulado` aceita passos `choice` e `numeric` (inteiro): a questão
+  tem `tipo` (`escolha`/`numero`) e, na de número, `unidade` (`config.unit.symbol`); quem decide
+  se a faixa aceita é o detector do app. A casca e os testes do Explorador não mudaram.
 - Trechos vêm do número de questões pela régua do core (`assessmentSections`, a mesma do relatório
   e do Admin; `trechosDaProva` só passa para índices 0-based): três iguais quando divide por 3
-  (15 → 5, 24 → 8); senão três quase iguais; até 5, um só. Retrato pelo `useRetrato` (palco < 640 px).
+  (15 → 5, 24 → 8); senão três quase iguais; até 5, um só. Retrato pelo `useRetrato` (Explorador:
+  palco < 1152 px; Construtor: < 980 px).
 - Servidor: cada toque salva (`save`, fila em série, 409 relê e tenta uma vez); Entregar envia
-  `submit` de cada questão (a escolha ou `blank`; pula o que já foi entregue igual, então "Tentar de
+  `submit` de cada questão (a resposta ou o branco: escolha `blank`, número
+  `{kind:'numeric', answer:'', blank:true}`; pula o que já foi entregue igual, então "Tentar de
   novo" não reenvia) e depois `complete`; sem `assessmentReview` na resposta, relê. Acerto =
-  escolha === `answerId` do review; o porquê é o `feedback` da resposta encerrada. Sair espera a
-  fila e pausa.
+  escolha === `answerId` do review; na de número (`answerId` nulo), o `result` da resposta; a
+  certa escrita é o `answerText` ("55 cm"). O porquê é o `feedback` da resposta encerrada. Sair
+  espera a fila e pausa.
 - "Pular" é só do aparelho: puladas e a última questão ficam em `localStorage`
-  (`sz-simulado-explorador:<tentativa>`), para voltar na mesma questão; sem isso (outro aparelho),
+  (`sz-simulado-<faixa>:<tentativa>`), para voltar na mesma questão; sem isso (outro aparelho),
   pulada = sem resposta e abre na primeira sem resposta. `pularAbertura` (a ficha já mostrou a
   abertura) nunca mostra a abertura de novo.
 - Medição (17/12/2026): `medidorDoSimulado` conta o tempo de cada questão só com a TELA DA QUESTÃO
   aberta e `visibilityState === 'visible'` (pausa, as questões, resultado e correção não contam;
   cada trecho seguido vale até 10 min) e as leituras (toque no Ouvir da questão que COMEÇA a leitura,
-  pelo `onClickCapture` do invólucro em `BarraDoSimulado`; o "Parar" não conta). Os acumulados vão
+  pelo `onClickCapture` do `OuvirQueConta`; o "Parar" não conta). Os acumulados vão
   em `support.readAloud`/`activeSeconds` de todo `save`/`submit` (inclusive o `blank`), ficam no
   `localStorage` com as puladas (`ms`, `leituras`) e partem do maior entre o aparelho e o `support`
   que o servidor devolveu. A repetição por queda de rede reusa o `operationId` E o `support`
-  congelado no primeiro envio (a chave é o comando sem o apoio). Relógio injetável: prop `relogio`.
+  congelado no primeiro envio (a chave é o comando sem o apoio, mais a bandeirinha). Relógio
+  injetável: prop `relogio`.
 - Ouvir da barra (`ZappyOuvirButton`, voz da plataforma com recurso ao aparelho): a questão lê
-  `[enunciado, "A, 542. B, 524. …"]`, o mesmo texto de `vozes/simulados-explorador.elevenlabs.txt`
-  sem as marcações; as outras telas leem o que está nelas. Nada de texto escrito pela criança.
-- "Treinar: jogo NN": o host passa `treinos()` (lido uma vez no resultado) e `abrirTreino`; sem a
-  aula no mapa, o botão some.
+  `[enunciado, "A, 542. B, 524. …"]` (a de número: `[enunciado, "Escreva o número com o teclado
+  da tela."]`), o mesmo texto de `vozes/simulados-*.elevenlabs.txt` sem as marcações; as outras
+  telas leem o que está nelas. Nada de texto escrito pela criança.
+- "Treinar: jogo NN": o host passa `treinos()` (lido uma vez no resultado; `aula → endereço`) e
+  `abrirTreino`; sem a aula no mapa, o botão some. A aula sai do `skillKey`
+  (`explorador-aula-NN` ou `construtor-aula-NN`).
+- **A casca do Construtor** (canvas do simulado do Construtor, 17/12/2026; chão `#e9eef6`): barra
+  branca (sair, "Simulado do Construtor" e a prova, progresso segmentado por trecho, "Questão N de
+  M", Ouvir); no computador, o plano da prova à esquerda (290 px: os trechos com um chip por
+  questão, respondida/sem resposta/atual/bolinha amarela das marcadas, a legenda e o Zappy com a
+  fala; tocar abre a questão, e depois de entregar, a correção dela); no celular, o contador
+  "4/15 ≡" abre o plano em tela cheia, os segmentos ficam embaixo da barra e os botões
+  ("Revisar", "Pular", "Próxima") grudam embaixo. A carta da questão: enunciado Baloo, figura
+  (moldura 532 × 312), alternativas grandes à direita; embaixo "Revisar depois", "Pular por agora"
+  e "Próxima" ("Guardar e seguir" na de número respondida; "Ir para o plano" na última). Pausa com
+  Dedé e Debinha e as marcadas; o plano em tela cheia com a entrega (pergunta antes se falta
+  questão OU há marcada: "Faltam N questões e M marcadas para revisar…"); resultado com os
+  quadradinhos e o "Vale treinar" (tema · jogo NN); correção com certa/sua, "A resposta: 55" na de
+  número, "Sua resposta"/"Como pensar" e "Treinar: jogo NN · <título do jogo>".
+- **Bandeirinha** (só Construtor, `comBandeira`): liga e desliga na questão aberta e salva na hora
+  (`save` com a resposta de agora, inclusive vazia: escolha `null`, número `''`), em
+  `support.flagged` de todo `save`/`submit`; ao reabrir vem do `support` da view
+  (`marcadasGuardadas`). Aparece no plano, na barra, na pausa e no aviso de entrega.
+- **Rabiscar na figura** (`FiguraDaQuestao`, só Construtor): uma camada SVG por cima da figura
+  (pointer events: mouse, caneta ou dedo, `touch-action: none` ligada), "Apagar rabiscos". O
+  rabisco mora no estado do componente (a `key` é a questão: some ao trocar), nunca vai ao servidor
+  nem à correção.
+- **Questão de número** (`TecladoDeNumero`, só Construtor): visor grande (com a unidade ao lado) e o
+  teclado da tela (1–9, Limpar, 0, Apagar), até 4 algarismos (o zero sozinho é trocado). Cada toque
+  muda a resposta e salva (`{kind:'numeric', answer}`; a fila junta toques seguidos); apagar tudo
+  salva vazio.
 - Testes: `tests/explorador-simulado.test.ts` (wrapper) + `tests/fixtures/explorador-simulado-dom.fixture.tsx`
-  (só toques, DOM isolado) sobre `tests/support/simulado-falso.ts` (a tentativa em memória com as
-  regras da prova; a prévia do Kids usa o mesmo).
+  e `tests/construtor-simulado.test.ts` (modelo, títulos do mapa, as provas v2 que existirem,
+  wrapper) + `tests/fixtures/construtor-simulado-dom.fixture.tsx` (só toques, DOM isolado: escolha
+  e número, bandeirinha, plano, pausa, rabisco sem chamada, entrega com os dois brancos, correção
+  da numérica, reabrir, celular) sobre `tests/support/simulado-falso.ts` (a tentativa em memória
+  com as regras da prova, escolha e número; `simuladoDoConstrutorDeTeste()` é a prova pequena de 6
+  questões feita do manifesto de hoje; a prévia do Kids usa o mesmo).
 
 ## A moldura dos editores no Família (17/12/2026, Pensa do Família, lote D)
 

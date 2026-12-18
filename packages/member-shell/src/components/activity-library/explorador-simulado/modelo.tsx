@@ -5,14 +5,15 @@ import {
   ACTIVITY_READ_ALOUD_MAX,
   type ActivityChoiceVisual,
   type ActivityInteractionFigure,
+  type ActivityInteractionState,
 } from '@sistemazero/core/activity-interactions'
 import { assessmentSections } from '@sistemazero/core/activity-learning'
 import type { LearnerActivityContent } from '@sistemazero/core/activity-library'
 
 /**
- * O Simulado do Explorador lido do conteúdo publicado (sem nada da correção): as questões, os
- * trechos e, só com a prova encerrada, a correção de cada questão. Tudo puro, para o player e
- * para os testes.
+ * O simulado (Explorador e Construtor) lido do conteúdo publicado (sem nada da correção): as
+ * questões, os trechos e, só com a prova encerrada, a correção de cada questão. Tudo puro, para o
+ * player e para os testes.
  */
 
 export const LETRAS = ['A', 'B', 'C', 'D', 'E', 'F'] as const
@@ -26,13 +27,21 @@ export type Alternativa = Readonly<{
   label: string
   visual?: ActivityChoiceVisual
 }>
+/** A questão de escolha (as alternativas) ou de número (o teclado da tela, só no Construtor). */
+export type TipoDaQuestao = 'escolha' | 'numero'
+/** O número digitado tem no máximo 4 algarismos (o teclado da tela). */
+export const ALGARISMOS_MAXIMOS = 4
 export type Questao = Readonly<{
   stepId: string
   /** 1, 2, 3… */
   numero: number
+  tipo: TipoDaQuestao
   enunciado: string
   figura: FiguraDoExplorador | null
+  /** As alternativas da questão de escolha (vazio na de número). */
   alternativas: readonly Alternativa[]
+  /** A unidade ao lado do visor na questão de número ("cm"); null sem unidade ou na escolha. */
+  unidade: string | null
   /** O tema da questão, do critério ("Questão 3: O colar que se repete."). */
   tema: string | null
   /** 0, 1 ou 2. */
@@ -69,8 +78,9 @@ function temaDo(statement: string | undefined): string | null {
 }
 
 /**
- * As questões, quando TODOS os passos são de escolha (a prova inteira numa atividade só). Não
- * confere a faixa nem o modo: quem decide se é o simulado é o detector do app.
+ * As questões, quando TODOS os passos são de escolha ou de número (a prova inteira numa atividade
+ * só). Não confere a faixa nem o modo: quem decide se é o simulado (e se a faixa aceita a questão
+ * de número) é o detector do app.
  */
 export function lerSimulado(content: LearnerActivityContent): Simulado | null {
   if (!content.steps.length) return null
@@ -80,6 +90,28 @@ export function lerSimulado(content: LearnerActivityContent): Simulado | null {
   for (const [index, step] of content.steps.entries()) {
     if (step.workspace.kind !== 'interactive') return null
     const interaction = step.workspace.interaction
+    const base = {
+      stepId: step.id,
+      numero: index + 1,
+      enunciado: interaction.prompt,
+      figura: interaction.figure?.kind === 'explorador' ? interaction.figure : null,
+      tema: temaDo(step.criterionIds.map((id) => criterios.get(id)).find(Boolean)),
+      trecho: Math.max(
+        0,
+        trechos.findIndex((t) => index >= t.inicio && index <= t.fim),
+      ),
+    }
+    if (interaction.kind === 'numeric') {
+      // O teclado da tela só escreve inteiros.
+      if (!interaction.config.acceptedForms.includes('integer')) return null
+      questoes.push({
+        ...base,
+        tipo: 'numero',
+        alternativas: [],
+        unidade: interaction.config.unit?.symbol ?? null,
+      })
+      continue
+    }
     if (interaction.kind !== 'choice') return null
     const alternativas = interaction.config.choices
       .filter((choice) => choice.id !== EM_BRANCO)
@@ -90,19 +122,7 @@ export function lerSimulado(content: LearnerActivityContent): Simulado | null {
         ...(choice.visual ? { visual: choice.visual } : {}),
       }))
     if (alternativas.length < 2) return null
-    const figura = interaction.figure?.kind === 'explorador' ? interaction.figure : null
-    questoes.push({
-      stepId: step.id,
-      numero: index + 1,
-      enunciado: interaction.prompt,
-      figura,
-      alternativas,
-      tema: temaDo(step.criterionIds.map((id) => criterios.get(id)).find(Boolean)),
-      trecho: Math.max(
-        0,
-        trechos.findIndex((t) => index >= t.inicio && index <= t.fim),
-      ),
-    })
+    questoes.push({ ...base, tipo: 'escolha', alternativas, unidade: null })
   }
   return {
     titulo: content.variantTitle || content.title,
@@ -118,7 +138,13 @@ export function trechoQueTerminaEm(simulado: Simulado, index: number): number | 
   return t >= 0 && t < simulado.trechos.length - 1 ? t : null
 }
 
-/** A escolha guardada de cada questão (o branco conta como sem resposta enquanto está aberta). */
+/** Só algarismos, até 4 (o que o teclado da tela escreve). */
+export const NUMERO_DO_TECLADO = /^\d{1,4}$/
+
+/**
+ * A resposta guardada de cada questão: a escolha (id da alternativa) ou o número digitado. O
+ * branco conta como sem resposta enquanto a prova está aberta (`comBranco` devolve `EM_BRANCO`).
+ */
 export function escolhasGuardadas(
   simulado: Simulado,
   view: ActivityPlayerView,
@@ -126,27 +152,77 @@ export function escolhasGuardadas(
 ): (string | null)[] {
   return simulado.questoes.map((questao) => {
     const state = view.interactions?.find((item) => item.stepId === questao.stepId)?.state
+    if (questao.tipo === 'numero') {
+      if (state?.kind !== 'numeric') return null
+      if (state.blank) return comBranco ? EM_BRANCO : null
+      const numero = state.answer.trim()
+      return NUMERO_DO_TECLADO.test(numero) ? numero : null
+    }
     if (state?.kind !== 'choice' || !state.choiceId) return null
     if (state.choiceId === EM_BRANCO) return comBranco ? EM_BRANCO : null
     return questao.alternativas.some((a) => a.id === state.choiceId) ? state.choiceId : null
   })
 }
 
+/** As marcadas para revisar (a bandeirinha), como o servidor guardou no apoio de cada questão. */
+export function marcadasGuardadas(simulado: Simulado, view: ActivityPlayerView): boolean[] {
+  return simulado.questoes.map(
+    (questao) =>
+      view.interactions?.find((item) => item.stepId === questao.stepId)?.support?.flagged === true,
+  )
+}
+
+type EstadoDaProva = Extract<ActivityInteractionState, { kind: 'choice' | 'numeric' }>
+
+/**
+ * O estado que vai ao servidor: a escolha ou o número. Entregar sem resposta vai em branco (a
+ * alternativa `blank` ou o número com `blank: true`); guardar sem resposta vai vazio.
+ */
+export function estadoDaResposta(
+  questao: Questao,
+  valor: string | null,
+  entregar: boolean,
+): EstadoDaProva {
+  if (questao.tipo === 'numero')
+    return valor && valor !== EM_BRANCO
+      ? { kind: 'numeric', answer: valor }
+      : entregar
+        ? { kind: 'numeric', answer: '', blank: true }
+        : { kind: 'numeric', answer: '' }
+  return { kind: 'choice', choiceId: valor ?? (entregar ? EM_BRANCO : null) }
+}
+
+/** O servidor já tem este estado (a mesma escolha, ou o mesmo número e o mesmo branco)? */
+export function mesmoEstado(
+  atual: ActivityInteractionState | undefined,
+  desejado: EstadoDaProva,
+): boolean {
+  if (!atual || atual.kind !== desejado.kind) return false
+  if (atual.kind === 'choice' && desejado.kind === 'choice')
+    return atual.choiceId === desejado.choiceId
+  if (atual.kind === 'numeric' && desejado.kind === 'numeric')
+    return atual.answer === desejado.answer && !!atual.blank === !!desejado.blank
+  return false
+}
+
 export const provaEncerrada = (view: ActivityPlayerView) => view.attempt.state === 'completed'
 
 export type Correcao = Readonly<{
-  /** A escolha entregue (`null` = em branco). */
+  /** A escolha entregue, ou o número digitado na questão de número (`null` = em branco). */
   escolha: string | null
+  /** A alternativa certa (null na questão de número e sem o review). */
   certa: string | null
+  /** A resposta certa escrita, na questão de número ("55" ou "55 cm"); null na escolha. */
+  certaTexto: string | null
   acertou: boolean
   /** O porquê da escolha errada, como o servidor devolveu depois de encerrar. */
   porque: string
   comoPensar: string
-  /** A aula do curso (o jogo da mesma parada no Explorador Básico). */
+  /** A aula do curso (o jogo da mesma parada no Básico da faixa). */
   aula: number | null
 }>
 
-const AULA = /^explorador-aula-(\d{1,2})$/
+const AULA = /^(?:explorador|construtor)-aula-(\d{1,2})$/
 export function aulaDaHabilidade(skillKey: string | null | undefined): number | null {
   const match = skillKey ? AULA.exec(skillKey) : null
   const aula = match ? Number(match[1]) : Number.NaN
@@ -167,10 +243,12 @@ export function corrigir(simulado: Simulado, view: ActivityPlayerView): Correcao
     const escolhida = escolhas[index] ?? null
     const escolha = escolhida === EM_BRANCO ? null : escolhida
     const certa = review?.answerId ?? null
+    // A de número não tem alternativa: o acerto é o resultado que o servidor deu à resposta.
     const acertou = certa ? escolha === certa : resposta?.result === 'passed'
     return {
       escolha,
       certa,
+      certaTexto: questao.tipo === 'numero' ? (review?.answerText ?? null) : null,
       acertou,
       porque: resposta?.feedback ?? '',
       comoPensar: review?.explanation ?? '',
@@ -179,8 +257,13 @@ export function corrigir(simulado: Simulado, view: ActivityPlayerView): Correcao
   })
 }
 
-/** O que o Zappy lê numa questão: o enunciado e as alternativas ("A, 542. B, 524."). */
+/**
+ * O que o Zappy lê numa questão: o enunciado e as alternativas ("A, 542. B, 524."); na de número,
+ * o enunciado e o convite ao teclado.
+ */
 export function leituraDaQuestao(questao: Questao): string[] {
+  if (questao.tipo === 'numero')
+    return [questao.enunciado, 'Escreva o número com o teclado da tela.']
   return [
     questao.enunciado,
     `${questao.alternativas.map((a) => `${a.letra}, ${a.label}`).join('. ')}.`,

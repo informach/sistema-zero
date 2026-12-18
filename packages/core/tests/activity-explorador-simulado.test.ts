@@ -7,12 +7,16 @@ import {
   mergeActivityInteractionSupport,
 } from '../src/activity-interactions'
 import {
+  evaluateActivityInteraction,
+  isActivityInteractionAnswered,
+} from '../src/activity-interactions/evaluate'
+import {
   ActivityPublicationContentSchema,
   toActivityAssessmentReview,
 } from '../src/activity-library'
 import { interactiveFixture } from './support/activity-interactive-fixture'
 import { first } from './support/activity-library-fixture'
-import { questionChoice } from './support/activity-question-fixtures'
+import { questionChoice, questionNumeric } from './support/activity-question-fixtures'
 
 const figura = (change: Record<string, unknown> = {}) => ({
   kind: 'explorador',
@@ -187,5 +191,68 @@ describe('leituras e tempo no apoio da questão', () => {
           ...extra,
         }).success,
       ).toBe(false)
+  })
+})
+
+describe('prova do Construtor: número em branco, correção da numérica e a bandeirinha', () => {
+  test('numérica em branco conta como respondida e volta "Ficou em branco."', () => {
+    expect(
+      isActivityInteractionAnswered(questionNumeric, {
+        kind: 'numeric',
+        answer: '',
+      }),
+    ).toBe(false)
+    expect(
+      isActivityInteractionAnswered(questionNumeric, {
+        kind: 'numeric',
+        answer: '',
+        blank: true,
+      }),
+    ).toBe(true)
+    const avaliado = evaluateActivityInteraction(questionNumeric, {
+      kind: 'numeric',
+      answer: '',
+      blank: true,
+    })
+    expect(avaliado.result).toBe('not_yet')
+    expect(avaliado.feedback).toBe('Ficou em branco.')
+  })
+  test('a correção da prova encerrada traz o número certo escrito', () => {
+    const content = interactiveFixture()
+    const variant = first(content.variants)
+    const publication = ActivityPublicationContentSchema.parse({
+      ...content,
+      variants: [
+        {
+          ...variant,
+          interactionPolicy: { mode: 'assessment' },
+          steps: variant.steps.map((step) => ({
+            ...step,
+            workspace: { kind: 'interactive', interaction: questionNumeric },
+          })),
+        },
+      ],
+    })
+    const [review] = toActivityAssessmentReview(publication, first(publication.variants).id)
+    expect(review).toMatchObject({
+      answerId: null,
+      answerText: '0,5 m',
+      explanation: questionNumeric.solution.explanation,
+    })
+  })
+  test('a bandeirinha vale a mais nova (liga e desliga)', () => {
+    const base = { access: false, solutionHint: false, openedHints: 0 }
+    expect(
+      mergeActivityInteractionSupport(
+        { withSupport: false, support: { ...base, flagged: false } },
+        { withSupport: false, support: { ...base, flagged: true } },
+      ).support?.flagged,
+    ).toBe(false)
+    expect(
+      mergeActivityInteractionSupport(
+        { withSupport: false, support: base },
+        { withSupport: false, support: { ...base, flagged: true } },
+      ).support?.flagged,
+    ).toBe(true)
   })
 })

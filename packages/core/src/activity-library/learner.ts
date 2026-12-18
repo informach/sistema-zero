@@ -166,7 +166,13 @@ export const ActivityAssessmentReviewSchema = z
     z
       .strictObject({
         stepId: IdentityUuidSchema,
-        answerId: z.string().regex(/^[a-z][a-z0-9_-]{0,59}$/),
+        /** A alternativa certa (escolha); null na questão de número. */
+        answerId: z
+          .string()
+          .regex(/^[a-z][a-z0-9_-]{0,59}$/)
+          .nullable(),
+        /** A resposta certa escrita (numérica, "55 cm"); ausente na escolha. */
+        answerText: z.string().trim().min(1).max(160).optional(),
         explanation: z.string().trim().min(1).max(4_000),
         skillKey: z.string().trim().min(1).max(120).nullable(),
       })
@@ -188,15 +194,32 @@ export function toActivityAssessmentReview(
     selected.steps.flatMap((item) => {
       if (item.workspace.kind !== 'interactive') return []
       const interaction = item.workspace.interaction
-      if (interaction.kind !== 'choice') return []
-      return [
-        {
-          stepId: item.id,
-          answerId: interaction.solution.answerId,
-          explanation: interaction.solution.explanation,
-          skillKey: item.learning?.skillKey ?? null,
-        },
-      ]
+      const skillKey = item.learning?.skillKey ?? null
+      if (interaction.kind === 'choice')
+        return [
+          {
+            stepId: item.id,
+            answerId: interaction.solution.answerId,
+            explanation: interaction.solution.explanation,
+            skillKey,
+          },
+        ]
+      if (interaction.kind === 'numeric') {
+        const value = interaction.solution.value.toLocaleString('pt-BR', {
+          maximumFractionDigits: 6,
+        })
+        const unit = interaction.config.unit?.symbol
+        return [
+          {
+            stepId: item.id,
+            answerId: null,
+            answerText: unit ? `${value} ${unit}` : value,
+            explanation: interaction.solution.explanation,
+            skillKey,
+          },
+        ]
+      }
+      return []
     }),
   )
 }

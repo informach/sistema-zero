@@ -7,9 +7,8 @@ import { lerSimulado } from '@sistemazero/member-shell/components/activity-libra
  * pausa, revisar, resultado e correção) em vez do player de atividades.
  */
 export function ehSimuladoDoExplorador(content: LearnerActivityContent): boolean {
-  return (
-    content.ageBand === 'explorador' &&
-    content.interactionPolicy?.mode === 'assessment' &&
-    lerSimulado(content) !== null
-  )
+  if (content.ageBand !== 'explorador' || content.interactionPolicy?.mode !== 'assessment')
+    return false
+  // A casca do Explorador só tem a questão de escolha (a de número é do Construtor).
+  return lerSimulado(content)?.questoes.every((questao) => questao.tipo === 'escolha') ?? false
 }

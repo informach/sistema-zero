@@ -1,0 +1,126 @@
+{
+  "id": "mirim-2-fase-2",
+  "titulo": "Mirim 2 · 2ª fase",
+  "band": "construtor",
+  "versao": 2,
+  "questoes": 15,
+  "pausas": [5, 10],
+  "items": [
+    {
+      "numero": 1,
+      "tema": "Converter horas, dias e escalas",
+      "aula": 2,
+      "prompt": "Uma viagem de navio durou 3 dias e 5 horas. Quantas horas a viagem durou ao todo?",
+      "answer": "77",
+      "unit": "horas"
+    },
+    {
+      "numero": 2,
+      "tema": "O bloco escondido: menos cubos para duas vistas",
+      "aula": 6,
+      "prompt": "Estas são a vista de frente e a vista de lado de uma construção de cubos. Qual é o menor número de cubos que ela pode ter?",
+      "answer": "7",
+      "unit": "cubos"
+    },
+    {
+      "numero": 3,
+      "tema": "O que se conserva ao girar e espelhar",
+      "aula": 7,
+      "prompt": "O cartão mostra 1986 com algarismos de relógio digital. A Lia gira o cartão meia volta. Que número ela lê?",
+      "answer": "9861"
+    },
+    {
+      "numero": 4,
+      "tema": "Pistas e um contraexemplo",
+      "aula": 12,
+      "prompt": "O Leo disse: “Todo número de dois algarismos cujos algarismos somam 9 é ímpar.” Qual é o menor número que mostra que ele errou?",
+      "answer": "18"
+    },
+    {
+      "numero": 5,
+      "tema": "O número escondido no código",
+      "aula": 17,
+      "prompt": "Figuras iguais valem números iguais. Olhe as três contas. Quanto vale o sol?",
+      "answer": "8"
+    },
+    {
+      "numero": 6,
+      "tema": "Escolher a operação e conferir",
+      "aula": 18,
+      "prompt": "O álbum tem 240 figurinhas. A Lia já colou 96. Cada pacote traz 6 figurinhas, e nenhuma sai repetida. Quantos pacotes faltam para completar o álbum?",
+      "answer": "24",
+      "unit": "pacotes"
+    },
+    {
+      "numero": 7,
+      "tema": "Trocas na conta de somar e subtrair",
+      "aula": 19,
+      "prompt": "A escola juntou 5003 tampinhas e já levou 2748 para a reciclagem. Quantas tampinhas ainda faltam levar?",
+      "answer": "2255",
+      "unit": "tampinhas"
+    },
+    {
+      "numero": 8,
+      "tema": "Multiplicar decompondo",
+      "aula": 20,
+      "prompt": "No teatro há 23 fileiras com 46 cadeiras em cada uma. Quantas cadeiras há no teatro?",
+      "answer": "1058",
+      "unit": "cadeiras"
+    },
+    {
+      "numero": 9,
+      "tema": "A unidade de medida importa",
+      "aula": 22,
+      "prompt": "Uma saca com 5 kg de arroz vai ser dividida em pacotes de 250 g. Quantos pacotes dá para encher?",
+      "answer": "20",
+      "unit": "pacotes"
+    },
+    {
+      "numero": 10,
+      "tema": "Lados, cantos e polígonos",
+      "aula": 25,
+      "prompt": "Uma diagonal liga dois cantos que não são vizinhos. Quantas diagonais tem um hexágono, o polígono de 6 lados?",
+      "answer": "9",
+      "unit": "diagonais"
+    },
+    {
+      "numero": 11,
+      "tema": "Frações equivalentes na reta",
+      "aula": 4,
+      "prompt": "A reta de 0 a 1 está dividida em 12 partes iguais. Contando a partir do 0, em qual tracinho fica o ¾?",
+      "answer": "9"
+    },
+    {
+      "numero": 12,
+      "tema": "Porcentagem de uma base que muda",
+      "aula": 13,
+      "prompt": "Uma camiseta custava 80 reais. O preço subiu 25%. Depois, na promoção, baixou 25% do preço novo. Quanto ela custa agora?",
+      "answer": "75",
+      "unit": "reais"
+    },
+    {
+      "numero": 13,
+      "tema": "Caminhos que evitam uma esquina",
+      "aula": 10,
+      "prompt": "Andando só para a direita ou para cima pelas ruas, sem passar pela esquina fechada, quantos caminhos diferentes levam da casa à escola?",
+      "answer": "11",
+      "unit": "caminhos"
+    },
+    {
+      "numero": 14,
+      "tema": "Pior caso com duas exigências",
+      "aula": 15,
+      "prompt": "Na caixa há 7 bolas vermelhas, 4 azuis e 3 verdes. Sem olhar, quantas bolas preciso tirar para ter certeza de pegar 2 vermelhas e 1 azul?",
+      "answer": "11",
+      "unit": "bolas"
+    },
+    {
+      "numero": 15,
+      "tema": "Partilha com o dobro, em barras",
+      "aula": 5,
+      "prompt": "Ana, Bia e Caio dividiram 140 figurinhas. A Bia ficou com o dobro da Ana. O Caio ficou com 20 a mais que a Bia. Quantas ficaram com o Caio?",
+      "answer": "68",
+      "unit": "figurinhas"
+    }
+  ]
+}

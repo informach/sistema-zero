@@ -1,11 +1,23 @@
 import type { ActivityInteractionFigure } from '@sistemazero/core/activity-interactions'
 import { DESENHOS_CANGURU } from './canguru'
+import { DESENHOS_CONSTRUTOR_CANGURU_E } from './construtor-canguru-e'
+import { DESENHOS_CONSTRUTOR_CANGURU_P } from './construtor-canguru-p'
+import { DESENHOS_CONSTRUTOR_FASE1 } from './construtor-fase1'
+import { DESENHOS_CONSTRUTOR_FASE2 } from './construtor-fase2'
 import { DESENHOS_FASE1 } from './fase1'
 import { DESENHOS_FASE2 } from './fase2'
 
 export { AlternativaDesenho } from './formas'
 
-export const DESENHOS_DO_EXPLORADOR = { ...DESENHOS_FASE1, ...DESENHOS_FASE2, ...DESENHOS_CANGURU }
+export const DESENHOS_DO_EXPLORADOR = {
+  ...DESENHOS_FASE1,
+  ...DESENHOS_FASE2,
+  ...DESENHOS_CANGURU,
+  ...DESENHOS_CONSTRUTOR_FASE1,
+  ...DESENHOS_CONSTRUTOR_FASE2,
+  ...DESENHOS_CONSTRUTOR_CANGURU_P,
+  ...DESENHOS_CONSTRUTOR_CANGURU_E,
+}
 
 type FiguraDoExplorador = Extract<ActivityInteractionFigure, { kind: 'explorador' }>
 

@@ -625,6 +625,8 @@ export const ActivityInteractionStateSchema = z
         kind: z.literal('numeric'),
         answer: z.string().max(ACTIVITY_NUMERIC_ANSWER_MAX),
         checked,
+        /** Prova: a questão ficou em branco (pulada e entregue assim). Conta como respondida. */
+        blank: z.literal(true).optional(),
       })
       .readonly(),
     z
