@@ -11,10 +11,17 @@ import { isLiveRoomPath } from '@/lib/lesson-path'
  * menu" existe a partir de 768px, medida contra o menu lateral. O Visionário e o Realizador seguem a
  * régua de sempre (a proposta deles não desenhou o tablet em pé).
  */
-export function bandTabletBar(band: AgeBand | null | undefined, pathname: string): boolean {
+export function bandTabletBar(
+  band: AgeBand | null | undefined,
+  pathname: string,
+  /**
+   * A galeria de uma ferramenta na Faísca (18/12/2026): segue com a barra de baixo, como o Criar; só
+   * o jogo aberto a tira (`galleryNav` do `useFocusMode`).
+   */
+  galleryNav = false,
+): boolean {
   return (
     (bandVisual(band) !== null || bandTheme(band) === 'arquiteto') &&
-    !isFocusRoutePath(pathname) &&
-    !isLiveRoomPath(pathname)
+    (galleryNav || (!isFocusRoutePath(pathname) && !isLiveRoomPath(pathname)))
   )
 }

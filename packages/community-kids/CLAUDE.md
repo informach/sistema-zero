@@ -1,5 +1,17 @@
 # CLAUDE.md — @sistemazero/community-kids
 
+## O menu na galeria das ferramentas da Faísca (18/12/2026)
+
+Decisão dela (canvas "Galeria do Estúdio da Faísca"): na Faísca, a galeria do Estúdio, do Pinta, do
+Molda e do Pensa fica com o menu da faixa (e o tablet em pé com a barra de baixo), como o Criar; só o
+jogo aberto recolhe. Quem diz é o `galleryNav` do `useFocusMode` (member-shell): faixa `faisca` na
+raiz (`data-sz-faixa-plataforma`), rota de ferramenta e nenhum jogo aberto (`workspaceActive`).
+`bandTabletBar(band, pathname, galleryNav)`, `app-sidebar.tsx`, `mobile-nav.tsx` e o
+`MainContainer` (altura e reserva até o `lg` na galeria) leem o mesmo. As primitivas `fx-*` moram
+agora em `@sistemazero/ui/faixa-faisca.css` (o `globals.css` importa antes do `faisca.css`). Testes:
+o caso Faísca de `tests/focus-mode.test.tsx` e o de `bandTabletBar` em `tests/faisca-home.test.tsx`.
+
+
 ## O Simulado do Arquiteto no Kids (18/12/2026)
 
 - `components/kids/arquiteto/simulado.ts`: `ehSimuladoDoArquiteto(content)` = faixa `arquiteto`,

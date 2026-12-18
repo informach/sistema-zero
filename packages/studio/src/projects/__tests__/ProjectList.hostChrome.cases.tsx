@@ -317,55 +317,71 @@ describe('ProjectList × faixa', () => {
       </CreatorPresentationProvider>,
     )
     await waitFor(() => {
-      expect(screen.getByRole('button', { name: 'Abrir projeto Nave' })).toBeTruthy()
+      // Na Faísca a foto é o botão (o nome do jogo); nas outras, o cartão de sempre.
+      expect(
+        screen.getByRole('button', { name: band === 'faisca' ? 'Nave' : 'Abrir projeto Nave' }),
+      ).toBeTruthy()
     })
     return view
   }
 
-  it('Faísca: o Zappy, o "Criar um jogo" enorme, o cartão grande e o "⋯" de 56px', async () => {
+  it('Faísca: a galeria nas peças da Faísca (título com Ouvir, Zappy, Continuar e os começos)', async () => {
     const { container } = await listaNaFaixa('faisca')
-    const criar = screen.getByRole('button', { name: 'Criar um jogo' })
-    expect(criar.className).toContain('sz-tool-band-start--faisca')
-    expect(screen.getByText('Vamos criar um jogo?')).toBeTruthy()
-    // O começar é um só: o "+ Novo projeto" do cabeçalho e o cartão da grade saem.
+    expect(container.querySelector('[data-sz-faisca-gallery="estudio"]')).toBeTruthy()
+    expect(screen.getByRole('heading', { level: 1, name: 'Meus jogos' })).toBeTruthy()
+    expect(screen.getByText('Toque num jogo para continuar. Ou comece um novo!')).toBeTruthy()
+    // Os dois começos em blocos de cor; o "+ Novo projeto" e o cartão da grade não existem.
+    expect(screen.getByRole('button', { name: 'Criar um jogo' }).className).toContain('fx-bloco')
     expect(screen.queryByRole('button', { name: '+ Novo projeto' })).toBeNull()
     expect(container.querySelector('.sz-tool-card--new')).toBeNull()
-    const cartao = container.querySelector('.sz-project-card--block')
-    expect(cartao?.closest('.sz-tool-grid--blocks') != null).toBe(true)
-    const mais = screen.getByRole('button', { name: 'Mais ações' })
-    expect(mais.className).toContain('min-h-14')
-    // A busca mora no "Procurar"; a data sai (poucas palavras).
-    expect(screen.getByText('Procurar').closest('details') != null).toBe(true)
+    // O "Continuar" leva ao jogo mais recente.
+    expect(screen.getByRole('button', { name: /Continuar/ })).toBeTruthy()
+    // Sai o que o guia diz para não exigir: arquivo, busca para digitar, etiquetas e data.
+    expect(screen.queryByRole('button', { name: t('projects.import') })).toBeNull()
+    expect(container.querySelector('input[name="project-import-file"]')).toBeNull()
+    expect(screen.queryByText('Procurar')).toBeNull()
+    expect(screen.queryByText('JavaScript')).toBeNull()
     expect(screen.queryByText(/Atualizado em/)).toBeNull()
-    fireEvent.click(mais)
-    expect(screen.getByRole('menuitem', { name: t('projects.rename') })).toBeTruthy()
-    expect(screen.getByRole('menuitem', { name: t('projects.delete') })).toBeTruthy()
+    // Sem a Cena Viva oferecida, não há "Começar de um modelo".
+    expect(screen.queryByRole('button', { name: 'Começar de um modelo' })).toBeNull()
   })
 
-  it('Faísca: "Importar" branco na linha do Zappy, "Procurar" no fim e os selos abaixo do nome', async () => {
-    const { container } = await listaNaFaixa('faisca')
-    const intro = container.querySelector('.sz-tool-band-intro')
-    // Um "Importar" só, o bloco branco da linha do Zappy (o do cabeçalho some).
-    const importar = screen.getAllByRole('button', { name: t('projects.import') })
-    expect(importar).toHaveLength(1)
-    expect(importar[0]?.className).toContain('sz-tool-band-start--branco')
-    expect(intro?.contains(importar[0] ?? null)).toBe(true)
-    // Ele abre o MESMO input de arquivo do botão de sempre.
-    const input = container.querySelector('input[name="project-import-file"]') as HTMLInputElement
-    let clicou = 0
-    input.addEventListener('click', () => {
-      clicou += 1
-    })
-    fireEvent.click(importar[0] as HTMLElement)
-    expect(clicou).toBe(1)
-    // "Procurar" à direita da mesma linha.
-    const procurar = screen.getByText('Procurar').closest('details')
-    expect(procurar?.parentElement?.className).toContain('sz-tool-band-intro__end')
-    // Os selos numa linha própria, fora da capa.
-    const cartao = container.querySelector('.sz-project-card--block')
-    const selos = cartao?.querySelector('.sz-project-tags--inline')
-    expect(selos?.textContent).toContain('JavaScript')
-    expect(cartao?.querySelector('.sz-project-card__cover .sz-project-tags')).toBeNull()
+  it('Faísca: o selo do lugar e o "⋯" com só "Fazer uma cópia" e "Tirar daqui"', async () => {
+    await listaNaFaixa('faisca')
+    // Jogo sem a Cena Viva: "Outro jogo" (as palavras da escolha do palco nos outros).
+    await waitFor(() => expect(screen.getByText('Outro jogo')).toBeTruthy())
+    fireEvent.click(screen.getByRole('button', { name: 'Mais coisas para Nave' }))
+    expect(screen.getByRole('button', { name: 'Fazer uma cópia' })).toBeTruthy()
+    expect(screen.getByRole('button', { name: 'Tirar daqui' })).toBeTruthy()
+    expect(screen.queryByRole('menuitem', { name: t('projects.rename') })).toBeNull()
+    expect(screen.queryByRole('menuitem', { name: t('projects.delete') })).toBeNull()
+    // A cópia ganha o próximo número livre, não "(cópia)".
+    fireEvent.click(screen.getByRole('button', { name: 'Fazer uma cópia' }))
+    await waitFor(() => expect(screen.getByRole('button', { name: 'Nave 2' })).toBeTruthy())
+    expect(screen.getByText('Pronto! Fiz uma cópia.')).toBeTruthy()
+  })
+
+  it('Faísca: "Tirar daqui" some na hora, "Desfazer" devolve e fechar o aviso apaga', async () => {
+    await listaNaFaixa('faisca')
+    fireEvent.click(screen.getByRole('button', { name: 'Mais coisas para Nave' }))
+    fireEvent.click(screen.getByRole('button', { name: 'Tirar daqui' }))
+    expect(screen.queryByRole('button', { name: 'Nave' })).toBeNull()
+    expect(screen.getByText('Tirei este jogo daqui.')).toBeTruthy()
+    fireEvent.click(screen.getByRole('button', { name: 'Desfazer' }))
+    expect(screen.getByRole('button', { name: 'Nave' })).toBeTruthy()
+    // O jogo continua guardado.
+    const guardado = () =>
+      [...dbs.values()].some((kv) =>
+        [...kv.keys()].some((k) => String(k).endsWith('project-meta:01J00000000000000000000AAA')),
+      )
+    expect(guardado()).toBe(true)
+    fireEvent.click(screen.getByRole('button', { name: 'Mais coisas para Nave' }))
+    fireEvent.click(screen.getByRole('button', { name: 'Tirar daqui' }))
+    fireEvent.click(screen.getByRole('button', { name: 'Fechar o aviso' }))
+    // Apagado de verdade, e o ladrilho não volta enquanto a lista relê.
+    expect(screen.queryByRole('button', { name: 'Nave' }) === null).toBe(true)
+    await waitFor(() => expect(guardado()).toBe(false))
+    await waitFor(() => expect(screen.queryByRole('button', { name: 'Nave' }) === null).toBe(true))
   })
 
   it('Explorador: a frase e o "Novo jogo", com os cartões de sempre', async () => {
@@ -442,11 +458,12 @@ describe('ProjectList × faixa', () => {
       </CreatorPresentationProvider>,
     )
     await waitFor(() => {
-      expect(screen.getByText('Toque em Criar um jogo e faça o primeiro!')).toBeTruthy()
+      expect(screen.getByText(/Toque em Criar um jogo e faça o primeiro!/)).toBeTruthy()
     })
-    // O Zappy fala uma vez só (o da abertura sai) e não há cartão "Novo projeto".
-    expect(faisca.container.querySelector('.sz-tool-band-intro__zappy')).toBeNull()
-    expect(faisca.container.querySelector('.sz-tool-empty--zappy')).toBeTruthy()
+    // Na Faísca o Zappy diz o vazio; sem "Continuar", sem "Todos os meus jogos", sem cartão novo.
+    expect(faisca.container.querySelector('[data-sz-faisca-gallery]')).toBeTruthy()
+    expect(screen.queryByRole('button', { name: /Continuar/ })).toBeNull()
+    expect(screen.queryByText('Todos os meus jogos')).toBeNull()
     expect(faisca.container.querySelector('.sz-tool-card--new')).toBeNull()
     cleanup()
     const arquiteto = render(

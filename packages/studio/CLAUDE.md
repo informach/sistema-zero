@@ -1,5 +1,48 @@
 # @sistemazero/studio
 
+## A galeria do Estúdio da Faísca (18/12/2026)
+
+Canvas "Galeria do Estúdio da Faísca (5–6 anos): proposta"
+(https://claude.ai/artifact/PwyWKV3JH8E9KFaq5tyPkD); ela aceitou as cinco recomendações. Só a
+Faísca muda; as outras faixas seguem com a lista de sempre (e os nomes dos e2e).
+- **Onde:** `ProjectList` com `bandVisual === 'faisca'` carrega `projects/faisca/FaiscaGamesGallery.tsx`
+  SOB DEMANDA (a lista está no teto do `initialBundleBudget`). A lógica fica na `ProjectList` (a
+  leitura, `refreshProject`, `openCreation`, a criação); a galeria só desenha. `reload` agora marca
+  `loadFailed` (o cartão "Seus jogos não vieram agora") e lança; quem chama engole.
+- **Peças:** as primitivas da Faísca (`fx-bloco`, `fx-peca`, `fx-balao`, `fx-botao`, `fx-ouvir`,
+  `fx-carta`, a espera) vêm de `@sistemazero/ui/faixa-faisca.css`, as MESMAS do Kids; o arranjo é
+  `.sz-fx-*` no fim do `studio.css`. ⚠️ No Kids o `studio.css` vem ANTES das primitivas: regra que
+  muda um `.fx-*` precisa de duas classes (`.fx-bloco.sz-fx-comeco--branco`).
+- **Tela:** título "Meus jogos" com Ouvir (lê a tela, nunca nome de jogo), o selo de guardar e os
+  Apoios; o Zappy; "Continuar" (o mais recente); "Criar um jogo" e "Começar de um modelo" (só com a
+  Cena Viva oferecida); "Todos os meus jogos" em ladrilhos 4:3, do mais novo ao mais antigo, "Ver
+  mais jogos" depois de 6. Saem Importar, Procurar, chips, ordem, faixa lilás, KitGallery, etiquetas,
+  data e o "Abrir" separado. Projeto preservado/migração pendente segue com o `ProjectCard` de sempre.
+- **Ladrilho:** a foto é o botão (`aria-label` = nome); sem foto, a figura do palco ou da mesa
+  (`StageFigure`/`TableFigure`, exportadas da janela de escolha); selo "No palco"/"Na mesa 3D"/"Outro
+  jogo" (`faiscaPlace.ts`: lê `szCenaViva.palco` da partição de blocos, inclusive no armazenamento
+  regional, sem campo novo no formato); "Minha ideia" para `ideia-<32 hex>`; nome com Ouvir
+  `textoLivre`; "⋯" de 56 px com "Fazer uma cópia" e "Tirar daqui" (segurar 550 ms diz o nome).
+- **Tirar daqui:** some na hora, aviso com "Desfazer" por 6 s (`FAISCA_UNDO_MS`); o `deleteProject`
+  só ao vencer, ao tirar outro, ao abrir um jogo, ao fechar o aviso ou ao desmontar. O apagado fica
+  escondido até a lista reler. "Fazer uma cópia": `duplicateProject(id, {name})` (opção nova da
+  store) com `faiscaCopyName` ("Nave 2", nunca "(cópia)").
+- **Nome que nasce** (`faiscaNames.ts`): Cena Viva 2D "Zappy na praia", 3D "Zappy na mesa", modelo =
+  o nome dele; número se repetir, sem diferença de maiúsculas. Só na Faísca (`createCenaViva`).
+- **Escolha do palco** (`CenaVivaStartDialog`, `mode === 'faisca'`): a caixa `sz-fx-janela` com
+  blocos `fx-bloco`, Ouvir em cada escolha e "Voltar" grande; nomes, falas e `data-sz-start` iguais.
+- **Modelos** (`faiscaModels.ts`, `FaiscaModelsDialog.tsx`): "Pula com a luz", "Dança dos sinos",
+  "Acende e apaga" e "Monte seu céu", achados PELO NOME nos exemplos da Cena Viva, com a fala de cada
+  um para a criança. Decisão dela: só aparecem os que cabem no repertório (`grantedBlockIds`);
+  com o pacote essencial, só os dois primeiros. Cria por `buildProjectFromIR` + `persistProject`
+  (`handleCreateFromModel`), com a oferta, o `authorizeJavaScript('classic')` e a conferência dos blocos.
+- **Voz:** `StudioHostChrome.listen` (novo): o host desenha o Ouvir (o Kids passa o
+  `renderZappyPlatformListen`, a voz do Zappy). Sem ele, a voz do aparelho (`FaiscaListen`).
+- Testes: `projects/__tests__/ProjectList.hostChrome.cases.tsx` ("ProjectList × faixa", os casos da
+  Faísca reescritos: peças, selo, ⋯, cópia, Tirar com Desfazer) e `projects/faisca/*.test.ts`.
+- Lado do adulto e os 30 dias no servidor (Jogos do Estúdio no Família): lote 2, ainda não feito.
+
+
 ## Tirar um cenário do palco da Cena Viva (17/12/2026)
 
 Pedido dela: só dava para tirar personagem. Decisão: qualquer cenário (pronto ou trazido do Pinta)

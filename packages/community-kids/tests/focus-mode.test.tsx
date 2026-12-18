@@ -301,6 +301,36 @@ describe('modo foco — projeto aberto', () => {
     expect(screen.getByTestId('nav-collapsed').textContent).toBe('false')
   })
 
+  it('Faísca: a galeria da ferramenta fica com o menu (sem alça) e só o jogo aberto recolhe', () => {
+    // A faixa chega pela raiz, como o `FaixaNaRaiz` do menu marca (galeria do Estúdio da Faísca,
+    // 18/12/2026).
+    document.documentElement.dataset.szFaixaPlataforma = 'faisca'
+    try {
+      for (const route of ['/estudio', '/pinta', '/molda', '/pensa']) {
+        pathname = route
+        const { unmount } = render(
+          <FocusModeProvider viewerId="perfil-1">
+            <FocusModeToggle target="nav" />
+            <WorkspaceProbe />
+          </FocusModeProvider>,
+        )
+        expect(screen.getByTestId('nav-collapsed').textContent).toBe('false')
+        expect(screen.queryByRole('button', { name: /menu/i }) === null).toBe(true)
+        fireEvent.click(screen.getByRole('button', { name: 'Abrir projeto' }))
+        expect(screen.getByTestId('nav-collapsed').textContent).toBe('true')
+        fireEvent.click(screen.getByRole('button', { name: 'Voltar à galeria' }))
+        expect(screen.getByTestId('nav-collapsed').textContent).toBe('false')
+        unmount()
+      }
+      // O avatar e o quarto não são galeria: seguem recolhidos, com a alça.
+      pathname = '/meu-avatar'
+      renderNav()
+      expect(screen.getByRole('button', { name: 'Mostrar menu' })).toBeDefined()
+    } finally {
+      delete document.documentElement.dataset.szFaixaPlataforma
+    }
+  })
+
   it('o Estúdio Pro já nasce sem alça; avatar, quarto e aula não perdem a sua', () => {
     for (const route of ['/estudio/pro/abc123', '/meu-avatar', '/quarto', '/cursos/a/aulas/b']) {
       pathname = route

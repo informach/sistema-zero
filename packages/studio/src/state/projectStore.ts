@@ -237,7 +237,8 @@ interface ProjectStore {
     templateId: string,
     options?: { isCurrent(): boolean },
   ) => Promise<Project>
-  duplicateProject: (id: string) => Promise<Project | null>
+  /** `options.name`: o nome da cópia (a Faísca dá "Zappy na praia 2"); sem ele, "<nome> (cópia)". */
+  duplicateProject: (id: string, options?: { name?: string }) => Promise<Project | null>
   deleteProject: (id: string) => Promise<void>
   renameProject: (id: string, name: string) => Promise<void>
   importProjectFromJSON: (
@@ -879,7 +880,7 @@ export function createProjectStore(
         assertCurrent()
         return p
       },
-      duplicateProject: async (id) => {
+      duplicateProject: async (id, options) => {
         const scope = captureProjectStorageScope()
         const source = await loadSanitizedProjectById(id, scope)
         if (!source) return null
@@ -887,7 +888,9 @@ export function createProjectStore(
         const copy: Project = {
           ...withoutProjectPublication(source),
           id: ulid(),
-          name: `${source.name.slice(0, 192)} (cópia)`,
+          name: options?.name
+            ? sanitizeProjectName(options.name)
+            : `${source.name.slice(0, 192)} (cópia)`,
           createdAt: now,
           updatedAt: now,
         }

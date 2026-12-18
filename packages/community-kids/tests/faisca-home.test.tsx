@@ -125,5 +125,7 @@ test('o tablet em pé usa a barra de baixo nas páginas das faixas da proposta v
   expect(bandTabletBar(null, '/')).toBe(false)
   expect(bandTabletBar('faisca', '/cursos/oi-gato/aulas/a1')).toBe(false)
   expect(bandTabletBar('faisca', '/estudio')).toBe(false)
+  // A galeria da ferramenta na Faísca segue com a barra de baixo; o jogo aberto, não.
+  expect(bandTabletBar('faisca', '/estudio', true)).toBe(true)
   expect(bandTabletBar('faisca', '/quarto')).toBe(false)
 })

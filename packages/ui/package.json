@@ -18,6 +18,7 @@
     "./community-kids-theme.css": "./src/styles/community-kids-theme.css",
     "./theme-kids.css": "./src/styles/theme-kids.css",
     "./tool-chrome.css": "./src/styles/tool-chrome.css",
+    "./faixa-faisca.css": "./src/styles/faixa-faisca.css",
     "./system-familia.css": "./src/styles/system-familia.css",
     "./system-escola.css": "./src/styles/system-escola.css",
     "./console.css": "./src/styles/console.css",

@@ -1,5 +1,14 @@
 # CLAUDE.md — @sistemazero/member-shell
 
+## A galeria do Estúdio da Faísca no host (18/12/2026)
+
+- `studio-full-client.tsx`: o chrome do Estúdio ganha `listen: renderZappyPlatformListen` (o Ouvir da
+  galeria da Faísca com a voz do Zappy; `compacto` e `className` novos no renderizador) e, na
+  Faísca com um jogo aberto (`editor`/`pro`), marca `html[data-faisca-tela-cheia]` como o Pinta e o Molda.
+- `focus-mode.tsx`: `galleryNav` (faixa `faisca` lida da raiz, rota de ferramenta, sem jogo aberto):
+  o menu não recolhe e a alça some. No servidor e no primeiro quadro não há faixa (segue recolhido).
+
+
 ## A Proposta da parte e o Visionário nos blocos (18/12/2026)
 
 Plano "Pinta e Molda do Visionário", seção 5.
