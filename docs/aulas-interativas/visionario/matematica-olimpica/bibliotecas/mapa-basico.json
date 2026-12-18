@@ -746,21 +746,15 @@
         ],
         [
           {
-            "chave": "mo.visionario.funcional.basic.1",
-            "etapa": 1,
-            "caso": 101,
-            "transferencia": false
-          },
-          {
-            "chave": "mo.visionario.funcional.basic.2",
-            "etapa": 1,
-            "caso": 102,
-            "transferencia": false
-          },
-          {
             "chave": "mo.visionario.funcional.basic.3",
             "etapa": 1,
             "caso": 103,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.visionario.funcional.basic.1",
+            "etapa": 1,
+            "caso": 101,
             "transferencia": false
           },
           {
@@ -768,13 +762,19 @@
             "etapa": 1,
             "caso": 104,
             "transferencia": false
+          },
+          {
+            "chave": "mo.visionario.funcional.basic.2",
+            "etapa": 1,
+            "caso": 102,
+            "transferencia": false
           }
         ],
         [
           {
-            "chave": "mo.visionario.funcao.basic.1",
+            "chave": "mo.visionario.funcao.basic.4",
             "etapa": 1,
-            "caso": 105,
+            "caso": 108,
             "transferencia": false
           },
           {
@@ -784,15 +784,15 @@
             "transferencia": false
           },
           {
-            "chave": "mo.visionario.funcao.basic.3",
+            "chave": "mo.visionario.funcao.basic.1",
             "etapa": 1,
-            "caso": 107,
+            "caso": 105,
             "transferencia": false
           },
           {
-            "chave": "mo.visionario.funcao.basic.4",
+            "chave": "mo.visionario.funcao.basic.3",
             "etapa": 1,
-            "caso": 108,
+            "caso": 107,
             "transferencia": false
           }
         ]

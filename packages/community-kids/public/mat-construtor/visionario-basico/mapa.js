@@ -2603,8 +2603,8 @@ const data = [
     [
       'Máquinas e funções',
       [97, 98, 99, 100],
-      [101, 102, 103, 104],
-      [105, 106, 107, 108],
+      [103, 101, 104, 102],
+      [108, 106, 105, 107],
       'Uma plataforma cobra R$ 4 por uso e uma taxa única de R$ 9. Quanto custam cinco usos?',
     ],
     [
