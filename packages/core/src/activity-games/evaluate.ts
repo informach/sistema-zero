@@ -20,7 +20,7 @@ import {
   faiscaPointInStroke,
   faiscaSameShape,
 } from './geometry'
-import { inventorGames, inventorScene } from './inventor-financas'
+import { inventorGames, inventorIntermediateGames, inventorScene } from './inventor-financas'
 import { orientarInventor } from './inventor-retorno'
 import { prontoNoPlano, respostaDoPlano } from './planejamento'
 import {
@@ -126,32 +126,49 @@ export function evaluateFaiscaGame(
       const kind = inventorScene(config).kind
       const differs = (v: number, i: number) => v !== solution.accepted[0]?.[i]
       const marks =
-        kind === 'compare'
-          ? play.values.flatMap((v, i) => (differs(v, i) ? ['quadro-' + i] : []))
-          : kind === 'link'
-            ? ['bilhete-' + play.values.findIndex(differs)]
-            : kind === 'inspect'
-              ? [0, 1].filter((i) => !((play.values[0] ?? 0) & (1 << i))).map((i) => 'quadro-' + i)
-              : []
+        config.tier && kind === 'review'
+          ? play.values.flatMap((v, i) => (v === 1 && differs(v, i) ? ['frase-' + i] : []))
+          : config.tier && kind === 'pair'
+            ? play.values.flatMap((v, i) => (differs(v, i) ? ['linha-' + i] : []))
+            : kind === 'compare'
+              ? play.values.flatMap((v, i) => (differs(v, i) ? ['quadro-' + i] : []))
+              : kind === 'link'
+                ? ['bilhete-' + play.values.findIndex(differs)]
+                : kind === 'inspect'
+                  ? [0, 1]
+                      .filter((i) => !((play.values[0] ?? 0) & (1 << i)))
+                      .map((i) => 'quadro-' + i)
+                  : []
       return notYet(orientarInventor(config, play, solution), summary, marks)
     }
-    if (config.round === 3) {
-      if (play.reason < 0)
-        return notYet('Dados conferidos. Qual conclusão combina com eles?', summary, ['justificar'])
+    const scene = inventorScene(config)
+    const turn = 'evidence' in scene && scene.evidence
+    if (scene.proof) {
+      if (!play.proving || play.reason < 0)
+        return notYet(
+          turn
+            ? 'Mudou uma condição. O que acontece agora?'
+            : 'Dados conferidos. Qual conclusão combina com eles?',
+          summary,
+          ['justificar'],
+        )
       if (play.reason !== solution.reason)
         return notYet(
-          'Confira de novo. ' +
-            (inventorGames[config.game - 1]?.words[3] ?? inventorScene(config).h),
+          ('cue' in scene && scene.cue) ||
+            'Confira de novo. ' +
+              ((config.tier ? inventorIntermediateGames : inventorGames)[config.game - 1]
+                ?.words[3] ?? scene.h),
           summary,
           ['justificativa'],
         )
     }
-    return ok(
-      (config.round === 3 ? 'Você usou evidências para justificar sua decisão.' : done) +
-        '\n' +
-        solution.lesson,
-      summary,
-    )
+    const response = turn
+      ? 'Você conferiu o que mudou.'
+      : config.round === 3
+        ? 'Você usou evidências para justificar sua decisão.'
+        : done
+    const prediction = play.guess && solution.prediction ? '\n' + solution.prediction : ''
+    return ok(response + '\n' + solution.lesson + prediction, summary)
   }
   if (
     config.mechanic === 'fin_construtor' &&

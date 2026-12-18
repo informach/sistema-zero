@@ -5,7 +5,11 @@ import {
   constructorTitle,
   intermediateGames,
 } from '@sistemazero/core/activity-games/construtor-financas'
-import { inventorGames, inventorTitle } from '@sistemazero/core/activity-games/inventor-financas'
+import {
+  inventorGames,
+  inventorIntermediateGames,
+  inventorTitle,
+} from '@sistemazero/core/activity-games/inventor-financas'
 import type { LearnerActivityContent } from '@sistemazero/core/activity-library'
 import type {
   FinanceEdition,
@@ -23,6 +27,12 @@ for (const tier of ['basico', 'intermediario', 'avancado'] as const) {
 inventorGames.forEach((g, i) => {
   titles.set(inventorTitle(g.title), { game: i + 1, tier: 'inventor' })
 })
+inventorIntermediateGames.forEach((g, i) => {
+  titles.set(inventorTitle(g.title, 'intermediario'), {
+    game: i + 1,
+    tier: 'inventor-intermediario',
+  })
+})
 export const financeNumber = (title: string) => titles.get(title)?.game
 export const financeTier = (title: string) => titles.get(title)?.tier
 export function financeLibrary(items: readonly { title: string }[]) {
@@ -38,8 +48,11 @@ export function financeGame(content: LearnerActivityContent) {
     const c = workspace.interaction.config
     if (
       (c.mechanic !== 'fin_inventor' && c.mechanic !== 'fin_construtor') ||
-      (c.mechanic === 'fin_inventor' ? 'inventor' : (c.tier ?? 'basico')) !==
-        financeTier(content.title) ||
+      (c.mechanic === 'fin_inventor'
+        ? c.tier
+          ? 'inventor-intermediario'
+          : 'inventor'
+        : (c.tier ?? 'basico')) !== financeTier(content.title) ||
       c.game !== game ||
       c.round !== index + 1
     )
@@ -50,8 +63,9 @@ export function financeGame(content: LearnerActivityContent) {
 export const empty = (): FinanceProgress => ({ last: 1, rounds: {}, done: {}, draft: {} })
 export function financeProgress(view: ActivityPlayerView) {
   const game = financeGame(view.content)
-  const expected =
-    financeTier(view.content.title) === 'inventor' ? 'fin_inventor' : 'fin_construtor'
+  const expected = financeTier(view.content.title)?.startsWith('inventor')
+    ? 'fin_inventor'
+    : 'fin_construtor'
   const progress = empty()
   if (!game) return progress
   progress.last = game

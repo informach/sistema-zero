@@ -31,6 +31,7 @@ let lessons = 0
 const checked = new Set<string>()
 const games = new Map([
   ['educacao-financeira-inventor-basico', 46],
+  ['educacao-financeira-inventor-intermediario', 46],
   ['educacao-financeira-construtor-basico', 44],
   ['educacao-financeira-construtor-intermediario', 44],
   ['educacao-financeira-construtor-avancado', 44],
@@ -96,21 +97,21 @@ for (const library of catalog.libraries) {
         assert(!Object.hasOwn(publicData, 'solution'))
         if (definition.kind === 'faisca_game' && definition.config.mechanic === 'fin_inventor') {
           const { solution, config } = definition
-          assert.equal(library.slug, 'educacao-financeira-inventor-basico')
+          assert.equal(library.slug, 'educacao-financeira-inventor-' + (config.tier ?? 'basico'))
           assert(solution.mechanic === 'fin_inventor')
           for (const values of solution.accepted) {
             const play = {
               mechanic: solution.mechanic,
               values,
               reason: solution.reason,
-              proving: config.round === 3,
+              proving: solution.reason >= 0,
             }
             assert.equal(
               evaluateActivityInteraction(definition, { kind: 'faisca_game', play }).result,
               'passed',
             )
             const wrong =
-              config.round === 3
+              solution.reason >= 0
                 ? { ...play, reason: (play.reason + 1) % 3 }
                 : initialInventorPlay(config)
             assert.equal(

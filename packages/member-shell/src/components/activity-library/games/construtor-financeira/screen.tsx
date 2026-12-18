@@ -8,7 +8,7 @@ import { lazy, type ReactNode, Suspense, useEffect, useRef } from 'react'
 import { registerLessonMedia, requestLessonMediaFocus } from '../../../../lib/lesson-media-focus'
 import { useNarracaoZappy } from '../../../use-narracao-zappy'
 
-export type FinanceEdition = FinanceTier | 'inventor'
+export type FinanceEdition = FinanceTier | 'inventor' | 'inventor-intermediario'
 export type FinancePlay = ConstructorPlay | InventorPlay
 export type FinanceProgress = {
   done: Record<string, number>
@@ -99,14 +99,16 @@ const Screen = lazy(async () => {
       <dialog
         ref={dialog}
         aria-label={
-          tier === 'inventor'
-            ? 'Educação financeira · Inventor · Básico'
-            : 'Educação financeira · Construtor · ' +
-              (tier === 'avancado'
-                ? 'Avançado'
-                : tier === 'intermediario'
-                  ? 'Intermediário'
-                  : 'Básico')
+          tier === 'inventor-intermediario'
+            ? 'Educação financeira · Inventor · Intermediário'
+            : tier === 'inventor'
+              ? 'Educação financeira · Inventor · Básico'
+              : 'Educação financeira · Construtor · ' +
+                (tier === 'avancado'
+                  ? 'Avançado'
+                  : tier === 'intermediario'
+                    ? 'Intermediário'
+                    : 'Básico')
         }
         onCancel={(e) => e.preventDefault()}
         style={{
