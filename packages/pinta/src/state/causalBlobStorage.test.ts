@@ -51,3 +51,57 @@ test('preserva a representação nativa e a leitura de registros anteriores', as
   expect(decodeCausalBlobs(key, original)).toBe(original)
   expect(original.get('a')).toBe(blob)
 })
+
+test('se o IndexedDB recusar Blob na chamada de add, prepara os bytes sem gravar a sonda', async () => {
+  const open: UseStore = async (_mode, fn) =>
+    fn({
+      transaction: {},
+      add() {
+        throw new DOMException('Blob', 'DataCloneError')
+      },
+    } as unknown as IDBObjectStore)
+  const blob = new Blob(['desenho'])
+  const bytes = await blob.arrayBuffer()
+  await prepareCausalBlob(open, blob, bytes)
+  const value = new Map([['id', blob]])
+  expect(encodeCausalBlobs(localPreparedKey('op'), value)).toEqual(
+    new Map([['id', { pintaGzipV1: bytes }]]),
+  )
+})
+
+test('depois de uma falha transitória, a próxima gravação repete a sonda uma só vez', async () => {
+  const db = probe(false)
+  let closed = true
+  const open: UseStore = async (mode, fn) => {
+    if (closed) throw new DOMException('Conexão fechada', 'InvalidStateError')
+    return db.open(mode, fn)
+  }
+  const blob = new Blob(['desenho'])
+  const bytes = await blob.arrayBuffer()
+  await expect(prepareCausalBlob(open, blob, bytes)).rejects.toThrow('Conexão fechada')
+  closed = false
+  await Promise.all([prepareCausalBlob(open, blob, bytes), prepareCausalBlob(open, blob, bytes)])
+  expect(db.count()).toBe(1)
+  const value = new Map([['id', blob]])
+  expect(encodeCausalBlobs(localPreparedKey('op'), value)).toBe(value)
+})
+
+test('aborto por cota continua sendo erro e permite consultar o suporte novamente', async () => {
+  const error = new DOMException('Sem espaço', 'QuotaExceededError')
+  const db = probe(true)
+  let full = true
+  const open: UseStore = async (mode, fn) => {
+    if (!full) return db.open(mode, fn)
+    const tx = { error, onabort: () => {} }
+    queueMicrotask(() => tx.onabort())
+    return fn({ transaction: tx, add() {}, delete() {} } as unknown as IDBObjectStore)
+  }
+  const blob = new Blob(['desenho'])
+  const bytes = await blob.arrayBuffer()
+  await expect(prepareCausalBlob(open, blob, bytes)).rejects.toBe(error)
+  full = false
+  await prepareCausalBlob(open, blob, bytes)
+  expect(db.count()).toBe(1)
+  const value = new Map([['id', blob]])
+  expect(encodeCausalBlobs(localPreparedKey('op'), value)).not.toBe(value)
+})
