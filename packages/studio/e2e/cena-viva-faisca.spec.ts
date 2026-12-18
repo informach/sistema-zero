@@ -186,6 +186,28 @@ test.describe('primeiro toque na bancada', () => {
     await checkPose()
   })
 
+  test('o comando ainda encaixa se o quadro da criação demorar um segundo', async ({ page }) => {
+    await page.getByRole('treeitem', { name: 'Jeito', exact: true }).tap()
+    const pose = page
+      .locator('.blocklyFlyout g.blocklyDraggable:visible')
+      .filter({ hasText: /Trocar\s*pose/ })
+      .first()
+    // O toque é registrado na captura. Avance o relógio antes de o Blockly
+    // entregar a criação no próximo quadro, sem bloquear a thread do navegador.
+    await page.evaluate(() => {
+      window.addEventListener(
+        'pointerup',
+        () => {
+          const now = Date.now
+          Date.now = () => now() + 1000
+        },
+        { once: true },
+      )
+    })
+    await pose.tap({ position: { x: 36, y: 32 } })
+    await checkGame(page, 'personagens[0]?.desenho', 2)
+  })
+
   test('Repetir recebe a primeira ação dentro e a seguinte continua depois da repetição', async ({
     page,
   }) => {

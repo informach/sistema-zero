@@ -19,8 +19,10 @@ export interface TapToAddOptions {
 }
 
 const TAP_SLOP_PX = 10
-/** O toque e a criação do bloco chegam juntos; depois disso, foi outra coisa. */
-const TAP_WINDOW_MS = 600
+// O Blockly entrega a criação depois de um quadro e uma tarefa. Em uma aba que
+// voltou ao primeiro plano o quadro pode demorar segundos. O gesto seguinte
+// cancela o toque pendente imediatamente, mesmo antes desse limite de segurança.
+const TAP_WINDOW_MS = 4000
 const GAP = 40
 
 function rootOf(block: Blockly.Block | null): Blockly.Block | null {
@@ -175,6 +177,7 @@ export function attachTapToAdd(
     return block?.type ?? null
   }
   const onDown = (event: PointerEvent) => {
+    tap = null
     const type = flyoutBlockType(event.target)
     press = type ? { x: event.clientX, y: event.clientY, type, id: event.pointerId } : null
   }
@@ -223,7 +226,15 @@ export function attachTapToAdd(
     const created = event as Blockly.Events.BlockCreate
     const block = created.blockId ? workspace.getBlockById(created.blockId) : null
     const fresh = Date.now() - tap.at <= TAP_WINDOW_MS
-    if (!block || !fresh || block.type !== tap.type || workspace.isDragging()) return
+    if (
+      !block ||
+      !fresh ||
+      block.type !== tap.type ||
+      workspace.isDragging() ||
+      block.getParent() ||
+      !created.recordUndo
+    )
+      return
     tap = null
     const previousGroup = Blockly.Events.getGroup()
     Blockly.Events.setGroup(created.group || true)

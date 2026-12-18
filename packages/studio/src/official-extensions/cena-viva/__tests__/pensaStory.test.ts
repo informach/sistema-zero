@@ -127,6 +127,21 @@ describe('o Feito de cada passo', () => {
     ).toBe(true)
   })
 
+  test('ganhar uma estrela reconhece Mais estrelas da paleta inicial e o antigo Ganhar estrela', () => {
+    const actor = 'meu-desenho'
+    const done = (method: string, args: string[] = []) =>
+      pensaStepDone(
+        irWith([{ quem: actor, body: [command(method, args)] }]),
+        { acao: 'estrela' },
+        actor,
+      )
+    expect(done('acrescentarEstrelas', ['1'])).toBe(true)
+    expect(done('estrela')).toBe(true)
+    expect(done('iniciarEstrelas', ['1'])).toBe(false)
+    expect(done('retirarEstrelas', ['1'])).toBe(false)
+    expect(done('acrescentarEstrelas', ['2'])).toBe(false)
+  })
+
   test('feliz pede a cara feliz; passo sem ação nunca fica feito', () => {
     const actor = pensaStoryActor(story())
     const triste = irWith([{ quem: actor, body: [command('cara', ['triste'])] }])

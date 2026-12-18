@@ -110,6 +110,10 @@ export function pensaStepMethod(step: Pick<PensaFaiscaStoryStep, 'acao'>): strin
 const CHOICE_BLOCKS = new Set(['cara', 'tamanho', 'mostrar'])
 
 function commandMatches(command: CenaCommand, method: string, actionId: string): boolean {
+  // A paleta inicial oferece Mais estrelas, enquanto projetos anteriores usam
+  // Ganhar estrela. O passo do Pensa pede uma só, sem reiniciar o placar.
+  if (method === 'estrela' && command.method === 'acrescentarEstrelas')
+    return String(command.args[0]) === '1'
   if (command.method !== method) return false
   const action = faiscaAction(actionId)
   if (!action || !CHOICE_BLOCKS.has(action.block)) return true

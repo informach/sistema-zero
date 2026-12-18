@@ -71,3 +71,17 @@ O portal de staging servia a revisão `852ce6dc` durante estes testes. O perfil 
 - Com PostgreSQL local, o teste de integração em `packages/auth/tests/proposta/p1-02-course-native.test.ts` passou a abrir a lista, o curso e a aula. Para a conta familiar antiga, exigir vaga ativa atribuída ao perfil, compra paga e autorização explícita da Jornada Kids. Manter negados perfis sem essa vaga e cursos de outros produtos.
 
 A simulação usa toques e escolhas visuais de uma criança em fase de alfabetização. A facilidade de uso por crianças reais ainda precisa de observação. O teste na mesma sessão também não comprova a sincronização em outro aparelho.
+
+## Repetição com conta de teste na versão servida em staging `5efc9a5e`
+
+A família de teste usou o pagamento simulado de homologação e uma vaga atribuída a um perfil de cinco anos. A verificação abaixo usa o portal Kids com essa sessão, sem privilégios de equipe.
+
+- **Pinta → Pensa → Cena Viva.** Fiz uma cópia da história e gerei um novo jogo. A estrela desenhada e o cenário Lagoa chegaram juntos. Programei pulo, cara feliz, uma estrela, pose, som, nota e crescimento por toque. O palco rodou sem erro de acesso ao ponteiro. O contador do jogo chegou a uma estrela, mas a lista da história mostrou duas de três ações feitas.
+- **Molda → Cena Viva 3D.** Reabri Vila Colorida, selecionei a bola roxa apoiada, tentei descer e recebi “Já está apoiada!”. Subi a bola, pintei de vermelho e toquei em Pronto. Ao reabrir Meu projeto 2, a bola vermelha apareceu sobre a vila no palco 3D.
+- **Aulas.** Na Jornada Faísca, em Cada moeda conta, recolhi seis moedas com as setas, peguei a chave e acendi o farol. Abri o livro, mudei o modo de página e o zoom e baixei o PDF. Experimentei as regras do contador e cumpri os seis itens. No Estúdio da aula, criei a variável moedas com valor inicial zero. O verificador aceitou o objetivo e a parte seguinte abriu, com crédito de 30 XP e 15 moedas. Também concluí etapas de Conhecer o combinado e três rodadas de Cada passarinho no seu ninho.
+- **Adequação ao guia.** O projeto da aula usa o editor completo de Jogo 2D, com programa inicial e verificador próprios. Para chegar ao encaixe precisei ampliar, deslocar a bancada várias vezes, arrastar com precisão e digitar o nome da variável. Planejar mediação nessa atividade para uma criança em alfabetização. Trocar automaticamente o editor alteraria o exercício.
+
+### Regressões encontradas nessa repetição
+
+- O passo de ganhar uma estrela reconhecia apenas o comando antigo. A correção aceita também Mais estrelas com valor 1. Os testes rejeitam retirar, iniciar e acrescentar duas estrelas.
+- Com a aba ocupada, o evento de criação podia chegar depois do limite de 600 ms e deixar um comando solto. O próximo gesto cancela o toque pendente. A verificação ignora blocos já encaixados e criações que não geram histórico. O teste de navegador simula um segundo de atraso antes de entregar a criação.
