@@ -142,7 +142,7 @@ test.describe('setas da Faísca no celular', () => {
     const status = page.getByRole('status', { name: 'Participação' })
     const direita = page.getByRole('button', { name: 'Mover para a direita' })
     await expect(direita).toBeVisible({ timeout: 15000 })
-    await direita.evaluate((el) => el.click())
+    await direita.dispatchEvent('click', { detail: 0 })
     await expect(status).toHaveText('Aguardando')
     await direita.tap()
     await expect(status).toHaveText('Jogou')
