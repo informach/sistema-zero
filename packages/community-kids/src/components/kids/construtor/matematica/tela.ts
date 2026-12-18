@@ -2,6 +2,7 @@ export const levelNames = {
   basico: 'Básico',
   intermediario: 'Intermediário',
   inventor: 'Básico',
+  'realizador-basico': 'Básico',
   'visionario-basico': 'Básico',
   'visionario-intermediario': 'Intermediário',
   'visionario-avancado': 'Avançado',
@@ -25,6 +26,7 @@ export function jogoPedido(valor: string | string[] | null | undefined): number 
   return jogo >= 1 && jogo <= JOGOS_DO_BASICO ? jogo : null
 }
 export function mathBand(level: keyof typeof levelNames) {
+  if (level === 'realizador-basico') return 'Realizador'
   if (level.startsWith('visionario-')) return 'Visionário'
   if (level.startsWith('arquiteto-')) return 'Arquiteto'
   return level.startsWith('inventor') ? 'Inventor' : 'Construtor'
@@ -68,7 +70,7 @@ export async function gameDocument(signal: AbortSignal, level: keyof typeof leve
     asset(prefix + 'mapa.js'),
     asset(common + 'desenhos.js'),
     asset(prefix + 'jogos.js'),
-    Promise.all(['thinking', 'speaking', 'celebrating'].map(mascot)),
+    band === 'Realizador' ? [] : Promise.all(['thinking', 'speaking', 'celebrating'].map(mascot)),
   ])
   const code = [`const pics=${JSON.stringify(images)};`, map, draw, play].join('\n;\n')
   return html
