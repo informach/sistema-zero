@@ -3,7 +3,6 @@ import {
   type AgeBand,
   type LearnerAgeBandView,
   previousAgeBand,
-  UNKNOWN_LEARNER_AGE_BAND,
 } from '@sistemazero/core/age-bands'
 import {
   type BandTrackAudience,
@@ -188,7 +187,7 @@ export class LearnerTracksService {
     private readonly deps: {
       actors: CurrentLearningActorAuthority
       reader: LearnerTrackReader
-      bands: Pick<LearnerBandService, 'ofProfiles'>
+      bands: Pick<LearnerBandService, 'profileView'>
     },
   ) {}
 
@@ -210,15 +209,10 @@ export class LearnerTracksService {
     const deadline = new AbortController()
     const timer = setTimeout(() => deadline.abort(), Math.max(1, remaining - BAND_WINDOW_MARGIN_MS))
     try {
-      return await this.profileBand(learner.profileId, deadline.signal)
+      return await this.deps.bands.profileView(learner.profileId, deadline.signal)
     } finally {
       clearTimeout(timer)
     }
-  }
-
-  private async profileBand(profileId: string, signal?: AbortSignal): Promise<LearnerAgeBandView> {
-    const views = await this.deps.bands.ofProfiles([profileId], signal ? { signal } : {})
-    return views.get(profileId.toLowerCase()) ?? UNKNOWN_LEARNER_AGE_BAND
   }
 
   private async done(
@@ -477,7 +471,7 @@ export class LearnerTracksService {
     return (
       await this.compose(
         learner,
-        this.profileBand(profileId, options.signal),
+        this.deps.bands.profileView(profileId, options.signal),
         session,
         options.assertCurrent,
       )
