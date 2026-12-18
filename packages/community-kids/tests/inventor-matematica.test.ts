@@ -37,6 +37,15 @@ import { PLAYER_IDS, playerView } from './fixtures/activity-player-view'
 const docs = resolve(import.meta.dirname, '../../../docs/aulas-interativas')
 const read = (band: string, path: string) =>
   readFile(resolve(docs, band.toLowerCase(), 'matematica-olimpica/bibliotecas', path), 'utf8')
+
+function expectedBand(folder: string) {
+  if (folder === 'realizador') return 'Realizador'
+  if (folder === 'visionario') return 'Visionário'
+  if (folder === 'arquiteto') return 'Arquiteto'
+  if (folder === 'inventor') return 'Inventor'
+  throw new Error(`Faixa desconhecida: ${folder}`)
+}
+
 for (const { level, name, slug, parts, cases, activities, stages, labs, pieces } of [
   {
     level: 'realizador-basico',
@@ -183,8 +192,8 @@ for (const { level, name, slug, parts, cases, activities, stages, labs, pieces }
     ],
   },
 ]) {
-  const band = mathBand(level)
   const folder = level.split('-')[0]!
+  const band = expectedBand(folder)
   const readMap = (file: string) => read(folder, file)
   test(`as ${activities} atividades do ${band} ${name} abrem o mapa somente com o catálogo completo`, async () => {
     const receipt = JSON.parse(await readMap('cadastro-staging.json')).libraries.find(
@@ -724,8 +733,7 @@ for (const [level, name, cases] of [
   ['arquiteto-avancado', 'Avançado', architectAdvanced],
 ] as const) {
   const [folder, slug] = level.split('-')
-  const band =
-    folder === 'realizador' ? 'Realizador' : folder === 'visionario' ? 'Visionário' : 'Arquiteto'
+  const band = expectedBand(folder!)
   test(`${band} ${name} carrega a tela própria sem incluir gabaritos no catálogo do mapa`, async () => {
     expect(mathBand(level)).toBe(band)
     expect(levelNames[level]).toBe(name)
