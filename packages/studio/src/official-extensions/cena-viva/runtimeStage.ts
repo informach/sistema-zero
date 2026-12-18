@@ -475,7 +475,6 @@ export const cenaStageShellSource = `
 
   // ---------------------------------------------------------------- som
   var recordings = {};
-  var soundTimers = [];
   /** A fala gravada já com a duração lida (o motor espera a fala acabar antes do próximo bloco). */
   function recordingEntry(name) {
     var url = Object.prototype.hasOwnProperty.call(SOUNDS, name) ? SOUNDS[name] : null;
@@ -500,8 +499,6 @@ export const cenaStageShellSource = `
     Object.keys(recordings).forEach(function (name) {
       try { recordings[name].audio.pause(); recordings[name].audio.currentTime = 0; } catch (e) { /* sem áudio */ }
     });
-    soundTimers.forEach(function (t) { clearTimeout(t); });
-    soundTimers = [];
   }
   // As durações das falas do projeto, lidas antes do primeiro "falar".
   Object.keys(SOUNDS).forEach(function (name) { if (/^fala-[0-9]{1,3}$/.test(name)) recordingEntry(name); });
@@ -537,9 +534,9 @@ export const cenaStageShellSource = `
     notice: showNotice,
     signal: showSignal,
     sound: function (name, kind) {
-      if (kind === 'palma') G.playFx('punch');
-      else if (kind === 'sino') G.playFx('gem');
-      else if (kind === 'bicho') { G.playSound(700, 140); soundTimers.push(setTimeout(function () { G.playSound(520, 220); }, 150)); }
+      if (kind === 'palma') G.playFx('cena-clap');
+      else if (kind === 'sino') G.playFx('cena-bell');
+      else if (kind === 'bicho') G.playFx('cena-chirp');
       return 0;
     },
     note: function (name, note) { G.playNote(NOTE_KEY[note] || 'C', 380); return 0; },

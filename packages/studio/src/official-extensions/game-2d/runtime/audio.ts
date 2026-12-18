@@ -81,6 +81,8 @@ export const gameTwoDAudioRuntime = `  // ---- Áudio (Web Audio, sem assets) --
   if (window.addEventListener) {
     window.addEventListener('pointerdown', unlockAudio);
     window.addEventListener('keydown', unlockAudio);
+    // A ativação por toque pode só chegar ao soltar. Destrave antes do clique em Rodar.
+    window.addEventListener('pointerup', unlockAudio, true);
   }
   /** Toca um tom curto (freq em Hz, duração em ms). Sintetizado — não precisa de arquivo. */
   function playSound(frequency, milliseconds) {
@@ -148,12 +150,48 @@ export const gameTwoDAudioRuntime = `  // ---- Áudio (Web Audio, sem assets) --
       }
     } catch (e) {}
   }
+  // Duas palmas. Os estalos próximos formam o ataque, seguido de uma cauda curta.
+  // Um buffer por contexto, sem usar a sequência aleatória do projeto.
+  var _clapBuffer = null;
+  function _fxClap() {
+    if (_paused) return;
+    var ctx = ensureAudio();
+    if (!ctx || !_resumeCtx()) return;
+    try {
+      if (!_clapBuffer) {
+        var buffer = ctx.createBuffer(1, Math.ceil(ctx.sampleRate * 0.32), ctx.sampleRate);
+        var data = buffer.getChannelData(0), seed = 13, smoothed = 0;
+        for (var i = 0; i < data.length; i++) {
+          var time = (i / ctx.sampleRate) % 0.16;
+          var attack = time < 0.03 ? 0.34 * Math.exp(-180 * (time % 0.01)) : 0;
+          seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0;
+          smoothed += 0.48 * (seed / 2147483648 - 1 - smoothed);
+          data[i] = smoothed * (attack + 0.20 * Math.exp(-26 * time));
+        }
+        _clapBuffer = buffer;
+      }
+      var clap = ctx.createBufferSource();
+      clap.buffer = _clapBuffer;
+      clap.connect(ctx.destination);
+      _startAudioSource(clap, ctx.currentTime);
+    } catch (error) {
+      // O tom também funciona em navegadores sem suporte a buffers.
+      _fxSeq('triangle', [[620, 0, 0.14], [620, 0.16, 0.14]], 0.16);
+    }
+  }
   /**
    * Toca um efeito sonoro PRONTO pelo nome (sintetizado, sem arquivo). Reusa os
    * sons dos Kits quando combinam e tem receitas próprias para os demais.
    */
   function playFx(name) {
     switch (name) {
+      // Cena Viva: cada som cabe no tempo de um bloco (360 ms).
+      case 'cena-clap': _fxClap(); return;
+      case 'cena-bell': _fxSeq('sine', [[784, 0, 0.35], [1575, 0, 0.22], [2217, 0, 0.1]], 0.14); return;
+      case 'cena-chirp':
+        _fxBeep('triangle', 950, 1860, 0.16, 'linear', 0.2);
+        _fxSeq('triangle', [[1300, 0.16, 0.19]], 0.2);
+        return;
       case 'coin': _fxSeq('square', [[988, 0, 0.08], [1319, 0.07, 0.14]], 0.08); return;
       case 'gem': _fxSeq('triangle', [[1047, 0, 0.09], [1568, 0.08, 0.16]], 0.09); return;
       case 'heal': _fxSeq('sine', [[660, 0, 0.12], [880, 0.1, 0.2]], 0.1); return;
