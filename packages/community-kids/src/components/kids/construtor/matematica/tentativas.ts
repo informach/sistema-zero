@@ -22,6 +22,7 @@ import intermediate from './intermediario.json'
 import inventor from './inventor.json'
 import inventorAdvanced from './inventor-avancado.json'
 import inventorIntermediate from './inventor-intermediario.json'
+import realizador from './realizador-basico.json'
 import visionaryAdvanced from './visionario-avancado.json'
 import visionary from './visionario-basico.json'
 import visionaryIntermediate from './visionario-intermediario.json'
@@ -40,6 +41,7 @@ type Answer = {
 const active = new Set(['created', 'in_progress', 'paused', 'ready_for_review'])
 const api = createActivityPlayerApi('/api/bibliotecas')
 const catalogues = {
+  'realizador-basico': realizador,
   'visionario-basico': visionary,
   'visionario-intermediario': visionaryIntermediate,
   'visionario-avancado': visionaryAdvanced,
@@ -57,6 +59,7 @@ function transferCatalogue(cases: typeof basic) {
     architect,
     architectIntermediate,
     architectAdvanced,
+    realizador,
     visionary,
     visionaryIntermediate,
     visionaryAdvanced,
