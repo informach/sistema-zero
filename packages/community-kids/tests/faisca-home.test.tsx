@@ -45,7 +45,7 @@ function renderHome(
 test('primeira vez: o Zappy se apresenta e o Começar leva à primeira proposta', () => {
   const view = renderHome()
   expect(view.getByRole('heading', { level: 1, name: 'Oi, Lia!' })).toBeTruthy()
-  expect(view.getByText('Eu sou o Zappy! Vamos fazer o gato andar?')).toBeTruthy()
+  expect(view.getByText('Eu sou o Zappy! Vamos começar? Pinta.')).toBeTruthy()
   expect(view.getByRole('link', { name: 'Começar' }).getAttribute('href')).toBe('/pinta')
   expect(view.getByRole('link', { name: 'Quero desenhar' }).getAttribute('href')).toBe('/pinta')
   expect(view.getByText('Um adulto fica com você.')).toBeTruthy()

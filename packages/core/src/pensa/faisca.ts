@@ -6,12 +6,13 @@
  * O quadro guarda os papéis nas etiquetas (`labels`): o lugar é um `group` com `faisca:<lugar>` e
  * a coisa do lugar é o nó com o `groupId` dele (`figura:<id>`, `acao:<id>`, um desenho ou só o
  * balão). A leitura completa, com as regras de "cabe ou não cabe", é a do Pensa
- * (`board/faisca/model.ts`); aqui só o que a ponte precisa: ids de figura e de ação, nunca texto
+ * (`board/faisca/model.ts`); aqui só o que a ponte precisa: figuras, imagens e ações, sem o texto
  * escrito pela criança (o balão não sai do quadro).
  */
 import { type CenaReadyKind, cenaReadyArtById } from '../cena-art'
 import type { CenaIcon } from '../cena-art/icons'
 import type { PensaBoardDocument } from './board'
+import { PensaBoardImageSchema } from './board-image'
 
 /** As gavetas da Cena Viva na Faísca: a mesma cor do bloco no Estúdio. */
 export const FAISCA_DRAWERS = {
@@ -164,13 +165,15 @@ export interface PensaFaiscaStoryStep {
   figura: string | null
 }
 
-/** A ideia como o Estúdio a recebe: só ids, nenhum texto da criança além do nome da ideia. */
+/** A ideia como o Estúdio a recebe: figuras, imagens do quadro e ações, sem os balões. */
 export interface PensaFaiscaStory {
   titulo: string
   /** A figura de Quem? (`pronta:<id>` na Cena Viva), ou `null`. */
   quem: string | null
   /** O cenário de Onde?, ou `null`. */
   onde: string | null
+  /** Cópias do quadro. Não dependem de acesso à biblioteca de outro perfil. */
+  imagens?: Partial<Record<'quem' | 'onde', string>>
   passos: PensaFaiscaStoryStep[]
 }
 
@@ -245,10 +248,15 @@ export function pensaFaiscaSummary(doc: PensaBoardDocument): PensaFaiscaSummary 
 export function readPensaFaiscaStory(doc: PensaBoardDocument): PensaFaiscaStory | null {
   const slotOf = faiscaSlotGroups(doc)
   if (!slotOf) return null
+  const imagens: NonNullable<PensaFaiscaStory['imagens']> = {}
   const items = new Map<string, { figura: string | null; acao: string | null }>()
   for (const node of doc.nodes) {
     const slot = node.kind === 'group' || !node.groupId ? undefined : slotOf.get(node.groupId)
     if (!slot || items.has(slot)) continue
+    if (node.kind === 'image' && (slot === 'quem' || slot === 'onde')) {
+      const image = PensaBoardImageSchema.safeParse(node.image)
+      if (image.success) imagens[slot] = image.data
+    }
     const acao = node.kind === 'text' ? labelAfter(node.labels, ACTION) : null
     items.set(slot, {
       figura: node.kind === 'text' ? labelAfter(node.labels, FIGURE) : null,
@@ -257,6 +265,7 @@ export function readPensaFaiscaStory(doc: PensaBoardDocument): PensaFaiscaStory 
   }
   return {
     titulo: doc.title,
+    ...(imagens.quem || imagens.onde ? { imagens } : {}),
     quem: items.get('quem')?.figura ?? null,
     onde: items.get('onde')?.figura ?? null,
     passos: PENSA_FAISCA_STEPS.map((lugar) => ({

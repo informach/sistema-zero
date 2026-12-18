@@ -125,3 +125,14 @@ describe('pensaFaiscaSummary', () => {
     expect(ok({ filled: [], quem: 'Sapo Tito', onde: null })).toBe(false)
   })
 })
+
+test('a ponte usa apenas imagens válidas de Quem e Onde e a galeria continua sem imagens', () => {
+  const doc = board({ quem: { kind: 'image' }, onde: { kind: 'image' }, depois: { kind: 'image' } })
+  const png = 'data:image/png;base64,iVBORw0KGgoAAA=='
+  for (const node of doc.nodes) if (node.kind === 'image') node.image = png
+  expect(readPensaFaiscaStory(doc)?.imagens).toEqual({ quem: png, onde: png })
+  expect(JSON.stringify(pensaFaiscaSummary(doc))).not.toContain('base64')
+  for (const node of doc.nodes)
+    if (node.kind === 'image') node.image = 'https://example.invalid/externa'
+  expect(readPensaFaiscaStory(doc)?.imagens).toBeUndefined()
+})

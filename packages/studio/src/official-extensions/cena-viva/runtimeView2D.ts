@@ -39,16 +39,7 @@ export const cenaView2DSource = `
     images[key] = url ? G.loadImage(url) : null;
     return images[key];
   }
-  /** O quadro 2 de um desenho do Pinta com dois quadros (folha), ou o próprio desenho. */
-  function frameRect(name, frame, img) {
-    var meta = META[name] && META[name].sprite;
-    if (!meta || !img || !meta.frameW || !meta.frameH) return null;
-    var cols = Math.max(1, Math.floor(img.naturalWidth / meta.frameW));
-    var rows = Math.max(1, Math.floor(img.naturalHeight / meta.frameH));
-    // Uma folha de um quadro só não tem desenho 2: fica o desenho 1.
-    var index = frame === 2 && cols * rows >= 2 ? 1 : 0;
-    return { sx: (index % cols) * meta.frameW, sy: Math.floor(index / cols) * meta.frameH, sw: meta.frameW, sh: meta.frameH };
-  }
+
 
   function logical(point) {
     var r = V.canvas.getBoundingClientRect();
@@ -153,10 +144,13 @@ export const cenaView2DSource = `
       // A5: a figura ocupa a casa (até 70% da largura e 72% da altura, com a grade no cenário inteiro).
       var scale = Math.min(CELL_W * 0.7 / sw, CELL_H * 0.72 / sh) * a.size * lift, dw = sw * scale, dh = sh * scale;
       // Virado: a figura espelhada em volta do próprio meio (a carinha fica como está).
-      if (a.flip) { ctx.save(); ctx.translate(2 * p.x, 0); ctx.scale(-1, 1); }
-      if (rect) ctx.drawImage(img, rect.sx, rect.sy, rect.sw, rect.sh, p.x - dw / 2, p.y - dh / 2, dw, dh);
-      else ctx.drawImage(img, p.x - dw / 2, p.y - dh / 2, dw, dh);
-      if (a.flip) ctx.restore();
+      ctx.save();
+      ctx.translate(p.x, p.y);
+      ctx.rotate(poseTilt(a, rect));
+      if (a.flip) ctx.scale(-1, 1);
+      if (rect) ctx.drawImage(img, rect.sx, rect.sy, rect.sw, rect.sh, -dw / 2, -dh / 2, dw, dh);
+      else ctx.drawImage(img, -dw / 2, -dh / 2, dw, dh);
+      ctx.restore();
     } else {
       ctx.fillStyle = 'rgba(255,255,255,0.7)';
       ctx.beginPath();

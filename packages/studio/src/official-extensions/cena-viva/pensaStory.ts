@@ -3,7 +3,7 @@
  * criança montou nos cinco lugares do quadro (Quem?, Onde?, Primeiro, Depois, No final) vira o
  * palco de um projeto novo, e os três passos acompanham o editor na faixa "Minha ideia".
  *
- * Módulo puro: sem Blockly, sem React, sem armazenamento. Só ids viajam do Pensa (o balão escrito
+ * Módulo puro: sem Blockly, sem React, sem armazenamento. O palco usa ids e imagens do quadro (o balão escrito
  * pela criança fica no quadro), e os blocos NÃO vêm colocados: quem programa é a criança. O "Feito"
  * de cada passo é lido dos programas da cena, procurando o bloco da ação embaixo do personagem.
  */
@@ -12,6 +12,7 @@ import {
   type PensaFaiscaStory,
   type PensaFaiscaStoryStep,
 } from '@sistemazero/core/pensa/faisca'
+import type { ProjectAsset } from '../../core/projectAssets'
 import type { JSStatement, SZIRV2 } from '../../ir'
 import { SZIRV2Schema } from '../../ir'
 import { cenaReadyArtById } from './art'
@@ -34,8 +35,22 @@ function readyValue(id: string | null, kind: 'character' | 'scene'): string | nu
   return art && art.kind === kind ? art.value : null
 }
 
+const DRAWINGS = { quem: 'meu-desenho', onde: 'meu-cenario' } as const
+
+/** As imagens ficam nos materiais do projeto. Os blocos só guardam os nomes. */
+export function pensaStoryAssets(story: PensaFaiscaStory): ProjectAsset[] {
+  const assets: ProjectAsset[] = []
+  for (const slot of ['quem', 'onde'] as const) {
+    const dataUrl = story.imagens?.[slot]
+    const name = DRAWINGS[slot]
+    if (dataUrl) assets.push({ id: name, name, kind: 'image', dataUrl })
+  }
+  return assets
+}
+
 /** O personagem principal da ideia na Cena Viva: o Quem, ou o gato do começo de sempre. */
 export function pensaStoryActor(story: PensaFaiscaStory): string {
+  if (story.imagens?.quem) return DRAWINGS.quem
   return readyValue(story.quem, 'character') ?? CENA_READY_FALLBACK_ACTOR
 }
 
@@ -58,7 +73,9 @@ export function cenaStageFromPensaStory(
   }
   return {
     palco,
-    inicio: readyValue(story.onde, 'scene') ?? CENA_DEFAULT_SCENE,
+    inicio: story.imagens?.onde
+      ? DRAWINGS.onde
+      : (readyValue(story.onde, 'scene') ?? CENA_DEFAULT_SCENE),
     casas,
     escolhido: actor,
   }

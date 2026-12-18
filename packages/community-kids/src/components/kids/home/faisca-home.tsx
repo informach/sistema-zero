@@ -67,7 +67,9 @@ export function FaiscaHome({
   const { state, primary } = model
   const fala =
     state === 'start' || !primary
-      ? 'Eu sou o Zappy! Vamos fazer o gato andar?'
+      ? primary
+        ? `Eu sou o Zappy! Vamos começar? ${primary.title}.`
+        : 'Eu sou o Zappy! Vamos brincar?'
       : state === 'resume'
         ? `Vamos continuar? ${primary.title}.`
         : `O que vamos fazer agora? ${primary.title}.`

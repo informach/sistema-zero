@@ -154,3 +154,22 @@ test('a galeria e a abertura remota não leem documentos ausentes neste aparelho
     keys.mockRestore()
   }
 })
+
+test('a ideia guarda os desenhos de Quem e Onde como imagens e não os substitui ao reabrir', async () => {
+  const namespace = `pensa-cena-${crypto.randomUUID()}`
+  const image = 'data:image/webp;base64,UklGRhoAAABXRUJQVlA4TA0AAAAvAAAAEAcQERGIiP4HAA=='
+  const first = await openCenaProjectFromPensaStory(
+    { ...story, quem: null, onde: null, imagens: { quem: image, onde: image } },
+    { boardId, namespace },
+  )
+  expect((await openCenaProjectFromPensaStory(story, { boardId, namespace })).created).toBe(false)
+  const saved = await loadProjectById(first.id, getProjectStorageScope(namespace))
+  expect(saved?.assets).toMatchObject([
+    { kind: 'image', name: 'meu-desenho', dataUrl: image },
+    { kind: 'image', name: 'meu-cenario', dataUrl: image },
+  ])
+  expect(saved?.blocksState).toMatchObject({
+    szCenaViva: { escolhido: 'meu-desenho', inicio: 'meu-cenario' },
+  })
+  expect(JSON.stringify(saved?.blocksState)).not.toContain('base64')
+})

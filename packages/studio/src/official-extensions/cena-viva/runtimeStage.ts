@@ -1,4 +1,5 @@
 import { CENA_ICONS, CENA_SIGNAL_ICONS, CENA_STAR_COUNTS } from './icons'
+import { CENA_POSE_TILT } from './pose'
 import { CENA_MAX_STARS } from './stateVocabulary'
 
 /**
@@ -64,6 +65,20 @@ export const cenaStageShellSource = `
   var FONT = 'Nunito, system-ui, sans-serif';
 
   var P = null;
+
+  /** O quadro 2 de um desenho do Pinta com dois quadros (folha), ou o próprio desenho. */
+  function frameRect(name, frame, img) {
+    var meta = META[name] && META[name].sprite;
+    if (!meta || !img || !meta.frameW || !meta.frameH) return null;
+    var cols = Math.max(1, Math.floor(img.naturalWidth / meta.frameW));
+    var rows = Math.max(1, Math.floor(img.naturalHeight / meta.frameH));
+    // Uma folha de um quadro só não tem desenho 2: fica o desenho 1.
+    var index = frame === 2 && cols * rows >= 2 ? 1 : 0;
+    return { second: cols * rows >= 2, sx: (index % cols) * meta.frameW, sy: Math.floor(index / cols) * meta.frameH, sw: meta.frameW, sh: meta.frameH };
+  }
+  function poseTilt(a, rect) {
+    return window.__szCenaVivaJeito === 'faisca' && a.frame === 2 && !READY2[a.quem] && !(rect && rect.second) ? /*__SZ_POSE_TILT__*/ 0 : 0;
+  }
 
   function isName(v) { return typeof v === 'string' && /^(pronta:)?[a-z0-9][a-z0-9-]{0,47}$/.test(v); }
   function imageUrl(name) {
@@ -578,12 +593,14 @@ export const cenaStageShellSource = `
   CV.__palco = VIEW.kind;
   CV.usarPalco(stage);
 })();
-`.replace('/*__SZ_CENA_STATE_ICONS__*/ {}', () =>
-  JSON.stringify({
-    maxStars: CENA_MAX_STARS,
-    counts: CENA_STAR_COUNTS,
-    signals: CENA_SIGNAL_ICONS,
-    'luz-acesa': CENA_ICONS.luzAcesa,
-    'luz-apagada': CENA_ICONS.luzApagada,
-  }),
-)
+`
+  .replace('/*__SZ_POSE_TILT__*/ 0', String((CENA_POSE_TILT * Math.PI) / 180))
+  .replace('/*__SZ_CENA_STATE_ICONS__*/ {}', () =>
+    JSON.stringify({
+      maxStars: CENA_MAX_STARS,
+      counts: CENA_STAR_COUNTS,
+      signals: CENA_SIGNAL_ICONS,
+      'luz-acesa': CENA_ICONS.luzAcesa,
+      'luz-apagada': CENA_ICONS.luzApagada,
+    }),
+  )

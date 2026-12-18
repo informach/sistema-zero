@@ -16,6 +16,7 @@ import { CENA_READY_ART, CENA_ZAPPY_POSES, cenaReadyArt, isCenaZappyModel, svgDa
 import { cenaModelPicture } from './assetPicture'
 import { CENA_BLOCKS, CENA_DRAWERS, cenaEntryOfBlock } from './catalog'
 import { CENA_BELLS, CENA_DOTS, CENA_ICONS, CENA_STAR_COUNTS, MOLDA_PIECE_ICON } from './icons'
+import { CENA_POSE_TILT } from './pose'
 import { CENA_STARTER_ACTOR } from './stageGrid'
 
 interface PillsWorkspace {
@@ -416,6 +417,8 @@ function dressPoseField(field: Blockly.FieldDropdown, fallback: ImageOption[]): 
     })
   }
   field.setOptions(options as unknown as Blockly.MenuGeneratorFunction)
+  // Um bloco novo já faz algo visível. O carregamento restaura o valor das pilhas salvas.
+  field.setValue('2')
   const internals = field as unknown as { render_?: () => void } & DropdownSelection
   const render = internals.render_
   if (typeof render === 'function') {
@@ -474,10 +477,18 @@ function actorPicture(
 const poseBadge = (pose: 1 | 2) =>
   `<circle cx="40" cy="40" r="8" fill="${CENA_PILL_INK}"/><text x="40" y="40.5" text-anchor="middle" dominant-baseline="central" font-family="${FONT}" font-size="12" font-weight="900" fill="#ffffff">${pose}</text>`
 
+function singlePose(body: string, pose: 1 | 2) {
+  const turn = pose === 2 ? `rotate(${CENA_POSE_TILT} 24 24) ` : ''
+  return svg(
+    48,
+    `<g transform="${turn}translate(4 4)">${body}</g>${pose === 2 ? poseBadge(2) : ''}`,
+  )
+}
+
 /**
  * A figura do personagem numa pose (1 ou 2), do tamanho da pílula. Arte pronta: o desenho da pose
  * (`svg2` na pose 2). Desenho do projeto com quadros (`sprite.frameW`/`frameH`): o 1º ou o 2º quadro, a
- * mesma conta do palco (`frameRect` de `runtimeView2D.ts`). Sem segunda pose, a mesma figura com o
+ * mesma conta do palco (`frameRect` de `runtimeView2D.ts`). Sem segunda pose, a figura inclinada com o
  * número no canto. Peça do Molda: o ícone da peça. Sem personagem: `null` (fica a figura de antes).
  */
 export function cenaActorPoseArt(
@@ -491,10 +502,7 @@ export function cenaActorPoseArt(
     if (ready.kind !== 'character') return null
     const second = pose === 2 ? ready.svg2 : undefined
     const body = actorPicture(svgDataUrl(pose === 2 ? (second ?? ready.svg) : ready.svg))
-    return svg(
-      48,
-      `<g transform="translate(4 4)">${body}</g>${pose === 2 && !second ? poseBadge(2) : ''}`,
-    )
+    return singlePose(body, second ? 1 : pose)
   }
   const asset = assets.find((item) => item.name === who)
   if (!asset) return null
@@ -506,9 +514,8 @@ export function cenaActorPoseArt(
     )
   if (asset.kind === 'model3d') {
     const picture = cenaModelPicture(asset)
-    return picture === MOLDA_PIECE_ICON
-      ? MOLDA_PIECE_ICON
-      : svg(48, `<g transform="translate(4 4)">${actorPicture(picture)}</g>`)
+    if (picture === MOLDA_PIECE_ICON && pose === 1) return picture
+    return singlePose(actorPicture(picture), pose)
   }
   if (asset.kind !== 'image' || !asset.dataUrl) return null
   const { width, height } = asset
@@ -530,8 +537,7 @@ export function cenaActorPoseArt(
           height,
         }
       : undefined
-  const badge = pose === 2 && !hasSecond ? poseBadge(2) : ''
-  return svg(48, `<g transform="translate(4 4)">${actorPicture(asset.dataUrl, frame)}</g>${badge}`)
+  return singlePose(actorPicture(asset.dataUrl, frame), hasSecond ? 1 : pose)
 }
 
 /** O personagem do "Quando" em que o bloco está (o centro da cruz do Andar), na pose 1. */

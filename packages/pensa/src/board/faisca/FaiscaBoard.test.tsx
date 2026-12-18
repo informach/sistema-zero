@@ -367,7 +367,7 @@ describe('o quadro da Faísca', () => {
     expect(screen.queryByRole('dialog')).toBeNull()
   })
 
-  test('a ponte mostra o personagem inicial e explica como trazer o desenho do Pinta', () => {
+  test('a ponte mostra o desenho do Pinta no palco novo', () => {
     const start = faiscaEmptyBoard()
     const view = faiscaSlots(start)
     if (!view) throw Error('Faltam os lugares')
@@ -380,8 +380,10 @@ describe('o quadro da Faísca', () => {
     action('Depois', 'Ficar feliz')
     action('No final', 'Ganhar estrela')
     fireEvent.click(screen.getByRole('button', { name: 'Fazer no Estúdio' }))
-    expect(dialog().getByRole('img', { name: 'O palco começa com o gato na lagoa' })).toBeTruthy()
-    expect(dialog().getByText(/trazer seu desenho do Pinta/)).toBeTruthy()
+    expect(
+      dialog().getByRole('img', { name: 'O palco começa com seu desenho na lagoa' }),
+    ).toBeTruthy()
+    expect(dialog().getByText(/Seu desenho vai junto/)).toBeTruthy()
     expect(faiscaSlots(current())?.items.quem?.image).toBeTruthy()
   })
 

@@ -88,3 +88,38 @@ for (const comando of ['som("palma")', 'som("sino")', 'som("bicho")', 'nota("do"
     expect(rms).toBeLessThan(0.1)
   })
 }
+
+test('as duas poses de um desenho único aparecem em sequência e a primeira volta sem inclinação', async ({
+  page,
+}) => {
+  await page.addScriptTag({
+    content: `
+      ${CENA_VIVA_FAISCA_HINT}
+      ${CENA_VIVA_HOLD_HINT}
+      const tile = document.createElement('canvas')
+      tile.getContext('2d').fillRect(0, 0, 300, 150)
+      window.__SZGAME_ASSETS = { estrela: tile.toDataURL() }
+      window.poses = []
+      const draw = CanvasRenderingContext2D.prototype.drawImage
+      CanvasRenderingContext2D.prototype.drawImage = function(img, ...args) {
+        if (img.src === window.__SZGAME_ASSETS.estrela) {
+          const m = this.getTransform()
+          const angle = Math.round(Math.atan2(m.b, m.a) * 180 / Math.PI)
+          if (window.poses.at(-1) !== angle) window.poses.push(angle)
+        }
+        return draw.call(this, img, ...args)
+      }
+      ;
+      ${runtimeFaisca()}
+      SZCenaViva.cena({
+        palco:"2d", inicio:"pronta:lagoa",
+        elenco:[{quem:"estrela",coluna:1,linha:2}],
+        roteiros:[{quando:"comecar",quem:"estrela",com:[],fazer:function(eu){
+          eu.desenho(2); eu.desenho(1)
+        }}]
+      })`,
+  })
+  await page.waitForFunction('window.poses.length > 0')
+  await page.getByRole('button', { name: 'Rodar' }).click()
+  await expect.poll(() => page.evaluate('window.poses')).toEqual([0, 24, 0])
+})
