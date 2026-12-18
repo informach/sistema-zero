@@ -13,3 +13,11 @@ Os seis manifestos de `importacao/matematica-realizador-basico-01.json` a `-06.j
 O arquivo `mapa-basico.json` distribui as 200 etapas entre 25 jogos de três rodadas. Cada vínculo usa a chave da atividade, a etapa contada a partir de 1 e o caso contado a partir de 0. A Oficina 3D reúne previsão, montagem e justificativa na mesma tentativa. Os campos `ponte` descrevem as situações práticas dos desafios finais.
 
 A plataforma registra as respostas numéricas, as justificativas e a montagem. A autoavaliação de uma explicação escrita ou oral não substitui a revisão humana. O recurso de explicação oral não grava áudio. Os 55 exemplos resolvidos servem de apoio. O diário, os rascunhos e a conclusão dos desafios finais ficam no navegador, separados por perfil e biblioteca. O diário pode ser salvo em texto.
+
+## Intermediário · Mapa do Realizador
+
+Os seis manifestos de `importacao/matematica-realizador-intermediario-01.json` a `-06.json` passam à versão editorial 2. O início de cada atividade identifica o jogo no mapa. As 192 atividades preservam chaves, títulos, enunciados, critérios e soluções. O Kids reconhece o catálogo pelos IDs e títulos de `cadastro-staging.json` quando todas as páginas foram carregadas. Para publicar os manifestos no banco, confira a prévia das seis partes. O cadastro anterior não comprova a publicação da versão 2.
+
+O arquivo `mapa-intermediario.json` organiza 194 etapas em 25 jogos de três rodadas. O campo `etapa` começa em 1 e o campo `caso` começa em 0. A Oficina 3D reúne a previsão, o encaixe de quatro peças em duas camadas e a explicação sobre vistas da construção. Cada `ponte` corresponde à situação prática do desafio final.
+
+A plataforma registra as respostas das atividades. As explicações passam por autoavaliação e podem ser revistas por uma pessoa. Não há gravação de voz. Os 55 temas oferecem exemplos resolvidos. O diário compara os dois testes mais recentes, conserva o histórico e permite exportar o registro em texto. Rascunhos, diário e desafios finais ficam no navegador, separados por perfil e biblioteca.

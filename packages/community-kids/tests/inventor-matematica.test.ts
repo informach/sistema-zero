@@ -17,6 +17,7 @@ import basic from '../src/components/kids/construtor/matematica/inventor.json'
 import advanced from '../src/components/kids/construtor/matematica/inventor-avancado.json'
 import intermediate from '../src/components/kids/construtor/matematica/inventor-intermediario.json'
 import realizador from '../src/components/kids/construtor/matematica/realizador-basico.json'
+import realizadorIntermediate from '../src/components/kids/construtor/matematica/realizador-intermediario.json'
 import {
   levelNames,
   mathBand,
@@ -47,6 +48,17 @@ function expectedBand(folder: string) {
 }
 
 for (const { level, name, slug, parts, cases, activities, stages, labs, pieces } of [
+  {
+    level: 'realizador-intermediario',
+    name: 'Intermediário',
+    slug: 'intermediario',
+    parts: 6,
+    cases: realizadorIntermediate,
+    activities: 192,
+    stages: 194,
+    labs: 0,
+    pieces: [[2, 8, 11], [0, 1, 7], [3], [4, 5, 6, 9, 10]],
+  },
   {
     level: 'realizador-basico',
     name: 'Básico',
@@ -729,6 +741,7 @@ for (const [level, name, cases] of [
   ['visionario-intermediario', 'Intermediário', visionaryIntermediate],
   ['visionario-basico', 'Básico', visionary],
   ['realizador-basico', 'Básico', realizador],
+  ['realizador-intermediario', 'Intermediário', realizadorIntermediate],
   ['arquiteto-intermediario', 'Intermediário', architectIntermediate],
   ['arquiteto-avancado', 'Avançado', architectAdvanced],
 ] as const) {
@@ -776,7 +789,7 @@ for (const [level, name, cases] of [
     }
     // Normalizar o sinal de menos em um rótulo impediria a identificação da alternativa.
     const labels = data.filter((task) => task.kind === 'choice').flatMap((task) => task.o)
-    if (cases === realizador) expect(labels).toHaveLength(0)
+    if (band === 'Realizador') expect(labels).toHaveLength(0)
     else expect(labels.some((text) => text.includes('−'))).toBe(true)
     expect(sent).toEqual(labels)
     for (const [i, game] of games.entries()) {
@@ -797,6 +810,7 @@ for (const [level, name, total] of [
   ['visionario-intermediario', 'Visionário Intermediário', 609],
   ['visionario-basico', 'Visionário Básico', 244],
   ['realizador-basico', 'Realizador Básico', 200],
+  ['realizador-intermediario', 'Realizador Intermediário', 194],
 ] as const) {
   test(`${name} monta os ${total} painéis com valores finitos, inclusive sem transferência`, async () => {
     const path = resolve(import.meta.dirname, '../public/mat-construtor', level)
@@ -836,7 +850,7 @@ for (const [level, name, total] of [
     for (const panel of panels) {
       expect(panel).toBeTruthy()
       expect(panel).not.toMatch(/NaN|Infinity/)
-      if (level.startsWith('visionario-') || level === 'realizador-basico')
+      if (level.startsWith('visionario-') || level.startsWith('realizador-'))
         expect(panel).not.toContain('undefined')
     }
   })
@@ -880,13 +894,17 @@ for (const [level, label, count] of [
   })
 }
 
-test('Realizador Básico preserva os enunciados, oferece 55 exemplos e separa a conferência da resposta do desafio final', async () => {
-  const path = resolve(import.meta.dirname, '../public/mat-construtor/realizador-basico')
-  const scripts = await Promise.all(
-    ['mapa.js', 'desenhos.js', 'jogos.js'].map((name) => readFile(resolve(path, name), 'utf8')),
-  )
-  const snapshot = runInNewContext(
-    `${scripts.join('\n;\n')}
+for (const [slug, level, cases, answer, fields] of [
+  ['basico', 'Básico', realizador, '562', 4],
+  ['intermediario', 'Intermediário', realizadorIntermediate, '650', 5],
+] as const) {
+  test(`Realizador ${level} preserva os enunciados, oferece 55 exemplos e separa a conferência da resposta do desafio final`, async () => {
+    const path = resolve(import.meta.dirname, `../public/mat-construtor/realizador-${slug}`)
+    const scripts = await Promise.all(
+      ['mapa.js', 'desenhos.js', 'jogos.js'].map((name) => readFile(resolve(path, name), 'utf8')),
+    )
+    const snapshot = runInNewContext(
+      `${scripts.join('\n;\n')}
     const sent = []
     port = {postMessage: message => sent.push(message)}
     game=0
@@ -894,66 +912,71 @@ test('Realizador Básico preserva os enunciados, oferece 55 exemplos e separa a 
     D=data[id]
     S={}
     options=D.o
-    ans='562'
+    ans='${answer}'
     ready=''
     verify()
     verify()
     JSON.stringify({data,examples:walkR,bridges,reasons,sent,done:book.done})`,
-    {
-      document: {
-        getElementById: (() => {
-          const nodes = new Map()
-          return (id: string) => {
-            if (!nodes.has(id)) nodes.set(id, { insertAdjacentHTML() {} })
-            return nodes.get(id)
-          }
-        })(),
-        querySelector: () => ({ addEventListener() {} }),
+      {
+        document: {
+          getElementById: (() => {
+            const nodes = new Map()
+            return (id: string) => {
+              if (!nodes.has(id)) nodes.set(id, { insertAdjacentHTML() {} })
+              return nodes.get(id)
+            }
+          })(),
+          querySelector: () => ({ addEventListener() {} }),
+        },
+        window: { addEventListener() {} },
       },
-      window: { addEventListener() {} },
-    },
-  )
-  const { data, examples, bridges, reasons, sent, done } = JSON.parse(snapshot) as {
-    data: { t: string; q: string; kind: string; e?: string }[]
-    examples: Record<string, string[]>
-    bridges: string[][]
-    reasons: string[][]
-    sent: unknown[]
-    done: Record<string, boolean>
-  }
-  expect(sent).toEqual([{ type: 'submit', id: 0, answer: '562', pieces: [], helped: false }])
-  expect(done).toEqual({})
-  const topics = new Set(data.map((d) => d.t))
-  expect(topics.size).toBe(55)
-  for (const topic of topics) {
-    const example = examples[topic]
-    expect(example).toHaveLength(4)
-    expect(example?.every((t) => t.trim().length > 0)).toBe(true)
-  }
-  const map = JSON.parse(await read('realizador', 'mapa-basico.json')) as {
-    jogos: { ponte: string }[]
-  }
-  expect(bridges.map(([prompt]) => prompt)).toEqual(map.jogos.map(({ ponte }) => ponte))
-  expect(bridges[20]?.[0]).toContain('todas as diagonais')
-  expect(bridges[20]?.[1]).toBe(String(6 - 2))
-  for (const [g, bridge] of bridges.entries()) {
-    expect(bridge[1]).not.toBe(bridge[2])
-    expect(reasons[g]?.[0]).toBe(bridge[3])
-    expect(new Set(reasons[g]).size).toBe(3)
-  }
-  for (let part = 1; part <= 6; part++) {
-    const manifest = parseActivityManifestJson(
-      await read('realizador', `importacao/matematica-realizador-basico-0${part}.json`),
     )
-    if (manifest.kind !== 'library') throw Error()
-    for (const item of manifest.activities) {
-      for (const [j, step] of item.content.variants[0]!.steps.entries()) {
-        if (step.workspace.kind !== 'interactive') throw Error()
-        const task =
-          data[realizador.findIndex((c) => c.atividade === item.content.title && c.etapa === j)]
-        expect(task?.q).toBe(step.workspace.interaction.prompt)
-        if (task?.kind === 'numeric') expect(task.e).toBeUndefined()
+    const { data, examples, bridges, reasons, sent, done } = JSON.parse(snapshot) as {
+      data: { t: string; q: string; kind: string; e?: string }[]
+      examples: Record<string, string[]>
+      bridges: string[][]
+      reasons: string[][]
+      sent: unknown[]
+      done: Record<string, boolean>
+    }
+    expect(sent).toEqual([{ type: 'submit', id: 0, answer, pieces: [], helped: false }])
+    expect(done).toEqual({})
+    const topics = new Set(data.map((d) => d.t))
+    expect(topics.size).toBe(55)
+    for (const topic of topics) {
+      const example = examples[topic]
+      expect(example).toHaveLength(fields)
+      expect(example?.every((t) => t.trim().length > 0)).toBe(true)
+    }
+    const map = JSON.parse(await read('realizador', `mapa-${slug}.json`)) as {
+      jogos: { ponte: string }[]
+    }
+    expect(bridges.map(([prompt]) => prompt)).toEqual(map.jogos.map(({ ponte }) => ponte))
+    if (slug === 'basico') {
+      expect(bridges[20]?.[0]).toContain('todas as diagonais')
+      expect(bridges[20]?.[1]).toBe(String(6 - 2))
+    } else {
+      expect(bridges[20]?.[1]).toBe('1.440°')
+    }
+    for (const [g, bridge] of bridges.entries()) {
+      expect(bridge[1]).not.toBe(bridge[2])
+      expect(reasons[g]?.[0]).toBe(bridge[3])
+      expect(new Set(reasons[g]).size).toBe(3)
+    }
+    for (let part = 1; part <= 6; part++) {
+      const manifest = parseActivityManifestJson(
+        await read('realizador', `importacao/matematica-realizador-${slug}-0${part}.json`),
+      )
+      if (manifest.kind !== 'library') throw Error()
+      for (const item of manifest.activities) {
+        for (const [j, step] of item.content.variants[0]!.steps.entries()) {
+          if (step.workspace.kind !== 'interactive') throw Error()
+          const task =
+            data[cases.findIndex((c) => c.atividade === item.content.title && c.etapa === j)]
+          expect(task?.q).toBe(step.workspace.interaction.prompt)
+          if (task?.kind === 'numeric') expect(task.e).toBeUndefined()
+        }
       }
     }
-  }
-})
+  })
+}
