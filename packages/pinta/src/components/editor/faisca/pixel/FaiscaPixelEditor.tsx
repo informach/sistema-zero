@@ -571,9 +571,12 @@ function CascaDoPixel({
   const proposta = propostaDe(trabalho)
   const testes = trabalho.testes ?? []
   const resumo = resumoDosTestes(testes)
+  // Na aula, os critérios da parte também entram no documento (`parte-N`): um nome aparece uma vez.
   const nomesDosCriterios = [
-    ...(aula.proposta?.criterios ?? []),
-    ...proposta.criterios.map((item) => item.nome),
+    ...new Set([
+      ...(aula.proposta?.criterios ?? []),
+      ...proposta.criterios.map((item) => item.nome),
+    ]),
   ]
   const subs: readonly SubDoTestar[] =
     aula.naAula && !aula.proposta?.pedirTeste
