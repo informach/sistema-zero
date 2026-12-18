@@ -198,7 +198,9 @@ function calculate(n, m, v, s) {
 /** @param {HTMLElement} element @param {import('./screen').FinanceHost} host */
 export function mountFinance(element, host) {
   const investigation =
-    host.tier === 'arquiteto-intermediario' || host.tier === 'arquiteto-avancado'
+    host.tier === 'visionario-intermediario' ||
+    host.tier === 'arquiteto-intermediario' ||
+    host.tier === 'arquiteto-avancado'
   if (host.tier === 'visionario' || host.tier === 'arquiteto' || investigation) {
     const mount = investigation ? mountInvestigation : mountArquiteto
     return mount(
