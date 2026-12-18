@@ -1,9 +1,10 @@
 import { buildProjectRunContextRuntime } from '#extensions'
-import { gameTwoDRuntime } from '../game-2d/runtime'
+import { buildGameTwoDRuntime } from '../game-2d/runtime'
 import { compactOfficialRuntimeSource } from '../runtimeSource'
 import { withThreeModelsRuntime } from '../three3dModelsRuntime'
 import { CENA_READY_ART, svgDataUrl } from './art'
 import { CENA_ICONS } from './icons'
+import { cenaAudioCases, cenaAudioSource } from './runtimeAudio'
 import { cenaEngineSource } from './runtimeEngine'
 import { CENA_VIEW_MARKER, cenaStageShellSource } from './runtimeStage'
 import { cenaView2DSource } from './runtimeView2D'
@@ -93,6 +94,8 @@ function layer(stage: string): string {
     stripBlockComments: true,
   })
 }
+
+const gameTwoDRuntime = buildGameTwoDRuntime({ helpers: cenaAudioSource, cases: cenaAudioCases })
 
 /** O palco 2D (a variante padrão). */
 // biome-ignore lint/style/useTemplate: idem.

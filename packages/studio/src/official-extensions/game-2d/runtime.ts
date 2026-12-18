@@ -135,9 +135,19 @@ const gameTwoDEngineSource = composeGameTwoDEngineSource('')
 // biome-ignore lint/style/useTemplate: o templateGuard.test.ts varre o TEXTO deste arquivo a partir da declaração do motor e conta crases e interpolações; aqui a concatenação é de propósito (sem crase nenhuma, nem neste comentário).
 export const gameTwoDRuntimeSource = buildProjectRunContextRuntime() + '\n' + gameTwoDEngineSource
 
-// The serialized project context may contain a template literal after the host
-// build minifies it. Keep it intact and compact only the authored engine.
-export const gameTwoDRuntime =
-  buildProjectRunContextRuntime() +
-  '\n' +
-  compactOfficialRuntimeSource(gameTwoDEngineSource, { trimIndent: true, stripBlockComments: true })
+// O prefixo do projeto pode conter um template literal depois do build. Só
+// compactamos o motor, incluindo os efeitos de quem o compõe quando informados.
+export function buildGameTwoDRuntime(effects?: { helpers: string; cases: string }) {
+  const source = effects
+    ? gameTwoDEngineSource
+        .replace('// GAME_2D_AUDIO_HELPERS_SLOT', () => effects.helpers)
+        .replace('// GAME_2D_AUDIO_CASES_SLOT', () => effects.cases)
+    : gameTwoDEngineSource
+  return (
+    buildProjectRunContextRuntime() +
+    '\n' +
+    compactOfficialRuntimeSource(source, { trimIndent: true, stripBlockComments: true })
+  )
+}
+
+export const gameTwoDRuntime = buildGameTwoDRuntime()

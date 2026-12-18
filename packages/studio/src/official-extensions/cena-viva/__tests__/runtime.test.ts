@@ -3,6 +3,7 @@ import { extensionEsmImports } from '../../../extensions/runtime'
 import { compileStatements } from '../../../generators/js'
 import { parseJS } from '../../../parsers/js'
 import { gameTwoDRuntime } from '../../game-2d/runtime'
+import { compactOfficialRuntimeSource } from '../../runtimeSource'
 import { cenaVivaExtension } from '..'
 import { CENA_READY_ART, svgDataUrl } from '../art'
 import {
@@ -12,6 +13,7 @@ import {
   cenaVivaRuntimeForVariant,
   cenaVivaRuntimeSource,
 } from '../runtime'
+import { cenaAudioCases, cenaAudioSource } from '../runtimeAudio'
 import { cenaVivaRuntimeVariant } from '../variant'
 
 /**
@@ -154,7 +156,21 @@ describe('motor da Cena Viva', () => {
     //   duas vistas). Mesmo teto.
     // - 69.984: os personagens prontos olham para o lado (16/12/2026, "olhos para o lado": a arte
     //   cresceu) e a arte entra no motor pelo endereço curto (`cenaRuntimeArtUrl`). Mesmo teto.
-    expect(cenaVivaRuntime.startsWith(gameTwoDRuntime)).toBe(true)
+    // Tire só os dois trechos de áudio da Cena Viva. Todo o resto do motor
+    // deve ser idêntico à versão comum, inclusive para quem abre um projeto antigo.
+    const compact = (source: string) =>
+      compactOfficialRuntimeSource(source, { trimIndent: true, stripBlockComments: true })
+    for (const runtime of [cenaVivaRuntime, cenaViva3DRuntime]) {
+      let common = runtime
+      for (const source of [cenaAudioSource, cenaAudioCases]) {
+        const extra = `${compact(source)}\n`
+        expect(common).toContain(extra)
+        common = common.replace(extra, '')
+      }
+      expect(
+        common.replace("import * as THREE from 'three';\n", '').startsWith(gameTwoDRuntime),
+      ).toBe(true)
+    }
     const layer = cenaVivaRuntime.length - gameTwoDRuntime.length
     expect(layer).toBeLessThanOrEqual(73_150)
     expect(layer).toBeGreaterThanOrEqual(19_000)
