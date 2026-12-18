@@ -34,6 +34,7 @@ python docs/aulas-interativas/matematica-olimpica/producao/ilustracoes.py
 python docs/aulas-interativas/matematica-olimpica/producao/finalizar.py
 bun docs/aulas-interativas/matematica-olimpica/producao/faca-voce-faisca.ts
 bun docs/aulas-interativas/matematica-olimpica/producao/faca-voce-explorador.ts
+bun docs/aulas-interativas/matematica-olimpica/producao/faca-voce-construtor.ts
 python docs/aulas-interativas/matematica-olimpica/producao/diagramar.py
 bun docs/aulas-interativas/matematica-olimpica/producao/gerar-caderno.ts
 python docs/aulas-interativas/matematica-olimpica/producao/renderizar.py
@@ -45,6 +46,8 @@ python docs/aulas-interativas/matematica-olimpica/producao/formatar.py
 O `faca-voce-faisca.ts` põe nas 12 aulas da Faísca a seção "Faça você" (o jogo da Faísca com dois momentos: como no vídeo e outro caso, do catálogo `AULAS_FAISCA` do core) no lugar da pergunta de múltipla escolha. Com `--check`, só confere.
 
 O `faca-voce-explorador.ts` faz o mesmo nas 18 aulas do Explorador (catálogo `AULAS_EXPLORADOR`): a seção entra antes do vídeo 7 nas aulas 1 a 13 e depois do vídeo 2 nas aulas 14 a 18, no lugar da pergunta de múltipla escolha ("541.0"). Com `--check`, só confere.
+
+O `faca-voce-construtor.ts` faz o mesmo nas 25 aulas do Construtor (catálogo `AULAS_CONSTRUTOR`): a seção entra antes do vídeo 7 nas aulas 1 a 15 e depois do vídeo 2 nas aulas 16 a 25, no lugar da pergunta de múltipla escolha. Cada momento tem o plano visível e um registro parcial completado pelo teclado numérico de toque. Com `--check`, só confere.
 
 As capas ilustradas já estão no pacote; a reprodução não gera novas imagens nem substitui personagens automaticamente. O estágio `diagramar.py` organiza o conteúdo, e o estágio `gerar-caderno.ts` aplica as peças visuais oficiais. A renderização mede e pagina no navegador antes de salvar o PDF. O Word usa essa paginação e é conferido novamente no Word.
 

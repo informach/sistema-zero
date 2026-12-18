@@ -29,6 +29,123 @@
       "plannedVideo": "Título: Padrões para resolver problemas\n\nFala integral e direção visual no roteiro 03-padroes-iniciais.roteiro.md, Parte 6."
     },
     {
+      "key": "faca-voce",
+      "content": {
+        "kind": "interactive",
+        "title": "Faça você",
+        "instructions": "Agora é a sua vez: faça como no vídeo e depois um caso novo.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "No vídeo: use o resto da posição na divisão por três. Na posição 23 fica o círculo.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Estrela, círculo, quadrado... Qual fica na posição 23? Primeiro toque no bloco que se repete.",
+                "hints": [
+                  "Pule de bloco em bloco sem passar do 23. Depois veja quantas posições sobram."
+                ],
+                "config": {
+                  "mechanic": "aula_con_ciclo",
+                  "momento": 1,
+                  "bloco": ["estrela", "circulo", "quadrado"],
+                  "mostra": 9,
+                  "posicao": 23,
+                  "marcado": false,
+                  "lacunas": [1],
+                  "plano": ["Achar o bloco", "Pular blocos", "Ver a sobra"],
+                  "tema": "#1b5cf3"
+                },
+                "solution": {
+                  "mechanic": "aula_con_ciclo",
+                  "figura": "circulo",
+                  "registro": [
+                    {
+                      "certo": 2,
+                      "erros": [
+                        {
+                          "valor": 3,
+                          "fala": "Com 3 fecha outro bloco: chegaria ao 24."
+                        }
+                      ],
+                      "outro": "De 21 até 23 faltam quantas?"
+                    }
+                  ],
+                  "realce": [
+                    {
+                      "lacuna": 0,
+                      "valor": 3,
+                      "marca": "outro"
+                    },
+                    {
+                      "lacuna": 0,
+                      "marca": "sobra"
+                    }
+                  ],
+                  "porques": [
+                    {
+                      "figura": "estrela",
+                      "text": "Sobra 2: é o 2º do bloco.",
+                      "marca": "sobra"
+                    },
+                    {
+                      "figura": "quadrado",
+                      "text": "O quadrado fecha o bloco. Sobra 2: é o 2º.",
+                      "marca": "sobra"
+                    }
+                  ],
+                  "explanation": "Isso! 23 = 7 blocos de 3 + 2. Sobra 2: o 2º do bloco é o círculo."
+                }
+              }
+            },
+            {
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "No vídeo: resto zero indica o terceiro símbolo do bloco.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Agora a posição 30. O bloco já está marcado: pule blocos e escolha o símbolo.",
+                "hints": ["Pule blocos até o 30. Se não sobrar nada, é o último do bloco."],
+                "config": {
+                  "mechanic": "aula_con_ciclo",
+                  "momento": 2,
+                  "bloco": ["estrela", "circulo", "quadrado"],
+                  "mostra": 9,
+                  "posicao": 30,
+                  "marcado": true,
+                  "plano": ["Achar o bloco", "Pular blocos", "Ver a sobra"],
+                  "tema": "#1b5cf3"
+                },
+                "solution": {
+                  "mechanic": "aula_con_ciclo",
+                  "figura": "quadrado",
+                  "porques": [
+                    {
+                      "figura": "estrela",
+                      "text": "Sobra zero: a posição 30 fecha o 10º bloco.",
+                      "marca": "ultimo"
+                    },
+                    {
+                      "figura": "circulo",
+                      "text": "Círculo fica no meio do bloco.",
+                      "marca": "meio"
+                    }
+                  ],
+                  "explanation": "Quadrado! Sobra zero: o 30 fecha o 10º bloco."
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
       "key": "video-3-conferir",
       "plannedVideo": "Título: Uma escolha sua\n\nFala integral e direção visual no roteiro 03-padroes-iniciais.roteiro.md, Parte 7."
     }
@@ -116,6 +233,20 @@
       "completion": {
         "version": 1,
         "blockIds": ["video-3-ideia-5"]
+      }
+    },
+    {
+      "key": "faca-voce",
+      "title": "Faça você",
+      "objective": "Explicar e aplicar padrões em números, tabelas e desenhos, conferindo condições e resultado.",
+      "intent": "application",
+      "blockKeys": ["faca-voce"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["faca-voce"]
       }
     },
     {

@@ -622,13 +622,13 @@ export function useTeclado({
 
 /**
  * O teclado de toque (1–9, apagar, 0, ✓), 84 × 62 cada tecla. Aparece só com uma lacuna aberta.
- * Padrão do protótipo: à direita do quadro (left 844, top 150).
+ * Padrão: à direita do quadro (left 832, top 150; o protótipo usa 844).
  */
 export function TecladoAula({
   teclado,
   tema,
   disabled,
-  left = 844,
+  left = 832,
   top = 150,
 }: Readonly<{
   teclado: Teclado
@@ -749,7 +749,7 @@ export function LacunaAula({
   rotulo?: string
 }>) {
   const ativa = teclado.alvo === alvo
-  const tocando = ativa && (teclado.digitos !== '' || valor == null || errada)
+  const tocando = ativa && (teclado.digitos !== '' || valor == null)
   const fixa = certa ?? (valor != null && !errada)
   const texto = tocando ? teclado.digitos : valor != null ? String(valor) : ''
   const n = Math.max(max, texto.length)
