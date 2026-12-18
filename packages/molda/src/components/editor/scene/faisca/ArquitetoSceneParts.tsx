@@ -441,6 +441,7 @@ function Relacoes({
           <label className="mld-arq-campo">
             {r.primeira}
             <select
+              name="relacao-origem"
               value={nova.a}
               onChange={(event) => arq.setNovaRelacao({ ...nova, a: event.target.value })}
             >
@@ -454,6 +455,7 @@ function Relacoes({
           <label className="mld-arq-campo">
             {r.tipo}
             <select
+              name="relacao-tipo"
               value={nova.tipo}
               onChange={(event) =>
                 arq.setNovaRelacao({
@@ -472,6 +474,7 @@ function Relacoes({
           <label className="mld-arq-campo">
             {r.segunda}
             <select
+              name="relacao-destino"
               value={nova.b}
               onChange={(event) => arq.setNovaRelacao({ ...nova, b: event.target.value })}
             >
@@ -522,6 +525,7 @@ function CoresComNome({ arq }: { arq: ArquitetoScene }): JSX.Element {
                 {cor.nome}
               </button>
               <input
+                name={`cor-${cor.id}`}
                 type="color"
                 aria-label={c.trocar(cor.nome)}
                 defaultValue={cor.cor}
@@ -546,6 +550,7 @@ function CoresComNome({ arq }: { arq: ArquitetoScene }): JSX.Element {
         <label className="mld-arq-campo">
           {c.novaNome}
           <input
+            name="nome-cor"
             type="text"
             value={arq.corNome}
             maxLength={60}

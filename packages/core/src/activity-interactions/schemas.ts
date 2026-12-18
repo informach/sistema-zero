@@ -745,6 +745,8 @@ export function parseActivityInteractionState(
     state.answer.length > definition.config.maxLength
   )
     throw new Error('A justificativa ultrapassa o limite desta atividade.')
+  if (state.kind === 'numeric' && state.blank && state.answer !== '')
+    throw new Error('Uma questão em branco não pode ter uma resposta.')
   if (definition.kind === 'lab') return parseActivityLabState(definition.config, state)
   if (definition.kind === 'pieces') return parseActivityPiecesState(definition.config, state)
   if (definition.kind === 'faisca_game') return parseFaiscaGameState(definition.config, state)

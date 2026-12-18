@@ -34,7 +34,6 @@ import { recordPintaImageExport } from '../../lib/pinta-image-export'
 import { pintaRecoveryHelpFor } from '../../lib/pinta-recovery-help'
 import { PINTA_WORKSHOP_CAPABILITIES } from '../../lib/pinta-workshop-capabilities'
 import { NaoAbriuDaFaixa } from '../estados/estados-da-faixa'
-import { ZappyOuvirButton } from '../zappy-ouvir-button'
 import { EMBEDDED_APP_FRAME, EmbeddedAppLoadingBody } from './embedded-app-loading'
 import { quietGuardianInbox, useFaiscaToolHost } from './faisca-tool-host'
 import { useFocusMode } from './focus-mode'
@@ -51,6 +50,7 @@ import {
   usePensaMissionOutline,
   usePensaMissionSession,
 } from './use-pensa-mission-session'
+import { renderZappyPlatformListen } from './zappy-platform-listen'
 
 // O pacote é client-only (zustand/canvas/IndexedDB); carregamos DENTRO de um
 // effect (igual ao pensa-client) e o server renderiza só o placeholder.
@@ -384,9 +384,7 @@ export function PintaClient({
       presentation,
       presentationControls,
       // O "Ouvir" da tela da Faísca: a voz do Zappy (ElevenLabs) nas frases fixas do editor.
-      renderPlatformListen: ({ textos, rotulo }) => (
-        <ZappyOuvirButton textos={textos} {...(rotulo ? { rotulo } : {})} />
-      ),
+      renderPlatformListen: renderZappyPlatformListen,
       ...(stableAllowTools ? { allowTools: stableAllowTools } : {}),
       ...(stableDrawingSize ? { newDrawingSize: stableDrawingSize } : {}),
       ...(guardianInbox ? { guardianInbox } : {}),

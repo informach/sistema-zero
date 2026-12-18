@@ -37,18 +37,7 @@ export async function jogosDoExploradorBasico(
   const trilha = faiscaTrilha('explorador', 'basico')
   if (!trilha) return {}
   const porTitulo = new Map(trilha.stops.map((stop) => [stop.title, stop.number]))
-  const bibliotecas: { libraryId: string; title: string }[] = []
-  let cursor: ActivityCatalogueCursor | null = null
-  for (let n = 0; n < PAGINAS_DE_BIBLIOTECAS; n++) {
-    const body: LearnerLibraryPage = await pagina(
-      buscar,
-      `/api/bibliotecas?${cataloguePageQuery(cursor)}`,
-      (b) => LearnerLibraryPageSchema.parse((b as { libraries?: unknown }).libraries),
-    )
-    bibliotecas.push(...body.items)
-    cursor = body.nextCursor
-    if (!cursor) break
-  }
+  const bibliotecas = await bibliotecasDaCrianca(buscar)
   // As que dizem "Explorador" no nome primeiro: costuma bastar uma leitura.
   bibliotecas.sort(
     (a, b) => Number(/explorador/i.test(b.title)) - Number(/explorador/i.test(a.title)),
@@ -103,7 +92,7 @@ async function bibliotecasDaCrianca(buscar: Buscar) {
 /**
  * Os jogos do Básico do Construtor que a criança alcança, por aula (`aula → mapa aberto no jogo`),
  * para o "Treinar: jogo NN" da correção do simulado do Construtor. A biblioteca é a que o mapa do
- * Construtor reconhece como o Básico (`isConstructorLibrary` e `constructorLevel === 'basico'`:
+ * Construtor reconhece como o Básico (`isConstructorBasicLibrary`:
  * o acervo inteiro com os títulos das atividades do Básico), e o endereço é o da biblioteca com
  * `?jogo=NN`, que o mapa repassa ao documento do iframe para abrir direto nesse jogo. Nada achado
  * (sem a biblioteca, rede caída) = `{}`: o botão some.
@@ -111,9 +100,9 @@ async function bibliotecasDaCrianca(buscar: Buscar) {
 export async function jogosDoConstrutorBasico(
   buscar: Buscar = sessionFetch,
 ): Promise<Readonly<Record<number, string>>> {
-  // O reconhecimento do mapa traz os catálogos dos jogos: só carrega quando o resultado pede.
-  const { constructorLevel, isConstructorBasicTitle, isConstructorLibrary } = await import(
-    '@/components/kids/construtor/matematica/tentativas'
+  // A correção precisa só do catálogo do Básico, carregado sob demanda.
+  const { isConstructorBasicTitle, isConstructorBasicLibrary } = await import(
+    '@/components/kids/construtor/matematica/catalogo-basico'
   )
   const bibliotecas = await bibliotecasDaCrianca(buscar)
   // As que dizem "Construtor" no nome primeiro: costuma bastar uma biblioteca.
@@ -140,7 +129,7 @@ export async function jogosDoConstrutorBasico(
       // Já não é o acervo do Básico: nem lê o resto.
       if (!body.items.every((item) => isConstructorBasicTitle(item.title))) break
     }
-    if (completo && isConstructorLibrary(itens) && constructorLevel(itens) === 'basico')
+    if (completo && isConstructorBasicLibrary(itens))
       return Object.fromEntries(
         Array.from({ length: JOGOS_DO_CONSTRUTOR }, (_, i) => [
           i + 1,

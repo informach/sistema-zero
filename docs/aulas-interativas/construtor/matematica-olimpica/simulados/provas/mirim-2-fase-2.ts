@@ -42,7 +42,7 @@ export const MIRIM_2_FASE_2: ProvaDoConstrutor = {
       tema: 'O bloco escondido: menos cubos para duas vistas',
       aula: 6,
       enunciado:
-        'Estas são a vista de frente e a vista de lado de uma construção de cubos. Qual é o menor número de cubos que ela pode ter?',
+        'Veja as torres de frente e de lado. Elas começam no chão, sem espaços entre os cubos. Qual é o menor número de cubos possível?',
       figura: {
         desenho: 'vistas-frente-lado',
         titulo: 'As vistas de frente e de lado',
@@ -74,7 +74,7 @@ export const MIRIM_2_FASE_2: ProvaDoConstrutor = {
       tema: 'O que se conserva ao girar e espelhar',
       aula: 7,
       enunciado:
-        'O cartão mostra 1986 com algarismos de relógio digital. A Lia gira o cartão meia volta. Que número ela lê?',
+        'O cartão mostra 1986 com algarismos de relógio digital. A Lia gira o cartão meia volta. O traço do 1 continua valendo 1. Que número ela lê?',
       figura: {
         desenho: 'co2-cartao-girado',
         titulo: 'O cartão e a meia volta',

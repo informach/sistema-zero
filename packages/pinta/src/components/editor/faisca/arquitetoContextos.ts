@@ -13,8 +13,8 @@ type Rgb = [number, number, number]
 
 function hexParaRgb(hex: string): Rgb | null {
   const m = /^#?([0-9a-f]{6})$/i.exec(hex.trim())
-  if (!m) return null
-  const n = Number.parseInt(m[1]!, 16)
+  if (!m?.[1]) return null
+  const n = Number.parseInt(m[1], 16)
   return [(n >> 16) & 255, (n >> 8) & 255, n & 255]
 }
 
@@ -33,6 +33,10 @@ function linear(v: number): number {
   return c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4
 }
 
+function canaisLineares([r, g, b]: Rgb): Rgb {
+  return [linear(r), linear(g), linear(b)]
+}
+
 function deLinear(v: number): number {
   const c = Math.max(0, Math.min(1, v))
   return 255 * (c <= 0.0031308 ? c * 12.92 : 1.055 * c ** (1 / 2.4) - 0.055)
@@ -42,7 +46,7 @@ function deLinear(v: number): number {
 export function luminancia(hex: string): number {
   const rgb = hexParaRgb(hex)
   if (!rgb) return 0
-  const [r, g, b] = rgb.map(linear) as Rgb
+  const [r, g, b] = canaisLineares(rgb)
   return 0.2126 * r + 0.7152 * g + 0.0722 * b
 }
 
@@ -88,7 +92,7 @@ export type Daltonismo = keyof typeof MATRIZES
 export function comoDaltonismo(hex: string, tipo: Daltonismo): string {
   const rgb = hexParaRgb(hex)
   if (!rgb) return hex
-  const c = rgb.map(linear) as Rgb
+  const c = canaisLineares(rgb)
   const m = MATRIZES[tipo]
   return rgbParaHex(
     m.map((linha) => deLinear(linha[0] * c[0] + linha[1] * c[1] + linha[2] * c[2])) as Rgb,

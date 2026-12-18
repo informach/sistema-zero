@@ -18,7 +18,8 @@ test('tamanho na oficina: centralizar pixels, desfazer/refazer, salvar e reabrir
     if (isMobile) await b.tap()
     else await b.click()
   }
-  await page.goto(`/?namespace=resize-workshop-${crypto.randomUUID()}`)
+  // A oficina completa oferece Tamanho e Baixar. A Faísca usa a tela de pixel abaixo.
+  await page.goto(`/?faixa=visionario&namespace=resize-workshop-${crypto.randomUUID()}`)
   await page
     .locator('input[type=file]')
     .first()
@@ -43,7 +44,7 @@ test('tamanho na oficina: centralizar pixels, desfazer/refazer, salvar e reabrir
   ).toBeVisible()
   await press(COPY.editor.redo)
   await press(COPY.editor.back)
-  // A galeria voltou (C3: na Faísca o único começo é o "Desenhar"; o título é o marco).
+  // A galeria voltou.
   await expect(page.getByRole('heading', { name: 'Meus desenhos', exact: true })).toBeVisible()
   await page.reload()
   await open.click()
@@ -66,4 +67,43 @@ test('tamanho na oficina: centralizar pixels, desfazer/refazer, salvar e reabrir
   await info.attach('backup', { body: content, contentType: 'application/json' })
   await info.attach('oficina', { body: await page.screenshot(), contentType: 'image/png' })
   await cdp.detach()
+})
+
+test('pixel na Faísca: pintar, desfazer e reabrir o cenário com a alteração salva', async ({
+  page,
+  isMobile,
+}) => {
+  const asset = createPixelBackgroundAsset({ name: 'qa-pixel', width: 32, height: 32 })
+  await page.goto(`/?faixa=faisca&namespace=pixel-faisca-${crypto.randomUUID()}`)
+  await page
+    .locator('input[type=file]')
+    .first()
+    .setInputFiles({
+      name: 'qa-pixel.pinta.json',
+      mimeType: 'application/json',
+      buffer: Buffer.from(galleryToPintaJson([asset])),
+    })
+  const open = page.getByRole('button', { name: /^Abrir qa-pixel / })
+  await open.click()
+  const editor = page.locator('[data-pin-pixel][data-pin-faixa="faisca"]')
+  const canvas = editor.locator('.pin-pixel-folha canvas')
+  const undo = editor.getByRole('button', { name: COPY.faisca.undo, exact: true })
+  const paint = () => (isMobile ? canvas.tap() : canvas.click())
+  const pixels = () => canvas.evaluate((node: HTMLCanvasElement) => node.toDataURL())
+  await expect(canvas).toBeVisible()
+  await expect(undo).toBeDisabled()
+  const original = await pixels()
+  await paint()
+  await expect(undo).toBeEnabled()
+  await expect.poll(pixels).not.toBe(original)
+  await undo.click()
+  await expect.poll(pixels).toBe(original)
+  await paint()
+  await expect.poll(pixels).not.toBe(original)
+  const edited = await pixels()
+  await editor.getByRole('button', { name: COPY.faisca.back, exact: true }).click()
+  await expect(open).toBeVisible()
+  await page.reload()
+  await open.click()
+  await expect.poll(pixels).toBe(edited)
 })

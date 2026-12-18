@@ -54,15 +54,15 @@
 
 [warm, clear voice, reading options slowly] A, 15h85. B, 16h15. C, 15h25. D, 16h25. E, 16h45.
 
-[warm, playful voice] Com as cartas 1, 2, 3 e 4, cada uma uma vez, forme dois números de dois algarismos. Qual é a maior soma possível?
+[warm, playful voice] Use as cartas 1, 2, 3 e 4 sem repetir nenhuma. Forme dois números de dois algarismos. Qual é a maior soma possível?
 
 [warm, clear voice, reading options slowly] A, 64. B, 75. C, 73. D, 70. E, 43.
 
 [warm, playful voice] Uma viagem de navio durou 3 dias e 5 horas. Quantas horas a viagem durou ao todo?
 
-[warm, playful voice] Estas são a vista de frente e a vista de lado de uma construção de cubos. Qual é o menor número de cubos que ela pode ter?
+[warm, playful voice] Veja as torres de frente e de lado. Elas começam no chão, sem espaços entre os cubos. Qual é o menor número de cubos possível?
 
-[warm, playful voice] O cartão mostra 1986 com algarismos de relógio digital. A Lia gira o cartão meia volta. Que número ela lê?
+[warm, playful voice] O cartão mostra 1986 com algarismos de relógio digital. A Lia gira o cartão meia volta. O traço do 1 continua valendo 1. Que número ela lê?
 
 [warm, playful voice] O Leo disse: “Todo número de dois algarismos cujos algarismos somam 9 é ímpar.” Qual é o menor número que mostra que ele errou?
 
@@ -112,7 +112,7 @@
 
 [warm, clear voice, reading options slowly] A, 3. B, 2. C, 13. D, 10. E, 6.
 
-[warm, playful voice] O desenho vai ser completado para ficar simétrico pela linha tracejada. Quantos quadradinhos estarão pintados ao todo?
+[warm, playful voice] Pinte só os quadradinhos que faltam para espelhar o desenho na linha tracejada. Quantos ficarão pintados ao todo?
 
 [warm, clear voice, reading options slowly] A, 12. B, 6. C, 10. D, 8. E, 4.
 
@@ -140,7 +140,7 @@
 
 [warm, clear voice, reading options slowly] A, 2. B, 22. C, 12. D, 4. E, 8.
 
-[warm, playful voice] O muro tem 40 tijolos. A turma pintou 25% dos tijolos de azul e 10% de vermelho. Quantos tijolos ficaram sem pintar?
+[warm, playful voice] O muro tem 40 tijolos. A turma pintou 25% dos tijolos de azul e 10% de vermelho. Cada tijolo recebeu no máximo uma cor. Quantos tijolos ficaram sem pintar?
 
 [warm, clear voice, reading options slowly] A, 14. B, 26. C, 5. D, 65. E, 30.
 
@@ -180,7 +180,7 @@
 
 [warm, clear voice, reading options slowly] A, 5. B, 6. C, 3. D, 2. E, 4.
 
-[warm, playful voice] A Debinha gira as duas roletas e soma os números em que elas param. Qual é a chance de a soma dar 4?
+[warm, playful voice] Em cada roleta, as partes têm a mesma chance de sair. A Debinha gira as duas e soma os números. Qual é a chance de a soma dar 4?
 
 [warm, clear voice, reading options slowly] A, 1 em 6. B, 2 em 6. C, 1 em 4. D, 1 em 5. E, 4 em 6.
 

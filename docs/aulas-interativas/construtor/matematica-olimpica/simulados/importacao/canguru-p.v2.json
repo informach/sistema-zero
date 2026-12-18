@@ -734,7 +734,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "O desenho vai ser completado para ficar simétrico pela linha tracejada. Quantos quadradinhos estarão pintados ao todo?",
+                    "prompt": "Pinte só os quadradinhos que faltam para espelhar o desenho na linha tracejada. Quantos ficarão pintados ao todo?",
                     "hints": [],
                     "kind": "choice",
                     "config": {
@@ -1241,7 +1241,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "O muro tem 40 tijolos. A turma pintou 25% dos tijolos de azul e 10% de vermelho. Quantos tijolos ficaram sem pintar?",
+                    "prompt": "O muro tem 40 tijolos. A turma pintou 25% dos tijolos de azul e 10% de vermelho. Cada tijolo recebeu no máximo uma cor. Quantos tijolos ficaram sem pintar?",
                     "hints": [],
                     "kind": "choice",
                     "config": {
@@ -1968,7 +1968,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "A Debinha gira as duas roletas e soma os números em que elas param. Qual é a chance de a soma dar 4?",
+                    "prompt": "Em cada roleta, as partes têm a mesma chance de sair. A Debinha gira as duas e soma os números. Qual é a chance de a soma dar 4?",
                     "hints": [],
                     "kind": "choice",
                     "config": {

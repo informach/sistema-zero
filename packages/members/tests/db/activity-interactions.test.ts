@@ -16,6 +16,7 @@ import {
 } from '@sistemazero/core/activity-library'
 import { eq, sql } from 'drizzle-orm'
 import { interactiveFixture } from '../../../core/tests/support/activity-interactive-fixture'
+import { questionNumeric } from '../../../core/tests/support/activity-question-fixtures'
 import {
   ACTIVITY_INTERACTION_EVALUATOR_RELEASE,
   ACTIVITY_INTERACTION_PAYLOAD_MAX_BYTES,
@@ -363,6 +364,42 @@ describe.skipIf(!accessRightsDatabaseUrl)(
           )
         ).status,
       ).toBe(400)
+    })
+
+    test('só a entrega da avaliação pode registrar uma numérica em branco', async () => {
+      const blank = { kind: 'numeric', answer: '', blank: true } as const
+      for (const mode of ['practice', 'assessment'] as const) {
+        const base = modeContent(mode)
+        const publication = ActivityPublicationContentSchema.parse({
+          ...base,
+          variants: base.variants.map((variant) => ({
+            ...variant,
+            steps: variant.steps.map((step) => ({
+              ...step,
+              workspace: { kind: 'interactive', interaction: questionNumeric },
+            })),
+          })),
+        })
+        const { kid, view } = await startNew(publication)
+        const send = (change: Partial<RecordActivityInteractionCommand>) =>
+          action(kid, view, command(view, change))
+        expect((await send({ state: { ...blank, answer: '0,5' } })).status).toBe(400)
+        expect((await send({ state: blank, action: 'save' })).status).toBe(400)
+        expect(await rows(view)).toHaveLength(0)
+        const response = await send({ state: blank })
+        if (mode === 'practice') {
+          expect(response.status).toBe(400)
+          expect((await complete(kid, view)).body.error?.code).toBe('ATTEMPT_INCOMPLETE')
+        } else {
+          expect(response.status).toBe(200)
+          const submitted = ActivityPlayerViewSchema.parse(response.body)
+          expect(submitted).not.toHaveProperty('assessmentReview')
+          expect(submitted.interactions?.[0]?.result).toBe('pending')
+          const done = ActivityPlayerViewSchema.parse((await complete(kid, submitted)).body)
+          expect(done.assessmentReview?.[0]?.answerText).toBe('0,5 m')
+          expect(done.interactions?.[0]?.result).toBe('not_yet')
+        }
+      }
     })
 
     test('prática aceita tentativa válida incorreta e não aceita envio vazio nem só salvamento', async () => {
