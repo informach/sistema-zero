@@ -5,6 +5,7 @@ import type { StudioRuntimeEnvironment } from '../../runtime/environment'
 import type { StudioProjectPlayerProps as JavaScriptPlayerProps } from './JavaScriptProjectPlayer'
 
 export type { StudioPlayerOriginAdapter, StudioPlayerOriginRequest } from './playerOriginAdapter'
+export { projectUses3DArrows, useTouchInput, VirtualGamepad } from './VirtualGamepad'
 
 const JavaScriptPlayer = lazy(() =>
   import('./JavaScriptProjectPlayer').then((module) => ({

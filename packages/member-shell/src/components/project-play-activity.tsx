@@ -5,7 +5,12 @@ import {
   type ProjectPlayActivity,
   projectPlayComplete,
 } from '@sistemazero/core/learning'
-import { StudioProjectPlayer } from '@sistemazero/studio/player'
+import {
+  projectUses3DArrows,
+  StudioProjectPlayer,
+  useTouchInput,
+  VirtualGamepad,
+} from '@sistemazero/studio/player'
 import { sanitizeProjectForHost } from '@sistemazero/studio/project-validation'
 import { Button } from '@sistemazero/ui/button'
 import { useModalA11y } from '@sistemazero/ui/use-modal-a11y'
@@ -15,6 +20,7 @@ import { inertOutside } from '../lib/inert-outside'
 import { useReportActivityExpanded } from '../lib/lesson-activity-expansion'
 import { useLearningPresentation } from './learning-execution-context'
 import { useLessonCopy } from './lesson-copy-context'
+import { useLessonPlayer } from './lesson-player-context'
 import { EXPANDED_EXIT_ATTR, LESSON_FLOAT_ROOT_ATTR, LessonVideoToggle } from './lesson-video-float'
 
 export function clickedProjectPlayTarget(
@@ -54,6 +60,8 @@ export function ProjectPlayActivityView({
 }) {
   const { voltarDaAmpliacao } = useLessonCopy()
   const presentation = useLearningPresentation()
+  const faisca = useLessonPlayer()?.creatorBand === 'faisca'
+  const touch = useTouchInput()
   const iframe = useRef<HTMLIFrameElement>(null)
   const [ready, setReady] = useState(false)
   const [failed, setFailed] = useState(false)
@@ -80,6 +88,7 @@ export function ProjectPlayActivityView({
       return null
     }
   })
+  const [uses3DArrows] = useState(() => projectUses3DArrows(project?.ir ?? null))
   const sendPointer = useCallback(
     (target: ProjectPlayActivity['targets'][number]) => {
       iframe.current?.contentWindow?.postMessage(
@@ -237,6 +246,14 @@ export function ProjectPlayActivityView({
               />
             </div>
           </div>
+          {faisca && touch && uses3DArrows && ready && !failed && (
+            <VirtualGamepad
+              directionBar
+              onInput={(input) =>
+                iframe.current?.contentWindow?.postMessage({ type: 'sz:gamepad', ...input }, '*')
+              }
+            />
+          )}
           {failed && (
             <p role="alert">
               Não foi possível carregar o jogo. Aperte Jogar de novo para tentar novamente.

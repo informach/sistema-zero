@@ -9,6 +9,7 @@ export interface VirtualGamepadInput {
 }
 
 interface VirtualGamepadProps {
+  directionBar?: boolean
   onInput: (input: VirtualGamepadInput) => void
 }
 
@@ -20,6 +21,7 @@ interface GamepadKey {
   className: string
 }
 
+const ARROW_3D_TYPES = new Set(['g3d:controlWithKeys', 'g3d:topDown'])
 const KEYBOARD_IR_TYPES = new Set([
   'keyboardSimple',
   'inputKeyPressed',
@@ -32,7 +34,7 @@ const KEYBOARD_IR_TYPES = new Set([
   'g2d:jumpOnGround',
   'g2d:controlDino',
   'g3d:keyDown',
-  'g3d:controlWithKeys',
+  ...ARROW_3D_TYPES,
   'gk:keyDown',
   'gk:keyPressed',
   'gk:moveWithCustomKeys',
@@ -48,7 +50,7 @@ const KEYBOARD_IR_TYPES = new Set([
   'w3d:keyPressed',
 ])
 
-const GAMEPAD_KEYS: readonly GamepadKey[] = [
+const GAMEPAD_KEYS = [
   {
     key: 'ArrowUp',
     code: 'ArrowUp',
@@ -77,7 +79,10 @@ const GAMEPAD_KEYS: readonly GamepadKey[] = [
     symbol: '▼',
     className: 'col-start-2 row-start-3',
   },
-]
+] as const satisfies readonly GamepadKey[]
+
+const [up, left, right, down] = GAMEPAD_KEYS
+const DIRECTION_BAR = [left, up, down, right]
 
 const ACTION_KEYS: readonly GamepadKey[] = [
   {
@@ -97,6 +102,24 @@ const ACTION_KEYS: readonly GamepadKey[] = [
 ]
 
 export function projectUsesKeyboardControls(ir: SZIRInput | null): boolean {
+  return usesInput(
+    ir,
+    (type, event) =>
+      KEYBOARD_IR_TYPES.has(type) ||
+      (type === 'eventHandler' && (event === 'keydown' || event === 'keyup')),
+  )
+}
+
+// O Jogo 2D já desenha o próprio direcional. No 3D, os botões do palco
+// controlam somente a câmera e o personagem ainda depende das setas.
+export function projectUses3DArrows(ir: SZIRInput | null): boolean {
+  return usesInput(ir, (type) => ARROW_3D_TYPES.has(type))
+}
+
+function usesInput(
+  ir: SZIRInput | null,
+  matches: (type: string, event: unknown) => boolean,
+): boolean {
   if (!ir) return false
   const pending: unknown[] = [ir]
   const visited = new WeakSet<object>()
@@ -113,15 +136,7 @@ export function projectUsesKeyboardControls(ir: SZIRInput | null): boolean {
     }
 
     const record = value as Record<string, unknown>
-    if (typeof record.type === 'string') {
-      if (KEYBOARD_IR_TYPES.has(record.type)) return true
-      if (
-        record.type === 'eventHandler' &&
-        (record.event === 'keydown' || record.event === 'keyup')
-      ) {
-        return true
-      }
-    }
+    if (typeof record.type === 'string' && matches(record.type, record.event)) return true
     pending.push(...Object.values(record))
   }
 
@@ -138,7 +153,7 @@ export function useTouchInput(): boolean {
   return useSyncExternalStore(subscribeToTouchInput, getTouchInputSnapshot, () => false)
 }
 
-export function VirtualGamepad({ onInput }: VirtualGamepadProps): JSX.Element {
+export function VirtualGamepad({ onInput, directionBar }: VirtualGamepadProps): JSX.Element {
   const [hidden, setHidden] = useState(false)
   const [pressed, setPressed] = useState<ReadonlySet<string>>(() => new Set())
   const pressedRef = useRef(new Set<string>())
@@ -218,10 +233,21 @@ export function VirtualGamepad({ onInput }: VirtualGamepadProps): JSX.Element {
           press(control)
           queueMicrotask(() => release(control))
         }}
-        className={`flex size-12 touch-none select-none items-center justify-center rounded-xl border border-white/60 bg-slate-950/75 text-lg font-bold text-white shadow-md backdrop-blur-sm transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white ${control.className} ${isPressed ? 'scale-95 bg-fuchsia-600/90' : 'active:scale-95'}`}
+        className={`flex size-12 touch-none select-none items-center justify-center rounded-xl border border-white/60 bg-slate-950/75 text-lg font-bold text-white shadow-md backdrop-blur-sm transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white ${directionBar ? '' : control.className} ${isPressed ? 'scale-95 bg-fuchsia-600/90' : 'active:scale-95'}`}
       >
         {control.symbol}
       </button>
+    )
+  }
+
+  if (directionBar) {
+    return (
+      <fieldset
+        aria-label="Mover o personagem"
+        className="m-0 flex min-w-0 shrink-0 justify-center gap-2 border-0 p-0"
+      >
+        {DIRECTION_BAR.map(controlButton)}
+      </fieldset>
     )
   }
 

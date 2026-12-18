@@ -1,7 +1,7 @@
 import { afterEach, describe, expect, it } from 'bun:test'
 import { cleanup, fireEvent, render, screen } from '@testing-library/react'
 import type { SZIRV2 } from '#ir'
-import { projectUsesKeyboardControls, VirtualGamepad } from './VirtualGamepad'
+import { projectUses3DArrows, projectUsesKeyboardControls, VirtualGamepad } from './VirtualGamepad'
 
 afterEach(() => cleanup())
 
@@ -22,6 +22,18 @@ describe('projectUsesKeyboardControls', () => {
       type: 'g2d:updateEachFrame',
       body: [{ type: 'g2d:topDown', spriteVar: 'jogador', speed: 4 }],
     })
+    expect(projectUsesKeyboardControls(ir)).toBe(true)
+    expect(projectUses3DArrows(ir)).toBe(false)
+  })
+
+  it('identifica as setas da Ilha do Farol dentro do ciclo de animação', () => {
+    const ir = emptyIR()
+    ir.behavior.loops.push({
+      type: 'g3d:animate',
+      worldVar: 'ilha',
+      body: [{ type: 'g3d:topDown', objVar: 'heroi', speed: { type: 'num', value: 4 } }],
+    })
+    expect(projectUses3DArrows(ir)).toBe(true)
     expect(projectUsesKeyboardControls(ir)).toBe(true)
   })
 
@@ -48,6 +60,18 @@ describe('projectUsesKeyboardControls', () => {
 })
 
 describe('VirtualGamepad', () => {
+  it('na barra da aula mostra só setas e solta a tecla quando o toque é cancelado', () => {
+    const actions: string[] = []
+    render(
+      <VirtualGamepad directionBar onInput={({ action, code }) => actions.push(action + code)} />,
+    )
+    expect(screen.getAllByRole('button')).toHaveLength(4)
+    const right = screen.getByRole('button', { name: 'Mover para a direita' })
+    fireEvent.pointerDown(right, { pointerId: 1 })
+    fireEvent.pointerCancel(right, { pointerId: 1 })
+    expect(actions).toEqual(['keydownArrowRight', 'keyupArrowRight'])
+  })
+
   it('envia keydown/keyup, expõe estado e pode ser ocultado e restaurado', () => {
     const messages: Array<{ action: 'keydown' | 'keyup'; key: string; code: string }> = []
     render(<VirtualGamepad onInput={(message) => messages.push(message)} />)
