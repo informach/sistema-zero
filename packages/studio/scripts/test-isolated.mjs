@@ -6,8 +6,9 @@ import { runStudioTestGroups } from './test-group-runner.mjs'
 const packageRoot = fileURLToPath(new URL('../', import.meta.url))
 const testFile = /\.(?:test|spec)\.[cm]?[jt]sx?$/
 const uiTestFile = /\.(?:test|spec)\.[cm]?[jt]sx$/
+// A ponte multiplayer usa Workers reais e precisa do mesmo isolamento do simulador.
 const sensitivePath =
-  /^(?:src\/(?:blockly\/|python\/blocks\/|components\/|official-extensions\/multiplayer\/(?:simulator|adapters|compiler)\/)|tests\/multiplayer\/)/
+  /^(?:src\/(?:blockly\/|python\/blocks\/|components\/|official-extensions\/multiplayer\/(?:simulator|adapters|bridge|compiler)\/)|tests\/multiplayer\/)/
 
 function discover(directory, prefix = 'src') {
   return readdirSync(directory, { withFileTypes: true })
@@ -40,11 +41,14 @@ if (files.length === 0) throw new Error('No Studio tests were discovered')
 const groups = new Map()
 for (const file of files) {
   const parts = file.split('/')
+  // Separar as extensões evita que centenas de arquivos acumulem Workers e
+  // globais no mesmo processo. Os testes da raiz continuam no grupo original.
+  const extension = parts[0] === 'src' && parts[1] === 'official-extensions' && parts.length > 3
   const key =
     sensitivePath.test(file) || uiTestFile.test(file)
       ? file
       : parts.length > 2
-        ? parts.slice(0, 2).join('/')
+        ? parts.slice(0, extension ? 3 : 2).join('/')
         : parts[0]
   const group = groups.get(key) ?? []
   group.push(`./${file}`)
