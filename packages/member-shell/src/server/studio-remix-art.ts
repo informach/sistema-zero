@@ -1,6 +1,8 @@
 import type { EditableStudioProject } from '@sistemazero/studio'
 import { prepareEditableStudioProject } from '@sistemazero/studio/editable-project-validation'
 import sharp from 'sharp'
+import { heightMap, planScenes, rebuildScenes } from './studio-remix-3d'
+import { remixRegional } from './studio-remix-regional'
 
 type Asset = NonNullable<EditableStudioProject['assets']>[number]
 
@@ -95,27 +97,25 @@ export async function remixProject(project: EditableStudioProject, own: boolean)
     )
       throw new RemixArtError()
     const background = colors[substitutions.size % colors.length]!
-    const key = `${width}x${height}-${background}`
+    const webp = url.startsWith('data:image/webp;')
+    const key = `${width}x${height}-${background}-${webp}`
     let image = images.get(key)
     if (!image) {
       pixels += width * height
       if (pixels > 33554432) throw new RemixArtError()
-      const png = await sharp({ create: { width, height, channels: 4, background } })
-        .png()
-        .toBuffer()
-      image = `data:image/png;base64,${png.toString('base64')}`
+      const source = sharp({ create: { width, height, channels: 4, background } })
+      const data = await (webp ? source.webp() : source.png()).toBuffer()
+      image = `data:image/${webp ? 'webp' : 'png'};base64,${data.toString('base64')}`
       images.set(key, image)
     }
     substitutions.set(url, image)
     return image
   }
+  const { scenes, heights, data } = planScenes(project.assets ?? [])
   const assets: Asset[] = []
   for (const asset of project.assets ?? []) {
-    // Documentos compostos têm dependências assinadas. Não repassar a criação
-    // se a troca de arquivos tornaria a assinatura ou o manifesto inválido.
-    if (asset.regional || asset.kind === 'scene3d' || asset.kind === 'scene3d-data')
-      throw new RemixArtError()
-    if (asset.kind !== 'image' && asset.kind !== 'model3d' && asset.kind !== 'environment3d') {
+    if (asset.kind === 'scene3d-data' && !data.has(asset.id)) throw new RemixArtError()
+    if (asset.kind === 'audio' || asset.kind === 'font') {
       assets.push(asset)
       continue
     }
@@ -126,7 +126,17 @@ export async function remixProject(project: EditableStudioProject, own: boolean)
     delete copy.libOrigin
     delete copy.license
     delete copy.pintaImage
-    if (copy.kind === 'image') {
+    assets.push(copy)
+    // O manifesto será refeito quando todos os recursos já estiverem disponíveis.
+    if (copy.kind === 'scene3d' || copy.kind === 'scene3d-data') continue
+    if (copy.regional) {
+      const next = await remixRegional(asset.dataUrl, rectangle, substitutions)
+      copy.dataUrl = next.dataUrl
+      copy.regional = { ...copy.regional, sha256: next.sha256 }
+    } else if (heights.has(copy.id)) {
+      copy.dataUrl = await heightMap(asset.dataUrl)
+      substitutions.set(asset.dataUrl, copy.dataUrl)
+    } else if (copy.kind === 'image') {
       copy.dataUrl = await rectangle(asset.dataUrl, asset)
       for (const map of [copy.tilemap, copy.tilemapFront]) {
         if (map) map.tileset.dataUrl = await rectangle(map.tileset.dataUrl, map.tileset)
@@ -139,13 +149,13 @@ export async function remixProject(project: EditableStudioProject, own: boolean)
       copy.dataUrl = copy.kind === 'model3d' ? neutralCube : neutralSky
       substitutions.set(asset.dataUrl, copy.dataUrl)
     }
-    assets.push(copy)
   }
+  rebuildScenes(assets, scenes, substitutions)
   if (!substitutions.size) return { project, replaced: false }
   // O Pro pode ter também uma cópia da URL no arquivo gerado do projeto.
   const source = JSON.stringify({ ...project, assets })
   const replaced = source.replace(
-    /data:(?:image|model)\/[\w.+-]+;base64,[a-zA-Z0-9+/]+=*/g,
+    /data:(?:image|model|application)\/[\w.+-]+;base64,[a-zA-Z0-9+/]+=*/g,
     (url) => substitutions.get(url) ?? url,
   )
   const clean = await prepareEditableStudioProject(JSON.parse(replaced))
