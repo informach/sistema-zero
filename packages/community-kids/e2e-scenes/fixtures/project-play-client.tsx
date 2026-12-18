@@ -7,11 +7,14 @@ import {
 } from '@sistemazero/core/learning'
 import { InteractiveLessonBlock } from '@sistemazero/member-shell/components/learning-activity'
 import { LessonCopyProvider } from '@sistemazero/member-shell/components/lesson-copy-context'
+import { LessonPlayerProvider } from '@sistemazero/member-shell/components/lesson-player-context'
 import { LessonPreviewProvider } from '@sistemazero/member-shell/components/lesson-preview-context'
+import { ProjectPlayActivityView } from '@sistemazero/member-shell/components/project-play-activity'
 import { KIDS_LESSON_COPY } from '@sistemazero/member-shell/lib/lesson-copy-kids'
 import { createEmptyProject } from '@sistemazero/studio/project'
 import { useState } from 'react'
 import { createRoot } from 'react-dom/client'
+import ilha from '../../../../docs/aulas-interativas/faisca/a-ilha-do-farol/ilha-aula-1.manifesto.json'
 import manifesto from '../../../../docs/aulas-interativas/faisca/cade-todo-mundo/cade-todo-mundo-aula-1.manifesto.json'
 
 const source = manifesto.blocks.find((block) => block.key === 'jogo-pronto')
@@ -82,9 +85,31 @@ function ProjectPlayFixture() {
   )
 }
 
+function IlhaFixture() {
+  const [answers, setAnswers] = useState<LearningAnswers>({})
+  const jogo = ilha.blocks.find((item) => item.key === 'jogo-pronto')?.content
+  if (!isInteractiveBlock(jogo) || jogo.activity.type !== 'project-play')
+    throw new Error('Ilha ausente')
+  return (
+    <LessonPlayerProvider
+      value={{
+        creatorBand: 'faisca',
+        courseSlug: 'a-ilha-do-farol',
+        lessonId: 'ilha-aula-1',
+        viewerId: null,
+        viewerWatermark: null,
+        initialPositionSeconds: null,
+      }}
+    >
+      <ProjectPlayActivityView activity={jogo.activity} answers={answers} onChange={setAnswers} />
+      <output aria-label="Participação">{answers.participated ? 'Jogou' : 'Aguardando'}</output>
+    </LessonPlayerProvider>
+  )
+}
+
 // O vocabulário da criança, como o `KidsLessonCopy` em volta da área logada do app.
 createRoot(root).render(
   <LessonCopyProvider value={KIDS_LESSON_COPY}>
-    <ProjectPlayFixture />
+    {location.search === '?ilha' ? <IlhaFixture /> : <ProjectPlayFixture />}
   </LessonCopyProvider>,
 )

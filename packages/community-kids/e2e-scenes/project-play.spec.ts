@@ -133,3 +133,18 @@ for (const viewport of [
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true)
   })
 }
+
+test.describe('setas da Faísca no celular', () => {
+  test.use({ hasTouch: true, viewport: { width: 390, height: 844 } })
+
+  test('só o toque real na seta registra participação na Ilha', async ({ page }) => {
+    await page.goto('/project-play?ilha')
+    const status = page.getByRole('status', { name: 'Participação' })
+    const direita = page.getByRole('button', { name: 'Mover para a direita' })
+    await expect(direita).toBeVisible({ timeout: 15000 })
+    await direita.evaluate((el) => el.click())
+    await expect(status).toHaveText('Aguardando')
+    await direita.tap()
+    await expect(status).toHaveText('Jogou')
+  })
+})
