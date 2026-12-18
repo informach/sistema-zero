@@ -641,11 +641,11 @@ export function TelaPausaDoArquiteto({
           <BotaoC onClick={onContinuar} altura={56} fonte={19} largura="100%">
             Continuar
           </BotaoC>
-          <div className="flex" style={{ gap: 8 }}>
+          <div className="flex flex-wrap justify-between" style={{ gap: 8 }}>
             <BotaoC tipo="branco" onClick={onPlano} altura={50} fonte={16}>
               Ver o plano
             </BotaoC>
-            <div className="flex flex-1 justify-end">{botaoDoTempo}</div>
+            {botaoDoTempo}
           </div>
         </div>
       </div>
