@@ -1,11 +1,12 @@
 import { intermediateModel, M } from './intermediario'
+import { investigationLab, investigationModel, investigationSpeech } from './investigacoes'
 
 const cash = M
 const num = (x) => x.toLocaleString('pt-BR', { maximumFractionDigits: 2 })
 const sum = (s) => s.reduce((v, x) => v + x, 0)
 
 // Os painéis calculam o efeito da montagem. O servidor confere a solução da revisão.
-export function inventorModel(scene, r) {
+export function inventorModel(scene, r, investigating = false) {
   const m = intermediateModel(scene),
     v = m.visual
   switch (m.kind) {
@@ -32,11 +33,13 @@ export function inventorModel(scene, r) {
         const unit = v.units[i] || 'R$'
         return val === null
           ? '?'
-          : unit === 'R$'
-            ? M(val)
-            : num(val) +
-              ' ' +
-              (val === 1 ? (unit === 'meses' ? 'mês' : unit.replace(/s$/, '')) : unit)
+          : unit === 'mil'
+            ? M(val) + ' mil'
+            : unit === 'R$'
+              ? M(val)
+              : num(val) +
+                ' ' +
+                (val === 1 ? (unit === 'meses' ? 'mês' : unit.replace(/s$/, '')) : unit)
       }
       m.calc = (s) =>
         s.every((x) => x < 0)
@@ -75,14 +78,14 @@ export function inventorModel(scene, r) {
     case 'discount':
       m.calc = ([x, y]) =>
         !x
-          ? 'Início · R$ 100'
+          ? 'Início · ' + M(v.a)
           : y < 0
-            ? 'Novo preço · ' + M(v.b)
+            ? (investigating ? 'Preço atualizado · ' : 'Novo preço · ') + M(v.b)
             : M(v.b) +
-              (r ? ' + ' : ' − ') +
+              (v.reverse ? ' + ' : ' − ') +
               M((y ? v.b : v.a) / 10) +
               ' = ' +
-              M(v.b + ((r ? 1 : -1) * (y ? v.b : v.a)) / 10)
+              M(v.b + ((v.reverse ? 1 : -1) * (y ? v.b : v.a)) / 10)
       break
     case 'fraction':
       m.calc = (s) => sum(s) * v.t + ' separadas · ' + (v.a - sum(s) * v.t) + ' restantes'
@@ -120,10 +123,14 @@ export function inventorModel(scene, r) {
       m.calc = ([x]) => 'Diferença · ' + M(v.compound(x) - v.simple(x))
       break
   }
-  return m
+  return investigating ? investigationModel(m) : m
 }
 
 export function inventorSpeech(m, s) {
+  if (m.investigating) {
+    const lines = investigationSpeech(m, s)
+    if (lines) return lines
+  }
   const v = m.visual
   switch (m.kind) {
     case 'measure':
@@ -493,10 +500,15 @@ export function detail(S, m) {
       return 'Mês ' + x + ' · Simples ' + M(v.simple(x)) + ' · Compostos ' + M(v.compound(x))
     case 'payPix':
       return 'Lia · ' + M(30 - 2 * x) + ' / Loja · ' + M(2 * x) + ' / Envio · ' + M(2 * x)
+    case 'trade':
+      return (y ? 'Bola comprada' : x ? 'Pipa vendida' : 'Com a pipa') + ' · ' + m.calc(S)
+    case 'basket':
+      return m.calc(S) + (S[4] < 0 ? '' : ' · Escolha ' + (S[4] ? 'B' : 'A'))
     case 'time':
       return (
-        v.start.flatMap((t, i) => (S[i] ? [(i ? 'B' : 'A') + ' · mês ' + t] : [])).join(' / ') ||
-        'Nenhum plano marcado.'
+        v.start
+          .flatMap((t, i) => (S[i] ? [(i ? 'B' : 'A') + ' · ' + v.unit + ' ' + t] : []))
+          .join(' / ') || 'Nenhum plano marcado.'
       )
     case 'rent':
       return x + y + z + ' de 3 salas ocupadas · ' + m.calc(S)
@@ -603,8 +615,12 @@ export function inventorBoard({
         .join('')
       h = `<div class="instrument"><div class="meterTitle">${pic(v.art)}<div><small>${v.label}</small><b>${v.show(x)}</b></div></div>
  <div class="scaleRail"><div class="blocks">${ticks}</div><input type="range" aria-label="${v.label}" id="adjust" min="0" max="${v.hi}" step="1" value="${x}" aria-valuetext="${v.show(x)}"></div>${steps(0, x, v.label, v.lo, v.hi, v.show(x))}
- <div class="reading">${v.detail(x)}</div></div>`
-      c = '<div class="first">' + v.rule + '</div>' + (!demo ? miniLab(n, r, x, v, strip) : '')
+ <div class="reading">${v.detail(x).replaceAll('R$ ', 'R$&nbsp;')}</div></div>`
+      c =
+        '<div class="first">' +
+        v.rule +
+        '</div>' +
+        (!demo ? (m.investigating ? investigationLab : miniLab)(n, r, x, v, strip) : '')
       break
     }
     case 'compare': {
@@ -868,7 +884,7 @@ export function inventorBoard({
       break
     case 'fraction': {
       const ticks = S.filter(Boolean).length
-      h = `<div class="boxy collection"><strong>${a} figurinhas · 4 partes iguais</strong><div class="parts">${S.map((val, i) => btn('flip:' + i, pic(['kite', 'ball', 'car', 'bike'][i]) + '<b>' + v.t + '</b><small>25%</small>', bg(val), pr(val))).join('')}</div>${strip(ticks, 4)}<b>${ticks}/4 = ${num(ticks / 4)} = ${ticks * 25}%</b></div>`
+      h = `<div class="boxy collection"><strong>${a} figurinhas · 4 partes iguais</strong><div class="parts">${S.map((val, i) => btn('flip:' + i, pic(['kite', 'ball', 'car', 'bike'][i]) + '<b>' + v.t + '</b><small>25%</small>', bg(val), pr(val) + title(['Pipa', 'Bola', 'Carro', 'Bicicleta'][i] + ' · ' + v.t + ' figurinhas, 25%'))).join('')}</div>${strip(ticks, 4)}<b>${ticks}/4 = ${num(ticks / 4)} = ${ticks * 25}%</b></div>`
       break
     }
     case 'growth': {
@@ -877,12 +893,20 @@ export function inventorBoard({
       h = `<div class="duo bases">${panel('coin', 'Início', prev(a))}${panel('jar', 'Após 1 rodada', prev(v.prev))}</div><strong>Base para o segundo ganho</strong><div class="move">${v.opts.map((p, i) => set(0, i, cash(p))).join('')}</div>`
       c = `<div class="first">1ª rodada · ${cash(a)} + ${cash(v.gain)} = ${cash(v.prev)}${x < 0 ? '' : '<br>2ª rodada · ' + cash(v.prev) + ' + ' + cash(selected) + ' = ' + cash(v.prev + selected)}</div>`
       if (r === 1)
-        c += '<small>Bases testadas · ' + [1, 2, 4].filter((k) => y & k).length + ' de 3</small>'
+        c +=
+          '<small>Bases testadas · ' +
+          (m.investigating
+            ? v.opts
+                .filter((t, i) => y & (1 << i))
+                .map(M)
+                .join(' e ') || 'nenhuma'
+            : [1, 2, 4].filter((k) => y & k).length + ' de 3') +
+          '</small>'
       break
     }
     case 'time': {
       const span = Math.max(...v.start, v.day) + 1
-      h = `<div class="timelines"><strong>Prazo · ${v.unit} ${v.day}</strong>${v.start.map((d, i) => btn('flip:' + i, `<div><b>${i ? 'B' : 'A'} · ${v.unit} ${d}</b><small>${S[i] ? '✓ Marcado' : 'Marcar'}${n === 44 ? ' · ganho possível ' + cash([1, 4][i]) : ''}</small></div><div class="ruler"><i style="left:${(100 * d) / span}%"></i><b style="left:${(100 * v.day) / span}%"></b></div>`, bg(S[i]), pr(S[i]))).join('')}<small>Traço amarelo · prazo &nbsp; ✓ Faixa verde · acesso</small></div>`
+      h = `<div class="timelines"><strong>Prazo · ${v.unit} ${v.day}</strong>${v.start.map((d, i) => btn('flip:' + i, `<div><b>${i ? 'B' : 'A'} · ${v.unit} ${d}</b><small>${S[i] ? '✓ Marcado' : 'Marcar'}${!m.investigating && n === 44 ? ' · ganho possível ' + cash([1, 4][i]) : ''}</small></div><div class="ruler"><i style="left:${(100 * d) / span}%"></i><b style="left:${(100 * v.day) / span}%"></b></div>`, bg(S[i]), pr(S[i]))).join('')}<small>Traço amarelo · prazo &nbsp; ✓ Faixa verde · acesso</small></div>`
       break
     }
     case 'power':
@@ -901,8 +925,27 @@ export function inventorBoard({
         ' por livro</div>'
       break
 
+    case 'trade': {
+      const payment = x === 2 ? v.sale - 1 : v.sale * x,
+        bal = v.start + payment - v.p * y
+      const owned = y ? 'ball' : x ? 'wallet' : 'kite'
+      h = `<div class="store swap"><div class="awning"></div><div class="swapline"><div class="person">${pic('lia')}<b>Lia</b></div><div class="goods" id="mygoods">${pic(owned)}<b>${y ? 'Minha bola' : x ? 'Saldo de Lia' : 'Minha pipa'}</b></div><div class="goods" id="othergoods">${pic(y ? 'wallet' : 'ball')}<b>${y ? 'Pago' : cash(v.p)}</b></div><div class="person">${pic('leo')}<b>Leo</b></div></div>
+ <div class="offerline">${!x && r ? btn('set:0:2', pic('shop') + 'Vender por ' + M(v.sale - 1)) : ''}${btn('set:0:' + (x ? 0 : 1), pic('market') + (x ? 'Desfazer venda' : 'Vender por ' + M(v.sale)), x ? 'sold' : '', y ? 'disabled' : '')}${btn('set:1:' + (y ? 0 : 1), pic('ball') + (y ? 'Devolver bola' : 'Comprar por ' + M(v.p)), y ? 'sold' : '')}</div></div>
+ <div class="pocket">${pic('wallet')}${bal ? tokens(bal) : '<b>Carteira vazia</b>'}</div>`
+      c = `<div class="first">Início · ${M(v.start)}${x ? '<br>Venda da pipa · + ' + M(payment) : ''}${y ? '<br>Compra da bola · − ' + M(v.p) : ''}</div>`
+      if (!demo && !x && !r)
+        c += btn('barter', ico('ArrowRight') + ' Tentar troca direta', 'example')
+      break
+    }
+    case 'basket':
     case 'ledger':
       h = `<div class="receipts">${v.arr.map(([val, name, img], i) => btn('flip:' + i, pic(img) + '<span>' + name + '<strong>' + (val < 0 ? '−' : '+') + ' R$ ' + Math.abs(val) + '</strong></span>' + (S[i] ? ico('CircleCheck') : ico('Plus')), bg(S[i]), pr(S[i]))).join('')}</div>`
+      if (m.kind === 'basket')
+        c =
+          '<div class="first">Decisão de compra</div><div class="move">' +
+          set(4, 0, 'Loja A') +
+          set(4, 1, 'Loja B') +
+          '</div>'
       break
     case 'shop':
       h = `<div class="duo">${v.offers
@@ -943,7 +986,7 @@ export function inventorBoard({
         '</div>'
       h = panel(
         'calendar',
-        'Entrada · ' + cash(v.c),
+        v.c ? 'Entrada · ' + cash(v.c) : 'Sem entrada',
         `<div class="months">${range(Math.max(v.a, x))
           .map((i) => `<b class="${i < x ? 'checked' : ''}">${i < x ? cash(b) : '—'}</b>`)
           .join('')}</div>` +

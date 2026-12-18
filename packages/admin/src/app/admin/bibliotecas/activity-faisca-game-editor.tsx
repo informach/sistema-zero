@@ -23,7 +23,10 @@ import { EXPLORADOR_BASICO_ACTIVITIES } from '@sistemazero/core/activity-games/c
 import { EXPLORADOR_AVANCADO_ACTIVITIES } from '@sistemazero/core/activity-games/catalog-explorador-avancado'
 import { EXPLORADOR_INTERMEDIARIO_ACTIVITIES } from '@sistemazero/core/activity-games/catalog-explorador-intermediario'
 import { FAISCA_FINANCAS_BASICO_ACTIVITIES } from '@sistemazero/core/activity-games/catalog-financas'
-import { inventorCatalogue } from '@sistemazero/core/activity-games/catalog-inventor'
+import {
+  inventorCatalogue,
+  inventorIntermediateCatalogue,
+} from '@sistemazero/core/activity-games/catalog-inventor'
 import { PLANOS_FINANCEIROS } from '@sistemazero/core/activity-games/catalog-planejamento'
 import {
   VILA_JOGOS,
@@ -131,9 +134,14 @@ const ROUNDS = FAISCA_BASICO_ACTIVITIES.flatMap((activity) =>
 
 /** As rodadas da Educação financeira (chave `ef-jogo-rodada`): moedinhas, preços e escolhas. */
 
-const INVENTOR_ROUNDS = inventorCatalogue.flatMap((activity) =>
+const INVENTOR_GAMES = [...inventorCatalogue, ...inventorIntermediateCatalogue]
+const INVENTOR_ROUNDS = INVENTOR_GAMES.flatMap((activity) =>
   activity.rounds.map((round, index) => ({
-    key: 'inventor-fin-' + activity.number + '-' + index,
+    key:
+      (activity.tier ? 'inventor-fin-intermediario-' : 'inventor-fin-') +
+      activity.number +
+      '-' +
+      index,
     activity,
     index,
     round,
@@ -393,10 +401,15 @@ export function ActivityFaiscaGameEditor({ id, value, disabled, onChange }: Prop
               ))}
             </optgroup>
           ))}
-          {inventorCatalogue.map((game) => (
+          {INVENTOR_GAMES.map((game) => (
             <optgroup
               key={game.key}
-              label={'Educação financeira · Inventor · Básico · ' + game.title}
+              label={
+                'Educação financeira · Inventor · ' +
+                (game.tier ? 'Intermediário' : 'Básico') +
+                ' · ' +
+                game.title
+              }
             >
               {INVENTOR_ROUNDS.filter((o) => o.activity === game).map((o) => (
                 <option key={o.key} value={o.key}>
@@ -501,7 +514,9 @@ export function ActivityFaiscaGameEditor({ id, value, disabled, onChange }: Prop
           para mudar o catálogo em{' '}
           <code>
             {config.mechanic === 'fin_inventor'
-              ? 'core/src/activity-games/inventor-cenas.json'
+              ? config.tier
+                ? 'core/src/activity-games/inventor-intermediario-cenas.json'
+                : 'core/src/activity-games/inventor-cenas.json'
               : config.mechanic === 'fin_construtor'
                 ? config.tier
                   ? `core/src/activity-games/construtor-${config.tier}-cenas.json`

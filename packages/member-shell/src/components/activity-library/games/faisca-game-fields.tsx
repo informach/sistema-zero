@@ -76,7 +76,13 @@ export function FaiscaGameFields({
     return (
       <FinanceScreen
         key={id}
-        tier={config.mechanic === 'fin_inventor' ? 'inventor' : config.tier}
+        tier={
+          config.mechanic === 'fin_inventor'
+            ? config.tier
+              ? 'inventor-intermediario'
+              : 'inventor'
+            : config.tier
+        }
         screen="field"
         game={config.game}
         level={config.round - 1}
