@@ -10,6 +10,7 @@ const r = (p: string) => resolve(here, p).replace(/\\/g, '/')
 
 export default defineConfig({
   root: here,
+  publicDir: r('../../community-kids/public'),
   plugins: [react(), tailwindcss()],
   // WebKit retains failed modulepreloads across reloads (WebKit bug 270357).
   // Ordinary imports preserve the workshop's explicit reload recovery path.

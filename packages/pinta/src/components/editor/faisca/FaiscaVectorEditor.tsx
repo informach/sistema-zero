@@ -370,6 +370,7 @@ function Trilho({
 }
 
 const MEXER_ACOES: ReadonlyArray<{ acao: FaiscaMexerAcao; label: string }> = [
+  { acao: 'levar', label: COPY.faisca.levar },
   { acao: 'maior', label: COPY.faisca.bigger },
   { acao: 'menor', label: COPY.faisca.smaller },
   { acao: 'copiar', label: COPY.faisca.copy },
@@ -502,6 +503,7 @@ function CartaDoExplorador({
 }
 
 function CartaDeOpcoes({
+  levar,
   tool,
   cor,
   grossura,
@@ -511,6 +513,7 @@ function CartaDeOpcoes({
   onMexer,
   liberada,
 }: {
+  levar: boolean
   tool: TrilhoTool
   cor: string
   grossura: number
@@ -587,6 +590,7 @@ function CartaDeOpcoes({
             <button
               type="button"
               className="pin-faisca-ib"
+              aria-pressed={acao === 'levar' ? levar : undefined}
               aria-label={label}
               onClick={() => onMexer(acao)}
             >
@@ -991,6 +995,8 @@ function EditorDasFaixas({
   // Explorador e Construtor: a frase do momento (uma ação, uma parte, um quadro) por cima da do
   // instrumento; trocar de instrumento volta para a dele. A Faísca não usa.
   const [recado, setRecado] = useState<string | null>(null)
+  // Na Faísca, Levar espera o próximo toque no lugar do arrasto.
+  const [levar, setLevar] = useState(false)
   // Explorador: a forma escolhida na carta (entra onde a criança tocar na folha) e Cheia/Contorno.
   // Começa no Contorno (17/12/2026): a forma nasce vazia e quem enche é o Balde.
   const [forma, setForma] = useState<FaiscaForma | null>(null)
@@ -1146,6 +1152,7 @@ function EditorDasFaixas({
     const info = ferramentas.find((item) => item.id === next)
     if (!info) return
     setFaiscaTool(next)
+    setLevar(false)
     setRecado(null)
     setForma(null)
     escolher.limparPendente()
@@ -1245,7 +1252,8 @@ function EditorDasFaixas({
    * pego na captura, antes do palco, para não virar um "escolher" no vazio.
    */
   function tocarNaFolha(event: PointerEvent<HTMLDivElement>): void {
-    if (!explorador || tool !== 'formas' || !forma) return
+    const destino = band === 'faisca' && tool === 'mexer' && levar && selected.length > 0
+    if (!destino && (!explorador || tool !== 'formas' || !forma)) return
     const svg = svgRef.current
     if (!svg || !(event.target instanceof Node) || !svg.contains(event.target)) return
     event.preventDefault()
@@ -1255,12 +1263,27 @@ function EditorDasFaixas({
       rect.width > 0 ? ((event.clientX - rect.left) / rect.width) * doc.width : doc.width / 2
     const y =
       rect.height > 0 ? ((event.clientY - rect.top) / rect.height) * doc.height : doc.height / 2
+    if (destino) {
+      // Um toque leva o conjunto inteiro, sem exigir um arrasto preciso.
+      const box = boundsUnion(selected.map(shapeBounds))
+      const center = boundsCenter(box)
+      const shift = (delta: number, start: number, size: number, limit: number) =>
+        size > limit ? 0 : Math.max(-start, Math.min(Math.round(delta), limit - start - size))
+      const dx = shift(x - center.x, box.x, box.width, doc.width)
+      const dy = shift(y - center.y, box.y, box.height, doc.height)
+      if (dx || dy) updateSelected((shape) => translateShape(shape, dx, dy))
+      setLevar(false)
+      return
+    }
+    if (!forma) return
     const nova = formaDoExplorador(forma)
     const centro = boundsCenter(shapeBounds(nova))
     inserir([translateShape(nova, Math.round(x - centro.x), Math.round(y - centro.y))])
   }
 
   function mexer(acao: FaiscaMexerAcao): void {
+    if (band === 'faisca') setLevar(acao === 'levar' && !levar && selected.length > 0)
+    if (acao === 'levar') return
     if (selected.length === 0) {
       if (explorador) setRecado(COPY.explorador.escolhaPrimeiro)
       return
@@ -1645,7 +1668,10 @@ function EditorDasFaixas({
     ...(personagem ? [{ id: 'seda' as const, ligado: onion }] : []),
   ]
 
-  const fala = recado ?? falaDoInstrumento(band, tool, camadaEscolhida?.name ?? null)
+  const fala =
+    levar && selected.length > 0
+      ? COPY.faisca.destino
+      : (recado ?? falaDoInstrumento(band, tool, camadaEscolhida?.name ?? null))
   const faixaClasse = explorador
     ? ' pin-faisca--explorador'
     : construtor
@@ -1723,6 +1749,7 @@ function EditorDasFaixas({
               />
             ) : (
               <CartaDeOpcoes
+                levar={levar && selected.length > 0}
                 tool={tool}
                 cor={cor}
                 grossura={grossura}
@@ -1774,13 +1801,11 @@ function EditorDasFaixas({
               ) : null}
               {tocando ? <ExploradorTocador /> : null}
             </div>
-          ) : explorador ? (
+          ) : (
             <div className="pin-faisca-folha" onPointerDownCapture={tocarNaFolha}>
               <VectorStage layout="faisca" />
               {tocando ? <ExploradorTocador /> : null}
             </div>
-          ) : (
-            <VectorStage layout="faisca" />
           )}
           {construtor ? (
             <ConstrutorQuadros

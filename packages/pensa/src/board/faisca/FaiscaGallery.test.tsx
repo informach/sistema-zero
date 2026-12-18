@@ -110,15 +110,14 @@ describe('Faísca: Minhas ideias', () => {
     expect(onRename.mock.calls[0]).toEqual(['b', 'Robô na lua'])
   })
 
-  test('"Importar" e o fechamento abrem a cópia; o "⋯" de cima só tem a ajuda', () => {
+  test('a cópia e a ajuda ficam juntas no menu do adulto', () => {
     const { onOpenCopy } = gallery(ITEMS)
-    fireEvent.click(screen.getByRole('button', { name: 'Importar' }))
-    fireEvent.click(screen.getByRole('button', { name: 'Importar uma ideia' }))
-    expect(onOpenCopy).toHaveBeenCalledTimes(2)
-    fireEvent.click(screen.getByRole('button', { name: 'Mais coisas, para um adulto' }))
-    expect(screen.getAllByRole('menuitem').map((item) => item.textContent)).toEqual([
-      'Como o Pensa ajuda a criança',
-    ])
+    expect(screen.queryByRole('button', { name: /Importar/ })).toBeNull()
+    const menu = screen.getByRole('button', { name: 'Mais coisas, para um adulto' })
+    fireEvent.click(menu)
+    fireEvent.click(screen.getByRole('menuitem', { name: 'Importar uma ideia' }))
+    expect(onOpenCopy).toHaveBeenCalledTimes(1)
+    fireEvent.click(menu)
     fireEvent.click(screen.getByRole('menuitem', { name: 'Como o Pensa ajuda a criança' }))
     expect(screen.getByRole('dialog').textContent).toContain('O Pensa ajuda a criança')
   })

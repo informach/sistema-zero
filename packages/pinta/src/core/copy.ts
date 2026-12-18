@@ -1547,6 +1547,8 @@ export const COPY = {
       flor: 'Flor',
     },
     change: 'Mudar o desenho',
+    levar: 'Levar',
+    destino: 'Toque onde quer pôr o desenho.',
     bigger: 'Maior',
     smaller: 'Menor',
     copy: 'Copiar',

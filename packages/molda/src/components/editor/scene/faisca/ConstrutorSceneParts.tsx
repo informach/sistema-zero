@@ -5,11 +5,13 @@
  * coluna (Peça escolhida e Partes) e as cartas de Apoios, Plano, Versões e Conferir. Quem decide é
  * o `useConstrutorScene`; a casca é a `FaiscaSceneWorkshop` com `band="construtor"`.
  */
+
 import { CREATION_VERSION_LIMITS } from '@sistemazero/core/creations/named-versions'
 import type { JSX, ReactNode } from 'react'
 import { CONSTRUTOR_SCENE_COPY, deNome, meioEmMeio, oNome } from '../../../../core/faiscaSceneCopy'
 import { letraDaLinha } from '../../../../scene/casasDaMesa'
 import type { MoldaSceneDocument } from '../../../../scene/document'
+import { Acao } from './Acao'
 import {
   CONSTRUTOR_JEITOS,
   CONSTRUTOR_VIEWS,
@@ -466,29 +468,6 @@ function Medida({
         <Line d={ICON.plus} />
       </button>
     </div>
-  )
-}
-
-function Acao({
-  children,
-  onClick,
-  className,
-  label,
-}: {
-  children: ReactNode
-  onClick(): void
-  className?: string
-  label?: string
-}): JSX.Element {
-  return (
-    <button
-      type="button"
-      aria-label={label}
-      className={className ? `mld-fx-acao ${className}` : 'mld-fx-acao'}
-      onClick={onClick}
-    >
-      {children}
-    </button>
   )
 }
 

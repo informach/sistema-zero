@@ -79,10 +79,12 @@ function OptionButton({
 
 export function NewAssetDialog({
   open,
+  faisca = false,
   onClose,
   onCreated,
 }: {
   open: boolean
+  faisca?: boolean
   onClose: () => void
   onCreated: (asset: MoldaAsset) => void
 }): JSX.Element | null {
@@ -233,6 +235,36 @@ export function NewAssetDialog({
     }
   }
 
+  function kindButton(item: MoldaAssetKind) {
+    return (
+      <button
+        key={item}
+        type="button"
+        disabled={busy}
+        onClick={() => pickKind(item)}
+        aria-label={COPY.a11y.newAssetKind(COPY.kinds[item].title)}
+        className={clsx(
+          'flex min-h-11 flex-col items-center gap-2 rounded-2xl border-2 border-mld-border bg-mld-surface p-4 text-center transition hover:border-mld-accent',
+          'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-mld-accent',
+        )}
+      >
+        <span
+          aria-hidden="true"
+          className={clsx(
+            'flex size-14 items-center justify-center rounded-2xl text-3xl',
+            KIND_CHIP_CLASSES[item],
+          )}
+        >
+          {COPY.kinds[item].emoji}
+        </span>
+        <span className="mld-display text-lg text-mld-text">{COPY.kinds[item].title}</span>
+        <span className="text-sm text-mld-text-soft">
+          {faisca && item === 'model' ? 'Junte peças para montar.' : COPY.kinds[item].description}
+        </span>
+      </button>
+    )
+  }
+
   return (
     <Dialog open={open} onClose={close} title={COPY.newAsset.title} wide>
       {step !== 'kind' && (
@@ -256,32 +288,8 @@ export function NewAssetDialog({
       <h3 className="mld-display mt-1 text-lg text-mld-text">{STEP_TITLES[step]}</h3>
 
       {step === 'kind' ? (
-        <div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-          {MOLDA_ASSET_KINDS.map((item) => (
-            <button
-              key={item}
-              type="button"
-              disabled={busy}
-              onClick={() => pickKind(item)}
-              aria-label={COPY.a11y.newAssetKind(COPY.kinds[item].title)}
-              className={clsx(
-                'flex min-h-11 flex-col items-center gap-2 rounded-2xl border-2 border-mld-border bg-mld-surface p-4 text-center transition hover:border-mld-accent',
-                'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-mld-accent',
-              )}
-            >
-              <span
-                aria-hidden="true"
-                className={clsx(
-                  'flex size-14 items-center justify-center rounded-2xl text-3xl',
-                  KIND_CHIP_CLASSES[item],
-                )}
-              >
-                {COPY.kinds[item].emoji}
-              </span>
-              <span className="mld-display text-lg text-mld-text">{COPY.kinds[item].title}</span>
-              <span className="text-sm text-mld-text-soft">{COPY.kinds[item].description}</span>
-            </button>
-          ))}
+        <div className={clsx('mt-4 grid gap-3 sm:grid-cols-2', !faisca && 'lg:grid-cols-4')}>
+          {MOLDA_ASSET_KINDS.filter((item) => !faisca || item === 'model').map(kindButton)}
           <button
             type="button"
             onClick={openTemplates}
@@ -325,8 +333,13 @@ export function NewAssetDialog({
       {step === 'kind' && (
         <details className="mt-3 text-sm">
           <summary className="min-h-11 cursor-pointer py-3 font-bold">
-            Mais opções para começar
+            {faisca ? 'Mais opções com um adulto' : 'Mais opções para começar'}
           </summary>
+          {faisca ? (
+            <div className="mb-3 grid gap-3 sm:grid-cols-2">
+              {MOLDA_ASSET_KINDS.filter((item) => item !== 'model').map(kindButton)}
+            </div>
+          ) : null}
           <Button
             disabled={busy}
             onClick={() => {

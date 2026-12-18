@@ -1,0 +1,37 @@
+# Criação no Faísca · 5 a 6 anos
+
+Revisão sobre `staging` em `f99216ee`. O guia de perfis orienta a oferecer escolhas visuais, uma ação por vez, retorno perceptível e alternativas ao arrasto. A simulação usou toques no navegador, com leitura limitada ao mínimo e sem digitar nomes de projetos. A avaliação de compreensão por crianças e a mediação de um adulto ainda precisam ser observadas em uso real.
+
+## Projetos e verificações no navegador
+
+| Ferramenta | O que foi feito | Resultado observado |
+| --- | --- | --- |
+| Pensa | Escolher o sapo, desenhar o lugar e montar três ações. Desfazer, refazer, contar a história, voltar à galeria e abrir de novo. Duplicar e desfazer a exclusão da cópia. | A história restaurada manteve a ordem de pular, ganhar estrela e ficar feliz. A passagem ao Estúdio mostrou os três passos. O playground termina a passagem com um aviso. |
+| Pinta | Combinar estrela, olhos e boca. Aumentar, copiar, diminuir e trocar a ordem. Em outro desenho, usar Levar para posicionar o sol, preencher com Balde, fazer o chão, apagar e desfazer. Partir do Fantasminha e duplicar. | Os desenhos ficaram na galeria. O personagem e o fundo exportados apareceram na Cena Viva. Levar aceitou o destino por toque. |
+| Molda | Construir com peças, pintar, virar o cone, girar o telhado, subir, mover, descer, copiar, tirar, desfazer, olhar de dois lados e reabrir. Criar também a casa pronta. | A orientação do objeto e a vista da mesa mudaram separadamente. A criação reabriu. A coluna de ações e cores coube em 1024 × 768 e 1280 × 800. |
+| Cena Viva 2D | Importar a estrela e o fundo, colocar Começar e Pular, rodar, reabrir, tirar e recuperar cenário pelo +. Confirmar a retirada da estrela programada e desfazer. Rodar, parar, voltar ao começo, ampliar e entrar em tela cheia. | O jogo rodou com a imagem no Chromium e no Firefox. O cartão oferece Tirar da cena para os dois tipos. O personagem com programa exige confirmação. Desfazer restituiu a estrela e seus blocos. |
+| Cena Viva 3D | Trazer a montagem, alterar as peças no Molda, concluir e atualizar a biblioteca em uma segunda aba. | A prévia aberta trocou os bytes do GLB anterior pelos da nova exportação. |
+| Mesa vazia | Tirar a única peça de um modelo marcado como vinculado, tocar em Pronto!, desfazer e concluir de novo. | O Molda guardou a mesa vazia. Nenhum modelo vazio foi enviado. O aviso apareceu no balão com Ouvir. Desfazer restaurou a peça e a conclusão seguinte enviou o modelo. |
+
+## Como repetir as verificações de integração
+
+1. Usar os playgrounds dos quatro pacotes com `?faixa=faisca`. No Estúdio, manter o parâmetro ao recarregar o endereço do editor.
+2. Para testar dados reais entre playgrounds, usar os resultados de `listGalleryForStudio` e `exportAssetForStudio` no namespace local `playground`. Substituir os itens de demonstração nos adaptadores do Estúdio durante o teste. Para o modelo, manter o nome original do arquivo com extensão .glb e o mesmo identificador da biblioteca nas duas revisões.
+3. Na volta, associar a criação a `canResyncToStudio` e capturar a saída de `resyncToStudio`. Gravar a revisão com `savePersonalAsset` em outra aba da mesma origem do Estúdio. Conferir no jogo aberto que os bytes antigos saíram e os novos entraram. O evento de armazenamento ocorre na outra aba.
+4. Para reproduzir o erro de ponteiro sem extensão, executar os testes de `preview/__tests__/inputBridge.test.ts`. Eles simulam getters de clientX e clientY que lançam uma exceção, verificam que o último toque válido foi preservado e que o próximo toque funciona.
+
+## Verificações automatizadas
+
+As seleções abaixo somaram 1.082 testes aprovados, sem contar as repetições de arquivos individuais. O comando de tipos de cada pacote de criação passou. O Biome emitiu os mesmos 18 avisos de especificidade encontrados nas duas folhas de estilo originais.
+
+| Pacote | Escopo | Testes |
+| --- | --- | ---: |
+| Pensa | Quadro, galeria, história, modelo e quadro inicial | 63 |
+| Pinta | Editores por faixa, exportação e sincronização | 281 |
+| Molda | Oficinas por faixa, galeria, exportação e sincronização | 208 |
+| Estúdio | Cena Viva, editor Faísca, entrada, interceptadores, biblioteca e atualização de imagens | 327 |
+| Member Shell | Apresentação, passagem de ideias, rotas, permissões, aulas e integração do Pinta | 203 |
+
+## Limites da verificação
+
+A ligação entre playgrounds foi instrumentada localmente. Não houve teste de persistência remota com contas reais, publicação, passagem autenticada do Pensa ao Estúdio ou reprodução espontânea da exceção de permissão no Firefox. Os testes de interface cobrem os fluxos acima. Voz do serviço, hardware de tablet, leitores de tela e as combinações de cada bloco, ferramenta e aula ainda precisam de validação específica.

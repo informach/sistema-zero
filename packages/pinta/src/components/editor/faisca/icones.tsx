@@ -175,6 +175,7 @@ export function IconeInstrumento({ tool }: { tool: TrilhoTool }): JSX.Element {
 }
 
 const MEXER = {
+  levar: <path d="M12 2v20M2 12h20M8 6l4-4 4 4M8 18l4 4 4-4M6 8l-4 4 4 4M18 8l4 4-4 4" />,
   maior: <path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7" />,
   menor: <path d="M4 14h6v6M20 10h-6V4M14 10l7-7M10 14l-7 7" />,
   copiar: (
