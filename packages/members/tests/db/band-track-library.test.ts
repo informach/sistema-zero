@@ -1,5 +1,7 @@
 import { afterAll, beforeAll, describe, expect, test } from 'bun:test'
 import { randomUUID } from 'node:crypto'
+import { ActivityCataloguePageSchema } from '@sistemazero/core/activity-attempts'
+import { FAISCA_TRAILS } from '@sistemazero/core/activity-games/trilhas'
 import { eq } from 'drizzle-orm'
 import { DrizzleBandTrackRepository } from '../../src/infrastructure/persistence/drizzle/band-track.repository'
 import { DrizzleLearnerTrackReader } from '../../src/infrastructure/persistence/drizzle/learner-track.reader'
@@ -222,4 +224,58 @@ describe.skipIf(!accessRightsDatabaseUrl)('a biblioteca inteira na trilha (Postg
     expect([...(await reader.openedTrackChests(quem, 'kids', [u2]))]).toEqual([])
     expect((await reader.courseUnitChests(quem, 'kids', [randomUUID()])).size).toBe(0)
   })
+
+  test('Explorador só troca a edição quando a expedição está completa, antes da primeira página e na trilha', async () => {
+    const trail = FAISCA_TRAILS.find((t) => t.perfil === 'explorador' && t.level === 'basico')
+    if (!trail) throw new Error('Trilha ausente')
+    const lib = await h.libraryRepo.createLibrary(h.author, {
+      requestId: randomUUID(),
+      slug: 'matematica-explorador-basico',
+      title: 'Matemática · Explorador · Básico',
+      description: 'Biblioteca de teste',
+      curriculumFramework: 'BNCC',
+    })
+    const { revision } = await h.authoring.publishApproved(lib)
+    const kid = h.child()
+    await h.libraryRepo.changeLibraryState(h.author, {
+      requestId: randomUUID(),
+      libraryId: lib.id,
+      expectedVersion: lib.version,
+      action: 'publish',
+    })
+    await h.grantLibrary(lib.id, kid.profileId)
+    const path = `/members/activity-libraries/${lib.id}/activities`
+    const page = async () =>
+      ActivityCataloguePageSchema.parse((await h.call(h.studentHeaders(kid), 'GET', path)).body)
+    const content = await h.authoring.content()
+    for (const [i, stop] of trail.stops.entries()) {
+      if (i === trail.stops.length - 1)
+        expect((await page()).items.some((item) => item.revisionId === revision.id)).toBe(true)
+      await h.authoring.publishApproved(lib, { ...content, title: stop.title })
+    }
+    const catalog = await page()
+    expect(catalog.hasMore).toBe(false)
+    const titles = trail.stops.map((s) => s.title).sort()
+    expect(catalog.items.map((x) => x.title).sort()).toEqual(titles)
+    const tracks = new DrizzleBandTrackRepository(h.db)
+    const track = await tracks.create(
+      'kids',
+      {
+        name: 'Expedição',
+        objective: 'Resolver os jogos da expedição.',
+        areaSlug: null,
+        ageBand: null,
+        nextTrackId: null,
+        goals: [],
+        items: [{ kind: 'library', id: lib.id, challenge: false }],
+        status: 'published',
+        featured: false,
+        archived: false,
+      },
+      randomUUID(),
+      new Date(),
+    )
+    const [read] = await new DrizzleLearnerTrackReader(h.db).byIds([track.id], 'kids')
+    expect(read?.items[0]?.library?.activities.map((x) => x.title).sort()).toEqual(titles)
+  }, 60000)
 })
