@@ -36,12 +36,12 @@ function AsaPintada({ config, play, disabled, marks, onPlay, onSay }: FaiscaGame
   const columns = Array.from({ length: config.columns }, (_, index) => index)
   const rows = Array.from({ length: config.rows }, (_, index) => index)
   // No celular a asa da esquerda (só desenho) fica um pouco menor; a de tocar mantém 44px.
-  const leftCell = 'size-10 sm:size-14'
+  const leftCell = 'size-10 sm:size-14 @max-[296px]/asas:w-9'
   const cellSize = 'size-11 sm:size-14'
   const grid = { gridTemplateColumns: `repeat(${config.columns}, auto)` }
 
   return (
-    <div className="flex flex-col items-center gap-4">
+    <div className="@container/asas flex flex-col items-center gap-4">
       {config.colors.length > 1 ? (
         <fieldset className="flex items-center gap-4" disabled={disabled}>
           <legend className="sr-only">Escolher a cor</legend>
@@ -66,7 +66,7 @@ function AsaPintada({ config, play, disabled, marks, onPlay, onSay }: FaiscaGame
           ))}
         </fieldset>
       ) : null}
-      <div className="mx-auto flex w-fit max-w-full items-stretch gap-1 overflow-x-auto rounded-[2rem] bg-violet-100/70 px-1 py-5 sm:gap-3 sm:px-4">
+      <div className="mx-auto flex w-fit max-w-full items-stretch gap-1 overflow-x-auto rounded-[2rem] bg-violet-100/70 px-1 py-5 sm:gap-3 sm:px-4 @max-[296px]/asas:gap-0.5 @max-[296px]/asas:px-0">
         <div
           className="grid shrink-0 gap-0.5 rounded-2xl bg-white/70 p-0.5 sm:gap-1 sm:p-1.5"
           style={grid}
