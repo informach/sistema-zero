@@ -6,7 +6,8 @@
  * e das decisões. Este hook guarda só o que é do Visionário: a tarefa (Montar | Escala | Vistas |
  * Pintar | Animar | Testar), a escala do projeto em metros, escalar o modelo, a projeção, as cotas,
  * o pivô à vista, "Ver só a peça escolhida", o Testar (Pessoas, Custo, Coerência), os painéis
- * Proposta, Entrega e Apoios, os estudos e a dica pedida.
+ * Proposta (com os marcos), Entrega e Apoios (com o "O que eu quero aprender"), os estudos (também o
+ * das Cotas, pelo cartão da novidade) e a dica pedida.
  *
  * Cada ação no modelo = UM `run` = um desfazer; o trabalho mora no campo `visionario` do documento
  * (formato 6, `scene/visionarioFormat.ts`). As contas puras moram em `visionarioScene.ts`.
@@ -19,15 +20,23 @@ import {
   type ArquitetoReferenciaTipo,
 } from '@sistemazero/core/creations/arquiteto-work'
 import {
+  folgaDasEstimativas,
   perguntaInduz,
   resumoDosTestes,
   VISIONARIO_WORK_LIMITS,
   type VisionarioBate,
+  type VisionarioCota,
   type VisionarioEscala,
   type VisionarioLicenca,
   type VisionarioProposta,
   type VisionarioTeste,
   type VisionarioWork,
+  visionarioAjustarReal,
+  visionarioAvancarMarco,
+  visionarioNovoAprender,
+  visionarioNovoMarco,
+  visionarioRenegociarMarco,
+  visionarioSemAprender,
 } from '@sistemazero/core/creations/visionario-work'
 import { useEffect, useMemo, useState } from 'react'
 import {
@@ -110,12 +119,19 @@ const TAREFA_DO_ESTUDO: Record<VisionarioEstudoId, VisionarioTarefaId> = {
   vistas: 'vistas',
   escala: 'escala',
   pivo: 'montar',
+  // O "Experimentar num estudo" do cartão das Cotas: o Montar com as Cotas ligadas.
+  cotas: 'montar',
 }
 
 export interface VisionarioEstudo {
   id: VisionarioEstudoId
   /** A versão guardada antes do estudo (o "Voltar ao modelo" volta a ela). */
   versao: string
+  /**
+   * As cotas de antes do estudo: elas moram no trabalho do Visionário (que as versões não guardam),
+   * então o "Voltar ao modelo" as devolve no mesmo passo.
+   */
+  cotas: VisionarioCota[]
 }
 
 export function useVisionarioScene({
@@ -169,6 +185,13 @@ export function useVisionarioScene({
   const [credTipo, setCredTipo] = useState<ArquitetoReferenciaTipo>('reuso')
   const [credComo, setCredComo] = useState('')
   const [novoLimite, setNovoLimite] = useState('')
+  // Marcos (Proposta) e "O que eu quero aprender" (Apoios)
+  const [marcoNome, setMarcoNome] = useState('')
+  const [marcoEstimativa, setMarcoEstimativa] = useState(1)
+  const [renegociando, setRenegociando] = useState<string | null>(null)
+  const [novaEstimativa, setNovaEstimativa] = useState(1)
+  const [recado, setRecado] = useState('')
+  const [aprenderTexto, setAprenderTexto] = useState('')
 
   const work: VisionarioWork | undefined = document.visionario
   const escala = visionarioEscalaDe(work)
@@ -244,6 +267,9 @@ export function useVisionarioScene({
     [proposta.criterios],
   )
   const testes: readonly VisionarioTeste[] = work?.testes ?? []
+  const marcos = work?.marcos ?? []
+  const folga = useMemo(() => folgaDasEstimativas(work?.marcos ?? []), [work?.marcos])
+  const aprender = work?.aprender ?? []
   const resumo = useMemo(() => resumoDosTestes(testes), [testes])
   const induz = useMemo(
     () => (tarefaTexto.trim() ? perguntaInduz(tarefaTexto, proposta.objetivo) : []),
@@ -566,6 +592,90 @@ export function useVisionarioScene({
     }))
   }
 
+  // ----- Marcos (as contas são do núcleo, comuns ao Pinta; cada ação = um `run`) -----
+  const addMarco = () => {
+    const nome = marcoNome
+    if (!visionarioLimpar(nome)) {
+      say(copy.marcos.say.semNome)
+      return
+    }
+    if (marcos.length >= VISIONARIO_WORK_LIMITS.marcos) {
+      say(copy.marcos.say.cheios)
+      return
+    }
+    const estimativa = marcoEstimativa
+    const next = patch(
+      (w) => visionarioNovoMarco(w, nome, estimativa, visionarioNovoId('m', w.marcos ?? [])) ?? {},
+    )
+    if (!next) return
+    setMarcoNome('')
+    setMarcoEstimativa(1)
+    say(copy.marcos.say.guardado)
+  }
+  /** Começar, Terminar (o real nasce igual à estimativa) ou Reabrir. */
+  const avancarMarco = (id: string) => {
+    const next = patch((w) => visionarioAvancarMarco(w, id) ?? {})
+    const depois = next?.visionario?.marcos?.find((m) => m.id === id)
+    // O nome do marco é da pessoa: a frase vai como `own` (nunca ao Ouvir).
+    if (depois) say(copy.marcos.say.avancou(depois.nome, depois.estado), true)
+  }
+  /** O que o marco feito levou de verdade, um encontro a mais ou a menos. */
+  const ajustarReal = (id: string, passo: 1 | -1) => {
+    if (patch((w) => visionarioAjustarReal(w, id, passo) ?? {})) say(copy.marcos.say.real)
+  }
+  const abrirRenegociar = (id: string) => {
+    if (renegociando === id) {
+      setRenegociando(null)
+      return
+    }
+    const marco = marcos.find((m) => m.id === id)
+    if (!marco) return
+    setRenegociando(id)
+    setNovaEstimativa(Math.min(20, marco.estimativa + 1))
+    setRecado('')
+  }
+  /** Renegociar pede o recado para quem depende da entrega. */
+  const guardarRenegociacao = (id: string) => {
+    if (!visionarioLimpar(recado)) {
+      say(copy.marcos.say.semRecado)
+      return
+    }
+    const texto = recado
+    const estimativa = novaEstimativa
+    if (!patch((w) => visionarioRenegociarMarco(w, id, estimativa, texto) ?? {})) return
+    setRenegociando(null)
+    setRecado('')
+    say(copy.marcos.say.renegociado)
+  }
+
+  // ----- Apoios: "O que eu quero aprender" -----
+  const addAprender = () => {
+    const texto = aprenderTexto
+    const limpo = visionarioLimpar(texto)
+    if (!limpo) {
+      say(copy.proposta.say.semTexto)
+      return
+    }
+    if (aprender.some((item) => item.texto.toLowerCase() === limpo.toLowerCase())) {
+      setAprenderTexto('')
+      say(copy.apoios.say.jaAnotado)
+      return
+    }
+    if (aprender.length >= VISIONARIO_WORK_LIMITS.aprender) {
+      say(copy.apoios.say.aprenderCheio)
+      return
+    }
+    const next = patch(
+      (w) => visionarioNovoAprender(w, texto, visionarioNovoId('a', w.aprender ?? [])) ?? {},
+    )
+    if (!next) return
+    setAprenderTexto('')
+    say(copy.apoios.say.anotado)
+  }
+  const tirarAprender = (id: string) => {
+    if (patch((w) => visionarioSemAprender(w, id) ?? {})) say(copy.apoios.say.aprenderTirado)
+  }
+
   // ----- Entrega: créditos (as referências do Arquiteto), licença, o que mudei, limites -----
   const referencias = document.arquiteto?.referencias ?? []
   const licencaDe = (id: string, tipo: ArquitetoReferenciaTipo): VisionarioLicenca =>
@@ -650,8 +760,8 @@ export function useVisionarioScene({
 
   // ----- Apoios: estudos numa cópia e desafios -----
   /** Abre um estudo: o modelo de agora fica guardado numa versão e o estudo mexe à vontade. */
-  const abrirEstudo = (id: VisionarioEstudoId) => {
-    if (aula.naAula) return
+  const abrirEstudo = (id: VisionarioEstudoId): boolean => {
+    if (aula.naAula) return false
     const nome = copy.apoios.estudos[id].nome
     const versao = novoIdDeVersao()
     let cheia = false
@@ -669,29 +779,41 @@ export function useVisionarioScene({
     })
     if (cheia || !next) {
       say(copy.estudo.say.falhou)
-      return
+      return false
     }
-    setEstudo({ id, versao })
+    setEstudo({ id, versao, cotas: next.visionario?.cotas ?? [] })
     setPainel(null)
     pickTarefa(TAREFA_DO_ESTUDO[id])
     say(copy.estudo.say.aberto(nome))
+    return true
   }
   /** "Voltar ao modelo": o que mudou no estudo sai, num passo de desfazer. */
   const voltarDoEstudo = () => {
     if (!estudo) return
-    const { versao } = estudo
+    const { versao, cotas: cotasDeAntes } = estudo
     let sumiu = false
     muda((source) => {
       if (!(source.versions ?? []).some((v) => v.id === versao)) {
         sumiu = true
         return source
       }
-      return (
+      const restaurado =
         restoreSceneVersion(source, versao, { now: Date.now(), newId: novoIdDeVersao() }) ?? source
-      )
+      // As cotas do estudo saem junto (moram no trabalho, fora da versão), no MESMO passo.
+      return patchSceneVisionarioWork(restaurado, { cotas: cotasDeAntes })
     }, 'clear')
     setEstudo(null)
     say(sumiu ? copy.estudo.say.sumiu : copy.estudo.say.voltou)
+  }
+  /**
+   * "Experimentar num estudo" do cartão das Cotas: a novidade fica vista e o estudo `cotas` abre
+   * numa cópia, no Montar com as Cotas ligadas. Na aula não há estudo.
+   */
+  const experimentarCotas = () => {
+    if (aula.naAula || estudo) return
+    marcarCotasUsadas()
+    setNovidade(false)
+    if (abrirEstudo('cotas')) setCotasOn(true)
   }
   const desafio = (texto: string) => {
     if (addCriterio(texto)) say(copy.apoios.say.desafio)
@@ -761,6 +883,12 @@ export function useVisionarioScene({
     induz,
     dica,
     estudo,
+    /** Dá para abrir um estudo agora (fora da aula e sem outro aberto). */
+    podeEstudar: !aula.naAula && !estudo,
+    marcos,
+    folga,
+    renegociando,
+    aprender,
     referencias,
     licencaDe,
     nomeDe,
@@ -793,6 +921,16 @@ export function useVisionarioScene({
     setCredComo,
     novoLimite,
     setNovoLimite,
+    marcoNome,
+    setMarcoNome,
+    marcoEstimativa,
+    setMarcoEstimativa,
+    novaEstimativa,
+    setNovaEstimativa,
+    recado,
+    setRecado,
+    aprenderTexto,
+    setAprenderTexto,
     // ações
     pickTarefa,
     pickAba,
@@ -823,7 +961,15 @@ export function useVisionarioScene({
     salvarMudei,
     addLimite,
     tirarLimite,
-    abrirEstudo,
+    addMarco,
+    avancarMarco,
+    ajustarReal,
+    abrirRenegociar,
+    guardarRenegociacao,
+    addAprender,
+    tirarAprender,
+    abrirEstudo: (id: VisionarioEstudoId) => void abrirEstudo(id),
+    experimentarCotas,
     voltarDoEstudo,
     desafio,
     toggleDica: () => setDica((antes) => !antes),

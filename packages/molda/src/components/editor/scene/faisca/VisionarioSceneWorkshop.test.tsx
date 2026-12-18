@@ -2,8 +2,9 @@
  * ⭐ O Molda do Visionário (18/12/2026): a tela do canvas "Pinta e Molda para o Visionário" com o
  * probe do palco (sem WebGL). Portão (ligado e desligado), as seis tarefas, os números em metros, a
  * escala do projeto e o escalar aplicado num desfazer, as vistas, as cotas e o pivô no guia, "Ver só
- * a peça escolhida", Pessoas com consentimento e registro, Custo, Coerência, a Proposta, a Entrega,
- * a dica pedida e a aula com a Proposta da parte e Pessoas a pedido.
+ * a peça escolhida", Pessoas com consentimento e registro, Custo, Coerência, a Proposta (com os
+ * marcos), a Entrega, os Apoios (com o "O que eu quero aprender" e o "Como fazer" do host), o estudo
+ * das Cotas, a dica pedida e a aula com a Proposta da parte e Pessoas a pedido.
  */
 import { afterEach, beforeEach, describe, expect, test } from 'bun:test'
 import {
@@ -17,6 +18,7 @@ import type { LessonBriefView } from '@sistemazero/core/learning/lesson-brief'
 import { CreatorPresentationProvider } from '@sistemazero/ui/creator-presentation'
 import { act, fireEvent, render, screen, waitFor, within } from '@testing-library/react'
 import { VISIONARIO_SCENE_COPY } from '../../../../core/faiscaSceneCopy'
+import type { MoldaHostChrome } from '../../../../core/hostChrome'
 import { structuredBytes } from '../../../../core/structuredBytes'
 import type { ExportForStudioResult } from '../../../../export/studioLibrary'
 import { patchSceneArquitetoWork } from '../../../../scene/arquitetoFormat'
@@ -31,6 +33,7 @@ import { createScenePersistence } from '../../../../state/scenePersistence'
 import { nativeDatabase } from '../../../../testing/nativeDatabase'
 import { sceneViewportProbe } from '../../../../testing/sceneViewportProbe'
 import type { MoldaPlatformListen } from '../../../appContext'
+import { MoldaHostChromeProvider } from '../../../hostChrome'
 import { MoldaToolAccessProvider } from '../../../toolAccess'
 import { SceneWorkshopHost } from '../SceneWorkshopHost'
 import { arquitetoBounds } from './arquitetoScene'
@@ -86,11 +89,13 @@ function mount({
   aula,
   proposta,
   listen,
+  chrome = null,
 }: {
   asset?: MoldaSceneDocument
   aula?: boolean
   proposta?: LessonBriefView
   listen?: MoldaPlatformListen
+  chrome?: MoldaHostChrome | null
 } = {}) {
   const editor = createDocumentEditorStore({
     asset,
@@ -110,15 +115,17 @@ function mount({
   )
   const view = render(
     <CreatorPresentationProvider value={creatorPedagogicalPresentation('molda', 'visionario')}>
-      {aula ? (
-        <MoldaToolAccessProvider access={undefined}>
-          <MoldaFaixaNaAulaProvider aoTerminar={async () => true} proposta={proposta}>
-            {oficina}
-          </MoldaFaixaNaAulaProvider>
-        </MoldaToolAccessProvider>
-      ) : (
-        oficina
-      )}
+      <MoldaHostChromeProvider value={chrome}>
+        {aula ? (
+          <MoldaToolAccessProvider access={undefined}>
+            <MoldaFaixaNaAulaProvider aoTerminar={async () => true} proposta={proposta}>
+              {oficina}
+            </MoldaFaixaNaAulaProvider>
+          </MoldaToolAccessProvider>
+        ) : (
+          oficina
+        )}
+      </MoldaHostChromeProvider>
     </CreatorPresentationProvider>,
   )
   return {
@@ -324,6 +331,40 @@ describe('Molda do Visionário: a tela', () => {
       // Fora da tarefa das medidas, as cotas saem do palco (o documento guarda).
       tarefa(c.tarefas.pintar)
       expect(guia(f)?.cotas).toBeNull()
+    } finally {
+      f.close()
+    }
+  })
+})
+
+describe('Molda do Visionário: o estudo das Cotas', () => {
+  test('"Experimentar num estudo" abre o estudo das Cotas e o "Voltar ao modelo" tira as cotas dele', async () => {
+    const f = mount()
+    try {
+      await pronto(f)
+      escolher(f, 'porta')
+      fireEvent.keyDown(document.querySelector('[data-mld-visionario]')!, { key: 'k' })
+      const carta = screen.getByRole('region', { name: c.cotas.nome })
+      fireEvent.click(within(carta).getByRole('button', { name: c.cotas.experimentar }))
+      // O estudo abriu numa cópia, no Montar com as Cotas ligadas; a novidade ficou vista.
+      expect(screen.getByText(c.estudo.faixa(c.apoios.estudos.cotas.nome))).toBeTruthy()
+      expect(doc(f.editor).versions?.map((v) => v.name)).toEqual([
+        c.estudo.nomeVersao(c.apoios.estudos.cotas.nome),
+      ])
+      expect(screen.queryByRole('region', { name: c.cotas.nome })).toBeNull()
+      expect(screen.queryByText(c.cotas.nova)).toBeNull()
+      expect(globalThis.localStorage?.getItem('sz:molda:visionario:usadas')).toContain('cotas')
+      expect(
+        tarefas().getByRole('button', { name: c.tarefas.montar }).getAttribute('aria-pressed'),
+      ).toBe('true')
+      fireEvent.click(button(c.cotas.cotar.x))
+      expect(doc(f.editor).visionario?.cotas).toHaveLength(1)
+      // Voltar: a cota do estudo sai junto, num passo só.
+      fireEvent.click(button(c.estudo.voltar))
+      expect(doc(f.editor).visionario?.cotas).toBeUndefined()
+      expect(screen.queryByText(c.estudo.faixa(c.apoios.estudos.cotas.nome))).toBeNull()
+      expect(rodape()).toBe(c.estudo.say.voltou)
+      expect(undoCount(f.editor)).toBe(3)
     } finally {
       f.close()
     }
@@ -560,6 +601,137 @@ describe('Molda do Visionário: painéis, dica e aula', () => {
     }
   })
 
+  test('Proposta: marcos com Começar/Terminar, o real ±1 e Renegociar com recado, cada um num desfazer', async () => {
+    const ouvidos: string[] = []
+    const listen: MoldaPlatformListen = ({ textos }) => {
+      ouvidos.push(...textos)
+      return null
+    }
+    const f = mount({ listen })
+    const m = c.marcos
+    const marcos = () => doc(f.editor).visionario?.marcos ?? []
+    try {
+      await pronto(f)
+      fireEvent.click(button('Proposta'))
+      const bloco = () => within(screen.getByRole('region', { name: m.titulo }))
+      expect(bloco().getByText(m.vazio)).toBeTruthy()
+      expect(bloco().getByText(m.estimativas(null))).toBeTruthy()
+      // Sem nome, nada muda.
+      fireEvent.click(bloco().getByRole('button', { name: m.guardar }))
+      expect(rodape()).toBe(m.say.semNome)
+      fireEvent.change(bloco().getByRole('textbox', { name: m.nome }), {
+        target: { value: 'Portão testado' },
+      })
+      fireEvent.click(bloco().getByRole('button', { name: m.guardar }))
+      expect(marcos()).toEqual([
+        {
+          id: 'm1',
+          nome: 'Portão testado',
+          estimativa: 1,
+          real: null,
+          estado: 'afazer',
+          recado: '',
+        },
+      ])
+      fireEvent.click(bloco().getByRole('button', { name: m.de('Começar', 'Portão testado') }))
+      expect(marcos()[0]?.estado).toBe('fazendo')
+      fireEvent.click(bloco().getByRole('button', { name: m.de('Terminar', 'Portão testado') }))
+      expect(marcos()[0]).toMatchObject({ estado: 'feito', real: 1 })
+      fireEvent.click(bloco().getByRole('button', { name: m.de(m.levouMais, 'Portão testado') }))
+      expect(marcos()[0]?.real).toBe(2)
+      expect(bloco().getByText(m.conta(1, 2, 'feito'))).toBeTruthy()
+      expect(bloco().getByText(m.estimativas(1))).toBeTruthy()
+      // Renegociar o segundo: o recado é obrigatório.
+      fireEvent.change(bloco().getByRole('textbox', { name: m.nome }), {
+        target: { value: 'Arte da torre' },
+      })
+      fireEvent.change(bloco().getByRole('spinbutton', { name: m.estimativa }), {
+        target: { value: '2' },
+      })
+      fireEvent.click(bloco().getByRole('button', { name: m.guardar }))
+      expect(marcos()[1]).toMatchObject({ id: 'm2', estimativa: 2 })
+      fireEvent.click(bloco().getByRole('button', { name: m.de(m.renegociar, 'Arte da torre') }))
+      fireEvent.click(bloco().getByRole('button', { name: m.guardarRenegociacao }))
+      expect(rodape()).toBe(m.say.semRecado)
+      expect(marcos()[1]?.recado).toBe('')
+      expect(
+        (bloco().getByRole('spinbutton', { name: m.novaEstimativa }) as HTMLInputElement).value,
+      ).toBe('3')
+      fireEvent.change(bloco().getByRole('textbox', { name: m.recado }), {
+        target: { value: 'chega no dia 22' },
+      })
+      fireEvent.click(bloco().getByRole('button', { name: m.guardarRenegociacao }))
+      expect(marcos()[1]).toMatchObject({ estimativa: 3, recado: 'chega no dia 22' })
+      expect(bloco().getByText('chega no dia 22')).toBeTruthy()
+      expect(rodape()).toBe(m.say.renegociado)
+      // Novo, Começar, Terminar, +1, novo e renegociar: seis passos de desfazer.
+      expect(undoCount(f.editor)).toBe(6)
+      // O nome do marco e o recado são da pessoa: nunca vão ao Ouvir.
+      expect(ouvidos.some((t) => t.includes('Portão testado') || t.includes('dia 22'))).toBe(false)
+    } finally {
+      f.close()
+    }
+  })
+
+  test('Apoios: "O que eu quero aprender" num desfazer; sem host não há "Como fazer"', async () => {
+    const f = mount()
+    const a = c.apoios
+    try {
+      await pronto(f)
+      fireEvent.click(button('Apoios'))
+      const bloco = () => within(screen.getByRole('region', { name: a.aprender }))
+      expect(bloco().getByText(a.aprenderVazio)).toBeTruthy()
+      fireEvent.change(bloco().getByRole('textbox', { name: a.aprender }), {
+        target: { value: '  girar a porta  pela dobradiça ' },
+      })
+      fireEvent.click(bloco().getByRole('button', { name: a.anotar }))
+      expect(doc(f.editor).visionario?.aprender).toEqual([
+        { id: 'a1', texto: 'girar a porta pela dobradiça' },
+      ])
+      expect(rodape()).toBe(a.say.anotado)
+      // Repetida (maiúsculas não contam): nada muda.
+      fireEvent.change(bloco().getByRole('textbox', { name: a.aprender }), {
+        target: { value: 'Girar a porta pela dobradiça' },
+      })
+      fireEvent.click(bloco().getByRole('button', { name: a.anotar }))
+      expect(doc(f.editor).visionario?.aprender).toHaveLength(1)
+      expect(bloco().queryByRole('link')).toBeNull()
+      fireEvent.click(
+        bloco().getByRole('button', { name: a.tirarAprender('girar a porta pela dobradiça') }),
+      )
+      expect(doc(f.editor).visionario).toBeUndefined()
+      expect(undoCount(f.editor)).toBe(2)
+    } finally {
+      f.close()
+    }
+  })
+
+  test('Apoios: com o host, o "Como fazer" ao lado de cada coisa para aprender navega pelo host', async () => {
+    const navegou: string[] = []
+    const chrome: MoldaHostChrome = {
+      askHelp: { href: '/como-fazer', label: 'Como fazer', onNavigate: () => navegou.push('x') },
+      menu: null,
+      status: null,
+      back: null,
+      account: null,
+    }
+    const asset = patchSceneVisionarioWork(portao(), {
+      aprender: [{ id: 'a1', texto: 'Luz e sombra' }],
+    })
+    const f = mount({ asset, chrome })
+    try {
+      await pronto(f)
+      fireEvent.click(button('Apoios'))
+      const bloco = within(screen.getByRole('region', { name: c.apoios.aprender }))
+      const link = bloco.getByRole('link', { name: 'Como fazer' })
+      expect(link.getAttribute('href')).toBe('/como-fazer')
+      fireEvent.click(link)
+      expect(navegou).toEqual(['x'])
+    } finally {
+      f.close()
+    }
+  })
+
   test('a dica só quando pedida; o nome da peça nunca vai ao Ouvir da plataforma', async () => {
     const ouvidos: string[] = []
     const listen: MoldaPlatformListen = ({ textos }) => {
@@ -618,6 +790,14 @@ describe('Molda do Visionário: painéis, dica e aula', () => {
       // Na aula não há estudo nem "Usar no jogo".
       fireEvent.click(button('Apoios'))
       expect(screen.queryByRole('region', { name: c.apoios.comecar })).toBeNull()
+      // Marcos e "O que eu quero aprender" seguem na aula (são do trabalho da pessoa).
+      expect(screen.getByRole('region', { name: c.apoios.aprender })).toBeTruthy()
+      fireEvent.click(button('Proposta'))
+      expect(screen.getByRole('region', { name: c.marcos.titulo })).toBeTruthy()
+      // A carta das Cotas sem o "Experimentar num estudo".
+      fireEvent.keyDown(document.querySelector('[data-mld-visionario]')!, { key: 'k' })
+      const carta = screen.getByRole('region', { name: c.cotas.nome })
+      expect(within(carta).queryByRole('button', { name: c.cotas.experimentar })).toBeNull()
     } finally {
       f.close()
     }

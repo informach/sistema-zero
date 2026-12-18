@@ -23,6 +23,14 @@
   pergunta repete, sem acento; curtas e comuns não contam), `resumoDosTestes` (a pergunta que
   induz fica fora da conta), `folgaDasEstimativas` (média de real menos estimado nos marcos
   feitos), `metrosDe` e `crescerPor` (comprimento ×k, área ×k², volume ×k³).
+- Marcos e "O que eu quero aprender" (comuns ao Pinta e ao Molda): `visionarioNovoMarco(work, nome,
+  estimativa, id)`, `visionarioAvancarMarco(work, id)` (a fazer → fazendo → feito com o real = a
+  estimativa → a fazer sem real), `visionarioAjustarReal(work, id, ±1)` (só no feito),
+  `visionarioRenegociarMarco(work, id, estimativa, recado)` (recado obrigatório),
+  `visionarioNovoAprender(work, texto, id)` (sem repetir, sem diferença de maiúsculas) e
+  `visionarioSemAprender(work, id)`. Devolvem o PEDAÇO novo (`{marcos}`/`{aprender}`) ou `null` ao
+  recusar (vazio, teto, id inválido ou usado, item que não existe); encontros por
+  `visionarioEncontros` (1 a 20). O id vem de quem chama (o Pinta sorteia, o Molda numera).
 - `learning/lesson-brief.ts` (subpath `@sistemazero/core/learning/lesson-brief`, também no barril
   `learning`): a Proposta da parte, `brief?` nos blocos do Pinta e do Molda (`publico` até 120,
   `criterios` até 6 sem repetir, `pedirTeste: true`); o objetivo é o título da parte.

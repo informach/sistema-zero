@@ -53,7 +53,12 @@ partes que o Visionário reusa (`ArquitetoReferencial` com `valores`/`rotulo`/`n
   (`visionario.cotas {id, peca, eixo}`, sem repetir, teto 16), tirar. Desenho: camada nova do
   `SceneReferenceGuide` (`cotas: {from, to, rotulo}[]`, linha com duas pontas por cima de tudo) e os
   rótulos em HTML (`SceneCotaLabels`, `.mld-cotas`, no mesmo quadro do render, como as casas da
-  mesa). Fora do toque, da foto e do .glb. Só em Montar, Escala e Vistas.
+  mesa). Fora do toque, da foto e do .glb. Só em Montar, Escala e Vistas. "Experimentar num estudo"
+  no cartão da novidade (fora da aula e sem outro estudo aberto, `vis.podeEstudar`) marca a novidade
+  como vista e abre o estudo `cotas` (`VisionarioEstudoId`, `TAREFA_DO_ESTUDO.cotas = 'montar'`) com
+  as Cotas ligadas, pelo mesmo `abrirEstudo`. ⚠️ As cotas moram no trabalho, que as versões não
+  guardam: o estudo anota as de antes (`VisionarioEstudo.cotas`) e o "Voltar ao modelo" (de qualquer
+  estudo) as devolve no MESMO `run` do `restoreSceneVersion`.
 - **Testar:** Pessoas (tarefa para a pessoa; "topou ajudar" e "pode parar" só na sessão, zerados a
   cada registro e NUNCA gravados; registro com rótulo ≤ 40, o que fez, Achou | Em parte | Outra coisa,
   barreira e critério; `perguntaInduz` contra o objetivo da Proposta marca `induz` e fica fora do
@@ -73,13 +78,20 @@ partes que o Visionário reusa (`ArquitetoReferencial` com `valores`/`rotulo`/`n
   apontavam para ele). O teto é o menor dos dois (12). Os da parte da aula (`parte-N`) também viram
   critério do Arquiteto na primeira gravação, para poderem ser votados (continuam só para ler).
 - **Painéis** (um por vez, Esc): Proposta (objetivo e público guardados no blur, critérios `meu`,
-  primeira versão e fora dela), Decisões (o do Arquiteto, com as Alternativas), Versões (o do
+  primeira versão e fora dela, Marcos como no Pinta: nome e estimativa, Começar/Terminar/Reabrir, o
+  real ±1 no feito, Renegociar com recado obrigatório e a nota de `folgaDasEstimativas`), Decisões (o do Arquiteto, com as Alternativas), Versões (o do
   Inventor), Entrega (ficha com "1 bloco = X m" e triângulos, créditos = `arquiteto.referencias` com
   os nomes Feito por mim | Referência | Contribuição | Sugestão de IA, licença em
   `visionario.licencas` e "como entrou e o que mudei" em `visionario.mudei` no MESMO `run` da
   referência; limites; downloads; Usar no jogo) e Apoios (Começar por aqui = estudo numa cópia:
   `saveSceneVersion` "Antes do estudo X" e "Voltar ao modelo" = `restoreSceneVersion`; Aprofundar =
-  critério novo na Proposta; as chaves do Inventor).
+  critério novo na Proposta; "O que eu quero aprender" com lista, campo e tirar, e o "Como fazer" do
+  `askHelp` do host (`useMoldaHostChrome`, clique simples pelo `onNavigate`; sem host, some); as
+  chaves do Inventor). ⭐ Marcos e aprender usam as contas do núcleo (`visionarioNovoMarco`,
+  `visionarioAvancarMarco`, `visionarioAjustarReal`, `visionarioRenegociarMarco`,
+  `visionarioNovoAprender`, `visionarioSemAprender`, comuns ao Pinta) com ids numerados
+  (`visionarioNovoId('m'|'a')`), gravadas pelo `patch` do hook: cada ação = um `run`. Valem também
+  na aula. O nome do marco vai ao rodapé como frase `own` (nunca ao Ouvir).
 - **Rodapé:** a linha de estado e o Ouvir (frase `own` → a frase fixa da tarefa), "Pedir uma dica"
   (o Zappy e a dica da tarefa só quando pedidos), atalhos com o K.
 - **Na aula:** `useMoldaFaixaPode` como as outras cascas (Pintar sem cor e Animar sem
@@ -92,15 +104,16 @@ partes que o Visionário reusa (`ArquitetoReferencial` com `valores`/`rotulo`/`n
 - **CSS:** bloco "O MOLDA DO VISIONÁRIO" no fim do `molda.css` (toque 44, raio 12, contorno 1, degrau
   2, ladrilho 28; #A3271F só no "nova nesta faixa" e nas cotas). Classes `.mld-vis-*`.
 - **Fora (ainda):** o Corte (plano de recorte no motor), lote próprio; as outras peças claras e
-  tocáveis no "Ver só a peça escolhida" (raio-X por peça); os marcos da Proposta (só no Pinta) e "O
-  que eu quero aprender".
+  tocáveis no "Ver só a peça escolhida" (raio-X por peça).
 - **Testes:** `faisca/visionarioScene.test.ts` (puro: metros, escala, crescer, pivô, cotas, custo,
   metas, vistas, Proposta da parte, um critério só nas duas listas), `faisca/VisionarioSceneWorkshop.test.tsx` (gate ligado/desligado
   e na aula, tarefas, metros, isolamento no probe, escala e escalar num desfazer, vistas, cotas e
   pivô no guia, Pessoas com consentimento e pergunta que induz, Custo com meta e peso, Coerência,
   Proposta com o critério no Arquiteto, voto nas Alternativas e o "Outro critério" das Decisões na
-  Proposta, Entrega, dica pedida sem texto da pessoa no Ouvir, aula com a Proposta da parte (também
-  no Arquiteto) e Pessoas a pedido; a Cônica no probe), `viewport/SceneReferenceGuide.test.ts` (pivô e cotas) e
+  Proposta, marcos (novo, avançar, real, renegociar: um desfazer cada), aprender com e sem o
+  `askHelp`, o estudo das Cotas (abre e volta sem as cotas dele), Entrega, dica pedida sem texto da
+  pessoa no Ouvir, aula com a Proposta da parte (também no Arquiteto), Pessoas a pedido e sem o
+  estudo das Cotas; a Cônica no probe), `viewport/SceneReferenceGuide.test.ts` (pivô e cotas) e
   `viewport/SceneViewport.turntable.test.ts` (a Cônica: perspectiva na diagonal, enquadramento,
   toque pela câmera ativa, vistas retas ortográficas). O `sceneViewportProbe` registra
   `isolation` e `projection`.

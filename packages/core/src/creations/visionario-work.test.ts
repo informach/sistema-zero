@@ -15,6 +15,13 @@ import {
   type VisionarioMarco,
   type VisionarioTeste,
   type VisionarioWork,
+  visionarioAjustarReal,
+  visionarioAvancarMarco,
+  visionarioEncontros,
+  visionarioNovoAprender,
+  visionarioNovoMarco,
+  visionarioRenegociarMarco,
+  visionarioSemAprender,
   withoutVisionarioWork,
 } from './visionario-work'
 
@@ -442,5 +449,110 @@ describe('as contas comuns', () => {
     expect(metrosDe(5, 0.8)).toBeCloseTo(4)
     expect(crescerPor(2)).toEqual({ comprimento: 2, area: 4, volume: 8 })
     expect(crescerPor(1.5)).toEqual({ comprimento: 1.5, area: 2.25, volume: 3.375 })
+  })
+})
+
+describe('marcos e "O que eu quero aprender" (comuns ao Pinta e ao Molda)', () => {
+  test('marco novo: nome aparado, estimativa presa de 1 a 20, a fazer; recusa vazio, teto e id', () => {
+    expect(visionarioNovoMarco({}, '  Protótipo \n testado ', 0, 'm1')).toEqual({
+      marcos: [
+        {
+          id: 'm1',
+          nome: 'Protótipo testado',
+          estimativa: 1,
+          real: null,
+          estado: 'afazer',
+          recado: '',
+        },
+      ],
+    })
+    expect(visionarioNovoMarco({}, 'Arte', 33.4, 'm1')?.marcos?.[0]?.estimativa).toBe(20)
+    expect(visionarioNovoMarco({}, 'Arte', 2.6, 'm1')?.marcos?.[0]?.estimativa).toBe(3)
+    expect(visionarioNovoMarco({}, '   ', 2, 'm1')).toBeNull()
+    expect(visionarioNovoMarco({}, 'Arte', 2, 'id inválido')).toBeNull()
+    const um: VisionarioWork = { marcos: [marco({ id: 'm1' })] }
+    expect(visionarioNovoMarco(um, 'Arte', 2, 'm1')).toBeNull()
+    expect(visionarioNovoMarco(um, 'Arte', 2, 'm2')?.marcos?.map((m) => m.id)).toEqual(['m1', 'm2'])
+    const cheio: VisionarioWork = {
+      marcos: Array.from({ length: VISIONARIO_WORK_LIMITS.marcos }, (_, i) =>
+        marco({ id: `m${i}` }),
+      ),
+    }
+    expect(visionarioNovoMarco(cheio, 'Mais um', 2, 'mx')).toBeNull()
+    const longo = visionarioNovoMarco({}, 'x'.repeat(200), 2, 'm1')
+    expect(longo?.marcos?.[0]?.nome).toHaveLength(VISIONARIO_WORK_LIMITS.nome)
+    expect(visionarioEncontros(-3)).toBe(1)
+  })
+
+  test('avançar: a fazer → fazendo → feito com o real = estimativa → a fazer sem real', () => {
+    const work: VisionarioWork = {
+      marcos: [marco({ id: 'm1', estimativa: 3 }), marco({ id: 'm2' })],
+    }
+    const fazendo = visionarioAvancarMarco(work, 'm1')
+    expect(fazendo?.marcos?.[0]).toMatchObject({ estado: 'fazendo', real: null })
+    const feito = visionarioAvancarMarco({ ...work, ...fazendo }, 'm1')
+    expect(feito?.marcos?.[0]).toMatchObject({ estado: 'feito', real: 3 })
+    expect(feito?.marcos?.[1]).toEqual(marco({ id: 'm2' }))
+    const reaberto = visionarioAvancarMarco({ ...work, ...feito }, 'm1')
+    expect(reaberto?.marcos?.[0]).toMatchObject({ estado: 'afazer', real: null })
+    expect(visionarioAvancarMarco(work, 'nao-existe')).toBeNull()
+    // O original não muda.
+    expect(work.marcos?.[0]?.estado).toBe('afazer')
+  })
+
+  test('o real ±1 só no marco feito, preso entre 1 e 20', () => {
+    const feito: VisionarioWork = {
+      marcos: [marco({ id: 'm1', estado: 'feito', estimativa: 2, real: 2 })],
+    }
+    expect(visionarioAjustarReal(feito, 'm1', 1)?.marcos?.[0]?.real).toBe(3)
+    expect(visionarioAjustarReal(feito, 'm1', -1)?.marcos?.[0]?.real).toBe(1)
+    const noChao: VisionarioWork = { marcos: [marco({ id: 'm1', estado: 'feito', real: 1 })] }
+    expect(visionarioAjustarReal(noChao, 'm1', -1)?.marcos?.[0]?.real).toBe(1)
+    const noTeto: VisionarioWork = { marcos: [marco({ id: 'm1', estado: 'feito', real: 20 })] }
+    expect(visionarioAjustarReal(noTeto, 'm1', 1)?.marcos?.[0]?.real).toBe(20)
+    // Sem real anotado, parte da estimativa.
+    const semReal: VisionarioWork = {
+      marcos: [marco({ id: 'm1', estado: 'feito', estimativa: 4 })],
+    }
+    expect(visionarioAjustarReal(semReal, 'm1', 1)?.marcos?.[0]?.real).toBe(5)
+    expect(
+      visionarioAjustarReal({ marcos: [marco({ id: 'm1', estado: 'fazendo' })] }, 'm1', 1),
+    ).toBeNull()
+    expect(visionarioAjustarReal(feito, 'outro', 1)).toBeNull()
+  })
+
+  test('renegociar pede recado; troca a estimativa (presa) e guarda o recado aparado', () => {
+    const work: VisionarioWork = { marcos: [marco({ id: 'm1', estimativa: 2, estado: 'fazendo' })] }
+    expect(visionarioRenegociarMarco(work, 'm1', 3, '   ')).toBeNull()
+    expect(visionarioRenegociarMarco(work, 'outro', 3, 'chega dia 22')).toBeNull()
+    expect(visionarioRenegociarMarco(work, 'm1', 40, '  chega no\tdia 22 ')?.marcos?.[0]).toEqual(
+      marco({ id: 'm1', estimativa: 20, estado: 'fazendo', recado: 'chega no dia 22' }),
+    )
+  })
+
+  test('aprender: aparado, sem repetir (maiúsculas não contam), no teto; tirar', () => {
+    const um = visionarioNovoAprender({}, '  curvas com a  Caneta ', 'a1')
+    expect(um).toEqual({ aprender: [{ id: 'a1', texto: 'curvas com a Caneta' }] })
+    const work: VisionarioWork = { ...um }
+    expect(visionarioNovoAprender(work, 'CURVAS COM A CANETA', 'a2')).toBeNull()
+    expect(visionarioNovoAprender(work, '  ', 'a2')).toBeNull()
+    expect(visionarioNovoAprender(work, 'Sombras', 'a1')).toBeNull()
+    expect(visionarioNovoAprender(work, 'Sombras', 'a2')?.aprender?.map((a) => a.texto)).toEqual([
+      'curvas com a Caneta',
+      'Sombras',
+    ])
+    const cheio: VisionarioWork = {
+      aprender: Array.from({ length: VISIONARIO_WORK_LIMITS.aprender }, (_, i) => ({
+        id: `a${i}`,
+        texto: `coisa ${i}`,
+      })),
+    }
+    expect(visionarioNovoAprender(cheio, 'mais uma', 'ax')).toBeNull()
+    expect(visionarioSemAprender(work, 'a1')).toEqual({ aprender: [] })
+    expect(visionarioSemAprender(work, 'nao-existe')).toBeNull()
+    // O pedaço passa pelo saneador como está.
+    expect(sanitizeVisionarioWork(visionarioNovoAprender({}, 'Luz', 'a1'))).toEqual({
+      aprender: [{ id: 'a1', texto: 'Luz' }],
+    })
   })
 })

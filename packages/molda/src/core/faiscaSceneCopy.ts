@@ -1684,10 +1684,13 @@ export type VisionarioTarefaId = 'montar' | 'escala' | 'vistas' | 'pintar' | 'an
 export type VisionarioTestarId = 'pessoas' | 'custo' | 'coerencia'
 export type VisionarioPainelId = 'proposta' | 'entrega' | 'apoios'
 export type VisionarioProjecaoId = 'iso' | 'conica'
-export type VisionarioEstudoId = 'mover' | 'vistas' | 'escala' | 'pivo'
+export type VisionarioEstudoId = 'mover' | 'vistas' | 'escala' | 'pivo' | 'cotas'
 export type VisionarioVistaCartaoId = 'iso' | 'conica' | 'frente' | 'lado' | 'cima'
 
 const eixoNome = { x: 'largura', y: 'altura', z: 'fundo' } as const
+const encontros = (n: number) => (n === 1 ? '1 encontro' : `${n} encontros`)
+type MarcoEstado = 'afazer' | 'fazendo' | 'feito'
+const marcoEstado = { afazer: 'a fazer', fazendo: 'fazendo', feito: 'feito' } as const
 
 export const VISIONARIO_SCENE_COPY = {
   tarefas: {
@@ -1762,6 +1765,7 @@ export const VISIONARIO_SCENE_COPY = {
     oQueFaz: 'O que faz',
     quandoUsar: 'Quando usar',
     usar: 'Usar no modelo',
+    experimentar: 'Experimentar num estudo',
     rotulo: 'Cotas no modelo',
     cotar: { x: 'Cotar a largura', y: 'Cotar a altura', z: 'Cotar o fundo' },
     item: (peca: string, eixo: 'x' | 'y' | 'z', m: string) => `${peca}, ${eixoNome[eixo]}: ${m}`,
@@ -1956,6 +1960,50 @@ export const VISIONARIO_SCENE_COPY = {
       cheia: 'Chegou ao máximo da Proposta.',
     },
   },
+  marcos: {
+    titulo: 'Marcos',
+    vazio: 'Nenhum marco ainda. Um marco é um ponto do caminho, estimado em encontros.',
+    estado: marcoEstado,
+    conta: (estimativa: number, real: number | null, estado: MarcoEstado) =>
+      estado === 'feito' && real !== null
+        ? `estimei ${encontros(estimativa)}, levou ${real}`
+        : `estimei ${encontros(estimativa)}`,
+    avancar: (estado: MarcoEstado) =>
+      estado === 'afazer' ? 'Começar' : estado === 'fazendo' ? 'Terminar' : 'Reabrir',
+    de: (acao: string, nome: string) => `${acao}: ${nome}`,
+    levouMais: 'Levou mais um encontro',
+    levouMenos: 'Levou menos um encontro',
+    novo: 'Novo marco',
+    nome: 'Nome do marco',
+    nomeDica: 'Ex.: portão testado com a Guardiã',
+    estimativa: 'Encontros estimados',
+    guardar: 'Pôr o marco',
+    recadoRotulo: 'Recado:',
+    renegociar: 'Renegociar',
+    renegociarNota:
+      'Renegociar não é falhar: a tela mostra o que muda e pede um recado curto para quem depende da entrega.',
+    novaEstimativa: 'Nova estimativa',
+    recado: 'Recado para quem depende da entrega',
+    recadoDica: 'Ex.: chega no dia 22, com a porta mais larga',
+    guardarRenegociacao: 'Guardar a renegociação',
+    estimativas: (folga: number | null) =>
+      folga === null
+        ? 'Quando um marco terminar, a tela compara o que você estimou com o que levou.'
+        : folga > 0
+          ? `Suas estimativas: os marcos levaram em média ${String(folga).replace('.', ',')} encontro(s) a mais que o previsto. Na próxima parte parecida, vale estimar um pouco a mais do que parece.`
+          : folga < 0
+            ? `Suas estimativas: os marcos levaram em média ${String(-folga).replace('.', ',')} encontro(s) a menos que o previsto.`
+            : 'Suas estimativas bateram com o que os marcos levaram.',
+    say: {
+      semNome: 'Um marco precisa de nome.',
+      cheios: 'Chegou ao máximo de 12 marcos.',
+      guardado: 'Marco guardado na Proposta.',
+      avancou: (nome: string, estado: MarcoEstado) => `${nome}: ${marcoEstado[estado]}.`,
+      real: 'Anotado quanto o marco levou.',
+      semRecado: 'A renegociação precisa de um recado curto.',
+      renegociado: 'Renegociado. O recado ficou no marco.',
+    },
+  },
   entrega: {
     titulo: 'Entrega',
     ficha: 'Ficha',
@@ -2014,6 +2062,8 @@ export const VISIONARIO_SCENE_COPY = {
       vistas: { nome: 'Vistas', faz: 'frente, lado e cima, e o que cada uma esconde' },
       escala: { nome: 'Medidas e escala', faz: 'quanto vale um bloco no seu projeto' },
       pivo: { nome: 'Pivô', faz: 'em volta de que ponto a peça gira' },
+      // Só pelo cartão da novidade das Cotas (fora da lista do "Começar por aqui").
+      cotas: { nome: 'Cotas', faz: 'medidas desenhadas no modelo, numa cópia' },
     },
     aprofundar: 'Aprofundar',
     aprofundarNota: 'Cada um entra como critério novo na Proposta.',
@@ -2022,12 +2072,21 @@ export const VISIONARIO_SCENE_COPY = {
       'Outro público: quem joga no tablet',
       'Outro critério: dá para ler de longe',
     ],
+    aprender: 'O que eu quero aprender',
+    aprenderVazio: 'Nada anotado ainda.',
+    aprenderDica: 'Ex.: girar uma porta pela dobradiça',
+    anotar: 'Anotar',
+    tirarAprender: (t: string) => `Tirar ${t}`,
     chaves: 'As chaves',
     chavesNota:
       'O Zappy só quando você pedir, ouvir, menos movimento e atalhos valem nas duas ferramentas.',
     plataforma: 'Da plataforma',
     say: {
       desafio: 'Entrou como critério novo na Proposta.',
+      anotado: 'Anotado no que você quer aprender.',
+      jaAnotado: 'Isso já está anotado.',
+      aprenderCheio: 'Já são 12 coisas para aprender.',
+      aprenderTirado: 'Tirado do que você quer aprender.',
     },
   },
   estudo: {

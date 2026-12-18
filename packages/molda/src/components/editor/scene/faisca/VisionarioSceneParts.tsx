@@ -359,6 +359,16 @@ function Cotas({ vis }: { vis: VisionarioScene }): JSX.Element {
           <button type="button" className="mld-fx-azul" onClick={vis.fecharNovidade}>
             {k.usar}
           </button>
+          {/* Numa cópia do modelo; na aula (e com outro estudo aberto) não aparece. */}
+          {vis.podeEstudar ? (
+            <button
+              type="button"
+              className="mld-fx-mini mld-fx-mini--opcao"
+              onClick={vis.experimentarCotas}
+            >
+              {k.experimentar}
+            </button>
+          ) : null}
         </section>
       ) : null}
       {vis.cotasOn ? (

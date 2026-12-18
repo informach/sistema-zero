@@ -47,7 +47,8 @@ O pixel do Visionário é outra frente (`faisca/pixel/**`).
   do Arquiteto) + a intenção por animação (`IntencaoDoEstado`, `intencoes[animId]`).
 - **Painéis** (um por vez, Esc fecha): Proposta (objetivo/público; critérios com "Pessoas: n de m";
   primeira versão e fora; marcos com Começar/Terminar, o real ±1, Renegociar com recado obrigatório;
-  a nota de `folgaDasEstimativas`), Decisões e Versões (os do Arquiteto), Entrega (ficha: para quem,
+  a nota de `folgaDasEstimativas`; as contas dos marcos e do `novoAprender` delegam ao núcleo,
+  `visionarioNovoMarco` e irmãs em `core/creations/visionario-work.ts`, comuns ao Molda), Decisões e Versões (os do Arquiteto), Entrega (ficha: para quem,
   como usar, créditos com licença e "o que mudei", limites com "Trazer do que registrei", Baixar,
   Exportar, Usar no jogo pelo `prontoParaOJogo`, "Trazer de volta"; "entregar não publica") e Apoios
   (Começar por aqui = estudos numa cópia; Aprofundar = critério novo na Proposta; "O que eu quero
