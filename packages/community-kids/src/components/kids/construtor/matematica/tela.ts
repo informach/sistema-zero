@@ -3,6 +3,7 @@ export const levelNames = {
   intermediario: 'Intermediário',
   inventor: 'Básico',
   'realizador-basico': 'Básico',
+  'realizador-intermediario': 'Intermediário',
   'visionario-basico': 'Básico',
   'visionario-intermediario': 'Intermediário',
   'visionario-avancado': 'Avançado',
@@ -26,7 +27,7 @@ export function jogoPedido(valor: string | string[] | null | undefined): number 
   return jogo >= 1 && jogo <= JOGOS_DO_BASICO ? jogo : null
 }
 export function mathBand(level: keyof typeof levelNames) {
-  if (level === 'realizador-basico') return 'Realizador'
+  if (level.startsWith('realizador-')) return 'Realizador'
   if (level.startsWith('visionario-')) return 'Visionário'
   if (level.startsWith('arquiteto-')) return 'Arquiteto'
   return level.startsWith('inventor') ? 'Inventor' : 'Construtor'
@@ -61,11 +62,13 @@ export async function gameDocument(signal: AbortSignal, level: keyof typeof leve
   const prefix = level === 'basico' ? '' : level + '/'
   const drawingLevel = mathDrawingLevel(level)
   const common = drawingLevel === level ? prefix : drawingLevel + '/'
+  // O Intermediário do Realizador usa a mesma tela do Básico, mas tem sua própria oficina.
+  const sharedStyle = level === 'realizador-intermediario' ? 'realizador-basico/' : common
   const [html, css, inventorCss, sharedCss, extra, map, draw, play, images] = await Promise.all([
     asset('tela.html'),
     asset('tela.css'),
     band !== 'Construtor' ? asset('inventor/tela.css') : '',
-    common !== prefix ? asset(common + 'tela.css') : '',
+    sharedStyle !== prefix ? asset(sharedStyle + 'tela.css') : '',
     prefix && level !== 'inventor' ? asset(prefix + 'tela.css') : '',
     asset(prefix + 'mapa.js'),
     asset(common + 'desenhos.js'),
