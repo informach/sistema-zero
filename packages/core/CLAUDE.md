@@ -10,6 +10,35 @@ faixa, sem "Mais ferramentas" recolhido, dicas rápidas nem galeria da faixa. Qu
 `creatorGalleryLook` NÃO mudou (o Pensa segue com a cara do Realizador). Teste: casos em
 `creator-tools/pedagogical-presentation.test.ts`.
 
+## O Simulado do Visionário (18/12/2026)
+
+- Apoio da resposta (`ActivityInteractionSupportSchema`): `estimate` (0|1|2, vale a mais nova),
+  `consulted` (abriu a folha de consulta com a questão na tela; uma vez `true`, fica, como o
+  `clockShown`) e `skipReason` (`ACTIVITY_SKIP_REASONS`: start|long|think|none, vale o mais novo).
+- Questão de escolha: `config.estimate?: {bands: [3]}` (pública) com `solution.estimateBand` (só
+  na correção); a definição recusa um sem o outro. Item c: `config.partPrompts?` (três
+  `{label, placeholder}`); `justificationPartsAnswer(parts, prompts?)` junta com os rótulos da
+  questão, e o `parseActivityInteractionState` confere a junção com eles.
+- `activity-interactions/investigate.ts` (no barril): o Investigue da correção, um registro FECHADO
+  de tipos (`linear-vs-factor`, `fence-area`, `compound-doubling`, `sine-period`, `model-vs-data`),
+  `ActivityInvestigateSchema` (params por tipo, até 200 passos) e `investigateActivity(spec, valor)`
+  → linhas e barras (`share` 0..1, `beyond`, `series`). O conteúdo nunca traz fórmula.
+  `toActivityAssessmentReview` leva `estimateBand` e `investigate`.
+- Plano (`activity-learning`): `shareLevel` (`ASSESSMENT_SHARE_LEVELS`: done|scores|process; nulo =
+  não escolheu) e `todaySections` (1|2|null) no input e no plano; não se manda `shareProcess` junto
+  com `shareLevel`. `assessmentShareLevel(plan)`: o escolhido, senão `process` se o processo foi
+  mostrado, senão `scores`.
+- Relatório nas famílias `simulado-visionario:` (`VISIONARIO_SIMULADO_FAMILY_PREFIX`):
+  `done` = só a entrega (total 0, sem questões, sem tempo); `scores` esconde o processo (método,
+  riscadas, verificar, `estimateInBand`, `consulted`, `skipReason`); `process` mostra tudo, com
+  `estimates`, `consultedQuestions` e `skipReasons`. Em qualquer nível, `activeSeconds` e `readAloud`
+  por questão saem `null` (o tempo do trecho é somado antes). `plan.todaySections` só no Visionário.
+- `activity-games/visionario-basico.ts`: os 25 jogos, `JOGO_DA_AULA_DO_VISIONARIO` (42 aulas, pelas
+  chaves das rodadas de cada jogo), `visionarioLessonOf` e a ideia para casa;
+  `lessonOfSkill` lê `visionario-aula-NN` e o `practice` usa o Básico do Visionário.
+- Desenhos da 1ª fase: `explorador-desenhos-visionario-fase1.ts` (`vf1-`).
+- Teste: `tests/activity-assessment-visionario.test.ts`.
+
 ## O trabalho do Visionário, a Proposta da parte e o interruptor (18/12/2026)
 
 - `creations/visionario-work.ts` (só pelo subpath `@sistemazero/core/creations/visionario-work`,
