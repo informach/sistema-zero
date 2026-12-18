@@ -5,6 +5,7 @@
  * (guardar, quebrar, consertar, cada uma um desfazer), as cores com nome e o modo aula.
  */
 import { afterEach, beforeEach, describe, expect, test } from 'bun:test'
+import { AGE_BANDS } from '@sistemazero/core/age-bands'
 import {
   ARQUITETO_FORMATO,
   FAIXA_NA_AULA,
@@ -128,6 +129,46 @@ const undoCount = (editor: EditorStore<MoldaSceneDocument>) => {
   for (let i = 0; i < count; i++) act(() => editor.getState().redo())
   return count
 }
+
+test('a mesma cena reabre nas sete faixas e chega intacta à oficina comum', async () => {
+  const db = await nativeDatabase({ name: 'molda-troca-de-faixa' })
+  try {
+    const source = portao()
+    const saved = structuredClone(source)
+    const persistence = createScenePersistence(db.store)
+    await persistence.save(source, null)
+    for (const band of AGE_BANDS) {
+      const probe = sceneViewportProbe()
+      const view = render(
+        <CreatorPresentationProvider value={creatorPedagogicalPresentation('molda', band)}>
+          <SceneWorkshopHost
+            store={db.store}
+            initialId={source.id}
+            viewportFactory={probe.factory}
+            exitable
+          />
+        </CreatorPresentationProvider>,
+      )
+      try {
+        await waitFor(() => expect(probe.ports.length).toBeGreaterThan(0))
+        const selector =
+          band === 'visionario' || band === 'realizador'
+            ? '.mld-workshop'
+            : band === 'faisca'
+              ? '.mld-fx'
+              : `.mld-fx--${band}`
+        expect(view.container.querySelector(selector)).not.toBeNull()
+      } finally {
+        view.unmount()
+      }
+      const result = await persistence.read(source.id)
+      if (result.status !== 'active') throw new Error(`Cena indisponível em ${band}`)
+      expect(result.document).toEqual(saved)
+    }
+  } finally {
+    db.close()
+  }
+}, 20_000)
 
 describe('Molda do Arquiteto: quem escolhe a oficina', () => {
   for (const [nome, arquiteto, inventor, exitable, liga, esperado] of [

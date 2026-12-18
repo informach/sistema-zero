@@ -21,6 +21,7 @@ import {
   spyOn,
   test,
 } from 'bun:test'
+import { AGE_BANDS } from '@sistemazero/core/age-bands'
 import type { ArquitetoWork } from '@sistemazero/core/creations/arquiteto-work'
 import {
   ARQUITETO_FORMATO,
@@ -160,6 +161,34 @@ const tarefas = () => within(screen.getByRole('group', { name: A.tarefa }))
 const botao = (nome: string) => screen.getByRole('button', { name: nome }) as HTMLButtonElement
 const dica = () => document.querySelector('.pin-inventor-dica')?.textContent
 const esperar = (fn: () => void) => waitFor(fn, { timeout: 4000 })
+
+test('o mesmo desenho reabre nas sete faixas e chega intacto ao editor comum', async () => {
+  const source = cenario([retangulo('a', AMARELO)])
+  const saved = structuredClone(source)
+  const persistence = createMemoryPersistence([source])
+  for (const band of AGE_BANDS) {
+    const view = render(
+      <PintaApp
+        persistence={persistence}
+        adapter={{
+          presentation: creatorPedagogicalPresentation('pinta', band),
+          initialAssetId: source.id,
+        }}
+      />,
+    )
+    try {
+      if (band === 'visionario' || band === 'realizador') {
+        await screen.findByRole('toolbar', { name: COPY.a11y.tools })
+      } else {
+        const selector = band === 'faisca' ? '.pin-faisca' : `.pin-faisca--${band}`
+        await waitFor(() => expect(view.container.querySelector(selector)).not.toBeNull())
+      }
+    } finally {
+      view.unmount()
+    }
+    expect(await persistence.listAllAssets()).toEqual([saved])
+  }
+})
 
 describe('o portão do Arquiteto', () => {
   test('com o formato ligado: a barra, as tarefas e o trilho com as letras comuns', async () => {
