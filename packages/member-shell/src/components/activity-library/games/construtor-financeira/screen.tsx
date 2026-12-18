@@ -10,10 +10,14 @@ import { useNarracaoZappy } from '../../../use-narracao-zappy'
 
 export type FinanceEdition =
   | FinanceTier
+  | 'arquiteto'
   | 'inventor'
   | 'inventor-intermediario'
   | 'inventor-avancado'
-export type FinancePlay = ConstructorPlay | InventorPlay
+export type FinancePlay =
+  | ConstructorPlay
+  | InventorPlay
+  | import('@sistemazero/core/activity-games/arquiteto-financas').ArquitetoPlay
 export type FinanceProgress = {
   done: Record<string, number>
   draft: Record<string, { play: FinancePlay; feedback?: string | null }>
@@ -103,18 +107,20 @@ const Screen = lazy(async () => {
       <dialog
         ref={dialog}
         aria-label={
-          tier === 'inventor-avancado'
-            ? 'Educação financeira · Inventor · Avançado'
-            : tier === 'inventor-intermediario'
-              ? 'Educação financeira · Inventor · Intermediário'
-              : tier === 'inventor'
-                ? 'Educação financeira · Inventor · Básico'
-                : 'Educação financeira · Construtor · ' +
-                  (tier === 'avancado'
-                    ? 'Avançado'
-                    : tier === 'intermediario'
-                      ? 'Intermediário'
-                      : 'Básico')
+          tier === 'arquiteto'
+            ? 'Educação financeira · Arquiteto · Básico'
+            : tier === 'inventor-avancado'
+              ? 'Educação financeira · Inventor · Avançado'
+              : tier === 'inventor-intermediario'
+                ? 'Educação financeira · Inventor · Intermediário'
+                : tier === 'inventor'
+                  ? 'Educação financeira · Inventor · Básico'
+                  : 'Educação financeira · Construtor · ' +
+                    (tier === 'avancado'
+                      ? 'Avançado'
+                      : tier === 'intermediario'
+                        ? 'Intermediário'
+                        : 'Básico')
         }
         onCancel={(e) => e.preventDefault()}
         style={{
