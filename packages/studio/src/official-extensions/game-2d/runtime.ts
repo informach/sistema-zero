@@ -26,7 +26,10 @@ import { buildGameTwoDRuntimeApiSource } from './runtimeContract'
  * `SZGame2D.createSprite(...)` no script.js e seguir o link mental até esta
  * função.
  */
-export function composeGameTwoDEngineSource(nativeHost: string): string {
+export function composeGameTwoDEngineSource(
+  nativeHost: string,
+  audio = gameTwoDAudioRuntime,
+): string {
   return (
     `(function () {
 ` +
@@ -112,7 +115,7 @@ export function composeGameTwoDEngineSource(nativeHost: string): string {
     gameTwoDTextSpritesRuntime +
     (nativeHost ? composeGameTwoDLifecycleRuntime(true) : gameTwoDLifecycleRuntime) +
     gameTwoDPhysicsRuntime +
-    gameTwoDAudioRuntime +
+    audio +
     gameTwoDInputAndMotionRuntime +
     gameTwoDWorldRuntime +
     gameTwoDArcadeKitsRuntime +
@@ -137,7 +140,12 @@ export const gameTwoDRuntimeSource = buildProjectRunContextRuntime() + '\n' + ga
 
 // The serialized project context may contain a template literal after the host
 // build minifies it. Keep it intact and compact only the authored engine.
-export const gameTwoDRuntime =
-  buildProjectRunContextRuntime() +
-  '\n' +
-  compactOfficialRuntimeSource(gameTwoDEngineSource, { trimIndent: true, stripBlockComments: true })
+export function buildGameTwoDRuntime(engine = gameTwoDEngineSource) {
+  return (
+    buildProjectRunContextRuntime() +
+    '\n' +
+    compactOfficialRuntimeSource(engine, { trimIndent: true, stripBlockComments: true })
+  )
+}
+
+export const gameTwoDRuntime = buildGameTwoDRuntime()
