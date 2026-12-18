@@ -1,0 +1,190 @@
+{
+  "id": "obmep-3-fase-1",
+  "titulo": "OBMEP 3 · 1ª fase",
+  "band": "visionario",
+  "versao": 2,
+  "questoes": 20,
+  "pausas": [5, 10, 15],
+  "items": [
+    {
+      "numero": 1,
+      "tema": "Unidades e ordem de grandeza",
+      "aula": 36,
+      "jogo": 5,
+      "prompt": "Um vídeo de 2 minutos ocupa 150 MB. Quantos GB ocupam 40 horas de vídeo na mesma qualidade? Use 1 GB = 1000 MB.",
+      "correctChoice": "C",
+      "answer": "180 GB"
+    },
+    {
+      "numero": 2,
+      "tema": "Crescer por acréscimo ou por fator",
+      "aula": 7,
+      "jogo": 11,
+      "prompt": "Um aplicativo tem 1000 usuários. No plano B, o número cresce 20% ao mês sobre o total. Quantos usuários terá daqui a 3 meses?",
+      "correctChoice": "A",
+      "answer": "1728"
+    },
+    {
+      "numero": 3,
+      "tema": "Média e mediana",
+      "aula": 28,
+      "jogo": 9,
+      "prompt": "Cinco pessoas ganham 2, 2, 3, 3 e 20 mil reais. Quanto a média passa da mediana?",
+      "correctChoice": "D",
+      "answer": "3 mil reais"
+    },
+    {
+      "numero": 4,
+      "tema": "Chance em duas etapas",
+      "aula": 20,
+      "jogo": 9,
+      "prompt": "Numa turma, 60% fazem esporte. Destes, 50% tocam um instrumento; dos outros, 25%. Sorteando um aluno, qual é a chance de ele tocar?",
+      "correctChoice": "B",
+      "answer": "40%"
+    },
+    {
+      "numero": 5,
+      "tema": "Área com o ângulo",
+      "aula": 14,
+      "jogo": 20,
+      "prompt": "Um terreno triangular tem dois lados de 10 m e 12 m, que formam um ângulo de 30°. Qual é a área do terreno?",
+      "correctChoice": "E",
+      "answer": "30 m²"
+    },
+    {
+      "numero": 6,
+      "tema": "Contar com uma condição",
+      "aula": 11,
+      "jogo": 6,
+      "prompt": "Uma senha tem 4 dígitos diferentes, de 0 a 9, e termina em número par. Quantas senhas assim existem?",
+      "correctChoice": "B",
+      "answer": "2520"
+    },
+    {
+      "numero": 7,
+      "tema": "Soma de uma progressão",
+      "aula": 3,
+      "jogo": 16,
+      "prompt": "Uma arquibancada tem 20 filas. A 1ª tem 12 lugares e cada fila tem 3 lugares a mais que a anterior. Quantos lugares há ao todo?",
+      "correctChoice": "D",
+      "answer": "810"
+    },
+    {
+      "numero": 8,
+      "tema": "Escala de potências de 10",
+      "aula": 34,
+      "jogo": 13,
+      "prompt": "Numa escala, cada nível a mais significa 10 vezes mais energia. Um sinal de nível 7 tem quantas vezes a energia de um de nível 4?",
+      "correctChoice": "A",
+      "answer": "1000"
+    },
+    {
+      "numero": 9,
+      "tema": "O maior possível",
+      "aula": 38,
+      "jogo": 1,
+      "prompt": "Com 40 m de cerca, quer-se cercar um canteiro retangular encostado num muro, que fecha um dos lados. Qual é a maior área possível?",
+      "correctChoice": "C",
+      "answer": "200 m²"
+    },
+    {
+      "numero": 10,
+      "tema": "Garantir pelo pior caso",
+      "aula": 13,
+      "jogo": 8,
+      "prompt": "Uma escola tem 400 alunos. Qual é o maior número que se pode garantir de alunos fazendo aniversário num mesmo mês?",
+      "correctChoice": "E",
+      "answer": "34"
+    },
+    {
+      "numero": 11,
+      "tema": "Duas condições ao mesmo tempo",
+      "aula": 31,
+      "jogo": 12,
+      "prompt": "Uma loja vende camisetas a R$ 30 e bonés a R$ 20. Num dia vendeu 45 peças e faturou R$ 1150. Quantos bonés vendeu?",
+      "correctChoice": "E",
+      "answer": "20"
+    },
+    {
+      "numero": 12,
+      "tema": "Volume do cone",
+      "aula": 26,
+      "jogo": 25,
+      "prompt": "Uma taça em forma de cone tem a mesma base e a mesma altura de um copo cilíndrico de 300 mL. Quantas taças cheias enchem o copo?",
+      "correctChoice": "A",
+      "answer": "3"
+    },
+    {
+      "numero": 13,
+      "tema": "O que não muda",
+      "aula": 22,
+      "jogo": 10,
+      "prompt": "Num tabuleiro 8 × 8 tiram-se dois cantos opostos. Dá para cobrir o que sobra com dominós 2 × 1, sem sobrepor?",
+      "correctChoice": "C",
+      "answer": "Não: sobram 32 casas de uma cor e 30 da outra"
+    },
+    {
+      "numero": 14,
+      "tema": "Se, então",
+      "aula": 21,
+      "jogo": 10,
+      "prompt": "Regra: “se tem convite, então tem senha”. Ana tem senha, Bia não tem convite, Caio não tem senha e Davi tem convite. Quem com certeza tem os dois?",
+      "correctChoice": "D",
+      "answer": "Só o Davi"
+    },
+    {
+      "numero": 15,
+      "tema": "Juros sobre juros",
+      "aula": 9,
+      "jogo": 17,
+      "prompt": "Uma dívida de R$ 1000 cresce 10% ao mês sobre o total. Em quantos meses ela passa a ser mais que o dobro do valor inicial?",
+      "correctChoice": "B",
+      "answer": "8"
+    },
+    {
+      "numero": 16,
+      "tema": "Raízes de um polinômio",
+      "aula": 8,
+      "jogo": 14,
+      "prompt": "Os números 2 e 3 são raízes do polinômio x³ − 6x² + ax + b. Qual é a terceira raiz?",
+      "correctChoice": "D",
+      "answer": "1"
+    },
+    {
+      "numero": 17,
+      "tema": "Chance contando pares",
+      "aula": 12,
+      "jogo": 6,
+      "prompt": "Escolhem-se ao acaso dois vértices diferentes de um hexágono regular. Qual é a chance de eles serem vizinhos?",
+      "correctChoice": "B",
+      "answer": "2/5"
+    },
+    {
+      "numero": 18,
+      "tema": "Contar por tamanho",
+      "aula": 10,
+      "jogo": 18,
+      "prompt": "Numa malha quadriculada 5 × 5, quantos quadrados há, contando todos os tamanhos?",
+      "correctChoice": "E",
+      "answer": "55"
+    },
+    {
+      "numero": 19,
+      "tema": "Um contraexemplo",
+      "aula": 23,
+      "jogo": 10,
+      "prompt": "Bruno afirma: “n² + n + 41 é primo para todo n natural”. Qual destes valores de n mostra que ele está errado?",
+      "correctChoice": "A",
+      "answer": "40"
+    },
+    {
+      "numero": 20,
+      "tema": "Período de um ciclo",
+      "aula": 19,
+      "jogo": 23,
+      "prompt": "A altura de uma cadeira de roda-gigante é h(t) = 12 + 10 · sen(πt/15), com t em minutos. Quanto tempo dura uma volta?",
+      "correctChoice": "C",
+      "answer": "30 minutos"
+    }
+  ]
+}

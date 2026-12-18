@@ -1,0 +1,15 @@
+[
+  {
+    "id": "avaliacao-obmep-3-fase-1",
+    "faixa": "visionario",
+    "versaoDoConteudo": 2,
+    "arquivos": ["obmep-3-fase-1.v2.json"],
+    "substitui": ["obmep-3-fase-1.json"],
+    "atividades": [
+      {
+        "namespace": "sistemazero.matematica.olimpica",
+        "key": "exam.mo.obmep-3-fase-1"
+      }
+    ]
+  }
+]

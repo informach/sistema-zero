@@ -14,6 +14,7 @@ import { DESENHOS_INVENTOR_CANGURU_B } from './inventor-canguru-b'
 import { DESENHOS_INVENTOR_CANGURU_E } from './inventor-canguru-e'
 import { DESENHOS_INVENTOR_FASE1 } from './inventor-fase1'
 import { DESENHOS_INVENTOR_FASE2 } from './inventor-fase2'
+import { DESENHOS_VISIONARIO_FASE1 } from './visionario-fase1'
 
 export { AlternativaDesenho } from './formas'
 
@@ -33,6 +34,7 @@ export const DESENHOS_DO_EXPLORADOR = {
   ...DESENHOS_ARQUITETO_FASE2,
   ...DESENHOS_ARQUITETO_CANGURU_B,
   ...DESENHOS_ARQUITETO_CANGURU_C,
+  ...DESENHOS_VISIONARIO_FASE1,
 }
 
 type FiguraDoExplorador = Extract<ActivityInteractionFigure, { kind: 'explorador' }>
