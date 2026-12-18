@@ -930,6 +930,12 @@ test('Realizador Básico preserva os enunciados, oferece 55 exemplos e separa a 
     expect(example).toHaveLength(4)
     expect(example?.every((t) => t.trim().length > 0)).toBe(true)
   }
+  const map = JSON.parse(await read('realizador', 'mapa-basico.json')) as {
+    jogos: { ponte: string }[]
+  }
+  expect(bridges.map(([prompt]) => prompt)).toEqual(map.jogos.map(({ ponte }) => ponte))
+  expect(bridges[20]?.[0]).toContain('todas as diagonais')
+  expect(bridges[20]?.[1]).toBe(String(6 - 2))
   for (const [g, bridge] of bridges.entries()) {
     expect(bridge[1]).not.toBe(bridge[2])
     expect(reasons[g]?.[0]).toBe(bridge[3])
