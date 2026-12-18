@@ -17,6 +17,7 @@ import {
   materializeActivityManifestContent,
 } from '../src/activity-manifests'
 import { interactiveFixture } from './support/activity-interactive-fixture'
+import { questionJustification } from './support/activity-question-fixtures'
 
 const facts = (
   result: 'saved' | 'passed' | 'not_yet' | 'recorded',
@@ -79,39 +80,45 @@ describe('políticas de resposta e acervo', () => {
       }).success,
     ).toBe(false)
   })
-  test('justificativa registrada conclui a reflexão sem se tornar um acerto', () => {
-    const base = contentFor('mastery')
-    const content = ActivityPublicationContentSchema.parse({
-      ...base,
-      variants: base.variants.map((variant) => ({
-        ...variant,
-        steps: variant.steps.map((step) => ({
-          ...step,
-          workspace: {
-            kind: 'interactive',
-            interaction: {
-              kind: 'justification',
-              version: 1,
-              prompt: 'Explique a sua estratégia.',
-              hints: [],
-              config: { answerLabel: 'Minha explicação', maxLength: 4000 },
-              solution: {
-                rubric: ['Explica como pensou.'],
-                explanation: 'Compare as estratégias.',
-              },
+  for (const mode of ['mastery', 'practice', 'assessment'] as const) {
+    test(`justificativa em ${mode} exige registro, salvo entrega explícita em branco na prova`, () => {
+      const base = contentFor(mode)
+      const content = ActivityPublicationContentSchema.parse({
+        ...base,
+        variants: base.variants.map((variant) => ({
+          ...variant,
+          steps: variant.steps.map((step) => ({
+            ...step,
+            workspace: {
+              kind: 'interactive',
+              interaction: { ...questionJustification, hints: [] },
             },
-          },
+          })),
         })),
-      })),
+      })
+      const variant = first(content.variants)
+      const step = first(variant.steps)
+      const policy = deriveCompletionPolicy(content, variant.id)
+      if (!policy) throw new Error('Política ausente')
+      const decision = (
+        result: 'recorded' | 'passed' | 'not_yet' | 'saved',
+        blank = false,
+        submitted = true,
+      ) =>
+        decideAttemptCompletion(policy, {
+          ...facts(result, step.id),
+          interactions: [
+            { stepId: step.id, result, submitted, blankJustification: blank, withSupport: false },
+          ],
+        }).kind
+      expect(decision('recorded')).toBe('complete')
+      expect(decision('passed')).toBe('incomplete')
+      expect(decision('not_yet')).toBe('incomplete')
+      expect(decision('saved', true)).toBe('incomplete')
+      expect(decision('not_yet', true, false)).toBe('incomplete')
+      expect(decision('not_yet', true)).toBe(mode === 'assessment' ? 'complete' : 'incomplete')
     })
-    const variant = first(content.variants),
-      step = first(variant.steps),
-      policy = deriveCompletionPolicy(content, variant.id)
-    if (!policy) throw new Error('Política ausente')
-    expect(decideAttemptCompletion(policy, facts('not_yet', step.id, true)).kind).toBe('incomplete')
-    expect(decideAttemptCompletion(policy, facts('recorded', step.id, true)).kind).toBe('complete')
-    expect(decideAttemptCompletion(policy, facts('passed', step.id, true)).kind).toBe('incomplete')
-  })
+  }
   test('projeção de avaliação esconde dicas por padrão; origem e gabarito nunca entram', () => {
     const content = contentFor('assessment'),
       variant = first(content.variants)
