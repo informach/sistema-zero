@@ -753,7 +753,11 @@ export function GalleryScreen({ onOpen }: { onOpen: (id: string) => void }): JSX
                     <h2 id="molda-gallery-saved" className="sz-tool-cta-card__title">
                       {savedText}
                     </h2>
-                    <p className="sz-tool-cta-card__text">{GALLERY_SHELL_COPY.savedHint}</p>
+                    <p className="sz-tool-cta-card__text">
+                      {faisca
+                        ? 'Tudo é guardado sozinho enquanto você monta.'
+                        : GALLERY_SHELL_COPY.savedHint}
+                    </p>
                   </div>
                   <div className="flex flex-wrap items-center gap-2.5">
                     {!adultFiles && (assets.length > 0 || packing) ? (
@@ -788,6 +792,7 @@ export function GalleryScreen({ onOpen }: { onOpen: (id: string) => void }): JSX
       </div>
 
       <NewAssetDialog
+        faisca={faisca}
         open={newOpen}
         onClose={() => setNewOpen(false)}
         onCreated={(asset) => {

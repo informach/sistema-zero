@@ -4,8 +4,10 @@
  * 3 jeitos" e a coluna da peça escolhida (Mover | Tamanho | Girar, Copiar, Tirar e as oito cores).
  * Quem decide e muda o documento é a `FaiscaSceneWorkshop` com `band="explorador"`.
  */
-import type { JSX, ReactNode } from 'react'
+
+import type { JSX } from 'react'
 import { EXPLORADOR_SCENE_COPY, FAISCA_SCENE_COPY } from '../../../../core/faiscaSceneCopy'
+import { Acao } from './Acao'
 import {
   EXPLORADOR_JEITOS,
   EXPLORADOR_VIEWS,
@@ -178,29 +180,6 @@ const JEITO_NAME: Record<ExploradorJeito, string> = {
   mover: copy.ways.move,
   tamanho: copy.ways.size,
   girar: copy.ways.turn,
-}
-
-function Acao({
-  children,
-  disabled,
-  onClick,
-  className,
-}: {
-  children: ReactNode
-  disabled: boolean
-  onClick(): void
-  className?: string
-}): JSX.Element {
-  return (
-    <button
-      type="button"
-      className={className ? `mld-fx-acao ${className}` : 'mld-fx-acao'}
-      disabled={disabled}
-      onClick={onClick}
-    >
-      {children}
-    </button>
-  )
 }
 
 export interface ExploradorPieceActions {

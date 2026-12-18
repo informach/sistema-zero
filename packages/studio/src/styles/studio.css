@@ -3440,6 +3440,24 @@
       grid-template-columns: repeat(2, auto);
     }
   }
+  /* Na Faísca a ação de tirar fica no cartão. Em um tablet, três cenários
+     por linha deixam o cartão visível mesmo depois de trazer um desenho. */
+  @container (min-width: 25rem) and (max-width: 42rem) {
+    .sz-cena-arrumacao--faisca {
+      --sz-cena-thumb: 3.25rem;
+      padding: 0.75rem;
+    }
+    .sz-cena-arrumacao--faisca .sz-cena-row--cenas {
+      padding-left: 0.75rem;
+    }
+    .sz-cena-arrumacao--faisca .sz-cena-row--cenas .sz-cena-row__items {
+      grid-template-columns: repeat(3, auto);
+    }
+    .sz-cena-arrumacao--faisca .sz-cena-card {
+      margin-top: 0.625rem;
+      padding-top: 0.625rem;
+    }
+  }
   /* Bem estreito: as fileiras uma embaixo da outra, sem o traço, e os cenários em linha. O cartão
      fica numa linha só, mais compacto (figura, nome com reticências, Ouvir e "Tirar da cena"): em
      duas linhas o "Tirar" caía abaixo da dobra com muitos personagens. */
@@ -3455,6 +3473,20 @@
     .sz-cena-arrumacao--cheio .sz-cena-row--cenas .sz-cena-row__items {
       display: flex;
     }
+  }
+  @container (min-width: 25rem) and (max-width: 30rem) {
+    .sz-cena-arrumacao--faisca .sz-cena-arrumacao__rows {
+      grid-template-columns: minmax(0, 1fr) auto;
+      column-gap: 0.625rem;
+    }
+    .sz-cena-arrumacao--faisca .sz-cena-row__items {
+      gap: 0.375rem;
+    }
+    .sz-cena-arrumacao--faisca .sz-cena-row--cenas .sz-cena-row__items {
+      display: grid;
+    }
+  }
+  @container (max-width: 42rem) {
     .sz-cena-card {
       display: grid;
       grid-template-columns: auto minmax(0, 1fr) auto;

@@ -4393,6 +4393,15 @@
       0 0 0 2px var(--mld-fx-line),
       0 var(--mld-fx-relief) 0 2px var(--mld-fx-step);
   }
+  [data-mld-faisca] .mld-fx-acao {
+    min-height: clamp(3.5rem, 8vh, 5.25rem);
+    padding: 0.125rem;
+    gap: 0;
+  }
+  [data-mld-faisca] .mld-fx-side {
+    gap: 0.75rem;
+    padding-block: 0.875rem;
+  }
   .mld-fx-acao--tirar {
     min-height: var(--mld-fx-hit);
     flex-direction: row;

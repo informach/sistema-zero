@@ -2,7 +2,7 @@
  * "Minhas ideias" da Faísca no desenho do "Meus Jogos" do Estúdio (canvas "Galeria do Pensa —
  * proposta", aprovado em 16/12/2026): as faixas comuns das ferramentas (`sz-tool-*` do
  * `tool-chrome.css`). Na creme ficam o cabeçalho com título e subtítulo, o selo "Guardado" e a
- * linha do Zappy com "Nova ideia", "Importar" e "Procurar". Na céu, a grade dos cartões; na
+ * linha do Zappy com "Nova ideia" e "Procurar". Na céu, a grade dos cartões; na
  * lilás, o fechamento. O cartão é o do Estúdio: nome com "Ouvir" e "⋯" em cima, a linha de
  * etiquetas (as cinco marcas enquanto falta, "História pronta" com tudo, "No Estúdio"), a capa e
  * "Abrir" branco. Os selos saíram de cima da capa porque se sobrepunham.
@@ -286,6 +286,16 @@ export function FaiscaGallery<T extends FaiscaGalleryItem>({
                 label="Mais coisas, para um adulto"
                 trigger="tool"
                 items={[
+                  ...(!readOnly
+                    ? [
+                        {
+                          id: 'importar',
+                          label: 'Importar uma ideia',
+                          icon: 'enviar' as const,
+                          onSelect: onOpenCopy,
+                        },
+                      ]
+                    : []),
                   {
                     id: 'ajuda',
                     label: 'Como o Pensa ajuda a criança',
@@ -305,17 +315,6 @@ export function FaiscaGallery<T extends FaiscaGalleryItem>({
             {...(zappy ? { zappySrc: zappy } : { zappy: false })}
             text={prompt}
             say={<FxSay size={44}>{listen([promptSaid], 'Ouvir o Zappy')}</FxSay>}
-            extra={
-              <button
-                type="button"
-                className="sz-tool-band-start sz-tool-band-start--faisca sz-tool-band-start--branco"
-                disabled={readOnly}
-                onClick={onOpenCopy}
-              >
-                <FxIcon name="enviar" size={32} stroke={2.4} />
-                Importar
-              </button>
-            }
             end={
               kept.length > 0 ? (
                 <details
@@ -470,18 +469,9 @@ export function FaiscaGallery<T extends FaiscaGalleryItem>({
                   {savedText}
                 </h2>
                 <p className="sz-tool-cta-card__text">
-                  Trouxe uma ideia de outro computador? Importe a cópia que você baixou.
+                  Abra uma ideia para continuar sua história.
                 </p>
               </div>
-              <button
-                type="button"
-                className="sz-tool-pill sz-tool-pill--creme"
-                disabled={readOnly}
-                onClick={onOpenCopy}
-              >
-                <FxIcon name="enviar" size={20} stroke={2.4} />
-                Importar uma ideia
-              </button>
             </div>
           </div>
         </section>

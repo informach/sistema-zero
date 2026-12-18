@@ -112,6 +112,10 @@ function buildInputRuntimeSource(
     // No Firefox, um evento vindo de outro compartimento (uma extensão do navegador que roda em
     // todos os quadros) lança "Permission denied to access property target" só de ler o alvo.
     // Esse evento não é do jogo: sem alvo, o primeiro canvas continua valendo.
+    // Um evento externo também pode bloquear só uma coordenada. Leia as duas antes
+    // de trocar a tela ativa ou alterar o estado do último toque válido.
+    var x, y;
+    try { x = e.clientX || 0; y = e.clientY || 0; } catch (err) { return false; }
     var eventCanvas = null;
     try {
       var target = e && e.target;
@@ -124,13 +128,14 @@ function buildInputRuntimeSource(
     // diferente da resolução, ex.: canvas que preenche a janela).
     var sx = c && rect.width ? c.width / rect.width : 1;
     var sy = c && rect.height ? c.height / rect.height : 1;
-    input.x = ((e.clientX || 0) - rect.left) * sx;
-    input.y = ((e.clientY || 0) - rect.top) * sy;
+    input.x = (x - rect.left) * sx;
+    input.y = (y - rect.top) * sy;
+    return true;
   }
   // passive: true — nunca chamamos preventDefault aqui, então avisamos o navegador
   // (scroll/zoom não bloqueiam, listener mais leve no hot-path do pointermove).
   window.addEventListener('pointermove', at, { passive: true });
-  window.addEventListener('pointerdown', function (e) { at(e); input.down = true; }, { passive: true });
+  window.addEventListener('pointerdown', function (e) { if (at(e)) input.down = true; }, { passive: true });
   window.addEventListener('pointerup', function () { input.down = false; }, { passive: true });
   window.addEventListener('pointercancel', function () { input.down = false; }, { passive: true });
 ${previewControls}

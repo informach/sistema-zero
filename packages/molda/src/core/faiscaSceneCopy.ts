@@ -49,6 +49,15 @@ export const FAISCA_SCENE_COPY = {
       return `${capital(article)} ${name} ficou menor!`
     },
     side: 'Foi para o lado!',
+    up: 'Subiu!',
+    down: 'Desceu!',
+    resting: 'Já está apoiada!',
+    retry: 'Guardei no Molda. Para tentar mandar ao Estúdio de novo, toque em Pronto!',
+    spun: 'A peça girou!',
+    ball: 'A bola girou! Ela é redonda de todos os lados.',
+    tipped: 'A peça virou de lado!',
+    empty:
+      'A mesa está vazia. Ponha uma peça para mudar o jogo. O Estúdio guardou o modelo de antes.',
     back: 'Foi para trás!',
     front: 'Veio para a frente!',
     painted: (piece: FaiscaPieceId | null) => {
@@ -87,6 +96,9 @@ export const FAISCA_SCENE_COPY = {
     bigger: 'Maior',
     smaller: 'Menor',
     rotate: 'Girar',
+    up: 'Subir',
+    down: 'Descer',
+    tip: 'Virar',
     copy: 'Copiar',
     remove: 'Tirar',
   },

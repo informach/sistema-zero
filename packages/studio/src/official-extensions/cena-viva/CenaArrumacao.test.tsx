@@ -243,6 +243,8 @@ describe('a arrumação da Cena Viva no Estúdio (L2)', () => {
   describe('tirar um cenário (17/12/2026)', () => {
     it('só o cenário do começo tem a lixeira; tirar passa o começo ao primeiro que sobrou', async () => {
       const stores = palco()
+      expect(screen.queryByRole('button', { name: 'Tirar o cenário praia' })).toBeNull()
+      fireEvent.click(await screen.findByRole('button', { name: 'praia' }))
       const lixeira = await screen.findByRole('button', { name: 'Tirar o cenário praia' })
       expect(screen.queryByRole('button', { name: 'Tirar o cenário floresta' }) === null).toBe(true)
       fireEvent.click(lixeira)
@@ -256,7 +258,7 @@ describe('a arrumação da Cena Viva no Estúdio (L2)', () => {
 
     it('o tirado sai da fileira e o + abre a bandeja que o devolve', async () => {
       const stores = palco({ stage: { fora: ['pronta:noite'] } })
-      await screen.findByRole('button', { name: 'Tirar o cenário praia' })
+      await screen.findByRole('button', { name: 'praia' })
       const fileira = document.querySelector('.sz-cena-row--cenas') as HTMLElement
       expect(fileira.querySelector('[aria-label="noite"]') === null).toBe(true)
       expect(fileira.querySelector('[aria-label="floresta"]') !== null).toBe(true)
@@ -273,7 +275,7 @@ describe('a arrumação da Cena Viva no Estúdio (L2)', () => {
 
     it('o último cenário à vista não tem lixeira', async () => {
       palco({ stage: { fora: ['pronta:floresta', 'pronta:noite', 'pronta:lagoa'] } })
-      await screen.findByRole('button', { name: 'praia' })
+      fireEvent.click(await screen.findByRole('button', { name: 'praia' }))
       expect(screen.queryByRole('button', { name: 'Tirar o cenário praia' }) === null).toBe(true)
     })
 

@@ -111,6 +111,12 @@ export const FaiscaIcon = {
       <path d="M4 14h6v6M20 10h-6V4M14 10l7-7M10 14l-7 7" />
     </Line>
   ),
+  tip: () => (
+    <Line size={30} width={2.2}>
+      <rect x="3" y="4" width="6" height="16" rx="2" />
+      <path d="M13 4q7 0 7 7m-3-3 3 3 3-3M13 15h8v5h-8z" />
+    </Line>
+  ),
   rotate: () => (
     <Line size={30} width={2.4}>
       <path d="M20 12a8 8 0 1 1-2.3-5.6" />
