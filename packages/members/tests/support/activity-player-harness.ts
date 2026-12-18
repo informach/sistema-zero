@@ -215,14 +215,15 @@ export async function openActivityPlayerHarness(
       async read(request) {
         const { userId, profileId } = request.actor
         const familyId = state.families.get(profileId)
-        if (!familyId) return { state: 'denied', request }
         return {
           state: 'resolved',
           request,
           identity: { kind: 'learner_profile', profileId, creatorAccountSnapshotId: userId },
           authorizationVersion: state.authorizationVersion,
-          family: { familyId, legacyAccountId: userId },
-          financialOrigin: { kind: 'family_legacy', familyId, accountId: userId },
+          family: familyId ? { familyId, legacyAccountId: userId } : null,
+          financialOrigin: familyId
+            ? { kind: 'family_legacy' as const, familyId, accountId: userId }
+            : { kind: 'legacy_private' as const, accountId: userId },
           ...(state.teamAccounts.has(userId) && request.includeTeamAccess
             ? { teamAccess: { accountId: userId, role: 'staff' as const, userVersion: 1 } }
             : {}),

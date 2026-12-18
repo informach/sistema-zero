@@ -7502,7 +7502,7 @@ export const activityAttempts = members.table(
     /**
      * Conta da sessão de estudo (snapshot do criador, como nos fatos de aula). E5 (Sistema Zero
      * Escola): o aluno da escola entra pelo crachá, sem conta nem família, então os dois ficam
-     * nulos só na origem `institution_assignment` (CHECK `activity_attempts_owner_check`).
+     * nulos só na origem `institution_assignment`. A equipe estuda com conta, sem usar família.
      */
     creatorAccountId: uuid('creator_account_id'),
     institutionProfileId: uuid('institution_profile_id').generatedAlwaysAs(
@@ -7559,11 +7559,17 @@ export const activityAttempts = members.table(
     ),
     check(
       'activity_attempts_origin_check',
-      sql`${t.originKind} in ('family_library', 'workshop', 'institution_assignment') and ${t.origin} ->> 'kind' = ${t.originKind}`,
+      sql`${t.originKind} in ('family_library', 'workshop', 'institution_assignment', 'team_study') and ${t.origin} ->> 'kind' = ${t.originKind}`,
     ),
     check(
       'activity_attempts_owner_check',
-      sql`(${t.originKind} = 'institution_assignment' or (${t.familyId} is not null and (${t.creatorAccountId} is not null or ${t.institutionOriginSha256} is not null))) is true`,
+      sql`(
+        ${t.originKind} = 'institution_assignment'
+        or (${t.originKind} = 'team_study' and ${t.creatorAccountId} is not null
+          and ${t.familyId} is null and ${t.sharedSessionId} is null
+          and ${t.origin}->>'profileId' = ${t.profileId}::text)
+        or (${t.originKind} in ('family_library', 'workshop') and ${t.familyId} is not null and (${t.creatorAccountId} is not null or ${t.institutionOriginSha256} is not null))
+      ) is true`,
     ),
     check(
       'activity_attempts_closed_check',

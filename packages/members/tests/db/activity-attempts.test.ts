@@ -102,70 +102,75 @@ describe.skipIf(!accessRightsDatabaseUrl)('P1-11: player de atividades no Postgr
       completedAt: string | null
     }
 
-  test('estudo da equipe abre a ficha e conserva o progresso individual sem criar concessão comercial', async () => {
-    const kid = h.child()
-    const headers = { ...h.studentHeaders(kid), 'x-auth-user-role': 'staff' }
-    const path = `/members/activity-libraries/${libraryId()}`
-    const access = () => h.call(headers, 'GET', `${path}/access`)
-    expect((await access()).status).toBe(403)
-    h.state.teamAccounts.add(kid.userId)
-    expect((await h.call(h.studentHeaders(kid), 'GET', `${path}/access`)).status).toBe(403)
-    const card = await access()
-    expect(card.status).toBe(200)
-    const license = card.body.libraryLicenseId
-    const sheet = await h.call(
-      headers,
-      'GET',
-      '/members/activities/' +
-        published.activity.revision.activityId +
-        '/revisions/' +
-        revisionId(),
-    )
-    expect(sheet.status).toBe(200)
-    const body = {
-      operationId: randomUUID(),
-      revisionId: revisionId(),
-      variantId: homeVariant,
-      origin: { kind: 'family_library', libraryLicenseId: license },
-    }
-    const attempts = '/members/activity-attempts'
-    const sibling = h.child()
-    h.state.teamAccounts.add(sibling.userId)
-    const other = { ...h.studentHeaders(sibling), 'x-auth-user-role': 'admin' }
-    expect((await h.call(other, 'POST', attempts, body)).status).toBe(403)
-    const started = await h.call(headers, 'POST', attempts, body)
-    expect(started.status).toBe(200)
-    const id = attemptOf(started.body).id
-    const route = `${attempts}/${id}`
-    expect(
-      (
-        await h.call(headers, 'POST', `${route}/pause`, {
-          operationId: randomUUID(),
-          expectedVersion: 1,
-        })
-      ).status,
-    ).toBe(200)
-    expect(attemptOf((await h.call(headers, 'GET', route)).body).state).toBe('paused')
-    expect((await h.call(other, 'GET', route)).status).toBe(404)
-    expect(JSON.stringify((await h.call(headers, 'GET', `${path}/progress`)).body)).toContain(id)
-    expect(
-      (
-        await h.call(headers, 'POST', `${route}/resume`, {
-          operationId: randomUUID(),
-          expectedVersion: 2,
-        })
-      ).status,
-    ).toBe(200)
-    expect(
-      await h.db
-        .select()
-        .from(accessWorkStarts)
-        .where(eq(accessWorkStarts.profileId, kid.profileId)),
-    ).toHaveLength(0)
-    h.state.teamAccounts.delete(kid.userId)
-    expect((await access()).status).toBe(403)
-    expect((await h.call(headers, 'GET', route)).status).toBe(403)
-  })
+  for (const family of [true, false])
+    test(`estudo da equipe ${family ? 'com' : 'sem'} família abre a ficha e conserva o progresso individual sem criar concessão comercial`, async () => {
+      const kid = h.child()
+      if (!family) h.state.families.delete(kid.profileId)
+      const headers = { ...h.studentHeaders(kid), 'x-auth-user-role': 'staff' }
+      const path = `/members/activity-libraries/${libraryId()}`
+      const access = () => h.call(headers, 'GET', `${path}/access`)
+      expect((await access()).status).toBe(403)
+      h.state.teamAccounts.add(kid.userId)
+      expect((await h.call(h.studentHeaders(kid), 'GET', `${path}/access`)).status).toBe(403)
+      const card = await access()
+      expect(card.status).toBe(200)
+      const license = card.body.libraryLicenseId
+      const sheet = await h.call(
+        headers,
+        'GET',
+        '/members/activities/' +
+          published.activity.revision.activityId +
+          '/revisions/' +
+          revisionId(),
+      )
+      expect(sheet.status).toBe(200)
+      const body = {
+        operationId: randomUUID(),
+        revisionId: revisionId(),
+        variantId: homeVariant,
+        origin: { kind: 'family_library', libraryLicenseId: license },
+      }
+      const attempts = '/members/activity-attempts'
+      const sibling = h.child()
+      h.state.teamAccounts.add(sibling.userId)
+      const other = { ...h.studentHeaders(sibling), 'x-auth-user-role': 'admin' }
+      expect((await h.call(other, 'POST', attempts, body)).status).toBe(403)
+      const started = await h.call(headers, 'POST', attempts, body)
+      expect(started.status).toBe(200)
+      expect(attemptOf(started.body)).toMatchObject({
+        origin: { kind: 'team_study', profileId: kid.profileId },
+      })
+      const id = attemptOf(started.body).id
+      const route = `${attempts}/${id}`
+      expect(
+        (
+          await h.call(headers, 'POST', `${route}/pause`, {
+            operationId: randomUUID(),
+            expectedVersion: 1,
+          })
+        ).status,
+      ).toBe(200)
+      expect(attemptOf((await h.call(headers, 'GET', route)).body).state).toBe('paused')
+      expect((await h.call(other, 'GET', route)).status).toBe(404)
+      expect(JSON.stringify((await h.call(headers, 'GET', `${path}/progress`)).body)).toContain(id)
+      expect(
+        (
+          await h.call(headers, 'POST', `${route}/resume`, {
+            operationId: randomUUID(),
+            expectedVersion: 2,
+          })
+        ).status,
+      ).toBe(200)
+      expect(
+        await h.db
+          .select()
+          .from(accessWorkStarts)
+          .where(eq(accessWorkStarts.profileId, kid.profileId)),
+      ).toHaveLength(0)
+      h.state.teamAccounts.delete(kid.userId)
+      expect((await access()).status).toBe(403)
+      expect((await h.call(headers, 'GET', route)).status).toBe(403)
+    })
 
   async function save(kid: Child, attemptId: string, project: unknown, expectedRevision: number) {
     const text = JSON.stringify(project)

@@ -2381,6 +2381,13 @@
       "when": 1797613981226,
       "tag": "0339_activity_assessment_plans",
       "breakpoints": true
+    },
+    {
+      "idx": 340,
+      "version": "7",
+      "when": 1797627826006,
+      "tag": "0340_individual_team_study",
+      "breakpoints": true
     }
   ]
 }

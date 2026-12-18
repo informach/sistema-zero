@@ -278,7 +278,6 @@ export class ActivityAttemptService {
     if (
       !authority ||
       !learner.teamCandidate ||
-      !learner.familyId ||
       learner.actor.userId !== learner.accountId ||
       learner.context.scope.verifiedActor.supportCaseId !== null
     )
@@ -567,6 +566,20 @@ export class ActivityAttemptService {
 
   // ── Começar, recomeçar, trocar variante ─────────────────────────────────────────────────
 
+  private soloOrigin(learner: ActivityLearner, licenseId: string, team: boolean) {
+    if (team)
+      return {
+        familyId: null,
+        origin: { kind: 'team_study' as const, profileId: learner.profileId },
+      }
+    const familyId = learner.familyId
+    if (!familyId) throw new ActivityAccessDeniedError()
+    return {
+      familyId,
+      origin: { kind: 'family_library' as const, familyId, libraryLicenseId: licenseId },
+    }
+  }
+
   async start(input: ActivityLearnerInput, raw: unknown): Promise<ActivityPlayerView> {
     const command = parse(StartActivityAttemptCommandSchema, raw)
     const learner = await this.learner(input)
@@ -575,13 +588,12 @@ export class ActivityAttemptService {
     const pinned = await this.startable(command.revisionId, command.variantId)
     const decision = await this.individualAccess(learner, pinned.revision.libraryId, 'start', null)
     if (
-      !learner.familyId ||
-      ('teamKey' in decision
+      'teamKey' in decision
         ? decision.teamKey !== licenseId
-        : !decision.sourceGrantIds.includes(licenseId))
+        : !decision.sourceGrantIds.includes(licenseId)
     )
       throw new ActivityAccessDeniedError()
-    const familyId = learner.familyId
+    const source = this.soloOrigin(learner, licenseId, 'teamKey' in decision)
     const policy = this.policy(pinned, command.variantId)
     const originalStart =
       'teamKey' in decision
@@ -620,12 +632,11 @@ export class ActivityAttemptService {
           id: attemptIdFor(learner.profileId, command.operationId),
           profileId: learner.profileId,
           creatorAccountId: learner.accountId,
-          familyId,
+          ...source,
           libraryId: pinned.revision.libraryId,
           activityId: pinned.revision.activityId,
           revisionId: pinned.revision.id,
           variantId: command.variantId,
-          origin: { kind: 'family_library', familyId, libraryLicenseId: licenseId },
           libraryLicenseId: licenseId,
           policy,
           state: 'created',
@@ -686,8 +697,8 @@ export class ActivityAttemptService {
         : decision.sourceGrantIds.includes(previous.libraryLicenseId)
           ? previous.libraryLicenseId
           : decision.sourceGrantIds[0]
-    if (!licenseId || !learner.familyId) throw new ActivityAccessDeniedError()
-    const familyId = learner.familyId
+    if (!licenseId) throw new ActivityAccessDeniedError()
+    const source = this.soloOrigin(learner, licenseId, 'teamKey' in decision)
     const policy = this.policy(pinned, nextVariant)
     const originalStart =
       'teamKey' in decision
@@ -731,12 +742,11 @@ export class ActivityAttemptService {
           id: attemptIdFor(learner.profileId, command.operationId),
           profileId: learner.profileId,
           creatorAccountId: learner.accountId,
-          familyId,
+          ...source,
           libraryId: pinned.revision.libraryId,
           activityId: pinned.revision.activityId,
           revisionId: pinned.revision.id,
           variantId: nextVariant,
-          origin: { kind: 'family_library', familyId, libraryLicenseId: licenseId },
           libraryLicenseId: licenseId,
           policy,
           state: 'created',
