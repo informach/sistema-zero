@@ -4,6 +4,7 @@ export const levelNames = {
   inventor: 'Básico',
   'realizador-basico': 'Básico',
   'realizador-intermediario': 'Intermediário',
+  'realizador-avancado': 'Avançado',
   'visionario-basico': 'Básico',
   'visionario-intermediario': 'Intermediário',
   'visionario-avancado': 'Avançado',
@@ -62,25 +63,30 @@ export async function gameDocument(signal: AbortSignal, level: keyof typeof leve
   const prefix = level === 'basico' ? '' : level + '/'
   const drawingLevel = mathDrawingLevel(level)
   const common = drawingLevel === level ? prefix : drawingLevel + '/'
-  // O Intermediário do Realizador usa a mesma tela do Básico, mas tem sua própria oficina.
-  const sharedStyle = level === 'realizador-intermediario' ? 'realizador-basico/' : common
-  const [html, css, inventorCss, sharedCss, extra, map, draw, play, images] = await Promise.all([
-    asset('tela.html'),
-    asset('tela.css'),
-    band !== 'Construtor' ? asset('inventor/tela.css') : '',
-    sharedStyle !== prefix ? asset(sharedStyle + 'tela.css') : '',
-    prefix && level !== 'inventor' ? asset(prefix + 'tela.css') : '',
-    asset(prefix + 'mapa.js'),
-    asset(common + 'desenhos.js'),
-    asset(prefix + 'jogos.js'),
-    band === 'Realizador' ? [] : Promise.all(['thinking', 'speaking', 'celebrating'].map(mascot)),
-  ])
+  // Os três mapas do Realizador compartilham a tela base. Cada oficina tem seu próprio desenho.
+  const sharedStyle = band === 'Realizador' ? 'realizador-basico/' : common
+  const [html, css, inventorCss, sharedCss, panelsCss, extra, map, draw, play, images] =
+    await Promise.all([
+      asset('tela.html'),
+      asset('tela.css'),
+      band !== 'Construtor' ? asset('inventor/tela.css') : '',
+      sharedStyle !== prefix ? asset(sharedStyle + 'tela.css') : '',
+      level === 'realizador-avancado' ? asset('realizador-intermediario/tela.css') : '',
+      prefix && level !== 'inventor' ? asset(prefix + 'tela.css') : '',
+      asset(prefix + 'mapa.js'),
+      asset(common + 'desenhos.js'),
+      asset(prefix + 'jogos.js'),
+      band === 'Realizador' ? [] : Promise.all(['thinking', 'speaking', 'celebrating'].map(mascot)),
+    ])
   const code = [`const pics=${JSON.stringify(images)};`, map, draw, play].join('\n;\n')
   return html
     .replaceAll('Construtor', band)
     .replaceAll('Para o adulto', band === 'Visionário' ? 'Trabalho em dupla' : 'Para o adulto')
     .replace('data-band="construtor"', `data-band="${theme}"`)
     .replaceAll('Básico', levelNames[level])
-    .replace('<!-- ESTILOS -->', () => `<style>${css}${inventorCss}${sharedCss}${extra}</style>`)
+    .replace(
+      '<!-- ESTILOS -->',
+      () => `<style>${css}${inventorCss}${sharedCss}${panelsCss}${extra}</style>`,
+    )
     .replace('<!-- JOGOS -->', () => `<script>${code}</script>`)
 }
