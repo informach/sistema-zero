@@ -48,11 +48,14 @@ function matches(cells, target) {
   return false
 }
 function workshop(j) {
+  const amount = pieces.length === 6 ? 'seis' : 'cinco'
   tip =
-    'Observe as três camadas. Observe a peça 4, que ocupa as três camadas e alcança as duas bordas da base. Gire a base e compare as duas vistas antes de encaixar as demais.'
+    pieces.length === 6
+      ? 'Observe as três camadas. Comece pela peça 1, com onze cubos, e reserve uma coluna inteira para a peça 3. Gire a base e compare as duas vistas antes de encaixar as demais.'
+      : 'Observe as três camadas. Comece pela peça 4, que ocupa as três camadas e alcança as duas bordas da base. Gire a base e compare as duas vistas antes de encaixar as demais.'
   if (!j)
     return panel(
-      'Previsão · cinco peças',
+      `Previsão · ${amount} peças`,
       flex(
         pieces
           .map((p, k) =>
@@ -86,7 +89,7 @@ function workshop(j) {
       break
     }
   }
-  detail = 'As cinco peças cobrem o bloco 3 × 3 × 3 sem buracos nem sobreposições.'
+  detail = `As ${amount} peças cobrem o bloco 3 × 3 × 3 sem buracos nem sobreposições.`
   return panel(
     'Escolha uma peça',
     flex(
@@ -685,7 +688,7 @@ function finishFlags() {
       'aria-label',
       score.getAttribute('aria-label') + ', ' + n + ' desafios concluídos',
     )
-    score.title = n + ' de 35 desafios finais concluídos'
+    score.title = `${n} de ${games.length} desafios finais concluídos`
   }
 }
 function addLiveTools() {
