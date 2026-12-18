@@ -35,6 +35,7 @@ const games = new Map([
   ['educacao-financeira-inventor-intermediario', 46],
   ['educacao-financeira-inventor-avancado', 46],
   ['educacao-financeira-arquiteto-basico', 48],
+  ['educacao-financeira-arquiteto-intermediario', 48],
   ['educacao-financeira-construtor-basico', 44],
   ['educacao-financeira-construtor-intermediario', 44],
   ['educacao-financeira-construtor-avancado', 44],
@@ -100,7 +101,7 @@ for (const library of catalog.libraries) {
         assert(!Object.hasOwn(publicData, 'solution'))
         if (definition.kind === 'faisca_game' && definition.config.mechanic === 'fin_arquiteto') {
           const { solution, config } = definition
-          assert.equal(library.slug, 'educacao-financeira-arquiteto-basico')
+          assert.equal(library.slug, 'educacao-financeira-arquiteto-' + (config.tier ?? 'basico'))
           assert(solution.mechanic === 'fin_arquiteto')
           for (const values of solution.accepted) {
             const play = {

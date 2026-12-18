@@ -12,7 +12,10 @@ import {
   isExploradorGame,
 } from '@sistemazero/core/activity-games'
 import { FAISCA_BASICO_ACTIVITIES } from '@sistemazero/core/activity-games/catalog'
-import { arquitetoCatalogue } from '@sistemazero/core/activity-games/catalog-arquiteto'
+import {
+  arquitetoCatalogue,
+  arquitetoIntermediateCatalogue,
+} from '@sistemazero/core/activity-games/catalog-arquiteto'
 import { FAISCA_AVANCADO_ACTIVITIES } from '@sistemazero/core/activity-games/catalog-avancado'
 import {
   advancedCatalogue,
@@ -137,9 +140,11 @@ const ROUNDS = FAISCA_BASICO_ACTIVITIES.flatMap((activity) =>
 
 /** As rodadas da Educação financeira (chave `ef-jogo-rodada`): moedinhas, preços e escolhas. */
 
-const ARQUITETO_ROUNDS = arquitetoCatalogue.flatMap((activity) =>
+const ARQUITETO_GAMES = [...arquitetoCatalogue, ...arquitetoIntermediateCatalogue]
+const ARQUITETO_ROUNDS = ARQUITETO_GAMES.flatMap((activity) =>
   activity.rounds.map((round, index) => ({
-    key: 'arquiteto-fin-' + activity.number + '-' + index,
+    key:
+      'arquiteto-fin-' + (activity.tier ? activity.tier + '-' : '') + activity.number + '-' + index,
     activity,
     index,
     round,
@@ -418,10 +423,15 @@ export function ActivityFaiscaGameEditor({ id, value, disabled, onChange }: Prop
               ))}
             </optgroup>
           ))}
-          {arquitetoCatalogue.map((game) => (
+          {ARQUITETO_GAMES.map((game) => (
             <optgroup
               key={game.key}
-              label={'Educação financeira · Arquiteto · Básico · ' + game.title}
+              label={
+                'Educação financeira · Arquiteto · ' +
+                (game.tier ? 'Intermediário' : 'Básico') +
+                ' · ' +
+                game.title
+              }
             >
               {ARQUITETO_ROUNDS.filter((o) => o.activity === game).map((o) => (
                 <option key={o.key} value={o.key}>
@@ -543,7 +553,9 @@ export function ActivityFaiscaGameEditor({ id, value, disabled, onChange }: Prop
           para mudar o catálogo em{' '}
           <code>
             {config.mechanic === 'fin_arquiteto'
-              ? 'core/src/activity-games/arquiteto-cenas.json'
+              ? config.tier
+                ? 'core/src/activity-games/arquiteto-intermediario-cenas.json'
+                : 'core/src/activity-games/arquiteto-cenas.json'
               : config.mechanic === 'fin_inventor'
                 ? config.tier
                   ? `core/src/activity-games/inventor-${config.tier}-cenas.json`

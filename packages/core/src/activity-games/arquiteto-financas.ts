@@ -1,12 +1,15 @@
 import { z } from 'zod'
 import data from './arquiteto-cenas.json'
+import intermediate from './arquiteto-intermediario-cenas.json'
 
 // Evita propagar a união de todos os cenários JSON pelos consumidores do jogo.
 type ArquitetoActivity = {
+  original?: string
   title: string
   skill: string
   img: string
   words: string[]
+  sources?: string[]
   rounds: {
     kind: string
     q: string
@@ -25,13 +28,17 @@ type ArquitetoActivity = {
     ask?: string
     proof?: string[]
     evidence?: string
-    training?: { q: string; items: string[]; img: string }
+    training?: { q: string; items?: string[]; img?: string; init?: number[]; rows?: string[] }
     cue?: string
     forecast?: string[]
   }[]
 }
 export const arquitetoGames: ArquitetoActivity[] = data
-export const arquitetoTitle = (title: string) => title + ' · Finanças do Arquiteto · Básico'
+export const arquitetoIntermediateGames: ArquitetoActivity[] = intermediate
+export const arquitetoTitle = (title: string, tier?: 'intermediario') =>
+  title + ' · Finanças do Arquiteto · ' + (tier ? 'Intermediário' : 'Básico')
+export const arquitetoCollection = (c: ArquitetoConfig) =>
+  c.tier ? arquitetoIntermediateGames : arquitetoGames
 const mechanic = z.literal('fin_arquiteto')
 const values = z.array(z.number().int().min(-12).max(20)).min(1).max(5).readonly()
 const reason = z.number().int().min(-1).max(2)
@@ -39,6 +46,7 @@ const text = z.string().trim().min(1).max(800)
 export const arquitetoConfig = z
   .strictObject({
     mechanic,
+    tier: z.literal('intermediario').optional(),
     game: z.number().int().min(1).max(data.length),
     round: z.number().int().min(1).max(3),
     card: z.never().optional(),
@@ -73,7 +81,7 @@ export type ArquitetoConfig = z.infer<typeof arquitetoConfig>
 export type ArquitetoPlay = z.infer<typeof arquitetoPlay>
 export type ArquitetoSolution = z.infer<typeof arquitetoSolution>
 export function arquitetoScene(c: ArquitetoConfig) {
-  const scene = arquitetoGames[c.game - 1]?.rounds[c.round - 1]
+  const scene = arquitetoCollection(c)[c.game - 1]?.rounds[c.round - 1]
   if (!scene) throw Error('Rodada desconhecida.')
   return scene
 }
@@ -95,7 +103,7 @@ export function arquitetoBoard(c: ArquitetoConfig, p: ArquitetoPlay) {
     return true
   }
   const valid =
-    (c.game === 48 || (!p.audit && !p.opened)) &&
+    (c.game === (c.tier ? 22 : 48) || (!p.audit && !p.opened)) &&
     possible(p.values) &&
     (!p.proving || Boolean(scene.proof)) &&
     (p.guess === undefined || c.round === 2) &&

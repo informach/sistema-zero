@@ -229,7 +229,7 @@ def generate():
     for band,folder in TARGETS.items():
         for tier in TIERS:
             # A versão 3 vem do catálogo de jogos. O manifesto v2 fica como histórico.
-            if (band == 'arquiteto' and tier == 'basico') or (band in ('faisca', 'explorador', 'construtor', 'inventor') and tier in ('basico', 'intermediario', 'avancado')):
+            if (band == 'arquiteto' and tier in ('basico','intermediario')) or (band in ('faisca', 'explorador', 'construtor', 'inventor') and tier in ('basico', 'intermediario', 'avancado')):
                 slug = 'educacao-financeira-' + band + '-' + tier
                 file = folder / 'nativo' / (slug + '-jogos-03.biblioteca.json')
                 games = read(file)

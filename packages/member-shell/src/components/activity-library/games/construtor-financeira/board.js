@@ -14,7 +14,8 @@ import {
 } from '@sistemazero/core/activity-games/inventor-financas'
 import images from '../vila/art.json'
 import IC from '../vila/icons.json'
-import { mountArquiteto } from './arquiteto'
+import { arquitetoStyles, mountArquiteto } from './arquiteto'
+import { mountIntermediate } from './arquiteto-intermediario'
 import { advancedBoard, advancedModel, advancedStyles } from './avancado'
 import {
   extraArt,
@@ -196,14 +197,23 @@ function calculate(n, m, v, s) {
 
 /** @param {HTMLElement} element @param {import('./screen').FinanceHost} host */
 export function mountFinance(element, host) {
-  if (host.tier === 'arquiteto')
-    return mountArquiteto(
+  if (host.tier === 'arquiteto' || host.tier === 'arquiteto-intermediario') {
+    const mid = host.tier === 'arquiteto-intermediario'
+    const mount = mid ? mountIntermediate : mountArquiteto
+    return mount(
       element,
       host,
       { ...ART, juice: ART.mug },
-      styles + extraStyles + advancedStyles + inventorStyles + investigationStyles + labStyles,
+      styles +
+        extraStyles +
+        advancedStyles +
+        inventorStyles +
+        investigationStyles +
+        labStyles +
+        (mid ? arquitetoStyles : ''),
       escapeText,
     )
+  }
   const investigating = host.tier === 'inventor-intermediario'
   const advancedInventor = host.tier === 'inventor-avancado'
   const research = investigating || advancedInventor
