@@ -105,3 +105,17 @@ Em staging, após o deploy de Members, Admin e Kids, faça a prévia autenticada
 O gerador do Arquiteto também cobre o Avançado. As partes 01 e 02 preservam as 48 origens. Apenas a revisão de jogos 03 integra o catálogo. Use `bun docs/aulas-interativas/arquiteto/educacao-financeira/bibliotecas/gerar-jogos.ts --check` e `bun test packages/core/tests/activity-games-arquiteto.test.ts packages/community-kids/tests/arquiteto-financeira.test.ts` para conferir as três edições.
 
 Em staging, com os serviços atualizados, confira na prévia autenticada de `docs/aulas-interativas/arquiteto/educacao-financeira/nativo/educacao-financeira-arquiteto-avancado-jogos-03.biblioteca.json` o slug, as 48 chaves e os conflitos. Audite as revisões vigentes após a publicação. No Kids, verifique a busca, as três estrelas e a retomada da justificativa na mesma aba. Na atividade 25, confira R$ 110 e R$ 105 na primeira estrela (4,76%) e R$ 112 e R$ 106 na segunda (5,66%). Na 43, teste duas divisões válidas do orçamento. Na 44, compare as curvas e a diferença de R$ 12,58 no mês 9. Na terceira estrela, confirme que a demonstração troca B por C e restaura as escolhas de quem está jogando.
+
+### Visionário · Educação financeira básica
+
+O catálogo usa somente `educacao-financeira-visionario-basico-jogos-03.biblioteca.json`. As duas partes anteriores preservam a origem das 48 chaves. As revisões antigas continuam identificáveis para as tentativas anteriores. Para regenerar o manifesto e o roteiro de narração, execute o primeiro comando sem `--check`.
+
+```sh
+bun docs/aulas-interativas/visionario/educacao-financeira/bibliotecas/gerar-jogos.ts --check
+bun docs/aulas-interativas/educacao-financeira/_producao/verificar-nativo.ts
+bun test packages/core/tests/activity-games-visionario.test.ts packages/community-kids/tests/visionario-financeira.test.ts
+```
+
+Em staging, depois de atualizar Members, Admin e Kids, confira a prévia autenticada do manifesto em `visionario/educacao-financeira/nativo`. Confirme o slug, as 48 chaves, a versão e os conflitos. Depois da importação, confira as 48 revisões publicadas e o mapa de 144 estrelas no Kids. O teste local do catálogo não comprova publicação no ambiente.
+
+Na atividade 1, verifique as duas combinações de R$ 90. Na terceira estrela, mude o kit de R$ 30 para R$ 35 e registre a diferença no caderno. Na 13, compare o anúncio e o comunicado do Copom. No projeto, guarde cenários com 60 e 80 pagantes, preço de R$ 10 e custo individual de R$ 3. Reduza a projeção em 15 pessoas. O saldo de B passa a R$ 65. Ajuste apenas B para 85 e confira R$ 100 após a queda. O parecer e os registros livres ficam na aba. A correção das três estrelas é feita no servidor.

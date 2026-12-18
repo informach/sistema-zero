@@ -92,6 +92,7 @@ export function LibraryActivities({
   )
     return (
       <FinanceMap
+        subjectKey={subjectKey}
         key={subjectKey + libraryId}
         library={libraryId}
         items={items}

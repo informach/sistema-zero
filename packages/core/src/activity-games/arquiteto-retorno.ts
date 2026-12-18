@@ -1,12 +1,12 @@
 import {
-  type ArquitetoConfig,
-  type ArquitetoPlay,
-  type ArquitetoSolution,
   arquitetoScene,
+  type FinanceAnswer,
+  type FinanceConfig,
+  type FinanceMove,
 } from './arquiteto-financas'
 
 // As jogadas guardam índices. Para calcular o efeito da decisão, leia os valores dos controles.
-export function orientarArquiteto(c: ArquitetoConfig, p: ArquitetoPlay, s: ArquitetoSolution) {
+export function orientarArquiteto(c: FinanceConfig, p: FinanceMove, s: FinanceAnswer) {
   const scene = arquitetoScene(c),
     v = p.values,
     [a = 0, b = 0] = s.accepted[0] ?? [],
