@@ -4,9 +4,10 @@ import {
   pintaCausalRevisionSchema,
 } from '@sistemazero/core/creations/pinta-causal'
 import { PintaLocalStorageError } from '../core/localStorageErrors'
+import { PINTA_CAUSAL_PIN_BLOBS_KEY } from './assetAuthorityKeys'
 import type { LocalCausalState, PintaCandidateBytes, PintaPreparedPut } from './localCausalOutbox'
 
-export const PINTA_CAUSAL_PIN_BLOBS_KEY = 'pinta:sync:observed-resources'
+export { PINTA_CAUSAL_PIN_BLOBS_KEY } from './assetAuthorityKeys'
 export interface PintaPinBasis {
   itemId: string
   localRevision: string | null
