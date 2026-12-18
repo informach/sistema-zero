@@ -523,6 +523,13 @@ describe('Usar no jogo', () => {
   })
 
   test('um critério de vista do Molda é de olhar no Pinta (não pede para ligar)', () => {
+    for (const vista of ['frente', 'lado', 'cima', 'perspectiva'] as const) {
+      expect(lerContexto(vista, [forma('a', '#000000')])).toEqual({
+        selo: 'olhar',
+        nota: C.contexto[vista],
+        razao: null,
+      })
+    }
     const deFrente = criterio({ contexto: 'frente' })
     expect(conferirCriterio(deFrente, [forma('a', '#000000')], [], true)).toEqual({
       tipo: 'marcar',

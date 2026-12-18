@@ -442,7 +442,6 @@ describe('Conferir em contextos', () => {
     await abrir(cenario([retangulo('a', AMARELO)], CORES))
     fireEvent.click(tarefas().getByRole('button', { name: A.tarefas.conferir }))
     const sugestao = A.sugestao[0]
-    if (!sugestao) throw new Error('Falta a sugestão do critério noturno')
     fireEvent.click(botao(sugestao.nome))
     await esperar(() => expect(trabalho()?.criterios?.[0]?.nome).toBe(sugestao.nome))
     // Sem a noite ligada, pede para ligar.

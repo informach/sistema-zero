@@ -404,11 +404,16 @@ function coresPorArea(shapes: readonly VectorShape[]): string[] {
 /** A diferença de tom que ainda separa duas cores sem cor (a do canvas). */
 export const DIFERENCA_DE_TOM = 0.06
 
+function vistaDoMolda(contexto: ArquitetoContexto): contexto is (typeof ARQUITETO_VISTAS)[number] {
+  return ARQUITETO_VISTAS.some((vista) => contexto === vista)
+}
+
 /** O que o contexto mostra do quadro: medido (céus, sem cor, daltonismo) ou para olhar. */
 export function lerContexto(
   contexto: ArquitetoContexto,
   shapes: readonly VectorShape[],
 ): LeituraDoContexto {
+  if (vistaDoMolda(contexto)) return { selo: 'olhar', nota: C.contexto[contexto], razao: null }
   if (contexto === 'icone') return { selo: 'olhar', nota: C.notaIcone, razao: null }
   if (contexto === 'silhueta') return { selo: 'olhar', nota: C.notaSilhueta, razao: null }
   if (contexto === 'longe') return { selo: 'olhar', nota: C.notaLonge, razao: null }
@@ -461,8 +466,8 @@ export function conferirCriterio(
 ): Conferencia {
   const contexto = criterio.contexto
   // As vistas do Molda (`frente`, `lado`...) não existem no palco do Pinta: o critério é de olhar.
-  const vista = contexto !== null && (ARQUITETO_VISTAS as readonly string[]).includes(contexto)
-  if (contexto && !vista && !ligados.includes(contexto)) return { tipo: 'ligar', contexto }
+  if (contexto && !vistaDoMolda(contexto) && !ligados.includes(contexto))
+    return { tipo: 'ligar', contexto }
   if (contexto && CONTEXTOS_MEDIDOS.includes(contexto)) {
     const leitura = lerContexto(contexto, shapes)
     if (leitura.selo === 'olhar') return { tipo: 'nada' }

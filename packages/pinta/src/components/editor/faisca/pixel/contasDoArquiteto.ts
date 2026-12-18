@@ -233,13 +233,13 @@ export function comArteDe<A extends PixelLayeredAsset>(
   outra: PixelLayeredAsset,
 ): A | null {
   if (outra.kind !== atual.kind) return null
-  const arte: Record<string, unknown> = { ...outra }
-  for (const chave of IDENTIDADE_E_TRABALHO) delete arte[chave]
-  const fica: Record<string, unknown> = {}
-  for (const chave of IDENTIDADE_E_TRABALHO)
-    if ((atual as unknown as Record<string, unknown>)[chave] !== undefined)
-      fica[chave] = (atual as unknown as Record<string, unknown>)[chave]
-  return { ...arte, ...fica } as A
+  const arte = { ...outra }
+  for (const chave of IDENTIDADE_E_TRABALHO) {
+    const valor = Reflect.get(atual, chave)
+    if (valor === undefined) Reflect.deleteProperty(arte, chave)
+    else Reflect.set(arte, chave, valor)
+  }
+  return arte as A
 }
 
 /**

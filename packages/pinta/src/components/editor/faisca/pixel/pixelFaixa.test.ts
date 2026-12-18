@@ -198,7 +198,10 @@ describe('as contas do Arquiteto no pixel (contasDoArquiteto)', () => {
       0,
     )
     if (!agora) throw new Error('decisão esperada')
+    a.sourceRef = 'alternativa-anterior'
     const volta = comArteDe(agora, a)
+    expect(volta).not.toHaveProperty('sourceRef')
+    expect(a.sourceRef).toBe('alternativa-anterior')
     expect(volta?.id).toBe(agora.id)
     expect(volta?.name).toBe('agora')
     expect(volta?.frameWidth).toBe(8)
