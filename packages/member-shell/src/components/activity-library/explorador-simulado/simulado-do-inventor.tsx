@@ -507,7 +507,9 @@ export function PlayerDoInventor({
       : `Os ${explicadas} itens c o adulto confere pela rubrica.`
     : null
   const tempoFinal = estado.relogioFoiVisto ? `em ${minutos} min, de ${simulado.minutos}` : null
-  const conferiu = correcao ? conferiuESupos(simulado, correcao, conferidas, marcadas) : ['', '']
+  const conferiu: readonly [string, string] = correcao
+    ? conferiuESupos(simulado, correcao, conferidas, marcadas)
+    : ['', '']
   const treinos = correcao ? valeTreinarNoInventor(simulado, correcao, retrato ? 3 : 4) : []
   const quadrados: QuadradoDoResultado[] = simulado.questoes.map((x, i) => {
     const n = unidades[daUnidade[i] ?? 0]?.numero ?? i + 1
