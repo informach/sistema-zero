@@ -5,7 +5,7 @@ import { sessionFetch } from '@sistemazero/member-shell/lib/session-fetch'
 import Link from 'next/link'
 import { useRef, useState } from 'react'
 import { ChildLimits } from '@/app/(app)/minha-familia/_components/child-limits'
-import { familyHref } from '@/app/(app)/minha-familia/parent-routes'
+import { familyHref, PARENT_SUPPORT_HREF } from '@/app/(app)/minha-familia/parent-routes'
 import { SalvoComDesfazer, useSalvoComDesfazer } from '@/components/familia/estados'
 import { StudyDeviceManager } from '@/components/familia/parents/study-device-manager'
 import type { ArquipelagoDaCrianca, CriancaPagina, LimitesDaCrianca } from '@/lib/crianca-data'
@@ -27,17 +27,30 @@ export function LimitesAba({ pagina }: { pagina: CriancaPagina }) {
     arquipelago: null,
     irmaos: [],
   }
-  const aparelhos = limites.aparelhos ? (
-    <StudyDeviceManager
-      profileId={crianca.id}
-      name={crianca.name}
-      accountId={pagina.contaId}
-      inicial={limites.aparelhos}
-      escola={pagina.escola !== null}
-      band={crianca.band}
-      photoUrl={crianca.photoUrl}
-    />
-  ) : null
+  const aparelhos =
+    crianca.pendente && permissoes.organiza ? (
+      <section className="sz-card flex flex-col gap-2">
+        <h2 className="sz-h3">Aparelhos</h2>
+        <p>Quando o perfil estiver ativo, você poderá autorizar um aparelho para entrar no Kids.</p>
+        <Link
+          href={PARENT_SUPPORT_HREF}
+          prefetch={false}
+          className="font-bold text-(--link) hover:underline"
+        >
+          Pedir ajuda com a ativação
+        </Link>
+      </section>
+    ) : limites.aparelhos ? (
+      <StudyDeviceManager
+        profileId={crianca.id}
+        name={crianca.name}
+        accountId={pagina.contaId}
+        inicial={limites.aparelhos}
+        escola={pagina.escola !== null}
+        band={crianca.band}
+        photoUrl={crianca.photoUrl}
+      />
+    ) : null
   const arquipelago = limites.arquipelago ? (
     <NoArquipelago
       perfilId={crianca.id}

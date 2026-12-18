@@ -148,15 +148,17 @@ function Cabecalho({ pagina }: { pagina: CriancaPagina }) {
           ) : null}
         </div>
       </div>
-      <KidsHandoffButton
-        profileId={crianca.id}
-        childName={crianca.name}
-        next={pagina.aluno}
-        band={crianca.band}
-        photoUrl={crianca.photoUrl}
-        restante={restante}
-        className="sz-btn gap-2 max-md:w-full"
-      />
+      {crianca.pendente ? null : (
+        <KidsHandoffButton
+          profileId={crianca.id}
+          childName={crianca.name}
+          next={pagina.aluno}
+          band={crianca.band}
+          photoUrl={crianca.photoUrl}
+          restante={restante}
+          className="sz-btn gap-2 max-md:w-full"
+        />
+      )}
     </div>
   )
 }
