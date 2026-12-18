@@ -793,7 +793,7 @@
           }
         ]
       ],
-      "ponte": "Um painel retangular tem lados que somam 13 m e área de 40 m². Quais são os lados?"
+      "ponte": "Um painel retangular tem área de 40 m². A largura e a altura somam 13 m. Quais são essas duas medidas?"
     },
     {
       "numero": 20,
@@ -954,7 +954,7 @@
           }
         ]
       ],
-      "ponte": "Duas caixas retangulares têm largura e altura iguais. A segunda tem o triplo da profundidade. A vista frontal permite saber qual tem maior volume?"
+      "ponte": "Duas caixas retangulares têm a mesma largura e a mesma altura, mas profundidades diferentes. Só pela vista frontal, dá para saber qual tem maior volume?"
     },
     {
       "numero": 25,
