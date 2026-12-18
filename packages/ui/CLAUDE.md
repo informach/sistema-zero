@@ -1,5 +1,12 @@
 # CLAUDE.md — @sistemazero/ui
 
+## `EditorFrameNav`: só a seta e o menu (18/12/2026)
+
+`editor-frame.tsx` exporta `EditorFrameNav({frame, back})`: o cabeçalho azul-marinho
+(`.sz-ed-top--nav`) só com a seta (`FrameBack`) e o `ToolSwitcher`, sem título nem ações. O Família
+o põe por cima do Pinta, do Molda e do Estúdio originais; o `EditorFrameHeader` completo segue no
+Pensa.
+
 ## A moldura dos editores do Família: `editor-frame` (17/12/2026, Pensa do Família, lote D)
 
 `src/components/ui/editor-frame.tsx` (`@sistemazero/ui/editor-frame`) é a moldura comum do Pensa,

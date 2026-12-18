@@ -86,6 +86,7 @@ export function PintaClient({
   viewerId,
   audience = 'kids',
   frame = null,
+  hostBack = true,
   band,
   creationSource,
   studioAvailable,
@@ -102,6 +103,8 @@ export function PintaClient({
   audience?: 'adult' | 'kids'
   /** A moldura do Família (`familia/src/lib/criar.ts`); só a página adulta manda. */
   frame?: HostEditorFrameData | null
+  /** `false` quando o host já mostra a seta de voltar por cima (o cabeçalho do Família). */
+  hostBack?: boolean
   band?: AgeBand | null
   /** Virada, lote V6: onde as criações moram, pela leitura de acesso da página (o servidor decide). */
   creationSource?: ServerCreationSource
@@ -494,6 +497,7 @@ export function PintaClient({
     askHelp,
     askGuidance,
     frame,
+    hostBack,
   })
   // O "Preciso de ajuda" do aviso de recuperação da galeria: o canal de recados do aluno, ligado
   // só com a conta do Pinta dele (o aviso só existe com a nuvem da conta).

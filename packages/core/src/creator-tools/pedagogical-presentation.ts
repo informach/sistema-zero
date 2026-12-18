@@ -147,7 +147,12 @@ export function creatorBandArquitetoMais(band: AgeBand | null | undefined): bool
   return band === 'arquiteto' || band === 'visionario' || band === 'realizador'
 }
 
-export { type CreatorBandVisual, creatorBandVisual } from './band-visual'
+export {
+  type CreatorBandVisual,
+  type CreatorOriginalTool,
+  creatorBandVisual,
+  creatorToolIsOriginalForBand,
+} from './band-visual'
 
 /** Realizador usa as oficinas completas. O Pensa mantém seu quadro próprio. */
 export function creatorDefaultDetail(tool: PedagogicalCreatorTool, band: AgeBand | null) {
