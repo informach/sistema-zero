@@ -28,8 +28,9 @@
  * `withPintaSchemaStamp` tira os campos antes, e o envelope acompanha o que sobrou.
  *
  * A v13 (Visionário, 18/12/2026) é a do trabalho do Visionário (`visionario`) no vetor e no pixel
- * (`assetNeedsVisionarioEnvelope`, `core/visionarioFormat.ts`). O leitor do Arquiteto (até 12)
- * recusa o arquivo inteiro. Só sai com `VISIONARIO_FORMATO.grava` (o passo B).
+ * e das versões do pixel (`versions`, retratos já codificados em RLE/base64, que o codec do
+ * arquivo leva como estão; `assetNeedsVisionarioEnvelope`, `core/visionarioFormat.ts`). O leitor
+ * do Arquiteto (até 12) recusa o arquivo inteiro. Só sai com `VISIONARIO_FORMATO.grava` (o passo B).
  */
 
 import { tileLayerToWire } from '../assets/wire'
@@ -647,8 +648,9 @@ export function assetNeedsV12(asset: PintaAsset): boolean {
 }
 
 /**
- * O desenho GRAVA o trabalho do Visionário? Só o envelope 13 descreve. Decide pelo que os
- * gravadores escrevem agora (`withPintaWriterGates`): no passo A o campo sai e o envelope não sobe.
+ * O desenho GRAVA o trabalho do Visionário (ou versões no pixel, 18/12/2026)? Só o envelope 13
+ * descreve. Decide pelo que os gravadores escrevem agora (`withPintaWriterGates`): no passo A os
+ * campos saem e o envelope não sobe.
  */
 export function assetNeedsV13(asset: PintaAsset): boolean {
   return assetNeedsVisionarioEnvelope(withPintaWriterGates(asset))

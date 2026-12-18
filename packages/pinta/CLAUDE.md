@@ -47,7 +47,8 @@ O pixel do Visionário é outra frente (`faisca/pixel/**`).
   do Arquiteto) + a intenção por animação (`IntencaoDoEstado`, `intencoes[animId]`).
 - **Painéis** (um por vez, Esc fecha): Proposta (objetivo/público; critérios com "Pessoas: n de m";
   primeira versão e fora; marcos com Começar/Terminar, o real ±1, Renegociar com recado obrigatório;
-  a nota de `folgaDasEstimativas`), Decisões e Versões (os do Arquiteto), Entrega (ficha: para quem,
+  a nota de `folgaDasEstimativas`; as contas dos marcos e do `novoAprender` delegam ao núcleo,
+  `visionarioNovoMarco` e irmãs em `core/creations/visionario-work.ts`, comuns ao Molda), Decisões e Versões (os do Arquiteto), Entrega (ficha: para quem,
   como usar, créditos com licença e "o que mudei", limites com "Trazer do que registrei", Baixar,
   Exportar, Usar no jogo pelo `prontoParaOJogo`, "Trazer de volta"; "entregar não publica") e Apoios
   (Começar por aqui = estudos numa cópia; Aprofundar = critério novo na Proposta; "O que eu quero
@@ -86,6 +87,34 @@ do pixel (no pixel também sem `FAIXA_NO_PIXEL.liga`), byte a byte como antes. A
 ignoram (`semTrabalhoDoArquiteto` tira os dois campos; `conteudoDoPixelParaConferir` também) e o
 retrato das versões nunca o guarda. Teste: `core/vectorVisionarioFormat.test.ts` (os testes de
 "futuro" dos outros formatos passaram a usar o carimbo 5 e o envelope 14).
+
+**Versões no pixel (18/12/2026, plano `implemmente-a-proposta-transient-spindle.md` §A)**: decisão
+dela, as versões do pixel moram NO DESENHO (viajam com a conta, como as do vetor). `versions?:
+PintaPixelVersion[]` no `pixel-sprite` e no `pixel-background` (`core/project.ts`). O retrato
+(`PintaPixelVersionSnapshot`) guarda paleta (`paletteId`, `customPalette`, `extraColors`), camadas e
+quadros (sprite: `frameWidth`/`frameHeight` + animações com os cels por camada; cenário:
+`width`/`height` + `cels`), com os bitmaps CODIFICADOS (`EncodedBitmap` do `core/bitmapCodec.ts`,
+RLE em base64): o retrato é JSON puro e passa pela nuvem (o `pintaAssetToWire` espalha o asset), pelo
+`.pinta.json` (o `encodeAsset`/`decodeAsset` também) e pelo IndexedDB sem codec novo. Nunca guarda
+trabalho de faixa (plano, conferências, créditos, Arquiteto, Visionário). Funções puras em
+`core/pixelVersions.ts` (`snapshotPixelAsset`, `savePixelVersion`, `restorePixelVersion` com
+"Antes de voltar a …", `quadroDoRetratoDoPixel` para a miniatura), sobre o
+`appendNamedVersion`/`restoreNamedVersion` do núcleo (medida padrão: o JSON). Leitor
+`sanitizePixelVersions` (tetos `CREATION_VERSION_LIMITS`, saem as mais antigas): o retrato é
+ESTRITO (tamanho, nº de camadas = cels por quadro, e o RLE tem de cobrir exatamente o quadro,
+conferido por `sanitizeEncodedBitmap` SEM alocar o bitmap); retrato torto tira só a versão, nunca o
+desenho. O tamanho do retrato é o dele (voltar a um retrato de outro tamanho troca o tamanho, como
+no vetor). Gravadores: `withVisionarioWriterGate` tira as `versions` do pixel sem
+`VISIONARIO_FORMATO.grava`, e `withPintaWriterGates` sem `FAIXA_NO_PIXEL.liga`; com elas,
+envelope 13 (`assetNeedsVisionarioEnvelope`). As impressões (`conteudoDoPixelParaConferir`, logo
+`impressaoDoPixel`) ignoram as versões; a do bloco de aula (`assets/lessonFingerprint.ts`) as
+CONTA, como já conta as do vetor (nenhuma das duas tira `versions`). Histórico: o
+`retainedAssetBytes` conta o JSON das versões do pixel e o `sharedAssetParts` as entrega como parte
+compartilhada (chave = a lista, que passa igual entre passos). ⚠️ O pixel NÃO tem carimbo: um
+leitor anterior apaga `versions` calado ao regravar. A produção precisa receber este leitor no
+MESMO passo A do Visionário, antes do `grava` ligado (com o `grava` já ligado nesta branch, o
+leitor e o gravador sobem juntos; uma aba antiga aberta ainda pode regravar sem as versões).
+Testes: `core/pixelVersions.test.ts` e `core/pixelVisionarioFormat.test.ts`.
 
 ## O Pinta do Arquiteto (17/12/2026)
 
@@ -239,13 +268,26 @@ Pinta em pixel por padrão, e o bloco usa a tela da faixa de quem estuda.
   na Proposta com o MESMO id); Pessoas = `PalcoMostrarPixel` (o quadro achatado no tamanho do jogo,
   sem nome) + `ColunaPessoas` (consentimento só na tela; na aula só com `proposta.pedirTeste`);
   Custo = `ColunaCustoDoPixel` (`custoDoPixel`: quadradinhos pintados e cores usadas nos quadros
-  achatados, quadros; `pesoDoPixel` = `.pinta.json`; meta da Proposta; sem "Simplificar", o pixel
-  não tem estudo). Protótipo | Arte final: a paleta mostrada vira as 4 cores DA PALETA mais perto do
-  cinza (`cinzasDaPaleta`, do claro ao escuro; a cor na mão é puxada para elas) e trocar a fase é
-  só `fase` num commit; ⚠️ o pixel não tem versões no formato, então o protótipo NÃO é guardado
-  (a nota da arte diz isso). Rodapé: linha de estado e o Zappy só com "Pedir uma dica" (a dica do
-  painel aberto); o Ouvir lê a frase da ferramenta quando o recado tem texto da pessoa
-  (`setRecado(texto, fixa)`). Fora: "Começar por aqui" (estudos numa cópia) e "Trazer de volta".
+  achatados, quadros; `pesoDoPixel` = `.pinta.json`, com as versões, como o do vetor; meta da
+  Proposta; sem "Simplificar"). Protótipo | Arte final: a paleta mostrada vira as 4 cores DA PALETA
+  mais perto do cinza (`cinzasDaPaleta`, do claro ao escuro; a cor na mão é puxada para elas).
+  Rodapé: linha de estado e o Zappy só com "Pedir uma dica" (a dica do painel aberto); o Ouvir lê a
+  frase da ferramenta quando o recado tem texto da pessoa (`setRecado(texto, fixa)`).
+  - **Versões no desenho (18/12/2026)** (formato em "O formato do Visionário"): "Passar para a
+    arte final" = `passarParaArteNoPixel` (`pixel/versoesDoPixel.ts`): a versão "Protótipo" +
+    `fase`/`prototipoVersao` num commit (a nota da arte é a do vetor, `V.arteNota`; volta ao
+    protótipo = só a fase). Pílula Versões (só no Visionário, depois de Decisões):
+    `PainelVersoesDoPixel` (`pixel/PixelVersoes.tsx`, as classes do `PainelVersoes` do vetor, sem o
+    lado a lado): miniatura do primeiro quadro achatado do retrato com a paleta DELE, "Guardar
+    versão" com o porquê e "Voltar a esta" (guarda "Antes de voltar a …"), um commit cada; voltar
+    acerta a sessão (animação/camada que sumiram, quadro 0). Apoios: "Começar por aqui" com os
+    `V.estudos` do vetor (`onEstudo` do `PainelApoiosDoVisionario`): `abrirEstudoNoPixel` guarda a
+    versão temporária "Antes do estudo de …", a faixa "Voltar ao desenho" (`.pin-arquiteto-estudo`)
+    chama `sairDoEstudoNoPixel` (o desenho volta, o estudo fica em Versões como "Estudo de …").
+    Entrega: "Trazer de volta" (`onTrazer`) pelo `faisca/useTrazerDeVolta.ts`, o hook comum que saiu
+    do `useArquivoVetorial` (mesmo caminho da galeria: `readPintaBackupFile`, o leitor da oficina,
+    `gallery.importAssets`). Na aula: sem estudo e sem "Trazer de volta". O Comparar do pixel
+    (Arquiteto e Visionário) segue guardando a A no aparelho.
   Raiz `.pin-pixel--arquiteto.pin-pixel--visionario` (CSS no bloco "O PIXEL DE CADA FAIXA": toque 44,
   raio 12, contorno 1, degrau 2, ladrilho 28).
 - ⚠️ Fora do escopo: "Ajustar o quadro" no pixel; "Usar no jogo" do Inventor no pixel (só o
@@ -256,8 +298,10 @@ Pinta em pixel por padrão, e o bloco usa a tela da faixa de quem estuda.
   comum, ferramentas e letras por faixa, um Desfazer por ação, teto das camadas, Plano, Conferir com
   "Mudou depois", Arquiteto, Estados, aula com curadoria e `onFinish`; pedaço girado e espelhado
   num Desfazer, critérios, Comparar com "Ficar com a A", Arquivo e "Usar no jogo"; o Visionário:
-  portão nas duas posições, trilho, Protótipo | Arte final, Proposta, Testar com Contextos, Pessoas
-  e Custo, Entrega, rodapé e aula com Pessoas a pedido),
+  portão nas duas posições, trilho, Protótipo | Arte final guardando o protótipo num Desfazer,
+  Versões com miniatura, guardar e voltar, o estudo que abre e volta, "Trazer de volta" fora da aula
+  e ausente nela, Proposta, Testar com Contextos, Pessoas e Custo, Entrega, rodapé e aula com
+  Pessoas a pedido),
   `pixel/pixelFaixa.test.ts` (com as contas do Arquiteto) e `pixel/selection.test.ts`
   (`rotateFloatingInside`).
 

@@ -105,8 +105,8 @@ export function sanitizePixelWork(
 /**
  * O desenho como os gravadores podem escrevê-lo agora (o passo A do rollout): sem
  * `ARQUITETO_FORMATO.grava`, o vetor perde o `arquiteto`; sem `VISIONARIO_FORMATO.grava`, o vetor e
- * o pixel perdem o `visionario`; sem `FAIXA_NO_PIXEL.liga`, o pixel perde os campos novos. A MESMA
- * referência quando não há nada a tirar.
+ * o pixel perdem o `visionario` (e o pixel, as `versions`); sem `FAIXA_NO_PIXEL.liga`, o pixel perde
+ * os campos novos e as `versions`. A MESMA referência quando não há nada a tirar.
  */
 export function withPintaWriterGates<T extends PintaAsset>(input: T): T {
   const asset = withVisionarioWriterGate(input)
@@ -115,9 +115,12 @@ export function withPintaWriterGates<T extends PintaAsset>(input: T): T {
     return withoutArquitetoWork(asset) as T
   }
   if (ehPixel(asset)) {
-    if (FAIXA_NO_PIXEL.liga || !pixelNeedsFaixaFormat(asset)) return asset
+    // As versões do pixel (Visionário) também são das telas de faixa: saem sem `FAIXA_NO_PIXEL`.
+    if (FAIXA_NO_PIXEL.liga || (!pixelNeedsFaixaFormat(asset) && asset.versions === undefined))
+      return asset
     const copy: Record<string, unknown> = { ...asset }
     for (const key of PIXEL_FAIXA_KEYS) delete copy[key]
+    delete copy.versions
     return copy as T
   }
   return asset

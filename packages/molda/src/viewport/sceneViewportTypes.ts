@@ -10,6 +10,7 @@ import type { SceneSkinPaintSample } from '../scene/skinPaint'
 import type { SceneCutPoint } from '../scene/solidCutPoints'
 import type { SceneSkinPaintPreview } from '../state/sceneSkinPaintGesture'
 import type { CapturedPaintActions } from './CapturedPaintInput'
+import type { SceneSection } from './planoDoCorte'
 import type { SceneAreaTool } from './SceneAreaSelection'
 import type { ScenePreviewGuideState } from './ScenePreviewGuide'
 import type { SceneReferenceGuideState } from './SceneReferenceGuide'
@@ -122,6 +123,15 @@ export interface SceneViewportPort {
    * guias usam a câmera ativa.
    */
   setProjection?(projection: 'perspective' | 'orthographic'): void
+  /**
+   * O Corte do Visionário (18/12/2026, "Corte aberto"): um plano no eixo `x`, `y` ou `z` que corta
+   * o modelo SÓ NA TELA, para ver dentro (`t` de 0 a 1 = onde o plano passa, do começo ao fim do
+   * modelo no eixo; `invertido` troca o lado que fica; ver `planoDoCorte`). O lado de dentro das
+   * peças aparece num tom escuro. Guias, Guardiã, cotas e pivô não são cortados; o toque ignora o
+   * lado cortado; a foto sai inteira; o documento e o .glb nunca mudam. Só o palco principal corta
+   * (as 4 vistas não). `null` tira o corte.
+   */
+  setSection?(corte: SceneSection | null): void
   zoom?(factor: number): void
   ensureVisible?(ids: readonly string[]): void
   setTransformTool(tool: SceneTransformTool): void

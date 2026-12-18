@@ -1,9 +1,11 @@
 /**
  * Os painéis do Molda do Visionário (18/12/2026): Proposta (a da parte da aula só para ler, os
- * critérios da pessoa, primeira versão e fora dela), Entrega (a ficha com "1 bloco = X m", os créditos
+ * critérios da pessoa, primeira versão e fora dela, os marcos com Começar/Terminar, o real ±1,
+ * Renegociar com recado e a nota das estimativas), Entrega (a ficha com "1 bloco = X m", os créditos
  * com licença e "como entrou e o que mudei", os limites conhecidos, os downloads e Usar no jogo) e
- * Apoios (Começar por aqui = estudos numa cópia, Aprofundar, as chaves). Decisões é o painel do
- * Arquiteto; Versões, o do Inventor. Um painel por vez (Fechar e Esc). Só desenha.
+ * Apoios (Começar por aqui = estudos numa cópia, Aprofundar, "O que eu quero aprender" com o "Como
+ * fazer" do host, as chaves). Decisões é o painel do Arquiteto; Versões, o do Inventor. Um painel
+ * por vez (Fechar e Esc). Só desenha.
  */
 import {
   VISIONARIO_LICENCA_ROTULOS,
@@ -18,6 +20,7 @@ import {
   type VisionarioEstudoId,
 } from '../../../../core/faiscaSceneCopy'
 import type { MoldaSceneDocument } from '../../../../scene/document'
+import { isPlainClick, useMoldaHostChrome } from '../../../hostChrome'
 import { useMoldaFaixaPode } from './faixaNaAula'
 import { InventorPainel } from './InventorSceneParts'
 import { INVENTOR_APOIOS } from './inventorScene'
@@ -27,6 +30,7 @@ import { VisionarioChave as Chave, VisionarioRotulo as Rotulo } from './Visionar
 import { visionarioMetros } from './visionarioScene'
 
 const copy = VISIONARIO_SCENE_COPY
+const MARCO_CHIP = { afazer: undefined, fazendo: 'hipotese', feito: 'conferido' } as const
 
 export function VisionarioPaineis({
   vis,
@@ -197,7 +201,156 @@ function Proposta({ vis }: { vis: VisionarioScene }): JSX.Element {
           {p.porFora}
         </button>
       </div>
+      <Marcos vis={vis} />
     </InventorPainel>
+  )
+}
+
+/** Os marcos da Proposta: cada ação é um passo de desfazer; o nome é da pessoa (só na tela). */
+function Marcos({ vis }: { vis: VisionarioScene }): JSX.Element {
+  const m = copy.marcos
+  return (
+    <section aria-label={m.titulo} className="mld-arq-bloco">
+      <Rotulo>{m.titulo}</Rotulo>
+      {vis.marcos.length ? (
+        <ul className="mld-inv-lista mld-vis-marcos">
+          {vis.marcos.map((marco) => (
+            <li key={marco.id} className="mld-vis-marco" data-estado={marco.estado}>
+              <div className="mld-fx-linha">
+                <b>{marco.nome}</b>
+                <span className="mld-inv-chip" data-estado={MARCO_CHIP[marco.estado]}>
+                  {m.estado[marco.estado]}
+                </span>
+              </div>
+              <span className="mld-fx-sub">
+                {m.conta(marco.estimativa, marco.real, marco.estado)}
+              </span>
+              {marco.recado ? (
+                <span className="mld-fx-sub">
+                  <b>{m.recadoRotulo}</b> {marco.recado}
+                </span>
+              ) : null}
+              <div className="mld-fx-linha">
+                <button
+                  type="button"
+                  className="mld-fx-mini"
+                  aria-label={m.de(m.avancar(marco.estado), marco.nome)}
+                  onClick={() => vis.avancarMarco(marco.id)}
+                >
+                  {m.avancar(marco.estado)}
+                </button>
+                {marco.estado === 'feito' ? (
+                  <>
+                    <button
+                      type="button"
+                      className="mld-fx-mini"
+                      aria-label={m.de(m.levouMenos, marco.nome)}
+                      onClick={() => vis.ajustarReal(marco.id, -1)}
+                    >
+                      −
+                    </button>
+                    <button
+                      type="button"
+                      className="mld-fx-mini"
+                      aria-label={m.de(m.levouMais, marco.nome)}
+                      onClick={() => vis.ajustarReal(marco.id, 1)}
+                    >
+                      +
+                    </button>
+                  </>
+                ) : (
+                  <button
+                    type="button"
+                    className="mld-fx-mini"
+                    aria-expanded={vis.renegociando === marco.id}
+                    aria-label={m.de(m.renegociar, marco.nome)}
+                    onClick={() => vis.abrirRenegociar(marco.id)}
+                  >
+                    {m.renegociar}
+                  </button>
+                )}
+              </div>
+              {vis.renegociando === marco.id ? (
+                <form
+                  aria-label={m.de(m.renegociar, marco.nome)}
+                  className="mld-arq-nova"
+                  onSubmit={(event) => {
+                    event.preventDefault()
+                    vis.guardarRenegociacao(marco.id)
+                  }}
+                >
+                  <p className="mld-fx-nota">{m.renegociarNota}</p>
+                  <label className="mld-arq-campo mld-vis-numero">
+                    {m.novaEstimativa}
+                    <input
+                      name="marco-nova-estimativa"
+                      type="number"
+                      min={1}
+                      max={20}
+                      value={vis.novaEstimativa}
+                      onChange={(event) => vis.setNovaEstimativa(Number(event.target.value) || 1)}
+                    />
+                  </label>
+                  <label className="mld-arq-campo">
+                    {m.recado}
+                    <input
+                      name="marco-recado"
+                      type="text"
+                      value={vis.recado}
+                      maxLength={VISIONARIO_WORK_LIMITS.texto}
+                      placeholder={m.recadoDica}
+                      onChange={(event) => vis.setRecado(event.target.value)}
+                    />
+                  </label>
+                  <button type="submit" className="mld-fx-azul">
+                    {m.guardarRenegociacao}
+                  </button>
+                </form>
+              ) : null}
+            </li>
+          ))}
+        </ul>
+      ) : (
+        <p className="mld-fx-nota">{m.vazio}</p>
+      )}
+      <p className="mld-fx-nota" role="status">
+        {m.estimativas(vis.folga)}
+      </p>
+      <form
+        aria-label={m.novo}
+        className="mld-fx-linha"
+        onSubmit={(event) => {
+          event.preventDefault()
+          vis.addMarco()
+        }}
+      >
+        <label className="mld-arq-campo mld-arq-campo--cresce">
+          <span className="sr-only">{m.nome}</span>
+          <input
+            name="marco-nome"
+            type="text"
+            value={vis.marcoNome}
+            maxLength={VISIONARIO_WORK_LIMITS.nome}
+            placeholder={m.nomeDica}
+            onChange={(event) => vis.setMarcoNome(event.target.value)}
+          />
+        </label>
+        <label className="mld-arq-campo mld-vis-numero">
+          <span className="sr-only">{m.estimativa}</span>
+          <input
+            name="marco-estimativa"
+            type="number"
+            min={1}
+            max={20}
+            value={vis.marcoEstimativa}
+            onChange={(event) => vis.setMarcoEstimativa(Number(event.target.value) || 1)}
+          />
+        </label>
+        <button type="submit" className="mld-fx-mini mld-fx-mini--opcao">
+          {m.guardar}
+        </button>
+      </form>
+    </section>
   )
 }
 
@@ -435,6 +588,8 @@ function Apoios({
   const a = copy.apoios
   const aula = useMoldaFaixaPode()
   const ap = INVENTOR_SCENE_COPY.panels.apoios
+  // O "Como fazer" do host (a página de ajuda); sem host, o link some.
+  const askHelp = useMoldaHostChrome()?.askHelp ?? null
   return (
     <InventorPainel
       label={a.titulo}
@@ -475,6 +630,64 @@ function Apoios({
             {texto}
           </button>
         ))}
+      </section>
+      <section aria-label={a.aprender} className="mld-arq-bloco">
+        <Rotulo>{a.aprender}</Rotulo>
+        {vis.aprender.length ? (
+          <ul className="mld-inv-lista">
+            {vis.aprender.map((item) => (
+              <li key={item.id} className="mld-arq-pendencia">
+                <span className="mld-arq-pendencia__texto">{item.texto}</span>
+                {askHelp ? (
+                  <a
+                    className="mld-fx-mini mld-vis-link"
+                    href={askHelp.href}
+                    onClick={(event) => {
+                      if (!askHelp.onNavigate || !isPlainClick(event)) return
+                      event.preventDefault()
+                      askHelp.onNavigate()
+                    }}
+                  >
+                    {askHelp.label}
+                  </a>
+                ) : null}
+                <button
+                  type="button"
+                  className="mld-fx-mini"
+                  aria-label={a.tirarAprender(item.texto)}
+                  onClick={() => vis.tirarAprender(item.id)}
+                >
+                  ×
+                </button>
+              </li>
+            ))}
+          </ul>
+        ) : (
+          <p className="mld-fx-nota">{a.aprenderVazio}</p>
+        )}
+        <form
+          aria-label={a.aprender}
+          className="mld-fx-linha"
+          onSubmit={(event) => {
+            event.preventDefault()
+            vis.addAprender()
+          }}
+        >
+          <label className="mld-arq-campo mld-arq-campo--cresce">
+            <span className="sr-only">{a.aprender}</span>
+            <input
+              name="aprender"
+              type="text"
+              value={vis.aprenderTexto}
+              maxLength={VISIONARIO_WORK_LIMITS.texto}
+              placeholder={a.aprenderDica}
+              onChange={(event) => vis.setAprenderTexto(event.target.value)}
+            />
+          </label>
+          <button type="submit" className="mld-fx-mini mld-fx-mini--opcao">
+            {a.anotar}
+          </button>
+        </form>
       </section>
       <section aria-label={a.chaves} className="mld-arq-bloco">
         <Rotulo>{a.chaves}</Rotulo>

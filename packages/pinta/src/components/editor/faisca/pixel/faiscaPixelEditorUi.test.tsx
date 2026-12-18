@@ -5,7 +5,9 @@
  * trabalho no documento (plano, conferências, Arquiteto) e o modo aula (curadoria e o "Pronto!"
  * chamando o `onFinish` do `PintaLesson`). O Visionário (18/12/2026): portão nas duas posições do
  * `VISIONARIO_FORMATO`, Proposta, Testar (Contextos, Pessoas com consentimento e pergunta que induz,
- * Custo), Entrega, Protótipo | Arte final, o rodapé e a aula com Pessoas a pedido.
+ * Custo), Entrega, Protótipo | Arte final, o rodapé e a aula com Pessoas a pedido. As versões
+ * no desenho (18/12/2026): o protótipo guardado ao passar para a arte, o painel Versões, os estudos
+ * do "Começar por aqui" e o "Trazer de volta" (fora da aula; ausentes na aula).
  *
  * ⚠️ Dentro de `waitFor`, nunca um elemento num `expect` que pode falhar (o Bun formata o documento
  * inteiro): compare com `null` e afirme o booleano.
@@ -24,6 +26,7 @@ import { creatorPedagogicalPresentation } from '@sistemazero/core/creator-tools'
 import { PINTA_PIXEL_TOOL_NAMES } from '@sistemazero/core/creator-tools/tool-names'
 import { cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react'
 import { COPY } from '../../../../core/copy'
+import { savePixelVersion } from '../../../../core/pixelVersions'
 import {
   createPixelBackgroundAsset,
   createPixelSpriteAsset,
@@ -33,6 +36,7 @@ import {
   type PixelSpriteAsset,
 } from '../../../../core/project'
 import type { PintaHostAdapter } from '../../../../core/types'
+import { assetToJson } from '../../../../export/assetJson'
 import { PintaLesson } from '../../../../lesson/PintaLesson'
 import { createMemoryPersistence } from '../../../../state/memoryPersistence'
 import { clearIdbMock } from '../../../../testing/idbMock'
@@ -703,6 +707,8 @@ describe('o Visionário no pixel (18/12/2026)', () => {
     )
   }
   const trabalho = () => (ultimo as { visionario?: VisionarioWork } | null)?.visionario
+  const versoes = () =>
+    ((ultimo as PixelSpriteAsset | null)?.versions ?? []).map((versao) => versao.name)
   const doArquiteto = () => (ultimo as PixelSpriteAsset | null)?.arquiteto
   const escrever = (rotulo: string, valor: string) =>
     fireEvent.change(screen.getByLabelText(rotulo), { target: { value: valor } })
@@ -740,6 +746,7 @@ describe('o Visionário no pixel (18/12/2026)', () => {
       P.testar,
       P.comparar,
       P.decisoes,
+      V.paineis.versoes,
       V.paineis.entrega,
       P.apoios,
     ])
@@ -751,17 +758,77 @@ describe('o Visionário no pixel (18/12/2026)', () => {
     expect(screen.queryByLabelText(V.intencaoDoEstado) !== null).toBe(true)
   })
 
-  test('Protótipo | Arte final: 4 cinzas da paleta; passar para a arte é um Desfazer', async () => {
+  test('Protótipo | Arte final: 4 cinzas da paleta; passar para a arte guarda o protótipo num Desfazer', async () => {
     abrirVisionario(sprite())
     await esperarCasca()
     expect(cores()).toBe(4)
     fireEvent.click(botao(V.passarParaArte))
     await waitFor(() => expect(trabalho()?.fase).toBe('arte'))
+    // A versão "Protótipo" e a fase entram no MESMO commit.
+    expect(versoes()).toEqual([V.nomeDoPrototipo])
+    expect(trabalho()?.prototipoVersao).toBe(
+      (ultimo as PixelSpriteAsset | null)?.versions?.[0]?.id ?? 'nenhuma',
+    )
     expect(cores()).toBeGreaterThan(4)
-    expect(screen.queryByText(P.arteNota) !== null).toBe(true)
+    expect(screen.queryByText(V.arteNota) !== null).toBe(true)
     desfazer()
     await waitFor(() => expect(trabalho()?.fase).toBeUndefined())
+    expect(versoes()).toEqual([])
     expect(cores()).toBe(4)
+  })
+
+  test('Versões: guardar com o porquê, a miniatura do retrato e "Voltar a esta", um Desfazer cada', async () => {
+    const pintado = comPedaco()
+    const salvo = savePixelVersion(sprite(), { name: 'Vazio', now: 1, id: 'vazio' })
+    if (!salvo) throw new Error('não guardou')
+    abrirVisionario({ ...pintado, versions: salvo.versions })
+    await esperarCasca()
+    fireEvent.click(botao(V.paineis.versoes))
+    const painel = within(screen.getByRole('dialog', { name: COPY.inventor.versoes }))
+    expect(painel.getAllByRole('img', { name: P.miniaturaDaVersao }).length).toBe(1)
+    escrever(COPY.construtor.nomeDaVersao, 'Com o pedaço')
+    escrever(COPY.inventor.porqueAria, 'duas cores')
+    fireEvent.click(painel.getByRole('button', { name: COPY.construtor.guardarVersao }))
+    await waitFor(() => expect(versoes()).toEqual(['Vazio', 'Com o pedaço']))
+    expect((ultimo as PixelSpriteAsset | null)?.versions?.[1]?.why).toBe('duas cores')
+    expect(painel.getAllByRole('img', { name: P.miniaturaDaVersao }).length).toBe(2)
+    // Voltar à "Vazio": o desenho volta e o de agora fica como "Antes de voltar a Vazio".
+    fireEvent.click(painel.getByRole('button', { name: COPY.construtor.voltarAVersao('Vazio') }))
+    await waitFor(() => expect(pixel(ultimo, 4, 5)).toBe(0))
+    expect(versoes()).toEqual(['Vazio', 'Com o pedaço', 'Antes de voltar a Vazio'])
+    desfazer()
+    await waitFor(() => expect(pixel(ultimo, 4, 5)).toBe(1))
+    expect(versoes()).toEqual(['Vazio', 'Com o pedaço'])
+  })
+
+  test('Começar por aqui: o estudo abre numa versão temporária e, ao voltar, fica em Versões', async () => {
+    abrirVisionario(comPedaco())
+    await esperarCasca()
+    const nome = V.estudos[0]?.nome ?? ''
+    fireEvent.click(botao(V.paineis.apoios))
+    const apoios = within(screen.getByRole('dialog', { name: V.apoiosTitulo }))
+    fireEvent.click(apoios.getByRole('button', { name: new RegExp(`^${nome}`) }))
+    await waitFor(() => expect(versoes()).toEqual([C.antesDoEstudo(nome)]))
+    expect(screen.queryByRole('dialog', { name: V.apoiosTitulo }) === null).toBe(true)
+    expect(screen.queryByText(C.estudoFaixa(nome)) !== null).toBe(true)
+    fireEvent.click(botao(C.voltarAoDesenho))
+    await waitFor(() => expect(versoes()).toEqual([C.nomeDoEstudo(nome)]))
+    expect(screen.queryByText(C.estudoFaixa(nome)) === null).toBe(true)
+    expect(pixel(ultimo, 4, 5)).toBe(1)
+  })
+
+  test('Entrega: "Trazer de volta" usa o caminho da galeria, sem trocar o desenho aberto', async () => {
+    abrirVisionario(comPedaco())
+    await esperarCasca()
+    fireEvent.click(botao(V.paineis.entrega))
+    const painel = within(screen.getByRole('dialog', { name: V.entregaTitulo }))
+    const input = painel.getByText(COPY.inventor.trazerDeVolta).querySelector('input')
+    if (!input) throw new Error('sem o campo do arquivo')
+    const outro = createPixelSpriteAsset({ name: 'outro', frameSize: 8 })
+    const file = new File([assetToJson(outro)], 'outro.pinta.json', { type: 'application/json' })
+    fireEvent.change(input, { target: { files: [file] } })
+    await waitFor(() => expect(screen.queryByText(COPY.gallery.restoredOne) !== null).toBe(true))
+    expect(casca()?.getAttribute('data-pin-faixa')).toBe('visionario')
   })
 
   test('Proposta: objetivo e público; o critério entra no Arquiteto com o mesmo id, num Desfazer', async () => {
@@ -953,6 +1020,11 @@ describe('o Visionário no pixel (18/12/2026)', () => {
     expect(
       entrega.queryByRole('button', { name: new RegExp(COPY.inventor.baixarEditavel) }) === null,
     ).toBe(true)
+    // Na aula: sem "Trazer de volta" e sem os estudos do "Começar por aqui".
+    expect(entrega.queryByText(COPY.inventor.trazerDeVolta) === null).toBe(true)
+    fireEvent.click(botao(V.paineis.apoios))
+    const apoios = within(screen.getByRole('dialog', { name: V.apoiosTitulo }))
+    expect(apoios.queryByText(V.comecar) === null).toBe(true)
     fireEvent.click(botao(COPY.faisca.done))
     await waitFor(() => expect(onFinish.mock.calls.length).toBe(1))
   })

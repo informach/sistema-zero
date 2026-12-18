@@ -18,8 +18,9 @@ test('tamanho na oficina: centralizar pixels, desfazer/refazer, salvar e reabrir
     if (isMobile) await b.tap()
     else await b.click()
   }
-  // A oficina completa oferece Tamanho e Baixar. A Faísca usa a tela de pixel abaixo.
-  await page.goto(`/?faixa=visionario&namespace=resize-workshop-${crypto.randomUUID()}`)
+  // O Realizador abre a oficina completa com Tamanho e Baixar. O Visionário agora
+  // tem uma tela própria de pixel. A tela da Faísca é exercitada no caso seguinte.
+  await page.goto(`/?faixa=realizador&namespace=resize-workshop-${crypto.randomUUID()}`)
   await page
     .locator('input[type=file]')
     .first()
