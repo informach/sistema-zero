@@ -202,8 +202,10 @@ export function PainelConferir({
   usando: boolean
   onMarcar: (id: InventorCheckId, marcar: boolean) => void
   onContornoClaro: () => void
-  onAjustar: () => void
-  onUsar: () => void
+  /** "Ajustar o quadro ao desenho". Sem ele (a aula sem redimensionar) o botão some. */
+  onAjustar?: () => void
+  /** "Usar no jogo". Sem ele (a aula: o envio é o do bloco) o botão some. */
+  onUsar?: () => void
 }): JSX.Element {
   const C = COPY.inventor
   const noite = fundo === 'noite'
@@ -281,7 +283,7 @@ export function PainelConferir({
                   {C.contornoClaro}
                 </button>
               ) : null}
-              {id === 'contato' ? (
+              {id === 'contato' && onAjustar ? (
                 <button
                   type="button"
                   className="pin-construtor-mini"
@@ -303,15 +305,17 @@ export function PainelConferir({
           </section>
         )
       })}
-      <button
-        type="button"
-        className="pin-construtor-botao pin-construtor-botao--verde pin-inventor-usar"
-        aria-disabled={!todas || usando}
-        aria-busy={usando}
-        onClick={onUsar}
-      >
-        {C.usarNoJogo}
-      </button>
+      {onUsar ? (
+        <button
+          type="button"
+          className="pin-construtor-botao pin-construtor-botao--verde pin-inventor-usar"
+          aria-disabled={!todas || usando}
+          aria-busy={usando}
+          onClick={onUsar}
+        >
+          {C.usarNoJogo}
+        </button>
+      ) : null}
     </>
   )
 }

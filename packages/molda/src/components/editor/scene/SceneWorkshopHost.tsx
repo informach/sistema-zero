@@ -1,4 +1,9 @@
-import { CONSTRUTOR_FORMATO, INVENTOR_FORMATO } from '@sistemazero/core/creations/named-versions'
+import {
+  ARQUITETO_FORMATO,
+  CONSTRUTOR_FORMATO,
+  FAIXA_NA_AULA,
+  INVENTOR_FORMATO,
+} from '@sistemazero/core/creations/named-versions'
 import { useCreatorPresentation } from '@sistemazero/ui/creator-presentation'
 import type { UseStore } from 'idb-keyval'
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
@@ -16,6 +21,7 @@ import type { MoldaCompletionControl } from '../../completionControl'
 import { Button } from '../../ui/Button'
 import type { ResyncToStudio } from '../useStudioResync'
 import { FaiscaSceneWorkshop } from './faisca/FaiscaSceneWorkshop'
+import { useMoldaFaixaNaAulaValue } from './faisca/faixaNaAula'
 import type { SceneExitMode } from './SceneExitControl'
 import type { RestoreSceneProject } from './SceneProjectRestore'
 import { SceneStart } from './SceneStart'
@@ -59,16 +65,24 @@ export function SceneWorkshopHost({
   // versões moram no documento); com ele desligado, o Construtor segue na oficina de sempre. O
   // Inventor (17/12/2026) idem, atrás do passo B do formato 4 (`INVENTOR_FORMATO.grava`: plano,
   // registro, créditos, conferências e a marca `noContact` moram no documento).
+  // Desde 17/12/2026 o bloco de aula também abre a tela da faixa (`FAIXA_NA_AULA.liga`, passo B):
+  // o `<MoldaLesson>` põe o `MoldaFaixaNaAulaProvider` (o bloco só olhando não põe e segue na
+  // oficina comum). O Arquiteto (13–14) entra atrás do `ARQUITETO_FORMATO.grava`.
   const band = useCreatorPresentation()?.band
+  const aula = useMoldaFaixaNaAulaValue()
+  const telaDaFaixa = exitable || (FAIXA_NA_AULA.liga && aula.naAula)
   const faisca =
-    exitable &&
+    telaDaFaixa &&
     (band === 'faisca' ||
       band === 'explorador' ||
       (band === 'construtor' && CONSTRUTOR_FORMATO.grava) ||
-      (band === 'inventor' && INVENTOR_FORMATO.grava))
+      (band === 'inventor' && INVENTOR_FORMATO.grava) ||
+      // O Arquiteto usa o trabalho do Inventor (plano, registro, conferências) por baixo: só abre
+      // com os dois gravadores ligados, para nada do que ele faz se perder no arquivo.
+      (band === 'arquiteto' && ARQUITETO_FORMATO.grava && INVENTOR_FORMATO.grava))
       ? band
       : null
-  const listen = useOptionalMoldaApp()?.adapter.renderPlatformListen
+  const listen = useOptionalMoldaApp()?.adapter.renderPlatformListen ?? aula.listen
   const scope = useMemo(
     () => ({ store, persistence: createScenePersistence(store), active: false }),
     [store],
@@ -206,9 +220,12 @@ export function SceneWorkshopHost({
           recovery={current.editor.recovery}
           viewportFactory={viewportFactory}
           theme={theme}
-          onExit={leave}
+          // No bloco de aula não há saída: o bloco mora na aula (sem Voltar nem "Minhas criações").
+          onExit={exitable ? leave : undefined}
           listen={listen}
-          {...(faisca === 'inventor' ? { onRestore: restore } : {})}
+          {...((faisca === 'inventor' || faisca === 'arquiteto') && exitable
+            ? { onRestore: restore }
+            : {})}
           {...(resyncToStudio ? { resyncToStudio, canResyncToStudio } : {})}
         />
       ) : current ? (

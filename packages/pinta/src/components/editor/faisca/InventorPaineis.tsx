@@ -18,7 +18,7 @@ import {
   inventorPartWaitsFor,
 } from '@sistemazero/core/creations/inventor-work'
 import { CREATION_VERSION_LIMITS } from '@sistemazero/core/creations/named-versions'
-import { type JSX, useEffect, useRef, useState } from 'react'
+import { type JSX, type ReactNode, useEffect, useRef, useState } from 'react'
 import type { PintaWorkshopAsset } from '../../../core/assetMemory'
 import { COPY } from '../../../core/copy'
 import {
@@ -39,6 +39,7 @@ import {
   comTrabalho,
   fecharHipotese,
   INVENTOR_TOOLS,
+  type InventorToolInfo,
   novaHipotese,
   novaParte,
   novoCredito,
@@ -244,6 +245,7 @@ export function PainelVersoes({
   onVoltar,
   onFala,
   onFechar,
+  acoes,
 }: {
   versoes: readonly PintaVectorVersion[]
   agora: number
@@ -254,6 +256,8 @@ export function PainelVersoes({
   onVoltar: (id: string) => void
   onFala: Fala
   onFechar: () => void
+  /** Arquiteto (17/12/2026): ações a mais no fim do painel ("Fazer uma alternativa"). */
+  acoes?: ReactNode
 }): JSX.Element {
   const C = COPY.inventor
   const [nome, setNome] = useState('')
@@ -419,6 +423,7 @@ export function PainelVersoes({
           {C.guardarVersao}
         </button>
       </div>
+      {acoes}
     </Painel>
   )
 }
@@ -603,9 +608,12 @@ export function PainelArquivo({
   dimensao: string
   agora: number
   ocupado: boolean
-  onBaixar: () => void
-  onImagem: () => void
-  onTrazer: (file: File) => void
+  /** O `.pinta.json`. Sem ele (a aula sem exportar) o botão some. */
+  onBaixar?: () => void
+  /** O PNG. Sem ele (a aula sem exportar) o botão some. */
+  onImagem?: () => void
+  /** "Trazer de volta". Sem ele (a aula: trocaria o desenho do bloco) some. */
+  onTrazer?: (file: File) => void
   onCommit: Commit
   onFala: Fala
   onFechar: () => void
@@ -647,37 +655,47 @@ export function PainelArquivo({
           </div>
         ))}
       </dl>
-      <button
-        type="button"
-        className="pin-construtor-mini pin-inventor-arquivo"
-        disabled={ocupado}
-        onClick={onBaixar}
-      >
-        {C.baixarEditavel} <span>.pinta.json · {tamanho}</span>
-      </button>
-      <button
-        type="button"
-        className="pin-construtor-mini pin-inventor-arquivo"
-        disabled={ocupado}
-        onClick={onImagem}
-      >
-        {C.exportarImagem} <span>PNG · {dimensao}</span>
-      </button>
-      <p className="pin-construtor-dica">{C.imagemNota}</p>
-      <label className="pin-construtor-mini pin-inventor-arquivo pin-inventor-trazer">
-        {C.trazerDeVolta}
-        <input
-          type="file"
-          accept=".json,.pinta.json,.zip,application/json,application/zip"
-          className="sr-only"
-          onChange={(event) => {
-            const file = event.target.files?.[0]
-            if (file) onTrazer(file)
-            event.target.value = ''
-          }}
-        />
-      </label>
-      <p className="pin-construtor-dica">{C.trazerNota}</p>
+      {onBaixar ? (
+        <button
+          type="button"
+          className="pin-construtor-mini pin-inventor-arquivo"
+          disabled={ocupado}
+          onClick={onBaixar}
+        >
+          {C.baixarEditavel} <span>.pinta.json · {tamanho}</span>
+        </button>
+      ) : null}
+      {onImagem ? (
+        <>
+          <button
+            type="button"
+            className="pin-construtor-mini pin-inventor-arquivo"
+            disabled={ocupado}
+            onClick={onImagem}
+          >
+            {C.exportarImagem} <span>PNG · {dimensao}</span>
+          </button>
+          <p className="pin-construtor-dica">{C.imagemNota}</p>
+        </>
+      ) : null}
+      {onTrazer ? (
+        <>
+          <label className="pin-construtor-mini pin-inventor-arquivo pin-inventor-trazer">
+            {C.trazerDeVolta}
+            <input
+              type="file"
+              accept=".json,.pinta.json,.zip,application/json,application/zip"
+              className="sr-only"
+              onChange={(event) => {
+                const file = event.target.files?.[0]
+                if (file) onTrazer(file)
+                event.target.value = ''
+              }}
+            />
+          </label>
+          <p className="pin-construtor-dica">{C.trazerNota}</p>
+        </>
+      ) : null}
       <p className="pin-faisca-rotulo">{C.creditosTitulo}</p>
       {creditos.length === 0 ? (
         <p className="pin-construtor-dica">{C.semCreditos}</p>
@@ -773,13 +791,20 @@ export function PainelApoios({
   )
 }
 
-export function PainelAtalhos({ onFechar }: { onFechar: () => void }): JSX.Element {
+export function PainelAtalhos({
+  onFechar,
+  ferramentas = INVENTOR_TOOLS,
+}: {
+  onFechar: () => void
+  /** O trilho de agora (na aula, só o que a professora liberou). */
+  ferramentas?: readonly InventorToolInfo[]
+}): JSX.Element {
   const C = COPY.inventor
   return (
     <Painel rotulo={C.atalhosTitulo} titulo={C.atalhosTitulo} lado="direita" onFechar={onFechar}>
       <dl className="pin-inventor-ficha">
         {[
-          ...INVENTOR_TOOLS.map((tool) => ({ tecla: tool.tecla, nome: tool.label })),
+          ...ferramentas.map((tool) => ({ tecla: tool.tecla, nome: tool.label })),
           ...C.atalhosExtras,
         ].map((item) => (
           <div key={`${item.tecla}-${item.nome}`} className="pin-inventor-ficha__linha">

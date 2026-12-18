@@ -318,10 +318,11 @@ describe('entrega do bloco de Molda', () => {
   })
 
   test('um modelo de outra versão do Molda diz isso, e o arquivo continua baixável', () => {
-    const future = { kind: 'model', formatVersion: 5, name: 'nave-futura' }
+    // 5 = o Arquiteto (17/12/2026): o futuro passou a ser o 6.
+    const future = { kind: 'model', formatVersion: 6, name: 'nave-futura' }
     expect(readMoldaSubmission(future)).toEqual({
       status: 'invalid',
-      message: 'Este modelo é de outra versão do Molda (5) e não dá para resumir aqui.',
+      message: 'Este modelo é de outra versão do Molda (6) e não dá para resumir aqui.',
     })
     expect(prepareMoldaDownload(future)?.filename).toBe('nave-futura.molda.json')
   })

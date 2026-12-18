@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'bun:test'
-import { CONSTRUTOR_FORMATO } from '@sistemazero/core/creations/named-versions'
+import { CONSTRUTOR_FORMATO, FAIXA_NA_AULA } from '@sistemazero/core/creations/named-versions'
 import { creatorPedagogicalPresentation } from '@sistemazero/core/creator-tools'
 import { CreatorPresentationProvider } from '@sistemazero/ui/creator-presentation'
 import { act, fireEvent, render, screen, waitFor, within } from '@testing-library/react'
@@ -19,8 +19,10 @@ import { MOLDA_TEMPLATE_IDS } from '../../../../templates/types'
 import { nativeDatabase } from '../../../../testing/nativeDatabase'
 import { sceneViewportProbe } from '../../../../testing/sceneViewportProbe'
 import { MoldaHostChromeProvider } from '../../../hostChrome'
+import { MoldaToolAccessProvider } from '../../../toolAccess'
 import { SceneWorkshopHost } from '../SceneWorkshopHost'
 import { FaiscaSceneWorkshop } from './FaiscaSceneWorkshop'
+import { MoldaFaixaNaAulaProvider } from './faixaNaAula'
 
 const copy = FAISCA_SCENE_COPY
 
@@ -490,6 +492,159 @@ describe('o ladrilho da peça escolhida', () => {
       // A cor cinza de reserva só aparece para peça sem cor lisa.
       expect(background === '' || background.includes('196, 213, 234')).toBe(false)
       if (material?.baseColor.kind === 'palette') expect(background.length > 0).toBe(true)
+    } finally {
+      f.close()
+    }
+  })
+})
+
+describe('a tela da faixa no bloco de aula (FAIXA_NA_AULA)', () => {
+  // Decisão de 17/12/2026: o bloco de aula abre a tela da faixa de quem estuda (passo B). O
+  // `<MoldaLesson>` põe o provedor; o bloco só olhando não põe e segue na oficina comum.
+  for (const [band, liga, naAula, screenName] of [
+    ['faisca', true, true, 'faixa'],
+    ['faisca', false, true, 'comum'],
+    ['explorador', true, true, 'faixa'],
+    ['explorador', false, true, 'comum'],
+    ['faisca', true, false, 'comum'],
+  ] as const) {
+    test(`${band}, interruptor ${liga ? 'ligado' : 'desligado'}${naAula ? '' : ' sem provedor (só olhar)'}: oficina ${screenName}`, async () => {
+      const antes = FAIXA_NA_AULA.liga
+      FAIXA_NA_AULA.liga = liga
+      const db = await nativeDatabase({ name: `faisca-aula-${band}-${liga}-${naAula}` })
+      const probe = sceneViewportProbe()
+      const source = createSceneProject({ kind: 'empty', name: 'Cena' })
+      await createScenePersistence(db.store).save(source, null)
+      const host = (
+        <SceneWorkshopHost
+          store={db.store}
+          initialId={source.id}
+          viewportFactory={probe.factory}
+          exitable={false}
+        />
+      )
+      const view = render(
+        <CreatorPresentationProvider value={creatorPedagogicalPresentation('molda', band)}>
+          {naAula ? (
+            <MoldaFaixaNaAulaProvider aoTerminar={async () => true}>
+              {host}
+            </MoldaFaixaNaAulaProvider>
+          ) : (
+            host
+          )}
+        </CreatorPresentationProvider>,
+      )
+      try {
+        await screen.findByRole('heading', { level: 1, name: source.name })
+        expect(document.querySelector('.mld-fx') !== null).toBe(screenName === 'faixa')
+        expect(screen.queryByText('Salvar e exportar') !== null).toBe(screenName === 'comum')
+        // Na aula não há Voltar: o bloco mora na aula.
+        expect(screen.queryByRole('button', { name: copy.bar.back })).toBeNull()
+      } finally {
+        view.unmount()
+        FAIXA_NA_AULA.liga = antes
+      }
+    })
+  }
+
+  function mountAula({
+    aoTerminar,
+    allow,
+  }: {
+    aoTerminar: () => Promise<boolean>
+    allow?: readonly string[]
+  }) {
+    const editor = createDocumentEditorStore({
+      asset: emptyScene(),
+      sizeOf: structuredBytes,
+      persistence: { save: async () => {} },
+      autosaveMs: 60_000,
+    })
+    const probe = sceneViewportProbe()
+    const exits: string[] = []
+    const view = render(
+      <CreatorPresentationProvider value={creatorPedagogicalPresentation('molda', 'faisca')}>
+        <MoldaToolAccessProvider access={allow ? { allow } : undefined}>
+          <MoldaFaixaNaAulaProvider aoTerminar={aoTerminar}>
+            <FaiscaSceneWorkshop
+              editor={editor}
+              viewportFactory={probe.factory}
+              onExit={(mode) => exits.push(mode)}
+            />
+          </MoldaFaixaNaAulaProvider>
+        </MoldaToolAccessProvider>
+      </CreatorPresentationProvider>,
+    )
+    return {
+      editor,
+      probe,
+      exits,
+      close: () => {
+        view.unmount()
+        editor.getState().dispose()
+      },
+    }
+  }
+
+  test('"Pronto!" envia o bloco e, enviado, mostra a festa sem "Minhas criações" nem Voltar', async () => {
+    let envios = 0
+    const f = mountAula({
+      aoTerminar: async () => {
+        envios++
+        return true
+      },
+    })
+    try {
+      expect(screen.queryByRole('button', { name: copy.bar.back })).toBeNull()
+      fireEvent.click(button(copy.bar.done))
+      const festa = await screen.findByRole('dialog', { name: copy.party.title })
+      expect(envios).toBe(1)
+      expect(within(festa).queryByRole('button', { name: copy.party.gallery })).toBeNull()
+      expect(f.exits).toEqual([])
+    } finally {
+      f.close()
+    }
+  })
+
+  test('envio que não deu: sem festa (o bloco mostra o porquê)', async () => {
+    let envios = 0
+    const f = mountAula({
+      aoTerminar: async () => {
+        envios++
+        return false
+      },
+    })
+    try {
+      fireEvent.click(button(copy.bar.done))
+      await waitFor(() => expect(envios).toBe(1))
+      await act(async () => {
+        await new Promise((resolve) => setTimeout(resolve, 0))
+      })
+      expect(screen.queryByRole('dialog', { name: copy.party.title })).toBeNull()
+    } finally {
+      f.close()
+    }
+  })
+
+  test('família trancada some: sem cor e sem peças, nada de cadeado', () => {
+    const f = mountAula({ aoTerminar: async () => true, allow: ['model.coordinates'] })
+    try {
+      expect(screen.queryByRole('navigation', { name: copy.rail })).toBeNull()
+      expect(screen.queryByRole('group', { name: copy.colors })).toBeNull()
+      expect(screen.queryByRole('button', { name: copy.piece.remove })).toBeNull()
+    } finally {
+      f.close()
+    }
+  })
+
+  test('com as famílias liberadas, o trilho e as cores aparecem', () => {
+    const f = mountAula({
+      aoTerminar: async () => true,
+      allow: ['model.pieces', 'model.finish'],
+    })
+    try {
+      expect(screen.getByRole('navigation', { name: copy.rail })).toBeTruthy()
+      expect(screen.getByRole('group', { name: copy.colors })).toBeTruthy()
     } finally {
       f.close()
     }

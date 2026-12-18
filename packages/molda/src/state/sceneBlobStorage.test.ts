@@ -393,7 +393,7 @@ test('future versions remain recoverable; native writes keep layout 2 and the ol
     })
     expect(await db.read(`${DOCUMENT}${source.id}`)).toMatchObject({ storageVersion: 2 })
     const variants = [
-      stored(prepared).set(`${DOCUMENT}${source.id}`, { ...source, formatVersion: 5 }),
+      stored(prepared).set(`${DOCUMENT}${source.id}`, { ...source, formatVersion: 6 }),
       stored(prepared).set(`${DOCUMENT}${source.id}`, { ...prepared.manifest, formatVersion: 3 }),
       stored(prepared).set(`${DOCUMENT}${source.id}`, { ...prepared.manifest, storageVersion: 3 }),
       stored(prepared).set(`${SUMMARY}${source.id}`, { formatVersion: 3 }),

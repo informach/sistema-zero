@@ -31,6 +31,12 @@
  * barra com Plano, Versões, Registro, Arquivo e Apoios (sem "Pronto!"), as tarefas Montar |
  * Pintar | Animar | Conferir no jogo, as vistas embaixo do palco com as "4 vistas", o rodapé com o
  * Zappy e os atalhos. O resto mora no `useInventorScene` e no `InventorSceneParts`.
+ *
+ * ⭐ O Arquiteto (17/12/2026, prancha 4 do canvas "Pinta e Molda para o Arquiteto") também usa ESTA
+ * oficina, com `band="arquiteto"` (`.mld-fx--inventor.mld-fx--arquiteto`): o Inventor por baixo
+ * (escolha, vistas, Montar, Pintar, Animar, Conferir, painéis e rodapé) e, por cima, as tarefas
+ * Prever e Relações, o referencial com os eixos, o "o que esta vista não mostra", as cores com nome,
+ * o ponto de giro e a Guardiã ao lado (`useArquitetoScene` e `ArquitetoSceneParts`).
  */
 
 import { useCreatorPresentationController } from '@sistemazero/ui/creator-presentation'
@@ -91,6 +97,7 @@ import { SceneSaveProtection } from '../SceneSaveProtection'
 import { SceneStorageNotice } from '../SceneStorageNotice'
 import { adjustScene } from '../sceneAdjustment'
 import { useSceneWorkshop } from '../useSceneWorkshop'
+import { ArquitetoSide, ArquitetoStageLayer, ArquitetoStageTop } from './ArquitetoSceneParts'
 import {
   ConstrutorBarCheck,
   ConstrutorBarTools,
@@ -133,6 +140,7 @@ import {
   faiscaRgba,
   faiscaSwatchOf,
 } from './faiscaScene'
+import { useMoldaFaixaPode } from './faixaNaAula'
 import {
   InventorBarTools,
   InventorDialogs,
@@ -143,6 +151,7 @@ import {
   InventorViewBar,
 } from './InventorSceneParts'
 import { INVENTOR_PIECES, inventorArquivo } from './inventorScene'
+import { useArquitetoScene } from './useArquitetoScene'
 import { useConstrutorScene } from './useConstrutorScene'
 import { useInventorScene } from './useInventorScene'
 
@@ -150,14 +159,13 @@ const copy = FAISCA_SCENE_COPY
 const xcopy = EXPLORADOR_SCENE_COPY
 
 /** As faixas desta oficina; a escolha é do `SceneWorkshopHost` pela faixa, nunca pelo layout. */
-export type FaiscaSceneBand = 'faisca' | 'explorador' | 'construtor' | 'inventor'
+export type FaiscaSceneBand = 'faisca' | 'explorador' | 'construtor' | 'inventor' | 'arquiteto'
 
 export function FaiscaSceneWorkshop({
   band = 'faisca',
   editor,
   storage,
   recovery,
-  onExit,
   viewportFactory,
   theme = 'light',
   resyncToStudio,
@@ -165,10 +173,11 @@ export function FaiscaSceneWorkshop({
   listen,
   onRestore,
   exportGlb,
+  onExit: exitProp,
 }: {
   /**
-   * `explorador` = a tela do Explorador, `construtor` = a do Construtor e `inventor` = a do Inventor
-   * (17/12/2026); sem ela, a da Faísca de sempre.
+   * `explorador` = a tela do Explorador, `construtor` = a do Construtor, `inventor` = a do Inventor
+   * e `arquiteto` = a do Arquiteto (17/12/2026); sem ela, a da Faísca de sempre.
    */
   band?: FaiscaSceneBand
   editor: EditorStore<MoldaSceneDocument>
@@ -188,7 +197,10 @@ export function FaiscaSceneWorkshop({
 }): JSX.Element {
   const construtor = band === 'construtor'
   const explorador = band === 'explorador'
-  const inventor = band === 'inventor'
+  // O Arquiteto (17/12/2026) é o Inventor com as partes dele por cima: `inventor` vale para os dois
+  // (o `useInventorScene` segue dono da escolha, das vistas e das tarefas comuns).
+  const arquiteto = band === 'arquiteto'
+  const inventor = band === 'inventor' || arquiteto
   const pieces = inventor
     ? INVENTOR_PIECES
     : construtor
@@ -197,6 +209,10 @@ export function FaiscaSceneWorkshop({
         ? EXPLORADOR_PIECES
         : FAISCA_PIECES
   const colors = explorador ? EXPLORADOR_COLORS : FAISCA_COLORS
+  // A tela da faixa no bloco de aula (`FAIXA_NA_AULA`, 17/12/2026): sem Voltar e sem "Minhas
+  // criações" (o bloco mora na aula), o "Pronto!" envia o bloco e a família trancada SOME.
+  const aula = useMoldaFaixaPode()
+  const onExit = aula.naAula ? undefined : exitProp
   const workshop = useSceneWorkshop(editor)
   const { document, selected, run, setTool, tool } = workshop
   const [stop, setStop] = useState<SceneTurntableStop>(0)
@@ -231,8 +247,9 @@ export function FaiscaSceneWorkshop({
   }, [tool, setTool])
   // O arrasto na mesa também assenta: ao soltar, a última prévia ganha a subida ou descida até o
   // apoio (ou o chão) e só então vira o commit. Continua UM gesto e UM desfazer.
-  const live = useRef({ workshop, selected, locked })
-  live.current = { workshop, selected, locked }
+  // Peças trancadas na aula (`model.pieces`): o arrasto também não começa.
+  const live = useRef({ workshop, selected, locked: locked || !aula.pecas })
+  live.current = { workshop, selected, locked: locked || !aula.pecas }
   const lastDelta = useRef<AffineMatrix | null>(null)
   const transform = useMemo<SceneTransformActions>(
     () => ({
@@ -278,6 +295,7 @@ export function FaiscaSceneWorkshop({
   })
   const inv = useInventorScene({
     active: inventor,
+    guideOwner: arquiteto,
     editor,
     workshop,
     viewport,
@@ -300,6 +318,14 @@ export function FaiscaSceneWorkshop({
         return 'failed'
       }
     },
+  })
+  const arq = useArquitetoScene({
+    active: arquiteto,
+    editor,
+    workshop,
+    viewport,
+    inv,
+    ...(adapter?.pintaSketches ? { pintaSketches: adapter.pintaSketches } : {}),
   })
   const primary = workshop.primary?.kind === 'mesh' ? workshop.primary : undefined
   const piece: FaiscaPieceId | null = faiscaPieceOf(document, primary?.id, pieces)
@@ -522,6 +548,9 @@ export function FaiscaSceneWorkshop({
         workshop.setMessage(state.saveError ?? COPY.scene.exit.failed)
         return
       }
+      // Na aula o "Pronto!" envia o bloco; só com o envio feito vem a festa (o bloco mostra o
+      // porquê quando não deu).
+      if (aula.aoTerminar && !(await aula.aoTerminar())) return
       // A foto grande da festa: a mesa como a criança está vendo, ou a miniatura guardada.
       const [x, , z] = turntableDirection(stop)
       setParty(viewport?.captureImage?.(480, Math.atan2(x, z)) ?? state.asset.thumb ?? null)
@@ -553,7 +582,12 @@ export function FaiscaSceneWorkshop({
       if (inventor) inv.redo()
       else if (construtor) kit.redo()
       else redo()
-    } else if ((event.key === 'Delete' || event.key === 'Backspace') && editable) {
+    } else if (
+      (event.key === 'Delete' || event.key === 'Backspace') &&
+      editable &&
+      // Peças trancadas na aula: o Delete também não tira (o botão Tirar já sumiu).
+      aula.pecas
+    ) {
       event.preventDefault()
       if (inventor) inv.remove()
       else if (construtor) kit.remove()
@@ -568,16 +602,19 @@ export function FaiscaSceneWorkshop({
       data-mld-faisca={explorador || construtor || inventor ? undefined : ''}
       data-mld-explorador={explorador ? '' : undefined}
       data-mld-construtor={construtor ? '' : undefined}
-      data-mld-inventor={inventor ? '' : undefined}
+      data-mld-inventor={inventor && !arquiteto ? '' : undefined}
+      data-mld-arquiteto={arquiteto ? '' : undefined}
       onKeyDown={onKeyDown}
       className={
-        inventor
-          ? 'mld-fx mld-fx--explorador mld-fx--construtor mld-fx--inventor'
-          : construtor
-            ? 'mld-fx mld-fx--explorador mld-fx--construtor'
-            : explorador
-              ? 'mld-fx mld-fx--explorador'
-              : 'mld-fx'
+        arquiteto
+          ? 'mld-fx mld-fx--explorador mld-fx--construtor mld-fx--inventor mld-fx--arquiteto'
+          : inventor
+            ? 'mld-fx mld-fx--explorador mld-fx--construtor mld-fx--inventor'
+            : construtor
+              ? 'mld-fx mld-fx--explorador mld-fx--construtor'
+              : explorador
+                ? 'mld-fx mld-fx--explorador'
+                : 'mld-fx'
       }
     >
       <FaiscaSceneBar
@@ -599,33 +636,40 @@ export function FaiscaSceneWorkshop({
             }
           : {})}
         {...(inventor ? { tools: <InventorBarTools kit={inv} />, finish: false } : {})}
+        // Na aula, o Construtor e o Inventor também têm o "Pronto!" que envia o bloco.
+        doneAlso={aula.naAula}
       />
       <SceneSaveProtection editor={editor} recovery={recovery} backup={backup} />
       {storage && <SceneStorageNotice observer={storage} />}
       <div className="mld-fx-body">
-        <nav aria-label={copy.rail} className="mld-fx-rail">
-          {inventor ? <p className="mld-inv-rotulo">{INVENTOR_SCENE_COPY.railTitle}</p> : null}
-          {pieces.map((entry, index) => (
-            <button
-              key={entry.id}
-              type="button"
-              className="mld-fx-inst"
-              title={inventor ? INVENTOR_SCENE_COPY.railAdd(entry.label) : undefined}
-              // No Olhar do Construtor o toque explica por que nada entra (aria-disabled).
-              disabled={locked && !construtor}
-              aria-disabled={(construtor && locked) || undefined}
-              onClick={() => (inventor ? inv.add(index) : construtor ? kit.add(index) : add(index))}
-            >
-              <span className="mld-fx-lad" style={{ background: entry.tile }}>
-                <FaiscaPieceDrawing
-                  piece={entry.id}
-                  size={explorador || construtor || inventor ? 24 : 34}
-                />
-              </span>
-              {entry.label}
-            </button>
-          ))}
-        </nav>
+        {/* Peças trancadas na aula: o trilho some (nada de cadeado). */}
+        {aula.pecas ? (
+          <nav aria-label={copy.rail} className="mld-fx-rail">
+            {inventor ? <p className="mld-inv-rotulo">{INVENTOR_SCENE_COPY.railTitle}</p> : null}
+            {pieces.map((entry, index) => (
+              <button
+                key={entry.id}
+                type="button"
+                className="mld-fx-inst"
+                title={inventor ? INVENTOR_SCENE_COPY.railAdd(entry.label) : undefined}
+                // No Olhar do Construtor o toque explica por que nada entra (aria-disabled).
+                disabled={locked && !construtor}
+                aria-disabled={(construtor && locked) || undefined}
+                onClick={() =>
+                  inventor ? inv.add(index) : construtor ? kit.add(index) : add(index)
+                }
+              >
+                <span className="mld-fx-lad" style={{ background: entry.tile }}>
+                  <FaiscaPieceDrawing
+                    piece={entry.id}
+                    size={explorador || construtor || inventor ? 24 : 34}
+                  />
+                </span>
+                {entry.label}
+              </button>
+            ))}
+          </nav>
+        ) : null}
         <FaiscaSceneStage
           workshop={workshop}
           transform={transform}
@@ -669,8 +713,12 @@ export function FaiscaSceneWorkshop({
                     : INVENTOR_SCENE_COPY.vistas[inv.vista],
                   document.name,
                 ),
-                top: <InventorStageTop kit={inv} />,
-                overlay: <InventorStageLayer kit={inv} name={document.name} />,
+                top: arquiteto ? <ArquitetoStageTop arq={arq} /> : <InventorStageTop kit={inv} />,
+                overlay: arquiteto ? (
+                  <ArquitetoStageLayer arq={arq} inv={inv} name={document.name} />
+                ) : (
+                  <InventorStageLayer kit={inv} name={document.name} />
+                ),
                 bottom: <InventorViewBar kit={inv} />,
               }
             : {})}
@@ -696,7 +744,9 @@ export function FaiscaSceneWorkshop({
               }
             : {})}
         />
-        {inventor ? (
+        {arquiteto ? (
+          <ArquitetoSide arq={arq} inv={inv} document={document} />
+        ) : inventor ? (
           <InventorSide kit={inv} document={document} />
         ) : construtor ? (
           <ConstrutorSide kit={kit} looking={looking} document={document} />
@@ -743,57 +793,68 @@ export function FaiscaSceneWorkshop({
                 {primary ? copy.pieceTitle(piece) : copy.noPiece}
               </h2>
             </div>
-            <div className="mld-fx-actions">
-              <button
-                type="button"
-                className="mld-fx-acao"
-                disabled={!chosen}
-                onClick={() => scale(FAISCA_SCALE_STEP)}
-              >
-                <FaiscaIcon.bigger />
-                {copy.piece.bigger}
-              </button>
-              <button
-                type="button"
-                className="mld-fx-acao"
-                disabled={!chosen}
-                onClick={() => scale(1 / FAISCA_SCALE_STEP)}
-              >
-                <FaiscaIcon.smaller />
-                {copy.piece.smaller}
-              </button>
-              <button type="button" className="mld-fx-acao" disabled={!chosen} onClick={rotate}>
-                <FaiscaIcon.rotate />
-                {copy.piece.rotate}
-              </button>
-              <button type="button" className="mld-fx-acao" disabled={!chosen} onClick={duplicate}>
-                <FaiscaIcon.copy />
-                {copy.piece.copy}
-              </button>
-            </div>
-            <button
-              type="button"
-              className="mld-fx-acao mld-fx-acao--tirar"
-              disabled={!chosen}
-              onClick={remove}
-            >
-              <FaiscaIcon.remove />
-              {copy.piece.remove}
-            </button>
-            <fieldset aria-label={copy.colors} className="mld-fx-cores">
-              {FAISCA_COLORS.map((color) => (
+            {aula.pecas ? (
+              <>
+                <div className="mld-fx-actions">
+                  <button
+                    type="button"
+                    className="mld-fx-acao"
+                    disabled={!chosen}
+                    onClick={() => scale(FAISCA_SCALE_STEP)}
+                  >
+                    <FaiscaIcon.bigger />
+                    {copy.piece.bigger}
+                  </button>
+                  <button
+                    type="button"
+                    className="mld-fx-acao"
+                    disabled={!chosen}
+                    onClick={() => scale(1 / FAISCA_SCALE_STEP)}
+                  >
+                    <FaiscaIcon.smaller />
+                    {copy.piece.smaller}
+                  </button>
+                  <button type="button" className="mld-fx-acao" disabled={!chosen} onClick={rotate}>
+                    <FaiscaIcon.rotate />
+                    {copy.piece.rotate}
+                  </button>
+                  <button
+                    type="button"
+                    className="mld-fx-acao"
+                    disabled={!chosen}
+                    onClick={duplicate}
+                  >
+                    <FaiscaIcon.copy />
+                    {copy.piece.copy}
+                  </button>
+                </div>
                 <button
-                  key={color.hex}
                   type="button"
-                  aria-label={color.name}
-                  aria-pressed={pieceColor === color.hex}
+                  className="mld-fx-acao mld-fx-acao--tirar"
                   disabled={!chosen}
-                  className="mld-fx-cor"
-                  style={{ background: color.hex }}
-                  onClick={() => paint(color.hex)}
-                />
-              ))}
-            </fieldset>
+                  onClick={remove}
+                >
+                  <FaiscaIcon.remove />
+                  {copy.piece.remove}
+                </button>
+              </>
+            ) : null}
+            {aula.cor ? (
+              <fieldset aria-label={copy.colors} className="mld-fx-cores">
+                {FAISCA_COLORS.map((color) => (
+                  <button
+                    key={color.hex}
+                    type="button"
+                    aria-label={color.name}
+                    aria-pressed={pieceColor === color.hex}
+                    disabled={!chosen}
+                    className="mld-fx-cor"
+                    style={{ background: color.hex }}
+                    onClick={() => paint(color.hex)}
+                  />
+                ))}
+              </fieldset>
+            ) : null}
           </aside>
         )}
       </div>

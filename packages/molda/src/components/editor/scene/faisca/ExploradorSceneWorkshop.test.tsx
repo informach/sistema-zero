@@ -11,7 +11,9 @@ import { indexSceneDocument } from '../../../../scene/documentIndex'
 import { SCENE_STACK_STEP } from '../../../../scene/placement'
 import { createDocumentEditorStore, type EditorStore } from '../../../../state/editorStore'
 import { sceneViewportProbe } from '../../../../testing/sceneViewportProbe'
+import { MoldaToolAccessProvider } from '../../../toolAccess'
 import { FaiscaSceneWorkshop } from './FaiscaSceneWorkshop'
+import { MoldaFaixaNaAulaProvider } from './faixaNaAula'
 
 const copy = FAISCA_SCENE_COPY
 const xcopy = EXPLORADOR_SCENE_COPY
@@ -321,6 +323,57 @@ describe('Molda do Explorador: a oficina da prancha 3', () => {
       expect(undoCount(f.editor)).toBe(4)
     } finally {
       f.close()
+    }
+  })
+})
+
+describe('Molda do Explorador no bloco de aula: o que não foi liberado some da coluna', () => {
+  function mountAula(allow: readonly string[]) {
+    const editor = createDocumentEditorStore({
+      asset: createSceneProject({ kind: 'empty', name: 'Ponte do rio' }),
+      sizeOf: structuredBytes,
+      persistence: { save: async () => {} },
+      autosaveMs: 60_000,
+    })
+    const probe = sceneViewportProbe()
+    const view = render(
+      <CreatorPresentationProvider value={creatorPedagogicalPresentation('molda', 'explorador')}>
+        <MoldaToolAccessProvider access={{ allow }}>
+          <MoldaFaixaNaAulaProvider aoTerminar={async () => true}>
+            <FaiscaSceneWorkshop
+              band="explorador"
+              editor={editor}
+              viewportFactory={probe.factory}
+            />
+          </MoldaFaixaNaAulaProvider>
+        </MoldaToolAccessProvider>
+      </CreatorPresentationProvider>,
+    )
+    return () => {
+      view.unmount()
+      editor.getState().dispose()
+    }
+  }
+
+  test('sem peças: sem trilho, sem Mover/Tamanho/Girar, Copiar e Tirar; as cores ficam', () => {
+    const close = mountAula(['model.finish'])
+    try {
+      expect(screen.queryByRole('navigation', { name: copy.rail })).toBeNull()
+      expect(screen.queryByRole('group', { name: xcopy.ways.group })).toBeNull()
+      expect(screen.queryByRole('button', { name: copy.piece.remove })).toBeNull()
+      expect(screen.queryByRole('group', { name: copy.colors }) !== null).toBe(true)
+    } finally {
+      close()
+    }
+  })
+
+  test('sem cor: os jeitos ficam e as cores somem', () => {
+    const close = mountAula(['model.pieces'])
+    try {
+      expect(screen.queryByRole('group', { name: xcopy.ways.group }) !== null).toBe(true)
+      expect(screen.queryByRole('group', { name: copy.colors })).toBeNull()
+    } finally {
+      close()
     }
   })
 })

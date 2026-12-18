@@ -5,11 +5,15 @@
  * e os painéis (Plano, Registro com o Falar, Arquivo com o apelido, Versões).
  */
 import { afterEach, beforeEach, describe, expect, spyOn, test } from 'bun:test'
-import { CONSTRUTOR_FORMATO, INVENTOR_FORMATO } from '@sistemazero/core/creations/named-versions'
+import {
+  CONSTRUTOR_FORMATO,
+  FAIXA_NA_AULA,
+  INVENTOR_FORMATO,
+} from '@sistemazero/core/creations/named-versions'
 import { creatorPedagogicalPresentation } from '@sistemazero/core/creator-tools'
 import { CreatorPresentationProvider } from '@sistemazero/ui/creator-presentation'
 import { act, fireEvent, render, screen, waitFor, within } from '@testing-library/react'
-import { INVENTOR_SCENE_COPY } from '../../../../core/faiscaSceneCopy'
+import { FAISCA_SCENE_COPY, INVENTOR_SCENE_COPY } from '../../../../core/faiscaSceneCopy'
 import { structuredBytes } from '../../../../core/structuredBytes'
 import { transformSceneNodes } from '../../../../scene/commands'
 import { createSceneProject } from '../../../../scene/createProject'
@@ -25,8 +29,10 @@ import {
   MoldaAppProvider,
   type MoldaPlatformListen,
 } from '../../../appContext'
+import { MoldaToolAccessProvider } from '../../../toolAccess'
 import { SceneWorkshopHost } from '../SceneWorkshopHost'
 import { FaiscaSceneWorkshop } from './FaiscaSceneWorkshop'
+import { MoldaFaixaNaAulaProvider } from './faixaNaAula'
 import { inventorBounds, inventorMedidas } from './inventorScene'
 
 const c = INVENTOR_SCENE_COPY
@@ -635,4 +641,105 @@ test('downloads usam o nome exibido no Arquivo sem enviá-lo à narração', asy
     click.mockRestore()
     f.close()
   }
+})
+
+async function abrirNaAula({
+  band,
+  liga,
+  allow,
+}: {
+  band: 'construtor' | 'inventor'
+  liga: boolean
+  allow?: readonly string[]
+}) {
+  const antes = FAIXA_NA_AULA.liga
+  FAIXA_NA_AULA.liga = liga
+  const db = await nativeDatabase({ name: `${band}-aula-${liga}-${allow?.length ?? 'tudo'}` })
+  const probe = sceneViewportProbe()
+  const source = createSceneProject({ kind: 'empty', name: 'Cena' })
+  await createScenePersistence(db.store).save(source, null)
+  const envios: number[] = []
+  const view = render(
+    <CreatorPresentationProvider value={creatorPedagogicalPresentation('molda', band)}>
+      <MoldaToolAccessProvider access={allow ? { allow } : undefined}>
+        <MoldaFaixaNaAulaProvider
+          aoTerminar={async () => {
+            envios.push(1)
+            return true
+          }}
+        >
+          <SceneWorkshopHost
+            store={db.store}
+            initialId={source.id}
+            viewportFactory={probe.factory}
+            exitable={false}
+          />
+        </MoldaFaixaNaAulaProvider>
+      </MoldaToolAccessProvider>
+    </CreatorPresentationProvider>,
+  )
+  await screen.findByRole('heading', { level: 1, name: source.name })
+  return {
+    envios,
+    close: () => {
+      view.unmount()
+      FAIXA_NA_AULA.liga = antes
+    },
+  }
+}
+
+describe('Molda do Inventor no bloco de aula (FAIXA_NA_AULA)', () => {
+  test('interruptor desligado: o bloco segue na oficina comum', async () => {
+    const f = await abrirNaAula({ band: 'inventor', liga: false })
+    try {
+      expect(document.querySelector('[data-mld-inventor]')).toBeNull()
+    } finally {
+      f.close()
+    }
+  })
+
+  test('ligado: a tela do Inventor sem Voltar e sem "Trazer de volta", com o "Pronto!"', async () => {
+    const f = await abrirNaAula({ band: 'inventor', liga: true })
+    try {
+      expect(document.querySelector('[data-mld-inventor]') !== null).toBe(true)
+      expect(screen.queryByRole('button', { name: FAISCA_SCENE_COPY.bar.back })).toBeNull()
+      fireEvent.click(screen.getByRole('button', { name: c.bar.file }))
+      const arquivo = within(screen.getByRole('dialog', { name: c.panels.arquivo.titulo }))
+      expect(arquivo.queryByRole('button', { name: c.panels.arquivo.trazer })).toBeNull()
+      fireEvent.click(screen.getByRole('button', { name: FAISCA_SCENE_COPY.bar.done }))
+      await screen.findByRole('dialog', { name: FAISCA_SCENE_COPY.party.title })
+      expect(f.envios).toEqual([1])
+    } finally {
+      f.close()
+    }
+  })
+
+  test('tarefas e ações trancadas somem: sem Pintar, Animar, espelho e downloads', async () => {
+    const f = await abrirNaAula({ band: 'inventor', liga: true, allow: ['model.pieces'] })
+    try {
+      const tarefas = within(screen.getByRole('group', { name: c.tarefas.group }))
+      expect(tarefas.queryByRole('button', { name: c.tarefas.pintar })).toBeNull()
+      expect(tarefas.queryByRole('button', { name: c.tarefas.animar })).toBeNull()
+      expect(tarefas.getByRole('button', { name: c.tarefas.montar })).toBeTruthy()
+      expect(screen.queryByRole('button', { name: c.side.jeito.espelho })).toBeNull()
+      // Peças liberadas: mover, girar e tamanho continuam.
+      expect(screen.getByRole('group', { name: c.side.jeitos })).toBeTruthy()
+      fireEvent.click(screen.getByRole('button', { name: c.bar.file }))
+      expect(screen.queryByRole('button', { name: /Baixar o editável/ })).toBeNull()
+    } finally {
+      f.close()
+    }
+  })
+
+  test('peças trancadas: os jeitos de mover, girar e tamanho somem, como o trilho', async () => {
+    const f = await abrirNaAula({ band: 'inventor', liga: true, allow: ['model.finish'] })
+    try {
+      expect(screen.queryByRole('navigation', { name: c.rail })).toBeNull()
+      expect(screen.queryByRole('group', { name: c.side.jeitos })).toBeNull()
+      for (const id of ['mover', 'girar', 'tamanho'] as const)
+        expect(screen.queryByRole('button', { name: c.side.jeito[id] })).toBeNull()
+    } finally {
+      f.close()
+    }
+  })
 })

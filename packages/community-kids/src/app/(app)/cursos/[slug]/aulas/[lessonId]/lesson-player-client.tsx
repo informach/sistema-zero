@@ -345,6 +345,8 @@ function ResumedLessonPlayer({
       recordedSpeech,
       cenaViva,
       creatorBand,
+      // O Ouvir das telas de faixa nos blocos do Pinta e do Molda: a voz do Zappy (só o Kids).
+      creatorZappyVoice: true,
       ...(ponteAberta ? { ponteAberta } : {}),
       ...(inventor ? { onStudioProjectChange: aoMudarOProjeto } : {}),
       // O Arquiteto também ouve a verificação: o "O que você fez" da festa vem dela.

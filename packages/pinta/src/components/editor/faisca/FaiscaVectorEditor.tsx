@@ -31,9 +31,23 @@
  * ⭐ O Inventor (17/12/2026, canvas "Pinta e Molda para o Inventor") chega aqui com
  * `band="inventor"` e este editor só escolhe o que montar: a tela dele mora em arquivos próprios
  * (`InventorEditor` e os `Inventor*.tsx`, `inventor*.ts`). Nada das outras faixas muda.
+ *
+ * ⭐ No bloco de aula (`FAIXA_NA_AULA.liga`, 17/12/2026) as cascas leem o que a aula permite em
+ * `useFaixaNaAula()`: instrumento e forma não liberados SOMEM (`instrumentoLiberado`,
+ * `formaLiberada`), sem imagem/arquivo sem `podeExportar`, sem "Usar no jogo" nem reenvio ao
+ * Estúdio, e o "Pronto!" envia o bloco (`useProntoDaFaixa`, festa sem "Meus desenhos"). O
+ * Construtor mantém o Conferir (como pílula) e ganha o "Pronto!". Fora da aula nada muda.
  */
 import { CREATION_VERSION_LIMITS } from '@sistemazero/core/creations/named-versions'
-import { type JSX, type PointerEvent, useEffect, useLayoutEffect, useRef, useState } from 'react'
+import {
+  type JSX,
+  type PointerEvent,
+  useEffect,
+  useLayoutEffect,
+  useMemo,
+  useRef,
+  useState,
+} from 'react'
 import { activeShapesOf } from '../../../core/assetEdit'
 import type { PintaWorkshopAsset } from '../../../core/assetMemory'
 import { COPY } from '../../../core/copy'
@@ -61,7 +75,6 @@ import type { VectorShape } from '../../../vector/model'
 import { SceneDefs, ShapeElement, VectorFrameSvg } from '../../../vector/VectorFrameSvg'
 import { usePintaApp, usePintaGallery } from '../../appContext'
 import { isPlainClick, usePintaHostChrome } from '../../hostChrome'
-import { Dialog } from '../../ui/Dialog'
 import { useToast } from '../../ui/Toast'
 import { useEditor, useEditorStores, useSession } from '../editorContext'
 import { useStudioResync } from '../useStudioResync'
@@ -69,6 +82,7 @@ import { useVectorEditor } from '../vector/VectorEditorScope'
 import { FAISCA_SCALE_STEP } from '../vector/VectorSelectionBar'
 import { VectorStage } from '../vector/VectorStage'
 import { occupiedBoundsOf, offsetInsideDoc } from '../vector/vectorTools'
+import { ArquitetoEditor } from './ArquitetoEditor'
 import { ConstrutorCamadas } from './ConstrutorCamadas'
 import {
   CartaDoEscolher,
@@ -107,7 +121,7 @@ import {
 } from './construtor'
 import { ExploradorPartes } from './ExploradorPartes'
 import { ExploradorQuadros, ExploradorTocador } from './ExploradorQuadros'
-import { FAISCA_ZAPPY_SRC, FaiscaApoios, FaiscaOuvir, FaiscaZappyFala } from './FaiscaZappy'
+import { FaiscaApoios, FaiscaZappyFala } from './FaiscaZappy'
 import {
   CONSTRUTOR_THICKNESS,
   EXPLORADOR_FORMAS,
@@ -117,11 +131,15 @@ import {
   FAISCA_START_WIDTH,
   FAISCA_THICKNESS,
   type FaixaDoEditor,
+  formaLiberada,
+  instrumentoLiberado,
   paintShape,
   type TrilhoTool,
+  type TrilhoToolInfo,
   toolsDaFaixa,
   trilhoToolFor,
 } from './faiscaEditor'
+import { useFaixaNaAula } from './faixaNaAula'
 import { InventorEditor } from './InventorEditor'
 import {
   type FaiscaMexerAcao,
@@ -137,6 +155,7 @@ import {
   IconeVisto,
   IconeVoltar,
 } from './icones'
+import { Festa, useProntoDaFaixa } from './ProntoDaFaixa'
 import {
   construirForma,
   construirPeca,
@@ -201,6 +220,7 @@ function Barra({
   finishing,
   painel = null,
   onPainel,
+  naAula = false,
 }: {
   band: FaixaDoEditor
   onBack: (() => void) | null
@@ -210,6 +230,11 @@ function Barra({
   /** O Construtor: o painel aberto e a troca (Plano, Versões, Apoios, Conferir). */
   painel?: PainelDoConstrutor | null
   onPainel?: (painel: PainelDoConstrutor) => void
+  /**
+   * No bloco de aula (`FAIXA_NA_AULA`) o Construtor ganha o "Pronto!" que envia; o Conferir fica,
+   * como pílula (a prancha Aula: o Conferir da faixa antes de enviar).
+   */
+  naAula?: boolean
 }): JSX.Element {
   const construtor = band === 'construtor'
   const { editor } = useEditorStores()
@@ -310,14 +335,18 @@ function Barra({
       {construtor && onPainel ? (
         <button
           type="button"
-          className="pin-faisca-pronto"
+          className={naAula ? 'pin-construtor-pilula' : 'pin-faisca-pronto'}
           aria-expanded={painel === 'conferir'}
           onClick={() => onPainel('conferir')}
         >
-          <Traco d="M9 11l3 3 8-8 M20 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11" />
+          <Traco
+            d="M9 11l3 3 8-8 M20 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"
+            size={naAula ? 20 : 22}
+          />
           {COPY.construtor.conferir}
         </button>
-      ) : (
+      ) : null}
+      {construtor && onPainel && !naAula ? null : (
         <button
           type="button"
           className="pin-faisca-pronto"
@@ -334,17 +363,18 @@ function Barra({
 }
 
 function Trilho({
-  band,
+  ferramentas,
   tool,
   onPick,
 }: {
-  band: FaixaDoEditor
+  /** O trilho da faixa (na aula, só o que a professora liberou). */
+  ferramentas: readonly TrilhoToolInfo[]
   tool: TrilhoTool
   onPick: (tool: TrilhoTool) => void
 }): JSX.Element {
   return (
     <nav aria-label={COPY.faisca.tools} className="pin-faisca-trilho">
-      {toolsDaFaixa(band).map((info) => (
+      {ferramentas.map((info) => (
         <button
           key={info.id}
           type="button"
@@ -394,6 +424,7 @@ function CartaDoExplorador({
   onForma,
   onCheia,
   onMexer,
+  liberada,
 }: {
   tool: TrilhoTool
   cor: string
@@ -404,6 +435,8 @@ function CartaDoExplorador({
   onForma: (forma: FaiscaForma) => void
   onCheia: () => void
   onMexer: (acao: FaiscaMexerAcao) => void
+  /** Na aula, só as formas das ferramentas liberadas (`formaLiberada`). */
+  liberada: (toolId: string) => boolean
 }): JSX.Element | null {
   if (tool === 'lapis' || tool === 'linha' || tool === 'apagar')
     return (
@@ -434,7 +467,7 @@ function CartaDoExplorador({
         aria-label={COPY.explorador.shapes}
         className="pin-faisca-carta pin-faisca-carta--mexer"
       >
-        {EXPLORADOR_FORMAS.map((item) => (
+        {EXPLORADOR_FORMAS.filter((item) => formaLiberada(item, liberada)).map((item) => (
           <span key={item} className="pin-faisca-ctx">
             <button
               type="button"
@@ -499,6 +532,7 @@ function CartaDeOpcoes({
   onForma,
   onPeca,
   onMexer,
+  liberada,
 }: {
   tool: TrilhoTool
   cor: string
@@ -507,6 +541,8 @@ function CartaDeOpcoes({
   onForma: (forma: FaiscaForma) => void
   onPeca: (peca: FaiscaPeca) => void
   onMexer: (acao: FaiscaMexerAcao) => void
+  /** Na aula, só as formas das ferramentas liberadas (`formaLiberada`). */
+  liberada: (toolId: string) => boolean
 }): JSX.Element | null {
   if (tool === 'lapis' || tool === 'apagar')
     return (
@@ -531,7 +567,7 @@ function CartaDeOpcoes({
   if (tool === 'formas')
     return (
       <fieldset aria-label={COPY.faisca.shapes} className="pin-faisca-carta">
-        {FAISCA_FORMAS.map((forma) => (
+        {FAISCA_FORMAS.filter((forma) => formaLiberada(forma, liberada)).map((forma) => (
           <button
             key={forma}
             type="button"
@@ -616,6 +652,7 @@ function CartaDoConstrutor({
   onPreenchimento,
   onBalde,
   onGuardarCor,
+  liberada,
 }: {
   tool: TrilhoTool
   cor: string
@@ -628,6 +665,8 @@ function CartaDoConstrutor({
   onPreenchimento: (preenchimento: Preenchimento) => void
   onBalde: (modo: BaldeModo) => void
   onGuardarCor: () => void
+  /** Na aula, só as formas cuja ferramenta de arrastar foi liberada. */
+  liberada: (toolId: string) => boolean
 }): JSX.Element | null {
   if (tool === 'lapis' || tool === 'linha' || tool === 'apagar')
     return (
@@ -660,7 +699,7 @@ function CartaDoConstrutor({
         aria-label={COPY.construtor.formas}
         className="pin-faisca-carta pin-faisca-carta--mexer"
       >
-        {CONSTRUTOR_FORMAS.map((item) => (
+        {CONSTRUTOR_FORMAS.filter((item) => liberada(item.tool)).map((item) => (
           <span key={item.id} className="pin-faisca-ctx">
             <button
               type="button"
@@ -848,55 +887,6 @@ function Cores({
   )
 }
 
-/** A festa do "Pronto!": a criação grande, o Zappy com a frase e o Ouvir, Continuar e Meus desenhos. */
-function Festa({
-  open,
-  onClose,
-  onGallery,
-}: {
-  open: boolean
-  onClose: () => void
-  onGallery: (() => void) | null
-}): JSX.Element {
-  const { doc } = useVectorEditor()
-  const name = useEditor((state) => state.asset.name)
-  return (
-    <Dialog open={open} onClose={onClose} title={COPY.faisca.festaTitulo} wide>
-      <div className="pin-faisca-festa">
-        <figure className="pin-faisca-festa__obra" aria-label={COPY.faisca.drawingAlt(name)}>
-          <VectorFrameSvg
-            width={doc.width}
-            height={doc.height}
-            shapes={doc.shapes}
-            className="block h-auto w-full"
-          />
-        </figure>
-        <div className="pin-faisca-zappy pin-faisca-zappy--festa">
-          <img src={FAISCA_ZAPPY_SRC} alt={COPY.faisca.zappy} width={96} height={96} />
-          <div className="pin-faisca-balao">
-            <p>{COPY.faisca.festaFala}</p>
-            <FaiscaOuvir texto={COPY.faisca.festaFala} />
-          </div>
-        </div>
-        <div className="pin-faisca-festa__acoes">
-          <button type="button" className="pin-faisca-botao" onClick={onClose}>
-            {COPY.faisca.continuar}
-          </button>
-          {onGallery ? (
-            <button
-              type="button"
-              className="pin-faisca-botao pin-faisca-botao--verde"
-              onClick={onGallery}
-            >
-              {COPY.faisca.meusDesenhos}
-            </button>
-          ) : null}
-        </div>
-      </div>
-    </Dialog>
-  )
-}
-
 /** A frase do instrumento na faixa (o balão do Zappy). */
 function falaDoInstrumento(band: FaixaDoEditor, tool: TrilhoTool, camada: string | null): string {
   if (band === 'construtor') {
@@ -955,6 +945,7 @@ export function FaiscaVectorEditor({
   band?: FaixaDoEditor
 }): JSX.Element | null {
   if (band === 'inventor') return <InventorEditor onBack={onBack} closing={closing} />
+  if (band === 'arquiteto') return <ArquitetoEditor onBack={onBack} closing={closing} />
   return <EditorDasFaixas onBack={onBack} closing={closing} band={band} />
 }
 
@@ -966,11 +957,19 @@ function EditorDasFaixas({
 }: {
   onBack: (() => void) | null
   closing: boolean
-  band: Exclude<FaixaDoEditor, 'inventor'>
+  band: Exclude<FaixaDoEditor, 'inventor' | 'arquiteto'>
 }): JSX.Element {
   const explorador = band === 'explorador'
   const construtor = band === 'construtor'
-  const ferramentas = toolsDaFaixa(band)
+  // A tela da faixa no bloco de aula (`FAIXA_NA_AULA`, 17/12/2026): o trilho só com o que a
+  // professora liberou (o resto SOME), sem Baixar sem permissão, sem "Usar no jogo" e o "Pronto!"
+  // enviando o bloco. Fora da aula tudo é como antes (`liberada` sempre verdadeiro).
+  const aula = useFaixaNaAula()
+  const { liberada } = aula
+  const ferramentas = useMemo(
+    () => toolsDaFaixa(band).filter((info) => instrumentoLiberado(band, info, liberada)),
+    [band, liberada],
+  )
   // O instrumento que escolhe e muda (Mexer na Faísca, Escolher no Explorador e no Construtor).
   const mexerTool: TrilhoTool = band === 'faisca' ? 'mexer' : 'escolher'
   const { editor, session } = useEditorStores()
@@ -1002,11 +1001,16 @@ function EditorDasFaixas({
   const frameIndex = useSession((state) => state.frameIndex)
   const onion = useSession((state) => state.onion)
   const catalogo = usePintaGallery((state) => state.assets)
-  const [tool, setFaiscaTool] = useState<TrilhoTool>(construtor ? 'escolher' : 'lapis')
+  const [tool, setFaiscaTool] = useState<TrilhoTool>(() => {
+    const inicial: TrilhoTool = construtor ? 'escolher' : 'lapis'
+    // Na aula sem o instrumento de partida, o primeiro que a professora liberou.
+    return ferramentas.some((info) => info.id === inicial)
+      ? inicial
+      : (ferramentas[0]?.id ?? inicial)
+  })
   const [cor, setCor] = useState(FAISCA_START_COLOR)
   const [grossura, setGrossura] = useState(construtor ? 6 : FAISCA_START_WIDTH)
-  const [festa, setFesta] = useState(false)
-  const [finishing, setFinishing] = useState(false)
+  const { pronto, finishing, festa, fecharFesta } = useProntoDaFaixa()
   // Explorador e Construtor: a frase do momento (uma ação, uma parte, um quadro) por cima da do
   // instrumento; trocar de instrumento volta para a dele. A Faísca não usa.
   const [recado, setRecado] = useState<string | null>(null)
@@ -1064,7 +1068,8 @@ function EditorDasFaixas({
     animationId,
     frameIndex,
     gallery,
-    send: adapter.resyncToStudio,
+    // Na aula não há jogo para reenviar (o bloco é a entrega).
+    send: aula.naAula ? undefined : adapter.resyncToStudio,
     onFailure: (message) => showToast(message ?? COPY.editor.studioSyncFailed),
   })
 
@@ -1099,9 +1104,11 @@ function EditorDasFaixas({
       return
     }
     const next = trilhoToolFor(band, vectorTool, tool)
-    if (next) setFaiscaTool(next)
+    // Na aula, um atalho para uma ferramenta não liberada volta para a do instrumento.
+    if (next && ferramentas.some((item) => item.id === next) && liberada(vectorTool))
+      setFaiscaTool(next)
     else setTool(info.vectorTool)
-  }, [vectorTool, tool, setTool, ferramentas, band])
+  }, [vectorTool, tool, setTool, ferramentas, band, liberada])
 
   // Construtor: o desenho todo nasce escolhido (o canvas abre no Escolher, com o alvo "o desenho
   // todo"); as formas novas entram na camada escolhida; o Papel de seda nasce ligado no personagem.
@@ -1166,8 +1173,13 @@ function EditorDasFaixas({
     setForma(null)
     escolher.limparPendente()
     if (construtor && next === 'formas') {
-      if (formaDoConstrutor === 'triangulo') setPolygonSides(3)
-      setTool(ferramentaDaForma(formaDoConstrutor))
+      // Na aula, a forma de antes pode não estar liberada: vai para a primeira que está.
+      const livre = liberada(ferramentaDaForma(formaDoConstrutor))
+        ? formaDoConstrutor
+        : (CONSTRUTOR_FORMAS.find((item) => liberada(item.tool))?.id ?? formaDoConstrutor)
+      if (livre !== formaDoConstrutor) setFormaDoConstrutor(livre)
+      if (livre === 'triangulo') setPolygonSides(3)
+      setTool(ferramentaDaForma(livre))
       setSelectedIds([])
       armarFormas(cor, preenchimento, grossura)
       return
@@ -1317,19 +1329,6 @@ function EditorDasFaixas({
     else if (acao === 'frente') setRecado(COPY.explorador.frente)
     else if (acao === 'atras') setRecado(COPY.explorador.atras)
     else setRecado(COPY.explorador.tirou)
-  }
-
-  function pronto(): void {
-    if (finishing) return
-    setFinishing(true)
-    void editor
-      .getState()
-      .flush()
-      .then((result) => {
-        setFinishing(false)
-        if (result.ok) setFesta(true)
-        else showToast(result.error)
-      })
   }
 
   // ── Construtor: o painel, as camadas, a vista, o plano, as versões e o conferir ──────────
@@ -1545,7 +1544,8 @@ function EditorDasFaixas({
     gravarLocal(CHAVES.conferir(asset.id), next)
   }
 
-  const podeUsar = Boolean(adapter.sendToStudio && asset.projectRef)
+  // Na aula o desenho vai para a equipe pelo bloco, não para um jogo.
+  const podeUsar = !aula.naAula && Boolean(adapter.sendToStudio && asset.projectRef)
   async function usarNoJogo(): Promise<void> {
     if (!adapter.sendToStudio || usando) return
     setUsando(true)
@@ -1688,9 +1688,10 @@ function EditorDasFaixas({
         finishing={finishing}
         painel={painel}
         onPainel={construtor ? trocarPainel : undefined}
+        naAula={aula.naAula}
       />
       <div className="pin-faisca-linha">
-        <Trilho band={band} tool={tool} onPick={escolher_} />
+        <Trilho ferramentas={ferramentas} tool={tool} onPick={escolher_} />
         <div className="pin-faisca-centro">
           <div className="pin-faisca-opcoes">
             {construtor ? (
@@ -1723,6 +1724,7 @@ function EditorDasFaixas({
                   }}
                   onBalde={setBalde}
                   onGuardarCor={guardarCor}
+                  liberada={liberada}
                 />
               )
             ) : explorador ? (
@@ -1740,6 +1742,7 @@ function EditorDasFaixas({
                 }}
                 onCheia={() => setCheia((atual) => !atual)}
                 onMexer={mexer}
+                liberada={liberada}
               />
             ) : (
               <CartaDeOpcoes
@@ -1750,6 +1753,7 @@ function EditorDasFaixas({
                 onForma={(item) => inserir([construirForma(item, doc, cor)])}
                 onPeca={(peca) => inserir(construirPeca(peca, doc))}
                 onMexer={mexer}
+                liberada={liberada}
               />
             )}
           </div>
@@ -1876,8 +1880,13 @@ function EditorDasFaixas({
               setRecado(COPY.construtor.comparando(nome))
             }}
             onVoltar={voltarAVersao}
-            onFazerImagem={() => void fazerImagem()}
-            onBaixarArquivo={() => void baixarArquivo()}
+            // Na aula sem exportar, nem imagem nem arquivo (o bloco tem o download dele).
+            {...(aula.podeExportar
+              ? {
+                  onFazerImagem: () => void fazerImagem(),
+                  onBaixarArquivo: () => void baixarArquivo(),
+                }
+              : {})}
             onFechar={() => setPainel(null)}
           />
         ) : null}
@@ -1887,7 +1896,7 @@ function EditorDasFaixas({
             previa={previa}
             podeUsar={podeUsar}
             usando={usando}
-            semJogo={!asset.projectRef}
+            semJogo={!aula.naAula && !asset.projectRef}
             onMarcar={marcar}
             onUsarNoJogo={() => void usarNoJogo()}
             onFechar={() => setPainel(null)}
@@ -1912,11 +1921,11 @@ function EditorDasFaixas({
       </div>
       <Festa
         open={festa}
-        onClose={() => setFesta(false)}
+        onClose={fecharFesta}
         onGallery={
-          onBack
+          onBack && !aula.naAula
             ? () => {
-                setFesta(false)
+                fecharFesta()
                 onBack()
               }
             : null

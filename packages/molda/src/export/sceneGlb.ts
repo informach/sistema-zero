@@ -1,3 +1,4 @@
+import { sceneFormatVersionWithoutArquiteto } from '../scene/arquitetoFormat'
 import type { MoldaSceneDocument } from '../scene/document'
 import { buildSceneGeometry } from '../scene/geometry'
 import { requireScene } from '../scene/validation'
@@ -181,7 +182,10 @@ export function encodeSceneGlb(
           buffers: [{ byteLength: binary.byteLength }],
         }
       : {}),
-    extras: { molda: { sourceId: document.id, formatVersion: document.formatVersion } },
+    // O trabalho do Arquiteto (formato 5) não é o modelo: o GLB carimba o formato sem ele, como antes.
+    extras: {
+      molda: { sourceId: document.id, formatVersion: sceneFormatVersionWithoutArquiteto(document) },
+    },
   }
   const bytes = encodeGlbContainer(json, binary.segments, MAX_SCENE_GLB_BYTES)
   // GLTFLoader marks each referenced node once, even when skins/material groups share it.

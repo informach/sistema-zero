@@ -7,7 +7,8 @@
  * ⚠️ Dentro de `waitFor`, nunca um elemento num `expect` que pode falhar (o Bun formata o
  * documento inteiro): compare com `null` e afirme o booleano.
  */
-import { beforeEach, describe, expect, test } from 'bun:test'
+import { afterEach, beforeEach, describe, expect, mock, test } from 'bun:test'
+import { FAIXA_NA_AULA } from '@sistemazero/core/creations/named-versions'
 import { creatorPedagogicalPresentation } from '@sistemazero/core/creator-tools'
 import { fireEvent, render, screen, waitFor, within } from '@testing-library/react'
 import { COPY } from '../../../core/copy'
@@ -26,6 +27,11 @@ import { PintaApp } from '../../PintaApp'
 import { alternarParte, juntarPartes, parteDoGrupo, partesDoDesenho } from './partes'
 
 beforeEach(clearIdbMock)
+// A tela da faixa no bloco de aula (`FAIXA_NA_AULA`): cada teste liga o que precisa.
+const naAulaAntes = FAIXA_NA_AULA.liga
+afterEach(() => {
+  FAIXA_NA_AULA.liga = naAulaAntes
+})
 
 const EXPLORADOR = creatorPedagogicalPresentation('pinta', 'explorador')
 
@@ -519,7 +525,8 @@ describe('o que fica como estava', () => {
     ).toEqual(['Lápis', 'Balde', 'Formas', 'Peças', 'Mexer', 'Apagar'])
   })
 
-  test('o bloco de aula do Explorador segue no editor comum', async () => {
+  test('com FAIXA_NA_AULA desligado, o bloco de aula do Explorador segue no editor comum', async () => {
+    FAIXA_NA_AULA.liga = false
     render(
       <PintaLesson
         initialAsset={createVectorSpriteAsset({ name: 'aula', frameSize: 32 })}
@@ -530,6 +537,59 @@ describe('o que fica como estava', () => {
       expect(screen.queryByRole('toolbar', { name: COPY.a11y.tools }) !== null).toBe(true),
     )
     expect(screen.queryByRole('navigation', { name: COPY.faisca.tools }) === null).toBe(true)
+  })
+
+  test('com FAIXA_NA_AULA ligado, a aula abre a tela da faixa só com o que foi liberado', async () => {
+    FAIXA_NA_AULA.liga = true
+    const onFinish = mock(async () => true)
+    render(
+      <PintaLesson
+        initialAsset={createVectorSpriteAsset({ name: 'aula', frameSize: 32 })}
+        presentation={EXPLORADOR}
+        allowTools={['brush', 'fill', 'eraser', 'select']}
+        onFinish={onFinish}
+      />,
+    )
+    await waitFor(() =>
+      expect(screen.queryByRole('navigation', { name: COPY.faisca.tools }) !== null).toBe(true),
+    )
+    expect(document.querySelector('.pin-faisca--explorador') !== null).toBe(true)
+    expect(screen.queryByRole('toolbar', { name: COPY.a11y.tools }) === null).toBe(true)
+    // Linha e Formas não foram liberadas: somem do trilho (nada de cadeado).
+    expect(
+      trilho()
+        .getAllByRole('button')
+        .map((b) => b.textContent),
+    ).toEqual(['Lápis', 'Balde', 'Escolher', 'Apagar'])
+    // O bloco mora na aula: sem Voltar.
+    expect(screen.queryByRole('button', { name: COPY.faisca.back }) === null).toBe(true)
+    fireEvent.click(botao(COPY.faisca.done))
+    await waitFor(() => expect(onFinish.mock.calls.length).toBe(1))
+    await waitFor(() => expect(screen.queryByRole('dialog') !== null).toBe(true))
+    const festa = within(screen.getByRole('dialog'))
+    expect(festa.queryByText(COPY.faisca.festaFala) !== null).toBe(true)
+    expect(festa.queryByRole('button', { name: COPY.faisca.meusDesenhos }) === null).toBe(true)
+  })
+
+  test('na aula, o envio que não foi não faz festa', async () => {
+    FAIXA_NA_AULA.liga = true
+    const onFinish = mock(async () => false)
+    render(
+      <PintaLesson
+        initialAsset={createVectorSpriteAsset({ name: 'aula', frameSize: 32 })}
+        presentation={EXPLORADOR}
+        onFinish={onFinish}
+      />,
+    )
+    await waitFor(() =>
+      expect(screen.queryByRole('navigation', { name: COPY.faisca.tools }) !== null).toBe(true),
+    )
+    // Sem curadoria, o trilho inteiro.
+    expect(trilho().getAllByRole('button')).toHaveLength(6)
+    fireEvent.click(botao(COPY.faisca.done))
+    await waitFor(() => expect(onFinish.mock.calls.length).toBe(1))
+    await waitFor(() => expect(botao(COPY.faisca.done).disabled).toBe(false))
+    expect(screen.queryByRole('dialog') === null).toBe(true)
   })
 
   test('a galeria do Explorador não traz nem baixa arquivo', async () => {

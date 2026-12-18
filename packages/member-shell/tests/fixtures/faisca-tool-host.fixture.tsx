@@ -7,7 +7,7 @@ Object.assign(globalThis, { IS_REACT_ACT_ENVIRONMENT: true })
 const { act } = await import('react')
 const { createRoot } = await import('react-dom/client')
 const { useFaiscaToolHost } = await import('../../src/components/creator/faisca-tool-host')
-const { CONSTRUTOR_FORMATO, INVENTOR_FORMATO } = await import(
+const { ARQUITETO_FORMATO, CONSTRUTOR_FORMATO, INVENTOR_FORMATO } = await import(
   '@sistemazero/core/creations/named-versions'
 )
 
@@ -92,6 +92,28 @@ test('o Inventor só tem tela cheia e "Como fazer" com o formato dele ligado (pa
   }
 })
 
+test('o Arquiteto só tem tela cheia e "Como fazer" com o formato dele ligado (passo B)', () => {
+  const antes = ARQUITETO_FORMATO.grava
+  try {
+    ARQUITETO_FORMATO.grava = true
+    const ligado = montar('arquiteto', true)
+    expect(marcado()).toBe(true)
+    expect(ligado.vistos.at(-1)?.arquiteto).toBe(true)
+    expect(ligado.vistos.at(-1)?.askHelp?.href).toBe('/como-fazer')
+    ligado.trocar('arquiteto', false)
+    expect(marcado()).toBe(false)
+    ligado.desmontar()
+    ARQUITETO_FORMATO.grava = false
+    const desligado = montar('arquiteto', true)
+    expect(marcado()).toBe(false)
+    expect(desligado.vistos.at(-1)?.arquiteto).toBe(false)
+    expect(desligado.vistos.at(-1)?.askHelp).toBeNull()
+    desligado.desmontar()
+  } finally {
+    ARQUITETO_FORMATO.grava = antes
+  }
+})
+
 test('a galeria e as outras faixas seguem com o menu', () => {
   const galeria = montar('faisca', false)
   expect(marcado()).toBe(false)
@@ -99,9 +121,9 @@ test('a galeria e as outras faixas seguem com o menu', () => {
   const galeriaExplorador = montar('explorador', false)
   expect(marcado()).toBe(false)
   galeriaExplorador.desmontar()
-  const arquiteto = montar('arquiteto', true)
+  const visionario = montar('visionario', true)
   expect(marcado()).toBe(false)
-  arquiteto.desmontar()
+  visionario.desmontar()
   const semFaixa = montar(null, true)
   expect(marcado()).toBe(false)
   semFaixa.desmontar()
@@ -117,7 +139,7 @@ test('o "Me ajuda" existe na Faísca e no Explorador e leva à ajuda do Kids', (
   const explorador = montar('explorador', true)
   expect(explorador.vistos.at(-1)?.askHelp).toEqual({ href: '/como-fazer', label: 'Me ajuda' })
   explorador.desmontar()
-  const arquiteto = montar('arquiteto', true)
-  expect(arquiteto.vistos.at(-1)?.askHelp).toBeNull()
-  arquiteto.desmontar()
+  const visionario = montar('visionario', true)
+  expect(visionario.vistos.at(-1)?.askHelp).toBeNull()
+  visionario.desmontar()
 })

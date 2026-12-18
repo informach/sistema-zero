@@ -139,8 +139,16 @@ export const PINTA_VECTOR_SCHEMA = 1
  */
 export const PINTA_VECTOR_INVENTOR_SCHEMA = 2
 
+/**
+ * Carimbo do Arquiteto (17/12/2026, proposta "Pinta e Molda para o Arquiteto") na MESMA escada: o
+ * desenho com o trabalho do Arquiteto (`arquiteto`: critérios, comparação, decisões, pendências,
+ * referências, cores com nome e variações; `core/arquitetoFormat.ts`) grava 3. O leitor do Inventor
+ * (até 2) recusa o 3 inteiro, em vez de cortar o campo. Só grava com `ARQUITETO_FORMATO.grava`.
+ */
+export const PINTA_VECTOR_ARQUITETO_SCHEMA = 3
+
 /** O maior carimbo do personagem/cenário vetorial que este código sabe ler. */
-export const PINTA_VECTOR_MAX_SCHEMA = PINTA_VECTOR_INVENTOR_SCHEMA
+export const PINTA_VECTOR_MAX_SCHEMA = PINTA_VECTOR_ARQUITETO_SCHEMA
 
 /**
  * Os tetos das camadas com nome e dos grupos. O LEITOR aceita até 12 camadas (o Inventor); a tela

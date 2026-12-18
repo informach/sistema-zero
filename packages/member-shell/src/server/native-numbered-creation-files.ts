@@ -106,7 +106,9 @@ function monolithic(ticket: NumberedCreationTicket) {
       ticket.metadata.formatVersion !== 3 &&
       // 4 = a cena com o plano, o registro, os créditos e a marca `noContact` do Inventor
       // (`INVENTOR_FORMATO`): o leitor aceita antes de o gravador escrever (passo A).
-      ticket.metadata.formatVersion !== 4)
+      ticket.metadata.formatVersion !== 4 &&
+      // 5 = a cena com o trabalho do Arquiteto (`arquiteto` no topo, `ARQUITETO_FORMATO`), 17/12/2026.
+      ticket.metadata.formatVersion !== 5)
   )
     throw new NativeNumberedFileFormatError()
 }

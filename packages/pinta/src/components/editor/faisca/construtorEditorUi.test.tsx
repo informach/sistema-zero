@@ -14,11 +14,16 @@ import {
   beforeEach,
   describe,
   expect,
+  mock,
   setDefaultTimeout,
   spyOn,
   test,
 } from 'bun:test'
-import { CONSTRUTOR_FORMATO, INVENTOR_FORMATO } from '@sistemazero/core/creations/named-versions'
+import {
+  CONSTRUTOR_FORMATO,
+  FAIXA_NA_AULA,
+  INVENTOR_FORMATO,
+} from '@sistemazero/core/creations/named-versions'
 import { creatorPedagogicalPresentation } from '@sistemazero/core/creator-tools'
 import { cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react'
 import { COPY } from '../../../core/copy'
@@ -57,8 +62,11 @@ beforeEach(() => {
   clearIdbMock()
   localStorage.clear()
 })
+// A tela da faixa no bloco de aula (`FAIXA_NA_AULA`): cada teste liga o que precisa.
+const naAulaAntes = FAIXA_NA_AULA.liga
 afterEach(() => {
   cleanup()
+  FAIXA_NA_AULA.liga = naAulaAntes
 })
 
 function retangulo(x: number, grupo: string | null, id: string): VectorShape {
@@ -193,7 +201,8 @@ describe('o portão do Construtor: o que fica no editor comum', () => {
     }
   })
 
-  test('o bloco de aula do Construtor segue no editor comum', async () => {
+  test('com FAIXA_NA_AULA desligado, o bloco de aula do Construtor segue no editor comum', async () => {
+    FAIXA_NA_AULA.liga = false
     render(
       <PintaLesson
         initialAsset={createVectorSpriteAsset({ name: 'aula', frameSize: 32 })}
@@ -204,6 +213,75 @@ describe('o portão do Construtor: o que fica no editor comum', () => {
       expect(screen.queryByRole('toolbar', { name: COPY.a11y.tools }) !== null).toBe(true),
     )
     expect(screen.queryByRole('navigation', { name: COPY.faisca.tools }) === null).toBe(true)
+  })
+
+  test('com FAIXA_NA_AULA ligado, a aula abre a tela do Construtor com o que foi liberado', async () => {
+    FAIXA_NA_AULA.liga = true
+    const onFinish = mock(async () => true)
+    render(
+      <PintaLesson
+        initialAsset={personagem()}
+        presentation={CONSTRUTOR}
+        allowTools={['select', 'brush', 'rect', 'fill']}
+        onFinish={onFinish}
+      />,
+    )
+    await waitFor(() =>
+      expect(screen.queryByRole('navigation', { name: COPY.faisca.tools }) !== null).toBe(true),
+    )
+    expect(document.querySelector('.pin-faisca--construtor') !== null).toBe(true)
+    const trilho = within(screen.getByRole('navigation', { name: COPY.faisca.tools }))
+    // Linha, Apagar e Pegar cor não foram liberados: somem (nada de cadeado).
+    expect(trilho.getAllByRole('button').map((b) => b.textContent)).toEqual([
+      C.tool.escolher,
+      C.tool.lapis,
+      C.tool.formas,
+      C.tool.balde,
+    ])
+    // Formas: só a de arrastar liberada (o retângulo).
+    fireEvent.click(trilho.getByRole('button', { name: C.tool.formas }))
+    const formas = within(screen.getByRole('group', { name: C.formas }))
+    expect(formas.queryByRole('button', { name: C.forma.retangulo }) !== null).toBe(true)
+    for (const id of ['circulo', 'triangulo', 'estrela'] as const)
+      expect(formas.queryByRole('button', { name: C.forma[id] }) === null).toBe(true)
+    // Versões sem imagem nem arquivo (o bloco não deixou exportar).
+    fireEvent.click(screen.getByRole('button', { name: C.versoes }))
+    expect(screen.queryByRole('button', { name: C.fazerImagem }) === null).toBe(true)
+    expect(screen.queryByRole('button', { name: C.baixarArquivo }) === null).toBe(true)
+    // O Conferir fica; o "Pronto!" envia o bloco e faz a festa sem "Meus desenhos".
+    expect(screen.queryByRole('button', { name: C.conferir }) !== null).toBe(true)
+    fireEvent.click(screen.getByRole('button', { name: COPY.faisca.done }))
+    await waitFor(() => expect(onFinish.mock.calls.length).toBe(1))
+    const dialogoDaFesta = () =>
+      screen.queryByRole('dialog', { name: COPY.faisca.festaTitulo }) as HTMLElement | null
+    await waitFor(() => expect(dialogoDaFesta() !== null).toBe(true))
+    const festa = within(dialogoDaFesta() as HTMLElement)
+    expect(festa.queryByText(COPY.faisca.festaFala) !== null).toBe(true)
+    expect(festa.queryByRole('button', { name: COPY.faisca.meusDesenhos }) === null).toBe(true)
+  })
+
+  test('na aula que deixa exportar, as Versões têm imagem e arquivo; o envio recusado não faz festa', async () => {
+    FAIXA_NA_AULA.liga = true
+    const onFinish = mock(async () => false)
+    render(
+      <PintaLesson
+        initialAsset={personagem()}
+        presentation={CONSTRUTOR}
+        features={{ export: true }}
+        onFinish={onFinish}
+      />,
+    )
+    await waitFor(() =>
+      expect(screen.queryByRole('navigation', { name: COPY.faisca.tools }) !== null).toBe(true),
+    )
+    fireEvent.click(screen.getByRole('button', { name: C.versoes }))
+    expect(screen.queryByRole('button', { name: C.fazerImagem }) !== null).toBe(true)
+    expect(screen.queryByRole('button', { name: C.baixarArquivo }) !== null).toBe(true)
+    const pronto = screen.getByRole('button', { name: COPY.faisca.done }) as HTMLButtonElement
+    fireEvent.click(pronto)
+    await waitFor(() => expect(onFinish.mock.calls.length).toBe(1))
+    await waitFor(() => expect(pronto.disabled).toBe(false))
+    expect(screen.queryByRole('dialog', { name: COPY.faisca.festaTitulo }) === null).toBe(true)
   })
 
   test('a galeria do Construtor não traz arquivo, mas baixa', async () => {

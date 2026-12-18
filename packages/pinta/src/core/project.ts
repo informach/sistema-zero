@@ -13,13 +13,13 @@ import {
   type PintaRegionCells,
   parsePintaRegionLayers,
 } from '@sistemazero/core/creations'
+import type { ArquitetoWork } from '@sistemazero/core/creations/arquiteto-work'
 import {
   INVENTOR_WORK_KEYS,
   type InventorChecks,
   type InventorCredit,
   type InventorPlanPart,
   type InventorTest,
-  sanitizeInventorCredits,
   sanitizeInventorWork,
 } from '@sistemazero/core/creations/inventor-work'
 import {
@@ -34,6 +34,12 @@ import { cellTile, isValidCell } from '../tiles/cell'
 import { unpackCells } from '../tiles/cellCodec'
 import { sanitizeMaskReferences } from '../vector/mask'
 import { isSafeVectorId, sanitizeVectorShape, type VectorShape } from '../vector/model'
+import {
+  sanitizeArquitetoField,
+  sanitizePixelWork,
+  vectorNeedsArquitetoFormat,
+  withPintaWriterGates,
+} from './arquitetoFormat'
 import { retainedAssetBytes } from './assetMemory'
 import { normalizeHex } from './color'
 import { COPY } from './copy'
@@ -61,6 +67,7 @@ import {
   PINTA_PRECISE_SCHEMA,
   PINTA_RESOURCE_SCHEMA,
   PINTA_SCENE_SCHEMA,
+  PINTA_VECTOR_ARQUITETO_SCHEMA,
   PINTA_VECTOR_INVENTOR_SCHEMA,
   PINTA_VECTOR_LAYER_LIMITS,
   PINTA_VECTOR_MAX_SCHEMA,
@@ -90,6 +97,7 @@ export {
   PINTA_MAX_SCHEMA,
   PINTA_PRECISE_SCHEMA,
   PINTA_SCENE_SCHEMA,
+  PINTA_VECTOR_ARQUITETO_SCHEMA,
   PINTA_VECTOR_INVENTOR_SCHEMA,
   PINTA_VECTOR_LAYER_LIMITS,
   PINTA_VECTOR_MAX_SCHEMA,
@@ -300,6 +308,15 @@ export interface PixelSpriteAsset extends PintaAssetBase {
    * crédito). Formato do Inventor: só grava com `INVENTOR_FORMATO.grava` e leva o envelope 11.
    */
   credits?: InventorCredit[]
+  /**
+   * Trabalho do Inventor e do Arquiteto no PIXEL (`FAIXA_NO_PIXEL`, 17/12/2026): plano, registro,
+   * conferências e o trabalho do Arquiteto (`@sistemazero/core/creations/arquiteto-work`). Lido já
+   * no passo A (`core/arquitetoFormat.ts`); só grava com `FAIXA_NO_PIXEL.liga` e leva o envelope 12.
+   */
+  plan?: InventorPlanPart[]
+  testLog?: InventorTest[]
+  checks?: InventorChecks
+  arquiteto?: ArquitetoWork
 }
 
 export interface PixelBackgroundAsset extends PintaAssetBase {
@@ -314,6 +331,11 @@ export interface PixelBackgroundAsset extends PintaAssetBase {
   cels: PintaPixelFrame
   /** Inventor: de onde veio a foto (ver `PixelSpriteAsset.credits`). */
   credits?: InventorCredit[]
+  /** Inventor e Arquiteto no pixel: ver `PixelSpriteAsset.plan`. */
+  plan?: InventorPlanPart[]
+  testLog?: InventorTest[]
+  checks?: InventorChecks
+  arquiteto?: ArquitetoWork
 }
 
 export interface TilesetAsset extends PintaAssetBase {
@@ -967,11 +989,13 @@ export function pintaAssetSchema(asset: PintaAsset): number {
   if (asset.kind === 'tileset' || asset.kind === 'vector-tileset')
     return tilesetSchemaFor(asset) ?? 0
   if (asset.kind === 'vector-sprite' || asset.kind === 'vector-background')
-    return vectorNeedsInventorFormat(asset)
-      ? PINTA_VECTOR_INVENTOR_SCHEMA
-      : vectorNeedsConstrutorFormat(asset)
-        ? PINTA_VECTOR_SCHEMA
-        : 0
+    return vectorNeedsArquitetoFormat(asset)
+      ? PINTA_VECTOR_ARQUITETO_SCHEMA
+      : vectorNeedsInventorFormat(asset)
+        ? PINTA_VECTOR_INVENTOR_SCHEMA
+        : vectorNeedsConstrutorFormat(asset)
+          ? PINTA_VECTOR_SCHEMA
+          : 0
   return 0
 }
 
@@ -1022,12 +1046,17 @@ export function pixelNeedsInventorFormat(asset: PintaAsset): boolean {
  * de precisar. Mesmo desenho (mesma referência) quando já está certo. Toda GRAVAÇÃO passa por
  * aqui (`state/persistence`, `assets/wire`): o editor mexe no mapa em memória sem recalcular o
  * carimbo, e é o carimbo no disco que faz um código mais antigo recusar o registro.
+ *
+ * Arquiteto (17/12/2026): por isso é também aqui que os gravadores respeitam o rollout
+ * (`withPintaWriterGates`): no passo A o vetor sai sem o `arquiteto` e o pixel sem os campos das
+ * telas de faixa, e o carimbo é o do que sobrou.
  */
-export function withPintaSchemaStamp<T extends PintaAsset>(asset: T): T {
+export function withPintaSchemaStamp<T extends PintaAsset>(input: T): T {
   // A writer may recompute only versions it understands. Keep an unknown stamp
   // intact so admission can refuse the document before any stored fields are dropped.
-  if ('schema' in asset && typeof asset.schema === 'number' && asset.schema > PINTA_MAX_SCHEMA)
-    return asset
+  if ('schema' in input && typeof input.schema === 'number' && input.schema > PINTA_MAX_SCHEMA)
+    return input
+  const asset = withPintaWriterGates(input)
   if (asset.kind === 'map-set') {
     const map = withPintaSchemaStamp(asset.map)
     const schema = mapSetSchemaFor(map)
@@ -1105,7 +1134,8 @@ export interface VectorSpriteAsset extends PintaAssetBase {
   animations: PintaVectorAnimation[]
   /**
    * `PINTA_VECTOR_SCHEMA` (1) com `vectorLayers` ou `versions`; `PINTA_VECTOR_INVENTOR_SCHEMA` (2)
-   * com algum campo do Inventor (`vectorNeedsInventorFormat`); ausente sem eles.
+   * com algum campo do Inventor (`vectorNeedsInventorFormat`); `PINTA_VECTOR_ARQUITETO_SCHEMA` (3)
+   * com o trabalho do Arquiteto (`vectorNeedsArquitetoFormat`); ausente sem eles.
    */
   schema?: number
   /** Camadas com nome (Construtor até 6, Inventor até 12), valendo para todos os quadros. */
@@ -1122,6 +1152,12 @@ export interface VectorSpriteAsset extends PintaAssetBase {
   credits?: InventorCredit[]
   /** Inventor: as conferências do "Conferir no jogo" (a impressão de quando foi marcada). */
   checks?: InventorChecks
+  /**
+   * Arquiteto (17/12/2026): critérios, comparações, decisões, pendências, referências, cores com
+   * nome e variações (`@sistemazero/core/creations/arquiteto-work`). Só grava com
+   * `ARQUITETO_FORMATO.grava`; carimbo 3 e envelope 12 (`core/arquitetoFormat.ts`).
+   */
+  arquiteto?: ArquitetoWork
 }
 
 /** O antigo kind `vector` ("Desenho livre") — migrado no sanitize. */
@@ -1144,6 +1180,8 @@ export interface VectorBackgroundAsset extends PintaAssetBase {
   testLog?: InventorTest[]
   credits?: InventorCredit[]
   checks?: InventorChecks
+  /** Arquiteto: ver `VectorSpriteAsset.arquiteto`. */
+  arquiteto?: ArquitetoWork
 }
 
 /**
@@ -2094,8 +2132,8 @@ function sanitizeVectorAnimation(raw: unknown): PintaVectorAnimation | null {
 }
 
 /**
- * O carimbo do personagem/cenário vetorial é conhecido? Ausente ou até `PINTA_VECTOR_MAX_SCHEMA` (o 2
- * do Inventor).
+ * O carimbo do personagem/cenário vetorial é conhecido? Ausente ou até `PINTA_VECTOR_MAX_SCHEMA` (o 3
+ * do Arquiteto).
  * Maior = formato mais novo que este código: o sanitizador RECUSA (devolve `null`) em vez de
  * reconstruir o desenho sem o que não conhece, como o mapa e o conjunto de peças.
  */
@@ -2280,21 +2318,27 @@ function sanitizeConstrutorVector(
   const body = sanitizeVectorBody(record, kind)
   if (!body) return null
   const versions = sanitizeVectorVersions(record.versions, kind)
-  // O trabalho do Inventor (plano, registro, créditos, conferências): pelos saneadores do núcleo.
+  // O trabalho do Inventor (plano, registro, créditos, conferências) e o do Arquiteto: pelos
+  // saneadores do núcleo. Lidos já no passo A; quem grava decide (`withPintaWriterGates`).
   const work = sanitizeInventorWork(record)
-  const asset = { ...base, ...body, ...(versions ? { versions } : {}), ...work } as
-    | VectorSpriteAsset
-    | VectorBackgroundAsset
-  // O carimbo acompanha o conteúdo: 2 com algo do Inventor, 1 com camadas ou versões, nada sem.
+  const asset = {
+    ...base,
+    ...body,
+    ...(versions ? { versions } : {}),
+    ...work,
+    ...sanitizeArquitetoField(record),
+  } as VectorSpriteAsset | VectorBackgroundAsset
+  // O carimbo acompanha o conteúdo: 3 com o Arquiteto, 2 com algo do Inventor, 1 com camadas ou
+  // versões, nada sem.
   const schema = pintaAssetSchema(asset)
   return schema ? { ...asset, schema } : asset
 }
 
-/** Os créditos da foto (Inventor), só quando há algum válido: sem eles, o desenho de sempre. */
-function pixelCredits(record: Record<string, unknown>): { credits?: InventorCredit[] } {
-  const credits = sanitizeInventorCredits(record.credits)
-  return credits ? { credits } : {}
-}
+/*
+ * O pixel lê os créditos da foto (Inventor) e, das telas de faixa, plano, registro, conferências e
+ * o trabalho do Arquiteto (`sanitizePixelWork`, `core/arquitetoFormat.ts`); sem eles, o desenho de
+ * sempre.
+ */
 
 /**
  * Valida um asset vindo de fonte não confiável (IndexedDB de outra versão,
@@ -2341,7 +2385,7 @@ export function sanitizePintaAsset(raw: unknown): PintaAsset | null {
           ...animation,
           frames: animation.frames.map((cels) => alignCels(cels, layers.length, frame)),
         })),
-        ...pixelCredits(record),
+        ...sanitizePixelWork(record),
       }
     }
     case 'pixel-background': {
@@ -2363,7 +2407,7 @@ export function sanitizePintaAsset(raw: unknown): PintaAsset | null {
         ...(extraColors ? { extraColors } : {}),
         layers,
         cels: alignCels(cels, layers.length, dims),
-        ...pixelCredits(record),
+        ...sanitizePixelWork(record),
       }
     }
     case 'tileset': {

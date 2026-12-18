@@ -6,7 +6,8 @@
  * ⚠️ Dentro de `waitFor`, nunca um elemento num `expect` que pode falhar (o Bun formata o
  * documento inteiro): compare com `null` e afirme o booleano.
  */
-import { beforeEach, describe, expect, test } from 'bun:test'
+import { afterEach, beforeEach, describe, expect, test } from 'bun:test'
+import { FAIXA_NO_PIXEL } from '@sistemazero/core/creations/named-versions'
 import { creatorPedagogicalPresentation } from '@sistemazero/core/creator-tools'
 import { fireEvent, render, screen, waitFor, within } from '@testing-library/react'
 import type { ReactNode } from 'react'
@@ -459,7 +460,13 @@ describe('o Pronto!', () => {
 })
 
 describe('o que fica de fora do editor da Faísca', () => {
-  test('o desenho de pixel segue no editor comum', async () => {
+  // Com `FAIXA_NO_PIXEL` o pixel abre a casca da faixa (`pixel/faiscaPixelEditorUi`).
+  const noPixelAntes = FAIXA_NO_PIXEL.liga
+  afterEach(() => {
+    FAIXA_NO_PIXEL.liga = noPixelAntes
+  })
+  test('com o pixel da faixa desligado, o desenho de pixel segue no editor comum', async () => {
+    FAIXA_NO_PIXEL.liga = false
     const asset = createPixelSpriteAsset({ name: 'boneco', frameSize: 32 })
     render(
       <PintaApp

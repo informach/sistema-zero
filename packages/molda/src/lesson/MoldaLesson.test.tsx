@@ -1,7 +1,10 @@
 import { afterEach, expect, test } from 'bun:test'
-import { act, render, screen } from '@testing-library/react'
+import { FAIXA_NA_AULA } from '@sistemazero/core/creations/named-versions'
+import { creatorPedagogicalPresentation } from '@sistemazero/core/creator-tools'
+import { act, fireEvent, render, screen } from '@testing-library/react'
 import { createRef } from 'react'
 import { COPY } from '../core/copy'
+import { FAISCA_SCENE_COPY } from '../core/faiscaSceneCopy'
 import { setMoldaGenerationStoreFactory } from '../state/persistence'
 import { createScenePersistence } from '../state/scenePersistence'
 import { nativeDatabase } from '../testing/nativeDatabase'
@@ -13,7 +16,11 @@ import {
 } from './MoldaLesson'
 import { createLessonSceneDocument, readSceneDocument, sceneToJson } from './sceneDocument'
 
-afterEach(() => setMoldaGenerationStoreFactory(null))
+const faixaNaAula = FAIXA_NA_AULA.liga
+afterEach(() => {
+  setMoldaGenerationStoreFactory(null)
+  FAIXA_NA_AULA.liga = faixaNaAula
+})
 
 /** A oficina abre com trabalho assíncrono próprio: deixa assentar DENTRO do act. */
 async function settle() {
@@ -193,3 +200,64 @@ test('passar do teto de triângulos do professor avisa a criança', async () => 
     db.close()
   }
 })
+
+// A tela da faixa no bloco (`FAIXA_NA_AULA`, 17/12/2026): as duas posições do interruptor. O bloco
+// só olhando (`readOnly`) segue na oficina comum nas duas.
+for (const liga of [false, true]) {
+  test(`Faísca no bloco com o interruptor ${liga ? 'ligado: a tela da faixa' : 'desligado: a oficina comum'}`, async () => {
+    FAIXA_NA_AULA.liga = liga
+    const { db } = await withDatabase()
+    const envios: number[] = []
+    const view = render(
+      <MoldaLesson
+        initialDocument={seed()}
+        namespace="aula"
+        maxTriangles={1}
+        presentation={creatorPedagogicalPresentation('molda', 'faisca')}
+        onFinish={async () => {
+          envios.push(1)
+          return true
+        }}
+      />,
+    )
+    try {
+      await screen.findByRole('heading', { name: 'minha-nave' })
+      await settle()
+      expect(document.querySelector('.mld-fx') !== null).toBe(liga)
+      // O contador e o aviso de teto ficam acima da oficina nas duas telas.
+      expect(screen.getByText(COPY.lesson.overLimit(1))).toBeTruthy()
+      // Na tela da faixa não há lápis de renomear nem Voltar; na comum o nome se renomeia.
+      expect(screen.queryByLabelText('Renomear minha-nave') !== null).toBe(!liga)
+      expect(screen.queryByRole('button', { name: FAISCA_SCENE_COPY.bar.back })).toBe(null)
+      if (liga) {
+        fireEvent.click(screen.getByRole('button', { name: FAISCA_SCENE_COPY.bar.done }))
+        await screen.findByRole('dialog', { name: FAISCA_SCENE_COPY.party.title })
+        expect(envios).toEqual([1])
+      }
+    } finally {
+      view.unmount()
+      db.close()
+    }
+  })
+
+  test(`readOnly com o interruptor ${liga ? 'ligado' : 'desligado'}: a oficina comum`, async () => {
+    FAIXA_NA_AULA.liga = liga
+    const { db } = await withDatabase()
+    const view = render(
+      <MoldaLesson
+        initialDocument={seed()}
+        namespace="aula"
+        readOnly
+        presentation={creatorPedagogicalPresentation('molda', 'faisca')}
+      />,
+    )
+    try {
+      await screen.findByRole('region', { name: COPY.scene.title })
+      await settle()
+      expect(document.querySelector('.mld-fx')).toBe(null)
+    } finally {
+      view.unmount()
+      db.close()
+    }
+  })
+}

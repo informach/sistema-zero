@@ -23,6 +23,7 @@ import {
 } from './construtorScene'
 import { FaiscaIcon } from './FaiscaIcons'
 import { faiscaSwatchOf } from './faiscaScene'
+import { useMoldaFaixaPode } from './faixaNaAula'
 import type { ConstrutorScene } from './useConstrutorScene'
 
 const copy = CONSTRUTOR_SCENE_COPY
@@ -609,8 +610,14 @@ function PiecePanel({ kit, looking }: { kit: ConstrutorScene; looking: boolean }
                 : null,
         )
       : null
-  const jeitos: readonly ConstrutorJeito[] = boneco ? ['mover'] : CONSTRUTOR_JEITOS
-  const jeito = boneco ? 'mover' : kit.jeito
+  // Na aula, a Cor some quando a professora não liberou cor, e Mover, Tamanho e Girar quando não
+  // liberou as peças (`model.pieces`), como o trilho (nunca aparecem com cadeado). O boneco não é
+  // peça do modelo: anda sempre.
+  const aula = useMoldaFaixaPode()
+  const jeitos: readonly ConstrutorJeito[] = boneco
+    ? ['mover']
+    : CONSTRUTOR_JEITOS.filter((id) => (id === 'cor' ? aula.cor : aula.pecas))
+  const jeito: ConstrutorJeito | null = jeitos.includes(kit.jeito) ? kit.jeito : (jeitos[0] ?? null)
   return (
     // No Olhar a coluna fica apagada e fora do toque (as peças estão paradas).
     <div className="mld-fx-peca" inert={looking || undefined} data-locked={looking || undefined}>
@@ -692,86 +699,90 @@ function PiecePanel({ kit, looking }: { kit: ConstrutorScene; looking: boolean }
       ) : null}
       {chosen ? (
         <>
-          <fieldset aria-label={copy.side.ways} className="mld-fx-jeitos mld-fx-jeitos--4">
-            {jeitos.map((entry) => (
-              <button
-                key={entry}
-                type="button"
-                className="mld-fx-jeito"
-                aria-pressed={jeito === entry}
-                onClick={() => kit.pickJeito(entry)}
-              >
-                <Line d={ICON[entry]} />
-                {copy.side.way[entry]}
-              </button>
-            ))}
-          </fieldset>
-          <div className="mld-fx-jeito-area">
-            {jeito === 'mover' ? (
-              <MapaDasCasas kit={kit} />
-            ) : jeito === 'tamanho' ? (
-              <div className="mld-fx-tamanho">
-                {kit.medidas.map((medida) => (
-                  <Medida key={medida.id} kit={kit} medida={medida} />
-                ))}
-                {kit.medidas.length ? (
-                  <span className="mld-fx-nota">{copy.side.sizeNote}</span>
-                ) : null}
-                <div className="mld-fx-grade2">
-                  <Acao onClick={() => kit.scaleAll(0.5)}>{copy.side.halve}</Acao>
-                  <Acao onClick={() => kit.scaleAll(2)}>{copy.side.double}</Acao>
-                </div>
-                <span className="mld-fx-nota">{copy.side.allNote}</span>
-              </div>
-            ) : jeito === 'girar' ? (
-              <div className="mld-fx-tamanho">
-                <span className="mld-fx-nota">{copy.side.spinNote}</span>
-                <div className="mld-fx-giros">
-                  {(
-                    [
-                      ['↺', '¼', copy.side.spins.quarterLeft, 2],
-                      ['↻', '¼', copy.side.spins.quarterRight, -2],
-                      ['↺', '⅛', copy.side.spins.eighthLeft, 1],
-                      ['↻', '⅛', copy.side.spins.eighthRight, -1],
-                    ] as const
-                  ).map(([seta, fracao, label, eighths]) => (
-                    <Acao key={label} label={label} onClick={() => kit.spin(eighths)}>
-                      <span aria-hidden="true">{seta}</span>
-                      <span aria-hidden="true">{fracao}</span>
-                    </Acao>
+          {jeitos.length ? (
+            <fieldset aria-label={copy.side.ways} className="mld-fx-jeitos mld-fx-jeitos--4">
+              {jeitos.map((entry) => (
+                <button
+                  key={entry}
+                  type="button"
+                  className="mld-fx-jeito"
+                  aria-pressed={jeito === entry}
+                  onClick={() => kit.pickJeito(entry)}
+                >
+                  <Line d={ICON[entry]} />
+                  {copy.side.way[entry]}
+                </button>
+              ))}
+            </fieldset>
+          ) : null}
+          {jeito ? (
+            <div className="mld-fx-jeito-area">
+              {jeito === 'mover' ? (
+                <MapaDasCasas kit={kit} />
+              ) : jeito === 'tamanho' ? (
+                <div className="mld-fx-tamanho">
+                  {kit.medidas.map((medida) => (
+                    <Medida key={medida.id} kit={kit} medida={medida} />
                   ))}
+                  {kit.medidas.length ? (
+                    <span className="mld-fx-nota">{copy.side.sizeNote}</span>
+                  ) : null}
+                  <div className="mld-fx-grade2">
+                    <Acao onClick={() => kit.scaleAll(0.5)}>{copy.side.halve}</Acao>
+                    <Acao onClick={() => kit.scaleAll(2)}>{copy.side.double}</Acao>
+                  </div>
+                  <span className="mld-fx-nota">{copy.side.allNote}</span>
                 </div>
-                {kit.groupChosen ? null : (
-                  <>
-                    <span className="mld-fx-nota">{copy.side.tip}</span>
-                    <div className="mld-fx-grade2">
-                      <Acao onClick={() => kit.tip(true)}>{copy.side.lay}</Acao>
-                      <Acao onClick={() => kit.tip(false)}>{copy.side.stand}</Acao>
-                    </div>
-                  </>
-                )}
-                <span className="mld-fx-nota mld-fx-nota--frente">
-                  <span className="mld-fx-setinha" aria-hidden="true" />
-                  {copy.side.front}
-                </span>
-              </div>
-            ) : (
-              <fieldset aria-label={copy.side.colors} className="mld-fx-cores">
-                {kit.colors.map((entry) => (
-                  <button
-                    key={entry.hex}
-                    type="button"
-                    aria-label={entry.name}
-                    aria-pressed={kit.swatch === swatchOf(entry.hex)}
-                    className="mld-fx-cor"
-                    style={{ background: entry.hex }}
-                    onClick={() => kit.paint(entry.hex, entry.name)}
-                  />
-                ))}
-              </fieldset>
-            )}
-          </div>
-          {boneco ? null : (
+              ) : jeito === 'girar' ? (
+                <div className="mld-fx-tamanho">
+                  <span className="mld-fx-nota">{copy.side.spinNote}</span>
+                  <div className="mld-fx-giros">
+                    {(
+                      [
+                        ['↺', '¼', copy.side.spins.quarterLeft, 2],
+                        ['↻', '¼', copy.side.spins.quarterRight, -2],
+                        ['↺', '⅛', copy.side.spins.eighthLeft, 1],
+                        ['↻', '⅛', copy.side.spins.eighthRight, -1],
+                      ] as const
+                    ).map(([seta, fracao, label, eighths]) => (
+                      <Acao key={label} label={label} onClick={() => kit.spin(eighths)}>
+                        <span aria-hidden="true">{seta}</span>
+                        <span aria-hidden="true">{fracao}</span>
+                      </Acao>
+                    ))}
+                  </div>
+                  {kit.groupChosen ? null : (
+                    <>
+                      <span className="mld-fx-nota">{copy.side.tip}</span>
+                      <div className="mld-fx-grade2">
+                        <Acao onClick={() => kit.tip(true)}>{copy.side.lay}</Acao>
+                        <Acao onClick={() => kit.tip(false)}>{copy.side.stand}</Acao>
+                      </div>
+                    </>
+                  )}
+                  <span className="mld-fx-nota mld-fx-nota--frente">
+                    <span className="mld-fx-setinha" aria-hidden="true" />
+                    {copy.side.front}
+                  </span>
+                </div>
+              ) : (
+                <fieldset aria-label={copy.side.colors} className="mld-fx-cores">
+                  {kit.colors.map((entry) => (
+                    <button
+                      key={entry.hex}
+                      type="button"
+                      aria-label={entry.name}
+                      aria-pressed={kit.swatch === swatchOf(entry.hex)}
+                      className="mld-fx-cor"
+                      style={{ background: entry.hex }}
+                      onClick={() => kit.paint(entry.hex, entry.name)}
+                    />
+                  ))}
+                </fieldset>
+              )}
+            </div>
+          ) : null}
+          {boneco || !aula.pecas ? null : (
             <div className="mld-fx-acoes3">
               <Acao onClick={kit.copy}>
                 <FaiscaIcon.copy />
@@ -978,6 +989,8 @@ export function ConstrutorDialogs({
   /** Os apoios de uso da plataforma (letras grandes, menos movimento, Ouvir). */
   platformSupports?: ReactNode
 }): JSX.Element | null {
+  // Na aula, baixar o arquivo e a imagem só com `files.export` liberado.
+  const { arquivos } = useMoldaFaixaPode()
   if (kit.dialog === 'apoios')
     return (
       <Carta
@@ -1125,16 +1138,18 @@ export function ConstrutorDialogs({
           </button>
         </form>
         <span className="mld-fx-nota">{copy.versions.note}</span>
-        <div className="mld-fx-grade2">
-          <Acao onClick={kit.makeImage}>
-            <Line d={ICON.image} />
-            {copy.versions.image}
-          </Acao>
-          <Acao onClick={kit.downloadFile}>
-            <Line d={ICON.download} />
-            {copy.versions.file}
-          </Acao>
-        </div>
+        {arquivos ? (
+          <div className="mld-fx-grade2">
+            <Acao onClick={kit.makeImage}>
+              <Line d={ICON.image} />
+              {copy.versions.image}
+            </Acao>
+            <Acao onClick={kit.downloadFile}>
+              <Line d={ICON.download} />
+              {copy.versions.file}
+            </Acao>
+          </div>
+        ) : null}
       </Carta>
     )
   if (kit.dialog === 'conferir') {

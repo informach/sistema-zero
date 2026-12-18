@@ -14,7 +14,7 @@ import type { FaiscaForma } from './pecas'
  * As faixas com editor próprio. Compare a faixa EXATA, nunca o `creatorBandLayout`. O Inventor
  * (17/12/2026) monta a tela dele (`InventorEditor`), com o trilho próprio (`INVENTOR_TOOLS`).
  */
-export type FaixaDoEditor = 'faisca' | 'explorador' | 'construtor' | 'inventor'
+export type FaixaDoEditor = 'faisca' | 'explorador' | 'construtor' | 'inventor' | 'arquiteto'
 
 export type FaiscaTool = 'lapis' | 'balde' | 'formas' | 'pecas' | 'mexer' | 'apagar'
 /** O trilho do Explorador: sem Peças, com a Linha, e o Mexer vira Escolher. */
@@ -318,4 +318,49 @@ export function paintShape(shape: VectorShape, color: string): VectorShape {
   if ((shape.fill === 'none' || shape.type === 'line') && shape.stroke)
     return shape.stroke.color === color ? shape : { ...shape, stroke: { ...shape.stroke, color } }
   return shape.fill === color ? shape : { ...shape, fill: color }
+}
+
+// ── A tela da faixa no bloco de aula (`FAIXA_NA_AULA`, 17/12/2026) ─────────────
+
+/** As ferramentas de forma da curadoria (`core/toolCuration.ts`), as do instrumento Formas. */
+export const FERRAMENTAS_DE_FORMA: readonly VectorTool[] = ['rect', 'ellipse', 'polygon', 'star']
+
+/** O que cada forma pronta da Faísca e do Explorador desenha (o coração e a nuvem são caminhos). */
+const FERRAMENTA_DA_FORMA: Partial<Record<FaiscaForma, VectorTool>> = {
+  bola: 'ellipse',
+  quadrado: 'rect',
+  triangulo: 'polygon',
+  estrela: 'star',
+}
+
+/**
+ * A forma pronta que a aula deixa: a da ferramenta que ela desenha; o coração e a nuvem (caminhos,
+ * sem ferramenta própria) seguem o instrumento Formas.
+ */
+export function formaLiberada(forma: FaiscaForma, liberada: (toolId: string) => boolean): boolean {
+  const ferramenta = FERRAMENTA_DA_FORMA[forma]
+  return ferramenta ? liberada(ferramenta) : FERRAMENTAS_DE_FORMA.some((id) => liberada(id))
+}
+
+/**
+ * O instrumento do trilho que a aula deixa (`useFaixaNaAula().liberada`, ids da curadoria). Cada
+ * instrumento vale pela ferramenta do escopo que liga (`vectorTool`, os mesmos ids da curadoria:
+ * `brush`, `line`, `fill`, `eraser`, `select`, `picker`, `pan`). Os que dependem de outras:
+ * - Formas: alguma ferramenta de forma; na Faísca e no Explorador a forma entra pronta e o trilho
+ *   vai para o Mexer/Escolher, então pede também o `select`;
+ * - Peças (Faísca): entram prontas e se mexem pelo Mexer (`select`).
+ * Instrumento não liberado SOME do trilho (decisão de 17/12/2026: nada de cadeado na aula).
+ */
+export function instrumentoLiberado(
+  band: FaixaDoEditor,
+  info: { id: string; vectorTool: VectorTool },
+  liberada: (toolId: string) => boolean,
+): boolean {
+  if (info.id === 'formas') {
+    const algumaForma = FERRAMENTAS_DE_FORMA.some((id) => liberada(id))
+    const pronta = band === 'faisca' || band === 'explorador'
+    return algumaForma && (!pronta || liberada('select'))
+  }
+  if (info.id === 'pecas') return liberada('select')
+  return liberada(info.vectorTool)
 }

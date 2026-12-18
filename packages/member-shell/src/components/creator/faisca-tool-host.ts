@@ -1,7 +1,11 @@
 'use client'
 
 import type { AgeBand } from '@sistemazero/core/age-bands'
-import { CONSTRUTOR_FORMATO, INVENTOR_FORMATO } from '@sistemazero/core/creations/named-versions'
+import {
+  ARQUITETO_FORMATO,
+  CONSTRUTOR_FORMATO,
+  INVENTOR_FORMATO,
+} from '@sistemazero/core/creations/named-versions'
 import { kidsPlatformPresentation } from '@sistemazero/core/kids-platform'
 import type { GuardianCreationTool } from '@sistemazero/core/parent-controls/guardian-creations'
 import { useEffect, useMemo } from 'react'
@@ -22,8 +26,8 @@ export function quietGuardianInbox(tool: GuardianCreationTool, viewerId: string)
 
 /**
  * O que o host do Kids dá às ferramentas da Faísca, do Explorador e do Construtor (propostas "Pinta
- * e Molda para a Faísca", 16/12/2026, "para o Explorador", "para o Construtor" e "do Inventor",
- * 17/12/2026): o "Me ajuda" da barra e a tela cheia enquanto o editor está aberto. Essas faixas têm
+ * e Molda para a Faísca", 16/12/2026, "para o Explorador", "para o Construtor", "do Inventor" e
+ * "Arquiteto no Pinta e no Molda", 17/12/2026): o "Me ajuda" da barra e a tela cheia enquanto o editor está aberto. Essas faixas têm
  * tela própria no Pinta e no Molda.
  *
  * A tela cheia é a MESMA marca da tela de jogo da Faísca (`html[data-faisca-tela-cheia]`, regra em
@@ -39,7 +43,10 @@ export function useFaiscaToolHost(band: AgeBand | null | undefined, editorOpen: 
   // O Inventor (plano "Pinta e Molda do Inventor", 17/12/2026) segue a mesma régua, com o
   // interruptor dele (`INVENTOR_FORMATO.grava`): no passo A, o editor comum com o menu.
   const inventor = band === 'inventor' && INVENTOR_FORMATO.grava
-  const telaPropria = faisca || explorador || construtor || inventor
+  // O Arquiteto (plano "Arquiteto no Pinta e no Molda", 17/12/2026): a mesma régua, com
+  // `ARQUITETO_FORMATO.grava`. Faixa pelo nome exato, nunca o `creatorBandLayout`.
+  const arquiteto = band === 'arquiteto' && ARQUITETO_FORMATO.grava
+  const telaPropria = faisca || explorador || construtor || inventor || arquiteto
   useEffect(() => {
     if (!telaPropria || !editorOpen) return
     const raiz = document.documentElement
@@ -51,5 +58,5 @@ export function useFaiscaToolHost(band: AgeBand | null | undefined, editorOpen: 
     () => (telaPropria ? { href: '/como-fazer', label: helpLabel } : null),
     [telaPropria, helpLabel],
   )
-  return { faisca, explorador, construtor, inventor, askHelp }
+  return { faisca, explorador, construtor, inventor, arquiteto, askHelp }
 }

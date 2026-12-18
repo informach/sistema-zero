@@ -1,5 +1,9 @@
 import { afterEach, beforeEach, describe, expect, test } from 'bun:test'
-import { CONSTRUTOR_FORMATO, INVENTOR_FORMATO } from '@sistemazero/core/creations/named-versions'
+import {
+  CONSTRUTOR_FORMATO,
+  FAIXA_NA_AULA,
+  INVENTOR_FORMATO,
+} from '@sistemazero/core/creations/named-versions'
 import { creatorPedagogicalPresentation } from '@sistemazero/core/creator-tools'
 import { CreatorPresentationProvider } from '@sistemazero/ui/creator-presentation'
 import { act, fireEvent, render, screen, waitFor, within } from '@testing-library/react'
@@ -8,15 +12,17 @@ import { CONSTRUTOR_SCENE_COPY, FAISCA_SCENE_COPY } from '../../../../core/faisc
 import { structuredBytes } from '../../../../core/structuredBytes'
 import { createSceneProject } from '../../../../scene/createProject'
 import type { MoldaSceneDocument } from '../../../../scene/document'
-import { sceneRestingPlace } from '../../../../scene/placement'
+import { addScenePrimitiveStacked, sceneRestingPlace } from '../../../../scene/placement'
 import { createDocumentEditorStore, type EditorStore } from '../../../../state/editorStore'
 import { createScenePersistence } from '../../../../state/scenePersistence'
 import { nativeDatabase } from '../../../../testing/nativeDatabase'
 import { sceneViewportProbe } from '../../../../testing/sceneViewportProbe'
 import { type MoldaAppContextValue, MoldaAppProvider } from '../../../appContext'
+import { MoldaToolAccessProvider } from '../../../toolAccess'
 import { SceneWorkshopHost } from '../SceneWorkshopHost'
 import { construtorAlinhada } from './construtorScene'
 import { FaiscaSceneWorkshop } from './FaiscaSceneWorkshop'
+import { MoldaFaixaNaAulaProvider } from './faixaNaAula'
 
 const c = CONSTRUTOR_SCENE_COPY
 const fcopy = FAISCA_SCENE_COPY
@@ -642,4 +648,164 @@ describe('Molda do Construtor: quem escolhe a oficina', () => {
       }
     })
   }
+})
+
+async function abrirNaAula({
+  band,
+  liga,
+  allow,
+}: {
+  band: 'construtor' | 'inventor'
+  liga: boolean
+  allow?: readonly string[]
+}) {
+  const antes = FAIXA_NA_AULA.liga
+  FAIXA_NA_AULA.liga = liga
+  const db = await nativeDatabase({ name: `${band}-aula-${liga}-${allow?.length ?? 'tudo'}` })
+  const probe = sceneViewportProbe()
+  const source = createSceneProject({ kind: 'empty', name: 'Cena' })
+  await createScenePersistence(db.store).save(source, null)
+  const envios: number[] = []
+  const view = render(
+    <CreatorPresentationProvider value={creatorPedagogicalPresentation('molda', band)}>
+      <MoldaToolAccessProvider access={allow ? { allow } : undefined}>
+        <MoldaFaixaNaAulaProvider
+          aoTerminar={async () => {
+            envios.push(1)
+            return true
+          }}
+        >
+          <SceneWorkshopHost
+            store={db.store}
+            initialId={source.id}
+            viewportFactory={probe.factory}
+            exitable={false}
+          />
+        </MoldaFaixaNaAulaProvider>
+      </MoldaToolAccessProvider>
+    </CreatorPresentationProvider>,
+  )
+  await screen.findByRole('heading', { level: 1, name: source.name })
+  return {
+    envios,
+    close: () => {
+      view.unmount()
+      FAIXA_NA_AULA.liga = antes
+    },
+  }
+}
+
+describe('Molda do Construtor no bloco de aula (FAIXA_NA_AULA)', () => {
+  test('interruptor desligado: o bloco segue na oficina comum', async () => {
+    CONSTRUTOR_FORMATO.grava = true
+    const f = await abrirNaAula({ band: 'construtor', liga: false })
+    try {
+      expect(document.querySelector('[data-mld-construtor]')).toBeNull()
+    } finally {
+      f.close()
+    }
+  })
+
+  test('ligado: a tela do Construtor sem Voltar, com o Conferir e o "Pronto!" que envia', async () => {
+    CONSTRUTOR_FORMATO.grava = true
+    const f = await abrirNaAula({ band: 'construtor', liga: true })
+    try {
+      expect(document.querySelector('[data-mld-construtor]') !== null).toBe(true)
+      expect(screen.queryByRole('button', { name: fcopy.bar.back })).toBeNull()
+      expect(screen.getByRole('button', { name: c.bar.check })).toBeTruthy()
+      fireEvent.click(screen.getByRole('button', { name: fcopy.bar.done }))
+      const festa = await screen.findByRole('dialog', { name: fcopy.party.title })
+      expect(f.envios).toEqual([1])
+      expect(within(festa).queryByRole('button', { name: fcopy.party.gallery })).toBeNull()
+    } finally {
+      f.close()
+    }
+  })
+
+  test('sem `files.export` as Versões não baixam arquivo nem imagem', async () => {
+    CONSTRUTOR_FORMATO.grava = true
+    const f = await abrirNaAula({
+      band: 'construtor',
+      liga: true,
+      allow: ['model.pieces', 'model.finish'],
+    })
+    try {
+      fireEvent.click(screen.getByRole('button', { name: c.bar.versions }))
+      expect(screen.queryByRole('button', { name: c.versions.file })).toBeNull()
+      expect(screen.queryByRole('button', { name: c.versions.image })).toBeNull()
+    } finally {
+      f.close()
+    }
+  })
+})
+
+describe('Molda do Construtor no bloco de aula: peças trancadas somem da coluna', () => {
+  function mountAula(allow: readonly string[]) {
+    const editor = createDocumentEditorStore({
+      asset: addScenePrimitiveStacked(
+        createSceneProject({ kind: 'empty', name: 'Cena' }),
+        'box',
+        'Bloco 1',
+        [],
+      ),
+      sizeOf: structuredBytes,
+      persistence: { save: async () => {} },
+      autosaveMs: 60_000,
+    })
+    const probe = sceneViewportProbe()
+    const view = render(
+      <CreatorPresentationProvider value={creatorPedagogicalPresentation('molda', 'construtor')}>
+        <MoldaToolAccessProvider access={{ allow }}>
+          <MoldaFaixaNaAulaProvider aoTerminar={async () => true}>
+            <FaiscaSceneWorkshop
+              band="construtor"
+              editor={editor}
+              viewportFactory={probe.factory}
+            />
+          </MoldaFaixaNaAulaProvider>
+        </MoldaToolAccessProvider>
+      </CreatorPresentationProvider>,
+    )
+    const id = editor.getState().content.nodes.find((node) => node.kind === 'mesh')!.id
+    return {
+      escolher: () => act(() => probe.ports[0]!.callbacks.select(id, false)),
+      probe,
+      close: () => {
+        view.unmount()
+        editor.getState().dispose()
+      },
+    }
+  }
+  const jeitos = () =>
+    screen.queryByRole('group', { name: c.side.ways })
+      ? within(screen.getByRole('group', { name: c.side.ways }))
+          .getAllByRole('button')
+          .map((b) => b.textContent)
+      : []
+
+  test('só cor liberada: só o jeito Cor, sem Copiar nem Tirar', async () => {
+    const f = mountAula(['model.finish'])
+    try {
+      await waitFor(() => expect(f.probe.ports.length).toBe(1))
+      f.escolher()
+      expect(jeitos()).toEqual([c.side.way.cor])
+      expect(screen.queryByRole('group', { name: c.side.colors }) !== null).toBe(true)
+      expect(screen.queryByRole('button', { name: c.side.copy })).toBeNull()
+      expect(screen.queryByRole('button', { name: c.side.remove })).toBeNull()
+    } finally {
+      f.close()
+    }
+  })
+
+  test('só peças liberadas: Mover, Tamanho e Girar, sem Cor', async () => {
+    const f = mountAula(['model.pieces'])
+    try {
+      await waitFor(() => expect(f.probe.ports.length).toBe(1))
+      f.escolher()
+      expect(jeitos()).toEqual([c.side.way.mover, c.side.way.tamanho, c.side.way.girar])
+      expect(screen.queryByRole('button', { name: c.side.remove }) !== null).toBe(true)
+    } finally {
+      f.close()
+    }
+  })
 })

@@ -2,7 +2,7 @@
 import type { PintaWorkshopAsset } from '../core/assetMemory'
 import { utf8ByteLength } from '../core/jsonBytes'
 import { collectAssetBundle } from '../export/assetJson'
-import { MAX_BACKUP_FILE_BYTES } from '../export/projectJson'
+import { MAX_BACKUP_FILE_BYTES, MAX_PINTA_BACKUP_ENVELOPE_VERSION } from '../export/projectJson'
 import { readPintaWorkshopBackup, workshopAssetBundleToJson } from '../export/workshopDocument'
 
 export type { PintaWorkshopAsset } from '../core/assetMemory'
@@ -20,6 +20,14 @@ export type PintaLessonDocumentRead =
 
 /** The native payload keeps its existing ceiling; only the bounded root header is additional. */
 export const MAX_PINTA_LESSON_DOCUMENT_BYTES = MAX_BACKUP_FILE_BYTES + 1024
+/**
+ * O maior envelope `.pinta.json` que a aula lê: o MESMO teto do backup
+ * (`MAX_PINTA_BACKUP_ENVELOPE_VERSION`, `export/projectJson.ts`). 10 = camadas com nome e versões
+ * (Construtor), 11 = Inventor, 12 = Arquiteto e as telas de faixa no pixel (17/12/2026). Acima dele
+ * o bloco de aula recusa o desenho inteiro com o recado de versão.
+ */
+export const MAX_LESSON_GALLERY_VERSION = MAX_PINTA_BACKUP_ENVELOPE_VERSION
+
 const record = (raw: unknown): raw is Record<string, unknown> =>
   raw !== null && typeof raw === 'object' && !Array.isArray(raw)
 const validRootId = (raw: unknown): raw is string =>
@@ -54,8 +62,7 @@ export async function readPintaLessonDocument(json: string): Promise<PintaLesson
       gallery.version < 1
     )
       return refuse('invalid')
-    // 10 = personagem/cenário vetorial com camadas com nome ou versões (Construtor, 17/12/2026).
-    if (gallery.version > 10) return refuse('unsupported')
+    if (gallery.version > MAX_LESSON_GALLERY_VERSION) return refuse('unsupported')
     // Reject duplicate IDs before a compatible importer can rename or coalesce them.
     const ids = new Set<string>()
     for (const item of gallery.assets) {

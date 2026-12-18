@@ -4,7 +4,11 @@ import { createHash, randomUUID } from 'node:crypto'
 import { gzipSync } from 'node:zlib'
 import { canonicalJson, creationStorageKey } from '@sistemazero/core/creations'
 import { canonicalCreationObjectKey } from '@sistemazero/core/creations/canonical-object-retirement'
-import { CONSTRUTOR_FORMATO, INVENTOR_FORMATO } from '@sistemazero/core/creations/named-versions'
+import {
+  ARQUITETO_FORMATO,
+  CONSTRUTOR_FORMATO,
+  INVENTOR_FORMATO,
+} from '@sistemazero/core/creations/named-versions'
 import {
   NumberedCreationRequestSchema,
   NumberedCreationTicketSchema,
@@ -66,7 +70,7 @@ function blob(
   }
 }
 function documentFixture(
-  kind: 'pinta' | 'molda1' | 'molda2' | 'molda3' | 'molda4',
+  kind: 'pinta' | 'molda1' | 'molda2' | 'molda3' | 'molda4' | 'molda5',
   itemId: string,
 ) {
   if (kind === 'pinta') {
@@ -94,6 +98,7 @@ function documentFixture(
   }
   // molda3: a cena com uma versão nomeada do Construtor (o gravador só escreve 3 no passo B).
   // molda4: a cena com o trabalho do Inventor (o gravador só escreve 4 com `INVENTOR_FORMATO`).
+  // molda5: a cena com o trabalho do Arquiteto (o gravador só escreve 5 com `ARQUITETO_FORMATO`).
   const scene =
     kind === 'molda3'
       ? saveSceneVersion(plain, { name: 'Primeira', now: base, id: 'v1' })
@@ -103,7 +108,15 @@ function documentFixture(
             formatVersion: 4 as const,
             credits: [{ id: 'c1', kind: 'mim' as const, text: 'Fiz a casa' }],
           }
-        : plain
+        : kind === 'molda5'
+          ? {
+              ...plain,
+              formatVersion: 5 as const,
+              arquiteto: {
+                pendencias: [{ id: 'p1', texto: 'Telhado', lado: 'minima' as const }],
+              },
+            }
+          : plain
   if (!scene) throw new Error('não guardou a versão')
   const json = sceneToJson(scene)
   return {
@@ -114,7 +127,7 @@ function documentFixture(
   }
 }
 function fixture(
-  kind: 'pinta' | 'molda1' | 'molda2' | 'molda3' | 'molda4' = 'molda1',
+  kind: 'pinta' | 'molda1' | 'molda2' | 'molda3' | 'molda4' | 'molda5' = 'molda1',
   child = false,
 ) {
   let now = base
@@ -291,9 +304,11 @@ function fixture(
 }
 const gravaPublicado = CONSTRUTOR_FORMATO.grava
 const inventorPublicado = INVENTOR_FORMATO.grava
+const arquitetoPublicado = ARQUITETO_FORMATO.grava
 afterEach(() => {
   CONSTRUTOR_FORMATO.grava = gravaPublicado
   INVENTOR_FORMATO.grava = inventorPublicado
+  ARQUITETO_FORMATO.grava = arquitetoPublicado
 })
 test.each([
   'pinta',
@@ -301,10 +316,12 @@ test.each([
   'molda2',
   'molda3',
   'molda4',
+  'molda5',
 ] as const)('documento %s usa codec real e mantém hashes gzip/JSON distintos', async (kind) => {
-  // O passo B do rollout liga a gravação do formato 3 (e do 4); o `afterEach` volta ao publicado.
+  // O passo B do rollout liga a gravação do formato 3 (e do 4 e do 5); o `afterEach` volta ao publicado.
   if (kind === 'molda3') CONSTRUTOR_FORMATO.grava = true
   if (kind === 'molda4') INVENTOR_FORMATO.grava = true
+  if (kind === 'molda5') ARQUITETO_FORMATO.grava = true
   const f = fixture(kind),
     intent = f.capture(),
     proof = await verifyNativeNumberedUpload({
@@ -317,6 +334,7 @@ test.each([
     })
   if (kind === 'molda3') expect(f.ticket.metadata.formatVersion).toBe(3)
   if (kind === 'molda4') expect(f.ticket.metadata.formatVersion).toBe(4)
+  if (kind === 'molda5') expect(f.ticket.metadata.formatVersion).toBe(5)
   expect(proof.gzipSha256).toBe(sha(f.gzip))
   expect(proof.jsonSha256).toBe(sha(f.text))
   expect(proof.gzipSha256).not.toBe(proof.jsonSha256)

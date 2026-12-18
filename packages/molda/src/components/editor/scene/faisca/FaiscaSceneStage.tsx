@@ -70,7 +70,7 @@ export function FaiscaSceneStage({
   onViewport(viewport: SceneViewportPort | null): void
   onTurn(direction: -1 | 1): void
   onMove(arrow: FaiscaArrow): void
-  band?: 'faisca' | 'explorador' | 'construtor' | 'inventor'
+  band?: 'faisca' | 'explorador' | 'construtor' | 'inventor' | 'arquiteto'
   /** As "4 vistas" do Inventor (`setQuadView`). */
   quad?: boolean
   /** O que fica embaixo do palco (a barra de vistas do Inventor). */
@@ -93,7 +93,8 @@ export function FaiscaSceneStage({
   overlay?: ReactNode
 }): JSX.Element {
   const construtor = band === 'construtor'
-  const inventor = band === 'inventor'
+  // O Arquiteto (17/12/2026) usa o palco do Inventor.
+  const inventor = band === 'inventor' || band === 'arquiteto'
   // O Construtor e o Inventor desenham como o Explorador (cartas e avisos dentro do palco).
   const explorador = band === 'explorador' || construtor || inventor
   const chosen = workshop.selected.length > 0

@@ -1,4 +1,10 @@
-import { CONSTRUTOR_FORMATO, INVENTOR_FORMATO } from '@sistemazero/core/creations/named-versions'
+import {
+  ARQUITETO_FORMATO,
+  CONSTRUTOR_FORMATO,
+  FAIXA_NA_AULA,
+  FAIXA_NO_PIXEL,
+  INVENTOR_FORMATO,
+} from '@sistemazero/core/creations/named-versions'
 import { useCreatorPresentation } from '@sistemazero/ui/creator-presentation'
 import { CreatorPresentationControls } from '@sistemazero/ui/creator-presentation-controls'
 import { EditorFrameBar, EditorFrameHeader } from '@sistemazero/ui/editor-frame'
@@ -97,6 +103,7 @@ import { CoachMarks } from './CoachMarks'
 import { PintaEditorProvider, PintaToolCurationProvider, useEditor } from './editorContext'
 import { FaiscaVectorEditor } from './faisca/FaiscaVectorEditor'
 import type { FaixaDoEditor } from './faisca/faiscaEditor'
+import { FaiscaPixelEditor } from './faisca/pixel/FaiscaPixelEditor'
 import { LayerPanel } from './LayerPanel'
 import { MapSetEditor, RegionalSetEditor } from './MapSetEditor'
 import { PaletteBar } from './PaletteBar'
@@ -1073,16 +1080,22 @@ export function EditorScreen({
   // (`CONSTRUTOR_FORMATO.grava`, o passo B do rollout): antes disso ele segue no editor comum.
   // O Inventor (17/12/2026) é igual ao Construtor, com o interruptor dele
   // (`INVENTOR_FORMATO.grava`): no passo A ele segue no editor comum.
+  // O Arquiteto (17/12/2026) segue o mesmo molde, com `ARQUITETO_FORMATO.grava`. Desde a mesma data,
+  // com `FAIXA_NA_AULA.liga` o bloco de aula também abre a tela da faixa de quem estuda (decisão
+  // dela: os blocos de aula usam a tela da faixa), com o que a aula permite (`faisca/faixaNaAula.ts`).
+  const naAulaVale = !lesson || FAIXA_NA_AULA.liga
   const faixaDoEditor: FaixaDoEditor | null =
     band === 'faisca'
       ? 'faisca'
-      : band === 'explorador' && !lesson
+      : band === 'explorador' && naAulaVale
         ? 'explorador'
-        : band === 'construtor' && !lesson && CONSTRUTOR_FORMATO.grava
+        : band === 'construtor' && naAulaVale && CONSTRUTOR_FORMATO.grava
           ? 'construtor'
-          : band === 'inventor' && !lesson && INVENTOR_FORMATO.grava
+          : band === 'inventor' && naAulaVale && INVENTOR_FORMATO.grava
             ? 'inventor'
-            : null
+            : band === 'arquiteto' && naAulaVale && ARQUITETO_FORMATO.grava
+              ? 'arquiteto'
+              : null
   const faixaAsset = stores.editor.getState().asset
   // O Construtor e o Inventor só no personagem e no cenário vetoriais (as camadas e as versões
   // são deles); as peças vetoriais seguem no editor comum.
@@ -1090,14 +1103,35 @@ export function EditorScreen({
     faixaDoEditor !== null &&
     editorContext !== null &&
     assetStyle(faixaAsset.kind) === 'vector' &&
-    ((faixaDoEditor !== 'construtor' && faixaDoEditor !== 'inventor') ||
+    ((faixaDoEditor !== 'construtor' &&
+      faixaDoEditor !== 'inventor' &&
+      faixaDoEditor !== 'arquiteto') ||
       faixaAsset.kind === 'vector-sprite' ||
       faixaAsset.kind === 'vector-background')
+  // O pixel de cada faixa (17/12/2026, `FAIXA_NO_PIXEL`): o personagem e o cenário de PIXEL abrem a
+  // casca da faixa (`faisca/pixel/FaiscaPixelEditor`); mapas e peças seguem no editor comum. Faixa
+  // EXATA; Construtor, Inventor e Arquiteto também pedem o formato da faixa ligado (como no vetor),
+  // e a aula só com `FAIXA_NA_AULA.liga` (`naAulaVale`, em toda faixa). Desligado, tudo como antes.
+  const faixaNoPixel: FaixaDoEditor | null =
+    FAIXA_NO_PIXEL.liga &&
+    naAulaVale &&
+    editorContext !== null &&
+    (faixaAsset.kind === 'pixel-sprite' || faixaAsset.kind === 'pixel-background')
+      ? band === 'faisca' || band === 'explorador'
+        ? band
+        : band === 'construtor' && CONSTRUTOR_FORMATO.grava
+          ? 'construtor'
+          : band === 'inventor' && INVENTOR_FORMATO.grava
+            ? 'inventor'
+            : band === 'arquiteto' && ARQUITETO_FORMATO.grava
+              ? 'arquiteto'
+              : null
+      : null
   // A moldura do Família veste o editor comum (nunca a faixa da Faísca/Explorador nem a aula). O
   // zoom vai para o rodapé dela só quando o corpo é o editor de desenho (`EditorBody`, pixel e
   // vetor); os mapas seguem com o zoom na faixa deles.
   const framedFooter =
-    frame && !faiscaVector ? (
+    frame && !faiscaVector && !faixaNoPixel ? (
       <FramedEditorFooter
         frame={frame}
         editor={stores.editor}
@@ -1126,6 +1160,8 @@ export function EditorScreen({
               band={faixaDoEditor ?? 'faisca'}
             />
           </VectorEditorScope>
+        ) : faixaNoPixel ? (
+          <FaiscaPixelEditor onBack={lesson ? null : back} closing={closing} band={faixaNoPixel} />
         ) : (
           <EditorTopbar
             editor={stores.editor}
@@ -1134,7 +1170,7 @@ export function EditorScreen({
             onBack={back}
           />
         )}
-        {faiscaVector ? null : stores.projected ? (
+        {faiscaVector || faixaNoPixel ? null : stores.projected ? (
           <ProjectedMapWorkspace
             editor={stores.editor}
             catalog={catalog}

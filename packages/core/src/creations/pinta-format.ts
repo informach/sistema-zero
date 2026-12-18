@@ -1,4 +1,4 @@
-import { CONSTRUTOR_FORMATO, INVENTOR_FORMATO } from './named-versions'
+import { ARQUITETO_FORMATO, CONSTRUTOR_FORMATO, INVENTOR_FORMATO } from './named-versions'
 
 /**
  * Versão de formato das criações do Pinta na nuvem (`creations.format_version`).
@@ -171,6 +171,17 @@ export const PINTA_VECTOR_WRITE_FORMAT_VERSION = 2
  */
 export const PINTA_INVENTOR_VECTOR_WRITE_FORMAT_VERSION = 3
 
+/**
+ * Arquiteto (17/12/2026): personagem e cenário vetoriais com o trabalho do Arquiteto (campo
+ * `arquiteto`: critérios, comparações, decisões, pendências, referências e cores com nome; carimbo
+ * `schema` 3 do vetor, envelope `.pinta.json` 12). Mesma razão do 3 acima: fica abaixo do teto
+ * ÚNICO de leitura (6), e o cliente do Inventor (que lê até o envelope 11 e o carimbo 2) recusa o
+ * envelope novo inteiro e recebe 409 ao subir com 3. Publicado em dois passos pelo
+ * `ARQUITETO_FORMATO.grava`; com ele ligado, ESTES TIPOS declaram 4 (função do tipo, nunca do
+ * conteúdo: um desenho sem nenhum critério continua declarando 4).
+ */
+export const PINTA_ARQUITETO_VECTOR_WRITE_FORMAT_VERSION = 4
+
 const CONSTRUTOR_VECTOR_KINDS: ReadonlySet<string> = new Set(['vector-sprite', 'vector-background'])
 
 /** Personagem ou cenário vetorial (os tipos com camadas e versões do Construtor)? */
@@ -181,6 +192,8 @@ export function isPintaConstrutorVectorKind(kind: string): boolean {
 /** A versão que um desenho deste tipo declara ao subir. */
 export function pintaWriteFormatVersion(kind: string): number {
   if (isPintaVersionedKind(kind)) return PINTA_MAP_WRITE_FORMAT_VERSION
+  if (ARQUITETO_FORMATO.grava && isPintaConstrutorVectorKind(kind))
+    return PINTA_ARQUITETO_VECTOR_WRITE_FORMAT_VERSION
   if (INVENTOR_FORMATO.grava && isPintaConstrutorVectorKind(kind))
     return PINTA_INVENTOR_VECTOR_WRITE_FORMAT_VERSION
   if (CONSTRUTOR_FORMATO.grava && isPintaConstrutorVectorKind(kind))

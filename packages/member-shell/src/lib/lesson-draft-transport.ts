@@ -34,7 +34,7 @@ import { createStoredSyncedMarks, type SyncedMarks } from './creations-sync'
 import {
   createLessonDraftCoordinator,
   LESSON_DRAFT_OUTDATED,
-  LESSON_MOLDA_FORMAT_VERSION,
+  LESSON_MOLDA_MAX_READ_VERSION,
   type LessonDraftChannel,
   type LessonDraftCloud,
   type LessonDraftConflictOutcome,
@@ -245,7 +245,7 @@ export function createLessonDraftCloud(options: {
     createCreationsCloud({
       tool: TOOL[ferramenta],
       ...(ferramenta === 'pinta' ? { maxFormatVersion: PINTA_MAX_READ_FORMAT_VERSION } : {}),
-      ...(ferramenta === 'molda' ? { maxFormatVersion: LESSON_MOLDA_FORMAT_VERSION } : {}),
+      ...(ferramenta === 'molda' ? { maxFormatVersion: LESSON_MOLDA_MAX_READ_VERSION } : {}),
       audience: options.audience ?? 'kids',
 
       viewerId: options.viewerId,

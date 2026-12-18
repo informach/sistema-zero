@@ -16,11 +16,16 @@ import {
   beforeEach,
   describe,
   expect,
+  mock,
   setDefaultTimeout,
   spyOn,
   test,
 } from 'bun:test'
-import { INVENTOR_FORMATO } from '@sistemazero/core/creations/named-versions'
+import {
+  FAIXA_NA_AULA,
+  FAIXA_NO_PIXEL,
+  INVENTOR_FORMATO,
+} from '@sistemazero/core/creations/named-versions'
 import { creatorPedagogicalPresentation } from '@sistemazero/core/creator-tools'
 import { cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react'
 import { COPY } from '../../../core/copy'
@@ -60,9 +65,14 @@ beforeEach(() => {
   clearIdbMock()
   localStorage.clear()
 })
+// A tela da faixa no bloco de aula (`FAIXA_NA_AULA`): cada teste liga o que precisa.
+const naAulaAntes = FAIXA_NA_AULA.liga
+const noPixelAntes = FAIXA_NO_PIXEL.liga
 afterEach(() => {
   cleanup()
   INVENTOR_FORMATO.grava = true
+  FAIXA_NA_AULA.liga = naAulaAntes
+  FAIXA_NO_PIXEL.liga = noPixelAntes
 })
 
 function retangulo(x: number, grupo: string, id: string, w = 40): VectorShape {
@@ -180,7 +190,10 @@ describe('o portão do Inventor', () => {
     expect(document.querySelector('.pin-faisca--inventor') === null).toBe(true)
   })
 
-  test('o pixel do Inventor e o bloco de aula seguem no editor comum', async () => {
+  test('o pixel do Inventor e, com FAIXA_NA_AULA desligado, o bloco de aula seguem no editor comum', async () => {
+    FAIXA_NA_AULA.liga = false
+    // O pixel da faixa tem a casca própria com `FAIXA_NO_PIXEL` (`pixel/faiscaPixelEditorUi`).
+    FAIXA_NO_PIXEL.liga = false
     const pixel = createPixelSpriteAsset({ name: 'pixel', frameSize: 32 })
     render(
       <PintaApp
@@ -203,6 +216,83 @@ describe('o portão do Inventor', () => {
       expect(screen.queryByRole('toolbar', { name: COPY.a11y.tools }) !== null).toBe(true),
     )
     expect(document.querySelector('.pin-faisca--inventor') === null).toBe(true)
+  })
+
+  test('com FAIXA_NA_AULA ligado, a aula abre a tela do Inventor com o que foi liberado', async () => {
+    FAIXA_NA_AULA.liga = true
+    const onFinish = mock(async () => true)
+    render(
+      <PintaLesson
+        initialAsset={robo()}
+        presentation={INVENTOR}
+        allowTools={['select', 'brush', 'ellipse', 'fill']}
+        onFinish={onFinish}
+      />,
+    )
+    await waitFor(() => expect(document.querySelector('.pin-faisca--inventor') !== null).toBe(true))
+    // Só o que a professora liberou: Linha, Apagar, Pegar cor e Mão somem (nada de cadeado).
+    for (const id of ['escolher', 'lapis', 'formas', 'balde'] as const)
+      expect(trilho().queryByRole('button', { name: I.tool[id] }) !== null).toBe(true)
+    for (const id of ['linha', 'apagar', 'pegar', 'mao'] as const)
+      expect(trilho().queryByRole('button', { name: I.tool[id] }) === null).toBe(true)
+    // Formas: só a de arrastar liberada (o círculo).
+    fireEvent.click(trilho().getByRole('button', { name: I.tool.formas }))
+    const formas = within(screen.getByRole('group', { name: COPY.construtor.formas }))
+    expect(formas.queryByRole('button', { name: COPY.construtor.forma.circulo }) !== null).toBe(
+      true,
+    )
+    expect(formas.queryByRole('button', { name: COPY.construtor.forma.retangulo }) === null).toBe(
+      true,
+    )
+    // Arquivo: sem baixar (o bloco não deixou exportar) e sem "Trazer de volta" (a aula).
+    fireEvent.click(botao(I.arquivo))
+    expect(document.querySelector('.pin-inventor-arquivo') === null).toBe(true)
+    expect(screen.queryByText(I.trazerDeVolta) === null).toBe(true)
+    fireEvent.click(botao(I.arquivo))
+    // Conferir: sem "Ajustar o quadro" (sem redimensionar) e sem "Usar no jogo".
+    fireEvent.click(botao(I.tarefas.conferir))
+    expect(screen.queryByRole('button', { name: I.ajustarQuadro }) === null).toBe(true)
+    expect(screen.queryByRole('button', { name: I.usarNoJogo }) === null).toBe(true)
+    // O "Pronto!" envia o bloco e faz a festa sem "Meus desenhos".
+    fireEvent.click(botao(COPY.faisca.done))
+    await waitFor(() => expect(onFinish.mock.calls.length).toBe(1))
+    const dialogoDaFesta = () =>
+      screen.queryByRole('dialog', { name: COPY.faisca.festaTitulo }) as HTMLElement | null
+    await waitFor(() => expect(dialogoDaFesta() !== null).toBe(true))
+    const festa = within(dialogoDaFesta() as HTMLElement)
+    expect(festa.queryByRole('button', { name: COPY.faisca.meusDesenhos }) === null).toBe(true)
+  })
+
+  test('na aula que deixa exportar e redimensionar, voltam o arquivo e o ajustar; sem envio, sem festa', async () => {
+    FAIXA_NA_AULA.liga = true
+    const onFinish = mock(async () => false)
+    render(
+      <PintaLesson
+        initialAsset={robo()}
+        presentation={INVENTOR}
+        features={{ export: true, resize: true }}
+        onFinish={onFinish}
+      />,
+    )
+    await waitFor(() => expect(document.querySelector('.pin-faisca--inventor') !== null).toBe(true))
+    expect(trilho().getAllByRole('button')).toHaveLength(8)
+    fireEvent.click(botao(I.arquivo))
+    expect(document.querySelectorAll('.pin-inventor-arquivo').length).toBe(2)
+    expect(screen.queryByText(I.trazerDeVolta) === null).toBe(true)
+    fireEvent.click(botao(I.arquivo))
+    fireEvent.click(botao(I.tarefas.conferir))
+    expect(screen.queryByRole('button', { name: I.ajustarQuadro }) !== null).toBe(true)
+    expect(screen.queryByRole('button', { name: I.usarNoJogo }) === null).toBe(true)
+    const pronto = botao(COPY.faisca.done)
+    fireEvent.click(pronto)
+    await waitFor(() => expect(onFinish.mock.calls.length).toBe(1))
+    await waitFor(() => expect(pronto.disabled).toBe(false))
+    expect(screen.queryByRole('dialog', { name: COPY.faisca.festaTitulo }) === null).toBe(true)
+  })
+
+  test('fora da aula o Inventor não tem "Pronto!"', async () => {
+    await abrir(robo())
+    expect(screen.queryByRole('button', { name: COPY.faisca.done }) === null).toBe(true)
   })
 
   test('o Construtor não muda com o formato do Inventor ligado', async () => {

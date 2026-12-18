@@ -7,8 +7,13 @@
  * Quem decide é o `useInventorScene`; a casca é a `FaiscaSceneWorkshop` com `band="inventor"`.
  */
 import { CREATION_VERSION_LIMITS } from '@sistemazero/core/creations/named-versions'
+import { MOLDA_TOOL_NAMES } from '@sistemazero/core/creator-tools/tool-names'
 import { type JSX, type ReactNode, useState } from 'react'
-import { INVENTOR_SCENE_COPY, meioEmMeio } from '../../../../core/faiscaSceneCopy'
+import {
+  INVENTOR_SCENE_COPY,
+  type InventorTarefaId,
+  meioEmMeio,
+} from '../../../../core/faiscaSceneCopy'
 import type { MoldaSceneDocument } from '../../../../scene/document'
 import type { SceneViewportFactory } from '../../../../viewport/sceneViewportTypes'
 import type { MoldaPlatformListen, MoldaVoiceInput } from '../../../appContext'
@@ -16,6 +21,7 @@ import { type RestoreSceneProject, SceneProjectRestore } from '../SceneProjectRe
 import { construtorDesenho } from './construtorScene'
 import { FAISCA_ZAPPY_SRC, FaiscaListen } from './FaiscaZappy'
 import { faiscaSwatchOf } from './faiscaScene'
+import { type MoldaFaixaPode, useMoldaFaixaPode } from './faixaNaAula'
 import {
   INVENTOR_APOIOS,
   INVENTOR_CAMERAS,
@@ -105,12 +111,23 @@ export function InventorBarTools({ kit }: { kit: InventorScene }): JSX.Element {
   )
 }
 
+/**
+ * As tarefas que a aula deixa ver (fora da aula, todas): Pintar só com cor liberada e Animar só com
+ * `animate.create`. Trancada SOME (nunca aparece com cadeado).
+ */
+export function inventorTarefasDaAula(aula: MoldaFaixaPode): readonly InventorTarefaId[] {
+  return INVENTOR_TAREFAS.filter(
+    (id) => (id !== 'pintar' || aula.cor) && (id !== 'animar' || aula.pode('animate.create')),
+  )
+}
+
 /** O alto do palco: as quatro tarefas, o Esboço do Pinta e o Robô ao lado. */
 export function InventorStageTop({ kit }: { kit: InventorScene }): JSX.Element {
+  const aula = useMoldaFaixaPode()
   return (
     <div className="mld-inv-topo">
       <fieldset aria-label={copy.tarefas.group} className="mld-fx-seg mld-inv-tarefas">
-        {INVENTOR_TAREFAS.map((id) => (
+        {inventorTarefasDaAula(aula).map((id) => (
           <button
             key={id}
             type="button"
@@ -387,21 +404,70 @@ function Escolhida({ kit }: { kit: InventorScene }): JSX.Element {
   )
 }
 
+/** O jeito do Inventor e a ferramenta comum do dicionário de nomes e letras. */
+const JEITO_TOOL = { mover: 'move', girar: 'rotate', tamanho: 'scale' } as const
+
 function Montar({
   kit,
   document,
+  teclas = false,
 }: {
   kit: InventorScene
   document: MoldaSceneDocument
+  /**
+   * O Arquiteto (17/12/2026) mostra a letra comum de cada jeito ao lado do nome
+   * (`MOLDA_TOOL_NAMES`, o mesmo dicionário de todas as faixas).
+   */
+  teclas?: boolean
 }): JSX.Element {
   const nota =
     kit.jeito === 'tamanho' && kit.proporcao
       ? copy.say.jeito.tamanhoProporcao
       : copy.say.jeito[kit.jeito]
+  // Na aula, o espelho de montagem só com `model.mirror` liberado e mover, girar e tamanho só com
+  // `model.pieces` (peças trancadas: os jeitos SOMEM, como o trilho).
+  const aula = useMoldaFaixaPode()
+  return (
+    <>
+      {aula.pecas ? (
+        <MontarJeitos kit={kit} teclas={teclas} nota={nota} espelho={aula.pode('model.mirror')} />
+      ) : null}
+      <div className="mld-inv-comparar">
+        <Rotulo>{copy.side.comparar}</Rotulo>
+        <p role="status" className="mld-inv-comparar__texto">
+          {kit.comparacao}
+        </p>
+        {kit.mudouAlgo ? (
+          <div className="mld-inv-afeta">
+            <p className="mld-inv-afeta__texto">{copy.side.afeta(kit.velhas)}</p>
+            <button type="button" className="mld-fx-mini" onClick={kit.irConferir}>
+              {copy.side.irConferir}
+            </button>
+          </div>
+        ) : null}
+      </div>
+      <Partes kit={kit} document={document} />
+    </>
+  )
+}
+
+/** Os jeitos do Montar (mover, girar, tamanho, espelho) e a área de cada um. */
+function MontarJeitos({
+  kit,
+  teclas,
+  nota,
+  espelho,
+}: {
+  kit: InventorScene
+  teclas: boolean
+  nota: string
+  /** O espelho de montagem liberado (`model.mirror`). */
+  espelho: boolean
+}): JSX.Element {
   return (
     <>
       <fieldset aria-label={copy.side.jeitos} className="mld-fx-jeitos mld-fx-jeitos--4">
-        {INVENTOR_JEITOS.map((id) => (
+        {INVENTOR_JEITOS.filter((id) => id !== 'espelho' || espelho).map((id) => (
           <button
             key={id}
             type="button"
@@ -409,7 +475,14 @@ function Montar({
             aria-pressed={kit.jeito === id}
             onClick={() => kit.pickJeito(id)}
           >
-            {copy.side.jeito[id]}
+            {teclas && id !== 'espelho'
+              ? MOLDA_TOOL_NAMES[JEITO_TOOL[id]].nome
+              : copy.side.jeito[id]}
+            {teclas && id !== 'espelho' ? (
+              <span className="mld-arq-tecla" aria-hidden="true">
+                {MOLDA_TOOL_NAMES[JEITO_TOOL[id]].tecla}
+              </span>
+            ) : null}
           </button>
         ))}
       </fieldset>
@@ -495,21 +568,6 @@ function Montar({
         </>
       ) : null}
       <p className="mld-fx-nota">{nota}</p>
-      <div className="mld-inv-comparar">
-        <Rotulo>{copy.side.comparar}</Rotulo>
-        <p role="status" className="mld-inv-comparar__texto">
-          {kit.comparacao}
-        </p>
-        {kit.mudouAlgo ? (
-          <div className="mld-inv-afeta">
-            <p className="mld-inv-afeta__texto">{copy.side.afeta(kit.velhas)}</p>
-            <button type="button" className="mld-fx-mini" onClick={kit.irConferir}>
-              {copy.side.irConferir}
-            </button>
-          </div>
-        ) : null}
-      </div>
-      <Partes kit={kit} document={document} />
     </>
   )
 }
@@ -1027,6 +1085,8 @@ export function InventorDialogs({
   viewportFactory?: SceneViewportFactory
 }): JSX.Element | null {
   const p = copy.panels
+  // Na aula, baixar o .molda.json e o .glb só com `files.export` liberado.
+  const { arquivos } = useMoldaFaixaPode()
   if (kit.painel === 'plano') {
     const feitas = kit.plano.filter((part) => part.state === 'feito').length
     return (
@@ -1406,20 +1466,28 @@ export function InventorDialogs({
           ))}
         </dl>
         <div className="mld-inv-coluna">
-          <button
-            type="button"
-            className="mld-fx-mini mld-fx-mini--opcao"
-            onClick={kit.baixarEditavel}
-          >
-            {a.baixar} <span className="mld-fx-sub">.molda.json · {kit.tamanhoArquivo} KB</span>
-          </button>
-          <button type="button" className="mld-fx-mini mld-fx-mini--opcao" onClick={kit.baixarGlb}>
-            {a.glb}{' '}
-            <span className="mld-fx-sub">
-              .glb{kit.peso.status === 'ok' && kit.peso.kb ? ` · ${kit.peso.kb} KB` : ''}
-            </span>
-          </button>
-          <span className="mld-fx-sub">{a.glbNota}</span>
+          {arquivos ? (
+            <>
+              <button
+                type="button"
+                className="mld-fx-mini mld-fx-mini--opcao"
+                onClick={kit.baixarEditavel}
+              >
+                {a.baixar} <span className="mld-fx-sub">.molda.json · {kit.tamanhoArquivo} KB</span>
+              </button>
+              <button
+                type="button"
+                className="mld-fx-mini mld-fx-mini--opcao"
+                onClick={kit.baixarGlb}
+              >
+                {a.glb}{' '}
+                <span className="mld-fx-sub">
+                  .glb{kit.peso.status === 'ok' && kit.peso.kb ? ` · ${kit.peso.kb} KB` : ''}
+                </span>
+              </button>
+              <span className="mld-fx-sub">{a.glbNota}</span>
+            </>
+          ) : null}
           {onRestore ? (
             kit.trazendo ? (
               <SceneProjectRestore
@@ -1567,4 +1635,14 @@ export function InventorFooter({
       ) : null}
     </footer>
   )
+}
+
+// As partes que o Arquiteto (17/12/2026) reusa na coluna dele (a mesma oficina, nunca uma cópia).
+export {
+  Animar as InventorAnimar,
+  Conferir as InventorConferir,
+  Escolhida as InventorEscolhida,
+  Montar as InventorMontar,
+  Partes as InventorPartes,
+  Pintar as InventorPintar,
 }
