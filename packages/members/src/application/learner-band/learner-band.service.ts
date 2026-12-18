@@ -20,6 +20,9 @@ import type {
 const BATCH = PROFILE_AGE_BANDS_MAX
 /** Retrato relido há menos que isto, no mesmo dia, vale sem perguntar às fontes. */
 export const LEARNER_BAND_FRESH_MS = 15 * 60_000
+// Enquanto a admissão está pendente o Auth não informa a faixa. Na sessão já aberta,
+// reaproveita o resultado vazio só por alguns segundos para agrupar as leituras da tela.
+const SESSION_EMPTY_BAND_MS = 5_000
 
 function chunks<T>(items: readonly T[], size: number): T[][] {
   const out: T[][] = []
@@ -85,7 +88,7 @@ export class LearnerBandService {
 
   private async batch(
     ids: readonly string[],
-    options: { signal?: AbortSignal; mode?: WriteMode },
+    options: { signal?: AbortSignal; mode?: WriteMode; session?: boolean },
   ): Promise<Map<string, LearnerBandReading>> {
     const views = new Map<string, LearnerBandReading>()
     let stored: LearnerBandSnapshot[] = []
@@ -107,7 +110,8 @@ export class LearnerBandService {
         snapshot &&
         snapshot.computedOn === today &&
         ageMs >= 0 &&
-        ageMs < freshMs
+        ageMs < freshMs &&
+        (!options.session || snapshot.source !== 'none' || ageMs < SESSION_EMPTY_BAND_MS)
       )
         views.set(id, learnerBandReading(snapshot, false))
       else pending.push(id)
@@ -179,8 +183,9 @@ export class LearnerBandService {
     signal?: AbortSignal,
   ): Promise<LearnerBandReading> {
     if (identity.kind === 'adult_account') return ADULT_LEARNER_BAND_READING
-    const readings = await this.readings([identity.profileId], { signal })
-    return readings.get(identity.profileId.toLowerCase()) ?? UNKNOWN_LEARNER_BAND_READING
+    const id = identity.profileId.toLowerCase()
+    const readings = await this.batch([id], { signal, session: true })
+    return readings.get(id) ?? UNKNOWN_LEARNER_BAND_READING
   }
 
   /**
