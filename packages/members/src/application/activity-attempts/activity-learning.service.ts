@@ -72,6 +72,7 @@ export class ActivityLearningService {
         profileId,
         query.data,
         this.deps.clock(),
+        'guardian',
       )
       // O relatório por questão (com o gabarito fixado) é só do responsável e só da avaliação
       // encerrada: a em andamento continua sem resultado e a rota da criança não passa por aqui.

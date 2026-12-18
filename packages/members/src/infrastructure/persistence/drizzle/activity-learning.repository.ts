@@ -119,7 +119,15 @@ export class DrizzleActivityLearningRepository {
     private readonly label: (namespace: string, skill: string) => string = (_n, s) => s,
   ) {}
 
-  async report(tx: Tx, budget: Budget, profileId: string, query: ActivityLearningQuery, now: Date) {
+  async report(
+    tx: Tx,
+    budget: Budget,
+    profileId: string,
+    query: ActivityLearningQuery,
+    now: Date,
+    /** O responsável não soma as provas do Visionário em que a pessoa escolheu mostrar só que fez. */
+    audience: 'learner' | 'guardian' = 'learner',
+  ) {
     await budget()
     const rows = await tx.execute<Record<string, unknown>>(sql`
       with ${scoped(profileId)}, events as (
@@ -139,6 +147,12 @@ export class DrizzleActivityLearningRepository {
           and e.interaction_payload->>'submitted'='true'
         where s->'learning'->>'sourceItemId' is not null
           and (a.mode<>'assessment' or a.state='completed')
+          ${
+            audience === 'guardian'
+              ? sql`and not exists (select 1 from members.activity_assessment_plans p
+                  where p.attempt_id=a.id and p.profile_id=${profileId}::uuid and p.share_level='done')`
+              : sql``
+          }
       ), responses as (
         select *,
           row_number() over(partition by namespace,skill,item order by recorded_at,attempt_started_at,attempt_id,sequence) as ordinal,

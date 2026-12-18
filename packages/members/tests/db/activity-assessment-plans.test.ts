@@ -254,6 +254,18 @@ describe.skipIf(!accessRightsDatabaseUrl)('o plano da prova do Arquiteto', () =>
     expect((await plan(kid, view, { shareLevel: 'done' })).status).toBe(200)
     const so = await itemOf(kid)
     expect(so?.correctItems).toBeNull()
+    // Nem a soma por habilidade leva os acertos desta prova ao adulto.
+    const inteiro = await h.call(
+      h.parentHeaders(h.parentOf(kid)),
+      'GET',
+      `/members/parents/children/${kid.profileId}/activity-learning`,
+    )
+    const skills = ActivityGuardianLearningReportStoredSchema.parse(inteiro.body).skills
+    expect(
+      skills
+        .filter((skill) => skill.skillKey === 'visionario-aula-36')
+        .every((skill) => skill.assessmentItems === 0 && skill.correctAssessmentItems === 0),
+    ).toBe(true)
     expect(so?.report).toMatchObject({ shareLevel: 'done', total: 0, questions: [] })
 
     const [row] = await h.db
