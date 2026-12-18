@@ -290,6 +290,47 @@ describe('o serviço da faixa', () => {
     expect(lidos).toHaveLength(2)
   })
 
+  test('a sessão reconsulta uma faixa ausente após a admissão sem esperar os 15 minutos', async () => {
+    const snapshots = new MemorySnapshots()
+    let admitted = false
+    let now = AT
+    let calls = 0
+    const service = new LearnerBandService({
+      snapshots,
+      ages: {
+        async read(ids) {
+          calls++
+          return {
+            today: TODAY,
+            bands: ids.map((profileId) => ({
+              profileId,
+              band: admitted ? ('realizador' as const) : null,
+            })),
+          }
+        },
+      },
+      classes: { read: async (ids) => SEM_ESCOLA(ids) },
+      logger: { warn: () => {} },
+      clock: () => now,
+    })
+    const identity = {
+      kind: 'learner_profile' as const,
+      profileId: ANA,
+      creatorAccountSnapshotId: BIA,
+    }
+    expect((await service.ofProfiles([ANA])).get(ANA)?.band).toBeNull()
+    admitted = true
+    now = new Date(AT.getTime() + 1000)
+    expect((await service.readingOf(identity)).ageBand).toBeNull()
+    expect(calls).toBe(1)
+    now = new Date(AT.getTime() + 5000)
+    expect((await service.readingOf(identity)).ageBand).toBe('realizador')
+    expect((await service.readings([ANA])).get(ANA)?.view.source).toBe('age')
+    now = new Date(AT.getTime() + 60000)
+    expect((await service.readingOf(identity)).ageBand).toBe('realizador')
+    expect(calls).toBe(2)
+  })
+
   test('uma fonte fora: vale o retrato guardado (stale) e nada é gravado', async () => {
     const { service, snapshots, avisos } = montar({ escola: false })
     expect((await service.ofProfiles([ANA])).get(ANA)).toEqual({
