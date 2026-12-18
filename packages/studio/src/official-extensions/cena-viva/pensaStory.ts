@@ -43,7 +43,7 @@ export function pensaStoryAssets(story: PensaFaiscaStory): ProjectAsset[] {
   for (const slot of ['quem', 'onde'] as const) {
     const dataUrl = story.imagens?.[slot]
     const name = DRAWINGS[slot]
-    if (dataUrl) assets.push({ id: name, name, kind: 'image', dataUrl })
+    if (dataUrl) assets.push({ id: name, name, kind: 'image', source: 'upload', dataUrl })
   }
   return assets
 }
