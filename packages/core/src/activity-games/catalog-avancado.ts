@@ -87,7 +87,7 @@ export const FAISCA_AVANCADO_ACTIVITIES: readonly FaiscaCatalogActivity[] = [
         },
       ),
       round(
-        'O Zappy diz: a fila de cima é mais comprida, então tem mais crianças. Ligue os pares e mostre se ele acertou.',
+        'A fila de cima é mais comprida, então tem mais crianças. Acertei? Ligue os pares para conferir.',
         'Toque numa criança de cima e numa de baixo para fazer um par.',
         {
           mechanic: 'filas',
@@ -98,7 +98,7 @@ export const FAISCA_AVANCADO_ACTIVITIES: readonly FaiscaCatalogActivity[] = [
         },
         {
           mechanic: 'filas',
-          explanation: 'Isso! Sobrou uma embaixo: embaixo tem mais. O Zappy errou!',
+          explanation: 'Isso! Sobrou uma embaixo: embaixo tem mais. Eu me enganei!',
         },
       ),
       round(
@@ -424,7 +424,7 @@ export const FAISCA_AVANCADO_ACTIVITIES: readonly FaiscaCatalogActivity[] = [
     slug: 'o-programa-com-defeito',
     rounds: [
       round(
-        'O Zappy diz: meu programa leva para casa. Aperte Voar e veja. Se não leva, troque SÓ UMA seta.',
+        'Meu programa leva para casa. Acertei? Aperte Voar e veja. Se não leva, troque SÓ UMA seta.',
         'Ande com o dedo seta por seta. Onde bate?',
         {
           mechanic: 'caminho',
@@ -533,7 +533,7 @@ export const FAISCA_AVANCADO_ACTIVITIES: readonly FaiscaCatalogActivity[] = [
         },
       ),
       round(
-        'O Zappy diz: dá para cobrir tudo com dominós. Tente. Se não der, aperte Não dá!',
+        'Dá para cobrir tudo com dominós. Acertei? Tente. Se não der, aperte Não dá!',
         'Cada dominó cobre duas casas. Conte de dois em dois: 2, 4, 6, 8... e 9?',
         { mechanic: 'dominos', cells: rect(3, 3), claim: 'Dá para cobrir tudo com dominós.' },
         {
@@ -614,7 +614,7 @@ export const FAISCA_AVANCADO_ACTIVITIES: readonly FaiscaCatalogActivity[] = [
         },
       ),
       round(
-        'O Zappy diz: as duas têm 4 quadradinhos, então a volta da formiga é igual. Conte a volta e toque na figura de volta maior.',
+        'As duas têm 4 quadradinhos, então a volta da formiga é igual. Acertei? Conte a volta e toque na figura de volta maior.',
         'Toque em cada lado da borda. A formiga conta a volta.',
         {
           mechanic: 'contorno',
@@ -626,7 +626,7 @@ export const FAISCA_AVANCADO_ACTIVITIES: readonly FaiscaCatalogActivity[] = [
         },
         {
           mechanic: 'contorno',
-          explanation: 'Isso! A fila: 10 pedacinhos. O quadrado: 8. O Zappy errou!',
+          explanation: 'Isso! A fila: 10 pedacinhos. O quadrado: 8. Eu me enganei!',
         },
       ),
       round(
@@ -740,7 +740,7 @@ export const FAISCA_AVANCADO_ACTIVITIES: readonly FaiscaCatalogActivity[] = [
     slug: 'a-pista-que-falta',
     rounds: [
       round(
-        'O Zappy escolheu um monstrinho. Faça só DUAS perguntas e descubra qual é.',
+        'Escolhi um monstrinho. Faça só DUAS perguntas e descubra qual é.',
         'Escolha perguntas que tiram monstrinhos. Todos têm boca!',
         {
           mechanic: 'pistas',
@@ -761,11 +761,11 @@ export const FAISCA_AVANCADO_ACTIVITIES: readonly FaiscaCatalogActivity[] = [
         {
           mechanic: 'pistas',
           hidden: 'd',
-          explanation: 'Isso! Com duas perguntas você achou o monstrinho do Zappy.',
+          explanation: 'Isso! Com duas perguntas você achou o meu monstrinho.',
         },
       ),
       round(
-        'O Zappy diz: com essa pista já dá para saber onde cada um mora. Mostre dois jeitos que cumprem a pista.',
+        'Com essa pista já dá para saber onde cada um mora. Acertei? Mostre dois jeitos que cumprem a pista.',
         'Ponha o gato na casa amarela ou na verde. Guarde. Depois troque.',
         {
           mechanic: 'casas',
@@ -779,7 +779,7 @@ export const FAISCA_AVANCADO_ACTIVITIES: readonly FaiscaCatalogActivity[] = [
         {
           mechanic: 'casas',
           slots: [1, 0, 2],
-          explanation: 'Viu? Dois jeitos. Falta pista! O Zappy errou.',
+          explanation: 'Viu? Dois jeitos. Falta pista! Eu me enganei.',
         },
       ),
       round(
@@ -917,7 +917,7 @@ export const FAISCA_AVANCADO_ACTIVITIES: readonly FaiscaCatalogActivity[] = [
         { mechanic: 'combinacoes', explanation: 'Seis bandeiras! A tabela encheu: são todas.' },
       ),
       round(
-        'O Zappy diz: achei todas as fotos diferentes! Tire as fotos que faltam no álbum dele.',
+        'Achei todas as fotos diferentes! Acertei? Tire as fotos que faltam no meu álbum.',
         'Olhe quem está na frente em cada foto.',
         {
           mechanic: 'fotos',
@@ -930,7 +930,7 @@ export const FAISCA_AVANCADO_ACTIVITIES: readonly FaiscaCatalogActivity[] = [
           ],
           claim: 'Achei todas as fotos diferentes!',
         },
-        { mechanic: 'fotos', explanation: 'Isso! Faltavam duas fotos. O Zappy errou!' },
+        { mechanic: 'fotos', explanation: 'Isso! Faltavam duas fotos. Eu me enganei!' },
       ),
       round(
         'Quatro amigos. Cada um bate um toca-aqui com cada outro, uma vez. Quantos toca-aqui?',

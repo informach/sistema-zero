@@ -131,7 +131,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "O Zappy diz: a fila de cima é mais comprida, então tem mais crianças. Ligue os pares e mostre se ele acertou.",
+                    "prompt": "A fila de cima é mais comprida, então tem mais crianças. Acertei? Ligue os pares para conferir.",
                     "hints": ["Toque numa criança de cima e numa de baixo para fazer um par."],
                     "kind": "faisca_game",
                     "config": {
@@ -143,7 +143,7 @@
                     },
                     "solution": {
                       "mechanic": "filas",
-                      "explanation": "Isso! Sobrou uma embaixo: embaixo tem mais. O Zappy errou!"
+                      "explanation": "Isso! Sobrou uma embaixo: embaixo tem mais. Eu me enganei!"
                     }
                   }
                 },
@@ -1490,7 +1490,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "O Zappy diz: meu programa leva para casa. Aperte Voar e veja. Se não leva, troque SÓ UMA seta.",
+                    "prompt": "Meu programa leva para casa. Acertei? Aperte Voar e veja. Se não leva, troque SÓ UMA seta.",
                     "hints": ["Ande com o dedo seta por seta. Onde bate?"],
                     "kind": "faisca_game",
                     "config": {
@@ -1841,7 +1841,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "O Zappy diz: dá para cobrir tudo com dominós. Tente. Se não der, aperte Não dá!",
+                    "prompt": "Dá para cobrir tudo com dominós. Acertei? Tente. Se não der, aperte Não dá!",
                     "hints": [
                       "Cada dominó cobre duas casas. Conte de dois em dois: 2, 4, 6, 8... e 9?"
                     ],
@@ -2132,7 +2132,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "O Zappy diz: as duas têm 4 quadradinhos, então a volta da formiga é igual. Conte a volta e toque na figura de volta maior.",
+                    "prompt": "As duas têm 4 quadradinhos, então a volta da formiga é igual. Acertei? Conte a volta e toque na figura de volta maior.",
                     "hints": ["Toque em cada lado da borda. A formiga conta a volta."],
                     "kind": "faisca_game",
                     "config": {
@@ -2153,7 +2153,7 @@
                     },
                     "solution": {
                       "mechanic": "contorno",
-                      "explanation": "Isso! A fila: 10 pedacinhos. O quadrado: 8. O Zappy errou!"
+                      "explanation": "Isso! A fila: 10 pedacinhos. O quadrado: 8. Eu me enganei!"
                     }
                   }
                 },
@@ -2608,7 +2608,7 @@
         ],
         "skillsPracticed": ["raciocinar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "O Zappy escolheu um monstrinho. Faça as perguntas certas para descobrir!",
+        "startingInstructions": "Escolhi um monstrinho. Faça as perguntas certas para descobrir!",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -2650,7 +2650,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "O Zappy escolheu um monstrinho. Faça só DUAS perguntas e descubra qual é.",
+                    "prompt": "Escolhi um monstrinho. Faça só DUAS perguntas e descubra qual é.",
                     "hints": ["Escolha perguntas que tiram monstrinhos. Todos têm boca!"],
                     "kind": "faisca_game",
                     "config": {
@@ -2705,7 +2705,7 @@
                     "solution": {
                       "mechanic": "pistas",
                       "hidden": "d",
-                      "explanation": "Isso! Com duas perguntas você achou o monstrinho do Zappy."
+                      "explanation": "Isso! Com duas perguntas você achou o meu monstrinho."
                     }
                   }
                 },
@@ -2727,7 +2727,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "O Zappy diz: com essa pista já dá para saber onde cada um mora. Mostre dois jeitos que cumprem a pista.",
+                    "prompt": "Com essa pista já dá para saber onde cada um mora. Acertei? Mostre dois jeitos que cumprem a pista.",
                     "hints": ["Ponha o gato na casa amarela ou na verde. Guarde. Depois troque."],
                     "kind": "faisca_game",
                     "config": {
@@ -2748,7 +2748,7 @@
                     "solution": {
                       "mechanic": "casas",
                       "slots": [1, 0, 2],
-                      "explanation": "Viu? Dois jeitos. Falta pista! O Zappy errou."
+                      "explanation": "Viu? Dois jeitos. Falta pista! Eu me enganei."
                     }
                   }
                 },
@@ -3295,7 +3295,7 @@
                   "kind": "interactive",
                   "interaction": {
                     "version": 1,
-                    "prompt": "O Zappy diz: achei todas as fotos diferentes! Tire as fotos que faltam no álbum dele.",
+                    "prompt": "Achei todas as fotos diferentes! Acertei? Tire as fotos que faltam no meu álbum.",
                     "hints": ["Olhe quem está na frente em cada foto."],
                     "kind": "faisca_game",
                     "config": {
@@ -3306,7 +3306,7 @@
                     },
                     "solution": {
                       "mechanic": "fotos",
-                      "explanation": "Isso! Faltavam duas fotos. O Zappy errou!"
+                      "explanation": "Isso! Faltavam duas fotos. Eu me enganei!"
                     }
                   }
                 },

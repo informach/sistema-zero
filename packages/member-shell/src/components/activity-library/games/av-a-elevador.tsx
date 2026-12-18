@@ -855,7 +855,10 @@ function ElevadorFilme({
           ) : null}
           {/* No celular baixo o botão fica um pouco maior (o toque passa de 44 px). */}
           <span
-            className={duas ? '@max-[1129px]/elev:[zoom:1.15]' : '@max-[1019px]/elev:[zoom:1.15]'}
+            className={cn(
+              'max-w-full [&>button]:max-w-full @max-[350px]/elev:[&>button]:px-2! @max-[350px]/elev:[&>button]:text-2xl!',
+              duas ? '@max-[1129px]/elev:[zoom:1.15]' : '@max-[1019px]/elev:[zoom:1.15]',
+            )}
           >
             {acao}
           </span>

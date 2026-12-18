@@ -146,6 +146,10 @@ test('01 R1: sete crianças em quatro carrinhos; com cinco, o Zappy pede menos',
 
 test('01 R2: a placa do Zappy e os pares; sobra uma embaixo', async () => {
   const game = await mount(round(1, 1))
+  const placa = game.container.querySelector('.fg-placa')
+  expect(placa?.querySelectorAll('button')).toHaveLength(2)
+  expect(placa?.textContent).not.toContain('O Zappy diz')
+  expect(placa?.textContent).not.toContain('A fila de cima')
   await game.tap('Criança 1 de cima')
   expect(game.said.at(-1)).toBe('Primeiro responda ao Zappy: está certo?')
   await game.tap('Não está')

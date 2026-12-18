@@ -34,6 +34,7 @@ import {
   ActivityRequestError,
   type SavedProject,
 } from './activity-player-api'
+import { falaDaRodada } from './games/faisca-fala'
 import {
   FaiscaAdultDrawer,
   FaiscaExitDialog,
@@ -506,7 +507,7 @@ export function ActivityPlayer({
             exitLabel={faisca.exitLabel}
             onExit={() => setPanel('sair')}
             onAdult={() => setPanel('adulto')}
-            listen={[askedNow]}
+            listen={[falaDaRodada(askedNow)]}
             rounds={rounds.map((entry) => ({
               id: entry.item.id,
               done: entry.done,

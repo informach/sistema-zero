@@ -476,7 +476,7 @@ const AVANCADO: Readonly<Record<number, FaiscaPagina>> = {
     ],
   },
   10: {
-    fala: 'O Zappy escolheu um monstrinho. Faça as perguntas certas para descobrir!',
+    fala: 'Escolhi um monstrinho. Faça as perguntas certas para descobrir!',
     rodadas: ['Só duas perguntas', 'Uma pista basta?', 'Cartão A–E'],
     ajudar: [
       'Antes de perguntar, pergunte: “Essa pergunta vai tirar alguém?”.',

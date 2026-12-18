@@ -465,7 +465,7 @@ describe('Ilha 3: tempo, pistas e todas as chances', () => {
     const first = playOf(houses, { slotOf: [1, 0, 2] })
     const won = check(houses, { slotOf: [2, 0, 1] }, { found: [first], verdict: 'errado' })
     expect(won.result).toBe('passed')
-    expect(won.feedback).toBe('Viu? Dois jeitos. Falta pista! O Zappy errou.')
+    expect(won.feedback).toBe('Viu? Dois jeitos. Falta pista! Eu me enganei.')
     expect(check(houses, { slotOf: [0, 1, 2] }).feedback).toBe(
       'A pista ficou vermelha: o gato está na casa azul.',
     )
