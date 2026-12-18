@@ -1,6 +1,5 @@
 import { CENA_ICONS, CENA_SIGNAL_ICONS, CENA_STAR_COUNTS } from './icons'
-import { CENA_POSE_TILT } from './pose'
-import { CENA_MAX_STARS } from './stateVocabulary'
+import { CENA_MAX_STARS, CENA_POSE_TILT } from './stateVocabulary'
 
 /**
  * A casca dos dois palcos da Cena Viva (pranchas P1 e P2): tudo o que não é desenho. A barra de

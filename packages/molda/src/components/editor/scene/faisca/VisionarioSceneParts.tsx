@@ -629,6 +629,7 @@ function Corte({ vis }: { vis: VisionarioScene }): JSX.Element {
             </span>
             <input
               type="range"
+              name="posicao-do-corte"
               min={0}
               max={100}
               step={1}

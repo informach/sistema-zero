@@ -48,7 +48,7 @@ function montar(current: SessionUser | null = child) {
   return { routes, log }
 }
 
-const pedido = (body: Uint8Array, type: string, url = 'http://kids/x', viewer = child.id) =>
+const pedido = (body: BodyInit, type: string, url = 'http://kids/x', viewer = child.id) =>
   new Request(url, {
     method: 'PUT',
     headers: { 'content-type': type, 'x-sz-viewer': viewer },
