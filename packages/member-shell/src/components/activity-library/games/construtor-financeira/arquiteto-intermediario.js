@@ -76,6 +76,8 @@ const styles = `
 #play .moneyRail{justify-content:flex-start}
 #play .moneyRail span{white-space:nowrap}
 #work .revisit{outline:2px solid #bf4e1a;outline-offset:1px}
+#work button.revisit{background:#fff4e5;color:#732e09;border-color:#bf4e1a;box-shadow:0 3px #bf4e1a}
+#work .report button.revisit i{background:#913c0d;color:white}
 #play .evo.chart2{width:100%;max-width:635px;position:relative;display:grid;gap:6px}
 .chart2>section{display:grid;grid-template-columns:max-content 1fr;gap:9px;margin-right:10px}
 .chart2 .axisY{display:flex;flex-direction:column;justify-content:space-between;align-items:flex-end;height:clamp(72px,10.4vh,108px);padding:2px 0;line-height:1.15;font-size:clamp(11px,1.05vw,15px);color:#435578;font-variant-numeric:tabular-nums}
@@ -1743,6 +1745,10 @@ export function mountInvestigation(element, host, images, baseStyles, escapeText
       const el = button && $('inside').querySelectorAll(button)[Number(index)]
       if (el) {
         el.classList.add('revisit')
+        if (type === 'frase') {
+          const badge = el.querySelector('i')
+          if (badge) badge.textContent = String.fromCharCode(65 + Number(index)) + ' ?'
+        }
         el.setAttribute('aria-invalid', 'true')
       }
     }
