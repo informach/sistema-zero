@@ -29,45 +29,242 @@
       "plannedVideo": "Título: Provar com inteiros\n\nFala integral e direção visual no roteiro 06-estruturas-numericas.roteiro.md, Parte 6."
     },
     {
-      "key": "video-6-conferir",
-      "plannedVideo": "Título: Uma escolha sua\n\nFala integral e direção visual no roteiro 06-estruturas-numericas.roteiro.md, Parte 7."
+      "key": "faca-voce",
+      "content": {
+        "kind": "interactive",
+        "title": "Faça você",
+        "instructions": "Agora é a sua vez: faça como no vídeo e depois um caso novo.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "No vídeo: MMC(12, 18) = 36. Os sinais voltam a coincidir aos 36 s.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "O sino A toca a cada 12 s e o apito B a cada 18 s. Toque em +12 s para marcar A.",
+                "hints": [
+                  "Marque os toques de A e de B. Onde as duas trilhas tocam juntas?"
+                ],
+                "config": {
+                  "mechanic": "aula_inv_sinais",
+                  "momento": 1,
+                  "a": 12,
+                  "b": 18,
+                  "ate": 72,
+                  "marca": 6,
+                  "brilho": true,
+                  "multiplos": true,
+                  "plano": [
+                    "Toques de A",
+                    "Toques de B",
+                    "O primeiro encontro"
+                  ],
+                  "tema": "#1b5cf3",
+                  "previsao": {
+                    "pergunta": "Os sinais voltam a tocar juntos antes de 1 minuto?",
+                    "opcoes": [
+                      "Antes",
+                      "Depois"
+                    ]
+                  },
+                  "revisao": {
+                    "titulo": "Uma solução para sinais de 12 e 18 s",
+                    "linhas": [
+                      "A toca aos 12, 24, 36, 48 segundos…",
+                      "B toca aos 18, 36, 54 segundos…",
+                      "Tocam juntos em 12 × 18 = 216 segundos.",
+                      "Resposta: 216 s."
+                    ],
+                    "pergunta": "Como fica a linha 3 certa?",
+                    "itens": [
+                      "O primeiro número nas duas listas é 36: tocam juntos aos 36 s.",
+                      "6 divide 12 e 18: tocam juntos aos 6 s.",
+                      "Somar: 12 + 18 = 30 s."
+                    ]
+                  }
+                },
+                "solution": {
+                  "mechanic": "aula_inv_sinais",
+                  "encontro": 36,
+                  "registro": [
+                    {
+                      "certo": 36,
+                      "erros": [
+                        {
+                          "valor": 48,
+                          "fala": "48 vem depois. Qual vem logo depois de 24?"
+                        }
+                      ],
+                      "outro": "A toca a cada 12 s: some 12 ao 24."
+                    },
+                    {
+                      "certo": 36,
+                      "erros": [
+                        {
+                          "valor": 216,
+                          "fala": "12 × 18 também é um encontro, mas não o primeiro."
+                        },
+                        {
+                          "valor": 6,
+                          "fala": "6 divide os dois. A pergunta é quando tocam juntos."
+                        },
+                        {
+                          "valor": 30,
+                          "fala": "Somar não dá o encontro: 30 não é múltiplo de 12."
+                        }
+                      ],
+                      "outro": "Procure a primeira marca que brilha nas duas trilhas."
+                    }
+                  ],
+                  "toques": {
+                    "ambos": "{n} também é encontro, mas antes já tocaram juntos.",
+                    "soA": "Aos {n} s só um sinal toca.",
+                    "soB": "Aos {n} s só um sinal toca."
+                  },
+                  "realce": [
+                    {
+                      "lacuna": 0,
+                      "valor": 48,
+                      "marca": "trilha-a"
+                    },
+                    {
+                      "lacuna": 0,
+                      "marca": "trilha-a"
+                    }
+                  ],
+                  "explanation": "Isso! 36 está nas duas listas: o primeiro encontro é aos 36 s.",
+                  "previsao": 0,
+                  "revisao": {
+                    "errada": 2,
+                    "falasLinhas": [
+                      "Esta está certa: são os múltiplos de 12.",
+                      "Esta está certa: são os múltiplos de 18.",
+                      "",
+                      "A resposta vem do erro de antes. Procure onde ele começou."
+                    ],
+                    "certo": 0,
+                    "falas": [
+                      "Isso! 36 está nas duas listas: o primeiro encontro é aos 36 s.",
+                      "Aos 6 s nenhum sinal toca. 6 divide os dois; o encontro é múltiplo.",
+                      "30 não está na lista de A: 12, 24, 36."
+                    ]
+                  }
+                }
+              }
+            },
+            {
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "No vídeo: liste os múltiplos de cada um e ache o primeiro comum.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Agora 16 s e 24 s, sem o registro do meio. Marque os toques de A.",
+                "hints": [
+                  "Marque as duas trilhas e procure o primeiro número que está nas duas."
+                ],
+                "config": {
+                  "mechanic": "aula_inv_sinais",
+                  "momento": 2,
+                  "a": 16,
+                  "b": 24,
+                  "ate": 96,
+                  "marca": 8,
+                  "brilho": false,
+                  "multiplos": false,
+                  "plano": [
+                    "Toques de A",
+                    "Toques de B",
+                    "O primeiro encontro"
+                  ],
+                  "tema": "#1b5cf3",
+                  "previsao": {
+                    "pergunta": "16 e 24. Vão coincidir antes de 16 × 24 segundos?",
+                    "opcoes": [
+                      "Antes",
+                      "Só em 16 × 24"
+                    ]
+                  },
+                  "revisao": {
+                    "titulo": "Outra solução, para 16 e 24 s",
+                    "linhas": [
+                      "A toca de 16 em 16 s; B, de 24 em 24 s.",
+                      "24 é múltiplo de 16, então aos 24 s tocam juntos.",
+                      "Confere: B toca aos 24 s.",
+                      "Resposta: 24 s."
+                    ],
+                    "pergunta": "O que está errado na linha 2?",
+                    "itens": [
+                      "Nada: 24 é o maior dos dois, então é o encontro.",
+                      "Devia ser 16 × 24 = 384 s.",
+                      "24 não é múltiplo de 16: A toca aos 16, 32, 48. O 1º encontro é 48."
+                    ]
+                  }
+                },
+                "solution": {
+                  "mechanic": "aula_inv_sinais",
+                  "encontro": 48,
+                  "registro": [
+                    {
+                      "certo": 48,
+                      "erros": [
+                        {
+                          "valor": 384,
+                          "fala": "Também é encontro, mas antes já tocaram juntos."
+                        },
+                        {
+                          "valor": 8,
+                          "fala": "Aos 8 s nenhum sinal toca."
+                        },
+                        {
+                          "valor": 24,
+                          "fala": "A toca aos 16, 32, 48: não toca aos 24."
+                        },
+                        {
+                          "valor": 40,
+                          "fala": "Somar não dá o encontro: A não toca aos 40."
+                        }
+                      ],
+                      "outro": "Compare as marcas: quando as duas trilhas tocam?"
+                    }
+                  ],
+                  "toques": {
+                    "ambos": "Também é encontro, mas antes já tocaram juntos.",
+                    "soA": "A toca aos {n}, mas B não: B toca aos 24, 48, 72.",
+                    "soB": "B toca aos {n}, mas A não: A toca aos 16, 32, 48."
+                  },
+                  "explanation": "48 s! É o primeiro número que está nas duas listas.",
+                  "previsao": 0,
+                  "revisao": {
+                    "errada": 1,
+                    "falasLinhas": [
+                      "Esta está certa: são os dados do problema.",
+                      "",
+                      "Esta confere só o B. O erro começou antes: procure.",
+                      "A resposta vem do erro de antes. Procure onde ele começou."
+                    ],
+                    "certo": 2,
+                    "falas": [
+                      "Ser o maior não basta: A toca aos 16, 32, 48. Não toca aos 24.",
+                      "Aos 384 também tocam juntos, mas antes já coincidiram.",
+                      "48 s! É o primeiro número que está nas duas listas."
+                    ]
+                  }
+                }
+              }
+            }
+          ]
+        }
+      }
     },
     {
-      "key": "verificacao",
-      "content": {
-        "kind": "quiz",
-        "passingScore": 100,
-        "questions": [
-          {
-            "id": "q1",
-            "prompt": "Dois sinais repetem a cada 16 e 24 segundos. Tocam juntos agora. Daqui a quantos segundos voltam a coincidir?",
-            "choices": [
-              {
-                "id": "a",
-                "label": "49.0"
-              },
-              {
-                "id": "b",
-                "label": "50.0"
-              },
-              {
-                "id": "c",
-                "label": "51.0"
-              },
-              {
-                "id": "d",
-                "label": "52.0"
-              },
-              {
-                "id": "e",
-                "label": "48.0"
-              }
-            ],
-            "correctChoiceIds": ["e"],
-            "explanation": "MMC(16,24)=48."
-          }
-        ]
-      }
+      "key": "video-6-conferir",
+      "plannedVideo": "Título: Uma escolha sua\n\nFala integral e direção visual no roteiro 06-estruturas-numericas.roteiro.md, Parte 7."
     }
   ],
   "sections": [
@@ -76,13 +273,17 @@
       "title": "A ideia que organiza a solução",
       "objective": "Explicar e aplicar fatores, primos, representações e relações, conferindo condições e resultado.",
       "intent": "explanation",
-      "blockKeys": ["video-6-ideia"],
+      "blockKeys": [
+        "video-6-ideia"
+      ],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
       "completion": {
         "version": 1,
-        "blockIds": ["video-6-ideia"]
+        "blockIds": [
+          "video-6-ideia"
+        ]
       }
     },
     {
@@ -90,13 +291,17 @@
       "title": "Fatorar para enxergar",
       "objective": "Explicar e aplicar fatores, primos, representações e relações, conferindo condições e resultado.",
       "intent": "explanation",
-      "blockKeys": ["video-6-ideia-1"],
+      "blockKeys": [
+        "video-6-ideia-1"
+      ],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
       "completion": {
         "version": 1,
-        "blockIds": ["video-6-ideia-1"]
+        "blockIds": [
+          "video-6-ideia-1"
+        ]
       }
     },
     {
@@ -104,13 +309,17 @@
       "title": "MDC e MMC",
       "objective": "Explicar e aplicar fatores, primos, representações e relações, conferindo condições e resultado.",
       "intent": "explanation",
-      "blockKeys": ["video-6-ideia-2"],
+      "blockKeys": [
+        "video-6-ideia-2"
+      ],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
       "completion": {
         "version": 1,
-        "blockIds": ["video-6-ideia-2"]
+        "blockIds": [
+          "video-6-ideia-2"
+        ]
       }
     },
     {
@@ -118,13 +327,17 @@
       "title": "Restos e congruências",
       "objective": "Explicar e aplicar fatores, primos, representações e relações, conferindo condições e resultado.",
       "intent": "explanation",
-      "blockKeys": ["video-6-ideia-3"],
+      "blockKeys": [
+        "video-6-ideia-3"
+      ],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
       "completion": {
         "version": 1,
-        "blockIds": ["video-6-ideia-3"]
+        "blockIds": [
+          "video-6-ideia-3"
+        ]
       }
     },
     {
@@ -132,13 +345,17 @@
       "title": "Dígitos e representações",
       "objective": "Explicar e aplicar fatores, primos, representações e relações, conferindo condições e resultado.",
       "intent": "explanation",
-      "blockKeys": ["video-6-ideia-4"],
+      "blockKeys": [
+        "video-6-ideia-4"
+      ],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
       "completion": {
         "version": 1,
-        "blockIds": ["video-6-ideia-4"]
+        "blockIds": [
+          "video-6-ideia-4"
+        ]
       }
     },
     {
@@ -146,13 +363,35 @@
       "title": "Provar com inteiros",
       "objective": "Explicar e aplicar fatores, primos, representações e relações, conferindo condições e resultado.",
       "intent": "explanation",
-      "blockKeys": ["video-6-ideia-5"],
+      "blockKeys": [
+        "video-6-ideia-5"
+      ],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
       "completion": {
         "version": 1,
-        "blockIds": ["video-6-ideia-5"]
+        "blockIds": [
+          "video-6-ideia-5"
+        ]
+      }
+    },
+    {
+      "key": "faca-voce",
+      "title": "Faça você",
+      "objective": "Explicar e aplicar fatores, primos, representações e relações, conferindo condições e resultado.",
+      "intent": "application",
+      "blockKeys": [
+        "faca-voce"
+      ],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": [
+          "faca-voce"
+        ]
       }
     },
     {
@@ -160,28 +399,21 @@
       "title": "Uma escolha sua",
       "objective": "Explicar e aplicar fatores, primos, representações e relações, conferindo condições e resultado.",
       "intent": "explanation",
-      "blockKeys": ["video-6-conferir"],
+      "blockKeys": [
+        "video-6-conferir"
+      ],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
       "completion": {
         "version": 1,
-        "blockIds": ["video-6-conferir"]
-      }
-    },
-    {
-      "key": "revisao",
-      "title": "Uma resposta para conferir",
-      "objective": "Aplicar a ideia num caso novo.",
-      "intent": "explanation",
-      "blockKeys": ["verificacao"],
-      "workspaceKey": null,
-      "externalTool": null,
-      "pendingMedia": [],
-      "completion": {
-        "version": 1,
-        "blockIds": []
+        "blockIds": [
+          "video-6-conferir"
+        ]
       }
     }
+  ],
+  "retireBlockKeys": [
+    "verificacao"
   ]
 }

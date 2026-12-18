@@ -3,6 +3,7 @@ import type { FaiscaGameEvaluation } from '../evaluate'
 import {
   xint,
   xnotYet,
+  xok,
   xporque,
   xporqueAvalia,
   xporqueEscolha,
@@ -26,10 +27,19 @@ import {
  *     comparar (“Deu certo!” / “Deu diferente: prever também é testar”).
  *   - `porque`: o “Por quê?” com três cartões, o mesmo `xporque` do Explorador Avançado (os textos
  *     na config; o certo e a fala de cada um na solução; a escolha na jogada).
+ * - O passo do Arquiteto, também desligado por padrão: `revisao`, revisar a solução de um colega
+ *   (no lugar do `porque`). A config traz o título, as 3 ou 4 linhas da solução, a pergunta da
+ *   correção e os 3 cartões de correção; a solução privada traz a linha errada, a fala de cada
+ *   linha certa, a correção certa e a fala de cada correção (a do certo é a festa). A jogada traz
+ *   a linha tocada (`revisaoLinha`) e a correção escolhida (`revisaoCorrecao`).
  *
  * `kAvalia` embrulha a conferência do brinquedo: pede a previsão antes de tudo; com o brinquedo
  * certo, pede o porquê (marca `porque`, mais `previsao-certa` ou `previsao-diferente`); o porquê
- * certo passa; o errado devolve a fala dele (marcas `porque` e `porque-<i>`).
+ * certo passa; o errado devolve a fala dele (marcas `porque` e `porque-<i>`). Com `revisao`, depois
+ * do brinquedo certo pede a linha errada (marca `revisao`); uma linha certa devolve a fala dela
+ * (`revisao-linha-<i>`); a linha errada pede a correção (`revisao-corrigir`); a correção errada
+ * devolve o porquê dela (`revisao-correcao-<i>`); a certa passa. A comparação da previsão
+ * (`previsao-certa`/`previsao-diferente`) vai junto em todas essas marcas.
  */
 
 /** O plano curto (2 a 4 passos de até 30 letras). */
@@ -51,22 +61,53 @@ export const kprevisaoCerta = xint(0, 2)
 /** Na jogada: o que a criança previu, ou ainda nada. */
 export const kprevisaoEscolha = xint(0, 2).nullable()
 
+/**
+ * A revisão do Arquiteto (pública): a solução de um colega em 3 ou 4 linhas, uma delas com um
+ * passo errado, e os 3 cartões de correção. `pedido` é a fala que abre a revisão.
+ */
+export const krevisao = z
+  .strictObject({
+    titulo: z.string().trim().min(1).max(80),
+    pedido: z.string().trim().min(1).max(140).optional(),
+    linhas: z.array(z.string().trim().min(1).max(120)).min(3).max(4).refine(xunique).readonly(),
+    pergunta: z.string().trim().min(1).max(140),
+    itens: z.array(z.string().trim().min(1).max(140)).length(3).refine(xunique).readonly(),
+  })
+  .readonly()
+/** Na solução (privada): a linha errada, a fala de cada linha, a correção certa e a de cada cartão. */
+export const krevisaoSolucao = z
+  .strictObject({
+    errada: xint(0, 3),
+    /** A fala de cada linha: a das certas diz por que estão certas; a da errada pode ser vazia. */
+    falasLinhas: z.array(z.string().trim().max(300)).min(3).max(4).readonly(),
+    certo: xint(0, 2),
+    /** A fala de cada correção: a do certo é a comemoração; a dos outros, o porquê de não ser. */
+    falas: z.array(z.string().trim().min(1).max(300)).length(3).readonly(),
+  })
+  .readonly()
+/** A fala que abre a revisão quando a config não traz `pedido`. */
+export const K_REVISAO_PEDIDO = 'Agora revise a solução de um colega: toque na linha com o erro.'
+
 /** Os campos do kit que toda config de aula pode ter. Espalhe no `strictObject` da mecânica. */
 export const KIT_CONFIG = {
   plano: kplano.optional(),
   tema: ktema.optional(),
   previsao: kprevisao.optional(),
   porque: xporque.optional(),
+  revisao: krevisao.optional(),
 } as const
 /** Os campos do kit na solução. */
 export const KIT_SOLUCAO = {
   previsao: kprevisaoCerta.optional(),
   porque: xporqueSolucao.optional(),
+  revisao: krevisaoSolucao.optional(),
 } as const
 /** Os campos do kit na jogada. */
 export const KIT_JOGADA = {
   previsao: kprevisaoEscolha.optional(),
   porque: xporqueEscolha.optional(),
+  revisaoLinha: xint(0, 3).nullable().optional(),
+  revisaoCorrecao: xint(0, 2).nullable().optional(),
 } as const
 
 export type KitConfig = Readonly<{
@@ -74,20 +115,25 @@ export type KitConfig = Readonly<{
   tema?: string
   previsao?: z.infer<typeof kprevisao>
   porque?: z.infer<typeof xporque>
+  revisao?: z.infer<typeof krevisao>
 }>
 export type KitSolucao = Readonly<{
   previsao?: number
   porque?: z.infer<typeof xporqueSolucao>
+  revisao?: z.infer<typeof krevisaoSolucao>
 }>
 export type KitJogada = Readonly<{
   previsao?: number | null
   porque?: number | null
+  revisaoLinha?: number | null
+  revisaoCorrecao?: number | null
 }>
 
 /** A jogada inicial do kit (espalhe na `initialPlay` da mecânica). */
 export const kitJogadaInicial = (config: KitConfig): KitJogada => ({
   ...(config.previsao ? { previsao: null } : {}),
   ...(config.porque ? { porque: null } : {}),
+  ...(config.revisao ? { revisaoLinha: null, revisaoCorrecao: null } : {}),
 })
 
 /** Erros editoriais do kit, entre a config e a solução (use no `solutionIssue`). */
@@ -99,7 +145,19 @@ export function kitIssue(config: KitConfig, solution: KitSolucao): string | null
   if (config.previsao && solution.previsao !== undefined) {
     if (solution.previsao >= config.previsao.opcoes.length)
       return 'A previsão certa é uma das opções.'
-    if (!config.porque) return 'Quem prevê também explica: a previsão vem com o porquê.'
+    if (!config.porque && !config.revisao)
+      return 'Quem prevê também explica: a previsão vem com o porquê ou com a revisão.'
+  }
+  if (Boolean(config.revisao) !== Boolean(solution.revisao))
+    return 'A revisão precisa estar na config e na solução.'
+  if (config.revisao && solution.revisao) {
+    if (config.porque) return 'Uma aula tem o porquê ou a revisão, não os dois.'
+    if (solution.revisao.errada >= config.revisao.linhas.length)
+      return 'A linha errada é uma das linhas da revisão.'
+    if (solution.revisao.falasLinhas.length !== config.revisao.linhas.length)
+      return 'A revisão precisa de uma fala por linha.'
+    if (solution.revisao.falasLinhas.some((f, i) => i !== solution.revisao?.errada && !f))
+      return 'Cada linha certa precisa da fala que diz por que está certa.'
   }
   return null
 }
@@ -110,12 +168,28 @@ export function kitPlayIssue(config: KitConfig, play: KitJogada): string | null 
   if (config.previsao && play.previsao != null && play.previsao >= config.previsao.opcoes.length)
     return 'Previsão fora das opções.'
   if (!config.porque && play.porque != null) return 'Esta aula não tem porquê.'
+  if (!config.revisao && (play.revisaoLinha != null || play.revisaoCorrecao != null))
+    return 'Esta aula não tem revisão.'
+  if (
+    config.revisao &&
+    play.revisaoLinha != null &&
+    play.revisaoLinha >= config.revisao.linhas.length
+  )
+    return 'Linha fora da revisão.'
   return null
 }
 
-/** A criança acabou de tocar num cartão do “Por quê?”: decide na hora. */
+/** A criança acabou de tocar numa linha ou num cartão de correção da revisão: decide na hora. */
+export const kEscolheuRevisao = (before: KitJogada, after: KitJogada) =>
+  (after.revisaoLinha != null && after.revisaoLinha !== before.revisaoLinha) ||
+  (after.revisaoCorrecao != null && after.revisaoCorrecao !== before.revisaoCorrecao)
+
+/**
+ * A criança acabou de tocar num cartão do “Por quê?” (ou numa linha ou correção da revisão):
+ * decide na hora. Sem revisão na jogada, é só o porquê, como antes.
+ */
 export const kEscolheuPorque = (before: KitJogada, after: KitJogada) =>
-  after.porque != null && after.porque !== before.porque
+  (after.porque != null && after.porque !== before.porque) || kEscolheuRevisao(before, after)
 
 /** A marca que compara a previsão com o que aconteceu (para o “Por quê?”). */
 export function kMarcaPrevisao(
@@ -139,11 +213,54 @@ export function kAvalia(
 ): FaiscaGameEvaluation {
   if (config.previsao && play.previsao == null)
     return xnotYet(config.previsao.pergunta, 'Falta a previsão.', ['previsao'])
-  if (jogo.result !== 'passed' || !config.porque) return jogo
+  if (jogo.result !== 'passed') return jogo
+  if (config.revisao && solution.revisao) return kAvaliaRevisao(config, solution, play, jogo)
+  if (!config.porque) return jogo
   const avaliado = xporqueAvalia(config, solution, play.porque, jogo)
   if (avaliado.result === 'passed') return avaliado
   const marca = kMarcaPrevisao(config, solution, play)
   return marca ? { ...avaliado, marks: [...(avaliado.marks ?? []), marca] } : avaliado
+}
+
+/** A revisão, depois do brinquedo certo (veja `kAvalia`). */
+function kAvaliaRevisao(
+  config: KitConfig,
+  solution: KitSolucao,
+  play: KitJogada,
+  jogo: FaiscaGameEvaluation,
+): FaiscaGameEvaluation {
+  const revisao = config.revisao
+  const resposta = solution.revisao
+  if (!revisao || !resposta) return jogo
+  const marca = kMarcaPrevisao(config, solution, play)
+  const comMarca = (marks: string[]) => (marca ? [...marks, marca] : marks)
+  const linha = play.revisaoLinha
+  if (linha == null)
+    return xnotYet(
+      revisao.pedido ?? K_REVISAO_PEDIDO,
+      'Acertou o brinquedo; falta revisar.',
+      comMarca(['revisao']),
+    )
+  if (linha !== resposta.errada)
+    return xnotYet(
+      resposta.falasLinhas[linha] || 'Esta linha está certa. Procure a que tem o erro.',
+      `Linha ${linha + 1}.`,
+      comMarca(['revisao', `revisao-linha-${linha}`]),
+    )
+  const correcao = play.revisaoCorrecao
+  if (correcao == null)
+    return xnotYet(
+      revisao.pergunta,
+      `Achou a linha ${linha + 1}; falta a correção.`,
+      comMarca(['revisao', 'revisao-corrigir']),
+    )
+  if (correcao === resposta.certo)
+    return xok(resposta.falas[correcao] ?? jogo.feedback, `Correção ${correcao + 1}.`)
+  return xnotYet(
+    resposta.falas[correcao] ?? 'Essa correção não resolve.',
+    `Correção ${correcao + 1}.`,
+    comMarca(['revisao', 'revisao-corrigir', `revisao-correcao-${correcao}`]),
+  )
 }
 
 // ── O registro parcial: lacunas preenchidas pelo teclado de toque ──────────────────────────────

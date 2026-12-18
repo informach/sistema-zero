@@ -29,6 +29,218 @@
       "plannedVideo": "Título: Padrões de diferenças\n\nFala integral e direção visual no roteiro 03-padroes.roteiro.md, Parte 6."
     },
     {
+      "key": "faca-voce",
+      "content": {
+        "kind": "interactive",
+        "title": "Faça você",
+        "instructions": "Agora é a sua vez: faça como no vídeo e depois um caso novo.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "No vídeo: use o resto da posição na divisão por três. Na posição 23 fica o círculo.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Estrela, círculo, quadrado... Qual fica na posição 23? Primeiro toque no bloco que se repete.",
+                "hints": [
+                  "Pule de bloco em bloco sem passar do 23. Depois veja quantas posições sobram."
+                ],
+                "config": {
+                  "mechanic": "aula_con_ciclo",
+                  "momento": 1,
+                  "bloco": [
+                    "estrela",
+                    "circulo",
+                    "quadrado"
+                  ],
+                  "mostra": 9,
+                  "posicao": 23,
+                  "marcado": false,
+                  "lacunas": [
+                    1
+                  ],
+                  "plano": [
+                    "Achar o bloco",
+                    "Pular blocos",
+                    "Ver a sobra"
+                  ],
+                  "tema": "#0b7a3e",
+                  "previsao": {
+                    "pergunta": "A posição 23 cai no começo, no meio ou no fim de um bloco?",
+                    "opcoes": [
+                      "Começo",
+                      "Meio",
+                      "Fim"
+                    ]
+                  },
+                  "revisao": {
+                    "titulo": "A solução de um colega para a posição 23",
+                    "linhas": [
+                      "O bloco é estrela, círculo, quadrado: 3 símbolos.",
+                      "7 blocos de 3 chegam ao 21. De 21 a 23 sobram 2.",
+                      "Conto o 21 como estrela, então o 23 é quadrado.",
+                      "Resposta: quadrado."
+                    ],
+                    "pergunta": "O que está errado na linha 3?",
+                    "itens": [
+                      "Devia contar 2 depois do 23: 24 e 25.",
+                      "O 21 fecha o 7º bloco: é quadrado. O 22 é estrela e o 23, círculo.",
+                      "Desenhar até o 9 e ver o símbolo que mais aparece."
+                    ]
+                  }
+                },
+                "solution": {
+                  "mechanic": "aula_con_ciclo",
+                  "figura": "circulo",
+                  "registro": [
+                    {
+                      "certo": 2,
+                      "erros": [
+                        {
+                          "valor": 3,
+                          "fala": "Com 3 fecha outro bloco: chegaria ao 24."
+                        }
+                      ],
+                      "outro": "De 21 até 23 faltam quantas?"
+                    }
+                  ],
+                  "realce": [
+                    {
+                      "lacuna": 0,
+                      "valor": 3,
+                      "marca": "outro"
+                    },
+                    {
+                      "lacuna": 0,
+                      "marca": "sobra"
+                    }
+                  ],
+                  "porques": [
+                    {
+                      "figura": "estrela",
+                      "text": "Sobra 2: é o 2º do bloco.",
+                      "marca": "sobra"
+                    },
+                    {
+                      "figura": "quadrado",
+                      "text": "O quadrado fecha o bloco. Sobra 2: é o 2º.",
+                      "marca": "sobra"
+                    }
+                  ],
+                  "explanation": "Isso! 23 = 7 blocos de 3 + 2. Sobra 2: o 2º do bloco é o círculo.",
+                  "previsao": 1,
+                  "revisao": {
+                    "errada": 2,
+                    "falasLinhas": [
+                      "Esta está certa: o bloco que se repete tem 3 símbolos.",
+                      "Esta está certa: 7 × 3 = 21, e de 21 até 23 faltam 2.",
+                      "",
+                      "A resposta vem do erro de antes. Procure onde ele começou."
+                    ],
+                    "certo": 1,
+                    "falas": [
+                      "A pergunta é a posição 23. Passar dela muda a pergunta.",
+                      "Isso! 23 = 7 blocos de 3 + 2. Sobra 2: o 2º do bloco é o círculo.",
+                      "Contar o que mais aparece não diz quem está no 23. O resto por 3 diz."
+                    ]
+                  }
+                }
+              }
+            },
+            {
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "No vídeo: resto zero indica o terceiro símbolo do bloco.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Agora a posição 30. O bloco já está marcado: pule blocos e escolha o símbolo.",
+                "hints": [
+                  "Pule blocos até o 30. Se não sobrar nada, é o último do bloco."
+                ],
+                "config": {
+                  "mechanic": "aula_con_ciclo",
+                  "momento": 2,
+                  "bloco": [
+                    "estrela",
+                    "circulo",
+                    "quadrado"
+                  ],
+                  "mostra": 9,
+                  "posicao": 30,
+                  "marcado": true,
+                  "plano": [
+                    "Achar o bloco",
+                    "Pular blocos",
+                    "Ver a sobra"
+                  ],
+                  "tema": "#0b7a3e",
+                  "previsao": {
+                    "pergunta": "Na posição 30, o resto por 3 vai ser zero?",
+                    "opcoes": [
+                      "Sim",
+                      "Não"
+                    ]
+                  },
+                  "revisao": {
+                    "titulo": "Outra solução, para a posição 30",
+                    "linhas": [
+                      "30 ÷ 3 = 10 blocos, e não sobra nada.",
+                      "Sem sobra, o 30 abre um bloco novo: estrela.",
+                      "Resposta: estrela."
+                    ],
+                    "pergunta": "Como fica a linha 2 certa?",
+                    "itens": [
+                      "Sem sobra, o 30 fica no meio: círculo.",
+                      "A posição 10 é estrela, então a 30 também é.",
+                      "Sem sobra, o 30 fecha o 10º bloco: é o último, o quadrado."
+                    ]
+                  }
+                },
+                "solution": {
+                  "mechanic": "aula_con_ciclo",
+                  "figura": "quadrado",
+                  "porques": [
+                    {
+                      "figura": "estrela",
+                      "text": "Sobra zero: a posição 30 fecha o 10º bloco.",
+                      "marca": "ultimo"
+                    },
+                    {
+                      "figura": "circulo",
+                      "text": "Círculo fica no meio do bloco.",
+                      "marca": "meio"
+                    }
+                  ],
+                  "explanation": "Quadrado! Sobra zero: o 30 fecha o 10º bloco.",
+                  "previsao": 0,
+                  "revisao": {
+                    "errada": 1,
+                    "falasLinhas": [
+                      "Esta está certa: 10 blocos de 3 chegam ao 30, sem sobra.",
+                      "",
+                      "A resposta vem do erro de antes. Procure onde ele começou."
+                    ],
+                    "certo": 2,
+                    "falas": [
+                      "Meio é sobra 2, como no 23. Sobra zero não é o meio.",
+                      "Um caso não prova. E o 10 deixa sobra 1; o 30, sobra 0.",
+                      "Quadrado! Sobra zero: o 30 fecha o 10º bloco."
+                    ]
+                  }
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
       "key": "video-3-conferir",
       "plannedVideo": "Título: Uma escolha sua\n\nFala integral e direção visual no roteiro 03-padroes.roteiro.md, Parte 7."
     }
@@ -39,13 +251,17 @@
       "title": "A ideia que organiza a solução",
       "objective": "Explicar e aplicar do desenho à generalização, conferindo condições e resultado.",
       "intent": "explanation",
-      "blockKeys": ["video-3-ideia"],
+      "blockKeys": [
+        "video-3-ideia"
+      ],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
       "completion": {
         "version": 1,
-        "blockIds": ["video-3-ideia"]
+        "blockIds": [
+          "video-3-ideia"
+        ]
       }
     },
     {
@@ -53,13 +269,17 @@
       "title": "Descobrir e verificar uma regra",
       "objective": "Explicar e aplicar do desenho à generalização, conferindo condições e resultado.",
       "intent": "explanation",
-      "blockKeys": ["video-3-ideia-1"],
+      "blockKeys": [
+        "video-3-ideia-1"
+      ],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
       "completion": {
         "version": 1,
-        "blockIds": ["video-3-ideia-1"]
+        "blockIds": [
+          "video-3-ideia-1"
+        ]
       }
     },
     {
@@ -67,13 +287,17 @@
       "title": "Do desenho à generalização",
       "objective": "Explicar e aplicar do desenho à generalização, conferindo condições e resultado.",
       "intent": "explanation",
-      "blockKeys": ["video-3-ideia-2"],
+      "blockKeys": [
+        "video-3-ideia-2"
+      ],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
       "completion": {
         "version": 1,
-        "blockIds": ["video-3-ideia-2"]
+        "blockIds": [
+          "video-3-ideia-2"
+        ]
       }
     },
     {
@@ -81,13 +305,17 @@
       "title": "Da repetição à regra",
       "objective": "Explicar e aplicar do desenho à generalização, conferindo condições e resultado.",
       "intent": "explanation",
-      "blockKeys": ["video-3-ideia-3"],
+      "blockKeys": [
+        "video-3-ideia-3"
+      ],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
       "completion": {
         "version": 1,
-        "blockIds": ["video-3-ideia-3"]
+        "blockIds": [
+          "video-3-ideia-3"
+        ]
       }
     },
     {
@@ -95,13 +323,17 @@
       "title": "Posição e termo",
       "objective": "Explicar e aplicar do desenho à generalização, conferindo condições e resultado.",
       "intent": "explanation",
-      "blockKeys": ["video-3-ideia-4"],
+      "blockKeys": [
+        "video-3-ideia-4"
+      ],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
       "completion": {
         "version": 1,
-        "blockIds": ["video-3-ideia-4"]
+        "blockIds": [
+          "video-3-ideia-4"
+        ]
       }
     },
     {
@@ -109,13 +341,35 @@
       "title": "Padrões de diferenças",
       "objective": "Explicar e aplicar do desenho à generalização, conferindo condições e resultado.",
       "intent": "explanation",
-      "blockKeys": ["video-3-ideia-5"],
+      "blockKeys": [
+        "video-3-ideia-5"
+      ],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
       "completion": {
         "version": 1,
-        "blockIds": ["video-3-ideia-5"]
+        "blockIds": [
+          "video-3-ideia-5"
+        ]
+      }
+    },
+    {
+      "key": "faca-voce",
+      "title": "Faça você",
+      "objective": "Explicar e aplicar do desenho à generalização, conferindo condições e resultado.",
+      "intent": "application",
+      "blockKeys": [
+        "faca-voce"
+      ],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": [
+          "faca-voce"
+        ]
       }
     },
     {
@@ -123,13 +377,17 @@
       "title": "Uma escolha sua",
       "objective": "Explicar e aplicar do desenho à generalização, conferindo condições e resultado.",
       "intent": "explanation",
-      "blockKeys": ["video-3-conferir"],
+      "blockKeys": [
+        "video-3-conferir"
+      ],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
       "completion": {
         "version": 1,
-        "blockIds": ["video-3-conferir"]
+        "blockIds": [
+          "video-3-conferir"
+        ]
       }
     }
   ]

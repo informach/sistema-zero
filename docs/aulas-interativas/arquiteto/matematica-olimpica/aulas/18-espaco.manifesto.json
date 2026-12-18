@@ -29,45 +29,266 @@
       "plannedVideo": "Título: Coordenadas e decisões no espaço\n\nFala integral e direção visual no roteiro 18-espaco.roteiro.md, Parte 6."
     },
     {
-      "key": "video-18-conferir",
-      "plannedVideo": "Título: Uma escolha sua\n\nFala integral e direção visual no roteiro 18-espaco.roteiro.md, Parte 7."
+      "key": "faca-voce",
+      "content": {
+        "kind": "interactive",
+        "title": "Faça você",
+        "instructions": "Agora é a sua vez: faça como no vídeo e depois um caso novo.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "No vídeo: a pirâmide tem base 30 e altura 2. V = 30 × 2 ÷ 3 = 20.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Monte o prisma de base 30 e altura 2, uma camada por vez.",
+                "hints": [
+                  "Monte o prisma camada por camada. Depois despeje a pirâmide até encher."
+                ],
+                "config": {
+                  "mechanic": "aula_inv_piramide",
+                  "momento": 1,
+                  "largura": 6,
+                  "profundidade": 5,
+                  "altura": 2,
+                  "lacunas": [
+                    {
+                      "caixas": 2,
+                      "max": 2
+                    },
+                    {
+                      "caixas": 2,
+                      "max": 2
+                    }
+                  ],
+                  "plano": [
+                    "O prisma",
+                    "Encher com a pirâmide",
+                    "O volume"
+                  ],
+                  "tema": "#a51957",
+                  "previsao": {
+                    "pergunta": "A pirâmide cabe quantas vezes no prisma de mesma base e altura?",
+                    "opcoes": [
+                      "2 vezes",
+                      "3 vezes",
+                      "4 vezes"
+                    ]
+                  },
+                  "revisao": {
+                    "titulo": "Um colega resolveu: base 30 e altura 2",
+                    "linhas": [
+                      "A base tem área 30 e a altura é 2.",
+                      "A pirâmide é metade do prisma, como o triângulo.",
+                      "O prisma tem 30 × 2 = 60; a metade é 60 ÷ 2.",
+                      "Resposta: 30."
+                    ],
+                    "pergunta": "Como fica a linha 2 certa?",
+                    "itens": [
+                      "Três pirâmides iguais enchem o prisma: a pirâmide é um terço.",
+                      "A pirâmide é a metade: ela parece meio bloco.",
+                      "A pirâmide é o prisma menos 3: 60 − 3."
+                    ]
+                  }
+                },
+                "solution": {
+                  "mechanic": "aula_inv_piramide",
+                  "registro": [
+                    {
+                      "certo": 60,
+                      "erros": [
+                        {
+                          "valor": 32,
+                          "fala": "30 + 2 soma. São 2 camadas de 30: 30 × 2."
+                        },
+                        {
+                          "valor": 30,
+                          "fala": "30 é uma camada só. O prisma tem 2 camadas."
+                        }
+                      ],
+                      "outro": "Conte: são 2 camadas de 30 cubinhos."
+                    },
+                    {
+                      "certo": 20,
+                      "erros": [
+                        {
+                          "valor": 30,
+                          "fala": "30 é a área da base."
+                        },
+                        {
+                          "valor": 60,
+                          "fala": "60 é o prisma todo. A pirâmide enche um terço."
+                        },
+                        {
+                          "valor": 57,
+                          "fala": "60 − 3 tira 3. A pirâmide é um terço: divida 60 em 3."
+                        }
+                      ],
+                      "outro": "Três pirâmides fazem 60. Divida 60 em 3 partes iguais."
+                    }
+                  ],
+                  "realce": [
+                    {
+                      "lacuna": 0,
+                      "marca": "prisma"
+                    },
+                    {
+                      "lacuna": 1,
+                      "valor": 30,
+                      "marca": "base"
+                    },
+                    {
+                      "lacuna": 1,
+                      "marca": "prisma"
+                    }
+                  ],
+                  "explanation": "Isso! O prisma tem 60, e a pirâmide enche um terço: 20.",
+                  "previsao": 1,
+                  "revisao": {
+                    "errada": 1,
+                    "falasLinhas": [
+                      "Esta está certa: são os dados do problema.",
+                      "",
+                      "O prisma de 60 está certo. O ÷ 2 vem do erro de antes: procure onde começou.",
+                      "A resposta vem do erro de antes. Procure onde ele começou."
+                    ],
+                    "certo": 0,
+                    "falas": [
+                      "Isso! O prisma tem 60, e a pirâmide enche um terço: 20.",
+                      "Parecer não prova. No brinquedo, foram 3 pirâmides para encher o prisma.",
+                      "60 − 3 tira só 3. Foram 3 pirâmides iguais para encher o prisma."
+                    ]
+                  }
+                }
+              }
+            },
+            {
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "No vídeo: o volume da pirâmide é a base vezes a altura, dividido por 3.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Agora a base é 8 × 6 = 48, e a altura é 2. Monte o prisma.",
+                "hints": [
+                  "Primeiro o prisma inteiro. A pirâmide enche que parte dele?"
+                ],
+                "config": {
+                  "mechanic": "aula_inv_piramide",
+                  "momento": 2,
+                  "largura": 8,
+                  "profundidade": 6,
+                  "altura": 2,
+                  "lacunas": [
+                    {
+                      "caixas": 2,
+                      "max": 2
+                    }
+                  ],
+                  "plano": [
+                    "O prisma",
+                    "Encher",
+                    "O volume"
+                  ],
+                  "tema": "#a51957",
+                  "previsao": {
+                    "pergunta": "Base maior (48), mesma altura. O volume passa de 20?",
+                    "opcoes": [
+                      "Passa",
+                      "Não passa"
+                    ]
+                  },
+                  "revisao": {
+                    "titulo": "Outra solução, para base 48 e altura 2",
+                    "linhas": [
+                      "A base tem área 48 e a altura é 2.",
+                      "A pirâmide é um terço do prisma de mesma base e altura.",
+                      "Um terço da base: 48 ÷ 3 = 16.",
+                      "Resposta: 16."
+                    ],
+                    "pergunta": "Como fica a linha 3 certa?",
+                    "itens": [
+                      "Um terço da base, e depois mais 2: 16 + 2 = 18.",
+                      "A metade do prisma: 96 ÷ 2 = 48.",
+                      "Um terço do prisma: 48 × 2 = 96, e 96 ÷ 3 = 32."
+                    ]
+                  }
+                },
+                "solution": {
+                  "mechanic": "aula_inv_piramide",
+                  "registro": [
+                    {
+                      "certo": 32,
+                      "erros": [
+                        {
+                          "valor": 96,
+                          "fala": "96 é o prisma inteiro."
+                        },
+                        {
+                          "valor": 48,
+                          "fala": "48 é a área da base."
+                        },
+                        {
+                          "valor": 16,
+                          "fala": "Um terço de 96, e não de 48."
+                        }
+                      ],
+                      "outro": "O prisma tem 2 camadas de 48. A pirâmide enche um terço dele."
+                    }
+                  ],
+                  "realce": [
+                    {
+                      "lacuna": 0,
+                      "valor": 96,
+                      "marca": "prisma"
+                    },
+                    {
+                      "lacuna": 0,
+                      "valor": 48,
+                      "marca": "base"
+                    },
+                    {
+                      "lacuna": 0,
+                      "valor": 16,
+                      "marca": "base"
+                    },
+                    {
+                      "lacuna": 0,
+                      "marca": "prisma"
+                    }
+                  ],
+                  "explanation": "A pirâmide tem 32: um terço do prisma de 96.",
+                  "previsao": 0,
+                  "revisao": {
+                    "errada": 2,
+                    "falasLinhas": [
+                      "Esta está certa: são os dados do problema.",
+                      "Esta está certa: 3 pirâmides enchem o prisma.",
+                      "",
+                      "A resposta vem do erro de antes. Procure onde ele começou."
+                    ],
+                    "certo": 2,
+                    "falas": [
+                      "Somar 2 não é usar a altura. O prisma tem 2 camadas de 48: 48 × 2.",
+                      "Metade não: foram 3 pirâmides para encher o prisma, e não 2.",
+                      "A pirâmide tem 32: um terço do prisma de 96."
+                    ]
+                  }
+                }
+              }
+            }
+          ]
+        }
+      }
     },
     {
-      "key": "verificacao",
-      "content": {
-        "kind": "quiz",
-        "passingScore": 100,
-        "questions": [
-          {
-            "id": "q1",
-            "prompt": "Uma pirâmide tem área da base 48 e altura 2. Qual é seu volume?",
-            "choices": [
-              {
-                "id": "a",
-                "label": "35.0"
-              },
-              {
-                "id": "b",
-                "label": "36.0"
-              },
-              {
-                "id": "c",
-                "label": "32.0"
-              },
-              {
-                "id": "d",
-                "label": "33.0"
-              },
-              {
-                "id": "e",
-                "label": "34.0"
-              }
-            ],
-            "correctChoiceIds": ["c"],
-            "explanation": "V=Ab×h/3=48×2/3=32."
-          }
-        ]
-      }
+      "key": "video-18-conferir",
+      "plannedVideo": "Título: Uma escolha sua\n\nFala integral e direção visual no roteiro 18-espaco.roteiro.md, Parte 7."
     }
   ],
   "sections": [
@@ -76,13 +297,17 @@
       "title": "A ideia que organiza a solução",
       "objective": "Explicar e aplicar construções, vistas, planificações e volume, conferindo condições e resultado.",
       "intent": "explanation",
-      "blockKeys": ["video-18-ideia"],
+      "blockKeys": [
+        "video-18-ideia"
+      ],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
       "completion": {
         "version": 1,
-        "blockIds": ["video-18-ideia"]
+        "blockIds": [
+          "video-18-ideia"
+        ]
       }
     },
     {
@@ -90,13 +315,17 @@
       "title": "Vértices, arestas e faces",
       "objective": "Explicar e aplicar construções, vistas, planificações e volume, conferindo condições e resultado.",
       "intent": "explanation",
-      "blockKeys": ["video-18-ideia-1"],
+      "blockKeys": [
+        "video-18-ideia-1"
+      ],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
       "completion": {
         "version": 1,
-        "blockIds": ["video-18-ideia-1"]
+        "blockIds": [
+          "video-18-ideia-1"
+        ]
       }
     },
     {
@@ -104,13 +333,17 @@
       "title": "Planificações e áreas",
       "objective": "Explicar e aplicar construções, vistas, planificações e volume, conferindo condições e resultado.",
       "intent": "explanation",
-      "blockKeys": ["video-18-ideia-2"],
+      "blockKeys": [
+        "video-18-ideia-2"
+      ],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
       "completion": {
         "version": 1,
-        "blockIds": ["video-18-ideia-2"]
+        "blockIds": [
+          "video-18-ideia-2"
+        ]
       }
     },
     {
@@ -118,13 +351,17 @@
       "title": "Volumes",
       "objective": "Explicar e aplicar construções, vistas, planificações e volume, conferindo condições e resultado.",
       "intent": "explanation",
-      "blockKeys": ["video-18-ideia-3"],
+      "blockKeys": [
+        "video-18-ideia-3"
+      ],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
       "completion": {
         "version": 1,
-        "blockIds": ["video-18-ideia-3"]
+        "blockIds": [
+          "video-18-ideia-3"
+        ]
       }
     },
     {
@@ -132,13 +369,17 @@
       "title": "Seções e sombras",
       "objective": "Explicar e aplicar construções, vistas, planificações e volume, conferindo condições e resultado.",
       "intent": "explanation",
-      "blockKeys": ["video-18-ideia-4"],
+      "blockKeys": [
+        "video-18-ideia-4"
+      ],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
       "completion": {
         "version": 1,
-        "blockIds": ["video-18-ideia-4"]
+        "blockIds": [
+          "video-18-ideia-4"
+        ]
       }
     },
     {
@@ -146,13 +387,35 @@
       "title": "Coordenadas e decisões no espaço",
       "objective": "Explicar e aplicar construções, vistas, planificações e volume, conferindo condições e resultado.",
       "intent": "explanation",
-      "blockKeys": ["video-18-ideia-5"],
+      "blockKeys": [
+        "video-18-ideia-5"
+      ],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
       "completion": {
         "version": 1,
-        "blockIds": ["video-18-ideia-5"]
+        "blockIds": [
+          "video-18-ideia-5"
+        ]
+      }
+    },
+    {
+      "key": "faca-voce",
+      "title": "Faça você",
+      "objective": "Explicar e aplicar construções, vistas, planificações e volume, conferindo condições e resultado.",
+      "intent": "application",
+      "blockKeys": [
+        "faca-voce"
+      ],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": [
+          "faca-voce"
+        ]
       }
     },
     {
@@ -160,28 +423,21 @@
       "title": "Uma escolha sua",
       "objective": "Explicar e aplicar construções, vistas, planificações e volume, conferindo condições e resultado.",
       "intent": "explanation",
-      "blockKeys": ["video-18-conferir"],
+      "blockKeys": [
+        "video-18-conferir"
+      ],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
       "completion": {
         "version": 1,
-        "blockIds": ["video-18-conferir"]
-      }
-    },
-    {
-      "key": "revisao",
-      "title": "Uma resposta para conferir",
-      "objective": "Aplicar a ideia num caso novo.",
-      "intent": "explanation",
-      "blockKeys": ["verificacao"],
-      "workspaceKey": null,
-      "externalTool": null,
-      "pendingMedia": [],
-      "completion": {
-        "version": 1,
-        "blockIds": []
+        "blockIds": [
+          "video-18-conferir"
+        ]
       }
     }
+  ],
+  "retireBlockKeys": [
+    "verificacao"
   ]
 }

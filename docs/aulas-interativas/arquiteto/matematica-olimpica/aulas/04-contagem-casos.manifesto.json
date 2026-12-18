@@ -29,45 +29,247 @@
       "plannedVideo": "Título: Contagem para argumentar\n\nFala integral e direção visual no roteiro 04-contagem-casos.roteiro.md, Parte 6."
     },
     {
-      "key": "video-4-conferir",
-      "plannedVideo": "Título: Uma escolha sua\n\nFala integral e direção visual no roteiro 04-contagem-casos.roteiro.md, Parte 7."
+      "key": "faca-voce",
+      "content": {
+        "kind": "interactive",
+        "title": "Faça você",
+        "instructions": "Agora é a sua vez: faça como no vídeo e depois um caso novo.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "No vídeo: 2 símbolos e 5 molduras. Conte todos os pares e tire o proibido.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Toque num símbolo para testar cada moldura. A casa do cadeado é proibida.",
+                "hints": [
+                  "Toque num símbolo: ele testa cada moldura. Depois troque o símbolo."
+                ],
+                "config": {
+                  "mechanic": "aula_con_tabela",
+                  "momento": 1,
+                  "simbolos": [
+                    "estrela",
+                    "lua"
+                  ],
+                  "molduras": [
+                    "circulo",
+                    "quadrado",
+                    "triangulo",
+                    "losango",
+                    "hexagono"
+                  ],
+                  "proibido": [
+                    1,
+                    2
+                  ],
+                  "contas": [
+                    "todos",
+                    "podem"
+                  ],
+                  "registro": [
+                    2,
+                    2
+                  ],
+                  "plano": [
+                    "Todos os pares",
+                    "Tirar o proibido",
+                    "Contar"
+                  ],
+                  "tema": "#0b7a3e",
+                  "previsao": {
+                    "pergunta": "2 símbolos e 5 molduras: há mais de 7 pares?",
+                    "opcoes": [
+                      "Mais de 7",
+                      "Até 7"
+                    ]
+                  },
+                  "revisao": {
+                    "titulo": "Uma solução para 2 símbolos e 5 molduras",
+                    "linhas": [
+                      "Cada símbolo pode ir com 5 molduras.",
+                      "São 2 símbolos: 2 × 5 = 10 pares.",
+                      "Um par é proibido.",
+                      "Tiro 1 de cada símbolo: 10 − 2 = 8."
+                    ],
+                    "pergunta": "Como fica a linha 4 certa?",
+                    "itens": [
+                      "2 + 5 = 7 pares.",
+                      "Só um par é proibido: 10 − 1 = 9.",
+                      "Fica 10: o proibido também é um par."
+                    ]
+                  }
+                },
+                "solution": {
+                  "mechanic": "aula_con_tabela",
+                  "lacunas": [
+                    {
+                      "certo": 10,
+                      "erros": [
+                        {
+                          "valor": 7,
+                          "fala": "2 mais 5 conta as peças, não os pares. Cada linha tem 5 casas."
+                        },
+                        {
+                          "valor": 9,
+                          "fala": "9 deixa o proibido de fora. Aqui conte todas as casas, até a do cadeado."
+                        }
+                      ],
+                      "outro": "Conte as casas: 2 linhas de 5."
+                    },
+                    {
+                      "certo": 9,
+                      "erros": [
+                        {
+                          "valor": 10,
+                          "fala": "10 conta o proibido também. Tire ele."
+                        },
+                        {
+                          "valor": 8,
+                          "fala": "Só um par é proibido. Tire só ele."
+                        }
+                      ],
+                      "outro": "Confira: 10 menos o par proibido."
+                    }
+                  ],
+                  "proximos": [
+                    "Isso, 10 pares ao todo. Agora tire o proibido: 10 − 1."
+                  ],
+                  "explanation": "Isso! 10 pares ao todo, menos 1 proibido: 9.",
+                  "previsao": 0,
+                  "revisao": {
+                    "errada": 3,
+                    "falasLinhas": [
+                      "Esta está certa: cada linha da tabela tem 5 casas.",
+                      "Esta está certa: 2 linhas de 5 casas dão 10 pares.",
+                      "Esta está certa: só a casa do cadeado é proibida.",
+                      ""
+                    ],
+                    "certo": 1,
+                    "falas": [
+                      "Somar conta as peças. Os pares são símbolo com moldura: 2 × 5.",
+                      "Isso! 10 pares ao todo, menos 1 proibido: 9.",
+                      "O proibido não pode ser feito. Ele sai da conta."
+                    ]
+                  }
+                }
+              }
+            },
+            {
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "No vídeo: conte todos os pares e retire só o proibido.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Agora 4 símbolos e 4 molduras. Um par é proibido. Faça a tabela.",
+                "hints": [
+                  "Conte a tabela toda e tire só o proibido."
+                ],
+                "config": {
+                  "mechanic": "aula_con_tabela",
+                  "momento": 2,
+                  "simbolos": [
+                    "estrela",
+                    "lua",
+                    "coracao",
+                    "gota"
+                  ],
+                  "molduras": [
+                    "circulo",
+                    "quadrado",
+                    "triangulo",
+                    "losango"
+                  ],
+                  "proibido": [
+                    2,
+                    1
+                  ],
+                  "contas": [
+                    "podem"
+                  ],
+                  "registro": [
+                    2
+                  ],
+                  "plano": [
+                    "Todos os pares",
+                    "Tirar o proibido",
+                    "Contar"
+                  ],
+                  "tema": "#0b7a3e",
+                  "previsao": {
+                    "pergunta": "4 símbolos, 4 molduras, 1 proibido. Passa de 12?",
+                    "opcoes": [
+                      "Passa",
+                      "Não passa"
+                    ]
+                  },
+                  "revisao": {
+                    "titulo": "Outra solução, para 4 símbolos e 4 molduras",
+                    "linhas": [
+                      "4 símbolos com 4 molduras: 4 × 4 = 16 pares.",
+                      "O par proibido é o coração no quadrado.",
+                      "Tiro os pares com coração e com quadrado: 16 − 7.",
+                      "Resposta: 9 pares."
+                    ],
+                    "pergunta": "O que está errado na linha 3?",
+                    "itens": [
+                      "Só sai o par coração no quadrado: 16 − 1 = 15.",
+                      "Devia tirar só os 4 com coração: 16 − 4 = 12.",
+                      "Devia somar as peças: 4 + 4 = 8 pares."
+                    ]
+                  }
+                },
+                "solution": {
+                  "mechanic": "aula_con_tabela",
+                  "lacunas": [
+                    {
+                      "certo": 15,
+                      "erros": [
+                        {
+                          "valor": 16,
+                          "fala": "16 é a tabela toda. Um par é proibido."
+                        },
+                        {
+                          "valor": 8,
+                          "fala": "4 mais 4 conta as peças, não os pares."
+                        }
+                      ],
+                      "outro": "Conte os pares de cada linha e some."
+                    }
+                  ],
+                  "explanation": "Isso! 16 pares na tabela, menos o proibido: 15.",
+                  "previsao": 0,
+                  "revisao": {
+                    "errada": 2,
+                    "falasLinhas": [
+                      "Esta está certa: a tabela 4 por 4 tem 16 casas.",
+                      "Esta está certa: é a casa do cadeado.",
+                      "",
+                      "A resposta vem do erro de antes. Procure onde ele começou."
+                    ],
+                    "certo": 0,
+                    "falas": [
+                      "Isso! 16 pares na tabela, menos o proibido: 15.",
+                      "O coração em outra moldura é permitido. Só um par é proibido.",
+                      "Somar conta as peças. Os pares são as 16 casas da tabela."
+                    ]
+                  }
+                }
+              }
+            }
+          ]
+        }
+      }
     },
     {
-      "key": "verificacao",
-      "content": {
-        "kind": "quiz",
-        "passingScore": 100,
-        "questions": [
-          {
-            "id": "q1",
-            "prompt": "Há 4 símbolos e 4 molduras. Exatamente um par é proibido e todos os outros são permitidos. Quantos pares podem ser feitos?",
-            "choices": [
-              {
-                "id": "a",
-                "label": "19.0"
-              },
-              {
-                "id": "b",
-                "label": "15.0"
-              },
-              {
-                "id": "c",
-                "label": "16.0"
-              },
-              {
-                "id": "d",
-                "label": "17.0"
-              },
-              {
-                "id": "e",
-                "label": "18.0"
-              }
-            ],
-            "correctChoiceIds": ["b"],
-            "explanation": "16 pares totais menos um proibido: 15."
-          }
-        ]
-      }
+      "key": "video-4-conferir",
+      "plannedVideo": "Título: Uma escolha sua\n\nFala integral e direção visual no roteiro 04-contagem-casos.roteiro.md, Parte 7."
     }
   ],
   "sections": [
@@ -76,13 +278,17 @@
       "title": "A ideia que organiza a solução",
       "objective": "Explicar e aplicar contagem em etapas e por casos, conferindo condições e resultado.",
       "intent": "explanation",
-      "blockKeys": ["video-4-ideia"],
+      "blockKeys": [
+        "video-4-ideia"
+      ],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
       "completion": {
         "version": 1,
-        "blockIds": ["video-4-ideia"]
+        "blockIds": [
+          "video-4-ideia"
+        ]
       }
     },
     {
@@ -90,13 +296,17 @@
       "title": "Multiplicar possibilidades",
       "objective": "Explicar e aplicar contagem em etapas e por casos, conferindo condições e resultado.",
       "intent": "explanation",
-      "blockKeys": ["video-4-ideia-1"],
+      "blockKeys": [
+        "video-4-ideia-1"
+      ],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
       "completion": {
         "version": 1,
-        "blockIds": ["video-4-ideia-1"]
+        "blockIds": [
+          "video-4-ideia-1"
+        ]
       }
     },
     {
@@ -104,13 +314,17 @@
       "title": "Separar em casos",
       "objective": "Explicar e aplicar contagem em etapas e por casos, conferindo condições e resultado.",
       "intent": "explanation",
-      "blockKeys": ["video-4-ideia-2"],
+      "blockKeys": [
+        "video-4-ideia-2"
+      ],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
       "completion": {
         "version": 1,
-        "blockIds": ["video-4-ideia-2"]
+        "blockIds": [
+          "video-4-ideia-2"
+        ]
       }
     },
     {
@@ -118,13 +332,17 @@
       "title": "Arranjos e ordem",
       "objective": "Explicar e aplicar contagem em etapas e por casos, conferindo condições e resultado.",
       "intent": "explanation",
-      "blockKeys": ["video-4-ideia-3"],
+      "blockKeys": [
+        "video-4-ideia-3"
+      ],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
       "completion": {
         "version": 1,
-        "blockIds": ["video-4-ideia-3"]
+        "blockIds": [
+          "video-4-ideia-3"
+        ]
       }
     },
     {
@@ -132,13 +350,17 @@
       "title": "Escolher sem ordem",
       "objective": "Explicar e aplicar contagem em etapas e por casos, conferindo condições e resultado.",
       "intent": "explanation",
-      "blockKeys": ["video-4-ideia-4"],
+      "blockKeys": [
+        "video-4-ideia-4"
+      ],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
       "completion": {
         "version": 1,
-        "blockIds": ["video-4-ideia-4"]
+        "blockIds": [
+          "video-4-ideia-4"
+        ]
       }
     },
     {
@@ -146,13 +368,35 @@
       "title": "Contagem para argumentar",
       "objective": "Explicar e aplicar contagem em etapas e por casos, conferindo condições e resultado.",
       "intent": "explanation",
-      "blockKeys": ["video-4-ideia-5"],
+      "blockKeys": [
+        "video-4-ideia-5"
+      ],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
       "completion": {
         "version": 1,
-        "blockIds": ["video-4-ideia-5"]
+        "blockIds": [
+          "video-4-ideia-5"
+        ]
+      }
+    },
+    {
+      "key": "faca-voce",
+      "title": "Faça você",
+      "objective": "Explicar e aplicar contagem em etapas e por casos, conferindo condições e resultado.",
+      "intent": "application",
+      "blockKeys": [
+        "faca-voce"
+      ],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": [
+          "faca-voce"
+        ]
       }
     },
     {
@@ -160,28 +404,21 @@
       "title": "Uma escolha sua",
       "objective": "Explicar e aplicar contagem em etapas e por casos, conferindo condições e resultado.",
       "intent": "explanation",
-      "blockKeys": ["video-4-conferir"],
+      "blockKeys": [
+        "video-4-conferir"
+      ],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
       "completion": {
         "version": 1,
-        "blockIds": ["video-4-conferir"]
-      }
-    },
-    {
-      "key": "revisao",
-      "title": "Uma resposta para conferir",
-      "objective": "Aplicar a ideia num caso novo.",
-      "intent": "explanation",
-      "blockKeys": ["verificacao"],
-      "workspaceKey": null,
-      "externalTool": null,
-      "pendingMedia": [],
-      "completion": {
-        "version": 1,
-        "blockIds": []
+        "blockIds": [
+          "video-4-conferir"
+        ]
       }
     }
+  ],
+  "retireBlockKeys": [
+    "verificacao"
   ]
 }

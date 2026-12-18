@@ -130,15 +130,32 @@ type KitConfigTela = Readonly<{
   plano?: readonly string[]
   previsao?: Readonly<{ pergunta: string; opcoes: readonly string[] }>
   porque?: Readonly<{ pergunta: string; itens: readonly string[] }>
+  revisao?: RevisaoTela
 }>
-type KitJogadaTela = Readonly<{ previsao?: number | null; porque?: number | null }>
+type KitJogadaTela = Readonly<{
+  previsao?: number | null
+  porque?: number | null
+  revisaoLinha?: number | null
+  revisaoCorrecao?: number | null
+}>
+/** A revisão do Arquiteto, como a config pública traz. */
+export type RevisaoTela = Readonly<{
+  titulo: string
+  pedido?: string
+  linhas: readonly string[]
+  pergunta: string
+  itens: readonly string[]
+}>
 
 /**
  * O quadro do brinquedo de uma aula do Construtor ou do Inventor. `passo` é o passo do plano em
  * que a criança está (0, 1, …; os anteriores ficam feitos); com `disabled` (passou), todos feitos.
  * No Inventor, a previsão cobre o brinquedo até a escolha (`onPlay` com `previsao`), e o
  * “Por quê?” abre quando o servidor pede (`porque` nas marcas) ou depois da escolha (`onDecide`
- * com `porque`). O brinquedo vai em `children`, nas coordenadas do quadro.
+ * com `porque`). No Arquiteto, no lugar do “Por quê?”, a revisão da solução de um colega abre
+ * quando o servidor pede (`revisao` nas marcas): a criança toca a linha com o erro e depois
+ * escolhe a correção (`onDecide` com `revisaoLinha` / `revisaoCorrecao`). O brinquedo vai em
+ * `children`, nas coordenadas do quadro.
  */
 export function QuadroAula<P extends KitJogadaTela>({
   config,
@@ -166,6 +183,9 @@ export function QuadroAula<P extends KitJogadaTela>({
   const prevista = previsao && play.previsao != null ? previsao.opcoes[play.previsao] : undefined
   const porque = config.porque
   const porqueAberto = Boolean(porque) && !prevendo && (marks.has('porque') || play.porque != null)
+  const revisao = config.revisao
+  const revisaoAberta =
+    Boolean(revisao) && !prevendo && (marks.has('revisao') || play.revisaoLinha != null)
   return (
     <div style={varsTema(tema)}>
       <Quadro largura={AULA_LARGURA} altura={AULA_ALTURA} fundo={tema.board} borda={false}>
@@ -199,6 +219,19 @@ export function QuadroAula<P extends KitJogadaTela>({
             prevista={prevista}
             tema={tema}
             onEscolher={(indice) => decide({ ...play, porque: indice })}
+          />
+        ) : null}
+        {revisaoAberta && revisao ? (
+          <RevisaoAula
+            revisao={revisao}
+            linha={play.revisaoLinha ?? null}
+            correcao={play.revisaoCorrecao ?? null}
+            marks={marks}
+            passou={disabled}
+            prevista={prevista}
+            tema={tema}
+            onLinha={(indice) => decide({ ...play, revisaoLinha: indice, revisaoCorrecao: null })}
+            onCorrecao={(indice) => decide({ ...play, revisaoCorrecao: indice })}
           />
         ) : null}
       </Quadro>
@@ -418,6 +451,237 @@ export function PrevisaoAula({
         <span style={{ ...NUNITO, fontSize: 17, color: '#5b6880' }}>
           Não precisa acertar: depois você confere.
         </span>
+      </section>
+    </div>
+  )
+}
+
+/** A frase que compara a previsão com o que aconteceu (pelas marcas do servidor). */
+function comparaPrevisao(prevista: string | undefined, marks: ReadonlySet<string>) {
+  const certa = marks.has('previsao-certa')
+  const diferente = marks.has('previsao-diferente')
+  if (prevista === undefined || (!certa && !diferente)) return { texto: '', certa }
+  return {
+    texto: certa
+      ? `Sua previsão: ${prevista}. Deu certo!`
+      : `Sua previsão: ${prevista}. Deu diferente: prever também é testar.`,
+    certa,
+  }
+}
+
+/**
+ * A revisão do Arquiteto: à esquerda, a solução de um colega (título e 3 ou 4 linhas tocáveis);
+ * à direita, a comparação com a previsão e, depois de achar a linha com o erro, a pergunta e os
+ * três cartões de correção. Uma linha certa tocada (`revisao-linha-<i>`) treme; a linha com o
+ * erro, achada (`revisao-corrigir` ou passou), fica riscada; a correção errada
+ * (`revisao-correcao-<i>`) treme e fica vermelha; a certa, depois de passar, verde.
+ */
+export function RevisaoAula({
+  revisao,
+  linha,
+  correcao,
+  marks,
+  passou,
+  prevista,
+  tema,
+  onLinha,
+  onCorrecao,
+}: Readonly<{
+  revisao: RevisaoTela
+  linha: number | null
+  correcao: number | null
+  marks: ReadonlySet<string>
+  passou: boolean
+  prevista: string | undefined
+  tema: TemaAula
+  onLinha: (indice: number) => void
+  onCorrecao: (indice: number) => void
+}>) {
+  const comparacao = comparaPrevisao(prevista, marks)
+  const corrigindo = linha != null && (passou || marks.has('revisao-corrigir'))
+  return (
+    <div
+      className="absolute inset-0 grid place-items-center"
+      style={{ background: 'rgba(255,255,255,.86)', zIndex: 50 }}
+    >
+      <section
+        aria-label={revisao.titulo}
+        className="fg-pop flex"
+        style={{ width: 1100, gap: 20, alignItems: 'stretch' }}
+      >
+        <div
+          className="flex flex-col"
+          style={{
+            flex: '1 1 0',
+            minWidth: 0,
+            padding: '20px 24px 24px',
+            gap: 10,
+            borderRadius: 32,
+            background: '#ffffff',
+            boxShadow: `0 0 0 3px ${tema.edge}, 0 10px 0 3px ${tema.edge}`,
+          }}
+        >
+          <span
+            className="flex flex-none items-center self-start"
+            style={{
+              ...BALOO,
+              height: 34,
+              padding: '0 16px',
+              borderRadius: 999,
+              background: tema.main,
+              color: '#fff',
+              fontSize: 19,
+            }}
+          >
+            Revise a solução
+          </span>
+          <strong style={{ ...BALOO, fontSize: 24, lineHeight: 1.15, color: tema.deep }}>
+            {revisao.titulo}
+          </strong>
+          {revisao.linhas.map((texto, indice) => {
+            const tremendo = !corrigindo && linha === indice && marks.has(`revisao-linha-${indice}`)
+            const riscada = corrigindo && linha === indice
+            return (
+              <button
+                key={texto}
+                type="button"
+                disabled={passou || corrigindo}
+                aria-pressed={linha === indice}
+                onClick={() => onLinha(indice)}
+                className={cn(
+                  'flex w-full items-center border-0 text-left active:translate-y-1',
+                  tremendo && 'fg-wrong',
+                )}
+                style={{
+                  minHeight: 62,
+                  padding: '8px 16px 8px 10px',
+                  gap: 12,
+                  borderRadius: 18,
+                  cursor: passou || corrigindo ? 'default' : 'pointer',
+                  background: riscada ? COR.vermelhoClaro : tremendo ? '#fff7d6' : '#ffffff',
+                  boxShadow: riscada
+                    ? `0 0 0 4px ${COR.vermelho}`
+                    : tremendo
+                      ? '0 0 0 4px #e8b400'
+                      : `0 0 0 3px ${tema.edge}, 0 5px 0 3px ${tema.edge}`,
+                }}
+              >
+                <span
+                  aria-hidden="true"
+                  className="grid flex-none place-items-center"
+                  style={{
+                    ...BALOO,
+                    width: 38,
+                    height: 38,
+                    borderRadius: 12,
+                    background: riscada ? COR.vermelho : tema.light,
+                    color: riscada ? '#ffffff' : tema.deep,
+                    fontSize: 21,
+                  }}
+                >
+                  {indice + 1}
+                </span>
+                <span
+                  style={{
+                    ...NUNITO,
+                    fontSize: 19,
+                    lineHeight: 1.2,
+                    color: COR.tinta,
+                    textDecorationLine: riscada ? 'line-through' : 'none',
+                    textDecorationColor: COR.vermelho,
+                    textDecorationThickness: 3,
+                  }}
+                >
+                  {texto}
+                </span>
+              </button>
+            )
+          })}
+        </div>
+        <div className="flex flex-col" style={{ flex: '1 1 0', minWidth: 0, gap: 12 }}>
+          <span
+            role="status"
+            style={{
+              ...NUNITO,
+              fontSize: 17,
+              minHeight: 22,
+              fontWeight: 800,
+              color: comparacao.certa ? COR.verdeEscuro : '#8a5a00',
+            }}
+          >
+            {comparacao.texto}
+          </span>
+          {corrigindo ? (
+            <>
+              <strong style={{ ...BALOO, fontSize: 24, lineHeight: 1.15, color: tema.deep }}>
+                {revisao.pergunta}
+              </strong>
+              {revisao.itens.map((texto, indice) => {
+                const errado = correcao === indice && marks.has(`revisao-correcao-${indice}`)
+                const ok = passou && correcao === indice
+                return (
+                  <button
+                    key={texto}
+                    type="button"
+                    disabled={passou}
+                    aria-pressed={correcao === indice}
+                    onClick={() => onCorrecao(indice)}
+                    className={cn(
+                      'flex w-full items-center border-0 text-left active:translate-y-1',
+                      errado && 'fg-wrong',
+                    )}
+                    style={{
+                      minHeight: 76,
+                      padding: '10px 18px 10px 12px',
+                      gap: 14,
+                      borderRadius: 22,
+                      cursor: passou ? 'default' : 'pointer',
+                      background: ok ? COR.verdeClaro : errado ? COR.vermelhoClaro : '#ffffff',
+                      boxShadow: ok
+                        ? `0 0 0 4px ${COR.verde}`
+                        : errado
+                          ? `0 0 0 4px ${COR.vermelho}`
+                          : `0 0 0 3px ${tema.edge}, 0 6px 0 3px ${tema.edge}`,
+                    }}
+                  >
+                    <span
+                      aria-hidden="true"
+                      className="grid flex-none place-items-center"
+                      style={{
+                        ...BALOO,
+                        width: 42,
+                        height: 42,
+                        borderRadius: 14,
+                        background: tema.light,
+                        color: tema.deep,
+                        fontSize: 23,
+                      }}
+                    >
+                      {'ABC'[indice]}
+                    </span>
+                    <span style={{ ...NUNITO, fontSize: 19, lineHeight: 1.2, color: COR.tinta }}>
+                      {texto}
+                    </span>
+                  </button>
+                )
+              })}
+            </>
+          ) : (
+            <div
+              className="grid flex-1 place-items-center text-center"
+              style={{
+                padding: 24,
+                borderRadius: 28,
+                background: '#fff7d6',
+                boxShadow: '0 0 0 3px #f1d37a',
+              }}
+            >
+              <strong style={{ ...BALOO, fontSize: 26, lineHeight: 1.2, color: '#5b3d00' }}>
+                Toque na linha que tem o erro.
+              </strong>
+            </div>
+          )}
+        </div>
       </section>
     </div>
   )

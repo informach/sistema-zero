@@ -29,45 +29,208 @@
       "plannedVideo": "Título: Funções para modelar\n\nFala integral e direção visual no roteiro 13-funcoes.roteiro.md, Parte 6."
     },
     {
-      "key": "video-13-conferir",
-      "plannedVideo": "Título: Uma escolha sua\n\nFala integral e direção visual no roteiro 13-funcoes.roteiro.md, Parte 7."
+      "key": "faca-voce",
+      "content": {
+        "kind": "interactive",
+        "title": "Faça você",
+        "instructions": "Agora é a sua vez: faça como no vídeo e depois um caso novo.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "No vídeo: 2x + 2 = x + 7 dá x = 5. As duas saídas valem 12.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Em x = 0, f dá 2 e g dá 7. Avance x, um passo por vez.",
+                "hints": [
+                  "Avance x e compare as duas saídas de cada coluna."
+                ],
+                "config": {
+                  "mechanic": "aula_arq_regras",
+                  "momento": 1,
+                  "fMais": 2,
+                  "gMais": 7,
+                  "plano": [
+                    "Avançar x",
+                    "Achar o empate",
+                    "Pela regra"
+                  ],
+                  "tema": "#b5470a",
+                  "previsao": {
+                    "pergunta": "f começa em 2 e g em 7. A saída de f vai alcançar a de g?",
+                    "opcoes": [
+                      "Vai alcançar",
+                      "Nunca alcança"
+                    ]
+                  },
+                  "revisao": {
+                    "titulo": "A solução de um colega para 2x + 2 e x + 7",
+                    "linhas": [
+                      "f(x) = 2x + 2 e g(x) = x + 7.",
+                      "Avancei x: 0, 1, 2, 3, 4, 5.",
+                      "Em x = 5, f e g dão 12.",
+                      "Resposta: x = 12."
+                    ],
+                    "pergunta": "Como fica a linha 4 certa?",
+                    "itens": [
+                      "Resposta: x = 6, que é 12 ÷ 2.",
+                      "Resposta: 24, as duas saídas juntas.",
+                      "Resposta: x = 5. O 12 é a saída, não a entrada."
+                    ]
+                  }
+                },
+                "solution": {
+                  "mechanic": "aula_arq_regras",
+                  "entrada": 5,
+                  "saida": 12,
+                  "registro": [
+                    {
+                      "certo": 7,
+                      "erros": [
+                        {
+                          "valor": 12,
+                          "fala": "12 é a saída. Aqui é o lado direito sem o x: x + 7 menos x."
+                        },
+                        {
+                          "valor": 14,
+                          "fala": "Tire x dos dois lados, não some."
+                        }
+                      ],
+                      "outro": "Do lado direito, x + 7 menos x: o que sobra?"
+                    },
+                    {
+                      "certo": 5,
+                      "erros": [
+                        {
+                          "valor": 12,
+                          "fala": "12 é a saída. A pergunta pede a entrada x."
+                        },
+                        {
+                          "valor": 9,
+                          "fala": "Tire 2, não some: 7 menos 2."
+                        }
+                      ],
+                      "outro": "x + 2 = 7: que x mais 2 dá 7?"
+                    }
+                  ],
+                  "explanation": "Isso! x = 5: as duas regras dão 12. A resposta é a entrada.",
+                  "previsao": 0,
+                  "revisao": {
+                    "errada": 3,
+                    "falasLinhas": [
+                      "Esta está certa: são as duas regras do enunciado.",
+                      "Esta está certa: um x por vez mostra as saídas.",
+                      "Esta está certa: 2 × 5 + 2 = 12 e 5 + 7 = 12.",
+                      ""
+                    ],
+                    "certo": 2,
+                    "falas": [
+                      "Em x = 6, f dá 14 e g dá 13: saídas diferentes.",
+                      "Somar as saídas não responde. A pergunta pede a entrada x.",
+                      "Isso! x = 5: as duas regras dão 12. A resposta é a entrada."
+                    ]
+                  }
+                }
+              }
+            },
+            {
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "No vídeo: f(x) = 2x + 3 e g(x) = x + 9 empatam em x = 6.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Agora f(x) = 2x + 4 e g(x) = x + 8. Avance x e ache o empate.",
+                "hints": [
+                  "f sobe 2 por passo e g sobe 1: a distância cai 1 a cada passo."
+                ],
+                "config": {
+                  "mechanic": "aula_arq_regras",
+                  "momento": 2,
+                  "fMais": 4,
+                  "gMais": 8,
+                  "plano": [
+                    "Avançar x",
+                    "Achar o empate",
+                    "Responder x"
+                  ],
+                  "tema": "#b5470a",
+                  "previsao": {
+                    "pergunta": "Agora 2x + 4 e x + 8. O empate vem antes de x = 5?",
+                    "opcoes": [
+                      "Antes",
+                      "Em x = 5",
+                      "Depois"
+                    ]
+                  },
+                  "revisao": {
+                    "titulo": "Outra solução, para 2x + 4 e x + 8",
+                    "linhas": [
+                      "f(x) = 2x + 4 e g(x) = x + 8.",
+                      "Em x = 0, f dá 4 e g dá 8: g é maior.",
+                      "Em x = 1, g ainda é maior. Então g é sempre maior.",
+                      "Resposta: as saídas nunca se encontram."
+                    ],
+                    "pergunta": "O que está errado na linha 3?",
+                    "itens": [
+                      "Dois casos não provam \"sempre\": em x = 4, as duas dão 12.",
+                      "Em x = 1 é f que é maior.",
+                      "Faltou testar x = 2: aí elas se encontram."
+                    ]
+                  }
+                },
+                "solution": {
+                  "mechanic": "aula_arq_regras",
+                  "entrada": 4,
+                  "saida": 12,
+                  "registro": [
+                    {
+                      "certo": 4,
+                      "erros": [
+                        {
+                          "valor": 12,
+                          "fala": "12 é a saída das duas regras. A pergunta pede a entrada x."
+                        },
+                        {
+                          "valor": 8,
+                          "fala": "8 é a saída de g em x = 0. Leia o x da coluna do empate."
+                        }
+                      ],
+                      "outro": "Leia o x da coluna onde f e g dão o mesmo."
+                    }
+                  ],
+                  "explanation": "x = 4: as duas regras dão 12. O 12 é a saída; a resposta é a entrada.",
+                  "previsao": 0,
+                  "revisao": {
+                    "errada": 2,
+                    "falasLinhas": [
+                      "Esta está certa: são as duas regras do enunciado.",
+                      "Esta está certa: 2 × 0 + 4 = 4 e 0 + 8 = 8.",
+                      "",
+                      "A resposta vem do erro de antes. Procure onde ele começou."
+                    ],
+                    "certo": 0,
+                    "falas": [
+                      "x = 4: as duas regras dão 12. O 12 é a saída; a resposta é a entrada.",
+                      "Em x = 1, f dá 6 e g dá 9: g é maior mesmo. O erro é outro.",
+                      "Em x = 2, f dá 8 e g dá 10: ainda diferentes."
+                    ]
+                  }
+                }
+              }
+            }
+          ]
+        }
+      }
     },
     {
-      "key": "verificacao",
-      "content": {
-        "kind": "quiz",
-        "passingScore": 100,
-        "questions": [
-          {
-            "id": "q1",
-            "prompt": "As regras f(x)=2x+4 e g(x)=x+8 têm a mesma saída para qual x?",
-            "choices": [
-              {
-                "id": "a",
-                "label": "7.0"
-              },
-              {
-                "id": "b",
-                "label": "8.0"
-              },
-              {
-                "id": "c",
-                "label": "4.0"
-              },
-              {
-                "id": "d",
-                "label": "5.0"
-              },
-              {
-                "id": "e",
-                "label": "6.0"
-              }
-            ],
-            "correctChoiceIds": ["c"],
-            "explanation": "2x+4=x+8; x=4."
-          }
-        ]
-      }
+      "key": "video-13-conferir",
+      "plannedVideo": "Título: Uma escolha sua\n\nFala integral e direção visual no roteiro 13-funcoes.roteiro.md, Parte 7."
     }
   ],
   "sections": [
@@ -76,13 +239,17 @@
       "title": "A ideia que organiza a solução",
       "objective": "Explicar e aplicar ligar tabelas, expressões e gráficos, conferindo condições e resultado.",
       "intent": "explanation",
-      "blockKeys": ["video-13-ideia"],
+      "blockKeys": [
+        "video-13-ideia"
+      ],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
       "completion": {
         "version": 1,
-        "blockIds": ["video-13-ideia"]
+        "blockIds": [
+          "video-13-ideia"
+        ]
       }
     },
     {
@@ -90,13 +257,17 @@
       "title": "Uma regra, muitos valores",
       "objective": "Explicar e aplicar ligar tabelas, expressões e gráficos, conferindo condições e resultado.",
       "intent": "explanation",
-      "blockKeys": ["video-13-ideia-1"],
+      "blockKeys": [
+        "video-13-ideia-1"
+      ],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
       "completion": {
         "version": 1,
-        "blockIds": ["video-13-ideia-1"]
+        "blockIds": [
+          "video-13-ideia-1"
+        ]
       }
     },
     {
@@ -104,13 +275,17 @@
       "title": "Retas e taxas",
       "objective": "Explicar e aplicar ligar tabelas, expressões e gráficos, conferindo condições e resultado.",
       "intent": "explanation",
-      "blockKeys": ["video-13-ideia-2"],
+      "blockKeys": [
+        "video-13-ideia-2"
+      ],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
       "completion": {
         "version": 1,
-        "blockIds": ["video-13-ideia-2"]
+        "blockIds": [
+          "video-13-ideia-2"
+        ]
       }
     },
     {
@@ -118,13 +293,17 @@
       "title": "Parábolas",
       "objective": "Explicar e aplicar ligar tabelas, expressões e gráficos, conferindo condições e resultado.",
       "intent": "explanation",
-      "blockKeys": ["video-13-ideia-3"],
+      "blockKeys": [
+        "video-13-ideia-3"
+      ],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
       "completion": {
         "version": 1,
-        "blockIds": ["video-13-ideia-3"]
+        "blockIds": [
+          "video-13-ideia-3"
+        ]
       }
     },
     {
@@ -132,13 +311,17 @@
       "title": "Ler o gráfico",
       "objective": "Explicar e aplicar ligar tabelas, expressões e gráficos, conferindo condições e resultado.",
       "intent": "explanation",
-      "blockKeys": ["video-13-ideia-4"],
+      "blockKeys": [
+        "video-13-ideia-4"
+      ],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
       "completion": {
         "version": 1,
-        "blockIds": ["video-13-ideia-4"]
+        "blockIds": [
+          "video-13-ideia-4"
+        ]
       }
     },
     {
@@ -146,13 +329,35 @@
       "title": "Funções para modelar",
       "objective": "Explicar e aplicar ligar tabelas, expressões e gráficos, conferindo condições e resultado.",
       "intent": "explanation",
-      "blockKeys": ["video-13-ideia-5"],
+      "blockKeys": [
+        "video-13-ideia-5"
+      ],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
       "completion": {
         "version": 1,
-        "blockIds": ["video-13-ideia-5"]
+        "blockIds": [
+          "video-13-ideia-5"
+        ]
+      }
+    },
+    {
+      "key": "faca-voce",
+      "title": "Faça você",
+      "objective": "Explicar e aplicar ligar tabelas, expressões e gráficos, conferindo condições e resultado.",
+      "intent": "application",
+      "blockKeys": [
+        "faca-voce"
+      ],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": [
+          "faca-voce"
+        ]
       }
     },
     {
@@ -160,28 +365,21 @@
       "title": "Uma escolha sua",
       "objective": "Explicar e aplicar ligar tabelas, expressões e gráficos, conferindo condições e resultado.",
       "intent": "explanation",
-      "blockKeys": ["video-13-conferir"],
+      "blockKeys": [
+        "video-13-conferir"
+      ],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
       "completion": {
         "version": 1,
-        "blockIds": ["video-13-conferir"]
-      }
-    },
-    {
-      "key": "revisao",
-      "title": "Uma resposta para conferir",
-      "objective": "Aplicar a ideia num caso novo.",
-      "intent": "explanation",
-      "blockKeys": ["verificacao"],
-      "workspaceKey": null,
-      "externalTool": null,
-      "pendingMedia": [],
-      "completion": {
-        "version": 1,
-        "blockIds": []
+        "blockIds": [
+          "video-13-conferir"
+        ]
       }
     }
+  ],
+  "retireBlockKeys": [
+    "verificacao"
   ]
 }
