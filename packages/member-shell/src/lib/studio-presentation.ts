@@ -3,6 +3,7 @@ import {
   type CreatorToolPreference,
   creatorDefaultDetail,
   creatorPresentationPresetForBand,
+  creatorToolIsOriginalForBand,
   resolveStudioExtensionPresentation,
 } from '@sistemazero/core/creator-tools'
 import type { StudioTier } from './studio-tier'
@@ -19,6 +20,8 @@ export function studioPresentationForTier(
 ): CreatorPresentationResolution | undefined {
   const policy = tier.presentationPolicy
   if (!policy || policy.catalog === 'all') return undefined
+  // A faixa Realizador abre o Estúdio original (18/12/2026): a oferta de extensões de sempre.
+  if (creatorToolIsOriginalForBand('studio', policy.band)) return undefined
   return resolveStudioExtensionPresentation({
     band: policy.band,
     authorizedExtensionIds: tier.allowedExtensions,

@@ -96,6 +96,7 @@ export function StudioFullClient({
   viewerId,
   audience = 'kids',
   frame = null,
+  hostBack = true,
   creationSource,
   challenge = null,
   tier,
@@ -124,6 +125,8 @@ export function StudioFullClient({
   audience?: 'adult' | 'kids'
   /** A moldura do Família (`familia/src/lib/criar.ts`); só a página adulta manda. */
   frame?: HostEditorFrameData | null
+  /** `false` quando o host já mostra a seta de voltar por cima (o cabeçalho do Família). */
+  hostBack?: boolean
   /**
    * DESAFIO do mês (game jam) — presente SÓ quando a criança possui Clube +
    * Estúdio (a página checa as refs): liga o checkbox "Participar do Desafio"
@@ -194,6 +197,7 @@ export function StudioFullClient({
     presentation: pedagogicalPresentation,
     controls: presentationControls,
     preference: presentationPreference,
+    band: creatorBand,
   } = useCreatorPresentationState({
     tool: 'studio',
     viewerId: curatedPresentation ? viewerId : null,
@@ -771,7 +775,7 @@ export function StudioFullClient({
   // O selo "Guardado na sua conta" fica na Topbar do editor e no cabeçalho da lista.
   // O menu lateral é controlado pela alça do shell Kids (`hostChrome.menu` é null).
   // UM provider cobre as duas raízes (lista e editor).
-  const { chrome: hostChrome, announcement } = useHostChrome({ cloud, syncing, frame })
+  const { chrome: hostChrome, announcement } = useHostChrome({ cloud, syncing, frame, hostBack })
 
   // O editor PREENCHE o espaço disponível: `flex-1` dentro do <main> do MainContainer
   // (no /estudio o main é `flex flex-col` de largura+altura totais). `min-h-[34rem]`
@@ -924,7 +928,7 @@ export function StudioFullClient({
         // A moldura é BLOCO e a lista/o editor se dimensionam por `h-full`; o Provider
         // não é elemento DOM, então nada entra no fluxo. A região viva do selo fica no
         // host (sr-only, absoluta: também fora do fluxo).
-        <CreatorPresentationProvider value={pedagogicalPresentation}>
+        <CreatorPresentationProvider value={pedagogicalPresentation ?? null}>
           <CreatorPresentationActionsProvider value={presentationControls ?? null}>
             <mod.StudioHostChromeProvider value={hostChrome}>
               <HostChromeAnnouncer text={announcement} />
@@ -1014,6 +1018,7 @@ export function StudioFullClient({
                   theme={studioTheme}
                   tier={tier}
                   pedagogicalPresentation={pedagogicalPresentation}
+                  creatorBand={creatorBand}
                   presentationControls={presentationControls}
                   extensionPresentation={extensionPresentation}
                   showExamples={showExamples}

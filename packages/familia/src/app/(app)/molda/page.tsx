@@ -1,6 +1,7 @@
 import { MoldaClient } from '@sistemazero/member-shell/components/creator/molda-client'
 import { moldaToolAccessFromTools } from '@sistemazero/member-shell/lib/learner-tools'
 import { ToolNotice } from '@/components/community/tool-notice'
+import { CabecalhoDaFerramenta } from '@/components/familia/criar/cabecalho-da-ferramenta'
 import { molduraDoEditor } from '@/lib/criar'
 import { toolLock } from '@/lib/tool-lock'
 import { getCreativeToolsState } from '@/server/creative-tools'
@@ -23,16 +24,18 @@ export default async function MoldaPage() {
   if (state.access.molda !== true || !state.tools.capabilities.includes('molda'))
     return <ToolNotice tool="molda" lock={toolLock('molda', state)} />
   return (
-    <MoldaClient
-      frame={molduraDoEditor('molda')}
-      band={state.tools.band}
-      key={state.session.id}
-      audience="adult"
-      viewerId={state.session.id}
-      studioAvailable={state.studioAvailable}
-      cenariosAvailable={cenarios?.status === 200 && cenarios.body?.aberto === true}
-      toolAccess={moldaToolAccessFromTools(state.tools)}
-      creationSource={state.creationSource}
-    />
+    <CabecalhoDaFerramenta frame={molduraDoEditor('molda')}>
+      <MoldaClient
+        hostBack={false}
+        band={state.tools.band}
+        key={state.session.id}
+        audience="adult"
+        viewerId={state.session.id}
+        studioAvailable={state.studioAvailable}
+        cenariosAvailable={cenarios?.status === 200 && cenarios.body?.aberto === true}
+        toolAccess={moldaToolAccessFromTools(state.tools)}
+        creationSource={state.creationSource}
+      />
+    </CabecalhoDaFerramenta>
   )
 }

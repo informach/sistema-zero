@@ -2,8 +2,10 @@
 
 import type { AgeBand } from '@sistemazero/core/age-bands'
 import {
+  type CreatorPedagogicalPresentation,
   creatorPedagogicalPresentation,
   creatorPresentationPresetForBand,
+  creatorToolIsOriginalForBand,
   type PedagogicalCreatorTool,
 } from '@sistemazero/core/creator-tools'
 import { apoiosDeUso, apoiosParaFerramenta } from '@sistemazero/core/kids-platform'
@@ -13,14 +15,19 @@ import type { CreatorToolPreferencesEndpoint } from '../../lib/creator-tool-pref
 import { useLessonPreview } from '../lesson-preview-context'
 import { useCreatorToolPreference } from './use-creator-tool-preference'
 
-export function useCreatorPresentationState({
+/** O Pensa sempre tem apresentação; o Pinta, o Molda e o Estúdio não têm na faixa Realizador. */
+type PresentationFor<T extends PedagogicalCreatorTool> = T extends 'pensa'
+  ? CreatorPedagogicalPresentation
+  : CreatorPedagogicalPresentation | undefined
+
+export function useCreatorPresentationState<T extends PedagogicalCreatorTool>({
   tool,
   band,
   viewerId,
   readOnly = false,
   endpoint,
 }: {
-  tool: PedagogicalCreatorTool
+  tool: T
   band: AgeBand | null
   viewerId: string | null
   readOnly?: boolean
@@ -40,9 +47,19 @@ export function useCreatorPresentationState({
     () => apoiosDeUso(preference.platform, band, preference.preference?.supports),
     [preference.platform, band, preference.preference],
   )
+  // A faixa Realizador abre o Pinta, o Molda e o Estúdio ORIGINAIS (18/12/2026, Kids e Família):
+  // sem apresentação, o editor e a galeria ficam como antes das faixas (`creatorToolIsOriginalForBand`).
+  const original = creatorToolIsOriginalForBand(tool, band)
   const presentation = useMemo(
-    () => creatorPedagogicalPresentation(tool, band, apoiosParaFerramenta(apoios)),
-    [tool, band, apoios],
+    () =>
+      (original
+        ? undefined
+        : creatorPedagogicalPresentation(
+            tool,
+            band,
+            apoiosParaFerramenta(apoios),
+          )) as PresentationFor<T>,
+    [original, tool, band, apoios],
   )
   const {
     scopeKey,
@@ -89,5 +106,11 @@ export function useCreatorPresentationState({
       savePlatform,
     ],
   )
-  return { presentation, controls: viewerId ? controls : undefined, preference }
+  return {
+    presentation,
+    controls: viewerId && !original ? controls : undefined,
+    preference,
+    /** A faixa que vale para quem cria, mesmo quando a ferramenta abre original. */
+    band,
+  }
 }

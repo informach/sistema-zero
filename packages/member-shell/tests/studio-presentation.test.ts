@@ -116,12 +116,10 @@ describe('Estúdio L0: oferta, direitos e projetos são camadas separadas', () =
   })
 })
 
-test('Realizador abre o catálogo conquistado sem liberar uma extensão ausente', () => {
-  const extensions = ['game-2d', 'game-3d', 'game-2d-advanced']
-  const tier = tierFor('realizador', extensions)
-  const result = studioPresentationForTier(tier)
-  expect(result?.detail).toBe('expanded')
-  expect(result?.visibleIds).toContain('game-2d-advanced')
-  expect(result?.visibleIds).not.toContain('game-3d-advanced')
-  expect(result?.visibleIds.every((id) => tier.allowedExtensions?.includes(id))).toBe(true)
+test('Realizador é o Estúdio original: sem recorte da faixa (18/12/2026)', () => {
+  // A ferramenta original não tem apresentação por faixa: quem limita as extensões é o
+  // `allowedExtensions` do tier, como antes da personalização.
+  const tier = tierFor('realizador', ['game-2d', 'game-3d', 'game-2d-advanced'])
+  expect(studioPresentationForTier(tier)).toBeUndefined()
+  expect(studioPresentationForTier(tier, { detail: 'expanded' } as never)).toBeUndefined()
 })

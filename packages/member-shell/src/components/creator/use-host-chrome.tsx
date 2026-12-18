@@ -57,6 +57,7 @@ export function useHostChrome({
   askHelp = null,
   askGuidance = null,
   frame = null,
+  hostBack = true,
 }: {
   cloud: CreationsCloud | null
   syncing?: boolean
@@ -67,6 +68,11 @@ export function useHostChrome({
   askGuidance?: { href: string; label: string } | null
   /** A moldura do Família (só a página adulta manda). Objeto estável da página ou `null`. */
   frame?: HostEditorFrameData | null
+  /**
+   * `false` tira a seta de voltar da barra da ferramenta: o host já a mostra por cima (o
+   * cabeçalho do Família, 18/12/2026). Padrão `true`.
+   */
+  hostBack?: boolean
 }): { chrome: HostChrome; announcement: string } {
   const state = useCloudSyncState(cloud)
   const router = useRouter()
@@ -79,7 +85,10 @@ export function useHostChrome({
   // A seta volta para a página principal da parte (Criar, para as quatro ferramentas). O
   // `router` do App Router é estável, e a rota não muda entre a galeria e o editor (a troca
   // é estado de dentro da ferramenta), então o objeto só nasce de novo se a rota mudar.
-  const section = useMemo(() => resolveBack(pathname), [pathname, resolveBack])
+  const section = useMemo(
+    () => (hostBack ? resolveBack(pathname) : null),
+    [hostBack, pathname, resolveBack],
+  )
   const back = useMemo<HostChromeBack | null>(
     () =>
       section

@@ -33,3 +33,18 @@ export function creatorGalleryLook(band: AgeBand | null | undefined): CreatorGal
   if (visual) return visual
   return band === 'arquiteto' || band === 'visionario' || band === 'realizador' ? band : null
 }
+
+/**
+ * A faixa Realizador abre o Pinta, o Molda e o Estúdio ORIGINAIS (decisão da dona, 18/12/2026:
+ * "no perfil Realizador já é a ferramenta original"), no Kids e no Família. Os hosts não dão a
+ * essas três a apresentação por faixa (trilho recolhido, ajuda da faixa, galeria por faixa, oferta
+ * de extensões por faixa): o editor e a galeria ficam como antes das faixas. O Pensa fica de fora
+ * (o quadro dele é outro). As outras faixas não mudam.
+ */
+export type CreatorOriginalTool = 'pinta' | 'molda' | 'studio' | 'pensa'
+export function creatorToolIsOriginalForBand(
+  tool: CreatorOriginalTool,
+  band: AgeBand | null | undefined,
+): boolean {
+  return band === 'realizador' && tool !== 'pensa'
+}

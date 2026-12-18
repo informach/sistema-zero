@@ -332,10 +332,50 @@ function FrameTitle({
   )
 }
 
+type FrameBackLink = { label: string; href: string; onNavigate: () => void }
+
+/** A seta de voltar (para Criar). */
+function FrameBack({ back }: { back: FrameBackLink }) {
+  return (
+    <a
+      className="sz-ed-ib"
+      href={back.href}
+      aria-label={back.label}
+      onClick={(event) => {
+        if (!plainClick(event)) return
+        event.preventDefault()
+        back.onNavigate()
+      }}
+    >
+      <EditorFrameIcon name="back" />
+    </a>
+  )
+}
+
+/**
+ * Só a faixa de cima do Família (18/12/2026): a seta de voltar e o seletor das ferramentas, POR
+ * CIMA da ferramenta original. O Pinta, o Molda e o Estúdio ficam inteiros embaixo, com a barra
+ * deles; o `EditorFrameHeader` completo (nome, salvar, coleção) segue só no Pensa do Família.
+ */
+export function EditorFrameNav({
+  frame,
+  back,
+}: {
+  frame: EditorFrameInfo
+  back?: FrameBackLink | null
+}) {
+  return (
+    <header className="sz-ed-top sz-ed-top--nav" data-sz-ed-tool={frame.tool}>
+      {back ? <FrameBack back={back} /> : null}
+      <ToolSwitcher frame={frame} />
+    </header>
+  )
+}
+
 export interface EditorFrameHeaderProps {
   frame: EditorFrameInfo
   /** A seta de voltar (para Criar), o mesmo dado do `back` do chrome. */
-  back?: { label: string; href: string; onNavigate: () => void } | null
+  back?: FrameBackLink | null
   /** O botão de menu do host, quando houver (antes do voltar). */
   menu?: ReactNode
   title: string
@@ -369,20 +409,7 @@ export function EditorFrameHeader({
   return (
     <header className="sz-ed-top" data-sz-ed-tool={frame.tool}>
       {menu}
-      {back ? (
-        <a
-          className="sz-ed-ib"
-          href={back.href}
-          aria-label={back.label}
-          onClick={(event) => {
-            if (!plainClick(event)) return
-            event.preventDefault()
-            back.onNavigate()
-          }}
-        >
-          <EditorFrameIcon name="back" />
-        </a>
-      ) : null}
+      {back ? <FrameBack back={back} /> : null}
       <ToolSwitcher frame={frame} />
       <span className="sz-ed-div" aria-hidden="true" />
       <FrameTitle key={title} title={title} onRename={onRename} renameLabel={renameLabel} />

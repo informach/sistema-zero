@@ -1,5 +1,22 @@
 # CLAUDE.md — @sistemazero/member-shell
 
+## Realizador e Família: a ferramenta original (18/12/2026)
+
+- `useCreatorPresentationState` não monta apresentação para Pinta, Molda e Estúdio quando
+  `creatorToolIsOriginalForBand` (core) diz que a faixa é a original (Realizador, Kids e
+  Família): `presentation` e `controls` vêm `undefined`, e o editor desenha o de sempre (galeria
+  incluída, porque o `useCreatorGalleryLook` lê a faixa da apresentação). O hook é genérico: no
+  Pensa o tipo continua não nulo. Os Providers passam `presentation ?? null`. Vale para o editor
+  livre, os blocos da aula e a oficina ao vivo, que usam o mesmo hook.
+- `studioPresentationForTier` devolve `undefined` no Realizador (sem recorte de extensões da
+  faixa; quem limita é o `allowedExtensions`). O "Trazer materiais" (`features.arquiteto`) fica,
+  decisão de 16/12: o `StudioFullEditor` recebe `creatorBand` do hook para ligá-lo sem apresentação.
+- `useHostChrome({hostBack})` (padrão `true`): com `false` a seta "Voltar para Criar" do host sai
+  da barra da ferramenta. `PintaClient`, `MoldaClient` e `StudioFullClient` recebem `hostBack`; só
+  o Família passa `false`, porque o cabeçalho dele já leva a seta.
+- Testes: `tests/studio-presentation.test.ts` (Realizador sem recorte) e, no Kids,
+  `community-kids/tests/molda-conformance.test.ts` (o `hostBack` no `useHostChrome` do Molda).
+
 ## A Proposta da parte e o Visionário nos blocos (18/12/2026)
 
 Plano "Pinta e Molda do Visionário", seção 5.

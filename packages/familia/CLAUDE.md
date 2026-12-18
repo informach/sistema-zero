@@ -1,5 +1,15 @@
 # CLAUDE.md — @sistemazero/familia
 
+## Pinta, Molda e Estúdio: cabeçalho do Família sobre a ferramenta original (18/12/2026)
+
+Decisão dela: no Família só o Pensa muda; o Pinta, o Molda e o Estúdio são os originais.
+`(app)/{pinta,molda,estudio}/page.tsx` embrulham o client em `CabecalhoDaFerramenta`
+(`components/familia/criar/cabecalho-da-ferramenta.tsx`): a faixa azul-marinho com "Voltar para
+Criar" e o menu das ferramentas (`EditorFrameNav` do ui, `molduraDoEditor` de `lib/criar.ts`) e,
+embaixo, a ferramenta com a barra dela. Os clients recebem `hostBack={false}` (sem a segunda seta)
+e NÃO recebem mais `frame`: a moldura do lote D (barra e rodapé no lugar dos da ferramenta) fica só
+no Pensa. Sem apresentação por faixa (regra do core `creatorToolIsOriginalForBand`).
+
 ## A moldura dos editores (17/12/2026, Pensa do Família, lote D)
 
 `lib/criar.ts` é a fonte única do nome, da cor, da coleção (`colecao`: Meus planos, Meus desenhos,

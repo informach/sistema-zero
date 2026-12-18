@@ -1,5 +1,15 @@
 # CLAUDE.md — @sistemazero/core
 
+## Realizador = a ferramenta original (18/12/2026)
+
+`creator-tools/band-visual.ts`: `creatorToolIsOriginalForBand(tool, band)` é verdadeiro para
+`pinta`, `molda` e `studio` na faixa `realizador` (o Pensa nunca). Decisão dela: o Realizador (e o
+Família, que é Realizador) usa o Pinta, o Molda e o Estúdio validados antes da personalização por
+faixa, sem "Mais ferramentas" recolhido, dicas rápidas nem galeria da faixa. Quem lê: o
+`useCreatorPresentationState` e o `studioPresentationForTier` do member-shell. O
+`creatorGalleryLook` NÃO mudou (o Pensa segue com a cara do Realizador). Teste: casos em
+`creator-tools/pedagogical-presentation.test.ts`.
+
 ## O trabalho do Visionário, a Proposta da parte e o interruptor (18/12/2026)
 
 - `creations/visionario-work.ts` (só pelo subpath `@sistemazero/core/creations/visionario-work`,

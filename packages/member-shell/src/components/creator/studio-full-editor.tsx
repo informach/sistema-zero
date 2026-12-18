@@ -59,6 +59,7 @@ export function StudioFullEditor({
   tier,
   extensionPresentation,
   pedagogicalPresentation,
+  creatorBand = null,
   presentationControls,
   showExamples,
   multiplayerLab,
@@ -84,6 +85,11 @@ export function StudioFullEditor({
   theme: 'light' | 'dark'
   tier: StudioTier
   pedagogicalPresentation?: CreatorPedagogicalPresentation
+  /**
+   * A faixa de quem cria. Na Realizador não há apresentação (o Estúdio original), mas a janela
+   * "Trazer materiais" (13+, decisão de 16/12/2026) e o resumo dos testes seguem pela faixa.
+   */
+  creatorBand?: import('@sistemazero/core/age-bands').AgeBand | null
   presentationControls?: import('@sistemazero/ui/creator-presentation').CreatorPresentationController
   extensionPresentation?: Pick<
     CreatorPresentationResolution,
@@ -116,7 +122,7 @@ export function StudioFullEditor({
   const reportTests = studentTestRunReporter({
     kind: 'free',
     viewerId,
-    band: pedagogicalPresentation?.band ?? null,
+    band: pedagogicalPresentation?.band ?? creatorBand,
   })
   const adapter = useMemo(() => mod.createLocalPersistenceAdapter(), [mod])
   const [state, setState] = useState<EditorState>({ status: 'loading' })
@@ -354,7 +360,7 @@ export function StudioFullEditor({
               // Inventor recebe o mesmo e o que é dele (partes do projeto, fichas, Ponte explicada).
               construtor: creatorBandDeProjeto(pedagogicalPresentation?.band),
               inventor: creatorBandIsInventor(pedagogicalPresentation?.band),
-              arquiteto: creatorBandArquitetoMais(pedagogicalPresentation?.band),
+              arquiteto: creatorBandArquitetoMais(pedagogicalPresentation?.band ?? creatorBand),
               blockWords: pedagogicalPresentation?.supports.words ?? cena.blockWords,
             }}
             onPromoteToPro={handlePromoteToPro}
