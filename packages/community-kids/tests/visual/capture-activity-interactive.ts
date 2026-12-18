@@ -283,6 +283,24 @@ try {
     })
     if (!visivel) throw new Error('O bloco do colar ou as cores estão cortados em 320 × 640')
   }
+  for (const rodada of [1, 2]) {
+    await pequeno.goto(`${base}/?jogo=5&nivel=intermediario&rodada=${rodada}`, {
+      waitUntil: 'networkidle',
+    })
+    const celulas = pequeno.locator('[data-fg-cell]')
+    await celulas.last().waitFor()
+    const cabe = await celulas.evaluateAll((alvos) =>
+      alvos.every((alvo) => {
+        const r = alvo.getBoundingClientRect()
+        return (
+          r.width >= 44 &&
+          r.height >= 44 &&
+          alvo.contains(document.elementFromPoint(r.right - 1, r.y + r.height / 2))
+        )
+      }),
+    )
+    if (!cabe) throw new Error(`A asa direita não cabe em 320 × 640 na rodada ${rodada}`)
+  }
   await pequeno.setViewportSize({ width: 320, height: 568 })
   // A grade da formiga oscilava entre duas alturas com a redução de movimento.
   // Verifica vários quadros seguidos: uma única leitura podia pegar o que coube.
