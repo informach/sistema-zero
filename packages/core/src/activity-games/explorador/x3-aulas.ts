@@ -222,7 +222,8 @@ export const X3_AULAS: AulasFaiscaDoGrupo = {
       },
     },
     {
-      prompt: 'Pior caso: ponha peças sem deixar 4 numa caixa. Toque na caixa para pôr.',
+      prompt:
+        'Toque nas caixas para distribuir as peças. Tente colocar o máximo possível sem chegar a 4 em nenhuma caixa.',
       hints: [
         'Encha todas as caixas por igual: uma de cada vez.',
         'Com todas com 3, o que faz a próxima peça?',
@@ -239,13 +240,17 @@ export const X3_AULAS: AulasFaiscaDoGrupo = {
       solution: {
         mechanic: 'aula_exp_caixas',
         espalhar: 'Com 4 numa caixa ficou fácil. Espalhe.',
-        proximo: 'Com 13, uma caixa ficou com 4! Quantas peças garantem 4?',
+        proximo: 'Qual é o menor total de peças que garante pelo menos 4 em uma mesma caixa?',
         resposta: 13,
         whys: [
           { value: 12, text: 'Com 12 você deixou todas com 3.' },
-          { value: 16, text: '16 é 4 em todas. Basta uma caixa com 4.' },
+          {
+            value: 16,
+            text: 'Com 16 também dá certo. Será que dá para garantir 4 numa caixa com menos peças?',
+          },
         ],
-        explanation: 'Isso! Com 12 dá para deixar todas com 3. Com 13, alguma fica com 4.',
+        explanation:
+          'Isso! Com 12 dá para deixar 3 em cada caixa. A 13ª peça precisa entrar em uma delas.',
       },
     },
   ],

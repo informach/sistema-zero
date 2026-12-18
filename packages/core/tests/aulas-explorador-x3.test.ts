@@ -458,7 +458,7 @@ describe('E13 · O pior caso nas caixas', () => {
     const treze = [...doze, { peca: 12, caixa: 2 }]
     expect(check(m2, { postas: treze })).toMatchObject({
       result: 'not_yet',
-      feedback: 'Com 13, uma caixa ficou com 4! Quantas peças garantem 4?',
+      feedback: 'Qual é o menor total de peças que garante pelo menos 4 em uma mesma caixa?',
       marks: ['etapa-2'],
     })
     expect(check(m2, { postas: treze, resposta: 12 })).toMatchObject({
@@ -466,11 +466,12 @@ describe('E13 · O pior caso nas caixas', () => {
       marks: ['etapa-2', 'carta-12'],
     })
     expect(check(m2, { postas: treze, resposta: 16 })).toMatchObject({
-      feedback: '16 é 4 em todas. Basta uma caixa com 4.',
+      feedback: 'Com 16 também dá certo. Será que dá para garantir 4 numa caixa com menos peças?',
     })
     expect(check(m2, { postas: treze, resposta: 13 })).toMatchObject({
       result: 'passed',
-      feedback: 'Isso! Com 12 dá para deixar todas com 3. Com 13, alguma fica com 4.',
+      feedback:
+        'Isso! Com 12 dá para deixar 3 em cada caixa. A 13ª peça precisa entrar em uma delas.',
     })
     invalid(m2, { postas: doze, resposta: 13 })
     invalid(m2, { postas: [...treze, { peca: 13, caixa: 1 }] })

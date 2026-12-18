@@ -291,7 +291,7 @@ export function CaixasGame({
       {pergunta && config.cartas ? (
         <>
           <X3Rotulo x={196} y={306} tamanho={30} cor={T.deep}>
-            Quantas peças garantem {limite + 1}?
+            Qual é o menor total?
           </X3Rotulo>
           <X3Cartas
             opcoes={config.cartas}
@@ -303,7 +303,7 @@ export function CaixasGame({
             tema={T}
             x={196}
             y={358}
-            rotulo={`Quantas peças garantem ${limite + 1}?`}
+            rotulo={`Qual é o menor total de peças que garante pelo menos ${limite + 1} em uma mesma caixa?`}
           />
         </>
       ) : null}
