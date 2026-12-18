@@ -124,10 +124,11 @@ export function cenaDrawerSpeech(name: string): string | null {
 export function cenaBlockSpeech(
   type: string,
   values: Readonly<Record<string, string>>,
+  table = false,
 ): string | null {
   const entry = cenaEntryOfBlock(type)
   if (!entry) return null
-  const speech = cenaSpeech(entry, values)
+  const speech = cenaSpeech(entry, values, table)
   if (!entry.hat) return speech
   const who = values.QUEM ?? ''
   const label = cenaReadyArt(who)?.label ?? who.replace(/^pronta:/, '')
@@ -234,6 +235,14 @@ export function cenaDrawerCss(): string {
     '.sz-cv-menu .blocklyMenuItemSelected{outline:4px solid #2f6fe0;outline-offset:-4px;background:#eaf1ff}',
     '.sz-cv-menu .blocklyMenuItemHighlight{background:#f2f6ff}',
     '.sz-cv-menu--cruz .blocklyMenu{display:grid!important;grid-template-columns:repeat(3,88px);grid-template-rows:repeat(3,88px);max-width:none}',
+    '.sz-cv-menu--cruz .blocklyMenu:has(.blocklyMenuItem:nth-child(6)){grid-template-columns:repeat(4,88px);grid-template-rows:repeat(3,88px)}',
+    '.sz-cv-menu--cruz .blocklyMenu:has(.blocklyMenuItem:nth-child(6)) .blocklyMenuItem:nth-child(1){grid-area:3/3}',
+    '.sz-cv-menu--cruz .blocklyMenu:has(.blocklyMenuItem:nth-child(6)) .blocklyMenuItem:nth-child(2){grid-area:1/1}',
+    '.sz-cv-menu--cruz .blocklyMenu:has(.blocklyMenuItem:nth-child(6)) .blocklyMenuItem:nth-child(3){grid-area:1/3}',
+    '.sz-cv-menu--cruz .blocklyMenu:has(.blocklyMenuItem:nth-child(6)) .blocklyMenuItem:nth-child(4){grid-area:3/1}',
+    '.sz-cv-menu--cruz .blocklyMenuItem:nth-child(5){grid-area:1/4}',
+    '.sz-cv-menu--cruz .blocklyMenuItem:nth-child(6){grid-area:3/4}',
+    '.sz-cv-menu--cruz .blocklyMenuItem:is(:nth-child(5),:nth-child(6)){background:#e4f8f1;border-color:#138277}',
     '.sz-cv-menu--cruz .blocklyMenuItem:nth-child(1){grid-area:2/3}',
     '.sz-cv-menu--cruz .blocklyMenuItem:nth-child(2){grid-area:2/1}',
     '.sz-cv-menu--cruz .blocklyMenuItem:nth-child(3){grid-area:1/2}',

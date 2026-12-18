@@ -53,7 +53,7 @@ registerActorPickerSource(CENA_ACTOR_SOURCE, ({ assets, workspace }) => [
 ])
 
 /** O projeto usa o palco 3D (a mesa)? Lido dos dados do palco no workspace. */
-function usesTableStage(workspace: unknown): boolean {
+export function usesTableStage(workspace: unknown): boolean {
   if (typeof workspace !== 'object' || workspace === null) return false
   const data = extensionWorkspaceData(workspace, CENA_STAGE_DATA_KEY)
   return Boolean(data && typeof data === 'object' && (data as { palco?: unknown }).palco === '3d')

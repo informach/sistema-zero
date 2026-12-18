@@ -79,8 +79,8 @@ export function registerExtensionWorkspaceSerializers(): void {
     const { key } = set.data
     if (Blockly.registry.hasItem(Blockly.registry.Type.SERIALIZER, key)) continue
     Blockly.serialization.registry.register(key, {
-      // Depois dos blocos e das variáveis: os dados não dependem deles, mas a ordem fica estável.
-      priority: 10,
+      // O palco precisa existir ao validar os campos dos blocos, como Subir e Descer na mesa.
+      priority: Blockly.serialization.priorities.BLOCKS + 1,
       save: (workspace) => extensionWorkspaceData(workspace, key) ?? null,
       load: (state, workspace) => storeExtensionWorkspaceData(workspace, key, state),
       clear: (workspace) => storeExtensionWorkspaceData(workspace, key, undefined),

@@ -28,6 +28,7 @@ export class CurrentActivityLearner {
     session: () => number,
     sessionDeadline: number,
     started: number,
+    readonly teamCandidate: boolean,
   ) {
     const current = captureLearningStorageWindow(context, clock)
     this.#current = current
@@ -46,6 +47,7 @@ export class CurrentActivityLearner {
     userId: string,
     sessionExpiresAt: string | undefined,
     clock: () => Date,
+    teamCandidate = false,
   ): Promise<CurrentActivityLearner> {
     const resolve = provider.resolve.bind(provider)
     let last = clock().getTime(),
@@ -72,7 +74,15 @@ export class CurrentActivityLearner {
     if (context.kind !== 'learner_profile')
       throw new ForbiddenError('A atividade é feita pela criança, na sessão de estudo.')
     if (context.scope.identity.profileId !== userId) throw new LearningIdentityUnavailableError()
-    return new CurrentActivityLearner(context, resolve, clock, session, expires, started)
+    return new CurrentActivityLearner(
+      context,
+      resolve,
+      clock,
+      session,
+      expires,
+      started,
+      teamCandidate,
+    )
   }
 
   get context(): ChildContext {
@@ -103,6 +113,12 @@ export class CurrentActivityLearner {
     return now
   }
 
+  limitTo(deadline: number) {
+    if (!Number.isFinite(deadline)) throw new LearningIdentityUnavailableError()
+    this.#deadline = Math.min(this.#deadline, deadline)
+    this.assertCurrent()
+  }
+
   /** Access may only shorten this phase, never replace its original Study proof. */
   admit(decision: Extract<AccessDecision, { status: 'allowed' }>) {
     this.assertCurrent()
@@ -112,8 +128,7 @@ export class CurrentActivityLearner {
       parsed.authorizationVersion !== this.#context.scope.authorizationVersion
     )
       throw new LearningIdentityUnavailableError()
-    this.#deadline = Math.min(this.#deadline, Date.parse(parsed.validUntil))
-    this.assertCurrent()
+    this.limitTo(Date.parse(parsed.validUntil))
     return decision
   }
 
@@ -156,6 +171,7 @@ export class CurrentActivityLearner {
       this.#session,
       this.#sessionDeadline,
       started,
+      this.teamCandidate,
     )
   }
 }

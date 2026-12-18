@@ -1,7 +1,12 @@
 import { beforeAll, describe, expect, test } from 'bun:test'
 import * as Blockly from 'blockly/core'
 import { registerExtensionBlocks } from '../../../blockly/blocks'
+import {
+  registerExtensionWorkspaceSerializers,
+  setExtensionWorkspaceData,
+} from '../../../blockly/extensionWorkspaceData'
 import { ensureBlocklyInitialized } from '../../../blockly/setup'
+import { CENA_STAGE_DATA_KEY } from '../areas'
 import { FieldCenaWord } from '../blocklyWords'
 import { cenaVivaBlocks } from '../blocks'
 import { CENA_DRAWERS } from '../catalog'
@@ -22,6 +27,7 @@ import {
 beforeAll(() => {
   ensureBlocklyInitialized()
   registerExtensionBlocks(cenaVivaBlocks)
+  registerExtensionWorkspaceSerializers()
 })
 
 const decode = (src: string) => decodeURIComponent(src.slice(src.indexOf(',') + 1))
@@ -179,6 +185,63 @@ describe('Trocar pose mostra o próprio personagem (15/12/2026)', () => {
   const PNG = 'data:image/png;base64,AAAA'
   const drawing = (extra: Record<string, unknown>) =>
     ({ name: 'heroi', kind: 'image', dataUrl: PNG, ...extra }) as never
+
+  test('reabre Subir na mesa e mantém quatro direções no palco plano', () => {
+    const ws = workspaceWith(true)
+    setExtensionWorkspaceData(ws, CENA_STAGE_DATA_KEY, { palco: '3d' })
+    const andar = ws.newBlock('sz_cv_andar')
+    andar.setFieldValue('subir', 'SETA')
+    const restored = workspaceWith(true)
+    Blockly.serialization.workspaces.load(Blockly.serialization.workspaces.save(ws), restored)
+    const copy = restored.getBlocksByType('sz_cv_andar', false)[0]!
+    expect(copy.getFieldValue('SETA')).toBe('subir')
+    expect(optionSources(copy, 'SETA')).toHaveLength(6)
+    expect(optionSources(workspaceWith(true).newBlock('sz_cv_andar'), 'SETA')).toHaveLength(4)
+  })
+  test('da pose única à cópia no mesmo personagem e até quatro quadros no Explorador', () => {
+    let count = 1
+    const ws = workspaceWith(true)
+    const edit: string[] = []
+    const props = {
+      __szAssets: () => [
+        drawing({
+          width: count * 32,
+          height: 32,
+          libId: 'personal:rosto',
+          libOrigin: 'pinta',
+          sprite: { frameW: 32, frameH: 32, animations: [] },
+        }),
+      ],
+      __szCenaEditPose: (id: string) => edit.push(id),
+    }
+    Object.assign(ws, props)
+    const hat = ws.newBlock('sz_frame_cv_comecar')
+    hat.setFieldValue('heroi', 'QUEM')
+    const pose = ws.newBlock('sz_cv_desenho')
+    hat.nextConnection?.connect(pose.previousConnection as Blockly.Connection)
+    const field = pose.getField('QUADRO') as Blockly.FieldDropdown
+    expect(optionSources(pose, 'QUADRO').map(decode)[1]).toContain('<circle')
+    const select = () =>
+      (
+        field as unknown as { onItemSelected_: (menu: unknown, item: unknown) => void }
+      ).onItemSelected_(null, { getValue: () => '2' })
+    select()
+    expect(edit).toEqual(['rosto'])
+    count = 2
+    expect(optionSources(pose, 'QUADRO').map(decode)[1]).toContain('viewBox="32 0 32 32"')
+    expect(pose.getRootBlock()).toBe(hat)
+    count = 4
+    expect(optionSources(pose, 'QUADRO')).toHaveLength(2)
+    const explorer = workspaceWith(true)
+    Object.assign(explorer, props, { __szCenaExplorador: true })
+    Blockly.serialization.workspaces.load(Blockly.serialization.workspaces.save(ws), explorer)
+    const fourth = explorer.getBlocksByType('sz_cv_desenho', false)[0]!
+    expect(optionSources(fourth, 'QUADRO').map(decode)[3]).toContain('viewBox="96 0 32 32"')
+    fourth.setFieldValue('4', 'QUADRO')
+    const saved = Blockly.serialization.workspaces.save(explorer)
+    Blockly.serialization.workspaces.load(saved, explorer)
+    expect(explorer.getBlocksByType('sz_cv_desenho', false)[0]?.getFieldValue('QUADRO')).toBe('4')
+  })
 
   test('arte pronta: a pose 1 e a pose 2 do personagem', () => {
     const one = decode(cenaActorPoseArt('pronta:gato', 1, []) ?? '')

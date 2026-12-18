@@ -332,6 +332,21 @@ try {
       }
     }
   }
+  // Simulado do Arquiteto. A pausa precisa acomodar os dois comandos mesmo no retrato estreito.
+  await pequeno.goto(`${base}/?simulado=arquiteto/exemplo`)
+  await pequeno.getByRole('button', { name: 'Começar', exact: true }).click()
+  for (let i = 0; i < 3; i++)
+    await pequeno.getByRole('button', { name: 'Pular', exact: true }).click()
+  const pausa = pequeno.locator('[data-simulado-arquiteto][data-tela="pausa"]')
+  await pausa.waitFor()
+  await pequeno.evaluate(() => document.fonts.ready)
+  for (const name of ['Ver o plano', 'Mostrar o tempo']) {
+    const area = await pausa.getByRole('button', { name, exact: true }).boundingBox()
+    if (!area || area.x < 0 || area.x + area.width > 320 || area.height < 44)
+      throw new Error(
+        `Pausa do Arquiteto em 320 px: botão fora da tela ou pequeno demais (${name})`,
+      )
+  }
   await pequeno.close()
 
   // Os 13 cartões do Intermediário e os 13 do Avançado no celular: testar no brinquedo, voltar, errar (ouve o porquê

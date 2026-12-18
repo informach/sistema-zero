@@ -15,6 +15,7 @@ import { COPY } from '../../../core/copy'
 import {
   createPixelSpriteAsset,
   createVectorBackgroundAsset,
+  createVectorSpriteAsset,
   type PintaAsset,
 } from '../../../core/project'
 import type { PintaHostAdapter, PintaHostChrome } from '../../../core/types'
@@ -88,6 +89,29 @@ const desfazer = () => screen.getByRole('button', { name: COPY.faisca.undo }) as
 function chromeCom(extra: Partial<PintaHostChrome>): PintaHostChrome {
   return { menu: null, status: null, back: null, account: null, ...extra }
 }
+
+test('Fazer outra pose copia o desenho e separa as edições sem uma terceira pose', async () => {
+  const persistence = await abrir(createVectorSpriteAsset({ name: 'rosto', frameSize: 128 }))
+  const button = (name: string) => screen.getByRole('button', { name })
+  fireEvent.click(button('Fazer outra pose'))
+  expect(screen.queryByRole('button', { name: 'Pose 2' }) === null).toBe(true)
+  tocarNoPalco(220, 160)
+  fireEvent.click(button('Fazer outra pose'))
+  expect(button('Pose 2').getAttribute('aria-pressed')).toBe('true')
+  expect(screen.queryByRole('button', { name: 'Fazer outra pose' }) === null).toBe(true)
+  tocarNoPalco(265, 184)
+  fireEvent.click(button('Pose 1'))
+  expect(button('Pose 1').getAttribute('aria-pressed')).toBe('true')
+  await waitFor(
+    async () => {
+      const [asset] = await persistence.listAllAssets()
+      expect(
+        asset?.kind === 'vector-sprite' ? asset.animations[0]?.frames.map((f) => f.length) : [],
+      ).toEqual([1, 2])
+    },
+    { timeout: 4500 },
+  )
+})
 
 describe('a barra da Faísca', () => {
   test('Voltar, nome com "Guardado", Desfazer e Pronto!; sem Tamanho, Baixar, Usar no Estúdio, Refazer e atalhos', async () => {

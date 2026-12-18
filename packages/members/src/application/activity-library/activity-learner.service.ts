@@ -44,7 +44,11 @@ export class ActivityLearnerService {
     },
   ) {}
 
-  private async assertReadable(actor: Actor, libraryId: string) {
+  private async assertReadable(
+    actor: Actor,
+    libraryId: string,
+    team?: (id: string) => Promise<string | null>,
+  ) {
     let unavailable = false
     for (const catalogAudience of ['family', 'institution'] as const) {
       const decision = await this.deps.access.decide({
@@ -53,6 +57,14 @@ export class ActivityLearnerService {
         action: 'read',
       })
       if (decision.status === 'allowed') return
+      if (
+        catalogAudience === 'family' &&
+        decision.status === 'denied' &&
+        decision.reason === 'not_covered' &&
+        team &&
+        (await team(libraryId))
+      )
+        return
       if (decision.status === 'temporarily_unavailable') unavailable = true
     }
     if (unavailable) throw new ActivityAccessUnavailableError()
@@ -68,10 +80,15 @@ export class ActivityLearnerService {
     actor: Actor,
     revisionId: string,
     variantId: string | null,
+    team?: (id: string) => Promise<string | null>,
   ): Promise<LearnerActivityRevision> {
     const pinned = await this.deps.repository.pinnedRevision(revisionId)
     if (!pinned) throw new ActivityAccessDeniedError()
-    await this.assertReadable(actor, pinned.revision.libraryId)
+    await this.assertReadable(
+      actor,
+      pinned.revision.libraryId,
+      pinned.revision.current && !pinned.revision.withdrawal ? team : undefined,
+    )
     if (pinned.revision.withdrawal?.blocksExecution) throw new ActivityRevisionWithdrawnError()
     const home = pinned.content.variants.filter((variant) => variant.audience === 'home')
     const selected = variantId ? home.find((variant) => variant.id === variantId) : home[0]

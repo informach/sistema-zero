@@ -9,12 +9,14 @@
  * (figura branca no campo escuro), e o mesmo projeto abre igual nas outras faixas.
  */
 import * as Blockly from 'blockly/core'
+import { personalIdOf } from '../../asset-library/personalAssetMerge'
 import { FieldActorPicker } from '../../blockly/fields/FieldActorPicker'
 import { primeSpeech, speak, speechAvailable } from '../../core/deviceSpeech'
 import type { ProjectAsset } from '../../core/projectAssets'
 import { CENA_READY_ART } from './art'
-import { cenaActorPoseArt, posePreviews } from './assetPicture'
-import { CENA_BLOCKS, CENA_DRAWERS, cenaEntryOfBlock } from './catalog'
+import { cenaActorPoseArt, drawingPoseCount, posePreviews } from './assetPicture'
+import { usesTableStage } from './blocks'
+import { CENA_BLOCKS, CENA_DRAWERS, CENA_TABLE_DIRECTIONS, cenaEntryOfBlock } from './catalog'
 import { CENA_BELLS, CENA_DOTS, CENA_ICONS, CENA_STAR_COUNTS } from './icons'
 import { CENA_STARTER_ACTOR } from './stageGrid'
 
@@ -22,6 +24,8 @@ export { cenaActorPoseArt } from './assetPicture'
 
 interface PillsWorkspace {
   __szCenaPills?: boolean
+  __szCenaExplorador?: boolean
+  __szCenaEditPose?: (id: string) => void
   __szAssets?: () => ProjectAsset[]
   targetWorkspace?: PillsWorkspace | null
 }
@@ -301,12 +305,20 @@ let platformWords: ReadonlySet<string> | null = null
  */
 export function isCenaPlatformWord(text: string): boolean {
   if (!platformWords) {
-    const words = new Set<string>([CENA_STARTER_ACTOR, 'pose um', 'pose dois'])
+    const words = new Set<string>([
+      CENA_STARTER_ACTOR,
+      'pose um',
+      'pose dois',
+      'pose três',
+      'pose quatro',
+      'Fazer outra pose no Pinta',
+    ])
     for (const entry of CENA_BLOCKS) {
       words.add(entry.word)
       for (const part of entry.parts)
         for (const option of part.options ?? []) words.add(option.label)
     }
+    for (const arrow of CENA_TABLE_DIRECTIONS) words.add(arrow.label)
     for (const art of CENA_READY_ART) words.add(art.label)
     platformWords = words
   }
@@ -386,29 +398,64 @@ const MENU_WORD_CLASS = 'sz-cv-menu-palavra'
 const POSE_WORDS = new Map<string, CenaMenuLook>([
   ['1', { word: 'pose 1' }],
   ['2', { word: 'pose 2' }],
+  ['3', { word: 'pose 3' }],
+  ['4', { word: 'pose 4' }],
 ])
 
 interface DropdownSelection {
   selectedOption?: Blockly.MenuOption
 }
 
-/**
- * O Trocar pose mostra o personagem do "Quando" nas duas poses (pedido dela, 15/12/2026), no
- * lugar das figuras de desenho. Os valores continuam '1' e '2' (IR, código e projeto iguais).
- * As opções vêm de um gerador lido na hora; quem faz muda (o bloco foi para outro "Quando", o
- * `QUEM` do chapéu trocou), e a pílula se refaz no próximo desenho do campo.
- */
-function dressPoseField(field: Blockly.FieldDropdown, fallback: ImageOption[]): void {
+const ADD_POSE = svg(
+  48,
+  '<circle cx="24" cy="24" r="21" fill="#e1edff"/><path stroke="#225cc0" stroke-width="5" stroke-linecap="round" d="M24 12v24M12 24h24"/>',
+)
+const POSE_NAMES = ['um', 'dois', 'três', 'quatro']
+
+/** O desenho vem do chapéu atual. A ação de criar outra pose nunca vira um valor de programa. */
+function dressPoseField(
+  field: Blockly.FieldDropdown,
+  fallback: ImageOption[],
+  words: Map<string, CenaMenuLook>,
+): void {
   const block = field.getSourceBlock()
   if (!block) return
+  const ws = block.workspace as PillsWorkspace
+  const max = ws.__szCenaExplorador ? 4 : 2
+  let createFor: string | null = null
+  const dropdown = field as unknown as {
+    onItemSelected_: (menu: unknown, item: { getValue: () => unknown }) => void
+  }
+  const choose = dropdown.onItemSelected_
+  dropdown.onItemSelected_ = function (menu, item) {
+    if (item.getValue() === '2' && createFor && ws.__szCenaEditPose) {
+      const id = createFor
+      const current = projectAssetsOf(block).find((asset) => asset.name === actorOf(block))
+      if (current && personalIdOf(current) === id && drawingPoseCount(current) === 1) {
+        field.setValue('2')
+        ws.__szCenaEditPose(id)
+        return
+      }
+    }
+    choose.call(this, menu, item)
+  }
   let shownFor: string | null | undefined
   let previewAsset: ProjectAsset | undefined
-  let pictures: readonly [string, string] | undefined
+  let pictures: readonly string[] | undefined
   const options = (): ImageOption[] => {
     const source = field.getSourceBlock()
     const who = actorOf(source)
     const assets = projectAssetsOf(source)
     const asset = assets.find((item) => item.name === who)
+    const linked = asset?.kind === 'image' && asset.libOrigin === 'pinta'
+    const total =
+      asset?.kind === 'image' && (linked || asset.sprite)
+        ? Math.min(max, drawingPoseCount(asset))
+        : !who
+          ? max
+          : 2
+    createFor = linked && total === 1 && ws.__szCenaEditPose ? personalIdOf(asset) : null
+    words.set('2', { word: createFor ? 'Criar no Pinta' : 'pose 2' })
     if (asset !== previewAsset) {
       previewAsset = asset
       pictures = undefined
@@ -422,18 +469,22 @@ function dressPoseField(field: Blockly.FieldDropdown, fallback: ImageOption[]): 
             const menu = Blockly.DropDownDiv.getContentDiv()
             menu?.querySelectorAll<HTMLImageElement>('.blocklyMenuItem img').forEach((img, i) => {
               const src = pair[i]
-              if (src) img.src = src
+              if (src && !(i === 1 && createFor)) img.src = src
             })
           }
         })
     }
-    return fallback.map(([image, value]) => {
-      const pose = value === '2' ? 2 : 1
+    return Array.from({ length: createFor ? 2 : total }, (_, index): ImageOption => {
+      const value = String(index + 1)
+      const pose = index + 1
+      const image = fallback[Math.min(index, 1)]![0]
+      if (pose === 2 && createFor)
+        return [{ src: ADD_POSE, width: 44, height: 44, alt: 'Fazer outra pose no Pinta' }, value]
       const src = pictures?.[pose - 1] ?? cenaActorPoseArt(who, pose, assets)
       if (!src) return [image, value]
       const size = svgSize(src)
       return [
-        { src, width: size.width, height: size.height, alt: `pose ${pose === 2 ? 'dois' : 'um'}` },
+        { src, width: size.width, height: size.height, alt: `pose ${POSE_NAMES[index]}` },
         value,
       ]
     })
@@ -449,7 +500,8 @@ function dressPoseField(field: Blockly.FieldDropdown, fallback: ImageOption[]): 
       const who = actorOf(this.getSourceBlock())
       shownFor = who
       const value = this.getValue()
-      const chosen = (this.getOptions(false) as ImageOption[]).find(([, v]) => v === value)
+      const options = this.getOptions(false) as ImageOption[]
+      const chosen = options.find(([, v]) => v === value) ?? options[0]
       if (chosen) (this as unknown as DropdownSelection).selectedOption = chosen
       render.call(this)
     }
@@ -610,6 +662,16 @@ function navyChevron(field: Blockly.FieldDropdown): void {
  * Bloco de fora do catálogo, ou workspace sem a marca: nada.
  */
 export function applyCenaPills(block: Blockly.Block): void {
+  const ws = (block.workspace as PillsWorkspace).targetWorkspace ?? block.workspace
+  const table = block.type === 'sz_cv_andar' && usesTableStage(ws)
+  const arrows = block.getField('SETA')
+  if (table && arrows instanceof Blockly.FieldDropdown)
+    arrows.setOptions(
+      CENA_TABLE_DIRECTIONS.map(
+        ({ label, src, value }) =>
+          [{ src, width: 48, height: 48, alt: label }, value] as Blockly.MenuOption,
+      ),
+    )
   if (!cenaPillsOn(block.workspace)) return
   const entry = cenaEntryOfBlock(block.type)
   const colour = CENA_DRAWERS.find((drawer) => drawer.id === entry?.drawer)?.colour
@@ -630,9 +692,13 @@ export function applyCenaPills(block: Blockly.Block): void {
         field.name ?? '',
       )
       if (look) field.setOptions(look.options)
+      if (table && field.name === 'SETA' && look) {
+        for (const { label, value } of CENA_TABLE_DIRECTIONS) look.menu.set(value, { word: label })
+      }
       if (field.name === 'QUADRO' && look) {
-        dressPoseField(field, look.options)
-        markMenu(field, colour, false, POSE_WORDS)
+        const words = new Map(POSE_WORDS)
+        dressPoseField(field, look.options, words)
+        markMenu(field, colour, false, words)
         continue
       }
       markMenu(field, colour, field.name === 'SETA', look?.menu ?? null)

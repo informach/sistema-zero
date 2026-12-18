@@ -106,6 +106,7 @@ import { useEditorHistory, usePendingEditorEdits } from '../../state/studioStore
 import { useUIStore, useUIStoreApi } from '../../state/uiStore'
 import { useStudioGuided } from '../../studio/authoring'
 import { useStudioConfig } from '../../studio/config'
+import { useStudioEditDrawing } from '../../studio/edit-drawing'
 import { useT } from '../../studio/i18n'
 import { useStudioLayout } from '../../studio/layoutContext'
 import { useStudioExecution } from '../../studio/observation'
@@ -393,6 +394,9 @@ export function BlocklyPanel({ className, onWorkspaceReady }: BlocklyPanelProps)
   const applyProjectState = useProjectStore((s) => s.applyProjectState)
   const hydrateProjectState = useProjectStore((s) => s.hydrateProjectState)
   const projectStoreApi = useProjectStoreApi()
+  const editDrawing = useStudioEditDrawing()
+  const editDrawingRef = useRef(editDrawing)
+  editDrawingRef.current = editDrawing
   const diagnosticsStoreApi = useDiagnosticsStoreApi()
   const pendingEditorEdits = usePendingEditorEdits()
   const editorHistory = useEditorHistory()
@@ -1722,6 +1726,12 @@ export function BlocklyPanel({ className, onWorkspaceReady }: BlocklyPanelProps)
     // Os campos da Cena Viva em pílula branca (Faísca e Explorador, L3 da proposta do canvas).
     ;(injected as unknown as { __szCenaPills?: boolean }).__szCenaPills =
       faiscaRef.current || exploradorRef.current
+    Object.assign(injected, {
+      __szCenaExplorador: exploradorRef.current,
+      __szCenaEditPose: editDrawingRef.current
+        ? (id: string) => editDrawingRef.current?.(id, undefined, true)
+        : undefined,
+    })
     // A palavra do Explorador no tamanho da prancha E9 (a regra é da página, fora do modo Faísca).
     if (blockWordsRef.current || exploradorRef.current) ensureCenaDrawerStyle()
     const detachFaisca = faiscaRef.current
@@ -1761,6 +1771,10 @@ export function BlocklyPanel({ className, onWorkspaceReady }: BlocklyPanelProps)
       if (assets === prevAssets) return
       prevAssets = assets
       refreshSpriteThumbs(injected)
+      if (faiscaRef.current || exploradorRef.current) {
+        for (const block of injected.getBlocksByType('sz_cv_desenho', false))
+          block.getField('QUADRO')?.forceRerender()
+      }
       // Assets chegam DEPOIS do blocksState (hidratação async): re-deriva os
       // nomes quando o metadado do Pinta aparecer/mudar.
       refreshAnimationNames(injected)

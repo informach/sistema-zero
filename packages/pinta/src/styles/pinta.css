@@ -1898,6 +1898,17 @@
 }
 
 /* A faixa dos Quadros (só no personagem). */
+[data-pinta-theme] .pin-faisca-quadros:has([data-poses]) { gap: .5rem; }
+[data-pinta-theme] .pin-faisca-quadros .pin-faisca-quadro[data-poses] {
+  display: flex;
+  width: auto;
+  padding: 0 .75rem;
+  gap: .375rem;
+  font: inherit;
+  font-weight: 800;
+  color: #174da4;
+  line-height: 1.15;
+}
 [data-pinta-theme] .pin-faisca-quadros {
   display: flex;
   flex: none;

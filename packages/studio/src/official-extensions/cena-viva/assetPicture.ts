@@ -78,70 +78,94 @@ function actorPicture(
 
 /** A moldura atrás da tinta revela o giro até numa bola ou num desenho branco.
  * O quadrado de 36 px cabe inteiro ao girar 24 graus em 48 px. */
-function singlePose(body: string, pose: 1 | 2, card = false) {
+function singlePose(body: string, pose: number, card = false) {
   const turn = pose === 2 ? `rotate(${CENA_POSE_TILT} 24 24) ` : ''
   const transform = card ? 'translate(6 6) scale(.9)' : 'translate(4 4)'
   const back = card ? '<rect width="40" height="40" rx="5" fill="#dae8fd"/>' : ''
   return poseSvg(`<g transform="${turn}${transform}">${back}${body}</g>`)
 }
 
-function poseFrame({ width, height, sprite }: ProjectAsset, pose: 1 | 2) {
+export function drawingPoseCount({ width, height, sprite }: ProjectAsset) {
+  if (!width || !height || !sprite?.frameW || !sprite.frameH) return 1
+  const cells = Math.floor(width / sprite.frameW) * Math.floor(height / sprite.frameH)
+  const used = sprite.animations.reduce((end, animation) => Math.max(end, animation.to + 1), 0)
+  return Math.max(1, Math.min(4, cells, used || cells))
+}
+
+function poseFrame({ width, height, sprite }: ProjectAsset, pose: number) {
   if (!width || !height || !sprite?.frameW || !sprite.frameH) return
   const { frameW: w, frameH: h } = sprite
   const cols = Math.floor(width / w)
-  if (cols * Math.floor(height / h) < 2) return
+  if (cols * Math.floor(height / h) < Math.max(2, pose)) return
   const index = pose - 1
   return { x: (index % cols) * w, y: Math.floor(index / cols) * h, w, h, width, height }
 }
 
 /** Uma leitura por imagem. Uma folha com mais poses preserva a posição
  * relativa dos quadros. O desenho do projeto e o palco ficam intactos. */
-type PosePair = readonly [string, string]
-const previews = new WeakMap<ProjectAsset, Promise<PosePair | undefined>>()
+type PoseImages = readonly string[]
+const previews = new WeakMap<ProjectAsset, Promise<PoseImages | undefined>>()
 
 export function posePreviews(asset: ProjectAsset) {
   if (
     asset.kind !== 'image' ||
-    poseFrame(asset, 2) ||
     !asset.dataUrl.startsWith('data:image/') ||
     typeof Image === 'undefined'
   )
     return
   let result = previews.get(asset)
   if (!result) {
-    result = fitPoses(asset.dataUrl)
+    result = fitPoses(asset)
     previews.set(asset, result)
   }
   return result
 }
 
-async function fitPoses(dataUrl: string): Promise<PosePair | undefined> {
+async function fitPoses(asset: ProjectAsset): Promise<PoseImages | undefined> {
   try {
     const source = new Image()
-    source.src = dataUrl
+    source.src = asset.dataUrl
     await source.decode()
     const canvas = document.createElement('canvas')
     const side = 144
     canvas.width = canvas.height = side
     const ctx = canvas.getContext('2d')
     if (!ctx) return
-    const scale = side / Math.max(source.naturalWidth, source.naturalHeight)
-    const w = source.naturalWidth * scale
-    const h = source.naturalHeight * scale
-    ctx.drawImage(source, (side - w) / 2, (side - h) / 2, w, h)
+    const total = drawingPoseCount(asset)
+    const positions = Array.from(
+      { length: total },
+      (_, i) =>
+        poseFrame(asset, i + 1) ?? { x: 0, y: 0, w: source.naturalWidth, h: source.naturalHeight },
+    )
+    const { w: width, h: height } = positions[0]!
+    const scale = side / Math.max(width, height)
+    const w = width * scale
+    const h = height * scale
+    function draw(context: CanvasRenderingContext2D, i: number, zoom = 1, x = 0, y = 0) {
+      const rect = positions[i]!
+      context.drawImage(
+        source,
+        rect.x,
+        rect.y,
+        width,
+        height,
+        x + ((side - w) * zoom) / 2,
+        y + ((side - h) * zoom) / 2,
+        w * zoom,
+        h * zoom,
+      )
+    }
+    // A mesma janela em todas as poses preserva o movimento e amplia desenhos pequenos.
+    for (let i = 0; i < positions.length; i++) draw(ctx, i)
     const fit = characterPlacement(ctx.getImageData(0, 0, side, side))
     if (!fit) return
-    ctx.clearRect(0, 0, side, side)
-    const zoom = fit.width / side
-    ctx.drawImage(
-      source,
-      fit.x + ((side - w) * zoom) / 2,
-      fit.y + ((side - h) * zoom) / 2,
-      w * zoom,
-      h * zoom,
-    )
-    const body = actorPicture(canvas.toDataURL())
-    return [singlePose(body, 1, true), singlePose(body, 2, true)]
+    const images = positions.map((_, i) => {
+      ctx.clearRect(0, 0, side, side)
+      draw(ctx, i, fit.width / side, fit.x, fit.y)
+      return actorPicture(canvas.toDataURL())
+    })
+    if (total === 1) return [singlePose(images[0]!, 1, true), singlePose(images[0]!, 2, true)]
+    return images.map((body) => singlePose(body, 1, true))
   } catch {
     // Sem leitura de pixels, o bloco e o menu mantêm as figuras originais.
     return undefined
@@ -149,14 +173,14 @@ async function fitPoses(dataUrl: string): Promise<PosePair | undefined> {
 }
 
 /**
- * A figura do personagem numa pose (1 ou 2), do tamanho da pílula. Arte pronta: o desenho da pose
- * (`svg2` na pose 2). Desenho do projeto com quadros (`sprite.frameW`/`frameH`): o 1º ou o 2º quadro, a
+ * A figura do personagem numa pose, do tamanho da pílula. Arte pronta: o desenho da pose
+ * (`svg2` na pose 2). Desenho do projeto com quadros (`sprite.frameW`/`frameH`): até quatro quadros, a
  * mesma conta do palco (`frameRect` de `runtimeStage.ts`). Sem segunda pose, a figura inclinada.
  * Peça do Molda: o ícone da peça. Sem personagem: `null` (fica a figura de antes).
  */
 export function cenaActorPoseArt(
   who: string | null,
-  pose: 1 | 2,
+  pose: number,
   assets: readonly ProjectAsset[],
 ): string | null {
   if (!who) return null

@@ -189,7 +189,7 @@ export const cenaEngineSource = `
       var col = Number(member.coluna), row = Number(member.linha);
       if (!inside(col, row)) return;
       S.actors[member.quem] = {
-        quem: member.quem, col: col, row: row, startCol: col, startRow: row,
+        quem: member.quem, col: col, row: row, startCol: col, startRow: row, level: 0,
         visible: true, size: 1, face: '', frame: 1, flip: false
       };
       S.order.push(member.quem);
@@ -204,7 +204,7 @@ export const cenaEngineSource = `
     S.order.forEach(function (other) {
       if (other === moved) return;
       var b = actor(other), key = pairKey(moved, other);
-      var now = !!b && a.visible && b.visible && a.col === b.col && a.row === b.row;
+      var now = !!b && a.visible && b.visible && a.col === b.col && a.row === b.row && a.level === b.level;
       var before = !!S.touching[key];
       if (now) S.touching[key] = true; else delete S.touching[key];
       if (now && !before) {
@@ -263,7 +263,7 @@ export const cenaEngineSource = `
       if (untilTimeLeft(thread) <= 0) { halt(thread, 'A repetição esperou demais. A sequência parou; confira a condição e rode de novo.'); return; }
       if (thread.path.length) {
         var cell = thread.path.shift();
-        schedule(thread, moveTo(thread.script.quem, cell[0], cell[1], thread));
+        schedule(thread, moveTo(thread.script.quem, cell[0], cell[1], thread, cell[2]));
         return;
       }
       var frame = thread.frames[thread.frames.length - 1];
@@ -309,11 +309,12 @@ export const cenaEngineSource = `
     traceSoon();
   }
 
-  function moveTo(name, col, row, thread) {
+  function moveTo(name, col, row, thread, level) {
     var a = actor(name);
     if (!a || !inside(col, row)) return 0;
     a.col = col; a.row = row;
-    call('move', name, col, row, STEP_MS);
+    if (level != null) a.level = level;
+    call('move', name, col, row, STEP_MS, a.level);
     // A chegada atualiza o contato mesmo se o evento substituiu seu próprio roteiro.
     // Uma guarda ou troca de cena, porém, não pode disparar encontros atrasados.
     var generation = S.signalGeneration;
@@ -322,10 +323,12 @@ export const cenaEngineSource = `
   }
 
   /** Caminho casa a casa: primeiro na horizontal, depois na vertical (como a seta mostra). */
-  function pathTo(a, col, row) {
+  function pathTo(a, col, row, level) {
     var cells = [], c = a.col, r = a.row;
     while (c !== col) { c += col > c ? 1 : -1; cells.push([c, r]); }
     while (r !== row) { r += row > r ? 1 : -1; cells.push([c, r]); }
+    var h = a.level;
+    while (h !== level) { h += level > h ? 1 : -1; cells.push([c, r, h]); }
     return cells;
   }
 
@@ -336,21 +339,26 @@ export const cenaEngineSource = `
     if (TRACE) call('agindo', name, step.m, arg);
     switch (step.m) {
       case 'passo': {
+        if (arg === 'subir' || arg === 'descer') {
+          if (!S.def || S.def.palco !== '3d') return 0;
+          var to = Math.max(0, Math.min(5, a.level + (arg === 'subir' ? 1 : -1)));
+          return moveTo(name, a.col, a.row, thread, to);
+        }
         var d = DIR[arg];
         if (!d) return 0;
         var col = a.col + d[0], row = a.row + d[1];
         // Na borda do palco o personagem fica onde está (e o passo ainda leva o seu tempo).
-        if (!inside(col, row)) { call('move', name, a.col, a.row, STEP_MS); return STEP_MS; }
+        if (!inside(col, row)) { call('move', name, a.col, a.row, STEP_MS, a.level); return STEP_MS; }
         return moveTo(name, col, row, thread);
       }
       case 'pular': call('jump', name, JUMP_MS); return JUMP_MS;
       case 'irAte': {
         var target = actor(arg);
         if (!target || target === a) return 0;
-        thread.path = pathTo(a, target.col, target.row);
+        thread.path = pathTo(a, target.col, target.row, target.level);
         return 0;
       }
-      case 'voltar': thread.path = pathTo(a, a.startCol, a.startRow); return 0;
+      case 'voltar': thread.path = pathTo(a, a.startCol, a.startRow, 0); return 0;
       case 'cara':
         if (['feliz', 'triste', 'bravo', 'surpreso'].indexOf(arg) < 0) return 0;
         a.face = arg; call('face', name, arg); return 0;
@@ -365,7 +373,7 @@ export const cenaEngineSource = `
       case 'tamanho':
         a.size = Math.max(MIN_SIZE, Math.min(MAX_SIZE, arg === 'diminuir' ? a.size / SIZE_STEP : a.size * SIZE_STEP));
         call('size', name, a.size); return 0;
-      case 'desenho': a.frame = Number(arg) === 2 ? 2 : 1; call('frame', name, a.frame); return window.__szCenaVivaJeito === 'faisca' ? STEP_MS : 0;
+      case 'desenho': a.frame = /^[1-4]$/.test(String(arg)) ? Number(arg) : 1; call('frame', name, a.frame); return window.__szCenaVivaJeito === 'faisca' ? STEP_MS : 0;
       // Virar: cada vez olha para o outro lado (espelho).
       case 'virar': a.flip = !a.flip; call('flip', name, a.flip); return 0;
       case 'luz': {
@@ -598,7 +606,9 @@ export const cenaEngineSource = `
       fim: S.ended, rodando: S.threads.length,
       personagens: S.order.map(function (name) {
         var a = S.actors[name];
-        return { quem: name, coluna: a.col, linha: a.row, aparece: a.visible, tamanho: a.size, cara: a.face, desenho: a.frame, virado: a.flip };
+        var state = { quem: name, coluna: a.col, linha: a.row, aparece: a.visible, tamanho: a.size, cara: a.face, desenho: a.frame, virado: a.flip };
+        if (S.def && S.def.palco === '3d') state.altura = a.level;
+        return state;
       })
     };
   };

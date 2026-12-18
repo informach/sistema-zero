@@ -168,6 +168,25 @@ export const CENA_DIRECTIONS: readonly CenaOption[] = [
   option('cima', 'para cima', CENA_ICONS.cima),
   option('baixo', 'para baixo', CENA_ICONS.baixo),
 ]
+// Na mesa, cima/baixo continuam sendo os passos antigos no chão (−Z/+Z).
+// As setas seguem a projeção da câmera, com a altura separada à direita.
+function tableArrow(degrees: number, vertical = false) {
+  const floor = vertical ? '<path d="M10 42h28"/>' : ''
+  return (
+    'data:image/svg+xml;charset=utf-8,' +
+    encodeURIComponent(
+      `<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 48 48"><g fill="none" stroke="#ffffff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path transform="rotate(${degrees} 24 22)" d="M24 37V7m-12 12L24 7l12 12"/>${floor}</g></svg>`,
+    )
+  )
+}
+export const CENA_TABLE_DIRECTIONS = [
+  option('direita', 'direita', tableArrow(117)),
+  option('esquerda', 'esquerda', tableArrow(-63)),
+  option('cima', 'trás', tableArrow(63)),
+  option('baixo', 'frente', tableArrow(-117)),
+  option('subir', 'subir', tableArrow(0, true)),
+  option('descer', 'descer', tableArrow(180, true)),
+]
 // Até 5: a largura do palco são 5 passos (pedido dela, 16/12/2026).
 const STEPS = dotsOptions(['uma casa', 'duas casas', 'três casas', 'quatro casas', 'cinco casas'])
 const STARS = dotsOptions(['uma estrela', 'duas estrelas', 'três estrelas'])
@@ -615,6 +634,8 @@ export const CENA_RECORDING_NAME = /^fala-(\d{1,3})$/
  */
 export function cenaArgFits(part: CenaPart, value: unknown): value is string {
   if (typeof value !== 'string') return false
+  if (part.name === 'QUADRO') return /^[1-4]$/.test(value)
+  if (part.name === 'SETA') return CENA_TABLE_DIRECTIONS.some((o) => o.value === value)
   if (part.kind === 'select') return Boolean(part.options?.some((o) => o.value === value))
   if (part.kind === 'recording') return CENA_RECORDING_NAME.test(value)
   return isCenaName(value)
@@ -631,10 +652,16 @@ export function cenaArgsFit(parts: readonly CenaPart[], args: readonly unknown[]
 export function cenaSpeech(
   entry: CenaBlockEntry,
   values: Readonly<Record<string, string>>,
+  table = false,
 ): string {
   const chosen = cenaFieldParts(entry)
     .filter((part) => part.kind === 'select')
-    .map((part) => part.options?.find((o) => o.value === values[part.name])?.label)
+    .map(
+      (part) =>
+        (table && part.name === 'SETA' ? CENA_TABLE_DIRECTIONS : part.options)?.find(
+          (o) => o.value === values[part.name],
+        )?.label,
+    )
     .filter((label): label is string => Boolean(label))
   const choice = chosen[0]
   if (entry.method === 'se' && choice)

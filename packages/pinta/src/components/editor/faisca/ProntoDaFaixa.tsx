@@ -23,6 +23,7 @@ export function Festa({
   open,
   onClose,
   onGallery,
+  onReturn,
   obra,
   obraClassName,
   fala = COPY.faisca.festaFala,
@@ -31,6 +32,7 @@ export function Festa({
   onClose: () => void
   /** "Meus desenhos". `null` some com o botão (a aula). */
   onGallery: (() => void) | null
+  onReturn?: () => void
   /** A criação grande. Sem ela, o quadro de vetor do `VectorEditorScope` (as cascas de vetor). */
   obra?: ReactNode
   /** Classe a mais na moldura da criação (o pixel amplia sem suavizar). */
@@ -59,6 +61,15 @@ export function Festa({
           <button type="button" className="pin-faisca-botao" onClick={onClose}>
             {COPY.faisca.continuar}
           </button>
+          {onReturn ? (
+            <button
+              type="button"
+              className="pin-faisca-botao pin-faisca-botao--verde"
+              onClick={onReturn}
+            >
+              Voltar à Cena Viva
+            </button>
+          ) : null}
           {onGallery ? (
             <button
               type="button"

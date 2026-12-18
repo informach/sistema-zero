@@ -237,6 +237,9 @@ export function PintaClient({
     update: updateHandoffProgress,
   } = usePensaMissionHandoff(taskId, 'pinta', viewerId)
   // "Continuar no Estúdio" quando a próxima missão é em outra oficina.
+  const [poseDrawingId] = useState(() =>
+    !taskId && searchParams.get('pose') === '1' ? searchParams.get('desenho') : null,
+  )
   const [initialAssetId] = useState(() => searchParams.get('desenho'))
   useEffect(() => {
     if (initialAssetId && !taskId) router.replace('/pinta')
@@ -402,6 +405,7 @@ export function PintaClient({
       // A tela do Inventor (17/12/2026): o "Falar" do Registro e a autoria pelo apelido.
       ...(renderVoiceInput ? { renderVoiceInput } : {}),
       ...(authorNickname ? { authorNickname } : {}),
+      ...(poseDrawingId && !handoff ? { poseDrawingId } : {}),
       studioOwned: canSendDrawing,
       // "Abrir o Estúdio" (link no sucesso da ponte).
       onOpenStudio: () =>
@@ -479,6 +483,7 @@ export function PintaClient({
     router,
     handoff,
     initialAssetId,
+    poseDrawingId,
     missionSession,
     localNamespace,
     initialCanvas,

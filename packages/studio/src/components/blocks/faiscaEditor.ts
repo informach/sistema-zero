@@ -7,6 +7,7 @@ import { speak as deviceSpeak, primeSpeech, speechAvailable } from '../../core/d
 import type { ProjectAsset } from '../../core/projectAssets'
 import { CENA_STAGE_DATA_KEY } from '../../official-extensions/cena-viva/areas'
 import { cenaReadyArt, svgDataUrl } from '../../official-extensions/cena-viva/art'
+import { usesTableStage } from '../../official-extensions/cena-viva/blocks'
 import { CENA_DRAWERS, isCenaName } from '../../official-extensions/cena-viva/catalog'
 import {
   cenaBlockFieldNames,
@@ -73,7 +74,7 @@ export function attachFaiscaEditor(
         cenaBlockFieldNames(block.type).map((name) => [name, String(block.getFieldValue(name))]),
       )
       const tooltip = typeof block.tooltip === 'string' ? block.tooltip : null
-      const text = cenaBlockSpeech(block.type, values) ?? tooltip
+      const text = cenaBlockSpeech(block.type, values, usesTableStage(block.workspace)) ?? tooltip
       // O "Quem faz" com um desenho do projeto fica na voz do aparelho (o nome é da criança).
       return text ? { text, fixa: cenaBlockSpeechIsFixed(block.type, values) } : null
     },
