@@ -1,11 +1,8 @@
 import { COPY } from '../../core/copy'
 import { TiledImportError } from './errors'
+import { TILED_PACKAGE_LIMITS } from './packageLimits'
 
-/** Tetos do que a criança traz: cada arquivo escolhido e a soma do que sai de um ZIP. */
-export const TILED_PACKAGE_LIMITS = {
-  fileBytes: 32 * 1024 * 1024,
-  unpackedBytes: 128 * 1024 * 1024,
-} as const
+export { TILED_PACKAGE_LIMITS }
 
 const MESSAGES = {
   localImagesOnly: COPY.scene.localImagesOnly,
