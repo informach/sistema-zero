@@ -1,5 +1,14 @@
 import { z } from 'zod'
 import { EXPLORADOR_BASICO_STOPS } from '../activity-games/explorador-basico'
+import {
+  EXAM_DRAWING_HEIGHT,
+  EXAM_DRAWING_WIDTH,
+  EXAM_VOICE_MAX_SECONDS,
+  EXAM_VOICE_MIN_SECONDS,
+  ExamDrawingRefSchema,
+  ExamVoiceRefSchema,
+} from '../activity-interactions/explained-answer'
+import { ACTIVITY_JUSTIFICATION_ANSWER_MAX } from '../activity-interactions/question-schemas'
 import { IdentityUuidSchema } from '../identity'
 
 /** These observations describe tasks, never a clinical diagnosis or a mastery certification. */
@@ -239,41 +248,195 @@ export type ActivityAssessmentQuestionOutcome = z.infer<
 >
 const letter = z.string().regex(/^[A-Z]$/)
 const lessonNumber = z.number().int().min(1).max(99)
-export const ActivityAssessmentQuestionSchema = z
-  .strictObject({
-    number: z.number().int().positive(),
-    theme: z.string().min(1).max(300),
-    lesson: lessonNumber.nullable(),
-    outcome: ActivityAssessmentQuestionOutcomeSchema,
-    /** null é "em branco". */
-    answer: z
-      .strictObject({ letter: letter.nullable(), text: z.string().min(1).max(1_600) })
-      .nullable(),
-    correctLetter: letter.nullable(),
-    /** O porquê da alternativa escolhida, só quando errou. */
-    errorHint: z.string().min(1).max(2_000).nullable(),
-    points: z.number().int().positive().max(99).nullable(),
-    /** Segundos com a questão na tela (do aparelho); null em resposta de antes da medição. */
-    activeSeconds: count.max(7_200).nullable(),
-    /** Quantas vezes pediu a leitura; null em resposta de antes da medição. */
-    readAloud: count.max(99).nullable(),
-    /** Marcou para revisar (a bandeirinha; no Inventor, "vou verificar"); null quando a prova não
-     * tem a marcação. */
-    flagged: z.boolean().nullable(),
-    /** Disse que conferiu ("conferi", Inventor); null quando a prova não tem a marcação. */
-    checked: z.boolean().nullable(),
-    /** O relógio esteve à vista nesta questão (Inventor); null quando a prova não mede. */
-    clockShown: z.boolean().nullable(),
-    /** A nota do responsável na questão explicada (2ª fase da OBMEP: 10, 6, 2 ou 0); null sem nota. */
-    grade: z.number().int().min(0).max(10).nullable(),
+
+/**
+ * A questão explicada (o item c da 2ª fase da OBMEP do Inventor) no relatório do RESPONSÁVEL: o
+ * passo (para dar a nota), o que a criança escreveu, o desenho e a fala, a resposta-modelo e a
+ * rubrica da revisão fixada. Só nesta rota: a da criança e o agregado do Admin nunca levam isto.
+ * O Members manda a CHAVE do desenho e da fala (`…Stored…`); o BFF troca por um link curto e o
+ * navegador só vê o link.
+ */
+export const ASSESSMENT_EXPLAINED_TEXT_MAX = 1_600
+const explainedShape = {
+  stepId: IdentityUuidSchema,
+  /** O que a criança escreveu (cortado a 1.600); null sem texto. */
+  text: z.string().min(1).max(ASSESSMENT_EXPLAINED_TEXT_MAX).nullable(),
+  /** "Um jeito de resolver" e a rubrica, da revisão fixada. */
+  sampleResponse: z.string().min(1).max(ACTIVITY_JUSTIFICATION_ANSWER_MAX).nullable(),
+  rubric: z.array(z.string().min(1).max(1_600)).max(6),
+  /** O responsável pode dar a nota: item c da 2ª fase da OBMEP, entregue e não em branco. */
+  gradable: z.boolean(),
+}
+export const ActivityAssessmentExplainedStoredSchema = z.strictObject({
+  ...explainedShape,
+  drawing: ExamDrawingRefSchema.nullable(),
+  voice: ExamVoiceRefSchema.nullable(),
+})
+export type ActivityAssessmentExplainedStored = z.infer<
+  typeof ActivityAssessmentExplainedStoredSchema
+>
+/** O que o navegador recebe: o link curto no lugar da chave; null quando o link falhou. */
+export const ActivityAssessmentExplainedSchema = z.strictObject({
+  ...explainedShape,
+  drawing: z
+    .strictObject({
+      url: z.url(),
+      width: z.number().int().min(1).max(EXAM_DRAWING_WIDTH),
+      height: z.number().int().min(1).max(EXAM_DRAWING_HEIGHT),
+    })
+    .nullable(),
+  voice: z
+    .strictObject({
+      url: z.url(),
+      seconds: z.number().min(EXAM_VOICE_MIN_SECONDS).max(EXAM_VOICE_MAX_SECONDS),
+    })
+    .nullable(),
+})
+export type ActivityAssessmentExplained = z.infer<typeof ActivityAssessmentExplainedSchema>
+
+/** A nota do responsável no item c: o pedido (`{points}`) e o que fica gravado. */
+export const ActivityAssessmentGradePointsSchema = z.union([
+  z.literal(10),
+  z.literal(6),
+  z.literal(2),
+  z.literal(0),
+])
+export const ActivityAssessmentGradeInputSchema = z.strictObject({
+  points: ActivityAssessmentGradePointsSchema,
+})
+export type ActivityAssessmentGradeInput = z.infer<typeof ActivityAssessmentGradeInputSchema>
+export const ActivityAssessmentGradeSchema = z.strictObject({
+  attemptId: IdentityUuidSchema,
+  stepId: IdentityUuidSchema,
+  points: ActivityAssessmentGradePointsSchema,
+  gradedAt: z.iso.datetime(),
+})
+export type ActivityAssessmentGrade = z.infer<typeof ActivityAssessmentGradeSchema>
+
+/**
+ * Os contratos do relatório, com a questão explicada em uma das duas formas: a do Members (com a
+ * chave do arquivo) e a do navegador (com o link). O resto é o mesmo.
+ */
+function assessmentReportSchemas<Explained extends z.ZodType>(explained: Explained) {
+  const question = z
+    .strictObject({
+      number: z.number().int().positive(),
+      theme: z.string().min(1).max(300),
+      lesson: lessonNumber.nullable(),
+      outcome: ActivityAssessmentQuestionOutcomeSchema,
+      /** null é "em branco". */
+      answer: z
+        .strictObject({ letter: letter.nullable(), text: z.string().min(1).max(1_600) })
+        .nullable(),
+      correctLetter: letter.nullable(),
+      /** O porquê da alternativa escolhida, só quando errou. */
+      errorHint: z.string().min(1).max(2_000).nullable(),
+      points: z.number().int().positive().max(99).nullable(),
+      /** Segundos com a questão na tela (do aparelho); null em resposta de antes da medição. */
+      activeSeconds: count.max(7_200).nullable(),
+      /** Quantas vezes pediu a leitura; null em resposta de antes da medição. */
+      readAloud: count.max(99).nullable(),
+      /** Marcou para revisar (a bandeirinha; no Inventor, "vou verificar"); null quando a prova não
+       * tem a marcação. */
+      flagged: z.boolean().nullable(),
+      /** Disse que conferiu ("conferi", Inventor); null quando a prova não tem a marcação. */
+      checked: z.boolean().nullable(),
+      /** O relógio esteve à vista nesta questão (Inventor); null quando a prova não mede. */
+      clockShown: z.boolean().nullable(),
+      /** A nota do responsável na questão explicada (2ª fase da OBMEP: 10, 6, 2 ou 0); null sem nota. */
+      grade: z.number().int().min(0).max(10).nullable(),
+      /** A questão explicada, com o que a criança respondeu; null nas outras. */
+      explained: explained.nullable(),
+    })
+    .refine(
+      (value) =>
+        (value.outcome === 'blank') === (value.answer === null) &&
+        (value.outcome === 'wrong' || value.errorHint === null),
+      'A resposta e o que o erro indica precisam combinar com o resultado da questão.',
+    )
+  const report = z
+    .strictObject({
+      format: z.enum(['explorador_simulado', 'assessment']),
+      total: count,
+      correct: count,
+      wrong: count,
+      blank: count,
+      recorded: count,
+      /** Do início ao encerramento da tentativa. */
+      durationSeconds: count,
+      canguru: z
+        .strictObject({ base: z.number(), points: z.number(), maximum: z.number().positive() })
+        .nullable(),
+      questions: z.array(question).max(200),
+      practice: z.array(ActivityAssessmentPracticeSchema).max(99),
+      /** O tempo de cada trecho é a soma das questões dele; null se faltar a medição de alguma. */
+      sections: z
+        .array(
+          z.strictObject({
+            number: z.number().int().positive(),
+            from: z.number().int().positive(),
+            to: z.number().int().positive(),
+            activeSeconds: count.nullable(),
+          }),
+        )
+        .max(ASSESSMENT_MAX_SECTIONS),
+      /** Em quantas questões pediu a leitura e quantas vezes ao todo; null sem nenhuma medição. */
+      readQuestions: count.nullable(),
+      readAloudTotal: count.nullable(),
+      /** Quantas questões ficaram marcadas para revisar; null quando nenhuma resposta traz a marcação. */
+      markedQuestions: count.nullable(),
+      /** Das marcadas para revisar ("vou verificar"), quantas estavam certas; null sem a marcação. */
+      markedCorrect: count.nullable(),
+      /** Quantas a criança disse ter conferido, e quantas destas estavam certas (Inventor). */
+      checkedQuestions: count.nullable(),
+      checkedCorrect: count.nullable(),
+      /** Em quantas questões o relógio esteve à vista; null quando a prova não mede. */
+      clockShownQuestions: count.nullable(),
+      /** A 2ª fase da OBMEP: itens a e b corrigidos na hora, c pela nota do responsável. */
+      obmep: z
+        .strictObject({
+          points: count,
+          maximum: z.number().int().positive(),
+          /** Itens c ainda sem a nota do responsável. */
+          pendingItems: count,
+        })
+        .nullable(),
+    })
+    .refine(
+      (value) =>
+        JSON.stringify(value.sections.map(({ number, from, to }) => ({ number, from, to }))) ===
+        JSON.stringify(assessmentSections(value.total)),
+      'Os trechos do relatório precisam seguir a régua da prova.',
+    )
+    .refine(
+      (value) =>
+        value.total === value.questions.length &&
+        (['correct', 'wrong', 'blank', 'recorded'] as const).every(
+          (outcome) =>
+            value[outcome] === value.questions.filter((item) => item.outcome === outcome).length,
+        ),
+      'As contagens do relatório precisam bater com as questões.',
+    )
+  /** O mesmo item do histórico, com o relatório (só na rota do responsável). */
+  const historyItem = z
+    .strictObject({
+      ...assessmentHistoryShape,
+      report: report.nullable().optional(),
+    })
+    .refine(resultOnlyWhenCompleted, RESULT_ONLY_WHEN_COMPLETED)
+    .refine(
+      (value) => !value.report || (value.state === 'completed' && value.completedAt !== null),
+      'O relatório só existe depois de encerrar a avaliação.',
+    )
+  const guardianReport = z.strictObject({
+    ...ActivityLearningReportSchema.shape,
+    assessments: z.strictObject({
+      items: z.array(historyItem).max(20),
+      next: ActivityLearningReportSchema.shape.assessments.shape.next,
+    }),
   })
-  .refine(
-    (value) =>
-      (value.outcome === 'blank') === (value.answer === null) &&
-      (value.outcome === 'wrong' || value.errorHint === null),
-    'A resposta e o que o erro indica precisam combinar com o resultado da questão.',
-  )
-export type ActivityAssessmentQuestion = z.infer<typeof ActivityAssessmentQuestionSchema>
+  return { question, report, historyItem, guardianReport }
+}
 
 export const ActivityAssessmentPracticeSchema = z.strictObject({
   lesson: lessonNumber,
@@ -283,93 +446,28 @@ export const ActivityAssessmentPracticeSchema = z.strictObject({
 })
 export type ActivityAssessmentPractice = z.infer<typeof ActivityAssessmentPracticeSchema>
 
-export const ActivityAssessmentReportSchema = z
-  .strictObject({
-    format: z.enum(['explorador_simulado', 'assessment']),
-    total: count,
-    correct: count,
-    wrong: count,
-    blank: count,
-    recorded: count,
-    /** Do início ao encerramento da tentativa. */
-    durationSeconds: count,
-    canguru: z
-      .strictObject({ base: z.number(), points: z.number(), maximum: z.number().positive() })
-      .nullable(),
-    questions: z.array(ActivityAssessmentQuestionSchema).max(200),
-    practice: z.array(ActivityAssessmentPracticeSchema).max(99),
-    /** O tempo de cada trecho é a soma das questões dele; null se faltar a medição de alguma. */
-    sections: z
-      .array(
-        z.strictObject({
-          number: z.number().int().positive(),
-          from: z.number().int().positive(),
-          to: z.number().int().positive(),
-          activeSeconds: count.nullable(),
-        }),
-      )
-      .max(ASSESSMENT_MAX_SECTIONS),
-    /** Em quantas questões pediu a leitura e quantas vezes ao todo; null sem nenhuma medição. */
-    readQuestions: count.nullable(),
-    readAloudTotal: count.nullable(),
-    /** Quantas questões ficaram marcadas para revisar; null quando nenhuma resposta traz a marcação. */
-    markedQuestions: count.nullable(),
-    /** Das marcadas para revisar ("vou verificar"), quantas estavam certas; null sem a marcação. */
-    markedCorrect: count.nullable(),
-    /** Quantas a criança disse ter conferido, e quantas destas estavam certas (Inventor). */
-    checkedQuestions: count.nullable(),
-    checkedCorrect: count.nullable(),
-    /** Em quantas questões o relógio esteve à vista; null quando a prova não mede. */
-    clockShownQuestions: count.nullable(),
-    /** A 2ª fase da OBMEP: itens a e b corrigidos na hora, c pela nota do responsável. */
-    obmep: z
-      .strictObject({
-        points: count,
-        maximum: z.number().int().positive(),
-        /** Itens c ainda sem a nota do responsável. */
-        pendingItems: count,
-      })
-      .nullable(),
-  })
-  .refine(
-    (value) =>
-      JSON.stringify(value.sections.map(({ number, from, to }) => ({ number, from, to }))) ===
-      JSON.stringify(assessmentSections(value.total)),
-    'Os trechos do relatório precisam seguir a régua da prova.',
-  )
-  .refine(
-    (value) =>
-      value.total === value.questions.length &&
-      (['correct', 'wrong', 'blank', 'recorded'] as const).every(
-        (outcome) =>
-          value[outcome] === value.questions.filter((item) => item.outcome === outcome).length,
-      ),
-    'As contagens do relatório precisam bater com as questões.',
-  )
-export type ActivityAssessmentReport = z.infer<typeof ActivityAssessmentReportSchema>
+const storedSchemas = assessmentReportSchemas(ActivityAssessmentExplainedStoredSchema)
+const viewSchemas = assessmentReportSchemas(ActivityAssessmentExplainedSchema)
 
-/** O mesmo item do histórico, com o relatório (só na rota do responsável). */
-export const ActivityGuardianAssessmentHistoryItemSchema = z
-  .strictObject({
-    ...assessmentHistoryShape,
-    report: ActivityAssessmentReportSchema.nullable().optional(),
-  })
-  .refine(resultOnlyWhenCompleted, RESULT_ONLY_WHEN_COMPLETED)
-  .refine(
-    (value) => !value.report || (value.state === 'completed' && value.completedAt !== null),
-    'O relatório só existe depois de encerrar a avaliação.',
-  )
+/** O contrato que o navegador recebe (o BFF já trocou as chaves por links). */
+export const ActivityAssessmentQuestionSchema = viewSchemas.question
+export type ActivityAssessmentQuestion = z.infer<typeof ActivityAssessmentQuestionSchema>
+export const ActivityAssessmentReportSchema = viewSchemas.report
+export type ActivityAssessmentReport = z.infer<typeof ActivityAssessmentReportSchema>
+export const ActivityGuardianAssessmentHistoryItemSchema = viewSchemas.historyItem
 export type ActivityGuardianAssessmentHistoryItem = z.infer<
   typeof ActivityGuardianAssessmentHistoryItemSchema
 >
-export const ActivityGuardianLearningReportSchema = z.strictObject({
-  ...ActivityLearningReportSchema.shape,
-  assessments: z.strictObject({
-    items: z.array(ActivityGuardianAssessmentHistoryItemSchema).max(20),
-    next: ActivityLearningReportSchema.shape.assessments.shape.next,
-  }),
-})
+export const ActivityGuardianLearningReportSchema = viewSchemas.guardianReport
 export type ActivityGuardianLearningReport = z.infer<typeof ActivityGuardianLearningReportSchema>
+
+/** O contrato que o Members devolve ao BFF: a questão explicada com a CHAVE do desenho e da fala. */
+export const ActivityAssessmentReportStoredSchema = storedSchemas.report
+export type ActivityAssessmentStoredReport = z.infer<typeof ActivityAssessmentReportStoredSchema>
+export const ActivityGuardianLearningReportStoredSchema = storedSchemas.guardianReport
+export type ActivityGuardianLearningStoredReport = z.infer<
+  typeof ActivityGuardianLearningReportStoredSchema
+>
 
 /** Uma etapa interativa da revisão fixada, com a última resposta da própria criança. */
 export interface ActivityAssessmentStepFact {
@@ -402,6 +500,19 @@ export interface ActivityAssessmentStepFact {
   } | null
   /** A nota do responsável na questão explicada (0, 2, 6 ou 10); ausente sem nota. */
   readonly grade?: number | null
+  /**
+   * A questão explicada (`justification`), só na rota do responsável: o passo, o que a criança
+   * respondeu (`state.answer`, `drawing`, `voice`) e a resposta-modelo e a rubrica da revisão
+   * fixada. O agregado do Admin nunca manda isto.
+   */
+  readonly explained?: {
+    readonly stepId: string
+    readonly answer: string
+    readonly drawing: unknown
+    readonly voice: unknown
+    readonly sampleResponse: string | null
+    readonly rubric: readonly string[]
+  } | null
 }
 
 const measured = (value: number | null | undefined, max: number) =>
@@ -414,7 +525,7 @@ const themeOf = (fact: ActivityAssessmentStepFact, number: number) => {
   return clip(theme || fact.title.trim() || `Questão ${number}`, 300)
 }
 
-function assessmentQuestion(fact: ActivityAssessmentStepFact, number: number) {
+function questionOutcome(fact: ActivityAssessmentStepFact, number: number) {
   const base = {
     number,
     theme: themeOf(fact, number),
@@ -475,12 +586,52 @@ function assessmentQuestion(fact: ActivityAssessmentStepFact, number: number) {
   } as const
 }
 
-/** Monta o relatório de uma tentativa encerrada; o chamador garante dono, guarda e encerramento. */
+/**
+ * A questão explicada para o responsável. A nota só vale no item c da 2ª fase da OBMEP entregue (não
+ * em branco); um desenho ou uma fala fora do contrato vira null em vez de derrubar o relatório.
+ */
+function explainedOf(
+  fact: ActivityAssessmentStepFact,
+  outcome: ActivityAssessmentQuestionOutcome,
+): ActivityAssessmentExplainedStored | null {
+  const source = fact.explained
+  if (fact.kind !== 'justification' || !source) return null
+  const stepId = IdentityUuidSchema.safeParse(source.stepId)
+  if (!stepId.success) return null
+  const answered = outcome !== 'blank'
+  const text = answered ? source.answer.trim() : ''
+  const drawing = answered ? ExamDrawingRefSchema.safeParse(source.drawing) : null
+  const voice = answered ? ExamVoiceRefSchema.safeParse(source.voice) : null
+  const sample = source.sampleResponse?.trim() ?? ''
+  return {
+    stepId: stepId.data,
+    text: text ? clip(text, ASSESSMENT_EXPLAINED_TEXT_MAX) : null,
+    drawing: drawing?.success ? drawing.data : null,
+    voice: voice?.success ? voice.data : null,
+    sampleResponse: sample ? clip(sample, ACTIVITY_JUSTIFICATION_ANSWER_MAX) : null,
+    rubric: source.rubric
+      .map((line) => line.trim())
+      .filter(Boolean)
+      .slice(0, 6)
+      .map((line) => clip(line, 1_600)),
+    gradable: outcome === 'recorded' && obmepItemOf(fact.problemFamilyKey)?.item === 'c',
+  }
+}
+
+function assessmentQuestion(fact: ActivityAssessmentStepFact, number: number) {
+  const question = questionOutcome(fact, number)
+  return { ...question, explained: explainedOf(fact, question.outcome) }
+}
+
+/**
+ * Monta o relatório de uma tentativa encerrada; o chamador garante dono, guarda e encerramento. A
+ * questão explicada sai com a CHAVE do desenho e da fala: o BFF troca por link antes do navegador.
+ */
 export function activityAssessmentReport(input: {
   startedAt: string
   completedAt: string
   steps: readonly ActivityAssessmentStepFact[]
-}): ActivityAssessmentReport {
+}): ActivityAssessmentStoredReport {
   const questions = input.steps.map((fact, index) => assessmentQuestion(fact, index + 1))
   const tally = (outcome: ActivityAssessmentQuestionOutcome) =>
     questions.filter((question) => question.outcome === outcome).length
@@ -497,7 +648,7 @@ export function activityAssessmentReport(input: {
   const reads = questions.flatMap((question) =>
     question.readAloud === null ? [] : [question.readAloud],
   )
-  return ActivityAssessmentReportSchema.parse({
+  return ActivityAssessmentReportStoredSchema.parse({
     format:
       input.steps.length > 0 &&
       input.steps.every((fact) =>
@@ -629,7 +780,8 @@ export function activityAssessmentResultsRevision(input: {
   attempts: readonly { readonly steps: readonly ActivityAssessmentStepFact[] }[]
 }): ActivityAssessmentResultsRevision {
   const reports = input.attempts.map((attempt) =>
-    attempt.steps.map((fact, index) => ({ fact, question: assessmentQuestion(fact, index + 1) })),
+    // Sem a questão explicada: o agregado nunca lê o que a criança escreveu, desenhou ou falou.
+    attempt.steps.map((fact, index) => ({ fact, question: questionOutcome(fact, index + 1) })),
   )
   const total = Math.max(0, ...reports.map((steps) => steps.length))
   const deliveries = reports.length

@@ -2,7 +2,7 @@ import {
   ACTIVITY_LEARNING_NOTICE,
   type ActivityAssessmentCandidatesQuery,
   ActivityAssessmentCandidatesSchema,
-  type ActivityAssessmentReport,
+  type ActivityAssessmentStoredReport,
   type ActivityLearningQuery,
   ActivityLearningReportSchema,
   ActivitySkillObservationSchema,
@@ -68,6 +68,20 @@ const AssessmentReportRowSchema = z.object({
           blank: z.boolean().nullable(),
         })
         .nullable(),
+      /** A nota do responsável no item c (`activity_assessment_grades`); null sem nota. */
+      grade: z.number().nullable().optional(),
+      /** Só nos passos `justification`: o que a criança respondeu e a solução fixada. */
+      explained: z
+        .object({
+          stepId: z.string(),
+          answer: z.string(),
+          drawing: z.unknown(),
+          voice: z.unknown(),
+          sampleResponse: nullableText,
+          rubric: z.array(z.unknown()),
+        })
+        .nullable()
+        .optional(),
     }),
   ),
 })
@@ -222,8 +236,8 @@ export class DrizzleActivityLearningRepository {
     budget: Budget,
     profileId: string,
     attemptIds: readonly string[],
-  ): Promise<Map<string, ActivityAssessmentReport>> {
-    const reports = new Map<string, ActivityAssessmentReport>()
+  ): Promise<Map<string, ActivityAssessmentStoredReport>> {
+    const reports = new Map<string, ActivityAssessmentStoredReport>()
     if (!attemptIds.length) return reports
     if (attemptIds.length > 20) throw new Error('O relatório cobre no máximo uma página.')
     await budget()
@@ -245,7 +259,7 @@ export class DrizzleActivityLearningRepository {
           'answerId',t.step#>>'{workspace,interaction,solution,answerId}',
           'feedbackByChoiceId',case when jsonb_typeof(t.step#>'{workspace,interaction,solution,feedbackByChoiceId}')='object'
             then t.step#>'{workspace,interaction,solution,feedbackByChoiceId}' end,
-          'response',(select jsonb_build_object('result',e.result,
+          'response',case when e.id is not null then jsonb_build_object('result',e.result,
               'submitted',coalesce(e.interaction_payload->>'submitted','false')='true',
               'choiceId',e.interaction_payload#>>'{state,choiceId}',
               'summary',coalesce(e.interaction_payload->>'summary',''),
@@ -260,12 +274,26 @@ export class DrizzleActivityLearningRepository {
                 then e.interaction_payload#>'{support,checked}' end,
               'clockShown',case when jsonb_typeof(e.interaction_payload#>'{support,clockShown}')='boolean'
                 then e.interaction_payload#>'{support,clockShown}' end,
-              'blank',coalesce(e.interaction_payload#>>'{state,blank}','false')='true')
-            from members.participation_evidence e
-            where e.attempt_id=a.id and e.actor_id=${profileId}::uuid and e.step_id::text=t.step->>'id'
-              and e.kind='interactive_response' order by e.sequence desc limit 1)
+              'blank',coalesce(e.interaction_payload#>>'{state,blank}','false')='true') end,
+          -- A nota do responsável no item c (2ª fase da OBMEP do Inventor).
+          'grade',g.points,
+          -- A questão explicada: o passo, o que a criança respondeu (texto, desenho e fala; o
+          -- desenho e a fala são só a CHAVE) e a resposta-modelo e a rubrica da revisão fixada.
+          'explained',case when t.step#>>'{workspace,interaction,kind}'='justification' then jsonb_build_object(
+            'stepId',t.step->>'id',
+            'answer',coalesce(e.interaction_payload#>>'{state,answer}',''),
+            'drawing',e.interaction_payload#>'{state,drawing}',
+            'voice',e.interaction_payload#>'{state,voice}',
+            'sampleResponse',t.step#>>'{workspace,interaction,solution,sampleResponse}',
+            'rubric',case when jsonb_typeof(t.step#>'{workspace,interaction,solution,rubric}')='array'
+              then t.step#>'{workspace,interaction,solution,rubric}' else '[]'::jsonb end) end
         ) order by t.ord)
         from jsonb_array_elements(chosen.v->'steps') with ordinality t(step,ord)
+        left join lateral (select e.* from members.participation_evidence e
+          where e.attempt_id=a.id and e.actor_id=${profileId}::uuid and e.step_id::text=t.step->>'id'
+            and e.kind='interactive_response' order by e.sequence desc limit 1) e on true
+        left join members.activity_assessment_grades g
+          on g.attempt_id=a.id and g.step_id::text=t.step->>'id'
         where t.step->'workspace'->>'kind'='interactive'),'[]'::jsonb) as steps
       from members.activity_attempts a
       join members.activity_revisions r on r.id=a.revision_id
@@ -284,7 +312,17 @@ export class DrizzleActivityLearningRepository {
         activityAssessmentReport({
           startedAt: row.startedAt,
           completedAt: row.completedAt,
-          steps: row.steps,
+          steps: row.steps.map((step) => ({
+            ...step,
+            explained: step.explained
+              ? {
+                  ...step.explained,
+                  rubric: step.explained.rubric.filter(
+                    (line): line is string => typeof line === 'string',
+                  ),
+                }
+              : null,
+          })),
         }),
       )
     }

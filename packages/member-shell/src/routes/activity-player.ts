@@ -52,7 +52,7 @@ import { documentMatchesParentSession, readParentSession } from '../lib/parent-s
 import type { SessionUser } from '../lib/types'
 
 const logger = createLogger({ level: 'error' })
-type Method = 'GET' | 'POST'
+type Method = 'GET' | 'POST' | 'PUT'
 export type ActivityGateway = (
   path: string,
   options: {

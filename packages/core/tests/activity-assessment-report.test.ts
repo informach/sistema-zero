@@ -3,6 +3,9 @@ import { randomUUID } from 'node:crypto'
 import { EXPLORADOR_BASICO_STOPS } from '../src/activity-games/explorador-basico'
 import {
   ACTIVITY_LEARNING_NOTICE,
+  ActivityAssessmentGradeInputSchema,
+  ActivityAssessmentReportSchema,
+  ActivityAssessmentReportStoredSchema,
   type ActivityAssessmentStepFact,
   ActivityGuardianAssessmentHistoryItemSchema,
   ActivityGuardianLearningReportSchema,
@@ -89,6 +92,7 @@ test('por questão: tema do critério, aula, letra, texto, certa e o que o erro 
     checked: null,
     clockShown: null,
     grade: null,
+    explained: null,
   })
   expect(report.markedQuestions).toBeNull()
   expect(report.checkedQuestions).toBeNull()
@@ -552,4 +556,150 @@ test('2ª fase da OBMEP: a e b na hora, c pela nota do responsável', () => {
       { problemFamilyKey: 'simulado-inventor:obmep-1-fase-2:q1:c', outcome: 'blank', grade: null },
     ]),
   ).toEqual({ points: 0, maximum: 10, pendingItems: 0 })
+})
+
+const PROFILE = '11111111-1111-4111-8111-111111111111'
+const ATTEMPT = '22222222-2222-4222-8222-222222222222'
+const STEP = '33333333-3333-4333-8333-333333333333'
+const desenho = {
+  key: `creations/${PROFILE}/simulado/${ATTEMPT}/${STEP}/desenho.png`,
+  width: 640,
+  height: 400,
+  bytes: 12_000,
+}
+const fala = {
+  key: `creations/${PROFILE}/simulado/${ATTEMPT}/${STEP}/fala.webm`,
+  seconds: 12.5,
+  bytes: 90_000,
+}
+const explicada = (change: Partial<NonNullable<ActivityAssessmentStepFact['explained']>> = {}) => ({
+  stepId: STEP.toUpperCase(),
+  answer: '  Contei as mesas de 4 em 4 e sobraram 2 cadeiras.  ',
+  drawing: desenho,
+  voice: fala,
+  sampleResponse: 'Com 7 mesas há 28 lugares; faltam 2.',
+  rubric: ['Mostra a conta das mesas.', '  ', 'Explica o que sobra.'],
+  ...change,
+})
+
+test('item c explicado: o passo, o texto, o desenho, a fala, a resposta-modelo e a rubrica', () => {
+  const report = activityAssessmentReport({
+    startedAt: '2026-12-18T13:00:00.000Z',
+    completedAt: '2026-12-18T15:00:00.000Z',
+    steps: [
+      item(1, 'a', 'passed'),
+      { ...item(1, 'b', 'not_yet'), explained: explicada() },
+      { ...item(1, 'c', 'recorded', 6), explained: explicada() },
+      { ...item(2, 'c', null), explained: explicada() },
+      {
+        ...item(3, 'c', 'recorded'),
+        explained: explicada({
+          answer: 'x'.repeat(2_000),
+          drawing: { ...desenho, key: 'creations/outro/desenho.png' },
+          voice: null,
+          sampleResponse: null,
+        }),
+      },
+    ],
+  })
+  // Só a justificativa tem a questão explicada; a numérica, não.
+  expect(report.questions[0]?.explained).toBeNull()
+  expect(report.questions[1]?.explained).toBeNull()
+  expect(report.questions[2]?.explained).toEqual({
+    stepId: STEP,
+    text: 'Contei as mesas de 4 em 4 e sobraram 2 cadeiras.',
+    drawing: desenho,
+    voice: fala,
+    sampleResponse: 'Com 7 mesas há 28 lugares; faltam 2.',
+    rubric: ['Mostra a conta das mesas.', 'Explica o que sobra.'],
+    gradable: true,
+  })
+  // Em branco: sem a resposta, sem nota; a resposta-modelo continua para o adulto.
+  expect(report.questions[3]?.explained).toMatchObject({
+    text: null,
+    drawing: null,
+    voice: null,
+    gradable: false,
+  })
+  // O texto é cortado a 1.600; o desenho fora do contrato vira null sem derrubar o relatório.
+  expect(report.questions[4]?.explained?.text).toHaveLength(1_600)
+  expect(report.questions[4]?.explained?.drawing).toBeNull()
+  expect(report.questions[4]?.explained?.sampleResponse).toBeNull()
+  // A justificativa que não é item c da 2ª fase não recebe nota.
+  const solta = activityAssessmentReport({
+    startedAt: '2026-12-18T13:00:00.000Z',
+    completedAt: '2026-12-18T15:00:00.000Z',
+    steps: [
+      {
+        ...item(1, 'c', 'recorded'),
+        problemFamilyKey: 'diagnostico:porque',
+        explained: explicada(),
+      },
+    ],
+  })
+  expect(solta.questions[0]?.explained?.gradable).toBe(false)
+})
+
+test('a chave fica no contrato do Members; o do navegador só aceita o link', () => {
+  const stored = activityAssessmentReport({
+    startedAt: '2026-12-18T13:00:00.000Z',
+    completedAt: '2026-12-18T15:00:00.000Z',
+    steps: [{ ...item(1, 'c', 'recorded'), explained: explicada() }],
+  })
+  expect(ActivityAssessmentReportStoredSchema.safeParse(stored).success).toBe(true)
+  expect(ActivityAssessmentReportSchema.safeParse(stored).success).toBe(false)
+  const explained = stored.questions[0]?.explained
+  if (!explained) throw new Error('sem questão explicada')
+  const view = {
+    ...stored,
+    questions: [
+      {
+        ...stored.questions[0],
+        explained: {
+          ...explained,
+          drawing: { url: 'https://r2.example.invalid/d?sig=1', width: 640, height: 400 },
+          voice: { url: 'https://r2.example.invalid/f?sig=1', seconds: 12.5 },
+        },
+      },
+    ],
+  }
+  expect(ActivityAssessmentReportSchema.safeParse(view).success).toBe(true)
+  // Link com a chave junto não passa (contrato estrito).
+  expect(
+    ActivityAssessmentReportSchema.safeParse({
+      ...view,
+      questions: [
+        {
+          ...view.questions[0],
+          explained: {
+            ...view.questions[0]?.explained,
+            drawing: { url: 'https://r2.example.invalid/d', width: 640, height: 400, key: 'x' },
+          },
+        },
+      ],
+    }).success,
+  ).toBe(false)
+})
+
+test('o agregado do Admin não leva texto, chave nem passo da questão explicada', () => {
+  const steps = [
+    item(1, 'a', 'passed'),
+    item(1, 'b', 'passed'),
+    { ...item(1, 'c', 'recorded', 10), explained: explicada() },
+  ]
+  const revision = activityAssessmentResultsRevision({
+    revisionNumber: 1,
+    attempts: [{ steps }, { steps }],
+  })
+  const json = JSON.stringify(revision)
+  for (const pessoal of ['Contei as mesas', 'creations/', STEP, STEP.toUpperCase(), '28 lugares'])
+    expect(json.includes(pessoal)).toBe(false)
+  expect(revision.questions).toHaveLength(3)
+})
+
+test('a nota do responsável: só 10, 6, 2 ou 0, sem outro campo', () => {
+  for (const points of [10, 6, 2, 0])
+    expect(ActivityAssessmentGradeInputSchema.safeParse({ points }).success).toBe(true)
+  for (const body of [{ points: 7 }, { points: '10' }, { points: 10, stepId: STEP }, {}])
+    expect(ActivityAssessmentGradeInputSchema.safeParse(body).success).toBe(false)
 })

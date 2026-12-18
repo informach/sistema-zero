@@ -1,5 +1,23 @@
 # CLAUDE.md — @sistemazero/member-shell
 
+## O item c explicado e a nota do responsável no relatório (18/12/2026, Simulado do Inventor)
+
+- **BFF** (`routes/activity-learning.ts`): `guardian.GET` lê o contrato do Members com a CHAVE do
+  desenho e da fala da questão explicada (`ActivityGuardianLearningReportStoredSchema`) e troca cada
+  chave por um link curto de 10 min (`r2PresignGetUgc`, `private, no-store`, o tipo da fala pelo
+  formato da chave); se o link falha, o campo fica nulo. O navegador só recebe
+  `ActivityGuardianLearningReportSchema` (link, nunca chave). `grade.PUT` grava a nota (`{points}`:
+  10, 6, 2 ou 0) com a sessão própria do responsável (`x-sz-viewer` + `x-sz-session`); a sessão de
+  suporte só lê (403). Atalho do Família:
+  `/api/familia/children/<id>/bibliotecas/acompanhamento/<tentativa>/notas/<passo>`.
+- **Tela** (`activity-assessment-report.tsx`): no resumo, "Pontos da 2ª fase" (`obmep`, com os itens
+  c esperando a nota) e, no Inventor, "Como investigou" (conferi × vou verificar e o relógio). Em
+  "Itens explicados": o texto, o desenho, a fala, "Um jeito de resolver", a rubrica e os quatro
+  botões da nota (`aria-pressed` na escolhida), só quando `explained.gradable` e com `grading` (o
+  painel passa quando há `viewerId`). A nota guardada entra no relatório na hora
+  (`withAssessmentGrade`, sem reler). Testes: `tests/activity-learning-routes.test.ts` e
+  `tests/activity-assessment-grade-panel.test.tsx` (fixture em navegador isolado).
+
 ## A versão que o Molda LIVRE declara: a do JSON, nunca abaixo do passo (18/12/2026)
 
 O risco: a conta nunca rebaixa a versão de um item e recusa quem declara menos

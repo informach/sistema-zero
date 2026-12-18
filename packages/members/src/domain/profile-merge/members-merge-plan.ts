@@ -211,8 +211,8 @@ export interface MergeAttemptDependent {
 
 /**
  * Depois das tentativas, na ordem: a vaga de S na dupla da tentativa movida (sem ela, F ficaria
- * com a tentativa e S na dupla), a evidência que S registrou nela e as revisões do projeto que S
- * gravou (a autoria vai para F; o resto da linha fica igual).
+ * com a tentativa e S na dupla), a evidência que S registrou nela, as revisões do projeto que S
+ * gravou (a autoria vai para F; o resto da linha fica igual) e a nota do responsável no item c.
  */
 export const MEMBERS_MERGE_ATTEMPT_DEPENDENTS: readonly MergeAttemptDependent[] = [
   {
@@ -223,6 +223,14 @@ export const MEMBERS_MERGE_ATTEMPT_DEPENDENTS: readonly MergeAttemptDependent[] 
   },
   { table: 'participation_evidence', owner: 'actor', key: [], follows: 'attempt' },
   { table: 'attempt_project_revisions', owner: 'writer', key: [], follows: 'attempt_or_session' },
+  // A nota do responsável no item c (18/12/2026) vai com a tentativa; sem id, a volta acha a linha
+  // pelo dono, a tentativa e o passo (a chave primária).
+  {
+    table: 'activity_assessment_grades',
+    owner: 'profile',
+    key: ['attempt_id', 'step_id'],
+    follows: 'attempt',
+  },
 ]
 
 /** Uma tabela que fica em S, só contada; `count` soma várias numa contagem só do recibo. */

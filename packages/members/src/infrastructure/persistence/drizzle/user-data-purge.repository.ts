@@ -25,6 +25,7 @@ import { DrizzlePensaProjectRepository } from './pensa-project.repository'
 import { lockPensaAccount, releasePensaReservation } from './pensa-reservations'
 import {
   accountDeletionFences,
+  activityAssessmentGrades,
   activityGuardianDemoRevisions,
   activityGuardianDemos,
   adultCourseHomeIdeas,
@@ -471,6 +472,16 @@ export class DrizzleUserDataPurgeRepository
           or(
             inArray(guardianCreationDrops.profileId, userIds),
             eq(guardianCreationDrops.createdBy, accountId),
+          ),
+        )
+      // A nota do item c da 2ª fase da OBMEP: a das crianças da conta e a que esta conta deu como
+      // responsável (a nota é autoria do adulto).
+      await tx
+        .delete(activityAssessmentGrades)
+        .where(
+          or(
+            inArray(activityAssessmentGrades.profileId, userIds),
+            eq(activityAssessmentGrades.gradedBy, accountId),
           ),
         )
       // Quem baixou cada material (Saúde do curso, Lote 11 da melhoria do admin).

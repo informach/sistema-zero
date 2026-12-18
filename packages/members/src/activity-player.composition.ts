@@ -33,6 +33,7 @@ import type { GuardianAuthorizationAuthority } from './domain/ports/guardian-aut
 import type { LearningRepository } from './domain/ports/learning-repository.port'
 import { createActivityDemoNoticeHttpGateway } from './infrastructure/gateways/activity-demo-notice-http.gateway'
 import { R2ActivityObjectiveMaterials } from './infrastructure/gateways/r2-activity-objective-materials'
+import { DrizzleActivityAssessmentGradesRepository } from './infrastructure/persistence/drizzle/activity-assessment-grades.repository'
 import { DrizzleActivityAssessmentResultsRepository } from './infrastructure/persistence/drizzle/activity-assessment-results.repository'
 import { DrizzleActivityAttemptObjectsRepository } from './infrastructure/persistence/drizzle/activity-attempt-objects.repository'
 import { DrizzleActivityAttemptRepository } from './infrastructure/persistence/drizzle/activity-attempts.repository'
@@ -206,6 +207,8 @@ export function createActivityPlayer(input: {
               : skill,
           ),
           guardian: input.guardianAuthority,
+          // A nota do responsável no item c da 2ª fase da OBMEP (18/12/2026).
+          grades: new DrizzleActivityAssessmentGradesRepository(input.db),
           clock: input.clock,
         }),
         learnerSubject: input.learnerSubject,
