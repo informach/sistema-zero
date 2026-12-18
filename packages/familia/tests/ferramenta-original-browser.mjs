@@ -51,6 +51,15 @@ await runFamiliaComponentBrowser(
           return conteudo ? conteudo.getBoundingClientRect().height : 0
         })
         assert.ok(abaixo > altura / 2, `${ferramenta} ${largura}: a ferramenta ocupa o resto`)
+        // Os controles com a altura de toque (18/12/2026: a regra das galerias por faixa lia o
+        // `--fx-toque` do Kids, que o Família não tem, e os botões encolhiam até o texto).
+        const baixos = await page.evaluate(() =>
+          [...document.querySelectorAll('button, input:not([type=hidden]), select')]
+            .filter((e) => e instanceof HTMLElement && e.offsetParent)
+            .map((e) => [Math.round(e.getBoundingClientRect().height), e.textContent?.trim()])
+            .filter(([h]) => h < 36),
+        )
+        assert.deepEqual(baixos, [], `${ferramenta} ${largura}: controles achatados`)
         await page.screenshot({ path: join(artifacts, `${ferramenta}-${largura}.png`) })
       }
     }
