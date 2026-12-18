@@ -33,6 +33,9 @@ export const ACTIVITY_ATTEMPT_POLICY_VERSION = 'sz-activity-attempt-v1'
 export const INTERACTIVE_ACTIVITY_ATTEMPT_POLICY_VERSION = 'sz-activity-attempt-v2'
 export const FLEXIBLE_ACTIVITY_ATTEMPT_POLICY_VERSION = 'sz-activity-attempt-v3'
 
+// Janela de retomada da página inicial. O mapa completo usa o progresso por biblioteca.
+export const RECENT_ACTIVITY_ATTEMPTS_LIMIT = 50
+
 export const ACTIVITY_ATTEMPT_STATES = [
   'created',
   'in_progress',

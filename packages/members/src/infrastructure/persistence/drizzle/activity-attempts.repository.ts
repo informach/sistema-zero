@@ -1,4 +1,5 @@
 import type {
+  ActivityAttemptCard,
   ActivityAttemptState,
   ActivityCompletionPolicy,
   CompletionMode,
@@ -7,12 +8,13 @@ import type {
 } from '@sistemazero/core/activity-attempts'
 import {
   ActivityAttemptStateSchema,
+  RECENT_ACTIVITY_ATTEMPTS_LIMIT,
   SharedLearningSessionCursorSchema,
 } from '@sistemazero/core/activity-attempts'
 import { ValidationError } from '@sistemazero/core/errors'
 import type { ActivityOrigin } from '@sistemazero/core/learning-context'
 import type { LearningStorageIdentity } from '@sistemazero/core/learning-identity'
-import { and, asc, desc, eq, inArray, ne, sql } from 'drizzle-orm'
+import { and, asc, desc, eq, inArray, isNull, ne, sql } from 'drizzle-orm'
 import type { JourneyCourseLease } from '../../../application/journey-executions/journey-course-authority'
 import type { AccessSelection } from '../../../domain/access-rights/access-facts'
 import type { OriginalWorkStart } from '../../../domain/access-rights/work-start'
@@ -40,6 +42,7 @@ import { withPrivateLearningStorage } from './private-learning-storage'
 import {
   activityAttemptOperations,
   activityAttempts,
+  activityRevisions,
   attemptProjectRevisions,
   journeyExecutions,
   participationEvidence,
@@ -59,7 +62,6 @@ const OPEN_STATES: readonly ActivityAttemptState[] = [
   'paused',
   'ready_for_review',
 ]
-const LIST_LIMIT = 50
 const EVIDENCE_LIMIT = 2_000
 
 export type AttemptRecord = Readonly<{
@@ -699,13 +701,47 @@ export class DrizzleActivityAttemptRepository {
     )
   }
 
+  /** O mapa conserva a conclusão mesmo quando a criança recomeça o jogo. */
+  async libraryProgress(
+    profileId: string,
+    libraryId: string,
+  ): Promise<readonly ActivityAttemptCard[]> {
+    const a = activityAttempts
+    const rows = await this.db
+      .selectDistinctOn([a.activityId, a.state], {
+        attemptId: a.id,
+        activityId: a.activityId,
+        libraryId: a.libraryId,
+        activityTitle: sql<string>`${activityRevisions.content} ->> 'title'`,
+        state: a.state,
+        sharedSessionId: a.sharedSessionId,
+        updatedAt: a.updatedAt,
+      })
+      .from(a)
+      .innerJoin(activityRevisions, eq(activityRevisions.id, a.revisionId))
+      .where(
+        and(
+          eq(a.profileId, profileId),
+          eq(a.libraryId, libraryId),
+          isNull(a.sharedSessionId),
+          inArray(a.state, [...OPEN_STATES, 'completed', 'closed_pending_validation']),
+        ),
+      )
+      .orderBy(a.activityId, a.state, desc(a.updatedAt), asc(a.id))
+    return rows.map((row) => ({
+      ...row,
+      state: ActivityAttemptStateSchema.parse(row.state),
+      updatedAt: row.updatedAt.toISOString(),
+    }))
+  }
+
   async listAttempts(profileId: string): Promise<readonly AttemptRecord[]> {
     const rows = await this.db
       .select()
       .from(activityAttempts)
       .where(eq(activityAttempts.profileId, profileId))
       .orderBy(desc(activityAttempts.updatedAt), asc(activityAttempts.id))
-      .limit(LIST_LIMIT)
+      .limit(RECENT_ACTIVITY_ATTEMPTS_LIMIT)
     return rows.map(toAttempt)
   }
 

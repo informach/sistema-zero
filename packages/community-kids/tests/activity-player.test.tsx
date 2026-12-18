@@ -411,6 +411,24 @@ describe('BFFs do player', () => {
     ).toBe(403)
   })
 
+  test('progresso usa apenas o identificador da biblioteca e a sessão do aluno', async () => {
+    const calls: string[] = []
+    const routes = createActivityPlayerRoutes({
+      session: sessionOf(student),
+      storage: memoryStorage().storage,
+      gateway: async (path) => {
+        calls.push(path)
+        return { status: 200, body: [] }
+      },
+    })
+    const get = (q: string) =>
+      routes.attempts.GET(new Request(`http://kids.test/api/bibliotecas/tentativas?${q}`))
+    expect((await get(`libraryId=${ID}`)).status).toBe(200)
+    expect((await get(`libraryId=${ID}&activityId=${STEP}`)).status).toBe(400)
+    expect((await get(`libraryId=${ID}&profileId=${STEP}`)).status).toBe(400)
+    expect(calls).toEqual([`/members/activity-libraries/${ID}/progress`])
+  })
+
   test('salvar: o BFF calcula hash e tamanho, grava na chave do Members e só então confirma', async () => {
     const { storage, objects } = memoryStorage()
     const calls: { path: string; body?: unknown }[] = []

@@ -107,6 +107,7 @@ type Repository = Pick<
   | 'workStartEvidence'
   | 'findAttempt'
   | 'findOpenSolo'
+  | 'libraryProgress'
   | 'listAttempts'
   | 'openForLearner'
   | 'insertAttempt'
@@ -395,6 +396,14 @@ export class ActivityAttemptService {
     )
     learner.assertCurrent()
     return page
+  }
+
+  async libraryProgress(input: ActivityLearnerInput, libraryId: string) {
+    const learner = await this.learner(input)
+    await this.allowed(learner, libraryId, 'read', null)
+    const cards = await this.deps.repository.libraryProgress(learner.profileId, libraryId)
+    learner.assertCurrent()
+    return cards
   }
 
   async list(

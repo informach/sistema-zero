@@ -92,6 +92,11 @@ export function activityPlayerRoutes(deps: ActivityPlayerRoutesDeps) {
         { params: t.Object({ libraryId: Uuid }) },
       )
       .get(
+        '/members/activity-libraries/:libraryId/progress',
+        ({ headers, params }) => deps.attempts.libraryProgress(learner(headers), params.libraryId),
+        { params: t.Object({ libraryId: Uuid }) },
+      )
+      .get(
         '/members/activity-libraries/:libraryId/access',
         ({ headers, params }) => deps.attempts.libraryAccess(learner(headers), params.libraryId),
         { params: t.Object({ libraryId: Uuid }) },

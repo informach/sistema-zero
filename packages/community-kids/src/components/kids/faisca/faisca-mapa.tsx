@@ -5,7 +5,9 @@ import {
   ActivityAttemptCardSchema,
   type ActivityPlayerView,
   LearnerLibraryPageSchema,
+  RECENT_ACTIVITY_ATTEMPTS_LIMIT,
 } from '@sistemazero/core/activity-attempts'
+import { cataloguePageQuery } from '@sistemazero/member-shell/components/activity-library/catalogue-page'
 import { ZappyOuvirButton } from '@sistemazero/member-shell/components/zappy-ouvir-button'
 import { ArrowLeft, Star } from 'lucide-react'
 import Link from 'next/link'
@@ -730,7 +732,16 @@ export type DadosDoMapa = Readonly<{
   rodadas: ReadonlyMap<string, number>
 }>
 
-export function useMapaDaBiblioteca(paradas: readonly FaiscaParada[] | null) {
+export function useMapaDaBiblioteca(
+  paradas: readonly FaiscaParada[] | null,
+  libraryId: string,
+  comNiveis = true,
+) {
+  const primeira = paradas?.[0]
+  const perfil =
+    comNiveis && primeira && materiaDoNivel(primeira.level) === 'matematica'
+      ? primeira.perfil
+      : undefined
   const [dados, setDados] = useState<DadosDoMapa>({
     bibliotecas: [],
     attempts: [],
@@ -742,21 +753,35 @@ export function useMapaDaBiblioteca(paradas: readonly FaiscaParada[] | null) {
       .map((parada) => parada.item.activityId)
       .join(',') ?? ''
   useEffect(() => {
-    if (!ids) return
+    if (!ids && !perfil) return
     const daTrilha = new Set(ids.split(','))
     const pedido = new AbortController()
     void (async () => {
       const resposta = await fetch('/api/bibliotecas', { cache: 'no-store', signal: pedido.signal })
       if (!resposta.ok) return
       const casa = CasaSchema.parse(await resposta.json())
-      for (const attempt of casa.attempts) {
+      // Uma janela cheia de recentes pode omitir conquistas mais antigas desta biblioteca.
+      let attempts = casa.attempts.filter((a) => a.libraryId === libraryId)
+      if (casa.attempts.length >= RECENT_ACTIVITY_ATTEMPTS_LIMIT) {
+        const historico = await fetch(
+          `/api/bibliotecas/tentativas?libraryId=${encodeURIComponent(libraryId)}`,
+          { cache: 'no-store', signal: pedido.signal },
+        ).catch(() => null)
+        if (historico?.ok) {
+          const progresso = ActivityAttemptCardSchema.array().safeParse(
+            await historico.json().catch(() => null),
+          )
+          if (progresso.success) attempts = progresso.data
+        }
+      }
+      for (const attempt of attempts) {
         if (
           !attempt.sharedSessionId &&
           (attempt.state === 'completed' || attempt.state === 'closed_pending_validation')
         )
           daTrilha.delete(attempt.activityId)
       }
-      const abertas = casa.attempts.filter(
+      const abertas = attempts.filter(
         (attempt) =>
           daTrilha.has(attempt.activityId) && !attempt.sharedSessionId && ABERTA.has(attempt.state),
       )
@@ -781,11 +806,34 @@ export function useMapaDaBiblioteca(paradas: readonly FaiscaParada[] | null) {
           )
         }),
       )
-      if (!pedido.signal.aborted)
-        setDados({ bibliotecas: casa.libraries.items, attempts: casa.attempts, rodadas })
+      if (pedido.signal.aborted) return
+      let pagina = casa.libraries
+      let bibliotecas = pagina.items
+      setDados({ bibliotecas, attempts, rodadas })
+
+      // Só o mapa de Matemática troca de nível. A paginação do catálogo não muda o progresso.
+      if (!perfil) return
+      const cursores = new Set<string>()
+      while (
+        pagina.nextCursor &&
+        faiscaNiveis(bibliotecas, libraryId, perfil).length < NIVEIS.length
+      ) {
+        const query = cataloguePageQuery(pagina.nextCursor).toString()
+        if (cursores.has(query)) break
+        cursores.add(query)
+        const proxima = await fetch(`/api/bibliotecas?${query}`, {
+          cache: 'no-store',
+          signal: pedido.signal,
+        })
+        if (!proxima.ok) break
+        pagina = CasaSchema.parse(await proxima.json()).libraries
+        if (pedido.signal.aborted) return
+        bibliotecas = [...bibliotecas, ...pagina.items]
+        setDados({ bibliotecas, attempts, rodadas })
+      }
     })().catch(() => undefined)
     return () => pedido.abort()
-  }, [ids])
+  }, [ids, libraryId, perfil])
   return dados
 }
 
@@ -802,7 +850,7 @@ export function FaiscaBibliotecaMapa({
   /** O que vem embaixo do mapa (as avaliações da biblioteca). */
   depois?: ReactNode
 }) {
-  const dados = useMapaDaBiblioteca(paradas)
+  const dados = useMapaDaBiblioteca(paradas, libraryId)
   return (
     <FaiscaBibliotecaMapaTela
       paradas={paradas}

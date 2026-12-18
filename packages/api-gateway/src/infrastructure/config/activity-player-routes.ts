@@ -68,6 +68,7 @@ export function activityPlayerGatewayRoutes(transforms: Route['transforms']): Ro
     },
     read('members-activity-libraries', '/members/activity-libraries'),
     read('members-activity-library-access', '/members/activity-libraries/:libraryId/access'),
+    read('members-activity-library-progress', '/members/activity-libraries/:libraryId/progress'),
     read(
       'members-activity-library-activities',
       '/members/activity-libraries/:libraryId/activities',

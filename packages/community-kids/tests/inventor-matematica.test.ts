@@ -451,7 +451,7 @@ async function withLab(
         description: '',
         libraryLicenseId: ids.license,
       })
-    if (path.endsWith('/bibliotecas')) return Response.json({ attempts: [] })
+    if (path.endsWith(`/tentativas?libraryId=${ids.library}`)) return Response.json([])
     if (path.endsWith('/tentativas')) return Response.json({ attempt: view.attempt })
     if (path.endsWith('/' + ids.attempt)) return Response.json(view)
     if (!path.endsWith('/interactions')) throw Error('Rota inesperada')
