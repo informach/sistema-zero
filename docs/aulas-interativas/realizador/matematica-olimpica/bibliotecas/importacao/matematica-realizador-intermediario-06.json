@@ -3,18 +3,18 @@
   "kind": "library",
   "sourceNamespace": "sistemazero.matematica.olimpica",
   "key": "matematica-realizador-intermediario",
-  "contentVersion": 1,
+  "contentVersion": 2,
   "library": {
     "slug": "matematica-realizador-intermediario",
     "title": "Matemática · Realizador · Intermediário",
-    "description": "Composição editorial de matemática por faixa e dificuldade. Importar como rascunho e conferir identidades e vínculos na prévia.",
+    "description": "25 jogos em cinco áreas. Resolva situações práticas em três rodadas por jogo, consulte exemplos e registre suas estratégias antes do desafio final.",
     "curriculumFramework": null
   },
   "activities": [
     {
       "sourceNamespace": "sistemazero.matematica.olimpica",
       "key": "mo.realizador.analitica3d.intermediate.1",
-      "contentVersion": 1,
+      "contentVersion": 2,
       "content": {
         "title": "Intermediário · Desafio 176",
         "description": "Resolver, conferir e explicar uma relação de analitica3d.",
@@ -37,7 +37,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
+        "startingInstructions": "Mapa do Realizador — 24 · Volume e posição. Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -164,7 +164,7 @@
     {
       "sourceNamespace": "sistemazero.matematica.olimpica",
       "key": "mo.realizador.analitica3d.intermediate.2",
-      "contentVersion": 1,
+      "contentVersion": 2,
       "content": {
         "title": "Intermediário · Desafio 177",
         "description": "Resolver, conferir e explicar uma relação de analitica3d.",
@@ -187,7 +187,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
+        "startingInstructions": "Mapa do Realizador — 24 · Volume e posição. Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -314,7 +314,7 @@
     {
       "sourceNamespace": "sistemazero.matematica.olimpica",
       "key": "mo.realizador.analitica3d.intermediate.3",
-      "contentVersion": 1,
+      "contentVersion": 2,
       "content": {
         "title": "Intermediário · Desafio 178",
         "description": "Resolver, conferir e explicar uma relação de analitica3d.",
@@ -337,7 +337,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
+        "startingInstructions": "Mapa do Realizador — 24 · Volume e posição. Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -464,7 +464,7 @@
     {
       "sourceNamespace": "sistemazero.matematica.olimpica",
       "key": "mo.realizador.analitica3d.intermediate.4",
-      "contentVersion": 1,
+      "contentVersion": 2,
       "content": {
         "title": "Intermediário · Desafio 179",
         "description": "Resolver, conferir e explicar uma relação de analitica3d.",
@@ -487,7 +487,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
+        "startingInstructions": "Mapa do Realizador — 24 · Volume e posição. Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -614,7 +614,7 @@
     {
       "sourceNamespace": "sistemazero.matematica.olimpica",
       "key": "mo.realizador.funcional.intermediate.1",
-      "contentVersion": 1,
+      "contentVersion": 2,
       "content": {
         "title": "Intermediário · Desafio 180",
         "description": "Resolver, conferir e explicar uma relação de funcional.",
@@ -637,7 +637,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
+        "startingInstructions": "Mapa do Realizador — 19 · Regras algébricas. Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -764,7 +764,7 @@
     {
       "sourceNamespace": "sistemazero.matematica.olimpica",
       "key": "mo.realizador.funcional.intermediate.2",
-      "contentVersion": 1,
+      "contentVersion": 2,
       "content": {
         "title": "Intermediário · Desafio 181",
         "description": "Resolver, conferir e explicar uma relação de funcional.",
@@ -787,7 +787,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
+        "startingInstructions": "Mapa do Realizador — 19 · Regras algébricas. Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -914,7 +914,7 @@
     {
       "sourceNamespace": "sistemazero.matematica.olimpica",
       "key": "mo.realizador.funcional.intermediate.3",
-      "contentVersion": 1,
+      "contentVersion": 2,
       "content": {
         "title": "Intermediário · Desafio 182",
         "description": "Resolver, conferir e explicar uma relação de funcional.",
@@ -937,7 +937,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
+        "startingInstructions": "Mapa do Realizador — 19 · Regras algébricas. Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -1064,7 +1064,7 @@
     {
       "sourceNamespace": "sistemazero.matematica.olimpica",
       "key": "mo.realizador.funcional.intermediate.4",
-      "contentVersion": 1,
+      "contentVersion": 2,
       "content": {
         "title": "Intermediário · Desafio 183",
         "description": "Resolver, conferir e explicar uma relação de funcional.",
@@ -1087,7 +1087,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
+        "startingInstructions": "Mapa do Realizador — 19 · Regras algébricas. Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -1214,7 +1214,7 @@
     {
       "sourceNamespace": "sistemazero.matematica.olimpica",
       "key": "mo.realizador.repeticao-combinatoria.intermediate.1",
-      "contentVersion": 1,
+      "contentVersion": 2,
       "content": {
         "title": "Intermediário · Desafio 184",
         "description": "Resolver, conferir e explicar uma relação de repeticao combinatoria.",
@@ -1237,7 +1237,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
+        "startingInstructions": "Mapa do Realizador — 12 · Distribuição de carga. Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -1364,7 +1364,7 @@
     {
       "sourceNamespace": "sistemazero.matematica.olimpica",
       "key": "mo.realizador.repeticao-combinatoria.intermediate.2",
-      "contentVersion": 1,
+      "contentVersion": 2,
       "content": {
         "title": "Intermediário · Desafio 185",
         "description": "Resolver, conferir e explicar uma relação de repeticao combinatoria.",
@@ -1387,7 +1387,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
+        "startingInstructions": "Mapa do Realizador — 12 · Distribuição de carga. Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -1514,7 +1514,7 @@
     {
       "sourceNamespace": "sistemazero.matematica.olimpica",
       "key": "mo.realizador.repeticao-combinatoria.intermediate.3",
-      "contentVersion": 1,
+      "contentVersion": 2,
       "content": {
         "title": "Intermediário · Desafio 186",
         "description": "Resolver, conferir e explicar uma relação de repeticao combinatoria.",
@@ -1537,7 +1537,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
+        "startingInstructions": "Mapa do Realizador — 12 · Distribuição de carga. Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -1664,7 +1664,7 @@
     {
       "sourceNamespace": "sistemazero.matematica.olimpica",
       "key": "mo.realizador.repeticao-combinatoria.intermediate.4",
-      "contentVersion": 1,
+      "contentVersion": 2,
       "content": {
         "title": "Intermediário · Desafio 187",
         "description": "Resolver, conferir e explicar uma relação de repeticao combinatoria.",
@@ -1687,7 +1687,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
+        "startingInstructions": "Mapa do Realizador — 12 · Distribuição de carga. Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -1814,7 +1814,7 @@
     {
       "sourceNamespace": "sistemazero.matematica.olimpica",
       "key": "mo.realizador.radicais.intermediate.1",
-      "contentVersion": 1,
+      "contentVersion": 2,
       "content": {
         "title": "Intermediário · Desafio 188",
         "description": "Resolver, conferir e explicar uma relação de radicais.",
@@ -1837,7 +1837,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
+        "startingInstructions": "Mapa do Realizador — 18 · Raízes e estimativas. Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -1964,7 +1964,7 @@
     {
       "sourceNamespace": "sistemazero.matematica.olimpica",
       "key": "mo.realizador.radicais.intermediate.2",
-      "contentVersion": 1,
+      "contentVersion": 2,
       "content": {
         "title": "Intermediário · Desafio 189",
         "description": "Resolver, conferir e explicar uma relação de radicais.",
@@ -1987,7 +1987,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
+        "startingInstructions": "Mapa do Realizador — 18 · Raízes e estimativas. Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -2114,7 +2114,7 @@
     {
       "sourceNamespace": "sistemazero.matematica.olimpica",
       "key": "mo.realizador.radicais.intermediate.3",
-      "contentVersion": 1,
+      "contentVersion": 2,
       "content": {
         "title": "Intermediário · Desafio 190",
         "description": "Resolver, conferir e explicar uma relação de radicais.",
@@ -2137,7 +2137,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
+        "startingInstructions": "Mapa do Realizador — 18 · Raízes e estimativas. Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -2264,7 +2264,7 @@
     {
       "sourceNamespace": "sistemazero.matematica.olimpica",
       "key": "mo.realizador.radicais.intermediate.4",
-      "contentVersion": 1,
+      "contentVersion": 2,
       "content": {
         "title": "Intermediário · Desafio 191",
         "description": "Resolver, conferir e explicar uma relação de radicais.",
@@ -2287,7 +2287,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
+        "startingInstructions": "Mapa do Realizador — 18 · Raízes e estimativas. Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,
@@ -2414,7 +2414,7 @@
     {
       "sourceNamespace": "sistemazero.matematica.olimpica",
       "key": "mo.realizador.oficina-pecas.intermediate",
-      "contentVersion": 1,
+      "contentVersion": 2,
       "content": {
         "title": "Oficina de peças · Intermediário",
         "description": "Prever, construir uma montagem própria, conferir em vistas diferentes e transferir para um caso novo.",
@@ -2453,7 +2453,7 @@
         ],
         "skillsPracticed": ["planejar", "testar"],
         "curricularReferences": [],
-        "startingInstructions": "Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
+        "startingInstructions": "Mapa do Realizador — 25 · Oficina 3D. Faça uma previsão. Escolha uma representação e teste sua ideia. Você pode pedir uma pista e continuar depois.",
         "playtestProcedure": [],
         "homeGuide": null,
         "professionalGuide": null,

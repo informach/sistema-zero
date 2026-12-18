@@ -1,0 +1,1495 @@
+{
+  "biblioteca": "matematica-realizador-intermediario",
+  "versao": 2,
+  "jogos": [
+    {
+      "numero": 1,
+      "titulo": "Códigos e filas",
+      "rodadas": [
+        [
+          {
+            "chave": "mo.realizador.decimal.intermediate.1",
+            "etapa": 1,
+            "caso": 0,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.realizador.decimal.intermediate.2",
+            "etapa": 1,
+            "caso": 1,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.realizador.decimal.intermediate.3",
+            "etapa": 1,
+            "caso": 2,
+            "transferencia": false
+          }
+        ],
+        [
+          {
+            "chave": "mo.realizador.decimal.intermediate.4",
+            "etapa": 1,
+            "caso": 3,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.realizador.fila.intermediate.1",
+            "etapa": 1,
+            "caso": 4,
+            "transferencia": false
+          }
+        ],
+        [
+          {
+            "chave": "mo.realizador.fila.intermediate.2",
+            "etapa": 1,
+            "caso": 5,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.realizador.fila.intermediate.3",
+            "etapa": 1,
+            "caso": 6,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.realizador.fila.intermediate.4",
+            "etapa": 1,
+            "caso": 7,
+            "transferencia": false
+          }
+        ]
+      ],
+      "ponte": "O painel chama 18 senhas. A sua é a 5ª do início e a de Lia é a 4ª do fim. Quantas senhas há entre vocês?"
+    },
+    {
+      "numero": 2,
+      "titulo": "Saldos e parcelas",
+      "rodadas": [
+        [
+          {
+            "chave": "mo.realizador.igualdade.intermediate.1",
+            "etapa": 1,
+            "caso": 8,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.realizador.igualdade.intermediate.2",
+            "etapa": 1,
+            "caso": 9,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.realizador.igualdade.intermediate.3",
+            "etapa": 1,
+            "caso": 10,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.realizador.igualdade.intermediate.4",
+            "etapa": 1,
+            "caso": 11,
+            "transferencia": false
+          }
+        ],
+        [
+          {
+            "chave": "mo.realizador.trocas-posicionais.intermediate.1",
+            "etapa": 1,
+            "caso": 12,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.realizador.trocas-posicionais.intermediate.2",
+            "etapa": 1,
+            "caso": 13,
+            "transferencia": false
+          }
+        ],
+        [
+          {
+            "chave": "mo.realizador.trocas-posicionais.intermediate.3",
+            "etapa": 1,
+            "caso": 14,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.realizador.trocas-posicionais.intermediate.4",
+            "etapa": 1,
+            "caso": 15,
+            "transferencia": false
+          }
+        ]
+      ],
+      "ponte": "Dois reparos de mesmo preço e uma taxa de R$ 18 custaram R$ 94. Quanto custou cada reparo?"
+    },
+    {
+      "numero": 3,
+      "titulo": "Lotes e embalagens",
+      "rodadas": [
+        [
+          {
+            "chave": "mo.realizador.multiplicar-decompor.intermediate.1",
+            "etapa": 1,
+            "caso": 16,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.realizador.multiplicar-decompor.intermediate.2",
+            "etapa": 1,
+            "caso": 17,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.realizador.multiplicar-decompor.intermediate.3",
+            "etapa": 1,
+            "caso": 18,
+            "transferencia": false
+          }
+        ],
+        [
+          {
+            "chave": "mo.realizador.multiplicar-decompor.intermediate.4",
+            "etapa": 1,
+            "caso": 19,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.realizador.operacoes.intermediate.1",
+            "etapa": 1,
+            "caso": 20,
+            "transferencia": false
+          }
+        ],
+        [
+          {
+            "chave": "mo.realizador.operacoes.intermediate.2",
+            "etapa": 1,
+            "caso": 21,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.realizador.operacoes.intermediate.3",
+            "etapa": 1,
+            "caso": 22,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.realizador.operacoes.intermediate.4",
+            "etapa": 1,
+            "caso": 23,
+            "transferencia": false
+          }
+        ]
+      ],
+      "ponte": "Para despachar 85 livros em caixas de até 12, quantas caixas são necessárias no mínimo?"
+    },
+    {
+      "numero": 4,
+      "titulo": "Restos e intervalos",
+      "rodadas": [
+        [
+          {
+            "chave": "mo.realizador.divisao-euclidiana.intermediate.1",
+            "etapa": 1,
+            "caso": 24,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.realizador.divisao-euclidiana.intermediate.2",
+            "etapa": 1,
+            "caso": 25,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.realizador.divisao-euclidiana.intermediate.3",
+            "etapa": 1,
+            "caso": 26,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.realizador.divisao-euclidiana.intermediate.4",
+            "etapa": 1,
+            "caso": 27,
+            "transferencia": false
+          }
+        ],
+        [
+          {
+            "chave": "mo.realizador.divisibilidade.intermediate.1",
+            "etapa": 1,
+            "caso": 28,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.realizador.mdc.intermediate.1",
+            "etapa": 1,
+            "caso": 29,
+            "transferencia": false
+          }
+        ],
+        [
+          {
+            "chave": "mo.realizador.mdc.intermediate.2",
+            "etapa": 1,
+            "caso": 30,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.realizador.mdc.intermediate.3",
+            "etapa": 1,
+            "caso": 31,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.realizador.mdc.intermediate.4",
+            "etapa": 1,
+            "caso": 32,
+            "transferencia": false
+          }
+        ]
+      ],
+      "ponte": "Duas linhas partem juntas às 8h. Os ônibus saem a cada 12 e 20 minutos. Quando voltarão a sair juntos pela primeira vez?"
+    },
+    {
+      "numero": 5,
+      "titulo": "Turnos e ciclos",
+      "rodadas": [
+        [
+          {
+            "chave": "mo.realizador.relogio.intermediate.1",
+            "etapa": 1,
+            "caso": 33,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.realizador.relogio.intermediate.2",
+            "etapa": 1,
+            "caso": 34,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.realizador.relogio.intermediate.3",
+            "etapa": 1,
+            "caso": 35,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.realizador.relogio.intermediate.4",
+            "etapa": 1,
+            "caso": 36,
+            "transferencia": false
+          }
+        ],
+        [
+          {
+            "chave": "mo.realizador.calendario.intermediate.1",
+            "etapa": 1,
+            "caso": 37,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.realizador.calendario.intermediate.2",
+            "etapa": 1,
+            "caso": 38,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.realizador.calendario.intermediate.3",
+            "etapa": 1,
+            "caso": 39,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.realizador.calendario.intermediate.4",
+            "etapa": 1,
+            "caso": 40,
+            "transferencia": false
+          }
+        ],
+        [
+          {
+            "chave": "mo.realizador.ciclo.intermediate.1",
+            "etapa": 1,
+            "caso": 41,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.realizador.ciclo.intermediate.2",
+            "etapa": 1,
+            "caso": 42,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.realizador.ciclo.intermediate.3",
+            "etapa": 1,
+            "caso": 43,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.realizador.ciclo.intermediate.4",
+            "etapa": 1,
+            "caso": 44,
+            "transferencia": false
+          }
+        ]
+      ],
+      "ponte": "Uma reunião começa às 14h40 e dura 65 minutos. Por quantos minutos passa das 15h?"
+    },
+    {
+      "numero": 6,
+      "titulo": "Medidas e limites",
+      "rodadas": [
+        [
+          {
+            "chave": "mo.realizador.regua.intermediate.1",
+            "etapa": 1,
+            "caso": 45,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.realizador.regua.intermediate.2",
+            "etapa": 1,
+            "caso": 46,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.realizador.regua.intermediate.3",
+            "etapa": 1,
+            "caso": 47,
+            "transferencia": false
+          }
+        ],
+        [
+          {
+            "chave": "mo.realizador.regua.intermediate.4",
+            "etapa": 1,
+            "caso": 48,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.realizador.medidas-unidades.intermediate.1",
+            "etapa": 1,
+            "caso": 49,
+            "transferencia": false
+          }
+        ],
+        [
+          {
+            "chave": "mo.realizador.medidas-unidades.intermediate.2",
+            "etapa": 1,
+            "caso": 50,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.realizador.medidas-unidades.intermediate.3",
+            "etapa": 1,
+            "caso": 51,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.realizador.medidas-unidades.intermediate.4",
+            "etapa": 1,
+            "caso": 52,
+            "transferencia": false
+          }
+        ]
+      ],
+      "ponte": "Uma prateleira suporta 4 kg e já tem 3.280 g. Posso acrescentar um pacote de 750 g?"
+    },
+    {
+      "numero": 7,
+      "titulo": "Variações de preço",
+      "rodadas": [
+        [
+          {
+            "chave": "mo.realizador.fracoes.intermediate.1",
+            "etapa": 1,
+            "caso": 53,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.realizador.fracoes.intermediate.2",
+            "etapa": 1,
+            "caso": 54,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.realizador.fracoes.intermediate.3",
+            "etapa": 1,
+            "caso": 55,
+            "transferencia": false
+          }
+        ],
+        [
+          {
+            "chave": "mo.realizador.fracoes.intermediate.4",
+            "etapa": 1,
+            "caso": 56,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.realizador.porcentagem.intermediate.1",
+            "etapa": 1,
+            "caso": 57,
+            "transferencia": false
+          }
+        ],
+        [
+          {
+            "chave": "mo.realizador.porcentagem.intermediate.2",
+            "etapa": 1,
+            "caso": 58,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.realizador.porcentagem.intermediate.3",
+            "etapa": 1,
+            "caso": 59,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.realizador.porcentagem.intermediate.4",
+            "etapa": 1,
+            "caso": 60,
+            "transferencia": false
+          }
+        ]
+      ],
+      "ponte": "Um serviço de R$ 200 sobe 10% e depois recebe desconto de 10%. Qual é o preço final?"
+    },
+    {
+      "numero": 8,
+      "titulo": "Mapas e ampliações",
+      "rodadas": [
+        [
+          {
+            "chave": "mo.realizador.proporcao.intermediate.1",
+            "etapa": 1,
+            "caso": 61,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.realizador.proporcao.intermediate.2",
+            "etapa": 1,
+            "caso": 62,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.realizador.proporcao.intermediate.3",
+            "etapa": 1,
+            "caso": 63,
+            "transferencia": false
+          }
+        ],
+        [
+          {
+            "chave": "mo.realizador.proporcao.intermediate.4",
+            "etapa": 1,
+            "caso": 64,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.realizador.semelhanca.intermediate.1",
+            "etapa": 1,
+            "caso": 65,
+            "transferencia": false
+          }
+        ],
+        [
+          {
+            "chave": "mo.realizador.semelhanca.intermediate.2",
+            "etapa": 1,
+            "caso": 66,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.realizador.semelhanca.intermediate.3",
+            "etapa": 1,
+            "caso": 67,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.realizador.semelhanca.intermediate.4",
+            "etapa": 1,
+            "caso": 68,
+            "transferencia": false
+          }
+        ]
+      ],
+      "ponte": "Ao ampliar uma planta, todos os comprimentos triplicam. Uma sala ocupava 4 cm² no papel. Qual será a nova área desenhada?"
+    },
+    {
+      "numero": 9,
+      "titulo": "Pisos e recortes",
+      "rodadas": [
+        [
+          {
+            "chave": "mo.realizador.perimetro.intermediate.1",
+            "etapa": 1,
+            "caso": 69,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.realizador.perimetro.intermediate.2",
+            "etapa": 1,
+            "caso": 70,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.realizador.perimetro.intermediate.3",
+            "etapa": 1,
+            "caso": 71,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.realizador.perimetro.intermediate.4",
+            "etapa": 1,
+            "caso": 72,
+            "transferencia": false
+          }
+        ],
+        [
+          {
+            "chave": "mo.realizador.area.intermediate.1",
+            "etapa": 1,
+            "caso": 73,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.realizador.area.intermediate.2",
+            "etapa": 1,
+            "caso": 74,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.realizador.area.intermediate.3",
+            "etapa": 1,
+            "caso": 75,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.realizador.area.intermediate.4",
+            "etapa": 1,
+            "caso": 76,
+            "transferencia": false
+          }
+        ],
+        [
+          {
+            "chave": "mo.realizador.extremos.intermediate.1",
+            "etapa": 1,
+            "caso": 77,
+            "transferencia": false
+          }
+        ]
+      ],
+      "ponte": "Um piso de 6 m por 5 m tem um recorte de 2 m por 2 m para um jardim. Qual área receberá placas?"
+    },
+    {
+      "numero": 10,
+      "titulo": "Dados sem duplicação",
+      "rodadas": [
+        [
+          {
+            "chave": "mo.realizador.dados.intermediate.1",
+            "etapa": 1,
+            "caso": 78,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.realizador.dados.intermediate.2",
+            "etapa": 1,
+            "caso": 79,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.realizador.dados.intermediate.3",
+            "etapa": 1,
+            "caso": 80,
+            "transferencia": false
+          }
+        ],
+        [
+          {
+            "chave": "mo.realizador.dados.intermediate.4",
+            "etapa": 1,
+            "caso": 81,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.realizador.conjuntos.intermediate.1",
+            "etapa": 1,
+            "caso": 82,
+            "transferencia": false
+          }
+        ],
+        [
+          {
+            "chave": "mo.realizador.conjuntos.intermediate.2",
+            "etapa": 1,
+            "caso": 83,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.realizador.conjuntos.intermediate.3",
+            "etapa": 1,
+            "caso": 84,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.realizador.conjuntos.intermediate.4",
+            "etapa": 1,
+            "caso": 85,
+            "transferencia": false
+          }
+        ]
+      ],
+      "ponte": "Entre os participantes, 24 usam o site, 17 usam o aplicativo e 9 usam ambos. Quantos usam ao menos um dos dois?"
+    },
+    {
+      "numero": 11,
+      "titulo": "Pares e escolhas",
+      "rodadas": [
+        [
+          {
+            "chave": "mo.realizador.contagem.intermediate.1",
+            "etapa": 1,
+            "caso": 86,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.realizador.contagem.intermediate.2",
+            "etapa": 1,
+            "caso": 87,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.realizador.contagem.intermediate.3",
+            "etapa": 1,
+            "caso": 88,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.realizador.contagem.intermediate.4",
+            "etapa": 1,
+            "caso": 89,
+            "transferencia": false
+          }
+        ],
+        [
+          {
+            "chave": "mo.realizador.combinatoria.intermediate.1",
+            "etapa": 1,
+            "caso": 90,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.realizador.combinatoria.intermediate.2",
+            "etapa": 1,
+            "caso": 91,
+            "transferencia": false
+          }
+        ],
+        [
+          {
+            "chave": "mo.realizador.combinatoria.intermediate.3",
+            "etapa": 1,
+            "caso": 92,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.realizador.combinatoria.intermediate.4",
+            "etapa": 1,
+            "caso": 93,
+            "transferencia": false
+          }
+        ]
+      ],
+      "ponte": "Há 4 materiais e 3 acabamentos para um móvel. Duas combinações são incompatíveis. Quantas opções restam?"
+    },
+    {
+      "numero": 12,
+      "titulo": "Distribuição de carga",
+      "rodadas": [
+        [
+          {
+            "chave": "mo.realizador.gavetas.intermediate.1",
+            "etapa": 1,
+            "caso": 94,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.realizador.gavetas.intermediate.2",
+            "etapa": 1,
+            "caso": 95,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.realizador.gavetas.intermediate.3",
+            "etapa": 1,
+            "caso": 96,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.realizador.gavetas.intermediate.4",
+            "etapa": 1,
+            "caso": 97,
+            "transferencia": false
+          }
+        ],
+        [
+          {
+            "chave": "mo.realizador.repeticao-combinatoria.intermediate.1",
+            "etapa": 1,
+            "caso": 98,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.realizador.repeticao-combinatoria.intermediate.2",
+            "etapa": 1,
+            "caso": 99,
+            "transferencia": false
+          }
+        ],
+        [
+          {
+            "chave": "mo.realizador.repeticao-combinatoria.intermediate.3",
+            "etapa": 1,
+            "caso": 100,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.realizador.repeticao-combinatoria.intermediate.4",
+            "etapa": 1,
+            "caso": 101,
+            "transferencia": false
+          }
+        ]
+      ],
+      "ponte": "Há 4 balcões de atendimento. A partir de quantas pessoas distribuídas entre eles é inevitável ter ao menos 5 em um balcão?"
+    },
+    {
+      "numero": 13,
+      "titulo": "Chance sem reposição",
+      "rodadas": [
+        [
+          {
+            "chave": "mo.realizador.probabilidade.intermediate.1",
+            "etapa": 1,
+            "caso": 102,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.realizador.probabilidade.intermediate.2",
+            "etapa": 1,
+            "caso": 103,
+            "transferencia": false
+          }
+        ],
+        [
+          {
+            "chave": "mo.realizador.probabilidade.intermediate.3",
+            "etapa": 1,
+            "caso": 104,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.realizador.probabilidade.intermediate.4",
+            "etapa": 1,
+            "caso": 105,
+            "transferencia": false
+          }
+        ],
+        [
+          {
+            "chave": "mo.realizador.condicional.intermediate.1",
+            "etapa": 1,
+            "caso": 106,
+            "transferencia": false
+          }
+        ]
+      ],
+      "ponte": "Há 4 fichas premiadas e 2 comuns. Ao tirar duas sem devolver a primeira, qual é a chance de ambas serem premiadas?"
+    },
+    {
+      "numero": 14,
+      "titulo": "Regras e argumentos",
+      "rodadas": [
+        [
+          {
+            "chave": "mo.realizador.logica.intermediate.1",
+            "etapa": 1,
+            "caso": 107,
+            "transferencia": false
+          }
+        ],
+        [
+          {
+            "chave": "mo.realizador.paridade.intermediate.1",
+            "etapa": 1,
+            "caso": 108,
+            "transferencia": false
+          }
+        ],
+        [
+          {
+            "chave": "mo.realizador.invariante.intermediate.1",
+            "etapa": 1,
+            "caso": 109,
+            "transferencia": false
+          }
+        ]
+      ],
+      "ponte": "Todo pedido enviado tem um código. Um pedido já tem código. Isso garante que foi enviado?"
+    },
+    {
+      "numero": 15,
+      "titulo": "Rotas e distâncias",
+      "rodadas": [
+        [
+          {
+            "chave": "mo.realizador.caminhos.intermediate.1",
+            "etapa": 1,
+            "caso": 110,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.realizador.caminhos.intermediate.2",
+            "etapa": 1,
+            "caso": 111,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.realizador.caminhos.intermediate.3",
+            "etapa": 1,
+            "caso": 112,
+            "transferencia": false
+          }
+        ],
+        [
+          {
+            "chave": "mo.realizador.transformacoes.intermediate.1",
+            "etapa": 1,
+            "caso": 113,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.realizador.transformacoes.intermediate.2",
+            "etapa": 1,
+            "caso": 114,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.realizador.transformacoes.intermediate.3",
+            "etapa": 1,
+            "caso": 115,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.realizador.transformacoes.intermediate.4",
+            "etapa": 1,
+            "caso": 116,
+            "transferencia": false
+          }
+        ],
+        [
+          {
+            "chave": "mo.realizador.coordenadas.intermediate.1",
+            "etapa": 1,
+            "caso": 117,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.realizador.coordenadas.intermediate.2",
+            "etapa": 1,
+            "caso": 118,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.realizador.coordenadas.intermediate.3",
+            "etapa": 1,
+            "caso": 119,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.realizador.coordenadas.intermediate.4",
+            "etapa": 1,
+            "caso": 120,
+            "transferencia": false
+          }
+        ]
+      ],
+      "ponte": "Um trajeto segue 300 m a leste e 400 m ao norte. Qual é a distância em linha reta entre o início e o fim?"
+    },
+    {
+      "numero": 16,
+      "titulo": "Tarifas e funções",
+      "rodadas": [
+        [
+          {
+            "chave": "mo.realizador.algoritmos.intermediate.1",
+            "etapa": 1,
+            "caso": 121,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.realizador.algoritmos.intermediate.2",
+            "etapa": 1,
+            "caso": 122,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.realizador.algoritmos.intermediate.3",
+            "etapa": 1,
+            "caso": 123,
+            "transferencia": false
+          }
+        ],
+        [
+          {
+            "chave": "mo.realizador.algoritmos.intermediate.4",
+            "etapa": 1,
+            "caso": 124,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.realizador.funcao.intermediate.1",
+            "etapa": 1,
+            "caso": 125,
+            "transferencia": false
+          }
+        ],
+        [
+          {
+            "chave": "mo.realizador.funcao.intermediate.2",
+            "etapa": 1,
+            "caso": 126,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.realizador.funcao.intermediate.3",
+            "etapa": 1,
+            "caso": 127,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.realizador.funcao.intermediate.4",
+            "etapa": 1,
+            "caso": 128,
+            "transferencia": false
+          }
+        ]
+      ],
+      "ponte": "O plano A custa R$ 8 mais R$ 3 por uso. O B custa R$ 20 mais R$ 1 por uso. Com quantos usos os custos se igualam?"
+    },
+    {
+      "numero": 17,
+      "titulo": "Equações e ingressos",
+      "rodadas": [
+        [
+          {
+            "chave": "mo.realizador.equacao.intermediate.1",
+            "etapa": 1,
+            "caso": 129,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.realizador.equacao.intermediate.2",
+            "etapa": 1,
+            "caso": 130,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.realizador.equacao.intermediate.3",
+            "etapa": 1,
+            "caso": 131,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.realizador.equacao.intermediate.4",
+            "etapa": 1,
+            "caso": 132,
+            "transferencia": false
+          }
+        ],
+        [
+          {
+            "chave": "mo.realizador.sistemas.intermediate.1",
+            "etapa": 1,
+            "caso": 133,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.realizador.sistemas.intermediate.2",
+            "etapa": 1,
+            "caso": 134,
+            "transferencia": false
+          }
+        ],
+        [
+          {
+            "chave": "mo.realizador.sistemas.intermediate.3",
+            "etapa": 1,
+            "caso": 135,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.realizador.sistemas.intermediate.4",
+            "etapa": 1,
+            "caso": 136,
+            "transferencia": false
+          }
+        ]
+      ],
+      "ponte": "Três inteiras e uma meia custam R$ 84. Duas inteiras e uma meia custam R$ 60. Qual é o preço da inteira?"
+    },
+    {
+      "numero": 18,
+      "titulo": "Raízes e estimativas",
+      "rodadas": [
+        [
+          {
+            "chave": "mo.realizador.potencias.intermediate.1",
+            "etapa": 1,
+            "caso": 137,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.realizador.potencias.intermediate.2",
+            "etapa": 1,
+            "caso": 138,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.realizador.potencias.intermediate.3",
+            "etapa": 1,
+            "caso": 139,
+            "transferencia": false
+          }
+        ],
+        [
+          {
+            "chave": "mo.realizador.potencias.intermediate.4",
+            "etapa": 1,
+            "caso": 140,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.realizador.radicais.intermediate.1",
+            "etapa": 1,
+            "caso": 141,
+            "transferencia": false
+          }
+        ],
+        [
+          {
+            "chave": "mo.realizador.radicais.intermediate.2",
+            "etapa": 1,
+            "caso": 142,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.realizador.radicais.intermediate.3",
+            "etapa": 1,
+            "caso": 143,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.realizador.radicais.intermediate.4",
+            "etapa": 1,
+            "caso": 144,
+            "transferencia": false
+          }
+        ]
+      ],
+      "ponte": "Um painel quadrado tem 70 cm² de área. Qual é o maior comprimento inteiro, em centímetros, que não ultrapassa o lado?"
+    },
+    {
+      "numero": 19,
+      "titulo": "Regras algébricas",
+      "rodadas": [
+        [
+          {
+            "chave": "mo.realizador.polinomio.intermediate.1",
+            "etapa": 1,
+            "caso": 145,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.realizador.polinomio.intermediate.2",
+            "etapa": 1,
+            "caso": 146,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.realizador.polinomio.intermediate.3",
+            "etapa": 1,
+            "caso": 147,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.realizador.polinomio.intermediate.4",
+            "etapa": 1,
+            "caso": 148,
+            "transferencia": false
+          }
+        ],
+        [
+          {
+            "chave": "mo.realizador.funcional.intermediate.1",
+            "etapa": 1,
+            "caso": 149,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.realizador.funcional.intermediate.2",
+            "etapa": 1,
+            "caso": 150,
+            "transferencia": false
+          }
+        ],
+        [
+          {
+            "chave": "mo.realizador.funcional.intermediate.3",
+            "etapa": 1,
+            "caso": 151,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.realizador.funcional.intermediate.4",
+            "etapa": 1,
+            "caso": 152,
+            "transferencia": false
+          }
+        ]
+      ],
+      "ponte": "Um medidor segue f(x+y)=f(x)+f(y) e marca 7 pontos por unidade. Quanto marca para 8 unidades?"
+    },
+    {
+      "numero": 20,
+      "titulo": "Padrões e provas",
+      "rodadas": [
+        [
+          {
+            "chave": "mo.realizador.quadrados-magicos.intermediate.1",
+            "etapa": 1,
+            "caso": 153,
+            "transferencia": false
+          }
+        ],
+        [
+          {
+            "chave": "mo.realizador.recorrencia.intermediate.1",
+            "etapa": 1,
+            "caso": 154,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.realizador.recorrencia.intermediate.2",
+            "etapa": 1,
+            "caso": 155,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.realizador.recorrencia.intermediate.3",
+            "etapa": 1,
+            "caso": 156,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.realizador.recorrencia.intermediate.4",
+            "etapa": 1,
+            "caso": 157,
+            "transferencia": false
+          }
+        ],
+        [
+          {
+            "chave": "mo.realizador.inducao.intermediate.1",
+            "etapa": 1,
+            "caso": 158,
+            "transferencia": false
+          }
+        ]
+      ],
+      "ponte": "Um mosaico quadrado de 12 por 12 cresce para 13 por 13. Quantas peças novas entram na borda acrescentada?"
+    },
+    {
+      "numero": 21,
+      "titulo": "Ângulos internos",
+      "rodadas": [
+        [
+          {
+            "chave": "mo.realizador.poligonos.intermediate.1",
+            "etapa": 1,
+            "caso": 159,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.realizador.poligonos.intermediate.2",
+            "etapa": 1,
+            "caso": 160,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.realizador.poligonos.intermediate.3",
+            "etapa": 1,
+            "caso": 161,
+            "transferencia": false
+          }
+        ],
+        [
+          {
+            "chave": "mo.realizador.poligonos.intermediate.4",
+            "etapa": 1,
+            "caso": 162,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.realizador.angulos.intermediate.1",
+            "etapa": 1,
+            "caso": 163,
+            "transferencia": false
+          }
+        ],
+        [
+          {
+            "chave": "mo.realizador.angulos.intermediate.2",
+            "etapa": 1,
+            "caso": 164,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.realizador.angulos.intermediate.3",
+            "etapa": 1,
+            "caso": 165,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.realizador.angulos.intermediate.4",
+            "etapa": 1,
+            "caso": 166,
+            "transferencia": false
+          }
+        ]
+      ],
+      "ponte": "Uma moldura convexa tem dez lados. Qual é a soma dos ângulos internos?"
+    },
+    {
+      "numero": 22,
+      "titulo": "Setores circulares",
+      "rodadas": [
+        [
+          {
+            "chave": "mo.realizador.circulo.intermediate.1",
+            "etapa": 1,
+            "caso": 167,
+            "transferencia": false
+          }
+        ],
+        [
+          {
+            "chave": "mo.realizador.circulo.intermediate.2",
+            "etapa": 1,
+            "caso": 168,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.realizador.circulo.intermediate.3",
+            "etapa": 1,
+            "caso": 169,
+            "transferencia": false
+          }
+        ],
+        [
+          {
+            "chave": "mo.realizador.circulo.intermediate.4",
+            "etapa": 1,
+            "caso": 170,
+            "transferencia": false
+          }
+        ]
+      ],
+      "ponte": "Um irrigador cobre um setor de 90° e raio de 8 m. Qual é a área irrigada?"
+    },
+    {
+      "numero": 23,
+      "titulo": "Diagonais e áreas",
+      "rodadas": [
+        [
+          {
+            "chave": "mo.realizador.pitagoras.intermediate.1",
+            "etapa": 1,
+            "caso": 171,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.realizador.pitagoras.intermediate.2",
+            "etapa": 1,
+            "caso": 172,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.realizador.pitagoras.intermediate.3",
+            "etapa": 1,
+            "caso": 173,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.realizador.pitagoras.intermediate.4",
+            "etapa": 1,
+            "caso": 174,
+            "transferencia": false
+          }
+        ],
+        [
+          {
+            "chave": "mo.realizador.trigonometria.intermediate.1",
+            "etapa": 1,
+            "caso": 175,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.realizador.trigonometria.intermediate.2",
+            "etapa": 1,
+            "caso": 176,
+            "transferencia": false
+          }
+        ],
+        [
+          {
+            "chave": "mo.realizador.trigonometria.intermediate.3",
+            "etapa": 1,
+            "caso": 177,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.realizador.trigonometria.intermediate.4",
+            "etapa": 1,
+            "caso": 178,
+            "transferencia": false
+          }
+        ]
+      ],
+      "ponte": "Uma estrutura retangular tem diagonal de 17 m e altura de 8 m. Qual é a largura?"
+    },
+    {
+      "numero": 24,
+      "titulo": "Volume e posição",
+      "rodadas": [
+        [
+          {
+            "chave": "mo.realizador.cubos.intermediate.1",
+            "etapa": 1,
+            "caso": 179,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.realizador.cubos.intermediate.2",
+            "etapa": 1,
+            "caso": 180,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.realizador.cubos.intermediate.3",
+            "etapa": 1,
+            "caso": 181,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.realizador.cubos.intermediate.4",
+            "etapa": 1,
+            "caso": 182,
+            "transferencia": false
+          }
+        ],
+        [
+          {
+            "chave": "mo.realizador.espacial.intermediate.1",
+            "etapa": 1,
+            "caso": 183,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.realizador.espacial.intermediate.2",
+            "etapa": 1,
+            "caso": 184,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.realizador.espacial.intermediate.3",
+            "etapa": 1,
+            "caso": 185,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.realizador.espacial.intermediate.4",
+            "etapa": 1,
+            "caso": 186,
+            "transferencia": false
+          }
+        ],
+        [
+          {
+            "chave": "mo.realizador.analitica3d.intermediate.1",
+            "etapa": 1,
+            "caso": 187,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.realizador.analitica3d.intermediate.2",
+            "etapa": 1,
+            "caso": 188,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.realizador.analitica3d.intermediate.3",
+            "etapa": 1,
+            "caso": 189,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.realizador.analitica3d.intermediate.4",
+            "etapa": 1,
+            "caso": 190,
+            "transferencia": false
+          }
+        ]
+      ],
+      "ponte": "Uma cobertura em forma de pirâmide tem base de 24 m² e altura de 3 m. Qual é seu volume?"
+    },
+    {
+      "numero": 25,
+      "titulo": "Oficina 3D",
+      "rodadas": [
+        [
+          {
+            "chave": "mo.realizador.oficina-pecas.intermediate",
+            "etapa": 1,
+            "caso": 191,
+            "transferencia": false
+          }
+        ],
+        [
+          {
+            "chave": "mo.realizador.oficina-pecas.intermediate",
+            "etapa": 2,
+            "caso": 192,
+            "transferencia": false
+          }
+        ],
+        [
+          {
+            "chave": "mo.realizador.oficina-pecas.intermediate",
+            "etapa": 3,
+            "caso": 193,
+            "transferencia": false
+          }
+        ]
+      ],
+      "ponte": "Duas embalagens retangulares têm a mesma largura e altura. Uma tem o dobro da profundidade da outra. Como fica seu volume?"
+    }
+  ]
+}
