@@ -1,11 +1,16 @@
-import { arquitetoIntermediateGames as games } from '@sistemazero/core/activity-games/arquiteto-financas'
+import {
+  arquitetoAdvancedGames,
+  arquitetoIntermediateGames,
+} from '@sistemazero/core/activity-games/arquiteto-financas'
 import IC from '../vila/icons.json'
+import { advancedChart, advancedStyles, mountSearch } from './arquiteto-avancado'
+import {
+  experiments as advancedExperiments,
+  calculateAdvanced,
+} from './arquiteto-avancado-calculos'
 import { M, model, num, pct, readData } from './arquiteto-intermediario-calculos'
 
 const same = (a, b) => a.join() === b.join()
-const DATA = games.map((g) => [g.title, g.img, g.words[0], g.original, g.skill])
-const vocab = [null, ...games.map((g) => g.words)]
-const evidenceSets = [null, ...games.map((g) => g.sources)]
 const styles = `
 .evo,.prices,.deadlines,.splitset,.target,.tradeZone,.bags{width:100%;color:#152b4f;font:850 clamp(14px,1.28vw,19px)/1.2 Nunito;position:relative}
 .evo>div:first-child,.target>div:first-child,.bookBuy,.moneyRail,.bags,.prices,.splitset>div,.deadlines>div,.soldGoods,.soldGoods>div{display:flex;align-items:center;gap:8px;justify-content:space-between}
@@ -137,7 +142,14 @@ const styles = `
 @media(max-height:810px) and (min-width:741px){#play #work:has(.chart2) .controlA{padding-block:7px}#play #work:has(.chart2) .headline .pic{height:38px}}
 
 `
-export function mountIntermediate(element, host, images, baseStyles, escapeText) {
+// As duas edições compartilham o tabuleiro, o caderno, o áudio e o ciclo de tentativas.
+export function mountInvestigation(element, host, images, baseStyles, escapeText) {
+  const advanced = host.tier === 'arquiteto-avancado'
+  const games = advanced ? arquitetoAdvancedGames : arquitetoIntermediateGames
+  const DATA = games.map((g) => [g.title, g.img, g.words[0], g.original, g.skill])
+  const vocab = [null, ...games.map((g) => g.words)]
+  const evidenceSets = [null, ...games.map((g) => g.sources)]
+
   const ART = {
     ...images,
     ...Object.fromEntries(
@@ -155,6 +167,7 @@ export function mountIntermediate(element, host, images, baseStyles, escapeText)
     '<style>' +
     baseStyles +
     styles +
+    (advanced ? advancedStyles : '') +
     '</style><div id="surface"><main id="trail" hidden></main><main id="play" hidden></main><dialog id="library"></dialog><div id="notice" role="status" hidden></div></div>'
   const frame = root.getElementById('surface')
   const field = host.screen === 'field'
@@ -238,6 +251,20 @@ export function mountIntermediate(element, host, images, baseStyles, escapeText)
     d.showModal()
     d.scrollTop = 0
   }
+  function syncProof() {
+    const out = $('proofResult')
+    if (!out) return
+    const line = logbook().savedCase
+    out.hidden = !line
+    out.replaceChildren()
+    if (line) {
+      const head = document.createElement('b')
+      head.textContent = 'Meu último registro'
+      const copy = document.createElement('span')
+      copy.textContent = line
+      out.append(head, copy)
+    }
+  }
   function retain(line) {
     const e = logbook()
     if (e.savedCase !== line) {
@@ -245,6 +272,7 @@ export function mountIntermediate(element, host, images, baseStyles, escapeText)
       e.savedCase = line
       keepCase()
     }
+    syncProof()
     const b = $('library').querySelector('[data-do=capture]')
     b.textContent = 'Registrado ✓'
     b.setAttribute('aria-live', 'polite')
@@ -270,6 +298,7 @@ export function mountIntermediate(element, host, images, baseStyles, escapeText)
     s.querySelector('button').onclick = () => {
       entry.savedCase = entry.previousCase || ''
       delete entry.previousCase
+      syncProof()
       keepCase()
       s.remove()
       comparePanel()
@@ -319,7 +348,9 @@ export function mountIntermediate(element, host, images, baseStyles, escapeText)
     d.innerHTML =
       '<div class="wordTitle">' +
       pic('ztalk') +
-      '<div><small>Arquiteto · Intermediário</small><h2 tabindex="-1" autofocus>Meu percurso</h2></div></div><div class="stats2">' +
+      '<div><small>Arquiteto · ' +
+      (advanced ? 'Avançado' : 'Intermediário') +
+      '</small><h2 tabindex="-1" autofocus>Meu percurso</h2></div></div><div class="stats2">' +
       levels
         .map(
           (k, i) =>
@@ -337,6 +368,7 @@ export function mountIntermediate(element, host, images, baseStyles, escapeText)
       '</div><div class="wordActions single">' +
       btn('close', 'Voltar ao mapa', 'primary') +
       '</div>'
+    if (advanced) mountSearch(d, active, done, { $, ico, games })
     d.showModal()
     d.scrollTop = 0
   }
@@ -421,260 +453,262 @@ export function mountIntermediate(element, host, images, baseStyles, escapeText)
     )
   }
 
-  const experiments = {
-    1: [
-      'Preço do livro',
-      [25, 28, 30, 32, 35],
-      2,
-      M,
-      'Saldo após a venda',
-      (v) => M(32 - v),
-      'R$ 32 recebidos − preço do livro',
-    ],
-    4: [
-      'Movimento de amanhã',
-      [-20, -10, 0, 10, 20],
-      3,
-      M,
-      'Caixa após o movimento',
-      (v) => M(270 + v),
-      'R$ 270 de hoje + movimento com sinal',
-    ],
-    5: [
-      'Frete de A',
-      [8, 9, 10, 11, 12, 13, 14],
-      2,
-      M,
-      'Total de A',
-      (v) => M(40 + v),
-      'Total de B fixo em R$ 52. Em A, some o frete a R$ 40.',
-    ],
-    6: [
-      'Último aporte',
-      [0, 5, 10, 15, 20, 25],
-      5,
-      M,
-      'Acumulado',
-      (v) => M(95 + v),
-      'R$ 95 disponíveis + último aporte',
-    ],
-    7: [
-      'Base da seleção',
-      [40, 60, 80, 100, 120],
-      1,
-      num,
-      'Peças vendidas',
-      (v) => num(v * 0.25),
-      '25% das peças da base escolhida',
-    ],
-    8: [
-      'Desconto em reais',
-      [10, 18, 20, 22, 25],
-      3,
-      M,
-      'Preço final',
-      (v) => M(220 - v),
-      'R$ 220 menos o desconto',
-    ],
-    9: [
-      'Base do mês 2',
-      [180, 200, 220, 240],
-      1,
-      M,
-      'Juros no mês 2',
-      (v) => M(v * 0.1),
-      'Base escolhida × 10%',
-    ],
-    10: [
-      'Retirada após o mês 1',
-      [0, 5, 10, 15, 20],
-      0,
-      M,
-      'Juros no mês 2',
-      (v) => M((220 - v) * 0.1),
-      '10% sobre o que restou de R$ 220',
-    ],
-    11: [
-      'Juros da parcela',
-      [0, 4, 8, 10, 12, 16],
-      0,
-      M,
-      'Amortização',
-      (v) => M(60 - v),
-      'R$ 60 da parcela menos a parte de juros. Sem outros encargos.',
-    ],
-    12: [
-      'Alta da cesta',
-      [0, 6, 9, 12, 15, 18],
-      1,
-      pct,
-      'Cestas equivalentes',
-      (v) => num(112 / (100 + v)),
-      'R$ 112 divididos pelo novo preço da cesta de R$ 100',
-    ],
-    15: [
-      'Parte da alta que veio de juros',
-      [0, 1, 2, 3, 4, 5],
-      0,
-      M,
-      'Taxa sobre o saldo inicial',
-      (v) => pct((100 * v) / 10),
-      'Só os juros divididos pelos R$ 10 iniciais. O restante da alta de R$ 5 é aporte no fim do período.',
-    ],
-    18: [
-      'CDI do período',
-      [4, 5, 6, 7, 8, 9, 10, 11, 12],
-      6,
-      pct,
-      'Taxa do contrato',
-      (v) => pct(1.1 * v),
-      'Um período · 110% da taxa DI',
-    ],
-    19: [
-      'Saque antes do aniversário',
-      [0, 50, 100, 150, 200, 250, 300],
-      2,
-      M,
-      'Saldo que cumpre o ciclo',
-      (v) => M(300 - v),
-      'Um depósito de R$ 300, sem outras movimentações.',
-    ],
-    23: [
-      'Distribuição',
-      [0, 2, 4, 6, 8, 10],
-      4,
-      M,
-      'Resultado bruto',
-      (v) => M(56 + v - 60),
-      'R$ 56 da venda + distribuição − R$ 60 da compra',
-    ],
-    25: [
-      'Tarifa',
-      [0, 1, 2, 3, 4, 5, 6, 7, 8],
-      6,
-      M,
-      'Variação real',
-      (v) => pct(((112 - v) / 106 - 1) * 100),
-      'Saldo de R$ 112 menos tarifa. Divida por R$ 106 e compare com uma cesta inteira.',
-    ],
-    26: [
-      'Meses até receber R$ 242',
-      [0, 1, 2, 3, 4],
-      2,
-      num,
-      'Equivalente hoje',
-      (v) => M(242 / 1.1 ** v),
-      'Para voltar um mês, divida por 1,10. Repita para cada mês.',
-    ],
-    27: [
-      'Mensalidades de A',
-      [1, 2, 3, 4, 5, 6],
-      2,
-      num,
-      'Custo de A',
-      (v) => M(48 + 6 * v),
-      'R$ 48 com frete + R$ 6 por mês. B custa R$ 62.',
-    ],
-    28: [
-      'Montante',
-      [300, 312, 324, 336, 348],
-      3,
-      M,
-      'Taxa do período',
-      (v) => pct(((v - 300) / 300) * 100),
-      'Subtraia os R$ 300 aplicados e divida o ganho por R$ 300.',
-    ],
-    33: [
-      'Meses pagos',
-      [0, 12, 24, 36, 48, 60, 72],
-      4,
-      num,
-      'Parcelas restantes ao todo',
-      (v) => num(Math.max(0, 60 - v) + 240 - v),
-      'Duas séries simultâneas, com 60 e 240 parcelas.',
-    ],
-    40: [
-      'Distribuição da cota',
-      [0, 2, 4, 6, 8, 9, 10],
-      5,
-      M,
-      'Resultado bruto',
-      (v) => M(74 - 80 + v),
-      'R$ 74 da venda + distribuição − R$ 80 da compra',
-    ],
-    41: [
-      'Meta Selic anual',
-      [7, 7.5, 8, 8.5, 8.6, 9, 10],
-      2,
-      pct,
-      'Adicional antes da TR',
-      (v) => (v > 8.5 ? '0,5% ao mês' : pct(v * 0.7) + ' ao ano¹'),
-      'Depósitos novos. ¹ A referência anual precisa ser mensalizada. Observe quando a unidade muda.',
-    ],
-    42: [
-      'Organização dos emissores',
-      ['Mesmo grupo', 'Grupos independentes'],
-      0,
-      String,
-      'Total dentro dos limites',
-      (v) => (v === 'Mesmo grupo' ? 'R$ 250 mil' : 'R$ 270 mil'),
-      'R$ 180 mil e R$ 90 mil elegíveis. Teto de R$ 250 mil por grupo, janela global livre.',
-    ],
-    43: [
-      'Prazo em meses',
-      [4, 5, 6, 7, 8, 9, 10],
-      4,
-      num,
-      'Aporte mínimo mensal',
-      (v) => M(Math.ceil(100000 / v) / 100),
-      'R$ 1.000 divididos pelo prazo. Arredonde para cima ao centavo.',
-    ],
-    44: [
-      'Base de juros',
-      ['Inicial', 'Atualizada'],
-      1,
-      String,
-      'Saldo em seis meses',
-      (v) => M(v === 'Inicial' ? 1060 : 1000 * 1.01 ** 6),
-      'R$ 1.000 a 1% ao mês, sem novos movimentos.',
-    ],
-    45: [
-      'Alta dos preços',
-      [0, 5, 8, 10, 12, 15],
-      1,
-      pct,
-      'Variação real',
-      (v) => pct((110 / (100 + v) - 1) * 100),
-      'O saldo cresce 10%. Compare o fator 1,10 com o fator dos preços.',
-    ],
-    46: [
-      'Atraso em meses',
-      [0, 1, 2, 3, 4],
-      0,
-      num,
-      'Crédito disponível',
-      (v) => 'Mês ' + (8 + v),
-      'O crédito estava previsto para o mês 8 e a conta vence no mês 9.',
-    ],
-    47: [
-      'Perda por pacote',
-      [0, 2, 5, 10, 15, 20],
-      0,
-      pct,
-      'Peso útil de três pacotes',
-      (v) => num(2250 * (1 - v / 100)) + ' g',
-      'Compare o peso útil com 2.200 g. Cada pacote pesa 750 g antes das perdas.',
-    ],
-    48: [
-      'Alta após a perda',
-      [0, 10, 15, 20, 25, 30],
-      0,
-      pct,
-      'Preço recuperado',
-      (v) => M(1200 * (1 + v / 100)),
-      'A alta parte de R$ 1.200. A meta é recuperar o preço de R$ 1.500.',
-    ],
-  }
+  const experiments = advanced
+    ? advancedExperiments
+    : {
+        1: [
+          'Preço do livro',
+          [25, 28, 30, 32, 35],
+          2,
+          M,
+          'Saldo após a venda',
+          (v) => M(32 - v),
+          'R$ 32 recebidos − preço do livro',
+        ],
+        4: [
+          'Movimento de amanhã',
+          [-20, -10, 0, 10, 20],
+          3,
+          M,
+          'Caixa após o movimento',
+          (v) => M(270 + v),
+          'R$ 270 de hoje + movimento com sinal',
+        ],
+        5: [
+          'Frete de A',
+          [8, 9, 10, 11, 12, 13, 14],
+          2,
+          M,
+          'Total de A',
+          (v) => M(40 + v),
+          'Total de B fixo em R$ 52. Em A, some o frete a R$ 40.',
+        ],
+        6: [
+          'Último aporte',
+          [0, 5, 10, 15, 20, 25],
+          5,
+          M,
+          'Acumulado',
+          (v) => M(95 + v),
+          'R$ 95 disponíveis + último aporte',
+        ],
+        7: [
+          'Base da seleção',
+          [40, 60, 80, 100, 120],
+          1,
+          num,
+          'Peças vendidas',
+          (v) => num(v * 0.25),
+          '25% das peças da base escolhida',
+        ],
+        8: [
+          'Desconto em reais',
+          [10, 18, 20, 22, 25],
+          3,
+          M,
+          'Preço final',
+          (v) => M(220 - v),
+          'R$ 220 menos o desconto',
+        ],
+        9: [
+          'Base do mês 2',
+          [180, 200, 220, 240],
+          1,
+          M,
+          'Juros no mês 2',
+          (v) => M(v * 0.1),
+          'Base escolhida × 10%',
+        ],
+        10: [
+          'Retirada após o mês 1',
+          [0, 5, 10, 15, 20],
+          0,
+          M,
+          'Juros no mês 2',
+          (v) => M((220 - v) * 0.1),
+          '10% sobre o que restou de R$ 220',
+        ],
+        11: [
+          'Juros da parcela',
+          [0, 4, 8, 10, 12, 16],
+          0,
+          M,
+          'Amortização',
+          (v) => M(60 - v),
+          'R$ 60 da parcela menos a parte de juros. Sem outros encargos.',
+        ],
+        12: [
+          'Alta da cesta',
+          [0, 6, 9, 12, 15, 18],
+          1,
+          pct,
+          'Cestas equivalentes',
+          (v) => num(112 / (100 + v)),
+          'R$ 112 divididos pelo novo preço da cesta de R$ 100',
+        ],
+        15: [
+          'Parte da alta que veio de juros',
+          [0, 1, 2, 3, 4, 5],
+          0,
+          M,
+          'Taxa sobre o saldo inicial',
+          (v) => pct((100 * v) / 10),
+          'Só os juros divididos pelos R$ 10 iniciais. O restante da alta de R$ 5 é aporte no fim do período.',
+        ],
+        18: [
+          'CDI do período',
+          [4, 5, 6, 7, 8, 9, 10, 11, 12],
+          6,
+          pct,
+          'Taxa do contrato',
+          (v) => pct(1.1 * v),
+          'Um período · 110% da taxa DI',
+        ],
+        19: [
+          'Saque antes do aniversário',
+          [0, 50, 100, 150, 200, 250, 300],
+          2,
+          M,
+          'Saldo que cumpre o ciclo',
+          (v) => M(300 - v),
+          'Um depósito de R$ 300, sem outras movimentações.',
+        ],
+        23: [
+          'Distribuição',
+          [0, 2, 4, 6, 8, 10],
+          4,
+          M,
+          'Resultado bruto',
+          (v) => M(56 + v - 60),
+          'R$ 56 da venda + distribuição − R$ 60 da compra',
+        ],
+        25: [
+          'Tarifa',
+          [0, 1, 2, 3, 4, 5, 6, 7, 8],
+          6,
+          M,
+          'Variação real',
+          (v) => pct(((112 - v) / 106 - 1) * 100),
+          'Saldo de R$ 112 menos tarifa. Divida por R$ 106 e compare com uma cesta inteira.',
+        ],
+        26: [
+          'Meses até receber R$ 242',
+          [0, 1, 2, 3, 4],
+          2,
+          num,
+          'Equivalente hoje',
+          (v) => M(242 / 1.1 ** v),
+          'Para voltar um mês, divida por 1,10. Repita para cada mês.',
+        ],
+        27: [
+          'Mensalidades de A',
+          [1, 2, 3, 4, 5, 6],
+          2,
+          num,
+          'Custo de A',
+          (v) => M(48 + 6 * v),
+          'R$ 48 com frete + R$ 6 por mês. B custa R$ 62.',
+        ],
+        28: [
+          'Montante',
+          [300, 312, 324, 336, 348],
+          3,
+          M,
+          'Taxa do período',
+          (v) => pct(((v - 300) / 300) * 100),
+          'Subtraia os R$ 300 aplicados e divida o ganho por R$ 300.',
+        ],
+        33: [
+          'Meses pagos',
+          [0, 12, 24, 36, 48, 60, 72],
+          4,
+          num,
+          'Parcelas restantes ao todo',
+          (v) => num(Math.max(0, 60 - v) + 240 - v),
+          'Duas séries simultâneas, com 60 e 240 parcelas.',
+        ],
+        40: [
+          'Distribuição da cota',
+          [0, 2, 4, 6, 8, 9, 10],
+          5,
+          M,
+          'Resultado bruto',
+          (v) => M(74 - 80 + v),
+          'R$ 74 da venda + distribuição − R$ 80 da compra',
+        ],
+        41: [
+          'Meta Selic anual',
+          [7, 7.5, 8, 8.5, 8.6, 9, 10],
+          2,
+          pct,
+          'Adicional antes da TR',
+          (v) => (v > 8.5 ? '0,5% ao mês' : pct(v * 0.7) + ' ao ano¹'),
+          'Depósitos novos. ¹ A referência anual precisa ser mensalizada. Observe quando a unidade muda.',
+        ],
+        42: [
+          'Organização dos emissores',
+          ['Mesmo grupo', 'Grupos independentes'],
+          0,
+          String,
+          'Total dentro dos limites',
+          (v) => (v === 'Mesmo grupo' ? 'R$ 250 mil' : 'R$ 270 mil'),
+          'R$ 180 mil e R$ 90 mil elegíveis. Teto de R$ 250 mil por grupo, janela global livre.',
+        ],
+        43: [
+          'Prazo em meses',
+          [4, 5, 6, 7, 8, 9, 10],
+          4,
+          num,
+          'Aporte mínimo mensal',
+          (v) => M(Math.ceil(100000 / v) / 100),
+          'R$ 1.000 divididos pelo prazo. Arredonde para cima ao centavo.',
+        ],
+        44: [
+          'Base de juros',
+          ['Inicial', 'Atualizada'],
+          1,
+          String,
+          'Saldo em seis meses',
+          (v) => M(v === 'Inicial' ? 1060 : 1000 * 1.01 ** 6),
+          'R$ 1.000 a 1% ao mês, sem novos movimentos.',
+        ],
+        45: [
+          'Alta dos preços',
+          [0, 5, 8, 10, 12, 15],
+          1,
+          pct,
+          'Variação real',
+          (v) => pct((110 / (100 + v) - 1) * 100),
+          'O saldo cresce 10%. Compare o fator 1,10 com o fator dos preços.',
+        ],
+        46: [
+          'Atraso em meses',
+          [0, 1, 2, 3, 4],
+          0,
+          num,
+          'Crédito disponível',
+          (v) => 'Mês ' + (8 + v),
+          'O crédito estava previsto para o mês 8 e a conta vence no mês 9.',
+        ],
+        47: [
+          'Perda por pacote',
+          [0, 2, 5, 10, 15, 20],
+          0,
+          pct,
+          'Peso útil de três pacotes',
+          (v) => num(2250 * (1 - v / 100)) + ' g',
+          'Compare o peso útil com 2.200 g. Cada pacote pesa 750 g antes das perdas.',
+        ],
+        48: [
+          'Alta após a perda',
+          [0, 10, 15, 20, 25, 30],
+          0,
+          pct,
+          'Preço recuperado',
+          (v) => M(1200 * (1 + v / 100)),
+          'A alta parte de R$ 1.200. A meta é recuperar o preço de R$ 1.500.',
+        ],
+      }
   function tryIt() {
     const [label, items, initial, format, result, fn, note] = experiments[n],
       d = $('library')
@@ -854,9 +888,9 @@ export function mountIntermediate(element, host, images, baseStyles, escapeText)
   const $ = (id) => root.getElementById(id),
     ico = (k) => IC[k].replace('<svg', '<svg aria-hidden="true"'),
     pic = (k, cl = '') => `<img alt="" draggable="false" class="pic ${cl}" src="${ART[k]}">`
-  const band = 'Educação Financeira · Arquiteto · Intermediário'
+  const band = 'Educação Financeira · Arquiteto · ' + (advanced ? 'Avançado' : 'Intermediário')
   const groups = [
-    [1, 5, 'Feira e consumo'],
+    [1, 5, advanced ? 'Valor e consumo' : 'Feira e consumo'],
     [6, 5, 'Metas e taxas'],
     [11, 4, 'Crédito e preços'],
     [15, 5, 'Poupar e investir'],
@@ -868,7 +902,9 @@ export function mountIntermediate(element, host, images, baseStyles, escapeText)
     [43, 6, 'Laboratórios'],
   ]
   const pages = ['Fundamentos', 'Aplicações'],
-    levels = ['Explorar', 'Comparar', 'Argumentar']
+    levels = advanced
+      ? ['Investigar', 'Comparar', 'Defender']
+      : ['Explorar', 'Comparar', 'Argumentar']
   const btn = (act, body, cls = '', other = '') =>
     `<button data-do="${act}" class="${cls}" ${other}>${body}</button>`
   const title = (t) => `title="${t}" aria-label="${t}"`,
@@ -878,6 +914,9 @@ export function mountIntermediate(element, host, images, baseStyles, escapeText)
     return m.turn
       ? 'Use o resultado do teste para decidir.'
       : 'Agora, teste sua conclusão com uma mudança.'
+  }
+  function labEvidence() {
+    return advanced && (n === 1 || n === 43) ? snapshot() : m.evidence
   }
   function casesCard(done) {
     if (m.kind === 'pair' && !done)
@@ -907,7 +946,7 @@ export function mountIntermediate(element, host, images, baseStyles, escapeText)
       '<strong>' +
       (done ? 'Sua decisão' : 'Você descobriu') +
       '</strong></div><p>' +
-      (done ? m.ask : m.evidence) +
+      (done ? m.ask : labEvidence()) +
       '</p><b>' +
       ico('Check') +
       (done ? m.why : 'Montagem conferida') +
@@ -1030,7 +1069,12 @@ export function mountIntermediate(element, host, images, baseStyles, escapeText)
   }
 
   function noteKey() {
-    return 'zero.arquiteto.intermediario.' + host.attemptId + '.' + key()
+    return (
+      (advanced ? 'zero.arquiteto.avancado.' : 'zero.arquiteto.intermediario.') +
+      host.attemptId +
+      '.' +
+      key()
+    )
   }
   function result(text) {
     phase = 'win'
@@ -1153,10 +1197,10 @@ export function mountIntermediate(element, host, images, baseStyles, escapeText)
     n = j
     tab = n > 24 ? 1 : 0
     r = i ?? resume(n)
-    m = model(games[n - 1].rounds[r], n, r)
+    m = model(games[n - 1].rounds[r], n, r, advanced ? calculateAdvanced : undefined)
     exploring = false
     marks = []
-    gapMode = n === 44 && r === 1
+    gapMode = !advanced && n === 44 && r === 1
     frame.dataset.theme = jump(n)
     $('trail').hidden = true
     $('play').hidden = false
@@ -1206,12 +1250,26 @@ export function mountIntermediate(element, host, images, baseStyles, escapeText)
   function ledgerView() {
     const [x, y] = m.values(S),
       [out, desc, A, B, extra] = m.read(S),
-      end = n === 45 ? x : y
+      end = !advanced && n === 45 ? x : y
     let head = ['Dado', 'Valor'],
       rows = [],
       note = m.h,
       caption = 'Como calcular'
-    if (m.series) {
+    if (advanced && m.series) {
+      caption = 'Mês a mês'
+      head =
+        n === 44 ? ['Mês', 'Simples', 'Compostos', 'Diferença'] : ['Mês', 'Base', 'Juros', 'Saldo']
+      rows = range(m.controls[1].values.length).map((j) => {
+        const a = m.series(x, j),
+          b = m.series(x, Math.max(j - 1, 0))
+        if (n === 44) {
+          const c = m.cost(j, x)
+          return [j, M(c), M(a), M(a - c)]
+        }
+        return [j, j ? M(m.simple ? x : b) : '—', M(a - b), M(a)]
+      })
+      note = m.h + ' Arredondamento só na exibição.'
+    } else if (m.series) {
       caption = 'Mês a mês'
       head =
         n === 45 ? ['Mês', 'Saldo', 'Preços', 'Variação real'] : ['Mês', 'Base', 'Juros', 'Saldo']
@@ -1275,16 +1333,28 @@ export function mountIntermediate(element, host, images, baseStyles, escapeText)
     $('library').scrollTop = 0
   }
   function seriesView(x, y) {
-    const real = n === 45,
+    const real = !advanced && n === 45,
+      comparison = advanced && n === 44,
+      zoom = comparison && gapMode,
       i = real ? x : y,
       ctrl = real ? 0 : 1,
       end = m.controls[ctrl].values.length - 1,
       indexes = range(end + 1)
-    const a = indexes.map((j) => m.series(x, j, y)),
-      b = real ? indexes.map((j) => m.cost(j, y)) : [],
+    const b = comparison
+        ? indexes.map((j) => m.cost(j, x))
+        : real
+          ? indexes.map((j) => m.cost(j, y))
+          : [],
+      a = indexes.map((j) => m.series(x, j, y) - (zoom ? b[j] : 0)),
       f = real ? num : M
     const low = a[0],
-      high = real ? 125 : n === 26 ? x * 1.1 ** end : m.series(m.controls[0].values.at(-1), end)
+      high = advanced
+        ? Math.max(low + 1, a.at(-1))
+        : real
+          ? 125
+          : n === 26
+            ? x * 1.1 ** end
+            : m.series(m.controls[0].values.at(-1), end)
     const X = (j) => 10 + (364 * j) / end,
       Y = (v) => 79 - ((v - low) / (high - low)) * 68
     const line = (list, color, dash) => {
@@ -1319,11 +1389,17 @@ export function mountIntermediate(element, host, images, baseStyles, escapeText)
           .join('')
       )
     }
-    const note = real ? 'Preços · ' + num(b[i]) : 'Juros · ' + M(a[i] - a[Math.max(0, i - 1)])
+    const note = comparison
+      ? zoom
+        ? 'Compostos − simples'
+        : 'Simples · ' + M(b[i])
+      : real
+        ? 'Preços · ' + num(b[i])
+        : 'Juros · ' + M(a[i] - a[Math.max(0, i - 1)])
     return (
       '<div class="evo chart2"><div><b>Mês ' +
       i +
-      ' · ' +
+      (comparison && !zoom ? ' · Compostos ' : ' · ') +
       f(a[i]) +
       '</b><strong>' +
       note +
@@ -1337,7 +1413,7 @@ export function mountIntermediate(element, host, images, baseStyles, escapeText)
       X(i) +
       ' 7 V85" stroke="#536687" stroke-width="1.5"/>' +
       line(a, 'var(--berry)') +
-      (real ? line(b, '#087b60', true) : '') +
+      (real || (comparison && !zoom) ? line(b, '#087b60', true) : '') +
       '</svg>' +
       indexes
         .map((j) =>
@@ -1345,7 +1421,19 @@ export function mountIntermediate(element, host, images, baseStyles, escapeText)
             'set:' + ctrl + ':' + j,
             '<span>' + j + '</span>',
             j === i ? 'at' : '',
-            title('Mês ' + j + ' · ' + f(a[j]) + (real ? ' · Preços ' + num(b[j]) : '')) +
+            title(
+              'Mês ' +
+                j +
+                ' · ' +
+                f(a[j]) +
+                (comparison
+                  ? zoom
+                    ? ' de diferença'
+                    : ' · Simples ' + M(b[j])
+                  : real
+                    ? ' · Preços ' + num(b[j])
+                    : ''),
+            ) +
               pr(j === i) +
               ' style="left:' +
               X(j) / 3.84 +
@@ -1361,6 +1449,8 @@ export function mountIntermediate(element, host, images, baseStyles, escapeText)
 
   function extraChart(x, y, a, b, bars) {
     if (m.series) return seriesView(x, y)
+    if (advanced)
+      return advancedChart(n, r, x, y, a, b, bars, { btn, title, pr, ico, pic, range, strip })
     if (n === 1) {
       const t = m.start + x * 18 + y * 6,
         ok = r ? x + y <= 3 && t >= m.price + 6 : t === m.price,
@@ -1493,7 +1583,7 @@ export function mountIntermediate(element, host, images, baseStyles, escapeText)
   function labView() {
     const [x, y] = m.values(S)
     let [out, desc, a, b] = m.read(S)
-    if (n === 1 && r === 1 && x + y > 3)
+    if (!advanced && n === 1 && r === 1 && x + y > 3)
       out = 'Revise a venda de ' + (x + y - 3) + (x + y === 4 ? ' item' : ' itens')
     const cash = m.money
     const titleA = m.series ? 'Mês a mês' : 'Ver cálculo'
@@ -1581,9 +1671,16 @@ export function mountIntermediate(element, host, images, baseStyles, escapeText)
       demo || phase === 'win'
         ? ''
         : btn('table', ico('BookOpen') + titleA, 'example') +
-          (m.curve
-            ? btn('graph', gapMode ? 'Ver curvas' : 'Ampliar diferença', 'example changeGraph')
-            : '')
+          (advanced && n === 44
+            ? btn(
+                'graph',
+                gapMode ? 'Ver curvas' : 'Ver diferença',
+                'example changeGraph',
+                pr(gapMode),
+              )
+            : m.curve
+              ? btn('graph', gapMode ? 'Ver curvas' : 'Ampliar diferença', 'example changeGraph')
+              : '')
     const peak = Math.max(1, a[1], b[1])
     const bars = m.weights
       ? '<div class="weights"><span style="width:' +
@@ -1710,14 +1807,31 @@ export function mountIntermediate(element, host, images, baseStyles, escapeText)
         break
       }
       case 'review': {
+        const training = advanced && demo
+        if (training)
+          sub = [
+            'Escolha duas frases',
+            'Uma frase em análise',
+            'Confira a frase B',
+            'A e C combinam com o caso',
+          ][stage]
         h =
-          '<div class="report">' +
+          '<div class="report ' +
+          (training ? 'training stage' + stage : '') +
+          '">' +
           v.items
             .map((t, i) =>
               btn(
                 'flip:' + i,
                 '<i>' +
-                  (String.fromCharCode(65 + i) + (S[i] ? ' ✓' : '')) +
+                  (String.fromCharCode(65 + i) +
+                    (training && stage === 3 && i === 1
+                      ? ' ×'
+                      : S[i]
+                        ? training && i === 1
+                          ? ' ?'
+                          : ' ✓'
+                        : '')) +
                   '</i><span>' +
                   t +
                   '</span>',
@@ -1811,7 +1925,7 @@ export function mountIntermediate(element, host, images, baseStyles, escapeText)
   }
   function resultOf(t) {
     const [a, b] = m.read(t)
-    return n === 47 && t[0] === 0 ? a + ' · Sem pedido' : a + ' · ' + b
+    return !advanced && n === 47 && t[0] === 0 ? a + ' · Sem pedido' : a + ' · ' + b
   }
   function stash() {
     const e = logbook(),
@@ -1866,7 +1980,7 @@ export function mountIntermediate(element, host, images, baseStyles, escapeText)
 
     if (wonNow) $('bulb').hidden = true
     const side = root.querySelector('#play .side')
-    if (!demo && phase === 'work' && r === 1 && (n === 2 || n === 22)) {
+    if (!advanced && !demo && phase === 'work' && r === 1 && (n === 2 || n === 22)) {
       const extraBtn = btn(
         n === 2 ? 'pix' : 'files',
         ico('Search') + (n === 2 ? 'Simular Pix' : 'Investigar oferta'),
@@ -1876,7 +1990,7 @@ export function mountIntermediate(element, host, images, baseStyles, escapeText)
       if (target) target.insertAdjacentHTML('beforebegin', extraBtn)
       else side.insertAdjacentHTML('beforeend', extraBtn)
     }
-    if (!demo && phase === 'why' && r === 1 && (n === 2 || n === 22))
+    if (!advanced && !demo && phase === 'why' && r === 1 && (n === 2 || n === 22))
       $('work').insertAdjacentHTML(
         'beforeend',
         btn(
@@ -1902,7 +2016,14 @@ export function mountIntermediate(element, host, images, baseStyles, escapeText)
       )
       $('retry').hidden = true
     }
-    if (!demo && phase === 'work' && r === 1 && m.kind === 'pair' && !msg && n !== 2 && n !== 22) {
+    if (
+      !demo &&
+      phase === 'work' &&
+      r === 1 &&
+      m.kind === 'pair' &&
+      !msg &&
+      (advanced || (n !== 2 && n !== 22))
+    ) {
       side.insertAdjacentHTML(
         'beforeend',
         '<small class="inlineHelp">Cada linha é uma decisão. Toque na outra ficha para mudar.</small>',
@@ -1923,6 +2044,19 @@ export function mountIntermediate(element, host, images, baseStyles, escapeText)
           'example examine',
         ),
       )
+    if (advanced && isWhy && r === 2) {
+      const probe = $('work').querySelector('.examine')
+      const slot = document.createElement('div')
+      slot.className = 'reasonTools'
+      probe.before(slot)
+      slot.append(probe)
+      slot.insertAdjacentHTML(
+        'beforeend',
+        btn('explain', ico('BookOpen') + ' Minha justificativa', 'example'),
+      )
+      slot.before(Object.assign(document.createElement('aside'), { id: 'proofResult' }))
+      syncProof()
+    }
     if (isWhy && m.kind === 'lab' && (m.curve || m.table)) {
       $('work').insertAdjacentHTML(
         'beforeend',
@@ -2032,6 +2166,7 @@ export function mountIntermediate(element, host, images, baseStyles, escapeText)
     tone = type
     paint()
     $('play').scrollTop = 0
+    if (phase === 'win') $('play').querySelector('[data-do=next]')?.focus({ preventScroll: true })
     if (phase === 'why' && type === 'ok') {
       root.querySelector('.choices button')?.focus({ preventScroll: true })
       if (innerWidth < 741)
@@ -2110,7 +2245,8 @@ export function mountIntermediate(element, host, images, baseStyles, escapeText)
         ? root.querySelector('[data-do="pick:' + chosen + '"] img')
         : null
     const from = source?.getBoundingClientRect()
-    const motionBars = '.bseg i,.supply i b,.avBar i,.fill i,.outbars b,.weights span,.stack i'
+    const motionBars =
+      '.lineV i,.bseg i,.supply i b,.avBar i,.fill i,.outbars b,.weights span,.stack i'
     const oldWidths = Array.from($('work').querySelectorAll(motionBars), (k) => [
       k.style.width,
       k.style.flex,
@@ -2127,9 +2263,12 @@ export function mountIntermediate(element, host, images, baseStyles, escapeText)
       chosen = -1
     }
 
-    if (a === 'inc') S[i] += j
+    if (a === 'inc') S[i] = Math.max(0, Math.min(m.controls[i].values.length - 1, S[i] + j))
     if (a === 'set') S[i] = j
-    if (a === 'flip') S[i] = +!S[i]
+    if (a === 'flip') {
+      S[i] = +!S[i]
+      if (advanced && demo && m.kind === 'review' && stage === 3) S[2] = 1
+    }
     if (S.join() !== old.join()) {
       historyList.push(old)
       if (historyList.length > 50) historyList.shift()
@@ -2158,7 +2297,7 @@ export function mountIntermediate(element, host, images, baseStyles, escapeText)
       if (n === 1 && m.kind === 'lab' && a === 'inc') {
         const el = $('work').querySelectorAll('.goods')[i]
         if (j === 1)
-          el.querySelector('img:last-child')?.animate(
+          el.querySelector(advanced ? '.billAA:last-child' : 'img:last-child')?.animate(
             [
               { transform: 'translateY(-30px) scale(.7)', opacity: 0 },
               { transform: 'none', opacity: 1 },
@@ -2166,9 +2305,14 @@ export function mountIntermediate(element, host, images, baseStyles, escapeText)
             { duration: 350 },
           )
         else {
-          const ghost = document.createElement('img')
-          ghost.src = ART[i ? 'book' : 'gamepad']
-          ghost.className = 'pic outItem'
+          const ghost = document.createElement(advanced ? 'b' : 'img')
+          if (advanced) {
+            ghost.textContent = i ? '20' : '10'
+            ghost.className = 'billAA b' + i + ' outItem'
+          } else {
+            ghost.src = ART[i ? 'book' : 'gamepad']
+            ghost.className = 'pic outItem'
+          }
           el.append(ghost)
           ghost
             .animate([{ opacity: 1 }, { transform: 'translateY(-38px) scale(.7)', opacity: 0 }], {
@@ -2352,12 +2496,20 @@ export function mountIntermediate(element, host, images, baseStyles, escapeText)
     const checklist =
       n === 22
         ? '<fieldset class="auditbox"><legend>Para investigar antes de decidir</legend>' +
-          [
-            'Quem deve pagar?',
-            'Qual produto tem cobertura?',
-            'Que limite ainda está livre?',
-            'Quando o dinheiro fica disponível?',
-          ]
+          (advanced
+            ? [
+                'São do mesmo titular?',
+                'Os produtos são elegíveis?',
+                'Os emissores pertencem ao mesmo grupo?',
+                'Há margem no teto global?',
+              ]
+            : [
+                'Quem deve pagar?',
+                'Qual produto tem cobertura?',
+                'Que limite ainda está livre?',
+                'Quando o dinheiro fica disponível?',
+              ]
+          )
             .map(
               (t, i) =>
                 '<label><input type="checkbox" data-audit="' +
@@ -2436,6 +2588,13 @@ export function mountIntermediate(element, host, images, baseStyles, escapeText)
   }
   function run(str) {
     if (busy) return
+    if (advanced && str === 'explain') {
+      silence()
+      words()
+      $('hyp').focus()
+      $('hyp').scrollIntoView({ block: 'center' })
+      return
+    }
     if (str === 'tryIt') {
       silence()
       if (evidenceSets[n]) return decisionFiles()
@@ -2613,7 +2772,7 @@ export function mountIntermediate(element, host, images, baseStyles, escapeText)
       return say(
         phase === 'why'
           ? [
-              ...(m.turn ? [m.evidence] : [m.q, ...m.visual.items.filter((_, i) => S[i])]),
+              ...(m.turn ? [labEvidence()] : [m.q, ...m.visual.items.filter((_, i) => S[i])]),
               m.ask || 'Como você explicaria o resultado?',
               ...reasons(),
             ]
@@ -2705,7 +2864,7 @@ export function mountIntermediate(element, host, images, baseStyles, escapeText)
       delete logbook().axis
       delete logbook().probe
       keepCase()
-      gapMode = n === 44 && r === 1
+      gapMode = !advanced && n === 44 && r === 1
       logbook().pin = false
       if (r === 1) logbook().guess = null
       reset()
@@ -2748,6 +2907,7 @@ export function mountIntermediate(element, host, images, baseStyles, escapeText)
     tmp.innerHTML = labView()[0]
     const old = $('work')
     for (const q of [
+      '.budgetX',
       '.evo',
       '.prices',
       '.target',
@@ -2920,7 +3080,7 @@ export function mountIntermediate(element, host, images, baseStyles, escapeText)
       .map((k) => '<i class="' + (k <= stage ? 'done' : '') + '"></i>')
       .join(
         '',
-      )}</div>${btn('tell', ico('Volume2') + (narrated ? ' Com voz' : ' Narrar'), narrated ? 'narrating' : '', pr(narrated) + title(narrated ? 'Desligar narração do exemplo' : 'Ouvir o exemplo passo a passo'))}</div><h2>${demoText()}</h2><div class="move demoKeys">${btn('demoPrev', ico('ChevronLeft'), '', title('Passo anterior') + (!stage ? ' disabled' : ''))}${btn(stage === 3 ? 'againDemo' : 'pauseDemo', stage === 3 ? ico('RotateCcw') + ' Repetir' : paused ? ico('Play') + ' Seguir' : ico('Pause') + ' Pausar')}${btn('demoNext', ico('ChevronRight'), '', title('Próximo passo') + (stage === 3 ? ' disabled' : ''))}</div></div>`
+      )}</div>${btn('tell', ico('Volume2') + (narrated ? ' Com voz' : ' Narrar'), narrated ? 'narrating' : '', pr(narrated) + title(narrated ? 'Desligar narração do exemplo' : 'Ouvir o exemplo passo a passo'))}</div><h2>${advanced && m.kind === 'review' && stage === 0 ? 'Vamos testar duas frases e trocar a que não combina com os dados.' : demoText()}</h2><div class="move demoKeys">${btn('demoPrev', ico('ChevronLeft'), '', title('Passo anterior') + (!stage ? ' disabled' : ''))}${btn(stage === 3 ? 'againDemo' : 'pauseDemo', stage === 3 ? ico('RotateCcw') + ' Repetir' : paused ? ico('Play') + ' Seguir' : ico('Pause') + ' Pausar')}${btn('demoNext', ico('ChevronRight'), '', title('Próximo passo') + (stage === 3 ? ' disabled' : ''))}</div></div>`
   }
   listen(document, 'visibilitychange', () => {
     if (document.hidden) {

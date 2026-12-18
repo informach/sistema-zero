@@ -1,4 +1,5 @@
 import { z } from 'zod'
+import advanced from './arquiteto-avancado-cenas.json'
 import data from './arquiteto-cenas.json'
 import intermediate from './arquiteto-intermediario-cenas.json'
 
@@ -35,10 +36,17 @@ type ArquitetoActivity = {
 }
 export const arquitetoGames: ArquitetoActivity[] = data
 export const arquitetoIntermediateGames: ArquitetoActivity[] = intermediate
-export const arquitetoTitle = (title: string, tier?: 'intermediario') =>
-  title + ' · Finanças do Arquiteto · ' + (tier ? 'Intermediário' : 'Básico')
+export const arquitetoAdvancedGames: ArquitetoActivity[] = advanced
+export const arquitetoTitle = (title: string, tier?: ArquitetoConfig['tier']) =>
+  title +
+  ' · Finanças do Arquiteto · ' +
+  (tier === 'avancado' ? 'Avançado' : tier ? 'Intermediário' : 'Básico')
 export const arquitetoCollection = (c: ArquitetoConfig) =>
-  c.tier ? arquitetoIntermediateGames : arquitetoGames
+  c.tier === 'avancado'
+    ? arquitetoAdvancedGames
+    : c.tier
+      ? arquitetoIntermediateGames
+      : arquitetoGames
 const mechanic = z.literal('fin_arquiteto')
 const values = z.array(z.number().int().min(-12).max(20)).min(1).max(5).readonly()
 const reason = z.number().int().min(-1).max(2)
@@ -46,7 +54,7 @@ const text = z.string().trim().min(1).max(800)
 export const arquitetoConfig = z
   .strictObject({
     mechanic,
-    tier: z.literal('intermediario').optional(),
+    tier: z.enum(['intermediario', 'avancado']).optional(),
     game: z.number().int().min(1).max(data.length),
     round: z.number().int().min(1).max(3),
     card: z.never().optional(),
@@ -70,7 +78,7 @@ export const arquitetoSolution = z
     mechanic,
     detail: text.optional(),
     prediction: text.optional(),
-    accepted: z.array(values).min(1).max(8).readonly(),
+    accepted: z.array(values).min(1).max(32).readonly(),
     reason,
     explanation: text,
     lesson: text,
@@ -114,6 +122,9 @@ export function arquitetoBoard(c: ArquitetoConfig, p: ArquitetoPlay) {
 export function arquitetoIssue(c: ArquitetoConfig, s: ArquitetoSolution) {
   const scene = arquitetoScene(c)
 
+  // Apenas o orçamento avançado permite repartir o saldo entre lazer e meta de muitas formas.
+  if (s.accepted.length > 8 && !(c.tier === 'avancado' && c.game === 43 && c.round < 3))
+    return 'Número excessivo de combinações.'
   if (Boolean(scene.proof) !== s.reason >= 0) return 'Confira a justificativa da estrela.'
   if (c.round === 2) {
     if (

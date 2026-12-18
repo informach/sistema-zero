@@ -13,6 +13,7 @@ import {
 } from '@sistemazero/core/activity-games'
 import { FAISCA_BASICO_ACTIVITIES } from '@sistemazero/core/activity-games/catalog'
 import {
+  arquitetoAdvancedCatalogue,
   arquitetoCatalogue,
   arquitetoIntermediateCatalogue,
 } from '@sistemazero/core/activity-games/catalog-arquiteto'
@@ -140,7 +141,11 @@ const ROUNDS = FAISCA_BASICO_ACTIVITIES.flatMap((activity) =>
 
 /** As rodadas da Educação financeira (chave `ef-jogo-rodada`): moedinhas, preços e escolhas. */
 
-const ARQUITETO_GAMES = [...arquitetoCatalogue, ...arquitetoIntermediateCatalogue]
+const ARQUITETO_GAMES = [
+  ...arquitetoCatalogue,
+  ...arquitetoIntermediateCatalogue,
+  ...arquitetoAdvancedCatalogue,
+]
 const ARQUITETO_ROUNDS = ARQUITETO_GAMES.flatMap((activity) =>
   activity.rounds.map((round, index) => ({
     key:
@@ -428,7 +433,7 @@ export function ActivityFaiscaGameEditor({ id, value, disabled, onChange }: Prop
               key={game.key}
               label={
                 'Educação financeira · Arquiteto · ' +
-                (game.tier ? 'Intermediário' : 'Básico') +
+                (game.tier === 'avancado' ? 'Avançado' : game.tier ? 'Intermediário' : 'Básico') +
                 ' · ' +
                 game.title
               }
@@ -554,7 +559,7 @@ export function ActivityFaiscaGameEditor({ id, value, disabled, onChange }: Prop
           <code>
             {config.mechanic === 'fin_arquiteto'
               ? config.tier
-                ? 'core/src/activity-games/arquiteto-intermediario-cenas.json'
+                ? `core/src/activity-games/arquiteto-${config.tier}-cenas.json`
                 : 'core/src/activity-games/arquiteto-cenas.json'
               : config.mechanic === 'fin_inventor'
                 ? config.tier

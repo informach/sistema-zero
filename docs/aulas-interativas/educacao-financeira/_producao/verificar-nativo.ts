@@ -36,6 +36,7 @@ const games = new Map([
   ['educacao-financeira-inventor-avancado', 46],
   ['educacao-financeira-arquiteto-basico', 48],
   ['educacao-financeira-arquiteto-intermediario', 48],
+  ['educacao-financeira-arquiteto-avancado', 48],
   ['educacao-financeira-construtor-basico', 44],
   ['educacao-financeira-construtor-intermediario', 44],
   ['educacao-financeira-construtor-avancado', 44],

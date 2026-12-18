@@ -13,6 +13,13 @@ export function orientarArquiteto(c: ArquitetoConfig, p: ArquitetoPlay, s: Arqui
     second = c.round === 2
   if (c.tier && scene.kind === 'review') {
     const count = v.filter(Boolean).length
+    if (count === 2 && c.tier === 'avancado')
+      return (
+        'Reveja a frase ' +
+        String.fromCharCode(65 + (s.accepted[0]?.indexOf(0) ?? 0)) +
+        '. ' +
+        scene.h
+      )
     if (count === 2) return scene.h
     return count === 3
       ? 'Você marcou as três. Retire a frase que não se sustenta.'
@@ -38,6 +45,75 @@ export function orientarArquiteto(c: ArquitetoConfig, p: ArquitetoPlay, s: Arqui
         : 'Volte à primeira linha. ' + cards[a]?.[2] + '.'
   }
   const [x = 0, y = 0] = v.map((j, i) => scene.visual.controls?.[i]?.values[j] ?? 0)
+  if (c.tier === 'avancado') {
+    switch (c.game) {
+      case 1: {
+        const change = 10 * x + 20 * y - (second ? 60 : 50)
+        if (second && x + y > 4)
+          return change === 0
+            ? 'Troque duas notas de R$ 10 por uma de R$ 20.'
+            : 'Há mais de quatro notas. Retire uma e confira o total.'
+        if (!change) return 'Troque duas notas de R$ 10 por uma de R$ 20.'
+        return (
+          (change < 0 ? 'Faltam ' : 'Sobram ') +
+          'R$ ' +
+          Math.abs(change) +
+          '. Confira o valor de cada nota.'
+        )
+      }
+      case 6:
+        if (v[0] === a)
+          return y < 5
+            ? 'Ainda falta dinheiro. Confira o acumulado com mais uma rodada.'
+            : 'Você ultrapassou o valor necessário. Tente uma rodada a menos.'
+        break
+      case 9:
+      case 10:
+        if (y !== 3) return 'Fixe o prazo em três meses para descobrir a base.'
+        return (
+          'Compare o saldo com o alvo. ' +
+          ((v[0] ?? 0) < a
+            ? 'Falta dinheiro. Teste um capital maior.'
+            : 'O total passou do alvo. Teste um capital menor.')
+        )
+      case 11:
+        if (x !== 130) return 'Reserve exatamente o que vence amanhã antes de escolher.'
+        if (!y) return 'Agora escolha como pagar a compra.'
+        return second
+          ? 'As duas opções cabem. Compare R$ 200 com o total de duas parcelas de R$ 110.'
+          : 'À vista faltariam R$ 30. Compare o valor da primeira parcela com o caixa livre.'
+      case 25:
+        return v[0] !== a
+          ? 'Confira o saldo final informado no caso.'
+          : 'Reveja o preço da cesta. A comparação usa os dois valores finais.'
+      case 43:
+        return !x
+          ? 'Reserve uma parte para lazer.'
+          : y < (second ? 160 : 125)
+            ? 'O aporte não completa a meta a tempo.'
+            : 'A soma ultrapassa o disponível. Diminua o lazer ou o aporte.'
+      case 46:
+        return v[0] !== a
+          ? 'Confira em que mês termina o bloqueio.'
+          : 'Marque o mês do projeto, mesmo se o dinheiro chegar depois.'
+      case 47: {
+        const first = x !== a
+        return (
+          'Na oferta ' +
+          (first ? 'A' : 'B') +
+          ((first ? x < a : y < b) ? ', ainda falta peso útil.' : ', teste um pacote a menos.')
+        )
+      }
+    }
+    const index = v[0] !== a ? 0 : 1
+    return (
+      (v[0] === a || v[1] === b ? 'Um dado já confere. ' : '') +
+      ((v[index] ?? 0) < (index ? b : a) ? 'Aumente' : 'Reduza') +
+      ' o valor de “' +
+      scene.visual.controls?.[index]?.label +
+      '”.'
+    )
+  }
   if (c.tier) {
     switch (c.game) {
       case 1: {

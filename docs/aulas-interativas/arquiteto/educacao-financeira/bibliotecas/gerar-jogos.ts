@@ -2,22 +2,33 @@
 import { readFileSync, writeFileSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
 import {
+  arquitetoAdvancedGames,
   arquitetoGames,
   arquitetoIntermediateGames,
   arquitetoTitle,
 } from '../../../../../packages/core/src/activity-games/arquiteto-financas'
 import {
+  arquitetoAdvancedCatalogue,
   arquitetoCatalogue,
   arquitetoIntermediateCatalogue,
 } from '../../../../../packages/core/src/activity-games/catalog-arquiteto'
 import { INTERACTIVE_CRITERION_RULE_REF } from '../../../../../packages/core/src/activity-library/criteria'
 import { ActivityManifestSchema } from '../../../../../packages/core/src/activity-manifests'
 
-for (const tier of ['basico', 'intermediario'] as const) {
+for (const tier of ['basico', 'intermediario', 'avancado'] as const) {
+  const advanced = tier === 'avancado'
   const mid = tier === 'intermediario'
-  const games = mid ? arquitetoIntermediateCatalogue : arquitetoCatalogue
-  const scenes = mid ? arquitetoIntermediateGames : arquitetoGames
-  const label = mid ? 'Intermediário' : 'Básico'
+  const games = advanced
+    ? arquitetoAdvancedCatalogue
+    : mid
+      ? arquitetoIntermediateCatalogue
+      : arquitetoCatalogue
+  const scenes = advanced
+    ? arquitetoAdvancedGames
+    : mid
+      ? arquitetoIntermediateGames
+      : arquitetoGames
+  const label = advanced ? 'Avançado' : mid ? 'Intermediário' : 'Básico'
   const slug = 'educacao-financeira-arquiteto-' + tier
   const path = (name: string) => fileURLToPath(new URL('../' + name, import.meta.url))
   const source = ['01', '02'].flatMap((part) => {
@@ -42,6 +53,7 @@ for (const tier of ['basico', 'intermediario'] as const) {
     if (game.sources) for (const t of game.sources) lines.add(t)
     for (const word of game.words) lines.add(word)
     for (const scene of game.rounds) {
+      if (advanced && scene.training) lines.add(scene.training.q)
       if ('lines' in scene && scene.lines) for (const t of scene.lines) lines.add(t)
       for (const t of scene.speech) lines.add(t)
       if ('forecast' in scene && scene.forecast) for (const t of scene.forecast) lines.add(t)
@@ -75,7 +87,7 @@ for (const tier of ['basico', 'intermediario'] as const) {
       contentVersion: 3,
       content: {
         ...old.content,
-        title: arquitetoTitle(title, mid ? tier : undefined),
+        title: arquitetoTitle(title, tier === 'basico' ? undefined : tier),
         startingInstructions: rounds[0].prompt,
         objectives: old.content.objectives.map((o) => ({ ...o, criterionKeys: keys })),
         criteria: keys.map((k, j) => ({
@@ -125,7 +137,9 @@ for (const tier of ['basico', 'intermediario'] as const) {
               if (round.solution.detail) lines.add(round.solution.detail)
               return {
                 key: keys[j],
-                title: ['Explorar', 'Comparar', 'Argumentar'][j],
+                title: advanced
+                  ? ['Investigar', 'Comparar', 'Defender'][j]
+                  : ['Explorar', 'Comparar', 'Argumentar'][j],
                 learnerDocument: null,
                 workspace: {
                   kind: 'interactive',
