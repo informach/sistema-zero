@@ -16,8 +16,8 @@ import { CENA_READY_ART, CENA_ZAPPY_POSES, cenaReadyArt, isCenaZappyModel, svgDa
 import { cenaModelPicture } from './assetPicture'
 import { CENA_BLOCKS, CENA_DRAWERS, cenaEntryOfBlock } from './catalog'
 import { CENA_BELLS, CENA_DOTS, CENA_ICONS, CENA_STAR_COUNTS, MOLDA_PIECE_ICON } from './icons'
-import { CENA_POSE_TILT } from './pose'
 import { CENA_STARTER_ACTOR } from './stageGrid'
+import { CENA_POSE_TILT } from './stateVocabulary'
 
 interface PillsWorkspace {
   __szCenaPills?: boolean
