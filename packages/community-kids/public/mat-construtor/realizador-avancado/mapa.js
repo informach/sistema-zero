@@ -2070,7 +2070,7 @@ const data = [
       'O quadrado é não negativo e zera em 8. A perda mínima é 12.',
     ],
     [
-      'Um painel retangular tem lados que somam 13 m e área de 40 m². Quais são os lados?',
+      'Um painel retangular tem área de 40 m². A largura e a altura somam 13 m. Quais são essas duas medidas?',
       '5 m e 8 m',
       '4 m e 10 m',
       'O par 5 e 8 satisfaz ao mesmo tempo a soma 13 e o produto 40.',
@@ -2100,7 +2100,7 @@ const data = [
       'A terceira coordenada é 3 para todo valor real de t.',
     ],
     [
-      'Duas caixas retangulares têm largura e altura iguais. A segunda tem o triplo da profundidade. A vista frontal permite saber qual tem maior volume?',
+      'Duas caixas retangulares têm a mesma largura e a mesma altura, mas profundidades diferentes. Só pela vista frontal, dá para saber qual tem maior volume?',
       'Não',
       'Sim',
       'A projeção frontal omite a profundidade e as duas silhuetas coincidem.',
