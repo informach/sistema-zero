@@ -208,6 +208,22 @@ test.describe('primeiro toque na bancada', () => {
     await checkGame(page, 'personagens[0]?.desenho', 2)
   })
 
+  test('a bandeja curta revela a confirmação de retirada e as opções do +', async ({ page }) => {
+    await add(page, 'Jeito', /Trocar\s*pose/)
+    await checkGame(page, 'personagens[0]?.desenho', 2)
+    await page.addStyleTag({
+      content: '.sz-cena-arrumacao-slot { flex: none; height: 140px; width: 530px; }',
+    })
+    const panel = page.locator('.sz-cena-arrumacao-slot')
+    const remove = panel.getByRole('button', { name: /^Tirar .* da cena$/ })
+    await expect(remove).toBeInViewport({ ratio: 0.98 })
+    await remove.tap()
+    await expect(panel.getByRole('button', { name: 'Tirar tudo' })).toBeInViewport({ ratio: 0.98 })
+    await panel.getByRole('button', { name: 'Ver os blocos' }).tap()
+    await panel.getByRole('button', { name: 'Pôr um personagem' }).tap()
+    await expect(panel.getByRole('group', { name: 'Quem vai entrar' })).toBeInViewport()
+  })
+
   test('Repetir recebe a primeira ação dentro e a seguinte continua depois da repetição', async ({
     page,
   }) => {

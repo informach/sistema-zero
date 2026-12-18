@@ -1,4 +1,4 @@
-import { type JSX, lazy, Suspense, useCallback, useEffect, useMemo, useState } from 'react'
+import { type JSX, lazy, Suspense, useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { cn } from '#ui'
 import { speak, speechAvailable } from '../../core/deviceSpeech'
 import { javaScriptProject } from '../../core/editableProject'
@@ -99,6 +99,16 @@ function programs(count: number): string {
   return count === 1 ? '1 programa' : `${count} programas`
 }
 
+// Só a bandeja rola. scrollIntoView também deslocaria a página da aula.
+function mostrarNaBandeja(el: HTMLElement | null) {
+  const panel = el?.closest<HTMLElement>('.sz-cena-arrumacao-slot')
+  if (!panel || !el) return
+  const area = panel.getBoundingClientRect()
+  const box = el.getBoundingClientRect()
+  if (box.top < area.top || box.height > area.height) panel.scrollTop += box.top - area.top
+  else if (box.bottom > area.bottom) panel.scrollTop += box.bottom - area.bottom
+}
+
 export function CenaArrumacao(): JSX.Element | null {
   const project = useProjectStore((s) => javaScriptProject(s.project))
   const ui = useUIStoreApi()
@@ -107,6 +117,8 @@ export function CenaArrumacao(): JSX.Element | null {
   // A miniatura de uma peça do Molda fica pronta depois (desenhada pelo three.js): redesenha.
   const [, setThumbTick] = useState(0)
   useEffect(() => miniaturasDosModelos.aoFicarPronta(() => setThumbTick((tick) => tick + 1)), [])
+  const card = useRef<HTMLDivElement>(null)
+  const reveal = config.faisca ? mostrarNaBandeja : undefined
   const [trayOpen, setTrayOpen] = useState(false)
   // O + dos Cenários com algum cenário tirado (17/12/2026): a bandeja dos tirados e o trazer.
   const [sceneTrayOpen, setSceneTrayOpen] = useState(false)
@@ -194,6 +206,7 @@ export function CenaArrumacao(): JSX.Element | null {
     ui.setState((state) => ({ cenaArrumacao: [...state.cenaArrumacao, { projectId, request }] }))
 
   const choose = (figure: Figure) => {
+    reveal?.(card.current)
     setSceneSelected(false)
     say(figure.label, figure.value)
     setAsking(null)
@@ -311,7 +324,7 @@ export function CenaArrumacao(): JSX.Element | null {
           </div>
         </div>
         {trayOpen && !readOnly ? (
-          <fieldset className="sz-cena-tray" aria-label="Quem vai entrar">
+          <fieldset ref={reveal} className="sz-cena-tray" aria-label="Quem vai entrar">
             {offstage.map((figure) => (
               <Thumb
                 key={figure.value}
@@ -350,6 +363,7 @@ export function CenaArrumacao(): JSX.Element | null {
                     wide
                     disabled={readOnly}
                     onPress={() => {
+                      reveal?.(card.current)
                       setSceneSelected(true)
                       setAsking(null)
                       say(figure.label, figure.value)
@@ -400,7 +414,7 @@ export function CenaArrumacao(): JSX.Element | null {
           </div>
         ) : null}
         {!table && sceneTrayOpen && !readOnly && hiddenScenes.length > 0 ? (
-          <fieldset className="sz-cena-tray" aria-label="Qual cenário">
+          <fieldset ref={reveal} className="sz-cena-tray" aria-label="Qual cenário">
             {hiddenScenes.map((figure) => (
               <Thumb
                 key={figure.value}
@@ -425,7 +439,7 @@ export function CenaArrumacao(): JSX.Element | null {
         ) : null}
       </div>
       {chosenFigure ? (
-        <div className="sz-cena-card" data-sz-cena-escolhido={chosenFigure.value}>
+        <div ref={card} className="sz-cena-card" data-sz-cena-escolhido={chosenFigure.value}>
           <div className="sz-cena-card__figure">
             {chosenFigure.src ? <img src={chosenFigure.src} alt="" /> : null}
           </div>
@@ -458,7 +472,7 @@ export function CenaArrumacao(): JSX.Element | null {
               ) : null}
             </div>
             {!scene && !readOnly && asking === chosenFigure.value && usage ? (
-              <fieldset className="sz-cena-card__ask" aria-label="Tirar da cena">
+              <fieldset ref={reveal} className="sz-cena-card__ask" aria-label="Tirar da cena">
                 <p>
                   {usage.citado
                     ? `${cap(chosenFigure.label)} aparece em outro programa.`

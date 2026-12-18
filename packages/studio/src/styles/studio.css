@@ -3458,6 +3458,36 @@
       padding-top: 0.625rem;
     }
   }
+  /* Com o plano do Pensa aberto, a bandeja pode ter só 140px de altura.
+     Mantenha os quatro cenários e o + na mesma linha quando couberem. */
+  .sz-cena-arrumacao-slot:has(> .sz-cena-arrumacao--faisca) {
+    container-type: size;
+  }
+  @container (min-width: 31rem) and (max-height: 16rem) {
+    .sz-cena-arrumacao--faisca {
+      --sz-cena-thumb: 3rem;
+      padding: 0.25rem 0.5rem;
+    }
+    .sz-cena-arrumacao--faisca .sz-cena-arrumacao__rows {
+      column-gap: 0.5rem;
+    }
+    .sz-cena-arrumacao--faisca .sz-cena-row {
+      gap: 0.25rem;
+    }
+    .sz-cena-arrumacao--faisca .sz-cena-row--cenas {
+      padding-left: 0.5rem;
+    }
+    .sz-cena-arrumacao--faisca .sz-cena-row__items {
+      gap: 0.375rem;
+    }
+    .sz-cena-arrumacao--faisca .sz-cena-row--cenas .sz-cena-row__items {
+      display: flex;
+    }
+    .sz-cena-arrumacao--faisca .sz-cena-card {
+      margin-top: 0.25rem;
+      padding-top: 0.25rem;
+    }
+  }
   /* Bem estreito: as fileiras uma embaixo da outra, sem o traço, e os cenários em linha. O cartão
      fica numa linha só, mais compacto (figura, nome com reticências, Ouvir e "Tirar da cena"): em
      duas linhas o "Tirar" caía abaixo da dobra com muitos personagens. */
