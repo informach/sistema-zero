@@ -1,6 +1,14 @@
 import { expect, type Locator, type Page, test } from '@playwright/test'
 import type { AtalhosDoEnsaio } from './fixtures/client'
 
+async function abrirOPinta(page: Page) {
+  await expect(page.getByRole('button', { name: 'Enviar meu desenho' })).toBeVisible({
+    timeout: 30_000,
+  })
+  await page.getByRole('button', { name: 'Expandir' }).click()
+  await expect(page.getByRole('img', { name: 'Área de desenho' })).toBeVisible()
+}
+
 async function arrastar(page: Page, de: [number, number], ate: [number, number]) {
   const palco = page.getByRole('img', { name: 'Área de desenho' })
   const box = await palco.boundingBox()
@@ -55,12 +63,7 @@ test('o desenho do Pinta da aula entra no jogo do Estúdio', async ({ page }) =>
   await proxima.click()
 
   // 2. O Pinta: argola com Círculo, haste com Retângulo, e o envio.
-  await expect(page.getByRole('button', { name: 'Enviar meu desenho' })).toBeVisible({
-    timeout: 30_000,
-  })
-  await page.getByRole('button', { name: 'Entendi!' }).click()
-  await page.getByRole('button', { name: 'Expandir' }).click()
-  await expect(page.getByRole('img', { name: 'Área de desenho' })).toBeVisible()
+  await abrirOPinta(page)
   await page.getByRole('button', { name: 'Círculo', exact: true }).click()
   await arrastar(page, [0.08, 0.3], [0.45, 0.7])
   await page.getByRole('button', { name: 'Retângulo', exact: true }).click()
@@ -423,22 +426,13 @@ test('a nave desenhada no Pinta da aula entra animada no jogo', async ({ page })
     expect((await envio).ok()).toBe(true)
     await expect(page.getByText(/^Desenho enviado!/)).toBeVisible({ timeout: 30_000 })
   }
-  const abrirOPinta = async () => {
-    await expect(page.getByRole('button', { name: 'Enviar meu desenho' })).toBeVisible({
-      timeout: 30_000,
-    })
-    const entendi = page.getByRole('button', { name: 'Entendi!' })
-    if (await entendi.isVisible()) await entendi.click()
-    await page.getByRole('button', { name: 'Expandir' }).click()
-    await expect(page.getByRole('img', { name: 'Área de desenho' })).toBeVisible()
-  }
 
   // 1. A Aula 2: o jogo pronto, a grade de pixels e a nave desenhada a Lápis no quadro 1.
   await page.goto('/?curso=jeito&aula=02')
   await jogarOJogoPronto(page)
   await fazerAsDescobertas(page)
   await expect(page.getByRole('heading', { level: 1 })).toContainText('Confira e envie a nave')
-  await abrirOPinta()
+  await abrirOPinta(page)
   await expect(page.getByRole('button', { name: 'voando: quadro 2' })).toBeVisible()
   await expect(page.getByRole('button', { name: 'voando: quadro 1' })).toHaveAttribute(
     'aria-pressed',
@@ -462,7 +456,7 @@ test('a nave desenhada no Pinta da aula entra animada no jogo', async ({ page })
   await jogarOJogoPronto(page)
   await fazerAsDescobertas(page)
   await expect(page.getByRole('heading', { level: 1 })).toContainText('O ritmo do motor')
-  await abrirOPinta()
+  await abrirOPinta(page)
   await page.getByRole('button', { name: 'voando: quadro 2' }).click()
   await expect(page.getByRole('button', { name: 'voando: quadro 2' })).toHaveAttribute(
     'aria-pressed',
