@@ -26,6 +26,9 @@ import { M2_FIGURAS, M2_JOGOS } from './m2-jogos'
 import { M3_FIGURAS, M3_JOGOS } from './m3-jogos'
 import { M4_FIGURAS, M4_JOGOS } from './m4-jogos'
 import { M5_FIGURAS, M5_JOGOS } from './m5-jogos'
+import { N1_FIGURAS, N1_JOGOS } from './n1-jogos'
+import { N2_FIGURAS, N2_JOGOS } from './n2-jogos'
+import { N3_FIGURAS, N3_JOGOS } from './n3-jogos'
 import type { ExploradorFiguras, ExploradorJogos } from './tipos'
 import { V1_FIGURAS, V1_JOGOS } from './v1-jogos'
 import { V2_FIGURAS, V2_JOGOS } from './v2-jogos'
@@ -76,6 +79,9 @@ const JOGOS: ExploradorJogos = {
   ...K3_JOGOS,
   ...K4_JOGOS,
   ...K5_JOGOS,
+  ...N1_JOGOS,
+  ...N2_JOGOS,
+  ...N3_JOGOS,
 }
 const FIGURAS: ExploradorFiguras = {
   ...M1_FIGURAS,
@@ -105,6 +111,9 @@ const FIGURAS: ExploradorFiguras = {
   ...K3_FIGURAS,
   ...K4_FIGURAS,
   ...K5_FIGURAS,
+  ...N1_FIGURAS,
+  ...N2_FIGURAS,
+  ...N3_FIGURAS,
 }
 
 type AnyView = (props: Common & { config: FaiscaGameConfig; play: FaiscaGamePlay }) => ReactNode
