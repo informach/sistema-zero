@@ -737,10 +737,16 @@ function region(a, b, c, d) {
 }
 function fractionLab() {
   const { i, j } = D,
-    k = i === 6 || i === 7,
-    n =
-      S.n ??
-      (i === 5
+    k = i === 6 || i === 7
+  // As justificativas usam 2/3 e 4/6 para equivalência, 7/8 e 5/6 para distância até 1.
+  const explain = k && j === 9
+  const n =
+    S.n ??
+    (explain
+      ? i === 6
+        ? 3
+        : 8
+      : i === 5
         ? [2, 3, 5, 4, 3, 4][j]
         : i === 6
           ? [8, 8, 3, 10, 10, 8][j]
@@ -751,7 +757,8 @@ function fractionLab() {
               : j === 1
                 ? 2
                 : 8)
-  const m = S.m ?? (i === 5 ? [4, 2, 5, 4, 5, 4][j] : k && j === 2 ? (i === 7 ? 20 : 12) : 5)
+  const m =
+    S.m ?? (explain ? 6 : i === 5 ? [4, 2, 5, 4, 5, 4][j] : k && j === 2 ? (i === 7 ? 20 : 12) : 5)
   if (k && j === 6) {
     const p = i === 6 ? 2 : 3,
       t = S.t ?? p
