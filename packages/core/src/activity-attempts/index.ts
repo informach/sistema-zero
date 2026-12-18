@@ -548,6 +548,8 @@ export type AttemptInteractionFact = Readonly<{
   stepId: string
   result: 'saved' | 'passed' | 'not_yet' | 'recorded' | 'pending'
   submitted?: boolean
+  /** A evidência da entrega distingue pular a explicação de não a ter registrado ainda. */
+  blankJustification?: boolean
   withSupport: boolean
 }>
 export type AttemptCompletionFacts = Readonly<{
@@ -607,7 +609,11 @@ export function decideAttemptCompletion(
         (requirement.acceptance === 'submitted'
           ? latest.submitted === true && latest.result !== 'saved'
           : requirement.acceptance === 'recorded'
-            ? latest.submitted === true && latest.result === 'recorded'
+            ? latest.submitted === true &&
+              (latest.result === 'recorded' ||
+                (policy.interactionMode === 'assessment' &&
+                  latest.blankJustification === true &&
+                  latest.result === 'not_yet'))
             : latest.result === 'passed')
       if (!accepted) miss()
       else if (latest?.withSupport) withSupport = true

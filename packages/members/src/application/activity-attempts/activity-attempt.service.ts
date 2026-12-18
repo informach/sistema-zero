@@ -1474,8 +1474,9 @@ export class ActivityAttemptService {
             role: item.source as 'guardian' | 'teacher' | 'professional',
             result: item.result as 'confirmed' | 'not_yet',
           })),
-        interactions: interactions.map(({ stepId, result, withSupport, submitted }) => ({
+        interactions: interactions.map(({ stepId, result, withSupport, submitted, state }) => ({
           stepId,
+          blankJustification: state.kind === 'justification' && state.blank === true,
           result,
           withSupport,
           ...(submitted !== undefined ? { submitted } : {}),
