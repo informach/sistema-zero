@@ -22,6 +22,7 @@ import intermediate from './intermediario.json'
 import inventor from './inventor.json'
 import inventorAdvanced from './inventor-avancado.json'
 import inventorIntermediate from './inventor-intermediario.json'
+import visionaryAdvanced from './visionario-avancado.json'
 import visionary from './visionario-basico.json'
 import visionaryIntermediate from './visionario-intermediario.json'
 
@@ -41,6 +42,7 @@ const api = createActivityPlayerApi('/api/bibliotecas')
 const catalogues = {
   'visionario-basico': visionary,
   'visionario-intermediario': visionaryIntermediate,
+  'visionario-avancado': visionaryAdvanced,
   'arquiteto-avancado': architectAdvanced,
   'arquiteto-basico': architect,
   'arquiteto-intermediario': architectIntermediate,
@@ -57,6 +59,7 @@ function transferCatalogue(cases: typeof basic) {
     architectAdvanced,
     visionary,
     visionaryIntermediate,
+    visionaryAdvanced,
     inventor,
     inventorIntermediate,
     inventorAdvanced,
@@ -404,6 +407,7 @@ export async function connect(library: string, items: readonly Item[], signal: A
     if (
       (cases === visionary ||
         cases === visionaryIntermediate ||
+        cases === visionaryAdvanced ||
         cases === architect ||
         cases === architectIntermediate ||
         cases === architectAdvanced ||
@@ -450,7 +454,10 @@ export async function connect(library: string, items: readonly Item[], signal: A
           !(transfer ? state.transferAnswer : state.answer).trim()
         )
           return { passed: false }
-      } else if (cases === architectAdvanced && result.correct === null) {
+      } else if (
+        (cases === architectAdvanced || cases === visionaryAdvanced) &&
+        result.correct === null
+      ) {
         // Nos laboratórios abertos, registrar a autoavaliação não valida a prova.
         if (!(transfer ? state.transferAnswer : state.answer).trim()) return { passed: false }
       } else if (result.correct !== true) return { passed: false }

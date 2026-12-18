@@ -24,6 +24,7 @@ import {
   isConstructorLibrary,
   possibleConstructorLibrary,
 } from '../src/components/kids/construtor/matematica/tentativas'
+import visionaryAdvanced from '../src/components/kids/construtor/matematica/visionario-avancado.json'
 import visionary from '../src/components/kids/construtor/matematica/visionario-basico.json'
 import visionaryIntermediate from '../src/components/kids/construtor/matematica/visionario-intermediario.json'
 import { PLAYER_IDS, playerView } from './fixtures/activity-player-view'
@@ -91,6 +92,24 @@ for (const { level, name, slug, parts, cases, activities, stages, labs, pieces }
     stages: 564,
     labs: 41,
     pieces: [[5, 14, 17], [8], [7, 16], [9, 10, 11, 12, 15], [0, 1, 2, 3, 4, 6, 13]],
+  },
+  {
+    level: 'visionario-avancado',
+    name: 'Avançado',
+    slug: 'avancado',
+    parts: 5,
+    cases: visionaryAdvanced,
+    activities: 150,
+    stages: 307,
+    labs: 37,
+    pieces: [
+      [0, 1, 3, 4, 6, 7, 9, 12, 15, 16, 17],
+      [10, 19, 22, 25],
+      [18, 21, 24],
+      [2, 11],
+      [5, 8],
+      [13, 14, 20, 23, 26],
+    ],
   },
   {
     level: 'visionario-intermediario',
@@ -173,7 +192,9 @@ for (const { level, name, slug, parts, cases, activities, stages, labs, pieces }
         false,
       )
     } else
-      expect(new Set(titles.values()).size).toBe(cases === visionaryIntermediate ? 255 : activities)
+      expect(new Set(titles.values()).size).toBe(
+        cases === visionaryIntermediate ? 255 : cases === visionaryAdvanced ? 149 : activities,
+      )
     expect(possibleConstructorLibrary(items.slice(0, 20))).toBe(true)
     expect(isConstructorLibrary(items.slice(0, 20))).toBe(false)
     expect(isConstructorLibrary([...items].reverse())).toBe(true)
@@ -330,13 +351,15 @@ async function withLab(
     | 'arquiteto-intermediario'
     | 'arquiteto-avancado'
     | 'visionario-basico'
-    | 'visionario-intermediario',
+    | 'visionario-intermediario'
+    | 'visionario-avancado',
   key: string,
   run: (session: Awaited<ReturnType<typeof connect>>, saved: unknown[]) => Promise<void>,
 ) {
   const [band, slug, part, cases] = (
     {
       'visionario-basico': ['visionario', 'basico', '01', visionary],
+      'visionario-avancado': ['visionario', 'avancado', '02', visionaryAdvanced],
       'visionario-intermediario': ['visionario', 'intermediario', '02', visionaryIntermediate],
       'arquiteto-avancado': ['arquiteto', 'avancado', '01', architectAdvanced],
       'arquiteto-intermediario': ['arquiteto', 'intermediario', '02', architectIntermediate],
@@ -591,6 +614,63 @@ test('Visionário Básico distingue conjunção e disjunção no mesmo laborató
     },
   )
 })
+
+test('Visionário Avançado conserva a primeira prova e não registra uma autoavaliação vazia', async () => {
+  await withLab(
+    'visionario-avancado',
+    'laboratorio.l15.argumento-completo',
+    async (session, saved) => {
+      const attempt = {
+        id: 252,
+        answer: '   ',
+        pieces: [],
+        helped: false,
+        labState: { steps: [0, 1], example: 2 },
+      }
+      expect((await session.submit(attempt)).passed).toBe(false)
+      expect(saved).toHaveLength(0)
+      expect((await session.submit({ ...attempt, answer: 'Expliquei em voz alta' })).passed).toBe(
+        true,
+      )
+      expect(
+        (
+          await session.submit({
+            ...attempt,
+            id: 253,
+            answer: 'Usei a forma 2k + 1.',
+            labState: { steps: [1, 0], example: 3 },
+          })
+        ).passed,
+      ).toBe(true)
+      expect(saved[1]).toMatchObject({
+        answer: 'Expliquei em voz alta',
+        transferAnswer: 'Usei a forma 2k + 1.',
+        toolState: attempt.labState,
+        transferState: { steps: [1, 0], example: 3 },
+      })
+    },
+  )
+})
+test('Visionário Avançado distingue a tabela-verdade de uma prova autoavaliada', async () => {
+  await withLab(
+    'visionario-avancado',
+    'laboratorio.l15.validade-falacias',
+    async (session, saved) => {
+      const attempt = {
+        id: 260,
+        answer: 'Verdadeiro',
+        pieces: [],
+        helped: false,
+        labState: { p: false, q: true, r: false },
+      }
+      expect((await session.submit(attempt)).passed).toBe(false)
+      expect(saved).toHaveLength(0)
+      expect((await session.submit({ ...attempt, answer: 'Falso' })).passed).toBe(true)
+      expect(saved[0]).toMatchObject({ transferAnswer: 'Falso', transferState: attempt.labState })
+    },
+  )
+})
+
 test('Visionário Intermediário só registra a base correta e conserva o primeiro teste na transferência', async () => {
   await withLab(
     'visionario-intermediario',
@@ -620,6 +700,7 @@ test('Visionário Intermediário só registra a base correta e conserva o primei
   )
 })
 for (const [level, name, cases] of [
+  ['visionario-avancado', 'Avançado', visionaryAdvanced],
   ['visionario-intermediario', 'Intermediário', visionaryIntermediate],
   ['visionario-basico', 'Básico', visionary],
   ['arquiteto-intermediario', 'Intermediário', architectIntermediate],
@@ -685,6 +766,7 @@ for (const [level, name, cases] of [
 
 for (const [level, name, total] of [
   ['arquiteto-avancado', 'Arquiteto Avançado', 275],
+  ['visionario-avancado', 'Visionário Avançado', 307],
   ['visionario-intermediario', 'Visionário Intermediário', 609],
   ['visionario-basico', 'Visionário Básico', 244],
 ] as const) {
@@ -729,26 +811,32 @@ for (const [level, name, total] of [
   })
 }
 
-test('Visionário Intermediário mantém uma decisão e três argumentos distintos em cada missão da dupla', async () => {
-  const source = await readFile(
-    resolve(import.meta.dirname, '../public/mat-construtor/visionario-intermediario/mapa.js'),
-    'utf8',
-  )
-  const missions = runInNewContext(
-    `${source}
+for (const [level, label, count] of [
+  ['visionario-intermediario', 'Intermediário', 35],
+  ['visionario-avancado', 'Avançado', 25],
+] as const) {
+  test(`Visionário ${label} mantém uma decisão e três argumentos distintos em cada missão da dupla`, async () => {
+    const source = await readFile(
+      resolve(import.meta.dirname, '../public/mat-construtor', level, 'mapa.js'),
+      'utf8',
+    )
+    const missions = runInNewContext(
+      `${source}
     games.map((g, i) => [g[4], bridges[i], reasons[i]])`,
-    { document: { getElementById: () => ({}) } },
-  ) as [string, [string, string, string, string], string[]][]
-  expect(missions).toHaveLength(35)
-  for (const [prompt, [question, correct, other, explanation], reasons] of missions) {
-    expect(question).toBe(prompt)
-    expect(correct).not.toBe(other)
-    expect(reasons[0]).toBe(explanation)
-    expect(reasons).toHaveLength(3)
-    expect(new Set(reasons).size).toBe(3)
-    expect(reasons.every((reason) => reason.trim().length > 0)).toBe(true)
-  }
-  expect(missions[16]?.[0]).toContain('menor número')
-  expect(missions[20]?.[0]).toContain('uma ou duas equipes')
-  expect(missions[23]?.[0]).toContain('até (4, 1)')
-})
+      { document: { getElementById: () => ({}) } },
+    ) as [string, [string, string, string, string], string[]][]
+    expect(missions).toHaveLength(count)
+    for (const [prompt, [question, correct, other, explanation], reasons] of missions) {
+      expect(question).toBe(prompt)
+      expect(correct).not.toBe(other)
+      expect(reasons[0]).toBe(explanation)
+      expect(reasons).toHaveLength(3)
+      expect(new Set(reasons).size).toBe(3)
+      expect(reasons.every((reason) => reason.trim().length > 0)).toBe(true)
+    }
+    if (level === 'visionario-avancado') return
+    expect(missions[16]?.[0]).toContain('menor número')
+    expect(missions[20]?.[0]).toContain('uma ou duas equipes')
+    expect(missions[23]?.[0]).toContain('até (4, 1)')
+  })
+}
