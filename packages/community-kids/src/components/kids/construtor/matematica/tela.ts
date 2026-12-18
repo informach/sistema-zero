@@ -4,6 +4,7 @@ export const levelNames = {
   inventor: 'Básico',
   'visionario-basico': 'Básico',
   'visionario-intermediario': 'Intermediário',
+  'visionario-avancado': 'Avançado',
   'arquiteto-basico': 'Básico',
   'arquiteto-intermediario': 'Intermediário',
   'arquiteto-avancado': 'Avançado',
