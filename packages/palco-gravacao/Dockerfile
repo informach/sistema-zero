@@ -9,7 +9,7 @@ COPY . .
 RUN bun install --frozen-lockfile
 ENV NODE_ENV=production
 # O verificador TypeScript passa pelo código do Kids inteiro: a mesma folga de memória do Kids.
-ENV NODE_OPTIONS=--max-old-space-size=4096
+ENV NODE_OPTIONS=--max-old-space-size=8192
 ARG RAILWAY_GIT_COMMIT_SHA
 RUN cd packages/palco-gravacao && npm run build
 
