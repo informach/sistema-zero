@@ -14,6 +14,8 @@ export interface TapToAddOptions {
   isRoot(type: string): boolean
   /** O bloco é um comando que este gancho encaixa? */
   isCommand(type: string): boolean
+  /** Se o primeiro toque foi num comando, pode materializar o início sugerido. */
+  startEmptyProgram?(): Blockly.BlockSvg | null
 }
 
 const TAP_SLOP_PX = 10
@@ -171,10 +173,12 @@ export function attachTapToAdd(
       block.moveTo(freeSpot(workspace, block))
       lastRoot = block
     } else if (options.isCommand(block.type)) {
+      const tops = workspace.getTopBlocks(true)
+      const starter = tops.length === 1 && tops[0] === block ? options.startEmptyProgram?.() : null
       const target =
         lastRoot && !lastRoot.isDisposed()
           ? lastRoot
-          : (workspace.getTopBlocks(true).find((top) => options.isRoot(top.type)) ?? null)
+          : (starter ?? tops.find((top) => options.isRoot(top.type)) ?? null)
       const end = target ? lastOfChain(target) : null
       const connection = end?.nextConnection
       // Sem programa, ou com o Fim no final, o bloco fica onde o Blockly o pôs (a criança arrasta).
@@ -182,6 +186,11 @@ export function attachTapToAdd(
       if (!workspace.connectionChecker.canConnect(block.previousConnection, connection, false))
         return
       connection.connect(block.previousConnection)
+      if (starter) {
+        lastRoot = starter
+        placeNewRoot(workspace, starter)
+        return
+      }
     } else return
     reveal(workspace, block)
   }
@@ -200,11 +209,12 @@ export function attachTapToAdd(
     const fresh = Date.now() - tap.at <= TAP_WINDOW_MS
     if (!block || !fresh || block.type !== tap.type || workspace.isDragging()) return
     tap = null
+    const previousGroup = Blockly.Events.getGroup()
     Blockly.Events.setGroup(created.group || true)
     try {
       place(block as Blockly.BlockSvg)
     } finally {
-      Blockly.Events.setGroup(false)
+      Blockly.Events.setGroup(previousGroup)
     }
   }
 

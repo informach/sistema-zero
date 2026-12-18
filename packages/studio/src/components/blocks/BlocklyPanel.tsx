@@ -1187,9 +1187,13 @@ export function BlocklyPanel({ className, onWorkspaceReady }: BlocklyPanelProps)
       ) {
         return
       }
+      // Ao desfazer uma pilha inteira, o Blockly entrega o movimento antes da
+      // exclusão, mas a pilha já saiu do canvas. Gravar esse vazio como layout
+      // junto do programa anterior faria o modo Blocos recriar a pilha apagada.
       const layoutOnly =
         event.type === Blockly.Events.BLOCK_MOVE &&
-        isPureWorkspaceLayoutMove(event as Blockly.Events.BlockMove)
+        isPureWorkspaceLayoutMove(event as Blockly.Events.BlockMove) &&
+        !!workspace.getBlockById((event as Blockly.Events.BlockMove).blockId ?? '')
       // O afastamento automático causado por uma função aberta só para mostrar não é gravado.
       if (layoutOnly && isBumpWhileShowing(workspace, event)) {
         bumpSkippedRef.current = true

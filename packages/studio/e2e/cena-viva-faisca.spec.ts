@@ -123,3 +123,51 @@ test('as duas poses de um desenho único aparecem em sequência e a primeira vol
   await page.getByRole('button', { name: 'Rodar' }).click()
   await expect.poll(() => page.evaluate('window.poses')).toEqual([0, 24, 0])
 })
+
+test.describe('primeiro toque na bancada', () => {
+  test.use({ hasTouch: true, viewport: { width: 1280, height: 800 } })
+  test('tocar em Trocar pose antes da bandeira cria uma pilha e um único Desfazer a remove', async ({
+    page,
+  }) => {
+    test.setTimeout(60_000)
+    await page.goto('/?faixa=faisca')
+    const button = (name: string) => page.getByRole('button', { name, exact: true })
+    await button('Criar um jogo').tap()
+    const create = button('Criar e abrir')
+    await create.or(button('No palco')).first().waitFor()
+    if (await create.isVisible()) await create.tap()
+    else await button('No palco').tap()
+    const ghost = button('Começar: toque para pôr o primeiro bloco')
+    await expect(ghost).toBeVisible({ timeout: 15000 })
+    await page.getByRole('treeitem', { name: 'Jeito' }).tap()
+    await page
+      .locator('.blocklyFlyout g.blocklyDraggable:visible')
+      .filter({ hasText: /Trocar\s*pose/ })
+      .first()
+      .tap({ position: { x: 36, y: 32 } })
+    await expect(ghost).toBeHidden()
+    const checkPose = () =>
+      expect
+        .poll(
+          () =>
+            Promise.all(
+              page
+                .frames()
+                .filter((frame) => frame.parentFrame())
+                .map((frame) =>
+                  frame
+                    .evaluate('window.SZCenaViva?.estado().personagens[0]?.desenho')
+                    .catch(() => null),
+                ),
+            ),
+          { timeout: 15000 },
+        )
+        .toContain(2)
+    await checkPose()
+    await button('Desfazer').tap()
+    await expect(ghost).toBeVisible()
+    await button('Refazer').tap()
+    await expect(ghost).toBeHidden()
+    await checkPose()
+  })
+})
