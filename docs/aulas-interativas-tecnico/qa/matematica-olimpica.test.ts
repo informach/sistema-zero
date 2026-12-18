@@ -126,29 +126,23 @@ test('matemática: toda etapa publicada encontra atividades de sua própria faix
         )
         if (!file.includes('/adaptado-')) continue
         adapted++
-        const canguruV2 =
-          track.ageBand === 'explorador' && file.endsWith('/adaptado-canguru-p.v2.json')
-        const examId = file.split('/adaptado-')[1].replace(canguruV2 ? '.v2.json' : '.json', '')
-        const originalLibrary = libraries.get(`avaliacao-${examId}`)!
-        // As adaptações Mirim do Realizador ainda correspondem à edição original.
-        const source = originalLibrary.files[0]
-        const mirimV1 = track.ageBand === 'realizador' && /^mirim-1-fase-[12]$/.test(examId)
+        const match = /\/adaptado-([\w-]+)(\.v2)?\.json$/.exec(file)
+        if (!match?.[1]) throw Error(`Nome de adaptação inválido: ${file}`)
+        const examId = match[1]
+        const originalLibrary = libraries.get(`avaliacao-${examId}`)
+        const source = originalLibrary?.files[0]
+        if (!source) throw Error(`Sem avaliação de origem para ${file}`)
+        // As adaptações v1 do Realizador continuam ligadas à edição original, inclusive
+        // quando a prova de outra faixa passou a ter uma v2 com questões próprias.
         const original = read(
-          resolve(root, mirimV1 ? source.replace(/\.v2\.json$/, '.json') : source),
+          resolve(root, match[2] ? source : source.replace(/\.v2\.json$/, '.json')),
         )
         const activity = manifest.activities[0]!
-        if (canguruV2) {
-          // A adaptação do Explorador tem questões próprias, com gabarito editorial separado.
+        if (match[2]) {
           const exam = read(
-            resolve(
-              root,
-              file.replace(
-                '/importacao/adaptado-canguru-p.v2.json',
-                '/adaptado-canguru-p.v2.privado.json',
-              ),
-            ),
+            resolve(root, file.replace('/importacao/', '/').replace(/\.json$/, '.privado.json')),
           )
-          expect(activity.key).toBe('exam.mo.canguru-p.explorador')
+          expect(activity.key).toBe(`exam.mo.${examId}.${track.ageBand}`)
           expect(exam.versao).toBe(2)
           expect(exam.band).toBe(track.ageBand)
           expect(exam.items).toHaveLength(24)
@@ -163,7 +157,7 @@ test('matemática: toda etapa publicada encontra atividades de sua própria faix
               step.workspace.kind !== 'interactive' ||
               step.workspace.interaction.kind !== 'choice'
             )
-              throw Error('Questão do Canguru P sem alternativas')
+              throw Error('Questão adaptada sem alternativas')
             const { interaction } = step.workspace
             expect(interaction.prompt).toBe(item.prompt)
             expect(interaction.solution.answerId).toBe(item.correctChoice.toLowerCase())
@@ -173,10 +167,10 @@ test('matemática: toda etapa publicada encontra atividades de sua própria faix
               )?.label,
             ).toBe(item.answer)
             expect(step.learning?.skillKey).toBe(
-              `explorador-aula-${String(item.aula).padStart(2, '0')}`,
+              `${track.ageBand}-aula-${String(item.aula).padStart(2, '0')}`,
             )
             expect(step.learning?.problemFamilyKey).toBe(
-              `simulado-explorador:adaptado-canguru-p:${item.points}pts`,
+              `simulado-${track.ageBand}:adaptado-${examId}:${item.points}pts`,
             )
             expect(activity.content.criteria[i]?.statement).toBe(`Questão ${i + 1}: ${item.tema}.`)
           }

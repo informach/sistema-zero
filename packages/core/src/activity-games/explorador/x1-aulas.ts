@@ -93,12 +93,14 @@ export const X1_AULAS: AulasFaiscaDoGrupo = {
   // E03 · As vistas do bloco
   3: [
     {
-      prompt: 'Um bloco de 5, por 2, por 2. Quantos cubinhos tem uma camada?',
+      prompt:
+        'O bloco tem duas camadas. Em cada uma há 2 filas de 5 cubinhos. Quantos cubinhos tem uma camada?',
       hints: [
         'Toque em "de cima" para ver uma camada. Depois "de frente".',
         'Uma camada tem 5 por 2. Quantas camadas o bloco tem?',
       ],
-      rever: 'No vídeo: um bloco de 5, por 2, por 2. São duas camadas com 10 cubos: 20.',
+      rever:
+        'No vídeo: cada camada tem 2 filas de 5 cubinhos. São 10 em cada camada e 20 no bloco todo.',
       config: {
         mechanic: 'aula_exp_vistas',
         momento: 1,

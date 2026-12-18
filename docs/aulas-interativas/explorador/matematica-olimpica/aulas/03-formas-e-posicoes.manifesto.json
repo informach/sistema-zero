@@ -42,11 +42,11 @@
             {
               "key": "como-no-video",
               "title": "Como no vídeo",
-              "rever": "No vídeo: um bloco de 5, por 2, por 2. São duas camadas com 10 cubos: 20.",
+              "rever": "No vídeo: cada camada tem 2 filas de 5 cubinhos. São 10 em cada camada e 20 no bloco todo.",
               "interaction": {
                 "version": 1,
                 "kind": "faisca_game",
-                "prompt": "Um bloco de 5, por 2, por 2. Quantos cubinhos tem uma camada?",
+                "prompt": "O bloco tem duas camadas. Em cada uma há 2 filas de 5 cubinhos. Quantos cubinhos tem uma camada?",
                 "hints": [
                   "Toque em \"de cima\" para ver uma camada. Depois \"de frente\".",
                   "Uma camada tem 5 por 2. Quantas camadas o bloco tem?"
