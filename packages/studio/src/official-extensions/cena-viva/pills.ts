@@ -12,12 +12,13 @@ import * as Blockly from 'blockly/core'
 import { FieldActorPicker } from '../../blockly/fields/FieldActorPicker'
 import { primeSpeech, speak, speechAvailable } from '../../core/deviceSpeech'
 import type { ProjectAsset } from '../../core/projectAssets'
-import { CENA_READY_ART, CENA_ZAPPY_POSES, cenaReadyArt, isCenaZappyModel, svgDataUrl } from './art'
-import { cenaModelPicture } from './assetPicture'
+import { CENA_READY_ART } from './art'
+import { cenaActorPoseArt, posePreviews } from './assetPicture'
 import { CENA_BLOCKS, CENA_DRAWERS, cenaEntryOfBlock } from './catalog'
-import { CENA_BELLS, CENA_DOTS, CENA_ICONS, CENA_STAR_COUNTS, MOLDA_PIECE_ICON } from './icons'
+import { CENA_BELLS, CENA_DOTS, CENA_ICONS, CENA_STAR_COUNTS } from './icons'
 import { CENA_STARTER_ACTOR } from './stageGrid'
-import { CENA_POSE_TILT } from './stateVocabulary'
+
+export { cenaActorPoseArt } from './assetPicture'
 
 interface PillsWorkspace {
   __szCenaPills?: boolean
@@ -401,13 +402,34 @@ function dressPoseField(field: Blockly.FieldDropdown, fallback: ImageOption[]): 
   const block = field.getSourceBlock()
   if (!block) return
   let shownFor: string | null | undefined
+  let previewAsset: ProjectAsset | undefined
+  let pictures: readonly [string, string] | undefined
   const options = (): ImageOption[] => {
     const source = field.getSourceBlock()
     const who = actorOf(source)
     const assets = projectAssetsOf(source)
+    const asset = assets.find((item) => item.name === who)
+    if (asset !== previewAsset) {
+      previewAsset = asset
+      pictures = undefined
+      if (asset)
+        void posePreviews(asset)?.then((pair) => {
+          if (!pair || previewAsset !== asset || block.isDisposed() || actorOf(block) !== who)
+            return
+          pictures = pair
+          field.forceRerender()
+          if (Blockly.DropDownDiv.getOwner() === field) {
+            const menu = Blockly.DropDownDiv.getContentDiv()
+            menu?.querySelectorAll<HTMLImageElement>('.blocklyMenuItem img').forEach((img, i) => {
+              const src = pair[i]
+              if (src) img.src = src
+            })
+          }
+        })
+    }
     return fallback.map(([image, value]) => {
       const pose = value === '2' ? 2 : 1
-      const src = cenaActorPoseArt(who, pose, assets)
+      const src = pictures?.[pose - 1] ?? cenaActorPoseArt(who, pose, assets)
       if (!src) return [image, value]
       const size = svgSize(src)
       return [
@@ -460,84 +482,6 @@ function projectAssetsOf(block: Blockly.Block | null): readonly ProjectAsset[] {
   } catch {
     return []
   }
-}
-
-/** A figura de um personagem dentro de um quadrado 40 × 40 (a imagem inteira ou um quadro dela). */
-function actorPicture(
-  href: string,
-  frame?: { x: number; y: number; w: number; h: number; width: number; height: number },
-): string {
-  const image = frame
-    ? `<svg x="0" y="0" width="40" height="40" viewBox="${frame.x} ${frame.y} ${frame.w} ${frame.h}"><image href="${href}" width="${frame.width}" height="${frame.height}"/></svg>`
-    : `<image href="${href}" width="40" height="40"/>`
-  return image
-}
-
-/** Um selo azul-escuro com o número da pose, no canto (quando as duas poses são iguais). */
-const poseBadge = (pose: 1 | 2) =>
-  `<circle cx="40" cy="40" r="8" fill="${CENA_PILL_INK}"/><text x="40" y="40.5" text-anchor="middle" dominant-baseline="central" font-family="${FONT}" font-size="12" font-weight="900" fill="#ffffff">${pose}</text>`
-
-function singlePose(body: string, pose: 1 | 2) {
-  const turn = pose === 2 ? `rotate(${CENA_POSE_TILT} 24 24) ` : ''
-  return svg(
-    48,
-    `<g transform="${turn}translate(4 4)">${body}</g>${pose === 2 ? poseBadge(2) : ''}`,
-  )
-}
-
-/**
- * A figura do personagem numa pose (1 ou 2), do tamanho da pílula. Arte pronta: o desenho da pose
- * (`svg2` na pose 2). Desenho do projeto com quadros (`sprite.frameW`/`frameH`): o 1º ou o 2º quadro, a
- * mesma conta do palco (`frameRect` de `runtimeView2D.ts`). Sem segunda pose, a figura inclinada com o
- * número no canto. Peça do Molda: o ícone da peça. Sem personagem: `null` (fica a figura de antes).
- */
-export function cenaActorPoseArt(
-  who: string | null,
-  pose: 1 | 2,
-  assets: readonly ProjectAsset[],
-): string | null {
-  if (!who) return null
-  const ready = cenaReadyArt(who)
-  if (ready) {
-    if (ready.kind !== 'character') return null
-    const second = pose === 2 ? ready.svg2 : undefined
-    const body = actorPicture(svgDataUrl(pose === 2 ? (second ?? ready.svg) : ready.svg))
-    return singlePose(body, second ? 1 : pose)
-  }
-  const asset = assets.find((item) => item.name === who)
-  if (!asset) return null
-  // O Zappy da mesa 3D: as duas poses do desenho dele, como uma arte pronta.
-  if (isCenaZappyModel(asset))
-    return svg(
-      48,
-      `<g transform="translate(4 4)">${actorPicture(svgDataUrl(CENA_ZAPPY_POSES[pose === 2 ? 1 : 0]))}</g>`,
-    )
-  if (asset.kind === 'model3d') {
-    const picture = cenaModelPicture(asset)
-    if (picture === MOLDA_PIECE_ICON && pose === 1) return picture
-    return singlePose(actorPicture(picture), pose)
-  }
-  if (asset.kind !== 'image' || !asset.dataUrl) return null
-  const { width, height } = asset
-  const frameW = asset.sprite?.frameW
-  const frameH = asset.sprite?.frameH
-  const cols = width && frameW ? Math.floor(width / frameW) : 0
-  const rows = height && frameH ? Math.floor(height / frameH) : 0
-  const framed = Boolean(width && height && frameW && frameH && cols >= 1 && rows >= 1)
-  const hasSecond = framed && cols * rows >= 2
-  const index = pose === 2 && hasSecond ? 1 : 0
-  const frame =
-    framed && width && height && frameW && frameH
-      ? {
-          x: (index % cols) * frameW,
-          y: Math.floor(index / cols) * frameH,
-          w: frameW,
-          h: frameH,
-          width,
-          height,
-        }
-      : undefined
-  return singlePose(actorPicture(asset.dataUrl, frame), hasSecond ? 1 : pose)
 }
 
 /** O personagem do "Quando" em que o bloco está (o centro da cruz do Andar), na pose 1. */

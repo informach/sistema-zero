@@ -12,6 +12,8 @@
  * Módulo puro, sem dependências: o catálogo do servidor, o motor do palco e o navegador importam.
  */
 
+export { characterPlacement } from './characterPlacement'
+
 export type CenaReadyKind = 'character' | 'scene'
 
 export interface CenaReadyArt {

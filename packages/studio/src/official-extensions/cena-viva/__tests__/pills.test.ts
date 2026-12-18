@@ -203,14 +203,15 @@ describe('Trocar pose mostra o próprio personagem (15/12/2026)', () => {
     expect(decode(cenaActorPoseArt('heroi', 2, tall) ?? '')).toContain('viewBox="0 32 32 32"')
   })
 
-  test('desenho sem segundo quadro: a figura inclinada, com o 2 no canto da pose 2', () => {
+  test('desenho sem segundo quadro: a moldura gira sem encobrir a figura', () => {
     const assets = [drawing({ width: 32, height: 32 })]
     const one = decode(cenaActorPoseArt('heroi', 1, assets) ?? '')
     const two = decode(cenaActorPoseArt('heroi', 2, assets) ?? '')
     expect(one).toContain(`href="${PNG}"`)
     expect(one).not.toContain('<circle cx="40" cy="40"')
     expect(two).toContain('rotate(24 24 24)')
-    expect(two).toContain('<circle cx="40" cy="40"')
+    expect(two).not.toContain('<circle cx="40" cy="40"')
+    expect(two.indexOf('<rect')).toBeLessThan(two.indexOf('<image'))
   })
 
   test('peça do Molda: o ícone da peça; ninguém ou desconhecido: nada', () => {

@@ -1,6 +1,8 @@
 import { execFileSync } from 'node:child_process'
 import { fileURLToPath } from 'node:url'
 import { expect, type Page, test } from '@playwright/test'
+import type { ProjectAsset } from '../src/core/projectAssets'
+import { cenaActorPoseArt } from '../src/official-extensions/cena-viva/assetPicture'
 import {
   CENA_VIVA_FAISCA_HINT,
   CENA_VIVA_HOLD_HINT,
@@ -18,6 +20,48 @@ function runtimeFaisca() {
     { cwd: fileURLToPath(new URL('../', import.meta.url)), encoding: 'utf8' },
   )
 }
+
+test('Trocar pose mantém a tinta perto da borda nas duas opções de um desenho do Pinta', async ({
+  page,
+}) => {
+  // O desenho fica embaixo do antigo selo "2" depois de girar. Testamos a tinta
+  // renderizada pelo navegador, pois o SVG carregava e o <image> existia mesmo assim.
+  const drawing: ProjectAsset = {
+    id: 'cereja',
+    source: 'library',
+    name: 'cereja',
+    kind: 'image',
+    width: 128,
+    height: 128,
+    dataUrl:
+      'data:image/svg+xml;charset=utf-8,' +
+      encodeURIComponent(
+        '<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128"><circle cx="117" cy="90" r="9" fill="red"/></svg>',
+      ),
+    sprite: {
+      frameW: 128,
+      frameH: 128,
+      animations: [{ name: 'parado', from: 0, to: 0, fps: 8, loop: true }],
+    },
+  }
+  for (const pose of [1, 2] as const) {
+    const src = cenaActorPoseArt(drawing.name, pose, [drawing])
+    await page.setContent(`<img alt="opção ${pose}" src="${src}">`)
+    // O Firefox pode terminar de decodificar o SVG externo antes da figura de dentro.
+    const red = () =>
+      page.locator('img').evaluate((img: HTMLImageElement) => {
+        const ctx = document.createElement('canvas').getContext('2d')!
+        ctx.drawImage(img, 0, 0)
+        const rgba = ctx.getImageData(0, 0, 48, 48).data
+        let ink = 0
+        for (let i = 0; i < rgba.length; i += 4) {
+          if ((rgba[i] ?? 0) > 200 && (rgba[i + 1] ?? 255) < 80 && (rgba[i + 3] ?? 0) > 100) ink++
+        }
+        return ink
+      })
+    await expect.poll(red, { message: `tinta na opção ${pose}` }).toBeGreaterThan(8)
+  }
+})
 
 // O quadro do jogo pode ser bem menor que a tela do Estúdio. Exercita o motor entregue à
 // prévia com a largura do próprio quadro, inclusive ao redimensionar uma partida aberta.
