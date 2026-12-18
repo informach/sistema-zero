@@ -21,8 +21,7 @@ test('a janela da nova criação é leve: nada do catálogo, do codec nem da IR 
     '../../official-extensions/cena-viva/art',
     '../../official-extensions/cena-viva/stageGrid',
   ])
-  // As duas folhas não importam nada além da arte pura do core (desde 15/12/2026 as artes moram
-  // em `@sistemazero/core/cena-art`, que o Pensa também lê; ela também não importa nada).
+  // A grade e a arte só dependem dos módulos leves compartilhados com o Pensa.
   expect(imports(read('../../official-extensions/cena-viva/stageGrid.ts'))).toEqual([
     '@sistemazero/core/cena-art/defaults',
   ])
@@ -33,6 +32,8 @@ test('a janela da nova criação é leve: nada do catálogo, do codec nem da IR 
     '@sistemazero/core/cena-art',
     './zappyArt',
   ])
-  expect(imports(read('../../../../core/src/cena-art/index.ts'))).toEqual([])
+  // A centralização da figura do Pinta é um cálculo puro, sem carregar o editor.
+  expect(imports(read('../../../../core/src/cena-art/index.ts'))).toEqual(['./characterPlacement'])
+  expect(imports(read('../../../../core/src/cena-art/characterPlacement.ts'))).toEqual([])
   expect(imports(read('cenaVivaStartSpeech.ts'))).toEqual(['../../core/deviceSpeech'])
 })
