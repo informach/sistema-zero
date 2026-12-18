@@ -129,7 +129,7 @@ test('versões futuras, campos desconhecidos e dados cortados não são normaliz
   })
   expect(
     await readPintaLessonDocument(
-      JSON.stringify({ ...envelope, gallery: { ...envelope.gallery, version: 13 } }),
+      JSON.stringify({ ...envelope, gallery: { ...envelope.gallery, version: 14 } }),
     ),
   ).toEqual({ ok: false, reason: 'unsupported' })
   for (const input of [
@@ -163,9 +163,9 @@ test('escritor devolve a admissão canônica usada para nome e impressão da res
   expect(JSON.parse(encoded.json).gallery.assets[0].name).toBe(root.name)
 })
 
-test('o desenho do Inventor (envelope 11) volta na aula; o teto acompanha o envelope do Arquiteto', async () => {
+test('o desenho do Inventor (envelope 11) volta na aula; o teto acompanha o envelope do Visionário', async () => {
   // O leitor da aula recusava tudo acima de 10: um personagem do Inventor feito no bloco não abria.
-  expect(MAX_LESSON_GALLERY_VERSION).toBe(12)
+  expect(MAX_LESSON_GALLERY_VERSION).toBe(13)
   const base = createAsset({ kind: 'vector-sprite', name: 'heroi', frameSize: 64 })
   const root = { ...base, credits: [{ id: 'c1', kind: 'mim' as const, text: 'Eu desenhei' }] }
   const encoded = await writePintaLessonDocument(root, [])

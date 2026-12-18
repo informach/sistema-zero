@@ -1,5 +1,56 @@
 # CLAUDE.md — @sistemazero/core
 
+## O trabalho do Visionário, a Proposta da parte e o interruptor (18/12/2026)
+
+- `creations/visionario-work.ts` (só pelo subpath `@sistemazero/core/creations/visionario-work`,
+  fora do barril `creations`): o campo único `visionario` (`VISIONARIO_WORK_KEY`) no topo do asset
+  do Pinta (vetor e pixel) e do documento do Molda, AO LADO do `arquiteto` (que o Visionário segue
+  usando): Proposta (objetivo, público, critérios `parte|meu`, primeira versão e "fora desta
+  versão"), marcos (estimativa e real em encontros, 1 a 20), testes com pessoas (só um RÓTULO de
+  quem testou, pergunta `aberta|tarefa|induz`, `bate` `sim|parcial|nao`; nunca nome, foto ou voz),
+  licenças (`minha|livre|referencia|naosei`) e "o que mudei" por id de referência do Arquiteto,
+  limites, próximo passo, fase (`prototipo|arte`), versão do protótipo, intenções por animação, o
+  que quer aprender e, no Molda, a escala (só 0,5, 0,8 ou 1 metro por bloco) e as cotas. Tetos em
+  `VISIONARIO_WORK_LIMITS`. Nenhum tipo novo de referência: um cliente do Arquiteto apagaria.
+- `sanitizeVisionarioWork(raw)` nunca lança (getter que lança, Proxy) e devolve `undefined` quando
+  nada sobra. Regras do Arquiteto: itens a mais saem, id inválido ou repetido derruba o item (fica
+  o primeiro), textos aparados e cortados, enum que DEFINE o item fora do vocabulário derruba o
+  item. Primeira versão e "fora" dividem o teto E os ids (o mesmo id nunca está nas duas). Teste
+  que cita critério inexistente fica com o critério vazio. Mapas por id de fora (licenças, "o que
+  mudei", intenções) só com chaves no padrão (1 a 64) e ⚠️ nunca `__proto__`.
+  `withoutVisionarioWork(doc)` tira a chave (mesma referência quando não há).
+- Contas puras (Pinta e Molda não se importam): `perguntaInduz` (palavras da intenção que a
+  pergunta repete, sem acento; curtas e comuns não contam), `resumoDosTestes` (a pergunta que
+  induz fica fora da conta), `folgaDasEstimativas` (média de real menos estimado nos marcos
+  feitos), `metrosDe` e `crescerPor` (comprimento ×k, área ×k², volume ×k³).
+- `learning/lesson-brief.ts` (subpath `@sistemazero/core/learning/lesson-brief`, também no barril
+  `learning`): a Proposta da parte, `brief?` nos blocos do Pinta e do Molda (`publico` até 120,
+  `criterios` até 6 sem repetir, `pedirTeste: true`); o objetivo é o título da parte.
+  `lessonBriefIssue` (forma inteira, chaves desconhecidas recusadas), `lessonBriefView`,
+  `lessonBriefFromForm`. ⚠️ O members é estrito: sobe com o leitor antes de o Admin gravar.
+- **Interruptor** `VISIONARIO_FORMATO = { grava: false }` (`named-versions.ts`, passo A). Com ele:
+  personagem e cenário vetoriais declaram `PINTA_VISIONARIO_VECTOR_WRITE_FORMAT_VERSION` (5) à
+  nuvem, o Pinta grava o carimbo 4 e o envelope 13, o Molda o `formatVersion` 6
+  (`moldaWriteFormatFloor` = 6) e `creationEditorBand('visionario')` liga (pede também o Arquiteto
+  e o Inventor gravando). ⚠️ O 5 é a ÚLTIMA vaga do vetor abaixo do teto de nuvem 6: o Realizador
+  decide antes se sobe o teto (com o rollout de leitor) ou grava como o Visionário.
+  `moldaContentFingerprint` aceita o 6 e ignora o campo.
+- Testes: `visionario-work.test.ts`, `lesson-brief.test.ts`, o `brief` em `molda-block.test.ts` e
+  em `pinta-lesson-model-change.test.ts`, e o caso do Visionário em `pinta-format.test.ts`,
+  `molda-format.test.ts` e `named-versions.test.ts` (os testes ligam o objeto e restauram).
+
+## O trabalho da faixa para a equipe ler (18/12/2026, Visionário)
+
+`creations/faixa-work-summary.ts` (subpath `@sistemazero/core/creations/faixa-work-summary`, fora do
+barril, puro e sem zod): `faixaWorkSummary(doc)` lê `arquiteto` e `visionario` do topo do asset do
+Pinta ou do documento do Molda pelos saneadores (`sanitizeArquitetoWork`, `sanitizeVisionarioWork`)
+e devolve `{faixa, secoes: [{titulo, linhas}]}`: Proposta (objetivo, público, critérios com a
+origem), critérios do Arquiteto com estado e evidência, testes com pessoas (`resumoDosTestes`,
+barreiras e cada registro), decisões, créditos (`FAIXA_CREDITO_ROTULOS`: Feito por mim, Referência,
+Contribuição, Sugestão de IA) com a licença (`VISIONARIO_LICENCA_ROTULOS`) e "o que mudei", limites
+e marcos (estimativa, real e a folga). Nunca lança; sem trabalho, `null`. Quem lê é o Admin
+(`faixa-work-panel.tsx`). Teste: `src/creations/faixa-work-summary.test.ts`.
+
 ## A versão que o Molda declara à conta (18/12/2026)
 
 `creations/molda-format.ts` (subpath `@sistemazero/core/creations/molda-format`, fora do barril):

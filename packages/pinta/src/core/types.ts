@@ -388,6 +388,12 @@ export interface PintaHostChrome {
    */
   askHelp?: PintaHostChromeAskHelp | null
   /**
+   * "Pedir orientação à equipe" do painel Apoios do Visionário (18/12/2026): um link para onde a
+   * equipe responde (os Recados no Kids). O mesmo dado do `askHelp`. Ausente ou `null`, o botão
+   * não aparece.
+   */
+  askGuidance?: PintaHostChromeAskHelp | null
+  /**
    * A moldura do Família (17/12/2026): as quatro ferramentas com nome, coleção e ação principal
    * (a fonte única é `familia/src/lib/criar.ts`). Com ela, o editor comum veste o cabeçalho
    * marinho, a barra branca e o rodapé de `@sistemazero/ui/editor-frame`. Só a conta adulta do

@@ -202,7 +202,7 @@ export function PintaClient({
   const { setWorkspaceActive } = useFocusMode()
   // A tela da Faísca: o "Me ajuda" na barra e, com o editor aberto, sem o menu do Kids.
   const [workspaceOpen, setWorkspaceOpen] = useState(false)
-  const { askHelp } = useFaiscaToolHost(presentation?.band, workspaceOpen)
+  const { askHelp, askGuidance } = useFaiscaToolHost(presentation?.band, workspaceOpen)
   const onWorkspaceChange = useCallback(
     (active: boolean) => {
       setWorkspaceActive(active)
@@ -483,7 +483,13 @@ export function PintaClient({
 
   // O selo "Guardado na sua conta" fica na barra do Pinta. O menu lateral pertence
   // à alça do shell Kids; `hostChrome.menu` é null para não duplicar o botão.
-  const { chrome: hostChrome, announcement } = useHostChrome({ cloud, syncing, askHelp, frame })
+  const { chrome: hostChrome, announcement } = useHostChrome({
+    cloud,
+    syncing,
+    askHelp,
+    askGuidance,
+    frame,
+  })
   // O "Preciso de ajuda" do aviso de recuperação da galeria: o canal de recados do aluno, ligado
   // só com a conta do Pinta dele (o aviso só existe com a nuvem da conta).
   const help = useMemo(() => pintaRecoveryHelpFor(account), [account])

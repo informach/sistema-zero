@@ -374,7 +374,7 @@ async function verifyMolda(
   signal: AbortSignal,
 ) {
   const { ticket, request } = intent
-  // 2 a 5 (17/12/2026): a página da aula declara a geração do documento com o piso do passo
+  // 2 a 6 (17/12/2026, 6 desde o Visionário): a página da aula declara a geração do documento com o piso do passo
   // publicado (`lessonMoldaDeclaredFormatVersion`), nunca acima do que o Molda lê.
   if (
     ticket.encoding.kind !== 'molda_document' ||

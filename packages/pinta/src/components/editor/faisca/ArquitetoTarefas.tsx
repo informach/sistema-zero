@@ -427,6 +427,7 @@ export function ColunaComparar({
   onFicar,
   onContraexemplo,
   onFazer,
+  medidos,
 }: {
   work: ArquitetoWork
   placar: Placar
@@ -436,6 +437,11 @@ export function ColunaComparar({
   onFicar: () => void
   onContraexemplo: () => void
   onFazer: (() => void) | null
+  /**
+   * Visionário (18/12/2026): critérios MEDIDOS, não votados (o peso). Para cada id, a frase da
+   * medida no lugar dos botões; a nota dele já vem no `work`/`placar` de quem chama.
+   */
+  medidos?: Readonly<Record<string, string>>
 }): JSX.Element {
   const criterios = work.criterios ?? []
   const notas = work.comparacao?.notas ?? {}
@@ -483,19 +489,25 @@ export function ColunaComparar({
             {criterios.map((criterio) => (
               <div key={criterio.id} className="pin-arquiteto-julgar">
                 <b>{criterio.nome}</b>
-                <fieldset className="pin-arquiteto-julgar__opcoes" aria-label={criterio.nome}>
-                  {(['A', 'E', 'B'] as const).map((opcao) => (
-                    <button
-                      key={opcao}
-                      type="button"
-                      className="pin-arquiteto-voto"
-                      aria-pressed={notas[criterio.id] === opcao}
-                      onClick={() => onVotar(criterio.id, opcao, criterio.nome)}
-                    >
-                      {C.opcoes[opcao]}
-                    </button>
-                  ))}
-                </fieldset>
+                {medidos?.[criterio.id] !== undefined ? (
+                  <p className="pin-construtor-dica" data-medido="">
+                    {medidos[criterio.id]}
+                  </p>
+                ) : (
+                  <fieldset className="pin-arquiteto-julgar__opcoes" aria-label={criterio.nome}>
+                    {(['A', 'E', 'B'] as const).map((opcao) => (
+                      <button
+                        key={opcao}
+                        type="button"
+                        className="pin-arquiteto-voto"
+                        aria-pressed={notas[criterio.id] === opcao}
+                        onClick={() => onVotar(criterio.id, opcao, criterio.nome)}
+                      >
+                        {C.opcoes[opcao]}
+                      </button>
+                    ))}
+                  </fieldset>
+                )}
               </div>
             ))}
           </div>
@@ -1052,19 +1064,26 @@ export function ColunaEstados({
 
 export function CartaNova({
   id,
+  info: deFora,
   podeEstudar,
   onFechar,
   onExperimentar,
   onUsar,
 }: {
-  id: FerramentaNova
+  id: FerramentaNova | null
+  /**
+   * Visionário (18/12/2026): a carta de outra ferramenta nova (Polígono, Estrela), com o mesmo
+   * desenho. Presente, vence o `id`.
+   */
+  info?: { titulo: string; faz: string; quando: string }
   /** O estudo guarda uma versão: na aula, só "Usar no desenho". */
   podeEstudar: boolean
   onFechar: () => void
   onExperimentar: () => void
   onUsar: () => void
-}): JSX.Element {
-  const info = C.novidade[id]
+}): JSX.Element | null {
+  const info = deFora ?? (id ? C.novidade[id] : null)
+  if (!info) return null
   return (
     <section
       role="dialog"

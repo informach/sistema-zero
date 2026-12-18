@@ -37,6 +37,12 @@
  * (escolha, vistas, Montar, Pintar, Animar, Conferir, painéis e rodapé) e, por cima, as tarefas
  * Prever e Relações, o referencial com os eixos, o "o que esta vista não mostra", as cores com nome,
  * o ponto de giro e a Guardiã ao lado (`useArquitetoScene` e `ArquitetoSceneParts`).
+ *
+ * ⭐ O Visionário (18/12/2026, canvas "Pinta e Molda para o Visionário") também usa ESTA oficina, com
+ * `band="visionario"` (`.mld-fx--inventor.mld-fx--arquiteto.mld-fx--visionario`): o Arquiteto por
+ * baixo (e o Inventor por baixo dele) e, por cima, as tarefas Montar | Escala | Vistas | Pintar |
+ * Animar | Testar, os metros, as cotas, o pivô à vista, a Proposta, a Entrega e os Apoios
+ * (`useVisionarioScene` e `VisionarioSceneParts`).
  */
 
 import { useCreatorPresentationController } from '@sistemazero/ui/creator-presentation'
@@ -155,12 +161,27 @@ import { INVENTOR_PIECES, inventorArquivo } from './inventorScene'
 import { useArquitetoScene } from './useArquitetoScene'
 import { useConstrutorScene } from './useConstrutorScene'
 import { useInventorScene } from './useInventorScene'
+import { useVisionarioScene } from './useVisionarioScene'
+import { VisionarioPaineis } from './VisionarioPaineis'
+import {
+  VisionarioBarTools,
+  VisionarioFooter,
+  VisionarioSide,
+  VisionarioStageLayer,
+  VisionarioStageTop,
+} from './VisionarioSceneParts'
 
 const copy = FAISCA_SCENE_COPY
 const xcopy = EXPLORADOR_SCENE_COPY
 
 /** As faixas desta oficina; a escolha é do `SceneWorkshopHost` pela faixa, nunca pelo layout. */
-export type FaiscaSceneBand = 'faisca' | 'explorador' | 'construtor' | 'inventor' | 'arquiteto'
+export type FaiscaSceneBand =
+  | 'faisca'
+  | 'explorador'
+  | 'construtor'
+  | 'inventor'
+  | 'arquiteto'
+  | 'visionario'
 
 export function FaiscaSceneWorkshop({
   band = 'faisca',
@@ -177,8 +198,9 @@ export function FaiscaSceneWorkshop({
   onExit: exitProp,
 }: {
   /**
-   * `explorador` = a tela do Explorador, `construtor` = a do Construtor, `inventor` = a do Inventor
-   * e `arquiteto` = a do Arquiteto (17/12/2026); sem ela, a da Faísca de sempre.
+   * `explorador` = a tela do Explorador, `construtor` = a do Construtor, `inventor` = a do Inventor,
+   * `arquiteto` = a do Arquiteto (17/12/2026) e `visionario` = a do Visionário (18/12/2026); sem
+   * ela, a da Faísca de sempre.
    */
   band?: FaiscaSceneBand
   editor: EditorStore<MoldaSceneDocument>
@@ -200,7 +222,10 @@ export function FaiscaSceneWorkshop({
   const explorador = band === 'explorador'
   // O Arquiteto (17/12/2026) é o Inventor com as partes dele por cima: `inventor` vale para os dois
   // (o `useInventorScene` segue dono da escolha, das vistas e das tarefas comuns).
-  const arquiteto = band === 'arquiteto'
+  // O Visionário (18/12/2026) é o Arquiteto com as partes dele por cima: `arquiteto` vale para os
+  // dois (o `useArquitetoScene` segue dono do referencial, do Prever, das relações e das decisões).
+  const visionario = band === 'visionario'
+  const arquiteto = band === 'arquiteto' || visionario
   const inventor = band === 'inventor' || arquiteto
   const pieces = inventor
     ? INVENTOR_PIECES
@@ -322,11 +347,20 @@ export function FaiscaSceneWorkshop({
   })
   const arq = useArquitetoScene({
     active: arquiteto,
+    guideOwner: visionario,
     editor,
     workshop,
     viewport,
     inv,
     ...(adapter?.pintaSketches ? { pintaSketches: adapter.pintaSketches } : {}),
+  })
+  const vis = useVisionarioScene({
+    active: visionario,
+    editor,
+    workshop,
+    viewport,
+    inv,
+    arq,
   })
   const primary = workshop.primary?.kind === 'mesh' ? workshop.primary : undefined
   const piece: FaiscaPieceId | null = faiscaPieceOf(document, primary?.id, pieces)
@@ -563,6 +597,11 @@ export function FaiscaSceneWorkshop({
   }
   function onKeyDown(event: KeyboardEvent<HTMLElement>) {
     if (event.defaultPrevented || isMoldaDialogOpen() || party !== false) return
+    // O Visionário fecha primeiro a carta das cotas e os painéis dele.
+    if (visionario && vis.onKey(event)) {
+      event.preventDefault()
+      return
+    }
     // O Arquiteto fecha primeiro o painel de decisões e a carta da ferramenta nova.
     if (arquiteto && arq.mais.onKey(event)) {
       event.preventDefault()
@@ -598,7 +637,8 @@ export function FaiscaSceneWorkshop({
       if (inventor) inv.remove()
       else if (construtor) kit.remove()
       else remove()
-    } else if (inventor && inv.onKey(event)) event.preventDefault()
+    } else if (visionario && vis.onTecla(event)) event.preventDefault()
+    else if (inventor && inv.onKey(event)) event.preventDefault()
   }
 
   return (
@@ -609,18 +649,21 @@ export function FaiscaSceneWorkshop({
       data-mld-explorador={explorador ? '' : undefined}
       data-mld-construtor={construtor ? '' : undefined}
       data-mld-inventor={inventor && !arquiteto ? '' : undefined}
-      data-mld-arquiteto={arquiteto ? '' : undefined}
+      data-mld-arquiteto={arquiteto && !visionario ? '' : undefined}
+      data-mld-visionario={visionario ? '' : undefined}
       onKeyDown={onKeyDown}
       className={
-        arquiteto
-          ? 'mld-fx mld-fx--explorador mld-fx--construtor mld-fx--inventor mld-fx--arquiteto'
-          : inventor
-            ? 'mld-fx mld-fx--explorador mld-fx--construtor mld-fx--inventor'
-            : construtor
-              ? 'mld-fx mld-fx--explorador mld-fx--construtor'
-              : explorador
-                ? 'mld-fx mld-fx--explorador'
-                : 'mld-fx'
+        visionario
+          ? 'mld-fx mld-fx--explorador mld-fx--construtor mld-fx--inventor mld-fx--arquiteto mld-fx--visionario'
+          : arquiteto
+            ? 'mld-fx mld-fx--explorador mld-fx--construtor mld-fx--inventor mld-fx--arquiteto'
+            : inventor
+              ? 'mld-fx mld-fx--explorador mld-fx--construtor mld-fx--inventor'
+              : construtor
+                ? 'mld-fx mld-fx--explorador mld-fx--construtor'
+                : explorador
+                  ? 'mld-fx mld-fx--explorador'
+                  : 'mld-fx'
       }
     >
       <FaiscaSceneBar
@@ -643,7 +686,9 @@ export function FaiscaSceneWorkshop({
           : {})}
         {...(inventor
           ? {
-              tools: arquiteto ? (
+              tools: visionario ? (
+                <VisionarioBarTools vis={vis} arq={arq} inv={inv} />
+              ) : arquiteto ? (
                 <>
                   <ArquitetoBarTools arq={arq} />
                   <InventorBarTools kit={inv} />
@@ -724,6 +769,8 @@ export function FaiscaSceneWorkshop({
                 // O Arquiteto: a vista de lado no Conferir (critério) e o toque das relações.
                 view: arquiteto ? arq.mais.palco.view : inv.palco.view,
                 quad: arquiteto ? arq.mais.palco.quad : inv.palco.quad,
+                // O Visionário: "Ver só a peça escolhida" (o isolamento de sessão da oficina).
+                ...(visionario ? { isolation: vis.isolation, projection: vis.projection } : {}),
                 groundLabels: inv.apoios.casas,
                 onSelect: arquiteto ? arq.pick : inv.pick,
                 label: INVENTOR_SCENE_COPY.stage.label(
@@ -732,8 +779,16 @@ export function FaiscaSceneWorkshop({
                     : INVENTOR_SCENE_COPY.vistas[inv.vista],
                   document.name,
                 ),
-                top: arquiteto ? <ArquitetoStageTop arq={arq} /> : <InventorStageTop kit={inv} />,
-                overlay: arquiteto ? (
+                top: visionario ? (
+                  <VisionarioStageTop vis={vis} arq={arq} />
+                ) : arquiteto ? (
+                  <ArquitetoStageTop arq={arq} />
+                ) : (
+                  <InventorStageTop kit={inv} />
+                ),
+                overlay: visionario ? (
+                  <VisionarioStageLayer vis={vis} arq={arq} inv={inv} name={document.name} />
+                ) : arquiteto ? (
                   <ArquitetoStageLayer arq={arq} inv={inv} name={document.name} />
                 ) : (
                   <InventorStageLayer kit={inv} name={document.name} />
@@ -763,7 +818,9 @@ export function FaiscaSceneWorkshop({
               }
             : {})}
         />
-        {arquiteto ? (
+        {visionario ? (
+          <VisionarioSide vis={vis} arq={arq} inv={inv} document={document} />
+        ) : arquiteto ? (
           <ArquitetoSide arq={arq} inv={inv} document={document} />
         ) : inventor ? (
           <InventorSide kit={inv} document={document} />
@@ -886,7 +943,11 @@ export function FaiscaSceneWorkshop({
       ) : null}
       {inventor ? (
         <>
-          <InventorFooter kit={inv} listen={listen} />
+          {visionario ? (
+            <VisionarioFooter vis={vis} inv={inv} listen={listen} />
+          ) : (
+            <InventorFooter kit={inv} listen={listen} />
+          )}
           <InventorDialogs
             kit={inv}
             document={document}
@@ -897,6 +958,14 @@ export function FaiscaSceneWorkshop({
             viewportFactory={viewportFactory}
           />
           {arquiteto ? <ArquitetoDecisoes arq={arq} document={document} /> : null}
+          {visionario ? (
+            <VisionarioPaineis
+              vis={vis}
+              inv={inv}
+              document={document}
+              platformSupports={platformSupports ? <FaiscaApoios /> : null}
+            />
+          ) : null}
         </>
       ) : null}
       {party !== false ? (

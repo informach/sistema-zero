@@ -5,6 +5,7 @@
 import type { ArquitetoWork } from '@sistemazero/core/creations/arquiteto-work'
 import type { InventorWork } from '@sistemazero/core/creations/inventor-work'
 import type { NamedVersion } from '@sistemazero/core/creations/named-versions'
+import type { VisionarioWork } from '@sistemazero/core/creations/visionario-work'
 import type { PaintTextureDensity, TexelsPerUnit } from '../core/limits'
 import type {
   MoldaAssetBase,
@@ -181,9 +182,12 @@ export interface MoldaSceneDocument extends MoldaAssetBase, MoldaPaletteFields, 
    * 5 = a cena com o trabalho do Arquiteto (17/12/2026): o campo `arquiteto` no topo; o leitor
    * devolve 5 se, e só se, há o campo; o gravador só escreve 5 com `ARQUITETO_FORMATO.grava`
    * (`scene/arquitetoFormat.ts`). As versões nunca guardam o trabalho do Arquiteto.
+   * 6 = a cena com o trabalho do Visionário (18/12/2026): o campo `visionario` no topo (ao lado do
+   * `arquiteto`); o leitor devolve 6 se, e só se, há o campo; o gravador só escreve 6 com
+   * `VISIONARIO_FORMATO.grava` (`scene/visionarioFormat.ts`). As versões nunca o guardam.
    * ⚠️ Os resumos, o inventário e o armazenamento continuam marcando a GERAÇÃO com 2.
    */
-  formatVersion: 2 | 3 | 4 | 5
+  formatVersion: 2 | 3 | 4 | 5 | 6
   kind: 'model'
   settings: { texelsPerUnit: TexelsPerUnit; snap: MoldaSnap; mirrorX: boolean }
   nodes: ModelSceneNode[]
@@ -208,6 +212,12 @@ export interface MoldaSceneDocument extends MoldaAssetBase, MoldaPaletteFields, 
    * núcleo, fora da impressão do conteúdo, do GLB e dos retratos das versões.
    */
   arquiteto?: ArquitetoWork
+  /**
+   * O trabalho do Visionário (`VisionarioWork` do núcleo: Proposta, marcos, testes com pessoas,
+   * licenças, limites, fase, a escala em metros por bloco e as cotas), só no `formatVersion` 6.
+   * Saneado pelo núcleo, fora da impressão do conteúdo, do GLB e dos retratos das versões.
+   */
+  visionario?: VisionarioWork
 }
 
 /**

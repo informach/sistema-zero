@@ -1,5 +1,6 @@
 'use client'
 
+import { lessonBriefView } from '@sistemazero/core/learning/lesson-brief'
 import { PintaLessonModelSchema } from '@sistemazero/core/learning/pinta-lesson-model'
 import { useCreatorPresentationState } from '../creator/use-creator-presentation-state'
 
@@ -59,6 +60,7 @@ import {
   useLessonDraftState,
 } from '../lesson-draft-status'
 import { useLessonPlayer } from '../lesson-player-context'
+import { useLessonSection } from '../lesson-section-context'
 import { EXPANDED_EXIT_ATTR, EXPANDED_EXIT_EDITOR, LessonVideoToggle } from '../lesson-video-float'
 import { VoiceInputButton } from '../voice-input/voice-input-button'
 import {
@@ -114,6 +116,13 @@ export function PintaBlockView({
     endpoint: player?.creatorPreferencesEndpoint,
     readOnly: player?.creatorPreferencesReadOnly ?? false,
   })
+  // A Proposta da parte (Visionário, 18/12/2026): o objetivo é o título da parte (sem parte em
+  // volta, vazio) e o resto vem do `brief` do bloco. Só a tela do Visionário a mostra.
+  const tituloDaParte = useLessonSection()?.titulo ?? ''
+  const lessonBrief = useMemo(
+    () => lessonBriefView(tituloDaParte, content.brief),
+    [tituloDaParte, content.brief],
+  )
   const { pinta, rascunho } = useLessonCopy()
   const lessonId = player?.lessonId ?? ''
   // O rascunho guardado na CONTA (10/10/2026), como no Estúdio da aula: só com o app que fala
@@ -667,6 +676,7 @@ export function PintaBlockView({
             onDocumentChange={subirRascunho}
             persistence={persistence}
             allowTools={content.allowTools}
+            lessonBrief={lessonBrief}
             // Sem envio possível (experimentar, sessão sem envio), o "Pronto!" só faz a festa.
             {...(podeEnviar && channel && blockRevision ? { onFinish: aoTerminar } : {})}
             // A voz do Zappy no Ouvir da tela da faixa: só no Kids.

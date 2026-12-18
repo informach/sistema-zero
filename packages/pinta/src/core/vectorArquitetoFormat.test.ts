@@ -150,7 +150,7 @@ test('sem o trabalho do Arquiteto: o desenho e o arquivo continuam como antes', 
   }
 })
 
-test('o leitor aceita o carimbo 3 e o envelope 12; recusa o 4 e o 13', () => {
+test('o leitor aceita o carimbo 3 e o envelope 12; recusa o 5 e o 14 (o 4 e o 13 são do Visionário)', () => {
   passoB()
   for (const base of [personagem(), cenario()]) {
     const asset = comTrabalho(base)
@@ -158,9 +158,9 @@ test('o leitor aceita o carimbo 3 e o envelope 12; recusa o 4 e o 13', () => {
     expect(lido).toEqual({ ...asset, schema: PINTA_VECTOR_ARQUITETO_SCHEMA })
     expect(roundTrip(lido)).toEqual(lido)
     expect(roundTrip({ ...asset, schema: 3 })).toEqual(lido)
-    expect(PINTA_VECTOR_MAX_SCHEMA).toBe(3)
-    expect(roundTrip({ ...asset, schema: 4 })).toBeNull()
-    expect(roundTrip({ ...base, schema: 4 })).toBeNull()
+    expect(PINTA_VECTOR_MAX_SCHEMA).toBe(4)
+    expect(roundTrip({ ...asset, schema: 5 })).toBeNull()
+    expect(roundTrip({ ...base, schema: 5 })).toBeNull()
     const texto = assetToJson(asset)
     expect(JSON.parse(texto).version).toBe(12)
     expect(JSON.parse(texto).assets[0].schema).toBe(3)
@@ -168,7 +168,7 @@ test('o leitor aceita o carimbo 3 e o envelope 12; recusa o 4 e o 13', () => {
     expect(volta.warnings).toEqual([])
     expect(volta.asset).toEqual({ ...asset, schema: PINTA_VECTOR_ARQUITETO_SCHEMA })
     expect(importPintaJson(texto).assets).toHaveLength(1)
-    expect(importPintaJson(texto.replace('"version": 12', '"version": 13')).assets).toEqual([])
+    expect(importPintaJson(texto.replace('"version": 12', '"version": 14')).assets).toEqual([])
   }
 })
 
@@ -381,9 +381,10 @@ test('o medidor do backup conta o dígito a mais dos envelopes 11 e 12', () => {
   }
 })
 
-test('o teto do envelope é um número só: o backup e o bloco de aula leem até 12', () => {
-  expect(MAX_PINTA_BACKUP_ENVELOPE_VERSION).toBe(12)
+test('o teto do envelope é um número só: o backup e o bloco de aula leem até 13 (Visionário)', () => {
+  expect(MAX_PINTA_BACKUP_ENVELOPE_VERSION).toBe(13)
   expect(MAX_LESSON_GALLERY_VERSION).toBe(MAX_PINTA_BACKUP_ENVELOPE_VERSION)
   expect(canReadPintaBackupEnvelope(12)).toBe(true)
-  expect(canReadPintaBackupEnvelope(13)).toBe(false)
+  expect(canReadPintaBackupEnvelope(13)).toBe(true)
+  expect(canReadPintaBackupEnvelope(14)).toBe(false)
 })

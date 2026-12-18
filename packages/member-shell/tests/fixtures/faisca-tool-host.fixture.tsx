@@ -7,9 +7,8 @@ Object.assign(globalThis, { IS_REACT_ACT_ENVIRONMENT: true })
 const { act } = await import('react')
 const { createRoot } = await import('react-dom/client')
 const { useFaiscaToolHost } = await import('../../src/components/creator/faisca-tool-host')
-const { ARQUITETO_FORMATO, CONSTRUTOR_FORMATO, INVENTOR_FORMATO } = await import(
-  '@sistemazero/core/creations/named-versions'
-)
+const { ARQUITETO_FORMATO, CONSTRUTOR_FORMATO, INVENTOR_FORMATO, VISIONARIO_FORMATO } =
+  await import('@sistemazero/core/creations/named-versions')
 
 type Visto = ReturnType<typeof useFaiscaToolHost>
 
@@ -111,6 +110,40 @@ test('o Arquiteto só tem tela cheia e "Como fazer" com o formato dele ligado (p
     desligado.desmontar()
   } finally {
     ARQUITETO_FORMATO.grava = antes
+  }
+})
+
+test('o Visionário: tela cheia, "Como fazer" e "Pedir orientação à equipe" só com o formato dele', () => {
+  const antes = VISIONARIO_FORMATO.grava
+  try {
+    VISIONARIO_FORMATO.grava = true
+    const ligado = montar('visionario', true)
+    expect(marcado()).toBe(true)
+    expect(ligado.vistos.at(-1)?.visionario).toBe(true)
+    expect(ligado.vistos.at(-1)?.askHelp?.href).toBe('/como-fazer')
+    expect(ligado.vistos.at(-1)?.askGuidance).toEqual({
+      href: '/recados',
+      label: 'Pedir orientação à equipe',
+    })
+    const primeira = ligado.vistos.at(-1)?.askGuidance
+    ligado.trocar('visionario', false)
+    expect(marcado()).toBe(false)
+    expect(ligado.vistos.at(-1)?.askGuidance === primeira).toBe(true)
+    ligado.desmontar()
+    VISIONARIO_FORMATO.grava = false
+    const desligado = montar('visionario', true)
+    expect(marcado()).toBe(false)
+    expect(desligado.vistos.at(-1)?.visionario).toBe(false)
+    expect(desligado.vistos.at(-1)?.askHelp).toBeNull()
+    expect(desligado.vistos.at(-1)?.askGuidance).toBeNull()
+    desligado.desmontar()
+    // As outras faixas nunca pedem orientação pela barra.
+    VISIONARIO_FORMATO.grava = true
+    const arquiteto = montar('arquiteto', true)
+    expect(arquiteto.vistos.at(-1)?.askGuidance).toBeNull()
+    arquiteto.desmontar()
+  } finally {
+    VISIONARIO_FORMATO.grava = antes
   }
 })
 

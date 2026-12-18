@@ -727,7 +727,7 @@ export function createCreationsRoutes(deps: {
           byteSignal,
         )
         const read = readSceneDocument(document)
-        // 2 a 5 (17/12/2026): a página declara a geração do documento com o piso do passo
+        // 2 a 6 (17/12/2026, 6 desde o Visionário): a página declara a geração do documento com o piso do passo
         // publicado; o documento nunca é de uma geração acima da declarada.
         const lida = (document as { formatVersion?: unknown } | null)?.formatVersion
         if (

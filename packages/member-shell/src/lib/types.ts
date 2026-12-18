@@ -766,6 +766,8 @@ export interface PintaBlock {
   chain?: string
   /** A vaga de arte que este desenho preenche (o jogo de um bloco de Estúdio o importa). */
   artSlot?: import('@sistemazero/core/learning').PintaArtSlot
+  /** A Proposta da parte (Visionário, 18/12/2026). Ver `core/src/learning/lesson-brief.ts`. */
+  brief?: import('@sistemazero/core/learning').LessonBrief
 }
 /**
  * Bloco MOLDA (29/11/2026): o Molda (modelagem 3D) embarcado na aula, espelho do bloco de Pinta.

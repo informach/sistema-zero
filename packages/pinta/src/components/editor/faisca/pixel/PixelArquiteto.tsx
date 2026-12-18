@@ -24,6 +24,8 @@ import { CONTEXTO_CENARIO, corNoContexto } from '../arquitetoContextos'
 import { ARQUITETO_COPY as C } from '../arquitetoCopy'
 import { Painel } from '../ConstrutorPaineis'
 import { FaiscaApoios } from '../FaiscaZappy'
+import { novoCriterioNaProposta } from '../visionario'
+import { VISIONARIO_COPY as V } from '../visionarioCopy'
 import {
   type ContextoDoPixel,
   conferirCriterioNoPixel,
@@ -71,20 +73,41 @@ function useImpressao(asset: PixelLayeredAsset): string | null {
  * estar LIGADO (o escolhido aqui) para conferir; a conferência guarda a `impressaoDoPixel`.
  */
 export function PainelContextos({
-  asset,
-  bitmap,
-  colors,
-  tritanopia,
-  onFala,
   onFechar,
-}: {
+  ...corpo
+}: CorpoDosContextosProps & { onFechar: () => void }): JSX.Element {
+  return (
+    <Painel rotulo={P.contextos} titulo={P.contextos} lado="direita" onFechar={onFechar}>
+      <CorpoDosContextos {...corpo} />
+    </Painel>
+  )
+}
+
+interface CorpoDosContextosProps {
   asset: PixelLayeredAsset
   bitmap: PintaBitmap | null
   colors: readonly string[]
   tritanopia: boolean
   onFala: Fala
-  onFechar: () => void
-}): JSX.Element {
+  /**
+   * Visionário (18/12/2026): o critério novo entra também na Proposta (o MESMO id no `arquiteto` e
+   * na Proposta, `novoCriterioNaProposta`), como no vetor dele. Ausente = o critério do Arquiteto.
+   */
+  naProposta?: boolean
+}
+
+/**
+ * O miolo dos Contextos (sem o cartão): o painel do Arquiteto e a aba Contextos do Testar do
+ * Visionário no pixel.
+ */
+export function CorpoDosContextos({
+  asset,
+  bitmap,
+  colors,
+  tritanopia,
+  onFala,
+  naProposta = false,
+}: CorpoDosContextosProps): JSX.Element {
   const lista = contextosDoPixel(tritanopia)
   const [escolhido, setEscolhido] = useState<ContextoDoPixel>('noite')
   const contexto: ContextoDoPixel = lista.includes(escolhido) ? escolhido : 'dia'
@@ -93,7 +116,7 @@ export function PainelContextos({
   const leitura = lerContextoDoPixel(contexto, bitmap, colors)
   const nome = P.contexto[contexto]
   return (
-    <Painel rotulo={P.contextos} titulo={P.contextos} lado="direita" onFechar={onFechar}>
+    <>
       <p className="pin-construtor-dica">{P.contextosIntro}</p>
       <fieldset className="pin-pixel-segmentos" aria-label={P.contextoEscolhido}>
         {lista.map((item) => (
@@ -140,9 +163,10 @@ export function PainelContextos({
         colors={colors}
         ligado={contexto}
         lista={lista}
+        naProposta={naProposta}
         onFala={onFala}
       />
-    </Painel>
+    </>
   )
 }
 
@@ -153,6 +177,7 @@ function CriteriosDoPixel({
   colors,
   ligado,
   lista,
+  naProposta,
   onFala,
 }: {
   asset: PixelLayeredAsset
@@ -162,6 +187,8 @@ function CriteriosDoPixel({
   ligado: ContextoDoPixel
   /** Os contextos que a tela mostra (para o critério novo). */
   lista: readonly ContextoDoPixel[]
+  /** O critério novo também na Proposta (Visionário). */
+  naProposta: boolean
   onFala: Fala
 }): JSX.Element {
   const commit = useCommitDoPixel()
@@ -174,6 +201,19 @@ function CriteriosDoPixel({
   function criar(texto: string, contexto: ContextoDoPixel | null): void {
     const atual = editor.getState().asset
     if (atual.kind !== 'pixel-sprite' && atual.kind !== 'pixel-background') return
+    if (naProposta) {
+      // Visionário: um critério só, no `arquiteto` e na Proposta, num commit.
+      const next = novoCriterioNaProposta(atual, texto, contexto)
+      if (!next) {
+        onFala(texto.trim() ? V.criteriosCheios : V.criterioSemNome)
+        return
+      }
+      if (!commit(() => next)) return
+      setNome('')
+      setContextoNovo('')
+      onFala(V.criterioNaProposta)
+      return
+    }
     const novo = novoCriterio(trabalhoDe(atual), texto, contexto)
     if (!novo) {
       onFala(texto.trim() ? C.criteriosCheios : C.criterioSemNome)

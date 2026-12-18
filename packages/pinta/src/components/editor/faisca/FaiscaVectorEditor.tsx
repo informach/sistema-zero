@@ -30,7 +30,8 @@
  *
  * ⭐ O Inventor (17/12/2026, canvas "Pinta e Molda para o Inventor") chega aqui com
  * `band="inventor"` e este editor só escolhe o que montar: a tela dele mora em arquivos próprios
- * (`InventorEditor` e os `Inventor*.tsx`, `inventor*.ts`). Nada das outras faixas muda.
+ * (`InventorEditor` e os `Inventor*.tsx`, `inventor*.ts`). Nada das outras faixas muda. O
+ * Arquiteto (`ArquitetoEditor`) e o Visionário (`VisionarioEditor`, 18/12/2026) também.
  *
  * ⭐ No bloco de aula (`FAIXA_NA_AULA.liga`, 17/12/2026) as cascas leem o que a aula permite em
  * `useFaixaNaAula()`: instrumento e forma não liberados SOMEM (`instrumentoLiberado`,
@@ -165,6 +166,7 @@ import {
   type FaiscaForma,
   type FaiscaPeca,
 } from './pecas'
+import { VisionarioEditor } from './VisionarioEditor'
 
 /** A miniatura da barra (60 px), cortada como no canvas (`slice`). */
 function Miniatura({ size }: { size: number }): JSX.Element {
@@ -923,6 +925,7 @@ export function FaiscaVectorEditor({
 }): JSX.Element | null {
   if (band === 'inventor') return <InventorEditor onBack={onBack} closing={closing} />
   if (band === 'arquiteto') return <ArquitetoEditor onBack={onBack} closing={closing} />
+  if (band === 'visionario') return <VisionarioEditor onBack={onBack} closing={closing} />
   return <EditorDasFaixas onBack={onBack} closing={closing} band={band} />
 }
 
@@ -934,7 +937,7 @@ function EditorDasFaixas({
 }: {
   onBack: (() => void) | null
   closing: boolean
-  band: Exclude<FaixaDoEditor, 'inventor' | 'arquiteto'>
+  band: Exclude<FaixaDoEditor, 'inventor' | 'arquiteto' | 'visionario'>
 }): JSX.Element {
   const explorador = band === 'explorador'
   const construtor = band === 'construtor'

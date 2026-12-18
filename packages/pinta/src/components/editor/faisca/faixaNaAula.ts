@@ -14,6 +14,7 @@
  *
  * Fora da aula tudo vale (`naAula: false`, tudo liberado).
  */
+import type { LessonBriefView } from '@sistemazero/core/learning/lesson-brief'
 import { useMemo } from 'react'
 import { isToolAllowed } from '../../../core/toolCuration'
 import { usePintaApp } from '../../appContext'
@@ -25,6 +26,8 @@ export interface FaixaNaAula {
   podeExportar: boolean
   podeRedimensionar: boolean
   aoTerminar?: () => Promise<boolean>
+  /** A Proposta da parte (só na aula, quando o bloco a traz). */
+  proposta?: LessonBriefView
 }
 
 export function useFaixaNaAula(): FaixaNaAula {
@@ -40,6 +43,7 @@ export function useFaixaNaAula(): FaixaNaAula {
       podeExportar: !lesson || lesson.allowExport,
       podeRedimensionar: !lesson || lesson.allowResize,
       aoTerminar: lesson?.onFinish,
+      ...(lesson?.proposta ? { proposta: lesson.proposta } : {}),
     }),
     [lesson, allow],
   )

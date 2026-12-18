@@ -1,9 +1,10 @@
+/** The lesson owns one complete drawing, isolated from the profile's personal gallery. */
+import type { LessonBriefView } from '@sistemazero/core/learning/lesson-brief'
 import {
   CreatorPresentationActionsProvider,
   CreatorPresentationProvider,
   useCreatorPresentation,
 } from '@sistemazero/ui/creator-presentation'
-/** The lesson owns one complete drawing, isolated from the profile's personal gallery. */
 import type { JSX, Ref } from 'react'
 import { useEffect, useImperativeHandle, useMemo, useRef, useState } from 'react'
 import { readPintaLessonDocument, writePintaLessonDocument } from '../assets/lesson'
@@ -61,6 +62,11 @@ interface LessonOptions {
   onFinish?: () => Promise<boolean>
   /** O Ouvir da plataforma (a voz do Zappy, só no Kids) para a tela da faixa. */
   renderPlatformListen?: PintaHostAdapter['renderPlatformListen']
+  /**
+   * A Proposta da parte (Visionário, 18/12/2026): objetivo (título da parte), público, critérios e
+   * se a parte pede teste com pessoas. A tela do Visionário a mostra só para ler.
+   */
+  lessonBrief?: LessonBriefView
 }
 export type PintaLessonProps = LessonOptions &
   (
@@ -170,6 +176,7 @@ function LessonEditor({
   handleRef,
   onFinish,
   renderPlatformListen,
+  lessonBrief,
 }: LessonOptions & { initial: InitialDocument }): JSX.Element {
   const presentation = useCreatorPresentation()
   const [boot] = useState(() => {
@@ -378,6 +385,7 @@ function LessonEditor({
         allowExport,
         ...(initial.native ? { nativeDocument: true } : {}),
         ...(onFinish ? { onFinish } : {}),
+        ...(lessonBrief ? { proposta: lessonBrief } : {}),
       },
       ...(onDocumentChange ? { onDocumentChange } : {}),
       onEditorReady(editor) {
@@ -389,7 +397,16 @@ function LessonEditor({
         editorRef.current = editor ? liveEditor(editor) : null
       },
     }),
-    [adapter, boot, initial.native, allowResize, allowExport, onDocumentChange, onFinish],
+    [
+      adapter,
+      boot,
+      initial.native,
+      allowResize,
+      allowExport,
+      onDocumentChange,
+      onFinish,
+      lessonBrief,
+    ],
   )
   if (status === 'error') return <Message theme={theme} error={COPY.gallery.lessonLoadError} />
   return (

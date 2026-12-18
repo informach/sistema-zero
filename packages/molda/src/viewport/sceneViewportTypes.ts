@@ -116,6 +116,12 @@ export interface SceneViewportPort {
    * nada se arrasta nelas. Abaixo de 30 quadros por segundo, as três pequenas viram fotos.
    */
   setQuadView?(on: boolean): void
+  /**
+   * A projeção da diagonal (a mesa presa ou a vista livre): ortográfica por padrão; a "Cônica" do
+   * Visionário (18/12/2026) pede a perspectiva. As vistas retas seguem ortográficas. Toque, foto e
+   * guias usam a câmera ativa.
+   */
+  setProjection?(projection: 'perspective' | 'orthographic'): void
   zoom?(factor: number): void
   ensureVisible?(ids: readonly string[]): void
   setTransformTool(tool: SceneTransformTool): void

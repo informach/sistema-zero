@@ -198,11 +198,11 @@ describe('leitor: formatVersion 4', () => {
     expect(readSceneDocument({ ...json, futuro: 1 })).toMatchObject({ status: 'invalid' })
   })
 
-  test('o 6 é recusado sem tocar em nada (o 5 é o do Arquiteto)', () => {
+  test('o 7 é recusado sem tocar em nada (o 5 é o do Arquiteto, o 6 o do Visionário)', () => {
     INVENTOR_FORMATO.grava = true
     const json = wire(inventado())
-    const future = { ...json, formatVersion: 6 }
-    expect(readSceneDocument(future)).toEqual({ status: 'unsupported', version: 6, raw: future })
+    const future = { ...json, formatVersion: 7 }
+    expect(readSceneDocument(future)).toEqual({ status: 'unsupported', version: 7, raw: future })
   })
 })
 

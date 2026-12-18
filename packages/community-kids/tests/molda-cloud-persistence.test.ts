@@ -1595,9 +1595,10 @@ describe('Construtor: a cena com versões nomeadas (formato 3)', () => {
 
   test('um cliente que só lê 3 vê o 4 como formato mais novo e não baixa', async () => {
     // O leitor do passo A do Inventor lê 4 (o Construtor gravou 3); o de antes (teto 3) recusa: é o
-    // que o `formatVersionOf` protege. Desde 17/12/2026 o leitor do passo A do Arquiteto lê 5.
+    // que o `formatVersionOf` protege. Desde 17/12/2026 o leitor do passo A do Arquiteto lê 5, e
+    // desde 18/12/2026 o do Visionário lê 6.
     const { MOLDA_MAX_READ_VERSION } = await import('@sistemazero/molda/assets')
-    expect(MOLDA_MAX_READ_VERSION).toBe(5)
+    expect(MOLDA_MAX_READ_VERSION).toBe(6)
   })
 })
 
@@ -1681,7 +1682,7 @@ describe('a versão declarada da criação livre: a do JSON, nunca abaixo do pas
         marks: createMemorySyncedMarks(),
         viewerId: 'json-acima',
       })
-      for (const versao of [4, 6]) {
+      for (const versao of [4, 7]) {
         // A oficina grava (o canal de commits enfileira); o JSON guardado é o desta versão.
         scene.writeDirect({ ...nave, updatedAt: 3000 + versao })
         const row = scene.rows.get(nave.id)

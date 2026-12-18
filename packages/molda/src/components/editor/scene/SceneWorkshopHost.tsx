@@ -199,7 +199,7 @@ export function SceneWorkshopHost({
           // No bloco de aula não há saída: o bloco mora na aula (sem Voltar nem "Minhas criações").
           onExit={exitable ? leave : undefined}
           listen={listen}
-          {...((faixa === 'inventor' || faixa === 'arquiteto') && exitable
+          {...((faixa === 'inventor' || faixa === 'arquiteto' || faixa === 'visionario') && exitable
             ? { onRestore: restore }
             : {})}
           {...(resyncToStudio ? { resyncToStudio, canResyncToStudio } : {})}

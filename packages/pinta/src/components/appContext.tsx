@@ -30,6 +30,8 @@ export interface PintaLessonChrome {
    * enviado (a tela mostra a festa); `false` = não foi (o bloco já mostrou o porquê).
    */
   onFinish?: () => Promise<boolean>
+  /** A Proposta da parte (Visionário, 18/12/2026; `lessonBrief` do `<PintaLesson>`). */
+  proposta?: import('@sistemazero/core/learning/lesson-brief').LessonBriefView
 }
 
 export interface PintaAppContextValue {

@@ -3,7 +3,9 @@
  * (ligado e desligado, por faixa, com os formatos do Construtor/Inventor/Arquiteto), mapa e peças no
  * editor comum, as ferramentas de cada faixa pelo dicionário comum, uma ação = um desfazer, o
  * trabalho no documento (plano, conferências, Arquiteto) e o modo aula (curadoria e o "Pronto!"
- * chamando o `onFinish` do `PintaLesson`).
+ * chamando o `onFinish` do `PintaLesson`). O Visionário (18/12/2026): portão nas duas posições do
+ * `VISIONARIO_FORMATO`, Proposta, Testar (Contextos, Pessoas com consentimento e pergunta que induz,
+ * Custo), Entrega, Protótipo | Arte final, o rodapé e a aula com Pessoas a pedido.
  *
  * ⚠️ Dentro de `waitFor`, nunca um elemento num `expect` que pode falhar (o Bun formata o documento
  * inteiro): compare com `null` e afirme o booleano.
@@ -15,7 +17,9 @@ import {
   FAIXA_NA_AULA,
   FAIXA_NO_PIXEL,
   INVENTOR_FORMATO,
+  VISIONARIO_FORMATO,
 } from '@sistemazero/core/creations/named-versions'
+import type { VisionarioWork } from '@sistemazero/core/creations/visionario-work'
 import { creatorPedagogicalPresentation } from '@sistemazero/core/creator-tools'
 import { PINTA_PIXEL_TOOL_NAMES } from '@sistemazero/core/creator-tools/tool-names'
 import { cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react'
@@ -34,6 +38,8 @@ import { createMemoryPersistence } from '../../../../state/memoryPersistence'
 import { clearIdbMock } from '../../../../testing/idbMock'
 import { PintaApp } from '../../../PintaApp'
 import { ARQUITETO_COPY as C } from '../arquitetoCopy'
+import { MOSTRAR_POR } from '../visionario'
+import { VISIONARIO_COPY as V } from '../visionarioCopy'
 import { PIXEL_FAIXA_COPY as P } from './pixelFaixaCopy'
 
 setDefaultTimeout(20_000)
@@ -665,5 +671,318 @@ describe('o Arquiteto no pixel (18/12/2026)', () => {
     await esperarCasca()
     fireEvent.click(botao(P.conferir))
     expect(screen.queryByRole('button', { name: COPY.inventor.usarNoJogo }) === null).toBe(true)
+  })
+})
+
+describe('o Visionário no pixel (18/12/2026)', () => {
+  const VISIONARIO = creatorPedagogicalPresentation('pinta', 'visionario')
+  const visionarioAntes = VISIONARIO_FORMATO.grava
+  const mostrarAntes = MOSTRAR_POR.ms
+  beforeEach(() => {
+    VISIONARIO_FORMATO.grava = true
+  })
+  afterEach(() => {
+    VISIONARIO_FORMATO.grava = visionarioAntes
+    MOSTRAR_POR.ms = mostrarAntes
+  })
+
+  function abrirVisionario(asset: PintaAsset, adapter: Partial<PintaHostAdapter> = {}): void {
+    ultimo = null
+    render(
+      <PintaApp
+        persistence={createMemoryPersistence([asset])}
+        adapter={{
+          presentation: VISIONARIO,
+          initialAssetId: asset.id,
+          onChange: (next) => {
+            ultimo = next
+          },
+          ...adapter,
+        }}
+      />,
+    )
+  }
+  const trabalho = () => (ultimo as { visionario?: VisionarioWork } | null)?.visionario
+  const doArquiteto = () => (ultimo as PixelSpriteAsset | null)?.arquiteto
+  const escrever = (rotulo: string, valor: string) =>
+    fireEvent.change(screen.getByLabelText(rotulo), { target: { value: valor } })
+  const desfazer = () => fireEvent.click(botao(COPY.faisca.undo))
+  const subs = () => within(screen.getByRole('group', { name: V.subsAria }))
+  const rodape = () => document.querySelector('.pin-visionario-rodape')
+  const linha = () => rodape()?.querySelector('p')?.textContent
+  const cores = () =>
+    within(screen.getByRole('group', { name: P.cores })).getAllByRole('button').length
+
+  test('o portão: ligado abre a casca do Visionário; desligado, o editor comum', async () => {
+    abrirVisionario(sprite())
+    await esperarCasca()
+    expect(casca()?.getAttribute('data-pin-faixa')).toBe('visionario')
+    expect(casca()?.classList.contains('pin-pixel--visionario')).toBe(true)
+    cleanup()
+    VISIONARIO_FORMATO.grava = false
+    abrirVisionario(sprite())
+    await esperarComum()
+    expect(casca() === null).toBe(true)
+  })
+
+  test('as ferramentas e as letras do Arquiteto; Proposta, Testar e Entrega no lugar de Contextos e Arquivo', async () => {
+    abrirVisionario(sprite())
+    await esperarCasca()
+    expect(nomesDoTrilho()).toEqual(
+      ['pencil', 'eraser', 'fill', 'line', 'rect', 'ellipse', 'picker', 'select', 'recolor'].map(
+        (id) => PINTA_PIXEL_TOOL_NAMES[id as keyof typeof PINTA_PIXEL_TOOL_NAMES].tecla,
+      ),
+    )
+    for (const nome of [
+      V.paineis.proposta,
+      P.plano,
+      P.conferir,
+      P.testar,
+      P.comparar,
+      P.decisoes,
+      V.paineis.entrega,
+      P.apoios,
+    ])
+      expect(screen.queryByRole('button', { name: nome }) !== null).toBe(true)
+    expect(screen.queryByRole('button', { name: P.contextos }) === null).toBe(true)
+    expect(screen.queryByRole('button', { name: P.arquivo }) === null).toBe(true)
+    // Cores com nome e Estados (do Arquiteto) seguem, com a intenção do estado.
+    expect(screen.queryByRole('region', { name: P.coresComNome }) !== null).toBe(true)
+    expect(screen.queryByLabelText(V.intencaoDoEstado) !== null).toBe(true)
+  })
+
+  test('Protótipo | Arte final: 4 cinzas da paleta; passar para a arte é um Desfazer', async () => {
+    abrirVisionario(sprite())
+    await esperarCasca()
+    expect(cores()).toBe(4)
+    fireEvent.click(botao(V.passarParaArte))
+    await waitFor(() => expect(trabalho()?.fase).toBe('arte'))
+    expect(cores()).toBeGreaterThan(4)
+    expect(screen.queryByText(P.arteNota) !== null).toBe(true)
+    desfazer()
+    await waitFor(() => expect(trabalho()?.fase).toBeUndefined())
+    expect(cores()).toBe(4)
+  })
+
+  test('Proposta: objetivo e público; o critério entra no Arquiteto com o mesmo id, num Desfazer', async () => {
+    abrirVisionario(sprite())
+    await esperarCasca()
+    fireEvent.click(botao(V.paineis.proposta))
+    const painel = within(screen.getByRole('dialog', { name: V.propostaTitulo }))
+    escrever(V.objetivo, 'Jogo do intervalo')
+    escrever(V.publico, 'a turma do 7º ano')
+    fireEvent.click(painel.getByRole('button', { name: V.guardarProposta }))
+    await waitFor(() => expect(trabalho()?.proposta?.objetivo).toBe('Jogo do intervalo'))
+    expect(trabalho()?.proposta?.publico).toBe('a turma do 7º ano')
+    escrever(V.novoCriterio, 'Até 40 KB por personagem')
+    fireEvent.click(painel.getByRole('button', { name: V.guardarCriterio }))
+    await waitFor(() => expect(trabalho()?.proposta?.criterios.length).toBe(1))
+    const criterio = trabalho()?.proposta?.criterios[0]
+    expect(criterio?.origem).toBe('meu')
+    expect(doArquiteto()?.criterios?.[0]?.id).toBe(criterio?.id)
+    desfazer()
+    await waitFor(() => expect(trabalho()?.proposta?.criterios.length).toBe(0))
+    expect(doArquiteto()?.criterios).toBeUndefined()
+  })
+
+  test('Testar: o critério novo dos Contextos vai também para a Proposta', async () => {
+    abrirVisionario(comPedaco())
+    await esperarCasca()
+    fireEvent.click(botao(P.testar))
+    const painel = within(screen.getByRole('dialog', { name: P.testar }))
+    expect(
+      subs().getByRole('button', { name: V.subs.contextos }).getAttribute('aria-pressed'),
+    ).toBe('true')
+    fireEvent.change(painel.getByLabelText(C.nomeDoCriterio), { target: { value: 'Capa visível' } })
+    fireEvent.click(painel.getByRole('button', { name: C.guardarCriterio }))
+    await waitFor(() => expect(trabalho()?.proposta?.criterios[0]?.nome).toBe('Capa visível'))
+    expect(doArquiteto()?.criterios?.[0]?.id).toBe(trabalho()?.proposta?.criterios[0]?.id)
+  })
+
+  test('Pessoas: consentimento só na tela, mostrar por 5 s, pergunta que induz fora da conta', async () => {
+    MOSTRAR_POR.ms = 30
+    const asset = comPedaco()
+    abrirVisionario(asset)
+    await esperarCasca()
+    fireEvent.click(botao(P.testar))
+    fireEvent.click(subs().getByRole('button', { name: V.subs.pessoas }))
+    expect(botao(V.mostrar).getAttribute('aria-disabled')).toBe('true')
+    fireEvent.click(botao(V.mostrar))
+    expect(linha()).toBe(V.mostrarAntes)
+    fireEvent.click(screen.getByRole('checkbox', { name: V.topou }))
+    fireEvent.click(screen.getByRole('checkbox', { name: V.podeParar }))
+    fireEvent.click(botao(V.mostrar))
+    const tela = screen.getByRole('region', { name: V.telaParaMostrar })
+    // O quadro no tamanho do jogo, SEM o nome do desenho.
+    expect(within(tela).getByRole('img', { name: V.desenhoParaMostrar }) !== null).toBe(true)
+    expect(within(tela).queryByText('heroi') === null).toBe(true)
+    await waitFor(() => expect(screen.queryByText(V.escondidoTexto) !== null).toBe(true))
+    expect(linha()).toBe(V.escondido)
+    // A intenção entra no documento (por desenho).
+    // (O botão do mesmo nome na coluna é o da intenção do estado.)
+    escrever(V.intencao, 'Uma guardiã que protege a torre')
+    fireEvent.click(
+      within(screen.getByRole('dialog', { name: P.testar })).getByRole('button', {
+        name: V.guardarIntencao,
+      }),
+    )
+    await waitFor(() =>
+      expect(trabalho()?.intencoes?.[asset.id]).toBe('Uma guardiã que protege a torre'),
+    )
+    // A pergunta que repete a intenção: o aviso, e o registro sai como "induz".
+    fireEvent.click(botao(V.perguntas.escrita))
+    escrever(V.perguntaTexto, 'Dá para ver que ela é uma guardiã, né?')
+    expect(screen.getByText(V.induz('"guardiã"')) !== null).toBe(true)
+    fireEvent.click(botao(V.novoRegistro))
+    escrever(V.quem, 'colega da turma')
+    escrever(V.entendeu, 'uma guardiã')
+    fireEvent.click(
+      within(screen.getByRole('group', { name: V.bateu })).getByRole('button', {
+        name: V.bate.sim,
+      }),
+    )
+    fireEvent.click(botao(V.guardarRegistro))
+    await waitFor(() => expect(trabalho()?.testes?.length).toBe(1))
+    expect(trabalho()?.testes?.[0]?.pergunta).toBe('induz')
+    expect(screen.getByText(V.resumo(0, 0, 1, 0)) !== null).toBe(true)
+    // O consentimento nunca vai ao documento; só o rótulo de quem.
+    expect(JSON.stringify(ultimo)).not.toContain('topou')
+    expect(trabalho()?.testes?.[0]?.quem).toBe('colega da turma')
+  })
+
+  test('Custo: quadradinhos, cores, quadros e peso, ao lado da meta da Proposta', async () => {
+    abrirVisionario(comPedaco())
+    await esperarCasca()
+    fireEvent.click(botao(P.testar))
+    fireEvent.click(subs().getByRole('button', { name: V.subs.custo }))
+    const custo = (id: string) => document.querySelector(`[data-custo="${id}"]`)?.textContent
+    expect(custo('pintados')).toBe('2')
+    expect(custo('cores')).toBe('2')
+    expect(custo('quadros')).toBe('1')
+    expect(custo('peso')).toMatch(/KB$/)
+    expect(screen.queryByText(V.semMeta) !== null).toBe(true)
+    // Sem "Simplificar": o pixel não tem estudo.
+    expect(screen.queryByRole('button', { name: V.simplificar }) === null).toBe(true)
+  })
+
+  test('Entrega: a ficha, o crédito num Desfazer e os arquivos', async () => {
+    abrirVisionario(comPedaco())
+    await esperarCasca()
+    fireEvent.click(botao(V.paineis.entrega))
+    const painel = within(screen.getByRole('dialog', { name: V.entregaTitulo }))
+    expect(painel.queryByText(V.semPublico) !== null).toBe(true)
+    escrever(V.nomeDoCredito, 'um livro de pixel art')
+    fireEvent.click(painel.getByRole('button', { name: C.guardar }))
+    await waitFor(() => expect(doArquiteto()?.referencias?.[0]?.nome).toBe('um livro de pixel art'))
+    expect(
+      painel.queryByRole('button', { name: new RegExp(COPY.inventor.baixarEditavel) }) !== null,
+    ).toBe(true)
+    expect(
+      painel.queryByRole('button', { name: new RegExp(COPY.inventor.exportarImagem) }) !== null,
+    ).toBe(true)
+    // Sem o jogo do Pensa, nada de "Usar no jogo".
+    expect(painel.queryByRole('button', { name: C.usarNoJogo }) === null).toBe(true)
+    desfazer()
+    await waitFor(() => expect(doArquiteto()?.referencias).toBeUndefined())
+  })
+
+  test('o rodapé: o Zappy só com "Pedir uma dica"', async () => {
+    abrirVisionario(sprite())
+    await esperarCasca()
+    expect(rodape()?.querySelector('img') === null).toBe(true)
+    fireEvent.click(botao(V.pedirDica))
+    expect(linha()).toBe(V.dicas.desenhar)
+    expect(rodape()?.querySelector('img') !== null).toBe(true)
+    fireEvent.click(botao(V.fecharDica))
+    expect(rodape()?.querySelector('img') === null).toBe(true)
+  })
+
+  const PROPOSTA = {
+    objetivo: 'Jogo do intervalo',
+    publico: 'a turma do 7º ano',
+    criterios: ['Reconhece em 5 segundos'],
+    pedirTeste: false,
+  }
+
+  test('na aula: curadoria, Proposta da parte só para ler, sem Pessoas nem "Usar no jogo", e o Pronto envia', async () => {
+    FAIXA_NA_AULA.liga = true
+    const onFinish = mock(async () => true)
+    ultimo = null
+    render(
+      <PintaLesson
+        initialAsset={comPedaco({ projectRef: { id: 'jogo-1', name: 'A patrulha' } })}
+        presentation={VISIONARIO}
+        allowTools={['pencil', 'fill']}
+        lessonBrief={PROPOSTA}
+        onFinish={onFinish}
+        onChange={(next: PintaAsset) => {
+          ultimo = next
+        }}
+      />,
+    )
+    await esperarCasca()
+    expect(casca()?.getAttribute('data-pin-faixa')).toBe('visionario')
+    expect(nomesDoTrilho()).toEqual([
+      PINTA_PIXEL_TOOL_NAMES.pencil.tecla,
+      PINTA_PIXEL_TOOL_NAMES.fill.tecla,
+    ])
+    expect(screen.queryByRole('button', { name: COPY.faisca.back }) === null).toBe(true)
+    fireEvent.click(botao(P.testar))
+    expect(subs().queryByRole('button', { name: V.subs.pessoas }) === null).toBe(true)
+    fireEvent.click(botao(V.paineis.proposta))
+    const painel = within(screen.getByRole('dialog', { name: V.propostaTitulo }))
+    expect(painel.queryByText(V.daParte) !== null).toBe(true)
+    expect(painel.queryByText('Jogo do intervalo') !== null).toBe(true)
+    expect(painel.queryByText('Reconhece em 5 segundos') !== null).toBe(true)
+    expect(painel.queryByLabelText(V.objetivo) === null).toBe(true)
+    // Na primeira gravação da Proposta, o critério da parte entra no documento (`parte-0`, na
+    // Proposta e no Arquiteto) para poder ser votado e conferido; segue só para ler.
+    escrever(V.novoCriterio, 'Lê-se em 32 px')
+    fireEvent.click(painel.getByRole('button', { name: V.guardarCriterio }))
+    await waitFor(() =>
+      expect(trabalho()?.proposta?.criterios.map((item) => [item.id, item.origem])).toEqual([
+        ['parte-0', 'parte'],
+        [expect.any(String), 'meu'],
+      ]),
+    )
+    expect(doArquiteto()?.criterios?.map((item) => item.id)[0]).toBe('parte-0')
+    fireEvent.click(botao(V.paineis.entrega))
+    const entrega = within(screen.getByRole('dialog', { name: V.entregaTitulo }))
+    expect(entrega.queryByText('a turma do 7º ano') !== null).toBe(true)
+    expect(entrega.queryByRole('button', { name: C.usarNoJogo }) === null).toBe(true)
+    expect(
+      entrega.queryByRole('button', { name: new RegExp(COPY.inventor.baixarEditavel) }) === null,
+    ).toBe(true)
+    fireEvent.click(botao(COPY.faisca.done))
+    await waitFor(() => expect(onFinish.mock.calls.length).toBe(1))
+  })
+
+  test('na aula com o pedido de teste, a aba Pessoas aparece e o teste liga ao critério da parte', async () => {
+    FAIXA_NA_AULA.liga = true
+    ultimo = null
+    render(
+      <PintaLesson
+        initialAsset={sprite()}
+        presentation={VISIONARIO}
+        lessonBrief={{ ...PROPOSTA, pedirTeste: true }}
+        onChange={(next: PintaAsset) => {
+          ultimo = next
+        }}
+      />,
+    )
+    await esperarCasca()
+    fireEvent.click(botao(P.testar))
+    fireEvent.click(subs().getByRole('button', { name: V.subs.pessoas }))
+    fireEvent.click(botao(V.novoRegistro))
+    escrever(V.entendeu, 'uma guardiã')
+    fireEvent.click(
+      within(screen.getByRole('group', { name: V.bateu })).getByRole('button', {
+        name: V.bate.sim,
+      }),
+    )
+    fireEvent.change(screen.getByLabelText(V.criterioDoTeste), { target: { value: 'parte-0' } })
+    fireEvent.click(botao(V.guardarRegistro))
+    await waitFor(() => expect(trabalho()?.testes?.[0]?.criterio).toBe('parte-0'))
+    expect(doArquiteto()?.criterios?.map((item) => item.id)).toEqual(['parte-0'])
   })
 })
