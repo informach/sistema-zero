@@ -5,7 +5,7 @@ import { M, mil, model, num, pct, readData } from './arquiteto-calculos'
 const same = (a, b) => a.join() === b.join()
 const DATA = games.map((g) => [g.title, g.img, g.words[0], g.skill])
 const vocab = [null, ...games.map((g) => g.words)]
-const styles = `/* Arquiteto · cartões em relevo, números e trilhas */
+export const arquitetoStyles = `/* Arquiteto · cartões em relevo, números e trilhas */
 #surface[data-theme="0"],#trail section[data-theme="0"]{--berry:#255ee9;--ground:#e7efff;--paper:#f6f9ff;--edge:#a1bcf9;--dark:#12419f;--shadow:#89aaf4}
 #surface[data-theme="2"],#trail section[data-theme="2"]{--berry:#7144d4;--ground:#ede9fc;--paper:#fbf9ff;--edge:#c3b3f6;--dark:#47258f;--shadow:#a28ce1}
 #trail{background:#eff3f9;padding:0 max(2.3vw,16px) 18px;gap:12px}
@@ -166,7 +166,7 @@ export function mountArquiteto(element, host, ART, baseStyles, escapeText) {
   root.innerHTML =
     '<style>' +
     baseStyles +
-    styles +
+    arquitetoStyles +
     '</style><div id="surface"><main id="trail" hidden></main><main id="play" hidden></main><dialog id="library"></dialog><div id="notice" role="status" hidden></div></div>'
   const frame = root.getElementById('surface')
   const field = host.screen === 'field'

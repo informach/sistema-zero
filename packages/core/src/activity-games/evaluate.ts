@@ -1,4 +1,4 @@
-import { arquitetoGames, arquitetoScene } from './arquiteto-financas'
+import { arquitetoCollection, arquitetoScene } from './arquiteto-financas'
 import { orientarArquiteto } from './arquiteto-retorno'
 import { evaluateFaiscaAvancado } from './avancado-evaluate'
 import { cenaDecisao } from './cenas-decisoes'
@@ -130,7 +130,11 @@ export function evaluateFaiscaGame(
             ? play.values.flatMap((v, i) => (differs(v, i) ? ['linha-' + i] : []))
             : scene.kind === 'link'
               ? ['bilhete-' + play.values.findIndex(differs)]
-              : []
+              : config.tier
+                ? play.values.flatMap((v, i) =>
+                    solution.accepted.some((row) => row[i] === v) ? [] : ['controle-' + i],
+                  )
+                : []
       return notYet(orientarArquiteto(config, play, solution), summary, marks)
     }
     if (scene.proof) {
@@ -144,7 +148,9 @@ export function evaluateFaiscaGame(
         )
       if (play.reason !== solution.reason)
         return notYet(
-          scene.cue || 'Confira de novo. ' + (arquitetoGames[config.game - 1]?.words[3] ?? scene.h),
+          scene.cue ||
+            'Confira de novo. ' +
+              (arquitetoCollection(config)[config.game - 1]?.words[3] ?? scene.h),
           summary,
           ['justificativa'],
         )
