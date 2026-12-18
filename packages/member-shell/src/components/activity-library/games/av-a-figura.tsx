@@ -382,8 +382,11 @@ export function ColarCriarView({
   const contas = Array.from({ length: create.length }, (_, i) => bloco[i % n] ?? null)
   const grupos = Math.ceil(create.length / n)
   return (
-    <Cena cor="#eef4ff" className="flex flex-col items-center gap-5 px-3 pt-4 pb-5">
-      <div className="flex w-full flex-wrap items-center justify-center gap-x-8 gap-y-4">
+    <Cena
+      cor="#eef4ff"
+      className="@container/colar flex flex-col items-center gap-5 px-3 pt-4 pb-5"
+    >
+      <div className="flex w-full flex-wrap items-center justify-center gap-x-8 gap-y-4 @max-[350px]/colar:[zoom:0.72]">
         <div
           role="group"
           aria-label="O bloco do colar"
