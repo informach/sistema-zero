@@ -141,7 +141,7 @@ export const ARQUITETO_FORMATO = { grava: true }
  * - Passo A (`grava: false`): os leitores entendem; nada grava e a tela do Visionário fica desligada.
  * - Passo B (`grava: true`): os gravadores e a tela do Visionário ligam.
  */
-export const VISIONARIO_FORMATO = { grava: false }
+export const VISIONARIO_FORMATO = { grava: true }
 
 /**
  * A tela da faixa também dentro do bloco de aula (decisão de 17/12/2026: os blocos de aula de todas

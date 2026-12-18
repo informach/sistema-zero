@@ -49,7 +49,7 @@ export function useFaiscaToolHost(band: AgeBand | null | undefined, editorOpen: 
   // `ARQUITETO_FORMATO.grava`. Faixa pelo nome exato, nunca o `creatorBandLayout`.
   const arquiteto = band === 'arquiteto' && ARQUITETO_FORMATO.grava
   // O Visionário (plano "Pinta e Molda do Visionário", 18/12/2026): a mesma régua, com
-  // `VISIONARIO_FORMATO.grava` (passo A desligado: o editor comum com o menu).
+  // `VISIONARIO_FORMATO.grava` (desligado, o passo A: o editor comum com o menu).
   const visionario = band === 'visionario' && VISIONARIO_FORMATO.grava
   const telaPropria = faisca || explorador || construtor || inventor || arquiteto || visionario
   useEffect(() => {

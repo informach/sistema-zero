@@ -28,7 +28,9 @@
   `criterios` até 6 sem repetir, `pedirTeste: true`); o objetivo é o título da parte.
   `lessonBriefIssue` (forma inteira, chaves desconhecidas recusadas), `lessonBriefView`,
   `lessonBriefFromForm`. ⚠️ O members é estrito: sobe com o leitor antes de o Admin gravar.
-- **Interruptor** `VISIONARIO_FORMATO = { grava: false }` (`named-versions.ts`, passo A). Com ele:
+- **Interruptor** `VISIONARIO_FORMATO` (`named-versions.ts`): `{ grava: false }` no passo A (commit
+  9deca8da80) e `{ grava: true }` no passo B (o commit seguinte, só o interruptor e os testes; na
+  produção, primeiro o deploy do passo A). Com ele:
   personagem e cenário vetoriais declaram `PINTA_VISIONARIO_VECTOR_WRITE_FORMAT_VERSION` (5) à
   nuvem, o Pinta grava o carimbo 4 e o envelope 13, o Molda o `formatVersion` 6
   (`moldaWriteFormatFloor` = 6) e `creationEditorBand('visionario')` liga (pede também o Arquiteto
