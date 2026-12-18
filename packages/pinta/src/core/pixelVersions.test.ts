@@ -91,7 +91,7 @@ test('voltar devolve as camadas e a paleta do retrato', () => {
   const blank = { width: 8, height: 8, data: new Uint8Array(64) }
   const duas: PixelSpriteAsset = {
     ...salvo,
-    paletteId: 'pico8',
+    paletteId: 'pastel',
     extraColors: ['#123456'],
     layers: [...salvo.layers, { id: 'l2', name: 'Topo', visible: true }],
     animations: salvo.animations.map((a) => ({
@@ -99,6 +99,7 @@ test('voltar devolve as camadas e a paleta do retrato', () => {
       frames: a.frames.map((cels) => [...cels, { ...blank, data: new Uint8Array(64) }]),
     })),
   }
+  expect(duas.paletteId).not.toBe(asset.paletteId)
   const voltou = restorePixelVersion(duas, 'v1', { now: 20, newId: 'v2' })
   expect(voltou?.layers).toEqual(asset.layers)
   expect(voltou?.paletteId).toBe(asset.paletteId)
