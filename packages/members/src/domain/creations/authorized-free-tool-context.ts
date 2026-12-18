@@ -21,6 +21,7 @@ export class FreeToolAccessUnavailableError extends DomainError {
 
 /** Contexto privado nominal; View/recibo HTTP nunca podem ser passados como capacidade SQL. */
 export class AuthorizedFreeToolContext {
+  #adultScope: FreeToolAccessFacts['adultScope']
   #source: CurrentLearningActorContext
   #request: FreeToolAccessRequest
   #view: FreeToolAccessView
@@ -47,6 +48,7 @@ export class AuthorizedFreeToolContext {
       facts.nextChangeAt === null ? Infinity : Date.parse(facts.nextChangeAt),
     )
     this.#hash = facts.observationHash
+    this.#adultScope = facts.adultScope
     if (
       (facts.mode === 'own_library') !==
       ['read_own', 'export_own', 'remove_own', 'confirm_accepted'].includes(
@@ -135,7 +137,7 @@ export class AuthorizedFreeToolContext {
       (operation === 'reserve' && (this.#view.mode !== 'editor' || !this.#view.canReserve))
     )
       throw new AccessDeniedError('A consulta não autoriza esta operação da ferramenta.')
-    const context = LearningCreationContext.capture(this.#source, this.#clock)
+    const context = LearningCreationContext.capture(this.#source, this.#clock, this.#adultScope)
     context.restrictUntil(new Date(this.#deadline).toISOString())
     return context
   }

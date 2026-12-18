@@ -2,6 +2,7 @@ import type { AccessShadowService } from './application/access-rights/access-sha
 import { CanonicalPintaCausalService } from './application/creations/canonical-pinta-causal.service'
 import { FreeToolAccessService } from './application/creations/free-tool-access.service'
 import { NativeFreeCreationsService } from './application/creations/native-free-creations.service'
+import { familyCommerceAuthority } from './family-commerce-coverage.composition'
 import { createCurrentLearningActorHttpGateway } from './infrastructure/gateways/current-learning-actor-http.gateway'
 import { DrizzleCreationSourceGateReader } from './infrastructure/persistence/drizzle/creation-source-gate'
 import type { Database } from './infrastructure/persistence/drizzle/db'
@@ -27,7 +28,7 @@ export function createNativeFreeCreations(input: {
   }>
 }) {
   const { db, clock, env, shadow } = input,
-    reader = new DrizzleFreeToolAccessReader(db, clock),
+    reader = new DrizzleFreeToolAccessReader(db, clock, familyCommerceAuthority({ env, clock })),
     source = new DrizzleCreationSourceGateReader(db),
     access = new FreeToolAccessService({
       actors: createCurrentLearningActorHttpGateway({

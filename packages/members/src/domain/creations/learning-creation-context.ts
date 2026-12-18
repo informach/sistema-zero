@@ -1,4 +1,5 @@
 import { Sha256Schema } from '@sistemazero/core/contracts'
+import { isCurrentFamilyCommerceProof } from '@sistemazero/core/family-commerce'
 import { isTeamRole } from '@sistemazero/core/identity'
 import {
   AccountSessionLearningStorageContextSchema,
@@ -9,6 +10,7 @@ import type { CurrentLearningActorContext } from '@sistemazero/core/learning-ide
 import { z } from 'zod'
 import { LearningIdentityUnavailableError } from '../learning/learning-identity.errors'
 import { SchoolLearningContext } from '../learning/school-learning-context'
+import type { AdultCommunityScope } from '../ports/family-commerce-authority.port'
 
 /** Contexto privado nominal. O corpo HTTP não consegue reconstruir uma fonte Auth capturada. */
 export class LearningCreationContext {
@@ -20,6 +22,7 @@ export class LearningCreationContext {
   #restrictions: (() => number)[] = []
   #priorAdmission = false
   #canonicalSource = false
+  #adultScope?: AdultCommunityScope
   private constructor(
     source: CurrentLearningActorContext | SchoolLearningContext,
     clock: () => Date,
@@ -32,9 +35,30 @@ export class LearningCreationContext {
     Sha256Schema.parse(source.frameHash)
     this.assertCurrent()
   }
-  static capture(source: CurrentLearningActorContext, clock: () => Date) {
+  static capture(
+    source: CurrentLearningActorContext,
+    clock: () => Date,
+    scope?: AdultCommunityScope,
+  ) {
     if (source instanceof SchoolLearningContext) throw new LearningIdentityUnavailableError()
-    return new LearningCreationContext(source, clock)
+    const context = new LearningCreationContext(source, clock)
+    if (scope) {
+      const now = new Date(context.assertCurrent())
+      if (
+        source.kind !== 'adult_account' ||
+        scope.op !== 'adult_community_scope' ||
+        scope.accountId !== source.identity.accountId ||
+        !isCurrentFamilyCommerceProof(scope, now, now)
+      )
+        throw new LearningIdentityUnavailableError()
+      context.restrictUntil(scope.validUntil)
+      context.#adultScope = { ...scope, familyIds: [...scope.familyIds] }
+    }
+    return context
+  }
+  get adultFamilyIds(): readonly string[] {
+    this.assertCurrent()
+    return this.#adultScope?.familyIds.slice() ?? []
   }
   static captureSchool(source: SchoolLearningContext, clock: () => Date) {
     if (!(source instanceof SchoolLearningContext)) throw new LearningIdentityUnavailableError()

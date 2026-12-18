@@ -2437,7 +2437,11 @@ export async function createApplication(env: Env): Promise<Application> {
             internalToken: env.AUTH_INTERNAL_TOKEN,
             clock,
           }),
-          reader: new DrizzleFreeToolAccessReader(db, clock),
+          reader: new DrizzleFreeToolAccessReader(
+            db,
+            clock,
+            familyCommerceAuthority({ env, clock }),
+          ),
           subjects: new DrizzleFreeToolAccessReader(db, clock),
           shadow: accessRights.shadow,
           clock,
