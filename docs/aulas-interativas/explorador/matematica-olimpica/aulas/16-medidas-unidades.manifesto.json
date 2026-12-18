@@ -13,40 +13,100 @@
       "plannedVideo": "Título: Um exemplo para conferir\n\nFala integral e direção visual no roteiro 16-medidas-unidades.roteiro.md, Parte 2."
     },
     {
-      "key": "verificacao",
+      "key": "faca-voce",
       "content": {
-        "kind": "quiz",
-        "passingScore": 100,
-        "questions": [
-          {
-            "id": "q1",
-            "prompt": "Uma caixa suporta 6 kg. Já contém 5650 g. Quantos gramas ainda pode receber?",
-            "choices": [
-              {
-                "id": "a",
-                "label": "351.0"
-              },
-              {
-                "id": "b",
-                "label": "352.0"
-              },
-              {
-                "id": "c",
-                "label": "353.0"
-              },
-              {
-                "id": "d",
-                "label": "354.0"
-              },
-              {
-                "id": "e",
-                "label": "350.0"
+        "kind": "interactive",
+        "title": "Faça você",
+        "instructions": "Agora é a sua vez: faça como no vídeo e depois um caso novo.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "No vídeo: a caixa aguenta 6 kg e já tem 5650 g. O limite é 6000 g: sobram 350 g.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "A caixa aguenta 6 kg e já tem 5650 g. Primeiro: 6 kg são quantos gramas?",
+                "hints": [
+                  "Um quilo são mil gramas.",
+                  "Ponha pesos até o ponteiro chegar na linha vermelha.",
+                  "Some só os pesos que você pôs."
+                ],
+                "config": {
+                  "mechanic": "aula_exp_unidade",
+                  "momento": 1,
+                  "kg": 6,
+                  "ja": 5650,
+                  "escala": 5000,
+                  "cartasKg": [60, 600, 6000],
+                  "pesos": [100, 50],
+                  "cartas": [350, 450, 650]
+                },
+                "solution": {
+                  "mechanic": "aula_exp_unidade",
+                  "gramas": 6000,
+                  "falta": 350,
+                  "whys": [
+                    {
+                      "value": 650,
+                      "text": "650 vem do saco que já estava lá. Some só os pesos que você pôs."
+                    },
+                    {
+                      "value": 450,
+                      "text": "Some de novo os pesos que você pôs."
+                    }
+                  ],
+                  "explanation": "Isso! 6000 menos 5650: a caixa ainda recebe 350 g."
+                }
               }
-            ],
-            "correctChoiceIds": ["e"],
-            "explanation": "O limite é 6000 g; subtraindo a massa presente, sobram 350 g."
-          }
-        ]
+            },
+            {
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "No vídeo: 6 kg viraram 6000 g. Depois, 6000 menos o que já estava na caixa.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Agora a caixa aguenta 2 kg e já tem 1700 g. 2 kg são quantos gramas?",
+                "hints": [
+                  "Primeiro troque os quilos por gramas.",
+                  "Depois ponha pesos até a linha.",
+                  "Some só os pesos que você pôs."
+                ],
+                "config": {
+                  "mechanic": "aula_exp_unidade",
+                  "momento": 2,
+                  "kg": 2,
+                  "ja": 1700,
+                  "escala": 1000,
+                  "cartasKg": [20, 200, 2000],
+                  "pesos": [100, 50],
+                  "cartas": [300, 700, 1700]
+                },
+                "solution": {
+                  "mechanic": "aula_exp_unidade",
+                  "gramas": 2000,
+                  "falta": 300,
+                  "whys": [
+                    {
+                      "value": 1700,
+                      "text": "1700 já estava na caixa. Some só os pesos que você pôs."
+                    },
+                    {
+                      "value": 700,
+                      "text": "700 vem do saco que já estava lá. Some só os pesos que você pôs."
+                    }
+                  ],
+                  "explanation": "Isso! 2000 menos 1700: cabem mais 300 g."
+                }
+              }
+            }
+          ]
+        }
       }
     }
   ],
@@ -80,18 +140,19 @@
       }
     },
     {
-      "key": "revisao",
-      "title": "Uma resposta para conferir",
-      "objective": "Aplicar a ideia num caso novo.",
-      "intent": "explanation",
-      "blockKeys": ["verificacao"],
+      "key": "faca-voce",
+      "title": "Faça você",
+      "objective": "Aplicar e justificar a relação apresentada no complemento.",
+      "intent": "application",
+      "blockKeys": ["faca-voce"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
       "completion": {
         "version": 1,
-        "blockIds": []
+        "blockIds": ["faca-voce"]
       }
     }
-  ]
+  ],
+  "retireBlockKeys": ["verificacao"]
 }

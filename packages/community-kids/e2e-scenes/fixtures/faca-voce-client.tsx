@@ -1,3 +1,4 @@
+import { AULAS_EXPLORADOR } from '@sistemazero/core/activity-games/aulas-explorador'
 import { AULAS_FAISCA, MOMENTOS_FAISCA } from '@sistemazero/core/activity-games/aulas-faisca'
 import {
   type InteractiveBlock,
@@ -15,11 +16,14 @@ import { useState } from 'react'
 import { createRoot } from 'react-dom/client'
 
 /**
- * O "Faça você" de uma aula da Faísca (`?aula=1…12`), com o player e o CSS reais do Kids e a
- * conferência do core no lugar do servidor. Sem login, backend nem dados de alunos.
+ * O "Faça você" de uma aula do curso de matemática, com o player e o CSS reais do Kids e a
+ * conferência do core no lugar do servidor. Sem login, backend nem dados de alunos. Faísca:
+ * `?aula=1…12`; Explorador: `?curso=explorador&aula=1…18`.
  */
-const aula = Number(new URLSearchParams(location.search).get('aula') ?? '1')
-const momentos = AULAS_FAISCA[aula]
+const params = new URLSearchParams(location.search)
+const aula = Number(params.get('aula') ?? '1')
+const faixa = params.get('curso') === 'explorador' ? 'explorador' : 'faisca'
+const momentos = (faixa === 'explorador' ? AULAS_EXPLORADOR : AULAS_FAISCA)[aula]
 if (!momentos) throw new Error(`Aula ${aula} sem "Faça você"`)
 const content: InteractiveBlock = {
   kind: 'interactive',
@@ -52,7 +56,7 @@ function FacaVoceFixture() {
   const [results, setResults] = useState<Record<string, LearningResult>>({})
   const [outcome, setOutcome] = useState('Aguardando')
   return (
-    <main data-sz-faixa="faisca" className="sz-lesson-sections mx-auto max-w-5xl p-4">
+    <main data-sz-faixa={faixa} className="sz-lesson-sections mx-auto max-w-5xl p-4">
       <LessonPreviewProvider
         value={{
           answers,

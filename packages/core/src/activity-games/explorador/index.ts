@@ -17,9 +17,13 @@ import { V2_CONFIGS, V2_LOGICA, V2_MECHANICS, V2_PLAYS, V2_SOLUTIONS } from './v
 import { V3_CONFIGS, V3_LOGICA, V3_MECHANICS, V3_PLAYS, V3_SOLUTIONS } from './v3'
 import { V4_CONFIGS, V4_LOGICA, V4_MECHANICS, V4_PLAYS, V4_SOLUTIONS } from './v4'
 import { V5_CONFIGS, V5_LOGICA, V5_MECHANICS, V5_PLAYS, V5_SOLUTIONS } from './v5'
+import { X1_CONFIGS, X1_LOGICA, X1_MECHANICS, X1_PLAYS, X1_SOLUTIONS } from './x1'
+import { X2_CONFIGS, X2_LOGICA, X2_MECHANICS, X2_PLAYS, X2_SOLUTIONS } from './x2'
+import { X3_CONFIGS, X3_LOGICA, X3_MECHANICS, X3_PLAYS, X3_SOLUTIONS } from './x3'
+import { X4_CONFIGS, X4_LOGICA, X4_MECHANICS, X4_PLAYS, X4_SOLUTIONS } from './x4'
 
 /**
- * As mecânicas do Explorador (Básico `m1…m5`, Intermediário `i1…i5`, Avançado `v1…v5`) e as experiências das aulas da Faísca (`a1…a3`), juntas. `../schemas` espalha estas listas nas uniões do motor;
+ * As mecânicas do Explorador (Básico `m1…m5`, Intermediário `i1…i5`, Avançado `v1…v5`) as experiências das aulas da Faísca (`a1…a3`) e as das aulas do Explorador (`x1…x4`), juntas. `../schemas` espalha estas listas nas uniões do motor;
  * `../evaluate`, `../decides` e as funções de estado chamam a lógica por nome.
  */
 export const EXPLORADOR_MECHANICS = [
@@ -41,6 +45,10 @@ export const EXPLORADOR_MECHANICS = [
   ...A1_MECHANICS,
   ...A2_MECHANICS,
   ...A3_MECHANICS,
+  ...X1_MECHANICS,
+  ...X2_MECHANICS,
+  ...X3_MECHANICS,
+  ...X4_MECHANICS,
 ] as const
 export type ExploradorMechanic = (typeof EXPLORADOR_MECHANICS)[number]
 
@@ -63,6 +71,10 @@ export const EXPLORADOR_CONFIGS = [
   ...A1_CONFIGS,
   ...A2_CONFIGS,
   ...A3_CONFIGS,
+  ...X1_CONFIGS,
+  ...X2_CONFIGS,
+  ...X3_CONFIGS,
+  ...X4_CONFIGS,
 ] as const
 export const EXPLORADOR_PLAYS = [
   ...M1_PLAYS,
@@ -83,6 +95,10 @@ export const EXPLORADOR_PLAYS = [
   ...A1_PLAYS,
   ...A2_PLAYS,
   ...A3_PLAYS,
+  ...X1_PLAYS,
+  ...X2_PLAYS,
+  ...X3_PLAYS,
+  ...X4_PLAYS,
 ] as const
 export const EXPLORADOR_SOLUTIONS = [
   ...M1_SOLUTIONS,
@@ -103,6 +119,10 @@ export const EXPLORADOR_SOLUTIONS = [
   ...A1_SOLUTIONS,
   ...A2_SOLUTIONS,
   ...A3_SOLUTIONS,
+  ...X1_SOLUTIONS,
+  ...X2_SOLUTIONS,
+  ...X3_SOLUTIONS,
+  ...X4_SOLUTIONS,
 ] as const
 
 /** A lógica de cada mecânica, pelo nome (tipada larga: quem chama já separou a mecânica). */
@@ -127,6 +147,10 @@ export const EXPLORADOR_LOGICA: Readonly<
   ...A1_LOGICA,
   ...A2_LOGICA,
   ...A3_LOGICA,
+  ...X1_LOGICA,
+  ...X2_LOGICA,
+  ...X3_LOGICA,
+  ...X4_LOGICA,
 }
 
 export function isExploradorMechanic(mechanic: string): mechanic is ExploradorMechanic {
@@ -150,5 +174,10 @@ export { defineExplorador, type ExploradorLogica } from './base'
 
 /** As mecânicas das experiências das aulas da Faísca (`a1…a3`): mostram bolinhas, não algarismos. */
 export function isAulaFaiscaMechanic(mechanic: string): boolean {
-  return mechanic.startsWith('aula_')
+  return mechanic.startsWith('aula_') && !isAulaExploradorMechanic(mechanic)
+}
+
+/** As mecânicas das experiências das aulas do Explorador (`x1…x4`): algarismos, como na biblioteca. */
+export function isAulaExploradorMechanic(mechanic: string): boolean {
+  return mechanic.startsWith('aula_exp_')
 }

@@ -8,6 +8,7 @@ import { toLearnerActivityContent } from '../../../packages/core/src/activity-li
 import { materializeActivityManifestContent } from '../../../packages/core/src/activity-manifests/conversion'
 import { parseActivityManifestJson } from '../../../packages/core/src/activity-manifests/schemas'
 import { isLearningManifest } from '../../../packages/core/src/learning'
+import { comFacaVoceExplorador } from '../../aulas-interativas/matematica-olimpica/producao/faca-voce-explorador'
 import { comFacaVoce } from '../../aulas-interativas/matematica-olimpica/producao/faca-voce-faisca'
 
 const root = resolve(import.meta.dir, '../../..')
@@ -203,5 +204,23 @@ test('faísca: cada aula tem o "Faça você" do catálogo e nenhuma pergunta de 
       manifesto.blocks.some((b: { content?: { kind?: string } }) => b.content?.kind === 'quiz'),
     ).toBe(false)
     expect(manifesto.sections.at(-1).key).toBe('faca-voce')
+  }
+})
+
+test('explorador: cada aula tem o "Faça você" do catálogo, no lugar certo, e nenhuma pergunta de múltipla escolha', () => {
+  const dir = resolve(root, 'docs/aulas-interativas/explorador/matematica-olimpica/aulas')
+  const nomes = readdirSync(dir).filter((nome) => nome.endsWith('.manifesto.json'))
+  expect(nomes).toHaveLength(18)
+  for (const nome of nomes) {
+    const numero = Number(nome.slice(0, 2))
+    const manifesto = read(resolve(dir, nome))
+    expect(comFacaVoceExplorador(manifesto, numero)).toEqual(manifesto)
+    expect(
+      manifesto.blocks.some((b: { content?: { kind?: string } }) => b.content?.kind === 'quiz'),
+    ).toBe(false)
+    const chaves = manifesto.sections.map((s: { key: string }) => s.key)
+    // Aulas 1–13: antes do vídeo 7 (o erro comum, que fecha a aula). Aulas 14–18: depois do vídeo 2.
+    if (numero <= 13) expect(chaves.slice(-2)).toEqual(['faca-voce', 'conferir'])
+    else expect(chaves).toEqual(['ideia', 'aplicar', 'faca-voce'])
   }
 })

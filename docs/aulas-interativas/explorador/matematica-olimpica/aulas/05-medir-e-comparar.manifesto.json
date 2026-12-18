@@ -29,45 +29,96 @@
       "plannedVideo": "Título: Qual medida usar?\n\nFala integral e direção visual no roteiro 05-medir-e-comparar.roteiro.md, Parte 6."
     },
     {
-      "key": "video-5-conferir",
-      "plannedVideo": "Título: Uma escolha sua\n\nFala integral e direção visual no roteiro 05-medir-e-comparar.roteiro.md, Parte 7."
+      "key": "faca-voce",
+      "content": {
+        "kind": "interactive",
+        "title": "Faça você",
+        "instructions": "Agora é a sua vez: faça como no vídeo e depois um caso novo.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "No vídeo: a fita começa no 5 e termina no 8. 8 menos 5 é igual a 3 cm.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "A fita está em cima da régua. Quanto mede a fita?",
+                "hints": [
+                  "Conte os espaços de 1 cm entre o começo e o fim da fita.",
+                  "Olhe onde a fita começa. Ela não começa no zero."
+                ],
+                "config": {
+                  "mechanic": "aula_exp_regua",
+                  "momento": 1,
+                  "regua": 10,
+                  "inicio": 5,
+                  "fim": 8,
+                  "cartas": [3, 5, 8]
+                },
+                "solution": {
+                  "mechanic": "aula_exp_regua",
+                  "resposta": 3,
+                  "whys": [
+                    {
+                      "value": 8,
+                      "text": "8 é onde ela termina. Ela começou no 5."
+                    },
+                    {
+                      "value": 5,
+                      "text": "5 é onde ela começa."
+                    }
+                  ],
+                  "explanation": "Do zero, a ponta chega no 3. A fita mede 3 cm."
+                }
+              }
+            },
+            {
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "No vídeo: use a mesma unidade e observe a diferença entre início e fim.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "A fita de cima tem 4 m. Toque em cada metro para trocar por 100 centímetros.",
+                "hints": [
+                  "Toque em cada metro para trocar por 100 cm.",
+                  "Depois olhe o pedaço que sobra na fita de baixo."
+                ],
+                "config": {
+                  "mechanic": "aula_exp_regua",
+                  "momento": 2,
+                  "metros": 4,
+                  "centimetros": 435,
+                  "cartas": [31, 35, 431]
+                },
+                "solution": {
+                  "mechanic": "aula_exp_regua",
+                  "resposta": 35,
+                  "whys": [
+                    {
+                      "value": 431,
+                      "text": "Não dá para tirar 4 de 435: o 4 é metro, o 435 é centímetro."
+                    },
+                    {
+                      "value": 31,
+                      "text": "Olhe o pedaço que sobra: de 400 até 435."
+                    }
+                  ],
+                  "explanation": "De 400 até 435: a diferença é 35 cm."
+                }
+              }
+            }
+          ]
+        }
+      }
     },
     {
-      "key": "verificacao",
-      "content": {
-        "kind": "quiz",
-        "passingScore": 100,
-        "questions": [
-          {
-            "id": "q1",
-            "prompt": "Uma fita mede 4 metros e outra mede 435 centímetros. Qual é a diferença, em centímetros?",
-            "choices": [
-              {
-                "id": "a",
-                "label": "35.0"
-              },
-              {
-                "id": "b",
-                "label": "36.0"
-              },
-              {
-                "id": "c",
-                "label": "37.0"
-              },
-              {
-                "id": "d",
-                "label": "38.0"
-              },
-              {
-                "id": "e",
-                "label": "39.0"
-              }
-            ],
-            "correctChoiceIds": ["a"],
-            "explanation": "4 m=400 cm; a diferença é 35 cm."
-          }
-        ]
-      }
+      "key": "video-5-conferir",
+      "plannedVideo": "Título: Uma escolha sua\n\nFala integral e direção visual no roteiro 05-medir-e-comparar.roteiro.md, Parte 7."
     }
   ],
   "sections": [
@@ -156,6 +207,20 @@
       }
     },
     {
+      "key": "faca-voce",
+      "title": "Faça você",
+      "objective": "Explicar e aplicar o que uma medida realmente conta, conferindo condições e resultado.",
+      "intent": "application",
+      "blockKeys": ["faca-voce"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["faca-voce"]
+      }
+    },
+    {
       "key": "conferir",
       "title": "Uma escolha sua",
       "objective": "Explicar e aplicar o que uma medida realmente conta, conferindo condições e resultado.",
@@ -168,20 +233,7 @@
         "version": 1,
         "blockIds": ["video-5-conferir"]
       }
-    },
-    {
-      "key": "revisao",
-      "title": "Uma resposta para conferir",
-      "objective": "Aplicar a ideia num caso novo.",
-      "intent": "explanation",
-      "blockKeys": ["verificacao"],
-      "workspaceKey": null,
-      "externalTool": null,
-      "pendingMedia": [],
-      "completion": {
-        "version": 1,
-        "blockIds": []
-      }
     }
-  ]
+  ],
+  "retireBlockKeys": ["verificacao"]
 }
