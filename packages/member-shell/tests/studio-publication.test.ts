@@ -40,6 +40,7 @@ test('a projeção de publicação recusa o marcador regional antes de retirar d
 
 function fixture(
   options: {
+    withArt?: boolean
     compiled?: boolean
     entitled?: boolean
     level?: string
@@ -97,6 +98,21 @@ function fixture(
   })
   const project = {
     ...createBlankProjectSnapshot('publication-fixture', 'Ilha'),
+    ...(options.withArt
+      ? {
+          assets: [
+            {
+              id: 'nave',
+              name: 'nave',
+              kind: 'image',
+              source: 'upload',
+              width: 20,
+              height: 40,
+              dataUrl: 'data:image/png;base64,YXJ0ZQ==',
+            },
+          ],
+        }
+      : {}),
     kind: 'pro',
     mode: 'code',
     tree: { 'index.html': { kind: 'file', content: '<main>Olá</main>' } },
@@ -110,6 +126,7 @@ function fixture(
   }
   const owner = crypto.randomUUID(),
     requestId = crypto.randomUUID()
+  let viewer = owner
   let state: StudioProPublication | null = null,
     source = '',
     visible = true,
@@ -211,7 +228,7 @@ function fixture(
   const routes = createStudioRoutes({
     media: {
       requireUploadSession: async () => ({
-        id: owner,
+        id: viewer,
         role: options.role ?? 'student',
         activeProfile: { accountId: owner },
       }),
@@ -265,6 +282,9 @@ function fixture(
   }
   return {
     routes,
+    changeViewer: () => {
+      viewer = crypto.randomUUID()
+    },
     publish,
     builds: () => builds,
     hubCalls: () => hubCalls,
@@ -671,4 +691,26 @@ describe('fala gravada pela criança (proteção do menor, 07/12/2026)', () => {
     })
     expect((await play(JSON.stringify(withSounds(sound('musica'))))).status).toBe(200)
   })
+})
+
+test('jogar e criar versão própria preservam a arte. Outro perfil da mesma conta recebe formas sem o compilado', async () => {
+  const f = fixture({ withArt: true })
+  const publication = await f.publish()
+  expect(publication.status).toBe(200)
+  const { publicationId: id } = await publication.json()
+  const read = (query: string) =>
+    f.routes.studioPlay.GET(new Request(`https://kids.test/api/studio/play/${id}${query}`), {
+      params: Promise.resolve({ id }),
+    })
+  const art = 'data:image/png;base64,YXJ0ZQ=='
+  expect(await (await read('?remix=1')).text()).toContain(art)
+  f.changeViewer()
+  const other = await read('?remix=1')
+  expect(other.status).toBe(200)
+  expect(other.headers.get('X-Studio-Remix')).toBe('substituted')
+  expect(other.headers.has('X-Studio-Pro-Url')).toBe(false)
+  expect(await other.text()).not.toContain(art)
+  expect(await (await read('')).text()).toContain(art)
+  f.hide()
+  expect((await read('?remix=1')).status).toBe(404)
 })

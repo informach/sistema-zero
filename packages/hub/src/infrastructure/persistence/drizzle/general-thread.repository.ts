@@ -27,6 +27,7 @@ import { COMMENT_HIDDEN_BY_MOVE } from '../../../domain/thread/thread'
 import { deleteOwnCommentInTransaction } from './comment-author-delete'
 import { assertCommunityAgreementOn } from './community-agreements.repository'
 import { lockContentThread } from './content-lock'
+import { threadListScope } from './creator-game-scope'
 import type { Database } from './db'
 import { linkGeneralAttachments } from './general-attachment-binding'
 import { assertGeneralParticipation } from './general-participation'
@@ -463,8 +464,7 @@ export class DrizzleGeneralThreadRepository extends DrizzleThreadRepository {
       // Filtro do desafio mensal (prateleira do Mural) e os do mural da instituição (lote 17: o ano,
       // "Os meus" e, na clínica, só quem participa agora). Tudo entra no mesmo `and`.
       const filters: SQL[] = []
-      if (opts.publishedKidsBand)
-        filters.push(eq(threads.publishedKidsBand, opts.publishedKidsBand))
+      const scopeFilter = threadListScope(channelId, opts)
       if (opts.challengeKey) filters.push(eq(threads.challengeKey, opts.challengeKey))
       if (opts.grade) filters.push(eq(threads.authorGrade, opts.grade))
       if (opts.authorId)
@@ -487,7 +487,7 @@ export class DrizzleGeneralThreadRepository extends DrizzleThreadRepository {
         const [row] = await scope.tx
           .select({ n: count() })
           .from(threads)
-          .where(and(eq(threads.channelId, channelId), vis, challenge))
+          .where(and(scopeFilter, vis, challenge))
         total = Number(row?.n ?? 0)
       }
       const withTotal = <T extends object>(page: T) =>
@@ -499,7 +499,7 @@ export class DrizzleGeneralThreadRepository extends DrizzleThreadRepository {
         // chave é total e o cursor nunca pula nem repete um item entre páginas.
         // ⚠️ Parâmetros do `sql` cru com CAST explícito e o timestamp em ISO: bindar um
         // `Date` cru num `sql` já quebrou só no container de produção (ver o CLAUDE.md).
-        const where: SQL[] = [eq(threads.channelId, channelId), vis]
+        const where: SQL[] = [scopeFilter, vis]
         if (challenge) where.push(challenge)
         const c = opts.cursor
         if (c) {
@@ -537,13 +537,11 @@ export class DrizzleGeneralThreadRepository extends DrizzleThreadRepository {
           ? await scope.tx
               .select()
               .from(threads)
-              .where(
-                and(eq(threads.channelId, channelId), eq(threads.isPinned, true), vis, challenge),
-              )
+              .where(and(scopeFilter, eq(threads.isPinned, true), vis, challenge))
               .orderBy(desc(threads.lastActivityAt), desc(threads.id))
           : []
 
-      const where: SQL[] = [eq(threads.channelId, channelId), eq(threads.isPinned, false), vis]
+      const where: SQL[] = [scopeFilter, eq(threads.isPinned, false), vis]
       if (challenge) where.push(challenge)
       if (opts.cursor) {
         // Row comparison: (last_activity_at, id) < (cursor) → próxima página (desc).

@@ -2,6 +2,7 @@
 
 import type { AgeBand } from '@sistemazero/core/age-bands'
 import type { UploadedAttachment } from '@sistemazero/member-shell/components/attachment-uploader'
+import type { MuralOrigin } from '@sistemazero/member-shell/components/mural-origin'
 import { type ReactNode, useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { toast } from 'sonner'
 import { KidsAccessUnavailable } from '@/components/kids/kids-access-unavailable'
@@ -140,6 +141,7 @@ export function KidsSpaceViewClient({
   const [replyBody, setReplyBody] = useState('')
   const [replyAttachments, setReplyAttachments] = useState<UploadedAttachment[]>([])
 
+  const [origin, setOrigin] = useState<MuralOrigin>('all')
   const [sort, setSort] = useState<MuralSort>(turma ? 'turma' : 'activity') // filtros do Mural
   // A lista de tópicos: cada recarga (canal, filtro) é uma VEZ nova (ver `useThreadPages`).
   const audienceChanged = useCallback(() => {
@@ -154,7 +156,13 @@ export function KidsSpaceViewClient({
     setReloadNonce((value) => value + 1)
   }, [])
   const primeiroComentario = construtor && isWall // o cartão do Construtor traz o 1º comentário
-  const threadPages = useThreadPages(channel?.id ?? null, sort, audienceChanged, primeiroComentario)
+  const threadPages = useThreadPages(
+    channel?.id ?? null,
+    sort,
+    audienceChanged,
+    primeiroComentario,
+    origin,
+  )
   const { threads, restart: restartThreads, isTurn, showFirstPage, firstPageQuery } = threadPages
   const [commentsCursor, setCommentsCursor] = useState<string | null>(null)
   const [commentsHasMore, setCommentsHasMore] = useState(false)
@@ -207,9 +215,8 @@ export function KidsSpaceViewClient({
     [remixTier, canRemix],
   )
 
-  // Remix ("Fazer a minha versão"): baixa o snapshot PÚBLICO do jogo e o importa
-  // como projeto NOVO no namespace do PERFIL (mesma lista do /estudio). Client-side
-  // de ponta a ponta — o snapshot é imutável, o remix nunca toca o post original.
+  // Remix ("Fazer a minha versão"): importa a versão preparada para o perfil atual
+  // como novo projeto no Estúdio, sem alterar a publicação de origem.
   const handleRemix = useKidsStudioRemix({ viewerId, slug, remixTier, canRemix })
 
   // biome-ignore lint/correctness/useExhaustiveDependencies: `reloadNonce` é só o gatilho do retry — bump força a re-carga sem ser lido no corpo.
@@ -305,7 +312,7 @@ export function KidsSpaceViewClient({
       if (!isWall || !challengeKey) return
       try {
         const page = await apiGet<HubPage<HubThreadView>>(
-          `/api/hub/channels/${enc(channelId)}/threads?challenge=${enc(challengeKey)}`,
+          `/api/hub/channels/${enc(channelId)}/threads?challenge=${enc(challengeKey)}${origin === 'all' ? '' : `&origin=${origin}`}`,
         )
         if (isCurrent && !isCurrent()) return
         if (page.audienceBand !== space?.audienceBand) {
@@ -318,7 +325,7 @@ export function KidsSpaceViewClient({
         setChallengeThreads([])
       }
     },
-    [isWall, challengeKey, space?.audienceBand, audienceChanged],
+    [isWall, challengeKey, origin, space?.audienceBand, audienceChanged],
   )
 
   useEffect(() => {
@@ -599,7 +606,15 @@ export function KidsSpaceViewClient({
       challengeThreads,
       challenge,
       sort,
-      onSortChange: setSort,
+      origin,
+      onOriginChange: (next) => {
+        if (next === 'team' && sort === 'turma') setSort('activity')
+        setOrigin(next)
+      },
+      onSortChange: (next) => {
+        if (next === 'turma') setOrigin('all')
+        setSort(next)
+      },
       turma,
       onOpenThread: openThread,
       threadsHasMore: threadPages.hasMore,

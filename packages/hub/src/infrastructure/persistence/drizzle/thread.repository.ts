@@ -60,6 +60,7 @@ import {
 import { COMMENT_HIDDEN_BY_MOVE, type Comment, type Thread } from '../../../domain/thread/thread'
 import { lockContentThread, lockStudioAccount } from './content-lock'
 import { transitionCommentInTransaction, transitionThreadInTransaction } from './content-transition'
+import { publicTeamGame, threadListScope } from './creator-game-scope'
 import type { Database } from './db'
 import { readFamilyShowcase } from './family-showcase.reader'
 import { projectGeneralSubjects, recordPublicationGeneralSubject } from './general-subject-context'
@@ -756,10 +757,13 @@ export class DrizzleThreadRepository implements ThreadRepository {
     const audienceScope =
       audience === undefined
         ? undefined
-        : sql`exists (
+        : or(
+            publicTeamGame,
+            sql`exists (
       select 1 from hub.channels c join hub.spaces s on s.id = c.space_id
       where c.id = ${threads.channelId} and s.audience = ${audience}
-    )`
+    )`,
+          )
     if (countHit) {
       // Hit FUNDIDO no resolve (1 round-trip): o RETURNING responde o "visível?"
       // (+ o 1º nome do autor p/ a página pública) e o UPDATE conta a jogada. NÃO
@@ -1391,7 +1395,7 @@ export class DrizzleThreadRepository implements ThreadRepository {
     // Filtro do desafio mensal (prateleira do Mural) e os do mural da instituição (lote 17: o ano,
     // "Os meus" e, na clínica, só quem participa agora). Tudo entra no mesmo `and`.
     const filters: SQL[] = []
-    if (opts.publishedKidsBand) filters.push(eq(threads.publishedKidsBand, opts.publishedKidsBand))
+    const scopeFilter = threadListScope(channelId, opts)
     if (opts.challengeKey) filters.push(eq(threads.challengeKey, opts.challengeKey))
     if (opts.grade) filters.push(eq(threads.authorGrade, opts.grade))
     if (opts.authorId) filters.push(eq(threads.authorId, opts.authorId))
@@ -1409,7 +1413,7 @@ export class DrizzleThreadRepository implements ThreadRepository {
       ? await this.db
           .select({ n: count() })
           .from(threads)
-          .where(and(eq(threads.channelId, channelId), vis, challenge))
+          .where(and(scopeFilter, vis, challenge))
           .then(([row]) => Number(row?.n ?? 0))
       : undefined
     const withTotal = <T extends object>(page: T) =>
@@ -1421,7 +1425,7 @@ export class DrizzleThreadRepository implements ThreadRepository {
       // chave é total e o cursor nunca pula nem repete um item entre páginas.
       // ⚠️ Parâmetros do `sql` cru com CAST explícito e o timestamp em ISO: bindar um
       // `Date` cru num `sql` já quebrou só no container de produção (ver o CLAUDE.md).
-      const where: SQL[] = [eq(threads.channelId, channelId), vis as SQL]
+      const where: SQL[] = [scopeFilter, vis as SQL]
       if (challenge) where.push(challenge)
       const c = opts.cursor
       if (c) {
@@ -1454,13 +1458,11 @@ export class DrizzleThreadRepository implements ThreadRepository {
         ? await this.db
             .select()
             .from(threads)
-            .where(
-              and(eq(threads.channelId, channelId), eq(threads.isPinned, true), vis, challenge),
-            )
+            .where(and(scopeFilter, eq(threads.isPinned, true), vis, challenge))
             .orderBy(desc(threads.lastActivityAt), desc(threads.id))
         : []
 
-    const where: SQL[] = [eq(threads.channelId, channelId), eq(threads.isPinned, false), vis as SQL]
+    const where: SQL[] = [scopeFilter, eq(threads.isPinned, false), vis as SQL]
     if (challenge) where.push(challenge)
     if (opts.cursor) {
       // Row comparison: (last_activity_at, id) < (cursor) → próxima página (desc).

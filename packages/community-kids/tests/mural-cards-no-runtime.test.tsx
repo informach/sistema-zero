@@ -145,3 +145,11 @@ test('o card do jogo atualizado mostra o selo "Atualizado" com a data; o novo n�
   expect(updated?.textContent).toContain('Atualizado em 02/07/2026')
   expect(fresh?.textContent).not.toContain('Atualizado')
 })
+
+test('o cartão oficial de outra faixa oferece o jogo sem a conversa', () => {
+  const item = { ...thread(3), isTeamGame: true as const, gameOnly: true as const }
+  const view = render(<ShowcaseCard viewerId="viewer" thread={item} onOpen={() => {}} />)
+  expect(view.getByText('Equipe Sistema Zero')).toBeTruthy()
+  expect(view.queryByText('Comentários:')).toBeNull()
+  expect(view.container.querySelector('a')?.getAttribute('href')).toBe(`/jogar/${item.playId}`)
+})

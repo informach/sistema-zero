@@ -69,7 +69,13 @@ async function lerRemix() {
 export default async function AdultShowcasePage({
   searchParams,
 }: {
-  searchParams: Promise<{ desafio?: string; ordem?: string; aba?: string; pessoa?: string }>
+  searchParams: Promise<{
+    autoria?: string
+    desafio?: string
+    ordem?: string
+    aba?: string
+    pessoa?: string
+  }>
 }) {
   const query = await searchParams
   const audience = readMuralAudience(query.aba)
@@ -101,6 +107,7 @@ export default async function AdultShowcasePage({
     <>
       {header}
       <MuralDosAdultos
+        origin={query.autoria === 'team' || query.autoria === 'community' ? query.autoria : 'all'}
         viewerId={session?.id ?? ''}
         sort={query.ordem === 'plays' ? 'plays' : 'recent'}
         challenge={challenge ? { key: challenge.key, title: challenge.title } : null}

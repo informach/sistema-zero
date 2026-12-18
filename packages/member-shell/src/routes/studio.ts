@@ -107,7 +107,10 @@ import {
   createStudioPublicationCover,
   retireStudioPublicationCover,
 } from '../server/studio-publication-cover'
-import { recordStudioPublicationOwner } from '../server/studio-publication-ownership'
+import {
+  readStudioPublicationOwner,
+  recordStudioPublicationOwner,
+} from '../server/studio-publication-ownership'
 import {
   createStudioPublicationSnapshot,
   isRetiredStudioPublicationSnapshot,
@@ -1730,7 +1733,12 @@ export function createStudioRoutes(deps: {
       if (!UUID_RE.test(id))
         return NextResponse.json({ error: { code: 'NOT_FOUND' } }, { status: 404 })
       const ip = req.headers.get('x-forwarded-for')?.split(',')[0]?.trim() || 'local'
-      const wouldCount = peekCountPlay(ip, id)
+      const remix = new URL(req.url).searchParams.get('remix') === '1'
+      const viewer = remix ? await media.requireUploadSession(req) : null
+      if (viewer instanceof NextResponse) return viewer
+      if (viewer?.kids?.kind === 'support')
+        return NextResponse.json({ error: { code: 'IMPERSONATION_READONLY' } }, { status: 403 })
+      const wouldCount = !remix && peekCountPlay(ip, id)
       const playable = await hub.resolveStudioPlay(id, wouldCount)
       if (playable.status >= 500) {
         return NextResponse.json(playable.body ?? { error: { code: 'SERVICE_UNAVAILABLE' } }, {
@@ -1836,6 +1844,25 @@ export function createStudioRoutes(deps: {
           'Content-Type': 'application/json; charset=utf-8',
           'Cache-Control': 'private, no-store',
           'X-Content-Type-Options': 'nosniff',
+        }
+        if (remix) {
+          // A autoria é a do perfil da sessão, nunca a do responsável ou de um
+          // parâmetro do cliente. Sem recibo antigo, não liberar os originais.
+          const owner = await readStudioPublicationOwner(audience, id)
+          const { remixProject } = await import('../server/studio-remix-art')
+          try {
+            const copy = await remixProject(
+              project,
+              Boolean(owner && viewer && viewer.id === owner.authorId),
+            )
+            headers['X-Studio-Remix'] = copy.replaced ? 'substituted' : 'original'
+            return new NextResponse(JSON.stringify(copy.project), { status: 200, headers })
+          } catch {
+            return NextResponse.json(
+              { error: { code: 'REMIX_ART_UNAVAILABLE' } },
+              { status: 422, headers },
+            )
+          }
         }
         if (compiledUrl && compiledRevision) {
           headers['X-Studio-Pro-Url'] = compiledUrl

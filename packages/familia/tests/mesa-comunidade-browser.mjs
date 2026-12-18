@@ -300,7 +300,10 @@ await runFamiliaComponentBrowser(
         })
       if (caminho === '/api/hub/channels/p1/threads')
         return send({
-          items: [jogoDoMural(1, 'Ponte de palavras'), jogoDoMural(2, 'Feira das frutas')],
+          items: [
+            jogoDoMural(1, 'Ponte de palavras'),
+            { ...jogoDoMural(2, 'Feira das frutas'), isTeamGame: true, gameOnly: true },
+          ],
           nextCursor: null,
           hasMore: false,
         })
@@ -604,6 +607,9 @@ await runFamiliaComponentBrowser(
           assert.equal(await main.getByText(/Ainda não há jogos/).count(), 0)
         }
         if (nome === 'mural-adultos') {
+          const autoria = main.getByRole('navigation', { name: 'Autoria dos jogos' })
+          await autoria.getByRole('link', { name: 'Equipe', exact: true }).waitFor()
+          await main.getByText('Equipe Sistema Zero', { exact: true }).waitFor()
           const filtros = main.getByRole('navigation', { name: 'Filtros do Mural' })
           assert.equal(
             await filtros.getByRole('link', { name: 'Novidades' }).getAttribute('aria-current'),

@@ -94,3 +94,52 @@ describe('achados 1 e 2: o autor do jogo do Estúdio livre', () => {
     expect(appeal.status).toBe(200)
   })
 })
+
+test('só a equipe autenticada publica um jogo oficial e a conversa fica na faixa de origem', async () => {
+  const ctx = await setup()
+  const res = await publishApprovedStudioRequest(
+    ctx.app,
+    jsonRequest('POST', STANDALONE, {
+      headers: adminHeaders({ 'x-internal-token': INTERNAL }),
+      body: {
+        spaceSlug: 'mural-dos-criadores',
+        title: 'Ilha',
+        description: 'Projeto da equipe',
+        coverImageUrl: 'https://cdn.example.com/capa.png',
+        playId: randomUUID(),
+        clientIdempotencyKey: randomUUID(),
+        studioMeta: { pro: false, extensions: [] },
+      },
+    }),
+  )
+  expect(res.status).toBe(200)
+  const { thread } = (await res.json()) as {
+    thread: import('../../src/application/mappers/thread-views').ThreadView
+  }
+  expect(thread.isTeamGame).toBe(true)
+  expect(thread.studioMeta).toEqual({ pro: false, extensions: [] })
+  const headers = child(randomUUID())
+  const page = await ctx.app.handle(
+    jsonRequest('GET', `/hub/channels/${thread.channelId}/threads?origin=team`, { headers }),
+  )
+  expect(page.status).toBe(200)
+  expect(((await page.json()) as { items: unknown[] }).items).toMatchObject([
+    {
+      id: thread.id,
+      gameOnly: true,
+      isTeamGame: true,
+      body: '',
+      authorPublic: false,
+      commentCount: 0,
+      reactions: [],
+      attachments: [],
+    },
+  ])
+  expect(
+    (await ctx.app.handle(jsonRequest('GET', `/hub/threads/${thread.id}`, { headers }))).status,
+  ).toBe(404)
+  const other = await ctx.app.handle(
+    jsonRequest('GET', `/hub/channels/${thread.channelId}/threads?origin=community`, { headers }),
+  )
+  expect(((await other.json()) as { items: unknown[] }).items).toEqual([])
+})
