@@ -269,7 +269,8 @@ describe('o quadro da Faísca', () => {
           { id: 'sol', name: 'Sol sorridente', thumb: 'data:image/png;base64,iVBORw0KGgoAAAA' },
           { id: 'sem-nome', name: '', thumb: 'data:image/png;base64,iVBORw0KGgoAAAA' },
         ],
-        image: async (id: string) => {
+        image: async (id: string, _signal: AbortSignal, use?: string) => {
+          expect(use).toBe('character')
           if (fail) throw Error('não deu')
           expect(id).toBe('sol')
           return WEBP

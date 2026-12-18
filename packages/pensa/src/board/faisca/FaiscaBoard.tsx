@@ -544,7 +544,11 @@ export function FaiscaBoard({
             onPinta={async (id) => {
               if (!pintaDrawings) return
               const slot = sheetSlot.id
-              const image = await pintaDrawings.image(id, new AbortController().signal)
+              const image = await pintaDrawings.image(
+                id,
+                new AbortController().signal,
+                slot === 'quem' ? 'character' : 'scene',
+              )
               // Depois da espera, o quadro de agora (uma gravação pode ter chegado).
               putLatest.current(slot, { image, source: id })
             }}

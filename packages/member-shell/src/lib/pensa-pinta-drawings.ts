@@ -23,11 +23,18 @@ interface GallerySummary {
   thumbDataUrl: string | null
 }
 
+type DrawingUse = Parameters<PensaPintaDrawings['image']>[2]
+
 export interface PensaPintaDrawingsDeps {
   /** Lê a galeria do perfil; padrão: o subpath `studio-library` do Pinta. */
   listGallery?: (namespace: string, signal: AbortSignal) => Promise<readonly GallerySummary[]>
   /** Redesenha a miniatura num canvas; padrão: o canvas do navegador. */
-  rasterize?: (thumb: string, maxSide: number, signal: AbortSignal) => Promise<string>
+  rasterize?: (
+    thumb: string,
+    maxSide: number,
+    signal: AbortSignal,
+    use?: DrawingUse,
+  ) => Promise<string>
 }
 
 async function listFromPinta(namespace: string, signal: AbortSignal) {
@@ -61,7 +68,43 @@ export function pensaPintaImageSize(width: number, height: number, maxSide: numb
   return { width: Math.max(1, Math.round(w * scale)), height: Math.max(1, Math.round(h * scale)) }
 }
 
-async function rasterizeInCanvas(thumb: string, maxSide: number, signal: AbortSignal) {
+/** A tela do Pinta pode ter muita margem vazia. Centraliza a figura inteira
+ * no cartão e reserva 5% de cada lado. Não reduz uma figura que já preenche a tela. */
+export function characterPlacement({
+  width,
+  height,
+  data,
+}: Pick<ImageData, 'width' | 'height' | 'data'>) {
+  let left = width
+  let top = height
+  let right = -1
+  let bottom = -1
+  for (let y = 0; y < height; y++) {
+    for (let x = 0; x < width; x++) {
+      if (!data[(y * width + x) * 4 + 3]) continue
+      left = Math.min(left, x)
+      top = Math.min(top, y)
+      right = Math.max(right, x)
+      bottom = Math.max(bottom, y)
+    }
+  }
+  if (right < 0) return null
+  const scale = 0.9 * Math.min(width / (right - left + 1), height / (bottom - top + 1))
+  if (scale <= 1) return null
+  return {
+    x: (width - (left + right + 1) * scale) / 2,
+    y: (height - (top + bottom + 1) * scale) / 2,
+    width: width * scale,
+    height: height * scale,
+  }
+}
+
+async function rasterizeInCanvas(
+  thumb: string,
+  maxSide: number,
+  signal: AbortSignal,
+  use?: DrawingUse,
+) {
   const img = await loadImage(thumb, signal)
   signal.throwIfAborted()
   const { width, height } = pensaPintaImageSize(img.naturalWidth, img.naturalHeight, maxSide)
@@ -73,6 +116,13 @@ async function rasterizeInCanvas(thumb: string, maxSide: number, signal: AbortSi
   // Pixel art fica nítida ampliada; o SVG já vem redesenhado no tamanho novo.
   ctx.imageSmoothingEnabled = !thumb.startsWith('data:image/png')
   ctx.drawImage(img, 0, 0, width, height)
+  if (use === 'character') {
+    const fit = characterPlacement(ctx.getImageData(0, 0, width, height))
+    if (fit) {
+      ctx.clearRect(0, 0, width, height)
+      ctx.drawImage(img, fit.x, fit.y, fit.width, fit.height)
+    }
+  }
   const webp = canvas.toDataURL('image/webp', 0.8)
   return webp.startsWith('data:image/webp') ? webp : canvas.toDataURL('image/png')
 }
@@ -99,12 +149,12 @@ export function createPensaPintaDrawings(
     return drawings
   }
 
-  async function image(id: string, signal: AbortSignal): Promise<string> {
+  async function image(id: string, signal: AbortSignal, use?: DrawingUse): Promise<string> {
     signal.throwIfAborted()
     if (!thumbs.has(id)) await list(signal)
     const thumb = thumbs.get(id)
     if (!thumb) throw new Error('Este desenho não está mais na galeria.')
-    const result = await rasterize(thumb, PENSA_PINTA_IMAGE_MAX_SIDE, signal)
+    const result = await rasterize(thumb, PENSA_PINTA_IMAGE_MAX_SIDE, signal, use)
     signal.throwIfAborted()
     if (result.length > PENSA_BOARD_IMAGE_MAX_CHARS || !BOARD_IMAGE.test(result)) {
       throw new Error('O desenho não coube no quadro.')
