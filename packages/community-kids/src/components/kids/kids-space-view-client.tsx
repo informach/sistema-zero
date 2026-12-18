@@ -2,7 +2,6 @@
 
 import type { AgeBand } from '@sistemazero/core/age-bands'
 import type { UploadedAttachment } from '@sistemazero/member-shell/components/attachment-uploader'
-import type { MuralOrigin } from '@sistemazero/member-shell/components/mural-origin'
 import { type ReactNode, useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { toast } from 'sonner'
 import { KidsAccessUnavailable } from '@/components/kids/kids-access-unavailable'
@@ -22,13 +21,12 @@ import { KidsLockedSpace } from './kids-locked-space'
 import { KidsSpaceContent, type KidsSpaceContentProps } from './kids-space-content'
 import { ComunidadeDaFaixa } from './kids-space-detail'
 import { KidsSpaceReadError } from './kids-space-read-error'
-import type { MuralSort } from './mural-sort'
 import { AuthorBadge, type AuthorItem, displayAuthor, toggleReaction } from './space-author'
 import { pickInitialChannel } from './space-channel'
 import { postingError } from './space-posting-error'
 import { useKidsSpaceReport } from './use-kids-space-report'
 import { useKidsStudioRemix } from './use-kids-studio-remix'
-import { useThreadPages } from './use-thread-pages'
+import { useMuralFilters, useThreadPages } from './use-thread-pages'
 
 /** Modo de apresentação: fórum (Clube — conversa) ou vitrine (Mural — cards de projeto). */
 export type SpaceViewMode = 'forum' | 'wall'
@@ -141,8 +139,8 @@ export function KidsSpaceViewClient({
   const [replyBody, setReplyBody] = useState('')
   const [replyAttachments, setReplyAttachments] = useState<UploadedAttachment[]>([])
 
-  const [origin, setOrigin] = useState<MuralOrigin>('all')
-  const [sort, setSort] = useState<MuralSort>(turma ? 'turma' : 'activity') // filtros do Mural
+  const filters = useMuralFilters(turma)
+  const { sort, origin } = filters
   // A lista de tópicos: cada recarga (canal, filtro) é uma VEZ nova (ver `useThreadPages`).
   const audienceChanged = useCallback(() => {
     setThread(null)
@@ -605,16 +603,7 @@ export function KidsSpaceViewClient({
       threads,
       challengeThreads,
       challenge,
-      sort,
-      origin,
-      onOriginChange: (next) => {
-        if (next === 'team' && sort === 'turma') setSort('activity')
-        setOrigin(next)
-      },
-      onSortChange: (next) => {
-        if (next === 'turma') setOrigin('all')
-        setSort(next)
-      },
+      ...filters,
       turma,
       onOpenThread: openThread,
       threadsHasMore: threadPages.hasMore,
