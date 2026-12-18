@@ -572,9 +572,14 @@ function dressMenu(
     ;(item.querySelector('.blocklyMenuItemContent') ?? item).appendChild(span)
   })
   // O Esperar mostra o tempo ("0,5 s") ao lado do cronômetro: o quadrado fica mais largo.
-  const wide = Array.from(looks?.values() ?? []).some(
-    (look) => look.src !== undefined && svgSize(look.src).width > 72,
-  )
+  const wide =
+    options.some(
+      ([item]) =>
+        typeof item === 'object' && item !== null && 'src' in item && item.src === ADD_POSE,
+    ) ||
+    Array.from(looks?.values() ?? []).some(
+      (look) => look.src !== undefined && svgSize(look.src).width > 72,
+    )
   content.parentElement?.classList.toggle('sz-cv-menu--largo', wide)
   // Cinco opções (o Andar até 5) cabem numa linha só, sem uma sozinha embaixo.
   content.parentElement?.classList.toggle('sz-cv-menu--cinco', options.length === 5)
