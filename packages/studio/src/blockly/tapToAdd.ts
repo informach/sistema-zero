@@ -33,6 +33,23 @@ function lastOfChain(root: Blockly.Block): Blockly.Block {
   return last
 }
 
+// O primeiro comando depois de Repetir ou Se preenche o espaço vazio.
+// Se ele já tem uma ação, o próximo toque continua fora, na pilha principal.
+// Também aceita controles aninhados, sem alterar a semântica do arrasto.
+function nextSlot(root: Blockly.Block) {
+  const end = lastOfChain(root)
+  let current = end
+  while (true) {
+    const body = current.inputList.find(
+      (input) => input.type === Blockly.inputs.inputTypes.STATEMENT,
+    )?.connection
+    if (!body) return end.nextConnection
+    const first = body.targetBlock()
+    if (!first) return body
+    current = lastOfChain(first)
+  }
+}
+
 export interface Box {
   left: number
   top: number
@@ -179,8 +196,7 @@ export function attachTapToAdd(
         lastRoot && !lastRoot.isDisposed()
           ? lastRoot
           : (starter ?? tops.find((top) => options.isRoot(top.type)) ?? null)
-      const end = target ? lastOfChain(target) : null
-      const connection = end?.nextConnection
+      const connection = target ? nextSlot(target) : null
       // Sem programa, ou com o Fim no final, o bloco fica onde o Blockly o pôs (a criança arrasta).
       if (!connection || !block.previousConnection) return
       if (!workspace.connectionChecker.canConnect(block.previousConnection, connection, false))

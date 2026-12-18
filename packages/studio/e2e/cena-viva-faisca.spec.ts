@@ -1,6 +1,6 @@
 import { execFileSync } from 'node:child_process'
 import { fileURLToPath } from 'node:url'
-import { expect, test } from '@playwright/test'
+import { expect, type Page, test } from '@playwright/test'
 import {
   CENA_VIVA_FAISCA_HINT,
   CENA_VIVA_HOLD_HINT,
@@ -127,9 +127,7 @@ test('as duas poses de um desenho único aparecem em sequência e a primeira vol
 
 test.describe('primeiro toque na bancada', () => {
   test.use({ hasTouch: true, viewport: { width: 1280, height: 800 } })
-  test('tocar em Trocar pose antes da bandeira cria uma pilha e um único Desfazer a remove', async ({
-    page,
-  }) => {
+  test.beforeEach(async ({ page }) => {
     test.setTimeout(60_000)
     await page.goto('/?faixa=faisca')
     const button = (name: string) => page.getByRole('button', { name, exact: true })
@@ -140,36 +138,64 @@ test.describe('primeiro toque na bancada', () => {
     else await button('No palco').tap()
     const ghost = button('Começar: toque para pôr o primeiro bloco')
     await expect(ghost).toBeVisible({ timeout: 15000 })
-    await page.getByRole('treeitem', { name: 'Jeito' }).tap()
+  })
+
+  async function add(page: Page, category: string, label: RegExp) {
+    await page.getByRole('treeitem', { name: category, exact: true }).tap()
     await page
       .locator('.blocklyFlyout g.blocklyDraggable:visible')
-      .filter({ hasText: /Trocar\s*pose/ })
+      .filter({ hasText: label })
       .first()
       .tap({ position: { x: 36, y: 32 } })
+  }
+
+  function checkGame(page: Page, expression: string, value: number) {
+    return expect
+      .poll(
+        () =>
+          Promise.all(
+            page
+              .frames()
+              .filter((frame) => frame.parentFrame())
+              .map((frame) =>
+                frame
+                  .evaluate(
+                    `window.SZCenaViva?.estado().rodando === 0 ? window.SZCenaViva.estado().${expression} : null`,
+                  )
+                  .catch(() => null),
+              ),
+          ),
+        { timeout: 15000 },
+      )
+      .toContain(value)
+  }
+
+  test('tocar em Trocar pose antes da bandeira cria uma pilha e um único Desfazer a remove', async ({
+    page,
+  }) => {
+    const button = (name: string) => page.getByRole('button', { name, exact: true })
+    const ghost = button('Começar: toque para pôr o primeiro bloco')
+    await add(page, 'Jeito', /Trocar\s*pose/)
     await expect(ghost).toBeHidden()
-    const checkPose = () =>
-      expect
-        .poll(
-          () =>
-            Promise.all(
-              page
-                .frames()
-                .filter((frame) => frame.parentFrame())
-                .map((frame) =>
-                  frame
-                    .evaluate('window.SZCenaViva?.estado().personagens[0]?.desenho')
-                    .catch(() => null),
-                ),
-            ),
-          { timeout: 15000 },
-        )
-        .toContain(2)
+    const checkPose = () => checkGame(page, 'personagens[0]?.desenho', 2)
     await checkPose()
     await button('Desfazer').tap()
     await expect(ghost).toBeVisible()
     await button('Refazer').tap()
     await expect(ghost).toBeHidden()
     await checkPose()
+  })
+
+  test('Repetir recebe a primeira ação dentro e a seguinte continua depois da repetição', async ({
+    page,
+  }) => {
+    await add(page, 'Repetir e decidir', /Repetir/)
+    await add(page, 'Cena', /Mais\s*estrelas/)
+    await checkGame(page, 'estrelas', 2)
+    await add(page, 'Cena', /Menos\s*estrelas/)
+    await checkGame(page, 'estrelas', 1)
+    await page.getByRole('button', { name: 'Desfazer', exact: true }).tap()
+    await checkGame(page, 'estrelas', 2)
   })
 })
 
