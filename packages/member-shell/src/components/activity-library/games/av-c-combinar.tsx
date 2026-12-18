@@ -23,7 +23,7 @@ import {
   px,
   Raiz,
 } from './av-c-comum'
-import { type FaiscaAvGameProps, PlacaDoZappy, placaAberta } from './faisca-av-kit'
+import { type FaiscaAvGameProps, PEDIR_VEREDITO, PlacaDoZappy, placaAberta } from './faisca-av-kit'
 import { useFaiscaDrag } from './faisca-game-kit'
 
 /**
@@ -480,7 +480,7 @@ export function FotosGameC({
 
   function pronta() {
     if (placaAberta(config, round)) {
-      onSay('Primeiro responda ao Zappy: está certo?')
+      onSay(PEDIR_VEREDITO)
       return false
     }
     return true
@@ -543,7 +543,7 @@ export function FotosGameC({
     }
     setFlash((f) => f + 1)
     onPlay({ ...play, orders: [...play.orders, nova] })
-    if (play.orders.length + 1 < total) onSay('Essa faltava! O Zappy esqueceu. Falta mais alguma?')
+    if (play.orders.length + 1 < total) onSay('Essa faltava! Eu esqueci. Falta mais alguma?')
   }
 
   // O álbum: as fotos do Zappy e as novas; arrumado, uma fila para cada bicho na frente.

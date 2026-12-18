@@ -410,7 +410,7 @@ test('12 R2: a placa, as duas fotos que faltam; foto incompleta e a do álbum', 
   await game.tap('Gato')
   await game.tap('Coelho')
   await game.tap('Foto')
-  expect(game.said.at(-1)).toBe('Essa faltava! O Zappy esqueceu. Falta mais alguma?')
+  expect(game.said.at(-1)).toBe('Essa faltava! Eu esqueci. Falta mais alguma?')
   expect(game.state().play).toMatchObject({ orders: [[1, 2, 0]] })
   await game.tap('Foto')
   expect(game.said.at(-1)).toBe('Essa já tem no álbum! Troque dois de lugar.')
@@ -473,7 +473,7 @@ const casa = (x: number, z: number) => `Casa da fileira ${z + 1}, coluna ${x + 1
 test('13 R1: pinta a vista de cima; a casa vazia fica vermelha', async () => {
   const game = await mount(round(13, 0))
   await game.tap('Ver de cima')
-  expect(game.said.at(-1)).toBe('Assim o Zappy vê lá de cima. A faixa amarela é a frente.')
+  expect(game.said.at(-1)).toBe('É assim que eu vejo lá de cima. A faixa amarela é a frente.')
   for (const [x, z] of [
     [0, 0],
     [0, 2],

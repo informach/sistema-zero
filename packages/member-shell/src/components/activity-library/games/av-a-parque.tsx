@@ -4,7 +4,7 @@ import { faiscaMinimumSeats } from '@sistemazero/core/activity-games'
 import { useLayoutEffect, useRef, useState } from 'react'
 import { cn } from '../../../lib/cn'
 import { Cena, CeuDoParque, COR } from './av-a-pecas'
-import { type FaiscaAvGameProps, PlacaDoZappy, placaAberta } from './faisca-av-kit'
+import { type FaiscaAvGameProps, PEDIR_VEREDITO, PlacaDoZappy, placaAberta } from './faisca-av-kit'
 import { useFaiscaDrag } from './faisca-game-kit'
 
 /**
@@ -365,7 +365,7 @@ export function FilasView({
 
   const tocar = (lado: 'cima' | 'baixo', i: number) => {
     if (espera) {
-      onSay('Primeiro responda ao Zappy: está certo?')
+      onSay(PEDIR_VEREDITO)
       return
     }
     const ja = parDe(lado, i)

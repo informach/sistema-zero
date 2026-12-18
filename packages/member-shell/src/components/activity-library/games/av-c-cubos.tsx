@@ -128,7 +128,7 @@ export function VistaDeCimaGameC({
     if (!cima) {
       setCima(true)
       setAng((a) => Math.round(a / 360) * 360)
-      onSay('Assim o Zappy vê lá de cima. A faixa amarela é a frente.')
+      onSay('É assim que eu vejo lá de cima. A faixa amarela é a frente.')
     } else {
       setCima(false)
       setAng((a) => a - 35)

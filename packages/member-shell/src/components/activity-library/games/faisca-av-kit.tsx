@@ -46,6 +46,8 @@ export const FAISCA_ROUND_INERTE: FaiscaRound = {
   onDone: () => {},
 }
 
+export const PEDIR_VEREDITO = 'Primeiro me diga se acertei.'
+
 /** As props de um jogo do Avançado: as de sempre, com `round` garantido. */
 export type FaiscaAvGameProps<M extends FaiscaGameMechanic> = FaiscaGameProps<M> &
   Readonly<{ round: FaiscaRound }>

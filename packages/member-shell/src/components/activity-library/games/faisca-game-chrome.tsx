@@ -12,6 +12,7 @@ import type { CSSProperties, ReactNode } from 'react'
 import { cn } from '../../../lib/cn'
 import { ZappyStill } from '../../lesson-ui/mascot'
 import { ZappyOuvirButton } from '../../zappy-ouvir-button'
+import { falaDaRodada } from './faisca-fala'
 
 /**
  * A casca da tela de jogo da Faísca (proposta "A tela é o jogo", 15/12/2026): a barra de jogo, a
@@ -242,7 +243,8 @@ export function FaiscaRoundWin({
 }>) {
   const ref = useModalA11y<HTMLDivElement>({ open: true, onClose })
   const fala =
-    message?.trim() || (last ? 'Você ganhou a última estrela!' : 'Você ganhou uma estrela!')
+    falaDaRodada(message?.trim() ?? '') ||
+    (last ? 'Você ganhou a última estrela!' : 'Você ganhou uma estrela!')
   if (decision && decision.play.answer !== null) {
     const { question, options } = cenaDecisao(decision.config)
     const { prediction } = decision.play

@@ -45,3 +45,25 @@ test('Avançado, jogos 01–04: as 12 rodadas jogam só com toques, num DOM isol
     await child.exited
   }
 }, 45_000)
+
+test('as perguntas e comemorações publicadas têm a mesma fala das versões novas', () => {
+  for (const [antes, agora] of [
+    [
+      'O Zappy escolheu um monstrinho. Faça só DUAS perguntas e descubra qual é.',
+      'Escolhi um monstrinho. Faça só DUAS perguntas e descubra qual é.',
+    ],
+    [
+      'Isso! Com duas perguntas você achou o monstrinho do Zappy.',
+      'Isso! Com duas perguntas você achou o meu monstrinho.',
+    ],
+    ['Isso! Faltavam duas fotos. O Zappy errou!', 'Isso! Faltavam duas fotos. Eu me enganei!'],
+    [
+      'Viu? Dois jeitos. Falta pista! O Zappy errou.',
+      'Viu? Dois jeitos. Falta pista! Eu me enganei.',
+    ],
+    ['Disse que o Zappy errou.', 'Disse que o Zappy errou.'],
+  ] as const) {
+    expect(falaDaRodada(antes)).toBe(agora)
+    expect(falaDaRodada(agora)).toBe(agora)
+  }
+})

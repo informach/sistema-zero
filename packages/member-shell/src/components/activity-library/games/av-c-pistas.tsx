@@ -32,7 +32,13 @@ import {
   Raiz,
   Selo,
 } from './av-c-comum'
-import { type FaiscaAvGameProps, PlacaDoZappy, placaAberta, useGuardarJeito } from './faisca-av-kit'
+import {
+  type FaiscaAvGameProps,
+  PEDIR_VEREDITO,
+  PlacaDoZappy,
+  placaAberta,
+  useGuardarJeito,
+} from './faisca-av-kit'
 import { useFaiscaDrag } from './faisca-game-kit'
 
 /**
@@ -188,7 +194,7 @@ export function PistasGameC({
       } else if (restam.length > 1) {
         tremer(`m-${monstro.id}`)
         onSay(`Ainda sobram ${restam.length}. Faça uma pergunta.`)
-      } else onSay('Isso! Esse é o monstrinho do Zappy.')
+      } else onSay('Isso! Esse é o meu monstrinho.')
       if (!onDecide) onPlay({ ...play, pick: monstro.id })
       return
     }
@@ -859,7 +865,7 @@ export function CasasGameC({
 
   function guardarJeito() {
     if (placaAberta(config, round)) {
-      onSay('Primeiro responda ao Zappy: está certo?')
+      onSay(PEDIR_VEREDITO)
       return
     }
     const ultimo = round.found.length + 1 >= (config.ways ?? 2)

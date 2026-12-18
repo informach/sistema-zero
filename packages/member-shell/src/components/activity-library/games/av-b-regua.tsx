@@ -16,7 +16,7 @@ import {
   useTreme,
   VERDE,
 } from './av-b-pecas'
-import { type FaiscaAvGameProps, PlacaDoZappy, placaAberta } from './faisca-av-kit'
+import { type FaiscaAvGameProps, PEDIR_VEREDITO, PlacaDoZappy, placaAberta } from './faisca-av-kit'
 
 /**
  * 08 · A régua quebrada (protótipo V08).
@@ -435,7 +435,7 @@ export function ContornoAv({
   function lado(fi: number, item: Lado) {
     if (disabled || still) return
     if (placa) {
-      onSay('Primeiro responda ao Zappy: está certo?')
+      onSay(PEDIR_VEREDITO)
       return
     }
     const ja = play.sides.some(
@@ -470,7 +470,7 @@ export function ContornoAv({
   function escolher(fi: number) {
     if (disabled || still) return
     if (placa) {
-      onSay('Primeiro responda ao Zappy: está certo?')
+      onSay(PEDIR_VEREDITO)
       return
     }
     if (!completo(0) || !completo(1)) {

@@ -238,7 +238,8 @@ function GameStage({
   useEffect(() => {
     if (result) setSaid(null)
   }, [result])
-  const balloon = said ?? (checked && result?.feedback && !toy ? result.feedback : asked)
+  const balloon =
+    said ?? (checked && result?.feedback && !toy ? falaDaRodada(result.feedback) : asked)
   const palco = useRef<HTMLElement>(null)
   const painel = useRef<HTMLDivElement>(null)
   const dentro = useRef<HTMLDivElement>(null)

@@ -24,7 +24,7 @@ import {
   VERDE,
   ZappyNaMalha,
 } from './av-b-pecas'
-import { type FaiscaAvGameProps, PlacaDoZappy, placaAberta } from './faisca-av-kit'
+import { type FaiscaAvGameProps, PEDIR_VEREDITO, PlacaDoZappy, placaAberta } from './faisca-av-kit'
 import { FAISCA_PACE } from './faisca-game-kit'
 
 /**
@@ -128,7 +128,7 @@ export function CaminhoAv({
   function girar(index: number) {
     if (travado) return
     if (placa) {
-      onSay('Primeiro responda ao Zappy: está certo?')
+      onSay(PEDIR_VEREDITO)
       return
     }
     const atual = commands[index]
@@ -139,7 +139,7 @@ export function CaminhoAv({
   function desfazer() {
     if (travado) return
     mudar(given)
-    onSay('Voltou como o Zappy fez.')
+    onSay('Voltou ao jeito que eu fiz.')
   }
 
   function por(dir: Command) {
@@ -159,7 +159,7 @@ export function CaminhoAv({
   function voar() {
     if (travado) return
     if (placa) {
-      onSay('Primeiro responda ao Zappy: está certo?')
+      onSay(PEDIR_VEREDITO)
       return
     }
     if (!commands.length) {
@@ -179,7 +179,7 @@ export function CaminhoAv({
     setLocais(new Set())
     fim.current = () => depois(programa, trace.points, trace.blockedAt, trace.reached)
     setVoo({ pts: trace.points, passos, i: 0 })
-    onSay('Lá vai o Zappy!')
+    onSay('Lá vou eu!')
   }
 
   function depois(
