@@ -96,7 +96,8 @@ prendia quem apagou a última versão. Teste: `src/creations/molda-format.test.t
   `withoutArquitetoWork(doc)` tira a chave (mesma referência quando não há).
 - `creator-tools/tool-names.ts` (subpath `@sistemazero/core/creator-tools/tool-names`): o nome e a
   letra comuns de cada ferramenta (`{ nome, tecla }`) do Pinta vetor, do Pinta pixel e do Molda. A
-  faixa escolhe quais mostra; nunca renomeia nem troca a letra.
+  faixa escolhe quais mostra; nunca renomeia nem troca a letra. No Molda, as do Visionário: Cotas
+  (K, `dimensions`) e Corte (C, `section`, 18/12/2026; Ctrl/Cmd+C segue copiar).
 - **Três interruptores** em `creations/named-versions.ts`, todos no passo A (`false`):
   `ARQUITETO_FORMATO.grava` (com ele, o personagem e o cenário vetoriais declaram
   `PINTA_ARQUITETO_VECTOR_WRITE_FORMAT_VERSION` = 4 à nuvem em `pintaWriteFormatVersion`, o Pinta

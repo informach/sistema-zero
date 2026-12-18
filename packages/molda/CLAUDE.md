@@ -59,6 +59,26 @@ partes que o Visionário reusa (`ArquitetoReferencial` com `valores`/`rotulo`/`n
   as Cotas ligadas, pelo mesmo `abrirEstudo`. ⚠️ As cotas moram no trabalho, que as versões não
   guardam: o estudo anota as de antes (`VisionarioEstudo.cotas`) e o "Voltar ao modelo" (de qualquer
   estudo) as devolve no MESMO `run` do `restoreSceneVersion`.
+- **Corte (C, `MOLDA_TOOL_NAMES.section`, 18/12/2026, "Corte aberto"):** nas Vistas, botão com a
+  carta da novidade (o selo some pelo mesmo `sz:molda:visionario:usadas`, item `corte`), Frente |
+  Lado | Cima (= eixo `z` | `x` | `y`, as direções das vistas retas; o corte nasce no eixo da vista
+  aberta, na perspectiva `z`), a régua 0 a 100 com o valor, "Inverter o lado" e "Tirar o corte".
+  Estado da SESSÃO (`vis.corte`, nunca gravado, sem desfazer); sair das Vistas (por qualquer
+  caminho) tira. O C (sem Ctrl/Cmd/Alt) liga e tira, levando às Vistas como o K leva ao Montar.
+  Na aula vale como as Cotas (sem portão: é só de olhar). Motor: `SceneViewportPort.setSection?`
+  (`FaiscaSceneStage section`), plano pela conta pura `viewport/planoDoCorte.ts`: `t` = ONDE o plano
+  passa, do menor (0) ao maior (1) valor do modelo VISÍVEL no eixo (com 1 mm de folga nas pontas;
+  0,5 = meio); sem inverter fica o lado do menor valor (sai o lado de quem olha pela vista reta),
+  invertido fica o outro, sem mover o plano. `renderer.localClippingEnabled` + UM `Plane`
+  compartilhado (mudado no lugar: a régua é uniform, o programa só troca ao ligar/desligar) nos
+  materiais do `SceneRenderResource` (`SceneMaterialResource.setClipping`, com `clipShadows` e
+  sombra refeita) e no verso escuro (`backMaterial`), que vira o lado de dentro. Guias, mesa,
+  Guardiã, cotas, pivô e contorno ficam fora do `resource.root` e não são cortados. O toque
+  (`corteMantem` nos três `intersectObjects` e `semOLadoCortado` no `surfaceIntersections`, que
+  serve o arrasto e o pincel) ignora o lado cortado. A foto (`photograph`) desliga o corte só
+  durante ela (e refaz a sombra). As 4 vistas não cortam (`applySection` com `quad`). O plano é
+  refeito no `updateVisibility` (mover, isolar, outro documento). ⚠️ O desenho só se confere num
+  navegador de verdade (Chromium/tablet): o teste é sem WebGL.
 - **Testar:** Pessoas (tarefa para a pessoa; "topou ajudar" e "pode parar" só na sessão, zerados a
   cada registro e NUNCA gravados; registro com rótulo ≤ 40, o que fez, Achou | Em parte | Outra coisa,
   barreira e critério; `perguntaInduz` contra o objetivo da Proposta marca `induz` e fica fora do
@@ -93,7 +113,7 @@ partes que o Visionário reusa (`ArquitetoReferencial` com `valores`/`rotulo`/`n
   (`visionarioNovoId('m'|'a')`), gravadas pelo `patch` do hook: cada ação = um `run`. Valem também
   na aula. O nome do marco vai ao rodapé como frase `own` (nunca ao Ouvir).
 - **Rodapé:** a linha de estado e o Ouvir (frase `own` → a frase fixa da tarefa), "Pedir uma dica"
-  (o Zappy e a dica da tarefa só quando pedidos), atalhos com o K.
+  (o Zappy e a dica da tarefa só quando pedidos), atalhos com o K e o C.
 - **Na aula:** `useMoldaFaixaPode` como as outras cascas (Pintar sem cor e Animar sem
   `animate.create` somem; sem `model.pieces` somem o Prever e o "Aplicar" do escalar; sem
   `files.export`, os downloads); sem estudos nem "Usar no jogo". A Proposta da parte
@@ -103,8 +123,8 @@ partes que o Visionário reusa (`ArquitetoReferencial` com `valores`/`rotulo`/`n
   `proposta.pedirTeste`.
 - **CSS:** bloco "O MOLDA DO VISIONÁRIO" no fim do `molda.css` (toque 44, raio 12, contorno 1, degrau
   2, ladrilho 28; #A3271F só no "nova nesta faixa" e nas cotas). Classes `.mld-vis-*`.
-- **Fora (ainda):** o Corte (plano de recorte no motor), lote próprio; as outras peças claras e
-  tocáveis no "Ver só a peça escolhida" (raio-X por peça).
+- **Fora (ainda):** as outras peças claras e tocáveis no "Ver só a peça escolhida" (raio-X por
+  peça); a tampa do Corte (decisão: corte aberto, o lado de dentro só mais escuro).
 - **Testes:** `faisca/visionarioScene.test.ts` (puro: metros, escala, crescer, pivô, cotas, custo,
   metas, vistas, Proposta da parte, um critério só nas duas listas), `faisca/VisionarioSceneWorkshop.test.tsx` (gate ligado/desligado
   e na aula, tarefas, metros, isolamento no probe, escala e escalar num desfazer, vistas, cotas e
@@ -113,10 +133,14 @@ partes que o Visionário reusa (`ArquitetoReferencial` com `valores`/`rotulo`/`n
   Proposta, marcos (novo, avançar, real, renegociar: um desfazer cada), aprender com e sem o
   `askHelp`, o estudo das Cotas (abre e volta sem as cotas dele), Entrega, dica pedida sem texto da
   pessoa no Ouvir, aula com a Proposta da parte (também no Arquiteto), Pessoas a pedido e sem o
-  estudo das Cotas; a Cônica no probe), `viewport/SceneReferenceGuide.test.ts` (pivô e cotas) e
+  estudo das Cotas; a Cônica no probe; o Corte: nova, eixos, régua, inverter, tirar, C, Ctrl+C,
+  sai ao trocar de tarefa, nunca no documento), `viewport/planoDoCorte.test.ts` (puro: eixos,
+  pontas, meio, invertido, filtro do toque), `viewport/SceneViewport.section.test.ts` (o corte só
+  no modelo e no verso, nunca nas guias; toque; foto sem corte; `null`; 4 vistas sem corte),
+  `viewport/SceneReferenceGuide.test.ts` (pivô e cotas) e
   `viewport/SceneViewport.turntable.test.ts` (a Cônica: perspectiva na diagonal, enquadramento,
   toque pela câmera ativa, vistas retas ortográficas). O `sceneViewportProbe` registra
-  `isolation` e `projection`.
+  `isolation`, `projection` e `section`.
 
 ## O formato 6 do Visionário (18/12/2026)
 

@@ -562,7 +562,99 @@ function Vistas({ vis, inv }: { vis: VisionarioScene; inv: InventorScene }): JSX
         </ul>
         <p className="mld-fx-nota">{v.medir}</p>
       </section>
+      <Corte vis={vis} />
     </>
+  )
+}
+
+const EIXOS_DO_CORTE = ['z', 'x', 'y'] as const
+
+/**
+ * O Corte (C), novo nesta faixa: um plano que corta o modelo SÓ NA TELA para ver dentro. Frente |
+ * Lado | Cima, a régua de onde o corte passa, inverter o lado e tirar. Estado da sessão.
+ */
+function Corte({ vis }: { vis: VisionarioScene }): JSX.Element {
+  const k = copy.corte
+  const corte = vis.corte
+  const valor = corte ? Math.round(corte.t * 100) : 50
+  return (
+    <section aria-label={k.rotulo} className="mld-arq-bloco mld-vis-corte">
+      <Rotulo>{k.rotulo}</Rotulo>
+      <button
+        type="button"
+        className="mld-fx-mini mld-arq-ferramenta"
+        aria-pressed={!!corte}
+        title={`${k.nome} (${k.tecla})`}
+        aria-keyshortcuts={k.tecla}
+        onClick={vis.pickCorte}
+      >
+        {k.nome}
+        {vis.corteUsado ? null : <span className="mld-arq-selo mld-vis-novo">{k.nova}</span>}
+      </button>
+      {corte && vis.novidadeCorte ? (
+        <section aria-label={k.nome} className="mld-arq-novidade mld-vis-novidade">
+          <b className="mld-arq-novidade__titulo">{k.nome}</b>
+          <p className="mld-fx-nota">
+            <b>{k.oQueFaz}: </b>
+            {k.faz}
+          </p>
+          <p className="mld-fx-nota">
+            <b>{k.quandoUsar}: </b>
+            {k.quando}
+          </p>
+          <button type="button" className="mld-fx-azul" onClick={vis.fecharNovidadeCorte}>
+            {k.usar}
+          </button>
+        </section>
+      ) : null}
+      {corte ? (
+        <>
+          <fieldset aria-label={k.eixos.group} className="mld-fx-seg mld-arq-seg3">
+            {EIXOS_DO_CORTE.map((eixo) => (
+              <button
+                key={eixo}
+                type="button"
+                className="mld-fx-pill"
+                aria-pressed={corte.eixo === eixo}
+                onClick={() => vis.pickEixoCorte(eixo)}
+              >
+                {k.eixos[eixo]}
+              </button>
+            ))}
+          </fieldset>
+          <div className="mld-vis-corte__regua">
+            <span className="mld-vis-corte__rotulo" aria-hidden="true">
+              {k.onde}
+              <b className="mld-vis-corte__valor">{k.valor(valor)}</b>
+            </span>
+            <input
+              type="range"
+              min={0}
+              max={100}
+              step={1}
+              value={valor}
+              aria-label={k.onde}
+              aria-valuetext={k.valor(valor)}
+              onChange={(event) => vis.moverCorte(Number(event.currentTarget.value))}
+            />
+          </div>
+          <div className="mld-fx-grade2">
+            <button
+              type="button"
+              className="mld-fx-mini mld-fx-mini--opcao"
+              aria-pressed={corte.invertido}
+              onClick={vis.inverterCorte}
+            >
+              {k.inverter}
+            </button>
+            <button type="button" className="mld-fx-mini" onClick={vis.tirarCorte}>
+              {k.tirar}
+            </button>
+          </div>
+        </>
+      ) : null}
+      <p className="mld-fx-nota">{k.nota}</p>
+    </section>
   )
 }
 
@@ -621,6 +713,8 @@ export function VisionarioFooter({
           {copy.rodape.atalhos.vistas}
           <span className="mld-inv-tecla">{copy.cotas.tecla}</span>
           {copy.rodape.atalhos.cotas}
+          <span className="mld-inv-tecla">{copy.corte.tecla}</span>
+          {copy.rodape.atalhos.corte}
         </span>
       ) : null}
     </footer>

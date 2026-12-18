@@ -7,7 +7,8 @@
  * Pintar | Animar | Testar), a escala do projeto em metros, escalar o modelo, a projeção, as cotas,
  * o pivô à vista, "Ver só a peça escolhida", o Testar (Pessoas, Custo, Coerência), os painéis
  * Proposta (com os marcos), Entrega e Apoios (com o "O que eu quero aprender"), os estudos (também o
- * das Cotas, pelo cartão da novidade) e a dica pedida.
+ * das Cotas, pelo cartão da novidade), o Corte das Vistas (só na tela, nunca gravado) e a dica
+ * pedida.
  *
  * Cada ação no modelo = UM `run` = um desfazer; o trabalho mora no campo `visionario` do documento
  * (formato 6, `scene/visionarioFormat.ts`). As contas puras moram em `visionarioScene.ts`.
@@ -53,6 +54,7 @@ import { scaleSceneNodesOnBase } from '../../../../scene/placement'
 import { restoreSceneVersion, saveSceneVersion } from '../../../../scene/sceneVersions'
 import { patchSceneVisionarioWork } from '../../../../scene/visionarioFormat'
 import type { EditorStore } from '../../../../state/editorStore'
+import type { SceneSection, SceneSectionAxis } from '../../../../viewport/planoDoCorte'
 import type { SceneViewportPort } from '../../../../viewport/sceneViewportTypes'
 import { isTypingTarget } from '../../../ui/interaction'
 import type { useSceneWorkshop } from '../useSceneWorkshop'
@@ -87,15 +89,33 @@ const copy = VISIONARIO_SCENE_COPY
 type Workshop = ReturnType<typeof useSceneWorkshop>
 
 const CHAVE_USADAS = 'sz:molda:visionario:usadas'
-function lerCotasUsadas(): boolean {
+/** As ferramentas novas desta faixa que a pessoa já viu (o selo "nova" some). */
+type VisionarioNova = 'cotas' | 'corte'
+function lerUsada(id: VisionarioNova): boolean {
   try {
     const raw = globalThis.localStorage?.getItem(CHAVE_USADAS)
     const list: unknown = raw ? JSON.parse(raw) : []
-    return Array.isArray(list) && list.includes('cotas')
+    return Array.isArray(list) && list.includes(id)
   } catch {
     return false
   }
 }
+function gravarUsada(id: VisionarioNova): void {
+  try {
+    const raw = globalThis.localStorage?.getItem(CHAVE_USADAS)
+    const list: unknown = raw ? JSON.parse(raw) : []
+    const lista = Array.isArray(list) ? list.filter((x) => typeof x === 'string') : []
+    globalThis.localStorage?.setItem(CHAVE_USADAS, JSON.stringify([...new Set([...lista, id])]))
+  } catch {
+    // Sem armazenamento: a carta volta na próxima vez.
+  }
+}
+
+/**
+ * O eixo do Corte que cada vista pede: a vista de frente olha ao longo de z, a de lado ao longo de
+ * x e a de cima ao longo de y (as direções de `VIEW_DIRECTIONS`). Na perspectiva, de frente.
+ */
+const EIXO_DA_VISTA: Record<string, SceneSectionAxis> = { frente: 'z', lado: 'x', cima: 'y' }
 
 const novoIdDeVersao = () =>
   typeof crypto !== 'undefined' && typeof crypto.randomUUID === 'function'
@@ -165,8 +185,12 @@ export function useVisionarioScene({
   const [fator, setFator] = useState<VisionarioFator>(1)
   const [painel, setPainel] = useState<VisionarioPainelId | null>(null)
   const [cotasOn, setCotasOn] = useState(false)
-  const [cotasUsadas, setCotasUsadas] = useState(lerCotasUsadas)
+  const [cotasUsadas, setCotasUsadas] = useState(() => lerUsada('cotas'))
   const [novidade, setNovidade] = useState(false)
+  // O Corte (só nas Vistas, só na sessão: nunca gravado).
+  const [corte, setCorte] = useState<SceneSection | null>(null)
+  const [corteUsado, setCorteUsado] = useState(() => lerUsada('corte'))
+  const [novidadeCorte, setNovidadeCorte] = useState(false)
   const [dica, setDica] = useState(false)
   const [estudo, setEstudo] = useState<VisionarioEstudo | null>(null)
   // Pessoas (só na sessão até o registro; o consentimento nunca é gravado)
@@ -342,17 +366,7 @@ export function useVisionarioScene({
   // ----- Cotas -----
   const marcarCotasUsadas = () => {
     setCotasUsadas(true)
-    try {
-      const raw = globalThis.localStorage?.getItem(CHAVE_USADAS)
-      const list: unknown = raw ? JSON.parse(raw) : []
-      const lista = Array.isArray(list) ? list.filter((x) => typeof x === 'string') : []
-      globalThis.localStorage?.setItem(
-        CHAVE_USADAS,
-        JSON.stringify([...new Set([...lista, 'cotas'])]),
-      )
-    } catch {
-      // Sem armazenamento: a carta volta na próxima vez.
-    }
+    gravarUsada('cotas')
   }
   const pickCotas = () => {
     if (cotasOn) {
@@ -395,6 +409,52 @@ export function useVisionarioScene({
   const tirarCota = (id: string) => {
     if (patch((w) => ({ cotas: (w.cotas ?? []).filter((c) => c.id !== id) })))
       say(copy.cotas.say.tirada)
+  }
+
+  // ----- Corte (Vistas, só na tela) -----
+  // Sair das Vistas (por qualquer caminho, também o Conferir do Inventor) tira o corte.
+  useEffect(() => {
+    if (tarefa === 'vistas') return
+    setCorte(null)
+    setNovidadeCorte(false)
+  }, [tarefa])
+  const tirarCorte = () => {
+    if (!corte) return
+    setCorte(null)
+    setNovidadeCorte(false)
+    say(copy.corte.say.tirado)
+  }
+  const pickCorte = () => {
+    if (corte) {
+      tirarCorte()
+      return
+    }
+    if (tarefa !== 'vistas') pickTarefa('vistas')
+    workshop.cancelGesture()
+    setCorte({ eixo: EIXO_DA_VISTA[inv.vista] ?? 'z', t: 0.5, invertido: false })
+    setNovidadeCorte(!corteUsado)
+    say(corteUsado ? copy.corte.say.on : copy.corte.say.nova)
+  }
+  const fecharNovidadeCorte = () => {
+    setCorteUsado(true)
+    gravarUsada('corte')
+    setNovidadeCorte(false)
+  }
+  const pickEixoCorte = (eixo: SceneSectionAxis) => {
+    if (!corte || corte.eixo === eixo) return
+    setCorte({ ...corte, eixo })
+    say(copy.corte.say.eixo[eixo])
+  }
+  /** A régua: 0 a 100 (onde o plano passa, do começo ao fim do modelo no eixo). */
+  const moverCorte = (valor: number) => {
+    if (!corte || !Number.isFinite(valor)) return
+    const t = Math.min(100, Math.max(0, Math.round(valor))) / 100
+    if (t !== corte.t) setCorte({ ...corte, t })
+  }
+  const inverterCorte = () => {
+    if (!corte) return
+    setCorte({ ...corte, invertido: !corte.invertido })
+    say(copy.corte.say.invertido)
   }
 
   // ----- Escala -----
@@ -820,11 +880,15 @@ export function useVisionarioScene({
   }
 
   // ----- teclado -----
-  /** Esc fecha a carta das cotas e o painel deste hook. */
+  /** Esc fecha a carta das cotas (ou do Corte) e o painel deste hook. */
   const onKey = (event: { key: string }) => {
     if (event.key !== 'Escape') return false
     if (novidade) {
       fecharNovidade()
+      return true
+    }
+    if (novidadeCorte) {
+      fecharNovidadeCorte()
       return true
     }
     if (painel) {
@@ -833,7 +897,10 @@ export function useVisionarioScene({
     }
     return false
   }
-  /** K abre as Cotas (a letra do dicionário comum, `MOLDA_TOOL_NAMES.dimensions`). */
+  /**
+   * K abre as Cotas e C liga ou tira o Corte (as letras do dicionário comum,
+   * `MOLDA_TOOL_NAMES.dimensions` e `.section`). Com Ctrl/Cmd/Alt nada muda (Ctrl+C segue copiar).
+   */
   const onTecla = (event: {
     key: string
     ctrlKey: boolean
@@ -842,7 +909,12 @@ export function useVisionarioScene({
     target: EventTarget | null
   }) => {
     if (event.ctrlKey || event.metaKey || event.altKey || isTypingTarget(event.target)) return false
-    if (event.key.toLowerCase() !== copy.cotas.tecla.toLowerCase()) return false
+    const key = event.key.toLowerCase()
+    if (key === copy.corte.tecla.toLowerCase()) {
+      pickCorte()
+      return true
+    }
+    if (key !== copy.cotas.tecla.toLowerCase()) return false
     pickCotas()
     return true
   }
@@ -859,6 +931,11 @@ export function useVisionarioScene({
         ? ('perspective' as const)
         : ('orthographic' as const),
     cartao: visionarioCartaoAtual(inv.vista, projecao),
+    /** O Corte que vai ao palco: só nas Vistas e com a tela do Visionário ativa. */
+    section: active && tarefa === 'vistas' ? corte : null,
+    corte,
+    corteUsado,
+    novidadeCorte,
     isolar,
     isolation,
     prever,
@@ -939,6 +1016,12 @@ export function useVisionarioScene({
     togglePrever,
     pickCotas,
     fecharNovidade,
+    pickCorte,
+    fecharNovidadeCorte,
+    pickEixoCorte,
+    moverCorte,
+    inverterCorte,
+    tirarCorte,
     cotar,
     tirarCota,
     pickEscala,

@@ -1,4 +1,5 @@
 import type { MoldaSceneDocument } from '../scene/document'
+import type { SceneSection } from '../viewport/planoDoCorte'
 import type { SceneReferenceGuideState } from '../viewport/SceneReferenceGuide'
 import type { SceneViewportCallbacks, SceneViewportFactory } from '../viewport/sceneViewportTypes'
 import type { CameraView } from '../viewport/types'
@@ -31,6 +32,8 @@ export function sceneViewportProbe() {
     isolation: readonly string[] | null
     /** Cada projeção pedida (`setProjection`, a Cônica do Visionário), em ordem. */
     projection: Array<'perspective' | 'orthographic'>
+    /** Cada Corte pedido (`setSection`, o do Visionário), em ordem; `null` = sem corte. */
+    section: Array<SceneSection | null>
   }> = []
   const factory: SceneViewportFactory = (_canvas, callbacks) => {
     const state: (typeof ports)[number] = {
@@ -48,6 +51,7 @@ export function sceneViewportProbe() {
       quadView: [],
       isolation: null,
       projection: [],
+      section: [],
     }
     ports.push(state)
     return {
@@ -76,6 +80,9 @@ export function sceneViewportProbe() {
       },
       setProjection: (projection) => {
         state.projection.push(projection)
+      },
+      setSection: (corte) => {
+        state.section.push(corte ? { ...corte } : null)
       },
       setMovementStep: (step) => {
         state.movementStep = step

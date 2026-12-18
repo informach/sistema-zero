@@ -7333,6 +7333,28 @@
   .mld-vis-pedir {
     flex: none;
   }
+  /* O Corte (C): a régua de onde o corte passa, com o valor à vista. */
+  .mld-vis-corte__regua {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+  }
+  .mld-vis-corte__rotulo {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.5rem;
+    font-size: 0.8125rem;
+    font-weight: 800;
+  }
+  .mld-vis-corte__valor {
+    font-variant-numeric: tabular-nums;
+  }
+  .mld-vis-corte__regua input[type="range"] {
+    width: 100%;
+    min-height: var(--mld-fx-item);
+    accent-color: #0e7c86;
+  }
 }
 
 /* Os rótulos das cotas por cima do canvas (HTML, fora das fotos e do .glb). */

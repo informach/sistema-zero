@@ -11,6 +11,7 @@ import {
   MeshStandardMaterial,
   NoColorSpace,
   type Object3D,
+  Plane,
   type Raycaster,
   SkinnedMesh,
   SRGBColorSpace,
@@ -53,6 +54,7 @@ import type { SceneAnimationPose } from '../scene/sampleAnimation'
 import type { SceneSkinBinding } from '../scene/skin'
 import { compileSceneSkinGeometry } from '../scene/skinPose'
 import { requireScene } from '../scene/validation'
+import { semOLadoCortado } from './planoDoCorte'
 import { SceneSkinResource } from './SceneSkinResource'
 import { SceneSurfaceQuery } from './SceneSurfaceQuery'
 import { applySceneGeometryUvUpload } from './sceneGeometryUvUpload'
@@ -142,6 +144,12 @@ export class SceneRenderResource {
     polygonOffsetUnits: 1,
   })
   private readonly hiddenBackMaterial = new MeshBasicMaterial({ visible: false })
+  /**
+   * O Corte do Visionário: UM plano, mudado no lugar e compartilhado por todos os materiais do
+   * modelo e pelo verso escuro (que vira o lado de dentro das peças cortadas). `null` = sem corte.
+   */
+  private readonly sectionPlanes = [new Plane()]
+  private section: Plane | null = null
   private readonly backs = new Map<Mesh, Mesh>()
   private readonly paints = new Map<string, PaintEntry>()
   private readonly frames = new Map<string, { source: SceneImageFlipbook; frame: number }>()
@@ -209,6 +217,28 @@ export class SceneRenderResource {
     this.backMaterial.transparent = on
     this.backMaterial.depthWrite = !on
     this.backMaterial.opacity = on ? SCENE_XRAY_ALPHA : 1
+  }
+
+  /**
+   * O Corte (só na tela): corta os materiais do modelo, inclusive os que o próximo documento
+   * trouxer, e o verso escuro, que aparece pela abertura como o lado de dentro. Guias, mesa,
+   * Guardiã e cotas moram fora deste `root` e não são cortados. `null` tira tudo.
+   */
+  setSection(plane: Plane | null): void {
+    if (this.disposed) return
+    const was = this.section !== null
+    if (plane) this.sectionPlanes[0]!.copy(plane)
+    this.section = plane ? this.sectionPlanes[0]! : null
+    if (was === (plane !== null)) return
+    const planes = plane ? this.sectionPlanes : null
+    for (const entry of this.materials.values()) entry.resource.setClipping(planes)
+    this.backMaterial.clippingPlanes = planes
+    this.backMaterial.needsUpdate = true
+  }
+
+  /** O plano do corte em vigor (`null` = sem corte): o toque ignora o lado cortado. */
+  get sectionPlane(): Plane | null {
+    return this.section
   }
 
   /** Workshop-only backs, hidden while the thumbnail is taken. */
@@ -322,7 +352,8 @@ export class SceneRenderResource {
           ? this.surfaces.intersect(object, raycaster)
           : raycaster.intersectObject(object, false)),
       )
-    return hits.sort((a, b) => a.distance - b.distance)
+    // O lado cortado pelo Corte não recebe toque nem pincel.
+    return semOLadoCortado(hits, this.section).sort((a, b) => a.distance - b.distance)
   }
 
   faceFor(object: Object3D, triangle: number): string | null {
@@ -580,6 +611,7 @@ export class SceneRenderResource {
     for (const [id, prepared] of preparedMaterials) {
       const resource = this.materials.get(id)?.resource ?? new SceneMaterialResource()
       resource.setXray(this.xray)
+      resource.setClipping(this.section ? this.sectionPlanes : null)
       resource.update({
         source: prepared.source,
         base: prepared.base,

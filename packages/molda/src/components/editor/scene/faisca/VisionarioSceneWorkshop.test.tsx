@@ -337,6 +337,97 @@ describe('Molda do Visionário: a tela', () => {
   })
 })
 
+describe('Molda do Visionário: o Corte', () => {
+  test('Corte (C) nas Vistas: nova, eixos, régua, inverter e tirar chegam ao palco; nunca no documento', async () => {
+    const f = mount()
+    try {
+      await pronto(f)
+      const port = () => f.probe.ports[0]!
+      const antes = doc(f.editor)
+      tarefa(c.tarefas.vistas)
+      // O selo "nova" até o primeiro uso; o botão com a letra do dicionário comum.
+      const botao = button(new RegExp(`^${c.corte.nome}`))
+      expect(botao.getAttribute('aria-keyshortcuts')).toBe('C')
+      expect(botao.getAttribute('title')).toBe('Corte (C)')
+      expect(within(botao).getByText(c.corte.nova)).toBeTruthy()
+      expect(port().section.at(-1) ?? null).toBeNull()
+      fireEvent.click(botao)
+      expect(port().section.at(-1)).toEqual({ eixo: 'z', t: 0.5, invertido: false })
+      expect(rodape()).toBe(c.corte.say.nova)
+      // A carta da novidade: o que faz, quando usar e "Usar no modelo" (fica vista).
+      const carta = screen.getByRole('region', { name: c.corte.nome })
+      expect(within(carta).getByText(c.corte.faz)).toBeTruthy()
+      fireEvent.click(within(carta).getByRole('button', { name: c.corte.usar }))
+      expect(screen.queryByRole('region', { name: c.corte.nome })).toBeNull()
+      expect(screen.queryByText(c.corte.nova)).toBeNull()
+      expect(globalThis.localStorage?.getItem('sz:molda:visionario:usadas')).toContain('corte')
+      // Frente | Lado | Cima trocam o eixo do plano.
+      const eixos = within(screen.getByRole('group', { name: c.corte.eixos.group }))
+      fireEvent.click(eixos.getByRole('button', { name: c.corte.eixos.y }))
+      expect(port().section.at(-1)).toEqual({ eixo: 'y', t: 0.5, invertido: false })
+      expect(rodape()).toBe(c.corte.say.eixo.y)
+      fireEvent.click(eixos.getByRole('button', { name: c.corte.eixos.x }))
+      expect(port().section.at(-1)?.eixo).toBe('x')
+      // A régua de 0 a 100, com o valor à vista.
+      const regua = screen.getByRole('slider', { name: c.corte.onde })
+      fireEvent.change(regua, { target: { value: '30' } })
+      expect(port().section.at(-1)).toEqual({ eixo: 'x', t: 0.3, invertido: false })
+      expect(screen.getByText(c.corte.valor(30))).toBeTruthy()
+      fireEvent.click(button(c.corte.inverter))
+      expect(port().section.at(-1)).toEqual({ eixo: 'x', t: 0.3, invertido: true })
+      expect(button(c.corte.inverter).getAttribute('aria-pressed')).toBe('true')
+      fireEvent.click(button(c.corte.tirar))
+      expect(port().section.at(-1)).toBeNull()
+      expect(rodape()).toBe(c.corte.say.tirado)
+      expect(screen.queryByRole('slider', { name: c.corte.onde })).toBeNull()
+      // Só na tela: o documento é o mesmo e não há passo de desfazer.
+      expect(doc(f.editor)).toBe(antes)
+      expect(undoCount(f.editor)).toBe(0)
+    } finally {
+      f.close()
+    }
+  })
+
+  test('o C liga e tira o Corte (levando às Vistas); Ctrl+C não; trocar de tarefa tira o corte', async () => {
+    globalThis.localStorage?.setItem('sz:molda:visionario:usadas', JSON.stringify(['corte']))
+    const f = mount()
+    try {
+      await pronto(f)
+      const port = () => f.probe.ports[0]!
+      const raiz = document.querySelector('[data-mld-visionario]')!
+      fireEvent.keyDown(raiz, { key: 'c', ctrlKey: true })
+      expect(port().section.filter(Boolean)).toHaveLength(0)
+      // Já usado: sem selo nem carta.
+      fireEvent.keyDown(raiz, { key: 'c' })
+      expect(
+        tarefas().getByRole('button', { name: c.tarefas.vistas }).getAttribute('aria-pressed'),
+      ).toBe('true')
+      expect(port().section.at(-1)).toEqual({ eixo: 'z', t: 0.5, invertido: false })
+      expect(screen.queryByText(c.corte.nova)).toBeNull()
+      expect(screen.queryByRole('region', { name: c.corte.nome })).toBeNull()
+      expect(rodape()).toBe(c.corte.say.on)
+      fireEvent.keyDown(raiz, { key: 'C' })
+      expect(port().section.at(-1)).toBeNull()
+      // De novo, com a vista de cima: o corte nasce no eixo dela.
+      fireEvent.click(button('Cima'))
+      fireEvent.keyDown(raiz, { key: 'c' })
+      expect(port().section.at(-1)).toEqual({ eixo: 'y', t: 0.5, invertido: false })
+      // Sair das Vistas tira o corte; voltar não o traz de volta.
+      tarefa(c.tarefas.montar)
+      expect(port().section.at(-1)).toBeNull()
+      tarefa(c.tarefas.vistas)
+      expect(port().section.at(-1)).toBeNull()
+      expect(button(new RegExp(`^${c.corte.nome}`)).getAttribute('aria-pressed')).toBe('false')
+      // O atalho no rodapé, como o das Cotas.
+      expect(document.querySelector('.mld-inv-atalhos')?.textContent ?? '').toContain(
+        `${c.corte.tecla}${c.rodape.atalhos.corte}`,
+      )
+    } finally {
+      f.close()
+    }
+  })
+})
+
 describe('Molda do Visionário: o estudo das Cotas', () => {
   test('"Experimentar num estudo" abre o estudo das Cotas e o "Voltar ao modelo" tira as cotas dele', async () => {
     const f = mount()

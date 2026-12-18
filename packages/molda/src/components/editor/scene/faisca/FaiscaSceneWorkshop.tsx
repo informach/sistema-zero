@@ -816,7 +816,10 @@ export function FaiscaSceneWorkshop({
                 view: arquiteto ? arq.mais.palco.view : inv.palco.view,
                 quad: arquiteto ? arq.mais.palco.quad : inv.palco.quad,
                 // O Visionário: "Ver só a peça escolhida" (o isolamento de sessão da oficina).
-                ...(visionario ? { isolation: vis.isolation, projection: vis.projection } : {}),
+                // e o Corte (só nas Vistas, só na tela).
+                ...(visionario
+                  ? { isolation: vis.isolation, projection: vis.projection, section: vis.section }
+                  : {}),
                 groundLabels: inv.apoios.casas,
                 onSelect: arquiteto ? arq.pick : inv.pick,
                 label: INVENTOR_SCENE_COPY.stage.label(

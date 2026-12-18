@@ -4,6 +4,7 @@
  * guarda a voz de cada uma em cache, `aulas/voz/<hash>.mp3`): nada aqui leva texto da criança.
  * pt-BR, sem travessão.
  */
+import { MOLDA_TOOL_NAMES } from '@sistemazero/core/creator-tools/tool-names'
 
 /**
  * As peças do trilho, com o artigo certo para as frases ("A bola", "O bloco"). A Faísca tem as
@@ -1780,6 +1781,32 @@ export const VISIONARIO_SCENE_COPY = {
       cheia: 'Chegou ao máximo de 16 cotas.',
     },
   },
+  /** O Corte (C, `MOLDA_TOOL_NAMES.section`): só na tela, nas Vistas. */
+  corte: {
+    nome: MOLDA_TOOL_NAMES.section.nome,
+    tecla: MOLDA_TOOL_NAMES.section.tecla,
+    nova: 'nova nesta faixa',
+    oQueFaz: 'O que faz',
+    quandoUsar: 'Quando usar',
+    faz: 'Corta o modelo só na tela para você ver o que tem dentro. O modelo não muda.',
+    quando:
+      'Para conferir paredes, vãos e peças escondidas, como a escada atrás da porta da torre.',
+    usar: 'Usar no modelo',
+    rotulo: 'Corte para ver dentro',
+    eixos: { group: 'Cortar olhando de', z: 'Frente', x: 'Lado', y: 'Cima' },
+    onde: 'Onde o corte passa',
+    valor: (n: number) => `${n}%`,
+    inverter: 'Inverter o lado',
+    tirar: 'Tirar o corte',
+    nota: 'O corte é só da tela: fica fora da foto, do arquivo e do .glb. O lado de dentro das peças aparece mais escuro.',
+    say: {
+      nova: 'Corte: nova nesta faixa.',
+      on: 'Corte ligado. Mexa na régua para ver dentro do modelo.',
+      eixo: { z: 'Corte de frente.', x: 'Corte de lado.', y: 'Corte de cima.' },
+      invertido: 'Agora aparece o outro lado do corte.',
+      tirado: 'Corte tirado. O modelo inteiro de novo.',
+    },
+  },
   escala: {
     rotulo: 'Escala do projeto',
     metrosPorBloco: 'Metros por bloco',
@@ -2109,6 +2136,7 @@ export const VISIONARIO_SCENE_COPY = {
       tamanho: 'tamanho',
       vistas: 'vistas',
       cotas: 'cotas',
+      corte: 'corte',
     },
   },
   palco: (vista: string, name: string) => `${name}, vista ${vista}`,

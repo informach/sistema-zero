@@ -34,5 +34,8 @@ describe('nomes e letras das ferramentas', () => {
     expect(PINTA_VECTOR_TOOL_NAMES.pen.tecla).toBe('P')
     expect(PINTA_PIXEL_TOOL_NAMES.pencil.tecla).toBe('P')
     expect(MOLDA_TOOL_NAMES.move.tecla).toBe('G')
+    // As do Visionário: as Cotas no K e o Corte no C (livre no Molda; Ctrl+C segue copiar).
+    expect(MOLDA_TOOL_NAMES.dimensions).toEqual({ nome: 'Cotas', tecla: 'K' })
+    expect(MOLDA_TOOL_NAMES.section).toEqual({ nome: 'Corte', tecla: 'C' })
   })
 })
