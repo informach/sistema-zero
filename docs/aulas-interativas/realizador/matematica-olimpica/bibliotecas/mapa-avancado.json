@@ -1,0 +1,991 @@
+{
+  "biblioteca": "matematica-realizador-avancado",
+  "versao": 2,
+  "jogos": [
+    {
+      "numero": 1,
+      "titulo": "Números sem repetição",
+      "rodadas": [
+        [
+          {
+            "chave": "mo.realizador.decimal.advanced.1",
+            "etapa": 1,
+            "caso": 0,
+            "transferencia": false
+          }
+        ],
+        [
+          {
+            "chave": "mo.realizador.decimal.advanced.2",
+            "etapa": 1,
+            "caso": 1,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.realizador.decimal.advanced.3",
+            "etapa": 1,
+            "caso": 2,
+            "transferencia": false
+          }
+        ],
+        [
+          {
+            "chave": "mo.realizador.decimal.advanced.4",
+            "etapa": 1,
+            "caso": 3,
+            "transferencia": false
+          }
+        ]
+      ],
+      "ponte": "Uma fechadura aceita senhas de três dígitos, inclusive com zero no início. Usando 0, 4 e 9 uma vez cada, quantas senhas há?"
+    },
+    {
+      "numero": 2,
+      "titulo": "Transferências e saldo",
+      "rodadas": [
+        [
+          {
+            "chave": "mo.realizador.igualdade.advanced.1",
+            "etapa": 1,
+            "caso": 4,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.realizador.igualdade.advanced.2",
+            "etapa": 1,
+            "caso": 5,
+            "transferencia": false
+          }
+        ],
+        [
+          {
+            "chave": "mo.realizador.igualdade.advanced.3",
+            "etapa": 1,
+            "caso": 6,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.realizador.igualdade.advanced.4",
+            "etapa": 1,
+            "caso": 7,
+            "transferencia": false
+          }
+        ],
+        [
+          {
+            "chave": "mo.realizador.invariante.advanced.1",
+            "etapa": 1,
+            "caso": 8,
+            "transferencia": false
+          }
+        ]
+      ],
+      "ponte": "Dois estoques têm 38 e 22 caixas. Quantas devem passar do maior para o menor para igualá-los?"
+    },
+    {
+      "numero": 3,
+      "titulo": "Trocas e lotes",
+      "rodadas": [
+        [
+          {
+            "chave": "mo.realizador.trocas-posicionais.advanced.1",
+            "etapa": 1,
+            "caso": 9,
+            "transferencia": false
+          }
+        ],
+        [
+          {
+            "chave": "mo.realizador.multiplicar-decompor.advanced.1",
+            "etapa": 1,
+            "caso": 10,
+            "transferencia": false
+          }
+        ],
+        [
+          {
+            "chave": "mo.realizador.divisao-euclidiana.advanced.1",
+            "etapa": 1,
+            "caso": 11,
+            "transferencia": false
+          }
+        ]
+      ],
+      "ponte": "Há 251 encomendas e cada viagem leva até 12. Qual é o mínimo de viagens para entregar todas?"
+    },
+    {
+      "numero": 4,
+      "titulo": "Divisão e resto",
+      "rodadas": [
+        [
+          {
+            "chave": "mo.realizador.operacoes.advanced.1",
+            "etapa": 1,
+            "caso": 12,
+            "transferencia": false
+          }
+        ],
+        [
+          {
+            "chave": "mo.realizador.operacoes.advanced.2",
+            "etapa": 1,
+            "caso": 13,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.realizador.operacoes.advanced.3",
+            "etapa": 1,
+            "caso": 14,
+            "transferencia": false
+          }
+        ],
+        [
+          {
+            "chave": "mo.realizador.operacoes.advanced.4",
+            "etapa": 1,
+            "caso": 15,
+            "transferencia": false
+          }
+        ]
+      ],
+      "ponte": "Um relatório registra 7 pacotes de 8 itens mais 10 itens soltos. Depois de completar todos os pacotes possíveis, quantos sobram soltos?"
+    },
+    {
+      "numero": 5,
+      "titulo": "Pontos e intervalos",
+      "rodadas": [
+        [
+          {
+            "chave": "mo.realizador.fila.advanced.1",
+            "etapa": 1,
+            "caso": 16,
+            "transferencia": false
+          }
+        ],
+        [
+          {
+            "chave": "mo.realizador.relogio.advanced.1",
+            "etapa": 1,
+            "caso": 17,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.realizador.relogio.advanced.2",
+            "etapa": 1,
+            "caso": 18,
+            "transferencia": false
+          }
+        ],
+        [
+          {
+            "chave": "mo.realizador.relogio.advanced.3",
+            "etapa": 1,
+            "caso": 19,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.realizador.relogio.advanced.4",
+            "etapa": 1,
+            "caso": 20,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.realizador.calendario.advanced.1",
+            "etapa": 1,
+            "caso": 21,
+            "transferencia": false
+          }
+        ]
+      ],
+      "ponte": "Um sensor registra a temperatura de 15 em 15 minutos, das 8h às 9h, incluindo as duas pontas. Quantos registros faz?"
+    },
+    {
+      "numero": 6,
+      "titulo": "Unidades e cortes",
+      "rodadas": [
+        [
+          {
+            "chave": "mo.realizador.regua.advanced.1",
+            "etapa": 1,
+            "caso": 22,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.realizador.medidas-unidades.advanced.1",
+            "etapa": 1,
+            "caso": 23,
+            "transferencia": false
+          }
+        ],
+        [
+          {
+            "chave": "mo.realizador.mdc.advanced.1",
+            "etapa": 1,
+            "caso": 24,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.realizador.mdc.advanced.2",
+            "etapa": 1,
+            "caso": 25,
+            "transferencia": false
+          }
+        ],
+        [
+          {
+            "chave": "mo.realizador.mdc.advanced.3",
+            "etapa": 1,
+            "caso": 26,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.realizador.mdc.advanced.4",
+            "etapa": 1,
+            "caso": 27,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.realizador.algoritmos.advanced.1",
+            "etapa": 1,
+            "caso": 28,
+            "transferencia": false
+          }
+        ]
+      ],
+      "ponte": "Para dividir cabos de 42 m e 70 m em trechos iguais, sem sobra, qual é o maior comprimento possível?"
+    },
+    {
+      "numero": 7,
+      "titulo": "Bases de cálculo",
+      "rodadas": [
+        [
+          {
+            "chave": "mo.realizador.fracoes.advanced.1",
+            "etapa": 1,
+            "caso": 29,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.realizador.fracoes.advanced.2",
+            "etapa": 1,
+            "caso": 30,
+            "transferencia": false
+          }
+        ],
+        [
+          {
+            "chave": "mo.realizador.fracoes.advanced.3",
+            "etapa": 1,
+            "caso": 31,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.realizador.fracoes.advanced.4",
+            "etapa": 1,
+            "caso": 32,
+            "transferencia": false
+          }
+        ],
+        [
+          {
+            "chave": "mo.realizador.porcentagem.advanced.1",
+            "etapa": 1,
+            "caso": 33,
+            "transferencia": false
+          }
+        ]
+      ],
+      "ponte": "Um orçamento de R$ 800 aumenta 25% e depois cai 25%. Qual é o valor final?"
+    },
+    {
+      "numero": 8,
+      "titulo": "Área e contorno",
+      "rodadas": [
+        [
+          {
+            "chave": "mo.realizador.perimetro.advanced.1",
+            "etapa": 1,
+            "caso": 34,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.realizador.perimetro.advanced.2",
+            "etapa": 1,
+            "caso": 35,
+            "transferencia": false
+          }
+        ],
+        [
+          {
+            "chave": "mo.realizador.perimetro.advanced.3",
+            "etapa": 1,
+            "caso": 36,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.realizador.perimetro.advanced.4",
+            "etapa": 1,
+            "caso": 37,
+            "transferencia": false
+          }
+        ],
+        [
+          {
+            "chave": "mo.realizador.extremos.advanced.1",
+            "etapa": 1,
+            "caso": 38,
+            "transferencia": false
+          }
+        ]
+      ],
+      "ponte": "Uma horta retangular de 24 m² terá lados inteiros em metros. Qual o menor comprimento de cerca para fechá-la?"
+    },
+    {
+      "numero": 9,
+      "titulo": "Média e mediana",
+      "rodadas": [
+        [
+          {
+            "chave": "mo.realizador.dados.advanced.1",
+            "etapa": 1,
+            "caso": 39,
+            "transferencia": false
+          }
+        ],
+        [
+          {
+            "chave": "mo.realizador.dados.advanced.2",
+            "etapa": 1,
+            "caso": 40,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.realizador.dados.advanced.3",
+            "etapa": 1,
+            "caso": 41,
+            "transferencia": false
+          }
+        ],
+        [
+          {
+            "chave": "mo.realizador.dados.advanced.4",
+            "etapa": 1,
+            "caso": 42,
+            "transferencia": false
+          }
+        ]
+      ],
+      "ponte": "Os tempos de espera foram 8, 9, 10, 11 e 12 minutos. Se o último passar a 52, qual medida muda mais?"
+    },
+    {
+      "numero": 10,
+      "titulo": "Grupos e interseções",
+      "rodadas": [
+        [
+          {
+            "chave": "mo.realizador.conjuntos.advanced.1",
+            "etapa": 1,
+            "caso": 43,
+            "transferencia": false
+          }
+        ],
+        [
+          {
+            "chave": "mo.realizador.conjuntos.advanced.2",
+            "etapa": 1,
+            "caso": 44,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.realizador.conjuntos.advanced.3",
+            "etapa": 1,
+            "caso": 45,
+            "transferencia": false
+          }
+        ],
+        [
+          {
+            "chave": "mo.realizador.conjuntos.advanced.4",
+            "etapa": 1,
+            "caso": 46,
+            "transferencia": false
+          }
+        ]
+      ],
+      "ponte": "De 40 pessoas, 22 usam ônibus, 18 usam trem e 7 usam ambos. Quantas não usam nenhum desses meios?"
+    },
+    {
+      "numero": 11,
+      "titulo": "Códigos e escolhas",
+      "rodadas": [
+        [
+          {
+            "chave": "mo.realizador.contagem.advanced.1",
+            "etapa": 1,
+            "caso": 47,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.realizador.contagem.advanced.2",
+            "etapa": 1,
+            "caso": 48,
+            "transferencia": false
+          }
+        ],
+        [
+          {
+            "chave": "mo.realizador.contagem.advanced.3",
+            "etapa": 1,
+            "caso": 49,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.realizador.contagem.advanced.4",
+            "etapa": 1,
+            "caso": 50,
+            "transferencia": false
+          }
+        ],
+        [
+          {
+            "chave": "mo.realizador.repeticao-combinatoria.advanced.1",
+            "etapa": 1,
+            "caso": 51,
+            "transferencia": false
+          }
+        ]
+      ],
+      "ponte": "Seis pessoas podem compor uma dupla de trabalho sem cargos distintos. Quantas duplas diferentes há?"
+    },
+    {
+      "numero": 12,
+      "titulo": "Garantias e restrições",
+      "rodadas": [
+        [
+          {
+            "chave": "mo.realizador.gavetas.advanced.1",
+            "etapa": 1,
+            "caso": 52,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.realizador.gavetas.advanced.2",
+            "etapa": 1,
+            "caso": 53,
+            "transferencia": false
+          }
+        ],
+        [
+          {
+            "chave": "mo.realizador.gavetas.advanced.3",
+            "etapa": 1,
+            "caso": 54,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.realizador.gavetas.advanced.4",
+            "etapa": 1,
+            "caso": 55,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.realizador.combinatoria.advanced.1",
+            "etapa": 1,
+            "caso": 56,
+            "transferencia": false
+          }
+        ],
+        [
+          {
+            "chave": "mo.realizador.combinatoria.advanced.2",
+            "etapa": 1,
+            "caso": 57,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.realizador.combinatoria.advanced.3",
+            "etapa": 1,
+            "caso": 58,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.realizador.combinatoria.advanced.4",
+            "etapa": 1,
+            "caso": 59,
+            "transferencia": false
+          }
+        ]
+      ],
+      "ponte": "Ao distribuir 17 chamados entre quatro equipes, alguma necessariamente recebe pelo menos cinco?"
+    },
+    {
+      "numero": 13,
+      "titulo": "Eventos e evidências",
+      "rodadas": [
+        [
+          {
+            "chave": "mo.realizador.logica.advanced.1",
+            "etapa": 1,
+            "caso": 60,
+            "transferencia": false
+          }
+        ],
+        [
+          {
+            "chave": "mo.realizador.probabilidade.advanced.1",
+            "etapa": 1,
+            "caso": 61,
+            "transferencia": false
+          }
+        ],
+        [
+          {
+            "chave": "mo.realizador.condicional.advanced.1",
+            "etapa": 1,
+            "caso": 62,
+            "transferencia": false
+          }
+        ]
+      ],
+      "ponte": "Em duas moedas justas independentes, A é obter cara na primeira e B é obter cara na segunda. Os eventos podem ocorrer juntos e ser independentes?"
+    },
+    {
+      "numero": 14,
+      "titulo": "Rotas com desvio",
+      "rodadas": [
+        [
+          {
+            "chave": "mo.realizador.caminhos.advanced.1",
+            "etapa": 1,
+            "caso": 63,
+            "transferencia": false
+          }
+        ],
+        [
+          {
+            "chave": "mo.realizador.caminhos.advanced.2",
+            "etapa": 1,
+            "caso": 64,
+            "transferencia": false
+          }
+        ],
+        [
+          {
+            "chave": "mo.realizador.caminhos.advanced.3",
+            "etapa": 1,
+            "caso": 65,
+            "transferencia": false
+          }
+        ]
+      ],
+      "ponte": "Para chegar a (2,2) desde (0,0), só é permitido subir ou ir à direita uma unidade por vez. Quantas rotas evitam (1,1)?"
+    },
+    {
+      "numero": 15,
+      "titulo": "Ciclos e padrões",
+      "rodadas": [
+        [
+          {
+            "chave": "mo.realizador.ciclo.advanced.1",
+            "etapa": 1,
+            "caso": 66,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.realizador.ciclo.advanced.2",
+            "etapa": 1,
+            "caso": 67,
+            "transferencia": false
+          }
+        ],
+        [
+          {
+            "chave": "mo.realizador.ciclo.advanced.3",
+            "etapa": 1,
+            "caso": 68,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.realizador.ciclo.advanced.4",
+            "etapa": 1,
+            "caso": 69,
+            "transferencia": false
+          }
+        ],
+        [
+          {
+            "chave": "mo.realizador.recorrencia.advanced.1",
+            "etapa": 1,
+            "caso": 70,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.realizador.quadrados-magicos.advanced.1",
+            "etapa": 1,
+            "caso": 71,
+            "transferencia": false
+          }
+        ]
+      ],
+      "ponte": "Um plantão repete a ordem A, B, C, D. Se hoje é a vez de B, quem assume daqui a 30 dias?"
+    },
+    {
+      "numero": 16,
+      "titulo": "Equações e sistemas",
+      "rodadas": [
+        [
+          {
+            "chave": "mo.realizador.equacao.advanced.1",
+            "etapa": 1,
+            "caso": 72,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.realizador.equacao.advanced.2",
+            "etapa": 1,
+            "caso": 73,
+            "transferencia": false
+          }
+        ],
+        [
+          {
+            "chave": "mo.realizador.equacao.advanced.3",
+            "etapa": 1,
+            "caso": 74,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.realizador.equacao.advanced.4",
+            "etapa": 1,
+            "caso": 75,
+            "transferencia": false
+          }
+        ],
+        [
+          {
+            "chave": "mo.realizador.sistemas.advanced.1",
+            "etapa": 1,
+            "caso": 76,
+            "transferencia": false
+          }
+        ]
+      ],
+      "ponte": "Um terreno quadrado tem área de 81 m². Quantos comprimentos de lado são possíveis?"
+    },
+    {
+      "numero": 17,
+      "titulo": "Raízes e sinais",
+      "rodadas": [
+        [
+          {
+            "chave": "mo.realizador.potencias.advanced.1",
+            "etapa": 1,
+            "caso": 77,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.realizador.potencias.advanced.2",
+            "etapa": 1,
+            "caso": 78,
+            "transferencia": false
+          }
+        ],
+        [
+          {
+            "chave": "mo.realizador.potencias.advanced.3",
+            "etapa": 1,
+            "caso": 79,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.realizador.potencias.advanced.4",
+            "etapa": 1,
+            "caso": 80,
+            "transferencia": false
+          }
+        ],
+        [
+          {
+            "chave": "mo.realizador.radicais.advanced.1",
+            "etapa": 1,
+            "caso": 81,
+            "transferencia": false
+          }
+        ]
+      ],
+      "ponte": "Uma leitura de posição é x = −12 m. Quanto vale √(x²)?"
+    },
+    {
+      "numero": 18,
+      "titulo": "Mínimos e funções",
+      "rodadas": [
+        [
+          {
+            "chave": "mo.realizador.funcao.advanced.1",
+            "etapa": 1,
+            "caso": 82,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.realizador.funcao.advanced.2",
+            "etapa": 1,
+            "caso": 83,
+            "transferencia": false
+          }
+        ],
+        [
+          {
+            "chave": "mo.realizador.funcao.advanced.3",
+            "etapa": 1,
+            "caso": 84,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.realizador.funcao.advanced.4",
+            "etapa": 1,
+            "caso": 85,
+            "transferencia": false
+          }
+        ],
+        [
+          {
+            "chave": "mo.realizador.funcional.advanced.1",
+            "etapa": 1,
+            "caso": 86,
+            "transferencia": false
+          }
+        ]
+      ],
+      "ponte": "Uma perda é modelada por (t − 8)² + 12 para t real. Em que valor de t ela é mínima?"
+    },
+    {
+      "numero": 19,
+      "titulo": "Fatores e raízes",
+      "rodadas": [
+        [
+          {
+            "chave": "mo.realizador.polinomio.advanced.1",
+            "etapa": 1,
+            "caso": 87,
+            "transferencia": false
+          }
+        ],
+        [
+          {
+            "chave": "mo.realizador.polinomio.advanced.2",
+            "etapa": 1,
+            "caso": 88,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.realizador.polinomio.advanced.3",
+            "etapa": 1,
+            "caso": 89,
+            "transferencia": false
+          }
+        ],
+        [
+          {
+            "chave": "mo.realizador.polinomio.advanced.4",
+            "etapa": 1,
+            "caso": 90,
+            "transferencia": false
+          }
+        ]
+      ],
+      "ponte": "Um painel retangular tem lados que somam 13 m e área de 40 m². Quais são os lados?"
+    },
+    {
+      "numero": 20,
+      "titulo": "Provas e limites",
+      "rodadas": [
+        [
+          {
+            "chave": "mo.realizador.paridade.advanced.1",
+            "etapa": 1,
+            "caso": 91,
+            "transferencia": false
+          }
+        ],
+        [
+          {
+            "chave": "mo.realizador.divisibilidade.advanced.1",
+            "etapa": 1,
+            "caso": 92,
+            "transferencia": false
+          }
+        ],
+        [
+          {
+            "chave": "mo.realizador.inducao.advanced.1",
+            "etapa": 1,
+            "caso": 93,
+            "transferencia": false
+          }
+        ]
+      ],
+      "ponte": "Uma rotina soma os primeiros n inteiros positivos. Conferir a fórmula para os primeiros 100 valores prova que vale para todo n positivo?"
+    },
+    {
+      "numero": 21,
+      "titulo": "Escala e área",
+      "rodadas": [
+        [
+          {
+            "chave": "mo.realizador.area.advanced.1",
+            "etapa": 1,
+            "caso": 94,
+            "transferencia": false
+          }
+        ],
+        [
+          {
+            "chave": "mo.realizador.proporcao.advanced.1",
+            "etapa": 1,
+            "caso": 95,
+            "transferencia": false
+          }
+        ],
+        [
+          {
+            "chave": "mo.realizador.semelhanca.advanced.1",
+            "etapa": 1,
+            "caso": 96,
+            "transferencia": false
+          }
+        ]
+      ],
+      "ponte": "Uma planta é ampliada com fator 3 em todas as direções. Quanto passa a medir no papel uma região que ocupava 8 cm²?"
+    },
+    {
+      "numero": 22,
+      "titulo": "Ângulos e limites",
+      "rodadas": [
+        [
+          {
+            "chave": "mo.realizador.poligonos.advanced.1",
+            "etapa": 1,
+            "caso": 97,
+            "transferencia": false
+          }
+        ],
+        [
+          {
+            "chave": "mo.realizador.angulos.advanced.1",
+            "etapa": 1,
+            "caso": 98,
+            "transferencia": false
+          }
+        ],
+        [
+          {
+            "chave": "mo.realizador.trigonometria.advanced.1",
+            "etapa": 1,
+            "caso": 99,
+            "transferencia": false
+          }
+        ]
+      ],
+      "ponte": "Duas hastes de 4 m e 9 m formam dois lados de um triângulo. Qual a maior área possível?"
+    },
+    {
+      "numero": 23,
+      "titulo": "Distâncias e planos",
+      "rodadas": [
+        [
+          {
+            "chave": "mo.realizador.coordenadas.advanced.1",
+            "etapa": 1,
+            "caso": 100,
+            "transferencia": false
+          }
+        ],
+        [
+          {
+            "chave": "mo.realizador.pitagoras.advanced.1",
+            "etapa": 1,
+            "caso": 101,
+            "transferencia": false
+          }
+        ],
+        [
+          {
+            "chave": "mo.realizador.analitica3d.advanced.1",
+            "etapa": 1,
+            "caso": 102,
+            "transferencia": false
+          }
+        ]
+      ],
+      "ponte": "Uma trajetória segue (2 + t, 4 − t, 3). Quantos pontos dela estão no plano z = 3?"
+    },
+    {
+      "numero": 24,
+      "titulo": "Formas e projeções",
+      "rodadas": [
+        [
+          {
+            "chave": "mo.realizador.circulo.advanced.1",
+            "etapa": 1,
+            "caso": 103,
+            "transferencia": false
+          },
+          {
+            "chave": "mo.realizador.espacial.advanced.1",
+            "etapa": 1,
+            "caso": 104,
+            "transferencia": false
+          }
+        ],
+        [
+          {
+            "chave": "mo.realizador.transformacoes.advanced.1",
+            "etapa": 1,
+            "caso": 105,
+            "transferencia": false
+          }
+        ],
+        [
+          {
+            "chave": "mo.realizador.cubos.advanced.1",
+            "etapa": 1,
+            "caso": 106,
+            "transferencia": false
+          }
+        ]
+      ],
+      "ponte": "Duas caixas retangulares têm largura e altura iguais. A segunda tem o triplo da profundidade. A vista frontal permite saber qual tem maior volume?"
+    },
+    {
+      "numero": 25,
+      "titulo": "Oficina 3D",
+      "rodadas": [
+        [
+          {
+            "chave": "mo.realizador.oficina-pecas.advanced",
+            "etapa": 1,
+            "caso": 107,
+            "transferencia": false
+          }
+        ],
+        [
+          {
+            "chave": "mo.realizador.oficina-pecas.advanced",
+            "etapa": 2,
+            "caso": 108,
+            "transferencia": false
+          }
+        ],
+        [
+          {
+            "chave": "mo.realizador.oficina-pecas.advanced",
+            "etapa": 3,
+            "caso": 109,
+            "transferencia": false
+          }
+        ]
+      ],
+      "ponte": "Um conjunto de 24 cubos unitários em peças rígidas deve preencher um bloco 4 × 3 × 2. O volume total, sozinho, garante o encaixe?"
+    }
+  ]
+}
