@@ -10,9 +10,11 @@ import {
 } from '@sistemazero/core/creations'
 import { canonicalLessonCreationObjectKey } from '@sistemazero/core/creations/lesson-creation-intent'
 import { moldaContentFingerprint } from '@sistemazero/core/creations/molda-content-fingerprint'
+import { MOLDA_SCENE_FORMAT_VERSION } from '@sistemazero/core/creations/molda-format'
 import { pensaContentFingerprint } from '@sistemazero/core/creations/pensa-content-fingerprint'
 import { emptyPensaBoard } from '@sistemazero/core/pensa'
 import { createLessonSceneDocument, sceneToJsonText } from '@sistemazero/molda/scene-document'
+import { LESSON_MOLDA_MAX_READ_VERSION } from '../src/lib/lesson-draft-cloud'
 
 /**
  * C1 (Sistema Zero Escola): o BFF dos rascunhos da aula do tablet. A sessão do crachá e a prova da
@@ -455,9 +457,9 @@ describe('BFF dos rascunhos da aula do tablet', () => {
     }
   })
 
-  test('confirmar: o Molda declarado de 2 a 5 passa (piso do passo publicado); 1 e 6 não', async () => {
-    // 17/12/2026: a página declara a geração do documento com o piso do passo publicado, então um
-    // modelo sem nada das faixas (JSON 2) pode vir declarado 3, 4 ou 5.
+  test('confirmar: o Molda aceita a declaração até o teto do leitor e recusa as duas bordas externas', async () => {
+    // O modelo base pode ser declarado com o piso vigente, inclusive a geração do Visionário.
+    expect(LESSON_MOLDA_MAX_READ_VERSION).toBeGreaterThanOrEqual(6)
     const file = await moldaFile()
     const confirmar = async (formatVersion: number) => {
       const request = { ...lessonRequest(file), formatVersion },
@@ -502,12 +504,19 @@ describe('BFF dos rascunhos da aula do tablet', () => {
       )
       return { status: response.status, proof }
     }
-    for (const formatVersion of [2, 3, 4, 5]) {
+    for (
+      let formatVersion = MOLDA_SCENE_FORMAT_VERSION;
+      formatVersion <= LESSON_MOLDA_MAX_READ_VERSION;
+      formatVersion++
+    ) {
       const result = await confirmar(formatVersion)
       expect(result.status).toBe(200)
       expect(result.proof?.verifiedFormatVersion).toBe(formatVersion)
     }
-    for (const formatVersion of [1, 6]) {
+    for (const formatVersion of [
+      MOLDA_SCENE_FORMAT_VERSION - 1,
+      LESSON_MOLDA_MAX_READ_VERSION + 1,
+    ]) {
       const result = await confirmar(formatVersion)
       expect(result.status).toBe(409)
       expect(result.proof).toBeUndefined()
