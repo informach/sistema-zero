@@ -49,3 +49,25 @@ Em navegador Chromium com toque e área de 1024 × 768, montei os componentes de
 Os testes automatizados também cobrem a reabertura da história no mesmo bloco, a saída da galeria do Pinta de uma imagem antes armazenada em memória e a prévia da Cena Viva quando a criança usou um desenho em Quem. A ponte do Pensa transmite os identificadores de figuras e ações. Um desenho do Pinta pode ser trazido pelo botão de adicionar no palco 2D. O texto livre da criança continua com a voz local.
 
 Na homologação, conferir separadamente a vaga do perfil, a versão publicada, os rascunhos da conta, as permissões e os envios efetivos. O resultado de cada teste precisa distinguir o navegador local do portal autenticado.
+
+## Segunda rodada com uma família de teste
+
+O portal de staging servia a revisão `852ce6dc` durante estes testes. O perfil de cinco anos tinha uma vaga familiar atribuída. A compra foi simulada na homologação. Os resultados dessa versão separam os problemas observados no portal dos testes das correções no repositório.
+
+| Percurso no portal | Resultado na versão servida |
+| --- | --- |
+| Pinta → Pensa → Estúdio | Desenhei e reabri Estrelinha, escolhi a lagoa e três ações, desfiz, refiz e contei a história. Ao criar o jogo apareceu o gato no lugar do desenho. Trazer a estrela diretamente pela biblioteca funcionou. |
+| Cena Viva 2D | O comando da pose 2 mudava o número, mas o desenho de um quadro continuava igual. |
+| Molda → Cena Viva 3D | Montei Vila Colorida com as cinco formas e reabri a criação. Alterei a bola e conferi a nova cor e o novo tamanho no jogo. Repeti a edição a partir da aba aberta pelo Estúdio. O jogo aberto recebeu a alteração. A versão servida não oferecia subir e descer. |
+| Reexecução da cena 3D | Em uma abertura o navegador não carregou o módulo externo do Three.js. Rodar de novo recuperou o palco. |
+| Matemática | Concluí as três rodadas de Cada passarinho no seu ninho. Uma falha de rede foi recuperada com Tentar de novo. O início registrou 10 XP adicionais e cinco moedas. |
+| Cursos | As páginas de oito cursos da Jornada, Matemática e Educação Financeira bloquearam a entrada apesar da vaga. Repetir depois do deploy, incluindo saída, retorno e efetivação do progresso. |
+
+### Como verificar as correções
+
+- Em um jogo novo feito a partir da história, conferir o desenho e o fundo exportados pelo Pensa. São cópias do quadro naquele momento. A criação de um jogo novo não deve alterar o jogo antigo.
+- Com a bancada vazia, tocar em Jeito e Trocar pose. A bandeira aparece junto com o comando. Um toque em Desfazer remove a pilha inteira. Refazer deve restaurar a pose no palco. Repetir com a bandeira já presente. Alternar entre poses 1 e 2 usando um desenho de um quadro, uma figura com quadros e uma peça.
+- Com o som ligado, tocar em Rodar para cada um dos três efeitos e para a nota dó. O arquivo `packages/studio/e2e/cena-viva-faisca.spec.ts` mede sinal de áudio no navegador e verifica o estado da cena. Os 14 casos passaram em Chromium e Firefox somados. A reprodução física em um tablet ainda precisa de conferência.
+- Com PostgreSQL local, o teste de integração em `packages/auth/tests/proposta/p1-02-course-native.test.ts` passou a abrir a lista, o curso e a aula. Para a conta familiar antiga, exigir vaga ativa atribuída ao perfil, compra paga e autorização explícita da Jornada Kids. Manter negados perfis sem essa vaga e cursos de outros produtos.
+
+A simulação usa toques e escolhas visuais de uma criança em fase de alfabetização. A facilidade de uso por crianças reais ainda precisa de observação. O teste na mesma sessão também não comprova a sincronização em outro aparelho.
