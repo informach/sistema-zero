@@ -174,12 +174,32 @@ function midiaDaPrevia(view: ActivityPlayerView): MidiaDaExplicacao {
   }
 }
 
+/** O plano da prova do Arquiteto na prévia: só na memória da página. */
+function planoDaPrevia(attemptId: string) {
+  let atual = {
+    attemptId,
+    strategy: 'two_passes' as 'order' | 'two_passes',
+    goalMinutes: 38 as 30 | 38 | 45,
+    shareProcess: false,
+    updatedAt: new Date().toISOString(),
+  }
+  return {
+    ler: async () => atual,
+    gravar: async (input: Partial<Omit<typeof atual, 'attemptId' | 'updatedAt'>>) => {
+      atual = { ...atual, ...input, updatedAt: new Date().toISOString() }
+      return atual
+    },
+  }
+}
+
 /**
  * O Simulado do Explorador (`?simulado=mirim-1-fase-1`) e o do Construtor
  * (`?simulado=construtor/mirim-2-fase-1`, `construtor/exemplo`, …, na casca do Construtor): a
  * tentativa em memória do servidor da prévia. `&entregue=1` abre no resultado; `&tela=ficha`
  * mostra a ficha; `&pular=1` abre já na questão (como vindo da ficha). O do Inventor:
  * `?simulado=inventor/obmep-1-fase-1`, `inventor/exemplo`, …; `&fala=1` liga o Falar do item c. O
+ * do Arquiteto: `?simulado=arquiteto/exemplo`, `arquiteto/exemplo-canguru`, `arquiteto/obmep-2-fase-1`,
+ * …, com o plano da prova guardado só na memória da página. O
  * "Treinar" vai a
  * `#jogo-NN` e o "Sair" a `#saiu`.
  */
@@ -197,6 +217,7 @@ function SimuladoPreview() {
       .catch((failure) => setErro(String(failure)))
   }, [])
   const midia = useMemo(() => (view ? midiaDaPrevia(view) : undefined), [view])
+  const plano = useMemo(() => (view ? planoDaPrevia(view.attempt.id) : undefined), [view])
   if (erro) return <p role="alert">{erro}</p>
   if (!view) return <p>Preparando o simulado…</p>
   const sair = () => {
@@ -207,7 +228,9 @@ function SimuladoPreview() {
     ? 'construtor'
     : prova.startsWith('inventor/')
       ? 'inventor'
-      : 'explorador'
+      : prova.startsWith('arquiteto/')
+        ? 'arquiteto'
+        : 'explorador'
   const tela =
     params.get('tela') === 'ficha' ? (
       <AberturaDoSimulado
@@ -231,7 +254,8 @@ function SimuladoPreview() {
         onSair={sair}
         pularAbertura={params.has('pular')}
         treinos={async () => (faixa === 'explorador' ? JOGOS_DO_EXPLORADOR : JOGOS_DO_CONSTRUTOR)}
-        midia={faixa === 'inventor' ? midia : undefined}
+        midia={faixa === 'inventor' || faixa === 'arquiteto' ? midia : undefined}
+        plano={faixa === 'arquiteto' ? plano : undefined}
         gravarFala={params.has('fala')}
         abrirTreino={(href) => {
           location.hash = href

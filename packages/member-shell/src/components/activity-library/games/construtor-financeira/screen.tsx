@@ -10,6 +10,7 @@ import { useNarracaoZappy } from '../../../use-narracao-zappy'
 
 export type FinanceEdition =
   | FinanceTier
+  | 'visionario'
   | 'arquiteto-avancado'
   | 'arquiteto-intermediario'
   | 'arquiteto'
@@ -17,6 +18,7 @@ export type FinanceEdition =
   | 'inventor-intermediario'
   | 'inventor-avancado'
 export type FinancePlay =
+  | import('@sistemazero/core/activity-games/arquiteto-financas').VisionarioPlay
   | ConstructorPlay
   | InventorPlay
   | import('@sistemazero/core/activity-games/arquiteto-financas').ArquitetoPlay
@@ -29,6 +31,7 @@ export type FinanceProgress = {
 export type FinanceReply = { passed: boolean; feedback?: string | null; marks?: readonly string[] }
 type Options = {
   tier?: FinanceEdition
+  projectKey?: string
   attemptId?: string
   screen: 'map' | 'attempt' | 'field'
   extra?: ReactNode
@@ -57,7 +60,7 @@ const Screen = lazy(async () => {
     const latest = useRef({ options, voice })
     latest.current = { options, voice }
     const update = useRef<((speaking: boolean, failed: boolean) => void) | null>(null)
-    const { screen, game, level, tier } = options
+    const { screen, game, level, tier, projectKey } = options
     useEffect(() => {
       const host = node.current
       if (!host) return
@@ -74,6 +77,7 @@ const Screen = lazy(async () => {
         ...latest.current.options,
         screen,
         tier,
+        projectKey,
         game,
         level,
         onChange: (p: FinancePlay) => latest.current.options.onChange?.(p),
@@ -93,7 +97,7 @@ const Screen = lazy(async () => {
           document.body.style.overflow = prior
         }
       }
-    }, [screen, game, level, tier])
+    }, [screen, game, level, tier, projectKey])
     useEffect(() => {
       update.current?.(voice.carregando || voice.falando, voice.indisponivel)
     }, [voice.carregando, voice.falando, voice.indisponivel])
@@ -109,24 +113,26 @@ const Screen = lazy(async () => {
       <dialog
         ref={dialog}
         aria-label={
-          tier === 'arquiteto-avancado'
-            ? 'Educação financeira · Arquiteto · Avançado'
-            : tier === 'arquiteto-intermediario'
-              ? 'Educação financeira · Arquiteto · Intermediário'
-              : tier === 'arquiteto'
-                ? 'Educação financeira · Arquiteto · Básico'
-                : tier === 'inventor-avancado'
-                  ? 'Educação financeira · Inventor · Avançado'
-                  : tier === 'inventor-intermediario'
-                    ? 'Educação financeira · Inventor · Intermediário'
-                    : tier === 'inventor'
-                      ? 'Educação financeira · Inventor · Básico'
-                      : 'Educação financeira · Construtor · ' +
-                        (tier === 'avancado'
-                          ? 'Avançado'
-                          : tier === 'intermediario'
-                            ? 'Intermediário'
-                            : 'Básico')
+          tier === 'visionario'
+            ? 'Educação financeira · Visionário · Básico'
+            : tier === 'arquiteto-avancado'
+              ? 'Educação financeira · Arquiteto · Avançado'
+              : tier === 'arquiteto-intermediario'
+                ? 'Educação financeira · Arquiteto · Intermediário'
+                : tier === 'arquiteto'
+                  ? 'Educação financeira · Arquiteto · Básico'
+                  : tier === 'inventor-avancado'
+                    ? 'Educação financeira · Inventor · Avançado'
+                    : tier === 'inventor-intermediario'
+                      ? 'Educação financeira · Inventor · Intermediário'
+                      : tier === 'inventor'
+                        ? 'Educação financeira · Inventor · Básico'
+                        : 'Educação financeira · Construtor · ' +
+                          (tier === 'avancado'
+                            ? 'Avançado'
+                            : tier === 'intermediario'
+                              ? 'Intermediário'
+                              : 'Básico')
         }
         onCancel={(e) => e.preventDefault()}
         style={{

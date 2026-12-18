@@ -1,0 +1,3047 @@
+{
+  "schemaVersion": 1,
+  "kind": "library",
+  "sourceNamespace": "sistemazero.matematica.olimpica.avaliacoes",
+  "key": "avaliacao-canguru-c",
+  "contentVersion": 2,
+  "library": {
+    "slug": "avaliacao-canguru-c",
+    "title": "Avaliação reservada · Canguru C · 9º ano",
+    "description": "Simulado autoral no formato do Canguru C, na linguagem do Arquiteto: 30 questões em 3 blocos, com figura, plano da prova, duas voltas e leitura pelo Zappy. Os pontos e o desconto do Canguru ficam só no relatório do adulto. Não é prova oficial nem tem nota de corte.",
+    "curriculumFramework": null
+  },
+  "activities": [
+    {
+      "sourceNamespace": "sistemazero.matematica.olimpica",
+      "key": "exam.mo.canguru-c",
+      "contentVersion": 2,
+      "content": {
+        "title": "Simulado · Canguru C · 9º ano",
+        "description": "Simulado autoral no formato do Canguru C, na linguagem do Arquiteto: 30 questões em 3 blocos, com figura, plano da prova, duas voltas e leitura pelo Zappy. Os pontos e o desconto do Canguru ficam só no relatório do adulto. Não é prova oficial nem tem nota de corte.",
+        "objectives": [
+          {
+            "key": "objetivo",
+            "observableResult": "Registrar as respostas do simulado e revisar as relações matemáticas depois do encerramento.",
+            "criterionKeys": [
+              "questao-01",
+              "questao-02",
+              "questao-03",
+              "questao-04",
+              "questao-05",
+              "questao-06",
+              "questao-07",
+              "questao-08",
+              "questao-09",
+              "questao-10",
+              "questao-11",
+              "questao-12",
+              "questao-13",
+              "questao-14",
+              "questao-15",
+              "questao-16",
+              "questao-17",
+              "questao-18",
+              "questao-19",
+              "questao-20",
+              "questao-21",
+              "questao-22",
+              "questao-23",
+              "questao-24",
+              "questao-25",
+              "questao-26",
+              "questao-27",
+              "questao-28",
+              "questao-29",
+              "questao-30"
+            ]
+          }
+        ],
+        "criteria": [
+          {
+            "key": "questao-01",
+            "statement": "Questão 1: Notação científica.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "questao-02",
+            "statement": "Questão 2: Raízes quadradas.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "questao-03",
+            "statement": "Questão 3: Porcentagens sucessivas.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "questao-04",
+            "statement": "Questão 4: Escala e área.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "questao-05",
+            "statement": "Questão 5: Ângulo inscrito na circunferência.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "questao-06",
+            "statement": "Questão 6: Ponto médio.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "questao-07",
+            "statement": "Questão 7: Mediana.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "questao-08",
+            "statement": "Questão 8: Máximo divisor comum.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "questao-09",
+            "statement": "Questão 9: Equação com frações.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "questao-10",
+            "statement": "Questão 10: Densidade.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "questao-11",
+            "statement": "Questão 11: Produtos notáveis pela figura.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "questao-12",
+            "statement": "Questão 12: Equação do 2º grau.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "questao-13",
+            "statement": "Questão 13: Semelhança de triângulos.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "questao-14",
+            "statement": "Questão 14: Teorema de Pitágoras.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "questao-15",
+            "statement": "Questão 15: Probabilidade sem reposição.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "questao-16",
+            "statement": "Questão 16: Contagem por casos.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "questao-17",
+            "statement": "Questão 17: Função afim.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "questao-18",
+            "statement": "Questão 18: Sequência recursiva.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "questao-19",
+            "statement": "Questão 19: Área de coroa circular.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "questao-20",
+            "statement": "Questão 20: Sistema de equações.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "questao-21",
+            "statement": "Questão 21: Pior caso com duas condições.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "questao-22",
+            "statement": "Questão 22: Dedução em cadeia.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "questao-23",
+            "statement": "Questão 23: Mínimo pelo quadrado completo.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "questao-24",
+            "statement": "Questão 24: Planificação do cubo.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "questao-25",
+            "statement": "Questão 25: Dízimas periódicas e frações.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "questao-26",
+            "statement": "Questão 26: Contagem com simetria.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "questao-27",
+            "statement": "Questão 27: Quadrado mágico.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "questao-28",
+            "statement": "Questão 28: Paridade.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "questao-29",
+            "statement": "Questão 29: Gráficos enganosos.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "questao-30",
+            "statement": "Questão 30: Contraexemplo.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          }
+        ],
+        "skillsPracticed": ["planejar", "testar"],
+        "curricularReferences": [],
+        "startingInstructions": "São 30 questões, em 3 trechos com uma pausa entre eles. Antes de começar, escolha o seu plano: na ordem ou em duas voltas, e a meta de tempo por trecho. Risque as alternativas que descartar e diga como conferiu cada resposta, ou deixe para verificar na segunda volta. A correção aparece depois de entregar. A prova de verdade tem 100 minutos.",
+        "playtestProcedure": [],
+        "homeGuide": null,
+        "professionalGuide": null,
+        "homeGuidance": [
+          "Leia sem enfatizar a resposta. Peça que a pessoa mostre sua estratégia.",
+          "Depois da correção, proponha outro caso e registre o apoio utilizado."
+        ],
+        "professionalGuidance": [
+          "Conferir a relação matemática e as condições do enunciado.",
+          "Usar a rubrica para justificativas; quantidade de texto não determina correção.",
+          "Canguru: cada erro desconta 25% dos pontos da questão; branco vale zero; acrescentam-se 24 pontos (P/E) ou 30 (demais).",
+          "A conclusão registra a entrega, não uma nota de aprovação. A pontuação ponderada Canguru deve ser calculada pela regra acima após encerrar; o player nativo não soma esses pesos automaticamente."
+        ],
+        "variants": [
+          {
+            "key": "prova",
+            "title": "Canguru C · 9º ano",
+            "modality": "interactive",
+            "interactionPolicy": {
+              "mode": "assessment"
+            },
+            "audience": "home",
+            "devices": ["desktop", "tablet", "phone"],
+            "format": "solve",
+            "authorialContribution": "Construir uma solução, registrar o raciocínio e conferir as condições.",
+            "requiredChanges": [],
+            "baseline": null,
+            "solution": null,
+            "estimatedMinutes": 100,
+            "prerequisites": [],
+            "supports": [
+              "Comparar estratégias com critérios. Manter exemplos e consulta disponíveis; ensinar a notação antes de exigi-la."
+            ],
+            "alternatives": [
+              "Responder por desenho ou fala com registro fiel por quem acompanha.",
+              "Usar botões e teclado quando o gesto motor não é o objetivo."
+            ],
+            "steps": [
+              {
+                "key": "questao-01",
+                "title": "Questão 1",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Uma bactéria mede 2 × 10⁻⁶ m de comprimento. Quantas bactérias, enfileiradas uma depois da outra, cobrem 1 mm?",
+                    "hints": [],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "a",
+                          "label": "5 000"
+                        },
+                        {
+                          "id": "b",
+                          "label": "2 000"
+                        },
+                        {
+                          "id": "c",
+                          "label": "500"
+                        },
+                        {
+                          "id": "d",
+                          "label": "500 000"
+                        },
+                        {
+                          "id": "e",
+                          "label": "0,002"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar esta questão em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "c",
+                      "feedbackByChoiceId": {
+                        "blank": "Ficou em branco.",
+                        "a": "Usou 1 mm = 10⁻² m, que é 1 cm. 1 mm é 10⁻³ m.",
+                        "b": "Multiplicou pelo 2 em vez de dividir por ele.",
+                        "d": "Esse é o número que cobre 1 m, não 1 mm.",
+                        "e": "Dividiu ao contrário: 0,002 mm é o tamanho de uma bactéria."
+                      },
+                      "explanation": "Pense em milionésimos de metro: 1 mm = 10⁻³ m são 1 000 milionésimos (10⁻³ = 1 000 × 10⁻⁶). Cada bactéria ocupa 2 deles. 1 000 ÷ 2 = 500 bactérias.",
+                      "errorKindByChoiceId": {
+                        "a": "relation",
+                        "b": "relation",
+                        "d": "question",
+                        "e": "question"
+                      },
+                      "alternatePath": {
+                        "label": "em símbolos",
+                        "text": "10⁻³ ÷ (2 × 10⁻⁶) = (1 ÷ 2) × 10⁻³⁺⁶ = 0,5 × 10³ = 500"
+                      },
+                      "variation": {
+                        "prompt": "E se a bactéria medisse 5 × 10⁻⁷ m?",
+                        "answer": "2 000: 1 mm tem 10 000 pedaços de 10⁻⁷ m, e cada bactéria ocupa 5."
+                      }
+                    },
+                    "figure": {
+                      "kind": "explorador",
+                      "title": "Bactérias em fila",
+                      "description": "Uma fila de bactérias vistas no microscópio, fora de escala, ao longo de um segmento de 1 mm. Cada bactéria mede 2 × 10⁻⁶ m.",
+                      "desenho": "arc-bacterias",
+                      "valores": {
+                        "total": "1 mm",
+                        "cada": "cada uma: 2 × 10⁻⁶ m",
+                        "pergunta": "quantas cobrem 1 mm?"
+                      }
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "arquiteto-aula-23",
+                  "problemFamilyKey": "simulado-arquiteto:canguru-c:3pts",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "exam.mo.canguru-c.v2.1"
+                },
+                "criterionKeys": ["questao-01"],
+                "assets": []
+              },
+              {
+                "key": "questao-02",
+                "title": "Questão 2",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Dois quadrados, de áreas 50 cm² e 18 cm², estão lado a lado, com as bases na mesma reta. Quanto mede a base da figura toda?",
+                    "hints": [],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "a",
+                          "label": "8√2 cm"
+                        },
+                        {
+                          "id": "b",
+                          "label": "√68 cm"
+                        },
+                        {
+                          "id": "c",
+                          "label": "34√2 cm"
+                        },
+                        {
+                          "id": "d",
+                          "label": "8√4 cm"
+                        },
+                        {
+                          "id": "e",
+                          "label": "2√2 cm"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar esta questão em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "a",
+                      "feedbackByChoiceId": {
+                        "blank": "Ficou em branco.",
+                        "b": "Juntou as áreas num quadrado só. Os lados se somam; as áreas, não.",
+                        "c": "Tirou o 25 e o 9 da raiz sem tirar a raiz deles: √25 = 5 e √9 = 3.",
+                        "d": "Somou o que está dentro da raiz. 5√2 + 3√2 = 8√2: a raiz continua √2.",
+                        "e": "2√2 é quanto um lado passa do outro, não a base toda."
+                      },
+                      "explanation": "Ache o lado de cada quadrado. 50 = 25 × 2, então o lado é √50 = 5√2. 18 = 9 × 2, lado 3√2. Lado a lado, as bases se somam: 5√2 + 3√2 = 8√2 cm.",
+                      "errorKindByChoiceId": {
+                        "b": "relation",
+                        "c": "relation",
+                        "d": "relation",
+                        "e": "question"
+                      },
+                      "alternatePath": {
+                        "label": "pela estimativa",
+                        "text": "7 × 7 = 49, então √50 é pouco mais que 7, cerca de 7,1; √18 fica perto de 4,2. A base tem cerca de 11,3 cm, e 8√2 ≈ 11,3. Já √68 ≈ 8,2 e 8√4 = 16 não servem."
+                      },
+                      "variation": {
+                        "prompt": "E se as áreas fossem 12 cm² e 27 cm²?",
+                        "answer": "5√3 cm: os lados são 2√3 e 3√3."
+                      }
+                    },
+                    "figure": {
+                      "kind": "explorador",
+                      "title": "Dois quadrados lado a lado",
+                      "description": "Um quadrado de área 50 cm² e, encostado à direita, um menor de área 18 cm², com as bases na mesma reta. A base toda está marcada com um ponto de interrogação.",
+                      "desenho": "arc-quadrados",
+                      "valores": {
+                        "areas": [50, 18],
+                        "unidade": "cm²"
+                      }
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "arquiteto-aula-23",
+                  "problemFamilyKey": "simulado-arquiteto:canguru-c:3pts",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "exam.mo.canguru-c.v2.2"
+                },
+                "criterionKeys": ["questao-02"],
+                "assets": []
+              },
+              {
+                "key": "questao-03",
+                "title": "Questão 3",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Uma loja dá 30% de desconto numa jaqueta. No caixa, ainda tira mais 10% do novo preço. Qual foi o desconto total sobre o preço inicial?",
+                    "hints": [],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "a",
+                          "label": "40%"
+                        },
+                        {
+                          "id": "b",
+                          "label": "63%"
+                        },
+                        {
+                          "id": "c",
+                          "label": "3%"
+                        },
+                        {
+                          "id": "d",
+                          "label": "33%"
+                        },
+                        {
+                          "id": "e",
+                          "label": "37%"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar esta questão em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "e",
+                      "feedbackByChoiceId": {
+                        "blank": "Ficou em branco.",
+                        "a": "Somou os descontos. Os 10% são do preço já baixado, não do inicial.",
+                        "b": "63% é o que se paga, não o desconto.",
+                        "c": "Multiplicou 30% por 10%. Quem se multiplica são os fatores 0,7 e 0,9.",
+                        "d": "Tirou 10% do desconto. Os 10% são do preço novo."
+                      },
+                      "explanation": "Teste com um preço fácil: R$ 100. Com 30% de desconto, fica R$ 70. Mais 10% de 70 são R$ 7: fica R$ 63. Saíram R$ 37 de R$ 100: 37%.",
+                      "errorKindByChoiceId": {
+                        "a": "relation",
+                        "b": "question",
+                        "c": "relation",
+                        "d": "relation"
+                      },
+                      "alternatePath": {
+                        "label": "em símbolos",
+                        "text": "0,7 × 0,9 = 0,63 → o desconto é 1 − 0,63 = 0,37 = 37%"
+                      },
+                      "variation": {
+                        "prompt": "E se, no caixa, tirasse mais 20% em vez de 10%?",
+                        "answer": "44%: 0,7 × 0,8 = 0,56, e sobram 56% do preço."
+                      }
+                    },
+                    "figure": {
+                      "kind": "explorador",
+                      "title": "Dois descontos seguidos",
+                      "description": "O preço inicial da jaqueta, depois um desconto de 30% e, no caixa, mais 10% do novo preço. Embaixo, o desconto total com um ponto de interrogação.",
+                      "desenho": "arc-etapas",
+                      "valores": {
+                        "inicio": "preço inicial",
+                        "passos": ["− 30%", "− 10% do novo preço"],
+                        "fim": "desconto total: ?"
+                      }
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "arquiteto-aula-11",
+                  "problemFamilyKey": "simulado-arquiteto:canguru-c:3pts",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "exam.mo.canguru-c.v2.3"
+                },
+                "criterionKeys": ["questao-03"],
+                "assets": []
+              },
+              {
+                "key": "questao-04",
+                "title": "Questão 4",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Num mapa na escala 1 : 50 000, um parque ocupa 6 cm². Qual é a área real do parque?",
+                    "hints": [],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "a",
+                          "label": "3 km²"
+                        },
+                        {
+                          "id": "b",
+                          "label": "1,5 km²"
+                        },
+                        {
+                          "id": "c",
+                          "label": "0,25 km²"
+                        },
+                        {
+                          "id": "d",
+                          "label": "150 km²"
+                        },
+                        {
+                          "id": "e",
+                          "label": "15 km²"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar esta questão em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "b",
+                      "feedbackByChoiceId": {
+                        "blank": "Ficou em branco.",
+                        "a": "Usou a escala do comprimento na área: 6 × 0,5 km. Cada cm² vale 0,5 km × 0,5 km.",
+                        "c": "0,25 km² é a área de 1 cm² do mapa. Faltou vezes 6.",
+                        "d": "Leu 1 cm como 5 km. 50 000 cm são 500 m.",
+                        "e": "Errou a troca de unidade: 1 km² tem 1 000 000 m², não 100 000."
+                      },
+                      "explanation": "Desenhe 1 cm² no mapa: um quadradinho de 1 cm por 1 cm. Cada 1 cm vale 50 000 cm = 500 m = 0,5 km. O quadradinho vale 0,5 km × 0,5 km = 0,25 km². O parque tem 6 deles: 1,5 km².",
+                      "errorKindByChoiceId": {
+                        "a": "relation",
+                        "c": "question",
+                        "d": "relation",
+                        "e": "relation"
+                      },
+                      "alternatePath": {
+                        "label": "pela razão das áreas",
+                        "text": "Os comprimentos ficam 50 000 vezes maiores, e as áreas, 50 000 × 50 000 = 2 500 000 000 vezes. 6 cm² viram 15 000 000 000 cm², e 1 km² tem 10 000 000 000 cm²: 1,5 km²."
+                      },
+                      "variation": {
+                        "prompt": "E se a escala fosse 1 : 100 000?",
+                        "answer": "6 km²: 1 cm vale 1 km, e cada cm² vale 1 km²."
+                      }
+                    },
+                    "figure": {
+                      "kind": "explorador",
+                      "title": "O parque no mapa",
+                      "description": "Um mapa com ruas e um parque pintado de verde, que ocupa 6 cm² no mapa. No canto, a escala: 1 : 50 000.",
+                      "desenho": "arc-mapa",
+                      "valores": {
+                        "area": "6 cm² no mapa",
+                        "escala": "escala 1 : 50 000"
+                      }
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "arquiteto-aula-15",
+                  "problemFamilyKey": "simulado-arquiteto:canguru-c:3pts",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "exam.mo.canguru-c.v2.4"
+                },
+                "criterionKeys": ["questao-04"],
+                "assets": []
+              },
+              {
+                "key": "questao-05",
+                "title": "Questão 5",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "A, B e C estão numa circunferência de centro O. O ângulo AOB mede 110°, e C está no arco maior. Quanto mede o ângulo ACB?",
+                    "hints": [],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "a",
+                          "label": "110°"
+                        },
+                        {
+                          "id": "b",
+                          "label": "125°"
+                        },
+                        {
+                          "id": "c",
+                          "label": "35°"
+                        },
+                        {
+                          "id": "d",
+                          "label": "55°"
+                        },
+                        {
+                          "id": "e",
+                          "label": "70°"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar esta questão em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "d",
+                      "feedbackByChoiceId": {
+                        "blank": "Ficou em branco.",
+                        "a": "O ângulo em C, na circunferência, é a metade do ângulo no centro.",
+                        "b": "125° seria com C no arco menor, do outro lado de AB.",
+                        "c": "35° é o ângulo OAB, do triângulo AOB.",
+                        "e": "Fez 180° − 110°. Isso não é o ângulo em C."
+                      },
+                      "explanation": "Teste um caso conhecido: se AB fosse um diâmetro, o ângulo AOB seria 180° e o ângulo em C, 90°, a metade. Vale sempre: o ângulo na circunferência é a metade do ângulo no centro que olha o mesmo arco. 110 ÷ 2 = 55°.",
+                      "errorKindByChoiceId": {
+                        "a": "relation",
+                        "b": "cases",
+                        "c": "question",
+                        "e": "relation"
+                      },
+                      "alternatePath": {
+                        "label": "em símbolos",
+                        "text": "Ligue O a C. OA = OC = OB: os triângulos OAC e OBC são isósceles. Com os ângulos a em OCA e b em OCB, os ângulos de fora em O somam 2a + 2b = 110°. Então ACB = a + b = 55°."
+                      },
+                      "variation": {
+                        "prompt": "E se o ângulo AOB medisse 160°?",
+                        "answer": "80°: o ângulo em C é sempre a metade do ângulo no centro."
+                      }
+                    },
+                    "figure": {
+                      "kind": "explorador",
+                      "title": "Ângulo no centro e na circunferência",
+                      "description": "Uma circunferência de centro O, com A e B embaixo e C em cima, no arco maior. O ângulo AOB, no centro, mede 110°; o ângulo ACB está com um ponto de interrogação.",
+                      "desenho": "arc-circulo-angulo",
+                      "valores": {
+                        "central": 110
+                      }
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "arquiteto-aula-31",
+                  "problemFamilyKey": "simulado-arquiteto:canguru-c:3pts",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "exam.mo.canguru-c.v2.5"
+                },
+                "criterionKeys": ["questao-05"],
+                "assets": []
+              },
+              {
+                "key": "questao-06",
+                "title": "Questão 6",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "No plano cartesiano, M = (2, −1) é o ponto médio do segmento AB, e A = (−3, 4). Quais são as coordenadas de B?",
+                    "hints": [],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "a",
+                          "label": "(7, −6)"
+                        },
+                        {
+                          "id": "b",
+                          "label": "(5, −5)"
+                        },
+                        {
+                          "id": "c",
+                          "label": "(−1, 3)"
+                        },
+                        {
+                          "id": "d",
+                          "label": "(−8, 9)"
+                        },
+                        {
+                          "id": "e",
+                          "label": "(7, 6)"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar esta questão em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "a",
+                      "feedbackByChoiceId": {
+                        "blank": "Ficou em branco.",
+                        "b": "(5, −5) é o passo de A até M, não o ponto B.",
+                        "c": "Somou A e M. Para chegar a B, repete-se o passo de A até M.",
+                        "d": "Andou de A para o lado contrário de M.",
+                        "e": "Errou um sinal. O meio de A e (7, 6) seria (2, 5), não M."
+                      },
+                      "explanation": "Ande de A até M: de −3 a 2 são 5 para a direita; de 4 a −1 são 5 para baixo. B fica o mesmo tanto depois de M: 2 + 5 = 7 e −1 − 5 = −6. B = (7, −6).",
+                      "errorKindByChoiceId": {
+                        "b": "question",
+                        "c": "relation",
+                        "d": "relation",
+                        "e": "test"
+                      },
+                      "alternatePath": {
+                        "label": "em símbolos",
+                        "text": "(−3 + x) ÷ 2 = 2 → x = 7; (4 + y) ÷ 2 = −1 → y = −6"
+                      },
+                      "variation": {
+                        "prompt": "E se A fosse (0, 0), com o mesmo M?",
+                        "answer": "B = (4, −2): o dobro das coordenadas de M."
+                      }
+                    },
+                    "figure": {
+                      "kind": "explorador",
+                      "title": "O ponto A e o ponto médio M",
+                      "description": "Um plano cartesiano quadriculado com o ponto A em (−3, 4) e o ponto M em (2, −1), o ponto médio de AB. O ponto B não aparece.",
+                      "desenho": "arc-plano",
+                      "valores": {
+                        "de": [-4, -7],
+                        "ate": [8, 5],
+                        "pontos": [[-3, 4], [2, -1]],
+                        "nomes": ["A", "M"],
+                        "linhas": ["A = (−3, 4)", "M = (2, −1)", "M: meio de AB"],
+                        "pergunta": "B = ?"
+                      }
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "arquiteto-aula-14",
+                  "problemFamilyKey": "simulado-arquiteto:canguru-c:3pts",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "exam.mo.canguru-c.v2.6"
+                },
+                "criterionKeys": ["questao-06"],
+                "assets": []
+              },
+              {
+                "key": "questao-07",
+                "title": "Questão 7",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "O gráfico mostra quantos gols um time fez em cada um dos seus 10 jogos do campeonato. Qual é a mediana dos gols por jogo?",
+                    "hints": [],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "a",
+                          "label": "1,9"
+                        },
+                        {
+                          "id": "b",
+                          "label": "1"
+                        },
+                        {
+                          "id": "c",
+                          "label": "1,5"
+                        },
+                        {
+                          "id": "d",
+                          "label": "2"
+                        },
+                        {
+                          "id": "e",
+                          "label": "2,5"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar esta questão em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "c",
+                      "feedbackByChoiceId": {
+                        "blank": "Ficou em branco.",
+                        "a": "1,9 é a média: 19 gols em 10 jogos.",
+                        "b": "1 é o valor que mais aparece, a moda.",
+                        "d": "Pôs cada valor uma vez só: 0, 1, 2, 3, 5. Os jogos com 1 gol contam quatro vezes.",
+                        "e": "2,5 é o meio entre o menor valor, 0, e o maior, 5."
+                      },
+                      "explanation": "Escreva os 10 jogos em ordem: 0, 1, 1, 1, 1, 2, 2, 3, 3, 5. Com 10 valores, o meio fica entre o 5º e o 6º, que são 1 e 2. A mediana é 1,5.",
+                      "errorKindByChoiceId": {
+                        "a": "question",
+                        "b": "question",
+                        "d": "cases",
+                        "e": "relation"
+                      },
+                      "alternatePath": {
+                        "label": "riscando as pontas",
+                        "text": "Risque um valor de cada ponta de cada vez: saem 0 e 5, depois 1 e 3, 1 e 3, 1 e 2. Sobram 1 e 2 no meio, e a mediana é o meio deles: 1,5."
+                      },
+                      "variation": {
+                        "prompt": "E se houvesse mais um jogo, com 4 gols?",
+                        "answer": "2: com 11 jogos, a mediana é o 6º valor em ordem, que é 2."
+                      }
+                    },
+                    "figure": {
+                      "kind": "explorador",
+                      "title": "Gols por jogo",
+                      "description": "Um gráfico de colunas com o número de jogos: 1 jogo com 0 gol, 4 jogos com 1 gol, 2 jogos com 2 gols, 2 jogos com 3 gols e 1 jogo com 5 gols.",
+                      "desenho": "arc-colunas",
+                      "valores": {
+                        "numeros": [1, 4, 2, 2, 1],
+                        "rotulos": ["0 gol", "1 gol", "2 gols", "3 gols", "5 gols"],
+                        "inicio": 0,
+                        "fim": 5,
+                        "passo": 1,
+                        "eixo": "número de jogos"
+                      }
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "arquiteto-aula-25",
+                  "problemFamilyKey": "simulado-arquiteto:canguru-c:3pts",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "exam.mo.canguru-c.v2.7"
+                },
+                "criterionKeys": ["questao-07"],
+                "assets": []
+              },
+              {
+                "key": "questao-08",
+                "title": "Questão 8",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Uma marceneira quer cortar uma tábua de 84 cm e outra de 126 cm em pedaços iguais, o maior possível, sem sobra. Quanto mede cada pedaço?",
+                    "hints": [],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "a",
+                          "label": "252 cm"
+                        },
+                        {
+                          "id": "b",
+                          "label": "21 cm"
+                        },
+                        {
+                          "id": "c",
+                          "label": "6 cm"
+                        },
+                        {
+                          "id": "d",
+                          "label": "5 cm"
+                        },
+                        {
+                          "id": "e",
+                          "label": "42 cm"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar esta questão em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "e",
+                      "feedbackByChoiceId": {
+                        "blank": "Ficou em branco.",
+                        "a": "252 é o mmc: um múltiplo dos dois, maior que as tábuas.",
+                        "b": "21 divide os dois, mas não é o maior: 42 também divide.",
+                        "c": "Achou os fatores comuns 2 e 3 e esqueceu o 7.",
+                        "d": "5 é o número de pedaços, 2 + 3, não o tamanho."
+                      },
+                      "explanation": "Teste tamanhos que dividem 84, começando pelos grandes. 84 não divide 126. 42 divide os dois: 84 = 2 × 42 e 126 = 3 × 42. O maior pedaço mede 42 cm.",
+                      "errorKindByChoiceId": {
+                        "a": "relation",
+                        "b": "test",
+                        "c": "cases",
+                        "d": "question"
+                      },
+                      "alternatePath": {
+                        "label": "em símbolos",
+                        "text": "84 = 2² × 3 × 7 e 126 = 2 × 3² × 7 → mdc = 2 × 3 × 7 = 42"
+                      },
+                      "variation": {
+                        "prompt": "E se a segunda tábua tivesse 98 cm?",
+                        "answer": "14 cm: 84 = 6 × 14 e 98 = 7 × 14, e nenhum maior divide os dois."
+                      }
+                    },
+                    "figure": {
+                      "kind": "explorador",
+                      "title": "As duas tábuas",
+                      "description": "Duas tábuas desenhadas em escala: uma de 84 cm e outra de 126 cm. Embaixo: pedaços iguais, o maior possível, com um ponto de interrogação.",
+                      "desenho": "arc-tabuas",
+                      "valores": {
+                        "medidas": [84, 126],
+                        "unidade": "cm",
+                        "pergunta": "cada pedaço, o maior possível: ?"
+                      }
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "arquiteto-aula-07",
+                  "problemFamilyKey": "simulado-arquiteto:canguru-c:3pts",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "exam.mo.canguru-c.v2.8"
+                },
+                "criterionKeys": ["questao-08"],
+                "assets": []
+              },
+              {
+                "key": "questao-09",
+                "title": "Questão 9",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Lia gastou 1/3 da mesada num livro e 1/4 do que sobrou num lanche. Ficou com 30 reais. Qual era a mesada?",
+                    "hints": [],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "a",
+                          "label": "R$ 72"
+                        },
+                        {
+                          "id": "b",
+                          "label": "R$ 60"
+                        },
+                        {
+                          "id": "c",
+                          "label": "R$ 40"
+                        },
+                        {
+                          "id": "d",
+                          "label": "R$ 45"
+                        },
+                        {
+                          "id": "e",
+                          "label": "R$ 10"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar esta questão em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "b",
+                      "feedbackByChoiceId": {
+                        "blank": "Ficou em branco.",
+                        "a": "Tirou 1/4 da mesada inteira. O lanche é 1/4 do que sobrou.",
+                        "c": "40 é o que sobrou depois do livro.",
+                        "d": "Esqueceu o lanche: com 45, depois do livro sobram 30, e o lanche ainda tira 7,50.",
+                        "e": "10 é o preço do lanche."
+                      },
+                      "explanation": "Desfaça de trás para a frente. Os 30 reais do fim são 3/4 do que havia antes do lanche: antes, 40. Esses 40 são 2/3 da mesada: a mesada era 60. Confira: 60 − 20 = 40 e 40 − 10 = 30.",
+                      "errorKindByChoiceId": {
+                        "a": "relation",
+                        "c": "question",
+                        "d": "test",
+                        "e": "question"
+                      },
+                      "alternatePath": {
+                        "label": "em símbolos",
+                        "text": "m − m/3 = 2m/3; 2m/3 × 3/4 = m/2 = 30 → m = 60"
+                      },
+                      "variation": {
+                        "prompt": "E se ela gastasse metade do que sobrou no lanche?",
+                        "answer": "R$ 90: sobra metade de 2/3, que é 1/3 da mesada, e 3 × 30 = 90."
+                      }
+                    },
+                    "figure": {
+                      "kind": "explorador",
+                      "title": "A mesada de Lia",
+                      "description": "A mesada de Lia, com um ponto de interrogação. Primeiro, menos 1/3 da mesada no livro; depois, menos 1/4 do que sobrou no lanche. No fim, sobram 30 reais.",
+                      "desenho": "arc-etapas",
+                      "valores": {
+                        "inicio": "mesada: ?",
+                        "passos": ["− 1/3 da mesada: livro", "− 1/4 do resto: lanche"],
+                        "fim": "sobram R$ 30"
+                      }
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "arquiteto-aula-09",
+                  "problemFamilyKey": "simulado-arquiteto:canguru-c:3pts",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "exam.mo.canguru-c.v2.9"
+                },
+                "criterionKeys": ["questao-09"],
+                "assets": []
+              },
+              {
+                "key": "questao-10",
+                "title": "Questão 10",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Um bloco de madeira de 20 cm × 10 cm × 5 cm tem massa de 0,6 kg. Qual é a densidade da madeira, em g/cm³?",
+                    "hints": [],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "a",
+                          "label": "cerca de 1,67 g/cm³"
+                        },
+                        {
+                          "id": "b",
+                          "label": "3 g/cm³"
+                        },
+                        {
+                          "id": "c",
+                          "label": "0,0006 g/cm³"
+                        },
+                        {
+                          "id": "d",
+                          "label": "0,6 g/cm³"
+                        },
+                        {
+                          "id": "e",
+                          "label": "1 000 g/cm³"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar esta questão em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "d",
+                      "feedbackByChoiceId": {
+                        "blank": "Ficou em branco.",
+                        "a": "Dividiu o volume pela massa. Densidade é massa ÷ volume.",
+                        "b": "Dividiu 600 g por 200 cm², a área de uma face. É pelo volume.",
+                        "c": "Usou a massa em kg. Em gramas, são 600 g.",
+                        "e": "1 000 cm³ é o volume do bloco. Falta dividir a massa por ele."
+                      },
+                      "explanation": "Densidade é quanto pesa cada 1 cm³. O bloco tem 20 × 10 × 5 = 1 000 cubinhos de 1 cm³ e pesa 0,6 kg = 600 g. Cada cubinho pesa 600 ÷ 1 000 = 0,6 g.",
+                      "errorKindByChoiceId": {
+                        "a": "relation",
+                        "b": "relation",
+                        "c": "relation",
+                        "e": "question"
+                      },
+                      "alternatePath": {
+                        "label": "comparando com a água",
+                        "text": "1 cm³ de água tem 1 g, então 1 000 cm³ de água teriam 1 kg. O bloco, do mesmo tamanho, tem 0,6 kg: pesa 0,6 da água, 0,6 g/cm³. Por isso a madeira boia."
+                      },
+                      "variation": {
+                        "prompt": "E se o bloco tivesse 10 cm de altura, da mesma madeira?",
+                        "answer": "A densidade continua 0,6 g/cm³: o volume e a massa dobram juntos, 2 000 cm³ e 1,2 kg."
+                      }
+                    },
+                    "figure": {
+                      "kind": "explorador",
+                      "title": "O bloco de madeira",
+                      "description": "Um bloco em forma de caixa, com 20 cm de comprimento, 10 cm de largura e 5 cm de altura. Ao lado: massa de 0,6 kg e a densidade com um ponto de interrogação.",
+                      "desenho": "arc-caixa",
+                      "valores": {
+                        "medidas": [20, 10, 5],
+                        "unidade": "cm",
+                        "cor": "madeira",
+                        "linhas": ["massa: 0,6 kg", "densidade: ?"]
+                      }
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "arquiteto-aula-33",
+                  "problemFamilyKey": "simulado-arquiteto:canguru-c:3pts",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "exam.mo.canguru-c.v2.10"
+                },
+                "criterionKeys": ["questao-10"],
+                "assets": []
+              },
+              {
+                "key": "questao-11",
+                "title": "Questão 11",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Um quadrado de lado x + 4 foi dividido em quatro partes, como na figura. Qual expressão dá a área do quadrado inteiro?",
+                    "hints": [],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "a",
+                          "label": "x² + 16"
+                        },
+                        {
+                          "id": "b",
+                          "label": "x² + 8x + 16"
+                        },
+                        {
+                          "id": "c",
+                          "label": "x² + 4x + 16"
+                        },
+                        {
+                          "id": "d",
+                          "label": "x² + 8x + 8"
+                        },
+                        {
+                          "id": "e",
+                          "label": "4x + 16"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar esta questão em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "b",
+                      "feedbackByChoiceId": {
+                        "blank": "Ficou em branco.",
+                        "a": "Esqueceu os dois retângulos de x por 4.",
+                        "c": "Contou um retângulo só. São dois, um em cada canto.",
+                        "d": "O quadradinho tem lado 4: área 4 × 4 = 16, não 4 + 4.",
+                        "e": "4x + 16 é o perímetro, a volta do quadrado."
+                      },
+                      "explanation": "Some as partes da figura: o quadrado x por x dá x²; os dois retângulos x por 4 dão 4x cada, 8x juntos; o quadradinho 4 por 4 dá 16. Teste com x = 1: o lado é 5 e a área, 25; e 1 + 8 + 16 = 25.",
+                      "errorKindByChoiceId": {
+                        "a": "relation",
+                        "c": "cases",
+                        "d": "relation",
+                        "e": "question"
+                      },
+                      "alternatePath": {
+                        "label": "em símbolos",
+                        "text": "(x + 4)² = (x + 4)(x + 4) = x² + 4x + 4x + 16 = x² + 8x + 16"
+                      },
+                      "variation": {
+                        "prompt": "E se o lado fosse x + 5?",
+                        "answer": "x² + 10x + 25: dois retângulos de 5x e um quadradinho de 25."
+                      }
+                    },
+                    "figure": {
+                      "kind": "explorador",
+                      "title": "O quadrado em quatro partes",
+                      "description": "Um quadrado de lado x + 4, cortado por uma linha vertical e uma horizontal: um quadrado de lado x, dois retângulos de lados x e 4 e um quadradinho de lado 4.",
+                      "desenho": "arc-quadrado-partes",
+                      "valores": {
+                        "a": "x",
+                        "b": "4"
+                      }
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "arquiteto-aula-37",
+                  "problemFamilyKey": "simulado-arquiteto:canguru-c:4pts",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "exam.mo.canguru-c.v2.11"
+                },
+                "criterionKeys": ["questao-11"],
+                "assets": []
+              },
+              {
+                "key": "questao-12",
+                "title": "Questão 12",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Um terreno retangular tem 105 m² de área, e o comprimento tem 8 m a mais que a largura. Quanto mede a largura?",
+                    "hints": [],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "a",
+                          "label": "15 m"
+                        },
+                        {
+                          "id": "b",
+                          "label": "48,5 m"
+                        },
+                        {
+                          "id": "c",
+                          "label": "cerca de 9,8 m"
+                        },
+                        {
+                          "id": "d",
+                          "label": "7 m"
+                        },
+                        {
+                          "id": "e",
+                          "label": "5 m"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar esta questão em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "d",
+                      "feedbackByChoiceId": {
+                        "blank": "Ficou em branco.",
+                        "a": "15 m é o comprimento.",
+                        "b": "Tratou 105 como a soma dos lados. 105 é a área: largura vezes comprimento.",
+                        "c": "Fez x² + 8 = 105. O 8 também multiplica o x: x(x + 8) = x² + 8x.",
+                        "e": "5 × 21 dá 105, mas 21 tem 16 a mais que 5, não 8."
+                      },
+                      "explanation": "Liste os pares de números que dão 105: 1 × 105, 3 × 35, 5 × 21 e 7 × 15. Só 7 e 15 têm 8 de diferença. A largura é 7 m e o comprimento, 15 m.",
+                      "errorKindByChoiceId": {
+                        "a": "question",
+                        "b": "relation",
+                        "c": "relation",
+                        "e": "test"
+                      },
+                      "alternatePath": {
+                        "label": "em símbolos",
+                        "text": "x(x + 8) = 105 → x² + 8x − 105 = 0 → (x − 7)(x + 15) = 0 → x = 7, porque a largura não é negativa"
+                      },
+                      "variation": {
+                        "prompt": "E se a área fosse 128 m²?",
+                        "answer": "8 m: 8 × 16 = 128, e 16 tem 8 a mais que 8."
+                      }
+                    },
+                    "figure": {
+                      "kind": "explorador",
+                      "title": "O terreno",
+                      "description": "Um terreno retangular de 105 m². A largura está com um ponto de interrogação, e o comprimento tem 8 m a mais que a largura.",
+                      "desenho": "arc-terreno",
+                      "valores": {
+                        "area": "105 m²",
+                        "lado": "largura: ?",
+                        "base": "comprimento: a largura + 8 m"
+                      }
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "arquiteto-aula-09",
+                  "problemFamilyKey": "simulado-arquiteto:canguru-c:4pts",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "exam.mo.canguru-c.v2.12"
+                },
+                "criterionKeys": ["questao-12"],
+                "assets": []
+              },
+              {
+                "key": "questao-13",
+                "title": "Questão 13",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "No triângulo ABC, DE é paralelo a BC (D em AB, E em AC). AD = 4 cm, DB = 6 cm e DE = 6 cm. Quanto mede BC?",
+                    "hints": [],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "a",
+                          "label": "15 cm"
+                        },
+                        {
+                          "id": "b",
+                          "label": "9 cm"
+                        },
+                        {
+                          "id": "c",
+                          "label": "10 cm"
+                        },
+                        {
+                          "id": "d",
+                          "label": "12 cm"
+                        },
+                        {
+                          "id": "e",
+                          "label": "2,4 cm"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar esta questão em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "a",
+                      "feedbackByChoiceId": {
+                        "blank": "Ficou em branco.",
+                        "b": "Usou AD ÷ DB. A razão certa é AD ÷ AB, e AB = 10 cm.",
+                        "c": "10 cm é AB, não BC.",
+                        "d": "Somou DB a DE. Na semelhança, as medidas se multiplicam pela mesma razão.",
+                        "e": "Inverteu a razão: BC ficaria menor que DE, e na figura ele é maior."
+                      },
+                      "explanation": "O triângulo ADE é uma cópia reduzida do ABC. De A até D são 4 cm; de A até B, 4 + 6 = 10 cm. O grande é 10 ÷ 4 = 2,5 vezes o pequeno. Então BC = 2,5 × 6 = 15 cm.",
+                      "errorKindByChoiceId": {
+                        "b": "relation",
+                        "c": "question",
+                        "d": "relation",
+                        "e": "test"
+                      },
+                      "alternatePath": {
+                        "label": "em símbolos",
+                        "text": "AD/AB = DE/BC → 4/10 = 6/BC → BC = 15"
+                      },
+                      "variation": {
+                        "prompt": "E se D fosse o ponto médio de AB, com DE = 6 cm?",
+                        "answer": "BC = 12 cm: o triângulo grande seria o dobro do pequeno."
+                      }
+                    },
+                    "figure": {
+                      "kind": "explorador",
+                      "title": "Um corte paralelo à base",
+                      "description": "O triângulo ABC, com A em cima, e o segmento DE paralelo à base BC. AD mede 4 cm, DB mede 6 cm, DE mede 6 cm e BC está com um ponto de interrogação.",
+                      "desenho": "arc-tri-paralela",
+                      "valores": {
+                        "ad": "4 cm",
+                        "db": "6 cm",
+                        "de": "6 cm"
+                      }
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "arquiteto-aula-15",
+                  "problemFamilyKey": "simulado-arquiteto:canguru-c:4pts",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "exam.mo.canguru-c.v2.13"
+                },
+                "criterionKeys": ["questao-13"],
+                "assets": []
+              },
+              {
+                "key": "questao-14",
+                "title": "Questão 14",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Uma caixa tem fundo de 3 cm por 4 cm e altura de 12 cm. Qual é o comprimento do maior palito reto que cabe dentro dela, fechada?",
+                    "hints": [],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "a",
+                          "label": "5 cm"
+                        },
+                        {
+                          "id": "b",
+                          "label": "19 cm"
+                        },
+                        {
+                          "id": "c",
+                          "label": "169 cm"
+                        },
+                        {
+                          "id": "d",
+                          "label": "cerca de 12,6 cm"
+                        },
+                        {
+                          "id": "e",
+                          "label": "13 cm"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar esta questão em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "e",
+                      "feedbackByChoiceId": {
+                        "blank": "Ficou em branco.",
+                        "a": "5 cm é a diagonal do fundo. Falta subir os 12 cm.",
+                        "b": "Somou as três medidas. Na diagonal, quem se soma são os quadrados.",
+                        "c": "169 é o quadrado do comprimento. Falta a raiz.",
+                        "d": "Usou só 4 e 12 e esqueceu o 3: essa é a diagonal de uma lateral."
+                      },
+                      "explanation": "Faça em duas etapas. No fundo, a diagonal fecha um triângulo retângulo de lados 3 e 4: mede 5 cm. Agora suba: a diagonal do fundo, 5, e a altura, 12, formam outro triângulo retângulo, de hipotenusa 13 (5, 12, 13).",
+                      "errorKindByChoiceId": {
+                        "a": "question",
+                        "b": "relation",
+                        "c": "question",
+                        "d": "cases"
+                      },
+                      "alternatePath": {
+                        "label": "em símbolos",
+                        "text": "d² = 3² + 4² + 12² = 9 + 16 + 144 = 169 → d = 13"
+                      },
+                      "variation": {
+                        "prompt": "E se a altura fosse 5 cm?",
+                        "answer": "5√2 cm, cerca de 7,1 cm: d² = 9 + 16 + 25 = 50."
+                      }
+                    },
+                    "figure": {
+                      "kind": "explorador",
+                      "title": "O palito na caixa",
+                      "description": "Uma caixa fechada com fundo de 3 cm por 4 cm e altura de 12 cm, fora de escala. Um palito tracejado vai de um canto de baixo ao canto oposto de cima, com um ponto de interrogação.",
+                      "desenho": "arc-caixa",
+                      "valores": {
+                        "medidas": [4, 3, 12],
+                        "unidade": "cm",
+                        "diagonal": true,
+                        "linhas": ["palito: ?", "fora de escala"]
+                      }
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "arquiteto-aula-16",
+                  "problemFamilyKey": "simulado-arquiteto:canguru-c:4pts",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "exam.mo.canguru-c.v2.14"
+                },
+                "criterionKeys": ["questao-14"],
+                "assets": []
+              },
+              {
+                "key": "questao-15",
+                "title": "Questão 15",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Cinco cartões, numerados de 1 a 5, estão virados para baixo. Sorteiam-se dois, sem devolver. Qual é a chance de a soma dos dois ser par?",
+                    "hints": [],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "a",
+                          "label": "1/2"
+                        },
+                        {
+                          "id": "b",
+                          "label": "13/25"
+                        },
+                        {
+                          "id": "c",
+                          "label": "2/5"
+                        },
+                        {
+                          "id": "d",
+                          "label": "3/10"
+                        },
+                        {
+                          "id": "e",
+                          "label": "1/10"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar esta questão em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "c",
+                      "feedbackByChoiceId": {
+                        "blank": "Ficou em branco.",
+                        "a": "Supôs meio a meio. Há mais ímpares (3) que pares (2).",
+                        "b": "Fez como se devolvesse o cartão: aí poderia sair o mesmo número duas vezes.",
+                        "d": "Contou só os pares de dois ímpares. Dois pares também somam par: 2 + 4.",
+                        "e": "Contou só 2 + 4. Dois ímpares também somam par."
+                      },
+                      "explanation": "Liste os 10 pares possíveis: 1-2, 1-3, 1-4, 1-5, 2-3, 2-4, 2-5, 3-4, 3-5 e 4-5. A soma é par quando os dois são ímpares ou os dois são pares: 1-3, 1-5, 3-5 e 2-4. São 4 de 10: 2/5.",
+                      "errorKindByChoiceId": {
+                        "a": "relation",
+                        "b": "relation",
+                        "d": "cases",
+                        "e": "cases"
+                      },
+                      "alternatePath": {
+                        "label": "pelo primeiro cartão",
+                        "text": "Se o 1º é ímpar (3/5), sobram 2 ímpares em 4: 3/5 × 2/4 = 3/10. Se o 1º é par (2/5), sobra 1 par em 4: 2/5 × 1/4 = 1/10. Juntos: 3/10 + 1/10 = 2/5."
+                      },
+                      "variation": {
+                        "prompt": "E a chance de a soma ser ímpar?",
+                        "answer": "3/5: é o que falta para 1, os outros 6 pares."
+                      }
+                    },
+                    "figure": {
+                      "kind": "explorador",
+                      "title": "Os cinco cartões",
+                      "description": "Cinco cartões numerados de 1 a 5. Embaixo, dois cartões virados, sorteados sem devolver, e a pergunta: a soma é par?",
+                      "desenho": "arc-cartoes",
+                      "valores": {
+                        "numeros": [1, 2, 3, 4, 5],
+                        "pergunta": "soma par: qual a chance?"
+                      }
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "arquiteto-aula-20",
+                  "problemFamilyKey": "simulado-arquiteto:canguru-c:4pts",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "exam.mo.canguru-c.v2.15"
+                },
+                "criterionKeys": ["questao-15"],
+                "assets": []
+              },
+              {
+                "key": "questao-16",
+                "title": "Questão 16",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Na malha, anda-se só para a direita ou para cima, pelas linhas, de A até B, sem passar pelo ponto fechado X. Quantos caminhos há?",
+                    "hints": [],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "a",
+                          "label": "20"
+                        },
+                        {
+                          "id": "b",
+                          "label": "9"
+                        },
+                        {
+                          "id": "c",
+                          "label": "19"
+                        },
+                        {
+                          "id": "d",
+                          "label": "11"
+                        },
+                        {
+                          "id": "e",
+                          "label": "14"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar esta questão em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "d",
+                      "feedbackByChoiceId": {
+                        "blank": "Ficou em branco.",
+                        "a": "20 são todos os caminhos, contando os que passam por X.",
+                        "b": "9 são os caminhos que passam por X, os que ficam fechados.",
+                        "c": "Tirou um caminho só. Passam por X 3 × 3 caminhos.",
+                        "e": "Somou 3 + 3 para os que passam por X. Cada chegada a X combina com cada saída: 3 × 3."
+                      },
+                      "explanation": "Escreva em cada ponto de quantos jeitos se chega nele: cada ponto recebe a soma do ponto de baixo e do da esquerda, e X recebe 0. A linha de baixo e a coluna da esquerda têm 1. Seguindo até B, chega-se a 11.",
+                      "errorKindByChoiceId": {
+                        "a": "cases",
+                        "b": "question",
+                        "c": "relation",
+                        "e": "relation"
+                      },
+                      "alternatePath": {
+                        "label": "tirando os que passam por X",
+                        "text": "Sem fechar nada, há 20 caminhos. Até X há 3 jeitos, e de X até B, outros 3: 3 × 3 = 9 caminhos passam por X. Sobram 20 − 9 = 11."
+                      },
+                      "variation": {
+                        "prompt": "E se o ponto fechado ficasse 1 à direita e 1 acima de A?",
+                        "answer": "8: passam por ele 2 × 6 = 12 caminhos, e 20 − 12 = 8."
+                      }
+                    },
+                    "figure": {
+                      "kind": "explorador",
+                      "title": "Caminhos na malha",
+                      "description": "Uma malha de 3 por 3 quadradinhos. A fica no canto de baixo à esquerda e B no de cima à direita. O ponto X, fechado, fica 2 casas à direita e 1 acima de A.",
+                      "desenho": "arc-malha",
+                      "valores": {
+                        "largura": 3,
+                        "altura": 3,
+                        "fechado": [2, 1],
+                        "linhas": ["só para a direita", "ou para cima", "X: fechado"],
+                        "pergunta": "caminhos: ?"
+                      }
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "arquiteto-aula-04",
+                  "problemFamilyKey": "simulado-arquiteto:canguru-c:4pts",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "exam.mo.canguru-c.v2.16"
+                },
+                "criterionKeys": ["questao-16"],
+                "assets": []
+              },
+              {
+                "key": "questao-17",
+                "title": "Questão 17",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Uma corrida de 4 km custa R$ 22, e uma de 10 km, R$ 40. O preço é uma taxa fixa mais um tanto por km. Quanto custam 15 km?",
+                    "hints": [],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "a",
+                          "label": "R$ 60"
+                        },
+                        {
+                          "id": "b",
+                          "label": "R$ 55"
+                        },
+                        {
+                          "id": "c",
+                          "label": "R$ 82,50"
+                        },
+                        {
+                          "id": "d",
+                          "label": "R$ 45"
+                        },
+                        {
+                          "id": "e",
+                          "label": "R$ 49"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar esta questão em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "b",
+                      "feedbackByChoiceId": {
+                        "blank": "Ficou em branco.",
+                        "a": "Fez proporcional a 10 km: 40 ÷ 10 × 15. A taxa fixa não cresce com os km.",
+                        "c": "Fez proporcional a 4 km: 22 ÷ 4 × 15.",
+                        "d": "R$ 45 é só a parte dos km, 15 × 3. Falta a taxa fixa de R$ 10.",
+                        "e": "Dividiu 18 por 10. Os R$ 18 a mais são de 6 km a mais."
+                      },
+                      "explanation": "Compare as duas corridas: 6 km a mais custaram 40 − 22 = R$ 18, então cada km custa R$ 3. Em 4 km vão R$ 12, e a taxa fixa é 22 − 12 = R$ 10. Para 15 km: 10 + 15 × 3 = R$ 55.",
+                      "errorKindByChoiceId": {
+                        "a": "relation",
+                        "c": "relation",
+                        "d": "question",
+                        "e": "relation"
+                      },
+                      "alternatePath": {
+                        "label": "em símbolos",
+                        "text": "p = a + b·k; b = (40 − 22) ÷ (10 − 4) = 3; a = 22 − 4 × 3 = 10; p(15) = 10 + 45 = 55"
+                      },
+                      "variation": {
+                        "prompt": "E quanto custam 30 km?",
+                        "answer": "R$ 100: 10 + 30 × 3."
+                      }
+                    },
+                    "figure": {
+                      "kind": "explorador",
+                      "title": "Preço da corrida",
+                      "description": "Uma tabela: 4 km custam R$ 22; 10 km custam R$ 40; 15 km, ponto de interrogação. Embaixo: taxa fixa mais um tanto por km.",
+                      "desenho": "arc-tabela",
+                      "valores": {
+                        "linha1": ["km", "4", "10", "15"],
+                        "linha2": ["preço", "R$ 22", "R$ 40", "?"],
+                        "legenda": "taxa fixa + um tanto por km"
+                      }
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "arquiteto-aula-13",
+                  "problemFamilyKey": "simulado-arquiteto:canguru-c:4pts",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "exam.mo.canguru-c.v2.17"
+                },
+                "criterionKeys": ["questao-17"],
+                "assets": []
+              },
+              {
+                "key": "questao-18",
+                "title": "Questão 18",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Uma sequência começa com 5 e 8. Cada termo seguinte é o anterior menos o que vem antes dele: 5, 8, 3, … Qual é o 100º termo?",
+                    "hints": [],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "a",
+                          "label": "−5"
+                        },
+                        {
+                          "id": "b",
+                          "label": "3"
+                        },
+                        {
+                          "id": "c",
+                          "label": "−8"
+                        },
+                        {
+                          "id": "d",
+                          "label": "5"
+                        },
+                        {
+                          "id": "e",
+                          "label": "0"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar esta questão em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "a",
+                      "feedbackByChoiceId": {
+                        "blank": "Ficou em branco.",
+                        "b": "3 é o 3º termo do ciclo. 100 = 6 × 16 + 4: é o 4º.",
+                        "c": "−8 é o 5º termo do ciclo. 100 deixa resto 4 na divisão por 6.",
+                        "d": "Achou que repete de 3 em 3. Depois de 5, 8, 3 vêm −5, −8, −3: o ciclo tem 6.",
+                        "e": "0 é a soma de cada ciclo de 6 termos, não um termo."
+                      },
+                      "explanation": "Calcule alguns termos: 5, 8, 3, −5, −8, −3, 5, 8, … O 7º e o 8º repetem o 1º e o 2º: o ciclo tem 6 termos. 100 = 6 × 16 + 4, então o 100º é o 4º do ciclo: −5.",
+                      "errorKindByChoiceId": {
+                        "b": "cases",
+                        "c": "cases",
+                        "d": "relation",
+                        "e": "question"
+                      },
+                      "alternatePath": {
+                        "label": "em símbolos",
+                        "text": "Com a e b: a, b, b − a, −a, −b, a − b, a, b, … Em 6 passos volta ao começo, quaisquer que sejam a e b. O 4º termo é −a = −5."
+                      },
+                      "variation": {
+                        "prompt": "E se começasse com 2 e 7?",
+                        "answer": "−2: o 4º termo do ciclo é sempre o 1º com o sinal trocado."
+                      }
+                    },
+                    "figure": {
+                      "kind": "explorador",
+                      "title": "A sequência",
+                      "description": "Os termos 5, 8 e 3, numerados 1º, 2º e 3º, seguidos de reticências. A regra: cada termo é o anterior menos o de antes. Embaixo, o 100º termo com um ponto de interrogação.",
+                      "desenho": "arc-sequencia",
+                      "valores": {
+                        "termos": ["5", "8", "3"],
+                        "regra": "cada termo = o anterior − o de antes",
+                        "pergunta": "100º termo: ?"
+                      }
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "arquiteto-aula-03",
+                  "problemFamilyKey": "simulado-arquiteto:canguru-c:4pts",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "exam.mo.canguru-c.v2.18"
+                },
+                "criterionKeys": ["questao-18"],
+                "assets": []
+              },
+              {
+                "key": "questao-19",
+                "title": "Questão 19",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Um disco de 10 cm de diâmetro tem um furo redondo de 6 cm de diâmetro bem no meio. Qual é a área da parte que sobrou?",
+                    "hints": [],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "a",
+                          "label": "64π cm²"
+                        },
+                        {
+                          "id": "b",
+                          "label": "4π cm²"
+                        },
+                        {
+                          "id": "c",
+                          "label": "16π cm²"
+                        },
+                        {
+                          "id": "d",
+                          "label": "9π cm²"
+                        },
+                        {
+                          "id": "e",
+                          "label": "25π cm²"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar esta questão em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "c",
+                      "feedbackByChoiceId": {
+                        "blank": "Ficou em branco.",
+                        "a": "Usou os diâmetros como raios. Os raios são 5 cm e 3 cm.",
+                        "b": "Fez um círculo com a largura da borda, 2 cm. A borda não é um círculo.",
+                        "d": "9π cm² é a área do furo.",
+                        "e": "25π cm² é o disco inteiro. Falta tirar o furo."
+                      },
+                      "explanation": "A parte que sobra é o disco inteiro menos o furo. O disco tem raio 5 cm e área 25π cm². O furo tem raio 3 cm e área 9π cm². Sobram 25π − 9π = 16π cm², cerca de 50 cm².",
+                      "errorKindByChoiceId": {
+                        "a": "relation",
+                        "b": "relation",
+                        "d": "question",
+                        "e": "question"
+                      },
+                      "alternatePath": {
+                        "label": "em símbolos",
+                        "text": "π(R² − r²) = π(R − r)(R + r) = π × 2 × 8 = 16π"
+                      },
+                      "variation": {
+                        "prompt": "E se o furo tivesse 8 cm de diâmetro?",
+                        "answer": "9π cm²: 25π − 16π."
+                      }
+                    },
+                    "figure": {
+                      "kind": "explorador",
+                      "title": "O disco com furo",
+                      "description": "Um disco de 10 cm de diâmetro com um furo redondo de 6 cm de diâmetro no centro, em escala. A área da parte que sobrou está com um ponto de interrogação.",
+                      "desenho": "arc-disco",
+                      "valores": {
+                        "externo": 10,
+                        "interno": 6,
+                        "unidade": "cm",
+                        "pergunta": "área que sobra: ?"
+                      }
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "arquiteto-aula-17",
+                  "problemFamilyKey": "simulado-arquiteto:canguru-c:4pts",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "exam.mo.canguru-c.v2.19"
+                },
+                "criterionKeys": ["questao-19"],
+                "assets": []
+              },
+              {
+                "key": "questao-20",
+                "title": "Questão 20",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Na cantina, 2 sucos e 3 pastéis custam R$ 35. Já 3 sucos e 2 pastéis custam R$ 30. Quanto custa um pastel?",
+                    "hints": [],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "a",
+                          "label": "R$ 4"
+                        },
+                        {
+                          "id": "b",
+                          "label": "R$ 13"
+                        },
+                        {
+                          "id": "c",
+                          "label": "R$ 5"
+                        },
+                        {
+                          "id": "d",
+                          "label": "R$ 7"
+                        },
+                        {
+                          "id": "e",
+                          "label": "R$ 9"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar esta questão em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "e",
+                      "feedbackByChoiceId": {
+                        "blank": "Ficou em branco.",
+                        "a": "R$ 4 é o preço do suco.",
+                        "b": "R$ 13 é um suco mais um pastel.",
+                        "c": "R$ 5 é quanto o pastel custa a mais que o suco, não o preço dele.",
+                        "d": "Dividiu 35 por 5 itens, como se suco e pastel tivessem o mesmo preço."
+                      },
+                      "explanation": "Junte as duas compras: 5 sucos e 5 pastéis custam 65, então 1 suco + 1 pastel = 13. A primeira compra é 2 sucos + 2 pastéis + 1 pastel = 26 + 1 pastel = 35: o pastel custa R$ 9.",
+                      "errorKindByChoiceId": {
+                        "a": "question",
+                        "b": "question",
+                        "c": "relation",
+                        "d": "relation"
+                      },
+                      "alternatePath": {
+                        "label": "em símbolos",
+                        "text": "2s + 3p = 35 e 3s + 2p = 30. Somando: 5s + 5p = 65 → s + p = 13. Subtraindo: p − s = 5. Logo p = 9 e s = 4."
+                      },
+                      "variation": {
+                        "prompt": "E se a segunda compra custasse R$ 25?",
+                        "answer": "Pastel R$ 11 e suco R$ 1: s + p = 12 e p − s = 10."
+                      }
+                    },
+                    "figure": {
+                      "kind": "explorador",
+                      "title": "As duas compras na cantina",
+                      "description": "Duas compras: 2 sucos e 3 pastéis por R$ 35; 3 sucos e 2 pastéis por R$ 30. Embaixo, o preço de um pastel com um ponto de interrogação.",
+                      "desenho": "arc-cantina",
+                      "valores": {
+                        "compras": [[2, 3, 35], [3, 2, 30]],
+                        "pergunta": "1 pastel: ?"
+                      }
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "arquiteto-aula-28",
+                  "problemFamilyKey": "simulado-arquiteto:canguru-c:4pts",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "exam.mo.canguru-c.v2.20"
+                },
+                "criterionKeys": ["questao-20"],
+                "assets": []
+              },
+              {
+                "key": "questao-21",
+                "title": "Questão 21",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Um saco tem 9 balas de morango, 6 de uva e 4 de limão. Sem olhar, quantas é preciso tirar para garantir 2 de uva e 2 de limão?",
+                    "hints": [],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "a",
+                          "label": "4"
+                        },
+                        {
+                          "id": "b",
+                          "label": "15"
+                        },
+                        {
+                          "id": "c",
+                          "label": "13"
+                        },
+                        {
+                          "id": "d",
+                          "label": "19"
+                        },
+                        {
+                          "id": "e",
+                          "label": "17"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar esta questão em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "e",
+                      "feedbackByChoiceId": {
+                        "blank": "Ficou em branco.",
+                        "a": "4 só dá certo com sorte. Garantir é pensar no azar.",
+                        "b": "Pensou só na uva: 9 + 4 + 2. O azar pode deixar o limão para o fim.",
+                        "c": "Pensou que só o morango atrapalha: 9 + 2 + 2. As uvas também podem vir antes.",
+                        "d": "19 são todas. Com 17 já não há como faltar."
+                      },
+                      "explanation": "Pense no maior azar. Para faltar limão: saem as 9 de morango, as 6 de uva e só 1 de limão, 16 balas sem o par de limão. Para faltar uva: 9 + 4 + 1 = 14. O pior azar é 16; a 17ª bala garante as duas coisas.",
+                      "errorKindByChoiceId": {
+                        "a": "cases",
+                        "b": "cases",
+                        "c": "relation",
+                        "d": "test"
+                      },
+                      "alternatePath": {
+                        "label": "pelo que fica no saco",
+                        "text": "Com 17 tiradas, sobram 2 no saco. Para faltar limão, 3 das 4 de limão teriam de estar lá; para faltar uva, 5 das 6. Não cabem. Com 16 tiradas, sobram 3, e podem ser 3 de limão."
+                      },
+                      "variation": {
+                        "prompt": "E para garantir 2 de uva e só 1 de limão?",
+                        "answer": "16: o azar é tirar todas as de morango e de uva, 15 balas, sem nenhum limão."
+                      }
+                    },
+                    "figure": {
+                      "kind": "explorador",
+                      "title": "O saco de balas",
+                      "description": "Um saco com 19 balas misturadas: 9 de morango, 6 de uva e 4 de limão. Embaixo, a pergunta: quantas tirar para garantir 2 de uva e 2 de limão.",
+                      "desenho": "arc-balas",
+                      "valores": {
+                        "quantidades": [9, 6, 4],
+                        "nomes": ["morango", "uva", "limão"],
+                        "cores": ["vermelha", "roxa", "amarela"],
+                        "pergunta": "garantir 2 de uva e 2 de limão: ?"
+                      }
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "arquiteto-aula-05",
+                  "problemFamilyKey": "simulado-arquiteto:canguru-c:5pts",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "exam.mo.canguru-c.v2.21"
+                },
+                "criterionKeys": ["questao-21"],
+                "assets": []
+              },
+              {
+                "key": "questao-22",
+                "title": "Questão 22",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Cinco amigos correram. Gil chegou logo depois de Eva; Hana, logo antes de Fábio; Davi chegou antes de Hana, em 3º ou 4º. Quem chegou em 2º?",
+                    "hints": [],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "a",
+                          "label": "Eva"
+                        },
+                        {
+                          "id": "b",
+                          "label": "Davi"
+                        },
+                        {
+                          "id": "c",
+                          "label": "Gil"
+                        },
+                        {
+                          "id": "d",
+                          "label": "Hana"
+                        },
+                        {
+                          "id": "e",
+                          "label": "Fábio"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar esta questão em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "c",
+                      "feedbackByChoiceId": {
+                        "blank": "Ficou em branco.",
+                        "a": "Eva chegou em 1º, logo antes de Gil.",
+                        "b": "Davi só pode ser o 3º ou o 4º.",
+                        "d": "Com Hana em 2º, Davi teria de ser o 1º. Ele é 3º ou 4º.",
+                        "e": "Fábio vem logo depois de Hana, que vem depois de Davi: não cabe em 2º."
+                      },
+                      "explanation": "Comece por Davi: 3º ou 4º. Depois dele vêm Hana e, logo depois dela, Fábio. Se Davi fosse 4º, não caberiam os dois. Então Davi é 3º, Hana é 4ª e Fábio, 5º. Sobram o 1º e o 2º para Eva e Gil, nessa ordem: Gil é o 2º.",
+                      "errorKindByChoiceId": {
+                        "a": "question",
+                        "b": "test",
+                        "d": "test",
+                        "e": "test"
+                      },
+                      "alternatePath": {
+                        "label": "testando cada um em 2º",
+                        "text": "Davi não pode (é 3º ou 4º). Hana ou Fábio em 2º deixam Davi sem lugar antes de Hana. Eva em 2º põe Gil em 3º, e Davi, Hana e Fábio não cabem depois. Só sobra Gil."
+                      },
+                      "variation": {
+                        "prompt": "E se não se soubesse que Davi foi 3º ou 4º?",
+                        "answer": "Não daria para saber: Eva, Gil ou Hana poderiam ser o 2º. Por exemplo, Davi, Eva, Gil, Hana e Fábio."
+                      }
+                    },
+                    "figure": {
+                      "kind": "explorador",
+                      "title": "A chegada da corrida",
+                      "description": "Os lugares de 1º a 5º, vazios, com o 2º marcado com um ponto de interrogação. Ao lado, as pistas: Gil logo depois de Eva; Hana logo antes de Fábio; Davi antes de Hana; Davi em 3º ou 4º.",
+                      "desenho": "arc-corrida",
+                      "valores": {
+                        "pistas": [
+                          "Gil: logo depois de Eva",
+                          "Hana: logo antes de Fábio",
+                          "Davi: antes de Hana",
+                          "Davi: 3º ou 4º"
+                        ],
+                        "lugares": 5,
+                        "marcado": 2
+                      }
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "arquiteto-aula-21",
+                  "problemFamilyKey": "simulado-arquiteto:canguru-c:5pts",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "exam.mo.canguru-c.v2.22"
+                },
+                "criterionKeys": ["questao-22"],
+                "assets": []
+              },
+              {
+                "key": "questao-23",
+                "title": "Questão 23",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Qual é o menor valor que a expressão x² − 30x + 227 pode ter, para x real?",
+                    "hints": [],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "a",
+                          "label": "15"
+                        },
+                        {
+                          "id": "b",
+                          "label": "2"
+                        },
+                        {
+                          "id": "c",
+                          "label": "227"
+                        },
+                        {
+                          "id": "d",
+                          "label": "−2"
+                        },
+                        {
+                          "id": "e",
+                          "label": "−223"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar esta questão em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "b",
+                      "feedbackByChoiceId": {
+                        "blank": "Ficou em branco.",
+                        "a": "15 é o valor de x que dá o menor resultado, não o menor resultado.",
+                        "c": "227 é o valor com x = 0. Com x = 15 dá bem menos.",
+                        "d": "Errou o sinal ao completar o quadrado: 227 − 225 = 2.",
+                        "e": "Usou x = 15 e esqueceu o x²: −450 + 227."
+                      },
+                      "explanation": "Faça uma tabela perto do meio. Com x = 14: 196 − 420 + 227 = 3. Com x = 15: 225 − 450 + 227 = 2. Com x = 16: 256 − 480 + 227 = 3. Os valores sobem dos dois lados do 15, e o menor é 2.",
+                      "errorKindByChoiceId": {
+                        "a": "question",
+                        "c": "test",
+                        "d": "relation",
+                        "e": "relation"
+                      },
+                      "alternatePath": {
+                        "label": "em símbolos",
+                        "text": "x² − 30x + 227 = (x² − 30x + 225) + 2 = (x − 15)² + 2. Um quadrado nunca é negativo: o menor valor é 2, com x = 15."
+                      },
+                      "variation": {
+                        "prompt": "E o menor valor de x² − 30x + 200?",
+                        "answer": "−25: a expressão é (x − 15)² − 25."
+                      }
+                    },
+                    "figure": {
+                      "kind": "explorador",
+                      "title": "O gráfico da expressão",
+                      "description": "O gráfico de y = x² − 30x + 227, uma parábola em forma de U, fora de escala. O ponto mais baixo não está marcado.",
+                      "desenho": "arc-parabola",
+                      "valores": {
+                        "expressao": "y = x² − 30x + 227"
+                      }
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "arquiteto-aula-35",
+                  "problemFamilyKey": "simulado-arquiteto:canguru-c:5pts",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "exam.mo.canguru-c.v2.23"
+                },
+                "criterionKeys": ["questao-23"],
+                "assets": []
+              },
+              {
+                "key": "questao-24",
+                "title": "Questão 24",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "A planificação da figura é dobrada para formar um cubo. Qual destes pares de números fica em faces opostas?",
+                    "hints": [],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "a",
+                          "label": "1 e 3"
+                        },
+                        {
+                          "id": "b",
+                          "label": "1 e 6"
+                        },
+                        {
+                          "id": "c",
+                          "label": "2 e 4"
+                        },
+                        {
+                          "id": "d",
+                          "label": "3 e 6"
+                        },
+                        {
+                          "id": "e",
+                          "label": "2 e 6"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar esta questão em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "d",
+                      "feedbackByChoiceId": {
+                        "blank": "Ficou em branco.",
+                        "a": "Pulou uma, como numa tira reta. Na escada, o 1 encosta no 3 pela dobra do 2.",
+                        "b": "As pontas da planificação não ficam opostas por estarem longe. Montado, o 1 encosta no 6.",
+                        "c": "Com o 3 no chão, o 2 fica atrás e o 4 à direita: eles se encostam num canto.",
+                        "e": "Com o 3 no chão, o 6 vira a tampa, e o 2, a parede de trás, encosta nela."
+                      },
+                      "explanation": "Deixe o 3 no chão. O 2 sobe e vira a parede de trás; o 1, preso ao 2, cai para a esquerda. O 4 sobe à direita; o 5, preso ao 4, vira a parede da frente; e o 6, preso ao 5, fecha em cima. O 6 é a tampa, oposta ao 3.",
+                      "errorKindByChoiceId": {
+                        "a": "relation",
+                        "b": "relation",
+                        "c": "test",
+                        "e": "test"
+                      },
+                      "alternatePath": {
+                        "label": "por exclusão",
+                        "text": "Cada face encosta em 4 e fica oposta a 1. O 3 encosta no 2 e no 4 já na planificação; ao dobrar, o 1 (preso ao 2) e o 5 (preso ao 4) também encostam nele. Só o 6 não encosta no 3: é a oposta."
+                      },
+                      "variation": {
+                        "prompt": "E qual face fica oposta à do 1?",
+                        "answer": "A do 4: com o 3 no chão, o 1 cai à esquerda e o 4 sobe à direita."
+                      }
+                    },
+                    "figure": {
+                      "kind": "explorador",
+                      "title": "Uma planificação em escada",
+                      "description": "Seis quadrados em escada: na linha de cima, 1 e 2; na do meio, 3 embaixo do 2 e 4 à direita do 3; na de baixo, 5 embaixo do 4 e 6 à direita do 5.",
+                      "desenho": "arc-planificacao",
+                      "valores": {
+                        "celulas": [
+                          [0, 0, 1],
+                          [0, 1, 2],
+                          [1, 1, 3],
+                          [1, 2, 4],
+                          [2, 2, 5],
+                          [2, 3, 6]
+                        ]
+                      }
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "arquiteto-aula-18",
+                  "problemFamilyKey": "simulado-arquiteto:canguru-c:5pts",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "exam.mo.canguru-c.v2.24"
+                },
+                "criterionKeys": ["questao-24"],
+                "assets": []
+              },
+              {
+                "key": "questao-25",
+                "title": "Questão 25",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Qual é o menor número inteiro positivo que, multiplicado pela dízima 0,2777…, dá um número inteiro?",
+                    "hints": [],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "a",
+                          "label": "18"
+                        },
+                        {
+                          "id": "b",
+                          "label": "90"
+                        },
+                        {
+                          "id": "c",
+                          "label": "99"
+                        },
+                        {
+                          "id": "d",
+                          "label": "10"
+                        },
+                        {
+                          "id": "e",
+                          "label": "9"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar esta questão em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "a",
+                      "feedbackByChoiceId": {
+                        "blank": "Ficou em branco.",
+                        "b": "90 serve, mas 25/90 se simplifica para 5/18: 18 já basta.",
+                        "c": "Tratou 27 como o período. Só o 7 se repete.",
+                        "d": "Tratou 0,2777… como um decimal que acaba. 10 × 0,2777… = 2,777…",
+                        "e": "Olhou só o 7 que se repete, 0,777… = 7/9, e esqueceu o 2."
+                      },
+                      "explanation": "Separe a dízima: 0,2777… = 0,2 + 0,0777…. Como 0,777… = 7/9, então 0,0777… = 7/90. Juntando: 18/90 + 7/90 = 25/90 = 5/18. Para 5/18 vezes n dar inteiro, n é múltiplo de 18. O menor é 18, e 18 × 0,2777… = 5.",
+                      "errorKindByChoiceId": {
+                        "b": "test",
+                        "c": "relation",
+                        "d": "relation",
+                        "e": "relation"
+                      },
+                      "alternatePath": {
+                        "label": "em símbolos",
+                        "text": "d = 0,2777… → 100d − 10d = 27,777… − 2,777… = 25 → 90d = 25 → d = 5/18"
+                      },
+                      "variation": {
+                        "prompt": "E com a dízima 0,4555…?",
+                        "answer": "90: 0,4555… = 41/90, e essa fração não se simplifica."
+                      }
+                    },
+                    "figure": {
+                      "kind": "explorador",
+                      "title": "A dízima 0,2777…",
+                      "description": "Os algarismos de 0,2777…: depois do 2, o 7 se repete para sempre. Embaixo: um número inteiro vezes a dízima dá um inteiro; qual é o menor?",
+                      "desenho": "arc-dizima",
+                      "valores": {
+                        "algarismos": ["0", "2", "7", "7", "7"],
+                        "repete": 2,
+                        "pergunta": "menor inteiro: ?"
+                      }
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "arquiteto-aula-26",
+                  "problemFamilyKey": "simulado-arquiteto:canguru-c:5pts",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "exam.mo.canguru-c.v2.25"
+                },
+                "criterionKeys": ["questao-25"],
+                "assets": []
+              },
+              {
+                "key": "questao-26",
+                "title": "Questão 26",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Cada casa de um quadrado 2 × 2 é pintada de preto ou de branco. Desenhos que ficam iguais girando o quadrado contam como um só. Quantos desenhos diferentes há?",
+                    "hints": [],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "a",
+                          "label": "16"
+                        },
+                        {
+                          "id": "b",
+                          "label": "4"
+                        },
+                        {
+                          "id": "c",
+                          "label": "6"
+                        },
+                        {
+                          "id": "d",
+                          "label": "7"
+                        },
+                        {
+                          "id": "e",
+                          "label": "2"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar esta questão em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "c",
+                      "feedbackByChoiceId": {
+                        "blank": "Ficou em branco.",
+                        "a": "16 conta os desenhos girados como diferentes.",
+                        "b": "Dividiu 16 por 4. O todo preto e o todo branco não mudam ao girar: não formam grupos de 4.",
+                        "d": "Contou “duas pretas lado a lado” em pé e deitado. Girando, é o mesmo desenho.",
+                        "e": "2 são só os desenhos com duas pretas. Faltam os outros."
+                      },
+                      "explanation": "Separe pelo número de casas pretas. Nenhuma: 1 desenho. Uma: 1, porque girando a preta vai para qualquer canto. Duas: lado a lado ou na diagonal, 2. Três: 1. Quatro: 1. Total: 6.",
+                      "errorKindByChoiceId": {
+                        "a": "cases",
+                        "b": "relation",
+                        "d": "cases",
+                        "e": "question"
+                      },
+                      "alternatePath": {
+                        "label": "pelos grupos de giros",
+                        "text": "Os 16 desenhos se juntam em grupos que viram um no outro: todo branco e todo preto ficam sozinhos; as duas diagonais formam um grupo de 2; uma preta, três pretas e lado a lado formam grupos de 4. 1 + 1 + 2 + 4 + 4 + 4 = 16, em 6 grupos."
+                      },
+                      "variation": {
+                        "prompt": "E se também valesse virar o quadrado do avesso?",
+                        "answer": "Continuam 6: virar do avesso não junta nenhum grupo novo."
+                      }
+                    },
+                    "figure": {
+                      "kind": "explorador",
+                      "title": "Girar não muda o desenho",
+                      "description": "Dois quadrados 2 × 2: um com a casa de cima à esquerda preta, outro com a casa de cima à direita preta. Uma seta de um quarto de volta mostra que são o mesmo desenho.",
+                      "desenho": "arc-azulejos",
+                      "valores": {
+                        "exemplo": [1, 0, 0, 0],
+                        "legenda": "girando, é o mesmo desenho"
+                      }
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "arquiteto-aula-19",
+                  "problemFamilyKey": "simulado-arquiteto:canguru-c:5pts",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "exam.mo.canguru-c.v2.26"
+                },
+                "criterionKeys": ["questao-26"],
+                "assets": []
+              },
+              {
+                "key": "questao-27",
+                "title": "Questão 27",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Num quadrado mágico 3 × 3, linhas, colunas e diagonais têm a mesma soma. Três cantos têm 13, 7 e 9, como na figura. Qual número vai no quarto canto?",
+                    "hints": [],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "a",
+                          "label": "13"
+                        },
+                        {
+                          "id": "b",
+                          "label": "8"
+                        },
+                        {
+                          "id": "c",
+                          "label": "24"
+                        },
+                        {
+                          "id": "d",
+                          "label": "11"
+                        },
+                        {
+                          "id": "e",
+                          "label": "3"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar esta questão em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "e",
+                      "feedbackByChoiceId": {
+                        "blank": "Ficou em branco.",
+                        "a": "Supôs cantos opostos iguais. Cantos opostos somam o dobro do centro.",
+                        "b": "8 é o número do centro.",
+                        "c": "24 é a soma de cada linha.",
+                        "d": "Fez 24 − 13 e esqueceu que a diagonal também passa pelo 8 do centro."
+                      },
+                      "explanation": "Olhe o quadrado mágico de 1 a 9 (8 1 6, 3 5 7, 4 9 2): a soma é 15, o centro é 5, e cantos opostos somam 10, o dobro do centro. Aqui, 7 + 9 = 16: o centro é 8. O canto que falta faz 13 + ? = 16: é 3.",
+                      "errorKindByChoiceId": {
+                        "a": "relation",
+                        "b": "question",
+                        "c": "question",
+                        "d": "relation"
+                      },
+                      "alternatePath": {
+                        "label": "em símbolos",
+                        "text": "Soma S e centro c. As 4 linhas que passam pelo centro somam 4S = (todas as casas) + 3c = 3S + 3c, então S = 3c. Diagonal: 7 + c + 9 = 3c → c = 8 e S = 24. Outra diagonal: 13 + 8 + x = 24 → x = 3."
+                      },
+                      "variation": {
+                        "prompt": "E se o canto de cima à direita fosse 11, em vez de 7?",
+                        "answer": "7: o centro passa a ser 10 (11 + 9 = 20), e 13 + 7 = 20."
+                      }
+                    },
+                    "figure": {
+                      "kind": "explorador",
+                      "title": "O quadrado mágico",
+                      "description": "Um quadrado 3 × 3 com 13 no canto de cima à esquerda, 7 no de cima à direita, 9 no de baixo à esquerda e um ponto de interrogação no de baixo à direita. As outras casas estão vazias.",
+                      "desenho": "arc-magico",
+                      "valores": {
+                        "casas": ["13", "-", "7", "-", "-", "-", "9", "-", "?"],
+                        "linhas": ["linhas, colunas e", "diagonais: a mesma", "soma"]
+                      }
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "arquiteto-aula-30",
+                  "problemFamilyKey": "simulado-arquiteto:canguru-c:5pts",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "exam.mo.canguru-c.v2.27"
+                },
+                "criterionKeys": ["questao-27"],
+                "assets": []
+              },
+              {
+                "key": "questao-28",
+                "title": "Questão 28",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Os números de 1 a 9 são escritos em volta de um círculo, em alguma ordem. Somam-se cada dois vizinhos, dando 9 somas. Quantas delas podem ser ímpares, no máximo?",
+                    "hints": [],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "a",
+                          "label": "9"
+                        },
+                        {
+                          "id": "b",
+                          "label": "2"
+                        },
+                        {
+                          "id": "c",
+                          "label": "4"
+                        },
+                        {
+                          "id": "d",
+                          "label": "8"
+                        },
+                        {
+                          "id": "e",
+                          "label": "5"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar esta questão em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "d",
+                      "feedbackByChoiceId": {
+                        "blank": "Ficou em branco.",
+                        "a": "Para as 9 serem ímpares, par e ímpar teriam de alternar; com 5 ímpares e 4 pares, dois ímpares ficam vizinhos.",
+                        "b": "2 é o mínimo, com os ímpares todos juntos.",
+                        "c": "Contou uma soma ímpar por número par. Cada par fica entre dois vizinhos: entra em duas somas.",
+                        "e": "Contou uma soma ímpar por número ímpar. Cada soma ímpar junta um par e um ímpar."
+                      },
+                      "explanation": "Uma soma é ímpar quando junta um par e um ímpar. Tente alternar: ímpar, par, ímpar, par… Com 5 ímpares e 4 pares, sobra um ímpar ao lado de outro. Na ordem 1, 2, 3, …, 9, só 9 + 1 é par: 8 somas ímpares.",
+                      "errorKindByChoiceId": {
+                        "a": "test",
+                        "b": "question",
+                        "c": "cases",
+                        "e": "cases"
+                      },
+                      "alternatePath": {
+                        "label": "contando as trocas",
+                        "text": "Dê a volta no círculo e conte as trocas entre ímpar e par: cada troca é uma soma ímpar. Saindo de um número e voltando a ele, as trocas vêm aos pares, então o total é par. Como 9 é ímpar, o máximo é 8."
+                      },
+                      "variation": {
+                        "prompt": "E com os números de 1 a 10?",
+                        "answer": "10: alternando ímpar e par, todas as 10 somas são ímpares."
+                      }
+                    },
+                    "figure": {
+                      "kind": "explorador",
+                      "title": "Nove números em roda",
+                      "description": "Nove casas vazias em volta de um círculo, para os números de 1 a 9 em alguma ordem. Ao lado: somar cada dois vizinhos e contar as somas ímpares.",
+                      "desenho": "arc-roda",
+                      "valores": {
+                        "casas": 9,
+                        "linhas": ["1, 2, 3, …, 9", "em alguma ordem", "some cada dois vizinhos"],
+                        "pergunta": "ímpares, no máximo: ?"
+                      }
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "arquiteto-aula-08",
+                  "problemFamilyKey": "simulado-arquiteto:canguru-c:5pts",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "exam.mo.canguru-c.v2.28"
+                },
+                "criterionKeys": ["questao-28"],
+                "assets": []
+              },
+              {
+                "key": "questao-29",
+                "title": "Questão 29",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "No gráfico, a barra de março parece o triplo da de janeiro. As vendas foram 200 em janeiro e 220 em março. Em quantos por cento março superou janeiro?",
+                    "hints": [],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "a",
+                          "label": "10%"
+                        },
+                        {
+                          "id": "b",
+                          "label": "200%"
+                        },
+                        {
+                          "id": "c",
+                          "label": "300%"
+                        },
+                        {
+                          "id": "d",
+                          "label": "20%"
+                        },
+                        {
+                          "id": "e",
+                          "label": "cerca de 9%"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar esta questão em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "a",
+                      "feedbackByChoiceId": {
+                        "blank": "Ficou em branco.",
+                        "b": "Leu pela altura das barras. O eixo começa em 190, não em 0.",
+                        "c": "Leu pelas barras, e o triplo não é 300% a mais. O eixo começa em 190.",
+                        "d": "20 é a diferença em unidades, não em porcentagem.",
+                        "e": "Dividiu 20 por 220. A base é janeiro, 200."
+                      },
+                      "explanation": "Leia os números, não as alturas. Março vendeu 220 − 200 = 20 a mais. 20 de 200 é 1/10, ou 10%. As barras parecem o triplo porque o eixo começa em 190: a de janeiro mostra só 10, e a de março, 30.",
+                      "errorKindByChoiceId": {
+                        "b": "relation",
+                        "c": "relation",
+                        "d": "question",
+                        "e": "relation"
+                      },
+                      "alternatePath": {
+                        "label": "em símbolos",
+                        "text": "220 ÷ 200 = 1,10 → 10% a mais"
+                      },
+                      "variation": {
+                        "prompt": "E se o eixo começasse em 0?",
+                        "answer": "A barra de março seria só um pouco mais alta: 220 contra 200, 10% a mais, como os números."
+                      }
+                    },
+                    "figure": {
+                      "kind": "explorador",
+                      "title": "Vendas por mês",
+                      "description": "Um gráfico de colunas de vendas em janeiro, fevereiro e março, com o eixo começando em 190 e marcas de 5 em 5 até 225. Janeiro vendeu 200, fevereiro 205 e março 220.",
+                      "desenho": "arc-colunas",
+                      "valores": {
+                        "numeros": [200, 205, 220],
+                        "rotulos": ["janeiro", "fevereiro", "março"],
+                        "inicio": 190,
+                        "fim": 225,
+                        "passo": 5,
+                        "eixo": "vendas"
+                      }
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "arquiteto-aula-25",
+                  "problemFamilyKey": "simulado-arquiteto:canguru-c:5pts",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "exam.mo.canguru-c.v2.29"
+                },
+                "criterionKeys": ["questao-29"],
+                "assets": []
+              },
+              {
+                "key": "questao-30",
+                "title": "Questão 30",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Rui diz: “Se a soma dos algarismos de um número é múltipla de 6, o número é múltiplo de 6.” Qual destes números mostra que Rui está errado?",
+                    "hints": [],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "a",
+                          "label": "24"
+                        },
+                        {
+                          "id": "b",
+                          "label": "15"
+                        },
+                        {
+                          "id": "c",
+                          "label": "12"
+                        },
+                        {
+                          "id": "d",
+                          "label": "16"
+                        },
+                        {
+                          "id": "e",
+                          "label": "Nenhum: a frase é verdadeira"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar esta questão em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "b",
+                      "feedbackByChoiceId": {
+                        "blank": "Ficou em branco.",
+                        "a": "24 concorda com Rui: soma 6 e é múltiplo de 6. Um exemplo não derruba a frase.",
+                        "c": "12 é múltiplo de 6 com soma 3: derruba a frase ao contrário, não a de Rui.",
+                        "d": "16 tem soma 7: a frase nem fala dele.",
+                        "e": "Testou só números pares. 15 tem soma 6 e é ímpar."
+                      },
+                      "explanation": "Um contraexemplo cumpre o “se” e falha no “então”: a soma dos algarismos é múltipla de 6, mas o número não é múltiplo de 6. Teste: 15 tem soma 1 + 5 = 6 e é ímpar, então não é múltiplo de 6.",
+                      "errorKindByChoiceId": {
+                        "a": "question",
+                        "c": "relation",
+                        "d": "test",
+                        "e": "test"
+                      },
+                      "alternatePath": {
+                        "label": "pelo que a soma garante",
+                        "text": "Soma dos algarismos múltipla de 6 garante que o número é múltiplo de 3, mas não diz se ele é par. Basta um ímpar com soma 6, 12, 18…: 15, 33, 51, 105."
+                      },
+                      "variation": {
+                        "prompt": "E se Rui dissesse “múltiplo de 9” nas duas partes?",
+                        "answer": "Aí ele estaria certo: soma dos algarismos múltipla de 9 garante que o número é múltiplo de 9."
+                      }
+                    },
+                    "figure": {
+                      "kind": "explorador",
+                      "title": "A frase de Rui",
+                      "description": "Rui e um balão com a frase: se a soma dos algarismos de um número é múltipla de 6, o número é múltiplo de 6. Embaixo: qual número mostra que ele está errado?",
+                      "desenho": "arc-frase",
+                      "valores": {
+                        "nome": "Rui",
+                        "linhas": [
+                          "Se a soma dos algarismos",
+                          "de um número é múltipla de 6,",
+                          "o número é múltiplo de 6."
+                        ],
+                        "pergunta": "contraexemplo: ?"
+                      }
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "arquiteto-aula-21",
+                  "problemFamilyKey": "simulado-arquiteto:canguru-c:5pts",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "exam.mo.canguru-c.v2.30"
+                },
+                "criterionKeys": ["questao-30"],
+                "assets": []
+              }
+            ]
+          }
+        ],
+        "record": {
+          "levels": {
+            "from": 8,
+            "to": 9
+          },
+          "suggestedAges": {
+            "from": 13,
+            "to": 14
+          },
+          "primaryArea": "ma-fracoes-decimais",
+          "secondaryAreas": [],
+          "ageBand": "arquiteto",
+          "learningArea": "matematica",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "arquiteto",
+              "topic": "Fracoes",
+              "difficulty": {
+                "from": "basic",
+                "to": "advanced"
+              },
+              "status": "reviewed",
+              "rationale": "Simulado autoral com itens de demandas variadas; classificação editorial sem calibração com alunos.",
+              "objective": "Resolver e conferir a relação deste problema.",
+              "prerequisites": ["Retomar o conceito correspondente no curso."],
+              "supports": [
+                "Comparar estratégias com critérios. Manter exemplos e consulta disponíveis; ensinar a notação antes de exigi-la."
+              ],
+              "rubricVersion": 1
+            }
+          ]
+        },
+        "learning": {
+          "sourceNamespace": "sistemazero.matematica.olimpica",
+          "sourceKey": "exam.mo.canguru-c",
+          "sourceKind": "assessment-bank",
+          "skillKeys": [
+            "arquiteto-aula-03",
+            "arquiteto-aula-04",
+            "arquiteto-aula-05",
+            "arquiteto-aula-07",
+            "arquiteto-aula-08",
+            "arquiteto-aula-09",
+            "arquiteto-aula-11",
+            "arquiteto-aula-13",
+            "arquiteto-aula-14",
+            "arquiteto-aula-15",
+            "arquiteto-aula-16",
+            "arquiteto-aula-17",
+            "arquiteto-aula-18",
+            "arquiteto-aula-19",
+            "arquiteto-aula-20",
+            "arquiteto-aula-21",
+            "arquiteto-aula-23",
+            "arquiteto-aula-25",
+            "arquiteto-aula-26",
+            "arquiteto-aula-28",
+            "arquiteto-aula-30",
+            "arquiteto-aula-31",
+            "arquiteto-aula-33",
+            "arquiteto-aula-35",
+            "arquiteto-aula-37"
+          ],
+          "prerequisiteKeys": [],
+          "trackKeys": [],
+          "stage": "assessment",
+          "gradeRange": {
+            "from": 8,
+            "to": 9
+          }
+        }
+      }
+    }
+  ]
+}

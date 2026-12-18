@@ -6,6 +6,9 @@ import {
   arquitetoPlay,
   arquitetoSolution,
   initialArquitetoPlay,
+  visionarioConfig,
+  visionarioPlay,
+  visionarioSolution,
 } from './arquiteto-financas'
 import {
   FAISCA_THREE_ORDERS,
@@ -151,6 +154,7 @@ export const FAISCA_GAME_MECHANICS = [
   'mochila',
   'cofrinho',
   'potes',
+  'fin_visionario',
   'fin_arquiteto',
   'fin_inventor',
   'fin_construtor',
@@ -1247,6 +1251,7 @@ function configIssues(config: z.infer<typeof faiscaGameConfigUnion>): [string[],
     return null
   }
   if (
+    config.mechanic === 'fin_visionario' ||
     config.mechanic === 'fin_arquiteto' ||
     config.mechanic === 'fin_inventor' ||
     config.mechanic === 'fin_construtor' ||
@@ -1387,6 +1392,7 @@ const faiscaGameConfigUnion = z.discriminatedUnion('mechanic', [
   fotos,
   moldes,
   ...EXPLORADOR_CONFIGS,
+  visionarioConfig,
   arquitetoConfig,
   inventorConfig,
   constructorConfig,
@@ -1653,6 +1659,7 @@ export const FaiscaGameSolutionSchema = z
         card: z.never().optional(),
       })
       .readonly(),
+    visionarioSolution,
     arquitetoSolution,
     inventorSolution,
     constructorSolution,
@@ -1937,6 +1944,7 @@ export const FaiscaGamePlaySchema = z.discriminatedUnion('mechanic', [
     })
     .readonly(),
   ...EXPLORADOR_PLAYS,
+  visionarioPlay,
   arquitetoPlay,
   inventorPlay,
   constructorPlay,
@@ -2602,6 +2610,9 @@ export function faiscaGameSolutionIssue(
   }
   if (isExploradorGame(config))
     return exploradorLogica(config).solutionIssue?.(config, solution) ?? null
+  if (config.mechanic === 'fin_visionario' && solution.mechanic === 'fin_visionario')
+    return arquitetoIssue(config, solution)
+
   if (config.mechanic === 'fin_arquiteto' && solution.mechanic === 'fin_arquiteto')
     return arquitetoIssue(config, solution)
 
@@ -2983,6 +2994,8 @@ export function createFaiscaGameState(config: FaiscaGameConfig): ActivityFaiscaG
       case 'cofrinho':
       case 'potes':
         return createFaiscaFinPlay(config)
+      case 'fin_visionario':
+        return initialArquitetoPlay(config)
       case 'fin_arquiteto':
         return initialArquitetoPlay(config)
       case 'fin_inventor':
@@ -3251,6 +3264,13 @@ export function parseFaiscaGameState(
       fail('Foto desconhecida.')
   }
   if (
+    config.mechanic === 'fin_visionario' &&
+    play.mechanic === 'fin_visionario' &&
+    !arquitetoBoard(config, play).valid
+  )
+    fail('Jogada fora dos limites da atividade.')
+
+  if (
     config.mechanic === 'fin_arquiteto' &&
     play.mechanic === 'fin_arquiteto' &&
     !arquitetoBoard(config, play).valid
@@ -3459,6 +3479,8 @@ export function isFaiscaGameAnswered(config: FaiscaGameConfig, raw: unknown): bo
     case 'cofrinho':
     case 'potes':
       return faiscaFinAnswered(play)
+    case 'fin_visionario':
+      return config.mechanic === 'fin_visionario' && arquitetoBoard(config, play).ready
     case 'fin_arquiteto':
       return config.mechanic === 'fin_arquiteto' && arquitetoBoard(config, play).ready
     case 'fin_inventor':

@@ -11,6 +11,8 @@ import { Button } from '@sistemazero/ui/button'
 import { Puzzle } from 'lucide-react'
 import { useRouter } from 'next/navigation'
 import { type ReactNode, useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react'
+import { ehSimuladoDoArquiteto } from '@/components/kids/arquiteto/simulado'
+import { SimuladoDoArquitetoNaFicha } from '@/components/kids/arquiteto/simulado-tela'
 import { ehSimuladoDoConstrutor } from '@/components/kids/construtor/simulado'
 import { SimuladoDoConstrutorNaFicha } from '@/components/kids/construtor/simulado-tela'
 import { ehSimuladoDoExplorador } from '@/components/kids/explorador/simulado'
@@ -265,14 +267,18 @@ export function ActivitySheet(props: {
     }
   }
 
-  // O Simulado do Explorador (e o do Construtor e o do Inventor, nas cascas deles): a ficha é a
+  // O Simulado do Explorador (e o do Construtor, o do Inventor e o do Arquiteto, nas cascas deles): a ficha é a
   // abertura do protótipo. Começar e Continuar abrem já na questão (`?rodada=1`); a prova entregue
   // abre o resultado (uma tentativa só conta).
   const simuladoDoConstrutor = sheet.variants.length <= 1 && ehSimuladoDoConstrutor(content)
   const simuladoDoInventor = sheet.variants.length <= 1 && ehSimuladoDoInventor(content)
+  const simuladoDoArquiteto = sheet.variants.length <= 1 && ehSimuladoDoArquiteto(content)
   if (
     sheet.variants.length <= 1 &&
-    (ehSimuladoDoExplorador(content) || simuladoDoConstrutor || simuladoDoInventor)
+    (ehSimuladoDoExplorador(content) ||
+      simuladoDoConstrutor ||
+      simuladoDoInventor ||
+      simuladoDoArquiteto)
   ) {
     const entregue = home.attempts.find(
       (attempt) =>
@@ -312,6 +318,13 @@ export function ActivitySheet(props: {
         mensagem={mensagem}
         back={back.href}
       />
+    ) : simuladoDoArquiteto ? (
+      <SimuladoDoArquitetoNaFicha
+        content={content}
+        acao={acao}
+        mensagem={mensagem}
+        back={back.href}
+      />
     ) : (
       <SimuladoNaFicha content={content} acao={acao} mensagem={mensagem} back={back.href} />
     )
@@ -345,6 +358,7 @@ export function ActivitySheet(props: {
     mechanic &&
     mechanic !== 'vila' &&
     mechanic !== 'fin_construtor' &&
+    mechanic !== 'fin_visionario' &&
     mechanic !== 'fin_arquiteto' &&
     mechanic !== 'fin_inventor'
   )

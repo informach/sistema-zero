@@ -1,0 +1,1984 @@
+{
+  "schemaVersion": 1,
+  "kind": "library",
+  "sourceNamespace": "sistemazero.matematica.olimpica.avaliacoes",
+  "key": "avaliacao-obmep-2-fase-1",
+  "contentVersion": 2,
+  "library": {
+    "slug": "avaliacao-obmep-2-fase-1",
+    "title": "Avaliação reservada · OBMEP 2 · 1ª fase",
+    "description": "Simulado autoral no formato da prova OBMEP 2 · 1ª fase: 20 questões com figura, em 4 trechos com pausa, plano da prova, duas voltas e leitura pelo Zappy. A correção traz dois caminhos, o que cada engano indica e um \"E se…?\". Não é prova oficial nem tem nota de corte.",
+    "curriculumFramework": null
+  },
+  "activities": [
+    {
+      "sourceNamespace": "sistemazero.matematica.olimpica",
+      "key": "exam.mo.obmep-2-fase-1",
+      "contentVersion": 2,
+      "content": {
+        "title": "Simulado · OBMEP 2 · 1ª fase",
+        "description": "Simulado autoral no formato da prova OBMEP 2 · 1ª fase: 20 questões com figura, em 4 trechos com pausa, plano da prova, duas voltas e leitura pelo Zappy. A correção traz dois caminhos, o que cada engano indica e um \"E se…?\". Não é prova oficial nem tem nota de corte.",
+        "objectives": [
+          {
+            "key": "objetivo",
+            "observableResult": "Registrar as respostas do simulado e revisar as relações matemáticas depois do encerramento.",
+            "criterionKeys": [
+              "questao-01",
+              "questao-02",
+              "questao-03",
+              "questao-04",
+              "questao-05",
+              "questao-06",
+              "questao-07",
+              "questao-08",
+              "questao-09",
+              "questao-10",
+              "questao-11",
+              "questao-12",
+              "questao-13",
+              "questao-14",
+              "questao-15",
+              "questao-16",
+              "questao-17",
+              "questao-18",
+              "questao-19",
+              "questao-20"
+            ]
+          }
+        ],
+        "criteria": [
+          {
+            "key": "questao-01",
+            "statement": "Questão 1: Porcentagens sucessivas.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "questao-02",
+            "statement": "Questão 2: Razão numa mistura.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "questao-03",
+            "statement": "Questão 3: Idades numa equação.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "questao-04",
+            "statement": "Questão 4: O último algarismo de uma potência.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "questao-05",
+            "statement": "Questão 5: Distância no plano.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "questao-06",
+            "statement": "Questão 6: Semelhança com sombras.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "questao-07",
+            "statement": "Questão 7: Ângulos de um polígono regular.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "questao-08",
+            "statement": "Questão 8: Média e o valor que saiu.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "questao-09",
+            "statement": "Questão 9: Contar com restrição.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "questao-10",
+            "statement": "Questão 10: Chance sem devolver.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "questao-11",
+            "statement": "Questão 11: Duas condições ao mesmo tempo.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "questao-12",
+            "statement": "Questão 12: Área por recorte.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "questao-13",
+            "statement": "Questão 13: Garantir no pior caso.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "questao-14",
+            "statement": "Questão 14: Restos que combinam.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "questao-15",
+            "statement": "Questão 15: O que não muda.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "questao-16",
+            "statement": "Questão 16: A regra de uma sequência.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "questao-17",
+            "statement": "Questão 17: Dedução em cadeia.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "questao-18",
+            "statement": "Questão 18: Cubo pintado.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "questao-19",
+            "statement": "Questão 19: Contar organizando.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "questao-20",
+            "statement": "Questão 20: Procurar o maior.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          }
+        ],
+        "skillsPracticed": ["planejar", "testar"],
+        "curricularReferences": [],
+        "startingInstructions": "São 20 questões, em 4 trechos com uma pausa entre eles. Antes de começar, escolha o seu plano: na ordem ou em duas voltas, e a meta de tempo por trecho. Risque as alternativas que descartar e diga como conferiu cada resposta, ou deixe para verificar na segunda volta. A correção aparece depois de entregar. A prova de verdade tem 150 minutos.",
+        "playtestProcedure": [],
+        "homeGuide": null,
+        "professionalGuide": null,
+        "homeGuidance": [
+          "Leia sem enfatizar a resposta. Peça que a pessoa mostre sua estratégia.",
+          "Depois da correção, proponha outro caso e registre o apoio utilizado."
+        ],
+        "professionalGuidance": [
+          "Conferir a relação matemática e as condições do enunciado.",
+          "Usar a rubrica para justificativas; quantidade de texto não determina correção.",
+          "Cada questão objetiva vale um ponto.",
+          "A conclusão registra a entrega, não uma nota de aprovação. A pontuação ponderada Canguru deve ser calculada pela regra acima após encerrar; o player nativo não soma esses pesos automaticamente."
+        ],
+        "variants": [
+          {
+            "key": "prova",
+            "title": "OBMEP 2 · 1ª fase",
+            "modality": "interactive",
+            "interactionPolicy": {
+              "mode": "assessment"
+            },
+            "audience": "home",
+            "devices": ["desktop", "tablet", "phone"],
+            "format": "solve",
+            "authorialContribution": "Construir uma solução, registrar o raciocínio e conferir as condições.",
+            "requiredChanges": [],
+            "baseline": null,
+            "solution": null,
+            "estimatedMinutes": 150,
+            "prerequisites": [],
+            "supports": [
+              "Comparar estratégias com critérios. Manter exemplos e consulta disponíveis; ensinar a notação antes de exigi-la."
+            ],
+            "alternatives": [
+              "Responder por desenho ou fala com registro fiel por quem acompanha.",
+              "Usar botões e teclado quando o gesto motor não é o objetivo."
+            ],
+            "steps": [
+              {
+                "key": "questao-01",
+                "title": "Questão 1",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Uma bicicleta custava 500 reais. O preço subiu 20% e, depois, baixou 20%. Quanto ela custa agora?",
+                    "hints": [],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "a",
+                          "label": "480 reais"
+                        },
+                        {
+                          "id": "b",
+                          "label": "500 reais"
+                        },
+                        {
+                          "id": "c",
+                          "label": "120 reais"
+                        },
+                        {
+                          "id": "d",
+                          "label": "384 reais"
+                        },
+                        {
+                          "id": "e",
+                          "label": "96 reais"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar esta questão em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "a",
+                      "feedbackByChoiceId": {
+                        "blank": "Ficou em branco.",
+                        "b": "O aumento e o desconto não se anulam: os 20% de desconto são de 600, não de 500.",
+                        "c": "120 é o desconto, 20% de 600. Falta tirar do preço.",
+                        "d": "Deu o desconto duas vezes: 600 × 0,8 × 0,8.",
+                        "e": "0,96 é o fator 1,2 × 0,8. Falta multiplicar por 500."
+                      },
+                      "explanation": "Subiu 20%: 500 + 100 = 600. O desconto é 20% de 600, que é 120: 600 − 120 = 480. Ficou 4% abaixo do começo.",
+                      "errorKindByChoiceId": {
+                        "b": "relation",
+                        "c": "question",
+                        "d": "test",
+                        "e": "question"
+                      },
+                      "alternatePath": {
+                        "label": "em símbolos",
+                        "text": "500 × 1,2 × 0,8 = 500 × 0,96 = 480"
+                      },
+                      "variation": {
+                        "prompt": "E se primeiro baixasse 20% e depois subisse 20%?",
+                        "answer": "480 reais de novo: 500 × 0,8 × 1,2. A ordem não muda o resultado."
+                      }
+                    },
+                    "figure": {
+                      "kind": "explorador",
+                      "title": "Porcentagens sucessivas",
+                      "description": "Preço de 500 reais, uma seta de mais 20% e outra de menos 20%, e o preço de agora em branco.",
+                      "desenho": "arf-preco",
+                      "valores": {}
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "arquiteto-aula-11",
+                  "problemFamilyKey": "simulado-arquiteto:obmep-2-fase-1",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "exam.mo.obmep-2-fase-1.v2.1"
+                },
+                "criterionKeys": ["questao-01"],
+                "assets": []
+              },
+              {
+                "key": "questao-02",
+                "title": "Questão 2",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Um suco leva 2 partes de concentrado para 5 de água. Para fazer 21 litros de suco, quantos litros de concentrado são precisos?",
+                    "hints": [],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "a",
+                          "label": "8,4"
+                        },
+                        {
+                          "id": "b",
+                          "label": "15"
+                        },
+                        {
+                          "id": "c",
+                          "label": "6"
+                        },
+                        {
+                          "id": "d",
+                          "label": "4,2"
+                        },
+                        {
+                          "id": "e",
+                          "label": "3"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar esta questão em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "c",
+                      "feedbackByChoiceId": {
+                        "blank": "Ficou em branco.",
+                        "a": "Comparou com a água (21 × 2 ÷ 5). A razão é com o total de 7 partes.",
+                        "b": "15 litros é a água.",
+                        "d": "Dividiu 21 por 5. O suco tem 2 + 5 = 7 partes.",
+                        "e": "3 litros é uma parte. O concentrado tem duas."
+                      },
+                      "explanation": "Cada porção tem 2 + 5 = 7 partes. 21 litros ÷ 7 = 3 litros por parte. Concentrado: 2 partes, 6 litros. Confira: 6 + 15 = 21.",
+                      "errorKindByChoiceId": {
+                        "a": "relation",
+                        "b": "question",
+                        "d": "relation",
+                        "e": "question"
+                      },
+                      "alternatePath": {
+                        "label": "em símbolos",
+                        "text": "c = 21 × 2/7 = 6"
+                      },
+                      "variation": {
+                        "prompt": "E para 35 litros de suco?",
+                        "answer": "10 litros: 35 ÷ 7 = 5 por parte, 2 partes."
+                      }
+                    },
+                    "figure": {
+                      "kind": "explorador",
+                      "title": "Razão numa mistura",
+                      "description": "Duas partes de concentrado e cinco partes de água lado a lado, e 21 litros de suco ao todo.",
+                      "desenho": "arf-suco",
+                      "valores": {}
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "arquiteto-aula-12",
+                  "problemFamilyKey": "simulado-arquiteto:obmep-2-fase-1",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "exam.mo.obmep-2-fase-1.v2.2"
+                },
+                "criterionKeys": ["questao-02"],
+                "assets": []
+              },
+              {
+                "key": "questao-03",
+                "title": "Questão 3",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Hoje a mãe de Rui tem o triplo da idade dele. Daqui a 12 anos, ela terá o dobro da idade dele. Quantos anos Rui tem hoje?",
+                    "hints": [],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "a",
+                          "label": "24"
+                        },
+                        {
+                          "id": "b",
+                          "label": "12"
+                        },
+                        {
+                          "id": "c",
+                          "label": "36"
+                        },
+                        {
+                          "id": "d",
+                          "label": "8"
+                        },
+                        {
+                          "id": "e",
+                          "label": "18"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar esta questão em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "b",
+                      "feedbackByChoiceId": {
+                        "blank": "Ficou em branco.",
+                        "a": "24 é a idade de Rui daqui a 12 anos.",
+                        "c": "36 é a idade da mãe hoje.",
+                        "d": "Com 8, daqui a 12 anos seriam 20 e 36: 36 não é o dobro de 20.",
+                        "e": "Com 18, daqui a 12 anos seriam 30 e 66: passa do dobro."
+                      },
+                      "explanation": "Teste numa tabela: com 10, daqui a 12 anos seriam 22 e 42, quase o dobro; com 12, seriam 24 e 48, o dobro. Rui tem 12.",
+                      "errorKindByChoiceId": {
+                        "a": "question",
+                        "c": "question",
+                        "d": "test",
+                        "e": "test"
+                      },
+                      "alternatePath": {
+                        "label": "em símbolos",
+                        "text": "3r + 12 = 2(r + 12) → r = 12"
+                      },
+                      "variation": {
+                        "prompt": "E se hoje a mãe tivesse o quádruplo, e daqui a 12 anos o dobro?",
+                        "answer": "6 anos: hoje 6 e 24; daqui a 12, 18 e 36."
+                      }
+                    },
+                    "figure": {
+                      "kind": "explorador",
+                      "title": "Idades numa equação",
+                      "description": "Uma tabela com Rui e a mãe, hoje e daqui a 12 anos: hoje a mãe tem o triplo; depois, o dobro.",
+                      "desenho": "arf-idades",
+                      "valores": {}
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "arquiteto-aula-09",
+                  "problemFamilyKey": "simulado-arquiteto:obmep-2-fase-1",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "exam.mo.obmep-2-fase-1.v2.3"
+                },
+                "criterionKeys": ["questao-03"],
+                "assets": []
+              },
+              {
+                "key": "questao-04",
+                "title": "Questão 4",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Qual é o algarismo das unidades de 7 elevado a 2026?",
+                    "hints": [],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "a",
+                          "label": "7"
+                        },
+                        {
+                          "id": "b",
+                          "label": "1"
+                        },
+                        {
+                          "id": "c",
+                          "label": "3"
+                        },
+                        {
+                          "id": "d",
+                          "label": "9"
+                        },
+                        {
+                          "id": "e",
+                          "label": "2"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar esta questão em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "d",
+                      "feedbackByChoiceId": {
+                        "blank": "Ficou em branco.",
+                        "a": "O último algarismo muda: 7, 9, 3, 1 e repete.",
+                        "b": "Termina em 1 quando o expoente é múltiplo de 4. 2026 deixa resto 2.",
+                        "c": "Contou o ciclo a partir do 9: a 1ª potência termina em 7.",
+                        "e": "Multiplicou 7 por 2026 em vez de elevar."
+                      },
+                      "explanation": "Olhe só o último algarismo: 7, 9, 3, 1, e repete de 4 em 4. 2026 = 4 × 506 + 2: é o 2º do ciclo, o 9.",
+                      "errorKindByChoiceId": {
+                        "a": "relation",
+                        "b": "relation",
+                        "c": "cases",
+                        "e": "relation"
+                      },
+                      "alternatePath": {
+                        "label": "em símbolos",
+                        "text": "7^(4k + 2) termina como 7² = 49"
+                      },
+                      "variation": {
+                        "prompt": "E 3 elevado a 2026, termina em quê?",
+                        "answer": "Em 9: o ciclo é 3, 9, 7, 1, e 2026 é o 2º do ciclo."
+                      }
+                    },
+                    "figure": {
+                      "kind": "explorador",
+                      "title": "O último algarismo de uma potência",
+                      "description": "As potências 7, 49, 343, 2401 e 16807, e a pergunta sobre o último algarismo de 7 elevado a 2026.",
+                      "desenho": "arf-potencias",
+                      "valores": {}
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "arquiteto-aula-23",
+                  "problemFamilyKey": "simulado-arquiteto:obmep-2-fase-1",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "exam.mo.obmep-2-fase-1.v2.4"
+                },
+                "criterionKeys": ["questao-04"],
+                "assets": []
+              },
+              {
+                "key": "questao-05",
+                "title": "Questão 5",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Num mapa quadriculado, a escola está no ponto (1, 2) e a praça no ponto (7, 10). Qual é a distância em linha reta entre elas?",
+                    "hints": [],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "a",
+                          "label": "14"
+                        },
+                        {
+                          "id": "b",
+                          "label": "100"
+                        },
+                        {
+                          "id": "c",
+                          "label": "48"
+                        },
+                        {
+                          "id": "d",
+                          "label": "8"
+                        },
+                        {
+                          "id": "e",
+                          "label": "10"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar esta questão em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "e",
+                      "feedbackByChoiceId": {
+                        "blank": "Ficou em branco.",
+                        "a": "Somou 6 e 8: esse é o caminho pelas ruas, não a linha reta.",
+                        "b": "100 é o quadrado da distância. Falta a raiz.",
+                        "c": "Multiplicou 6 por 8.",
+                        "d": "8 é só a distância na vertical."
+                      },
+                      "explanation": "Ande 6 para a direita (de 1 a 7) e 8 para cima (de 2 a 10). A linha reta fecha um triângulo retângulo de catetos 6 e 8: é o 3, 4, 5 dobrado, então 10.",
+                      "errorKindByChoiceId": {
+                        "a": "relation",
+                        "b": "question",
+                        "c": "relation",
+                        "d": "question"
+                      },
+                      "alternatePath": {
+                        "label": "em símbolos",
+                        "text": "d² = 6² + 8² = 100 → d = 10"
+                      },
+                      "variation": {
+                        "prompt": "E de (1, 2) até (10, 14)?",
+                        "answer": "15: andar 9 e subir 12, o 3, 4, 5 vezes três."
+                      }
+                    },
+                    "figure": {
+                      "kind": "explorador",
+                      "title": "Distância no plano",
+                      "description": "Um plano quadriculado com a escola em (1, 2), a praça em (7, 10) e a linha reta entre elas.",
+                      "desenho": "arf-mapa",
+                      "valores": {}
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "arquiteto-aula-16",
+                  "problemFamilyKey": "simulado-arquiteto:obmep-2-fase-1",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "exam.mo.obmep-2-fase-1.v2.5"
+                },
+                "criterionKeys": ["questao-05"],
+                "assets": []
+              },
+              {
+                "key": "questao-06",
+                "title": "Questão 6",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Na mesma hora, um poste de 6 m faz uma sombra de 4 m, e um prédio faz uma sombra de 18 m. Qual é a altura do prédio?",
+                    "hints": [],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "a",
+                          "label": "20 m"
+                        },
+                        {
+                          "id": "b",
+                          "label": "12 m"
+                        },
+                        {
+                          "id": "c",
+                          "label": "108 m"
+                        },
+                        {
+                          "id": "d",
+                          "label": "27 m"
+                        },
+                        {
+                          "id": "e",
+                          "label": "16 m"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar esta questão em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "d",
+                      "feedbackByChoiceId": {
+                        "blank": "Ficou em branco.",
+                        "a": "Somou 2 à sombra. A relação entre altura e sombra é de vezes.",
+                        "b": "Inverteu a razão: 18 × 4 ÷ 6.",
+                        "c": "Multiplicou 6 por 18 sem dividir por 4.",
+                        "e": "Tirou 2 da sombra: usou a diferença ao contrário."
+                      },
+                      "explanation": "A sombra do prédio é 18 ÷ 4 = 4,5 vezes a do poste. A altura também: 6 × 4,5 = 27 m.",
+                      "errorKindByChoiceId": {
+                        "a": "relation",
+                        "b": "relation",
+                        "c": "question",
+                        "e": "relation"
+                      },
+                      "alternatePath": {
+                        "label": "em símbolos",
+                        "text": "h/18 = 6/4 → h = 27"
+                      },
+                      "variation": {
+                        "prompt": "E se a sombra do prédio fosse 10 m?",
+                        "answer": "15 m: a altura é 1,5 vez a sombra."
+                      }
+                    },
+                    "figure": {
+                      "kind": "explorador",
+                      "title": "Semelhança com sombras",
+                      "description": "Um poste de 6 metros com sombra de 4 metros e um prédio com sombra de 18 metros.",
+                      "desenho": "arf-sombras",
+                      "valores": {}
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "arquiteto-aula-15",
+                  "problemFamilyKey": "simulado-arquiteto:obmep-2-fase-1",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "exam.mo.obmep-2-fase-1.v2.6"
+                },
+                "criterionKeys": ["questao-06"],
+                "assets": []
+              },
+              {
+                "key": "questao-07",
+                "title": "Questão 7",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Cada ângulo interno de um polígono regular mede 140°. Quantos lados ele tem?",
+                    "hints": [],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "a",
+                          "label": "9"
+                        },
+                        {
+                          "id": "b",
+                          "label": "8"
+                        },
+                        {
+                          "id": "c",
+                          "label": "10"
+                        },
+                        {
+                          "id": "d",
+                          "label": "40"
+                        },
+                        {
+                          "id": "e",
+                          "label": "7"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar esta questão em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "a",
+                      "feedbackByChoiceId": {
+                        "blank": "Ficou em branco.",
+                        "b": "Com 8 lados, cada ângulo mede 135°.",
+                        "c": "Com 10 lados, cada ângulo mede 144°.",
+                        "d": "40° é o ângulo de fora, não o número de lados.",
+                        "e": "Com 7 lados, cada ângulo mede cerca de 128,6°."
+                      },
+                      "explanation": "Ande em volta do polígono: em cada canto você vira 180° − 140° = 40°. Uma volta inteira são 360°: 360 ÷ 40 = 9 cantos.",
+                      "errorKindByChoiceId": {
+                        "b": "test",
+                        "c": "test",
+                        "d": "question",
+                        "e": "test"
+                      },
+                      "alternatePath": {
+                        "label": "em símbolos",
+                        "text": "(n − 2) × 180 = 140n → n = 9"
+                      },
+                      "variation": {
+                        "prompt": "E se cada ângulo medisse 150°?",
+                        "answer": "12 lados: em cada canto vira 30°, e 360 ÷ 30 = 12."
+                      }
+                    },
+                    "figure": {
+                      "kind": "explorador",
+                      "title": "Ângulos de um polígono regular",
+                      "description": "Um pedaço de um polígono regular com um ângulo interno de 140 graus.",
+                      "desenho": "arf-poligono",
+                      "valores": {}
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "arquiteto-aula-31",
+                  "problemFamilyKey": "simulado-arquiteto:obmep-2-fase-1",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "exam.mo.obmep-2-fase-1.v2.7"
+                },
+                "criterionKeys": ["questao-07"],
+                "assets": []
+              },
+              {
+                "key": "questao-08",
+                "title": "Questão 8",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "A média de cinco números é 8. Tirando um deles, a média dos quatro que sobram é 7. Que número foi tirado?",
+                    "hints": [],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "a",
+                          "label": "1"
+                        },
+                        {
+                          "id": "b",
+                          "label": "15"
+                        },
+                        {
+                          "id": "c",
+                          "label": "28"
+                        },
+                        {
+                          "id": "d",
+                          "label": "10"
+                        },
+                        {
+                          "id": "e",
+                          "label": "12"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar esta questão em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "e",
+                      "feedbackByChoiceId": {
+                        "blank": "Ficou em branco.",
+                        "a": "A diferença das médias não é o número que saiu.",
+                        "b": "Somou as duas médias.",
+                        "c": "28 é a soma dos quatro que sobraram.",
+                        "d": "Fez 5 × 8 ÷ 4."
+                      },
+                      "explanation": "Cinco números de média 8 somam 40. Quatro de média 7 somam 28. O que saiu é 40 − 28 = 12.",
+                      "errorKindByChoiceId": {
+                        "a": "relation",
+                        "b": "relation",
+                        "c": "question",
+                        "d": "relation"
+                      },
+                      "alternatePath": {
+                        "label": "em símbolos",
+                        "text": "5 × 8 − 4 × 7 = 12"
+                      },
+                      "variation": {
+                        "prompt": "E se a média dos quatro que sobram fosse 9?",
+                        "answer": "Saiu o 4: 40 − 36."
+                      }
+                    },
+                    "figure": {
+                      "kind": "explorador",
+                      "title": "Média e o valor que saiu",
+                      "description": "Cinco quadrados de média 8; depois, quatro quadrados de média 7, e o número que saiu em branco.",
+                      "desenho": "arf-medias",
+                      "valores": {}
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "arquiteto-aula-25",
+                  "problemFamilyKey": "simulado-arquiteto:obmep-2-fase-1",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "exam.mo.obmep-2-fase-1.v2.8"
+                },
+                "criterionKeys": ["questao-08"],
+                "assets": []
+              },
+              {
+                "key": "questao-09",
+                "title": "Questão 9",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Com os algarismos 0, 1, 2, 3 e 4, sem repetir, quantos números pares de três algarismos dá para formar?",
+                    "hints": [],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "a",
+                          "label": "36"
+                        },
+                        {
+                          "id": "b",
+                          "label": "30"
+                        },
+                        {
+                          "id": "c",
+                          "label": "48"
+                        },
+                        {
+                          "id": "d",
+                          "label": "60"
+                        },
+                        {
+                          "id": "e",
+                          "label": "18"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar esta questão em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "b",
+                      "feedbackByChoiceId": {
+                        "blank": "Ficou em branco.",
+                        "a": "Deixou o zero começar o número quando ele termina em 2 ou 4.",
+                        "c": "48 são todos os números de três algarismos, pares ou não.",
+                        "d": "Contou 5 × 4 × 3: todos, até os ímpares e os que começam com 0.",
+                        "e": "Esqueceu os que terminam em 0."
+                      },
+                      "explanation": "Separe pelo último algarismo. Terminando em 0: 4 escolhas para o primeiro e 3 para o do meio, 12. Terminando em 2 ou em 4: o primeiro não pode ser 0 nem o último, 3 escolhas, e o do meio, 3: 9 cada, 18. Total 30.",
+                      "errorKindByChoiceId": {
+                        "a": "cases",
+                        "c": "cases",
+                        "d": "cases",
+                        "e": "cases"
+                      },
+                      "alternatePath": {
+                        "label": "em símbolos",
+                        "text": "4 × 3 + 2 × (3 × 3) = 30"
+                      },
+                      "variation": {
+                        "prompt": "E se fossem os ímpares, em vez dos pares?",
+                        "answer": "18: terminam em 1 ou 3, e o primeiro não pode ser 0 nem o último: 2 × 3 × 3."
+                      }
+                    },
+                    "figure": {
+                      "kind": "explorador",
+                      "title": "Contar com restrição",
+                      "description": "Os algarismos 0, 1, 2, 3 e 4, e três casas para formar um número par.",
+                      "desenho": "arf-algarismos",
+                      "valores": {}
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "arquiteto-aula-04",
+                  "problemFamilyKey": "simulado-arquiteto:obmep-2-fase-1",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "exam.mo.obmep-2-fase-1.v2.9"
+                },
+                "criterionKeys": ["questao-09"],
+                "assets": []
+              },
+              {
+                "key": "questao-10",
+                "title": "Questão 10",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Numa caixa há 3 bolas vermelhas e 2 azuis. Sem olhar, tiram-se 2 bolas, uma depois da outra, sem devolver. Qual é a chance de as duas serem vermelhas?",
+                    "hints": [],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "a",
+                          "label": "9/25"
+                        },
+                        {
+                          "id": "b",
+                          "label": "3/5"
+                        },
+                        {
+                          "id": "c",
+                          "label": "3/10"
+                        },
+                        {
+                          "id": "d",
+                          "label": "1/3"
+                        },
+                        {
+                          "id": "e",
+                          "label": "1/2"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar esta questão em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "c",
+                      "feedbackByChoiceId": {
+                        "blank": "Ficou em branco.",
+                        "a": "Fez como se devolvesse a bola: 3/5 × 3/5.",
+                        "b": "3/5 é a chance só da primeira.",
+                        "d": "Tratou VV, VA e AA como se tivessem a mesma chance.",
+                        "e": "Supôs meio a meio. As cores não estão em igual número."
+                      },
+                      "explanation": "A primeira é vermelha em 3 de 5. Sobram 2 vermelhas em 4 bolas. Juntas: 3/5 de 2/4 = 6/20 = 3/10. Confira listando os 10 pares possíveis: 3 são de duas vermelhas.",
+                      "errorKindByChoiceId": {
+                        "a": "relation",
+                        "b": "question",
+                        "d": "relation",
+                        "e": "relation"
+                      },
+                      "alternatePath": {
+                        "label": "em símbolos",
+                        "text": "3/5 × 2/4 = 3/10"
+                      },
+                      "variation": {
+                        "prompt": "E se a primeira bola voltasse para a caixa?",
+                        "answer": "9/25: as duas retiradas ficam iguais, 3/5 de 3/5."
+                      }
+                    },
+                    "figure": {
+                      "kind": "explorador",
+                      "title": "Chance sem devolver",
+                      "description": "Uma caixa com 3 bolas vermelhas e 2 azuis, e duas retiradas sem devolver.",
+                      "desenho": "arf-caixa-bolas",
+                      "valores": {}
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "arquiteto-aula-20",
+                  "problemFamilyKey": "simulado-arquiteto:obmep-2-fase-1",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "exam.mo.obmep-2-fase-1.v2.10"
+                },
+                "criterionKeys": ["questao-10"],
+                "assets": []
+              },
+              {
+                "key": "questao-11",
+                "title": "Questão 11",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Num estacionamento há só carros e motos: 30 veículos e 100 rodas ao todo. Quantas motos há?",
+                    "hints": [],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "a",
+                          "label": "20"
+                        },
+                        {
+                          "id": "b",
+                          "label": "15"
+                        },
+                        {
+                          "id": "c",
+                          "label": "10"
+                        },
+                        {
+                          "id": "d",
+                          "label": "25"
+                        },
+                        {
+                          "id": "e",
+                          "label": "50"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar esta questão em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "c",
+                      "feedbackByChoiceId": {
+                        "blank": "Ficou em branco.",
+                        "a": "20 são os carros.",
+                        "b": "Dividiu os veículos ao meio sem olhar as rodas.",
+                        "d": "Fez 100 ÷ 4: contou todos como carros.",
+                        "e": "Fez 100 ÷ 2: contou todos como motos."
+                      },
+                      "explanation": "Se todos fossem motos, seriam 60 rodas. Faltam 40, e cada carro põe 2 rodas a mais: 20 carros. Motos: 30 − 20 = 10. Confira: 80 + 20 = 100.",
+                      "errorKindByChoiceId": {
+                        "a": "question",
+                        "b": "relation",
+                        "d": "relation",
+                        "e": "relation"
+                      },
+                      "alternatePath": {
+                        "label": "em símbolos",
+                        "text": "c + m = 30 e 4c + 2m = 100 → c = 20, m = 10"
+                      },
+                      "variation": {
+                        "prompt": "E com 30 veículos e 84 rodas?",
+                        "answer": "18 motos: todos motos dariam 60 rodas; faltam 24, então 12 carros."
+                      }
+                    },
+                    "figure": {
+                      "kind": "explorador",
+                      "title": "Duas condições ao mesmo tempo",
+                      "description": "Carros e motos num estacionamento: 30 veículos e 100 rodas.",
+                      "desenho": "arf-estacionamento",
+                      "valores": {}
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "arquiteto-aula-28",
+                  "problemFamilyKey": "simulado-arquiteto:obmep-2-fase-1",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "exam.mo.obmep-2-fase-1.v2.11"
+                },
+                "criterionKeys": ["questao-11"],
+                "assets": []
+              },
+              {
+                "key": "questao-12",
+                "title": "Questão 12",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Num quadrado de lado 8 cm, ligam-se os pontos médios dos lados vizinhos, formando outro quadrado. Qual é a área do quadrado de dentro?",
+                    "hints": [],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "a",
+                          "label": "16 cm²"
+                        },
+                        {
+                          "id": "b",
+                          "label": "64 cm²"
+                        },
+                        {
+                          "id": "c",
+                          "label": "48 cm²"
+                        },
+                        {
+                          "id": "d",
+                          "label": "8 cm²"
+                        },
+                        {
+                          "id": "e",
+                          "label": "32 cm²"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar esta questão em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "e",
+                      "feedbackByChoiceId": {
+                        "blank": "Ficou em branco.",
+                        "a": "Supôs que o de dentro tem lado 4. O lado dele é a diagonal de um quadradinho de lado 4.",
+                        "b": "64 é o quadrado grande inteiro.",
+                        "c": "Tirou 16: os quatro cantos juntos somam 32.",
+                        "d": "8 é um só triângulo de canto."
+                      },
+                      "explanation": "Os quatro cantos que sobram são triângulos de catetos 4 e 4: cada um tem 8 cm², juntos 32. O de dentro tem 64 − 32 = 32 cm², metade do grande.",
+                      "errorKindByChoiceId": {
+                        "a": "relation",
+                        "b": "question",
+                        "c": "test",
+                        "d": "question"
+                      },
+                      "alternatePath": {
+                        "label": "em símbolos",
+                        "text": "lado de dentro: √(4² + 4²) = 4√2; área (4√2)² = 32"
+                      },
+                      "variation": {
+                        "prompt": "E se ligasse os pontos médios do quadrado de dentro?",
+                        "answer": "16 cm²: cada vez, a área cai pela metade."
+                      }
+                    },
+                    "figure": {
+                      "kind": "explorador",
+                      "title": "Área por recorte",
+                      "description": "Um quadrado de lado 8 centímetros com outro quadrado dentro, ligando os pontos médios dos lados.",
+                      "desenho": "arf-quadrado-meio",
+                      "valores": {}
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "arquiteto-aula-17",
+                  "problemFamilyKey": "simulado-arquiteto:obmep-2-fase-1",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "exam.mo.obmep-2-fase-1.v2.12"
+                },
+                "criterionKeys": ["questao-12"],
+                "assets": []
+              },
+              {
+                "key": "questao-13",
+                "title": "Questão 13",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Numa gaveta há 10 meias pretas, 8 brancas e 6 azuis. No escuro, quantas meias é preciso tirar para garantir um par de cada cor?",
+                    "hints": [],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "a",
+                          "label": "20"
+                        },
+                        {
+                          "id": "b",
+                          "label": "6"
+                        },
+                        {
+                          "id": "c",
+                          "label": "4"
+                        },
+                        {
+                          "id": "d",
+                          "label": "19"
+                        },
+                        {
+                          "id": "e",
+                          "label": "24"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar esta questão em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "a",
+                      "feedbackByChoiceId": {
+                        "blank": "Ficou em branco.",
+                        "b": "Com 6, dá certo só se saírem 2 de cada cor. O azar pode trazer outras.",
+                        "c": "4 garante um par de alguma cor, não de cada cor.",
+                        "d": "Com 19, pode ter saído uma azul só.",
+                        "e": "Tirou todas. Dá com menos."
+                      },
+                      "explanation": "Pense no azar: saem primeiro todas as pretas e todas as brancas, 18 meias, e nenhuma azul. Mais 2 completam o par azul: 20. Com 19, ainda pode faltar uma azul.",
+                      "errorKindByChoiceId": {
+                        "b": "cases",
+                        "c": "question",
+                        "d": "cases",
+                        "e": "cases"
+                      },
+                      "alternatePath": {
+                        "label": "pelo pior caso de cada cor",
+                        "text": "Para faltar o par preto: todas as brancas e azuis e 1 preta, 15. Para faltar o branco: 10 + 6 + 1 = 17. Para faltar o azul: 10 + 8 + 1 = 19. O maior azar é 19; com 20, nada falta."
+                      },
+                      "variation": {
+                        "prompt": "E para garantir um par de alguma cor?",
+                        "answer": "4 meias: com 3 pode sair uma de cada cor."
+                      }
+                    },
+                    "figure": {
+                      "kind": "explorador",
+                      "title": "Garantir no pior caso",
+                      "description": "Uma gaveta com 10 meias pretas, 8 brancas e 6 azuis.",
+                      "desenho": "arf-meias",
+                      "valores": {}
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "arquiteto-aula-05",
+                  "problemFamilyKey": "simulado-arquiteto:obmep-2-fase-1",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "exam.mo.obmep-2-fase-1.v2.13"
+                },
+                "criterionKeys": ["questao-13"],
+                "assets": []
+              },
+              {
+                "key": "questao-14",
+                "title": "Questão 14",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Qual é o menor número que deixa resto 1 quando dividido por 2, 3, 4, 5 ou 6 e que é múltiplo de 7?",
+                    "hints": [],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "a",
+                          "label": "61"
+                        },
+                        {
+                          "id": "b",
+                          "label": "721"
+                        },
+                        {
+                          "id": "c",
+                          "label": "420"
+                        },
+                        {
+                          "id": "d",
+                          "label": "301"
+                        },
+                        {
+                          "id": "e",
+                          "label": "121"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar esta questão em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "d",
+                      "feedbackByChoiceId": {
+                        "blank": "Ficou em branco.",
+                        "a": "61 deixa resto 1 em todas, mas não é múltiplo de 7.",
+                        "b": "721 também serve, mas não é o menor.",
+                        "c": "420 é múltiplo de todos, com resto 0, não 1.",
+                        "e": "121 deixa resto 1, mas dividido por 7 sobra 2."
+                      },
+                      "explanation": "Quem deixa resto 1 por 2, 3, 4, 5 e 6 é 1 a mais que um múltiplo de 60: 61, 121, 181, 241, 301… Teste a divisão por 7: o primeiro exato é 301 = 7 × 43.",
+                      "errorKindByChoiceId": {
+                        "a": "question",
+                        "b": "question",
+                        "c": "relation",
+                        "e": "test"
+                      },
+                      "alternatePath": {
+                        "label": "em símbolos",
+                        "text": "n = 60k + 1 e 7 divide n → k = 5"
+                      },
+                      "variation": {
+                        "prompt": "E o menor múltiplo de 11 com os mesmos restos?",
+                        "answer": "121: é 60 × 2 + 1, e 121 = 11 × 11."
+                      }
+                    },
+                    "figure": {
+                      "kind": "explorador",
+                      "title": "Restos que combinam",
+                      "description": "Cinco divisões, por 2, 3, 4, 5 e 6, todas com resto 1, e a condição de ser múltiplo de 7.",
+                      "desenho": "arf-restos",
+                      "valores": {}
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "arquiteto-aula-07",
+                  "problemFamilyKey": "simulado-arquiteto:obmep-2-fase-1",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "exam.mo.obmep-2-fase-1.v2.14"
+                },
+                "criterionKeys": ["questao-14"],
+                "assets": []
+              },
+              {
+                "key": "questao-15",
+                "title": "Questão 15",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "No quadro estão os números de 1 a 10. Em cada passo, apagam-se dois e escreve-se a diferença deles. No fim sobra um número. Qual pode ser?",
+                    "hints": [],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "a",
+                          "label": "0"
+                        },
+                        {
+                          "id": "b",
+                          "label": "3"
+                        },
+                        {
+                          "id": "c",
+                          "label": "2"
+                        },
+                        {
+                          "id": "d",
+                          "label": "4"
+                        },
+                        {
+                          "id": "e",
+                          "label": "10"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar esta questão em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "b",
+                      "feedbackByChoiceId": {
+                        "blank": "Ficou em branco.",
+                        "a": "0 é par. A soma do quadro começa ímpar e continua ímpar.",
+                        "c": "2 é par. Confira o que acontece com a soma em cada passo.",
+                        "d": "4 é par. Trocar dois números pela diferença não muda se a soma é par ou ímpar.",
+                        "e": "10 é par: a soma começa em 55, ímpar."
+                      },
+                      "explanation": "Olhe a soma do quadro: começa em 55, ímpar. Trocar a e b por a − b muda a soma em 2 × b, um número par: a soma continua ímpar. No fim só há um número, então ele é ímpar. Das alternativas, só 3.",
+                      "errorKindByChoiceId": {
+                        "a": "relation",
+                        "c": "relation",
+                        "d": "relation",
+                        "e": "relation"
+                      },
+                      "alternatePath": {
+                        "label": "em símbolos",
+                        "text": "(a + b) − (a − b) = 2b"
+                      },
+                      "variation": {
+                        "prompt": "E se o quadro tivesse de 1 a 8?",
+                        "answer": "A soma começa em 36, par: o que sobra é par. Sobrar 3 é impossível."
+                      }
+                    },
+                    "figure": {
+                      "kind": "explorador",
+                      "title": "O que não muda",
+                      "description": "Um quadro com os números de 1 a 10; em cada passo, dois saem e entra a diferença deles.",
+                      "desenho": "arf-quadro",
+                      "valores": {}
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "arquiteto-aula-22",
+                  "problemFamilyKey": "simulado-arquiteto:obmep-2-fase-1",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "exam.mo.obmep-2-fase-1.v2.15"
+                },
+                "criterionKeys": ["questao-15"],
+                "assets": []
+              },
+              {
+                "key": "questao-16",
+                "title": "Questão 16",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "A sequência 2, 5, 10, 17, 26, … continua do mesmo jeito. Qual é o 20º termo?",
+                    "hints": [],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "a",
+                          "label": "400"
+                        },
+                        {
+                          "id": "b",
+                          "label": "362"
+                        },
+                        {
+                          "id": "c",
+                          "label": "59"
+                        },
+                        {
+                          "id": "d",
+                          "label": "401"
+                        },
+                        {
+                          "id": "e",
+                          "label": "441"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar esta questão em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "d",
+                      "feedbackByChoiceId": {
+                        "blank": "Ficou em branco.",
+                        "a": "400 é 20 × 20. Falta somar 1.",
+                        "b": "362 é o 19º termo.",
+                        "c": "Somou 3 a cada termo, mas os saltos crescem: 3, 5, 7, 9…",
+                        "e": "Usou 21 × 21."
+                      },
+                      "explanation": "Os saltos são 3, 5, 7, 9…, e os termos são 1 + 1, 4 + 1, 9 + 1, 16 + 1, 25 + 1: um quadrado mais 1. O 20º é 20 × 20 + 1 = 401.",
+                      "errorKindByChoiceId": {
+                        "a": "test",
+                        "b": "cases",
+                        "c": "relation",
+                        "e": "cases"
+                      },
+                      "alternatePath": {
+                        "label": "em símbolos",
+                        "text": "aₙ = n² + 1"
+                      },
+                      "variation": {
+                        "prompt": "E na sequência 3, 6, 11, 18, 27…, o 10º termo?",
+                        "answer": "102: é cada quadrado mais 2."
+                      }
+                    },
+                    "figure": {
+                      "kind": "explorador",
+                      "title": "A regra de uma sequência",
+                      "description": "Os termos 2, 5, 10, 17 e 26 numerados de 1 a 5, e a pergunta sobre o 20º termo.",
+                      "desenho": "arf-sequencia",
+                      "valores": {}
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "arquiteto-aula-13",
+                  "problemFamilyKey": "simulado-arquiteto:obmep-2-fase-1",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "exam.mo.obmep-2-fase-1.v2.16"
+                },
+                "criterionKeys": ["questao-16"],
+                "assets": []
+              },
+              {
+                "key": "questao-17",
+                "title": "Questão 17",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Numa ilha, cada pessoa sempre diz a verdade ou sempre mente. Ana diz: “Bruno mente”. Bruno: “Caio mente”. Caio: “Ana e Bruno mentem”. Quem mente?",
+                    "hints": [],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "a",
+                          "label": "Só a Ana"
+                        },
+                        {
+                          "id": "b",
+                          "label": "Só o Caio"
+                        },
+                        {
+                          "id": "c",
+                          "label": "Ana e Caio"
+                        },
+                        {
+                          "id": "d",
+                          "label": "Bruno e Caio"
+                        },
+                        {
+                          "id": "e",
+                          "label": "Ninguém"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar esta questão em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "c",
+                      "feedbackByChoiceId": {
+                        "blank": "Ficou em branco.",
+                        "a": "Se só a Ana mentisse, Caio diria a verdade, mas ele acusa o Bruno também.",
+                        "b": "Se só o Caio mentisse, a Ana diria a verdade e o Bruno mentiria.",
+                        "d": "Se o Bruno mentisse, o Caio diria a verdade. Os dois não podem mentir juntos.",
+                        "e": "Ana e Bruno não podem dizer a verdade juntos: Ana diz que Bruno mente."
+                      },
+                      "explanation": "Teste a Ana. Se ela dissesse a verdade, o Bruno mentiria, então o Caio diria a verdade; mas o Caio diz que a Ana mente: contradição. Logo a Ana mente, o Bruno diz a verdade e o Caio mente. A frase do Caio é mesmo falsa, porque o Bruno não mente.",
+                      "errorKindByChoiceId": {
+                        "a": "test",
+                        "b": "test",
+                        "d": "test",
+                        "e": "test"
+                      },
+                      "alternatePath": {
+                        "label": "começando pelo Caio",
+                        "text": "Se o Caio dissesse a verdade, a Ana e o Bruno mentiriam. Mas, se o Bruno mente, o Caio mente: contradição. Logo o Caio mente, o Bruno diz a verdade e a Ana mente."
+                      },
+                      "variation": {
+                        "prompt": "E se o Caio dissesse só: “Ana diz a verdade”?",
+                        "answer": "Não dá para saber: tanto “Ana e Caio mentem” quanto “só o Bruno mente” fecham."
+                      }
+                    },
+                    "figure": {
+                      "kind": "explorador",
+                      "title": "Dedução em cadeia",
+                      "description": "Ana diz: Bruno mente. Bruno diz: Caio mente. Caio diz: Ana e Bruno mentem.",
+                      "desenho": "arf-ilha",
+                      "valores": {}
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "arquiteto-aula-21",
+                  "problemFamilyKey": "simulado-arquiteto:obmep-2-fase-1",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "exam.mo.obmep-2-fase-1.v2.17"
+                },
+                "criterionKeys": ["questao-17"],
+                "assets": []
+              },
+              {
+                "key": "questao-18",
+                "title": "Questão 18",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Um cubo de madeira de aresta 4 cm é pintado por fora e cortado em 64 cubinhos de 1 cm. Quantos cubinhos têm exatamente duas faces pintadas?",
+                    "hints": [],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "a",
+                          "label": "8"
+                        },
+                        {
+                          "id": "b",
+                          "label": "48"
+                        },
+                        {
+                          "id": "c",
+                          "label": "12"
+                        },
+                        {
+                          "id": "d",
+                          "label": "56"
+                        },
+                        {
+                          "id": "e",
+                          "label": "24"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar esta questão em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "e",
+                      "feedbackByChoiceId": {
+                        "blank": "Ficou em branco.",
+                        "a": "8 são os cantos, com três faces pintadas.",
+                        "b": "Contou os 4 de cada aresta: os dos cantos têm três faces.",
+                        "c": "Contou um por aresta. Cada aresta tem 2 no meio.",
+                        "d": "56 são os que têm pelo menos uma face pintada."
+                      },
+                      "explanation": "Duas faces pintadas só nas arestas, sem os cantos. Cada aresta tem 4 cubinhos, 2 no meio. O cubo tem 12 arestas: 12 × 2 = 24.",
+                      "errorKindByChoiceId": {
+                        "a": "question",
+                        "b": "cases",
+                        "c": "cases",
+                        "d": "question"
+                      },
+                      "alternatePath": {
+                        "label": "em símbolos",
+                        "text": "12 × (4 − 2) = 24"
+                      },
+                      "variation": {
+                        "prompt": "E com um cubo de aresta 5 cm?",
+                        "answer": "36: cada aresta tem 3 no meio, 12 × 3."
+                      }
+                    },
+                    "figure": {
+                      "kind": "explorador",
+                      "title": "Cubo pintado",
+                      "description": "Um cubo de aresta 4 centímetros, pintado por fora e dividido em 64 cubinhos.",
+                      "desenho": "arf-cubo",
+                      "valores": {}
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "arquiteto-aula-18",
+                  "problemFamilyKey": "simulado-arquiteto:obmep-2-fase-1",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "exam.mo.obmep-2-fase-1.v2.18"
+                },
+                "criterionKeys": ["questao-18"],
+                "assets": []
+              },
+              {
+                "key": "questao-19",
+                "title": "Questão 19",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Quantos números inteiros de 1 a 999 têm a soma dos algarismos igual a 10?",
+                    "hints": [],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "a",
+                          "label": "63"
+                        },
+                        {
+                          "id": "b",
+                          "label": "66"
+                        },
+                        {
+                          "id": "c",
+                          "label": "54"
+                        },
+                        {
+                          "id": "d",
+                          "label": "9"
+                        },
+                        {
+                          "id": "e",
+                          "label": "72"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar esta questão em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "a",
+                      "feedbackByChoiceId": {
+                        "blank": "Ficou em branco.",
+                        "b": "Contou casos com um algarismo 10, que não existe.",
+                        "c": "Contou só os de três algarismos.",
+                        "d": "Contou só os de dois algarismos.",
+                        "e": "Contou os de dois algarismos duas vezes, como 019 e 19."
+                      },
+                      "explanation": "Organize pela centena. Com 0 (dois algarismos), 9 jeitos: 19 a 91. Com 1, 10 jeitos. Com 2, 9. E assim até o 9, com 2 jeitos. Soma: 9 + 10 + 9 + 8 + 7 + 6 + 5 + 4 + 3 + 2 = 63.",
+                      "errorKindByChoiceId": {
+                        "b": "cases",
+                        "c": "cases",
+                        "d": "cases",
+                        "e": "cases"
+                      },
+                      "alternatePath": {
+                        "label": "bolinhas e tracinhos",
+                        "text": "Escreva todos com três casas (019, 109…). Dividir 10 bolinhas em 3 casas com 2 tracinhos dá 66 jeitos. Tire os 3 com uma casa valendo 10 (10, 0, 0): 63."
+                      },
+                      "variation": {
+                        "prompt": "E com a soma dos algarismos igual a 3?",
+                        "answer": "10 números: 3, 12, 21, 30, 102, 111, 120, 201, 210 e 300."
+                      }
+                    },
+                    "figure": {
+                      "kind": "explorador",
+                      "title": "Contar organizando",
+                      "description": "Três casas para algarismos, números de 1 a 999 com a soma dos algarismos igual a 10.",
+                      "desenho": "arf-soma-algarismos",
+                      "valores": {}
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "arquiteto-aula-24",
+                  "problemFamilyKey": "simulado-arquiteto:obmep-2-fase-1",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "exam.mo.obmep-2-fase-1.v2.19"
+                },
+                "criterionKeys": ["questao-19"],
+                "assets": []
+              },
+              {
+                "key": "questao-20",
+                "title": "Questão 20",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Para inteiros positivos x e y com x + 2y = 20, qual é o maior valor possível do produto x · y?",
+                    "hints": [],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "a",
+                          "label": "100"
+                        },
+                        {
+                          "id": "b",
+                          "label": "50"
+                        },
+                        {
+                          "id": "c",
+                          "label": "48"
+                        },
+                        {
+                          "id": "d",
+                          "label": "42"
+                        },
+                        {
+                          "id": "e",
+                          "label": "54"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar esta questão em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "b",
+                      "feedbackByChoiceId": {
+                        "blank": "Ficou em branco.",
+                        "a": "Usou x = y = 10, mas aí x + 2y = 30.",
+                        "c": "Com y = 4 dá 48; com y = 5 dá mais.",
+                        "d": "Com y = 3 dá 42. Teste os outros.",
+                        "e": "Usou x = 6 e y = 9: aí x + 2y = 24."
+                      },
+                      "explanation": "Monte a tabela: y = 1 dá 18; y = 2, 32; y = 3, 42; y = 4, 48; y = 5, 50; y = 6, 48; depois cai. O maior é 50, com x = 10 e y = 5.",
+                      "errorKindByChoiceId": {
+                        "a": "test",
+                        "c": "cases",
+                        "d": "cases",
+                        "e": "test"
+                      },
+                      "alternatePath": {
+                        "label": "em símbolos",
+                        "text": "x · y = (20 − 2y) · y = 50 − 2(y − 5)²"
+                      },
+                      "variation": {
+                        "prompt": "E se fosse x + 2y = 24?",
+                        "answer": "72, com y = 6 e x = 12."
+                      }
+                    },
+                    "figure": {
+                      "kind": "explorador",
+                      "title": "Procurar o maior",
+                      "description": "A condição x mais duas vezes y igual a 20, com x e y inteiros positivos.",
+                      "desenho": "arf-extremo",
+                      "valores": {}
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "arquiteto-aula-35",
+                  "problemFamilyKey": "simulado-arquiteto:obmep-2-fase-1",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "exam.mo.obmep-2-fase-1.v2.20"
+                },
+                "criterionKeys": ["questao-20"],
+                "assets": []
+              }
+            ]
+          }
+        ],
+        "record": {
+          "levels": {
+            "from": 8,
+            "to": 9
+          },
+          "suggestedAges": {
+            "from": 13,
+            "to": 14
+          },
+          "primaryArea": "ma-padroes-igualdade",
+          "secondaryAreas": [],
+          "ageBand": "arquiteto",
+          "learningArea": "matematica",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "arquiteto",
+              "topic": "Equacao",
+              "difficulty": {
+                "from": "basic",
+                "to": "advanced"
+              },
+              "status": "reviewed",
+              "rationale": "Simulado autoral com itens de demandas variadas; classificação editorial sem calibração com alunos.",
+              "objective": "Resolver e conferir a relação deste problema.",
+              "prerequisites": ["Retomar o conceito correspondente no curso."],
+              "supports": [
+                "Comparar estratégias com critérios. Manter exemplos e consulta disponíveis; ensinar a notação antes de exigi-la."
+              ],
+              "rubricVersion": 1
+            }
+          ]
+        },
+        "learning": {
+          "sourceNamespace": "sistemazero.matematica.olimpica",
+          "sourceKey": "exam.mo.obmep-2-fase-1",
+          "sourceKind": "assessment-bank",
+          "skillKeys": [
+            "arquiteto-aula-04",
+            "arquiteto-aula-05",
+            "arquiteto-aula-07",
+            "arquiteto-aula-09",
+            "arquiteto-aula-11",
+            "arquiteto-aula-12",
+            "arquiteto-aula-13",
+            "arquiteto-aula-15",
+            "arquiteto-aula-16",
+            "arquiteto-aula-17",
+            "arquiteto-aula-18",
+            "arquiteto-aula-20",
+            "arquiteto-aula-21",
+            "arquiteto-aula-22",
+            "arquiteto-aula-23",
+            "arquiteto-aula-24",
+            "arquiteto-aula-25",
+            "arquiteto-aula-28",
+            "arquiteto-aula-31",
+            "arquiteto-aula-35"
+          ],
+          "prerequisiteKeys": [],
+          "trackKeys": [],
+          "stage": "assessment",
+          "gradeRange": {
+            "from": 8,
+            "to": 9
+          }
+        }
+      }
+    }
+  ]
+}

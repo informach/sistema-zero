@@ -37,6 +37,8 @@ const DeliveryRowSchema = z.object({
       flagged: z.boolean().nullable().optional(),
       checked: z.boolean().nullable().optional(),
       clockShown: z.boolean().nullable().optional(),
+      /** A nota que a criança se deu no item c (Arquiteto): número, nunca texto. */
+      selfGrade: z.number().nullable().optional(),
       blank: z.boolean().nullable().optional(),
       /** Só na questão de número: os algarismos digitados e a devolutiva do sistema (nunca texto livre). */
       numericAnswer: nullableText.optional(),
@@ -61,6 +63,12 @@ const TemplateRowSchema = z.object({
       choices: z.array(z.object({ id: z.string(), label: z.string() })).nullable(),
       answerId: nullableText,
       feedbackByChoiceId: z.record(z.string(), z.string()).nullable(),
+      /** O tipo do engano de cada errada e os erros típicos da numérica (Arquiteto). */
+      errorKindByChoiceId: z.record(z.string(), z.string()).nullable().optional(),
+      misreads: z
+        .array(z.object({ feedback: z.string(), kind: z.string().nullable().optional() }))
+        .nullable()
+        .optional(),
     }),
   ),
 })
@@ -135,6 +143,8 @@ export class DrizzleActivityAssessmentResultsRepository
                     then l.interaction_payload#>'{support,checked}' end,
                   'clockShown',case when jsonb_typeof(l.interaction_payload#>'{support,clockShown}')='boolean'
                     then l.interaction_payload#>'{support,clockShown}' end,
+                  'selfGrade',case when jsonb_typeof(l.interaction_payload#>'{state,selfGrade}')='number'
+                    then l.interaction_payload#>'{state,selfGrade}' end,
                   'blank',coalesce(l.interaction_payload#>>'{state,blank}','false')='true',
                   'numericAnswer',case when l.interaction_payload#>>'{state,kind}'='numeric'
                     then left(l.interaction_payload#>>'{state,answer}',40) end,
@@ -170,7 +180,12 @@ export class DrizzleActivityAssessmentResultsRepository
                   end,
                 'answerId',t.step#>>'{workspace,interaction,solution,answerId}',
                 'feedbackByChoiceId',case when jsonb_typeof(t.step#>'{workspace,interaction,solution,feedbackByChoiceId}')='object'
-                  then t.step#>'{workspace,interaction,solution,feedbackByChoiceId}' end
+                  then t.step#>'{workspace,interaction,solution,feedbackByChoiceId}' end,
+                'errorKindByChoiceId',case when jsonb_typeof(t.step#>'{workspace,interaction,solution,errorKindByChoiceId}')='object'
+                  then t.step#>'{workspace,interaction,solution,errorKindByChoiceId}' end,
+                'misreads',case when jsonb_typeof(t.step#>'{workspace,interaction,solution,misreads}')='array'
+                  then (select jsonb_agg(jsonb_build_object('feedback',coalesce(m->>'feedback',''),'kind',m->>'kind'))
+                    from jsonb_array_elements(t.step#>'{workspace,interaction,solution,misreads}') m) end
               ) order by t.ord)
               from jsonb_array_elements(chosen.v->'steps') with ordinality t(step,ord)
               where t.step->'workspace'->>'kind'='interactive'),'[]'::jsonb) as steps

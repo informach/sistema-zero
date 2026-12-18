@@ -29,45 +29,218 @@
       "plannedVideo": "Título: Porcentagem para decidir\n\nFala integral e direção visual no roteiro 11-porcentagem-n2.roteiro.md, Parte 6."
     },
     {
-      "key": "video-11-conferir",
-      "plannedVideo": "Título: Uma escolha sua\n\nFala integral e direção visual no roteiro 11-porcentagem-n2.roteiro.md, Parte 7."
+      "key": "faca-voce",
+      "content": {
+        "kind": "interactive",
+        "title": "Faça você",
+        "instructions": "Agora é a sua vez: faça como no vídeo e depois um caso novo.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "No vídeo: 200 vezes 1,2 vezes 0,75 é igual a 180.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "A barra toda é 100% = 200. Aumente 20%: toque nas colunas novas.",
+                "hints": [
+                  "Cada coluna da barra é 10% de 200.",
+                  "Depois do aumento, a nova barra é o novo valor: tire um quarto dela."
+                ],
+                "config": {
+                  "mechanic": "aula_con_porcento",
+                  "momento": 1,
+                  "base": 200,
+                  "aumento": 20,
+                  "desconto": 25,
+                  "lacunas": [2, 3, 2, 3],
+                  "plano": ["Aumentar 20%", "Nova base", "Tirar 25%"],
+                  "tema": "#7036a7",
+                  "previsao": {
+                    "pergunta": "Aumenta 20% e depois diminui 25%. Volta a 200?",
+                    "opcoes": ["Volta a 200", "Fica acima", "Fica abaixo"]
+                  },
+                  "revisao": {
+                    "titulo": "Uma solução para 200, +20% e −25%",
+                    "linhas": [
+                      "20% de 200 é 40: 200 + 40 = 240.",
+                      "Tira 25% de 200: 25% de 200 é 50.",
+                      "240 − 50 = 190.",
+                      "Resposta: 190."
+                    ],
+                    "pergunta": "Como fica a linha 2 certa?",
+                    "itens": [
+                      "Os 25% são do novo valor: 25% de 240 é 60.",
+                      "Juntar as taxas: 20% − 25% = −5% de 200.",
+                      "25% de 240 é 24."
+                    ]
+                  }
+                },
+                "solution": {
+                  "mechanic": "aula_con_porcento",
+                  "registro": [
+                    {
+                      "certo": 40,
+                      "erros": [
+                        {
+                          "valor": 20,
+                          "fala": "20 é 10%, uma coluna só. 20% são duas colunas."
+                        }
+                      ],
+                      "outro": "Cada coluna é 10% de 200. Quanto valem duas?"
+                    },
+                    {
+                      "certo": 240,
+                      "outro": "Confira: 200 mais os 40 do aumento."
+                    },
+                    {
+                      "certo": 60,
+                      "erros": [
+                        {
+                          "valor": 50,
+                          "fala": "Os 25% são do novo valor, 240."
+                        }
+                      ],
+                      "outro": "25% é um quarto: reparta 240 em 4 partes iguais."
+                    },
+                    {
+                      "certo": 180,
+                      "outro": "Confira: 240 menos os 60 que saíram."
+                    }
+                  ],
+                  "falas": [
+                    "A barra toda é 100% = 200. Aumente 20%: toque nas colunas novas.",
+                    "Duas colunas novas: 20%. Quanto é 20% de 200? Use o teclado.",
+                    "Isso: 20% de 200 é 40. Agora 200 + 40.",
+                    "200 aumentou para 240. A base mudou: toque em Nova barra.",
+                    "Agora 100% são 240. Tire 25%, um quarto: toque num quarto da barra.",
+                    "Você tirou um quarto. Quanto é 25% de 240?",
+                    "Isso: um quarto de 240 é 60. Agora 240 − 60."
+                  ],
+                  "explanation": "Isso! 200 virou 240, e 25% de 240 é 60: sobram 180.",
+                  "previsao": 2,
+                  "revisao": {
+                    "errada": 1,
+                    "falasLinhas": [
+                      "Esta está certa: 20% são 2 colunas de 20.",
+                      "",
+                      "Esta só repete o erro de antes. Procure onde ele começou.",
+                      "A resposta vem do erro de antes. Procure onde ele começou."
+                    ],
+                    "certo": 0,
+                    "falas": [
+                      "Isso! 200 virou 240, e 25% de 240 é 60: sobram 180.",
+                      "Não se juntam taxas: cada uma tem a sua base, 200 e depois 240.",
+                      "24 é 10% de 240. 25% é um quarto: 240 ÷ 4."
+                    ]
+                  }
+                }
+              }
+            },
+            {
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "No vídeo: em mudanças sucessivas, a segunda taxa usa o novo valor.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Agora 400 aumenta 20% e depois perde 25% do novo valor. Use a barra.",
+                "hints": [
+                  "Primeiro aumente, depois faça a nova barra e tire um quarto dela.",
+                  "Os 25% são do novo valor, não de 400."
+                ],
+                "config": {
+                  "mechanic": "aula_con_porcento",
+                  "momento": 2,
+                  "base": 400,
+                  "aumento": 20,
+                  "desconto": 25,
+                  "lacunas": [3],
+                  "plano": ["Aumentar 20%", "Nova base", "Tirar 25%"],
+                  "tema": "#7036a7",
+                  "previsao": {
+                    "pergunta": "Com 400, o dobro de 200, o resultado é o dobro de 180?",
+                    "opcoes": ["Sim", "Não"]
+                  },
+                  "revisao": {
+                    "titulo": "Outra solução, para 400",
+                    "linhas": [
+                      "Começa com 400; sobe 20% e depois desce 25%.",
+                      "As taxas se juntam: +20% − 25% = −5%.",
+                      "5% de 400 é 20: 400 − 20 = 380.",
+                      "Resposta: 380."
+                    ],
+                    "pergunta": "O que está errado na linha 2?",
+                    "itens": [
+                      "A conta certa é +20% + 25% = 45%.",
+                      "Juntar está certo, mas 5% de 400 é 40.",
+                      "Não se juntam: os 25% são de 480, o valor depois do aumento."
+                    ]
+                  }
+                },
+                "solution": {
+                  "mechanic": "aula_con_porcento",
+                  "registro": [
+                    {
+                      "certo": 360,
+                      "erros": [
+                        {
+                          "valor": 380,
+                          "fala": "Os 25% são do novo valor, 480, não de 400."
+                        },
+                        {
+                          "valor": 300,
+                          "fala": "Os 25% são do novo valor, 480, não de 400."
+                        },
+                        {
+                          "valor": 400,
+                          "fala": "Aumentar 20% e tirar 25% não se anulam."
+                        },
+                        {
+                          "valor": 480,
+                          "fala": "Esse é depois do aumento. Falta tirar 25%."
+                        }
+                      ],
+                      "outro": "Confira: 20% de 400 a mais, depois tire um quarto do novo valor."
+                    }
+                  ],
+                  "falas": [
+                    "Agora 400 aumenta 20% e depois perde 25% do novo valor. Use a barra.",
+                    "Duas colunas: 20% a mais. Agora a base mudou: toque em Nova barra.",
+                    "A barra nova é o novo valor. Tire 25%, um quarto: toque num quarto.",
+                    "Agora digite o resultado: quanto ficou?"
+                  ],
+                  "explanation": "Isso! 400 virou 480, e um quarto de 480 é 120: dá 360.",
+                  "previsao": 0,
+                  "revisao": {
+                    "errada": 1,
+                    "falasLinhas": [
+                      "Esta está certa: são os dados, nessa ordem.",
+                      "",
+                      "Esta só repete o erro de antes. Procure onde ele começou.",
+                      "A resposta vem do erro de antes. Procure onde ele começou."
+                    ],
+                    "certo": 2,
+                    "falas": [
+                      "Somar taxas não serve: a 2ª taxa é de outra base.",
+                      "5% de 400 é 20 mesmo. O erro é juntar taxas de bases diferentes.",
+                      "Isso! 400 virou 480, e um quarto de 480 é 120: dá 360."
+                    ]
+                  }
+                }
+              }
+            }
+          ]
+        }
+      }
     },
     {
-      "key": "verificacao",
-      "content": {
-        "kind": "quiz",
-        "passingScore": 100,
-        "questions": [
-          {
-            "id": "q1",
-            "prompt": "Uma quantidade de 400 aumenta 20% e depois diminui 25% do novo valor. Qual é o resultado?",
-            "choices": [
-              {
-                "id": "a",
-                "label": "361.0"
-              },
-              {
-                "id": "b",
-                "label": "362.0"
-              },
-              {
-                "id": "c",
-                "label": "363.0"
-              },
-              {
-                "id": "d",
-                "label": "364.0"
-              },
-              {
-                "id": "e",
-                "label": "360.0"
-              }
-            ],
-            "correctChoiceIds": ["e"],
-            "explanation": "400×1,2×0,75=360."
-          }
-        ]
-      }
+      "key": "video-11-conferir",
+      "plannedVideo": "Título: Uma escolha sua\n\nFala integral e direção visual no roteiro 11-porcentagem-n2.roteiro.md, Parte 7."
     }
   ],
   "sections": [
@@ -156,6 +329,20 @@
       }
     },
     {
+      "key": "faca-voce",
+      "title": "Faça você",
+      "objective": "Explicar e aplicar bases diferentes e porcentagens de trás para frente, conferindo condições e resultado.",
+      "intent": "application",
+      "blockKeys": ["faca-voce"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["faca-voce"]
+      }
+    },
+    {
       "key": "conferir",
       "title": "Uma escolha sua",
       "objective": "Explicar e aplicar bases diferentes e porcentagens de trás para frente, conferindo condições e resultado.",
@@ -168,20 +355,7 @@
         "version": 1,
         "blockIds": ["video-11-conferir"]
       }
-    },
-    {
-      "key": "revisao",
-      "title": "Uma resposta para conferir",
-      "objective": "Aplicar a ideia num caso novo.",
-      "intent": "explanation",
-      "blockKeys": ["verificacao"],
-      "workspaceKey": null,
-      "externalTool": null,
-      "pendingMedia": [],
-      "completion": {
-        "version": 1,
-        "blockIds": []
-      }
     }
-  ]
+  ],
+  "retireBlockKeys": ["verificacao"]
 }

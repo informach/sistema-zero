@@ -19,7 +19,7 @@ export function ConstructorMap({
   subject: string
   items: ActivityCataloguePage['items']
   extra?: ReactNode
-  /** Abrir direto neste jogo do Básico do Construtor ou do Inventor (1–25), vindo do "Treinar" do simulado. */
+  /** Abrir direto neste jogo do Básico do Construtor, do Inventor ou do Arquiteto (1–25), vindo do "Treinar" do simulado. */
   jogo?: number | null
 }) {
   const level = constructorLevel(items)
@@ -140,9 +140,12 @@ export function ConstructorMap({
             narracao,
             completed: session.completed,
             labs: [...labs.keys()],
-            // Só os mapas do Básico do Construtor e do Inventor sabem abrir um jogo pelo número
-            // (o `jogos.js` da raiz e o de `inventor/`).
-            ...(jogo !== null && (level === 'basico' || level === 'inventor') ? { jogo } : {}),
+            // Só os mapas do Básico do Construtor, do Inventor e do Arquiteto sabem abrir um jogo
+            // pelo número (o `jogos.js` da raiz, o de `inventor/` e o de `arquiteto-basico/`).
+            ...(jogo !== null &&
+            (level === 'basico' || level === 'inventor' || level === 'arquiteto-basico')
+              ? { jogo }
+              : {}),
           },
           '*',
           [channel.port2],

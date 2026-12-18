@@ -1,10 +1,12 @@
-import { arquitetoGames as games } from '@sistemazero/core/activity-games/arquiteto-financas'
+import {
+  arquitetoGames,
+  visionarioGames,
+} from '@sistemazero/core/activity-games/arquiteto-financas'
 import IC from '../vila/icons.json'
 import { M, mil, model, num, pct, readData } from './arquiteto-calculos'
+import { mountVisionario, visionStyles } from './visionario'
 
 const same = (a, b) => a.join() === b.join()
-const DATA = games.map((g) => [g.title, g.img, g.words[0], g.skill])
-const vocab = [null, ...games.map((g) => g.words)]
 export const arquitetoStyles = `/* Arquiteto · cartões em relevo, números e trilhas */
 #surface[data-theme="0"],#trail section[data-theme="0"]{--berry:#255ee9;--ground:#e7efff;--paper:#f6f9ff;--edge:#a1bcf9;--dark:#12419f;--shadow:#89aaf4}
 #surface[data-theme="2"],#trail section[data-theme="2"]{--berry:#7144d4;--ground:#ede9fc;--paper:#fbf9ff;--edge:#c3b3f6;--dark:#47258f;--shadow:#a28ce1}
@@ -161,12 +163,17 @@ export const arquitetoStyles = `/* Arquiteto · cartões em relevo, números e t
 @media(min-width:1024px) and (max-height:800px){#play #inside .gapPlot .columns{height:85px}#play #inside .chartA svg{max-height:149px}}
 `
 export function mountArquiteto(element, host, ART, baseStyles, escapeText) {
+  const vision = host.tier === 'visionario'
+  const games = vision ? visionarioGames : arquitetoGames
+  const DATA = games.map((g) => [g.title, g.img, g.original || g.words[0], g.skill])
+  const vocab = [null, ...games.map((g) => g.words)]
   const life = new AbortController()
   const root = element.shadowRoot || element.attachShadow({ mode: 'open' })
   root.innerHTML =
     '<style>' +
     baseStyles +
     arquitetoStyles +
+    (vision ? visionStyles : '') +
     '</style><div id="surface"><main id="trail" hidden></main><main id="play" hidden></main><dialog id="library"></dialog><div id="notice" role="status" hidden></div></div>'
   const frame = root.getElementById('surface')
   const field = host.screen === 'field'
@@ -502,9 +509,11 @@ export function mountArquiteto(element, host, ART, baseStyles, escapeText) {
   const $ = (id) => root.getElementById(id),
     ico = (k) => IC[k].replace('<svg', '<svg aria-hidden="true"'),
     pic = (k, cl = '') => `<img alt="" draggable="false" class="pic ${cl}" src="${ART[k]}">`
-  const band = 'Educação Financeira · Arquiteto · Básico'
+  const band = vision
+    ? 'Educação Financeira · Visionário · Básico'
+    : 'Educação Financeira · Arquiteto · Básico'
   const groups = [
-    [1, 5, 'Feira e consumo'],
+    [1, 5, vision ? 'Projeto e consumo' : 'Feira e consumo'],
     [6, 5, 'Metas e taxas'],
     [11, 4, 'Crédito e preços'],
     [15, 5, 'Poupar e investir'],
@@ -582,7 +591,7 @@ export function mountArquiteto(element, host, ART, baseStyles, escapeText) {
   function makePlay() {
     const entry = logbook()
     return {
-      mechanic: 'fin_arquiteto',
+      mechanic: vision ? 'fin_visionario' : 'fin_arquiteto',
       values: [...S],
       proving: phase === 'why',
       reason,
@@ -646,7 +655,7 @@ export function mountArquiteto(element, host, ART, baseStyles, escapeText) {
   }
 
   function noteKey() {
-    return 'zero.arquiteto.' + host.attemptId + '.' + key()
+    return (vision ? 'zero.visionario.' : 'zero.arquiteto.') + host.attemptId + '.' + key()
   }
   function result(text) {
     phase = 'win'
@@ -668,6 +677,12 @@ export function mountArquiteto(element, host, ART, baseStyles, escapeText) {
     gapMode = false
   function audioUI(on) {
     speaking = on
+    for (const b of $('library').querySelectorAll(
+      '[data-do=proofAudio],[data-do^="speakProject"]',
+    )) {
+      b.innerHTML = ico(on ? 'Pause' : 'Volume2')
+      b.setAttribute('aria-label', on ? 'Parar narração' : 'Ouvir instrução')
+    }
     const reader = $('library').querySelector('[data-do="readWord"],[data-do="readGuess"]')
     if (reader) reader.innerHTML = ico(on ? 'Pause' : 'Volume2') + (on ? ' Parar' : ' Ouvir')
     for (const k of root.querySelectorAll('[data-do="listen"]')) {
@@ -725,7 +740,7 @@ export function mountArquiteto(element, host, ART, baseStyles, escapeText) {
  ${btn('enter:' + focus, pic('ztalk') + '<span>' + (count(focus) === 3 ? 'Rever' : book.draft[focus + '-' + ix] || count(focus) ? 'Continuar' : 'Começar') + ' · ' + focus + '<br><b>' + DATA[focus - 1][0] + '</b></span>' + ico('ArrowRight'), '', 'id="goMap"')}
  <div class="score" aria-label="${total} de 144 estrelas"><span>★</span> ${total} / 144</div>
  ${btn('listen', ico('Volume2') + '<span>Ouvir</span>', 'mapAudio', title('Ouvir o mapa'))}</div>
- <div class="tabs">${pages.map((label, i) => btn('page:' + i, ico(i ? 'Search' : 'Home') + label + ' <small>' + (i ? '25 a 48' : '1 a 24') + '</small>', tab === i ? 'primary' : '', `aria-pressed="${i === tab}"`)).join('')}</div>
+ <div class="tabs">${pages.map((label, i) => btn('page:' + i, ico(i ? (vision ? 'Star' : 'Search') : 'Home') + label + ' <small>' + (i ? '25 a 48' : '1 a 24') + '</small>', tab === i ? 'primary' : '', `aria-pressed="${i === tab}"`)).join('')}</div>
  <div class="isles">${groups
    .slice(tab * 5, tab * 5 + 5)
    .map(
@@ -748,6 +763,7 @@ export function mountArquiteto(element, host, ART, baseStyles, escapeText) {
    .join('')}</div></section>`,
    )
    .join('')}</div>`
+    if (tools) tools.map()
     $('trail').scrollTop = scrolls[t]
     if (total === 144) $('trail').querySelector('.score').classList.add('complete')
     if (returning) {
@@ -1065,7 +1081,16 @@ export function mountArquiteto(element, host, ART, baseStyles, escapeText) {
               '<div><div class="goods">' +
               (v
                 ? range(v)
-                    .map(() => pic(i ? 'backpack' : 'paper'))
+                    .map(() =>
+                      vision && !demo && phase === 'work'
+                        ? btn(
+                            'inc:' + i + ':-1',
+                            pic(i ? 'backpack' : 'paper'),
+                            'goodsRemove',
+                            title(i ? 'Retirar um kit' : 'Retirar um cartaz'),
+                          )
+                        : pic(i ? 'backpack' : 'paper'),
+                    )
                     .join('')
                 : '<small>' + (i ? 'Kits' : 'Cartazes') + '</small>') +
               '</div><b>' +
@@ -1214,7 +1239,9 @@ export function mountArquiteto(element, host, ART, baseStyles, escapeText) {
       }
       case 'review': {
         h =
-          '<div class="report">' +
+          '<div class="report' +
+          (vision && demo ? ' training stage' + stage : '') +
+          '">' +
           v.items
             .map((t, i) =>
               btn(
@@ -1224,7 +1251,8 @@ export function mountArquiteto(element, host, ART, baseStyles, escapeText) {
                   '</i><span>' +
                   t +
                   '</span>',
-                bg(S[i]),
+                bg(S[i]) +
+                  (vision && tone === 'warn' && marks.includes('frase-' + i) ? ' revisit' : ''),
                 pr(S[i]),
               ),
             )
@@ -1390,6 +1418,18 @@ export function mountArquiteto(element, host, ART, baseStyles, escapeText) {
 }</div></div></article>
  <div class="bottom">${demo ? btn('endDemo', 'Minha vez ' + ico('ArrowRight'), 'primary', 'id="check"') : btn('words', ico('BookOpen') + '<span class="labText">Caderno</span>', '', title('Caderno de investigação') + ' id="notebook"') + btn('hint', ico('Lightbulb'), '', title('Dica') + ' id="bulb"') + btn('restart', ico('RotateCcw'), '', title('Recomeçar') + ' id="retry"') + (!wonNow ? btn('undo', ico('Undo2'), '', title(isWhy ? 'Rever montagem' : 'Desfazer') + (historyList.length || isWhy ? '' : ' disabled')) : '') + btn(wonNow ? 'next' : 'check', wonNow ? nextLabel() + ' ' + ico('ArrowRight') : ico('Check') + ' Conferir', 'primary ' + (wonNow ? 'passed' : ''), 'id="check"')}</div>`
     progressHint()
+    if (tools) {
+      $('play').dataset.state = demo ? 'demo' : phase
+      if (r === 2 && !demo && !wonNow)
+        tools.investigate(phase === 'why' ? $('work') : $('play').querySelector('.side'))
+      if (!demo && phase === 'work' && n === 1 && !msg && !historyList.length)
+        $('play')
+          .querySelector('.side')
+          .insertAdjacentHTML(
+            'beforeend',
+            '<small class="inlineHelp">Use + para incluir. Toque no produto para retirá-lo.</small>',
+          )
+    }
     if (field) {
       $('back').hidden = $('progress').hidden = true
       $('check').hidden = !demo && (!m.proof || isWhy)
@@ -1432,6 +1472,11 @@ export function mountArquiteto(element, host, ART, baseStyles, escapeText) {
     }
     if (!demo && phase === 'win') {
       const row = side.querySelector('button[data-do=map]')
+      if (tools && (r === 2 || [1, 4, 5, 8, 11, 43, 47].includes(n)))
+        row.insertAdjacentHTML(
+          'beforebegin',
+          btn('projects', ico('BookOpen') + ' Meu projeto', 'example'),
+        )
       row.insertAdjacentHTML(
         'beforebegin',
         btn('restart', ico('RotateCcw') + ' Refazer atividade', 'example replay'),
@@ -1600,6 +1645,7 @@ export function mountArquiteto(element, host, ART, baseStyles, escapeText) {
       if (reply.passed) {
         book.done[key()] = 1
         book.draft[key()] = { play, feedback: reply.feedback }
+        if (r === 0) tools?.rememberOrder()
         result(reply.feedback)
         return feedback(m.success, 'ok')
       }
@@ -1651,7 +1697,10 @@ export function mountArquiteto(element, host, ART, baseStyles, escapeText) {
 
     if (a === 'inc') S[i] += j
     if (a === 'set') S[i] = j
-    if (a === 'flip') S[i] = +!S[i]
+    if (a === 'flip') {
+      S[i] = +!S[i]
+      if (vision && demo && stage === 3) S[2] = 1
+    }
     if (S.join() !== old.join()) {
       historyList.push(old)
       if (historyList.length > 50) historyList.shift()
@@ -1873,7 +1922,7 @@ export function mountArquiteto(element, host, ART, baseStyles, escapeText) {
           '</fieldset>'
         : ''
     $('library').innerHTML =
-      `<div class="wordTitle">${pic(DATA[n - 1][1])}<div><small>Caderno de investigação · ${levels[r]}</small><h2 id="word" tabindex="-1" autofocus>${word}</h2></div></div><p>${definition}</p><div class="notepad">${example}</div><section class="journal">${phase === 'win' ? prediction(true) : prediction()}${checklist}<label for="hyp">Minha previsão ou explicação</label><small>Use dados fictícios. O texto fica neste navegador e não vale pontos.</small><textarea rows="2" maxlength="280" id="hyp" placeholder="${n === 48 ? 'Quais condições eu verificaria e por quê?' : 'Se eu mudar… espero que… porque…'}"></textarea><div class="memo"><strong>${snapshot()}</strong>${btn('recordTest', 'Registrar teste', 'example')}</div><small class="keepTwo">Os dois últimos testes ficam aqui. Para comparar, mude só um dado.</small><ol id="savedTests" aria-label="Meus dois últimos testes" aria-live="polite"></ol><div id="compareNote" role="status"></div>${btn('clearTest', 'Excluir último teste', '', 'id="clearTest"')}</section><div class="wordActions">${btn('readWord', ico('Volume2') + ' Ouvir') + btn('close', 'Voltar', 'primary')}</div>`
+      `<div class="wordTitle">${pic(DATA[n - 1][1])}<div><small>Caderno de investigação · ${levels[r]}</small><h2 id="word" tabindex="-1" autofocus>${word}</h2></div></div><p>${definition}</p><div class="notepad">${example}</div><section class="journal">${phase === 'win' ? prediction(true) : prediction()}${checklist}${vision && r === 2 ? '<div class="research" id="proofNotes" hidden></div>' : ''}<label for="hyp">${vision && r === 2 ? 'Minha conclusão e as evidências' : 'Minha previsão ou explicação'}</label><small>Use dados fictícios. O texto fica neste navegador e não vale pontos.</small><textarea rows="2" maxlength="280" id="hyp" placeholder="${vision && r === 2 ? 'Concluo que… Os dados mostram… Minha decisão mudaria se…' : n === 48 ? 'Quais condições eu verificaria e por quê?' : 'Se eu mudar… espero que… porque…'}"></textarea><div class="memo"><strong>${snapshot()}</strong>${btn('recordTest', 'Registrar teste', 'example')}</div><small class="keepTwo">Os dois últimos testes ficam aqui. Para comparar, mude só um dado.</small><ol id="savedTests" aria-label="Meus dois últimos testes" aria-live="polite"></ol><div id="compareNote" role="status"></div>${btn('clearTest', 'Excluir último teste', '', 'id="clearTest"')}</section><div class="wordActions">${btn('readWord', ico('Volume2') + ' Ouvir') + btn('close', 'Voltar', 'primary')}</div>`
     $('library').setAttribute('aria-label', 'Caderno de investigação')
     for (const c of $('library').querySelectorAll('[data-audit]'))
       c.onchange = () => {
@@ -1881,6 +1930,7 @@ export function mountArquiteto(element, host, ART, baseStyles, escapeText) {
         logbook().audit[+c.dataset.audit] = c.checked
         save()
       }
+    if (r === 2) tools?.mirrorInquiry()
     $('hyp').value = logbook().text
     $('hyp').oninput = () => {
       logbook().text = $('hyp').value
@@ -1936,6 +1986,7 @@ export function mountArquiteto(element, host, ART, baseStyles, escapeText) {
   }
   function run(str) {
     if (busy) return
+    if (tools?.action(str)) return
     if (str.startsWith('forecast:') && phase === 'work') {
       const j = +str.slice(-1),
         entry = logbook()
@@ -2078,7 +2129,10 @@ export function mountArquiteto(element, host, ART, baseStyles, escapeText) {
       }
       return adult()
     }
-    if (a === 'close') return $('library').close()
+    if (a === 'close') {
+      if (vision) $('library').className = ''
+      return $('library').close()
+    }
     if (
       demo &&
       ['listen', 'voice', 'prompt', 'adult', 'pauseDemo', 'demoPrev', 'demoNext'].includes(a)
@@ -2468,6 +2522,34 @@ export function mountArquiteto(element, host, ART, baseStyles, escapeText) {
     if (e.key === 'Escape' && !$('library').open && !$('play').hidden)
       demo ? endDemo(true) : leave()
   })
+  const tools = vision
+    ? mountVisionario({
+        $,
+        book,
+        btn,
+        ico,
+        pic,
+        title,
+        pr,
+        range3,
+        count,
+        logbook,
+        same,
+        say,
+        silence,
+        notice,
+        host,
+        games,
+        vocab,
+        game: () => n,
+        active: () => speaking,
+        open: (i) =>
+          transact(async () => {
+            await flush()
+            await host.open(i)
+          }),
+      })
+    : null
   if (host.screen === 'map') {
     menu()
     if (host.warning)

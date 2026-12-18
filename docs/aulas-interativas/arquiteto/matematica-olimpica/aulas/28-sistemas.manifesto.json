@@ -13,40 +13,308 @@
       "plannedVideo": "Título: Um exemplo para conferir\n\nFala integral e direção visual no roteiro 28-sistemas.roteiro.md, Parte 2."
     },
     {
-      "key": "verificacao",
+      "key": "faca-voce",
       "content": {
-        "kind": "quiz",
-        "passingScore": 100,
-        "questions": [
-          {
-            "id": "q1",
-            "prompt": "Dois ingressos inteiros e um reduzido custam 28. Um inteiro e um reduzido custam 17. Quanto custa o inteiro?",
-            "choices": [
-              {
-                "id": "a",
-                "label": "14.0"
-              },
-              {
-                "id": "b",
-                "label": "15.0"
-              },
-              {
-                "id": "c",
-                "label": "11.0"
-              },
-              {
-                "id": "d",
-                "label": "12.0"
-              },
-              {
-                "id": "e",
-                "label": "13.0"
+        "kind": "interactive",
+        "title": "Faça você",
+        "instructions": "Agora é a sua vez: faça como no vídeo e depois um caso novo.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "No vídeo: subtraia as duas relações: resta um ingresso inteiro, de valor 11.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "2 inteiros e 1 reduzido custam 28; 1 inteiro e 1 reduzido, 17. Leve a 2ª barra até a 1ª.",
+                "hints": ["Leve a 2ª barra até a 1ª: a parte igual some e sobra 1 inteiro."],
+                "config": {
+                  "mechanic": "aula_arq_sistema",
+                  "momento": 1,
+                  "inteiro": 11,
+                  "reduzido": 6,
+                  "plano": ["Tirar a 2ª da 1ª", "Achar o inteiro", "Achar o reduzido"],
+                  "tema": "#8a5a00",
+                  "previsao": {
+                    "pergunta": "Tirando a 2ª barra da 1ª, o que sobra?",
+                    "opcoes": ["1 inteiro", "1 reduzido", "Nada"]
+                  },
+                  "revisao": {
+                    "titulo": "A solução de um colega para 28 e 17",
+                    "linhas": [
+                      "2 inteiros + 1 reduzido = 28; 1 inteiro + 1 reduzido = 17.",
+                      "Na 1ª são 3 ingressos: 28 ÷ 3 dá uns 9 cada.",
+                      "Na 2ª: 9 + 8 = 17, então o reduzido é 8.",
+                      "Resposta: o inteiro custa 9."
+                    ],
+                    "pergunta": "Como fica a linha 2 certa?",
+                    "itens": [
+                      "28 ÷ 3 = 9 e sobra 1: o 1 vai para o reduzido.",
+                      "Os 3 ingressos são diferentes: 28 ÷ 2 = 14.",
+                      "Os preços não são iguais: tire a 2ª da 1ª, 28 − 17 = 11."
+                    ]
+                  }
+                },
+                "solution": {
+                  "mechanic": "aula_arq_sistema",
+                  "registro": [
+                    {
+                      "certo": 11,
+                      "erros": [
+                        {
+                          "valor": 45,
+                          "fala": "Tire, não some: sobra 28 − 17."
+                        },
+                        {
+                          "valor": 9,
+                          "fala": "Dividir 28 por 3 supõe 3 preços iguais. O reduzido é diferente: veja as barras."
+                        },
+                        {
+                          "valor": 14,
+                          "fala": "28 ÷ 2 trata o reduzido como um inteiro. Olhe o que sobrou."
+                        },
+                        {
+                          "valor": 17,
+                          "fala": "17 é a 2ª barra toda: inteiro mais reduzido."
+                        }
+                      ],
+                      "outro": "Olhe o que sobrou na 1ª barra: 28 menos 17."
+                    },
+                    {
+                      "certo": 6,
+                      "erros": [
+                        {
+                          "valor": 17,
+                          "fala": "17 é o inteiro mais o reduzido juntos. Tire o inteiro."
+                        },
+                        {
+                          "valor": 11,
+                          "fala": "11 é o inteiro. O reduzido é o resto da 2ª barra."
+                        },
+                        {
+                          "valor": 28,
+                          "fala": "Tire, não some: 17 − 11."
+                        }
+                      ],
+                      "outro": "Na 2ª barra: inteiro + reduzido = 17. Tire o 11."
+                    }
+                  ],
+                  "realce": [
+                    {
+                      "lacuna": 0,
+                      "valor": 45,
+                      "marca": "sobra"
+                    },
+                    {
+                      "lacuna": 0,
+                      "valor": 9,
+                      "marca": "b1"
+                    },
+                    {
+                      "lacuna": 0,
+                      "valor": 14,
+                      "marca": "b1"
+                    },
+                    {
+                      "lacuna": 0,
+                      "valor": 17,
+                      "marca": "b2"
+                    },
+                    {
+                      "lacuna": 0,
+                      "marca": "sobra"
+                    },
+                    {
+                      "lacuna": 1,
+                      "valor": 17,
+                      "marca": "b2"
+                    },
+                    {
+                      "lacuna": 1,
+                      "valor": 11,
+                      "marca": "b2"
+                    },
+                    {
+                      "lacuna": 1,
+                      "valor": 28,
+                      "marca": "b2"
+                    },
+                    {
+                      "lacuna": 1,
+                      "marca": "b2"
+                    }
+                  ],
+                  "explanation": "Isso! Inteiro 11, reduzido 6: 22 + 6 = 28 e 11 + 6 = 17.",
+                  "previsao": 0,
+                  "revisao": {
+                    "errada": 1,
+                    "falasLinhas": [
+                      "Esta está certa: são as duas relações do problema.",
+                      "",
+                      "Esta vem do erro de antes. Procure onde ele começou.",
+                      "A resposta vem do erro de antes. Procure onde ele começou."
+                    ],
+                    "certo": 2,
+                    "falas": [
+                      "Ainda supõe 3 preços quase iguais. O reduzido custa menos que o inteiro.",
+                      "Dividir por 2 também mistura os preços. Compare as duas barras.",
+                      "Isso! Inteiro 11, reduzido 6: 22 + 6 = 28 e 11 + 6 = 17."
+                    ]
+                  }
+                }
               }
-            ],
-            "correctChoiceIds": ["c"],
-            "explanation": "Subtraia as duas relações: resta um ingresso inteiro, de valor 11."
-          }
-        ]
+            },
+            {
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "No vídeo: confira o mesmo par de valores nas duas condições.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Agora 34 e 21. Tire a 2ª da 1ª e ache os dois preços.",
+                "hints": ["Tire a 2ª da 1ª: o que sobra é 1 inteiro."],
+                "config": {
+                  "mechanic": "aula_arq_sistema",
+                  "momento": 2,
+                  "inteiro": 13,
+                  "reduzido": 8,
+                  "plano": ["Tirar a 2ª da 1ª", "Inteiro e reduzido"],
+                  "tema": "#8a5a00",
+                  "previsao": {
+                    "pergunta": "Agora 34 e 21. A conta 34 − 21 ainda dá o inteiro?",
+                    "opcoes": ["Ainda dá", "Não dá mais"]
+                  },
+                  "revisao": {
+                    "titulo": "Outra solução, para 34 e 21",
+                    "linhas": [
+                      "2 inteiros + 1 reduzido = 34; 1 inteiro + 1 reduzido = 21.",
+                      "Testei inteiro 15 e reduzido 4: 15 + 15 + 4 = 34.",
+                      "Deu 34, então serve: inteiro 15, reduzido 4.",
+                      "Resposta: o inteiro custa 15."
+                    ],
+                    "pergunta": "O que está errado na linha 3?",
+                    "itens": [
+                      "Faltou a 2ª relação: 15 + 4 = 19, não 21. Esse par não serve.",
+                      "Nada: se deu 34, o par serve.",
+                      "Faltou testar mais preços na 1ª relação."
+                    ]
+                  }
+                },
+                "solution": {
+                  "mechanic": "aula_arq_sistema",
+                  "registro": [
+                    {
+                      "certo": 13,
+                      "erros": [
+                        {
+                          "valor": 55,
+                          "fala": "Tire, não some: sobra 34 − 21."
+                        },
+                        {
+                          "valor": 11,
+                          "fala": "Dividir 34 por 3 supõe 3 preços iguais. O reduzido é diferente: veja as barras."
+                        },
+                        {
+                          "valor": 17,
+                          "fala": "34 ÷ 2 trata o reduzido como um inteiro. Olhe o que sobrou."
+                        },
+                        {
+                          "valor": 21,
+                          "fala": "21 é a 2ª barra toda: inteiro mais reduzido."
+                        }
+                      ],
+                      "outro": "Olhe o que sobrou na 1ª barra: 34 menos 21."
+                    },
+                    {
+                      "certo": 8,
+                      "erros": [
+                        {
+                          "valor": 21,
+                          "fala": "21 é o inteiro mais o reduzido juntos. Tire o inteiro."
+                        },
+                        {
+                          "valor": 13,
+                          "fala": "13 é o inteiro. O reduzido é o resto da 2ª barra."
+                        },
+                        {
+                          "valor": 34,
+                          "fala": "Tire, não some: 21 − 13."
+                        }
+                      ],
+                      "outro": "Na 2ª barra: inteiro + reduzido = 21. Tire o 13."
+                    }
+                  ],
+                  "realce": [
+                    {
+                      "lacuna": 0,
+                      "valor": 55,
+                      "marca": "sobra"
+                    },
+                    {
+                      "lacuna": 0,
+                      "valor": 11,
+                      "marca": "b1"
+                    },
+                    {
+                      "lacuna": 0,
+                      "valor": 17,
+                      "marca": "b1"
+                    },
+                    {
+                      "lacuna": 0,
+                      "valor": 21,
+                      "marca": "b2"
+                    },
+                    {
+                      "lacuna": 0,
+                      "marca": "sobra"
+                    },
+                    {
+                      "lacuna": 1,
+                      "valor": 21,
+                      "marca": "b2"
+                    },
+                    {
+                      "lacuna": 1,
+                      "valor": 13,
+                      "marca": "b2"
+                    },
+                    {
+                      "lacuna": 1,
+                      "valor": 34,
+                      "marca": "b2"
+                    },
+                    {
+                      "lacuna": 1,
+                      "marca": "b2"
+                    }
+                  ],
+                  "explanation": "Inteiro 13, reduzido 8: 26 + 8 = 34 e 13 + 8 = 21.",
+                  "previsao": 0,
+                  "revisao": {
+                    "errada": 2,
+                    "falasLinhas": [
+                      "Esta está certa: são as duas relações do problema.",
+                      "Esta conta está certa: 15 + 15 + 4 = 34.",
+                      "",
+                      "A resposta vem do erro de antes. Procure onde ele começou."
+                    ],
+                    "certo": 0,
+                    "falas": [
+                      "Inteiro 13, reduzido 8: 26 + 8 = 34 e 13 + 8 = 21.",
+                      "Deu 34 na 1ª, mas na 2ª dá 15 + 4 = 19. As duas precisam valer.",
+                      "Muitos pares dão 34 na 1ª. Só a 2ª separa o par certo."
+                    ]
+                  }
+                }
+              }
+            }
+          ]
+        }
       }
     }
   ],
@@ -80,18 +348,19 @@
       }
     },
     {
-      "key": "revisao",
-      "title": "Uma resposta para conferir",
-      "objective": "Aplicar a ideia num caso novo.",
-      "intent": "explanation",
-      "blockKeys": ["verificacao"],
+      "key": "faca-voce",
+      "title": "Faça você",
+      "objective": "Aplicar e justificar a relação apresentada no complemento.",
+      "intent": "application",
+      "blockKeys": ["faca-voce"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
       "completion": {
         "version": 1,
-        "blockIds": []
+        "blockIds": ["faca-voce"]
       }
     }
-  ]
+  ],
+  "retireBlockKeys": ["verificacao"]
 }

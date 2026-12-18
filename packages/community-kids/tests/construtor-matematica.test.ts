@@ -129,7 +129,7 @@ test('a licença e a revisão vêm do catálogo. Um erro e um acerto usam a mesm
         description: '',
         libraryLicenseId: ids.license,
       })
-    if (path.endsWith('/bibliotecas')) return Response.json({ attempts: [] })
+    if (path.endsWith(`/tentativas?libraryId=${ids.library}`)) return Response.json([])
     if (path.endsWith('/tentativas')) {
       commands.push(JSON.parse(String(init?.body)))
       return Response.json({ attempt: view.attempt })
@@ -193,8 +193,8 @@ test('ao reabrir o mapa, só o laboratório individual ativo da biblioteca volta
   const before = globalThis.fetch
   let attempts: unknown[] = [card]
   const calls = async (url: RequestInfo | URL) =>
-    String(url).endsWith('/bibliotecas')
-      ? Response.json({ attempts })
+    String(url).endsWith(`/tentativas?libraryId=${ids.library}`)
+      ? Response.json(attempts)
       : Response.json({
           libraryId: ids.library,
           title: 'Matemática',

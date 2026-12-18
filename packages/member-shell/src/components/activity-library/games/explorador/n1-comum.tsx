@@ -29,14 +29,19 @@ export const N1_BRILHA = 'n1-brilha 1.4s ease-in-out infinite'
 export const N1_TREME = 'fg-shake .35s ease 2'
 
 /**
- * O momento já acertou o brinquedo: o servidor pediu o porquê (ou ele já foi escolhido), ou a
- * rodada passou (`passou`).
+ * O momento já acertou o brinquedo: o servidor pediu o porquê ou a revisão do Arquiteto (ou a
+ * criança já começou um dos dois), ou a rodada passou (`passou`).
  */
 export const acertouN1 = (
   marks: ReadonlySet<string>,
-  play: Readonly<{ porque?: number | null }>,
+  play: Readonly<{ porque?: number | null; revisaoLinha?: number | null }>,
   passou: boolean,
-) => passou || marks.has('porque') || play.porque != null
+) =>
+  passou ||
+  marks.has('porque') ||
+  play.porque != null ||
+  marks.has('revisao') ||
+  play.revisaoLinha != null
 
 /** O número da lacuna `i` está na jogada e o servidor não o marcou errado. */
 export const confirmadaN1 = (

@@ -40,6 +40,11 @@ const AssessmentReportRowSchema = z.object({
   attemptId: z.string(),
   startedAt: z.string(),
   completedAt: z.string(),
+  /** O plano da prova do Arquiteto (`activity_assessment_plans`); null sem plano gravado. */
+  plan: z
+    .object({ strategy: z.string(), goalMinutes: z.number(), shareProcess: z.boolean() })
+    .nullable()
+    .optional(),
   steps: z.array(
     z.object({
       title: z.string(),
@@ -50,6 +55,12 @@ const AssessmentReportRowSchema = z.object({
       choices: z.array(z.object({ id: z.string(), label: z.string() })).nullable(),
       answerId: nullableText,
       feedbackByChoiceId: z.record(z.string(), z.string()).nullable(),
+      /** O tipo do engano de cada errada e os erros típicos da numérica (Arquiteto). */
+      errorKindByChoiceId: z.record(z.string(), z.string()).nullable().optional(),
+      misreads: z
+        .array(z.object({ feedback: z.string(), kind: z.string().nullable().optional() }))
+        .nullable()
+        .optional(),
       response: z
         .object({
           result: z.string(),
@@ -65,6 +76,10 @@ const AssessmentReportRowSchema = z.object({
           /** O "conferi" (`support.checked`) e o relógio à vista (`support.clockShown`), do Inventor. */
           checked: z.boolean().nullable().optional(),
           clockShown: z.boolean().nullable().optional(),
+          /** Como conferiu, o que riscou e a nota que se deu no item c (Arquiteto). */
+          checkMethod: z.string().nullable().optional(),
+          struck: z.array(z.string()).nullable().optional(),
+          selfGrade: z.number().nullable().optional(),
           blank: z.boolean().nullable(),
         })
         .nullable(),
@@ -244,6 +259,11 @@ export class DrizzleActivityLearningRepository {
     const rows = await tx.execute<Record<string, unknown>>(sql`
       select a.id::text as "attemptId",${instant(sql`a.started_at`)} as "startedAt",
         ${instant(sql`a.completed_at`)} as "completedAt",
+        -- O plano do Arquiteto: sem a escolha da criança, o relatório guarda o processo.
+        (select jsonb_build_object('strategy',p.strategy,'goalMinutes',p.goal_minutes,
+            'shareProcess',p.share_process)
+          from members.activity_assessment_plans p
+          where p.attempt_id=a.id and p.profile_id=${profileId}::uuid) as plan,
         coalesce((select jsonb_agg(jsonb_build_object(
           'title',coalesce(t.step->>'title',''),
           'criterion',(select c->>'statement' from jsonb_array_elements(
@@ -259,6 +279,11 @@ export class DrizzleActivityLearningRepository {
           'answerId',t.step#>>'{workspace,interaction,solution,answerId}',
           'feedbackByChoiceId',case when jsonb_typeof(t.step#>'{workspace,interaction,solution,feedbackByChoiceId}')='object'
             then t.step#>'{workspace,interaction,solution,feedbackByChoiceId}' end,
+          'errorKindByChoiceId',case when jsonb_typeof(t.step#>'{workspace,interaction,solution,errorKindByChoiceId}')='object'
+            then t.step#>'{workspace,interaction,solution,errorKindByChoiceId}' end,
+          'misreads',case when jsonb_typeof(t.step#>'{workspace,interaction,solution,misreads}')='array'
+            then (select jsonb_agg(jsonb_build_object('feedback',coalesce(m->>'feedback',''),'kind',m->>'kind'))
+              from jsonb_array_elements(t.step#>'{workspace,interaction,solution,misreads}') m) end,
           'response',case when e.id is not null then jsonb_build_object('result',e.result,
               'submitted',coalesce(e.interaction_payload->>'submitted','false')='true',
               'choiceId',e.interaction_payload#>>'{state,choiceId}',
@@ -274,6 +299,11 @@ export class DrizzleActivityLearningRepository {
                 then e.interaction_payload#>'{support,checked}' end,
               'clockShown',case when jsonb_typeof(e.interaction_payload#>'{support,clockShown}')='boolean'
                 then e.interaction_payload#>'{support,clockShown}' end,
+              'checkMethod',e.interaction_payload#>>'{support,checkMethod}',
+              'struck',case when jsonb_typeof(e.interaction_payload#>'{support,struck}')='array'
+                then e.interaction_payload#>'{support,struck}' end,
+              'selfGrade',case when jsonb_typeof(e.interaction_payload#>'{state,selfGrade}')='number'
+                then e.interaction_payload#>'{state,selfGrade}' end,
               'blank',coalesce(e.interaction_payload#>>'{state,blank}','false')='true') end,
           -- A nota do responsável no item c (2ª fase da OBMEP do Inventor).
           'grade',g.points,
@@ -312,6 +342,7 @@ export class DrizzleActivityLearningRepository {
         activityAssessmentReport({
           startedAt: row.startedAt,
           completedAt: row.completedAt,
+          plan: row.plan ?? null,
           steps: row.steps.map((step) => ({
             ...step,
             explained: step.explained

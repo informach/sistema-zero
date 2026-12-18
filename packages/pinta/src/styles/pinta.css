@@ -1610,6 +1610,11 @@
   box-shadow: 0 0 0 2px #d6deea;
   line-height: 0;
 }
+/* A imagem inteira e as ações do Pronto cabem juntas mesmo em paisagem. */
+[data-pinta-theme] .pin-faisca-festa__obra > svg,
+[data-pinta-theme] .pin-faisca-festa__obra.pin-pixel-festa {
+  max-height: clamp(8rem, 100dvh - 26rem, 38rem);
+}
 [data-pinta-theme] .pin-faisca-zappy--festa {
   flex-direction: row;
   align-items: flex-start;

@@ -165,6 +165,10 @@ export const FAISCA_GAME_MECHANIC_GUIDE: Readonly<
     skill: 'Guardar para depois',
     home: 'Guardar um pouco de cada vez ajuda a comprar algo maior. Contem juntos quantos dias faltam no cofrinho.',
   },
+  fin_visionario: {
+    skill: 'Comparar cenários e defender decisões financeiras com evidências',
+    home: 'Mude uma condição do projeto. Quais dados fariam você rever a proposta?',
+  },
   fin_arquiteto: {
     skill: 'Modelar escolhas financeiras e argumentar a partir de evidências',
     home: 'Compare dois testes. Que condição mudaria sua decisão?',

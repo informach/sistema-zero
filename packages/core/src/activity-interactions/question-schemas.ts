@@ -57,11 +57,53 @@ export const ActivityChoiceConfigSchema = z
   })
   .readonly()
 
+/**
+ * O que o engano indica (provas do Arquiteto; o guia pede separar a dificuldade de calcular, de ler
+ * e de compreender a relação): respondeu outra pergunta (`question`), usou uma relação que não vale
+ * (`relation`), contou casos de menos ou de mais (`cases`) ou faltou testar no enunciado (`test`).
+ */
+export const ACTIVITY_ERROR_KINDS = ['question', 'relation', 'cases', 'test'] as const
+export const ActivityErrorKindSchema = z.enum(ACTIVITY_ERROR_KINDS)
+export type ActivityErrorKind = z.infer<typeof ActivityErrorKindSchema>
+
+/** O segundo caminho da correção ("Outro caminho: em símbolos", "pelo pior caso de cada cor"). */
+export const ActivityAlternatePathSchema = z
+  .strictObject({ label: z.string().trim().min(1).max(80), text: explanation })
+  .readonly()
+export type ActivityAlternatePath = z.infer<typeof ActivityAlternatePathSchema>
+
+/** O "E se…?" da correção: uma pergunta com uma mudança e a resposta curta, com o porquê. */
+export const ActivityVariationSchema = z
+  .strictObject({
+    prompt: z.string().trim().min(1).max(600),
+    answer: z.string().trim().min(1).max(1_600),
+  })
+  .readonly()
+export type ActivityVariation = z.infer<typeof ActivityVariationSchema>
+
+/** Duas respostas de exemplo para comparar na correção do item c (qual cumpre mais critérios). */
+export const ActivityComparisonSchema = z
+  .strictObject({
+    answers: z.tuple([z.string().trim().min(1).max(1_600), z.string().trim().min(1).max(1_600)]),
+    better: z.union([z.literal(0), z.literal(1)]),
+    why: z.string().trim().min(1).max(1_600),
+  })
+  .readonly()
+export type ActivityComparison = z.infer<typeof ActivityComparisonSchema>
+
 export const ActivityChoiceSolutionSchema = z
   .strictObject({
     answerId: key,
     feedbackByChoiceId: z.record(key, explanation).readonly(),
     explanation,
+    /** O tipo do engano de cada errada (Arquiteto); a certa e o branco nunca levam. */
+    errorKindByChoiceId: z.record(key, ActivityErrorKindSchema).readonly().optional(),
+    alternatePath: ActivityAlternatePathSchema.optional(),
+    variation: ActivityVariationSchema.optional(),
+  })
+  .refine((solution) => !solution.errorKindByChoiceId?.[solution.answerId], {
+    path: ['errorKindByChoiceId'],
+    message: 'A alternativa certa não tem tipo de engano.',
   })
   .readonly()
 
@@ -95,10 +137,21 @@ export const ActivityNumericSolutionSchema = z
       .readonly()
       .optional(),
     misreads: z
-      .array(z.strictObject({ value: safeNumber, feedback: explanation }).readonly())
+      .array(
+        z
+          .strictObject({
+            value: safeNumber,
+            feedback: explanation,
+            /** O tipo do engano (Arquiteto). */
+            kind: ActivityErrorKindSchema.optional(),
+          })
+          .readonly(),
+      )
       .max(6)
       .readonly(),
     explanation,
+    alternatePath: ActivityAlternatePathSchema.optional(),
+    variation: ActivityVariationSchema.optional(),
   })
   .superRefine((solution, ctx) => {
     for (const [index, misread] of solution.misreads.entries()) {
@@ -146,6 +199,10 @@ export const ActivityInteractionReviewSchema = z
 export const ACTIVITY_READ_ALOUD_MAX = 99
 export const ACTIVITY_ACTIVE_SECONDS_MAX = 7_200
 
+/** Como a criança conferiu a resposta (Arquiteto). */
+export const ACTIVITY_CHECK_METHODS = ['back', 'estimate', 'other-way', 'case'] as const
+export type ActivityCheckMethod = (typeof ACTIVITY_CHECK_METHODS)[number]
+
 /** Apoio de acesso não equivale a uma pista sobre como resolver a tarefa. */
 export const ActivityInteractionSupportSchema = z
   .strictObject({
@@ -163,6 +220,17 @@ export const ActivityInteractionSupportSchema = z
     checked: z.boolean().optional(),
     /** O relógio esteve à vista com a questão na tela (Inventor); uma vez `true`, fica `true`. */
     clockShown: z.boolean().optional(),
+    /** Como a criança conferiu (Arquiteto): a conta de volta, a estimativa, outro caminho ou um
+     * caso testado. Vale o mais novo; com método, `checked` vai `true`. Processo da criança: o
+     * responsável só vê quando ela escolhe mostrar. */
+    checkMethod: z.enum(ACTIVITY_CHECK_METHODS).optional(),
+    /** As alternativas que a criança riscou (Arquiteto), ids da questão; vale a lista mais nova. */
+    struck: z
+      .array(key)
+      .max(5)
+      .refine((ids) => new Set(ids).size === ids.length, 'Risque cada alternativa uma vez.')
+      .readonly()
+      .optional(),
   })
   .readonly()
 export type ActivityInteractionSupport = z.infer<typeof ActivityInteractionSupportSchema>
@@ -179,11 +247,12 @@ export function mergeActivityInteractionSupport(
     )
     return valores.length ? { [campo]: Math.max(...valores) } : {}
   }
-  /** Marcas que ligam e desligam: vale a mais nova (ausente nos dois = ausente). */
-  const maisNova = (campo: 'flagged' | 'checked') =>
-    typeof current.support?.[campo] === 'boolean'
+  /** Marcas que ligam e desligam (e o método e as riscadas do Arquiteto): vale a mais nova
+   * (ausente nos dois = ausente). */
+  const maisNova = (campo: 'flagged' | 'checked' | 'checkMethod' | 'struck') =>
+    current.support?.[campo] !== undefined
       ? { [campo]: current.support[campo] }
-      : typeof previous?.support?.[campo] === 'boolean'
+      : previous?.support?.[campo] !== undefined
         ? { [campo]: previous.support[campo] }
         : {}
   const support =
@@ -203,6 +272,8 @@ export function mergeActivityInteractionSupport(
           ...maior('activeSeconds'),
           ...maisNova('flagged'),
           ...maisNova('checked'),
+          ...maisNova('checkMethod'),
+          ...maisNova('struck'),
           ...(current.support?.clockShown || previous?.support?.clockShown
             ? { clockShown: true }
             : typeof current.support?.clockShown === 'boolean' ||
@@ -225,6 +296,9 @@ export const ActivityJustificationSolutionSchema = z
   .strictObject({
     ...ActivityJustificationReviewSchema.unwrap().shape,
     explanation,
+    alternatePath: ActivityAlternatePathSchema.optional(),
+    variation: ActivityVariationSchema.optional(),
+    comparison: ActivityComparisonSchema.optional(),
   })
   .readonly()
 

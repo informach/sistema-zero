@@ -37,6 +37,7 @@ const games = new Map([
   ['educacao-financeira-arquiteto-basico', 48],
   ['educacao-financeira-arquiteto-intermediario', 48],
   ['educacao-financeira-arquiteto-avancado', 48],
+  ['educacao-financeira-visionario-basico', 48],
   ['educacao-financeira-construtor-basico', 44],
   ['educacao-financeira-construtor-intermediario', 44],
   ['educacao-financeira-construtor-avancado', 44],
@@ -100,10 +101,19 @@ for (const library of catalog.libraries) {
         const definition = step.workspace.interaction
         const publicData = toLearnerActivityInteraction(definition)
         assert(!Object.hasOwn(publicData, 'solution'))
-        if (definition.kind === 'faisca_game' && definition.config.mechanic === 'fin_arquiteto') {
+        if (
+          definition.kind === 'faisca_game' &&
+          (definition.config.mechanic === 'fin_arquiteto' ||
+            definition.config.mechanic === 'fin_visionario')
+        ) {
           const { solution, config } = definition
-          assert.equal(library.slug, 'educacao-financeira-arquiteto-' + (config.tier ?? 'basico'))
-          assert(solution.mechanic === 'fin_arquiteto')
+          assert.equal(
+            library.slug,
+            config.mechanic === 'fin_visionario'
+              ? 'educacao-financeira-visionario-basico'
+              : 'educacao-financeira-arquiteto-' + (config.tier ?? 'basico'),
+          )
+          assert(solution.mechanic === config.mechanic)
           for (const values of solution.accepted) {
             const play = {
               mechanic: solution.mechanic,

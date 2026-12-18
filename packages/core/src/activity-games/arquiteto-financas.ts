@@ -2,6 +2,7 @@ import { z } from 'zod'
 import advanced from './arquiteto-avancado-cenas.json'
 import data from './arquiteto-cenas.json'
 import intermediate from './arquiteto-intermediario-cenas.json'
+import vision from './visionario-cenas.json'
 
 // Evita propagar a união de todos os cenários JSON pelos consumidores do jogo.
 type ArquitetoActivity = {
@@ -34,6 +35,9 @@ type ArquitetoActivity = {
     forecast?: string[]
   }[]
 }
+// O Básico do Visionário usa as mesmas regras de montagem, com cenas e correção próprias.
+export const visionarioGames: ArquitetoActivity[] = vision
+export const visionarioTitle = (title: string) => title + ' · Finanças do Visionário · Básico'
 export const arquitetoGames: ArquitetoActivity[] = data
 export const arquitetoIntermediateGames: ArquitetoActivity[] = intermediate
 export const arquitetoAdvancedGames: ArquitetoActivity[] = advanced
@@ -41,12 +45,14 @@ export const arquitetoTitle = (title: string, tier?: ArquitetoConfig['tier']) =>
   title +
   ' · Finanças do Arquiteto · ' +
   (tier === 'avancado' ? 'Avançado' : tier ? 'Intermediário' : 'Básico')
-export const arquitetoCollection = (c: ArquitetoConfig) =>
-  c.tier === 'avancado'
-    ? arquitetoAdvancedGames
-    : c.tier
-      ? arquitetoIntermediateGames
-      : arquitetoGames
+export const arquitetoCollection = (c: FinanceConfig) =>
+  c.mechanic === 'fin_visionario'
+    ? visionarioGames
+    : c.tier === 'avancado'
+      ? arquitetoAdvancedGames
+      : c.tier
+        ? arquitetoIntermediateGames
+        : arquitetoGames
 const mechanic = z.literal('fin_arquiteto')
 const values = z.array(z.number().int().min(-12).max(20)).min(1).max(5).readonly()
 const reason = z.number().int().min(-1).max(2)
@@ -88,15 +94,36 @@ export const arquitetoSolution = z
 export type ArquitetoConfig = z.infer<typeof arquitetoConfig>
 export type ArquitetoPlay = z.infer<typeof arquitetoPlay>
 export type ArquitetoSolution = z.infer<typeof arquitetoSolution>
-export function arquitetoScene(c: ArquitetoConfig) {
+const visionMechanic = z.literal('fin_visionario')
+export const visionarioConfig = arquitetoConfig
+  .unwrap()
+  .extend({
+    mechanic: visionMechanic,
+    game: z.number().int().min(1).max(vision.length),
+    tier: z.never().optional(),
+  })
+  .readonly()
+export const visionarioPlay = arquitetoPlay.unwrap().extend({ mechanic: visionMechanic }).readonly()
+export const visionarioSolution = arquitetoSolution
+  .unwrap()
+  .extend({ mechanic: visionMechanic })
+  .readonly()
+export type VisionarioPlay = z.infer<typeof visionarioPlay>
+export type FinanceConfig = ArquitetoConfig | z.infer<typeof visionarioConfig>
+export type FinanceMove = ArquitetoPlay | VisionarioPlay
+export type FinanceAnswer = ArquitetoSolution | z.infer<typeof visionarioSolution>
+export function arquitetoScene(c: FinanceConfig) {
   const scene = arquitetoCollection(c)[c.game - 1]?.rounds[c.round - 1]
   if (!scene) throw Error('Rodada desconhecida.')
   return scene
 }
-export function initialArquitetoPlay(c: ArquitetoConfig): ArquitetoPlay {
+export function initialArquitetoPlay(c: ArquitetoConfig): ArquitetoPlay
+export function initialArquitetoPlay(c: z.infer<typeof visionarioConfig>): VisionarioPlay
+export function initialArquitetoPlay(c: FinanceConfig): FinanceMove
+export function initialArquitetoPlay(c: FinanceConfig): FinanceMove {
   return { mechanic: c.mechanic, values: arquitetoScene(c).init, reason: -1, proving: false }
 }
-export function arquitetoBoard(c: ArquitetoConfig, p: ArquitetoPlay) {
+export function arquitetoBoard(c: FinanceConfig, p: FinanceMove) {
   const scene = arquitetoScene(c)
   function possible(v: readonly number[]) {
     if (
@@ -111,6 +138,7 @@ export function arquitetoBoard(c: ArquitetoConfig, p: ArquitetoPlay) {
     return true
   }
   const valid =
+    c.mechanic === p.mechanic &&
     (c.game === (c.tier ? 22 : 48) || (!p.audit && !p.opened)) &&
     possible(p.values) &&
     (!p.proving || Boolean(scene.proof)) &&
@@ -119,9 +147,10 @@ export function arquitetoBoard(c: ArquitetoConfig, p: ArquitetoPlay) {
     (p.trials?.every(possible) ?? true)
   return { valid, ready: valid && p.values.some((v, i) => v !== scene.init[i]) }
 }
-export function arquitetoIssue(c: ArquitetoConfig, s: ArquitetoSolution) {
+export function arquitetoIssue(c: FinanceConfig, s: FinanceAnswer) {
   const scene = arquitetoScene(c)
 
+  if (c.mechanic !== s.mechanic) return 'Faixa incompatível.'
   // Apenas o orçamento avançado permite repartir o saldo entre lazer e meta de muitas formas.
   if (s.accepted.length > 8 && !(c.tier === 'avancado' && c.game === 43 && c.round < 3))
     return 'Número excessivo de combinações.'

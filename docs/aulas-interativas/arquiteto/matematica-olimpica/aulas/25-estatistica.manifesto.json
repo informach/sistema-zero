@@ -13,40 +13,215 @@
       "plannedVideo": "Título: Um exemplo para conferir\n\nFala integral e direção visual no roteiro 25-estatistica.roteiro.md, Parte 2."
     },
     {
-      "key": "verificacao",
+      "key": "faca-voce",
       "content": {
-        "kind": "quiz",
-        "passingScore": 100,
-        "questions": [
-          {
-            "id": "q1",
-            "prompt": "As medidas são 6, 8 e 13. Qual é a mediana?",
-            "choices": [
-              {
-                "id": "a",
-                "label": "8.0"
-              },
-              {
-                "id": "b",
-                "label": "9.0"
-              },
-              {
-                "id": "c",
-                "label": "10.0"
-              },
-              {
-                "id": "d",
-                "label": "11.0"
-              },
-              {
-                "id": "e",
-                "label": "12.0"
+        "kind": "interactive",
+        "title": "Faça você",
+        "instructions": "Agora é a sua vez: faça como no vídeo e depois um caso novo.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "No vídeo: as medidas são 6, 8 e 13. Em ordem, a mediana é a do meio: 8.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "As medidas são 13, 6 e 8. Ponha as barras em ordem: a menor à esquerda.",
+                "hints": [
+                  "A menor vai à esquerda e a maior à direita.",
+                  "Toque numa barra e depois no lugar dela."
+                ],
+                "config": {
+                  "mechanic": "aula_con_mediana",
+                  "momento": 1,
+                  "medidas": [13, 6, 8],
+                  "lacunas": ["ordem", "mediana"],
+                  "plano": ["Pôr em ordem", "Achar a do meio"],
+                  "tema": "#8a5a00",
+                  "previsao": {
+                    "pergunta": "A mediana vai ser um dos três números?",
+                    "opcoes": ["Sim, um deles", "Outro número"]
+                  },
+                  "revisao": {
+                    "titulo": "A solução de um colega para 6, 8 e 13",
+                    "linhas": [
+                      "As medidas são 6, 8 e 13.",
+                      "Somo tudo: 6 + 8 + 13 = 27.",
+                      "A mediana é 27 ÷ 3 = 9.",
+                      "Resposta: a mediana é 9."
+                    ],
+                    "pergunta": "Como fica a linha 3 certa?",
+                    "itens": [
+                      "A mediana é a do meio, em ordem: 6, 8, 13. É o 8.",
+                      "A mediana é 27 ÷ 2, porque o meio é a metade.",
+                      "A mediana é a do meio da lista escrita: 13, 6, 8 dá 6."
+                    ]
+                  }
+                },
+                "solution": {
+                  "mechanic": "aula_con_mediana",
+                  "registro": [
+                    {
+                      "certo": 8,
+                      "outro": "Olhe as barras em ordem: qual fica entre o 6 e o 13?"
+                    },
+                    {
+                      "certo": 8,
+                      "erros": [
+                        {
+                          "valor": 9,
+                          "fala": "9 é a média, a conta dividida. A mediana é a do meio, em ordem."
+                        },
+                        {
+                          "valor": 6,
+                          "fala": "Essa é uma ponta. A mediana fica no meio."
+                        },
+                        {
+                          "valor": 13,
+                          "fala": "Essa é uma ponta. A mediana fica no meio."
+                        }
+                      ],
+                      "outro": "A mediana é uma das medidas: a do meio, com a fila em ordem."
+                    }
+                  ],
+                  "falas": [
+                    "As medidas são 13, 6 e 8. Ponha as barras em ordem: a menor à esquerda.",
+                    "Em ordem! Complete o registro: 6, quanto, 13?",
+                    "Isso: 6, 8, 13. E qual é a mediana?"
+                  ],
+                  "maior": "Essa é maior que a do lado. Ela vai mais para a direita.",
+                  "menor": "Essa é menor que a do lado. Ela vai mais para a esquerda.",
+                  "explanation": "Isso! Em ordem, 6, 8, 13. A mediana é 8, a do meio.",
+                  "previsao": 0,
+                  "revisao": {
+                    "errada": 2,
+                    "falasLinhas": [
+                      "Esta está certa: são as medidas do problema.",
+                      "Esta está certa: 6 + 8 + 13 = 27. Mas ela serve para a média.",
+                      "",
+                      "A resposta vem do erro de antes. Procure onde ele começou."
+                    ],
+                    "certo": 0,
+                    "falas": [
+                      "Isso! Em ordem, 6, 8, 13. A mediana é 8, a do meio.",
+                      "Metade da soma não é o meio da fila. Ponha as medidas em ordem.",
+                      "Na lista embaralhada, o do meio não diz nada. Primeiro ponha em ordem."
+                    ]
+                  }
+                }
               }
-            ],
-            "correctChoiceIds": ["a"],
-            "explanation": "Os valores estão em ordem; a mediana é o central."
-          }
-        ]
+            },
+            {
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "No vídeo: a mediana é o valor do meio; a média é a soma repartida.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "A fila 6, 8, 13 já está em ordem. Toque em “O 13 virou 31” e veja a barra mudar.",
+                "hints": ["Olhe a barra do meio. Para a média, some as três e reparta em 3."],
+                "config": {
+                  "mechanic": "aula_con_mediana",
+                  "momento": 2,
+                  "medidas": [6, 8, 13],
+                  "muda": {
+                    "barra": 2,
+                    "para": 31
+                  },
+                  "lacunas": ["mediana", "media"],
+                  "plano": ["Mudar uma medida", "A mediana", "A média"],
+                  "tema": "#8a5a00",
+                  "previsao": {
+                    "pergunta": "Se o 13 virar 31, o que muda mais?",
+                    "opcoes": ["A mediana", "A média"]
+                  },
+                  "revisao": {
+                    "titulo": "Outra solução, quando o 13 vira 31",
+                    "linhas": [
+                      "Antes: 6, 8, 13. Agora o 13 virou 31.",
+                      "Mudou uma medida, então todas as medidas mudam.",
+                      "A média foi de 9 para 15; a mediana também sobe.",
+                      "Resposta: a nova mediana é 15."
+                    ],
+                    "pergunta": "O que está errado na linha 2?",
+                    "itens": [
+                      "Nada: 31 é maior que 13, então tudo cresce.",
+                      "Só a mediana muda; a média fica 9.",
+                      "Nem toda medida muda: a ponta cresceu, mas o meio ainda é o 8."
+                    ]
+                  }
+                },
+                "solution": {
+                  "mechanic": "aula_con_mediana",
+                  "registro": [
+                    {
+                      "certo": 8,
+                      "erros": [
+                        {
+                          "valor": 31,
+                          "fala": "31 é a ponta. A mediana fica no meio."
+                        },
+                        {
+                          "valor": 15,
+                          "fala": "15 é a média, a conta dividida. A mediana é a barra do meio."
+                        },
+                        {
+                          "valor": 13,
+                          "fala": "O 13 virou 31. Olhe a barra do meio."
+                        }
+                      ],
+                      "outro": "A mediana é uma das medidas: a do meio, com a fila em ordem."
+                    },
+                    {
+                      "certo": 15,
+                      "erros": [
+                        {
+                          "valor": 45,
+                          "fala": "45 é a soma. Reparta em 3."
+                        },
+                        {
+                          "valor": 9,
+                          "fala": "9 era a média de antes. Agora é 31, não 13."
+                        },
+                        {
+                          "valor": 8,
+                          "fala": "8 é a mediana. A média é a soma repartida em 3."
+                        }
+                      ],
+                      "outro": "Confira: 6 + 8 + 31, e depois divida por 3."
+                    }
+                  ],
+                  "falas": [
+                    "A fila 6, 8, 13 já está em ordem. Toque em “O 13 virou 31” e veja a barra mudar.",
+                    "O 13 virou 31! A fila continua em ordem. Qual é a mediana agora?",
+                    "A mediana ficou 8. E a média? Some 6 + 8 + 31 e reparta em 3."
+                  ],
+                  "explanation": "A mediana ficou 8. A média foi de 9 para 15.",
+                  "previsao": 1,
+                  "revisao": {
+                    "errada": 1,
+                    "falasLinhas": [
+                      "Esta está certa: são os dados, antes e depois.",
+                      "",
+                      "A média de 15 está certa. A mediana subir vem do erro de antes: procure.",
+                      "A resposta vem do erro de antes. Procure onde ele começou."
+                    ],
+                    "certo": 2,
+                    "falas": [
+                      "A ponta cresceu, mas o meio continua o 8: em ordem, 6, 8, 31.",
+                      "Ao contrário: a soma virou 45, e a média, 15. O meio ficou 8.",
+                      "A mediana ficou 8. A média foi de 9 para 15."
+                    ]
+                  }
+                }
+              }
+            }
+          ]
+        }
       }
     }
   ],
@@ -80,18 +255,19 @@
       }
     },
     {
-      "key": "revisao",
-      "title": "Uma resposta para conferir",
-      "objective": "Aplicar a ideia num caso novo.",
-      "intent": "explanation",
-      "blockKeys": ["verificacao"],
+      "key": "faca-voce",
+      "title": "Faça você",
+      "objective": "Aplicar e justificar a relação apresentada no complemento.",
+      "intent": "application",
+      "blockKeys": ["faca-voce"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
       "completion": {
         "version": 1,
-        "blockIds": []
+        "blockIds": ["faca-voce"]
       }
     }
-  ]
+  ],
+  "retireBlockKeys": ["verificacao"]
 }

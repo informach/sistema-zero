@@ -54,6 +54,7 @@ import {
   ChartColumn,
   ChartNoAxesColumn,
   ChartPie,
+  ChartSpline,
   Clock3,
   Clock4,
   Cog,
@@ -61,6 +62,7 @@ import {
   Columns2,
   Dice5,
   Divide,
+  Equal,
   EyeOff,
   Factory,
   FlipHorizontal2,
@@ -78,6 +80,7 @@ import {
   Images,
   KeyRound,
   LayoutGrid,
+  ListChecks,
   ListOrdered,
   type LucideIcon,
   Map as MapIcon,
@@ -100,15 +103,18 @@ import {
   RulerDimensionLine,
   Sailboat,
   Scale,
+  Scaling,
   Scissors,
   Search,
   SearchCheck,
+  SeparatorVertical,
   Shapes,
   ShieldCheck,
   Shirt,
   ShoppingBag,
   ShoppingBasket,
   Signpost,
+  SquareRadical,
   Star,
   Sticker,
   Table2,
@@ -116,6 +122,7 @@ import {
   TramFront,
   TrendingUp,
   Triangle,
+  TriangleRight,
   Trophy,
   Users,
   Vault,
@@ -203,6 +210,7 @@ export const MECANICA_ICONE: Readonly<Record<FaiscaGameMechanic, LucideIcon>> = 
   mochila: Backpack,
   cofrinho: PiggyBank,
   potes: Coins,
+  fin_visionario: Coins,
   fin_arquiteto: Coins,
   fin_inventor: Coins,
   fin_construtor: Coins,
@@ -315,6 +323,13 @@ export const MECANICA_ICONE: Readonly<Record<FaiscaGameMechanic, LucideIcon>> = 
   aula_inv_invariante: Anchor,
   aula_inv_magico: LayoutGrid,
   aula_inv_maquina: Cog,
+  aula_arq_candidatos: ListChecks,
+  aula_arq_regras: ChartSpline,
+  aula_arq_semelhanca: Scaling,
+  aula_arq_pitagoras: TriangleRight,
+  aula_arq_separadores: SeparatorVertical,
+  aula_arq_raiz: SquareRadical,
+  aula_arq_sistema: Equal,
 }
 
 /** A mecânica, quando TODAS as etapas da variante são rodadas de jogo da Faísca; senão `null`. */
@@ -1303,9 +1318,11 @@ function useProximaParada(libraryId: string, title: string, mechanic: FaiscaGame
       ).then(async (response) =>
         response.ok ? ActivityCataloguePageSchema.parse(await response.json()).items : [],
       ),
-      fetch('/api/bibliotecas/tentativas', { cache: 'no-store', signal: request.signal }).then(
-        async (response) =>
-          response.ok ? ActivityAttemptCardSchema.array().parse(await response.json()) : [],
+      fetch(`/api/bibliotecas/tentativas?libraryId=${encodeURIComponent(libraryId)}`, {
+        cache: 'no-store',
+        signal: request.signal,
+      }).then(async (response) =>
+        response.ok ? ActivityAttemptCardSchema.array().parse(await response.json()) : [],
       ),
     ])
       .then(([items, attempts]) => {
@@ -1353,7 +1370,11 @@ export function FaiscaEtapaBiblioteca({
   trackId: string
   libraryId: string
 }) {
-  const dados = useMapaDaBiblioteca(paradas.every((p) => p.item.done) ? null : paradas)
+  const dados = useMapaDaBiblioteca(
+    paradas.every((p) => p.item.done) ? null : paradas,
+    libraryId,
+    false,
+  )
   return (
     <FaiscaTrilhaBiblioteca
       paradas={paradas}

@@ -326,12 +326,15 @@ export async function connect(library: string, items: readonly Item[], signal: A
   const keys = indexed ? indexed.map((c) => c.id) : basic.map((c) => c.atividade)
   const [access, history] = await Promise.all([
     fetch(`/api/bibliotecas/acesso/${library}`, { cache: 'no-store', signal }),
-    fetch('/api/bibliotecas', { cache: 'no-store', signal }),
+    fetch(`/api/bibliotecas/tentativas?libraryId=${encodeURIComponent(library)}`, {
+      cache: 'no-store',
+      signal,
+    }),
   ])
   if (!access.ok || !history.ok) throw Error()
   const license = LearnerLibraryAccessSchema.parse(await access.json())
   if (license.libraryId !== library) throw Error()
-  const cards = ActivityAttemptCardSchema.array().parse((await history.json()).attempts)
+  const cards = ActivityAttemptCardSchema.array().parse(await history.json())
   const catalog = new Map(items.map((i) => [indexed ? i.activityId : i.title, i]))
   const views = new Map<string, View>()
   const opened = new Map<string, string>()

@@ -29,45 +29,231 @@
       "plannedVideo": "Título: Equações que argumentam\n\nFala integral e direção visual no roteiro 09-equacoes.roteiro.md, Parte 6."
     },
     {
-      "key": "video-9-conferir",
-      "plannedVideo": "Título: Uma escolha sua\n\nFala integral e direção visual no roteiro 09-equacoes.roteiro.md, Parte 7."
+      "key": "faca-voce",
+      "content": {
+        "kind": "interactive",
+        "title": "Faça você",
+        "instructions": "Agora é a sua vez: faça como no vídeo e depois um caso novo.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "No vídeo: dois números somam 7; a diferença é 3. O maior é 5.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Juntos são 7; o maior tem o pedaço 3 a mais. Tire o pedaço: arraste, toque nele ou no botão.",
+                "hints": ["Tire o pedaço da diferença. As duas barras que sobram são iguais."],
+                "config": {
+                  "mechanic": "aula_inv_barras",
+                  "momento": 1,
+                  "soma": 7,
+                  "diferenca": 3,
+                  "plano": ["Tirar a diferença", "Repartir", "Achar o maior"],
+                  "tema": "#7036a7",
+                  "previsao": {
+                    "pergunta": "Soma 7, diferença 3. O maior passa da metade de 7?",
+                    "opcoes": ["Passa", "Não passa"]
+                  },
+                  "revisao": {
+                    "titulo": "Uma solução para soma 7 e diferença 3",
+                    "linhas": [
+                      "O maior é o menor mais o pedaço 3.",
+                      "Tiro o pedaço: 7 − 3 = 4. O maior é 4.",
+                      "O menor é 4 − 3 = 1.",
+                      "Resposta: o maior é 4."
+                    ],
+                    "pergunta": "Como fica a linha 2 certa?",
+                    "itens": [
+                      "Tiro o pedaço: 7 + 3 = 10.",
+                      "O maior é 7, que é o total.",
+                      "7 − 3 = 4 são as duas barras iguais: o menor é 4 ÷ 2 = 2."
+                    ]
+                  }
+                },
+                "solution": {
+                  "mechanic": "aula_inv_barras",
+                  "maior": 5,
+                  "registro": [
+                    {
+                      "certo": 4,
+                      "erros": [
+                        {
+                          "valor": 10,
+                          "fala": "Tire o pedaço: 7 menos 3, não mais."
+                        }
+                      ],
+                      "outro": "Tire a diferença da soma: 7 menos o pedaço."
+                    },
+                    {
+                      "certo": 2,
+                      "erros": [
+                        {
+                          "valor": 4,
+                          "fala": "4 são as duas barras iguais juntas."
+                        }
+                      ],
+                      "outro": "Reparta em 2 barras iguais."
+                    },
+                    {
+                      "certo": 5,
+                      "erros": [
+                        {
+                          "valor": 2,
+                          "fala": "2 é o menor. O maior tem o pedaço 3 a mais."
+                        },
+                        {
+                          "valor": 3,
+                          "fala": "3 é só o pedaço. Some o menor e o pedaço."
+                        },
+                        {
+                          "valor": 7,
+                          "fala": "7 é a soma dos dois."
+                        }
+                      ],
+                      "outro": "Some o menor e o pedaço."
+                    }
+                  ],
+                  "realce": [
+                    {
+                      "lacuna": 0,
+                      "valor": 10,
+                      "marca": "pedaco"
+                    },
+                    {
+                      "lacuna": 0,
+                      "marca": "chave"
+                    },
+                    {
+                      "lacuna": 1,
+                      "valor": 4,
+                      "marca": "iguais"
+                    },
+                    {
+                      "lacuna": 1,
+                      "marca": "iguais"
+                    },
+                    {
+                      "lacuna": 2,
+                      "valor": 2,
+                      "marca": "pedaco"
+                    },
+                    {
+                      "lacuna": 2,
+                      "valor": 3,
+                      "marca": "iguais"
+                    }
+                  ],
+                  "explanation": "Isso! O maior é 5: 5 + 2 = 7 e 5 − 2 = 3.",
+                  "previsao": 0,
+                  "revisao": {
+                    "errada": 1,
+                    "falasLinhas": [
+                      "Esta está certa: a diferença 3 é o pedaço a mais do maior.",
+                      "",
+                      "Esta só repete o erro de antes. Procure onde ele começou.",
+                      "A resposta vem do erro de antes. Procure onde ele começou."
+                    ],
+                    "certo": 2,
+                    "falas": [
+                      "Tirar o pedaço é menos, não mais: 7 − 3.",
+                      "7 é a soma dos dois juntos, não um número só.",
+                      "Isso! O maior é 5: 5 + 2 = 7 e 5 − 2 = 3."
+                    ]
+                  }
+                }
+              }
+            },
+            {
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "No vídeo: tire a diferença, reparta e devolva o pedaço ao maior.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Agora somam 8 e a diferença é 0. Comece tirando a diferença.",
+                "hints": ["Sem diferença, as duas barras são iguais: reparta a soma."],
+                "config": {
+                  "mechanic": "aula_inv_barras",
+                  "momento": 2,
+                  "soma": 8,
+                  "diferenca": 0,
+                  "plano": ["Tirar a diferença", "Achar o maior"],
+                  "tema": "#7036a7",
+                  "previsao": {
+                    "pergunta": "Diferença 0: os dois números são iguais?",
+                    "opcoes": ["Iguais", "Diferentes"]
+                  },
+                  "revisao": {
+                    "titulo": "Outra solução, para soma 8 e diferença 0",
+                    "linhas": [
+                      "Os dois somam 8 e a diferença é 0.",
+                      "Testo 8 e 0: 8 + 0 = 8.",
+                      "A soma confere, então o maior é 8."
+                    ],
+                    "pergunta": "O que está errado na linha 3?",
+                    "itens": [
+                      "O maior é sempre a metade da soma: 4.",
+                      "Falta a diferença: 8 − 0 = 8, e não 0. Com diferença 0 são iguais: 4 e 4.",
+                      "Devia testar 7 e 1: 7 + 1 = 8."
+                    ]
+                  }
+                },
+                "solution": {
+                  "mechanic": "aula_inv_barras",
+                  "maior": 4,
+                  "registro": [
+                    {
+                      "certo": 4,
+                      "erros": [
+                        {
+                          "valor": 8,
+                          "fala": "8 é a soma dos dois."
+                        },
+                        {
+                          "valor": 0,
+                          "fala": "0 é a diferença."
+                        }
+                      ],
+                      "outro": "Reparta a soma entre as duas barras iguais."
+                    }
+                  ],
+                  "realce": [
+                    {
+                      "lacuna": 0,
+                      "marca": "iguais"
+                    }
+                  ],
+                  "explanation": "O maior é 4: com diferença 0, os dois são iguais.",
+                  "previsao": 0,
+                  "revisao": {
+                    "errada": 2,
+                    "falasLinhas": [
+                      "Esta está certa: são as duas condições.",
+                      "Esta está certa: 8 + 0 dá 8 mesmo. Confira a próxima.",
+                      ""
+                    ],
+                    "certo": 1,
+                    "falas": [
+                      "Só com diferença 0. Com soma 7 e diferença 3, deu 5.",
+                      "O maior é 4: com diferença 0, os dois são iguais.",
+                      "7 − 1 = 6, não 0. Teste as duas condições."
+                    ]
+                  }
+                }
+              }
+            }
+          ]
+        }
+      }
     },
     {
-      "key": "verificacao",
-      "content": {
-        "kind": "quiz",
-        "passingScore": 100,
-        "questions": [
-          {
-            "id": "q1",
-            "prompt": "Dois números somam 8; a diferença entre o maior e o menor é 0. Qual é o maior?",
-            "choices": [
-              {
-                "id": "a",
-                "label": "8.0"
-              },
-              {
-                "id": "b",
-                "label": "4.0"
-              },
-              {
-                "id": "c",
-                "label": "5.0"
-              },
-              {
-                "id": "d",
-                "label": "6.0"
-              },
-              {
-                "id": "e",
-                "label": "7.0"
-              }
-            ],
-            "correctChoiceIds": ["b"],
-            "explanation": "Somando as equações, duas vezes o maior é 8; maior=4."
-          }
-        ]
-      }
+      "key": "video-9-conferir",
+      "plannedVideo": "Título: Uma escolha sua\n\nFala integral e direção visual no roteiro 09-equacoes.roteiro.md, Parte 7."
     }
   ],
   "sections": [
@@ -156,6 +342,20 @@
       }
     },
     {
+      "key": "faca-voce",
+      "title": "Faça você",
+      "objective": "Explicar e aplicar transformar relações em equações, conferindo condições e resultado.",
+      "intent": "application",
+      "blockKeys": ["faca-voce"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["faca-voce"]
+      }
+    },
+    {
       "key": "conferir",
       "title": "Uma escolha sua",
       "objective": "Explicar e aplicar transformar relações em equações, conferindo condições e resultado.",
@@ -168,20 +368,7 @@
         "version": 1,
         "blockIds": ["video-9-conferir"]
       }
-    },
-    {
-      "key": "revisao",
-      "title": "Uma resposta para conferir",
-      "objective": "Aplicar a ideia num caso novo.",
-      "intent": "explanation",
-      "blockKeys": ["verificacao"],
-      "workspaceKey": null,
-      "externalTool": null,
-      "pendingMedia": [],
-      "completion": {
-        "version": 1,
-        "blockIds": []
-      }
     }
-  ]
+  ],
+  "retireBlockKeys": ["verificacao"]
 }

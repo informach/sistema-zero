@@ -107,6 +107,7 @@ type Repository = Pick<
   | 'workStartEvidence'
   | 'findAttempt'
   | 'findOpenSolo'
+  | 'libraryProgress'
   | 'listAttempts'
   | 'openForLearner'
   | 'insertAttempt'
@@ -397,6 +398,14 @@ export class ActivityAttemptService {
     return page
   }
 
+  async libraryProgress(input: ActivityLearnerInput, libraryId: string) {
+    const learner = await this.learner(input)
+    await this.allowed(learner, libraryId, 'read', null)
+    const cards = await this.deps.repository.libraryProgress(learner.profileId, libraryId)
+    learner.assertCurrent()
+    return cards
+  }
+
   async list(
     input: ActivityLearnerInput,
     activityId?: string,
@@ -462,6 +471,28 @@ export class ActivityAttemptService {
         content,
         steps: attempt.policy.steps.map(({ stepId, stage }) => ({ stepId, stage })),
       },
+    }
+  }
+
+  /**
+   * A tentativa para o plano da prova do Arquiteto: só a dona (outra criança recebe 404), com a
+   * licença atual, e se a atividade é uma prova.
+   */
+  async readForAssessmentPlan(
+    input: ActivityLearnerInput,
+    attemptId: string,
+  ): Promise<{
+    learner: ActivityLearner
+    attemptId: string
+    profileId: string
+    assessment: boolean
+  }> {
+    const { learner, attempt } = await this.authorizedAttempt(input, attemptId)
+    return {
+      learner,
+      attemptId: attempt.id,
+      profileId: attempt.profileId,
+      assessment: attempt.policy.interactionMode === 'assessment',
     }
   }
 

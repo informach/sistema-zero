@@ -14,6 +14,9 @@ export interface ActivityAssessmentStepTemplate {
   readonly choices: readonly { readonly id: string; readonly label: string }[] | null
   readonly answerId: string | null
   readonly feedbackByChoiceId: Readonly<Record<string, string>> | null
+  /** O tipo do engano de cada errada e os erros típicos da numérica (Arquiteto). */
+  readonly errorKindByChoiceId?: Readonly<Record<string, string>> | null
+  readonly misreads?: readonly { readonly feedback: string; readonly kind?: string | null }[] | null
 }
 
 /** A última resposta (salva ou enviada) da etapa, de `participation_evidence`. */
@@ -31,6 +34,8 @@ export interface ActivityAssessmentLatestResponse {
   /** O "conferi" e o relógio à vista (Inventor). */
   readonly checked?: boolean | null
   readonly clockShown?: boolean | null
+  /** A nota que a criança se deu no item c (Arquiteto). */
+  readonly selfGrade?: number | null
   readonly blank?: boolean | null
   /** Questão de número: o que foi digitado e a devolutiva do sistema. */
   readonly numericAnswer?: string | null
@@ -69,6 +74,7 @@ export function assessmentStepFacts(
             flagged: response.flagged ?? null,
             checked: response.checked ?? null,
             clockShown: response.clockShown ?? null,
+            selfGrade: response.selfGrade ?? null,
             blank: response.blank ?? null,
           }
         : null,

@@ -397,6 +397,7 @@ export function TelaPlanoDoInventor({
   onEntregar,
   onEntregarAssim,
   onVoltar,
+  onSegundaVolta,
 }: Readonly<{
   retrato: boolean
   estados: readonly EstadoDaUnidade[]
@@ -408,6 +409,8 @@ export function TelaPlanoDoInventor({
   onEntregar: () => void
   onEntregarAssim: () => void
   onVoltar: () => void
+  /** Arquiteto: "Começar a segunda volta" ao lado de entregar (só com pendentes). */
+  onSegundaVolta?: () => void
 }>) {
   return (
     <div className="flex flex-1 flex-col" style={{ gap: retrato ? 10 : 14 }}>
@@ -492,7 +495,18 @@ export function TelaPlanoDoInventor({
           </div>
         </div>
       ) : (
-        <div className="flex">
+        <div className="flex flex-wrap" style={{ gap: 10 }}>
+          {onSegundaVolta ? (
+            <BotaoC
+              onClick={onSegundaVolta}
+              disabled={entrega.enviando}
+              altura={60}
+              fonte={retrato ? 18 : 20}
+              largura={retrato ? '100%' : undefined}
+            >
+              Começar a segunda volta
+            </BotaoC>
+          ) : null}
           <BotaoC
             tipo="verde"
             onClick={onEntregar}
@@ -652,7 +666,7 @@ export function TelaResultadoDoInventor({
 
 export type TreinoDaCorrecao = Readonly<{ rotulo: string; href: string }>
 
-function BotaoDoTreino({
+export function BotaoDoTreino({
   treino,
   retrato,
   onTreinar,
@@ -679,7 +693,7 @@ function BotaoDoTreino({
   )
 }
 
-function Linha({
+export function Linha({
   rotulo,
   cor,
   fonte,
@@ -821,7 +835,7 @@ export type ItemCorrigido = Readonly<{
 }>
 
 /** O que a criança explicou no item c: o texto, o desenho guardado e a fala (pelos links). */
-function SuaExplicacao({
+export function SuaExplicacao({
   stepId,
   explicacao,
   midia,

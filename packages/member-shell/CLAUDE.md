@@ -125,6 +125,49 @@ Até 16/12 o rascunho `lesson-molda` declarava sempre 2 e recusava baixar qualqu
   `school-lesson-creations-bff`, `native-numbered-creation-files` e o fixture
   `current-owned-lesson-creations`.
 
+## A casca do Arquiteto no player de prova (18/12/2026)
+
+- `SimuladoDoExplorador({faixa: 'arquiteto', gravarFala?, midia?, plano?})` e
+  `AberturaDoSimulado({faixa: 'arquiteto'})` abrem `simulado-do-arquiteto.tsx` (`PlayerDoArquiteto`,
+  `AberturaDoArquiteto`), fiel ao canvas do Arquiteto (`gen-arq/sim.py` e `discursiva.py`):
+  `telas-arquiteto.tsx` (abertura "Meu plano", questão com o traço de riscar e os chips "Conferi
+  por", pausa, "Primeira volta feita", resultado, correções, item c em partes) e
+  `modelo-arquiteto-telas.tsx` (puro: textos, aviso de entrega, pausa, os quatro cartões, critérios
+  e nota sugerida 0/2/6/10). Barra, plano ao lado, plano em tela cheia (`onSegundaVolta`), questão
+  de número e questão em itens são os do Inventor/Construtor (props opcionais `faixa` na barra e
+  `legendaConferi` no plano). `lerSimulado` aceita a explicada e as cinco alternativas também no
+  `arquiteto`; `aulaDaHabilidade` lê `arquiteto-aula-NN`.
+- **Plano** (`plano-do-simulado.tsx`, `planoDoSimulado({base, attemptId})`: `GET|PUT
+  <base>/tentativas/<id>/plano`): lido uma vez; mudar estratégia, meta ou "Mostrar o processo ao
+  adulto" grava só o campo mudado. Falha: estratégia/meta ficam só na tela; `shareProcess` volta e
+  mostra "Não deu para guardar agora. Tente de novo.". Sem a prop, o plano fica só na tela e a
+  chave do resultado some. A tentativa nova SEMPRE abre na abertura (o player passa
+  `pularAbertura: false`; a ficha só mostra os cartões, sem as escolhas).
+- `useSimulado` ganhou (só o Arquiteto liga): `comMetodo` (o "conferi" é o método:
+  `checkMethod` + `checked: true`; "Vou verificar" e mudar a resposta tiram o método), `comRiscar`
+  (`struck` com a lista inteira, só nas de escolha; a riscada nunca some) e `duasVoltas` (getter da
+  estratégia: no fim da 1ª volta com pendentes = sem resposta ou para verificar, a tela `volta`; a
+  2ª volta passa só pelas pendentes, na ordem). A volta e o tempo de cada trecho no fim da 1ª
+  volta (`tempoDosTrechos`, ms) ficam no `localStorage`; sem eles, o resultado soma o
+  `activeSeconds` de cada questão do trecho e não mostra a linha da segunda volta.
+  ⚠️ O servidor guarda o método mais novo e não o apaga: o player só lê o método com
+  `checked === true` (`metodosGuardados`) e não reenvia por causa dele.
+- Item c: as três partes (`Explicacao.partes`; o `texto` e a `answer` são a junção,
+  `justificationPartsAnswer`) com `limiteDaParte` para a junção caber no `maxLength`; "Revisar com
+  os critérios" (os critérios marcados ficam só no aparelho) e a nota (`selfGrade`, 10/6/2/0). O
+  branco não leva parte nem nota.
+- Correção: `corrigir` traz `porqueDe`/`tipoDe` (o `feedbackByChoiceId`/`errorKindByChoiceId` do
+  review), `tipoDaSua` (na de número, o `misread` pelo valor ou pelo porquê), `outroCaminho`
+  (sem ele, o "Em símbolos" da explicação), `eSe` e `comparacao`. Aviso de entrega: com questão de
+  ESCOLHA faltando, a regra da OBMEP ou a do Canguru (pelo título, `/canguru/i`: a família das
+  questões não chega ao player).
+- Testes: `tests/arquiteto-simulado.test.ts` (modelo, contas, provas v2 que existirem, wrapper) +
+  `tests/fixtures/arquiteto-simulado-dom.fixture.tsx` (só toques: plano, riscar, método e verificar,
+  pausa e meta, item c em partes com nota, duas voltas pela tela e pelo plano, entrega na OBMEP e
+  no Canguru, os quatro cartões e a chave com a rede caída, correção, reabrir, celular) sobre
+  `simuladoDoArquitetoDeTeste({titulo?})` (a prova pequena do Inventor na faixa Arquiteto, com
+  tipos de engano, outro caminho, E se e comparação).
+
 ## A casca do Inventor no player de prova (18/12/2026)
 
 - `SimuladoDoExplorador({faixa: 'inventor', gravarFala?, midia?})` e `AberturaDoSimulado({faixa:

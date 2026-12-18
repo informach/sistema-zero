@@ -7,6 +7,7 @@ import {
   type ActivityCatalogueQuery,
   GuardianActivityCataloguePageSchema,
 } from '@sistemazero/core/activity-attempts'
+import { FAISCA_TRAILS } from '@sistemazero/core/activity-games/trilhas'
 import { ActivitySuggestedAgesSchema } from '@sistemazero/core/activity-library'
 import { AgeBandSchema } from '@sistemazero/core/age-bands'
 import { ValidationError } from '@sistemazero/core/errors'
@@ -51,6 +52,37 @@ const homeVariant = sql`exists(select 1 from jsonb_array_elements(r.content->'va
  */
 export const ACTIVITY_REVISION_ACTIVE = sql`r.id=a.current_revision_id and w.revision_id is null and ${homeVariant}`
 const active = ACTIVITY_REVISION_ACTIVE
+
+/**
+ * A importação do Explorador preserva as revisões anteriores e suas tentativas.
+ * Assim que todas as paradas estiverem publicadas uma vez cada, a biblioteca
+ * inteira mostra somente a nova composição. Vale antes de paginar e também em
+ * Aprender. Uma atividade avulsa continua acessível pelo próprio id.
+ */
+const expedicoes = FAISCA_TRAILS.filter(
+  ({ perfil, level }) => perfil === 'explorador' && !level.startsWith('financas'),
+)
+export const LIBRARY_COMPOSITION = sql`case l.slug
+  ${sql.join(
+    expedicoes.map(({ level, stops }) => {
+      const slug = `matematica-explorador-${level}`
+      const titles = sql.join(
+        stops.map(({ title }) => sql`${title}`),
+        sql`, `,
+      )
+      return sql`when ${slug} then (
+      r.title in (${titles}) or not exists (
+        select 1 from members.activity_libraries edition
+        join members.activities a on a.library_id=edition.id
+        join members.activity_revisions r on r.id=a.current_revision_id
+        left join members.activity_revision_withdrawals w on w.revision_id=r.id
+        where edition.slug=${slug} and ${active} and r.title in (${titles})
+        having count(*)=${stops.length} and count(distinct r.title)=${stops.length}
+      ))`
+    }),
+    sql` `,
+  )}
+  else true end`
 
 function after(
   query: ActivityCatalogueQuery,
@@ -218,7 +250,7 @@ export class DrizzleActivityCatalogueReader implements ActivityCatalogueReader {
         from members.activities a join members.activity_libraries l on l.id=a.library_id
         join members.activity_revisions r on r.id=a.current_revision_id
         left join members.activity_revision_withdrawals w on w.revision_id=r.id
-        where l.id=${libraryId}::uuid and l.state='published' and ${active} and ${byBand} and ${lower(cursor, sql`a`)}
+        where l.id=${libraryId}::uuid and l.state='published' and ${active} and ${LIBRARY_COMPOSITION} and ${byBand} and ${lower(cursor, sql`a`)}
         order by a.created_at,a.id limit ${query.limit + 1}`)
       const items = Array.from(rows).slice(0, query.limit),
         last = items.at(-1),

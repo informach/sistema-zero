@@ -98,4 +98,6 @@ export function assertActivityInteractionPayloadSize(payload: ActivityInteractio
     )
 }
 
-export const ACTIVITY_INTERACTION_EVALUATOR_RELEASE = 'activity-interactions-v12'
+/** v13 (18/12/2026, Simulado do Arquiteto): o item c em três partes com a nota que a criança se
+ * dá, e o método de conferir e as riscadas no apoio da resposta. */
+export const ACTIVITY_INTERACTION_EVALUATOR_RELEASE = 'activity-interactions-v13'

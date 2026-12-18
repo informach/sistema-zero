@@ -1,5 +1,25 @@
 # CLAUDE.md — @sistemazero/community-kids
 
+## O Simulado do Arquiteto no Kids (18/12/2026)
+
+- `components/kids/arquiteto/simulado.ts`: `ehSimuladoDoArquiteto(content)` = faixa `arquiteto`,
+  modo `assessment` e `lerSimulado` não nulo. Ramos logo depois dos do Inventor, nas mesmas
+  condições: `SimuladoDoArquitetoNaTentativa` e `SimuladoDoArquitetoNaFicha`
+  (`arquiteto/simulado-tela.tsx`, tela cheia como a do Inventor), com `viewerId`/`gravarFala` como
+  o Inventor e o plano por `planoDoSimulado({base: '/api/bibliotecas', attemptId})` (a rota
+  `tentativas/[attemptId]/plano`). Mesmo com `?rodada=1`, a tentativa nova abre no "Meu plano".
+- `lib/simulado-treino.ts`: `jogosDoArquitetoBasico()` pelo catálogo leve
+  `construtor/matematica/catalogo-arquiteto.ts` (ids e títulos de `arquiteto-basico.json`, o
+  reconhecimento do nível `arquiteto-basico`) devolve `jogo → /bibliotecas/<biblioteca>?jogo=NN`.
+  `mapa.tsx` manda `jogo` também no `arquiteto-basico`, e
+  `public/mat-construtor/arquiteto-basico/jogos.js` chama `resumeGame(jogo - 1)` depois do `menu()`.
+- Prévia: `/?simulado=arquiteto/exemplo` e `arquiteto/exemplo-canguru` (a prova pequena dos testes;
+  `arquiteto/obmep-2-fase-1` etc. quando o `.v2.json` existir); o plano fica na memória da página.
+- Testes: `tests/arquiteto-simulado.test.ts` (detector, catálogo, Treinar, `jogos.js`) e
+  `tests/simulado-arquiteto-tela.test.tsx` + `fixtures/simulado-arquiteto.fixture.tsx` (plano pela
+  rota, método e riscada guardados, Falar com e sem a permissão, resultado com a chave, Treinar no
+  mapa, ficha; processo isolado).
+
 ## O Simulado do Inventor no Kids (18/12/2026)
 
 - `components/kids/inventor/simulado.ts`: `ehSimuladoDoInventor(content)` = faixa `inventor`, modo

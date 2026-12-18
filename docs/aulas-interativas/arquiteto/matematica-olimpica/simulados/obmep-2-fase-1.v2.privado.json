@@ -1,0 +1,190 @@
+{
+  "id": "obmep-2-fase-1",
+  "titulo": "OBMEP 2 · 1ª fase",
+  "band": "arquiteto",
+  "versao": 2,
+  "questoes": 20,
+  "pausas": [5, 10, 15],
+  "items": [
+    {
+      "numero": 1,
+      "tema": "Porcentagens sucessivas",
+      "aula": 11,
+      "jogo": 7,
+      "prompt": "Uma bicicleta custava 500 reais. O preço subiu 20% e, depois, baixou 20%. Quanto ela custa agora?",
+      "correctChoice": "A",
+      "answer": "480 reais"
+    },
+    {
+      "numero": 2,
+      "tema": "Razão numa mistura",
+      "aula": 12,
+      "jogo": 8,
+      "prompt": "Um suco leva 2 partes de concentrado para 5 de água. Para fazer 21 litros de suco, quantos litros de concentrado são precisos?",
+      "correctChoice": "C",
+      "answer": "6"
+    },
+    {
+      "numero": 3,
+      "tema": "Idades numa equação",
+      "aula": 9,
+      "jogo": 11,
+      "prompt": "Hoje a mãe de Rui tem o triplo da idade dele. Daqui a 12 anos, ela terá o dobro da idade dele. Quantos anos Rui tem hoje?",
+      "correctChoice": "B",
+      "answer": "12"
+    },
+    {
+      "numero": 4,
+      "tema": "O último algarismo de uma potência",
+      "aula": 23,
+      "jogo": 15,
+      "prompt": "Qual é o algarismo das unidades de 7 elevado a 2026?",
+      "correctChoice": "D",
+      "answer": "9"
+    },
+    {
+      "numero": 5,
+      "tema": "Distância no plano",
+      "aula": 16,
+      "jogo": 22,
+      "prompt": "Num mapa quadriculado, a escola está no ponto (1, 2) e a praça no ponto (7, 10). Qual é a distância em linha reta entre elas?",
+      "correctChoice": "E",
+      "answer": "10"
+    },
+    {
+      "numero": 6,
+      "tema": "Semelhança com sombras",
+      "aula": 15,
+      "jogo": 10,
+      "prompt": "Na mesma hora, um poste de 6 m faz uma sombra de 4 m, e um prédio faz uma sombra de 18 m. Qual é a altura do prédio?",
+      "correctChoice": "D",
+      "answer": "27 m"
+    },
+    {
+      "numero": 7,
+      "tema": "Ângulos de um polígono regular",
+      "aula": 31,
+      "jogo": 23,
+      "prompt": "Cada ângulo interno de um polígono regular mede 140°. Quantos lados ele tem?",
+      "correctChoice": "A",
+      "answer": "9"
+    },
+    {
+      "numero": 8,
+      "tema": "Média e o valor que saiu",
+      "aula": 25,
+      "jogo": 20,
+      "prompt": "A média de cinco números é 8. Tirando um deles, a média dos quatro que sobram é 7. Que número foi tirado?",
+      "correctChoice": "E",
+      "answer": "12"
+    },
+    {
+      "numero": 9,
+      "tema": "Contar com restrição",
+      "aula": 4,
+      "jogo": 18,
+      "prompt": "Com os algarismos 0, 1, 2, 3 e 4, sem repetir, quantos números pares de três algarismos dá para formar?",
+      "correctChoice": "B",
+      "answer": "30"
+    },
+    {
+      "numero": 10,
+      "tema": "Chance sem devolver",
+      "aula": 20,
+      "jogo": 20,
+      "prompt": "Numa caixa há 3 bolas vermelhas e 2 azuis. Sem olhar, tiram-se 2 bolas, uma depois da outra, sem devolver. Qual é a chance de as duas serem vermelhas?",
+      "correctChoice": "C",
+      "answer": "3/10"
+    },
+    {
+      "numero": 11,
+      "tema": "Duas condições ao mesmo tempo",
+      "aula": 28,
+      "jogo": 12,
+      "prompt": "Num estacionamento há só carros e motos: 30 veículos e 100 rodas ao todo. Quantas motos há?",
+      "correctChoice": "C",
+      "answer": "10"
+    },
+    {
+      "numero": 12,
+      "tema": "Área por recorte",
+      "aula": 17,
+      "jogo": 24,
+      "prompt": "Num quadrado de lado 8 cm, ligam-se os pontos médios dos lados vizinhos, formando outro quadrado. Qual é a área do quadrado de dentro?",
+      "correctChoice": "E",
+      "answer": "32 cm²"
+    },
+    {
+      "numero": 13,
+      "tema": "Garantir no pior caso",
+      "aula": 5,
+      "jogo": 17,
+      "prompt": "Numa gaveta há 10 meias pretas, 8 brancas e 6 azuis. No escuro, quantas meias é preciso tirar para garantir um par de cada cor?",
+      "correctChoice": "A",
+      "answer": "20"
+    },
+    {
+      "numero": 14,
+      "tema": "Restos que combinam",
+      "aula": 7,
+      "jogo": 5,
+      "prompt": "Qual é o menor número que deixa resto 1 quando dividido por 2, 3, 4, 5 ou 6 e que é múltiplo de 7?",
+      "correctChoice": "D",
+      "answer": "301"
+    },
+    {
+      "numero": 15,
+      "tema": "O que não muda",
+      "aula": 22,
+      "jogo": 16,
+      "prompt": "No quadro estão os números de 1 a 10. Em cada passo, apagam-se dois e escreve-se a diferença deles. No fim sobra um número. Qual pode ser?",
+      "correctChoice": "B",
+      "answer": "3"
+    },
+    {
+      "numero": 16,
+      "tema": "A regra de uma sequência",
+      "aula": 13,
+      "jogo": 14,
+      "prompt": "A sequência 2, 5, 10, 17, 26, … continua do mesmo jeito. Qual é o 20º termo?",
+      "correctChoice": "D",
+      "answer": "401"
+    },
+    {
+      "numero": 17,
+      "tema": "Dedução em cadeia",
+      "aula": 21,
+      "jogo": 16,
+      "prompt": "Numa ilha, cada pessoa sempre diz a verdade ou sempre mente. Ana diz: “Bruno mente”. Bruno: “Caio mente”. Caio: “Ana e Bruno mentem”. Quem mente?",
+      "correctChoice": "C",
+      "answer": "Ana e Caio"
+    },
+    {
+      "numero": 18,
+      "tema": "Cubo pintado",
+      "aula": 18,
+      "jogo": 25,
+      "prompt": "Um cubo de madeira de aresta 4 cm é pintado por fora e cortado em 64 cubinhos de 1 cm. Quantos cubinhos têm exatamente duas faces pintadas?",
+      "correctChoice": "E",
+      "answer": "24"
+    },
+    {
+      "numero": 19,
+      "tema": "Contar organizando",
+      "aula": 24,
+      "jogo": 18,
+      "prompt": "Quantos números inteiros de 1 a 999 têm a soma dos algarismos igual a 10?",
+      "correctChoice": "A",
+      "answer": "63"
+    },
+    {
+      "numero": 20,
+      "tema": "Procurar o maior",
+      "aula": 35,
+      "jogo": 14,
+      "prompt": "Para inteiros positivos x e y com x + 2y = 20, qual é o maior valor possível do produto x · y?",
+      "correctChoice": "B",
+      "answer": "50"
+    }
+  ]
+}

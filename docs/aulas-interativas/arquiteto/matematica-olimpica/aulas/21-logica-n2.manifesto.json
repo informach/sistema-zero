@@ -29,6 +29,181 @@
       "plannedVideo": "Título: Lógica para argumentar\n\nFala integral e direção visual no roteiro 21-logica-n2.roteiro.md, Parte 6."
     },
     {
+      "key": "faca-voce",
+      "content": {
+        "kind": "interactive",
+        "title": "Faça você",
+        "instructions": "Agora é a sua vez: faça como no vídeo e depois um caso novo.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "No vídeo: todos os triangulares são listrados. Um cartão é triangular: ele é listrado.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Comece pelo plano: toque na placa e leia a regra.",
+                "hints": [
+                  "Leia a regra: ela fala de todo triângulo.",
+                  "O cartão é um triângulo. O que a regra diz dele?"
+                ],
+                "config": {
+                  "mechanic": "aula_con_pistas",
+                  "momento": 1,
+                  "regra": {
+                    "forma": "triangulo",
+                    "pintura": "listrado"
+                  },
+                  "cartao": "triangulo",
+                  "plano": ["Ler a regra", "Olhar o cartão", "Concluir"],
+                  "tema": "#0b6e8a",
+                  "previsao": {
+                    "pergunta": "A regra fala de todo triângulo. Ela diz algo dos quadrados?",
+                    "opcoes": ["Diz", "Não diz"]
+                  },
+                  "revisao": {
+                    "titulo": "A solução de um colega: o cartão virado",
+                    "linhas": [
+                      "Regra: todos os triangulares são listrados.",
+                      "O cartão virado é triangular.",
+                      "Mas a regra pode valer só para a maioria.",
+                      "Resposta: não dá para saber se é listrado."
+                    ],
+                    "pergunta": "Como fica a linha 3 certa?",
+                    "itens": [
+                      "A regra só vale para os cartões que dá para ver.",
+                      "A regra vale para todo triângulo: este também é listrado.",
+                      "Só vendo as listras dá para ter certeza."
+                    ]
+                  }
+                },
+                "solution": {
+                  "mechanic": "aula_con_pistas",
+                  "falas": [
+                    "Comece pelo plano: toque na placa e leia a regra.",
+                    "A regra: todo triângulo é listrado. Agora toque no cartão.",
+                    "O cartão é um triângulo. Como ele é por dentro?",
+                    "Isso! Agora complete o registro: leve o desenho certo para a lacuna."
+                  ],
+                  "conclusao": {
+                    "certa": "listrado",
+                    "erros": [
+                      {
+                        "valor": "liso",
+                        "fala": "Liso não pode: a regra vale para todo triângulo."
+                      },
+                      {
+                        "valor": "nao",
+                        "fala": "Dá para saber, sim. A regra garante: todo triângulo é listrado."
+                      }
+                    ]
+                  },
+                  "desenho": {
+                    "certa": "listrado",
+                    "erros": [
+                      {
+                        "valor": "liso",
+                        "fala": "Liso não pode: o cartão é triângulo, e todo triângulo é listrado."
+                      }
+                    ]
+                  },
+                  "explanation": "Isso! A regra vale para todo triângulo: esse cartão é listrado.",
+                  "previsao": 1,
+                  "revisao": {
+                    "errada": 2,
+                    "falasLinhas": [
+                      "Esta está certa: é a regra, como está escrita.",
+                      "Esta está certa: o contorno é de triângulo.",
+                      "",
+                      "A resposta vem do erro de antes. Procure onde ele começou."
+                    ],
+                    "certo": 1,
+                    "falas": [
+                      "A regra vale para todo triângulo, virado ou não.",
+                      "Isso! A regra vale para todo triângulo: esse cartão é listrado.",
+                      "O cartão estava virado: quem garante é a regra."
+                    ]
+                  }
+                }
+              }
+            },
+            {
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "No vídeo: confira cada pista sem trocar possível por necessário.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Um cartão é listrado. Precisa ser triângulo? Monte cartões e teste a regra.",
+                "hints": [
+                  "Monte cartões listrados de várias formas e veja a tabela.",
+                  "Procure um cartão listrado que respeite a regra sem ser triângulo."
+                ],
+                "config": {
+                  "mechanic": "aula_con_pistas",
+                  "momento": 2,
+                  "regra": {
+                    "forma": "triangulo",
+                    "pintura": "listrado"
+                  },
+                  "respostaPorRazao": true,
+                  "plano": ["Montar cartões", "Conferir a regra", "Revisar"],
+                  "tema": "#0b6e8a",
+                  "previsao": {
+                    "pergunta": "Um cartão listrado precisa ser triângulo?",
+                    "opcoes": ["Precisa", "Não precisa"]
+                  },
+                  "revisao": {
+                    "titulo": "Outra solução, para o cartão listrado",
+                    "linhas": [
+                      "Regra: todos os triangulares são listrados.",
+                      "Então todos os listrados são triangulares.",
+                      "O cartão é listrado, logo é triangular.",
+                      "Resposta: precisa ser triangular."
+                    ],
+                    "pergunta": "O que está errado na linha 2?",
+                    "itens": [
+                      "Nada: testei 3 cartões listrados e todos eram triângulos.",
+                      "Deveria ser: nenhum listrado é triangular.",
+                      "A regra não vira ao contrário: um quadrado listrado a respeita."
+                    ]
+                  }
+                },
+                "solution": {
+                  "mechanic": "aula_con_pistas",
+                  "falas": [
+                    "Um cartão é listrado. Precisa ser triângulo? Monte cartões e teste a regra."
+                  ],
+                  "dica": "Teste outras formas listradas.",
+                  "explanation": "Não precisa! Um listrado pode ser de outra forma e respeitar a regra.",
+                  "previsao": 1,
+                  "revisao": {
+                    "errada": 1,
+                    "falasLinhas": [
+                      "Esta está certa: é a regra, como está escrita.",
+                      "",
+                      "Esta só repete o erro de antes. Procure onde ele começou.",
+                      "A resposta vem do erro de antes. Procure onde ele começou."
+                    ],
+                    "certo": 2,
+                    "falas": [
+                      "Testes não bastam. Um contraexemplo basta: veja a sua tabela.",
+                      "Também não: os triângulos são listrados. Isso troca um erro por outro.",
+                      "Não precisa! Um listrado pode ser de outra forma e respeitar a regra."
+                    ]
+                  }
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
       "key": "video-21-conferir",
       "plannedVideo": "Título: Uma escolha sua\n\nFala integral e direção visual no roteiro 21-logica-n2.roteiro.md, Parte 7."
     }
@@ -116,6 +291,20 @@
       "completion": {
         "version": 1,
         "blockIds": ["video-21-ideia-5"]
+      }
+    },
+    {
+      "key": "faca-voce",
+      "title": "Faça você",
+      "objective": "Explicar e aplicar dedução em cadeia e análise de procedimentos, conferindo condições e resultado.",
+      "intent": "application",
+      "blockKeys": ["faca-voce"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["faca-voce"]
       }
     },
     {

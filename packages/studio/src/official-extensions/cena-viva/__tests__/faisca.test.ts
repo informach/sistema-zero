@@ -151,6 +151,32 @@ describe('palavras ao lado das figuras (faixa Explorador)', () => {
     workspace.dispose()
   })
 
+  test('ao reabrir, as palavras acompanham os valores salvos nas pílulas de Jeito', async () => {
+    const novo = () => Object.assign(new Blockly.Workspace(), { __szCenaPills: true })
+    const original = novo()
+    const copia = novo()
+    try {
+      const escolhas = [
+        ['sz_cv_mostrar', 'MODO', 'sumir', 'Sumir'],
+        ['sz_cv_tamanho', 'TAM', 'diminuir', 'Diminuir'],
+        ['sz_cv_luz', 'LUZ', 'apagar', 'Apagar'],
+      ] as const
+      for (const [tipo, campo, valor] of escolhas)
+        original.newBlock(tipo).setFieldValue(valor, campo)
+      Blockly.serialization.workspaces.load(Blockly.serialization.workspaces.save(original), copia)
+      await new Promise((resolve) => setTimeout(resolve, 20))
+      for (const [tipo, campo, valor, palavra] of escolhas) {
+        const [bloco] = copia.getBlocksByType(tipo, false)
+        if (!bloco) throw new Error(tipo)
+        expect(bloco.getFieldValue(campo)).toBe(valor)
+        expect(labels(bloco)).toEqual([palavra])
+      }
+    } finally {
+      original.dispose()
+      copia.dispose()
+    }
+  })
+
   test('com a opção, a palavra aparece e acompanha a escolha', async () => {
     const workspace = new Blockly.Workspace() as Blockly.Workspace & { __szBlockWords?: boolean }
     workspace.__szBlockWords = true

@@ -2,18 +2,26 @@
 import type { ActivityPlayerView } from '@sistemazero/core/activity-attempts'
 import {
   ACTIVITY_ACTIVE_SECONDS_MAX,
+  ACTIVITY_CHECK_METHODS,
   ACTIVITY_READ_ALOUD_MAX,
+  type ActivityAlternatePath,
+  type ActivityCheckMethod,
   type ActivityChoiceVisual,
+  type ActivityComparison,
+  type ActivityErrorKind,
   type ActivityInteractionFigure,
   type ActivityInteractionState,
+  type ActivityVariation,
   type ExamDrawingRef,
   type ExamVoiceRef,
+  type JustificationParts,
+  justificationPartsAnswer,
 } from '@sistemazero/core/activity-interactions'
 import { assessmentSections } from '@sistemazero/core/activity-learning'
 import type { LearnerActivityContent } from '@sistemazero/core/activity-library'
 
 /**
- * O simulado (Explorador, Construtor e Inventor) lido do conteúdo publicado (sem nada da correção): as
+ * O simulado (Explorador, Construtor, Inventor e Arquiteto) lido do conteúdo publicado (sem nada da correção): as
  * questões, os trechos e, só com a prova encerrada, a correção de cada questão. Tudo puro, para o
  * player e para os testes.
  */
@@ -30,13 +38,13 @@ export type Alternativa = Readonly<{
   visual?: ActivityChoiceVisual
 }>
 /**
- * A questão de escolha (as alternativas), de número (o teclado da tela, Construtor e Inventor) ou
- * explicada (o item c da 2ª fase do Inventor: escrever, desenhar ou falar).
+ * A questão de escolha (as alternativas), de número (o teclado da tela, do Construtor em diante) ou
+ * explicada (o item c da 2ª fase do Inventor e do Arquiteto: escrever, desenhar ou falar).
  */
 export type TipoDaQuestao = 'escolha' | 'numero' | 'explicacao'
 export type LetraDoItem = 'a' | 'b' | 'c'
 /**
- * Um item da questão em itens da 2ª fase (Inventor): três passos seguidos, a e b de número e c
+ * Um item da questão em itens da 2ª fase (Inventor e Arquiteto): três passos seguidos, a e b de número e c
  * explicado, com o mesmo contexto. O enunciado de cada passo é `"<contexto>\n\n<letra>) <pergunta>"`.
  */
 export type ItemDaQuestao = Readonly<{
@@ -63,7 +71,7 @@ export type Questao = Readonly<{
   tema: string | null
   /** 0, 1, 2… */
   trecho: number
-  /** Só na questão em itens (Inventor): a letra, o contexto e a pergunta do item. */
+  /** Só na questão em itens (Inventor e Arquiteto): a letra, o contexto e a pergunta do item. */
   item?: ItemDaQuestao
   /** Só na explicada: o tamanho máximo do texto. */
   limite?: number
@@ -98,11 +106,16 @@ function temaDo(statement: string | undefined): string | null {
   return tema || null
 }
 
+/** As faixas com a 2ª fase em itens (a questão explicada é o item c). */
+const COM_ITENS = new Set(['inventor', 'arquiteto'])
+/** As faixas cuja questão de escolha tem sempre cinco alternativas e a sexta, em branco. */
+const CINCO_ALTERNATIVAS = new Set(['construtor', 'inventor', 'arquiteto'])
+
 /**
  * As questões, quando TODOS os passos são de escolha ou de número (a prova inteira numa atividade
- * só) ou, no Inventor, também os itens explicados da 2ª fase (cada um o item c de uma questão em
- * itens). Não confere o modo: quem decide se é o simulado (e se a faixa aceita a questão de número)
- * é o detector do app.
+ * só) ou, no Inventor e no Arquiteto, também os itens explicados da 2ª fase (cada um o item c de
+ * uma questão em itens). Não confere o modo: quem decide se é o simulado (e se a faixa aceita a
+ * questão de número) é o detector do app.
  */
 export function lerSimulado(content: LearnerActivityContent): Simulado | null {
   if (!content.steps.length) return null
@@ -136,8 +149,8 @@ export function lerSimulado(content: LearnerActivityContent): Simulado | null {
       continue
     }
     if (interaction.kind === 'justification') {
-      // Só o Inventor tem a questão explicada (o item c da 2ª fase).
-      if (content.ageBand !== 'inventor') return null
+      // Só o Inventor e o Arquiteto têm a questão explicada (o item c da 2ª fase).
+      if (!COM_ITENS.has(content.ageBand ?? '')) return null
       questoes.push({
         ...base,
         tipo: 'explicacao',
@@ -160,13 +173,13 @@ export function lerSimulado(content: LearnerActivityContent): Simulado | null {
     // A entrega de uma questão pulada usa a alternativa reservada. Outras avaliações
     // continuam no player geral, sem prometer cinco opções nem enviar um ID inválido.
     if (
-      (content.ageBand === 'construtor' || content.ageBand === 'inventor') &&
+      CINCO_ALTERNATIVAS.has(content.ageBand ?? '') &&
       (alternativas.length !== 5 || interaction.config.choices.length !== 6)
     )
       return null
     questoes.push({ ...base, tipo: 'escolha', alternativas, unidade: null })
   }
-  const lidas = content.ageBand === 'inventor' ? agruparItens(questoes) : questoes
+  const lidas = COM_ITENS.has(content.ageBand ?? '') ? agruparItens(questoes) : questoes
   if (!lidas) return null
   return {
     titulo: content.variantTitle || content.title,
@@ -178,7 +191,7 @@ export function lerSimulado(content: LearnerActivityContent): Simulado | null {
 
 const ITEM = /^([\s\S]+?)\n\n([abc])\) ([\s\S]+)$/
 /**
- * A questão em itens da 2ª fase (Inventor): cada explicada é o item c de três passos seguidos
+ * A questão em itens da 2ª fase (Inventor e Arquiteto): cada explicada é o item c de três passos seguidos
  * (a e b de número), com o mesmo contexto. Explicada fora desse molde: a prova não abre.
  */
 function agruparItens(questoes: readonly Questao[]): Questao[] | null {
@@ -225,11 +238,31 @@ export const NUMERO_DO_TECLADO = /^\d{1,4}$/
 /** A resposta de uma explicada que tem texto, desenho ou fala (o valor dela em `resp`). */
 export const EXPLICADA = 'explicada'
 
-/** A resposta explicada (Inventor): o texto e, se houver, o desenho e a fala já enviados. */
-export type Explicacao = Readonly<{ texto: string; desenho?: ExamDrawingRef; fala?: ExamVoiceRef }>
+/** As três partes do argumento do item c do Arquiteto (o que vou mostrar, por quê, como conferi). */
+export type PartesDoArgumento = JustificationParts
+export const PARTES_VAZIAS: PartesDoArgumento = { claim: '', reason: '', check: '' }
+/** A nota que a criança se dá no item c do Arquiteto (a régua do adulto: 10, 6, 2 ou 0). */
+export type NotaDoItem = 10 | 6 | 2 | 0
+export const NOTAS_DO_ITEM: readonly NotaDoItem[] = [10, 6, 2, 0]
+
+/**
+ * A resposta explicada (Inventor e Arquiteto): o texto e, se houver, o desenho e a fala já
+ * enviados. No Arquiteto, o texto escrito vem em três partes (`partes`; o `texto` é a junção, a
+ * `answer` que vai ao servidor) e a criança pode se dar uma nota (`nota`).
+ */
+export type Explicacao = Readonly<{
+  texto: string
+  desenho?: ExamDrawingRef
+  fala?: ExamVoiceRef
+  partes?: PartesDoArgumento
+  nota?: NotaDoItem
+}>
 export const EXPLICACAO_VAZIA: Explicacao = { texto: '' }
+/** O texto que vai na `answer`: a junção das partes (Arquiteto) ou o texto. */
+export const textoDaExplicacao = (e: Explicacao) =>
+  e.partes ? justificationPartsAnswer(e.partes) : e.texto
 export const explicacaoFeita = (e: Explicacao | null | undefined) =>
-  !!e && (e.texto.trim() !== '' || !!e.desenho || !!e.fala)
+  !!e && (textoDaExplicacao(e).trim() !== '' || !!e.desenho || !!e.fala)
 
 /**
  * A resposta guardada de cada questão: a escolha (id da alternativa) ou o número digitado. O
@@ -275,6 +308,33 @@ export function conferidasGuardadas(simulado: Simulado, view: ActivityPlayerView
   )
 }
 
+/**
+ * Como a criança disse que conferiu (Arquiteto), pelo apoio do servidor. O método só vale com o
+ * "conferi" ligado: o servidor guarda o método mais novo e não o apaga quando ela tira a marca.
+ */
+export function metodosGuardados(
+  simulado: Simulado,
+  view: ActivityPlayerView,
+): (ActivityCheckMethod | null)[] {
+  return simulado.questoes.map((questao) => {
+    const apoio = view.interactions?.find((item) => item.stepId === questao.stepId)?.support
+    const metodo = apoio?.checkMethod
+    return apoio?.checked === true && metodo && ACTIVITY_CHECK_METHODS.includes(metodo)
+      ? metodo
+      : null
+  })
+}
+
+/** As alternativas riscadas de cada questão de escolha (Arquiteto), pelo apoio do servidor. */
+export function riscadasGuardadas(simulado: Simulado, view: ActivityPlayerView): string[][] {
+  return simulado.questoes.map((questao) => {
+    if (questao.tipo !== 'escolha') return []
+    const riscadas = view.interactions?.find((item) => item.stepId === questao.stepId)?.support
+      ?.struck
+    return (riscadas ?? []).filter((id) => questao.alternativas.some((a) => a.id === id))
+  })
+}
+
 /** As questões que já foram vistas com o relógio à vista (Inventor), pelo apoio do servidor. */
 export function relogioGuardado(simulado: Simulado, view: ActivityPlayerView): boolean[] {
   return simulado.questoes.map(
@@ -297,6 +357,8 @@ export function explicacoesGuardadas(
       texto: state.answer,
       ...(state.drawing ? { desenho: state.drawing } : {}),
       ...(state.voice ? { fala: state.voice } : {}),
+      ...(state.parts ? { partes: state.parts } : {}),
+      ...(state.selfGrade !== undefined ? { nota: state.selfGrade } : {}),
     }
   })
 }
@@ -309,7 +371,8 @@ type EstadoDaProva = Extract<
 /**
  * O estado que vai ao servidor: a escolha, o número ou a explicação. Entregar sem resposta vai em
  * branco (a alternativa `blank`, ou o número e a explicação com `blank: true`); guardar sem
- * resposta vai vazio.
+ * resposta vai vazio. No Arquiteto, a explicação leva as partes (com a `answer` juntada) e a nota
+ * que a criança se deu; o branco não leva nenhuma das duas.
  */
 export function estadoDaResposta(
   questao: Questao,
@@ -317,17 +380,27 @@ export function estadoDaResposta(
   entregar: boolean,
   explicacao?: Explicacao | null,
 ): EstadoDaProva {
-  if (questao.tipo === 'explicacao')
+  if (questao.tipo === 'explicacao') {
+    const doArquiteto = {
+      ...(explicacao?.partes ? { parts: explicacao.partes } : {}),
+      ...(explicacao?.nota !== undefined ? { selfGrade: explicacao.nota } : {}),
+    }
     return explicacaoFeita(explicacao) && explicacao
       ? {
           kind: 'justification',
-          answer: explicacao.texto,
+          answer: textoDaExplicacao(explicacao),
           ...(explicacao.desenho ? { drawing: explicacao.desenho } : {}),
           ...(explicacao.fala ? { voice: explicacao.fala } : {}),
+          ...doArquiteto,
         }
       : entregar
         ? { kind: 'justification', answer: '', blank: true }
-        : { kind: 'justification', answer: explicacao?.texto ?? '' }
+        : {
+            kind: 'justification',
+            answer: explicacao ? textoDaExplicacao(explicacao) : '',
+            ...doArquiteto,
+          }
+  }
   if (questao.tipo === 'numero')
     return valor && valor !== EM_BRANCO
       ? { kind: 'numeric', answer: valor }
@@ -354,7 +427,11 @@ export function mesmoEstado(
       atual.drawing?.key === desejado.drawing?.key &&
       atual.drawing?.bytes === desejado.drawing?.bytes &&
       atual.voice?.key === desejado.voice?.key &&
-      atual.voice?.bytes === desejado.voice?.bytes
+      atual.voice?.bytes === desejado.voice?.bytes &&
+      atual.parts?.claim === desejado.parts?.claim &&
+      atual.parts?.reason === desejado.parts?.reason &&
+      atual.parts?.check === desejado.parts?.check &&
+      atual.selfGrade === desejado.selfGrade
     )
   return false
 }
@@ -374,12 +451,21 @@ export type Correcao = Readonly<{
   comoPensar: string
   /** A aula do curso (o jogo da mesma parada no Básico da faixa). */
   aula: number | null
-  /** Só na explicada (Inventor): um jeito de resolver e a rubrica do adulto (10, 6, 2 e 0). */
+  /** Só na explicada (Inventor e Arquiteto): um jeito de resolver e a rubrica do adulto (10, 6, 2 e 0). */
   respostaModelo?: string
   rubrica?: readonly string[]
+  /** Arquiteto: o porquê e o tipo do engano de cada errada ("Por que as outras não"). */
+  porqueDe?: Readonly<Record<string, string>>
+  tipoDe?: Readonly<Record<string, ActivityErrorKind>>
+  /** Arquiteto: o que o engano da resposta entregue indica (escolha ou o erro típico do número). */
+  tipoDaSua?: ActivityErrorKind | null
+  /** Arquiteto: o segundo caminho, o "E se…?" e, no item c, as duas respostas para comparar. */
+  outroCaminho?: ActivityAlternatePath
+  eSe?: ActivityVariation
+  comparacao?: ActivityComparison
 }>
 
-const AULA = /^(?:explorador|construtor|inventor)-aula-(\d{1,2})$/
+const AULA = /^(?:explorador|construtor|inventor|arquiteto)-aula-(\d{1,2})$/
 export function aulaDaHabilidade(skillKey: string | null | undefined): number | null {
   const match = skillKey ? AULA.exec(skillKey) : null
   const aula = match ? Number(match[1]) : Number.NaN
@@ -408,16 +494,35 @@ export function corrigir(simulado: Simulado, view: ActivityPlayerView): Correcao
         : certa
           ? escolha === certa
           : resposta?.result === 'passed'
+    const porque = resposta?.feedback ?? ''
+    // O tipo do engano: o da alternativa escolhida; no número, o do erro típico que ela escreveu
+    // (pelo valor ou pelo porquê que o avaliador devolveu).
+    const tipoDaSua =
+      acertou || !escolha
+        ? null
+        : questao.tipo === 'escolha'
+          ? (review?.errorKindByChoiceId?.[escolha] ?? null)
+          : questao.tipo === 'numero'
+            ? (review?.misreads?.find(
+                (m) => m.value === Number(escolha) || m.feedback.trim() === porque.trim(),
+              )?.kind ?? null)
+            : null
     return {
       escolha,
       certa,
       certaTexto: questao.tipo === 'numero' ? (review?.answerText ?? null) : null,
       acertou,
-      porque: resposta?.feedback ?? '',
+      porque,
       comoPensar: review?.explanation ?? '',
       aula: aulaDaHabilidade(review?.skillKey),
       ...(review?.sampleResponse ? { respostaModelo: review.sampleResponse } : {}),
       ...(review?.rubric ? { rubrica: review.rubric } : {}),
+      ...(review?.feedbackByChoiceId ? { porqueDe: review.feedbackByChoiceId } : {}),
+      ...(review?.errorKindByChoiceId ? { tipoDe: review.errorKindByChoiceId } : {}),
+      ...(review?.errorKindByChoiceId || review?.misreads ? { tipoDaSua } : {}),
+      ...(review?.alternatePath ? { outroCaminho: review.alternatePath } : {}),
+      ...(review?.variation ? { eSe: review.variation } : {}),
+      ...(review?.comparison ? { comparacao: review.comparison } : {}),
     }
   })
 }

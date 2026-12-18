@@ -258,6 +258,7 @@ export function buildApp(
     moradaHouse?: import('../src/application/room/morada-house.service').MoradaHouseService
     now?: Date
     internalToken?: string
+    internalFamily?: ConstructorParameters<typeof AccessCheckService>[4]
     /** Virada, lote V6: a fonte global que a lista e a baixa V1 dizem ao cliente. */
     creationSource?: import('../src/domain/ports/creation-source-mode.port').CreationSourceModeReader
     /** Virada, lote V7a: a rota privada dos bytes da importação (sem ela, a rota não existe). */
@@ -1664,7 +1665,13 @@ export function buildApp(
         purgeForUser: async () => {},
         isFenced: async () => false,
       }),
-      accessCheck: new AccessCheckService(entitlements, clock, parentControls),
+      accessCheck: new AccessCheckService(
+        entitlements,
+        clock,
+        parentControls,
+        undefined,
+        opts.internalFamily,
+      ),
       profileAllowance: new GetProfileAllowanceService(
         entitlements,
         clock,

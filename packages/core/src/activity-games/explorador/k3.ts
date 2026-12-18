@@ -457,7 +457,7 @@ const mediana = defineExplorador(
  * o brinquedo e a resposta vem pelos cartões de razão do kit (o “Por quê?”: `porque` na config e
  * na solução, obrigatório aqui; a jogada leva a razão escolhida). A solução não tem `resposta` e
  * tem uma fala só (montar cartões). Tudo passa por `pistasResposta`, sem mexer na fábrica nem na
- * tabela.
+ * tabela. No Arquiteto (A21), a revisão do colega (`revisao`) toma o lugar dos cartões do porquê.
  */
 export const AULA_CON_FORMAS = ['triangulo', 'quadrado', 'circulo'] as const
 export const AULA_CON_PINTURAS = ['listrado', 'liso'] as const
@@ -674,8 +674,11 @@ const pistas = defineExplorador(
       if (config.momento === 2 && config.cartao) return [['cartao'], 'O momento 2 é a fábrica.']
       if (config.respostaPorRazao && config.momento !== 2)
         return [['respostaPorRazao'], 'A resposta por razão é do momento 2.']
-      if (config.respostaPorRazao && !config.porque)
-        return [['respostaPorRazao'], 'A resposta por razão vem com os cartões do porquê.']
+      if (config.respostaPorRazao && !config.porque && !config.revisao)
+        return [
+          ['respostaPorRazao'],
+          'A resposta por razão vem com os cartões do porquê ou com a revisão.',
+        ]
       return null
     },
     solutionIssue(config, solution) {
