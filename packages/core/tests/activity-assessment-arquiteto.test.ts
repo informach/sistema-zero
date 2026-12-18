@@ -177,6 +177,15 @@ test('o processo é privado por padrão: sem a escolha da criança, o responsáv
   ])
   expect(privado.correct).toBe(1)
 
+  // Tirar o método manda `checked: false`; o método antigo que ficou guardado não conta.
+  const tirado = activityAssessmentReport({
+    ...datas,
+    steps: [step(1, 'a', { checkMethod: 'back', checked: false })],
+    plan: { strategy: 'order', goalMinutes: 38, shareProcess: true },
+  })
+  expect(tirado.questions[0]?.checkMethod).toBeUndefined()
+  expect(tirado.checkMethods).toBeUndefined()
+
   const mostrado = activityAssessmentReport({
     ...datas,
     steps,

@@ -675,7 +675,9 @@ function questionOutcome(fact: ActivityAssessmentStepFact, number: number) {
     clockShown: typeof fact.response?.clockShown === 'boolean' ? fact.response.clockShown : null,
     grade:
       typeof fact.grade === 'number' && OBMEP_ITEM_GRADES.includes(fact.grade) ? fact.grade : null,
-    checkMethod: isCheckMethod(method) ? method : null,
+    // O método só vale com o "conferi" ligado: tirar o método manda `checked: false`, e o servidor
+    // guarda o método mais novo que já veio (o apoio não apaga campo).
+    checkMethod: fact.response?.checked === true && isCheckMethod(method) ? method : null,
     struckCorrect:
       Array.isArray(struck) && struck.length && fact.answerId
         ? struck.includes(fact.answerId)
