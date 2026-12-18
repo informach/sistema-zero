@@ -10,6 +10,8 @@ export interface VirtualGamepadInput {
 
 interface VirtualGamepadProps {
   directionBar?: boolean
+  /** O evento da barra é real. A tecla que o jogo recebe por mensagem é sintética. */
+  onTrustedPress?: () => void
   onInput: (input: VirtualGamepadInput) => void
 }
 
@@ -153,7 +155,11 @@ export function useTouchInput(): boolean {
   return useSyncExternalStore(subscribeToTouchInput, getTouchInputSnapshot, () => false)
 }
 
-export function VirtualGamepad({ onInput, directionBar }: VirtualGamepadProps): JSX.Element {
+export function VirtualGamepad({
+  onInput,
+  directionBar,
+  onTrustedPress,
+}: VirtualGamepadProps): JSX.Element {
   const [hidden, setHidden] = useState(false)
   const [pressed, setPressed] = useState<ReadonlySet<string>>(() => new Set())
   const pressedRef = useRef(new Set<string>())
@@ -165,13 +171,14 @@ export function VirtualGamepad({ onInput, directionBar }: VirtualGamepadProps): 
   }, [])
 
   const press = useCallback(
-    (control: GamepadKey) => {
+    (control: GamepadKey, trusted: boolean) => {
       if (pressedRef.current.has(control.code)) return
       pressedRef.current.add(control.code)
       setPressed(new Set(pressedRef.current))
       emit('keydown', control)
+      if (trusted) onTrustedPress?.()
     },
-    [emit],
+    [emit, onTrustedPress],
   )
 
   const release = useCallback(
@@ -211,7 +218,7 @@ export function VirtualGamepad({ onInput, directionBar }: VirtualGamepadProps): 
       if (event.button != null && event.button !== 0) return
       event.preventDefault()
       event.currentTarget.setPointerCapture?.(event.pointerId)
-      press(control)
+      press(control, event.isTrusted)
     }
     const handlePointerEnd = (event: ReactPointerEvent<HTMLButtonElement>) => {
       event.preventDefault()
@@ -230,7 +237,7 @@ export function VirtualGamepad({ onInput, directionBar }: VirtualGamepadProps): 
         onLostPointerCapture={handlePointerEnd}
         onClick={(event) => {
           if (event.detail !== 0) return
-          press(control)
+          press(control, event.isTrusted)
           queueMicrotask(() => release(control))
         }}
         className={`flex size-12 touch-none select-none items-center justify-center rounded-xl border border-white/60 bg-slate-950/75 text-lg font-bold text-white shadow-md backdrop-blur-sm transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white ${directionBar ? '' : control.className} ${isPressed ? 'scale-95 bg-fuchsia-600/90' : 'active:scale-95'}`}
