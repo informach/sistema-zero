@@ -47,6 +47,10 @@ export function learnerInput(
     subject: subject(headers),
     actor: {
       userId: resolveUserId(headers),
+      ownStudy:
+        headers['x-auth-kids-context'] === 'student' &&
+        headers['x-auth-impersonator-id'] === undefined &&
+        headers['x-auth-impersonation-mode'] === undefined,
       sessionExpiresAt: headers[SESSION_EXPIRATION_HEADER],
     },
   }
@@ -113,6 +117,7 @@ export function activityPlayerRoutes(deps: ActivityPlayerRoutesDeps) {
             who.actor,
             params.revisionId,
             query.variantId ?? null,
+            who.teamCandidate ? (id) => deps.attempts.teamLibraryKey(who, id) : undefined,
           )
           if (revision.activityId !== params.activityId)
             throw new ValidationError('Atividade e versão não combinam.')

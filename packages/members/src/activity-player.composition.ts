@@ -73,6 +73,7 @@ export function createActivityPlayer(input: {
   }>
   clock: () => Date
   logger: Logger
+  studyOrigin?: import('./domain/ports/learner-legacy-access-origin-authority.port').LearnerLegacyAccessOriginAuthority
   access: { decide(input: LearnerAccessDecisionRequest): Promise<AccessDecision> }
   continuity?: Pick<WorkContinuityService, 'prepareStart'>
   coverage: {
@@ -144,6 +145,7 @@ export function createActivityPlayer(input: {
     repository,
     library,
     access: input.access,
+    studyOrigin: input.studyOrigin,
     continuity: input.continuity,
     rules: new PinnedRevisionActivityRules(library, objectiveMaterials),
     evaluator: input.evaluator,

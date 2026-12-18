@@ -1724,17 +1724,18 @@ export async function createApplication(env: Env): Promise<Application> {
     parentControls,
     usage: usageTime,
   })
+  const studyOrigin = createLearnerLegacyAccessOriginHttpGateway({
+    baseUrl: env.AUTH_BASE_URL,
+    internalToken: env.AUTH_INTERNAL_TOKEN,
+    clock,
+  })
   const recordedLearningAccess = new LearnerLegacyRecordedAccessService({
     positive: {
       decisions: accessRights.decisions,
       rights: accessRights.rights,
       inventory: accessRights.rights,
     },
-    origin: createLearnerLegacyAccessOriginHttpGateway({
-      baseUrl: env.AUTH_BASE_URL,
-      internalToken: env.AUTH_INTERNAL_TOKEN,
-      clock,
-    }),
+    origin: studyOrigin,
     entitlements,
     courses,
     kidsRegistry,
@@ -1983,6 +1984,7 @@ export async function createApplication(env: Env): Promise<Application> {
   })
   // P1-11: player de atividades, dupla e Jornada (módulo próprio; ver activity-player.composition.ts).
   const activityPlayer = createActivityPlayer({
+    studyOrigin,
     db,
     env,
     clock,

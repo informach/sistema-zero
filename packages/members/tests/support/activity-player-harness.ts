@@ -81,6 +81,7 @@ export async function openActivityPlayerHarness(
   const clock = () => now
   const state = {
     authDown: false,
+    teamAccounts: new Set<string>(),
     evaluatorDown: false,
     authorizationVersion: 1,
     storageReads: 0,
@@ -210,6 +211,26 @@ export async function openActivityPlayerHarness(
     clock,
     logger,
     access: accessRights.learner,
+    studyOrigin: {
+      async read(request) {
+        const { userId, profileId } = request.actor
+        const familyId = state.families.get(profileId)
+        if (!familyId) return { state: 'denied', request }
+        return {
+          state: 'resolved',
+          request,
+          identity: { kind: 'learner_profile', profileId, creatorAccountSnapshotId: userId },
+          authorizationVersion: state.authorizationVersion,
+          family: { familyId, legacyAccountId: userId },
+          financialOrigin: { kind: 'family_legacy', familyId, accountId: userId },
+          ...(state.teamAccounts.has(userId) && request.includeTeamAccess
+            ? { teamAccess: { accountId: userId, role: 'staff' as const, userVersion: 1 } }
+            : {}),
+          checkedAt: clock().toISOString(),
+          validUntil: new Date(clock().getTime() + 2000).toISOString(),
+        }
+      },
+    },
     continuity: {
       async prepareStart(...args: Parameters<typeof accessRights.continuity.prepareStart>) {
         const proof = await accessRights.continuity.prepareStart(...args)
