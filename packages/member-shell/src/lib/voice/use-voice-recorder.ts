@@ -139,6 +139,7 @@ export function useVoiceRecorder({
   context,
   maxChars,
   onText,
+  onAudio,
 }: {
   viewerId: string | null
   /** Onde a criança está (título da aula · parte), para o modelo acertar o vocabulário. */
