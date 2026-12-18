@@ -101,3 +101,9 @@ A família de teste usou o pagamento simulado de homologação e uma vaga atribu
 - No Chromium local, os testes de importação, edição, reabertura, download, reimportação e execução da exportação passaram para os jogos 2D e 3D. O teste não publicou os jogos.
 
 A entrega de teste de O primeiro achado foi confirmada uma vez em staging, sem recado e sem publicação no mural. O portal mostrou “Projeto enviado!” e habilitou Concluir aula. Depois de três estrelas, Continuar abriu Complete a busca. O índice marcou 33% e identificou a primeira aula como concluída. A seleção conjunta de Cena Viva, entrada e controle virtual passou com 295 testes. Os sete testes de navegador de atividades jogáveis no Kids também passaram, incluindo o registro de participação por toque na seta.
+
+### Continuação e desenho sobre um fundo pintado
+
+Na segunda aula de Cadê Todo Mundo? a regra da primeira entrega estava no programa. Fiz as cinco descobertas sobre o contador, acrescentei Somar 1 em achados, toquei duas vezes no mesmo lugar e revelei os dois bichos restantes. O contador chegou a três, a mensagem de vitória apareceu e o verificador aceitou os quatro objetivos. Na parte seguinte, substituí a raposa por um sapo e as pedras por um cogumelo. Consegui vencer com o mesmo programa. Essa segunda versão ficou em rascunho.
+
+Em staging, no modelo Céu com sol, pus o contorno de um triângulo verde na frente do céu. Tocar no meio com o Balde pintou o céu. O Mexer também selecionou o fundo. Na correção local, repeti o mesmo toque, preenchi apenas o triângulo e usei Levar para colocá-lo embaixo à esquerda. O céu permaneceu azul. A mesma regra de sobreposição vale para as duas ferramentas no Faísca. Os testes cobrem também a forma vazia sobre um quadrado pintado, um elemento menor à frente, formas ocultas ou trancadas e a preservação do comportamento dos outros editores.

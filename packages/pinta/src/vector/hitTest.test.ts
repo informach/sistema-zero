@@ -1,12 +1,6 @@
 import { describe, expect, it } from 'bun:test'
 import { shapeBounds } from './geometry'
-import {
-  closedInteriorHitAt,
-  hitClosedShapeInteriorAt,
-  hitMovableShapeAt,
-  isClosedShape,
-  shapeHitAt,
-} from './hitTest'
+import { closedInteriorHitAt, hitMovableShapeAt, isClosedShape, shapeHitAt } from './hitTest'
 import type { Vec2, VectorShape } from './model'
 
 type Rect = Extract<VectorShape, { type: 'rect' }>
@@ -281,6 +275,21 @@ describe('o miolo das formas fechadas (as formas das faixas nascem só com o con
   const coracao = stroke('c', 'M 10 10 L 90 10 L 90 90 L 10 90 Z')
   const traco = stroke('s', 'M 10 10 L 90 10 L 90 90 L 10 90')
 
+  it('Faísca pinta e move a montanha sobre o céu sem atravessar o contorno', () => {
+    const sky = rect('céu', [0, 0, 100, 100])
+    const at = { x: 50, y: 60 }
+    const sun = rect('sol', [40, 50, 20, 20])
+    for (const slack of [4, 6]) {
+      const pick = (shapes: VectorShape[]) => hitMovableShapeAt(shapes, at, slack, 'topmost')
+      expect(pick([sky, triangulo])).toBe(triangulo)
+      expect(pick([sky, triangulo, sun])).toBe(sun)
+      expect(pick([sky, { ...triangulo, locked: true }])).toBe(sky)
+      expect(pick([sky, { ...triangulo, hidden: true }])).toBe(sky)
+      expect(hitMovableShapeAt([sky, triangulo], at, slack, 'fallback')).toBe(sky)
+      expect(hitMovableShapeAt([sky, triangulo], at, slack)).toBe(sky)
+    }
+  })
+
   it('acerta o meio do quadrado, da elipse, do polígono e do caminho fechado vazios', () => {
     expect(closedInteriorHitAt(quadrado, { x: 50, y: 50 })).toBe(true)
     expect(closedInteriorHitAt(bola, { x: 50, y: 50 })).toBe(true)
@@ -314,13 +323,17 @@ describe('o miolo das formas fechadas (as formas das faixas nascem só com o con
 
   it('a varredura pega a de cima e pula a escondida e a trancada', () => {
     const dentro = rect('dentro', [30, 30, 40, 40], vazio)
-    expect(hitClosedShapeInteriorAt([quadrado, dentro], { x: 50, y: 50 })?.id).toBe('dentro')
-    expect(hitClosedShapeInteriorAt([quadrado, dentro], { x: 20, y: 20 })?.id).toBe('q')
+    expect(hitMovableShapeAt([quadrado, dentro], { x: 50, y: 50 }, 0, 'fallback')?.id).toBe(
+      'dentro',
+    )
+    expect(hitMovableShapeAt([quadrado, dentro], { x: 20, y: 20 }, 0, 'fallback')?.id).toBe('q')
     expect(
-      hitClosedShapeInteriorAt([quadrado, { ...dentro, hidden: true }], { x: 50, y: 50 })?.id,
+      hitMovableShapeAt([quadrado, { ...dentro, hidden: true }], { x: 50, y: 50 }, 0, 'fallback')
+        ?.id,
     ).toBe('q')
     expect(
-      hitClosedShapeInteriorAt([quadrado, { ...dentro, locked: true }], { x: 50, y: 50 })?.id,
+      hitMovableShapeAt([quadrado, { ...dentro, locked: true }], { x: 50, y: 50 }, 0, 'fallback')
+        ?.id,
     ).toBe('q')
     // O toque de sempre segue sem achar o miolo vazio (o editor comum não muda).
     expect(hitMovableShapeAt([quadrado], { x: 50, y: 50 })).toBeNull()

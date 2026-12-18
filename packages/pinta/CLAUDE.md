@@ -360,11 +360,10 @@ o interruptor desligado).
   contorno NA COR escolhida; o Quadrado com `rx: 0`. As peças prontas não mudaram. O Explorador
   começa em "Contorno" (a "Cheia" é a forma cheia com o contorno escuro); Construtor e Inventor
   começam em "Contorno". `IconeForma` desenha como vai nascer (`cheia`).
-- **O miolo vazio**: `vector/hitTest.ts` ganhou `isClosedShape`, `closedInteriorHitAt` e
-  `hitClosedShapeInteriorAt` (retângulo, elipse, polígono e caminho com `Z`; nunca o traço aberto
-  nem a linha). Só com `layout="faisca"` o `VectorStage` usa o miolo DEPOIS do toque de sempre: o
-  Balde enche a forma fechada vazia (tocada no meio ou no fio) e o Escolher/Mexer a escolhe. O
-  editor comum não mudou.
+- **O miolo vazio** em `vector/hitTest.ts` considera retângulos, elipses, polígonos e caminhos
+  fechados. Para o Balde e o Mexer da Faísca, `hitMovableShapeAt` usa `topmost` para respeitar a
+  sobreposição mesmo sobre um fundo pintado. As outras faixas com `layout="faisca"` usam
+  `fallback` e só escolhem o miolo se o toque não acertar tinta. O editor comum usa `ignore`.
 - **"Desenhar" pergunta** (`GalleryScreen`, Faísca): um `Dialog` "O que você vai desenhar?" com o
   Ouvir (`FaiscaOuvir`) e duas figuras: Personagem (`vector-sprite` 128 x 128,
   `FAISCA_CHARACTER_SIZE`, `meu-personagem-N`) ou Cenário (o de antes). Antes tudo nascia

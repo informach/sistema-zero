@@ -153,14 +153,23 @@ export function hitMovableShapeAt(
   shapes: readonly VectorShape[],
   point: Vec2,
   slack = 0,
+  interior: 'ignore' | 'fallback' | 'topmost' = 'ignore',
 ): VectorShape | null {
   const scene = resolveMaskScene(shapes)
+  let fallback: VectorShape | null = null
   for (let i = scene.painted.length - 1; i >= 0; i -= 1) {
     const shape = scene.painted[i]
     if (!shape || shape.hidden === true || shape.locked === true) continue
-    if (pointPassesMask(scene, shape, point) && shapeHitAt(shape, point, slack)) return shape
+    if (!pointPassesMask(scene, shape, point)) continue
+    if (shapeHitAt(shape, point, slack)) return shape
+    // Na Faísca, uma forma vazia acima do céu deve receber o toque antes do fundo.
+    // As outras faixas só aproveitam o miolo se não houver tinta sob o dedo.
+    if (interior !== 'ignore' && !fallback && closedInteriorHitAt(shape, point)) {
+      if (interior === 'topmost') return shape
+      fallback = shape
+    }
   }
-  return null
+  return fallback
 }
 
 /** O ponto está dentro da polilinha fechada? (par-ímpar: o furo de um caminho conta como fora) */
@@ -211,22 +220,4 @@ export function closedInteriorHitAt(shape: VectorShape, point: Vec2): boolean {
       return closed.reduce((sum, outline) => sum + crossings(local, outline.points), 0) % 2 === 1
     }
   }
-}
-
-/**
- * A forma LIVRE mais ao topo cujo MIOLO fechado está sob o ponto, ou `null` (as regras de
- * escondida, trancada e máscara são as do `hitMovableShapeAt`). Quem usa chama DEPOIS do
- * `hitMovableShapeAt`: uma forma desenhada dentro do quadrado vazio continua sendo a tocada.
- */
-export function hitClosedShapeInteriorAt(
-  shapes: readonly VectorShape[],
-  point: Vec2,
-): VectorShape | null {
-  const scene = resolveMaskScene(shapes)
-  for (let i = scene.painted.length - 1; i >= 0; i -= 1) {
-    const shape = scene.painted[i]
-    if (!shape || shape.hidden === true || shape.locked === true) continue
-    if (pointPassesMask(scene, shape, point) && closedInteriorHitAt(shape, point)) return shape
-  }
-  return null
 }

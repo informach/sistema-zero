@@ -1,6 +1,5 @@
 'use client'
 
-import { TeamGameBadge } from '@sistemazero/member-shell/components/mural-origin'
 import { importCreatorRemix } from '@sistemazero/member-shell/lib/import-creator-remix'
 import {
   REMIX_ART_NOTICE,
@@ -21,6 +20,7 @@ import Link from 'next/link'
 import { useRouter } from 'next/navigation'
 import { useLayoutEffect, useRef, useState } from 'react'
 import { toast } from 'sonner'
+import { TeamGameByline } from '@/components/community/team-game-byline'
 import { BOTAO_DA_PARTE } from '@/components/familia/comunidade-tabs'
 import { cn } from '@/lib/cn'
 import { capaDoJogo } from '@/lib/family-showcase'
@@ -50,6 +50,7 @@ export function ShowcaseCard({
     viewerId,
     capability,
   })
+  const plays = `${thread.playsCount ?? 0} ${thread.playsCount === 1 ? 'jogada' : 'jogadas'}`
   const author = thread.authorDisplayName || 'Criador'
   const challengeMonth = thread.challengeKey ? challengeMonthName(thread.challengeKey) : null
   // O selo vem do `studioMeta` do post (posts antigos não têm: o clique ainda confere no snapshot).
@@ -107,22 +108,24 @@ export function ShowcaseCard({
             />
           ) : null}
           <p className="flex min-w-0 flex-col text-[0.85rem] text-muted-foreground">
-            <span>
-              {thread.isTeamGame ? (
-                <TeamGameBadge className="sz-chip sz-chip-acao align-middle text-[0.85rem]" />
-              ) : thread.authorProfileId ? (
-                <Link
-                  href={`/criador/${thread.authorProfileId}`}
-                  prefetch={false}
-                  className="sz-link"
-                >
-                  {author}
-                </Link>
-              ) : (
-                author
-              )}{' '}
-              · {thread.playsCount ?? 0} {thread.playsCount === 1 ? 'jogada' : 'jogadas'}
-            </span>
+            {thread.isTeamGame ? (
+              <TeamGameByline detail={plays} />
+            ) : (
+              <span>
+                {thread.authorProfileId ? (
+                  <Link
+                    href={`/criador/${thread.authorProfileId}`}
+                    prefetch={false}
+                    className="sz-link"
+                  >
+                    {author}
+                  </Link>
+                ) : (
+                  author
+                )}{' '}
+                · {plays}
+              </span>
+            )}
           </p>
         </div>
         {thread.body ? (
