@@ -12,6 +12,35 @@ Pinta inteiro (nenhuma projeção a mudar). ⚠️ **Deploy:** este members (com
 Admin gravar `brief`; um members antigo recusaria o bloco (o Molda) ou apagaria o campo (o Pinta).
 Teste: `tests/unit/lesson-brief-block.test.ts`.
 
+## A nota do responsável no item c da 2ª fase da OBMEP (18/12/2026, Simulado do Inventor, migration 0338)
+
+O item c (a resposta explicada: texto, desenho ou fala) não se corrige sozinho: o responsável lê a
+resposta no relatório do Família e marca 10, 6, 2 ou 0.
+- **Tabela** `activity_assessment_grades` (0338, `when` 1797601489846): tentativa (FK em cascata
+  para `activity_attempts`), passo, perfil da criança, `points` (CHECK 0/2/6/10), `graded_by` (a
+  conta do responsável, só autoria) e `graded_at`; chave primária (tentativa, passo): uma nota por
+  passo, e marcar de novo troca (vale a última).
+- **Rota** `PUT /members/parents/children/:profileId/activity-assessments/:attemptId/grades/:stepId`
+  com `{points}` (`ActivityAssessmentGradeInputSchema` do core), `ActivityLearningService.grade`,
+  repositório `DrizzleActivityAssessmentGradesRepository`. Permissão **`read_progress`** (a mesma de
+  quem lê o relatório): a nota só muda o que o adulto lê, nunca o que a criança vê, faz ou recebe
+  (o que `organize_activities` e `manage_consents` governam). As conferências, na transação da
+  gravação e puras em `domain/activity-attempts/assessment-grade-rules.ts`: perfil sem cerca de
+  exclusão e não excluído; tentativa da criança (travada `for share`), encerrada, variante em modo
+  `assessment`; passo `justification` com família `…:qN:c`; última `interactive_response` da criança
+  entregue, `recorded`, não em branco, com texto, desenho ou fala. Erros:
+  `ACTIVITY_ASSESSMENT_GRADE_NOT_FOUND` (404) e `ACTIVITY_ASSESSMENT_GRADE_NOT_GRADABLE` (409).
+- **Relatório**: o SQL de `assessmentReports` lê a nota (`grade` do fato) e, nos passos
+  `justification`, a questão explicada (`explained`: o passo, `state.answer`, a CHAVE de
+  `state.drawing`/`state.voice`, `solution.sampleResponse` e `solution.rubric`). O serviço devolve
+  `ActivityGuardianLearningReportStoredSchema` (com a chave); o BFF troca a chave por link curto e o
+  navegador recebe `ActivityGuardianLearningReportSchema`. O agregado do Admin não lê nada disso.
+- **Dado da criança**: sai na exclusão do perfil (passo próprio em `eraseLearnerAttemptsOn`, regra
+  `members-learner-v14`) e na purga (por perfil e por `graded_by` da conta purgada); na junção vai
+  com a tentativa (`MEMBERS_MERGE_ATTEMPT_DEPENDENTS`, dono `profile`, chave tentativa + passo).
+- Testes: `tests/unit/activity-assessment-grades.test.ts`, `tests/unit/profile-merge-plan.test.ts`,
+  a cobertura da exclusão e `tests/db/activity-assessment-grades.test.ts` (opt-in).
+
 ## A lista do Pensa com o plano e os cartões (17/12/2026, Pensa do Família, lote A, sem migration)
 
 `DrizzlePensaBoardRepository.list` lê do JSON do documento `plan` (resumido por

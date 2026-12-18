@@ -8993,5 +8993,38 @@ export const guardianCreationDrops = members.table(
   ],
 )
 
+/**
+ * A nota do responsável no item c da 2ª fase da OBMEP do Inventor (18/12/2026): o item explicado
+ * (escrevendo, desenhando ou falando) não se corrige sozinho; o responsável lê a resposta no
+ * relatório do Família e marca 10, 6, 2 ou 0. Uma nota por passo da tentativa, que dá para trocar
+ * (vale a última; `graded_by` é a conta do responsável que marcou, guardada só como autoria). A
+ * linha anda com a tentativa: sai na exclusão do perfil e na purga da conta, e vai com a tentativa
+ * na junção de perfis — `learner-removal-coverage.ts` e `members-merge-plan.ts`. O relatório do
+ * responsável lê a nota (`DrizzleActivityLearningRepository.assessmentReports`).
+ */
+export const activityAssessmentGrades = members.table(
+  'activity_assessment_grades',
+  {
+    attemptId: uuid('attempt_id')
+      .notNull()
+      .references(() => activityAttempts.id, { onDelete: 'cascade' }),
+    stepId: uuid('step_id').notNull(),
+    /** A criança (dona da tentativa). */
+    profileId: uuid('profile_id').notNull(),
+    points: smallint('points').notNull(),
+    /** O responsável que marcou (a conta da sessão parental). */
+    gradedBy: uuid('graded_by').notNull(),
+    gradedAt: timestamp('graded_at', { withTimezone: true }).notNull(),
+  },
+  (t) => [
+    primaryKey({
+      name: 'activity_assessment_grades_pk',
+      columns: [t.attemptId, t.stepId],
+    }),
+    index('activity_assessment_grades_profile_idx').on(t.profileId),
+    check('activity_assessment_grades_points_check', sql`${t.points} in (0, 2, 6, 10)`),
+  ],
+)
+
 export { creationProfileOrigins } from './creation-profile-origin.schema'
 export { showcasePublicationReceipts } from './showcase-publication-delivery.schema'

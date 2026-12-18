@@ -190,3 +190,18 @@ test('acompanhamento familiar não amplia o escopo do crachá escolar', () => {
   ])
     expect(kidsMayAccess(school, path, 'GET', ID)).toBe(false)
 })
+
+test('a nota do item c: só o responsável, PUT pequeno, auditado; a criança não alcança', () => {
+  const path = `/members/parents/children/${ID}/activity-assessments/${OTHER}/grades/${ID}`
+  const route = registry.resolve('PUT', path, 'v1')?.route
+  expect(route?.id).toBe('members-parents-child-activity-assessment-grade')
+  expect(route?.service).toBe('members')
+  expect(route?.auth).toMatchObject({ required: true, strategies: ['jwt'] })
+  expect(route?.authorize).toEqual({ statuses: ['active'] })
+  expect(route?.audit).toBeDefined()
+  expect(route?.maxBodyBytes).toBeLessThanOrEqual(1024)
+  expect(route?.rateLimit).toMatchObject({ by: 'principal' })
+  expect(kidsMayAccess(student(), path, 'PUT', ID)).toBe(false)
+  expect(registry.resolve('POST', path, 'v1')).toBeUndefined()
+  expect(registry.resolve('DELETE', path, 'v1')).toBeUndefined()
+})

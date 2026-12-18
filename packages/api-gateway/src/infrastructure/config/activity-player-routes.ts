@@ -7,6 +7,8 @@ const JWT: Route['auth'] = { required: true, mode: 'any', strategies: ['jwt'] }
 /** Comandos pequenos (versão, declaração); a conferência leva o texto do projeto salvo. */
 const COMMAND_BYTES = 8 * 1024
 const PROJECT_BYTES = 2 * 1024 * 1024 + 64 * 1024
+/** A nota do item c: `{"points":10}`. */
+const GRADE_BYTES = 1024
 
 /**
  * Player de atividades, dupla e execução da Jornada (P1-11).
@@ -48,6 +50,22 @@ export function activityPlayerGatewayRoutes(transforms: Route['transforms']): Ro
       '/members/parents/children/:profileId/activity-learning',
       60,
     ),
+    // A nota do responsável no item c da 2ª fase da OBMEP do Inventor (10, 6, 2 ou 0; trocar
+    // substitui). Só a sessão do responsável (a política Kids fecha `/members/parents/*`); o
+    // Members confere `read_progress` no Auth, a tentativa, o passo e a resposta.
+    {
+      id: 'members-parents-child-activity-assessment-grade',
+      methods: ['PUT'],
+      pathPattern:
+        '/members/parents/children/:profileId/activity-assessments/:attemptId/grades/:stepId',
+      service: 'members',
+      auth: JWT,
+      authorize: { statuses: ['active'] },
+      transforms,
+      rateLimit: { max: 60, windowMs: 60_000, by: 'principal' },
+      maxBodyBytes: GRADE_BYTES,
+      audit: {},
+    },
     read('members-activity-libraries', '/members/activity-libraries'),
     read('members-activity-library-access', '/members/activity-libraries/:libraryId/access'),
     read(

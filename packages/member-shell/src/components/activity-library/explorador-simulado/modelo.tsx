@@ -6,12 +6,14 @@ import {
   type ActivityChoiceVisual,
   type ActivityInteractionFigure,
   type ActivityInteractionState,
+  type ExamDrawingRef,
+  type ExamVoiceRef,
 } from '@sistemazero/core/activity-interactions'
 import { assessmentSections } from '@sistemazero/core/activity-learning'
 import type { LearnerActivityContent } from '@sistemazero/core/activity-library'
 
 /**
- * O simulado (Explorador e Construtor) lido do conteúdo publicado (sem nada da correção): as
+ * O simulado (Explorador, Construtor e Inventor) lido do conteúdo publicado (sem nada da correção): as
  * questões, os trechos e, só com a prova encerrada, a correção de cada questão. Tudo puro, para o
  * player e para os testes.
  */
@@ -27,8 +29,23 @@ export type Alternativa = Readonly<{
   label: string
   visual?: ActivityChoiceVisual
 }>
-/** A questão de escolha (as alternativas) ou de número (o teclado da tela, só no Construtor). */
-export type TipoDaQuestao = 'escolha' | 'numero'
+/**
+ * A questão de escolha (as alternativas), de número (o teclado da tela, Construtor e Inventor) ou
+ * explicada (o item c da 2ª fase do Inventor: escrever, desenhar ou falar).
+ */
+export type TipoDaQuestao = 'escolha' | 'numero' | 'explicacao'
+export type LetraDoItem = 'a' | 'b' | 'c'
+/**
+ * Um item da questão em itens da 2ª fase (Inventor): três passos seguidos, a e b de número e c
+ * explicado, com o mesmo contexto. O enunciado de cada passo é `"<contexto>\n\n<letra>) <pergunta>"`.
+ */
+export type ItemDaQuestao = Readonly<{
+  letra: LetraDoItem
+  contexto: string
+  pergunta: string
+  /** O índice do passo do item a (o começo da questão). */
+  primeiro: number
+}>
 /** O número digitado tem no máximo 4 algarismos (o teclado da tela). */
 export const ALGARISMOS_MAXIMOS = 4
 export type Questao = Readonly<{
@@ -44,8 +61,12 @@ export type Questao = Readonly<{
   unidade: string | null
   /** O tema da questão, do critério ("Questão 3: O colar que se repete."). */
   tema: string | null
-  /** 0, 1 ou 2. */
+  /** 0, 1, 2… */
   trecho: number
+  /** Só na questão em itens (Inventor): a letra, o contexto e a pergunta do item. */
+  item?: ItemDaQuestao
+  /** Só na explicada: o tamanho máximo do texto. */
+  limite?: number
 }>
 export type Trecho = Readonly<{ inicio: number; fim: number }>
 export type Simulado = Readonly<{
@@ -79,8 +100,9 @@ function temaDo(statement: string | undefined): string | null {
 
 /**
  * As questões, quando TODOS os passos são de escolha ou de número (a prova inteira numa atividade
- * só). Não confere a faixa nem o modo: quem decide se é o simulado (e se a faixa aceita a questão
- * de número) é o detector do app.
+ * só) ou, no Inventor, também os itens explicados da 2ª fase (cada um o item c de uma questão em
+ * itens). Não confere o modo: quem decide se é o simulado (e se a faixa aceita a questão de número)
+ * é o detector do app.
  */
 export function lerSimulado(content: LearnerActivityContent): Simulado | null {
   if (!content.steps.length) return null
@@ -113,6 +135,18 @@ export function lerSimulado(content: LearnerActivityContent): Simulado | null {
       })
       continue
     }
+    if (interaction.kind === 'justification') {
+      // Só o Inventor tem a questão explicada (o item c da 2ª fase).
+      if (content.ageBand !== 'inventor') return null
+      questoes.push({
+        ...base,
+        tipo: 'explicacao',
+        alternativas: [],
+        unidade: null,
+        limite: interaction.config.maxLength,
+      })
+      continue
+    }
     if (interaction.kind !== 'choice') return null
     const alternativas = interaction.config.choices
       .filter((choice) => choice.id !== EM_BRANCO)
@@ -126,18 +160,58 @@ export function lerSimulado(content: LearnerActivityContent): Simulado | null {
     // A entrega de uma questão pulada usa a alternativa reservada. Outras avaliações
     // continuam no player geral, sem prometer cinco opções nem enviar um ID inválido.
     if (
-      content.ageBand === 'construtor' &&
+      (content.ageBand === 'construtor' || content.ageBand === 'inventor') &&
       (alternativas.length !== 5 || interaction.config.choices.length !== 6)
     )
       return null
     questoes.push({ ...base, tipo: 'escolha', alternativas, unidade: null })
   }
+  const lidas = content.ageBand === 'inventor' ? agruparItens(questoes) : questoes
+  if (!lidas) return null
   return {
     titulo: content.variantTitle || content.title,
     minutos: content.estimatedMinutes,
-    questoes,
+    questoes: lidas,
     trechos,
   }
+}
+
+const ITEM = /^([\s\S]+?)\n\n([abc])\) ([\s\S]+)$/
+/**
+ * A questão em itens da 2ª fase (Inventor): cada explicada é o item c de três passos seguidos
+ * (a e b de número), com o mesmo contexto. Explicada fora desse molde: a prova não abre.
+ */
+function agruparItens(questoes: readonly Questao[]): Questao[] | null {
+  const lidas = questoes.map((q) => {
+    const achado = ITEM.exec(q.enunciado)
+    return achado
+      ? {
+          contexto: (achado[1] as string).trim(),
+          letra: achado[2] as LetraDoItem,
+          pergunta: (achado[3] as string).trim(),
+        }
+      : null
+  })
+  const saida = [...questoes]
+  for (const [i, questao] of questoes.entries()) {
+    if (questao.tipo !== 'explicacao') continue
+    const itens = [i - 2, i - 1, i] as const
+    const ok = itens.every((k, n) => {
+      const lida = lidas[k]
+      return (
+        !!lida &&
+        lida.letra === (['a', 'b', 'c'] as const)[n] &&
+        lida.contexto === lidas[i]?.contexto &&
+        questoes[k]?.tipo === (n < 2 ? 'numero' : 'explicacao')
+      )
+    })
+    if (!ok) return null
+    for (const k of itens) {
+      const lida = lidas[k]
+      if (lida) saida[k] = { ...(questoes[k] as Questao), item: { ...lida, primeiro: i - 2 } }
+    }
+  }
+  return saida
 }
 
 /** O trecho que termina nesta questão (e que tem pausa depois); `null` no meio ou no fim. */
@@ -148,6 +222,14 @@ export function trechoQueTerminaEm(simulado: Simulado, index: number): number | 
 
 /** Só algarismos, até 4 (o que o teclado da tela escreve). */
 export const NUMERO_DO_TECLADO = /^\d{1,4}$/
+/** A resposta de uma explicada que tem texto, desenho ou fala (o valor dela em `resp`). */
+export const EXPLICADA = 'explicada'
+
+/** A resposta explicada (Inventor): o texto e, se houver, o desenho e a fala já enviados. */
+export type Explicacao = Readonly<{ texto: string; desenho?: ExamDrawingRef; fala?: ExamVoiceRef }>
+export const EXPLICACAO_VAZIA: Explicacao = { texto: '' }
+export const explicacaoFeita = (e: Explicacao | null | undefined) =>
+  !!e && (e.texto.trim() !== '' || !!e.desenho || !!e.fala)
 
 /**
  * A resposta guardada de cada questão: a escolha (id da alternativa) ou o número digitado. O
@@ -166,6 +248,11 @@ export function escolhasGuardadas(
       const numero = state.answer.trim()
       return NUMERO_DO_TECLADO.test(numero) ? numero : null
     }
+    if (questao.tipo === 'explicacao') {
+      if (state?.kind !== 'justification') return null
+      if (state.blank) return comBranco ? EM_BRANCO : null
+      return state.answer.trim() || state.drawing || state.voice ? EXPLICADA : null
+    }
     if (state?.kind !== 'choice' || !state.choiceId) return null
     if (state.choiceId === EM_BRANCO) return comBranco ? EM_BRANCO : null
     return questao.alternativas.some((a) => a.id === state.choiceId) ? state.choiceId : null
@@ -180,17 +267,67 @@ export function marcadasGuardadas(simulado: Simulado, view: ActivityPlayerView):
   )
 }
 
-type EstadoDaProva = Extract<ActivityInteractionState, { kind: 'choice' | 'numeric' }>
+/** As conferidas ("conferi", Inventor), como o servidor guardou no apoio de cada questão. */
+export function conferidasGuardadas(simulado: Simulado, view: ActivityPlayerView): boolean[] {
+  return simulado.questoes.map(
+    (questao) =>
+      view.interactions?.find((item) => item.stepId === questao.stepId)?.support?.checked === true,
+  )
+}
+
+/** As questões que já foram vistas com o relógio à vista (Inventor), pelo apoio do servidor. */
+export function relogioGuardado(simulado: Simulado, view: ActivityPlayerView): boolean[] {
+  return simulado.questoes.map(
+    (questao) =>
+      view.interactions?.find((item) => item.stepId === questao.stepId)?.support?.clockShown ===
+      true,
+  )
+}
+
+/** O texto, o desenho e a fala de cada explicada, como o servidor guardou (null nas outras). */
+export function explicacoesGuardadas(
+  simulado: Simulado,
+  view: ActivityPlayerView,
+): (Explicacao | null)[] {
+  return simulado.questoes.map((questao) => {
+    if (questao.tipo !== 'explicacao') return null
+    const state = view.interactions?.find((item) => item.stepId === questao.stepId)?.state
+    if (state?.kind !== 'justification' || state.blank) return EXPLICACAO_VAZIA
+    return {
+      texto: state.answer,
+      ...(state.drawing ? { desenho: state.drawing } : {}),
+      ...(state.voice ? { fala: state.voice } : {}),
+    }
+  })
+}
+
+type EstadoDaProva = Extract<
+  ActivityInteractionState,
+  { kind: 'choice' | 'numeric' | 'justification' }
+>
 
 /**
- * O estado que vai ao servidor: a escolha ou o número. Entregar sem resposta vai em branco (a
- * alternativa `blank` ou o número com `blank: true`); guardar sem resposta vai vazio.
+ * O estado que vai ao servidor: a escolha, o número ou a explicação. Entregar sem resposta vai em
+ * branco (a alternativa `blank`, ou o número e a explicação com `blank: true`); guardar sem
+ * resposta vai vazio.
  */
 export function estadoDaResposta(
   questao: Questao,
   valor: string | null,
   entregar: boolean,
+  explicacao?: Explicacao | null,
 ): EstadoDaProva {
+  if (questao.tipo === 'explicacao')
+    return explicacaoFeita(explicacao) && explicacao
+      ? {
+          kind: 'justification',
+          answer: explicacao.texto,
+          ...(explicacao.desenho ? { drawing: explicacao.desenho } : {}),
+          ...(explicacao.fala ? { voice: explicacao.fala } : {}),
+        }
+      : entregar
+        ? { kind: 'justification', answer: '', blank: true }
+        : { kind: 'justification', answer: explicacao?.texto ?? '' }
   if (questao.tipo === 'numero')
     return valor && valor !== EM_BRANCO
       ? { kind: 'numeric', answer: valor }
@@ -210,6 +347,15 @@ export function mesmoEstado(
     return atual.choiceId === desejado.choiceId
   if (atual.kind === 'numeric' && desejado.kind === 'numeric')
     return atual.answer === desejado.answer && !!atual.blank === !!desejado.blank
+  if (atual.kind === 'justification' && desejado.kind === 'justification')
+    return (
+      atual.answer === desejado.answer &&
+      !!atual.blank === !!desejado.blank &&
+      atual.drawing?.key === desejado.drawing?.key &&
+      atual.drawing?.bytes === desejado.drawing?.bytes &&
+      atual.voice?.key === desejado.voice?.key &&
+      atual.voice?.bytes === desejado.voice?.bytes
+    )
   return false
 }
 
@@ -228,9 +374,12 @@ export type Correcao = Readonly<{
   comoPensar: string
   /** A aula do curso (o jogo da mesma parada no Básico da faixa). */
   aula: number | null
+  /** Só na explicada (Inventor): um jeito de resolver e a rubrica do adulto (10, 6, 2 e 0). */
+  respostaModelo?: string
+  rubrica?: readonly string[]
 }>
 
-const AULA = /^(?:explorador|construtor)-aula-(\d{1,2})$/
+const AULA = /^(?:explorador|construtor|inventor)-aula-(\d{1,2})$/
 export function aulaDaHabilidade(skillKey: string | null | undefined): number | null {
   const match = skillKey ? AULA.exec(skillKey) : null
   const aula = match ? Number(match[1]) : Number.NaN
@@ -251,8 +400,14 @@ export function corrigir(simulado: Simulado, view: ActivityPlayerView): Correcao
     const escolhida = escolhas[index] ?? null
     const escolha = escolhida === EM_BRANCO ? null : escolhida
     const certa = review?.answerId ?? null
-    // A de número não tem alternativa: o acerto é o resultado que o servidor deu à resposta.
-    const acertou = certa ? escolha === certa : resposta?.result === 'passed'
+    // A de número não tem alternativa: o acerto é o resultado que o servidor deu à resposta. A
+    // explicada não tem acerto: o adulto confere pela rubrica.
+    const acertou =
+      questao.tipo === 'explicacao'
+        ? false
+        : certa
+          ? escolha === certa
+          : resposta?.result === 'passed'
     return {
       escolha,
       certa,
@@ -261,6 +416,8 @@ export function corrigir(simulado: Simulado, view: ActivityPlayerView): Correcao
       porque: resposta?.feedback ?? '',
       comoPensar: review?.explanation ?? '',
       aula: aulaDaHabilidade(review?.skillKey),
+      ...(review?.sampleResponse ? { respostaModelo: review.sampleResponse } : {}),
+      ...(review?.rubric ? { rubrica: review.rubric } : {}),
     }
   })
 }

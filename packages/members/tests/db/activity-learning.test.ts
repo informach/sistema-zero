@@ -7,7 +7,7 @@ import {
 } from '@sistemazero/core/activity-attempts'
 import {
   ActivityAssessmentCandidatesSchema,
-  ActivityGuardianLearningReportSchema,
+  ActivityGuardianLearningReportStoredSchema,
   ActivityLearningReportSchema,
 } from '@sistemazero/core/activity-learning'
 import { ActivityPublicationContentSchema } from '@sistemazero/core/activity-library'
@@ -143,7 +143,7 @@ describe.skipIf(!accessRightsDatabaseUrl)(
         `/members/parents/children/${kid.profileId}/activity-learning`,
       )
       expect(result.status).toBe(200)
-      return ActivityGuardianLearningReportSchema.parse(result.body)
+      return ActivityGuardianLearningReportStoredSchema.parse(result.body)
     }
     async function candidates(kid: Child, libraryId: string) {
       const result = await h.call(

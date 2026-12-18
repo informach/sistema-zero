@@ -1,0 +1,1248 @@
+{
+  "schemaVersion": 1,
+  "kind": "library",
+  "sourceNamespace": "sistemazero.matematica.olimpica.avaliacoes",
+  "key": "avaliacao-obmep-1-fase-2",
+  "contentVersion": 2,
+  "library": {
+    "slug": "avaliacao-obmep-1-fase-2",
+    "title": "Avaliação reservada · OBMEP 1 · 2ª fase",
+    "description": "Simulado autoral no formato da prova OBMEP 1 · 2ª fase: 6 questões com figura, cada uma com os itens a e b (resposta em número) e c (explicação escrita, desenhada ou falada, que o adulto corrige pela rubrica). Até 20 pontos por questão. Não é prova oficial nem tem nota de corte.",
+    "curriculumFramework": null
+  },
+  "activities": [
+    {
+      "sourceNamespace": "sistemazero.matematica.olimpica",
+      "key": "exam.mo.obmep-1-fase-2",
+      "contentVersion": 2,
+      "content": {
+        "title": "Simulado · OBMEP 1 · 2ª fase",
+        "description": "Simulado autoral no formato da prova OBMEP 1 · 2ª fase: 6 questões com figura, cada uma com os itens a e b (resposta em número) e c (explicação escrita, desenhada ou falada, que o adulto corrige pela rubrica). Até 20 pontos por questão. Não é prova oficial nem tem nota de corte.",
+        "objectives": [
+          {
+            "key": "objetivo",
+            "observableResult": "Registrar as respostas do simulado e revisar as relações matemáticas depois do encerramento.",
+            "criterionKeys": [
+              "questao-01-a",
+              "questao-01-b",
+              "questao-01-c",
+              "questao-02-a",
+              "questao-02-b",
+              "questao-02-c",
+              "questao-03-a",
+              "questao-03-b",
+              "questao-03-c",
+              "questao-04-a",
+              "questao-04-b",
+              "questao-04-c",
+              "questao-05-a",
+              "questao-05-b",
+              "questao-05-c",
+              "questao-06-a",
+              "questao-06-b",
+              "questao-06-c"
+            ]
+          }
+        ],
+        "criteria": [
+          {
+            "key": "questao-01-a",
+            "statement": "Questão 1: A fração do que sobrou, não do total (item a).",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "questao-01-b",
+            "statement": "Questão 1: A fração do que sobrou, não do total (item b).",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "questao-01-c",
+            "statement": "Questão 1: A fração do que sobrou, não do total (item c).",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "questao-02-a",
+            "statement": "Questão 2: Mesas e cadeiras: a regra que nunca dá ímpar (item a).",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "questao-02-b",
+            "statement": "Questão 2: Mesas e cadeiras: a regra que nunca dá ímpar (item b).",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "questao-02-c",
+            "statement": "Questão 2: Mesas e cadeiras: a regra que nunca dá ímpar (item c).",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "questao-03-a",
+            "statement": "Questão 3: Quadrado mágico 3 × 3: completar e saber por que o centro é 5 (item a).",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "questao-03-b",
+            "statement": "Questão 3: Quadrado mágico 3 × 3: completar e saber por que o centro é 5 (item b).",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "questao-03-c",
+            "statement": "Questão 3: Quadrado mágico 3 × 3: completar e saber por que o centro é 5 (item c).",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "questao-04-a",
+            "statement": "Questão 4: Códigos sem letras vizinhas iguais: cada letra a mais dobra (item a).",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "questao-04-b",
+            "statement": "Questão 4: Códigos sem letras vizinhas iguais: cada letra a mais dobra (item b).",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "questao-04-c",
+            "statement": "Questão 4: Códigos sem letras vizinhas iguais: cada letra a mais dobra (item c).",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "questao-05-a",
+            "statement": "Questão 5: Dominós no tabuleiro sem dois cantos: a cor que não muda (item a).",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "questao-05-b",
+            "statement": "Questão 5: Dominós no tabuleiro sem dois cantos: a cor que não muda (item b).",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "questao-05-c",
+            "statement": "Questão 5: Dominós no tabuleiro sem dois cantos: a cor que não muda (item c).",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "questao-06-a",
+            "statement": "Questão 6: Cantos recortados: a área muda e o contorno não (item a).",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "questao-06-b",
+            "statement": "Questão 6: Cantos recortados: a área muda e o contorno não (item b).",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "questao-06-c",
+            "statement": "Questão 6: Cantos recortados: a área muda e o contorno não (item c).",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          }
+        ],
+        "skillsPracticed": ["planejar", "testar"],
+        "curricularReferences": [],
+        "startingInstructions": "São 6 questões, cada uma com os itens a, b e c, em trechos com pausa. Nos itens a e b a resposta é um número, no teclado da tela. No item c, explique do seu jeito: escrevendo, desenhando ou falando. O Zappy lê cada item. A correção aparece depois de entregar. O relógio fica escondido; a prova de verdade tem 3 horas.",
+        "playtestProcedure": [],
+        "homeGuide": null,
+        "professionalGuide": null,
+        "homeGuidance": [
+          "Leia sem enfatizar a resposta. Peça que a pessoa mostre sua estratégia.",
+          "Depois da correção, proponha outro caso e registre o apoio utilizado."
+        ],
+        "professionalGuidance": [
+          "Conferir a relação matemática e as condições do enunciado.",
+          "Usar a rubrica para justificativas; quantidade de texto não determina correção.",
+          "Seis questões de até 20 pontos; a=4, b=6, c=10 na rubrica deste simulado. Métodos alternativos corretos são aceitos.",
+          "A conclusão registra a entrega, não uma nota de aprovação. A pontuação ponderada Canguru deve ser calculada pela regra acima após encerrar; o player nativo não soma esses pesos automaticamente."
+        ],
+        "variants": [
+          {
+            "key": "prova",
+            "title": "OBMEP 1 · 2ª fase",
+            "modality": "interactive",
+            "interactionPolicy": {
+              "mode": "assessment"
+            },
+            "audience": "home",
+            "devices": ["desktop", "tablet", "phone"],
+            "format": "solve",
+            "authorialContribution": "Construir uma solução, registrar o raciocínio e conferir as condições.",
+            "requiredChanges": [],
+            "baseline": null,
+            "solution": null,
+            "estimatedMinutes": 180,
+            "prerequisites": [],
+            "supports": [
+              "Exemplos numéricos antes da generalização. Diagrama, tabela e expressão conectados explicitamente. Planejar em etapas."
+            ],
+            "alternatives": [
+              "Responder por desenho ou fala com registro fiel por quem acompanha.",
+              "Usar botões e teclado quando o gesto motor não é o objetivo."
+            ],
+            "steps": [
+              {
+                "key": "questao-01-a",
+                "title": "Questão 1 · item a",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "A Bia tem 120 figurinhas. Primeiro, ela dá um terço delas à irmã. Depois, dá um quarto das que sobraram a um amigo.\n\na) Quantas figurinhas sobram depois da primeira doação?",
+                    "hints": [],
+                    "kind": "numeric",
+                    "config": {
+                      "answerLabel": "Resposta",
+                      "acceptedForms": ["integer"],
+                      "unit": {
+                        "symbol": "figurinhas"
+                      }
+                    },
+                    "solution": {
+                      "value": 80,
+                      "tolerance": 0,
+                      "misreads": [
+                        {
+                          "value": 40,
+                          "feedback": "Essa é a parte que foi para a irmã. A pergunta é o que ficou com a Bia."
+                        }
+                      ],
+                      "explanation": "Divida a barra das 120 em 3 partes iguais: cada parte tem 120 ÷ 3 = 40. Uma parte vai para a irmã e ficam 2 partes: 40 + 40 = 80."
+                    },
+                    "figure": {
+                      "kind": "explorador",
+                      "title": "As figurinhas da Bia e as duas doações",
+                      "description": "Uma barra inteira com a legenda 120 figurinhas. Embaixo, dois cartões em ordem: primeiro, um terço para a irmã; depois, um quarto do que sobrou para o amigo.",
+                      "desenho": "in2-barra-fracoes",
+                      "valores": {
+                        "total": 120,
+                        "coisa": "figurinhas",
+                        "primeiro": ["um terço", "para a irmã"],
+                        "segundo": ["um quarto do", "que sobrou", "para o amigo"]
+                      }
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "inventor-aula-02",
+                  "problemFamilyKey": "simulado-inventor:obmep-1-fase-2:q1:a",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "exam.mo.obmep-1-fase-2.v2.1a"
+                },
+                "criterionKeys": ["questao-01-a"],
+                "assets": []
+              },
+              {
+                "key": "questao-01-b",
+                "title": "Questão 1 · item b",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "A Bia tem 120 figurinhas. Primeiro, ela dá um terço delas à irmã. Depois, dá um quarto das que sobraram a um amigo.\n\nb) Quantas figurinhas sobram depois das duas doações?",
+                    "hints": [],
+                    "kind": "numeric",
+                    "config": {
+                      "answerLabel": "Resposta",
+                      "acceptedForms": ["integer"],
+                      "unit": {
+                        "symbol": "figurinhas"
+                      }
+                    },
+                    "solution": {
+                      "value": 60,
+                      "tolerance": 0,
+                      "misreads": [
+                        {
+                          "value": 50,
+                          "feedback": "Tirou um quarto das 120. O quarto é das 80 que sobraram, não da coleção inteira."
+                        },
+                        {
+                          "value": 20,
+                          "feedback": "Essa é a parte que foi para o amigo. A pergunta é o que ficou com a Bia."
+                        }
+                      ],
+                      "explanation": "Agora a barra é a das 80 que sobraram. Dividida em 4 partes iguais, cada uma tem 80 ÷ 4 = 20. Uma vai para o amigo e ficam 3: 20 + 20 + 20 = 60."
+                    },
+                    "figure": {
+                      "kind": "explorador",
+                      "title": "As figurinhas da Bia e as duas doações",
+                      "description": "Uma barra inteira com a legenda 120 figurinhas. Embaixo, dois cartões em ordem: primeiro, um terço para a irmã; depois, um quarto do que sobrou para o amigo.",
+                      "desenho": "in2-barra-fracoes",
+                      "valores": {
+                        "total": 120,
+                        "coisa": "figurinhas",
+                        "primeiro": ["um terço", "para a irmã"],
+                        "segundo": ["um quarto do", "que sobrou", "para o amigo"]
+                      }
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "inventor-aula-02",
+                  "problemFamilyKey": "simulado-inventor:obmep-1-fase-2:q1:b",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "exam.mo.obmep-1-fase-2.v2.1b"
+                },
+                "criterionKeys": ["questao-01-b"],
+                "assets": []
+              },
+              {
+                "key": "questao-01-c",
+                "title": "Questão 1 · item c",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "A Bia tem 120 figurinhas. Primeiro, ela dá um terço delas à irmã. Depois, dá um quarto das que sobraram a um amigo.\n\nc) Com qualquer quantidade que dê para dividir assim, sobra a metade da coleção. Explique por quê, com palavras ou barras.",
+                    "hints": [],
+                    "kind": "justification",
+                    "config": {
+                      "answerLabel": "Explique do seu jeito",
+                      "maxLength": 4000
+                    },
+                    "solution": {
+                      "sampleResponse": "Divido a barra da coleção em 6 partes iguais. Um terço são 2 dessas partes: saem 2 e ficam 4. Um quarto dessas 4 partes é 1 parte: sai 1 e ficam 3. Três partes de seis são a metade da barra. O desenho vale seja qual for a quantidade de figurinhas em cada parte, então serve para qualquer coleção.",
+                      "rubric": [
+                        "10 pontos: Mostra, com a barra em partes iguais (ou em palavras), que ficam 2 terços, que um quarto disso é 1 parte de 6 e que sobram 3 de 6, e diz que o raciocínio não depende da quantidade.",
+                        "6 pontos: Testa dois ou mais exemplos (120 dá 60, 60 dá 30) e conclui a metade sem dizer por que vale para todos; ou desenha as barras certas sem chegar à metade.",
+                        "2 pontos: Só afirma que sobra a metade, ou repete a conta das 120 figurinhas.",
+                        "0 ponto: Em branco, ou diz que não sobra a metade."
+                      ],
+                      "explanation": "Divido a barra da coleção em 6 partes iguais. Um terço são 2 dessas partes: saem 2 e ficam 4. Um quarto dessas 4 partes é 1 parte: sai 1 e ficam 3. Três partes de seis são a metade da barra. O desenho vale seja qual for a quantidade de figurinhas em cada parte, então serve para qualquer coleção.\n\nEm símbolos: Fica 2/3 da coleção e depois 3/4 disso: 2/3 × 3/4 = 6/12 = 1/2."
+                    },
+                    "figure": {
+                      "kind": "explorador",
+                      "title": "As figurinhas da Bia e as duas doações",
+                      "description": "Uma barra inteira com a legenda 120 figurinhas. Embaixo, dois cartões em ordem: primeiro, um terço para a irmã; depois, um quarto do que sobrou para o amigo.",
+                      "desenho": "in2-barra-fracoes",
+                      "valores": {
+                        "total": 120,
+                        "coisa": "figurinhas",
+                        "primeiro": ["um terço", "para a irmã"],
+                        "segundo": ["um quarto do", "que sobrou", "para o amigo"]
+                      }
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "inventor-aula-02",
+                  "problemFamilyKey": "simulado-inventor:obmep-1-fase-2:q1:c",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "exam.mo.obmep-1-fase-2.v2.1c"
+                },
+                "criterionKeys": ["questao-01-c"],
+                "assets": []
+              },
+              {
+                "key": "questao-02-a",
+                "title": "Questão 2 · item a",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Mesas quadradas são juntadas em fila. Cada mesa tem uma cadeira em cima e uma embaixo, e há uma cadeira em cada ponta da fila.\n\na) Quantas cadeiras tem uma fila de 4 mesas?",
+                    "hints": [],
+                    "kind": "numeric",
+                    "config": {
+                      "answerLabel": "Resposta",
+                      "acceptedForms": ["integer"],
+                      "unit": {
+                        "symbol": "cadeiras"
+                      }
+                    },
+                    "solution": {
+                      "value": 10,
+                      "tolerance": 0,
+                      "misreads": [
+                        {
+                          "value": 8,
+                          "feedback": "Contou as de cima e as de baixo, mas faltaram as 2 cadeiras das pontas."
+                        },
+                        {
+                          "value": 16,
+                          "feedback": "Contou 4 cadeiras em cada mesa, como se estivessem separadas. Na fila, os lados se juntam."
+                        }
+                      ],
+                      "explanation": "Siga a figura: 1 mesa tem 4 cadeiras, e cada mesa a mais traz 2 (uma em cima, uma embaixo): 4, 6, 8, 10. Ou conte direto: 4 em cima, 4 embaixo e 2 nas pontas, 10."
+                    },
+                    "figure": {
+                      "kind": "explorador",
+                      "title": "Uma mesa sozinha e três mesas em fila",
+                      "description": "À esquerda, uma mesa sozinha com 4 cadeiras: uma em cima, uma embaixo e uma em cada lado. À direita, três mesas juntas em fila, com 3 cadeiras em cima, 3 embaixo e uma em cada ponta: 8 cadeiras.",
+                      "desenho": "in2-mesas",
+                      "valores": {
+                        "fila": 3
+                      }
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "inventor-aula-09",
+                  "problemFamilyKey": "simulado-inventor:obmep-1-fase-2:q2:a",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "exam.mo.obmep-1-fase-2.v2.2a"
+                },
+                "criterionKeys": ["questao-02-a"],
+                "assets": []
+              },
+              {
+                "key": "questao-02-b",
+                "title": "Questão 2 · item b",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Mesas quadradas são juntadas em fila. Cada mesa tem uma cadeira em cima e uma embaixo, e há uma cadeira em cada ponta da fila.\n\nb) Quantas mesas tem a fila com 40 cadeiras?",
+                    "hints": [],
+                    "kind": "numeric",
+                    "config": {
+                      "answerLabel": "Resposta",
+                      "acceptedForms": ["integer"],
+                      "unit": {
+                        "symbol": "mesas"
+                      }
+                    },
+                    "solution": {
+                      "value": 19,
+                      "tolerance": 0,
+                      "misreads": [
+                        {
+                          "value": 20,
+                          "feedback": "Dividiu 40 por 2, mas 2 das cadeiras ficam nas pontas, não nas mesas."
+                        },
+                        {
+                          "value": 10,
+                          "feedback": "Dividiu por 4, como numa mesa sozinha. Na fila, cada mesa tem só 2 cadeiras."
+                        },
+                        {
+                          "value": 38,
+                          "feedback": "Tirou as 2 cadeiras das pontas, mas faltou dividir: cada mesa tem uma em cima e uma embaixo."
+                        }
+                      ],
+                      "explanation": "Tire as 2 cadeiras das pontas: sobram 38. Elas ficam em cima e embaixo, 2 por mesa: 38 ÷ 2 = 19 mesas. Confira: 19 em cima, 19 embaixo e 2 nas pontas, 40.\n\nEm símbolos: (40 − 2) ÷ 2 = 19."
+                    },
+                    "figure": {
+                      "kind": "explorador",
+                      "title": "Uma mesa sozinha e três mesas em fila",
+                      "description": "À esquerda, uma mesa sozinha com 4 cadeiras: uma em cima, uma embaixo e uma em cada lado. À direita, três mesas juntas em fila, com 3 cadeiras em cima, 3 embaixo e uma em cada ponta: 8 cadeiras.",
+                      "desenho": "in2-mesas",
+                      "valores": {
+                        "fila": 3
+                      }
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "inventor-aula-09",
+                  "problemFamilyKey": "simulado-inventor:obmep-1-fase-2:q2:b",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "exam.mo.obmep-1-fase-2.v2.2b"
+                },
+                "criterionKeys": ["questao-02-b"],
+                "assets": []
+              },
+              {
+                "key": "questao-02-c",
+                "title": "Questão 2 · item c",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Mesas quadradas são juntadas em fila. Cada mesa tem uma cadeira em cima e uma embaixo, e há uma cadeira em cada ponta da fila.\n\nc) Alguma fila acomoda exatamente 35 pessoas, sem sobrar cadeira? Explique como você sabe.",
+                    "hints": [],
+                    "kind": "justification",
+                    "config": {
+                      "answerLabel": "Explique do seu jeito",
+                      "maxLength": 4000
+                    },
+                    "solution": {
+                      "sampleResponse": "Não. As cadeiras vêm de 2 em 2: duas por mesa (uma em cima, uma embaixo) e duas nas pontas. Por isso toda fila tem um número par de cadeiras: 4, 6, 8, … 34, 36. O 35 é ímpar, fica entre 34 e 36, e sempre sobra uma cadeira.",
+                      "rubric": [
+                        "10 pontos: Responde que não e explica por que o total de cadeiras é sempre par (as cadeiras vêm de 2 em 2).",
+                        "6 pontos: Mostra a lista ou a tabela passando de 34 para 36 sem dizer por que nunca dá ímpar.",
+                        "2 pontos: Responde só \"não\".",
+                        "0 ponto: Em branco, ou responde \"sim\"."
+                      ],
+                      "explanation": "Não. As cadeiras vêm de 2 em 2: duas por mesa (uma em cima, uma embaixo) e duas nas pontas. Por isso toda fila tem um número par de cadeiras: 4, 6, 8, … 34, 36. O 35 é ímpar, fica entre 34 e 36, e sempre sobra uma cadeira.\n\nEm símbolos: n mesas têm 2 × n + 2 cadeiras, um número par."
+                    },
+                    "figure": {
+                      "kind": "explorador",
+                      "title": "Uma mesa sozinha e três mesas em fila",
+                      "description": "À esquerda, uma mesa sozinha com 4 cadeiras: uma em cima, uma embaixo e uma em cada lado. À direita, três mesas juntas em fila, com 3 cadeiras em cima, 3 embaixo e uma em cada ponta: 8 cadeiras.",
+                      "desenho": "in2-mesas",
+                      "valores": {
+                        "fila": 3
+                      }
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "inventor-aula-09",
+                  "problemFamilyKey": "simulado-inventor:obmep-1-fase-2:q2:c",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "exam.mo.obmep-1-fase-2.v2.2c"
+                },
+                "criterionKeys": ["questao-02-c"],
+                "assets": []
+              },
+              {
+                "key": "questao-03-a",
+                "title": "Questão 3 · item a",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Os números de 1 a 9 vão nas nove casas de um quadrado 3 × 3, um em cada casa. Cada linha, cada coluna e cada diagonal tem a mesma soma.\n\na) Qual é a soma de cada linha?",
+                    "hints": [],
+                    "kind": "numeric",
+                    "config": {
+                      "answerLabel": "Resposta",
+                      "acceptedForms": ["integer"]
+                    },
+                    "solution": {
+                      "value": 15,
+                      "tolerance": 0,
+                      "misreads": [
+                        {
+                          "value": 45,
+                          "feedback": "Somou de 1 a 9. Esse é o total das três linhas juntas; cada linha tem a terça parte."
+                        },
+                        {
+                          "value": 25,
+                          "feedback": "Somou os números já colocados. A soma de uma linha sai do total de 1 a 9."
+                        }
+                      ],
+                      "explanation": "Some tudo de 1 a 9: 1 + 2 + … + 9 = 45. As três linhas juntas usam as nove casas, uma vez cada, e têm a mesma soma: cada uma tem 45 ÷ 3 = 15."
+                    },
+                    "figure": {
+                      "kind": "explorador",
+                      "title": "O quadrado mágico começado",
+                      "description": "Um quadrado 3 × 3 com quatro números colocados: 8 no canto de cima à esquerda, 6 no canto de cima à direita, 7 no meio da coluna da direita e 4 no canto de baixo à esquerda. A casa do meio da linha de baixo tem um ponto de interrogação.",
+                      "desenho": "in2-quadrado-magico",
+                      "valores": {
+                        "casas": [[8, 0, 6], [0, 0, 7], [4, 0, 0]],
+                        "marcada": [2, 1]
+                      }
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "inventor-aula-27",
+                  "problemFamilyKey": "simulado-inventor:obmep-1-fase-2:q3:a",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "exam.mo.obmep-1-fase-2.v2.3a"
+                },
+                "criterionKeys": ["questao-03-a"],
+                "assets": []
+              },
+              {
+                "key": "questao-03-b",
+                "title": "Questão 3 · item b",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Os números de 1 a 9 vão nas nove casas de um quadrado 3 × 3, um em cada casa. Cada linha, cada coluna e cada diagonal tem a mesma soma.\n\nb) Qual número vai no meio da linha de baixo?",
+                    "hints": [],
+                    "kind": "numeric",
+                    "config": {
+                      "answerLabel": "Resposta",
+                      "acceptedForms": ["integer"]
+                    },
+                    "solution": {
+                      "value": 9,
+                      "tolerance": 0,
+                      "misreads": [
+                        {
+                          "value": 11,
+                          "feedback": "Fez 15 − 4, mas a linha de baixo tem mais uma casa vazia, o canto da direita."
+                        },
+                        {
+                          "value": 2,
+                          "feedback": "Esse é o canto de baixo à direita: 6 + 7 + 2 = 15. Falta mais um passo."
+                        },
+                        {
+                          "value": 5,
+                          "feedback": "Esse é o centro. A casa marcada fica embaixo dele."
+                        }
+                      ],
+                      "explanation": "Cada linha soma 15. Na coluna da direita: 6 + 7 = 13, então o canto de baixo é 2. Na linha de baixo: 4 + 2 = 6, então o meio é 15 − 6 = 9. Confira na coluna do meio: 1 + 5 + 9 = 15."
+                    },
+                    "figure": {
+                      "kind": "explorador",
+                      "title": "O quadrado mágico começado",
+                      "description": "Um quadrado 3 × 3 com quatro números colocados: 8 no canto de cima à esquerda, 6 no canto de cima à direita, 7 no meio da coluna da direita e 4 no canto de baixo à esquerda. A casa do meio da linha de baixo tem um ponto de interrogação.",
+                      "desenho": "in2-quadrado-magico",
+                      "valores": {
+                        "casas": [[8, 0, 6], [0, 0, 7], [4, 0, 0]],
+                        "marcada": [2, 1]
+                      }
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "inventor-aula-27",
+                  "problemFamilyKey": "simulado-inventor:obmep-1-fase-2:q3:b",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "exam.mo.obmep-1-fase-2.v2.3b"
+                },
+                "criterionKeys": ["questao-03-b"],
+                "assets": []
+              },
+              {
+                "key": "questao-03-c",
+                "title": "Questão 3 · item c",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Os números de 1 a 9 vão nas nove casas de um quadrado 3 × 3, um em cada casa. Cada linha, cada coluna e cada diagonal tem a mesma soma.\n\nc) Explique por que o centro tem que ser 5, em qualquer quadrado assim.",
+                    "hints": [],
+                    "kind": "justification",
+                    "config": {
+                      "answerLabel": "Explique do seu jeito",
+                      "maxLength": 4000
+                    },
+                    "solution": {
+                      "sampleResponse": "Cada linha soma 15. Pelo centro passam quatro linhas: a linha do meio, a coluna do meio e as duas diagonais, que juntas somam 4 × 15 = 60. Nessas quatro linhas aparecem as nove casas: cada uma das oito de fora uma vez e o centro quatro vezes. Então 45 mais três vezes o centro dá 60: três vezes o centro é 15, e o centro é 5.",
+                      "rubric": [
+                        "10 pontos: Usa que cada linha soma 15 e explica, com as quatro linhas que passam pelo centro (ou com os pares de casas opostas pelo centro), por que só o 5 serve.",
+                        "6 pontos: Acha a soma 15 e testa números no centro (mostra que 9 ou 1 não dão certo) sem concluir para todos; ou faz a conta das quatro linhas com um erro no fim.",
+                        "2 pontos: Só afirma que é 5, ou diz apenas que o 5 é o número do meio de 1 a 9.",
+                        "0 ponto: Em branco, ou diz que o centro pode ser outro número."
+                      ],
+                      "explanation": "Cada linha soma 15. Pelo centro passam quatro linhas: a linha do meio, a coluna do meio e as duas diagonais, que juntas somam 4 × 15 = 60. Nessas quatro linhas aparecem as nove casas: cada uma das oito de fora uma vez e o centro quatro vezes. Então 45 mais três vezes o centro dá 60: três vezes o centro é 15, e o centro é 5.\n\nEm símbolos: 4 × 15 = 45 + 3 × centro, então 3 × centro = 15 e centro = 5."
+                    },
+                    "figure": {
+                      "kind": "explorador",
+                      "title": "O quadrado mágico começado",
+                      "description": "Um quadrado 3 × 3 com quatro números colocados: 8 no canto de cima à esquerda, 6 no canto de cima à direita, 7 no meio da coluna da direita e 4 no canto de baixo à esquerda. A casa do meio da linha de baixo tem um ponto de interrogação.",
+                      "desenho": "in2-quadrado-magico",
+                      "valores": {
+                        "casas": [[8, 0, 6], [0, 0, 7], [4, 0, 0]],
+                        "marcada": [2, 1]
+                      }
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "inventor-aula-27",
+                  "problemFamilyKey": "simulado-inventor:obmep-1-fase-2:q3:c",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "exam.mo.obmep-1-fase-2.v2.3c"
+                },
+                "criterionKeys": ["questao-03-c"],
+                "assets": []
+              },
+              {
+                "key": "questao-04-a",
+                "title": "Questão 4 · item a",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Um código usa só as letras A, B e C, que podem se repetir, mas nunca lado a lado: ABA vale, AAB não vale.\n\na) Quantos códigos de 2 letras existem?",
+                    "hints": [],
+                    "kind": "numeric",
+                    "config": {
+                      "answerLabel": "Resposta",
+                      "acceptedForms": ["integer"],
+                      "unit": {
+                        "symbol": "códigos"
+                      }
+                    },
+                    "solution": {
+                      "value": 6,
+                      "tolerance": 0,
+                      "misreads": [
+                        {
+                          "value": 9,
+                          "feedback": "Contou também AA, BB e CC, que têm letras iguais lado a lado."
+                        },
+                        {
+                          "value": 3,
+                          "feedback": "Contou AB e BA como um só. A ordem muda o código: são dois diferentes."
+                        }
+                      ],
+                      "explanation": "Comece por A: AB e AC. Por B: BA e BC. Por C: CA e CB. São 3 começos com 2 jeitos cada: 6 códigos."
+                    },
+                    "figure": {
+                      "kind": "explorador",
+                      "title": "As letras do código e dois exemplos",
+                      "description": "Três peças com as letras A, B e C. Embaixo, dois exemplos: o código ABA, marcado como válido, e o código AAB, marcado como não válido, porque tem duas letras A lado a lado.",
+                      "desenho": "in2-codigos",
+                      "valores": {
+                        "letras": ["A", "B", "C"],
+                        "vale": "ABA",
+                        "naoVale": "AAB"
+                      }
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "inventor-aula-19",
+                  "problemFamilyKey": "simulado-inventor:obmep-1-fase-2:q4:a",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "exam.mo.obmep-1-fase-2.v2.4a"
+                },
+                "criterionKeys": ["questao-04-a"],
+                "assets": []
+              },
+              {
+                "key": "questao-04-b",
+                "title": "Questão 4 · item b",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Um código usa só as letras A, B e C, que podem se repetir, mas nunca lado a lado: ABA vale, AAB não vale.\n\nb) Quantos códigos de 3 letras existem? Organize numa árvore.",
+                    "hints": [],
+                    "kind": "numeric",
+                    "config": {
+                      "answerLabel": "Resposta",
+                      "acceptedForms": ["integer"],
+                      "unit": {
+                        "symbol": "códigos"
+                      }
+                    },
+                    "solution": {
+                      "value": 12,
+                      "tolerance": 0,
+                      "misreads": [
+                        {
+                          "value": 27,
+                          "feedback": "Contou todos, inclusive os que têm letras iguais lado a lado, como AAB."
+                        },
+                        {
+                          "value": 18,
+                          "feedback": "Pôs 3 letras depois de cada código de 2. A nova não pode repetir a vizinha: são só 2."
+                        }
+                      ],
+                      "explanation": "Faça a árvore a partir do A: AB vira ABA e ABC; AC vira ACA e ACB. São 4 códigos começando com A. Com B e com C também são 4: 4 + 4 + 4 = 12.\n\nEm símbolos: 3 × 2 × 2 = 12."
+                    },
+                    "figure": {
+                      "kind": "explorador",
+                      "title": "As letras do código e dois exemplos",
+                      "description": "Três peças com as letras A, B e C. Embaixo, dois exemplos: o código ABA, marcado como válido, e o código AAB, marcado como não válido, porque tem duas letras A lado a lado.",
+                      "desenho": "in2-codigos",
+                      "valores": {
+                        "letras": ["A", "B", "C"],
+                        "vale": "ABA",
+                        "naoVale": "AAB"
+                      }
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "inventor-aula-19",
+                  "problemFamilyKey": "simulado-inventor:obmep-1-fase-2:q4:b",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "exam.mo.obmep-1-fase-2.v2.4b"
+                },
+                "criterionKeys": ["questao-04-b"],
+                "assets": []
+              },
+              {
+                "key": "questao-04-c",
+                "title": "Questão 4 · item c",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Um código usa só as letras A, B e C, que podem se repetir, mas nunca lado a lado: ABA vale, AAB não vale.\n\nc) Explique, com palavras, por que cada letra a mais dobra a quantidade de códigos.",
+                    "hints": [],
+                    "kind": "justification",
+                    "config": {
+                      "answerLabel": "Explique do seu jeito",
+                      "maxLength": 4000
+                    },
+                    "solution": {
+                      "sampleResponse": "Pego um código pronto e ponho mais uma letra no fim. Ela só precisa ser diferente da última letra do código, então sobram sempre 2 letras. Assim cada código vira 2 códigos novos, todos diferentes: a quantidade dobra. Por isso vai 3, 6, 12, 24…",
+                      "rubric": [
+                        "10 pontos: Diz que cada código tem exatamente 2 jeitos de continuar (qualquer letra menos a última) e que, por isso, a quantidade dobra a cada letra.",
+                        "6 pontos: Mostra a árvore ou a lista 3, 6, 12 e percebe que dobra, sem dizer por que são sempre 2 escolhas.",
+                        "2 pontos: Só afirma que dobra ou que \"multiplica por 2\".",
+                        "0 ponto: Em branco, ou diz que não dobra (por exemplo, que triplica)."
+                      ],
+                      "explanation": "Pego um código pronto e ponho mais uma letra no fim. Ela só precisa ser diferente da última letra do código, então sobram sempre 2 letras. Assim cada código vira 2 códigos novos, todos diferentes: a quantidade dobra. Por isso vai 3, 6, 12, 24…\n\nEm símbolos: Com 1, 2, 3, 4 letras: 3, 3 × 2, 3 × 2 × 2, 3 × 2 × 2 × 2."
+                    },
+                    "figure": {
+                      "kind": "explorador",
+                      "title": "As letras do código e dois exemplos",
+                      "description": "Três peças com as letras A, B e C. Embaixo, dois exemplos: o código ABA, marcado como válido, e o código AAB, marcado como não válido, porque tem duas letras A lado a lado.",
+                      "desenho": "in2-codigos",
+                      "valores": {
+                        "letras": ["A", "B", "C"],
+                        "vale": "ABA",
+                        "naoVale": "AAB"
+                      }
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "inventor-aula-19",
+                  "problemFamilyKey": "simulado-inventor:obmep-1-fase-2:q4:c",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "exam.mo.obmep-1-fase-2.v2.4c"
+                },
+                "criterionKeys": ["questao-04-c"],
+                "assets": []
+              },
+              {
+                "key": "questao-05-a",
+                "title": "Questão 5 · item a",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Um tabuleiro 4 × 4 é pintado como o de xadrez. Tiram-se os dois cantos opostos, ambos claros: de cima à esquerda e de baixo à direita. Um dominó cobre duas casas vizinhas.\n\na) Quantas casas claras sobraram?",
+                    "hints": [],
+                    "kind": "numeric",
+                    "config": {
+                      "answerLabel": "Resposta",
+                      "acceptedForms": ["integer"],
+                      "unit": {
+                        "symbol": "casas"
+                      }
+                    },
+                    "solution": {
+                      "value": 6,
+                      "tolerance": 0,
+                      "misreads": [
+                        {
+                          "value": 8,
+                          "feedback": "Contou as claras do tabuleiro inteiro. Os dois cantos tirados eram claros."
+                        },
+                        {
+                          "value": 7,
+                          "feedback": "Tirou um canto só das claras. Os dois cantos opostos têm a mesma cor."
+                        }
+                      ],
+                      "explanation": "O tabuleiro tem 16 casas: 8 claras e 8 escuras. Os dois cantos tirados são claros: 8 − 2 = 6 claras. As escuras continuam 8."
+                    },
+                    "figure": {
+                      "kind": "explorador",
+                      "title": "O tabuleiro sem dois cantos e um dominó",
+                      "description": "Um tabuleiro 4 × 4 com casas claras e escuras alternadas, como o de xadrez. Os cantos de cima à esquerda e de baixo à direita, ambos claros, foram tirados. Ao lado, um dominó cobrindo duas casas vizinhas.",
+                      "desenho": "in2-xadrez-cantos",
+                      "valores": {
+                        "lado": 4,
+                        "tirados": [[0, 0], [3, 3]]
+                      }
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "inventor-aula-18",
+                  "problemFamilyKey": "simulado-inventor:obmep-1-fase-2:q5:a",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "exam.mo.obmep-1-fase-2.v2.5a"
+                },
+                "criterionKeys": ["questao-05-a"],
+                "assets": []
+              },
+              {
+                "key": "questao-05-b",
+                "title": "Questão 5 · item b",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Um tabuleiro 4 × 4 é pintado como o de xadrez. Tiram-se os dois cantos opostos, ambos claros: de cima à esquerda e de baixo à direita. Um dominó cobre duas casas vizinhas.\n\nb) Colocando 6 dominós sem sobrepor, quantas casas escuras ficam descobertas?",
+                    "hints": [],
+                    "kind": "numeric",
+                    "config": {
+                      "answerLabel": "Resposta",
+                      "acceptedForms": ["integer"],
+                      "unit": {
+                        "symbol": "casas"
+                      }
+                    },
+                    "solution": {
+                      "value": 2,
+                      "tolerance": 0,
+                      "misreads": [
+                        {
+                          "value": 0,
+                          "feedback": "Cada dominó cobre só uma casa escura: 6 dominós cobrem 6 das 8 escuras."
+                        },
+                        {
+                          "value": 1,
+                          "feedback": "Pensou que as 2 casas que sobram têm cores diferentes. Mas as 6 claras já foram cobertas."
+                        }
+                      ],
+                      "explanation": "Casas vizinhas têm cores diferentes, então cada dominó cobre uma clara e uma escura. Seis dominós cobrem 6 claras e 6 escuras. Das 8 escuras, ficam 8 − 6 = 2 descobertas."
+                    },
+                    "figure": {
+                      "kind": "explorador",
+                      "title": "O tabuleiro sem dois cantos e um dominó",
+                      "description": "Um tabuleiro 4 × 4 com casas claras e escuras alternadas, como o de xadrez. Os cantos de cima à esquerda e de baixo à direita, ambos claros, foram tirados. Ao lado, um dominó cobrindo duas casas vizinhas.",
+                      "desenho": "in2-xadrez-cantos",
+                      "valores": {
+                        "lado": 4,
+                        "tirados": [[0, 0], [3, 3]]
+                      }
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "inventor-aula-18",
+                  "problemFamilyKey": "simulado-inventor:obmep-1-fase-2:q5:b",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "exam.mo.obmep-1-fase-2.v2.5b"
+                },
+                "criterionKeys": ["questao-05-b"],
+                "assets": []
+              },
+              {
+                "key": "questao-05-c",
+                "title": "Questão 5 · item c",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Um tabuleiro 4 × 4 é pintado como o de xadrez. Tiram-se os dois cantos opostos, ambos claros: de cima à esquerda e de baixo à direita. Um dominó cobre duas casas vizinhas.\n\nc) Explique por que os dominós nunca cobrem tudo o que sobrou.",
+                    "hints": [],
+                    "kind": "justification",
+                    "config": {
+                      "answerLabel": "Explique do seu jeito",
+                      "maxLength": 4000
+                    },
+                    "solution": {
+                      "sampleResponse": "Cada dominó cobre duas casas vizinhas, e casas vizinhas têm cores diferentes: todo dominó cobre uma clara e uma escura. Sobraram 14 casas, então seriam 7 dominós, cobrindo 7 claras e 7 escuras. Mas só sobraram 6 claras e 8 escuras. Faltam claras: sempre ficam 2 escuras sem cobrir.",
+                      "rubric": [
+                        "10 pontos: Diz que cada dominó cobre uma clara e uma escura e que, como sobraram 6 claras e 8 escuras, sempre ficam escuras descobertas.",
+                        "6 pontos: Conta 6 claras e 8 escuras e diz que não dá, sem ligar à cor das duas casas do dominó; ou tenta arrumações e mostra que sobram 2 casas, sem o porquê geral.",
+                        "2 pontos: Só responde que não dá, ou diz apenas \"porque tiraram os cantos\".",
+                        "0 ponto: Em branco, ou diz que dá para cobrir."
+                      ],
+                      "explanation": "Cada dominó cobre duas casas vizinhas, e casas vizinhas têm cores diferentes: todo dominó cobre uma clara e uma escura. Sobraram 14 casas, então seriam 7 dominós, cobrindo 7 claras e 7 escuras. Mas só sobraram 6 claras e 8 escuras. Faltam claras: sempre ficam 2 escuras sem cobrir.\n\nEm símbolos: 7 dominós cobririam 7 claras e 7 escuras; sobraram 6 claras e 8 escuras."
+                    },
+                    "figure": {
+                      "kind": "explorador",
+                      "title": "O tabuleiro sem dois cantos e um dominó",
+                      "description": "Um tabuleiro 4 × 4 com casas claras e escuras alternadas, como o de xadrez. Os cantos de cima à esquerda e de baixo à direita, ambos claros, foram tirados. Ao lado, um dominó cobrindo duas casas vizinhas.",
+                      "desenho": "in2-xadrez-cantos",
+                      "valores": {
+                        "lado": 4,
+                        "tirados": [[0, 0], [3, 3]]
+                      }
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "inventor-aula-18",
+                  "problemFamilyKey": "simulado-inventor:obmep-1-fase-2:q5:c",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "exam.mo.obmep-1-fase-2.v2.5c"
+                },
+                "criterionKeys": ["questao-05-c"],
+                "assets": []
+              },
+              {
+                "key": "questao-06-a",
+                "title": "Questão 6 · item a",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Um retângulo de papel quadriculado tem 10 quadradinhos de comprimento e 8 de altura. De cada um dos quatro cantos, recorta-se um pedaço de 2 quadradinhos de comprimento e 1 de altura.\n\na) Qual era a área do retângulo antes dos recortes?",
+                    "hints": [],
+                    "kind": "numeric",
+                    "config": {
+                      "answerLabel": "Resposta",
+                      "acceptedForms": ["integer"],
+                      "unit": {
+                        "symbol": "quadradinhos"
+                      }
+                    },
+                    "solution": {
+                      "value": 80,
+                      "tolerance": 0,
+                      "misreads": [
+                        {
+                          "value": 36,
+                          "feedback": "Esse é o contorno, a volta do retângulo. A área conta os quadradinhos de dentro."
+                        },
+                        {
+                          "value": 18,
+                          "feedback": "Somou 10 e 8. A área são 8 fileiras de 10 quadradinhos."
+                        }
+                      ],
+                      "explanation": "São 8 fileiras com 10 quadradinhos cada: 10 × 8 = 80 quadradinhos."
+                    },
+                    "figure": {
+                      "kind": "explorador",
+                      "title": "O retângulo com os quatro cantos recortados",
+                      "description": "Um retângulo quadriculado de 10 quadradinhos de comprimento e 8 de altura. Em cada canto, um pedaço de 2 quadradinhos deitados, lado a lado, aparece tracejado: é o que foi recortado.",
+                      "desenho": "in2-recortes",
+                      "valores": {
+                        "comprimento": 10,
+                        "altura": 8,
+                        "corteComprimento": 2,
+                        "corteAltura": 1
+                      }
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "inventor-aula-12",
+                  "problemFamilyKey": "simulado-inventor:obmep-1-fase-2:q6:a",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "exam.mo.obmep-1-fase-2.v2.6a"
+                },
+                "criterionKeys": ["questao-06-a"],
+                "assets": []
+              },
+              {
+                "key": "questao-06-b",
+                "title": "Questão 6 · item b",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Um retângulo de papel quadriculado tem 10 quadradinhos de comprimento e 8 de altura. De cada um dos quatro cantos, recorta-se um pedaço de 2 quadradinhos de comprimento e 1 de altura.\n\nb) Quantos quadradinhos sobram depois dos quatro recortes?",
+                    "hints": [],
+                    "kind": "numeric",
+                    "config": {
+                      "answerLabel": "Resposta",
+                      "acceptedForms": ["integer"],
+                      "unit": {
+                        "symbol": "quadradinhos"
+                      }
+                    },
+                    "solution": {
+                      "value": 72,
+                      "tolerance": 0,
+                      "misreads": [
+                        {
+                          "value": 76,
+                          "feedback": "Tirou 1 quadradinho de cada canto. Cada pedaço tem 2 quadradinhos."
+                        },
+                        {
+                          "value": 78,
+                          "feedback": "Tirou um pedaço só. São quatro cantos, um pedaço em cada."
+                        },
+                        {
+                          "value": 64,
+                          "feedback": "Tirou 4 quadradinhos de cada canto. O pedaço tem 1 de altura: são 2."
+                        }
+                      ],
+                      "explanation": "Cada pedaço recortado tem 2 quadradinhos, e são 4 cantos: 4 × 2 = 8. Sobram 80 − 8 = 72 quadradinhos."
+                    },
+                    "figure": {
+                      "kind": "explorador",
+                      "title": "O retângulo com os quatro cantos recortados",
+                      "description": "Um retângulo quadriculado de 10 quadradinhos de comprimento e 8 de altura. Em cada canto, um pedaço de 2 quadradinhos deitados, lado a lado, aparece tracejado: é o que foi recortado.",
+                      "desenho": "in2-recortes",
+                      "valores": {
+                        "comprimento": 10,
+                        "altura": 8,
+                        "corteComprimento": 2,
+                        "corteAltura": 1
+                      }
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "inventor-aula-12",
+                  "problemFamilyKey": "simulado-inventor:obmep-1-fase-2:q6:b",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "exam.mo.obmep-1-fase-2.v2.6b"
+                },
+                "criterionKeys": ["questao-06-b"],
+                "assets": []
+              },
+              {
+                "key": "questao-06-c",
+                "title": "Questão 6 · item c",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Um retângulo de papel quadriculado tem 10 quadradinhos de comprimento e 8 de altura. De cada um dos quatro cantos, recorta-se um pedaço de 2 quadradinhos de comprimento e 1 de altura.\n\nc) O contorno ficou maior, menor ou igual ao do retângulo? Explique.",
+                    "hints": [],
+                    "kind": "justification",
+                    "config": {
+                      "answerLabel": "Explique do seu jeito",
+                      "maxLength": 4000
+                    },
+                    "solution": {
+                      "sampleResponse": "Igual. Olho um canto: o recorte tira um pedaço de 2 da borda de cima e um pedaço de 1 da borda do lado. Mas abre dois lados novos, para dentro: um de 2 e um de 1. O que sai da volta é igual ao que entra. Nos quatro cantos é assim, então o contorno continua 10 + 8 + 10 + 8 = 36.",
+                      "rubric": [
+                        "10 pontos: Diz que fica igual e explica, num canto, que os dois lados novos do recorte têm o mesmo tamanho dos dois pedaços de borda tirados (2 e 1).",
+                        "6 pontos: Conta o contorno antes e depois (36 e 36) sem dizer por que não muda; ou explica a troca num canto, mas erra a conta final.",
+                        "2 pontos: Só responde \"igual\".",
+                        "0 ponto: Em branco, ou diz que o contorno diminuiu (porque a área diminuiu) ou aumentou."
+                      ],
+                      "explanation": "Igual. Olho um canto: o recorte tira um pedaço de 2 da borda de cima e um pedaço de 1 da borda do lado. Mas abre dois lados novos, para dentro: um de 2 e um de 1. O que sai da volta é igual ao que entra. Nos quatro cantos é assim, então o contorno continua 10 + 8 + 10 + 8 = 36.\n\nEm símbolos: Em cada canto sai 2 + 1 e entra 2 + 1. Contorno: 2 × (10 + 8) = 36."
+                    },
+                    "figure": {
+                      "kind": "explorador",
+                      "title": "O retângulo com os quatro cantos recortados",
+                      "description": "Um retângulo quadriculado de 10 quadradinhos de comprimento e 8 de altura. Em cada canto, um pedaço de 2 quadradinhos deitados, lado a lado, aparece tracejado: é o que foi recortado.",
+                      "desenho": "in2-recortes",
+                      "valores": {
+                        "comprimento": 10,
+                        "altura": 8,
+                        "corteComprimento": 2,
+                        "corteAltura": 1
+                      }
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "inventor-aula-12",
+                  "problemFamilyKey": "simulado-inventor:obmep-1-fase-2:q6:c",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "exam.mo.obmep-1-fase-2.v2.6c"
+                },
+                "criterionKeys": ["questao-06-c"],
+                "assets": []
+              }
+            ]
+          }
+        ],
+        "record": {
+          "levels": {
+            "from": 6,
+            "to": 7
+          },
+          "suggestedAges": {
+            "from": 11,
+            "to": 12
+          },
+          "primaryArea": "ma-fracoes-decimais",
+          "secondaryAreas": [],
+          "ageBand": "inventor",
+          "learningArea": "matematica",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "inventor",
+              "topic": "Fracoes",
+              "difficulty": {
+                "from": "basic",
+                "to": "advanced"
+              },
+              "status": "reviewed",
+              "rationale": "Simulado autoral com itens de demandas variadas; classificação editorial sem calibração com alunos.",
+              "objective": "Resolver e conferir a relação deste problema.",
+              "prerequisites": ["Retomar o conceito correspondente no curso."],
+              "supports": [
+                "Exemplos numéricos antes da generalização. Diagrama, tabela e expressão conectados explicitamente. Planejar em etapas."
+              ],
+              "rubricVersion": 1
+            }
+          ]
+        },
+        "learning": {
+          "sourceNamespace": "sistemazero.matematica.olimpica",
+          "sourceKey": "exam.mo.obmep-1-fase-2",
+          "sourceKind": "assessment-bank",
+          "skillKeys": [
+            "inventor-aula-02",
+            "inventor-aula-09",
+            "inventor-aula-12",
+            "inventor-aula-18",
+            "inventor-aula-19",
+            "inventor-aula-27"
+          ],
+          "prerequisiteKeys": [],
+          "trackKeys": [],
+          "stage": "assessment",
+          "gradeRange": {
+            "from": 6,
+            "to": 7
+          }
+        }
+      }
+    }
+  ]
+}

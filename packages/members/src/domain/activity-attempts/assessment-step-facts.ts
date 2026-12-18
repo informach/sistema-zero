@@ -28,6 +28,9 @@ export interface ActivityAssessmentLatestResponse {
   readonly readAloud?: number | null
   readonly activeSeconds?: number | null
   readonly flagged?: boolean | null
+  /** O "conferi" e o relógio à vista (Inventor). */
+  readonly checked?: boolean | null
+  readonly clockShown?: boolean | null
   readonly blank?: boolean | null
   /** Questão de número: o que foi digitado e a devolutiva do sistema. */
   readonly numericAnswer?: string | null
@@ -64,6 +67,8 @@ export function assessmentStepFacts(
             readAloud: response.readAloud ?? null,
             activeSeconds: response.activeSeconds ?? null,
             flagged: response.flagged ?? null,
+            checked: response.checked ?? null,
+            clockShown: response.clockShown ?? null,
             blank: response.blank ?? null,
           }
         : null,

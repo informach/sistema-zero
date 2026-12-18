@@ -33,6 +33,7 @@ import tailwind from '@tailwindcss/postcss'
 import {
   manifestoDoSimulado,
   simuladoDoConstrutorDeTeste,
+  simuladoDoInventorDeTeste,
   simuladoPublicado,
   type TentativaDoSimulado,
   tentativaDoSimulado,
@@ -178,9 +179,12 @@ let ultimoNivel: keyof typeof faiscaManifests = 'basico'
 // `adaptado-canguru-p` quando o `.v2.json` existir) e o do Construtor
 // (`?simulado=construtor/mirim-2-fase-1`, `construtor/mirim-2-fase-2`, `construtor/canguru-p` e
 // `construtor/adaptado-canguru-e` quando o `.v2.json` existir; `construtor/exemplo` é a prova
-// pequena dos testes, com escolha e número): a prova do manifesto, numa tentativa em memória com
-// as regras da prova (sem correção até entregar). `&entregue=1` já abre entregue; `&tela=ficha`
-// mostra a ficha (a abertura com Começar).
+// pequena dos testes, com escolha e número) e o do Inventor (`?simulado=inventor/obmep-1-fase-1`,
+// `inventor/obmep-1-fase-2`, `inventor/canguru-e` e `inventor/adaptado-canguru-b` quando o
+// `.v2.json` existir; `inventor/exemplo` é a prova pequena dos testes, com escolha, número e uma
+// questão em itens): a prova do manifesto, numa tentativa em memória com as regras da prova (sem
+// correção até entregar). `&entregue=1` já abre entregue; `&tela=ficha` mostra a ficha (a
+// abertura com Começar).
 const simulados = new Map<string, TentativaDoSimulado>()
 async function rotaDoSimulado(
   tentativa: TentativaDoSimulado,
@@ -257,13 +261,21 @@ const server = Bun.serve({
     }
     if (path === '/__preview/simulado') {
       const prova = url.searchParams.get('simulado') ?? 'mirim-1-fase-1'
-      const exemplo = prova === 'construtor/exemplo'
+      const exemplo = prova === 'construtor/exemplo' || prova === 'inventor/exemplo'
       if (!exemplo && !manifestoDoSimulado(prova))
         return new Response('Prova inexistente', { status: 404 })
-      const publicacao = exemplo ? simuladoDoConstrutorDeTeste() : simuladoPublicado(prova)
+      const publicacao =
+        prova === 'inventor/exemplo'
+          ? simuladoDoInventorDeTeste()
+          : exemplo
+            ? simuladoDoConstrutorDeTeste()
+            : simuladoPublicado(prova)
       // A certa e uma errada de cada questão (a alternativa, ou o número na de número).
       const gabarito = (publicacao.variants[0]?.steps ?? []).map((step) => {
         const interacao = step.workspace.kind === 'interactive' ? step.workspace.interaction : null
+        // O item c explicado: um texto da criança (a errada é o branco).
+        if (interacao?.kind === 'justification')
+          return { certa: 'Eu conferi com uma fila pequena.', errada: null }
         if (interacao?.kind === 'numeric') {
           const certa = String(interacao.solution.value)
           return {

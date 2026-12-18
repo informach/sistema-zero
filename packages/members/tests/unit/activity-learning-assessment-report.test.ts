@@ -2,7 +2,7 @@ import { expect, test } from 'bun:test'
 import { randomUUID } from 'node:crypto'
 import {
   ACTIVITY_LEARNING_NOTICE,
-  type ActivityAssessmentReport,
+  type ActivityAssessmentStoredReport,
   ActivityGuardianLearningReportSchema,
   type ActivityLearningReport,
   ActivityLearningReportSchema,
@@ -38,7 +38,7 @@ function historyItem(state: 'completed' | 'in_progress') {
   }
 }
 
-function detail(): ActivityAssessmentReport {
+function detail(): ActivityAssessmentStoredReport {
   return activityAssessmentReport({
     startedAt: '2026-12-17T13:00:00.000Z',
     completedAt: '2026-12-17T13:41:00.000Z',

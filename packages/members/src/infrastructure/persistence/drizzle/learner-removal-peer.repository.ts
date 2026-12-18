@@ -28,6 +28,7 @@ import { DrizzlePensaProjectRepository } from './pensa-project.repository'
 import { lockPensaAccount, releasePensaReservation } from './pensa-reservations'
 import { withPrivateLearningStorage } from './private-learning-storage'
 import {
+  activityAssessmentGrades,
   activityAttemptOperations,
   activityAttempts,
   activitySuggestions,
@@ -72,7 +73,7 @@ import {
 type Tx = Parameters<Parameters<Database['transaction']>[0]>[0]
 type Budget = () => Promise<void>
 /** A versão da regra do que este par apaga. Mudou a lista, muda a versão. */
-export const MEMBERS_LEARNER_POLICY = 'members-learner-v13'
+export const MEMBERS_LEARNER_POLICY = 'members-learner-v14'
 
 type Step = { key: string; table: PgTable; where: (profileId: string) => SQL | undefined }
 const kids = (user: AnyPgColumn, audience: AnyPgColumn) => (p: string) =>
@@ -444,6 +445,13 @@ async function eraseLearnerAttemptsOn(
     legacyQueued += await objects.retireLegacyRevisions(tx, { kind: 'attempt', id }, beforeSql)
   }
   if (attemptIds.length) {
+    // A nota do responsável no item c (18/12/2026; a regra passou a `members-learner-v14`). A FK
+    // em cascata também a levaria com a tentativa; aqui ela sai contada.
+    await beforeSql()
+    deleted.activity_assessment_grades = await count(
+      tx,
+      sql`delete from ${activityAssessmentGrades} where ${inArray(activityAssessmentGrades.attemptId, attemptIds)} returning 1`,
+    )
     await beforeSql()
     deleted.participation_evidence = await count(
       tx,

@@ -6,9 +6,15 @@ import { useEffect, useMemo, useRef, useState } from 'react'
 import { type ActivityPlayerApi, ActivityRequestError } from '../activity-player-api'
 import {
   type ApoioDaQuestao,
+  conferidasGuardadas,
   corrigir,
+  EXPLICACAO_VAZIA,
+  EXPLICADA,
+  type Explicacao,
   escolhasGuardadas,
   estadoDaResposta,
+  explicacaoFeita,
+  explicacoesGuardadas,
   type MedidasDoSimulado,
   type MedidorDoSimulado,
   marcadasGuardadas,
@@ -16,14 +22,17 @@ import {
   mesmoEstado,
   provaEncerrada,
   type Questao,
+  relogioGuardado,
   type Simulado,
   trechoQueTerminaEm,
 } from './modelo'
 
 /**
- * O estado e o servidor do simulado, comuns às cascas do Explorador e do Construtor: as telas, a
- * questão, as respostas (escolha ou número), as puladas, as marcadas (só o Construtor), as pausas,
- * a medição, a fila do `save`, a entrega e a correção. A casca só desenha e escolhe as falas.
+ * O estado e o servidor do simulado, comuns às cascas do Explorador, do Construtor e do Inventor:
+ * as telas, a questão, as respostas (escolha, número ou explicação), as puladas, as marcadas (a
+ * bandeirinha do Construtor, o "vou verificar" do Inventor), o "conferi" e o relógio à vista (só o
+ * Inventor), as pausas, a medição, a fila do `save`, a entrega e a correção. A casca só desenha e
+ * escolhe as falas.
  *
  * - Cada toque é salvo (`save`, sem resultado). Entregar envia (`submit`) cada questão, com a
  *   resposta ou com o branco, e encerra (`complete`). O servidor só devolve a certa e o caminho
@@ -33,13 +42,18 @@ import {
  *   (outro aparelho), pulada e sem resposta são a mesma coisa e a tela abre na primeira questão
  *   sem resposta.
  * - A bandeirinha (`comBandeira`) vai em `support.flagged` de todo `save`/`submit` da questão e
- *   volta do `support` da view ao reabrir.
+ *   volta do `support` da view ao reabrir. No Inventor (`comConferi`), "conferi" vai em
+ *   `support.checked` e "vou verificar" em `support.flagged`, exclusivos e só com resposta; mudar
+ *   uma resposta conferida tira o "conferi". Com `comRelogio`, a questão que esteve na tela com o
+ *   relógio à vista leva `support.clockShown: true`; a escolha de mostrar fica no aparelho.
  * - O aparelho mede, por questão, o tempo com a tela da questão aberta e a página visível (cada
  *   trecho seguido vale até 10 min) e quantas vezes ela pediu a leitura; os acumulados vão no
  *   `support` de cada `save`/`submit` e ficam no `localStorage` junto das puladas.
  */
 
-export type FaixaDoSimulado = 'explorador' | 'construtor'
+export type FaixaDoSimulado = 'explorador' | 'construtor' | 'inventor'
+/** O que a criança diz da resposta (Inventor): já conferiu ou é uma hipótese a verificar. */
+export type Confianca = 'conferi' | 'verificar'
 export type SimuladoApi = Pick<
   ActivityPlayerApi,
   'get' | 'interact' | 'complete' | 'pause' | 'resume'
@@ -71,6 +85,14 @@ export type FalasDoSimulado = Readonly<{
   acertou: (k: number) => string
   vamosVer: (k: number) => string
   bandeira: (ligada: boolean) => string
+  /** Inventor: "conferi", "vou verificar" ou tirou a marca (null). */
+  confianca?: (marca: Confianca | null) => string
+  /** Inventor: tocou "Conferi" ou "Vou verificar" sem resposta. */
+  semResposta?: string
+  /** Inventor: mudou uma resposta conferida (o "conferi" sai). */
+  tirouConferi?: string
+  /** Inventor: mostrou ou escondeu o tempo. */
+  tempo?: (ligado: boolean) => string
 }>
 
 export type PropsDoSimulado = Readonly<{
@@ -89,8 +111,11 @@ export type PropsDoSimulado = Readonly<{
 
 // ── O que fica no aparelho ────────────────────────────────────────────────────────────────
 
-/** A questão, as puladas e o acumulado de cada questão (milissegundos na tela e leituras). */
-type Guardado = { q: number; puladas: number[] } & Partial<MedidasDoSimulado>
+/**
+ * A questão, as puladas, o acumulado de cada questão (milissegundos na tela e leituras) e, no
+ * Inventor, se o tempo está à vista.
+ */
+type Guardado = { q: number; puladas: number[]; tempo?: boolean } & Partial<MedidasDoSimulado>
 const chaveDoAparelho = (faixa: FaixaDoSimulado, attemptId: string) =>
   `sz-simulado-${faixa}:${attemptId}`
 const numeros = (valor: unknown) =>
@@ -107,6 +132,7 @@ function lerDoAparelho(chave: string): Guardado | null {
     return {
       q: valor.q,
       puladas: valor.puladas.filter((n) => typeof n === 'number'),
+      ...(valor.tempo === true ? { tempo: true } : {}),
       ...(ms ? { ms } : {}),
       ...(leituras ? { leituras } : {}),
     }
@@ -136,7 +162,7 @@ const agoraDoAparelho = () => globalThis.performance?.now() ?? Date.now()
 /** Grava a questão e as puladas de agora com o acumulado do medidor (fecha a conta até aqui). */
 function guardarMedidas(
   chave: string,
-  base: Pick<Guardado, 'q' | 'puladas'> | null,
+  base: Pick<Guardado, 'q' | 'puladas' | 'tempo'> | null,
   medidor: MedidorDoSimulado,
 ) {
   if (base) guardarNoAparelho(chave, { ...base, ...medidor.medidas() })
@@ -213,6 +239,8 @@ export function useSimulado({
   faixa,
   falas,
   comBandeira,
+  comConferi = false,
+  comRelogio = false,
 }: PropsDoSimulado &
   Readonly<{
     simulado: Simulado
@@ -220,6 +248,10 @@ export function useSimulado({
     falas: FalasDoSimulado
     /** Guardar a bandeirinha (`support.flagged`) em cada envio. */
     comBandeira: boolean
+    /** Inventor: o "conferi" (`support.checked`), exclusivo com a bandeirinha ("vou verificar"). */
+    comConferi?: boolean
+    /** Inventor: o relógio escondido que a criança pode mostrar (`support.clockShown`). */
+    comRelogio?: boolean
   }>) {
   const attemptId = initial.attempt.id
   const chave = chaveDoAparelho(faixa, attemptId)
@@ -238,6 +270,17 @@ export function useSimulado({
     comBandeira ? marcadasGuardadas(simulado, initial) : simulado.questoes.map(() => false),
   )
   const marcadasRef = useRef(marcadas)
+  const [conferidas, setConferidas] = useState(() =>
+    comConferi ? conferidasGuardadas(simulado, initial) : simulado.questoes.map(() => false),
+  )
+  const conferidasRef = useRef(conferidas)
+  const [explicacoes, setExplicacoes] = useState(() => explicacoesGuardadas(simulado, initial))
+  const explicacoesRef = useRef(explicacoes)
+  const [tempoAVista, setTempoAVista] = useState(
+    () => comRelogio && !provaEncerrada(initial) && lerDoAparelho(chave)?.tempo === true,
+  )
+  /** As questões que já estiveram na tela com o relógio à vista (vai em `clockShown`). */
+  const relogioVisto = useRef<boolean[]>(relogioGuardado(simulado, initial))
   const [puladas, setPuladas] = useState(inicio.puladas)
   const [pausas, setPausas] = useState(inicio.pausas)
   const [confirmar, setConfirmar] = useState(false)
@@ -266,7 +309,7 @@ export function useSimulado({
     ),
   )
   /** A questão e as puladas como foram gravadas por último (null antes da primeira questão). */
-  const noAparelho = useRef<Pick<Guardado, 'q' | 'puladas'> | null>(null)
+  const noAparelho = useRef<Pick<Guardado, 'q' | 'puladas' | 'tempo'> | null>(null)
   const pediuTreinos = useRef(false)
   const montado = useRef(true)
 
@@ -280,13 +323,15 @@ export function useSimulado({
   // A questão, as puladas e o acumulado ficam no aparelho para voltar outro dia no mesmo lugar.
   useEffect(() => {
     if (encerrada || tela === 'inicio') return
-    noAparelho.current = { q, puladas: [...puladas] }
+    noAparelho.current = { q, puladas: [...puladas], ...(tempoAVista ? { tempo: true } : {}) }
     guardarMedidas(chave, noAparelho.current, medidor)
-  }, [chave, encerrada, tela, q, puladas, medidor])
+  }, [chave, encerrada, tela, q, puladas, medidor, tempoAVista])
 
   // O tempo da questão: só com a TELA DA QUESTÃO aberta e a página visível. Pausa, as questões,
   // resultado e correção não contam; esconder a página fecha a conta (e grava o acumulado).
   const naQuestao = tela === 'questao' && !encerrada ? q : null
+  // O relógio à vista com a questão na tela: a questão leva `clockShown` no próximo envio.
+  if (comRelogio && tempoAVista && naQuestao !== null) relogioVisto.current[naQuestao] = true
   useEffect(() => {
     if (naQuestao === null) return
     const doc = globalThis.document
@@ -326,19 +371,37 @@ export function useSimulado({
   )
 
   // ── Servidor ──
-  /** O apoio do envio: a medição e, no Construtor, a bandeirinha de agora. */
+  /** As marcas de agora (bandeirinha, "conferi", relógio visto), só as que a casca guarda. */
+  function marcasDe(index: number) {
+    return {
+      ...(comBandeira ? { flagged: marcadasRef.current[index] === true } : {}),
+      ...(comConferi ? { checked: conferidasRef.current[index] === true } : {}),
+      ...(comRelogio ? { clockShown: relogioVisto.current[index] === true } : {}),
+    }
+  }
+  /** O apoio do envio: a medição e, no Construtor e no Inventor, as marcas de agora. */
   function apoioDe(index: number): ActivityInteractionSupport {
     const apoio: ApoioDaQuestao = medidor.apoio(index)
-    return comBandeira ? { ...apoio, flagged: marcadasRef.current[index] === true } : apoio
+    return { ...apoio, ...marcasDe(index) }
   }
-  /** A bandeirinha que o servidor tem é a de agora? (sem bandeirinha, sempre). */
+  /** As marcas que o servidor tem são as de agora? (sem marcas, sempre). */
   function bandeiraEmDia(index: number, support: ActivityInteractionSupport | undefined) {
-    return !comBandeira || (support?.flagged ?? false) === (marcadasRef.current[index] === true)
+    return (
+      (!comBandeira || (support?.flagged ?? false) === (marcadasRef.current[index] === true)) &&
+      (!comConferi || (support?.checked ?? false) === (conferidasRef.current[index] === true)) &&
+      (!comRelogio || !relogioVisto.current[index] || support?.clockShown === true)
+    )
   }
+  const estadoDe = (index: number, entregar: boolean) =>
+    estadoDaResposta(
+      simulado.questoes[index] as Questao,
+      respRef.current[index] ?? null,
+      entregar,
+      explicacoesRef.current[index],
+    )
 
   async function registrar(index: number, action: 'save' | 'submit') {
-    const questao = simulado.questoes[index] as Questao
-    const stepId = questao.stepId
+    const stepId = (simulado.questoes[index] as Questao).stepId
     const abrir = async () => {
       if (view.current.attempt.state === 'paused')
         view.current = await api.resume(attemptId, view.current.attempt.version)
@@ -349,16 +412,14 @@ export function useSimulado({
         expectedVersion: view.current.attempt.version,
         stepId,
         action,
-        state: estadoDaResposta(questao, respRef.current[index] ?? null, action === 'submit'),
+        state: estadoDe(index, action === 'submit'),
         withSupport: anterior?.withSupport ?? false,
       }
       // Repetir o MESMO comando (queda de rede) usa o mesmo id e o MESMO apoio, congelado no
       // primeiro envio: o tempo anda, mas a repetição tem de ser idêntica para o servidor não
-      // gravar duas vezes nem recusar o id com outro conteúdo. A bandeirinha muda o pedido:
-      // entra na chave (ligar e desligar com a mesma resposta são dois pedidos).
-      const chaveDoPedido = JSON.stringify(
-        comBandeira ? { ...comando, flagged: marcadasRef.current[index] === true } : comando,
-      )
+      // gravar duas vezes nem recusar o id com outro conteúdo. As marcas mudam o pedido: entram
+      // na chave (ligar e desligar com a mesma resposta são dois pedidos).
+      const chaveDoPedido = JSON.stringify({ ...comando, ...marcasDe(index) })
       if (operacao.current?.chave !== chaveDoPedido)
         operacao.current = {
           chave: chaveDoPedido,
@@ -387,8 +448,9 @@ export function useSimulado({
   function guardar(index: number) {
     fila.current = fila.current.then(async () => {
       const questao = simulado.questoes[index]
-      if (!questao) return
-      const desejado = estadoDaResposta(questao, respRef.current[index] ?? null, false)
+      // Entregue (um envio que terminou depois da entrega): nada mais a guardar.
+      if (!questao || provaEncerrada(view.current)) return
+      const desejado = estadoDe(index, false)
       const atual = view.current.interactions?.find((item) => item.stepId === questao.stepId)
       const emDia = atual
         ? !atual.submitted &&
@@ -396,7 +458,11 @@ export function useSimulado({
           bandeiraEmDia(index, atual.support)
         : // Nada no servidor e nada a guardar (sem resposta e sem bandeirinha).
           ((desejado.kind === 'choice' && desejado.choiceId === null) ||
-            (desejado.kind === 'numeric' && desejado.answer === '')) &&
+            (desejado.kind === 'numeric' && desejado.answer === '') ||
+            (desejado.kind === 'justification' &&
+              desejado.answer === '' &&
+              !desejado.drawing &&
+              !desejado.voice)) &&
           bandeiraEmDia(index, undefined)
       if (emDia) {
         naoGuardadas.current.delete(index)
@@ -420,7 +486,7 @@ export function useSimulado({
     try {
       await fila.current
       for (const [index, questao] of simulado.questoes.entries()) {
-        const desejado = estadoDaResposta(questao, respRef.current[index] ?? null, true)
+        const desejado = estadoDe(index, true)
         const atual = view.current.interactions?.find((item) => item.stepId === questao.stepId)
         if (
           atual?.submitted &&
@@ -477,21 +543,114 @@ export function useSimulado({
     setConfirmar(false)
     setFala(falas.questao(i))
   }
-  /** A resposta da questão aberta: o id da alternativa ou o número (`null` apaga o número). */
-  function responder(valor: string | null) {
+  /** Muda as marcas de uma questão (o "conferi" e a bandeirinha/"vou verificar"). */
+  function mudarMarcas(index: number, marcas: { conferi?: boolean; verificar?: boolean }) {
+    if (marcas.conferi !== undefined && conferidasRef.current[index] !== marcas.conferi) {
+      const proximas = [...conferidasRef.current]
+      proximas[index] = marcas.conferi
+      conferidasRef.current = proximas
+      setConferidas(proximas)
+    }
+    if (marcas.verificar !== undefined && marcadasRef.current[index] !== marcas.verificar) {
+      const proximas = [...marcadasRef.current]
+      proximas[index] = marcas.verificar
+      marcadasRef.current = proximas
+      setMarcadas(proximas)
+    }
+  }
+  /**
+   * A resposta nova de uma questão (`null` = sem resposta). Inventor: sem resposta, as marcas
+   * saem; mudar uma resposta conferida tira o "conferi" (devolve a fala disso).
+   */
+  function mudarResposta(index: number, valor: string | null, mudouConteudo: boolean) {
     const proximas = [...respRef.current]
-    proximas[q] = valor || null
+    proximas[index] = valor || null
     respRef.current = proximas
     setResp(proximas)
     if (valor)
       setPuladas((antes) => {
-        if (!antes.has(q)) return antes
+        if (!antes.has(index)) return antes
         const sem = new Set(antes)
-        sem.delete(q)
+        sem.delete(index)
         return sem
       })
-    if (simulado.questoes[q]?.tipo !== 'numero') setFala(falas.marcado)
+    if (!comConferi || !mudouConteudo) return null
+    if (!valor) {
+      mudarMarcas(index, { conferi: false, verificar: false })
+      return null
+    }
+    if (!conferidasRef.current[index]) return null
+    mudarMarcas(index, { conferi: false })
+    return falas.tirouConferi ?? null
+  }
+  /** A resposta da questão aberta: o id da alternativa ou o número (`null` apaga o número). */
+  function responder(valor: string | null) {
+    const tirou = mudarResposta(q, valor, (valor || null) !== (respRef.current[q] ?? null))
+    if (tirou) setFala(tirou)
+    else if (simulado.questoes[q]?.tipo !== 'numero') setFala(falas.marcado)
     guardar(q)
+  }
+  /**
+   * A explicação de uma questão explicada (Inventor): o texto, o desenho ou a fala. O índice é
+   * explícito porque o envio do desenho e da fala termina depois (a criança pode ter mudado de
+   * item); `mudar` parte da explicação de agora.
+   */
+  function explicar(index: number, mudar: (atual: Explicacao) => Explicacao) {
+    const antes = explicacoesRef.current[index] ?? EXPLICACAO_VAZIA
+    const depois = mudar(antes)
+    const proximas = [...explicacoesRef.current]
+    proximas[index] = depois
+    explicacoesRef.current = proximas
+    setExplicacoes(proximas)
+    const tirou = mudarResposta(
+      index,
+      explicacaoFeita(depois) ? EXPLICADA : null,
+      antes.texto !== depois.texto ||
+        antes.desenho?.key !== depois.desenho?.key ||
+        antes.desenho?.bytes !== depois.desenho?.bytes ||
+        antes.fala?.bytes !== depois.fala?.bytes ||
+        !antes.fala !== !depois.fala,
+    )
+    if (tirou && index === q) setFala(tirou)
+    guardar(index)
+  }
+  /** Uma tarefa na fila do servidor (o envio do desenho e da fala, antes do `save`). */
+  function naFila(tarefa: () => Promise<void>): Promise<void> {
+    const feita = fila.current.then(tarefa)
+    fila.current = feita.catch(() => undefined)
+    return feita
+  }
+  /**
+   * "Conferi" ou "Vou verificar" na questão aberta (Inventor): só com resposta, exclusivos; tocar
+   * de novo tira a marca. Vai ao servidor com a resposta de agora.
+   */
+  function marcarConfianca(marca: Confianca) {
+    if (!respRef.current[q]) {
+      if (falas.semResposta) setFala(falas.semResposta)
+      return
+    }
+    const ligar = marca === 'conferi' ? !conferidasRef.current[q] : !marcadasRef.current[q]
+    mudarMarcas(q, {
+      conferi: marca === 'conferi' && ligar,
+      verificar: marca === 'verificar' && ligar,
+    })
+    if (falas.confianca) setFala(falas.confianca(ligar ? marca : null))
+    guardar(q)
+  }
+  /** Mostra ou esconde o tempo (Inventor); a escolha fica no aparelho. */
+  function alternarTempo() {
+    const ligar = !tempoAVista
+    setTempoAVista(ligar)
+    if (falas.tempo) setFala(falas.tempo(ligar))
+  }
+  /** O tempo de prova: a soma do tempo com cada questão na tela (a pausa não conta). */
+  function tempoDeProvaMs(): number {
+    if (encerrada)
+      return (
+        (encerrada.interactions ?? []).reduce((s, i) => s + (i.support?.activeSeconds ?? 0), 0) *
+        1000
+      )
+    return medidor.medidas().ms.reduce((s, n) => s + n, 0)
   }
   /** Liga e desliga a bandeirinha da questão aberta (vai ao servidor com a resposta de agora). */
   function marcar() {
@@ -570,6 +729,11 @@ export function useSimulado({
     q,
     resp,
     marcadas,
+    conferidas,
+    explicacoes,
+    tempoAVista,
+    /** O relógio esteve à vista com alguma questão na tela (o resultado mostra o tempo). */
+    relogioFoiVisto: relogioVisto.current.some(Boolean),
     quantasMarcadas,
     puladas,
     pausas,
@@ -588,6 +752,11 @@ export function useSimulado({
     ouviu,
     irQuestao,
     responder,
+    explicar,
+    naFila,
+    marcarConfianca,
+    alternarTempo,
+    tempoDeProvaMs,
     marcar,
     avancar,
     pular,

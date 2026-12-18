@@ -98,4 +98,4 @@ export function assertActivityInteractionPayloadSize(payload: ActivityInteractio
     )
 }
 
-export const ACTIVITY_INTERACTION_EVALUATOR_RELEASE = 'activity-interactions-v11'
+export const ACTIVITY_INTERACTION_EVALUATOR_RELEASE = 'activity-interactions-v12'
