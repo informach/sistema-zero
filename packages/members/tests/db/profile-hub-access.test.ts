@@ -6,9 +6,13 @@ import { eq } from 'drizzle-orm'
 import { AccessCheckService } from '../../src/application/access-check/access-check.service'
 import { HubAccessCheckService } from '../../src/application/access-check/hub-access-check.service'
 import { readProfileHubAccess } from '../../src/application/access-check/profile-hub-access'
+import { FreeToolAccessService } from '../../src/application/creations/free-tool-access.service'
 import { PURCHASE_FULFILLMENT_POLICY } from '../../src/domain/commerce/purchase-delivery'
 import { DrizzleAccessRightsRepository } from '../../src/infrastructure/persistence/drizzle/access-rights.repository'
+import { DrizzleFreeToolAccessReader } from '../../src/infrastructure/persistence/drizzle/free-tool-access.reader'
+import { assertFreeToolReservationOn } from '../../src/infrastructure/persistence/drizzle/free-tool-reservation-policy'
 import { createHubAccessReader } from '../../src/infrastructure/persistence/drizzle/hub-access.reader'
+import { withLearningStorageWrite } from '../../src/infrastructure/persistence/drizzle/learning-storage-context'
 import {
   accessGrantSources,
   purchaseSourcePeriods,
@@ -216,6 +220,50 @@ describe.skipIf(!accessRightsDatabaseUrl)('mural por perfil, fonte e espaço rea
       return service.executeQualified(account, refs, profileId, { adultTools })
     }
     expect((await readTools()).access.communities).toEqual([])
+    const save = async (
+      tool: 'pinta' | 'molda' | 'pensa' | 'studio',
+      familyIds = [familyId],
+      wrong = false,
+    ) => {
+      const actor = freeToolActorFixture({ clock, kind: 'adult_account' })
+      const reader = new DrizzleFreeToolAccessReader(db, clock, {
+        async adultCommunityScope(accountId) {
+          return {
+            op: 'adult_community_scope',
+            accountId: wrong ? randomUUID() : accountId,
+            familyIds,
+            checkedAt: clock().toISOString(),
+            validUntil: new Date(now + 1000).toISOString(),
+          }
+        },
+      })
+      const access = new FreeToolAccessService({
+        actors: { resolve: async () => actor },
+        reader,
+        subjects: reader,
+        shadow: { observeTools: () => {} },
+        clock,
+      })
+      const selection = {
+        resource: { kind: 'free_tool' as const, tool },
+        operation: 'reserve' as const,
+        catalogAudience: 'adult' as const,
+      }
+      const qualified = await access.authorize({
+        purpose: 'free_tool_access_v1',
+        actor: actor.actor,
+        selection,
+      })
+      expect(JSON.stringify(qualified.privateReadReceipt())).not.toContain(familyId)
+      const context = qualified.creationContext('reserve')
+      const reserve = () =>
+        withLearningStorageWrite(db, context.storage, clock, async (tx, _identity, _at, budget) => {
+          await assertFreeToolReservationOn(tx, context, selection, budget)
+        })
+      await reserve()
+      return reserve
+    }
+    await expect(save('pinta')).rejects.toThrow('Seu acesso atual não permite reservar')
     await db.insert(purchaseSourcePeriods).values({
       sourceKind: source.kind,
       sourceId: source.id,
@@ -231,6 +279,11 @@ describe.skipIf(!accessRightsDatabaseUrl)('mural por perfil, fonte e espaço rea
     expect(
       (await readTools([familyId], account, 1000, true, randomUUID())).access.communities,
     ).toEqual([])
+    await expect(save('pinta', [randomUUID()])).rejects.toThrow(
+      'Seu acesso atual não permite reservar',
+    )
+    await expect(save('pinta', [familyId], true)).rejects.toThrow('Não foi possível conferir')
+    for (const tool of ['pinta', 'molda', 'studio', 'pensa'] as const) await save(tool)
     const paid = await readTools()
     expect(paid.access.communities).toEqual(tools)
     expect(paid.access.familyTool).toBe(true)
@@ -253,11 +306,14 @@ describe.skipIf(!accessRightsDatabaseUrl)('mural por perfil, fonte e espaço rea
     now = at + 1500
     expect((await readTools()).access.communities).toEqual([])
     expect((await read([familyId])).access.communities).toEqual([])
+    await expect(save('pinta')).rejects.toThrow('Seu acesso atual não permite reservar')
     now = at
+    const reserveAgain = await save('studio')
     await db
       .update(accessGrantSources)
       .set({ state: 'revoked', version: 2 })
       .where(eq(accessGrantSources.id, source.id))
+    await expect(reserveAgain()).rejects.toThrow('Seu acesso atual não permite reservar')
     expect((await readTools()).access.communities).toEqual([])
     expect((await read([familyId])).access.communities).toEqual([])
   })

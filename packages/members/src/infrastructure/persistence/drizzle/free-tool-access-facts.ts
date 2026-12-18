@@ -12,6 +12,7 @@ import type {
   FreeToolAccessFacts,
   FreeToolAccessReadWindow,
 } from '../../../domain/ports/free-tool-access-reader.port'
+import { adultFamilyPackageUntilOn } from './adult-family-package'
 import type { Database } from './db'
 import type { readActiveEntitlements } from './entitlement.repository'
 import { readParentControls } from './parent-controls.repository'
@@ -90,6 +91,32 @@ export async function readFreeToolAccessFactsOn(
         coverage.validUntil === null ? null : new Date(coverage.validUntil).toISOString()
     }
   }
+  let familyUntil: number | null = null
+  if (
+    !licenseOwned &&
+    selection.catalogAudience === 'adult' &&
+    context.identity.kind === 'adult_account' &&
+    context.adultFamilyIds.length
+  ) {
+    await budget()
+    familyUntil = await adultFamilyPackageUntilOn(
+      tx,
+      context.adultFamilyIds,
+      new Date(window.assertCurrent()).toISOString(),
+      phase === 'commit',
+    )
+    context.assertCurrent()
+    if (familyUntil !== null && familyUntil > window.assertCurrent()) {
+      licenseOwned = true
+      nextChangeAt = new Date(
+        Math.min(
+          familyUntil,
+          Date.parse(context.validUntil),
+          nextChangeAt ? Date.parse(nextChangeAt) : Infinity,
+        ),
+      ).toISOString()
+    }
+  }
   let dailyLimitReached = false
   if (context.identity.kind === 'learner_profile') {
     await budget()
@@ -141,6 +168,7 @@ export async function readFreeToolAccessFactsOn(
         frameHash: context.sourceFrameSha256,
         selection,
         payer,
+        ...(familyUntil === null ? {} : { familyUntil, families: context.adultFamilyIds }),
         access: access?.access ?? null,
         licenses: observed.map((entry) => ({
           id: entry.id,
