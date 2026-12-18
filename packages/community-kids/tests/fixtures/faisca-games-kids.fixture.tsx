@@ -221,6 +221,63 @@ const paradas = () =>
     .getAllByRole('link')
     .map((link) => link.getAttribute('aria-label'))
 
+for (const falha of [false, true]) {
+  test(`o mapa mantém as estrelas quando a próxima página de níveis ${falha ? 'falha' : 'chega'}`, async () => {
+    const items = FAISCA_BASICO_ACTIVITIES.map((activity) => item(activity.number, activity.title))
+    const inicio = casa([attempt(1, 'completed')])
+    const cursor = {
+      kind: 'libraries',
+      libraryId: null,
+      createdAt: '2026-12-15T00:00:00.000000Z',
+      id: id(500),
+    }
+    const outras = Array.from({ length: 18 }, (_, n) => ({
+      libraryId: id(500 + n),
+      title: `Outra ${n}`,
+      description: '',
+      libraryLicenseId: PLAYER_IDS.license,
+    }))
+    const consultas: string[] = []
+    network((url) => {
+      if (url === '/api/bibliotecas')
+        return Response.json({
+          ...inicio,
+          libraries: {
+            items: [...inicio.libraries.items.slice(0, 2), ...outras],
+            hasMore: true,
+            nextCursor: cursor,
+          },
+        })
+      if (url.startsWith('/api/bibliotecas?')) {
+        consultas.push(url)
+        if (falha) return new Response(null, { status: 503 })
+        return Response.json({
+          libraries: {
+            items: inicio.libraries.items.slice(2, 3),
+            hasMore: false,
+            nextCursor: null,
+          },
+          attempts: [],
+        })
+      }
+      return Response.json({ items, hasMore: false, nextCursor: null })
+    })
+    render(<LibraryActivities subjectKey="child" libraryId={PLAYER_IDS.library} />)
+    await waitFor(() => expect(consultas).toHaveLength(1))
+    expect(
+      JSON.parse(
+        new URL(consultas[0] ?? '', 'https://kids.test').searchParams.get('after') ?? 'null',
+      ),
+    ).toEqual(cursor)
+    if (!falha)
+      expect((await screen.findByRole('link', { name: 'Avançado' })).getAttribute('href')).toBe(
+        `/bibliotecas/${AVANCADO}`,
+      )
+    expect(await screen.findByRole('link', { name: 'Intermediário' })).toBeTruthy()
+    expect(screen.getByRole('status', { name: '3 estrelas' })).toBeTruthy()
+  })
+}
+
 test('a biblioteca dos jogos vira o mapa: trilha de 13 paradas, estrelas, nível e o Zappy', async () => {
   // O acervo chega fora de ordem: a trilha segue a ordem das paradas.
   const items = [...FAISCA_BASICO_ACTIVITIES]
