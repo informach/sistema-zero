@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it } from 'bun:test'
-import { cleanup, fireEvent, render, screen } from '@testing-library/react'
+import { cleanup, fireEvent, render, screen, within } from '@testing-library/react'
 import type { SZIRV2 } from '#ir'
 import { projectUses3DArrows, projectUsesKeyboardControls, VirtualGamepad } from './VirtualGamepad'
 
@@ -65,8 +65,9 @@ describe('VirtualGamepad', () => {
     render(
       <VirtualGamepad directionBar onInput={({ action, code }) => actions.push(action + code)} />,
     )
-    expect(screen.getAllByRole('button')).toHaveLength(4)
-    const right = screen.getByRole('button', { name: 'Mover para a direita' })
+    const bar = within(screen.getByRole('group', { name: 'Mover o personagem' }))
+    expect(bar.getAllByRole('button')).toHaveLength(4)
+    const right = bar.getByRole('button', { name: 'Mover para a direita' })
     fireEvent.pointerDown(right, { pointerId: 1 })
     fireEvent.pointerCancel(right, { pointerId: 1 })
     expect(actions).toEqual(['keydownArrowRight', 'keyupArrowRight'])
