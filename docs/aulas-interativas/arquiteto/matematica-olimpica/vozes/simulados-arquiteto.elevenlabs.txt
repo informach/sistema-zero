@@ -1,0 +1,539 @@
+[warm, playful voice] Uma bicicleta custava 500 reais. O preço subiu 20% e, depois, baixou 20%. Quanto ela custa agora?
+
+[warm, clear voice] Na figura: Preço de 500 reais, uma seta de mais 20% e outra de menos 20%, e o preço de agora em branco.
+
+[warm, clear voice, reading options slowly] A, 480 reais. B, 500 reais. C, 120 reais. D, 384 reais. E, 96 reais.
+
+[warm, playful voice] Um suco leva 2 partes de concentrado para 5 de água. Para fazer 21 litros de suco, quantos litros de concentrado são precisos?
+
+[warm, clear voice] Na figura: Duas partes de concentrado e cinco partes de água lado a lado, e 21 litros de suco ao todo.
+
+[warm, clear voice, reading options slowly] A, 8,4. B, 15. C, 6. D, 4,2. E, 3.
+
+[warm, playful voice] Hoje a mãe de Rui tem o triplo da idade dele. Daqui a 12 anos, ela terá o dobro da idade dele. Quantos anos Rui tem hoje?
+
+[warm, clear voice] Na figura: Uma tabela com Rui e a mãe, hoje e daqui a 12 anos: hoje a mãe tem o triplo; depois, o dobro.
+
+[warm, clear voice, reading options slowly] A, 24. B, 12. C, 36. D, 8. E, 18.
+
+[warm, playful voice] Qual é o algarismo das unidades de 7 elevado a 2026?
+
+[warm, clear voice] Na figura: As potências 7, 49, 343, 2401 e 16807, e a pergunta sobre o último algarismo de 7 elevado a 2026.
+
+[warm, clear voice, reading options slowly] A, 7. B, 1. C, 3. D, 9. E, 2.
+
+[warm, playful voice] Num mapa quadriculado, a escola está no ponto (1, 2) e a praça no ponto (7, 10). Qual é a distância em linha reta entre elas?
+
+[warm, clear voice] Na figura: Um plano quadriculado com a escola em (1, 2), a praça em (7, 10) e a linha reta entre elas.
+
+[warm, clear voice, reading options slowly] A, 14. B, 100. C, 48. D, 8. E, 10.
+
+[warm, playful voice] Na mesma hora, um poste de 6 m faz uma sombra de 4 m, e um prédio faz uma sombra de 18 m. Qual é a altura do prédio?
+
+[warm, clear voice] Na figura: Um poste de 6 metros com sombra de 4 metros e um prédio com sombra de 18 metros.
+
+[warm, clear voice, reading options slowly] A, 20 m. B, 12 m. C, 108 m. D, 27 m. E, 16 m.
+
+[warm, playful voice] Cada ângulo interno de um polígono regular mede 140°. Quantos lados ele tem?
+
+[warm, clear voice] Na figura: Um pedaço de um polígono regular com um ângulo interno de 140 graus.
+
+[warm, clear voice, reading options slowly] A, 9. B, 8. C, 10. D, 40. E, 7.
+
+[warm, playful voice] A média de cinco números é 8. Tirando um deles, a média dos quatro que sobram é 7. Que número foi tirado?
+
+[warm, clear voice] Na figura: Cinco quadrados de média 8; depois, quatro quadrados de média 7, e o número que saiu em branco.
+
+[warm, clear voice, reading options slowly] A, 1. B, 15. C, 28. D, 10. E, 12.
+
+[warm, playful voice] Com os algarismos 0, 1, 2, 3 e 4, sem repetir, quantos números pares de três algarismos dá para formar?
+
+[warm, clear voice] Na figura: Os algarismos 0, 1, 2, 3 e 4, e três casas para formar um número par.
+
+[warm, clear voice, reading options slowly] A, 36. B, 30. C, 48. D, 60. E, 18.
+
+[warm, playful voice] Numa caixa há 3 bolas vermelhas e 2 azuis. Sem olhar, tiram-se 2 bolas, uma depois da outra, sem devolver. Qual é a chance de as duas serem vermelhas?
+
+[warm, clear voice] Na figura: Uma caixa com 3 bolas vermelhas e 2 azuis, e duas retiradas sem devolver.
+
+[warm, clear voice, reading options slowly] A, 9/25. B, 3/5. C, 3/10. D, 1/3. E, 1/2.
+
+[warm, playful voice] Num estacionamento há só carros e motos: 30 veículos e 100 rodas ao todo. Quantas motos há?
+
+[warm, clear voice] Na figura: Carros e motos num estacionamento: 30 veículos e 100 rodas.
+
+[warm, clear voice, reading options slowly] A, 20. B, 15. C, 10. D, 25. E, 50.
+
+[warm, playful voice] Num quadrado de lado 8 cm, ligam-se os pontos médios dos lados vizinhos, formando outro quadrado. Qual é a área do quadrado de dentro?
+
+[warm, clear voice] Na figura: Um quadrado de lado 8 centímetros com outro quadrado dentro, ligando os pontos médios dos lados.
+
+[warm, clear voice, reading options slowly] A, 16 cm². B, 64 cm². C, 48 cm². D, 8 cm². E, 32 cm².
+
+[warm, playful voice] Numa gaveta há 10 meias pretas, 8 brancas e 6 azuis. No escuro, quantas meias é preciso tirar para garantir um par de cada cor?
+
+[warm, clear voice] Na figura: Uma gaveta com 10 meias pretas, 8 brancas e 6 azuis.
+
+[warm, clear voice, reading options slowly] A, 20. B, 6. C, 4. D, 19. E, 24.
+
+[warm, playful voice] Qual é o menor número que deixa resto 1 quando dividido por 2, 3, 4, 5 ou 6 e que é múltiplo de 7?
+
+[warm, clear voice] Na figura: Cinco divisões, por 2, 3, 4, 5 e 6, todas com resto 1, e a condição de ser múltiplo de 7.
+
+[warm, clear voice, reading options slowly] A, 61. B, 721. C, 420. D, 301. E, 121.
+
+[warm, playful voice] No quadro estão os números de 1 a 10. Em cada passo, apagam-se dois e escreve-se a diferença deles. No fim sobra um número. Qual pode ser?
+
+[warm, clear voice] Na figura: Um quadro com os números de 1 a 10; em cada passo, dois saem e entra a diferença deles.
+
+[warm, clear voice, reading options slowly] A, 0. B, 3. C, 2. D, 4. E, 10.
+
+[warm, playful voice] A sequência 2, 5, 10, 17, 26, … continua do mesmo jeito. Qual é o 20º termo?
+
+[warm, clear voice] Na figura: Os termos 2, 5, 10, 17 e 26 numerados de 1 a 5, e a pergunta sobre o 20º termo.
+
+[warm, clear voice, reading options slowly] A, 400. B, 362. C, 59. D, 401. E, 441.
+
+[warm, playful voice] Numa ilha, cada pessoa sempre diz a verdade ou sempre mente. Ana diz: “Bruno mente”. Bruno: “Caio mente”. Caio: “Ana e Bruno mentem”. Quem mente?
+
+[warm, clear voice] Na figura: Ana diz: Bruno mente. Bruno diz: Caio mente. Caio diz: Ana e Bruno mentem.
+
+[warm, clear voice, reading options slowly] A, Só a Ana. B, Só o Caio. C, Ana e Caio. D, Bruno e Caio. E, Ninguém.
+
+[warm, playful voice] Um cubo de madeira de aresta 4 cm é pintado por fora e cortado em 64 cubinhos de 1 cm. Quantos cubinhos têm exatamente duas faces pintadas?
+
+[warm, clear voice] Na figura: Um cubo de aresta 4 centímetros, pintado por fora e dividido em 64 cubinhos.
+
+[warm, clear voice, reading options slowly] A, 8. B, 48. C, 12. D, 56. E, 24.
+
+[warm, playful voice] Quantos números inteiros de 1 a 999 têm a soma dos algarismos igual a 10?
+
+[warm, clear voice] Na figura: Três casas para algarismos, números de 1 a 999 com a soma dos algarismos igual a 10.
+
+[warm, clear voice, reading options slowly] A, 63. B, 66. C, 54. D, 9. E, 72.
+
+[warm, playful voice] Para inteiros positivos x e y com x + 2y = 20, qual é o maior valor possível do produto x · y?
+
+[warm, clear voice] Na figura: A condição x mais duas vezes y igual a 20, com x e y inteiros positivos.
+
+[warm, clear voice, reading options slowly] A, 100. B, 50. C, 48. D, 42. E, 54.
+
+[warm, playful voice] Uma bicicleta custa 200 reais. A loja dá 20% de desconto e, para quem paga à vista, mais 10% de desconto sobre o novo preço.
+
+[warm, clear voice] Na figura: Uma etiqueta com o preço de 200 reais. Uma seta leva a um cartão de 20% de desconto; dele, outra seta leva a um cartão de mais 10% à vista. No fim, uma etiqueta com um ponto de interrogação.
+
+[warm, clear voice] Item a. Quanto custa a bicicleta depois do primeiro desconto?
+
+[warm, clear voice] Item b. Quanto paga quem compra à vista, com os dois descontos?
+
+[warm, clear voice] Item c. Dois descontos seguidos, de 20% e de 10%, valem o mesmo que um só de 30%? Mostre por quê.
+
+[warm, playful voice] No teatro, a inteira custa 30 reais e a meia, 15 reais. Toda sessão lota: são vendidos sempre 50 ingressos.
+
+[warm, clear voice] Na figura: Dois ingressos: a inteira, de 30 reais, e a meia, de 15 reais. Embaixo, a plateia com 50 lugares, em 5 fileiras de 10, e a legenda: sessão lotada.
+
+[warm, clear voice] Item a. Numa sessão, foram vendidas 20 inteiras. Quanto o teatro arrecadou?
+
+[warm, clear voice] Item b. Noutra sessão, o teatro arrecadou 1200 reais. Quantas meias foram vendidas?
+
+[warm, clear voice] Item c. Alguém anotou que uma sessão arrecadou 1000 reais. Mostre que a anotação está errada.
+
+[warm, playful voice] Numa festa, cada pessoa aperta a mão de todas as outras uma vez. Cada linha da figura é um aperto de mão.
+
+[warm, clear voice] Na figura: À esquerda, 3 pessoas ligadas por 3 linhas: 3 apertos. À direita, 4 pessoas, cada uma ligada a todas as outras, com 6 linhas: 6 apertos.
+
+[warm, clear voice] Item a. Quantos apertos de mão há numa festa com 6 pessoas?
+
+[warm, clear voice] Item b. Numa festa houve 45 apertos de mão. Quantas pessoas havia?
+
+[warm, clear voice] Item c. Alguma festa pode ter exatamente 50 apertos de mão? Mostre por quê.
+
+[warm, playful voice] A planta de uma sala é um retângulo de 4 cm por 3 cm. O arquiteto amplia o desenho: cada medida fica 3 vezes maior.
+
+[warm, clear voice] Na figura: À esquerda, a planta: um retângulo quadriculado de 4 cm por 3 cm, em quadradinhos de 1 cm. Uma seta com a legenda cada medida × 3 leva a um retângulo maior, sem medidas, com a legenda ampliada.
+
+[warm, clear voice] Item a. Qual é o perímetro do desenho ampliado?
+
+[warm, clear voice] Item b. Outra ampliação da mesma planta ficou com 48 cm² de área. Cada medida ficou quantas vezes maior?
+
+[warm, clear voice] Item c. O cliente diz: “as medidas triplicaram, então a área também triplicou”. Ele tem razão? Mostre por quê.
+
+[warm, playful voice] Uma caixa tem fundo de 4 cm por 3 cm e 12 cm de altura. A e B são cantos opostos: A embaixo, B no alto.
+
+[warm, clear voice] Na figura: Uma caixa alta, desenhada em perspectiva: fundo de 4 cm por 3 cm e 12 cm de altura. O canto A fica embaixo, na frente, à esquerda; o canto B fica no alto, atrás, à direita.
+
+[warm, clear voice] Item a. Quanto mede a diagonal do fundo da caixa?
+
+[warm, clear voice] Item b. Qual é a distância em linha reta de A até B, por dentro da caixa?
+
+[warm, clear voice] Item c. Mostre que uma formiga, andando só pelas paredes, vai de A até B com menos de 14 cm.
+
+[warm, playful voice] Dez fichas têm um lado azul e o outro branco. Começam todas com o azul para cima. Cada jogada vira exatamente duas fichas, quaisquer.
+
+[warm, clear voice] Na figura: Dez fichas em fila, todas com o lado azul para cima. Embaixo, uma ficha mostrada dos dois lados, azul e branco, e um cartão: cada jogada vira exatamente 2 fichas.
+
+[warm, clear voice] Item a. Depois de 3 jogadas, qual é o maior número possível de fichas brancas para cima?
+
+[warm, clear voice] Item b. Depois de exatamente 4 jogadas, quantas quantidades diferentes de fichas brancas para cima são possíveis?
+
+[warm, clear voice] Item c. Dá para deixar exatamente 7 fichas brancas para cima? Mostre por quê.
+
+[warm, playful voice] Na reta, as marcas estão à mesma distância umas das outras, e o 0 e o 1 estão escritos nela. Que número fica no ponto P?
+
+[warm, clear voice] Na figura: Uma reta com 13 marcas à mesma distância. O 0 está na 3ª marca e o 1 na 7ª, quatro espaços depois. O ponto P está na 12ª marca, nove espaços depois do 0.
+
+[warm, clear voice, reading options slowly] A, 2,25. B, 1,8. C, 0,9. D, 2,75. E, 9.
+
+[warm, playful voice] Uma escola tem 800 alunos, e 45% deles são meninas. Das meninas, 30% jogam vôlei. Quantas meninas da escola jogam vôlei?
+
+[warm, clear voice] Na figura: Duas barras. A de cima é a escola, 800 alunos: 45% são meninas e o resto, meninos. A de baixo é só a parte das meninas: 30% jogam vôlei.
+
+[warm, clear voice, reading options slowly] A, 360. B, 108. C, 240. D, 600. E, 120.
+
+[warm, playful voice] Num clube, a razão entre meninos e meninas é 3 : 5, e há 12 meninas a mais que meninos. Quantas pessoas há no clube?
+
+[warm, clear voice] Na figura: Uma fileira de 3 quadrados iguais para os meninos e outra de 5 para as meninas. Os 2 quadrados que as meninas têm a mais estão marcados: 12 a mais.
+
+[warm, clear voice, reading options slowly] A, 18. B, 96. C, 48. D, 30. E, 20.
+
+[warm, playful voice] Qual é a metade de 4¹⁰?
+
+[warm, clear voice] Na figura: Uma barra com 4¹⁰, que é o 4 multiplicado 10 vezes, partida em duas metades iguais, cada uma com um ponto de interrogação.
+
+[warm, clear voice, reading options slowly] A, 4⁵. B, 2²⁰. C, 2¹¹. D, 2¹⁹. E, 4⁹.
+
+[warm, playful voice] As retas r e s são paralelas. Os ângulos marcados medem 40° e 65°. Quanto mede o ângulo x, no bico entre elas?
+
+[warm, clear voice] Na figura: Duas retas paralelas na horizontal, r em cima e s embaixo. Entre elas, uma linha em bico: sai de r, desce até um ponto entre as retas e volta até s. Ela faz 40° com r e 65° com s; no bico, o ângulo x.
+
+[warm, clear voice, reading options slowly] A, 25°. B, 75°. C, 255°. D, 115°. E, 105°.
+
+[warm, playful voice] No plano cartesiano, os pontos A(−3, 1), B(5, 1) e C(2, 6) são os vértices de um triângulo. Qual é a área desse triângulo?
+
+[warm, clear voice] Na figura: Um plano cartesiano com malha, x de −4 a 6 e y de −1 a 7. Os pontos A(−3, 1), B(5, 1) e C(2, 6) ligados formando um triângulo.
+
+[warm, clear voice, reading options slowly] A, 20. B, 40. C, 5. D, 24. E, 27,5.
+
+[warm, playful voice] O gráfico mostra em quantos jogos o time fez 0, 1, 2, 3 e 4 gols. Qual é a média de gols por jogo?
+
+[warm, clear voice] Na figura: Um gráfico de colunas. Na horizontal, os gols de um jogo: 0, 1, 2, 3 e 4. Na vertical, o número de jogos: 1 jogo com 0 gols, 4 jogos com 1 gol, 2 com 2, 2 com 3 e 1 com 4.
+
+[warm, clear voice, reading options slowly] A, 1. B, 1,8. C, 2. D, 3,6. E, 18.
+
+[warm, playful voice] Quantos divisores positivos tem o número 144?
+
+[warm, clear voice] Na figura: Uma árvore: o 144 se abre em 12 e 12, e cada 12 se abre em 3 e 4.
+
+[warm, clear voice, reading options slowly] A, 8. B, 6. C, 15. D, 16. E, 2.
+
+[warm, playful voice] Os ângulos de um triângulo medem x, 2x e x + 20°. Quanto mede o maior ângulo desse triângulo?
+
+[warm, clear voice] Na figura: Um triângulo, fora de escala, com os ângulos marcados x, 2x e x + 20°.
+
+[warm, clear voice, reading options slowly] A, 40°. B, 60°. C, 90°. D, 80°. E, 100°.
+
+[warm, playful voice] Um aquário tem a forma de uma caixa de 60 cm de comprimento, 40 cm de largura e 50 cm de altura. Quantos litros cabem nele?
+
+[warm, clear voice] Na figura: Uma caixa de vidro com 60 cm de comprimento, 40 cm de largura e 50 cm de altura.
+
+[warm, clear voice, reading options slowly] A, 1 200 L. B, 12 L. C, 120 000 L. D, 150 L. E, 120 L.
+
+[warm, playful voice] Na lanchonete, 2 sucos e 1 sanduíche custam 22 reais, e 1 suco e 2 sanduíches custam 26 reais. Quanto custam juntos 1 suco e 1 sanduíche?
+
+[warm, clear voice] Na figura: Uma tabela com dois pedidos. 1º pedido: 2 sucos e 1 sanduíche, 22 reais. 2º pedido: 1 suco e 2 sanduíches, 26 reais.
+
+[warm, clear voice, reading options slowly] A, 48 reais. B, 24 reais. C, 16 reais. D, 10 reais. E, 4 reais.
+
+[warm, playful voice] Seis pintores pintam um muro em 10 dias. Depois de 4 dias de trabalho, 2 pintores saem. Em quantos dias, contando do começo, o muro fica pronto?
+
+[warm, clear voice] Na figura: Uma linha do tempo. Primeiro trecho: 4 dias com 6 pintores. Segundo trecho: um ponto de interrogação de dias, com 4 pintores. Embaixo: 6 pintores, sozinhos, levariam 10 dias.
+
+[warm, clear voice, reading options slowly] A, 9. B, 8. C, 15. D, 12. E, 13.
+
+[warm, playful voice] Na malha, cada quadradinho tem 1 cm de lado. Qual é a área do quadrilátero desenhado, em cm²?
+
+[warm, clear voice] Na figura: Uma malha quadriculada com um quadrilátero de vértices nos pontos (3, 1), (7, 2), (5, 6) e (1, 5), contando os quadradinhos a partir do canto de baixo à esquerda.
+
+[warm, clear voice, reading options slowly] A, 30. B, 18. C, 6. D, 42. E, 22.
+
+[warm, playful voice] Uma pista tem duas retas de 100 m e duas curvas, cada uma meia circunferência de 40 m de diâmetro. Usando π ≈ 3,14, quanto mede uma volta?
+
+[warm, clear voice] Na figura: Uma pista com duas retas de 100 m e, nas pontas, duas curvas em meia circunferência. O diâmetro de cada curva, de 40 m, está marcado.
+
+[warm, clear voice, reading options slowly] A, 451,2 m. B, 262,8 m. C, 125,6 m. D, 325,6 m. E, 1 456 m.
+
+[warm, playful voice] Cinco amigos vão sentar numa fila de 5 cadeiras. Ana e Bia não querem ficar lado a lado. De quantos jeitos eles podem sentar?
+
+[warm, clear voice] Na figura: Cinco cadeiras numa fila e os cinco amigos: Ana, Bia, Caio, Duda e Edu. Um aviso: Ana e Bia não ficam lado a lado.
+
+[warm, clear voice, reading options slowly] A, 72. B, 120. C, 48. D, 96. E, 60.
+
+[warm, playful voice] A tabela mostra uma pesquisa com os 50 alunos de uma escola. Sorteando uma das meninas, qual é a chance de ela gostar de Matemática?
+
+[warm, clear voice] Na figura: Uma tabela com duas linhas e duas colunas. Meninos: 12 gostam de Matemática e 18 não gostam. Meninas: 14 gostam e 6 não gostam.
+
+[warm, clear voice, reading options slowly] A, 7/25. B, 13/25. C, 7/10. D, 7/13. E, 3/10.
+
+[warm, playful voice] Numa turma de 40 alunos, 25 usam ônibus, 18 usam bicicleta e 5 não usam nenhum dos dois. Quantos alunos usam os dois?
+
+[warm, clear voice] Na figura: Um retângulo, a turma de 40 alunos, com dois círculos que se cruzam: ônibus, 25 alunos, e bicicleta, 18 alunos. Fora dos círculos, 5 alunos. No cruzamento, um ponto de interrogação.
+
+[warm, clear voice, reading options slowly] A, 3. B, 17. C, 10. D, 7. E, 8.
+
+[warm, playful voice] Num ano, o dia 1º de março caiu num domingo. Em que dia da semana caiu o 1º de setembro desse mesmo ano?
+
+[warm, clear voice] Na figura: O calendário de março, com o dia 1º num domingo e os 31 dias. Ao lado, a pergunta: 1º de setembro, que dia da semana?
+
+[warm, clear voice, reading options slowly] A, segunda-feira. B, terça-feira. C, quarta-feira. D, sexta-feira. E, domingo.
+
+[warm, playful voice] No número 3■4■, cada ■ é um algarismo, e os dois podem ser diferentes. Quantos números assim são múltiplos de 36?
+
+[warm, clear voice] Na figura: O número 3■4■ em quatro casas: 3, um quadrado escondido, 4 e outro quadrado escondido. Embaixo: múltiplo de 36?
+
+[warm, clear voice, reading options slowly] A, 1. B, 6. C, 11. D, 3. E, 30.
+
+[warm, playful voice] Uma máquina recebe um número e devolve outro, sempre pela mesma regra. A tabela mostra alguns resultados. Que número ela devolve quando recebe 50?
+
+[warm, clear voice] Na figura: Uma máquina com uma entrada e uma saída. A tabela: entra 1, sai 7; entra 2, sai 10; entra 3, sai 13; entra 5, sai 19; entra 50, sai um ponto de interrogação.
+
+[warm, clear voice, reading options slowly] A, 154. B, 150. C, 350. D, 190. E, 151.
+
+[warm, playful voice] Num pote escuro há 10 balas de morango, 7 de uva e 4 de limão. Quantas balas é preciso tirar, sem olhar, para garantir 6 do mesmo sabor?
+
+[warm, clear voice] Na figura: Um pote com 10 balas de morango, 7 de uva e 4 de limão, todas misturadas.
+
+[warm, clear voice, reading options slowly] A, 16. B, 6. C, 18. D, 15. E, 21.
+
+[warm, playful voice] Quatro amigos foram ou não a uma festa, e as quatro pistas do cartão são verdadeiras. Pelo menos dois foram. Quem foi à festa?
+
+[warm, clear voice] Na figura: Um cartão com quatro pistas. 1: se Ana foi, Beto foi. 2: se Beto foi, Caio não foi. 3: Caio ou Dani foi, ou os dois. 4: Dani só foi se Ana foi.
+
+[warm, clear voice, reading options slowly] A, Ana, Beto e Dani. B, Só o Caio. C, Os quatro. D, Caio e Dani. E, Ana e Beto.
+
+[warm, playful voice] Piscinas quadradas de ladrilhos são cercadas por uma borda de ladrilhos iguais, como na figura. Uma borda usou 100 ladrilhos. Quantos ladrilhos tem essa piscina?
+
+[warm, clear voice] Na figura: Três piscinas quadradas de ladrilhos azuis, de lado 1, 2 e 3, cada uma cercada por uma volta de ladrilhos amarelos: 8, 12 e 16 ladrilhos na borda.
+
+[warm, clear voice, reading options slowly] A, 625. B, 24. C, 529. D, 676. E, 576.
+
+[warm, playful voice] Escreva 14 como soma de inteiros positivos (pode repetir parcelas) e multiplique as parcelas. Qual é o maior produto possível?
+
+[warm, clear voice] Na figura: Um exemplo: 14 = 2 + 5 + 7, e o produto 2 × 5 × 7 = 70. Embaixo, a pergunta: o maior produto possível.
+
+[warm, clear voice, reading options slowly] A, 49. B, 128. C, 162. D, 100. E, 120.
+
+[warm, playful voice] A figura é a vista de cima de uma construção de cubos iguais: cada número diz quantos cubos há empilhados ali. Quantos quadrados aparecem na vista de frente?
+
+[warm, clear voice] Na figura: Uma grade 3 por 3 vista de cima, com a frente embaixo. Fileira de trás: 4, 1 e 3 cubos. Fileira do meio: 1, 1 e 1. Fileira da frente: 2, 3 e 2. Uma seta embaixo marca a frente.
+
+[warm, clear voice, reading options slowly] A, 18. B, 10. C, 8. D, 7. E, 9.
+
+[warm, playful voice] Uma senha tem 4 algarismos e usa só o 1, o 2 e o 3, cada um pelo menos uma vez. Quantas senhas assim existem?
+
+[warm, clear voice] Na figura: Quatro casas vazias para a senha e as teclas 1, 2 e 3. Embaixo, um exemplo que vale: 1 2 3 1.
+
+[warm, clear voice, reading options slowly] A, 81. B, 33. C, 12. D, 72. E, 36.
+
+[warm, playful voice] Doze pessoas sentam em volta de uma mesa redonda. Cada uma aperta a mão de todas as outras, menos das duas vizinhas. Quantos apertos de mão há?
+
+[warm, clear voice] Na figura: Uma mesa redonda com 12 lugares igualmente espaçados. Uma das pessoas está destacada, e as duas vizinhas dela estão marcadas.
+
+[warm, clear voice, reading options slowly] A, 108. B, 66. C, 9. D, 54. E, 60.
+
+[warm, playful voice] Uma escada de 2,5 m está encostada numa parede, com o pé a 0,7 m dela. O pé escorrega 0,8 m para longe da parede. Quanto o topo desce?
+
+[warm, clear voice] Na figura: Uma parede e o chão. A escada de 2,5 m encostada, com o pé a 0,7 m da parede. Tracejada, a escada depois de o pé escorregar mais 0,8 m.
+
+[warm, clear voice, reading options slowly] A, 0,4 m. B, 0,8 m. C, 2 m. D, 2,4 m. E, 0,5 m.
+
+[warm, playful voice] Uma barra de chocolate tem 4 × 6 quadradinhos. Cada corte parte um só pedaço em dois, numa linha da grade. Quantos cortes separam os 24 quadradinhos?
+
+[warm, clear voice] Na figura: Uma barra de 4 por 6 quadradinhos. Um primeiro corte tracejado parte a barra em dois pedaços.
+
+[warm, clear voice, reading options slowly] A, 24. B, 8. C, 23. D, 12. E, Depende da ordem dos cortes.
+
+[warm, playful voice] Lia disse: “Todo número divisível por 4 e por 6 é divisível por 24.” Qual destes números mostra que a frase de Lia está errada?
+
+[warm, clear voice] Na figura: Um cartão com a frase de Lia: todo número divisível por 4 e por 6 é divisível por 24.
+
+[warm, clear voice, reading options slowly] A, 24. B, 36. C, 18. D, 20. E, Nenhum: a frase é verdadeira.
+
+[warm, playful voice] Uma bactéria mede 2 × 10⁻⁶ m de comprimento. Quantas bactérias, enfileiradas uma depois da outra, cobrem 1 mm?
+
+[warm, clear voice] Na figura: Uma fila de bactérias vistas no microscópio, fora de escala, ao longo de um segmento de 1 mm. Cada bactéria mede 2 × 10⁻⁶ m.
+
+[warm, clear voice, reading options slowly] A, 5 000. B, 2 000. C, 500. D, 500 000. E, 0,002.
+
+[warm, playful voice] Dois quadrados, de áreas 50 cm² e 18 cm², estão lado a lado, com as bases na mesma reta. Quanto mede a base da figura toda?
+
+[warm, clear voice] Na figura: Um quadrado de área 50 cm² e, encostado à direita, um menor de área 18 cm², com as bases na mesma reta. A base toda está marcada com um ponto de interrogação.
+
+[warm, clear voice, reading options slowly] A, 8√2 cm. B, √68 cm. C, 34√2 cm. D, 8√4 cm. E, 2√2 cm.
+
+[warm, playful voice] Uma loja dá 30% de desconto numa jaqueta. No caixa, ainda tira mais 10% do novo preço. Qual foi o desconto total sobre o preço inicial?
+
+[warm, clear voice] Na figura: O preço inicial da jaqueta, depois um desconto de 30% e, no caixa, mais 10% do novo preço. Embaixo, o desconto total com um ponto de interrogação.
+
+[warm, clear voice, reading options slowly] A, 40%. B, 63%. C, 3%. D, 33%. E, 37%.
+
+[warm, playful voice] Num mapa na escala 1 : 50 000, um parque ocupa 6 cm². Qual é a área real do parque?
+
+[warm, clear voice] Na figura: Um mapa com ruas e um parque pintado de verde, que ocupa 6 cm² no mapa. No canto, a escala: 1 : 50 000.
+
+[warm, clear voice, reading options slowly] A, 3 km². B, 1,5 km². C, 0,25 km². D, 150 km². E, 15 km².
+
+[warm, playful voice] A, B e C estão numa circunferência de centro O. O ângulo AOB mede 110°, e C está no arco maior. Quanto mede o ângulo ACB?
+
+[warm, clear voice] Na figura: Uma circunferência de centro O, com A e B embaixo e C em cima, no arco maior. O ângulo AOB, no centro, mede 110°; o ângulo ACB está com um ponto de interrogação.
+
+[warm, clear voice, reading options slowly] A, 110°. B, 125°. C, 35°. D, 55°. E, 70°.
+
+[warm, playful voice] No plano cartesiano, M = (2, −1) é o ponto médio do segmento AB, e A = (−3, 4). Quais são as coordenadas de B?
+
+[warm, clear voice] Na figura: Um plano cartesiano quadriculado com o ponto A em (−3, 4) e o ponto M em (2, −1), o ponto médio de AB. O ponto B não aparece.
+
+[warm, clear voice, reading options slowly] A, (7, −6). B, (5, −5). C, (−1, 3). D, (−8, 9). E, (7, 6).
+
+[warm, playful voice] O gráfico mostra quantos gols um time fez em cada um dos seus 10 jogos do campeonato. Qual é a mediana dos gols por jogo?
+
+[warm, clear voice] Na figura: Um gráfico de colunas com o número de jogos: 1 jogo com 0 gol, 4 jogos com 1 gol, 2 jogos com 2 gols, 2 jogos com 3 gols e 1 jogo com 5 gols.
+
+[warm, clear voice, reading options slowly] A, 1,9. B, 1. C, 1,5. D, 2. E, 2,5.
+
+[warm, playful voice] Uma marceneira quer cortar uma tábua de 84 cm e outra de 126 cm em pedaços iguais, o maior possível, sem sobra. Quanto mede cada pedaço?
+
+[warm, clear voice] Na figura: Duas tábuas desenhadas em escala: uma de 84 cm e outra de 126 cm. Embaixo: pedaços iguais, o maior possível, com um ponto de interrogação.
+
+[warm, clear voice, reading options slowly] A, 252 cm. B, 21 cm. C, 6 cm. D, 5 cm. E, 42 cm.
+
+[warm, playful voice] Lia gastou 1/3 da mesada num livro e 1/4 do que sobrou num lanche. Ficou com 30 reais. Qual era a mesada?
+
+[warm, clear voice] Na figura: A mesada de Lia, com um ponto de interrogação. Primeiro, menos 1/3 da mesada no livro; depois, menos 1/4 do que sobrou no lanche. No fim, sobram 30 reais.
+
+[warm, clear voice, reading options slowly] A, R$ 72. B, R$ 60. C, R$ 40. D, R$ 45. E, R$ 10.
+
+[warm, playful voice] Um bloco de madeira de 20 cm × 10 cm × 5 cm tem massa de 0,6 kg. Qual é a densidade da madeira, em g/cm³?
+
+[warm, clear voice] Na figura: Um bloco em forma de caixa, com 20 cm de comprimento, 10 cm de largura e 5 cm de altura. Ao lado: massa de 0,6 kg e a densidade com um ponto de interrogação.
+
+[warm, clear voice, reading options slowly] A, cerca de 1,67 g/cm³. B, 3 g/cm³. C, 0,0006 g/cm³. D, 0,6 g/cm³. E, 1 000 g/cm³.
+
+[warm, playful voice] Um quadrado de lado x + 4 foi dividido em quatro partes, como na figura. Qual expressão dá a área do quadrado inteiro?
+
+[warm, clear voice] Na figura: Um quadrado de lado x + 4, cortado por uma linha vertical e uma horizontal: um quadrado de lado x, dois retângulos de lados x e 4 e um quadradinho de lado 4.
+
+[warm, clear voice, reading options slowly] A, x² + 16. B, x² + 8x + 16. C, x² + 4x + 16. D, x² + 8x + 8. E, 4x + 16.
+
+[warm, playful voice] Um terreno retangular tem 105 m² de área, e o comprimento tem 8 m a mais que a largura. Quanto mede a largura?
+
+[warm, clear voice] Na figura: Um terreno retangular de 105 m². A largura está com um ponto de interrogação, e o comprimento tem 8 m a mais que a largura.
+
+[warm, clear voice, reading options slowly] A, 15 m. B, 48,5 m. C, cerca de 9,8 m. D, 7 m. E, 5 m.
+
+[warm, playful voice] No triângulo ABC, DE é paralelo a BC (D em AB, E em AC). AD = 4 cm, DB = 6 cm e DE = 6 cm. Quanto mede BC?
+
+[warm, clear voice] Na figura: O triângulo ABC, com A em cima, e o segmento DE paralelo à base BC. AD mede 4 cm, DB mede 6 cm, DE mede 6 cm e BC está com um ponto de interrogação.
+
+[warm, clear voice, reading options slowly] A, 15 cm. B, 9 cm. C, 10 cm. D, 12 cm. E, 2,4 cm.
+
+[warm, playful voice] Uma caixa tem fundo de 3 cm por 4 cm e altura de 12 cm. Qual é o comprimento do maior palito reto que cabe dentro dela, fechada?
+
+[warm, clear voice] Na figura: Uma caixa fechada com fundo de 3 cm por 4 cm e altura de 12 cm, fora de escala. Um palito tracejado vai de um canto de baixo ao canto oposto de cima, com um ponto de interrogação.
+
+[warm, clear voice, reading options slowly] A, 5 cm. B, 19 cm. C, 169 cm. D, cerca de 12,6 cm. E, 13 cm.
+
+[warm, playful voice] Cinco cartões, numerados de 1 a 5, estão virados para baixo. Sorteiam-se dois, sem devolver. Qual é a chance de a soma dos dois ser par?
+
+[warm, clear voice] Na figura: Cinco cartões numerados de 1 a 5. Embaixo, dois cartões virados, sorteados sem devolver, e a pergunta: a soma é par?
+
+[warm, clear voice, reading options slowly] A, 1/2. B, 13/25. C, 2/5. D, 3/10. E, 1/10.
+
+[warm, playful voice] Na malha, anda-se só para a direita ou para cima, pelas linhas, de A até B, sem passar pelo ponto fechado X. Quantos caminhos há?
+
+[warm, clear voice] Na figura: Uma malha de 3 por 3 quadradinhos. A fica no canto de baixo à esquerda e B no de cima à direita. O ponto X, fechado, fica 2 casas à direita e 1 acima de A.
+
+[warm, clear voice, reading options slowly] A, 20. B, 9. C, 19. D, 11. E, 14.
+
+[warm, playful voice] Uma corrida de 4 km custa R$ 22, e uma de 10 km, R$ 40. O preço é uma taxa fixa mais um tanto por km. Quanto custam 15 km?
+
+[warm, clear voice] Na figura: Uma tabela: 4 km custam R$ 22; 10 km custam R$ 40; 15 km, ponto de interrogação. Embaixo: taxa fixa mais um tanto por km.
+
+[warm, clear voice, reading options slowly] A, R$ 60. B, R$ 55. C, R$ 82,50. D, R$ 45. E, R$ 49.
+
+[warm, playful voice] Uma sequência começa com 5 e 8. Cada termo seguinte é o anterior menos o que vem antes dele: 5, 8, 3, … Qual é o 100º termo?
+
+[warm, clear voice] Na figura: Os termos 5, 8 e 3, numerados 1º, 2º e 3º, seguidos de reticências. A regra: cada termo é o anterior menos o de antes. Embaixo, o 100º termo com um ponto de interrogação.
+
+[warm, clear voice, reading options slowly] A, −5. B, 3. C, −8. D, 5. E, 0.
+
+[warm, playful voice] Um disco de 10 cm de diâmetro tem um furo redondo de 6 cm de diâmetro bem no meio. Qual é a área da parte que sobrou?
+
+[warm, clear voice] Na figura: Um disco de 10 cm de diâmetro com um furo redondo de 6 cm de diâmetro no centro, em escala. A área da parte que sobrou está com um ponto de interrogação.
+
+[warm, clear voice, reading options slowly] A, 64π cm². B, 4π cm². C, 16π cm². D, 9π cm². E, 25π cm².
+
+[warm, playful voice] Na cantina, 2 sucos e 3 pastéis custam R$ 35. Já 3 sucos e 2 pastéis custam R$ 30. Quanto custa um pastel?
+
+[warm, clear voice] Na figura: Duas compras: 2 sucos e 3 pastéis por R$ 35; 3 sucos e 2 pastéis por R$ 30. Embaixo, o preço de um pastel com um ponto de interrogação.
+
+[warm, clear voice, reading options slowly] A, R$ 4. B, R$ 13. C, R$ 5. D, R$ 7. E, R$ 9.
+
+[warm, playful voice] Um saco tem 9 balas de morango, 6 de uva e 4 de limão. Sem olhar, quantas é preciso tirar para garantir 2 de uva e 2 de limão?
+
+[warm, clear voice] Na figura: Um saco com 19 balas misturadas: 9 de morango, 6 de uva e 4 de limão. Embaixo, a pergunta: quantas tirar para garantir 2 de uva e 2 de limão.
+
+[warm, clear voice, reading options slowly] A, 4. B, 15. C, 13. D, 19. E, 17.
+
+[warm, playful voice] Cinco amigos correram. Gil chegou logo depois de Eva; Hana, logo antes de Fábio; Davi chegou antes de Hana, em 3º ou 4º. Quem chegou em 2º?
+
+[warm, clear voice] Na figura: Os lugares de 1º a 5º, vazios, com o 2º marcado com um ponto de interrogação. Ao lado, as pistas: Gil logo depois de Eva; Hana logo antes de Fábio; Davi antes de Hana; Davi em 3º ou 4º.
+
+[warm, clear voice, reading options slowly] A, Eva. B, Davi. C, Gil. D, Hana. E, Fábio.
+
+[warm, playful voice] Qual é o menor valor que a expressão x² − 30x + 227 pode ter, para x real?
+
+[warm, clear voice] Na figura: O gráfico de y = x² − 30x + 227, uma parábola em forma de U, fora de escala. O ponto mais baixo não está marcado.
+
+[warm, clear voice, reading options slowly] A, 15. B, 2. C, 227. D, −2. E, −223.
+
+[warm, playful voice] A planificação da figura é dobrada para formar um cubo. Qual destes pares de números fica em faces opostas?
+
+[warm, clear voice] Na figura: Seis quadrados em escada: na linha de cima, 1 e 2; na do meio, 3 embaixo do 2 e 4 à direita do 3; na de baixo, 5 embaixo do 4 e 6 à direita do 5.
+
+[warm, clear voice, reading options slowly] A, 1 e 3. B, 1 e 6. C, 2 e 4. D, 3 e 6. E, 2 e 6.
+
+[warm, playful voice] Qual é o menor número inteiro positivo que, multiplicado pela dízima 0,2777…, dá um número inteiro?
+
+[warm, clear voice] Na figura: Os algarismos de 0,2777…: depois do 2, o 7 se repete para sempre. Embaixo: um número inteiro vezes a dízima dá um inteiro; qual é o menor?
+
+[warm, clear voice, reading options slowly] A, 18. B, 90. C, 99. D, 10. E, 9.
+
+[warm, playful voice] Cada casa de um quadrado 2 × 2 é pintada de preto ou de branco. Desenhos que ficam iguais girando o quadrado contam como um só. Quantos desenhos diferentes há?
+
+[warm, clear voice] Na figura: Dois quadrados 2 × 2: um com a casa de cima à esquerda preta, outro com a casa de cima à direita preta. Uma seta de um quarto de volta mostra que são o mesmo desenho.
+
+[warm, clear voice, reading options slowly] A, 16. B, 4. C, 6. D, 7. E, 2.
+
+[warm, playful voice] Num quadrado mágico 3 × 3, linhas, colunas e diagonais têm a mesma soma. Três cantos têm 13, 7 e 9, como na figura. Qual número vai no quarto canto?
+
+[warm, clear voice] Na figura: Um quadrado 3 × 3 com 13 no canto de cima à esquerda, 7 no de cima à direita, 9 no de baixo à esquerda e um ponto de interrogação no de baixo à direita. As outras casas estão vazias.
+
+[warm, clear voice, reading options slowly] A, 13. B, 8. C, 24. D, 11. E, 3.
+
+[warm, playful voice] Os números de 1 a 9 são escritos em volta de um círculo, em alguma ordem. Somam-se cada dois vizinhos, dando 9 somas. Quantas delas podem ser ímpares, no máximo?
+
+[warm, clear voice] Na figura: Nove casas vazias em volta de um círculo, para os números de 1 a 9 em alguma ordem. Ao lado: somar cada dois vizinhos e contar as somas ímpares.
+
+[warm, clear voice, reading options slowly] A, 9. B, 2. C, 4. D, 8. E, 5.
+
+[warm, playful voice] No gráfico, a barra de março parece o triplo da de janeiro. As vendas foram 200 em janeiro e 220 em março. Em quantos por cento março superou janeiro?
+
+[warm, clear voice] Na figura: Um gráfico de colunas de vendas em janeiro, fevereiro e março, com o eixo começando em 190 e marcas de 5 em 5 até 225. Janeiro vendeu 200, fevereiro 205 e março 220.
+
+[warm, clear voice, reading options slowly] A, 10%. B, 200%. C, 300%. D, 20%. E, cerca de 9%.
+
+[warm, playful voice] Rui diz: “Se a soma dos algarismos de um número é múltipla de 6, o número é múltiplo de 6.” Qual destes números mostra que Rui está errado?
+
+[warm, clear voice] Na figura: Rui e um balão com a frase: se a soma dos algarismos de um número é múltipla de 6, o número é múltiplo de 6. Embaixo: qual número mostra que ele está errado?
+
+[warm, clear voice, reading options slowly] A, 24. B, 15. C, 12. D, 16. E, Nenhum: a frase é verdadeira.

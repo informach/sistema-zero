@@ -1,4 +1,8 @@
 import { z } from 'zod'
+import { ARQUITETO_DESENHOS_CANGURU_B } from './explorador-desenhos-arquiteto-canguru-b'
+import { ARQUITETO_DESENHOS_CANGURU_C } from './explorador-desenhos-arquiteto-canguru-c'
+import { ARQUITETO_DESENHOS_FASE1 } from './explorador-desenhos-arquiteto-fase1'
+import { ARQUITETO_DESENHOS_FASE2 } from './explorador-desenhos-arquiteto-fase2'
 import { EXPLORADOR_DESENHOS_CANGURU } from './explorador-desenhos-canguru'
 import { CONSTRUTOR_DESENHOS_CANGURU_E } from './explorador-desenhos-construtor-canguru-e'
 import { CONSTRUTOR_DESENHOS_CANGURU_P } from './explorador-desenhos-construtor-canguru-p'
@@ -12,7 +16,7 @@ import { INVENTOR_DESENHOS_FASE1 } from './explorador-desenhos-inventor-fase1'
 import { INVENTOR_DESENHOS_FASE2 } from './explorador-desenhos-inventor-fase2'
 
 /**
- * A figura das provas do Explorador, do Construtor e do Inventor: um desenho de uma lista fechada, feito em código pelo
+ * A figura das provas do Explorador, do Construtor, do Inventor e do Arquiteto: um desenho de uma lista fechada, feito em código pelo
  * player (como os jogos), com parâmetros pequenos. As primitivas genéricas (círculo, retângulo,
  * polígono, linha e texto) não desenham contas, setas que giram ou meias na gaveta.
  *
@@ -30,6 +34,10 @@ export const EXPLORADOR_DESENHOS = [
   ...INVENTOR_DESENHOS_FASE2,
   ...INVENTOR_DESENHOS_CANGURU_E,
   ...INVENTOR_DESENHOS_CANGURU_B,
+  ...ARQUITETO_DESENHOS_FASE1,
+  ...ARQUITETO_DESENHOS_FASE2,
+  ...ARQUITETO_DESENHOS_CANGURU_B,
+  ...ARQUITETO_DESENHOS_CANGURU_C,
 ] as readonly string[]
 
 export type ExploradorDesenho = (typeof EXPLORADOR_DESENHOS)[number]

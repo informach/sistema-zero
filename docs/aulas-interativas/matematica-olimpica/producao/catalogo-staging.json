@@ -989,7 +989,7 @@
       "profile": "inventor",
       "kind": "simulados",
       "files": [
-        "docs/aulas-interativas/inventor/matematica-olimpica/simulados/importacao/adaptado-canguru-b.json"
+        "docs/aulas-interativas/inventor/matematica-olimpica/simulados/importacao/adaptado-canguru-b.v2.json"
       ],
       "items": 1
     },
@@ -999,7 +999,7 @@
       "profile": "inventor",
       "kind": "simulados",
       "files": [
-        "docs/aulas-interativas/inventor/matematica-olimpica/simulados/importacao/canguru-e.json"
+        "docs/aulas-interativas/inventor/matematica-olimpica/simulados/importacao/canguru-e.v2.json"
       ],
       "items": 1
     },
@@ -1009,7 +1009,7 @@
       "profile": "inventor",
       "kind": "simulados",
       "files": [
-        "docs/aulas-interativas/inventor/matematica-olimpica/simulados/importacao/obmep-1-fase-1.json"
+        "docs/aulas-interativas/inventor/matematica-olimpica/simulados/importacao/obmep-1-fase-1.v2.json"
       ],
       "items": 1
     },
@@ -1019,7 +1019,7 @@
       "profile": "inventor",
       "kind": "simulados",
       "files": [
-        "docs/aulas-interativas/inventor/matematica-olimpica/simulados/importacao/obmep-1-fase-2.json"
+        "docs/aulas-interativas/inventor/matematica-olimpica/simulados/importacao/obmep-1-fase-2.v2.json"
       ],
       "items": 1
     },
@@ -1073,7 +1073,7 @@
       "profile": "arquiteto",
       "kind": "simulados",
       "files": [
-        "docs/aulas-interativas/arquiteto/matematica-olimpica/simulados/importacao/canguru-b.json"
+        "docs/aulas-interativas/arquiteto/matematica-olimpica/simulados/importacao/canguru-b.v2.json"
       ],
       "items": 1
     },
@@ -1083,7 +1083,7 @@
       "profile": "arquiteto",
       "kind": "simulados",
       "files": [
-        "docs/aulas-interativas/arquiteto/matematica-olimpica/simulados/importacao/canguru-c.json"
+        "docs/aulas-interativas/arquiteto/matematica-olimpica/simulados/importacao/canguru-c.v2.json"
       ],
       "items": 1
     },
@@ -1093,7 +1093,7 @@
       "profile": "arquiteto",
       "kind": "simulados",
       "files": [
-        "docs/aulas-interativas/arquiteto/matematica-olimpica/simulados/importacao/obmep-2-fase-1.json"
+        "docs/aulas-interativas/arquiteto/matematica-olimpica/simulados/importacao/obmep-2-fase-1.v2.json"
       ],
       "items": 1
     },
@@ -1103,7 +1103,7 @@
       "profile": "arquiteto",
       "kind": "simulados",
       "files": [
-        "docs/aulas-interativas/arquiteto/matematica-olimpica/simulados/importacao/obmep-2-fase-2.json"
+        "docs/aulas-interativas/arquiteto/matematica-olimpica/simulados/importacao/obmep-2-fase-2.v2.json"
       ],
       "items": 1
     },
