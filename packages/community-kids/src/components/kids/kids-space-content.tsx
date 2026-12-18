@@ -5,6 +5,7 @@ import {
   AttachmentUploader,
   type UploadedAttachment,
 } from '@sistemazero/member-shell/components/attachment-uploader'
+import { type MuralOrigin, muralOrigins } from '@sistemazero/member-shell/components/mural-origin'
 import { RichEditor } from '@sistemazero/member-shell/components/rich-editor'
 import { Button } from '@sistemazero/ui/button'
 import { Dialog } from '@sistemazero/ui/dialog'
@@ -22,6 +23,7 @@ import type {
 import { channelPresentation, emptyStateParts } from './channel-presentation'
 import { ComunidadeAbas } from './construtor/comunidade-abas'
 import { KidsBand } from './kids-band'
+import { KidsChip } from './kids-chip'
 import {
   ComunidadeConstrutorContext,
   ComunidadeFaixaContext,
@@ -127,6 +129,8 @@ type KidsSpaceFeed = {
   challengeThreads: HubThreadView[]
   challenge: { key: string; title: string; emoji: string } | null
   /** Filtro do Mural (ordem da lista); o Clube não usa. */
+  origin?: MuralOrigin
+  onOriginChange?: (origin: MuralOrigin) => void
   sort: MuralSort
   onSortChange: (sort: MuralSort) => void
   /** O Arquiteto com turma da oficina ao vivo (prancha C1). */
@@ -232,6 +236,27 @@ export function KidsSpaceContent(props: KidsSpaceContentProps) {
             onOpenThreadById={context.onOpenThreadById}
           />
         )}
+        {isWall && !detail && feed.onOriginChange ? (
+          <div
+            role="group"
+            aria-label="Autoria dos jogos"
+            className="mt-4 flex flex-wrap items-center gap-2"
+          >
+            <span className="mr-1 text-sm font-bold text-muted-foreground max-sm:sr-only">
+              Quem criou
+            </span>
+            {muralOrigins.map(({ value, label }) => (
+              <KidsChip
+                key={value}
+                className="max-sm:px-3"
+                selected={feed.origin === value}
+                onClick={() => feed.onOriginChange?.(value)}
+              >
+                {label}
+              </KidsChip>
+            ))}
+          </div>
+        ) : null}
       </KidsBand>
 
       <KidsBand tone={faixa ? 'creme' : isWall ? 'menta' : 'ceu'}>
@@ -605,7 +630,13 @@ function WallFeed({
       // papel do círculo colorido do `KidsEmptyState`, porque a fala é dele.
       <div className="kids-carta flex flex-col items-center gap-2 px-6 py-12 text-center">
         <KidsMascotAnimated expression="happy" className="size-20" stillClassName="kid-float" />
-        <p className="sz-display mt-2 text-xl">{channelPresentation('parede').emptyState}</p>
+        <p className="sz-display mt-2 text-xl">
+          {feed.origin === 'team'
+            ? 'Ainda não há jogos da equipe aqui.'
+            : feed.origin === 'community'
+              ? 'Ainda não há jogos da comunidade aqui.'
+              : channelPresentation('parede').emptyState}
+        </p>
       </div>
     )
   }

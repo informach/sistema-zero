@@ -48,6 +48,7 @@ export function threadsRoutes(deps: ThreadsRoutesDeps) {
             query.sort ?? 'activity',
             // Lote 17: os filtros do mural da instituição (o ano e "Os meus").
             {
+              ...(query.origin ? { origin: query.origin } : {}),
               grade: query.grade ?? null,
               mine: query.mine === '1',
               ...(query.authors !== undefined

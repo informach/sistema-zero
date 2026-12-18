@@ -1,3 +1,4 @@
+import { TeamGameBadge } from '@sistemazero/member-shell/components/mural-origin'
 import { Gamepad2, ShieldCheck } from 'lucide-react'
 import Link from 'next/link'
 import type { ReactNode } from 'react'
@@ -237,7 +238,12 @@ function CartaoDoAdulto({ jogo }: { jogo: HubThreadView }) {
           )}
         </h3>
         <p className="m-0 text-[0.85rem] text-muted-foreground">
-          {detalhe ? `${autor} · ${detalhe}` : autor}
+          {jogo.isTeamGame ? (
+            <TeamGameBadge className="sz-chip sz-chip-acao align-middle text-[0.85rem]" />
+          ) : (
+            autor
+          )}
+          {detalhe ? ` · ${detalhe}` : null}
         </p>
       </div>
     </article>

@@ -1,4 +1,4 @@
-import { CREATOR_CLUB_SLUGS } from '@sistemazero/core/creations'
+import { CREATOR_CLUB_SLUGS, CREATOR_SHOWCASE_SLUGS } from '@sistemazero/core/creations'
 import type { InstitutionGrade } from '@sistemazero/core/institutions'
 import {
   type PrimeiroComentarioDoPost,
@@ -80,6 +80,7 @@ export interface MyThreadView {
 }
 /** Os filtros do mural da instituição na lista de posts (lote 17). */
 export interface ThreadListFilters {
+  origin?: 'team' | 'community'
   /** Só os jogos deste ano (só no mural da escola). */
   grade?: InstitutionGrade | null
   /** "Os meus": só os posts do próprio autor. */
@@ -354,7 +355,13 @@ export class ThreadService {
     // Cursor de outra ordem pularia ou repetiria itens: a chave de posição dele não é
     // a desta listagem. Recusa em vez de devolver uma página errada em silêncio.
     if (cursor && (cursor.s ?? 'activity') !== sort) throw new CursorSortMismatchError()
-    const { space } = await this.requireChannelAccess(actor, channelId)
+    const { space, channel } = await this.requireChannelAccess(actor, channelId)
+    const creatorWall =
+      !space.institution &&
+      space.slug === CREATOR_SHOWCASE_SLUGS[space.audience] &&
+      channel.slug === 'parede'
+    if (filters.origin && !creatorWall)
+      throw new ValidationError('Filtro disponível apenas no Mural dos Criadores.')
     const band = await this.access.socialBand(actor, space)
     if (band && cursor && cursor.b !== band) throw new MuralBandChangedError()
     // O mural da instituição não tem "Mais jogados" (regra adotada 69: não há classificação nem
@@ -366,6 +373,7 @@ export class ThreadService {
     const { items, hasMore, total } = await this.threads.listThreads(channelId, {
       viewerId: actor.userId,
       ...(band ? { publishedKidsBand: band } : {}),
+      ...(creatorWall ? { creatorGames: filters.origin ?? 'all' } : {}),
       context,
       includeAllPending: actor.privileged,
       cursor,
@@ -381,22 +389,63 @@ export class ThreadService {
       // Tema do mês (lote 5): o total da prateleira vem junto da página.
       ...(challengeKey ? { countTotal: true } : {}),
     })
-    const ids = items.map((t) => t.id)
+    // Um jogo oficial pode circular fora da faixa ou do Mural de origem.
+    // O perfil, os comentários, as reações e os anexos permanecem no público de origem.
+    const local = items.filter(
+      (t) => t.channelId === channelId && (!band || t.publishedKidsBand === band),
+    )
+    // Se um adaptador desrespeitar o escopo, nem mesmo um cartão parcial sai do Hub.
+    const localIds = new Set(local.map((t) => t.id))
+    if (
+      items.some(
+        (t) =>
+          !localIds.has(t.id) &&
+          !(
+            creatorWall &&
+            t.studioMeta?.teamGame &&
+            t.status === 'visible' &&
+            t.isShowcase &&
+            t.playId
+          ),
+      )
+    )
+      throw new AccessDeniedError()
+    const ids = [...localIds]
     const [reactions, attachments, primeiros] = await Promise.all([
       this.reactions.summarize('thread', ids, actor.userId, context),
       this.attachments.listByThreadIds(ids, requireHubGeneralActor(actor)),
       filters.primeiroComentario
-        ? this.primeirosComentarios(actor, space, items)
+        ? this.primeirosComentarios(actor, space, local)
         : Promise.resolve(null),
     ])
+    const projected = await this.identities.project(local, space.audience, context)
+    const byId = new Map(projected.map((t) => [t.id, t]))
     const page: ThreadListPage = toThreadPage(
-      await this.identities.project(items, space.audience, context),
+      items.map(
+        (t) =>
+          byId.get(t.id) ?? {
+            ...t,
+            authorSubject: null,
+            authorId: '',
+            authorDisplayName: 'Equipe Sistema Zero',
+            authorPublic: false,
+            authorAccountId: null,
+            viewerOwns: false,
+            body: '',
+            commentCount: 0,
+            isLocked: true,
+            authorship: null,
+            origem: null,
+            authorGrade: null,
+          },
+      ),
       hasMore,
       readableReactions(space.slug, reactions),
       attachments,
       sort,
       band ?? undefined,
     )
+    for (const item of page.items) if (!byId.has(item.id)) item.gameOnly = true
     if (challengeKey && total !== undefined) page.challengeTotal = total
     if (!primeiros) return page
     return {

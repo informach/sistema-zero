@@ -1,5 +1,11 @@
 'use client'
 
+import {
+  REMIX_ART_NOTICE,
+  REMIX_ART_UNAVAILABLE,
+  remixArtChanged,
+  remixSnapshotUrl,
+} from '@sistemazero/member-shell/lib/remix-snapshot'
 import { sessionFetch as fetch } from '@sistemazero/member-shell/lib/session-fetch'
 import { remixRequirementFromSnapshot } from '@sistemazero/member-shell/lib/studio-tier'
 import { useRouter } from 'next/navigation'
@@ -8,8 +14,6 @@ import { toast } from 'sonner'
 import { apiGet, apiSend } from '@/lib/api'
 import { type RemixTier, remixLockMessage, remixLockOf } from '@/lib/remix-lock'
 import type { HubThreadView } from '@/lib/types'
-
-const enc = encodeURIComponent
 
 /** Owns remix admission, retirement and persistence for the current Kids viewer. */
 export function useKidsStudioRemix({
@@ -75,8 +79,13 @@ export function useKidsStudioRemix({
           toast.info(remixLockMessage(lock))
           return
         }
-        const res = await fetch(`/api/studio/play/${enc(t.playId)}`, { signal, cache: 'no-store' })
+        const res = await fetch(remixSnapshotUrl(t.playId), { signal, cache: 'no-store' })
+        if (res.status === 422) {
+          toast.info(REMIX_ART_UNAVAILABLE)
+          return
+        }
         if (!res.ok) throw new Error('play indisponível')
+        const substituted = remixArtChanged(res)
         let snapshot: unknown = await res.json()
         if (!isCurrent()) return
         // Checagem AUTORITATIVA (post antigo sem metadado / metadado divergente): as
@@ -127,7 +136,9 @@ export function useKidsStudioRemix({
           headers: { 'content-type': 'application/json' },
           body: JSON.stringify({ playId: t.playId }),
         }).catch(() => {})
-        toast.success('Sua versão foi criada! Abrindo o Estúdio... 🎮')
+        toast.success(
+          substituted ? REMIX_ART_NOTICE : 'Sua versão foi criada! Abrindo o Estúdio... 🎮',
+        )
         router.push('/estudio')
       } catch {
         if (isCurrent()) toast.error('Não consegui criar a sua versão agora. Tente de novo!')

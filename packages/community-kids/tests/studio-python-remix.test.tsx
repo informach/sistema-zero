@@ -160,7 +160,11 @@ async function setup(kind: 'classic' | 'pro' = 'classic') {
         })
       if (path === '/api/hub/channels/wall/threads')
         return Response.json({ items: [thread], hasMore: false, nextCursor: null })
-      if (path === `/api/studio/play/${thread.playId}`) return play()
+      if (path === `/api/studio/play/${thread.playId}?remix=1`) {
+        const response = await play()
+        response.headers.set('X-Studio-Remix', 'original')
+        return response
+      }
       if (path === '/api/studio/free-options') return discovery()
       if (path === '/api/studio/free-runtime') return authorization(init)
       if (path === '/api/studio/remix') return Response.json({ ok: true })

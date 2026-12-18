@@ -1,5 +1,6 @@
 'use client'
 
+import type { MuralOrigin } from '@sistemazero/member-shell/components/mural-origin'
 import { useCallback, useRef, useState } from 'react'
 import { toast } from 'sonner'
 import { type ApiError, apiGet } from '@/lib/api'
@@ -24,6 +25,7 @@ export function useThreadPages(
   onAudienceChange?: () => void,
   /** O Mural do Construtor: cada post traz o primeiro comentário (ver `listaQuery`). */
   primeiroComentario = false,
+  origin: MuralOrigin = 'all',
 ) {
   const [threads, setThreads] = useState<HubThreadView[]>([])
   const [cursor, setCursor] = useState<string | null>(null)
@@ -63,7 +65,7 @@ export function useThreadPages(
     setLoadingMore(true)
     try {
       const page = await apiGet<HubPage<HubThreadView>>(
-        `/api/hub/channels/${enc(channelId)}/threads?cursor=${enc(cursor)}${listaQuery(sort, primeiroComentario, '&')}`,
+        `/api/hub/channels/${enc(channelId)}/threads?cursor=${enc(cursor)}${listaQuery(sort, primeiroComentario, '&', origin)}`,
       )
       if (t !== turn.current) return
       if (band.current !== page.audienceBand) {
@@ -85,9 +87,9 @@ export function useThreadPages(
     } finally {
       if (t === turn.current) setLoadingMore(false)
     }
-  }, [channelId, cursor, loadingMore, sort, primeiroComentario, restart, onAudienceChange])
+  }, [channelId, cursor, loadingMore, sort, origin, primeiroComentario, restart, onAudienceChange])
 
   // A busca da primeira página (ordem e primeiro comentário): quem carrega a lista usa esta.
-  const firstPageQuery = listaQuery(sort, primeiroComentario, '?')
+  const firstPageQuery = listaQuery(sort, primeiroComentario, '?', origin)
   return { threads, hasMore, loadingMore, restart, isTurn, showFirstPage, loadMore, firstPageQuery }
 }

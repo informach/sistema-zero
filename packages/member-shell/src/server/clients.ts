@@ -2212,6 +2212,7 @@ export function createHubClient(gw: GatewayModule, opts: { audience: MembersAudi
         /** "Minha turma" (Arquiteto): só estes autores; lista vazia = nenhum post. */
         authors?: readonly string[]
         /** O cartão do Mural do Construtor: o primeiro comentário visível de cada post (em lote). */
+        origin?: 'team' | 'community'
         primeiroComentario?: boolean
         /** "Sem resposta" (Comunidade do Família, lote 5): só os tópicos sem comentário. */
         semResposta?: boolean
@@ -2227,6 +2228,7 @@ export function createHubClient(gw: GatewayModule, opts: { audience: MembersAudi
           grade: params.grade,
           mine: params.mine ? '1' : undefined,
           authors: params.authors ? params.authors.join(',') : undefined,
+          origin: params.origin,
           primeiroComentario: params.primeiroComentario ? '1' : undefined,
           semResposta: params.semResposta ? '1' : undefined,
         },

@@ -1111,7 +1111,17 @@ export class InMemoryThreadRepository implements ThreadRepository {
     const all = this.threads.filter(
       (t) =>
         t.channelId === channelId &&
-        (!opts.publishedKidsBand || t.publishedKidsBand === opts.publishedKidsBand) &&
+        (!opts.publishedKidsBand ||
+          t.publishedKidsBand === opts.publishedKidsBand ||
+          (opts.creatorGames &&
+            !opts.challengeKey &&
+            !opts.authorIds &&
+            t.studioMeta?.teamGame &&
+            t.isShowcase &&
+            t.playId &&
+            t.status === 'visible')) &&
+        (opts.creatorGames !== 'team' || t.studioMeta?.teamGame) &&
+        (opts.creatorGames !== 'community' || !t.studioMeta?.teamGame) &&
         visible(t) &&
         (!opts.challengeKey || t.challengeKey === opts.challengeKey) &&
         (!opts.grade || t.authorGrade === opts.grade) &&

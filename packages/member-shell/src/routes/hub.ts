@@ -236,6 +236,8 @@ export function createHubRoutes(deps: {
       const rawGrade = url.searchParams.get('grade')
       const rawMine = url.searchParams.get('mine')
       // "Minha turma" (Arquiteto, prancha C1): só os autores da turma da oficina ao vivo.
+      const origin = url.searchParams.get('origin')
+      if (origin !== null && origin !== 'team' && origin !== 'community') return invalid()
       const rawTurma = url.searchParams.get('turma')
       if (rawGrade !== null && !isInstitutionGrade(rawGrade)) return invalid()
       if (rawMine !== null && rawMine !== '1') return invalid()
@@ -257,6 +259,7 @@ export function createHubRoutes(deps: {
           : null
       const [r, vid] = await Promise.all([
         hub.listThreads(id, {
+          ...(origin ? { origin } : {}),
           ...(turma ? { authors: turma } : {}),
           cursor: url.searchParams.get('cursor') ?? undefined,
           limit: num(url.searchParams.get('limit')),

@@ -368,6 +368,7 @@ export const ShowcaseTouchBody = t.Object({ playId: UUID })
 
 /** Paginação por cursor opaco (listagem de tópicos). */
 export const ThreadListQuery = t.Object({
+  origin: t.Optional(t.Union([t.Literal('team'), t.Literal('community')])),
   cursor: t.Optional(t.String({ maxLength: 500 })),
   limit: t.Optional(t.Numeric({ minimum: 1, maximum: 100 })),
   /** Prateleira do desafio mensal: só posts com este `challenge_key` (`m:YYYY-MM`). */

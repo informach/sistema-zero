@@ -1,3 +1,4 @@
+import type { MuralOrigin } from '@sistemazero/member-shell/components/mural-origin'
 import type { HubThreadSort } from '@/lib/types'
 
 /**
@@ -42,8 +43,15 @@ export function muralSortsFor(turma: boolean): readonly { value: MuralSort; labe
  * A busca da lista de tópicos: a ordem e, no Mural do Construtor (proposta visual de 11/12/2026,
  * prancha P9), o pedido do primeiro comentário de cada post, que o hub devolve na mesma leitura.
  */
-export function listaQuery(sort: MuralSort, primeiroComentario: boolean, join: '?' | '&'): string {
+export function listaQuery(
+  sort: MuralSort,
+  primeiroComentario: boolean,
+  join: '?' | '&',
+  origin: MuralOrigin = 'all',
+): string {
   const ordem = sortQuery(sort, join)
-  if (!primeiroComentario) return ordem
-  return ordem ? `${ordem}&primeiroComentario=1` : `${join}primeiroComentario=1`
+  const params = []
+  if (primeiroComentario) params.push('primeiroComentario=1')
+  if (origin !== 'all') params.push(`origin=${origin}`)
+  return params.length ? `${ordem || join}${ordem ? '&' : ''}${params.join('&')}` : ordem
 }

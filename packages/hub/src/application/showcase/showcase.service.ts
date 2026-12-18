@@ -318,6 +318,30 @@ export class ShowcaseService {
   private readonly consent: PublicationConsentSource | undefined
   private readonly qualifyActor: ((actor: Actor) => Promise<Actor>) | undefined
 
+  private async publicationMetadata(
+    actor: Actor,
+    spaceSlug: string,
+    input?: ThreadStudioMeta | null,
+  ): Promise<ThreadStudioMeta | null> {
+    const metadata = sanitizeStudioMeta(input)
+    if (
+      !actor.privileged ||
+      actor.userId !== actor.accountId ||
+      (spaceSlug !== CREATOR_SHOWCASE_SLUGS.adult && spaceSlug !== CREATOR_SHOWCASE_SLUGS.kids)
+    )
+      return metadata
+    const qualified = await this.accessActor(actor)
+    const identity = qualified.currentIdentity
+    identity?.assertCurrent()
+    if (
+      !qualified.privileged ||
+      identity?.kind !== 'adult_account' ||
+      !['admin', 'superadmin', 'staff'].includes(identity.currentRole)
+    )
+      return metadata
+    return { ...(metadata ?? { pro: false, extensions: [] }), teamGame: true }
+  }
+
   /**
    * O ator com a identidade atual para a conferência de licença do destino adulto. As rotas de
    * publicação entregam o ator dos cabeçalhos; a licença da Mostra adulta precisa da sessão
@@ -1335,7 +1359,7 @@ export class ShowcaseService {
       body,
       coverImageUrl,
       playId: cmd.playId,
-      studioMeta: sanitizeStudioMeta(cmd.studioMeta),
+      studioMeta: await this.publicationMetadata(actor, destination.space.slug, cmd.studioMeta),
       authorship: sanitizeAuthorship(cmd.authorship),
       origem: normalizarOrigem(cmd.origem),
       coursePublication: {
@@ -1615,7 +1639,7 @@ export class ShowcaseService {
             ]
           : []),
       ],
-      studioMeta: sanitizeStudioMeta(cmd.studioMeta),
+      studioMeta: await this.publicationMetadata(actor, destination.space.slug, cmd.studioMeta),
       authorship: sanitizeAuthorship(cmd.authorship),
       origem: normalizarOrigem(cmd.origem),
       idempotencyKey,

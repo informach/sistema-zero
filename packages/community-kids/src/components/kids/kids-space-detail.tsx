@@ -7,6 +7,7 @@ import {
   type UploadedAttachment,
 } from '@sistemazero/member-shell/components/attachment-uploader'
 import { GameCardDialog } from '@sistemazero/member-shell/components/creator/game-card-dialog'
+import { TeamGameBadge } from '@sistemazero/member-shell/components/mural-origin'
 import { RichEditor } from '@sistemazero/member-shell/components/rich-editor'
 import { renderUgcMarkdown } from '@sistemazero/member-shell/lib/markdown'
 import { showcaseUpdatedLabel } from '@sistemazero/member-shell/lib/showcase-updated'
@@ -346,8 +347,9 @@ export function ShowcaseCard({
     >
       <button
         type="button"
-        onClick={onOpen}
-        className="flex w-full flex-1 flex-col text-left focus-visible:outline-2 focus-visible:outline-ring focus-visible:-outline-offset-2"
+        disabled={thread.gameOnly}
+        onClick={thread.gameOnly ? undefined : onOpen}
+        className="disabled:cursor-default disabled:opacity-100 flex w-full flex-1 flex-col text-left focus-visible:outline-2 focus-visible:outline-ring focus-visible:-outline-offset-2"
       >
         <div className="aspect-[2/1] w-full overflow-hidden bg-(--band-ceu)">
           {thread.coverImageUrl ? (
@@ -363,13 +365,15 @@ export function ShowcaseCard({
             <div className="grid size-full place-items-center text-3xl">🎮</div>
           )}
         </div>
-        <div className="flex flex-1 flex-col p-5">
+        <div className="flex w-full min-w-0 flex-1 flex-col p-5 wrap-anywhere">
           <p className={cn('sz-display line-clamp-2', explorador ? 'text-2xl' : 'text-xl')}>
             {thread.title}
           </p>
           {/* Card é um <button> (abre o post) → não aninhar âncora aqui; o nome vira
               link clicável DENTRO do post aberto (ThreadDetail) e nos comentários. */}
-          {thread.authorDisplayName ? (
+          {thread.isTeamGame ? (
+            <TeamGameBadge className="mt-2 inline-flex items-center gap-1.5 self-start rounded-full bg-(--band-ceu) px-2.5 py-1 text-sm font-bold text-foreground" />
+          ) : thread.authorDisplayName ? (
             <p className="mt-2 flex items-center text-muted-foreground text-sm">
               <AuthorBadge
                 item={thread}
@@ -400,27 +404,31 @@ export function ShowcaseCard({
               {thread.primeiroComentario.texto}
             </p>
           ) : null}
-          <p className="mt-auto flex items-center gap-4 pt-3 text-[0.8125rem] text-muted-foreground">
-            <span className="inline-flex items-center gap-1.5">
-              <MessageCircle className="size-4" aria-hidden />
-              <span className="sr-only">Comentários:</span> {thread.commentCount}
-            </span>
-            {explorador ? (
-              <span className="inline-flex items-center gap-1.5 rounded-[0.875rem] bg-[#fde7f0] px-3 py-1.5 font-black text-[#c8246f] text-base">
-                <Heart className="size-5" strokeWidth={1.8} aria-hidden />
-                <span className="sr-only">Reações:</span> {reacoes}
-              </span>
-            ) : reacoes > 0 ? (
-              <span className="inline-flex items-center gap-1.5">
-                <span aria-hidden>
-                  {[...thread.reactions]
-                    .sort((a, b) => b.count - a.count)
-                    .slice(0, 2)
-                    .map((reacao) => reacao.emoji)
-                    .join('')}
+          <p className="mt-auto flex flex-wrap items-center gap-4 pt-3 text-[0.8125rem] text-muted-foreground">
+            {!thread.gameOnly ? (
+              <>
+                <span className="inline-flex items-center gap-1.5">
+                  <MessageCircle className="size-4" aria-hidden />
+                  <span className="sr-only">Comentários:</span> {thread.commentCount}
                 </span>
-                <span className="sr-only">Reações:</span> {reacoes}
-              </span>
+                {explorador ? (
+                  <span className="inline-flex items-center gap-1.5 rounded-[0.875rem] bg-[#fde7f0] px-3 py-1.5 font-black text-[#c8246f] text-base">
+                    <Heart className="size-5" strokeWidth={1.8} aria-hidden />
+                    <span className="sr-only">Reações:</span> {reacoes}
+                  </span>
+                ) : reacoes > 0 ? (
+                  <span className="inline-flex items-center gap-1.5">
+                    <span aria-hidden>
+                      {[...thread.reactions]
+                        .sort((a, b) => b.count - a.count)
+                        .slice(0, 2)
+                        .map((reacao) => reacao.emoji)
+                        .join('')}
+                    </span>
+                    <span className="sr-only">Reações:</span> {reacoes}
+                  </span>
+                ) : null}
+              </>
             ) : null}
             {/* Jogo recém-publicado não anuncia "0 jogadas": era assim antes do redesenho, e
                 o zero na cara de quem acabou de publicar não ajuda em nada. */}
@@ -637,7 +645,11 @@ export function ThreadDetail({
         ) : null}
         <h2 className="sz-display text-2xl">{thread.title}</h2>
         <p className="flex flex-wrap items-center gap-2 text-muted-foreground text-xs">
-          {authorLabel(thread)}
+          {thread.isTeamGame ? (
+            <TeamGameBadge className="mt-2 inline-flex items-center gap-1.5 self-start rounded-full bg-(--band-ceu) px-2.5 py-1 text-sm font-bold text-foreground" />
+          ) : (
+            authorLabel(thread)
+          )}
           {isWall && plays > 0 ? (
             <span className="inline-flex items-center gap-1">
               <Gamepad2 className="size-3" /> {plays} {plays === 1 ? 'jogada' : 'jogadas'}

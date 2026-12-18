@@ -23,3 +23,10 @@ describe('filtros do Mural', () => {
     expect(listaQuery('recent', true, '&')).toBe('&sort=recent&primeiroComentario=1')
   })
 })
+
+test('autoria é independente da ordem e acompanha a próxima página', () => {
+  expect(listaQuery('activity', false, '?', 'community')).toBe('?origin=community')
+  expect(listaQuery('recent', true, '&', 'team')).toBe(
+    '&sort=recent&primeiroComentario=1&origin=team',
+  )
+})

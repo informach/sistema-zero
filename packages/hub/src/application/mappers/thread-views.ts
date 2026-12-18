@@ -42,6 +42,8 @@ const attachmentsFor = (map: AttachmentMap | undefined, id: string): AttachmentV
   (map?.get(id) ?? []).map(toAttachmentView)
 
 export interface ThreadView {
+  isTeamGame?: true
+  gameOnly?: true
   isOwn: boolean
   authorKind: 'adult_account' | 'learner_profile' | 'unknown'
   id: string
@@ -134,7 +136,9 @@ export function toThreadView(
   reactions: ReactionSummaryItem[] = [],
   attachments: AttachmentView[] = [],
 ): ThreadView {
+  const { teamGame, ...metadata } = t.studioMeta ?? {}
   return {
+    ...(teamGame && t.isShowcase && t.playId ? { isTeamGame: true as const } : {}),
     isOwn: t.viewerOwns === true,
     authorKind: t.authorSubject?.subjectKind ?? 'unknown',
     id: t.id,
@@ -156,7 +160,7 @@ export function toThreadView(
     playId: t.playId,
     playsCount: t.playsCount,
     challengeKey: t.challengeKey,
-    studioMeta: t.studioMeta,
+    studioMeta: t.studioMeta ? (metadata as ThreadStudioMeta) : null,
     authorship: t.authorship ?? null,
     ...(t.origem ? { origem: t.origem } : {}),
     gameUpdatedAt: t.gameUpdatedAt ? t.gameUpdatedAt.toISOString() : null,

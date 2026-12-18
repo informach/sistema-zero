@@ -83,7 +83,11 @@ export function SpaceViewClient({
   viewerId: string
   showcase?: boolean
   remixCapability?: StudioRemixCapability | null
-  showcaseFilter?: { sort: 'recent' | 'plays'; challengeKey: string | null }
+  showcaseFilter?: {
+    origin?: 'team' | 'community'
+    sort: 'recent' | 'plays'
+    challengeKey: string | null
+  }
   /** Slug do canal que abre primeiro (`?canal=`, das linhas de canal da Comunidade). */
   initialChannel?: string | null
 }) {
@@ -157,6 +161,7 @@ export function SpaceViewClient({
     showcaseFilter
       ? {
           sort: showcaseFilter.sort,
+          ...(showcaseFilter.origin ? { origin: showcaseFilter.origin } : {}),
           ...(showcaseFilter.challengeKey ? { challenge: showcaseFilter.challengeKey } : {}),
         }
       : {},
@@ -503,9 +508,13 @@ export function SpaceViewClient({
         {space.canInteract ? null : <ReadOnlyNote origem="mural" />}
         {threads.length === 0 ? (
           <p className="sz-card p-6 text-center text-muted-foreground">
-            {showcaseFilter?.challengeKey
-              ? 'Nenhum jogo no desafio deste mês ainda. Publique o seu pelo Estúdio.'
-              : 'Nenhum jogo no Mural ainda. Publique o seu pelo Estúdio.'}
+            {showcaseFilter?.origin === 'team'
+              ? 'Ainda não há jogos da equipe nesta seleção.'
+              : showcaseFilter?.origin === 'community'
+                ? 'Ainda não há jogos da comunidade nesta seleção.'
+                : showcaseFilter?.challengeKey
+                  ? 'Nenhum jogo no desafio deste mês ainda. Publique o seu pelo Estúdio.'
+                  : 'Nenhum jogo no Mural ainda. Publique o seu pelo Estúdio.'}
           </p>
         ) : (
           <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">

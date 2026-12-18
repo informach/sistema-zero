@@ -175,6 +175,7 @@ export interface CreateCommentInput {
 export type ThreadSort = 'activity' | 'recent' | 'plays'
 
 export interface ListThreadsOpts {
+  creatorGames?: 'all' | 'team' | 'community'
   publishedKidsBand?: import('@sistemazero/core/age-bands').AgeBand
   context?: HubActorIdentityContext
   /** Vê os pendentes DESTE autor além dos visíveis (o autor vê o próprio aguardando). */
