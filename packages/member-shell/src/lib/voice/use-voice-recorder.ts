@@ -149,6 +149,12 @@ export function useVoiceRecorder({
    */
   maxChars?: number
   onText: (text: string) => void
+  /**
+   * Guardar o ÁUDIO em vez de transcrever (a fala do item c da prova do Inventor): com ele, a
+   * gravação que passou nos mesmos filtros (0,8–60 s, com voz) vem aqui e nada vai para
+   * `/api/voice/transcribe`.
+   */
+  onAudio?: (audio: Blob, seconds: number) => void
 }): UseVoiceRecorder {
   const [supported, setSupported] = useState(false)
   const [state, setState] = useState<VoiceRecorderState>('idle')
@@ -159,8 +165,8 @@ export function useVoiceRecorder({
   const upload = useRef<AbortController | null>(null)
   const owner = useRef(Symbol('voz-da-crianca'))
   // Refs para os callbacks lerem o valor de agora sem refazer os efeitos.
-  const live = useRef({ viewerId, context, maxChars, onText })
-  live.current = { viewerId, context, maxChars, onText }
+  const live = useRef({ viewerId, context, maxChars, onText, onAudio })
+  live.current = { viewerId, context, maxChars, onText, onAudio }
 
   useEffect(() => setSupported(voiceRecordingSupported()), [])
 
@@ -242,6 +248,13 @@ export function useVoiceRecorder({
         return
       }
       const type = s.recorder?.mimeType || s.chunks[0]?.type || 'audio/webm'
+      const guardar = live.current.onAudio
+      if (guardar) {
+        setProblem(null)
+        setState('idle')
+        guardar(new Blob(s.chunks, { type }), Math.min(VOICE_MAX_SECONDS, duration))
+        return
+      }
       void send(new Blob(s.chunks, { type }))
     },
     [release, send],

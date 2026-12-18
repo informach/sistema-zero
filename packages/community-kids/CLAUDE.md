@@ -1,5 +1,26 @@
 # CLAUDE.md — @sistemazero/community-kids
 
+## O Simulado do Inventor no Kids (18/12/2026)
+
+- `components/kids/inventor/simulado.ts`: `ehSimuladoDoInventor(content)` = faixa `inventor`, modo
+  `assessment` e `lerSimulado` não nulo (escolha, número ou a questão em itens da 2ª fase). Ramos
+  logo depois dos do Construtor, nas mesmas condições: `SimuladoDoInventorNaTentativa` e
+  `SimuladoDoInventorNaFicha` (`inventor/simulado-tela.tsx`, tela cheia como a do Construtor). A
+  tentativa recebe `viewerId` (o `x-sz-viewer` da `midiaDaExplicacao`) e `gravarFala`
+  (`studioRecordedSpeechAllowed`, lido na `page.tsx` da tentativa com o `getGamificationReadonly`
+  do layout, em cache): sem a permissão, o item c fica com Escrever e Desenhar.
+- `lib/simulado-treino.ts`: `jogosDoInventorBasico()` acha a biblioteca do Básico do Inventor pelo
+  catálogo leve `construtor/matematica/catalogo-inventor.ts` (ids e títulos de `inventor.json`, o
+  mesmo reconhecimento do nível `inventor` de `tentativas.ts`, importado sob demanda) e devolve
+  `jogo → /bibliotecas/<biblioteca>?jogo=NN`. `mapa.tsx` manda `jogo` também no nível `inventor`, e
+  `public/mat-construtor/inventor/jogos.js` chama `resumeGame(jogo - 1)` depois do `menu()`.
+- Prévia: `/?simulado=inventor/obmep-1-fase-1` (e `inventor/obmep-1-fase-2`, `inventor/canguru-e`,
+  `inventor/adaptado-canguru-b` quando o `.v2.json` existir) e `inventor/exemplo` (a prova pequena
+  dos testes); `&fala=1` liga o Falar; o desenho e a fala ficam no navegador.
+- Testes: `tests/inventor-simulado.test.ts` (detector, catálogo, Treinar, `jogos.js` do Inventor)
+  e `tests/simulado-inventor-tela.test.tsx` + `fixtures/simulado-inventor.fixture.tsx` (tentativa
+  com o Falar e sem ele, Treinar no mapa do Básico do Inventor, ficha; processo isolado).
+
 ## O Simulado do Explorador e o do Construtor no Kids (17/12/2026)
 
 - `components/kids/explorador/simulado.ts`: `ehSimuladoDoExplorador(content)` = faixa

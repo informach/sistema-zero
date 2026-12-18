@@ -22,7 +22,7 @@ import { materializeActivityManifestContent } from '@sistemazero/core/activity-m
 import { ActivityRequestError } from '../../src/components/activity-library/activity-player-api'
 
 /**
- * O simulado (Explorador e Construtor) em memória, com as regras do Members para a prova (modo avaliação):
+ * O simulado (Explorador, Construtor e Inventor) em memória, com as regras do Members para a prova (modo avaliação):
  * salvar não tem resultado; entregar fica "pendente" sem retorno; encerrar exige todas
  * entregues e só então devolve o resultado, o porquê e o `assessmentReview`. Serve ao teste de
  * DOM do player e à prévia local do Kids (nada sai da máquina).
@@ -48,6 +48,17 @@ export const PROVAS_DO_CONSTRUTOR = [
   'construtor/canguru-p',
   'construtor/adaptado-canguru-e',
 ] as const
+const PASTA_DO_INVENTOR = resolve(
+  import.meta.dir,
+  '../../../../docs/aulas-interativas/inventor/matematica-olimpica/simulados/importacao',
+)
+/** As provas do Inventor, com o prefixo da faixa (`inventor/obmep-1-fase-1`). */
+export const PROVAS_DO_INVENTOR = [
+  'inventor/obmep-1-fase-1',
+  'inventor/obmep-1-fase-2',
+  'inventor/canguru-e',
+  'inventor/adaptado-canguru-b',
+] as const
 
 /**
  * O caminho do manifesto da versão 2 da prova (`importacao/<prova>.v2.json`), se existir. As do
@@ -55,10 +66,14 @@ export const PROVAS_DO_CONSTRUTOR = [
  */
 export function manifestoDoSimulado(prova: string): string | null {
   const construtor = (PROVAS_DO_CONSTRUTOR as readonly string[]).includes(prova)
-  if (!construtor && !(PROVAS_DO_SIMULADO as readonly string[]).includes(prova)) return null
+  const inventor = (PROVAS_DO_INVENTOR as readonly string[]).includes(prova)
+  if (!construtor && !inventor && !(PROVAS_DO_SIMULADO as readonly string[]).includes(prova))
+    return null
   const caminho = construtor
     ? resolve(PASTA_DO_CONSTRUTOR, `${prova.slice('construtor/'.length)}.v2.json`)
-    : resolve(PASTA, `${prova}.v2.json`)
+    : inventor
+      ? resolve(PASTA_DO_INVENTOR, `${prova.slice('inventor/'.length)}.v2.json`)
+      : resolve(PASTA, `${prova}.v2.json`)
   return existsSync(caminho) ? caminho : null
 }
 
@@ -194,8 +209,172 @@ export function simuladoDoConstrutorDeTeste(): ActivityPublicationContent {
   )
 }
 
+/**
+ * Uma prova pequena do Inventor para os testes e a prévia (`inventor/exemplo`): nove passos em
+ * três trechos de três. Trecho 1: escolha (com "Em símbolos"), número (resposta 68, "reais") e
+ * escolha; trecho 2: a questão em itens (a: 10 cadeiras; b: 19 mesas; c explicado, com a
+ * resposta-modelo e a rubrica); trecho 3: escolha, número (resposta 12) e escolha. Sai do
+ * manifesto v2 da 1ª fase da OBMEP 1 do Inventor, só trocando os passos. Sete questões para a
+ * criança (a em itens conta uma).
+ */
+export function simuladoDoInventorDeTeste(): ActivityPublicationContent {
+  const manifesto = JSON.parse(
+    readFileSync(resolve(PASTA_DO_INVENTOR, 'obmep-1-fase-1.v2.json'), 'utf8'),
+  ) as {
+    activities: [
+      {
+        content: {
+          criteria: Record<string, unknown>[]
+          objectives: Record<string, unknown>[]
+          learning: Record<string, unknown>
+          variants: [{ steps: Record<string, unknown>[] } & Record<string, unknown>]
+        } & Record<string, unknown>
+      },
+    ]
+  }
+  const content = manifesto.activities[0].content
+  const variante = content.variants[0]
+  type Base = {
+    workspace: { interaction: Record<string, unknown> & { figure: unknown } }
+    learning: Record<string, unknown>
+  } & Record<string, unknown>
+  const base = (i: number) => variante.steps[i] as Base
+  const figura = base(0).workspace.interaction.figure
+  const numero = (prompt: string, value: number, unit: string | null, explanation: string) => ({
+    version: 1,
+    prompt,
+    hints: [],
+    kind: 'numeric',
+    config: {
+      answerLabel: 'Resposta',
+      acceptedForms: ['integer'],
+      ...(unit ? { unit: { symbol: unit } } : {}),
+    },
+    solution: {
+      value,
+      tolerance: 0,
+      misreads: [{ value: value + 2, feedback: 'Contou duas a mais.' }],
+      explanation,
+    },
+    figure: figura,
+  })
+  const contexto =
+    'Mesas quadradas são juntadas em fila. Cada mesa tem uma cadeira em cima e uma embaixo, e há uma cadeira em cada ponta da fila.'
+  const passos: { tema: string; aula: number; interaction: Record<string, unknown> }[] = [
+    {
+      tema: 'Comparar frações de um mesmo inteiro',
+      aula: 2,
+      interaction: base(0).workspace.interaction,
+    },
+    {
+      tema: 'Desconto em porcentagem',
+      aula: 3,
+      interaction: numero(
+        'Uma camiseta custa 80 reais e tem 15% de desconto. Quanto ela custa na promoção?',
+        68,
+        'reais',
+        '10% de 80 é 8 e 5% é 4: o desconto é 12. Fica 80 − 12 = 68.\n\nEm símbolos: 80 × 0,85 = 68',
+      ),
+    },
+    { tema: 'Porcentagem', aula: 3, interaction: base(1).workspace.interaction },
+    {
+      tema: 'Mesas em fila (item a)',
+      aula: 9,
+      interaction: numero(
+        `${contexto}\n\na) Quantas cadeiras tem uma fila de 4 mesas?`,
+        10,
+        null,
+        'Cada mesa põe 2 cadeiras e as pontas põem mais 2: 8 + 2 = 10.',
+      ),
+    },
+    {
+      tema: 'Mesas em fila (item b)',
+      aula: 9,
+      interaction: numero(
+        `${contexto}\n\nb) Quantas mesas tem a fila com 40 cadeiras?`,
+        19,
+        null,
+        'Tirando as 2 das pontas, sobram 38, e 38 ÷ 2 = 19 mesas.\n\nEm símbolos: 2 × 19 + 2 = 40',
+      ),
+    },
+    {
+      tema: 'Mesas em fila (item c)',
+      aula: 9,
+      interaction: {
+        version: 1,
+        prompt: `${contexto}\n\nc) Alguma fila acomoda exatamente 35 pessoas, sem sobrar cadeira? Explique como você sabe.`,
+        hints: [],
+        kind: 'justification',
+        config: { answerLabel: 'Explique do seu jeito', maxLength: 600 },
+        solution: {
+          sampleResponse:
+            'Não. As cadeiras vêm sempre de 2 em 2, então toda fila tem um número par de cadeiras. 35 é ímpar.',
+          rubric: [
+            '10 pontos: Responde que não e explica por que o total é sempre par.',
+            '6 pontos: Mostra a lista passando de 34 para 36, sem dizer por que nunca dá ímpar.',
+            '2 pontos: Responde só "não", sem mostrar como sabe.',
+            '0 ponto: Em branco ou "sim".',
+          ],
+          explanation:
+            'Não. As cadeiras vêm sempre de 2 em 2, então toda fila tem um número par de cadeiras. 35 é ímpar.\n\nEm símbolos: n mesas têm 2 × n + 2 cadeiras, um número par.',
+        },
+        figure: figura,
+      },
+    },
+    { tema: 'Números negativos', aula: 21, interaction: base(2).workspace.interaction },
+    {
+      tema: 'Medir com a régua',
+      aula: 30,
+      interaction: numero(
+        'A régua começa no 3 e o lápis vai até o 15. Quantos centímetros tem o lápis?',
+        12,
+        'cm',
+        'Do 3 ao 15 são 12 centímetros: conte os espaços, não as marcas.',
+      ),
+    },
+    { tema: 'Coordenadas', aula: 10, interaction: base(3).workspace.interaction },
+  ]
+  const chave = (i: number) => `questao-${String(i + 1).padStart(2, '0')}`
+  const steps = passos.map((p, i) => ({
+    ...base(i % 4),
+    key: chave(i),
+    title: `Questão ${i + 1}`,
+    criterionKeys: [chave(i)],
+    workspace: { kind: 'interactive', interaction: { ...p.interaction, hints: [] } },
+    learning: {
+      ...base(i % 4).learning,
+      skillKey: `inventor-aula-${String(p.aula).padStart(2, '0')}`,
+      sourceItemId: `exam.mo.teste.v2.${i + 1}`,
+    },
+  }))
+  const criterio = content.criteria[0] ?? {}
+  const modificado = {
+    ...content,
+    criteria: passos.map((p, i) => ({
+      ...criterio,
+      key: chave(i),
+      statement: `Questão ${i + 1}: ${p.tema}.`,
+    })),
+    objectives: content.objectives.map((o) => ({
+      ...o,
+      criterionKeys: passos.map((_, i) => chave(i)),
+    })),
+    learning: {
+      ...content.learning,
+      skillKeys: [...new Set(steps.map((s) => s.learning.skillKey as string))].sort(),
+    },
+    variants: [{ ...variante, title: 'OBMEP 1 · teste', estimatedMinutes: 150, steps }],
+  }
+  return ActivityPublicationContentSchema.parse(
+    materializeActivityManifestContent(modificado as never, () => randomUUID()),
+  )
+}
+
 type Resposta = {
-  state: Extract<RecordActivityInteractionCommand['state'], { kind: 'choice' | 'numeric' }>
+  state: Extract<
+    RecordActivityInteractionCommand['state'],
+    { kind: 'choice' | 'numeric' | 'justification' }
+  >
   submitted: boolean
   recordedAt: string
   withSupport: boolean
@@ -206,9 +385,12 @@ export type Chamada = Readonly<{
   action?: 'save' | 'submit'
   stepId?: string
   choiceId?: string | null
-  /** O número digitado (questão de número) e o branco dela. */
+  /** O número digitado (questão de número) ou o texto da explicada, e o branco delas. */
   answer?: string
   blank?: boolean
+  /** A explicada: as chaves do desenho e da fala. */
+  drawing?: string
+  voice?: string
   operationId?: string
   support?: ActivityInteractionSupport
 }>
@@ -352,11 +534,15 @@ export function tentativaDoSimulado(
     for (const [i, step] of content.steps.entries())
       respostas.set(step.id, {
         state:
-          definicoes.get(step.id)?.kind === 'numeric'
+          definicoes.get(step.id)?.kind === 'justification'
             ? opcoes.respostas[i]
-              ? { kind: 'numeric', answer: opcoes.respostas[i] as string }
-              : { kind: 'numeric', answer: '', blank: true }
-            : { kind: 'choice', choiceId: opcoes.respostas[i] ?? 'blank' },
+              ? { kind: 'justification', answer: opcoes.respostas[i] as string }
+              : { kind: 'justification', answer: '', blank: true }
+            : definicoes.get(step.id)?.kind === 'numeric'
+              ? opcoes.respostas[i]
+                ? { kind: 'numeric', answer: opcoes.respostas[i] as string }
+                : { kind: 'numeric', answer: '', blank: true }
+              : { kind: 'choice', choiceId: opcoes.respostas[i] ?? 'blank' },
         submitted: true,
         recordedAt: relogio(),
         withSupport: false,
@@ -377,11 +563,17 @@ export function tentativaDoSimulado(
         action: command.action,
         stepId: command.stepId,
         choiceId: command.state.kind === 'choice' ? command.state.choiceId : undefined,
-        ...(command.state.kind === 'numeric'
+        ...(command.state.kind === 'numeric' || command.state.kind === 'justification'
           ? {
               answer: command.state.answer,
               ...(command.state.blank ? { blank: true } : {}),
             }
+          : {}),
+        ...(command.state.kind === 'justification' && command.state.drawing
+          ? { drawing: command.state.drawing.key }
+          : {}),
+        ...(command.state.kind === 'justification' && command.state.voice
+          ? { voice: command.state.voice.key }
           : {}),
         operationId: command.operationId,
         ...(command.support ? { support: command.support } : {}),
@@ -400,7 +592,9 @@ export function tentativaDoSimulado(
       const definicao = definicoes.get(command.stepId)
       if (
         !definicao ||
-        (command.state.kind !== 'choice' && command.state.kind !== 'numeric') ||
+        (command.state.kind !== 'choice' &&
+          command.state.kind !== 'numeric' &&
+          command.state.kind !== 'justification') ||
         command.state.kind !== definicao.kind
       )
         throw new ActivityRequestError(400, 'INVALID', 'Resposta inválida.')

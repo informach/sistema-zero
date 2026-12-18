@@ -1,11 +1,12 @@
 import type { ActivityPlayerView } from '@sistemazero/core/activity-attempts'
 import { ActivityPlayer } from '@sistemazero/member-shell/components/activity-library/activity-player'
 import { createActivityPlayerApi } from '@sistemazero/member-shell/components/activity-library/activity-player-api'
+import type { MidiaDaExplicacao } from '@sistemazero/member-shell/components/activity-library/explorador-simulado/midia-da-explicacao'
 import {
   AberturaDoSimulado,
   SimuladoDoExplorador,
 } from '@sistemazero/member-shell/components/activity-library/explorador-simulado/simulado-do-explorador'
-import { type CSSProperties, type ReactNode, useEffect, useState } from 'react'
+import { type CSSProperties, type ReactNode, useEffect, useMemo, useState } from 'react'
 import { createRoot } from 'react-dom/client'
 import {
   FaiscaJogoAbertura,
@@ -143,10 +144,43 @@ const JOGOS_DO_CONSTRUTOR = Object.fromEntries(
 )
 
 /**
+ * O desenho e a fala do item c na prévia: ficam no navegador (um link `blob:`), com a chave que a
+ * rota do Kids daria.
+ */
+function midiaDaPrevia(view: ActivityPlayerView): MidiaDaExplicacao {
+  const pasta = (stepId: string) =>
+    `creations/${view.attempt.profileId}/simulado/${view.attempt.id}/${stepId}`
+  const links = new Map<string, string>()
+  const guardar = (chave: string, blob: Blob) => {
+    const url = URL.createObjectURL(blob)
+    links.set(chave, url)
+    return url
+  }
+  return {
+    enviarDesenho: async (stepId, png) => ({
+      ref: { key: `${pasta(stepId)}/desenho.png`, width: 640, height: 400, bytes: png.size || 1 },
+      url: guardar(`${stepId}:desenho`, png),
+    }),
+    enviarFala: async (stepId, audio, segundos) => ({
+      ref: {
+        key: `${pasta(stepId)}/fala.webm`,
+        seconds: Math.min(60, Math.max(0.8, segundos)),
+        bytes: audio.size || 1,
+      },
+      url: guardar(`${stepId}:fala`, audio),
+    }),
+    linkDoDesenho: async (stepId) => links.get(`${stepId}:desenho`) ?? '',
+    linkDaFala: async (stepId) => links.get(`${stepId}:fala`) ?? '',
+  }
+}
+
+/**
  * O Simulado do Explorador (`?simulado=mirim-1-fase-1`) e o do Construtor
  * (`?simulado=construtor/mirim-2-fase-1`, `construtor/exemplo`, …, na casca do Construtor): a
  * tentativa em memória do servidor da prévia. `&entregue=1` abre no resultado; `&tela=ficha`
- * mostra a ficha; `&pular=1` abre já na questão (como vindo da ficha). O "Treinar" vai a
+ * mostra a ficha; `&pular=1` abre já na questão (como vindo da ficha). O do Inventor:
+ * `?simulado=inventor/obmep-1-fase-1`, `inventor/exemplo`, …; `&fala=1` liga o Falar do item c. O
+ * "Treinar" vai a
  * `#jogo-NN` e o "Sair" a `#saiu`.
  */
 function SimuladoPreview() {
@@ -162,12 +196,18 @@ function SimuladoPreview() {
       .then(setView)
       .catch((failure) => setErro(String(failure)))
   }, [])
+  const midia = useMemo(() => (view ? midiaDaPrevia(view) : undefined), [view])
   if (erro) return <p role="alert">{erro}</p>
   if (!view) return <p>Preparando o simulado…</p>
   const sair = () => {
     location.hash = 'saiu'
   }
-  const faixa = params.get('simulado')?.startsWith('construtor/') ? 'construtor' : 'explorador'
+  const prova = params.get('simulado') ?? ''
+  const faixa = prova.startsWith('construtor/')
+    ? 'construtor'
+    : prova.startsWith('inventor/')
+      ? 'inventor'
+      : 'explorador'
   const tela =
     params.get('tela') === 'ficha' ? (
       <AberturaDoSimulado
@@ -190,14 +230,16 @@ function SimuladoPreview() {
         api={api}
         onSair={sair}
         pularAbertura={params.has('pular')}
-        treinos={async () => (faixa === 'construtor' ? JOGOS_DO_CONSTRUTOR : JOGOS_DO_EXPLORADOR)}
+        treinos={async () => (faixa === 'explorador' ? JOGOS_DO_EXPLORADOR : JOGOS_DO_CONSTRUTOR)}
+        midia={faixa === 'inventor' ? midia : undefined}
+        gravarFala={params.has('fala')}
         abrirTreino={(href) => {
           location.hash = href
         }}
       />
     )
-  // O Construtor desenha o chão e a barra de borda a borda (como a tela do Kids).
-  if (faixa === 'construtor')
+  // O Construtor e o Inventor desenham o chão e a barra de borda a borda (como a tela do Kids).
+  if (faixa !== 'explorador')
     return (
       <div className="flex min-h-dvh w-full" style={{ background: '#e9eef6' }}>
         {tela}

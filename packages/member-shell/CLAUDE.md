@@ -89,6 +89,47 @@ Até 16/12 o rascunho `lesson-molda` declarava sempre 2 e recusava baixar qualqu
   `school-lesson-creations-bff`, `native-numbered-creation-files` e o fixture
   `current-owned-lesson-creations`.
 
+## A casca do Inventor no player de prova (18/12/2026)
+
+- `SimuladoDoExplorador({faixa: 'inventor', gravarFala?, midia?})` e `AberturaDoSimulado({faixa:
+  'inventor'})` abrem `simulado-do-inventor.tsx` (`PlayerDoInventor`, `AberturaDoInventor`), fiel ao
+  canvas do Inventor (`gen-in/sim.py` e `discursiva.py`): `pecas-inventor.tsx` (barra com "Mostrar
+  o tempo", plano com o ritmo, visto verde e bolinha amarela, "Conferi"/"Vou verificar"),
+  `telas-inventor.tsx` (abertura e pausa só com o Zappy, plano em tela cheia, resultado, as duas
+  correções), `explicacao-inventor.tsx` (o item c) e `modelo-inventor-telas.tsx` (puro: questões
+  como a criança conta, ritmo, "Em símbolos", rubrica, textos). Escolha e número usam a tela da
+  questão do Construtor (com o rabisco e o teclado).
+- `lerSimulado` só aceita `justification` com `ageBand: 'inventor'`, e só como item c de três
+  passos seguidos (a e b `numeric`, enunciado `"<contexto>\n\n<letra>) <pergunta>"`, o mesmo
+  contexto): a questão ganha `item` (`letra`, `contexto`, `pergunta`, `primeiro`) e `limite`. Fora
+  desse molde, a prova não abre. Na tela, a questão em itens conta como UMA (`unidadesDaProva`):
+  plano, barra, "Questão N de M" e pausa contam questões; `resp`, o `save` e a entrega seguem por
+  passo. O Explorador e o Construtor recusam prova com explicada.
+- `useSimulado({comConferi, comRelogio})` (só o Inventor; o Construtor e o Explorador seguem
+  iguais): "Conferi" (`support.checked`) e "Vou verificar" (a bandeirinha, `support.flagged`) são
+  exclusivos e só com resposta; mudar uma resposta conferida tira o "conferi"; apagar a resposta
+  tira as duas marcas. O relógio fica escondido; "Mostrar o tempo" mostra a soma do tempo com cada
+  questão na tela (o mesmo `activeSeconds`; a pausa não conta) e, no plano, o ritmo de cada trecho
+  (`ritmoDosTrechos`: minutos da prova × trecho ÷ trechos; 150 em 4 = 38, 75, 113, 150). Questão
+  vista com o relógio à vista leva `support.clockShown: true`; a escolha fica no `localStorage`
+  (`tempo`, junto das puladas). As marcas entram na chave da repetição do envio.
+- Item c (`explicar(index, mudar)`, `naFila`): Escrever (até `config.maxLength`), Desenhar (quadro
+  640 × 400, traços SVG; ao sair do desenho, do item ou da tela, o player faz o PNG e envia pela
+  `midia`, depois salva a referência) e Falar (só com `gravarFala`; `useVoiceRecorder({onAudio})`
+  guarda o áudio em vez de transcrever). Os envios vão na fila do `save` (a entrega espera). Sem
+  `midia` só Escrever. Vazio na entrega: `{kind:'justification', answer:'', blank:true}`.
+  `midia-da-explicacao.tsx` (`midiaDaExplicacao({base, attemptId, viewerId})`) fala com a rota
+  `…/explicacao/<passo>/desenho|fala` com o `x-sz-viewer`; o reaberto mostra o PNG pelo link curto.
+- Correção: "Como pensar" e "Em símbolos" (`separarSimbolos`, o `\n\nEm símbolos: ` do gerador);
+  "Treinar: jogo NN · título" pelo `jogoDaAulaDoInventor` — `treinos()` do Inventor é `jogo →
+  endereço`, não `aula →`. A questão em itens: "Um jeito de resolver" (a, b e o `sampleResponse`
+  do c, com a explicação da criança) e "Como o adulto confere" (a `rubric` em 10/6/2/0). O Ouvir
+  nunca lê o que a criança escreveu.
+- Testes: `tests/inventor-simulado.test.ts` (modelo, contas, provas v2, wrapper) +
+  `tests/fixtures/inventor-simulado-dom.fixture.tsx` (só toques: conferi e vou verificar, relógio,
+  plano, itens com texto e desenho pela mídia falsa, entrega com o item c, correção, reabrir,
+  celular) sobre `simuladoDoInventorDeTeste()` (9 passos: escolha, número, a questão em itens).
+
 ## O player de prova (o simulado): Explorador e Construtor (17/12/2026)
 
 - `components/activity-library/explorador-simulado/`: `simulado-do-explorador.tsx`
