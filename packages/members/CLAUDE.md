@@ -1,5 +1,34 @@
 # CLAUDE.md — @sistemazero/members
 
+## O plano da prova e o processo privado do Simulado do Arquiteto (18/12/2026, migration 0339)
+
+Decisão da dona: o processo da prova do Arquiteto (como a criança conferiu cada resposta, o que riscou
+e o que deixou para verificar) é dela; o responsável só vê quando ela escolhe mostrar.
+- **Tabela** `activity_assessment_plans` (0339, gerada; `when` depois da 0338): tentativa (PK, FK em
+  cascata para `activity_attempts`), perfil, `strategy` (`order|two_passes`), `goal_minutes`
+  (30/38/45), `share_process` (padrão `false`) e `updated_at`.
+- **Rotas da criança** (`activity-player.routes.ts`, a mesma conferência do player:
+  `ActivityAttemptService.readForAssessmentPlan` = dona, licença atual): `GET
+  /members/activity-attempts/:attemptId/assessment-plan` (sem linha = o padrão do core
+  `ASSESSMENT_PLAN_DEFAULT`; o suporte lê) e a ação `POST …/:attemptId/assessment-plan`
+  (`ActivityAssessmentPlanInputSchema`; a borda e a política Kids já cobrem as ações da tentativa e
+  barram a escrita do suporte). `ActivityAssessmentPlanService` +
+  `DrizzleActivityAssessmentPlansRepository` (transação: perfil vivo, tentativa `for share`, modo
+  `assessment`; estratégia e meta só com a prova aberta, `shareProcess` também depois de entregar).
+  Recusa: 409 `ACTIVITY_ASSESSMENT_PLAN_CLOSED`.
+- **Relatório do responsável:** o SQL de `assessmentReports` lê o plano e, por passo, o
+  `support.checkMethod`/`struck`, o `state.selfGrade` e os tipos do engano da revisão fixada
+  (`errorKindByChoiceId`, `misreads[].kind`). Quem esconde o processo é o core
+  (`activityAssessmentReport`): nas famílias `simulado-arquiteto:` ele é privado por padrão, mesmo
+  sem o plano gravado. O agregado do Admin soma os enganos por tipo e as autonotas, nunca o processo.
+- **Dado da criança:** sai na exclusão do perfil (regra `members-learner-v15`; ⚠️ a chave
+  `activity_assessment_plans` só entra no recibo quando havia plano: o `deleted` aceita 100 chaves) e
+  na purga; na junção vai com a tentativa (`MEMBERS_MERGE_ATTEMPT_DEPENDENTS`, chave a tentativa).
+- O avaliador subiu para `activity-interactions-v13` (o item c em três partes com a autonota, o
+  método e as riscadas no apoio da resposta).
+- Testes: `tests/unit/activity-assessment-plan.test.ts`, `tests/unit/profile-merge-plan.test.ts`,
+  a cobertura da exclusão e `tests/unit/activity-interaction-authoring.test.ts`.
+
 ## A Proposta da parte (`brief`) nos blocos do Pinta e do Molda (18/12/2026, Visionário)
 
 `LessonBriefSchema` (`interfaces/http/dtos.ts`, estrito: `publico?`, `criterios?` 1 a 6, `pedirTeste?:

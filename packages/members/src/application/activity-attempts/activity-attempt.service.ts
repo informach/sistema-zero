@@ -465,6 +465,28 @@ export class ActivityAttemptService {
     }
   }
 
+  /**
+   * A tentativa para o plano da prova do Arquiteto: só a dona (outra criança recebe 404), com a
+   * licença atual, e se a atividade é uma prova.
+   */
+  async readForAssessmentPlan(
+    input: ActivityLearnerInput,
+    attemptId: string,
+  ): Promise<{
+    learner: ActivityLearner
+    attemptId: string
+    profileId: string
+    assessment: boolean
+  }> {
+    const { learner, attempt } = await this.authorizedAttempt(input, attemptId)
+    return {
+      learner,
+      attemptId: attempt.id,
+      profileId: attempt.profileId,
+      assessment: attempt.policy.interactionMode === 'assessment',
+    }
+  }
+
   // ── Começar, recomeçar, trocar variante ─────────────────────────────────────────────────
 
   async start(input: ActivityLearnerInput, raw: unknown): Promise<ActivityPlayerView> {

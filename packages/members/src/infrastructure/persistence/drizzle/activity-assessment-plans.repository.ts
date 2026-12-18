@@ -1,0 +1,112 @@
+import { ASSESSMENT_PLAN_DEFAULT } from '@sistemazero/core/activity-learning'
+import { and, eq, sql } from 'drizzle-orm'
+import { ActivityAssessmentPlanClosedError } from '../../../domain/activity-attempts/activity-assessment-plan.errors'
+import { attemptErrors } from '../../../domain/activity-attempts/attempt'
+import type {
+  ActivityAssessmentPlanRow,
+  ActivityAssessmentPlansRepository,
+} from '../../../domain/ports/activity-assessment-plans.port'
+import { canonicalLearnerProfiles } from './canonical-learner-profile.schema'
+import type { Database } from './db'
+import { hasLearnerProfileErasureFence } from './learner-profile-erasure-state'
+import { withPrivateLearningStorage } from './private-learning-storage'
+import { activityAssessmentPlans, activityAttempts } from './schema'
+
+const OPEN_STATES = ['created', 'in_progress', 'paused', 'ready_for_review']
+
+const columns = {
+  attemptId: activityAssessmentPlans.attemptId,
+  strategy: activityAssessmentPlans.strategy,
+  goalMinutes: activityAssessmentPlans.goalMinutes,
+  shareProcess: activityAssessmentPlans.shareProcess,
+  updatedAt: activityAssessmentPlans.updatedAt,
+}
+
+/**
+ * O plano da prova do Arquiteto (18/12/2026, migration 0339). A gravação é uma transação: o perfil
+ * vivo, a tentativa travada `for share` (a exclusão e a junção esperam; a gravação que chega depois
+ * não acha mais a tentativa), o modo avaliação e, para a estratégia e a meta, a prova aberta.
+ */
+export class DrizzleActivityAssessmentPlansRepository implements ActivityAssessmentPlansRepository {
+  constructor(private readonly db: Database) {}
+
+  async read(attemptId: string, profileId: string): Promise<ActivityAssessmentPlanRow | null> {
+    return withPrivateLearningStorage(async () => {
+      const [row] = await this.db
+        .select(columns)
+        .from(activityAssessmentPlans)
+        .where(
+          and(
+            eq(activityAssessmentPlans.attemptId, attemptId),
+            eq(activityAssessmentPlans.profileId, profileId),
+          ),
+        )
+        .limit(1)
+      return row ?? null
+    })
+  }
+
+  write(command: Parameters<ActivityAssessmentPlansRepository['write']>[0]) {
+    return withPrivateLearningStorage(() =>
+      this.db.transaction(async (tx) => {
+        await tx.execute(sql`select set_config('lock_timeout', '3000ms', true)`)
+        if (await hasLearnerProfileErasureFence(tx, command.profileId, async () => {}))
+          throw attemptErrors.notFound()
+        const [profile] = await tx
+          .select({ deletedAt: canonicalLearnerProfiles.deletedAt })
+          .from(canonicalLearnerProfiles)
+          .where(eq(canonicalLearnerProfiles.profileId, command.profileId))
+          .limit(1)
+        if (profile?.deletedAt) throw attemptErrors.notFound()
+        const [attempt] = await tx
+          .select({
+            profileId: activityAttempts.profileId,
+            state: activityAttempts.state,
+            mode: sql<string | null>`${activityAttempts.policy}->>'interactionMode'`,
+          })
+          .from(activityAttempts)
+          .where(eq(activityAttempts.id, command.attemptId))
+          .limit(1)
+          .for('share')
+        if (!attempt || attempt.profileId !== command.profileId) throw attemptErrors.notFound()
+        if (attempt.mode !== 'assessment')
+          throw new ActivityAssessmentPlanClosedError('Esta atividade não é uma prova.')
+        const changesPlan =
+          command.input.strategy !== undefined || command.input.goalMinutes !== undefined
+        if (changesPlan && !OPEN_STATES.includes(attempt.state))
+          throw new ActivityAssessmentPlanClosedError()
+        const [current] = await tx
+          .select(columns)
+          .from(activityAssessmentPlans)
+          .where(eq(activityAssessmentPlans.attemptId, command.attemptId))
+          .limit(1)
+        const next = {
+          strategy: command.input.strategy ?? current?.strategy ?? ASSESSMENT_PLAN_DEFAULT.strategy,
+          goalMinutes:
+            command.input.goalMinutes ??
+            current?.goalMinutes ??
+            ASSESSMENT_PLAN_DEFAULT.goalMinutes,
+          shareProcess:
+            command.input.shareProcess ??
+            current?.shareProcess ??
+            ASSESSMENT_PLAN_DEFAULT.shareProcess,
+        }
+        const [row] = await tx
+          .insert(activityAssessmentPlans)
+          .values({
+            attemptId: command.attemptId,
+            profileId: command.profileId,
+            ...next,
+            updatedAt: command.at,
+          })
+          .onConflictDoUpdate({
+            target: activityAssessmentPlans.attemptId,
+            set: { ...next, updatedAt: command.at },
+          })
+          .returning(columns)
+        if (!row) throw attemptErrors.notFound()
+        return row
+      }),
+    )
+  }
+}

@@ -10,6 +10,7 @@ import {
 } from '@sistemazero/core/activity-learning'
 import type { Logger } from '@sistemazero/core/logging'
 import type { WorkContinuityService } from './application/access-rights/work-continuity.service'
+import { ActivityAssessmentPlanService } from './application/activity-attempts/activity-assessment-plan.service'
 import { ActivityAssessmentResultsService } from './application/activity-attempts/activity-assessment-results.service'
 import {
   ActivityAttemptService,
@@ -34,6 +35,7 @@ import type { LearningRepository } from './domain/ports/learning-repository.port
 import { createActivityDemoNoticeHttpGateway } from './infrastructure/gateways/activity-demo-notice-http.gateway'
 import { R2ActivityObjectiveMaterials } from './infrastructure/gateways/r2-activity-objective-materials'
 import { DrizzleActivityAssessmentGradesRepository } from './infrastructure/persistence/drizzle/activity-assessment-grades.repository'
+import { DrizzleActivityAssessmentPlansRepository } from './infrastructure/persistence/drizzle/activity-assessment-plans.repository'
 import { DrizzleActivityAssessmentResultsRepository } from './infrastructure/persistence/drizzle/activity-assessment-results.repository'
 import { DrizzleActivityAttemptObjectsRepository } from './infrastructure/persistence/drizzle/activity-attempt-objects.repository'
 import { DrizzleActivityAttemptRepository } from './infrastructure/persistence/drizzle/activity-attempts.repository'
@@ -229,6 +231,12 @@ export function createActivityPlayer(input: {
         }),
         assessmentResults: new ActivityAssessmentResultsService({
           repository: new DrizzleActivityAssessmentResultsRepository(input.db),
+        }),
+        // O plano da prova do Arquiteto e a escolha de mostrar o processo (18/12/2026).
+        assessmentPlans: new ActivityAssessmentPlanService({
+          attempts,
+          repository: new DrizzleActivityAssessmentPlansRepository(input.db),
+          clock: input.clock,
         }),
         reader: input.reader,
         journeys,

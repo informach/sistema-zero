@@ -34,6 +34,10 @@ import {
   OpenGuardianActivityDemoCommandSchema,
 } from '@sistemazero/core/activity-guidance'
 import { ACTIVITY_INTERACTION_REQUEST_MAX_BYTES } from '@sistemazero/core/activity-interactions'
+import {
+  ActivityAssessmentPlanInputSchema,
+  ActivityAssessmentPlanSchema,
+} from '@sistemazero/core/activity-learning'
 import { LearnerActivityContentSchema } from '@sistemazero/core/activity-library'
 import { IdentityUuidSchema } from '@sistemazero/core/identity'
 import { createLogger } from '@sistemazero/core/logging'
@@ -652,6 +656,51 @@ export function createActivityPlayerRoutes(deps: {
               body,
             ),
           'activity.action_failed',
+        )
+      },
+    },
+    /**
+     * O plano da prova do Arquiteto: a estratégia, a meta por trecho e a escolha de mostrar o
+     * processo ao responsável. Ler vale também para o suporte; gravar só a própria criança.
+     */
+    plan: {
+      async GET(request: Request, { params }: Params<{ attemptId: string }>) {
+        const denied = await child(false)
+        if (denied) return denied
+        const { attemptId } = await params
+        if (!uuid(attemptId)) return failure('NOT_FOUND', 'Prova não encontrada.', 404)
+        return guarded(
+          request,
+          () =>
+            forward(
+              request,
+              `/members/activity-attempts/${attemptId}/assessment-plan`,
+              'GET',
+              ActivityAssessmentPlanSchema,
+            ),
+          'activity.assessment_plan_failed',
+        )
+      },
+      async PUT(request: Request, { params }: Params<{ attemptId: string }>) {
+        const denied = await child(true)
+        if (denied) return denied
+        const { attemptId } = await params
+        if (!uuid(attemptId)) return failure('NOT_FOUND', 'Prova não encontrada.', 404)
+        const body = await bodyOf(request, 1024)
+        if (body instanceof Response) return body
+        const command = ActivityAssessmentPlanInputSchema.safeParse(body)
+        if (!command.success) return failure('INVALID_BODY', 'Plano inválido.', 400)
+        return guarded(
+          request,
+          () =>
+            forward(
+              request,
+              `/members/activity-attempts/${attemptId}/assessment-plan`,
+              'POST',
+              ActivityAssessmentPlanSchema,
+              command.data,
+            ),
+          'activity.assessment_plan_failed',
         )
       },
     },

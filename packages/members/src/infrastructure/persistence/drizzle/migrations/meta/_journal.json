@@ -2374,6 +2374,13 @@
       "when": 1797601489846,
       "tag": "0338_activity_assessment_grades",
       "breakpoints": true
+    },
+    {
+      "idx": 339,
+      "version": "7",
+      "when": 1797613981226,
+      "tag": "0339_activity_assessment_plans",
+      "breakpoints": true
     }
   ]
 }

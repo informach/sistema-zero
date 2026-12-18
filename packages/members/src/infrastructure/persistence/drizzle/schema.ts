@@ -9026,5 +9026,35 @@ export const activityAssessmentGrades = members.table(
   ],
 )
 
+/**
+ * O plano da prova do Arquiteto (Simulado do Arquiteto, 18/12/2026): a estratégia (na ordem ou em
+ * duas voltas), a meta por trecho e se a criança escolheu mostrar o processo da prova (como
+ * conferiu, o que riscou, o que deixou para verificar) ao responsável. Um por tentativa; a criança
+ * muda a estratégia e a meta com a prova aberta, e o "mostrar" também depois de entregar. Sem a
+ * linha, o processo fica guardado (privado por padrão).
+ */
+export const activityAssessmentPlans = members.table(
+  'activity_assessment_plans',
+  {
+    attemptId: uuid('attempt_id')
+      .primaryKey()
+      .references(() => activityAttempts.id, { onDelete: 'cascade' }),
+    /** A criança (dona da tentativa). */
+    profileId: uuid('profile_id').notNull(),
+    strategy: text('strategy').notNull(),
+    goalMinutes: smallint('goal_minutes').notNull(),
+    shareProcess: boolean('share_process').notNull().default(false),
+    updatedAt: timestamp('updated_at', { withTimezone: true }).notNull(),
+  },
+  (t) => [
+    index('activity_assessment_plans_profile_idx').on(t.profileId),
+    check(
+      'activity_assessment_plans_strategy_check',
+      sql`${t.strategy} in ('order', 'two_passes')`,
+    ),
+    check('activity_assessment_plans_goal_check', sql`${t.goalMinutes} in (30, 38, 45)`),
+  ],
+)
+
 export { creationProfileOrigins } from './creation-profile-origin.schema'
 export { showcasePublicationReceipts } from './showcase-publication-delivery.schema'

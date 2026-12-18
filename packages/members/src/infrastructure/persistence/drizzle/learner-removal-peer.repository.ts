@@ -29,6 +29,7 @@ import { lockPensaAccount, releasePensaReservation } from './pensa-reservations'
 import { withPrivateLearningStorage } from './private-learning-storage'
 import {
   activityAssessmentGrades,
+  activityAssessmentPlans,
   activityAttemptOperations,
   activityAttempts,
   activitySuggestions,
@@ -73,7 +74,7 @@ import {
 type Tx = Parameters<Parameters<Database['transaction']>[0]>[0]
 type Budget = () => Promise<void>
 /** A versão da regra do que este par apaga. Mudou a lista, muda a versão. */
-export const MEMBERS_LEARNER_POLICY = 'members-learner-v14'
+export const MEMBERS_LEARNER_POLICY = 'members-learner-v15'
 
 type Step = { key: string; table: PgTable; where: (profileId: string) => SQL | undefined }
 const kids = (user: AnyPgColumn, audience: AnyPgColumn) => (p: string) =>
@@ -452,6 +453,15 @@ async function eraseLearnerAttemptsOn(
       tx,
       sql`delete from ${activityAssessmentGrades} where ${inArray(activityAssessmentGrades.attemptId, attemptIds)} returning 1`,
     )
+    // O plano da prova do Arquiteto (18/12/2026, regra `members-learner-v15`): a estratégia, a meta
+    // e a escolha de mostrar o processo. ⚠️ Chave no recibo só quando havia plano: o `deleted` do
+    // contrato aceita no máximo 100 chaves e o par já chega perto (ver o livro da junção).
+    await beforeSql()
+    const plans = await count(
+      tx,
+      sql`delete from ${activityAssessmentPlans} where ${inArray(activityAssessmentPlans.attemptId, attemptIds)} returning 1`,
+    )
+    if (plans) deleted.activity_assessment_plans = plans
     await beforeSql()
     deleted.participation_evidence = await count(
       tx,
