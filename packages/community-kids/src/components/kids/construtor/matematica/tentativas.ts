@@ -17,6 +17,7 @@ import intermediate from './intermediario.json'
 import inventor from './inventor.json'
 import inventorAdvanced from './inventor-avancado.json'
 import inventorIntermediate from './inventor-intermediario.json'
+import visionary from './visionario-basico.json'
 
 type Item = ActivityCataloguePage['items'][number]
 type View = ActivityPlayerView
@@ -33,6 +34,7 @@ const active = new Set(['created', 'in_progress', 'paused', 'ready_for_review'])
 const api = createActivityPlayerApi('/api/bibliotecas')
 const titles = new Set(basic.map((c) => c.atividade))
 const catalogues = {
+  'visionario-basico': visionary,
   'arquiteto-avancado': architectAdvanced,
   'arquiteto-basico': architect,
   'arquiteto-intermediario': architectIntermediate,
@@ -47,6 +49,7 @@ function transferCatalogue(cases: typeof basic) {
     architect,
     architectIntermediate,
     architectAdvanced,
+    visionary,
     inventor,
     inventorIntermediate,
     inventorAdvanced,
@@ -55,6 +58,7 @@ function transferCatalogue(cases: typeof basic) {
   }
 }
 const levels = {
+  'visionario-basico': new Map(visionary.map((c) => [c.id, c.atividade])),
   'arquiteto-avancado': new Map(architectAdvanced.map((c) => [c.id, c.atividade])),
   'arquiteto-intermediario': new Map(architectIntermediate.map((c) => [c.id, c.atividade])),
   'arquiteto-basico': new Map(architect.map((c) => [c.id, c.atividade])),
@@ -66,6 +70,7 @@ const levels = {
 }
 export function constructorLevel(items: readonly Item[]) {
   for (const level of [
+    'visionario-basico',
     'arquiteto-avancado',
     'arquiteto-basico',
     'arquiteto-intermediario',
@@ -416,7 +421,8 @@ export async function connect(library: string, items: readonly Item[], signal: A
     const state = answerState(view, input, cases)
     let labFeedback: string | undefined
     if (
-      (cases === architect ||
+      (cases === visionary ||
+        cases === architect ||
         cases === architectIntermediate ||
         cases === architectAdvanced ||
         cases === inventorIntermediate ||
