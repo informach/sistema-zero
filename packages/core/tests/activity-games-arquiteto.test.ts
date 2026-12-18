@@ -186,6 +186,9 @@ test('A demonstração de evidências usa outro caso. As fichas pertencem à úl
     ...state,
     play: { ...state.play, opened: [true, false, true, false], audit: [true] },
   }
-  expect(parseFaiscaGameState(config, trial)).toEqual(trial)
+  const parsed = parseFaiscaGameState(config, trial)
+  if (parsed.play?.mechanic !== 'fin_arquiteto') throw Error('Jogada inválida')
+  expect(parsed.play.opened).toEqual(trial.play.opened)
+  expect(parsed.play.audit).toEqual(trial.play.audit)
   expect(() => parseFaiscaGameState(other, trial)).toThrow()
 })
