@@ -161,15 +161,17 @@ test('quadro da Faísca: figura, ação, balão, apagar e desfazer, história e 
   await expect(page.getByRole('menuitem', { name: 'Baixar uma cópia' })).toBeVisible()
   await page.screenshot({ path: info.outputPath('faisca-galeria-menu-1180.png') })
   await page.keyboard.press('Escape')
-  // O desenho do "Meus Jogos" (16/12/2026): a cópia entra pelo "Importar" da linha do Zappy, e o
-  // "⋯" de cima fica só com a ajuda para o adulto.
-  await expect(page.getByRole('button', { name: 'Importar', exact: true })).toBeVisible()
+  // A importação de arquivos fica no menu do adulto, inclusive na tela pequena.
+  await expect(page.getByRole('button', { name: 'Importar', exact: true })).toHaveCount(0)
   await page.setViewportSize({ width: 320, height: 568 })
   await page.getByRole('button', { name: 'Mais coisas, para um adulto' }).click()
   await expect(page.getByRole('menuitem', { name: 'Como o Pensa ajuda a criança' })).toBeVisible()
   await expect(page.getByRole('menu', { name: 'Mais coisas, para um adulto' })).toBeInViewport({
     ratio: 1,
   })
+  const chooser = page.waitForEvent('filechooser')
+  await page.getByRole('menuitem', { name: 'Importar uma ideia' }).click()
+  expect((await chooser).isMultiple()).toBe(false)
   await page.keyboard.press('Escape')
   await page.setViewportSize({ width: 820, height: 1180 })
   await page.screenshot({ path: info.outputPath('faisca-galeria-820.png'), fullPage: true })
