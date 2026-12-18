@@ -134,8 +134,24 @@ export function createActivityPlayerApi(base: string) {
       }>,
     ) =>
       post(`${attempt(attemptId)}/participation-records`, { operationId: operationId(), ...input }),
-    complete: (attemptId: string, expectedVersion: number) =>
-      post(`${attempt(attemptId)}/complete`, { operationId: operationId(), expectedVersion }),
+    async complete(attemptId: string, expectedVersion: number) {
+      const url = `${attempt(attemptId)}/complete`
+      const command = { operationId: operationId(), expectedVersion }
+      try {
+        return await post(url, command)
+      } catch (error) {
+        if (
+          !(error instanceof ActivityRequestError) ||
+          error.status !== 503 ||
+          error.code !== 'ACTIVITY_UNAVAILABLE'
+        )
+          throw error
+        // A conclusão pode ter sido gravada antes do 503. O Members reconhece a
+        // mesma operação e devolve o resultado sem premiar de novo.
+        await new Promise((resolve) => setTimeout(resolve, 1000))
+        return post(url, command)
+      }
+    },
     interact: (attemptId: string, input: RecordActivityInteractionCommand) =>
       post(`${attempt(attemptId)}/interactions`, input),
     loadProject: (attemptId: string, stepId: string) =>
