@@ -118,11 +118,15 @@ export function registerCenaWordsExtension(): void {
       if (at !== -1) input.insertFieldAt(at, new Blockly.FieldLabel(small[1], 'cv-palavra-em'))
     }
     if (!WORD_FROM_CHOICE[this.type]) return
-    // A palavra muda junto com a figura escolhida.
+    // Ao abrir, colar ou refazer uma pilha, o Blockly restaura os campos depois de
+    // criar o rótulo, sem disparar um BLOCK_CHANGE para cada escolha salva.
     this.setOnChange((event) => {
-      if (event.type !== Blockly.Events.BLOCK_CHANGE) return
-      const change = event as Blockly.Events.BlockChange
-      if (change.blockId !== this.id) return
+      if (this.isDisposed()) return
+      if (event.type === Blockly.Events.BLOCK_CHANGE) {
+        if ((event as Blockly.Events.BlockChange).blockId !== this.id) return
+      } else if (event.type === Blockly.Events.BLOCK_CREATE) {
+        if (!(event as Blockly.Events.BlockCreate).ids?.includes(this.id)) return
+      } else if (event.type !== Blockly.Events.FINISHED_LOADING) return
       const word = cenaBlockWord(this.type, (name) => this.getFieldValue(name))
       if (label.getValue() !== word) label.setValue(word)
     })

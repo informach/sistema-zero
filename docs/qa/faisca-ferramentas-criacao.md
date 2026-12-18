@@ -140,3 +140,9 @@ No palco 2D, montei Ao tocar e Sumir. O Zappy sumiu, o toque no espaço vazio n�
 - O Pronto do Pinta deixava Meus desenhos abaixo da tela em 1280 × 800. Com o limite de altura da prévia, Continuar e Meus desenhos ficaram visíveis em 1280 × 800, 1280 × 720, 1024 × 768, 960 × 600 e 768 × 1024.
 - Há uma decisão pedagógica em aberto. O desenho novo do Faísca tem uma única imagem. O modelo Fantasminha tem duas, mas a criança hoje só edita a primeira. Pintei o fantasma de rosa e, ao importar o desenho no ambiente local, a pose 2 manteve o fantasma branco. No Explorador criei e reproduzi quatro quadros no Pinta. A Cena Viva oferece apenas os dois primeiros. O caminho pelo Pensa guarda uma imagem do desenho.
 - Para a próxima verificação, criar uma segunda pose a partir da primeira, comparar, voltar ao Estúdio, conferir os blocos do mesmo personagem e repetir após salvar e reabrir. Incluir personagens criados do zero, modelos, entrada pelo Pensa, atualização de desenho e projeto de aula. A ampliação da miniatura não cria uma segunda pose.
+
+### Reabertura de Sumir
+
+Na conta de staging com a versão 003b74c41, abri o jogo 3D com duas construções. O toque em vila-colorida-2 ocultou apenas essa peça. O toque no lugar vazio manteve a peça oculta e a bandeira a trouxe de volta à mesma casa. Com o jogo parado, um toque simples deixou a peça no chão. Repeti o teste com o Zappy no palco 2D.
+
+Ao reabrir os dois projetos, o olho riscado e a ação estavam corretos, mas a palavra ainda era Aparecer. O Blockly restaurava o valor salvo sem notificar a edição do campo. Depois do ajuste local, o jogo reaberto mostrou Sumir junto ao olho riscado. A regressão salva e restaura também Diminuir e Apagar.
