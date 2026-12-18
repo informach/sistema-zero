@@ -83,6 +83,7 @@ import { FAISCA_SCALE_STEP } from '../vector/VectorSelectionBar'
 import { VectorStage } from '../vector/VectorStage'
 import { occupiedBoundsOf, offsetInsideDoc } from '../vector/vectorTools'
 import { ArquitetoEditor } from './ArquitetoEditor'
+import { SeloGuardado } from './BarraVetorial'
 import { ConstrutorCamadas } from './ConstrutorCamadas'
 import {
   CartaDoEscolher,
@@ -152,7 +153,6 @@ import {
   IconeMexer,
   IconePeca,
   IconeRefazer,
-  IconeVisto,
   IconeVoltar,
 } from './icones'
 import { Festa, useProntoDaFaixa } from './ProntoDaFaixa'
@@ -182,29 +182,6 @@ function Miniatura({ size }: { size: number }): JSX.Element {
           className="block size-full"
         />
       </span>
-    </span>
-  )
-}
-
-function SeloGuardado(): JSX.Element {
-  const saveState = useEditor((state) => state.saveState)
-  const saveError = useEditor((state) => state.saveError)
-  const tone = saveState === 'saved' ? 'ok' : saveState === 'error' ? 'erro' : 'calmo'
-  const label =
-    saveState === 'saved'
-      ? COPY.faisca.saved
-      : saveState === 'error'
-        ? (saveError ?? COPY.editor.saveError)
-        : COPY.editor.saving
-  return (
-    <span
-      role="status"
-      aria-live="polite"
-      aria-atomic="true"
-      className={`pin-faisca-selo pin-faisca-selo--${tone}`}
-    >
-      {tone === 'ok' ? <IconeVisto /> : null}
-      {label}
     </span>
   )
 }

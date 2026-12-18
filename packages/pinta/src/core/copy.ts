@@ -2311,6 +2311,7 @@ export const COPY = {
     usarNoJogo: 'Usar no jogo',
     falta: (lista: string) => `Falta conferir ${lista}.`,
     faltaNomes: { tamanho: 'o tamanho', visivel: 'se aparece no fundo', contato: 'o contato' },
+    mudouNoEnvio: 'O desenho mudou. Confira de novo antes de usar no jogo.',
     foiParaOJogo:
       'O desenho foi para o jogo. Quando você mudar o desenho, o jogo recebe a mudança.',
     semJogo: 'Este desenho não é de um jogo do Pensa: no Estúdio, use "Trazer do Pinta".',

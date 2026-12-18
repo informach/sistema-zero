@@ -409,6 +409,12 @@ describe('as tarefas', () => {
   })
 })
 
+function sugestaoPara(contexto: 'noite' | 'icone') {
+  const sugestao = A.sugestao.find((item) => item.contexto === contexto)
+  if (!sugestao) throw new Error(`Falta sugestão para ${contexto}`)
+  return sugestao
+}
+
 describe('Conferir em contextos', () => {
   test('o palco mostra cada contexto ligado com o contraste medido; a tritanopia só pelo apoio', async () => {
     const shapes = [retangulo('a', AMARELO)]
@@ -441,7 +447,7 @@ describe('Conferir em contextos', () => {
   test('o critério medido: Conferido com a evidência; o desenho muda e vira "Mudou depois"', async () => {
     await abrir(cenario([retangulo('a', AMARELO)], CORES))
     fireEvent.click(tarefas().getByRole('button', { name: A.tarefas.conferir }))
-    const sugestao = A.sugestao[0]
+    const sugestao = sugestaoPara('noite')
     fireEvent.click(botao(sugestao.nome))
     await esperar(() => expect(trabalho()?.criterios?.[0]?.nome).toBe(sugestao.nome))
     // Sem a noite ligada, pede para ligar.
@@ -509,7 +515,7 @@ describe('Usar no jogo', () => {
       expect(usar().getAttribute('aria-disabled')).toBe('true')
       fireEvent.click(usar())
       await esperar(() => expect(dica()).toBe(A.usarSemCriterios))
-      const noite = A.sugestao[0]
+      const noite = sugestaoPara('noite')
       fireEvent.click(botao(noite.nome))
       await esperar(() => expect(trabalho()?.criterios?.length).toBe(1))
       fireEvent.click(usar())
@@ -521,10 +527,24 @@ describe('Usar no jogo', () => {
       fireEvent.click(usar())
       await esperar(() => expect(enviado.length).toBe(1))
       expect(dica()).toBe(COPY.inventor.foiParaOJogo)
-      // Um critério que não passou segura o envio (o nome é da criança: fora da voz).
-      const icone = A.sugestao[1]
+      // A criança pode continuar editando enquanto o pacote está sendo montado.
+      let liberar!: () => void
+      const pendente = new Promise<void>((resolve) => {
+        liberar = resolve
+      })
+      enviar.mockImplementationOnce(async () => {
+        await pendente
+        return { kind: 'sprite' } as never
+      })
+      fireEvent.click(usar())
+      await esperar(() => expect(enviar.mock.calls.length).toBe(2))
+      const icone = sugestaoPara('icone')
       fireEvent.click(botao(icone.nome))
       await esperar(() => expect(trabalho()?.criterios?.length).toBe(2))
+      liberar()
+      await esperar(() => expect(dica()).toBe(COPY.inventor.mudouNoEnvio))
+      expect(enviado.length).toBe(1)
+      // Um critério que não passou segura o envio (o nome é da criança: fora da voz).
       fireEvent.click(botao(`${A.naoPassouBotao}: ${icone.nome}`))
       await esperar(() => expect(trabalho()?.criterios?.[1]?.estado).toBe('naoPassou'))
       fireEvent.click(usar())
@@ -536,7 +556,7 @@ describe('Usar no jogo', () => {
   })
 
   test('desenho fora de um jogo do Pensa: avisa e não envia', async () => {
-    const noite = A.sugestao[0]
+    const noite = sugestaoPara('noite')
     const sendToStudio = mock(async () => ({ ok: true as const }))
     await abrir(
       cenario([retangulo('a', AMARELO)], {

@@ -228,6 +228,51 @@ describe('o quadro antigo da Faísca', () => {
     expect(slots.items.onde?.caption).toBe('Na praia')
   })
 
+  test('preserva a organização do quadro livre ao voltar à Faísca', () => {
+    const { quem, onde: _onde, ...doc } = old()
+    const card = { ...pensaBoardNode('text'), groupId: quem.id, text: 'Uma ideia' }
+    const [first, second] = doc.links
+    for (const changed of [
+      { ...doc, nodes: [...doc.nodes, { ...card, labels: ['meu time'] }] },
+      { ...doc, nodes: [...doc.nodes, { ...card, reference: 'https://example.org/' }] },
+      { ...doc, nodes: [...doc.nodes, { ...card, text: 'x'.repeat(121) }] },
+      {
+        ...doc,
+        nodes: doc.nodes.map((n) => (n.text === 'Depois' ? { ...n, text: 'Primeiro' } : n)),
+      },
+      {
+        ...doc,
+        nodes: doc.nodes.map((n) => (n.text === 'Depois' ? { ...n, role: 'question' } : n)),
+      },
+      { ...doc, links: [{ ...first!, label: 'escolha' }, second!] },
+      { ...doc, links: [first!, { ...second!, to: first!.from }] },
+    ]) {
+      const parsed = PensaBoardDocumentSchema.parse(changed)
+      expect(upgradeFaiscaBoard(parsed)).toBe(parsed)
+    }
+  })
+
+  test('o quadro de cinco lugares com conteúdo do editor livre reabre livre', () => {
+    const doc = put(faiscaEmptyBoard(), 'quem', { figure: 'sapo' })
+    const { groups, items } = view(doc)
+    const attached = {
+      id: crypto.randomUUID(),
+      from: items.quem!.nodeId,
+      to: groups.onde,
+      label: 'Destino',
+    }
+    expect(faiscaSlots({ ...doc, links: [attached] })).toBeNull()
+    for (const change of [
+      { labels: ['projeto'] },
+      { text: 'x'.repeat(121) },
+      { role: 'decision' as const },
+      { reference: 'https://example.org/' },
+    ]) {
+      const nodes = doc.nodes.map((n) => (n.id === items.quem!.nodeId ? { ...n, ...change } : n))
+      expect(faiscaSlots({ ...doc, nodes })).toBeNull()
+    }
+  })
+
   test('quadro mexido fora disso fica como está', () => {
     const { quem, ...doc } = old()
     const two = [0, 1].map(() => ({

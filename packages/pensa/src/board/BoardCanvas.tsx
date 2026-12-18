@@ -1,6 +1,7 @@
 import type { PensaBoardDocument, PensaBoardNode } from '@sistemazero/core/pensa'
 import { useCreatorPresentation } from '@sistemazero/ui/creator-presentation'
-import { type PointerEvent, useRef, useState } from 'react'
+import { type PointerEvent, useMemo, useRef, useState } from 'react'
+import { freeBoardArt } from './faisca/model'
 
 /** O nome de cada tipo de registro (a legenda e o rótulo no quadro do Arquiteto). */
 export const PAPEL: Record<PensaBoardNode['role'], string> = {
@@ -45,8 +46,11 @@ export function BoardCanvas({
   const [trace, setTrace] = useState<{ x: number; y: number }[]>([]),
     [offset, setOffset] = useState<{ id: string; x: number; y: number } | null>(null),
     [zoom, setZoom] = useState(1)
+  // As figuras da Faísca são referências ao catálogo. O quadro livre não
+  // precisa converter o documento nem salvar uma segunda cópia das figuras.
+  const art = useMemo(() => freeBoardArt(doc), [doc])
   const nodes = doc.nodes.filter((node) =>
-    `${node.text} ${node.labels.join(' ')}`
+    `${node.text} ${art.get(node.id)?.name ?? ''} ${node.labels.join(' ')}`
       .toLocaleLowerCase()
       .includes(filter.toLocaleLowerCase()),
   )
@@ -146,6 +150,7 @@ export function BoardCanvas({
                 aria-pressed={selection === node.id}
               >
                 {node.text ||
+                  art.get(node.id)?.name ||
                   { drawing: 'Desenho', image: 'Imagem', group: 'Grupo', text: 'Ideia sem texto' }[
                     node.kind
                   ]}
@@ -189,6 +194,7 @@ export function BoardCanvas({
               .sort((a, b) => Number(b.kind === 'group') - Number(a.kind === 'group'))
               .map((node) => {
                 const position = offset?.id === node.id ? offset : node
+                const picture = art.get(node.id)
                 const comPapel = papeis && node.kind !== 'group' && node.kind !== 'drawing'
                 return (
                   // biome-ignore lint/a11y/useSemanticElements: native SVG nodes need button semantics; an HTML button is invalid here.
@@ -206,6 +212,7 @@ export function BoardCanvas({
                         ? `${PAPEL[node.role]}${node.role === 'question' && node.resolved ? ' resolvida' : ''}: `
                         : '') +
                       (node.text ||
+                        picture?.name ||
                         {
                           drawing: 'Desenho',
                           image: 'Imagem',
@@ -265,10 +272,20 @@ export function BoardCanvas({
                             preserveAspectRatio="xMidYMid meet"
                           />
                         ) : null}
+                        {picture ? (
+                          <image
+                            href={picture.url}
+                            x="12"
+                            y="18"
+                            width="82"
+                            height="90"
+                            preserveAspectRatio="xMidYMid meet"
+                          />
+                        ) : null}
                         <foreignObject
-                          x="18"
+                          x={picture ? 104 : 18}
                           y={node.kind === 'image' ? 158 : 16}
-                          width="194"
+                          width={picture ? 112 : 194}
                           height={node.kind === 'image' ? 28 : 100}
                           pointerEvents="none"
                         >
@@ -283,6 +300,7 @@ export function BoardCanvas({
                             style={node.kind === 'image' ? { WebkitLineClamp: 1 } : undefined}
                           >
                             {node.text ||
+                              picture?.name ||
                               {
                                 group: 'Meu grupo',
                                 text: 'Sua ideia aqui',
@@ -292,7 +310,10 @@ export function BoardCanvas({
                           </p>
                         </foreignObject>
                         <text className="pz-board__labels" x="18" y="130">
-                          {node.labels.join(' · ').slice(0, 28)}
+                          {node.labels
+                            .filter((label) => label !== picture?.label)
+                            .join(' · ')
+                            .slice(0, 28)}
                         </text>
                       </>
                     )}
