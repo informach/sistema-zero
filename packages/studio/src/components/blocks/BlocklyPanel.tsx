@@ -660,6 +660,14 @@ export function BlocklyPanel({ className, onWorkspaceReady }: BlocklyPanelProps)
     }
   }, [installedIdsKey, profile, offersMoreBlocks, t, recordedSpeech, inventor])
   const toolbox = faiscaPalette ?? regularToolbox
+  // A primeira edição também atualiza as ferramentas do projeto. Comparar a paleta
+  // efetiva antes de entregá-la ao Blockly, que anota os blocos ao abrir cada gaveta.
+  const faiscaKey = useMemo(
+    () => (faiscaPalette ? JSON.stringify(faiscaPalette) : null),
+    [faiscaPalette],
+  )
+  const initialFaiscaKey = useRef(faiscaKey)
+  const appliedFaiscaKey = useRef<string | null>(null)
   initialToolboxRef.current ??= toolbox
 
   // Regenera arquivos/IR a partir dos blocos. Só deve ser chamada para edições
@@ -1294,10 +1302,12 @@ export function BlocklyPanel({ className, onWorkspaceReady }: BlocklyPanelProps)
   useEffect(() => {
     if (!workspace) return
     if (appliedToolboxRef.current === toolbox) return
+    if (faiscaKey !== null && appliedFaiscaKey.current === faiscaKey) return
     workspace.updateToolbox(toolbox)
+    appliedFaiscaKey.current = faiscaKey
     appliedToolboxRef.current = toolbox
     scheduleBlocklyResize(workspace)
-  }, [workspace, toolbox])
+  }, [workspace, toolbox, faiscaKey])
 
   // Publica o perfil deste workspace para a busca de blocos filtrar a oferta por
   // nível (a categoria de busca é um registro GLOBAL e não conhece o perfil por
@@ -1669,6 +1679,7 @@ export function BlocklyPanel({ className, onWorkspaceReady }: BlocklyPanelProps)
       toolbox: initialToolbox,
     })
     appliedToolboxRef.current = initialToolbox
+    appliedFaiscaKey.current = initialFaiscaKey.current
     // Projeto muito grande: o corpo dos blocos longe da vista sai da página (`offscreenBodies.ts`).
     // O módulo só carrega quando o projeto passa do limiar (fora do pacote de abertura): até lá
     // um vigia barato olha só a carga terminada e os blocos criados.
