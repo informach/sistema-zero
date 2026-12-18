@@ -21,8 +21,10 @@
  *   Estados, Arquivo (PNG e `.pinta.json`) e "Usar no jogo" no Conferir no jogo (18/12/2026).
  * - Visionário (18/12/2026): o do Arquiteto + Proposta, Testar (Contextos, Pessoas, Custo), Entrega
  *   (no lugar do Arquivo, com os mesmos arquivos e o "Usar no jogo"), os Apoios dele, a intenção
- *   nos Estados, Protótipo | Arte final (4 cinzas da paleta) e o Zappy só com "Pedir uma dica".
- *   Os painéis são os do vetor (`VisionarioPaineis`, `VisionarioTarefas`); o do pixel mora em
+ *   nos Estados, Protótipo | Arte final (4 cinzas da paleta; passar para a arte guarda a versão
+ *   "Protótipo"), Versões dentro do desenho (`core/pixelVersions.ts`, painel `PixelVersoes.tsx`),
+ *   os estudos do "Começar por aqui", o "Trazer de volta" e o Zappy só com "Pedir uma dica". Os
+ *   painéis são os do vetor (`VisionarioPaineis`, `VisionarioTarefas`); o do pixel mora em
  *   `PixelVisionario.tsx`.
  *
  * Na aula: some a ferramenta que a professora não liberou (nunca com cadeado), o Voltar some
@@ -37,6 +39,8 @@ import { type JSX, useEffect, useLayoutEffect, useMemo, useRef, useState } from 
 import { activeBitmapOf, withActiveCels } from '../../../../core/assetEdit'
 import { colorNameFor } from '../../../../core/colorName'
 import { COPY } from '../../../../core/copy'
+import { newId } from '../../../../core/id'
+import { restorePixelVersion, savePixelVersion } from '../../../../core/pixelVersions'
 import {
   isPixelLayeredKind,
   type PixelLayeredAsset,
@@ -73,6 +77,7 @@ import { useEditor, useEditorStores, useSession } from '../../editorContext'
 import { PixelCanvas, type PixelSelectionControl, type PixelSelectionKind } from '../../PixelCanvas'
 import { useStudioResync } from '../../useStudioResync'
 import { toolShortcutMap, useToolShortcuts } from '../../useToolShortcuts'
+import { ARQUITETO_COPY as A } from '../arquitetoCopy'
 import { FAISCA_ZAPPY_SRC, FaiscaApoios, FaiscaOuvir, FaiscaZappyFala } from '../FaiscaZappy'
 import type { FaixaDoEditor } from '../faiscaEditor'
 import { useFaixaNaAula } from '../faixaNaAula'
@@ -85,6 +90,7 @@ import {
   IconeVoltar,
 } from '../icones'
 import { Festa, useProntoDaFaixa } from '../ProntoDaFaixa'
+import { useTrazerDeVolta } from '../useTrazerDeVolta'
 import {
   type ApoiosDoVisionario,
   PainelApoiosDoVisionario,
@@ -100,7 +106,6 @@ import {
 import {
   comCriteriosDaParte,
   comIntencao,
-  comVisionario,
   decisaoDosTestes,
   estadosEmPalavras,
   type FaseDoDesenho,
@@ -125,6 +130,7 @@ import { PainelArquivoDoPixel, PainelComparar } from './PixelComparar'
 import { PixelImagem } from './PixelImagem'
 import { PainelConferirDoPixel, PainelPlanoDoPixel } from './PixelPaineis'
 import { PixelEstados, PixelQuadros, PixelTocador } from './PixelQuadros'
+import { PainelVersoesDoPixel } from './PixelVersoes'
 import { PainelTestarDoPixel } from './PixelVisionario'
 import {
   type AjusteDoPixel,
@@ -143,6 +149,7 @@ import {
   quadrosMaxDoPixel,
 } from './pixelFaixa'
 import { PIXEL_FAIXA_COPY as P } from './pixelFaixaCopy'
+import { abrirEstudoNoPixel, passarParaArteNoPixel, sairDoEstudoNoPixel } from './versoesDoPixel'
 
 /** O ícone e o ladrilho de cada ferramenta (as cores da paleta da plataforma). */
 const VISUAL: Record<PixelToolDaFaixa['id'], { icon: LucideIcon; tile: string; ink: string }> = {
@@ -183,6 +190,7 @@ type PainelDoPixel =
   | 'testar'
   | 'proposta'
   | 'entrega'
+  | 'versoes'
 
 /** Os apoios do Visionário que valem no pixel (sem números, graus, original nem atalhos). */
 const CHAVES_DO_VISIONARIO: readonly (keyof ApoiosDoVisionario)[] = [
@@ -288,6 +296,9 @@ function CascaDoPixel({
     menosMovimento: false,
   })
   const [emDia, setEmDia] = useState(false)
+  // O estudo aberto (Começar por aqui): a versão temporária e o nome dele. Nunca na aula.
+  const [estudo, setEstudo] = useState<{ id: string; titulo: string } | null>(null)
+  const trazerDeVolta = useTrazerDeVolta()
 
   /** A fala da tela. `fixa: false` = tem texto da pessoa (nunca vai à voz). */
   function setRecado(texto: string | null, fixa = true): void {
@@ -569,14 +580,100 @@ function CascaDoPixel({
       ? ['contextos', 'custo']
       : ['contextos', 'pessoas', 'custo']
 
-  /** Protótipo | Arte final: só a fase, num commit (o pixel não tem versões no formato). */
+  /**
+   * Protótipo | Arte final, num commit. Para a arte, guarda a versão "Protótipo" e escreve
+   * `fase`/`prototipoVersao` juntos (como o `passarParaArte` do vetor); de volta, só a fase.
+   */
   function trocarFase(proxima: FaseDoDesenho): void {
     const agora = atual()
     if (!agora || proxima === fase) return
-    const next =
-      proxima === 'arte' ? comVisionario(agora, { fase: 'arte' }) : voltarAoPrototipo(agora)
-    if (!commitDoc(next)) return
-    setRecado(proxima === 'arte' ? P.falaArte : V.voltouAoPrototipo)
+    if (proxima === 'arte') {
+      const feito = passarParaArteNoPixel(agora, { now: Date.now(), id: newId() })
+      if (!feito || !commitDoc(feito)) {
+        setRecado(V.prototipoNaoCoube)
+        return
+      }
+      setRecado(P.falaArte)
+      return
+    }
+    if (commitDoc(voltarAoPrototipo(agora))) setRecado(V.voltouAoPrototipo)
+  }
+
+  /** Depois de trocar o desenho por um retrato: o quadro, a animação e a camada existem. */
+  function ajustarSessao(next: PixelLayeredAsset): void {
+    const s = session.getState()
+    if (next.kind === 'pixel-sprite' && !next.animations.some((a) => a.id === s.animationId)) {
+      const primeira = next.animations[0]
+      if (primeira) s.selectAnimation(primeira.id)
+    }
+    if (s.layerId !== null && !next.layers.some((layer) => layer.id === s.layerId))
+      s.selectLayer(null)
+    s.selectFrame(0)
+  }
+
+  // ── Versões (dentro do desenho) e estudos ─────────────────────────────────
+
+  function guardarVersao(nome: string, porque: string): boolean {
+    const limpo = nome.trim()
+    if (!limpo) {
+      setRecado(COPY.inventor.versaoSemNome)
+      return false
+    }
+    const agora = atual()
+    if (!agora) return false
+    const next = savePixelVersion(agora, { name: limpo, now: Date.now(), id: newId(), why: porque })
+    if (!next) {
+      setRecado(COPY.inventor.versaoGrande)
+      return false
+    }
+    if (!commitDoc(next)) return false
+    // O nome é texto da pessoa: a frase não vai à voz.
+    setRecado(COPY.inventor.versaoGuardada(limpo), false)
+    return true
+  }
+
+  function voltarAVersao(id: string): void {
+    const agora = atual()
+    if (!agora) return
+    const nome = agora.versions?.find((versao) => versao.id === id)?.name ?? ''
+    const next = restorePixelVersion(agora, id, { now: Date.now(), newId: newId() })
+    if (!next || !commitDoc(next)) {
+      setRecado(COPY.inventor.naoVoltou)
+      return
+    }
+    ajustarSessao(next)
+    setPainel(null)
+    setRecado(COPY.inventor.voltou(nome), false)
+  }
+
+  /** Abrir um estudo: uma versão temporária guarda o desenho de agora (um commit). */
+  function abrirUmEstudo(titulo: string): boolean {
+    if (aula.naAula || estudo) return false
+    const agora = atual()
+    const id = newId()
+    const next = agora ? abrirEstudoNoPixel(agora, titulo, { now: Date.now(), id }) : null
+    if (!next || !commitDoc(next)) {
+      setRecado(A.estudoNaoAbriu)
+      return false
+    }
+    setEstudo({ id, titulo })
+    return true
+  }
+
+  /** "Voltar ao desenho": o desenho volta e o estudo fica em Versões com o nome dele. */
+  function sairDoEstudoAgora(): void {
+    if (!estudo) return
+    const agora = atual()
+    const next = agora
+      ? sairDoEstudoNoPixel(agora, estudo.id, estudo.titulo, { now: Date.now(), newId: newId() })
+      : null
+    setEstudo(null)
+    if (!next || !commitDoc(next)) {
+      setRecado(COPY.inventor.naoVoltou)
+      return
+    }
+    ajustarSessao(next)
+    setRecado(A.estudoSaiu)
   }
 
   // No protótipo a cor na mão é uma das cinzas (a paleta mostrada).
@@ -859,6 +956,7 @@ function CascaDoPixel({
         {visionario ? pill('testar', P.testar) : null}
         {arquiteto ? pill('comparar', P.comparar) : null}
         {arquiteto ? pill('decisoes', P.decisoes) : null}
+        {visionario ? pill('versoes', V.paineis.versoes) : null}
         {podeBaixar && !visionario ? pill('arquivo', P.arquivo) : null}
         {visionario ? pill('entrega', V.paineis.entrega) : null}
         {arquiteto ? (
@@ -963,6 +1061,14 @@ function CascaDoPixel({
         </nav>
         <div className="pin-faisca-centro">
           <div className="pin-faisca-opcoes">{carta}</div>
+          {estudo ? (
+            <div className="pin-arquiteto-estudo" role="status">
+              <span>{A.estudoFaixa(estudo.titulo)}</span>
+              <button type="button" className="pin-construtor-mini" onClick={sairDoEstudoAgora}>
+                {A.voltarAoDesenho}
+              </button>
+            </div>
+          ) : null}
           <div ref={folhaRef} className="pin-faisca-folha pin-pixel-folha">
             <PixelCanvas control={pedacoRef} onSelectionChange={setSelecao} />
             {tocando ? <PixelTocador /> : null}
@@ -985,7 +1091,6 @@ function CascaDoPixel({
               resumo={resumo}
               onFase={trocarFase}
               onVerTestes={() => abrirTestar('pessoas')}
-              arteNota={P.arteNota}
             />
           ) : null}
           <fieldset aria-label={P.cores} className="pin-faisca-cores">
@@ -1100,6 +1205,16 @@ function CascaDoPixel({
             onFechar={() => setPainel(null)}
           />
         ) : null}
+        {painel === 'versoes' && visionario ? (
+          <PainelVersoesDoPixel
+            versoes={asset.versions ?? []}
+            agora={Date.now()}
+            onGuardar={guardarVersao}
+            onVoltar={voltarAVersao}
+            onFechar={() => setPainel(null)}
+            nota={<p className="pin-construtor-dica">{V.versoesNota}</p>}
+          />
+        ) : null}
         {painel === 'entrega' && visionario ? (
           <PainelEntrega
             asset={asset}
@@ -1130,6 +1245,8 @@ function CascaDoPixel({
             {...(podeUsar
               ? { usar: { liberado: emDia, usando, onUsar: () => void usarNoJogo() } }
               : {})}
+            // Fora da aula: o "Trazer de volta" da galeria (na aula trocaria o desenho do bloco).
+            {...(aula.naAula ? {} : { onTrazer: (file: File) => void trazerDeVolta(file) })}
             onCommit={commitDoc}
             onFala={setRecado}
             onFechar={() => setPainel(null)}
@@ -1142,6 +1259,17 @@ function CascaDoPixel({
             askHelp={askHelp}
             askGuidance={askGuidance}
             chaves={CHAVES_DO_VISIONARIO}
+            // Começar por aqui: estudos numa versão temporária. Nunca na aula.
+            {...(aula.naAula
+              ? {}
+              : {
+                  onEstudo: (nome: string) => {
+                    if (abrirUmEstudo(nome)) {
+                      setPainel(null)
+                      setRecado(A.estudoAberto)
+                    }
+                  },
+                })}
             onDesafio={(nome) => {
               if (criterioNovo(nome)) setRecado(V.desafioEntrou)
             }}

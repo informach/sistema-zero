@@ -240,12 +240,13 @@ export function comTrabalhoNoPixel<A extends PixelLayeredAsset, K extends ChaveD
 
 /**
  * O conteúdo que as conferências medem no pixel: o transporte do desenho sem o trabalho do Inventor
- * e do Arquiteto e sem o nome e o cadeado das camadas. Marcar, nomear ou travar não muda o jogo;
- * mexer nos pixels, nos quadros, no tamanho ou no que aparece, sim.
+ * e do Arquiteto, sem as versões e sem o nome e o cadeado das camadas. Marcar, nomear, travar ou
+ * guardar uma versão não muda o jogo; mexer nos pixels, nos quadros, no tamanho ou no que aparece,
+ * sim.
  */
 export function conteudoDoPixelParaConferir(asset: PixelLayeredAsset): Record<string, unknown> {
-  // O trabalho do Visionário (Proposta, testes, licenças…) também não é o desenho.
-  const wire = withoutVisionarioWork(
+  // O trabalho do Visionário (Proposta, testes, licenças…) também não é o desenho, nem as versões.
+  const { versions: _versions, ...wire } = withoutVisionarioWork(
     withoutArquitetoWork(withoutInventorWork(pintaAssetToWire(asset) as Record<string, unknown>)),
   ) as Record<string, unknown>
   const camadas = Array.isArray(wire.layers)

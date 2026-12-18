@@ -199,9 +199,10 @@ export const PIXEL_FAIXA_COPY = {
   festaAula: 'Enviado! A equipe vai ver o seu desenho.',
   // Visionário no pixel (18/12/2026). As frases dos painéis são as do vetor (`visionarioCopy.ts`).
   testar: 'Testar',
-  arteNota:
-    'No pixel o protótipo não fica guardado em Versões: Desfazer (Ctrl+Z) volta. As barreiras do teste seguem abertas na Proposta.',
-  falaArte: 'Arte final: a paleta inteira de volta. Desfazer (Ctrl+Z) volta.',
+  falaArte:
+    'Arte final: a paleta inteira de volta e o protótipo guardado em Versões. Desfazer (Ctrl+Z) volta.',
+  // Versões no pixel (18/12/2026): dentro do desenho, como no vetor.
+  miniaturaDaVersao: 'Primeiro quadro desta versão',
   cinzasNota:
     'No protótipo, só as quatro cores da paleta mais perto do cinza: a forma precisa funcionar sem cor.',
   custoPintados: 'Quadradinhos pintados',

@@ -10,7 +10,12 @@
  *   leitor do Arquiteto (até 3) recusa o desenho inteiro.
  * - **Pixel** (`pixel-sprite`/`pixel-background`, as telas de faixa em pixel): o mesmo campo, lido
  *   pelo `sanitizePixelWork`. Sem carimbo: a proteção é o envelope e a ordem A→B do rollout.
- * - **Envelope** `.pinta.json` 13 com o campo no vetor ou no pixel (`assetNeedsVisionarioEnvelope`).
+ * - **Versões no pixel** (18/12/2026, `core/pixelVersions.ts`): `versions` no `pixel-sprite` e no
+ *   `pixel-background`, gravadas pelo mesmo portão (sem `VISIONARIO_FORMATO.grava` ou sem
+ *   `FAIXA_NO_PIXEL.liga` elas saem) e com o envelope 13. ⚠️ O pixel não tem carimbo: um leitor
+ *   anterior apaga `versions` calado ao regravar. A produção recebe este leitor no passo A.
+ * - **Envelope** `.pinta.json` 13 com o campo no vetor ou no pixel, ou com versões no pixel
+ *   (`assetNeedsVisionarioEnvelope`).
  *
  * Os LEITORES entendem já no passo A. Os GRAVADORES passam por `withPintaWriterGates`
  * (`core/arquitetoFormat.ts`, chamado pelo `withPintaSchemaStamp`): sem `VISIONARIO_FORMATO.grava`
@@ -36,6 +41,17 @@ const temVisionario = (asset: PintaAsset): boolean =>
     asset.kind === 'pixel-background') &&
   asset.visionario !== undefined
 
+/**
+ * O desenho de pixel tem versões (`core/pixelVersions.ts`, 18/12/2026)? Elas são do formato do
+ * Visionário: gravam só com `VISIONARIO_FORMATO.grava` e pedem o envelope 13.
+ */
+export function pixelTemVersoes(asset: PintaAsset): boolean {
+  return (
+    (asset.kind === 'pixel-sprite' || asset.kind === 'pixel-background') &&
+    asset.versions !== undefined
+  )
+}
+
 /** O personagem ou o cenário vetorial tem trabalho do Visionário? Decide o carimbo 4. */
 export function vectorNeedsVisionarioFormat(asset: { visionario?: VisionarioWork }): boolean {
   return asset.visionario !== undefined
@@ -43,7 +59,7 @@ export function vectorNeedsVisionarioFormat(asset: { visionario?: VisionarioWork
 
 /** O desenho (vetor ou pixel) usa algo que só o envelope 13 descreve? */
 export function assetNeedsVisionarioEnvelope(asset: PintaAsset): boolean {
-  return temVisionario(asset)
+  return temVisionario(asset) || pixelTemVersoes(asset)
 }
 
 /** O campo `visionario` saneado pelo núcleo, só quando sobra algo (sem ele, o desenho de sempre). */
@@ -55,12 +71,15 @@ export function sanitizeVisionarioField(record: Record<string, unknown>): {
 }
 
 /**
- * O desenho sem o `visionario` enquanto o gravador do Visionário está desligado (passo A). A MESMA
- * referência quando não há nada a tirar.
+ * O desenho sem o `visionario` (e, no pixel, sem as `versions`) enquanto o gravador do Visionário
+ * está desligado (passo A). A MESMA referência quando não há nada a tirar.
  */
 export function withVisionarioWriterGate<T extends PintaAsset>(asset: T): T {
-  if (VISIONARIO_FORMATO.grava || !temVisionario(asset)) return asset
-  return withoutVisionarioWork(asset) as T
+  if (VISIONARIO_FORMATO.grava) return asset
+  const semTrabalho = temVisionario(asset) ? (withoutVisionarioWork(asset) as T) : asset
+  if (!pixelTemVersoes(semTrabalho)) return semTrabalho
+  const { versions: _versions, ...resto } = semTrabalho as T & { versions?: unknown }
+  return resto as unknown as T
 }
 
 /**

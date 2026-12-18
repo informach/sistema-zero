@@ -44,7 +44,11 @@
   (`moldaWriteFormatFloor` = 6) e `creationEditorBand('visionario')` liga (pede também o Arquiteto
   e o Inventor gravando). ⚠️ O 5 é a ÚLTIMA vaga do vetor abaixo do teto de nuvem 6: o Realizador
   decide antes se sobe o teto (com o rollout de leitor) ou grava como o Visionário.
-  `moldaContentFingerprint` aceita o 6 e ignora o campo.
+  `moldaContentFingerprint` aceita o 6 e ignora o campo. No Pinta o mesmo interruptor (com o
+  `FAIXA_NO_PIXEL.liga`) também grava as VERSÕES do pixel (`versions` no `pixel-sprite`/
+  `pixel-background`, 18/12/2026, `pinta/src/core/pixelVersions.ts`, envelope 13). ⚠️ O pixel não
+  tem carimbo: um leitor anterior apaga `versions` calado ao regravar, então a produção recebe o
+  leitor delas no MESMO passo A, antes do `grava` ligado.
 - Testes: `visionario-work.test.ts`, `lesson-brief.test.ts`, o `brief` em `molda-block.test.ts` e
   em `pinta-lesson-model-change.test.ts`, e o caso do Visionário em `pinta-format.test.ts`,
   `molda-format.test.ts` e `named-versions.test.ts` (os testes ligam o objeto e restauram).
