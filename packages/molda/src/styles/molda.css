@@ -3556,32 +3556,32 @@
 @layer components {
   [data-band] [data-molda-theme] {
     --mld-float-shadow: 0 0 0 1px var(--color-mld-border);
-    --mld-raio-btn: calc(var(--fx-raio) * 0.75);
+    --mld-raio-btn: calc(var(--fx-raio, 0.625rem) * 0.75);
   }
   [data-band] [data-molda-theme] .mld-workshop-header {
-    min-height: calc(var(--fx-toque) + 1.25rem);
+    min-height: calc(var(--fx-toque, 2.5rem) + 1.25rem);
   }
   [data-band]
     [data-molda-theme]
     .mld-workshop-header
     :is(.sz-tool-btn-menu, .sz-tool-back, .sz-tool-icon-btn, .sz-tool-pill--outline) {
-    min-width: var(--fx-toque);
-    min-height: var(--fx-toque);
+    min-width: var(--fx-toque, 2.5rem);
+    min-height: var(--fx-toque, 2.5rem);
     border: 0;
     border-radius: var(--mld-raio-btn);
     background: var(--color-mld-surface);
     color: var(--color-mld-text);
-    box-shadow: inset 0 0 0 max(var(--fx-contorno), 1.5px) var(--color-mld-border);
+    box-shadow: inset 0 0 0 max(var(--fx-contorno, 1px), 1.5px) var(--color-mld-border);
     font-size: calc(var(--fx-letra, 1rem) - 0.0625rem);
   }
   [data-band] [data-molda-theme] .mld-workshop-header .sz-tool-pill--primary {
-    min-height: var(--fx-toque);
+    min-height: var(--fx-toque, 2.5rem);
     border-radius: var(--mld-raio-btn);
-    box-shadow: 0 var(--fx-relevo) 0 var(--sz-tool-cta-degrau, var(--color-mld-accent));
+    box-shadow: 0 var(--fx-relevo, 0px) 0 var(--sz-tool-cta-degrau, var(--color-mld-accent));
     font-size: calc(var(--fx-letra, 1rem) - 0.0625rem);
   }
   [data-band] [data-molda-theme] .mld-tile {
-    min-height: var(--fx-toque);
+    min-height: var(--fx-toque, 2.5rem);
     border-radius: var(--mld-raio-btn);
     box-shadow: none;
   }

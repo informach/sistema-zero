@@ -935,12 +935,12 @@
  * - Campos de número sem as setinhas do navegador.
  */
 [data-band] [data-pinta-theme] {
-  --pin-hit: var(--fx-toque);
-  --pin-raio-btn: calc(var(--fx-raio) * 0.75);
-  --pin-contorno-btn: max(var(--fx-contorno), 1.5px);
+  --pin-hit: var(--fx-toque, 2.5rem);
+  --pin-raio-btn: calc(var(--fx-raio, 0.625rem) * 0.75);
+  --pin-contorno-btn: max(var(--fx-contorno, 1px), 1.5px);
 }
 [data-band] [data-pinta-theme] .pin-bar {
-  min-height: calc(var(--fx-toque) + 1.25rem);
+  min-height: calc(var(--fx-toque, 2.5rem) + 1.25rem);
 }
 [data-band] [data-pinta-theme] .pin-bar-name__text {
   font-size: calc(var(--fx-letra, 1rem) + 0.1875rem);
@@ -960,8 +960,8 @@
   :is(.pin-bar-btn:not(.pin-bar-btn--primary), .pin-icon-btn:not(.pin-tool-active)),
 [data-band] [data-pinta-theme] .pin-band .pin-bar-btn--primary,
 [data-band] [data-pinta-theme] .pin-zoom .pin-icon-btn {
-  min-width: var(--fx-toque);
-  min-height: var(--fx-toque);
+  min-width: var(--fx-toque, 2.5rem);
+  min-height: var(--fx-toque, 2.5rem);
   border: 0;
   border-radius: var(--pin-raio-btn);
   background: var(--color-pin-surface);
@@ -970,9 +970,9 @@
   font-size: calc(var(--fx-letra, 1rem) - 0.0625rem);
 }
 [data-band] [data-pinta-theme] .pin-bar .pin-bar-btn--primary {
-  min-height: var(--fx-toque);
+  min-height: var(--fx-toque, 2.5rem);
   border-radius: var(--pin-raio-btn);
-  box-shadow: 0 var(--fx-relevo) 0
+  box-shadow: 0 var(--fx-relevo, 0px) 0
     var(--sz-tool-cta-degrau, color-mix(in oklab, var(--pin-cta) 60%, black));
   font-size: calc(var(--fx-letra, 1rem) - 0.0625rem);
 }

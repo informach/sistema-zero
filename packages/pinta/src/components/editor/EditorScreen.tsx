@@ -97,7 +97,6 @@ import {
 } from '../ui/icons'
 import { PanelLook } from '../ui/Panel'
 import { useToast } from '../ui/Toast'
-import { CoachMarks } from './CoachMarks'
 import { PintaEditorProvider, PintaToolCurationProvider, useEditor } from './editorContext'
 import { FaiscaVectorEditor } from './faisca/FaiscaVectorEditor'
 import type { FaixaDoEditor } from './faisca/faiscaEditor'
@@ -1171,13 +1170,7 @@ export function EditorScreen({
 
 function EditorBodyBound(): JSX.Element {
   const asset = useEditor((state) => state.asset)
-  // Dicas de 1º uso por ESTILO (pixel/vetor/mapa).
-  const coach = assetStyle(asset.kind) ?? 'map'
-  const coachCopy = COPY.coach[coach]
-  return (
-    <>
-      <CoachMarks id={coach} title={coachCopy.title} tips={coachCopy.tips} />
-      <EditorBody key={asset.id} asset={asset} />
-    </>
-  )
+  // Sem as "Dicas rápidas" de primeiro uso (18/12/2026, decisão dela: mais atrapalhavam do que
+  // ajudavam). As dicas de cada ferramenta continuam no "Como fazer".
+  return <EditorBody key={asset.id} asset={asset} />
 }

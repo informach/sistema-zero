@@ -1,5 +1,5 @@
 /* Gerado por packages/ui/scripts/lesson-theme.mjs. Não editar.
- * Fontes SHA-256: caacbc469e3ac294be6816e99a1d7232f265f780e46c17564df70799209018fb
+ * Fontes SHA-256: 31b86c31c0b29584f2c52084d932632247d9b8f66452891169b083f0ac19a71b
  */
 @import "tailwindcss";
 /* A4: a aula da professora (Jornada do professor e trilhas da formação) usa as peças de aula do
@@ -3138,6 +3138,14 @@
 }
 :where(body:has(.sz-lesson-ui)) .sz-lesson-sections .sz-lesson-nav .sz-lesson-nav-prev:hover:not(:disabled) {
   background: color-mix(in oklab, var(--band-creme) 90%, var(--foreground));
+}
+/* "Próxima parte" travada: o `disabled:opacity-50` do Button deixava branco sobre azul-claro
+   (contraste perto de 2:1). Cinza com a tinta apagada, legível e claramente parado. Fora das
+   faixas do Kids, que desenham o próprio botão (`faixa-aula.css`). */
+:where(body:has(.sz-lesson-ui)) .sz-lesson-sections:not([data-sz-faixa] *) .sz-lesson-nav .sz-lesson-nav-next:disabled {
+  opacity: 1;
+  background: var(--muted);
+  color: var(--muted-foreground);
 }
 :where(body:has(.sz-lesson-ui)) .sz-lesson-sections .sz-lesson-nav .sz-lesson-nav-help {
   color: var(--muted-foreground);

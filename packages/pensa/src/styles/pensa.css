@@ -3490,26 +3490,26 @@
    Arquiteto em diante o "+ Nova ideia" é o único começo (a ação, com o degrau da ação). O
    Visionário vê o portfólio (miniatura larga); o Realizador, a tabela. */
 [data-band] .pensa-planner .sz-tool-bands .pz-board__cover {
-  border-radius: var(--fx-raio);
+  border-radius: var(--fx-raio, 0.625rem);
   box-shadow:
-    0 0 0 var(--fx-contorno) var(--pz-line),
-    0 var(--fx-relevo) 0 var(--fx-contorno) var(--pz-card-step);
+    0 0 0 var(--fx-contorno, 1px) var(--pz-line),
+    0 var(--fx-relevo, 0px) 0 var(--fx-contorno, 1px) var(--pz-card-step);
 }
 [data-band] .pensa-planner .sz-tool-bands .pz-btn {
-  height: var(--fx-toque);
-  min-width: var(--fx-toque);
+  height: var(--fx-toque, 2.5rem);
+  min-width: var(--fx-toque, 2.5rem);
   font-size: var(--fx-letra, 15px);
 }
 [data-band] .pensa-planner .sz-tool-bands .pz-btn--card {
   box-shadow:
-    inset 0 0 0 var(--fx-contorno) var(--pz-line),
-    0 var(--fx-relevo) 0 var(--pz-step);
+    inset 0 0 0 var(--fx-contorno, 1px) var(--pz-line),
+    0 var(--fx-relevo, 0px) 0 var(--pz-step);
 }
 .pensa-planner .pz-board__start {
   margin: 0 0 4px;
 }
 [data-band] .pensa-planner .pz-board__start {
-  min-height: var(--fx-toque-g);
+  min-height: var(--fx-toque-g, 2.75rem);
   font-size: var(--fx-letra, 15px);
 }
 .pensa-planner .pz-board__gallery.sz-tool-grid--portfolio {
@@ -3854,26 +3854,26 @@
    só o "+ Ideia" colorido com o relevo da ação. Fora do kids, nada daqui vale. */
 [data-band] .pensa-planner .pz-board__toolbar .pz-btn,
 [data-band] .pensa-planner .pz-board__view .pz-btn {
-  height: var(--fx-toque);
-  min-width: var(--fx-toque);
+  height: var(--fx-toque, 2.5rem);
+  min-width: var(--fx-toque, 2.5rem);
   margin: 0;
   font-size: calc(var(--fx-letra, 15px) - 1px);
 }
 [data-band] .pensa-planner .pz-board__toolbar .pz-btn--card,
 [data-band] .pensa-planner .pz-board__view .pz-btn--card {
-  box-shadow: inset 0 0 0 max(var(--fx-contorno), 1.5px) var(--pz-line);
+  box-shadow: inset 0 0 0 max(var(--fx-contorno, 1px), 1.5px) var(--pz-line);
 }
 [data-band] .pensa-planner .pz-board__toolbar .pz-btn--card:active:not(:disabled),
 [data-band] .pensa-planner .pz-board__view .pz-btn--card:active:not(:disabled) {
   transform: none;
-  box-shadow: inset 0 0 0 max(var(--fx-contorno), 1.5px) var(--pz-line);
+  box-shadow: inset 0 0 0 max(var(--fx-contorno, 1px), 1.5px) var(--pz-line);
 }
 [data-band] .pensa-planner .pz-board__toolbar .pz-btn--action {
-  box-shadow: 0 var(--fx-relevo) 0 var(--pz-step);
+  box-shadow: 0 var(--fx-relevo, 0px) 0 var(--pz-step);
 }
 [data-band] .pensa-planner .pz-board__toolbar .pz-btn--card[aria-pressed="true"] {
   background: var(--pz-action-tint);
-  box-shadow: inset 0 0 0 max(var(--fx-contorno), 1.5px) var(--pz-action);
+  box-shadow: inset 0 0 0 max(var(--fx-contorno, 1px), 1.5px) var(--pz-action);
 }
 [data-band] .pensa-planner .pz-board__canvas-wrap {
   box-shadow: 0 0 0 1px var(--pz-line);

@@ -69,6 +69,42 @@ await runFamiliaComponentBrowser(
     await page.getByRole('button', { name: 'Criar novo' }).first().click()
     await page.waitForTimeout(1500)
     await page.screenshot({ path: join(artifacts, 'pinta-escolha-1440.png') })
+    // O editor por dentro, vetor e pixel: a barra e os painéis do Pinta com a altura de toque (o
+    // CSS do Pinta também lia o `--fx-toque` do Kids e os botões encolhiam).
+    for (const [tipo, nome] of [
+      ['Vetor', 'meu-heroi'],
+      ['Pixel art', 'meu-sapo'],
+    ]) {
+      await page.goto(`${origin}/?ferramenta=pinta`)
+      await page.getByRole('button', { name: 'Criar novo' }).first().click()
+      const dialogo = page.locator('[role=dialog]')
+      await dialogo
+        .getByRole('button', { name: new RegExp(tipo) })
+        .first()
+        .click()
+      await dialogo
+        .getByRole('button', { name: /Personagem/ })
+        .first()
+        .click()
+      await dialogo
+        .getByRole('button', { name: /^Médio/ })
+        .first()
+        .click()
+      await dialogo.locator('input').first().fill(nome)
+      await dialogo.getByRole('button', { name: 'Começar a desenhar' }).click()
+      await page.getByRole('button', { name: 'Baixar' }).waitFor()
+      await page.waitForTimeout(1000)
+      const achatados = await page.evaluate(() =>
+        [...document.querySelectorAll('button')]
+          .filter((e) => e.offsetParent && e.getBoundingClientRect().width >= 50)
+          .map((e) => [Math.round(e.getBoundingClientRect().height), e.textContent?.trim()])
+          .filter(([h]) => h < 30),
+      )
+      assert.deepEqual(achatados, [], `pinta ${tipo}: botões achatados no editor`)
+      await page.screenshot({
+        path: join(artifacts, `pinta-editor-${tipo === 'Vetor' ? 'vetor' : 'pixel'}-1440.png`),
+      })
+    }
   },
 )
 console.log('ferramenta-original: ok')

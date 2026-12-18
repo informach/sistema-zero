@@ -2932,10 +2932,10 @@
  */
 @layer components {
   [data-band] .sz-bar {
-    --sz-bar-hit: var(--fx-toque);
+    --sz-bar-hit: var(--fx-toque, 2.5rem);
     --sz-bar-sec: var(--sz-tool-surface, var(--color-sz-panel));
     --sz-bar-linha: var(--sz-tool-line, var(--color-sz-border));
-    min-height: calc(var(--fx-toque) + 1.25rem);
+    min-height: calc(var(--fx-toque, 2.5rem) + 1.25rem);
     gap: 0.5rem;
   }
   [data-band] .sz-bar :is(.sz-bar__start, .sz-bar__end) {
@@ -2945,11 +2945,11 @@
   [data-band] .sz-bar .sz-bar-back__circle {
     background: var(--sz-bar-sec);
     color: var(--color-sz-fg);
-    box-shadow: inset 0 0 0 max(var(--fx-contorno), 1.5px) var(--sz-bar-linha);
+    box-shadow: inset 0 0 0 max(var(--fx-contorno, 1px), 1.5px) var(--sz-bar-linha);
     font-size: calc(var(--fx-letra, 0.9375rem) - 0.0625rem);
   }
   [data-band] .sz-bar :is(.sz-bar-pill, .sz-bar-mode) {
-    min-height: var(--fx-toque);
+    min-height: var(--fx-toque, 2.5rem);
   }
   [data-band] .sz-bar .sz-bar-pill--stop:not(:disabled) {
     color: var(--color-sz-fg);
@@ -2958,7 +2958,7 @@
     color: var(--color-sz-error);
   }
   [data-band] .sz-bar .sz-bar-modes {
-    padding: calc(max(var(--fx-contorno), 1.5px) + 3px);
+    padding: calc(max(var(--fx-contorno, 1px), 1.5px) + 3px);
   }
   [data-band] .sz-bar .sz-bar-mode[aria-pressed="true"],
   [data-band] .sz-bar .sz-bar-mode[aria-pressed="true"]:hover {
@@ -2967,8 +2967,8 @@
   }
   /* A única principal: o Rodar (Jogo 2D, Pro). */
   [data-band] .sz-bar .sz-bar-pill--primary {
-    min-height: var(--fx-toque);
-    box-shadow: 0 var(--fx-relevo) 0
+    min-height: var(--fx-toque, 2.5rem);
+    box-shadow: 0 var(--fx-relevo, 0px) 0
       var(--sz-tool-cta-degrau, color-mix(in oklab, var(--sz-bar-cta) 62%, black));
     font-size: calc(var(--fx-letra, 0.9375rem) - 0.0625rem);
   }
@@ -2976,7 +2976,7 @@
   [data-band] .sz-bar[data-sz-cena-viva] .sz-bar-pill--joy {
     background: var(--color-sz-joy);
     color: var(--color-sz-on-joy);
-    box-shadow: 0 var(--fx-relevo) 0 color-mix(in oklab, var(--color-sz-joy) 60%, black);
+    box-shadow: 0 var(--fx-relevo, 0px) 0 color-mix(in oklab, var(--color-sz-joy) 60%, black);
   }
   @media (min-width: 80rem) {
     [data-band] .sz-bar .sz-bar__start > .sz-bar-name:not(.sz-bar-name--icon) {
@@ -2990,11 +2990,11 @@
   }
   /* Os botões dos painéis do editor: o mesmo secundário, plano e no toque da faixa. */
   [data-band] :is(.sz-pro-stage, .sz-pro-dock, [data-sz-uma-mudanca]) .sz-pro-btn {
-    min-height: var(--fx-toque);
+    min-height: var(--fx-toque, 2.5rem);
     border: 0;
     background: var(--sz-tool-surface, var(--color-sz-panel));
     color: var(--color-sz-fg);
-    box-shadow: inset 0 0 0 max(var(--fx-contorno), 1.5px)
+    box-shadow: inset 0 0 0 max(var(--fx-contorno, 1px), 1.5px)
       var(--sz-tool-line, var(--color-sz-border));
   }
   [data-band] .sz-pro-dock .sz-pro-btn--primary {

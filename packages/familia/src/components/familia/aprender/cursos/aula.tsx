@@ -25,7 +25,7 @@ import type { CourseDetailView, LessonDetailView } from '@/lib/types'
 
 /** O botão claro da barra marinho (fundo de vidro, letra clara). */
 const BOTAO_DA_BARRA =
-  'inline-flex min-h-11 items-center gap-2 rounded-[0.75rem] border-0 bg-(--topo-vidro) px-4 font-bold text-(--texto-claro) text-[0.9375rem] hover:bg-(--linha-escura)'
+  'inline-flex min-h-11 items-center gap-2 rounded-[0.75rem] border-0 bg-(--topo-vidro) px-4 font-bold text-(--texto-claro) text-[0.9375rem] hover:bg-white/20'
 
 export function BarraDaAula({
   course,
@@ -62,7 +62,7 @@ export function BarraDaAula({
         <TextoMaiorButton
           className={cn(
             BOTAO_DA_BARRA,
-            'aria-pressed:bg-(--pen-cartao) aria-pressed:text-(--escuro)',
+            'aria-pressed:bg-(--pen-cartao) aria-pressed:text-(--escuro) aria-pressed:hover:bg-(--chao-2)',
           )}
         />
         {textosParaOuvir.length ? (

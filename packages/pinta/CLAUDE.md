@@ -1,5 +1,12 @@
 # CLAUDE.md — @sistemazero/pinta
 
+
+## Sem as "Dicas rápidas" de primeiro uso (18/12/2026)
+
+Decisão dela: a faixa de dicas que abria no editor mais atrapalhava. Saíram o `CoachMarks`, o
+teste dele e o `COPY.coach`; o editor abre direto. As provas que clicavam em "Entendi!" já tratavam
+a dica como opcional. As regras `[data-band]` do `pinta.css` leem `var(--fx-*, <Realizador>)`: o
+Família marca a raiz com a faixa sem o `faixa-tokens.css` do Kids.
 ## O Pinta do Visionário (18/12/2026)
 
 Plano: `~/.claude/plans/implemmente-a-proposta-transient-spindle.md` (§2, §5), prancha 3 do canvas

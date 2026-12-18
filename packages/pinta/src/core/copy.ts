@@ -1446,44 +1446,6 @@ export const COPY = {
     mapSuccessLocked: 'Salvei! Quando o Estúdio for liberado, seu mapa vai estar lá.',
     playSuccess: 'Pronto! Seu mapa virou um jogo no Estúdio. É só apertar Jogar!',
   },
-  coach: {
-    gotIt: 'Entendi!',
-    pixel: {
-      title: 'Dicas rápidas',
-      tips: [
-        'O Lápis desenha e a Borracha apaga.',
-        'O Balde de tinta pinta um espaço todo de uma vez.',
-        'Com "Selecionar", marque um pedaço e use Duplicar e Espelhar para fazer o outro lado.',
-        'Rode a bolinha do mouse para aproximar e afastar.',
-        'Teclas rápidas: P lápis, E borracha, G balde, M selecionar.',
-        'O foguete leva o seu desenho para o Estúdio.',
-      ],
-    },
-    vector: {
-      title: 'Dicas rápidas',
-      tips: [
-        'Escolha uma forma ou o Pincel e arraste no palco.',
-        '"Selecionar" deixa mover, girar e trocar a cor.',
-        '"Editar os pontos" muda o contorno; o Degradê mistura duas cores.',
-        'A Caneta marca pontos; aperte Enter para fechar a forma.',
-        'A Grade ajuda a desenhar tudo alinhado.',
-        'Rode a bolinha do mouse para aproximar e afastar.',
-        'Segure Shift enquanto puxa a beirada da caixa para mudar o tamanho sem esticar o desenho.',
-        'Teclas rápidas: V selecionar, B pincel, H mão, T texto.',
-      ],
-    },
-    map: {
-      title: 'Dicas rápidas',
-      tips: [
-        'Escolha uma peça no canto e pinte na grade.',
-        'Arraste sobre as peças para pegar um bloco inteiro e carimbar.',
-        'A Linha e o Retângulo pintam vários tiles de uma vez.',
-        'Rode a bolinha do mouse para aproximar e afastar.',
-        'Teclas rápidas: P lápis, E borracha, G balde, M selecionar.',
-        'O foguete copia a grade para o bloco de mapa do Estúdio.',
-      ],
-    },
-  },
   toast: {
     downloadReady: 'Baixado! Procure na pasta de downloads.',
     downloadError: 'Não consegui gerar a imagem agora. Tente de novo.',

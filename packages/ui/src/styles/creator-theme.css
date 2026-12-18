@@ -1822,6 +1822,14 @@ input[type="password"]::-webkit-strong-password-auto-fill-button {
 .sz-lesson-sections .sz-lesson-nav .sz-lesson-nav-prev:hover:not(:disabled) {
   background: color-mix(in oklab, var(--band-creme) 90%, var(--foreground));
 }
+/* "Próxima parte" travada: o `disabled:opacity-50` do Button deixava branco sobre azul-claro
+   (contraste perto de 2:1). Cinza com a tinta apagada, legível e claramente parado. Fora das
+   faixas do Kids, que desenham o próprio botão (`faixa-aula.css`). */
+.sz-lesson-sections:not([data-sz-faixa] *) .sz-lesson-nav .sz-lesson-nav-next:disabled {
+  opacity: 1;
+  background: var(--muted);
+  color: var(--muted-foreground);
+}
 .sz-lesson-sections .sz-lesson-nav .sz-lesson-nav-help {
   color: var(--muted-foreground);
   font-weight: 700;
