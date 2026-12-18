@@ -1,6 +1,6 @@
 import { afterEach, expect, mock, test } from 'bun:test'
 import { act, cleanup, renderHook } from '@testing-library/react'
-import { useThreadPages } from '../src/components/kids/use-thread-pages'
+import { useMuralFilters, useThreadPages } from '../src/components/kids/use-thread-pages'
 import type { HubPage, HubThreadView } from '../src/lib/types'
 
 const originalFetch = globalThis.fetch
@@ -68,4 +68,15 @@ test('página com contexto diferente nunca é anexada mesmo se servidor responde
   })
   expect(result.current.threads).toEqual([])
   expect(onChange).toHaveBeenCalledTimes(1)
+})
+
+test('equipe e turma não criam um filtro impossível e as ordens preservam a autoria', () => {
+  const { result } = renderHook(() => useMuralFilters(true))
+  expect(result.current.sort).toBe('turma')
+  act(() => result.current.onOriginChange('team'))
+  expect(result.current).toMatchObject({ sort: 'activity', origin: 'team' })
+  act(() => result.current.onSortChange('plays'))
+  expect(result.current).toMatchObject({ sort: 'plays', origin: 'team' })
+  act(() => result.current.onSortChange('turma'))
+  expect(result.current).toMatchObject({ sort: 'turma', origin: 'all' })
 })
