@@ -8,4 +8,5 @@ export {
   type ActivityGridTrace,
   traceActivityGridPath,
 } from './grid'
+export * from './investigate'
 export * from './schemas'

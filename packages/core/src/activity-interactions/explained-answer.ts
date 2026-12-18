@@ -120,11 +120,16 @@ export const JUSTIFICATION_PART_LABELS = {
 export type JustificationParts = Readonly<Record<keyof typeof JUSTIFICATION_PART_LABELS, string>>
 
 /** A resposta escrita que junta as partes preenchidas, cada uma com o seu rótulo, uma por linha. */
-export function justificationPartsAnswer(parts: JustificationParts): string {
+export function justificationPartsAnswer(
+  parts: JustificationParts,
+  /** Os rótulos da questão (Visionário, `partPrompts`); sem eles, os do Arquiteto. */
+  prompts?: readonly (Readonly<{ label: string }> | undefined)[],
+): string {
   return (Object.keys(JUSTIFICATION_PART_LABELS) as (keyof JustificationParts)[])
-    .flatMap((part) => {
+    .flatMap((part, index) => {
       const text = parts[part].trim()
-      return text ? [`${JUSTIFICATION_PART_LABELS[part]}: ${text}`] : []
+      const label = prompts?.[index]?.label ?? JUSTIFICATION_PART_LABELS[part]
+      return text ? [`${label}: ${text}`] : []
     })
     .join('\n')
 }
