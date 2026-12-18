@@ -174,13 +174,15 @@ function midiaDaPrevia(view: ActivityPlayerView): MidiaDaExplicacao {
   }
 }
 
-/** O plano da prova do Arquiteto na prévia: só na memória da página. */
+/** O plano da prova do Arquiteto e do Visionário na prévia: só na memória da página. */
 function planoDaPrevia(attemptId: string) {
   let atual = {
     attemptId,
     strategy: 'two_passes' as 'order' | 'two_passes',
     goalMinutes: 38 as 30 | 38 | 45,
     shareProcess: false,
+    shareLevel: null as 'done' | 'scores' | 'process' | null,
+    todaySections: null as 1 | 2 | null,
     updatedAt: new Date().toISOString(),
   }
   return {
@@ -199,7 +201,9 @@ function planoDaPrevia(attemptId: string) {
  * mostra a ficha; `&pular=1` abre já na questão (como vindo da ficha). O do Inventor:
  * `?simulado=inventor/obmep-1-fase-1`, `inventor/exemplo`, …; `&fala=1` liga o Falar do item c. O
  * do Arquiteto: `?simulado=arquiteto/exemplo`, `arquiteto/exemplo-canguru`, `arquiteto/obmep-2-fase-1`,
- * …, com o plano da prova guardado só na memória da página. O
+ * …, com o plano da prova guardado só na memória da página. O do Visionário:
+ * `?simulado=visionario/exemplo` (com a 2ª fase em itens), `visionario/exemplo-objetiva` (com o
+ * plano do dia), `visionario/obmep-3-fase-1`, …, na casca do Arquiteto no modo Visionário. O
  * "Treinar" vai a
  * `#jogo-NN` e o "Sair" a `#saiu`.
  */
@@ -230,7 +234,9 @@ function SimuladoPreview() {
       ? 'inventor'
       : prova.startsWith('arquiteto/')
         ? 'arquiteto'
-        : 'explorador'
+        : prova.startsWith('visionario/')
+          ? 'visionario'
+          : 'explorador'
   const tela =
     params.get('tela') === 'ficha' ? (
       <AberturaDoSimulado
@@ -254,8 +260,12 @@ function SimuladoPreview() {
         onSair={sair}
         pularAbertura={params.has('pular')}
         treinos={async () => (faixa === 'explorador' ? JOGOS_DO_EXPLORADOR : JOGOS_DO_CONSTRUTOR)}
-        midia={faixa === 'inventor' || faixa === 'arquiteto' ? midia : undefined}
-        plano={faixa === 'arquiteto' ? plano : undefined}
+        midia={
+          faixa === 'inventor' || faixa === 'arquiteto' || faixa === 'visionario'
+            ? midia
+            : undefined
+        }
+        plano={faixa === 'arquiteto' || faixa === 'visionario' ? plano : undefined}
         gravarFala={params.has('fala')}
         abrirTreino={(href) => {
           location.hash = href

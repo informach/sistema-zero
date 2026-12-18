@@ -188,6 +188,7 @@ export function BarraDoInventor({
   onSair,
   saindo,
   faixa = 'Simulado do Inventor',
+  extra,
 }: Readonly<{
   retrato: boolean
   titulo: string
@@ -211,6 +212,8 @@ export function BarraDoInventor({
   onOuvir?: () => void
   onSair: () => void
   saindo: boolean
+  /** Visionário: o botão da folha de consulta (antes do tempo e do Ouvir). */
+  extra?: ReactNode
 }>) {
   const sair = (
     <button
@@ -285,6 +288,7 @@ export function BarraDoInventor({
               <IconeMenu />
             </button>
           ) : null}
+          {extra}
           {botaoOuvir}
         </div>
         <div aria-hidden="true" className="flex" style={{ gap: 2, padding: '10px 12px 6px' }}>
@@ -334,6 +338,7 @@ export function BarraDoInventor({
       >
         {contadorLongo}
       </span>
+      {extra}
       {tempo ? (
         <BotaoDoTempo aVista={tempo.aVista} texto={tempo.texto} onAlternar={tempo.onAlternar} />
       ) : null}
@@ -341,6 +346,9 @@ export function BarraDoInventor({
     </div>
   )
 }
+
+/** A pulada do Visionário no plano: laranja. */
+const PULADA = { fundo: '#fff1dc', texto: '#8a4b00', linha: '#e08a00' } as const
 
 /** Um trecho do plano: o nome, o ritmo (ou as questões) e as questões dele. */
 export type TrechoDoPlano = Readonly<{
@@ -364,6 +372,7 @@ export function PlanoDoInventor({
   fala,
   onAbrir,
   legendaConferi = 'conferi',
+  comPulada = false,
 }: Readonly<{
   trechos: readonly TrechoDoPlano[]
   estados: readonly EstadoDaUnidade[]
@@ -372,6 +381,8 @@ export function PlanoDoInventor({
   onAbrir?: (unidade: number) => void
   /** O nome do visto verde na legenda ("conferida" no Arquiteto). */
   legendaConferi?: string
+  /** Visionário: a pulada em laranja (e na legenda). */
+  comPulada?: boolean
 }>) {
   return (
     <aside
@@ -431,6 +442,7 @@ export function PlanoDoInventor({
               if (!e) return null
               const feita = e.estado === 'respondida' || e.estado === 'em parte'
               const certa = e.estado === 'certa'
+              const pulada = comPulada && e.estado === 'pulada'
               return (
                 <button
                   key={e.numero}
@@ -448,15 +460,17 @@ export function PlanoDoInventor({
                     padding: 0,
                     fontWeight: 900,
                     fontSize: 16,
-                    background: certa ? C.verde : feita ? C.sobre : '#fff',
-                    color: certa ? '#fff' : feita ? C.acaoEscura : C.tinta,
+                    background: certa ? C.verde : feita ? C.sobre : pulada ? PULADA.fundo : '#fff',
+                    color: certa ? '#fff' : feita ? C.acaoEscura : pulada ? PULADA.texto : C.tinta,
                     boxShadow: e.atual
                       ? `0 0 0 3px ${C.tinta}`
                       : certa
                         ? `0 3px 0 ${C.verdeEscuro}`
                         : feita
                           ? `inset 0 0 0 2px ${C.acao}`
-                          : `inset 0 0 0 2px ${C.linha}`,
+                          : pulada
+                            ? `inset 0 0 0 2px ${PULADA.linha}`
+                            : `inset 0 0 0 2px ${C.linha}`,
                   }}
                 >
                   {e.numero}
@@ -493,6 +507,12 @@ export function PlanoDoInventor({
             />
             <Legenda cor={{ background: C.verde }} redonda texto={legendaConferi} />
             <Legenda cor={{ background: C.sol }} redonda texto="vou verificar" />
+            {comPulada ? (
+              <Legenda
+                cor={{ background: PULADA.fundo, boxShadow: `inset 0 0 0 2px ${PULADA.linha}` }}
+                texto="pulada"
+              />
+            ) : null}
             <Legenda
               cor={{ background: '#fff', boxShadow: `inset 0 0 0 2px ${C.linha}` }}
               texto="sem resposta"

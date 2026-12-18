@@ -9,6 +9,7 @@ import {
 import {
   type ActivityInteractionDefinition,
   type ActivityInteractionSupport,
+  justificationPartsAnswer,
   mergeActivityInteractionSupport,
 } from '@sistemazero/core/activity-interactions'
 import { evaluateActivityInteraction } from '@sistemazero/core/activity-interactions/evaluate'
@@ -72,6 +73,18 @@ export const PROVAS_DO_ARQUITETO = [
   'arquiteto/canguru-c',
 ] as const
 
+const PASTA_DO_VISIONARIO = resolve(
+  import.meta.dir,
+  '../../../../docs/aulas-interativas/visionario/matematica-olimpica/simulados/importacao',
+)
+/** As provas do Visionário, com o prefixo da faixa (`visionario/obmep-3-fase-1`). */
+export const PROVAS_DO_VISIONARIO = [
+  'visionario/obmep-3-fase-1',
+  'visionario/obmep-3-fase-2',
+  'visionario/canguru-j',
+  'visionario/canguru-s',
+] as const
+
 /**
  * O caminho do manifesto da versão 2 da prova (`importacao/<prova>.v2.json`), se existir. As do
  * Construtor vêm com o prefixo `construtor/`.
@@ -80,6 +93,11 @@ export function manifestoDoSimulado(prova: string): string | null {
   const construtor = (PROVAS_DO_CONSTRUTOR as readonly string[]).includes(prova)
   const inventor = (PROVAS_DO_INVENTOR as readonly string[]).includes(prova)
   const arquiteto = (PROVAS_DO_ARQUITETO as readonly string[]).includes(prova)
+  const visionario = (PROVAS_DO_VISIONARIO as readonly string[]).includes(prova)
+  if (visionario) {
+    const caminho = resolve(PASTA_DO_VISIONARIO, `${prova.slice('visionario/'.length)}.v2.json`)
+    return existsSync(caminho) ? caminho : null
+  }
   if (
     !construtor &&
     !inventor &&
@@ -507,6 +525,147 @@ export function simuladoDoArquitetoDeTeste(
   })
 }
 
+/** Os dados do vídeo da 2ª fase de teste (dias 0 a 16): seguem o modelo e depois desaceleram. */
+const DADOS_DO_VIDEO = [
+  100, 200, 400, 800, 1600, 3200, 6400, 12_800, 25_000, 48_000, 90_000, 150_000, 230_000, 310_000,
+  380_000, 430_000, 460_000,
+]
+
+/**
+ * Uma prova pequena do Visionário para os testes e a prévia (`visionario/exemplo`), enquanto as
+ * provas v2 do Visionário não existem: a do Arquiteto (nove passos em três trechos de três; a
+ * questão 4 em itens) na faixa Visionário, com o que a casca do Visionário pede: as faixas da
+ * estimativa em todas as de escolha (a certa na faixa do meio), o Investigue na 1 (planos A e B) e
+ * no item c (`model-vs-data`), e o item c com os rótulos das partes (`partPrompts`). `objetiva`
+ * troca a questão em itens por três de escolha (o plano do dia só vale nas objetivas);
+ * `titulo` troca o nome da prova.
+ */
+export function simuladoDoVisionarioDeTeste(
+  opcoes: Readonly<{ titulo?: string; objetiva?: boolean }> = {},
+): ActivityPublicationContent {
+  const base = simuladoDoArquitetoDeTeste()
+  const variante = base.variants[0]
+  if (!variante) throw new Error('Prova sem variante.')
+  const interacao = (i: number) => {
+    const step = variante.steps[i]
+    return step?.workspace.kind === 'interactive' ? step.workspace.interaction : null
+  }
+  // As questões de escolha que tomam o lugar da questão em itens (na prova objetiva).
+  const trocas: Record<number, number> = { 3: 0, 4: 2, 5: 6 }
+  const steps = variante.steps.map((step, i) => {
+    if (step.workspace.kind !== 'interactive') return step
+    const original =
+      opcoes.objetiva && trocas[i] !== undefined
+        ? (() => {
+            const outra = interacao(trocas[i] as number)
+            return outra ? { ...outra, prompt: `${outra.prompt} (questão ${i + 1})` } : null
+          })()
+        : step.workspace.interaction
+    if (!original) return step
+    const n = i + 1
+    const doVisionario =
+      original.kind === 'choice'
+        ? {
+            ...original,
+            config: {
+              ...original.config,
+              estimate: { bands: ['bem pouco', 'perto do meio', 'muito'] as const },
+            },
+            solution: {
+              ...original.solution,
+              estimateBand: 1 as const,
+              ...(n === 1
+                ? {
+                    investigate: {
+                      kind: 'linear-vs-factor' as const,
+                      label: 'meses',
+                      min: 0,
+                      max: 12,
+                      value: 5,
+                      params: {
+                        start: 1000,
+                        add: 300,
+                        ratePercent: 20,
+                        names: ['plano A', 'plano B'] as const,
+                      },
+                    },
+                  }
+                : {}),
+            },
+          }
+        : original.kind === 'justification'
+          ? {
+              ...original,
+              config: {
+                ...original.config,
+                partPrompts: [
+                  {
+                    label: 'O que o modelo prevê',
+                    placeholder: 'Ex.: pelo modelo, passa de 200 milhões no dia …',
+                  },
+                  {
+                    label: 'Por que deixa de valer',
+                    placeholder: 'O que o modelo esquece sobre a situação real.',
+                  },
+                  {
+                    label: 'O que eu mudaria',
+                    placeholder: 'Um teto, um crescimento que desacelera, um dado a conferir…',
+                  },
+                ] as const,
+              },
+              solution: {
+                ...original.solution,
+                investigate: {
+                  kind: 'model-vs-data' as const,
+                  label: 'dia',
+                  min: 0,
+                  max: 24,
+                  value: 12,
+                  params: { start: 100, factor: 2, cap: 500_000, data: DADOS_DO_VIDEO },
+                },
+              },
+            }
+          : original
+    return {
+      ...step,
+      workspace: { kind: 'interactive' as const, interaction: doVisionario },
+      learning: step.learning
+        ? {
+            ...step.learning,
+            skillKey:
+              step.learning.skillKey?.replace('arquiteto-aula-', 'visionario-aula-') ?? null,
+            problemFamilyKey: 'simulado-visionario:teste',
+          }
+        : step.learning,
+    }
+  })
+  const record = base.record
+    ? {
+        ...base.record,
+        ageBand: 'visionario' as const,
+        levels: { from: 9, to: 9 },
+        suggestedAges: { from: 15, to: 17 },
+        pedagogicalClassifications: base.record.pedagogicalClassifications?.map((c) => ({
+          ...c,
+          ageBand: 'visionario' as const,
+        })),
+      }
+    : base.record
+  return ActivityPublicationContentSchema.parse({
+    ...base,
+    record,
+    learning: base.learning
+      ? {
+          ...base.learning,
+          skillKeys: base.learning.skillKeys?.map((k) =>
+            k.replace('arquiteto-aula-', 'visionario-aula-'),
+          ),
+        }
+      : base.learning,
+    variants: [{ ...variante, title: opcoes.titulo ?? 'OBMEP 3 · teste', steps }],
+  })
+}
+
 type Resposta = {
   state: Extract<
     RecordActivityInteractionCommand['state'],
@@ -745,6 +904,18 @@ export function tentativaDoSimulado(
       )
         throw new ActivityRequestError(400, 'INVALID', 'Resposta inválida.')
       const estado = command.state
+      // As partes do item c: a resposta é a junção com os rótulos da questão (como o servidor).
+      if (
+        estado.kind === 'justification' &&
+        definicao.kind === 'justification' &&
+        estado.parts &&
+        estado.answer !== justificationPartsAnswer(estado.parts, definicao.config.partPrompts)
+      )
+        throw new ActivityRequestError(
+          400,
+          'INVALID',
+          'A resposta precisa juntar as três partes do argumento.',
+        )
       // O apoio junta com o anterior como o Members faz (o aparelho manda o acumulado: fica o maior).
       const anterior = respostas.get(command.stepId)
       const apoio = mergeActivityInteractionSupport(command, anterior)

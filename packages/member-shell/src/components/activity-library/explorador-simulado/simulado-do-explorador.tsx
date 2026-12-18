@@ -52,7 +52,9 @@ export type { PlanoDoSimulado } from './plano-do-simulado'
  *   "Vou verificar", o relógio escondido com o ritmo e a 2ª fase em itens (a, b e c explicado);
  * - `arquiteto` (13 e 14 anos): a casca do Arquiteto (`simulado-do-arquiteto.tsx`), com o plano
  *   (estratégia e meta, pela prop `plano`), riscar, "Conferi por", as duas voltas, a correção com
- *   dois caminhos e o item c em três partes com a nota da criança.
+ *   dois caminhos e o item c em três partes com a nota da criança;
+ * - `visionario` (15 a 17 anos): a casca do Arquiteto no modo Visionário, com a folha de consulta,
+ *   a estimativa, pular com motivo, o plano do dia, o que o adulto vê e o Investigue.
  *
  * O estado e o servidor são os mesmos (`estado.tsx`): cada toque salva (`save`), entregar envia
  * (`submit`) cada questão e encerra (`complete`); o Zappy lê cada tela (botão Ouvir da barra); o
@@ -76,19 +78,21 @@ export function SimuladoDoExplorador({
   ...props
 }: Props) {
   const simulado = useMemo(() => lerSimulado(props.initial.content), [props.initial.content])
-  // A casca do Explorador só tem a questão de escolha; a explicada é só do Inventor e do Arquiteto.
+  // A casca do Explorador só tem a questão de escolha; a explicada é só do Inventor, do Arquiteto
+  // e do Visionário.
   if (
     !simulado ||
     (faixa === 'explorador' && simulado.questoes.some((q) => q.tipo !== 'escolha')) ||
     (faixa !== 'inventor' &&
       faixa !== 'arquiteto' &&
+      faixa !== 'visionario' &&
       simulado.questoes.some((q) => q.tipo === 'explicacao'))
   )
     return <p role="alert">Este simulado não abriu. Tente de novo mais tarde.</p>
   if (faixa === 'construtor') return <PlayerDoConstrutor {...props} simulado={simulado} />
   if (faixa === 'inventor')
     return <PlayerDoInventor {...props} simulado={simulado} gravarFala={gravarFala} midia={midia} />
-  if (faixa === 'arquiteto')
+  if (faixa === 'arquiteto' || faixa === 'visionario')
     return (
       <PlayerDoArquiteto
         {...props}
@@ -96,6 +100,7 @@ export function SimuladoDoExplorador({
         gravarFala={gravarFala}
         midia={midia}
         plano={plano}
+        faixa={faixa}
       />
     )
   return <Player {...props} simulado={simulado} />
@@ -414,6 +419,7 @@ export function AberturaDoSimulado({
   if (faixa === 'construtor') return <AberturaDoConstrutor {...props} />
   if (faixa === 'inventor') return <AberturaDoInventor {...props} />
   if (faixa === 'arquiteto') return <AberturaDoArquiteto {...props} />
+  if (faixa === 'visionario') return <AberturaDoArquiteto {...props} faixa="visionario" />
   return <AberturaDoExplorador {...props} />
 }
 
