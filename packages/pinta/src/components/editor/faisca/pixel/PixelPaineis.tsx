@@ -147,6 +147,8 @@ export function PainelConferirDoPixel({
   asset,
   bitmap,
   colors,
+  usando = false,
+  onUsar,
   onFala,
   onFechar,
 }: {
@@ -154,6 +156,13 @@ export function PainelConferirDoPixel({
   /** O quadro de agora, com as camadas visíveis achatadas. */
   bitmap: PintaBitmap | null
   colors: readonly string[]
+  /** O envio ao Estúdio em andamento. */
+  usando?: boolean
+  /**
+   * "Usar no jogo" (Arquiteto, 18/12/2026): sem ele (na aula, sem `sendToStudio` ou sem
+   * `projectRef`) o botão some. Quem confere as três conferências é a casca.
+   */
+  onUsar?: () => void
   onFala: Fala
   onFechar: () => void
 }): JSX.Element {
@@ -261,6 +270,20 @@ export function PainelConferirDoPixel({
           </section>
         )
       })}
+      {onUsar ? (
+        <>
+          <p className="pin-construtor-dica">{P.usarNota}</p>
+          <button
+            type="button"
+            className="pin-construtor-botao pin-construtor-botao--verde"
+            disabled={usando}
+            aria-busy={usando}
+            onClick={onUsar}
+          >
+            {C.usarNoJogo}
+          </button>
+        </>
+      ) : null}
     </Painel>
   )
 }

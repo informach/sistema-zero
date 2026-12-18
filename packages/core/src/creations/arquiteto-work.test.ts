@@ -1,5 +1,7 @@
 import { describe, expect, test } from 'bun:test'
 import {
+  ARQUITETO_CONTEXTOS,
+  ARQUITETO_VISTAS,
   ARQUITETO_WORK_LIMITS,
   type ArquitetoWork,
   sanitizeArquitetoWork,
@@ -229,5 +231,37 @@ describe('withoutArquitetoWork', () => {
   test('sem a chave devolve a mesma referência', () => {
     const doc = { width: 32 }
     expect(withoutArquitetoWork(doc)).toBe(doc)
+  })
+})
+
+describe('setas entre estados e as vistas do Molda (18/12/2026)', () => {
+  test('setas: as duas pontas diferentes, o quando aparado, o teto', () => {
+    const work = sanitizeArquitetoWork({
+      setas: [
+        { id: 's1', de: 'parado', para: 'andando', quando: '  aperta a seta  ' },
+        { id: 's2', de: 'parado', para: 'parado', quando: 'nunca' },
+        { id: 's3', de: 'andando', para: 'parado' },
+        ...Array.from({ length: 40 }, (_, i) => ({ id: `x${i}`, de: 'a', para: `b${i}` })),
+      ],
+    })
+    expect(work?.setas?.[0]).toEqual({
+      id: 's1',
+      de: 'parado',
+      para: 'andando',
+      quando: 'aperta a seta',
+    })
+    expect(work?.setas?.some((seta) => seta.id === 's2')).toBe(false)
+    expect(work?.setas?.[1]).toEqual({ id: 's3', de: 'andando', para: 'parado', quando: '' })
+    expect(work?.setas?.length).toBe(ARQUITETO_WORK_LIMITS.setas)
+  })
+
+  test('critério conferido de uma vista do Molda guarda a vista', () => {
+    const work = sanitizeArquitetoWork({
+      criterios: [
+        { id: 'c1', nome: 'Dá para ver a porta', contexto: 'frente', estado: 'hipotese' },
+      ],
+    })
+    expect(work?.criterios?.[0]?.contexto).toBe('frente')
+    for (const vista of ARQUITETO_VISTAS) expect(ARQUITETO_CONTEXTOS.includes(vista)).toBe(true)
   })
 })

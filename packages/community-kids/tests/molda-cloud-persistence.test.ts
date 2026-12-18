@@ -6,7 +6,12 @@
  * é pulada e volta a descer ao fechar.
  */
 import { describe, expect, spyOn, test } from 'bun:test'
-import { CONSTRUTOR_FORMATO } from '@sistemazero/core/creations/named-versions'
+import { moldaWriteFormatFloor } from '@sistemazero/core/creations/molda-format'
+import {
+  ARQUITETO_FORMATO,
+  CONSTRUTOR_FORMATO,
+  INVENTOR_FORMATO,
+} from '@sistemazero/core/creations/named-versions'
 import type { MoldaAsset, MoldaAssetSummary } from '@sistemazero/molda/assets'
 import {
   assetFromJson,
@@ -1369,7 +1374,8 @@ test('a criação da geração seguinte sobe com o formato e a miniatura dela', 
   expect(upload !== undefined).toBe(true)
   const snapshot = await upload?.produce()
   if (!snapshot?.meta) throw new Error('a criação da geração seguinte não foi enfileirada')
-  expect(snapshot.meta.formatVersion).toBe(2)
+  // O JSON é 2; a declarada é o passo publicado (18/12/2026, `moldaDeclaredFormatVersion`).
+  expect(snapshot.meta.formatVersion).toBe(moldaWriteFormatFloor())
   expect(snapshot.meta.name).toBe('nave')
   expect(snapshot.meta.updatedAt).toBe(5000)
   expect(JSON.parse(snapshot.json).formatVersion).toBe(2)
@@ -1440,7 +1446,7 @@ test('salvar na oficina enfileira a subida sem depender de uma volta à galeria'
   const snapshot = await uploads.get(promoted.id)?.produce()
   if (!snapshot?.meta) throw new Error('a edição da oficina não foi enfileirada')
   expect(snapshot.meta.updatedAt).toBe(9000)
-  expect(snapshot.meta.formatVersion).toBe(2)
+  expect(snapshot.meta.formatVersion).toBe(moldaWriteFormatFloor())
   // A base é a revisão conhecida por este aparelho, não zero.
   expect(snapshot.meta.baseRevision).toBe(1)
   mirrored.dispose?.()
@@ -1548,6 +1554,11 @@ describe('Construtor: a cena com versões nomeadas (formato 3)', () => {
 
   test('sobe declarando 3 no passo B e 2 (sem as versões) no passo A', async () => {
     const publicado = CONSTRUTOR_FORMATO.grava
+    const inventor = INVENTOR_FORMATO.grava
+    const arquiteto = ARQUITETO_FORMATO.grava
+    // O passo do Construtor sozinho: o piso da declarada segue os três interruptores.
+    INVENTOR_FORMATO.grava = false
+    ARQUITETO_FORMATO.grava = false
     const db = await nativeDatabase()
     let mirrored: MoldaPersistenceLike | undefined
     try {
@@ -1575,6 +1586,8 @@ describe('Construtor: a cena com versões nomeadas (formato 3)', () => {
       expect(JSON.parse(a?.json ?? '{}').versions).toBeUndefined()
     } finally {
       CONSTRUTOR_FORMATO.grava = publicado
+      INVENTOR_FORMATO.grava = inventor
+      ARQUITETO_FORMATO.grava = arquiteto
       mirrored?.dispose?.()
       db.close()
     }
@@ -1585,5 +1598,104 @@ describe('Construtor: a cena com versões nomeadas (formato 3)', () => {
     // que o `formatVersionOf` protege. Desde 17/12/2026 o leitor do passo A do Arquiteto lê 5.
     const { MOLDA_MAX_READ_VERSION } = await import('@sistemazero/molda/assets')
     expect(MOLDA_MAX_READ_VERSION).toBe(5)
+  })
+})
+
+/**
+ * O risco do Molda livre (18/12/2026): a conta nunca rebaixa a versão de um item e recusa quem
+ * declara menos (`CREATION_CLIENT_OUTDATED`). O `sceneToJson` escreve pelo CONTEÚDO, então a criança
+ * que apagava a última versão guardada mandava um JSON 2 para um item que a conta tinha em 3/4/5 e
+ * ficava presa no "atualize a página". A declarada agora é a do JSON, nunca abaixo do passo.
+ */
+describe('a versão declarada da criação livre: a do JSON, nunca abaixo do passo publicado', () => {
+  const interruptores = () => ({
+    construtor: CONSTRUTOR_FORMATO.grava,
+    inventor: INVENTOR_FORMATO.grava,
+    arquiteto: ARQUITETO_FORMATO.grava,
+  })
+  const passo = (construtor: boolean, inventor: boolean, arquiteto: boolean) => {
+    CONSTRUTOR_FORMATO.grava = construtor
+    INVENTOR_FORMATO.grava = inventor
+    ARQUITETO_FORMATO.grava = arquiteto
+  }
+
+  test('item já em 4 na conta, documento de volta a 2 sem versões: a subida declara 4', async () => {
+    const publicado = interruptores()
+    const db = await nativeDatabase()
+    let mirrored: MoldaPersistenceLike | undefined
+    try {
+      passo(true, true, false)
+      const original = createModelAsset({ name: 'castelo', now: 1000 })
+      const comVersao = saveSceneVersion(migrateLegacyModel(original).document, {
+        name: 'Primeira',
+        now: 1001,
+        id: 'v1',
+      })
+      if (!comVersao) throw new Error('não guardou a versão')
+      const persistence = createScenePersistence(db.store)
+      await persistence.save(comVersao, null)
+      // A criança apagou a última versão guardada: o documento volta ao conteúdo de base.
+      const semVersao = { ...comVersao, versions: undefined, updatedAt: 2000 }
+      const indexada = await persistence.readIndexRevision(original.id)
+      if (indexada.status !== 'indexed') throw new Error('a cena com a versão não foi gravada')
+      await persistence.save(semVersao, indexada.revision)
+      const local = storedLocal(db)
+      const { cloud, uploads } = fakeCloud(new Map())
+      mirrored = createCloudMirroredMoldaPersistence({
+        local,
+        sceneSource: createMoldaSceneCloudSource(db.store),
+        cloud,
+        marks: createMemorySyncedMarks(),
+        viewerId: 'piso-do-passo',
+      })
+      await loadSettled(mirrored, local)
+      const upload = uploads.get(original.id)
+      if (!upload) throw new Error('a cena não foi enfileirada')
+      const snapshot = await upload.produce()
+      expect(JSON.parse(snapshot?.json ?? '{}').formatVersion).toBe(2)
+      expect(snapshot?.meta?.formatVersion).toBe(4)
+      // Com o Arquiteto publicado, o piso é 5.
+      passo(true, true, true)
+      expect((await upload.produce())?.meta?.formatVersion).toBe(5)
+      // Todos no passo A: só a do JSON.
+      passo(false, false, false)
+      expect((await upload.produce())?.meta?.formatVersion).toBe(2)
+    } finally {
+      passo(publicado.construtor, publicado.inventor, publicado.arquiteto)
+      mirrored?.dispose?.()
+      db.close()
+    }
+  })
+
+  test('o JSON acima do piso declara o dele; acima do que este espelho lê, nunca menos que o dele', async () => {
+    const publicado = interruptores()
+    try {
+      passo(true, false, false)
+      const nave = model('nave', 3000)
+      const scene = fakeScene([nave])
+      const { cloud, uploads } = fakeCloud(new Map())
+      const mirrored = createCloudMirroredMoldaPersistence({
+        local: fakeLocal([]),
+        sceneSource: scene,
+        cloud,
+        marks: createMemorySyncedMarks(),
+        viewerId: 'json-acima',
+      })
+      for (const versao of [4, 6]) {
+        // A oficina grava (o canal de commits enfileira); o JSON guardado é o desta versão.
+        scene.writeDirect({ ...nave, updatedAt: 3000 + versao })
+        const row = scene.rows.get(nave.id)
+        if (!row) throw new Error('a cena não foi gravada')
+        scene.rows.set(nave.id, {
+          ...row,
+          json: JSON.stringify({ ...JSON.parse(row.json), formatVersion: versao }),
+        })
+        const snapshot = await uploads.get(nave.id)?.produce()
+        expect(snapshot?.meta?.formatVersion).toBe(versao)
+      }
+      mirrored.dispose?.()
+    } finally {
+      passo(publicado.construtor, publicado.inventor, publicado.arquiteto)
+    }
   })
 })

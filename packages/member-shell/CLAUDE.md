@@ -1,5 +1,28 @@
 # CLAUDE.md — @sistemazero/member-shell
 
+## A versão que o Molda LIVRE declara: a do JSON, nunca abaixo do passo (18/12/2026)
+
+O risco: a conta nunca rebaixa a versão de um item e recusa quem declara menos
+(`CREATION_CLIENT_OUTDATED`); o `sceneToJson` escreve pelo CONTEÚDO (2/3/4/5). O espelho da nuvem
+declarava `formatVersionOf(json) ?? 2`, e a criança que apagava a última versão guardada (ou o
+trabalho do Inventor/Arquiteto) mandava 2 para um item em 3/4/5 e ficava presa no "atualize a página".
+- O piso saiu da aula para o core: `@sistemazero/core/creations/molda-format`
+  (`MOLDA_SCENE_FORMAT_VERSION`, `moldaWriteFormatFloor()`, `moldaDeclaredFormatVersion(v, teto)`).
+  `lessonMoldaWriteFormatVersion`/`lessonMoldaDeclaredFormatVersion` (`lib/lesson-draft-cloud.ts`)
+  continuam exportados e delegam a ele (a aula não mudou de comportamento).
+- `lib/molda-cloud-persistence.ts` (`sceneFormatVersion`, no `documents.read` da cena): a do JSON
+  com o piso; JSON acima de `MOLDA_MAX_READ_VERSION` declara a dele (nunca abaixo do documento). O
+  piso só vale para a cena (geração 2+): a criação v1 segue declarando 1. Vale para os dois fios
+  (a reserva V1 e o envio numerado canônico, que só repassam `meta.formatVersion`).
+- `server/native-numbered-creation-files.ts` (`documentMatches`, cena): aceita a declarada ACIMA da
+  do JSON (antes exigia igual); o JSON acima da declarada segue recusado e o teto continua o
+  `monolithic` (1 a 5). A reserva V1 (`routes/creations.ts`) nunca conferiu o JSON do Molda livre;
+  o members só compara a declarada com a do item.
+- Testes: `core/src/creations/molda-format.test.ts`, `tests/native-numbered-creation-files.test.ts`
+  ("Molda livre"), `community-kids/tests/molda-cloud-persistence.test.ts` (o caso real: item em 4,
+  versão apagada, JSON 2, declara 4; os interruptores) e o caso "Molda livre" de
+  `members/tests/integration/creations.test.ts` (2 recusado, 4 e 5 aceitos, leitor 4 recusado depois).
+
 ## A tela da faixa nos blocos do Pinta e do Molda; hosts do Arquiteto (17/12/2026)
 
 - `pinta/pinta-block.tsx` e `molda/molda-block.tsx` passam ao `<PintaLesson>`/`<MoldaLesson>`

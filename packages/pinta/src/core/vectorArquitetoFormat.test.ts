@@ -172,6 +172,45 @@ test('o leitor aceita o carimbo 3 e o envelope 12; recusa o 4 e o 13', () => {
   }
 })
 
+test('as setas dos Estados voltam de uma recarga e entram no carimbo 3 e no envelope 12', () => {
+  passoB()
+  const base = personagem()
+  const parado = base.animations[0]?.id ?? ''
+  const asset = {
+    ...base,
+    animations: [...base.animations, { ...base.animations[0]!, id: 'andando', name: 'Andando' }],
+    arquiteto: {
+      setas: [
+        { id: 's1', de: parado, para: 'andando', quando: 'quando anda' },
+        { id: 's2', de: 'andando', para: parado, quando: 'quando para' },
+      ],
+    },
+  }
+  // Só as setas já levam o carimbo 3 e o envelope 12.
+  const lido = roundTrip(asset)
+  expect(lido).toEqual({ ...asset, schema: PINTA_VECTOR_ARQUITETO_SCHEMA })
+  expect(withPintaSchemaStamp(asset).schema).toBe(3)
+  expect(envelopeVersionFor([asset])).toBe(12)
+  const texto = assetToJson(asset)
+  expect(JSON.parse(texto).version).toBe(12)
+  const volta = assetFromJson(texto)
+  expect(volta.warnings).toEqual([])
+  expect(volta.asset !== null && 'arquiteto' in volta.asset ? volta.asset.arquiteto : null).toEqual(
+    asset.arquiteto,
+  )
+  // O saneador do núcleo: a seta de um estado para ele mesmo sai; sem nenhuma, o campo some.
+  const torta = {
+    ...base,
+    arquiteto: { setas: [{ id: 's3', de: parado, para: parado, quando: 'x' }] },
+  }
+  const limpo = roundTrip(torta)
+  expect(limpo !== null && 'arquiteto' in limpo).toBe(false)
+  expect(limpo !== null && 'schema' in limpo).toBe(false)
+  // Passo A: o gravador tira as setas com o resto do trabalho.
+  passoA()
+  expect('arquiteto' in withPintaSchemaStamp(asset)).toBe(false)
+})
+
 test('o 3 vence o 2: Inventor e Arquiteto juntos levam o carimbo 3', () => {
   passoB()
   const asset = {

@@ -97,6 +97,7 @@ import { SceneSaveProtection } from '../SceneSaveProtection'
 import { SceneStorageNotice } from '../SceneStorageNotice'
 import { adjustScene } from '../sceneAdjustment'
 import { useSceneWorkshop } from '../useSceneWorkshop'
+import { ArquitetoBarTools, ArquitetoDecisoes } from './ArquitetoPaineis'
 import { ArquitetoSide, ArquitetoStageLayer, ArquitetoStageTop } from './ArquitetoSceneParts'
 import {
   ConstrutorBarCheck,
@@ -562,6 +563,11 @@ export function FaiscaSceneWorkshop({
   }
   function onKeyDown(event: KeyboardEvent<HTMLElement>) {
     if (event.defaultPrevented || isMoldaDialogOpen() || party !== false) return
+    // O Arquiteto fecha primeiro o painel de decisões e a carta da ferramenta nova.
+    if (arquiteto && arq.mais.onKey(event)) {
+      event.preventDefault()
+      return
+    }
     if (inventor && event.key === 'Escape' && inv.onKey(event)) {
       event.preventDefault()
       return
@@ -635,7 +641,19 @@ export function FaiscaSceneWorkshop({
               finish: <ConstrutorBarCheck kit={kit} />,
             }
           : {})}
-        {...(inventor ? { tools: <InventorBarTools kit={inv} />, finish: false } : {})}
+        {...(inventor
+          ? {
+              tools: arquiteto ? (
+                <>
+                  <ArquitetoBarTools arq={arq} />
+                  <InventorBarTools kit={inv} />
+                </>
+              ) : (
+                <InventorBarTools kit={inv} />
+              ),
+              finish: false,
+            }
+          : {})}
         // Na aula, o Construtor e o Inventor também têm o "Pronto!" que envia o bloco.
         doneAlso={aula.naAula}
       />
@@ -703,10 +721,11 @@ export function FaiscaSceneWorkshop({
           {...(inventor
             ? {
                 band,
-                view: inv.palco.view,
-                quad: inv.palco.quad,
+                // O Arquiteto: a vista de lado no Conferir (critério) e o toque das relações.
+                view: arquiteto ? arq.mais.palco.view : inv.palco.view,
+                quad: arquiteto ? arq.mais.palco.quad : inv.palco.quad,
                 groundLabels: inv.apoios.casas,
-                onSelect: inv.pick,
+                onSelect: arquiteto ? arq.pick : inv.pick,
                 label: INVENTOR_SCENE_COPY.stage.label(
                   inv.tarefa === 'conferir'
                     ? INVENTOR_SCENE_COPY.cameras.rotulo
@@ -877,6 +896,7 @@ export function FaiscaSceneWorkshop({
             onRestore={onRestore}
             viewportFactory={viewportFactory}
           />
+          {arquiteto ? <ArquitetoDecisoes arq={arq} document={document} /> : null}
         </>
       ) : null}
       {party !== false ? (

@@ -376,7 +376,12 @@ async function documentMatches(text: string, ticket: NumberedCreationTicket) {
     const document = read.document
     const canonical = sceneToJson(document)
     if (
-      canonical.formatVersion !== ticket.metadata.formatVersion ||
+      // A declarada pode ficar ACIMA da do JSON (18/12/2026): a criação livre declara a geração do
+      // documento com o piso do passo publicado (`moldaDeclaredFormatVersion`), e a criança que
+      // apagou a última versão manda um JSON 2 para um item que a conta tem em 3/4/5. O documento
+      // nunca fica acima da declarada (um leitor antigo o abriria cortado); o teto é o
+      // `monolithic` (1 a 5, o que o Molda lê).
+      canonical.formatVersion > ticket.metadata.formatVersion ||
       canonicalJson(canonical) !== canonicalJson(raw) ||
       document.id !== ticket.itemId ||
       document.kind !== ticket.metadata.kind ||

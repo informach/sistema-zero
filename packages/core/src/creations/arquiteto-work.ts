@@ -31,12 +31,18 @@ export const ARQUITETO_WORK_LIMITS = {
   /** Molda: relações entre peças e o registro de previsões. */
   relacoes: 30,
   previsoes: 30,
+  /** Pinta: as setas entre estados (até 12 estados com 2 saídas). */
+  setas: 24,
   /** Tamanho de cada texto livre. */
   texto: 160,
   nome: 60,
 } as const
 
-/** Os contextos de uso do "Conferir" (palco do Pinta; o Molda usa as vistas). */
+/**
+ * Os contextos de uso do "Conferir": os do palco do Pinta e, desde 18/12/2026, as vistas do Molda
+ * (`frente`, `lado`, `cima`, `perspectiva`: o critério conferido "de frente"). Valor novo entra no
+ * FIM; um leitor antigo lê o critério com o contexto `null` (nunca perde o critério).
+ */
 export type ArquitetoContexto =
   | 'dia'
   | 'noite'
@@ -47,6 +53,10 @@ export type ArquitetoContexto =
   | 'tritanopia'
   | 'silhueta'
   | 'longe'
+  | 'frente'
+  | 'lado'
+  | 'cima'
+  | 'perspectiva'
 export const ARQUITETO_CONTEXTOS: readonly ArquitetoContexto[] = [
   'dia',
   'noite',
@@ -57,7 +67,18 @@ export const ARQUITETO_CONTEXTOS: readonly ArquitetoContexto[] = [
   'tritanopia',
   'silhueta',
   'longe',
+  'frente',
+  'lado',
+  'cima',
+  'perspectiva',
 ]
+/** As vistas do Molda entre os contextos. */
+export const ARQUITETO_VISTAS = [
+  'frente',
+  'lado',
+  'cima',
+  'perspectiva',
+] as const satisfies readonly ArquitetoContexto[]
 
 /** Estado de um critério conferido (o "Mudou depois" sai da impressão, como no Inventor). */
 export type ArquitetoCriterioEstado = 'hipotese' | 'conferido' | 'naoPassou'
@@ -164,6 +185,17 @@ export interface ArquitetoPrevisao {
   em: string
 }
 
+/**
+ * Pinta: uma seta entre dois estados (animações) do personagem: "de parado para andando, quando
+ * aperta a seta". `de` e `para` são ids de animação do desenho; `quando` é texto da criança.
+ */
+export interface ArquitetoSeta {
+  id: string
+  de: string
+  para: string
+  quando: string
+}
+
 export interface ArquitetoWork {
   criterios?: ArquitetoCriterio[]
   comparacao?: ArquitetoComparacao | null
@@ -176,6 +208,7 @@ export interface ArquitetoWork {
   variacao?: string | null
   relacoes?: ArquitetoRelacao[]
   previsoes?: ArquitetoPrevisao[]
+  setas?: ArquitetoSeta[]
 }
 
 /** O nome do campo no asset do Pinta e no documento do Molda. */
@@ -378,6 +411,16 @@ function cleanPrevisoes(raw: unknown): ArquitetoPrevisao[] {
   })
 }
 
+/** Seta com as duas pontas iguais sai (estado para ele mesmo não tem seta). */
+function cleanSetas(raw: unknown): ArquitetoSeta[] {
+  return cleanList(raw, ARQUITETO_WORK_LIMITS.setas, (item, id) => {
+    const de = cleanRefId(item.de)
+    const para = cleanRefId(item.para)
+    if (!de || !para || de === para) return null
+    return { id, de, para, quando: cleanText(item.quando, ARQUITETO_WORK_LIMITS.nome) ?? '' }
+  })
+}
+
 /**
  * O trabalho do Arquiteto saneado. Nunca lança; só escreve os campos que sobraram (lista vazia e
  * comparação inválida não são escritas) e devolve `undefined` quando nada sobra, para o documento
@@ -401,6 +444,7 @@ export function sanitizeArquitetoWork(raw: unknown): ArquitetoWork | undefined {
         : null
     const relacoes = cleanRelacoes(raw.relacoes)
     const previsoes = cleanPrevisoes(raw.previsoes)
+    const setas = cleanSetas(raw.setas)
     if (criterios.length) work.criterios = criterios
     if (comparacao) work.comparacao = comparacao
     if (decisoes.length) work.decisoes = decisoes
@@ -411,6 +455,7 @@ export function sanitizeArquitetoWork(raw: unknown): ArquitetoWork | undefined {
     if (variacao) work.variacao = variacao
     if (relacoes.length) work.relacoes = relacoes
     if (previsoes.length) work.previsoes = previsoes
+    if (setas.length) work.setas = setas
     return Object.keys(work).length ? work : undefined
   } catch {
     // Getter que lança, Proxy hostil: o arquivo segue sem o trabalho do Arquiteto.

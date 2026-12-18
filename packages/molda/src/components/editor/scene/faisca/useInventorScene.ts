@@ -1247,6 +1247,8 @@ export function useInventorScene({
     comparacao,
     mudouAlgo,
     velhas,
+    /** A impressão do conteúdo de agora (o Arquiteto confere os critérios com ela). */
+    impressao: currentFp,
     par: par ? (nodes.get(par)?.name ?? null) : null,
     movimento,
     semContato,

@@ -19,6 +19,7 @@ import {
   INVENTOR_SCENE_COPY,
 } from '../../../../core/faiscaSceneCopy'
 import { structuredBytes } from '../../../../core/structuredBytes'
+import { patchSceneArquitetoWork } from '../../../../scene/arquitetoFormat'
 import { transformSceneNodes } from '../../../../scene/commands'
 import { createSceneProject } from '../../../../scene/createProject'
 import type { MoldaSceneDocument } from '../../../../scene/document'
@@ -30,7 +31,7 @@ import { nativeDatabase } from '../../../../testing/nativeDatabase'
 import { sceneViewportProbe } from '../../../../testing/sceneViewportProbe'
 import { MoldaToolAccessProvider } from '../../../toolAccess'
 import { SceneWorkshopHost } from '../SceneWorkshopHost'
-import { arquitetoBounds } from './arquitetoScene'
+import { arquitetoBounds, arquitetoPoses } from './arquitetoScene'
 import { FaiscaSceneWorkshop } from './FaiscaSceneWorkshop'
 import { MoldaFaixaNaAulaProvider } from './faixaNaAula'
 
@@ -381,6 +382,305 @@ describe('Molda do Arquiteto: a tela da prancha 4', () => {
   })
 })
 
+describe('Molda do Arquiteto: rodada 2 (18/12/2026)', () => {
+  beforeEach(() => {
+    localStorage.removeItem('sz:molda:arquiteto:usadas')
+  })
+  const painel = () => within(screen.getByRole('dialog', { name: c.decisoes.titulo }))
+
+  test('Decisões e pendências: diário e pendências no documento, cada ação um desfazer; Esc fecha', async () => {
+    const f = mount()
+    try {
+      await waitFor(() => expect(f.probe.ports.length).toBe(1))
+      fireEvent.click(button(c.barra.decisoes))
+      expect(painel().getByText(c.decisoes.vazio)).toBeTruthy()
+      fireEvent.click(painel().getByRole('button', { name: c.decisoes.nova }))
+      fireEvent.click(painel().getByRole('button', { name: c.decisoes.guardar }))
+      expect(dica()).toBe(c.decisoes.say.incompleta)
+      fireEvent.change(painel().getByLabelText(c.decisoes.decidi), {
+        target: { value: 'Porta com 3 blocos' },
+      })
+      fireEvent.change(painel().getByLabelText(c.decisoes.criterio), {
+        target: { value: '__outro__' },
+      })
+      fireEvent.change(painel().getByLabelText(c.decisoes.outro), {
+        target: { value: 'A Guardiã passa' },
+      })
+      fireEvent.click(painel().getByRole('button', { name: c.decisoes.guardar }))
+      const work = () => doc(f.editor).arquiteto
+      expect(work()?.decisoes?.map((d) => d.decidi)).toEqual(['Porta com 3 blocos'])
+      // O critério novo entra como hipótese no MESMO passo.
+      expect(work()?.criterios?.map((k) => [k.nome, k.estado])).toEqual([
+        ['A Guardiã passa', 'hipotese'],
+      ])
+      expect(work()?.decisoes?.[0]?.criterio).toBe(work()?.criterios?.[0]?.id)
+      expect(painel().getByText('Porta com 3 blocos')).toBeTruthy()
+      fireEvent.change(painel().getByPlaceholderText(c.pendencias.nova), {
+        target: { value: 'Ponte levadiça' },
+      })
+      fireEvent.click(painel().getByRole('button', { name: c.pendencias.guardar }))
+      expect(work()?.pendencias?.map((p) => [p.texto, p.lado])).toEqual([
+        ['Ponte levadiça', 'minima'],
+      ])
+      fireEvent.click(
+        painel().getByRole('button', { name: c.pendencias.mandarDepois('Ponte levadiça') }),
+      )
+      expect(work()?.pendencias?.[0]?.lado).toBe('depois')
+      expect(undoCount(f.editor)).toBe(3)
+      fireEvent.keyDown(screen.getByRole('dialog', { name: c.decisoes.titulo }), { key: 'Escape' })
+      expect(screen.queryByRole('dialog', { name: c.decisoes.titulo })).toBeNull()
+      // Um painel por vez: abrir as Versões do Inventor fecha as Decisões.
+      fireEvent.click(button(c.barra.decisoes))
+      fireEvent.click(button(new RegExp(inv.bar.versions)))
+      expect(screen.queryByRole('dialog', { name: c.decisoes.titulo })).toBeNull()
+    } finally {
+      f.close()
+    }
+  })
+
+  test('Alternativas: guardar a A, votar e ficar com a A (a versão volta e a decisão entra)', async () => {
+    const f = mount()
+    try {
+      await waitFor(() => expect(f.probe.ports.length).toBe(1))
+      // Um critério para votar.
+      act(() =>
+        f.editor.getState().commit(
+          patchSceneArquitetoWork(doc(f.editor), {
+            criterios: [
+              {
+                id: 'k1',
+                nome: 'Cabe a Guardiã',
+                contexto: 'frente',
+                estado: 'hipotese',
+                evidencia: '',
+                impressao: null,
+              },
+            ],
+          }),
+        ),
+      )
+      fireEvent.click(button(c.barra.decisoes))
+      fireEvent.click(painel().getByRole('button', { name: c.alternativas.guardarA }))
+      const versoes = doc(f.editor).versions ?? []
+      expect(versoes.length).toBe(1)
+      expect(doc(f.editor).arquiteto?.comparacao).toMatchObject({
+        a: versoes[0]!.id,
+        b: 'agora',
+        escolhida: null,
+      })
+      // A B é o modelo de agora: a porta sobe 1 bloco.
+      const antes = caixa(f.editor, 'porta').min[1]
+      const subir = identityMatrix()
+      subir[13] = 2
+      act(() =>
+        f.editor
+          .getState()
+          .commit(transformSceneNodes(doc(f.editor), [idOf(f.editor, 'porta')], subir)),
+      )
+      const voto = within(
+        painel().getByRole('group', { name: c.alternativas.voto('Cabe a Guardiã') }),
+      )
+      fireEvent.click(voto.getByRole('button', { name: c.alternativas.notas.A }))
+      expect(doc(f.editor).arquiteto?.comparacao?.notas).toEqual({ k1: 'A' })
+      fireEvent.click(painel().getByRole('button', { name: c.alternativas.ficarCom.A }))
+      expect(caixa(f.editor, 'porta').min[1]).toBeCloseTo(antes, 9)
+      const work = doc(f.editor).arquiteto
+      expect(work?.comparacao?.escolhida).toBe('A')
+      expect(work?.decisoes?.[0]).toMatchObject({
+        decidi: c.alternativas.decidiFicar('A'),
+        criterio: 'k1',
+      })
+      expect(dica()).toBe(c.alternativas.say.ficou('A'))
+      // Critério (fora), guardar A, mover (fora), voto, ficar com A.
+      expect(undoCount(f.editor)).toBe(5)
+    } finally {
+      f.close()
+    }
+  })
+
+  test('critérios por vista: marcar só com a vista aberta; mudou depois com o modelo', async () => {
+    const f = mount()
+    try {
+      await waitFor(() => expect(f.probe.ports.length).toBe(1))
+      tarefa(c.tarefas.conferir)
+      const bloco = () => within(screen.getByRole('region', { name: c.criterios.rotulo }))
+      expect(bloco().getByText(c.criterios.vazio)).toBeTruthy()
+      for (const [nome, vista] of [
+        ['Janelas alinhadas', 'frente'],
+        ['Torre cobre a outra', 'lado'],
+      ] as const) {
+        fireEvent.click(bloco().getByRole('button', { name: c.criterios.novo }))
+        fireEvent.change(bloco().getByLabelText(c.criterios.nome), { target: { value: nome } })
+        fireEvent.change(bloco().getByLabelText(c.criterios.vista), { target: { value: vista } })
+        fireEvent.click(bloco().getByRole('button', { name: c.criterios.guardar }))
+      }
+      expect(doc(f.editor).arquiteto?.criterios?.map((k) => [k.nome, k.contexto])).toEqual([
+        ['Janelas alinhadas', 'frente'],
+        ['Torre cobre a outra', 'lado'],
+      ])
+      const cartao = (nome: string) => within(bloco().getByRole('region', { name: nome }))
+      // A câmera "De lado" do Conferir é a vista de frente: o primeiro pode ser marcado.
+      expect(cartao('Janelas alinhadas').getByText(c.criterios.estados.hipotese)).toBeTruthy()
+      fireEvent.change(cartao('Janelas alinhadas').getByLabelText(c.criterios.vi), {
+        target: { value: 'As duas em Y = 3' },
+      })
+      fireEvent.click(cartao('Janelas alinhadas').getByRole('button', { name: c.criterios.passou }))
+      await waitFor(() => expect(doc(f.editor).arquiteto?.criterios?.[0]?.estado).toBe('conferido'))
+      expect(doc(f.editor).arquiteto?.criterios?.[0]?.evidencia).toBe('As duas em Y = 3')
+      expect(doc(f.editor).arquiteto?.criterios?.[0]?.impressao).toMatch(/^v[12]:[a-f0-9]{64}$/)
+      await waitFor(() =>
+        expect(
+          bloco().getByRole('region', { name: 'Janelas alinhadas' }).getAttribute('data-estado'),
+        ).toBe('conferido'),
+      )
+      // O de lado pede a vista dele: o palco mostra a vista de lado e aí dá para marcar.
+      expect(
+        cartao('Torre cobre a outra').queryByRole('button', { name: c.criterios.passou }),
+      ).toBeNull()
+      fireEvent.click(
+        cartao('Torre cobre a outra').getByRole('button', { name: c.criterios.abrir.lado }),
+      )
+      await waitFor(() => expect(f.probe.ports[0]!.views.at(-1)).toBe('right'))
+      fireEvent.click(
+        cartao('Torre cobre a outra').getByRole('button', { name: c.criterios.naoPassou }),
+      )
+      await waitFor(() => expect(doc(f.editor).arquiteto?.criterios?.[1]?.estado).toBe('naoPassou'))
+      // O modelo muda depois: o conferido vira "Mudou depois".
+      const subir = identityMatrix()
+      subir[13] = 2
+      act(() =>
+        f.editor
+          .getState()
+          .commit(transformSceneNodes(doc(f.editor), [idOf(f.editor, 'porta')], subir)),
+      )
+      await waitFor(() =>
+        expect(
+          bloco().getByRole('region', { name: 'Janelas alinhadas' }).getAttribute('data-estado'),
+        ).toBe('mudou'),
+      )
+      expect(
+        bloco().getByRole('region', { name: 'Torre cobre a outra' }).getAttribute('data-estado'),
+      ).toBe('naoPassou')
+    } finally {
+      f.close()
+    }
+  })
+
+  test('poses: começar, girar a pose, mais uma, cada ação um desfazer', async () => {
+    const f = mount()
+    try {
+      await waitFor(() => expect(f.probe.ports.length).toBe(1))
+      escolher(f, 'porta')
+      tarefa(c.tarefas.animar)
+      const bloco = () => within(screen.getByRole('region', { name: c.poses.rotulo }))
+      fireEvent.click(bloco().getByRole('button', { name: c.poses.criar }))
+      const porta = idOf(f.editor, 'porta')
+      expect(arquitetoPoses(doc(f.editor), porta)?.poses.map((p) => p.giro)).toEqual([0, 90])
+      expect(dica()).toBe(c.poses.say.criadas)
+      // A pose 2 fica escolhida: girar +⅛ muda só ela.
+      fireEvent.click(bloco().getByRole('button', { name: c.poses.girarMais }))
+      expect(arquitetoPoses(doc(f.editor), porta)?.poses.map((p) => p.giro)).toEqual([0, 135])
+      fireEvent.click(bloco().getByRole('button', { name: c.poses.mais }))
+      expect(arquitetoPoses(doc(f.editor), porta)?.poses.length).toBe(3)
+      fireEvent.click(bloco().getByRole('button', { name: c.poses.subir }))
+      expect(arquitetoPoses(doc(f.editor), porta)?.poses[2]?.altura).toBe(0.5)
+      fireEvent.click(bloco().getByRole('button', { name: c.poses.seg(3) }))
+      expect(arquitetoPoses(doc(f.editor), porta)?.segundos).toBe(3)
+      fireEvent.click(bloco().getByRole('button', { name: c.poses.mostrar(1) }))
+      expect(dica()).toBe(c.poses.say.passo(1))
+      // Um clipe só para as poses da porta.
+      expect(doc(f.editor).animations?.length).toBe(1)
+      expect(undoCount(f.editor)).toBe(5)
+    } finally {
+      f.close()
+    }
+  })
+
+  test('ferramentas novas: a carta da novidade, pivô livre, Puxar e Unir num desfazer cada', async () => {
+    const f = mount()
+    try {
+      await waitFor(() => expect(f.probe.ports.length).toBe(1))
+      escolher(f, 'porta')
+      const bloco = () => within(screen.getByRole('region', { name: c.ferramentas.rotulo }))
+      fireEvent.click(bloco().getByRole('button', { name: /Pivô/ }))
+      expect(bloco().getByRole('region', { name: c.ferramentas.info.pivo.titulo })).toBeTruthy()
+      fireEvent.click(bloco().getByRole('button', { name: c.ferramentas.usar }))
+      expect(bloco().queryByRole('region', { name: c.ferramentas.info.pivo.titulo })).toBeNull()
+      const porta = idOf(f.editor, 'porta')
+      const pivo = () => {
+        const node = doc(f.editor).nodes.find((n) => n.id === porta)!
+        return node.kind === 'mesh' ? (node.pivot ?? [0, 0, 0]) : null
+      }
+      const x0 = pivo()![0]
+      fireEvent.click(bloco().getByRole('button', { name: c.ferramentas.pivoEixo('X', 1) }))
+      expect(pivo()![0]).toBeCloseTo(x0 + 1, 6)
+      expect(dica()).toBe(c.ferramentas.say.pivo)
+      // Puxar em cima: meio bloco a mais de altura.
+      fireEvent.click(bloco().getByRole('button', { name: /Puxar/ }))
+      fireEvent.click(bloco().getByRole('button', { name: c.ferramentas.usar }))
+      const alto = caixa(f.editor, 'porta').max[1]
+      fireEvent.click(bloco().getByRole('button', { name: c.ferramentas.puxar }))
+      expect(caixa(f.editor, 'porta').max[1]).toBeCloseTo(alto + 1, 6)
+      expect(dica()).toBe(c.ferramentas.say.puxou('cima'))
+      // Unir: duas peças escolhidas com Shift viram uma.
+      fireEvent.click(bloco().getByRole('button', { name: /Unir/ }))
+      fireEvent.click(bloco().getByRole('button', { name: c.ferramentas.usar }))
+      fireEvent.click(bloco().getByRole('button', { name: c.ferramentas.unir }))
+      expect(dica()).toBe(c.ferramentas.say.unirDuas)
+      act(() => f.probe.ports[0]!.callbacks.select(idOf(f.editor, 'torre direita'), true))
+      const pecas = doc(f.editor).nodes.length
+      fireEvent.click(bloco().getByRole('button', { name: c.ferramentas.unir }))
+      expect(doc(f.editor).nodes.length).toBe(pecas - 1)
+      expect(dica()).toBe(c.ferramentas.say.unidas(2))
+      expect(undoCount(f.editor)).toBe(3)
+    } finally {
+      f.close()
+    }
+  })
+
+  test('escala pela finalidade: a porta de 1 bloco não deixa a Guardiã passar', async () => {
+    const f = mount()
+    try {
+      await waitFor(() => expect(f.probe.ports.length).toBe(1))
+      escolher(f, 'porta')
+      const bloco = () => within(screen.getByRole('region', { name: c.escala.rotulo }))
+      expect(bloco().getByText(c.escala.porta.naoPassa('1'))).toBeTruthy()
+      expect(bloco().getByText(c.escala.medida.porta('1 bloco', '1 bloco', '1 : 1'))).toBeTruthy()
+      fireEvent.click(bloco().getByRole('button', { name: c.escala.nomes.mesa }))
+      expect(bloco().getByText(c.escala.mesa.boa)).toBeTruthy()
+      // Só de tela: nada entra no documento.
+      expect(f.editor.getState().canUndo).toBe(false)
+    } finally {
+      f.close()
+    }
+  })
+
+  test('relações: Shift + toque em duas peças abre a nova relação com elas; o segundo toque troca a segunda', async () => {
+    const f = mount()
+    try {
+      await waitFor(() => expect(f.probe.ports.length).toBe(1))
+      tarefa(c.tarefas.relacoes)
+      escolher(f, 'torre esquerda')
+      act(() => f.probe.ports[0]!.callbacks.select(idOf(f.editor, 'porta'), true))
+      const form = () => within(screen.getByRole('form', { name: c.relacoes.novaRotulo }))
+      expect((form().getByLabelText(c.relacoes.primeira) as HTMLSelectElement).value).toBe(
+        idOf(f.editor, 'torre esquerda'),
+      )
+      expect((form().getByLabelText(c.relacoes.segunda) as HTMLSelectElement).value).toBe(
+        idOf(f.editor, 'porta'),
+      )
+      expect(dica()).toBe(c.relacoesShift.say.duas)
+      escolher(f, 'torre direita')
+      expect((form().getByLabelText(c.relacoes.segunda) as HTMLSelectElement).value).toBe(
+        idOf(f.editor, 'torre direita'),
+      )
+      expect(dica()).toBe(c.relacoesShift.say.segunda)
+    } finally {
+      f.close()
+    }
+  })
+})
+
 describe('Molda do Arquiteto no bloco de aula', () => {
   test('"Pronto!" envia o bloco e mostra a festa', async () => {
     let envios = 0
@@ -415,6 +715,20 @@ describe('Molda do Arquiteto no bloco de aula', () => {
       expect(screen.queryByRole('button', { name: c.mover.eixo('X', 'mundo', 1) })).toBeNull()
       // Os números continuam: o referencial é para ler.
       expect(numeros()).toEqual(['−1', '0', '0', '0°'])
+    } finally {
+      f.close()
+    }
+  })
+
+  test('ferramentas novas na aula: Pivô sem `model.pivot`, Puxar e Malha sem `model.components` somem', async () => {
+    const f = mount({ aula: async () => true, allow: ['model.pieces', 'model.pivot'] })
+    try {
+      await waitFor(() => expect(f.probe.ports.length).toBe(1))
+      escolher(f, 'porta')
+      const bloco = within(screen.getByRole('region', { name: c.ferramentas.rotulo }))
+      expect(
+        bloco.getAllByRole('button').map((b) => b.textContent?.replace(c.ferramentas.nova, '')),
+      ).toEqual(['Pivô', 'Unir'])
     } finally {
       f.close()
     }

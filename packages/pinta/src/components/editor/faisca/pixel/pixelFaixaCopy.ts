@@ -10,6 +10,7 @@
  * criança (nome de camada, de cor, de estado, decisão) nunca entra numa frase daqui.
  */
 import type { PintaPixelToolNameId } from '@sistemazero/core/creator-tools/tool-names'
+import type { ContextoDoPixel } from './contasDoArquiteto'
 
 export const PIXEL_FAIXA_COPY = {
   ferramentas: 'Ferramentas',
@@ -73,7 +74,14 @@ export const PIXEL_FAIXA_COPY = {
   falaCamada: 'Agora você pinta nesta camada.',
   // Escolher (Construtor em diante) e os giros (Inventor em diante).
   escolherDica: 'Escolha um pedaço e use a barra em cima dele para copiar, espelhar ou tirar.',
+  girosDica:
+    'Com um pedaço escolhido, girar e espelhar mudam só o pedaço. Sem pedaço, o quadro todo.',
   giros: 'Girar e espelhar o quadro',
+  girosPedaco: 'Girar e espelhar o pedaço',
+  falaGirouPedaco: 'O pedaço girou um quarto de volta. Arraste para ajeitar o lugar.',
+  falaEspelhouPedaco: 'O pedaço espelhou.',
+  pedacoTravado: 'Destranque a camada para girar ou espelhar o pedaço.',
+  pedacoNaoCabe: 'Girado, este pedaço não cabe no quadro. Escolha um pedaço menor.',
   espelharLado: 'Espelhar de lado',
   espelharCima: 'Espelhar de cima para baixo',
   girar: 'Girar',
@@ -84,6 +92,8 @@ export const PIXEL_FAIXA_COPY = {
   plano: 'Plano',
   conferir: 'Conferir no jogo',
   contextos: 'Contextos',
+  comparar: 'Comparar',
+  arquivo: 'Arquivo',
   decisoes: 'Decisões',
   apoios: 'Apoios',
   fechar: 'Fechar',
@@ -110,25 +120,26 @@ export const PIXEL_FAIXA_COPY = {
   contexto: {
     dia: 'Dia',
     noite: 'Noite',
-    icone: 'Ícone',
+    icone: 'Ícone 32',
     semcor: 'Sem cor',
     deuteranopia: 'Deuteranopia',
     protanopia: 'Protanopia',
     tritanopia: 'Tritanopia',
     silhueta: 'Silhueta',
     longe: 'De longe',
-  },
+  } satisfies Record<ContextoDoPixel, string>,
   contextoComo: {
     dia: 'O desenho no céu do dia.',
     noite: 'O desenho no céu da noite.',
-    icone: 'O desenho bem pequeno.',
+    icone: 'O desenho do tamanho de um ícone de 32 pontos.',
     semcor: 'Só a claridade de cada cor, sem a cor.',
     deuteranopia: 'Como alguém com deuteranopia pode ver as cores.',
     protanopia: 'Como alguém com protanopia pode ver as cores.',
     tritanopia: 'Como alguém com tritanopia pode ver as cores.',
     silhueta: 'Só a forma: dá para saber o que é?',
-    longe: 'O desenho visto de longe.',
-  },
+    longe: 'O desenho visto de longe, desfocado.',
+  } satisfies Record<ContextoDoPixel, string>,
+  leituraDoContexto: 'O que o contexto mostra',
   contrasteNoContexto: (valor: string, ok: boolean) =>
     ok
       ? `A cor principal tem contraste de ${valor} com o fundo: aparece bem.`
@@ -160,6 +171,30 @@ export const PIXEL_FAIXA_COPY = {
   decisoesVazio: 'Ainda não tem decisão escrita.',
   decisoesCheias: 'O diário de decisões está cheio.',
   falaDecisao: 'Decisão guardada.',
+  // Critérios (Arquiteto, no painel Contextos).
+  // As falas abaixo vão ao balão e ao Ouvir (a voz do Zappy): nunca levam o nome do critério.
+  falaCriterioPassou: 'Conferido, com a evidência anotada.',
+  falaCriterioNaoPassou: 'Não passou. Isso é informação: vale uma decisão nova.',
+  falaVoto: 'Voto guardado. Julgue os outros critérios também.',
+  falaBaixado: 'O arquivo foi para Downloads. Ele abre de novo no Pinta.',
+  falaImagem: (dimensao: string) => `A imagem do quadro foi para Downloads: ${dimensao}.`,
+  criteriosIntro:
+    'Escreva o que precisa valer e o contexto que responde. Para conferir, escolha esse contexto aqui em cima.',
+  contextoDoCriterio: (nome: string) => `Contexto: ${nome}`,
+  // Comparar (Arquiteto).
+  compararIntro:
+    'A é o desenho guardado quando você fez a alternativa. B é o desenho de agora: mude o que quiser nele.',
+  alternativaNesteAparelho: 'A alternativa A fica guardada neste aparelho.',
+  alternativaNoutroAparelho:
+    'A alternativa A ficou em outro aparelho. Dá para votar, mas só ficar com a B aqui.',
+  votosDe: (criterio: string) => `Qual vale mais em: ${criterio}`,
+  placarTroca: 'Escolher a A troca o desenho pelo guardado. Desfazer (Ctrl+Z) volta.',
+  ficouFala: (letra: string) =>
+    `A ${letra} virou o desenho, e a decisão foi para o diário. Desfazer (Ctrl+Z) volta.`,
+  // Arquivo (Arquiteto).
+  arquivoIntro: 'Baixe a imagem do quadro de agora ou o arquivo para abrir no Pinta de novo.',
+  // Usar no jogo (Arquiteto).
+  usarNota: 'Com as três conferências feitas, o desenho vai para o jogo no Estúdio.',
   // Festa do "Pronto!" na aula (o bloco foi enviado).
   festaAula: 'Enviado! A equipe vai ver o seu desenho.',
 } as const
