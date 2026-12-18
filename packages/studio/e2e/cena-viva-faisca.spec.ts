@@ -5,6 +5,7 @@ import {
   CENA_VIVA_FAISCA_HINT,
   CENA_VIVA_HOLD_HINT,
 } from '../src/official-extensions/cena-viva/stageHint'
+import { buildInputBridgeRuntime } from '../src/preview/inputBridge'
 
 function runtimeFaisca() {
   return execFileSync(
@@ -170,4 +171,42 @@ test.describe('primeiro toque na bancada', () => {
     await expect(ghost).toBeHidden()
     await checkPose()
   })
+})
+
+test('Rodar respeita o mudo antes do primeiro toque e depois de tocar som e nota', async ({
+  page,
+}) => {
+  await page.addScriptTag({
+    content: `
+    ${buildInputBridgeRuntime()}
+    window.fontes = 0
+    const start = OscillatorNode.prototype.start
+    OscillatorNode.prototype.start = function (...args) {
+      window.fontes++
+      return start.apply(this, args)
+    }
+    ${CENA_VIVA_HOLD_HINT}
+    ${CENA_VIVA_FAISCA_HINT}
+    ${runtimeFaisca()}
+    SZCenaViva.cena({
+      palco:"2d", inicio:"pronta:lagoa",
+      elenco:[{quem:"pronta:sapo",coluna:1,linha:2}],
+      roteiros:[{quando:"comecar",quem:"pronta:sapo",com:[],fazer:function(eu){
+        eu.som("sino"); eu.nota("do"); eu.andar("direita", 1)
+      }}]
+    });`,
+  })
+  const run = async (muted: boolean) => {
+    await page.evaluate((muted) => window.postMessage({ type: 'sz:audio', muted }, '*'), muted)
+    await page.waitForFunction(`window.__szAudioMuted === ${muted}`)
+    await page.getByRole('button', { name: 'Rodar' }).click()
+    await page.waitForFunction('SZCenaViva.estado().personagens[0].coluna === 1')
+    await page.waitForFunction('SZCenaViva.estado().personagens[0].coluna === 2')
+    return page.evaluate<number>('window.fontes')
+  }
+  expect(await run(true)).toBe(0)
+  const heard = await run(false)
+  expect(heard).toBeGreaterThan(1)
+  expect(await run(true)).toBe(heard)
+  expect(await run(false)).toBe(2 * heard)
 })

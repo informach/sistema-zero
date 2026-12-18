@@ -296,6 +296,8 @@ function buildPreviewControlsRuntime(parentOrigin?: string, projectId?: string):
     var d = e.data;
     if (!d || d.type !== 'sz:audio') return;
     _muted = !!d.muted;
+    // A Cena Viva consulta o estado antes de criar ou retomar o contexto no toque.
+    window.__szAudioMuted = _muted;
     _audioInstances = _audioInstances.filter(function (ctx) {
       if (ctx.state !== 'closed') return true;
       _audioSuspendedByHost.delete(ctx);

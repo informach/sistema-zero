@@ -44,4 +44,5 @@ export const cenaAudio = composeGameTwoDAudioRuntime(
         _fxSeq('triangle', [[1300, 0.16, 0.19]], 0.2);
         return;
 `,
+  { respectHostMute: true },
 )
