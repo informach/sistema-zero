@@ -35,3 +35,17 @@ As seleções abaixo somaram 1.082 testes aprovados, sem contar as repetições 
 ## Limites da verificação
 
 A ligação entre playgrounds foi instrumentada localmente. Não houve teste de persistência remota com contas reais, publicação, passagem autenticada do Pensa ao Estúdio ou reprodução espontânea da exceção de permissão no Firefox. Os testes de interface cobrem os fluxos acima. Voz do serviço, hardware de tablet, leitores de tela e as combinações de cada bloco, ferramenta e aula ainda precisam de validação específica.
+
+## Segunda rodada de validação em blocos de aula
+
+Em navegador Chromium com toque e área de 1024 × 768, montei os componentes de aula dos pacotes no ambiente local. Um receptor de teste capturou o que o editor entrega ao portal. A confirmação do receptor não comprova o envio ao professor.
+
+| Atividade | Verificação |
+| --- | --- |
+| O sapo na lagoa | No Pensa, escolhi Montar uma história no quadro vazio. Coloquei sapo, lagoa, Pular, Ficar feliz e Ganhar estrela. Recebi os cinco grupos e os cinco itens. Recarreguei a página e abri a história de quatro páginas. |
+| Minha nave | No Molda, acrescentei um cone, subi, girei, virei, pintei de roxo, movi e dupliquei. Pronto entregou um documento. A nave voltou com 364 triângulos depois de recarregar, ante os 300 iniciais. |
+| Minha lua | No Pinta, preenchi o céu de azul, desenhei a lua e as estrelas e toquei em Pronto. A captura trouxe o documento, a raiz e os recursos. |
+
+Os testes automatizados também cobrem a reabertura da história no mesmo bloco, a saída da galeria do Pinta de uma imagem antes armazenada em memória e a prévia da Cena Viva quando a criança usou um desenho em Quem. A ponte do Pensa transmite os identificadores de figuras e ações. Um desenho do Pinta pode ser trazido pelo botão de adicionar no palco 2D. O texto livre da criança continua com a voz local.
+
+Na homologação, conferir separadamente a vaga do perfil, a versão publicada, os rascunhos da conta, as permissões e os envios efetivos. O resultado de cada teste precisa distinguir o navegador local do portal autenticado.

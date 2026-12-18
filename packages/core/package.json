@@ -114,6 +114,7 @@
     "./pensa": "./src/pensa/index.ts",
     "./pensa/faisca": "./src/pensa/faisca.ts",
     "./cena-art": "./src/cena-art/index.ts",
+    "./cena-art/defaults": "./src/cena-art/defaults.ts",
     "./cena-art/icons": "./src/cena-art/icons.ts",
     "./live": "./src/live/index.ts",
     ".": "./src/index.ts",

@@ -20,11 +20,11 @@ import { navigatePensaMission, pensaMissionPath } from '../../lib/pensa-next-mis
 import { createPensaPintaDrawings } from '../../lib/pensa-pinta-drawings'
 import { notePensaRestoreFromView, sendPensaWithSourcePause } from '../../lib/pensa-restore-pending'
 import { NaoAbriuDaFaixa } from '../estados/estados-da-faixa'
-import { ZappyOuvirButton } from '../zappy-ouvir-button'
 import { EMBEDDED_APP_FRAME, EmbeddedAppLoadingBody } from './embedded-app-loading'
 import { useFocusMode } from './focus-mode'
 import { useCreatorPresentationState } from './use-creator-presentation-state'
 import { useHostChrome } from './use-host-chrome'
+import { renderZappyPlatformListen } from './zappy-platform-listen'
 
 type PensaModule = typeof import('@sistemazero/pensa')
 
@@ -156,9 +156,7 @@ export function PensaClient({
       // O "Ouvir" dos textos da tela da Faísca (perguntas do Zappy, nomes das figuras, a história):
       // a voz do Zappy (ElevenLabs) no texto da plataforma; o que a criança escreveu chega com
       // `textoLivre` e fica na voz do aparelho (nunca vira áudio público, proteção do menor).
-      renderPlatformListen: ({ textos, rotulo, textoLivre }) => (
-        <ZappyOuvirButton textos={textos} rotulo={rotulo} textoLivre={textoLivre ?? false} />
-      ),
+      renderPlatformListen: renderZappyPlatformListen,
       renderVoiceInput:
         voiceEnabled && viewerId
           ? (input) => (

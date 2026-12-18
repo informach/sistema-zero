@@ -122,7 +122,7 @@ export function FaiscaBoard({
   adapter: PensaHostAdapter
   onDraftChange(editing: boolean): void
   /** "Voltar para Minhas ideias". */
-  onBack(): void
+  onBack?: () => void
   backDisabled?: boolean
   /** "Abrir o quadro livre", para um adulto: o mesmo documento no quadro de sempre. */
   onOpenFree(): void
@@ -260,7 +260,11 @@ export function FaiscaBoard({
     >
       <FaiscaHeader
         title={doc.title || 'Minha ideia'}
-        back={{ label: 'Voltar para Minhas ideias', onClick: onBack, disabled: backDisabled }}
+        {...(onBack
+          ? {
+              back: { label: 'Voltar para Minhas ideias', onClick: onBack, disabled: backDisabled },
+            }
+          : {})}
         actions={
           <>
             <span role="status" className={`pz-fx-saved${saving ? ' is-saving' : ''}`}>
