@@ -62,7 +62,7 @@ export function useHostChrome({
   syncing?: boolean
   resolveBack?: (pathname: string) => BackDestination
   /** O "Me ajuda" da barra (só a tela da Faísca pede). Passe um objeto estável ou `null`. */
-  askHelp?: { href: string; label: string } | null
+  askHelp?: { href: string; label: string; onNavigate?: () => void } | null
   /** O "Pedir orientação à equipe" do Visionário no Pinta. Objeto estável ou `null`. */
   askGuidance?: { href: string; label: string } | null
   /** A moldura do Família (só a página adulta manda). Objeto estável da página ou `null`. */
@@ -101,12 +101,13 @@ export function useHostChrome({
   )
   const helpHref = askHelp?.href ?? null
   const helpLabel = askHelp?.label ?? null
+  const onHelp = askHelp?.onNavigate
   const help = useMemo<HostChromeHelp | null>(
     () =>
       helpHref && helpLabel
-        ? { label: helpLabel, href: helpHref, onNavigate: () => router.push(helpHref) }
+        ? { label: helpLabel, href: helpHref, onNavigate: onHelp ?? (() => router.push(helpHref)) }
         : null,
-    [helpHref, helpLabel, router],
+    [helpHref, helpLabel, onHelp, router],
   )
   const guidanceHref = askGuidance?.href ?? null
   const guidanceLabel = askGuidance?.label ?? null

@@ -34,7 +34,8 @@ import {
 import { createCloudMirroredPintaPersistence } from '../../lib/pinta-cloud-persistence'
 import { NaoAbriuDaFaixa } from '../estados/estados-da-faixa'
 import { EMBEDDED_APP_FRAME, EmbeddedAppLoadingBody } from './embedded-app-loading'
-import { quietGuardianInbox, useFaiscaToolHost } from './faisca-tool-host'
+import { useFaiscaEditorHost } from './faisca-editor-help'
+import { quietGuardianInbox } from './faisca-tool-host'
 import { useFocusMode } from './focus-mode'
 import { inventorVoiceInput } from './inventor-host'
 import { type MoldaGuidePersistence, MoldaMissionGuide } from './molda-mission-guide'
@@ -151,7 +152,7 @@ export function MoldaClient({
   const { setWorkspaceActive } = useFocusMode()
   // A tela da Faísca: o "Me ajuda" na barra e, com a oficina aberta, sem o menu do Kids.
   const [workspaceOpen, setWorkspaceOpen] = useState(false)
-  const { askHelp } = useFaiscaToolHost(presentation?.band, workspaceOpen)
+  const { askHelp, helpDialog } = useFaiscaEditorHost('molda', presentation?.band, workspaceOpen)
   // Os arquivos que o responsável mandou pela aba "Criações" do Família: a galeria importa como
   // dona e confirma. Só a criança na própria sessão (o BFF recusa o resto).
   const guardianInbox = useMemo(
@@ -471,6 +472,7 @@ export function MoldaClient({
     // comunidade, e idêntica à da espera anterior — é o que faz a troca ser
     // invisível em vez de um piscar.
     <div className={EMBEDDED_APP_FRAME}>
+      {helpDialog}
       {loadError ? (
         <NaoAbriuDaFaixa
           ferramenta="molda"

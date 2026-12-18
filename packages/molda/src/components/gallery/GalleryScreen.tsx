@@ -582,7 +582,7 @@ export function GalleryScreen({ onOpen }: { onOpen: (id: string) => void }): JSX
                             type="button"
                             className="sz-tool-band-start sz-tool-band-start--faisca sz-tool-band-start--branco"
                             onClick={adapter.onOpenStudio}
-                            title={COPY.gallery.studioHint}
+                            title={COPY.gallery.faiscaStudioHint}
                           >
                             <ExternalLink aria-hidden="true" />
                             {COPY.gallery.openStudio}

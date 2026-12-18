@@ -445,6 +445,9 @@ autorizações (`upstreamError`: 404 "Estas autorizações não estão disponív
   `faisca` e `explorador` (comparação explícita da faixa; a galeria segue com o menu).
   `quietGuardianInbox` é a caixa dos arquivos do responsável (aba "Criações" do Família), para
   todas as faixas.
+- `useFaiscaEditorHost` conserva o endereço geral e abre as dicas da própria ferramenta sobre o
+  editor livre do Faísca pelo `onNavigate`. A central do adulto abre em outra aba. Assim o pedido
+  de ajuda preserva seleção, histórico e criação. As outras faixas seguem com a navegação habitual.
 - As telas em si moram no `pinta` e no `molda` (seções "Faísca" e "Explorador" dos CLAUDE.md de lá).
 - Construtor (17/12/2026): o `useFaiscaToolHost` liga a tela cheia e o "Como fazer" só com
   `CONSTRUTOR_FORMATO.grava` (`@sistemazero/core/creations/named-versions`, o passo B do rollout do

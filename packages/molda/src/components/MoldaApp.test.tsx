@@ -833,6 +833,8 @@ describe('galeria: a tela inicial por faixa', () => {
     expect(intro !== null).toBe(true)
     const abrirCenarios = screen.getByRole('button', { name: COPY.gallery.openCenarios })
     const abrirEstudio = screen.getByRole('button', { name: COPY.gallery.openStudio })
+    expect(abrirEstudio.title).toContain('Cena Viva 3D')
+    expect(abrirEstudio.title).toContain('+ de Personagens')
     for (const botao of [abrirCenarios, abrirEstudio]) {
       expect(botao.className).toContain('sz-tool-band-start--branco')
       expect(intro?.contains(botao)).toBe(true)

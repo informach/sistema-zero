@@ -1485,6 +1485,7 @@ export const COPY = {
     openStudio: 'Abrir o Estúdio',
     openCenarios: 'Cenários',
     cenariosHint: 'Monte mundos e cenários 3D com os seus modelos.',
+    faiscaStudioHint: 'Na Cena Viva 3D, toque no + de Personagens e escolha Molda.',
     studioHint: 'No Estúdio, abra o menu ⋯ → Materiais → Modelos 3D e use "Trazer do Molda".',
     cardMenu: (name: string) => `Mais opções de ${name}`,
     updated: 'Mexido',

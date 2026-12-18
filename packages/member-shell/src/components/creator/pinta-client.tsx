@@ -35,7 +35,8 @@ import { pintaRecoveryHelpFor } from '../../lib/pinta-recovery-help'
 import { PINTA_WORKSHOP_CAPABILITIES } from '../../lib/pinta-workshop-capabilities'
 import { NaoAbriuDaFaixa } from '../estados/estados-da-faixa'
 import { EMBEDDED_APP_FRAME, EmbeddedAppLoadingBody } from './embedded-app-loading'
-import { quietGuardianInbox, useFaiscaToolHost } from './faisca-tool-host'
+import { useFaiscaEditorHost } from './faisca-editor-help'
+import { quietGuardianInbox } from './faisca-tool-host'
 import { useFocusMode } from './focus-mode'
 import { inventorVoiceInput } from './inventor-host'
 import { PensaMissionBlocked } from './pensa-mission-blocked'
@@ -202,7 +203,11 @@ export function PintaClient({
   const { setWorkspaceActive } = useFocusMode()
   // A tela da Faísca: o "Me ajuda" na barra e, com o editor aberto, sem o menu do Kids.
   const [workspaceOpen, setWorkspaceOpen] = useState(false)
-  const { askHelp, askGuidance } = useFaiscaToolHost(presentation?.band, workspaceOpen)
+  const { askHelp, askGuidance, helpDialog } = useFaiscaEditorHost(
+    'pinta',
+    presentation?.band,
+    workspaceOpen,
+  )
   const onWorkspaceChange = useCallback(
     (active: boolean) => {
       setWorkspaceActive(active)
@@ -501,6 +506,7 @@ export function PintaClient({
     // comunidade, e idêntica à da espera anterior — é o que faz a troca ser
     // invisível em vez de um piscar.
     <div className={EMBEDDED_APP_FRAME}>
+      {helpDialog}
       {handoffStatus === 'error' ? (
         <div className="grid flex-1 place-items-center p-6 text-center">
           <div className="flex max-w-sm flex-col items-center gap-3">

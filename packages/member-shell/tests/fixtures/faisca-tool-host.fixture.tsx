@@ -176,3 +176,50 @@ test('o "Me ajuda" existe na Faísca e no Explorador e leva à ajuda do Kids', (
   expect(realizador.vistos.at(-1)?.askHelp).toBeNull()
   realizador.desmontar()
 })
+
+test('a ajuda da Faísca fica sobre a criação e fecha sem tirar o editor', async () => {
+  const { useFaiscaEditorHost } = await import('../../src/components/creator/faisca-editor-help')
+  function Oficina({ tool, band }: { tool: 'pinta' | 'molda'; band: AgeBand }) {
+    const { askHelp, helpDialog } = useFaiscaEditorHost(tool, band, true)
+    const open = askHelp && 'onNavigate' in askHelp ? askHelp.onNavigate : null
+    return (
+      <>
+        <button
+          type="button"
+          disabled={typeof open !== 'function'}
+          onClick={() => {
+            if (typeof open === 'function') open()
+          }}
+        >
+          {askHelp?.label}
+        </button>
+        {helpDialog}
+      </>
+    )
+  }
+  const container = document.createElement('div')
+  document.body.append(container)
+  const root = createRoot(container)
+  const dialog = () => container.querySelector('[role="dialog"]')
+  try {
+    for (const tool of ['pinta', 'molda'] as const) {
+      act(() => root.render(<Oficina tool={tool} band="faisca" />))
+      const button = container.querySelector('button')
+      act(() => button?.click())
+      expect(dialog()?.textContent).toContain(tool === 'pinta' ? 'Levar' : 'Subir')
+      expect(dialog()?.querySelector('a')?.getAttribute('href')).toBe('/como-fazer')
+      expect(dialog()?.querySelector('a')?.target).toBe('_blank')
+      const back = Array.from(container.querySelectorAll('button')).find((b) =>
+        b.textContent?.startsWith('Voltar'),
+      )
+      act(() => back?.click())
+      expect(dialog() === null).toBe(true)
+      expect(container.querySelector('button') === button).toBe(true)
+    }
+    act(() => root.render(<Oficina tool="molda" band="explorador" />))
+    expect(container.querySelector('button')?.disabled).toBe(true)
+  } finally {
+    act(() => root.unmount())
+    container.remove()
+  }
+})
