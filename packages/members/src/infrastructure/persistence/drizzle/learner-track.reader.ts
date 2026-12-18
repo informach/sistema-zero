@@ -9,7 +9,7 @@ import type {
   OpenableTrackItem,
   PublishedBandTrack,
 } from '../../../domain/band-tracks/band-tracks'
-import { ACTIVITY_REVISION_ACTIVE } from './activity-catalogue.reader'
+import { ACTIVITY_REVISION_ACTIVE, LIBRARY_COMPOSITION } from './activity-catalogue.reader'
 import type { Database } from './db'
 import { activityAttempts } from './schema'
 
@@ -218,7 +218,7 @@ export class DrizzleLearnerTrackReader implements LearnerTrackReader {
       join members.activities a on a.library_id = l.id
       join members.activity_revisions r on r.id = a.current_revision_id
       left join members.activity_revision_withdrawals w on w.revision_id = r.id
-      where i.track_id in (${ids}) and i.kind = 'library'
+      where i.track_id in (${ids}) and i.kind = 'library' and ${LIBRARY_COMPOSITION}
         and ${activityOpenable(viewer)}
         and (t.age_band is null or r.content -> 'record' ->> 'ageBand' = t.age_band)
       order by i.track_id, i.position, a.created_at, a.id`)
