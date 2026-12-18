@@ -19,6 +19,8 @@ export const CENA_DEFAULT_SCENE = `pronta:${CENA_DEFAULT_SCENE_ID}` as const
  * Arquipélago na mesa 3D). O gato continua entre os personagens prontos.
  */
 export const CENA_STARTER_ACTOR = 'zappy'
+/** Identificadores reservados às cópias do quadro do Pensa nos projetos novos. */
+export const CENA_PENSA_DRAWINGS = { quem: 'meu-desenho', onde: 'meu-cenario' } as const
 /** O personagem pronto de reserva: a ideia do Pensa sem um "Quem" que o palco conheça. */
 export const CENA_READY_FALLBACK_ACTOR = `pronta:${CENA_FALLBACK_ACTOR_ID}` as const
 /** A casa onde ele começa: a primeira das casas livres do palco (`stage.ts`, `DEFAULT_CELLS`). */

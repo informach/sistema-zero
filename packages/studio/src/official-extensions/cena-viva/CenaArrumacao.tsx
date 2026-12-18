@@ -1,4 +1,14 @@
-import { type JSX, lazy, Suspense, useCallback, useEffect, useMemo, useRef, useState } from 'react'
+import {
+  type JSX,
+  lazy,
+  Suspense,
+  useCallback,
+  useEffect,
+  useLayoutEffect,
+  useMemo,
+  useRef,
+  useState,
+} from 'react'
 import { cn } from '#ui'
 import { speak, speechAvailable } from '../../core/deviceSpeech'
 import { javaScriptProject } from '../../core/editableProject'
@@ -174,6 +184,12 @@ export function CenaArrumacao(): JSX.Element | null {
       setWaitingScene({ ...waitingScene, opened: true })
     else if (!showAssets && waitingScene.opened) setWaitingScene(null)
   }, [waitingScene, projectId, sceneValues, showAssets, ui])
+  // O cenário importado ou recuperado pode criar outra linha depois do toque.
+  useLayoutEffect(() => {
+    if (sceneSelected && card.current?.dataset.szCenaEscolhido === stage?.inicio) {
+      reveal?.(card.current)
+    }
+  }, [sceneSelected, stage?.inicio, reveal])
   if (!projectId || !stage) return null
   const readOnly = execution.editingAccess === 'observer'
   const table = stage.palco === '3d'

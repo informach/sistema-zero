@@ -224,6 +224,24 @@ test.describe('primeiro toque na bancada', () => {
     await expect(panel.getByRole('group', { name: 'Quem vai entrar' })).toBeInViewport()
   })
 
+  test('o cenário do plano e outro fundo do Pinta cabem com o + e o cartão no tablet', async ({
+    page,
+  }) => {
+    await page.addStyleTag({
+      content: '.sz-cena-arrumacao-slot { flex: none; height: 168px; width: 560px; }',
+    })
+    const panel = page.locator('.sz-cena-arrumacao-slot')
+    const scene = panel.locator('.sz-cena-scene').first()
+    // Reproduz a largura de duas miniaturas extras sem depender da biblioteca de outra conta.
+    await scene.evaluate((item) => item.after(item.cloneNode(true), item.cloneNode(true)))
+    await expect(panel.getByRole('button', { name: 'Trazer um cenário' })).toBeInViewport({
+      ratio: 0.98,
+    })
+    await expect(panel.getByRole('button', { name: /^Tirar .* da cena$/ })).toBeInViewport({
+      ratio: 0.98,
+    })
+  })
+
   test('Repetir recebe a primeira ação dentro e a seguinte continua depois da repetição', async ({
     page,
   }) => {

@@ -32,6 +32,16 @@ describe('cenários do projeto nos menus dos blocos', () => {
     image('mapa', { scene: { version: 1 } as never }),
   ]
 
+  it('recupera Onde? do Pensa antigo na lista de cenários sem confundir um personagem de mesmo nome', () => {
+    const legacy = [image('meu-cenario'), image('meu-desenho')]
+    const options = (source: string) =>
+      actorPickerOptions(source, { workspace: null, assets: legacy }).map((option) => option.value)
+    expect(options(CENA_SCENE_SOURCE)).toContain('meu-cenario')
+    expect(options(CENA_ACTOR_SOURCE)).not.toContain('meu-cenario')
+    expect(options(CENA_ACTOR_SOURCE)).toContain('meu-desenho')
+    expect(isCenaSceneAsset(image('meu-cenario', { id: 'importado' }))).toBe(false)
+  })
+
   it('isCenaSceneAsset: o do Pinta Cenários e o fundo; nada de som', () => {
     expect(assets.map(isCenaSceneAsset)).toEqual([false, true, true])
     expect(

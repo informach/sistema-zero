@@ -3459,7 +3459,7 @@
     }
   }
   /* Com o plano do Pensa aberto, a bandeja pode ter só 140px de altura.
-     Mantenha os quatro cenários e o + na mesma linha quando couberem. */
+     Reserve espaço para Personagens e use o restante para os fundos e o +. */
   .sz-cena-arrumacao-slot:has(> .sz-cena-arrumacao--faisca) {
     container-type: size;
   }
@@ -3482,6 +3482,10 @@
     }
     .sz-cena-arrumacao--faisca .sz-cena-row--cenas .sz-cena-row__items {
       display: flex;
+      max-width: calc(100cqw - 10rem);
+    }
+    .sz-cena-arrumacao--faisca .sz-cena-thumb--wide {
+      width: var(--sz-cena-thumb);
     }
     .sz-cena-arrumacao--faisca .sz-cena-card {
       margin-top: 0.25rem;

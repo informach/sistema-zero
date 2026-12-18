@@ -166,7 +166,7 @@ test('a ideia guarda os desenhos de Quem e Onde como imagens e não os substitui
   const saved = await loadProjectById(first.id, getProjectStorageScope(namespace))
   expect(saved?.assets).toMatchObject([
     { kind: 'image', name: 'meu-desenho', dataUrl: image },
-    { kind: 'image', name: 'meu-cenario', dataUrl: image },
+    { kind: 'image', name: 'meu-cenario', background: true, dataUrl: image },
   ])
   expect(saved?.blocksState).toMatchObject({
     szCenaViva: { escolhido: 'meu-desenho', inicio: 'meu-cenario' },

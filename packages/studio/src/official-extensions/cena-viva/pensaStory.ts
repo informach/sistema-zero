@@ -20,7 +20,12 @@ import { CENA_BLOCKS, CENA_EXTENSION_ID } from './catalog'
 import { buildCenaScene } from './codec'
 import type { CenaCommand, CenaScene } from './ir'
 import type { CenaStageData, CenaStageKind, CenaStoredMember } from './stage'
-import { CENA_DEFAULT_SCENE, CENA_READY_FALLBACK_ACTOR, CENA_STARTER_CELL } from './stageGrid'
+import {
+  CENA_DEFAULT_SCENE,
+  CENA_READY_FALLBACK_ACTOR,
+  CENA_STARTER_CELL,
+  CENA_PENSA_DRAWINGS as DRAWINGS,
+} from './stageGrid'
 
 /** As casas dos personagens que aparecem nos passos, à direita do Quem (que fica no começo). */
 const STEP_CELLS = [
@@ -35,15 +40,21 @@ function readyValue(id: string | null, kind: 'character' | 'scene'): string | nu
   return art && art.kind === kind ? art.value : null
 }
 
-const DRAWINGS = { quem: 'meu-desenho', onde: 'meu-cenario' } as const
-
 /** As imagens ficam nos materiais do projeto. Os blocos só guardam os nomes. */
 export function pensaStoryAssets(story: PensaFaiscaStory): ProjectAsset[] {
   const assets: ProjectAsset[] = []
   for (const slot of ['quem', 'onde'] as const) {
     const dataUrl = story.imagens?.[slot]
     const name = DRAWINGS[slot]
-    if (dataUrl) assets.push({ id: name, name, kind: 'image', source: 'upload', dataUrl })
+    if (!dataUrl) continue
+    assets.push({
+      id: name,
+      name,
+      kind: 'image',
+      source: 'upload',
+      dataUrl,
+      ...(slot === 'onde' ? { background: true as const } : {}),
+    })
   }
   return assets
 }

@@ -2,7 +2,7 @@ import type { ProjectAsset } from '../../core/projectAssets'
 import { miniaturasDosModelos } from '../../three/modelThumbnails'
 import { CENA_ZAPPY_POSES, cenaReadyArt, isCenaZappyModel, svgDataUrl } from './art'
 import { MOLDA_PIECE_ICON } from './icons'
-import { CENA_STARTER_ACTOR } from './stageGrid'
+import { CENA_PENSA_DRAWINGS, CENA_STARTER_ACTOR } from './stageGrid'
 
 /**
  * O nome é da PLATAFORMA (uma arte pronta, o Zappy do começo), não um nome que a criança
@@ -18,7 +18,13 @@ export function isCenaPlatformName(value: string): boolean {
  * (`background`: o desenho com o papel fundo no Pinta, ou o que veio pelo + dos Cenários).
  */
 export function isCenaSceneAsset(asset: ProjectAsset): boolean {
-  return asset.kind === 'image' && (!!asset.scene || asset.background === true)
+  if (asset.kind !== 'image') return false
+  if (asset.scene || asset.background) return true
+  // O Onde? dos primeiros projetos da ponte ficou sem background. Só o nome não basta:
+  // um personagem importado pode ter o mesmo nome, mas recebe outro id.
+  return (
+    asset.source === 'upload' && asset.id === CENA_PENSA_DRAWINGS.onde && asset.name === asset.id
+  )
 }
 
 /**
