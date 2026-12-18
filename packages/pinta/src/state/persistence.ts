@@ -53,6 +53,7 @@ import {
   withAssetTransaction,
   withPhysicalAssetUpdate,
 } from './assetAuthorityDb'
+import { prepareCausalBlob } from './causalBlobStorage'
 import type { PintaEditorWriteContext } from './editorStore'
 import { createPintaLessonLocalPort, type PintaLessonLocalPort } from './lessonDocumentPersistence'
 import {
@@ -798,7 +799,9 @@ export function createLocalPintaPersistence<Asset extends PintaWorkshopAsset>(
         ).blob()
         bytes += gzip.size
         if (bytes > MAX_BACKUP_FILE_BYTES) throw new PintaStorageBudgetError(bytes)
-        const hash = await crypto.subtle.digest('SHA-256', await gzip.arrayBuffer())
+        const compressed = await gzip.arrayBuffer()
+        if (typeof indexedDB !== 'undefined') await prepareCausalBlob(storeHandle, gzip, compressed)
+        const hash = await crypto.subtle.digest('SHA-256', compressed)
         const sha256 = Array.from(new Uint8Array(hash), (byte) =>
           byte.toString(16).padStart(2, '0'),
         ).join('')
