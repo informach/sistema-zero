@@ -29,45 +29,236 @@
       "plannedVideo": "Título: Decidir com probabilidade\n\nFala integral e direção visual no roteiro 20-probabilidade-em.roteiro.md, Parte 6."
     },
     {
-      "key": "video-20-conferir",
-      "plannedVideo": "Título: Uma escolha sua\n\nFala integral e direção visual no roteiro 20-probabilidade-em.roteiro.md, Parte 7."
+      "key": "faca-voce",
+      "content": {
+        "kind": "interactive",
+        "title": "Faça você",
+        "instructions": "Agora é a sua vez: faça como no vídeo e depois um caso novo.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "No vídeo: o contrário é nenhuma cara, com chance 1/4. Logo, 1 − 1/4 = 3/4.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Duas moedas. Toque numa face da 1ª moeda para testar as faces da 2ª.",
+                "hints": ["Toque numa face da 1ª moeda: ela testa as duas faces da 2ª."],
+                "config": {
+                  "mechanic": "aula_vis_tabela_casos",
+                  "momento": 1,
+                  "objeto": "moedas",
+                  "plano": ["Todos os casos", "Tirar sem cara", "A chance"],
+                  "tema": "#b5470a",
+                  "previsao": {
+                    "pergunta": "Ao menos uma cara em 2 moedas: a chance passa de 1/2?",
+                    "opcoes": ["Passa", "Não passa"]
+                  },
+                  "fronteira": {
+                    "afirmacao": "A chance de \"A ou B\" é sempre a de A mais a de B.",
+                    "casos": ["2 caras ou 2 coroas", "1ª cara ou 2ª cara", "1ª cara ou 1ª coroa"],
+                    "pergunta": "Quando dá para somar as chances de A e de B?",
+                    "condicoes": [
+                      "Quando as moedas são justas.",
+                      "Quando A e B têm a mesma chance.",
+                      "Quando A e B não podem acontecer juntos."
+                    ]
+                  }
+                },
+                "solution": {
+                  "mechanic": "aula_vis_tabela_casos",
+                  "registro": [
+                    {
+                      "certo": 4,
+                      "erros": [
+                        {
+                          "valor": 3,
+                          "fala": "3 conta 2 caras, 1 cara e 0 cara. Mas cara-coroa e coroa-cara são 2 casas."
+                        },
+                        {
+                          "valor": 2,
+                          "fala": "2 são as moedas. Cada uma tem 2 faces: conte as casas, 2 linhas de 2."
+                        }
+                      ],
+                      "outro": "Conte as casas da tabela: 2 linhas de 2."
+                    },
+                    {
+                      "certo": 3,
+                      "erros": [
+                        {
+                          "valor": 4,
+                          "fala": "4 conta também coroa-coroa, que não tem cara. Tire esse caso."
+                        },
+                        {
+                          "valor": 2,
+                          "fala": "Cara-coroa e coroa-cara são casos diferentes, e os dois têm cara."
+                        },
+                        {
+                          "valor": 1,
+                          "fala": "Ao menos uma cara vale também para as casas com uma cara só."
+                        }
+                      ],
+                      "outro": "Confira: 4 menos o caso sem cara."
+                    }
+                  ],
+                  "realce": [
+                    {
+                      "lacuna": 0,
+                      "valor": 3,
+                      "marca": "contas-todas"
+                    },
+                    {
+                      "lacuna": 0,
+                      "valor": 2,
+                      "marca": "contas-todas"
+                    },
+                    {
+                      "lacuna": 0,
+                      "marca": "contas-todas"
+                    },
+                    {
+                      "lacuna": 1,
+                      "valor": 4,
+                      "marca": "sem-cara"
+                    },
+                    {
+                      "lacuna": 1,
+                      "valor": 2,
+                      "marca": "contas"
+                    },
+                    {
+                      "lacuna": 1,
+                      "valor": 1,
+                      "marca": "contas"
+                    }
+                  ],
+                  "explanation": "Isso! 4 casos com a mesma chance; só coroa-coroa fica sem cara: 3/4.",
+                  "previsao": 0,
+                  "fronteira": {
+                    "caso": 1,
+                    "falasCasos": [
+                      "1/4 + 1/4 = 2/4, e a tabela tem 2 casas assim. Este caso só confirma.",
+                      "1/2 + 1/2 = 1, mas a tabela mostra 3 casas de 4. A afirmação cai!",
+                      "1/2 + 1/2 = 1: uma das duas sempre sai. Também só confirma."
+                    ],
+                    "certa": 2,
+                    "falas": [
+                      "As moedas são justas, e 1/2 + 1/2 = 1 passa de 3/4.",
+                      "1ª cara e 2ª cara têm 1/2 cada, e a soma 1 passa de 3/4.",
+                      "Isso! 4 casos com a mesma chance; só coroa-coroa fica sem cara: 3/4."
+                    ]
+                  }
+                }
+              }
+            },
+            {
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "No vídeo: há 6 pares com soma 7 entre os 36. 6/36 = 1/6.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Agora dois dados. Toque num número do 1º dado: a linha ganha as somas.",
+                "hints": ["Preencha a tabela e procure as casas com soma 7."],
+                "config": {
+                  "mechanic": "aula_vis_tabela_casos",
+                  "momento": 2,
+                  "objeto": "dados",
+                  "soma": 7,
+                  "plano": ["Todos os pares", "Marcar soma 7", "A chance"],
+                  "tema": "#b5470a",
+                  "previsao": {
+                    "pergunta": "Agora 2 dados. A soma 7 e a soma 2 têm a mesma chance?",
+                    "opcoes": ["Mesma chance", "A 7 tem mais", "A 2 tem mais"]
+                  },
+                  "fronteira": {
+                    "afirmacao": "Resultados que dá para listar têm sempre a mesma chance.",
+                    "casos": [
+                      "Os 36 pares da tabela",
+                      "As 6 faces de 1 dado",
+                      "As 11 somas de 2 dados"
+                    ],
+                    "pergunta": "Quando os resultados listados têm a mesma chance?",
+                    "condicoes": [
+                      "Quando cada resultado ocupa uma só casa da tabela.",
+                      "Quando os dados são justos.",
+                      "Quando há menos de 12 resultados."
+                    ]
+                  }
+                },
+                "solution": {
+                  "mechanic": "aula_vis_tabela_casos",
+                  "registro": [
+                    {
+                      "certo": 6,
+                      "erros": [
+                        {
+                          "valor": 11,
+                          "fala": "Há 11 somas, de 2 a 12, mas não valem igual: a 7 tem 6 casas; a 2, só 1."
+                        },
+                        {
+                          "valor": 36,
+                          "fala": "36 são todos os pares. A soma 7 tem 6 deles: 6 em 36 é 1 em quantas?"
+                        },
+                        {
+                          "valor": 7,
+                          "fala": "7 é a soma pedida. A chance vem das casas: 6 em 36."
+                        }
+                      ],
+                      "outro": "Separe as 36 casas em grupos de 6, um para cada soma 7 marcada."
+                    }
+                  ],
+                  "realce": [
+                    {
+                      "lacuna": 0,
+                      "valor": 11,
+                      "marca": "soma"
+                    },
+                    {
+                      "lacuna": 0,
+                      "valor": 36,
+                      "marca": "soma"
+                    },
+                    {
+                      "lacuna": 0,
+                      "valor": 7,
+                      "marca": "soma"
+                    },
+                    {
+                      "lacuna": 0,
+                      "marca": "soma"
+                    }
+                  ],
+                  "explanation": "Isso! A soma 7 ocupa 6 das 36 casas: 6/36 = 1/6.",
+                  "previsao": 1,
+                  "fronteira": {
+                    "caso": 2,
+                    "falasCasos": [
+                      "Cada par é uma casa: 1/36 para cada um. Este caso só confirma.",
+                      "Dado justo: 1/6 para cada face. Este caso também só confirma.",
+                      "A soma 2 tem 1 casa e a soma 7 tem 6: chances diferentes. A afirmação cai!"
+                    ],
+                    "certa": 0,
+                    "falas": [
+                      "Isso! A soma 7 ocupa 6 das 36 casas: 6/36 = 1/6.",
+                      "Os dados são justos, e a soma 7 tem 6 casas contra 1 da soma 2.",
+                      "São só 11 somas, e a 7 tem 6 casas contra 1 da soma 2."
+                    ]
+                  }
+                }
+              }
+            }
+          ]
+        }
+      }
     },
     {
-      "key": "verificacao",
-      "content": {
-        "kind": "quiz",
-        "passingScore": 100,
-        "questions": [
-          {
-            "id": "q1",
-            "prompt": "Dois lançamentos independentes de uma moeda justa são feitos. Qual é a chance de pelo menos uma cara?",
-            "choices": [
-              {
-                "id": "a",
-                "label": "0.75"
-              },
-              {
-                "id": "b",
-                "label": "1.75"
-              },
-              {
-                "id": "c",
-                "label": "2.75"
-              },
-              {
-                "id": "d",
-                "label": "3.75"
-              },
-              {
-                "id": "e",
-                "label": "4.75"
-              }
-            ],
-            "correctChoiceIds": ["a"],
-            "explanation": "O contrário é nenhuma cara, com chance 1/4. Logo, 1−1/4=3/4."
-          }
-        ]
-      }
+      "key": "video-20-conferir",
+      "plannedVideo": "Título: Uma escolha sua\n\nFala integral e direção visual no roteiro 20-probabilidade-em.roteiro.md, Parte 7."
     }
   ],
   "sections": [
@@ -156,6 +347,20 @@
       }
     },
     {
+      "key": "faca-voce",
+      "title": "Faça você",
+      "objective": "Explicar e aplicar dependência, condicionamento e equiprobabilidade, conferindo condições e resultado.",
+      "intent": "application",
+      "blockKeys": ["faca-voce"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["faca-voce"]
+      }
+    },
+    {
       "key": "conferir",
       "title": "Uma escolha sua",
       "objective": "Explicar e aplicar dependência, condicionamento e equiprobabilidade, conferindo condições e resultado.",
@@ -168,20 +373,7 @@
         "version": 1,
         "blockIds": ["video-20-conferir"]
       }
-    },
-    {
-      "key": "revisao",
-      "title": "Uma resposta para conferir",
-      "objective": "Aplicar a ideia num caso novo.",
-      "intent": "explanation",
-      "blockKeys": ["verificacao"],
-      "workspaceKey": null,
-      "externalTool": null,
-      "pendingMedia": [],
-      "completion": {
-        "version": 1,
-        "blockIds": []
-      }
     }
-  ]
+  ],
+  "retireBlockKeys": ["verificacao"]
 }

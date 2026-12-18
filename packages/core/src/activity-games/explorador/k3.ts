@@ -674,10 +674,10 @@ const pistas = defineExplorador(
       if (config.momento === 2 && config.cartao) return [['cartao'], 'O momento 2 é a fábrica.']
       if (config.respostaPorRazao && config.momento !== 2)
         return [['respostaPorRazao'], 'A resposta por razão é do momento 2.']
-      if (config.respostaPorRazao && !config.porque && !config.revisao)
+      if (config.respostaPorRazao && !config.porque && !config.revisao && !config.fronteira)
         return [
           ['respostaPorRazao'],
-          'A resposta por razão vem com os cartões do porquê ou com a revisão.',
+          'A resposta por razão vem com os cartões do porquê, a revisão ou a fronteira.',
         ]
       return null
     },

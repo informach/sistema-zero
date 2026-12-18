@@ -9,14 +9,19 @@
  */
 
 /**
- * O momento já acertou o brinquedo: o servidor pediu a revisão (ou a criança já tocou numa linha),
- * ou a rodada passou (`passou`).
+ * O momento já acertou o brinquedo: o servidor pediu a revisão ou a fronteira do Visionário (ou já
+ * foi tocada uma linha ou um caso), ou a rodada passou (`passou`).
  */
 export const acertouQ2 = (
   marks: ReadonlySet<string>,
-  play: Readonly<{ revisaoLinha?: number | null }>,
+  play: Readonly<{ revisaoLinha?: number | null; fronteiraCaso?: number | null }>,
   passou: boolean,
-) => passou || marks.has('revisao') || play.revisaoLinha != null
+) =>
+  passou ||
+  marks.has('revisao') ||
+  play.revisaoLinha != null ||
+  marks.has('fronteira') ||
+  play.fronteiraCaso != null
 
 /** A caixa da tinta clara do fundo (o cinza do registro que ainda não chegou). */
 export const Q2_APAGADO = '#9aa6bb'

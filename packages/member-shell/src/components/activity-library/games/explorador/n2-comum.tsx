@@ -183,11 +183,19 @@ export function lacunaDoRegistro(
   return quantas - 1
 }
 
-/** O “Por quê?” ou a revisão do Arquiteto está aberto (o kit cobre o brinquedo): o teclado fecha. */
+/**
+ * O “Por quê?”, a revisão do Arquiteto ou a fronteira do Visionário está aberto (o kit cobre o
+ * brinquedo): o teclado fecha.
+ */
 export const porqueAberto = (
-  config: Readonly<{ porque?: unknown; revisao?: unknown }>,
-  play: Readonly<{ porque?: number | null; revisaoLinha?: number | null }>,
+  config: Readonly<{ porque?: unknown; revisao?: unknown; fronteira?: unknown }>,
+  play: Readonly<{
+    porque?: number | null
+    revisaoLinha?: number | null
+    fronteiraCaso?: number | null
+  }>,
   marks: ReadonlySet<string>,
 ) =>
   (Boolean(config.porque) && (marks.has('porque') || play.porque != null)) ||
-  (Boolean(config.revisao) && (marks.has('revisao') || play.revisaoLinha != null))
+  (Boolean(config.revisao) && (marks.has('revisao') || play.revisaoLinha != null)) ||
+  (Boolean(config.fronteira) && (marks.has('fronteira') || play.fronteiraCaso != null))

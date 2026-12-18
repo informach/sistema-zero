@@ -32,6 +32,12 @@ import {
  *   correção e os 3 cartões de correção; a solução privada traz a linha errada, a fala de cada
  *   linha certa, a correção certa e a fala de cada correção (a do certo é a festa). A jogada traz
  *   a linha tocada (`revisaoLinha`) e a correção escolhida (`revisaoCorrecao`).
+ * - O passo do Visionário, também desligado por padrão: `fronteira`, testar se uma afirmação vale
+ *   sempre (no lugar do `porque` e da `revisao`). A config traz a afirmação, os 3 casos, a pergunta
+ *   da condição e as 3 condições; a solução privada traz o caso que testa de verdade (o de
+ *   fronteira ou o contraexemplo), a fala de cada caso, a condição certa e a fala de cada condição
+ *   (a da certa é a festa). A jogada traz o caso tocado (`fronteiraCaso`) e a condição escolhida
+ *   (`fronteiraCondicao`).
  *
  * `kAvalia` embrulha a conferência do brinquedo: pede a previsão antes de tudo; com o brinquedo
  * certo, pede o porquê (marca `porque`, mais `previsao-certa` ou `previsao-diferente`); o porquê
@@ -39,7 +45,11 @@ import {
  * do brinquedo certo pede a linha errada (marca `revisao`); uma linha certa devolve a fala dela
  * (`revisao-linha-<i>`); a linha errada pede a correção (`revisao-corrigir`); a correção errada
  * devolve o porquê dela (`revisao-correcao-<i>`); a certa passa. A comparação da previsão
- * (`previsao-certa`/`previsao-diferente`) vai junto em todas essas marcas.
+ * (`previsao-certa`/`previsao-diferente`) vai junto em todas essas marcas. Com `fronteira`, depois
+ * do brinquedo certo pede o caso (marca `fronteira`); um caso que não testa devolve a fala dele
+ * (`fronteira-caso-<i>`); o caso certo devolve a fala dele e pede a condição
+ * (`fronteira-condicao`); a condição errada devolve o porquê dela (`fronteira-condicao-<i>`); a
+ * certa passa. A comparação da previsão vai junto, como na revisão.
  */
 
 /** O plano curto (2 a 4 passos de até 30 letras). */
@@ -85,6 +95,35 @@ export const krevisaoSolucao = z
     falas: z.array(z.string().trim().min(1).max(300)).length(3).readonly(),
   })
   .readonly()
+/**
+ * A fronteira do Visionário (pública): uma afirmação que parece valer sempre, 3 casos para testar
+ * e as 3 condições que podem deixá-la verdadeira. `pedido` é a fala que abre a fronteira.
+ */
+export const kfronteira = z
+  .strictObject({
+    afirmacao: z.string().trim().min(1).max(140),
+    pedido: z.string().trim().min(1).max(160).optional(),
+    casos: z.array(z.string().trim().min(1).max(60)).length(3).refine(xunique).readonly(),
+    pergunta: z.string().trim().min(1).max(140),
+    condicoes: z.array(z.string().trim().min(1).max(140)).length(3).refine(xunique).readonly(),
+  })
+  .readonly()
+/**
+ * Na solução (privada): o caso que testa de verdade, a fala de cada caso (a do certo diz por que a
+ * afirmação cai), a condição certa e a fala de cada condição (a da certa é a comemoração).
+ */
+export const kfronteiraSolucao = z
+  .strictObject({
+    caso: xint(0, 2),
+    falasCasos: z.array(z.string().trim().min(1).max(300)).length(3).readonly(),
+    certa: xint(0, 2),
+    falas: z.array(z.string().trim().min(1).max(300)).length(3).readonly(),
+  })
+  .readonly()
+/** A fala que abre a fronteira quando a config não traz `pedido`. */
+export const K_FRONTEIRA_PEDIDO =
+  'Isso vale sempre? Toque no caso que testa a afirmação de verdade.'
+
 /** A fala que abre a revisão quando a config não traz `pedido`. */
 export const K_REVISAO_PEDIDO = 'Agora revise a solução de um colega: toque na linha com o erro.'
 
@@ -95,12 +134,14 @@ export const KIT_CONFIG = {
   previsao: kprevisao.optional(),
   porque: xporque.optional(),
   revisao: krevisao.optional(),
+  fronteira: kfronteira.optional(),
 } as const
 /** Os campos do kit na solução. */
 export const KIT_SOLUCAO = {
   previsao: kprevisaoCerta.optional(),
   porque: xporqueSolucao.optional(),
   revisao: krevisaoSolucao.optional(),
+  fronteira: kfronteiraSolucao.optional(),
 } as const
 /** Os campos do kit na jogada. */
 export const KIT_JOGADA = {
@@ -108,6 +149,8 @@ export const KIT_JOGADA = {
   porque: xporqueEscolha.optional(),
   revisaoLinha: xint(0, 3).nullable().optional(),
   revisaoCorrecao: xint(0, 2).nullable().optional(),
+  fronteiraCaso: xint(0, 2).nullable().optional(),
+  fronteiraCondicao: xint(0, 2).nullable().optional(),
 } as const
 
 export type KitConfig = Readonly<{
@@ -116,17 +159,21 @@ export type KitConfig = Readonly<{
   previsao?: z.infer<typeof kprevisao>
   porque?: z.infer<typeof xporque>
   revisao?: z.infer<typeof krevisao>
+  fronteira?: z.infer<typeof kfronteira>
 }>
 export type KitSolucao = Readonly<{
   previsao?: number
   porque?: z.infer<typeof xporqueSolucao>
   revisao?: z.infer<typeof krevisaoSolucao>
+  fronteira?: z.infer<typeof kfronteiraSolucao>
 }>
 export type KitJogada = Readonly<{
   previsao?: number | null
   porque?: number | null
   revisaoLinha?: number | null
   revisaoCorrecao?: number | null
+  fronteiraCaso?: number | null
+  fronteiraCondicao?: number | null
 }>
 
 /** A jogada inicial do kit (espalhe na `initialPlay` da mecânica). */
@@ -134,6 +181,7 @@ export const kitJogadaInicial = (config: KitConfig): KitJogada => ({
   ...(config.previsao ? { previsao: null } : {}),
   ...(config.porque ? { porque: null } : {}),
   ...(config.revisao ? { revisaoLinha: null, revisaoCorrecao: null } : {}),
+  ...(config.fronteira ? { fronteiraCaso: null, fronteiraCondicao: null } : {}),
 })
 
 /** Erros editoriais do kit, entre a config e a solução (use no `solutionIssue`). */
@@ -145,8 +193,8 @@ export function kitIssue(config: KitConfig, solution: KitSolucao): string | null
   if (config.previsao && solution.previsao !== undefined) {
     if (solution.previsao >= config.previsao.opcoes.length)
       return 'A previsão certa é uma das opções.'
-    if (!config.porque && !config.revisao)
-      return 'Quem prevê também explica: a previsão vem com o porquê ou com a revisão.'
+    if (!config.porque && !config.revisao && !config.fronteira)
+      return 'Quem prevê também explica: a previsão vem com o porquê, a revisão ou a fronteira.'
   }
   if (Boolean(config.revisao) !== Boolean(solution.revisao))
     return 'A revisão precisa estar na config e na solução.'
@@ -159,6 +207,10 @@ export function kitIssue(config: KitConfig, solution: KitSolucao): string | null
     if (solution.revisao.falasLinhas.some((f, i) => i !== solution.revisao?.errada && !f))
       return 'Cada linha certa precisa da fala que diz por que está certa.'
   }
+  if (Boolean(config.fronteira) !== Boolean(solution.fronteira))
+    return 'A fronteira precisa estar na config e na solução.'
+  if (config.fronteira && (config.porque || config.revisao))
+    return 'Uma aula tem o porquê, a revisão ou a fronteira, só um deles.'
   return null
 }
 
@@ -176,6 +228,8 @@ export function kitPlayIssue(config: KitConfig, play: KitJogada): string | null 
     play.revisaoLinha >= config.revisao.linhas.length
   )
     return 'Linha fora da revisão.'
+  if (!config.fronteira && (play.fronteiraCaso != null || play.fronteiraCondicao != null))
+    return 'Esta aula não tem fronteira.'
   return null
 }
 
@@ -184,12 +238,20 @@ export const kEscolheuRevisao = (before: KitJogada, after: KitJogada) =>
   (after.revisaoLinha != null && after.revisaoLinha !== before.revisaoLinha) ||
   (after.revisaoCorrecao != null && after.revisaoCorrecao !== before.revisaoCorrecao)
 
+/** A pessoa acabou de tocar num caso ou numa condição da fronteira: decide na hora. */
+export const kEscolheuFronteira = (before: KitJogada, after: KitJogada) =>
+  (after.fronteiraCaso != null && after.fronteiraCaso !== before.fronteiraCaso) ||
+  (after.fronteiraCondicao != null && after.fronteiraCondicao !== before.fronteiraCondicao)
+
 /**
- * A criança acabou de tocar num cartão do “Por quê?” (ou numa linha ou correção da revisão):
- * decide na hora. Sem revisão na jogada, é só o porquê, como antes.
+ * A criança acabou de tocar num cartão do “Por quê?” (ou numa linha ou correção da revisão, ou num
+ * caso ou condição da fronteira): decide na hora. Sem revisão nem fronteira na jogada, é só o
+ * porquê, como antes.
  */
 export const kEscolheuPorque = (before: KitJogada, after: KitJogada) =>
-  (after.porque != null && after.porque !== before.porque) || kEscolheuRevisao(before, after)
+  (after.porque != null && after.porque !== before.porque) ||
+  kEscolheuRevisao(before, after) ||
+  kEscolheuFronteira(before, after)
 
 /** A marca que compara a previsão com o que aconteceu (para o “Por quê?”). */
 export function kMarcaPrevisao(
@@ -215,6 +277,7 @@ export function kAvalia(
     return xnotYet(config.previsao.pergunta, 'Falta a previsão.', ['previsao'])
   if (jogo.result !== 'passed') return jogo
   if (config.revisao && solution.revisao) return kAvaliaRevisao(config, solution, play, jogo)
+  if (config.fronteira && solution.fronteira) return kAvaliaFronteira(config, solution, play, jogo)
   if (!config.porque) return jogo
   const avaliado = xporqueAvalia(config, solution, play.porque, jogo)
   if (avaliado.result === 'passed') return avaliado
@@ -260,6 +323,47 @@ function kAvaliaRevisao(
     resposta.falas[correcao] ?? 'Essa correção não resolve.',
     `Correção ${correcao + 1}.`,
     comMarca(['revisao', 'revisao-corrigir', `revisao-correcao-${correcao}`]),
+  )
+}
+
+/** A fronteira, depois do brinquedo certo (veja `kAvalia`). */
+function kAvaliaFronteira(
+  config: KitConfig,
+  solution: KitSolucao,
+  play: KitJogada,
+  jogo: FaiscaGameEvaluation,
+): FaiscaGameEvaluation {
+  const fronteira = config.fronteira
+  const resposta = solution.fronteira
+  if (!fronteira || !resposta) return jogo
+  const marca = kMarcaPrevisao(config, solution, play)
+  const comMarca = (marks: string[]) => (marca ? [...marks, marca] : marks)
+  const caso = play.fronteiraCaso
+  if (caso == null)
+    return xnotYet(
+      fronteira.pedido ?? K_FRONTEIRA_PEDIDO,
+      'Acertou o brinquedo; falta testar a afirmação.',
+      comMarca(['fronteira']),
+    )
+  if (caso !== resposta.caso)
+    return xnotYet(
+      resposta.falasCasos[caso] ?? 'Este caso não testa a afirmação.',
+      `Caso ${caso + 1}.`,
+      comMarca(['fronteira', `fronteira-caso-${caso}`]),
+    )
+  const condicao = play.fronteiraCondicao
+  if (condicao == null)
+    return xnotYet(
+      resposta.falasCasos[caso] ?? fronteira.pergunta,
+      `Achou o caso ${caso + 1}; falta a condição.`,
+      comMarca(['fronteira', 'fronteira-condicao']),
+    )
+  if (condicao === resposta.certa)
+    return xok(resposta.falas[condicao] ?? jogo.feedback, `Condição ${condicao + 1}.`)
+  return xnotYet(
+    resposta.falas[condicao] ?? 'Essa condição não basta.',
+    `Condição ${condicao + 1}.`,
+    comMarca(['fronteira', 'fronteira-condicao', `fronteira-condicao-${condicao}`]),
   )
 }
 

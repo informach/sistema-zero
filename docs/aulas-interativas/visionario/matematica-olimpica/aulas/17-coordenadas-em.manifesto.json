@@ -29,45 +29,222 @@
       "plannedVideo": "Título: Coordenadas para resolver\n\nFala integral e direção visual no roteiro 17-coordenadas-em.roteiro.md, Parte 6."
     },
     {
-      "key": "video-17-conferir",
-      "plannedVideo": "Título: Uma escolha sua\n\nFala integral e direção visual no roteiro 17-coordenadas-em.roteiro.md, Parte 7."
+      "key": "faca-voce",
+      "content": {
+        "kind": "interactive",
+        "title": "Faça você",
+        "instructions": "Agora é a sua vez: faça como no vídeo e depois um caso novo.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "No vídeo: A = (0, 0) e B = (12, 16). 144 + 256 = 400, e 20 × 20 = 400: AB = 20.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "A está em (0, 0). Leve o ponto até B = (12, 16). Cada quadrado vale 4.",
+                "hints": ["Primeiro x: para a direita até 12. Depois y: para cima até 16."],
+                "config": {
+                  "mechanic": "aula_inv_malha",
+                  "momento": 1,
+                  "unidade": 4,
+                  "alvo": [3, 4],
+                  "lacunas": [
+                    {
+                      "caixas": 3,
+                      "max": 3
+                    },
+                    {
+                      "caixas": 2,
+                      "max": 3
+                    }
+                  ],
+                  "plano": ["Andar até B", "Os dois lados", "A reta AB"],
+                  "tema": "#b5470a",
+                  "previsao": {
+                    "pergunta": "A reta AB é menor que 12 + 16?",
+                    "opcoes": ["Menor", "Igual", "Maior"]
+                  },
+                  "fronteira": {
+                    "afirmacao": "A reta AB é sempre mais curta que o caminho pela malha.",
+                    "casos": ["B = (12, 16)", "B = (12, 0)", "B = (−12, 16)"],
+                    "pergunta": "Quando a reta é mais curta de verdade?",
+                    "condicoes": [
+                      "Quando B está longe de A.",
+                      "Quando x e y de B são números pares.",
+                      "Quando x e y de B são, os dois, diferentes de 0."
+                    ]
+                  }
+                },
+                "solution": {
+                  "mechanic": "aula_inv_malha",
+                  "registro": [
+                    {
+                      "certo": 400,
+                      "erros": [
+                        {
+                          "valor": 28,
+                          "fala": "12 + 16 soma os lados. Aqui some os quadrados: 144 + 256."
+                        },
+                        {
+                          "valor": 144,
+                          "fala": "Esse é um quadrado só. Some os dois."
+                        },
+                        {
+                          "valor": 256,
+                          "fala": "Esse é um quadrado só. Some os dois."
+                        }
+                      ],
+                      "outro": "Some os números dos dois quadrados: 144 e 256."
+                    },
+                    {
+                      "certo": 20,
+                      "erros": [
+                        {
+                          "valor": 28,
+                          "fala": "Pela malha são 28. AB é a reta, mais curta."
+                        },
+                        {
+                          "valor": 400,
+                          "fala": "400 é AB vezes AB."
+                        }
+                      ]
+                    }
+                  ],
+                  "realce": [
+                    {
+                      "lacuna": 0,
+                      "valor": 28,
+                      "marca": "malha"
+                    },
+                    {
+                      "lacuna": 0,
+                      "marca": "quad"
+                    },
+                    {
+                      "lacuna": 1,
+                      "valor": 28,
+                      "marca": "malha"
+                    },
+                    {
+                      "lacuna": 1,
+                      "marca": "quad"
+                    }
+                  ],
+                  "explanation": "Isso! AB = 20. A reta é mais curta que os 28 pela malha.",
+                  "previsao": 0,
+                  "fronteira": {
+                    "caso": 1,
+                    "falasCasos": [
+                      "AB = 20 e o caminho é 12 + 16 = 28. Este caso só confirma.",
+                      "AB = 12 e o caminho é 12 + 0 = 12: empatou. A afirmação cai!",
+                      "Os lados ainda medem 12 e 16: AB = 20, menos que 28. Só confirma."
+                    ],
+                    "certa": 2,
+                    "falas": [
+                      "(12, 0) está a 12 de A, e a reta empata com o caminho.",
+                      "12 e 0 são pares, e em (12, 0) a reta empata com o caminho.",
+                      "Isso! AB = 20. A reta é mais curta que os 28 pela malha."
+                    ]
+                  }
+                }
+              }
+            },
+            {
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "No vídeo: de (1, 2) a (7, 10), os lados são 6 e 8: √(36 + 64) = 10.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Agora cada quadrado vale 8. Leve o ponto até B = (24, 32) e ache AB.",
+                "hints": ["Cada quadrado vale 8. O triângulo é o de antes, ampliado."],
+                "config": {
+                  "mechanic": "aula_inv_malha",
+                  "momento": 2,
+                  "unidade": 8,
+                  "alvo": [3, 4],
+                  "lacunas": [
+                    {
+                      "caixas": 2,
+                      "max": 4
+                    }
+                  ],
+                  "plano": ["Andar até B", "A reta AB"],
+                  "tema": "#b5470a",
+                  "previsao": {
+                    "pergunta": "Os dois lados dobraram (24 e 32). E a distância?",
+                    "opcoes": ["Dobra", "Quadruplica", "Fica igual"]
+                  },
+                  "fronteira": {
+                    "afirmacao": "Se AB = 40, então B tem de ser (24, 32).",
+                    "casos": ["B = (32, 24)", "B = (24, 32)", "B = (12, 16)"],
+                    "pergunta": "Que dado a mais garante que B é (24, 32)?",
+                    "condicoes": [
+                      "B tem x e y positivos.",
+                      "B tem x = 24 e y positivo.",
+                      "AB é um número inteiro."
+                    ]
+                  }
+                },
+                "solution": {
+                  "mechanic": "aula_inv_malha",
+                  "registro": [
+                    {
+                      "certo": 40,
+                      "erros": [
+                        {
+                          "valor": 56,
+                          "fala": "Pela malha são 56. AB é a reta."
+                        },
+                        {
+                          "valor": 1600,
+                          "fala": "1600 é AB vezes AB."
+                        }
+                      ]
+                    }
+                  ],
+                  "realce": [
+                    {
+                      "lacuna": 0,
+                      "valor": 56,
+                      "marca": "malha"
+                    },
+                    {
+                      "lacuna": 0,
+                      "marca": "quad"
+                    }
+                  ],
+                  "explanation": "AB = 40: o triângulo dobrou, e a distância também dobrou.",
+                  "previsao": 0,
+                  "fronteira": {
+                    "caso": 0,
+                    "falasCasos": [
+                      "32 × 32 + 24 × 24 = 1024 + 576 = 1600 = 40 × 40. A afirmação cai!",
+                      "É o B do brinquedo: AB = 40. Este caso só confirma.",
+                      "Aqui AB = 20, e não 40: este caso nem testa a afirmação."
+                    ],
+                    "certa": 1,
+                    "falas": [
+                      "(32, 24) tem x e y positivos e também dá AB = 40.",
+                      "AB = 40: o triângulo dobrou, e a distância também dobrou.",
+                      "40 é inteiro, e (32, 24) também dá AB = 40."
+                    ]
+                  }
+                }
+              }
+            }
+          ]
+        }
+      }
     },
     {
-      "key": "verificacao",
-      "content": {
-        "kind": "quiz",
-        "passingScore": 100,
-        "questions": [
-          {
-            "id": "q1",
-            "prompt": "A=(0,0) e B=(24,32). Qual é a distância AB?",
-            "choices": [
-              {
-                "id": "a",
-                "label": "42.0"
-              },
-              {
-                "id": "b",
-                "label": "43.0"
-              },
-              {
-                "id": "c",
-                "label": "44.0"
-              },
-              {
-                "id": "d",
-                "label": "40.0"
-              },
-              {
-                "id": "e",
-                "label": "41.0"
-              }
-            ],
-            "correctChoiceIds": ["d"],
-            "explanation": "Pitágoras: raiz de 576+1024=40."
-          }
-        ]
-      }
+      "key": "video-17-conferir",
+      "plannedVideo": "Título: Uma escolha sua\n\nFala integral e direção visual no roteiro 17-coordenadas-em.roteiro.md, Parte 7."
     }
   ],
   "sections": [
@@ -156,6 +333,20 @@
       }
     },
     {
+      "key": "faca-voce",
+      "title": "Faça você",
+      "objective": "Explicar e aplicar escolher coordenadas para revelar relações, conferindo condições e resultado.",
+      "intent": "application",
+      "blockKeys": ["faca-voce"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["faca-voce"]
+      }
+    },
+    {
       "key": "conferir",
       "title": "Uma escolha sua",
       "objective": "Explicar e aplicar escolher coordenadas para revelar relações, conferindo condições e resultado.",
@@ -168,20 +359,7 @@
         "version": 1,
         "blockIds": ["video-17-conferir"]
       }
-    },
-    {
-      "key": "revisao",
-      "title": "Uma resposta para conferir",
-      "objective": "Aplicar a ideia num caso novo.",
-      "intent": "explanation",
-      "blockKeys": ["verificacao"],
-      "workspaceKey": null,
-      "externalTool": null,
-      "pendingMedia": [],
-      "completion": {
-        "version": 1,
-        "blockIds": []
-      }
     }
-  ]
+  ],
+  "retireBlockKeys": ["verificacao"]
 }

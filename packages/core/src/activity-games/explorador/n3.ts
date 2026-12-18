@@ -99,7 +99,8 @@ const montes = z.union([z.tuple([monte]), z.tuple([monte, monte])]).readonly()
  * estado. Depois de `jogadas` jogadas o histórico se pinta (o nome “ímpar”, ou as somas, só aparece
  * agora) e abre o registro: um monte, “5 em pares: 2 pares e sobra ☐” e “a sobra ☐ fica”; dois
  * montes, “3 + 9 = ☐☐” e “5 + 8 = ☐☐” (com a 1ª certa, as somas do histórico aparecem). Tirar 2 de
- * 1, passar de b vazio ou jogar com o teclado aberto, a tela recusa.
+ * 1, passar de b vazio ou jogar com o teclado aberto, a tela recusa. Com `sobraNoDesenho` (opcional,
+ * desligado por padrão; só um monte, como na V23 do Visionário), o registro tem só “a sobra ☐ fica”.
  */
 const invarianteConfig = z
   .strictObject({
@@ -111,8 +112,18 @@ const invarianteConfig = z
     alvo: montes,
     /** Quantas jogadas antes de o histórico se pintar e abrir o registro. */
     jogadas: xint(2, 8),
-    /** As duas lacunas do registro: quantos algarismos cabem em cada uma. */
-    lacunas: lacunas(2, 2),
+    /**
+     * As lacunas do registro: quantos algarismos cabem em cada uma. Duas; uma só com
+     * `sobraNoDesenho`.
+     */
+    lacunas: lacunas(1, 2),
+    /**
+     * Opcional, desligado por padrão (o Inventor e o Arquiteto não usam). Só com um monte: o desenho
+     * do registro já mostra a sobra (“5 em pares: 2 pares e a sobra”, sem a 1ª lacuna) e fica só
+     * “a sobra ☐ fica”, numa lacuna só (`lacunas` com um item). Depois das jogadas, o Zappy pergunta
+     * direto pela sobra que fica, e o plano pula para o último passo (protótipo `V23-Argumento`).
+     */
+    sobraNoDesenho: z.literal(true).optional(),
     ...KIT_CONFIG,
     /** As experiências das aulas não têm cartão A–E. */
     card: z.never().optional(),
@@ -170,6 +181,16 @@ export function invCertos(config: Pick<InvarianteConfig, 'montes' | 'alvo'>): [n
   }
   return [soma(config.montes), soma(config.alvo)]
 }
+/**
+ * Os números certos das lacunas da config: os de `invCertos`, ou, com `sobraNoDesenho`, só a sobra
+ * que fica (a 1ª já está no desenho).
+ */
+export function invRegistroCertos(
+  config: Pick<InvarianteConfig, 'montes' | 'alvo' | 'sobraNoDesenho'>,
+): number[] {
+  const certos = invCertos(config)
+  return config.sobraNoDesenho ? certos.slice(1) : certos
+}
 /** “ímpar” ou “par” (no plural: “ímpares”, “pares”). */
 export const invParidade = (n: number, plural = false) =>
   n % 2 ? (plural ? 'ímpares' : 'ímpar') : plural ? 'pares' : 'par'
@@ -191,17 +212,21 @@ const invariante = defineExplorador(
           return [['alvo'], 'O alvo precisa ter a outra paridade: a aula mostra que não dá.']
       } else if (soma(config.montes) === soma(config.alvo))
         return [['alvo'], 'O alvo precisa ter outra soma: a aula mostra que não dá.']
-      return lacunasIssue(config.lacunas, invCertos(config))
+      if (config.sobraNoDesenho && config.montes.length !== 1)
+        return [['sobraNoDesenho'], 'Só o jogo de um monte tem a sobra no desenho.']
+      return lacunasIssue(config.lacunas, invRegistroCertos(config))
     },
     solutionIssue(config, solution) {
       return (
         kitIssue(config, solution) ??
         registroIssue(
           solution.registro,
-          invCertos(config),
-          config.montes.length === 1
-            ? 'O registro é a sobra dos pares, duas vezes.'
-            : 'O registro é a soma do começo e a do alvo.',
+          invRegistroCertos(config),
+          config.sobraNoDesenho
+            ? 'O registro é a sobra que fica.'
+            : config.montes.length === 1
+              ? 'O registro é a sobra dos pares, duas vezes.'
+              : 'O registro é a soma do começo e a do alvo.',
         )
       )
     },
@@ -239,6 +264,20 @@ const invariante = defineExplorador(
             summary,
             ['etapa-1'],
           )
+        if (config.sobraNoDesenho) {
+          // Só “a sobra ☐ fica”: o desenho já mostra a 1ª sobra; o plano vai ao último passo.
+          const sobra = kConfereRegistro(solution.registro, play.registro, {
+            extras: ['etapa-3'],
+          })
+          if (sobra.tipo === 'errado') return sobra.avaliacao
+          if (sobra.tipo === 'falta')
+            return xnotYet(
+              `Todos ${invParidade(inicioA, true)}, e ${alvoA} é ${invParidade(alvoA)}! Com +2 ou −2, que sobra fica no monte?`,
+              summary,
+              ['etapa-3'],
+            )
+          return xok(solution.explanation, `${summary} Registro certo.`)
+        }
         const primeira = kConfereRegistro(solution.registro, play.registro, {
           ate: 1,
           extras: ['etapa-2'],

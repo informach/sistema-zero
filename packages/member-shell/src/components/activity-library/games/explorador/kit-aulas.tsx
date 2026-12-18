@@ -131,12 +131,23 @@ type KitConfigTela = Readonly<{
   previsao?: Readonly<{ pergunta: string; opcoes: readonly string[] }>
   porque?: Readonly<{ pergunta: string; itens: readonly string[] }>
   revisao?: RevisaoTela
+  fronteira?: FronteiraTela
 }>
 type KitJogadaTela = Readonly<{
   previsao?: number | null
   porque?: number | null
   revisaoLinha?: number | null
   revisaoCorrecao?: number | null
+  fronteiraCaso?: number | null
+  fronteiraCondicao?: number | null
+}>
+/** A fronteira do Visionário, como a config pública traz. */
+export type FronteiraTela = Readonly<{
+  afirmacao: string
+  pedido?: string
+  casos: readonly string[]
+  pergunta: string
+  condicoes: readonly string[]
 }>
 /** A revisão do Arquiteto, como a config pública traz. */
 export type RevisaoTela = Readonly<{
@@ -154,8 +165,10 @@ export type RevisaoTela = Readonly<{
  * “Por quê?” abre quando o servidor pede (`porque` nas marcas) ou depois da escolha (`onDecide`
  * com `porque`). No Arquiteto, no lugar do “Por quê?”, a revisão da solução de um colega abre
  * quando o servidor pede (`revisao` nas marcas): a criança toca a linha com o erro e depois
- * escolhe a correção (`onDecide` com `revisaoLinha` / `revisaoCorrecao`). O brinquedo vai em
- * `children`, nas coordenadas do quadro.
+ * escolhe a correção (`onDecide` com `revisaoLinha` / `revisaoCorrecao`). No Visionário, a
+ * fronteira abre do mesmo jeito (`fronteira` nas marcas): a pessoa toca o caso que testa a
+ * afirmação e depois a condição que a deixa verdadeira (`onDecide` com `fronteiraCaso` /
+ * `fronteiraCondicao`). O brinquedo vai em `children`, nas coordenadas do quadro.
  */
 export function QuadroAula<P extends KitJogadaTela>({
   config,
@@ -186,6 +199,9 @@ export function QuadroAula<P extends KitJogadaTela>({
   const revisao = config.revisao
   const revisaoAberta =
     Boolean(revisao) && !prevendo && (marks.has('revisao') || play.revisaoLinha != null)
+  const fronteira = config.fronteira
+  const fronteiraAberta =
+    Boolean(fronteira) && !prevendo && (marks.has('fronteira') || play.fronteiraCaso != null)
   return (
     <div style={varsTema(tema)}>
       <Quadro largura={AULA_LARGURA} altura={AULA_ALTURA} fundo={tema.board} borda={false}>
@@ -232,6 +248,19 @@ export function QuadroAula<P extends KitJogadaTela>({
             tema={tema}
             onLinha={(indice) => decide({ ...play, revisaoLinha: indice, revisaoCorrecao: null })}
             onCorrecao={(indice) => decide({ ...play, revisaoCorrecao: indice })}
+          />
+        ) : null}
+        {fronteiraAberta && fronteira ? (
+          <FronteiraAula
+            fronteira={fronteira}
+            caso={play.fronteiraCaso ?? null}
+            condicao={play.fronteiraCondicao ?? null}
+            marks={marks}
+            passou={disabled}
+            prevista={prevista}
+            tema={tema}
+            onCaso={(indice) => decide({ ...play, fronteiraCaso: indice, fronteiraCondicao: null })}
+            onCondicao={(indice) => decide({ ...play, fronteiraCondicao: indice })}
           />
         ) : null}
       </Quadro>
@@ -678,6 +707,227 @@ export function RevisaoAula({
             >
               <strong style={{ ...BALOO, fontSize: 26, lineHeight: 1.2, color: '#5b3d00' }}>
                 Toque na linha que tem o erro.
+              </strong>
+            </div>
+          )}
+        </div>
+      </section>
+    </div>
+  )
+}
+
+/**
+ * A fronteira do Visionário: à esquerda, a afirmação (“Vale sempre?”) e os 3 casos para testar;
+ * à direita, a comparação com a previsão e, depois de achar o caso que testa, a pergunta e as 3
+ * condições. Um caso que não testa (`fronteira-caso-<i>`) treme; o caso certo, achado
+ * (`fronteira-condicao` ou passou), ganha o selo “testa!”; a condição errada
+ * (`fronteira-condicao-<i>`) treme e fica vermelha; a certa, depois de passar, verde.
+ */
+export function FronteiraAula({
+  fronteira,
+  caso,
+  condicao,
+  marks,
+  passou,
+  prevista,
+  tema,
+  onCaso,
+  onCondicao,
+}: Readonly<{
+  fronteira: FronteiraTela
+  caso: number | null
+  condicao: number | null
+  marks: ReadonlySet<string>
+  passou: boolean
+  prevista: string | undefined
+  tema: TemaAula
+  onCaso: (indice: number) => void
+  onCondicao: (indice: number) => void
+}>) {
+  const comparacao = comparaPrevisao(prevista, marks)
+  const condicionando = caso != null && (passou || marks.has('fronteira-condicao'))
+  return (
+    <div
+      className="absolute inset-0 grid place-items-center"
+      style={{ background: '#ffffff', zIndex: 50 }}
+    >
+      <section
+        aria-label="Isso vale sempre?"
+        className="fg-pop flex"
+        style={{ width: 1100, gap: 20, alignItems: 'stretch' }}
+      >
+        <div
+          className="flex flex-col"
+          style={{
+            flex: '1 1 0',
+            minWidth: 0,
+            padding: '20px 24px 24px',
+            gap: 12,
+            borderRadius: 32,
+            background: '#ffffff',
+            boxShadow: `0 0 0 3px ${tema.edge}, 0 10px 0 3px ${tema.edge}`,
+          }}
+        >
+          <span
+            className="flex flex-none items-center self-start"
+            style={{
+              ...BALOO,
+              height: 34,
+              padding: '0 16px',
+              borderRadius: 999,
+              background: tema.main,
+              color: '#fff',
+              fontSize: 19,
+            }}
+          >
+            Vale sempre?
+          </span>
+          <div
+            className="flex flex-col"
+            style={{ padding: '12px 16px', gap: 4, borderRadius: 18, background: tema.light }}
+          >
+            <span style={{ ...NUNITO, fontSize: 14, fontWeight: 800, color: tema.deep }}>
+              AFIRMAÇÃO
+            </span>
+            <strong style={{ ...BALOO, fontSize: 24, lineHeight: 1.15, color: COR.tinta }}>
+              {fronteira.afirmacao}
+            </strong>
+          </div>
+          <span style={{ ...NUNITO, fontSize: 16, fontWeight: 800, color: tema.deep }}>
+            Casos para testar
+          </span>
+          {fronteira.casos.map((texto, indice) => {
+            const tremendo =
+              !condicionando && caso === indice && marks.has(`fronteira-caso-${indice}`)
+            const achado = condicionando && caso === indice
+            return (
+              <button
+                key={texto}
+                type="button"
+                disabled={passou || condicionando}
+                aria-pressed={caso === indice}
+                onClick={() => onCaso(indice)}
+                className={cn(
+                  'flex w-full items-center border-0 text-left active:translate-y-1',
+                  tremendo && 'fg-wrong',
+                )}
+                style={{
+                  minHeight: 62,
+                  padding: '8px 16px',
+                  gap: 12,
+                  borderRadius: 18,
+                  cursor: passou || condicionando ? 'default' : 'pointer',
+                  background: achado ? '#fff7d6' : tremendo ? COR.vermelhoClaro : '#ffffff',
+                  boxShadow: achado
+                    ? '0 0 0 4px #e8b400'
+                    : tremendo
+                      ? `0 0 0 4px ${COR.vermelho}`
+                      : `0 0 0 3px ${tema.edge}, 0 5px 0 3px ${tema.edge}`,
+                }}
+              >
+                <span
+                  style={{
+                    ...BALOO,
+                    flex: '1 1 auto',
+                    fontSize: 22,
+                    lineHeight: 1.15,
+                    color: COR.tinta,
+                  }}
+                >
+                  {texto}
+                </span>
+                {achado ? (
+                  <span
+                    className="flex-none"
+                    style={{ ...NUNITO, fontSize: 16, fontWeight: 900, color: '#8a5a00' }}
+                  >
+                    testa!
+                  </span>
+                ) : null}
+              </button>
+            )
+          })}
+        </div>
+        <div className="flex flex-col" style={{ flex: '1 1 0', minWidth: 0, gap: 12 }}>
+          <span
+            role="status"
+            style={{
+              ...NUNITO,
+              fontSize: 17,
+              minHeight: 22,
+              fontWeight: 800,
+              color: comparacao.certa ? COR.verdeEscuro : '#8a5a00',
+            }}
+          >
+            {comparacao.texto}
+          </span>
+          {condicionando ? (
+            <>
+              <strong style={{ ...BALOO, fontSize: 24, lineHeight: 1.15, color: tema.deep }}>
+                {fronteira.pergunta}
+              </strong>
+              {fronteira.condicoes.map((texto, indice) => {
+                const errado = condicao === indice && marks.has(`fronteira-condicao-${indice}`)
+                const ok = passou && condicao === indice
+                return (
+                  <button
+                    key={texto}
+                    type="button"
+                    disabled={passou}
+                    aria-pressed={condicao === indice}
+                    onClick={() => onCondicao(indice)}
+                    className={cn(
+                      'flex w-full items-center border-0 text-left active:translate-y-1',
+                      errado && 'fg-wrong',
+                    )}
+                    style={{
+                      minHeight: 76,
+                      padding: '10px 18px 10px 12px',
+                      gap: 14,
+                      borderRadius: 22,
+                      cursor: passou ? 'default' : 'pointer',
+                      background: ok ? COR.verdeClaro : errado ? COR.vermelhoClaro : '#ffffff',
+                      boxShadow: ok
+                        ? `0 0 0 4px ${COR.verde}`
+                        : errado
+                          ? `0 0 0 4px ${COR.vermelho}`
+                          : `0 0 0 3px ${tema.edge}, 0 6px 0 3px ${tema.edge}`,
+                    }}
+                  >
+                    <span
+                      aria-hidden="true"
+                      className="grid flex-none place-items-center"
+                      style={{
+                        ...BALOO,
+                        width: 42,
+                        height: 42,
+                        borderRadius: 14,
+                        background: tema.light,
+                        color: tema.deep,
+                        fontSize: 23,
+                      }}
+                    >
+                      {'ABC'[indice]}
+                    </span>
+                    <span style={{ ...NUNITO, fontSize: 19, lineHeight: 1.2, color: COR.tinta }}>
+                      {texto}
+                    </span>
+                  </button>
+                )
+              })}
+            </>
+          ) : (
+            <div
+              className="grid flex-1 place-items-center text-center"
+              style={{
+                padding: 24,
+                borderRadius: 28,
+                background: '#fff7d6',
+                boxShadow: '0 0 0 3px #f1d37a',
+              }}
+            >
+              <strong style={{ ...BALOO, fontSize: 26, lineHeight: 1.2, color: '#5b3d00' }}>
+                Toque no caso que testa a afirmação de verdade.
               </strong>
             </div>
           )}

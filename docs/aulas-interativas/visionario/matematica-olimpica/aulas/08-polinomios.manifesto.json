@@ -29,45 +29,201 @@
       "plannedVideo": "Título: Identidades para resolver\n\nFala integral e direção visual no roteiro 08-polinomios.roteiro.md, Parte 6."
     },
     {
-      "key": "video-8-conferir",
-      "plannedVideo": "Título: Uma escolha sua\n\nFala integral e direção visual no roteiro 08-polinomios.roteiro.md, Parte 7."
+      "key": "faca-voce",
+      "content": {
+        "kind": "interactive",
+        "title": "Faça você",
+        "instructions": "Agora é a sua vez: faça como no vídeo e depois um caso novo.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "No vídeo: pelo teorema do resto, P(2) = 8 + 4 + 5 = 17.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Qual é o resto de x³ + 2x + 5 por x − 2? Toque o x que zera o divisor.",
+                "hints": ["Procure na tabela o x em que x − 2 vale zero."],
+                "config": {
+                  "mechanic": "aula_vis_polinomio",
+                  "momento": 1,
+                  "linear": 2,
+                  "constante": 5,
+                  "plano": ["Zerar o divisor", "Somar as parcelas", "Ler o resto"],
+                  "tema": "#1b5cf3",
+                  "previsao": {
+                    "pergunta": "O resto por x − 2 vai ser um número ou vai ter x?",
+                    "opcoes": ["Um número", "Vai ter x"]
+                  },
+                  "fronteira": {
+                    "afirmacao": "Para achar o resto, troque x pelo número do divisor.",
+                    "casos": ["Dividir por x − 3", "Dividir por x + 2", "Dividir 17 por 5"],
+                    "pergunta": "Quando trocar x pelo número do divisor dá o resto?",
+                    "condicoes": [
+                      "Quando o divisor é x − a: aí o resto é P(a).",
+                      "Quando o número do divisor é positivo.",
+                      "Quando P tem só coeficientes positivos."
+                    ]
+                  }
+                },
+                "solution": {
+                  "mechanic": "aula_vis_polinomio",
+                  "resto": 17,
+                  "registro": [
+                    {
+                      "certo": 8,
+                      "erros": [
+                        {
+                          "valor": 6,
+                          "fala": "2³ não é 3 · 2: são três fatores 2 multiplicados."
+                        },
+                        {
+                          "valor": 5,
+                          "fala": "2³ não é 2 + 3: são três fatores 2 multiplicados."
+                        }
+                      ],
+                      "outro": "2³ é 2 · 2 · 2."
+                    },
+                    {
+                      "certo": 4,
+                      "erros": [
+                        {
+                          "valor": 22,
+                          "fala": "2x é 2 vezes x, não o número 22."
+                        }
+                      ],
+                      "outro": "2x com x = 2 é 2 vezes 2."
+                    },
+                    {
+                      "certo": 17,
+                      "erros": [
+                        {
+                          "valor": 13,
+                          "fala": "Faltou a parcela 2 · 2: são três parcelas."
+                        },
+                        {
+                          "valor": 12,
+                          "fala": "Faltou o 5: o termo constante também entra."
+                        },
+                        {
+                          "valor": 9,
+                          "fala": "Faltou a parcela 2³: são três parcelas."
+                        }
+                      ],
+                      "outro": "Some as três parcelas do registro: 8, 4 e 5."
+                    }
+                  ],
+                  "explanation": "Isso! O resto é P(2) = 8 + 4 + 5 = 17.",
+                  "previsao": 0,
+                  "fronteira": {
+                    "caso": 1,
+                    "falasCasos": [
+                      "Por x − 3: resto P(3) = 27 + 6 + 5 = 38. Este caso só confirma.",
+                      "x + 2 zera em −2: o resto é P(−2) = −7, não P(2) = 17. A afirmação cai!",
+                      "17 ÷ 5 é conta de números, sem x: nem testa a afirmação."
+                    ],
+                    "certa": 0,
+                    "falas": [
+                      "Isso! O resto é P(2) = 8 + 4 + 5 = 17.",
+                      "Em x + 2 o 2 é positivo, e o resto é P(−2) = −7, não 17.",
+                      "x³ + 2x + 5 só tem coeficientes positivos e, por x + 2, o resto é −7."
+                    ]
+                  }
+                }
+              }
+            },
+            {
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "No vídeo: dividir por x − a deixa resto igual a P(a).",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Agora x³ + 4x + 4 por x − 2, sem as parcelas. Ache o x e o resto.",
+                "hints": ["O resto por x − 2 é o valor de P onde x − 2 zera."],
+                "config": {
+                  "mechanic": "aula_vis_polinomio",
+                  "momento": 2,
+                  "linear": 4,
+                  "constante": 4,
+                  "plano": ["Zerar o divisor", "Calcular P(2)", "Ler o resto"],
+                  "tema": "#1b5cf3",
+                  "previsao": {
+                    "pergunta": "Agora 2x vira 4x e o 5 vira 4. O resto aumenta ou diminui?",
+                    "opcoes": ["Aumenta", "Diminui", "Fica igual"]
+                  },
+                  "fronteira": {
+                    "afirmacao": "Se P(2) = Q(2), então P e Q são o mesmo polinômio.",
+                    "casos": ["x + 3 e 3 + x", "x² e x³", "x³ + 4x + 4 e o número 20"],
+                    "pergunta": "Quando valores iguais garantem o mesmo polinômio?",
+                    "condicoes": [
+                      "Quando o valor comum é o resto da divisão.",
+                      "Quando P(x) = Q(x) em todo x, não só em x = 2.",
+                      "Quando os dois têm termo constante."
+                    ]
+                  }
+                },
+                "solution": {
+                  "mechanic": "aula_vis_polinomio",
+                  "resto": 20,
+                  "registro": [
+                    {
+                      "certo": 20,
+                      "erros": [
+                        {
+                          "valor": 9,
+                          "fala": "9 é P(1), a soma dos coeficientes. Aqui x vale 2, não 1."
+                        },
+                        {
+                          "valor": 17,
+                          "fala": "17 era o resto de x³ + 2x + 5. Aqui as parcelas mudaram."
+                        },
+                        {
+                          "valor": 18,
+                          "fala": "2³ não é 3 · 2: são três fatores 2 multiplicados."
+                        },
+                        {
+                          "valor": 16,
+                          "fala": "Confira as três parcelas em x = 2: x³, 4x e o 4 do fim."
+                        },
+                        {
+                          "valor": 12,
+                          "fala": "Confira as três parcelas em x = 2: x³, 4x e o 4 do fim."
+                        }
+                      ],
+                      "outro": "Troque x por 2 em cada parcela de x³ + 4x + 4 e some."
+                    }
+                  ],
+                  "explanation": "O resto é P(2) = 8 + 8 + 4 = 20, sem fazer a divisão.",
+                  "previsao": 0,
+                  "fronteira": {
+                    "caso": 2,
+                    "falasCasos": [
+                      "x + 3 e 3 + x são o mesmo polinômio em outra ordem. Este caso só confirma.",
+                      "Em x = 2 dão 4 e 8: os valores já diferem. Nem testa a afirmação.",
+                      "Os dois dão 20 em x = 2, mas em x = 0 dão 4 e 20. A afirmação cai!"
+                    ],
+                    "certa": 1,
+                    "falas": [
+                      "20 é o resto por x − 2, e x³ + 4x + 4 não é o número 20.",
+                      "O resto é P(2) = 8 + 8 + 4 = 20, sem fazer a divisão.",
+                      "x³ + 4x + 4 e 20 têm termo constante e são diferentes."
+                    ]
+                  }
+                }
+              }
+            }
+          ]
+        }
+      }
     },
     {
-      "key": "verificacao",
-      "content": {
-        "kind": "quiz",
-        "passingScore": 100,
-        "questions": [
-          {
-            "id": "q1",
-            "prompt": "Qual é o resto de x³+4x+4 na divisão por x−2?",
-            "choices": [
-              {
-                "id": "a",
-                "label": "23.0"
-              },
-              {
-                "id": "b",
-                "label": "24.0"
-              },
-              {
-                "id": "c",
-                "label": "20.0"
-              },
-              {
-                "id": "d",
-                "label": "21.0"
-              },
-              {
-                "id": "e",
-                "label": "22.0"
-              }
-            ],
-            "correctChoiceIds": ["c"],
-            "explanation": "Pelo teorema do resto, P(2)=8+8+4=20."
-          }
-        ]
-      }
+      "key": "video-8-conferir",
+      "plannedVideo": "Título: Uma escolha sua\n\nFala integral e direção visual no roteiro 08-polinomios.roteiro.md, Parte 7."
     }
   ],
   "sections": [
@@ -156,6 +312,20 @@
       }
     },
     {
+      "key": "faca-voce",
+      "title": "Faça você",
+      "objective": "Explicar e aplicar estrutura algébrica para economizar contas, conferindo condições e resultado.",
+      "intent": "application",
+      "blockKeys": ["faca-voce"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["faca-voce"]
+      }
+    },
+    {
       "key": "conferir",
       "title": "Uma escolha sua",
       "objective": "Explicar e aplicar estrutura algébrica para economizar contas, conferindo condições e resultado.",
@@ -168,20 +338,7 @@
         "version": 1,
         "blockIds": ["video-8-conferir"]
       }
-    },
-    {
-      "key": "revisao",
-      "title": "Uma resposta para conferir",
-      "objective": "Aplicar a ideia num caso novo.",
-      "intent": "explanation",
-      "blockKeys": ["verificacao"],
-      "workspaceKey": null,
-      "externalTool": null,
-      "pendingMedia": [],
-      "completion": {
-        "version": 1,
-        "blockIds": []
-      }
     }
-  ]
+  ],
+  "retireBlockKeys": ["verificacao"]
 }
