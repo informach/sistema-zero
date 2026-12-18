@@ -2,11 +2,13 @@
 import { readFileSync, writeFileSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
 import {
+  inventorAdvancedCatalogue,
   inventorCatalogue,
   inventorIntermediateCatalogue,
 } from '../../../../../packages/core/src/activity-games/catalog-inventor'
 import {
   inventorDemos as demos,
+  inventorAdvancedGames,
   inventorGames,
   inventorIntermediateGames,
   inventorTitle,
@@ -14,11 +16,16 @@ import {
 import { INTERACTIVE_CRITERION_RULE_REF } from '../../../../../packages/core/src/activity-library/criteria'
 import { ActivityManifestSchema } from '../../../../../packages/core/src/activity-manifests'
 
-for (const tier of ['basico', 'intermediario'] as const) {
+for (const tier of ['basico', 'intermediario', 'avancado'] as const) {
+  const advanced = tier === 'avancado'
   const mid = tier === 'intermediario'
-  const scenes = mid ? inventorIntermediateGames : inventorGames
-  const games = mid ? inventorIntermediateCatalogue : inventorCatalogue
-  const label = mid ? 'Intermediário' : 'Básico'
+  const scenes = advanced ? inventorAdvancedGames : mid ? inventorIntermediateGames : inventorGames
+  const games = advanced
+    ? inventorAdvancedCatalogue
+    : mid
+      ? inventorIntermediateCatalogue
+      : inventorCatalogue
+  const label = advanced ? 'Avançado' : mid ? 'Intermediário' : 'Básico'
   const slug = 'educacao-financeira-inventor-' + tier
   const path = (name: string) => fileURLToPath(new URL('../' + name, import.meta.url))
   const source = ['01', '02'].flatMap((part) => {
@@ -33,7 +40,14 @@ for (const tier of ['basico', 'intermediario'] as const) {
     throw new Error('Faltam missões no mapa.')
   const ns = 'informach.educacao-financeira'
   const lines = new Set<string>()
-  if (!mid) for (const line of Object.values(demos).flat()) lines.add(line)
+  if (advanced) {
+    for (const line of [
+      'Use o resultado da simulação para decidir.',
+      'Agora, teste sua conclusão com uma mudança.',
+      'Você usou o resultado para decidir.',
+    ])
+      lines.add(line)
+  } else if (!mid) for (const line of Object.values(demos).flat()) lines.add(line)
   else
     for (const line of ['Mudou uma condição. O que acontece agora?', 'Você conferiu o que mudou.'])
       lines.add(line)
@@ -67,7 +81,7 @@ for (const tier of ['basico', 'intermediario'] as const) {
     const home = old.content.variants[0]
     if (!home) throw new Error(key)
     const keys = rounds.map((_, j) => 'rodada-' + (j + 1))
-    const skill = old.content.objectives[0]?.observableResult
+    const skill = advanced ? game.skill : old.content.objectives[0]?.observableResult
     if (!skill || !rounds[0]) throw Error(key)
     return {
       sourceNamespace: ns,
@@ -75,7 +89,7 @@ for (const tier of ['basico', 'intermediario'] as const) {
       contentVersion: 3,
       content: {
         ...old.content,
-        title: inventorTitle(title, mid ? tier : undefined),
+        title: inventorTitle(title, tier === 'basico' ? undefined : tier),
         startingInstructions: rounds[0].prompt,
         objectives: old.content.objectives.map((o) => ({ ...o, criterionKeys: keys })),
         criteria: keys.map((k, j) => ({
@@ -101,7 +115,9 @@ for (const tier of ['basico', 'intermediario'] as const) {
             title: 'Jogar',
             authorialContribution: 'Manipular os objetos, fazer escolhas e conferir o resultado.',
             supports: [
-              'Demonstração em três passos, leitura em voz alta e pistas.',
+              advanced
+                ? 'Demonstração em quatro quadros, leitura em voz alta e pistas.'
+                : 'Demonstração em três passos, leitura em voz alta e pistas.',
               'Caderno de investigação com duas tentativas para comparar.',
               'Toque como alternativa ao arraste.',
             ],
@@ -124,7 +140,9 @@ for (const tier of ['basico', 'intermediario'] as const) {
               }
               return {
                 key: keys[j],
-                title: [mid ? 'Modelar' : 'Explorar', 'Investigar', 'Justificar'][j],
+                title: advanced
+                  ? ['Investigar', 'Comparar', 'Argumentar'][j]
+                  : [mid ? 'Modelar' : 'Explorar', 'Investigar', 'Justificar'][j],
                 learnerDocument: null,
                 workspace: {
                   kind: 'interactive',

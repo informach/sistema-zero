@@ -24,6 +24,7 @@ import { EXPLORADOR_AVANCADO_ACTIVITIES } from '@sistemazero/core/activity-games
 import { EXPLORADOR_INTERMEDIARIO_ACTIVITIES } from '@sistemazero/core/activity-games/catalog-explorador-intermediario'
 import { FAISCA_FINANCAS_BASICO_ACTIVITIES } from '@sistemazero/core/activity-games/catalog-financas'
 import {
+  inventorAdvancedCatalogue,
   inventorCatalogue,
   inventorIntermediateCatalogue,
 } from '@sistemazero/core/activity-games/catalog-inventor'
@@ -134,11 +135,15 @@ const ROUNDS = FAISCA_BASICO_ACTIVITIES.flatMap((activity) =>
 
 /** As rodadas da Educação financeira (chave `ef-jogo-rodada`): moedinhas, preços e escolhas. */
 
-const INVENTOR_GAMES = [...inventorCatalogue, ...inventorIntermediateCatalogue]
+const INVENTOR_GAMES = [
+  ...inventorCatalogue,
+  ...inventorIntermediateCatalogue,
+  ...inventorAdvancedCatalogue,
+]
 const INVENTOR_ROUNDS = INVENTOR_GAMES.flatMap((activity) =>
   activity.rounds.map((round, index) => ({
     key:
-      (activity.tier ? 'inventor-fin-intermediario-' : 'inventor-fin-') +
+      (activity.tier ? `inventor-fin-${activity.tier}-` : 'inventor-fin-') +
       activity.number +
       '-' +
       index,
@@ -406,7 +411,7 @@ export function ActivityFaiscaGameEditor({ id, value, disabled, onChange }: Prop
               key={game.key}
               label={
                 'Educação financeira · Inventor · ' +
-                (game.tier ? 'Intermediário' : 'Básico') +
+                (game.tier === 'avancado' ? 'Avançado' : game.tier ? 'Intermediário' : 'Básico') +
                 ' · ' +
                 game.title
               }
@@ -515,7 +520,7 @@ export function ActivityFaiscaGameEditor({ id, value, disabled, onChange }: Prop
           <code>
             {config.mechanic === 'fin_inventor'
               ? config.tier
-                ? 'core/src/activity-games/inventor-intermediario-cenas.json'
+                ? `core/src/activity-games/inventor-${config.tier}-cenas.json`
                 : 'core/src/activity-games/inventor-cenas.json'
               : config.mechanic === 'fin_construtor'
                 ? config.tier

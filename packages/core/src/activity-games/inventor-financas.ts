@@ -3,6 +3,7 @@ import data from './inventor-cenas.json'
 
 export { default as inventorDemos } from './inventor-demonstracoes.json'
 
+import advanced from './inventor-avancado-cenas.json'
 import middle from './inventor-intermediario-cenas.json'
 
 // Evita propagar a união de todos os cenários JSON pelos consumidores do jogo.
@@ -35,11 +36,14 @@ type InventorActivity = {
     forecast?: string[]
   }[]
 }
+export const inventorAdvancedGames: InventorActivity[] = advanced
 export const inventorIntermediateGames: InventorActivity[] = middle
 export const inventorGames: InventorActivity[] = data
-export const inventorTitle = (title: string, tier?: 'intermediario') =>
-  title + ' · Finanças do Inventor · ' + (tier ? 'Intermediário' : 'Básico')
-const tier = z.literal('intermediario').optional()
+export const inventorTitle = (title: string, tier?: 'intermediario' | 'avancado') =>
+  title +
+  ' · Finanças do Inventor · ' +
+  (tier === 'avancado' ? 'Avançado' : tier ? 'Intermediário' : 'Básico')
+const tier = z.enum(['intermediario', 'avancado']).optional()
 
 const mechanic = z.literal('fin_inventor')
 const values = z.array(z.number().int().min(-12).max(20)).min(1).max(5).readonly()
@@ -80,10 +84,15 @@ export const inventorSolution = z
 export type InventorConfig = z.infer<typeof inventorConfig>
 export type InventorPlay = z.infer<typeof inventorPlay>
 export type InventorSolution = z.infer<typeof inventorSolution>
+export function inventorCollection(tier: InventorConfig['tier']) {
+  return tier === 'avancado'
+    ? inventorAdvancedGames
+    : tier
+      ? inventorIntermediateGames
+      : inventorGames
+}
 export function inventorScene(c: InventorConfig) {
-  const scene = (c.tier ? inventorIntermediateGames : inventorGames)[c.game - 1]?.rounds[
-    c.round - 1
-  ]
+  const scene = inventorCollection(c.tier)[c.game - 1]?.rounds[c.round - 1]
   if (!scene) throw Error('Rodada desconhecida.')
   return scene
 }
@@ -119,7 +128,7 @@ export function inventorBoard(c: InventorConfig, p: InventorPlay) {
   const valid =
     possible(p.values) &&
     (!p.proving || Boolean(scene.proof)) &&
-    (p.guess === undefined || (c.tier === 'intermediario' && c.round === 2)) &&
+    (p.guess === undefined || (c.tier !== undefined && c.round === 2)) &&
     (p.reason === -1 || p.proving) &&
     (p.trials?.every(possible) ?? true)
   return { valid, ready: valid && p.values.some((v, i) => v !== scene.init[i]) }

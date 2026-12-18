@@ -20,7 +20,7 @@ import {
   faiscaPointInStroke,
   faiscaSameShape,
 } from './geometry'
-import { inventorGames, inventorIntermediateGames, inventorScene } from './inventor-financas'
+import { inventorCollection, inventorScene } from './inventor-financas'
 import { orientarInventor } from './inventor-retorno'
 import { prontoNoPlano, respostaDoPlano } from './planejamento'
 import {
@@ -146,9 +146,13 @@ export function evaluateFaiscaGame(
     if (scene.proof) {
       if (!play.proving || play.reason < 0)
         return notYet(
-          turn
-            ? 'Mudou uma condição. O que acontece agora?'
-            : 'Dados conferidos. Qual conclusão combina com eles?',
+          config.tier === 'avancado'
+            ? turn
+              ? 'Use o resultado da simulação para decidir.'
+              : 'Agora, teste sua conclusão com uma mudança.'
+            : turn
+              ? 'Mudou uma condição. O que acontece agora?'
+              : 'Dados conferidos. Qual conclusão combina com eles?',
           summary,
           ['justificar'],
         )
@@ -156,17 +160,19 @@ export function evaluateFaiscaGame(
         return notYet(
           ('cue' in scene && scene.cue) ||
             'Confira de novo. ' +
-              ((config.tier ? inventorIntermediateGames : inventorGames)[config.game - 1]
-                ?.words[3] ?? scene.h),
+              (inventorCollection(config.tier)[config.game - 1]?.words[3] ?? scene.h),
           summary,
           ['justificativa'],
         )
     }
-    const response = turn
-      ? 'Você conferiu o que mudou.'
-      : config.round === 3
-        ? 'Você usou evidências para justificar sua decisão.'
-        : done
+    const response =
+      config.tier === 'avancado' && turn
+        ? 'Você usou o resultado para decidir.'
+        : turn
+          ? 'Você conferiu o que mudou.'
+          : config.round === 3
+            ? 'Você usou evidências para justificar sua decisão.'
+            : done
     const prediction = play.guess && solution.prediction ? '\n' + solution.prediction : ''
     return ok(response + '\n' + solution.lesson + prediction, summary)
   }

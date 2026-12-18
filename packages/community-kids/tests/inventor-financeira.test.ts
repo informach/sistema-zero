@@ -12,11 +12,11 @@ import {
   financeTier,
 } from '../src/components/kids/construtor/financeira-progress'
 
-for (const level of ['basico', 'intermediario'] as const)
+for (const level of ['basico', 'intermediario', 'avancado'] as const)
   test(
     'Inventor · ' + level + ' · identifica apenas as 46 atividades e as rodadas da revisão jogável',
     async () => {
-      const tier = level === 'basico' ? 'inventor' : 'inventor-intermediario'
+      const tier = level === 'basico' ? 'inventor' : (`inventor-${level}` as const)
       const file = resolve(
         import.meta.dirname,
         '../../../docs/aulas-interativas/inventor/educacao-financeira/nativo/educacao-financeira-inventor-' +
@@ -36,7 +36,7 @@ for (const level of ['basico', 'intermediario'] as const)
         expect(financeTier(content.title)).toBe(tier)
         expect(financeNumber(content.title)).toBe(i + 1)
         expect(financeGame(content)).toBe(i + 1)
-        if (level === 'intermediario') {
+        if (level !== 'basico') {
           const steps = content.steps.map((step) => {
             const w = step.workspace
             if (
