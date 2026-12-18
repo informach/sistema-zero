@@ -36,6 +36,7 @@ bun docs/aulas-interativas/matematica-olimpica/producao/faca-voce-faisca.ts
 bun docs/aulas-interativas/matematica-olimpica/producao/faca-voce-explorador.ts
 bun docs/aulas-interativas/matematica-olimpica/producao/faca-voce-construtor.ts
 bun docs/aulas-interativas/matematica-olimpica/producao/faca-voce-inventor.ts
+bun docs/aulas-interativas/matematica-olimpica/producao/faca-voce-arquiteto.ts
 python docs/aulas-interativas/matematica-olimpica/producao/diagramar.py
 bun docs/aulas-interativas/matematica-olimpica/producao/gerar-caderno.ts
 python docs/aulas-interativas/matematica-olimpica/producao/renderizar.py
@@ -51,6 +52,8 @@ O `faca-voce-explorador.ts` faz o mesmo nas 18 aulas do Explorador (catálogo `A
 O `faca-voce-construtor.ts` faz o mesmo nas 25 aulas do Construtor (catálogo `AULAS_CONSTRUTOR`): a seção entra antes do vídeo 7 nas aulas 1 a 15 e depois do vídeo 2 nas aulas 16 a 25, no lugar da pergunta de múltipla escolha. Cada momento tem o plano visível e um registro parcial completado pelo teclado numérico de toque. Com `--check`, só confere.
 
 O `faca-voce-inventor.ts` faz o mesmo nas 32 aulas do Inventor (catálogo `AULAS_INVENTOR`): a seção entra antes do vídeo 7 nas aulas 1 a 18 e depois do vídeo 2 nas aulas 19 a 32, no lugar da pergunta de múltipla escolha ("1.214285714"). Além do plano e do registro, cada momento pede uma previsão antes de fazer e termina com o "Por quê?": a criança escolhe a razão certa entre três cartões. Com `--check`, só confere.
+
+O `faca-voce-arquiteto.ts` faz o mesmo nas 38 aulas do Arquiteto (catálogo `AULAS_ARQUITETO`): a seção entra antes do vídeo 7 nas aulas 1 a 22 e depois do vídeo 2 nas aulas 23 a 38, no lugar da pergunta de múltipla escolha ("0.214285714"); as aulas 3, 8, 21 e 22, que não tinham pergunta, ganham a seção também. Cada momento pede uma previsão antes de fazer e termina com a revisão da solução de um colega: a criança toca a linha com o erro e escolhe a correção entre três cartões. Com `--check`, só confere.
 
 As capas ilustradas já estão no pacote; a reprodução não gera novas imagens nem substitui personagens automaticamente. O estágio `diagramar.py` organiza o conteúdo, e o estágio `gerar-caderno.ts` aplica as peças visuais oficiais. A renderização mede e pagina no navegador antes de salvar o PDF. O Word usa essa paginação e é conferido novamente no Word.
 
