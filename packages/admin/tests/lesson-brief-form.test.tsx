@@ -4,7 +4,11 @@
  */
 import { expect, test } from 'bun:test'
 import { GlobalRegistrator } from '@happy-dom/global-registrator'
-import { lessonBriefIssue, moldaLessonBlockIssue } from '@sistemazero/core/learning'
+import {
+  type LessonBrief,
+  lessonBriefIssue,
+  moldaLessonBlockIssue,
+} from '@sistemazero/core/learning'
 import {
   type BlockForm,
   briefFormFromContent,
@@ -35,7 +39,7 @@ const esperado = {
   publico: 'a turma do 6º ano, no tablet',
   criterios: ['Dá para ler de longe', 'Usa no máximo três cores'],
   pedirTeste: true,
-}
+} satisfies LessonBrief
 
 const pinta = (patch: Partial<BlockForm> = {}): BlockForm => ({
   ...EMPTY_BLOCK,
