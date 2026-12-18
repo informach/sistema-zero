@@ -373,11 +373,12 @@ async function lerLimites(
   id: string,
   permissoes: CriancaPermissoes,
   irmaos: readonly string[],
+  pendente: boolean,
 ): Promise<LimitesDaCrianca> {
   const [controles, uso, aparelhos, arquipelago] = await Promise.all([
     permissoes.decide ? lerControles(request, routes, id) : null,
     permissoes.decide && permissoes.semana ? lerUso(request, routes, id) : null,
-    permissoes.organiza ? lerAparelhos(request, routes, id) : null,
+    permissoes.organiza && !pendente ? lerAparelhos(request, routes, id) : null,
     permissoes.decide ? lerArquipelago(request, routes, id) : null,
   ])
   return { controles, uso, aparelhos, arquipelago, irmaos }
@@ -615,7 +616,9 @@ export async function readChildPage(
     aba === 'semana' && permissoes.semana
       ? lerSemana(request, routes, origem, profileId, permissoes)
       : null,
-    aba === 'limites' ? lerLimites(request, routes, profileId, permissoes, irmaos) : null,
+    aba === 'limites'
+      ? lerLimites(request, routes, profileId, permissoes, irmaos, crianca.pendente)
+      : null,
     aba === 'autorizacoes' ? lerAutorizacoes(request, profileId, permissoes, visaoDoSelo) : null,
     aba === 'perfil'
       ? permissoes.semana

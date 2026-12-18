@@ -7,6 +7,13 @@ export class AgeAssessmentSubjectNotFoundError extends DomainError {
   }
 }
 
+export class ProfileAgeNotCoveredError extends DomainError {
+  readonly code = 'PROFILE_AGE_NOT_COVERED'
+  constructor() {
+    super('A regra de acesso educacional não cobre a idade informada.')
+  }
+}
+
 export class AgeAssessmentConflictError extends DomainError {
   readonly code = 'AGE_ASSESSMENT_CONFLICT'
   constructor() {

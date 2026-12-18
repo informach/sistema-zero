@@ -22,6 +22,8 @@ export function guardianErrorCode(cause: unknown) {
 }
 export function guardianErrorMessage(code: string) {
   const messages: Record<string, string> = {
+    PROFILE_AGE_NOT_COVERED:
+      'A regra de acesso ao Kids ainda não cobre essa idade. O perfil não foi criado. Procure a Ajuda da Família.',
     UNAUTHORIZED: 'Entre novamente na área dos responsáveis para continuar.',
     PARENT_REAUTH_REQUIRED:
       'Esta alteração precisa de uma autenticação recente. Entre novamente para confirmar.',

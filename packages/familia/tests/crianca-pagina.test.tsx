@@ -220,6 +220,19 @@ describe('a aba Semana', () => {
 })
 
 describe('a aba Limites e aparelhos', () => {
+  test('perfil pendente explica a ativação sem oferecer entrada ou autorização', () => {
+    const chamadas = install()
+    const pagina = paginaDoTheo({ aba: 'limites' })
+    render(
+      <CriancaPaginaView pagina={{ ...pagina, crianca: { ...pagina.crianca, pendente: true } }} />,
+    )
+    expect(screen.getByRole('link', { name: 'Pedir ajuda com a ativação' })).toBeTruthy()
+    expect(screen.queryByRole('button', { name: /Abrir o Kids/ })).toBeNull()
+    expect(screen.queryByRole('button', { name: 'Autorizar aparelho' })).toBeNull()
+    expect(screen.queryByText(/Não deu para ler agora/)).toBeNull()
+    expect(chamadas).toEqual([])
+  })
+
   test('tempo por dia, aparelhos, No Arquipélago e as chaves, sem ler de novo no navegador', () => {
     const chamadas = install()
     render(<CriancaPaginaView pagina={paginaDoTheo({ aba: 'limites' })} />)
