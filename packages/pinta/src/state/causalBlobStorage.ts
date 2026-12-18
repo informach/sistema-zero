@@ -10,21 +10,40 @@ import {
 const probes = new WeakMap<UseStore, Promise<boolean>>()
 const buffers = new WeakMap<Blob, ArrayBuffer>()
 
+function blobRefused(error: unknown) {
+  return (
+    error instanceof DOMException &&
+    (error.name === 'DataCloneError' || error.name === 'UnknownError')
+  )
+}
+
 function needsBuffers(open: UseStore) {
   let probe = probes.get(open)
   if (!probe) {
     probe = open(
       'readwrite',
       (store) =>
-        new Promise<boolean>((resolve) => {
+        new Promise<boolean>((resolve, reject) => {
           const tx = store.transaction
           const key = 'pinta:probe:blob'
           tx.oncomplete = () => resolve(false)
-          tx.onabort = () => resolve(tx.error?.name === 'UnknownError')
-          store.add(new Blob(['x']), key)
+          tx.onabort = () => {
+            if (blobRefused(tx.error)) resolve(true)
+            else reject(tx.error ?? new Error('A verificação do armazenamento foi interrompida.'))
+          }
+          try {
+            store.add(new Blob(['x']), key)
+          } catch (error) {
+            // Alguns navegadores recusam a cópia antes de criar a requisição.
+            if (!blobRefused(error)) throw error
+            resolve(true)
+            return
+          }
           store.delete(key)
         }),
     )
+    // Uma conexão fechada ou uma falha de cota não define o suporte do navegador.
+    void probe.catch(() => probes.delete(open))
     probes.set(open, probe)
   }
   return probe
