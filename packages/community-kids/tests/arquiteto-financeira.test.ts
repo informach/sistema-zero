@@ -13,13 +13,13 @@ import {
   financeTier,
 } from '../src/components/kids/construtor/financeira-progress'
 
-for (const level of ['basico', 'intermediario'] as const)
+for (const level of ['basico', 'intermediario', 'avancado'] as const)
   test(
     'Arquiteto · ' +
       level +
       ' · identifica apenas as 48 atividades e as rodadas da revisão jogável',
     async () => {
-      const tier = level === 'basico' ? 'arquiteto' : 'arquiteto-intermediario'
+      const tier = level === 'basico' ? 'arquiteto' : (`arquiteto-${level}` as const)
       const file = resolve(
         import.meta.dirname,
         '../../../docs/aulas-interativas/arquiteto/educacao-financeira/nativo/educacao-financeira-arquiteto-' +
@@ -37,11 +37,15 @@ for (const level of ['basico', 'intermediario'] as const)
         if (!variant) throw Error('Sem variante')
         const content = toLearnerActivityContent(c, variant.id)
         if (!content) throw Error('Atividade sem conteúdo para a criança')
-        if (level === 'intermediario' && i === 0) {
+        if (level !== 'basico' && i === 0) {
           expect(
             financeGame({ ...content, title: 'O caixa da feira · Finanças do Arquiteto · Básico' }),
           ).toBeUndefined()
         }
+        if (level === 'avancado')
+          expect(
+            financeGame({ ...content, title: content.title.replace('Avançado', 'Intermediário') }),
+          ).toBeUndefined()
         expect(financeTier(content.title)).toBe(tier)
         expect(financeNumber(content.title)).toBe(i + 1)
         expect(financeGame(content)).toBe(i + 1)

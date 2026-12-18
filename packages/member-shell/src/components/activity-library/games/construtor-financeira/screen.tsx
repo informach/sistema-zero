@@ -10,6 +10,7 @@ import { useNarracaoZappy } from '../../../use-narracao-zappy'
 
 export type FinanceEdition =
   | FinanceTier
+  | 'arquiteto-avancado'
   | 'arquiteto-intermediario'
   | 'arquiteto'
   | 'inventor'
@@ -108,22 +109,24 @@ const Screen = lazy(async () => {
       <dialog
         ref={dialog}
         aria-label={
-          tier === 'arquiteto-intermediario'
-            ? 'Educação financeira · Arquiteto · Intermediário'
-            : tier === 'arquiteto'
-              ? 'Educação financeira · Arquiteto · Básico'
-              : tier === 'inventor-avancado'
-                ? 'Educação financeira · Inventor · Avançado'
-                : tier === 'inventor-intermediario'
-                  ? 'Educação financeira · Inventor · Intermediário'
-                  : tier === 'inventor'
-                    ? 'Educação financeira · Inventor · Básico'
-                    : 'Educação financeira · Construtor · ' +
-                      (tier === 'avancado'
-                        ? 'Avançado'
-                        : tier === 'intermediario'
-                          ? 'Intermediário'
-                          : 'Básico')
+          tier === 'arquiteto-avancado'
+            ? 'Educação financeira · Arquiteto · Avançado'
+            : tier === 'arquiteto-intermediario'
+              ? 'Educação financeira · Arquiteto · Intermediário'
+              : tier === 'arquiteto'
+                ? 'Educação financeira · Arquiteto · Básico'
+                : tier === 'inventor-avancado'
+                  ? 'Educação financeira · Inventor · Avançado'
+                  : tier === 'inventor-intermediario'
+                    ? 'Educação financeira · Inventor · Intermediário'
+                    : tier === 'inventor'
+                      ? 'Educação financeira · Inventor · Básico'
+                      : 'Educação financeira · Construtor · ' +
+                        (tier === 'avancado'
+                          ? 'Avançado'
+                          : tier === 'intermediario'
+                            ? 'Intermediário'
+                            : 'Básico')
         }
         onCancel={(e) => e.preventDefault()}
         style={{

@@ -1,5 +1,6 @@
 import type { ActivityPlayerView } from '@sistemazero/core/activity-attempts'
 import {
+  arquitetoAdvancedGames,
   arquitetoGames,
   arquitetoIntermediateGames,
   arquitetoTitle,
@@ -42,6 +43,9 @@ inventorIntermediateGames.forEach((g, i) => {
 inventorAdvancedGames.forEach((g, i) => {
   titles.set(inventorTitle(g.title, 'avancado'), { game: i + 1, tier: 'inventor-avancado' })
 })
+arquitetoAdvancedGames.forEach((g, i) => {
+  titles.set(arquitetoTitle(g.title, 'avancado'), { game: i + 1, tier: 'arquiteto-avancado' })
+})
 arquitetoIntermediateGames.forEach((g, i) => {
   titles.set(arquitetoTitle(g.title, 'intermediario'), {
     game: i + 1,
@@ -72,7 +76,7 @@ export function financeGame(content: LearnerActivityContent) {
         c.mechanic !== 'fin_construtor') ||
       (c.mechanic === 'fin_arquiteto'
         ? c.tier
-          ? 'arquiteto-intermediario'
+          ? `arquiteto-${c.tier}`
           : 'arquiteto'
         : c.mechanic === 'fin_inventor'
           ? c.tier

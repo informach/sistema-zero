@@ -321,7 +321,7 @@ function calculate(n, r, x, y) {
   }
 }
 
-export function model(scene, n, r) {
+export function model(scene, n, r, simulate = calculate) {
   const v = scene.visual
   if (scene.kind === 'pair')
     return {
@@ -340,10 +340,15 @@ export function model(scene, n, r) {
   if (scene.kind === 'link') return { ...scene }
   const controls = v.controls.map((c) => ({ ...c, show: (x) => c.labels[c.values.indexOf(x)] }))
   const values = (s) => s.map((j, i) => controls[i].values[j])
-  const read = (s) => calculate(n, r, ...values(s))
+  const read = (s) => simulate(n, r, ...values(s))
+  const advanced = simulate !== calculate
+  const comparison = n === 44
+  const advancedSeries = (x, j) =>
+    interest(comparison ? v.capital : x, comparison ? x / 100 : 0.1, j)[+(n !== 9)]
   return {
     ...scene,
     table: true,
+    weights: advanced && n === 45,
     turn: Boolean(scene.evidence),
     id: n,
     price: v.price,
@@ -352,12 +357,16 @@ export function model(scene, n, r) {
     capital: v.capital,
     series: !v.series
       ? undefined
-      : n === 26
-        ? (x, i) => x * 1.1 ** i
-        : n === 45
-          ? (_, i) => 100 * (1 + (r ? 0.015 : 0.01)) ** i
-          : (x, i) => interest(v.capital, x / 100, i)[+(n !== 9)],
-    cost: (i, y) => 100 * (1 + y / 100) ** i,
+      : advanced
+        ? advancedSeries
+        : n === 26
+          ? (x, i) => x * 1.1 ** i
+          : n === 45
+            ? (_, i) => 100 * (1 + (r ? 0.015 : 0.01)) ** i
+            : (x, i) => interest(v.capital, x / 100, i)[+(n !== 9)],
+    cost: advanced
+      ? (j, x) => interest(v.capital, x / 100, j)[0]
+      : (i, y) => 100 * (1 + y / 100) ** i,
     controls,
     values,
     read,

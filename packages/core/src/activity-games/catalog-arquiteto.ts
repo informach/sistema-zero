@@ -1,6 +1,8 @@
 /** Só autoria e importação. Não exportar pelo módulo público dos jogos. */
 
+import advancedKeys from './arquiteto-avancado-gabarito.json'
 import {
+  arquitetoAdvancedGames,
   arquitetoGames,
   arquitetoIntermediateGames,
   arquitetoIssue,
@@ -9,9 +11,14 @@ import {
 import keys from './arquiteto-gabarito.json'
 import midKeys from './arquiteto-intermediario-gabarito.json'
 
-function catalogue(tier?: 'intermediario') {
-  const games = tier ? arquitetoIntermediateGames : arquitetoGames
-  const solutions = tier ? midKeys : keys
+function catalogue(tier?: 'intermediario' | 'avancado') {
+  const games =
+    tier === 'avancado'
+      ? arquitetoAdvancedGames
+      : tier
+        ? arquitetoIntermediateGames
+        : arquitetoGames
+  const solutions = tier === 'avancado' ? advancedKeys : tier ? midKeys : keys
   return games.map((game, i) => {
     const source = solutions[i]
     if (source?.rounds.length !== 3 || game.rounds.length !== 3)
@@ -40,3 +47,4 @@ function catalogue(tier?: 'intermediario') {
 }
 export const arquitetoCatalogue = catalogue()
 export const arquitetoIntermediateCatalogue = catalogue('intermediario')
+export const arquitetoAdvancedCatalogue = catalogue('avancado')

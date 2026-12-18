@@ -6,11 +6,13 @@ import {
   parseFaiscaGameState,
 } from '../src/activity-games'
 import {
+  arquitetoAdvancedGames,
   arquitetoGames,
   arquitetoIntermediateGames,
   arquitetoTitle,
 } from '../src/activity-games/arquiteto-financas'
 import {
+  arquitetoAdvancedCatalogue,
   arquitetoIntermediateCatalogue,
   arquitetoCatalogue as catalogue,
 } from '../src/activity-games/catalog-arquiteto'
@@ -24,10 +26,19 @@ import { materializeActivityManifestContent } from '../src/activity-manifests/co
 import { parseActivityManifestJson } from '../src/activity-manifests/schemas'
 
 const doc = resolve(import.meta.dirname, '../../../docs/aulas-interativas')
-for (const level of ['basico', 'intermediario'] as const) {
+for (const level of ['basico', 'intermediario', 'avancado'] as const) {
+  const advanced = level === 'avancado'
   const mid = level === 'intermediario'
-  const games = mid ? arquitetoIntermediateGames : arquitetoGames
-  const roundsByGame = mid ? arquitetoIntermediateCatalogue : catalogue
+  const games = advanced
+    ? arquitetoAdvancedGames
+    : mid
+      ? arquitetoIntermediateGames
+      : arquitetoGames
+  const roundsByGame = advanced
+    ? arquitetoAdvancedCatalogue
+    : mid
+      ? arquitetoIntermediateCatalogue
+      : catalogue
   const slug = 'educacao-financeira-arquiteto-' + level
   const path = 'arquiteto/educacao-financeira/nativo/' + slug
   async function read(part: string) {
@@ -142,7 +153,7 @@ for (const level of ['basico', 'intermediario'] as const) {
             ).toThrow()
           }
         }
-      expect(passed).toBe(mid ? 146 : 154)
+      expect(passed).toBe(advanced ? 183 : mid ? 146 : 154)
     },
   )
 
@@ -249,4 +260,58 @@ test('A demonstração de evidências usa outro caso. As fichas pertencem à úl
   expect(parsed.play.opened).toEqual(trial.play.opened)
   expect(parsed.play.audit).toEqual(trial.play.audit)
   expect(() => parseFaiscaGameState(other, trial)).toThrow()
+})
+
+test('Avançado · o ganho real usa os valores da própria estrela', () => {
+  const game = arquitetoAdvancedGames[24]
+  for (const [j, target] of [
+    [0, [110, 105]],
+    [1, [112, 106]],
+  ] as const) {
+    const round = arquitetoAdvancedCatalogue[24]?.rounds[j]
+    const controls = game?.rounds[j]?.visual.controls
+    if (!round || !controls) throw Error('Falta a simulação da cesta')
+    const prices = round.solution.accepted.map((row) => row.map((v, i) => controls[i]?.values[v]))
+    expect(prices).toEqual([[...target]])
+  }
+})
+test('Avançado · o orçamento aceita todas as divisões viáveis e exige alcançar a meta a tempo', () => {
+  const game = arquitetoAdvancedGames[42]
+  for (const [r, available, months, target] of [
+    [0, 400, 8, 1200],
+    [1, 570, 10, 1800],
+  ] as const) {
+    const round = arquitetoAdvancedCatalogue[42]?.rounds[r]
+    const [leisure, saving] = game?.rounds[r]?.visual.controls ?? []
+    if (!round || !leisure || !saving) throw Error('Falta o plano')
+    const { config, solution } = round
+    for (const [a, x] of leisure.values.entries())
+      for (const [b, y] of saving.values.entries()) {
+        const res = evaluateFaiscaGame(config, solution, {
+          kind: 'faisca_game',
+          play: {
+            mechanic: config.mechanic,
+            values: [a, b],
+            reason: solution.reason,
+            proving: r === 1,
+          },
+        })
+        expect(res.result === 'passed').toBe(
+          x > 0 && x + y <= available && 200 + months * y >= target,
+        )
+      }
+  }
+})
+test('Avançado · os exemplos de argumentação são próprios e distintos do desafio', () => {
+  expect(arquitetoAdvancedGames.filter((g) => g.sources?.length === 9)).toHaveLength(20)
+  const examples = new Set<string>()
+  for (const game of arquitetoAdvancedGames) {
+    const third = game.rounds[2]
+    if (!third?.training) throw Error('Falta o treino')
+    expect(third.training.items).toHaveLength(3)
+    expect(third.training.q).not.toBe(third.q)
+    expect(third.lines).toHaveLength(4)
+    examples.add(third.training.q)
+  }
+  expect(examples.size).toBe(48)
 })
