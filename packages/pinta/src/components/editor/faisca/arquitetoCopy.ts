@@ -220,6 +220,11 @@ export const ARQUITETO_COPY = {
     tritanopia: 'Tritanopia',
     silhueta: 'Silhueta',
     longe: 'De longe',
+    // As vistas do Molda (um critério conferido "de frente"): no Pinta, só o nome.
+    frente: 'De frente',
+    lado: 'De lado',
+    cima: 'De cima',
+    perspectiva: 'Em perspectiva',
   } satisfies Record<ArquitetoContexto, string>,
   contextoAria: (nome: string) => `O desenho: ${nome}`,
   nenhumContexto: 'Ligue um contexto na coluna para ver o desenho nele.',
@@ -299,15 +304,22 @@ export const ARQUITETO_COPY = {
   quandoDica: 'quando pula',
   guardarSeta: 'Guardar seta',
   setaSemQuando: 'Uma seta precisa de dois estados diferentes e do "quando".',
-  setaGuardada: 'Seta guardada neste aparelho.',
+  setaGuardada: 'Seta guardada no desenho.',
+  setaTirada: 'Seta tirada do desenho.',
   tirarSeta: 'Tirar a seta',
-  setasNota: 'As setas ficam guardadas neste aparelho.',
+  setasNota: 'As setas vão junto com o desenho, no arquivo.',
   continuidade: 'Continuidade e ritmo',
   semSalto: 'O último quadro volta ao primeiro sem salto.',
   salto: (de: number, para: number) =>
     `Do quadro ${de} para o ${para}, uma parte salta de uma vez.`,
   saltoSelo: 'salto',
   irAoSalto: (n: number) => `Ir ao quadro ${n}`,
+  suavizar: (n: number) => `Suavizar o quadro ${n}`,
+  suavizado: (n: number, passou: boolean) =>
+    passou
+      ? `Quadro ${n} suavizado: a parte que saltava ficou no meio do caminho. A continuidade passou.`
+      : `Quadro ${n} suavizado, mas ainda há um salto. Confira os quadros vizinhos.`,
+  nadaASuavizar: 'Nada para suavizar: a parte que salta não aparece nos quadros vizinhos.',
   ritmo: (fps: number) =>
     `${fps} quadros por segundo: cada quadro fica ${Math.round(1000 / fps)} ms.`,
   umQuadro: 'Com um quadro só, o estado é uma pose parada.',
@@ -326,6 +338,7 @@ export const ARQUITETO_COPY = {
   aindaNaoSei: 'Ainda não sei',
   aindaNaoSeiDica: 'a dúvida que fica',
   guardar: 'Guardar',
+  falarDecisao: 'Falar em vez de escrever',
   decisaoIncompleta:
     'Uma decisão precisa de "decidi" e do critério. "O que vi" e "ainda não sei" podem vir depois.',
   decisaoGuardada: 'Decisão guardada no projeto. Ela vai junto no arquivo.',
@@ -379,6 +392,16 @@ export const ARQUITETO_COPY = {
     nome: 'Tritanopia no Conferir',
     nota: 'Mostra também como alguém com tritanopia pode ver.',
   },
+  // Usar no jogo (no fim do Conferir).
+  usarNoJogo: 'Usar no jogo',
+  usarSemCriterios: 'Antes de usar no jogo, escreva um critério e confira o desenho nele.',
+  usarFaltam: (n: number) =>
+    n === 1
+      ? 'Ainda falta conferir 1 critério antes de usar no jogo.'
+      : `Ainda falta conferir ${n} critérios antes de usar no jogo.`,
+  usarNaoPassou: (nomes: string) =>
+    `Não passou: ${nomes}. Mude o desenho e confira de novo antes de usar no jogo.`,
+  usarNota: 'Vai para o jogo quando todos os seus critérios estiverem conferidos.',
   // Rodapé.
   todosAtalhos: 'todos os atalhos',
   zappy: 'Zappy',

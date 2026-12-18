@@ -33,6 +33,7 @@ import { PintaLesson } from '../../../../lesson/PintaLesson'
 import { createMemoryPersistence } from '../../../../state/memoryPersistence'
 import { clearIdbMock } from '../../../../testing/idbMock'
 import { PintaApp } from '../../../PintaApp'
+import { ARQUITETO_COPY as C } from '../arquitetoCopy'
 import { PIXEL_FAIXA_COPY as P } from './pixelFaixaCopy'
 
 setDefaultTimeout(20_000)
@@ -447,5 +448,222 @@ describe('na aula', () => {
     await waitFor(() => expect(screen.queryByRole('dialog') !== null).toBe(true))
     const festa = within(screen.getByRole('dialog'))
     expect(festa.queryByRole('button', { name: COPY.faisca.meusDesenhos }) !== null).toBe(true)
+  })
+})
+
+/** Um personagem com um pedaço de 2 x 1 pintado em (4, 5) e (5, 5), cores 1 e 2. */
+function comPedaco(extra: Partial<PixelSpriteAsset> = {}): PixelSpriteAsset {
+  const asset = sprite()
+  const cel = asset.animations[0]?.frames[0]?.[0]
+  if (!cel) throw new Error('quadro esperado')
+  cel.data[5 * cel.width + 4] = 1
+  cel.data[5 * cel.width + 5] = 2
+  return { ...asset, ...extra }
+}
+
+const celDe = (asset: PintaAsset | null) =>
+  (asset as PixelSpriteAsset | null)?.animations[0]?.frames[0]?.[0] ?? null
+const pixel = (asset: PintaAsset | null, x: number, y: number) => {
+  const cel = celDe(asset)
+  return cel ? cel.data[y * cel.width + x] : undefined
+}
+const fala = (texto: string) => screen.queryAllByText(texto).length > 0
+
+describe('girar e espelhar só o pedaço escolhido (18/12/2026)', () => {
+  test('com pedaço, Girar gira só ele (preso no quadro) e assenta num Desfazer', async () => {
+    abrir(comPedaco(), 'inventor')
+    await esperarCasca()
+    fireEvent.click(trilho().getByRole('button', { name: new RegExp(nomeDe('select')) }))
+    // Sem pedaço, os giros valem para o quadro.
+    expect(screen.queryByRole('group', { name: P.giros }) !== null).toBe(true)
+    // Ctrl+A escolhe o que está pintado (o pedaço de 2 x 1).
+    fireEvent.keyDown(window, { key: 'a', ctrlKey: true })
+    await waitFor(() =>
+      expect(screen.queryByRole('group', { name: P.girosPedaco }) !== null).toBe(true),
+    )
+    const giros = within(screen.getByRole('group', { name: P.girosPedaco }))
+    fireEvent.click(giros.getByRole('button', { name: P.girar }))
+    await waitFor(() => expect(fala(P.falaGirouPedaco)).toBe(true))
+    // Sair do Escolher assenta o pedaço: um commit.
+    fireEvent.click(trilho().getByRole('button', { name: new RegExp(nomeDe('pencil')) }))
+    // 2 x 1 vira 1 x 2 em volta do centro: (4, 4) e (4, 5). O quadro inteiro girado poria o
+    // pedaço em (10, 4) e (10, 5).
+    await waitFor(() => expect(pixel(ultimo, 4, 4)).toBe(1))
+    expect(pixel(ultimo, 4, 5)).toBe(2)
+    expect(pixel(ultimo, 5, 5)).toBe(0)
+    expect(pixel(ultimo, 10, 4)).toBe(0)
+    fireEvent.click(botao(COPY.faisca.undo))
+    await waitFor(() => expect(pixel(ultimo, 5, 5)).toBe(2))
+    expect(pixel(ultimo, 4, 4)).toBe(0)
+  })
+
+  test('com pedaço, Espelhar de lado espelha só ele', async () => {
+    abrir(comPedaco(), 'arquiteto')
+    await esperarCasca()
+    fireEvent.click(trilho().getByRole('button', { name: new RegExp(nomeDe('select')) }))
+    fireEvent.keyDown(window, { key: 'a', ctrlKey: true })
+    await waitFor(() =>
+      expect(screen.queryByRole('group', { name: P.girosPedaco }) !== null).toBe(true),
+    )
+    fireEvent.click(
+      within(screen.getByRole('group', { name: P.girosPedaco })).getByRole('button', {
+        name: P.espelharLado,
+      }),
+    )
+    fireEvent.click(trilho().getByRole('button', { name: new RegExp(nomeDe('pencil')) }))
+    await waitFor(() => expect(pixel(ultimo, 4, 5)).toBe(2))
+    expect(pixel(ultimo, 5, 5)).toBe(1)
+  })
+})
+
+describe('o Arquiteto no pixel (18/12/2026)', () => {
+  test('contextos com ícone 32 e de longe; critérios com Hipótese, Conferido e Mudou depois', async () => {
+    abrir(comPedaco(), 'arquiteto')
+    await esperarCasca()
+    fireEvent.click(botao(P.contextos))
+    const painel = () => within(screen.getByRole('dialog', { name: P.contextos }))
+    for (const nome of [P.contexto.icone, P.contexto.longe])
+      expect(painel().queryByRole('button', { name: nome }) !== null).toBe(true)
+    fireEvent.click(painel().getByRole('button', { name: P.contexto.icone }))
+    expect(painel().queryByRole('img', { name: P.contextoAria(P.contexto.icone) }) !== null).toBe(
+      true,
+    )
+    // Um critério sem contexto: nasce hipótese e a pessoa confere olhando.
+    fireEvent.change(painel().getByRole('textbox', { name: C.nomeDoCriterio }), {
+      target: { value: 'Dá para ver a capa' },
+    })
+    fireEvent.click(painel().getByRole('button', { name: C.guardarCriterio }))
+    await waitFor(() => expect(painel().queryByText(C.criterioEstado.hipotese) !== null).toBe(true))
+    // Um critério da noite com o ícone ligado pede ligar a noite.
+    fireEvent.change(painel().getByRole('textbox', { name: C.nomeDoCriterio }), {
+      target: { value: 'Aparece de noite' },
+    })
+    fireEvent.change(painel().getByRole('combobox', { name: C.contextoDoCriterio }), {
+      target: { value: 'noite' },
+    })
+    fireEvent.click(painel().getByRole('button', { name: C.guardarCriterio }))
+    await waitFor(() =>
+      expect(
+        painel().queryByRole('button', { name: `${C.marcarConferido}: Aparece de noite` }) !== null,
+      ).toBe(true),
+    )
+    fireEvent.click(
+      painel().getByRole('button', { name: `${C.marcarConferido}: Aparece de noite` }),
+    )
+    await waitFor(() => expect(fala(C.ligueOContexto(P.contexto.noite))).toBe(true))
+    // O sem contexto passa e guarda a impressão.
+    fireEvent.click(
+      painel().getByRole('button', { name: `${C.marcarConferido}: Dá para ver a capa` }),
+    )
+    await waitFor(() =>
+      expect(painel().queryByText(C.criterioEstado.conferido) !== null).toBe(true),
+    )
+    await waitFor(() =>
+      expect(typeof (ultimo as PixelSpriteAsset | null)?.arquiteto?.criterios?.[0]?.impressao).toBe(
+        'string',
+      ),
+    )
+    // Mexer depois: "Mudou depois".
+    fireEvent.click(
+      within(screen.getByRole('region', { name: P.quadros })).getByRole('button', {
+        name: P.novoQuadro,
+      }),
+    )
+    await waitFor(() => expect(painel().queryByText(C.criterioEstado.mudou) !== null).toBe(true))
+  })
+
+  test('Comparar: a alternativa guarda a A, os votos e "Ficar com a A" num Desfazer', async () => {
+    abrir(
+      comPedaco({
+        arquiteto: {
+          criterios: [
+            {
+              id: 'k1',
+              nome: 'Capa visível',
+              contexto: null,
+              estado: 'hipotese',
+              evidencia: '',
+              impressao: null,
+            },
+          ],
+        },
+      }),
+      'arquiteto',
+    )
+    await esperarCasca()
+    fireEvent.click(botao(P.comparar))
+    const painel = () => within(screen.getByRole('dialog', { name: P.comparar }))
+    expect(painel().queryByText(C.semAlternativa) !== null).toBe(true)
+    fireEvent.click(painel().getByRole('button', { name: C.fazerAlternativa }))
+    await waitFor(() =>
+      expect(typeof (ultimo as PixelSpriteAsset | null)?.arquiteto?.comparacao?.a).toBe('string'),
+    )
+    const id = (ultimo as PixelSpriteAsset).id
+    expect(localStorage.getItem(`sz:pinta:pixel:alternativa:${id}`) !== null).toBe(true)
+    // A B muda: um quadro novo.
+    fireEvent.click(
+      within(screen.getByRole('region', { name: P.quadros })).getByRole('button', {
+        name: P.novoQuadro,
+      }),
+    )
+    await waitFor(() =>
+      expect((ultimo as PixelSpriteAsset | null)?.animations[0]?.frames.length).toBe(2),
+    )
+    const votos = within(painel().getByRole('group', { name: P.votosDe('Capa visível') }))
+    fireEvent.click(votos.getByRole('button', { name: C.opcoes.A }))
+    await waitFor(() =>
+      expect((ultimo as PixelSpriteAsset | null)?.arquiteto?.comparacao?.notas.k1).toBe('A'),
+    )
+    fireEvent.click(painel().getByRole('button', { name: C.ficarCom('A') }))
+    await waitFor(() =>
+      expect((ultimo as PixelSpriteAsset | null)?.animations[0]?.frames.length).toBe(1),
+    )
+    const work = (ultimo as PixelSpriteAsset).arquiteto
+    expect(work?.comparacao?.escolhida).toBe('A')
+    expect(work?.decisoes?.[0]?.decidi).toBe(C.decidiFicar('A'))
+    expect(work?.decisoes?.[0]?.criterio).toBe('k1')
+    fireEvent.click(botao(COPY.faisca.undo))
+    await waitFor(() =>
+      expect((ultimo as PixelSpriteAsset | null)?.animations[0]?.frames.length).toBe(2),
+    )
+  })
+
+  test('Arquivo: baixa o .pinta.json; na aula sem exportar o Arquivo some', async () => {
+    abrir(comPedaco(), 'arquiteto')
+    await esperarCasca()
+    fireEvent.click(botao(P.arquivo))
+    const painel = within(screen.getByRole('dialog', { name: P.arquivo }))
+    fireEvent.click(painel.getByRole('button', { name: new RegExp(COPY.inventor.baixarEditavel) }))
+    await waitFor(() => expect(fala(P.falaBaixado)).toBe(true))
+    expect(
+      painel.queryByRole('button', { name: new RegExp(COPY.inventor.exportarImagem) }) !== null,
+    ).toBe(true)
+    cleanup()
+    FAIXA_NA_AULA.liga = true
+    render(<PintaLesson initialAsset={comPedaco()} presentation={apresentacao('arquiteto')} />)
+    await esperarCasca()
+    expect(screen.queryByRole('button', { name: P.comparar }) !== null).toBe(true)
+    expect(screen.queryByRole('button', { name: P.arquivo }) === null).toBe(true)
+  })
+
+  test('"Usar no jogo" só com projectRef e sendToStudio, e pede as três conferências', async () => {
+    const sendToStudio = mock(async () => ({ ok: true as const }))
+    abrir(comPedaco({ projectRef: { id: 'jogo-1', name: 'A patrulha' } }), 'arquiteto', {
+      sendToStudio,
+    })
+    await esperarCasca()
+    fireEvent.click(botao(P.conferir))
+    const painel = within(screen.getByRole('dialog', { name: P.conferir }))
+    fireEvent.click(painel.getByRole('button', { name: COPY.inventor.usarNoJogo }))
+    await waitFor(() =>
+      expect(fala(COPY.inventor.falta('o tamanho, se aparece no fundo e o contato'))).toBe(true),
+    )
+    expect(sendToStudio.mock.calls.length).toBe(0)
+    cleanup()
+    // Sem o jogo do Pensa, o botão nem aparece.
+    abrir(comPedaco(), 'arquiteto', { sendToStudio })
+    await esperarCasca()
+    fireEvent.click(botao(P.conferir))
+    expect(screen.queryByRole('button', { name: COPY.inventor.usarNoJogo }) === null).toBe(true)
   })
 })

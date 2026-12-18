@@ -1641,8 +1641,10 @@ export function InventorFooter({
 export {
   Animar as InventorAnimar,
   Conferir as InventorConferir,
+  Desenho as InventorDesenho,
   Escolhida as InventorEscolhida,
   Montar as InventorMontar,
+  Painel as InventorPainel,
   Partes as InventorPartes,
   Pintar as InventorPintar,
 }

@@ -19,9 +19,12 @@ import { DEFAULT_STYLE, makeRect } from '../../../vector/shapes'
 import {
   ARQUITETO_TOOLS,
   abrirEstudo,
+  apagarSetasDoAparelho,
   arquitetoLiberada,
   arquitetoToolFor,
+  chaveDasSetas,
   comArquiteto,
+  comSetas,
   conferirCriterio,
   coresEfetivas,
   criteriosQueMudaram,
@@ -29,23 +32,28 @@ import {
   estadoDoCriterio,
   fazerAlternativa,
   ficarCom,
-  gravarSetas,
   gravarUsadas,
   lerContexto,
-  lerSetas,
   lerUsadas,
+  levarSetasDoAparelho,
   limpar,
   marcarCriterio,
   novaCorComNome,
   novaDecisao,
   novaPendencia,
   novaReferencia,
+  novaSeta,
   novaVariacao,
   novoCriterio,
   pendenciasDoPlano,
   placarDaComparacao,
+  prontoParaOJogo,
+  quadroParaSuavizar,
   sairDoEstudo,
   saltosDaAnimacao,
+  setasDoAparelho,
+  setasValidas,
+  suavizarQuadro,
   trabalhoDe,
   trocarCorComNome,
   trocarLado,
@@ -407,14 +415,120 @@ describe('Estados', () => {
     expect(saltosDaAnimacao([parado, parado, longe], 64)).toEqual([1, 2])
   })
 
-  test('as setas ficam neste aparelho (lixo vira lista vazia)', () => {
-    expect(lerSetas('x')).toEqual([])
-    gravarSetas('x', [{ de: 'a', para: 'b', quando: 'quando pula' }])
-    expect(lerSetas('x')).toEqual([{ de: 'a', para: 'b', quando: 'quando pula' }])
-    localStorage.setItem('sz:pinta:arquiteto:setas:x', '{"de":1}')
-    expect(lerSetas('x')).toEqual([])
-    gravarSetas('x', [])
-    expect(localStorage.getItem('sz:pinta:arquiteto:setas:x')).toBeNull()
+  test('"Suavizar": o quadro fora do lugar vai para o meio do caminho; o resto não muda', () => {
+    const em = (x: number) => [forma('c', '#000000', x, 20, 'capa'), forma('p', '#111111', 0)]
+    // Quadros 0, 1, 40, 1: o 3º salta dos dois lados (é ele o fora do lugar).
+    const frames = [em(0), em(2), em(40), em(2)]
+    const saltos = saltosDaAnimacao(frames, 64)
+    expect(saltos).toEqual([1, 2])
+    expect(quadroParaSuavizar(saltos, frames.length)).toBe(2)
+    const novos = suavizarQuadro(frames, 2, 64)
+    expect(novos?.[2]?.[0]).toMatchObject({ x: 2 })
+    // A forma solta que não salta fica onde estava; os outros quadros são os mesmos.
+    expect(novos?.[2]?.[1]).toBe(frames[2]?.[1])
+    expect(novos?.[0]).toBe(frames[0])
+    expect(saltosDaAnimacao(novos ?? [], 64)).toEqual([])
+    // O salto no fim volta ao começo: 40, 0, 0 → o 1º é o fora do lugar.
+    expect(quadroParaSuavizar(saltosDaAnimacao([em(40), em(0), em(0)], 64), 3)).toBe(0)
+    // Com dois quadros não há meio do caminho; sem salto, nada.
+    expect(quadroParaSuavizar([0, 1], 2)).toBeNull()
+    expect(quadroParaSuavizar([], 4)).toBeNull()
+    expect(suavizarQuadro([em(0), em(40)], 1, 64)).toBeNull()
+    expect(suavizarQuadro([em(0), em(0), em(0)], 1, 64)).toBeNull()
+  })
+
+  test('as setas moram no trabalho: válidas, no teto, e a seta cuja animação sumiu some', () => {
+    const animacoes = [{ id: 'parado' }, { id: 'andando' }]
+    const lista = novaSeta(
+      [],
+      { de: 'parado', para: 'andando', quando: ' quando anda ' },
+      animacoes,
+    )
+    expect(lista).toMatchObject([{ de: 'parado', para: 'andando', quando: 'quando anda' }])
+    expect(lista?.[0]?.id).toMatch(/^s[0-9a-z]+$/)
+    expect(novaSeta([], { de: 'parado', para: 'parado', quando: 'x' }, animacoes)).toBeNull()
+    expect(novaSeta([], { de: 'parado', para: 'sumiu', quando: 'x' }, animacoes)).toBeNull()
+    expect(novaSeta([], { de: 'parado', para: 'andando', quando: '  ' }, animacoes)).toBeNull()
+    const cheia = Array.from({ length: 24 }, (_, i) => ({
+      id: `s${i}`,
+      de: 'parado',
+      para: 'andando',
+      quando: 'x',
+    }))
+    expect(novaSeta(cheia, { de: 'andando', para: 'parado', quando: 'y' }, animacoes)).toBeNull()
+    const comSumida = [...(lista ?? []), { id: 's9', de: 'pulando', para: 'parado', quando: 'z' }]
+    expect(setasValidas(comSumida, animacoes)).toEqual(lista ?? [])
+    const asset = personagem([[forma('a', '#000000')]])
+    const comElas = comSetas(asset, lista ?? [])
+    expect(comElas.arquiteto?.setas).toEqual(lista ?? [])
+    expect('arquiteto' in comSetas(comElas, [])).toBe(false)
+  })
+
+  test('as setas antigas do aparelho vão para o documento só se ele não tiver nenhuma', () => {
+    const asset = personagem([[forma('a', '#000000')]])
+    const id = asset.animations[0]?.id ?? ''
+    expect(setasDoAparelho(asset.id)).toEqual([])
+    localStorage.setItem(chaveDasSetas(asset.id), '{"de":1}')
+    expect(setasDoAparelho(asset.id)).toEqual([])
+    const outro = {
+      ...asset,
+      animations: [...asset.animations, { ...asset.animations[0]!, id: 'b' }],
+    }
+    localStorage.setItem(
+      chaveDasSetas(asset.id),
+      JSON.stringify([
+        { de: id, para: 'b', quando: 'quando pula' },
+        { de: id, para: 'sumiu', quando: 'quando cai' },
+      ]),
+    )
+    const antigas = setasDoAparelho(asset.id)
+    expect(antigas.map((seta) => seta.quando)).toEqual(['quando pula', 'quando cai'])
+    const levado = levarSetasDoAparelho(outro, antigas)
+    expect(levado.arquiteto?.setas?.map((seta) => seta.quando)).toEqual(['quando pula'])
+    // O documento já tem setas: as dele vencem; o cenário não tem estados.
+    expect(levarSetasDoAparelho(levado, antigas)).toBe(levado)
+    const torre = cenario([forma('a', '#000000')])
+    expect(levarSetasDoAparelho(torre, antigas)).toBe(torre)
+    apagarSetasDoAparelho(asset.id)
+    expect(localStorage.getItem(chaveDasSetas(asset.id))).toBeNull()
+  })
+})
+
+describe('Usar no jogo', () => {
+  test('liberado só com critérios, todos conferidos com a impressão de agora', () => {
+    const agora = `v1:${'a'.repeat(64)}`
+    expect(prontoParaOJogo({}, agora)).toEqual({ pronto: false, motivo: 'semCriterios' })
+    const conferido = criterio({ estado: 'conferido', impressao: agora })
+    expect(prontoParaOJogo({ criterios: [conferido] }, agora)).toEqual({ pronto: true })
+    expect(prontoParaOJogo({ criterios: [conferido, criterio({ id: 'k2' })] }, agora)).toEqual({
+      pronto: false,
+      motivo: 'faltam',
+      quantos: 1,
+    })
+    // Mudou depois também falta conferir.
+    expect(prontoParaOJogo({ criterios: [conferido] }, `v1:${'b'.repeat(64)}`)).toMatchObject({
+      motivo: 'faltam',
+    })
+    const naoPassou = criterio({
+      id: 'k3',
+      nome: 'Silhueta',
+      estado: 'naoPassou',
+      impressao: agora,
+    })
+    expect(prontoParaOJogo({ criterios: [conferido, naoPassou] }, agora)).toEqual({
+      pronto: false,
+      motivo: 'naoPassou',
+      nomes: ['Silhueta'],
+    })
+  })
+
+  test('um critério de vista do Molda é de olhar no Pinta (não pede para ligar)', () => {
+    const deFrente = criterio({ contexto: 'frente' })
+    expect(conferirCriterio(deFrente, [forma('a', '#000000')], [], true)).toEqual({
+      tipo: 'marcar',
+      passou: true,
+      evidencia: C.evidenciaOlhei(C.contexto.frente),
+    })
   })
 })
 

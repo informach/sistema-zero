@@ -57,13 +57,52 @@ Escolhida/StageLayer`), `faisca/arquitetoScene.ts` (PURO, a única API das conta
   sem `files.export`: os downloads. "Pronto!" envia o bloco e mostra a festa; sem Voltar nem
   "Trazer de volta". Desde 17/12/2026 o Explorador, o Construtor e o Inventor seguem a mesma
   regra na coluna (antes os jeitos de mover/tamanho/girar ficavam com as peças trancadas).
-- **Ainda não feito:** poses 2 a 4 do Animar, as ferramentas novas da prancha (pivô livre, puxar,
-  malha, unir), Decisões/Alternativas/Pendências e o Conferir com critérios por vista (o Conferir
-  é o do Inventor).
-- **Testes:** `faisca/arquitetoScene.test.ts` (puro), `faisca/ArquitetoSceneWorkshop.test.tsx`
-  (gate ligado/desligado, tarefas, referencial, Prever, relações, um desfazer por ação, cores,
-  vistas, aula), `scene/arquitetoFormat.test.ts`, `viewport/SceneReferenceGuide.test.ts` (eixos
-  com `dirs` e fantasma) e os blocos de aula dos testes do Explorador, Construtor e Inventor.
+- **Rodada 2 (18/12/2026)**, `faisca/useArquitetoTrabalho.ts` (chamado pelo `useArquitetoScene`,
+  devolvido em `arq.mais`), `faisca/ArquitetoPaineis.tsx` e as partes novas no
+  `ArquitetoSceneParts.tsx`; contas puras no `arquitetoScene.ts`. Cada ação = UM `run`.
+  - **Poses (2 a 4)** no Animar: UM clipe por peça (`arquitetoComPoses`, trocado no lugar com o
+    mesmo id), duas trilhas (giro e posição; o Inventor só lê clipes de UMA trilha, então não o
+    confunde), as poses e a pose 1 de novo no fim (uma volta, `smooth`, `loop`), "segundos por
+    volta" 1 a 4. Os nomes moram no nome do clipe (`Poses: A | B`, cortados para caber em 48;
+    `arquitetoNomeDasPoses`); giro ⅛ e subida de meio bloco relidos das chaves
+    (`arquitetoPoses`, também do clipe absoluto `local` de peça TRS). Escolher a pose = `setClip`
+    + `seek` (mostra no palco); "Ver as poses" toca; com Menos movimento, uma pose por toque.
+  - **Ferramentas novas** (Montar, carta "nova nesta faixa" com O que faz/Quando usar e "Usar no
+    modelo"; usadas em `localStorage` `sz:molda:arquiteto:usadas`): Pivô (`model.pivot`: meio
+    bloco nos eixos da peça, no máximo meio bloco fora dela, `arquitetoPivoMovido`; "Pivô no
+    meio"), Puxar e Malha (`model.components`: escolhe o lado; a forma pronta vira malha no MESMO
+    comando; Puxar = `extrudeMeshFaces` meio bloco; Malha = os pontos da face do lado andam meio
+    bloco num eixo do mundo, recusa se alguma face não triangula), Unir (`model.pieces`:
+    `joinSceneMeshes` das escolhidas com Shift). Trancada na aula SOME.
+  - **Escala pela finalidade** (Montar, só de tela): porta, mesa, banco, personagem contra a
+    Guardiã de 2 × 1 blocos (`arquitetoEscala`, `arquitetoProporcao`); a escolhida ou o modelo.
+  - **Critérios por vista** (Conferir, acima do do Inventor): `criterios` com `contexto` em
+    `ARQUITETO_VISTAS` (ou sem vista); Hipótese | Conferido | Mudou depois | Não passou
+    (`arquitetoEstadoDoCriterio` com a `inv.impressao` = `moldaContentFingerprint`, nova no
+    retorno do `useInventorScene`). Marcar (com "O que vi") SÓ com a vista aberta
+    (`arquitetoVistaAberta` do palco); "Abrir a vista": fora do Conferir `pickVista`, no Conferir
+    a câmera do jogo (frente = "De lado") e, para o lado, o palco mostra `right` até a câmera ou a
+    tarefa mudar (`arq.mais.palco`, que o `FaiscaSceneWorkshop` usa no lugar do `inv.palco`).
+  - **Painel "Decisões e pendências"** (botão Decisões antes dos do Inventor; um painel por vez,
+    Esc fecha): diário (decidi, critério ou "Outro critério" criado como hipótese no MESMO `run`,
+    o que vi, ainda não sei), **Alternativas** ("Guardar esta como A" = `saveSceneVersion` +
+    `comparacao {a, b: 'agora'}`; desenhos de frente lado a lado; votos A | Empate | B por
+    critério; "Ficar com a A" = `restoreSceneVersion` + decisão no diário no mesmo `run`; "Ficar
+    com a B" só escreve a decisão) e **Pendências** (entrega mínima | depois, tocar troca de lado,
+    "Trazer as partes do plano").
+  - **Relações:** Shift + toque em duas peças abre a nova relação com elas; com o formulário
+    aberto, tocar em outra peça (o segundo toque, no tablet) a põe como a segunda (`arq.pick`).
+- **Fora (ainda):** "Experimentar num estudo" da carta da ferramenta nova (a cópia do modelo); a
+  Malha só por face (sem ponto e linha); toque longo no tablet (o segundo toque cobre a relação,
+  o Unir pede Shift); o desenho do pivô no palco (só os números); as setas/eixos da escala no
+  palco (a frase fica na coluna); "Peso/Triângulos/Altura" do bloco "No jogo" da prancha (o
+  Conferir do Inventor mostra o peso).
+- **Testes:** `faisca/arquitetoScene.test.ts` (puro, também poses, pivô, puxar, malha, escala,
+  critérios, placar), `faisca/ArquitetoSceneWorkshop.test.tsx` (gate ligado/desligado, tarefas,
+  referencial, Prever, relações, um desfazer por ação, cores, vistas, aula; rodada 2: decisões e
+  pendências, alternativas, critérios por vista, poses, ferramentas, escala, Shift),
+  `scene/arquitetoFormat.test.ts`, `viewport/SceneReferenceGuide.test.ts` (eixos com `dirs` e
+  fantasma) e os blocos de aula dos testes do Explorador, Construtor e Inventor.
 
 ## ⭐ O Molda do Inventor (17/12/2026, canvas "Pinta e Molda para o Inventor")
 

@@ -9,6 +9,7 @@
  * Os textos do trabalho são da criança: nunca vão à voz da plataforma.
  */
 import {
+  ARQUITETO_VISTAS,
   ARQUITETO_WORK_LIMITS,
   type ArquitetoContexto,
   type ArquitetoCor,
@@ -16,12 +17,13 @@ import {
   type ArquitetoNota,
   type ArquitetoPendencia,
   type ArquitetoReferenciaTipo,
+  type ArquitetoSeta,
   type ArquitetoWork,
 } from '@sistemazero/core/creations/arquiteto-work'
 import { PINTA_VECTOR_TOOL_NAMES } from '@sistemazero/core/creator-tools/tool-names'
 import type { VectorFrame } from '../../../core/project'
 import { restoreVectorVersion, saveVectorVersion } from '../../../core/vectorVersions'
-import { boundsUnion, shapeBounds } from '../../../vector/geometry'
+import { boundsUnion, round2, shapeBounds, translateShape } from '../../../vector/geometry'
 import type { VectorShape } from '../../../vector/model'
 import type { VectorTool } from '../vector/vectorTools'
 import {
@@ -287,6 +289,31 @@ export function criteriosQueMudaram(work: ArquitetoWork, impressao: string | nul
   ).length
 }
 
+/**
+ * "Usar no jogo" (o molde é o do Inventor: as conferências da tela marcadas). No Arquiteto as
+ * conferências são os critérios da pessoa: o envio fica liberado com pelo menos um critério e todos
+ * "Conferido" com a impressão de agora (nenhum "Não passou", "Hipótese" ou "Mudou depois").
+ */
+export type ProntoParaOJogo =
+  | { pronto: true }
+  | { pronto: false; motivo: 'semCriterios' }
+  | { pronto: false; motivo: 'naoPassou'; nomes: string[] }
+  | { pronto: false; motivo: 'faltam'; quantos: number }
+
+export function prontoParaOJogo(work: ArquitetoWork, impressao: string | null): ProntoParaOJogo {
+  const criterios = work.criterios ?? []
+  if (criterios.length === 0) return { pronto: false, motivo: 'semCriterios' }
+  const estados = criterios.map((criterio) => ({
+    nome: criterio.nome,
+    estado: estadoDoCriterio(criterio, impressao),
+  }))
+  const naoPassou = estados.filter((item) => item.estado === 'naoPassou')
+  if (naoPassou.length > 0)
+    return { pronto: false, motivo: 'naoPassou', nomes: naoPassou.map((item) => item.nome) }
+  const faltam = estados.filter((item) => item.estado !== 'conferido').length
+  return faltam > 0 ? { pronto: false, motivo: 'faltam', quantos: faltam } : { pronto: true }
+}
+
 // ── Contextos ───────────────────────────────────────────────────────────────
 
 /** Os contextos que a tela mostra no palco (a tritanopia só com o apoio). */
@@ -433,7 +460,9 @@ export function conferirCriterio(
   pedido: boolean | null,
 ): Conferencia {
   const contexto = criterio.contexto
-  if (contexto && !ligados.includes(contexto)) return { tipo: 'ligar', contexto }
+  // As vistas do Molda (`frente`, `lado`...) não existem no palco do Pinta: o critério é de olhar.
+  const vista = contexto !== null && (ARQUITETO_VISTAS as readonly string[]).includes(contexto)
+  if (contexto && !vista && !ligados.includes(contexto)) return { tipo: 'ligar', contexto }
   if (contexto && CONTEXTOS_MEDIDOS.includes(contexto)) {
     const leitura = lerContexto(contexto, shapes)
     if (leitura.selo === 'olhar') return { tipo: 'nada' }
@@ -779,50 +808,168 @@ export function saltosDaAnimacao(
   return out
 }
 
-/** As setas entre estados (neste aparelho: o formato não tem lugar para elas). */
-export interface SetaDeEstado {
+/**
+ * "Suavizar o quadro N" (prancha 3): qual quadro suavizar. O que salta dos DOIS lados (chega com
+ * salto e sai com salto) é o fora do lugar; sem ele, o quadro depois do primeiro salto. `null` sem
+ * salto ou com menos de 3 quadros (com 2, o "meio do caminho" seria o outro quadro).
+ */
+export function quadroParaSuavizar(saltos: readonly number[], total: number): number | null {
+  if (total < 3 || saltos.length === 0) return null
+  const fora = saltos.find((i) => saltos.includes((i - 1 + total) % total))
+  return fora ?? ((saltos[0] ?? 0) + 1) % total
+}
+
+/**
+ * O quadro `indice` suavizado: cada parte que salta nele (as mesmas chaves de `saltosDaAnimacao`:
+ * o grupo, ou a forma solta pela posição) vai para o meio do caminho entre o quadro anterior e o
+ * seguinte; o resto do quadro não muda. Devolve os quadros novos (um commit), ou `null` quando não
+ * há o que mover (menos de 3 quadros, ou a parte que salta não está nos vizinhos).
+ */
+export function suavizarQuadro(
+  frames: readonly VectorFrame[],
+  indice: number,
+  lado: number,
+): VectorFrame[] | null {
+  const total = frames.length
+  const atual = frames[indice]
+  if (total < 3 || !atual) return null
+  const antes = centros(frames[(indice - 1 + total) % total] ?? [])
+  const depois = centros(frames[(indice + 1) % total] ?? [])
+  const limite = lado / 8
+  const mover = new Map<string, { dx: number; dy: number }>()
+  for (const [chave, aqui] of centros(atual)) {
+    const a = antes.get(chave)
+    const b = depois.get(chave)
+    if (!a || !b) continue
+    const salta =
+      Math.hypot(aqui.x - a.x, aqui.y - a.y) > limite ||
+      Math.hypot(b.x - aqui.x, b.y - aqui.y) > limite
+    if (!salta) continue
+    const dx = round2((a.x + b.x) / 2 - aqui.x)
+    const dy = round2((a.y + b.y) / 2 - aqui.y)
+    if (dx !== 0 || dy !== 0) mover.set(chave, { dx, dy })
+  }
+  if (mover.size === 0) return null
+  const novo = atual.map((shape, index) => {
+    const passo = mover.get(shape.groupId ?? `#${index}`)
+    return passo ? translateShape(shape, passo.dx, passo.dy) : shape
+  })
+  return frames.map((frame, i) => (i === indice ? novo : frame))
+}
+
+// ── As setas dos estados (no documento) ─────────────────────────────────────
+
+/**
+ * As setas que valem: as que ligam dois estados que ainda existem (seta cuja animação sumiu some;
+ * desfazer a remoção do estado a traz de volta, porque ela nunca saiu do documento).
+ */
+export function setasValidas(
+  setas: readonly ArquitetoSeta[],
+  animacoes: readonly { id: string }[],
+): ArquitetoSeta[] {
+  const ids = new Set(animacoes.map((item) => item.id))
+  return setas
+    .filter((seta) => seta.de !== seta.para && ids.has(seta.de) && ids.has(seta.para))
+    .slice(0, ARQUITETO_WORK_LIMITS.setas)
+}
+
+/** Uma seta nova no fim da lista. `null` sem as duas pontas, sem o "quando" ou no teto. */
+export function novaSeta(
+  setas: readonly ArquitetoSeta[],
+  pedido: { de: string; para: string; quando: string },
+  animacoes: readonly { id: string }[],
+): ArquitetoSeta[] | null {
+  const validas = setasValidas(setas, animacoes)
+  const quando = limpar(pedido.quando, ARQUITETO_WORK_LIMITS.nome)
+  const ids = new Set(animacoes.map((item) => item.id))
+  if (
+    !quando ||
+    pedido.de === pedido.para ||
+    !ids.has(pedido.de) ||
+    !ids.has(pedido.para) ||
+    validas.length >= ARQUITETO_WORK_LIMITS.setas
+  )
+    return null
+  return [...validas, { id: novoIdDoArquiteto('s'), de: pedido.de, para: pedido.para, quando }]
+}
+
+/** O desenho com estas setas no trabalho (lista vazia tira o campo). Um commit. */
+export function comSetas<A extends DesenhoComCamadas>(
+  asset: A,
+  setas: readonly ArquitetoSeta[],
+): A {
+  return comArquiteto(asset, { ...trabalhoDe(asset), setas: [...setas] })
+}
+
+/**
+ * Até 18/12/2026 as setas moravam neste aparelho (`localStorage`), porque o formato não tinha
+ * lugar para elas. Hoje moram no documento (`arquiteto.setas`); a chave antiga só é lida para levar
+ * as setas de um desenho antigo ao documento no primeiro commit da criança, e depois é apagada.
+ */
+export const chaveDasSetas = (assetId: string) => `sz:pinta:arquiteto:setas:${assetId}`
+
+interface SetaDoAparelho {
   de: string
   para: string
   quando: string
 }
 
-export const chaveDasSetas = (assetId: string) => `sz:pinta:arquiteto:setas:${assetId}`
-
-export function ehListaDeSetas(valor: unknown): valor is SetaDeEstado[] {
+function ehListaDoAparelho(valor: unknown): valor is SetaDoAparelho[] {
   return (
     Array.isArray(valor) &&
     valor.every(
       (item) =>
         item &&
         typeof item === 'object' &&
-        typeof (item as SetaDeEstado).de === 'string' &&
-        typeof (item as SetaDeEstado).para === 'string' &&
-        typeof (item as SetaDeEstado).quando === 'string',
+        typeof (item as SetaDoAparelho).de === 'string' &&
+        typeof (item as SetaDoAparelho).para === 'string' &&
+        typeof (item as SetaDoAparelho).quando === 'string',
     )
   )
 }
 
-/** As setas guardadas neste aparelho (lista vazia sem armazenamento ou com lixo). */
-export function lerSetas(assetId: string): SetaDeEstado[] {
+/** As setas antigas deste aparelho, já com id (lista vazia sem armazenamento ou com lixo). */
+export function setasDoAparelho(assetId: string): ArquitetoSeta[] {
   try {
     const raw = JSON.parse(localStorage.getItem(chaveDasSetas(assetId)) ?? '[]') as unknown
-    return ehListaDeSetas(raw) ? raw.slice(0, SETAS_MAX) : []
+    if (!ehListaDoAparelho(raw)) return []
+    return raw
+      .slice(0, ARQUITETO_WORK_LIMITS.setas)
+      .map((seta) => ({
+        id: novoIdDoArquiteto('s'),
+        de: seta.de,
+        para: seta.para,
+        quando: limpar(seta.quando, ARQUITETO_WORK_LIMITS.nome),
+      }))
+      .filter((seta) => seta.quando !== '')
   } catch {
     return []
   }
 }
 
-export function gravarSetas(assetId: string, setas: readonly SetaDeEstado[]): void {
+/** Apaga a chave antiga (depois que as setas foram para o documento). */
+export function apagarSetasDoAparelho(assetId: string): void {
   try {
-    if (setas.length === 0) localStorage.removeItem(chaveDasSetas(assetId))
-    else localStorage.setItem(chaveDasSetas(assetId), JSON.stringify(setas.slice(0, SETAS_MAX)))
+    localStorage.removeItem(chaveDasSetas(assetId))
   } catch {
-    // Sem armazenamento: as setas valem até fechar a tela; o desenho não muda.
+    // Sem armazenamento: não havia o que apagar.
   }
 }
 
-/** Quantas setas um personagem guarda (um mapa pequeno: até 12 estados com 2 saídas). */
-export const SETAS_MAX = 24
+/**
+ * O desenho com as setas antigas do aparelho, se o documento ainda não tem nenhuma (as do
+ * documento sempre vencem). Só o personagem tem estados; o mesmo desenho quando nada muda.
+ */
+export function levarSetasDoAparelho<A extends DesenhoComCamadas>(
+  asset: A,
+  doAparelho: readonly ArquitetoSeta[],
+): A {
+  const desenho: DesenhoComCamadas = asset
+  if (desenho.kind !== 'vector-sprite') return asset
+  if ((trabalhoDe(desenho).setas?.length ?? 0) > 0) return asset
+  const validas = setasValidas(doAparelho, desenho.animations)
+  return validas.length ? comSetas(asset, validas) : asset
+}
 
 // ── O estudo ────────────────────────────────────────────────────────────────
 

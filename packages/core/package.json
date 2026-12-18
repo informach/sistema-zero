@@ -131,6 +131,7 @@
     "./creations/named-versions": "./src/creations/named-versions.ts",
     "./creations/inventor-work": "./src/creations/inventor-work.ts",
     "./creations/arquiteto-work": "./src/creations/arquiteto-work.ts",
+    "./creations/molda-format": "./src/creations/molda-format.ts",
     "./creations/numbered-intent": "./src/creations/numbered-intent.ts",
     "./creations/lesson-creation-intent": "./src/creations/lesson-creation-intent.ts",
     "./creations/current-owned-lesson": "./src/creations/current-owned-lesson.ts",

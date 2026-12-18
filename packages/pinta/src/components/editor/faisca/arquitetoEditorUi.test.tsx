@@ -18,6 +18,7 @@ import {
   expect,
   mock,
   setDefaultTimeout,
+  spyOn,
   test,
 } from 'bun:test'
 import type { ArquitetoWork } from '@sistemazero/core/creations/arquiteto-work'
@@ -27,7 +28,7 @@ import {
   FAIXA_NO_PIXEL,
 } from '@sistemazero/core/creations/named-versions'
 import { creatorPedagogicalPresentation } from '@sistemazero/core/creator-tools'
-import { cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react'
+import { act, cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react'
 import { COPY } from '../../../core/copy'
 import {
   createPixelSpriteAsset,
@@ -38,13 +39,14 @@ import {
   type VectorSpriteAsset,
 } from '../../../core/project'
 import type { PintaHostAdapter } from '../../../core/types'
+import * as studioBundle from '../../../export/studioMapBundle'
 import { PintaLesson } from '../../../lesson/PintaLesson'
 import { createMemoryPersistence } from '../../../state/memoryPersistence'
 import { clearIdbMock } from '../../../testing/idbMock'
 import type { VectorShape } from '../../../vector/model'
 import { DEFAULT_STYLE, makeRect } from '../../../vector/shapes'
 import { PintaApp } from '../../PintaApp'
-import { lerContexto } from './arquiteto'
+import { chaveDasSetas, lerContexto } from './arquiteto'
 import { ARQUITETO_COPY as A } from './arquitetoCopy'
 
 // Cada mudança do documento espera o autosave e o `onChange` do host.
@@ -101,6 +103,26 @@ function guardia(arquiteto?: ArquitetoWork): VectorSpriteAsset {
   return {
     ...asset,
     animations: [{ ...base, frames: [[retangulo('a1', AMARELO)], [retangulo('a2', AMARELO, 14)]] }],
+    vectorLayers: [{ id: 'capa', name: 'Capa' }],
+    ...(arquiteto ? { arquiteto } : {}),
+  } as VectorSpriteAsset
+}
+
+/**
+ * A guardiã com dois estados: Parado com 4 quadros (o 3º fora do lugar: a capa salta 38 px) e
+ * Andando com um quadro.
+ */
+function guardiaComEstados(arquiteto?: ArquitetoWork): VectorSpriteAsset {
+  const asset = createVectorSpriteAsset({ name: 'guardia', frameSize: 64 })
+  const [base] = asset.animations
+  if (!base) throw new Error('personagem sem animação')
+  const em = (x: number, n: number) => [retangulo(`c${n}`, AMARELO, x)]
+  return {
+    ...asset,
+    animations: [
+      { ...base, id: 'parado', name: 'Parado', frames: [em(0, 1), em(2, 2), em(40, 3), em(2, 4)] },
+      { ...base, id: 'andando', name: 'Andando', frames: [em(0, 5)] },
+    ],
     vectorLayers: [{ id: 'capa', name: 'Capa' }],
     ...(arquiteto ? { arquiteto } : {}),
   } as VectorSpriteAsset
@@ -304,6 +326,87 @@ describe('as tarefas', () => {
     expect(dica()).toBe(A.estadoCriado('Pulando'))
     expect(screen.queryByText(A.salto(2, 1)) === null).toBe(true)
   })
+
+  test('Estados: "Suavizar o quadro" põe a capa no meio do caminho num desfazer', async () => {
+    await abrir(guardiaComEstados())
+    fireEvent.click(tarefas().getByRole('button', { name: A.tarefas.estados }))
+    expect(screen.queryByText(A.salto(2, 3)) !== null).toBe(true)
+    const xDoQuadro3 = () =>
+      ultimo?.kind === 'vector-sprite'
+        ? (ultimo.animations[0]?.frames[2]?.[0] as { x?: number } | undefined)?.x
+        : null
+    fireEvent.click(botao(A.suavizar(3)))
+    await esperar(() => expect(xDoQuadro3()).toBe(2))
+    expect(dica()).toBe(A.suavizado(3, true))
+    await esperar(() => expect(screen.queryByText(A.semSalto) !== null).toBe(true))
+    expect(screen.queryByRole('button', { name: A.suavizar(3) }) === null).toBe(true)
+    fireEvent.click(botao(COPY.faisca.undo))
+    await esperar(() => expect(xDoQuadro3()).toBe(40))
+  })
+
+  test('Estados: a seta vai para o documento num commit; um Desfazer a tira', async () => {
+    await abrir(guardiaComEstados())
+    fireEvent.click(tarefas().getByRole('button', { name: A.tarefas.estados }))
+    expect(screen.queryByText(A.semSetas) !== null).toBe(true)
+    fireEvent.change(screen.getByRole('combobox', { name: A.de }), { target: { value: 'parado' } })
+    fireEvent.change(screen.getByRole('combobox', { name: A.para }), {
+      target: { value: 'andando' },
+    })
+    fireEvent.change(screen.getByRole('textbox', { name: A.quando }), {
+      target: { value: 'quando anda' },
+    })
+    fireEvent.click(botao(A.guardarSeta))
+    await esperar(() =>
+      expect(trabalho()?.setas?.map(({ de, para, quando }) => ({ de, para, quando }))).toEqual([
+        { de: 'parado', para: 'andando', quando: 'quando anda' },
+      ]),
+    )
+    expect(dica()).toBe(A.setaGuardada)
+    // Nada no aparelho: a seta mora no desenho.
+    expect(localStorage.getItem(chaveDasSetas(ultimo?.id ?? ''))).toBeNull()
+    fireEvent.click(botao(COPY.faisca.undo))
+    await esperar(() => expect(trabalho()?.setas).toBeUndefined())
+    await esperar(() => expect(screen.queryByText(A.semSetas) !== null).toBe(true))
+  })
+
+  test('Estados: as setas antigas do aparelho aparecem e vão ao documento no primeiro commit', async () => {
+    const asset = guardiaComEstados()
+    localStorage.setItem(
+      chaveDasSetas(asset.id),
+      JSON.stringify([{ de: 'parado', para: 'andando', quando: 'quando anda' }]),
+    )
+    await abrir(asset)
+    fireEvent.click(tarefas().getByRole('button', { name: A.tarefas.estados }))
+    expect(screen.queryByText('quando anda') !== null).toBe(true)
+    // Abrir não grava nada.
+    expect(ultimo === null).toBe(true)
+    expect(localStorage.getItem(chaveDasSetas(asset.id)) !== null).toBe(true)
+    // O primeiro commit (um estado novo) leva as setas junto.
+    fireEvent.change(screen.getByRole('textbox', { name: A.nomeDoEstado }), {
+      target: { value: 'Pulando' },
+    })
+    fireEvent.click(botao(A.novoEstado))
+    await esperar(() => expect(trabalho()?.setas?.[0]?.quando).toBe('quando anda'))
+    expect(ultimo?.kind === 'vector-sprite' ? ultimo.animations.length : 0).toBe(3)
+    await esperar(() => expect(localStorage.getItem(chaveDasSetas(asset.id))).toBeNull())
+  })
+
+  test('Estados: um commit fora da tela (guardar uma versão) também leva as setas antigas', async () => {
+    const asset = guardiaComEstados()
+    localStorage.setItem(
+      chaveDasSetas(asset.id),
+      JSON.stringify([{ de: 'andando', para: 'parado', quando: 'quando para' }]),
+    )
+    await abrir(asset)
+    fireEvent.click(botao(A.paineis.versoes))
+    fireEvent.change(screen.getByRole('textbox', { name: COPY.inventor.nomeDaVersao }), {
+      target: { value: 'Antes da capa' },
+    })
+    fireEvent.click(botao(COPY.inventor.guardarVersao))
+    await esperar(() => expect(trabalho()?.setas?.[0]?.quando).toBe('quando para'))
+    expect(ultimo?.kind === 'vector-sprite' ? ultimo.versions?.length : 0).toBe(1)
+    await esperar(() => expect(localStorage.getItem(chaveDasSetas(asset.id))).toBeNull())
+  })
 })
 
 describe('Conferir em contextos', () => {
@@ -385,6 +488,80 @@ describe('Conferir em contextos', () => {
   })
 })
 
+describe('Usar no jogo', () => {
+  test('diz o que falta; com os critérios conferidos, envia ao Estúdio', async () => {
+    const enviar = spyOn(studioBundle, 'buildStudioMapBundle').mockResolvedValue({
+      kind: 'sprite',
+    } as never)
+    const enviado: unknown[] = []
+    try {
+      await abrir(
+        { ...cenario([retangulo('a', AMARELO)]), projectRef: { id: 'jogo-1', name: 'A fase' } },
+        {
+          sendToStudio: async (payload) => {
+            enviado.push(payload)
+            return { ok: true }
+          },
+        },
+      )
+      fireEvent.click(tarefas().getByRole('button', { name: A.tarefas.conferir }))
+      const usar = () => botao(A.usarNoJogo)
+      expect(usar().getAttribute('aria-disabled')).toBe('true')
+      fireEvent.click(usar())
+      await esperar(() => expect(dica()).toBe(A.usarSemCriterios))
+      const noite = A.sugestao[0]
+      fireEvent.click(botao(noite.nome))
+      await esperar(() => expect(trabalho()?.criterios?.length).toBe(1))
+      fireEvent.click(usar())
+      await esperar(() => expect(dica()).toBe(A.usarFaltam(1)))
+      expect(enviado.length).toBe(0)
+      fireEvent.click(botao(`${A.marcarConferido}: ${noite.nome}`))
+      await esperar(() => expect(trabalho()?.criterios?.[0]?.estado).toBe('conferido'))
+      await esperar(() => expect(usar().getAttribute('aria-disabled')).toBe('false'))
+      fireEvent.click(usar())
+      await esperar(() => expect(enviado.length).toBe(1))
+      expect(dica()).toBe(COPY.inventor.foiParaOJogo)
+      // Um critério que não passou segura o envio (o nome é da criança: fora da voz).
+      const icone = A.sugestao[1]
+      fireEvent.click(botao(icone.nome))
+      await esperar(() => expect(trabalho()?.criterios?.length).toBe(2))
+      fireEvent.click(botao(`${A.naoPassouBotao}: ${icone.nome}`))
+      await esperar(() => expect(trabalho()?.criterios?.[1]?.estado).toBe('naoPassou'))
+      fireEvent.click(usar())
+      await esperar(() => expect(dica()).toBe(A.usarNaoPassou(icone.nome)))
+      expect(enviado.length).toBe(1)
+    } finally {
+      enviar.mockRestore()
+    }
+  })
+
+  test('desenho fora de um jogo do Pensa: avisa e não envia', async () => {
+    const noite = A.sugestao[0]
+    const sendToStudio = mock(async () => ({ ok: true as const }))
+    await abrir(
+      cenario([retangulo('a', AMARELO)], {
+        criterios: [
+          {
+            id: 'k1',
+            nome: noite.nome,
+            contexto: 'noite',
+            estado: 'hipotese',
+            evidencia: '',
+            impressao: null,
+          },
+        ],
+      }),
+      { sendToStudio },
+    )
+    fireEvent.click(tarefas().getByRole('button', { name: A.tarefas.conferir }))
+    fireEvent.click(botao(`${A.marcarConferido}: ${noite.nome}`))
+    await esperar(() => expect(trabalho()?.criterios?.[0]?.estado).toBe('conferido'))
+    fireEvent.click(botao(A.usarNoJogo))
+    await esperar(() => expect(dica()).toBe(COPY.inventor.semJogo))
+    expect(sendToStudio.mock.calls.length).toBe(0)
+  })
+})
+
 describe('as cores com nome', () => {
   test('trocar a cor recolore as formas dela em todos os quadros; um Desfazer volta tudo', async () => {
     await abrir(guardia(CORES))
@@ -440,6 +617,8 @@ describe('os painéis', () => {
     fireEvent.click(botao(A.paineis.decisoes))
     const painel = within(screen.getByRole('dialog', { name: A.decisoesTitulo }))
     fireEvent.click(painel.getByRole('button', { name: A.novaDecisao }))
+    // Sem o Falar do host, o botão não aparece.
+    expect(painel.queryByRole('button', { name: A.falarDecisao }) === null).toBe(true)
     fireEvent.change(painel.getByRole('textbox', { name: A.decidi }), {
       target: { value: 'Capa curta' },
     })
@@ -457,6 +636,40 @@ describe('os painéis', () => {
     await esperar(() => expect(trabalho()?.pendencias?.[0]?.lado).toBe('minima'))
     fireEvent.click(painel.getByRole('button', { name: `${A.mandarDepois}: Pulando` }))
     await esperar(() => expect(trabalho()?.pendencias?.[0]?.lado).toBe('depois'))
+  })
+
+  test('Decisões: o Falar do host preenche o último campo tocado; a criança confere e guarda', async () => {
+    let falar: ((texto: string) => void) | null = null
+    await abrir(cenario([retangulo('a', AMARELO)]), {
+      renderVoiceInput: ({ rotulo, onTexto }) => {
+        falar = onTexto
+        return (
+          <button type="button" data-falar="">
+            {rotulo}
+          </button>
+        )
+      },
+    })
+    fireEvent.click(botao(A.paineis.decisoes))
+    const painel = within(screen.getByRole('dialog', { name: A.decisoesTitulo }))
+    fireEvent.click(painel.getByRole('button', { name: A.novaDecisao }))
+    expect(painel.queryByRole('button', { name: A.falarDecisao }) !== null).toBe(true)
+    const ouvir = (texto: string) => act(() => (falar as unknown as (texto: string) => void)(texto))
+    const campo = (nome: string) => painel.getByRole('textbox', { name: nome }) as HTMLInputElement
+    ouvir('Capa curta')
+    await esperar(() => expect(campo(A.decidi).value).toBe('Capa curta'))
+    // A frase do rodapé é da plataforma (o texto ouvido fica só no campo).
+    expect(dica()).toBe(COPY.inventor.ouviAssim)
+    fireEvent.focus(campo(A.oQueEuVi))
+    ouvir('No ícone a capa longa vira mancha.')
+    await esperar(() => expect(campo(A.oQueEuVi).value).toBe('No ícone a capa longa vira mancha.'))
+    expect(campo(A.decidi).value).toBe('Capa curta')
+    fireEvent.change(campo(A.outroCriterio), { target: { value: 'Lê-se no ícone' } })
+    fireEvent.click(painel.getByRole('button', { name: A.guardar }))
+    await esperar(() =>
+      expect(trabalho()?.decisoes?.[0]?.vi).toBe('No ícone a capa longa vira mancha.'),
+    )
+    expect(trabalho()?.decisoes?.[0]?.decidi).toBe('Capa curta')
   })
 
   test('Arquivo: a referência com "sugestão do Zappy"; Versões com "Fazer uma alternativa"', async () => {
@@ -518,6 +731,10 @@ describe('o modo aula', () => {
     const carta = screen.getByRole('dialog', { name: A.novidade.caneta.titulo })
     expect(within(carta).queryByRole('button', { name: A.experimentar }) === null).toBe(true)
     fireEvent.click(within(carta).getByRole('button', { name: A.usarNoDesenho }))
+    // Na aula o bloco é a entrega: sem "Usar no jogo" no Conferir.
+    fireEvent.click(tarefas().getByRole('button', { name: A.tarefas.conferir }))
+    expect(screen.queryByRole('button', { name: A.usarNoJogo }) === null).toBe(true)
+    fireEvent.click(tarefas().getByRole('button', { name: A.tarefas.desenhar }))
     // Arquivo: sem baixar (o bloco não deixou exportar) e sem "Trazer de volta".
     fireEvent.click(botao(A.paineis.arquivo))
     expect(document.querySelector('.pin-inventor-arquivo') === null).toBe(true)
