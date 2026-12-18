@@ -24,11 +24,15 @@ import {
   type VisionarioBate,
   type VisionarioItem,
   type VisionarioLicenca,
-  type VisionarioMarco,
   type VisionarioPergunta,
   type VisionarioProposta,
   type VisionarioTeste,
   type VisionarioWork,
+  visionarioAjustarReal,
+  visionarioAvancarMarco,
+  visionarioNovoAprender,
+  visionarioNovoMarco,
+  visionarioRenegociarMarco,
 } from '@sistemazero/core/creations/visionario-work'
 import { PINTA_VECTOR_TOOL_NAMES } from '@sistemazero/core/creator-tools/tool-names'
 import type { PintaVectorVersionSnapshot } from '../../../core/project'
@@ -350,55 +354,25 @@ export function trocarItemDeLado<A extends object>(asset: A, itemId: string): A 
 }
 
 // ── Marcos ──────────────────────────────────────────────────────────────────
-
-const encontros = (n: number) => Math.min(20, Math.max(1, Math.round(n)))
+// As contas moram no núcleo (`visionarioNovoMarco` e as irmãs, comuns ao Molda): aqui só o id
+// sorteado e a gravação pelo `comVisionario`.
 
 export function novoMarco<A extends object>(asset: A, nome: string, estimativa: number): A | null {
   const work = trabalhoDoVisionario(asset as ComCampoVisionario)
-  const limpo = limpar(nome, VISIONARIO_WORK_LIMITS.nome)
-  const marcos = work.marcos ?? []
-  if (!limpo || marcos.length >= VISIONARIO_WORK_LIMITS.marcos) return null
-  const marco: VisionarioMarco = {
-    id: idNovo('m'),
-    nome: limpo,
-    estimativa: encontros(estimativa),
-    real: null,
-    estado: 'afazer',
-    recado: '',
-  }
-  return comVisionario(asset, { marcos: [...marcos, marco] })
-}
-
-function trocarMarco<A extends object>(
-  asset: A,
-  id: string,
-  muda: (marco: VisionarioMarco) => VisionarioMarco,
-): A {
-  const marcos = trabalhoDoVisionario(asset as ComCampoVisionario).marcos ?? []
-  if (!marcos.some((marco) => marco.id === id)) return asset
-  return comVisionario(asset, {
-    marcos: marcos.map((marco) => (marco.id === id ? muda(marco) : marco)),
-  })
+  const parte = visionarioNovoMarco(work, nome, estimativa, idNovo('m'))
+  return parte ? comVisionario(asset, parte) : null
 }
 
 /** A fazer → fazendo → feito (o real nasce igual à estimativa) → a fazer de novo. */
 export function avancarMarco<A extends object>(asset: A, id: string): A {
-  return trocarMarco(asset, id, (marco) =>
-    marco.estado === 'afazer'
-      ? { ...marco, estado: 'fazendo' }
-      : marco.estado === 'fazendo'
-        ? { ...marco, estado: 'feito', real: marco.real ?? marco.estimativa }
-        : { ...marco, estado: 'afazer', real: null },
-  )
+  const parte = visionarioAvancarMarco(trabalhoDoVisionario(asset as ComCampoVisionario), id)
+  return parte ? comVisionario(asset, parte) : asset
 }
 
 /** O que o marco feito levou de verdade, um encontro a mais ou a menos. */
 export function ajustarReal<A extends object>(asset: A, id: string, passo: 1 | -1): A {
-  return trocarMarco(asset, id, (marco) =>
-    marco.estado === 'feito'
-      ? { ...marco, real: encontros((marco.real ?? marco.estimativa) + passo) }
-      : marco,
-  )
+  const parte = visionarioAjustarReal(trabalhoDoVisionario(asset as ComCampoVisionario), id, passo)
+  return parte ? comVisionario(asset, parte) : asset
 }
 
 /** Renegociar: a estimativa nova e o recado para quem depende da entrega. `null` sem recado. */
@@ -408,13 +382,10 @@ export function renegociarMarco<A extends object>(
   estimativa: number,
   recado: string,
 ): A | null {
-  const limpo = limpar(recado, VISIONARIO_WORK_LIMITS.texto)
-  if (!limpo) return null
-  return trocarMarco(asset, id, (marco) => ({
-    ...marco,
-    estimativa: encontros(estimativa),
-    recado: limpo,
-  }))
+  if (!limpar(recado, VISIONARIO_WORK_LIMITS.texto)) return null
+  const work = trabalhoDoVisionario(asset as ComCampoVisionario)
+  const parte = visionarioRenegociarMarco(work, id, estimativa, recado)
+  return parte ? comVisionario(asset, parte) : asset
 }
 
 // ── Testes com pessoas ──────────────────────────────────────────────────────
@@ -548,8 +519,12 @@ function comItens<A extends object>(
 export const novoLimite = <A extends object>(asset: A, texto: string) =>
   comItens(asset, 'limites', [texto], VISIONARIO_WORK_LIMITS.limites)
 
-export const novoAprender = <A extends object>(asset: A, texto: string) =>
-  comItens(asset, 'aprender', [texto], VISIONARIO_WORK_LIMITS.aprender)
+/** Uma coisa nova no "O que eu quero aprender" (a conta é do núcleo). `null` vazia, repetida ou no teto. */
+export function novoAprender<A extends object>(asset: A, texto: string): A | null {
+  const work = trabalhoDoVisionario(asset as ComCampoVisionario)
+  const parte = visionarioNovoAprender(work, texto, idNovo('a'))
+  return parte ? comVisionario(asset, parte) : null
+}
 
 export function tirarLimite<A extends object>(asset: A, id: string): A {
   const limites = trabalhoDoVisionario(asset as ComCampoVisionario).limites ?? []

@@ -499,3 +499,132 @@ export function metrosDe(blocos: number, escala: VisionarioEscala): number {
 export function crescerPor(fator: number): { comprimento: number; area: number; volume: number } {
   return { comprimento: fator, area: fator * fator, volume: fator * fator * fator }
 }
+
+/* ------------------------------------------------------------------------------------------------
+ * Os marcos e o "O que eu quero aprender" (Pinta e Molda, 18/12/2026): funções puras sobre o
+ * trabalho que devolvem o PEDAÇO novo (para o `comVisionario` do Pinta ou o
+ * `patchSceneVisionarioWork` do Molda gravarem num commit só) ou `null` quando recusam (texto vazio,
+ * teto, id inválido ou repetido, marco que não existe). O id vem de quem chama: o Pinta sorteia, o
+ * Molda numera (`m1`, `a1`).
+ * ---------------------------------------------------------------------------------------------- */
+
+/** Encontros que a tela pede, no intervalo dos marcos (1 a 20, inteiro). */
+export function visionarioEncontros(n: number): number {
+  return Math.min(20, Math.max(1, Math.round(n)))
+}
+
+const idLivre = (id: string, lista: readonly { id: string }[]): boolean =>
+  cleanId(id) !== null && !lista.some((item) => item.id === id)
+
+/** Um marco novo (a fazer, sem real nem recado). `null` sem nome, no teto ou com id inválido/usado. */
+export function visionarioNovoMarco(
+  work: VisionarioWork,
+  nome: string,
+  estimativa: number,
+  id: string,
+): Pick<VisionarioWork, 'marcos'> | null {
+  const marcos = work.marcos ?? []
+  const limpo = cleanText(nome, VISIONARIO_WORK_LIMITS.nome)
+  if (!limpo || marcos.length >= VISIONARIO_WORK_LIMITS.marcos || !idLivre(id, marcos)) return null
+  const marco: VisionarioMarco = {
+    id,
+    nome: limpo,
+    estimativa: visionarioEncontros(estimativa),
+    real: null,
+    estado: 'afazer',
+    recado: '',
+  }
+  return { marcos: [...marcos, marco] }
+}
+
+function trocarMarco(
+  work: VisionarioWork,
+  id: string,
+  muda: (marco: VisionarioMarco) => VisionarioMarco | null,
+): Pick<VisionarioWork, 'marcos'> | null {
+  const marcos = work.marcos ?? []
+  const atual = marcos.find((marco) => marco.id === id)
+  const novo = atual ? muda(atual) : null
+  if (!novo) return null
+  return { marcos: marcos.map((marco) => (marco.id === id ? novo : marco)) }
+}
+
+/**
+ * A fazer → fazendo → feito (o real nasce igual à estimativa) → a fazer de novo (sem real).
+ * `null` quando o marco não existe.
+ */
+export function visionarioAvancarMarco(
+  work: VisionarioWork,
+  id: string,
+): Pick<VisionarioWork, 'marcos'> | null {
+  return trocarMarco(work, id, (marco) =>
+    marco.estado === 'afazer'
+      ? { ...marco, estado: 'fazendo' }
+      : marco.estado === 'fazendo'
+        ? { ...marco, estado: 'feito', real: marco.real ?? marco.estimativa }
+        : { ...marco, estado: 'afazer', real: null },
+  )
+}
+
+/**
+ * O que o marco FEITO levou de verdade, um encontro a mais ou a menos (preso entre 1 e 20).
+ * `null` quando o marco não existe ou ainda não terminou.
+ */
+export function visionarioAjustarReal(
+  work: VisionarioWork,
+  id: string,
+  passo: 1 | -1,
+): Pick<VisionarioWork, 'marcos'> | null {
+  return trocarMarco(work, id, (marco) =>
+    marco.estado === 'feito'
+      ? { ...marco, real: visionarioEncontros((marco.real ?? marco.estimativa) + passo) }
+      : null,
+  )
+}
+
+/**
+ * Renegociar: a estimativa nova e o recado OBRIGATÓRIO para quem depende da entrega.
+ * `null` sem recado ou quando o marco não existe.
+ */
+export function visionarioRenegociarMarco(
+  work: VisionarioWork,
+  id: string,
+  estimativa: number,
+  recado: string,
+): Pick<VisionarioWork, 'marcos'> | null {
+  const limpo = cleanText(recado, VISIONARIO_WORK_LIMITS.texto)
+  if (!limpo) return null
+  return trocarMarco(work, id, (marco) => ({
+    ...marco,
+    estimativa: visionarioEncontros(estimativa),
+    recado: limpo,
+  }))
+}
+
+/**
+ * Uma coisa nova no "O que eu quero aprender". `null` vazia, repetida (sem diferença de
+ * maiúsculas), no teto ou com id inválido/usado.
+ */
+export function visionarioNovoAprender(
+  work: VisionarioWork,
+  texto: string,
+  id: string,
+): Pick<VisionarioWork, 'aprender'> | null {
+  const aprender = work.aprender ?? []
+  const limpo = cleanText(texto, VISIONARIO_WORK_LIMITS.texto)
+  if (!limpo) return null
+  const chave = limpo.toLowerCase()
+  if (aprender.some((item) => item.texto.toLowerCase() === chave)) return null
+  if (aprender.length >= VISIONARIO_WORK_LIMITS.aprender || !idLivre(id, aprender)) return null
+  return { aprender: [...aprender, { id, texto: limpo }] }
+}
+
+/** Tira uma coisa do "O que eu quero aprender". `null` quando ela não está na lista. */
+export function visionarioSemAprender(
+  work: VisionarioWork,
+  id: string,
+): Pick<VisionarioWork, 'aprender'> | null {
+  const aprender = work.aprender ?? []
+  if (!aprender.some((item) => item.id === id)) return null
+  return { aprender: aprender.filter((item) => item.id !== id) }
+}

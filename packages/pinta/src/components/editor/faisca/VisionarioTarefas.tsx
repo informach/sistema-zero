@@ -46,7 +46,6 @@ export function FaseDoDesenhoBloco({
   resumo,
   onFase,
   onVerTestes,
-  arteNota = V.arteNota,
 }: {
   fase: FaseDoDesenho
   /** Os nomes dos critérios da Proposta (o que o protótipo verifica). */
@@ -55,8 +54,6 @@ export function FaseDoDesenhoBloco({
   /** Trocar a fase: para a arte guarda o protótipo em Versões (um commit). */
   onFase: (fase: FaseDoDesenho) => void
   onVerTestes: () => void
-  /** A nota da arte final (o pixel não guarda o protótipo em Versões e diz isso). */
-  arteNota?: string
 }): JSX.Element {
   const prototipo = fase === 'prototipo'
   return (
@@ -90,7 +87,7 @@ export function FaseDoDesenhoBloco({
           <p className="pin-construtor-dica">{V.arteTexto}</p>
         )}
         <p className="pin-construtor-dica">
-          {prototipo ? V.prototipoTestes(resumo.validos, resumo.entenderam) : arteNota}
+          {prototipo ? V.prototipoTestes(resumo.validos, resumo.entenderam) : V.arteNota}
         </p>
         {prototipo ? <p className="pin-construtor-dica">{V.prototipoTexto}</p> : null}
         <div className="pin-construtor-linha">

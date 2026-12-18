@@ -23,6 +23,14 @@
   pergunta repete, sem acento; curtas e comuns não contam), `resumoDosTestes` (a pergunta que
   induz fica fora da conta), `folgaDasEstimativas` (média de real menos estimado nos marcos
   feitos), `metrosDe` e `crescerPor` (comprimento ×k, área ×k², volume ×k³).
+- Marcos e "O que eu quero aprender" (comuns ao Pinta e ao Molda): `visionarioNovoMarco(work, nome,
+  estimativa, id)`, `visionarioAvancarMarco(work, id)` (a fazer → fazendo → feito com o real = a
+  estimativa → a fazer sem real), `visionarioAjustarReal(work, id, ±1)` (só no feito),
+  `visionarioRenegociarMarco(work, id, estimativa, recado)` (recado obrigatório),
+  `visionarioNovoAprender(work, texto, id)` (sem repetir, sem diferença de maiúsculas) e
+  `visionarioSemAprender(work, id)`. Devolvem o PEDAÇO novo (`{marcos}`/`{aprender}`) ou `null` ao
+  recusar (vazio, teto, id inválido ou usado, item que não existe); encontros por
+  `visionarioEncontros` (1 a 20). O id vem de quem chama (o Pinta sorteia, o Molda numera).
 - `learning/lesson-brief.ts` (subpath `@sistemazero/core/learning/lesson-brief`, também no barril
   `learning`): a Proposta da parte, `brief?` nos blocos do Pinta e do Molda (`publico` até 120,
   `criterios` até 6 sem repetir, `pedirTeste: true`); o objetivo é o título da parte.
@@ -36,7 +44,11 @@
   (`moldaWriteFormatFloor` = 6) e `creationEditorBand('visionario')` liga (pede também o Arquiteto
   e o Inventor gravando). ⚠️ O 5 é a ÚLTIMA vaga do vetor abaixo do teto de nuvem 6: o Realizador
   decide antes se sobe o teto (com o rollout de leitor) ou grava como o Visionário.
-  `moldaContentFingerprint` aceita o 6 e ignora o campo.
+  `moldaContentFingerprint` aceita o 6 e ignora o campo. No Pinta o mesmo interruptor (com o
+  `FAIXA_NO_PIXEL.liga`) também grava as VERSÕES do pixel (`versions` no `pixel-sprite`/
+  `pixel-background`, 18/12/2026, `pinta/src/core/pixelVersions.ts`, envelope 13). ⚠️ O pixel não
+  tem carimbo: um leitor anterior apaga `versions` calado ao regravar, então a produção recebe o
+  leitor delas no MESMO passo A, antes do `grava` ligado.
 - Testes: `visionario-work.test.ts`, `lesson-brief.test.ts`, o `brief` em `molda-block.test.ts` e
   em `pinta-lesson-model-change.test.ts`, e o caso do Visionário em `pinta-format.test.ts`,
   `molda-format.test.ts` e `named-versions.test.ts` (os testes ligam o objeto e restauram).
@@ -84,7 +96,8 @@ prendia quem apagou a última versão. Teste: `src/creations/molda-format.test.t
   `withoutArquitetoWork(doc)` tira a chave (mesma referência quando não há).
 - `creator-tools/tool-names.ts` (subpath `@sistemazero/core/creator-tools/tool-names`): o nome e a
   letra comuns de cada ferramenta (`{ nome, tecla }`) do Pinta vetor, do Pinta pixel e do Molda. A
-  faixa escolhe quais mostra; nunca renomeia nem troca a letra.
+  faixa escolhe quais mostra; nunca renomeia nem troca a letra. No Molda, as do Visionário: Cotas
+  (K, `dimensions`) e Corte (C, `section`, 18/12/2026; Ctrl/Cmd+C segue copiar).
 - **Três interruptores** em `creations/named-versions.ts`, todos no passo A (`false`):
   `ARQUITETO_FORMATO.grava` (com ele, o personagem e o cenário vetoriais declaram
   `PINTA_ARQUITETO_VECTOR_WRITE_FORMAT_VERSION` = 4 à nuvem em `pintaWriteFormatVersion`, o Pinta

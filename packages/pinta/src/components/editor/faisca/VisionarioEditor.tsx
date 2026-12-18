@@ -849,9 +849,12 @@ function VisionarioTela({
       .filter((item) => workComparado.comparacao?.notas[item.id] === 'B')
       .map((item) => item.nome),
   }
+  // Na aula, os critérios da parte também entram no documento (`parte-N`): um nome aparece uma vez.
   const nomesDosCriterios = [
-    ...(aula.proposta?.criterios ?? []),
-    ...proposta.criterios.map((item) => item.nome),
+    ...new Set([
+      ...(aula.proposta?.criterios ?? []),
+      ...proposta.criterios.map((item) => item.nome),
+    ]),
   ]
   const objetivo = aula.proposta?.objetivo || proposta.objetivo
   const publico = aula.proposta?.publico || proposta.publico
