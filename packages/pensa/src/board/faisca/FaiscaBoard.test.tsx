@@ -367,6 +367,26 @@ describe('o quadro da Faísca', () => {
     expect(screen.queryByRole('dialog')).toBeNull()
   })
 
+  test('a ponte mostra o desenho do Pinta no palco novo', () => {
+    const start = faiscaEmptyBoard()
+    const view = faiscaSlots(start)
+    if (!view) throw Error('Faltam os lugares')
+    const { doc } = setFaiscaItem(start, view, 'quem', {
+      image: 'data:image/webp;base64,UklGRgAAAA',
+    })
+    render(<Harness start={doc} host={adapter()} extra={{ onOpenStudio: async () => {} }} />)
+    figure('Onde?', 'lagoa')
+    action('Primeiro', 'Pular')
+    action('Depois', 'Ficar feliz')
+    action('No final', 'Ganhar estrela')
+    fireEvent.click(screen.getByRole('button', { name: 'Fazer no Estúdio' }))
+    expect(
+      dialog().getByRole('img', { name: 'O palco começa com seu desenho na lagoa' }),
+    ).toBeTruthy()
+    expect(dialog().getByText(/Seu desenho vai junto/)).toBeTruthy()
+    expect(faiscaSlots(current())?.items.quem?.image).toBeTruthy()
+  })
+
   test('a ponte mostra o palco e os blocos e abre o Estúdio', async () => {
     const onOpenStudio = mock(async () => {})
     render(<Harness start={faiscaEmptyBoard()} host={adapter()} extra={{ onOpenStudio }} />)

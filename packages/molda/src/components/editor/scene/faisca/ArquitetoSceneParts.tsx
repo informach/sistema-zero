@@ -79,38 +79,45 @@ export function ArquitetoStageTop({ arq }: { arq: ArquitetoScene }): JSX.Element
       <span className="mld-arq-chip" data-ref={arq.ref}>
         {copy.referencial.chip[arq.ref]}
       </span>
-      <span className="mld-inv-esboco">
-        <button
-          type="button"
-          className="mld-fx-mini"
-          aria-pressed={arq.guardiaOn}
-          onClick={arq.toggleGuardia}
-        >
-          {copy.guardia.botao}
-        </button>
-        {arq.guardiaLista ? (
-          <section aria-label={copy.guardia.titulo} className="mld-inv-esboco__lista">
-            {arq.guardiaLista.length ? (
-              arq.guardiaLista.map((item) => (
-                <button
-                  key={item.id}
-                  type="button"
-                  className="mld-fx-mini mld-fx-mini--opcao"
-                  onClick={() => arq.chooseGuardia(item.id)}
-                >
-                  {item.name}
-                </button>
-              ))
-            ) : (
-              <span className="mld-fx-nota">{copy.guardia.semDesenho}</span>
-            )}
-            <button type="button" className="mld-fx-mini" onClick={arq.closeGuardiaLista}>
-              {INVENTOR_SCENE_COPY.panels.close}
-            </button>
-          </section>
-        ) : null}
-      </span>
+      <ArquitetoGuardiaBotao arq={arq} />
     </div>
+  )
+}
+
+/** O botão "Guardiã ao lado" com a lista dos desenhos do Pinta (o Visionário também usa). */
+export function ArquitetoGuardiaBotao({ arq }: { arq: ArquitetoScene }): JSX.Element {
+  return (
+    <span className="mld-inv-esboco">
+      <button
+        type="button"
+        className="mld-fx-mini"
+        aria-pressed={arq.guardiaOn}
+        onClick={arq.toggleGuardia}
+      >
+        {copy.guardia.botao}
+      </button>
+      {arq.guardiaLista ? (
+        <section aria-label={copy.guardia.titulo} className="mld-inv-esboco__lista">
+          {arq.guardiaLista.length ? (
+            arq.guardiaLista.map((item) => (
+              <button
+                key={item.id}
+                type="button"
+                className="mld-fx-mini mld-fx-mini--opcao"
+                onClick={() => arq.chooseGuardia(item.id)}
+              >
+                {item.name}
+              </button>
+            ))
+          ) : (
+            <span className="mld-fx-nota">{copy.guardia.semDesenho}</span>
+          )}
+          <button type="button" className="mld-fx-mini" onClick={arq.closeGuardiaLista}>
+            {INVENTOR_SCENE_COPY.panels.close}
+          </button>
+        </section>
+      ) : null}
+    </span>
   )
 }
 
@@ -199,12 +206,24 @@ export function ArquitetoSide({
   )
 }
 
-function Referencial({ arq }: { arq: ArquitetoScene }): JSX.Element {
+function Referencial({
+  arq,
+  valores,
+  rotulo,
+  notaExtra,
+}: {
+  arq: ArquitetoScene
+  /** O Visionário (18/12/2026) mostra os números em metros (padrão: os blocos do Arquiteto). */
+  valores?: readonly string[] | null
+  rotulo?: string
+  notaExtra?: string
+}): JSX.Element {
   // Na aula, mover só com `model.pieces` liberado (trancado SOME).
   const aula = useMoldaFaixaPode()
   const r = copy.referencial
   const nomes =
     arq.ref === 'vista' ? copy.numeros.vista : (['X', 'Y', 'Z', copy.numeros.giro] as const)
+  const numeros = valores === undefined ? arq.numeros.valores : valores
   const nota =
     arq.ref === 'mundo'
       ? copy.numeros.notaMundo
@@ -229,16 +248,17 @@ function Referencial({ arq }: { arq: ArquitetoScene }): JSX.Element {
         ))}
       </fieldset>
       <p className="mld-fx-nota">{r.explica[arq.ref]}</p>
-      <Rotulo>{copy.numeros.rotulo}</Rotulo>
+      <Rotulo>{rotulo ?? copy.numeros.rotulo}</Rotulo>
       <dl className="mld-arq-numeros">
         {nomes.map((nome, i) => (
           <div key={nome} className="mld-arq-numero" data-eixo={i}>
             <dt>{nome}</dt>
-            <dd>{arq.numeros.valores?.[i] ?? '·'}</dd>
+            <dd>{numeros?.[i] ?? '·'}</dd>
           </div>
         ))}
       </dl>
       <p className="mld-fx-nota">{nota}</p>
+      {notaExtra ? <p className="mld-fx-nota">{notaExtra}</p> : null}
       {arq.pieceId && aula.pecas ? (
         <>
           <Rotulo>
@@ -666,7 +686,16 @@ function Escala({ arq }: { arq: ArquitetoScene }): JSX.Element {
 }
 
 /** As ferramentas novas da prancha: Pivô, Puxar, Malha e Unir. Trancada na aula SOME. */
-function FerramentasNovas({ arq }: { arq: ArquitetoScene }): JSX.Element | null {
+function FerramentasNovas({
+  arq,
+  novas = true,
+  rotulo,
+}: {
+  arq: ArquitetoScene
+  /** O Visionário (18/12/2026): as do Arquiteto já não são novas (sem selo nem carta). */
+  novas?: boolean
+  rotulo?: string
+}): JSX.Element | null {
   const aula = useMoldaFaixaPode()
   const f = copy.ferramentas
   const m = arq.mais
@@ -680,9 +709,9 @@ function FerramentasNovas({ arq }: { arq: ArquitetoScene }): JSX.Element | null 
   if (!lista.length) return null
   const atual = m.ferramenta && liberada(m.ferramenta) ? m.ferramenta : null
   return (
-    <section aria-label={f.rotulo} className="mld-arq-bloco">
-      <Rotulo>{f.rotulo}</Rotulo>
-      <fieldset aria-label={f.rotulo} className="mld-arq-ferramentas">
+    <section aria-label={rotulo ?? f.rotulo} className="mld-arq-bloco">
+      <Rotulo>{rotulo ?? f.rotulo}</Rotulo>
+      <fieldset aria-label={rotulo ?? f.rotulo} className="mld-arq-ferramentas">
         {lista.map((id) => (
           <button
             key={id}
@@ -693,11 +722,11 @@ function FerramentasNovas({ arq }: { arq: ArquitetoScene }): JSX.Element | null 
             onClick={() => m.pickFerramenta(id)}
           >
             {f.nomes[id]}
-            {m.usadas.has(id) ? null : <span className="mld-arq-selo">{f.nova}</span>}
+            {!novas || m.usadas.has(id) ? null : <span className="mld-arq-selo">{f.nova}</span>}
           </button>
         ))}
       </fieldset>
-      {atual && m.novidade === atual ? (
+      {novas && atual && m.novidade === atual ? (
         <section aria-label={f.info[atual].titulo} className="mld-arq-novidade">
           <b className="mld-arq-novidade__titulo">{f.info[atual].titulo}</b>
           <p className="mld-fx-nota">
@@ -1080,4 +1109,16 @@ function Criterios({ arq }: { arq: ArquitetoScene }): JSX.Element {
       )}
     </section>
   )
+}
+
+// As partes que o Visionário (18/12/2026) reusa na coluna dele (a mesma oficina, nunca uma cópia).
+export {
+  CoresComNome as ArquitetoCoresComNome,
+  FerramentasNovas as ArquitetoFerramentas,
+  PontoDeGiro as ArquitetoPontoDeGiro,
+  Poses as ArquitetoPoses,
+  Prever as ArquitetoPrever,
+  Referencial as ArquitetoReferencial,
+  Relacoes as ArquitetoRelacoes,
+  Rotulo as ArquitetoRotulo,
 }

@@ -1,10 +1,18 @@
+'use client'
+
 import {
+  type ActivityAssessmentExplained,
+  ActivityAssessmentGradeSchema,
   type ActivityAssessmentQuestion,
   type ActivityAssessmentReport,
   ASSESSMENT_TIMING_NOTE,
   CANGURU_SCORING,
   EXPLORADOR_SIMULADO_REPORT_NOTE,
+  OBMEP_ITEM_GRADES,
 } from '@sistemazero/core/activity-learning'
+import { Button } from '@sistemazero/ui/button'
+import { useState } from 'react'
+import { sessionFetch } from '../../lib/session-fetch'
 
 const two = (value: number) => String(value).padStart(2, '0')
 const lowerFirst = (value: string) => value.charAt(0).toLowerCase() + value.slice(1)
@@ -64,7 +72,15 @@ function Mark({ question }: { question: ActivityAssessmentQuestion }) {
         <span className="sr-only">certa</span>
       </span>
     )
-  if (question.outcome === 'recorded') return <span>registrada</span>
+  if (question.outcome === 'recorded')
+    return (
+      <span>
+        registrada
+        {question.grade !== null ? (
+          <span className="block text-xs text-muted-foreground">nota {question.grade}</span>
+        ) : null}
+      </span>
+    )
   return (
     <span className="font-bold text-red-700 dark:text-red-400">
       <span aria-hidden="true">{question.outcome === 'blank' ? '–' : '✗'}</span>
@@ -79,13 +95,196 @@ function Mark({ question }: { question: ActivityAssessmentQuestion }) {
 }
 
 /**
+ * O relatório depois da nota do item c: a questão ganha a nota e os pontos da 2ª fase são refeitos
+ * (o item c só soma a nota; trocar tira a anterior). O servidor confere tudo; isto só evita reler.
+ */
+export function withAssessmentGrade(
+  report: ActivityAssessmentReport,
+  stepId: string,
+  points: number,
+): ActivityAssessmentReport {
+  const index = report.questions.findIndex((question) => question.explained?.stepId === stepId)
+  const question = report.questions[index]
+  if (!question) return report
+  const before = question.grade
+  return {
+    ...report,
+    questions: report.questions.map((item, at) =>
+      at === index ? { ...item, grade: points } : item,
+    ),
+    obmep: report.obmep
+      ? {
+          ...report.obmep,
+          points: report.obmep.points - (before ?? 0) + points,
+          pendingItems: Math.max(0, report.obmep.pendingItems - (before === null ? 1 : 0)),
+        }
+      : null,
+  }
+}
+
+/** Onde e como o responsável marca a nota do item c (só na área do responsável). */
+export type AssessmentGrading = {
+  /** `…/acompanhamento/<tentativa>`: a nota vai para `<endpoint>/notas/<passo>`. */
+  endpoint: string
+  viewerId: string
+  onGraded: (stepId: string, points: number) => void
+}
+
+function GradeButtons({
+  explained,
+  grade,
+  grading,
+}: {
+  explained: ActivityAssessmentExplained
+  grade: number | null
+  grading: AssessmentGrading
+}) {
+  const [saving, setSaving] = useState<number | null>(null)
+  const [error, setError] = useState<string | null>(null)
+  async function mark(points: number) {
+    setSaving(points)
+    setError(null)
+    try {
+      const response = await sessionFetch(`${grading.endpoint}/notas/${explained.stepId}`, {
+        method: 'PUT',
+        cache: 'no-store',
+        headers: { 'content-type': 'application/json', 'x-sz-viewer': grading.viewerId },
+        body: JSON.stringify({ points }),
+      })
+      if (!response.ok) throw new Error('nota recusada')
+      const saved = ActivityAssessmentGradeSchema.parse(await response.json())
+      grading.onGraded(saved.stepId, saved.points)
+    } catch {
+      setError('Não deu para guardar a nota. Tente de novo.')
+    } finally {
+      setSaving(null)
+    }
+  }
+  return (
+    <div className="flex flex-col gap-1">
+      <p className="text-sm font-semibold">
+        {grade === null ? 'Sua nota (até 10 pontos)' : `Sua nota: ${grade}`}
+      </p>
+      <div role="group" aria-label="Nota do item" className="flex flex-wrap gap-2">
+        {OBMEP_ITEM_GRADES.map((points) => (
+          <Button
+            key={points}
+            type="button"
+            variant={grade === points ? 'default' : 'outline'}
+            aria-pressed={grade === points}
+            disabled={saving !== null}
+            onClick={() => void mark(points)}
+          >
+            {points}
+          </Button>
+        ))}
+      </div>
+      {saving !== null ? (
+        <p role="status" className="text-sm text-muted-foreground">
+          Guardando a nota...
+        </p>
+      ) : null}
+      {error ? (
+        <p role="alert" className="text-sm">
+          {error}
+        </p>
+      ) : null}
+    </div>
+  )
+}
+
+/** O item explicado: o que a criança escreveu, desenhou e falou, um jeito de resolver e a nota. */
+function ExplainedAnswer({
+  question,
+  explained,
+  grading,
+}: {
+  question: ActivityAssessmentQuestion
+  explained: ActivityAssessmentExplained
+  grading: AssessmentGrading | undefined
+}) {
+  const answered = question.outcome !== 'blank'
+  return (
+    <li className="flex flex-col gap-2 rounded-xl border border-border p-3">
+      <h6 className="font-semibold">
+        Questão {question.number} · {question.theme}
+      </h6>
+      {!answered ? (
+        <p className="text-sm">Ficou em branco.</p>
+      ) : (
+        <>
+          {explained.text ? (
+            <div className="text-sm">
+              <p className="text-muted-foreground">O que escreveu</p>
+              <p className="whitespace-pre-wrap">{explained.text}</p>
+            </div>
+          ) : null}
+          {explained.drawing ? (
+            <figure className="flex flex-col gap-1">
+              <img
+                src={explained.drawing.url}
+                width={explained.drawing.width}
+                height={explained.drawing.height}
+                alt={`O desenho da resposta da questão ${question.number}`}
+                className="h-auto max-w-full rounded-lg border border-border bg-white"
+              />
+            </figure>
+          ) : null}
+          {explained.voice ? (
+            <div className="flex flex-col gap-1 text-sm">
+              <p className="text-muted-foreground">
+                O que falou ({Math.round(explained.voice.seconds)} s)
+              </p>
+              {/* biome-ignore lint/a11y/useMediaCaption: a fala da própria criança, sem legenda gravada; o texto e o desenho ficam ao lado. */}
+              <audio controls preload="none" src={explained.voice.url} className="w-full" />
+            </div>
+          ) : null}
+        </>
+      )}
+      {explained.sampleResponse ? (
+        <div className="text-sm">
+          <p className="text-muted-foreground">Um jeito de resolver</p>
+          <p className="whitespace-pre-wrap">{explained.sampleResponse}</p>
+        </div>
+      ) : null}
+      {explained.rubric.length ? (
+        <div className="text-sm">
+          <p className="text-muted-foreground">O que olhar na resposta</p>
+          <ul className="list-disc pl-5">
+            {explained.rubric.map((line) => (
+              <li key={line}>{line}</li>
+            ))}
+          </ul>
+        </div>
+      ) : null}
+      {explained.gradable && grading ? (
+        <GradeButtons explained={explained} grade={question.grade} grading={grading} />
+      ) : question.grade !== null ? (
+        <p className="text-sm font-semibold">Nota: {question.grade}</p>
+      ) : null}
+    </li>
+  )
+}
+
+/**
  * O relatório do simulado para o adulto (só na área do responsável): os números, o tempo por
  * trecho e as leituras pedidas (quando o aparelho mediu), a tabela por questão, o que fazer agora
  * (os jogos das aulas das erradas e das em branco, com a ideia para casa) e a nota da prova. O
  * servidor só manda isto para a avaliação encerrada.
  */
-export function ActivityAssessmentReportView({ report }: { report: ActivityAssessmentReport }) {
+export function ActivityAssessmentReportView({
+  report,
+  grading,
+}: {
+  report: ActivityAssessmentReport
+  /** Só na área do responsável: marcar a nota do item c. */
+  grading?: AssessmentGrading
+}) {
   const simulado = report.format === 'explorador_simulado'
+  const explained = report.questions.flatMap((question) =>
+    question.explained ? [{ question, explained: question.explained }] : [],
+  )
+  const inventor = report.checkedQuestions !== null || report.clockShownQuestions !== null
   // Prova feita antes da medição: sem o quadro do tempo nem as colunas (seriam só traços).
   const measured =
     report.readQuestions !== null ||
@@ -119,7 +318,47 @@ export function ActivityAssessmentReportView({ report }: { report: ActivityAsses
             </dd>
           </div>
         ) : null}
+        {report.obmep ? (
+          <div className="rounded-xl border border-border p-3 sm:col-span-3">
+            <dt className="text-sm text-muted-foreground">Pontos da 2ª fase</dt>
+            <dd className="text-2xl font-bold">
+              {report.obmep.points} de {report.obmep.maximum} pontos
+            </dd>
+            <dd className="text-sm text-muted-foreground">
+              Os itens a e b se corrigem na hora; o item c vale a sua nota.
+              {report.obmep.pendingItems === 1
+                ? ' 1 item c esperando a sua nota.'
+                : report.obmep.pendingItems > 1
+                  ? ` ${report.obmep.pendingItems} itens c esperando a sua nota.`
+                  : ''}
+            </dd>
+          </div>
+        ) : null}
       </dl>
+      {inventor ? (
+        <section aria-label="Como investigou" className="flex flex-col gap-1">
+          <h5 className="font-semibold">Como investigou</h5>
+          {report.checkedQuestions !== null ? (
+            <p className="text-sm">
+              Disse que conferiu em {report.checkedQuestions}: acertou {report.checkedCorrect ?? 0}{' '}
+              delas.
+            </p>
+          ) : null}
+          {report.markedQuestions !== null ? (
+            <p className="text-sm">
+              Ficou de verificar {report.markedQuestions}: acertou {report.markedCorrect ?? 0}{' '}
+              delas.
+            </p>
+          ) : null}
+          {report.clockShownQuestions !== null ? (
+            <p className="text-sm">
+              {report.clockShownQuestions === 0
+                ? 'Não olhou o relógio.'
+                : `Deixou o relógio à vista em ${report.clockShownQuestions} das ${report.total}.`}
+            </p>
+          ) : null}
+        </section>
+      ) : null}
       {measured ? (
         <section aria-label="Tempo por trecho" className="flex flex-col gap-1">
           <h5 className="font-semibold">Tempo por trecho</h5>
@@ -141,7 +380,7 @@ export function ActivityAssessmentReportView({ report }: { report: ActivityAsses
               Pediu a leitura em {report.readQuestions} das {report.total}.
             </p>
           ) : null}
-          {report.markedQuestions !== null ? (
+          {report.markedQuestions !== null && !inventor ? (
             <p className="text-sm">
               {report.markedQuestions === 0
                 ? 'Não deixou nenhuma questão marcada para revisar.'
@@ -234,6 +473,27 @@ export function ActivityAssessmentReportView({ report }: { report: ActivityAsses
           </tbody>
         </table>
       </div>
+      {explained.length ? (
+        <section aria-label="Itens explicados" className="flex flex-col gap-2">
+          <h5 className="font-semibold">Itens explicados</h5>
+          {explained.some((entry) => entry.explained.gradable) && grading ? (
+            <p className="text-sm">
+              Leia a resposta, compare com um jeito de resolver e dê a nota: 10, 6, 2 ou 0. Dá para
+              trocar depois.
+            </p>
+          ) : null}
+          <ul className="flex flex-col gap-3">
+            {explained.map((entry) => (
+              <ExplainedAnswer
+                key={entry.question.number}
+                question={entry.question}
+                explained={entry.explained}
+                grading={grading}
+              />
+            ))}
+          </ul>
+        </section>
+      ) : null}
       {report.practice.length || simulado ? (
         <section aria-label="O que fazer agora" className="flex flex-col gap-2">
           <h5 className="font-semibold">O que fazer agora</h5>

@@ -10,7 +10,12 @@ import type {
 } from '@sistemazero/core/creations/arquiteto-work'
 import { FAIXA_NO_PIXEL } from '@sistemazero/core/creations/named-versions'
 import { PINTA_PIXEL_TOOL_NAMES } from '@sistemazero/core/creator-tools/tool-names'
-import { createPixelSpriteAsset, PINTA_LIMITS } from '../../../../core/project'
+import {
+  createPixelBackgroundAsset,
+  createPixelSpriteAsset,
+  PINTA_LIMITS,
+  resolveAssetPalette,
+} from '../../../../core/project'
 import {
   comArteDe,
   conferirCriterioNoPixel,
@@ -19,17 +24,22 @@ import {
 } from './contasDoArquiteto'
 import {
   ajustesDoPixel,
+  CINZAS_DO_PROTOTIPO,
+  cinzasDaPaleta,
   comDecisao,
   comTrabalhoNoPixel,
   coresDaFaixa,
   corPrincipalDoPixel,
+  custoDoPixel,
   FAISCA_PIXEL_CORES,
+  faixaChega,
   ferramentasDoPixel,
   impressaoDoPixel,
   marcarConferenciaNoPixel,
   nomearCor,
   nomesDasCores,
   PIXEL_CAMADAS_MAX,
+  pesoDoPixel,
   quadrosMaxDoPixel,
 } from './pixelFaixa'
 
@@ -206,5 +216,76 @@ describe('as contas do Arquiteto no pixel (contasDoArquiteto)', () => {
     expect(volta?.name).toBe('agora')
     expect(volta?.frameWidth).toBe(8)
     expect(volta?.arquiteto?.decisoes?.[0]?.decidi).toBe('Capa')
+  })
+})
+
+describe('o Visionário no pixel (18/12/2026)', () => {
+  test('leva o Arquiteto inteiro: as mesmas ferramentas, letras e quadros', () => {
+    expect(faixaChega('visionario', 'arquiteto')).toBe(true)
+    expect(faixaChega('arquiteto', 'visionario')).toBe(false)
+    expect(ferramentasDoPixel('visionario')).toEqual(ferramentasDoPixel('arquiteto'))
+    expect(quadrosMaxDoPixel('visionario')).toBe(quadrosMaxDoPixel('arquiteto'))
+    expect(ajustesDoPixel('visionario')).toEqual(ajustesDoPixel('arquiteto'))
+    // A curadoria da aula vale igual.
+    expect(ferramentasDoPixel('visionario', (id) => id === 'pencil').map((f) => f.id)).toEqual([
+      'pencil',
+    ])
+  })
+
+  test('o custo: quadradinhos pintados e cores em todos os quadros, e os quadros', () => {
+    const asset = createPixelSpriteAsset({ name: 'heroi', frameSize: 8 })
+    const animation = asset.animations[0]
+    const cel = animation?.frames[0]?.[0]
+    if (!animation || !cel) throw new Error('quadro esperado')
+    cel.data[0] = 1
+    cel.data[1] = 2
+    cel.data[2] = 2
+    animation.frames.push([{ ...cel, data: new Uint8Array(cel.data.length).fill(0) }])
+    const segundo = animation.frames[1]?.[0]
+    if (!segundo) throw new Error('quadro esperado')
+    segundo.data[5] = 3
+    expect(custoDoPixel(asset)).toEqual({ pintados: 4, cores: 3, quadros: 2 })
+    // Camada escondida não conta (o que o jogo mostra é o achatado das visíveis).
+    const escondida = { ...asset, layers: asset.layers.map((l) => ({ ...l, visible: false })) }
+    expect(custoDoPixel(escondida)).toEqual({ pintados: 0, cores: 0, quadros: 2 })
+    const ceu = createPixelBackgroundAsset({ name: 'ceu', width: 8, height: 8 })
+    expect(custoDoPixel(ceu)).toEqual({ pintados: 0, cores: 0, quadros: 1 })
+  })
+
+  test('o peso é o do .pinta.json e cresce com o desenho', () => {
+    const asset = createPixelSpriteAsset({ name: 'heroi', frameSize: 8 })
+    const vazio = pesoDoPixel(asset)
+    expect(vazio).toBeGreaterThan(0)
+    const animation = asset.animations[0]
+    const cel = animation?.frames[0]?.[0]
+    if (!animation || !cel) throw new Error('quadro esperado')
+    animation.frames.push([{ ...cel, data: new Uint8Array(cel.data.length).fill(4) }])
+    expect(pesoDoPixel(asset) ?? 0).toBeGreaterThan(vazio ?? 0)
+  })
+
+  test('as cinzas do protótipo: 4 cores da paleta perto do cinza, do claro ao escuro', () => {
+    const colors = resolveAssetPalette(createPixelSpriteAsset({ name: 'heroi', frameSize: 8 }))
+    const cinzas = cinzasDaPaleta(colors)
+    expect(cinzas).toHaveLength(CINZAS_DO_PROTOTIPO)
+    expect(cinzas).not.toContain(0)
+    const luz = (index: number) => {
+      const hex = colors[index] ?? '#000000'
+      const [r, g, b] = [1, 3, 5].map((i) => Number.parseInt(hex.slice(i, i + 2), 16))
+      return 0.2126 * (r ?? 0) + 0.7152 * (g ?? 0) + 0.0722 * (b ?? 0)
+    }
+    const luzes = cinzas.map(luz)
+    expect([...luzes].sort((a, b) => b - a)).toEqual(luzes)
+    // Uma paleta com cinzas de verdade: são elas que entram.
+    const comCinzas = [
+      '',
+      '#ff0000',
+      '#eeeeee',
+      '#00ff00',
+      '#999999',
+      '#0000ff',
+      '#444444',
+      '#111111',
+    ]
+    expect(cinzasDaPaleta(comCinzas)).toEqual([2, 4, 6, 7])
   })
 })

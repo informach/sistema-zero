@@ -88,6 +88,8 @@ export function createPensaPintaDrawings(
   async function list(signal: AbortSignal): Promise<readonly PensaPintaDrawing[]> {
     const gallery = await listGallery(namespace, signal)
     signal.throwIfAborted()
+    // Uma atualização também pode retirar desenhos ou miniaturas da galeria.
+    thumbs.clear()
     const drawings: PensaPintaDrawing[] = []
     for (const item of gallery) {
       if (!item.thumbDataUrl) continue
@@ -98,6 +100,7 @@ export function createPensaPintaDrawings(
   }
 
   async function image(id: string, signal: AbortSignal): Promise<string> {
+    signal.throwIfAborted()
     if (!thumbs.has(id)) await list(signal)
     const thumb = thumbs.get(id)
     if (!thumb) throw new Error('Este desenho não está mais na galeria.')

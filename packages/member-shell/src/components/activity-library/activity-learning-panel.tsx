@@ -8,7 +8,7 @@ import {
 import { Button } from '@sistemazero/ui/button'
 import { useEffect, useState } from 'react'
 import { sessionFetch } from '../../lib/session-fetch'
-import { ActivityAssessmentReportView } from './activity-assessment-report'
+import { ActivityAssessmentReportView, withAssessmentGrade } from './activity-assessment-report'
 
 /** Mount a new scope for each child/viewer. Old responses never populate the next child's view. */
 export function ActivityLearningPanel(props: {
@@ -171,7 +171,41 @@ function ScopedLearningPanel({ endpoint, viewerId }: { endpoint: string; viewerI
                       <summary className="cursor-pointer min-h-11 font-semibold">
                         Ver o relatório
                       </summary>
-                      <ActivityAssessmentReportView report={item.report} />
+                      <ActivityAssessmentReportView
+                        report={item.report}
+                        grading={
+                          viewerId
+                            ? {
+                                endpoint: `${endpoint}/${item.attemptId}`,
+                                viewerId,
+                                // A nota guardada entra no relatório na hora, sem reler a página.
+                                onGraded: (stepId, points) =>
+                                  setReport((current) =>
+                                    current
+                                      ? {
+                                          ...current,
+                                          assessments: {
+                                            ...current.assessments,
+                                            items: current.assessments.items.map((entry) =>
+                                              entry.attemptId === item.attemptId && entry.report
+                                                ? {
+                                                    ...entry,
+                                                    report: withAssessmentGrade(
+                                                      entry.report,
+                                                      stepId,
+                                                      points,
+                                                    ),
+                                                  }
+                                                : entry,
+                                            ),
+                                          },
+                                        }
+                                      : current,
+                                  ),
+                              }
+                            : undefined
+                        }
+                      />
                     </details>
                   ) : null}
                 </li>

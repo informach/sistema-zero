@@ -110,6 +110,7 @@ export function CenaArrumacao(): JSX.Element | null {
   const [trayOpen, setTrayOpen] = useState(false)
   // O + dos Cenários com algum cenário tirado (17/12/2026): a bandeja dos tirados e o trazer.
   const [sceneTrayOpen, setSceneTrayOpen] = useState(false)
+  const [sceneSelected, setSceneSelected] = useState(false)
   const [asking, setAsking] = useState<string | null>(null)
   // O + dos Cenários: os cenários de antes de abrir o Pinta. O que aparecer de novo vira o cenário
   // do começo; fechar a janela sem trazer nada desiste (`opened`: a janela já abriu uma vez).
@@ -171,12 +172,19 @@ export function CenaArrumacao(): JSX.Element | null {
   const full = stage.casas.length >= CENA_MAX_CAST
   const jeito = config.faisca ? 'faisca' : config.explorador ? 'explorador' : null
   const comGaveta = jeito !== null && (table ? molda !== null : pinta !== null)
-  const chosenFigure = chosen ? figureOf(chosen, assets) : null
   // Os cenários tirados da fileira (17/12/2026) saem dela e voltam pela bandeja do +.
   const fora = stage.fora ?? []
   const scenes = sceneFigures(assets)
   const visibleScenes = scenes.filter((figure) => !fora.includes(figure.value))
   const hiddenScenes = scenes.filter((figure) => fora.includes(figure.value))
+
+  // A escolha do cenário muda só o cartão. Os blocos continuam no personagem.
+  const scene =
+    config.faisca && sceneSelected && !table
+      ? visibleScenes.find((figure) => figure.value === stage.inicio)
+      : null
+  const chosenFigure = scene ?? (chosen ? figureOf(chosen, assets) : null)
+  const canRemove = !readOnly && (!scene || visibleScenes.length > 1)
 
   const pushStage = (request: unknown) =>
     ui.setState((state) => ({
@@ -186,11 +194,13 @@ export function CenaArrumacao(): JSX.Element | null {
     ui.setState((state) => ({ cenaArrumacao: [...state.cenaArrumacao, { projectId, request }] }))
 
   const choose = (figure: Figure) => {
+    setSceneSelected(false)
     say(figure.label, figure.value)
     setAsking(null)
     if (!readOnly && figure.value !== chosen) pushStage({ acao: 'escolhido', quem: figure.value })
   }
   const place = (figure: Figure) => {
+    setSceneSelected(false)
     say(`${figure.label} entrou na cena`, figure.value)
     setTrayOpen(false)
     setAsking(null)
@@ -229,6 +239,7 @@ export function CenaArrumacao(): JSX.Element | null {
   }
   /** Tira o cenário da fileira; o do começo passa ao primeiro que sobrou. Nunca o último. */
   const removeScene = (figure: Figure) => {
+    setSceneSelected(false)
     const next = visibleScenes.find((other) => other.value !== figure.value)
     if (readOnly || !next) return
     say(`${figure.label} saiu dos cenários. Para voltar, toque em Desfazer.`, figure.value)
@@ -239,6 +250,7 @@ export function CenaArrumacao(): JSX.Element | null {
     })
   }
   const restoreScene = (figure: Figure) => {
+    setSceneSelected(true)
     setSceneTrayOpen(false)
     say(figure.label, figure.value)
     pushArrumacao({ acao: 'porCenario', cena: figure.value })
@@ -258,6 +270,7 @@ export function CenaArrumacao(): JSX.Element | null {
     <section
       className={cn(
         'sz-cena-arrumacao',
+        config.faisca && 'sz-cena-arrumacao--faisca',
         cast.length >= 4 && 'sz-cena-arrumacao--cheio',
         cast.length >= 9 && 'sz-cena-arrumacao--lotado',
       )}
@@ -337,12 +350,17 @@ export function CenaArrumacao(): JSX.Element | null {
                     wide
                     disabled={readOnly}
                     onPress={() => {
+                      setSceneSelected(true)
+                      setAsking(null)
                       say(figure.label, figure.value)
                       if (figure.value !== stage.inicio)
                         pushStage({ acao: 'inicio', cena: figure.value })
                     }}
                   />
-                  {!readOnly && figure.value === stage.inicio && visibleScenes.length > 1 ? (
+                  {!config.faisca &&
+                  !readOnly &&
+                  figure.value === stage.inicio &&
+                  visibleScenes.length > 1 ? (
                     <button
                       type="button"
                       className="sz-cena-scene__out"
@@ -425,19 +443,21 @@ export function CenaArrumacao(): JSX.Element | null {
                   {words ? <span>Ouvir</span> : null}
                 </button>
               ) : null}
-              {!readOnly && asking !== chosenFigure.value ? (
+              {canRemove && (scene || asking !== chosenFigure.value) ? (
                 <button
                   type="button"
                   className="sz-cena-btn sz-cena-btn--out"
-                  aria-label={`Tirar ${chosenFigure.label} da cena`}
-                  onClick={() => askRemove(chosenFigure)}
+                  aria-label={
+                    scene ? `Tirar o cenário ${scene.label}` : `Tirar ${chosenFigure.label} da cena`
+                  }
+                  onClick={() => (scene ? removeScene(scene) : askRemove(chosenFigure))}
                 >
                   <TrashIcon />
                   <span>Tirar da cena</span>
                 </button>
               ) : null}
             </div>
-            {!readOnly && asking === chosenFigure.value && usage ? (
+            {!scene && !readOnly && asking === chosenFigure.value && usage ? (
               <fieldset className="sz-cena-card__ask" aria-label="Tirar da cena">
                 <p>
                   {usage.citado
@@ -485,8 +505,15 @@ export function CenaArrumacao(): JSX.Element | null {
             inicio={stage.inicio}
             cheia={full}
             host={palcoHost}
-            onPlace={(quem) => pushArrumacao({ acao: 'colocar', quem })}
-            onScene={(cena) => pushStage({ acao: 'inicio', cena })}
+            onPlace={(quem) => {
+              setSceneSelected(false)
+              pushArrumacao({ acao: 'colocar', quem })
+            }}
+            onScene={(cena) => {
+              setSceneSelected(true)
+              setAsking(null)
+              pushStage({ acao: 'inicio', cena })
+            }}
             onClose={fecharGaveta}
           />
         </Suspense>

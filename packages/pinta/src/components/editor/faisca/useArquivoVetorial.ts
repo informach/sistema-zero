@@ -3,11 +3,9 @@ import { activeShapesOf } from '../../../core/assetEdit'
 import { COPY } from '../../../core/copy'
 import { newId } from '../../../core/id'
 import { restoreVectorVersion, saveVectorVersion } from '../../../core/vectorVersions'
-import { assetToJson, isTilemapBundle } from '../../../export/assetJson'
-import { readPintaBackupFile } from '../../../export/backupFile'
+import { assetToJson } from '../../../export/assetJson'
 import { triggerDownload } from '../../../export/download'
 import { dataUrlToBlob } from '../../../export/png'
-import { importPintaJson } from '../../../export/projectJson'
 import { buildStudioMapBundle } from '../../../export/studioMapBundle'
 import { usePintaApp } from '../../appContext'
 import { useToast } from '../../ui/Toast'
@@ -15,6 +13,7 @@ import { useEditorStores, useSession } from '../editorContext'
 import { useVectorEditor } from '../vector/VectorEditorScope'
 import { type DesenhoComCamadas, temCamadas } from './camadas'
 import { impressaoParaConferir, tamanhoDoQuadro, tamanhoEmTexto } from './inventor'
+import { useTrazerDeVolta } from './useTrazerDeVolta'
 
 /** Versões e arquivos do mesmo desenho, independentemente da tela que o abriu. */
 export function useArquivoVetorial(
@@ -25,7 +24,9 @@ export function useArquivoVetorial(
   conferir: (atual: DesenhoComCamadas, impressao: string | null) => boolean,
 ) {
   const { editor, session } = useEditorStores()
-  const { adapter, gallery, persistence } = usePintaApp()
+  const { adapter, gallery } = usePintaApp()
+  // "Trazer de volta um arquivo seu": o MESMO caminho do "Trazer de volta" da galeria.
+  const trazerDeVolta = useTrazerDeVolta()
   const { showToast } = useToast()
   const { setSelectedIds } = useVectorEditor()
   const animationId = useSession((state) => state.animationId)
@@ -184,38 +185,6 @@ export function useArquivoVetorial(
       showToast(COPY.toast.downloadError)
     } finally {
       setOcupado(false)
-    }
-  }
-
-  /** "Trazer de volta um arquivo seu": o MESMO caminho do "Trazer de volta" da galeria. */
-  async function trazerDeVolta(file: File): Promise<void> {
-    try {
-      const read = await readPintaBackupFile(file)
-      if (!read.ok) {
-        showToast(COPY.gallery.restoreError)
-        return
-      }
-      const { assets: restored, warnings } = persistence.workshopReader
-        ? await (await import('../../../export/workshopDocument')).readPintaWorkshopBackup(
-            read.text,
-          )
-        : importPintaJson(read.text)
-      if (restored.length === 0) {
-        showToast(warnings[0] ?? COPY.gallery.restoreError)
-        return
-      }
-      const { added } = await gallery
-        .getState()
-        .importAssets(restored, { atomic: isTilemapBundle(restored) })
-      showToast(
-        added === 0
-          ? (gallery.getState().mutateError ?? COPY.gallery.restoreError)
-          : added === 1
-            ? COPY.gallery.restoredOne
-            : COPY.gallery.restoredMany(added),
-      )
-    } catch {
-      showToast(COPY.gallery.restoreError)
     }
   }
 

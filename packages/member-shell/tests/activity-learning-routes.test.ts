@@ -1,4 +1,4 @@
-import { expect, mock, test } from 'bun:test'
+import { describe, expect, mock, test } from 'bun:test'
 import { randomUUID } from 'node:crypto'
 import {
   ACTIVITY_LEARNING_NOTICE,
@@ -239,4 +239,171 @@ test('o relatório por questão passa só na rota do responsável; na da crianç
   const leaked = await learner.mine.GET(request())
   expect(leaked.status).toBe(503)
   expect(await leaked.text()).not.toContain('Trocou dezenas')
+})
+
+describe('a questão explicada e a nota do item c (2ª fase da OBMEP do Inventor)', () => {
+  const profileId = randomUUID()
+  const attemptId = randomUUID()
+  const stepId = randomUUID()
+  const drawingKey = `creations/${profileId}/simulado/${attemptId}/${stepId}/desenho.png`
+  const voiceKey = `creations/${profileId}/simulado/${attemptId}/${stepId}/fala.webm`
+  const guardianBody = () => {
+    const report = activityAssessmentReport({
+      startedAt: '2026-12-18T13:00:00Z',
+      completedAt: '2026-12-18T14:00:00Z',
+      steps: [
+        {
+          title: 'Item c',
+          criterion: 'Questão 1: Mesas (item c).',
+          skillKey: null,
+          problemFamilyKey: 'simulado-inventor:obmep-1-fase-2:q1:c',
+          kind: 'justification',
+          choices: null,
+          answerId: null,
+          feedbackByChoiceId: null,
+          response: {
+            result: 'recorded',
+            submitted: true,
+            choiceId: null,
+            summary: 'Justificativa registrada.',
+            feedback: '',
+          },
+          grade: 6,
+          explained: {
+            stepId,
+            answer: 'Contei de 4 em 4.',
+            drawing: { key: drawingKey, width: 640, height: 400, bytes: 9_000 },
+            voice: { key: voiceKey, seconds: 8, bytes: 40_000 },
+            sampleResponse: 'São 28 lugares.',
+            rubric: ['Mostra a conta.'],
+          },
+        },
+      ],
+    })
+    const item = {
+      attemptId,
+      activityId: randomUUID(),
+      revisionId: randomUUID(),
+      revisionNumber: 1,
+      libraryId: randomUUID(),
+      title: 'OBMEP 1 · 2ª fase',
+      mode: 'exam',
+      state: 'completed',
+      startedAt: '2026-12-18T13:00:00Z',
+      completedAt: '2026-12-18T14:00:00Z',
+      novelty: 'fresh',
+      items: 1,
+      submittedItems: 1,
+      correctItems: 0,
+      recordedExplanations: 1,
+      withSupport: false,
+      withAccessSupport: false,
+      openedHints: 0,
+      report,
+    }
+    return { ...empty, assessments: { items: [item], next: null } }
+  }
+
+  test('o BFF troca as chaves por links de 10 min; link que falha vira nulo', async () => {
+    const asked: [string, string][] = []
+    const routes = createActivityLearningRoutes({
+      session: { getSession: async () => parent },
+      gateway: async () => ({ status: 200, body: guardianBody() }),
+      links: {
+        link: async (key, type) => {
+          asked.push([key, type])
+          if (key.endsWith('.webm')) throw new Error('sem link')
+          return `https://r2.example.invalid/assinado?k=${asked.length}`
+        },
+      },
+    })
+    const response = await routes.guardian.GET(request('', parent), {
+      params: Promise.resolve({ profileId }),
+    })
+    expect(response.status).toBe(200)
+    const text = await response.text()
+    expect(text).not.toContain('creations/')
+    const question = JSON.parse(text).assessments.items[0].report.questions[0]
+    expect(question.grade).toBe(6)
+    expect(question.explained).toEqual({
+      stepId,
+      text: 'Contei de 4 em 4.',
+      drawing: { url: 'https://r2.example.invalid/assinado?k=1', width: 640, height: 400 },
+      voice: null,
+      sampleResponse: 'São 28 lugares.',
+      rubric: ['Mostra a conta.'],
+      gradable: true,
+    })
+    expect(asked).toEqual([
+      [drawingKey, 'image/png'],
+      [voiceKey, 'audio/webm'],
+    ])
+  })
+
+  const gradeRequest = (who: SessionUser, body: unknown) =>
+    new Request('http://fixture/api/nota', {
+      method: 'PUT',
+      headers: {
+        'content-type': 'application/json',
+        'x-sz-session': who.kids?.sessionId ?? who.regularSessionId ?? '',
+        'x-sz-viewer': who.id,
+      },
+      body: JSON.stringify(body),
+    })
+  const params = { params: Promise.resolve({ profileId, attemptId, stepId }) }
+
+  test('a nota vai com a sessão do responsável; suporte só lê; fora dos níveis não sai', async () => {
+    const calls: { path: string; method: string; body: unknown }[] = []
+    const gateway = async (path: string, options: { method: string; body?: unknown }) => {
+      calls.push({ path, method: options.method, body: options.body })
+      return {
+        status: 200,
+        body: { attemptId, stepId, points: 10, gradedAt: '2026-12-18T16:00:00.000Z' },
+      }
+    }
+    const routes = createActivityLearningRoutes({
+      session: { getSession: async () => parent },
+      gateway,
+    })
+    const ok = await routes.grade.PUT(gradeRequest(parent, { points: 10 }), params)
+    expect(ok.status).toBe(200)
+    expect(await ok.json()).toMatchObject({ points: 10, stepId })
+    expect(calls).toEqual([
+      {
+        path: `/members/parents/children/${profileId}/activity-assessments/${attemptId}/grades/${stepId}`,
+        method: 'PUT',
+        body: { points: 10 },
+      },
+    ])
+    expect((await routes.grade.PUT(gradeRequest(parent, { points: 7 }), params)).status).toBe(400)
+    const support: SessionUser = { ...parent, act: { sub: randomUUID(), mode: 'readonly' } }
+    const supportRoutes = createActivityLearningRoutes({
+      session: { getSession: async () => support },
+      gateway,
+    })
+    expect(
+      (await supportRoutes.grade.PUT(gradeRequest(support, { points: 2 }), params)).status,
+    ).toBe(403)
+    const kidRoutes = createActivityLearningRoutes({
+      session: { getSession: async () => student },
+      gateway,
+    })
+    expect((await kidRoutes.grade.PUT(gradeRequest(student, { points: 2 }), params)).status).toBe(
+      403,
+    )
+    expect(calls).toHaveLength(1)
+  })
+
+  test('a recusa do Members não vaza o detalhe', async () => {
+    const routes = createActivityLearningRoutes({
+      session: { getSession: async () => parent },
+      gateway: async () => ({
+        status: 409,
+        body: { error: { code: 'ACTIVITY_ASSESSMENT_GRADE_NOT_GRADABLE', message: 'detalhe' } },
+      }),
+    })
+    const refused = await routes.grade.PUT(gradeRequest(parent, { points: 6 }), params)
+    expect(refused.status).toBe(409)
+    expect(await refused.text()).not.toContain('detalhe')
+  })
 })

@@ -8,7 +8,7 @@
  * - Palco: a mesa presa em quatro paradas (`setTurntableStop`), a bandeirinha num canto, o Zappy
  *   com o balão e o Ouvir, e embaixo as cartas de girar a mesa e de levar a peça (setas relativas
  *   à vista). Tocar escolhe; arrastar a peça escolhida a leva pela mesa de casa em casa.
- * - Coluna da direita: a peça, Maior/Menor/Girar/Copiar, Tirar e as nove cores.
+ * - Coluna da direita: a peça, tamanho, giro, altura, Copiar, Tirar e as nove cores.
  *
  * Usa o MESMO `useSceneWorkshop` da oficina de sempre (um `run` = um desfazer) e o mesmo palco
  * (`useSceneViewport`); só a casca é outra.
@@ -37,6 +37,12 @@
  * (escolha, vistas, Montar, Pintar, Animar, Conferir, painéis e rodapé) e, por cima, as tarefas
  * Prever e Relações, o referencial com os eixos, o "o que esta vista não mostra", as cores com nome,
  * o ponto de giro e a Guardiã ao lado (`useArquitetoScene` e `ArquitetoSceneParts`).
+ *
+ * ⭐ O Visionário (18/12/2026, canvas "Pinta e Molda para o Visionário") também usa ESTA oficina, com
+ * `band="visionario"` (`.mld-fx--inventor.mld-fx--arquiteto.mld-fx--visionario`): o Arquiteto por
+ * baixo (e o Inventor por baixo dele) e, por cima, as tarefas Montar | Escala | Vistas | Pintar |
+ * Animar | Testar, os metros, as cotas, o pivô à vista, a Proposta, a Entrega e os Apoios
+ * (`useVisionarioScene` e `VisionarioSceneParts`).
  */
 
 import { useCreatorPresentationController } from '@sistemazero/ui/creator-presentation'
@@ -72,6 +78,7 @@ import { patchScenePieceAppearance } from '../../../../scene/pieceAppearance'
 import {
   addScenePrimitiveStacked,
   duplicateSceneNodesSettled,
+  SCENE_STACK_STEP,
   scaleSceneNodesOnBase,
   sceneSettleOffset,
   settleSceneNodes,
@@ -97,6 +104,7 @@ import { SceneSaveProtection } from '../SceneSaveProtection'
 import { SceneStorageNotice } from '../SceneStorageNotice'
 import { adjustScene } from '../sceneAdjustment'
 import { useSceneWorkshop } from '../useSceneWorkshop'
+import { Acao } from './Acao'
 import { ArquitetoBarTools, ArquitetoDecisoes } from './ArquitetoPaineis'
 import { ArquitetoSide, ArquitetoStageLayer, ArquitetoStageTop } from './ArquitetoSceneParts'
 import {
@@ -155,12 +163,27 @@ import { INVENTOR_PIECES, inventorArquivo } from './inventorScene'
 import { useArquitetoScene } from './useArquitetoScene'
 import { useConstrutorScene } from './useConstrutorScene'
 import { useInventorScene } from './useInventorScene'
+import { useVisionarioScene } from './useVisionarioScene'
+import { VisionarioPaineis } from './VisionarioPaineis'
+import {
+  VisionarioBarTools,
+  VisionarioFooter,
+  VisionarioSide,
+  VisionarioStageLayer,
+  VisionarioStageTop,
+} from './VisionarioSceneParts'
 
 const copy = FAISCA_SCENE_COPY
 const xcopy = EXPLORADOR_SCENE_COPY
 
 /** As faixas desta oficina; a escolha é do `SceneWorkshopHost` pela faixa, nunca pelo layout. */
-export type FaiscaSceneBand = 'faisca' | 'explorador' | 'construtor' | 'inventor' | 'arquiteto'
+export type FaiscaSceneBand =
+  | 'faisca'
+  | 'explorador'
+  | 'construtor'
+  | 'inventor'
+  | 'arquiteto'
+  | 'visionario'
 
 export function FaiscaSceneWorkshop({
   band = 'faisca',
@@ -177,8 +200,9 @@ export function FaiscaSceneWorkshop({
   onExit: exitProp,
 }: {
   /**
-   * `explorador` = a tela do Explorador, `construtor` = a do Construtor, `inventor` = a do Inventor
-   * e `arquiteto` = a do Arquiteto (17/12/2026); sem ela, a da Faísca de sempre.
+   * `explorador` = a tela do Explorador, `construtor` = a do Construtor, `inventor` = a do Inventor,
+   * `arquiteto` = a do Arquiteto (17/12/2026) e `visionario` = a do Visionário (18/12/2026); sem
+   * ela, a da Faísca de sempre.
    */
   band?: FaiscaSceneBand
   editor: EditorStore<MoldaSceneDocument>
@@ -200,7 +224,10 @@ export function FaiscaSceneWorkshop({
   const explorador = band === 'explorador'
   // O Arquiteto (17/12/2026) é o Inventor com as partes dele por cima: `inventor` vale para os dois
   // (o `useInventorScene` segue dono da escolha, das vistas e das tarefas comuns).
-  const arquiteto = band === 'arquiteto'
+  // O Visionário (18/12/2026) é o Arquiteto com as partes dele por cima: `arquiteto` vale para os
+  // dois (o `useArquitetoScene` segue dono do referencial, do Prever, das relações e das decisões).
+  const visionario = band === 'visionario'
+  const arquiteto = band === 'arquiteto' || visionario
   const inventor = band === 'inventor' || arquiteto
   const pieces = inventor
     ? INVENTOR_PIECES
@@ -238,8 +265,20 @@ export function FaiscaSceneWorkshop({
     send: resyncToStudio,
     canSend: canResyncToStudio,
     exportAsset: exportLoadedSceneForStudio,
+    // Só a criação já ligada ao Estúdio precisa deste aviso. A mesa vazia
+    // continua válida no Molda, mas não deve substituir o último GLB do jogo.
+    skipReason:
+      band === 'faisca'
+        ? (asset) => (asset.nodes.some((node) => node.kind === 'mesh') ? null : copy.say.empty)
+        : undefined,
     sameContent: sameSceneStudioContent,
-    onFailure: (message) => setWorkshopMessage(message ?? COPY.editor.studioSyncFailed),
+    onFailure: (message) => {
+      if (band === 'faisca') {
+        if (message === copy.say.empty) return setPhrase(copy.say.empty)
+        if (!message || message === COPY.editor.studioSyncFailed) return setPhrase(copy.say.retry)
+      }
+      setWorkshopMessage(message ?? COPY.editor.studioSyncFailed)
+    },
   })
   // Na Faísca a peça está sempre pronta para ser levada: arrastar a escolhida a move pela mesa
   // (as alças ficam desligadas pela mesa presa do palco).
@@ -251,6 +290,7 @@ export function FaiscaSceneWorkshop({
   // Peças trancadas na aula (`model.pieces`): o arrasto também não começa.
   const live = useRef({ workshop, selected, locked: locked || !aula.pecas })
   live.current = { workshop, selected, locked: locked || !aula.pecas }
+  const airborne = useRef(false)
   const lastDelta = useRef<AffineMatrix | null>(null)
   const transform = useMemo<SceneTransformActions>(
     () => ({
@@ -258,6 +298,10 @@ export function FaiscaSceneWorkshop({
         lastDelta.current = null
         // No Olhar do Explorador as peças ficam paradas: o arrasto nem começa.
         if (live.current.locked) return false
+        airborne.current =
+          band === 'faisca' &&
+          live.current.selected.length > 0 &&
+          sceneSettleOffset(editor.getState().content, live.current.selected) < 0
         return live.current.workshop.transform.begin(intent)
       },
       preview: (delta) => {
@@ -270,7 +314,7 @@ export function FaiscaSceneWorkshop({
         const actions = live.current.workshop.transform
         if (commit && delta) {
           const dy = sceneSettleOffset(editor.getState().content, live.current.selected)
-          if (dy) {
+          if (dy && (!airborne.current || dy > 0)) {
             const settled = [...delta] as AffineMatrix
             settled[13] = (settled[13] ?? 0) + dy
             actions.preview(settled)
@@ -279,7 +323,7 @@ export function FaiscaSceneWorkshop({
         actions.end(commit)
       },
     }),
-    [editor],
+    [editor, band],
   )
   const kit = useConstrutorScene({
     active: construtor,
@@ -322,11 +366,20 @@ export function FaiscaSceneWorkshop({
   })
   const arq = useArquitetoScene({
     active: arquiteto,
+    guideOwner: visionario,
     editor,
     workshop,
     viewport,
     inv,
     ...(adapter?.pintaSketches ? { pintaSketches: adapter.pintaSketches } : {}),
+  })
+  const vis = useVisionarioScene({
+    active: visionario,
+    editor,
+    workshop,
+    viewport,
+    inv,
+    arq,
   })
   const primary = workshop.primary?.kind === 'mesh' ? workshop.primary : undefined
   const piece: FaiscaPieceId | null = faiscaPieceOf(document, primary?.id, pieces)
@@ -348,17 +401,29 @@ export function FaiscaSceneWorkshop({
   const add = useCallback(
     (index: number) => {
       const entry = pieces[index]!
-      run((source) => {
+      const added = run((source) => {
         const next = addScenePrimitiveStacked(source, entry.kind, entry.label, selected)
         return patchScenePieceAppearance(next, next.nodes.at(-1)!.id, {
           baseColor: { kind: 'rgba', value: faiscaRgba(entry.color) },
         })
       }, 'created')
+      if (added && band === 'faisca') setPhrase(copy.say.hint)
     },
-    [run, selected, pieces],
+    [run, selected, pieces, band],
   )
   // No Olhar do Explorador nada muda: as peças estão paradas.
   const editable = chosen && !locked
+  // Uma peça apoiada continua encaixando automaticamente. Quando a criança
+  // levantou a peça, só corrigimos uma colisão, sem desfazer a altura escolhida.
+  const placeAfterEdit = (source: MoldaSceneDocument, next: MoldaSceneDocument) => {
+    if (
+      band === 'faisca' &&
+      sceneSettleOffset(source, selected) < 0 &&
+      sceneSettleOffset(next, selected) <= 0
+    )
+      return next
+    return settleSceneNodes(next, selected)
+  }
   const move = (arrow: FaiscaArrow) => {
     if (!editable) return
     const delta = identityMatrix()
@@ -369,7 +434,7 @@ export function FaiscaSceneWorkshop({
     const before = explorador ? exploradorOnde(editor.getState().content, selected) : null
     // Levar e assentar no MESMO comando: fora do apoio ela desce, em cima de outra ela sobe.
     const next = run((source) =>
-      settleSceneNodes(transformSceneNodes(source, selected, delta), selected),
+      placeAfterEdit(source, transformSceneNodes(source, selected, delta)),
     )
     if (!explorador) {
       say(
@@ -430,14 +495,23 @@ export function FaiscaSceneWorkshop({
       xcopy.say[kind](piece),
     )
   }
-  const rotate = () => {
-    if (editable) run((source) => adjustScene(source, selected, 'rotate', [0, 90, 0]))
+  const lift = (direction: 1 | -1) => {
+    if (!editable) return
+    const step = SCENE_STACK_STEP / 2
+    const dy = direction === 1 ? step : Math.max(-step, sceneSettleOffset(document, selected))
+    if (dy >= 0 && direction === -1) {
+      setPhrase(copy.say.resting)
+      return
+    }
+    say(
+      run((source) => adjustScene(source, selected, 'move', [0, dy, 0])),
+      direction === 1 ? copy.say.up : copy.say.down,
+    )
   }
-  /** Girar do Explorador: um quarto de volta em pé (Y) ou deitar/levantar (X), já assentada. */
   const spin = (angles: [number, number, number], text: string) => {
     if (!editable) return
     say(
-      run((source) => settleSceneNodes(adjustScene(source, selected, 'rotate', angles), selected)),
+      run((source) => placeAfterEdit(source, adjustScene(source, selected, 'rotate', angles))),
       text,
     )
   }
@@ -549,6 +623,12 @@ export function FaiscaSceneWorkshop({
         workshop.setMessage(state.saveError ?? COPY.scene.exit.failed)
         return
       }
+      if (
+        band === 'faisca' &&
+        !(await studioSync.prepareExit(state.savedAsset, { requireSync: true }))
+      )
+        return
+      if (band === 'faisca') setPhrase(copy.say.hint)
       // Na aula o "Pronto!" envia o bloco; só com o envio feito vem a festa (o bloco mostra o
       // porquê quando não deu).
       if (aula.aoTerminar && !(await aula.aoTerminar())) return
@@ -563,6 +643,11 @@ export function FaiscaSceneWorkshop({
   }
   function onKeyDown(event: KeyboardEvent<HTMLElement>) {
     if (event.defaultPrevented || isMoldaDialogOpen() || party !== false) return
+    // O Visionário fecha primeiro a carta das cotas e os painéis dele.
+    if (visionario && vis.onKey(event)) {
+      event.preventDefault()
+      return
+    }
     // O Arquiteto fecha primeiro o painel de decisões e a carta da ferramenta nova.
     if (arquiteto && arq.mais.onKey(event)) {
       event.preventDefault()
@@ -598,7 +683,8 @@ export function FaiscaSceneWorkshop({
       if (inventor) inv.remove()
       else if (construtor) kit.remove()
       else remove()
-    } else if (inventor && inv.onKey(event)) event.preventDefault()
+    } else if (visionario && vis.onTecla(event)) event.preventDefault()
+    else if (inventor && inv.onKey(event)) event.preventDefault()
   }
 
   return (
@@ -609,18 +695,21 @@ export function FaiscaSceneWorkshop({
       data-mld-explorador={explorador ? '' : undefined}
       data-mld-construtor={construtor ? '' : undefined}
       data-mld-inventor={inventor && !arquiteto ? '' : undefined}
-      data-mld-arquiteto={arquiteto ? '' : undefined}
+      data-mld-arquiteto={arquiteto && !visionario ? '' : undefined}
+      data-mld-visionario={visionario ? '' : undefined}
       onKeyDown={onKeyDown}
       className={
-        arquiteto
-          ? 'mld-fx mld-fx--explorador mld-fx--construtor mld-fx--inventor mld-fx--arquiteto'
-          : inventor
-            ? 'mld-fx mld-fx--explorador mld-fx--construtor mld-fx--inventor'
-            : construtor
-              ? 'mld-fx mld-fx--explorador mld-fx--construtor'
-              : explorador
-                ? 'mld-fx mld-fx--explorador'
-                : 'mld-fx'
+        visionario
+          ? 'mld-fx mld-fx--explorador mld-fx--construtor mld-fx--inventor mld-fx--arquiteto mld-fx--visionario'
+          : arquiteto
+            ? 'mld-fx mld-fx--explorador mld-fx--construtor mld-fx--inventor mld-fx--arquiteto'
+            : inventor
+              ? 'mld-fx mld-fx--explorador mld-fx--construtor mld-fx--inventor'
+              : construtor
+                ? 'mld-fx mld-fx--explorador mld-fx--construtor'
+                : explorador
+                  ? 'mld-fx mld-fx--explorador'
+                  : 'mld-fx'
       }
     >
       <FaiscaSceneBar
@@ -643,7 +732,9 @@ export function FaiscaSceneWorkshop({
           : {})}
         {...(inventor
           ? {
-              tools: arquiteto ? (
+              tools: visionario ? (
+                <VisionarioBarTools vis={vis} arq={arq} inv={inv} />
+              ) : arquiteto ? (
                 <>
                   <ArquitetoBarTools arq={arq} />
                   <InventorBarTools kit={inv} />
@@ -724,6 +815,11 @@ export function FaiscaSceneWorkshop({
                 // O Arquiteto: a vista de lado no Conferir (critério) e o toque das relações.
                 view: arquiteto ? arq.mais.palco.view : inv.palco.view,
                 quad: arquiteto ? arq.mais.palco.quad : inv.palco.quad,
+                // O Visionário: "Ver só a peça escolhida" (o isolamento de sessão da oficina).
+                // e o Corte (só nas Vistas, só na tela).
+                ...(visionario
+                  ? { isolation: vis.isolation, projection: vis.projection, section: vis.section }
+                  : {}),
                 groundLabels: inv.apoios.casas,
                 onSelect: arquiteto ? arq.pick : inv.pick,
                 label: INVENTOR_SCENE_COPY.stage.label(
@@ -732,8 +828,16 @@ export function FaiscaSceneWorkshop({
                     : INVENTOR_SCENE_COPY.vistas[inv.vista],
                   document.name,
                 ),
-                top: arquiteto ? <ArquitetoStageTop arq={arq} /> : <InventorStageTop kit={inv} />,
-                overlay: arquiteto ? (
+                top: visionario ? (
+                  <VisionarioStageTop vis={vis} arq={arq} />
+                ) : arquiteto ? (
+                  <ArquitetoStageTop arq={arq} />
+                ) : (
+                  <InventorStageTop kit={inv} />
+                ),
+                overlay: visionario ? (
+                  <VisionarioStageLayer vis={vis} arq={arq} inv={inv} name={document.name} />
+                ) : arquiteto ? (
                   <ArquitetoStageLayer arq={arq} inv={inv} name={document.name} />
                 ) : (
                   <InventorStageLayer kit={inv} name={document.name} />
@@ -763,7 +867,9 @@ export function FaiscaSceneWorkshop({
               }
             : {})}
         />
-        {arquiteto ? (
+        {visionario ? (
+          <VisionarioSide vis={vis} arq={arq} inv={inv} document={document} />
+        ) : arquiteto ? (
           <ArquitetoSide arq={arq} inv={inv} document={document} />
         ) : inventor ? (
           <InventorSide kit={inv} document={document} />
@@ -813,50 +919,48 @@ export function FaiscaSceneWorkshop({
               </h2>
             </div>
             {aula.pecas ? (
-              <>
-                <div className="mld-fx-actions">
-                  <button
-                    type="button"
-                    className="mld-fx-acao"
-                    disabled={!chosen}
-                    onClick={() => scale(FAISCA_SCALE_STEP)}
-                  >
-                    <FaiscaIcon.bigger />
-                    {copy.piece.bigger}
-                  </button>
-                  <button
-                    type="button"
-                    className="mld-fx-acao"
-                    disabled={!chosen}
-                    onClick={() => scale(1 / FAISCA_SCALE_STEP)}
-                  >
-                    <FaiscaIcon.smaller />
-                    {copy.piece.smaller}
-                  </button>
-                  <button type="button" className="mld-fx-acao" disabled={!chosen} onClick={rotate}>
-                    <FaiscaIcon.rotate />
-                    {copy.piece.rotate}
-                  </button>
-                  <button
-                    type="button"
-                    className="mld-fx-acao"
-                    disabled={!chosen}
-                    onClick={duplicate}
-                  >
-                    <FaiscaIcon.copy />
-                    {copy.piece.copy}
-                  </button>
-                </div>
-                <button
-                  type="button"
-                  className="mld-fx-acao mld-fx-acao--tirar"
+              <div className="mld-fx-actions">
+                <Acao disabled={!chosen} onClick={() => scale(FAISCA_SCALE_STEP)}>
+                  <FaiscaIcon.bigger />
+                  {copy.piece.bigger}
+                </Acao>
+                <Acao disabled={!chosen} onClick={() => scale(1 / FAISCA_SCALE_STEP)}>
+                  <FaiscaIcon.smaller />
+                  {copy.piece.smaller}
+                </Acao>
+                <Acao
                   disabled={!chosen}
-                  onClick={remove}
+                  onClick={() => spin([0, 45, 0], piece === 'bola' ? copy.say.ball : copy.say.spun)}
                 >
+                  <FaiscaIcon.rotate />
+                  {copy.piece.rotate}
+                </Acao>
+                <Acao
+                  disabled={!chosen}
+                  onClick={() =>
+                    spin([90, 0, 0], piece === 'bola' ? copy.say.ball : copy.say.tipped)
+                  }
+                >
+                  <FaiscaIcon.tip />
+                  {copy.piece.tip}
+                </Acao>
+                <Acao disabled={!chosen} onClick={() => lift(1)}>
+                  <FaiscaIcon.up />
+                  {copy.piece.up}
+                </Acao>
+                <Acao disabled={!chosen} onClick={() => lift(-1)}>
+                  <FaiscaIcon.down />
+                  {copy.piece.down}
+                </Acao>
+                <Acao disabled={!chosen} onClick={duplicate}>
+                  <FaiscaIcon.copy />
+                  {copy.piece.copy}
+                </Acao>
+                <Acao className="mld-fx-acao--tirar" disabled={!chosen} onClick={remove}>
                   <FaiscaIcon.remove />
                   {copy.piece.remove}
-                </button>
-              </>
+                </Acao>
+              </div>
             ) : null}
             {aula.cor ? (
               <fieldset aria-label={copy.colors} className="mld-fx-cores">
@@ -886,7 +990,11 @@ export function FaiscaSceneWorkshop({
       ) : null}
       {inventor ? (
         <>
-          <InventorFooter kit={inv} listen={listen} />
+          {visionario ? (
+            <VisionarioFooter vis={vis} inv={inv} listen={listen} />
+          ) : (
+            <InventorFooter kit={inv} listen={listen} />
+          )}
           <InventorDialogs
             kit={inv}
             document={document}
@@ -897,6 +1005,14 @@ export function FaiscaSceneWorkshop({
             viewportFactory={viewportFactory}
           />
           {arquiteto ? <ArquitetoDecisoes arq={arq} document={document} /> : null}
+          {visionario ? (
+            <VisionarioPaineis
+              vis={vis}
+              inv={inv}
+              document={document}
+              platformSupports={platformSupports ? <FaiscaApoios /> : null}
+            />
+          ) : null}
         </>
       ) : null}
       {party !== false ? (

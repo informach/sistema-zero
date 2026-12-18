@@ -1,0 +1,250 @@
+{
+  "id": "canguru-e",
+  "titulo": "Canguru E",
+  "band": "inventor",
+  "versao": 2,
+  "questoes": 24,
+  "pausas": [8, 16],
+  "items": [
+    {
+      "numero": 1,
+      "tema": "Frações na reta numérica",
+      "aula": 21,
+      "jogo": 3,
+      "prompt": "Na reta, cada inteiro está dividido em 4 partes iguais. O ponto P fica 3 marcas depois do 1. Que número P marca?",
+      "correctChoice": "C",
+      "answer": "7/4",
+      "points": 3
+    },
+    {
+      "numero": 2,
+      "tema": "Troco com decimais",
+      "aula": 23,
+      "jogo": 6,
+      "prompt": "Léo comprou um caderno de R$ 12,75 e uma caneta de R$ 3,60. Pagou com uma nota de R$ 20. Quanto recebeu de troco?",
+      "correctChoice": "A",
+      "answer": "R$ 3,65",
+      "points": 3
+    },
+    {
+      "numero": 3,
+      "tema": "Porcentagem de 10% em 10%",
+      "aula": 3,
+      "jogo": 4,
+      "prompt": "Uma escola tem 240 alunos, e 35% deles vão a pé para a aula. Quantos alunos vão a pé?",
+      "correctChoice": "D",
+      "answer": "84",
+      "points": 3
+    },
+    {
+      "numero": 4,
+      "tema": "Intervalo de dias no calendário",
+      "aula": 31,
+      "jogo": 10,
+      "prompt": "A feira de ciências vai de 27 de abril a 5 de maio, contando o primeiro e o último dia. Quantos dias dura a feira?",
+      "correctChoice": "B",
+      "answer": "9",
+      "points": 3
+    },
+    {
+      "numero": 5,
+      "tema": "Simetria em relação a um eixo",
+      "aula": 10,
+      "jogo": 15,
+      "prompt": "Na malha, a casinha é simétrica em relação à reta vertical tracejada, que passa pelo 5. Seu canto P está em (2, 4). Onde fica o canto correspondente?",
+      "correctChoice": "E",
+      "answer": "(8, 4)",
+      "points": 3
+    },
+    {
+      "numero": 6,
+      "tema": "Da vista de cima à vista de frente",
+      "aula": 13,
+      "jogo": 25,
+      "prompt": "Na vista de cima, cada número diz quantos cubos há naquela pilha. Quantos quadrados aparecem na vista de frente da montagem?",
+      "correctChoice": "B",
+      "answer": "9",
+      "points": 3
+    },
+    {
+      "numero": 7,
+      "tema": "Padrão de palitos",
+      "aula": 9,
+      "jogo": 11,
+      "prompt": "Com palitos, Teo forma quadrados em fila: 1 quadrado usa 4 palitos, 2 usam 7, e 3 usam 10. Quantos palitos são necessários para 20 quadrados?",
+      "correctChoice": "D",
+      "answer": "61",
+      "points": 3
+    },
+    {
+      "numero": 8,
+      "tema": "Ler um gráfico de colunas com escala",
+      "aula": 1,
+      "jogo": 5,
+      "prompt": "O gráfico mostra os pontos de quatro times numa gincana. Quantos pontos o time Azul fez a mais que o time Verde?",
+      "correctChoice": "A",
+      "answer": "12",
+      "points": 3
+    },
+    {
+      "numero": 9,
+      "tema": "Área por decomposição",
+      "aula": 26,
+      "jogo": 18,
+      "prompt": "O piso é um retângulo de 10 m por 8 m sem um canto de 4 m por 3 m. Qual é a área do piso?",
+      "correctChoice": "E",
+      "answer": "68 m²",
+      "points": 4
+    },
+    {
+      "numero": 10,
+      "tema": "Ângulos do triângulo com dois lados iguais",
+      "aula": 11,
+      "jogo": 18,
+      "prompt": "Um triângulo tem dois lados iguais. O ângulo entre esses dois lados mede 40°. Quanto mede cada um dos outros dois ângulos?",
+      "correctChoice": "C",
+      "answer": "70°",
+      "points": 4
+    },
+    {
+      "numero": 11,
+      "tema": "Restos e ciclos num colar",
+      "aula": 5,
+      "jogo": 7,
+      "prompt": "Um colar segue a ordem azul, azul, vermelha, amarela, verde, e repete. Quantas contas azuis há entre as 83 primeiras?",
+      "correctChoice": "A",
+      "answer": "34",
+      "points": 4
+    },
+    {
+      "numero": 12,
+      "tema": "Árvore de escolhas",
+      "aula": 14,
+      "jogo": 5,
+      "prompt": "Uma bandeira tem 3 listras. Há 4 cores, e duas listras vizinhas não podem ter a mesma cor. Quantas bandeiras diferentes dá para pintar?",
+      "correctChoice": "D",
+      "answer": "36",
+      "points": 4
+    },
+    {
+      "numero": 13,
+      "tema": "Duas balanças em equilíbrio",
+      "aula": 8,
+      "jogo": 12,
+      "prompt": "Na balança 1, duas bolas e um cubo equilibram 48 g. Na balança 2, uma bola equilibra um cubo e mais 6 g. Quanto pesa uma bola?",
+      "correctChoice": "B",
+      "answer": "18 g",
+      "points": 4
+    },
+    {
+      "numero": 14,
+      "tema": "Média de dois grupos",
+      "aula": 20,
+      "jogo": 23,
+      "prompt": "Na gincana, os 10 alunos do 6º A fizeram, em média, 6 pontos. Os 20 do 6º B fizeram, em média, 9. Qual é a média dos 30 alunos?",
+      "correctChoice": "E",
+      "answer": "8",
+      "points": 4
+    },
+    {
+      "numero": 15,
+      "tema": "Escala de uma planta",
+      "aula": 4,
+      "jogo": 4,
+      "prompt": "Na planta, cada 2 cm valem 1 m. O quarto mede 8 cm por 6 cm na planta. Qual é a área do quarto de verdade?",
+      "correctChoice": "C",
+      "answer": "12 m²",
+      "points": 4
+    },
+    {
+      "numero": 16,
+      "tema": "Chance com dois dados",
+      "aula": 16,
+      "jogo": 22,
+      "prompt": "Rafa lança dois dados comuns e soma os pontos. Qual é a chance de a soma dar 10?",
+      "correctChoice": "A",
+      "answer": "1/12",
+      "points": 4
+    },
+    {
+      "numero": 17,
+      "tema": "Garantir no pior caso",
+      "aula": 15,
+      "jogo": 9,
+      "prompt": "Numa caixa fechada há 5 lápis vermelhos, 7 azuis e 9 verdes. Sem olhar, quantos é preciso tirar, no mínimo, para garantir um de cada cor?",
+      "correctChoice": "D",
+      "answer": "17",
+      "points": 5
+    },
+    {
+      "numero": 18,
+      "tema": "Verdade e mentira",
+      "aula": 17,
+      "jogo": 14,
+      "prompt": "Na ilha, cada um sempre diz a verdade ou sempre mente. Duda diz: “Enzo mente”. Enzo diz: “Iara mente”. Iara diz: “Duda e Enzo mentem”. Quem diz a verdade?",
+      "correctChoice": "B",
+      "answer": "Só o Enzo",
+      "points": 5
+    },
+    {
+      "numero": 19,
+      "tema": "O que não muda: o resto por 3",
+      "aula": 18,
+      "jogo": 8,
+      "prompt": "Gabi tem uma folha. A cada vez, ela pega um pedaço e o corta em 4. Depois de alguns cortes, quantos pedaços ela pode ter?",
+      "correctChoice": "E",
+      "answer": "40",
+      "points": 5
+    },
+    {
+      "numero": 20,
+      "tema": "Quadrado mágico",
+      "aula": 27,
+      "jogo": 13,
+      "prompt": "No quadrado mágico, cada linha, coluna e diagonal tem a mesma soma. Que número vai na casa da estrela?",
+      "correctChoice": "C",
+      "answer": "19",
+      "points": 5
+    },
+    {
+      "numero": 21,
+      "tema": "Contar códigos pela soma dos algarismos",
+      "aula": 19,
+      "jogo": 5,
+      "prompt": "O cadeado tem 3 rodas, cada uma de 0 a 9. Lia só lembra que os três algarismos somam 6. Quantos códigos têm essa soma?",
+      "correctChoice": "A",
+      "answer": "28",
+      "points": 5
+    },
+    {
+      "numero": 22,
+      "tema": "Montagem pelas três vistas (mínimo)",
+      "aula": 13,
+      "jogo": 25,
+      "prompt": "As três vistas mostram uma montagem de cubos iguais. A vista de cima tem 6 quadrados. No mínimo, quantos cubos a montagem tem?",
+      "correctChoice": "E",
+      "answer": "11",
+      "points": 5
+    },
+    {
+      "numero": 23,
+      "tema": "Maior área com cerca fixa",
+      "aula": 32,
+      "jogo": 17,
+      "prompt": "Com 20 m de cerca, Bruno cerca um canteiro retangular encostado num muro, que fecha um dos lados. Os lados medem metros inteiros. Qual é a maior área possível?",
+      "correctChoice": "B",
+      "answer": "50 m²",
+      "points": 5
+    },
+    {
+      "numero": 24,
+      "tema": "Três caixas em barras",
+      "aula": 8,
+      "jogo": 12,
+      "prompt": "Três caixas têm juntas 75 figurinhas. A segunda tem o dobro da primeira, e a terceira tem 5 a mais que a segunda. Quantas há na terceira?",
+      "correctChoice": "C",
+      "answer": "33",
+      "points": 5
+    }
+  ]
+}

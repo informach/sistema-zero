@@ -4393,6 +4393,15 @@
       0 0 0 2px var(--mld-fx-line),
       0 var(--mld-fx-relief) 0 2px var(--mld-fx-step);
   }
+  [data-mld-faisca] .mld-fx-acao {
+    min-height: clamp(3.5rem, 8vh, 5.25rem);
+    padding: 0.125rem;
+    gap: 0;
+  }
+  [data-mld-faisca] .mld-fx-side {
+    gap: 0.75rem;
+    padding-block: 0.875rem;
+  }
   .mld-fx-acao--tirar {
     min-height: var(--mld-fx-hit);
     flex-direction: row;
@@ -7100,4 +7109,275 @@
   .mld-arq-painel {
     max-height: calc(100% - 5rem);
   }
+}
+
+/*
+ * ⭐ O MOLDA DO VISIONÁRIO (18/12/2026, canvas "Pinta e Molda para o Visionário"): a MESMA oficina do
+ * Arquiteto (`.mld-fx--inventor.mld-fx--arquiteto.mld-fx--visionario`) com a régua da faixa: toque
+ * 44, raio 12, contorno 1, degrau 2, ladrilho 28. Os tokens `--fx-*` do host vencem. A cor da faixa
+ * (#A3271F) só nos marcadores de novo e nas cotas; o resto é a paleta da plataforma (teal do Molda).
+ */
+@layer components {
+  .mld-fx--visionario {
+    --mld-fx-hit: var(--fx-toque, 2.75rem);
+    --mld-fx-hit-big: var(--fx-toque-g, 2.75rem);
+    --mld-fx-radius: var(--fx-raio, 0.75rem);
+    --mld-fx-relief: var(--fx-relevo, 2px);
+    --mld-fx-item: 2.75rem;
+    --mld-vis-faixa: #a3271f;
+    --mld-vis-contorno: var(--fx-contorno, 1px);
+  }
+  .mld-fx--visionario .mld-fx-inst {
+    min-height: var(--mld-fx-item);
+  }
+  .mld-fx--visionario .mld-fx-lad {
+    width: 1.75rem;
+    height: 1.75rem;
+  }
+  .mld-fx--visionario .mld-fx-mini,
+  .mld-fx--visionario .mld-fx-pill,
+  .mld-fx--visionario .mld-fx-azul,
+  .mld-fx--visionario .mld-fx-switch {
+    min-height: var(--mld-fx-item);
+    border-radius: var(--mld-fx-radius);
+  }
+  .mld-vis-topo .mld-fx-pill {
+    font-size: 0.8125rem;
+  }
+  .mld-vis-bloco {
+    background: #e7f4f5;
+    color: #095a61;
+  }
+  /* A cor da faixa só no que é novo nesta faixa e nas cotas. */
+  .mld-arq-selo.mld-vis-novo {
+    color: var(--mld-vis-faixa);
+  }
+  .mld-vis-novidade {
+    background: #fbeceb;
+    box-shadow: 0 0 0 var(--mld-vis-contorno) var(--mld-vis-faixa);
+  }
+  .mld-vis-cotas {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+  }
+  .mld-vis-cota {
+    display: flex;
+    min-height: var(--mld-fx-item);
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    padding: 0 0 0 0.625rem;
+    border-radius: var(--mld-fx-radius);
+    box-shadow: inset 3px 0 0 var(--mld-vis-faixa);
+    font-size: 0.8125rem;
+    font-weight: 800;
+  }
+  .mld-vis-escala__nota {
+    font-weight: 800;
+  }
+  .mld-vis-crescer {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.8125rem;
+    font-variant-numeric: tabular-nums;
+  }
+  .mld-vis-crescer th {
+    padding: 0.25rem 0;
+    font-weight: 800;
+    text-align: left;
+  }
+  .mld-vis-crescer td {
+    padding: 0.25rem 0 0.25rem 0.5rem;
+    text-align: right;
+    white-space: nowrap;
+  }
+  .mld-vis-vistas {
+    display: flex;
+    flex-direction: column;
+    gap: 0.375rem;
+  }
+  .mld-vis-vista {
+    display: flex;
+    flex-direction: column;
+    gap: 0.125rem;
+    padding: 0.5rem 0.625rem;
+    border-radius: var(--mld-fx-radius);
+    background: #eef1f8;
+    font-size: 0.8125rem;
+  }
+  .mld-vis-vista[data-atual] {
+    background: #e7f4f5;
+    box-shadow: 0 0 0 2px #0e7c86;
+  }
+  .mld-vis-aviso {
+    padding: 0.5rem 0.625rem;
+    border-radius: var(--mld-fx-radius);
+    background: #fff3c4;
+    color: #7a5200;
+    font-size: 0.8125rem;
+    font-weight: 800;
+  }
+  .mld-vis-resumo {
+    font-size: 0.875rem;
+    font-weight: 900;
+  }
+  .mld-vis-testes,
+  .mld-vis-creditos,
+  .mld-vis-marcos,
+  .mld-vis-criterios {
+    display: flex;
+    flex-direction: column;
+    gap: 0.375rem;
+  }
+  .mld-vis-teste,
+  .mld-vis-marco,
+  .mld-vis-credito {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    padding: 0.5rem 0.625rem;
+    border-radius: var(--mld-fx-radius);
+    background: #f4f7fb;
+    font-size: 0.8125rem;
+  }
+  .mld-arq-chip[data-bate="sim"] {
+    background: #dcf0e4;
+    color: #0b6b45;
+  }
+  .mld-arq-chip[data-bate="nao"] {
+    background: #fde7e5;
+    color: #a3261f;
+  }
+  .mld-arq-chip[data-bate="parcial"] {
+    background: #fff3c4;
+    color: #7a5200;
+  }
+  /* A estimativa em encontros (1 a 20): o campo estreito ao lado do nome do marco. */
+  .mld-vis-numero {
+    flex: none;
+  }
+  .mld-vis-numero input {
+    width: 4.5rem;
+  }
+  /* O "Como fazer" do host ao lado do que a pessoa quer aprender: um link com cara de botão. */
+  .mld-vis-link {
+    flex: none;
+    text-decoration: none;
+  }
+  .mld-vis-criterio {
+    display: flex;
+    min-height: var(--mld-fx-item);
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.375rem;
+    font-size: 0.8125rem;
+    font-weight: 800;
+  }
+  .mld-vis-custo {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+  }
+  .mld-vis-custo__linha {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.5rem;
+    padding: 0.375rem 0.625rem;
+    border-radius: var(--mld-fx-radius);
+    background: #f4f7fb;
+    font-size: 0.8125rem;
+  }
+  .mld-vis-custo__linha dd {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    margin: 0;
+  }
+  .mld-vis-custo__linha[data-ok="sim"] dd b {
+    color: #0b6b45;
+  }
+  .mld-vis-custo__linha[data-ok="nao"] dd b {
+    color: #a3261f;
+  }
+  .mld-vis-estudos {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.375rem;
+  }
+  .mld-vis-estudo__botao {
+    flex-direction: column;
+    align-items: flex-start;
+    text-align: left;
+  }
+  .mld-vis-estudo {
+    position: absolute;
+    top: 0.75rem;
+    left: 50%;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.375rem 0.375rem 0.375rem 0.75rem;
+    border-radius: var(--mld-fx-radius);
+    background: #fff3c4;
+    color: #4a3300;
+    font-size: 0.8125rem;
+    font-weight: 800;
+    transform: translateX(-50%);
+    box-shadow: 0 var(--mld-fx-relief) 0 #e8c766;
+  }
+  .mld-vis-rodape {
+    gap: 0.5rem;
+  }
+  .mld-vis-pedir {
+    flex: none;
+  }
+  /* O Corte (C): a régua de onde o corte passa, com o valor à vista. */
+  .mld-vis-corte__regua {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+  }
+  .mld-vis-corte__rotulo {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.5rem;
+    font-size: 0.8125rem;
+    font-weight: 800;
+  }
+  .mld-vis-corte__valor {
+    font-variant-numeric: tabular-nums;
+  }
+  .mld-vis-corte__regua input[type="range"] {
+    width: 100%;
+    min-height: var(--mld-fx-item);
+    accent-color: #0e7c86;
+  }
+}
+
+/* Os rótulos das cotas por cima do canvas (HTML, fora das fotos e do .glb). */
+[data-molda-theme] .mld-cotas {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+[data-molda-theme] .mld-cotas[hidden] {
+  display: none;
+}
+[data-molda-theme] .mld-cotas > span {
+  position: absolute;
+  padding: 1px 0.375rem;
+  border-radius: 0.375rem;
+  background: #fff;
+  box-shadow: 0 0 0 1px #a3271f;
+  color: #a3271f;
+  font-size: 0.75rem;
+  font-weight: 900;
+  line-height: 1.3;
+  white-space: nowrap;
+  transform: translate(-50%, -50%);
+  font-variant-numeric: tabular-nums;
 }

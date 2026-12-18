@@ -1,4 +1,5 @@
 import { z } from 'zod'
+import { PensaBoardImageSchema } from './board-image'
 import {
   PENSA_BOARD_SLOTS,
   PENSA_BOARD_UNIQUE_SLOTS,
@@ -14,12 +15,6 @@ const point = z.strictObject({
   x: z.number().finite().min(0).max(4000),
   y: z.number().finite().min(0).max(4000),
 })
-const image = z
-  .string()
-  .max(350_000)
-  .regex(
-    /^data:image\/(?:png;base64,iVBORw0KGgo|jpeg;base64,\/9j\/|webp;base64,UklGR)[A-Za-z0-9+/=]+$/,
-  )
 export const PensaBoardNodeSchema = z
   .strictObject({
     id: z.uuid(),
@@ -28,7 +23,7 @@ export const PensaBoardNodeSchema = z
     y: z.number().finite().min(0).max(4000),
     text: z.string().max(4000),
     strokes: z.array(z.array(point).min(1).max(2000)).max(50),
-    image: image.nullable(),
+    image: PensaBoardImageSchema.nullable(),
     groupId: z.uuid().nullable(),
     labels: z.array(z.string().trim().min(1).max(60)).max(8),
     reference: z

@@ -139,3 +139,57 @@ export async function jogosDoConstrutorBasico(
   }
   return {}
 }
+
+/** O acervo do Básico do Inventor tem 163 atividades (9 páginas de 20); folga para mudanças. */
+const PAGINAS_DO_INVENTOR = 12
+/** Os 25 jogos do mapa do Básico do Inventor. */
+const JOGOS_DO_INVENTOR = 25
+
+/**
+ * Os jogos do Básico do Inventor que a criança alcança, por JOGO (`jogo → mapa aberto no jogo`),
+ * para o "Treinar: jogo NN" da correção do simulado do Inventor (a casca leva a aula da questão ao
+ * jogo pela tabela `JOGO_DA_AULA_DO_INVENTOR`). A biblioteca é a que o mapa reconhece como o
+ * Básico do Inventor (o nível `inventor`: o acervo inteiro com os ids e os títulos do catálogo
+ * `inventor.json`), e o endereço é o da biblioteca com `?jogo=NN`. Nada achado (sem a biblioteca,
+ * rede caída) = `{}`: o botão some.
+ */
+export async function jogosDoInventorBasico(
+  buscar: Buscar = sessionFetch,
+): Promise<Readonly<Record<number, string>>> {
+  // Só o reconhecimento do acervo, carregado sob demanda.
+  const { isInventorBasicItem, isInventorBasicLibrary } = await import(
+    '@/components/kids/construtor/matematica/catalogo-inventor'
+  )
+  const bibliotecas = await bibliotecasDaCrianca(buscar)
+  // As que dizem "Inventor" no nome primeiro: costuma bastar uma biblioteca.
+  bibliotecas.sort((a, b) => Number(/inventor/i.test(b.title)) - Number(/inventor/i.test(a.title)))
+  for (const biblioteca of bibliotecas) {
+    const itens: ActivityCataloguePage['items'] = []
+    let acervo: ActivityCatalogueCursor | null = null
+    let completo = false
+    for (let n = 0; n < PAGINAS_DO_INVENTOR; n++) {
+      const body: ActivityCataloguePage | null = await pagina(
+        buscar,
+        `/api/bibliotecas/acervo/${biblioteca.libraryId}?${cataloguePageQuery(acervo)}`,
+        (b) => ActivityCataloguePageSchema.parse(b),
+      ).catch(() => null)
+      if (!body) break
+      itens.push(...body.items)
+      acervo = body.nextCursor
+      if (!acervo) {
+        completo = true
+        break
+      }
+      // Já não é o acervo do Básico do Inventor: nem lê o resto.
+      if (!body.items.every(isInventorBasicItem)) break
+    }
+    if (completo && isInventorBasicLibrary(itens))
+      return Object.fromEntries(
+        Array.from({ length: JOGOS_DO_INVENTOR }, (_, i) => [
+          i + 1,
+          `/bibliotecas/${biblioteca.libraryId}?jogo=${i + 1}`,
+        ]),
+      )
+  }
+  return {}
+}

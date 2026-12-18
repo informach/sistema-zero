@@ -92,6 +92,8 @@ describe('assessmentStepFacts', () => {
       readAloud: 2,
       activeSeconds: 75,
       flagged: null,
+      checked: null,
+      clockShown: null,
       blank: null,
     })
     expect(facts[0]).not.toHaveProperty('stepId')

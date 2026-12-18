@@ -2,7 +2,11 @@ import { afterEach, beforeEach, describe, expect, test } from 'bun:test'
 import { extensionEsmImports } from '../../../extensions/runtime'
 import { compileStatements } from '../../../generators/js'
 import { parseJS } from '../../../parsers/js'
-import { gameTwoDRuntime } from '../../game-2d/runtime'
+import {
+  buildGameTwoDRuntime,
+  composeGameTwoDEngineSource,
+  gameTwoDRuntime,
+} from '../../game-2d/runtime'
 import { cenaVivaExtension } from '..'
 import { CENA_READY_ART, svgDataUrl } from '../art'
 import {
@@ -12,6 +16,7 @@ import {
   cenaVivaRuntimeForVariant,
   cenaVivaRuntimeSource,
 } from '../runtime'
+import { cenaAudio } from '../runtimeAudio'
 import { cenaVivaRuntimeVariant } from '../variant'
 
 /**
@@ -154,7 +159,9 @@ describe('motor da Cena Viva', () => {
     //   duas vistas). Mesmo teto.
     // - 69.984: os personagens prontos olham para o lado (16/12/2026, "olhos para o lado": a arte
     //   cresceu) e a arte entra no motor pelo endereço curto (`cenaRuntimeArtUrl`). Mesmo teto.
-    expect(cenaVivaRuntime.startsWith(gameTwoDRuntime)).toBe(true)
+    const base = buildGameTwoDRuntime(composeGameTwoDEngineSource('', cenaAudio))
+    expect(gameTwoDRuntime).not.toContain('cena-clap')
+    expect(cenaVivaRuntime.startsWith(base)).toBe(true)
     const layer = cenaVivaRuntime.length - gameTwoDRuntime.length
     expect(layer).toBeLessThanOrEqual(73_150)
     expect(layer).toBeGreaterThanOrEqual(19_000)

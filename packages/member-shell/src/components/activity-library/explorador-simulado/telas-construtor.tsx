@@ -134,7 +134,7 @@ function tamanhoDoEnunciado(texto: string, retrato: boolean) {
   return n > 130 ? 21 : n > 95 ? 23 : 25
 }
 
-function Enunciado({ texto, tamanho }: Readonly<{ texto: string; tamanho: number }>) {
+export function Enunciado({ texto, tamanho }: Readonly<{ texto: string; tamanho: number }>) {
   return (
     <p
       style={{
@@ -602,7 +602,7 @@ export function TelaResultadoDoConstrutor({
 
 // ── 6 · A correção ────────────────────────────────────────────────────────────────────────
 
-function AlternativasCorrigidas({
+export function AlternativasCorrigidas({
   questao,
   correcao,
   retrato,
@@ -657,7 +657,7 @@ function AlternativasCorrigidas({
 }
 
 /** Na questão de número: a resposta certa (de `answerText`), num cartão verde. */
-function ARespostaCerta({ texto, retrato }: Readonly<{ texto: string; retrato: boolean }>) {
+export function ARespostaCerta({ texto, retrato }: Readonly<{ texto: string; retrato: boolean }>) {
   return (
     <div
       className="flex items-center"

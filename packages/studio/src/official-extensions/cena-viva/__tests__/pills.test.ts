@@ -203,12 +203,13 @@ describe('Trocar pose mostra o próprio personagem (15/12/2026)', () => {
     expect(decode(cenaActorPoseArt('heroi', 2, tall) ?? '')).toContain('viewBox="0 32 32 32"')
   })
 
-  test('desenho sem segundo quadro: a mesma figura, com o 2 no canto da pose 2', () => {
+  test('desenho sem segundo quadro: a figura inclinada, com o 2 no canto da pose 2', () => {
     const assets = [drawing({ width: 32, height: 32 })]
     const one = decode(cenaActorPoseArt('heroi', 1, assets) ?? '')
     const two = decode(cenaActorPoseArt('heroi', 2, assets) ?? '')
     expect(one).toContain(`href="${PNG}"`)
     expect(one).not.toContain('<circle cx="40" cy="40"')
+    expect(two).toContain('rotate(24 24 24)')
     expect(two).toContain('<circle cx="40" cy="40"')
   })
 
@@ -228,6 +229,11 @@ describe('Trocar pose mostra o próprio personagem (15/12/2026)', () => {
     const hat = ws.newBlock('sz_frame_cv_comecar')
     const pose = ws.newBlock('sz_cv_desenho')
     const plain = workspaceWith(false).newBlock('sz_cv_desenho')
+    expect(pose.getFieldValue('QUADRO')).toBe('2')
+    expect(plain.getFieldValue('QUADRO')).toBe('1')
+    pose.setFieldValue('1', 'QUADRO')
+    const copy = Blockly.serialization.blocks.append(Blockly.serialization.blocks.save(pose)!, ws)
+    expect(copy.getFieldValue('QUADRO')).toBe('1')
     const alone = optionSources(pose, 'QUADRO').map(decode)
     // Na paleta (sem "Quando"), as figuras de desenho de sempre.
     expect(alone).toHaveLength(2)

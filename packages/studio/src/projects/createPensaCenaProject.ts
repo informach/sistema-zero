@@ -1,5 +1,8 @@
 import type { PensaFaiscaStory } from '@sistemazero/core/pensa/faisca'
-import { cenaVivaIRFromPensaStory } from '../official-extensions/cena-viva/pensaStory'
+import {
+  cenaVivaIRFromPensaStory,
+  pensaStoryAssets,
+} from '../official-extensions/cena-viva/pensaStory'
 import type { CenaStageKind } from '../official-extensions/cena-viva/stage'
 import { persistProject } from '../state/persistence'
 import type { ProjectStorageScope } from '../state/projectStorageRuntime'
@@ -15,7 +18,9 @@ export async function createPensaCenaProject(
 ): Promise<void> {
   const name = sanitizeProjectName(story.titulo.trim() || 'Minha ideia')
   const project = {
-    ...buildProjectFromIR(name, cenaVivaIRFromPensaStory(story, palco)),
+    ...buildProjectFromIR(name, cenaVivaIRFromPensaStory(story, palco), {
+      assets: pensaStoryAssets(story),
+    }),
     id,
   }
   await persistProject(project, {}, scope)

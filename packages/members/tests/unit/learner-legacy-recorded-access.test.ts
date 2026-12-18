@@ -522,3 +522,61 @@ test('a fonte manual controla o vencimento mesmo com catálogo ou compra sobrepo
   ])
   await expect(f.service().read(f.context, f.course)).rejects.toBeInstanceOf(AccessDeniedError)
 })
+
+test('vaga comprada da Jornada Kids cobre só o curso compartilhado e termina com a alocação', async () => {
+  const f = manualFixture()
+  const source = { kind: 'purchase' as const, id: randomUUID(), version: 1 }
+  const owner = { kind: 'family' as const, familyId: f.familyId }
+  const grant = {
+    ...f.evidence.grant,
+    source,
+    beneficiary: owner,
+    policyVersion: 'family-purchase-fulfillment-v1',
+    resource: { kind: 'journey' as const, audience: 'kids' as const },
+  }
+  const allocation = {
+    grantId: grant.id,
+    owner,
+    profileId: f.profileId,
+    state: 'active' as const,
+    version: 1,
+    startsAt: grant.startsAt,
+    endsAt: new Date(f.base + 15_000).toISOString(),
+  }
+  const paid: GrantEvidence = { grant, allocation, source: { ...source, state: 'confirmed' } }
+  f.replace([paid])
+  f.course.origin = 'app_specific'
+  await expect(f.service().read(f.context, f.course)).rejects.toBeInstanceOf(AccessDeniedError)
+  f.course.origin = 'shared_journey'
+  const result = await f.service().read(f.context, f.course)
+  expect(result.entitlement).toBeNull()
+  expect(result.accessReason).toBe('journey')
+  expect(result.license?.period.endsAt).toBe(allocation.endsAt)
+  const listed = await f.service().collection(f.context)
+  expect(listed.profileLicense?.(f.course)?.independent).toBe(false)
+  await listed.verify([])
+  const other = { ...owner, familyId: randomUUID() }
+  for (const invalid of [
+    { ...paid, allocation: null },
+    { ...paid, allocation: { ...allocation, state: 'ended' } },
+    { ...paid, allocation: { ...allocation, profileId: randomUUID() } },
+    { ...paid, allocation: { ...allocation, endsAt: new Date(f.base).toISOString() } },
+    {
+      ...paid,
+      allocation: { ...allocation, owner: other },
+      grant: { ...grant, beneficiary: other },
+    },
+    { ...paid, source: { ...source, state: 'revoked' } },
+    { ...paid, grant: { ...grant, policyVersion: 'shadow-v1' } },
+    { ...paid, grant: { ...grant, actions: ['edit'] } },
+    { ...paid, grant: { ...grant, status: 'revoked' } },
+    { ...paid, grant: { ...grant, resource: { kind: 'digital_catalog', audience: 'family' } } },
+  ] satisfies GrantEvidence[]) {
+    f.replace([invalid])
+    await expect(f.service().read(f.context, f.course)).rejects.toBeInstanceOf(AccessDeniedError)
+    expect(Boolean((await f.service().collection(f.context)).profileLicense?.(f.course))).toBe(
+      false,
+    )
+  }
+  await expect(listed.verify([])).rejects.toBeInstanceOf(LearningIdentityUnavailableError)
+})

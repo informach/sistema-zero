@@ -16,6 +16,7 @@
  *
  * O bloco só olhando (`readOnly`) não chega aqui: o `SceneWorkshopHost` abre a oficina comum.
  */
+import type { LessonBriefView } from '@sistemazero/core/learning/lesson-brief'
 import { createContext, type JSX, type ReactNode, useContext, useMemo } from 'react'
 import type { MoldaToolFamilyId } from '../../../../core/toolFamilies'
 import type { MoldaPlatformListen } from '../../../appContext'
@@ -25,6 +26,8 @@ export interface MoldaFaixaNaAulaValue {
   naAula: boolean
   aoTerminar?: () => Promise<boolean>
   listen?: MoldaPlatformListen
+  /** A Proposta da parte (Visionário, 18/12/2026; `lessonBrief` do `<MoldaLesson>`). */
+  proposta?: LessonBriefView
 }
 
 const MoldaFaixaNaAulaContext = createContext<MoldaFaixaNaAulaValue>({ naAula: false })
@@ -32,10 +35,12 @@ const MoldaFaixaNaAulaContext = createContext<MoldaFaixaNaAulaValue>({ naAula: f
 export function MoldaFaixaNaAulaProvider({
   aoTerminar,
   listen,
+  proposta,
   children,
 }: {
   aoTerminar?: () => Promise<boolean>
   listen?: MoldaPlatformListen
+  proposta?: LessonBriefView | undefined
   children: ReactNode
 }): JSX.Element {
   const value = useMemo(
@@ -43,8 +48,9 @@ export function MoldaFaixaNaAulaProvider({
       naAula: true,
       ...(aoTerminar ? { aoTerminar } : {}),
       ...(listen ? { listen } : {}),
+      ...(proposta ? { proposta } : {}),
     }),
-    [aoTerminar, listen],
+    [aoTerminar, listen, proposta],
   )
   return (
     <MoldaFaixaNaAulaContext.Provider value={value}>{children}</MoldaFaixaNaAulaContext.Provider>

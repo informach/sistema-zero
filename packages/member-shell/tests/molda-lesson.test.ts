@@ -271,8 +271,9 @@ describe('prepareMoldaLessonDraft', () => {
     const local = cena('local', 15)
     const store = banco(local)
     const backup = banco()
-    // 17/12/2026: 3 (Construtor), 4 (Inventor) e 5 (Arquiteto) voltam; o futuro é o 6.
-    const { channel } = canal(remoto(cena('futura', 20, { formatVersion: 6 }), 'v1:f'), {
+    // 3 (Construtor), 4 (Inventor), 5 (Arquiteto) e 6 (Visionário, 18/12/2026) voltam; o futuro
+    // é o 7.
+    const { channel } = canal(remoto(cena('futura', 20, { formatVersion: 7 }), 'v1:f'), {
       revision: 2,
       updatedAt: 10,
     })

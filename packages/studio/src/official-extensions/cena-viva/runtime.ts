@@ -1,9 +1,10 @@
 import { buildProjectRunContextRuntime } from '#extensions'
-import { gameTwoDRuntime } from '../game-2d/runtime'
+import { buildGameTwoDRuntime, composeGameTwoDEngineSource } from '../game-2d/runtime'
 import { compactOfficialRuntimeSource } from '../runtimeSource'
 import { withThreeModelsRuntime } from '../three3dModelsRuntime'
 import { CENA_READY_ART, svgDataUrl } from './art'
 import { CENA_ICONS } from './icons'
+import { cenaAudio } from './runtimeAudio'
 import { cenaEngineSource } from './runtimeEngine'
 import { CENA_VIEW_MARKER, cenaStageShellSource } from './runtimeStage'
 import { cenaView2DSource } from './runtimeView2D'
@@ -94,14 +95,16 @@ function layer(stage: string): string {
   })
 }
 
+const cenaBase = buildGameTwoDRuntime(composeGameTwoDEngineSource('', cenaAudio))
+
 /** O palco 2D (a variante padrão). */
 // biome-ignore lint/style/useTemplate: idem.
-export const cenaVivaRuntime = gameTwoDRuntime + '\n' + layer(stageWith(cenaView2DSource))
+export const cenaVivaRuntime = cenaBase + '\n' + layer(stageWith(cenaView2DSource))
 
 /** O palco 3D: módulo com o three do importmap e as peças do Molda. */
 export const cenaViva3DRuntime =
   "import * as THREE from 'three';\n" +
-  gameTwoDRuntime +
+  cenaBase +
   '\n' +
   layer(withThreeModelsRuntime(stageWith(cenaView3DSource)))
 

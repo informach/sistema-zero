@@ -7,6 +7,7 @@ import {
   type RecordActivityInteractionCommand,
   RecordActivityInteractionCommandSchema,
 } from '@sistemazero/core/activity-attempts'
+import { examDrawingKey, examVoiceKey } from '@sistemazero/core/activity-interactions'
 import { evaluateActivityInteraction } from '@sistemazero/core/activity-interactions/evaluate'
 import { createActivityLabState } from '@sistemazero/core/activity-labs'
 import { createActivityLabInteraction } from '@sistemazero/core/activity-labs/editorial'
@@ -16,7 +17,10 @@ import {
 } from '@sistemazero/core/activity-library'
 import { eq, sql } from 'drizzle-orm'
 import { interactiveFixture } from '../../../core/tests/support/activity-interactive-fixture'
-import { questionNumeric } from '../../../core/tests/support/activity-question-fixtures'
+import {
+  questionJustification,
+  questionNumeric,
+} from '../../../core/tests/support/activity-question-fixtures'
 import {
   ACTIVITY_INTERACTION_EVALUATOR_RELEASE,
   ACTIVITY_INTERACTION_PAYLOAD_MAX_BYTES,
@@ -399,6 +403,41 @@ describe.skipIf(!accessRightsDatabaseUrl)(
           expect(done.assessmentReview?.[0]?.answerText).toBe('0,5 m')
           expect(done.interactions?.[0]?.result).toBe('not_yet')
         }
+      }
+    })
+
+    test('a resposta explicada leva o desenho e a fala só da própria tentativa, e só na prova', async () => {
+      for (const mode of ['practice', 'assessment'] as const) {
+        const base = modeContent(mode)
+        const publication = ActivityPublicationContentSchema.parse({
+          ...base,
+          variants: base.variants.map((variant) => ({
+            ...variant,
+            steps: variant.steps.map((step) => ({
+              ...step,
+              workspace: {
+                kind: 'interactive',
+                interaction: { ...questionJustification, hints: [] },
+              },
+            })),
+          })),
+        })
+        const { kid, view } = await startNew(publication)
+        const stepId = view.content.steps[0]?.id ?? ''
+        const owner = { profileId: kid.profileId, attemptId: view.attempt.id, stepId }
+        const drawing = { key: examDrawingKey(owner), width: 640, height: 400, bytes: 9_000 }
+        const voice = { key: examVoiceKey(owner, 'webm'), seconds: 8, bytes: 40_000 }
+        const alheio = {
+          ...drawing,
+          key: examDrawingKey({ ...owner, attemptId: randomUUID() }),
+        }
+        const send = (state: unknown) =>
+          action(kid, view, command(view, { action: 'save', state } as never))
+        expect((await send({ kind: 'justification', answer: '', drawing: alheio })).status).toBe(
+          400,
+        )
+        const response = await send({ kind: 'justification', answer: '', drawing, voice })
+        expect(response.status).toBe(mode === 'assessment' ? 200 : 400)
       }
     })
 

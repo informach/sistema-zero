@@ -27,6 +27,8 @@ import {
   faiscaGameMechanic,
   faiscaTelaDoJogo,
 } from '@/components/kids/faisca/faisca-jogos'
+import { ehSimuladoDoInventor } from '@/components/kids/inventor/simulado'
+import { SimuladoDoInventorNaTentativa } from '@/components/kids/inventor/simulado-tela'
 import { KidsAccessUnavailable } from '@/components/kids/kids-access-unavailable'
 import { KidsBand } from '@/components/kids/kids-band'
 import { usePlatformBand } from '@/components/kids/platform-supports'
@@ -40,11 +42,14 @@ export function AttemptPlayer({
   level,
   from,
   viewerId = null,
+  gravarFala = false,
 }: {
   attemptId: string
   level?: number
   from?: string
   viewerId?: string | null
+  /** Os pais permitem gravar a voz (o "Falar" do item c do simulado do Inventor). */
+  gravarFala?: boolean
 }) {
   const router = useRouter()
   // O "Como você conferiu?" junto da resposta é da faixa Arquiteto (proposta visual de 11/12/2026).
@@ -139,6 +144,19 @@ export function AttemptPlayer({
         pularAbertura={level !== undefined}
       />
     )
+  // O Simulado do Inventor: a casca do Inventor ("Conferi" e "Vou verificar", o relógio escondido,
+  // a 2ª fase em itens com o desenho e a fala), nas mesmas condições.
+  if (simuladoAberto && ehSimuladoDoInventor(view.content))
+    return (
+      <SimuladoDoInventorNaTentativa
+        initial={view}
+        api={api}
+        back={activityBackTarget(view.attempt.libraryId, origin).href}
+        pularAbertura={level !== undefined}
+        viewerId={viewerId}
+        gravarFala={gravarFala}
+      />
+    )
   // Os jogos da Faísca: a tela de jogo na cor da ilha, com a barra, a gaveta do adulto e o fim.
   const mechanic = faiscaGameMechanic(view.content)
   const finance = financeGame(view.content)
@@ -183,6 +201,7 @@ export function AttemptPlayer({
     mechanic &&
     mechanic !== 'vila' &&
     mechanic !== 'fin_construtor' &&
+    mechanic !== 'fin_arquiteto' &&
     mechanic !== 'fin_inventor'
   ) {
     const libraryBack = activityBackTarget(view.attempt.libraryId, origin)

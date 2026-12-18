@@ -16,6 +16,7 @@ import {
   conhecaBlockIssue,
   isInteractiveBlock,
   isPdfAttachment,
+  lessonBriefIssue,
   moldaLessonBlockIssue,
   newArtSlotCourseIssues,
   pensaLessonBlockIssue,
@@ -747,6 +748,12 @@ export function assertBlockCoherent(
     throw new InvalidContentCommandError(
       'Experimentos não podem continuar uma cadeia ou publicar no Mural.',
     )
+  // A Proposta da parte (Visionário, 18/12/2026): a régua do core. O Molda passa pela mesma
+  // função dentro do `moldaLessonBlockIssue`.
+  if (content.kind === 'pinta') {
+    const issue = lessonBriefIssue(content.brief)
+    if (issue) throw new InvalidContentCommandError(issue)
+  }
   // Vaga de arte (29/10/2026). O Pinta que a preenche precisa de uma ENTREGA do próprio desenho:
   // a galeria entrega criações de fora da aula e o experimento não entrega nada.
   if (content.kind === 'pinta' && content.artSlot !== undefined) {

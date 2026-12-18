@@ -35,6 +35,8 @@ const DeliveryRowSchema = z.object({
       readAloud: nullableCount,
       activeSeconds: nullableCount,
       flagged: z.boolean().nullable().optional(),
+      checked: z.boolean().nullable().optional(),
+      clockShown: z.boolean().nullable().optional(),
       blank: z.boolean().nullable().optional(),
       /** Só na questão de número: os algarismos digitados e a devolutiva do sistema (nunca texto livre). */
       numericAnswer: nullableText.optional(),
@@ -129,6 +131,10 @@ export class DrizzleActivityAssessmentResultsRepository
                   'activeSeconds',${supportCount('activeSeconds')},
                   'flagged',case when jsonb_typeof(l.interaction_payload#>'{support,flagged}')='boolean'
                     then l.interaction_payload#>'{support,flagged}' end,
+                  'checked',case when jsonb_typeof(l.interaction_payload#>'{support,checked}')='boolean'
+                    then l.interaction_payload#>'{support,checked}' end,
+                  'clockShown',case when jsonb_typeof(l.interaction_payload#>'{support,clockShown}')='boolean'
+                    then l.interaction_payload#>'{support,clockShown}' end,
                   'blank',coalesce(l.interaction_payload#>>'{state,blank}','false')='true',
                   'numericAnswer',case when l.interaction_payload#>>'{state,kind}'='numeric'
                     then left(l.interaction_payload#>>'{state,answer}',40) end,

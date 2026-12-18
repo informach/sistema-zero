@@ -240,6 +240,46 @@ describe('Molda da Faísca: a oficina da prancha 3', () => {
     }
   })
 
+  test('subir, levar e girar preservam a altura; descer para no chão', async () => {
+    const f = mount()
+    try {
+      await addPiece('Bloco')
+      const id = meshes(f.editor)[0]!.id
+      const base = () => boundsOf(f.editor, id).min[1]
+      fireEvent.click(button(copy.piece.up))
+      const height = SCENE_STACK_STEP / 2
+      expect(base()).toBeCloseTo(height)
+      fireEvent.click(button(copy.move.right))
+      fireEvent.click(button(copy.piece.rotate))
+      expect(base()).toBeCloseTo(height)
+      const box = boundsOf(f.editor, id)
+      expect(box.max[0] - box.min[0]).toBeGreaterThan(SCENE_STACK_STEP)
+      fireEvent.click(button(copy.piece.down))
+      fireEvent.click(button(copy.piece.down))
+      expect(base()).toBeCloseTo(0)
+      expect(phrase()).toBe(copy.say.resting)
+      fireEvent.click(button(copy.bar.undo))
+      expect(base()).toBeCloseTo(height)
+    } finally {
+      f.close()
+    }
+  })
+
+  test('virar deita o cone em um passo e mantém a base apoiada', async () => {
+    const f = mount()
+    try {
+      await addPiece('Cone')
+      const id = meshes(f.editor)[0]!.id
+      const before = doc(f.editor)
+      fireEvent.click(button(copy.piece.tip))
+      expect(doc(f.editor)).not.toBe(before)
+      expect(boundsOf(f.editor, id).min[1]).toBeCloseTo(0)
+      expect(undoCount(f.editor)).toBe(2)
+    } finally {
+      f.close()
+    }
+  })
+
   test('Maior, Menor, Girar, Copiar e Tirar: um desfazer cada, com a frase certa', async () => {
     const f = mount()
     try {

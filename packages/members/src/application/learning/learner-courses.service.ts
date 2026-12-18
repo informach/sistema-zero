@@ -159,7 +159,9 @@ export class LearnerCoursesService {
     if (!commercialExempt && !selection.master && !selection.bySlug.size && !profileLicense)
       return { viewMode: 'study', courses: [] }
     const candidates =
-      commercialExempt || selection.master || (profileLicense && !recorded?.supplemental)
+      commercialExempt ||
+      selection.master ||
+      (profileLicense && (!recorded?.supplemental || recorded.includesJourney))
         ? await this.deps.courses.listPublishedCourses(audience, learner)
         : await this.deps.courses.findAccessibleCoursesBySlugs(
             [...selection.bySlug.keys()],

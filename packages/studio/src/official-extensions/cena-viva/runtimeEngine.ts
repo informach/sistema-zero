@@ -365,7 +365,7 @@ export const cenaEngineSource = `
       case 'tamanho':
         a.size = Math.max(MIN_SIZE, Math.min(MAX_SIZE, arg === 'diminuir' ? a.size / SIZE_STEP : a.size * SIZE_STEP));
         call('size', name, a.size); return 0;
-      case 'desenho': a.frame = Number(arg) === 2 ? 2 : 1; call('frame', name, a.frame); return 0;
+      case 'desenho': a.frame = Number(arg) === 2 ? 2 : 1; call('frame', name, a.frame); return window.__szCenaVivaJeito === 'faisca' ? STEP_MS : 0;
       // Virar: cada vez olha para o outro lado (espelho).
       case 'virar': a.flip = !a.flip; call('flip', name, a.flip); return 0;
       case 'luz': {

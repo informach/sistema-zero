@@ -1,5 +1,7 @@
 import { notFound, redirect } from 'next/navigation'
 import { activityOrigin } from '@/lib/activity-return'
+import { studioRecordedSpeechAllowed } from '@/lib/recorded-speech'
+import { getGamificationReadonly } from '@/server/members'
 import { getSession } from '@/server/session'
 import { AttemptPlayer } from './attempt-player'
 
@@ -20,6 +22,13 @@ export default async function TentativaPage({
   if (!UUID.test(attemptId)) notFound()
   const { de, rodada } = await searchParams
   const origin = activityOrigin(de)
+  // O "Falar" do item c do simulado do Inventor: a chave "Falas gravadas" dos pais, a mesma régua do
+  // Estúdio. A leitura é a do layout (a mesma requisição, em cache).
+  const gamification = await getGamificationReadonly({ withRanking: true }).catch(() => null)
+  const gravarFala = studioRecordedSpeechAllowed(
+    session,
+    gamification?.status === 200 ? gamification.body : null,
+  )
   // A banda e o voltar ficam no player: o jogo da Faísca abre em tela de jogo, na cor da ilha.
   return (
     <AttemptPlayer
@@ -28,6 +37,7 @@ export default async function TentativaPage({
       attemptId={attemptId}
       from={origin}
       viewerId={session.id}
+      gravarFala={gravarFala}
     />
   )
 }

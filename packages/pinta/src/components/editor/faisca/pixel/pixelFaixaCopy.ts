@@ -197,4 +197,17 @@ export const PIXEL_FAIXA_COPY = {
   usarNota: 'Com as três conferências feitas, o desenho vai para o jogo no Estúdio.',
   // Festa do "Pronto!" na aula (o bloco foi enviado).
   festaAula: 'Enviado! A equipe vai ver o seu desenho.',
+  // Visionário no pixel (18/12/2026). As frases dos painéis são as do vetor (`visionarioCopy.ts`).
+  testar: 'Testar',
+  falaArte:
+    'Arte final: a paleta inteira de volta e o protótipo guardado em Versões. Desfazer (Ctrl+Z) volta.',
+  // Versões no pixel (18/12/2026): dentro do desenho, como no vetor.
+  miniaturaDaVersao: 'Primeiro quadro desta versão',
+  cinzasNota:
+    'No protótipo, só as quatro cores da paleta mais perto do cinza: a forma precisa funcionar sem cor.',
+  custoPintados: 'Quadradinhos pintados',
+  custoCores: 'Cores usadas',
+  custoQuadros: 'Quadros',
+  custoPesoNota: 'O .pinta.json, com todos os quadros e todas as camadas.',
+  custoMedido: 'Medido agora, com a aba aberta. Menos cores e menos quadros pesam menos.',
 } as const

@@ -290,7 +290,10 @@ describe('o serviço da faixa', () => {
     expect(lidos).toHaveLength(2)
   })
 
-  test('a sessão reconsulta uma faixa ausente após a admissão sem esperar os 15 minutos', async () => {
+  test.each([
+    'trilhas',
+    'contexto',
+  ])('a sessão reconsulta uma faixa ausente após a admissão em %s', async (primeira) => {
     const snapshots = new MemorySnapshots()
     let admitted = false
     let now = AT
@@ -324,6 +327,13 @@ describe('o serviço da faixa', () => {
     expect((await service.readingOf(identity)).ageBand).toBeNull()
     expect(calls).toBe(1)
     now = new Date(AT.getTime() + 5000)
+    // Nem a leitura em lote nem a apresentação atualizam o retrato. A trilha pode abrir primeiro.
+    expect((await service.ofProfiles([ANA])).get(ANA)?.band).toBeNull()
+    expect((await service.presentationOf(identity)).band).toBeNull()
+    expect(calls).toBe(1)
+    if (primeira === 'trilhas') expect((await service.profileView(ANA)).band).toBe('realizador')
+    else expect((await service.readingOf(identity)).ageBand).toBe('realizador')
+    expect((await service.profileView(ANA)).band).toBe('realizador')
     expect((await service.readingOf(identity)).ageBand).toBe('realizador')
     expect((await service.readings([ANA])).get(ANA)?.view.source).toBe('age')
     now = new Date(AT.getTime() + 60000)

@@ -1,5 +1,42 @@
 # CLAUDE.md — @sistemazero/member-shell
 
+## A Proposta da parte e o Visionário nos blocos (18/12/2026)
+
+Plano "Pinta e Molda do Visionário", seção 5.
+- **Proposta da parte:** `pinta-block.tsx` e `molda-block.tsx` passam `lessonBrief` ao
+  `<PintaLesson>`/`<MoldaLesson>`: `lessonBriefView(<título da parte>, content.brief)` (core
+  `learning/lesson-brief`), memorizado. O título vem do `useLessonSection()` (o mesmo contexto que a
+  cena usa); sem parte em volta, o objetivo é vazio. `brief` torto ou ausente vira só o objetivo.
+  `PintaBlock.brief?` em `lib/types.ts` (o Molda já tem pelo tipo do core). Só a tela do Visionário
+  mostra a Proposta; as outras faixas ignoram a prop.
+- **Host:** `useFaiscaToolHost` ganhou `visionario` (`band === 'visionario' && VISIONARIO_FORMATO.grava`,
+  faixa pelo nome exato), no `telaPropria` (tela cheia e "Como fazer") e devolvido. Devolve também
+  `askGuidance` (`{href: '/recados', label: 'Pedir orientação à equipe'}`, só com o Visionário
+  ligado); `useHostChrome({askGuidance})` monta o mesmo dado do `askHelp` e o põe no chrome só
+  quando existe (`HostChrome.askGuidance?`). Só o `pinta-client` passa (o painel Apoios do Pinta;
+  `PintaHostChrome.askGuidance?` do pacote). ⚠️ O `/recados` é do Kids: outro host que ligar o
+  Visionário precisa da rota dele.
+- Testes: os casos novos em `tests/fixtures/pinta-block-faixa.fixture.tsx` (6),
+  `tests/fixtures/molda-block.fixture.tsx` (34) e `tests/fixtures/faisca-tool-host.fixture.tsx` (8).
+
+## O item c explicado e a nota do responsável no relatório (18/12/2026, Simulado do Inventor)
+
+- **BFF** (`routes/activity-learning.ts`): `guardian.GET` lê o contrato do Members com a CHAVE do
+  desenho e da fala da questão explicada (`ActivityGuardianLearningReportStoredSchema`) e troca cada
+  chave por um link curto de 10 min (`r2PresignGetUgc`, `private, no-store`, o tipo da fala pelo
+  formato da chave); se o link falha, o campo fica nulo. O navegador só recebe
+  `ActivityGuardianLearningReportSchema` (link, nunca chave). `grade.PUT` grava a nota (`{points}`:
+  10, 6, 2 ou 0) com a sessão própria do responsável (`x-sz-viewer` + `x-sz-session`); a sessão de
+  suporte só lê (403). Atalho do Família:
+  `/api/familia/children/<id>/bibliotecas/acompanhamento/<tentativa>/notas/<passo>`.
+- **Tela** (`activity-assessment-report.tsx`): no resumo, "Pontos da 2ª fase" (`obmep`, com os itens
+  c esperando a nota) e, no Inventor, "Como investigou" (conferi × vou verificar e o relógio). Em
+  "Itens explicados": o texto, o desenho, a fala, "Um jeito de resolver", a rubrica e os quatro
+  botões da nota (`aria-pressed` na escolhida), só quando `explained.gradable` e com `grading` (o
+  painel passa quando há `viewerId`). A nota guardada entra no relatório na hora
+  (`withAssessmentGrade`, sem reler). Testes: `tests/activity-learning-routes.test.ts` e
+  `tests/activity-assessment-grade-panel.test.tsx` (fixture em navegador isolado).
+
 ## A versão que o Molda LIVRE declara: a do JSON, nunca abaixo do passo (18/12/2026)
 
 O risco: a conta nunca rebaixa a versão de um item e recusa quem declara menos
@@ -70,6 +107,47 @@ Até 16/12 o rascunho `lesson-molda` declarava sempre 2 e recusava baixar qualqu
 - Testes: `tests/lesson-molda-draft-version.test.ts`, `molda-lesson`, `school-lesson-draft-transport`,
   `school-lesson-creations-bff`, `native-numbered-creation-files` e o fixture
   `current-owned-lesson-creations`.
+
+## A casca do Inventor no player de prova (18/12/2026)
+
+- `SimuladoDoExplorador({faixa: 'inventor', gravarFala?, midia?})` e `AberturaDoSimulado({faixa:
+  'inventor'})` abrem `simulado-do-inventor.tsx` (`PlayerDoInventor`, `AberturaDoInventor`), fiel ao
+  canvas do Inventor (`gen-in/sim.py` e `discursiva.py`): `pecas-inventor.tsx` (barra com "Mostrar
+  o tempo", plano com o ritmo, visto verde e bolinha amarela, "Conferi"/"Vou verificar"),
+  `telas-inventor.tsx` (abertura e pausa só com o Zappy, plano em tela cheia, resultado, as duas
+  correções), `explicacao-inventor.tsx` (o item c) e `modelo-inventor-telas.tsx` (puro: questões
+  como a criança conta, ritmo, "Em símbolos", rubrica, textos). Escolha e número usam a tela da
+  questão do Construtor (com o rabisco e o teclado).
+- `lerSimulado` só aceita `justification` com `ageBand: 'inventor'`, e só como item c de três
+  passos seguidos (a e b `numeric`, enunciado `"<contexto>\n\n<letra>) <pergunta>"`, o mesmo
+  contexto): a questão ganha `item` (`letra`, `contexto`, `pergunta`, `primeiro`) e `limite`. Fora
+  desse molde, a prova não abre. Na tela, a questão em itens conta como UMA (`unidadesDaProva`):
+  plano, barra, "Questão N de M" e pausa contam questões; `resp`, o `save` e a entrega seguem por
+  passo. O Explorador e o Construtor recusam prova com explicada.
+- `useSimulado({comConferi, comRelogio})` (só o Inventor; o Construtor e o Explorador seguem
+  iguais): "Conferi" (`support.checked`) e "Vou verificar" (a bandeirinha, `support.flagged`) são
+  exclusivos e só com resposta; mudar uma resposta conferida tira o "conferi"; apagar a resposta
+  tira as duas marcas. O relógio fica escondido; "Mostrar o tempo" mostra a soma do tempo com cada
+  questão na tela (o mesmo `activeSeconds`; a pausa não conta) e, no plano, o ritmo de cada trecho
+  (`ritmoDosTrechos`: minutos da prova × trecho ÷ trechos; 150 em 4 = 38, 75, 113, 150). Questão
+  vista com o relógio à vista leva `support.clockShown: true`; a escolha fica no `localStorage`
+  (`tempo`, junto das puladas). As marcas entram na chave da repetição do envio.
+- Item c (`explicar(index, mudar)`, `naFila`): Escrever (até `config.maxLength`), Desenhar (quadro
+  640 × 400, traços SVG; ao sair do desenho, do item ou da tela, o player faz o PNG e envia pela
+  `midia`, depois salva a referência) e Falar (só com `gravarFala`; `useVoiceRecorder({onAudio})`
+  guarda o áudio em vez de transcrever). Os envios vão na fila do `save` (a entrega espera). Sem
+  `midia` só Escrever. Vazio na entrega: `{kind:'justification', answer:'', blank:true}`.
+  `midia-da-explicacao.tsx` (`midiaDaExplicacao({base, attemptId, viewerId})`) fala com a rota
+  `…/explicacao/<passo>/desenho|fala` com o `x-sz-viewer`; o reaberto mostra o PNG pelo link curto.
+- Correção: "Como pensar" e "Em símbolos" (`separarSimbolos`, o `\n\nEm símbolos: ` do gerador);
+  "Treinar: jogo NN · título" pelo `jogoDaAulaDoInventor` — `treinos()` do Inventor é `jogo →
+  endereço`, não `aula →`. A questão em itens: "Um jeito de resolver" (a, b e o `sampleResponse`
+  do c, com a explicação da criança) e "Como o adulto confere" (a `rubric` em 10/6/2/0). O Ouvir
+  nunca lê o que a criança escreveu.
+- Testes: `tests/inventor-simulado.test.ts` (modelo, contas, provas v2, wrapper) +
+  `tests/fixtures/inventor-simulado-dom.fixture.tsx` (só toques: conferi e vou verificar, relógio,
+  plano, itens com texto e desenho pela mídia falsa, entrega com o item c, correção, reabrir,
+  celular) sobre `simuladoDoInventorDeTeste()` (9 passos: escolha, número, a questão em itens).
 
 ## O player de prova (o simulado): Explorador e Construtor (17/12/2026)
 

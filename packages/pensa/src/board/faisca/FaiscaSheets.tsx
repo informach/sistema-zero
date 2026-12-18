@@ -11,6 +11,7 @@
  * quem abriu).
  */
 import { svgDataUrl } from '@sistemazero/core/cena-art'
+import { CENA_DEFAULT_SCENE_ID, CENA_FALLBACK_ACTOR_ID } from '@sistemazero/core/cena-art/defaults'
 import {
   type PointerEvent,
   type ReactNode,
@@ -61,7 +62,6 @@ import {
   faiscaFigure,
   faiscaItemHasArt,
   faiscaItemName,
-  faiscaWhoName,
   simplifyStroke,
 } from './model'
 
@@ -658,9 +658,24 @@ export function BridgeSheet({
 }) {
   const titleId = useId()
   const who = view.items.quem
-  const place = faiscaFigure(view.items.onde?.figure ?? null)
-  const whoFigure = faiscaFigure(who?.figure ?? null)
-  const said = `${BRIDGE_TITLE} O palco já vem pronto, com ${who ? faiscaWhoName(who) : 'quem você escolheu'}. Você coloca os blocos.`
+  const where = view.items.onde
+  const place = faiscaFigure(where?.figure ?? null) ?? faiscaFigure(CENA_DEFAULT_SCENE_ID)
+  const whoFigure = faiscaFigure(who?.figure ?? null) ?? faiscaFigure(CENA_FALLBACK_ACTOR_ID)
+  const preview =
+    whoFigure && place
+      ? [
+          who?.image ? 'seu desenho' : `${whoFigure.article} ${whoFigure.name}`,
+          where?.image ? 'no seu cenário' : `n${place.article} ${place.name}`,
+        ].join(' ')
+      : 'o palco da sua ideia'
+  const hint =
+    who?.image || where?.image
+      ? 'Seu desenho vai junto para o palco novo.'
+      : who?.strokes || where?.strokes
+        ? 'Seu desenho fica no Pensa.'
+        : ''
+  const said =
+    `${BRIDGE_TITLE} O palco começa com ${preview}. Você coloca os blocos. ${hint}`.trim()
   return (
     <FxDialog
       open={open}
@@ -689,15 +704,24 @@ export function BridgeSheet({
           <div
             className="pz-fx-bridge__stage"
             role="img"
-            aria-label="O palco com o lugar e os personagens do seu quadro"
+            aria-label={`O palco começa com ${preview}`}
           >
             {place ? (
-              <img className="pz-fx-bridge__place" src={svgDataUrl(place.svg)} alt="" />
+              <img
+                className="pz-fx-bridge__place"
+                src={where?.image ?? svgDataUrl(place.svg)}
+                alt=""
+              />
             ) : null}
             {whoFigure ? (
-              <img className="pz-fx-bridge__who" src={svgDataUrl(whoFigure.svg)} alt="" />
+              <img
+                className="pz-fx-bridge__who"
+                src={who?.image ?? svgDataUrl(whoFigure.svg)}
+                alt=""
+              />
             ) : null}
           </div>
+          {hint ? <p className="pz-fx-bridge__lead">{hint}</p> : null}
         </div>
         <div className="pz-fx-bridge__steps">
           <p className="pz-fx-bridge__lead">

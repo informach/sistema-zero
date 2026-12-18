@@ -140,6 +140,7 @@ mock.module('../../src/lib/molda-lesson-glb', () => ({
 
 const { LessonCopyProvider } = await import('../../src/components/lesson-copy-context')
 const { LessonPlayerProvider } = await import('../../src/components/lesson-player-context')
+const { LessonSectionProvider } = await import('../../src/components/lesson-section-context')
 const { MoldaBlockView } = await import('../../src/components/molda/molda-block')
 const { KIDS_LESSON_COPY } = await import('../../src/lib/lesson-copy-kids')
 const { moldaContentFingerprint } = await import(
@@ -212,6 +213,8 @@ async function montar(options: {
   content?: Record<string, unknown>
   moldaState?: Record<string, unknown> | null
   player?: Record<string, unknown>
+  /** O título da parte em volta (o objetivo da Proposta do Visionário). */
+  secao?: string
 }) {
   const refresh = mock(() => {})
   const container = document.createElement('div')
@@ -228,11 +231,15 @@ async function montar(options: {
   const render = () => (
     <LessonCopyProvider value={KIDS_LESSON_COPY}>
       <LessonPlayerProvider value={player as never}>
-        <MoldaBlockView
-          blockId={BLOCO}
-          content={(options.content ?? conteudo()) as never}
-          moldaState={(options.moldaState ?? null) as never}
-        />
+        <LessonSectionProvider
+          value={options.secao ? { titulo: options.secao, temDialogo: false } : null}
+        >
+          <MoldaBlockView
+            blockId={BLOCO}
+            content={(options.content ?? conteudo()) as never}
+            moldaState={(options.moldaState ?? null) as never}
+          />
+        </LessonSectionProvider>
       </LessonPlayerProvider>
     </LessonCopyProvider>
   )
@@ -295,6 +302,31 @@ test('a faixa e o teto do professor chegam à oficina', async () => {
   await esperar(() => oficina(container) !== null)
   expect(props?.allowTools).toBe('basic')
   expect(props?.maxTriangles).toBe(800)
+})
+
+test('a Proposta da parte chega à oficina: o título da parte e o brief do bloco', async () => {
+  const { container } = await montar({
+    secao: 'Monte a torre da praça',
+    content: conteudo({ brief: { publico: 'quem passa', criterios: ['Cabe no lote'] } }),
+  })
+  await esperar(() => oficina(container) !== null)
+  expect(props?.lessonBrief).toEqual({
+    objetivo: 'Monte a torre da praça',
+    publico: 'quem passa',
+    criterios: ['Cabe no lote'],
+    pedirTeste: false,
+  })
+})
+
+test('sem parte em volta nem brief, a Proposta é só o objetivo vazio', async () => {
+  const { container } = await montar({})
+  await esperar(() => oficina(container) !== null)
+  expect(props?.lessonBrief).toEqual({
+    objetivo: '',
+    publico: '',
+    criterios: [],
+    pedirTeste: false,
+  })
 })
 
 test('o rascunho deste navegador vence a entrega e o começo (sem nem buscar a entrega)', async () => {

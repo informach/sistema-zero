@@ -1,0 +1,73 @@
+# Criação no Faísca · 5 a 6 anos
+
+Revisão sobre `staging` em `f99216ee`. O guia de perfis orienta a oferecer escolhas visuais, uma ação por vez, retorno perceptível e alternativas ao arrasto. A simulação usou toques no navegador, com leitura limitada ao mínimo e sem digitar nomes de projetos. A avaliação de compreensão por crianças e a mediação de um adulto ainda precisam ser observadas em uso real.
+
+## Projetos e verificações no navegador
+
+| Ferramenta | O que foi feito | Resultado observado |
+| --- | --- | --- |
+| Pensa | Escolher o sapo, desenhar o lugar e montar três ações. Desfazer, refazer, contar a história, voltar à galeria e abrir de novo. Duplicar e desfazer a exclusão da cópia. | A história restaurada manteve a ordem de pular, ganhar estrela e ficar feliz. A passagem ao Estúdio mostrou os três passos. O playground termina a passagem com um aviso. |
+| Pinta | Combinar estrela, olhos e boca. Aumentar, copiar, diminuir e trocar a ordem. Em outro desenho, usar Levar para posicionar o sol, preencher com Balde, fazer o chão, apagar e desfazer. Partir do Fantasminha e duplicar. | Os desenhos ficaram na galeria. O personagem e o fundo exportados apareceram na Cena Viva. Levar aceitou o destino por toque. |
+| Molda | Construir com peças, pintar, virar o cone, girar o telhado, subir, mover, descer, copiar, tirar, desfazer, olhar de dois lados e reabrir. Criar também a casa pronta. | A orientação do objeto e a vista da mesa mudaram separadamente. A criação reabriu. A coluna de ações e cores coube em 1024 × 768 e 1280 × 800. |
+| Cena Viva 2D | Importar a estrela e o fundo, colocar Começar e Pular, rodar, reabrir, tirar e recuperar cenário pelo +. Confirmar a retirada da estrela programada e desfazer. Rodar, parar, voltar ao começo, ampliar e entrar em tela cheia. | O jogo rodou com a imagem no Chromium e no Firefox. O cartão oferece Tirar da cena para os dois tipos. O personagem com programa exige confirmação. Desfazer restituiu a estrela e seus blocos. |
+| Cena Viva 3D | Trazer a montagem, alterar as peças no Molda, concluir e atualizar a biblioteca em uma segunda aba. | A prévia aberta trocou os bytes do GLB anterior pelos da nova exportação. |
+| Mesa vazia | Tirar a única peça de um modelo marcado como vinculado, tocar em Pronto!, desfazer e concluir de novo. | O Molda guardou a mesa vazia. Nenhum modelo vazio foi enviado. O aviso apareceu no balão com Ouvir. Desfazer restaurou a peça e a conclusão seguinte enviou o modelo. |
+
+## Como repetir as verificações de integração
+
+1. Usar os playgrounds dos quatro pacotes com `?faixa=faisca`. No Estúdio, manter o parâmetro ao recarregar o endereço do editor.
+2. Para testar dados reais entre playgrounds, usar os resultados de `listGalleryForStudio` e `exportAssetForStudio` no namespace local `playground`. Substituir os itens de demonstração nos adaptadores do Estúdio durante o teste. Para o modelo, manter o nome original do arquivo com extensão .glb e o mesmo identificador da biblioteca nas duas revisões.
+3. Na volta, associar a criação a `canResyncToStudio` e capturar a saída de `resyncToStudio`. Gravar a revisão com `savePersonalAsset` em outra aba da mesma origem do Estúdio. Conferir no jogo aberto que os bytes antigos saíram e os novos entraram. O evento de armazenamento ocorre na outra aba.
+4. Para reproduzir o erro de ponteiro sem extensão, executar os testes de `preview/__tests__/inputBridge.test.ts`. Eles simulam getters de clientX e clientY que lançam uma exceção, verificam que o último toque válido foi preservado e que o próximo toque funciona.
+
+## Verificações automatizadas
+
+As seleções abaixo somaram 1.082 testes aprovados, sem contar as repetições de arquivos individuais. O comando de tipos de cada pacote de criação passou. O Biome emitiu os mesmos 18 avisos de especificidade encontrados nas duas folhas de estilo originais.
+
+| Pacote | Escopo | Testes |
+| --- | --- | ---: |
+| Pensa | Quadro, galeria, história, modelo e quadro inicial | 63 |
+| Pinta | Editores por faixa, exportação e sincronização | 281 |
+| Molda | Oficinas por faixa, galeria, exportação e sincronização | 208 |
+| Estúdio | Cena Viva, editor Faísca, entrada, interceptadores, biblioteca e atualização de imagens | 327 |
+| Member Shell | Apresentação, passagem de ideias, rotas, permissões, aulas e integração do Pinta | 203 |
+
+## Limites da verificação
+
+A ligação entre playgrounds foi instrumentada localmente. Não houve teste de persistência remota com contas reais, publicação, passagem autenticada do Pensa ao Estúdio ou reprodução espontânea da exceção de permissão no Firefox. Os testes de interface cobrem os fluxos acima. Voz do serviço, hardware de tablet, leitores de tela e as combinações de cada bloco, ferramenta e aula ainda precisam de validação específica.
+
+## Segunda rodada de validação em blocos de aula
+
+Em navegador Chromium com toque e área de 1024 × 768, montei os componentes de aula dos pacotes no ambiente local. Um receptor de teste capturou o que o editor entrega ao portal. A confirmação do receptor não comprova o envio ao professor.
+
+| Atividade | Verificação |
+| --- | --- |
+| O sapo na lagoa | No Pensa, escolhi Montar uma história no quadro vazio. Coloquei sapo, lagoa, Pular, Ficar feliz e Ganhar estrela. Recebi os cinco grupos e os cinco itens. Recarreguei a página e abri a história de quatro páginas. |
+| Minha nave | No Molda, acrescentei um cone, subi, girei, virei, pintei de roxo, movi e dupliquei. Pronto entregou um documento. A nave voltou com 364 triângulos depois de recarregar, ante os 300 iniciais. |
+| Minha lua | No Pinta, preenchi o céu de azul, desenhei a lua e as estrelas e toquei em Pronto. A captura trouxe o documento, a raiz e os recursos. |
+
+Os testes automatizados também cobrem a reabertura da história no mesmo bloco, a saída da galeria do Pinta de uma imagem antes armazenada em memória e a prévia da Cena Viva quando a criança usou um desenho em Quem. A ponte do Pensa transmite os identificadores de figuras e ações. Um desenho do Pinta pode ser trazido pelo botão de adicionar no palco 2D. O texto livre da criança continua com a voz local.
+
+Na homologação, conferir separadamente a vaga do perfil, a versão publicada, os rascunhos da conta, as permissões e os envios efetivos. O resultado de cada teste precisa distinguir o navegador local do portal autenticado.
+
+## Segunda rodada com uma família de teste
+
+O portal de staging servia a revisão `852ce6dc` durante estes testes. O perfil de cinco anos tinha uma vaga familiar atribuída. A compra foi simulada na homologação. Os resultados dessa versão separam os problemas observados no portal dos testes das correções no repositório.
+
+| Percurso no portal | Resultado na versão servida |
+| --- | --- |
+| Pinta → Pensa → Estúdio | Desenhei e reabri Estrelinha, escolhi a lagoa e três ações, desfiz, refiz e contei a história. Ao criar o jogo apareceu o gato no lugar do desenho. Trazer a estrela diretamente pela biblioteca funcionou. |
+| Cena Viva 2D | O comando da pose 2 mudava o número, mas o desenho de um quadro continuava igual. |
+| Molda → Cena Viva 3D | Montei Vila Colorida com as cinco formas e reabri a criação. Alterei a bola e conferi a nova cor e o novo tamanho no jogo. Repeti a edição a partir da aba aberta pelo Estúdio. O jogo aberto recebeu a alteração. A versão servida não oferecia subir e descer. |
+| Reexecução da cena 3D | Em uma abertura o navegador não carregou o módulo externo do Three.js. Rodar de novo recuperou o palco. |
+| Matemática | Concluí as três rodadas de Cada passarinho no seu ninho. Uma falha de rede foi recuperada com Tentar de novo. O início registrou 10 XP adicionais e cinco moedas. |
+| Cursos | As páginas de oito cursos da Jornada, Matemática e Educação Financeira bloquearam a entrada apesar da vaga. Repetir depois do deploy, incluindo saída, retorno e efetivação do progresso. |
+
+### Como verificar as correções
+
+- Em um jogo novo feito a partir da história, conferir o desenho e o fundo exportados pelo Pensa. São cópias do quadro naquele momento. A criação de um jogo novo não deve alterar o jogo antigo.
+- Com a bancada vazia, tocar em Jeito e Trocar pose. A bandeira aparece junto com o comando. Um toque em Desfazer remove a pilha inteira. Refazer deve restaurar a pose no palco. Repetir com a bandeira já presente. Alternar entre poses 1 e 2 usando um desenho de um quadro, uma figura com quadros e uma peça.
+- Com o som ligado, tocar em Rodar para cada um dos três efeitos e para a nota dó. O arquivo `packages/studio/e2e/cena-viva-faisca.spec.ts` mede sinal de áudio no navegador e verifica o estado da cena. Os 18 casos passaram em Chromium e Firefox somados. Com o som desligado antes da primeira execução ou entre partidas, Rodar não cria novas fontes. Com o som ligado novamente, a nota e o sino voltam a tocar. A reprodução física em um tablet ainda precisa de conferência.
+- Com PostgreSQL local, o teste de integração em `packages/auth/tests/proposta/p1-02-course-native.test.ts` passou a abrir a lista, o curso e a aula. Para a conta familiar antiga, exigir vaga ativa atribuída ao perfil, compra paga e autorização explícita da Jornada Kids. Manter negados perfis sem essa vaga e cursos de outros produtos.
+
+A simulação usa toques e escolhas visuais de uma criança em fase de alfabetização. A facilidade de uso por crianças reais ainda precisa de observação. O teste na mesma sessão também não comprova a sincronização em outro aparelho.

@@ -72,6 +72,7 @@ import { ConhecaTemaPicker } from '@/components/editor/conheca-tema-picker'
 import { HtmlCodeEditor } from '@/components/editor/html-code-editor'
 import { LearningBuilder } from '@/components/editor/learning-builder'
 import { LessonBlockKindBadge } from '@/components/editor/lesson-block-kind'
+import { LessonBriefFields } from '@/components/editor/lesson-brief-fields'
 import { LessonContentCatalog } from '@/components/editor/lesson-content-catalog'
 import { LessonCurriculumRefs } from '@/components/editor/lesson-curriculum-refs'
 import { lessonEditorialWarnings } from '@/components/editor/lesson-editorial-warnings'
@@ -125,6 +126,7 @@ import {
 } from '@/lib/lesson-authoring'
 import {
   type BlockForm,
+  briefFormFromContent,
   buildContent,
   EMPTY_BLOCK,
   EMPTY_MATERIALS,
@@ -665,6 +667,8 @@ function LessonEditorSession({
       pintaChain: c.kind === 'pinta' ? (c.chain ?? '') : '',
       pintaArtSlotName: c.kind === 'pinta' ? (c.artSlot?.name ?? '') : '',
       pintaArtSlotReplaces: c.kind === 'pinta' ? (c.artSlot?.replaces ?? '') : '',
+      // "Para quem cria" (Visionário): o Molda traz pelo `moldaFormFromContent`, logo abaixo.
+      ...briefFormFromContent(c.kind === 'pinta' ? c.brief : undefined),
       ...(c.kind === 'molda' ? moldaFormFromContent(c) : {}),
     })
     if (c.kind === 'studio') {
@@ -2613,6 +2617,10 @@ function LessonEditorSession({
                         }
                       />
                     ) : null}
+                    <LessonBriefFields
+                      value={blockForm}
+                      onChange={(patch) => setBlockForm((f) => ({ ...f, ...patch }))}
+                    />
                   </div>
                 ) : null}
 
@@ -2722,6 +2730,10 @@ function LessonEditorSession({
                         onChange={(name) => setBlockForm((f) => ({ ...f, moldaArtSlotName: name }))}
                       />
                     ) : null}
+                    <LessonBriefFields
+                      value={blockForm}
+                      onChange={(patch) => setBlockForm((f) => ({ ...f, ...patch }))}
+                    />
                   </div>
                 ) : null}
 

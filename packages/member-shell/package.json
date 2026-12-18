@@ -35,6 +35,7 @@
     "./routes/creation-exports": "./src/routes/creation-exports.ts",
     "./routes/guardian-creations": "./src/routes/guardian-creations.ts",
     "./routes/activity-player": "./src/routes/activity-player.ts",
+    "./routes/exam-answer-media": "./src/routes/exam-answer-media.ts",
     "./routes/support-routing": "./src/routes/support-routing.ts",
     "./routes/family-scholarships": "./src/routes/family-scholarships.ts",
     "./routes/session-step-up": "./src/routes/session-step-up.ts",

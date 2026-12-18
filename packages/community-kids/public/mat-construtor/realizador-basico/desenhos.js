@@ -1,3 +1,4 @@
+// Matemática · Realizador · Básico
 function mark(k, j) {
   const a = S[k] || []
   edit({ [k]: a.includes(j) ? a.filter((x) => x !== j) : [...a, j] })
@@ -49,10 +50,10 @@ function matches(cells, target) {
 }
 function workshop(j) {
   tip =
-    'Observe as três camadas. Comece pela peça 1, com onze cubos, e reserve uma coluna inteira para a peça 3. Gire a base e compare as duas vistas antes de encaixar as demais.'
+    'Observe as duas camadas. A peça 3 ocupa cinco posições. Gire a base e compare as duas vistas antes de encaixar as demais.'
   if (!j)
     return panel(
-      'Previsão · seis peças',
+      'Previsão · três peças',
       flex(
         pieces
           .map((p, k) =>
@@ -62,21 +63,21 @@ function workshop(j) {
       ) +
         blocks(
           3,
-          3,
-          3,
-          range(27).map((k) =>
-            pieces[S.v || 0].celulas.some(([x, y, z]) => x + 3 * y + 9 * z === k)
+          2,
+          2,
+          range(12).map((k) =>
+            pieces[S.v || 0].celulas.some(([x, y, z]) => x + 3 * y + 6 * z === k)
               ? (S.v || 0) + 1
               : 0,
           ),
         ),
     )
   if (j === 2) return compareBlocks()
-  const ar = S.ar || Array(27).fill(0),
+  const ar = S.ar || Array(12).fill(0),
     sel = S.sel || 1
   for (const [k, p] of pieces.entries()) {
     const cells = ar.flatMap((v, i) =>
-      v === k + 1 ? [[i % 3, Math.floor(i / 3) % 3, Math.floor(i / 9)]] : [],
+      v === k + 1 ? [[i % 3, Math.floor(i / 3) % 2, Math.floor(i / 6)]] : [],
     )
     if (!matches(cells, p.celulas)) {
       ready =
@@ -86,7 +87,7 @@ function workshop(j) {
       break
     }
   }
-  detail = 'As seis peças cobrem o bloco 3 × 3 × 3 sem buracos nem sobreposições.'
+  detail = 'As três peças cobrem o bloco 3 × 2 × 2 sem buracos nem sobreposições.'
   return panel(
     'Escolha uma peça',
     flex(
@@ -101,15 +102,15 @@ function workshop(j) {
         )
         .join(''),
     ) +
-      (S.preview || !ar.some(Boolean) ? viewPiece(sel - 1) : blocks(3, 3, 3, ar)) +
+      (S.preview || !ar.some(Boolean) ? viewPiece(sel - 1) : blocks(3, 2, 2, ar)) +
       '<div class="layerGrid">' +
-      [0, 1, 2]
+      [0, 1]
         .map(
           (z) =>
             '<div class=layer>' +
-            ['Base', 'Meio', 'Topo'][z] +
-            grid(3, 3, (k) => {
-              const m = k + 9 * z
+            ['Base', 'Topo'][z] +
+            grid(3, 2, (k) => {
+              const m = k + 6 * z
               return layerCell(m, ar, z, k)
             }) +
             '</div>',
@@ -148,11 +149,15 @@ function bridge() {
   const [q, a, b] = bridges[game],
     k = order(game)
   return (
-    '<section class="bridge"><h3>Decisão em equipe</h3><p>' +
+    '<section class="bridge"><div class="finalTools"><button class="voiceR" onclick="say(bridges[game][0])">' +
+    ui['volume-2'] +
+    'Ouvir</button><button onclick="calculator()">' +
+    ui.calculator +
+    'Calculadora</button></div><h3>1. Escolha uma resposta</h3><p>' +
     q +
     '</p><div id="claim" class="flex">' +
     (k ? [b, a] : [a, b]).map((t, j) => btn(t, 'judge(' + j + ')')).join('') +
-    '</div><p id="why" aria-live="polite"></p><div id="defend" hidden><h3>Qual argumento sustenta sua resposta?</h3>' +
+    '</div><p id="why" aria-live="polite"></p><div id="defend" hidden><h3>2. Qual argumento sustenta sua resposta?</h3>' +
     reasonOrder(game)
       .map((t) => btn(reasons[game][t], 'defend(' + t + ')'))
       .join('') +
@@ -186,14 +191,27 @@ function syncFinal() {
       el.disabled = !!n.solved
     })
   fb.textContent = n.solved
-    ? 'Desafio concluído! ' + bridges[game][3]
+    ? 'Resposta e justificativa conferidas.'
     : n.reason != null
       ? 'Essa explicação não sustenta a conclusão. ' + prompts[game]
       : ''
   fb.className = n.solved ? 'yes' : 'revise'
   get('transferNote').hidden = !n.solved
   const next = library.querySelector('.panel > .flex .purple')
-  if (next) next.hidden = !n.solved
+  if (next) {
+    next.hidden = !n.solved
+    next.textContent = pendingGame() === -1 ? 'Ver mapa completo' : 'Próximo jogo →'
+  }
+  library.classList.toggle('finalDone', !!n.solved)
+  library.querySelector('.bridge>h3').textContent = n.solved
+    ? 'Resposta escolhida'
+    : '1. Escolha uma resposta'
+  get('defend').querySelector('h3').textContent = n.solved
+    ? 'Justificativa escolhida'
+    : '2. Qual argumento sustenta sua resposta?'
+  get('claim').dataset.state = yes ? 'yes' : n.tried != null ? 'no' : ''
+  get('defend').dataset.state = n.solved ? 'yes' : n.reason != null ? 'no' : ''
+  if (n.solved) library.querySelector('h2').textContent = 'Desafio concluído'
 }
 function judge(j) {
   const n = book.notes[game]
@@ -214,7 +232,11 @@ function defend(t) {
   n.solved = t === 0
   save()
   syncFinal()
-  get(n.solved ? 'transferNote' : 'proofFeedback').scrollIntoView({ block: 'nearest' })
+  if (n.solved) {
+    library.scrollTop = 0
+    library.querySelector('h2').tabIndex = -1
+    library.querySelector('h2').focus({ preventScroll: true })
+  } else get('proofFeedback').scrollIntoView({ block: 'nearest' })
 }
 
 function enhance() {
@@ -246,15 +268,12 @@ function enhance() {
     )
   const input = get('num')
   if (input) {
-    const frac = /fração|chance|probabilidade|litro|metros|razão/i.test(D.q) || !!D.lab
+    const frac = /fração|chance|probabilidade|litro|metros|razão/i.test(D.q)
     input.placeholder = frac ? 'Número ou fração' : 'Digite sua resposta'
     input.inputMode = 'text'
   }
 }
 
-function native() {
-  return Object.fromEntries(Object.keys(D.lab).map((k) => [k, S[k]]))
-}
 function field(k, l, v, min = 0, max = 999, inc = 1) {
   return (
     '<label class="field">' +
@@ -276,23 +295,7 @@ function field(k, l, v, min = 0, max = 999, inc = 1) {
 }
 const toggleRow = (k, labels, v) =>
   flex(labels.map((l, j) => btn(l, 'edit({' + k + ':' + j + '})', j === v)).join(''))
-function paint(k, n) {
-  const a = structuredClone(S[k])
-  a.painted[n] = !a.painted[n]
-  edit({ [k]: a })
-}
-function bar(value, max = 100, label = '', shade = 'var(--berry)') {
-  return (
-    '<div class="meter" role="img" aria-label="' +
-    esc(label) +
-    '"><span style="width:' +
-    Math.max(0, Math.min(100, (100 * value) / max)) +
-    '%;background:' +
-    shade +
-    '"></span></div>'
-  )
-}
-const readout = (label, value) => '<div class="readout">' + label + ' <b>' + value + '</b></div>'
+
 const fmt = (x) => Number(x.toFixed(3)).toLocaleString('pt-BR'),
   letters = 'ABCDEFGHIJKLMNO',
   choice = (k, a, b) =>
@@ -357,7 +360,6 @@ function snapshots() {
     tests = n.tests || []
   return (
     comparison() +
-    testDifference(tests) +
     strategyPicker() +
     '<div class="saved">' +
     (n.backup?.id === id && !win ? btn('Recuperar antes de recomeçar', 'restoreBackup()') : '') +
@@ -394,7 +396,6 @@ function solveAgain() {
     b.solved = false
     delete b.tried
     delete b.reason
-    delete b.final
   }
   replayGame()
 }
@@ -406,15 +407,15 @@ function oralExplain() {
 }
 function composePiece() {
   const sel = S.sel || 1,
-    ar = S.ar || Array(27).fill(0),
+    ar = S.ar || Array(12).fill(0),
     shape = S.piece ?? pieces[sel - 1].celulas,
     list = []
-  for (let t = 0; t < 27; t++) {
+  for (let t = 0; t < 12; t++) {
     const x = t % 3,
-      y = Math.floor(t / 3) % 3,
-      z = Math.floor(t / 9)
-    if (shape.some(([a, b, c]) => a + x >= 3 || b + y >= 3 || c + z >= 3)) continue
-    const indexes = shape.map(([a, b, c]) => t + a + 3 * b + 9 * c)
+      y = Math.floor(t / 3) % 2,
+      z = Math.floor(t / 6)
+    if (shape.some(([a, b, c]) => a + x >= 3 || b + y >= 2 || c + z >= 2)) continue
+    const indexes = shape.map(([a, b, c]) => t + a + 3 * b + 6 * c)
     if (indexes.every((m) => !ar[m] || ar[m] === sel)) list.push(indexes)
   }
   return list
@@ -422,7 +423,7 @@ function composePiece() {
 function fitPiece() {
   const list = composePiece(),
     sel = S.sel || 1,
-    ar = S.ar || Array(27).fill(0)
+    ar = S.ar || Array(12).fill(0)
   if (!list.length)
     return msg('Não há espaço nessa orientação. Gire ou tombe a peça e tente de novo.')
   const target = list[(S.spot || 0) % list.length]
@@ -474,7 +475,7 @@ function layerCell(m, ar, z, k) {
     'placeCube(' + m + ')',
     false,
     'aria-label="' +
-      ['Base', 'Meio', 'Topo'][z] +
+      ['Base', 'Topo'][z] +
       ', linha ' +
       (1 + Math.floor(k / 3)) +
       ', coluna ' +
@@ -498,7 +499,7 @@ function enrich() {
       b.setAttribute('aria-pressed', String(b.classList.contains('on')))
   })
   const n = get('num')
-  if (n) n.setAttribute('aria-label', responseLabel() || 'Sua resposta')
+  if (n) n.setAttribute('aria-label', D.label || 'Sua resposta')
   const text = get('written')
   if (text) text.maxLength = D.limit
   const tr = get('tray')
@@ -546,7 +547,7 @@ function viewPiece(index) {
   )
 }
 function placeCube(m) {
-  const ar = (S.ar || Array(27).fill(0)).slice(),
+  const ar = (S.ar || Array(12).fill(0)).slice(),
     sel = S.sel || 1
   const undo = [...(S.undo || []), ar.slice()].slice(-30)
   if (ar[m] === sel) ar[m] = 0
@@ -591,7 +592,7 @@ function readQuestion(one) {
     D.q,
     labs,
     get('feedback').textContent,
-    one ? '' : get('instruction').innerText,
+    one || win ? '' : get('instruction').innerText,
     one ? '' : options.join('. '),
     review ? stepCriteria().join('. ') : '',
     review && get('answer').querySelector('details.example[open]') ? D.e : '',
@@ -649,69 +650,19 @@ function pickTest(j) {
 function finalPrompt() {
   const rows = book.notes[game]?.tests || []
   return (
-    '<div id="transferNote" hidden><label>Como explicaria à equipe?</label><p>' +
+    '<details id="transferNote" hidden><summary>Registrar como cheguei à conclusão</summary><p>' +
     explainFinal[game] +
-    ' Cite um dado do seu teste ou explique quando a conclusão mudaria.</p>' +
+    ' Se quiser, registre como você conferiu o resultado.</p>' +
     (rows.length ? '<small>Você pode consultar seus testes abaixo.</small>' : '') +
-    '<textarea aria-label="Como explicaria à equipe?" maxlength="750" placeholder="Explique por escrito ou em voz alta." oninput="book.notes[game].final=this.value;save()">' +
+    '<textarea aria-label="Como você chegou a essa conclusão?" maxlength="750" placeholder="Explique por escrito ou em voz alta." oninput="book.notes[game].final=this.value;save()">' +
     esc(book.notes[game]?.final) +
-    '</textarea></div>'
+    '</textarea></details>'
   )
 }
-function finishFlags() {
-  const cards = document.querySelectorAll('.stop')
-  cards.forEach((b, g) => {
-    const n = totalDone(g),
-      done = !!book.notes[g]?.solved
-    if (n === 3 && !book.retests[g]) {
-      const label = done ? 'Desafio final concluído' : 'Desafio final pendente'
-      b.querySelector('.disc').insertAdjacentHTML(
-        'beforeend',
-        '<span aria-hidden="true" title="' +
-          label +
-          '" class="flag ' +
-          (done ? 'finished' : '') +
-          '">' +
-          (done ? '✓' : '!') +
-          '</span>',
-      )
-      b.setAttribute('aria-label', b.getAttribute('aria-label') + ', ' + label)
-    }
-  })
-  const score = document.querySelector('.score')
-  const n = games.filter((_, g) => book.notes[g]?.solved).length
-  if (score && n) {
-    score.setAttribute(
-      'aria-label',
-      score.getAttribute('aria-label') + ', ' + n + ' desafios concluídos',
-    )
-    score.title = n + ' de 25 desafios finais concluídos'
-  }
-}
+
 function addLiveTools() {
   const input = get('num')
-  if (input) {
-    if (
-      D.lab &&
-      S.previous &&
-      ans === '' &&
-      !options.length &&
-      !get('answer').querySelector('[data-reuse]')
-    )
-      input.insertAdjacentHTML(
-        'beforebegin',
-        flex(
-          btn(
-            'Reusar previsão · ' + esc(String(S.previous).slice(0, 16)),
-            'fillAnswer(S.previous)',
-            false,
-            'data-reuse',
-          ),
-        ),
-      )
-    input.maxLength = 40
-    input.placeholder = D.lab ? 'Sua previsão' : 'Sua resposta'
-  }
+  if (input) input.maxLength = 40
   if (D.kind === 'pieces' && win) {
     const board = get('board')
     board.querySelector('.cap').textContent = 'Montagem concluída'
@@ -724,7 +675,7 @@ function addLiveTools() {
       prev = book.notes[game]?.tests || []
     if (prev.length) {
       const b = tabs.querySelector('.purple')
-      b.textContent = prev.length === 2 ? 'Comparar A e B' : 'Diário · 1 teste'
+      b.innerHTML = ui['notebook-pen'] + (prev.length === 2 ? 'Comparar A e B' : 'Diário · 1 teste')
       b.setAttribute('aria-label', 'Diário de testes. ' + b.textContent)
     }
   }
@@ -737,6 +688,16 @@ function addLiveTools() {
 }
 
 function stepCriteria() {
+  if (D.i === 91)
+    return [
+      'Comparei um total par e um ímpar antes e depois da retirada.',
+      'Expliquei por que retirar um par preserva o resto na divisão por dois.',
+    ]
+  if (D.i === 92)
+    return [
+      'Usei a regra a partir do formato do cartão.',
+      'Distingui a regra original da afirmação inversa.',
+    ]
   return D.rubric.length
     ? D.rubric
     : ['Expliquei a regra.', 'Mostrei um caso que comprova minha conclusão.']
@@ -754,23 +715,19 @@ function normalizedAnswer() {
 }
 function clue() {
   if (tip) return tip
-  if (D.kind === 'ordering') return D.hint
-  if (D.lab) return null || prompts[game]
+
   return D.hint?.startsWith('Represente as quantidades') ? prompts[game] : D.hint || prompts[game]
 }
 function learnHint() {
-  supportHint()
-}
-function oldHint() {
+  book.aid ??= {}
+  book.aid[id] = true
+  save()
   let a = firstHint() || clue(),
     b = nextHint() || D.hint || prompts[game]
   if (b === a || b.startsWith('Teste um caso pequeno')) b = prompts[game]
   msg(get('feedback').textContent === a ? b : a)
 }
 
-function labMistake() {
-  return 'Revise sua previsão. ' + (firstHint() || clue())
-}
 function finishStage() {
   const { i, j } = D
   const active = get('board')
@@ -933,7 +890,7 @@ function updateSpeech() {
   s.classList.remove('trim')
   get('expandQ').hidden = true
   n.textContent = D.q
-  const short = shortQuestion()
+  const short = ''
   const long = s.scrollHeight > s.clientHeight + 3
   if (long) {
     if (f.hidden) {

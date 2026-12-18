@@ -19,6 +19,7 @@ import {
 } from './modelo'
 import { BarraDoSimulado, Botao3, type Ponto, T, ZappyDoSimulado } from './pecas'
 import { AberturaDoConstrutor, PlayerDoConstrutor } from './simulado-do-construtor'
+import { AberturaDoInventor, PlayerDoInventor, type PropsDoInventor } from './simulado-do-inventor'
 import {
   Palco,
   TelaAbertura,
@@ -32,6 +33,7 @@ import {
 } from './telas'
 
 export type { FaixaDoSimulado, SimuladoApi, TreinosDoSimulado } from './estado'
+export type { MidiaDaExplicacao } from './midia-da-explicacao'
 
 /**
  * O player de prova (o simulado) do fim da trilha de Matemática. A faixa escolhe a casca:
@@ -39,7 +41,9 @@ export type { FaixaDoSimulado, SimuladoApi, TreinosDoSimulado } from './estado'
  *   questão, pausa entre os trechos, as questões, resultado e correção), só questões de escolha,
  *   sem relógio na tela e sem teclado;
  * - `construtor` (9 e 10 anos): a casca do Construtor (`simulado-do-construtor.tsx`), com o plano
- *   da prova, a bandeirinha, o rabisco na figura e a questão de número.
+ *   da prova, a bandeirinha, o rabisco na figura e a questão de número;
+ * - `inventor` (11 e 12 anos): a casca do Inventor (`simulado-do-inventor.tsx`), com "Conferi" e
+ *   "Vou verificar", o relógio escondido com o ritmo e a 2ª fase em itens (a, b e c explicado).
  *
  * O estado e o servidor são os mesmos (`estado.tsx`): cada toque salva (`save`), entregar envia
  * (`submit`) cada questão e encerra (`complete`); o Zappy lê cada tela (botão Ouvir da barra); o
@@ -49,18 +53,24 @@ export type { FaixaDoSimulado, SimuladoApi, TreinosDoSimulado } from './estado'
 // O rodapé da prova precisa acomodar o Zappy e os dois botões, inclusive "Revisar e entregar".
 const LARGURA_SIMULADO = 1152
 
-type Props = PropsDoSimulado &
+type Props = PropsDoInventor &
   Readonly<{
     /** A casca da faixa (padrão: Explorador). */
     faixa?: FaixaDoSimulado
   }>
 
-export function SimuladoDoExplorador({ faixa = 'explorador', ...props }: Props) {
+export function SimuladoDoExplorador({ faixa = 'explorador', gravarFala, midia, ...props }: Props) {
   const simulado = useMemo(() => lerSimulado(props.initial.content), [props.initial.content])
-  // A casca do Explorador só tem a questão de escolha.
-  if (!simulado || (faixa === 'explorador' && simulado.questoes.some((q) => q.tipo !== 'escolha')))
+  // A casca do Explorador só tem a questão de escolha; a explicada é só do Inventor.
+  if (
+    !simulado ||
+    (faixa === 'explorador' && simulado.questoes.some((q) => q.tipo !== 'escolha')) ||
+    (faixa !== 'inventor' && simulado.questoes.some((q) => q.tipo === 'explicacao'))
+  )
     return <p role="alert">Este simulado não abriu. Tente de novo mais tarde.</p>
   if (faixa === 'construtor') return <PlayerDoConstrutor {...props} simulado={simulado} />
+  if (faixa === 'inventor')
+    return <PlayerDoInventor {...props} simulado={simulado} gravarFala={gravarFala} midia={midia} />
   return <Player {...props} simulado={simulado} />
 }
 
@@ -375,6 +385,7 @@ export function AberturaDoSimulado({
   faixa?: FaixaDoSimulado
 }>) {
   if (faixa === 'construtor') return <AberturaDoConstrutor {...props} />
+  if (faixa === 'inventor') return <AberturaDoInventor {...props} />
   return <AberturaDoExplorador {...props} />
 }
 

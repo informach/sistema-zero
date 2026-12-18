@@ -14,6 +14,8 @@ export interface TapToAddOptions {
   isRoot(type: string): boolean
   /** O bloco é um comando que este gancho encaixa? */
   isCommand(type: string): boolean
+  /** Se o primeiro toque foi num comando, pode materializar o início sugerido. */
+  startEmptyProgram?(): Blockly.BlockSvg | null
 }
 
 const TAP_SLOP_PX = 10
@@ -29,6 +31,23 @@ function lastOfChain(root: Blockly.Block): Blockly.Block {
   let last = root
   for (let next = root.getNextBlock(); next; next = next.getNextBlock()) last = next
   return last
+}
+
+// O primeiro comando depois de Repetir ou Se preenche o espaço vazio.
+// Se ele já tem uma ação, o próximo toque continua fora, na pilha principal.
+// Também aceita controles aninhados, sem alterar a semântica do arrasto.
+function nextSlot(root: Blockly.Block) {
+  const end = lastOfChain(root)
+  let current = end
+  while (true) {
+    const body = current.inputList.find(
+      (input) => input.type === Blockly.inputs.inputTypes.STATEMENT,
+    )?.connection
+    if (!body) return end.nextConnection
+    const first = body.targetBlock()
+    if (!first) return body
+    current = lastOfChain(first)
+  }
 }
 
 export interface Box {
@@ -171,17 +190,23 @@ export function attachTapToAdd(
       block.moveTo(freeSpot(workspace, block))
       lastRoot = block
     } else if (options.isCommand(block.type)) {
+      const tops = workspace.getTopBlocks(true)
+      const starter = tops.length === 1 && tops[0] === block ? options.startEmptyProgram?.() : null
       const target =
         lastRoot && !lastRoot.isDisposed()
           ? lastRoot
-          : (workspace.getTopBlocks(true).find((top) => options.isRoot(top.type)) ?? null)
-      const end = target ? lastOfChain(target) : null
-      const connection = end?.nextConnection
+          : (starter ?? tops.find((top) => options.isRoot(top.type)) ?? null)
+      const connection = target ? nextSlot(target) : null
       // Sem programa, ou com o Fim no final, o bloco fica onde o Blockly o pôs (a criança arrasta).
       if (!connection || !block.previousConnection) return
       if (!workspace.connectionChecker.canConnect(block.previousConnection, connection, false))
         return
       connection.connect(block.previousConnection)
+      if (starter) {
+        lastRoot = starter
+        placeNewRoot(workspace, starter)
+        return
+      }
     } else return
     reveal(workspace, block)
   }
@@ -200,11 +225,12 @@ export function attachTapToAdd(
     const fresh = Date.now() - tap.at <= TAP_WINDOW_MS
     if (!block || !fresh || block.type !== tap.type || workspace.isDragging()) return
     tap = null
+    const previousGroup = Blockly.Events.getGroup()
     Blockly.Events.setGroup(created.group || true)
     try {
       place(block as Blockly.BlockSvg)
     } finally {
-      Blockly.Events.setGroup(false)
+      Blockly.Events.setGroup(previousGroup)
     }
   }
 

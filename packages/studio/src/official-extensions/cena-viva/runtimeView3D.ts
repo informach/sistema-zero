@@ -299,13 +299,9 @@ export const cenaView3DSource = `
   }
   function pictureReady(name, frame, hit) {
     if (hit.texture || !hit.handle || !hit.handle.loaded || !hit.handle.img) return !!hit.texture;
-    var img = hit.handle.img, meta = META[name] && META[name].sprite;
-    var sx = 0, sy = 0, sw = img.naturalWidth || 256, sh = img.naturalHeight || 256;
-    if (meta && meta.frameW && meta.frameH) {
-      var cols = Math.max(1, Math.floor(sw / meta.frameW)), rows = Math.max(1, Math.floor(sh / meta.frameH));
-      var index = frame === 2 && cols * rows >= 2 ? 1 : 0;
-      sx = (index % cols) * meta.frameW; sy = Math.floor(index / cols) * meta.frameH; sw = meta.frameW; sh = meta.frameH;
-    }
+    var img = hit.handle.img, rect = hit.rect = frameRect(name, frame, img);
+    var sx = rect ? rect.sx : 0, sy = rect ? rect.sy : 0;
+    var sw = rect ? rect.sw : img.naturalWidth || 256, sh = rect ? rect.sh : img.naturalHeight || 256;
     var side = hit.side || 256, scale = side / Math.max(sw, sh);
     var canvas = document.createElement('canvas');
     canvas.width = Math.max(1, Math.round(sw * scale));
@@ -383,6 +379,7 @@ export const cenaView3DSource = `
       it.sprite.material.map = hit.texture;
       it.sprite.material.needsUpdate = true;
     }
+    it.sprite.material.rotation = -poseTilt(a, hit.rect);
     var tall = 1.1;
     // O shader de Sprite usa o comprimento da escala e perde o sinal.
     // Espelha a textura do personagem e do quadro atual, sem recriar a imagem.
@@ -471,6 +468,7 @@ export const cenaView3DSource = `
       // (simétrico, de frente) ficava igual depois do Virar.
       if (it.facing) {
         it.facing.scale.x = a.flip ? -1 : 1;
+        it.facing.rotation.z = -poseTilt(a);
         it.facing.rotation.y = AZIMUTH + (a.flip ? -TURN : TURN);
       }
       if (it.anim) {

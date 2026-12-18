@@ -156,8 +156,13 @@ export const ActivityInteractionSupportSchema = z
     readAloud: z.number().int().min(0).max(ACTIVITY_READ_ALOUD_MAX).optional(),
     /** Segundos com a questão na tela e a página visível (acumulado no aparelho; não é prova). */
     activeSeconds: z.number().int().min(0).max(ACTIVITY_ACTIVE_SECONDS_MAX).optional(),
-    /** Marcada para revisar (a bandeirinha da prova); liga e desliga, vale a mais nova. */
+    /** Marcada para revisar (a bandeirinha da prova); liga e desliga, vale a mais nova. No Inventor
+     * é o "vou verificar": a resposta é uma hipótese a conferir. */
     flagged: z.boolean().optional(),
+    /** "Conferi" (Inventor): a criança diz que já conferiu a resposta; vale a mais nova. */
+    checked: z.boolean().optional(),
+    /** O relógio esteve à vista com a questão na tela (Inventor); uma vez `true`, fica `true`. */
+    clockShown: z.boolean().optional(),
   })
   .readonly()
 export type ActivityInteractionSupport = z.infer<typeof ActivityInteractionSupportSchema>
@@ -174,6 +179,13 @@ export function mergeActivityInteractionSupport(
     )
     return valores.length ? { [campo]: Math.max(...valores) } : {}
   }
+  /** Marcas que ligam e desligam: vale a mais nova (ausente nos dois = ausente). */
+  const maisNova = (campo: 'flagged' | 'checked') =>
+    typeof current.support?.[campo] === 'boolean'
+      ? { [campo]: current.support[campo] }
+      : typeof previous?.support?.[campo] === 'boolean'
+        ? { [campo]: previous.support[campo] }
+        : {}
   const support =
     current.support || previous?.support
       ? {
@@ -189,10 +201,13 @@ export function mergeActivityInteractionSupport(
           ),
           ...maior('readAloud'),
           ...maior('activeSeconds'),
-          ...(typeof current.support?.flagged === 'boolean'
-            ? { flagged: current.support.flagged }
-            : typeof previous?.support?.flagged === 'boolean'
-              ? { flagged: previous.support.flagged }
+          ...maisNova('flagged'),
+          ...maisNova('checked'),
+          ...(current.support?.clockShown || previous?.support?.clockShown
+            ? { clockShown: true }
+            : typeof current.support?.clockShown === 'boolean' ||
+                typeof previous?.support?.clockShown === 'boolean'
+              ? { clockShown: false }
               : {}),
         }
       : undefined

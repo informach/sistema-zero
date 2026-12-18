@@ -25,6 +25,8 @@ import {
   faiscaJogoNaTrilha,
 } from '@/components/kids/faisca/faisca-jogos'
 import { useFaixaDosEstados } from '@/components/kids/faixa/estados-da-faixa-kids'
+import { ehSimuladoDoInventor } from '@/components/kids/inventor/simulado'
+import { SimuladoDoInventorNaFicha } from '@/components/kids/inventor/simulado-tela'
 import { KidsAccessUnavailable } from '@/components/kids/kids-access-unavailable'
 import { KidsBand } from '@/components/kids/kids-band'
 import { KidsPageHeader } from '@/components/kids/kids-page-header'
@@ -263,11 +265,15 @@ export function ActivitySheet(props: {
     }
   }
 
-  // O Simulado do Explorador (e o do Construtor, na casca dele): a ficha é a abertura do
-  // protótipo. Começar e Continuar abrem já na questão (`?rodada=1`); a prova entregue abre o
-  // resultado (uma tentativa só conta).
+  // O Simulado do Explorador (e o do Construtor e o do Inventor, nas cascas deles): a ficha é a
+  // abertura do protótipo. Começar e Continuar abrem já na questão (`?rodada=1`); a prova entregue
+  // abre o resultado (uma tentativa só conta).
   const simuladoDoConstrutor = sheet.variants.length <= 1 && ehSimuladoDoConstrutor(content)
-  if (sheet.variants.length <= 1 && (ehSimuladoDoExplorador(content) || simuladoDoConstrutor)) {
+  const simuladoDoInventor = sheet.variants.length <= 1 && ehSimuladoDoInventor(content)
+  if (
+    sheet.variants.length <= 1 &&
+    (ehSimuladoDoExplorador(content) || simuladoDoConstrutor || simuladoDoInventor)
+  ) {
     const entregue = home.attempts.find(
       (attempt) =>
         attempt.activityId === sheet.activityId &&
@@ -294,6 +300,13 @@ export function ActivitySheet(props: {
     const mensagem = message ?? (acao ? null : 'Este simulado não abre agora. Chame um adulto.')
     return simuladoDoConstrutor ? (
       <SimuladoDoConstrutorNaFicha
+        content={content}
+        acao={acao}
+        mensagem={mensagem}
+        back={back.href}
+      />
+    ) : simuladoDoInventor ? (
+      <SimuladoDoInventorNaFicha
         content={content}
         acao={acao}
         mensagem={mensagem}
@@ -332,6 +345,7 @@ export function ActivitySheet(props: {
     mechanic &&
     mechanic !== 'vila' &&
     mechanic !== 'fin_construtor' &&
+    mechanic !== 'fin_arquiteto' &&
     mechanic !== 'fin_inventor'
   )
     return (

@@ -28,6 +28,7 @@ import {
   type NamedVersion,
   namedVersionsChars,
 } from '@sistemazero/core/creations/named-versions'
+import type { VisionarioWork } from '@sistemazero/core/creations/visionario-work'
 import { PINTA_SOURCE_REF_PATTERN } from '@sistemazero/core/studio/pinta-source-ref'
 import type { AutomapBook } from '../tiles/automapping/book'
 import { cellTile, isValidCell } from '../tiles/cell'
@@ -41,6 +42,7 @@ import {
   withPintaWriterGates,
 } from './arquitetoFormat'
 import { retainedAssetBytes } from './assetMemory'
+import { type EncodedBitmap, sanitizeEncodedBitmap } from './bitmapCodec'
 import { normalizeHex } from './color'
 import { COPY } from './copy'
 import { newId } from './id'
@@ -72,11 +74,13 @@ import {
   PINTA_VECTOR_LAYER_LIMITS,
   PINTA_VECTOR_MAX_SCHEMA,
   PINTA_VECTOR_SCHEMA,
+  PINTA_VECTOR_VISIONARIO_SCHEMA,
   TILE_SIZES,
   uniqueAnimationName,
   VECTOR_TILE_SIZES,
 } from './projectConfig'
 import type { ProjectedMapLayer, ProjectedTilemapAsset } from './projectedDocument'
+import { sanitizeVisionarioField, vectorNeedsVisionarioFormat } from './visionarioFormat'
 
 export {
   BACKGROUND_SIZES,
@@ -102,6 +106,7 @@ export {
   PINTA_VECTOR_LAYER_LIMITS,
   PINTA_VECTOR_MAX_SCHEMA,
   PINTA_VECTOR_SCHEMA,
+  PINTA_VECTOR_VISIONARIO_SCHEMA,
   SPRITE_FRAME_SIZES,
   TILE_SIZES,
   uniqueAnimationName,
@@ -317,6 +322,14 @@ export interface PixelSpriteAsset extends PintaAssetBase {
   testLog?: InventorTest[]
   checks?: InventorChecks
   arquiteto?: ArquitetoWork
+  /** Visionário (18/12/2026): ver `VectorSpriteAsset.visionario`. Envelope 13. */
+  visionario?: VisionarioWork
+  /**
+   * Versões nomeadas do pixel (Visionário, 18/12/2026), DENTRO do desenho: viajam com a conta como
+   * as do vetor. Ver `PintaPixelVersion`. Sem carimbo: só grava com `VISIONARIO_FORMATO.grava` e
+   * `FAIXA_NO_PIXEL.liga`, e leva o envelope 13.
+   */
+  versions?: PintaPixelVersion[]
 }
 
 export interface PixelBackgroundAsset extends PintaAssetBase {
@@ -336,6 +349,10 @@ export interface PixelBackgroundAsset extends PintaAssetBase {
   testLog?: InventorTest[]
   checks?: InventorChecks
   arquiteto?: ArquitetoWork
+  /** Visionário (18/12/2026): ver `VectorSpriteAsset.visionario`. Envelope 13. */
+  visionario?: VisionarioWork
+  /** Versões nomeadas do pixel (Visionário): ver `PixelSpriteAsset.versions`. */
+  versions?: PintaPixelVersion[]
 }
 
 export interface TilesetAsset extends PintaAssetBase {
@@ -989,13 +1006,15 @@ export function pintaAssetSchema(asset: PintaAsset): number {
   if (asset.kind === 'tileset' || asset.kind === 'vector-tileset')
     return tilesetSchemaFor(asset) ?? 0
   if (asset.kind === 'vector-sprite' || asset.kind === 'vector-background')
-    return vectorNeedsArquitetoFormat(asset)
-      ? PINTA_VECTOR_ARQUITETO_SCHEMA
-      : vectorNeedsInventorFormat(asset)
-        ? PINTA_VECTOR_INVENTOR_SCHEMA
-        : vectorNeedsConstrutorFormat(asset)
-          ? PINTA_VECTOR_SCHEMA
-          : 0
+    return vectorNeedsVisionarioFormat(asset)
+      ? PINTA_VECTOR_VISIONARIO_SCHEMA
+      : vectorNeedsArquitetoFormat(asset)
+        ? PINTA_VECTOR_ARQUITETO_SCHEMA
+        : vectorNeedsInventorFormat(asset)
+          ? PINTA_VECTOR_INVENTOR_SCHEMA
+          : vectorNeedsConstrutorFormat(asset)
+            ? PINTA_VECTOR_SCHEMA
+            : 0
   return 0
 }
 
@@ -1158,6 +1177,12 @@ export interface VectorSpriteAsset extends PintaAssetBase {
    * `ARQUITETO_FORMATO.grava`; carimbo 3 e envelope 12 (`core/arquitetoFormat.ts`).
    */
   arquiteto?: ArquitetoWork
+  /**
+   * Visionário (18/12/2026): Proposta, marcos, testes com pessoas, licenças, limites, fase e
+   * intenções (`@sistemazero/core/creations/visionario-work`), ao lado do `arquiteto`. Só grava
+   * com `VISIONARIO_FORMATO.grava`; carimbo 4 e envelope 13 (`core/visionarioFormat.ts`).
+   */
+  visionario?: VisionarioWork
 }
 
 /** O antigo kind `vector` ("Desenho livre") — migrado no sanitize. */
@@ -1182,6 +1207,8 @@ export interface VectorBackgroundAsset extends PintaAssetBase {
   checks?: InventorChecks
   /** Arquiteto: ver `VectorSpriteAsset.arquiteto`. */
   arquiteto?: ArquitetoWork
+  /** Visionário: ver `VectorSpriteAsset.visionario`. */
+  visionario?: VisionarioWork
 }
 
 /**
@@ -1227,6 +1254,38 @@ export type PintaVectorVersion = NamedVersion<PintaVectorVersionSnapshot> & { wh
 
 /** O teto do "o que mudou e por quê" de uma versão. */
 export const PINTA_VERSION_WHY_MAX = 80
+
+/**
+ * O retrato de uma versão do PIXEL (Visionário, 18/12/2026): o conteúdo do desenho (paleta, cores
+ * extras, camadas e quadros ou cels), com os bitmaps CODIFICADOS (`EncodedBitmap`, RLE em base64,
+ * `core/bitmapCodec.ts`). Assim o retrato é JSON puro: passa pela nuvem (`pintaAssetToWire`), pelo
+ * `.pinta.json` e pelo IndexedDB sem codec novo. Nunca guarda trabalho de faixa (plano, conferências,
+ * créditos, Arquiteto, Visionário) nem as próprias versões.
+ */
+interface PintaPixelVersionSnapshotBase {
+  paletteId: AssetPaletteId
+  customPalette?: PintaCustomPalette
+  extraColors?: PintaExtraColors
+  /** As camadas do retrato; cada quadro (ou os cels) tem um bitmap por camada, na mesma ordem. */
+  layers: PintaPixelLayer[]
+}
+
+export type PintaPixelVersionSnapshot =
+  | (PintaPixelVersionSnapshotBase & {
+      kind: 'pixel-sprite'
+      frameWidth: number
+      frameHeight: number
+      animations: PintaAnimation<EncodedBitmap[]>[]
+    })
+  | (PintaPixelVersionSnapshotBase & {
+      kind: 'pixel-background'
+      width: number
+      height: number
+      cels: EncodedBitmap[]
+    })
+
+/** Uma versão do pixel; `why` ("o que mudou e por quê") é texto da pessoa, até 80. */
+export type PintaPixelVersion = NamedVersion<PintaPixelVersionSnapshot> & { why?: string }
 
 export interface VectorTilesetAsset extends PintaAssetBase {
   kind: 'vector-tileset'
@@ -2132,8 +2191,8 @@ function sanitizeVectorAnimation(raw: unknown): PintaVectorAnimation | null {
 }
 
 /**
- * O carimbo do personagem/cenário vetorial é conhecido? Ausente ou até `PINTA_VECTOR_MAX_SCHEMA` (o 3
- * do Arquiteto).
+ * O carimbo do personagem/cenário vetorial é conhecido? Ausente ou até `PINTA_VECTOR_MAX_SCHEMA` (o 4
+ * do Visionário).
  * Maior = formato mais novo que este código: o sanitizador RECUSA (devolve `null`) em vez de
  * reconstruir o desenho sem o que não conhece, como o mapa e o conjunto de peças.
  */
@@ -2308,6 +2367,146 @@ function sanitizeVectorVersions(
   return versions.length ? versions : undefined
 }
 
+/** Uma animação do retrato do pixel: a régua do `sanitizeAnimation`, com os quadros codificados. */
+function sanitizePixelSnapshotAnimation(
+  raw: unknown,
+  frame: { width: number; height: number },
+  layerCount: number,
+): PintaAnimation<EncodedBitmap[]> | null {
+  if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return null
+  const a = raw as Record<string, unknown>
+  if (typeof a.id !== 'string' || !a.id) return null
+  if (!Array.isArray(a.frames) || a.frames.length === 0) return null
+  if (a.frames.length > PINTA_LIMITS.maxFramesPerAnimation) return null
+  const frames: EncodedBitmap[][] = []
+  for (const cels of a.frames) {
+    // Um quadro é a lista de cels, um por camada, no tamanho do quadro. Qualquer coisa fora disso
+    // tira a versão (o retrato não é consertado: voltar a ele precisa ser exato).
+    if (!Array.isArray(cels) || cels.length !== layerCount) return null
+    const encoded: EncodedBitmap[] = []
+    for (const cel of cels) {
+      const ok = sanitizeEncodedBitmap(cel, frame)
+      if (!ok) return null
+      encoded.push(ok)
+    }
+    frames.push(encoded)
+  }
+  const name =
+    typeof a.name === 'string' && a.name.trim()
+      ? a.name.trim().slice(0, PINTA_LIMITS.maxAnimationNameChars)
+      : COPY.a11y.defaultAnimation
+  const fps = typeof a.fps === 'number' && Number.isFinite(a.fps) ? clampInt(a.fps, 1, 30) : 8
+  const easing = sanitizeEasing(a.easing)
+  return {
+    id: a.id,
+    name,
+    fps,
+    loop: a.loop !== false,
+    frames,
+    ...(easing === 'ease' ? { easing } : {}),
+  }
+}
+
+/**
+ * O retrato de uma versão do pixel. ESTRITO: o tamanho, as camadas e cada bitmap codificado têm de
+ * bater (o RLE cobre exatamente o quadro); um retrato torto devolve `null` e só a versão cai.
+ */
+function sanitizePixelSnapshot(
+  raw: unknown,
+  kind: PixelLayeredAsset['kind'],
+): PintaPixelVersionSnapshot | null {
+  if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return null
+  const record = raw as Record<string, unknown>
+  if (record.kind !== kind) return null
+  if (!Array.isArray(record.layers) || record.layers.length === 0) return null
+  if (record.layers.length > PINTA_LIMITS.maxPixelLayers) return null
+  const layers = sanitizePixelLayers(record.layers, record.layers.length)
+  const palette = sanitizeAssetPalette(record)
+  const extraColors = sanitizeExtraColors(record.extraColors)
+  const base = {
+    paletteId: palette.paletteId,
+    ...(palette.customPalette ? { customPalette: palette.customPalette } : {}),
+    ...(extraColors ? { extraColors } : {}),
+    layers,
+  }
+  if (kind === 'pixel-background') {
+    if (!isFinitePositiveInt(record.width, PINTA_LIMITS.maxBitmapSize)) return null
+    if (!isFinitePositiveInt(record.height, PINTA_LIMITS.maxBitmapSize)) return null
+    if (!Array.isArray(record.cels) || record.cels.length !== layers.length) return null
+    const dims = { width: record.width, height: record.height }
+    const cels: EncodedBitmap[] = []
+    for (const cel of record.cels) {
+      const ok = sanitizeEncodedBitmap(cel, dims)
+      if (!ok) return null
+      cels.push(ok)
+    }
+    return { kind, width: dims.width, height: dims.height, cels, ...base }
+  }
+  if (!isFinitePositiveInt(record.frameWidth, PINTA_LIMITS.maxFrameSize)) return null
+  if (!isFinitePositiveInt(record.frameHeight, PINTA_LIMITS.maxFrameSize)) return null
+  if (!Array.isArray(record.animations) || record.animations.length === 0) return null
+  if (record.animations.length > PINTA_LIMITS.maxAnimations) return null
+  const frame = { width: record.frameWidth, height: record.frameHeight }
+  const animations: PintaAnimation<EncodedBitmap[]>[] = []
+  for (const item of record.animations) {
+    const animation = sanitizePixelSnapshotAnimation(item, frame, layers.length)
+    if (!animation) return null
+    animations.push(animation)
+  }
+  return {
+    kind,
+    frameWidth: frame.width,
+    frameHeight: frame.height,
+    animations: ensureUniqueAnimationIdentity(animations),
+    ...base,
+  }
+}
+
+/**
+ * As versões nomeadas do pixel (Visionário, 18/12/2026), com a régua das do vetor
+ * (`sanitizeVectorVersions`): versão torta (id, nome, data, retrato de outro tipo, que não
+ * decodifica ou não bate com o tamanho/camadas dele) cai sozinha, nunca o desenho. Acima de
+ * `CREATION_VERSION_LIMITS` (quantidade ou tamanho somado) saem as mais antigas. Vazia = ausente.
+ * Nunca lança.
+ */
+export function sanitizePixelVersions(
+  raw: unknown,
+  kind: PixelLayeredAsset['kind'],
+): PintaPixelVersion[] | undefined {
+  if (!Array.isArray(raw)) return undefined
+  const seen = new Set<string>()
+  const versions: PintaPixelVersion[] = []
+  for (const item of raw.slice(0, CREATION_VERSION_LIMITS.max * 4)) {
+    if (!item || typeof item !== 'object' || Array.isArray(item)) continue
+    const v = item as Record<string, unknown>
+    if (typeof v.id !== 'string' || !NAMED_VERSION_ID_PATTERN.test(v.id) || seen.has(v.id)) continue
+    const name =
+      typeof v.name === 'string' ? v.name.trim().slice(0, CREATION_VERSION_LIMITS.nameMax) : ''
+    if (!name) continue
+    if (typeof v.createdAt !== 'number' || !Number.isFinite(v.createdAt) || v.createdAt < 0)
+      continue
+    const snapshot = sanitizePixelSnapshot(v.snapshot, kind)
+    if (!snapshot) continue
+    seen.add(v.id)
+    const why = sanitizeVersionWhy(v.why)
+    versions.push({ id: v.id, name, createdAt: v.createdAt, snapshot, ...(why ? { why } : {}) })
+  }
+  while (
+    versions.length > CREATION_VERSION_LIMITS.max ||
+    (versions.length > 0 && namedVersionsChars(versions) > CREATION_VERSION_LIMITS.maxChars)
+  )
+    versions.shift()
+  return versions.length ? versions : undefined
+}
+
+function pixelVersionsField(
+  record: Record<string, unknown>,
+  kind: PixelLayeredAsset['kind'],
+): { versions?: PintaPixelVersion[] } {
+  const versions = sanitizePixelVersions(record.versions, kind)
+  return versions ? { versions } : {}
+}
+
 /** Personagem ou cenário vetorial vindo de fonte não confiável (ver `sanitizePintaAsset`). */
 function sanitizeConstrutorVector(
   record: Record<string, unknown>,
@@ -2327,9 +2526,10 @@ function sanitizeConstrutorVector(
     ...(versions ? { versions } : {}),
     ...work,
     ...sanitizeArquitetoField(record),
+    ...sanitizeVisionarioField(record),
   } as VectorSpriteAsset | VectorBackgroundAsset
-  // O carimbo acompanha o conteúdo: 3 com o Arquiteto, 2 com algo do Inventor, 1 com camadas ou
-  // versões, nada sem.
+  // O carimbo acompanha o conteúdo: 4 com o Visionário, 3 com o Arquiteto, 2 com algo do
+  // Inventor, 1 com camadas ou versões, nada sem.
   const schema = pintaAssetSchema(asset)
   return schema ? { ...asset, schema } : asset
 }
@@ -2385,6 +2585,7 @@ export function sanitizePintaAsset(raw: unknown): PintaAsset | null {
           ...animation,
           frames: animation.frames.map((cels) => alignCels(cels, layers.length, frame)),
         })),
+        ...pixelVersionsField(record, 'pixel-sprite'),
         ...sanitizePixelWork(record),
       }
     }
@@ -2407,6 +2608,7 @@ export function sanitizePintaAsset(raw: unknown): PintaAsset | null {
         ...(extraColors ? { extraColors } : {}),
         layers,
         cels: alignCels(cels, layers.length, dims),
+        ...pixelVersionsField(record, 'pixel-background'),
         ...sanitizePixelWork(record),
       }
     }

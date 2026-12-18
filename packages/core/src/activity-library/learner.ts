@@ -175,6 +175,9 @@ export const ActivityAssessmentReviewSchema = z
         answerText: z.string().trim().min(1).max(160).optional(),
         explanation: z.string().trim().min(1).max(4_000),
         skillKey: z.string().trim().min(1).max(120).nullable(),
+        /** A questão explicada (justificativa): um jeito de resolver e a rubrica do adulto. */
+        sampleResponse: z.string().trim().min(1).max(4_000).optional(),
+        rubric: z.array(z.string().trim().min(1).max(1_600)).min(1).max(6).readonly().optional(),
       })
       .readonly(),
   )
@@ -219,6 +222,19 @@ export function toActivityAssessmentReview(
           },
         ]
       }
+      if (interaction.kind === 'justification')
+        return [
+          {
+            stepId: item.id,
+            answerId: null,
+            explanation: interaction.solution.explanation,
+            skillKey,
+            ...(interaction.solution.sampleResponse
+              ? { sampleResponse: interaction.solution.sampleResponse }
+              : {}),
+            rubric: interaction.solution.rubric,
+          },
+        ]
       return []
     }),
   )

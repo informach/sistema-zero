@@ -1,0 +1,1704 @@
+{
+  "schemaVersion": 1,
+  "kind": "library",
+  "sourceNamespace": "sistemazero.matematica.olimpica.avaliacoes",
+  "key": "avaliacao-obmep-1-fase-1",
+  "contentVersion": 2,
+  "library": {
+    "slug": "avaliacao-obmep-1-fase-1",
+    "title": "Avaliação reservada · OBMEP 1 · 1ª fase",
+    "description": "Simulado autoral no formato da prova OBMEP 1 · 1ª fase: 20 questões com figura, em 4 trechos com pausa, plano da prova e leitura pelo Zappy. Não é prova oficial nem tem nota de corte.",
+    "curriculumFramework": null
+  },
+  "activities": [
+    {
+      "sourceNamespace": "sistemazero.matematica.olimpica",
+      "key": "exam.mo.obmep-1-fase-1",
+      "contentVersion": 2,
+      "content": {
+        "title": "Simulado · OBMEP 1 · 1ª fase",
+        "description": "Simulado autoral no formato da prova OBMEP 1 · 1ª fase: 20 questões com figura, em 4 trechos com pausa, plano da prova e leitura pelo Zappy. Não é prova oficial nem tem nota de corte.",
+        "objectives": [
+          {
+            "key": "objetivo",
+            "observableResult": "Registrar as respostas do simulado e revisar as relações matemáticas depois do encerramento.",
+            "criterionKeys": [
+              "questao-01",
+              "questao-02",
+              "questao-03",
+              "questao-04",
+              "questao-05",
+              "questao-06",
+              "questao-07",
+              "questao-08",
+              "questao-09",
+              "questao-10",
+              "questao-11",
+              "questao-12",
+              "questao-13",
+              "questao-14",
+              "questao-15",
+              "questao-16",
+              "questao-17",
+              "questao-18",
+              "questao-19",
+              "questao-20"
+            ]
+          }
+        ],
+        "criteria": [
+          {
+            "key": "questao-01",
+            "statement": "Questão 1: Comparar frações de um mesmo inteiro.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "questao-02",
+            "statement": "Questão 2: Desconto em porcentagem.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "questao-03",
+            "statement": "Questão 3: Números negativos no termômetro.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "questao-04",
+            "statement": "Questão 4: Coordenadas no plano.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "questao-05",
+            "statement": "Questão 5: Padrão que cresce.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "questao-06",
+            "statement": "Questão 6: Escala de um mapa.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "questao-07",
+            "statement": "Questão 7: Ciclos do calendário.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "questao-08",
+            "statement": "Questão 8: Ângulos do triângulo.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "questao-09",
+            "statement": "Questão 9: Média e o valor que falta.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "questao-10",
+            "statement": "Questão 10: Área de um triângulo na malha.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "questao-11",
+            "statement": "Questão 11: Trocar para comparar.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "questao-12",
+            "statement": "Questão 12: Contar com uma restrição.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "questao-13",
+            "statement": "Questão 13: Chance como fração.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "questao-14",
+            "statement": "Questão 14: Garantir no pior caso.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "questao-15",
+            "statement": "Questão 15: O que não muda.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "questao-16",
+            "statement": "Questão 16: Restos que se repetem.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "questao-17",
+            "statement": "Questão 17: Testar cada caso.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "questao-18",
+            "statement": "Questão 18: Montagem a partir de duas vistas.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "questao-19",
+            "statement": "Questão 19: Contar organizando.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "questao-20",
+            "statement": "Questão 20: Procurar o maior.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          }
+        ],
+        "skillsPracticed": ["planejar", "testar"],
+        "curricularReferences": [],
+        "startingInstructions": "São 20 questões, em 4 trechos com uma pausa entre eles. O Zappy lê cada questão e a figura. Depois de responder, diga se conferiu ou se vai verificar depois. Dá para pular e voltar antes de entregar. A correção aparece depois de entregar. O relógio fica escondido, a não ser que você queira ver: a prova de verdade tem 150 minutos.",
+        "playtestProcedure": [],
+        "homeGuide": null,
+        "professionalGuide": null,
+        "homeGuidance": [
+          "Leia sem enfatizar a resposta. Peça que a pessoa mostre sua estratégia.",
+          "Depois da correção, proponha outro caso e registre o apoio utilizado."
+        ],
+        "professionalGuidance": [
+          "Conferir a relação matemática e as condições do enunciado.",
+          "Usar a rubrica para justificativas; quantidade de texto não determina correção.",
+          "Cada questão objetiva vale um ponto.",
+          "A conclusão registra a entrega, não uma nota de aprovação. A pontuação ponderada Canguru deve ser calculada pela regra acima após encerrar; o player nativo não soma esses pesos automaticamente."
+        ],
+        "variants": [
+          {
+            "key": "prova",
+            "title": "OBMEP 1 · 1ª fase",
+            "modality": "interactive",
+            "interactionPolicy": {
+              "mode": "assessment"
+            },
+            "audience": "home",
+            "devices": ["desktop", "tablet", "phone"],
+            "format": "solve",
+            "authorialContribution": "Construir uma solução, registrar o raciocínio e conferir as condições.",
+            "requiredChanges": [],
+            "baseline": null,
+            "solution": null,
+            "estimatedMinutes": 150,
+            "prerequisites": [],
+            "supports": [
+              "Exemplos numéricos antes da generalização. Diagrama, tabela e expressão conectados explicitamente. Planejar em etapas."
+            ],
+            "alternatives": [
+              "Responder por desenho ou fala com registro fiel por quem acompanha.",
+              "Usar botões e teclado quando o gesto motor não é o objetivo."
+            ],
+            "steps": [
+              {
+                "key": "questao-01",
+                "title": "Questão 1",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Ana comeu ⅔ de uma barra de 12 quadradinhos. Beto comeu ¾ de outra barra igual. Quantos quadradinhos Beto comeu a mais que Ana?",
+                    "hints": [],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "a",
+                          "label": "8"
+                        },
+                        {
+                          "id": "b",
+                          "label": "9"
+                        },
+                        {
+                          "id": "c",
+                          "label": "1"
+                        },
+                        {
+                          "id": "d",
+                          "label": "17"
+                        },
+                        {
+                          "id": "e",
+                          "label": "3"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar esta questão em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "c",
+                      "feedbackByChoiceId": {
+                        "blank": "Ficou em branco.",
+                        "a": "8 são os quadradinhos da Ana.",
+                        "b": "9 são os quadradinhos do Beto. A pergunta é quantos a mais.",
+                        "d": "Somou os dois. A pergunta é a diferença.",
+                        "e": "3 é o que sobrou da barra do Beto."
+                      },
+                      "explanation": "Um terço de 12 é 4, então ⅔ são 8. Um quarto de 12 é 3, então ¾ são 9. Beto comeu 9 − 8 = 1 a mais.\n\nEm símbolos: ¾ − ⅔ = 9/12 − 8/12 = 1/12 da barra: 1 quadradinho."
+                    },
+                    "figure": {
+                      "kind": "explorador",
+                      "title": "As duas barras de chocolate",
+                      "description": "Duas barras iguais de 12 quadradinhos. A de cima está dividida em 3 partes iguais, a de baixo em 4.",
+                      "desenho": "in-barras",
+                      "valores": {}
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "inventor-aula-02",
+                  "problemFamilyKey": "simulado-inventor:obmep-1-fase-1",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "exam.mo.obmep-1-fase-1.v2.1"
+                },
+                "criterionKeys": ["questao-01"],
+                "assets": []
+              },
+              {
+                "key": "questao-02",
+                "title": "Questão 2",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Uma camiseta custa 80 reais. Na promoção, ela tem 15% de desconto. Quanto custa a camiseta na promoção?",
+                    "hints": [],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "a",
+                          "label": "68"
+                        },
+                        {
+                          "id": "b",
+                          "label": "65"
+                        },
+                        {
+                          "id": "c",
+                          "label": "12"
+                        },
+                        {
+                          "id": "d",
+                          "label": "92"
+                        },
+                        {
+                          "id": "e",
+                          "label": "72"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar esta questão em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "a",
+                      "feedbackByChoiceId": {
+                        "blank": "Ficou em branco.",
+                        "b": "Tirou 15 reais. 15% de 80 não são 15 reais.",
+                        "c": "12 reais é o desconto. Falta tirar do preço.",
+                        "d": "Somou o desconto em vez de tirar.",
+                        "e": "Tirou só 10%. Faltam os outros 5%."
+                      },
+                      "explanation": "10% de 80 é 8. 5% é a metade disso: 4. O desconto é 8 + 4 = 12. Na promoção: 80 − 12 = 68 reais.\n\nEm símbolos: 80 × 0,85 = 68: pagar 85% do preço."
+                    },
+                    "figure": {
+                      "kind": "explorador",
+                      "title": "A etiqueta da promoção",
+                      "description": "Etiqueta: camiseta, 80 reais, com 15% de desconto.",
+                      "desenho": "in-etiqueta",
+                      "valores": {}
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "inventor-aula-03",
+                  "problemFamilyKey": "simulado-inventor:obmep-1-fase-1",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "exam.mo.obmep-1-fase-1.v2.2"
+                },
+                "criterionKeys": ["questao-02"],
+                "assets": []
+              },
+              {
+                "key": "questao-03",
+                "title": "Questão 3",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "De manhã o termômetro marcava −3 °C. À tarde a temperatura subiu 8 graus e, à noite, caiu 6 graus. Que temperatura marcava à noite?",
+                    "hints": [],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "a",
+                          "label": "5 °C"
+                        },
+                        {
+                          "id": "b",
+                          "label": "−5 °C"
+                        },
+                        {
+                          "id": "c",
+                          "label": "17 °C"
+                        },
+                        {
+                          "id": "d",
+                          "label": "−1 °C"
+                        },
+                        {
+                          "id": "e",
+                          "label": "2 °C"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar esta questão em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "d",
+                      "feedbackByChoiceId": {
+                        "blank": "Ficou em branco.",
+                        "a": "5 °C é a temperatura da tarde. Falta a queda de 6.",
+                        "b": "Subir 8 é ir para cima no termômetro, não para baixo.",
+                        "c": "Somou 3, 8 e 6. Os sentidos são diferentes.",
+                        "e": "Fez 8 − 6 e esqueceu o ponto de partida, −3."
+                      },
+                      "explanation": "Ande no termômetro: de −3, subir 8 passa pelo zero e chega a 5. Cair 6 a partir de 5 passa do zero de novo: −1 °C.\n\nEm símbolos: −3 + 8 − 6 = −1"
+                    },
+                    "figure": {
+                      "kind": "explorador",
+                      "title": "O termômetro do dia",
+                      "description": "Termômetro de −10 a 10 graus, marcando −3 de manhã.",
+                      "desenho": "in-termometro",
+                      "valores": {}
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "inventor-aula-21",
+                  "problemFamilyKey": "simulado-inventor:obmep-1-fase-1",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "exam.mo.obmep-1-fase-1.v2.3"
+                },
+                "criterionKeys": ["questao-03"],
+                "assets": []
+              },
+              {
+                "key": "questao-04",
+                "title": "Questão 4",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Três cantos de um retângulo estão em A = (1, 1), B = (6, 1) e C = (6, 4). Onde fica o quarto canto, D?",
+                    "hints": [],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "a",
+                          "label": "(4, 1)"
+                        },
+                        {
+                          "id": "b",
+                          "label": "(1, 4)"
+                        },
+                        {
+                          "id": "c",
+                          "label": "(6, 6)"
+                        },
+                        {
+                          "id": "d",
+                          "label": "(4, 6)"
+                        },
+                        {
+                          "id": "e",
+                          "label": "(1, 6)"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar esta questão em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "b",
+                      "feedbackByChoiceId": {
+                        "blank": "Ficou em branco.",
+                        "a": "Trocou a ordem: primeiro vem a posição na horizontal.",
+                        "c": "Esse ponto não fecha um retângulo com A, B e C.",
+                        "d": "Trocou x e y do ponto C. D fica acima de A.",
+                        "e": "Usou o 6 de B e C. D fica na linha de C."
+                      },
+                      "explanation": "D fica acima de A, na mesma vertical: o primeiro número é 1, como o de A. E fica na mesma altura de C: o segundo número é 4, como o de C. D = (1, 4)."
+                    },
+                    "figure": {
+                      "kind": "explorador",
+                      "title": "Três cantos do retângulo",
+                      "description": "Malha com os pontos A em (1, 1), B em (6, 1) e C em (6, 4).",
+                      "desenho": "in-plano-pontos",
+                      "valores": {}
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "inventor-aula-10",
+                  "problemFamilyKey": "simulado-inventor:obmep-1-fase-1",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "exam.mo.obmep-1-fase-1.v2.4"
+                },
+                "criterionKeys": ["questao-04"],
+                "assets": []
+              },
+              {
+                "key": "questao-05",
+                "title": "Questão 5",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "A 1ª figura tem 3 bolinhas, a 2ª tem 5 e a 3ª tem 7. Seguindo o padrão, qual figura terá 41 bolinhas?",
+                    "hints": [],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "a",
+                          "label": "a 21ª"
+                        },
+                        {
+                          "id": "b",
+                          "label": "a 19ª"
+                        },
+                        {
+                          "id": "c",
+                          "label": "a 40ª"
+                        },
+                        {
+                          "id": "d",
+                          "label": "a 14ª"
+                        },
+                        {
+                          "id": "e",
+                          "label": "a 20ª"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar esta questão em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "e",
+                      "feedbackByChoiceId": {
+                        "blank": "Ficou em branco.",
+                        "a": "A 21ª tem 43 bolinhas. Confira com a tabela.",
+                        "b": "A 19ª tem 39. Falta um passo.",
+                        "c": "Tirou 1 de 41 e parou. Falta dividir por 2: cada figura ganha 2.",
+                        "d": "Dividiu 41 por 3, as bolinhas da 1ª figura."
+                      },
+                      "explanation": "Monte a tabela: figura 1 → 3, 2 → 5, 3 → 7. As bolinhas são o dobro do número da figura, mais 1. 41 − 1 = 40, e 40 é o dobro de 20.\n\nEm símbolos: figura n: 2 × n + 1 bolinhas. 2 × 20 + 1 = 41."
+                    },
+                    "figure": {
+                      "kind": "explorador",
+                      "title": "As figuras de bolinhas",
+                      "description": "Três figuras de bolinhas em forma de L, com 3, 5 e 7 bolinhas.",
+                      "desenho": "in-padrao-l",
+                      "valores": {}
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "inventor-aula-09",
+                  "problemFamilyKey": "simulado-inventor:obmep-1-fase-1",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "exam.mo.obmep-1-fase-1.v2.5"
+                },
+                "criterionKeys": ["questao-05"],
+                "assets": []
+              },
+              {
+                "key": "questao-06",
+                "title": "Questão 6",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Num mapa, 2 cm valem 5 km. A trilha mede 7 cm no mapa. Quantos quilômetros a trilha tem de verdade?",
+                    "hints": [],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "a",
+                          "label": "35"
+                        },
+                        {
+                          "id": "b",
+                          "label": "17,5"
+                        },
+                        {
+                          "id": "c",
+                          "label": "14"
+                        },
+                        {
+                          "id": "d",
+                          "label": "12"
+                        },
+                        {
+                          "id": "e",
+                          "label": "15"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar esta questão em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "b",
+                      "feedbackByChoiceId": {
+                        "blank": "Ficou em branco.",
+                        "a": "Usou 1 cm = 5 km. Na escala, são 2 cm para 5 km.",
+                        "c": "Multiplicou 7 por 2.",
+                        "d": "Somou 7 e 5.",
+                        "e": "6 cm dão 15 km. Falta 1 cm, que vale 2,5 km."
+                      },
+                      "explanation": "1 cm vale metade de 5 km: 2,5 km. 7 cm valem 7 × 2,5 = 17,5 km. Conferindo: 6 cm são 15 km, e mais 1 cm dá 17,5.\n\nEm símbolos: 7 ÷ 2 × 5 = 17,5"
+                    },
+                    "figure": {
+                      "kind": "explorador",
+                      "title": "A trilha no mapa",
+                      "description": "Mapa com uma trilha de 7 centímetros e a escala: 2 centímetros valem 5 quilômetros.",
+                      "desenho": "in-mapa-escala",
+                      "valores": {}
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "inventor-aula-04",
+                  "problemFamilyKey": "simulado-inventor:obmep-1-fase-1",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "exam.mo.obmep-1-fase-1.v2.6"
+                },
+                "criterionKeys": ["questao-06"],
+                "assets": []
+              },
+              {
+                "key": "questao-07",
+                "title": "Questão 7",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Hoje é segunda-feira. Que dia da semana será daqui a 100 dias?",
+                    "hints": [],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "a",
+                          "label": "segunda-feira"
+                        },
+                        {
+                          "id": "b",
+                          "label": "terça-feira"
+                        },
+                        {
+                          "id": "c",
+                          "label": "quinta-feira"
+                        },
+                        {
+                          "id": "d",
+                          "label": "sábado"
+                        },
+                        {
+                          "id": "e",
+                          "label": "quarta-feira"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar esta questão em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "e",
+                      "feedbackByChoiceId": {
+                        "blank": "Ficou em branco.",
+                        "a": "100 não é múltiplo de 7: sobram 2 dias.",
+                        "b": "Andou só 1 dia depois das semanas inteiras. O resto é 2.",
+                        "c": "Andou 3 dias. O resto de 100 por 7 é 2.",
+                        "d": "Contou os 2 dias para trás."
+                      },
+                      "explanation": "A cada 7 dias volta a ser segunda. 98 = 14 × 7, então daqui a 98 dias é segunda. Mais 2 dias: quarta-feira.\n\nEm símbolos: 100 = 14 × 7 + 2"
+                    },
+                    "figure": {
+                      "kind": "explorador",
+                      "title": "A roda da semana",
+                      "description": "Os 7 dias da semana numa roda, com segunda-feira marcada como hoje.",
+                      "desenho": "in-semana",
+                      "valores": {}
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "inventor-aula-31",
+                  "problemFamilyKey": "simulado-inventor:obmep-1-fase-1",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "exam.mo.obmep-1-fase-1.v2.7"
+                },
+                "criterionKeys": ["questao-07"],
+                "assets": []
+              },
+              {
+                "key": "questao-08",
+                "title": "Questão 8",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Num triângulo, um ângulo é reto e outro mede o dobro do terceiro. Quanto mede o maior dos dois ângulos que não são retos?",
+                    "hints": [],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "a",
+                          "label": "60°"
+                        },
+                        {
+                          "id": "b",
+                          "label": "30°"
+                        },
+                        {
+                          "id": "c",
+                          "label": "45°"
+                        },
+                        {
+                          "id": "d",
+                          "label": "90°"
+                        },
+                        {
+                          "id": "e",
+                          "label": "120°"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar esta questão em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "a",
+                      "feedbackByChoiceId": {
+                        "blank": "Ficou em branco.",
+                        "b": "30° é o menor dos dois.",
+                        "c": "45° e 45° são iguais. Um tem que ser o dobro do outro.",
+                        "d": "O reto já tem 90°. Os outros dois somam 90°.",
+                        "e": "Usou 180° para os dois. O ângulo reto já ocupa 90°."
+                      },
+                      "explanation": "Os três ângulos somam 180°. Tirando o reto, sobram 90° para dividir em 3 partes iguais: uma para o menor e duas para o maior. Cada parte tem 30°; o maior tem 60°.\n\nEm símbolos: a + 2a = 90 → a = 30, 2a = 60"
+                    },
+                    "figure": {
+                      "kind": "explorador",
+                      "title": "O triângulo com um ângulo reto",
+                      "description": "Triângulo com um ângulo reto. Um dos outros ângulos é o dobro do terceiro.",
+                      "desenho": "in-triangulo-reto",
+                      "valores": {}
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "inventor-aula-11",
+                  "problemFamilyKey": "simulado-inventor:obmep-1-fase-1",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "exam.mo.obmep-1-fase-1.v2.8"
+                },
+                "criterionKeys": ["questao-08"],
+                "assets": []
+              },
+              {
+                "key": "questao-09",
+                "title": "Questão 9",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Lia tirou 6, 8, 7 e 9 nas quatro primeiras provas. Que nota ela precisa na 5ª prova para a média das cinco ser 8?",
+                    "hints": [],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "a",
+                          "label": "8"
+                        },
+                        {
+                          "id": "b",
+                          "label": "7,5"
+                        },
+                        {
+                          "id": "c",
+                          "label": "9"
+                        },
+                        {
+                          "id": "d",
+                          "label": "10"
+                        },
+                        {
+                          "id": "e",
+                          "label": "40"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar esta questão em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "d",
+                      "feedbackByChoiceId": {
+                        "blank": "Ficou em branco.",
+                        "a": "Tirar 8 deixa a média abaixo de 8: as quatro primeiras somam 30.",
+                        "b": "7,5 é a média das quatro primeiras.",
+                        "c": "Com 9, a soma é 39 e a média fica 7,8.",
+                        "e": "40 é o total das cinco notas, não a 5ª."
+                      },
+                      "explanation": "Para a média de 5 notas ser 8, a soma tem que ser 5 × 8 = 40. As quatro primeiras somam 30. Falta 40 − 30 = 10."
+                    },
+                    "figure": {
+                      "kind": "explorador",
+                      "title": "As notas de Lia",
+                      "description": "Gráfico de colunas com as notas 6, 8, 7 e 9, a quinta nota em branco e uma linha na média 8.",
+                      "desenho": "in-notas",
+                      "valores": {}
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "inventor-aula-20",
+                  "problemFamilyKey": "simulado-inventor:obmep-1-fase-1",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "exam.mo.obmep-1-fase-1.v2.9"
+                },
+                "criterionKeys": ["questao-09"],
+                "assets": []
+              },
+              {
+                "key": "questao-10",
+                "title": "Questão 10",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Na malha, cada quadradinho tem 1 cm². Qual é a área do triângulo azul?",
+                    "hints": [],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "a",
+                          "label": "24 cm²"
+                        },
+                        {
+                          "id": "b",
+                          "label": "8 cm²"
+                        },
+                        {
+                          "id": "c",
+                          "label": "12 cm²"
+                        },
+                        {
+                          "id": "d",
+                          "label": "16 cm²"
+                        },
+                        {
+                          "id": "e",
+                          "label": "10 cm²"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar esta questão em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "c",
+                      "feedbackByChoiceId": {
+                        "blank": "Ficou em branco.",
+                        "a": "24 é o retângulo 6 por 4 inteiro. O triângulo ocupa a metade.",
+                        "b": "8 são só os quadradinhos inteiros. Os pedaços também contam.",
+                        "d": "Contou como inteiro cada quadradinho que o triângulo toca.",
+                        "e": "Somou a base e a altura: 6 + 4. A área multiplica."
+                      },
+                      "explanation": "Cerque o triângulo com o retângulo 6 por 4: 24 cm². Corte pela altura: cada pedaço do triângulo é metade de um retângulo menor. O triângulo é metade de 24: 12 cm².\n\nEm símbolos: base × altura ÷ 2 = 6 × 4 ÷ 2 = 12"
+                    },
+                    "figure": {
+                      "kind": "explorador",
+                      "title": "O triângulo na malha",
+                      "description": "Malha de quadradinhos de 1 centímetro quadrado. O triângulo tem base de 6 quadradinhos e altura de 4, com o topo a 2 quadradinhos da ponta esquerda.",
+                      "desenho": "in-triangulo-malha",
+                      "valores": {}
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "inventor-aula-12",
+                  "problemFamilyKey": "simulado-inventor:obmep-1-fase-1",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "exam.mo.obmep-1-fase-1.v2.10"
+                },
+                "criterionKeys": ["questao-10"],
+                "assets": []
+              },
+              {
+                "key": "questao-11",
+                "title": "Questão 11",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Duas maçãs pesam o mesmo que três laranjas. Uma maçã e uma laranja juntas pesam 250 g. Quanto pesa uma maçã?",
+                    "hints": [],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "a",
+                          "label": "100 g"
+                        },
+                        {
+                          "id": "b",
+                          "label": "125 g"
+                        },
+                        {
+                          "id": "c",
+                          "label": "250 g"
+                        },
+                        {
+                          "id": "d",
+                          "label": "150 g"
+                        },
+                        {
+                          "id": "e",
+                          "label": "200 g"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar esta questão em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "d",
+                      "feedbackByChoiceId": {
+                        "blank": "Ficou em branco.",
+                        "a": "100 g é o peso da laranja.",
+                        "b": "Dividiu 250 ao meio, mas maçã e laranja não pesam o mesmo.",
+                        "c": "250 g são a maçã e a laranja juntas.",
+                        "e": "Com 200 g, a laranja teria 50 g, e duas maçãs não pesariam três laranjas."
+                      },
+                      "explanation": "Dobre a balança 2: duas maçãs e duas laranjas pesam 500 g. Troque as duas maçãs por três laranjas: cinco laranjas pesam 500 g. Cada laranja tem 100 g, e a maçã, 250 − 100 = 150 g."
+                    },
+                    "figure": {
+                      "kind": "explorador",
+                      "title": "As duas balanças",
+                      "description": "Balança 1: duas maçãs equilibram três laranjas. Balança 2: uma maçã e uma laranja equilibram 250 gramas.",
+                      "desenho": "in-balancas",
+                      "valores": {}
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "inventor-aula-08",
+                  "problemFamilyKey": "simulado-inventor:obmep-1-fase-1",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "exam.mo.obmep-1-fase-1.v2.11"
+                },
+                "criterionKeys": ["questao-11"],
+                "assets": []
+              },
+              {
+                "key": "questao-12",
+                "title": "Questão 12",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Há 2 pães, 3 recheios e 4 sucos. Um lanche leva um de cada, mas pão integral não combina com atum. Quantos lanches diferentes dá para montar?",
+                    "hints": [],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "a",
+                          "label": "24"
+                        },
+                        {
+                          "id": "b",
+                          "label": "20"
+                        },
+                        {
+                          "id": "c",
+                          "label": "9"
+                        },
+                        {
+                          "id": "d",
+                          "label": "23"
+                        },
+                        {
+                          "id": "e",
+                          "label": "18"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar esta questão em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "b",
+                      "feedbackByChoiceId": {
+                        "blank": "Ficou em branco.",
+                        "a": "24 conta também os lanches de pão integral com atum.",
+                        "c": "Somou 2 + 3 + 4. Cada pão combina com cada recheio e cada suco.",
+                        "d": "Tirou só 1 lanche. Integral com atum vai com 4 sucos.",
+                        "e": "Tirou 6 lanches. São 4: um para cada suco."
+                      },
+                      "explanation": "Sem a regra: 2 pães × 3 recheios × 4 sucos = 24 lanches. Os proibidos são integral com atum, com qualquer um dos 4 sucos: 4 lanches. Sobram 24 − 4 = 20."
+                    },
+                    "figure": {
+                      "kind": "explorador",
+                      "title": "As escolhas do lanche",
+                      "description": "Pães francês e integral; recheios queijo, frango e atum; sucos uva, laranja, caju e manga. Integral e atum estão riscados juntos.",
+                      "desenho": "in-lanche",
+                      "valores": {}
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "inventor-aula-14",
+                  "problemFamilyKey": "simulado-inventor:obmep-1-fase-1",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "exam.mo.obmep-1-fase-1.v2.12"
+                },
+                "criterionKeys": ["questao-12"],
+                "assets": []
+              },
+              {
+                "key": "questao-13",
+                "title": "Questão 13",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Numa urna há 3 bolas azuis e 5 vermelhas. Quantas bolas azuis é preciso acrescentar para a chance de sair azul ficar igual à de sair vermelha?",
+                    "hints": [],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "a",
+                          "label": "2"
+                        },
+                        {
+                          "id": "b",
+                          "label": "5"
+                        },
+                        {
+                          "id": "c",
+                          "label": "1"
+                        },
+                        {
+                          "id": "d",
+                          "label": "8"
+                        },
+                        {
+                          "id": "e",
+                          "label": "4"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar esta questão em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "a",
+                      "feedbackByChoiceId": {
+                        "blank": "Ficou em branco.",
+                        "b": "Com 5 a mais, seriam 8 azuis e 5 vermelhas.",
+                        "c": "Com 1 a mais, seriam 4 azuis e 5 vermelhas.",
+                        "d": "8 é o total de bolas de agora.",
+                        "e": "Com 4 a mais, seriam 7 azuis e 5 vermelhas."
+                      },
+                      "explanation": "A chance fica igual quando há tantas azuis quanto vermelhas. Hoje são 3 azuis e 5 vermelhas: faltam 2 azuis. Com 5 e 5, a chance de cada cor é ½."
+                    },
+                    "figure": {
+                      "kind": "explorador",
+                      "title": "A urna de bolas",
+                      "description": "Urna com 3 bolas azuis e 5 vermelhas.",
+                      "desenho": "in-urna",
+                      "valores": {}
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "inventor-aula-16",
+                  "problemFamilyKey": "simulado-inventor:obmep-1-fase-1",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "exam.mo.obmep-1-fase-1.v2.13"
+                },
+                "criterionKeys": ["questao-13"],
+                "assets": []
+              },
+              {
+                "key": "questao-14",
+                "title": "Questão 14",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Quantos alunos, no mínimo, garantem que pelo menos 3 deles nasceram no mesmo dia da semana?",
+                    "hints": [],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "a",
+                          "label": "14"
+                        },
+                        {
+                          "id": "b",
+                          "label": "21"
+                        },
+                        {
+                          "id": "c",
+                          "label": "8"
+                        },
+                        {
+                          "id": "d",
+                          "label": "3"
+                        },
+                        {
+                          "id": "e",
+                          "label": "15"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar esta questão em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "e",
+                      "feedbackByChoiceId": {
+                        "blank": "Ficou em branco.",
+                        "a": "Com 14, pode haver 2 em cada dia e nenhum dia com 3.",
+                        "b": "21 garante, mas dá com menos.",
+                        "c": "8 garante só 2 no mesmo dia.",
+                        "d": "Com 3, podem ser 3 dias diferentes."
+                      },
+                      "explanation": "No pior caso, os dias enchem por igual: 2 alunos em cada um dos 7 dias são 14, sem 3 no mesmo dia. O 15º aluno cai num dia que já tem 2.\n\nEm símbolos: 2 × 7 + 1 = 15"
+                    },
+                    "figure": {
+                      "kind": "explorador",
+                      "title": "Os dias da semana",
+                      "description": "Sete caixas, uma para cada dia da semana, ainda vazias.",
+                      "desenho": "in-dias-caixas",
+                      "valores": {}
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "inventor-aula-15",
+                  "problemFamilyKey": "simulado-inventor:obmep-1-fase-1",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "exam.mo.obmep-1-fase-1.v2.14"
+                },
+                "criterionKeys": ["questao-14"],
+                "assets": []
+              },
+              {
+                "key": "questao-15",
+                "title": "Questão 15",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Há 25 cartas, todas com a face para cima. Em cada jogada, você vira exatamente 2 cartas, quaisquer. Depois de várias jogadas, quantas podem estar com a face para cima?",
+                    "hints": [],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "a",
+                          "label": "0"
+                        },
+                        {
+                          "id": "b",
+                          "label": "10"
+                        },
+                        {
+                          "id": "c",
+                          "label": "13"
+                        },
+                        {
+                          "id": "d",
+                          "label": "24"
+                        },
+                        {
+                          "id": "e",
+                          "label": "12"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar esta questão em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "c",
+                      "feedbackByChoiceId": {
+                        "blank": "Ficou em branco.",
+                        "a": "Zero é par. A quantidade para cima muda de 2 em 2 ou fica igual: começa em 25, ímpar, e continua ímpar.",
+                        "b": "10 é par. De 25, tirando ou pondo 2 por vez, só se chega a números ímpares.",
+                        "d": "De 25, virar 2 para baixo dá 23. Não dá para chegar a 24.",
+                        "e": "12 é par. Confira o que acontece com a quantidade em cada jogada."
+                      },
+                      "explanation": "Em cada jogada, as cartas para cima aumentam 2, diminuem 2 ou ficam iguais (uma sobe e outra desce). Começando em 25, a quantidade é sempre ímpar. Das alternativas, só 13 é ímpar."
+                    },
+                    "figure": {
+                      "kind": "explorador",
+                      "title": "As cartas na mesa",
+                      "description": "Fileira de cartas com a face para cima e algumas viradas; em cada jogada viram-se 2.",
+                      "desenho": "in-cartas",
+                      "valores": {}
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "inventor-aula-06",
+                  "problemFamilyKey": "simulado-inventor:obmep-1-fase-1",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "exam.mo.obmep-1-fase-1.v2.15"
+                },
+                "criterionKeys": ["questao-15"],
+                "assets": []
+              },
+              {
+                "key": "questao-16",
+                "title": "Questão 16",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Quantos números de 1 a 100 deixam resto 2 quando divididos por 7?",
+                    "hints": [],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "a",
+                          "label": "15"
+                        },
+                        {
+                          "id": "b",
+                          "label": "14"
+                        },
+                        {
+                          "id": "c",
+                          "label": "16"
+                        },
+                        {
+                          "id": "d",
+                          "label": "7"
+                        },
+                        {
+                          "id": "e",
+                          "label": "13"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar esta questão em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "a",
+                      "feedbackByChoiceId": {
+                        "blank": "Ficou em branco.",
+                        "b": "Esqueceu o primeiro, o próprio 2, ou o último, o 100.",
+                        "c": "Contou um a mais: depois do 100 viria o 107.",
+                        "d": "Confundiu o divisor com a quantidade.",
+                        "e": "Faltaram o 2 e o 100."
+                      },
+                      "explanation": "São 2, 9, 16, … de 7 em 7. O último até 100 é o próprio 100, porque 98 é múltiplo de 7. Do 2 ao 100 são 98 ÷ 7 = 14 saltos, e com o 2 são 15 números.\n\nEm símbolos: 7 × k + 2, com k de 0 a 14: 15 números"
+                    },
+                    "figure": {
+                      "kind": "explorador",
+                      "title": "De 7 em 7",
+                      "description": "Os números 2, 9, 16, 23 e 30, de 7 em 7, e depois reticências.",
+                      "desenho": "in-restos",
+                      "valores": {}
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "inventor-aula-05",
+                  "problemFamilyKey": "simulado-inventor:obmep-1-fase-1",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "exam.mo.obmep-1-fase-1.v2.16"
+                },
+                "criterionKeys": ["questao-16"],
+                "assets": []
+              },
+              {
+                "key": "questao-17",
+                "title": "Questão 17",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Sobre quem quebrou o vaso, Ana diz: “Foi a Bia”. Bia diz: “Foi o Caio”. Caio diz: “Não fui eu”. Só uma fala é mentira. Quem quebrou?",
+                    "hints": [],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "a",
+                          "label": "Ana"
+                        },
+                        {
+                          "id": "b",
+                          "label": "Caio"
+                        },
+                        {
+                          "id": "c",
+                          "label": "Bia"
+                        },
+                        {
+                          "id": "d",
+                          "label": "Ana ou Caio"
+                        },
+                        {
+                          "id": "e",
+                          "label": "Não dá para saber"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar esta questão em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "c",
+                      "feedbackByChoiceId": {
+                        "blank": "Ficou em branco.",
+                        "a": "Se foi a Ana, as falas de Ana e de Bia seriam mentira: duas.",
+                        "b": "Se foi o Caio, as falas de Ana e de Caio seriam mentira: duas.",
+                        "d": "Nos dois casos sobram duas mentiras. Teste cada um.",
+                        "e": "Dá: teste cada suspeito e conte as mentiras. Só um caso deixa uma."
+                      },
+                      "explanation": "Teste os três. Se foi a Ana: Ana mente, Bia mente, Caio diz a verdade (duas mentiras). Se foi a Bia: só a Bia mente. Se foi o Caio: Ana e Caio mentem. Foi a Bia."
+                    },
+                    "figure": {
+                      "kind": "explorador",
+                      "title": "O que cada um disse",
+                      "description": "Ana diz: foi a Bia. Bia diz: foi o Caio. Caio diz: não fui eu.",
+                      "desenho": "in-falas",
+                      "valores": {}
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "inventor-aula-17",
+                  "problemFamilyKey": "simulado-inventor:obmep-1-fase-1",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "exam.mo.obmep-1-fase-1.v2.17"
+                },
+                "criterionKeys": ["questao-17"],
+                "assets": []
+              },
+              {
+                "key": "questao-18",
+                "title": "Questão 18",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "A figura mostra a vista de frente e a vista de cima de uma montagem de cubos iguais. No máximo, quantos cubos a montagem pode ter?",
+                    "hints": [],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "a",
+                          "label": "9"
+                        },
+                        {
+                          "id": "b",
+                          "label": "6"
+                        },
+                        {
+                          "id": "c",
+                          "label": "18"
+                        },
+                        {
+                          "id": "d",
+                          "label": "12"
+                        },
+                        {
+                          "id": "e",
+                          "label": "10"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar esta questão em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "d",
+                      "feedbackByChoiceId": {
+                        "blank": "Ficou em branco.",
+                        "a": "9 é o mínimo: o menor número que mostra as mesmas duas vistas.",
+                        "b": "6 são os quadrados da vista de frente.",
+                        "c": "Pôs 3 cubos em todas as casas. A vista de frente limita cada coluna.",
+                        "e": "Faltou completar uma coluna atrás."
+                      },
+                      "explanation": "A vista de cima diz que há 6 pilhas: 3 colunas e 2 fileiras. A vista de frente diz a altura máxima de cada coluna: 2, 1 e 3. Com as duas fileiras cheias: 2 × (2 + 1 + 3) = 12."
+                    },
+                    "figure": {
+                      "kind": "explorador",
+                      "title": "As duas vistas da montagem",
+                      "description": "Vista de frente: três colunas com 2, 1 e 3 cubos. Vista de cima: 3 colunas e 2 fileiras, todas ocupadas.",
+                      "desenho": "in-vistas",
+                      "valores": {}
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "inventor-aula-13",
+                  "problemFamilyKey": "simulado-inventor:obmep-1-fase-1",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "exam.mo.obmep-1-fase-1.v2.18"
+                },
+                "criterionKeys": ["questao-18"],
+                "assets": []
+              },
+              {
+                "key": "questao-19",
+                "title": "Questão 19",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Quantos números de três algarismos têm a soma dos algarismos igual a 5?",
+                    "hints": [],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "a",
+                          "label": "6"
+                        },
+                        {
+                          "id": "b",
+                          "label": "15"
+                        },
+                        {
+                          "id": "c",
+                          "label": "5"
+                        },
+                        {
+                          "id": "d",
+                          "label": "21"
+                        },
+                        {
+                          "id": "e",
+                          "label": "12"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar esta questão em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "b",
+                      "feedbackByChoiceId": {
+                        "blank": "Ficou em branco.",
+                        "a": "Contou só os números sem zero, como 113 e 122. O 104 e o 500 também valem.",
+                        "c": "Contou só um número para cada centena.",
+                        "d": "Contou números que começam com zero, que não têm três algarismos.",
+                        "e": "Faltou a centena 3: 302, 311 e 320."
+                      },
+                      "explanation": "Organize pela centena. Com 1 na centena, dezena e unidade somam 4: 5 jeitos (104, 113, 122, 131, 140). Com 2: 4 jeitos. Com 3: 3. Com 4: 2. Com 5: só o 500. Total: 5 + 4 + 3 + 2 + 1 = 15."
+                    },
+                    "figure": {
+                      "kind": "explorador",
+                      "title": "Os três algarismos",
+                      "description": "Três casas vazias para os algarismos, com a soma igual a 5.",
+                      "desenho": "in-algarismos",
+                      "valores": {}
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "inventor-aula-07",
+                  "problemFamilyKey": "simulado-inventor:obmep-1-fase-1",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "exam.mo.obmep-1-fase-1.v2.19"
+                },
+                "criterionKeys": ["questao-19"],
+                "assets": []
+              },
+              {
+                "key": "questao-20",
+                "title": "Questão 20",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Bia tem 24 metros de cerca para um canteiro retangular. Cada lado mede um número inteiro de metros. Qual é a maior área que o canteiro pode ter?",
+                    "hints": [],
+                    "kind": "choice",
+                    "config": {
+                      "choices": [
+                        {
+                          "id": "a",
+                          "label": "35 m²"
+                        },
+                        {
+                          "id": "b",
+                          "label": "32 m²"
+                        },
+                        {
+                          "id": "c",
+                          "label": "144 m²"
+                        },
+                        {
+                          "id": "d",
+                          "label": "24 m²"
+                        },
+                        {
+                          "id": "e",
+                          "label": "36 m²"
+                        },
+                        {
+                          "id": "blank",
+                          "label": "Deixar esta questão em branco"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "answerId": "e",
+                      "feedbackByChoiceId": {
+                        "blank": "Ficou em branco.",
+                        "a": "35 é a área de 5 por 7. Ainda dá para aumentar.",
+                        "b": "32 é a área de 4 por 8.",
+                        "c": "Multiplicou 12 por 12. Os lados somam 12, não medem 12.",
+                        "d": "24 é o comprimento da cerca, não a área."
+                      },
+                      "explanation": "Os quatro lados somam 24, então comprimento + largura = 12. Teste numa tabela: 1 × 11 = 11, 2 × 10 = 20, 3 × 9 = 27, 4 × 8 = 32, 5 × 7 = 35, 6 × 6 = 36. A maior é 36 m², com o quadrado 6 por 6 (o quadrado também é um retângulo)."
+                    },
+                    "figure": {
+                      "kind": "explorador",
+                      "title": "O canteiro cercado",
+                      "description": "Canteiro retangular cercado, com 24 metros de cerca.",
+                      "desenho": "in-cerca",
+                      "valores": {}
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "inventor-aula-32",
+                  "problemFamilyKey": "simulado-inventor:obmep-1-fase-1",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "exam.mo.obmep-1-fase-1.v2.20"
+                },
+                "criterionKeys": ["questao-20"],
+                "assets": []
+              }
+            ]
+          }
+        ],
+        "record": {
+          "levels": {
+            "from": 6,
+            "to": 7
+          },
+          "suggestedAges": {
+            "from": 11,
+            "to": 12
+          },
+          "primaryArea": "ma-fracoes-decimais",
+          "secondaryAreas": [],
+          "ageBand": "inventor",
+          "learningArea": "matematica",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "inventor",
+              "topic": "Fracoes",
+              "difficulty": {
+                "from": "basic",
+                "to": "advanced"
+              },
+              "status": "reviewed",
+              "rationale": "Simulado autoral com itens de demandas variadas; classificação editorial sem calibração com alunos.",
+              "objective": "Resolver e conferir a relação deste problema.",
+              "prerequisites": ["Retomar o conceito correspondente no curso."],
+              "supports": [
+                "Exemplos numéricos antes da generalização. Diagrama, tabela e expressão conectados explicitamente. Planejar em etapas."
+              ],
+              "rubricVersion": 1
+            }
+          ]
+        },
+        "learning": {
+          "sourceNamespace": "sistemazero.matematica.olimpica",
+          "sourceKey": "exam.mo.obmep-1-fase-1",
+          "sourceKind": "assessment-bank",
+          "skillKeys": [
+            "inventor-aula-02",
+            "inventor-aula-03",
+            "inventor-aula-04",
+            "inventor-aula-05",
+            "inventor-aula-06",
+            "inventor-aula-07",
+            "inventor-aula-08",
+            "inventor-aula-09",
+            "inventor-aula-10",
+            "inventor-aula-11",
+            "inventor-aula-12",
+            "inventor-aula-13",
+            "inventor-aula-14",
+            "inventor-aula-15",
+            "inventor-aula-16",
+            "inventor-aula-17",
+            "inventor-aula-20",
+            "inventor-aula-21",
+            "inventor-aula-31",
+            "inventor-aula-32"
+          ],
+          "prerequisiteKeys": [],
+          "trackKeys": [],
+          "stage": "assessment",
+          "gradeRange": {
+            "from": 6,
+            "to": 7
+          }
+        }
+      }
+    }
+  ]
+}

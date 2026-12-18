@@ -46,13 +46,14 @@ export const LESSON_MOLDA_FORMAT_VERSION = MOLDA_SCENE_FORMAT_VERSION
 
 /**
  * O mais novo que esta página LÊ no rascunho do Molda da aula: 3 = versões nomeadas (Construtor),
- * 4 = trabalho do Inventor, 5 = trabalho do Arquiteto (17/12/2026). É CÓPIA de
+ * 4 = trabalho do Inventor, 5 = trabalho do Arquiteto (17/12/2026), 6 = trabalho do Visionário
+ * (18/12/2026). É CÓPIA de
  * `MOLDA_MAX_READ_VERSION` (`@sistemazero/molda/assets`), literal para a fila dos rascunhos (que
  * também serve o Estúdio e o Pinta) não carregar o Molda; `tests/lesson-molda-draft-version.test.ts`
  * reprova quando os dois divergem. Antes era 2 nos dois sentidos, e um modelo do Construtor ou do
  * Inventor feito na aula não baixava de volta.
  */
-export const LESSON_MOLDA_MAX_READ_VERSION = 5
+export const LESSON_MOLDA_MAX_READ_VERSION = 6
 
 /**
  * A geração que o gravador de agora PODE escrever, pelos interruptores do rollout. Desde 18/12/2026

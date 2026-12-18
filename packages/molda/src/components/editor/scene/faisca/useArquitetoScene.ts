@@ -28,6 +28,7 @@ import type { MoldaSceneDocument } from '../../../../scene/document'
 import { patchScenePieceAppearance } from '../../../../scene/pieceAppearance'
 import { sceneLocalBounds, setSceneAuthoringPivot } from '../../../../scene/pivot'
 import type { EditorStore } from '../../../../state/editorStore'
+import type { SceneReferenceGuideState } from '../../../../viewport/SceneReferenceGuide'
 import type { SceneViewportPort } from '../../../../viewport/sceneViewportTypes'
 import type { useSceneWorkshop } from '../useSceneWorkshop'
 import {
@@ -114,8 +115,14 @@ export function useArquitetoScene({
   viewport,
   inv,
   pintaSketches,
+  guideOwner = false,
 }: {
   active: boolean
+  /**
+   * O Visionário (18/12/2026) usa este hook e desenha o guia do palco ele mesmo (`guia` + o pivô à
+   * vista e as cotas): com `true`, este hook não chama `setReferenceGuide`.
+   */
+  guideOwner?: boolean
   editor: EditorStore<MoldaSceneDocument>
   workshop: Workshop
   viewport: SceneViewportPort | null
@@ -229,9 +236,8 @@ export function useArquitetoScene({
         : previsao && prever
           ? prever.opcoes[previsao]
           : null
-  useEffect(() => {
-    if (!active) return
-    viewport?.setReferenceGuide?.({
+  const guia = useMemo<SceneReferenceGuideState>(
+    () => ({
       ...inv.guia,
       // A Guardiã ao lado: a régua de 2 blocos na casa livre ao lado do modelo (o robô do Inventor).
       robo: guardiaOn ? inventorRobo(inv.modelo.bounds, inv.half) : null,
@@ -248,8 +254,14 @@ export function useArquitetoScene({
             }
           : null,
       fantasma,
-    })
-  }, [active, viewport, inv.guia, inv.modelo, inv.half, guardiaOn, eixos, bounds, tarefa, fantasma])
+    }),
+    [inv.guia, inv.modelo, inv.half, guardiaOn, eixos, bounds, tarefa, fantasma],
+  )
+  // O Visionário (18/12/2026) desenha o guia ele mesmo (`guia` + o pivô e as cotas).
+  useEffect(() => {
+    if (!active || guideOwner) return
+    viewport?.setReferenceGuide?.(guia)
+  }, [active, guideOwner, viewport, guia])
 
   // O jeito de mexer da oficina segue o referencial (a alça, quando aparece).
   useEffect(() => {
@@ -595,6 +607,8 @@ export function useArquitetoScene({
   })
 
   return {
+    /** O guia do palco do Arquiteto (o Visionário soma o pivô e as cotas a ele). */
+    guia,
     tarefa,
     ref,
     eixos,

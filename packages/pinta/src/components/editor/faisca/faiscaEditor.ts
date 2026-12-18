@@ -14,7 +14,13 @@ import type { FaiscaForma } from './pecas'
  * As faixas com editor próprio. Compare a faixa EXATA, nunca o `creatorBandLayout`. O Inventor
  * (17/12/2026) monta a tela dele (`InventorEditor`), com o trilho próprio (`INVENTOR_TOOLS`).
  */
-export type FaixaDoEditor = 'faisca' | 'explorador' | 'construtor' | 'inventor' | 'arquiteto'
+export type FaixaDoEditor =
+  | 'faisca'
+  | 'explorador'
+  | 'construtor'
+  | 'inventor'
+  | 'arquiteto'
+  | 'visionario'
 
 export type FaiscaTool = 'lapis' | 'balde' | 'formas' | 'pecas' | 'mexer' | 'apagar'
 /** O trilho do Explorador: sem Peças, com a Linha, e o Mexer vira Escolher. */

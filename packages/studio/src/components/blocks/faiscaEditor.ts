@@ -85,6 +85,7 @@ export function attachFaiscaEditor(
   const detachTap = attachTapToAdd(workspace, {
     isRoot: isCenaHatType,
     isCommand: isCenaCommandType,
+    startEmptyProgram: () => (canStart(workspace) ? appendStarter(workspace) : null),
   })
   const detachSnap = attachSnapFeedback(workspace, { isMuted: options.isMuted ?? (() => false) })
   const detachGhost = attachCenaStarterGhost(workspace)
@@ -113,10 +114,13 @@ function toolboxOffers(workspace: Blockly.WorkspaceSvg, type: string): boolean {
 
 /** O fantasma aparece? Bancada vazia, editável e com o chapéu liberado na paleta. */
 export function starterGhostWanted(workspace: Blockly.WorkspaceSvg): boolean {
+  return canStart(workspace) && workspace.getTopBlocks(false).length === 0
+}
+
+function canStart(workspace: Blockly.WorkspaceSvg): boolean {
   return (
     !workspace.options.readOnly &&
     !!Blockly.Blocks[CENA_STARTER_HAT] &&
-    workspace.getTopBlocks(false).length === 0 &&
     toolboxOffers(workspace, CENA_STARTER_HAT)
   )
 }
@@ -127,21 +131,27 @@ export function starterGhostWanted(workspace: Blockly.WorkspaceSvg): boolean {
  */
 export function placeCenaStarterHat(workspace: Blockly.WorkspaceSvg): Blockly.BlockSvg | null {
   if (!starterGhostWanted(workspace)) return null
-  const escolhido = chosenOf(workspace)
-  Blockly.Events.setGroup(true)
+  const group = Blockly.Events.getGroup()
+  if (!group) Blockly.Events.setGroup(true)
   try {
-    const block = Blockly.serialization.blocks.append(
-      {
-        type: CENA_STARTER_HAT,
-        ...(isCenaName(escolhido) ? { fields: { QUEM: escolhido } } : {}),
-      },
-      workspace,
-    ) as Blockly.BlockSvg
+    const block = appendStarter(workspace)
     placeNewRoot(workspace, block)
     return block
   } finally {
-    Blockly.Events.setGroup(false)
+    if (!group) Blockly.Events.setGroup(false)
   }
+}
+
+function appendStarter(workspace: Blockly.WorkspaceSvg): Blockly.BlockSvg {
+  const escolhido = chosenOf(workspace)
+  return Blockly.serialization.blocks.append(
+    {
+      type: CENA_STARTER_HAT,
+      ...(isCenaName(escolhido) ? { fields: { QUEM: escolhido } } : {}),
+    },
+    workspace,
+    { recordUndo: true },
+  ) as Blockly.BlockSvg
 }
 
 function chosenOf(workspace: Blockly.WorkspaceSvg): unknown {

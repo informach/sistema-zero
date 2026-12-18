@@ -132,6 +132,18 @@ export const INVENTOR_FORMATO = { grava: true }
 export const ARQUITETO_FORMATO = { grava: true }
 
 /**
+ * Rollout do Visionário (proposta "Pinta e Molda para o Visionário", 18/12/2026): Proposta, marcos,
+ * testes com pessoas, licenças, limites, fase do desenho, intenções dos estados e, no Molda, a escala
+ * e as cotas, guardados DENTRO do projeto (`creations/visionario-work.ts`; Pinta: carimbo
+ * `PINTA_VECTOR_SCHEMA` 4, envelope 13 e declaração de nuvem 5; Molda: `formatVersion` 6). O
+ * Visionário grava também o trabalho do Arquiteto por baixo. Os mesmos dois passos:
+ *
+ * - Passo A (`grava: false`): os leitores entendem; nada grava e a tela do Visionário fica desligada.
+ * - Passo B (`grava: true`): os gravadores e a tela do Visionário ligam.
+ */
+export const VISIONARIO_FORMATO = { grava: true }
+
+/**
  * A tela da faixa também dentro do bloco de aula (decisão de 17/12/2026: os blocos de aula de todas
  * as faixas usam a tela da faixa de quem estuda). Passo A (`liga: false`): o bloco segue como hoje (a
  * Faísca do Pinta já abria a tela dela); os leitores da aula já aceitam os formatos das faixas.
@@ -163,6 +175,11 @@ export function creationEditorBand(band: AgeBand | null | undefined) {
       return INVENTOR_FORMATO.grava ? band : null
     case 'arquiteto':
       return ARQUITETO_FORMATO.grava && INVENTOR_FORMATO.grava ? band : null
+    // O Visionário grava também o trabalho do Arquiteto e o do Inventor por baixo.
+    case 'visionario':
+      return VISIONARIO_FORMATO.grava && ARQUITETO_FORMATO.grava && INVENTOR_FORMATO.grava
+        ? band
+        : null
     default:
       return null
   }

@@ -28,6 +28,11 @@ import {
 } from '@sistemazero/core/creations/arquiteto-work'
 import { type InventorWork, sanitizeInventorWork } from '@sistemazero/core/creations/inventor-work'
 import { ARQUITETO_FORMATO, FAIXA_NO_PIXEL } from '@sistemazero/core/creations/named-versions'
+import {
+  VISIONARIO_WORK_KEY,
+  type VisionarioWork,
+  withoutVisionarioWork,
+} from '@sistemazero/core/creations/visionario-work'
 import type {
   PintaAsset,
   PixelBackgroundAsset,
@@ -35,9 +40,19 @@ import type {
   VectorBackgroundAsset,
   VectorSpriteAsset,
 } from './project'
+import { sanitizeVisionarioField, withVisionarioWriterGate } from './visionarioFormat'
 
-/** Os campos de trabalho que o pixel ganhou com as telas de faixa (os `credits` já eram do 11). */
-export const PIXEL_FAIXA_KEYS = ['plan', 'testLog', 'checks', ARQUITETO_WORK_KEY] as const
+/**
+ * Os campos de trabalho que o pixel ganhou com as telas de faixa (os `credits` já eram do 11). O
+ * `visionario` (18/12/2026, `core/visionarioFormat.ts`) pede o envelope 13.
+ */
+export const PIXEL_FAIXA_KEYS = [
+  'plan',
+  'testLog',
+  'checks',
+  ARQUITETO_WORK_KEY,
+  VISIONARIO_WORK_KEY,
+] as const
 
 type DesenhoVetorial = VectorSpriteAsset | VectorBackgroundAsset
 type DesenhoDePixel = PixelSpriteAsset | PixelBackgroundAsset
@@ -73,36 +88,51 @@ export function sanitizeArquitetoField(record: Record<string, unknown>): {
   return arquiteto ? { arquiteto } : {}
 }
 
-/** O trabalho do pixel: plano, registro, créditos e conferências (núcleo do Inventor) e o Arquiteto. */
+/**
+ * O trabalho do pixel: plano, registro, créditos e conferências (núcleo do Inventor), o Arquiteto e
+ * o Visionário.
+ */
 export function sanitizePixelWork(
   record: Record<string, unknown>,
-): InventorWork & { arquiteto?: ArquitetoWork } {
-  return { ...sanitizeInventorWork(record), ...sanitizeArquitetoField(record) }
+): InventorWork & { arquiteto?: ArquitetoWork; visionario?: VisionarioWork } {
+  return {
+    ...sanitizeInventorWork(record),
+    ...sanitizeArquitetoField(record),
+    ...sanitizeVisionarioField(record),
+  }
 }
 
 /**
  * O desenho como os gravadores podem escrevê-lo agora (o passo A do rollout): sem
- * `ARQUITETO_FORMATO.grava`, o vetor perde o `arquiteto`; sem `FAIXA_NO_PIXEL.liga`, o pixel perde
- * os campos novos. A MESMA referência quando não há nada a tirar.
+ * `ARQUITETO_FORMATO.grava`, o vetor perde o `arquiteto`; sem `VISIONARIO_FORMATO.grava`, o vetor e
+ * o pixel perdem o `visionario` (e o pixel, as `versions`); sem `FAIXA_NO_PIXEL.liga`, o pixel perde
+ * os campos novos e as `versions`. A MESMA referência quando não há nada a tirar.
  */
-export function withPintaWriterGates<T extends PintaAsset>(asset: T): T {
+export function withPintaWriterGates<T extends PintaAsset>(input: T): T {
+  const asset = withVisionarioWriterGate(input)
   if (ehVetorial(asset)) {
     if (ARQUITETO_FORMATO.grava || asset.arquiteto === undefined) return asset
     return withoutArquitetoWork(asset) as T
   }
   if (ehPixel(asset)) {
-    if (FAIXA_NO_PIXEL.liga || !pixelNeedsFaixaFormat(asset)) return asset
+    // As versões do pixel (Visionário) também são das telas de faixa: saem sem `FAIXA_NO_PIXEL`.
+    if (FAIXA_NO_PIXEL.liga || (!pixelNeedsFaixaFormat(asset) && asset.versions === undefined))
+      return asset
     const copy: Record<string, unknown> = { ...asset }
     for (const key of PIXEL_FAIXA_KEYS) delete copy[key]
+    delete copy.versions
     return copy as T
   }
   return asset
 }
 
 /**
- * O transporte do desenho sem o trabalho do Arquiteto (para as impressões: marcar um critério ou
- * escrever uma decisão não muda o desenho). A MESMA referência quando não há o campo.
+ * O transporte do desenho sem o trabalho do Arquiteto e sem o do Visionário (para as impressões:
+ * marcar um critério, escrever uma decisão, a Proposta ou um teste não muda o desenho). A MESMA
+ * referência quando não há os campos.
  */
-export function semTrabalhoDoArquiteto<T extends object>(wire: T): Omit<T, 'arquiteto'> {
-  return withoutArquitetoWork(wire)
+export function semTrabalhoDoArquiteto<T extends object>(
+  wire: T,
+): Omit<T, 'arquiteto' | 'visionario'> {
+  return withoutVisionarioWork(withoutArquitetoWork(wire)) as Omit<T, 'arquiteto' | 'visionario'>
 }

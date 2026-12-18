@@ -120,12 +120,12 @@ describe('unreleased scene document reader', () => {
     // 3 = a cena com as versões nomeadas do Construtor (17/12/2026): este leitor também a abre.
     // 4 = a cena com o trabalho do Inventor (17/12/2026), também deste leitor.
     // 5 = a cena com o trabalho do Arquiteto (17/12/2026), também deste leitor.
-    expect(MOLDA_MAX_READ_VERSION).toBe(5)
+    expect(MOLDA_MAX_READ_VERSION).toBe(6)
     expect(MOLDA_DOCUMENT_WRITE_VERSION).toBe(1)
     expect(readMoldaDocument(json)).toEqual({ status: 'unsupported', version: 2, raw: json })
     expect(sanitizeMoldaAsset(json)).toBeNull()
-    const future = { ...json, formatVersion: 6, newAuthorialData: ['keep'] }
-    expect(readSceneDocument(future)).toEqual({ status: 'unsupported', version: 6, raw: future })
+    const future = { ...json, formatVersion: 7, newAuthorialData: ['keep'] }
+    expect(readSceneDocument(future)).toEqual({ status: 'unsupported', version: 7, raw: future })
   })
 
   test('unknown fields and malformed values retain the entire raw document for recovery', () => {

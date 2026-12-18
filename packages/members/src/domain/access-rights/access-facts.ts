@@ -9,6 +9,7 @@ import {
 import { InstantSchema, VersionSchema } from '@sistemazero/core/contracts'
 import { IdentityUuidSchema } from '@sistemazero/core/identity'
 import { z } from 'zod'
+import { PURCHASE_FULFILLMENT_POLICY } from '../commerce/purchase-delivery'
 
 export const AccessSelectionSchema = z
   .strictObject({
@@ -54,17 +55,38 @@ export const GrantEvidenceSchema = z
   .readonly()
 export type GrantEvidence = z.infer<typeof GrantEvidenceSchema>
 
-/** Complemento explícito da conta antiga. Vigência, ação e revogação continuam em licenseCoverage. */
-export function manualProfileCourses(evidence: readonly GrantEvidence[], profileId: string) {
-  return evidence.filter(
-    ({ grant, allocation }) =>
-      grant.source.kind === 'manual' &&
-      grant.resource.kind === 'course' &&
-      grant.beneficiary.kind === 'profile' &&
-      grant.beneficiary.profileId === profileId &&
-      grant.endsAt !== null &&
-      allocation === null,
-  )
+/** Complementos da conta antiga. A mesma seleção vale no inventário, na decisão e
+ * na releitura. licenseCoverage verifica origem, vigência, alocação, versão e ação. */
+export function familyCourseSupplements(
+  evidence: readonly GrantEvidence[],
+  profileId: string,
+  familyId: string | null,
+) {
+  return evidence.filter(({ grant, allocation }) => {
+    if (grant.source.kind === 'manual')
+      return (
+        grant.resource.kind === 'course' &&
+        grant.beneficiary.kind === 'profile' &&
+        grant.beneficiary.profileId === profileId &&
+        grant.endsAt !== null &&
+        allocation === null
+      )
+
+    // Apenas o componente de Jornada comprado e atribuído nesta família. O catálogo
+    // digital, fontes em sombra e concessões gerais da equipe não são uma vaga paga.
+    return (
+      familyId !== null &&
+      grant.source.kind === 'purchase' &&
+      grant.policyVersion === PURCHASE_FULFILLMENT_POLICY &&
+      grant.resource.kind === 'journey' &&
+      grant.resource.audience === 'kids' &&
+      grant.beneficiary.kind === 'family' &&
+      grant.beneficiary.familyId === familyId &&
+      allocation?.profileId === profileId &&
+      allocation.owner.kind === 'family' &&
+      allocation.owner.familyId === familyId
+    )
+  })
 }
 
 export const AccessPolicyFactsSchema = z

@@ -51,6 +51,14 @@ export const MOLDA_TOOL_NAMES = {
   move: { nome: 'Mover', tecla: 'G' },
   rotate: { nome: 'Girar', tecla: 'R' },
   scale: { nome: 'Tamanho', tecla: 'S' },
+  /** As do Arquiteto (letras que a carta dele já mostrava), as Cotas e o Corte do Visionário. */
+  pivot: { nome: 'Pivô', tecla: 'P' },
+  extrude: { nome: 'Puxar', tecla: 'X' },
+  mesh: { nome: 'Malha', tecla: 'E' },
+  join: { nome: 'Unir', tecla: 'J' },
+  dimensions: { nome: 'Cotas', tecla: 'K' },
+  /** O Corte do Visionário: um plano que corta o modelo só na tela (C; Ctrl/Cmd+C segue copiar). */
+  section: { nome: 'Corte', tecla: 'C' },
 } as const satisfies Record<string, CreatorToolName>
 
 export type PintaVectorToolNameId = keyof typeof PINTA_VECTOR_TOOL_NAMES

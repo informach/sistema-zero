@@ -52,7 +52,7 @@ export interface LessonPlayerContextValue {
   creatorPreferencesReadOnly?: boolean
   creatorBand?: import('@sistemazero/core/age-bands').AgeBand | null
   /**
-   * O "Ouvir" das telas de faixa nos blocos do Pinta e do Molda (`FAIXA_NA_AULA`, 17/12/2026) fala
+   * O "Ouvir" das telas de faixa nos blocos do Pensa, do Pinta e do Molda (`FAIXA_NA_AULA`, 17/12/2026) fala
    * com a voz do Zappy da plataforma (`renderZappyPlatformListen`). Só o Kids liga; o Família e a
    * Escola não passam, e a tela fica com a voz do aparelho.
    */

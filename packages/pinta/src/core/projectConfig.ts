@@ -147,8 +147,17 @@ export const PINTA_VECTOR_INVENTOR_SCHEMA = 2
  */
 export const PINTA_VECTOR_ARQUITETO_SCHEMA = 3
 
+/**
+ * Carimbo do Visionário (18/12/2026, proposta "Pinta e Molda para o Visionário") na MESMA escada: o
+ * desenho com o trabalho do Visionário (`visionario`: Proposta, marcos, testes com pessoas,
+ * licenças, limites, fase e intenções; `core/visionarioFormat.ts`) grava 4, ganhe ou não o 3 do
+ * `arquiteto` ao lado. O leitor do Arquiteto (até 3) recusa o 4 inteiro. Só grava com
+ * `VISIONARIO_FORMATO.grava`.
+ */
+export const PINTA_VECTOR_VISIONARIO_SCHEMA = 4
+
 /** O maior carimbo do personagem/cenário vetorial que este código sabe ler. */
-export const PINTA_VECTOR_MAX_SCHEMA = PINTA_VECTOR_ARQUITETO_SCHEMA
+export const PINTA_VECTOR_MAX_SCHEMA = PINTA_VECTOR_VISIONARIO_SCHEMA
 
 /**
  * Os tetos das camadas com nome e dos grupos. O LEITOR aceita até 12 camadas (o Inventor); a tela

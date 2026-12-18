@@ -1,0 +1,310 @@
+{
+  "id": "adaptado-canguru-b",
+  "titulo": "Canguru B adaptado",
+  "band": "inventor",
+  "versao": 2,
+  "questoes": 30,
+  "pausas": [10, 20],
+  "items": [
+    {
+      "numero": 1,
+      "tema": "Números negativos no termômetro",
+      "aula": 21,
+      "jogo": 3,
+      "prompt": "Às 6 h, o termômetro marcava −4 °C. Até o meio-dia, a temperatura subiu 2 graus a cada hora. Que temperatura ele marcava ao meio-dia?",
+      "correctChoice": "C",
+      "answer": "8 °C",
+      "points": 3
+    },
+    {
+      "numero": 2,
+      "tema": "Fração e porcentagem",
+      "aula": 3,
+      "jogo": 4,
+      "prompt": "Numa turma de 32 alunos, 3/8 vão de bicicleta para a escola. Que porcentagem da turma vai de bicicleta?",
+      "correctChoice": "A",
+      "answer": "37,5%",
+      "points": 3
+    },
+    {
+      "numero": 3,
+      "tema": "Escala de uma planta",
+      "aula": 4,
+      "jogo": 4,
+      "prompt": "Na planta da escola, cada 1 cm vale 200 cm de verdade (escala 1 : 200). A quadra mede 14 cm na planta. Quanto ela mede de verdade?",
+      "correctChoice": "E",
+      "answer": "28 m",
+      "points": 3
+    },
+    {
+      "numero": 4,
+      "tema": "Potências pequenas",
+      "aula": 7,
+      "jogo": 6,
+      "prompt": "Na 1ª rodada, Lia manda um recado para 3 amigos. Em cada rodada seguinte, cada um que acabou de receber manda para 3 pessoas novas. Quantas recebem na 4ª rodada?",
+      "correctChoice": "B",
+      "answer": "81",
+      "points": 3
+    },
+    {
+      "numero": 5,
+      "tema": "Ângulos entre paralelas",
+      "aula": 11,
+      "jogo": 18,
+      "prompt": "Duas ruas paralelas são cortadas por uma avenida. Na rua de cima, o ângulo marcado mede 65°. Quanto mede o ângulo marcado com ? na rua de baixo?",
+      "correctChoice": "D",
+      "answer": "115°",
+      "points": 3
+    },
+    {
+      "numero": 6,
+      "tema": "Coordenadas no 1º quadrante",
+      "aula": 10,
+      "jogo": 15,
+      "prompt": "No mapa do parque, a fonte fica em (1, 2) e o quiosque, em (7, 6). Um banco fica no meio do caminho reto entre eles. Onde fica o banco?",
+      "correctChoice": "A",
+      "answer": "(4, 4)",
+      "points": 3
+    },
+    {
+      "numero": 7,
+      "tema": "Média e amplitude",
+      "aula": 20,
+      "jogo": 23,
+      "prompt": "Nos 5 jogos do campeonato, o time fez 3, 0, 5, 2 e 5 gols. Qual é a média de gols por jogo e qual é a amplitude?",
+      "correctChoice": "D",
+      "answer": "média 3 e amplitude 5",
+      "points": 3
+    },
+    {
+      "numero": 8,
+      "tema": "Divisores",
+      "aula": 7,
+      "jogo": 6,
+      "prompt": "36 alunos vão formar grupos do mesmo tamanho, sem sobrar ninguém. Cada grupo terá de 2 a 12 alunos. Quantos tamanhos de grupo são possíveis?",
+      "correctChoice": "C",
+      "answer": "6",
+      "points": 3
+    },
+    {
+      "numero": 9,
+      "tema": "Balança em equilíbrio",
+      "aula": 8,
+      "jogo": 12,
+      "prompt": "A balança está equilibrada: num prato, 4 caixas iguais e um peso de 3 kg; no outro, pesos de 8 kg e de 7 kg. Quanto pesa cada caixa?",
+      "correctChoice": "E",
+      "answer": "3 kg",
+      "points": 3
+    },
+    {
+      "numero": 10,
+      "tema": "Unidades de capacidade",
+      "aula": 30,
+      "jogo": 3,
+      "prompt": "Um bolo leva 750 mL de leite. Para fazer 6 bolos, quantas caixas de 1 litro de leite é preciso comprar, no mínimo?",
+      "correctChoice": "B",
+      "answer": "5",
+      "points": 3
+    },
+    {
+      "numero": 11,
+      "tema": "Equação de 1º grau conferida no caso",
+      "aula": 8,
+      "jogo": 12,
+      "prompt": "Um táxi cobra 6 reais de saída e mais 4 reais por quilômetro. Uma corrida custou 50 reais. Quantos quilômetros teve a corrida?",
+      "correctChoice": "E",
+      "answer": "11 km",
+      "points": 4
+    },
+    {
+      "numero": 12,
+      "tema": "Proporção inversa",
+      "aula": 4,
+      "jogo": 4,
+      "prompt": "Com 4 torneiras iguais abertas, um tanque enche em 30 minutos. Com 6 torneiras iguais a essas, em quantos minutos o mesmo tanque enche?",
+      "correctChoice": "B",
+      "answer": "20 min",
+      "points": 4
+    },
+    {
+      "numero": 13,
+      "tema": "Área do trapézio por decomposição",
+      "aula": 12,
+      "jogo": 17,
+      "prompt": "Um canteiro tem a forma de um trapézio. Os lados paralelos medem 10 m e 6 m, e a distância entre eles é 4 m. Qual é a área?",
+      "correctChoice": "A",
+      "answer": "32 m²",
+      "points": 4
+    },
+    {
+      "numero": 14,
+      "tema": "Comprimento da circunferência",
+      "aula": 12,
+      "jogo": 17,
+      "prompt": "A roda de uma bicicleta tem 60 cm de diâmetro. Usando π ≈ 3, quantos metros a bicicleta anda enquanto a roda dá 50 voltas?",
+      "correctChoice": "D",
+      "answer": "90 m",
+      "points": 4
+    },
+    {
+      "numero": 15,
+      "tema": "Contagem com restrição",
+      "aula": 14,
+      "jogo": 5,
+      "prompt": "Com os cartões 0, 2, 5 e 7, sem repetir cartão, quantos números de três algarismos dá para formar? Número de três algarismos não começa com 0.",
+      "correctChoice": "C",
+      "answer": "18",
+      "points": 4
+    },
+    {
+      "numero": 16,
+      "tema": "Chance com dois dados",
+      "aula": 16,
+      "jogo": 22,
+      "prompt": "Dois dados comuns são lançados e os pontos são somados. Qual é a chance de a soma ser 8?",
+      "correctChoice": "B",
+      "answer": "5/36",
+      "points": 4
+    },
+    {
+      "numero": 17,
+      "tema": "Três conjuntos no diagrama",
+      "aula": 22,
+      "jogo": 5,
+      "prompt": "No diagrama, cada aluno da turma pratica pelo menos um dos três esportes. Ao todo, 16 alunos jogam futebol. Quantos alunos tem a turma?",
+      "correctChoice": "C",
+      "answer": "29",
+      "points": 4
+    },
+    {
+      "numero": 18,
+      "tema": "Resto que se repete",
+      "aula": 5,
+      "jogo": 7,
+      "prompt": "As contas de um colar seguem a ordem vermelha, laranja, amarela, verde, azul, roxa, e a ordem recomeça. Qual é a cor da 87ª conta?",
+      "correctChoice": "E",
+      "answer": "amarela",
+      "points": 4
+    },
+    {
+      "numero": 19,
+      "tema": "Divisibilidade por 3 e por 9",
+      "aula": 5,
+      "jogo": 7,
+      "prompt": "No número 3■52, o ■ é um algarismo. O número é divisível por 3, mas não é divisível por 9. Que valores o ■ pode ter?",
+      "correctChoice": "A",
+      "answer": "2 e 5",
+      "points": 4
+    },
+    {
+      "numero": 20,
+      "tema": "Dois sinais na linha do tempo",
+      "aula": 31,
+      "jogo": 10,
+      "prompt": "Dois sinais acenderam juntos agora. Um acende a cada 6 minutos, e o outro, a cada 8 minutos. Daqui a quantos minutos eles acendem juntos de novo?",
+      "correctChoice": "D",
+      "answer": "24",
+      "points": 4
+    },
+    {
+      "numero": 21,
+      "tema": "Pior caso com duas condições",
+      "aula": 15,
+      "jogo": 9,
+      "prompt": "Uma gaveta tem 6 meias azuis, 8 pretas e 10 brancas. No escuro, quantas meias é preciso tirar para garantir pelo menos 2 brancas e 1 preta?",
+      "correctChoice": "D",
+      "answer": "17",
+      "points": 5
+    },
+    {
+      "numero": 22,
+      "tema": "Tabela de possibilidades",
+      "aula": 17,
+      "jogo": 14,
+      "prompt": "Ana, Beto, Caio e Duda fazem, cada um, um esporte diferente: natação, judô, vôlei ou xadrez. Use as pistas do quadro. Quem faz judô?",
+      "correctChoice": "E",
+      "answer": "Duda",
+      "points": 5
+    },
+    {
+      "numero": 23,
+      "tema": "Padrão: dos casos à expressão",
+      "aula": 9,
+      "jogo": 11,
+      "prompt": "Rui faz quadrados em fila com palitos: 1 quadrado usa 4 palitos, 2 quadrados usam 7, e 3 usam 10. Quantos palitos são necessários para 25 quadrados em fila?",
+      "correctChoice": "B",
+      "answer": "76",
+      "points": 5
+    },
+    {
+      "numero": 24,
+      "tema": "Procurar o maior com tabela",
+      "aula": 32,
+      "jogo": 17,
+      "prompt": "Uma cantina vende 60 lanches por dia, a 8 reais cada. A cada 1 real a mais no preço, vende 5 lanches a menos. Qual é a maior arrecadação possível?",
+      "correctChoice": "C",
+      "answer": "500 reais",
+      "points": 5
+    },
+    {
+      "numero": 25,
+      "tema": "Planificação do cubo",
+      "aula": 13,
+      "jogo": 25,
+      "prompt": "A planificação é dobrada e forma um cubo. Que figura fica na face oposta à da estrela?",
+      "correctChoice": "A",
+      "answer": "nuvem",
+      "points": 5
+    },
+    {
+      "numero": 26,
+      "tema": "Código com pistas",
+      "aula": 19,
+      "jogo": 5,
+      "prompt": "A senha do cadeado tem 3 algarismos e segue as três pistas do cartão. Qual é a senha?",
+      "correctChoice": "C",
+      "answer": "462",
+      "points": 5
+    },
+    {
+      "numero": 27,
+      "tema": "Soma dos ângulos pela decomposição em triângulos",
+      "aula": 26,
+      "jogo": 18,
+      "prompt": "Num pentágono, quatro ângulos medem 100°, 120°, 95° e 115°. Quanto mede o quinto ângulo?",
+      "correctChoice": "A",
+      "answer": "110°",
+      "points": 5
+    },
+    {
+      "numero": 28,
+      "tema": "Cubo pintado 3 × 3 × 3",
+      "aula": 13,
+      "jogo": 25,
+      "prompt": "Um cubo 3 × 3 × 3, feito de 27 cubinhos, foi pintado por fora, menos a base, que estava no chão. Quantos cubinhos ficaram com exatamente uma face pintada?",
+      "correctChoice": "D",
+      "answer": "9",
+      "points": 5
+    },
+    {
+      "numero": 29,
+      "tema": "Dominós e cores",
+      "aula": 6,
+      "jogo": 8,
+      "prompt": "O tabuleiro 6 × 6, pintado como o de xadrez, perdeu 4 casas pretas. Cada dominó cobre duas casas vizinhas. No máximo, quantos dominós cabem nele, sem sobrepor?",
+      "correctChoice": "B",
+      "answer": "14",
+      "points": 5
+    },
+    {
+      "numero": 30,
+      "tema": "Ciclos longos",
+      "aula": 25,
+      "jogo": 7,
+      "prompt": "Uma sequência repete sempre o bloco 3, 1, 4, 1, 5: 3, 1, 4, 1, 5, 3, 1, 4, … Qual é a soma dos 102 primeiros números?",
+      "correctChoice": "E",
+      "answer": "284",
+      "points": 5
+    }
+  ]
+}

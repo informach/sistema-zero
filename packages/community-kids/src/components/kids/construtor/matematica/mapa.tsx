@@ -19,7 +19,7 @@ export function ConstructorMap({
   subject: string
   items: ActivityCataloguePage['items']
   extra?: ReactNode
-  /** Abrir direto neste jogo do Básico (1–25), vindo do "Treinar" do simulado. */
+  /** Abrir direto neste jogo do Básico do Construtor ou do Inventor (1–25), vindo do "Treinar" do simulado. */
   jogo?: number | null
 }) {
   const level = constructorLevel(items)
@@ -76,11 +76,12 @@ export function ConstructorMap({
             localStorage.setItem(key, JSON.stringify(data.book))
           } catch {
             stored = false
+            if (band === 'Realizador') channel.port1.postMessage({ type: 'storageUnavailable' })
           }
           return
         }
         // O diário sai como texto local. O iframe continua sem permissão de download.
-        if (data.type === 'exportDiary' && band === 'Visionário') {
+        if (data.type === 'exportDiary' && (band === 'Visionário' || band === 'Realizador')) {
           if (
             typeof data.text !== 'string' ||
             data.text.length > 20000 ||
@@ -93,7 +94,7 @@ export function ConstructorMap({
           link.href = URL.createObjectURL(
             new Blob([data.text], { type: 'text/plain;charset=utf-8' }),
           )
-          link.download = `Visionario-${data.game}-registro.txt`
+          link.download = `${band === 'Realizador' ? 'Realizador' : 'Visionario'}-${data.game}-registro.txt`
           link.click()
           setTimeout(() => URL.revokeObjectURL(link.href), 2000)
           return
@@ -135,8 +136,9 @@ export function ConstructorMap({
             narracao,
             completed: session.completed,
             labs: [...labs.keys()],
-            // Só o mapa do Básico sabe abrir um jogo pelo número (jogos.js da raiz).
-            ...(jogo !== null && level === 'basico' ? { jogo } : {}),
+            // Só os mapas do Básico do Construtor e do Inventor sabem abrir um jogo pelo número
+            // (o `jogos.js` da raiz e o de `inventor/`).
+            ...(jogo !== null && (level === 'basico' || level === 'inventor') ? { jogo } : {}),
           },
           '*',
           [channel.port2],

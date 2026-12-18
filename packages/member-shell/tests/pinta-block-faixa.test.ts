@@ -19,7 +19,7 @@ test('bloco do Pinta: o "Pronto!" da tela da faixa envia e a voz do Zappy só no
       new Response(child.stderr).text(),
     ])
     expect(code, stdout + stderr).toBe(0)
-    expect(stdout + stderr).toMatch(/\b5 pass\b/)
+    expect(stdout + stderr).toMatch(/\b6 pass\b/)
   } finally {
     clearTimeout(deadline)
     if (child.exitCode === null) child.kill()

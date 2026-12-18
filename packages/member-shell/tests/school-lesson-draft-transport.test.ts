@@ -396,9 +396,9 @@ describe('rascunho da aula no tablet da escola', () => {
     expect(error).toBeInstanceOf(LessonDraftOutdatedError)
   })
 
-  test('Molda do Construtor, do Inventor e do Arquiteto (3, 4 e 5) volta; a subida declara a versão do produtor', async () => {
-    expect(LESSON_MOLDA_MAX_READ_VERSION).toBe(5)
-    for (const formatVersion of [3, 4, 5]) {
+  test('Molda do Construtor, do Inventor, do Arquiteto e do Visionário (3 a 6) volta; a subida declara a versão do produtor', async () => {
+    expect(LESSON_MOLDA_MAX_READ_VERSION).toBe(6)
+    for (const formatVersion of [3, 4, 5, 6]) {
       const server = fakeServer(),
         { cloud } = cloudWith(server)
       server.answer((call) =>

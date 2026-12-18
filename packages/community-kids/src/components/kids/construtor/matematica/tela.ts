@@ -2,6 +2,7 @@ export const levelNames = {
   basico: 'Básico',
   intermediario: 'Intermediário',
   inventor: 'Básico',
+  'realizador-basico': 'Básico',
   'visionario-basico': 'Básico',
   'visionario-intermediario': 'Intermediário',
   'visionario-avancado': 'Avançado',
@@ -25,9 +26,15 @@ export function jogoPedido(valor: string | string[] | null | undefined): number 
   return jogo >= 1 && jogo <= JOGOS_DO_BASICO ? jogo : null
 }
 export function mathBand(level: keyof typeof levelNames) {
+  if (level === 'realizador-basico') return 'Realizador'
   if (level.startsWith('visionario-')) return 'Visionário'
   if (level.startsWith('arquiteto-')) return 'Arquiteto'
   return level.startsWith('inventor') ? 'Inventor' : 'Construtor'
+}
+// Intermediário e Avançado do Visionário compartilham o desenho da oficina.
+// Mantemos o endereço do Intermediário para os navegadores que já carregaram o mapa.
+export function mathDrawingLevel(level: keyof typeof levelNames) {
+  return level === 'visionario-avancado' ? 'visionario-intermediario' : level
 }
 // O sandbox tem origem opaca. O documento pai carrega os recursos locais para
 // respeitar Cross-Origin-Resource-Policy: same-site sem liberar allow-same-origin.
@@ -52,15 +59,18 @@ export async function gameDocument(signal: AbortSignal, level: keyof typeof leve
   const band = mathBand(level)
   const theme = level.startsWith('visionario-') ? 'visionario' : band.toLowerCase()
   const prefix = level === 'basico' ? '' : level + '/'
-  const [html, css, inventorCss, extra, map, draw, play, images] = await Promise.all([
+  const drawingLevel = mathDrawingLevel(level)
+  const common = drawingLevel === level ? prefix : drawingLevel + '/'
+  const [html, css, inventorCss, sharedCss, extra, map, draw, play, images] = await Promise.all([
     asset('tela.html'),
     asset('tela.css'),
     band !== 'Construtor' ? asset('inventor/tela.css') : '',
+    common !== prefix ? asset(common + 'tela.css') : '',
     prefix && level !== 'inventor' ? asset(prefix + 'tela.css') : '',
     asset(prefix + 'mapa.js'),
-    asset(prefix + 'desenhos.js'),
+    asset(common + 'desenhos.js'),
     asset(prefix + 'jogos.js'),
-    Promise.all(['thinking', 'speaking', 'celebrating'].map(mascot)),
+    band === 'Realizador' ? [] : Promise.all(['thinking', 'speaking', 'celebrating'].map(mascot)),
   ])
   const code = [`const pics=${JSON.stringify(images)};`, map, draw, play].join('\n;\n')
   return html
@@ -68,6 +78,6 @@ export async function gameDocument(signal: AbortSignal, level: keyof typeof leve
     .replaceAll('Para o adulto', band === 'Visionário' ? 'Trabalho em dupla' : 'Para o adulto')
     .replace('data-band="construtor"', `data-band="${theme}"`)
     .replaceAll('Básico', levelNames[level])
-    .replace('<!-- ESTILOS -->', () => `<style>${css}${inventorCss}${extra}</style>`)
+    .replace('<!-- ESTILOS -->', () => `<style>${css}${inventorCss}${sharedCss}${extra}</style>`)
     .replace('<!-- JOGOS -->', () => `<script>${code}</script>`)
 }

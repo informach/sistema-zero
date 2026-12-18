@@ -124,6 +124,9 @@ export const MEMBERS_LEARNER_COVERAGE: Record<string, LearnerRemovalCoverage> = 
   // o arquivo está em `creations/<perfil>/envios-do-responsavel/`, retirado com a pasta pelo
   // apagamento das criações. `created_by` é a conta do responsável, guardada só como autoria.
   guardian_creation_drops: deleted,
+  // A nota do responsável no item c da 2ª fase da OBMEP (18/12/2026): sai com as tentativas da
+  // criança. `graded_by` é a conta do responsável, guardada só como autoria.
+  activity_assessment_grades: deleted,
 
   // As criações: `eraseCanonicalSubjectCreationsOn` (virada, peça 1, members 0289/0290), na mesma
   // transação, nos dois armazenamentos. Com a fonte pausada, a operação volta sem recibo e o Auth

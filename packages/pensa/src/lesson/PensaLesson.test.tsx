@@ -196,3 +196,59 @@ test('flush não entrega texto sem aplicar e espera a gravação que já está e
   expect((await second)?.nodes[0]?.text).toBe('Quero construir uma ponte')
   expect(writes).toBe(1)
 })
+
+test('Faísca monta e retoma uma história no próprio bloco da aula', async () => {
+  const handle = createRef<PensaLessonHandle>()
+  let head: PensaBoardView = {
+    id: boardId,
+    revision: 1,
+    updatedAt: '2026-12-11T12:00:00.000Z',
+    document: { ...emptyPensaBoard(), title: 'Uma aventura' },
+  }
+  const paths = new Set<string>()
+  const adapter: PensaHostAdapter = {
+    viewerId: 'aluno',
+    mode: 'kids',
+    onOpenGame() {},
+    onOpenMission() {},
+    renderPlatformListen: ({ textos }) => <button type="button">{textos.join(' ')}</button>,
+    transport: {
+      async request<T>(path: string, init?: { method?: string; body?: unknown }): Promise<T> {
+        paths.add(path)
+        if (init?.method === 'PUT') {
+          head = {
+            ...head,
+            revision: head.revision + 1,
+            document: (init.body as PensaBoardSave).document,
+          }
+          return { board: head, conflict: false } as T
+        }
+        return head as T
+      },
+    },
+  }
+  const lesson = () =>
+    render(
+      <PensaLesson
+        boardId={boardId}
+        adapter={adapter}
+        presentation={creatorPedagogicalPresentation('pensa', 'faisca')}
+        handleRef={handle}
+      />,
+    )
+  const first = lesson()
+  fireEvent.click(await screen.findByRole('button', { name: 'Montar uma história' }))
+  expect(screen.getByRole('button', { name: 'Quem vai brincar?' })).toBeTruthy()
+  for (const name of ['Pôr algo em Quem?', 'Escolher figura', 'sapo']) {
+    fireEvent.click(screen.getByRole('button', { name }))
+  }
+  await act(async () => {
+    expect((await handle.current!.flush())?.title).toBe('Uma aventura')
+  })
+  first.unmount()
+  lesson()
+  expect(await screen.findByRole('button', { name: 'Onde fica a brincadeira?' })).toBeTruthy()
+  expect(screen.queryByRole('button', { name: 'Voltar para Minhas ideias' })).toBeNull()
+  expect(screen.queryByRole('button', { name: 'Montar uma história' })).toBeNull()
+  expect([...paths]).toEqual([`/boards/${boardId}`])
+})

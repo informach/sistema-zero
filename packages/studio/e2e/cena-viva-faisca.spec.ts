@@ -1,14 +1,14 @@
 import { execFileSync } from 'node:child_process'
 import { fileURLToPath } from 'node:url'
-import { expect, test } from '@playwright/test'
-import { CENA_VIVA_FAISCA_HINT } from '../src/official-extensions/cena-viva/stageHint'
+import { expect, type Page, test } from '@playwright/test'
+import {
+  CENA_VIVA_FAISCA_HINT,
+  CENA_VIVA_HOLD_HINT,
+} from '../src/official-extensions/cena-viva/stageHint'
+import { buildInputBridgeRuntime } from '../src/preview/inputBridge'
 
-// O quadro do jogo pode ser bem menor que a tela do Estúdio. Exercita o motor entregue à
-// prévia com a largura do próprio quadro, inclusive ao redimensionar uma partida aberta.
-test('Faísca mantém as três estrelas à vista e limpa a festa ao voltar ao começo', async ({
-  page,
-}) => {
-  const runtime = execFileSync(
+function runtimeFaisca() {
+  return execFileSync(
     'bun',
     [
       '--no-env-file',
@@ -17,6 +17,14 @@ test('Faísca mantém as três estrelas à vista e limpa a festa ao voltar ao co
     ],
     { cwd: fileURLToPath(new URL('../', import.meta.url)), encoding: 'utf8' },
   )
+}
+
+// O quadro do jogo pode ser bem menor que a tela do Estúdio. Exercita o motor entregue à
+// prévia com a largura do próprio quadro, inclusive ao redimensionar uma partida aberta.
+test('Faísca mantém as três estrelas à vista e limpa a festa ao voltar ao começo', async ({
+  page,
+}) => {
+  const runtime = runtimeFaisca()
   await page.emulateMedia({ reducedMotion: 'reduce' })
   await page.addScriptTag({ content: `${CENA_VIVA_FAISCA_HINT}\n${runtime}` })
   await page.addScriptTag({
@@ -43,4 +51,188 @@ test('Faísca mantém as três estrelas à vista e limpa a festa ao voltar ao co
     expect(buttons).toHaveLength(3)
     expect(Math.min(...buttons)).toBeGreaterThanOrEqual(44)
   }
+})
+
+// O navegador sintetiza o áudio de cada bloco, sem depender de placa de som no CI.
+// A energia mede a onda resultante, inclusive quando a API existe mas o efeito sai mudo.
+for (const comando of ['som("palma")', 'som("sino")', 'som("bicho")', 'nota("do")']) {
+  test(`Faísca produz áudio ao tocar em Rodar com ${comando}`, async ({ page }) => {
+    await page.addScriptTag({
+      content: `
+        const render = new OfflineAudioContext(1, 19200, 48000)
+        window.AudioContext = function () {
+          // O relógio offline só roda depois de o bloco agendar suas fontes.
+          render.resume = async () => {}
+          return render
+        }
+        window.medirSom = async () => {
+          const buffer = await render.startRendering()
+          const samples = buffer.getChannelData(0)
+          return Math.sqrt(samples.reduce((s, x) => s + x*x, 0) / samples.length)
+        }
+        ${CENA_VIVA_HOLD_HINT}
+        ${CENA_VIVA_FAISCA_HINT}
+        ${runtimeFaisca()}
+        SZCenaViva.cena({
+          palco:"2d", inicio:"pronta:lagoa",
+          elenco:[{quem:"pronta:sapo",coluna:1,linha:2}],
+          roteiros:[{quando:"comecar",quem:"pronta:sapo",com:[],fazer:function(eu){
+            eu.${comando}; eu.andar('direita', 1)
+          }}]
+        });`,
+    })
+    await page.getByRole('button', { name: 'Rodar' }).click()
+    // A caminhada marca o fim do bloco sem produzir outro som.
+    await page.waitForFunction('SZCenaViva.estado().personagens[0].coluna === 2')
+    const rms = await page.evaluate<number>('window.medirSom()')
+    expect(rms).toBeGreaterThan(0.015)
+    expect(rms).toBeLessThan(0.1)
+  })
+}
+
+test('as duas poses de um desenho único aparecem em sequência e a primeira volta sem inclinação', async ({
+  page,
+}) => {
+  await page.addScriptTag({
+    content: `
+      ${CENA_VIVA_FAISCA_HINT}
+      ${CENA_VIVA_HOLD_HINT}
+      const tile = document.createElement('canvas')
+      tile.getContext('2d').fillRect(0, 0, 300, 150)
+      window.__SZGAME_ASSETS = { estrela: tile.toDataURL() }
+      window.poses = []
+      const draw = CanvasRenderingContext2D.prototype.drawImage
+      CanvasRenderingContext2D.prototype.drawImage = function(img, ...args) {
+        if (img.src === window.__SZGAME_ASSETS.estrela) {
+          const m = this.getTransform()
+          const angle = Math.round(Math.atan2(m.b, m.a) * 180 / Math.PI)
+          if (window.poses.at(-1) !== angle) window.poses.push(angle)
+        }
+        return draw.call(this, img, ...args)
+      }
+      ;
+      ${runtimeFaisca()}
+      SZCenaViva.cena({
+        palco:"2d", inicio:"pronta:lagoa",
+        elenco:[{quem:"estrela",coluna:1,linha:2}],
+        roteiros:[{quando:"comecar",quem:"estrela",com:[],fazer:function(eu){
+          eu.desenho(2); eu.desenho(1)
+        }}]
+      })`,
+  })
+  await page.waitForFunction('window.poses.length > 0')
+  await page.getByRole('button', { name: 'Rodar' }).click()
+  await expect.poll(() => page.evaluate('window.poses')).toEqual([0, 24, 0])
+})
+
+test.describe('primeiro toque na bancada', () => {
+  test.use({ hasTouch: true, viewport: { width: 1280, height: 800 } })
+  test.beforeEach(async ({ page }) => {
+    test.setTimeout(60_000)
+    await page.goto('/?faixa=faisca')
+    const button = (name: string) => page.getByRole('button', { name, exact: true })
+    await button('Criar um jogo').tap()
+    const create = button('Criar e abrir')
+    await create.or(button('No palco')).first().waitFor()
+    if (await create.isVisible()) await create.tap()
+    else await button('No palco').tap()
+    const ghost = button('Começar: toque para pôr o primeiro bloco')
+    await expect(ghost).toBeVisible({ timeout: 15000 })
+  })
+
+  async function add(page: Page, category: string, label: RegExp) {
+    await page.getByRole('treeitem', { name: category, exact: true }).tap()
+    await page
+      .locator('.blocklyFlyout g.blocklyDraggable:visible')
+      .filter({ hasText: label })
+      .first()
+      .tap({ position: { x: 36, y: 32 } })
+  }
+
+  function checkGame(page: Page, expression: string, value: number) {
+    return expect
+      .poll(
+        () =>
+          Promise.all(
+            page
+              .frames()
+              .filter((frame) => frame.parentFrame())
+              .map((frame) =>
+                frame
+                  .evaluate(
+                    `window.SZCenaViva?.estado().rodando === 0 ? window.SZCenaViva.estado().${expression} : null`,
+                  )
+                  .catch(() => null),
+              ),
+          ),
+        { timeout: 15000 },
+      )
+      .toContain(value)
+  }
+
+  test('tocar em Trocar pose antes da bandeira cria uma pilha e um único Desfazer a remove', async ({
+    page,
+  }) => {
+    const button = (name: string) => page.getByRole('button', { name, exact: true })
+    const ghost = button('Começar: toque para pôr o primeiro bloco')
+    await add(page, 'Jeito', /Trocar\s*pose/)
+    await expect(ghost).toBeHidden()
+    const checkPose = () => checkGame(page, 'personagens[0]?.desenho', 2)
+    await checkPose()
+    await button('Desfazer').tap()
+    await expect(ghost).toBeVisible()
+    await button('Refazer').tap()
+    await expect(ghost).toBeHidden()
+    await checkPose()
+  })
+
+  test('Repetir recebe a primeira ação dentro e a seguinte continua depois da repetição', async ({
+    page,
+  }) => {
+    await add(page, 'Repetir e decidir', /Repetir/)
+    await add(page, 'Cena', /Mais\s*estrelas/)
+    await checkGame(page, 'estrelas', 2)
+    await add(page, 'Cena', /Menos\s*estrelas/)
+    await checkGame(page, 'estrelas', 1)
+    await page.getByRole('button', { name: 'Desfazer', exact: true }).tap()
+    await checkGame(page, 'estrelas', 2)
+  })
+})
+
+test('Rodar respeita o mudo antes do primeiro toque e depois de tocar som e nota', async ({
+  page,
+}) => {
+  await page.addScriptTag({
+    content: `
+    ${buildInputBridgeRuntime()}
+    window.fontes = 0
+    const start = OscillatorNode.prototype.start
+    OscillatorNode.prototype.start = function (...args) {
+      window.fontes++
+      return start.apply(this, args)
+    }
+    ${CENA_VIVA_HOLD_HINT}
+    ${CENA_VIVA_FAISCA_HINT}
+    ${runtimeFaisca()}
+    SZCenaViva.cena({
+      palco:"2d", inicio:"pronta:lagoa",
+      elenco:[{quem:"pronta:sapo",coluna:1,linha:2}],
+      roteiros:[{quando:"comecar",quem:"pronta:sapo",com:[],fazer:function(eu){
+        eu.som("sino"); eu.nota("do"); eu.andar("direita", 1)
+      }}]
+    });`,
+  })
+  const run = async (muted: boolean) => {
+    await page.evaluate((muted) => window.postMessage({ type: 'sz:audio', muted }, '*'), muted)
+    await page.waitForFunction(`window.__szAudioMuted === ${muted}`)
+    await page.getByRole('button', { name: 'Rodar' }).click()
+    await page.waitForFunction('SZCenaViva.estado().personagens[0].coluna === 1')
+    await page.waitForFunction('SZCenaViva.estado().personagens[0].coluna === 2')
+    return page.evaluate<number>('window.fontes')
+  }
+  expect(await run(true)).toBe(0)
+  const heard = await run(false)
+  expect(heard).toBeGreaterThan(1)
+  expect(await run(true)).toBe(heard)
+  expect(await run(false)).toBe(2 * heard)
 })

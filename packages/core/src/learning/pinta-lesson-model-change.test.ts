@@ -109,4 +109,16 @@ test('o manifesto admite a referência estrita e mantém futuras/incompatíveis 
       manifest({ kind: 'pinta', initialAsset: model, gallery: { minItems: 1, maxItems: 2 } }),
     ),
   ).toBe(false)
+  // A Proposta da parte (Visionário, 18/12/2026): opcional, conferida inteira.
+  const brief = { publico: 'A turma do 6º ano', criterios: ['Dá para ver'], pedirTeste: true }
+  expect(isLearningManifest(manifest({ kind: 'pinta', initialAsset: model, brief }))).toBe(true)
+  expect(
+    isLearningManifest(
+      manifest({ kind: 'pinta', initialAsset: null, gallery: { minItems: 1, maxItems: 2 }, brief }),
+    ),
+  ).toBe(true)
+  for (const torto of [{}, { publico: ' x' }, { objetivo: 'x' }, { pedirTeste: false }])
+    expect(isLearningManifest(manifest({ kind: 'pinta', initialAsset: model, brief: torto }))).toBe(
+      false,
+    )
 })

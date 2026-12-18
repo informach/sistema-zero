@@ -26,6 +26,11 @@
  * faixa no pixel (`assetNeedsArquitetoEnvelope`, `core/arquitetoFormat.ts`). O leitor do Inventor
  * (até 11) recusa o arquivo inteiro. Só sai quando os gravadores ligam (o passo B): no passo A o
  * `withPintaSchemaStamp` tira os campos antes, e o envelope acompanha o que sobrou.
+ *
+ * A v13 (Visionário, 18/12/2026) é a do trabalho do Visionário (`visionario`) no vetor e no pixel
+ * e das versões do pixel (`versions`, retratos já codificados em RLE/base64, que o codec do
+ * arquivo leva como estão; `assetNeedsVisionarioEnvelope`, `core/visionarioFormat.ts`). O leitor
+ * do Arquiteto (até 12) recusa o arquivo inteiro. Só sai com `VISIONARIO_FORMATO.grava` (o passo B).
  */
 
 import { tileLayerToWire } from '../assets/wire'
@@ -50,6 +55,7 @@ import {
   withPintaSchemaStamp,
 } from '../core/project'
 import { PINTA_MAX_SCHEMA, PINTA_RESOURCE_LIMITS } from '../core/projectConfig'
+import { assetNeedsVisionarioEnvelope } from '../core/visionarioFormat'
 
 const FORMAT = 'pinta-gallery'
 /** A versão que um arquivo SEM nada novo leva (e a única que versões antigas leem). */
@@ -87,11 +93,16 @@ const INVENTOR_VERSION = 11
  */
 const ARQUITETO_VERSION = 12
 /**
+ * O trabalho do Visionário (vetor e pixel). O leitor aceita já no passo A (`VISIONARIO_FORMATO`);
+ * só sai quando um desenho GRAVA o campo.
+ */
+const VISIONARIO_VERSION = 13
+/**
  * O maior envelope `.pinta.json` que este código lê (o teto do `READABLE_VERSIONS`). Quem tem
  * leitor próprio do envelope (o bloco de aula, `assets/lesson.ts`) usa ESTE número: subiu o
  * envelope, sobe junto.
  */
-export const MAX_PINTA_BACKUP_ENVELOPE_VERSION = ARQUITETO_VERSION
+export const MAX_PINTA_BACKUP_ENVELOPE_VERSION = VISIONARIO_VERSION
 const READABLE_VERSIONS: ReadonlySet<unknown> = new Set([
   BASE_VERSION,
   OBJECTS_VERSION,
@@ -103,6 +114,7 @@ const READABLE_VERSIONS: ReadonlySet<unknown> = new Set([
   VECTOR_LAYERS_VERSION,
   INVENTOR_VERSION,
   ARQUITETO_VERSION,
+  VISIONARIO_VERSION,
 ])
 export function canReadPintaBackupEnvelope(version: unknown): version is number {
   return READABLE_VERSIONS.has(version)
@@ -111,8 +123,8 @@ export function canReadPintaBackupEnvelope(version: unknown): version is number 
 const UTF8 = new TextEncoder()
 
 /**
- * ⚠️ As versões até 7 têm UM dígito e o cabeçalho mede os mesmos bytes que o da v1. A v10, a v11 e
- * a v12 têm um byte a mais: o medidor incremental do backup soma `WIDE_HEADER_EXTRA_BYTES` quando
+ * ⚠️ As versões até 7 têm UM dígito e o cabeçalho mede os mesmos bytes que o da v1. A v10, a v11, a
+ * v12 e a v13 têm um byte a mais: o medidor incremental do backup soma `WIDE_HEADER_EXTRA_BYTES` quando
  * algum desenho pede uma delas (`assetNeedsWideEnvelope`).
  */
 function jsonHeader(version: number): string {
@@ -581,6 +593,7 @@ export function assetNeedsV5(asset: PintaAsset): boolean {
  * o arquivo inteiro com recado, em vez de importar os mapas cortados.
  */
 export function envelopeVersionFor(assets: readonly PintaAsset[]): number {
+  if (assets.some(assetNeedsV13)) return VISIONARIO_VERSION
   if (assets.some(assetNeedsV12)) return ARQUITETO_VERSION
   if (assets.some(assetNeedsV11)) return INVENTOR_VERSION
   if (assets.some(assetNeedsV10)) return VECTOR_LAYERS_VERSION
@@ -635,11 +648,22 @@ export function assetNeedsV12(asset: PintaAsset): boolean {
 }
 
 /**
- * O envelope deste desenho tem dois dígitos (10, 11 ou 12)? Só os testes do vetor e do pixel, que
+ * O desenho GRAVA o trabalho do Visionário (ou versões no pixel, 18/12/2026)? Só o envelope 13
+ * descreve. Decide pelo que os gravadores escrevem agora (`withPintaWriterGates`): no passo A os
+ * campos saem e o envelope não sobe.
+ */
+export function assetNeedsV13(asset: PintaAsset): boolean {
+  return assetNeedsVisionarioEnvelope(withPintaWriterGates(asset))
+}
+
+/**
+ * O envelope deste desenho tem dois dígitos (10 a 13)? Só os testes do vetor e do pixel, que
  * são baratos (o medidor chama isto para cada desenho da galeria na carga).
  */
 function assetNeedsWideEnvelope(asset: PintaAsset): boolean {
-  return assetNeedsV12(asset) || assetNeedsV11(asset) || assetNeedsV10(asset)
+  return (
+    assetNeedsV13(asset) || assetNeedsV12(asset) || assetNeedsV11(asset) || assetNeedsV10(asset)
+  )
 }
 
 /** O desenho usa algo que só o envelope v2 descreve (objetos, peças por camada)? */

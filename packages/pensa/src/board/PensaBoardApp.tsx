@@ -168,18 +168,18 @@ function BoardWorkspace({
   const doc = state.board?.document,
     selected = doc?.nodes.find((node) => node.id === selection) ?? null
   const blocked = state.blocked || asking
-  // O quadro da Faísca (15/12/2026): os cinco lugares, fora da aula. O quadro inicial antigo vira
+  // O quadro da Faísca (15/12/2026): os cinco lugares, inclusive na atividade compatível. O quadro inicial antigo vira
   // os lugares só em memória (grava na primeira mudança); o que não cabe abre no quadro livre.
   // "Mais coisas, para um adulto" abre o quadro livre daquele quadro, até voltar.
   const [freeBoard, setFreeBoard] = useState<string | null>(null)
   const faiscaDoc = useMemo(
-    () => (doc && bandVisual === 'faisca' && !lesson ? upgradeFaiscaBoard(doc) : null),
-    [doc, bandVisual, lesson],
+    () => (doc && bandVisual === 'faisca' ? upgradeFaiscaBoard(doc) : null),
+    [doc, bandVisual],
   )
   const faiscaView = useMemo(() => (faiscaDoc ? faiscaSlots(faiscaDoc) : null), [faiscaDoc])
   const faiscaOn = faiscaView !== null && freeBoard !== (state.board?.id ?? null)
   // As telas da Faísca (galeria e quadro) têm o cabeçalho e o apoio delas (canvas "Pensa Faísca").
-  const faiscaScreen = faiscaGallery && (!doc || faiscaOn)
+  const faiscaScreen = (faiscaGallery && !doc) || faiscaOn
   // "Fazer no Estúdio": grava o quadro ANTES de sair (o Estúdio relê a ideia do servidor) e só
   // leva a história lida do que foi gravado. Quadro com algo nos lugares já foi gravado no
   // formato dos cinco lugares (a conversão em memória grava na primeira mudança).
@@ -860,20 +860,20 @@ function BoardWorkspace({
             onRedo={() => state.travel('redo')}
             adapter={adapter}
             onDraftChange={setEditing}
-            onBack={state.back}
+            {...(lesson ? {} : { onBack: state.back })}
             backDisabled={state.busy || state.dirty || editing}
             onOpenFree={() => setFreeBoard(state.board?.id ?? null)}
             onDownload={() => download(faiscaDoc)}
             versions={faiscaVersions}
             linked={Boolean(state.board && inStudio.has(state.board.id))}
             {...(lesson ? {} : { onDelete: () => setDeleting(true) })}
-            {...(adapter.onOpenStudio && state.board
+            {...(!lesson && adapter.onOpenStudio && state.board
               ? { onOpenStudio: () => openInStudio(adapter.onOpenStudio, state.board?.id) }
               : {})}
           />
         ) : (
           <>
-            {faiscaView && !lesson ? (
+            {faiscaView ? (
               <button
                 type="button"
                 className="pz-btn pz-btn--card pz-board__back-faisca"
@@ -881,6 +881,24 @@ function BoardWorkspace({
                 onClick={() => setFreeBoard(null)}
               >
                 Voltar ao quadro da história
+              </button>
+            ) : null}
+            {lesson &&
+            bandVisual === 'faisca' &&
+            !doc.nodes.length &&
+            !doc.links.length &&
+            !doc.plan &&
+            !adapter.readOnly ? (
+              <button
+                type="button"
+                className="pz-btn pz-btn--card"
+                disabled={blocked || editing}
+                onClick={() => {
+                  setFreeBoard(null)
+                  state.change({ ...faiscaStarterBoard(), title: doc.title })
+                }}
+              >
+                Montar uma história
               </button>
             ) : null}
             <label className="pz-board__title">

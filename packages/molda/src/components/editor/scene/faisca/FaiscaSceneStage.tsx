@@ -22,6 +22,7 @@ import { type JSX, type ReactNode, useEffect } from 'react'
 import { COPY } from '../../../../core/copy'
 import { FAISCA_SCENE_COPY } from '../../../../core/faiscaSceneCopy'
 import { SCENE_STACK_STEP } from '../../../../scene/placement'
+import type { SceneSection } from '../../../../viewport/planoDoCorte'
 import type {
   SceneTransformActions,
   SceneViewportFactory,
@@ -59,6 +60,9 @@ export function FaiscaSceneStage({
   quad = false,
   bottom,
   groundLabels,
+  isolation = null,
+  projection,
+  section,
 }: {
   workshop: ReturnType<typeof useSceneWorkshop>
   /** As ações do arrasto na mesa (as da oficina, com o assentar ao soltar). */
@@ -70,7 +74,16 @@ export function FaiscaSceneStage({
   onViewport(viewport: SceneViewportPort | null): void
   onTurn(direction: -1 | 1): void
   onMove(arrow: FaiscaArrow): void
-  band?: 'faisca' | 'explorador' | 'construtor' | 'inventor' | 'arquiteto'
+  band?: 'faisca' | 'explorador' | 'construtor' | 'inventor' | 'arquiteto' | 'visionario'
+  /** "Ver só a peça escolhida" do Visionário: o isolamento de sessão da oficina (`null` = tudo). */
+  isolation?: readonly string[] | null
+  /** A Cônica do Visionário (`setProjection`); ausente = o palco não pede nada (ortográfico). */
+  projection?: 'perspective' | 'orthographic'
+  /**
+   * O Corte do Visionário (`setSection`, só na tela); `null` tira o corte; ausente = o palco não
+   * pede nada (as outras faixas).
+   */
+  section?: SceneSection | null
   /** As "4 vistas" do Inventor (`setQuadView`). */
   quad?: boolean
   /** O que fica embaixo do palco (a barra de vistas do Inventor). */
@@ -93,15 +106,15 @@ export function FaiscaSceneStage({
   overlay?: ReactNode
 }): JSX.Element {
   const construtor = band === 'construtor'
-  // O Arquiteto (17/12/2026) usa o palco do Inventor.
-  const inventor = band === 'inventor' || band === 'arquiteto'
+  // O Arquiteto (17/12/2026) e o Visionário (18/12/2026) usam o palco do Inventor.
+  const inventor = band === 'inventor' || band === 'arquiteto' || band === 'visionario'
   // O Construtor e o Inventor desenham como o Explorador (cartas e avisos dentro do palco).
   const explorador = band === 'explorador' || construtor || inventor
   const chosen = workshop.selected.length > 0
   const stage = useSceneViewport({
     document: workshop.document,
     selection: locked ? [] : workshop.selected,
-    isolation: null,
+    isolation,
     select: (id, additive) => {
       if (locked) return
       if (onSelect) onSelect(id, additive)
@@ -138,6 +151,14 @@ export function FaiscaSceneStage({
     if (view === 'mesa') viewport?.setTurntableStop?.(stop)
     else viewport?.setView(view)
   }, [viewport, stop, view])
+  useEffect(() => {
+    // Só quem pede (o Visionário) troca a projeção; as outras faixas seguem ortográficas.
+    if (projection) viewport?.setProjection?.(projection)
+  }, [viewport, projection])
+  useEffect(() => {
+    // Só quem pede (o Visionário, nas Vistas) corta; as outras faixas nunca chamam.
+    if (section !== undefined) viewport?.setSection?.(section)
+  }, [viewport, section])
   const zappy = <FaiscaZappy text={phrase} listen={listen} />
   const aviso = workshop.message ? (
     <p role="alert" className="mld-fx-aviso">

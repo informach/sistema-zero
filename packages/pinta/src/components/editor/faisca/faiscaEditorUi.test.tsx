@@ -189,9 +189,9 @@ describe('o trilho e as cartas', () => {
       within(mexer)
         .getAllByRole('button')
         .map((b) => b.getAttribute('aria-label')),
-    ).toEqual(['Maior', 'Menor', 'Copiar', 'Na frente', 'Atrás', 'Tirar'])
+    ).toEqual(['Levar', 'Maior', 'Menor', 'Copiar', 'Na frente', 'Atrás', 'Tirar'])
     // Os rótulos ficam embaixo dos ícones.
-    expect(mexer.textContent).toBe('MaiorMenorCopiarNa frenteAtrásTirar')
+    expect(mexer.textContent).toBe('LevarMaiorMenorCopiarNa frenteAtrásTirar')
     fireEvent.click(instrumento('Apagar'))
     expect(grupo(COPY.faisca.thickness) !== null).toBe(true)
   })
@@ -224,6 +224,22 @@ describe('o trilho e as cartas', () => {
 })
 
 describe('formas, peças e o Mexer', () => {
+  test('Levar muda a posição por toque e um desfazer devolve a figura', async () => {
+    await abrir()
+    fireEvent.click(instrumento('Formas'))
+    fireEvent.click(screen.getByRole('button', { name: 'Bola' }))
+    const x = () => Number(palco().querySelector('ellipse')?.getAttribute('cx'))
+    const antes = x()
+    const levar = screen.getByRole('button', { name: 'Levar' })
+    fireEvent.click(levar)
+    expect(levar.getAttribute('aria-pressed')).toBe('true')
+    tocarNoPalco(155, 180)
+    expect(levar.getAttribute('aria-pressed')).toBe('false')
+    expect(x()).toBeCloseTo(155, 0)
+    fireEvent.click(desfazer())
+    expect(x()).toBe(antes)
+  })
+
   test('uma forma entra no meio, só o contorno na cor escolhida, com UM desfazer, e o trilho vai para o Mexer', async () => {
     await abrir()
     expect(desfazer().disabled).toBe(true)

@@ -93,7 +93,8 @@ export function evaluateActivityInteraction(
   }
 
   if (definition.kind === 'justification' && state.kind === 'justification') {
-    if (!state.answer.trim())
+    if (state.blank) return result(false, 'Ficou em branco.', 'Ficou em branco.')
+    if (!state.answer.trim() && !state.drawing && !state.voice)
       return result(
         false,
         'Conte como você pensou antes de registrar sua resposta.',
@@ -246,7 +247,9 @@ export function isActivityInteractionAnswered(
       readActivityNumericAnswer(definition.config, definition.solution, state.answer).valid
     )
   if (definition.kind === 'justification' && state.kind === 'justification')
-    return state.answer.trim().length > 0
+    return (
+      state.blank === true || state.answer.trim().length > 0 || !!state.drawing || !!state.voice
+    )
   return false
 }
 

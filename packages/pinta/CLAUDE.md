@@ -1,5 +1,121 @@
 # CLAUDE.md — @sistemazero/pinta
 
+## O Pinta do Visionário (18/12/2026)
+
+Plano: `~/.claude/plans/implemmente-a-proposta-transient-spindle.md` (§2, §5), prancha 3 do canvas
+"Pinta e Molda para o Visionário". O personagem e o cenário VETORIAIS do Visionário (15–17) abrem no
+`FaiscaVectorEditor` com `band="visionario"`, que só monta o `VisionarioEditor` (partes em
+`faisca/Visionario*.tsx`, `visionario.ts` puro, `visionarioCopy.ts` fora do `COPY`). Portão no
+`EditorScreen`: `creationEditorBand('visionario')` (pede `VISIONARIO_FORMATO.grava` e os do Arquiteto
+e do Inventor) + `naAulaVale`, só `vector-sprite`/`vector-background`. Desligado = editor comum.
+O pixel do Visionário é outra frente (`faisca/pixel/**`).
+
+- **O Arquiteto por baixo**: o trabalho do Arquiteto (`arquiteto`: critérios, comparação, decisões,
+  referências, cores com nome, setas) segue igual; o que é só do Visionário mora em `visionario`
+  (`@sistemazero/core/creations/visionario-work`), sempre por `comVisionario(asset, parte)`, que passa
+  pelo `sanitizeVisionarioWork` do núcleo (vazio tira o campo). ⭐ O critério da Proposta da pessoa é
+  o critério do Arquiteto com o MESMO id (`novoCriterioNaProposta`): o Comparar vota e os Contextos
+  conferem o mesmo critério. Na tela, `ajuda` = "Contribuição", `zappy` = "Sugestão de IA",
+  `reuso` = "Referência"; licença e "como entrou e o que mudei" por id de referência.
+- **Trilho em grupos** (`VISIONARIO_TOOLS`, `GRUPOS_DO_TRILHO`): Escolher (Escolher V, Pontos A, Mão
+  H), Desenhar (Lápis B, Caneta P, Linha L, Formas U = Retângulo e Círculo, Polígono Y, Estrela S,
+  Texto T), Cor (Balde G, Degradê, Pegar cor I), Combinar (Misturar, Apagar E). Polígono e Estrela
+  são novos: marca #A3271F e a `CartaNova` do Arquiteto (ganhou `info?`) até a primeira vez
+  (`sz:pinta:visionario:usadas`, que também guarda o "alinhar"); lados/pontas 3 a 12 na carta.
+  Degradê e Misturar seguem sem letra (o dicionário comum não tem D/M).
+- **Desenhar**: "Protótipo | Arte final" (`faseDe`: sem fase escrita = protótipo). No protótipo a
+  paleta da tela são 4 cinzas (`CinzasDoPrototipo`, também na carta da ferramenta) e o cartão "o que
+  este protótipo quer verificar" (os critérios da Proposta e o resumo dos testes). "Passar para a
+  arte final" = `passarParaArte`: `saveVectorVersion("Protótipo")` + `fase`/`prototipoVersao` num
+  commit. Composição: "Alinhar e distribuir" (novo) pelo `alignSelected`/`distributeSelected` do
+  escopo (`alignSelectedUnits`/`distributeSelectedUnits` com máscara), um commit cada.
+- **Comparar**: o do Arquiteto. O critério com "N KB" (`metaDePeso`) é MEDIDO, não votado: o peso
+  dos dois retratos (`pesoDoRetrato`) contra a meta vira a nota (`notaDoPeso`) só na tela
+  (`ColunaComparar` ganhou `medidos?`); "Ficar com" grava essa nota junto, no mesmo commit.
+- **Testar**: Contextos (o `ColunaConferir`/`PalcoConferir` do Arquiteto; critério novo vai para a
+  Proposta), Pessoas e Custo. Pessoas: "A pessoa topou ajudar" e "Ela sabe que pode parar" são só
+  estado da tela (NUNCA gravados) e liberam "Mostrar por 5 s" (`MOSTRAR_POR.ms`; o desenho no tamanho
+  do jogo, sem nome; com menos movimento nada anima); a intenção do desenho fica em
+  `intencoes[asset.id]`; pergunta aberta, tarefa ou escrita (com o aviso de `perguntaInduz`; o
+  registro dela sai como `induz`, fora da conta do `resumoDosTestes`); registros sem dado pessoal
+  (rótulo ≤ 40); "Virar decisão" (`decisaoDosTestes`) escreve no diário do Arquiteto num commit. Na
+  aula a aba Pessoas só existe com `proposta.pedirTeste`. Custo: formas, pontos (`custoDoDesenho`) e
+  peso do `.pinta.json` (`pesoDoArquivo`), calculados só com a aba montada; a meta da Proposta;
+  "Simplificar num estudo" = `abrirEstudo` + `simplificarDesenho` (o `smoothPath` do pincel nos
+  traços) num commit, "Voltar ao desenho" pelo `sairDoEstudo` do Arquiteto.
+- **Estados**: os do Arquiteto (setas no documento; SEM a migração das setas do aparelho, que é só
+  do Arquiteto) + a intenção por animação (`IntencaoDoEstado`, `intencoes[animId]`).
+- **Painéis** (um por vez, Esc fecha): Proposta (objetivo/público; critérios com "Pessoas: n de m";
+  primeira versão e fora; marcos com Começar/Terminar, o real ±1, Renegociar com recado obrigatório;
+  a nota de `folgaDasEstimativas`; as contas dos marcos e do `novoAprender` delegam ao núcleo,
+  `visionarioNovoMarco` e irmãs em `core/creations/visionario-work.ts`, comuns ao Molda), Decisões e Versões (os do Arquiteto), Entrega (ficha: para quem,
+  como usar, créditos com licença e "o que mudei", limites com "Trazer do que registrei", Baixar,
+  Exportar, Usar no jogo pelo `prontoParaOJogo`, "Trazer de volta"; "entregar não publica") e Apoios
+  (Começar por aqui = estudos numa cópia; Aprofundar = critério novo na Proposta; "O que eu quero
+  aprender" com o "Como fazer" do `askHelp`; "Pedir orientação à equipe" pelo
+  `PintaHostChrome.askGuidance?` novo em `core/types.ts`, ausente = some; as chaves).
+- **Rodapé**: linha de estado (`role=status`); o Zappy só com "Pedir uma dica" (o apoio "O Zappy só
+  quando eu pedir" desligado volta ao rodapé do Arquiteto). O Ouvir só lê frase fixa da plataforma.
+- **Aula**: `useFaixaNaAula` (some o não liberado; sem estudo, Voltar, "Trazer de volta" nem "Usar no
+  jogo"; "Pronto!" envia o bloco). A Proposta da aula mostra objetivo/público/critérios da parte
+  (`proposta` do `<PintaLesson lessonBrief>`) só para ler; objetivo e público nunca são gravados.
+  ⭐ Os critérios da parte entram no documento como no Molda (`comCriteriosDaParte` em
+  `visionario.ts`, comum ao vetor e ao pixel): ids `parte-N`, na Proposta com origem `parte` e no
+  Arquiteto como hipótese sem contexto, na PRIMEIRA gravação da Proposta ou de um teste (as duas
+  cascas dão ao painel Proposta e ao Pessoas o documento com eles, `assetDaProposta`, e o critério
+  novo dos Contextos/Aprofundar também os leva). Daí em diante são votados no Comparar, conferidos
+  nos Contextos e ligados aos testes; na Proposta seguem só para ler (no bloco da aula, nunca na
+  lista da pessoa: sem apagar nem renomear). Os que a pessoa acrescenta entram com origem `meu`.
+- CSS no bloco "O PINTA DO VISIONÁRIO" do fim do `pinta.css` (toque 44, raio 12, contorno 1, degrau
+  2, ladrilho 28, chão #F4F6FB; #A3271F só nas marcas de novo).
+
+Testes: `faisca/visionarioEditorUi.test.tsx` (portão nas duas posições, trilho e letras, carta nova,
+protótipo → arte num desfazer, alinhar num desfazer, Pessoas com consentimento/induz/registro/"Virar
+decisão", Custo com o estudo, Comparar medido, Estados, Proposta, Entrega, Apoios, rodapé, aula) e
+`faisca/visionario.test.ts` (puros).
+
+## O formato do Visionário (18/12/2026)
+
+`core/visionarioFormat.ts` (molde do `core/arquitetoFormat.ts`): o campo `visionario`
+(`@sistemazero/core/creations/visionario-work`, saneado pelo núcleo; vazio some) no vetor leva o
+carimbo `PINTA_VECTOR_VISIONARIO_SCHEMA` (4, vence o 3, também com o `arquiteto` ao lado);
+`PINTA_VECTOR_MAX_SCHEMA` = 4, o 5 é recusado. O pixel lê o campo pelo `sanitizePixelWork`
+(`PIXEL_FAIXA_KEYS` ganhou `visionario`). Envelope `.pinta.json` 13 (`assetNeedsV13`) com o campo
+no vetor ou no pixel; `MAX_PINTA_BACKUP_ENVELOPE_VERSION` (e o `MAX_LESSON_GALLERY_VERSION` da aula)
+= 13. Gravadores pelo `withPintaWriterGates`: sem `VISIONARIO_FORMATO.grava` o campo sai do vetor e
+do pixel (no pixel também sem `FAIXA_NO_PIXEL.liga`), byte a byte como antes. As impressões o
+ignoram (`semTrabalhoDoArquiteto` tira os dois campos; `conteudoDoPixelParaConferir` também) e o
+retrato das versões nunca o guarda. Teste: `core/vectorVisionarioFormat.test.ts` (os testes de
+"futuro" dos outros formatos passaram a usar o carimbo 5 e o envelope 14).
+
+**Versões no pixel (18/12/2026, plano `implemmente-a-proposta-transient-spindle.md` §A)**: decisão
+dela, as versões do pixel moram NO DESENHO (viajam com a conta, como as do vetor). `versions?:
+PintaPixelVersion[]` no `pixel-sprite` e no `pixel-background` (`core/project.ts`). O retrato
+(`PintaPixelVersionSnapshot`) guarda paleta (`paletteId`, `customPalette`, `extraColors`), camadas e
+quadros (sprite: `frameWidth`/`frameHeight` + animações com os cels por camada; cenário:
+`width`/`height` + `cels`), com os bitmaps CODIFICADOS (`EncodedBitmap` do `core/bitmapCodec.ts`,
+RLE em base64): o retrato é JSON puro e passa pela nuvem (o `pintaAssetToWire` espalha o asset), pelo
+`.pinta.json` (o `encodeAsset`/`decodeAsset` também) e pelo IndexedDB sem codec novo. Nunca guarda
+trabalho de faixa (plano, conferências, créditos, Arquiteto, Visionário). Funções puras em
+`core/pixelVersions.ts` (`snapshotPixelAsset`, `savePixelVersion`, `restorePixelVersion` com
+"Antes de voltar a …", `quadroDoRetratoDoPixel` para a miniatura), sobre o
+`appendNamedVersion`/`restoreNamedVersion` do núcleo (medida padrão: o JSON). Leitor
+`sanitizePixelVersions` (tetos `CREATION_VERSION_LIMITS`, saem as mais antigas): o retrato é
+ESTRITO (tamanho, nº de camadas = cels por quadro, e o RLE tem de cobrir exatamente o quadro,
+conferido por `sanitizeEncodedBitmap` SEM alocar o bitmap); retrato torto tira só a versão, nunca o
+desenho. O tamanho do retrato é o dele (voltar a um retrato de outro tamanho troca o tamanho, como
+no vetor). Gravadores: `withVisionarioWriterGate` tira as `versions` do pixel sem
+`VISIONARIO_FORMATO.grava`, e `withPintaWriterGates` sem `FAIXA_NO_PIXEL.liga`; com elas,
+envelope 13 (`assetNeedsVisionarioEnvelope`). As impressões (`conteudoDoPixelParaConferir`, logo
+`impressaoDoPixel`) ignoram as versões; a do bloco de aula (`assets/lessonFingerprint.ts`) as
+CONTA, como já conta as do vetor (nenhuma das duas tira `versions`). Histórico: o
+`retainedAssetBytes` conta o JSON das versões do pixel e o `sharedAssetParts` as entrega como parte
+compartilhada (chave = a lista, que passa igual entre passos). ⚠️ O pixel NÃO tem carimbo: um
+leitor anterior apaga `versions` calado ao regravar. A produção precisa receber este leitor no
+MESMO passo A do Visionário, antes do `grava` ligado (com o `grava` já ligado nesta branch, o
+leitor e o gravador sobem juntos; uma aba antiga aberta ainda pode regravar sem as versões).
+Testes: `core/pixelVersions.test.ts` e `core/pixelVisionarioFormat.test.ts`.
+
 ## O Pinta do Arquiteto (17/12/2026)
 
 Plano: `~/.claude/plans/cantinho-do-adulto-fica-quirky-peach.md` (§1, §4), prancha 3 do canvas
@@ -134,6 +250,46 @@ Pinta em pixel por padrão, e o bloco usa a tela da faixa de quem estuda.
   Conferir no jogo, só fora da aula com `projectRef` + `sendToStudio`, pede as três conferências
   (flush + `buildStudioMapBundle` + `sendToStudio`, como o Inventor). As falas destes passos nunca
   levam o nome do critério nem do desenho (o Ouvir do rodapé as lê).
+- **Visionário no pixel (18/12/2026)** (plano `implemmente-a-proposta-transient-spindle.md` §3,
+  `pixel/PixelVisionario.tsx`): portão `creationEditorBand('visionario')` (pede
+  `VISIONARIO_FORMATO.grava` e os do Arquiteto/Inventor) + `FAIXA_NO_PIXEL.liga` + `naAulaVale`. É o
+  Arquiteto inteiro (`faixaChega(band, 'arquiteto')`: mesmas ferramentas e letras, 12 quadros, cores
+  com nome, Comparar, Decisões, Estados, Plano, Conferir no jogo) com: Proposta, Entrega (no lugar
+  do Arquivo: ficha, créditos com licença, limites, `.pinta.json`/PNG só com `podeExportar` e "Usar
+  no jogo" só fora da aula com `projectRef` + `sendToStudio`, liberado pelas três conferências) e os
+  Apoios do Visionário (só `zappySoQuandoPedir`, `ouvir`, `menosMovimento`, `tritanopia` pelo
+  `chaves`, e o papel de seda como `children`), todos os painéis do VETOR por import. Para isso os
+  tipos foram ALARGADOS sem mudar o vetor: `comArquiteto` aceita `{arquiteto?}`;
+  `novoCriterioNaProposta`/`decisaoDosTestes` aceitam `DocumentoDaFaixa` (`visionario.ts`);
+  `PainelProposta`/`PainelEntrega`/`PainelApoiosDoVisionario`/`ColunaPessoas` são genéricos no
+  documento; `IntencaoDoEstado` aceita qualquer personagem com `animations`; `FaseDoDesenhoBloco`
+  ganhou `arteNota?`. Testar (pílula, `PainelTestarDoPixel`): Contextos = `CorpoDosContextos` (o miolo
+  do `PainelContextos`, que virou casca dele) com `naProposta` (o critério novo entra no Arquiteto e
+  na Proposta com o MESMO id); Pessoas = `PalcoMostrarPixel` (o quadro achatado no tamanho do jogo,
+  sem nome) + `ColunaPessoas` (consentimento só na tela; na aula só com `proposta.pedirTeste`);
+  Custo = `ColunaCustoDoPixel` (`custoDoPixel`: quadradinhos pintados e cores usadas nos quadros
+  achatados, quadros; `pesoDoPixel` = `.pinta.json`, com as versões, como o do vetor; meta da
+  Proposta; sem "Simplificar"). Protótipo | Arte final: a paleta mostrada vira as 4 cores DA PALETA
+  mais perto do cinza (`cinzasDaPaleta`, do claro ao escuro; a cor na mão é puxada para elas).
+  Rodapé: linha de estado e o Zappy só com "Pedir uma dica" (a dica do painel aberto); o Ouvir lê a
+  frase da ferramenta quando o recado tem texto da pessoa (`setRecado(texto, fixa)`).
+  - **Versões no desenho (18/12/2026)** (formato em "O formato do Visionário"): "Passar para a
+    arte final" = `passarParaArteNoPixel` (`pixel/versoesDoPixel.ts`): a versão "Protótipo" +
+    `fase`/`prototipoVersao` num commit (a nota da arte é a do vetor, `V.arteNota`; volta ao
+    protótipo = só a fase). Pílula Versões (só no Visionário, depois de Decisões):
+    `PainelVersoesDoPixel` (`pixel/PixelVersoes.tsx`, as classes do `PainelVersoes` do vetor, sem o
+    lado a lado): miniatura do primeiro quadro achatado do retrato com a paleta DELE, "Guardar
+    versão" com o porquê e "Voltar a esta" (guarda "Antes de voltar a …"), um commit cada; voltar
+    acerta a sessão (animação/camada que sumiram, quadro 0). Apoios: "Começar por aqui" com os
+    `V.estudos` do vetor (`onEstudo` do `PainelApoiosDoVisionario`): `abrirEstudoNoPixel` guarda a
+    versão temporária "Antes do estudo de …", a faixa "Voltar ao desenho" (`.pin-arquiteto-estudo`)
+    chama `sairDoEstudoNoPixel` (o desenho volta, o estudo fica em Versões como "Estudo de …").
+    Entrega: "Trazer de volta" (`onTrazer`) pelo `faisca/useTrazerDeVolta.ts`, o hook comum que saiu
+    do `useArquivoVetorial` (mesmo caminho da galeria: `readPintaBackupFile`, o leitor da oficina,
+    `gallery.importAssets`). Na aula: sem estudo e sem "Trazer de volta". O Comparar do pixel
+    (Arquiteto e Visionário) segue guardando a A no aparelho.
+  Raiz `.pin-pixel--arquiteto.pin-pixel--visionario` (CSS no bloco "O PIXEL DE CADA FAIXA": toque 44,
+  raio 12, contorno 1, degrau 2, ladrilho 28).
 - ⚠️ Fora do escopo: "Ajustar o quadro" no pixel; "Usar no jogo" do Inventor no pixel (só o
   Arquiteto tem); "Testar as duas no jogo" e o "caso em que a escolhida perde" do Comparar do
   vetor; os contextos ligados ao mesmo tempo (no pixel, um por vez). Frases em
@@ -141,7 +297,11 @@ Pinta em pixel por padrão, e o bloco usa a tela da faixa de quem estuda.
 - Testes: `faisca/pixel/faiscaPixelEditorUi.test.tsx` (portão por faixa e formato, tileset no
   comum, ferramentas e letras por faixa, um Desfazer por ação, teto das camadas, Plano, Conferir com
   "Mudou depois", Arquiteto, Estados, aula com curadoria e `onFinish`; pedaço girado e espelhado
-  num Desfazer, critérios, Comparar com "Ficar com a A", Arquivo e "Usar no jogo"),
+  num Desfazer, critérios, Comparar com "Ficar com a A", Arquivo e "Usar no jogo"; o Visionário:
+  portão nas duas posições, trilho, Protótipo | Arte final guardando o protótipo num Desfazer,
+  Versões com miniatura, guardar e voltar, o estudo que abre e volta, "Trazer de volta" fora da aula
+  e ausente nela, Proposta, Testar com Contextos, Pessoas e Custo, Entrega, rodapé e aula com
+  Pessoas a pedido),
   `pixel/pixelFaixa.test.ts` (com as contas do Arquiteto) e `pixel/selection.test.ts`
   (`rotateFloatingInside`).
 

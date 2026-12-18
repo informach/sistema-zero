@@ -56,6 +56,21 @@ describe('"Meus desenhos" do quadro da Faísca no host', () => {
     expect(asked).toEqual([[SVG, PENSA_PINTA_IMAGE_MAX_SIDE]])
   })
 
+  test('depois de atualizar a lista, não usa o desenho que saiu da galeria', async () => {
+    let items = gallery()
+    const drawings = createPensaPintaDrawings('perfil-1', {
+      listGallery: async () => items,
+      rasterize: async () => WEBP,
+    })
+    const signal = new AbortController().signal
+    await drawings.list(signal)
+    items = []
+    await drawings.list(signal)
+    await expect(drawings.image('sol', signal)).rejects.toThrow(
+      'Este desenho não está mais na galeria.',
+    )
+  })
+
   test('um id ainda não lido relê a galeria; o que sumiu dá a frase certa', async () => {
     let reads = 0
     const drawings = createPensaPintaDrawings('perfil-1', {

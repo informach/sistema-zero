@@ -25,6 +25,7 @@ import { createPensaLessonTransport, preparePensaLessonDraft } from '../../lib/p
 import { createPensaLessonStore } from '../../lib/pensa-lesson-store'
 import type { PensaBlock, PensaStateView } from '../../lib/types'
 import { useCreatorPresentationState } from '../creator/use-creator-presentation-state'
+import { renderZappyPlatformListen } from '../creator/zappy-platform-listen'
 import { EsperaDaFaixa, NaoAbriuDaFaixa } from '../estados/estados-da-faixa'
 import {
   LessonDraftStatus,
@@ -279,6 +280,7 @@ function PensaBlockSession({
         viewerId,
         mode: player?.creatorBand === 'realizador' ? 'adult' : 'kids',
         transport,
+        ...(player?.creatorZappyVoice ? { renderPlatformListen: renderZappyPlatformListen } : {}),
         readOnly: readOnly || invalid,
         onOpenGame() {},
         onOpenMission() {},
