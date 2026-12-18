@@ -75,3 +75,9 @@ bun test packages/core/tests/activity-games-inventor-financas.test.ts packages/c
 ```
 
 Depois do deploy de Members, Admin e Kids, selecione apenas `docs/aulas-interativas/inventor/educacao-financeira/nativo/educacao-financeira-inventor-basico-jogos-03.biblioteca.json` no fluxo autenticado de staging. Confira as 46 origens na prévia antes de atualizar e audite as revisões vigentes depois da publicação. No Kids, confira o mapa em duas abas, as 138 estrelas e a retomada após pausa. Teste a troca de motor no jogo 1 e compare as quedas de 9% e 10% no jogo 43. Os registros numéricos do caderno seguem a tentativa. A anotação livre é local à sessão da aba.
+
+### Intermediário do Inventor
+
+O mesmo gerador do Básico também verifica o Intermediário. Execute os comandos acima e os testes de `activity-games-inventor-intermediario.test.ts`. As partes 01 e 02 continuam como fontes históricas. O catálogo seleciona apenas `docs/aulas-interativas/inventor/educacao-financeira/nativo/educacao-financeira-inventor-intermediario-jogos-03.biblioteca.json` para essa biblioteca.
+
+Em staging, confira o mesmo slug, as 46 chaves e as 138 rodadas na prévia do Admin antes da atualização autenticada. Depois da publicação, audite as 46 revisões vigentes. Teste as duas ofertas na feira, a decisão de segurança na segunda estrela da atividade 25 e a tabela mensal nas atividades 42 e 43. O palpite opcional nunca vale pontos. Somente as escolhas estruturadas vão para a tentativa. A anotação livre permanece na aba.

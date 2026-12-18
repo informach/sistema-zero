@@ -1,0 +1,1442 @@
+[
+  {
+    "key": "olitef-inventor-intermediario-autoral-dinheiro",
+    "source": "Para que existe dinheiro?",
+    "rounds": [
+      {
+        "mechanic": "fin_inventor",
+        "tier": "intermediario",
+        "accepted": [[1, 1]],
+        "reason": -1,
+        "explanation": "A banca comprou a pipa. Lia pagou a bola sem precisar trocar diretamente.",
+        "lesson": "Confira se cada pessoa quer o que a outra oferece."
+      },
+      {
+        "mechanic": "fin_inventor",
+        "tier": "intermediario",
+        "accepted": [[1, 1]],
+        "reason": -1,
+        "explanation": "R$ 7 da venda e R$ 1 da carteira pagaram os R$ 8.",
+        "lesson": "Confira se cada pessoa quer o que a outra oferece.",
+        "prediction": "Falta R$ 1"
+      },
+      {
+        "mechanic": "fin_inventor",
+        "tier": "intermediario",
+        "accepted": [[1, 1, 0]],
+        "reason": 1,
+        "explanation": "Relatório conferido.",
+        "lesson": "Eles podem combinar a troca direta, sem dinheiro."
+      }
+    ]
+  },
+  {
+    "key": "olitef-inventor-intermediario-autoral-pagamentos",
+    "source": "Dinheiro, conta, Pix e instituições",
+    "rounds": [
+      {
+        "mechanic": "fin_inventor",
+        "tier": "intermediario",
+        "accepted": [[0, 1, 2]],
+        "reason": -1,
+        "explanation": "Você relacionou os três registros ao caso.",
+        "lesson": "O Pix é um meio de pagamento. Uma seguradora assume riscos especificados na apólice."
+      },
+      {
+        "mechanic": "fin_inventor",
+        "tier": "intermediario",
+        "accepted": [[0, 1]],
+        "reason": -1,
+        "explanation": "Pagar movimenta a conta. A apólice descreve o risco coberto.",
+        "lesson": "O Pix é um meio de pagamento. Uma seguradora assume riscos especificados na apólice.",
+        "prediction": "Não"
+      },
+      {
+        "mechanic": "fin_inventor",
+        "tier": "intermediario",
+        "accepted": [[1, 0, 1]],
+        "reason": 0,
+        "explanation": "Relatório conferido.",
+        "lesson": "Só o pagamento foi devolvido. É preciso consultar a apólice."
+      }
+    ]
+  },
+  {
+    "key": "olitef-inventor-intermediario-autoral-necessidades",
+    "source": "O que importa nesta escolha?",
+    "rounds": [
+      {
+        "mechanic": "fin_inventor",
+        "tier": "intermediario",
+        "accepted": [[1, 0]],
+        "reason": -1,
+        "explanation": "A finalidade altera a prioridade da mesma compra.",
+        "lesson": "Necessidade depende da finalidade e das alternativas disponíveis."
+      },
+      {
+        "mechanic": "fin_inventor",
+        "tier": "intermediario",
+        "accepted": [[1, 0]],
+        "reason": 1,
+        "explanation": "O reparo resolve o deslocamento e deixa R$ 5 livres.",
+        "lesson": "R$ 30 + R$ 5 = R$ 35. Ainda vale decidir se o extra faz sentido.",
+        "prediction": "Reparo"
+      },
+      {
+        "mechanic": "fin_inventor",
+        "tier": "intermediario",
+        "accepted": [[1, 0, 1]],
+        "reason": 2,
+        "explanation": "Relatório conferido.",
+        "lesson": "O uso necessário muda a prioridade dele."
+      }
+    ]
+  },
+  {
+    "key": "olitef-inventor-intermediario-autoral-orcamento",
+    "source": "Entradas, saídas e saldo",
+    "rounds": [
+      {
+        "mechanic": "fin_inventor",
+        "tier": "intermediario",
+        "accepted": [[1, 1, 0, 1]],
+        "reason": -1,
+        "explanation": "R$ 220 − R$ 110 + R$ 5 = R$ 115.",
+        "lesson": "Identifique se o dinheiro entrou ou saiu."
+      },
+      {
+        "mechanic": "fin_inventor",
+        "tier": "intermediario",
+        "accepted": [[1, 1, 0, 1]],
+        "reason": -1,
+        "explanation": "R$ 240 − R$ 120 + R$ 10 = R$ 130.",
+        "lesson": "Identifique se o dinheiro entrou ou saiu.",
+        "prediction": "Aumenta"
+      },
+      {
+        "mechanic": "fin_inventor",
+        "tier": "intermediario",
+        "accepted": [[0, 2]],
+        "reason": 1,
+        "explanation": "Dados conferidos.",
+        "lesson": "R$ 110. A última parcela seria subtraída."
+      }
+    ]
+  },
+  {
+    "key": "olitef-inventor-intermediario-autoral-precos",
+    "source": "Comparar o que realmente se compra",
+    "rounds": [
+      {
+        "mechanic": "fin_inventor",
+        "tier": "intermediario",
+        "accepted": [[1, 1, 0, 0, 0]],
+        "reason": -1,
+        "explanation": "A custa R$ 2 a menos. A custa R$ 44 e B, R$ 46.",
+        "lesson": "Inclua o frete uma única vez."
+      },
+      {
+        "mechanic": "fin_inventor",
+        "tier": "intermediario",
+        "accepted": [[1, 1, 0, 0, 0]],
+        "reason": 2,
+        "explanation": "A custa R$ 2 a menos. A custa R$ 50 e B, R$ 52.",
+        "lesson": "Em A, R$ 50 ÷ 5 dá R$ 10. Em B, R$ 52 ÷ 4 dá R$ 13.",
+        "prediction": "Loja A"
+      },
+      {
+        "mechanic": "fin_inventor",
+        "tier": "intermediario",
+        "accepted": [[1, 2]],
+        "reason": 0,
+        "explanation": "Dados conferidos.",
+        "lesson": "B, por R$ 1."
+      }
+    ]
+  },
+  {
+    "key": "olitef-inventor-intermediario-autoral-metas",
+    "source": "Quanto falta e em quanto tempo?",
+    "rounds": [
+      {
+        "mechanic": "fin_inventor",
+        "tier": "intermediario",
+        "accepted": [[4]],
+        "reason": -1,
+        "explanation": "Quatro aportes de R$ 20 completam os R$ 100.",
+        "lesson": "Se a divisão deixar resto, confira a semana seguinte."
+      },
+      {
+        "mechanic": "fin_inventor",
+        "tier": "intermediario",
+        "accepted": [[4]],
+        "reason": 1,
+        "explanation": "Em três semanas há R$ 95. Na quarta, R$ 120.",
+        "lesson": "R$ 95 + R$ 10 = R$ 105. O atraso depende do valor que entrar depois.",
+        "prediction": "Ainda falta"
+      },
+      {
+        "mechanic": "fin_inventor",
+        "tier": "intermediario",
+        "accepted": [[1, 0]],
+        "reason": 2,
+        "explanation": "Dados conferidos.",
+        "lesson": "R$ 30. Três aportes somam os R$ 90 que faltam."
+      }
+    ]
+  },
+  {
+    "key": "olitef-inventor-intermediario-autoral-porcentagem",
+    "source": "Uma parte de qual total?",
+    "rounds": [
+      {
+        "mechanic": "fin_inventor",
+        "tier": "intermediario",
+        "accepted": [
+          [0, 0, 1, 1],
+          [0, 1, 0, 1],
+          [0, 1, 1, 0],
+          [1, 0, 0, 1],
+          [1, 0, 1, 0],
+          [1, 1, 0, 0]
+        ],
+        "reason": -1,
+        "explanation": "Duas partes formam metade da coleção, ou 40 figurinhas.",
+        "lesson": "Divida cada total em duas partes iguais."
+      },
+      {
+        "mechanic": "fin_inventor",
+        "tier": "intermediario",
+        "accepted": [
+          [0, 0, 1, 1],
+          [0, 1, 0, 1],
+          [0, 1, 1, 0],
+          [1, 0, 0, 1],
+          [1, 0, 1, 0],
+          [1, 1, 0, 0]
+        ],
+        "reason": 0,
+        "explanation": "Duas partes formam metade da coleção, ou 60 figurinhas.",
+        "lesson": "A metade de 150 é 75. Das 75, você já separou 60.",
+        "prediction": "Aumenta"
+      },
+      {
+        "mechanic": "fin_inventor",
+        "tier": "intermediario",
+        "accepted": [[2, 0]],
+        "reason": 1,
+        "explanation": "Dados conferidos.",
+        "lesson": "Em A será metade. Em B será um terço."
+      }
+    ]
+  },
+  {
+    "key": "olitef-inventor-intermediario-autoral-descontos",
+    "source": "Desconto, aumento e nova base",
+    "rounds": [
+      {
+        "mechanic": "fin_inventor",
+        "tier": "intermediario",
+        "accepted": [[1, 1]],
+        "reason": -1,
+        "explanation": "O desconto de R$ 11 deixou o preço em R$ 99.",
+        "lesson": "O desconto incide sobre o preço com aumento."
+      },
+      {
+        "mechanic": "fin_inventor",
+        "tier": "intermediario",
+        "accepted": [[1, 1]],
+        "reason": 2,
+        "explanation": "O desconto de R$ 22 deixou o preço em R$ 198.",
+        "lesson": "O cupom tira R$ 20. O desconto anterior tirava R$ 22.",
+        "prediction": "Fica abaixo"
+      },
+      {
+        "mechanic": "fin_inventor",
+        "tier": "intermediario",
+        "accepted": [[0, 2]],
+        "reason": 0,
+        "explanation": "Dados conferidos.",
+        "lesson": "O desconto foi calculado sobre uma base maior."
+      }
+    ]
+  },
+  {
+    "key": "olitef-inventor-intermediario-autoral-juros-simples",
+    "source": "O valor inicial como referência",
+    "rounds": [
+      {
+        "mechanic": "fin_inventor",
+        "tier": "intermediario",
+        "accepted": [[0, 1], [0, 3], [0, 5], [0, 7]],
+        "reason": -1,
+        "explanation": "Segundo ganho de R$ 10. Montante de R$ 120.",
+        "lesson": "No simples, calcule os dois ganhos sobre o capital inicial."
+      },
+      {
+        "mechanic": "fin_inventor",
+        "tier": "intermediario",
+        "accepted": [[2, 5], [2, 6], [2, 7]],
+        "reason": 1,
+        "explanation": "Segundo ganho de R$ 20. Montante de R$ 240.",
+        "lesson": "A base continua em R$ 200. Os três ganhos juntos somam R$ 60.",
+        "prediction": "Será igual"
+      },
+      {
+        "mechanic": "fin_inventor",
+        "tier": "intermediario",
+        "accepted": [[0, 1]],
+        "reason": 2,
+        "explanation": "Dados conferidos.",
+        "lesson": "Entram mais R$ 20, calculados sobre R$ 200."
+      }
+    ]
+  },
+  {
+    "key": "olitef-inventor-intermediario-autoral-juros-compostos",
+    "source": "Quando os juros entram na base",
+    "rounds": [
+      {
+        "mechanic": "fin_inventor",
+        "tier": "intermediario",
+        "accepted": [[2, 4], [2, 5], [2, 6], [2, 7]],
+        "reason": -1,
+        "explanation": "Segundo ganho de R$ 11. Montante de R$ 121.",
+        "lesson": "Use o saldo já atualizado antes de calcular os próximos juros."
+      },
+      {
+        "mechanic": "fin_inventor",
+        "tier": "intermediario",
+        "accepted": [[1, 3], [1, 6], [1, 7]],
+        "reason": 0,
+        "explanation": "Segundo ganho de R$ 22. Montante de R$ 242.",
+        "lesson": "A base passou a R$ 242. Um décimo desse saldo é R$ 24,20.",
+        "prediction": "Será maior"
+      },
+      {
+        "mechanic": "fin_inventor",
+        "tier": "intermediario",
+        "accepted": [[1, 0]],
+        "reason": 1,
+        "explanation": "Dados conferidos.",
+        "lesson": "O saldo final cairia para R$ 240, com dois ganhos de R$ 20."
+      }
+    ]
+  },
+  {
+    "key": "olitef-inventor-intermediario-autoral-credito",
+    "source": "Uma parcela faz parte de um compromisso",
+    "rounds": [
+      {
+        "mechanic": "fin_inventor",
+        "tier": "intermediario",
+        "accepted": [[4]],
+        "reason": -1,
+        "explanation": "Parcelar custa R$ 20 a mais. A diferença é nominal.",
+        "lesson": "Some todas as parcelas antes de comparar."
+      },
+      {
+        "mechanic": "fin_inventor",
+        "tier": "intermediario",
+        "accepted": [[4]],
+        "reason": 2,
+        "explanation": "Parcelar custa R$ 40 a mais. A diferença é nominal.",
+        "lesson": "Dos R$ 60 pagos, R$ 45 reduzem a dívida. Essa parte se chama amortização.",
+        "prediction": "Sim"
+      },
+      {
+        "mechanic": "fin_inventor",
+        "tier": "intermediario",
+        "accepted": [[2, 0]],
+        "reason": 0,
+        "explanation": "Dados conferidos.",
+        "lesson": "É preciso considerar também quando cada parcela é paga."
+      }
+    ]
+  },
+  {
+    "key": "olitef-inventor-intermediario-autoral-inflacao",
+    "source": "O mesmo dinheiro compra a mesma coisa?",
+    "rounds": [
+      {
+        "mechanic": "fin_inventor",
+        "tier": "intermediario",
+        "accepted": [[5]],
+        "reason": -1,
+        "explanation": "Ganho real · 4,76%. Veja quanto o saldo compra agora.",
+        "lesson": "Compare a evolução dos dois valores no mesmo período."
+      },
+      {
+        "mechanic": "fin_inventor",
+        "tier": "intermediario",
+        "accepted": [[10]],
+        "reason": 1,
+        "explanation": "Ganho real · 0%. Veja quanto o saldo compra agora.",
+        "lesson": "Um único preço não determina um índice. Cada item tem um peso na cesta.",
+        "prediction": "Não"
+      },
+      {
+        "mechanic": "fin_inventor",
+        "tier": "intermediario",
+        "accepted": [[2, 1]],
+        "reason": 2,
+        "explanation": "Dados conferidos.",
+        "lesson": "O saldo compraria a mesma quantidade inicial."
+      }
+    ]
+  },
+  {
+    "key": "olitef-inventor-intermediario-autoral-selic",
+    "source": "A taxa de referência e o Copom",
+    "rounds": [
+      {
+        "mechanic": "fin_inventor",
+        "tier": "intermediario",
+        "accepted": [[1, 2, 0]],
+        "reason": -1,
+        "explanation": "Você relacionou os três registros ao caso.",
+        "lesson": "O Copom define a meta da Selic no Banco Central."
+      },
+      {
+        "mechanic": "fin_inventor",
+        "tier": "intermediario",
+        "accepted": [[3, 0]],
+        "reason": -1,
+        "explanation": "Você encontrou a alternativa que combina com as pistas.",
+        "lesson": "O Copom define a meta da Selic no Banco Central.",
+        "prediction": "Não"
+      },
+      {
+        "mechanic": "fin_inventor",
+        "tier": "intermediario",
+        "accepted": [[0, 1, 1]],
+        "reason": 1,
+        "explanation": "Relatório conferido.",
+        "lesson": "Sim. Preços e juros são medidas diferentes."
+      }
+    ]
+  },
+  {
+    "key": "olitef-inventor-intermediario-autoral-pib",
+    "source": "Produção não conta toda a história",
+    "rounds": [
+      {
+        "mechanic": "fin_inventor",
+        "tier": "intermediario",
+        "accepted": [[0, 1, 1]],
+        "reason": -1,
+        "explanation": "A produção final soma R$ 420.",
+        "lesson": "Para saber quem recebeu, compare os grupos."
+      },
+      {
+        "mechanic": "fin_inventor",
+        "tier": "intermediario",
+        "accepted": [[1, 1, 0]],
+        "reason": -1,
+        "explanation": "Você separou os fatos da suposição.",
+        "lesson": "Para saber quem recebeu, compare os grupos.",
+        "prediction": "Não"
+      },
+      {
+        "mechanic": "fin_inventor",
+        "tier": "intermediario",
+        "accepted": [[1, 1, 0]],
+        "reason": 0,
+        "explanation": "Relatório conferido.",
+        "lesson": "A renda de cada grupo antes e depois."
+      }
+    ]
+  },
+  {
+    "key": "olitef-inventor-intermediario-autoral-poupar",
+    "source": "Guardar, investir e ter um objetivo",
+    "rounds": [
+      {
+        "mechanic": "fin_inventor",
+        "tier": "intermediario",
+        "accepted": [[1, 1, 0, 0]],
+        "reason": -1,
+        "explanation": "O depósito explica todo o crescimento.",
+        "lesson": "Separe o que veio da equipe do que foi gerado pela aplicação."
+      },
+      {
+        "mechanic": "fin_inventor",
+        "tier": "intermediario",
+        "accepted": [[1, 1, 1, 0]],
+        "reason": 1,
+        "explanation": "De R$ 17, só R$ 2 vieram de juros.",
+        "lesson": "O prazo da despesa exige acesso ao valor inteiro amanhã.",
+        "prediction": "Não"
+      },
+      {
+        "mechanic": "fin_inventor",
+        "tier": "intermediario",
+        "accepted": [[1, 2]],
+        "reason": 2,
+        "explanation": "Dados conferidos.",
+        "lesson": "O saldo passa a R$ 17. Só R$ 2 são rendimento."
+      }
+    ]
+  },
+  {
+    "key": "olitef-inventor-intermediario-autoral-risco",
+    "source": "Risco, retorno, prazo e liquidez",
+    "rounds": [
+      {
+        "mechanic": "fin_inventor",
+        "tier": "intermediario",
+        "accepted": [[0, 1, 2]],
+        "reason": -1,
+        "explanation": "Você relacionou os três registros ao caso.",
+        "lesson": "Liquidez indica com que facilidade e em quanto tempo você consegue transformar um ativo em dinheiro."
+      },
+      {
+        "mechanic": "fin_inventor",
+        "tier": "intermediario",
+        "accepted": [[0, 1]],
+        "reason": -1,
+        "explanation": "B é o único plano que libera a tempo.",
+        "lesson": "Compare a liberação com a data de uso antes de olhar o ganho.",
+        "prediction": "Não"
+      },
+      {
+        "mechanic": "fin_inventor",
+        "tier": "intermediario",
+        "accepted": [[1, 0, 1]],
+        "reason": 1,
+        "explanation": "Relatório conferido.",
+        "lesson": "Ambos cabem no prazo. Ainda é preciso comparar riscos."
+      }
+    ]
+  },
+  {
+    "key": "olitef-inventor-intermediario-autoral-renda-fixa",
+    "source": "O que fica combinado na renda fixa?",
+    "rounds": [
+      {
+        "mechanic": "fin_inventor",
+        "tier": "intermediario",
+        "accepted": [[0, 2, 1]],
+        "reason": -1,
+        "explanation": "Você relacionou os três registros ao caso.",
+        "lesson": "Na renda fixa, a regra da remuneração é conhecida na contratação."
+      },
+      {
+        "mechanic": "fin_inventor",
+        "tier": "intermediario",
+        "accepted": [[0, 1]],
+        "reason": -1,
+        "explanation": "O índice futuro ainda pode mudar.",
+        "lesson": "Na renda fixa, a regra da remuneração é conhecida na contratação.",
+        "prediction": "Sol"
+      },
+      {
+        "mechanic": "fin_inventor",
+        "tier": "intermediario",
+        "accepted": [[0, 1, 1]],
+        "reason": 0,
+        "explanation": "Relatório conferido.",
+        "lesson": "A taxa bruta é 6% no período."
+      }
+    ]
+  },
+  {
+    "key": "olitef-inventor-intermediario-autoral-indexadores",
+    "source": "CDI, IPCA e comparações de rendimento",
+    "rounds": [
+      {
+        "mechanic": "fin_inventor",
+        "tier": "intermediario",
+        "accepted": [[10]],
+        "reason": -1,
+        "explanation": "A taxa calculada é 8% ao ano.",
+        "lesson": "Cem por cento do CDI é o próprio CDI do período."
+      },
+      {
+        "mechanic": "fin_inventor",
+        "tier": "intermediario",
+        "accepted": [[11]],
+        "reason": -1,
+        "explanation": "A taxa calculada é 11% ao ano.",
+        "lesson": "110% da taxa equivale à taxa inteira mais um décimo dela.",
+        "prediction": "Sim"
+      },
+      {
+        "mechanic": "fin_inventor",
+        "tier": "intermediario",
+        "accepted": [[0, 2]],
+        "reason": 2,
+        "explanation": "Dados conferidos.",
+        "lesson": "9% no período."
+      }
+    ]
+  },
+  {
+    "key": "olitef-inventor-intermediario-autoral-poupanca",
+    "source": "Poupar é uma ação; poupança é um produto",
+    "rounds": [
+      {
+        "mechanic": "fin_inventor",
+        "tier": "intermediario",
+        "accepted": [[0, 1, 2]],
+        "reason": -1,
+        "explanation": "Você relacionou os três registros ao caso.",
+        "lesson": "Poupar é uma ação. Caderneta de poupança é um produto."
+      },
+      {
+        "mechanic": "fin_inventor",
+        "tier": "intermediario",
+        "accepted": [[3, 1]],
+        "reason": -1,
+        "explanation": "Você encontrou a alternativa que combina com as pistas.",
+        "lesson": "Poupar é uma ação. Caderneta de poupança é um produto.",
+        "prediction": "Sim"
+      },
+      {
+        "mechanic": "fin_inventor",
+        "tier": "intermediario",
+        "accepted": [[1, 1, 0]],
+        "reason": 1,
+        "explanation": "Relatório conferido.",
+        "lesson": "A parte mantida pode completar o ciclo."
+      }
+    ]
+  },
+  {
+    "key": "olitef-inventor-intermediario-autoral-titulos-publicos",
+    "source": "Os títulos do Tesouro e seus objetivos",
+    "rounds": [
+      {
+        "mechanic": "fin_inventor",
+        "tier": "intermediario",
+        "accepted": [[1, 2, 0]],
+        "reason": -1,
+        "explanation": "Você relacionou os três registros ao caso.",
+        "lesson": "O Tesouro Educa+ organiza o recebimento de renda mensal por cinco anos após a acumulação."
+      },
+      {
+        "mechanic": "fin_inventor",
+        "tier": "intermediario",
+        "accepted": [[5]],
+        "reason": -1,
+        "explanation": "A fase de renda dura 60 meses.",
+        "lesson": "Conte 12 pagamentos por ano a partir do início da renda.",
+        "prediction": "60"
+      },
+      {
+        "mechanic": "fin_inventor",
+        "tier": "intermediario",
+        "accepted": [[1, 0, 1]],
+        "reason": 0,
+        "explanation": "Relatório conferido.",
+        "lesson": "O RendA+ corresponde aos 20 anos pedidos."
+      }
+    ]
+  },
+  {
+    "key": "olitef-inventor-intermediario-autoral-cdb",
+    "source": "Quem recebe o empréstimo?",
+    "rounds": [
+      {
+        "mechanic": "fin_inventor",
+        "tier": "intermediario",
+        "accepted": [[0, 1, 2]],
+        "reason": -1,
+        "explanation": "Você relacionou os três registros ao caso.",
+        "lesson": "A debênture comum é uma dívida da empresa com o comprador. Uma ação representa parte da empresa."
+      },
+      {
+        "mechanic": "fin_inventor",
+        "tier": "intermediario",
+        "accepted": [[1, 0]],
+        "reason": -1,
+        "explanation": "O título comprado muda o papel do investidor.",
+        "lesson": "A debênture comum é uma dívida da empresa com o comprador. Uma ação representa parte da empresa.",
+        "prediction": "Ação"
+      },
+      {
+        "mechanic": "fin_inventor",
+        "tier": "intermediario",
+        "accepted": [[1, 0, 1]],
+        "reason": 2,
+        "explanation": "Relatório conferido.",
+        "lesson": "O comprador se tornaria sócio e participaria dos resultados."
+      }
+    ]
+  },
+  {
+    "key": "olitef-inventor-intermediario-autoral-garantias",
+    "source": "Proteção tem cobertura e limite",
+    "rounds": [
+      {
+        "mechanic": "fin_inventor",
+        "tier": "intermediario",
+        "accepted": [[0, 2, 1]],
+        "reason": -1,
+        "explanation": "Você relacionou os três registros ao caso.",
+        "lesson": "Cobertura depende de produto, instituição e regras."
+      },
+      {
+        "mechanic": "fin_inventor",
+        "tier": "intermediario",
+        "accepted": [[3, 1]],
+        "reason": -1,
+        "explanation": "Você encontrou a alternativa que combina com as pistas.",
+        "lesson": "Cobertura depende de produto, instituição e regras.",
+        "prediction": "Não"
+      },
+      {
+        "mechanic": "fin_inventor",
+        "tier": "intermediario",
+        "accepted": [[0, 1, 1]],
+        "reason": 1,
+        "explanation": "Relatório conferido.",
+        "lesson": "É preciso conferir o mesmo emissor, o produto e os limites."
+      }
+    ]
+  },
+  {
+    "key": "olitef-inventor-intermediario-autoral-acoes",
+    "source": "Emprestar e ser sócio são papéis diferentes",
+    "rounds": [
+      {
+        "mechanic": "fin_inventor",
+        "tier": "intermediario",
+        "accepted": [[3, 2]],
+        "reason": -1,
+        "explanation": "R$ 46 + R$ 6 − R$ 50 = R$ 2.",
+        "lesson": "Conte compra, venda e distribuição uma vez cada."
+      },
+      {
+        "mechanic": "fin_inventor",
+        "tier": "intermediario",
+        "accepted": [[3, 4]],
+        "reason": 2,
+        "explanation": "R$ 56 + R$ 8 − R$ 60 = R$ 4.",
+        "lesson": "A venda e a distribuição somam R$ 69. Descontando os R$ 60 iniciais, sobram R$ 9.",
+        "prediction": "Ganho"
+      },
+      {
+        "mechanic": "fin_inventor",
+        "tier": "intermediario",
+        "accepted": [[1, 2]],
+        "reason": 0,
+        "explanation": "Dados conferidos.",
+        "lesson": "Zero. Os custos consomem o ganho bruto."
+      }
+    ]
+  },
+  {
+    "key": "olitef-inventor-intermediario-autoral-bolsa",
+    "source": "Bolsa, índices e diferentes fundos",
+    "rounds": [
+      {
+        "mechanic": "fin_inventor",
+        "tier": "intermediario",
+        "accepted": [[0, 2, 1]],
+        "reason": -1,
+        "explanation": "Você relacionou os três registros ao caso.",
+        "lesson": "Um ETF é um fundo negociado em bolsa que busca acompanhar um índice."
+      },
+      {
+        "mechanic": "fin_inventor",
+        "tier": "intermediario",
+        "accepted": [[1, 0]],
+        "reason": -1,
+        "explanation": "O fundo procura acompanhar o indicador.",
+        "lesson": "Um ETF é um fundo negociado em bolsa que busca acompanhar um índice.",
+        "prediction": "ETF"
+      },
+      {
+        "mechanic": "fin_inventor",
+        "tier": "intermediario",
+        "accepted": [[1, 1, 0]],
+        "reason": 2,
+        "explanation": "Relatório conferido.",
+        "lesson": "A cota pode cair ao acompanhar a carteira."
+      }
+    ]
+  },
+  {
+    "key": "olitef-inventor-intermediario-autoral-digital",
+    "source": "Ofertas, pressão e proteção dos dados",
+    "rounds": [
+      {
+        "mechanic": "fin_inventor",
+        "tier": "intermediario",
+        "accepted": [[1, 1, 1, 0, 0]],
+        "reason": -1,
+        "explanation": "A custa R$ 8 a menos. A custa R$ 31 e B, R$ 39.",
+        "lesson": "Some a taxa por mês pelo número de cobranças."
+      },
+      {
+        "mechanic": "fin_inventor",
+        "tier": "intermediario",
+        "accepted": [[1, 1, 1, 0, 1]],
+        "reason": 0,
+        "explanation": "B custa R$ 4 a menos. A custa R$ 43 e B, R$ 39.",
+        "lesson": "Um código pode autorizar o acesso à conta. Mantenha-o em segredo mesmo sob pressão.",
+        "prediction": "Loja B"
+      },
+      {
+        "mechanic": "fin_inventor",
+        "tier": "intermediario",
+        "accepted": [[1, 0, 1]],
+        "reason": 1,
+        "explanation": "Relatório conferido.",
+        "lesson": "R$ 31. Agora A fica R$ 8 abaixo de B."
+      }
+    ]
+  },
+  {
+    "key": "olitef-inventor-intermediario-autoral-prova",
+    "source": "Como pensar e conferir suas respostas",
+    "rounds": [
+      {
+        "mechanic": "fin_inventor",
+        "tier": "intermediario",
+        "accepted": [[0, 1, 1]],
+        "reason": -1,
+        "explanation": "Os juros somam R$ 17. O montante é R$ 117.",
+        "lesson": "O montante inclui o dinheiro que já existia."
+      },
+      {
+        "mechanic": "fin_inventor",
+        "tier": "intermediario",
+        "accepted": [[0, 1]],
+        "reason": -1,
+        "explanation": "A pergunta decide qual valor informar.",
+        "lesson": "Capital é o valor de partida. O montante inclui os juros acumulados.",
+        "prediction": "Sim"
+      },
+      {
+        "mechanic": "fin_inventor",
+        "tier": "intermediario",
+        "accepted": [[0, 2]],
+        "reason": 0,
+        "explanation": "Dados conferidos.",
+        "lesson": "Se a pergunta pedisse o saldo final."
+      }
+    ]
+  },
+  {
+    "key": "olitef-inventor-intermediario-autoral-distincao-01",
+    "source": "Instituições e supervisão",
+    "rounds": [
+      {
+        "mechanic": "fin_inventor",
+        "tier": "intermediario",
+        "accepted": [[0, 2, 1]],
+        "reason": -1,
+        "explanation": "Você relacionou os três registros ao caso.",
+        "lesson": "A supervisão depende da atividade. O Banco Central supervisiona bancos e a CVM atua no mercado de valores mobiliários."
+      },
+      {
+        "mechanic": "fin_inventor",
+        "tier": "intermediario",
+        "accepted": [[1, 0]],
+        "reason": -1,
+        "explanation": "O tipo de entidade muda o órgão responsável.",
+        "lesson": "A supervisão depende da atividade. O Banco Central supervisiona bancos e a CVM atua no mercado de valores mobiliários.",
+        "prediction": "Não"
+      },
+      {
+        "mechanic": "fin_inventor",
+        "tier": "intermediario",
+        "accepted": [[0, 1, 1]],
+        "reason": 2,
+        "explanation": "Relatório conferido.",
+        "lesson": "Consulte a Susep. A Previc trata das entidades fechadas."
+      }
+    ]
+  },
+  {
+    "key": "olitef-inventor-intermediario-autoral-distincao-02",
+    "source": "A referência de uma regra",
+    "rounds": [
+      {
+        "mechanic": "fin_inventor",
+        "tier": "intermediario",
+        "accepted": [[0, 1, 2]],
+        "reason": -1,
+        "explanation": "Você relacionou os três registros ao caso.",
+        "lesson": "O CDI é uma referência de juros. O IPCA mede a inflação ao consumidor. A TR é a Taxa Referencial."
+      },
+      {
+        "mechanic": "fin_inventor",
+        "tier": "intermediario",
+        "accepted": [[3, 1]],
+        "reason": -1,
+        "explanation": "Você encontrou a alternativa que combina com as pistas.",
+        "lesson": "O CDI é uma referência de juros. O IPCA mede a inflação ao consumidor. A TR é a Taxa Referencial.",
+        "prediction": "Não"
+      },
+      {
+        "mechanic": "fin_inventor",
+        "tier": "intermediario",
+        "accepted": [[1, 1, 0]],
+        "reason": 1,
+        "explanation": "Relatório conferido.",
+        "lesson": "A referência do primeiro muda. A do segundo fica igual."
+      }
+    ]
+  },
+  {
+    "key": "olitef-inventor-intermediario-autoral-distincao-03",
+    "source": "Acesso e crédito do rendimento",
+    "rounds": [
+      {
+        "mechanic": "fin_inventor",
+        "tier": "intermediario",
+        "accepted": [[0, 2, 1]],
+        "reason": -1,
+        "explanation": "Você relacionou os três registros ao caso.",
+        "lesson": "A data prevista para um rendimento e a entrada do dinheiro no extrato são informações diferentes."
+      },
+      {
+        "mechanic": "fin_inventor",
+        "tier": "intermediario",
+        "accepted": [[3, 0]],
+        "reason": -1,
+        "explanation": "Você encontrou a alternativa que combina com as pistas.",
+        "lesson": "A data prevista para um rendimento e a entrada do dinheiro no extrato são informações diferentes.",
+        "prediction": "Não"
+      },
+      {
+        "mechanic": "fin_inventor",
+        "tier": "intermediario",
+        "accepted": [[1, 0, 1]],
+        "reason": 0,
+        "explanation": "Relatório conferido.",
+        "lesson": "Um lançamento de rendimento no extrato."
+      }
+    ]
+  },
+  {
+    "key": "olitef-inventor-intermediario-autoral-distincao-04",
+    "source": "Selic, Prefixado e IPCA+",
+    "rounds": [
+      {
+        "mechanic": "fin_inventor",
+        "tier": "intermediario",
+        "accepted": [[1, 2, 0]],
+        "reason": -1,
+        "explanation": "Você relacionou os três registros ao caso.",
+        "lesson": "O Tesouro Selic segue a taxa Selic. O Prefixado fixa a taxa. O IPCA+ combina inflação e taxa fixa."
+      },
+      {
+        "mechanic": "fin_inventor",
+        "tier": "intermediario",
+        "accepted": [[3, 1]],
+        "reason": -1,
+        "explanation": "Você encontrou a alternativa que combina com as pistas.",
+        "lesson": "O Tesouro Selic segue a taxa Selic. O Prefixado fixa a taxa. O IPCA+ combina inflação e taxa fixa.",
+        "prediction": "Sul"
+      },
+      {
+        "mechanic": "fin_inventor",
+        "tier": "intermediario",
+        "accepted": [[1, 0, 1]],
+        "reason": 2,
+        "explanation": "Relatório conferido.",
+        "lesson": "A, por 1 ponto percentual."
+      }
+    ]
+  },
+  {
+    "key": "olitef-inventor-intermediario-autoral-distincao-05",
+    "source": "Educa+ e RendA+",
+    "rounds": [
+      {
+        "mechanic": "fin_inventor",
+        "tier": "intermediario",
+        "accepted": [[0, 1, 2]],
+        "reason": -1,
+        "explanation": "Você relacionou os três registros ao caso.",
+        "lesson": "Educa+ organiza pagamentos por cinco anos. RendA+, por vinte anos, a partir de uma data."
+      },
+      {
+        "mechanic": "fin_inventor",
+        "tier": "intermediario",
+        "accepted": [[20]],
+        "reason": -1,
+        "explanation": "A fase de renda dura 240 meses.",
+        "lesson": "Multiplique os anos de renda por 12 para obter o número de pagamentos mensais.",
+        "prediction": "Sim"
+      },
+      {
+        "mechanic": "fin_inventor",
+        "tier": "intermediario",
+        "accepted": [[0, 1, 1]],
+        "reason": 1,
+        "explanation": "Relatório conferido.",
+        "lesson": "180 meses, pois restam 15 anos."
+      }
+    ]
+  },
+  {
+    "key": "olitef-inventor-intermediario-autoral-distincao-06",
+    "source": "Tesouro Reserva e condições próprias",
+    "rounds": [
+      {
+        "mechanic": "fin_inventor",
+        "tier": "intermediario",
+        "accepted": [[1, 2, 0]],
+        "reason": -1,
+        "explanation": "Você relacionou os três registros ao caso.",
+        "lesson": "Confira as regras de cada título. O prazo para pedir um resgate pode ser diferente do prazo para receber o dinheiro."
+      },
+      {
+        "mechanic": "fin_inventor",
+        "tier": "intermediario",
+        "accepted": [[6]],
+        "reason": -1,
+        "explanation": "Às 15h a janela reabre neste cenário.",
+        "lesson": "Separe o horário do pedido do horário do recebimento.",
+        "prediction": "Não"
+      },
+      {
+        "mechanic": "fin_inventor",
+        "tier": "intermediario",
+        "accepted": [[1, 1, 0]],
+        "reason": 0,
+        "explanation": "Relatório conferido.",
+        "lesson": "Sim, se o serviço voltou. Confira também quando o dinheiro chega."
+      }
+    ]
+  },
+  {
+    "key": "olitef-inventor-intermediario-autoral-distincao-07",
+    "source": "LCI e LCA",
+    "rounds": [
+      {
+        "mechanic": "fin_inventor",
+        "tier": "intermediario",
+        "accepted": [[0, 1, 2]],
+        "reason": -1,
+        "explanation": "Você relacionou os três registros ao caso.",
+        "lesson": "LCI se liga ao setor imobiliário. LCA, ao agronegócio, como títulos de instituições financeiras."
+      },
+      {
+        "mechanic": "fin_inventor",
+        "tier": "intermediario",
+        "accepted": [[3, 1]],
+        "reason": -1,
+        "explanation": "Você encontrou a alternativa que combina com as pistas.",
+        "lesson": "LCI se liga ao setor imobiliário. LCA, ao agronegócio, como títulos de instituições financeiras.",
+        "prediction": "Não"
+      },
+      {
+        "mechanic": "fin_inventor",
+        "tier": "intermediario",
+        "accepted": [[1, 1, 0]],
+        "reason": 2,
+        "explanation": "Relatório conferido.",
+        "lesson": "O setor de referência passa a ser o agronegócio. Continua sendo crédito."
+      }
+    ]
+  },
+  {
+    "key": "olitef-inventor-intermediario-autoral-distincao-08",
+    "source": "RDC, RDB e mecanismos de proteção",
+    "rounds": [
+      {
+        "mechanic": "fin_inventor",
+        "tier": "intermediario",
+        "accepted": [[0, 2, 1]],
+        "reason": -1,
+        "explanation": "Você relacionou os três registros ao caso.",
+        "lesson": "No caso estudado, o RDC é um depósito na cooperativa e o RDB, no banco. Confira sempre o emissor."
+      },
+      {
+        "mechanic": "fin_inventor",
+        "tier": "intermediario",
+        "accepted": [[3, 0]],
+        "reason": -1,
+        "explanation": "Você encontrou a alternativa que combina com as pistas.",
+        "lesson": "No caso estudado, o RDC é um depósito na cooperativa e o RDB, no banco. Confira sempre o emissor.",
+        "prediction": "Não"
+      },
+      {
+        "mechanic": "fin_inventor",
+        "tier": "intermediario",
+        "accepted": [[1, 0, 1]],
+        "reason": 1,
+        "explanation": "Relatório conferido.",
+        "lesson": "No FGCoop, verificando a instituição e as condições."
+      }
+    ]
+  },
+  {
+    "key": "olitef-inventor-intermediario-autoral-distincao-09",
+    "source": "Cobertura por produto e instituição",
+    "rounds": [
+      {
+        "mechanic": "fin_inventor",
+        "tier": "intermediario",
+        "accepted": [[1, 2, 0]],
+        "reason": -1,
+        "explanation": "Você relacionou os três registros ao caso.",
+        "lesson": "O canal de venda não transforma toda aplicação em produto coberto pelo FGC."
+      },
+      {
+        "mechanic": "fin_inventor",
+        "tier": "intermediario",
+        "accepted": [[3, 1]],
+        "reason": -1,
+        "explanation": "Você encontrou a alternativa que combina com as pistas.",
+        "lesson": "O canal de venda não transforma toda aplicação em produto coberto pelo FGC.",
+        "prediction": "Não"
+      },
+      {
+        "mechanic": "fin_inventor",
+        "tier": "intermediario",
+        "accepted": [[0, 1, 1]],
+        "reason": 0,
+        "explanation": "Relatório conferido.",
+        "lesson": "O acionista fica exposto à queda do preço."
+      }
+    ]
+  },
+  {
+    "key": "olitef-inventor-intermediario-autoral-distincao-10",
+    "source": "FII e Fiagro",
+    "rounds": [
+      {
+        "mechanic": "fin_inventor",
+        "tier": "intermediario",
+        "accepted": [[0, 2, 1]],
+        "reason": -1,
+        "explanation": "Você relacionou os três registros ao caso.",
+        "lesson": "FII se liga a ativos imobiliários. Fiagro, às cadeias do agronegócio."
+      },
+      {
+        "mechanic": "fin_inventor",
+        "tier": "intermediario",
+        "accepted": [[1, 0]],
+        "reason": -1,
+        "explanation": "A política do fundo mostra a origem dos riscos.",
+        "lesson": "FII se liga a ativos imobiliários. Fiagro, às cadeias do agronegócio.",
+        "prediction": "FII"
+      },
+      {
+        "mechanic": "fin_inventor",
+        "tier": "intermediario",
+        "accepted": [[0, 1, 1]],
+        "reason": 2,
+        "explanation": "Relatório conferido.",
+        "lesson": "Ler a política, a carteira e as condições de cada fundo."
+      }
+    ]
+  },
+  {
+    "key": "olitef-inventor-intermediario-autoral-distincao-11",
+    "source": "ETF, BDR e ativo representado",
+    "rounds": [
+      {
+        "mechanic": "fin_inventor",
+        "tier": "intermediario",
+        "accepted": [[1, 2, 0]],
+        "reason": -1,
+        "explanation": "Você relacionou os três registros ao caso.",
+        "lesson": "Um ETF busca acompanhar um índice. Um BDR é um certificado negociado no Brasil que representa um ativo emitido no exterior."
+      },
+      {
+        "mechanic": "fin_inventor",
+        "tier": "intermediario",
+        "accepted": [[1, 0]],
+        "reason": -1,
+        "explanation": "A sigla ETF não identifica a carteira sozinha.",
+        "lesson": "Um ETF busca acompanhar um índice. Um BDR é um certificado negociado no Brasil que representa um ativo emitido no exterior.",
+        "prediction": "Verde"
+      },
+      {
+        "mechanic": "fin_inventor",
+        "tier": "intermediario",
+        "accepted": [[1, 1, 0]],
+        "reason": 1,
+        "explanation": "Relatório conferido.",
+        "lesson": "Verde, pois segue o índice de ações."
+      }
+    ]
+  },
+  {
+    "key": "olitef-inventor-intermediario-autoral-distincao-12",
+    "source": "Preço, distribuição e resultado",
+    "rounds": [
+      {
+        "mechanic": "fin_inventor",
+        "tier": "intermediario",
+        "accepted": [[3, -2]],
+        "reason": -1,
+        "explanation": "A venda e a distribuição somaram R$ 38. A cota custou R$ 40, então houve perda de R$ 2.",
+        "lesson": "Uma queda na cotação pode ser compensada pelas distribuições."
+      },
+      {
+        "mechanic": "fin_inventor",
+        "tier": "intermediario",
+        "accepted": [[3, 2]],
+        "reason": 2,
+        "explanation": "R$ 37 + R$ 5 − R$ 40 = R$ 2.",
+        "lesson": "O ganho foi de R$ 2 para R$ 7. A diferença veio só da venda.",
+        "prediction": "Sim"
+      },
+      {
+        "mechanic": "fin_inventor",
+        "tier": "intermediario",
+        "accepted": [[2, 1]],
+        "reason": 0,
+        "explanation": "Dados conferidos.",
+        "lesson": "Haveria perda de R$ 2."
+      }
+    ]
+  },
+  {
+    "key": "olitef-inventor-intermediario-regra-poupanca",
+    "source": "Poupança: cenário, referência e período",
+    "rounds": [
+      {
+        "mechanic": "fin_inventor",
+        "tier": "intermediario",
+        "accepted": [[10]],
+        "reason": -1,
+        "explanation": "Dez blocos formam os 8% anuais da meta Selic.",
+        "lesson": "Essa é a referência. Na próxima estrela você vai calcular a parte usada pela poupança."
+      },
+      {
+        "mechanic": "fin_inventor",
+        "tier": "intermediario",
+        "accepted": [[7]],
+        "reason": -1,
+        "explanation": "A taxa calculada é 5,6% ao ano. Ainda falta mensalizar e considerar a TR.",
+        "lesson": "A TR e a conversão para o mês ainda entram no cálculo do crédito na conta.",
+        "prediction": "Não"
+      },
+      {
+        "mechanic": "fin_inventor",
+        "tier": "intermediario",
+        "accepted": [[2, 0]],
+        "reason": 2,
+        "explanation": "Dados conferidos.",
+        "lesson": "Ainda é preciso mensalizar a referência e considerar a TR."
+      }
+    ]
+  },
+  {
+    "key": "olitef-inventor-intermediario-regra-fgc",
+    "source": "FGC: somar créditos e considerar os limites",
+    "rounds": [
+      {
+        "mechanic": "fin_inventor",
+        "tier": "intermediario",
+        "accepted": [[1, 1, 0]],
+        "reason": -1,
+        "explanation": "O total do grupo Sol chega a R$ 270 mil.",
+        "lesson": "Agregue os créditos do mesmo grupo antes de aplicar o limite."
+      },
+      {
+        "mechanic": "fin_inventor",
+        "tier": "intermediario",
+        "accepted": [[9]],
+        "reason": 0,
+        "explanation": "Do total de R$ 270 mil, R$ 20 mil excedem o teto.",
+        "lesson": "O teto global ainda permite até R$ 100 mil, mesmo que o teto por grupo seja maior.",
+        "prediction": "Sim"
+      },
+      {
+        "mechanic": "fin_inventor",
+        "tier": "intermediario",
+        "accepted": [[0, 2]],
+        "reason": 1,
+        "explanation": "Dados conferidos.",
+        "lesson": "Os R$ 270 mil podem caber nos dois limites separados."
+      }
+    ]
+  },
+  {
+    "key": "olitef-inventor-intermediario-experiencia-orcamento",
+    "source": "O dinheiro tem um lugar",
+    "rounds": [
+      {
+        "mechanic": "fin_inventor",
+        "tier": "intermediario",
+        "accepted": [[1, 1, 0]],
+        "reason": -1,
+        "explanation": "Faltam R$ 1.000 para a meta.",
+        "lesson": "A meta menos o saldo guardado dá o valor que ainda precisa ser reservado."
+      },
+      {
+        "mechanic": "fin_inventor",
+        "tier": "intermediario",
+        "accepted": [[5]],
+        "reason": 2,
+        "explanation": "Faltam R$ 1.000. Oito aportes de R$ 125 bastam.",
+        "lesson": "Separando R$ 125 dos R$ 150, restam R$ 25 para gastar.",
+        "prediction": "Ainda falta"
+      },
+      {
+        "mechanic": "fin_inventor",
+        "tier": "intermediario",
+        "accepted": [[1, 2]],
+        "reason": 0,
+        "explanation": "Dados conferidos.",
+        "lesson": "R$ 166,67. Seis depósitos cobrem a meta."
+      }
+    ]
+  },
+  {
+    "key": "olitef-inventor-intermediario-experiencia-juros",
+    "source": "Dois caminhos para o saldo",
+    "rounds": [
+      {
+        "mechanic": "fin_inventor",
+        "tier": "intermediario",
+        "accepted": [[2]],
+        "reason": -1,
+        "explanation": "Diferença · R$ 0,10. O saldo composto é R$ 1.020,10.",
+        "lesson": "No composto, cada saldo passa a ser a base do mês seguinte."
+      },
+      {
+        "mechanic": "fin_inventor",
+        "tier": "intermediario",
+        "accepted": [[6]],
+        "reason": 1,
+        "explanation": "Diferença · R$ 1,52. O saldo composto é R$ 1.061,52.",
+        "lesson": "O simples ganha R$ 10. O composto ganha cerca de R$ 10,62. A distância cresce.",
+        "prediction": "Composto"
+      },
+      {
+        "mechanic": "fin_inventor",
+        "tier": "intermediario",
+        "accepted": [[1, 0]],
+        "reason": 2,
+        "explanation": "Dados conferidos.",
+        "lesson": "R$ 1.010, com os juros do primeiro mês."
+      }
+    ]
+  },
+  {
+    "key": "olitef-inventor-intermediario-experiencia-cesta",
+    "source": "Dinheiro e preços em movimento",
+    "rounds": [
+      {
+        "mechanic": "fin_inventor",
+        "tier": "intermediario",
+        "accepted": [[2]],
+        "reason": -1,
+        "explanation": "Ganho real · 1%. Compare os fatores antes de arredondar.",
+        "lesson": "Divida os fatores acumulados sem arredondar. Tire 1 e converta em porcentagem."
+      },
+      {
+        "mechanic": "fin_inventor",
+        "tier": "intermediario",
+        "accepted": [[6]],
+        "reason": 0,
+        "explanation": "Ganho real · 3,02%. Compare os fatores antes de arredondar.",
+        "lesson": "Com a mesma taxa e o mesmo prazo, o saldo compra a mesma quantidade de cestas.",
+        "prediction": "Sim"
+      },
+      {
+        "mechanic": "fin_inventor",
+        "tier": "intermediario",
+        "accepted": [[2, 0]],
+        "reason": 1,
+        "explanation": "Dados conferidos.",
+        "lesson": "3,02%. A razão dos fatores é cerca de 1,0302."
+      }
+    ]
+  },
+  {
+    "key": "olitef-inventor-intermediario-experiencia-liquidez",
+    "source": "O recurso chega a tempo?",
+    "rounds": [
+      {
+        "mechanic": "fin_inventor",
+        "tier": "intermediario",
+        "accepted": [[0, 1]],
+        "reason": -1,
+        "explanation": "B é o único plano que libera a tempo.",
+        "lesson": "Coloque os dois eventos na mesma linha do tempo."
+      },
+      {
+        "mechanic": "fin_inventor",
+        "tier": "intermediario",
+        "accepted": [[1, 0]],
+        "reason": -1,
+        "explanation": "A é o único plano que libera a tempo.",
+        "lesson": "Coloque os dois eventos na mesma linha do tempo.",
+        "prediction": "Só um"
+      },
+      {
+        "mechanic": "fin_inventor",
+        "tier": "intermediario",
+        "accepted": [[0, 2]],
+        "reason": 0,
+        "explanation": "Dados conferidos.",
+        "lesson": "A data passa a caber. Ainda pode haver perda de valor."
+      }
+    ]
+  },
+  {
+    "key": "olitef-inventor-intermediario-experiencia-ofertas",
+    "source": "O preço que aparece e o total",
+    "rounds": [
+      {
+        "mechanic": "fin_inventor",
+        "tier": "intermediario",
+        "accepted": [[2]],
+        "reason": -1,
+        "explanation": "2 pacotes custam R$ 28 com frete.",
+        "lesson": "Conte pacotes inteiros e cobre o frete uma única vez."
+      },
+      {
+        "mechanic": "fin_inventor",
+        "tier": "intermediario",
+        "accepted": [[3]],
+        "reason": 1,
+        "explanation": "3 pacotes custam R$ 40 com frete.",
+        "lesson": "Dois pacotes de B atingem 1.600 g e economizam R$ 2, apesar da etiqueta maior.",
+        "prediction": "Não"
+      },
+      {
+        "mechanic": "fin_inventor",
+        "tier": "intermediario",
+        "accepted": [[0, 1]],
+        "reason": 2,
+        "explanation": "Dados conferidos.",
+        "lesson": "Dois pacotes. O total com frete cai para R$ 28."
+      }
+    ]
+  },
+  {
+    "key": "olitef-inventor-intermediario-experiencia-contratos",
+    "source": "Emprestar ou participar?",
+    "rounds": [
+      {
+        "mechanic": "fin_inventor",
+        "tier": "intermediario",
+        "accepted": [[6]],
+        "reason": -1,
+        "explanation": "Retorno · 10%. A compra é a referência.",
+        "lesson": "A referência para o retorno é o preço inicial."
+      },
+      {
+        "mechanic": "fin_inventor",
+        "tier": "intermediario",
+        "accepted": [[2]],
+        "reason": 0,
+        "explanation": "Retorno · -10%. A compra é a referência.",
+        "lesson": "O credor tem um direito de cobrança. O sócio participa dos resultados e assume o risco de queda.",
+        "prediction": "Negativo"
+      },
+      {
+        "mechanic": "fin_inventor",
+        "tier": "intermediario",
+        "accepted": [[1, 0]],
+        "reason": 1,
+        "explanation": "Dados conferidos.",
+        "lesson": "−10%, pois houve perda de R$ 100 sobre R$ 1.000."
+      }
+    ]
+  }
+]

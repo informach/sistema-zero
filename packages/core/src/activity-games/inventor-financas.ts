@@ -3,16 +3,52 @@ import data from './inventor-cenas.json'
 
 export { default as inventorDemos } from './inventor-demonstracoes.json'
 
-export const inventorGames = data
-export const inventorTitle = (title: string) => title + ' · Finanças do Inventor · Básico'
+import middle from './inventor-intermediario-cenas.json'
+
+// Evita propagar a união de todos os cenários JSON pelos consumidores do jogo.
+type InventorActivity = {
+  title: string
+  skill: string
+  img: string
+  words: string[]
+  rounds: {
+    kind: string
+    q: string
+    goal: string
+    h: string
+    init: number[]
+    bounds: number[][]
+    visual: Record<string, unknown> & {
+      arr?: (string | number)[][]
+      div?: number
+      readings?: string[][]
+    }
+    speech: string[]
+    example?: (string | number)[][]
+    lines?: string[]
+    rows?: (string | number[])[][]
+    facts?: string[]
+    ask?: string
+    proof?: string[]
+    evidence?: string
+    cue?: string
+    forecast?: string[]
+  }[]
+}
+export const inventorIntermediateGames: InventorActivity[] = middle
+export const inventorGames: InventorActivity[] = data
+export const inventorTitle = (title: string, tier?: 'intermediario') =>
+  title + ' · Finanças do Inventor · ' + (tier ? 'Intermediário' : 'Básico')
+const tier = z.literal('intermediario').optional()
 
 const mechanic = z.literal('fin_inventor')
-const values = z.array(z.number().int().min(-12).max(20)).min(1).max(4).readonly()
+const values = z.array(z.number().int().min(-12).max(20)).min(1).max(5).readonly()
 const reason = z.number().int().min(-1).max(2)
 const text = z.string().trim().min(1).max(800)
 export const inventorConfig = z
   .strictObject({
     mechanic,
+    tier,
     game: z.number().int().min(1).max(data.length),
     round: z.number().int().min(1).max(3),
     card: z.never().optional(),
@@ -25,12 +61,15 @@ export const inventorPlay = z
     reason,
     proving: z.boolean(),
     // O caderno transmite apenas as duas montagens. A anotação livre fica na aba.
+    guess: z.union([z.literal(1), z.literal(2)]).optional(),
     trials: z.array(values).max(2).readonly().optional(),
   })
   .readonly()
 export const inventorSolution = z
   .strictObject({
     mechanic,
+    tier,
+    prediction: text.optional(),
     accepted: z.array(values).min(1).max(8).readonly(),
     reason,
     explanation: text,
@@ -42,7 +81,9 @@ export type InventorConfig = z.infer<typeof inventorConfig>
 export type InventorPlay = z.infer<typeof inventorPlay>
 export type InventorSolution = z.infer<typeof inventorSolution>
 export function inventorScene(c: InventorConfig) {
-  const scene = data[c.game - 1]?.rounds[c.round - 1]
+  const scene = (c.tier ? inventorIntermediateGames : inventorGames)[c.game - 1]?.rounds[
+    c.round - 1
+  ]
   if (!scene) throw Error('Rodada desconhecida.')
   return scene
 }
@@ -59,6 +100,8 @@ export function inventorBoard(c: InventorConfig, p: InventorPlay) {
       return false
     const [x = 0, y = 0] = v
     switch (scene.kind) {
+      case 'trade':
+        return y === 0 || x === 1
       case 'link': {
         const marked = v.filter((k) => k >= 0)
         return marked.length === new Set(marked).size
@@ -75,13 +118,20 @@ export function inventorBoard(c: InventorConfig, p: InventorPlay) {
   }
   const valid =
     possible(p.values) &&
-    (!p.proving || c.round === 3) &&
+    (!p.proving || Boolean(scene.proof)) &&
+    (p.guess === undefined || (c.tier === 'intermediario' && c.round === 2)) &&
     (p.reason === -1 || p.proving) &&
     (p.trials?.every(possible) ?? true)
   return { valid, ready: valid && p.values.some((v, i) => v !== scene.init[i]) }
 }
 export function inventorIssue(c: InventorConfig, s: InventorSolution) {
-  if ((c.round === 3) !== s.reason >= 0) return 'Confira a justificativa da terceira estrela.'
+  const scene = inventorScene(c)
+  if (c.tier !== s.tier) return 'Nível incompatível.'
+  if (Boolean(scene.proof) !== s.reason >= 0) return 'Confira a justificativa da estrela.'
+  if (c.tier && c.round === 2) {
+    if (!s.prediction || !('forecast' in scene) || !scene.forecast?.slice(1).includes(s.prediction))
+      return 'Confira a previsão.'
+  } else if (s.prediction) return 'Previsão fora da rodada.'
   if (new Set(s.accepted.map((a) => a.join())).size !== s.accepted.length)
     return 'Combinações repetidas.'
   if (s.accepted.some((values) => !inventorBoard(c, { ...initialInventorPlay(c), values }).ready))
