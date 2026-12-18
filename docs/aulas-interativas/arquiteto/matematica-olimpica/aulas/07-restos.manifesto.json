@@ -55,18 +55,11 @@
                   "momento": 1,
                   "divisor": 3,
                   "pecas": 16,
-                  "plano": [
-                    "Grupos de 3",
-                    "Ver a sobra",
-                    "Registrar"
-                  ],
+                  "plano": ["Grupos de 3", "Ver a sobra", "Registrar"],
                   "tema": "#1b5cf3",
                   "previsao": {
                     "pergunta": "16 em grupos de 3: vai sobrar alguma peça?",
-                    "opcoes": [
-                      "Sobra",
-                      "Não sobra"
-                    ]
+                    "opcoes": ["Sobra", "Não sobra"]
                   },
                   "revisao": {
                     "titulo": "Uma solução para 16 dividido por 3",
@@ -155,32 +148,19 @@
                 "version": 1,
                 "kind": "faisca_game",
                 "prompt": "Os cartões deixam resto 2 por 5. Toque num deles e veja a máquina.",
-                "hints": [
-                  "Toque num cartão e veja onde o ponteiro para. Depois teste outro."
-                ],
+                "hints": ["Toque num cartão e veja onde o ponteiro para. Depois teste outro."],
                 "config": {
                   "mechanic": "aula_inv_restos",
                   "momento": 2,
                   "divisor": 5,
-                  "cartoes": [
-                    7,
-                    12,
-                    17
-                  ],
+                  "cartoes": [7, 12, 17],
                   "vezes": 3,
                   "mais": 1,
-                  "plano": [
-                    "Testar um número",
-                    "Testar outro",
-                    "Concluir"
-                  ],
+                  "plano": ["Testar um número", "Testar outro", "Concluir"],
                   "tema": "#1b5cf3",
                   "previsao": {
                     "pergunta": "Um número deixa resto 2 por 5. O triplo mais 1 deixa que resto?",
-                    "opcoes": [
-                      "Sempre o mesmo",
-                      "Depende do número"
-                    ]
+                    "opcoes": ["Sempre o mesmo", "Depende do número"]
                   },
                   "revisao": {
                     "titulo": "Outra solução: resto 2 por 5",
@@ -262,17 +242,13 @@
       "title": "A ideia que organiza a solução",
       "objective": "Explicar e aplicar divisibilidade e o que sobra, conferindo condições e resultado.",
       "intent": "explanation",
-      "blockKeys": [
-        "video-7-ideia"
-      ],
+      "blockKeys": ["video-7-ideia"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
       "completion": {
         "version": 1,
-        "blockIds": [
-          "video-7-ideia"
-        ]
+        "blockIds": ["video-7-ideia"]
       }
     },
     {
@@ -280,17 +256,13 @@
       "title": "O que o resto conta",
       "objective": "Explicar e aplicar divisibilidade e o que sobra, conferindo condições e resultado.",
       "intent": "explanation",
-      "blockKeys": [
-        "video-7-ideia-1"
-      ],
+      "blockKeys": ["video-7-ideia-1"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
       "completion": {
         "version": 1,
-        "blockIds": [
-          "video-7-ideia-1"
-        ]
+        "blockIds": ["video-7-ideia-1"]
       }
     },
     {
@@ -298,17 +270,13 @@
       "title": "Critérios que economizam contas",
       "objective": "Explicar e aplicar divisibilidade e o que sobra, conferindo condições e resultado.",
       "intent": "explanation",
-      "blockKeys": [
-        "video-7-ideia-2"
-      ],
+      "blockKeys": ["video-7-ideia-2"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
       "completion": {
         "version": 1,
-        "blockIds": [
-          "video-7-ideia-2"
-        ]
+        "blockIds": ["video-7-ideia-2"]
       }
     },
     {
@@ -316,17 +284,13 @@
       "title": "Restos que se somam e se multiplicam",
       "objective": "Explicar e aplicar divisibilidade e o que sobra, conferindo condições e resultado.",
       "intent": "explanation",
-      "blockKeys": [
-        "video-7-ideia-3"
-      ],
+      "blockKeys": ["video-7-ideia-3"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
       "completion": {
         "version": 1,
-        "blockIds": [
-          "video-7-ideia-3"
-        ]
+        "blockIds": ["video-7-ideia-3"]
       }
     },
     {
@@ -334,17 +298,13 @@
       "title": "Problemas que só o resto resolve",
       "objective": "Explicar e aplicar divisibilidade e o que sobra, conferindo condições e resultado.",
       "intent": "explanation",
-      "blockKeys": [
-        "video-7-ideia-4"
-      ],
+      "blockKeys": ["video-7-ideia-4"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
       "completion": {
         "version": 1,
-        "blockIds": [
-          "video-7-ideia-4"
-        ]
+        "blockIds": ["video-7-ideia-4"]
       }
     },
     {
@@ -352,17 +312,13 @@
       "title": "Restos para provar",
       "objective": "Explicar e aplicar divisibilidade e o que sobra, conferindo condições e resultado.",
       "intent": "explanation",
-      "blockKeys": [
-        "video-7-ideia-5"
-      ],
+      "blockKeys": ["video-7-ideia-5"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
       "completion": {
         "version": 1,
-        "blockIds": [
-          "video-7-ideia-5"
-        ]
+        "blockIds": ["video-7-ideia-5"]
       }
     },
     {
@@ -370,17 +326,13 @@
       "title": "Faça você",
       "objective": "Explicar e aplicar divisibilidade e o que sobra, conferindo condições e resultado.",
       "intent": "application",
-      "blockKeys": [
-        "faca-voce"
-      ],
+      "blockKeys": ["faca-voce"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
       "completion": {
         "version": 1,
-        "blockIds": [
-          "faca-voce"
-        ]
+        "blockIds": ["faca-voce"]
       }
     },
     {
@@ -388,21 +340,15 @@
       "title": "Uma escolha sua",
       "objective": "Explicar e aplicar divisibilidade e o que sobra, conferindo condições e resultado.",
       "intent": "explanation",
-      "blockKeys": [
-        "video-7-conferir"
-      ],
+      "blockKeys": ["video-7-conferir"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
       "completion": {
         "version": 1,
-        "blockIds": [
-          "video-7-conferir"
-        ]
+        "blockIds": ["video-7-conferir"]
       }
     }
   ],
-  "retireBlockKeys": [
-    "verificacao"
-  ]
+  "retireBlockKeys": ["verificacao"]
 }

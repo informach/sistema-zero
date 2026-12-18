@@ -57,25 +57,12 @@
                   "base": 200,
                   "aumento": 20,
                   "desconto": 25,
-                  "lacunas": [
-                    2,
-                    3,
-                    2,
-                    3
-                  ],
-                  "plano": [
-                    "Aumentar 20%",
-                    "Nova base",
-                    "Tirar 25%"
-                  ],
+                  "lacunas": [2, 3, 2, 3],
+                  "plano": ["Aumentar 20%", "Nova base", "Tirar 25%"],
                   "tema": "#7036a7",
                   "previsao": {
                     "pergunta": "Aumenta 20% e depois diminui 25%. Volta a 200?",
-                    "opcoes": [
-                      "Volta a 200",
-                      "Fica acima",
-                      "Fica abaixo"
-                    ]
+                    "opcoes": ["Volta a 200", "Fica acima", "Fica abaixo"]
                   },
                   "revisao": {
                     "titulo": "Uma solução para 200, +20% e −25%",
@@ -172,21 +159,12 @@
                   "base": 400,
                   "aumento": 20,
                   "desconto": 25,
-                  "lacunas": [
-                    3
-                  ],
-                  "plano": [
-                    "Aumentar 20%",
-                    "Nova base",
-                    "Tirar 25%"
-                  ],
+                  "lacunas": [3],
+                  "plano": ["Aumentar 20%", "Nova base", "Tirar 25%"],
                   "tema": "#7036a7",
                   "previsao": {
                     "pergunta": "Com 400, o dobro de 200, o resultado é o dobro de 180?",
-                    "opcoes": [
-                      "Sim",
-                      "Não"
-                    ]
+                    "opcoes": ["Sim", "Não"]
                   },
                   "revisao": {
                     "titulo": "Outra solução, para 400",
@@ -271,17 +249,13 @@
       "title": "A ideia que organiza a solução",
       "objective": "Explicar e aplicar bases diferentes e porcentagens de trás para frente, conferindo condições e resultado.",
       "intent": "explanation",
-      "blockKeys": [
-        "video-11-ideia"
-      ],
+      "blockKeys": ["video-11-ideia"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
       "completion": {
         "version": 1,
-        "blockIds": [
-          "video-11-ideia"
-        ]
+        "blockIds": ["video-11-ideia"]
       }
     },
     {
@@ -289,17 +263,13 @@
       "title": "Sobre qual valor?",
       "objective": "Explicar e aplicar bases diferentes e porcentagens de trás para frente, conferindo condições e resultado.",
       "intent": "explanation",
-      "blockKeys": [
-        "video-11-ideia-1"
-      ],
+      "blockKeys": ["video-11-ideia-1"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
       "completion": {
         "version": 1,
-        "blockIds": [
-          "video-11-ideia-1"
-        ]
+        "blockIds": ["video-11-ideia-1"]
       }
     },
     {
@@ -307,17 +277,13 @@
       "title": "Aumentos e descontos em sequência",
       "objective": "Explicar e aplicar bases diferentes e porcentagens de trás para frente, conferindo condições e resultado.",
       "intent": "explanation",
-      "blockKeys": [
-        "video-11-ideia-2"
-      ],
+      "blockKeys": ["video-11-ideia-2"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
       "completion": {
         "version": 1,
-        "blockIds": [
-          "video-11-ideia-2"
-        ]
+        "blockIds": ["video-11-ideia-2"]
       }
     },
     {
@@ -325,17 +291,13 @@
       "title": "De trás para frente",
       "objective": "Explicar e aplicar bases diferentes e porcentagens de trás para frente, conferindo condições e resultado.",
       "intent": "explanation",
-      "blockKeys": [
-        "video-11-ideia-3"
-      ],
+      "blockKeys": ["video-11-ideia-3"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
       "completion": {
         "version": 1,
-        "blockIds": [
-          "video-11-ideia-3"
-        ]
+        "blockIds": ["video-11-ideia-3"]
       }
     },
     {
@@ -343,17 +305,13 @@
       "title": "Comparar percentuais com bases diferentes",
       "objective": "Explicar e aplicar bases diferentes e porcentagens de trás para frente, conferindo condições e resultado.",
       "intent": "explanation",
-      "blockKeys": [
-        "video-11-ideia-4"
-      ],
+      "blockKeys": ["video-11-ideia-4"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
       "completion": {
         "version": 1,
-        "blockIds": [
-          "video-11-ideia-4"
-        ]
+        "blockIds": ["video-11-ideia-4"]
       }
     },
     {
@@ -361,17 +319,13 @@
       "title": "Porcentagem para decidir",
       "objective": "Explicar e aplicar bases diferentes e porcentagens de trás para frente, conferindo condições e resultado.",
       "intent": "explanation",
-      "blockKeys": [
-        "video-11-ideia-5"
-      ],
+      "blockKeys": ["video-11-ideia-5"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
       "completion": {
         "version": 1,
-        "blockIds": [
-          "video-11-ideia-5"
-        ]
+        "blockIds": ["video-11-ideia-5"]
       }
     },
     {
@@ -379,17 +333,13 @@
       "title": "Faça você",
       "objective": "Explicar e aplicar bases diferentes e porcentagens de trás para frente, conferindo condições e resultado.",
       "intent": "application",
-      "blockKeys": [
-        "faca-voce"
-      ],
+      "blockKeys": ["faca-voce"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
       "completion": {
         "version": 1,
-        "blockIds": [
-          "faca-voce"
-        ]
+        "blockIds": ["faca-voce"]
       }
     },
     {
@@ -397,21 +347,15 @@
       "title": "Uma escolha sua",
       "objective": "Explicar e aplicar bases diferentes e porcentagens de trás para frente, conferindo condições e resultado.",
       "intent": "explanation",
-      "blockKeys": [
-        "video-11-conferir"
-      ],
+      "blockKeys": ["video-11-conferir"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
       "completion": {
         "version": 1,
-        "blockIds": [
-          "video-11-conferir"
-        ]
+        "blockIds": ["video-11-conferir"]
       }
     }
   ],
-  "retireBlockKeys": [
-    "verificacao"
-  ]
+  "retireBlockKeys": ["verificacao"]
 }

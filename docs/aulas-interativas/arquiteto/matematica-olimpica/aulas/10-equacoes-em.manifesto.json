@@ -47,27 +47,17 @@
                 "version": 1,
                 "kind": "faisca_game",
                 "prompt": "Estes pares somam 7. Toque num par para testar a diferença.",
-                "hints": [
-                  "Toque nos pares da tabela e olhe a diferença de cada um."
-                ],
+                "hints": ["Toque nos pares da tabela e olhe a diferença de cada um."],
                 "config": {
                   "mechanic": "aula_arq_candidatos",
                   "momento": 1,
                   "soma": 7,
                   "diferenca": 3,
-                  "plano": [
-                    "Testar os pares",
-                    "Voltar ao enunciado",
-                    "Só um par?"
-                  ],
+                  "plano": ["Testar os pares", "Voltar ao enunciado", "Só um par?"],
                   "tema": "#7036a7",
                   "previsao": {
                     "pergunta": "Quantos pares somam 7 e têm diferença 3?",
-                    "opcoes": [
-                      "Nenhum",
-                      "Um só",
-                      "Vários"
-                    ]
+                    "opcoes": ["Nenhum", "Um só", "Vários"]
                   },
                   "revisao": {
                     "titulo": "A solução de um colega para soma 7 e diferença 3",
@@ -160,25 +150,17 @@
                 "version": 1,
                 "kind": "faisca_game",
                 "prompt": "Agora os pares somam 8 e a diferença é 0. Teste os pares.",
-                "hints": [
-                  "Procure o par com diferença 0: o ponto cai no eixo."
-                ],
+                "hints": ["Procure o par com diferença 0: o ponto cai no eixo."],
                 "config": {
                   "mechanic": "aula_arq_candidatos",
                   "momento": 2,
                   "soma": 8,
                   "diferenca": 0,
-                  "plano": [
-                    "Testar os pares",
-                    "O maior"
-                  ],
+                  "plano": ["Testar os pares", "O maior"],
                   "tema": "#7036a7",
                   "previsao": {
                     "pergunta": "Agora a diferença é 0. Os dois números vão ser…",
-                    "opcoes": [
-                      "Iguais",
-                      "Diferentes"
-                    ]
+                    "opcoes": ["Iguais", "Diferentes"]
                   },
                   "revisao": {
                     "titulo": "Outra solução, para soma 8 e diferença 0",
@@ -250,17 +232,13 @@
       "title": "A ideia que organiza a solução",
       "objective": "Explicar e aplicar equações, restrições e soluções que precisam voltar ao início, conferindo condições e resultado.",
       "intent": "explanation",
-      "blockKeys": [
-        "video-10-ideia"
-      ],
+      "blockKeys": ["video-10-ideia"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
       "completion": {
         "version": 1,
-        "blockIds": [
-          "video-10-ideia"
-        ]
+        "blockIds": ["video-10-ideia"]
       }
     },
     {
@@ -268,17 +246,13 @@
       "title": "Segundo grau e além",
       "objective": "Explicar e aplicar equações, restrições e soluções que precisam voltar ao início, conferindo condições e resultado.",
       "intent": "explanation",
-      "blockKeys": [
-        "video-10-ideia-1"
-      ],
+      "blockKeys": ["video-10-ideia-1"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
       "completion": {
         "version": 1,
-        "blockIds": [
-          "video-10-ideia-1"
-        ]
+        "blockIds": ["video-10-ideia-1"]
       }
     },
     {
@@ -286,17 +260,13 @@
       "title": "Sistemas",
       "objective": "Explicar e aplicar equações, restrições e soluções que precisam voltar ao início, conferindo condições e resultado.",
       "intent": "explanation",
-      "blockKeys": [
-        "video-10-ideia-2"
-      ],
+      "blockKeys": ["video-10-ideia-2"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
       "completion": {
         "version": 1,
-        "blockIds": [
-          "video-10-ideia-2"
-        ]
+        "blockIds": ["video-10-ideia-2"]
       }
     },
     {
@@ -304,17 +274,13 @@
       "title": "Módulos e raízes",
       "objective": "Explicar e aplicar equações, restrições e soluções que precisam voltar ao início, conferindo condições e resultado.",
       "intent": "explanation",
-      "blockKeys": [
-        "video-10-ideia-3"
-      ],
+      "blockKeys": ["video-10-ideia-3"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
       "completion": {
         "version": 1,
-        "blockIds": [
-          "video-10-ideia-3"
-        ]
+        "blockIds": ["video-10-ideia-3"]
       }
     },
     {
@@ -322,17 +288,13 @@
       "title": "Exponenciais e logaritmos",
       "objective": "Explicar e aplicar equações, restrições e soluções que precisam voltar ao início, conferindo condições e resultado.",
       "intent": "explanation",
-      "blockKeys": [
-        "video-10-ideia-4"
-      ],
+      "blockKeys": ["video-10-ideia-4"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
       "completion": {
         "version": 1,
-        "blockIds": [
-          "video-10-ideia-4"
-        ]
+        "blockIds": ["video-10-ideia-4"]
       }
     },
     {
@@ -340,17 +302,13 @@
       "title": "Inequações e decisões",
       "objective": "Explicar e aplicar equações, restrições e soluções que precisam voltar ao início, conferindo condições e resultado.",
       "intent": "explanation",
-      "blockKeys": [
-        "video-10-ideia-5"
-      ],
+      "blockKeys": ["video-10-ideia-5"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
       "completion": {
         "version": 1,
-        "blockIds": [
-          "video-10-ideia-5"
-        ]
+        "blockIds": ["video-10-ideia-5"]
       }
     },
     {
@@ -358,17 +316,13 @@
       "title": "Faça você",
       "objective": "Explicar e aplicar equações, restrições e soluções que precisam voltar ao início, conferindo condições e resultado.",
       "intent": "application",
-      "blockKeys": [
-        "faca-voce"
-      ],
+      "blockKeys": ["faca-voce"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
       "completion": {
         "version": 1,
-        "blockIds": [
-          "faca-voce"
-        ]
+        "blockIds": ["faca-voce"]
       }
     },
     {
@@ -376,21 +330,15 @@
       "title": "Uma escolha sua",
       "objective": "Explicar e aplicar equações, restrições e soluções que precisam voltar ao início, conferindo condições e resultado.",
       "intent": "explanation",
-      "blockKeys": [
-        "video-10-conferir"
-      ],
+      "blockKeys": ["video-10-conferir"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
       "completion": {
         "version": 1,
-        "blockIds": [
-          "video-10-conferir"
-        ]
+        "blockIds": ["video-10-conferir"]
       }
     }
   ],
-  "retireBlockKeys": [
-    "verificacao"
-  ]
+  "retireBlockKeys": ["verificacao"]
 }

@@ -39,25 +39,12 @@
                   "momento": 1,
                   "a": 4006,
                   "b": 1756,
-                  "lacunas": [
-                    1,
-                    1,
-                    1,
-                    1,
-                    4
-                  ],
-                  "plano": [
-                    "Trocar quando falta",
-                    "Tirar por ordem",
-                    "Conferir somando"
-                  ],
+                  "lacunas": [1, 1, 1, 1, 4],
+                  "plano": ["Trocar quando falta", "Tirar por ordem", "Conferir somando"],
                   "tema": "#6b4fa0",
                   "previsao": {
                     "pergunta": "4006 − 1756 dá mais ou menos que 2000?",
-                    "opcoes": [
-                      "Mais",
-                      "Menos"
-                    ]
+                    "opcoes": ["Mais", "Menos"]
                   },
                   "revisao": {
                     "titulo": "A solução de um colega para 4006 − 1756",
@@ -137,22 +124,12 @@
                   "momento": 2,
                   "a": 3005,
                   "b": 1248,
-                  "lacunas": [
-                    4,
-                    4
-                  ],
-                  "plano": [
-                    "Trocar quando falta",
-                    "Tirar por ordem",
-                    "Conferir somando"
-                  ],
+                  "lacunas": [4, 4],
+                  "plano": ["Trocar quando falta", "Tirar por ordem", "Conferir somando"],
                   "tema": "#6b4fa0",
                   "previsao": {
                     "pergunta": "3005 − 1248 vai precisar de troca?",
-                    "opcoes": [
-                      "Vai",
-                      "Não vai"
-                    ]
+                    "opcoes": ["Vai", "Não vai"]
                   },
                   "revisao": {
                     "titulo": "Outra solução, para 3005 − 1248",
@@ -233,17 +210,13 @@
       "title": "Somar e subtrair entendendo as trocas",
       "objective": "Aplicar e justificar a relação apresentada no complemento.",
       "intent": "explanation",
-      "blockKeys": [
-        "video-36-ideia"
-      ],
+      "blockKeys": ["video-36-ideia"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
       "completion": {
         "version": 1,
-        "blockIds": [
-          "video-36-ideia"
-        ]
+        "blockIds": ["video-36-ideia"]
       }
     },
     {
@@ -251,17 +224,13 @@
       "title": "Um exemplo para conferir",
       "objective": "Aplicar e justificar a relação apresentada no complemento.",
       "intent": "explanation",
-      "blockKeys": [
-        "video-36-aplicar"
-      ],
+      "blockKeys": ["video-36-aplicar"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
       "completion": {
         "version": 1,
-        "blockIds": [
-          "video-36-aplicar"
-        ]
+        "blockIds": ["video-36-aplicar"]
       }
     },
     {
@@ -269,21 +238,15 @@
       "title": "Faça você",
       "objective": "Aplicar e justificar a relação apresentada no complemento.",
       "intent": "application",
-      "blockKeys": [
-        "faca-voce"
-      ],
+      "blockKeys": ["faca-voce"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
       "completion": {
         "version": 1,
-        "blockIds": [
-          "faca-voce"
-        ]
+        "blockIds": ["faca-voce"]
       }
     }
   ],
-  "retireBlockKeys": [
-    "verificacao"
-  ]
+  "retireBlockKeys": ["verificacao"]
 }

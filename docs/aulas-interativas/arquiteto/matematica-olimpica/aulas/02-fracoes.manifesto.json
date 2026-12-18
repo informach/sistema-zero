@@ -55,23 +55,12 @@
                   "momento": 1,
                   "pecas": 12,
                   "tesouras": true,
-                  "lacunas": [
-                    1,
-                    1,
-                    1
-                  ],
-                  "plano": [
-                    "Usar a metade",
-                    "Terço do resto",
-                    "Contar o que sobra"
-                  ],
+                  "lacunas": [1, 1, 1],
+                  "plano": ["Usar a metade", "Terço do resto", "Contar o que sobra"],
                   "tema": "#0b7a3e",
                   "previsao": {
                     "pergunta": "Vão sobrar mais ou menos que 6 peças?",
-                    "opcoes": [
-                      "Mais que 6",
-                      "Menos que 6"
-                    ]
+                    "opcoes": ["Mais que 6", "Menos que 6"]
                   },
                   "revisao": {
                     "titulo": "A solução de um colega para 12 peças",
@@ -179,29 +168,18 @@
                 "version": 1,
                 "kind": "faisca_game",
                 "prompt": "Agora são 24 peças. Use a metade, depois um terço do que restou.",
-                "hints": [
-                  "Primeiro a metade. Depois um terço do que restou, não das 24."
-                ],
+                "hints": ["Primeiro a metade. Depois um terço do que restou, não das 24."],
                 "config": {
                   "mechanic": "aula_con_fracoes",
                   "momento": 2,
                   "pecas": 24,
                   "tesouras": false,
-                  "lacunas": [
-                    2
-                  ],
-                  "plano": [
-                    "Usar a metade",
-                    "Terço do resto",
-                    "Contar o que sobra"
-                  ],
+                  "lacunas": [2],
+                  "plano": ["Usar a metade", "Terço do resto", "Contar o que sobra"],
                   "tema": "#0b7a3e",
                   "previsao": {
                     "pergunta": "Agora são 24 peças, o dobro. Sobra o dobro de antes?",
-                    "opcoes": [
-                      "Sim, o dobro",
-                      "Não"
-                    ]
+                    "opcoes": ["Sim, o dobro", "Não"]
                   },
                   "revisao": {
                     "titulo": "Outra solução, para 24 peças",
@@ -289,17 +267,13 @@
       "title": "A ideia que organiza a solução",
       "objective": "Explicar e aplicar frações com um inteiro de referência, conferindo condições e resultado.",
       "intent": "explanation",
-      "blockKeys": [
-        "video-2-ideia"
-      ],
+      "blockKeys": ["video-2-ideia"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
       "completion": {
         "version": 1,
-        "blockIds": [
-          "video-2-ideia"
-        ]
+        "blockIds": ["video-2-ideia"]
       }
     },
     {
@@ -307,17 +281,13 @@
       "title": "O tamanho de uma parte",
       "objective": "Explicar e aplicar frações com um inteiro de referência, conferindo condições e resultado.",
       "intent": "explanation",
-      "blockKeys": [
-        "video-2-ideia-1"
-      ],
+      "blockKeys": ["video-2-ideia-1"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
       "completion": {
         "version": 1,
-        "blockIds": [
-          "video-2-ideia-1"
-        ]
+        "blockIds": ["video-2-ideia-1"]
       }
     },
     {
@@ -325,17 +295,13 @@
       "title": "Inteiros diferentes",
       "objective": "Explicar e aplicar frações com um inteiro de referência, conferindo condições e resultado.",
       "intent": "explanation",
-      "blockKeys": [
-        "video-2-ideia-2"
-      ],
+      "blockKeys": ["video-2-ideia-2"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
       "completion": {
         "version": 1,
-        "blockIds": [
-          "video-2-ideia-2"
-        ]
+        "blockIds": ["video-2-ideia-2"]
       }
     },
     {
@@ -343,17 +309,13 @@
       "title": "Quatro jeitos de mostrar uma ideia",
       "objective": "Explicar e aplicar frações com um inteiro de referência, conferindo condições e resultado.",
       "intent": "explanation",
-      "blockKeys": [
-        "video-2-ideia-3"
-      ],
+      "blockKeys": ["video-2-ideia-3"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
       "completion": {
         "version": 1,
-        "blockIds": [
-          "video-2-ideia-3"
-        ]
+        "blockIds": ["video-2-ideia-3"]
       }
     },
     {
@@ -361,17 +323,13 @@
       "title": "Frações em relações",
       "objective": "Explicar e aplicar frações com um inteiro de referência, conferindo condições e resultado.",
       "intent": "explanation",
-      "blockKeys": [
-        "video-2-ideia-4"
-      ],
+      "blockKeys": ["video-2-ideia-4"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
       "completion": {
         "version": 1,
-        "blockIds": [
-          "video-2-ideia-4"
-        ]
+        "blockIds": ["video-2-ideia-4"]
       }
     },
     {
@@ -379,17 +337,13 @@
       "title": "Frações em várias etapas",
       "objective": "Explicar e aplicar frações com um inteiro de referência, conferindo condições e resultado.",
       "intent": "explanation",
-      "blockKeys": [
-        "video-2-ideia-5"
-      ],
+      "blockKeys": ["video-2-ideia-5"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
       "completion": {
         "version": 1,
-        "blockIds": [
-          "video-2-ideia-5"
-        ]
+        "blockIds": ["video-2-ideia-5"]
       }
     },
     {
@@ -397,17 +351,13 @@
       "title": "Faça você",
       "objective": "Explicar e aplicar frações com um inteiro de referência, conferindo condições e resultado.",
       "intent": "application",
-      "blockKeys": [
-        "faca-voce"
-      ],
+      "blockKeys": ["faca-voce"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
       "completion": {
         "version": 1,
-        "blockIds": [
-          "faca-voce"
-        ]
+        "blockIds": ["faca-voce"]
       }
     },
     {
@@ -415,21 +365,15 @@
       "title": "Uma escolha sua",
       "objective": "Explicar e aplicar frações com um inteiro de referência, conferindo condições e resultado.",
       "intent": "explanation",
-      "blockKeys": [
-        "video-2-conferir"
-      ],
+      "blockKeys": ["video-2-conferir"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
       "completion": {
         "version": 1,
-        "blockIds": [
-          "video-2-conferir"
-        ]
+        "blockIds": ["video-2-conferir"]
       }
     }
   ],
-  "retireBlockKeys": [
-    "verificacao"
-  ]
+  "retireBlockKeys": ["verificacao"]
 }

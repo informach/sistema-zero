@@ -47,26 +47,17 @@
                 "version": 1,
                 "kind": "faisca_game",
                 "prompt": "Na urna há peças A e B. Qual é a chance de a 1ª ser A? Complete a fração.",
-                "hints": [
-                  "Em cima, quantas A; embaixo, quantas peças ao todo."
-                ],
+                "hints": ["Em cima, quantas A; embaixo, quantas peças ao todo."],
                 "config": {
                   "mechanic": "aula_inv_urna",
                   "momento": 1,
                   "urna": "BABBBAB",
                   "primeiraPronta": false,
-                  "plano": [
-                    "A 1ª retirada",
-                    "A 2ª retirada",
-                    "As duas"
-                  ],
+                  "plano": ["A 1ª retirada", "A 2ª retirada", "As duas"],
                   "tema": "#a51957",
                   "previsao": {
                     "pergunta": "Tirar duas A seguidas é mais ou menos provável que tirar uma A?",
-                    "opcoes": [
-                      "Mais",
-                      "Menos"
-                    ]
+                    "opcoes": ["Mais", "Menos"]
                   },
                   "revisao": {
                     "titulo": "A solução de um colega para 2 A e 5 B",
@@ -88,77 +79,47 @@
                   "mechanic": "aula_inv_urna",
                   "fracoes": [
                     {
-                      "certo": [
-                        2,
-                        7
-                      ],
+                      "certo": [2, 7],
                       "erros": [
                         {
-                          "fracao": [
-                            2,
-                            5
-                          ],
+                          "fracao": [2, 5],
                           "fala": "O total são 7 peças, A e B juntas."
                         },
                         {
-                          "fracao": [
-                            1,
-                            2
-                          ],
+                          "fracao": [1, 2],
                           "igual": true,
                           "fala": "A e B não têm a mesma chance: são 2 A e 5 B."
                         },
                         {
-                          "fracao": [
-                            5,
-                            7
-                          ],
+                          "fracao": [5, 7],
                           "fala": "5 em 7 são as B. Em cima vão as A."
                         }
                       ],
                       "outro": "Em cima, quantas A. Embaixo, quantas peças ao todo."
                     },
                     {
-                      "certo": [
-                        1,
-                        6
-                      ],
+                      "certo": [1, 6],
                       "erros": [
                         {
-                          "fracao": [
-                            2,
-                            7
-                          ],
+                          "fracao": [2, 7],
                           "fala": "A A que saiu não voltou: sobram 6 peças."
                         },
                         {
-                          "fracao": [
-                            1,
-                            7
-                          ],
+                          "fracao": [1, 7],
                           "fala": "A peça saiu: agora há menos peças na urna."
                         },
                         {
-                          "fracao": [
-                            2,
-                            6
-                          ],
+                          "fracao": [2, 6],
                           "fala": "Uma A saiu: conte as A que sobraram."
                         }
                       ],
                       "outro": "Conte só o que ficou na urna: as A em cima, todas embaixo."
                     },
                     {
-                      "certo": [
-                        2,
-                        42
-                      ],
+                      "certo": [2, 42],
                       "erros": [
                         {
-                          "fracao": [
-                            4,
-                            49
-                          ],
+                          "fracao": [4, 49],
                           "igual": true,
                           "fala": "A 2ª chance não é 2/7: a urna mudou."
                         }
@@ -193,26 +154,17 @@
                 "version": 1,
                 "kind": "faisca_game",
                 "prompt": "Agora 4 A e 4 B. A 1ª ser A: 4/8. Tire uma A da urna.",
-                "hints": [
-                  "Tire uma A e conte de novo o que sobrou na urna."
-                ],
+                "hints": ["Tire uma A e conte de novo o que sobrou na urna."],
                 "config": {
                   "mechanic": "aula_inv_urna",
                   "momento": 2,
                   "urna": "ABBABAAB",
                   "primeiraPronta": true,
-                  "plano": [
-                    "Tirar uma A",
-                    "A 2ª retirada",
-                    "As duas"
-                  ],
+                  "plano": ["Tirar uma A", "A 2ª retirada", "As duas"],
                   "tema": "#a51957",
                   "previsao": {
                     "pergunta": "4 A e 4 B, metade de cada. A chance de duas A é 1/4?",
-                    "opcoes": [
-                      "É 1/4",
-                      "Menos que 1/4"
-                    ]
+                    "opcoes": ["É 1/4", "Menos que 1/4"]
                   },
                   "revisao": {
                     "titulo": "Outra solução, para 4 A e 4 B",
@@ -234,53 +186,32 @@
                   "mechanic": "aula_inv_urna",
                   "fracoes": [
                     {
-                      "certo": [
-                        4,
-                        8
-                      ]
+                      "certo": [4, 8]
                     },
                     {
-                      "certo": [
-                        3,
-                        7
-                      ],
+                      "certo": [3, 7],
                       "erros": [
                         {
-                          "fracao": [
-                            1,
-                            2
-                          ],
+                          "fracao": [1, 2],
                           "igual": true,
                           "fala": "A A que saiu não voltou: não é mais metade."
                         },
                         {
-                          "fracao": [
-                            4,
-                            7
-                          ],
+                          "fracao": [4, 7],
                           "fala": "Uma A saiu: conte as A que sobraram."
                         },
                         {
-                          "fracao": [
-                            3,
-                            8
-                          ],
+                          "fracao": [3, 8],
                           "fala": "A peça saiu: agora há menos peças na urna."
                         }
                       ],
                       "outro": "Conte só o que ficou na urna: as A em cima, todas embaixo."
                     },
                     {
-                      "certo": [
-                        12,
-                        56
-                      ],
+                      "certo": [12, 56],
                       "erros": [
                         {
-                          "fracao": [
-                            1,
-                            4
-                          ],
+                          "fracao": [1, 4],
                           "igual": true,
                           "fala": "Na 2ª retirada não é mais metade: são 3 A em 7."
                         }
@@ -322,17 +253,13 @@
       "title": "A ideia que organiza a solução",
       "objective": "Explicar e aplicar contar chances sem supor igualdade indevida, conferindo condições e resultado.",
       "intent": "explanation",
-      "blockKeys": [
-        "video-20-ideia"
-      ],
+      "blockKeys": ["video-20-ideia"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
       "completion": {
         "version": 1,
-        "blockIds": [
-          "video-20-ideia"
-        ]
+        "blockIds": ["video-20-ideia"]
       }
     },
     {
@@ -340,17 +267,13 @@
       "title": "Medir uma chance",
       "objective": "Explicar e aplicar contar chances sem supor igualdade indevida, conferindo condições e resultado.",
       "intent": "explanation",
-      "blockKeys": [
-        "video-20-ideia-1"
-      ],
+      "blockKeys": ["video-20-ideia-1"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
       "completion": {
         "version": 1,
-        "blockIds": [
-          "video-20-ideia-1"
-        ]
+        "blockIds": ["video-20-ideia-1"]
       }
     },
     {
@@ -358,17 +281,13 @@
       "title": "Duas escolhas, novos casos",
       "objective": "Explicar e aplicar contar chances sem supor igualdade indevida, conferindo condições e resultado.",
       "intent": "explanation",
-      "blockKeys": [
-        "video-20-ideia-2"
-      ],
+      "blockKeys": ["video-20-ideia-2"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
       "completion": {
         "version": 1,
-        "blockIds": [
-          "video-20-ideia-2"
-        ]
+        "blockIds": ["video-20-ideia-2"]
       }
     },
     {
@@ -376,17 +295,13 @@
       "title": "Casos favoráveis e possíveis",
       "objective": "Explicar e aplicar contar chances sem supor igualdade indevida, conferindo condições e resultado.",
       "intent": "explanation",
-      "blockKeys": [
-        "video-20-ideia-3"
-      ],
+      "blockKeys": ["video-20-ideia-3"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
       "completion": {
         "version": 1,
-        "blockIds": [
-          "video-20-ideia-3"
-        ]
+        "blockIds": ["video-20-ideia-3"]
       }
     },
     {
@@ -394,17 +309,13 @@
       "title": "Eventos em sequência",
       "objective": "Explicar e aplicar contar chances sem supor igualdade indevida, conferindo condições e resultado.",
       "intent": "explanation",
-      "blockKeys": [
-        "video-20-ideia-4"
-      ],
+      "blockKeys": ["video-20-ideia-4"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
       "completion": {
         "version": 1,
-        "blockIds": [
-          "video-20-ideia-4"
-        ]
+        "blockIds": ["video-20-ideia-4"]
       }
     },
     {
@@ -412,17 +323,13 @@
       "title": "Modelo e frequência",
       "objective": "Explicar e aplicar contar chances sem supor igualdade indevida, conferindo condições e resultado.",
       "intent": "explanation",
-      "blockKeys": [
-        "video-20-ideia-5"
-      ],
+      "blockKeys": ["video-20-ideia-5"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
       "completion": {
         "version": 1,
-        "blockIds": [
-          "video-20-ideia-5"
-        ]
+        "blockIds": ["video-20-ideia-5"]
       }
     },
     {
@@ -430,17 +337,13 @@
       "title": "Faça você",
       "objective": "Explicar e aplicar contar chances sem supor igualdade indevida, conferindo condições e resultado.",
       "intent": "application",
-      "blockKeys": [
-        "faca-voce"
-      ],
+      "blockKeys": ["faca-voce"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
       "completion": {
         "version": 1,
-        "blockIds": [
-          "faca-voce"
-        ]
+        "blockIds": ["faca-voce"]
       }
     },
     {
@@ -448,21 +351,15 @@
       "title": "Uma escolha sua",
       "objective": "Explicar e aplicar contar chances sem supor igualdade indevida, conferindo condições e resultado.",
       "intent": "explanation",
-      "blockKeys": [
-        "video-20-conferir"
-      ],
+      "blockKeys": ["video-20-conferir"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
       "completion": {
         "version": 1,
-        "blockIds": [
-          "video-20-conferir"
-        ]
+        "blockIds": ["video-20-conferir"]
       }
     }
   ],
-  "retireBlockKeys": [
-    "verificacao"
-  ]
+  "retireBlockKeys": ["verificacao"]
 }

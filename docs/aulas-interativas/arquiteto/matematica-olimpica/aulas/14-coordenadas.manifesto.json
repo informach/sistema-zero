@@ -47,17 +47,12 @@
                 "version": 1,
                 "kind": "faisca_game",
                 "prompt": "A está em (0, 0). Leve o ponto até B = (12, 16). Cada quadrado vale 4.",
-                "hints": [
-                  "Primeiro x: para a direita até 12. Depois y: para cima até 16."
-                ],
+                "hints": ["Primeiro x: para a direita até 12. Depois y: para cima até 16."],
                 "config": {
                   "mechanic": "aula_inv_malha",
                   "momento": 1,
                   "unidade": 4,
-                  "alvo": [
-                    3,
-                    4
-                  ],
+                  "alvo": [3, 4],
                   "lacunas": [
                     {
                       "caixas": 3,
@@ -68,19 +63,11 @@
                       "max": 3
                     }
                   ],
-                  "plano": [
-                    "Andar até B",
-                    "Os dois lados",
-                    "A reta AB"
-                  ],
+                  "plano": ["Andar até B", "Os dois lados", "A reta AB"],
                   "tema": "#b5470a",
                   "previsao": {
                     "pergunta": "A reta AB é menor que 12 + 16?",
-                    "opcoes": [
-                      "Menor",
-                      "Igual",
-                      "Maior"
-                    ]
+                    "opcoes": ["Menor", "Igual", "Maior"]
                   },
                   "revisao": {
                     "titulo": "A solução de um colega para B = (12, 16)",
@@ -181,35 +168,23 @@
                 "version": 1,
                 "kind": "faisca_game",
                 "prompt": "Agora cada quadrado vale 8. Leve o ponto até B = (24, 32) e ache AB.",
-                "hints": [
-                  "Cada quadrado vale 8. O triângulo é o de antes, ampliado."
-                ],
+                "hints": ["Cada quadrado vale 8. O triângulo é o de antes, ampliado."],
                 "config": {
                   "mechanic": "aula_inv_malha",
                   "momento": 2,
                   "unidade": 8,
-                  "alvo": [
-                    3,
-                    4
-                  ],
+                  "alvo": [3, 4],
                   "lacunas": [
                     {
                       "caixas": 2,
                       "max": 4
                     }
                   ],
-                  "plano": [
-                    "Andar até B",
-                    "A reta AB"
-                  ],
+                  "plano": ["Andar até B", "A reta AB"],
                   "tema": "#b5470a",
                   "previsao": {
                     "pergunta": "Os dois lados dobraram (24 e 32). E a distância?",
-                    "opcoes": [
-                      "Dobra",
-                      "Quadruplica",
-                      "Fica igual"
-                    ]
+                    "opcoes": ["Dobra", "Quadruplica", "Fica igual"]
                   },
                   "revisao": {
                     "titulo": "Outra solução, para B = (24, 32)",
@@ -290,17 +265,13 @@
       "title": "A ideia que organiza a solução",
       "objective": "Explicar e aplicar pontos e movimentos no plano, conferindo condições e resultado.",
       "intent": "explanation",
-      "blockKeys": [
-        "video-14-ideia"
-      ],
+      "blockKeys": ["video-14-ideia"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
       "completion": {
         "version": 1,
-        "blockIds": [
-          "video-14-ideia"
-        ]
+        "blockIds": ["video-14-ideia"]
       }
     },
     {
@@ -308,17 +279,13 @@
       "title": "Endereço de um ponto",
       "objective": "Explicar e aplicar pontos e movimentos no plano, conferindo condições e resultado.",
       "intent": "explanation",
-      "blockKeys": [
-        "video-14-ideia-1"
-      ],
+      "blockKeys": ["video-14-ideia-1"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
       "completion": {
         "version": 1,
-        "blockIds": [
-          "video-14-ideia-1"
-        ]
+        "blockIds": ["video-14-ideia-1"]
       }
     },
     {
@@ -326,17 +293,13 @@
       "title": "Andar pela malha",
       "objective": "Explicar e aplicar pontos e movimentos no plano, conferindo condições e resultado.",
       "intent": "explanation",
-      "blockKeys": [
-        "video-14-ideia-2"
-      ],
+      "blockKeys": ["video-14-ideia-2"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
       "completion": {
         "version": 1,
-        "blockIds": [
-          "video-14-ideia-2"
-        ]
+        "blockIds": ["video-14-ideia-2"]
       }
     },
     {
@@ -344,17 +307,13 @@
       "title": "Distâncias e áreas na malha",
       "objective": "Explicar e aplicar pontos e movimentos no plano, conferindo condições e resultado.",
       "intent": "explanation",
-      "blockKeys": [
-        "video-14-ideia-3"
-      ],
+      "blockKeys": ["video-14-ideia-3"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
       "completion": {
         "version": 1,
-        "blockIds": [
-          "video-14-ideia-3"
-        ]
+        "blockIds": ["video-14-ideia-3"]
       }
     },
     {
@@ -362,17 +321,13 @@
       "title": "Simetria e reflexão por coordenadas",
       "objective": "Explicar e aplicar pontos e movimentos no plano, conferindo condições e resultado.",
       "intent": "explanation",
-      "blockKeys": [
-        "video-14-ideia-4"
-      ],
+      "blockKeys": ["video-14-ideia-4"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
       "completion": {
         "version": 1,
-        "blockIds": [
-          "video-14-ideia-4"
-        ]
+        "blockIds": ["video-14-ideia-4"]
       }
     },
     {
@@ -380,17 +335,13 @@
       "title": "Coordenadas para argumentar",
       "objective": "Explicar e aplicar pontos e movimentos no plano, conferindo condições e resultado.",
       "intent": "explanation",
-      "blockKeys": [
-        "video-14-ideia-5"
-      ],
+      "blockKeys": ["video-14-ideia-5"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
       "completion": {
         "version": 1,
-        "blockIds": [
-          "video-14-ideia-5"
-        ]
+        "blockIds": ["video-14-ideia-5"]
       }
     },
     {
@@ -398,17 +349,13 @@
       "title": "Faça você",
       "objective": "Explicar e aplicar pontos e movimentos no plano, conferindo condições e resultado.",
       "intent": "application",
-      "blockKeys": [
-        "faca-voce"
-      ],
+      "blockKeys": ["faca-voce"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
       "completion": {
         "version": 1,
-        "blockIds": [
-          "faca-voce"
-        ]
+        "blockIds": ["faca-voce"]
       }
     },
     {
@@ -416,21 +363,15 @@
       "title": "Uma escolha sua",
       "objective": "Explicar e aplicar pontos e movimentos no plano, conferindo condições e resultado.",
       "intent": "explanation",
-      "blockKeys": [
-        "video-14-conferir"
-      ],
+      "blockKeys": ["video-14-conferir"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
       "completion": {
         "version": 1,
-        "blockIds": [
-          "video-14-conferir"
-        ]
+        "blockIds": ["video-14-conferir"]
       }
     }
   ],
-  "retireBlockKeys": [
-    "verificacao"
-  ]
+  "retireBlockKeys": ["verificacao"]
 }

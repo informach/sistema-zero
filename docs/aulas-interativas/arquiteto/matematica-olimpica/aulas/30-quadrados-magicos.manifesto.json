@@ -31,46 +31,19 @@
                 "version": 1,
                 "kind": "faisca_game",
                 "prompt": "Qual é a soma de cada linha? Siga o plano: primeiro some todos, de 1 a 9.",
-                "hints": [
-                  "Siga o plano: some todos, reparta em 3 e complete a grade."
-                ],
+                "hints": ["Siga o plano: some todos, reparta em 3 e complete a grade."],
                 "config": {
                   "mechanic": "aula_inv_magico",
                   "momento": 1,
                   "primeiro": 1,
-                  "grade": [
-                    2,
-                    null,
-                    6,
-                    null,
-                    5,
-                    null,
-                    4,
-                    null,
-                    8
-                  ],
-                  "pecas": [
-                    1,
-                    3,
-                    7,
-                    9
-                  ],
-                  "lacunas": [
-                    2,
-                    2
-                  ],
-                  "plano": [
-                    "Somar todos",
-                    "Repartir em 3",
-                    "Completar"
-                  ],
+                  "grade": [2, null, 6, null, 5, null, 4, null, 8],
+                  "pecas": [1, 3, 7, 9],
+                  "lacunas": [2, 2],
+                  "plano": ["Somar todos", "Repartir em 3", "Completar"],
                   "tema": "#3f3fb5",
                   "previsao": {
                     "pergunta": "A soma de cada linha passa de 10?",
-                    "opcoes": [
-                      "Passa",
-                      "Não passa"
-                    ]
+                    "opcoes": ["Passa", "Não passa"]
                   },
                   "revisao": {
                     "titulo": "A solução de um colega para 1 a 9",
@@ -90,17 +63,7 @@
                 },
                 "solution": {
                   "mechanic": "aula_inv_magico",
-                  "grade": [
-                    2,
-                    7,
-                    6,
-                    9,
-                    5,
-                    1,
-                    4,
-                    3,
-                    8
-                  ],
+                  "grade": [2, 7, 6, 9, 5, 1, 4, 3, 8],
                   "registro": [
                     {
                       "certo": 45,
@@ -174,39 +137,14 @@
                   "mechanic": "aula_inv_magico",
                   "momento": 2,
                   "primeiro": 2,
-                  "grade": [
-                    3,
-                    null,
-                    7,
-                    null,
-                    6,
-                    null,
-                    null,
-                    null,
-                    9
-                  ],
-                  "pecas": [
-                    2,
-                    4,
-                    5,
-                    8,
-                    10
-                  ],
-                  "lacunas": [
-                    2
-                  ],
-                  "plano": [
-                    "Achar a soma",
-                    "Completar"
-                  ],
+                  "grade": [3, null, 7, null, 6, null, null, null, 9],
+                  "pecas": [2, 4, 5, 8, 10],
+                  "lacunas": [2],
+                  "plano": ["Achar a soma", "Completar"],
                   "tema": "#3f3fb5",
                   "previsao": {
                     "pergunta": "Com 2 a 10, cada número cresceu 1. A soma de cada linha cresce quanto?",
-                    "opcoes": [
-                      "1",
-                      "3",
-                      "9"
-                    ]
+                    "opcoes": ["1", "3", "9"]
                   },
                   "revisao": {
                     "titulo": "Outra solução, para 2 a 10",
@@ -226,17 +164,7 @@
                 },
                 "solution": {
                   "mechanic": "aula_inv_magico",
-                  "grade": [
-                    3,
-                    8,
-                    7,
-                    10,
-                    6,
-                    2,
-                    5,
-                    4,
-                    9
-                  ],
+                  "grade": [3, 8, 7, 10, 6, 2, 5, 4, 9],
                   "registro": [
                     {
                       "certo": 18,
@@ -288,17 +216,13 @@
       "title": "Somar linhas, colunas e diagonais sem tentar às cegas",
       "objective": "Aplicar e justificar a relação apresentada no complemento.",
       "intent": "explanation",
-      "blockKeys": [
-        "video-30-ideia"
-      ],
+      "blockKeys": ["video-30-ideia"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
       "completion": {
         "version": 1,
-        "blockIds": [
-          "video-30-ideia"
-        ]
+        "blockIds": ["video-30-ideia"]
       }
     },
     {
@@ -306,17 +230,13 @@
       "title": "Um exemplo para conferir",
       "objective": "Aplicar e justificar a relação apresentada no complemento.",
       "intent": "explanation",
-      "blockKeys": [
-        "video-30-aplicar"
-      ],
+      "blockKeys": ["video-30-aplicar"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
       "completion": {
         "version": 1,
-        "blockIds": [
-          "video-30-aplicar"
-        ]
+        "blockIds": ["video-30-aplicar"]
       }
     },
     {
@@ -324,21 +244,15 @@
       "title": "Faça você",
       "objective": "Aplicar e justificar a relação apresentada no complemento.",
       "intent": "application",
-      "blockKeys": [
-        "faca-voce"
-      ],
+      "blockKeys": ["faca-voce"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
       "completion": {
         "version": 1,
-        "blockIds": [
-          "faca-voce"
-        ]
+        "blockIds": ["faca-voce"]
       }
     }
   ],
-  "retireBlockKeys": [
-    "verificacao"
-  ]
+  "retireBlockKeys": ["verificacao"]
 }

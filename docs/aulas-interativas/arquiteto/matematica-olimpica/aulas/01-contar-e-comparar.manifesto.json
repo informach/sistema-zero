@@ -54,26 +54,13 @@
                 "config": {
                   "mechanic": "aula_con_casas",
                   "momento": 1,
-                  "cartas": [
-                    3,
-                    0,
-                    4
-                  ],
-                  "lacunas": [
-                    3
-                  ],
-                  "plano": [
-                    "Maior na centena",
-                    "Depois a dezena",
-                    "Ler o número"
-                  ],
+                  "cartas": [3, 0, 4],
+                  "lacunas": [3],
+                  "plano": ["Maior na centena", "Depois a dezena", "Ler o número"],
                   "tema": "#0b7a3e",
                   "previsao": {
                     "pergunta": "Com 0, 3 e 4, o maior número vai passar de 400?",
-                    "opcoes": [
-                      "Passa de 400",
-                      "Não passa"
-                    ]
+                    "opcoes": ["Passa de 400", "Não passa"]
                   },
                   "revisao": {
                     "titulo": "A solução de um colega para 0, 3 e 4",
@@ -161,24 +148,12 @@
                 "config": {
                   "mechanic": "aula_con_casas",
                   "momento": 2,
-                  "cartas": [
-                    4,
-                    0,
-                    5
-                  ],
-                  "plano": [
-                    "Maior na centena",
-                    "Depois a dezena",
-                    "Ler o número"
-                  ],
+                  "cartas": [4, 0, 5],
+                  "plano": ["Maior na centena", "Depois a dezena", "Ler o número"],
                   "tema": "#0b7a3e",
                   "previsao": {
                     "pergunta": "Agora o 3 vira 5. O maior número muda?",
-                    "opcoes": [
-                      "Fica maior",
-                      "Fica igual",
-                      "Fica menor"
-                    ]
+                    "opcoes": ["Fica maior", "Fica igual", "Fica menor"]
                   },
                   "revisao": {
                     "titulo": "Outra solução, para 0, 4 e 5",
@@ -234,17 +209,13 @@
       "title": "A ideia que organiza a solução",
       "objective": "Explicar e aplicar contar, comparar e transformar quantidades, conferindo condições e resultado.",
       "intent": "explanation",
-      "blockKeys": [
-        "video-1-ideia"
-      ],
+      "blockKeys": ["video-1-ideia"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
       "completion": {
         "version": 1,
-        "blockIds": [
-          "video-1-ideia"
-        ]
+        "blockIds": ["video-1-ideia"]
       }
     },
     {
@@ -252,17 +223,13 @@
       "title": "Quantos são?",
       "objective": "Explicar e aplicar contar, comparar e transformar quantidades, conferindo condições e resultado.",
       "intent": "explanation",
-      "blockKeys": [
-        "video-1-ideia-1"
-      ],
+      "blockKeys": ["video-1-ideia-1"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
       "completion": {
         "version": 1,
-        "blockIds": [
-          "video-1-ideia-1"
-        ]
+        "blockIds": ["video-1-ideia-1"]
       }
     },
     {
@@ -270,17 +237,13 @@
       "title": "Mais ou menos?",
       "objective": "Explicar e aplicar contar, comparar e transformar quantidades, conferindo condições e resultado.",
       "intent": "explanation",
-      "blockKeys": [
-        "video-1-ideia-2"
-      ],
+      "blockKeys": ["video-1-ideia-2"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
       "completion": {
         "version": 1,
-        "blockIds": [
-          "video-1-ideia-2"
-        ]
+        "blockIds": ["video-1-ideia-2"]
       }
     },
     {
@@ -288,17 +251,13 @@
       "title": "Juntar e separar",
       "objective": "Explicar e aplicar contar, comparar e transformar quantidades, conferindo condições e resultado.",
       "intent": "explanation",
-      "blockKeys": [
-        "video-1-ideia-3"
-      ],
+      "blockKeys": ["video-1-ideia-3"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
       "completion": {
         "version": 1,
-        "blockIds": [
-          "video-1-ideia-3"
-        ]
+        "blockIds": ["video-1-ideia-3"]
       }
     },
     {
@@ -306,17 +265,13 @@
       "title": "Dobro, metade e grupos",
       "objective": "Explicar e aplicar contar, comparar e transformar quantidades, conferindo condições e resultado.",
       "intent": "explanation",
-      "blockKeys": [
-        "video-1-ideia-4"
-      ],
+      "blockKeys": ["video-1-ideia-4"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
       "completion": {
         "version": 1,
-        "blockIds": [
-          "video-1-ideia-4"
-        ]
+        "blockIds": ["video-1-ideia-4"]
       }
     },
     {
@@ -324,17 +279,13 @@
       "title": "Pensar antes de contar",
       "objective": "Explicar e aplicar contar, comparar e transformar quantidades, conferindo condições e resultado.",
       "intent": "explanation",
-      "blockKeys": [
-        "video-1-ideia-5"
-      ],
+      "blockKeys": ["video-1-ideia-5"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
       "completion": {
         "version": 1,
-        "blockIds": [
-          "video-1-ideia-5"
-        ]
+        "blockIds": ["video-1-ideia-5"]
       }
     },
     {
@@ -342,17 +293,13 @@
       "title": "Faça você",
       "objective": "Explicar e aplicar contar, comparar e transformar quantidades, conferindo condições e resultado.",
       "intent": "application",
-      "blockKeys": [
-        "faca-voce"
-      ],
+      "blockKeys": ["faca-voce"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
       "completion": {
         "version": 1,
-        "blockIds": [
-          "faca-voce"
-        ]
+        "blockIds": ["faca-voce"]
       }
     },
     {
@@ -360,21 +307,15 @@
       "title": "Uma escolha sua",
       "objective": "Explicar e aplicar contar, comparar e transformar quantidades, conferindo condições e resultado.",
       "intent": "explanation",
-      "blockKeys": [
-        "video-1-conferir"
-      ],
+      "blockKeys": ["video-1-conferir"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
       "completion": {
         "version": 1,
-        "blockIds": [
-          "video-1-conferir"
-        ]
+        "blockIds": ["video-1-conferir"]
       }
     }
   ],
-  "retireBlockKeys": [
-    "verificacao"
-  ]
+  "retireBlockKeys": ["verificacao"]
 }

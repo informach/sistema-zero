@@ -31,9 +31,7 @@
                 "version": 1,
                 "kind": "faisca_game",
                 "prompt": "Qual é a soma dos ângulos de um polígono de 9 lados? Do canto amarelo, trace as diagonais.",
-                "hints": [
-                  "Do canto amarelo, toque nos cantos que não são vizinhos."
-                ],
+                "hints": ["Do canto amarelo, toque nos cantos que não são vizinhos."],
                 "config": {
                   "mechanic": "aula_con_diagonais",
                   "momento": 1,
@@ -48,19 +46,11 @@
                       "max": 4
                     }
                   ],
-                  "plano": [
-                    "Diagonais de um canto",
-                    "Contar triângulos",
-                    "180 cada"
-                  ],
+                  "plano": ["Diagonais de um canto", "Contar triângulos", "180 cada"],
                   "tema": "#3f3fb5",
                   "previsao": {
                     "pergunta": "De um canto do polígono de 9 lados saem quantos triângulos?",
-                    "opcoes": [
-                      "9",
-                      "7",
-                      "6"
-                    ]
+                    "opcoes": ["9", "7", "6"]
                   },
                   "revisao": {
                     "titulo": "A solução de um colega para 9 lados",
@@ -130,10 +120,7 @@
                 "version": 1,
                 "kind": "faisca_game",
                 "prompt": "Agora um polígono de 7 lados. Trace as diagonais do canto amarelo e ache a soma dos ângulos.",
-                "hints": [
-                  "Trace todas as diagonais do canto amarelo.",
-                  "Cada triângulo tem 180°."
-                ],
+                "hints": ["Trace todas as diagonais do canto amarelo.", "Cada triângulo tem 180°."],
                 "config": {
                   "mechanic": "aula_con_diagonais",
                   "momento": 2,
@@ -144,19 +131,11 @@
                       "max": 4
                     }
                   ],
-                  "plano": [
-                    "Diagonais de um canto",
-                    "Contar triângulos",
-                    "180 cada"
-                  ],
+                  "plano": ["Diagonais de um canto", "Contar triângulos", "180 cada"],
                   "tema": "#3f3fb5",
                   "previsao": {
                     "pergunta": "Com 7 lados, a soma é menor que 1260?",
-                    "opcoes": [
-                      "Menor",
-                      "Igual",
-                      "Maior"
-                    ]
+                    "opcoes": ["Menor", "Igual", "Maior"]
                   },
                   "revisao": {
                     "titulo": "Outra solução, para 7 lados",
@@ -227,17 +206,13 @@
       "title": "Lados, cantos e decomposições de polígonos",
       "objective": "Aplicar e justificar a relação apresentada no complemento.",
       "intent": "explanation",
-      "blockKeys": [
-        "video-31-ideia"
-      ],
+      "blockKeys": ["video-31-ideia"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
       "completion": {
         "version": 1,
-        "blockIds": [
-          "video-31-ideia"
-        ]
+        "blockIds": ["video-31-ideia"]
       }
     },
     {
@@ -245,17 +220,13 @@
       "title": "Um exemplo para conferir",
       "objective": "Aplicar e justificar a relação apresentada no complemento.",
       "intent": "explanation",
-      "blockKeys": [
-        "video-31-aplicar"
-      ],
+      "blockKeys": ["video-31-aplicar"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
       "completion": {
         "version": 1,
-        "blockIds": [
-          "video-31-aplicar"
-        ]
+        "blockIds": ["video-31-aplicar"]
       }
     },
     {
@@ -263,21 +234,15 @@
       "title": "Faça você",
       "objective": "Aplicar e justificar a relação apresentada no complemento.",
       "intent": "application",
-      "blockKeys": [
-        "faca-voce"
-      ],
+      "blockKeys": ["faca-voce"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
       "completion": {
         "version": 1,
-        "blockIds": [
-          "faca-voce"
-        ]
+        "blockIds": ["faca-voce"]
       }
     }
   ],
-  "retireBlockKeys": [
-    "verificacao"
-  ]
+  "retireBlockKeys": ["verificacao"]
 }

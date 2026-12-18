@@ -47,26 +47,17 @@
                 "version": 1,
                 "kind": "faisca_game",
                 "prompt": "Em x = 0, f dá 2 e g dá 7. Avance x, um passo por vez.",
-                "hints": [
-                  "Avance x e compare as duas saídas de cada coluna."
-                ],
+                "hints": ["Avance x e compare as duas saídas de cada coluna."],
                 "config": {
                   "mechanic": "aula_arq_regras",
                   "momento": 1,
                   "fMais": 2,
                   "gMais": 7,
-                  "plano": [
-                    "Avançar x",
-                    "Achar o empate",
-                    "Pela regra"
-                  ],
+                  "plano": ["Avançar x", "Achar o empate", "Pela regra"],
                   "tema": "#b5470a",
                   "previsao": {
                     "pergunta": "f começa em 2 e g em 7. A saída de f vai alcançar a de g?",
-                    "opcoes": [
-                      "Vai alcançar",
-                      "Nunca alcança"
-                    ]
+                    "opcoes": ["Vai alcançar", "Nunca alcança"]
                   },
                   "revisao": {
                     "titulo": "A solução de um colega para 2x + 2 e x + 7",
@@ -146,27 +137,17 @@
                 "version": 1,
                 "kind": "faisca_game",
                 "prompt": "Agora f(x) = 2x + 4 e g(x) = x + 8. Avance x e ache o empate.",
-                "hints": [
-                  "f sobe 2 por passo e g sobe 1: a distância cai 1 a cada passo."
-                ],
+                "hints": ["f sobe 2 por passo e g sobe 1: a distância cai 1 a cada passo."],
                 "config": {
                   "mechanic": "aula_arq_regras",
                   "momento": 2,
                   "fMais": 4,
                   "gMais": 8,
-                  "plano": [
-                    "Avançar x",
-                    "Achar o empate",
-                    "Responder x"
-                  ],
+                  "plano": ["Avançar x", "Achar o empate", "Responder x"],
                   "tema": "#b5470a",
                   "previsao": {
                     "pergunta": "Agora 2x + 4 e x + 8. O empate vem antes de x = 5?",
-                    "opcoes": [
-                      "Antes",
-                      "Em x = 5",
-                      "Depois"
-                    ]
+                    "opcoes": ["Antes", "Em x = 5", "Depois"]
                   },
                   "revisao": {
                     "titulo": "Outra solução, para 2x + 4 e x + 8",
@@ -239,17 +220,13 @@
       "title": "A ideia que organiza a solução",
       "objective": "Explicar e aplicar ligar tabelas, expressões e gráficos, conferindo condições e resultado.",
       "intent": "explanation",
-      "blockKeys": [
-        "video-13-ideia"
-      ],
+      "blockKeys": ["video-13-ideia"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
       "completion": {
         "version": 1,
-        "blockIds": [
-          "video-13-ideia"
-        ]
+        "blockIds": ["video-13-ideia"]
       }
     },
     {
@@ -257,17 +234,13 @@
       "title": "Uma regra, muitos valores",
       "objective": "Explicar e aplicar ligar tabelas, expressões e gráficos, conferindo condições e resultado.",
       "intent": "explanation",
-      "blockKeys": [
-        "video-13-ideia-1"
-      ],
+      "blockKeys": ["video-13-ideia-1"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
       "completion": {
         "version": 1,
-        "blockIds": [
-          "video-13-ideia-1"
-        ]
+        "blockIds": ["video-13-ideia-1"]
       }
     },
     {
@@ -275,17 +248,13 @@
       "title": "Retas e taxas",
       "objective": "Explicar e aplicar ligar tabelas, expressões e gráficos, conferindo condições e resultado.",
       "intent": "explanation",
-      "blockKeys": [
-        "video-13-ideia-2"
-      ],
+      "blockKeys": ["video-13-ideia-2"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
       "completion": {
         "version": 1,
-        "blockIds": [
-          "video-13-ideia-2"
-        ]
+        "blockIds": ["video-13-ideia-2"]
       }
     },
     {
@@ -293,17 +262,13 @@
       "title": "Parábolas",
       "objective": "Explicar e aplicar ligar tabelas, expressões e gráficos, conferindo condições e resultado.",
       "intent": "explanation",
-      "blockKeys": [
-        "video-13-ideia-3"
-      ],
+      "blockKeys": ["video-13-ideia-3"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
       "completion": {
         "version": 1,
-        "blockIds": [
-          "video-13-ideia-3"
-        ]
+        "blockIds": ["video-13-ideia-3"]
       }
     },
     {
@@ -311,17 +276,13 @@
       "title": "Ler o gráfico",
       "objective": "Explicar e aplicar ligar tabelas, expressões e gráficos, conferindo condições e resultado.",
       "intent": "explanation",
-      "blockKeys": [
-        "video-13-ideia-4"
-      ],
+      "blockKeys": ["video-13-ideia-4"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
       "completion": {
         "version": 1,
-        "blockIds": [
-          "video-13-ideia-4"
-        ]
+        "blockIds": ["video-13-ideia-4"]
       }
     },
     {
@@ -329,17 +290,13 @@
       "title": "Funções para modelar",
       "objective": "Explicar e aplicar ligar tabelas, expressões e gráficos, conferindo condições e resultado.",
       "intent": "explanation",
-      "blockKeys": [
-        "video-13-ideia-5"
-      ],
+      "blockKeys": ["video-13-ideia-5"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
       "completion": {
         "version": 1,
-        "blockIds": [
-          "video-13-ideia-5"
-        ]
+        "blockIds": ["video-13-ideia-5"]
       }
     },
     {
@@ -347,17 +304,13 @@
       "title": "Faça você",
       "objective": "Explicar e aplicar ligar tabelas, expressões e gráficos, conferindo condições e resultado.",
       "intent": "application",
-      "blockKeys": [
-        "faca-voce"
-      ],
+      "blockKeys": ["faca-voce"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
       "completion": {
         "version": 1,
-        "blockIds": [
-          "faca-voce"
-        ]
+        "blockIds": ["faca-voce"]
       }
     },
     {
@@ -365,21 +318,15 @@
       "title": "Uma escolha sua",
       "objective": "Explicar e aplicar ligar tabelas, expressões e gráficos, conferindo condições e resultado.",
       "intent": "explanation",
-      "blockKeys": [
-        "video-13-conferir"
-      ],
+      "blockKeys": ["video-13-conferir"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
       "completion": {
         "version": 1,
-        "blockIds": [
-          "video-13-conferir"
-        ]
+        "blockIds": ["video-13-conferir"]
       }
     }
   ],
-  "retireBlockKeys": [
-    "verificacao"
-  ]
+  "retireBlockKeys": ["verificacao"]
 }

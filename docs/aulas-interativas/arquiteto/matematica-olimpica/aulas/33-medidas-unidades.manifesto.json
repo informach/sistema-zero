@@ -41,10 +41,7 @@
                   "kg": 6,
                   "ja": 5650,
                   "escala": 5000,
-                  "pesos": [
-                    100,
-                    50
-                  ],
+                  "pesos": [100, 50],
                   "conta": true,
                   "lacunas": [
                     {
@@ -56,18 +53,11 @@
                       "max": 4
                     }
                   ],
-                  "plano": [
-                    "Tudo em gramas",
-                    "Completar até o limite",
-                    "Quanto falta"
-                  ],
+                  "plano": ["Tudo em gramas", "Completar até o limite", "Quanto falta"],
                   "tema": "#6b4fa0",
                   "previsao": {
                     "pergunta": "A caixa aguenta 6 kg e já tem 5650 g. Ainda cabe mais de 1 kg?",
-                    "opcoes": [
-                      "Mais de 1 kg",
-                      "Menos de 1 kg"
-                    ]
+                    "opcoes": ["Mais de 1 kg", "Menos de 1 kg"]
                   },
                   "revisao": {
                     "titulo": "A solução de um colega para a caixa de 6 kg",
@@ -149,20 +139,14 @@
                 "version": 1,
                 "kind": "faisca_game",
                 "prompt": "Agora aguenta 3 kg e já tem 2475 g. Quantos gramas ainda cabem?",
-                "hints": [
-                  "Primeiro passe os quilos para gramas.",
-                  "Depois complete até a linha."
-                ],
+                "hints": ["Primeiro passe os quilos para gramas.", "Depois complete até a linha."],
                 "config": {
                   "mechanic": "aula_con_unidade",
                   "momento": 2,
                   "kg": 3,
                   "ja": 2475,
                   "escala": 2000,
-                  "pesos": [
-                    100,
-                    25
-                  ],
+                  "pesos": [100, 25],
                   "conta": false,
                   "lacunas": [
                     {
@@ -174,18 +158,11 @@
                       "max": 4
                     }
                   ],
-                  "plano": [
-                    "Tudo em gramas",
-                    "Completar até o limite",
-                    "Quanto falta"
-                  ],
+                  "plano": ["Tudo em gramas", "Completar até o limite", "Quanto falta"],
                   "tema": "#6b4fa0",
                   "previsao": {
                     "pergunta": "Agora aguenta 3 kg e já tem 2475 g. Cabe mais ou menos que antes (350 g)?",
-                    "opcoes": [
-                      "Mais que antes",
-                      "Menos que antes"
-                    ]
+                    "opcoes": ["Mais que antes", "Menos que antes"]
                   },
                   "revisao": {
                     "titulo": "Outra solução, para a caixa de 3 kg",
@@ -270,17 +247,13 @@
       "title": "Comprimento, massa e capacidade: a unidade importa",
       "objective": "Aplicar e justificar a relação apresentada no complemento.",
       "intent": "explanation",
-      "blockKeys": [
-        "video-33-ideia"
-      ],
+      "blockKeys": ["video-33-ideia"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
       "completion": {
         "version": 1,
-        "blockIds": [
-          "video-33-ideia"
-        ]
+        "blockIds": ["video-33-ideia"]
       }
     },
     {
@@ -288,17 +261,13 @@
       "title": "Um exemplo para conferir",
       "objective": "Aplicar e justificar a relação apresentada no complemento.",
       "intent": "explanation",
-      "blockKeys": [
-        "video-33-aplicar"
-      ],
+      "blockKeys": ["video-33-aplicar"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
       "completion": {
         "version": 1,
-        "blockIds": [
-          "video-33-aplicar"
-        ]
+        "blockIds": ["video-33-aplicar"]
       }
     },
     {
@@ -306,21 +275,15 @@
       "title": "Faça você",
       "objective": "Aplicar e justificar a relação apresentada no complemento.",
       "intent": "application",
-      "blockKeys": [
-        "faca-voce"
-      ],
+      "blockKeys": ["faca-voce"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
       "completion": {
         "version": 1,
-        "blockIds": [
-          "faca-voce"
-        ]
+        "blockIds": ["faca-voce"]
       }
     }
   ],
-  "retireBlockKeys": [
-    "verificacao"
-  ]
+  "retireBlockKeys": ["verificacao"]
 }

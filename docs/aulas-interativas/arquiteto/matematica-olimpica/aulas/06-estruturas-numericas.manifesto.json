@@ -47,9 +47,7 @@
                 "version": 1,
                 "kind": "faisca_game",
                 "prompt": "O sino A toca a cada 12 s e o apito B a cada 18 s. Toque em +12 s para marcar A.",
-                "hints": [
-                  "Marque os toques de A e de B. Onde as duas trilhas tocam juntas?"
-                ],
+                "hints": ["Marque os toques de A e de B. Onde as duas trilhas tocam juntas?"],
                 "config": {
                   "mechanic": "aula_inv_sinais",
                   "momento": 1,
@@ -59,18 +57,11 @@
                   "marca": 6,
                   "brilho": true,
                   "multiplos": true,
-                  "plano": [
-                    "Toques de A",
-                    "Toques de B",
-                    "O primeiro encontro"
-                  ],
+                  "plano": ["Toques de A", "Toques de B", "O primeiro encontro"],
                   "tema": "#1b5cf3",
                   "previsao": {
                     "pergunta": "Os sinais voltam a tocar juntos antes de 1 minuto?",
-                    "opcoes": [
-                      "Antes",
-                      "Depois"
-                    ]
+                    "opcoes": ["Antes", "Depois"]
                   },
                   "revisao": {
                     "titulo": "Uma solução para sinais de 12 e 18 s",
@@ -165,9 +156,7 @@
                 "version": 1,
                 "kind": "faisca_game",
                 "prompt": "Agora 16 s e 24 s, sem o registro do meio. Marque os toques de A.",
-                "hints": [
-                  "Marque as duas trilhas e procure o primeiro número que está nas duas."
-                ],
+                "hints": ["Marque as duas trilhas e procure o primeiro número que está nas duas."],
                 "config": {
                   "mechanic": "aula_inv_sinais",
                   "momento": 2,
@@ -177,18 +166,11 @@
                   "marca": 8,
                   "brilho": false,
                   "multiplos": false,
-                  "plano": [
-                    "Toques de A",
-                    "Toques de B",
-                    "O primeiro encontro"
-                  ],
+                  "plano": ["Toques de A", "Toques de B", "O primeiro encontro"],
                   "tema": "#1b5cf3",
                   "previsao": {
                     "pergunta": "16 e 24. Vão coincidir antes de 16 × 24 segundos?",
-                    "opcoes": [
-                      "Antes",
-                      "Só em 16 × 24"
-                    ]
+                    "opcoes": ["Antes", "Só em 16 × 24"]
                   },
                   "revisao": {
                     "titulo": "Outra solução, para 16 e 24 s",
@@ -273,17 +255,13 @@
       "title": "A ideia que organiza a solução",
       "objective": "Explicar e aplicar fatores, primos, representações e relações, conferindo condições e resultado.",
       "intent": "explanation",
-      "blockKeys": [
-        "video-6-ideia"
-      ],
+      "blockKeys": ["video-6-ideia"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
       "completion": {
         "version": 1,
-        "blockIds": [
-          "video-6-ideia"
-        ]
+        "blockIds": ["video-6-ideia"]
       }
     },
     {
@@ -291,17 +269,13 @@
       "title": "Fatorar para enxergar",
       "objective": "Explicar e aplicar fatores, primos, representações e relações, conferindo condições e resultado.",
       "intent": "explanation",
-      "blockKeys": [
-        "video-6-ideia-1"
-      ],
+      "blockKeys": ["video-6-ideia-1"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
       "completion": {
         "version": 1,
-        "blockIds": [
-          "video-6-ideia-1"
-        ]
+        "blockIds": ["video-6-ideia-1"]
       }
     },
     {
@@ -309,17 +283,13 @@
       "title": "MDC e MMC",
       "objective": "Explicar e aplicar fatores, primos, representações e relações, conferindo condições e resultado.",
       "intent": "explanation",
-      "blockKeys": [
-        "video-6-ideia-2"
-      ],
+      "blockKeys": ["video-6-ideia-2"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
       "completion": {
         "version": 1,
-        "blockIds": [
-          "video-6-ideia-2"
-        ]
+        "blockIds": ["video-6-ideia-2"]
       }
     },
     {
@@ -327,17 +297,13 @@
       "title": "Restos e congruências",
       "objective": "Explicar e aplicar fatores, primos, representações e relações, conferindo condições e resultado.",
       "intent": "explanation",
-      "blockKeys": [
-        "video-6-ideia-3"
-      ],
+      "blockKeys": ["video-6-ideia-3"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
       "completion": {
         "version": 1,
-        "blockIds": [
-          "video-6-ideia-3"
-        ]
+        "blockIds": ["video-6-ideia-3"]
       }
     },
     {
@@ -345,17 +311,13 @@
       "title": "Dígitos e representações",
       "objective": "Explicar e aplicar fatores, primos, representações e relações, conferindo condições e resultado.",
       "intent": "explanation",
-      "blockKeys": [
-        "video-6-ideia-4"
-      ],
+      "blockKeys": ["video-6-ideia-4"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
       "completion": {
         "version": 1,
-        "blockIds": [
-          "video-6-ideia-4"
-        ]
+        "blockIds": ["video-6-ideia-4"]
       }
     },
     {
@@ -363,17 +325,13 @@
       "title": "Provar com inteiros",
       "objective": "Explicar e aplicar fatores, primos, representações e relações, conferindo condições e resultado.",
       "intent": "explanation",
-      "blockKeys": [
-        "video-6-ideia-5"
-      ],
+      "blockKeys": ["video-6-ideia-5"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
       "completion": {
         "version": 1,
-        "blockIds": [
-          "video-6-ideia-5"
-        ]
+        "blockIds": ["video-6-ideia-5"]
       }
     },
     {
@@ -381,17 +339,13 @@
       "title": "Faça você",
       "objective": "Explicar e aplicar fatores, primos, representações e relações, conferindo condições e resultado.",
       "intent": "application",
-      "blockKeys": [
-        "faca-voce"
-      ],
+      "blockKeys": ["faca-voce"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
       "completion": {
         "version": 1,
-        "blockIds": [
-          "faca-voce"
-        ]
+        "blockIds": ["faca-voce"]
       }
     },
     {
@@ -399,21 +353,15 @@
       "title": "Uma escolha sua",
       "objective": "Explicar e aplicar fatores, primos, representações e relações, conferindo condições e resultado.",
       "intent": "explanation",
-      "blockKeys": [
-        "video-6-conferir"
-      ],
+      "blockKeys": ["video-6-conferir"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
       "completion": {
         "version": 1,
-        "blockIds": [
-          "video-6-conferir"
-        ]
+        "blockIds": ["video-6-conferir"]
       }
     }
   ],
-  "retireBlockKeys": [
-    "verificacao"
-  ]
+  "retireBlockKeys": ["verificacao"]
 }

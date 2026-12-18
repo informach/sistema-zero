@@ -47,26 +47,17 @@
                 "version": 1,
                 "kind": "faisca_game",
                 "prompt": "Juntos são 7; o maior tem o pedaço 3 a mais. Tire o pedaço: arraste, toque nele ou no botão.",
-                "hints": [
-                  "Tire o pedaço da diferença. As duas barras que sobram são iguais."
-                ],
+                "hints": ["Tire o pedaço da diferença. As duas barras que sobram são iguais."],
                 "config": {
                   "mechanic": "aula_inv_barras",
                   "momento": 1,
                   "soma": 7,
                   "diferenca": 3,
-                  "plano": [
-                    "Tirar a diferença",
-                    "Repartir",
-                    "Achar o maior"
-                  ],
+                  "plano": ["Tirar a diferença", "Repartir", "Achar o maior"],
                   "tema": "#7036a7",
                   "previsao": {
                     "pergunta": "Soma 7, diferença 3. O maior passa da metade de 7?",
-                    "opcoes": [
-                      "Passa",
-                      "Não passa"
-                    ]
+                    "opcoes": ["Passa", "Não passa"]
                   },
                   "revisao": {
                     "titulo": "Uma solução para soma 7 e diferença 3",
@@ -185,25 +176,17 @@
                 "version": 1,
                 "kind": "faisca_game",
                 "prompt": "Agora somam 8 e a diferença é 0. Comece tirando a diferença.",
-                "hints": [
-                  "Sem diferença, as duas barras são iguais: reparta a soma."
-                ],
+                "hints": ["Sem diferença, as duas barras são iguais: reparta a soma."],
                 "config": {
                   "mechanic": "aula_inv_barras",
                   "momento": 2,
                   "soma": 8,
                   "diferenca": 0,
-                  "plano": [
-                    "Tirar a diferença",
-                    "Achar o maior"
-                  ],
+                  "plano": ["Tirar a diferença", "Achar o maior"],
                   "tema": "#7036a7",
                   "previsao": {
                     "pergunta": "Diferença 0: os dois números são iguais?",
-                    "opcoes": [
-                      "Iguais",
-                      "Diferentes"
-                    ]
+                    "opcoes": ["Iguais", "Diferentes"]
                   },
                   "revisao": {
                     "titulo": "Outra solução, para soma 8 e diferença 0",
@@ -279,17 +262,13 @@
       "title": "A ideia que organiza a solução",
       "objective": "Explicar e aplicar transformar relações em equações, conferindo condições e resultado.",
       "intent": "explanation",
-      "blockKeys": [
-        "video-9-ideia"
-      ],
+      "blockKeys": ["video-9-ideia"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
       "completion": {
         "version": 1,
-        "blockIds": [
-          "video-9-ideia"
-        ]
+        "blockIds": ["video-9-ideia"]
       }
     },
     {
@@ -297,17 +276,13 @@
       "title": "Da frase à igualdade",
       "objective": "Explicar e aplicar transformar relações em equações, conferindo condições e resultado.",
       "intent": "explanation",
-      "blockKeys": [
-        "video-9-ideia-1"
-      ],
+      "blockKeys": ["video-9-ideia-1"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
       "completion": {
         "version": 1,
-        "blockIds": [
-          "video-9-ideia-1"
-        ]
+        "blockIds": ["video-9-ideia-1"]
       }
     },
     {
@@ -315,17 +290,13 @@
       "title": "Mantendo o equilíbrio",
       "objective": "Explicar e aplicar transformar relações em equações, conferindo condições e resultado.",
       "intent": "explanation",
-      "blockKeys": [
-        "video-9-ideia-2"
-      ],
+      "blockKeys": ["video-9-ideia-2"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
       "completion": {
         "version": 1,
-        "blockIds": [
-          "video-9-ideia-2"
-        ]
+        "blockIds": ["video-9-ideia-2"]
       }
     },
     {
@@ -333,17 +304,13 @@
       "title": "Problemas que viram equações",
       "objective": "Explicar e aplicar transformar relações em equações, conferindo condições e resultado.",
       "intent": "explanation",
-      "blockKeys": [
-        "video-9-ideia-3"
-      ],
+      "blockKeys": ["video-9-ideia-3"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
       "completion": {
         "version": 1,
-        "blockIds": [
-          "video-9-ideia-3"
-        ]
+        "blockIds": ["video-9-ideia-3"]
       }
     },
     {
@@ -351,17 +318,13 @@
       "title": "Duas incógnitas, duas condições",
       "objective": "Explicar e aplicar transformar relações em equações, conferindo condições e resultado.",
       "intent": "explanation",
-      "blockKeys": [
-        "video-9-ideia-4"
-      ],
+      "blockKeys": ["video-9-ideia-4"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
       "completion": {
         "version": 1,
-        "blockIds": [
-          "video-9-ideia-4"
-        ]
+        "blockIds": ["video-9-ideia-4"]
       }
     },
     {
@@ -369,17 +332,13 @@
       "title": "Equações que argumentam",
       "objective": "Explicar e aplicar transformar relações em equações, conferindo condições e resultado.",
       "intent": "explanation",
-      "blockKeys": [
-        "video-9-ideia-5"
-      ],
+      "blockKeys": ["video-9-ideia-5"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
       "completion": {
         "version": 1,
-        "blockIds": [
-          "video-9-ideia-5"
-        ]
+        "blockIds": ["video-9-ideia-5"]
       }
     },
     {
@@ -387,17 +346,13 @@
       "title": "Faça você",
       "objective": "Explicar e aplicar transformar relações em equações, conferindo condições e resultado.",
       "intent": "application",
-      "blockKeys": [
-        "faca-voce"
-      ],
+      "blockKeys": ["faca-voce"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
       "completion": {
         "version": 1,
-        "blockIds": [
-          "faca-voce"
-        ]
+        "blockIds": ["faca-voce"]
       }
     },
     {
@@ -405,21 +360,15 @@
       "title": "Uma escolha sua",
       "objective": "Explicar e aplicar transformar relações em equações, conferindo condições e resultado.",
       "intent": "explanation",
-      "blockKeys": [
-        "video-9-conferir"
-      ],
+      "blockKeys": ["video-9-conferir"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
       "completion": {
         "version": 1,
-        "blockIds": [
-          "video-9-conferir"
-        ]
+        "blockIds": ["video-9-conferir"]
       }
     }
   ],
-  "retireBlockKeys": [
-    "verificacao"
-  ]
+  "retireBlockKeys": ["verificacao"]
 }

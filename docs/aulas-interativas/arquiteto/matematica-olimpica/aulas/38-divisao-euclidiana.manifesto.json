@@ -50,18 +50,11 @@
                       "max": 2
                     }
                   ],
-                  "plano": [
-                    "Grupos grandes",
-                    "Grupos menores",
-                    "O que sobra"
-                  ],
+                  "plano": ["Grupos grandes", "Grupos menores", "O que sobra"],
                   "tema": "#b3261e",
                   "previsao": {
                     "pergunta": "1125 ÷ 7: dá mais de 100 grupos?",
-                    "opcoes": [
-                      "Mais de 100",
-                      "Menos de 100"
-                    ]
+                    "opcoes": ["Mais de 100", "Menos de 100"]
                   },
                   "revisao": {
                     "titulo": "A solução de um colega para 1125 ÷ 7",
@@ -141,9 +134,7 @@
                 "version": 1,
                 "kind": "faisca_game",
                 "prompt": "Agora 950 dividido por 6. Tire os grupos e digite só o resto.",
-                "hints": [
-                  "Tire 100 grupos de 6, depois grupos de 10, depois de 1. O que sobra?"
-                ],
+                "hints": ["Tire 100 grupos de 6, depois grupos de 10, depois de 1. O que sobra?"],
                 "config": {
                   "mechanic": "aula_con_divisao",
                   "momento": 2,
@@ -155,18 +146,11 @@
                       "max": 3
                     }
                   ],
-                  "plano": [
-                    "Grupos grandes",
-                    "Grupos menores",
-                    "O que sobra"
-                  ],
+                  "plano": ["Grupos grandes", "Grupos menores", "O que sobra"],
                   "tema": "#b3261e",
                   "previsao": {
                     "pergunta": "950 ÷ 6: o resto pode ser 6?",
-                    "opcoes": [
-                      "Pode",
-                      "Não pode"
-                    ]
+                    "opcoes": ["Pode", "Não pode"]
                   },
                   "revisao": {
                     "titulo": "Outra solução, para 950 ÷ 6",
@@ -229,17 +213,13 @@
       "title": "Dividir em etapas e interpretar o resto",
       "objective": "Aplicar e justificar a relação apresentada no complemento.",
       "intent": "explanation",
-      "blockKeys": [
-        "video-38-ideia"
-      ],
+      "blockKeys": ["video-38-ideia"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
       "completion": {
         "version": 1,
-        "blockIds": [
-          "video-38-ideia"
-        ]
+        "blockIds": ["video-38-ideia"]
       }
     },
     {
@@ -247,17 +227,13 @@
       "title": "Um exemplo para conferir",
       "objective": "Aplicar e justificar a relação apresentada no complemento.",
       "intent": "explanation",
-      "blockKeys": [
-        "video-38-aplicar"
-      ],
+      "blockKeys": ["video-38-aplicar"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
       "completion": {
         "version": 1,
-        "blockIds": [
-          "video-38-aplicar"
-        ]
+        "blockIds": ["video-38-aplicar"]
       }
     },
     {
@@ -265,21 +241,15 @@
       "title": "Faça você",
       "objective": "Aplicar e justificar a relação apresentada no complemento.",
       "intent": "application",
-      "blockKeys": [
-        "faca-voce"
-      ],
+      "blockKeys": ["faca-voce"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
       "completion": {
         "version": 1,
-        "blockIds": [
-          "faca-voce"
-        ]
+        "blockIds": ["faca-voce"]
       }
     }
   ],
-  "retireBlockKeys": [
-    "verificacao"
-  ]
+  "retireBlockKeys": ["verificacao"]
 }

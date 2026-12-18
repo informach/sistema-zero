@@ -40,22 +40,12 @@
                   "pecas": 31,
                   "cabe": 5,
                   "caixas": 8,
-                  "lacunas": [
-                    1,
-                    1
-                  ],
-                  "plano": [
-                    "Encher caixas",
-                    "Ver a sobra",
-                    "Contar caixas"
-                  ],
+                  "lacunas": [1, 1],
+                  "plano": ["Encher caixas", "Ver a sobra", "Contar caixas"],
                   "tema": "#3f3fb5",
                   "previsao": {
                     "pergunta": "31 peças em caixas de 5: bastam 6 caixas?",
-                    "opcoes": [
-                      "Bastam",
-                      "Precisa mais"
-                    ]
+                    "opcoes": ["Bastam", "Precisa mais"]
                   },
                   "revisao": {
                     "titulo": "A solução de um colega para 31 peças",
@@ -145,30 +135,19 @@
                 "version": 1,
                 "kind": "faisca_game",
                 "prompt": "Agora são 47 peças e cabem 6 em cada caixa. Guarde todas.",
-                "hints": [
-                  "Encha caixas até não caber mais uma cheia. E as peças que sobram?"
-                ],
+                "hints": ["Encha caixas até não caber mais uma cheia. E as peças que sobram?"],
                 "config": {
                   "mechanic": "aula_con_guardar",
                   "momento": 2,
                   "pecas": 47,
                   "cabe": 6,
                   "caixas": 9,
-                  "lacunas": [
-                    1
-                  ],
-                  "plano": [
-                    "Encher caixas",
-                    "Ver a sobra",
-                    "Contar caixas"
-                  ],
+                  "lacunas": [1],
+                  "plano": ["Encher caixas", "Ver a sobra", "Contar caixas"],
                   "tema": "#3f3fb5",
                   "previsao": {
                     "pergunta": "47 em caixas de 6: vai sobrar peça depois das caixas cheias?",
-                    "opcoes": [
-                      "Sobra",
-                      "Fica certinho"
-                    ]
+                    "opcoes": ["Sobra", "Fica certinho"]
                   },
                   "revisao": {
                     "titulo": "Outra solução, para 47 peças",
@@ -243,17 +222,13 @@
       "title": "Escolher e conferir as quatro operações",
       "objective": "Aplicar e justificar a relação apresentada no complemento.",
       "intent": "explanation",
-      "blockKeys": [
-        "video-32-ideia"
-      ],
+      "blockKeys": ["video-32-ideia"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
       "completion": {
         "version": 1,
-        "blockIds": [
-          "video-32-ideia"
-        ]
+        "blockIds": ["video-32-ideia"]
       }
     },
     {
@@ -261,17 +236,13 @@
       "title": "Um exemplo para conferir",
       "objective": "Aplicar e justificar a relação apresentada no complemento.",
       "intent": "explanation",
-      "blockKeys": [
-        "video-32-aplicar"
-      ],
+      "blockKeys": ["video-32-aplicar"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
       "completion": {
         "version": 1,
-        "blockIds": [
-          "video-32-aplicar"
-        ]
+        "blockIds": ["video-32-aplicar"]
       }
     },
     {
@@ -279,21 +250,15 @@
       "title": "Faça você",
       "objective": "Aplicar e justificar a relação apresentada no complemento.",
       "intent": "application",
-      "blockKeys": [
-        "faca-voce"
-      ],
+      "blockKeys": ["faca-voce"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
       "completion": {
         "version": 1,
-        "blockIds": [
-          "faca-voce"
-        ]
+        "blockIds": ["faca-voce"]
       }
     }
   ],
-  "retireBlockKeys": [
-    "verificacao"
-  ]
+  "retireBlockKeys": ["verificacao"]
 }

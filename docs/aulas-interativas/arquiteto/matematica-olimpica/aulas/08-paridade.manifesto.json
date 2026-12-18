@@ -47,36 +47,16 @@
                 "version": 1,
                 "kind": "faisca_game",
                 "prompt": "Junte dois cartões: toque num e depois no outro, ou arraste um sobre o outro.",
-                "hints": [
-                  "Junte dois cartões e veja as bolinhas sozinhas: elas formam um par?"
-                ],
+                "hints": ["Junte dois cartões e veja as bolinhas sozinhas: elas formam um par?"],
                 "config": {
                   "mechanic": "aula_inv_paridade",
                   "momento": 1,
-                  "trios": [
-                    [
-                      3,
-                      5,
-                      7
-                    ],
-                    [
-                      1,
-                      9,
-                      11
-                    ]
-                  ],
-                  "plano": [
-                    "Juntar dois",
-                    "Juntar o terceiro",
-                    "Concluir"
-                  ],
+                  "trios": [[3, 5, 7], [1, 9, 11]],
+                  "plano": ["Juntar dois", "Juntar o terceiro", "Concluir"],
                   "tema": "#1b5cf3",
                   "previsao": {
                     "pergunta": "Três ímpares podem somar um número par?",
-                    "opcoes": [
-                      "Pode",
-                      "Não pode"
-                    ]
+                    "opcoes": ["Pode", "Não pode"]
                   },
                   "revisao": {
                     "titulo": "A solução de um colega: três ímpares",
@@ -145,24 +125,16 @@
                 "version": 1,
                 "kind": "faisca_game",
                 "prompt": "Toque numa casa para pôr um dominó. \"Girar\" deixa o dominó deitado ou em pé.",
-                "hints": [
-                  "Ponha dominós. Depois conte as casas: 25, de 2 em 2."
-                ],
+                "hints": ["Ponha dominós. Depois conte as casas: 25, de 2 em 2."],
                 "config": {
                   "mechanic": "aula_inv_paridade",
                   "momento": 2,
                   "lado": 5,
-                  "plano": [
-                    "Pôr dominós",
-                    "Contar as casas"
-                  ],
+                  "plano": ["Pôr dominós", "Contar as casas"],
                   "tema": "#1b5cf3",
                   "previsao": {
                     "pergunta": "Dá para cobrir o tabuleiro 5×5 com dominós?",
-                    "opcoes": [
-                      "Dá",
-                      "Não dá"
-                    ]
+                    "opcoes": ["Dá", "Não dá"]
                   },
                   "revisao": {
                     "titulo": "Outra solução: o tabuleiro 5×5",
@@ -250,17 +222,13 @@
       "title": "A ideia que organiza a solução",
       "objective": "Explicar e aplicar pares, ímpares e impossibilidades, conferindo condições e resultado.",
       "intent": "explanation",
-      "blockKeys": [
-        "video-8-ideia"
-      ],
+      "blockKeys": ["video-8-ideia"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
       "completion": {
         "version": 1,
-        "blockIds": [
-          "video-8-ideia"
-        ]
+        "blockIds": ["video-8-ideia"]
       }
     },
     {
@@ -268,17 +236,13 @@
       "title": "O que sobra ao formar pares",
       "objective": "Explicar e aplicar pares, ímpares e impossibilidades, conferindo condições e resultado.",
       "intent": "explanation",
-      "blockKeys": [
-        "video-8-ideia-1"
-      ],
+      "blockKeys": ["video-8-ideia-1"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
       "completion": {
         "version": 1,
-        "blockIds": [
-          "video-8-ideia-1"
-        ]
+        "blockIds": ["video-8-ideia-1"]
       }
     },
     {
@@ -286,17 +250,13 @@
       "title": "Uma razão para ser impossível",
       "objective": "Explicar e aplicar pares, ímpares e impossibilidades, conferindo condições e resultado.",
       "intent": "explanation",
-      "blockKeys": [
-        "video-8-ideia-2"
-      ],
+      "blockKeys": ["video-8-ideia-2"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
       "completion": {
         "version": 1,
-        "blockIds": [
-          "video-8-ideia-2"
-        ]
+        "blockIds": ["video-8-ideia-2"]
       }
     },
     {
@@ -304,17 +264,13 @@
       "title": "Pares, ímpares e possibilidades",
       "objective": "Explicar e aplicar pares, ímpares e impossibilidades, conferindo condições e resultado.",
       "intent": "explanation",
-      "blockKeys": [
-        "video-8-ideia-3"
-      ],
+      "blockKeys": ["video-8-ideia-3"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
       "completion": {
         "version": 1,
-        "blockIds": [
-          "video-8-ideia-3"
-        ]
+        "blockIds": ["video-8-ideia-3"]
       }
     },
     {
@@ -322,17 +278,13 @@
       "title": "Restos que organizam",
       "objective": "Explicar e aplicar pares, ímpares e impossibilidades, conferindo condições e resultado.",
       "intent": "explanation",
-      "blockKeys": [
-        "video-8-ideia-4"
-      ],
+      "blockKeys": ["video-8-ideia-4"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
       "completion": {
         "version": 1,
-        "blockIds": [
-          "video-8-ideia-4"
-        ]
+        "blockIds": ["video-8-ideia-4"]
       }
     },
     {
@@ -340,17 +292,13 @@
       "title": "Ciclos numéricos",
       "objective": "Explicar e aplicar pares, ímpares e impossibilidades, conferindo condições e resultado.",
       "intent": "explanation",
-      "blockKeys": [
-        "video-8-ideia-5"
-      ],
+      "blockKeys": ["video-8-ideia-5"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
       "completion": {
         "version": 1,
-        "blockIds": [
-          "video-8-ideia-5"
-        ]
+        "blockIds": ["video-8-ideia-5"]
       }
     },
     {
@@ -358,17 +306,13 @@
       "title": "Faça você",
       "objective": "Explicar e aplicar pares, ímpares e impossibilidades, conferindo condições e resultado.",
       "intent": "application",
-      "blockKeys": [
-        "faca-voce"
-      ],
+      "blockKeys": ["faca-voce"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
       "completion": {
         "version": 1,
-        "blockIds": [
-          "faca-voce"
-        ]
+        "blockIds": ["faca-voce"]
       }
     },
     {
@@ -376,17 +320,13 @@
       "title": "Uma escolha sua",
       "objective": "Explicar e aplicar pares, ímpares e impossibilidades, conferindo condições e resultado.",
       "intent": "explanation",
-      "blockKeys": [
-        "video-8-conferir"
-      ],
+      "blockKeys": ["video-8-conferir"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
       "completion": {
         "version": 1,
-        "blockIds": [
-          "video-8-conferir"
-        ]
+        "blockIds": ["video-8-conferir"]
       }
     }
   ]

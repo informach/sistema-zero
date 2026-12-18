@@ -57,22 +57,12 @@
                   "caixas": 2,
                   "limite": 3,
                   "pecas": 8,
-                  "lacunas": [
-                    1,
-                    1
-                  ],
-                  "plano": [
-                    "Pior caso: 3 em cada",
-                    "Mais uma",
-                    "Contar"
-                  ],
+                  "lacunas": [1, 1],
+                  "plano": ["Pior caso: 3 em cada", "Mais uma", "Contar"],
                   "tema": "#1b5cf3",
                   "previsao": {
                     "pergunta": "Para garantir 4 numa caixa, com 2 caixas, bastam 4 peças?",
-                    "opcoes": [
-                      "Bastam",
-                      "Precisa mais"
-                    ]
+                    "opcoes": ["Bastam", "Precisa mais"]
                   },
                   "revisao": {
                     "titulo": "Uma solução para 4 numa caixa, com 2 caixas",
@@ -153,21 +143,12 @@
                   "caixas": 4,
                   "limite": 3,
                   "pecas": 16,
-                  "lacunas": [
-                    2
-                  ],
-                  "plano": [
-                    "Pior caso: 3 em cada",
-                    "Mais uma",
-                    "Contar"
-                  ],
+                  "lacunas": [2],
+                  "plano": ["Pior caso: 3 em cada", "Mais uma", "Contar"],
                   "tema": "#1b5cf3",
                   "previsao": {
                     "pergunta": "Com 4 caixas, precisa de 14 peças ou mais?",
-                    "opcoes": [
-                      "Menos de 14",
-                      "14 ou mais"
-                    ]
+                    "opcoes": ["Menos de 14", "14 ou mais"]
                   },
                   "revisao": {
                     "titulo": "Outra solução, com 4 caixas",
@@ -248,17 +229,13 @@
       "title": "A ideia que organiza a solução",
       "objective": "Explicar e aplicar garantir exige olhar o pior caso, conferindo condições e resultado.",
       "intent": "explanation",
-      "blockKeys": [
-        "video-5-ideia"
-      ],
+      "blockKeys": ["video-5-ideia"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
       "completion": {
         "version": 1,
-        "blockIds": [
-          "video-5-ideia"
-        ]
+        "blockIds": ["video-5-ideia"]
       }
     },
     {
@@ -266,17 +243,13 @@
       "title": "Quando uma repetição é certa",
       "objective": "Explicar e aplicar garantir exige olhar o pior caso, conferindo condições e resultado.",
       "intent": "explanation",
-      "blockKeys": [
-        "video-5-ideia-1"
-      ],
+      "blockKeys": ["video-5-ideia-1"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
       "completion": {
         "version": 1,
-        "blockIds": [
-          "video-5-ideia-1"
-        ]
+        "blockIds": ["video-5-ideia-1"]
       }
     },
     {
@@ -284,17 +257,13 @@
       "title": "Inventar os grupos certos",
       "objective": "Explicar e aplicar garantir exige olhar o pior caso, conferindo condições e resultado.",
       "intent": "explanation",
-      "blockKeys": [
-        "video-5-ideia-2"
-      ],
+      "blockKeys": ["video-5-ideia-2"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
       "completion": {
         "version": 1,
-        "blockIds": [
-          "video-5-ideia-2"
-        ]
+        "blockIds": ["video-5-ideia-2"]
       }
     },
     {
@@ -302,17 +271,13 @@
       "title": "Quando repetir é inevitável",
       "objective": "Explicar e aplicar garantir exige olhar o pior caso, conferindo condições e resultado.",
       "intent": "explanation",
-      "blockKeys": [
-        "video-5-ideia-3"
-      ],
+      "blockKeys": ["video-5-ideia-3"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
       "completion": {
         "version": 1,
-        "blockIds": [
-          "video-5-ideia-3"
-        ]
+        "blockIds": ["video-5-ideia-3"]
       }
     },
     {
@@ -320,17 +285,13 @@
       "title": "Garantias no pior caso",
       "objective": "Explicar e aplicar garantir exige olhar o pior caso, conferindo condições e resultado.",
       "intent": "explanation",
-      "blockKeys": [
-        "video-5-ideia-4"
-      ],
+      "blockKeys": ["video-5-ideia-4"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
       "completion": {
         "version": 1,
-        "blockIds": [
-          "video-5-ideia-4"
-        ]
+        "blockIds": ["video-5-ideia-4"]
       }
     },
     {
@@ -338,17 +299,13 @@
       "title": "Distribuições e limites",
       "objective": "Explicar e aplicar garantir exige olhar o pior caso, conferindo condições e resultado.",
       "intent": "explanation",
-      "blockKeys": [
-        "video-5-ideia-5"
-      ],
+      "blockKeys": ["video-5-ideia-5"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
       "completion": {
         "version": 1,
-        "blockIds": [
-          "video-5-ideia-5"
-        ]
+        "blockIds": ["video-5-ideia-5"]
       }
     },
     {
@@ -356,17 +313,13 @@
       "title": "Faça você",
       "objective": "Explicar e aplicar garantir exige olhar o pior caso, conferindo condições e resultado.",
       "intent": "application",
-      "blockKeys": [
-        "faca-voce"
-      ],
+      "blockKeys": ["faca-voce"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
       "completion": {
         "version": 1,
-        "blockIds": [
-          "faca-voce"
-        ]
+        "blockIds": ["faca-voce"]
       }
     },
     {
@@ -374,21 +327,15 @@
       "title": "Uma escolha sua",
       "objective": "Explicar e aplicar garantir exige olhar o pior caso, conferindo condições e resultado.",
       "intent": "explanation",
-      "blockKeys": [
-        "video-5-conferir"
-      ],
+      "blockKeys": ["video-5-conferir"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
       "completion": {
         "version": 1,
-        "blockIds": [
-          "video-5-conferir"
-        ]
+        "blockIds": ["video-5-conferir"]
       }
     }
   ],
-  "retireBlockKeys": [
-    "verificacao"
-  ]
+  "retireBlockKeys": ["verificacao"]
 }

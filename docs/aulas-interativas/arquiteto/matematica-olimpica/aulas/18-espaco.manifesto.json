@@ -66,19 +66,11 @@
                       "max": 2
                     }
                   ],
-                  "plano": [
-                    "O prisma",
-                    "Encher com a pirâmide",
-                    "O volume"
-                  ],
+                  "plano": ["O prisma", "Encher com a pirâmide", "O volume"],
                   "tema": "#a51957",
                   "previsao": {
                     "pergunta": "A pirâmide cabe quantas vezes no prisma de mesma base e altura?",
-                    "opcoes": [
-                      "2 vezes",
-                      "3 vezes",
-                      "4 vezes"
-                    ]
+                    "opcoes": ["2 vezes", "3 vezes", "4 vezes"]
                   },
                   "revisao": {
                     "titulo": "Um colega resolveu: base 30 e altura 2",
@@ -175,9 +167,7 @@
                 "version": 1,
                 "kind": "faisca_game",
                 "prompt": "Agora a base é 8 × 6 = 48, e a altura é 2. Monte o prisma.",
-                "hints": [
-                  "Primeiro o prisma inteiro. A pirâmide enche que parte dele?"
-                ],
+                "hints": ["Primeiro o prisma inteiro. A pirâmide enche que parte dele?"],
                 "config": {
                   "mechanic": "aula_inv_piramide",
                   "momento": 2,
@@ -190,18 +180,11 @@
                       "max": 2
                     }
                   ],
-                  "plano": [
-                    "O prisma",
-                    "Encher",
-                    "O volume"
-                  ],
+                  "plano": ["O prisma", "Encher", "O volume"],
                   "tema": "#a51957",
                   "previsao": {
                     "pergunta": "Base maior (48), mesma altura. O volume passa de 20?",
-                    "opcoes": [
-                      "Passa",
-                      "Não passa"
-                    ]
+                    "opcoes": ["Passa", "Não passa"]
                   },
                   "revisao": {
                     "titulo": "Outra solução, para base 48 e altura 2",
@@ -297,17 +280,13 @@
       "title": "A ideia que organiza a solução",
       "objective": "Explicar e aplicar construções, vistas, planificações e volume, conferindo condições e resultado.",
       "intent": "explanation",
-      "blockKeys": [
-        "video-18-ideia"
-      ],
+      "blockKeys": ["video-18-ideia"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
       "completion": {
         "version": 1,
-        "blockIds": [
-          "video-18-ideia"
-        ]
+        "blockIds": ["video-18-ideia"]
       }
     },
     {
@@ -315,17 +294,13 @@
       "title": "Vértices, arestas e faces",
       "objective": "Explicar e aplicar construções, vistas, planificações e volume, conferindo condições e resultado.",
       "intent": "explanation",
-      "blockKeys": [
-        "video-18-ideia-1"
-      ],
+      "blockKeys": ["video-18-ideia-1"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
       "completion": {
         "version": 1,
-        "blockIds": [
-          "video-18-ideia-1"
-        ]
+        "blockIds": ["video-18-ideia-1"]
       }
     },
     {
@@ -333,17 +308,13 @@
       "title": "Planificações e áreas",
       "objective": "Explicar e aplicar construções, vistas, planificações e volume, conferindo condições e resultado.",
       "intent": "explanation",
-      "blockKeys": [
-        "video-18-ideia-2"
-      ],
+      "blockKeys": ["video-18-ideia-2"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
       "completion": {
         "version": 1,
-        "blockIds": [
-          "video-18-ideia-2"
-        ]
+        "blockIds": ["video-18-ideia-2"]
       }
     },
     {
@@ -351,17 +322,13 @@
       "title": "Volumes",
       "objective": "Explicar e aplicar construções, vistas, planificações e volume, conferindo condições e resultado.",
       "intent": "explanation",
-      "blockKeys": [
-        "video-18-ideia-3"
-      ],
+      "blockKeys": ["video-18-ideia-3"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
       "completion": {
         "version": 1,
-        "blockIds": [
-          "video-18-ideia-3"
-        ]
+        "blockIds": ["video-18-ideia-3"]
       }
     },
     {
@@ -369,17 +336,13 @@
       "title": "Seções e sombras",
       "objective": "Explicar e aplicar construções, vistas, planificações e volume, conferindo condições e resultado.",
       "intent": "explanation",
-      "blockKeys": [
-        "video-18-ideia-4"
-      ],
+      "blockKeys": ["video-18-ideia-4"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
       "completion": {
         "version": 1,
-        "blockIds": [
-          "video-18-ideia-4"
-        ]
+        "blockIds": ["video-18-ideia-4"]
       }
     },
     {
@@ -387,17 +350,13 @@
       "title": "Coordenadas e decisões no espaço",
       "objective": "Explicar e aplicar construções, vistas, planificações e volume, conferindo condições e resultado.",
       "intent": "explanation",
-      "blockKeys": [
-        "video-18-ideia-5"
-      ],
+      "blockKeys": ["video-18-ideia-5"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
       "completion": {
         "version": 1,
-        "blockIds": [
-          "video-18-ideia-5"
-        ]
+        "blockIds": ["video-18-ideia-5"]
       }
     },
     {
@@ -405,17 +364,13 @@
       "title": "Faça você",
       "objective": "Explicar e aplicar construções, vistas, planificações e volume, conferindo condições e resultado.",
       "intent": "application",
-      "blockKeys": [
-        "faca-voce"
-      ],
+      "blockKeys": ["faca-voce"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
       "completion": {
         "version": 1,
-        "blockIds": [
-          "faca-voce"
-        ]
+        "blockIds": ["faca-voce"]
       }
     },
     {
@@ -423,21 +378,15 @@
       "title": "Uma escolha sua",
       "objective": "Explicar e aplicar construções, vistas, planificações e volume, conferindo condições e resultado.",
       "intent": "explanation",
-      "blockKeys": [
-        "video-18-conferir"
-      ],
+      "blockKeys": ["video-18-conferir"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
       "completion": {
         "version": 1,
-        "blockIds": [
-          "video-18-conferir"
-        ]
+        "blockIds": ["video-18-conferir"]
       }
     }
   ],
-  "retireBlockKeys": [
-    "verificacao"
-  ]
+  "retireBlockKeys": ["verificacao"]
 }

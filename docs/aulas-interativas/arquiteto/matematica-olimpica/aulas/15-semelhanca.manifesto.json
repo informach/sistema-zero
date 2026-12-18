@@ -47,26 +47,16 @@
                 "version": 1,
                 "kind": "faisca_game",
                 "prompt": "O maior é o menor ampliado e girado. Toque num lado do menor e no lado que corresponde a ele no maior.",
-                "hints": [
-                  "Ligue cada lado do menor ao lado do maior que é o dobro dele."
-                ],
+                "hints": ["Ligue cada lado do menor ao lado do maior que é o dobro dele."],
                 "config": {
                   "mechanic": "aula_arq_semelhanca",
                   "momento": 1,
                   "figura": "retangulo",
-                  "plano": [
-                    "Ligar os lados",
-                    "Cobrir com cópias",
-                    "Área do maior"
-                  ],
+                  "plano": ["Ligar os lados", "Cobrir com cópias", "Área do maior"],
                   "tema": "#b5470a",
                   "previsao": {
                     "pergunta": "O lado dobra. Quantas cópias do menor cobrem o maior?",
-                    "opcoes": [
-                      "2 cópias",
-                      "4 cópias",
-                      "8 cópias"
-                    ]
+                    "opcoes": ["2 cópias", "4 cópias", "8 cópias"]
                   },
                   "revisao": {
                     "titulo": "A solução de um colega para razão 2 e área 6",
@@ -145,24 +135,16 @@
                 "version": 1,
                 "kind": "faisca_game",
                 "prompt": "Agora o menor tem área 12. Ligue cada lado do menor ao lado correspondente do maior.",
-                "hints": [
-                  "O lado dobrou. Quantas cópias do menor cobrem o maior?"
-                ],
+                "hints": ["O lado dobrou. Quantas cópias do menor cobrem o maior?"],
                 "config": {
                   "mechanic": "aula_arq_semelhanca",
                   "momento": 2,
                   "figura": "isosceles",
-                  "plano": [
-                    "Ligar os lados",
-                    "Área do maior"
-                  ],
+                  "plano": ["Ligar os lados", "Área do maior"],
                   "tema": "#b5470a",
                   "previsao": {
                     "pergunta": "Agora o menor tem área 12. O número de cópias muda?",
-                    "opcoes": [
-                      "Continua 4",
-                      "Vira 8"
-                    ]
+                    "opcoes": ["Continua 4", "Vira 8"]
                   },
                   "revisao": {
                     "titulo": "Outra solução, para razão 2 e área 12",
@@ -234,17 +216,13 @@
       "title": "A ideia que organiza a solução",
       "objective": "Explicar e aplicar mesma forma, medidas que mudam por fatores, conferindo condições e resultado.",
       "intent": "explanation",
-      "blockKeys": [
-        "video-15-ideia"
-      ],
+      "blockKeys": ["video-15-ideia"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
       "completion": {
         "version": 1,
-        "blockIds": [
-          "video-15-ideia"
-        ]
+        "blockIds": ["video-15-ideia"]
       }
     },
     {
@@ -252,17 +230,13 @@
       "title": "Figuras com a mesma forma",
       "objective": "Explicar e aplicar mesma forma, medidas que mudam por fatores, conferindo condições e resultado.",
       "intent": "explanation",
-      "blockKeys": [
-        "video-15-ideia-1"
-      ],
+      "blockKeys": ["video-15-ideia-1"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
       "completion": {
         "version": 1,
-        "blockIds": [
-          "video-15-ideia-1"
-        ]
+        "blockIds": ["video-15-ideia-1"]
       }
     },
     {
@@ -270,17 +244,13 @@
       "title": "Razão de semelhança e medidas",
       "objective": "Explicar e aplicar mesma forma, medidas que mudam por fatores, conferindo condições e resultado.",
       "intent": "explanation",
-      "blockKeys": [
-        "video-15-ideia-2"
-      ],
+      "blockKeys": ["video-15-ideia-2"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
       "completion": {
         "version": 1,
-        "blockIds": [
-          "video-15-ideia-2"
-        ]
+        "blockIds": ["video-15-ideia-2"]
       }
     },
     {
@@ -288,17 +258,13 @@
       "title": "Triângulos que se repetem",
       "objective": "Explicar e aplicar mesma forma, medidas que mudam por fatores, conferindo condições e resultado.",
       "intent": "explanation",
-      "blockKeys": [
-        "video-15-ideia-3"
-      ],
+      "blockKeys": ["video-15-ideia-3"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
       "completion": {
         "version": 1,
-        "blockIds": [
-          "video-15-ideia-3"
-        ]
+        "blockIds": ["video-15-ideia-3"]
       }
     },
     {
@@ -306,17 +272,13 @@
       "title": "Áreas de figuras semelhantes",
       "objective": "Explicar e aplicar mesma forma, medidas que mudam por fatores, conferindo condições e resultado.",
       "intent": "explanation",
-      "blockKeys": [
-        "video-15-ideia-4"
-      ],
+      "blockKeys": ["video-15-ideia-4"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
       "completion": {
         "version": 1,
-        "blockIds": [
-          "video-15-ideia-4"
-        ]
+        "blockIds": ["video-15-ideia-4"]
       }
     },
     {
@@ -324,17 +286,13 @@
       "title": "Semelhança para argumentar",
       "objective": "Explicar e aplicar mesma forma, medidas que mudam por fatores, conferindo condições e resultado.",
       "intent": "explanation",
-      "blockKeys": [
-        "video-15-ideia-5"
-      ],
+      "blockKeys": ["video-15-ideia-5"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
       "completion": {
         "version": 1,
-        "blockIds": [
-          "video-15-ideia-5"
-        ]
+        "blockIds": ["video-15-ideia-5"]
       }
     },
     {
@@ -342,17 +300,13 @@
       "title": "Faça você",
       "objective": "Explicar e aplicar mesma forma, medidas que mudam por fatores, conferindo condições e resultado.",
       "intent": "application",
-      "blockKeys": [
-        "faca-voce"
-      ],
+      "blockKeys": ["faca-voce"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
       "completion": {
         "version": 1,
-        "blockIds": [
-          "faca-voce"
-        ]
+        "blockIds": ["faca-voce"]
       }
     },
     {
@@ -360,21 +314,15 @@
       "title": "Uma escolha sua",
       "objective": "Explicar e aplicar mesma forma, medidas que mudam por fatores, conferindo condições e resultado.",
       "intent": "explanation",
-      "blockKeys": [
-        "video-15-conferir"
-      ],
+      "blockKeys": ["video-15-conferir"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
       "completion": {
         "version": 1,
-        "blockIds": [
-          "video-15-conferir"
-        ]
+        "blockIds": ["video-15-conferir"]
       }
     }
   ],
-  "retireBlockKeys": [
-    "verificacao"
-  ]
+  "retireBlockKeys": ["verificacao"]
 }

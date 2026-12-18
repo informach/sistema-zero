@@ -31,32 +31,19 @@
                 "version": 1,
                 "kind": "faisca_game",
                 "prompt": "13 usam A, 11 usam B e 3 usam os dois. Onde ficam os 3? Toque na região.",
-                "hints": [
-                  "Quem usa os dois fica dentro dos dois aros: no meio."
-                ],
+                "hints": ["Quem usa os dois fica dentro dos dois aros: no meio."],
                 "config": {
                   "mechanic": "aula_con_aros",
                   "momento": 1,
                   "a": 13,
                   "b": 11,
                   "ab": 3,
-                  "lacunas": [
-                    2,
-                    1,
-                    2
-                  ],
-                  "plano": [
-                    "Os dois juntos",
-                    "Só A e só B",
-                    "Todos"
-                  ],
+                  "lacunas": [2, 1, 2],
+                  "plano": ["Os dois juntos", "Só A e só B", "Todos"],
                   "tema": "#8a5a00",
                   "previsao": {
                     "pergunta": "Quem usa pelo menos um: dá 13 + 11 = 24?",
-                    "opcoes": [
-                      "Dá 24",
-                      "Dá menos"
-                    ]
+                    "opcoes": ["Dá 24", "Dá menos"]
                   },
                   "revisao": {
                     "titulo": "A solução de um colega para 13, 11 e 3",
@@ -140,30 +127,19 @@
                 "version": 1,
                 "kind": "faisca_game",
                 "prompt": "Agora: 15 usam A, 12 usam B e 5 usam os dois. Quantos usam pelo menos um?",
-                "hints": [
-                  "Ponha o 5 no meio. Depois pense em só A e só B."
-                ],
+                "hints": ["Ponha o 5 no meio. Depois pense em só A e só B."],
                 "config": {
                   "mechanic": "aula_con_aros",
                   "momento": 2,
                   "a": 15,
                   "b": 12,
                   "ab": 5,
-                  "lacunas": [
-                    2
-                  ],
-                  "plano": [
-                    "Os dois juntos",
-                    "Só A e só B",
-                    "Todos"
-                  ],
+                  "lacunas": [2],
+                  "plano": ["Os dois juntos", "Só A e só B", "Todos"],
                   "tema": "#8a5a00",
                   "previsao": {
                     "pergunta": "Agora 15, 12 e 5 nos dois. O total passa de 27?",
-                    "opcoes": [
-                      "Passa",
-                      "Não passa"
-                    ]
+                    "opcoes": ["Passa", "Não passa"]
                   },
                   "revisao": {
                     "titulo": "Outra solução, para 15, 12 e 5",
@@ -230,17 +206,13 @@
       "title": "Conjuntos que se sobrepõem",
       "objective": "Aplicar e justificar a relação apresentada no complemento.",
       "intent": "explanation",
-      "blockKeys": [
-        "video-27-ideia"
-      ],
+      "blockKeys": ["video-27-ideia"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
       "completion": {
         "version": 1,
-        "blockIds": [
-          "video-27-ideia"
-        ]
+        "blockIds": ["video-27-ideia"]
       }
     },
     {
@@ -248,17 +220,13 @@
       "title": "Um exemplo para conferir",
       "objective": "Aplicar e justificar a relação apresentada no complemento.",
       "intent": "explanation",
-      "blockKeys": [
-        "video-27-aplicar"
-      ],
+      "blockKeys": ["video-27-aplicar"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
       "completion": {
         "version": 1,
-        "blockIds": [
-          "video-27-aplicar"
-        ]
+        "blockIds": ["video-27-aplicar"]
       }
     },
     {
@@ -266,21 +234,15 @@
       "title": "Faça você",
       "objective": "Aplicar e justificar a relação apresentada no complemento.",
       "intent": "application",
-      "blockKeys": [
-        "faca-voce"
-      ],
+      "blockKeys": ["faca-voce"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
       "completion": {
         "version": 1,
-        "blockIds": [
-          "faca-voce"
-        ]
+        "blockIds": ["faca-voce"]
       }
     }
   ],
-  "retireBlockKeys": [
-    "verificacao"
-  ]
+  "retireBlockKeys": ["verificacao"]
 }

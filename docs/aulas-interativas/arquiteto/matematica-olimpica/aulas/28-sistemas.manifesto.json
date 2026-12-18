@@ -31,27 +31,17 @@
                 "version": 1,
                 "kind": "faisca_game",
                 "prompt": "2 inteiros e 1 reduzido custam 28; 1 inteiro e 1 reduzido, 17. Leve a 2ª barra até a 1ª.",
-                "hints": [
-                  "Leve a 2ª barra até a 1ª: a parte igual some e sobra 1 inteiro."
-                ],
+                "hints": ["Leve a 2ª barra até a 1ª: a parte igual some e sobra 1 inteiro."],
                 "config": {
                   "mechanic": "aula_arq_sistema",
                   "momento": 1,
                   "inteiro": 11,
                   "reduzido": 6,
-                  "plano": [
-                    "Tirar a 2ª da 1ª",
-                    "Achar o inteiro",
-                    "Achar o reduzido"
-                  ],
+                  "plano": ["Tirar a 2ª da 1ª", "Achar o inteiro", "Achar o reduzido"],
                   "tema": "#8a5a00",
                   "previsao": {
                     "pergunta": "Tirando a 2ª barra da 1ª, o que sobra?",
-                    "opcoes": [
-                      "1 inteiro",
-                      "1 reduzido",
-                      "Nada"
-                    ]
+                    "opcoes": ["1 inteiro", "1 reduzido", "Nada"]
                   },
                   "revisao": {
                     "titulo": "A solução de um colega para 28 e 17",
@@ -186,25 +176,17 @@
                 "version": 1,
                 "kind": "faisca_game",
                 "prompt": "Agora 34 e 21. Tire a 2ª da 1ª e ache os dois preços.",
-                "hints": [
-                  "Tire a 2ª da 1ª: o que sobra é 1 inteiro."
-                ],
+                "hints": ["Tire a 2ª da 1ª: o que sobra é 1 inteiro."],
                 "config": {
                   "mechanic": "aula_arq_sistema",
                   "momento": 2,
                   "inteiro": 13,
                   "reduzido": 8,
-                  "plano": [
-                    "Tirar a 2ª da 1ª",
-                    "Inteiro e reduzido"
-                  ],
+                  "plano": ["Tirar a 2ª da 1ª", "Inteiro e reduzido"],
                   "tema": "#8a5a00",
                   "previsao": {
                     "pergunta": "Agora 34 e 21. A conta 34 − 21 ainda dá o inteiro?",
-                    "opcoes": [
-                      "Ainda dá",
-                      "Não dá mais"
-                    ]
+                    "opcoes": ["Ainda dá", "Não dá mais"]
                   },
                   "revisao": {
                     "titulo": "Outra solução, para 34 e 21",
@@ -342,17 +324,13 @@
       "title": "Duas condições precisam valer ao mesmo tempo",
       "objective": "Aplicar e justificar a relação apresentada no complemento.",
       "intent": "explanation",
-      "blockKeys": [
-        "video-28-ideia"
-      ],
+      "blockKeys": ["video-28-ideia"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
       "completion": {
         "version": 1,
-        "blockIds": [
-          "video-28-ideia"
-        ]
+        "blockIds": ["video-28-ideia"]
       }
     },
     {
@@ -360,17 +338,13 @@
       "title": "Um exemplo para conferir",
       "objective": "Aplicar e justificar a relação apresentada no complemento.",
       "intent": "explanation",
-      "blockKeys": [
-        "video-28-aplicar"
-      ],
+      "blockKeys": ["video-28-aplicar"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
       "completion": {
         "version": 1,
-        "blockIds": [
-          "video-28-aplicar"
-        ]
+        "blockIds": ["video-28-aplicar"]
       }
     },
     {
@@ -378,21 +352,15 @@
       "title": "Faça você",
       "objective": "Aplicar e justificar a relação apresentada no complemento.",
       "intent": "application",
-      "blockKeys": [
-        "faca-voce"
-      ],
+      "blockKeys": ["faca-voce"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
       "completion": {
         "version": 1,
-        "blockIds": [
-          "faca-voce"
-        ]
+        "blockIds": ["faca-voce"]
       }
     }
   ],
-  "retireBlockKeys": [
-    "verificacao"
-  ]
+  "retireBlockKeys": ["verificacao"]
 }

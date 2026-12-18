@@ -39,64 +39,17 @@
                   "momento": 1,
                   "largura": 26,
                   "altura": 15,
-                  "cortesLargura": [
-                    [
-                      13,
-                      13
-                    ],
-                    [
-                      20,
-                      6
-                    ],
-                    [
-                      25,
-                      1
-                    ]
-                  ],
-                  "cortesAltura": [
-                    [
-                      7,
-                      8
-                    ],
-                    [
-                      14,
-                      1
-                    ],
-                    [
-                      10,
-                      5
-                    ]
-                  ],
-                  "prontas": [
-                    0,
-                    3
-                  ],
+                  "cortesLargura": [[13, 13], [20, 6], [25, 1]],
+                  "cortesAltura": [[7, 8], [14, 1], [10, 5]],
+                  "prontas": [0, 3],
                   "malha": true,
-                  "ordem": [
-                    0,
-                    2,
-                    1,
-                    3
-                  ],
-                  "lacunas": [
-                    3,
-                    3,
-                    3,
-                    3,
-                    3
-                  ],
-                  "plano": [
-                    "Cortar os lados",
-                    "Quatro áreas",
-                    "Somar"
-                  ],
+                  "ordem": [0, 2, 1, 3],
+                  "lacunas": [3, 3, 3, 3, 3],
+                  "plano": ["Cortar os lados", "Quatro áreas", "Somar"],
                   "tema": "#b3261e",
                   "previsao": {
                     "pergunta": "26 × 15 passa de 300?",
-                    "opcoes": [
-                      "Passa",
-                      "Não passa"
-                    ]
+                    "opcoes": ["Passa", "Não passa"]
                   },
                   "revisao": {
                     "titulo": "A solução de um colega para 26 × 15",
@@ -184,62 +137,21 @@
                 "version": 1,
                 "kind": "faisca_game",
                 "prompt": "Agora 34 por 12, sem nenhuma área pronta. Corte os lados.",
-                "hints": [
-                  "Corte cada lado em dezenas e unidades. Faça as 4 áreas e some todas."
-                ],
+                "hints": ["Corte cada lado em dezenas e unidades. Faça as 4 áreas e some todas."],
                 "config": {
                   "mechanic": "aula_con_produtos",
                   "momento": 2,
                   "largura": 34,
                   "altura": 12,
-                  "cortesLargura": [
-                    [
-                      17,
-                      17
-                    ],
-                    [
-                      30,
-                      4
-                    ],
-                    [
-                      24,
-                      10
-                    ]
-                  ],
-                  "cortesAltura": [
-                    [
-                      10,
-                      2
-                    ],
-                    [
-                      6,
-                      6
-                    ],
-                    [
-                      11,
-                      1
-                    ]
-                  ],
+                  "cortesLargura": [[17, 17], [30, 4], [24, 10]],
+                  "cortesAltura": [[10, 2], [6, 6], [11, 1]],
                   "prontas": [],
-                  "lacunas": [
-                    3,
-                    3,
-                    3,
-                    3,
-                    3
-                  ],
-                  "plano": [
-                    "Cortar os lados",
-                    "Quatro áreas",
-                    "Somar"
-                  ],
+                  "lacunas": [3, 3, 3, 3, 3],
+                  "plano": ["Cortar os lados", "Quatro áreas", "Somar"],
                   "tema": "#b3261e",
                   "previsao": {
                     "pergunta": "34 × 12 passa de 400?",
-                    "opcoes": [
-                      "Passa",
-                      "Não passa"
-                    ]
+                    "opcoes": ["Passa", "Não passa"]
                   },
                   "revisao": {
                     "titulo": "Outra solução, para 34 × 12",
@@ -330,17 +242,13 @@
       "title": "Multiplicação pela decomposição dos fatores",
       "objective": "Aplicar e justificar a relação apresentada no complemento.",
       "intent": "explanation",
-      "blockKeys": [
-        "video-37-ideia"
-      ],
+      "blockKeys": ["video-37-ideia"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
       "completion": {
         "version": 1,
-        "blockIds": [
-          "video-37-ideia"
-        ]
+        "blockIds": ["video-37-ideia"]
       }
     },
     {
@@ -348,17 +256,13 @@
       "title": "Um exemplo para conferir",
       "objective": "Aplicar e justificar a relação apresentada no complemento.",
       "intent": "explanation",
-      "blockKeys": [
-        "video-37-aplicar"
-      ],
+      "blockKeys": ["video-37-aplicar"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
       "completion": {
         "version": 1,
-        "blockIds": [
-          "video-37-aplicar"
-        ]
+        "blockIds": ["video-37-aplicar"]
       }
     },
     {
@@ -366,21 +270,15 @@
       "title": "Faça você",
       "objective": "Aplicar e justificar a relação apresentada no complemento.",
       "intent": "application",
-      "blockKeys": [
-        "faca-voce"
-      ],
+      "blockKeys": ["faca-voce"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
       "completion": {
         "version": 1,
-        "blockIds": [
-          "faca-voce"
-        ]
+        "blockIds": ["faca-voce"]
       }
     }
   ],
-  "retireBlockKeys": [
-    "verificacao"
-  ]
+  "retireBlockKeys": ["verificacao"]
 }

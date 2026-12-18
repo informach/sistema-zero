@@ -47,9 +47,7 @@
                 "version": 1,
                 "kind": "faisca_game",
                 "prompt": "Quanto somam os ângulos do pentágono? Do canto amarelo, trace as diagonais.",
-                "hints": [
-                  "Do canto amarelo, toque nos cantos que não são vizinhos."
-                ],
+                "hints": ["Do canto amarelo, toque nos cantos que não são vizinhos."],
                 "config": {
                   "mechanic": "aula_con_diagonais",
                   "momento": 1,
@@ -64,18 +62,11 @@
                       "max": 4
                     }
                   ],
-                  "plano": [
-                    "Diagonais de um canto",
-                    "Contar triângulos",
-                    "180 cada"
-                  ],
+                  "plano": ["Diagonais de um canto", "Contar triângulos", "180 cada"],
                   "tema": "#a51957",
                   "previsao": {
                     "pergunta": "Quantos triângulos saem de um canto do pentágono?",
-                    "opcoes": [
-                      "5, um por lado",
-                      "Menos de 5"
-                    ]
+                    "opcoes": ["5, um por lado", "Menos de 5"]
                   },
                   "revisao": {
                     "titulo": "A solução de um colega para o pentágono",
@@ -149,9 +140,7 @@
                 "version": 1,
                 "kind": "faisca_game",
                 "prompt": "Agora o hexágono, 6 lados. Trace as diagonais do canto amarelo e ache a soma.",
-                "hints": [
-                  "Trace todas as diagonais do canto amarelo. Cada triângulo tem 180°."
-                ],
+                "hints": ["Trace todas as diagonais do canto amarelo. Cada triângulo tem 180°."],
                 "config": {
                   "mechanic": "aula_con_diagonais",
                   "momento": 2,
@@ -162,19 +151,11 @@
                       "max": 4
                     }
                   ],
-                  "plano": [
-                    "Diagonais de um canto",
-                    "Contar triângulos",
-                    "180 cada"
-                  ],
+                  "plano": ["Diagonais de um canto", "Contar triângulos", "180 cada"],
                   "tema": "#a51957",
                   "previsao": {
                     "pergunta": "Um lado a mais (6 lados). A soma cresce quanto?",
-                    "opcoes": [
-                      "Mais 180°",
-                      "Mais 360°",
-                      "Não muda"
-                    ]
+                    "opcoes": ["Mais 180°", "Mais 360°", "Não muda"]
                   },
                   "revisao": {
                     "titulo": "Outra solução, para o hexágono",
@@ -249,17 +230,13 @@
       "title": "A ideia que organiza a solução",
       "objective": "Explicar e aplicar relações geométricas que explicam a figura, conferindo condições e resultado.",
       "intent": "explanation",
-      "blockKeys": [
-        "video-17-ideia"
-      ],
+      "blockKeys": ["video-17-ideia"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
       "completion": {
         "version": 1,
-        "blockIds": [
-          "video-17-ideia"
-        ]
+        "blockIds": ["video-17-ideia"]
       }
     },
     {
@@ -267,17 +244,13 @@
       "title": "Ângulos que se encontram",
       "objective": "Explicar e aplicar relações geométricas que explicam a figura, conferindo condições e resultado.",
       "intent": "explanation",
-      "blockKeys": [
-        "video-17-ideia-1"
-      ],
+      "blockKeys": ["video-17-ideia-1"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
       "completion": {
         "version": 1,
-        "blockIds": [
-          "video-17-ideia-1"
-        ]
+        "blockIds": ["video-17-ideia-1"]
       }
     },
     {
@@ -285,17 +258,13 @@
       "title": "Semelhança e razões",
       "objective": "Explicar e aplicar relações geométricas que explicam a figura, conferindo condições e resultado.",
       "intent": "explanation",
-      "blockKeys": [
-        "video-17-ideia-2"
-      ],
+      "blockKeys": ["video-17-ideia-2"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
       "completion": {
         "version": 1,
-        "blockIds": [
-          "video-17-ideia-2"
-        ]
+        "blockIds": ["video-17-ideia-2"]
       }
     },
     {
@@ -303,17 +272,13 @@
       "title": "Áreas por decomposição",
       "objective": "Explicar e aplicar relações geométricas que explicam a figura, conferindo condições e resultado.",
       "intent": "explanation",
-      "blockKeys": [
-        "video-17-ideia-3"
-      ],
+      "blockKeys": ["video-17-ideia-3"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
       "completion": {
         "version": 1,
-        "blockIds": [
-          "video-17-ideia-3"
-        ]
+        "blockIds": ["video-17-ideia-3"]
       }
     },
     {
@@ -321,17 +286,13 @@
       "title": "Círculos",
       "objective": "Explicar e aplicar relações geométricas que explicam a figura, conferindo condições e resultado.",
       "intent": "explanation",
-      "blockKeys": [
-        "video-17-ideia-4"
-      ],
+      "blockKeys": ["video-17-ideia-4"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
       "completion": {
         "version": 1,
-        "blockIds": [
-          "video-17-ideia-4"
-        ]
+        "blockIds": ["video-17-ideia-4"]
       }
     },
     {
@@ -339,17 +300,13 @@
       "title": "Argumentar com figuras",
       "objective": "Explicar e aplicar relações geométricas que explicam a figura, conferindo condições e resultado.",
       "intent": "explanation",
-      "blockKeys": [
-        "video-17-ideia-5"
-      ],
+      "blockKeys": ["video-17-ideia-5"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
       "completion": {
         "version": 1,
-        "blockIds": [
-          "video-17-ideia-5"
-        ]
+        "blockIds": ["video-17-ideia-5"]
       }
     },
     {
@@ -357,17 +314,13 @@
       "title": "Faça você",
       "objective": "Explicar e aplicar relações geométricas que explicam a figura, conferindo condições e resultado.",
       "intent": "application",
-      "blockKeys": [
-        "faca-voce"
-      ],
+      "blockKeys": ["faca-voce"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
       "completion": {
         "version": 1,
-        "blockIds": [
-          "faca-voce"
-        ]
+        "blockIds": ["faca-voce"]
       }
     },
     {
@@ -375,21 +328,15 @@
       "title": "Uma escolha sua",
       "objective": "Explicar e aplicar relações geométricas que explicam a figura, conferindo condições e resultado.",
       "intent": "explanation",
-      "blockKeys": [
-        "video-17-conferir"
-      ],
+      "blockKeys": ["video-17-conferir"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
       "completion": {
         "version": 1,
-        "blockIds": [
-          "video-17-conferir"
-        ]
+        "blockIds": ["video-17-conferir"]
       }
     }
   ],
-  "retireBlockKeys": [
-    "verificacao"
-  ]
+  "retireBlockKeys": ["verificacao"]
 }

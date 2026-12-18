@@ -31,31 +31,18 @@
                 "version": 1,
                 "kind": "faisca_game",
                 "prompt": "As duas peças são iguais. Tire 6 cubinhos dos dois lados, um de cada vez.",
-                "hints": [
-                  "Tire um cubinho de um lado e depois um do outro. A balança fica reta."
-                ],
+                "hints": ["Tire um cubinho de um lado e depois um do outro. A balança fica reta."],
                 "config": {
                   "mechanic": "aula_con_codigo",
                   "momento": 1,
                   "soltas": 6,
                   "total": 16,
-                  "lacunas": [
-                    2,
-                    1,
-                    2
-                  ],
-                  "plano": [
-                    "Tirar o 6",
-                    "Repartir",
-                    "Conferir"
-                  ],
+                  "lacunas": [2, 1, 2],
+                  "plano": ["Tirar o 6", "Repartir", "Conferir"],
                   "tema": "#0b6e8a",
                   "previsao": {
                     "pergunta": "Duas peças e mais 6 somam 16. Cada peça vale mais que 6?",
-                    "opcoes": [
-                      "Mais que 6",
-                      "Menos que 6"
-                    ]
+                    "opcoes": ["Mais que 6", "Menos que 6"]
                   },
                   "revisao": {
                     "titulo": "A solução de um colega para 2 peças e 6",
@@ -159,33 +146,17 @@
                 "version": 1,
                 "kind": "faisca_game",
                 "prompt": "Cada símbolo esconde um número. Quanto vale a estrela? Olhe a pista 1.",
-                "hints": [
-                  "Na pista 1 só há estrelas: duas iguais que dão 16."
-                ],
+                "hints": ["Na pista 1 só há estrelas: duas iguais que dão 16."],
                 "config": {
                   "mechanic": "aula_con_codigo",
                   "momento": 2,
-                  "pistas": [
-                    16,
-                    13
-                  ],
-                  "lacunas": [
-                    2,
-                    2,
-                    2
-                  ],
-                  "plano": [
-                    "Achar a estrela",
-                    "Achar a lua",
-                    "Conferir a pista 3"
-                  ],
+                  "pistas": [16, 13],
+                  "lacunas": [2, 2, 2],
+                  "plano": ["Achar a estrela", "Achar a lua", "Conferir a pista 3"],
                   "tema": "#0b6e8a",
                   "previsao": {
                     "pergunta": "Estrela + estrela = 16 e estrela + lua = 13. A lua vale menos que a estrela?",
-                    "opcoes": [
-                      "Menos",
-                      "Mais"
-                    ]
+                    "opcoes": ["Menos", "Mais"]
                   },
                   "revisao": {
                     "titulo": "Outra solução, para a estrela e a lua",
@@ -254,17 +225,13 @@
       "title": "Códigos e números escondidos",
       "objective": "Aplicar e justificar a relação apresentada no complemento.",
       "intent": "explanation",
-      "blockKeys": [
-        "video-24-ideia"
-      ],
+      "blockKeys": ["video-24-ideia"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
       "completion": {
         "version": 1,
-        "blockIds": [
-          "video-24-ideia"
-        ]
+        "blockIds": ["video-24-ideia"]
       }
     },
     {
@@ -272,17 +239,13 @@
       "title": "Um exemplo para conferir",
       "objective": "Aplicar e justificar a relação apresentada no complemento.",
       "intent": "explanation",
-      "blockKeys": [
-        "video-24-aplicar"
-      ],
+      "blockKeys": ["video-24-aplicar"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
       "completion": {
         "version": 1,
-        "blockIds": [
-          "video-24-aplicar"
-        ]
+        "blockIds": ["video-24-aplicar"]
       }
     },
     {
@@ -290,21 +253,15 @@
       "title": "Faça você",
       "objective": "Aplicar e justificar a relação apresentada no complemento.",
       "intent": "application",
-      "blockKeys": [
-        "faca-voce"
-      ],
+      "blockKeys": ["faca-voce"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
       "completion": {
         "version": 1,
-        "blockIds": [
-          "faca-voce"
-        ]
+        "blockIds": ["faca-voce"]
       }
     }
   ],
-  "retireBlockKeys": [
-    "verificacao"
-  ]
+  "retireBlockKeys": ["verificacao"]
 }

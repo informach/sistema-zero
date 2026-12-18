@@ -59,18 +59,11 @@
                     "pintura": "listrado"
                   },
                   "cartao": "triangulo",
-                  "plano": [
-                    "Ler a regra",
-                    "Olhar o cartão",
-                    "Concluir"
-                  ],
+                  "plano": ["Ler a regra", "Olhar o cartão", "Concluir"],
                   "tema": "#0b6e8a",
                   "previsao": {
                     "pergunta": "A regra fala de todo triângulo. Ela diz algo dos quadrados?",
-                    "opcoes": [
-                      "Diz",
-                      "Não diz"
-                    ]
+                    "opcoes": ["Diz", "Não diz"]
                   },
                   "revisao": {
                     "titulo": "A solução de um colega: o cartão virado",
@@ -158,18 +151,11 @@
                     "pintura": "listrado"
                   },
                   "respostaPorRazao": true,
-                  "plano": [
-                    "Montar cartões",
-                    "Conferir a regra",
-                    "Revisar"
-                  ],
+                  "plano": ["Montar cartões", "Conferir a regra", "Revisar"],
                   "tema": "#0b6e8a",
                   "previsao": {
                     "pergunta": "Um cartão listrado precisa ser triângulo?",
-                    "opcoes": [
-                      "Precisa",
-                      "Não precisa"
-                    ]
+                    "opcoes": ["Precisa", "Não precisa"]
                   },
                   "revisao": {
                     "titulo": "Outra solução, para o cartão listrado",
@@ -228,17 +214,13 @@
       "title": "A ideia que organiza a solução",
       "objective": "Explicar e aplicar dedução em cadeia e análise de procedimentos, conferindo condições e resultado.",
       "intent": "explanation",
-      "blockKeys": [
-        "video-21-ideia"
-      ],
+      "blockKeys": ["video-21-ideia"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
       "completion": {
         "version": 1,
-        "blockIds": [
-          "video-21-ideia"
-        ]
+        "blockIds": ["video-21-ideia"]
       }
     },
     {
@@ -246,17 +228,13 @@
       "title": "Verdade, mentira e contradição",
       "objective": "Explicar e aplicar dedução em cadeia e análise de procedimentos, conferindo condições e resultado.",
       "intent": "explanation",
-      "blockKeys": [
-        "video-21-ideia-1"
-      ],
+      "blockKeys": ["video-21-ideia-1"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
       "completion": {
         "version": 1,
-        "blockIds": [
-          "video-21-ideia-1"
-        ]
+        "blockIds": ["video-21-ideia-1"]
       }
     },
     {
@@ -264,17 +242,13 @@
       "title": "Tabelas de possibilidades",
       "objective": "Explicar e aplicar dedução em cadeia e análise de procedimentos, conferindo condições e resultado.",
       "intent": "explanation",
-      "blockKeys": [
-        "video-21-ideia-2"
-      ],
+      "blockKeys": ["video-21-ideia-2"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
       "completion": {
         "version": 1,
-        "blockIds": [
-          "video-21-ideia-2"
-        ]
+        "blockIds": ["video-21-ideia-2"]
       }
     },
     {
@@ -282,17 +256,13 @@
       "title": "Dedução em cadeia",
       "objective": "Explicar e aplicar dedução em cadeia e análise de procedimentos, conferindo condições e resultado.",
       "intent": "explanation",
-      "blockKeys": [
-        "video-21-ideia-3"
-      ],
+      "blockKeys": ["video-21-ideia-3"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
       "completion": {
         "version": 1,
-        "blockIds": [
-          "video-21-ideia-3"
-        ]
+        "blockIds": ["video-21-ideia-3"]
       }
     },
     {
@@ -300,17 +270,13 @@
       "title": "Interpretar procedimentos",
       "objective": "Explicar e aplicar dedução em cadeia e análise de procedimentos, conferindo condições e resultado.",
       "intent": "explanation",
-      "blockKeys": [
-        "video-21-ideia-4"
-      ],
+      "blockKeys": ["video-21-ideia-4"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
       "completion": {
         "version": 1,
-        "blockIds": [
-          "video-21-ideia-4"
-        ]
+        "blockIds": ["video-21-ideia-4"]
       }
     },
     {
@@ -318,17 +284,13 @@
       "title": "Lógica para argumentar",
       "objective": "Explicar e aplicar dedução em cadeia e análise de procedimentos, conferindo condições e resultado.",
       "intent": "explanation",
-      "blockKeys": [
-        "video-21-ideia-5"
-      ],
+      "blockKeys": ["video-21-ideia-5"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
       "completion": {
         "version": 1,
-        "blockIds": [
-          "video-21-ideia-5"
-        ]
+        "blockIds": ["video-21-ideia-5"]
       }
     },
     {
@@ -336,17 +298,13 @@
       "title": "Faça você",
       "objective": "Explicar e aplicar dedução em cadeia e análise de procedimentos, conferindo condições e resultado.",
       "intent": "application",
-      "blockKeys": [
-        "faca-voce"
-      ],
+      "blockKeys": ["faca-voce"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
       "completion": {
         "version": 1,
-        "blockIds": [
-          "faca-voce"
-        ]
+        "blockIds": ["faca-voce"]
       }
     },
     {
@@ -354,17 +312,13 @@
       "title": "Uma escolha sua",
       "objective": "Explicar e aplicar dedução em cadeia e análise de procedimentos, conferindo condições e resultado.",
       "intent": "explanation",
-      "blockKeys": [
-        "video-21-conferir"
-      ],
+      "blockKeys": ["video-21-conferir"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
       "completion": {
         "version": 1,
-        "blockIds": [
-          "video-21-conferir"
-        ]
+        "blockIds": ["video-21-conferir"]
       }
     }
   ]

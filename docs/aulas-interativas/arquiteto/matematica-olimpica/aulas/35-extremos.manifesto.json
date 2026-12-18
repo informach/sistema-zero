@@ -31,33 +31,18 @@
                 "version": 1,
                 "kind": "faisca_game",
                 "prompt": "Com 12 quadradinhos, que retângulos dá para fazer? 1 × 12 já está na lista. Mude as linhas e guarde.",
-                "hints": [
-                  "Mude as linhas uma de cada vez.",
-                  "Guarde cada retângulo novo."
-                ],
+                "hints": ["Mude as linhas uma de cada vez.", "Guarde cada retângulo novo."],
                 "config": {
                   "mechanic": "aula_con_retangulos",
                   "momento": 1,
                   "quadradinhos": 12,
                   "linhasMax": 6,
-                  "prontos": [
-                    [
-                      1,
-                      12
-                    ]
-                  ],
-                  "plano": [
-                    "Listar todos",
-                    "Medir o contorno",
-                    "Escolher o menor"
-                  ],
+                  "prontos": [[1, 12]],
+                  "plano": ["Listar todos", "Medir o contorno", "Escolher o menor"],
                   "tema": "#6b4fa0",
                   "previsao": {
                     "pergunta": "O retângulo mais comprido, 1 × 12, tem o menor contorno?",
-                    "opcoes": [
-                      "Tem",
-                      "Não tem"
-                    ]
+                    "opcoes": ["Tem", "Não tem"]
                   },
                   "revisao": {
                     "titulo": "A solução de um colega para 12 quadradinhos",
@@ -135,28 +120,18 @@
                 "version": 1,
                 "kind": "faisca_game",
                 "prompt": "Agora são 24 quadradinhos, e a lista está vazia. Teste as linhas e guarde cada retângulo.",
-                "hints": [
-                  "Teste todas as linhas.",
-                  "Só guarde os que fecham retângulo."
-                ],
+                "hints": ["Teste todas as linhas.", "Só guarde os que fecham retângulo."],
                 "config": {
                   "mechanic": "aula_con_retangulos",
                   "momento": 2,
                   "quadradinhos": 24,
                   "linhasMax": 8,
                   "prontos": [],
-                  "plano": [
-                    "Listar todos",
-                    "Medir o contorno",
-                    "Escolher o menor"
-                  ],
+                  "plano": ["Listar todos", "Medir o contorno", "Escolher o menor"],
                   "tema": "#6b4fa0",
                   "previsao": {
                     "pergunta": "Com 24, o menor contorno vai ser o mais parecido com um quadrado?",
-                    "opcoes": [
-                      "Sim",
-                      "Não"
-                    ]
+                    "opcoes": ["Sim", "Não"]
                   },
                   "revisao": {
                     "titulo": "Outra solução, para 24 quadradinhos",
@@ -265,17 +240,13 @@
       "title": "Como saber que não existe uma escolha melhor",
       "objective": "Aplicar e justificar a relação apresentada no complemento.",
       "intent": "explanation",
-      "blockKeys": [
-        "video-35-ideia"
-      ],
+      "blockKeys": ["video-35-ideia"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
       "completion": {
         "version": 1,
-        "blockIds": [
-          "video-35-ideia"
-        ]
+        "blockIds": ["video-35-ideia"]
       }
     },
     {
@@ -283,17 +254,13 @@
       "title": "Um exemplo para conferir",
       "objective": "Aplicar e justificar a relação apresentada no complemento.",
       "intent": "explanation",
-      "blockKeys": [
-        "video-35-aplicar"
-      ],
+      "blockKeys": ["video-35-aplicar"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
       "completion": {
         "version": 1,
-        "blockIds": [
-          "video-35-aplicar"
-        ]
+        "blockIds": ["video-35-aplicar"]
       }
     },
     {
@@ -301,21 +268,15 @@
       "title": "Faça você",
       "objective": "Aplicar e justificar a relação apresentada no complemento.",
       "intent": "application",
-      "blockKeys": [
-        "faca-voce"
-      ],
+      "blockKeys": ["faca-voce"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
       "completion": {
         "version": 1,
-        "blockIds": [
-          "faca-voce"
-        ]
+        "blockIds": ["faca-voce"]
       }
     }
   ],
-  "retireBlockKeys": [
-    "verificacao"
-  ]
+  "retireBlockKeys": ["verificacao"]
 }

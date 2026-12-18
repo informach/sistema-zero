@@ -31,9 +31,7 @@
                 "version": 1,
                 "kind": "faisca_game",
                 "prompt": "A máquina dobra e depois soma 5. Saiu 17. Qual era a entrada? Desfaça um passo.",
-                "hints": [
-                  "Qual foi o último passo da máquina? Comece por ele."
-                ],
+                "hints": ["Qual foi o último passo da máquina? Comece por ele."],
                 "config": {
                   "mechanic": "aula_inv_maquina",
                   "momento": 1,
@@ -48,23 +46,12 @@
                     }
                   ],
                   "saida": 17,
-                  "lacunas": [
-                    2,
-                    1,
-                    2
-                  ],
-                  "plano": [
-                    "Desfazer o último",
-                    "Desfazer o primeiro",
-                    "Conferir"
-                  ],
+                  "lacunas": [2, 1, 2],
+                  "plano": ["Desfazer o último", "Desfazer o primeiro", "Conferir"],
                   "tema": "#3f3fb5",
                   "previsao": {
                     "pergunta": "Para achar a entrada, você desfaz primeiro qual passo?",
-                    "opcoes": [
-                      "O × 2",
-                      "O + 5"
-                    ]
+                    "opcoes": ["O × 2", "O + 5"]
                   },
                   "revisao": {
                     "titulo": "A solução de um colega para a saída 17",
@@ -148,9 +135,7 @@
                 "version": 1,
                 "kind": "faisca_game",
                 "prompt": "Nova máquina: + 3 e depois × 3. Saiu 33. Desfaça os passos e ache a entrada.",
-                "hints": [
-                  "A máquina terminou com × 3. Desfaça esse primeiro."
-                ],
+                "hints": ["A máquina terminou com × 3. Desfaça esse primeiro."],
                 "config": {
                   "mechanic": "aula_inv_maquina",
                   "momento": 2,
@@ -165,21 +150,12 @@
                     }
                   ],
                   "saida": 33,
-                  "lacunas": [
-                    2
-                  ],
-                  "plano": [
-                    "Desfazer o último",
-                    "Desfazer o primeiro",
-                    "A entrada"
-                  ],
+                  "lacunas": [2],
+                  "plano": ["Desfazer o último", "Desfazer o primeiro", "A entrada"],
                   "tema": "#3f3fb5",
                   "previsao": {
                     "pergunta": "Nova máquina: + 3 e depois × 3. Saiu 33. O primeiro a desfazer muda?",
-                    "opcoes": [
-                      "Muda: agora é o × 3",
-                      "Não: ainda é a soma"
-                    ]
+                    "opcoes": ["Muda: agora é o × 3", "Não: ainda é a soma"]
                   },
                   "revisao": {
                     "titulo": "Outra solução, para a saída 33",
@@ -258,17 +234,13 @@
       "title": "Seguir, desfazer e explicar um procedimento",
       "objective": "Aplicar e justificar a relação apresentada no complemento.",
       "intent": "explanation",
-      "blockKeys": [
-        "video-29-ideia"
-      ],
+      "blockKeys": ["video-29-ideia"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
       "completion": {
         "version": 1,
-        "blockIds": [
-          "video-29-ideia"
-        ]
+        "blockIds": ["video-29-ideia"]
       }
     },
     {
@@ -276,17 +248,13 @@
       "title": "Um exemplo para conferir",
       "objective": "Aplicar e justificar a relação apresentada no complemento.",
       "intent": "explanation",
-      "blockKeys": [
-        "video-29-aplicar"
-      ],
+      "blockKeys": ["video-29-aplicar"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
       "completion": {
         "version": 1,
-        "blockIds": [
-          "video-29-aplicar"
-        ]
+        "blockIds": ["video-29-aplicar"]
       }
     },
     {
@@ -294,21 +262,15 @@
       "title": "Faça você",
       "objective": "Aplicar e justificar a relação apresentada no complemento.",
       "intent": "application",
-      "blockKeys": [
-        "faca-voce"
-      ],
+      "blockKeys": ["faca-voce"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
       "completion": {
         "version": 1,
-        "blockIds": [
-          "faca-voce"
-        ]
+        "blockIds": ["faca-voce"]
       }
     }
   ],
-  "retireBlockKeys": [
-    "verificacao"
-  ]
+  "retireBlockKeys": ["verificacao"]
 }

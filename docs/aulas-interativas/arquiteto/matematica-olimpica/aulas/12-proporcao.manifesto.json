@@ -56,27 +56,13 @@
                   "momento": 1,
                   "escala": 2000,
                   "cm": 3,
-                  "cartas": [
-                    2,
-                    3,
-                    4
-                  ],
-                  "lacunas": [
-                    4,
-                    4
-                  ],
-                  "plano": [
-                    "Medir no mapa",
-                    "Cada cm vale 2000",
-                    "Passar a metros"
-                  ],
+                  "cartas": [2, 3, 4],
+                  "lacunas": [4, 4],
+                  "plano": ["Medir no mapa", "Cada cm vale 2000", "Passar a metros"],
                   "tema": "#7036a7",
                   "previsao": {
                     "pergunta": "3 cm no mapa: na rua dá mais ou menos que 100 m?",
-                    "opcoes": [
-                      "Mais de 100 m",
-                      "Menos de 100 m"
-                    ]
+                    "opcoes": ["Mais de 100 m", "Menos de 100 m"]
                   },
                   "revisao": {
                     "titulo": "Uma solução para 3 cm em 1 : 2000",
@@ -177,27 +163,13 @@
                   "momento": 2,
                   "escala": 4000,
                   "cm": 3,
-                  "cartas": [
-                    2,
-                    3,
-                    4
-                  ],
-                  "lacunas": [
-                    5
-                  ],
-                  "plano": [
-                    "Medir no mapa",
-                    "Cada cm vale 4000",
-                    "Passar a metros"
-                  ],
+                  "cartas": [2, 3, 4],
+                  "lacunas": [5],
+                  "plano": ["Medir no mapa", "Cada cm vale 4000", "Passar a metros"],
                   "tema": "#7036a7",
                   "previsao": {
                     "pergunta": "A escala passou para 1 : 4000. E a distância de verdade?",
-                    "opcoes": [
-                      "Dobra",
-                      "Fica igual",
-                      "Cai pela metade"
-                    ]
+                    "opcoes": ["Dobra", "Fica igual", "Cai pela metade"]
                   },
                   "revisao": {
                     "titulo": "Outra solução, para 1 : 4000",
@@ -291,17 +263,13 @@
       "title": "A ideia que organiza a solução",
       "objective": "Explicar e aplicar razões, proporcionalidade e situações que não são proporcionais, conferindo condições e resultado.",
       "intent": "explanation",
-      "blockKeys": [
-        "video-12-ideia"
-      ],
+      "blockKeys": ["video-12-ideia"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
       "completion": {
         "version": 1,
-        "blockIds": [
-          "video-12-ideia"
-        ]
+        "blockIds": ["video-12-ideia"]
       }
     },
     {
@@ -309,17 +277,13 @@
       "title": "Razões que comparam",
       "objective": "Explicar e aplicar razões, proporcionalidade e situações que não são proporcionais, conferindo condições e resultado.",
       "intent": "explanation",
-      "blockKeys": [
-        "video-12-ideia-1"
-      ],
+      "blockKeys": ["video-12-ideia-1"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
       "completion": {
         "version": 1,
-        "blockIds": [
-          "video-12-ideia-1"
-        ]
+        "blockIds": ["video-12-ideia-1"]
       }
     },
     {
@@ -327,17 +291,13 @@
       "title": "Grandezas que caminham juntas",
       "objective": "Explicar e aplicar razões, proporcionalidade e situações que não são proporcionais, conferindo condições e resultado.",
       "intent": "explanation",
-      "blockKeys": [
-        "video-12-ideia-2"
-      ],
+      "blockKeys": ["video-12-ideia-2"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
       "completion": {
         "version": 1,
-        "blockIds": [
-          "video-12-ideia-2"
-        ]
+        "blockIds": ["video-12-ideia-2"]
       }
     },
     {
@@ -345,17 +305,13 @@
       "title": "Escala, velocidade e densidade",
       "objective": "Explicar e aplicar razões, proporcionalidade e situações que não são proporcionais, conferindo condições e resultado.",
       "intent": "explanation",
-      "blockKeys": [
-        "video-12-ideia-3"
-      ],
+      "blockKeys": ["video-12-ideia-3"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
       "completion": {
         "version": 1,
-        "blockIds": [
-          "video-12-ideia-3"
-        ]
+        "blockIds": ["video-12-ideia-3"]
       }
     },
     {
@@ -363,17 +319,13 @@
       "title": "Quando uma cresce e a outra diminui",
       "objective": "Explicar e aplicar razões, proporcionalidade e situações que não são proporcionais, conferindo condições e resultado.",
       "intent": "explanation",
-      "blockKeys": [
-        "video-12-ideia-4"
-      ],
+      "blockKeys": ["video-12-ideia-4"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
       "completion": {
         "version": 1,
-        "blockIds": [
-          "video-12-ideia-4"
-        ]
+        "blockIds": ["video-12-ideia-4"]
       }
     },
     {
@@ -381,17 +333,13 @@
       "title": "Proporções encadeadas",
       "objective": "Explicar e aplicar razões, proporcionalidade e situações que não são proporcionais, conferindo condições e resultado.",
       "intent": "explanation",
-      "blockKeys": [
-        "video-12-ideia-5"
-      ],
+      "blockKeys": ["video-12-ideia-5"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
       "completion": {
         "version": 1,
-        "blockIds": [
-          "video-12-ideia-5"
-        ]
+        "blockIds": ["video-12-ideia-5"]
       }
     },
     {
@@ -399,17 +347,13 @@
       "title": "Faça você",
       "objective": "Explicar e aplicar razões, proporcionalidade e situações que não são proporcionais, conferindo condições e resultado.",
       "intent": "application",
-      "blockKeys": [
-        "faca-voce"
-      ],
+      "blockKeys": ["faca-voce"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
       "completion": {
         "version": 1,
-        "blockIds": [
-          "faca-voce"
-        ]
+        "blockIds": ["faca-voce"]
       }
     },
     {
@@ -417,21 +361,15 @@
       "title": "Uma escolha sua",
       "objective": "Explicar e aplicar razões, proporcionalidade e situações que não são proporcionais, conferindo condições e resultado.",
       "intent": "explanation",
-      "blockKeys": [
-        "video-12-conferir"
-      ],
+      "blockKeys": ["video-12-conferir"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
       "completion": {
         "version": 1,
-        "blockIds": [
-          "video-12-conferir"
-        ]
+        "blockIds": ["video-12-conferir"]
       }
     }
   ],
-  "retireBlockKeys": [
-    "verificacao"
-  ]
+  "retireBlockKeys": ["verificacao"]
 }

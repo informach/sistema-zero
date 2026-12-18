@@ -53,30 +53,16 @@
                 "config": {
                   "mechanic": "aula_con_ciclo",
                   "momento": 1,
-                  "bloco": [
-                    "estrela",
-                    "circulo",
-                    "quadrado"
-                  ],
+                  "bloco": ["estrela", "circulo", "quadrado"],
                   "mostra": 9,
                   "posicao": 23,
                   "marcado": false,
-                  "lacunas": [
-                    1
-                  ],
-                  "plano": [
-                    "Achar o bloco",
-                    "Pular blocos",
-                    "Ver a sobra"
-                  ],
+                  "lacunas": [1],
+                  "plano": ["Achar o bloco", "Pular blocos", "Ver a sobra"],
                   "tema": "#0b7a3e",
                   "previsao": {
                     "pergunta": "A posição 23 cai no começo, no meio ou no fim de um bloco?",
-                    "opcoes": [
-                      "Começo",
-                      "Meio",
-                      "Fim"
-                    ]
+                    "opcoes": ["Começo", "Meio", "Fim"]
                   },
                   "revisao": {
                     "titulo": "A solução de um colega para a posição 23",
@@ -160,32 +146,19 @@
                 "version": 1,
                 "kind": "faisca_game",
                 "prompt": "Agora a posição 30. O bloco já está marcado: pule blocos e escolha o símbolo.",
-                "hints": [
-                  "Pule blocos até o 30. Se não sobrar nada, é o último do bloco."
-                ],
+                "hints": ["Pule blocos até o 30. Se não sobrar nada, é o último do bloco."],
                 "config": {
                   "mechanic": "aula_con_ciclo",
                   "momento": 2,
-                  "bloco": [
-                    "estrela",
-                    "circulo",
-                    "quadrado"
-                  ],
+                  "bloco": ["estrela", "circulo", "quadrado"],
                   "mostra": 9,
                   "posicao": 30,
                   "marcado": true,
-                  "plano": [
-                    "Achar o bloco",
-                    "Pular blocos",
-                    "Ver a sobra"
-                  ],
+                  "plano": ["Achar o bloco", "Pular blocos", "Ver a sobra"],
                   "tema": "#0b7a3e",
                   "previsao": {
                     "pergunta": "Na posição 30, o resto por 3 vai ser zero?",
-                    "opcoes": [
-                      "Sim",
-                      "Não"
-                    ]
+                    "opcoes": ["Sim", "Não"]
                   },
                   "revisao": {
                     "titulo": "Outra solução, para a posição 30",
@@ -251,17 +224,13 @@
       "title": "A ideia que organiza a solução",
       "objective": "Explicar e aplicar do desenho à generalização, conferindo condições e resultado.",
       "intent": "explanation",
-      "blockKeys": [
-        "video-3-ideia"
-      ],
+      "blockKeys": ["video-3-ideia"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
       "completion": {
         "version": 1,
-        "blockIds": [
-          "video-3-ideia"
-        ]
+        "blockIds": ["video-3-ideia"]
       }
     },
     {
@@ -269,17 +238,13 @@
       "title": "Descobrir e verificar uma regra",
       "objective": "Explicar e aplicar do desenho à generalização, conferindo condições e resultado.",
       "intent": "explanation",
-      "blockKeys": [
-        "video-3-ideia-1"
-      ],
+      "blockKeys": ["video-3-ideia-1"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
       "completion": {
         "version": 1,
-        "blockIds": [
-          "video-3-ideia-1"
-        ]
+        "blockIds": ["video-3-ideia-1"]
       }
     },
     {
@@ -287,17 +252,13 @@
       "title": "Do desenho à generalização",
       "objective": "Explicar e aplicar do desenho à generalização, conferindo condições e resultado.",
       "intent": "explanation",
-      "blockKeys": [
-        "video-3-ideia-2"
-      ],
+      "blockKeys": ["video-3-ideia-2"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
       "completion": {
         "version": 1,
-        "blockIds": [
-          "video-3-ideia-2"
-        ]
+        "blockIds": ["video-3-ideia-2"]
       }
     },
     {
@@ -305,17 +266,13 @@
       "title": "Da repetição à regra",
       "objective": "Explicar e aplicar do desenho à generalização, conferindo condições e resultado.",
       "intent": "explanation",
-      "blockKeys": [
-        "video-3-ideia-3"
-      ],
+      "blockKeys": ["video-3-ideia-3"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
       "completion": {
         "version": 1,
-        "blockIds": [
-          "video-3-ideia-3"
-        ]
+        "blockIds": ["video-3-ideia-3"]
       }
     },
     {
@@ -323,17 +280,13 @@
       "title": "Posição e termo",
       "objective": "Explicar e aplicar do desenho à generalização, conferindo condições e resultado.",
       "intent": "explanation",
-      "blockKeys": [
-        "video-3-ideia-4"
-      ],
+      "blockKeys": ["video-3-ideia-4"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
       "completion": {
         "version": 1,
-        "blockIds": [
-          "video-3-ideia-4"
-        ]
+        "blockIds": ["video-3-ideia-4"]
       }
     },
     {
@@ -341,17 +294,13 @@
       "title": "Padrões de diferenças",
       "objective": "Explicar e aplicar do desenho à generalização, conferindo condições e resultado.",
       "intent": "explanation",
-      "blockKeys": [
-        "video-3-ideia-5"
-      ],
+      "blockKeys": ["video-3-ideia-5"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
       "completion": {
         "version": 1,
-        "blockIds": [
-          "video-3-ideia-5"
-        ]
+        "blockIds": ["video-3-ideia-5"]
       }
     },
     {
@@ -359,17 +308,13 @@
       "title": "Faça você",
       "objective": "Explicar e aplicar do desenho à generalização, conferindo condições e resultado.",
       "intent": "application",
-      "blockKeys": [
-        "faca-voce"
-      ],
+      "blockKeys": ["faca-voce"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
       "completion": {
         "version": 1,
-        "blockIds": [
-          "faca-voce"
-        ]
+        "blockIds": ["faca-voce"]
       }
     },
     {
@@ -377,17 +322,13 @@
       "title": "Uma escolha sua",
       "objective": "Explicar e aplicar do desenho à generalização, conferindo condições e resultado.",
       "intent": "explanation",
-      "blockKeys": [
-        "video-3-conferir"
-      ],
+      "blockKeys": ["video-3-conferir"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
       "completion": {
         "version": 1,
-        "blockIds": [
-          "video-3-conferir"
-        ]
+        "blockIds": ["video-3-conferir"]
       }
     }
   ]

@@ -31,10 +31,7 @@
                 "version": 1,
                 "kind": "faisca_game",
                 "prompt": "O evento começa às 9h45 e dura 90 minutos. Em quantos minutos passa das 10h? Ande até as 10h.",
-                "hints": [
-                  "Ande até a linha das 10h.",
-                  "Quanto andou até ela?"
-                ],
+                "hints": ["Ande até a linha das 10h.", "Quanto andou até ela?"],
                 "config": {
                   "mechanic": "aula_con_tempo",
                   "momento": 1,
@@ -53,17 +50,11 @@
                       "max": 2
                     }
                   ],
-                  "plano": [
-                    "Até as 10h",
-                    "O que passa das 10h"
-                  ],
+                  "plano": ["Até as 10h", "O que passa das 10h"],
                   "tema": "#6b4fa0",
                   "previsao": {
                     "pergunta": "O evento passa das 10h por mais ou menos de 1 hora?",
-                    "opcoes": [
-                      "Mais de 1 hora",
-                      "Menos"
-                    ]
+                    "opcoes": ["Mais de 1 hora", "Menos"]
                   },
                   "revisao": {
                     "titulo": "A solução de um colega para 9h45 e 90 min",
@@ -137,10 +128,7 @@
                 "version": 1,
                 "kind": "faisca_game",
                 "prompt": "O filme começa às 14h50 e dura 100 minutos. Em quantos minutos passa das 15h?",
-                "hints": [
-                  "Primeiro até as 15h.",
-                  "Depois conte o que passa das 15h."
-                ],
+                "hints": ["Primeiro até as 15h.", "Depois conte o que passa das 15h."],
                 "config": {
                   "mechanic": "aula_con_tempo",
                   "momento": 2,
@@ -155,17 +143,11 @@
                       "max": 3
                     }
                   ],
-                  "plano": [
-                    "Até as 15h",
-                    "O que passa das 15h"
-                  ],
+                  "plano": ["Até as 15h", "O que passa das 15h"],
                   "tema": "#6b4fa0",
                   "previsao": {
                     "pergunta": "O filme passa das 15h por mais de 1 hora?",
-                    "opcoes": [
-                      "Mais",
-                      "Menos"
-                    ]
+                    "opcoes": ["Mais", "Menos"]
                   },
                   "revisao": {
                     "titulo": "Outra solução, para 14h50 e 100 min",
@@ -232,17 +214,13 @@
       "title": "Semanas, meses e intervalos de tempo",
       "objective": "Aplicar e justificar a relação apresentada no complemento.",
       "intent": "explanation",
-      "blockKeys": [
-        "video-34-ideia"
-      ],
+      "blockKeys": ["video-34-ideia"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
       "completion": {
         "version": 1,
-        "blockIds": [
-          "video-34-ideia"
-        ]
+        "blockIds": ["video-34-ideia"]
       }
     },
     {
@@ -250,17 +228,13 @@
       "title": "Um exemplo para conferir",
       "objective": "Aplicar e justificar a relação apresentada no complemento.",
       "intent": "explanation",
-      "blockKeys": [
-        "video-34-aplicar"
-      ],
+      "blockKeys": ["video-34-aplicar"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
       "completion": {
         "version": 1,
-        "blockIds": [
-          "video-34-aplicar"
-        ]
+        "blockIds": ["video-34-aplicar"]
       }
     },
     {
@@ -268,21 +242,15 @@
       "title": "Faça você",
       "objective": "Aplicar e justificar a relação apresentada no complemento.",
       "intent": "application",
-      "blockKeys": [
-        "faca-voce"
-      ],
+      "blockKeys": ["faca-voce"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
       "completion": {
         "version": 1,
-        "blockIds": [
-          "faca-voce"
-        ]
+        "blockIds": ["faca-voce"]
       }
     }
   ],
-  "retireBlockKeys": [
-    "verificacao"
-  ]
+  "retireBlockKeys": ["verificacao"]
 }

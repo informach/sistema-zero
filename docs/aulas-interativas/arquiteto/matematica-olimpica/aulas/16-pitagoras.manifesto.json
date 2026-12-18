@@ -47,27 +47,17 @@
                 "version": 1,
                 "kind": "faisca_game",
                 "prompt": "Um retângulo tem lado 10 e diagonal 26. Qual é o outro lado? Toque primeiro na hipotenusa.",
-                "hints": [
-                  "A hipotenusa fica de frente para o ângulo reto: é a diagonal."
-                ],
+                "hints": ["A hipotenusa fica de frente para o ângulo reto: é a diagonal."],
                 "config": {
                   "mechanic": "aula_arq_pitagoras",
                   "momento": 1,
                   "lado": 10,
                   "diagonal": 26,
-                  "plano": [
-                    "Achar a hipotenusa",
-                    "Tirar os quadrados",
-                    "O outro lado"
-                  ],
+                  "plano": ["Achar a hipotenusa", "Tirar os quadrados", "O outro lado"],
                   "tema": "#b5470a",
                   "previsao": {
                     "pergunta": "O outro lado vai dar mais ou menos que 26 − 10 = 16?",
-                    "opcoes": [
-                      "Mais que 16",
-                      "Exatamente 16",
-                      "Menos que 16"
-                    ]
+                    "opcoes": ["Mais que 16", "Exatamente 16", "Menos que 16"]
                   },
                   "revisao": {
                     "titulo": "A solução de um colega para lado 10 e diagonal 26",
@@ -141,25 +131,17 @@
                 "version": 1,
                 "kind": "faisca_game",
                 "prompt": "Agora lado 20 e diagonal 52. Toque na hipotenusa.",
-                "hints": [
-                  "Tire os quadrados, não os lados: 2704 − 400."
-                ],
+                "hints": ["Tire os quadrados, não os lados: 2704 − 400."],
                 "config": {
                   "mechanic": "aula_arq_pitagoras",
                   "momento": 2,
                   "lado": 20,
                   "diagonal": 52,
-                  "plano": [
-                    "Achar a hipotenusa",
-                    "O outro lado"
-                  ],
+                  "plano": ["Achar a hipotenusa", "O outro lado"],
                   "tema": "#b5470a",
                   "previsao": {
                     "pergunta": "Agora lado 20 e diagonal 52: o dobro de 10 e 26. O outro lado também dobra?",
-                    "opcoes": [
-                      "Dobra",
-                      "Não dobra"
-                    ]
+                    "opcoes": ["Dobra", "Não dobra"]
                   },
                   "revisao": {
                     "titulo": "Outra solução, para lado 20 e diagonal 52",
@@ -230,17 +212,13 @@
       "title": "A ideia que organiza a solução",
       "objective": "Explicar e aplicar distâncias com triângulos retângulos, conferindo condições e resultado.",
       "intent": "explanation",
-      "blockKeys": [
-        "video-16-ideia"
-      ],
+      "blockKeys": ["video-16-ideia"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
       "completion": {
         "version": 1,
-        "blockIds": [
-          "video-16-ideia"
-        ]
+        "blockIds": ["video-16-ideia"]
       }
     },
     {
@@ -248,17 +226,13 @@
       "title": "O triângulo retângulo",
       "objective": "Explicar e aplicar distâncias com triângulos retângulos, conferindo condições e resultado.",
       "intent": "explanation",
-      "blockKeys": [
-        "video-16-ideia-1"
-      ],
+      "blockKeys": ["video-16-ideia-1"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
       "completion": {
         "version": 1,
-        "blockIds": [
-          "video-16-ideia-1"
-        ]
+        "blockIds": ["video-16-ideia-1"]
       }
     },
     {
@@ -266,17 +240,13 @@
       "title": "Achar um cateto",
       "objective": "Explicar e aplicar distâncias com triângulos retângulos, conferindo condições e resultado.",
       "intent": "explanation",
-      "blockKeys": [
-        "video-16-ideia-2"
-      ],
+      "blockKeys": ["video-16-ideia-2"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
       "completion": {
         "version": 1,
-        "blockIds": [
-          "video-16-ideia-2"
-        ]
+        "blockIds": ["video-16-ideia-2"]
       }
     },
     {
@@ -284,17 +254,13 @@
       "title": "Pitágoras nas figuras",
       "objective": "Explicar e aplicar distâncias com triângulos retângulos, conferindo condições e resultado.",
       "intent": "explanation",
-      "blockKeys": [
-        "video-16-ideia-3"
-      ],
+      "blockKeys": ["video-16-ideia-3"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
       "completion": {
         "version": 1,
-        "blockIds": [
-          "video-16-ideia-3"
-        ]
+        "blockIds": ["video-16-ideia-3"]
       }
     },
     {
@@ -302,17 +268,13 @@
       "title": "Áreas com Pitágoras",
       "objective": "Explicar e aplicar distâncias com triângulos retângulos, conferindo condições e resultado.",
       "intent": "explanation",
-      "blockKeys": [
-        "video-16-ideia-4"
-      ],
+      "blockKeys": ["video-16-ideia-4"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
       "completion": {
         "version": 1,
-        "blockIds": [
-          "video-16-ideia-4"
-        ]
+        "blockIds": ["video-16-ideia-4"]
       }
     },
     {
@@ -320,17 +282,13 @@
       "title": "Pitágoras para argumentar",
       "objective": "Explicar e aplicar distâncias com triângulos retângulos, conferindo condições e resultado.",
       "intent": "explanation",
-      "blockKeys": [
-        "video-16-ideia-5"
-      ],
+      "blockKeys": ["video-16-ideia-5"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
       "completion": {
         "version": 1,
-        "blockIds": [
-          "video-16-ideia-5"
-        ]
+        "blockIds": ["video-16-ideia-5"]
       }
     },
     {
@@ -338,17 +296,13 @@
       "title": "Faça você",
       "objective": "Explicar e aplicar distâncias com triângulos retângulos, conferindo condições e resultado.",
       "intent": "application",
-      "blockKeys": [
-        "faca-voce"
-      ],
+      "blockKeys": ["faca-voce"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
       "completion": {
         "version": 1,
-        "blockIds": [
-          "faca-voce"
-        ]
+        "blockIds": ["faca-voce"]
       }
     },
     {
@@ -356,21 +310,15 @@
       "title": "Uma escolha sua",
       "objective": "Explicar e aplicar distâncias com triângulos retângulos, conferindo condições e resultado.",
       "intent": "explanation",
-      "blockKeys": [
-        "video-16-conferir"
-      ],
+      "blockKeys": ["video-16-conferir"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
       "completion": {
         "version": 1,
-        "blockIds": [
-          "video-16-conferir"
-        ]
+        "blockIds": ["video-16-conferir"]
       }
     }
   ],
-  "retireBlockKeys": [
-    "verificacao"
-  ]
+  "retireBlockKeys": ["verificacao"]
 }

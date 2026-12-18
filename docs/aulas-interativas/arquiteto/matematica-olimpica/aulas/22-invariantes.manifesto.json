@@ -47,35 +47,19 @@
                 "version": 1,
                 "kind": "faisca_game",
                 "prompt": "Comece com 5 peças. Cada jogada põe 2 ou tira 2. Jogue 4 vezes e tente chegar a 12.",
-                "hints": [
-                  "Jogue e olhe o histórico: o que todos os números têm em comum?"
-                ],
+                "hints": ["Jogue e olhe o histórico: o que todos os números têm em comum?"],
                 "config": {
                   "mechanic": "aula_inv_invariante",
                   "momento": 1,
-                  "montes": [
-                    5
-                  ],
-                  "alvo": [
-                    12
-                  ],
+                  "montes": [5],
+                  "alvo": [12],
                   "jogadas": 4,
-                  "lacunas": [
-                    1,
-                    1
-                  ],
-                  "plano": [
-                    "Jogar",
-                    "Olhar o histórico",
-                    "Concluir"
-                  ],
+                  "lacunas": [1, 1],
+                  "plano": ["Jogar", "Olhar o histórico", "Concluir"],
                   "tema": "#0b6e8a",
                   "previsao": {
                     "pergunta": "Começando em 5, com +2 e −2, dá para chegar a 12?",
-                    "opcoes": [
-                      "Dá",
-                      "Não dá"
-                    ]
+                    "opcoes": ["Dá", "Não dá"]
                   },
                   "revisao": {
                     "titulo": "A solução de um colega: 5 peças e o 12",
@@ -157,37 +141,19 @@
                 "version": 1,
                 "kind": "faisca_game",
                 "prompt": "Agora dois montes: a = 3 e b = 9. Passe 1 de b para a, 3 vezes. Alvo: (5, 8).",
-                "hints": [
-                  "Some cada dupla do histórico. Essa soma muda quando você passa 1?"
-                ],
+                "hints": ["Some cada dupla do histórico. Essa soma muda quando você passa 1?"],
                 "config": {
                   "mechanic": "aula_inv_invariante",
                   "momento": 2,
-                  "montes": [
-                    3,
-                    9
-                  ],
-                  "alvo": [
-                    5,
-                    8
-                  ],
+                  "montes": [3, 9],
+                  "alvo": [5, 8],
                   "jogadas": 3,
-                  "lacunas": [
-                    2,
-                    2
-                  ],
-                  "plano": [
-                    "Jogar",
-                    "Olhar o histórico",
-                    "Concluir"
-                  ],
+                  "lacunas": [2, 2],
+                  "plano": ["Jogar", "Olhar o histórico", "Concluir"],
                   "tema": "#0b6e8a",
                   "previsao": {
                     "pergunta": "De (3, 9), passando 1 de cada vez, dá para chegar a (5, 8)?",
-                    "opcoes": [
-                      "Dá",
-                      "Não dá"
-                    ]
+                    "opcoes": ["Dá", "Não dá"]
                   },
                   "revisao": {
                     "titulo": "Outra solução, de (3, 9) até (5, 8)",
@@ -268,17 +234,13 @@
       "title": "A ideia que organiza a solução",
       "objective": "Explicar e aplicar o que uma transformação não consegue mudar, conferindo condições e resultado.",
       "intent": "explanation",
-      "blockKeys": [
-        "video-22-ideia"
-      ],
+      "blockKeys": ["video-22-ideia"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
       "completion": {
         "version": 1,
-        "blockIds": [
-          "video-22-ideia"
-        ]
+        "blockIds": ["video-22-ideia"]
       }
     },
     {
@@ -286,17 +248,13 @@
       "title": "O que não muda",
       "objective": "Explicar e aplicar o que uma transformação não consegue mudar, conferindo condições e resultado.",
       "intent": "explanation",
-      "blockKeys": [
-        "video-22-ideia-1"
-      ],
+      "blockKeys": ["video-22-ideia-1"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
       "completion": {
         "version": 1,
-        "blockIds": [
-          "video-22-ideia-1"
-        ]
+        "blockIds": ["video-22-ideia-1"]
       }
     },
     {
@@ -304,17 +262,13 @@
       "title": "Colorir para provar",
       "objective": "Explicar e aplicar o que uma transformação não consegue mudar, conferindo condições e resultado.",
       "intent": "explanation",
-      "blockKeys": [
-        "video-22-ideia-2"
-      ],
+      "blockKeys": ["video-22-ideia-2"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
       "completion": {
         "version": 1,
-        "blockIds": [
-          "video-22-ideia-2"
-        ]
+        "blockIds": ["video-22-ideia-2"]
       }
     },
     {
@@ -322,17 +276,13 @@
       "title": "Casos extremos",
       "objective": "Explicar e aplicar o que uma transformação não consegue mudar, conferindo condições e resultado.",
       "intent": "explanation",
-      "blockKeys": [
-        "video-22-ideia-3"
-      ],
+      "blockKeys": ["video-22-ideia-3"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
       "completion": {
         "version": 1,
-        "blockIds": [
-          "video-22-ideia-3"
-        ]
+        "blockIds": ["video-22-ideia-3"]
       }
     },
     {
@@ -340,17 +290,13 @@
       "title": "Contar de dois jeitos",
       "objective": "Explicar e aplicar o que uma transformação não consegue mudar, conferindo condições e resultado.",
       "intent": "explanation",
-      "blockKeys": [
-        "video-22-ideia-4"
-      ],
+      "blockKeys": ["video-22-ideia-4"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
       "completion": {
         "version": 1,
-        "blockIds": [
-          "video-22-ideia-4"
-        ]
+        "blockIds": ["video-22-ideia-4"]
       }
     },
     {
@@ -358,17 +304,13 @@
       "title": "Invariantes para provar",
       "objective": "Explicar e aplicar o que uma transformação não consegue mudar, conferindo condições e resultado.",
       "intent": "explanation",
-      "blockKeys": [
-        "video-22-ideia-5"
-      ],
+      "blockKeys": ["video-22-ideia-5"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
       "completion": {
         "version": 1,
-        "blockIds": [
-          "video-22-ideia-5"
-        ]
+        "blockIds": ["video-22-ideia-5"]
       }
     },
     {
@@ -376,17 +318,13 @@
       "title": "Faça você",
       "objective": "Explicar e aplicar o que uma transformação não consegue mudar, conferindo condições e resultado.",
       "intent": "application",
-      "blockKeys": [
-        "faca-voce"
-      ],
+      "blockKeys": ["faca-voce"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
       "completion": {
         "version": 1,
-        "blockIds": [
-          "faca-voce"
-        ]
+        "blockIds": ["faca-voce"]
       }
     },
     {
@@ -394,17 +332,13 @@
       "title": "Uma escolha sua",
       "objective": "Explicar e aplicar o que uma transformação não consegue mudar, conferindo condições e resultado.",
       "intent": "explanation",
-      "blockKeys": [
-        "video-22-conferir"
-      ],
+      "blockKeys": ["video-22-conferir"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
       "completion": {
         "version": 1,
-        "blockIds": [
-          "video-22-conferir"
-        ]
+        "blockIds": ["video-22-conferir"]
       }
     }
   ]

@@ -31,26 +31,16 @@
                 "version": 1,
                 "kind": "faisca_game",
                 "prompt": "Monte um quadrado de 144 quadradinhos: toque em + borda, ou arraste o canto.",
-                "hints": [
-                  "A raiz de 144 é o lado do quadrado com 144 quadradinhos."
-                ],
+                "hints": ["A raiz de 144 é o lado do quadrado com 144 quadradinhos."],
                 "config": {
                   "mechanic": "aula_arq_raiz",
                   "momento": 1,
                   "area": 144,
-                  "plano": [
-                    "Montar 144",
-                    "Ler o lado",
-                    "Raiz principal"
-                  ],
+                  "plano": ["Montar 144", "Ler o lado", "Raiz principal"],
                   "tema": "#0b6e8a",
                   "previsao": {
                     "pergunta": "Um quadrado com 144 quadradinhos. O lado tem 72?",
-                    "opcoes": [
-                      "Tem 72",
-                      "Bem menos",
-                      "Bem mais"
-                    ]
+                    "opcoes": ["Tem 72", "Bem menos", "Bem mais"]
                   },
                   "revisao": {
                     "titulo": "A solução de um colega para √144",
@@ -119,24 +109,16 @@
                 "version": 1,
                 "kind": "faisca_game",
                 "prompt": "Agora 196 quadradinhos. Monte o quadrado e leia o lado.",
-                "hints": [
-                  "Cresça o quadrado até 196 e conte o lado."
-                ],
+                "hints": ["Cresça o quadrado até 196 e conte o lado."],
                 "config": {
                   "mechanic": "aula_arq_raiz",
                   "momento": 2,
                   "area": 196,
-                  "plano": [
-                    "Montar 196",
-                    "Ler o lado"
-                  ],
+                  "plano": ["Montar 196", "Ler o lado"],
                   "tema": "#0b6e8a",
                   "previsao": {
                     "pergunta": "De 144 para 196 quadradinhos. O lado cresce 52?",
-                    "opcoes": [
-                      "Cresce 52",
-                      "Cresce pouco"
-                    ]
+                    "opcoes": ["Cresce 52", "Cresce pouco"]
                   },
                   "revisao": {
                     "titulo": "Outra solução, para √196",
@@ -207,17 +189,13 @@
       "title": "Reais, raízes e potências sem regras inventadas",
       "objective": "Aplicar e justificar a relação apresentada no complemento.",
       "intent": "explanation",
-      "blockKeys": [
-        "video-23-ideia"
-      ],
+      "blockKeys": ["video-23-ideia"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
       "completion": {
         "version": 1,
-        "blockIds": [
-          "video-23-ideia"
-        ]
+        "blockIds": ["video-23-ideia"]
       }
     },
     {
@@ -225,17 +203,13 @@
       "title": "Um exemplo para conferir",
       "objective": "Aplicar e justificar a relação apresentada no complemento.",
       "intent": "explanation",
-      "blockKeys": [
-        "video-23-aplicar"
-      ],
+      "blockKeys": ["video-23-aplicar"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
       "completion": {
         "version": 1,
-        "blockIds": [
-          "video-23-aplicar"
-        ]
+        "blockIds": ["video-23-aplicar"]
       }
     },
     {
@@ -243,21 +217,15 @@
       "title": "Faça você",
       "objective": "Aplicar e justificar a relação apresentada no complemento.",
       "intent": "application",
-      "blockKeys": [
-        "faca-voce"
-      ],
+      "blockKeys": ["faca-voce"],
       "workspaceKey": null,
       "externalTool": null,
       "pendingMedia": [],
       "completion": {
         "version": 1,
-        "blockIds": [
-          "faca-voce"
-        ]
+        "blockIds": ["faca-voce"]
       }
     }
   ],
-  "retireBlockKeys": [
-    "verificacao"
-  ]
+  "retireBlockKeys": ["verificacao"]
 }
