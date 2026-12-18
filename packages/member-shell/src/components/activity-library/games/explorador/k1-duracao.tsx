@@ -116,7 +116,7 @@ export function ConDuracaoGame({
     else if (agora === ultima)
       onSay(`${hora(agora)}! Uma hora inteira: 60 minutos. Faltam só alguns minutos.`)
     else if (agora > cheia && agora < ultima && m === 10)
-      onSay('Na hora cheia, o +1 hora anda mais rápido.')
+      onSay('Na hora cheia, o +1 hora chega lá com menos toques.')
     else onSay(`Agora são ${hora(agora)}.`)
   }
 
