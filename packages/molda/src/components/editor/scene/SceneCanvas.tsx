@@ -564,7 +564,8 @@ function SceneCanvasAttempt({
   useEffect(() => {
     view.viewport?.setGroundLabels?.(casasNaMesa)
   }, [view.viewport, casasNaMesa])
-  const [expandedTools, setExpandedTools] = useState(false)
+  const [expansion, setExpansion] = useState<boolean | null>(null)
+  const expandedTools = expansion ?? presentation?.detail === 'expanded'
   const availableMainTools =
     slots?.areaTools === undefined ? tools : tools.filter((name) => !isArea(name))
   const isPrimary = (name: SceneCanvasTool) =>
@@ -1208,7 +1209,7 @@ function SceneCanvasAttempt({
                 size="compact"
                 variant="ghost"
                 aria-expanded={expandedTools}
-                onClick={() => setExpandedTools((value) => !value)}
+                onClick={() => setExpansion(!expandedTools)}
               >
                 {expandedTools ? 'Recolher ferramentas' : 'Mais ferramentas'}
               </Button>

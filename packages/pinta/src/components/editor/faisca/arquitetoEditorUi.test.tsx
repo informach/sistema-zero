@@ -179,6 +179,13 @@ test('o mesmo desenho reabre nas sete faixas e chega intacto ao editor comum', a
     try {
       if (band === 'visionario' || band === 'realizador') {
         await screen.findByRole('toolbar', { name: COPY.a11y.tools })
+        if (band === 'realizador') {
+          const more = screen.getByRole('button', { name: 'Recolher ferramentas' })
+          expect(more.getAttribute('aria-expanded')).toBe('true')
+          fireEvent.click(more)
+          fireEvent.click(screen.getByRole('button', { name: 'Mais ferramentas' }))
+          expect(screen.getByRole('button', { name: 'Recolher ferramentas' })).toBeTruthy()
+        }
       } else {
         const selector = band === 'faisca' ? '.pin-faisca' : `.pin-faisca--${band}`
         await waitFor(() => expect(view.container.querySelector(selector)).not.toBeNull())

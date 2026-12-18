@@ -1,6 +1,7 @@
 import {
   type CreatorPresentationResolution,
   type CreatorToolPreference,
+  creatorDefaultDetail,
   creatorPresentationPresetForBand,
   resolveStudioExtensionPresentation,
 } from '@sistemazero/core/creator-tools'
@@ -24,7 +25,7 @@ export function studioPresentationForTier(
     earnedExtensionIds: tier.allowedExtensions,
     preference: {
       presetRef: creatorPresentationPresetForBand('studio', policy.band).ref,
-      detail: 'initial',
+      detail: creatorDefaultDetail('studio', policy.band),
       ...(preference?.supports ? { supports: preference.supports } : {}),
     },
     ...(projectRequiredExtensionIds ? { projectRequiredExtensionIds } : {}),

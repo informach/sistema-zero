@@ -33,7 +33,10 @@ export function SceneModelColumn({
   const { selected, run, components } = workshop
   const presentation = useCreatorPresentation()
   const simple = creatorBandLayout(presentation?.band) !== null
+  const complete = presentation?.detail === 'expanded'
   const forms = <SceneCreateMenu run={run} document={workshop.document} selected={selected} />
+  const precisionInMain =
+    !presentation || complete || workshop.tool === 'pivot' || workshop.tool === 'knife'
   const precisionTools = (
     <>
       {selected.length === 1 && !components.selection && (
@@ -70,16 +73,15 @@ export function SceneModelColumn({
         </h3>
         <div className={TILES}>
           <div ref={toolsSlot} className="contents" />
-          {(!presentation || workshop.tool === 'pivot' || workshop.tool === 'knife') &&
-            precisionTools}
+          {precisionInMain && precisionTools}
         </div>
       </section>
       {!simple && <div className="shrink-0 border-t border-mld-border pt-3">{forms}</div>}
       {/*
-       * O que se usa menos, recolhido: a caixa, o laço e a malha.
+       * A oficina completa começa com a caixa, o laço e a malha à vista.
        * As ferramentas básicas permanecem na mesma ordem ao abrir os detalhes.
        */}
-      <details className="mld-rail-more shrink-0">
+      <details className="mld-rail-more shrink-0" open={complete}>
         <summary>
           {simple ? 'Mais opções' : 'Seleção e organização'}
           <ChevronDown aria-hidden="true" />
@@ -91,7 +93,7 @@ export function SceneModelColumn({
         )}
         <div className={TILES}>
           <div ref={areaToolsSlot} className="contents" />
-          {presentation && workshop.tool !== 'pivot' && workshop.tool !== 'knife' && precisionTools}
+          {!precisionInMain && precisionTools}
           <RequiresTool family="model.cut">
             <SceneTile
               icon={Slice}
