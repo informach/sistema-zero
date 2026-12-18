@@ -45,6 +45,7 @@ export interface ConquistaDoPercurso {
 /** A parte "Ranking e liga": se o plano tem ranking e a experiência do mês. */
 export type RankingDoPercurso =
   | { equipe: true }
+  | { equipe?: false; pendente: true; foraDoPlano?: false }
   | {
       equipe?: false
       /** O plano não inclui o ranking (resposta definitiva do members). */

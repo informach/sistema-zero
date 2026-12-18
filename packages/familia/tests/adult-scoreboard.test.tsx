@@ -47,3 +47,20 @@ test('preserva a leitura de cada placar e descarta a página anterior ao perder 
   expect(screen.getByText(/Ranking indisponível/)).toBeTruthy()
   expect(screen.getByText(/não inclui a liga/)).toBeTruthy()
 })
+
+test('a conferência é pendente somente para o 409 de classificação e em cada placar', () => {
+  const body = { error: { code: 'LEARNING_SUBJECT_CLASSIFICATION_REQUIRED' } }
+  const review = { state: 'classification-required' } as const
+  expect(readAdultScoreboard({ status: 409, body: { ...body, audience: 'adult' } })).toEqual(review)
+  expect(readAdultScoreboard({ status: 503, body: { ...body, audience: 'adult' } })).toEqual(
+    unavailable,
+  )
+  expect(readAdultScoreboard({ status: 409, body: { audience: 'adult' } })).toEqual(unavailable)
+  const { rerender } = render(<RankingClient initial={review} league={free} />)
+  expect(screen.getByText(/ranking aguarda a conferência/i)).toBeTruthy()
+  expect(screen.getByText(/não inclui a liga/)).toBeTruthy()
+  expect(screen.queryByText(/Tente atualizar/)).toBeNull()
+  rerender(<RankingClient initial={unavailable} league={review} />)
+  expect(screen.getByText(/liga aguarda a conferência/i)).toBeTruthy()
+  expect(screen.getByText(/Ranking indisponível/)).toBeTruthy()
+})

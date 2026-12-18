@@ -13,7 +13,7 @@ import { type FormEvent, useId, useRef, useState } from 'react'
 import { NaoDeuParaLer } from '@/components/familia/crianca/partes'
 import { SalvoComDesfazer, useSalvoComDesfazer } from '@/components/familia/estados'
 import { SairDoRanking } from '@/components/familia/learn/sair-do-ranking'
-import { AVISO_RANKING_EQUIPE } from '@/lib/adult-scoreboard'
+import { AVISO_RANKING_EQUIPE, AVISO_RANKING_PENDENTE } from '@/lib/adult-scoreboard'
 import { dataCurta, diaCivil, diaPorExtenso, quandoFoi } from '@/lib/aprender-datas'
 import {
   type ConquistaDoPercurso,
@@ -591,7 +591,11 @@ function RankingELiga({
           {viewerId ? (
             <SairDoRanking viewerId={viewerId} variante="linha" readOnly={readOnly} />
           ) : null}
-          {dados ? (
+          {dados && 'pendente' in dados ? (
+            <p role="status" className="text-[0.9rem] text-muted-foreground">
+              {AVISO_RANKING_PENDENTE}
+            </p>
+          ) : dados ? (
             <p className="text-[0.9rem] text-muted-foreground">
               {fraseDoXp(dados.xpDoMes)}{' '}
               <Link

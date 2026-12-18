@@ -13,7 +13,7 @@ import { PageBand, PageBody } from '@/components/community/page'
 import { PersonFace } from '@/components/community/person-face'
 import { ComunidadeTabs } from '@/components/familia/comunidade-tabs'
 import { SairDoRanking } from '@/components/familia/learn/sair-do-ranking'
-import type { AdultScoreboard } from '@/lib/adult-scoreboard'
+import { type AdultScoreboard, AVISO_RANKING_PENDENTE } from '@/lib/adult-scoreboard'
 import { cn } from '@/lib/cn'
 
 const leagueNames: Record<string, string> = {
@@ -228,6 +228,10 @@ function RankingSection({ initial }: { initial: AdultScoreboard<RankingLeaderboa
             </button>
           </div>
         </>
+      ) : initial.state === 'classification-required' ? (
+        <p role="status" className="text-muted-foreground">
+          {AVISO_RANKING_PENDENTE}
+        </p>
       ) : initial.state === 'not-in-plan' ? (
         <p className="text-muted-foreground">Seu plano não inclui o ranking geral.</p>
       ) : (
@@ -354,6 +358,10 @@ function LeagueSection({ league: result }: { league: AdultScoreboard<LeagueMeVie
             </p>
           ) : null}
         </>
+      ) : result.state === 'classification-required' ? (
+        <p role="status" className="text-muted-foreground">
+          A liga aguarda a conferência do histórico de estudo. Você pode continuar estudando.
+        </p>
       ) : result.state === 'not-in-plan' ? (
         <p className="text-muted-foreground">Seu plano não inclui a liga semanal.</p>
       ) : (

@@ -175,6 +175,20 @@ function api(handler: (path: string, init?: RequestInit) => Response | undefined
 }
 
 describe('a tela do percurso', () => {
+  test('o ranking em conferência não atribui XP nem recomenda repetir a leitura', () => {
+    render(
+      comRoteador(
+        <Percurso
+          dados={dados({ ranking: { state: 'ok', value: { pendente: true } } })}
+          viewerId={null}
+        />,
+      ),
+    )
+    expect(screen.getByText(/ranking aguarda a conferência/i)).toBeTruthy()
+    expect(screen.queryByText('Ver o ranking')).toBeNull()
+    expect(screen.queryByText(/experiência do mês não carregou/)).toBeNull()
+    expect(document.querySelector('[data-sz-falha]')).toBeNull()
+  })
   test('a equipe fica fora da competição e não recebe um controle de participação', () => {
     render(
       comRoteador(
