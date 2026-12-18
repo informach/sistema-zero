@@ -177,3 +177,327 @@
 [warm, clear voice] Item b. Quantos quadradinhos sobram depois dos quatro recortes?
 
 [warm, clear voice] Item c. O contorno ficou maior, menor ou igual ao do retângulo? Explique.
+
+[warm, playful voice] Na reta, cada inteiro está dividido em 4 partes iguais. O ponto P fica 3 marcas depois do 1. Que número P marca?
+
+[warm, clear voice] Na figura: Uma reta numérica de 0 a 2. Entre 0 e 1 e entre 1 e 2 há 3 tracinhos, que dividem cada inteiro em 4 partes iguais. O ponto P está no 3º tracinho depois do 1.
+
+[warm, clear voice, reading options slowly] A, 7/8. B, 3/4. C, 7/4. D, 7/5. E, 4/7.
+
+[warm, playful voice] Léo comprou um caderno de R$ 12,75 e uma caneta de R$ 3,60. Pagou com uma nota de R$ 20. Quanto recebeu de troco?
+
+[warm, clear voice] Na figura: Duas etiquetas: caderno, R$ 12,75, e caneta, R$ 3,60. Ao lado, uma nota de 20 reais e a pergunta: troco?
+
+[warm, clear voice, reading options slowly] A, R$ 3,65. B, R$ 4,65. C, R$ 16,35. D, R$ 7,25. E, R$ 4,35.
+
+[warm, playful voice] Uma escola tem 240 alunos, e 35% deles vão a pé para a aula. Quantos alunos vão a pé?
+
+[warm, clear voice] Na figura: Uma barra com os 240 alunos, dividida em 10 partes iguais. Três partes e meia estão pintadas: 35% vão a pé.
+
+[warm, clear voice, reading options slowly] A, 72. B, 156. C, 35. D, 84. E, 96.
+
+[warm, playful voice] A feira de ciências vai de 27 de abril a 5 de maio, contando o primeiro e o último dia. Quantos dias dura a feira?
+
+[warm, clear voice] Na figura: Duas folhas de calendário: 27 de abril, quando a feira começa, e 5 de maio, quando termina.
+
+[warm, clear voice, reading options slowly] A, 8. B, 9. C, 10. D, 22. E, 4.
+
+[warm, playful voice] Na malha, a casinha é simétrica em relação à reta vertical tracejada, que passa pelo 5. Seu canto P está em (2, 4). Onde fica o canto correspondente?
+
+[warm, clear voice] Na figura: Uma malha de 0 a 10 na horizontal e de 0 a 6 na vertical, com uma reta tracejada passando pelo 5. Só a metade esquerda da casinha está desenhada, com o canto P em (2, 4).
+
+[warm, clear voice, reading options slowly] A, (7, 4). B, (5, 4). C, (11, 4). D, (10, 4). E, (8, 4).
+
+[warm, playful voice] Na vista de cima, cada número diz quantos cubos há naquela pilha. Quantos quadrados aparecem na vista de frente da montagem?
+
+[warm, clear voice] Na figura: Vista de cima com 3 colunas e 2 fileiras. Na fileira de trás, as pilhas têm 1, 4 e 2 cubos. Na fileira da frente, 3, 1 e 1. Uma seta mostra de onde se olha de frente.
+
+[warm, clear voice, reading options slowly] A, 12. B, 9. C, 5. D, 7. E, 3.
+
+[warm, playful voice] Com palitos, Teo forma quadrados em fila: 1 quadrado usa 4 palitos, 2 usam 7, e 3 usam 10. Quantos palitos são necessários para 20 quadrados?
+
+[warm, clear voice] Na figura: Três figuras de palitos: 1 quadrado com 4 palitos, 2 quadrados em fila com 7 e 3 quadrados em fila com 10.
+
+[warm, clear voice, reading options slowly] A, 80. B, 64. C, 70. D, 61. E, 40.
+
+[warm, playful voice] O gráfico mostra os pontos de quatro times numa gincana. Quantos pontos o time Azul fez a mais que o time Verde?
+
+[warm, clear voice] Na figura: Gráfico de colunas dos times Azul, Verde, Amarelo e Roxo. O eixo tem os números 0, 8, 16, 24 e 32, com uma linha a cada 4 pontos. Azul chega a 28, Verde a 16, Amarelo a 20 e Roxo a 24.
+
+[warm, clear voice, reading options slowly] A, 12. B, 3. C, 44. D, 8. E, 28.
+
+[warm, playful voice] O piso é um retângulo de 10 m por 8 m sem um canto de 4 m por 3 m. Qual é a área do piso?
+
+[warm, clear voice] Na figura: Um retângulo de 10 metros de largura por 8 de altura, sem o canto de cima à direita, que mede 4 metros por 3. O canto recortado aparece tracejado.
+
+[warm, clear voice, reading options slowly] A, 80 m². B, 36 m². C, 60 m². D, 92 m². E, 68 m².
+
+[warm, playful voice] Um triângulo tem dois lados iguais. O ângulo entre esses dois lados mede 40°. Quanto mede cada um dos outros dois ângulos?
+
+[warm, clear voice] Na figura: Um triângulo com os dois lados de cima marcados como iguais. O ângulo de cima, entre eles, mede 40°. Os dois ângulos de baixo têm um ponto de interrogação.
+
+[warm, clear voice, reading options slowly] A, 140°. B, 60°. C, 70°. D, 40°. E, 100°.
+
+[warm, playful voice] Um colar segue a ordem azul, azul, vermelha, amarela, verde, e repete. Quantas contas azuis há entre as 83 primeiras?
+
+[warm, clear voice] Na figura: As 10 primeiras contas do colar: azul, azul, vermelha, amarela, verde, e de novo azul, azul, vermelha, amarela, verde. Uma chave marca uma volta de 5 contas.
+
+[warm, clear voice, reading options slowly] A, 34. B, 32. C, 16. D, 18. E, 49.
+
+[warm, playful voice] Uma bandeira tem 3 listras. Há 4 cores, e duas listras vizinhas não podem ter a mesma cor. Quantas bandeiras diferentes dá para pintar?
+
+[warm, clear voice] Na figura: Uma bandeira com 3 listras em branco, lado a lado. Ao lado, 4 cores: azul, amarela, verde e vermelha. Listras vizinhas têm cores diferentes.
+
+[warm, clear voice, reading options slowly] A, 64. B, 24. C, 12. D, 36. E, 10.
+
+[warm, playful voice] Na balança 1, duas bolas e um cubo equilibram 48 g. Na balança 2, uma bola equilibra um cubo e mais 6 g. Quanto pesa uma bola?
+
+[warm, clear voice] Na figura: Balança 1: duas bolas e um cubo de um lado, um peso de 48 gramas do outro. Balança 2: uma bola de um lado, um cubo e um peso de 6 gramas do outro.
+
+[warm, clear voice, reading options slowly] A, 12 g. B, 18 g. C, 24 g. D, 20 g. E, 6 g.
+
+[warm, playful voice] Na gincana, os 10 alunos do 6º A fizeram, em média, 6 pontos. Os 20 do 6º B fizeram, em média, 9. Qual é a média dos 30 alunos?
+
+[warm, clear voice] Na figura: Dois quadros. 6º A: 10 alunos, média de 6 pontos. 6º B: 20 alunos, média de 9 pontos.
+
+[warm, clear voice, reading options slowly] A, 7,5. B, 15. C, 7. D, 240. E, 8.
+
+[warm, playful voice] Na planta, cada 2 cm valem 1 m. O quarto mede 8 cm por 6 cm na planta. Qual é a área do quarto de verdade?
+
+[warm, clear voice] Na figura: A planta de um quarto retangular de 8 centímetros por 6 centímetros. Ao lado, a escala: 2 centímetros valem 1 metro.
+
+[warm, clear voice, reading options slowly] A, 48 m². B, 24 m². C, 12 m². D, 96 m². E, 14 m².
+
+[warm, playful voice] Rafa lança dois dados comuns e soma os pontos. Qual é a chance de a soma dar 10?
+
+[warm, clear voice] Na figura: Dois dados comuns, de 1 a 6, ainda sem resultado, e a soma pedida: 10.
+
+[warm, clear voice, reading options slowly] A, 1/12. B, 1/11. C, 1/18. D, 1/36. E, 3/11.
+
+[warm, playful voice] Numa caixa fechada há 5 lápis vermelhos, 7 azuis e 9 verdes. Sem olhar, quantos é preciso tirar, no mínimo, para garantir um de cada cor?
+
+[warm, clear voice] Na figura: Uma caixa fechada. Ao lado: 5 lápis vermelhos, 7 azuis e 9 verdes.
+
+[warm, clear voice, reading options slowly] A, 3. B, 21. C, 10. D, 17. E, 13.
+
+[warm, playful voice] Na ilha, cada um sempre diz a verdade ou sempre mente. Duda diz: “Enzo mente”. Enzo diz: “Iara mente”. Iara diz: “Duda e Enzo mentem”. Quem diz a verdade?
+
+[warm, clear voice] Na figura: Três moradores da ilha. Duda diz: Enzo mente. Enzo diz: Iara mente. Iara diz: Duda e Enzo mentem.
+
+[warm, clear voice, reading options slowly] A, Só a Duda. B, Só o Enzo. C, Só a Iara. D, A Duda e a Iara. E, Ninguém.
+
+[warm, playful voice] Gabi tem uma folha. A cada vez, ela pega um pedaço e o corta em 4. Depois de alguns cortes, quantos pedaços ela pode ter?
+
+[warm, clear voice] Na figura: Uma folha inteira. Depois de 1 corte, ela vira 4 pedaços. No 2º corte, um desses pedaços vira 4.
+
+[warm, clear voice, reading options slowly] A, 45. B, 32. C, 33. D, 50. E, 40.
+
+[warm, playful voice] No quadrado mágico, cada linha, coluna e diagonal tem a mesma soma. Que número vai na casa da estrela?
+
+[warm, clear voice] Na figura: Um quadrado 3 por 3. Na linha de cima: 17, uma casa vazia e 13. No centro: 11. No canto de baixo à direita: 5. A estrela está no meio da linha de baixo; as outras casas estão vazias.
+
+[warm, clear voice, reading options slowly] A, 3. B, 9. C, 19. D, 1. E, 22.
+
+[warm, playful voice] O cadeado tem 3 rodas, cada uma de 0 a 9. Lia só lembra que os três algarismos somam 6. Quantos códigos têm essa soma?
+
+[warm, clear voice] Na figura: Um cadeado com 3 rodas de algarismos, cada uma de 0 a 9, todas com um ponto de interrogação. Embaixo: soma 6.
+
+[warm, clear voice, reading options slowly] A, 28. B, 21. C, 7. D, 18. E, 10.
+
+[warm, playful voice] As três vistas mostram uma montagem de cubos iguais. A vista de cima tem 6 quadrados. No mínimo, quantos cubos a montagem tem?
+
+[warm, clear voice] Na figura: Vista de cima: 3 colunas e 2 fileiras, as 6 casas ocupadas. Vista de frente: colunas de 3, 2 e 3 cubos. Vista da direita: a fileira da frente com 2 cubos de altura e a de trás com 3.
+
+[warm, clear voice, reading options slowly] A, 14. B, 8. C, 16. D, 6. E, 11.
+
+[warm, playful voice] Com 20 m de cerca, Bruno cerca um canteiro retangular encostado num muro, que fecha um dos lados. Os lados medem metros inteiros. Qual é a maior área possível?
+
+[warm, clear voice] Na figura: Um canteiro retangular encostado num muro. Os outros três lados têm cerca: 20 metros ao todo.
+
+[warm, clear voice, reading options slowly] A, 48 m². B, 50 m². C, 25 m². D, 100 m². E, 42 m².
+
+[warm, playful voice] Três caixas têm juntas 75 figurinhas. A segunda tem o dobro da primeira, e a terceira tem 5 a mais que a segunda. Quantas há na terceira?
+
+[warm, clear voice] Na figura: Três linhas de barras iguais: a 1ª caixa com 1 barra, a 2ª com 2 e a 3ª com 2 barras e mais um pedaço de 5. Uma chave junta as três: 75.
+
+[warm, clear voice, reading options slowly] A, 14. B, 28. C, 33. D, 35. E, 25.
+
+[warm, playful voice] Às 6 h, o termômetro marcava −4 °C. Até o meio-dia, a temperatura subiu 2 graus a cada hora. Que temperatura ele marcava ao meio-dia?
+
+[warm, clear voice] Na figura: Um termômetro de −10 a 15 graus, marcando −4 graus às 6 horas. Ao lado: sobe 2 graus a cada hora; ao meio-dia, um ponto de interrogação.
+
+[warm, clear voice, reading options slowly] A, 16 °C. B, −2 °C. C, 8 °C. D, 12 °C. E, 6 °C.
+
+[warm, playful voice] Numa turma de 32 alunos, 3/8 vão de bicicleta para a escola. Que porcentagem da turma vai de bicicleta?
+
+[warm, clear voice] Na figura: Uma barra que representa a turma de 32 alunos, dividida em 8 partes iguais, com 3 partes pintadas: os que vão de bicicleta.
+
+[warm, clear voice, reading options slowly] A, 37,5%. B, 12%. C, 62,5%. D, 38%. E, 30%.
+
+[warm, playful voice] Na planta da escola, cada 1 cm vale 200 cm de verdade (escala 1 : 200). A quadra mede 14 cm na planta. Quanto ela mede de verdade?
+
+[warm, clear voice] Na figura: A planta da escola, com a quadra desenhada. O comprimento da quadra na planta é 14 cm. Embaixo: escala 1 : 200, ou seja, 1 cm na planta vale 200 cm.
+
+[warm, clear voice, reading options slowly] A, 2,8 m. B, 280 m. C, 14 m. D, 2 800 m. E, 28 m.
+
+[warm, playful voice] Na 1ª rodada, Lia manda um recado para 3 amigos. Em cada rodada seguinte, cada um que acabou de receber manda para 3 pessoas novas. Quantas recebem na 4ª rodada?
+
+[warm, clear voice] Na figura: Lia à esquerda, com setas para 3 amigos na 1ª rodada. Cada amigo manda para 3 pessoas na 2ª rodada. Depois, a 3ª rodada com reticências e a 4ª rodada com um ponto de interrogação.
+
+[warm, clear voice, reading options slowly] A, 12. B, 81. C, 120. D, 27. E, 64.
+
+[warm, playful voice] Duas ruas paralelas são cortadas por uma avenida. Na rua de cima, o ângulo marcado mede 65°. Quanto mede o ângulo marcado com ? na rua de baixo?
+
+[warm, clear voice] Na figura: Duas ruas paralelas na horizontal, cortadas por uma avenida que sobe para a direita. Na rua de cima, 65° entre a avenida, subindo, e a rua, à direita. Na de baixo, ? entre a avenida, subindo, e a rua, à esquerda.
+
+[warm, clear voice, reading options slowly] A, 65°. B, 25°. C, 130°. D, 115°. E, 295°.
+
+[warm, playful voice] No mapa do parque, a fonte fica em (1, 2) e o quiosque, em (7, 6). Um banco fica no meio do caminho reto entre eles. Onde fica o banco?
+
+[warm, clear voice] Na figura: Uma malha com eixos de 0 a 8 na horizontal e de 0 a 7 na vertical. A fonte está no ponto (1, 2) e o quiosque no ponto (7, 6), ligados por um caminho reto tracejado.
+
+[warm, clear voice, reading options slowly] A, (4, 4). B, (3, 2). C, (7, 2). D, (8, 8). E, (6, 4).
+
+[warm, playful voice] Nos 5 jogos do campeonato, o time fez 3, 0, 5, 2 e 5 gols. Qual é a média de gols por jogo e qual é a amplitude?
+
+[warm, clear voice] Na figura: Um gráfico de colunas, com escala de 0 a 6 gols: jogo 1, 3 gols; jogo 2, nenhum gol; jogo 3, 5 gols; jogo 4, 2 gols; jogo 5, 5 gols.
+
+[warm, clear voice, reading options slowly] A, média 5 e amplitude 5. B, média 3 e amplitude 3. C, média 3,75 e amplitude 5. D, média 3 e amplitude 5. E, média 15 e amplitude 5.
+
+[warm, playful voice] 36 alunos vão formar grupos do mesmo tamanho, sem sobrar ninguém. Cada grupo terá de 2 a 12 alunos. Quantos tamanhos de grupo são possíveis?
+
+[warm, clear voice] Na figura: 36 bolinhas, uma para cada aluno, em 3 fileiras de 12. Embaixo: grupos do mesmo tamanho, de 2 a 12 alunos, sem sobrar ninguém.
+
+[warm, clear voice, reading options slowly] A, 9. B, 11. C, 6. D, 12. E, 3.
+
+[warm, playful voice] A balança está equilibrada: num prato, 4 caixas iguais e um peso de 3 kg; no outro, pesos de 8 kg e de 7 kg. Quanto pesa cada caixa?
+
+[warm, clear voice] Na figura: Uma balança de dois pratos, equilibrada. No prato da esquerda, 4 caixas iguais e um peso de 3 kg. No da direita, um peso de 8 kg e um de 7 kg.
+
+[warm, clear voice, reading options slowly] A, 15 kg. B, 12 kg. C, 4,5 kg. D, 3,75 kg. E, 3 kg.
+
+[warm, playful voice] Um bolo leva 750 mL de leite. Para fazer 6 bolos, quantas caixas de 1 litro de leite é preciso comprar, no mínimo?
+
+[warm, clear voice] Na figura: Um cartão de receita: 1 bolo leva 750 mL de leite. Ao lado, uma caixa de leite de 1 litro e o pedido: 6 bolos.
+
+[warm, clear voice, reading options slowly] A, 4. B, 5. C, 45. D, 4 500. E, 8.
+
+[warm, playful voice] Um táxi cobra 6 reais de saída e mais 4 reais por quilômetro. Uma corrida custou 50 reais. Quantos quilômetros teve a corrida?
+
+[warm, clear voice] Na figura: Um táxi e a tabela de preços: saída, 6 reais; cada quilômetro, 4 reais. Embaixo, o total da corrida: 50 reais.
+
+[warm, clear voice, reading options slowly] A, 14 km. B, 5 km. C, 12,5 km. D, 44 km. E, 11 km.
+
+[warm, playful voice] Com 4 torneiras iguais abertas, um tanque enche em 30 minutos. Com 6 torneiras iguais a essas, em quantos minutos o mesmo tanque enche?
+
+[warm, clear voice] Na figura: À esquerda, 4 torneiras sobre um tanque: 30 minutos. À direita, 6 torneiras iguais sobre um tanque igual: um ponto de interrogação.
+
+[warm, clear voice, reading options slowly] A, 45 min. B, 20 min. C, 28 min. D, 120 min. E, 15 min.
+
+[warm, playful voice] Um canteiro tem a forma de um trapézio. Os lados paralelos medem 10 m e 6 m, e a distância entre eles é 4 m. Qual é a área?
+
+[warm, clear voice] Na figura: Um trapézio com a base de baixo de 10 m e a de cima de 6 m, centrada. Uma linha tracejada mostra a distância de 4 m entre as duas bases.
+
+[warm, clear voice, reading options slowly] A, 32 m². B, 40 m². C, 64 m². D, 28 m². E, 24 m².
+
+[warm, playful voice] A roda de uma bicicleta tem 60 cm de diâmetro. Usando π ≈ 3, quantos metros a bicicleta anda enquanto a roda dá 50 voltas?
+
+[warm, clear voice] Na figura: Uma roda com o diâmetro marcado: 60 cm. Ao lado: π ≈ 3, 50 voltas, e um ponto de interrogação na distância em metros.
+
+[warm, clear voice, reading options slowly] A, 180 m. B, 30 m. C, 9 m. D, 90 m. E, 45 m.
+
+[warm, playful voice] Com os cartões 0, 2, 5 e 7, sem repetir cartão, quantos números de três algarismos dá para formar? Número de três algarismos não começa com 0.
+
+[warm, clear voice] Na figura: Quatro cartões com os algarismos 0, 2, 5 e 7. Embaixo, três casas vazias: centena, dezena e unidade.
+
+[warm, clear voice, reading options slowly] A, 24. B, 6. C, 18. D, 48. E, 9.
+
+[warm, playful voice] Dois dados comuns são lançados e os pontos são somados. Qual é a chance de a soma ser 8?
+
+[warm, clear voice] Na figura: Uma tabela de 6 por 6, vazia: nas colunas, os pontos do dado azul, de 1 a 6; nas linhas, os pontos do dado vermelho, de 1 a 6.
+
+[warm, clear voice, reading options slowly] A, 1/11. B, 5/36. C, 3/36. D, 1/6. E, 8/36.
+
+[warm, playful voice] No diagrama, cada aluno da turma pratica pelo menos um dos três esportes. Ao todo, 16 alunos jogam futebol. Quantos alunos tem a turma?
+
+[warm, clear voice] Na figura: Três círculos: futebol, vôlei e natação. Só futebol, 7; só vôlei, 5; só natação, 4; futebol e vôlei, 3; futebol e natação, 2; vôlei e natação, 4; os três, ?.
+
+[warm, clear voice, reading options slowly] A, 25. B, 34. C, 29. D, 4. E, 33.
+
+[warm, playful voice] As contas de um colar seguem a ordem vermelha, laranja, amarela, verde, azul, roxa, e a ordem recomeça. Qual é a cor da 87ª conta?
+
+[warm, clear voice] Na figura: As 12 primeiras contas do colar, numeradas: vermelha, laranja, amarela, verde, azul, roxa, e de novo a mesma ordem. Depois, reticências e a 87ª conta com um ponto de interrogação.
+
+[warm, clear voice, reading options slowly] A, verde. B, roxa. C, vermelha. D, laranja. E, amarela.
+
+[warm, playful voice] No número 3■52, o ■ é um algarismo. O número é divisível por 3, mas não é divisível por 9. Que valores o ■ pode ter?
+
+[warm, clear voice] Na figura: O número 3■52, com o ■ numa casa tracejada. Ao lado: divisível por 3, sim; divisível por 9, não.
+
+[warm, clear voice, reading options slowly] A, 2 e 5. B, 2, 5 e 8. C, 0, 3, 6 e 9. D, 8. E, 5 e 8.
+
+[warm, playful voice] Dois sinais acenderam juntos agora. Um acende a cada 6 minutos, e o outro, a cada 8 minutos. Daqui a quantos minutos eles acendem juntos de novo?
+
+[warm, clear voice] Na figura: Uma linha do tempo de 0 a 30 minutos para cada sinal. O sinal azul está marcado em 0, 6 e 12; o vermelho, em 0 e 8. Depois, reticências.
+
+[warm, clear voice, reading options slowly] A, 48. B, 14. C, 12. D, 24. E, 2.
+
+[warm, playful voice] Uma gaveta tem 6 meias azuis, 8 pretas e 10 brancas. No escuro, quantas meias é preciso tirar para garantir pelo menos 2 brancas e 1 preta?
+
+[warm, clear voice] Na figura: Uma gaveta com 6 meias azuis, 8 meias pretas e 10 meias brancas. Embaixo: quero pelo menos 2 brancas e 1 preta.
+
+[warm, clear voice, reading options slowly] A, 16. B, 3. C, 9. D, 17. E, 24.
+
+[warm, playful voice] Ana, Beto, Caio e Duda fazem, cada um, um esporte diferente: natação, judô, vôlei ou xadrez. Use as pistas do quadro. Quem faz judô?
+
+[warm, clear voice] Na figura: Uma tabela vazia com Ana, Beto, Caio e Duda nas linhas e natação, judô, vôlei e xadrez nas colunas. Pistas: 1. Ana não faz judô nem joga xadrez. 2. Beto não faz judô. 3. Caio faz um esporte na piscina.
+
+[warm, clear voice, reading options slowly] A, Ana. B, Beto. C, Não dá para saber. D, Caio. E, Duda.
+
+[warm, playful voice] Rui faz quadrados em fila com palitos: 1 quadrado usa 4 palitos, 2 quadrados usam 7, e 3 usam 10. Quantos palitos são necessários para 25 quadrados em fila?
+
+[warm, clear voice] Na figura: Três filas de quadrados de palitos: 1 quadrado com 4 palitos, 2 quadrados com 7 palitos e 3 quadrados com 10 palitos. Ao lado: 25 quadrados, ?.
+
+[warm, clear voice, reading options slowly] A, 100. B, 76. C, 75. D, 79. E, 50.
+
+[warm, playful voice] Uma cantina vende 60 lanches por dia, a 8 reais cada. A cada 1 real a mais no preço, vende 5 lanches a menos. Qual é a maior arrecadação possível?
+
+[warm, clear voice] Na figura: Uma tabela com o preço do lanche, os lanches vendidos e a arrecadação. A 8 reais, 60 lanches; a 9 reais, 55 lanches. As outras casas estão vazias.
+
+[warm, clear voice, reading options slowly] A, 480 reais. B, 600 reais. C, 500 reais. D, 450 reais. E, 495 reais.
+
+[warm, playful voice] A planificação é dobrada e forma um cubo. Que figura fica na face oposta à da estrela?
+
+[warm, clear voice] Na figura: Seis quadrados em escada. Fileira de cima: estrela e, à direita, lua. Do meio: sol, embaixo da lua, e nuvem à direita. De baixo: coração, embaixo da nuvem, e bola à direita.
+
+[warm, clear voice, reading options slowly] A, nuvem. B, lua. C, sol. D, coração. E, bola.
+
+[warm, playful voice] A senha do cadeado tem 3 algarismos e segue as três pistas do cartão. Qual é a senha?
+
+[warm, clear voice] Na figura: Um cadeado com três casas vazias. Pistas: 1. A senha é um número par. 2. O algarismo das centenas é o dobro do das unidades. 3. O das dezenas é a soma dos outros dois.
+
+[warm, clear voice, reading options slowly] A, 264. B, 639. C, 462. D, 482. E, 426.
+
+[warm, playful voice] Num pentágono, quatro ângulos medem 100°, 120°, 95° e 115°. Quanto mede o quinto ângulo?
+
+[warm, clear voice] Na figura: Um pentágono com quatro ângulos marcados: 100°, 120°, 95° e 115°. O quinto ângulo tem um ponto de interrogação.
+
+[warm, clear voice, reading options slowly] A, 110°. B, 290°. C, 430°. D, 108°. E, 470°.
+
+[warm, playful voice] Um cubo 3 × 3 × 3, feito de 27 cubinhos, foi pintado por fora, menos a base, que estava no chão. Quantos cubinhos ficaram com exatamente uma face pintada?
+
+[warm, clear voice] Na figura: Um cubo de 3 por 3 por 3 cubinhos apoiado no chão. A face de cima e as quatro laterais estão pintadas; a base, encostada no chão, ficou sem tinta.
+
+[warm, clear voice, reading options slowly] A, 6. B, 5. C, 12. D, 9. E, 8.
+
+[warm, playful voice] O tabuleiro 6 × 6, pintado como o de xadrez, perdeu 4 casas pretas. Cada dominó cobre duas casas vizinhas. No máximo, quantos dominós cabem nele, sem sobrepor?
+
+[warm, clear voice] Na figura: Um tabuleiro de 6 por 6 casas pretas e brancas. Foram tiradas 4 casas pretas, todas na diagonal que liga dois cantos: os dois cantos e as duas casas do centro. Ao lado, um dominó de duas casas.
+
+[warm, clear voice, reading options slowly] A, 16. B, 14. C, 18. D, 32. E, 9.
+
+[warm, playful voice] Uma sequência repete sempre o bloco 3, 1, 4, 1, 5: 3, 1, 4, 1, 5, 3, 1, 4, … Qual é a soma dos 102 primeiros números?
+
+[warm, clear voice] Na figura: Os números 3, 1, 4, 1, 5 em caixas, repetidos duas vezes, com o primeiro bloco destacado. Depois, reticências e a pergunta: soma dos 102 primeiros.
+
+[warm, clear voice, reading options slowly] A, 280. B, 1 428. C, 288. D, 294. E, 284.

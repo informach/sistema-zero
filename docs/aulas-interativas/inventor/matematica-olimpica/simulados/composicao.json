@@ -24,5 +24,31 @@
         "key": "exam.mo.obmep-1-fase-2"
       }
     ]
+  },
+  {
+    "id": "avaliacao-canguru-e",
+    "faixa": "inventor",
+    "versaoDoConteudo": 2,
+    "arquivos": ["canguru-e.v2.json"],
+    "substitui": ["canguru-e.json"],
+    "atividades": [
+      {
+        "namespace": "sistemazero.matematica.olimpica",
+        "key": "exam.mo.canguru-e"
+      }
+    ]
+  },
+  {
+    "id": "avaliacao-canguru-b-inventor",
+    "faixa": "inventor",
+    "versaoDoConteudo": 2,
+    "arquivos": ["adaptado-canguru-b.v2.json"],
+    "substitui": ["adaptado-canguru-b.json"],
+    "atividades": [
+      {
+        "namespace": "sistemazero.matematica.olimpica",
+        "key": "exam.mo.canguru-b.inventor"
+      }
+    ]
   }
 ]
