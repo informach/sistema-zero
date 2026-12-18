@@ -448,7 +448,8 @@ export const cenaView3DSource = `
     var dark = !P.light;
     P.order.forEach(function (name) {
       var a = P.actors[name], it = item(a);
-      var dragging = P.drag && P.drag.quem === name;
+      // Sem arrasto, null não esconde o grupo: o Three.js exige visible === false.
+      var dragging = !!P.drag && P.drag.quem === name;
       var pos;
       if (dragging) {
         var f = floorPoint(P.drag);

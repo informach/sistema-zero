@@ -124,3 +124,11 @@ Na seleção local do Pinta, os 322 testes de seleção de formas e editores por
 - No Molda, a ajuda manteve o cone selecionado. Virei, girei, desfiz as duas mudanças e concluí. Reabri o projeto da vila na Cena Viva 3D e conferi a bola vermelha e a segunda pose.
 - No jogo da estrela, medi os nós conectados à saída Web Audio com a mesma sequência de som e nota. Palma, sino, bicho e Dó tiveram sinal. A narração das dicas é separada. A rota de voz respondeu sem arquivos e o registro do provedor mostrou VOICE_PROVIDER_401. O Chromium de teste não tinha vozes locais.
 - Ao reabrir A estrela que cantava, vi o fundo do Pensa no palco, mas ele faltava na fileira de cenários. Pelo + trouxe diretamente do Pinta o fundo atualizado com duas montanhas. O jogo rodou com os três comandos. A correção posterior marca Onde? como fundo na criação e reconhece o identificador reservado pela ponte anterior. Um personagem importado só com o mesmo nome continua sendo personagem. O painel curto aproveita o espaço disponível para os dois fundos e o +.
+
+### Ao tocar e Sumir nos dois palcos
+
+Em `382b3abe`, confirmei a recuperação do fundo anterior do Pensa na fileira de cenários. Pude escolhê-lo, tirá-lo e desfazer. O fundo mais recente do Pinta e o programa de três passos permaneceram salvos ao recarregar.
+
+Nessa mesma versão, dupliquei uma criação do Molda, trouxe a cópia como novo personagem da mesa 3D e montei Ao tocar e Sumir. Com a bandeira verde, toquei na segunda vila. O motor registrou que a peça estava invisível, mas ela continuou na tela. A expressão de visibilidade recebia um valor nulo quando não havia arrasto. O Three.js exclui o grupo do desenho apenas com o booleano falso. O teste da árvore visível reproduziu a falha e passou com a correção. Com o jogo parado, um toque sem arrastar também levantava a peça. A correção espera um movimento de seis pixels para começar o arrasto, preserva a posição ao cancelar e chama a atenção para a bandeira quando o jogo está parado e a criança toca na peça.
+
+No palco 2D, montei Ao tocar e Sumir. O Zappy sumiu, o toque no espaço vazio não o trouxe de volta e a bandeira o restaurou na mesma casa. O teste de navegador verifica a pintura de um desenho no canvas antes, durante e depois de Sumir, Esperar e Aparecer. A estrela só é contada uma vez mesmo tocando de novo no lugar vazio.

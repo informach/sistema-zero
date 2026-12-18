@@ -229,6 +229,7 @@ export const cenaStageShellSource = `
     if (!P) build();
     if (P.pausedAt !== null && typeof G.resumeGame === 'function') G.resumeGame();
     P.pausedAt = null;
+    P.press = P.drag = null;
     P.info = info;
     P.scene = info.scene;
     P.light = info.light !== false;
@@ -262,7 +263,7 @@ export const cenaStageShellSource = `
     root.setAttribute('data-sz-cena-viva', VIEW.kind);
     var bar = el('div', 'display:flex;align-items:center;justify-content:space-between;height:' + BAR + 'px;box-sizing:border-box;padding:0 20px;gap:12px;flex:none', root);
     var buttons = el('div', 'display:flex;gap:14px;align-items:center', bar);
-    bigButton(buttons, 'Rodar', '#1fa35b', FLAG_SVG, function () {
+    P.playButton = bigButton(buttons, 'Rodar', '#1fa35b', FLAG_SVG, function () {
       P.parado = false;
       report({ acao: 'rodar' });
       CV.restart();
@@ -458,18 +459,35 @@ export const cenaStageShellSource = `
     var name = viewActorAt(e), a = name ? P.actors[name] : null;
     if (!a) return;
     if (!P.parado) { CV.tocar(a.quem); return; }
-    P.drag = { quem: a.quem, id: e.pointerId, clientX: e.clientX, clientY: e.clientY };
+    // Parado, só levante a peça depois que o dedo começar a arrastá-la.
+    if (P.press || P.drag) return;
+    P.press = { quem: a.quem, id: e.pointerId, clientX: e.clientX, clientY: e.clientY };
     try { P.surface.setPointerCapture(e.pointerId); } catch (err) { /* sem captura */ }
   }
   function onPointerMove(e) {
-    if (!P || !P.drag || e.pointerId !== P.drag.id) return;
+    if (!P || !P.parado) return;
+    if (P.press && P.press.id === e.pointerId) {
+      var dx = e.clientX - P.press.clientX, dy = e.clientY - P.press.clientY;
+      if (dx * dx + dy * dy < 36) return;
+      P.drag = P.press;
+      P.press = null;
+    }
+    if (!P.drag || e.pointerId !== P.drag.id) return;
     P.drag.clientX = e.clientX;
     P.drag.clientY = e.clientY;
   }
   function onPointerUp(e) {
-    if (!P || !P.drag || e.pointerId !== P.drag.id) return;
+    if (!P) return;
+    if (P.press && P.press.id === e.pointerId) {
+      P.press = null;
+      if (P.parado && e.type === 'pointerup' && P.guia)
+        animate(P.playButton, [{ transform: 'scale(1)' }, { transform: 'scale(1.16)' }, { transform: 'scale(1)' }], 450);
+      return;
+    }
+    if (!P.drag || e.pointerId !== P.drag.id) return;
     var drag = P.drag, a = P.actors[drag.quem];
     P.drag = null;
+    if (e.type === 'pointercancel' || !P.parado) return;
     var cell = viewCellAt(drag);
     if (!a || !cell) return;
     var col = Math.max(0, Math.min(COLS - 1, cell.col));

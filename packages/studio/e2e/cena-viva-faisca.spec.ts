@@ -90,6 +90,44 @@ for (const comando of ['som("palma")', 'som("sino")', 'som("bicho")', 'nota("do"
   })
 }
 
+test('Ao tocar em 2D esconde a imagem, ignora o lugar vazio e faz reaparecer na mesma casa', async ({
+  page,
+}) => {
+  await page.addScriptTag({
+    content: `
+      ${CENA_VIVA_FAISCA_HINT}
+      const tile = document.createElement('canvas')
+      const paint = tile.getContext('2d')
+      paint.fillStyle = '#ff00ff'
+      paint.fillRect(0,0,tile.width,tile.height)
+      window.__SZGAME_ASSETS = { flor: tile.toDataURL() };
+      ${runtimeFaisca()}
+      SZCenaViva.cena({
+        palco:"2d", inicio:"pronta:praia",
+        elenco:[{quem:"flor",coluna:1,linha:2}],
+        roteiros:[{quando:"tocar",quem:"flor",com:[],fazer:function(eu){
+          eu.mostrar("sumir"); eu.estrela(); eu.esperar(3); eu.mostrar("aparecer")
+        }}]
+      });`,
+  })
+  const canvas = page.locator('canvas#tela')
+  const hasFlower = () =>
+    canvas.evaluate((node: HTMLCanvasElement) => {
+      const pixel = node.getContext('2d')?.getImageData(295, 375, 1, 1).data
+      return pixel?.[0] === 255 && pixel[1] === 0 && pixel[2] === 255
+    })
+  await expect.poll(hasFlower).toBe(true)
+  const bounds = await canvas.boundingBox()
+  if (!bounds) throw new Error('O palco 2D não abriu')
+  const click = () =>
+    canvas.click({ position: { x: bounds.width / 4, y: (bounds.height * 5) / 8 } })
+  await click()
+  await expect.poll(hasFlower).toBe(false)
+  await click()
+  await expect.poll(hasFlower).toBe(true)
+  expect(await page.evaluate('SZCenaViva.estado().estrelas')).toBe(1)
+})
+
 test('as duas poses de um desenho único aparecem em sequência e a primeira volta sem inclinação', async ({
   page,
 }) => {

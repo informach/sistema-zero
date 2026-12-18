@@ -133,6 +133,33 @@ function pointer(type: string, at: { clientX: number; clientY: number }, target:
 }
 
 describe('mesa 3D da Cena Viva', () => {
+  test('Ao tocar → Sumir tira o grupo do desenho 3D até Aparecer, sem deslocá-lo', async () => {
+    boot(
+      SOURCE.replace('quando: "comecar"', 'quando: "tocar"').replace(
+        'eu.andar("direita", 2)',
+        'eu.mostrar("sumir"); eu.esperar(1); eu.mostrar("aparecer")',
+      ),
+    )
+    await wait(150)
+    const scene = drawn?.scene as REAL_THREE.Scene
+    const gato = scene.children.find((o) => o.userData.szActor === 'pronta:gato')!
+    const pos = gato.position.clone()
+    const visible = () => visibleIn(scene, (o) => o === gato).length
+    expect(visible()).toBe(1)
+    const canvas = document.querySelector('#tela') as HTMLCanvasElement
+    pointer('pointerdown', screenOf(1, 2), canvas)
+    pointer('pointerup', screenOf(1, 2), window)
+    await wait(250)
+    // Three.js só exclui do desenho objetos com visible === false.
+    expect(visible()).toBe(0)
+    expect(gato.visible).toBe(false)
+    expect(visibleIn(scene, (o) => o.userData.szActor === 'pronta:peixe').length).toBeGreaterThan(0)
+    expect(gato.position.equals(pos)).toBe(true)
+    await wait(1350)
+    expect(visible()).toBe(1)
+    expect(gato.position.equals(pos)).toBe(true)
+  })
+
   test('Virar espelha só a textura do gato e Voltar ao começo restaura a figura', async () => {
     class LoadedImage {
       naturalWidth = 256
@@ -219,7 +246,16 @@ describe('mesa 3D da Cena Viva', () => {
     expect(target()).toBeUndefined()
     expect(visibleIn(scene, flat('CircleGeometry')).length).toBe(0)
 
-    pointer('pointerdown', screenOf(1, 2), canvas)
+    const origin = screenOf(1, 2)
+    const gato = scene.children.find((o) => o.userData.szActor === 'pronta:gato')!
+    pointer('pointerdown', origin, canvas)
+    pointer('pointermove', { ...origin, clientX: origin.clientX + 2 }, window)
+    await wait(80)
+    expect(gato.position.y).toBe(0)
+    expect(gato.scale.x).toBe(1)
+    expect(target()).toBeUndefined()
+    pointer('pointerup', origin, window)
+    pointer('pointerdown', origin, canvas)
     pointer('pointermove', screenOf(3, 1), window)
     await wait(80)
     const spot = target()
