@@ -9,7 +9,7 @@ import {
 import { type CSSProperties, useState } from 'react'
 import { cn } from '../../../lib/cn'
 import { BotaoCanvas, Lupa, MALHA, palavra, TINTA, useTreme, VERDE } from './av-b-pecas'
-import { type FaiscaAvGameProps, PlacaDoZappy, placaAberta } from './faisca-av-kit'
+import { type FaiscaAvGameProps, PEDIR_VEREDITO, PlacaDoZappy, placaAberta } from './faisca-av-kit'
 
 /**
  * 07 · Dá ou não dá? (protótipo V07): cobrir a figura com dominós tocando em duas casas vizinhas
@@ -95,7 +95,7 @@ export function DominosAv({
   function tocar(cell: Cell) {
     if (disabled || still) return
     if (placa) {
-      onSay('Primeiro responda ao Zappy: está certo?')
+      onSay(PEDIR_VEREDITO)
       return
     }
     const i = dono(cell)
@@ -187,7 +187,7 @@ export function DominosAv({
   function naoDa() {
     if (disabled) return
     if (placa) {
-      onSay('Primeiro responda ao Zappy: está certo?')
+      onSay(PEDIR_VEREDITO)
       return
     }
     if (faiscaFigureTileable(cells)) {
