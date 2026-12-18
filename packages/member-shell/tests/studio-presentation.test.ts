@@ -115,3 +115,13 @@ describe('Estúdio L0: oferta, direitos e projetos são camadas separadas', () =
     expect(studioPresentationForTier(tier)?.offeredIds).toEqual([])
   })
 })
+
+test('Realizador abre o catálogo conquistado sem liberar uma extensão ausente', () => {
+  const extensions = ['game-2d', 'game-3d', 'game-2d-advanced']
+  const tier = tierFor('realizador', extensions)
+  const result = studioPresentationForTier(tier)
+  expect(result?.detail).toBe('expanded')
+  expect(result?.visibleIds).toContain('game-2d-advanced')
+  expect(result?.visibleIds).not.toContain('game-3d-advanced')
+  expect(result?.visibleIds.every((id) => tier.allowedExtensions?.includes(id))).toBe(true)
+})

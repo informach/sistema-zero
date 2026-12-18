@@ -149,12 +149,17 @@ export function creatorBandArquitetoMais(band: AgeBand | null | undefined): bool
 
 export { type CreatorBandVisual, creatorBandVisual } from './band-visual'
 
+/** Realizador usa as oficinas completas. O Pensa mantém seu quadro próprio. */
+export function creatorDefaultDetail(tool: PedagogicalCreatorTool, band: AgeBand | null) {
+  return band === 'realizador' && tool !== 'pensa' ? 'expanded' : 'initial'
+}
+
 /** Pure projection. The host supplies the effective band and confirmed access preferences. */
 export function creatorPedagogicalPresentation(
   tool: PedagogicalCreatorTool,
   band: AgeBand | null,
   supports: CreatorPresentationSupports = {},
-  detail: 'initial' | 'expanded' = 'initial',
+  detail: 'initial' | 'expanded' = creatorDefaultDetail(tool, band),
 ): CreatorPedagogicalPresentation {
   const early = band === null || band === 'faisca' || band === 'explorador'
   const actions = ACTIONS[tool]

@@ -158,6 +158,15 @@ test('a mesma cena reabre nas sete faixas e chega intacta à oficina comum', asy
               ? '.mld-fx'
               : `.mld-fx--${band}`
         expect(view.container.querySelector(selector)).not.toBeNull()
+        if (band === 'realizador' || band === 'visionario') {
+          const details = screen.getByText('Seleção e organização').closest('details')
+          expect(details?.open).toBe(band === 'realizador')
+          if (band === 'realizador') {
+            expect(screen.getAllByRole('button', { name: 'Cortar' })).toHaveLength(1)
+            fireEvent.click(screen.getByText('Seleção e organização'))
+            expect(details?.open).toBe(false)
+          }
+        }
       } finally {
         view.unmount()
       }

@@ -41,6 +41,19 @@ describe('apresentação pedagógica das quatro ferramentas', () => {
     expect(after.supports.reducedMotion).toBe(true)
     expect(Object.isFrozen(after.supports)).toBe(true)
   })
+  test('Realizador começa com as oficinas completas e conserva o Pensa redesenhado', () => {
+    for (const tool of PEDAGOGICAL_CREATOR_TOOLS) {
+      expect(creatorPedagogicalPresentation(tool, 'realizador').detail).toBe(
+        tool === 'pensa' ? 'initial' : 'expanded',
+      )
+      expect(creatorPedagogicalPresentation(tool, 'realizador', {}, 'initial').detail).toBe(
+        'initial',
+      )
+      for (const band of AGE_BANDS.filter((entry) => entry !== 'realizador')) {
+        expect(creatorPedagogicalPresentation(tool, band).detail).toBe('initial')
+      }
+    }
+  })
   for (const tool of PEDAGOGICAL_CREATOR_TOOLS) {
     for (const band of AGE_BANDS) {
       test(`${tool}/${band}: contrato válido, isolado e sem tokens visuais`, () => {
