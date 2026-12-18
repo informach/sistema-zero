@@ -1,6 +1,12 @@
 'use client'
 
-import { areaContas, areaMedidas } from '@sistemazero/core/activity-games/explorador/k2'
+import {
+  areaBorda,
+  areaContas,
+  areaContorno,
+  areaFalaTirou,
+  areaMedidas,
+} from '@sistemazero/core/activity-games/explorador/k2'
 import { cn } from '../../../../lib/cn'
 import {
   K2_APAGADO,
@@ -23,6 +29,10 @@ import { useX3Arrasto } from './x3-comum'
  * momento 2), depois de tirar. Tirar o pedaço: arrastar para fora, tocar nele ou tocar na bandeja
  * “fora”; fica o buraco tracejado. O porquê acende no material: o número de cada linha (`linhas`),
  * o buraco que treme (`buraco`), a borda vermelha (`contorno`).
+ *
+ * No Inventor (`contorno: true`, aula 12): a borda da figura pintada e o contador “contorno: 24”
+ * embaixo da malha. Tirar o pedaço redesenha a borda em volta do buraco (ela pisca) e o contador
+ * mostra o contorno de agora (num canto, o mesmo); no erro do contorno, os dois ficam vermelhos.
  */
 
 /** O canto da malha (coordenadas do quadro) e a bandeja “fora”. */
@@ -83,9 +93,11 @@ export function AreaGame({
     }
     onPlay({ ...play, tirou: true })
     onSay(
-      comTotal
-        ? `O pedaço saiu: ficou o buraco. Agora ${medidas.total} − ${medidas.pedaco}: quantos sobram?`
-        : 'O pedaço saiu. Quantos quadradinhos sobram?',
+      config.contorno
+        ? areaFalaTirou(config)
+        : comTotal
+          ? `O pedaço saiu: ficou o buraco. Agora ${medidas.total} − ${medidas.pedaco}: quantos sobram?`
+          : 'O pedaço saiu. Quantos quadradinhos sobram?',
     )
   }
   function tocaFora() {
@@ -190,18 +202,87 @@ export function AreaGame({
           {linhas}
         </text>
       </svg>
-      <span
-        aria-hidden="true"
-        className={cn(contorno && 'fg-wrong')}
-        style={{
-          ...em(OX - 3, OY - 3, w + 6, h + 6),
-          boxSizing: 'border-box',
-          border: `6px solid ${contorno ? COR.vermelho : tema.main}`,
-          borderRadius: 4,
-          pointerEvents: 'none',
-          zIndex: 7,
-        }}
-      />
+      {config.contorno ? (
+        <>
+          <svg
+            aria-hidden="true"
+            width="1152"
+            height="552"
+            viewBox="0 0 1152 552"
+            className={cn(contorno && 'fg-wrong')}
+            style={{
+              position: 'absolute',
+              inset: 0,
+              pointerEvents: 'none',
+              zIndex: 9,
+              animation: tirou && !contorno ? 'k2-brilha .6s ease-in-out 3' : undefined,
+            }}
+          >
+            <path
+              d={areaBorda(config, tirou)
+                .map(
+                  ([x1, y1, x2, y2]) =>
+                    `M${OX + x1 * C} ${OY + y1 * C}L${OX + x2 * C} ${OY + y2 * C}`,
+                )
+                .join('')}
+              fill="none"
+              stroke={contorno ? COR.vermelho : tema.main}
+              strokeWidth="6"
+              strokeLinecap="square"
+            />
+          </svg>
+          <div
+            role="status"
+            aria-label={`Contorno: ${areaContorno(config, tirou)}`}
+            className={cn('flex items-center', contorno && 'fg-wrong')}
+            style={{
+              ...em(OX, 472, undefined, 60),
+              boxSizing: 'border-box',
+              padding: '0 20px 0 14px',
+              gap: 12,
+              borderRadius: 20,
+              background: '#ffffff',
+              boxShadow: `0 0 0 3px ${contorno ? COR.vermelho : tema.main}`,
+              zIndex: 6,
+            }}
+          >
+            <svg width="40" height="30" viewBox="0 0 40 30" aria-hidden="true">
+              <path
+                d="M3 3H37V27H3Z"
+                fill={tema.light}
+                stroke={tema.main}
+                strokeWidth="4"
+                strokeLinejoin="round"
+              />
+            </svg>
+            <span style={{ fontWeight: 900, fontSize: 20, color: tema.deep }}>contorno:</span>
+            <span
+              style={{
+                fontFamily: "var(--font-baloo, 'Baloo 2'), sans-serif",
+                fontWeight: 800,
+                fontSize: 36,
+                lineHeight: 1,
+                color: tema.main,
+              }}
+            >
+              {areaContorno(config, tirou)}
+            </span>
+          </div>
+        </>
+      ) : (
+        <span
+          aria-hidden="true"
+          className={cn(contorno && 'fg-wrong')}
+          style={{
+            ...em(OX - 3, OY - 3, w + 6, h + 6),
+            boxSizing: 'border-box',
+            border: `6px solid ${contorno ? COR.vermelho : tema.main}`,
+            borderRadius: 4,
+            pointerEvents: 'none',
+            zIndex: 7,
+          }}
+        />
+      )}
       {tirou ? (
         <span
           aria-hidden="true"

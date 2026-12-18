@@ -159,12 +159,13 @@ const resumoRegistro = (registro: readonly (number | null)[]) =>
  * “a do meio: ☐”. Momento 2: troca livre, sem conferir cada barra; o teclado já vem aberto para a
  * mediana (digitar o número do meio da fila fora de ordem dá a fala `desordem`).
  *
- * Ponto de extensão do Inventor (“uma medida muda”, ainda não feito): um campo opcional da config,
- * desligado por padrão, que troca uma medida depois da mediana achada. Tudo o que confere lê os
- * valores por `aulaConMedianaValores` e os passos por `aulaConMedianaPassos`: o campo novo entra
- * nessas duas (um passo a mais no fim, com a sua lacuna) sem mexer no resto.
+ * Uma medida que muda, do Inventor (I20): com `muda` (desligado por padrão, o Construtor não o
+ * usa), as barras já começam em ordem e ficam paradas; o primeiro passo é tocar em “O 13 virou
+ * 31” (a jogada leva `mudou`), e a barra cresce sem sair do lugar. Depois, “a mediana: ☐” e,
+ * com a lacuna `media`, “(6 + 8 + 31) ÷ 3 = ☐☐” (a média dos valores de agora). Os valores vêm
+ * de `aulaConMedianaValores` (com a jogada, já trocados) e os passos de `aulaConMedianaPassos`.
  */
-const lacunaMediana = z.enum(['ordem', 'mediana'])
+const lacunaMediana = z.enum(['ordem', 'mediana', 'media'])
 const medianaConfig = z
   .strictObject({
     mechanic: z.literal('aula_con_mediana'),
@@ -177,15 +178,26 @@ const medianaConfig = z
       .readonly(),
     /**
      * As lacunas do registro, na ordem em que o teclado as abre: `ordem` = “em ordem: 2, ☐, 9” (a do
-     * meio da fila, com as pontas escritas); `mediana` = “a do meio: ☐” (a resposta). Cada uma tem
-     * até 2 algarismos.
+     * meio da fila, com as pontas escritas); `mediana` = “a do meio: ☐” (a resposta); `media` (só
+     * com `muda`, depois da mediana) = “(6 + 8 + 31) ÷ 3 = ☐☐”. Cada uma tem até 2 algarismos.
      */
     lacunas: z
       .array(lacunaMediana)
       .min(1)
-      .max(2)
-      .refine((itens) => new Set(itens).size === itens.length && itens.at(-1) === 'mediana')
+      .max(3)
+      .refine(
+        (itens) =>
+          new Set(itens).size === itens.length &&
+          (itens.includes('media')
+            ? itens.at(-1) === 'media' && itens.at(-2) === 'mediana'
+            : itens.at(-1) === 'mediana'),
+      )
       .readonly(),
+    /** Inventor: a medida da barra `barra` vira `para` (desligado por padrão). */
+    muda: z
+      .strictObject({ barra: xint(0, 2), para: xint(1, 40) })
+      .readonly()
+      .optional(),
     ...KIT_CONFIG,
     card: card.optional(),
   })
@@ -208,6 +220,8 @@ const medianaPlay = z
       .readonly()
       .nullable(),
     registro: kregistro,
+    /** Inventor (`muda`): tocou em “O 13 virou 31”. */
+    mudou: z.boolean().optional(),
     ...KIT_JOGADA,
   })
   .readonly()
@@ -233,8 +247,21 @@ type MedianaPlay = z.infer<typeof medianaPlay>
 
 /** Os algarismos de cada lacuna da mediana (o teclado; o protótipo abre com 2). */
 export const AULA_CON_MEDIANA_ALGARISMOS = 2
-/** As medidas que valem agora (o ponto de extensão “uma medida muda”). */
-export const aulaConMedianaValores = (config: MedianaConfig): readonly number[] => config.medidas
+/** As medidas depois da mudança (`muda`): a barra trocada com o seu valor novo. */
+export function aulaConMedianaFinais(config: MedianaConfig): readonly number[] {
+  const muda = config.muda
+  return muda
+    ? config.medidas.map((valor, barra) => (barra === muda.barra ? muda.para : valor))
+    : config.medidas
+}
+/** As medidas que valem agora: as do começo, ou, com `muda` e a jogada `mudou`, as trocadas. */
+export const aulaConMedianaValores = (
+  config: MedianaConfig,
+  play?: Readonly<{ mudou?: boolean }>,
+): readonly number[] => (play?.mudou ? aulaConMedianaFinais(config) : config.medidas)
+/** A média das medidas depois da mudança (a lacuna `media`). */
+export const aulaConMedianaMedia = (config: MedianaConfig) =>
+  aulaConMedianaFinais(config).reduce((soma, valor) => soma + valor, 0) / 3
 /** O lugar certo da barra (0 = menor): quantas medidas são menores que a dela. */
 export function aulaConMedianaRank(config: MedianaConfig, barra: number): number {
   const valores = aulaConMedianaValores(config)
@@ -245,17 +272,25 @@ export function aulaConMedianaRank(config: MedianaConfig, barra: number): number
 export function aulaConMedianaEmOrdem(config: MedianaConfig, lugar: readonly number[]): boolean {
   return lugar.every((barra, k) => aulaConMedianaRank(config, barra) === k)
 }
-/** A mediana: a medida do meio, em ordem. */
+/** A mediana: a medida do meio, em ordem (com `muda`, depois da mudança). */
 export function aulaConMedianaMediana(config: MedianaConfig): number {
-  const ordem = [...aulaConMedianaValores(config)].sort((a, b) => a - b)
+  const ordem = [...aulaConMedianaFinais(config)].sort((a, b) => a - b)
   return ordem[Math.floor(ordem.length / 2)] ?? 0
 }
 /** Momento 1 confere cada barra; o 2 troca livre. */
 export const aulaConMedianaConfereCada = (config: MedianaConfig) => config.momento === 1
-/** Os passos: pôr em ordem e cada lacuna do registro. */
-export function aulaConMedianaPassos(config: MedianaConfig, play: MedianaPlay): K3Passo[] {
+/**
+ * Os passos: pôr em ordem (com `muda`, mudar a medida: as barras já estão em ordem) e cada lacuna
+ * do registro.
+ */
+export function aulaConMedianaPassos(
+  config: MedianaConfig,
+  play: Pick<MedianaPlay, 'lugar' | 'mudou'>,
+): K3Passo[] {
   return [
-    { tipo: 'acao', feito: aulaConMedianaEmOrdem(config, play.lugar) },
+    config.muda
+      ? { tipo: 'acao', feito: play.mudou === true }
+      : { tipo: 'acao', feito: aulaConMedianaEmOrdem(config, play.lugar) },
     ...config.lacunas.map((_, indice) => ({ tipo: 'lacuna' as const, indice })),
   ]
 }
@@ -265,7 +300,7 @@ function medianaJogo(
   solution: z.infer<typeof medianaSolution>,
   play: MedianaPlay,
 ): FaiscaGameEvaluation {
-  const valores = aulaConMedianaValores(config)
+  const valores = aulaConMedianaValores(config, play)
   const fila = play.lugar.map((barra) => valores[barra])
   const resumo = `Fila ${fila.join(', ')}; ${resumoRegistro(play.registro)}.`
   if (play.recusada) {
@@ -315,6 +350,22 @@ const mediana = defineExplorador(
     configIssue(config) {
       const cartao = semCartao(config)
       if (cartao) return cartao
+      if (config.muda) {
+        const finais = aulaConMedianaFinais(config)
+        if (finais[config.muda.barra] === config.medidas[config.muda.barra])
+          return [['muda'], 'A medida muda de valor.']
+        if (
+          !aulaConMedianaEmOrdem(config, [0, 1, 2]) ||
+          finais.some((v, i) => i > 0 && v <= (finais[i - 1] ?? 0))
+        )
+          return [['muda'], 'Com a medida que muda, as barras ficam em ordem, antes e depois.']
+        if (config.lacunas.includes('ordem'))
+          return [['lacunas'], 'Com a medida que muda, a fila já está em ordem.']
+        if (config.lacunas.includes('media') && !Number.isInteger(aulaConMedianaMedia(config)))
+          return [['lacunas'], 'A média precisa dar um número inteiro.']
+        return null
+      }
+      if (config.lacunas.includes('media')) return [['lacunas'], 'A média é da medida que muda.']
       if (aulaConMedianaEmOrdem(config, [0, 1, 2]))
         return [['medidas'], 'As barras começam fora de ordem.']
       return null
@@ -325,7 +376,7 @@ const mediana = defineExplorador(
       const certa = aulaConMedianaMediana(config)
       const certos = certosIssue(
         solution.registro,
-        config.lacunas.map(() => certa),
+        config.lacunas.map((tipo) => (tipo === 'media' ? aulaConMedianaMedia(config) : certa)),
       )
       if (certos) return certos
       const falas = falasIssue(solution.falas, config.lacunas.length + 1)
@@ -341,6 +392,7 @@ const mediana = defineExplorador(
       lugar: [0, 1, 2],
       recusada: null,
       registro: config.lacunas.map(() => null),
+      ...(config.muda ? { mudou: false } : {}),
       ...kitJogadaInicial(config),
     }),
     playIssue(config, play) {
@@ -352,6 +404,9 @@ const mediana = defineExplorador(
         AULA_CON_MEDIANA_ALGARISMOS,
       )
       if (registro) return registro
+      if (!config.muda && play.mudou != null) return 'Aqui nenhuma medida muda.'
+      if (config.muda && play.lugar.some((barra, k) => barra !== k))
+        return 'Com a medida que muda, as barras ficam paradas.'
       const emOrdem = aulaConMedianaEmOrdem(config, play.lugar)
       if (play.recusada) {
         if (!aulaConMedianaConfereCada(config)) return 'Aqui a troca é livre.'
@@ -360,20 +415,22 @@ const mediana = defineExplorador(
         if (aulaConMedianaRank(config, play.recusada.barra) === play.recusada.lugar)
           return 'Esse é o lugar certo dela: não é recusa.'
       }
-      if (aulaConMedianaConfereCada(config))
+      if (aulaConMedianaConfereCada(config) || config.muda)
         return k3OrdemIssue(aulaConMedianaPassos(config, play), play.registro)
       return null
     },
     answered: (_config, play) =>
+      play.mudou === true ||
       play.recusada !== null ||
       play.registro.some((valor) => valor !== null) ||
       play.lugar.some((barra, k) => barra !== k),
     evaluate: (config, solution, play) =>
       kAvalia(config, solution, play, medianaJogo(config, solution, play)),
     hasCheckButton: () => false,
-    // A barra recusada, a fila que fica em ordem e o número digitado decidem.
+    // A barra recusada, a fila que fica em ordem, a medida que muda e o número digitado decidem.
     decides(config, before, after) {
       if (kEscolheuPorque(before, after) || kDigitou(before.registro, after.registro)) return true
+      if (after.mudou && !before.mudou) return true
       if (after.recusada && !before.recusada) return true
       return (
         aulaConMedianaEmOrdem(config, after.lugar) && !aulaConMedianaEmOrdem(config, before.lugar)
@@ -395,10 +452,12 @@ const mediana = defineExplorador(
  * de cada um (`aulaConPistasPorque`, que a tela também usa). Com um contraexemplo (outra forma,
  * com a pintura da regra) aparece “Precisa ser triângulo?” Sim / Não.
  *
- * Ponto de extensão do Inventor (“resposta por razão”, ainda não feito): um campo opcional da
- * config, desligado por padrão, com cartões de razão no lugar do Sim / Não (e na solução, a razão
- * certa e a fala de cada uma). A resposta final passa toda por `pistasResposta`: o campo novo
- * entra ali (e na jogada, a razão escolhida) sem mexer na fábrica nem na tabela.
+ * A resposta por razão do Inventor (I17): com `respostaPorRazao: true` (só no momento 2;
+ * desligado por padrão, o Construtor não o usa), não há Sim / Não. O primeiro contraexemplo fecha
+ * o brinquedo e a resposta vem pelos cartões de razão do kit (o “Por quê?”: `porque` na config e
+ * na solução, obrigatório aqui; a jogada leva a razão escolhida). A solução não tem `resposta` e
+ * tem uma fala só (montar cartões). Tudo passa por `pistasResposta`, sem mexer na fábrica nem na
+ * tabela.
  */
 export const AULA_CON_FORMAS = ['triangulo', 'quadrado', 'circulo'] as const
 export const AULA_CON_PINTURAS = ['listrado', 'liso'] as const
@@ -434,6 +493,8 @@ const pistasConfig = z
     regra: regraPistas,
     /** Momento 1: a forma do cartão virado (só o contorno aparece). */
     cartao: formaPistas.optional(),
+    /** Inventor, momento 2: a resposta vem pelos cartões de razão, sem Sim / Não. */
+    respostaPorRazao: z.literal(true).optional(),
     ...KIT_CONFIG,
     card: card.optional(),
   })
@@ -528,12 +589,17 @@ function confereEscolha(
   return xnotYet(fala, resumo, marcas)
 }
 
-/** A resposta final do momento 2 (o lugar da “resposta por razão” do Inventor). */
+/**
+ * A resposta final do momento 2, com um contraexemplo na tabela: o porquê do Sim / Não errado, ou,
+ * com a resposta por razão do Inventor, o brinquedo pronto (os cartões de razão vêm do kit).
+ */
 function pistasResposta(
+  config: PistasConfig,
   solution: PistasSolution,
   play: PistasPlay,
   resumo: string,
 ): FaiscaGameEvaluation | null {
+  if (config.respostaPorRazao) return xok(solution.explanation, resumo)
   if (!solution.resposta || play.resposta === null) return null
   return confereEscolha(solution.resposta, play.resposta, resumo, [
     'etapa-3',
@@ -581,7 +647,7 @@ function pistasJogo(
     const fala = play.cartoes.length >= 3 && solution.dica ? `${porque} ${solution.dica}` : porque
     return xnotYet(fala, resumo, ['etapa-2', linha])
   }
-  const resposta = pistasResposta(solution, play, resumo)
+  const resposta = pistasResposta(config, solution, play, resumo)
   if (resposta) return resposta
   if (play.resposta === null) {
     const primeiro = contras.length === 1 && contras[0] === ultimo
@@ -606,6 +672,10 @@ const pistas = defineExplorador(
       if (cartao) return cartao
       if (config.momento === 1 && !config.cartao) return [['cartao'], 'O momento 1 tem o cartão.']
       if (config.momento === 2 && config.cartao) return [['cartao'], 'O momento 2 é a fábrica.']
+      if (config.respostaPorRazao && config.momento !== 2)
+        return [['respostaPorRazao'], 'A resposta por razão é do momento 2.']
+      if (config.respostaPorRazao && !config.porque)
+        return [['respostaPorRazao'], 'A resposta por razão vem com os cartões do porquê.']
       return null
     },
     solutionIssue(config, solution) {
@@ -621,8 +691,12 @@ const pistas = defineExplorador(
           return 'A regra garante a pintura do cartão.'
         return falasIssue(solution.falas, 4)
       }
-      if (!solution.resposta || solution.conclusao || solution.desenho)
-        return 'O momento 2 confere a resposta.'
+      if (solution.conclusao || solution.desenho) return 'O momento 2 confere a resposta.'
+      if (config.respostaPorRazao) {
+        if (solution.resposta) return 'Com a resposta por razão, não há Sim / Não.'
+        return falasIssue(solution.falas, 1)
+      }
+      if (!solution.resposta) return 'O momento 2 confere a resposta.'
       if (solution.resposta.certa !== 'nao') return 'A volta da regra não vale: a resposta é não.'
       return falasIssue(solution.falas, 2)
     },
@@ -648,6 +722,8 @@ const pistas = defineExplorador(
       }
       if (play.leu || play.olhou || play.conclusao !== null || play.desenho !== null)
         return 'O momento 2 é a fábrica.'
+      if (play.resposta !== null && config.respostaPorRazao)
+        return 'A resposta vem pelos cartões de razão.'
       if (play.resposta !== null && !play.cartoes.some((c) => aulaConPistasContra(config.regra, c)))
         return 'Primeiro um cartão que responda.'
       return null

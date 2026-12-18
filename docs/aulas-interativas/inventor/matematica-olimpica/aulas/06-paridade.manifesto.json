@@ -29,6 +29,161 @@
       "plannedVideo": "Título: Ciclos numéricos\n\nFala integral e direção visual no roteiro 06-paridade.roteiro.md, Parte 6."
     },
     {
+      "key": "faca-voce",
+      "content": {
+        "kind": "interactive",
+        "title": "Faça você",
+        "instructions": "Agora é a sua vez: faça como no vídeo e depois um caso novo.",
+        "hints": [],
+        "required": true,
+        "activity": {
+          "type": "faisca-game",
+          "momentos": [
+            {
+              "key": "como-no-video",
+              "title": "Como no vídeo",
+              "rever": "No vídeo: dois ímpares somam um par; somar outro ímpar produz ímpar.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Junte dois cartões: toque num e depois no outro, ou arraste um sobre o outro.",
+                "hints": ["Junte dois cartões e veja as bolinhas sozinhas: elas formam um par?"],
+                "config": {
+                  "mechanic": "aula_inv_paridade",
+                  "momento": 1,
+                  "trios": [[3, 5, 7], [1, 9, 11]],
+                  "plano": ["Juntar dois", "Juntar o terceiro", "Concluir"],
+                  "tema": "#1b5cf3",
+                  "previsao": {
+                    "pergunta": "Três ímpares podem somar um número par?",
+                    "opcoes": ["Pode", "Não pode"]
+                  },
+                  "porque": {
+                    "pergunta": "Por que nunca dá par?",
+                    "itens": [
+                      "Porque testei dois trios e deu ímpar.",
+                      "Porque 15 é ímpar.",
+                      "Dois ímpares fazem par; o terceiro deixa uma bolinha sem par."
+                    ]
+                  }
+                },
+                "solution": {
+                  "mechanic": "aula_inv_paridade",
+                  "resposta": 15,
+                  "registro": [
+                    {
+                      "certo": 15,
+                      "erros": [
+                        {
+                          "valor": 8,
+                          "fala": "8 é a soma de só dois cartões. Falta o terceiro."
+                        },
+                        {
+                          "valor": 10,
+                          "fala": "10 é a soma de só dois cartões. Falta o terceiro."
+                        },
+                        {
+                          "valor": 12,
+                          "fala": "12 é a soma de só dois cartões. Falta o terceiro."
+                        }
+                      ],
+                      "outro": "Conte de novo: 3 + 5 dá 8, mais 7."
+                    }
+                  ],
+                  "explanation": "Isso! 3 + 5 + 7 = 15, ímpar. E 1 + 9 + 11 = 21, ímpar também.",
+                  "previsao": 1,
+                  "porque": {
+                    "certo": 2,
+                    "falas": [
+                      "Testes ajudam, mas não provam. A bolinha que sobra explica.",
+                      "15 é um caso. Precisa valer para quaisquer três ímpares.",
+                      "Isso! 3 + 5 + 7 = 15, ímpar. E 1 + 9 + 11 = 21, ímpar também."
+                    ]
+                  }
+                }
+              }
+            },
+            {
+              "key": "outro-caso",
+              "title": "Agora outro caso",
+              "rever": "No vídeo: há 25 casas, número ímpar, e cada dominó cobre duas.",
+              "interaction": {
+                "version": 1,
+                "kind": "faisca_game",
+                "prompt": "Toque numa casa para pôr um dominó. \"Girar\" deixa o dominó deitado ou em pé.",
+                "hints": ["Ponha dominós. Depois conte as casas: 25, de 2 em 2."],
+                "config": {
+                  "mechanic": "aula_inv_paridade",
+                  "momento": 2,
+                  "lado": 5,
+                  "plano": ["Pôr dominós", "Contar as casas"],
+                  "tema": "#1b5cf3",
+                  "previsao": {
+                    "pergunta": "Dá para cobrir o tabuleiro 5×5 com dominós?",
+                    "opcoes": ["Dá", "Não dá"]
+                  },
+                  "porque": {
+                    "pergunta": "Por que não dá?",
+                    "itens": [
+                      "São 25 casas e cada dominó cobre 2: sempre sobra uma.",
+                      "Porque eu tentei e não consegui.",
+                      "Porque o tabuleiro é quadrado."
+                    ]
+                  }
+                },
+                "solution": {
+                  "mechanic": "aula_inv_paridade",
+                  "resposta": 1,
+                  "registro": [
+                    {
+                      "certo": 1,
+                      "erros": [
+                        {
+                          "valor": 0,
+                          "fala": "25 é ímpar: de 2 em 2, não fecha. Olhe a casa 25."
+                        },
+                        {
+                          "valor": 12,
+                          "fala": "12 são os dominós que cabem. A pergunta é quantas casas sobram."
+                        }
+                      ],
+                      "outro": "Se sobram {n}, ainda cabe mais um dominó."
+                    }
+                  ],
+                  "realce": [
+                    {
+                      "lacuna": 0,
+                      "valor": 0,
+                      "marca": "sobra"
+                    },
+                    {
+                      "lacuna": 0,
+                      "valor": 12,
+                      "marca": "sobra"
+                    },
+                    {
+                      "lacuna": 0,
+                      "marca": "sobra"
+                    }
+                  ],
+                  "explanation": "Não dá: 25 casas, de 2 em 2, sempre sobra 1.",
+                  "previsao": 1,
+                  "porque": {
+                    "certo": 0,
+                    "falas": [
+                      "Não dá: 25 casas, de 2 em 2, sempre sobra 1.",
+                      "Não conseguir não prova. A conta das casas prova.",
+                      "Um 4×4 também é quadrado e dá para cobrir."
+                    ]
+                  }
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
       "key": "video-6-conferir",
       "plannedVideo": "Título: Uma escolha sua\n\nFala integral e direção visual no roteiro 06-paridade.roteiro.md, Parte 7."
     }
@@ -116,6 +271,20 @@
       "completion": {
         "version": 1,
         "blockIds": ["video-6-ideia-5"]
+      }
+    },
+    {
+      "key": "faca-voce",
+      "title": "Faça você",
+      "objective": "Explicar e aplicar pares, ímpares e impossibilidades, conferindo condições e resultado.",
+      "intent": "application",
+      "blockKeys": ["faca-voce"],
+      "workspaceKey": null,
+      "externalTool": null,
+      "pendingMedia": [],
+      "completion": {
+        "version": 1,
+        "blockIds": ["faca-voce"]
       }
     },
     {
