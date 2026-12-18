@@ -1303,9 +1303,11 @@ function useProximaParada(libraryId: string, title: string, mechanic: FaiscaGame
       ).then(async (response) =>
         response.ok ? ActivityCataloguePageSchema.parse(await response.json()).items : [],
       ),
-      fetch('/api/bibliotecas/tentativas', { cache: 'no-store', signal: request.signal }).then(
-        async (response) =>
-          response.ok ? ActivityAttemptCardSchema.array().parse(await response.json()) : [],
+      fetch(`/api/bibliotecas/tentativas?libraryId=${encodeURIComponent(libraryId)}`, {
+        cache: 'no-store',
+        signal: request.signal,
+      }).then(async (response) =>
+        response.ok ? ActivityAttemptCardSchema.array().parse(await response.json()) : [],
       ),
     ])
       .then(([items, attempts]) => {
@@ -1353,7 +1355,11 @@ export function FaiscaEtapaBiblioteca({
   trackId: string
   libraryId: string
 }) {
-  const dados = useMapaDaBiblioteca(paradas.every((p) => p.item.done) ? null : paradas)
+  const dados = useMapaDaBiblioteca(
+    paradas.every((p) => p.item.done) ? null : paradas,
+    libraryId,
+    false,
+  )
   return (
     <FaiscaTrilhaBiblioteca
       paradas={paradas}

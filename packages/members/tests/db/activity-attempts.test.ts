@@ -157,6 +157,55 @@ describe.skipIf(!accessRightsDatabaseUrl)('P1-11: player de atividades no Postgr
   const xpOf = async (profileId: string) =>
     (await h.db.select().from(xpEvents).where(eq(xpEvents.userId, profileId))).length
 
+  test('progresso individual da biblioteca conserva conclusões fora das 50 recentes', async () => {
+    const kid = h.child()
+    const initial = attemptOf((await start(kid, await licensed(kid))).body)
+    const [row] = await h.db
+      .select()
+      .from(activityAttempts)
+      .where(eq(activityAttempts.id, initial.id))
+    if (!row) throw new Error('tentativa ausente')
+    const completedId = randomUUID()
+    await h.db.insert(activityAttempts).values({
+      ...row,
+      id: completedId,
+      state: 'completed',
+      completedAt: row.updatedAt,
+      completionMode: 'independent',
+    })
+    await h.db.insert(activityAttempts).values(
+      Array.from({ length: 50 }, (_, i) => ({
+        ...row,
+        id: randomUUID(),
+        state: 'abandoned',
+        closedReason: 'learner_restart',
+        updatedAt: new Date(row.updatedAt.getTime() + i + 1),
+      })),
+    )
+    const headers = h.studentHeaders(kid)
+    const recent = await h.call(headers, 'GET', '/members/activity-attempts')
+    expect(recent.body).toHaveLength(50)
+    expect(recent.body).not.toContainEqual(expect.objectContaining({ attemptId: completedId }))
+    const path = `/members/activity-libraries/${libraryId()}/progress`
+    const result = await h.call(headers, 'GET', path)
+    expect(result.status).toBe(200)
+    expect(result.body).toHaveLength(2)
+    expect(result.body).toContainEqual(
+      expect.objectContaining({
+        attemptId: completedId,
+        state: 'completed',
+        activityTitle: expect.any(String),
+      }),
+    )
+    expect(result.body).toContainEqual(expect.objectContaining({ attemptId: initial.id }))
+    const other = h.child()
+    await licensed(other)
+    const empty = await h.call(h.studentHeaders(other), 'GET', path)
+    expect(empty.status).toBe(200)
+    expect(empty.body).toHaveLength(0)
+    expect((await h.call(h.studentHeaders(h.child()), 'GET', path)).status).not.toBe(200)
+  })
+
   test('jogar obrigatório pendente impede concluir; concluída rende como uma aula, uma vez', async () => {
     const kid = h.child()
     const started = await start(kid, await licensed(kid))

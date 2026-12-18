@@ -278,6 +278,29 @@ for (const falha of [false, true]) {
   })
 }
 
+test('as estrelas do mapa voltam mesmo depois de 50 outras tentativas', async () => {
+  const items = FAISCA_BASICO_ACTIVITIES.map((a) => item(a.number, a.title))
+  network((url) => {
+    if (url === '/api/bibliotecas')
+      return Response.json(
+        casa(
+          Array.from({ length: 50 }, (_, i) => ({
+            ...attempt(30 + i, 'completed'),
+            libraryId: INTERMEDIARIO,
+          })),
+        ),
+      )
+    if (url === `/api/bibliotecas/tentativas?libraryId=${PLAYER_IDS.library}`)
+      return Response.json([attempt(1, 'completed'), attempt(2, 'paused')])
+    if (url === `/api/bibliotecas/tentativas/${id(102)}`)
+      return Response.json({ interactions: [{ stepId: 'r1', result: 'passed' }] })
+    return Response.json({ items, hasMore: false, nextCursor: null })
+  })
+  render(<LibraryActivities subjectKey="child" libraryId={PLAYER_IDS.library} />)
+  expect(await screen.findByRole('status', { name: '4 estrelas' })).toBeTruthy()
+  expect(paradas()[1]).toContain('começada, 1 de 3 estrelas')
+})
+
 test('a biblioteca dos jogos vira o mapa: trilha de 13 paradas, estrelas, nível e o Zappy', async () => {
   // O acervo chega fora de ordem: a trilha segue a ordem das paradas.
   const items = [...FAISCA_BASICO_ACTIVITIES]

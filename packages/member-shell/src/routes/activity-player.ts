@@ -543,7 +543,11 @@ export function createActivityPlayerRoutes(deps: {
         const denied = await child(false)
         if (denied) return denied
         const query = z
-          .strictObject({ activityId: IdentityUuidSchema.optional() })
+          .strictObject({
+            activityId: IdentityUuidSchema.optional(),
+            libraryId: IdentityUuidSchema.optional(),
+          })
+          .refine(({ activityId, libraryId }) => !(activityId && libraryId))
           .safeParse(Object.fromEntries(new URL(request.url).searchParams))
         if (!query.success) return failure('INVALID_PAGE', 'Atividade inválida.', 400)
         return guarded(
@@ -551,11 +555,13 @@ export function createActivityPlayerRoutes(deps: {
           () =>
             forward(
               request,
-              '/members/activity-attempts',
+              query.data.libraryId
+                ? `/members/activity-libraries/${query.data.libraryId}/progress`
+                : '/members/activity-attempts',
               'GET',
               z.array(ActivityAttemptCardSchema),
               undefined,
-              query.data,
+              query.data.libraryId ? undefined : query.data,
             ),
           'activity.attempts_failed',
         )

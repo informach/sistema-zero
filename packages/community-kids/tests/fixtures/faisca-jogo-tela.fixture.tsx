@@ -241,7 +241,7 @@ test('a última estrela conclui e abre o fim com a próxima parada da trilha', a
   const restarts: unknown[] = []
   const calls = network(({ url, method, body }) => {
     if (url.includes('/acervo/')) return Response.json({ items, hasMore: false, nextCursor: null })
-    if (url === '/api/bibliotecas/tentativas')
+    if (url === `/api/bibliotecas/tentativas?libraryId=${PLAYER_IDS.library}`)
       return Response.json([
         {
           attemptId: id(101),
