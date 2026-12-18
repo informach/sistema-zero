@@ -199,7 +199,7 @@ function calculate(n, m, v, s) {
 export function mountFinance(element, host) {
   const investigation =
     host.tier === 'arquiteto-intermediario' || host.tier === 'arquiteto-avancado'
-  if (host.tier === 'arquiteto' || investigation) {
+  if (host.tier === 'visionario' || host.tier === 'arquiteto' || investigation) {
     const mount = investigation ? mountInvestigation : mountArquiteto
     return mount(
       element,

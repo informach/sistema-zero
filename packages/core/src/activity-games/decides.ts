@@ -20,6 +20,7 @@ import {
  */
 export function faiscaGameHasCheckButton(config: FaiscaGameConfig): boolean {
   if (
+    config.mechanic === 'fin_visionario' ||
     config.mechanic === 'fin_arquiteto' ||
     config.mechanic === 'fin_inventor' ||
     config.mechanic === 'fin_construtor' ||

@@ -145,10 +145,12 @@ async function readMap(library: string, items: readonly Item[], signal: AbortSig
   return { progress, warning }
 }
 export function FinanceMap({
+  subjectKey,
   library,
   items,
   extra,
 }: {
+  subjectKey?: string
   library: string
   items: readonly Item[]
   extra?: ReactNode
@@ -174,6 +176,7 @@ export function FinanceMap({
   if (!state) return loading
   return (
     <FinanceScreen
+      projectKey={subjectKey ? subjectKey + '.' + library : undefined}
       screen="map"
       tier={financeTier(items[0]?.title ?? '')}
       progress={state}
@@ -206,12 +209,14 @@ async function nextMission(library: string, game: number, sourceTitle: string) {
 }
 
 export function FinanceAttempt({
+  subjectKey,
   initial,
   api,
   game,
   origin,
   level,
 }: {
+  subjectKey?: string | null
   initial: ActivityPlayerView
   api: ActivityPlayerApi
   game: number
@@ -288,6 +293,7 @@ export function FinanceAttempt({
   const progress = financeProgress(initial)
   return (
     <FinanceScreen
+      projectKey={subjectKey ? subjectKey + '.' + libraryId : undefined}
       screen="attempt"
       attemptId={id}
       tier={financeTier(initial.content.title)}

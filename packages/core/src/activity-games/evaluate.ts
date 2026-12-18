@@ -110,9 +110,12 @@ export function evaluateFaiscaGame(
   }
 
   if (
-    config.mechanic === 'fin_arquiteto' &&
-    solution.mechanic === 'fin_arquiteto' &&
-    play.mechanic === 'fin_arquiteto'
+    (config.mechanic === 'fin_arquiteto' &&
+      solution.mechanic === 'fin_arquiteto' &&
+      play.mechanic === 'fin_arquiteto') ||
+    (config.mechanic === 'fin_visionario' &&
+      solution.mechanic === 'fin_visionario' &&
+      play.mechanic === 'fin_visionario')
   ) {
     const scene = arquitetoScene(config)
     const summary =

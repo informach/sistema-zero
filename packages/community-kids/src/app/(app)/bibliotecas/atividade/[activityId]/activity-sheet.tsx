@@ -358,6 +358,7 @@ export function ActivitySheet(props: {
     mechanic &&
     mechanic !== 'vila' &&
     mechanic !== 'fin_construtor' &&
+    mechanic !== 'fin_visionario' &&
     mechanic !== 'fin_arquiteto' &&
     mechanic !== 'fin_inventor'
   )
