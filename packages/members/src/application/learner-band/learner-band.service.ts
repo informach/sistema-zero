@@ -183,7 +183,16 @@ export class LearnerBandService {
     signal?: AbortSignal,
   ): Promise<LearnerBandReading> {
     if (identity.kind === 'adult_account') return ADULT_LEARNER_BAND_READING
-    const id = identity.profileId.toLowerCase()
+    return this.readProfile(identity.profileId, signal)
+  }
+
+  /** As trilhas do Kids e o resumo autorizado no Família usam a mesma janela da sessão. */
+  async profileView(profileId: string, signal?: AbortSignal): Promise<LearnerAgeBandView> {
+    return (await this.readProfile(profileId, signal)).view
+  }
+
+  private async readProfile(profileId: string, signal?: AbortSignal): Promise<LearnerBandReading> {
+    const id = profileId.toLowerCase()
     const readings = await this.batch([id], { signal, session: true })
     return readings.get(id) ?? UNKNOWN_LEARNER_BAND_READING
   }

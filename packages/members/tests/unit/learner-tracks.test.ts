@@ -117,7 +117,13 @@ function montar(band: AgeBand | null, overrides: Partial<LearnerTrackReader> = {
       },
     },
     reader,
-    bands: { ofProfiles: async (ids) => new Map(ids.map((id) => [id, view])) },
+    bands: {
+      async profileView(profileId, signal) {
+        expect(profileId).toBe(ANA)
+        expect(signal?.aborted).not.toBe(true)
+        return view
+      },
+    },
   })
   return { service, pedidos, audiences }
 }
