@@ -9050,10 +9050,22 @@ export const activityAssessmentPlans = members.table(
     strategy: text('strategy').notNull(),
     goalMinutes: smallint('goal_minutes').notNull(),
     shareProcess: boolean('share_process').notNull().default(false),
+    /** Visionário (0341): o que o adulto vê (`done`, `scores`, `process`); null = não escolheu. */
+    shareLevel: text('share_level'),
+    /** Visionário (0341): o plano do dia, 1 ou 2 trechos; null = a prova toda. */
+    todaySections: smallint('today_sections'),
     updatedAt: timestamp('updated_at', { withTimezone: true }).notNull(),
   },
   (t) => [
     index('activity_assessment_plans_profile_idx').on(t.profileId),
+    check(
+      'activity_assessment_plans_share_level_check',
+      sql`${t.shareLevel} is null or ${t.shareLevel} in ('done', 'scores', 'process')`,
+    ),
+    check(
+      'activity_assessment_plans_today_check',
+      sql`${t.todaySections} is null or ${t.todaySections} in (1, 2)`,
+    ),
     check(
       'activity_assessment_plans_strategy_check',
       sql`${t.strategy} in ('order', 'two_passes')`,

@@ -40,9 +40,15 @@ const AssessmentReportRowSchema = z.object({
   attemptId: z.string(),
   startedAt: z.string(),
   completedAt: z.string(),
-  /** O plano da prova do Arquiteto (`activity_assessment_plans`); null sem plano gravado. */
+  /** O plano da prova do Arquiteto e do Visionário (`activity_assessment_plans`); null sem plano. */
   plan: z
-    .object({ strategy: z.string(), goalMinutes: z.number(), shareProcess: z.boolean() })
+    .object({
+      strategy: z.string(),
+      goalMinutes: z.number(),
+      shareProcess: z.boolean(),
+      shareLevel: z.string().nullable().optional(),
+      todaySections: z.number().nullable().optional(),
+    })
     .nullable()
     .optional(),
   steps: z.array(
@@ -61,6 +67,8 @@ const AssessmentReportRowSchema = z.object({
         .array(z.object({ feedback: z.string(), kind: z.string().nullable().optional() }))
         .nullable()
         .optional(),
+      /** A faixa da estimativa em que a certa está (Visionário). */
+      estimateBand: z.number().nullable().optional(),
       response: z
         .object({
           result: z.string(),
@@ -80,6 +88,10 @@ const AssessmentReportRowSchema = z.object({
           checkMethod: z.string().nullable().optional(),
           struck: z.array(z.string()).nullable().optional(),
           selfGrade: z.number().nullable().optional(),
+          /** A estimativa, a consulta e o motivo de pular (Visionário). */
+          estimate: z.number().nullable().optional(),
+          consulted: z.boolean().nullable().optional(),
+          skipReason: z.string().nullable().optional(),
           blank: z.boolean().nullable(),
         })
         .nullable(),
@@ -259,9 +271,11 @@ export class DrizzleActivityLearningRepository {
     const rows = await tx.execute<Record<string, unknown>>(sql`
       select a.id::text as "attemptId",${instant(sql`a.started_at`)} as "startedAt",
         ${instant(sql`a.completed_at`)} as "completedAt",
-        -- O plano do Arquiteto: sem a escolha da criança, o relatório guarda o processo.
+        -- O plano do Arquiteto e do Visionário: sem a escolha da pessoa, o relatório guarda o
+        -- processo; no Visionário, o nível escolhido decide o que o adulto vê.
         (select jsonb_build_object('strategy',p.strategy,'goalMinutes',p.goal_minutes,
-            'shareProcess',p.share_process)
+            'shareProcess',p.share_process,'shareLevel',p.share_level,
+            'todaySections',p.today_sections)
           from members.activity_assessment_plans p
           where p.attempt_id=a.id and p.profile_id=${profileId}::uuid) as plan,
         coalesce((select jsonb_agg(jsonb_build_object(
@@ -284,6 +298,8 @@ export class DrizzleActivityLearningRepository {
           'misreads',case when jsonb_typeof(t.step#>'{workspace,interaction,solution,misreads}')='array'
             then (select jsonb_agg(jsonb_build_object('feedback',coalesce(m->>'feedback',''),'kind',m->>'kind'))
               from jsonb_array_elements(t.step#>'{workspace,interaction,solution,misreads}') m) end,
+          'estimateBand',case when jsonb_typeof(t.step#>'{workspace,interaction,solution,estimateBand}')='number'
+            then t.step#>'{workspace,interaction,solution,estimateBand}' end,
           'response',case when e.id is not null then jsonb_build_object('result',e.result,
               'submitted',coalesce(e.interaction_payload->>'submitted','false')='true',
               'choiceId',e.interaction_payload#>>'{state,choiceId}',
@@ -304,6 +320,11 @@ export class DrizzleActivityLearningRepository {
                 then e.interaction_payload#>'{support,struck}' end,
               'selfGrade',case when jsonb_typeof(e.interaction_payload#>'{state,selfGrade}')='number'
                 then e.interaction_payload#>'{state,selfGrade}' end,
+              'estimate',case when jsonb_typeof(e.interaction_payload#>'{support,estimate}')='number'
+                then e.interaction_payload#>'{support,estimate}' end,
+              'consulted',case when jsonb_typeof(e.interaction_payload#>'{support,consulted}')='boolean'
+                then e.interaction_payload#>'{support,consulted}' end,
+              'skipReason',e.interaction_payload#>>'{support,skipReason}',
               'blank',coalesce(e.interaction_payload#>>'{state,blank}','false')='true') end,
           -- A nota do responsável no item c (2ª fase da OBMEP do Inventor).
           'grade',g.points,

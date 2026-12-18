@@ -89,10 +89,13 @@ export class ActivityLearningService {
         ...report,
         assessments: {
           ...report.assessments,
-          items: report.assessments.items.map((item) => ({
-            ...item,
-            report: closed.includes(item) ? (details.get(item.attemptId) ?? null) : null,
-          })),
+          items: report.assessments.items.map((item) => {
+            const detail = closed.includes(item) ? (details.get(item.attemptId) ?? null) : null
+            // Visionário, "só que fez a prova": o adulto vê a entrega, nunca os acertos.
+            return detail?.shareLevel === 'done'
+              ? { ...item, correctItems: null, recordedExplanations: null, report: detail }
+              : { ...item, report: detail }
+          }),
         },
       })
     })

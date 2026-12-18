@@ -1,11 +1,14 @@
 import type { ActivityAssessmentPlanInput } from '@sistemazero/core/activity-learning'
 
-/** O plano gravado da prova do Arquiteto (`activity_assessment_plans`). */
+/** O plano gravado da prova do Arquiteto e do Visionário (`activity_assessment_plans`). */
 export interface ActivityAssessmentPlanRow {
   readonly attemptId: string
   readonly strategy: string
   readonly goalMinutes: number
   readonly shareProcess: boolean
+  /** Visionário: o nível escolhido (null = ainda não escolheu) e o plano do dia (null = toda). */
+  readonly shareLevel: string | null
+  readonly todaySections: number | null
   readonly updatedAt: Date
 }
 

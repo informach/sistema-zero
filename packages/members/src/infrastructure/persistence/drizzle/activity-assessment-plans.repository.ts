@@ -19,6 +19,8 @@ const columns = {
   strategy: activityAssessmentPlans.strategy,
   goalMinutes: activityAssessmentPlans.goalMinutes,
   shareProcess: activityAssessmentPlans.shareProcess,
+  shareLevel: activityAssessmentPlans.shareLevel,
+  todaySections: activityAssessmentPlans.todaySections,
   updatedAt: activityAssessmentPlans.updatedAt,
 }
 
@@ -71,8 +73,12 @@ export class DrizzleActivityAssessmentPlansRepository implements ActivityAssessm
         if (!attempt || attempt.profileId !== command.profileId) throw attemptErrors.notFound()
         if (attempt.mode !== 'assessment')
           throw new ActivityAssessmentPlanClosedError('Esta atividade não é uma prova.')
+        // O nível do adulto (como o "mostrar o processo") muda também depois de entregar; a
+        // estratégia, a meta e o plano do dia, só com a prova aberta.
         const changesPlan =
-          command.input.strategy !== undefined || command.input.goalMinutes !== undefined
+          command.input.strategy !== undefined ||
+          command.input.goalMinutes !== undefined ||
+          command.input.todaySections !== undefined
         if (changesPlan && !OPEN_STATES.includes(attempt.state))
           throw new ActivityAssessmentPlanClosedError()
         const [current] = await tx
@@ -86,10 +92,22 @@ export class DrizzleActivityAssessmentPlansRepository implements ActivityAssessm
             command.input.goalMinutes ??
             current?.goalMinutes ??
             ASSESSMENT_PLAN_DEFAULT.goalMinutes,
+          // Gravar o nível mantém o `share_process` em sincronia (o processo é o nível "process").
           shareProcess:
-            command.input.shareProcess ??
-            current?.shareProcess ??
-            ASSESSMENT_PLAN_DEFAULT.shareProcess,
+            command.input.shareLevel !== undefined
+              ? command.input.shareLevel === 'process'
+              : (command.input.shareProcess ??
+                current?.shareProcess ??
+                ASSESSMENT_PLAN_DEFAULT.shareProcess),
+          shareLevel:
+            command.input.shareLevel ??
+            (command.input.shareProcess !== undefined
+              ? null
+              : (current?.shareLevel ?? ASSESSMENT_PLAN_DEFAULT.shareLevel)),
+          todaySections:
+            command.input.todaySections !== undefined
+              ? command.input.todaySections
+              : (current?.todaySections ?? ASSESSMENT_PLAN_DEFAULT.todaySections),
         }
         const [row] = await tx
           .insert(activityAssessmentPlans)

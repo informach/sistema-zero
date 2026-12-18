@@ -35,15 +35,33 @@ describe.skipIf(!accessRightsDatabaseUrl)('o plano da prova do Arquiteto', () =>
     await h?.close()
   }, 30_000)
 
-  function publication() {
+  type Faixa = 'arquiteto' | 'visionario'
+  const FAIXA = {
+    arquiteto: { skill: 'arquiteto-aula-11', family: 'simulado-arquiteto:obmep-2-fase-1' },
+    visionario: { skill: 'visionario-aula-36', family: 'simulado-visionario:obmep-3-fase-1' },
+  } as const
+  function publication(faixa: Faixa = 'arquiteto') {
     const base = interactiveFixture()
+    // No Visionário, a questão traz as três faixas da estimativa e a faixa certa.
+    const interaction =
+      faixa === 'visionario'
+        ? {
+            ...questionChoice,
+            hints: [],
+            config: {
+              ...questionChoice.config,
+              estimate: { bands: ['pouco', 'mais ou menos', 'muito'] },
+            },
+            solution: { ...questionChoice.solution, estimateBand: 1 },
+          }
+        : { ...questionChoice, hints: [] }
     return ActivityPublicationContentSchema.parse({
       ...base,
       learning: {
-        sourceNamespace: 'tests.arquiteto',
-        sourceKey: 'bank:exam:obmep-2-fase-1',
+        sourceNamespace: `tests.${faixa}`,
+        sourceKey: 'bank:exam:obmep-fase-1',
         sourceKind: 'assessment-bank',
-        skillKeys: ['arquiteto-aula-11'],
+        skillKeys: [FAIXA[faixa].skill],
         prerequisiteKeys: [],
         trackKeys: [],
       },
@@ -52,11 +70,11 @@ describe.skipIf(!accessRightsDatabaseUrl)('o plano da prova do Arquiteto', () =>
         interactionPolicy: { mode: 'assessment' },
         steps: variant.steps.map((step) => ({
           ...step,
-          workspace: { kind: 'interactive', interaction: { ...questionChoice, hints: [] } },
+          workspace: { kind: 'interactive', interaction },
           learning: {
-            skillKey: 'arquiteto-aula-11',
+            skillKey: FAIXA[faixa].skill,
             sourceItemId: randomUUID(),
-            problemFamilyKey: 'simulado-arquiteto:obmep-2-fase-1',
+            problemFamilyKey: FAIXA[faixa].family,
             purpose: 'assessment',
             domain: 'common',
           },
@@ -65,8 +83,8 @@ describe.skipIf(!accessRightsDatabaseUrl)('o plano da prova do Arquiteto', () =>
     })
   }
 
-  async function start(kid = h.child()) {
-    const content = publication()
+  async function start(kid = h.child(), faixa: Faixa = 'arquiteto') {
+    const content = publication(faixa)
     const library = await h.authoring.library(null)
     const approved = await h.authoring.approvedPreview(library, content)
     const revision = await h.libraryRepo.publish(h.author, {
@@ -108,7 +126,15 @@ describe.skipIf(!accessRightsDatabaseUrl)('o plano da prova do Arquiteto', () =>
       body,
     )
 
-  async function answerAndComplete(kid: Child, view: ActivityPlayerView) {
+  async function answerAndComplete(
+    kid: Child,
+    view: ActivityPlayerView,
+    support: Record<string, unknown> = {
+      checked: true,
+      checkMethod: 'estimate',
+      struck: [questionChoice.solution.answerId],
+    },
+  ) {
     const choice = questionChoice.config.choices.find(
       (item) => item.id !== questionChoice.solution.answerId,
     )
@@ -127,9 +153,8 @@ describe.skipIf(!accessRightsDatabaseUrl)('o plano da prova do Arquiteto', () =>
           access: false,
           solutionHint: false,
           openedHints: 0,
-          checked: true,
-          checkMethod: 'estimate',
-          struck: [questionChoice.solution.answerId],
+          activeSeconds: 90,
+          ...support,
         },
       },
     )
@@ -145,7 +170,7 @@ describe.skipIf(!accessRightsDatabaseUrl)('o plano da prova do Arquiteto', () =>
     return ActivityPlayerViewSchema.parse(done.body)
   }
 
-  const reportOf = async (kid: Child) => {
+  const itemOf = async (kid: Child) => {
     const report = await h.call(
       h.parentHeaders(h.parentOf(kid)),
       'GET',
@@ -153,8 +178,8 @@ describe.skipIf(!accessRightsDatabaseUrl)('o plano da prova do Arquiteto', () =>
     )
     expect(report.status).toBe(200)
     return ActivityGuardianLearningReportStoredSchema.parse(report.body).assessments.items[0]
-      ?.report
   }
+  const reportOf = async (kid: Child) => (await itemOf(kid))?.report
 
   test('o plano, o processo guardado por padrão e mostrado quando a criança escolhe', async () => {
     const { kid, view } = await start()
@@ -199,5 +224,42 @@ describe.skipIf(!accessRightsDatabaseUrl)('o plano da prova do Arquiteto', () =>
       goalMinutes: 45,
       shareProcess: true,
     })
+  })
+
+  test('Visionário: o nível do adulto decide o relatório, e o plano do dia fica gravado', async () => {
+    const kid = h.child()
+    const { view } = await start(kid, 'visionario')
+    expect((await plan(kid, view, { todaySections: 2 })).status).toBe(200)
+    await answerAndComplete(kid, view, { estimate: 1, consulted: true, skipReason: 'long' })
+    // Depois de entregar, o plano do dia não muda mais; o nível, sim.
+    expect((await plan(kid, view, { todaySections: 1 })).status).toBe(409)
+
+    // Sem escolher: acertos e tempo, sem o processo e sem o tempo de cada questão.
+    const padrao = await reportOf(kid)
+    expect(padrao?.shareLevel).toBe('scores')
+    expect(padrao?.plan).toEqual({ strategy: 'two_passes', goalMinutes: 38, todaySections: 2 })
+    expect(padrao?.questions[0]?.activeSeconds).toBeNull()
+    expect(padrao?.questions[0]?.estimateInBand).toBeUndefined()
+    expect(padrao?.estimates).toBeUndefined()
+
+    expect((await plan(kid, view, { shareLevel: 'process' })).status).toBe(200)
+    const processo = await reportOf(kid)
+    expect(processo?.questions[0]).toMatchObject({
+      estimateInBand: true,
+      consulted: true,
+      skipReason: 'long',
+    })
+    expect(processo?.estimates).toEqual({ questions: 1, inBand: 1 })
+
+    expect((await plan(kid, view, { shareLevel: 'done' })).status).toBe(200)
+    const so = await itemOf(kid)
+    expect(so?.correctItems).toBeNull()
+    expect(so?.report).toMatchObject({ shareLevel: 'done', total: 0, questions: [] })
+
+    const [row] = await h.db
+      .select()
+      .from(activityAssessmentPlans)
+      .where(eq(activityAssessmentPlans.attemptId, view.attempt.id))
+    expect(row).toMatchObject({ shareLevel: 'done', shareProcess: false, todaySections: 2 })
   })
 })
