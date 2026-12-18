@@ -609,7 +609,20 @@ await runFamiliaComponentBrowser(
         if (nome === 'mural-adultos') {
           const autoria = main.getByRole('navigation', { name: 'Autoria dos jogos' })
           await autoria.getByRole('link', { name: 'Equipe', exact: true }).waitFor()
-          await main.getByText('Equipe Sistema Zero', { exact: true }).waitFor()
+          const selo = main.getByText('Equipe Sistema Zero', { exact: true })
+          await selo.waitFor()
+          await page.evaluate(() => document.fonts.ready.then(() => true))
+          const jogo = selo.locator('..')
+          const [tag, contador] = await Promise.all([
+            selo.boundingBox(),
+            jogo.getByText('20 jogadas', { exact: true }).boundingBox(),
+          ])
+          assert.ok(tag && contador)
+          const desvio = Math.abs(tag.y + tag.height / 2 - (contador.y + contador.height / 2))
+          assert.ok(
+            desvio <= 0.5,
+            `Mural a ${largura}px, selo e jogadas desalinhados em ${desvio}px`,
+          )
           const filtros = main.getByRole('navigation', { name: 'Filtros do Mural' })
           assert.equal(
             await filtros.getByRole('link', { name: 'Novidades' }).getAttribute('aria-current'),

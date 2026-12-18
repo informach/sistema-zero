@@ -242,7 +242,7 @@ export function KidsSpaceContent(props: KidsSpaceContentProps) {
             aria-label="Autoria dos jogos"
             className="mt-4 flex flex-wrap items-center gap-2"
           >
-            <span className="mr-1 text-sm font-bold text-muted-foreground max-sm:sr-only">
+            <span className="mr-1 text-sm font-bold text-muted-foreground max-sm:basis-full">
               Quem criou
             </span>
             {muralOrigins.map(({ value, label }) => (
