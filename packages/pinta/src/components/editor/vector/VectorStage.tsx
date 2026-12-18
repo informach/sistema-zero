@@ -43,12 +43,7 @@ import {
 } from '../../../vector/gradient'
 import { gridSpacingFor, snapPoint, snapValue } from '../../../vector/grid'
 import { clampGuidePos, type GuideAxis, type StageGuide } from '../../../vector/guides'
-import {
-  hitClosedShapeInteriorAt,
-  hitMovableShapeAt,
-  isClosedShape,
-  shapeHitAt,
-} from '../../../vector/hitTest'
+import { hitMovableShapeAt, isClosedShape, shapeHitAt } from '../../../vector/hitTest'
 import {
   clearImageSampleCache,
   type ImageSample,
@@ -417,7 +412,9 @@ export function VectorStage({
   const showRulers = useSession((state) => state.showRulers)
   // Na Faísca o palco não mostra réguas (proposta visual de 11/12/2026): números de posição
   // não são do repertório da faixa. Elas continuam valendo nas outras faixas.
-  const faisca = useCreatorPresentation()?.band === 'faisca' || faiscaLayout
+  const band = useCreatorPresentation()?.band
+  const faisca = band === 'faisca' || faiscaLayout
+  const interior = !faiscaLayout ? 'ignore' : band === 'faisca' ? 'topmost' : 'fallback'
   const guides = useSession((state) => state.guides)
   const showGuides = useSession((state) => state.showGuides)
   const guidesLocked = useSession((state) => state.guidesLocked)
@@ -1076,11 +1073,7 @@ export function VectorStage({
         eraseAt(at)
         return
       }
-      // Nas faixas (17/12/2026) as formas nascem só com o contorno: tocar no MIOLO vazio de uma
-      // forma fechada também a alcança (depois do toque de sempre, que acha o que está dentro).
-      const hit =
-        hitMovableShapeAt(reachableShapes(), at, 6 / zoom) ??
-        (faiscaLayout ? hitClosedShapeInteriorAt(reachableShapes(), at) : null)
+      const hit = hitMovableShapeAt(reachableShapes(), at, 6 / zoom, interior)
       if (!hit) return
       const color = typeof style.fill === 'string' ? style.fill : null
       // A figura (imagem importada) não tem tinta para trocar.
@@ -1114,11 +1107,7 @@ export function VectorStage({
       // traço, de um círculo sem cor ou de uma polilinha abre o laço, e a
       // trancada nunca bloqueia a forma livre embaixo dela. Folga pequena (4px):
       // grande demais e o laço que começa PERTO de uma forma viraria mover.
-      // Nas faixas, o miolo vazio de uma forma fechada também a escolhe (17/12/2026: as formas
-      // nascem só com o contorno); só quando nada foi tocado pela régua de sempre.
-      const hit =
-        hitMovableShapeAt(currentShapes(), at, 4 / zoom) ??
-        (faiscaLayout ? hitClosedShapeInteriorAt(currentShapes(), at) : null)
+      const hit = hitMovableShapeAt(currentShapes(), at, 4 / zoom, interior)
       if (hit) {
         startMoveGesture(hit, event, at)
         return
