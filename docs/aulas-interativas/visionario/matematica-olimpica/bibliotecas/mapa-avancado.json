@@ -1226,7 +1226,7 @@
           }
         ]
       ],
-      "ponte": "Em um tabuleiro 16 × 16 com uma casa removida, quantas peças de três casas são necessárias?"
+      "ponte": "Um tabuleiro de 16 × 16 perdeu uma casa. Para cobrir as restantes sem sobreposição, quantas peças de três casas seriam necessárias?"
     },
     {
       "numero": 15,
@@ -1487,7 +1487,7 @@
           }
         ]
       ],
-      "ponte": "Em uma malha, uma rota mínima usa três passos para a direita e dois para cima. Quantas rotas há?"
+      "ponte": "Na malha, parta de (0, 0) e chegue a (4, 2) com passos unitários para a direita ou para cima. O ponto (0, 1) está bloqueado. Quantas rotas restam?"
     },
     {
       "numero": 18,
@@ -1572,7 +1572,7 @@
           }
         ]
       ],
-      "ponte": "Quantas mensagens garantem que ao menos quatro chegaram no mesmo dia da semana?"
+      "ponte": "Qual é o menor número de mensagens que garante pelo menos quatro recebidas no mesmo dia da semana, independentemente da distribuição?"
     },
     {
       "numero": 19,

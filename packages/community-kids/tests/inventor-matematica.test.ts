@@ -16,7 +16,11 @@ import architectIntermediate from '../src/components/kids/construtor/matematica/
 import basic from '../src/components/kids/construtor/matematica/inventor.json'
 import advanced from '../src/components/kids/construtor/matematica/inventor-avancado.json'
 import intermediate from '../src/components/kids/construtor/matematica/inventor-intermediario.json'
-import { levelNames, mathBand } from '../src/components/kids/construtor/matematica/tela'
+import {
+  levelNames,
+  mathBand,
+  mathDrawingLevel,
+} from '../src/components/kids/construtor/matematica/tela'
 import {
   answerState,
   connect,
@@ -772,9 +776,11 @@ for (const [level, name, total] of [
 ] as const) {
   test(`${name} monta os ${total} painéis com valores finitos, inclusive sem transferência`, async () => {
     const path = resolve(import.meta.dirname, '../public/mat-construtor', level)
-    const scripts = await Promise.all(
-      ['mapa.js', 'desenhos.js', 'jogos.js'].map((file) => readFile(resolve(path, file), 'utf8')),
-    )
+    const scripts = await Promise.all([
+      readFile(resolve(path, 'mapa.js'), 'utf8'),
+      readFile(resolve(path, '..', mathDrawingLevel(level), 'desenhos.js'), 'utf8'),
+      readFile(resolve(path, 'jogos.js'), 'utf8'),
+    ])
     const panels: string[] = runInNewContext(
       `${scripts.join('\n;\n')}
     const panels = []
@@ -834,7 +840,15 @@ for (const [level, label, count] of [
       expect(new Set(reasons).size).toBe(3)
       expect(reasons.every((reason) => reason.trim().length > 0)).toBe(true)
     }
-    if (level === 'visionario-avancado') return
+    if (level === 'visionario-avancado') {
+      expect(missions[13]?.[1][3]).toContain('não prova')
+      expect(missions[16]?.[0]).toContain('(0, 1) está bloqueado')
+      // Com o primeiro passo forçado à direita, restam duas subidas entre cinco passos.
+      expect(missions[16]?.[1][1]).toBe(String((5 * 4) / 2))
+      expect(missions[17]?.[0]).toContain('menor número')
+      expect(missions[17]?.[1][1]).toBe(String(7 * 3 + 1))
+      return
+    }
     expect(missions[16]?.[0]).toContain('menor número')
     expect(missions[20]?.[0]).toContain('uma ou duas equipes')
     expect(missions[23]?.[0]).toContain('até (4, 1)')
