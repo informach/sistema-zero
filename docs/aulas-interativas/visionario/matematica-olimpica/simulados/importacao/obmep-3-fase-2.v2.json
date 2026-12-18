@@ -1,0 +1,1532 @@
+{
+  "schemaVersion": 1,
+  "kind": "library",
+  "sourceNamespace": "sistemazero.matematica.olimpica.avaliacoes",
+  "key": "avaliacao-obmep-3-fase-2",
+  "contentVersion": 2,
+  "library": {
+    "slug": "avaliacao-obmep-3-fase-2",
+    "title": "Avaliação reservada · OBMEP 3 · 2ª fase",
+    "description": "Simulado autoral no formato da prova OBMEP 3 · 2ª fase: 6 questões com figura, cada uma com os itens a e b (resposta em número) e c (um argumento ou um limite em três partes, escrito, desenhado ou falado, revisado com os critérios; o adulto dá a nota pela rubrica), com a folha de consulta à mão. Até 20 pontos por questão. Não é prova oficial nem tem nota de corte.",
+    "curriculumFramework": null
+  },
+  "activities": [
+    {
+      "sourceNamespace": "sistemazero.matematica.olimpica",
+      "key": "exam.mo.obmep-3-fase-2",
+      "contentVersion": 2,
+      "content": {
+        "title": "Simulado · OBMEP 3 · 2ª fase",
+        "description": "Simulado autoral no formato da prova OBMEP 3 · 2ª fase: 6 questões com figura, cada uma com os itens a e b (resposta em número) e c (um argumento ou um limite em três partes, escrito, desenhado ou falado, revisado com os critérios; o adulto dá a nota pela rubrica), com a folha de consulta à mão. Até 20 pontos por questão. Não é prova oficial nem tem nota de corte.",
+        "objectives": [
+          {
+            "key": "objetivo",
+            "observableResult": "Registrar as respostas do simulado e revisar as relações matemáticas depois do encerramento.",
+            "criterionKeys": [
+              "questao-01-a",
+              "questao-01-b",
+              "questao-01-c",
+              "questao-02-a",
+              "questao-02-b",
+              "questao-02-c",
+              "questao-03-a",
+              "questao-03-b",
+              "questao-03-c",
+              "questao-04-a",
+              "questao-04-b",
+              "questao-04-c",
+              "questao-05-a",
+              "questao-05-b",
+              "questao-05-c",
+              "questao-06-a",
+              "questao-06-b",
+              "questao-06-c"
+            ]
+          }
+        ],
+        "criteria": [
+          {
+            "key": "questao-01-a",
+            "statement": "Questão 1: Juros simples e compostos: quando um passa o outro, e a regra dos 70 (item a).",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "questao-01-b",
+            "statement": "Questão 1: Juros simples e compostos: quando um passa o outro, e a regra dos 70 (item b).",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "questao-01-c",
+            "statement": "Questão 1: Juros simples e compostos: quando um passa o outro, e a regra dos 70 (item c).",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "questao-02-a",
+            "statement": "Questão 2: Caminhos numa grade com um cruzamento fechado: contar e generalizar (item a).",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "questao-02-b",
+            "statement": "Questão 2: Caminhos numa grade com um cruzamento fechado: contar e generalizar (item b).",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "questao-02-c",
+            "statement": "Questão 2: Caminhos numa grade com um cruzamento fechado: contar e generalizar (item c).",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "questao-03-a",
+            "statement": "Questão 3: Ladrilhar com polígonos regulares: os ângulos que fecham 360° (item a).",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "questao-03-b",
+            "statement": "Questão 3: Ladrilhar com polígonos regulares: os ângulos que fecham 360° (item b).",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "questao-03-c",
+            "statement": "Questão 3: Ladrilhar com polígonos regulares: os ângulos que fecham 360° (item c).",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "questao-04-a",
+            "statement": "Questão 4: Duas turmas com a mesma média e notas diferentes: o que a média esconde (item a).",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "questao-04-b",
+            "statement": "Questão 4: Duas turmas com a mesma média e notas diferentes: o que a média esconde (item b).",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "questao-04-c",
+            "statement": "Questão 4: Duas turmas com a mesma média e notas diferentes: o que a média esconde (item c).",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "questao-05-a",
+            "statement": "Questão 5: Um vídeo que dobra a cada dia: o modelo e onde ele deixa de valer (item a).",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "questao-05-b",
+            "statement": "Questão 5: Um vídeo que dobra a cada dia: o modelo e onde ele deixa de valer (item b).",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "questao-05-c",
+            "statement": "Questão 5: Um vídeo que dobra a cada dia: o modelo e onde ele deixa de valer (item c).",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "questao-06-a",
+            "statement": "Questão 6: Moedas que viram de três em três: conjectura, contraexemplo e o que não muda (item a).",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "questao-06-b",
+            "statement": "Questão 6: Moedas que viram de três em três: conjectura, contraexemplo e o que não muda (item b).",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          },
+          {
+            "key": "questao-06-c",
+            "statement": "Questão 6: Moedas que viram de três em três: conjectura, contraexemplo e o que não muda (item c).",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          }
+        ],
+        "skillsPracticed": ["planejar", "testar"],
+        "curricularReferences": [],
+        "startingInstructions": "São 6 questões, cada uma com os itens a, b e c, em trechos com pausa. Nos itens a e b a resposta é um número, no teclado da tela. No item c, monte a resposta nas três partes que a questão pede, do seu jeito: escrevendo, desenhando ou falando, e revise com os critérios antes de guardar. A folha de consulta fica no topo e consultar não tira ponto. O Zappy lê cada item. A correção aparece depois de entregar. A prova de verdade tem 3 horas.",
+        "playtestProcedure": [],
+        "homeGuide": null,
+        "professionalGuide": null,
+        "homeGuidance": [
+          "Leia sem enfatizar a resposta. Peça que a pessoa mostre sua estratégia.",
+          "Depois da correção, proponha outro caso e registre o apoio utilizado."
+        ],
+        "professionalGuidance": [
+          "Conferir a relação matemática e as condições do enunciado.",
+          "Usar a rubrica para justificativas; quantidade de texto não determina correção.",
+          "Seis questões de até 20 pontos; a=4, b=6, c=10 na rubrica deste simulado. Métodos alternativos corretos são aceitos.",
+          "A conclusão registra a entrega, não uma nota de aprovação. A pontuação ponderada Canguru deve ser calculada pela regra acima após encerrar; o player nativo não soma esses pesos automaticamente."
+        ],
+        "variants": [
+          {
+            "key": "prova",
+            "title": "OBMEP 3 · 2ª fase",
+            "modality": "interactive",
+            "interactionPolicy": {
+              "mode": "assessment"
+            },
+            "audience": "home",
+            "devices": ["desktop", "tablet", "phone"],
+            "format": "solve",
+            "authorialContribution": "Construir uma solução, registrar o raciocínio e conferir as condições.",
+            "requiredChanges": [],
+            "baseline": null,
+            "solution": null,
+            "estimatedMinutes": 180,
+            "prerequisites": [],
+            "supports": [
+              "Conectar casos concretos, representações e provas. Trabalhar por marcos, com autonomia progressiva e revisão de premissas."
+            ],
+            "alternatives": [
+              "Responder por desenho ou fala com registro fiel por quem acompanha.",
+              "Usar botões e teclado quando o gesto motor não é o objetivo."
+            ],
+            "steps": [
+              {
+                "key": "questao-01-a",
+                "title": "Questão 1 · item a",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Uma dívida começa em 1000 reais. Plano A, juros simples: mais 120 reais por mês. Plano B, juros compostos: mais 10% da dívida anterior.\n\na) No plano B, quanto é a dívida no mês 2?",
+                    "hints": [],
+                    "kind": "numeric",
+                    "config": {
+                      "answerLabel": "Resposta",
+                      "acceptedForms": ["integer"],
+                      "unit": {
+                        "symbol": "reais"
+                      }
+                    },
+                    "solution": {
+                      "value": 1210,
+                      "tolerance": 0,
+                      "misreads": [
+                        {
+                          "value": 1200,
+                          "feedback": "Somou 100 reais nos dois meses, como nos juros simples. No mês 2, os 10% são de 1100, a dívida do mês anterior: 110 reais.",
+                          "kind": "relation"
+                        },
+                        {
+                          "value": 210,
+                          "feedback": "Esses são os juros dos dois meses. A pergunta é quanto é a dívida.",
+                          "kind": "question"
+                        },
+                        {
+                          "value": 1240,
+                          "feedback": "Essa é a dívida do plano A no mês 2. A pergunta é sobre o plano B.",
+                          "kind": "question"
+                        }
+                      ],
+                      "explanation": "Siga mês a mês. Mês 1: 10% de 1000 são 100, e a dívida vai a 1100. Mês 2: 10% de 1100 são 110, e a dívida vai a 1210 reais. Os juros cresceram porque incidem também sobre os 100 do mês 1.",
+                      "alternatePath": {
+                        "label": "pelo fator",
+                        "text": "Somar 10% é multiplicar por 1,1. Dois meses: 1000 × 1,1 × 1,1 = 1000 × 1,21 = 1210 reais."
+                      }
+                    },
+                    "figure": {
+                      "kind": "explorador",
+                      "title": "Os dois planos, mês a mês",
+                      "description": "Duas fileiras de cartões, uma por plano. Plano A, juros simples: 1000 reais no mês 0, uma seta com mais 120 e 1120 no mês 1. Plano B, juros compostos: 1000 no mês 0, uma seta com mais 10% e 1100 no mês 1. O mês 2 dos dois planos está em branco, com um ponto de interrogação.",
+                      "desenho": "vf2-juros",
+                      "valores": {
+                        "inicial": "1000",
+                        "acrescimo": 120,
+                        "taxa": 10,
+                        "moeda": "reais"
+                      }
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "visionario-aula-07",
+                  "problemFamilyKey": "simulado-visionario:obmep-3-fase-2:q1:a",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "exam.mo.obmep-3-fase-2.v2.1a"
+                },
+                "criterionKeys": ["questao-01-a"],
+                "assets": []
+              },
+              {
+                "key": "questao-01-b",
+                "title": "Questão 1 · item b",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Uma dívida começa em 1000 reais. Plano A, juros simples: mais 120 reais por mês. Plano B, juros compostos: mais 10% da dívida anterior.\n\nb) Em que mês a dívida do plano B passa a ser maior que a do plano A?",
+                    "hints": [],
+                    "kind": "numeric",
+                    "config": {
+                      "answerLabel": "Resposta",
+                      "acceptedForms": ["integer"],
+                      "unit": {
+                        "symbol": "(o número do mês)"
+                      }
+                    },
+                    "solution": {
+                      "value": 5,
+                      "tolerance": 0,
+                      "misreads": [
+                        {
+                          "value": 3,
+                          "feedback": "No mês 3, o que o plano B soma (121 reais) passa os 120 do A. Mas a dívida B ainda é menor: 1331 contra 1360. Ela só passa a A no mês 5.",
+                          "kind": "relation"
+                        },
+                        {
+                          "value": 1,
+                          "feedback": "Faltou testar: no mês 1, o plano B soma 100 reais e o A, 120. Os juros compostos começam atrás.",
+                          "kind": "test"
+                        },
+                        {
+                          "value": 1610,
+                          "feedback": "Essa é a dívida do plano B no mês 5 (1610,51 reais). A pergunta é em que mês ela passa a do A.",
+                          "kind": "question"
+                        }
+                      ],
+                      "explanation": "Faça a tabela. Plano A: 1120, 1240, 1360, 1480, 1600. Plano B (arredondando): 1100, 1210, 1331, 1464, 1611. Nos meses 1 a 4, A é maior; no mês 5, B tem 1610,51 e A, 1600. É o mês 5.",
+                      "alternatePath": {
+                        "label": "pela diferença",
+                        "text": "Acompanhe A − B: 20, 30, 29, 16 e, no mês 5, −10,51. O que B soma por mês passa os 120 de A no mês 3, mas B ainda leva dois meses para tirar o atraso."
+                      }
+                    },
+                    "figure": {
+                      "kind": "explorador",
+                      "title": "Os dois planos, mês a mês",
+                      "description": "Duas fileiras de cartões, uma por plano. Plano A, juros simples: 1000 reais no mês 0, uma seta com mais 120 e 1120 no mês 1. Plano B, juros compostos: 1000 no mês 0, uma seta com mais 10% e 1100 no mês 1. O mês 2 dos dois planos está em branco, com um ponto de interrogação.",
+                      "desenho": "vf2-juros",
+                      "valores": {
+                        "inicial": "1000",
+                        "acrescimo": 120,
+                        "taxa": 10,
+                        "moeda": "reais"
+                      }
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "visionario-aula-07",
+                  "problemFamilyKey": "simulado-visionario:obmep-3-fase-2:q1:b",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "exam.mo.obmep-3-fase-2.v2.1b"
+                },
+                "criterionKeys": ["questao-01-b"],
+                "assets": []
+              },
+              {
+                "key": "questao-01-c",
+                "title": "Questão 1 · item c",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Uma dívida começa em 1000 reais. Plano A, juros simples: mais 120 reais por mês. Plano B, juros compostos: mais 10% da dívida anterior.\n\nc) Regra dos 70: a x% ao mês, a dívida dobra em cerca de 70 ÷ x meses. Vale sempre?",
+                    "hints": [],
+                    "kind": "justification",
+                    "config": {
+                      "answerLabel": "Explique do seu jeito",
+                      "maxLength": 4000,
+                      "partPrompts": [
+                        {
+                          "label": "O que eu afirmo",
+                          "placeholder": "A regra vale para qualquer taxa? Diga com que taxas ela acerta e com quais erra."
+                        },
+                        {
+                          "label": "Um caso que a contraria",
+                          "placeholder": "Uma taxa em que a regra erra, com a conta da dívida mês a mês."
+                        },
+                        {
+                          "label": "Onde ela acerta",
+                          "placeholder": "Uma taxa em que a regra funciona, conferida com a conta."
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "sampleResponse": "O que eu afirmo: Não vale para qualquer taxa. A regra dos 70 acerta bem com taxas pequenas e erra muito com taxas grandes.\nUm caso que a contraria: A 70% ao mês, a regra diz que a dívida dobra em 70 ÷ 70 = 1 mês. Mas 1000 reais viram 1700 no 1º mês: não dobrou. Só passa do dobro no 2º mês, com 2890. A regra é uma aproximação feita para taxas pequenas; com taxas grandes, a dívida cresce aos saltos, um por mês, e 70 ÷ x deixa de acompanhar.\nOnde ela acerta: A 10% ao mês, a regra dá 7 meses, e a conta dá 1949 reais no mês 7 e 2144 no mês 8: dobra entre os dois, perto de 7. A 1% ao mês, dá 70 meses, e 1,01 elevado a 70 é cerca de 2,007: quase exato.",
+                      "rubric": [
+                        "10 pontos: Responde que não vale para qualquer taxa, dá um contraexemplo com conta (uma taxa grande, como 70% ou 100%) e confere que a regra acerta numa taxa pequena (10% ou 1%).",
+                        "6 pontos: Dá um contraexemplo com conta, mas não mostra onde a regra serve; ou diz que ela só serve para taxas pequenas sem calcular nenhum caso em que falha.",
+                        "2 pontos: Só diz que não vale (ou que \"é aproximada\"), sem nenhuma taxa calculada.",
+                        "0 ponto: Em branco, ou afirma que vale para qualquer taxa."
+                      ],
+                      "explanation": "O que eu afirmo: Não vale para qualquer taxa. A regra dos 70 acerta bem com taxas pequenas e erra muito com taxas grandes.\nUm caso que a contraria: A 70% ao mês, a regra diz que a dívida dobra em 70 ÷ 70 = 1 mês. Mas 1000 reais viram 1700 no 1º mês: não dobrou. Só passa do dobro no 2º mês, com 2890. A regra é uma aproximação feita para taxas pequenas; com taxas grandes, a dívida cresce aos saltos, um por mês, e 70 ÷ x deixa de acompanhar.\nOnde ela acerta: A 10% ao mês, a regra dá 7 meses, e a conta dá 1949 reais no mês 7 e 2144 no mês 8: dobra entre os dois, perto de 7. A 1% ao mês, dá 70 meses, e 1,01 elevado a 70 é cerca de 2,007: quase exato.",
+                      "alternatePath": {
+                        "label": "com logaritmo",
+                        "text": "Dobrar pede (1 + x/100)ⁿ = 2, ou n = log 2 ÷ log(1 + x/100). A 10%: 0,301 ÷ 0,041 ≈ 7,3 meses, e a regra diz 7. A 70%: 0,301 ÷ 0,230 ≈ 1,3 mês, e a regra diz 1. Só para x pequeno log(1 + x/100) fica perto de 0,0043 × x, e a conta vira cerca de 70 ÷ x."
+                      },
+                      "variation": {
+                        "prompt": "E se, no plano A, a dívida subisse 150 reais por mês?",
+                        "answer": "O plano B passaria o A só no mês 9: 2357,95 contra 2350 (no mês 8, 2143,59 contra 2200). Um acréscimo fixo maior só adia: o fator sempre acaba passando a soma fixa."
+                      },
+                      "comparison": {
+                        "answers": [
+                          "Vale. Testei a 10%: a regra diz 7 meses, e no mês 7 a dívida é 1949, quase o dobro. A 5%: diz 14 meses, e 1,05 elevado a 14 dá cerca de 1,98. Funciona.",
+                          "Não vale para qualquer taxa. A 100% ao mês, a regra diz 0,7 mês, mas a dívida só dobra no fim do 1º mês. A 10%, ela serve: diz 7 meses, e a dívida dobra entre o mês 7 e o 8."
+                        ],
+                        "better": 1,
+                        "why": "A resposta 2 cumpre os três critérios: responde, dá um caso que contraria a regra, com conta, e confere onde ela serve. A 1 só testou taxas pequenas e concluiu que vale sempre: falta o critério 2, procurar um caso que contrarie a regra."
+                      },
+                      "investigate": {
+                        "kind": "compound-doubling",
+                        "label": "taxa ao mês (%)",
+                        "min": 1,
+                        "max": 100,
+                        "value": 10,
+                        "params": {}
+                      }
+                    },
+                    "figure": {
+                      "kind": "explorador",
+                      "title": "Os dois planos, mês a mês",
+                      "description": "Duas fileiras de cartões, uma por plano. Plano A, juros simples: 1000 reais no mês 0, uma seta com mais 120 e 1120 no mês 1. Plano B, juros compostos: 1000 no mês 0, uma seta com mais 10% e 1100 no mês 1. O mês 2 dos dois planos está em branco, com um ponto de interrogação.",
+                      "desenho": "vf2-juros",
+                      "valores": {
+                        "inicial": "1000",
+                        "acrescimo": 120,
+                        "taxa": 10,
+                        "moeda": "reais"
+                      }
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "visionario-aula-07",
+                  "problemFamilyKey": "simulado-visionario:obmep-3-fase-2:q1:c",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "exam.mo.obmep-3-fase-2.v2.1c"
+                },
+                "criterionKeys": ["questao-01-c"],
+                "assets": []
+              },
+              {
+                "key": "questao-02-a",
+                "title": "Questão 2 · item a",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Um robô vai de A a B só para a direita ou para cima. A grade tem 4 quarteirões por 3; o cruzamento P está fechado.\n\na) Se P estivesse aberto, quantos caminhos haveria de A a B?",
+                    "hints": [],
+                    "kind": "numeric",
+                    "config": {
+                      "answerLabel": "Resposta",
+                      "acceptedForms": ["integer"],
+                      "unit": {
+                        "symbol": "caminhos"
+                      }
+                    },
+                    "solution": {
+                      "value": 35,
+                      "tolerance": 0,
+                      "misreads": [
+                        {
+                          "value": 12,
+                          "feedback": "Multiplicou 4 × 3, como se contasse quarteirões. Os caminhos são as ordens possíveis dos 7 passos.",
+                          "kind": "relation"
+                        },
+                        {
+                          "value": 7,
+                          "feedback": "Esse é o número de passos de cada caminho (4 + 3). A pergunta é quantos caminhos há.",
+                          "kind": "question"
+                        },
+                        {
+                          "value": 128,
+                          "feedback": "Contou 2 escolhas em cada um dos 7 passos, 2⁷. Mas todo caminho tem exatamente 4 passos para a direita e 3 para cima.",
+                          "kind": "cases"
+                        }
+                      ],
+                      "explanation": "Em cada cruzamento, escreva quantos caminhos chegam até ele: a soma do que chega pela esquerda com o que chega por baixo. De baixo para cima, as linhas ficam 1, 1, 1, 1, 1; 1, 2, 3, 4, 5; 1, 3, 6, 10, 15; e 1, 4, 10, 20, 35. Em B, 35."
+                    },
+                    "figure": {
+                      "kind": "explorador",
+                      "title": "A grade de ruas, de A até B",
+                      "description": "Uma grade de ruas com 4 quarteirões na largura e 3 na altura. A fica no canto de baixo, à esquerda; B, no canto de cima, à direita. O cruzamento P, a 2 quarteirões à direita de A e 1 acima, tem um X: está fechado. Ao lado, setas para a direita e para cima.",
+                      "desenho": "vf2-grade",
+                      "valores": {
+                        "largura": 4,
+                        "altura": 3,
+                        "fechado": [2, 1]
+                      }
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "visionario-aula-12",
+                  "problemFamilyKey": "simulado-visionario:obmep-3-fase-2:q2:a",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "exam.mo.obmep-3-fase-2.v2.2a"
+                },
+                "criterionKeys": ["questao-02-a"],
+                "assets": []
+              },
+              {
+                "key": "questao-02-b",
+                "title": "Questão 2 · item b",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Um robô vai de A a B só para a direita ou para cima. A grade tem 4 quarteirões por 3; o cruzamento P está fechado.\n\nb) Com P fechado, quantos caminhos há de A a B?",
+                    "hints": [],
+                    "kind": "numeric",
+                    "config": {
+                      "answerLabel": "Resposta",
+                      "acceptedForms": ["integer"],
+                      "unit": {
+                        "symbol": "caminhos"
+                      }
+                    },
+                    "solution": {
+                      "value": 17,
+                      "tolerance": 0,
+                      "misreads": [
+                        {
+                          "value": 18,
+                          "feedback": "Esses são os caminhos que passam por P. A pergunta é os que não passam: 35 − 18.",
+                          "kind": "question"
+                        },
+                        {
+                          "value": 26,
+                          "feedback": "Tirou 3 + 6 = 9. Cada um dos 3 caminhos até P continua por qualquer um dos 6 até B: passam por P 3 × 6 = 18.",
+                          "kind": "relation"
+                        },
+                        {
+                          "value": 34,
+                          "feedback": "Tirou um caminho só. Por P passam muitos caminhos: 3 até P, cada um seguido de 6 até B.",
+                          "kind": "cases"
+                        }
+                      ],
+                      "explanation": "Conte os que passam por P e tire do total. De A até P (2 para a direita, 1 para cima): 3 caminhos. De P até B (2 e 2): 6. Cada um dos 3 se emenda em cada um dos 6: 18 passam por P. Sem P: 35 − 18 = 17.",
+                      "alternatePath": {
+                        "label": "com 0 em P",
+                        "text": "Refaça a tabela das somas pondo 0 no P: nada passa por ali. As linhas ficam 1, 1, 1, 1, 1; 1, 2, 0, 1, 2; 1, 3, 3, 4, 6; e 1, 4, 7, 11, 17. Em B, 17."
+                      }
+                    },
+                    "figure": {
+                      "kind": "explorador",
+                      "title": "A grade de ruas, de A até B",
+                      "description": "Uma grade de ruas com 4 quarteirões na largura e 3 na altura. A fica no canto de baixo, à esquerda; B, no canto de cima, à direita. O cruzamento P, a 2 quarteirões à direita de A e 1 acima, tem um X: está fechado. Ao lado, setas para a direita e para cima.",
+                      "desenho": "vf2-grade",
+                      "valores": {
+                        "largura": 4,
+                        "altura": 3,
+                        "fechado": [2, 1]
+                      }
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "visionario-aula-12",
+                  "problemFamilyKey": "simulado-visionario:obmep-3-fase-2:q2:b",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "exam.mo.obmep-3-fase-2.v2.2b"
+                },
+                "criterionKeys": ["questao-02-b"],
+                "assets": []
+              },
+              {
+                "key": "questao-02-c",
+                "title": "Questão 2 · item c",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Um robô vai de A a B só para a direita ou para cima. A grade tem 4 quarteirões por 3; o cruzamento P está fechado.\n\nc) Numa grade de m por n quarteirões, quantos caminhos há de A a B? Explique por quê.",
+                    "hints": [],
+                    "kind": "justification",
+                    "config": {
+                      "answerLabel": "Explique do seu jeito",
+                      "maxLength": 4000,
+                      "partPrompts": [
+                        {
+                          "label": "A minha conta",
+                          "placeholder": "A regra para m por n quarteirões, em palavras ou em símbolos."
+                        },
+                        {
+                          "label": "Por que ela vale",
+                          "placeholder": "O que todo caminho tem em comum? Mostre como cada caminho vira uma escolha, sem contar nenhum duas vezes."
+                        },
+                        {
+                          "label": "Como conferi",
+                          "placeholder": "Teste numa grade pequena, desenhando os caminhos, e na grade 4 por 3 do item a."
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "sampleResponse": "A minha conta: Há tantos caminhos quanto jeitos de escolher, entre os m + n passos, quais n são para cima: C(m + n, n) = (m + n)! ÷ (m! × n!).\nPor que ela vale: Todo caminho tem exatamente m passos para a direita (D) e n para cima (C), m + n ao todo, numa certa ordem. Escolhidos os lugares dos n passos C, o caminho está decidido; e caminhos diferentes têm esses lugares diferentes. Então contar caminhos é contar essas escolhas.\nComo conferi: Na grade 2 por 1 desenhei 3 caminhos (DDC, DCD, CDD), e C(3, 1) = 3. Na 4 por 3: C(7, 3) = 7 × 6 × 5 ÷ (3 × 2 × 1) = 35, como no item a.",
+                      "rubric": [
+                        "10 pontos: Dá a regra (escolher os n passos para cima entre os m + n, em símbolos ou em palavras), explica por que cada caminho corresponde a uma única escolha e confere numa grade pequena e com os 35 do item a.",
+                        "6 pontos: Dá a regra certa e confere com casos, sem explicar por que ela conta cada caminho uma vez; ou explica a ideia dos passos sem chegar a uma conta.",
+                        "2 pontos: Só lista caminhos de grades pequenas, sem regra; ou dá uma regra que falha, como m × n.",
+                        "0 ponto: Em branco, ou uma regra sem relação com os caminhos."
+                      ],
+                      "explanation": "A minha conta: Há tantos caminhos quanto jeitos de escolher, entre os m + n passos, quais n são para cima: C(m + n, n) = (m + n)! ÷ (m! × n!).\nPor que ela vale: Todo caminho tem exatamente m passos para a direita (D) e n para cima (C), m + n ao todo, numa certa ordem. Escolhidos os lugares dos n passos C, o caminho está decidido; e caminhos diferentes têm esses lugares diferentes. Então contar caminhos é contar essas escolhas.\nComo conferi: Na grade 2 por 1 desenhei 3 caminhos (DDC, DCD, CDD), e C(3, 1) = 3. Na 4 por 3: C(7, 3) = 7 × 6 × 5 ÷ (3 × 2 × 1) = 35, como no item a.",
+                      "alternatePath": {
+                        "label": "pela soma dos vizinhos",
+                        "text": "Em cada cruzamento, os caminhos que chegam são a soma dos que chegam ao vizinho da esquerda e ao de baixo, e as bordas têm 1. Os números formam o triângulo de Pascal: no canto m por n aparece C(m + n, n)."
+                      },
+                      "variation": {
+                        "prompt": "E se o cruzamento fechado ficasse logo acima de A, em vez de P?",
+                        "answer": "Sobrariam 20 caminhos. Passam por ali 1 × 15 = 15 (dele até B são 4 passos D e 2 C, C(6, 2) = 15), e 35 − 15 = 20. Confere: os 20 que sobram começam com um passo para a direita, C(6, 3) = 20."
+                      },
+                      "comparison": {
+                        "answers": [
+                          "São C(m + n, n) caminhos. Testei: na 4 por 3 dá 35, e na 2 por 2 dá 6, como desenhei.",
+                          "Todo caminho tem m passos D e n passos C. Escolher onde ficam os n passos C decide o caminho, então são C(m + n, n). Conferi: na 2 por 2, C(4, 2) = 6, e desenhei os 6."
+                        ],
+                        "better": 1,
+                        "why": "A resposta 2 cumpre os três critérios: dá a regra, explica por que cada caminho é uma escolha dos lugares dos passos C e confere desenhando. A 1 tem a regra e confere, mas não diz por que ela vale: falta o critério 2."
+                      }
+                    },
+                    "figure": {
+                      "kind": "explorador",
+                      "title": "A grade de ruas, de A até B",
+                      "description": "Uma grade de ruas com 4 quarteirões na largura e 3 na altura. A fica no canto de baixo, à esquerda; B, no canto de cima, à direita. O cruzamento P, a 2 quarteirões à direita de A e 1 acima, tem um X: está fechado. Ao lado, setas para a direita e para cima.",
+                      "desenho": "vf2-grade",
+                      "valores": {
+                        "largura": 4,
+                        "altura": 3,
+                        "fechado": [2, 1]
+                      }
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "visionario-aula-12",
+                  "problemFamilyKey": "simulado-visionario:obmep-3-fase-2:q2:c",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "exam.mo.obmep-3-fase-2.v2.2c"
+                },
+                "criterionKeys": ["questao-02-c"],
+                "assets": []
+              },
+              {
+                "key": "questao-03-a",
+                "title": "Questão 3 · item a",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Um piso é coberto por peças com forma de polígonos regulares, sem buracos nem sobreposições. Em cada canto, os ângulos das peças que se encontram somam 360°.\n\na) Quanto mede cada ângulo interno de um hexágono regular?",
+                    "hints": [],
+                    "kind": "numeric",
+                    "config": {
+                      "answerLabel": "Resposta",
+                      "acceptedForms": ["integer"],
+                      "unit": {
+                        "symbol": "graus"
+                      }
+                    },
+                    "solution": {
+                      "value": 120,
+                      "tolerance": 0,
+                      "misreads": [
+                        {
+                          "value": 60,
+                          "feedback": "Esse é o ângulo de cada triângulo no centro do hexágono. No canto, o ângulo interno junta dois deles: 60° + 60°.",
+                          "kind": "relation"
+                        },
+                        {
+                          "value": 720,
+                          "feedback": "Essa é a soma dos 6 ângulos internos. A pergunta é cada um: 720 ÷ 6.",
+                          "kind": "question"
+                        }
+                      ],
+                      "explanation": "Ligue o centro aos 6 cantos: o hexágono vira 6 triângulos equiláteros, com ângulos de 60°. Em cada canto do hexágono encontram-se dois deles: 60° + 60° = 120°.",
+                      "alternatePath": {
+                        "label": "pela soma dos ângulos",
+                        "text": "As diagonais que saem de um canto cortam o hexágono em 4 triângulos: 4 × 180° = 720°. Divididos pelos 6 cantos, 120° cada."
+                      }
+                    },
+                    "figure": {
+                      "kind": "explorador",
+                      "title": "Um canto de quadrados e duas peças soltas",
+                      "description": "À esquerda, quatro quadrados se encontram num canto, marcado com um ponto. No meio, um hexágono regular solto, com um ângulo marcado com um ponto de interrogação. À direita, um pentágono regular solto, também com um ângulo marcado com um ponto de interrogação.",
+                      "desenho": "vf2-ladrilhos",
+                      "valores": {
+                        "pecas": ["quadrados num canto", "hexágono regular", "pentágono regular"]
+                      }
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "visionario-aula-14",
+                  "problemFamilyKey": "simulado-visionario:obmep-3-fase-2:q3:a",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "exam.mo.obmep-3-fase-2.v2.3a"
+                },
+                "criterionKeys": ["questao-03-a"],
+                "assets": []
+              },
+              {
+                "key": "questao-03-b",
+                "title": "Questão 3 · item b",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Um piso é coberto por peças com forma de polígonos regulares, sem buracos nem sobreposições. Em cada canto, os ângulos das peças que se encontram somam 360°.\n\nb) Noutro piso, cada canto junta um quadrado e dois polígonos regulares iguais. Quantos lados tem cada um?",
+                    "hints": [],
+                    "kind": "numeric",
+                    "config": {
+                      "answerLabel": "Resposta",
+                      "acceptedForms": ["integer"],
+                      "unit": {
+                        "symbol": "lados"
+                      }
+                    },
+                    "solution": {
+                      "value": 8,
+                      "tolerance": 0,
+                      "misreads": [
+                        {
+                          "value": 135,
+                          "feedback": "Esse é o ângulo de cada polígono. A pergunta é quantos lados ele tem: o polígono regular de 135° é o octógono.",
+                          "kind": "question"
+                        },
+                        {
+                          "value": 6,
+                          "feedback": "Faltou testar: com hexágonos, o canto teria 90° + 120° + 120° = 330°, e sobraria um buraco de 30°.",
+                          "kind": "test"
+                        }
+                      ],
+                      "explanation": "O quadrado leva 90° do canto; sobram 270° para os dois iguais, 135° cada. Teste os polígonos regulares: triângulo 60°, quadrado 90°, pentágono 108°, hexágono 120°, heptágono cerca de 128,6°, octógono 135°. São octógonos: 8 lados.",
+                      "alternatePath": {
+                        "label": "pelo ângulo de fora",
+                        "text": "Num polígono regular, o que falta ao ângulo interno para 180° é 360° dividido pelo número de lados. Aqui, 180° − 135° = 45°, e 360 ÷ 45 = 8 lados."
+                      }
+                    },
+                    "figure": {
+                      "kind": "explorador",
+                      "title": "Um canto de quadrados e duas peças soltas",
+                      "description": "À esquerda, quatro quadrados se encontram num canto, marcado com um ponto. No meio, um hexágono regular solto, com um ângulo marcado com um ponto de interrogação. À direita, um pentágono regular solto, também com um ângulo marcado com um ponto de interrogação.",
+                      "desenho": "vf2-ladrilhos",
+                      "valores": {
+                        "pecas": ["quadrados num canto", "hexágono regular", "pentágono regular"]
+                      }
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "visionario-aula-14",
+                  "problemFamilyKey": "simulado-visionario:obmep-3-fase-2:q3:b",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "exam.mo.obmep-3-fase-2.v2.3b"
+                },
+                "criterionKeys": ["questao-03-b"],
+                "assets": []
+              },
+              {
+                "key": "questao-03-c",
+                "title": "Questão 3 · item c",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Um piso é coberto por peças com forma de polígonos regulares, sem buracos nem sobreposições. Em cada canto, os ângulos das peças que se encontram somam 360°.\n\nc) Por que não dá para cobrir um piso só com pentágonos regulares?",
+                    "hints": [],
+                    "kind": "justification",
+                    "config": {
+                      "answerLabel": "Explique do seu jeito",
+                      "maxLength": 4000,
+                      "partPrompts": [
+                        {
+                          "label": "O que eu afirmo",
+                          "placeholder": "O que acontece quando pentágonos regulares se juntam num canto."
+                        },
+                        {
+                          "label": "Por quê",
+                          "placeholder": "De onde vem o ângulo do pentágono e por que nenhum número de peças fecha o canto."
+                        },
+                        {
+                          "label": "Como conferi",
+                          "placeholder": "Compare com um polígono que ladrilha, com a conta dos ângulos."
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "sampleResponse": "O que eu afirmo: Pentágonos regulares iguais nunca fecham um canto: ou deixam um buraco, ou se sobrepõem.\nPor quê: O pentágono se divide em 3 triângulos: 3 × 180° = 540°, e cada ângulo mede 540° ÷ 5 = 108°. Num canto, os ângulos têm de somar exatamente 360°. Três pentágonos somam 324° e deixam um buraco de 36°; quatro somam 432° e se sobrepõem. Como 360 não é múltiplo de 108, nenhum número de pentágonos serve. Mesmo se um canto caísse no meio do lado de outra peça, sobrariam 180°, e 180 também não é múltiplo de 108.\nComo conferi: Conferi com os que ladrilham: o triângulo tem 60° e 6 × 60° = 360°; o quadrado, 90° e 4 × 90° = 360°; o hexágono, 120° e 3 × 120° = 360°. Os três têm um ângulo que divide 360; o pentágono, não.",
+                      "rubric": [
+                        "10 pontos: Justifica os 108° do pentágono, mostra que 3 peças deixam buraco e 4 se sobrepõem (360 não é múltiplo de 108) e confere com um polígono que ladrilha.",
+                        "6 pontos: Mostra que 3 pentágonos dão 324° e 4 dão 432° sem justificar os 108°; ou justifica os 108° e só diz que \"não fecha\", sem testar 3 e 4 peças.",
+                        "2 pontos: Só diz que \"os ângulos não encaixam\", ou mostra um desenho sem conta.",
+                        "0 ponto: Em branco, ou afirma que os pentágonos regulares ladrilham."
+                      ],
+                      "explanation": "O que eu afirmo: Pentágonos regulares iguais nunca fecham um canto: ou deixam um buraco, ou se sobrepõem.\nPor quê: O pentágono se divide em 3 triângulos: 3 × 180° = 540°, e cada ângulo mede 540° ÷ 5 = 108°. Num canto, os ângulos têm de somar exatamente 360°. Três pentágonos somam 324° e deixam um buraco de 36°; quatro somam 432° e se sobrepõem. Como 360 não é múltiplo de 108, nenhum número de pentágonos serve. Mesmo se um canto caísse no meio do lado de outra peça, sobrariam 180°, e 180 também não é múltiplo de 108.\nComo conferi: Conferi com os que ladrilham: o triângulo tem 60° e 6 × 60° = 360°; o quadrado, 90° e 4 × 90° = 360°; o hexágono, 120° e 3 × 120° = 360°. Os três têm um ângulo que divide 360; o pentágono, não.",
+                      "alternatePath": {
+                        "label": "por todos os polígonos",
+                        "text": "Os ângulos dos polígonos regulares crescem com o número de lados: 60°, 90°, 108°, 120°, cerca de 128,6°, 135°… e ficam abaixo de 180°. Para ladrilhar sozinho, o ângulo tem de dividir 360°: só 60°, 90° e 120°, porque acima de 120° caberiam mais de 2 e menos de 3 peças. O 108° fica entre 90° e 120° e não divide 360."
+                      },
+                      "variation": {
+                        "prompt": "E se o piso fosse só de octógonos regulares?",
+                        "answer": "Não ladrilharia: 2 × 135° = 270° deixa buraco e 3 × 135° = 405° se sobrepõe. Por isso o piso do item b precisa dos quadrados: 135° + 135° + 90° = 360°."
+                      },
+                      "comparison": {
+                        "answers": [
+                          "Cada ângulo do pentágono regular mede 540° ÷ 5 = 108°. Três somam 324° e deixam um buraco; quatro somam 432° e se sobrepõem. Então o pentágono não ladrilha.",
+                          "O pentágono se divide em 3 triângulos: 540° ÷ 5 = 108° por ângulo. Num canto precisa dar 360°, mas 3 dão 324° e 4 dão 432°: não ladrilha. Conferi com o hexágono: 3 × 120° = 360°, e ele ladrilha."
+                        ],
+                        "better": 1,
+                        "why": "A resposta 2 cumpre os três critérios: afirma, explica de onde vêm os 108° e por que nenhum número de peças fecha 360°, e confere com o hexágono. A 1 tem a afirmação e o porquê, mas não confere com um polígono que ladrilha: falta o critério 3."
+                      }
+                    },
+                    "figure": {
+                      "kind": "explorador",
+                      "title": "Um canto de quadrados e duas peças soltas",
+                      "description": "À esquerda, quatro quadrados se encontram num canto, marcado com um ponto. No meio, um hexágono regular solto, com um ângulo marcado com um ponto de interrogação. À direita, um pentágono regular solto, também com um ângulo marcado com um ponto de interrogação.",
+                      "desenho": "vf2-ladrilhos",
+                      "valores": {
+                        "pecas": ["quadrados num canto", "hexágono regular", "pentágono regular"]
+                      }
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "visionario-aula-14",
+                  "problemFamilyKey": "simulado-visionario:obmep-3-fase-2:q3:c",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "exam.mo.obmep-3-fase-2.v2.3c"
+                },
+                "criterionKeys": ["questao-03-c"],
+                "assets": []
+              },
+              {
+                "key": "questao-04-a",
+                "title": "Questão 4 · item a",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Duas turmas de 8 alunos fizeram a mesma prova, com notas de 0 a 10. A figura mostra a nota de cada aluno.\n\na) Qual é a média das notas da turma B?",
+                    "hints": [],
+                    "kind": "numeric",
+                    "config": {
+                      "answerLabel": "Resposta",
+                      "acceptedForms": ["integer"]
+                    },
+                    "solution": {
+                      "value": 7,
+                      "tolerance": 0,
+                      "misreads": [
+                        {
+                          "value": 56,
+                          "feedback": "Essa é a soma das notas. A média divide a soma pelos 8 alunos.",
+                          "kind": "question"
+                        },
+                        {
+                          "value": 9,
+                          "feedback": "9 é a nota do meio, com as notas em ordem (a mediana). A média soma tudo e divide por 8: 56 ÷ 8.",
+                          "kind": "relation"
+                        },
+                        {
+                          "value": 8,
+                          "feedback": "Dividiu 56 por 7: contou um aluno a menos. A turma tem 8 pontos no gráfico: 56 ÷ 8 = 7.",
+                          "kind": "cases"
+                        }
+                      ],
+                      "explanation": "Some as notas pelo gráfico: três 3 dão 9, três 9 dão 27 e dois 10 dão 20. Total: 9 + 27 + 20 = 56. Média: 56 ÷ 8 = 7.",
+                      "alternatePath": {
+                        "label": "pelo equilíbrio",
+                        "text": "Teste o 7: os três 3 ficam 12 pontos abaixo (3 × 4); os três 9 e os dois 10 ficam 6 + 6 = 12 acima. Abaixo e acima se equilibram, então a média é 7."
+                      }
+                    },
+                    "figure": {
+                      "kind": "explorador",
+                      "title": "As notas das duas turmas",
+                      "description": "Dois gráficos de pontos, cada um com as notas de 0 a 10, e um ponto por aluno. Turma A: duas notas 6, quatro notas 7 e duas notas 8. Turma B: três notas 3, três notas 9 e duas notas 10.",
+                      "desenho": "vf2-turmas",
+                      "valores": {
+                        "turmaA": [6, 6, 7, 7, 7, 7, 8, 8],
+                        "turmaB": [3, 3, 3, 9, 9, 9, 10, 10]
+                      }
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "visionario-aula-28",
+                  "problemFamilyKey": "simulado-visionario:obmep-3-fase-2:q4:a",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "exam.mo.obmep-3-fase-2.v2.4a"
+                },
+                "criterionKeys": ["questao-04-a"],
+                "assets": []
+              },
+              {
+                "key": "questao-04-b",
+                "title": "Questão 4 · item b",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Duas turmas de 8 alunos fizeram a mesma prova, com notas de 0 a 10. A figura mostra a nota de cada aluno.\n\nb) Na turma B, em média, a quantos pontos cada nota fica da média da turma?",
+                    "hints": [],
+                    "kind": "numeric",
+                    "config": {
+                      "answerLabel": "Resposta",
+                      "acceptedForms": ["integer"],
+                      "unit": {
+                        "symbol": "pontos"
+                      }
+                    },
+                    "solution": {
+                      "value": 3,
+                      "tolerance": 0,
+                      "misreads": [
+                        {
+                          "value": 0,
+                          "feedback": "Somou as diferenças com sinal: as de cima (+2, +2, +2, +3, +3) cancelam as de baixo (−4, −4, −4). Distância não tem sinal.",
+                          "kind": "relation"
+                        },
+                        {
+                          "value": 24,
+                          "feedback": "Essa é a soma das distâncias. Falta dividir pelos 8 alunos.",
+                          "kind": "question"
+                        }
+                      ],
+                      "explanation": "A média da turma B é 7. As três notas 3 ficam a 4 pontos dela; as três 9, a 2; as duas 10, a 3. Somam 12 + 6 + 6 = 24. Em média: 24 ÷ 8 = 3 pontos.",
+                      "alternatePath": {
+                        "label": "comparando com a turma A",
+                        "text": "Na turma A, as distâncias à média 7 somam 1 + 1 + 0 + 0 + 0 + 0 + 1 + 1 = 4: em média, meio ponto. As médias são iguais, mas as notas da B ficam 6 vezes mais longe."
+                      }
+                    },
+                    "figure": {
+                      "kind": "explorador",
+                      "title": "As notas das duas turmas",
+                      "description": "Dois gráficos de pontos, cada um com as notas de 0 a 10, e um ponto por aluno. Turma A: duas notas 6, quatro notas 7 e duas notas 8. Turma B: três notas 3, três notas 9 e duas notas 10.",
+                      "desenho": "vf2-turmas",
+                      "valores": {
+                        "turmaA": [6, 6, 7, 7, 7, 7, 8, 8],
+                        "turmaB": [3, 3, 3, 9, 9, 9, 10, 10]
+                      }
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "visionario-aula-28",
+                  "problemFamilyKey": "simulado-visionario:obmep-3-fase-2:q4:b",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "exam.mo.obmep-3-fase-2.v2.4b"
+                },
+                "criterionKeys": ["questao-04-b"],
+                "assets": []
+              },
+              {
+                "key": "questao-04-c",
+                "title": "Questão 4 · item c",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Duas turmas de 8 alunos fizeram a mesma prova, com notas de 0 a 10. A figura mostra a nota de cada aluno.\n\nc) A média basta para comparar as duas turmas? Explique o que ela mostra e o que esconde.",
+                    "hints": [],
+                    "kind": "justification",
+                    "config": {
+                      "answerLabel": "Explique do seu jeito",
+                      "maxLength": 4000,
+                      "partPrompts": [
+                        {
+                          "label": "O que a média mostra",
+                          "placeholder": "O que as duas turmas têm de igual, com os números."
+                        },
+                        {
+                          "label": "O que ela esconde",
+                          "placeholder": "O que a figura mostra e a média não. Use as notas das duas turmas."
+                        },
+                        {
+                          "label": "O que eu usaria junto",
+                          "placeholder": "Uma medida ou um gráfico que mostre a diferença, com os valores das duas turmas."
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "sampleResponse": "O que a média mostra: Não basta. A média mostra só que as duas turmas somaram o mesmo: 56 pontos em 8 alunos, média 7 nas duas.\nO que ela esconde: Ela esconde como as notas se espalham. Na turma A, todos ficaram entre 6 e 8. Na B, três alunos tiraram 3 e os outros cinco, 9 ou 10: os 12 pontos que faltam aos três 3 se compensam com os 12 que sobram nas notas altas. Só pela média, não se veem os três alunos com dificuldade.\nO que eu usaria junto: Junto da média, eu usaria uma medida de espalhamento: a amplitude (8 − 6 = 2 na A, 10 − 3 = 7 na B) ou a distância média à média (meio ponto na A, 3 na B). E mostraria o gráfico de pontos.",
+                      "rubric": [
+                        "10 pontos: Responde que não, explica que a média esconde o espalhamento (notas baixas e altas se compensam), usa as notas das turmas e propõe uma medida para usar junto (amplitude, distância média, gráfico).",
+                        "6 pontos: Mostra que as notas da B são mais espalhadas sem dizer o que a média esconde; ou explica a ideia sem usar as notas nem propor outra medida.",
+                        "2 pontos: Só diz que \"as notas são diferentes\", sem números nem motivo.",
+                        "0 ponto: Em branco, ou diz que a média basta."
+                      ],
+                      "explanation": "O que a média mostra: Não basta. A média mostra só que as duas turmas somaram o mesmo: 56 pontos em 8 alunos, média 7 nas duas.\nO que ela esconde: Ela esconde como as notas se espalham. Na turma A, todos ficaram entre 6 e 8. Na B, três alunos tiraram 3 e os outros cinco, 9 ou 10: os 12 pontos que faltam aos três 3 se compensam com os 12 que sobram nas notas altas. Só pela média, não se veem os três alunos com dificuldade.\nO que eu usaria junto: Junto da média, eu usaria uma medida de espalhamento: a amplitude (8 − 6 = 2 na A, 10 − 3 = 7 na B) ou a distância média à média (meio ponto na A, 3 na B). E mostraria o gráfico de pontos.",
+                      "alternatePath": {
+                        "label": "com um contraexemplo",
+                        "text": "Basta um exemplo: as notas 7, 7, 7, 7 e as notas 4, 4, 10, 10 têm média 7. Na primeira turma, ninguém ficou abaixo de 7; na segunda, metade tirou 4. A mesma média, situações diferentes."
+                      },
+                      "variation": {
+                        "prompt": "E se um aluno da turma B que tirou 3 refizesse a prova e tirasse 7?",
+                        "answer": "A soma iria a 56 − 3 + 7 = 60, e a média, a 60 ÷ 8 = 7,5. A amplitude não mudaria: ainda há notas 3 e 10. Cada medida enxerga uma parte."
+                      },
+                      "comparison": {
+                        "answers": [
+                          "Não basta. A média esconde o espalhamento: na turma B, as notas 3 se compensam com os 9 e 10, enquanto na A todas ficaram perto de 7.",
+                          "Não basta. A média esconde como as notas se espalham: na B, os três 3 se compensam com os 9 e 10. Eu usaria também a amplitude: 2 na A e 7 na B."
+                        ],
+                        "better": 1,
+                        "why": "A resposta 2 cumpre os três critérios: responde, explica o que a média esconde e propõe uma medida para usar junto, com os números das turmas. A 1 explica bem, mas não diz o que usar além da média: falta o critério 3."
+                      }
+                    },
+                    "figure": {
+                      "kind": "explorador",
+                      "title": "As notas das duas turmas",
+                      "description": "Dois gráficos de pontos, cada um com as notas de 0 a 10, e um ponto por aluno. Turma A: duas notas 6, quatro notas 7 e duas notas 8. Turma B: três notas 3, três notas 9 e duas notas 10.",
+                      "desenho": "vf2-turmas",
+                      "valores": {
+                        "turmaA": [6, 6, 7, 7, 7, 7, 8, 8],
+                        "turmaB": [3, 3, 3, 9, 9, 9, 10, 10]
+                      }
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "visionario-aula-28",
+                  "problemFamilyKey": "simulado-visionario:obmep-3-fase-2:q4:c",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "exam.mo.obmep-3-fase-2.v2.4c"
+                },
+                "criterionKeys": ["questao-04-c"],
+                "assets": []
+              },
+              {
+                "key": "questao-05-a",
+                "title": "Questão 5 · item a",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Um vídeo teve 100 visualizações no dia 0. Um modelo diz que as visualizações dobram a cada dia.\n\na) Pelo modelo, quantas visualizações o vídeo terá no dia 3?",
+                    "hints": [],
+                    "kind": "numeric",
+                    "config": {
+                      "answerLabel": "Resposta",
+                      "acceptedForms": ["integer"],
+                      "unit": {
+                        "symbol": "visualizações"
+                      }
+                    },
+                    "solution": {
+                      "value": 800,
+                      "tolerance": 0,
+                      "misreads": [
+                        {
+                          "value": 400,
+                          "feedback": "Parou no dia 2: contou o dia 0 como uma dobra. Do dia 0 ao dia 3 são 3 dobras: 200, 400, 800.",
+                          "kind": "cases"
+                        },
+                        {
+                          "value": 600,
+                          "feedback": "Fez 100 × 2 × 3, somando dobros. Dobrar 3 vezes é multiplicar por 2 × 2 × 2 = 8.",
+                          "kind": "relation"
+                        }
+                      ],
+                      "explanation": "Siga a figura: cada dia é o dobro do anterior. Dia 1: 200; dia 2: 400; dia 3: 800."
+                    },
+                    "figure": {
+                      "kind": "explorador",
+                      "title": "As visualizações pelo modelo",
+                      "description": "Colunas das visualizações nos dias 0, 1 e 2: 100, 200 e 400. A coluna do dia 3 está em branco, tracejada, com um ponto de interrogação. Embaixo, a legenda: pelo modelo, cada dia dobra.",
+                      "desenho": "vf2-video",
+                      "valores": {
+                        "inicio": 100,
+                        "dias": 3
+                      }
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "visionario-aula-09",
+                  "problemFamilyKey": "simulado-visionario:obmep-3-fase-2:q5:a",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "exam.mo.obmep-3-fase-2.v2.5a"
+                },
+                "criterionKeys": ["questao-05-a"],
+                "assets": []
+              },
+              {
+                "key": "questao-05-b",
+                "title": "Questão 5 · item b",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Um vídeo teve 100 visualizações no dia 0. Um modelo diz que as visualizações dobram a cada dia.\n\nb) Pelo modelo, em que dia o vídeo passa de 100 000 visualizações?",
+                    "hints": [],
+                    "kind": "numeric",
+                    "config": {
+                      "answerLabel": "Resposta",
+                      "acceptedForms": ["integer"],
+                      "unit": {
+                        "symbol": "(o número do dia)"
+                      }
+                    },
+                    "solution": {
+                      "value": 10,
+                      "tolerance": 0,
+                      "misreads": [
+                        {
+                          "value": 17,
+                          "feedback": "Procurou 2ⁿ acima de 100 000 e esqueceu que o vídeo começa com 100. Basta 2ⁿ passar de 1000.",
+                          "kind": "relation"
+                        },
+                        {
+                          "value": 1000,
+                          "feedback": "Esse é quantas vezes o número precisa crescer: 100 000 ÷ 100. A pergunta é em que dia isso acontece.",
+                          "kind": "question"
+                        },
+                        {
+                          "value": 11,
+                          "feedback": "Contou o dia 0 como o dia 1. Na tabela, 102 400 aparece no dia 10, e no dia 9 são 51 200.",
+                          "kind": "cases"
+                        }
+                      ],
+                      "explanation": "Continue a tabela: dia 4, 1600; 5, 3200; 6, 6400; 7, 12 800; 8, 25 600; 9, 51 200; 10, 102 400. Passa de 100 000 no dia 10.",
+                      "alternatePath": {
+                        "label": "por potências de 2",
+                        "text": "100 × 2ⁿ passa de 100 000 quando 2ⁿ passa de 1000. Como 2⁹ = 512 e 2¹⁰ = 1024, é o dia 10."
+                      }
+                    },
+                    "figure": {
+                      "kind": "explorador",
+                      "title": "As visualizações pelo modelo",
+                      "description": "Colunas das visualizações nos dias 0, 1 e 2: 100, 200 e 400. A coluna do dia 3 está em branco, tracejada, com um ponto de interrogação. Embaixo, a legenda: pelo modelo, cada dia dobra.",
+                      "desenho": "vf2-video",
+                      "valores": {
+                        "inicio": 100,
+                        "dias": 3
+                      }
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "visionario-aula-09",
+                  "problemFamilyKey": "simulado-visionario:obmep-3-fase-2:q5:b",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "exam.mo.obmep-3-fase-2.v2.5b"
+                },
+                "criterionKeys": ["questao-05-b"],
+                "assets": []
+              },
+              {
+                "key": "questao-05-c",
+                "title": "Questão 5 · item c",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Um vídeo teve 100 visualizações no dia 0. Um modelo diz que as visualizações dobram a cada dia.\n\nc) Em que dia o modelo passaria de 200 milhões, a população do Brasil? Isso faz sentido? Explique onde o modelo deixa de valer.",
+                    "hints": [],
+                    "kind": "justification",
+                    "config": {
+                      "answerLabel": "Explique do seu jeito",
+                      "maxLength": 4000,
+                      "partPrompts": [
+                        {
+                          "label": "O que o modelo prevê",
+                          "placeholder": "Ex.: pelo modelo, passa de 200 milhões no dia …"
+                        },
+                        {
+                          "label": "Por que deixa de valer",
+                          "placeholder": "O que o modelo esquece sobre a situação real."
+                        },
+                        {
+                          "label": "O que eu mudaria",
+                          "placeholder": "Um teto, um crescimento que desacelera, um dado a conferir…"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "sampleResponse": "O que o modelo prevê: Pelo modelo, o vídeo passa de 200 milhões no dia 21: 100 × 2²¹ = 209 715 200, cerca de 210 milhões. No dia 20 seriam 104 857 600.\nPor que deixa de valer: Não faz sentido. O vídeo não tem como ser visto mais vezes do que há pessoas para ver, e quem já viu deixa de trazer gente nova: o crescimento desacelera. Os dados do vídeo já se afastam do modelo depois do dia 9.\nO que eu mudaria: Eu poria um teto: um modelo que começa dobrando e fica cada vez mais lento perto de um limite, como 500 mil. E conferiria a previsão com os dados do vídeo, dia a dia, ajustando o teto.",
+                      "rubric": [
+                        "10 pontos: Chega ao dia 21, explica por que o modelo deixa de valer (o público é limitado; o crescimento desacelera) e propõe um ajuste.",
+                        "6 pontos: Chega ao dia 21 e diz que não faz sentido sem explicar o limite; ou explica o limite sem a conta.",
+                        "2 pontos: Só diz que não faz sentido, sem conta nem motivo.",
+                        "0 ponto: Em branco, ou aceita o modelo como está."
+                      ],
+                      "explanation": "O que o modelo prevê: Pelo modelo, o vídeo passa de 200 milhões no dia 21: 100 × 2²¹ = 209 715 200, cerca de 210 milhões. No dia 20 seriam 104 857 600.\nPor que deixa de valer: Não faz sentido. O vídeo não tem como ser visto mais vezes do que há pessoas para ver, e quem já viu deixa de trazer gente nova: o crescimento desacelera. Os dados do vídeo já se afastam do modelo depois do dia 9.\nO que eu mudaria: Eu poria um teto: um modelo que começa dobrando e fica cada vez mais lento perto de um limite, como 500 mil. E conferiria a previsão com os dados do vídeo, dia a dia, ajustando o teto.",
+                      "alternatePath": {
+                        "label": "com logaritmo",
+                        "text": "100 × 2ⁿ > 200 000 000 pede 2ⁿ > 2 000 000, ou seja, n > log₂ 2 000 000 ≈ 20,9: o dia 21."
+                      },
+                      "variation": {
+                        "prompt": "E se o modelo dissesse que as visualizações triplicam a cada dia?",
+                        "answer": "Passaria de 200 milhões já no dia 14: 100 × 3¹⁴ ≈ 478 milhões (no dia 13, cerca de 159 milhões). Com um fator maior, o absurdo chega mais cedo."
+                      },
+                      "comparison": {
+                        "answers": [
+                          "Dia 21: 2²¹ passa de 2 milhões. Não faz sentido, porque é muita gente.",
+                          "Dia 21. Não faz sentido: quem já viu não traz gente nova sem fim, e o público tem tamanho. Eu poria um teto, com o crescimento ficando mais lento."
+                        ],
+                        "better": 1,
+                        "why": "A resposta 2 cumpre os três critérios: diz o que o modelo prevê, explica por que ele deixa de valer e propõe um ajuste. A 1 faz a conta, mas \"é muita gente\" não explica o limite, e ela não muda nada no modelo: faltam os critérios 2 e 3."
+                      },
+                      "investigate": {
+                        "kind": "model-vs-data",
+                        "label": "dia",
+                        "min": 0,
+                        "max": 24,
+                        "value": 12,
+                        "params": {
+                          "start": 100,
+                          "factor": 2,
+                          "cap": 500000,
+                          "data": [
+                            100, 200, 380, 840, 1500, 3300, 6100, 13000, 23900, 47400, 82500,
+                            149700, 220700, 313600, 379300, 433800, 464600
+                          ]
+                        }
+                      }
+                    },
+                    "figure": {
+                      "kind": "explorador",
+                      "title": "As visualizações pelo modelo",
+                      "description": "Colunas das visualizações nos dias 0, 1 e 2: 100, 200 e 400. A coluna do dia 3 está em branco, tracejada, com um ponto de interrogação. Embaixo, a legenda: pelo modelo, cada dia dobra.",
+                      "desenho": "vf2-video",
+                      "valores": {
+                        "inicio": 100,
+                        "dias": 3
+                      }
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "visionario-aula-09",
+                  "problemFamilyKey": "simulado-visionario:obmep-3-fase-2:q5:c",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "exam.mo.obmep-3-fase-2.v2.5c"
+                },
+                "criterionKeys": ["questao-05-c"],
+                "assets": []
+              },
+              {
+                "key": "questao-06-a",
+                "title": "Questão 6 · item a",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Uma fila de moedas começa com todas em cara. Cada jogada vira 3 moedas seguidas da fila.\n\na) Com 5 moedas, depois de 2 jogadas, qual é o maior número possível de coroas?",
+                    "hints": [],
+                    "kind": "numeric",
+                    "config": {
+                      "answerLabel": "Resposta",
+                      "acceptedForms": ["integer"],
+                      "unit": {
+                        "symbol": "coroas"
+                      }
+                    },
+                    "solution": {
+                      "value": 4,
+                      "tolerance": 0,
+                      "misreads": [
+                        {
+                          "value": 6,
+                          "feedback": "Somou 3 + 3. Mas só há 5 moedas, e dois blocos de 3 numa fila de 5 sempre se cruzam.",
+                          "kind": "relation"
+                        },
+                        {
+                          "value": 5,
+                          "feedback": "Faltou testar: dois blocos de 3 numa fila de 5 se cruzam, e a moeda do cruzamento vira duas vezes e volta para cara.",
+                          "kind": "test"
+                        }
+                      ],
+                      "explanation": "Em 5 moedas, os blocos de 3 são 1–3, 2–4 e 3–5. Dois blocos sempre se cruzam, e a moeda do cruzamento volta para cara. O melhor é cruzar numa moeda só: 1–3 e depois 3–5 deixam coroa nas moedas 1, 2, 4 e 5. São 4."
+                    },
+                    "figure": {
+                      "kind": "explorador",
+                      "title": "A fila no começo e uma jogada",
+                      "description": "Em cima, 5 moedas em fila, todas em cara (azuis). Uma chave marca 3 moedas seguidas, da 2ª à 4ª: uma jogada. Embaixo, a mesma fila depois dessa jogada: a 1ª e a 5ª em cara, da 2ª à 4ª em coroa (brancas). Uma legenda mostra a cara azul e a coroa branca.",
+                      "desenho": "vf2-moedas",
+                      "valores": {
+                        "moedas": 5,
+                        "bloco": [2, 4]
+                      }
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "visionario-aula-23",
+                  "problemFamilyKey": "simulado-visionario:obmep-3-fase-2:q6:a",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "exam.mo.obmep-3-fase-2.v2.6a"
+                },
+                "criterionKeys": ["questao-06-a"],
+                "assets": []
+              },
+              {
+                "key": "questao-06-b",
+                "title": "Questão 6 · item b",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Uma fila de moedas começa com todas em cara. Cada jogada vira 3 moedas seguidas da fila.\n\nb) Com 6 moedas, jogando à vontade, quantas filas diferentes de caras e coroas dá para obter, contando a do começo?",
+                    "hints": [],
+                    "kind": "numeric",
+                    "config": {
+                      "answerLabel": "Resposta",
+                      "acceptedForms": ["integer"],
+                      "unit": {
+                        "symbol": "filas"
+                      }
+                    },
+                    "solution": {
+                      "value": 16,
+                      "tolerance": 0,
+                      "misreads": [
+                        {
+                          "value": 64,
+                          "feedback": "Contou todas as filas de 6 moedas, 2⁶. Mas nem todas se alcançam com blocos de 3 seguidas.",
+                          "kind": "cases"
+                        },
+                        {
+                          "value": 15,
+                          "feedback": "Esqueceu a fila do começo, que a pergunta manda contar.",
+                          "kind": "cases"
+                        },
+                        {
+                          "value": 4,
+                          "feedback": "Esses são os lugares do bloco (1–3, 2–4, 3–5, 4–6). Cada um pode ser usado ou não: as combinações é que dão as filas.",
+                          "kind": "question"
+                        }
+                      ],
+                      "explanation": "Virar o mesmo bloco duas vezes desfaz, e a ordem das jogadas não muda o resultado. Então a fila só depende de quais dos 4 blocos (1–3, 2–4, 3–5, 4–6) foram usados: 2 × 2 × 2 × 2 = 16 escolhas. E escolhas diferentes dão filas diferentes: da esquerda para a direita, a moeda 1 diz se 1–3 foi usado, a 2 diz se 2–4 foi, e assim por diante."
+                    },
+                    "figure": {
+                      "kind": "explorador",
+                      "title": "A fila no começo e uma jogada",
+                      "description": "Em cima, 5 moedas em fila, todas em cara (azuis). Uma chave marca 3 moedas seguidas, da 2ª à 4ª: uma jogada. Embaixo, a mesma fila depois dessa jogada: a 1ª e a 5ª em cara, da 2ª à 4ª em coroa (brancas). Uma legenda mostra a cara azul e a coroa branca.",
+                      "desenho": "vf2-moedas",
+                      "valores": {
+                        "moedas": 5,
+                        "bloco": [2, 4]
+                      }
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "visionario-aula-23",
+                  "problemFamilyKey": "simulado-visionario:obmep-3-fase-2:q6:b",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "exam.mo.obmep-3-fase-2.v2.6b"
+                },
+                "criterionKeys": ["questao-06-b"],
+                "assets": []
+              },
+              {
+                "key": "questao-06-c",
+                "title": "Questão 6 · item c",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Uma fila de moedas começa com todas em cara. Cada jogada vira 3 moedas seguidas da fila.\n\nc) Lia diz: “com um número ímpar de moedas, sempre dá para deixar todas em coroa”. Ela tem razão? Diga o que não muda nas jogadas.",
+                    "hints": [],
+                    "kind": "justification",
+                    "config": {
+                      "answerLabel": "Explique do seu jeito",
+                      "maxLength": 4000,
+                      "partPrompts": [
+                        {
+                          "label": "O contraexemplo",
+                          "placeholder": "Um número ímpar de moedas em que não dá para deixar todas em coroa."
+                        },
+                        {
+                          "label": "O que não muda",
+                          "placeholder": "Algo que nenhuma jogada altera, seja qual for o bloco, e por que isso impede o objetivo."
+                        },
+                        {
+                          "label": "A minha conjectura",
+                          "placeholder": "Com quantas moedas dá? Diga o que você conjectura no lugar da Lia e como testou."
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "sampleResponse": "O contraexemplo: Lia não tem razão. Com 5 moedas, que é ímpar, não dá para deixar todas em coroa.\nO que não muda: Pinte as posições com 3 cores, em sequência: vermelho, azul, verde, vermelho, azul… Três moedas seguidas têm sempre uma de cada cor, então cada jogada vira exatamente uma moeda de cada cor. O que não muda: os números de coroas das três cores são sempre todos pares ou todos ímpares (no começo, 0, 0 e 0). Com 5 moedas, todas em coroa dariam 2 vermelhas, 2 azuis e 1 verde: par, par e ímpar. Impossível.\nA minha conjectura: No lugar da de Lia, conjecturo: dá exatamente quando o número de moedas é múltiplo de 3. Com 3, 6 e 9 dá, virando blocos lado a lado (e 6 é par). Com 7, as cores ficam 3, 2 e 2, e não dá.",
+                      "rubric": [
+                        "10 pontos: Dá um contraexemplo (5 ou 7 moedas), mostra o que não muda (as cores, ou a conta da esquerda para a direita) e por que isso impede, e propõe e testa uma conjectura melhor (múltiplos de 3).",
+                        "6 pontos: Dá o contraexemplo só com tentativas, sem mostrar o que não muda; ou mostra o que não muda sem propor uma conjectura melhor.",
+                        "2 pontos: Só diz que Lia está errada, sem caso nem motivo.",
+                        "0 ponto: Em branco, ou concorda com Lia porque testou 3 e 9 moedas."
+                      ],
+                      "explanation": "O contraexemplo: Lia não tem razão. Com 5 moedas, que é ímpar, não dá para deixar todas em coroa.\nO que não muda: Pinte as posições com 3 cores, em sequência: vermelho, azul, verde, vermelho, azul… Três moedas seguidas têm sempre uma de cada cor, então cada jogada vira exatamente uma moeda de cada cor. O que não muda: os números de coroas das três cores são sempre todos pares ou todos ímpares (no começo, 0, 0 e 0). Com 5 moedas, todas em coroa dariam 2 vermelhas, 2 azuis e 1 verde: par, par e ímpar. Impossível.\nA minha conjectura: No lugar da de Lia, conjecturo: dá exatamente quando o número de moedas é múltiplo de 3. Com 3, 6 e 9 dá, virando blocos lado a lado (e 6 é par). Com 7, as cores ficam 3, 2 e 2, e não dá.",
+                      "alternatePath": {
+                        "label": "da esquerda para a direita",
+                        "text": "Usar um bloco duas vezes desfaz; conta só se ele foi usado ou não. Com 5 moedas: a 1 só vira no bloco 1–3, então ele é usado; a 2 vira em 1–3 e 2–4, então 2–4 não é usado; a 3 vira em 1–3, 2–4 e 3–5, então 3–5 não é usado. Mas a 5 só vira em 3–5: fica em cara."
+                      },
+                      "variation": {
+                        "prompt": "E se as 5 moedas estivessem numa roda, e cada jogada virasse 3 seguidas da roda?",
+                        "answer": "Aí dá, com 5 jogadas: use cada um dos 5 blocos da roda uma vez. Cada moeda está em 3 blocos, vira 3 vezes e termina em coroa. Na roda, a pintura de 3 cores não fecha a volta (5 não é múltiplo de 3), e o que não mudava deixa de valer."
+                      },
+                      "comparison": {
+                        "answers": [
+                          "Lia erra: com 5 moedas não consegui. Tentei vários jeitos e sempre sobra uma em cara. Acho que só dá com 3, 6, 9…",
+                          "Lia erra: com 5 não dá. Pintei as posições de 3 cores; cada jogada vira uma de cada cor, então as coroas das três cores ficam todas pares ou todas ímpares. Com 5, seriam 2, 2 e 1. Acho que só dá com múltiplos de 3: testei 6 e 9."
+                        ],
+                        "better": 1,
+                        "why": "A resposta 2 cumpre os três critérios: dá o contraexemplo, mostra o que não muda e por que isso impede, e testa uma conjectura melhor. A 1 tem o contraexemplo e a conjectura, mas \"não consegui\" não mostra que é impossível: falta o critério 2, o que não muda."
+                      }
+                    },
+                    "figure": {
+                      "kind": "explorador",
+                      "title": "A fila no começo e uma jogada",
+                      "description": "Em cima, 5 moedas em fila, todas em cara (azuis). Uma chave marca 3 moedas seguidas, da 2ª à 4ª: uma jogada. Embaixo, a mesma fila depois dessa jogada: a 1ª e a 5ª em cara, da 2ª à 4ª em coroa (brancas). Uma legenda mostra a cara azul e a coroa branca.",
+                      "desenho": "vf2-moedas",
+                      "valores": {
+                        "moedas": 5,
+                        "bloco": [2, 4]
+                      }
+                    }
+                  }
+                },
+                "learning": {
+                  "skillKey": "visionario-aula-23",
+                  "problemFamilyKey": "simulado-visionario:obmep-3-fase-2:q6:c",
+                  "purpose": "assessment",
+                  "domain": "common",
+                  "sourceItemId": "exam.mo.obmep-3-fase-2.v2.6c"
+                },
+                "criterionKeys": ["questao-06-c"],
+                "assets": []
+              }
+            ]
+          }
+        ],
+        "record": {
+          "levels": {
+            "from": 10,
+            "to": 12
+          },
+          "suggestedAges": {
+            "from": 15,
+            "to": 17
+          },
+          "primaryArea": "ma-padroes-igualdade",
+          "secondaryAreas": [],
+          "ageBand": "visionario",
+          "learningArea": "matematica",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "visionario",
+              "topic": "Funcao",
+              "difficulty": {
+                "from": "basic",
+                "to": "advanced"
+              },
+              "status": "reviewed",
+              "rationale": "Simulado autoral com itens de demandas variadas; classificação editorial sem calibração com alunos.",
+              "objective": "Resolver e conferir a relação deste problema.",
+              "prerequisites": ["Retomar o conceito correspondente no curso."],
+              "supports": [
+                "Conectar casos concretos, representações e provas. Trabalhar por marcos, com autonomia progressiva e revisão de premissas."
+              ],
+              "rubricVersion": 1
+            }
+          ]
+        },
+        "learning": {
+          "sourceNamespace": "sistemazero.matematica.olimpica",
+          "sourceKey": "exam.mo.obmep-3-fase-2",
+          "sourceKind": "assessment-bank",
+          "skillKeys": [
+            "visionario-aula-07",
+            "visionario-aula-09",
+            "visionario-aula-12",
+            "visionario-aula-14",
+            "visionario-aula-23",
+            "visionario-aula-28"
+          ],
+          "prerequisiteKeys": [],
+          "trackKeys": [],
+          "stage": "assessment",
+          "gradeRange": {
+            "from": 10,
+            "to": 12
+          }
+        }
+      }
+    }
+  ]
+}

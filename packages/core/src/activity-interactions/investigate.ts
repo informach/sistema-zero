@@ -216,7 +216,7 @@ export function investigateActivity(
         value: v,
         lines: [
           `A ${v}% ao mês, a dívida passa do dobro no mês ${meses}.`,
-          `A regra dos 70 dá cerca de ${decimal(70 / v)} meses.`,
+          `A regra dos 70 dá cerca de ${decimal(70 / v)} ${decimal(70 / v) === '1' ? 'mês' : 'meses'}.`,
         ],
         bars: [
           {

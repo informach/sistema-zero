@@ -151,3 +151,75 @@
 [warm, clear voice, reading options slowly] A, 15 minutos. B, 10 minutos. C, 30 minutos. D, 12 minutos. E, cerca de 0,21 minuto.
 
 [warm, clear voice] Antes da conta: quanto deve dar? menos de 20 min; 20 a 60 min; mais de 60 min.
+
+[warm, playful voice] Uma dívida começa em 1000 reais. Plano A, juros simples: mais 120 reais por mês. Plano B, juros compostos: mais 10% da dívida anterior.
+
+[warm, clear voice] Na figura: Duas fileiras de cartões, uma por plano. Plano A, juros simples: 1000 reais no mês 0, uma seta com mais 120 e 1120 no mês 1. Plano B, juros compostos: 1000 no mês 0, uma seta com mais 10% e 1100 no mês 1. O mês 2 dos dois planos está em branco, com um ponto de interrogação.
+
+[warm, clear voice] Item a. No plano B, quanto é a dívida no mês 2?
+
+[warm, clear voice] Item b. Em que mês a dívida do plano B passa a ser maior que a do plano A?
+
+[warm, clear voice] Item c. Regra dos 70: a x% ao mês, a dívida dobra em cerca de 70 ÷ x meses. Vale sempre?
+
+[warm, clear voice] No item c, responda em três partes: O que eu afirmo; Um caso que a contraria; Onde ela acerta.
+
+[warm, playful voice] Um robô vai de A a B só para a direita ou para cima. A grade tem 4 quarteirões por 3; o cruzamento P está fechado.
+
+[warm, clear voice] Na figura: Uma grade de ruas com 4 quarteirões na largura e 3 na altura. A fica no canto de baixo, à esquerda; B, no canto de cima, à direita. O cruzamento P, a 2 quarteirões à direita de A e 1 acima, tem um X: está fechado. Ao lado, setas para a direita e para cima.
+
+[warm, clear voice] Item a. Se P estivesse aberto, quantos caminhos haveria de A a B?
+
+[warm, clear voice] Item b. Com P fechado, quantos caminhos há de A a B?
+
+[warm, clear voice] Item c. Numa grade de m por n quarteirões, quantos caminhos há de A a B? Explique por quê.
+
+[warm, clear voice] No item c, responda em três partes: A minha conta; Por que ela vale; Como conferi.
+
+[warm, playful voice] Um piso é coberto por peças com forma de polígonos regulares, sem buracos nem sobreposições. Em cada canto, os ângulos das peças que se encontram somam 360°.
+
+[warm, clear voice] Na figura: À esquerda, quatro quadrados se encontram num canto, marcado com um ponto. No meio, um hexágono regular solto, com um ângulo marcado com um ponto de interrogação. À direita, um pentágono regular solto, também com um ângulo marcado com um ponto de interrogação.
+
+[warm, clear voice] Item a. Quanto mede cada ângulo interno de um hexágono regular?
+
+[warm, clear voice] Item b. Noutro piso, cada canto junta um quadrado e dois polígonos regulares iguais. Quantos lados tem cada um?
+
+[warm, clear voice] Item c. Por que não dá para cobrir um piso só com pentágonos regulares?
+
+[warm, clear voice] No item c, responda em três partes: O que eu afirmo; Por quê; Como conferi.
+
+[warm, playful voice] Duas turmas de 8 alunos fizeram a mesma prova, com notas de 0 a 10. A figura mostra a nota de cada aluno.
+
+[warm, clear voice] Na figura: Dois gráficos de pontos, cada um com as notas de 0 a 10, e um ponto por aluno. Turma A: duas notas 6, quatro notas 7 e duas notas 8. Turma B: três notas 3, três notas 9 e duas notas 10.
+
+[warm, clear voice] Item a. Qual é a média das notas da turma B?
+
+[warm, clear voice] Item b. Na turma B, em média, a quantos pontos cada nota fica da média da turma?
+
+[warm, clear voice] Item c. A média basta para comparar as duas turmas? Explique o que ela mostra e o que esconde.
+
+[warm, clear voice] No item c, responda em três partes: O que a média mostra; O que ela esconde; O que eu usaria junto.
+
+[warm, playful voice] Um vídeo teve 100 visualizações no dia 0. Um modelo diz que as visualizações dobram a cada dia.
+
+[warm, clear voice] Na figura: Colunas das visualizações nos dias 0, 1 e 2: 100, 200 e 400. A coluna do dia 3 está em branco, tracejada, com um ponto de interrogação. Embaixo, a legenda: pelo modelo, cada dia dobra.
+
+[warm, clear voice] Item a. Pelo modelo, quantas visualizações o vídeo terá no dia 3?
+
+[warm, clear voice] Item b. Pelo modelo, em que dia o vídeo passa de 100 000 visualizações?
+
+[warm, clear voice] Item c. Em que dia o modelo passaria de 200 milhões, a população do Brasil? Isso faz sentido? Explique onde o modelo deixa de valer.
+
+[warm, clear voice] No item c, responda em três partes: O que o modelo prevê; Por que deixa de valer; O que eu mudaria.
+
+[warm, playful voice] Uma fila de moedas começa com todas em cara. Cada jogada vira 3 moedas seguidas da fila.
+
+[warm, clear voice] Na figura: Em cima, 5 moedas em fila, todas em cara (azuis). Uma chave marca 3 moedas seguidas, da 2ª à 4ª: uma jogada. Embaixo, a mesma fila depois dessa jogada: a 1ª e a 5ª em cara, da 2ª à 4ª em coroa (brancas). Uma legenda mostra a cara azul e a coroa branca.
+
+[warm, clear voice] Item a. Com 5 moedas, depois de 2 jogadas, qual é o maior número possível de coroas?
+
+[warm, clear voice] Item b. Com 6 moedas, jogando à vontade, quantas filas diferentes de caras e coroas dá para obter, contando a do começo?
+
+[warm, clear voice] Item c. Lia diz: “com um número ímpar de moedas, sempre dá para deixar todas em coroa”. Ela tem razão? Diga o que não muda nas jogadas.
+
+[warm, clear voice] No item c, responda em três partes: O contraexemplo; O que não muda; A minha conjectura.

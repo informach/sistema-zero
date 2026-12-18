@@ -15,6 +15,7 @@ import { INVENTOR_DESENHOS_CANGURU_E } from './explorador-desenhos-inventor-cang
 import { INVENTOR_DESENHOS_FASE1 } from './explorador-desenhos-inventor-fase1'
 import { INVENTOR_DESENHOS_FASE2 } from './explorador-desenhos-inventor-fase2'
 import { VISIONARIO_DESENHOS_FASE1 } from './explorador-desenhos-visionario-fase1'
+import { VISIONARIO_DESENHOS_FASE2 } from './explorador-desenhos-visionario-fase2'
 
 /**
  * A figura das provas do Explorador, do Construtor, do Inventor e do Arquiteto: um desenho de uma lista fechada, feito em código pelo
@@ -40,6 +41,7 @@ export const EXPLORADOR_DESENHOS = [
   ...ARQUITETO_DESENHOS_CANGURU_B,
   ...ARQUITETO_DESENHOS_CANGURU_C,
   ...VISIONARIO_DESENHOS_FASE1,
+  ...VISIONARIO_DESENHOS_FASE2,
 ] as readonly string[]
 
 export type ExploradorDesenho = (typeof EXPLORADOR_DESENHOS)[number]
