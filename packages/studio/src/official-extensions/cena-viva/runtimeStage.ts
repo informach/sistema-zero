@@ -594,7 +594,7 @@ export const cenaStageShellSource = `
   CV.usarPalco(stage);
 })();
 `
-  .replace('/*__SZ_POSE_TILT__*/ 0', String((CENA_POSE_TILT * Math.PI) / 180))
+  .replace('/*__SZ_POSE_TILT__*/ 0', () => String((CENA_POSE_TILT * Math.PI) / 180))
   .replace('/*__SZ_CENA_STATE_ICONS__*/ {}', () =>
     JSON.stringify({
       maxStars: CENA_MAX_STARS,
