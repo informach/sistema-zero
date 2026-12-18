@@ -23,6 +23,7 @@ import inventor from './inventor.json'
 import inventorAdvanced from './inventor-avancado.json'
 import inventorIntermediate from './inventor-intermediario.json'
 import visionary from './visionario-basico.json'
+import visionaryIntermediate from './visionario-intermediario.json'
 
 type Item = ActivityCataloguePage['items'][number]
 type View = ActivityPlayerView
@@ -39,6 +40,7 @@ const active = new Set(['created', 'in_progress', 'paused', 'ready_for_review'])
 const api = createActivityPlayerApi('/api/bibliotecas')
 const catalogues = {
   'visionario-basico': visionary,
+  'visionario-intermediario': visionaryIntermediate,
   'arquiteto-avancado': architectAdvanced,
   'arquiteto-basico': architect,
   'arquiteto-intermediario': architectIntermediate,
@@ -54,6 +56,7 @@ function transferCatalogue(cases: typeof basic) {
     architectIntermediate,
     architectAdvanced,
     visionary,
+    visionaryIntermediate,
     inventor,
     inventorIntermediate,
     inventorAdvanced,
@@ -400,6 +403,7 @@ export async function connect(library: string, items: readonly Item[], signal: A
     let labFeedback: string | undefined
     if (
       (cases === visionary ||
+        cases === visionaryIntermediate ||
         cases === architect ||
         cases === architectIntermediate ||
         cases === architectAdvanced ||

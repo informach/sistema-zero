@@ -3,6 +3,7 @@ export const levelNames = {
   intermediario: 'Intermediário',
   inventor: 'Básico',
   'visionario-basico': 'Básico',
+  'visionario-intermediario': 'Intermediário',
   'arquiteto-basico': 'Básico',
   'arquiteto-intermediario': 'Intermediário',
   'arquiteto-avancado': 'Avançado',
@@ -23,7 +24,7 @@ export function jogoPedido(valor: string | string[] | null | undefined): number 
   return jogo >= 1 && jogo <= JOGOS_DO_BASICO ? jogo : null
 }
 export function mathBand(level: keyof typeof levelNames) {
-  if (level === 'visionario-basico') return 'Visionário'
+  if (level.startsWith('visionario-')) return 'Visionário'
   if (level.startsWith('arquiteto-')) return 'Arquiteto'
   return level.startsWith('inventor') ? 'Inventor' : 'Construtor'
 }
@@ -48,7 +49,7 @@ export async function gameDocument(signal: AbortSignal, level: keyof typeof leve
     })
   }
   const band = mathBand(level)
-  const theme = level === 'visionario-basico' ? 'visionario' : band.toLowerCase()
+  const theme = level.startsWith('visionario-') ? 'visionario' : band.toLowerCase()
   const prefix = level === 'basico' ? '' : level + '/'
   const [html, css, inventorCss, extra, map, draw, play, images] = await Promise.all([
     asset('tela.html'),

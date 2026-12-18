@@ -15,3 +15,13 @@ O arquivo `mapa-basico.json` organiza 235 etapas e nove casos de transferência 
 O mapa tem cinco áreas e 25 jogos. Continuar avança para a próxima etapa pendente das três rodadas. As estrelas permitem revisitar rodadas. No desafio final, o estudante escolhe uma solução e o argumento que a sustenta. As três justificativas abertas aceitam explicação oral ou escrita com autoavaliação. Na oficina final, quatro peças formam um cubo de 3 × 3 × 3.
 
 O diário guarda os dois testes mais recentes de cada jogo no navegador, por aluno e biblioteca. O estudante pode comparar estratégias, recuperar uma montagem da etapa atual, registrar os apoios usados e salvar o relato em um arquivo de texto local.
+
+## Intermediário · Mapa do Visionário
+
+Os oito manifestos `importacao/matematica-visionario-intermediario-01.json` a `-08.json` compõem a versão editorial 2. As instruções das 167 atividades autorais identificam os jogos correspondentes. As 49 atividades do acervo e os 54 laboratórios mantêm as versões e os conteúdos de origem. O Kids reconhece o conjunto completo de 270 IDs e títulos do catálogo de staging. Há 255 títulos distintos, por isso o vínculo das tentativas usa o ID da atividade.
+
+O arquivo `mapa-intermediario.json` distribui 555 etapas e 54 casos de transferência em 35 jogos de três rodadas, agrupados em cinco áreas. Cada entrada relaciona a chave da atividade e a etapa do manifesto (a partir de 1) ao caso no mapa (de 0 a 608). O campo `transferencia` distingue as duas montagens de cada laboratório, conservadas na mesma tentativa. A opção Continuar no laboratório abre a reflexão.
+
+O aluno pode conquistar até 105 estrelas. Depois das três rodadas de cada jogo, o desafio final pede uma decisão e a justificativa que a sustenta. As 23 respostas abertas incluem autoavaliação. O diário compara dois testes e permite exportar o registro em texto. Os rascunhos e o diário ficam no navegador, separados por aluno e biblioteca.
+
+Para conferir uma nova publicação, compare as oito prévias com `cadastro-staging.json`. A troca da interface utiliza o catálogo publicado e não depende de recriar as atividades.

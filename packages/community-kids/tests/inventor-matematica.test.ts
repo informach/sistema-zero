@@ -25,6 +25,7 @@ import {
   possibleConstructorLibrary,
 } from '../src/components/kids/construtor/matematica/tentativas'
 import visionary from '../src/components/kids/construtor/matematica/visionario-basico.json'
+import visionaryIntermediate from '../src/components/kids/construtor/matematica/visionario-intermediario.json'
 import { PLAYER_IDS, playerView } from './fixtures/activity-player-view'
 
 const docs = resolve(import.meta.dirname, '../../../docs/aulas-interativas')
@@ -92,6 +93,23 @@ for (const { level, name, slug, parts, cases, activities, stages, labs, pieces }
     pieces: [[5, 14, 17], [8], [7, 16], [9, 10, 11, 12, 15], [0, 1, 2, 3, 4, 6, 13]],
   },
   {
+    level: 'visionario-intermediario',
+    name: 'Intermediário',
+    slug: 'intermediario',
+    parts: 8,
+    cases: visionaryIntermediate,
+    activities: 270,
+    stages: 609,
+    labs: 54,
+    pieces: [
+      [5, 6, 7, 8, 15, 16, 17],
+      [1, 4, 12, 13],
+      [9, 10, 18, 19, 20, 21, 22],
+      [2, 11, 14, 23, 24, 25, 26],
+      [0, 3],
+    ],
+  },
+  {
     level: 'visionario-basico',
     name: 'Básico',
     slug: 'basico',
@@ -154,13 +172,15 @@ for (const { level, name, slug, parts, cases, activities, stages, labs, pieces }
       expect(isConstructorLibrary(items.map((item) => (item === duplicate ? first : item)))).toBe(
         false,
       )
-    } else expect(new Set(titles.values()).size).toBe(activities)
+    } else
+      expect(new Set(titles.values()).size).toBe(cases === visionaryIntermediate ? 255 : activities)
     expect(possibleConstructorLibrary(items.slice(0, 20))).toBe(true)
     expect(isConstructorLibrary(items.slice(0, 20))).toBe(false)
     expect(isConstructorLibrary([...items].reverse())).toBe(true)
     expect(isConstructorLibrary([...items.slice(1), items[1]!])).toBe(false)
   })
-  test(`25 jogos do ${band} ${name} cobrem as ${stages} etapas publicadas e preservam o contrato nativo`, async () => {
+  const gameCount = cases === visionaryIntermediate ? 35 : 25
+  test(`${gameCount} jogos do ${band} ${name} cobrem as ${stages} etapas publicadas e preservam o contrato nativo`, async () => {
     const map = JSON.parse(await readMap('mapa-' + slug + '.json'))
     const receipt = JSON.parse(await readMap('cadastro-staging.json')).libraries.find(
       (l: { slug: string }) => l.slug === map.biblioteca,
@@ -169,7 +189,7 @@ for (const { level, name, slug, parts, cases, activities, stages, labs, pieces }
       receipt.items.map((x: { key: string; activityId: string }) => [x.key, x.activityId]),
     )
     const links = new Map<number, { chave: string; etapa: number; transferencia: boolean }>()
-    expect(map.jogos.length).toBe(25)
+    expect(map.jogos.length).toBe(gameCount)
     for (const game of map.jogos) {
       expect(game.rodadas.length).toBe(3)
       for (const round of game.rodadas) {
@@ -309,13 +329,15 @@ async function withLab(
     | 'arquiteto-basico'
     | 'arquiteto-intermediario'
     | 'arquiteto-avancado'
-    | 'visionario-basico',
+    | 'visionario-basico'
+    | 'visionario-intermediario',
   key: string,
   run: (session: Awaited<ReturnType<typeof connect>>, saved: unknown[]) => Promise<void>,
 ) {
   const [band, slug, part, cases] = (
     {
       'visionario-basico': ['visionario', 'basico', '01', visionary],
+      'visionario-intermediario': ['visionario', 'intermediario', '02', visionaryIntermediate],
       'arquiteto-avancado': ['arquiteto', 'avancado', '01', architectAdvanced],
       'arquiteto-intermediario': ['arquiteto', 'intermediario', '02', architectIntermediate],
       'arquiteto-basico': ['arquiteto', 'basico', '01', architect],
@@ -569,7 +591,36 @@ test('Visionário Básico distingue conjunção e disjunção no mesmo laborató
     },
   )
 })
+test('Visionário Intermediário só registra a base correta e conserva o primeiro teste na transferência', async () => {
+  await withLab(
+    'visionario-intermediario',
+    'laboratorio.l10.digitos-bases',
+    async (session, saved) => {
+      const attempt = {
+        id: 4,
+        answer: '23',
+        labState: { n: 23, base: 2 },
+        pieces: [],
+        helped: false,
+      }
+      expect((await session.submit(attempt)).passed).toBe(false)
+      expect(saved).toHaveLength(0)
+      expect((await session.submit({ ...attempt, answer: '10111' })).passed).toBe(true)
+      expect(
+        (await session.submit({ ...attempt, id: 5, labState: { n: 35, base: 3 }, answer: '1022' }))
+          .passed,
+      ).toBe(true)
+      expect(saved[1]).toMatchObject({
+        answer: '10111',
+        transferAnswer: '1022',
+        toolState: { n: 23, base: 2 },
+        transferState: { n: 35, base: 3 },
+      })
+    },
+  )
+})
 for (const [level, name, cases] of [
+  ['visionario-intermediario', 'Intermediário', visionaryIntermediate],
   ['visionario-basico', 'Básico', visionary],
   ['arquiteto-intermediario', 'Intermediário', architectIntermediate],
   ['arquiteto-avancado', 'Avançado', architectAdvanced],
@@ -628,12 +679,13 @@ for (const [level, name, cases] of [
       )
       expect(game[4]).toBe(g.ponte)
     }
-    expect(games.length).toBe(25)
+    expect(games.length).toBe(cases === visionaryIntermediate ? 35 : 25)
   })
 }
 
 for (const [level, name, total] of [
   ['arquiteto-avancado', 'Arquiteto Avançado', 275],
+  ['visionario-intermediario', 'Visionário Intermediário', 609],
   ['visionario-basico', 'Visionário Básico', 244],
 ] as const) {
   test(`${name} monta os ${total} painéis com valores finitos, inclusive sem transferência`, async () => {
@@ -672,7 +724,7 @@ for (const [level, name, total] of [
     for (const panel of panels) {
       expect(panel).toBeTruthy()
       expect(panel).not.toMatch(/NaN|Infinity/)
-      if (level === 'visionario-basico') expect(panel).not.toContain('undefined')
+      if (level.startsWith('visionario-')) expect(panel).not.toContain('undefined')
     }
   })
 }
