@@ -1,0 +1,108 @@
+import {
+  type ArquitetoConfig,
+  type ArquitetoPlay,
+  type ArquitetoSolution,
+  arquitetoScene,
+} from './arquiteto-financas'
+
+// As jogadas guardam índices. Para calcular o efeito da decisão, leia os valores dos controles.
+export function orientarArquiteto(c: ArquitetoConfig, p: ArquitetoPlay, s: ArquitetoSolution) {
+  const scene = arquitetoScene(c),
+    v = p.values,
+    [a = 0, b = 0] = s.accepted[0] ?? [],
+    second = c.round === 2
+  if (scene.kind === 'review')
+    return v.filter(Boolean).length === 2
+      ? 'Reveja a frase ' +
+          String.fromCharCode(65 + (s.accepted[0]?.indexOf(0) ?? 0)) +
+          '. ' +
+          scene.h
+      : 'Marque duas frases. Para remover uma, toque nela de novo.'
+  if (scene.kind === 'link') {
+    const i = v.findIndex((x, j) => x !== s.accepted[0]?.[j])
+    return 'Bilhete ' + (i + 1) + ' · ' + scene.rows?.[s.accepted[0]?.[i] ?? 0]?.[2] + '.'
+  }
+  if (scene.kind === 'pair') {
+    const cards = scene.visual.cards as string[][]
+    return v.includes(-1)
+      ? 'Ainda falta uma linha. Compare as duas fichas.'
+      : v[0] === a
+        ? 'A primeira linha está certa. Reveja a outra condição.'
+        : 'Volte à primeira linha. ' + cards[a]?.[2] + '.'
+  }
+  const [x = 0, y = 0] = v.map((j, i) => scene.visual.controls?.[i]?.values[j] ?? 0)
+  switch (c.game) {
+    case 1:
+      return 15 * x + 30 * y > (second ? 100 : 90)
+        ? 'A compra excede o limite. Retire um item e compare.'
+        : !x || !y
+          ? 'Inclua pelo menos um cartaz e um kit.'
+          : 'Ainda cabe mais um cartaz. Confira o valor livre.'
+    case 4:
+    case 43: {
+      const project = c.game === 43,
+        free = project ? (second ? 390 : 450) : second ? 150 : 180
+      return x + y > free
+        ? 'O plano excede o disponível em R$ ' + (x + y - free) + '. Reduza uma das partes.'
+        : project
+          ? x < 160
+            ? 'Confira o valor mínimo para a meta.'
+            : 'O evento precisa de exatamente R$ 150.'
+          : x !== 60
+            ? 'A verba de material deve ser R$ 60.'
+            : 'Confira a sobra após o transporte.'
+    }
+    case 5:
+    case 47: {
+      const first = v[0] !== a
+      return (
+        'Na oferta ' +
+        (first ? 'A' : 'B') +
+        ((first ? x < a : y < b)
+          ? ', a quantidade ainda é insuficiente.'
+          : ', retire um pacote e confira se a meta continua atendida.')
+      )
+    }
+    case 6: {
+      const gap = (second ? 120 : 60) + x * y - 420
+      return y !== (second ? 3 : 4)
+        ? 'O prazo do plano é de ' + (second ? 3 : 4) + ' meses.'
+        : (gap < 0 ? 'Faltam R$ ' : 'Sobram R$ ') + Math.abs(gap) + '. Ajuste o aporte mensal.'
+    }
+    case 9:
+      return second && y !== 4
+        ? 'Mantenha o prazo em quatro meses.'
+        : !second && x !== 2
+          ? 'Mantenha a taxa em 2% ao mês.'
+          : ((second ? 600 : 500) * x * y) / 100 < (second ? 72 : 30)
+            ? 'O juro acumulado ainda está abaixo do alvo.'
+            : 'O juro acumulado passou do alvo.'
+    case 10:
+      return x < a
+        ? 'Veja como o juro cresce no próximo mês.'
+        : 'Volte um mês. Confira quando a condição foi atendida pela primeira vez.'
+    case 12:
+    case 25:
+      return (v[0] ?? 0) < a
+        ? 'O saldo líquido ainda precisa aumentar.'
+        : 'Reduza o aumento até encontrar o menor valor pedido.'
+    case 40:
+      return x < a
+        ? 'A distribuição total ainda não cobre o valor pedido. Observe o resultado das cotas juntas.'
+        : 'O ganho ultrapassou o pedido. Reduza a distribuição por cota.'
+    case 42:
+      return (v[0] ?? 0) < a
+        ? 'Ainda há cobertura livre. Aumente o segundo valor.'
+        : 'Parte fica fora do limite. Reduza o segundo valor.'
+    case 44:
+      return x < a
+        ? 'Avance no tempo e observe os saldos.'
+        : 'Você passou do período. Volte na tabela.'
+    case 46:
+      return (v[0] ?? 0) > a
+        ? 'O recurso chega após o uso. Encurte a carência.'
+        : 'Ainda dá para ampliar a carência e chegar a tempo.'
+    default:
+      return scene.h
+  }
+}

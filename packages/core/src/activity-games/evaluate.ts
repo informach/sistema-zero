@@ -1,3 +1,5 @@
+import { arquitetoGames, arquitetoScene } from './arquiteto-financas'
+import { orientarArquiteto } from './arquiteto-retorno'
 import { evaluateFaiscaAvancado } from './avancado-evaluate'
 import { cenaDecisao } from './cenas-decisoes'
 import {
@@ -107,6 +109,51 @@ export function evaluateFaiscaGame(
     )
   }
 
+  if (
+    config.mechanic === 'fin_arquiteto' &&
+    solution.mechanic === 'fin_arquiteto' &&
+    play.mechanic === 'fin_arquiteto'
+  ) {
+    const scene = arquitetoScene(config)
+    const summary =
+      'Rodada ' +
+      config.round +
+      ' · Mesa ' +
+      play.values.join(', ') +
+      (play.reason >= 0 ? ' · Explicação ' + (play.reason + 1) : '')
+    if (!solution.accepted.some((row) => row.join() === play.values.join())) {
+      const differs = (v: number, i: number) => v !== solution.accepted[0]?.[i]
+      const marks =
+        scene.kind === 'review'
+          ? play.values.flatMap((v, i) => (v === 1 && differs(v, i) ? ['frase-' + i] : []))
+          : scene.kind === 'pair'
+            ? play.values.flatMap((v, i) => (differs(v, i) ? ['linha-' + i] : []))
+            : scene.kind === 'link'
+              ? ['bilhete-' + play.values.findIndex(differs)]
+              : []
+      return notYet(orientarArquiteto(config, play, solution), summary, marks)
+    }
+    if (scene.proof) {
+      if (!play.proving || play.reason < 0)
+        return notYet(
+          scene.evidence
+            ? 'Use o resultado do teste para decidir.'
+            : 'Agora, teste sua conclusão com uma mudança.',
+          summary,
+          ['justificar'],
+        )
+      if (play.reason !== solution.reason)
+        return notYet(
+          scene.cue || 'Confira de novo. ' + (arquitetoGames[config.game - 1]?.words[3] ?? scene.h),
+          summary,
+          ['justificativa'],
+        )
+    }
+    const response = scene.evidence ? 'Você usou o resultado para decidir.' : solution.explanation
+    const detail =
+      play.guess && solution.prediction ? '\n' + solution.prediction + '\n' + solution.detail : ''
+    return ok(response + '\n' + solution.lesson + detail, summary)
+  }
   if (
     config.mechanic === 'fin_inventor' &&
     solution.mechanic === 'fin_inventor' &&

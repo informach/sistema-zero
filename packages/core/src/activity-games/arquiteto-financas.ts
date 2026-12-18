@@ -1,0 +1,124 @@
+import { z } from 'zod'
+import data from './arquiteto-cenas.json'
+
+// Evita propagar a união de todos os cenários JSON pelos consumidores do jogo.
+type ArquitetoActivity = {
+  title: string
+  skill: string
+  img: string
+  words: string[]
+  rounds: {
+    kind: string
+    q: string
+    goal: string
+    h: string
+    init: number[]
+    bounds: number[][]
+    visual: Record<string, unknown> & {
+      controls?: { label: string; values: number[]; labels: string[] }[]
+    }
+    speech: string[]
+    example?: (string | number)[][]
+    lines?: string[]
+    rows?: (string | number[])[][]
+    facts?: string[]
+    ask?: string
+    proof?: string[]
+    evidence?: string
+    training?: { q: string; items: string[]; img: string }
+    cue?: string
+    forecast?: string[]
+  }[]
+}
+export const arquitetoGames: ArquitetoActivity[] = data
+export const arquitetoTitle = (title: string) => title + ' · Finanças do Arquiteto · Básico'
+const mechanic = z.literal('fin_arquiteto')
+const values = z.array(z.number().int().min(-12).max(20)).min(1).max(5).readonly()
+const reason = z.number().int().min(-1).max(2)
+const text = z.string().trim().min(1).max(800)
+export const arquitetoConfig = z
+  .strictObject({
+    mechanic,
+    game: z.number().int().min(1).max(data.length),
+    round: z.number().int().min(1).max(3),
+    card: z.never().optional(),
+  })
+  .readonly()
+export const arquitetoPlay = z
+  .strictObject({
+    mechanic,
+    values,
+    reason,
+    proving: z.boolean(),
+    // O caderno transmite apenas as duas montagens. A anotação livre fica na aba.
+    audit: z.array(z.boolean()).max(4).readonly().optional(),
+    opened: z.array(z.boolean()).max(4).readonly().optional(),
+    guess: z.union([z.literal(1), z.literal(2)]).optional(),
+    trials: z.array(values).max(2).readonly().optional(),
+  })
+  .readonly()
+export const arquitetoSolution = z
+  .strictObject({
+    mechanic,
+    detail: text.optional(),
+    prediction: text.optional(),
+    accepted: z.array(values).min(1).max(8).readonly(),
+    reason,
+    explanation: text,
+    lesson: text,
+    card: z.never().optional(),
+  })
+  .readonly()
+export type ArquitetoConfig = z.infer<typeof arquitetoConfig>
+export type ArquitetoPlay = z.infer<typeof arquitetoPlay>
+export type ArquitetoSolution = z.infer<typeof arquitetoSolution>
+export function arquitetoScene(c: ArquitetoConfig) {
+  const scene = arquitetoGames[c.game - 1]?.rounds[c.round - 1]
+  if (!scene) throw Error('Rodada desconhecida.')
+  return scene
+}
+export function initialArquitetoPlay(c: ArquitetoConfig): ArquitetoPlay {
+  return { mechanic: c.mechanic, values: arquitetoScene(c).init, reason: -1, proving: false }
+}
+export function arquitetoBoard(c: ArquitetoConfig, p: ArquitetoPlay) {
+  const scene = arquitetoScene(c)
+  function possible(v: readonly number[]) {
+    if (
+      v.length !== scene.bounds.length ||
+      !scene.bounds.every(([lo = 0, hi = 0], i) => (v[i] ?? -99) >= lo && (v[i] ?? 99) <= hi)
+    )
+      return false
+    if (scene.kind === 'link') {
+      const used = v.filter((x) => x >= 0)
+      return new Set(used).size === used.length
+    }
+    return true
+  }
+  const valid =
+    (c.game === 48 || (!p.audit && !p.opened)) &&
+    possible(p.values) &&
+    (!p.proving || Boolean(scene.proof)) &&
+    (p.guess === undefined || c.round === 2) &&
+    (p.reason === -1 || p.proving) &&
+    (p.trials?.every(possible) ?? true)
+  return { valid, ready: valid && p.values.some((v, i) => v !== scene.init[i]) }
+}
+export function arquitetoIssue(c: ArquitetoConfig, s: ArquitetoSolution) {
+  const scene = arquitetoScene(c)
+
+  if (Boolean(scene.proof) !== s.reason >= 0) return 'Confira a justificativa da estrela.'
+  if (c.round === 2) {
+    if (
+      !s.detail ||
+      !s.prediction ||
+      !('forecast' in scene) ||
+      !scene.forecast?.slice(1).includes(s.prediction)
+    )
+      return 'Confira a previsão.'
+  } else if (s.prediction || s.detail) return 'Previsão fora da rodada.'
+  if (new Set(s.accepted.map((a) => a.join())).size !== s.accepted.length)
+    return 'Combinações repetidas.'
+  if (s.accepted.some((values) => !arquitetoBoard(c, { ...initialArquitetoPlay(c), values }).ready))
+    return 'Confira os limites da rodada.'
+  return null
+}
